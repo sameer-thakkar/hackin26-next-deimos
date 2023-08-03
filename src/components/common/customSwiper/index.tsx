@@ -5,6 +5,7 @@ import { ArrowButton } from 'Components/desktop/carousel';
 import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 
 import useRtl from 'Hooks/useRtl';
+import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { SwiperDirection, SwiperIndexRange, SwiperProps } from './interface';
@@ -120,6 +121,7 @@ export const Swiper = ({
 	swiperRef,
 	children = [],
 }: SwiperProps) => {
+	const [swiperWidth, setSwiperWidth] = useState(0);
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
 	const slideRefs = useRef<HTMLDivElement[]>([]);
 	const observer = useRef<IntersectionObserver | null>(null);
@@ -146,7 +148,6 @@ export const Swiper = ({
 	const [isCustomScrollingInProgress, setIsCustomScrollingInProgress] =
 		useState(false);
 	const [customScrollTo, setCustomScrollTo] = useState<null | number>(null);
-	const [domMutationInProgress, setDomMutationInProgress] = useState(false);
 
 	const isLoop = () => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
@@ -198,15 +199,14 @@ export const Swiper = ({
 		const firstSlide = slideRefs.current[0];
 		const slideWidth = firstSlide.offsetWidth;
 		const scrollBy = slideWidth * slidesToScrollBy;
+		const maxScrollLeft =
+			slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth;
 		let scrollTo: number = Number(customScrollTo);
 
 		if (customScrollTo === null) {
 			if (direction === 'forward') {
 				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
-				scrollTo = Math.min(
-					scrollTo,
-					slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth,
-				);
+				scrollTo = Math.min(scrollTo, maxScrollLeft);
 			} else if (direction === 'backward') {
 				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
 				if (!loop && scrollTo < 0) {
@@ -221,8 +221,7 @@ export const Swiper = ({
 		// no affected when we put the snap scrolling back
 		if (
 			direction === 'backward' &&
-			slidesWrapperEl.scrollLeft ===
-				slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth
+			slidesWrapperEl.scrollLeft === maxScrollLeft
 		) {
 			const fractionOfPartialSlideVisible =
 				slidesWrapperEl.offsetWidth % slideWidth;
@@ -240,27 +239,21 @@ export const Swiper = ({
 		);
 
 		const intervalId = setInterval(() => {
-			if (domMutationInProgress) {
-				return;
-			}
-
 			requestAnimationFrame(() => {
 				const clampingFn =
 					direction === 'forward' ? Math.min : Math.max;
 
-				slidesWrapperEl.scrollLeft = clampingFn(
+				const scrollLeft = clampingFn(
 					slidesWrapperEl.scrollLeft + moveBy,
 					scrollTo,
 				);
 
 				const rerun =
 					direction === 'forward'
-						? slidesWrapperEl.scrollLeft <
-						  Math.min(
-								scrollTo,
-								slidesWrapperEl.scrollWidth - scrollBy,
-						  )
-						: slidesWrapperEl.scrollLeft > scrollTo;
+						? scrollLeft < Math.min(scrollTo, maxScrollLeft)
+						: scrollLeft > scrollTo;
+
+				slidesWrapperEl.scrollLeft = scrollLeft;
 
 				if (!rerun || !moveBy) {
 					clearInterval(intervalId);
@@ -314,24 +307,39 @@ export const Swiper = ({
 		updateShowNextPrevControls(false);
 	};
 
-	const onArrowClicked = (isLeft: boolean) => {
-		if (isCustomScrollingInProgress) {
-			return; // TODO show disabled state as well?
+	const computeSwiperWidth = () => {
+		const parentWidth =
+			slidesWrapperRef.current?.parentElement?.offsetWidth || 0;
+		const slideWidth = slideRefs.current[0]?.offsetWidth;
+		const numOfSlides = Math.ceil(parentWidth / slideWidth);
+		let newSwiperWidth = slideWidth * numOfSlides;
+		if (newSwiperWidth > parentWidth) {
+			newSwiperWidth = parentWidth - (parentWidth % numOfSlides);
 		}
-
-		const shouldStopStartAutoPlay = autoPlay && !pauseAutoPlayOnHover;
-		if (shouldStopStartAutoPlay) {
-			stopAutoPlay();
-		}
-		if (rtlEnabled) {
-			(isLeft ? moveForward : moveBackward)();
-		} else {
-			(isLeft ? moveBackward : moveForward)();
-		}
-		if (shouldStopStartAutoPlay) {
-			startAutoPlay();
-		}
+		setSwiperWidth(newSwiperWidth);
 	};
+
+	const onArrowClicked: (isLeft: boolean) => void = debounce(
+		(isLeft: boolean) => {
+			if (isCustomScrollingInProgress) {
+				return; // TODO show disabled state as well?
+			}
+
+			const shouldStopStartAutoPlay = autoPlay && !pauseAutoPlayOnHover;
+			if (shouldStopStartAutoPlay) {
+				stopAutoPlay();
+			}
+			if (rtlEnabled) {
+				(isLeft ? moveForward : moveBackward)();
+			} else {
+				(isLeft ? moveBackward : moveForward)();
+			}
+			if (shouldStopStartAutoPlay) {
+				startAutoPlay();
+			}
+		},
+		100,
+	);
 
 	useEffect(() => {
 		if (swiperRef) {
@@ -412,6 +420,8 @@ export const Swiper = ({
 				observer.current.observe(node);
 			}
 		}
+
+		if (!swiperWidth) computeSwiperWidth();
 	}, [children]);
 
 	useEffect(() => {
@@ -438,8 +448,6 @@ export const Swiper = ({
 		const slidesWrapperEl = slidesWrapperRef?.current;
 		if (!slidesWrapperEl || isFadeInTransition || !isLoop()) return;
 
-		setDomMutationInProgress(true);
-
 		let {
 			scrollWidth,
 			scrollLeft,
@@ -458,7 +466,6 @@ export const Swiper = ({
 			slidesWrapperEl.scrollLeft = (scrollLeft - width) * dir;
 		}
 		// slidesWrapperEl.style.scrollBehavior = 'smooth';
-		setDomMutationInProgress(false);
 	}, [currIndex]);
 
 	useEffect(() => {
@@ -488,10 +495,12 @@ export const Swiper = ({
 
 		return isLeft
 			? slidesWrapperEl.scrollLeft > 0
-			: slideRefs.current[
-					slideRefs.current.length - 1
-			  ]?.getBoundingClientRect()?.right -
-					slidesWrapperEl?.getBoundingClientRect()?.right >
+			: Math.ceil(
+					slideRefs.current[
+						slideRefs.current.length - 1
+					]?.getBoundingClientRect()?.right,
+			  ) -
+					Math.ceil(slidesWrapperEl?.getBoundingClientRect()?.right) >
 					0;
 	};
 
@@ -519,6 +528,7 @@ export const Swiper = ({
 				rtl={rtlEnabled}
 				ref={slidesWrapperRef as any}
 				enableSnapScrolling={!isCustomScrollingInProgress}
+				style={swiperWidth ? { ...{ width: swiperWidth } } : {}}
 			>
 				{children.map((child, i) => (
 					<Slide
