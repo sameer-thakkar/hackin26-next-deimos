@@ -27,8 +27,10 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
+	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
+	PRODUCT_LIST_LIMIT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -89,7 +91,7 @@ HomePage.getInitialProps = async ({
 			fetchCollections({
 				cityCode: GLOBAL_CITY_CODE,
 				lang,
-				limit: 20,
+				limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
 			}),
 		),
 		store.dispatch(
@@ -102,6 +104,7 @@ HomePage.getInitialProps = async ({
 				lang,
 				req,
 				tag: GLOBAL_HEADOUT_PICKS_TAG,
+				limit: PRODUCT_LIST_LIMIT.DEFAULT,
 			}),
 		),
 	]);

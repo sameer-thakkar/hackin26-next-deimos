@@ -37,8 +37,10 @@ import {
 	ALL_SUB_CATEGORIES,
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	COLLECTION_PAGE_SECTIONS,
+	COLLECTIONS_LIMIT,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
+	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -663,4 +665,15 @@ export const doesCollectionHavePinnedCards = (collectionInfo: any) => {
 	return !!collectionSectionProductMap?.[
 		COLLECTION_PAGE_SECTIONS.PINNED_CARDS
 	]?.tourGroupIds?.length;
+};
+
+export const getCollectionLimit = (currentPage: string) => {
+	switch (currentPage) {
+		case PAGE_TYPE.HOME:
+			return COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE;
+		case PAGE_TYPE.PLACES_TO_VISIT:
+			return COLLECTIONS_LIMIT.PLACES_TO_VISIT;
+		default:
+			return COLLECTIONS_LIMIT.DEFAULT;
+	}
 };

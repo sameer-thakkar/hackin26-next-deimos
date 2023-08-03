@@ -12,4 +12,5 @@ export type TReduxStateProps = {
 	collectionsMap: Array<Object>;
 	collectionIds: Array<string>;
 	activeModal: string;
+	currentPage: string;
 };

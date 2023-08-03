@@ -26,6 +26,7 @@ import {
 } from 'Utils/analytics';
 import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getDetailedCityData } from 'Utils/cityUtils';
+import { getCollectionLimit } from 'Utils/collectionsUtils';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
@@ -36,6 +37,7 @@ import {
 	getCollectionsMap,
 	getCurrentCity,
 	getCurrentLanguageCode,
+	getCurrentPage,
 } from 'Utils/stateUtils';
 
 import { fetchCollections } from 'Thunks/collections';
@@ -82,6 +84,7 @@ const UniversalSearch = ({
 		collectionsMap,
 		collectionIds,
 		activeModal,
+		currentPage,
 	}: TReduxStateProps = useSelector(state => ({
 		citiesMap: getCitiesMap(state),
 		closeByCityCodes: getCloseByCityCodes(state),
@@ -90,6 +93,7 @@ const UniversalSearch = ({
 		collectionsMap: getCollectionsMap(state),
 		collectionIds: getAllCollectionIds(state) || [],
 		activeModal: getActiveModal(state),
+		currentPage: getCurrentPage(state),
 	}));
 	const dispatch = useDispatch();
 
@@ -219,6 +223,7 @@ const UniversalSearch = ({
 				lang,
 				cityCode: currentCityCode,
 				includeChildCollection: true,
+				limit: getCollectionLimit(currentPage),
 			}),
 		);
 	}, [currentCity?.cityCode, dispatch, lang]);

@@ -2006,3 +2006,13 @@ export const F1_EXPERIENCE_DATE_MAP = {
 };
 
 export const UAE_COUNTRY_CODE = 'ae';
+
+export const COLLECTIONS_LIMIT = {
+	PLACES_TO_VISIT: 100,
+	GLOBAL_HOMEPAGE: 30,
+	DEFAULT: 20,
+};
+
+export const PRODUCT_LIST_LIMIT = {
+	DEFAULT: 30,
+};

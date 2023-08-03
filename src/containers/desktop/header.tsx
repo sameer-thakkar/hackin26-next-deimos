@@ -23,6 +23,7 @@ import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
 import {
+	getCollectionLimit,
 	getCollectionUrlAsPath,
 	getCollectionUrlHref,
 	getTopCollectionCardInfoByCityCode,
@@ -515,7 +516,7 @@ class HeaderElements extends React.Component<
 		onFetchCollections({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
 			lang: paramLang,
-			limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
+			limit: getCollectionLimit(currentPage!),
 		});
 		const elem = this.selfRef.current;
 		if (!isServer()) {
@@ -587,7 +588,7 @@ class HeaderElements extends React.Component<
 			onFetchCollections({
 				cityCode: currentCityCode,
 				lang: paramLang,
-				limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
+				limit: getCollectionLimit(currentPage!),
 			});
 		}
 		if (
