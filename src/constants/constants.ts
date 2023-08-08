@@ -2006,8 +2006,6 @@ export const F1_EXPERIENCE_DATE_MAP = {
 	'23520': '2023-07-30',
 };
 
-export const UAE_COUNTRY_CODE = 'ae';
-
 export const COLLECTIONS_LIMIT = {
 	PLACES_TO_VISIT: 100,
 	GLOBAL_HOMEPAGE: 30,

@@ -15,7 +15,6 @@ import {
 	FLEXIBLE_START_TIME,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
-	UAE_COUNTRY_CODE,
 	UserProfileTypes,
 } from 'Constants/constants';
 
@@ -23,7 +22,7 @@ import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
 import { fromEntries, getDecodedUrlSlugs } from './gen';
-import { getUserCountryCode, getUserProfileType } from './stateUtils';
+import { getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
@@ -58,14 +57,6 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
-	if (typeof window !== 'undefined') {
-		const host = window.location.host;
-		// use domain.com/api/... APIs on client side for all users from UAE
-		if (getUserCountryCode(state).toLowerCase() === UAE_COUNTRY_CODE) {
-			return `https://${host}`;
-		}
-	}
-
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 

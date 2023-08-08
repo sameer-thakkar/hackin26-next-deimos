@@ -1,12 +1,10 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import NextFutureImage from 'next/future/image';
 
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 import { logClientMessages } from 'Utils/logUtils';
-import { getHost, getUserCountryCode } from 'Utils/stateUtils';
 
-import { UAE_COUNTRY_CODE } from 'Constants/constants';
+import { ERROR_MESSAGES } from 'Constants/constants';
 
 import { CustomImageProps } from './interface';
 import {
@@ -33,24 +31,9 @@ const Image: React.FC<CustomImageProps> = ({
 	const sanitizedUrl = sanitiseImageUrl({
 		url: (src as string) || FALLBACK_IMG_URL,
 	});
-	const countryCode = useSelector(state => {
-		return getUserCountryCode(state).toLowerCase();
-	});
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;
-
-	// use imgix domains for all users from UAE
-	if (countryCode === UAE_COUNTRY_CODE) {
-		finalUrl = finalUrl?.replace(
-			'cdn-imgix.headout.com',
-			'headout-images.imgix.net',
-		);
-		finalUrl = finalUrl?.replace(
-			'cdn-imgix-open.headout.com',
-			'headout-open.imgix.net',
-		);
-	}
 	// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
 	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density, fit });
 	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);

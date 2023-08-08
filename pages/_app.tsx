@@ -112,11 +112,7 @@ import { setUserAgent } from 'Actions/device';
 import { changeLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 import { setServerPageStatus } from 'Actions/serverStatus';
-import {
-	changeUserProfileType,
-	setSandboxID,
-	setUserCountry,
-} from 'Actions/user';
+import { changeUserProfileType, setSandboxID } from 'Actions/user';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -1048,7 +1044,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				deviceType,
 			}),
 		);
-		store.dispatch(setUserCountry({ countryCode }));
 	}
 	// lang set in url slug takes precedence over cookie value
 	// as cookie gets set *after* the user has manually changed language

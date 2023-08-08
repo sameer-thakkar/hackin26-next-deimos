@@ -56,8 +56,3 @@ export const setSandboxID = ({ hsid }) => ({
 	type: ActionTypes.SET_SANDBOX_ID,
 	hsid,
 });
-
-export const setUserCountry = ({ countryCode }: { countryCode: string }) => ({
-	type: ActionTypes.SET_USER_COUNTRY,
-	countryCode,
-});

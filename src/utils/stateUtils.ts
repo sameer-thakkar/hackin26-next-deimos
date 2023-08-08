@@ -666,8 +666,6 @@ export const getIsProductFetching = (state: any, id: number | null) => {
 
 	return Boolean(state?.productStore?.status?.isFetching?.byId[id]);
 };
-export const getUserCountryCode = (state: any) =>
-	state?.user?.countryCode || '';
 
 export const getTravelerMedia = (state: any, tgid: number) => {
 	const key = tgid.toString();
