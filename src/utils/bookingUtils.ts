@@ -1,4 +1,5 @@
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
@@ -57,6 +58,7 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
+	SENTRY_TAGS,
 	THREE_DS_REDIRECT_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
@@ -1525,7 +1527,12 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 		});
 		const result = await fingerprint.get({ extendedResult });
 		return result;
-	} catch (e) {
+	} catch (error) {
+		sendLogToSentry(error, {
+			tags: {
+				exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
+			},
+		});
 		return null;
 	}
 };
