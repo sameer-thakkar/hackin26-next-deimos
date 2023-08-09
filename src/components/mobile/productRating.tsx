@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import { COLORS } from '@headout/fresh-aer';
+
 /* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
@@ -20,7 +22,7 @@ const RatingWrapper = styled.div`
 		font-weight: 500;
 		font-size: 1.5rem;
 
-		color: ${colors.CANDY_PINK_1};
+		color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	}
 
 	svg {

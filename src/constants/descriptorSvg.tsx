@@ -176,8 +176,8 @@ export const StarIcon = (props: any) => (
 	>
 		<path
 			d='M14.2917 2.97498L17.8967 10.2783L25.9583 11.4566L20.125 17.1383L21.5017 25.165L14.2917 21.3733L7.08167 25.165L8.45833 17.1383L2.625 11.4566L10.6867 10.2783L14.2917 2.97498Z'
-			fill='#FF007A'
-			stroke='#FF007A'
+			fill='#e5006e'
+			stroke='#e5006e'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>

@@ -151,7 +151,7 @@ const HeadingSection = styled.div`
 		}
 
 		.average-rating {
-			color: ${colors.CANDY_PINK};
+			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 			margin: 0 0.4rem 0 0.2rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}

@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -134,7 +135,7 @@ export const L2Booster = styled.div`
 	align-self: center;
 
 	.l2-booster-label {
-		color: ${colors.GREY['88']};
+		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 		white-space: nowrap;
 		overflow: hidden;
@@ -176,7 +177,7 @@ export const ProductRatingContainer = styled.div`
 		margin: 1px 0 0 0.2rem;
 		height: 1.2rem;
 		width: 1.2rem;
-		fill: ${colors.CANDY_PINK};
+		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	}
 `;
 
@@ -189,7 +190,7 @@ export const Ratings = styled.div`
 		display: flex;
 		justify-content: center;
 		align-items: baseline;
-		color: ${colors.CANDY_PINK};
+		color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
 `;
@@ -198,7 +199,7 @@ export const Reviews = styled.span`
 	&.review-count {
 		margin-left: 0.4rem;
 		text-transform: uppercase;
-		color: ${colors.GREY['88']};
+		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;

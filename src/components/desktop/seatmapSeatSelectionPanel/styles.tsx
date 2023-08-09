@@ -124,7 +124,7 @@ export const BottomBar = styled.div<{ hasSeats: boolean; isLoading: boolean }>`
 				font-weight: 300;
 				font-size: 1.2rem;
 				line-height: 16px;
-				color: ${COLORS.GRAY.G4};
+				color: ${COLORS.GRAY.G3};
 				text-decoration: line-through;
 			}
 			.price {

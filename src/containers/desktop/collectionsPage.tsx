@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -171,13 +172,13 @@ const HeadingSection = styled.div`
 			}
 
 			.average-rating {
-				color: ${colors.CANDY_PINK};
+				color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 			}
 
 			.ratings-count {
 				padding-top: 0.2rem;
-				color: ${colors.GREY.G3};
+				color: ${colors.GREY_DS.G3};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 		}

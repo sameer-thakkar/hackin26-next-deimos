@@ -33,7 +33,7 @@ export const StyledBreadCrumb = styled.span`
 	svg.breadcrumb-icon {
 		height: 1rem;
 		margin: 0.3rem 0.8rem 0 0.8rem;
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		@media (max-width: 768px) {
 			height: 0.9rem;
 		}
@@ -41,7 +41,7 @@ export const StyledBreadCrumb = styled.span`
 `;
 
 export const StyledBreadCrumbText = styled.div<{ $underline?: boolean }>`
-	color: ${colors.GREY_DS.G4};
+	color: ${colors.GREY_DS.G3};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	text-decoration: ${({ $underline }) => $underline && 'underline'};
 	&.breadcrumb-ellipsis,
@@ -49,7 +49,7 @@ export const StyledBreadCrumbText = styled.div<{ $underline?: boolean }>`
 		cursor: pointer;
 	}
 	&.breadcrumb-link {
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		text-decoration: ${({ $underline }) => $underline && 'underline'};
 		&:hover {
 			text-decoration: underline;

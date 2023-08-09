@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -32,7 +33,7 @@ const Wrapper = styled.div`
 const RatingsAverage = styled.div`
 	display: flex;
 	align-items: center;
-	color: ${colors.CANDY_PINK};
+	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	font-size: 3.6rem;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	margin-top: -1rem;

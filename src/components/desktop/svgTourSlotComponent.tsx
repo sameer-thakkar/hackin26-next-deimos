@@ -117,7 +117,7 @@ const SvgTourItemContent = styled.div<{
 			.original-price {
 				position: relative;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-				color: ${colors.GREY_DS.G4};
+				color: ${colors.GREY_DS.G3};
 				text-decoration: line-through;
 			}
 

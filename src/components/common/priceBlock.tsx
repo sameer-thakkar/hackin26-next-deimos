@@ -34,7 +34,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 
 	.tour-scratch-price {
 		grid-area: scratch;
-		color: ${colors.GREY['88']};
+		color: ${colors.GREY['66']};
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
 				? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)
@@ -42,7 +42,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 		text-transform: lowercase;
 
 		& > span {
-			color: ${colors.GREY['88']};
+			color: ${colors.GREY['66']};
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 			text-transform: uppercase;
 			text-decoration: line-through;
@@ -68,7 +68,7 @@ const StyledUnavailableTag = styled.div`
 	border-radius: 0.2em;
 	text-transform: uppercase;
 	background: ${colors.GREY.G7};
-	color: ${colors.GREY['88']};
+	color: ${colors.GREY['66']};
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE)};
 `;
 

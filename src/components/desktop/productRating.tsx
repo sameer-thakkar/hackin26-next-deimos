@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -29,7 +30,7 @@ const RatingWrapper = styled.div`
 
 const RatingValue = styled.div`
 	margin-left: 0.8rem;
-	color: ${colors.CANDY_PINK_1};
+	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 

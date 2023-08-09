@@ -85,7 +85,7 @@ const StyledText = styled.p`
 	@media (min-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 	}
-	color: ${colors.GREY_DS.G4};
+	color: ${colors.GREY_DS.G3};
 `;
 const StyledBgBlob = styled.div<{ $color: String }>`
 	position: absolute;

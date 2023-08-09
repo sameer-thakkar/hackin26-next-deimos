@@ -21,7 +21,7 @@ const Container = styled.div`
 	margin-top: 0.1rem;
 
 	@media (max-width: 768px) {
-		color: ${colors.GREY_DS.G4a};
+		color: ${colors.GREY_DS.G3};
 		margin-top: 0.3rem;
 	}
 `;

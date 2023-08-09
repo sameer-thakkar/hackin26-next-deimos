@@ -52,12 +52,12 @@ const TourItemWrapper = styled.div`
 const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 	${({ isAvailable }) => (isAvailable ? `` : `filter: grayscale(1);`)};
 	.tour-scratch-price {
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 	}
 	.tour-price {
 		color: ${({ isAvailable }) =>
-			isAvailable ? colors.GREY_DS.G2 : colors.GREY_DS.G4};
+			isAvailable ? colors.GREY_DS.G2 : colors.GREY_DS.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	}
 `;

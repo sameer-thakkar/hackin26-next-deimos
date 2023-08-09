@@ -363,7 +363,7 @@ const PriceWrapper = styled.div<{ selectionCount?: boolean }>`
 	align-items: end;
 
 	.scratch-price {
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		margin-top: 0.4rem;
 		text-decoration: line-through;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -371,7 +371,7 @@ const PriceWrapper = styled.div<{ selectionCount?: boolean }>`
 
 	.original-price {
 		color: ${({ selectionCount }) =>
-			selectionCount ? colors.GREY_DS.G2 : colors.GREY_DS.G4a};
+			selectionCount ? colors.GREY_DS.G2 : colors.GREY_DS.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)};
 	}
 `;

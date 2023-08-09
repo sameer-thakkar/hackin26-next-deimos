@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
@@ -223,7 +224,7 @@ const ReviewCard = ({
 						<StyledRatingContainer>
 							<Rating
 								value={rating}
-								fillColor={colors.CANDY_PINK}
+								fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
 							/>
 						</StyledRatingContainer>
 					</StyledUserReviewRow>

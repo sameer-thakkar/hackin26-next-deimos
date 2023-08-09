@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 
 import { strings } from '@headout/aqua';
+import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -11,8 +12,6 @@ import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
-
-import colors from 'Static/typography/colors';
 
 import type { TProps } from './interface';
 import {
@@ -114,7 +113,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 								<RatingContainer>
 									<Rating
 										value={rating}
-										fillColor={colors.CANDY_PINK}
+										fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
 									/>
 								</RatingContainer>
 							</ReviewerNameRatingContainer>

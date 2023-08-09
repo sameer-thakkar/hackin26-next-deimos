@@ -17,8 +17,8 @@ export const StarFullSvg = ({
 		>
 			<path
 				d='M8.16667 1.69995L10.2267 5.87328L14.8333 6.54662L11.5 9.79328L12.2867 14.38L8.16667 12.2133L4.04667 14.38L4.83333 9.79328L1.5 6.54662L6.10667 5.87328L8.16667 1.69995Z'
-				fill='#FF007A'
-				stroke='#FF007A'
+				fill='#e5006e'
+				stroke='#e5006e'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
@@ -58,7 +58,7 @@ export const StarEmptySvg = () => {
 		>
 			<path
 				d='M8.16667 1.69995L10.2267 5.87328L14.8333 6.54662L11.5 9.79328L12.2867 14.38L8.16667 12.2133L4.04667 14.38L4.83333 9.79328L1.5 6.54662L6.10667 5.87328L8.16667 1.69995Z'
-				stroke='#FF007A'
+				stroke='#e5006e'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
