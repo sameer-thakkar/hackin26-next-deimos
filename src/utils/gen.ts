@@ -1,5 +1,4 @@
 import Router from 'next/router';
-import { captureException } from '@sentry/nextjs';
 
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 
@@ -247,15 +246,10 @@ export const hashCode = (input: any) => {
 
 /**
  * Combines dest with source with unique constraint
- * @param oldItems array or immutable list that contains the starting items(primitives)
- * @param newItems new array/List of items to be pushed
- * @returns {Array}
+ * fallback to spread operator post upgrading - target > ES2015
  */
-// @ts-expect-error TS(7006): Parameter 'newItems' implicitly has an 'any' type.
-export const combineUnique = (oldItems = [], newItems) => [
-	...oldItems,
-	...newItems,
-];
+export const combineUnique = (oldItems: string[] = [], newItems: string[]) =>
+	Array.from(new Set([...oldItems, ...newItems]));
 
 /**
  * @param start integer
