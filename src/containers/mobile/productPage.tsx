@@ -520,10 +520,10 @@ class ProductPageElements extends ProductPageBase {
 		if (!product) {
 			return;
 		}
-		const { id, reviewsDetails } = product;
+		const { reviewsDetails } = product;
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
-		const userReviews = getReviewsWithImageUrls(id, reviews);
+		const userReviews = getReviewsWithImageUrls(reviews);
 		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const header = (
 			<SimpleHeader
@@ -808,7 +808,7 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo,
 		} = product;
 		const videoUrl = experienceVideo?.url;
-		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
+		const topUserReviews = getReviewsWithImageUrls(topReviews);
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
 		const kFormattedRatingsCount = truncateNumber(ratingsCount);

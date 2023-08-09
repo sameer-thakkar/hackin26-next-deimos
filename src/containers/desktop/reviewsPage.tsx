@@ -90,10 +90,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 		isCalendarOpen: false,
 	};
 
-	userReviews = getReviewsWithImageUrls(
-		this.props.product?.id,
-		this.props.reviews,
-	);
+	userReviews = getReviewsWithImageUrls(this.props.reviews);
 
 	showDateSelector = () => {
 		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });

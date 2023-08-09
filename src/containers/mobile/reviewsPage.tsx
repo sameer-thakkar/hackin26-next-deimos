@@ -54,10 +54,7 @@ const ProductNav = styled.div`
 class ReviewsPageElements extends ReviewsPageBase {
 	constructor(props: any, context: any) {
 		super(props, context);
-		(this as any).userReviews = getReviewsWithImageUrls(
-			props.product?.id,
-			props.reviews,
-		);
+		(this as any).userReviews = getReviewsWithImageUrls(props.reviews);
 	}
 	componentName = 'reviews-page';
 

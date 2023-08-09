@@ -225,7 +225,6 @@ class ProductPageElements extends ProductPageBase {
 		const { product } = this.props;
 		(this as any).address = getAddressAsString(product);
 		(this as any).userReviews = getReviewsWithImageUrls(
-			product?.id,
 			product?.topReviews,
 		);
 	};
@@ -754,7 +753,6 @@ class ProductPageElements extends ProductPageBase {
 											product={product}
 											params={query}
 											userReviews={getReviewsWithImageUrls(
-												product?.id,
 												product?.topReviews,
 											)}
 											averageRating={averageRating}
@@ -880,7 +878,6 @@ class ProductPageElements extends ProductPageBase {
 											product={product}
 											params={query}
 											userReviews={getReviewsWithImageUrls(
-												product?.id,
 												product?.topReviews,
 											)}
 											averageRating={averageRating}

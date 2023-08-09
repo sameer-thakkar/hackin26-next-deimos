@@ -1,40 +1,53 @@
 import dayjs from 'Utils/dayjsUtil';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
-import { DEFAULT_REVIEWER_DP } from 'Constants/constants';
-
+import { hashCode } from './integerUtils';
 import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from './productUtils';
 
-export const getReviewsWithImageUrls = (tgId: any, reviews: any) => {
+/**
+ * Returns reviews with image urls by hashing the reviewer name
+ * if hash is even, selects one of the default DPs
+ * else selects one of the random DPs
+ * @param {Object} reviews - reviews object
+ * @returns reviews with image urls
+ */
+export const getReviewsWithImageUrls = (reviews: any) => {
 	if (!reviews) return null;
 
 	return reviews
 		.filter((review: any) => !!review?.content.length)
-		.map((review: any, index: any) => {
-			// Sets a default DP for 50% of the reviewers
-			if (Math.random() >= 0.5) {
+		.map((review: any) => {
+			// we have images from 1-12 for https://s3.amazonaws.com/headout-open/reviews/reviewAvatars/Avatar_<NUM>.png
+			const { nonCustomerName } = review;
+			const userNameHash = hashCode(nonCustomerName) >> 4;
+
+			if (userNameHash % 2 === 0) {
+				const totalAvatars = 12;
+				const avatarIndex = (userNameHash % totalAvatars) + 1;
+
 				return {
 					...review,
-					reviewerImageUrl: DEFAULT_REVIEWER_DP,
+					reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/reviewAvatars/Avatar_${avatarIndex}.png`,
 				};
 			}
 
 			// we have images from 1-200 for https://cdn-s3-open.headout.com/reviews/<NUM>.jpg
-			const n = ((tgId + index) % 200) + 1;
+			const totalAvatars = 200;
+			const avatarIndex = (userNameHash % totalAvatars) + 1;
 
 			return {
 				...review,
-				reviewerImageUrl: `https://cdn-s3-open.headout.com/reviews/${n}.jpg`,
+				reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/${avatarIndex}.jpg`,
 			};
 		});
 };
 
 export const getRandomImage = (index: number) => {
 	const n = (index % 200) + 1;
-	return `https://cdn-s3-open.headout.com/reviews/${n}.jpg`;
+	return `https://cdn-imgix-open.headout.com/reviews/${n}.jpg`;
 };
 
 export const getReviewsCount = (reviews: any) => {
