@@ -9,16 +9,13 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
+import { getCurrentCityCode } from 'Utils/stateUtils';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
-	HSID_DEFAULT_VALUE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const ConfirmationPageWrapper = styled.div`
@@ -31,12 +28,9 @@ const ConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
 	const isMobile = !PlatformUtils.isDesktop();
-	const hsid = useSelector(state => getSandboxID(state));
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
 
 	const [multiCityVariant, setMultiCityVariant] = useState('');
-	const [isMultiCityExperimentTracked, setIsMultiCityExperimentTracked] =
-		useState<boolean>(false);
 
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -47,36 +41,23 @@ const ConfirmationPage = () => {
 	}, []);
 
 	useEffect(() => {
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			isMultiCityExperimentTracked
-		) {
-			return;
-		}
+		if (isMobile) return;
 
 		const overrideToTreatmentFlow =
 			cookies.get()[COOKIE.SANDBOX_ID] === 'nearby_city_treatment';
-		if (overrideToTreatmentFlow) {
-			setMultiCityVariant('Treatment');
-			return;
-		}
 
 		if (
-			currentCityCode &&
-			CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES.includes(currentCityCode)
+			(currentCityCode &&
+				CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES.includes(
+					currentCityCode,
+				)) ||
+			overrideToTreatmentFlow
 		) {
-			setMultiCityVariant(
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.MULTI_CITIES_CONFIRMATION,
-					hsid,
-				),
-			);
-			setIsMultiCityExperimentTracked(true);
+			setMultiCityVariant('Treatment');
 		}
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [hsid, currentCityCode]);
+	}, [currentCityCode]);
 
 	return (
 		<ConfirmationPageWrapper>
