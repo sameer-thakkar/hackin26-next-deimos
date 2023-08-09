@@ -51,7 +51,7 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 			<LogoWrapper className='main-logo-wrapper'>
 				<Image
 					src={logoUrl}
-					alt='logo'
+					alt='Headout logo with blimp'
 					className={logoClassNames}
 					useImg
 					priority

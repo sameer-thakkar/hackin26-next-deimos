@@ -51,7 +51,6 @@ import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
-	DOCUMENT_READY_STATES,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	SEARCH_LOCATION,
@@ -63,7 +62,7 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
-const StyledMobileHeader = styled.div<{
+const StyledMobileHeader = styled.header<{
 	$transparentBg?: boolean;
 	currentPage?: any;
 }>`

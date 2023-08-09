@@ -66,7 +66,7 @@ const CarouselContainer = styled.div<{
 	`}
 `;
 
-const CarouselInnerWrapper = styled.div`
+const CarouselInnerWrapper = styled.ul`
 	display: inline-flex;
 	position: relative;
 	width: 100%;
@@ -80,6 +80,7 @@ interface Props {
 	isSubCategoryCarousel?: boolean;
 	scrollAllInView?: boolean;
 	trackMovement?: boolean;
+	innerWrapperProps?: object;
 }
 
 const DynamicWidthContentCarousel = ({
@@ -89,8 +90,9 @@ const DynamicWidthContentCarousel = ({
 	isSubCategoryCarousel,
 	scrollAllInView,
 	trackMovement,
+	innerWrapperProps,
 }: Props) => {
-	const target = useRef<HTMLDivElement>(null);
+	const target = useRef<HTMLUListElement>(null);
 
 	const [hidePrevArrow, setHidePrevArrow] = React.useState(true);
 	const [hideNextArrow, setHideNextArrow] = React.useState(false);
@@ -264,6 +266,7 @@ const DynamicWidthContentCarousel = ({
 				<CarouselInnerWrapper
 					ref={target}
 					className={innerWrapperClassName}
+					{...innerWrapperProps}
 				>
 					{children}
 				</CarouselInnerWrapper>

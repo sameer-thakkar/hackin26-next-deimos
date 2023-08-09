@@ -78,7 +78,6 @@ const SubCategoryCardContainer = styled.div<{ svgUrl?: string }>`
 	padding: 1.1rem 1.5rem;
 	border-radius: 0.4rem;
 	background: ${colors.WHITE};
-	margin-right: 1.2rem;
 	cursor: pointer;
 
 	.sub-category-name {
@@ -108,6 +107,14 @@ const SubCategoryCardContainer = styled.div<{ svgUrl?: string }>`
 			background-color: ${colors.PURPS};
 		}
 	}
+
+	&:focus {
+		background: ${colors.GREY.E2};
+	}
+`;
+
+const LinkContainer = styled.li`
+	margin-right: 1.2rem;
 
 	&:last-child {
 		margin-right: 0;
@@ -157,18 +164,22 @@ class SubCategoryCarouselElement extends React.Component<
 					: id === ALL_SUB_CATEGORIES,
 			});
 			return (
-				<Link href={as} key={id} passHref>
-					<SubCategoryCardContainer
-						className={subCategoryCardClass}
-						as={'a'}
-						svgUrl={getCategoryIconUrl({ entityId: id })}
-					>
-						{id !== ALL_SUB_CATEGORIES && (
-							<div className={'sub-category-icon-wrapper'} />
-						)}
-						<LSpan className={'sub-category-name'}>{name}</LSpan>
-					</SubCategoryCardContainer>
-				</Link>
+				<LinkContainer>
+					<Link href={as} key={id} passHref>
+						<SubCategoryCardContainer
+							className={subCategoryCardClass}
+							as={'a'}
+							svgUrl={getCategoryIconUrl({ entityId: id })}
+						>
+							{id !== ALL_SUB_CATEGORIES && (
+								<div className={'sub-category-icon-wrapper'} />
+							)}
+							<LSpan className={'sub-category-name'}>
+								{name}
+							</LSpan>
+						</SubCategoryCardContainer>
+					</Link>
+				</LinkContainer>
 			);
 		});
 		const settings = {

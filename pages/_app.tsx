@@ -139,6 +139,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
+import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -715,6 +716,7 @@ class AppElements extends App {
 			>
 				<Provider store={store}>
 					{this.getLanguageBasedGlobalStyling(lang)}
+					<GlobalFocusStyle />
 					<Head>
 						{PlatformUtils.isDesktop() ? null : (
 							<meta
@@ -769,7 +771,7 @@ class AppElements extends App {
 						<StickyBanner location={location} />
 
 						<Conditional if={showComponent && pageLoaded}>
-							<div
+							<main
 								key='content-main'
 								className={
 									PlatformUtils.isDesktop()
@@ -786,7 +788,7 @@ class AppElements extends App {
 										this.setFetchNearbyCities()
 									}
 								/>
-							</div>
+							</main>
 						</Conditional>
 
 						<Conditional if={!showComponent && serverStatusCode}>

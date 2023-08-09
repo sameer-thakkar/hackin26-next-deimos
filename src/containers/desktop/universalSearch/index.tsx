@@ -53,6 +53,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { TProps, TReduxStateProps } from './interface';
 import {
 	ModalOverlay,
+	SearchInput,
 	SearchResultLinks,
 	StyledUniversalSearchStrip,
 	StyledUniversalSearchWrapper,
@@ -265,6 +266,10 @@ const UniversalSearch = ({
 				const currentDropdownItem = getDropdownItem(hoveredItem);
 				currentDropdownItem?.click();
 			}
+		} else if (key === 'Escape' || key === 'Tab') {
+			onSearchFocusOut();
+		} else {
+			handleSearchFocus();
 		}
 
 		setHoveredItem(newHoveredItem);
@@ -313,7 +318,7 @@ const UniversalSearch = ({
 						itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 					/>
 				</Conditional>
-				<input
+				<SearchInput
 					id={UNIVERSAL_SEARCH_ID}
 					type='search'
 					autoComplete='off'
@@ -323,6 +328,7 @@ const UniversalSearch = ({
 					onKeyDown={handleKeyBoardKeys}
 					onMouseEnter={handleCloseByCities}
 					ref={inputRef}
+					aria-label={strings.CITY_SEARCH_PAGE.HEADING}
 				/>
 				<RenderOneOf
 					positionalConditions={[

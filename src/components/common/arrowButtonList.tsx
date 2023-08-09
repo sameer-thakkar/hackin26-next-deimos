@@ -93,6 +93,9 @@ const ArrowButtonList = ({
 					icon={icon}
 					className='prev-button'
 					flatArrows={flatArrows}
+					aria={{
+						label: 'Previous',
+					}}
 				/>
 			</ArrowButtonWrapper>
 		</Conditional>
@@ -108,6 +111,9 @@ const ArrowButtonList = ({
 					icon={icon}
 					className='next-button'
 					flatArrows={flatArrows}
+					aria={{
+						label: 'Next',
+					}}
 				/>
 			</ArrowButtonWrapper>
 		</Conditional>

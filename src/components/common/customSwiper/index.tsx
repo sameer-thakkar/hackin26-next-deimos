@@ -574,6 +574,7 @@ export const Swiper = ({
 					size={nextPrevControlDimension}
 					posX={getNextPrevPos('X')}
 					posY={getNextPrevPos('Y')}
+					aria-label='Previous slide'
 				>
 					<LeftArrowSvg />
 				</ArrowButton>
@@ -585,6 +586,7 @@ export const Swiper = ({
 					size={nextPrevControlDimension}
 					posX={getNextPrevPos('X')}
 					posY={getNextPrevPos('Y')}
+					aria-label='Next slide'
 				>
 					<RightArrowSvg />
 				</ArrowButton>

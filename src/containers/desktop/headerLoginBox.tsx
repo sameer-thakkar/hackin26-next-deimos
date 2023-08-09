@@ -62,6 +62,10 @@ const HeaderLoginBoxWrapper = styled.div`
 	display: flex;
 	align-items: center;
 
+	&:focus {
+		outline: auto;
+	}
+
 	.login-text {
 		cursor: pointer;
 		display: flex;
@@ -224,9 +228,9 @@ const HeaderLogin = ({
 			tertiaryButton={tertiaryButton}
 			className='header-login-box-wrapper'
 		>
-			<div className='login-text' onClick={handleSignInButtonClick}>
+			<button className='login-text' onClick={handleSignInButtonClick}>
 				<span className='login-text-span'>{strings.CMN_SIGN_IN}</span>
-			</div>
+			</button>
 		</HeaderLoginBoxWrapper>
 	) : (
 		<LoadingDots />

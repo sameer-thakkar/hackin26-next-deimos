@@ -86,7 +86,7 @@ const CollectionName = styled.div`
 `;
 
 const CollectionPrice = styled.div`
-	margin-top: 0.4em;
+	margin: 0.4em 0;
 
 	.collection-price {
 		color: ${colors.GREY['66']};

@@ -69,7 +69,7 @@ const StyledLogo = styled.div<{ $color: string }>`
 		margin-bottom: 1.6rem;
 	}
 `;
-const StyledTitle = styled.h3`
+const StyledTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 	color: ${colors.GREY_DS.G2};
 	margin-bottom: 0.4rem;
@@ -152,65 +152,43 @@ const WhyHeadoutSection = () => {
 		(lottieWebAnimations.current[index] as any)?.play();
 	const stopAnimation = (index: any) => () =>
 		(lottieWebAnimations.current[index] as any)?.stop();
+	const globalPerks: { title: string; text: string }[] = [
+		{
+			title: strings.LESS_IS_MORE_TITLE,
+			text: strings.LESS_IS_MORE_TEXT,
+		},
+		{
+			title: strings.GREED_IS_GOOD_TITLE,
+			text: strings.GREED_IS_GOOD_TEXT,
+		},
+		{
+			title: strings.WE_DONT_JUDGE_TITLE,
+			text: strings.WE_DONT_JUDGE_TEXT,
+		},
+		{
+			title: strings.NO_PAIN_ONLY_GAIN_TITLE,
+			text: strings.NO_PAIN_ONLY_GAIN_TEXT,
+		},
+	];
 
 	return (
 		<StyledContainer ref={lottieContainerRef}>
-			<StyledSectionItem
-				onMouseOver={playAnimation(0)}
-				onMouseLeave={stopAnimation(0)}
-				onTouchStart={playAnimation(0)}
-			>
-				<StyledLogo $color={WHY_HEADOUT_LIST_DATA[0].color} />
-				<StyledTitle className={'block'}>
-					{strings.LESS_IS_MORE_TITLE}
-				</StyledTitle>
-				<StyledText className={'block'}>
-					{strings.LESS_IS_MORE_TEXT}
-				</StyledText>
-				<StyledBgBlob $color={WHY_HEADOUT_LIST_DATA[0].color} />
-			</StyledSectionItem>
-			<StyledSectionItem
-				onMouseOver={playAnimation(1)}
-				onMouseLeave={stopAnimation(1)}
-				onTouchStart={playAnimation(1)}
-			>
-				<StyledLogo $color={WHY_HEADOUT_LIST_DATA[1].color} />
-				<StyledTitle className={'block'}>
-					{strings.GREED_IS_GOOD_TITLE}
-				</StyledTitle>
-				<StyledText className={'block'}>
-					{strings.GREED_IS_GOOD_TEXT}
-				</StyledText>
-				<StyledBgBlob $color={WHY_HEADOUT_LIST_DATA[1].color} />
-			</StyledSectionItem>
-			<StyledSectionItem
-				onMouseOver={playAnimation(2)}
-				onMouseLeave={stopAnimation(2)}
-				onTouchStart={playAnimation(2)}
-			>
-				<StyledLogo $color={WHY_HEADOUT_LIST_DATA[2].color} />
-				<StyledTitle className={'block'}>
-					{strings.WE_DONT_JUDGE_TITLE}
-				</StyledTitle>
-				<StyledText className={'block'}>
-					{strings.WE_DONT_JUDGE_TEXT}
-				</StyledText>
-				<StyledBgBlob $color={WHY_HEADOUT_LIST_DATA[2].color} />
-			</StyledSectionItem>
-			<StyledSectionItem
-				onMouseOver={playAnimation(3)}
-				onMouseLeave={stopAnimation(3)}
-				onTouchStart={playAnimation(3)}
-			>
-				<StyledLogo $color={WHY_HEADOUT_LIST_DATA[3].color} />
-				<StyledTitle className={'block'}>
-					{strings.NO_PAIN_ONLY_GAIN_TITLE}
-				</StyledTitle>
-				<StyledText className={'block'}>
-					{strings.NO_PAIN_ONLY_GAIN_TEXT}
-				</StyledText>
-				<StyledBgBlob $color={WHY_HEADOUT_LIST_DATA[3].color} />
-			</StyledSectionItem>
+			{globalPerks.map(({ title, text }, index) => (
+				<StyledSectionItem
+					onMouseOver={playAnimation(index)}
+					onMouseLeave={stopAnimation(index)}
+					onTouchStart={playAnimation(index)}
+					key={index}
+				>
+					<StyledLogo
+						$color={WHY_HEADOUT_LIST_DATA[index].color}
+						role='none'
+					/>
+					<StyledTitle className={'block'}>{title}</StyledTitle>
+					<StyledText className={'block'}>{text}</StyledText>
+					<StyledBgBlob $color={WHY_HEADOUT_LIST_DATA[index].color} />
+				</StyledSectionItem>
+			))}
 		</StyledContainer>
 	);
 };

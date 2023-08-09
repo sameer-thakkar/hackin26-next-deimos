@@ -194,6 +194,9 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 							"The world's best experiences curated just for you.",
 					}}
 					responsive={true}
+					aria={{
+						label: 'Various cities and experiences showcase',
+					}}
 				/>
 			</StyledVideoContainer>
 			<StyledOverlay />

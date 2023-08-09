@@ -95,12 +95,37 @@ const WhyHeadoutStrip = ({
 
 	const getSvg = (svg: any) => {
 		if (svg === 'happy-customers-mobile')
-			return <HappyCustomersMobile className='block-svg' />;
+			return (
+				<HappyCustomersMobile
+					className='block-svg'
+					aria-label='Happy customers icon'
+					role='img'
+				/>
+			);
 		else if (svg === 'trustpilot-logo-mobile')
-			return <TrustPilotLogoMobile className='block-svg' />;
+			return (
+				<TrustPilotLogoMobile
+					className='block-svg'
+					aria-label='Trustpilot logo'
+					role='img'
+				/>
+			);
 		else if (svg === 'feature-media-mobile')
-			return <FeatureMediaMobile className='block-svg' />;
-		else return <CustomerSupportMobile className='block-svg' />;
+			return (
+				<FeatureMediaMobile
+					className='block-svg'
+					aria-label='TechCrunch and Apple logo'
+					role='img'
+				/>
+			);
+		else
+			return (
+				<CustomerSupportMobile
+					className='block-svg'
+					aria-label='24x7 Help Center icon'
+					role='img'
+				/>
+			);
 	};
 
 	const getWhyBlock = (svg: any, title: any, description: any) => (

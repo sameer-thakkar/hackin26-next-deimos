@@ -295,6 +295,7 @@ const UniversalSearch = ({
 							onBlur={handleSearchBlur}
 							onKeyDown={handleKeyDown}
 							ref={inputRef}
+							aria-label={strings.CITY_SEARCH_PAGE.HEADING_MOBILE}
 						/>
 					</SearchInputContainer>
 

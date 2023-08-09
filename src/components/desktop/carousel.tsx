@@ -64,7 +64,7 @@ const modalCarouselArrow = css`
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 `;
 
-export const ArrowButton = styled.div<{
+export const ArrowButton = styled.button<{
 	left?: boolean;
 	size?: string;
 	posX?: string;

@@ -33,6 +33,7 @@ const SearchResultLinks = styled.a`
 		margin: 0.4rem 0;
 		padding: 0.8rem 1.6rem;
 
+		&:focus,
 		&:hover,
 		&.hovered {
 			background: ${colors.GREY['F8']};

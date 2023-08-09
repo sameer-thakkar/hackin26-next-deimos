@@ -92,7 +92,7 @@ export const HorizontalTabSection = styled.div`
 	}
 `;
 
-export const TabSectionMobile = styled.div`
+export const TabSectionMobile = styled.ul`
 	width: 100%;
 	position: relative;
 	overflow-x: auto;
@@ -116,12 +116,12 @@ export const CategorySubCategoryIcon = styled.div<{
 	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
 	height: 2rem;
 	width: 2rem;
-	margin-right: ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem;
+	margin: 2px ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 2px 2px;
 
 	@media (max-width: 768px) {
 		height: 1.6rem;
 		width: 1.6rem;
-		margin-right: 0.8rem;
+		margin: 2px 0.8rem 2px 2px;
 	}
 `;
 
@@ -157,7 +157,6 @@ export const SubCategory = styled.a`
 	flex-wrap: nowrap;
 	align-items: center;
 	justify-content: center;
-	transition: all 0.7s ease;
 	height: 2rem;
 	max-width: calc((120rem - 2.4rem * 3) / 4);
 	cursor: pointer;
@@ -198,7 +197,7 @@ export const SubCategory = styled.a`
 	}
 `;
 
-export const Tab = styled.div<{ $isActive: boolean }>`
+export const Tab = styled.li<{ $isActive: boolean }>`
 	z-index: 1;
 	display: flex;
 	flex-direction: row;
@@ -207,26 +206,23 @@ export const Tab = styled.div<{ $isActive: boolean }>`
 	justify-content: center;
 	cursor: pointer;
 	transition: all 0.7s ease;
-	padding-bottom: 1.2rem;
 	position: relative;
+	&:not(:last-child) {
+		padding-right: 2.8rem;
+	}
 
-	border-bottom: ${({ $isActive }) =>
-		$isActive
-			? `.15rem solid ${colors.BRAND_COLORS.PURPS}`
-			: `.15rem solid ${colors.GREY_DS.G6}`};
+	border-bottom: 0.15rem solid ${colors.GREY_DS.G6};
 
 	.categoryText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		flex: 1;
 		width: max-content;
 		color: ${({ $isActive }) => $isActive && colors.BRAND_COLORS.PURPS};
+		margin: 2px;
 	}
 
 	@media (max-width: 768px) {
-		border-bottom: ${({ $isActive }) =>
-			$isActive
-				? `.1rem solid ${colors.BRAND_COLORS.PURPS}`
-				: `.1rem solid ${colors.GREY_DS.G6}`};
+		border-bottom: 0.1rem solid ${colors.GREY_DS.G6};
 
 		.categoryText {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -234,13 +230,26 @@ export const Tab = styled.div<{ $isActive: boolean }>`
 	}
 `;
 
-export const Spacer = styled.div`
+export const TabContentContainer = styled.button`
+	min-height: 3.35rem;
+	display: flex;
 	position: relative;
-	bottom: 100%;
-	min-width: 2.8rem;
-	border-bottom: 0.15rem solid ${colors.GREY_DS.G6};
+	height: 100%;
+
+	&:focus-visible {
+		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS} !important;
+		outline-offset: -0.2rem;
+	}
+`;
+
+export const TabHighlight = styled.div`
+	position: absolute;
+	width: 100%;
+	border-bottom: 0.15rem solid ${colors.BRAND_COLORS.PURPS};
+	bottom: -0.15rem;
 
 	@media (max-width: 768px) {
-		border-bottom: 0.1rem solid ${colors.GREY_DS.G6};
+		bottom: -0.1rem;
+		border-bottom: 0.1rem solid ${colors.BRAND_COLORS.PURPS};
 	}
 `;

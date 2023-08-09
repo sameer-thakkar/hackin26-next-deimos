@@ -181,6 +181,9 @@ const ScrollableCardList = ({
 					disabled={hidePrev}
 					className='prev-button'
 					flatArrows={flatArrows}
+					aria={{
+						label: 'Previous slide',
+					}}
 				/>
 				<ArrowButton
 					onClick={onNext}
@@ -188,8 +191,10 @@ const ScrollableCardList = ({
 					disabled={hideNext}
 					className='next-button'
 					flatArrows={flatArrows}
+					aria={{
+						label: 'Next slide',
+					}}
 				/>
-
 				{sliderContent}
 			</SliderWrapper>
 		) : (

@@ -5,13 +5,13 @@ import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAn
 import {
 	CategorySubCategoryIcon,
 	HorizontalTabSection,
-	Spacer,
 	SubCategoriesContainer,
 	SubCategory,
 	Tab,
+	TabContentContainer,
+	TabHighlight,
 	TabSectionMobile,
 } from 'Components/common/categoriesAndSubCategories/style';
-import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
@@ -20,6 +20,8 @@ import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
+
+import Conditional from '../conditional';
 
 const CategoriesAndSubCategories = forwardRef<
 	HTMLDivElement,
@@ -47,7 +49,7 @@ const CategoriesAndSubCategories = forwardRef<
 		const getCategoryTabs = () =>
 			categoriesAndSubcategories &&
 			Array.from(categoriesAndSubcategories.values()).map(
-				({ entityDetails }, index, array) => {
+				({ entityDetails }) => {
 					const { id, name, actualName } = entityDetails;
 					const svgUrl = getCategoryIconUrl({
 						entityId: id,
@@ -60,7 +62,7 @@ const CategoriesAndSubCategories = forwardRef<
 								city,
 						  )
 						: name;
-					const onClick: MouseEventHandler<HTMLDivElement> = e => {
+					const onClick: MouseEventHandler<HTMLLIElement> = e => {
 						trackClickCategory(actualName);
 						changeActiveCategory(id);
 						e.currentTarget.scrollIntoView({
@@ -71,24 +73,26 @@ const CategoriesAndSubCategories = forwardRef<
 					};
 
 					return (
-						<>
-							<Tab
-								$isActive={activeCategory === id}
-								onClick={onClick}
-								title={title}
-							>
+						<Tab
+							$isActive={activeCategory === id}
+							onClick={onClick}
+							role='tab'
+							aria-selected={
+								activeCategory === id ? 'true' : 'false'
+							}
+						>
+							<TabContentContainer>
 								<CategorySubCategoryIcon
 									$isActive={activeCategory === id}
 									$svgUrl={svgUrl}
 									$isCategory
 								/>
-								<span className='categoryText'>{name}</span>
-							</Tab>
-
-							<Conditional if={index < array.length - 1}>
-								<Spacer />
-							</Conditional>
-						</>
+								<span className='categoryText'>{title}</span>
+								<Conditional if={activeCategory === id}>
+									<TabHighlight />
+								</Conditional>
+							</TabContentContainer>
+						</Tab>
 					);
 				},
 			);
@@ -101,8 +105,16 @@ const CategoriesAndSubCategories = forwardRef<
 					positionalConditions={[isMobile, !isMobile]}
 					noDefault
 				>
-					<TabSectionMobile>{getCategoryTabs()}</TabSectionMobile>
-					<DynamicWidthContentCarousel scrollAllInView trackMovement>
+					<TabSectionMobile role='tablist'>
+						{getCategoryTabs()}
+					</TabSectionMobile>
+					<DynamicWidthContentCarousel
+						scrollAllInView
+						trackMovement
+						innerWrapperProps={{
+							role: 'tablist',
+						}}
+					>
 						{getCategoryTabs()}
 					</DynamicWidthContentCarousel>
 				</RenderOneOf>
@@ -167,9 +179,6 @@ const CategoriesAndSubCategories = forwardRef<
 														passHref
 													>
 														<SubCategory
-															title={
-																subCategoryText
-															}
 															onClick={() =>
 																// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 																trackClick({
@@ -194,7 +203,6 @@ const CategoriesAndSubCategories = forwardRef<
 									{/* @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message */}
 									<Link href={href} as={as} passHref>
 										<SubCategory
-											title={viewAllText}
 											onClick={() =>
 												// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 												trackClick({ name: actualName })

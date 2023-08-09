@@ -76,13 +76,37 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	const getSvg = (symbol: any) => {
 		switch (symbol) {
 			case 'happy-customers':
-				return <HappyCustomersSvg className='block-svg' />;
+				return (
+					<HappyCustomersSvg
+						className='block-svg'
+						aria-label='Happy customers icon'
+						role='img'
+					/>
+				);
 			case 'trustpilot-logo':
-				return <TrustpilotLogoSvg className='block-svg' />;
+				return (
+					<TrustpilotLogoSvg
+						className='block-svg'
+						aria-label='Trustpilot logo'
+						role='img'
+					/>
+				);
 			case 'feature-media':
-				return <FeatureMediaSvg className='block-svg' />;
+				return (
+					<FeatureMediaSvg
+						className='block-svg'
+						aria-label='TechCrunch and Apple logo'
+						role='img'
+					/>
+				);
 			default:
-				return <CustomerSupportLogoSvg className='block-svg' />;
+				return (
+					<CustomerSupportLogoSvg
+						className='block-svg'
+						aria-label='24x7 Help Center icon'
+						role='img'
+					/>
+				);
 		}
 	};
 

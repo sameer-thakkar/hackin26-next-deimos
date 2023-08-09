@@ -199,7 +199,7 @@ const AddressBlock = styled.div`
 	margin-bottom: 0.8em;
 `;
 
-const FooterWrapper = styled.div`
+const FooterWrapper = styled.footer`
 	border-top: 1px solid ${tokens.colors.GRAY.G6};
 `;
 

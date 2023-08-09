@@ -164,8 +164,6 @@ const ProductCardComponent = ({
 		<ProductCard
 			className={`product-card-wrap ${className}`}
 			onClick={handleClick}
-			role={'button'}
-			tabIndex={0}
 			isComparisonTable={isComparisonTable}
 			fullWidthCards={fullWidthCards}
 			isTopPicks={isTopPicks}

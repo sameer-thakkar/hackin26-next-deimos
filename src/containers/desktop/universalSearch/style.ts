@@ -160,3 +160,10 @@ export const ModalOverlay = styled.div`
 	height: 100vh;
 	z-index: 999;
 `;
+
+export const SearchInput = styled.input`
+	&:focus-visible {
+		border: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.65rem;
+	}
+`;

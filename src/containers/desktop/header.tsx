@@ -102,7 +102,7 @@ const transparentBgGradient = `
 	background: linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);
 `;
 
-const HeaderWrapperStyled = styled.div<{ $transparentBg?: boolean }>`
+const HeaderWrapperStyled = styled.header<{ $transparentBg?: boolean }>`
 	position: sticky;
 	padding-bottom: 0.1px;
 	top: 0;
@@ -898,13 +898,15 @@ class HeaderElements extends React.Component<
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
-									onClick={() =>
-										this.setShowLanguageDropdown()
-									}
 								>
-									<span className='elementText'>
+									<button
+										className='elementText'
+										onClick={() =>
+											this.setShowLanguageDropdown()
+										}
+									>
 										{languageText} / {currency}
-									</span>
+									</button>
 
 									<DropdownContainer
 										className={`currency-language-selector ${

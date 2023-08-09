@@ -7,7 +7,7 @@ import { LeftArrowSvg } from 'Assets/svg/rcInvite/LeftArrowSvg';
 
 import colors from 'Static/typography/colors';
 
-const StyledArrowButton = styled.div`
+const StyledArrowButton = styled.button`
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
@@ -50,12 +50,19 @@ const StyledArrowButton = styled.div`
 	}
 `;
 
+type AriaProps = {
+	label?: string;
+	// ID if the button is used to control an element.
+	controls?: string;
+};
+
 type Props = {
 	className?: string;
 	flatArrows?: boolean;
 	onClick?: () => void;
 	icon?: any;
 	disabled?: boolean;
+	aria?: AriaProps;
 };
 
 const ArrowButton = ({
@@ -64,6 +71,7 @@ const ArrowButton = ({
 	onClick,
 	icon,
 	disabled,
+	aria,
 }: Props) => {
 	const arrowClassNames = classNames(className, {
 		'flat-arrows': flatArrows,
@@ -74,6 +82,8 @@ const ArrowButton = ({
 		<StyledArrowButton
 			className={arrowClassNames}
 			onClick={!disabled ? onClick : undefined}
+			aria-label={aria?.label}
+			aria-controls={aria?.controls}
 		>
 			{icon || (flatArrows ? <LeftArrowSvg /> : <ChevronRightSvg />)}
 		</StyledArrowButton>

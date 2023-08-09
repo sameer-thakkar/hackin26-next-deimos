@@ -76,7 +76,6 @@ const SearchInputWrapper = styled.div<{
 			border: 0;
 			display: inline-block;
 			width: 100%;
-			outline: none;
 		}
 	}
 
@@ -247,6 +246,7 @@ const SearchBoxElements = ({
 				onKeyDown={checkEnter}
 				onFocus={isSearchPage ? handleFocus : undefined}
 				readOnly={!isSearchPage}
+				aria-label={strings.CITY_SEARCH_PAGE.HEADING_MOBILE}
 			/>
 			<Conditional if={!isSearchPage}>
 				<SearchPlaceholder

@@ -20,7 +20,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import ReviewCard from '../common/globalCustomerReviewCard';
-import LH1 from '../common/localizedTags/localizedHeading1';
+import LH2 from '../common/localizedTags/localizedHeading2';
 import { TrackScrollIntoView } from '../common/trackInViewWrapper';
 
 const StyledContainer = styled.div`
@@ -98,7 +98,7 @@ const StyledHeadingContainer = styled.div`
 	max-width: 39rem;
 	grid-area: heading;
 	align-self: flex-end;
-	h1 {
+	h2 {
 		color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_LARGE)};
 	}
@@ -217,23 +217,28 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 				<StyledReviewsGrid>
 					<StyledLeftCol>
 						<StyledHeadingContainer>
-							<LH1>
+							<LH2>
 								Millions <br />
 								love heading out with us
-								<LottieContainer ref={lottieContainerRef} />
-							</LH1>
+								<LottieContainer
+									ref={lottieContainerRef}
+									role='none'
+								/>
+							</LH2>
 						</StyledHeadingContainer>
 						<StyledCarouselControls>
 							<StyledArrowButton
 								onClick={prevHandler}
 								disabled={!showLeftArrow}
 								className='prev-button'
+								aria-label='Previous review'
 							>
 								<ChevronRightSvg />
 							</StyledArrowButton>
 							<StyledArrowButton
 								onClick={nextHandler}
 								disabled={!showRightArrow}
+								aria-label='Next review'
 							>
 								<ChevronRightSvg />
 							</StyledArrowButton>

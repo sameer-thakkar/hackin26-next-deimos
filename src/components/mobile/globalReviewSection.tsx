@@ -122,7 +122,7 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 						<LH1>
 							Millions love <br /> heading out with us
 						</LH1>
-						<LottieContainer ref={lottieContainerRef} />
+						<LottieContainer ref={lottieContainerRef} role='none' />
 					</StyledHeadingContainer>
 
 					<Slider ref={slider}>

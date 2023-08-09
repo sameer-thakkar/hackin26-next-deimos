@@ -32,6 +32,10 @@ interface VideoTypeProps {
 	responsive?: boolean;
 	eventTracking?: boolean;
 	useVideoPoster?: boolean;
+	aria?: {
+		labelledBy?: string;
+		label?: string;
+	};
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -50,6 +54,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	isBanner,
 	responsive,
 	eventTracking,
+	aria,
 	useVideoPoster = false,
 }) => {
 	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
@@ -197,6 +202,8 @@ const Video: React.FC<VideoTypeProps> = ({
 				height={height}
 				poster={useVideoPoster && fallbackImageUrl}
 				$responsive={responsive}
+				aria-label={aria?.label}
+				aria-labelledby={aria?.labelledBy}
 			>
 				<source data-src={url} type={'video/mp4'} />
 			</StyledVideo>
