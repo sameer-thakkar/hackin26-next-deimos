@@ -1525,7 +1525,10 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 		const fingerprint = await FingerprintJS.load({
 			apiKey: FINGERPRINT_PUBLIC_API_KEY,
 		});
-		const result = await fingerprint.get({ extendedResult });
+		const result = await fingerprint.get({
+			extendedResult,
+			timeout: 30000,
+		});
 		return result;
 	} catch (error) {
 		sendLogToSentry(error, {
