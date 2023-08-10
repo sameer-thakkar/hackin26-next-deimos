@@ -21,6 +21,11 @@ const SectionContainer = styled.div`
 		height: 10rem;
 		margin-right: 3.2rem;
 
+		img {
+			width: 80%;
+			margin: auto;
+		}
+
 		&:first-child {
 			margin-left: 0;
 		}
@@ -53,7 +58,7 @@ const StyledSectionHeaderContainer = styled.div`
 	margin: 0 auto 3.2rem;
 `;
 
-const TOTAL_PARTNERS = PARTNERS_IMAGES.COUNT;
+const TOTAL_PARTNERS = PARTNERS_IMAGES.LIST.length
 
 const sliderSettings = {
 	className: 'slider variable-width',
@@ -85,17 +90,15 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 				/>
 			</StyledSectionHeaderContainer>
 			<SliderWrapper {...sliderSettings}>
-				{Array.from(new Array(PARTNERS_IMAGES.COUNT), (_, index) => (
+				{Array.from(PARTNERS_IMAGES.LIST).map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'
 						key={index}
 					>
 						<Image
-							alt="partner's-logo"
-							src={`${PARTNERS_IMAGES.FOLDER_LINK}/partner-${
-								index + 1
-							}.png`}
+							alt={image.alt}
+							src={`${PARTNERS_IMAGES.FOLDER_LINK}/${image.id}.png`}
 							width={imageWidth}
 							height={imageHeight}
 						/>
@@ -110,17 +113,15 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 					initialSlide: Math.floor(TOTAL_PARTNERS / 2) + 10,
 				}}
 			>
-				{Array.from(new Array(PARTNERS_IMAGES.COUNT), (_, index) => (
+				{Array.from(PARTNERS_IMAGES.LIST).map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'
 						key={index + '-reverse'}
 					>
 						<Image
-							alt="partner's-logo"
-							src={`${PARTNERS_IMAGES.FOLDER_LINK}/partner-${
-								index + 1
-							}.png`}
+							alt={image.alt}
+							src={`${PARTNERS_IMAGES.FOLDER_LINK}/${image.id}.png`}
 							width={imageWidth}
 							height={imageHeight}
 						/>

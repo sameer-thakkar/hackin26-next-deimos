@@ -1639,8 +1639,128 @@ export const STUDENTBEANS_CONNECT_LINK = {
 };
 
 export const PARTNERS_IMAGES = {
-	FOLDER_LINK: 'https://cdn-imgix-open.headout.com/partners',
-	COUNT: 32,
+	FOLDER_LINK: 'https://cdn-imgix-open.headout.com/partner-images',
+	LIST: [
+		{
+			id: "disneyland-paris",
+			alt: "Disneyland Paris"
+		},
+		{
+			id: "empire-state-building",
+			alt: "The Empire State Building"
+		},
+		{
+			id: "mvsei-vaticani",
+			alt: "Mvsei Vaticani"
+		}, {
+			id: "at-the-top",
+			alt: "At The Top: Burj Khalifa"
+		},
+		{
+			id: "chateau-de-versailles",
+			alt: "Chateau de Versailles"
+		},
+		{
+			id: "ain-dubai",
+			alt: "Ain Dubai"
+		},
+		{
+			id: "motf",
+			alt: "Museum of the Future"
+		},
+		{
+			id: "yas-waterworld",
+			alt: "Yas Waterworld"
+		},
+		{
+			id: "sydney-opera-house",
+			alt: "Sydney Opera House"
+		},
+		{
+			id: "big-bus",
+			alt: "Big Bus"
+		},
+		{
+			id: "merlin-entertainments",
+			alt: "Merlin Entertainments"
+		},
+		{
+			id: "warner-bros-world",
+			alt: "Warner Bros World"
+		},
+		{
+			id: "madison-square-garden",
+			alt: "Madison Square Garden"
+		},
+		{
+			id: "fcb",
+			alt: "Football Club Barcelona"
+		},
+		{
+			id: "parques-reunidos",
+			alt: "Parques Reunidos"
+		},
+		{
+			id: "real-madrid",
+			alt: "Real Madrid"
+		},
+		{
+			id: "universal-orlando-resorts",
+			alt: "Universal Orlando Resorts"
+		},
+		{
+			id: "resorts-world-singapore",
+			alt: "Resorts World Singapore"
+		},
+		{
+			id: "ferrari-world",
+			alt: "Ferrari World"
+		},
+		{
+			id: "royal-collection-trust",
+			alt: "Royal Collection Trust"
+		},
+		{
+			id: "coop-culture",
+			alt: "Co-op culture"
+		},
+		{
+			id: "english-heritage",
+			alt: "English Heritage"
+		},
+		{
+			id: "museu-nacional-del-prado",
+			alt: "Museu Nacional del Prado"
+		},
+		{
+			id: "historic-royal-palaces",
+			alt: "Historic Royal Palaces"
+		},
+		{
+			id: "belvedere",
+			alt: "Belvedere"
+		},
+		{
+			id: "uffizi-gallery",
+			alt: "Uffizi Gallery"
+		},
+		{
+			id: "duomo-di-milano",
+			alt: "Duomo di Milano"
+		},
+		{
+			id: "ocean-park",
+			alt: "Ocean Park"
+		},
+		{
+			id: "xoaret-mexico",
+			alt: "Xoaret Mexico"
+		},
+		{
+			id: "dubai-parks-and-resorts",
+			alt: "Dubai Parks and Resorts"
+		}
+	]
 };
 
 export const HEADOUT_HELP_NUMBERS = {
