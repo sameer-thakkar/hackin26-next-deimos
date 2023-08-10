@@ -1,5 +1,7 @@
 import { strings } from 'Constants/strings';
 
+import { isOnDemandEnv } from './envUtils';
+
 export const UNKNOWN = 'An unknown error occurred';
 
 const REQUEST_TIMED_OUT = strings.REQUEST_TIMEOUT_TRY_AGAIN;
@@ -32,7 +34,8 @@ const resolveResponse = (response: any) => {
 	}
 	if (
 		response.url.includes(process.env.NEXT_PUBLIC_HEADOUT_ROOT_DOMAIN) ||
-		response.url.includes('book.')
+		response.url.includes('book.') ||
+		isOnDemandEnv()
 	) {
 		if (status === 404) {
 			return Promise.reject(
