@@ -158,7 +158,7 @@ export const ProductTitle = styled.h3`
 		width: 100%;
 		display: -webkit-box !important;
 		-webkit-box-orient: vertical !important;
-		-webkit-line-clamp: 2;
+		-webkit-line-clamp: 3;
 		overflow: hidden;
 	}
 `;

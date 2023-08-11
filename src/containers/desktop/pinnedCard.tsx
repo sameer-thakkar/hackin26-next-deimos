@@ -76,7 +76,7 @@ const ProductContentSection = styled.div`
 const ProductHeadingLink = styled.a`
 	overflow: hidden;
 	display: -webkit-box !important;
-	-webkit-line-clamp: 2;
+	-webkit-line-clamp: 3;
 	-webkit-box-orient: vertical;
 	margin-bottom: 8px;
 
