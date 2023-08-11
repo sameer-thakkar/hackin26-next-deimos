@@ -20,17 +20,17 @@ export const getReviewsWithImageUrls = (reviews: any) => {
 	return reviews
 		.filter((review: any) => !!review?.content.length)
 		.map((review: any) => {
-			// we have images from 1-12 for https://s3.amazonaws.com/headout-open/reviews/reviewAvatars/Avatar_<NUM>.png
+			// we have SVGs from 1-24 for https://s3.amazonaws.com/headout-open/reviews/reviewAvatars/Avatar_<NUM>.svg
 			const { nonCustomerName } = review;
 			const userNameHash = hashCode(nonCustomerName) >> 4;
 
 			if (userNameHash % 2 === 0) {
-				const totalAvatars = 12;
+				const totalAvatars = 24;
 				const avatarIndex = (userNameHash % totalAvatars) + 1;
 
 				return {
 					...review,
-					reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/reviewAvatars/Avatar_${avatarIndex}.png`,
+					reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/reviewAvatars/Avatar_${avatarIndex}.svg`,
 				};
 			}
 
