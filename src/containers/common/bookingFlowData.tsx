@@ -1,12 +1,14 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router, { withRouter } from 'next/router';
+import Router, { useRouter, withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/common/pageLoader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import { MBBrandLoaderWrapper } from 'Components/mobile/brandLoader';
 import CustomHeader from 'Components/mobile/customHeader';
 
 import { RightArrowSvg } from 'Assets/svg/product';
@@ -103,6 +105,7 @@ type BookingFlowDataProps = {
 	userGeoLocation?: any;
 	cookies?: any;
 	onPaymentError: (...args: any[]) => any;
+	showByHO: boolean;
 };
 
 type BookingFlowDataState = any;
@@ -502,15 +505,23 @@ class BookingFlowData extends React.Component<
 	};
 
 	render() {
-		const { children } = this.props;
+		const {
+			children,
+			domainConfig: { host },
+			showByHO,
+		} = this.props;
 		const { hasDataLoaded } = this.state;
+		const isDesktop = PlatformUtils.isDesktop();
 
-		if (!hasDataLoaded) return <PageLoader />;
+		if (!hasDataLoaded && !(showByHO && !isDesktop)) return <PageLoader />;
 
-		return PlatformUtils.isDesktop() ? (
+		return isDesktop ? (
 			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
+				<Conditional if={showByHO}>
+					<MBBrandLoaderWrapper hasDataLoaded={hasDataLoaded} />
+				</Conditional>
 				{this.getMobileBookingFlowHeader()}
 				{children}
 			</div>
@@ -520,7 +531,7 @@ class BookingFlowData extends React.Component<
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query: params, pathname, asPath } = ownProps.router;
-	const { id, lang } = params;
+	const { id, lang, byHO = false } = params;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
@@ -557,6 +568,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		domainConfig,
 		hasCalendarData,
 		getInventoryData,
+		showByHO: !!byHO,
 	};
 };
 
