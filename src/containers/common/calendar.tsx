@@ -12,7 +12,6 @@ import { trackEvent } from 'Utils/analytics';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
 	getAnalyticsFlowType,
-	isSingleTourProduct,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -26,7 +25,7 @@ import {
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import PlatformUtils from 'Utils/platformUtils';
-import { hasComboVariants } from 'Utils/productUtils';
+import { hasComboVariants, isMultiVariantProduct } from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
 	getBooking,
@@ -207,7 +206,7 @@ const Calendar = ({
 
 	// @ts-expect-error TS(7006): Parameter 'date' implicitly has an 'any' type.
 	const onDateSelected = (date, priceTag, type, isFaded, isMinPrice) => {
-		const { inventoryStructure } = inventoryData;
+		const { inventoryMap } = inventoryData;
 		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
@@ -222,7 +221,7 @@ const Calendar = ({
 				else changeBookingDate({ id, date });
 				// clears the tour selection on date change
 				if (
-					!isSingleTourProduct(inventoryStructure) &&
+					isMultiVariantProduct(product) &&
 					!isSeatmap &&
 					!isSvg &&
 					!isAltFlow
@@ -246,7 +245,6 @@ const Calendar = ({
 			} = router;
 			routeToBookingFlow(
 				id,
-				{},
 				{
 					...booking,
 					selectedDate: fullDateAsString,
@@ -256,7 +254,6 @@ const Calendar = ({
 					date,
 				},
 				false,
-				inventoryData,
 				product,
 			);
 		}
@@ -555,10 +552,7 @@ const Calendar = ({
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_VIEWED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
-					pricing,
-					product,
-				),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.MB_NAME]:
 					name === 'Headout' ? null : name,
 				[ANALYTICS_PROPERTIES.MONTHS_SHOWN]: inventoryListsMap.size,

@@ -288,7 +288,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			booking,
 			product,
 			mbName,
-			pricing,
 		} = this.props;
 		const { id, selectedTime, selectedDate, selectedTourId } = booking;
 		const { venueId } = product;
@@ -302,7 +301,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				label: EN.NEXT,
 				tgid: product.id,
 				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
-				flowType: getAnalyticsFlowType(pricing),
+				flowType: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			});
 			this.setState(

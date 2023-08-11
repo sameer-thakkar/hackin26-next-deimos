@@ -292,13 +292,13 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { booking, pricing } = this.props;
+		const { booking, product } = this.props;
 		const { id } = booking;
 		const breakup = getBreakupObject(booking);
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(product);
 		const errorMessage = couponError && couponError?.error?.message;
 		const errorCode = couponError && couponError?.error?.code;
 		if (isApplied) {
@@ -453,9 +453,9 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 		const { showPromoInput } = this.state;
 		this.setState({ showPromoInput: true });
 		if (!showPromoInput) {
-			const { pricing, booking } = this.props;
+			const { product, booking } = this.props;
 			const { id } = booking;
-			const flowType = getAnalyticsFlowType(pricing);
+			const flowType = getAnalyticsFlowType(product);
 			trackEvent({
 				eventName: 'Checkout Have Promo Code Clicked',
 				'Tour Group ID': id,

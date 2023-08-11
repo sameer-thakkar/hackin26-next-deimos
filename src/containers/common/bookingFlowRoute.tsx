@@ -14,7 +14,6 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getFlowType as getProductFlowType } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	getBooking,
@@ -37,7 +36,7 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
-	NORMAL_BOOKING_FLOW,
+	BOOKING_FLOW_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -192,7 +191,7 @@ type BookingFlowRouteScreenProps = {
 	errorMessageToShow?: string;
 	hsid?: any;
 	host?: any;
-	flowType?: any;
+	product?: any;
 	setFingerprintVisitorDetails?: any;
 	booking?: any;
 	pricing?: any;
@@ -207,7 +206,6 @@ const BookingFlowRouteScreen = ({
 	comboSubstep,
 	hsid,
 	host,
-	flowType,
 	booking,
 	setFingerprintVisitorDetails,
 }: BookingFlowRouteScreenProps) => {
@@ -249,7 +247,7 @@ const BookingFlowRouteScreen = ({
 
 	const isPaxOnSelectPage =
 		isWhitelabelHost &&
-		flowType === NORMAL_BOOKING_FLOW &&
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 			hsid,
@@ -417,15 +415,14 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const host = getHost(state);
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
-	const flowType = getProductFlowType(product);
 	const booking = getBooking(state, id);
 	return {
 		location,
 		hsid,
 		host,
-		flowType,
 		booking,
 		pricing,
+		product,
 	};
 };
 

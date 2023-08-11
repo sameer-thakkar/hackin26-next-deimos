@@ -31,10 +31,8 @@ import {
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	getFirstSlotForSelectedTour,
-	getFlowType,
+	hasSingleTimeSlot,
 	isSingleDateProduct,
-	isSingleTimeProduct,
-	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
@@ -48,7 +46,7 @@ import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
-	getFlowType as getProductFlowType,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -78,7 +76,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
-	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -229,7 +226,6 @@ type SelectScreenProps = {
 	clearTimeSelection: any;
 	isPriceFetchInProgress: any;
 	preSelectFirstAvailableTour: any;
-	flowType: any;
 	hsid: any;
 	host: any;
 	domainConfig: any;
@@ -253,11 +249,8 @@ const SelectScreen = ({
 	clearTimeSelection,
 	isPriceFetchInProgress,
 	preSelectFirstAvailableTour,
-	flowType,
 	hsid,
 	host,
-	// @ts-expect-error
-	domainConfig,
 	changeBookingDate,
 	isOpenDated,
 	onFetchCheckoutMetadata,
@@ -281,7 +274,6 @@ const SelectScreen = ({
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
 	// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
 	const pillRef = React.createRef(null);
-	const bookingFlowType = getFlowType(pricing, id);
 
 	const isLtt = isLttShow(host);
 
@@ -326,7 +318,7 @@ const SelectScreen = ({
 		if (
 			hsid === '' ||
 			!isWhitelabel({ host }) ||
-			flowType !== NORMAL_BOOKING_FLOW ||
+			product?.flowType !== BOOKING_FLOW_TYPE.NORMAL ||
 			isExperimentTracked
 		)
 			return;
@@ -385,16 +377,20 @@ const SelectScreen = ({
 				variantId: variantId,
 				defaultSelection: true,
 			});
-			const { inventoryStructure } = inventoryData;
+			const { inventoryMap } = inventoryData;
 			const isSingleTimeSlot =
 				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
 					selectedDate
 				]?.length === 1;
 			if (
 				!(
-					isSingleDateProduct(inventoryStructure) ||
-					isSingleTourProduct(inventoryStructure) ||
-					isSingleTimeProduct(inventoryStructure) ||
+					isSingleDateProduct(inventoryMap) ||
+					!isMultiVariantProduct(product) ||
+					hasSingleTimeSlot(
+						inventoryMap,
+						selectedDate,
+						selectedTourId,
+					) ||
 					isSingleTimeSlot
 				)
 			) {
@@ -424,8 +420,7 @@ const SelectScreen = ({
 		if (!listingPrice) return;
 
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
-		const { inventoryStructure } = inventoryData;
+		const flowType = getAnalyticsFlowType(product);
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -433,11 +428,7 @@ const SelectScreen = ({
 			livePricingSupported,
 		);
 
-		if (
-			!selectedTourId &&
-			isSingleTourProduct(inventoryStructure) &&
-			booking
-		) {
+		if (!selectedTourId && !isMultiVariantProduct(product) && booking) {
 			setDefaultTour();
 		}
 
@@ -454,21 +445,16 @@ const SelectScreen = ({
 
 	useDidUpdateEffect(() => {
 		// Reset time selection on date change.
-		const { inventoryStructure } = inventoryData;
+		const { inventoryMap } = inventoryData;
 		if (
 			!(
-				isSingleDateProduct(inventoryStructure) ||
-				isSingleTourProduct(inventoryStructure) ||
-				isSingleTimeProduct(inventoryStructure)
+				isSingleDateProduct(inventoryMap) ||
+				!isMultiVariantProduct(product) ||
+				hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId)
 			)
 		)
 			clearTimeSelection({ id, time: null });
-	}, [
-		clearTimeSelection,
-		id,
-		selectedDate,
-		inventoryData?.inventoryStructure,
-	]);
+	}, [clearTimeSelection, id, selectedDate]);
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
@@ -513,22 +499,22 @@ const SelectScreen = ({
 			}
 		}
 		if (pricing) {
-			const { inventoryStructure } = inventoryData;
+			const { inventoryMap } = inventoryData;
 			const { tours, inventoryMapByTourDate } = pricing;
-			const isSingleTour = tours.length === 1;
+			const hasSingleVariant = tours.length === 1;
 			const [firstTour] = tours;
 			const defaultInventory = getAvailableInventory(
 				{ date: selectedDate },
 				pricing,
 			);
-			const isSingleTourSingleTimeSlot = isSingleTour
+			const hasSingleVariantSingleTimeSlot = hasSingleVariant
 				? inventoryMapByTourDate?.[firstTour?.id]?.[selectedDate]
 						?.length === 1
 				: false;
 			if (preSelectFirstAvailableTour) preSelectChoices();
 			// Auto select time if single time slot + current selected time is not valid.
 			if (
-				isSingleTourSingleTimeSlot &&
+				hasSingleVariantSingleTimeSlot &&
 				defaultInventory?.startTime !== selectedTime
 			) {
 				if (defaultInventory) {
@@ -537,8 +523,8 @@ const SelectScreen = ({
 			}
 			if (
 				!selectedTime &&
-				(isSingleDateProduct(inventoryStructure) ||
-					isSingleTourProduct(inventoryStructure))
+				(isSingleDateProduct(inventoryMap) ||
+					!isMultiVariantProduct(product))
 			) {
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);
@@ -558,7 +544,7 @@ const SelectScreen = ({
 		if (!pageLoadTracked)
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 			});
 	}, [pageLoadTracked, pricing, product]);
 
@@ -581,17 +567,21 @@ const SelectScreen = ({
 	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
-	const { inventoryStructure } = inventoryData;
+	const { inventoryMap } = inventoryData;
 	const { tours } = pricing;
-	const isSingleTime = isSingleTimeProduct(inventoryStructure);
-	const isSingleDate = isSingleDateProduct(inventoryStructure);
-	const hasSingleTour = isSingleTourProduct(inventoryStructure);
+	const isSingleTime = hasSingleTimeSlot(
+		inventoryMap,
+		selectedDate,
+		selectedTourId,
+	);
+	const isSingleDate = isSingleDateProduct(inventoryMap);
+	const hasSingleVariant = !isMultiVariantProduct(product);
 	const firstTour = tours?.[0];
-	let isMultiTourSingleAvailability = false;
+	let isMultiVariantSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);
-		isMultiTourSingleAvailability =
-			!hasSingleTour &&
+		isMultiVariantSingleAvailability =
+			!hasSingleVariant &&
 			variantList &&
 			variantList.length === 1 &&
 			variantList[0].isAvailable;
@@ -722,7 +712,7 @@ const SelectScreen = ({
 				</Section>
 
 				<Conditional
-					if={!hasSingleTour && !isMultiTourSingleAvailability}
+					if={!hasSingleVariant && !isMultiVariantSingleAvailability}
 				>
 					<Section>
 						<Conditional if={showDateChangeBanner}>
@@ -792,7 +782,7 @@ const SelectScreen = ({
 				<Conditional
 					if={
 						(isSingleDate ||
-							hasSingleTour ||
+							hasSingleVariant ||
 							!!selectedVariantId) &&
 						!(isSingleTime && isSingleDate) &&
 						!isOpenDated
@@ -802,8 +792,8 @@ const SelectScreen = ({
 						<TimeListWrapper
 							id={id}
 							tourId={selectedTourId}
-							isMultiTourSingleAvailability={
-								isMultiTourSingleAvailability
+							isMultiVariantSingleAvailability={
+								isMultiVariantSingleAvailability
 							}
 							shouldAutoScroll={autoScrollTimeEl}
 							highlight={highlightTimeSelection}
@@ -815,20 +805,20 @@ const SelectScreen = ({
 				<TourSelectionBar
 					id={id}
 					selectedTourId={
-						hasSingleTour ? firstTour?.id : selectedTourId
+						hasSingleVariant ? firstTour?.id : selectedTourId
 					}
 					selectedDate={selectedDate}
-					isSingleTour={hasSingleTour}
+					hasSingleVariant={hasSingleVariant}
 					selectedTime={selectedTime}
 					isSingleTime={isSingleTime}
 					displaySelection={
-						bookingFlowType !== BOOKING_FLOW_TYPE.SEATMAP
+						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
 					selectedDateFormat={'ddd, MMM DD'}
 					onClick={() =>
 						onCheckoutClick(
-							hasSingleTour ? firstTour?.id : selectedTourId,
-							hasSingleTour
+							hasSingleVariant ? firstTour?.id : selectedTourId,
+							hasSingleVariant
 								? firstTour?.variantId
 								: selectedVariantId,
 							selectedTime,
@@ -867,7 +857,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { couponCode } = ownProps.router.query;
 	const hsid = getSandboxID(state);
-	const flowType = getProductFlowType(product);
 	const host = getHost(state);
 	const domainConfig = getDomainConfig(state);
 
@@ -882,7 +871,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		isPriceFetchInProgress,
 		promoCode: couponCode,
 		hsid,
-		flowType,
 		domainConfig,
 		host,
 	};

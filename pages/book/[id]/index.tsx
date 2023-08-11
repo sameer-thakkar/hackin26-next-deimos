@@ -17,7 +17,6 @@ import {
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTour,
 	getFirstAvailableTimeInTourDate,
-	getFlowType,
 	getValidBroadwayPax,
 	getValidPax,
 	getValidTourPax,
@@ -773,7 +772,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						calculatedLocationFromQuery =
 							getCorrectRouteToBookingFlow(
 								id,
-								pricing,
 								booking,
 								{
 									location,
@@ -798,7 +796,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					}
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 						id,
-						pricing,
 						booking,
 						{
 							location,
@@ -821,7 +818,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				}
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 					id,
-					pricing,
 					booking,
 					{
 						location,
@@ -843,7 +839,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			}
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 				id,
-				pricing,
 				booking,
 				{
 					location,
@@ -864,7 +859,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
-			pricing,
 			booking,
 			{
 				location,
@@ -886,7 +880,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	// Mobile Routing
 	if (
 		!PlatformUtils.isDesktop() &&
-		getFlowType(pricing) === BOOKING_FLOW_TYPE.NORMAL &&
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 		isServer &&
 		!isCombo
 	) {
@@ -937,7 +931,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						calculatedLocationFromQuery =
 							getCorrectRouteToBookingFlow(
 								id,
-								pricing,
 								booking,
 								{
 									location,
@@ -963,7 +956,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					// Valid: date, tourId, time && Invalid: pax
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 						id,
-						pricing,
 						booking,
 						{
 							location,
@@ -988,7 +980,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				// Valid: date, tourId && Invalid: time, pax
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 					id,
-					pricing,
 					booking,
 					{
 						location,
@@ -1012,7 +1003,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			// Valid: date && Invalid: tourId, time, pax
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 				id,
-				pricing,
 				booking,
 				{
 					location,
@@ -1034,7 +1024,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
-			pricing,
 			booking,
 			{
 				location,
@@ -1099,7 +1088,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						calculatedLocationFromQuery =
 							getCorrectRouteToBookingFlow(
 								id,
-								pricing,
 								booking,
 								{
 									location,
@@ -1126,7 +1114,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					// Valid: date, time, tourId && Invalid: pax
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 						id,
-						pricing,
 						booking,
 						{
 							location,
@@ -1152,7 +1139,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				// Valid: date, time && Invalid: tourId, pax
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 					id,
-					pricing,
 					booking,
 					{
 						location,
@@ -1177,7 +1163,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			// Valid: date && Invalid: time, tourId, pax
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 				id,
-				pricing,
 				booking,
 				{
 					location,
@@ -1200,7 +1185,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
-			pricing,
 			booking,
 			{
 				location,
@@ -1225,7 +1209,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	if (isServer) {
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
-			pricing,
 			booking,
 			{
 				location,

@@ -2,7 +2,6 @@ import React from 'react';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { logClientMessages } from 'Utils/logUtils';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -146,16 +145,13 @@ class TourTimeSelection extends React.Component<Props, State> {
 	};
 
 	onSeatAdded = (seat: Seat) => {
-		const {
-			product: { id },
-			pricing,
-			mbName,
-		} = this.props;
+		const { product, mbName } = this.props;
+		const { id } = product;
 		const { seatCode, seatSection, description, price, discounted } = seat;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
@@ -171,16 +167,13 @@ class TourTimeSelection extends React.Component<Props, State> {
 	};
 
 	onSeatRemoved = (seat: Seat) => {
-		const {
-			product: { id },
-			pricing,
-			mbName,
-		} = this.props;
+		const { product, mbName } = this.props;
+		const { id } = product;
 		const { seatCode, seatSection, description, price, discounted } = seat;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
@@ -205,15 +198,12 @@ class TourTimeSelection extends React.Component<Props, State> {
 	};
 
 	onZoomLevelChanged = () => {
-		const {
-			product: { id },
-			pricing,
-			mbName,
-		} = this.props;
+		const { product, mbName } = this.props;
+		const { id } = product;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.ZOOMED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 	};
@@ -248,15 +238,12 @@ class TourTimeSelection extends React.Component<Props, State> {
 
 	onPriceFilterClick = (filters: any[]) => {
 		const stringifiedPriceFilters = filters.map(String);
-		const {
-			product: { id },
-			pricing,
-			mbName,
-		} = this.props;
+		const { product, mbName } = this.props;
+		const { id } = product;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_TYPE_CHECKBOX_CLICK,
 			[ANALYTICS_PROPERTIES.TGID]: id,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			[ANALYTICS_PROPERTIES.SEAT.ARRAY]: stringifiedPriceFilters,
 		});
@@ -288,15 +275,12 @@ class TourTimeSelection extends React.Component<Props, State> {
 	onSeatsViewExpanded = () => {};
 
 	onZoomResetButtonClick = () => {
-		const {
-			product: { id },
-			pricing,
-			mbName,
-		} = this.props;
+		const { product, mbName } = this.props;
+		const { id } = product;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.RESET_ZOOM_CLICK,
 			[ANALYTICS_PROPERTIES.TGID]: id,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 	};

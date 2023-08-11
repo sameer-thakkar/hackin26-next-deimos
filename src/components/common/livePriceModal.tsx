@@ -20,7 +20,7 @@ import {
 } from 'Assets/svg/desktop/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
-import { getBookingFlowUrl, getFlowType } from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import {
 	getPriceProfile,
 	getPricesWithSelections,
@@ -193,40 +193,30 @@ const LivePriceModal = ({
 	onCheckout: () => void;
 	onClose: (args?: { noTrack?: boolean }) => void;
 }) => {
-	const {
-		booking,
-		priceProfile,
-		breakup,
-		pricing,
-		product,
-		lang,
-		host,
-		flowType,
-	} = useSelector(state => {
-		const booking = getBooking(state, id);
-		const pricing = getPricing(state, id);
-		const breakup = getBreakup(state, id);
-		const product = getProduct(state, id);
-		const lang = getCurrentLanguageCode(state);
-		const priceProfile = getPriceProfile(pricing, booking);
-		const host = getHost(state);
-		const flowType = getFlowType(pricing, product);
+	const { booking, priceProfile, breakup, pricing, lang, host, product } =
+		useSelector(state => {
+			const booking = getBooking(state, id);
+			const pricing = getPricing(state, id);
+			const breakup = getBreakup(state, id);
+			const product = getProduct(state, id);
+			const lang = getCurrentLanguageCode(state);
+			const priceProfile = getPriceProfile(pricing, booking);
+			const host = getHost(state);
 
-		return {
-			booking,
-			priceProfile,
-			breakup,
-			product,
-			pricing,
-			lang,
-			host,
-			flowType,
-		};
-	});
+			return {
+				booking,
+				priceProfile,
+				breakup,
+				product,
+				pricing,
+				lang,
+				host,
+			};
+		});
 
 	const selectPageUrl = useMemo(() => {
 		let stage = null;
-		switch (flowType) {
+		switch (product?.flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
@@ -245,7 +235,7 @@ const LivePriceModal = ({
 			stage,
 		});
 		return `${selectPageUrl}?${QUERY_PARAM.LIVE_PRICE_DISMISS}=true`;
-	}, [flowType, lang, id]);
+	}, [product?.flowType, lang, id]);
 
 	useEffect(() => {
 		trackEvent({

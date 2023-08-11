@@ -8,7 +8,6 @@ import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
 import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
-import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
 import {
 	formatDurationToHoursMinutes,
 	formatTimeLocalised,
@@ -29,10 +28,10 @@ import {
 	getProductMetaDescription,
 	getProductPageTitle,
 	getURLSlugForEntity,
-	hasComboVariantsInPricing,
+	hasComboVariants,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
-import { redirectTo } from 'Utils/redirectUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
+import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import { getCurrencyCodesList, getProduct } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -56,7 +55,6 @@ import {
 	HSID_DEFAULT_VALUE,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
-	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
 	LSCACHE_PARAM,
 	NON_BOOKING_FLOW_REGEX,
@@ -65,6 +63,7 @@ import {
 	POST_CHECKOUT_STAGES,
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
+	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -554,24 +553,25 @@ export const isFlexiDuration = (tour: any) => {
 	return inventoryType.endsWith(INVENTORY_DURATION_TYPE.FLEXIBLE_DURATION);
 };
 
-export const isSingleDateProduct = (inventoryStructure: any) =>
-	inventoryStructure?.startsWith('SD');
+export const isSingleDateProduct = (inventoryMap: any) =>
+	isNonEmptyObject(inventoryMap) && Object.keys(inventoryMap).length === 1;
 
-export const isSingleTimeProduct = (inventoryStructure: any) =>
-	inventoryStructure?.includes('ST');
+export const hasSingleTimeSlot = (
+	inventoryMap: any,
+	selectedDate: any,
+	selectedTourId: any,
+) => {
+	const availableTimeSlots =
+		inventoryMap?.[selectedDate]?.[String(selectedTourId)];
 
-export const isSingleTourProduct = (inventoryStructure: any) =>
-	inventoryStructure?.includes('St');
+	return (
+		isNonEmptyObject(availableTimeSlots) &&
+		Object.keys(availableTimeSlots).length === 1
+	);
+};
 
-export const isMultiTourProduct = (inventoryStructure: any) =>
-	inventoryStructure?.includes('Mt');
-
-export const isUnavailableProduct = (inventoryStructure: any) =>
-	inventoryStructure === INVENTORY_STRUCTURE.UNAVAILABLE;
-
-export const isSingleTimeMultiTourProduct = (inventoryStructure: any) =>
-	isSingleTimeProduct(inventoryStructure) &&
-	isMultiTourProduct(inventoryStructure);
+export const isUnavailableProduct = (inventoryMap: any) =>
+	!isNonEmptyObject(inventoryMap);
 
 export const getFlexiTours = (tourMap: any) => {
 	let flexiTours = {};
@@ -605,56 +605,27 @@ export const isSeatmap = (pricing: any) => {
 export const hasSeatingChart = (pricing: any) => {
 	if (!pricing) return null;
 	const { seatingChartUpload } = pricing;
+
 	return !!seatingChartUpload;
 };
 
-export const hasSeatmapEmbeddedUrl = (pricing: any) => {
-	const { seatmapEmbeddedUrl } = pricing;
-	return !!seatmapEmbeddedUrl;
-};
-
-export const isFixedTypeProduct = (pricing: any) =>
-	!isSeatmap(pricing) &&
-	!hasSeatingChart(pricing) &&
-	!isFlexiProduct(pricing);
-
-export const getConfirmationStage = () => {
-	return BOOKING_FLOW_STAGE.CONFIRMATION;
-};
-
-export const getFlowType = (pricing: any, product?: any) => {
-	if (pricing) {
-		if (hasSeatmapEmbeddedUrl(pricing)) {
-			return BOOKING_FLOW_TYPE.SEATMAP;
-		} else if (hasSeatingChart(pricing)) {
-			return product && isReservationFlow(product)
-				? BOOKING_FLOW_TYPE.RESERVATION
-				: BOOKING_FLOW_TYPE.SVG;
-		}
+export const getAnalyticsFlowType = (product?: any) => {
+	const isMultiVariant = isMultiVariantProduct(product);
+	if (hasComboVariants(product)) return ANALYTICS_FLOW_TYPE.COMBO;
+	if (isTourGroupOpenDated(product)) {
+		return !isMultiVariant
+			? ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT
+			: ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT;
 	}
-	if (product && isTourGroupOpenDated(product))
-		return BOOKING_FLOW_TYPE.OPEN_DATED;
-	return BOOKING_FLOW_TYPE.NORMAL;
-};
 
-export const getAnalyticsFlowType = (pricing: any, product?: any) => {
-	if (!pricing) return;
-	const { inventoryStructure } = pricing;
-	if (hasComboVariantsInPricing(pricing)) return ANALYTICS_FLOW_TYPE.COMBO;
-
-	const flowType = getFlowType(pricing, product);
-	switch (flowType) {
+	switch (product?.flowType) {
 		case BOOKING_FLOW_TYPE.SEATMAP:
 			return ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 		case BOOKING_FLOW_TYPE.SVG:
 		case BOOKING_FLOW_TYPE.RESERVATION:
 			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
-		case BOOKING_FLOW_TYPE.OPEN_DATED:
-			return isSingleTourProduct(inventoryStructure)
-				? ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT
-				: ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT;
 		default:
-			return !isSingleTourProduct(inventoryStructure)
+			return isMultiVariant
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
 				: ANALYTICS_FLOW_TYPE.SINGLE_TOUR;
 	}
@@ -689,13 +660,14 @@ export const skipDateSelection = (flowStage: any) => {
 };
 
 export const getDesktopFlowStage = (
-	flowType: any,
+	product: any,
 	validSelectionInfo: any,
 	booking: any,
-	isMultivariant: any,
 ) => {
 	const { date, time, tourId, isPaxOnSelectPage } = validSelectionInfo;
 	const { selectedDate } = booking;
+	const { flowType } = product;
+	const isOpenDatedProduct = isTourGroupOpenDated(product);
 	let flowStage;
 	if (
 		(date &&
@@ -703,19 +675,18 @@ export const getDesktopFlowStage = (
 			tourId &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 			!isPaxOnSelectPage) ||
-		(flowType === BOOKING_FLOW_TYPE.OPEN_DATED && !isMultivariant)
+		(isOpenDatedProduct && !isMultiVariantProduct(product))
 	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
 		if (
 			flowType &&
-			![
-				BOOKING_FLOW_TYPE.RESERVATION,
-				BOOKING_FLOW_TYPE.OPEN_DATED,
-			].includes(flowType)
+			!isOpenDatedProduct &&
+			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
+			flowType !== BOOKING_FLOW_TYPE.RESERVATION
 		) {
-			flowStage = `${flowType}-${flowStage}`;
+			flowStage = `${flowType.toLowerCase()}-${flowStage}`;
 		}
 	}
 
@@ -726,13 +697,14 @@ export const getDesktopFlowStage = (
 };
 
 export const getMobileFlowStage = (
-	flowType: any,
+	product: any,
 	validSelectionInfo: any,
 	booking: any,
-	isMultivariant: any,
 ) => {
 	const { date, time, tourId, pax } = validSelectionInfo;
 	const { selectedDate, selectedTime } = booking;
+	const { flowType } = product;
+	const isOpenDatedProduct = isTourGroupOpenDated(product);
 	let flowStage;
 
 	if (date && time && tourId && pax) {
@@ -746,11 +718,12 @@ export const getMobileFlowStage = (
 			flowType === BOOKING_FLOW_TYPE.SVG &&
 			flowStage === BOOKING_FLOW_STAGE.CHECKOUT
 		) &&
+		flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
-		flowType !== BOOKING_FLOW_TYPE.OPEN_DATED &&
-		flowType !== BOOKING_FLOW_TYPE.COMBO
+		flowType !== BOOKING_FLOW_TYPE.COMBO &&
+		!isOpenDatedProduct
 	) {
-		flowStage = `${flowType}-${flowStage}`;
+		flowStage = `${flowType.toLowerCase()}-${flowStage}`;
 	}
 	if (
 		(date || selectedDate) &&
@@ -764,9 +737,9 @@ export const getMobileFlowStage = (
 			: BOOKING_FLOW_SUBSTAGE.TIME;
 		flowStage = `${flowStage}/${subStage}`;
 	}
-	if (flowType === BOOKING_FLOW_TYPE.OPEN_DATED && !pax) {
+	if (isOpenDatedProduct && !pax) {
 		flowStage = `${BOOKING_FLOW_STAGE.CHECKOUT}/${BOOKING_FLOW_SUBSTAGE.PAX}`;
-		if (isMultivariant && !(date || time || pax)) {
+		if (isMultiVariantProduct(product) && !(date || time || pax)) {
 			flowStage = BOOKING_FLOW_STAGE.SELECT;
 		}
 	}
@@ -775,45 +748,25 @@ export const getMobileFlowStage = (
 
 export const getRoutingInfo = ({
 	id,
-	pricing,
 	booking,
 	validSelectionInfo = {},
-	inventoryData = null,
 	product,
 	deviceType,
 }: {
 	id: string;
-	pricing: any;
 	booking: any;
 	validSelectionInfo: any;
-	inventoryData?: any;
 	product?: any;
 	deviceType?: string;
 }) => {
 	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
 		booking;
-	const flowType =
-		inventoryData && !isReservationFlow(product)
-			? getFlowTypeFromCalInv(inventoryData)
-			: getFlowType(pricing, product);
-
-	const isMultivariant = product?.variants?.length > 1;
 
 	let flowStage;
 	if (deviceType === DEVICE_TYPE.DESKTOP) {
-		flowStage = getDesktopFlowStage(
-			flowType,
-			validSelectionInfo,
-			booking,
-			isMultivariant,
-		);
+		flowStage = getDesktopFlowStage(product, validSelectionInfo, booking);
 	} else {
-		flowStage = getMobileFlowStage(
-			flowType,
-			validSelectionInfo,
-			booking,
-			isMultivariant,
-		);
+		flowStage = getMobileFlowStage(product, validSelectionInfo, booking);
 	}
 
 	const { lang, variantId, date, time, tourId } = validSelectionInfo;
@@ -846,22 +799,18 @@ export const getQueryStringFromObject = (queryObj = {}) =>
 
 export const routeToBookingFlow = (
 	id: any,
-	pricing: any,
 	booking: any,
 	selectionInfo: any,
 	reload: any,
-	inventoryData = null,
 	product: any,
 ) => {
 	const { lang } = selectionInfo;
 	const { route, pathname, query } = getRoutingInfo({
 		id,
-		pricing: !inventoryData ? pricing : {},
 		booking,
 		validSelectionInfo: {
 			lang,
 		},
-		inventoryData: inventoryData ?? null,
 		product,
 	});
 
@@ -881,43 +830,8 @@ export const routeToBookingFlow = (
 	}
 };
 
-export const replaceRouteToBookingFlow = (
-	id: any,
-	pricing: any,
-	booking: any,
-	selectionInfoFromUrl: any,
-	isServer: any,
-	res: any,
-) => {
-	const { date, time, tourId, pax, location } = selectionInfoFromUrl;
-	const couponCode = getCouponCodeFromUrl(location);
-	const { route, pathname } = getRoutingInfo({
-		id,
-		pricing,
-		booking,
-		validSelectionInfo: selectionInfoFromUrl,
-	});
-
-	const selectionState = getSelectionStateQuery({
-		date,
-		time,
-		tourId,
-		pax,
-		couponCode,
-	});
-	const queryString = getQueryStringFromObject(selectionState);
-	const query = queryString ? `?${queryString}` : '';
-	const newRoute = `${route}${query}`;
-	const newLocation = `${pathname}${query}`;
-	if (isServer) {
-		return redirectTo(res, newLocation);
-	}
-	Router.push(newRoute, newLocation);
-};
-
 export const getCorrectRouteToBookingFlow = (
 	id: any,
-	pricing: any,
 	booking: any,
 	selectionInfoFromUrl: any,
 	product: any,
@@ -939,10 +853,8 @@ export const getCorrectRouteToBookingFlow = (
 	);
 	const { route, pathname } = getRoutingInfo({
 		id,
-		pricing,
 		booking,
 		validSelectionInfo: selectionInfoFromUrl,
-		inventoryData: null,
 		product,
 		deviceType,
 	});
@@ -1645,4 +1557,23 @@ export const loadCheckoutLibrary = () => {
 			isServer: typeof window === 'undefined',
 		});
 	}
+};
+
+export const hasReservedSessionExpired = ({ product, booking }: any) => {
+	const savedSessions = JSON.parse(
+		readFromSessionStore(RESERVATION_SESSION_STORAGE_KEY),
+	);
+	const { id } = product;
+	const { selectedVariantId } = booking;
+	if (
+		!savedSessions ||
+		!savedSessions[id] ||
+		!savedSessions[id][selectedVariantId]
+	)
+		return true;
+	const expiryTime = new Date(
+			savedSessions[id][selectedVariantId].sessionExpiry,
+		),
+		currentTime = new Date();
+	return currentTime > expiryTime;
 };

@@ -16,7 +16,6 @@ import { PromoIcon } from 'Assets/svg/promoIcon';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
-import { getFlowType } from 'Utils/productUtils';
 import { getProduct } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
@@ -292,8 +291,7 @@ const Calendar = ({
 }: any) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(null);
 
-	const isSeatmap =
-		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const getDaysDiv = () => {
 		const dayInitials = dayjs.weekdaysShort();

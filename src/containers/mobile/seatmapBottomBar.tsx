@@ -14,10 +14,15 @@ import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
 	isFlexiStart,
-	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -90,6 +95,7 @@ type SeatmapBottomBarElementsProps = {
 	params?: any;
 	booking?: any;
 	pricing?: any;
+	product?: any;
 	show?: boolean;
 	domainConfig?: any;
 };
@@ -101,11 +107,12 @@ const SeatmapBottomBarElements = ({
 	pricing,
 	show,
 	domainConfig,
+	product,
 }: SeatmapBottomBarElementsProps) => {
 	const onClick = () => {
 		const { lang } = params,
 			{ selectedDate, selectedTime } = booking;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		trackBookingFlowCTAClick({
@@ -150,19 +157,18 @@ const SeatmapBottomBarElements = ({
 
 	// Title displays: 1. Tour name in Mt case, 2. Date in St case
 	const getTitleText = () => {
-		const { selectedDate, selectedTime, selectedTourId } = booking,
-			{ inventoryStructure } = pricing;
+		const { selectedDate, selectedTime, selectedTourId } = booking;
 
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleTour = isSingleTourProduct(inventoryStructure);
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		if (isFlexStart) {
 			return null;
 		}
 		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
-		return hasSingleTour
+		return hasSingleVariant
 			? localDateTime.format('LT')
 			: localDateTime.format('ddd, MMM D, YYYY');
 	};
@@ -189,6 +195,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	show: ownProps.show,
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
 	domainConfig: getDomainConfig(state),
 });
 

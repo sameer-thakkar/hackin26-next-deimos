@@ -120,6 +120,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			pricing,
+			product,
 		} = this.props;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
 			this.state;
@@ -179,7 +180,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			trackEvent({
 				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
 					userFieldsValidity.userFieldsSize === 1,
@@ -205,7 +206,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
 			});

@@ -90,7 +90,7 @@ const TourPeopleSection = ({
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_TOURS]: tourIds?.length,
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.IS_GROUP]: null, // comob's currently dont have groups
 			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxType,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
@@ -13,7 +13,7 @@ import {
 	checkIfGrandPrixProduct,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
@@ -137,6 +137,7 @@ class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
 		id: PropTypes.string,
 		pricing: PropTypes.object,
+		product: PropTypes.object,
 		date: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		clickedTourId: PropTypes.number,
@@ -174,11 +175,11 @@ class TourSlotsList extends TourSlotsListBase {
 			this.scrollToSlot(index);
 
 			// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
-			const { id, pricing, mbName } = this.props;
+			const { id, product, mbName } = this.props;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]:
 					highlightedSlot.tour.variantName,
@@ -353,10 +354,13 @@ class TourSlotsList extends TourSlotsListBase {
 	}
 }
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { name } = getDomainConfig(state);
 
-	return { mbName: name };
+	return {
+		mbName: name,
+		product: getProduct(state, ownProps.id),
+	};
 };
 
 export default connect(mapStateToProps, null)(TourSlotsList);

@@ -138,10 +138,6 @@ export const getInventory = (state: any, productId: any) => {
 	return getPricing(state, productId)?.availabilities?.[0];
 };
 
-export const getInventoryStructure = (state: any, productId: any) => {
-	return getPricing(state, productId)?.inventoryStructure;
-};
-
 export const getBooking = (state: any, id: any) => {
 	return state?.bookings?.[String(id)];
 };

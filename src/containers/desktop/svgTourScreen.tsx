@@ -20,7 +20,6 @@ import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 
 import { trackPageLoaded } from 'Utils/analytics';
 import {
-	checkIfArabianGrandPrixProduct,
 	checkIfBahrainGrandPrixProduct,
 	checkIfGrandPrixProduct,
 	checkIfSaudiGrandPrixProduct,
@@ -60,19 +59,6 @@ const SvgTourScreenWrapper = styled.div`
 		max-width: 120rem;
 		margin: 0 auto;
 		padding-top: 2rem;
-
-		.select-screen-title {
-			span {
-				${({
-					// @ts-expect-error TS(2339): Property '$isArabianGrandPrixProduct' does not exi... Remove this comment to see the full error message
-					$isArabianGrandPrixProduct,
-				}) =>
-					$isArabianGrandPrixProduct &&
-					css`
-						${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-					`};
-			}
-		}
 	}
 `;
 
@@ -81,10 +67,6 @@ const DateTimeWrapper = styled.div`
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
 	}) => (hasBookPageInstructions ? '3rem 0 3.6rem' : '5rem 0 3.6rem')};
-	display: ${({
-		// @ts-expect-error TS(2339): Property '$isArabianGrandPrixProduct' does not exi... Remove this comment to see the full error message
-		$isArabianGrandPrixProduct,
-	}) => ($isArabianGrandPrixProduct ? 'none' : 'block')};
 
 	.date-time-content {
 		display: flex;
@@ -173,7 +155,7 @@ class SvgTourScreen extends React.Component<
 		const { id, router, product, pricing, domainConfig } = this.props;
 		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
@@ -201,7 +183,7 @@ class SvgTourScreen extends React.Component<
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
 					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
-						getAnalyticsFlowType(pricing),
+						getAnalyticsFlowType(product),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
 							? null
@@ -219,17 +201,12 @@ class SvgTourScreen extends React.Component<
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
-		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 		const isWhitelabel = isWhitelabelHost({ host });
 
 		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
-			<SvgTourScreenWrapper
-				className='desktop-booking-flow-entry-wrapper pad-top'
-				// @ts-expect-error TS(2769): No overload matches this call.
-				$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
-			>
+			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>
 				<BookingFlowHeader />
 				<div className='desktop-svg-select-screen-page-container'>
 					<div className='desktop-svg-select-screen-page-wrapper'>
@@ -270,9 +247,6 @@ class SvgTourScreen extends React.Component<
 							// @ts-expect-error TS(2769): No overload matches this call.
 							hasBookPageInstructions={hasBookPageInstructions}
 							className='date-time-wrapper'
-							$isArabianGrandPrixProduct={
-								isArabianGrandPrixProduct
-							}
 						>
 							<div className='date-time-content'>
 								<div className='date-wrap'>
@@ -300,31 +274,13 @@ class SvgTourScreen extends React.Component<
 						<div className='preference-wrapper'>
 							<div className='tour-wrap'>
 								<TitleSelectScreen
-									text={
-										isArabianGrandPrixProduct
-											? 'Select Grandstand'
-											: strings.SCREEN_TITLE.PREFERENCE
-									}
+									text={strings.SCREEN_TITLE.PREFERENCE}
 								/>
 								{/* @ts-expect-error TS(2769): No overload matches this call. */}
 								<SvgTourWrapper id={id} />
 							</div>
 						</div>
 					</div>
-
-					<Conditional if={isArabianGrandPrixProduct}>
-						<SectionWrapper>
-							{/* @ts-expect-error TS(2322): Type '{ id: string; lang: any; }' is not assignabl... Remove this comment to see the full error message */}
-							<LfcCarouselGallery id={String(id)} lang={lang} />
-						</SectionWrapper>
-						<SectionWrapper>
-							<LfcCardSection id={String(id)} lang={lang} />
-						</SectionWrapper>
-
-						<Conditional if={isWhitelabel}>
-							<div style={{ height: '8rem' }} />
-						</Conditional>
-					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			</SvgTourScreenWrapper>

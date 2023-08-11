@@ -539,7 +539,7 @@ const ChooseAlternativePage = ({
 							<DesktopTimeList
 								id={id}
 								tourId={tourId}
-								isMultiTourSingleAvailability={false}
+								isMultiVariantSingleAvailability={false}
 								disableScroll
 							/>
 						</Section>

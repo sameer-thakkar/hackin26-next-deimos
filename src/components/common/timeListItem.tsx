@@ -345,12 +345,11 @@ type Props = {
 	singleTimeSlotMode?: boolean;
 	onDropDownItemSelect?: (...args: any[]) => any;
 	priceTag?: any;
-	isSingleTour?: any;
+	hasSingleVariant?: any;
 	duration?: any;
 	inventoryType?: any;
 	openCloseTime?: any;
 	isSelectedOption?: any;
-	inventoryStructure?: any;
 	tour?: any;
 	inventory?: any;
 };
@@ -362,17 +361,16 @@ const TimeListItem = ({
 	singleTimeSlotMode,
 	onDropDownItemSelect,
 	priceTag = {},
-	isSingleTour = false,
+	hasSingleVariant = false,
 	duration,
 	inventoryType,
 	openCloseTime,
 	isSelectedOption,
-	inventoryStructure,
 	tour,
 	inventory,
 }: Props) => {
-	const getBooster = ({ isSingleTour, inventory }: any) => {
-		if (isSingleTour && !!inventory) {
+	const getBooster = ({ hasSingleVariant, inventory }: any) => {
+		if (hasSingleVariant && !!inventory) {
 			const remaining = inventory?.paxAvailability?.reduce(
 				(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
 				0,
@@ -477,13 +475,7 @@ const TimeListItem = ({
 
 				<Conditional if={singleTimeSlotMode}>
 					<SlotInfo>
-						<TourSchedule
-							// @ts-expect-error TS(2322): Type '{ inventoryStructure: any; tour: any; invent... Remove this comment to see the full error message
-							inventoryStructure={inventoryStructure}
-							tour={tour}
-							inventory={inventory}
-							singleTimeSlotMode
-						/>
+						<TourSchedule tour={tour} inventory={inventory} />
 					</SlotInfo>
 				</Conditional>
 
@@ -506,11 +498,11 @@ const TimeListItem = ({
 				<PriceBlock className={isActive ? `price-block` : ``}>
 					<PriceInfo
 						priceTag={priceTag}
-						hasSingleTour={isSingleTour}
+						hasSingleVariant={hasSingleVariant}
 					/>
 				</PriceBlock>
 			</Conditional>
-			{getBooster({ isSingleTour, inventory })}
+			{getBooster({ hasSingleVariant, inventory })}
 		</TimeListWrapper>
 	);
 };

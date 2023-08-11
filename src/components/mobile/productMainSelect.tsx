@@ -14,11 +14,10 @@ import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
-	isSingleTimeProduct,
+	hasSingleTimeSlot,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getFlowType } from 'Utils/productUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -79,14 +78,15 @@ const ProductMainSelect = (props: any) => {
 
 	const { id, booking, pricing, onTimeChange, onDateChange } = props;
 	const { selectedDate, selectedTime } = booking;
-	const { inventoryStructure } = pricing;
-	const isSingleTime = isSingleTimeProduct(inventoryStructure);
+	const { inventoryMapByDateTime } = pricing;
+	const isSingleTime =
+		Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {})?.length === 1;
 
 	React.useEffect(() => {
 		const { id, product, pricing, domainConfig, router } = props;
 		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
@@ -118,7 +118,7 @@ const ProductMainSelect = (props: any) => {
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
 					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
-						getAnalyticsFlowType(pricing),
+						getAnalyticsFlowType(product),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
 							? null
@@ -157,6 +157,7 @@ const ProductMainSelect = (props: any) => {
 			variantId: selectedVariantId,
 		});
 	};
+
 	return (
 		<SelectContainer className='product-page-wrapper product-booking-wrapper'>
 			<Calendar
@@ -166,8 +167,7 @@ const ProductMainSelect = (props: any) => {
 				useGetTicketsClicked={isSingleTime}
 				isGetTicketsClicked
 				animateClosing={
-					getFlowType(props.product) !==
-					BOOKING_FLOW_TYPE.SVG.toUpperCase()
+					props.product?.flowType !== BOOKING_FLOW_TYPE.SVG
 				}
 			/>
 

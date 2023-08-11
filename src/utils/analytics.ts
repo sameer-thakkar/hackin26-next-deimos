@@ -277,7 +277,7 @@ export const getOrderCompletionParams = ({
 	const primaryCategoryName = getPrimaryCategoryName(product);
 	const primarySubCategoryId = getPrimarySubCategoryId(product);
 	const primarySubCategoryName = getPrimarySubCategoryName(product);
-	let flowType = getAnalyticsFlowType(pricing, product);
+	let flowType = getAnalyticsFlowType(product);
 
 	return {
 		id: booking.id,
@@ -329,7 +329,7 @@ export const trackOrderCompletion = ({ booking, pricing, product }: any) => {
 };
 
 export const trackOrderFailure = (bookingRequest: any, error: any) => {
-	const { booking, pricing } = bookingRequest;
+	const { booking, product } = bookingRequest;
 	const { id } = booking;
 	const breakup = getBreakupObject(booking);
 	const pricePayable = Number(getPricePayable(breakup));
@@ -342,7 +342,7 @@ export const trackOrderFailure = (bookingRequest: any, error: any) => {
 	trackEvent({
 		eventName: 'Order Failed',
 		'Tour Group ID': id,
-		'Flow Type': getAnalyticsFlowType(pricing),
+		'Flow Type': getAnalyticsFlowType(product),
 		'Order Value': orderValue,
 		'Coupon Code': appliedPromoCode,
 		'Error Code': errorCode,
@@ -535,7 +535,7 @@ export const setBookingFlowVariablesInDataLayer = (
 	});
 	sendVariableToDataLayer({
 		name: ANALYTICS_PROPERTIES.FLOW_TYPE,
-		value: getAnalyticsFlowType(pricing),
+		value: getAnalyticsFlowType(product),
 	});
 };
 

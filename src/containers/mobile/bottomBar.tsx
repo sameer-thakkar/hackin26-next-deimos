@@ -15,18 +15,21 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	isFlexiStart,
-	isSingleTourProduct,
 	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
 import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { getOpenDatedValidity } from 'Utils/productUtils';
+import {
+	getOpenDatedValidity,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
 	getDomainConfig,
 	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -103,6 +106,7 @@ const Button = styled.div`
 
 const BottomBarElements = ({
 	booking,
+	product,
 	error,
 	show,
 	id,
@@ -124,7 +128,7 @@ const BottomBarElements = ({
 		let updatedNextRoute = nextRoute;
 		let updatedNextUrl = nextUrl;
 
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		trackBookingFlowCTAClick({
@@ -167,19 +171,19 @@ const BottomBarElements = ({
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleTour = isSingleTourProduct(pricing?.inventoryStructure);
+		const hasSingleVariant = !isMultiVariantProduct(product);
 
 		if (!isFlexStart) {
 			const localDateTime = localDateTimeToDayJSDate(
 				selectedDate,
 				`${selectedTime || ''}`,
 			);
-			const formatString = hasSingleTour ? 'LT' : 'ddd, MMM D, LT';
+			const formatString = hasSingleVariant ? 'LT' : 'ddd, MMM D, LT';
 			return localDateTime.format(formatString);
 		}
 
 		const localDate = localDateTimeToDayJSDate(selectedDate);
-		return !hasSingleTour && localDate.format('ddd, MMM D');
+		return !hasSingleVariant && localDate.format('ddd, MMM D');
 	};
 
 	const getTourFromTourId = (tourId: any) =>
@@ -195,7 +199,7 @@ const BottomBarElements = ({
 		if (!selectedTourId) {
 			return null;
 		}
-		if (isSingleTourProduct(pricing?.inventoryStructure)) {
+		if (!isMultiVariantProduct(product)) {
 			return selectedDate && !instantCheckout
 				? dayjs(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
@@ -232,6 +236,7 @@ BottomBarElements.PropTypes = {
 	id: PropTypes.string,
 	booking: PropTypes.object,
 	pricing: PropTypes.object,
+	product: PropTypes.object,
 	nextUrl: PropTypes.string,
 	nextRoute: PropTypes.string,
 	replaceUrl: PropTypes.bool,
@@ -248,6 +253,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	id: ownProps.id,
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
 	domainConfig: getDomainConfig(state),
 	experienceTimeZone: getCurrentCityTimeZone(state),
 	checkoutMetadata: getCheckoutMetadataById({ state, id: ownProps.id }),

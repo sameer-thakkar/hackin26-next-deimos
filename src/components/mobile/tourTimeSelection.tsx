@@ -7,7 +7,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
-import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourTimeSelectionBase from 'Components/common/tourTimeSelection';
 import SeatingChart from 'Components/mobile/seatingChart';
@@ -16,12 +15,7 @@ import TourSlotsList from 'Components/mobile/tourSlotsList';
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	bookingFlowReplace,
-	checkIfArabianGrandPrixProduct,
-	getBookingFlowUrl,
-	isSingleTimeProduct,
-} from 'Utils/bookingFlowUtils';
+import { bookingFlowReplace, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import {
 	getConstructedDateTimeData,
 	getScheduleInfoList,
@@ -34,9 +28,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const SelectionSummary = styled.div<{ $isArabianGrandPrixProduct?: boolean }>`
-	display: ${({ $isArabianGrandPrixProduct }) =>
-		$isArabianGrandPrixProduct ? 'none' : 'grid'};
+const SelectionSummary = styled.div`
+	display: grid;
 	grid-template-columns: 1fr auto;
 	justify-content: space-between;
 	padding: 1.6rem 2.4rem;
@@ -65,7 +58,7 @@ const EditLink = styled.a`
 	align-self: start;
 	text-align: right;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
+	line-height: 2rem; // overridden to center the element with IconTextWrapper's first line
 
 	&& {
 		color: ${colors.BEACH};
@@ -86,22 +79,20 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	};
 
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
-		const { booking, id, pricing } = this.props;
-		const { selectedTime, language: lang, selectedDate } = booking;
-		const { inventoryStructure, inventoryMapByDateTime } = pricing;
-		const isSingleTime = isSingleTimeProduct(inventoryStructure);
+		const { booking, pricing } = this.props;
+		const { id, selectedTime, language: lang, selectedDate } = booking;
+		const { inventoryMapByDateTime } = pricing;
+		const availableTimeSlots = Object.keys(
+			inventoryMapByDateTime?.[selectedDate] ?? {},
+		);
 
-		if (isSingleTime) {
-			const [firstAvailableTime] =
-				Object.keys(inventoryMapByDateTime?.[selectedDate]) ?? [];
+		if (availableTimeSlots?.length === 1) {
+			const [firstAvailableTime] = availableTimeSlots ?? [];
 			this.onTimeSlotChange({
 				defaultSelection: true,
 				time: firstAvailableTime,
 			});
-		}
-
-		if (!selectedTime && !isSingleTime) {
+		} else if (!selectedTime) {
 			bookingFlowReplace({
 				id,
 				lang,
@@ -183,7 +174,6 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			[],
 		);
 		const showScheduleInfo = uniqueScheduleInfos.length === 1;
-		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 		const tourSlotsListProps = {
 			pricing,
@@ -225,9 +215,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 				}`}
 			>
 				<div className='seat-time-selector-wrapper'>
-					<SelectionSummary
-						$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
-					>
+					<SelectionSummary>
 						<IconTextWrapper $threeColumn>
 							<CalendarIcon />
 							<LSpan>{getSelectedDateTime()}</LSpan>
@@ -245,7 +233,6 @@ class TourTimeSelection extends TourTimeSelectionBase {
 						</IconTextWrapper>
 					</SelectionSummary>
 					{seatSVG ? (
-						// @ts-expect-error TS(2769): No overload matches this call.
 						<SeatingChart
 							svg={seatSVG}
 							className='seat-svg'
@@ -254,14 +241,10 @@ class TourTimeSelection extends TourTimeSelectionBase {
 							seatmapData={seatmapData}
 							onSvgClick={this.onSvgClick}
 							onSvgHover={this.onSvgHover}
-							isArabianGrandPrixProduct={
-								isArabianGrandPrixProduct
-							}
 						/>
 					) : null}
 				</div>
 				<div className='times-wrapper'>
-					{/* @ts-expect-error */}
 					<TourSlotsList
 						id={id}
 						onStageChange={onStageChange}

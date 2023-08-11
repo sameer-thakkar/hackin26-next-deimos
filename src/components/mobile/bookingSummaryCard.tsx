@@ -35,8 +35,9 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
-	getFlowType,
+	hasSingleTimeSlot,
 	isSeatmap,
+	isSingleDateProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -75,7 +76,6 @@ import {
 	formatTime,
 	getCurrentDateInTimezone,
 	getDayName,
-	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
@@ -1119,11 +1119,11 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 	renderDateTimeSelection = () => {
 		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
-		const { lang, id } = this.props;
-		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { flowType } = this.props;
+		const { lang, id, product, pricing, booking } = this.props;
+		const { inventoryMap } = pricing;
+		const { selectedDate, selectedTourId } = booking;
 		let stage;
-		switch (flowType) {
+		switch (product?.flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
@@ -1149,7 +1149,16 @@ class BookingSummaryCardElements extends React.PureComponent<
 				<CalendarIconMin />
 				<LSpan className='block'>{this.getDateTime()}</LSpan>
 
-				<Conditional if={!checkIfArabianGrandPrixProduct(id)}>
+				<Conditional
+					if={
+						!isSingleDateProduct(inventoryMap) ||
+						!hasSingleTimeSlot(
+							inventoryMap,
+							selectedDate,
+							selectedTourId,
+						)
+					}
+				>
 					<Link href={dateEditRoute} as={dateEditURL} passHref>
 						<EditLink
 							onClick={() => this.sendAnalyticsEvent('Datetime')}
@@ -1165,10 +1174,10 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 	renderTicketSelection = () => {
 		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { booking, flowType, lang, id } = this.props;
+		const { booking, product, lang, id } = this.props;
 		const { selectedDate, selectedTime } = booking;
 		let stage;
-		switch (flowType) {
+		switch (product?.flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
@@ -1465,10 +1474,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currency = product?.currency;
 	const host = getHost(state);
 	const productTags = getProductTags(state, id, booking);
-	const flowType = getFlowType(pricing, product);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimezone = getCurrentCityTimeZone(state);
 	const { showCashbackInfo } = getDomainConfig(state);
+
 	return {
 		id,
 		product,
@@ -1483,7 +1492,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host,
 		productTags,
 		showCashbackInfo,
-		flowType,
 		lang,
 		checkoutMetadata,
 		experienceTimezone,

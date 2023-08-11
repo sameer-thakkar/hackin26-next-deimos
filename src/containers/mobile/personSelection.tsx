@@ -12,7 +12,7 @@ import NumberPicker from 'Components/common/numberPicker';
 import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
 
 import { trackEvent } from 'Utils/analytics';
-import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import {
 	getPriceProfile,
 	getSelectedInventory,
@@ -22,6 +22,7 @@ import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -422,11 +423,10 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 	};
 
 	sendAnalyticsEvent = ({ selectionMap, personType }: any) => {
-		const { id, booking, pricing } = this.props;
-		const { inventoryStructure } = pricing;
+		const { id, booking, pricing, product } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
-		const tourFlowType = isMultiTour
+		const isMultiVariant = isMultiVariantProduct(product);
+		const tourFlowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 		trackEvent({
@@ -596,8 +596,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	if (isLivePricingEnabled && breakup) {
 		breakupByPaxType = getBookingPriceBreakupByPaxType(breakup, tour.id);
 	}
-
 	const selectedVariantId = getSelectedVariantId(state, id);
+
 	return {
 		id,
 		location,

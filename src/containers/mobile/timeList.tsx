@@ -4,8 +4,6 @@ import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 import styled from 'styled-components';
 
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
@@ -13,18 +11,17 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
-	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
 
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -40,6 +37,7 @@ type VerticalTimeListProps = {
 	id?: string;
 	pricing?: any;
 	booking?: any;
+	product?: any;
 	onTimeChange?: (...args: any[]) => any;
 	tour?: any;
 	showFrom?: any;
@@ -130,9 +128,9 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	};
 
 	getTimeSlotHTML() {
-		const { tour, pricing, booking } = this.props;
-		const { currency, inventoryStructure } = pricing;
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const { id, tour, pricing, booking, product } = this.props;
+		const { currency } = pricing;
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		const { selectedTime } = booking;
 		const timeSlots = this.getTimeSlots();
 
@@ -150,13 +148,13 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 
 			return (
 				<TimeListItem
-					tgid={this.props.id}
+					tgid={id}
 					key={index}
 					timeSlot={slotTimeKey}
 					isActive={isActive}
 					priceTag={priceTag}
 					singleTimeSlotMode={timeSlots?.length === 1}
-					isSingleTour={isSingleTour}
+					hasSingleVariant={hasSingleVariant}
 					// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 					onDropDownItemSelect={
 						isActive
@@ -168,7 +166,6 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 					inventoryType={inventoryType}
 					openCloseTime={openCloseTime}
 					inventory={slot}
-					inventoryStructure={inventoryStructure}
 					tour={tour}
 				/>
 			);
@@ -202,17 +199,16 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	}
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, pricing, isSeatmapFlow } = this.props;
+		const { id, booking, product, pricing, isSeatmapFlow } = this.props;
 		const { selectedDate, selectedTourId } = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const isMultiVariant = isMultiVariantProduct(product);
 		if (selectedDate) {
 			const structuredTimeList = getStructuredTimeList(
 				this.getTimeSlots(),
 				pricing,
 				isSeatmapFlow,
 			);
-			const tourFlowType = isMultiTour
+			const tourFlowType = isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 			const flowType = isSeatmapFlow
@@ -254,7 +250,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const { selectedTourId } = booking;
 	const tour = pricing?.tourMap?.[`${selectedTourId}`]?.[0];
+
 	return {
+		product: getProduct(state, id),
 		pricing,
 		booking,
 		tour,

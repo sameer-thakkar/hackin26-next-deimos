@@ -145,7 +145,7 @@ const ComboSelectScreen = ({
 		if (!pageLoadTracked) {
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 			});
 			setPageLoaded(true);
 		}
@@ -204,7 +204,7 @@ const ComboSelectScreen = ({
 			label: EN.PROCEED_TO_PAYMENT,
 			tgid: id,
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 		});
 
 		const { lang } = Router.query;
@@ -257,6 +257,7 @@ const ComboSelectScreen = ({
 						tourNumber={index + 1}
 						tour={tourMap?.[String(tourId)]?.[0]}
 						pricing={pricing}
+						product={product}
 						selectionState={getTourSelectionState(booking, tourId)}
 					/>
 				))}

@@ -69,7 +69,7 @@ const SeatMapSelectionPanel = ({
 	);
 
 	const { selectedDate, selectedTime } = booking;
-	const { inventoryStructure } = inventoryData ?? {};
+	const { inventoryMap } = inventoryData ?? {};
 	const isLtt = isLttShow(host);
 	const {
 		name,
@@ -94,7 +94,7 @@ const SeatMapSelectionPanel = ({
 		true,
 	)?.length;
 	const showTimeHeading = availableTimeSlotsLength > 1;
-	const isSingleDateTour = isSingleDateProduct(inventoryStructure);
+	const isSingleDateTour = isSingleDateProduct(inventoryMap);
 	const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
 
 	const isSeatmapSelectPage = doesCurrentRouteIncludeString(

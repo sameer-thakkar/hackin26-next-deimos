@@ -29,7 +29,6 @@ export const receivePricingForRange = ({
 	variants,
 	currenciesMap,
 	flushExistingInventories,
-	inventoryStructure,
 }: any) => ({
 	type: pricingActions.RECEIVE_PRICING_FOR_RANGE,
 	payload: {
@@ -40,7 +39,6 @@ export const receivePricingForRange = ({
 		variants,
 		currenciesMap,
 		flushExistingInventories,
-		inventoryStructure,
 	},
 });
 

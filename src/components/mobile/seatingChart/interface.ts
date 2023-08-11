@@ -6,6 +6,4 @@ export interface ISeatingChartMobile {
 	selectedTourId: number;
 	tourIds: Array<number>;
 	seatmapData: Record<string, any>;
-	dynamicallySetHeight: boolean;
-	isArabianGrandPrixProduct?: boolean;
 }

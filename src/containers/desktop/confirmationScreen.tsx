@@ -666,13 +666,8 @@ class ConfirmationPage extends React.Component<Props, State> {
 	};
 
 	onPageLoad = () => {
-		const {
-			product,
-			booking,
-			fetchProductList,
-			pricing,
-			orderStatusConfirmation,
-		} = this.props;
+		const { product, booking, fetchProductList, orderStatusConfirmation } =
+			this.props;
 		const {
 			bookingResponse: { id: itineraryId, status: bookingStatus },
 			userFields,
@@ -693,7 +688,7 @@ class ConfirmationPage extends React.Component<Props, State> {
 		) {
 			this.startApiCallTimer(itineraryId);
 		}
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(product);
 		trackPageView({
 			pageType: PAGE_TYPE.ORDER_CONFIRMATION,
 			'Itinerary ID': itineraryId,

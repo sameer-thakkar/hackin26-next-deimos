@@ -85,7 +85,7 @@ const ProductMainSelect = ({
 		const { listingPrice, livePricingSupported } = product;
 
 		const { finalPrice, currencyCode } = listingPrice ?? {};
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
@@ -120,7 +120,7 @@ const ProductMainSelect = ({
 		setPageLoaded(true);
 
 		if (!pageLoadTracked) {
-			const flowType = getAnalyticsFlowType(pricing);
+			const flowType = getAnalyticsFlowType(product);
 			const mbName =
 				domainConfig.name === 'Headout' ? null : domainConfig.name;
 			trackPageLoaded({

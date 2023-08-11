@@ -21,15 +21,7 @@ export const receiveCalendarInventories = ({
 }: any): CalendarActionTypes => {
 	const { dates: inventoryMap, metadata } = payload;
 	const sortedInventoryDates = sortDateArray(Object.keys(inventoryMap));
-	const {
-		startDate: fromDate,
-		endDate: toDate,
-		currency,
-		multiTour,
-		multiDate,
-		multiTime,
-		flowType,
-	} = metadata;
+	const { startDate: fromDate, endDate: toDate, currency } = metadata;
 	return {
 		type: ActionTypes.RECEIVE_CALENDAR_INVENTORIES,
 		payload: {
@@ -39,11 +31,7 @@ export const receiveCalendarInventories = ({
 			fromDate,
 			toDate,
 			currency,
-			multiTour,
-			multiDate,
-			multiTime,
 			tourId,
-			flowType,
 		},
 	};
 };

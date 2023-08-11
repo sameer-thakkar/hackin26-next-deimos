@@ -38,7 +38,6 @@ const SeatmapSeatsColumn = ({
 	enableUndoMode,
 	invalidBookableFromSelectedSeats,
 	nextButtonClicked,
-	pricing,
 	product,
 	mbName,
 	clearSelectedSeats,
@@ -59,7 +58,7 @@ const SeatmapSeatsColumn = ({
 	const handleToggleView = () => {
 		trackMwebDrawer({
 			isOpen: collapsed,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: product.id,
 			type: 'Selected Seat Drawer',
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
@@ -78,7 +77,7 @@ const SeatmapSeatsColumn = ({
 		setCollapsed(true);
 		trackMwebDrawer({
 			isOpen: false,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: product.id,
 			type: 'Selected Seat Drawer',
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),

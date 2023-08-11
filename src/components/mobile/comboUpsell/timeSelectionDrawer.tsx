@@ -3,14 +3,11 @@ import { useSelector } from 'react-redux';
 
 import TourTimeListItem from 'Components/common/tourTimeListItem';
 
-import {
-	getInventoryType,
-	getSchedule,
-	isSingleTourProduct,
-} from 'Utils/bookingFlowUtils';
+import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
-import { getPricing } from 'Utils/stateUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { strings } from 'Constants/strings';
@@ -37,9 +34,10 @@ const TimeSelectionBottomDrawer = ({
 	selectedDate,
 	selectedTime,
 }: ITimeSelectionBottomDrawer) => {
-	const { pricing } = useSelector(state => {
+	const { pricing, product } = useSelector(state => {
 		return {
 			pricing: getPricing(state, productId),
+			product: getProduct(state, productId),
 		};
 	});
 
@@ -47,12 +45,11 @@ const TimeSelectionBottomDrawer = ({
 		return null;
 	}
 
-	const { inventoryMapByTourDate, currency, inventoryStructure } =
-		pricing || {};
+	const { inventoryMapByTourDate, currency } = pricing || {};
 	const tour = getTour(pricing, upsellProductTourId);
 	const invSlots =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[selectedDate];
-	const isSingleTour = isSingleTourProduct(inventoryStructure);
+	const hasSingleVariant = !isMultiVariantProduct(product);
 
 	const onDropDownItemSelect = (selectedTimeKey: string) => {
 		onTimeSlotSelection({
@@ -91,7 +88,7 @@ const TimeSelectionBottomDrawer = ({
 								//@ts-expect-error Type '{ price: any; originalPrice: any; discount: number; discountInPercent: number; currency: any; } | null' is not assignable to type 'Record<string, any>'.
 								priceTag={getPriceTag(slot, currency)}
 								singleTimeSlotMode={false}
-								isSingleTour={isSingleTour}
+								hasSingleVariant={hasSingleVariant}
 								//@ts-expect-error Type '((selectedTimeKey: string) => void) | null' is not assignable to type '(...args: any[]) => any'.
 								onDropDownItemSelect={
 									isActive ? null : onDropDownItemSelect

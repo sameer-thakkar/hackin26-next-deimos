@@ -234,6 +234,7 @@ const SvgTourItemContent = styled.div<{
 type Props = {
 	tourGroupId?: string;
 	tour?: any;
+	product?: any;
 	inventory?: any;
 	isAvailable: boolean;
 	tourId: string;
@@ -259,6 +260,7 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 			// @ts-expect-error TS(2339): Property 'priceProfileMap' does not exist on type ... Remove this comment to see the full error message
 			priceProfileMap,
 			currency,
+			product,
 		} = this.props;
 		const priceTagObject = getPriceTag(
 			inventory,
@@ -270,13 +272,13 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 			label: EN.NEXT,
 			tgid: tourGroupId,
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(tourGroupId),
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
 			// @ts-expect-error TS(2531): Object is possibly 'null'.

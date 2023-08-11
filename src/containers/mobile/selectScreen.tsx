@@ -23,13 +23,15 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
-	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
-	isSingleTourProduct,
+	isSingleDateProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -146,7 +148,7 @@ class SelectScreen extends React.Component<
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.BOOKING,
 			livePricingSupported,
@@ -174,21 +176,19 @@ class SelectScreen extends React.Component<
 			isPriceFetchInProgress,
 			// @ts-expect-error TS(2339): Property 'clearBookingTime' does not exist on type... Remove this comment to see the full error message
 			clearBookingTime,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-			inventoryData,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
 			booking,
 			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 			onFetchCheckoutMetadata,
+			product,
 		} = this.props;
 		const {
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
 		} = prevProps;
 		if (!pricing || isPriceFetchInProgress) return;
-		const { inventoryStructure } = inventoryData;
-		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
+		if (!selectedTourId && !isMultiVariantProduct(product)) {
 			this.setDefaultTour();
 		}
 		if (prevSelectedDate !== selectedDate) {
@@ -211,19 +211,15 @@ class SelectScreen extends React.Component<
 				() => {
 					trackPageLoaded({
 						pageType: PAGE_TYPE.SELECT,
-						'Flow Type': getAnalyticsFlowType(pricing),
+						'Flow Type': getAnalyticsFlowType(product),
 					});
 				},
 			);
 	}
 
 	onMoreDatesClick = () => {
-		const {
-			id,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-			inventoryData: { inventoryStructure },
-		} = this.props;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const { id, product } = this.props;
+		const isMultiVariant = isMultiVariantProduct(product);
 		this.setState({ showLoader: true });
 		import(
 			/* webpackChunkName: 'MobileBookingCalendar' */ './moreDatesPopup'
@@ -238,7 +234,7 @@ class SelectScreen extends React.Component<
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
 			'Calendar Type': 'popup',
-			'Flow Type': isMultiTour
+			'Flow Type': isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
@@ -289,7 +285,6 @@ class SelectScreen extends React.Component<
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
-		const shouldAutoScroll = isSingleTime ? true : false;
 
 		return (
 			<Conditional if={!!selectedTourId}>
@@ -297,7 +292,7 @@ class SelectScreen extends React.Component<
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
-						shouldAutoScroll={shouldAutoScroll}
+						shouldAutoScroll={isSingleTime}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -306,15 +301,16 @@ class SelectScreen extends React.Component<
 
 	getTourTimeSectionTitle = () => {
 		const {
+			product,
 			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-			inventoryData: { inventoryStructure },
+			inventoryData: { inventoryMap },
 		} = this.props;
 
-		if (isUnavailableProduct(inventoryStructure)) {
+		if (isUnavailableProduct(inventoryMap)) {
 			return null;
 		}
 
-		if (isSingleTourProduct(inventoryStructure)) {
+		if (!isMultiVariantProduct(product)) {
 			return strings.VP_TITLE_TIME;
 		}
 
@@ -403,10 +399,9 @@ class SelectScreen extends React.Component<
 		if (isPriceFetchInProgress) return <PageLoader />;
 
 		const { inventory, inventoryMapByTourDate } = pricing;
-		const { inventoryStructure } = inventoryData;
-		const isSingleDateProduct =
-			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const { inventoryMap } = inventoryData;
+		const isSingleDate = isSingleDateProduct(inventoryMap);
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		const inventoryTimeSlots =
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
@@ -438,11 +433,11 @@ class SelectScreen extends React.Component<
 							className='block'
 							typeSetLabel={TYPE_LABELS.HEADING_XS}
 						>
-							{isSingleDateProduct
+							{isSingleDate
 								? strings.VP_TITLE_DATE
 								: strings.VP_TITLE_SELECT_DATE}
 						</TextBlock>
-						{!isSingleDateProduct ? (
+						{!isSingleDate ? (
 							<DateList
 								// @ts-expect-error TS(2769): No overload matches this call.
 								id={id}
@@ -455,7 +450,6 @@ class SelectScreen extends React.Component<
 									isNextAvailableDateClick
 								}
 								isCalendarOpen={isCalendarOpen}
-								inventoryStructure={inventoryStructure}
 							/>
 						) : (
 							<SingleDateBlock id={id} />
@@ -473,7 +467,7 @@ class SelectScreen extends React.Component<
 					</Conditional>
 					{/* {this.getTourTimeSectionHTML()} */}
 
-					<Conditional if={!isSingleTour}>
+					<Conditional if={!hasSingleVariant}>
 						<TourWrapperSection
 							// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
 							id={id}
@@ -486,7 +480,7 @@ class SelectScreen extends React.Component<
 
 					<Conditional
 						if={
-							isSingleTour ||
+							hasSingleVariant ||
 							(isSingleTime &&
 								selectedDate &&
 								selectedTourId &&
@@ -506,7 +500,7 @@ class SelectScreen extends React.Component<
 						selectedTourId
 					}
 				>
-					{this.showBottomBar(!(isSingleTour || isSingleTime))}
+					{this.showBottomBar(!(hasSingleVariant || isSingleTime))}
 				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />

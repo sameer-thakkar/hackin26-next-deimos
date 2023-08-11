@@ -186,6 +186,7 @@ const TourDetailsSelection = ({
 	tourNumber,
 	tour,
 	pricing,
+	product,
 	selectionState,
 }: any) => {
 	const [activeModal, changeActiveModal] = React.useState(null);
@@ -393,7 +394,7 @@ const TourDetailsSelection = ({
 									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 									drawerType: MWEB_DRAWER_TYPES.PAX_DRAWER,
 									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
-									flowType: getAnalyticsFlowType(pricing),
+									flowType: getAnalyticsFlowType(product),
 									ranking: tourNumber,
 								});
 							}}

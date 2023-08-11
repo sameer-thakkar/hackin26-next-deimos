@@ -298,24 +298,22 @@ const DatePickerBigElements = ({
 
 	// Being used in the children
 	const getMonthDivs = (monthDateMap: any) =>
-		monthDateMap.map((month: any, index: any) => {
-			return (
-				<DatePickerBigMonth
-					month={month}
-					ranking={index + 1}
-					id={product.id}
-					flowType={getAnalyticsFlowType(pricing)}
-					mbName={name}
-					key={index}
-				/>
-			);
-		});
+		monthDateMap.map((month: any, index: any) => (
+			<DatePickerBigMonth
+				month={month}
+				ranking={index + 1}
+				id={product.id}
+				flowType={getAnalyticsFlowType(product)}
+				mbName={name}
+				key={index}
+			/>
+		));
 
 	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
 
 	React.useEffect(() => {
 		if (!isVisibilityTracked && minInventoryMap) {
-			const flowType = getAnalyticsFlowType(pricing);
+			const flowType = getAnalyticsFlowType(product);
 			const mbName = name === 'Headout' ? null : name;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_VIEWED,

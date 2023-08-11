@@ -3,9 +3,7 @@ import styled, { css } from 'styled-components';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-export const SeatingChartWrapper = styled.div<{
-	$isArabianGrandPrixProduct: boolean;
-}>`
+export const SeatingChartWrapper = styled.div`
 	.seating-chart-svg {
 		svg {
 			max-height: 22rem;
@@ -38,13 +36,6 @@ export const SeatingChartWrapper = styled.div<{
 				font-family: ${fonts.HALYARD.TEXT};
 				fill: #444;
 			}
-
-			${({ $isArabianGrandPrixProduct }) =>
-				$isArabianGrandPrixProduct &&
-				css`
-					max-height: 100%;
-					padding: 1rem;
-				`};
 		}
 	}
 

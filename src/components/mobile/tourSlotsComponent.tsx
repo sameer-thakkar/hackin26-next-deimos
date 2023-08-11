@@ -5,7 +5,7 @@ import Conditional from 'Components/common/conditional';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getProduct } from 'Utils/stateUtils';
 import {
 	formatOriginalPrice,
 	formatTimeSlotPrice,
@@ -24,6 +24,7 @@ import ReadMore from './readMore';
 type TourSlotsComponentProps = {
 	id?: string;
 	tour?: any;
+	product?: any;
 	filteredTime?: string;
 	timeSlots: any;
 	onTourHighlight: (...args: any[]) => any;
@@ -72,8 +73,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 			tour,
 			timeSlots,
 			showTour,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
-			pricing,
+			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
@@ -83,7 +83,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: this.getPriceAnalytics(
@@ -233,9 +233,13 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 	}
 }
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { name } = getDomainConfig(state);
-	return { mbName: name };
+
+	return {
+		mbName: name,
+		product: getProduct(state, ownProps.id),
+	};
 };
 
 export default connect(mapStateToProps, null)(TourSlotsComponent);

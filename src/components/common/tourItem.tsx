@@ -206,7 +206,6 @@ const TourItemElements = ({
 	isAvailable,
 	inventory,
 	currency,
-	inventoryStructure,
 	tourId,
 	variantId,
 	onTourItemClick,
@@ -268,10 +267,7 @@ const TourItemElements = ({
 				eventName: 'Tour Card Visible',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
-					pricing,
-					product,
-				),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.TGID]: id,
 				[ANALYTICS_PROPERTIES.RANKING]:
 					tourOrdering?.indexOf(tourId) + 1,
@@ -346,12 +342,7 @@ const TourItemElements = ({
 				</TextBlock>
 
 				<div className='descriptors'>
-					<TourSchedule
-						// @ts-expect-error TS(2339): Type '{ inventoryStructure: ObjectConstructor; tour: any; inventory: any; }' is not assignable... Remove this comment to see the full error message
-						inventoryStructure={inventoryStructure}
-						tour={tour}
-						inventory={scheduleInventory}
-					/>
+					<TourSchedule tour={tour} inventory={scheduleInventory} />
 				</div>
 
 				<PriceCTAWrapper>

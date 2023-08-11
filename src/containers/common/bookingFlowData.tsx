@@ -32,7 +32,6 @@ import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getFlowType,
 	getProductPageTitle,
 	getTourCityCode,
 	hasComboVariants,
@@ -255,7 +254,7 @@ class BookingFlowData extends React.Component<
 			(variant: any) => String(variant.id) === String(variantId),
 		)?.[0];
 		const isBroadway = isReservationFlow(product);
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
@@ -368,7 +367,7 @@ class BookingFlowData extends React.Component<
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 		const showDateTime =
-			getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
+			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
 				stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT);
 		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))

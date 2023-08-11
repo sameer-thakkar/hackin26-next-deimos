@@ -8,11 +8,7 @@ import { COLORS } from '@headout/fresh-aer';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import dayjs from 'Utils/dayjsUtil';
-import {
-	getCalendarInventories,
-	getInventory,
-	getInventoryStructure,
-} from 'Utils/stateUtils';
+import { getCalendarInventories, getInventory } from 'Utils/stateUtils';
 
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 
@@ -126,7 +122,6 @@ const SingleTourDateSection = ({
 
 const mapStateToProps = (state: any, ownProps: any) => ({
 	inventory: getInventory(state, ownProps.id),
-	inventoryStructure: getInventoryStructure(state, ownProps.id),
 	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 

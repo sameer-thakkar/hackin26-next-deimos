@@ -15,7 +15,12 @@ import {
 	getBookingFlowUrl,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -212,10 +217,11 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const pricing = getPricing(state, ownProps.id);
+	const product = getProduct(state, ownProps.id);
 	const { variantId: selectedVariantId } = query;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 	const isSeatmap =
-		getAnalyticsFlowType(pricing) === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
+		getAnalyticsFlowType(product) === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 
 	return {
 		showCheckoutFlow: getDomainConfig(state)?.['showCheckoutFlow'],

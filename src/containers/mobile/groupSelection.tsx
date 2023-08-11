@@ -8,10 +8,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 
 import { trackEvent } from 'Utils/analytics';
-import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -134,11 +135,10 @@ class GroupSelectionElements extends React.Component<
 	};
 
 	sendAnalyticsEvent = (groupSize: any) => {
-		const { booking, pricing } = this.props;
-		const { inventoryStructure } = pricing;
+		const { booking, pricing, product } = this.props;
 		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
-		const tourFlowType = isMultiTour
+		const isMultiVariant = isMultiVariantProduct(product);
+		const tourFlowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 		trackEvent({

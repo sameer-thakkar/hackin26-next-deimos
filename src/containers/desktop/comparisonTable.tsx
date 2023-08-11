@@ -2,7 +2,6 @@ import React from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
-/* Styled Components */
 import {
 	AvailabilityContainer,
 	AvailabilitySection,
@@ -57,11 +56,11 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 	let substageRoute = '';
 
 	switch (true) {
-		case flowType === BOOKING_FLOW_TYPE.SEATMAP?.toUpperCase():
-			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_VARIANT}/`;
+		case flowType === BOOKING_FLOW_TYPE.SEATMAP:
+			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_VARIANT?.toLowerCase()}/`;
 			break;
-		case flowType === BOOKING_FLOW_TYPE.SVG?.toUpperCase():
-			substageRoute = `${BOOKING_FLOW_STAGE.SVG_SELECT}/`;
+		case flowType === BOOKING_FLOW_TYPE.SVG:
+			substageRoute = `${BOOKING_FLOW_STAGE.SVG_SELECT?.toLowerCase()}/`;
 			break;
 		default:
 			substageRoute = '';

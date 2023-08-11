@@ -22,7 +22,6 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	handleCachedDateExpiry,
-	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -36,6 +35,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -457,8 +457,9 @@ class HorizontalDateList extends React.PureComponent<
 			isAltFlow,
 			booking,
 			pricing,
+			product,
 		} = this.props;
-		const { inventoryMap, inventoryStructure } = inventoryData;
+		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
 		const inventory = inventoryMap?.[selectedDateKey];
 		if (!inventory) {
@@ -496,11 +497,7 @@ class HorizontalDateList extends React.PureComponent<
 
 		// Clear Tour Selection on Date Change
 		// isAltFlow - Alternate flow doesn't allow variants to be changed
-		if (
-			!isSingleTourProduct(inventoryStructure) &&
-			!isSeatMap &&
-			!isAltFlow
-		) {
+		if (isMultiVariantProduct(product) && !isSeatMap && !isAltFlow) {
 			onTourChange({ id, defaultSelection: true });
 			onVariantChange({ id, defaultSelection: true });
 		}
@@ -513,11 +510,11 @@ class HorizontalDateList extends React.PureComponent<
 			citiesMap,
 			// @ts-expect-error TS(2339): Property 'comparisonTableProductInfo' does not exi... Remove this comment to see the full error message
 			comparisonTableProductInfo: { cityCode },
-			pricing,
 			booking,
+			product,
 		} = this.props;
 		const { selectedTourId } = booking;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(product);
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
 		// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message
 		trackDateSelected({
@@ -731,17 +728,14 @@ class HorizontalDateList extends React.PureComponent<
 	}
 
 	sendAnalyticsEvent = () => {
-		const {
-			id,
-			inventoryData: { inventoryStructure },
-		} = this.props;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const { id, product } = this.props;
+		const isMultiVariant = isMultiVariantProduct(product);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
 			'Calendar Type': 'popup',
-			'Flow Type': isMultiTour
+			'Flow Type': isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});

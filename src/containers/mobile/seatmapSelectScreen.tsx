@@ -9,11 +9,8 @@ import SeatmapBottomBar from 'Containers/mobile/seatmapBottomBar';
 
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import LeftRightContent from 'Components/mobile/leftRightContent';
-
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { checkIsMicroband, trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
@@ -26,7 +23,6 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
-	getCalendarInventories,
 	getDomainConfig,
 	getHost,
 	getPriceFetchingStatus,
@@ -70,7 +66,7 @@ type SeatmapSelectScreenProps = {
 	onMountDispatch: (...args: any[]) => any;
 	onTimeListClose: (...args: any[]) => any;
 	selectedTourId?: number;
-	inventoryStructure: string;
+	inventoryMap: any;
 	inventoryList: any;
 	sortedInventoryDates: any;
 	tourMap: any;
@@ -85,7 +81,6 @@ type SeatmapSelectScreenProps = {
 };
 
 const SeatmapSelectScreen = ({
-	inventoryStructure,
 	id,
 	product,
 	pricing,
@@ -101,6 +96,7 @@ const SeatmapSelectScreen = ({
 	booking,
 	changeBookingDate,
 	host,
+	inventoryMap,
 }: SeatmapSelectScreenProps) => {
 	// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 	const { selectedDate } = { booking };
@@ -122,7 +118,7 @@ const SeatmapSelectScreen = ({
 		);
 
 		triggerSelectPageEvents({
-			flowType: getAnalyticsFlowType(pricing, product),
+			flowType: getAnalyticsFlowType(product),
 			price: finalPrice,
 			currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,
@@ -145,7 +141,7 @@ const SeatmapSelectScreen = ({
 		if (!pageLoadTracked) {
 			trackPageLoaded({
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				pageType: PAGE_TYPE.SELECT,
 			});
@@ -203,7 +199,7 @@ const SeatmapSelectScreen = ({
 
 	const getTourTimeSectionTitle = () => {
 		if (
-			isUnavailableProduct(inventoryStructure) ||
+			isUnavailableProduct(inventoryMap) ||
 			id === HARRY_POTTER_CURSED_CHILD_TGID
 		) {
 			return null;
@@ -212,7 +208,7 @@ const SeatmapSelectScreen = ({
 	};
 
 	const isSingleDateProduct =
-		isSingleDateProductFromBookingUtils(inventoryStructure);
+		isSingleDateProductFromBookingUtils(inventoryMap);
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 
@@ -243,7 +239,7 @@ const SeatmapSelectScreen = ({
 					onClickMoreDates={onMoreDatesClick}
 					isCalendarOpen={isCalendarOpen}
 					isSeatMap
-					inventoryStructure={inventoryStructure}
+					inventoryMap={inventoryMap}
 					onClose={onCalendarClose}
 					isLtt={isLtt}
 				/>
@@ -273,8 +269,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const host = getHost(state);
 	const hsid = getSandboxID(state);
-	const inventoryData = getCalendarInventories(state, id);
-	const { inventoryStructure } = inventoryData;
 
 	return {
 		id,
@@ -282,7 +276,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		booking,
 		selectedTourId,
-		inventoryStructure,
 		availabilities,
 		tourMap,
 		sortedInventoryDates,

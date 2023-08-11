@@ -159,14 +159,12 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 				query: { lang },
 			},
 			booking,
-			inventoryData,
 			date,
 		} = this.props;
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 		if (!date || !selectedTime) return;
 		routeToBookingFlow(
 			product?.id,
-			{},
 			{
 				...booking,
 				selectedDate: fullDateAsString,
@@ -177,7 +175,6 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 				date,
 			},
 			false,
-			inventoryData,
 			product,
 		);
 	};

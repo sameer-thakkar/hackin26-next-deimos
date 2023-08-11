@@ -253,7 +253,6 @@ const hydrateComboApplicationState =
 				}),
 			),
 		);
-		// call for the TGID - being used in inventoryStructure logic
 		calendarPromises.push(
 			dispatch(
 				fetchCalendarInventories({ id, currency: clientCurrencyCode }),

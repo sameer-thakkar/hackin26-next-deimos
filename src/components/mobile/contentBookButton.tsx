@@ -16,7 +16,6 @@ import {
 } from 'Utils/analytics';
 import { getRoutingInfo, isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import {
-	getFlowType,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
@@ -76,7 +75,6 @@ type ContentBookButtonElementsProps = {
 	location?: any;
 	params?: any;
 	selectedVariantId?: any;
-	pricing?: any;
 	setLoaderView?: (arg: boolean) => void;
 	handleNextStepModalClick?: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
@@ -85,7 +83,6 @@ type ContentBookButtonElementsProps = {
 
 const ContentBookButtonElements = ({
 	booking,
-	pricing,
 	product,
 	selectedVariantId,
 	scrollToVariantSection,
@@ -102,8 +99,7 @@ const ContentBookButtonElements = ({
 		}
 	}, [isLoading, inventoryData]);
 
-	const isSeatmap =
-		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const isProductAvailable = () => {
 		const { listingPrice } = product;
@@ -165,12 +161,10 @@ const ContentBookButtonElements = ({
 
 		const { pathname, queryString } = getRoutingInfo({
 			id: product?.id,
-			pricing: pricing ?? {},
 			booking,
 			validSelectionInfo: {
 				lang: params.lang,
 			},
-			inventoryData,
 			product,
 			deviceType: DEVICE_TYPE.MOBILE,
 		});
@@ -223,7 +217,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
-		pricing: getPricing(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,
 		selectedVariantId: getSelectedVariantId(state, String(id)),

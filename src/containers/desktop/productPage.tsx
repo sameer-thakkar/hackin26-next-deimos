@@ -12,12 +12,10 @@ import ProductPageBase, {
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
-import BoosterPosition from 'Components/common/boosterPosition';
 import BreadCrumb from 'Components/common/breadCrumb';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import HtmlSection from 'Components/common/htmlSection';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
@@ -44,10 +42,10 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import {
+	getAnalyticsFlowType,
 	isTourGroupOpenDated,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getAccordionIndex } from 'Utils/gen';
@@ -214,7 +212,7 @@ class ProductPageElements extends ProductPageBase {
 		)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
-				value: getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+				value: getAnalyticsFlowType(product),
 			});
 		if (product) {
 			this.preCalculate();
@@ -303,7 +301,7 @@ class ProductPageElements extends ProductPageBase {
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+				'Flow Type': getAnalyticsFlowType(product),
 			});
 
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
@@ -329,14 +327,12 @@ class ProductPageElements extends ProductPageBase {
 		});
 		routeToBookingFlow(
 			id,
-			{},
 			booking,
 			{
 				lang,
 				variantId: selectedVariantId,
 			},
 			true,
-			inventoryData,
 			product,
 		);
 	};
@@ -402,13 +398,12 @@ class ProductPageElements extends ProductPageBase {
 		);
 	};
 
-	trackVariantSelection = ({ id, variantId }: any) => {
-		const { inventoryData } = this.props;
+	trackVariantSelection = ({ id, variantId, product }: any) => {
 		trackEvent({
 			eventName: 'Experience Variant Selected',
 			'Tour Group ID': id,
 			'Variant ID': variantId,
-			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+			'Flow Type': getAnalyticsFlowType(product),
 		});
 	};
 
@@ -632,6 +627,7 @@ class ProductPageElements extends ProductPageBase {
 											this.trackVariantSelection({
 												id,
 												variantId: selectedVariantId,
+												product,
 											});
 											selectVariantId({
 												id,

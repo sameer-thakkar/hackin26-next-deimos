@@ -5,6 +5,7 @@ import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTourDate,
+	hasReservedSessionExpired,
 	isComboVariant,
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
@@ -29,10 +30,7 @@ import {
 	getTour,
 } from 'Utils/pricingUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
-import {
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	filterSeatMapBySlot,
 	getSeatmapBookingDetails,
@@ -973,7 +971,7 @@ export const getVariantBookingRequest = ({
 			const savedSessions = JSON.parse(
 				read(RESERVATION_SESSION_STORAGE_KEY),
 			);
-			const isBroadwaySessionExpired = isReservedSessionExpired({
+			const isBroadwaySessionExpired = hasReservedSessionExpired({
 				product,
 				booking,
 			});

@@ -40,12 +40,9 @@ export default class SeatmapTour extends React.Component<Props, State> {
 
 	componentDidUpdate() {
 		const { isPageViewTracked } = this.state;
-		const {
-			pricing,
-			mbName,
-			product: { id },
-		} = this.props;
-		const analyticsFlowType = getAnalyticsFlowType(pricing);
+		const { product, mbName } = this.props;
+		const { id } = product;
+		const analyticsFlowType = getAnalyticsFlowType(product);
 		if (!isPageViewTracked) {
 			trackPageView({
 				pageType: PAGE_TYPE.SEATS,

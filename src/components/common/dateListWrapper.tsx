@@ -27,7 +27,7 @@ const DateListWrapper = ({
 	const [isCalendarOpen, toggleCalendar] = React.useState(
 		calendarOpenByDefault,
 	);
-	const { inventoryStructure } = inventoryData;
+	const { inventoryMap } = inventoryData;
 
 	useEffect(() => {
 		if (calendarOpenByDefault) toggleCalendar(calendarOpenByDefault);
@@ -47,7 +47,7 @@ const DateListWrapper = ({
 
 	return (
 		<div className={dateListWrapperClassName}>
-			{isSingleDateProduct(inventoryStructure) ? (
+			{isSingleDateProduct(inventoryMap) ? (
 				<SingleDateBlock id={id} />
 			) : (
 				<HorizontalDateList

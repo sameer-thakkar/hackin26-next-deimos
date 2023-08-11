@@ -24,7 +24,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getTour } from 'Utils/pricingUtils';
-import { getFlowType } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCurrentCity,
@@ -373,8 +372,6 @@ class SvgTourWrapperElement extends React.Component<
 		if (highlightedTourId)
 			highlightedTour = getTour(pricing, highlightedTourId);
 		if (selectedTourId) selectedTour = getTour(pricing, selectedTourId);
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-		const bookingFlowType = getFlowType(pricing, id);
 		const isHeadout = getBaseHost() === 'www.headout.com';
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
 		const { variantName } = highlightedTour || selectedTour || {};
@@ -400,6 +397,7 @@ class SvgTourWrapperElement extends React.Component<
 						<SvgTourSlotList
 							tourGroupId={id}
 							pricing={pricing}
+							product={product}
 							selectedTime={selectedTime}
 							selectedDate={selectedDate}
 							onTimeChange={this.onTimeChange}
@@ -422,11 +420,11 @@ class SvgTourWrapperElement extends React.Component<
 								selectedDate={selectedDate}
 								selectedTime={selectedTime}
 								selectedDateFormat={'ddd, MMM DD'}
-								isSingleTour={true}
+								hasSingleVariant={true}
 								isSingleTime={true}
 								marginTop={true}
 								displaySelection={
-									bookingFlowType !==
+									product?.flowType !==
 									BOOKING_FLOW_TYPE.SEATMAP
 								}
 								onClick={() =>

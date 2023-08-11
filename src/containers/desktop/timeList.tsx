@@ -21,16 +21,16 @@ import {
 	getFlexiTours,
 	getInventoryType,
 	getSchedule,
+	hasSingleTimeSlot,
 	hasValidTime,
 	isFlexiTour,
-	isSingleTimeProduct,
-	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
@@ -365,17 +365,20 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			booking: { selectedDate, selectedTourId },
 			pricing,
 			disableScroll,
+			product,
 		} = this.props;
-		const { inventoryStructure, tours } = pricing;
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
-		if (!isSingleTour && !selectedTourId) {
+		const { tours } = pricing;
+		const hasSingleVariant = !isMultiVariantProduct(product);
+		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
 		if (!disableScroll) this.scrollToCenter();
 
 		const firstTour = tours?.[0];
 		this.scrollToCenter();
-		const tourId = isSingleTour ? String(firstTour?.id) : selectedTourId;
+		const tourId = hasSingleVariant
+			? String(firstTour?.id)
+			: selectedTourId;
 
 		if (!selectedDate) {
 			return;
@@ -473,13 +476,13 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	};
 
 	onDropdownOpen = () => {
-		const { pricing, id, booking } = this.props;
+		const { product, id, booking } = this.props;
 		const { selectedTourId } = booking;
 		trackEvent({
 			eventName: 'Experience Time Dropdown Clicked',
 			'Tour Group ID': Number(id),
 			'Tour ID': selectedTourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowType(product),
 		});
 
 		this.setState({ isDropdownOpen: true });
@@ -551,22 +554,20 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	};
 
 	getTimeSlotsList() {
+		const { id, product, pricing, booking } = this.props;
 		const {
 			currency,
 			inventoryMapByDateTime,
 			tourMap,
-			inventoryStructure,
 			tours,
 			availabilities,
-		} = this.props.pricing;
-		const { id } = this.props;
-		const { selectedTime, selectedDate, selectedTourId } =
-			this.props.booking;
+		} = pricing;
+		const { selectedTime, selectedDate, selectedTourId } = booking;
 		if (!(this as any).timeInventoryMap) return null;
 		const { showFlexibleStartBanner, flexiToursTimeInventoryMap } =
 			this.getTimeItemsToDisplay();
-		const hasSingleTour = isSingleTourProduct(inventoryStructure);
-		const tour = hasSingleTour
+		const hasSingleVariant = !isMultiVariantProduct(product);
+		const tour = hasSingleVariant
 			? tours?.[0]
 			: tourMap?.[selectedTourId?.toString()]?.[0];
 		const list = Object.keys(flexiToursTimeInventoryMap)
@@ -577,8 +578,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 					inventories: slot,
 					currency,
 				});
-				const inventory = hasSingleTour ? slot?.[0] : null; // Since single tour
-				const tourObject = hasSingleTour ? tours?.[0] : tour; // Since single tour
+				const tourObject = hasSingleVariant ? tours?.[0] : tour; // Since single tour
 				const { startTime, endTime, duration } = getSchedule(
 					tourObject,
 					slot?.[0],
@@ -589,6 +589,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 					endTime,
 					inventoryType,
 				);
+
 				return (
 					<TourTimeListItem
 						tgid={id}
@@ -599,7 +600,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 						singleTimeSlotMode={
 							(this as any).timeSlotsItemsLength === 1
 						}
-						isSingleTour={hasSingleTour}
+						hasSingleVariant={hasSingleVariant}
 						// @ts-expect-error
 						onDropDownItemSelect={
 							isActive ? null : this.onDropDownItemSelect
@@ -607,7 +608,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 						duration={duration}
 						inventoryType={inventoryType}
 						inventory={slot?.[0]}
-						inventoryStructure={inventoryStructure}
 						tour={tour}
 						openCloseTime={openCloseTime}
 					/>
@@ -639,7 +639,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 					singleTimeSlotMode={
 						(this as any).timeSlotsItemsLength === 1
 					}
-					isSingleTour={hasSingleTour}
+					hasSingleVariant={hasSingleVariant}
 					// @ts-ignore
 					onDropDownItemSelect={
 						isActive ? null : this.onDropDownItemSelect
@@ -650,13 +650,14 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 						inventoryType,
 					)}
 					inventory={inventory}
-					inventoryStructure={inventoryStructure}
 					tour={tour}
 					duration={[null]}
 				/>
 			);
+
 			return [flexiStartTimeHTML];
 		}
+
 		return [...list];
 	}
 
@@ -748,14 +749,17 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const {
 			booking: { selectedDate, selectedTourId },
 			pricing,
+			product,
 		} = nextProps;
-		const { inventoryStructure, tours, tourMap } = pricing;
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
-		if (!isSingleTour && !selectedTourId) {
+		const { tours, tourMap } = pricing;
+		const hasSingleVariant = !isMultiVariantProduct(product);
+		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
 		const firstTour = tours?.[0];
-		const tourId = isSingleTour ? String(firstTour?.id) : selectedTourId;
+		const tourId = hasSingleVariant
+			? String(firstTour?.id)
+			: selectedTourId;
 
 		if (!selectedDate || !this.isSelectionAvailable(selectedDate, tourId)) {
 			return;
@@ -845,10 +849,11 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const {
 			pricing,
 			booking: { selectedDate, selectedTourId },
-			// @ts-expect-error TS(2339): Property 'isMultiTourSingleAvailability' does not ... Remove this comment to see the full error message
-			isMultiTourSingleAvailability,
+			// @ts-expect-error TS(2339): Property 'isMultiVariantSingleAvailability' does not ... Remove this comment to see the full error message
+			isMultiVariantSingleAvailability,
+			product,
 		} = this.props;
-		const { inventoryStructure } = pricing;
+		const { inventoryMap } = pricing;
 		if (
 			!selectedDate ||
 			!this.isSelectionAvailable(selectedDate, selectedTourId)
@@ -856,19 +861,21 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			return null;
 		}
 
-		const isSingleTimeSingleTour =
-			(isSingleTourProduct(inventoryStructure) ||
-				isMultiTourSingleAvailability) &&
-			isSingleTimeProduct(inventoryStructure);
+		const isSingleTimeSingleVariant =
+			(!isMultiVariantProduct(product) ||
+				isMultiVariantSingleAvailability) &&
+			hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId);
 		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
 		const timeListDropdown = this.getTimeListDropDown();
-		const showHeading = !isSingleTimeSingleTour && !isSingleTime;
+		const showHeading = !isSingleTimeSingleVariant && !isSingleTime;
 		if (!timeListDropdown) return null;
 
 		return (
 			<TimeSelectionWrapper
 				ref={(this as any).containerRef}
-				isSingleTimeSingleTour={isSingleTimeSingleTour || isSingleTime}
+				isSingleTimeSingleTour={
+					isSingleTimeSingleVariant || isSingleTime
+				}
 			>
 				<Conditional if={showHeading}>
 					<TitleText>

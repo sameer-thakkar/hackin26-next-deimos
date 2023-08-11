@@ -104,7 +104,7 @@ type TourSelectionBarElementsProps = {
 	selectedDate?: string;
 	selectedTime: string;
 	isSelectionValid?: boolean;
-	isSingleTour?: boolean;
+	hasSingleVariant?: boolean;
 	flowType: string;
 	isSingleTime?: boolean;
 	displaySelection: any;
@@ -125,7 +125,7 @@ const TourSelectionBarElements = ({
 	selectedTime,
 	onClick,
 	isSelectionValid,
-	isSingleTour,
+	hasSingleVariant,
 	flowType,
 	isSingleTime,
 	displaySelection = true,
@@ -188,7 +188,7 @@ const TourSelectionBarElements = ({
 							typeSetLabel={TYPE_LABELS.SUBHEADING_LARGE}
 							className='block tour-name'
 						>
-							{isSingleTour ? tourGroupName : tourName}
+							{hasSingleVariant ? tourGroupName : tourName}
 						</TextBlock>
 					</Conditional>
 					<TextBlock
@@ -234,8 +234,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, selectedTourId, selectedDate } = ownProps;
 	const pricing = getPricing(state, id);
 	const host = getHost(state);
-	const flowType = getAnalyticsFlowType(pricing);
 	const product = getProduct(state, id);
+	const flowType = getAnalyticsFlowType(product);
 	const isOpenDated = isTourGroupOpenDated(product);
 	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;

@@ -82,15 +82,13 @@ export const PRODUCT_BANNER_SIZE = {
 };
 
 export const BOOKING_FLOW_TYPE = {
-	SEATMAP: 'seatmap',
-	SVG: 'svg',
-	NORMAL: '',
-	COMBO: 'combo',
+	SEATMAP: 'SEATMAP',
+	SVG: 'SVG',
+	COMBO: 'COMBO',
+	NORMAL: 'NORMAL',
 	RESERVATION: 'RESERVE',
 	OPEN_DATED: 'OPEN_DATED',
 };
-
-export const NORMAL_BOOKING_FLOW = 'NORMAL';
 
 export const BOOKING_FLOW_STAGE = {
 	CONTENT: 'content',

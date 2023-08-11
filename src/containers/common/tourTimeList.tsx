@@ -17,7 +17,6 @@ import {
 	getSchedule,
 	getSelectedInventoryDiscount,
 	isFlexiTour,
-	isSingleTourProduct,
 	validateTourTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -30,7 +29,7 @@ import {
 } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
-import { getTourCityCode } from 'Utils/productUtils';
+import { getTourCityCode, isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -464,7 +463,7 @@ class TourTimeList extends React.Component<
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.TID]: tourId,
 			[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: defaultSelection
 				? 'Automatic'
 				: 'User',
@@ -507,13 +506,13 @@ class TourTimeList extends React.Component<
 	onDropdownOpen = () => {
 		this.setState({ isDropdownOpen: true });
 
-		const { pricing, id, tourId } = this.props;
+		const { pricing, id, tourId, product } = this.props;
 		const { tourIds } = pricing;
 		trackEvent({
 			eventName: 'Experience Time Dropdown Clicked',
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
 			[ANALYTICS_PROPERTIES.TID]: tourId,
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.RANKING]: tourIds.indexOf(Number(tourId)) + 1,
 		});
 	};
@@ -530,11 +529,10 @@ class TourTimeList extends React.Component<
 	};
 
 	getTimeSlotHTMLVerticalMode = () => {
-		const { selectedTourDate, selectedTourTime, pricing, tourId } =
+		const { selectedTourDate, selectedTourTime, pricing, product, tourId } =
 			this.props;
-		const { inventoryMapByTourDate, currency, inventoryStructure } =
-			pricing;
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const { inventoryMapByTourDate, currency } = pricing;
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		const tour = getTour(pricing, tourId);
 		// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 		const invSlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
@@ -558,7 +556,7 @@ class TourTimeList extends React.Component<
 						// @ts-expect-error
 						priceTag={getPriceTag(slot, currency)}
 						singleTimeSlotMode={invSlots?.length === 1}
-						isSingleTour={isSingleTour}
+						hasSingleVariant={hasSingleVariant}
 						// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 						onDropDownItemSelect={
 							isActive ? null : this.onDropDownItemSelect

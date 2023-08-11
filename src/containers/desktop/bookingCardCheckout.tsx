@@ -125,7 +125,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	HARRY_POTTER_CURSED_CHILD_TGID,
-	LIVE_PRICING,
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -431,7 +430,6 @@ type BookingCardCheckoutProps = {
 	changeVariantId: (...args: any[]) => any;
 	minNumberofPax?: number;
 	seatNumbers?: string[];
-	flowType?: string;
 	id?: string | number;
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
@@ -449,9 +447,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			onFetchBreakup,
 			// @ts-expect-error TS(2339): Property 'onFetchSeatmapBreakup' does not exist on... Remove this comment to see the full error message
 			onFetchSeatmapBreakup,
-			flowType,
 			// @ts-expect-error TS(2339): Property 'onBookingSummaryCardMount' does not exis... Remove this comment to see the full error message
 			onBookingSummaryCardMount,
+			product: { flowType },
 		} = this.props;
 		const { id, selectedVariantId } = booking;
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
@@ -481,7 +479,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			onFetchBreakup,
 			// @ts-expect-error TS(2339): Property 'onFetchSeatmapBreakup' does not exist on... Remove this comment to see the full error message
 			onFetchSeatmapBreakup,
-			flowType,
+			product: { flowType },
 		} = this.props;
 		const { id } = booking;
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
@@ -527,10 +525,14 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			booking,
 			pricing,
 			lang = 'en',
-			flowType,
 			minNumberofPax,
 		} = this.props;
-		const { name, averageRating: avgRating, hasFreeCancellation } = product;
+		const {
+			name,
+			averageRating: avgRating,
+			hasFreeCancellation,
+			flowType,
+		} = product;
 		const address = getAddressAsString(product);
 		const slotDesc = getSelectSlotDateTimeString(booking, pricing, lang);
 
@@ -644,9 +646,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			router: {
 				query: { lang },
 			},
-			product: { id },
+			product: { id, flowType },
 			booking: { instantCheckout },
-			flowType,
 		} = this.props;
 		let stage;
 
@@ -727,7 +728,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		if (!ticketDesc || ticketDesc.length < 1) return null;
 
 		const {
-			product: { id },
+			product: { id, flowType },
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router: {
 				query: { lang },
@@ -737,7 +738,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'selectedTime' does not exist on type 'Re... Remove this comment to see the full error message
 			selectedTime,
 			booking: { instantCheckout },
-			flowType,
 		} = this.props;
 		let stage;
 		switch (flowType) {
@@ -1161,7 +1161,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			});
 		}
 
-		const { booking, pricing, flowType } = this.props;
+		const {
+			booking,
+			pricing,
+			product: { flowType },
+		} = this.props;
 		const {
 			selectedDate,
 			selectedTime,
@@ -1802,7 +1806,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			isOnSelectPage,
 			// @ts-expect-error TS(2339): Property 'paymentMethod' does not exist on type 'R... Remove this comment to see the full error message
 			paymentMethod,
-			flowType,
 			minNumberofPax,
 			// @ts-expect-error TS(2339): Property 'hasInvalidComboSelections' does not exis... Remove this comment to see the full error message
 			hasInvalidComboSelections,
@@ -1810,6 +1813,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'isPaxOnSelectPage' does not exist on typ... Remove this comment to see the full error message
 			isPaxOnSelectPage,
 			pricing,
+			product: { flowType },
 		} = this.props;
 		let deactivated;
 		if ((this as any).isCombo) {
@@ -2071,6 +2075,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimeZone = getCurrentCityTimeZone(state);
 	const { showCashbackInfo } = getDomainConfig(state);
+
 	return {
 		id,
 		lang,

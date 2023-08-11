@@ -158,7 +158,7 @@ const BroadwaySeatmapSelector = ({
 		selectedDate,
 		selectedTime,
 	} = booking;
-	const { seatingChartUpload, variants } = pricing;
+	const { seatingChartUpload } = pricing;
 	const [highlightedTourId, setHighlightedTourId] = React.useState(
 		selectedTourId ?? 0,
 	);

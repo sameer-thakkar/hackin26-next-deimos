@@ -22,11 +22,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
-import {
-	getFlowType,
-	getTourCityCode,
-	hasComboVariants,
-} from 'Utils/productUtils';
+import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -167,7 +163,7 @@ class BookButtonCardElements extends React.Component<
 				// @ts-expect-error TS(2345): Argument of type '{ [x: string]: any; date: any; f... Remove this comment to see the full error message
 				trackDateSelected({
 					date,
-					flowType: getAnalyticsFlowType(pricing),
+					flowType: getAnalyticsFlowType(product),
 					tgid: id,
 					leadingDays: computeDaysTillExperience(date, timeZone),
 					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
@@ -215,8 +211,8 @@ class BookButtonCardElements extends React.Component<
 			resetBookingTime,
 		} = this.props;
 		const { isGetTicketsClicked } = this.state;
-		const isSeatmap =
-			getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+
 		return (
 			<Calendar
 				id={String(product?.id)}
@@ -317,8 +313,7 @@ class BookButtonCardElements extends React.Component<
 
 					<Conditional
 						if={
-							getFlowType(product) !==
-								BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
+							product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 							isInventoryAvailable &&
 							!hasComboVariants(product) &&
 							!isTourGroupOpenDated(product)

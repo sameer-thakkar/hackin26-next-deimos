@@ -47,7 +47,7 @@ class DateListWrapperElem extends React.PureComponent<
 			lang,
 			// @ts-expect-error TS(2339): Property 'comparisonTableProductInfo' does not exi... Remove this comment to see the full error message
 			comparisonTableProductInfo,
-			inventoryData: { inventoryStructure },
+			inventoryData: { inventoryMap },
 		} = this.props;
 		const { isCalendarOpen } = this.state;
 		const dateListWrapperClassName = classNames({
@@ -56,7 +56,7 @@ class DateListWrapperElem extends React.PureComponent<
 		});
 		return (
 			<div className={dateListWrapperClassName}>
-				{isSingleDateProduct(inventoryStructure) ? (
+				{isSingleDateProduct(inventoryMap) ? (
 					<SingleDateBlock id={id} />
 				) : (
 					<HorizontalDateList

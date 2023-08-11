@@ -20,7 +20,6 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	handleCachedDateExpiry,
-	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -29,12 +28,14 @@ import dayjs from 'Utils/dayjsUtil';
 import { floorPrice, formatPrice } from 'Utils/gen';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
 	getCitiesMap,
 	getCurrenciesMap,
 	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 
 import { setBookingDate } from 'Actions/booking';
@@ -84,6 +85,7 @@ type HorizontalDateListProps = {
 	cookies?: any;
 	inventoryData?: any;
 	currenciesMap?: any;
+	product?: any;
 };
 
 class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
@@ -479,17 +481,14 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 	}
 
 	sendAnalyticsEvent = () => {
-		const {
-			id,
-			inventoryData: { inventoryStructure },
-		} = this.props;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const { id, product } = this.props;
+		const isMultiVariant = isMultiVariantProduct(product);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
 			'Calendar Type': 'popup',
-			'Flow Type': isMultiTour
+			'Flow Type': isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
@@ -507,6 +506,7 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 			'date-list-container': true,
 			'comparison-table': isComparisonTable,
 		});
+
 		return (
 			<div
 				className={dateListWrapperClassName}
@@ -534,6 +534,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 		? null
 		: getBooking(state, ownProps.id)?.selectedDate,
 	pricing: getPricing(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
 });
 
 const mapDispatchToProps = (dispatch: any) => ({

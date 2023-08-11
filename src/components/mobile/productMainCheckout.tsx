@@ -34,6 +34,7 @@ import {
 	getBookButtonText,
 	getCheckoutMetadataRequestObject,
 	getSeatNumbers,
+	hasReservedSessionExpired,
 } from 'Utils/bookingFlowUtils';
 import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import {
@@ -49,11 +50,7 @@ import {
 } from 'Utils/breakupUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
-import {
-	getSelectPageURL,
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
+import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
@@ -63,7 +60,6 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
-	LIVE_PRICING,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -220,18 +216,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		if (
 			isReservationFlow(product) &&
-			isReservedSessionExpired({
+			hasReservedSessionExpired({
 				product,
 				booking,
 			})
 		) {
 			this.setState({
-				isReserveSessionExpired: true,
+				hasReservedSessionExpired: true,
 				showBookButton: false,
 			});
 		} else {
 			this.setState({
-				isReserveSessionExpired: isReservedSessionExpired({
+				hasReservedSessionExpired: hasReservedSessionExpired({
 					product,
 					booking,
 				}),
@@ -251,7 +247,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
-			pricing,
+			product,
 		} = this.props;
 		const {
 			isBookingDetailsError,
@@ -369,7 +365,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			trackEvent({
 				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
 					userFieldsValidity.userFieldsSize === 1,
@@ -637,8 +633,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showBookButton,
 			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type '{... Remove this comment to see the full error message
 			forceValidate,
-			// @ts-expect-error TS(2339): Property 'isReserveSessionExpired' does not exist ... Remove this comment to see the full error message
-			isReserveSessionExpired,
+			// @ts-expect-error TS(2339): Property 'hasReservedSessionExpired' does not exist ... Remove this comment to see the full error message
+			hasReservedSessionExpired,
 			showLivePricePopup,
 			showLoader,
 		} = this.state;
@@ -675,7 +671,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						if={
 							isReservationFlow(product) &&
 							!!savedSessions &&
-							!isReserveSessionExpired
+							!hasReservedSessionExpired
 						}
 					>
 						<TimerWrapper>
@@ -693,7 +689,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								}
 								onTimeOver={() => {
 									this.setState({
-										isReserveSessionExpired: true,
+										hasReservedSessionExpired: true,
 										showBookButton: false,
 									});
 								}}
@@ -704,7 +700,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional
 						if={
 							isReservationFlow(product) &&
-							isReserveSessionExpired
+							hasReservedSessionExpired
 						}
 					>
 						<GenericDrawer

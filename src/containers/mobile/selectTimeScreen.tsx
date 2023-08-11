@@ -42,13 +42,13 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			id,
 			booking: { selectedDate, selectedTourId },
 			params: { lang },
-			pricing,
+			product,
 		} = this.props;
 
 		trackMwebDrawer({
 			isOpen: true,
 			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: id,
 		});
 		if (!selectedDate || !selectedTourId) {
@@ -66,13 +66,13 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			id,
 			params: { lang, couponCode },
 			selectedDate,
-			pricing,
+			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
 		trackMwebDrawer({
 			isOpen: false,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),

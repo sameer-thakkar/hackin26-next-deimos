@@ -13,10 +13,10 @@ import {
 } from 'Utils/analytics';
 import {
 	isTourGroupOpenDated,
+	isUnavailableProduct,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import {
-	getFlowType,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
@@ -98,8 +98,7 @@ const ContentBookButton = ({
 	const isProductAvailable = Boolean(listingPrice);
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
-	const isSeatmap =
-		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
@@ -144,19 +143,16 @@ const ContentBookButton = ({
 					(isMultiVariant && selectedVariantId) ||
 					(!isMultiVariant && hasComboVariants(product)) ||
 					isOpenDated) &&
-				getFlowType(product) !==
-					BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
 			if (isRouteToBookingFlow) {
 				routeToBookingFlow(
 					id,
-					{},
 					booking,
 					{
 						lang,
 						variantId: selectedVariantId,
 					},
 					true,
-					inventoryData,
 					product,
 				);
 			} else {
@@ -169,11 +165,7 @@ const ContentBookButton = ({
 
 	if (inventoryData) {
 		const { inventoryMap } = inventoryData;
-		isDisabled = inventoryMap
-			? Object.keys(inventoryMap).length
-				? false
-				: true
-			: false;
+		isDisabled = inventoryMap ? isUnavailableProduct(inventoryMap) : false;
 	}
 
 	return (

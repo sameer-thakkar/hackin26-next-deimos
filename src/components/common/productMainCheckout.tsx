@@ -21,7 +21,6 @@ import {
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
-	getFlowType,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -87,7 +86,6 @@ import {
 	COUNTRY_CODES,
 	EXPRESS_CHECKOUT_OPTIONS,
 	GOOGLE_PAY,
-	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -216,18 +214,17 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		const isWhitelabelHost = isWhitelabel({ host });
 		(this as any).isPaxSelectionSkipped =
 			isWhitelabelHost &&
-			productFlowType === NORMAL_BOOKING_FLOW &&
+			productFlowType === BOOKING_FLOW_TYPE.NORMAL &&
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 				hsid,
 				true,
 			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
-		const analyticsFlowType = getAnalyticsFlowType(pricing);
+		const analyticsFlowType = getAnalyticsFlowType(product);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
 			'Flow Type': analyticsFlowType,
 		});
-		const flowType = getFlowType(pricing, product);
 
 		if (
 			!paymentMethod &&
@@ -245,7 +242,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 		this.handle3DSLoadingState(window?.location || location);
 
-		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {
+		if (product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
 		window.addEventListener('popstate', e => {
@@ -316,10 +313,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 	};
 
 	sendBookButtonClickedEvent = ({ isValid }: any) => {
-		const { pricing, product } = this.props;
+		const { product } = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		trackEvent({
 			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
@@ -533,14 +530,14 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 	debouncedTrackPaymentDetailsAdded = debounce(
 		({ paymentMethod, paymentCard }: any) => {
-			const { pricing, booking } = this.props;
+			const { product, booking } = this.props;
 			const { id } = booking;
 			const breakup = getBreakupObject(booking);
 			const cartValue = getRetailPriceInUSD(breakup);
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
 				...(paymentMethod === PAYMENT_METHOD.CARD && {
@@ -684,7 +681,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			'Tour Group ID': id,
 			'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
 			'Lead Time Days': computeDaysTillExperience(selectedDate, timeZone),
-			'Flow Type': getAnalyticsFlowType(pricing, product),
+			'Flow Type': getAnalyticsFlowType(product),
 			'Cart Value': cartValue,
 			'Experience Date Time': experienceDateTimeToUTC({
 				dateStr: selectedDate,

@@ -1,8 +1,6 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
-import { toLocalDateTime } from 'Utils/dateUtils';
-
 import { ActionTypes } from 'Actions/actions';
 import { pricingActions } from 'Actions/pricing';
 
@@ -119,79 +117,12 @@ const createSortedInventoryDatesByTour = (inventoryMapByTourDate: any) => {
 
 const formatTourData = (tours: any) => groupBy(tours, 'id');
 
-const computeInventoryStructure = ({
-	inventoryMap,
-	sortedInventoryDates,
-	tourMap,
-}: any) => {
-	const dateMultiplicity = sortedInventoryDates.length > 1 ? 'MD' : 'SD';
-	const tourMultiplicity = Object.keys(tourMap).length > 1 ? 'Mt' : 'St';
-	let maxUniqueTimeSlots = 0;
-	for (const tourListMap in inventoryMap) {
-		let maxLengthForTour = 0;
-		for (const item in inventoryMap[tourListMap]) {
-			maxLengthForTour = Math.max(
-				inventoryMap[tourListMap][item].length,
-				maxLengthForTour,
-			);
-		}
-		maxUniqueTimeSlots = Math.max(maxLengthForTour, maxUniqueTimeSlots);
-	}
-	const timeMultiplicity = maxUniqueTimeSlots > 1 ? 'MT' : 'ST';
-	const isDisabledProduct = sortedInventoryDates.length === 0;
-	return isDisabledProduct
-		? 'Unavailable'
-		: `${dateMultiplicity}_${tourMultiplicity}_${timeMultiplicity}`;
-};
-
-const convertInventoryToLocalTime = (apiJSON: any, inventoryTimeZone: any) => {
-	const localDateAvailabilities = apiJSON.availabilities.map(
-		({
-			// @ts-expect-error TS(7031): Binding element 'startDate' implicitly has an 'any... Remove this comment to see the full error message
-			startDate,
-			// @ts-expect-error TS(7031): Binding element 'startTime' implicitly has an 'any... Remove this comment to see the full error message
-			startTime,
-			// @ts-expect-error TS(7031): Binding element 'endTime' implicitly has an 'any' ... Remove this comment to see the full error message
-			endTime,
-			// @ts-expect-error TS(7031): Binding element 'originalStartTime' implicitly has... Remove this comment to see the full error message
-			originalStartTime,
-			...inventory
-		}) => {
-			const { date: localStartDate, time: localStartTime } =
-				toLocalDateTime(startDate, startTime, inventoryTimeZone);
-			const { time: localOriginalStartTime } = toLocalDateTime(
-				startDate,
-				originalStartTime,
-				inventoryTimeZone,
-			);
-			const { time: localEndTime } = toLocalDateTime(
-				startDate,
-				endTime,
-				inventoryTimeZone,
-			);
-			return {
-				startDate: localStartDate,
-				startTime: localStartTime,
-				endTime: localEndTime,
-				originalStartTime: localOriginalStartTime,
-				...inventory,
-			};
-		},
-	);
-
-	return {
-		...apiJSON,
-		availabilities: localDateAvailabilities,
-	};
-};
-
 const createPricingFromJson = (
 	pricingJson: any,
 	variantId: any,
 	variants: any,
 	currency: any,
 	currentAvailabilities = [],
-	inventoryStructure: any,
 ) => {
 	if (!variants?.length) {
 		return null;
@@ -250,7 +181,6 @@ const createPricingFromJson = (
 		inventoryMapByTourDate,
 		sortedInventoryDates,
 		sortedInventoryDatesByTour,
-		inventoryStructure,
 		inventoryMapByDate,
 		...pricingJson,
 		currency,
@@ -265,6 +195,7 @@ export const pricingStore = (state = {}, action) => {
 			const {
 				payload: { productId, fromDate, toDate },
 			} = action;
+
 			return {
 				...state,
 				status: {
@@ -290,23 +221,20 @@ export const pricingStore = (state = {}, action) => {
 					variants,
 					currenciesMap,
 					flushExistingInventories = false,
-					inventoryStructure,
 				},
 			} = action;
-
 			const { fromDate, toDate } = pricingJSON;
 			const currentAvailabilities =
 				(state as any)?.byProductId?.[String(productId)]
 					?.availabilities ?? [];
-
 			const pricing = createPricingFromJson(
 				pricingJSON,
 				variantId,
 				variants,
 				currenciesMap[pricingJSON?.currencyCode],
 				currentAvailabilities,
-				inventoryStructure,
 			);
+
 			return {
 				...state,
 				byProductId: {
@@ -336,6 +264,7 @@ export const pricingStore = (state = {}, action) => {
 				payload: { productId },
 			} = action;
 			const pricing = {};
+
 			return {
 				...state,
 

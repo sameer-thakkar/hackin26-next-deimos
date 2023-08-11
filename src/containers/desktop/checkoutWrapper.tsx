@@ -7,15 +7,13 @@ import PageLoader from 'Components/common/pageLoader';
 import {
 	bookingFlowPush,
 	getCheckoutMetadataRequestObject,
-	getConfirmationStage,
-	getFlowType,
 } from 'Utils/bookingFlowUtils';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { read } from 'Utils/localStorageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getIsApplied } from 'Utils/promoUtils';
 
-import { POST_CHECKOUT_STAGES } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
 
 import CheckoutScreen from './checkoutScreen';
 
@@ -31,28 +29,28 @@ type Props = {
 	seatSVG?: string;
 	seatMap?: any;
 	user?: any;
-	fetchUserDetails?: (...args: any[]) => any;
-	onDateChange?: (...args: any[]) => any;
-	onTimeChange?: (...args: any[]) => any;
-	onSlotChange?: (...args: any[]) => any;
-	onPeopleChange?: (...args: any[]) => any;
-	onStageChange?: (...args: any[]) => any;
-	onUserDetailsChange?: (...args: any[]) => any;
-	onPromoCodeInputChange?: (...args: any[]) => any;
-	onPromoCodeApply?: (...args: any[]) => any;
-	onSetPromoCode?: (...args: any[]) => any;
-	onUserNameComplete?: (...args: any[]) => any;
-	onCardHolderNameChange?: (...args: any[]) => any;
-	onCardNumberChange?: (...args: any[]) => any;
-	onMonthChange?: (...args: any[]) => any;
-	onYearChange?: (...args: any[]) => any;
-	onCVVChange?: (...args: any[]) => any;
-	getOrderStatusConfirmation?: (...args: any[]) => any;
+	fetchUserDetails: (...args: any[]) => any;
+	onDateChange: (...args: any[]) => any;
+	onTimeChange: (...args: any[]) => any;
+	onSlotChange: (...args: any[]) => any;
+	onPeopleChange: (...args: any[]) => any;
+	onStageChange: (...args: any[]) => any;
+	onUserDetailsChange: (...args: any[]) => any;
+	onPromoCodeInputChange: (...args: any[]) => any;
+	onPromoCodeApply: (...args: any[]) => any;
+	onSetPromoCode: (...args: any[]) => any;
+	onUserNameComplete: (...args: any[]) => any;
+	onCardHolderNameChange: (...args: any[]) => any;
+	onCardNumberChange: (...args: any[]) => any;
+	onMonthChange: (...args: any[]) => any;
+	onYearChange: (...args: any[]) => any;
+	onCVVChange: (...args: any[]) => any;
+	getOrderStatusConfirmation: (...args: any[]) => any;
 	isFetchingOrderStatusConfirmation?: boolean;
 	orderStatusConfirmation?: any;
 	onAddressChange: (...args: any[]) => any;
-	onUrgencyBannerRemove?: (...args: any[]) => any;
-	onUrgencyBannerCouponApplied?: (...args: any[]) => any;
+	onUrgencyBannerRemove: (...args: any[]) => any;
+	onUrgencyBannerCouponApplied: (...args: any[]) => any;
 };
 
 type State = any;
@@ -89,9 +87,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 
 		if (couponCode && !this.state.autoApplied && breakup && !isApplied) {
 			this.setState({ autoApplied: true }, () => {
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onSetPromoCode(couponCode);
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onPromoCodeApply({ id, booking });
 			});
 		}
@@ -106,34 +102,28 @@ class CheckoutWrapper extends React.Component<Props, State> {
 			!isApplied
 		) {
 			this.setState({ autoApplied: true }, () => {
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onSetPromoCode(urgencyBannerInfoFromStore.c);
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onPromoCodeApply({ id, booking });
 			});
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onUrgencyBannerCouponApplied(true);
 		}
 	}
 
 	onStageChange = () => {
-		const { onStageChange, product, pricing } = this.props;
+		const { onStageChange, product } = this.props;
 		const { id } = product;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onStageChange({ id, stage: getConfirmationStage(pricing) });
+		onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
 	};
 
 	onDateChange = (date: any) => {
 		const { onDateChange, product } = this.props;
 		const { id } = product;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onDateChange({ id, date });
 	};
 
 	onPeopleChange = (people: any) => {
 		const { onPeopleChange, product, pricing } = this.props;
 		const { id } = product;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPeopleChange({ id, pricing, people });
 	};
 
@@ -167,9 +157,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 					urgencyBannerInfoFromStore?.c
 			) {
 				//remove the biLink banner from localStorage
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onUrgencyBannerRemove(true);
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onUrgencyBannerCouponApplied(false);
 			}
 

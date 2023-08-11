@@ -123,7 +123,6 @@ type SvgSelectPaxScreenProps = {
 	profileType?: string;
 	selectedTourId?: number;
 	selectedVariantId?: number;
-	inventoryStructure: string;
 	availabilities: any;
 	setBookingTour: (...args: any[]) => any;
 	groupSize?: number;
@@ -174,13 +173,13 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 			selectedDate,
 			selectedTime,
 			booking: { instantCheckout },
-			pricing,
+			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
 		trackMwebDrawer({
 			isOpen: false,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
@@ -200,12 +199,12 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 
 	sendAnalyticsEvent = () => {
 		// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { id, booking, pricing, mbName } = this.props;
+		const { id, booking, product, mbName } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 
 		trackMwebDrawer({
 			isOpen: true,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
@@ -340,7 +339,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { inventoryStructure, availabilities } = getPricing(state, id);
+	const { availabilities } = getPricing(state, id);
 	const {
 		selectedTourId,
 		selectedVariantId,
@@ -369,7 +368,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		selectedTime,
 		selectionMap,
 		groupSize,
-		inventoryStructure,
 		availabilities,
 		profileType,
 		selectedDate,

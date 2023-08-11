@@ -38,11 +38,11 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import {
+	getAnalyticsFlowType,
 	hasValidLanguageCode,
 	isBookingFlowPage,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
@@ -76,7 +76,6 @@ import { isMultiVariantProduct } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getAPIServerError,
-	getCalendarInventories,
 	getCategoryInfo,
 	getCollectionById,
 	getCurrencyCodesList,
@@ -452,16 +451,13 @@ class AppElements extends App {
 				const product = getProduct(state, id);
 				const isOpenDated = isTourGroupOpenDated(product);
 				const isMultiVariant = isMultiVariantProduct(product);
-				const minInventory = getCalendarInventories(state, id);
 				let flowType;
 				if (isOpenDated) {
 					flowType = isMultiVariant
 						? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 						: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 				} else {
-					flowType = minInventory
-						? getAnalyticsFlowTypeFromCalendarInv(minInventory)
-						: null;
+					flowType = product ? getAnalyticsFlowType(product) : null;
 				}
 				const {
 					name,

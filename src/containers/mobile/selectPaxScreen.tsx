@@ -32,11 +32,11 @@ import {
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
-	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -125,7 +125,6 @@ type selectPaxScreenProps = {
 	breakup: any;
 	onFetchBreakup: (...args: any[]) => any;
 	profileType: string;
-	inventoryStructure: string;
 	availabilities: any;
 	selectedDate?: string;
 	selectedTourId?: number;
@@ -181,7 +180,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			params: { lang, couponCode },
 			selectedDate,
 			booking: { instantCheckout },
-			pricing,
+			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
@@ -192,7 +191,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		}
 		trackMwebDrawer({
 			isOpen: false,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
@@ -211,17 +210,17 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, inventoryStructure, pricing } = this.props;
+		const { id, booking, product, pricing } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
-		const flowType = isMultiTour
+		const isMultiVariant = isMultiVariantProduct(product);
+		const flowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 
 		trackMwebDrawer({
 			isOpen: true,
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 			tgid: id,
 		});
 
@@ -386,7 +385,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { inventoryStructure, availabilities } = getPricing(state, id);
+	const { availabilities } = getPricing(state, id);
 	const selectedDate = getSelectedDate(state, id);
 	const selectedTourId = getSelectedTourId(state, id);
 	const selectedVariantId = getSelectedVariantId(state, id);
@@ -418,7 +417,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		selectedTime,
 		selectionMap,
 		groupSize,
-		inventoryStructure,
 		availabilities,
 		profileType,
 		breakup,

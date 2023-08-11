@@ -19,9 +19,8 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getFirstAvailableTimeAcrossTours,
+	hasSingleTimeSlot,
 	isSingleDateProduct,
-	isSingleTimeProduct,
-	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -31,6 +30,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getCalendarInventories,
 	getHost,
@@ -81,10 +81,9 @@ const StyledWrapper = styled.div`
 const TourWrapper = ({
 	id,
 	params,
+	product,
 	pricing,
 	selectedDate,
-	// @ts-expect-error TS(6133): 'selectedTime' is declared but its value is never ... Remove this comment to see the full error message
-	selectedTime,
 	onTourClick,
 	saveTourSortingOrder,
 	tourOrdering,
@@ -143,15 +142,15 @@ const TourWrapper = ({
 			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
 			return;
 		}
-		const { inventoryStructure } = pricing;
+		const { inventoryMap } = pricing;
 		const isSingleTimeSlot =
 			pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[selectedDate]
 				?.length === 1;
 		if (
 			!(
-				isSingleDateProduct(inventoryStructure) ||
-				isSingleTourProduct(inventoryStructure) ||
-				isSingleTimeProduct(inventoryStructure) ||
+				isSingleDateProduct(inventoryMap) ||
+				!isMultiVariantProduct(product) ||
+				hasSingleTimeSlot(inventoryMap, selectedDate, tourId) ||
 				isSingleTimeSlot
 			)
 		) {
@@ -263,7 +262,7 @@ const TourWrapper = ({
 	};
 
 	const getTourList = (pricing: any, selectedDate: any) => {
-		const { inventoryMap, tourMap, variants } = pricing;
+		const { inventoryMap, tourMap } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 		// @ts-expect-error TS(7034): Variable 'availableTours' implicitly has type 'any... Remove this comment to see the full error message
 		const availableTours = [];
@@ -364,7 +363,7 @@ const TourWrapper = ({
 			);
 		}
 		// For multi tour case
-		const { currency, inventoryStructure } = pricing;
+		const { currency } = pricing;
 
 		let sortedTourList;
 		if (tourOrdering?.length > 0) {
@@ -409,7 +408,6 @@ const TourWrapper = ({
 					setClosestAvailableTime={setClosestAvailableTime}
 					selectedDate={selectedDate}
 					currency={currency}
-					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
 					isOpenDated={isOpenDated}
 					index={index}

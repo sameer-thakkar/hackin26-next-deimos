@@ -203,12 +203,12 @@ const PaxSelectionElement = () => {
 
 	const scrollToCenter = () => {
 		const { tours, inventoryMapByTourDate } = pricing;
-		const isSingleTour = tours.length === 1;
+		const hasSingleVariant = tours.length === 1;
 		const isSingleTime =
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate].length ===
 			1;
 		const containerEl = containerRef.current;
-		if (!containerEl || (isSingleTour && isSingleTime)) return;
+		if (!containerEl || (hasSingleVariant && isSingleTime)) return;
 		const containerRect = (containerEl as any).getBoundingClientRect();
 		const offset = 0;
 		const scrollTopDistance = window?.scrollY + containerRect.top;

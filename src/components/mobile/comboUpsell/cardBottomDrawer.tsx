@@ -6,9 +6,9 @@ import Conditional from 'Components/common/conditional';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
 import { PaxSvgNew } from 'Assets/svg/product';
 
+import { isUnavailableProduct } from 'Utils/bookingFlowUtils';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import {
-	checkIsTIDCalendarInventoryAvailable,
 	getCalendarFetchStatus,
 	getParallelCalendarFetchStatus,
 } from 'Utils/calendarUtils';
@@ -92,11 +92,8 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 	const { inventoryMapByTourDate } = pricing;
 	const isInventoryAvailable =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[defaultSelectedDate];
-	const { inventoryMap, inventoryStructure } = inventoryData;
-	const isDateSelectionEnabled = checkIsTIDCalendarInventoryAvailable(
-		inventoryMap,
-		inventoryStructure,
-	);
+	const { inventoryMap } = inventoryData;
+	const isDateSelectionEnabled = isUnavailableProduct(inventoryMap);
 	const isTimeSelectionEnabled = Boolean(
 		selectedTourDate && !hasFlexiStartTime,
 	);

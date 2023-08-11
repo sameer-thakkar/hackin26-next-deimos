@@ -37,7 +37,7 @@ export default class ProductMainSelect extends React.Component<Props, State> {
 			this.props;
 		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
@@ -69,7 +69,7 @@ export default class ProductMainSelect extends React.Component<Props, State> {
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
 					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
-						getAnalyticsFlowType(pricing),
+						getAnalyticsFlowType(product),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
 							? null

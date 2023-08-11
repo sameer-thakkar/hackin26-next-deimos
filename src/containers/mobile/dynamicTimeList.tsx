@@ -9,7 +9,6 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
-	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
@@ -18,10 +17,12 @@ import {
 	getPriceTag,
 	getStructuredTimeList,
 } from 'Utils/pricingUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 import {
 	getBooking,
 	getPriceFetchingStatus,
 	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
@@ -47,7 +48,7 @@ const LoaderContainer = styled.div`
 `;
 
 const DynamicTimeListElements = (props: any) => {
-	const { booking, pricing, tour, isPriceFetchInProgress } = props;
+	const { booking, pricing, tour, isPriceFetchInProgress, product } = props;
 	const { selectedDate, selectedTourId } = booking;
 
 	const selectFirstAvailableTimeSlot = (selectedTime: any) => {
@@ -77,17 +78,16 @@ const DynamicTimeListElements = (props: any) => {
 	};
 
 	const sendAnalyticsEvent = () => {
-		const { id, booking, pricing, isSeatmapFlow } = props;
+		const { id, booking, pricing, isSeatmapFlow, product } = props;
 		const { selectedDate, selectedTourId } = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const isMultiVariant = isMultiVariantProduct(product);
 		if (selectedDate) {
 			const structuredTimeList = getStructuredTimeList(
 				availableTimeSlots,
 				pricing,
 				isSeatmapFlow,
 			);
-			const tourFlowType = isMultiTour
+			const tourFlowType = isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 			const flowType = isSeatmapFlow
@@ -169,8 +169,8 @@ const DynamicTimeListElements = (props: any) => {
 		);
 
 	const getTimeSlotItems = () => {
-		const { currency, inventoryStructure } = pricing;
-		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const { currency } = pricing;
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		const { selectedTime } = booking;
 
 		return availableTimeSlots.map((slot, index: any) => {
@@ -192,7 +192,7 @@ const DynamicTimeListElements = (props: any) => {
 					isActive={isActive}
 					priceTag={priceTag}
 					singleTimeSlotMode={availableTimeSlots?.length === 1}
-					isSingleTour={isSingleTour}
+					hasSingleVariant={hasSingleVariant}
 					// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 					onDropDownItemSelect={
 						isActive
@@ -204,7 +204,6 @@ const DynamicTimeListElements = (props: any) => {
 					inventoryType={inventoryType}
 					openCloseTime={openCloseTime}
 					inventory={slot}
-					inventoryStructure={inventoryStructure}
 					tour={tour}
 				/>
 			);
@@ -237,6 +236,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		tour = tours.find((tour: any) => Number(selectedTourId) === tour.id);
 	}
 	return {
+		product: getProduct(state, id),
 		pricing,
 		booking,
 		tour,

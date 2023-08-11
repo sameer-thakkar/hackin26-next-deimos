@@ -12,7 +12,6 @@ import {
 	getPriceStoreStatus,
 } from 'Utils/pricingUtils';
 import {
-	getCalendarInventories,
 	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getCurrentCurrency,
@@ -83,8 +82,6 @@ export const fetchPricingForRange =
 		const langParam = getApiLanguageParameter(lang);
 		const variants = getProductVariants({ productId, state: getState() });
 		const currenciesMap = getCurrenciesMap(getState());
-		const { inventoryStructure } =
-			getCalendarInventories(state, productId) || {};
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
 		const { livePricingSupported } = product || {};
@@ -119,7 +116,6 @@ export const fetchPricingForRange =
 						variants,
 						currenciesMap,
 						flushExistingInventories,
-						inventoryStructure,
 					}),
 				);
 				if (pricingJson.seatingChartUpload) {

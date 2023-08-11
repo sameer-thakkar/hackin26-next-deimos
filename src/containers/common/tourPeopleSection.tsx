@@ -105,7 +105,7 @@ const TourPeopleSection = ({
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
 			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowType(product),
 		});
 	};
 

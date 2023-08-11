@@ -11,18 +11,18 @@ import LSpan from './localizedTags/localizedSpan';
 
 type Props = {
 	priceTag: any;
-	hasSingleTour?: boolean;
+	hasSingleVariant?: boolean;
 	showFrom?: boolean;
 };
 
-const PriceInfo = ({ hasSingleTour, priceTag, showFrom }: Props) => {
+const PriceInfo = ({ hasSingleVariant, priceTag, showFrom }: Props) => {
 	if (!priceTag) return null;
 
 	const { price, originalPrice, discountInPercent, currency } = priceTag;
 
 	return (
 		<div className='from-price-wrapper'>
-			{!hasSingleTour && showFrom ? (
+			{!hasSingleVariant && showFrom ? (
 				<div className='from-text'>
 					<LSpan>{strings.FROM}</LSpan>
 				</div>

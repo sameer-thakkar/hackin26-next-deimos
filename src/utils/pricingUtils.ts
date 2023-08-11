@@ -43,24 +43,19 @@ export const getDistinctTimes = (
 
 		return distinctTimes;
 	};
-	const filterTimeSlotsByStartTime = (timeSlots: any) => {
-		const reducedTimeSlots = timeSlots.reduce(
-			(accumulator: any, currentObj: any) => {
-				const startTime = currentObj.startTime;
-				const existingObj = accumulator.find(
-					(obj: any) => obj.startTime === startTime,
-				);
+	const filterTimeSlotsByStartTime = (timeSlots: any) =>
+		timeSlots.reduce((allSlots: any, currentObj: any) => {
+			const startTime = currentObj.startTime;
+			const existingObj = allSlots.find(
+				(obj: any) => obj.startTime === startTime,
+			);
 
-				if (!existingObj) {
-					accumulator.push(currentObj);
-				}
+			if (!existingObj) {
+				allSlots.push(currentObj);
+			}
 
-				return accumulator;
-			},
-			[],
-		);
-		return reducedTimeSlots;
-	};
+			return allSlots;
+		}, []);
 
 	let res = inventories
 		.filter((inv: any) => (date ? inv?.startDate === date : true))

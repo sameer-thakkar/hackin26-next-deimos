@@ -1,3 +1,4 @@
+// @ts-ignore
 import type { RequireExactlyOne } from 'type-fest';
 
 export type TProps = RequireExactlyOne<

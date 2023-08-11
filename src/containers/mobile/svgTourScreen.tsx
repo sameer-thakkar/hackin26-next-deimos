@@ -4,11 +4,7 @@ import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import Conditional from 'Components/common/conditional';
-import LfcCardSection from 'Components/common/lfcCardSection';
-import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
 import PageLoader from 'Components/common/pageLoader';
-import RenderOneOf from 'Components/common/renderOneOf';
 import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 
@@ -16,22 +12,20 @@ import { requestFullScreen } from 'Utils/addressBarCollapseUtils';
 import {
 	bookingFlowPush,
 	bookingFlowReplace,
-	checkIfArabianGrandPrixProduct,
-	checkIfBahrainGrandPrixProduct,
-	checkIfSaudiGrandPrixProduct,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import { getImgixUrl } from 'Utils/imageUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getDateWeekRange } from 'Utils/pricingUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
-	GRAND_PRIX,
 	PAGE_TYPE,
 } from 'Constants/constants';
 
@@ -63,37 +57,6 @@ const ScreenWrapper = styled.div`
 				margin: 1.6rem 0 3.2rem;
 			}
 		`}
-
-	${({
-		// @ts-expect-error TS(2339): Property '$isArabianGrandPrixProduct' does not exi... Remove this comment to see the full error message
-		$isArabianGrandPrixProduct,
-	}) =>
-		$isArabianGrandPrixProduct &&
-		css`
-			.selection {
-				padding: 0 !important;
-			}
-
-			.after-date-wrapper {
-				min-height: auto !important;
-				margin-bottom: 2.4rem;
-				position: relative;
-				z-index: 1;
-			}
-
-			.seat-time-selector-wrapper {
-				height: fit-content;
-			}
-		`};
-`;
-
-const ImageBannerWrapper = styled.div`
-	width: 100%;
-
-	img {
-		width: 100%;
-		height: 100%;
-	}
 `;
 
 const GalleryWrapper = styled.div`
@@ -157,7 +120,7 @@ class SvgTourScreen extends React.Component<Props> {
 				lang,
 			});
 		}
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
@@ -271,13 +234,9 @@ class SvgTourScreen extends React.Component<Props> {
 			this.onTimeChange(availableTimeSlots[0], true);
 	};
 
-	hasSingleTour = () => this.props.pricing?.tours.length === 1;
-
 	render() {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
-			lang,
 			seatSVG,
 			pricing,
 			booking,
@@ -287,53 +246,27 @@ class SvgTourScreen extends React.Component<Props> {
 			isPriceFetchInProgress,
 			product,
 		} = this.props;
+
 		if (isPriceFetchInProgress) {
 			return <PageLoader />;
 		}
+
 		const { selectedDate, selectedTime } = booking;
 		const { seatingChartUpload } = pricing;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
-		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 		return (
 			<ScreenWrapper
 				// @ts-expect-error TS(2769): No overload matches this call.
 				hasBookPageInstructions={hasBookPageInstructions}
 				className='product-page-wrapper product-booking-wrapper'
-				$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			>
-				<ImageBannerWrapper>
-					<RenderOneOf
-						positionalConditions={[
-							checkIfBahrainGrandPrixProduct(id),
-							checkIfSaudiGrandPrixProduct(id),
-						]}
-						noDefault
-					>
-						<img
-							alt='Bahrain GP Banner'
-							src={getImgixUrl({
-								url: GRAND_PRIX.BAHRAIN_GP.BANNER_IMAGE_URL
-									.MOBILE,
-								width: 900,
-							})}
-						/>
-						<img
-							alt='Saudi GP Banner'
-							src={getImgixUrl({
-								url: GRAND_PRIX.SAUDI_GP.BANNER_IMAGE_URL
-									.MOBILE,
-								width: 900,
-							})}
-						/>
-					</RenderOneOf>
-				</ImageBannerWrapper>
 				{hasBookPageInstructions && (
 					<BookPageBanner id={id} markdown={bookPageInstructions} />
 				)}
 				<div className='after-date-wrapper'>
-					{this.hasSingleTour() ? (
+					{!isMultiVariantProduct(product) ? (
 						<TimeSlotSelection onStageChange={this.onStageChange} />
 					) : (
 						<TourTimeSelection
@@ -353,16 +286,6 @@ class SvgTourScreen extends React.Component<Props> {
 					)}
 				</div>
 				{children}
-
-				<Conditional if={isArabianGrandPrixProduct}>
-					<GalleryWrapper>
-						{/* @ts-expect-error TS(2322): Type '{ id: string; lang: any; }' is not assignabl... Remove this comment to see the full error message */}
-						<LfcCarouselGallery id={String(id)} lang={lang} />
-					</GalleryWrapper>
-					<SectionWrapper>
-						<LfcCardSection id={String(id)} lang={lang} />
-					</SectionWrapper>
-				</Conditional>
 			</ScreenWrapper>
 		);
 	}

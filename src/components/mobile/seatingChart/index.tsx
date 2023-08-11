@@ -155,7 +155,6 @@ export default class SeatingChart extends React.Component<
 	refreshSvg() {
 		const { seatmapData } = this.props;
 		this.svgSeatingChartContainer.innerHTML = this.props.svg;
-		// if (dynamicallySetHeight) this.setSvgMaxHeight();
 		this.getLinearGradientOnHover(this.svgSeatingChartContainer);
 		const selectedTourId = this.props.selectedTourId;
 		const availableSeatsDiv = document.getElementById('availableSeats');
@@ -222,10 +221,6 @@ export default class SeatingChart extends React.Component<
 					// @ts-expect-error TS(2322): Type 'HTMLDivElement | null' is not assignable to ... Remove this comment to see the full error message
 					this.seatingChartWrapper = node;
 				}}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				$isArabianGrandPrixProduct={
-					this.props.isArabianGrandPrixProduct
-				}
 			>
 				<div
 					className={`seating-chart-svg ${

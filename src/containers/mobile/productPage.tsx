@@ -49,15 +49,16 @@ import {
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import {
+	getAnalyticsFlowType,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getAccordionIndex, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
-	getFlowType,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -372,17 +373,12 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { inventoryData } = this.props;
-		const { inventoryData: prevInventoryData } = prevProps;
-		if (
-			inventoryData &&
-			inventoryData?.flowType !== prevInventoryData?.flowType
-		)
+		const { product } = this.props;
+		const { product: prevProduct } = prevProps;
+		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
-				value: inventoryData
-					? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
-					: null,
+				value: getAnalyticsFlowType(product),
 			});
 	}
 
@@ -618,9 +614,7 @@ class ProductPageElements extends ProductPageBase {
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		} else {
-			flowType = inventoryData
-				? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
-				: null;
+			flowType = inventoryData ? getAnalyticsFlowType(product) : null;
 		}
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
@@ -658,19 +652,19 @@ class ProductPageElements extends ProductPageBase {
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+				'Flow Type': getAnalyticsFlowType(product),
 			});
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
 	};
 
 	trackVariantSelection = ({ id, variantId }: any) => {
-		const { inventoryData } = this.props;
+		const { product } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',
 			'Tour Group ID': id,
 			'Variant ID': variantId,
-			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+			'Flow Type': getAnalyticsFlowType(product),
 		});
 	};
 
@@ -1231,15 +1225,13 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional
 					if={
 						!nextStepCTAClicked ||
-						getFlowType(product) ===
-							BOOKING_FLOW_TYPE.SEATMAP.toUpperCase()
+						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 					}
 				>
 					<BookNowCTA>
 						<ContentBookButton
 							handleNextStepModalClick={
-								getFlowType(product) ===
-								BOOKING_FLOW_TYPE.SEATMAP.toUpperCase()
+								product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 									? () => this.handleNextStepModalClick(true)
 									: undefined
 							}
@@ -1250,8 +1242,7 @@ class ProductPageElements extends ProductPageBase {
 				</Conditional>
 				<Conditional
 					if={
-						getFlowType(product) ===
-							BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
+						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 						inventoryData
 					}
 				>

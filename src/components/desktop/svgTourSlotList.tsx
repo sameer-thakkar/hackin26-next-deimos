@@ -13,6 +13,7 @@ import SvgTourSlotComponent from './svgTourSlotComponent';
 type Props = {
 	tourGroupId?: string;
 	pricing?: any;
+	product?: any;
 	selectedDate?: string;
 	selectedTime?: string;
 	highlightedTourId?: number;
@@ -38,10 +39,9 @@ class SvgTourSlotList extends React.Component<Props> {
 			tourGroupId,
 			onTourItemClick,
 			onTourHover,
-			// @ts-expect-error TS(2339): Property 'selectedVariantId' does not exist on typ... Remove this comment to see the full error message
-			selectedVariantId,
 			// @ts-expect-error TS(2339): Property 'selectedTourId' does not exist on type '... Remove this comment to see the full error message
 			selectedTourId,
+			product,
 		} = this.props;
 		return tourList.map(
 			({
@@ -75,6 +75,7 @@ class SvgTourSlotList extends React.Component<Props> {
 						Number(id) === highlightedTourId
 					}
 					pricing={pricing}
+					product={product}
 					mbName={name}
 					isSelected={selectedTourId === Number(id)}
 				/>

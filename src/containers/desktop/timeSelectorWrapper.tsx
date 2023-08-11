@@ -11,11 +11,11 @@ import TourTimeButton from 'Components/desktop/TourTimeButton';
 
 import { Chevron } from 'Assets/commonSvgs';
 
-import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 import { flatten } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
 import { setBookingTime } from 'Actions/booking';
 
@@ -296,6 +296,7 @@ type TimeSelectorElementProps = {
 	id?: string;
 	pricing?: any;
 	booking?: any;
+	product?: any;
 	onTimeChange?: (...args: any[]) => any;
 };
 
@@ -358,10 +359,11 @@ class TimeSelectorElement extends React.PureComponent<
 		groupBy(flatten((this as any).timeInventoryMap), 'startTime');
 
 	getTimeSlotHTMLVerticalMode() {
-		const { currency, inventoryStructure, tours } = this.props.pricing;
-		const { selectedTime } = this.props.booking;
+		const { product, pricing, booking } = this.props;
+		const { currency, tours } = pricing;
+		const { selectedTime } = booking;
 		const timeListItems = this.getTimeItemsToDisplay();
-		const hasSingleTour = isSingleTourProduct(inventoryStructure);
+		const hasSingleVariant = !isMultiVariantProduct(product);
 		return Object.keys(timeListItems)
 			.map(timeSlot => {
 				const invList = timeListItems[timeSlot];
@@ -370,8 +372,8 @@ class TimeSelectorElement extends React.PureComponent<
 					inventories: invList,
 					currency,
 				});
-				const inventory = hasSingleTour ? invList?.[0] : null; // Since single tour
-				const tourObject = hasSingleTour ? tours?.[0] : null;
+				const inventory = hasSingleVariant ? invList?.[0] : null; // Since single tour
+				const tourObject = hasSingleVariant ? tours?.[0] : null;
 				return this.getVerticalTimeListItem({
 					inventory,
 					timeSlot,
@@ -379,7 +381,7 @@ class TimeSelectorElement extends React.PureComponent<
 					priceTag,
 					singleTimeSlotMode:
 						(this as any).timeSlotsItemsLength === 1,
-					hasSingleTour,
+					hasSingleVariant: hasSingleVariant,
 					isFlexi: false,
 					tourObject,
 					duration: null,
@@ -453,8 +455,7 @@ class TimeSelectorElement extends React.PureComponent<
 		isActive,
 		priceTag,
 		singleTimeSlotMode,
-		hasSingleTour,
-		isFlexi,
+		hasSingleVariant,
 		tourObject,
 		duration,
 		inventoryType,
@@ -467,11 +468,9 @@ class TimeSelectorElement extends React.PureComponent<
 			priceTag={priceTag}
 			singleTimeSlotMode={singleTimeSlotMode}
 			onDropDownItemSelect={this.onDropDownItemSelect}
-			// @ts-expect-error
-			hasSingleTour={hasSingleTour}
-			isFlexi={isFlexi}
+			hasSingleVariant={hasSingleVariant}
 			duration={duration}
-			tourObject={tourObject}
+			tour={tourObject}
 			inventoryType={inventoryType}
 		/>
 	);
@@ -519,16 +518,16 @@ class TimeSelectorElement extends React.PureComponent<
 const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
 });
 
-const mapDispatchToProps = (dispatch: any) => ({
-	onTimeChange({ id, time, defaultSelection }: any) {
-		dispatch(setBookingTime({ id, time, defaultSelection }));
-	},
-});
+const mapDispatchToProps = {
+	onTimeChange: setBookingTime,
+};
 
 const TimeSelectorWrapper = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 )(TimeSelectorElement);
+
 export default TimeSelectorWrapper;

@@ -54,8 +54,8 @@ import {
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
-	getFlowType,
 	getSeatNumbers,
+	hasReservedSessionExpired,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -92,11 +92,7 @@ import {
 	getPaymentMethodInfo,
 } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
-import {
-	getSelectPageURL,
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
+import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
@@ -108,7 +104,6 @@ import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
-	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -314,15 +309,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { id, breakup, fetchingBreakup } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
-		const flowType = getFlowType(pricing, product);
-		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		if (!fetchingBreakup && !breakup) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
 			this.setState({
-				isBroadwaySessionExpired: isReservedSessionExpired({
+				isBroadwaySessionExpired: hasReservedSessionExpired({
 					product,
 					booking,
 				}),
@@ -454,7 +448,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			trackEvent({
 				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
 					userFieldsValidity.userFieldsSize === 1,
@@ -512,10 +506,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tour,
 			product,
 			breakup,
-			pricing,
 		} = this.getProcessedData();
-		const flowType = getFlowType(pricing, product);
-		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		const bookingEditSectionProps = {
 			title: !isSeatmap
@@ -575,11 +567,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	}
 
 	getBookingStatus() {
-		const { pricing, product } = this.props;
-		const flowType = getFlowType(pricing, product);
+		const { product } = this.props;
 		if (
 			this.isBookingOnRequest() &&
-			flowType !== BOOKING_FLOW_TYPE.SEATMAP
+			product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 		) {
 			return BOOKING_STATUS.ON_REQUEST;
 		}
@@ -604,7 +595,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	shouldSkipPaxSelection = () => {
 		const {
 			host,
-			product: { flowType: productFlowType },
+			product: { flowType },
 			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
 		} = this.props;
@@ -612,7 +603,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return (
 			isWhitelabelHost &&
-			productFlowType === NORMAL_BOOKING_FLOW &&
+			flowType === BOOKING_FLOW_TYPE.NORMAL &&
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 				hsid,
@@ -699,9 +690,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			booking: { selectedTourId },
 			product,
-			pricing,
 		} = this.props;
-		const flowType = getFlowType(pricing, product);
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -713,7 +702,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<Conditional
 				if={
 					!isReservationFlow(product) &&
-					flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+					product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 					!this.isCombo
 				}
 			>
@@ -824,10 +813,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderUserInfoSection = (childrenProps: any) => {
 		const { forceValidate } = this.state;
 		const { productTags } = childrenProps;
-		const { pricing, product } = this.props;
+		const { product } = this.props;
 		const { profileType } = this.getProcessedData();
-		const flowType = getFlowType(pricing, product);
-		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
 		const showPaxSelectionElem =
 			!isSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
@@ -1036,6 +1024,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			else if (profileType === PROFILE_TYPE.PER_GROUP)
 				deactivated = groupSize <= 0;
 		}
+
 		return (
 			<Container tailwind='w-full mt-6 mb-10'>
 				<CheckoutBookButtonWrapper>
@@ -1048,7 +1037,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						bookButtonText={getBookButtonText()}
 						showLock
 						paymentMethod={this.state.paymentMethod}
-						flowType={(this as any).flowType}
+						flowType={product?.flowType}
 						deactivated={deactivated}
 					/>
 				</CheckoutBookButtonWrapper>
@@ -1078,12 +1067,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	);
 
 	getCheckoutSection = (childrenProps: any) => {
-		const { pricing, product } = this.props;
-		const flowType = getFlowType(pricing, product);
+		const { product } = this.props;
 
 		if (
 			this.isBookingOnRequest() &&
-			flowType !== BOOKING_FLOW_TYPE.SEATMAP
+			product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 		) {
 			return this.getConciergeOnRequestSection(childrenProps);
 		}
@@ -1098,7 +1086,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	render() {
 		const {
 			product,
-			pricing,
 			booking,
 			productTags,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
@@ -1158,7 +1145,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			router.push(getSelectPageURL(id));
 		};
 		const isReservationFlowType = isReservationFlow(product);
-		const flowType = getFlowType(pricing, product);
 
 		if (showLoader) {
 			return <PageLoader />;
@@ -1259,7 +1245,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								onCheckboxToggle={this.onCheckboxToggle}
 								bookButtonText={bookButtonText}
 								paymentMethod={paymentMethod}
-								flowType={flowType}
+								flowType={product?.flowType}
 								minNumberofPax={this.getMinNumberOfTickets()}
 								seatNumbers={getSeatNumbers(
 									savedSessions,

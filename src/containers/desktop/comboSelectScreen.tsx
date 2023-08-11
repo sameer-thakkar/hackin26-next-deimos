@@ -197,7 +197,7 @@ const ComboSelectScreen = ({
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing, product);
+		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
@@ -266,7 +266,7 @@ const ComboSelectScreen = ({
 			label: EN.PROCEED_TO_PAYMENT,
 			tgid: id,
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(product),
 		});
 
 		const url = window?.location.href || Router.asPath;

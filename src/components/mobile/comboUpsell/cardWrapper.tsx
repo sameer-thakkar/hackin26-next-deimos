@@ -177,6 +177,7 @@ const UpsellProductCardWrapper = ({
 		lang,
 		originalBookingDeatils,
 		pricing,
+		product,
 		tourFirstAvailabilityDateMap,
 	}: any = useSelector(state => {
 		return {
@@ -192,6 +193,7 @@ const UpsellProductCardWrapper = ({
 			lang: getCurrentLanguageCode(state),
 			originalBookingDeatils: getBooking(state, initialTourGroupId),
 			pricing: getPricing(state, comboTourGroupId),
+			product: getProduct(state, comboTourGroupId),
 			tourFirstAvailabilityDateMap:
 				getFirstAvailableDateForAllTours(state),
 			// isBreakupFetching: is
@@ -610,7 +612,7 @@ const UpsellProductCardWrapper = ({
 				[ANALYTICS_PROPERTIES.NO_OF_TOURS]: 2,
 				[ANALYTICS_PROPERTIES.TGID]: comboTourGroupId,
 				[ANALYTICS_PROPERTIES.TID]: upsellProductTourId,
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: defaultSelection
 					? 'Automatic'
 					: 'User',

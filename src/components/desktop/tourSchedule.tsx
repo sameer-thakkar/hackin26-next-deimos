@@ -108,9 +108,11 @@ const TourSchedule = ({
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
 						{openCloseTimeText}
-						<LSpan className='block timezone-suffix'>
-							{timezoneSuffix}
-						</LSpan>
+						<Conditional if={timezoneSuffix}>
+							<LSpan className='block timezone-suffix'>
+								{timezoneSuffix}
+							</LSpan>
+						</Conditional>
 					</TextBlock>
 				</Booster>
 			)}

@@ -217,7 +217,7 @@ type Props = {
 	singleTimeSlotMode: boolean;
 	onDropDownItemSelect: (...args: any[]) => any;
 	priceTag: Record<string, any>;
-	isSingleTour?: boolean;
+	hasSingleVariant?: boolean;
 	duration: any;
 	inventoryType: any;
 	openCloseTime: any;
@@ -229,7 +229,7 @@ const TourTimeListItem = ({
 	singleTimeSlotMode,
 	onDropDownItemSelect,
 	priceTag = {},
-	isSingleTour = false,
+	hasSingleVariant = false,
 	duration,
 	inventoryType,
 	openCloseTime,
@@ -277,7 +277,10 @@ const TourTimeListItem = ({
 
 		<Conditional if={!singleTimeSlotMode}>
 			<PriceBlock className={isActive ? `price-block` : ``}>
-				<PriceInfo priceTag={priceTag} hasSingleTour={isSingleTour} />
+				<PriceInfo
+					priceTag={priceTag}
+					hasSingleVariant={hasSingleVariant}
+				/>
 			</PriceBlock>
 		</Conditional>
 	</TourTimeList>

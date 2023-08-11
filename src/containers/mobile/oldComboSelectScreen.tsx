@@ -100,7 +100,7 @@ const ComboSelectScreen = ({
 		if (!pageLoadTracked) {
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowType(product),
 			});
 			setPageLoaded(true);
 		}
