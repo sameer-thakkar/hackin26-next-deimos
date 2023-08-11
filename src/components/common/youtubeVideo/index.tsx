@@ -136,6 +136,7 @@ const YoutubeVideo = ({
 					$isPlaying={isPlaying}
 					ref={playButtonRef}
 					$hide={hidePlayButton}
+					aria-label='Play'
 				>
 					<PlaySvg />
 				</StyledBigPlayButton>

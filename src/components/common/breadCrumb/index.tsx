@@ -25,7 +25,6 @@ const InnerTextOrLink = ({
 	size,
 	chevronLimit,
 	text,
-	linkTitle,
 	underline,
 }: IInnerTextOrLinkProps) => {
 	return (
@@ -38,7 +37,6 @@ const InnerTextOrLink = ({
 			<RenderOneOf positionalConditions={[!linkUrl, linkUrl]} noDefault>
 				<StyledBreadCrumbText
 					className={`${index === size - 1 ? 'fade-text' : ''}`}
-					title={linkTitle}
 					$underline={underline}
 				>
 					{text}
@@ -47,15 +45,18 @@ const InnerTextOrLink = ({
 					<StyledBreadCrumbText
 						as={'a'}
 						className={`block breadcrumb-link`}
-						title={linkTitle}
 						$underline={underline}
+						aria-current={underline ? 'location' : 'false'}
 					>
 						{text}
 					</StyledBreadCrumbText>
 				</Link>
 			</RenderOneOf>
 			<Conditional if={index < chevronLimit}>
-				<ChevronRight className={'breadcrumb-icon'} />
+				<ChevronRight
+					className={'breadcrumb-icon'}
+					aria-hidden='true'
+				/>
 			</Conditional>
 		</StyledBreadCrumb>
 	);
@@ -71,7 +72,7 @@ const BreadCrumb = ({
 	isMobile,
 }: IBreadCrumbProps) => {
 	const [isDropdownVisible, setIsDropdownVisible] = useState(false);
-	const ref = useRef<HTMLDivElement | null>(null);
+	const ref = useRef<HTMLOListElement | null>(null);
 
 	const ellipsisRef = useRef<HTMLDivElement | null>(null);
 	const [dropdownPosition, setDropdownPosition] =
@@ -109,86 +110,89 @@ const BreadCrumb = ({
 	};
 
 	return (
-		<StyledBreadCrumbWrapper
-			className='notranslate'
-			$isProductPage={isProductPage}
-			onMouseLeave={hideMoreLinks}
-			ref={ref}
-		>
-			{linkTexts.slice(0, Math.min(2, size)).map((text, index) => {
-				const linkUrl = linkUrls[index];
-				const linkTitle = linkTitles ? linkTitles[index] : '';
+		<nav aria-label='breadcrumbs'>
+			<StyledBreadCrumbWrapper
+				className='notranslate'
+				$isProductPage={isProductPage}
+				onMouseLeave={hideMoreLinks}
+				ref={ref}
+			>
+				{linkTexts.slice(0, Math.min(2, size)).map((text, index) => {
+					const linkUrl = linkUrls[index];
+					const hasUnderline = index === size - 1;
 
-				const underline = index === size - 1;
-
-				return (
-					<InnerTextOrLink
-						index={index}
-						onBreadcrumbClick={onBreadcrumbClick}
-						linkTitle={linkTitle}
-						text={text}
-						size={size}
-						linkUrl={linkUrl}
-						chevronLimit={size - 1}
-						underline={underline}
-					/>
-				);
-			})}
-			<Conditional if={size > 5}>
-				<StyledBreadCrumb
-					className='link-wrapper'
-					onClick={showMoreLinks}
-					onMouseEnter={showMoreLinks}
-					onMouseLeave={hideMoreLinks}
-					onTouchStart={showMoreLinks}
-				>
-					<StyledBreadCrumbText
-						className='breadcrumb-ellipsis'
-						title='More crumbs'
-						ref={ellipsisRef}
+					return (
+						<InnerTextOrLink
+							index={index}
+							onBreadcrumbClick={onBreadcrumbClick}
+							text={text}
+							size={size}
+							linkUrl={linkUrl}
+							chevronLimit={size - 1}
+							underline={hasUnderline}
+						/>
+					);
+				})}
+				<Conditional if={size > 5}>
+					<StyledBreadCrumb
+						className='link-wrapper'
+						onClick={showMoreLinks}
+						onMouseEnter={showMoreLinks}
+						onMouseLeave={hideMoreLinks}
+						onTouchStart={showMoreLinks}
 					>
-						...
-						<Conditional if={isDropdownVisible}>
-							<DropDown
-								linkTexts={linkTexts}
-								linkUrls={linkUrls}
-								linkTitles={linkTitles}
-								showMoreLinks={showMoreLinks}
-								size={size}
-								posX={dropdownPosition?.posX}
-								posY={dropdownPosition?.posY}
-							/>
-						</Conditional>
-					</StyledBreadCrumbText>
-					<ChevronRight className={'breadcrumb-icon'} />
-				</StyledBreadCrumb>
-			</Conditional>
-			<Conditional if={size > 2}>
-				{linkTexts
-					.slice(Math.max(2, size - 3), size)
-					.map((text, index) => {
-						const currentIndex = size > 5 ? index + 3 : index + 2;
-						const linkUrl = linkUrls[currentIndex];
-						const linkTitle = linkTitles
-							? linkTitles[currentIndex]
-							: '';
-						const underline = currentIndex === size - 1;
+						<StyledBreadCrumbText
+							className='breadcrumb-ellipsis'
+							title='More crumbs'
+							ref={ellipsisRef}
+						>
+							...
+							<Conditional if={isDropdownVisible}>
+								<DropDown
+									linkTexts={linkTexts}
+									linkUrls={linkUrls}
+									linkTitles={linkTitles}
+									showMoreLinks={showMoreLinks}
+									size={size}
+									posX={dropdownPosition?.posX}
+									posY={dropdownPosition?.posY}
+								/>
+							</Conditional>
+						</StyledBreadCrumbText>
+						<ChevronRight
+							className={'breadcrumb-icon'}
+							aria-hidden='true'
+						/>
+					</StyledBreadCrumb>
+				</Conditional>
+				<Conditional if={size > 2}>
+					{linkTexts
+						.slice(Math.max(2, size - 3), size)
+						.map((text, index) => {
+							const currentIndex =
+								size > 5 ? index + 3 : index + 2;
+							const linkUrl = linkUrls[currentIndex];
+							const linkTitle = linkTitles
+								? linkTitles[currentIndex]
+								: '';
+							const hasUnderline = currentIndex === size - 1;
 
-						return (
-							<InnerTextOrLink
-								index={currentIndex}
-								onBreadcrumbClick={onBreadcrumbClick}
-								linkTitle={linkTitle}
-								text={text}
-								size={size}
-								linkUrl={linkUrl}
-								chevronLimit={Math.min(size - 1, 5)}
-								underline={underline}
-							/>
-						);
-					})}
-			</Conditional>
-		</StyledBreadCrumbWrapper>
+							return (
+								<InnerTextOrLink
+									index={currentIndex}
+									onBreadcrumbClick={onBreadcrumbClick}
+									linkTitle={linkTitle}
+									text={text}
+									size={size}
+									linkUrl={linkUrl}
+									chevronLimit={Math.min(size - 1, 5)}
+									underline={hasUnderline}
+								/>
+							);
+						})}
+				</Conditional>
+			</StyledBreadCrumbWrapper>
+		</nav>
 	);
 };
 

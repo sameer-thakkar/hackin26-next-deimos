@@ -214,6 +214,9 @@ class SelectorModal extends React.Component<
 									placeholder={
 										strings.STICKY_FOOTER.HEADING.SEARCH
 									}
+									aria-label={
+										strings.STICKY_FOOTER.HEADING.SEARCH
+									}
 									onChange={this.onSearchInputChange}
 								/>
 

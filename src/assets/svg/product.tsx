@@ -3168,6 +3168,8 @@ export const InstantConfirmationSvg = ({
 		height='16'
 		fill='none'
 		viewBox='0 0 14 16'
+		role='img'
+		aria-hidden='true'
 		{...otherProps}
 	>
 		<path

@@ -146,6 +146,7 @@ const PriceBreakupItemTooltip = ({
 			className={`info-item-wrapper cursor-pointer ${className}`}
 			onMouseEnter={onTooltipHover}
 			onMouseLeave={handleHoverOut}
+			role='tooltip'
 		>
 			<InfoItem className='cursor-pointer' onClick={onTooltipClick}>
 				{icon}

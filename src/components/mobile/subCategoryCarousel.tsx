@@ -24,7 +24,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const SubCategoryCarouselContainer = styled.div`
 	display: flex;
 	overflow-x: scroll;
-	padding: 0 1.8rem;
+	padding: 0.2rem 1.8rem;
 
 	&::-webkit-scrollbar {
 		width: 0;

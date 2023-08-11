@@ -166,6 +166,12 @@ const MultiSlideStoryCarousel = ({
 					isHidden={
 						currentReviewIndex === 0 && currentStoryIndex === 0
 					}
+					aria-label='Previous'
+					aria-hidden={
+						currentReviewIndex === 0 && currentStoryIndex === 0
+							? 'true'
+							: 'false'
+					}
 				>
 					<Conditional if={isDesktop}>
 						<ChevronLeftSvg />
@@ -225,7 +231,11 @@ const MultiSlideStoryCarousel = ({
 			</MasterCarousel>
 
 			<Conditional if={isDesktop || readMore}>
-				<NextButton className='button' onClick={showNext}>
+				<NextButton
+					className='button'
+					onClick={showNext}
+					aria-label='Next'
+				>
 					<Conditional if={isDesktop}>
 						<ChevronRightSvg />
 					</Conditional>
@@ -233,11 +243,11 @@ const MultiSlideStoryCarousel = ({
 			</Conditional>
 
 			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-				<CloseButton onClick={closeStory}>
+				<CloseButton onClick={closeStory} aria-label='Close'>
 					<CloseSvg width={20} height={20} fill={colors.WHITE} />
 				</CloseButton>
 
-				<MobileCloseButton onClick={closeStory}>
+				<MobileCloseButton onClick={closeStory} aria-label='Close'>
 					<CloseSvg width={16} height={16} fill={colors.WHITE} />
 				</MobileCloseButton>
 			</RenderOneOf>

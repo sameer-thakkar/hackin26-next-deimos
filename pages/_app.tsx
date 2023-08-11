@@ -137,6 +137,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
@@ -712,6 +713,7 @@ class AppElements extends App {
 			>
 				<Provider store={store}>
 					{this.getLanguageBasedGlobalStyling(lang)}
+					<AccessibilityGlobalStyle />
 					<GlobalFocusStyle />
 					<Head>
 						{PlatformUtils.isDesktop() ? null : (

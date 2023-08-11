@@ -92,7 +92,7 @@ export const StyledImage = styled.div<{
 	cursor: pointer;
 	position: relative;
 	overflow: hidden;
-	margin: 0 1.2rem;
+	margin: 0.2rem 1.2rem;
 
 	${({ $showShimmer }) => $showShimmer && shimmerStyle}
 

@@ -121,7 +121,10 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 								strings.BBC_SAVE_DISCOUNT,
 								bestDiscount,
 							)}
-							<CurrencyTeaseSvg />
+							<CurrencyTeaseSvg
+								role='presentation'
+								aria-hidden='true'
+							/>
 						</LSpan>
 					</ListingCTA>
 				)}

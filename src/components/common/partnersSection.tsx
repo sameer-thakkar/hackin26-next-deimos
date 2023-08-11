@@ -58,7 +58,7 @@ const StyledSectionHeaderContainer = styled.div`
 	margin: 0 auto 3.2rem;
 `;
 
-const TOTAL_PARTNERS = PARTNERS_IMAGES.LIST.length
+const TOTAL_PARTNERS = PARTNERS_IMAGES.LIST.length;
 
 const sliderSettings = {
 	className: 'slider variable-width',
@@ -90,7 +90,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 				/>
 			</StyledSectionHeaderContainer>
 			<SliderWrapper {...sliderSettings}>
-				{Array.from(PARTNERS_IMAGES.LIST).map((image, index) => (
+				{PARTNERS_IMAGES.LIST.map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'
@@ -113,7 +113,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 					initialSlide: Math.floor(TOTAL_PARTNERS / 2) + 10,
 				}}
 			>
-				{Array.from(PARTNERS_IMAGES.LIST).map((image, index) => (
+				{PARTNERS_IMAGES.LIST.map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'

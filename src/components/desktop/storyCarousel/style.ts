@@ -55,7 +55,7 @@ const buttonStyle = css`
 	}
 `;
 
-export const PrevButton = styled.div<{ isHidden?: boolean }>`
+export const PrevButton = styled.button<{ isHidden?: boolean }>`
 	${buttonStyle}
 	left: calc(50vw - 26.5rem);
 	visibility: ${({ isHidden }) => (isHidden ? 'hidden' : 'visible')};
@@ -65,7 +65,7 @@ export const PrevButton = styled.div<{ isHidden?: boolean }>`
 	}
 `;
 
-export const NextButton = styled.div<{ isHidden?: boolean }>`
+export const NextButton = styled.button<{ isHidden?: boolean }>`
 	${buttonStyle}
 	display: inline;
 	visibility: ${({ isHidden }) => (isHidden ? 'hidden' : 'visible')};

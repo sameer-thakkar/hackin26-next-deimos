@@ -39,7 +39,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const BookNowButton = styled.div<{
+const BookNowButton = styled.button<{
 	isLoading?: boolean;
 	isAvailable?: boolean;
 }>`
@@ -49,11 +49,11 @@ const BookNowButton = styled.div<{
 	text-align: center;
 	color: ${colors.WHITE};
 	height: 4.8rem;
-	pointer-events: none;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	padding: ${({ isLoading }) => !isLoading && '1.1rem 0 1.3rem'};
+	width: 100%;
 
 	${({ isAvailable }) =>
 		!isAvailable &&
@@ -191,17 +191,19 @@ const ContentBookButtonElements = ({
 	};
 
 	return isProductAvailable() ? (
-		<div className='block' onClick={handleCTAClick}>
-			<a className='block'>
-				<BookNowButton isAvailable isLoading={isLoading}>
-					<Conditional if={isLoading}>
-						<ButtonLoader />
-					</Conditional>
-					<Conditional if={!isLoading}>
-						<LSpan className='btn-text'>{getCtaText()}</LSpan>
-					</Conditional>
-				</BookNowButton>
-			</a>
+		<div className='block'>
+			<BookNowButton
+				isAvailable
+				isLoading={isLoading}
+				onClick={handleCTAClick}
+			>
+				<Conditional if={isLoading}>
+					<ButtonLoader />
+				</Conditional>
+				<Conditional if={!isLoading}>
+					<LSpan className='btn-text'>{getCtaText()}</LSpan>
+				</Conditional>
+			</BookNowButton>
 		</div>
 	) : (
 		<div className='block'>

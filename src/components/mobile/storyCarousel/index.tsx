@@ -83,6 +83,7 @@ const StoryCarouselMobile = ({
 				<PrevScreen
 					className='button'
 					onClick={hideFullReviewContent}
+					aria-label='Previous'
 				/>
 			</Conditional>
 
@@ -91,6 +92,8 @@ const StoryCarouselMobile = ({
 					className='button'
 					onClick={showPrev}
 					isHidden={currentStoryIndex === 0}
+					aria-hidden={currentStoryIndex === 0 ? 'true' : 'false'}
+					aria-label='Previous'
 				/>
 			</Conditional>
 
@@ -117,13 +120,18 @@ const StoryCarouselMobile = ({
 							[ANALYTICS_PROPERTIES.RATING]: rating,
 						});
 					}}
+					aria-label='Close'
 				>
 					<CloseSvg width={16} height={16} fill='#fff' />
 				</CloseButton>
 			</ReviewStory>
 
 			<Conditional if={readMore}>
-				<NextButton className='button' onClick={showNext} />
+				<NextButton
+					className='button'
+					onClick={showNext}
+					aria-label='Next'
+				/>
 			</Conditional>
 		</StoryCarouselContainer>
 	);

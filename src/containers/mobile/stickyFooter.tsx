@@ -238,7 +238,7 @@ class StickyFooterElements extends React.Component<
 							</div>
 						</a>
 					</Link>
-					<div
+					<button
 						className={'tile categories-tab'}
 						onClick={e => {
 							this.switchActiveTab(e);
@@ -253,7 +253,7 @@ class StickyFooterElements extends React.Component<
 								{strings.STICKY_FOOTER.HEADING.CATEGORIES}
 							</LSpan>
 						</div>
-					</div>
+					</button>
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}

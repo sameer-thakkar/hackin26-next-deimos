@@ -50,7 +50,6 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 							// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 							<Link href={href} as={as} passHref>
 								<SubCategory
-									title={subCategoryText}
 									onClick={() =>
 										// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 										trackClick({ name: actualName, rank })
@@ -59,6 +58,8 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 									<CategorySubCategoryIcon
 										$svgUrl={svgUrl}
 										className='subCategoryIcon'
+										role='img'
+										aria-hidden='true'
 									/>
 									<span className='subCategoryText'>
 										{subCategoryText}

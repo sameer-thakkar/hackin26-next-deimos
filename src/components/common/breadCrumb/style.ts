@@ -10,7 +10,7 @@ const ProductPageBreadCrumbWrapperCss = css`
 	width: 120rem;
 `;
 
-export const StyledBreadCrumbWrapper = styled.div<{ $isProductPage?: boolean }>`
+export const StyledBreadCrumbWrapper = styled.ol<{ $isProductPage?: boolean }>`
 	display: flex;
 	${({ $isProductPage }) => $isProductPage && ProductPageBreadCrumbWrapperCss}
 	@media (max-width: 768px) {
@@ -25,7 +25,7 @@ export const StyledBreadCrumbWrapper = styled.div<{ $isProductPage?: boolean }>`
 	}
 `;
 
-export const StyledBreadCrumb = styled.span`
+export const StyledBreadCrumb = styled.li`
 	display: flex;
 	justify-content: center;
 	align-items: center;

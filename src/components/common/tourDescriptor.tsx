@@ -53,7 +53,7 @@ const TourDescriptor = ({ icon, label, onClick }: Props) => {
 	return (
 		<Conditional if={DescriptorSVG}>
 			<Descriptor onClick={onClick}>
-				<div>
+				<div role='presentation'>
 					<DescriptorSVG />
 				</div>
 				<LSpan className='label'>{label}</LSpan>

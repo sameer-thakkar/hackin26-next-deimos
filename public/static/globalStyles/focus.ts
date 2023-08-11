@@ -13,7 +13,8 @@ export const GlobalFocusStyle = createGlobalStyle`
 
         & > div {
             outline: .2rem solid ${colors.BRAND_COLORS.PURPS};
-            outline-offset: 2px;
+            outline-offset: .2rem;
+            border-radius: .4rem;
         }
     }
 
@@ -23,12 +24,17 @@ export const GlobalFocusStyle = createGlobalStyle`
 
         .collection-name,
         .city-title {
-            box-shadow: 0 0 0 2px ${colors.BRAND_COLORS.PURPS};
+            box-shadow: 0 0 0 .2rem ${colors.BRAND_COLORS.PURPS};
             border-radius: .4rem;
         }
     }
 
     button:focus-visible {
+        outline: .2rem solid ${colors.BRAND_COLORS.PURPS} !important;
+        transition: none;
+    }
+
+    div:focus-visible {
         outline: .2rem solid ${colors.BRAND_COLORS.PURPS} !important;
         transition: none;
     }

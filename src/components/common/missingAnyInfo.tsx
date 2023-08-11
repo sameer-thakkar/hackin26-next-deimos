@@ -47,7 +47,7 @@ const Title = styled.div`
 const ActionItems = styled.div`
 	display: flex;
 	align-items: center;
-	div {
+	button {
 		padding: 0.8rem 1.2rem;
 		margin-right: 1.2em;
 		text-align: center;
@@ -151,12 +151,12 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 				<LSpan>{strings.PPMI_MISSING_ANY_INFO}</LSpan>
 			</Title>
 			<ActionItems>
-				<div onClick={onYesClick}>
+				<button onClick={onYesClick}>
 					<LSpan>{strings.YES}</LSpan>
-				</div>
-				<div onClick={onNoClick}>
+				</button>
+				<button onClick={onNoClick}>
 					<LSpan>{strings.NO}</LSpan>
-				</div>
+				</button>
 			</ActionItems>
 		</Wrapper>
 	);

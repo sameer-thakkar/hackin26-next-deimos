@@ -1003,13 +1003,26 @@ class HeaderElements extends React.Component<
 						</div>
 					</div>
 					{showHeaderSecondRow && (
-						<div className='header-second-row'>
+						<nav
+							className='header-second-row'
+							aria-label='Main navigation'
+						>
 							<div className='left'>
 								{this.getHeaderLeftItems()}
 							</div>
 							<div className='right'>
 								<Conditional if={showDownloadHeadoutApp}>
 									<AppDownloadSection
+										onFocus={() => {
+											this.setShowAppDownloadDropdown(
+												true,
+											);
+										}}
+										onBlur={() => {
+											this.setShowAppDownloadDropdown(
+												false,
+											);
+										}}
 										onMouseEnter={() =>
 											this.setShowAppDownloadDropdown(
 												true,
@@ -1037,7 +1050,7 @@ class HeaderElements extends React.Component<
 									</AppDownloadSection>
 								</Conditional>
 							</div>
-						</div>
+						</nav>
 					)}
 				</div>
 			</HeaderWrapperStyled>

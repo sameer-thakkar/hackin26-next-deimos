@@ -257,9 +257,17 @@ const ProductCardComponent = ({
 							</div>
 
 							<Conditional if={constructStructuralData}>
-								<Reviews className={'review-count'}>
+								<Reviews
+									className={'review-count'}
+									aria-hidden='true'
+								>
 									({truncateNumber(ratingCount)})
 								</Reviews>
+
+								<span className='sr-only'>
+									Rated {averageRating} out of 5.0 from{' '}
+									{ratingCount} reviews.
+								</span>
 							</Conditional>
 						</Ratings>
 					</ProductRatingContainer>

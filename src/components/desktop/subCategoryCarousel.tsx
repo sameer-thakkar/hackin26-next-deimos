@@ -57,6 +57,7 @@ const SubCategoryCarouselContainer = styled.div`
 	.arrow-button-list {
 		width: 100%;
 		transform: none;
+		padding: 2px 0;
 	}
 
 	.sub-category-filters-link {
@@ -164,8 +165,8 @@ class SubCategoryCarouselElement extends React.Component<
 					: id === ALL_SUB_CATEGORIES,
 			});
 			return (
-				<LinkContainer>
-					<Link href={as} key={id} passHref>
+				<LinkContainer key={id}>
+					<Link href={as} passHref>
 						<SubCategoryCardContainer
 							className={subCategoryCardClass}
 							as={'a'}

@@ -37,7 +37,7 @@ const Title = styled.summary`
 	align-items: center;
 	outline: none;
 	color: ${colors.GREY[44]};
-	padding: 3.2rem 0 0 0;
+	margin: 3.2rem 0 0 0;
 	position: relative;
 	margin-bottom: 0;
 	transition: margin-bottom 0.1s ease;
@@ -45,6 +45,12 @@ const Title = styled.summary`
 
 	&::-webkit-details-marker {
 		display: none;
+	}
+
+	&:focus-visible {
+		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		outline-offset: 0.2rem;
+		border-radius: 0.4rem;
 	}
 
 	.heading-text:after {
@@ -101,7 +107,6 @@ type AccordionProps = {
 const Accordion = (
 	{
 		heading,
-
 		content,
 		isAccordionPanelOpen = false,
 		clickHandler,
@@ -114,12 +119,28 @@ const Accordion = (
 	const accordionRef = useRef<HTMLDetailsElement>(null);
 
 	const handleClick = (e: MouseEvent) => {
+		// Run custom click handler passed through props.
 		clickHandler?.(e);
-		if (!accordionRef.current) return;
-		if (trackClickEvent) {
+
+		setTimeout(() => {
+			if (!accordionRef.current) return;
+
 			const isOpen = accordionRef.current.hasAttribute('open');
-			trackClickEvent({ accordionState: isOpen, target: e.target });
-		}
+
+			if (trackClickEvent) {
+				trackClickEvent({ accordionState: isOpen, target: e.target });
+			}
+
+			// Get the summary element.
+			const summary = accordionRef.current.querySelector('summary');
+
+			if (summary) {
+				summary.setAttribute(
+					'aria-expanded',
+					isOpen ? 'true' : 'false',
+				);
+			}
+		}, 0);
 	};
 
 	return (
@@ -137,6 +158,7 @@ const Accordion = (
 				tabIndex={0}
 				className='heading'
 				onClick={handleClick}
+				aria-expanded={isAccordionPanelOpen ? 'true' : 'false'}
 			>
 				<div
 					ref={ref}

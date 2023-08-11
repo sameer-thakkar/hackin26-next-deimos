@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { strings } from '@headout/aqua';
 
 import Logo from 'Containers/common/logo';
 import CurrencySelector from 'Containers/mobile/currencySelector';
@@ -212,10 +213,9 @@ const HeaderFirstRow = styled.div`
 	justify-content: space-between;
 `;
 
-const HeaderElementSection = styled.div<{ $whiteText?: boolean }>`
+const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	display: flex;
 	margin-left: 0.8rem;
-	cursor: pointer;
 	position: relative;
 	justify-content: center;
 	align-items: center;
@@ -582,6 +582,10 @@ class HeaderElements extends React.Component<
 									stroke={
 										!isTransparentBar && colors.GREY_DS.G2
 									}
+									role='img'
+									aria-label={
+										strings.CITY_SEARCH_PAGE.HEADING
+									}
 								/>
 							</HeaderElementSection>
 						</Conditional>
@@ -600,6 +604,8 @@ class HeaderElements extends React.Component<
 									isMobile={true}
 									className='descriptionIcon'
 									stroke={isTransparentBar && colors.WHITE}
+									role='img'
+									aria-label={strings.LANGUAGE}
 								/>
 								<span className='elementText'>
 									{languageText}

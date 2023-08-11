@@ -85,6 +85,8 @@ const StoryCarouselDesktop = ({
 				className='button'
 				onClick={showPrev}
 				isHidden={currentStoryIndex === 0}
+				aria-hidden={currentStoryIndex === 0 ? 'true' : 'false'}
+				aria-label='Previous'
 			>
 				<ChevronLeftSvg />
 			</PrevButton>
@@ -109,6 +111,12 @@ const StoryCarouselDesktop = ({
 				className='button'
 				onClick={showNext}
 				isHidden={currentStoryIndex === reviewMedias.length - 1}
+				aria-hidden={
+					currentStoryIndex === reviewMedias.length - 1
+						? 'true'
+						: 'false'
+				}
+				aria-label='Next'
 			>
 				<ChevronRightSvg />
 			</NextButton>
@@ -121,6 +129,7 @@ const StoryCarouselDesktop = ({
 						[ANALYTICS_PROPERTIES.RATING]: rating,
 					});
 				}}
+				aria-label='Close'
 			>
 				<CloseSvg width={20} height={20} fill={colors.WHITE} />
 			</CloseButton>

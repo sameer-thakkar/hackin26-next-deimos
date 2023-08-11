@@ -239,6 +239,8 @@ export const TabContentContainer = styled.button`
 	&:focus-visible {
 		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS} !important;
 		outline-offset: -0.2rem;
+		border-radius: 0.4rem;
+		box-shadow: none;
 	}
 `;
 

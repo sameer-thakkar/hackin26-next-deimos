@@ -46,8 +46,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 700;
 
-const FooterHeading = styled.div`
-	margin-bottom: 1.6em;
+const FooterHeading = styled.li`
+	margin-bottom: 1.6rem;
 
 	&& > span {
 		${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
@@ -55,7 +55,15 @@ const FooterHeading = styled.div`
 	}
 `;
 
-const FooterColumn = styled.div`
+const FooterColumn = styled.ul`
+	@media (max-width: ${breakpoint}px) {
+		margin-bottom: 4rem;
+	}
+`;
+
+const FooterListItem = styled.li`
+	display: flex;
+
 	&& > a {
 		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
@@ -65,10 +73,6 @@ const FooterColumn = styled.div`
 		&:hover {
 			color: ${tokens.colors.BRAND_COLORS.PURPS};
 		}
-	}
-
-	@media (max-width: ${breakpoint}px) {
-		margin-bottom: 4rem;
 	}
 `;
 
@@ -82,13 +86,6 @@ const FooterBottom = styled.div`
 		display: flex;
 		justify-content: space-between;
 		margin-top: 6.4em;
-
-		.social-media-links {
-			svg {
-				margin-right: 0;
-				margin-left: 1.6em;
-			}
-		}
 	}
 
 	@media (max-width: ${breakpoint}px) {
@@ -258,6 +255,14 @@ type FooterElementsProps = {
 	showCitiesList?: boolean;
 };
 
+type FooterLink = {
+	href: string;
+	label: string;
+	prefetch?: boolean;
+	rel?: string;
+	as?: string;
+};
+
 const FooterElements = (props: FooterElementsProps) => {
 	const {
 		landingUrl,
@@ -326,6 +331,69 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	if (shouldHideFooter()) return null;
 
+	const headoutLinks: FooterLink[] = [
+		{
+			label: strings.FT_ABOUT_US,
+			href: '/about-us/',
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
+		{
+			label: strings.HELP,
+			href: `${
+				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
+			}/help/`,
+			rel: 'noreferrer noopener',
+		},
+		{
+			label: strings.FT_CAREERS,
+			href: '/careers/',
+			prefetch: false,
+		},
+		{
+			label: strings.FT_BLOG,
+			href: BLOG_LINK,
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
+		{
+			label: strings.FT_COMPANY_BLOG,
+			href: COMPANY_BLOG_LINK,
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
+		{
+			label: strings.CREATOR_PARTNERSHIPS,
+			href: INFLUENCER_PROGRAM_LINK,
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
+	];
+
+	const partnerLinks: FooterLink[] = [
+		{
+			label: strings.FT_JOIN_HEADOUT,
+			href: JOIN_HEADOUT_LINK,
+		},
+		{
+			label: strings.FT_HUB,
+			href: HUB_LINK,
+		},
+		{
+			label: strings.FT_AFFILIATES_PORTAL,
+			href: AFFILIATES_PORTAL_LINK,
+		},
+		{
+			as: `${
+				!isEnglish ? `/${languageCode}` : ''
+			}/student-and-graduate-discount/`,
+			href: `${
+				!isEnglish ? `/[lang]` : ''
+			}/student-and-graduate-discount/`,
+			label: strings.FT_STUDENT_GRADUATE_DISCOUNT,
+		},
+	];
+
 	return (
 		<FooterWrapper>
 			<FooterBody>
@@ -377,98 +445,60 @@ const FooterElements = (props: FooterElementsProps) => {
 							]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
 
 							return (
-								<Link href={pagesHref} as={url} key={index}>
-									{/* @ts-expect-error TS(2322): Type '"_blank" | null' is not assignable to type '... Remove this comment to see the full error message */}
-									<a target={isBookingFlow ? '_blank' : null}>
-										{citiesMap?.[item]?.displayName}
-									</a>
-								</Link>
+								<FooterListItem key={index}>
+									<Link href={pagesHref} as={url}>
+										<a target={isBookingFlow && '_blank'}>
+											{citiesMap?.[item]?.displayName}
+										</a>
+									</Link>
+								</FooterListItem>
 							);
 						})}
-						<Link
-							as={`${
-								!isEnglish ? `/${languageCode}` : ''
-							}/cities`}
-							href={`${!isEnglish ? `/[lang]` : ''}/cities`}
-						>
-							{/* @ts-expect-error TS(2322): Type '"_blank" | null' is not assignable to type '... Remove this comment to see the full error message */}
-							<a target={isBookingFlow ? '_blank' : null}>
-								{getShowMoreText()}
-							</a>
-						</Link>
+						<FooterListItem>
+							<Link
+								as={`${
+									!isEnglish ? `/${languageCode}` : ''
+								}/cities`}
+								href={`${!isEnglish ? `/[lang]` : ''}/cities`}
+							>
+								<a target={isBookingFlow && '_blank'}>
+									{getShowMoreText()}
+								</a>
+							</Link>
+						</FooterListItem>
 					</FooterColumn>
 				</Conditional>
 				<FooterColumn className='footer-about'>
 					<FooterHeading>
 						<LSpan>{strings.CMN_HEADOUT}</LSpan>
 					</FooterHeading>
-					<Link prefetch={false} href={'/about-us/'}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_ABOUT_US}
-						</a>
-					</Link>
-					<Link
-						href={`${
-							languageCode && languageCode !== 'en'
-								? `/${languageCode}`
-								: ''
-						}/help/`}
-					>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.HELP}
-						</a>
-					</Link>
-					<Link prefetch={false} href={'/careers/'}>
-						<a target='_blank'>{strings.FT_CAREERS}</a>
-					</Link>
-					<Link href={BLOG_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_BLOG}
-						</a>
-					</Link>
-					<Link href={COMPANY_BLOG_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_COMPANY_BLOG}
-						</a>
-					</Link>
-					<Link href={INFLUENCER_PROGRAM_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.CREATOR_PARTNERSHIPS}
-						</a>
-					</Link>
+					{headoutLinks.map((link, index) => (
+						<FooterListItem key={index}>
+							<Link prefetch={link.prefetch} href={link.href}>
+								<a rel={link.rel} target='_blank'>
+									{link.label}
+								</a>
+							</Link>
+						</FooterListItem>
+					))}
 				</FooterColumn>
 				<FooterColumn className='footer-partner'>
 					<FooterHeading>
 						<LSpan>{strings.CMN_PARTNERS}</LSpan>
 					</FooterHeading>
-					<Link href={JOIN_HEADOUT_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_JOIN_HEADOUT}
-						</a>
-					</Link>
-					<Link href={HUB_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_HUB}
-						</a>
-					</Link>
-					<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_AFFILIATES_PORTAL}
-						</a>
-					</Link>
-					<Link
-						as={`${
-							!isEnglish ? `/${languageCode}` : ''
-						}/student-and-graduate-discount/`}
-						href={`${
-							!isEnglish ? `/[lang]` : ''
-						}/student-and-graduate-discount/`}
-						prefetch={false}
-					>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_STUDENT_GRADUATE_DISCOUNT}
-						</a>
-					</Link>
+					{partnerLinks.map((link, index) => (
+						<FooterListItem key={index}>
+							<Link
+								prefetch={false}
+								href={link.href}
+								as={link.as}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{link.label}
+								</a>
+							</Link>
+						</FooterListItem>
+					))}
 				</FooterColumn>
 				<FooterBottom>
 					<FooterBottomLinks>

@@ -5,10 +5,7 @@ import styled from 'styled-components';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Accordion from 'Components/common/slices/accordion';
 
-import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
-
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -23,6 +20,12 @@ const Container = styled.div`
 
 		summary {
 			padding-top: 0;
+
+			&:focus-visible {
+				outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+				outline-offset: 0.2rem;
+				border-radius: 0.4rem;
+			}
 		}
 
 		&[open] {

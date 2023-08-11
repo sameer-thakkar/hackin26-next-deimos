@@ -62,8 +62,9 @@ const HeaderLoginBoxWrapper = styled.div`
 	display: flex;
 	align-items: center;
 
-	&:focus {
-		outline: auto;
+	&:focus-visible {
+		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.4rem;
 	}
 
 	.login-text {

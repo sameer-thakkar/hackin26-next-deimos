@@ -71,32 +71,58 @@ const ProductRating = ({
 		}
 	};
 
+	const handleKeyPress = (e: React.KeyboardEvent) => {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			onRatingClick();
+
+			// Re-focus on the summary to prevent shifting back up.
+			const reviewSectionSummary: HTMLElement | null =
+				document.querySelector(
+					'#reviews-section > div > details > summary',
+				);
+
+			if (reviewSectionSummary) reviewSectionSummary.focus();
+		}
+	};
+
 	return (
 		<RatingWrapper
-			onClick={onClick ? onClick : onRatingClick}
+			onClick={onClick || onRatingClick}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			hasReviewsSection={reviewsCount > 0}
 			data-qa-marker='product-rating'
 		>
-			<StarIcon />
-			{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
-			<RatingValue>{avgRating.toFixed(1)}</RatingValue>
-			<ReviewLink>
+			<StarIcon aria-hidden='true' role='img' />
+			<RatingValue aria-hidden='true'>
+				{avgRating?.toFixed(1)}
+			</RatingValue>
+			<ReviewLink
+				role='link'
+				tabIndex={0}
+				aria-label='Scroll to reviews section'
+				aria-describedby='reviews-section'
+				onKeyDown={handleKeyPress}
+			>
 				(
 				<LSpan
 					className={`rating-link ${
-						// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-						reviewsCount > 0 ? 'active-link' : ''
+						reviewsCount && reviewsCount > 0 ? 'active-link' : ''
 					}`}
 				>
 					{numRatings}{' '}
-					{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
-					{numRatings > 1
+					{numRatings && numRatings > 1
 						? strings.RATINGS.plural
 						: strings.RATINGS.singular}
 				</LSpan>
 				)
 			</ReviewLink>
+
+			{/* NOTE: For screen readers only. */}
+			<span className={'sr-only'}>
+				Rated {avgRating?.toFixed(1)} out of 5.0 from {numRatings}{' '}
+				reviews.
+			</span>
 		</RatingWrapper>
 	);
 };

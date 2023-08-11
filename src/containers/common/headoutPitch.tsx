@@ -96,7 +96,10 @@ const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
 					strings.CMN_LIVE_CHAT,
 				].map((content, i) => (
 					<RowWrapper key={i}>
-						<GreenTickSvg className='green-tick' />
+						<GreenTickSvg
+							className='green-tick'
+							aria-hidden='true'
+						/>
 						<Content>
 							<LSpan className='pitch-content-heading'>
 								{content}

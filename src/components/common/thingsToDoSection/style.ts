@@ -61,6 +61,12 @@ export const ThingsToDoSectionWrapper = styled.div<{
 
 			summary {
 				padding-top: 0;
+
+				&:focus-visible {
+					outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+					outline-offset: 0.2rem;
+					border-radius: 0.4rem;
+				}
 			}
 
 			&[open] {

@@ -45,15 +45,21 @@ const CarouselItem = ({
 	reviewIndex,
 	mediaIndex,
 }: TCarouselItemProps) => {
+	const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
+		if (e.key === 'Enter') onClick();
+	};
+
 	return (
 		<StyledImage
 			onClick={onClick}
+			onKeyDown={handleKeyPress}
 			$width={width}
 			$height={height}
 			className='traveler-media'
 			data-index={reviewIndex}
 			data-media-index={mediaIndex}
 			$showShimmer={!isLoaded}
+			tabIndex={0}
 		>
 			<Image
 				src={url}

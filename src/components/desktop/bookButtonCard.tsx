@@ -64,8 +64,6 @@ const BookNowCard = styled.div`
 		cursor: pointer;
 		justify-content: space-between;
 
-		transition: all 0.7s ease;
-
 		:hover {
 			box-shadow: 0 3px 4px ${colors.GREY.LIGHTEST};
 		}
@@ -257,12 +255,18 @@ class BookButtonCardElements extends React.Component<
 		const text = dateSelected
 			? formatUsingDayJS(dateSelected, 'ddd, D MMM YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
+		const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
+			if (!isDisabled && e.key === 'Enter') this.onClickDateSelector();
+		};
 		return (
 			<div
 				className={`date-selection-wrapper ${
 					isDisabled ? 'is-disabled' : ''
 				}`}
 				onClick={!isDisabled ? this.onClickDateSelector : () => {}}
+				onKeyDown={handleKeyPress}
+				role='button'
+				tabIndex={0}
 			>
 				<LSpan className='date-selection-button'>{text}</LSpan>
 				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>

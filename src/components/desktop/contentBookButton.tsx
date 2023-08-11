@@ -33,16 +33,16 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-const BookNowButton = styled.div`
+const BookNowButton = styled.button`
 	text-align: center;
 	color: ${colors.WHITE};
 	margin-top: 1.6em;
 	height: 5em;
 	line-height: 5.5em;
-	pointer-events: all;
 	background: ${colors.PURPS};
 	border-radius: 0.4em;
 	transition: all 0.3s ease-in-out;
+	width: 100%;
 
 	.book-now-btn-text {
 		font-family: ${fonts.HALYARD.DISPLAY};
@@ -61,6 +61,7 @@ const BookNowButton = styled.div`
 			cursor: default;
 		}`}
 
+	&:focus-visible,
 	&:hover {
 		box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	}
