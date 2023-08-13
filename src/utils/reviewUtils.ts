@@ -22,9 +22,8 @@ export const getReviewsWithImageUrls = (reviews: any) => {
 		.map((review: any) => {
 			// we have SVGs from 1-24 for https://s3.amazonaws.com/headout-open/reviews/reviewAvatars/Avatar_<NUM>.svg
 			const { nonCustomerName } = review;
-			const userNameHash = hashCode(nonCustomerName) >> 4;
-
-			if (userNameHash % 2 === 0) {
+			const userNameHash = hashCode(nonCustomerName);
+			if (nonCustomerName.length % 2 === 0) {
 				const totalAvatars = 24;
 				const avatarIndex = (userNameHash % totalAvatars) + 1;
 
