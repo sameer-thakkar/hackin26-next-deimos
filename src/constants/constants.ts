@@ -1341,7 +1341,7 @@ export const PRODUCT_CARD_TYPE = {
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
 export const PRODUCTS_GRID_DEFAULT_COUNT = 8;
 export const HEADOUT_PICKS_EXPERIENCES = 20;
-export const TOP_DESTINATIONS_COUNT = 25;
+export const TOP_DESTINATIONS_COUNT = 30;
 export const TOP_ATTRACTIONS_COUNT = 10;
 export const NEAR_BY_CITIES_COUNT = 10;
 
@@ -1641,125 +1641,126 @@ export const PARTNERS_IMAGES = {
 	FOLDER_LINK: 'https://cdn-imgix-open.headout.com/partner-images',
 	LIST: [
 		{
-			id: "disneyland-paris",
-			alt: "Disneyland Paris"
+			id: 'disneyland-paris',
+			alt: 'Disneyland Paris',
 		},
 		{
-			id: "empire-state-building",
-			alt: "The Empire State Building"
+			id: 'empire-state-building',
+			alt: 'The Empire State Building',
 		},
 		{
-			id: "mvsei-vaticani",
-			alt: "Mvsei Vaticani"
-		}, {
-			id: "at-the-top",
-			alt: "At The Top: Burj Khalifa"
+			id: 'mvsei-vaticani',
+			alt: 'Mvsei Vaticani',
 		},
 		{
-			id: "chateau-de-versailles",
-			alt: "Chateau de Versailles"
+			id: 'at-the-top',
+			alt: 'At The Top: Burj Khalifa',
 		},
 		{
-			id: "ain-dubai",
-			alt: "Ain Dubai"
+			id: 'chateau-de-versailles',
+			alt: 'Chateau de Versailles',
 		},
 		{
-			id: "motf",
-			alt: "Museum of the Future"
+			id: 'ain-dubai',
+			alt: 'Ain Dubai',
 		},
 		{
-			id: "yas-waterworld",
-			alt: "Yas Waterworld"
+			id: 'motf',
+			alt: 'Museum of the Future',
 		},
 		{
-			id: "sydney-opera-house",
-			alt: "Sydney Opera House"
+			id: 'yas-waterworld',
+			alt: 'Yas Waterworld',
 		},
 		{
-			id: "big-bus",
-			alt: "Big Bus"
+			id: 'sydney-opera-house',
+			alt: 'Sydney Opera House',
 		},
 		{
-			id: "merlin-entertainments",
-			alt: "Merlin Entertainments"
+			id: 'big-bus',
+			alt: 'Big Bus',
 		},
 		{
-			id: "warner-bros-world",
-			alt: "Warner Bros World"
+			id: 'merlin-entertainments',
+			alt: 'Merlin Entertainments',
 		},
 		{
-			id: "madison-square-garden",
-			alt: "Madison Square Garden"
+			id: 'warner-bros-world',
+			alt: 'Warner Bros World',
 		},
 		{
-			id: "fcb",
-			alt: "Football Club Barcelona"
+			id: 'madison-square-garden',
+			alt: 'Madison Square Garden',
 		},
 		{
-			id: "parques-reunidos",
-			alt: "Parques Reunidos"
+			id: 'fcb',
+			alt: 'Football Club Barcelona',
 		},
 		{
-			id: "real-madrid",
-			alt: "Real Madrid"
+			id: 'parques-reunidos',
+			alt: 'Parques Reunidos',
 		},
 		{
-			id: "universal-orlando-resorts",
-			alt: "Universal Orlando Resorts"
+			id: 'real-madrid',
+			alt: 'Real Madrid',
 		},
 		{
-			id: "resorts-world-singapore",
-			alt: "Resorts World Singapore"
+			id: 'universal-orlando-resorts',
+			alt: 'Universal Orlando Resorts',
 		},
 		{
-			id: "ferrari-world",
-			alt: "Ferrari World"
+			id: 'resorts-world-singapore',
+			alt: 'Resorts World Singapore',
 		},
 		{
-			id: "royal-collection-trust",
-			alt: "Royal Collection Trust"
+			id: 'ferrari-world',
+			alt: 'Ferrari World',
 		},
 		{
-			id: "coop-culture",
-			alt: "Co-op culture"
+			id: 'royal-collection-trust',
+			alt: 'Royal Collection Trust',
 		},
 		{
-			id: "english-heritage",
-			alt: "English Heritage"
+			id: 'coop-culture',
+			alt: 'Co-op culture',
 		},
 		{
-			id: "museu-nacional-del-prado",
-			alt: "Museu Nacional del Prado"
+			id: 'english-heritage',
+			alt: 'English Heritage',
 		},
 		{
-			id: "historic-royal-palaces",
-			alt: "Historic Royal Palaces"
+			id: 'museu-nacional-del-prado',
+			alt: 'Museu Nacional del Prado',
 		},
 		{
-			id: "belvedere",
-			alt: "Belvedere"
+			id: 'historic-royal-palaces',
+			alt: 'Historic Royal Palaces',
 		},
 		{
-			id: "uffizi-gallery",
-			alt: "Uffizi Gallery"
+			id: 'belvedere',
+			alt: 'Belvedere',
 		},
 		{
-			id: "duomo-di-milano",
-			alt: "Duomo di Milano"
+			id: 'uffizi-gallery',
+			alt: 'Uffizi Gallery',
 		},
 		{
-			id: "ocean-park",
-			alt: "Ocean Park"
+			id: 'duomo-di-milano',
+			alt: 'Duomo di Milano',
 		},
 		{
-			id: "xoaret-mexico",
-			alt: "Xoaret Mexico"
+			id: 'ocean-park',
+			alt: 'Ocean Park',
 		},
 		{
-			id: "dubai-parks-and-resorts",
-			alt: "Dubai Parks and Resorts"
-		}
-	]
+			id: 'xoaret-mexico',
+			alt: 'Xoaret Mexico',
+		},
+		{
+			id: 'dubai-parks-and-resorts',
+			alt: 'Dubai Parks and Resorts',
+		},
+	],
 };
 
 export const HEADOUT_HELP_NUMBERS = {
