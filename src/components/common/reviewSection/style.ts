@@ -19,7 +19,7 @@ export const Container = styled.div`
 	}
 `;
 
-export const Heading = styled.h1`
+export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	margin-bottom: 3.2rem;
 
