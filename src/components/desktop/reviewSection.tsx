@@ -515,15 +515,7 @@ const ReviewSection = ({
 			) : (
 				<Conditional if={showCount < totalReviews}>
 					<ShowMoreButton onClick={onShowMoreClick}>
-						<LSpan>
-							{strings.formatString(
-								strings.PPPR_LOAD_MORE,
-								Math.min(
-									paginationStep,
-									totalReviews - showCount,
-								),
-							)}
-						</LSpan>
+						<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
 					</ShowMoreButton>
 				</Conditional>
 			)}

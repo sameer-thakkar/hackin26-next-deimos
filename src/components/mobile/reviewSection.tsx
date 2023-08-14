@@ -319,7 +319,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					{collapsed ? (
 						<ShowMoreButton onClick={this.onCollapsedShowMoreClick}>
 							<LSpan className='show-more-text'>
-								{strings.PPPR_SHOW_MORE_CTA}
+								{strings.RP_SHOW_ALL_REVIEWS}
 							</LSpan>
 						</ShowMoreButton>
 					) : (
@@ -328,14 +328,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 							onClick={this.onShowMoreClick}
 						>
 							<LSpan className='show-more-text'>
-								{strings.formatString(
-									strings.PPPR_LOAD_MORE,
-									Math.min(
-										20,
-										this.getShowAllReviewsCount() -
-											showCount,
-									),
-								)}
+								{strings.PPPR_SHOW_MORE_CTA}
 							</LSpan>
 						</ShowMoreButton>
 					)}
