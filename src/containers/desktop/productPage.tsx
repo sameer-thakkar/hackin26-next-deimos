@@ -203,8 +203,8 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData } = this.props;
-		const { inventoryData: prevInventoryData } = prevProps;
+		const { product, inventoryData, hsid } = this.props;
+		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
 
 		if (
 			inventoryData &&
@@ -214,9 +214,13 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
 		if (product) {
 			this.preCalculate();
 		}
+
+		if (hsid && hsid !== prevHsid && !this.state.isExperimentRecorded)
+			this.setReviewSectionPosition();
 	}
 
 	preCalculate = () => {

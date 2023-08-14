@@ -373,13 +373,16 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product } = this.props;
-		const { product: prevProduct } = prevProps;
+		const { product, hsid } = this.props;
+		const { product: prevProduct, hsid: prevHsid } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid && hsid !== prevHsid && !this.state.isExperimentRecorded)
+			this.setReviewSectionPosition();
 	}
 
 	componentWillUnmount() {

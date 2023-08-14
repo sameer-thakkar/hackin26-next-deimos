@@ -93,17 +93,10 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	}
 
 	componentDidUpdate(prevProps: ProductPageElementsProps) {
-		const { id, lang, product, currentCity, onMountDispatch, hsid } =
-			this.props;
+		const { id, lang, product, currentCity, onMountDispatch } = this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, lang);
 		}
-		if (
-			hsid &&
-			hsid !== prevProps.hsid &&
-			!(this as any).isExperimentRecorded
-		)
-			this.setReviewSectionPosition();
 		this.alignStateToProduct(product, currentCity);
 		this.updateDocumentTitle();
 	}
