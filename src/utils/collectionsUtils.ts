@@ -79,7 +79,6 @@ export const mapDispatchToProps = (dispatch: any) => {
 			lang,
 			params,
 			includeCarouselSections,
-			includeUnavailable,
 		}: any) {
 			dispatch(
 				fetchCollectionsInfoById({
@@ -89,7 +88,6 @@ export const mapDispatchToProps = (dispatch: any) => {
 					...(includeCarouselSections && {
 						includeCarouselSections,
 					}),
-					...(includeUnavailable && { includeUnavailable }),
 				}),
 			);
 		},

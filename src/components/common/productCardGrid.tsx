@@ -157,7 +157,6 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 					lang,
 					params: nextPageAPIQuery,
 					...(isOldLayoutCollection && {
-						includeUnavailable: true,
 						includeCarouselSections: true,
 					}),
 			  });

@@ -283,7 +283,6 @@ CollectionsPage.getInitialProps = async ({
 				? NEXT_NEW_PRODUCTS_PAGINATION
 				: PRODUCTS_GRID_DEFAULT_COUNT,
 			...(isOldLayoutCollection && {
-				includeUnavailable: true,
 				includeCarouselSections: true,
 			}),
 		}),
