@@ -590,9 +590,11 @@ export const FR = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'Cette carte est expirée, veuillez en essayer une autre.',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Numéro de téléphone',
 		prompt: "Veuillez mentionner l'indicatif du pays.",
+		COUNTRY_CODE_PLACEHOLDER: 'Indiquez le nom ou le code du pays',
+		SEARCH_COUNTRY_CODE: `Rechercher l'indicatif du pays`,
 	},
 	CPCF_FIRST_NAME: { displayname: 'Prénom', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Nom de famille', prompt: '' },

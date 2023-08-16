@@ -415,7 +415,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		if (name === FIELD_NAME.EMAIL) {
 			displayNameLabel = strings.CPCF_EMAIL.displayname;
 		} else if (name === FIELD_NAME.PHONE) {
-			displayNameLabel = strings.CPCF_PHONE.displayname;
+			displayNameLabel = strings.PHONE_INPUT_FIELD.displayname;
 		}
 
 		const checkErrorMessage = (inputValue: any) => {
@@ -467,7 +467,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				});
 			}
 			const { phoneNumber, countryDialCode } = inputValue;
-			if (phoneNumber && countryDialCode) {
+			if (countryDialCode) {
 				// @ts-expect-error TS(7005): Variable 'userFields' implicitly has an 'any' type... Remove this comment to see the full error message
 				const newUserField = cloneDeep(userFields);
 				newUserField[0][1].countryDialCode = countryDialCode;
@@ -553,12 +553,20 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						<PhoneInput
 							className={showErrorMessage ? 'input-error' : ''}
 							key={index}
+							withDrawer={true}
 							size='full'
 							isError={showErrorMessage}
 							id={'phone'}
 							defaultCountry={defaultCountry}
 							preferredCountries={trimmedPreferredCountries}
 							handleBlur={phoneBlurHandler}
+							countryCodePlaceholder={
+								strings.PHONE_INPUT_FIELD
+									.COUNTRY_CODE_PLACEHOLDER
+							}
+							countryCodeLabel={
+								strings.PHONE_INPUT_FIELD.SEARCH_COUNTRY_CODE
+							}
 						/>
 					</FormElement>
 				</ContainerItem>

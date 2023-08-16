@@ -390,7 +390,7 @@ export const ZH_HANS = {
 	CPUD_MIN_CVV_ERROR: '至少需要3个字符',
 	CPUD_EXPIRED_CARD_ERROR: '此卡已失效，请使用其他银行卡',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: '电话号码',
 		prompt: '请输入国家区号',
 	},

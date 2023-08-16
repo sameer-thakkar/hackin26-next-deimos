@@ -523,7 +523,7 @@ export const ID = {
 	CPUD_CARD_ERROR_MONTH: 'Bulan tidak valid',
 	CPUD_CARD_ERROR_YEAR: 'Tahun tidak valid',
 	CPUD_CARD_ERROR_CVV: 'CVV tidak valid',
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Nomor Ponsel',
 		prompt: 'Silakan sebutkan kode negara',
 	},

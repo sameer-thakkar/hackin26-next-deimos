@@ -403,7 +403,7 @@ export const JA = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'このカードは有効期限が切れています。別のカードをお試しください',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: '電話番号',
 		prompt: '国家番号を入力してください',
 	},

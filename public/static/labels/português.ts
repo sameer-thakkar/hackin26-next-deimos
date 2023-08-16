@@ -577,9 +577,11 @@ export const PT = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'Este cartão está expirado, por favor, tente outro',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Número do celular',
 		prompt: 'Insira o código do país',
+		COUNTRY_CODE_PLACEHOLDER: 'Digite o nome ou o código do país',
+		SEARCH_COUNTRY_CODE: `Buscar código do país`,
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nome', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Sobrenome', prompt: '' },

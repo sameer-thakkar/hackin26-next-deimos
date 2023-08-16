@@ -568,9 +568,11 @@ export const IT = {
 	CPUD_EXPIRED_CARD_ERROR:
 		"Questa carta non è più valida, si prega di provare un'altra carta",
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Numero di cellulare',
 		prompt: 'Si prega di indicare il codice nazionale',
+		COUNTRY_CODE_PLACEHOLDER: 'Inserisci il nome o il codice del Paese',
+		SEARCH_COUNTRY_CODE: 'Cerca codice Paese',
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nome', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Cognome', prompt: '' },

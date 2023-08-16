@@ -585,9 +585,11 @@ export const DE = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'Karte abgelaufen. Bitte gültige Kartendaten eingeben',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Handynummer',
 		prompt: 'Bitte mit Landesvorwahl angeben',
+		COUNTRY_CODE_PLACEHOLDER: 'Land oder Landesvorwahl eingeben',
+		SEARCH_COUNTRY_CODE: 'Landesvorwahl suchen',
 	},
 	CPCF_FIRST_NAME: { displayname: 'Vorname', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Nachname', prompt: '' },

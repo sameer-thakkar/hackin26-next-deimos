@@ -383,7 +383,7 @@ export const ZH_HANT = {
 	CPUD_MIN_CVV_ERROR: '至少需要3個字符',
 	CPUD_EXPIRED_CARD_ERROR: '此卡已失效，請使用其他銀行卡',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: '電話號碼',
 		prompt: '請輸入國家區號',
 	},

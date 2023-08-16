@@ -427,7 +427,7 @@ export const KO = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'유효기간이 만료된 카드이므로 다른 카드를 사용하세요',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: '내용이 맞는지 확인해 주세요',
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: '휴대폰 번호',
 		prompt: '국가 코드를 입력하세요',
 	},

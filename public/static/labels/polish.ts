@@ -569,7 +569,7 @@ export const PL = {
 	CPUD_CARD_ERROR_MONTH: 'Nieprawidłowy miesiąc',
 	CPUD_CARD_ERROR_YEAR: 'Nieprawidłowy rok',
 	CPUD_CARD_ERROR_CVV: 'Nieprawidłowy kod CCV',
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Numer telefonu komórkowego',
 		prompt: 'Podaj kod kraju',
 	},

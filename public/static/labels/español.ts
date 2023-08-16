@@ -604,9 +604,11 @@ export const ES = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Teléfono',
 		prompt: 'Por favor introduce el código de tu país',
+		COUNTRY_CODE_PLACEHOLDER: 'Introduce el nombre o el código de país',
+		SEARCH_COUNTRY_CODE: `Buscar código de país`,
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nombre(s)', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Apellido(s)', prompt: '' },

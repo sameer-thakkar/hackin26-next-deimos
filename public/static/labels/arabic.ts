@@ -573,7 +573,7 @@ export const AR = {
 	CPUD_CARD_ERROR_YEAR: 'سنة غير صحيحة',
 	CPUD_CARD_ERROR_CVV: 'cvv غير صحيح',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'رقم الهاتف المحمول',
 		prompt: 'يرجى ذكر رمز الدولة',
 	},

@@ -597,9 +597,11 @@ export const EN = {
 	CPUD_CARD_ERROR_YEAR: 'Invalid year',
 	CPUD_CARD_ERROR_CVV: 'Invalid CVV',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Mobile Number',
 		prompt: 'Please mention the country code',
+		COUNTRY_CODE_PLACEHOLDER: 'Type country name or country code',
+		SEARCH_COUNTRY_CODE: 'Search country code',
 	},
 	CPCF_FIRST_NAME: { displayname: 'First Name', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Last Name', prompt: '' },

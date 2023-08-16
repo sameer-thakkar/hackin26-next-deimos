@@ -568,9 +568,11 @@ export const NL = {
 	CPUD_MIN_CVV_ERROR: 'Minimaal 3 tekens verplicht',
 	CPUD_EXPIRED_CARD_ERROR: 'Deze kaart is verlopen, probeert u een andere',
 
-	CPCF_PHONE: {
+	PHONE_INPUT_FIELD: {
 		displayname: 'Mobiele nummer',
 		prompt: 'Gelieve de landcode te vermelden',
+		COUNTRY_CODE_PLACEHOLDER: 'Voer land of landcode in',
+		SEARCH_COUNTRY_CODE: 'Landcode zoeken',
 	},
 	CPCF_FIRST_NAME: { displayname: 'Voornaam', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Achternaam', prompt: '' },
