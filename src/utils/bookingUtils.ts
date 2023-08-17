@@ -926,8 +926,11 @@ export const getVariantBookingRequest = ({
 			const pricePayable = Number(
 				getPricePayable(getBreakupObject(booking)),
 			);
+
+			const breakUp = getBreakupObject(booking);
 			const clientTimezone = getLocalTimezone();
-			const billableValue = booking?.breakup?.billablePrice?.value;
+			const billableValue = breakUp?.billablePrice?.value;
+
 			const listBookingUserFields = getTourUserDetails({
 				booking,
 				tourId,
