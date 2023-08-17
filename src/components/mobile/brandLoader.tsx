@@ -18,7 +18,7 @@ export const PageLoaderContainer = styled.div`
 	height: 100%;
 	text-align: center;
 	position: fixed;
-	z-index: 1000; // Header is 99
+	z-index: 1010; // select screen bottom bar is 1000
 	top: 0;
 	left: 0;
 	background-color: ${colors.PURPS};
@@ -184,6 +184,29 @@ const PageLoaderWrapper = styled.div`
 	}
 `;
 
+const WhiteBackdrop = styled.div`
+	display: block;
+	width: 100%;
+	height: 100vh;
+	position: fixed;
+	top: 0;
+	left: 0;
+	transform: translateY(-100%);
+	background-color: ${colors.WHITE};
+	opacity: 1;
+	z-index: 1009;
+	animation: 300ms holdBg linear;
+
+	@keyframes holdBg {
+		0% {
+			transform: translateY(0%);
+		}
+		100% {
+			transform: translateY(0%);
+		}
+	}
+`;
+
 type TDelayedUnmountReturn = [boolean, boolean, () => void, () => void];
 const useDelayedUnmount = (
 	delayTime = 500,
@@ -245,19 +268,20 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 	return (
 		<>
 			<Conditional if={byHO && shouldRenderLoader}>
-				<PageLoaderContainer
-					className={
-						classNames({
+				<>
+					<PageLoaderContainer
+						className={classNames({
 							open: !hasDataLoaded,
 							close: hasDataLoaded,
 							in: isLoaderTransitioning,
-						}) as string
-					}
-				>
-					<PageLoaderWrapper>
-						<HoBrandAnimation />
-					</PageLoaderWrapper>
-				</PageLoaderContainer>
+						})}
+					>
+						<PageLoaderWrapper>
+							<HoBrandAnimation />
+						</PageLoaderWrapper>
+					</PageLoaderContainer>
+					<WhiteBackdrop />
+				</>
 			</Conditional>
 		</>
 	);
