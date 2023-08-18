@@ -110,6 +110,7 @@ const Calendar = ({
 	closeOnOverlayClicked = true,
 	routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked = true,
 	highlightSelectedDate = true,
+	comparisonTableProductInfo,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -254,7 +255,7 @@ const Calendar = ({
 					date,
 				},
 				false,
-				product,
+				isComparisonTable ? comparisonTableProductInfo : product,
 			);
 		}
 		if (hasCustomDateChange) {

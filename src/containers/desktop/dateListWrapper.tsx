@@ -28,7 +28,7 @@ class DateListWrapperElem extends React.PureComponent<
 	};
 
 	onCalendarClose = () => {
-		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+		this.setState({ isCalendarOpen: false });
 	};
 
 	onMoreDatesClick = () => {
