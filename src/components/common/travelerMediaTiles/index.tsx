@@ -35,6 +35,9 @@ const MultiSlideStoryCarousel = dynamic(
 		),
 );
 
+const REVIEW_BUFFER = 3;
+export const ITEM_BUFFER = 5;
+
 const CarouselItem = ({
 	isLoaded,
 	onClick,
@@ -98,7 +101,7 @@ const TravelerMedia = ({
 	const generalReviewFetchConditions = useCallback(
 		(condition?: boolean) =>
 			reviews &&
-			(reviewIndex >= reviews.length - 3 || condition) &&
+			(reviewIndex >= reviews.length - REVIEW_BUFFER || condition) &&
 			nextOffset &&
 			total &&
 			reviews.length < total &&
@@ -120,7 +123,7 @@ const TravelerMedia = ({
 	const fetchReviewsIfPossible = useCallback(
 		(condition?: boolean) => {
 			if (!generalReviewFetchConditions(condition)) return;
-			const limit = Math.min(total! - nextOffset!, 4);
+			const limit = Math.min(total! - nextOffset!, ITEM_BUFFER);
 			fetchReviews!(tgid!, nextOffset, limit);
 		},
 		[nextOffset, total, generalReviewFetchConditions],
@@ -167,8 +170,8 @@ const TravelerMedia = ({
 		)
 			return;
 
-		const watchIndex = reviewMedias.length - 5;
-		if (watchIndex < 0 || lastObserved >= watchIndex) return;
+		const watchIndex = Math.max(reviewMedias.length - ITEM_BUFFER, 0);
+		if (lastObserved >= watchIndex) return;
 		if (lastObserved !== -1 && observer) {
 			observer.current?.disconnect();
 		}
@@ -211,7 +214,8 @@ const TravelerMedia = ({
 		setMediaIndex(mediaIndex);
 		setReviewIndex(reviewIndex);
 		setShowStoryCarousel(true);
-		if (netIndex >= reviewMedias.length - 3) fetchReviewsIfPossible();
+		if (netIndex >= reviewMedias.length - REVIEW_BUFFER)
+			fetchReviewsIfPossible();
 		trackEvent({
 			eventName: 'Guest Snapshot Clicked',
 			ranking: netIndex + 1,

@@ -1,4 +1,5 @@
 import { notify } from 'Components/common/notify';
+import { ITEM_BUFFER } from 'Components/common/travelerMediaTiles';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -16,7 +17,7 @@ import {
 export const fetchTravelerMediaByTgid =
 	({
 		tgId,
-		limit = 4,
+		limit = ITEM_BUFFER,
 		offset = 0,
 	}: {
 		tgId: string | number;
