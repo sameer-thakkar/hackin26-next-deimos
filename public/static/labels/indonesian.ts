@@ -105,7 +105,6 @@ export const ID = {
 	PPD_FLEXI_DATE: 'Tanggal fleksibel',
 	FLEXIBLE_DURATION: 'Durasi fleksibel',
 	PPD_FREE_CANCEL: 'Pembatalan gratis',
-	PPD_DURATION: 'Durasi: {0}',
 	PPD_AUDIO_GUIDE: 'Panduan audio',
 	PPD_GUIDED_TOUR: 'Tur dengan pemandu',
 	PPD_RETURN_TRANSFERS: 'Termasuk transfer',
@@ -166,7 +165,6 @@ export const ID = {
 	VP_TITLE_SELECT_TIME: 'Pilih waktu mulai Anda',
 	VP_TITLE_SELECT_TIME_SLOT: 'Pilih slot waktu',
 	VP_TITLE_SELECT_PREFERENCE: 'Pilih preferensi Anda',
-	VP_YOUR_STARTING_TIME: 'Waktu mulai Anda',
 	VP_DATE_CHANGED: 'Tanggal yang dipilih telah diubah menjadi',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' jam',

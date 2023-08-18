@@ -132,7 +132,6 @@ export const EN = {
 	PPD_FLEXI_DATE: 'Flexible dates',
 	FLEXIBLE_DURATION: 'Flexible duration',
 	PPD_FREE_CANCEL: 'Free cancellation',
-	PPD_DURATION: 'Duration: {0}',
 	PPD_AUDIO_GUIDE: 'Audio guide',
 	PPD_GUIDED_TOUR: 'Guided tour',
 	PPD_RETURN_TRANSFERS: 'Transfers included',
@@ -216,7 +215,6 @@ export const EN = {
 	VP_TITLE_SELECT_TIME_SLOT: 'Select a time slot',
 	VP_TITLE_TWO_PART_TIME_SLOT: 'Two-part show',
 	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
-	VP_YOUR_STARTING_TIME: 'Your starting time',
 	VP_DATE_CHANGED: 'Selected date has been changed to',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' hr',

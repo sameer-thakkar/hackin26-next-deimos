@@ -369,8 +369,8 @@ const TimeListItem = ({
 	tour,
 	inventory,
 }: Props) => {
-	const getBooster = ({ hasSingleVariant, inventory }: any) => {
-		if (hasSingleVariant && !!inventory) {
+	const getBooster = ({ inventory }: any) => {
+		if (inventory) {
 			const remaining = inventory?.paxAvailability?.reduce(
 				(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
 				0,
@@ -502,7 +502,7 @@ const TimeListItem = ({
 					/>
 				</PriceBlock>
 			</Conditional>
-			{getBooster({ hasSingleVariant, inventory })}
+			{getBooster({ inventory })}
 		</TimeListWrapper>
 	);
 };

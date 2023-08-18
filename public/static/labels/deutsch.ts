@@ -131,7 +131,6 @@ export const DE = {
 	PPD_FLEXI_DATE: 'Flexible termine',
 	FLEXIBLE_DURATION: 'Flexible dauer',
 	PPD_FREE_CANCEL: 'Kostenlose Stornierung',
-	PPD_DURATION: 'Dauer: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',
 	PPD_GUIDED_TOUR: 'Geführte tour',
 	PPD_RETURN_TRANSFERS: 'Transfer inklusive',
@@ -217,7 +216,6 @@ export const DE = {
 	VP_TITLE_SELECT_TIME: 'Wählen Sie die gewünschte Erlebniszeit aus',
 	VP_TITLE_SELECT_TIME_SLOT: 'Zeitfenster auswählen',
 	VP_TITLE_SELECT_PREFERENCE: 'Wählen Sie die gewünschte Ticketvariante aus',
-	VP_YOUR_STARTING_TIME: 'Beginn Ihres Erlebnisses',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' Std.',
 		HOURS: ' Std.',

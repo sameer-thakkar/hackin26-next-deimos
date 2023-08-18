@@ -373,8 +373,10 @@ class BookingFlowData extends React.Component<
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
 				stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT);
+
 		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))
 			return null;
+
 		return (
 			<CustomHeader
 				onSVGClick={() => Router.back()}

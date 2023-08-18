@@ -105,17 +105,23 @@ type BookingFlowHeaderElementProps = {
 	showHelpLink: boolean;
 	isConfirmationStage?: boolean;
 	isSeatmap?: boolean;
+	lang: string;
 };
 
 class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementProps> {
 	getFeedClickUrl = () => {
-		const { landingUrl, host } = this.props;
+		const { landingUrl, host, lang } = this.props;
+
 		if (landingUrl) {
 			return landingUrl;
 		}
+
 		if (host.startsWith('book.')) {
-			return `https://${host.replace('book.', 'www.')}`;
+			const langSuffix = lang !== 'en' ? `/${lang}` : '';
+
+			return `https://${host.replace('book.', 'www.')}${langSuffix}`;
 		}
+
 		return '/';
 	};
 
@@ -201,6 +207,7 @@ class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementP
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const { id, lang = 'en' } = query;
+
 	return {
 		location: getLocationObjectFromRouter(query, pathname, asPath),
 		host: getHost(state),

@@ -135,7 +135,6 @@ export const FR = {
 	PPD_FLEXI_DATE: 'Dates flexibles',
 	FLEXIBLE_DURATION: 'Durée flexible',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
-	PPD_DURATION: 'Durée : {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',
 	PPD_GUIDED_TOUR: 'Visite guidée',
 	PPD_RETURN_TRANSFERS: 'Navettes incluses',
@@ -224,7 +223,6 @@ export const FR = {
 	VP_TITLE_SELECT_TIME: 'Choisissez un horaire de début',
 	VP_TITLE_SELECT_TIME_SLOT: 'Sélectionner un créneau horaire',
 	VP_TITLE_SELECT_PREFERENCE: 'Indiquez votre préférence',
-	VP_YOUR_STARTING_TIME: 'Votre horaire de début',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' h',
 		HOURS: ' h',

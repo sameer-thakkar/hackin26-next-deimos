@@ -76,7 +76,7 @@ export const AudioGuideWrapper = () => {
 	];
 
 	return (
-		<div>
+		<>
 			<AudioGuideContainer>
 				<VoxHeader />
 				<AudioGuideStepContainer>
@@ -88,6 +88,6 @@ export const AudioGuideWrapper = () => {
 				</AudioGuideStepContainer>
 			</AudioGuideContainer>
 			<VoxBanner />
-		</div>
+		</>
 	);
 };

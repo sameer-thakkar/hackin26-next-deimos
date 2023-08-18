@@ -123,7 +123,6 @@ export const AR = {
 	PPD_FLEXI_DATE: 'مواعيد مرنة',
 	PPD_FLEXI_HOURS: 'ساعات مرنة',
 	PPD_FREE_CANCEL: 'الغاء مجاني',
-	PPD_DURATION: 'المدة: {0}',
 	PPD_AUDIO_GUIDE: 'دليل صوتي',
 	PPD_GUIDED_TOUR: 'جولة إرشادية',
 	PPD_RETURN_TRANSFERS: 'تحويلات العودة',
@@ -194,7 +193,6 @@ export const AR = {
 	VP_TITLE_SELECT_TIME: 'أختر توقيت البدء',
 	VP_TITLE_SELECT_TIME_SLOT: 'اختر فترة زمنية',
 	VP_TITLE_SELECT_PREFERENCE: 'اختيار ما تفضله',
-	VP_YOUR_STARTING_TIME: 'توقيت البدء',
 	VP_DATE_CHANGED: 'التاريخ المحدد تم تغييره إلى',
 	BOOKING_PAGE_TIME: {
 		HOUR: 'ساعة',

@@ -132,7 +132,6 @@ export const NL = {
 	PPD_FLEXI_DATE: 'Flexibele data',
 	FLEXIBLE_DURATION: 'Flexibele duur',
 	PPD_FREE_CANCEL: 'Gratis annulering',
-	PPD_DURATION: 'Duur: {0}',
 	PPD_AUDIO_GUIDE: 'Audiogids',
 	PPD_GUIDED_TOUR: 'Rondleiding',
 	PPD_RETURN_TRANSFERS: 'Transfers inbegrepen',
@@ -217,7 +216,6 @@ export const NL = {
 	VP_TITLE_SELECT_TIME: 'Kies je aanvangstijd',
 	VP_TITLE_SELECT_TIME_SLOT: 'Kies een tijdslot',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecteer je voorkeur',
-	VP_YOUR_STARTING_TIME: 'Je aanvangstijd',
 	BOOKING_PAGE_TIME: {
 		HOUR: 'uur',
 		HOURS: 'uur',

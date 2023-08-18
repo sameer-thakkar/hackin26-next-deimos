@@ -162,7 +162,6 @@ export const ZH_HANT = {
 	VP_TITLE_SHOWTIME: '選擇秀場時間',
 	VP_TITLE_SELECT_TIME: '選擇開始時間',
 	VP_TITLE_SELECT_PREFERENCE: '選擇您的偏好',
-	VP_YOUR_STARTING_TIME: '開始時間',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: '票券無效 ',

@@ -170,7 +170,6 @@ export const JA = {
 	VP_TITLE_SHOWTIME: 'ショータイム',
 	VP_TITLE_SELECT_TIME: '開始時間',
 	VP_TITLE_SELECT_PREFERENCE: 'お好みを選択する',
-	VP_YOUR_STARTING_TIME: '開始時間',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'チケットは利用できません ',

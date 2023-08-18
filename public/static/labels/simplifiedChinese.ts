@@ -169,7 +169,6 @@ export const ZH_HANS = {
 	VP_TITLE_SHOWTIME: '选择秀场时间',
 	VP_TITLE_SELECT_TIME: '选择开始时间',
 	VP_TITLE_SELECT_PREFERENCE: '选择您的偏好',
-	VP_YOUR_STARTING_TIME: '开始时间',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: '票券无效 ',

@@ -138,7 +138,6 @@ export const KO = {
 	VP_TITLE_SELECT_TIME_SLOT: '시간대 선택',
 	VP_TITLE_TWO_PART_TIME_SLOT: 'Two-part show',
 	VP_TITLE_SELECT_PREFERENCE: '선호유형을 선택하세요',
-	VP_YOUR_STARTING_TIME: '시작 시간',
 	VP_DATE_CHANGED: '선택한 날짜가 다음 날짜로 변경됩니다:',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' 시간',
