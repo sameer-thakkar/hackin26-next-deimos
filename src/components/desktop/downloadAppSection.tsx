@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Image from 'Components/common/image';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
@@ -48,6 +49,7 @@ const AppDetailsSection = styled.div`
 	.title {
 		color: ${colors.GREY_DS.G2};
 		cursor: default;
+		margin-top: 1.5em;
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 	}
 
@@ -127,9 +129,7 @@ class DownloadAppSection extends React.Component {
 			<DownloadAppContainer isMid={isMid}>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<AppDetailsSection isMid={isMid}>
-					<LSpan className='title'>
-						{strings.DOWNLOAD_APPS.TITLE}!
-					</LSpan>
+					<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}!</LH2>
 					<LSpan className='subtitle'>
 						{strings.DOWNLOAD_APPS.SUB_HEADING}
 					</LSpan>

@@ -149,6 +149,9 @@ const Banner = ({
 					}}
 					responsive
 					useVideoPoster
+					aria={{
+						label: altText,
+					}}
 				/>
 			) : (
 				<Image

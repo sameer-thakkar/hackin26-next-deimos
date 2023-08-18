@@ -87,7 +87,7 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 const InclusionElement = ({ children }: any) => (
 	<InclusionsContainer>
 		<SvgContainer className={'inclusion-container'}>
-			<TickSvg className={'tick-icon'} />
+			<TickSvg className={'tick-icon'} role='img' aria-hidden='true' />
 		</SvgContainer>
 		<TableText className={'table-text'}>{children}</TableText>
 	</InclusionsContainer>
@@ -95,21 +95,21 @@ const InclusionElement = ({ children }: any) => (
 
 const MoreDetailsLink = ({ urlSlug }: any) => {
 	return (
-		<a
-			href={urlSlug}
-			target={'_blank'}
-			className={'product-page-link'}
-			rel='noreferrer'
-		>
-			<MoreDetailsSection>
+		<MoreDetailsSection>
+			<a
+				href={urlSlug}
+				target={'_blank'}
+				className={'product-page-link'}
+				rel='noreferrer'
+			>
 				<TableText className={'table-text more-details'}>
 					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
 				</TableText>
 				<SvgContainer>
 					<ChevronRight className={'tick-icon'} />
 				</SvgContainer>
-			</MoreDetailsSection>
-		</a>
+			</a>
+		</MoreDetailsSection>
 	);
 };
 
@@ -300,7 +300,7 @@ const productCancellationSection = ({ picksInfoIds, picksTourInfo }: any) =>
 		}
 		return (
 			<TableRowElement className={elementClassName} key={id}>
-				<SvgContainer className={'cancellation-icon'}>
+				<SvgContainer className={'cancellation-icon'} role='none'>
 					{cancellationSvg}
 				</SvgContainer>
 				<TableText className={'table-text'}>

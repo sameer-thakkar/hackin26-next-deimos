@@ -70,7 +70,7 @@ const SectionsTabCarouselContainer = styled.div<{
 	}
 `;
 
-const SubCategoryCardContainer = styled.a<{ svgUrl?: boolean }>`
+const SubCategoryCardContainer = styled.button<{ svgUrl?: boolean }>`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;

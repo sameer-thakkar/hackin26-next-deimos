@@ -12,7 +12,7 @@ import {
 	TrustPilotLogoMobile,
 } from 'Assets/svg/trust';
 
-import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { strings } from 'Constants/strings';
@@ -131,14 +131,14 @@ const WhyHeadoutStrip = ({
 	const getWhyBlock = (svg: any, title: any, description: any) => (
 		<div className='why-headout-block'>
 			{getSvg(svg)}
-			<span className='block-title'>{title}</span>
+			<h3 className='block-title'>{title}</h3>
 			<span className='block-description'>{description}</span>
 		</div>
 	);
 
 	return (
 		<WhyHeadoutContainer className={className}>
-			<span className='title'>{strings.GWHS_TITLE_DESKTOP}</span>
+			<h2 className='title'>{strings.GWHS_TITLE_DESKTOP}</h2>
 			<div className='content'>
 				{getWhyBlock(
 					'happy-customers-mobile',

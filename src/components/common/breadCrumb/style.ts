@@ -30,6 +30,7 @@ export const StyledBreadCrumb = styled.li`
 	justify-content: center;
 	align-items: center;
 	position: relative;
+	margin: 0.2rem 0;
 	svg.breadcrumb-icon {
 		height: 1rem;
 		margin: 0.3rem 0.8rem 0 0.8rem;

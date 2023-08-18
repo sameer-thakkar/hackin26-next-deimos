@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Image from 'Components/common/image';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
@@ -24,7 +25,7 @@ const DownloadSectionContainer = styled.div`
 	.download-app-title {
 		margin-bottom: 0.8rem;
 
-		span {
+		h2 {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		}
 	}
@@ -92,7 +93,7 @@ class DownloadSection extends React.Component {
 	getMiddleContent = () => (
 		<div>
 			<div className='download-app-title'>
-				<LSpan>{strings.DOWNLOAD_APPS.TITLE}!</LSpan>
+				<LH2>{strings.DOWNLOAD_APPS.TITLE}!</LH2>
 			</div>
 			<div className='download-app-subtitle'>
 				<LSpan>{strings.DOWNLOAD_APPS.SUB_HEADING}</LSpan>

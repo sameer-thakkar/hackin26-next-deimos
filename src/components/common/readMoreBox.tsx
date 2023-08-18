@@ -7,6 +7,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { ChevronDownSvg, ChevronUpSvg } from 'Assets/svg/productPage';
 
 import { trackEvent } from 'Utils/analytics';
+import { onEnterKeyPress } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { READ_MORE_BOX_MAX_HEIGHT } from 'Constants/constants';
@@ -95,7 +96,9 @@ const ReadMoreBox = ({
 							: ''
 					} ${isInclusions ? 'inclusion-text' : ''}`}
 					onClick={handleClick}
+					onKeyDown={e => onEnterKeyPress(e, handleClick)}
 					style={{
+						display: 'flex',
 						top:
 							isExpanded && isInclusions
 								? 'auto'
@@ -103,7 +106,11 @@ const ReadMoreBox = ({
 					}}
 				>
 					{isInclusions ? (
-						<MoreInclusionsSection>
+						<MoreInclusionsSection
+							aria-expanded={isExpanded}
+							tabIndex={0}
+							role='button'
+						>
 							<span className={'more-inclusions-text'}>
 								{isExpanded
 									? strings.COLLECTIONS_PAGE.COMPARISON_TABLE
@@ -111,7 +118,17 @@ const ReadMoreBox = ({
 									: strings.COLLECTIONS_PAGE.COMPARISON_TABLE
 											.MORE_INCLUSIONS}
 							</span>
-							{isExpanded ? <ChevronUpSvg /> : <ChevronDownSvg />}
+							{isExpanded ? (
+								<ChevronUpSvg
+									aria-hidden={'true'}
+									role={'img'}
+								/>
+							) : (
+								<ChevronDownSvg
+									aria-hidden={'true'}
+									role={'img'}
+								/>
+							)}
 						</MoreInclusionsSection>
 					) : (
 						<span className={'expanded-read-more-text-content'}>

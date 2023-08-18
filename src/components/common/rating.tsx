@@ -46,6 +46,8 @@ const Rating = ({ value, fillColor, isMobile }: Props) => {
 			{stars.map((val, index) => (
 				<Star fillValue={val} key={index} fillColor={fillColor} />
 			))}
+
+			<span className='sr-only'>Rated {value} out of 5</span>
 		</RatingContainer>
 	);
 };

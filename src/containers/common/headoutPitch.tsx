@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { GreenTickSvg } from 'Assets/svg/productPage';
@@ -82,9 +83,9 @@ const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
 		<Wrapper data-qa-marker='headout-pitch'>
 			<Header>
 				<Title>
-					<LSpan className='why-headout-title'>
+					<LH2 className='why-headout-title'>
 						{strings.GMHS_WHY_HEADOUT}
-					</LSpan>
+					</LH2>
 				</Title>
 			</Header>
 			<ContentWrapper>

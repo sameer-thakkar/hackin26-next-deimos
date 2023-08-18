@@ -9,6 +9,7 @@ import { getFontDetailsByLabel, tokens } from '@headout/aer';
 import Logo from 'Containers/common/logo';
 
 import Conditional from 'Components/common/conditional';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
@@ -46,16 +47,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 700;
 
-const FooterHeading = styled.li`
+const FooterHeading = styled(LH2)`
 	margin-bottom: 1.6rem;
-
-	&& > span {
-		${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
-		color: ${tokens.colors.GRAY.G2};
-	}
+	${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	color: ${tokens.colors.GRAY.G2};
 `;
 
-const FooterColumn = styled.ul`
+const FooterColumn = styled.div`
 	@media (max-width: ${breakpoint}px) {
 		margin-bottom: 4rem;
 	}
@@ -426,79 +424,88 @@ const FooterElements = (props: FooterElementsProps) => {
 				<Conditional if={showCitiesList}>
 					<FooterColumn className='footer-cities'>
 						<FooterHeading>
-							<LSpan>
-								{strings.STICKY_FOOTER.HEADING.CITIES}
-							</LSpan>
+							{strings.STICKY_FOOTER.HEADING.CITIES}
 						</FooterHeading>
-						{TOP_PERFORMING_CITIES.map((item, index) => {
-							const currentLang = languageCode
-								? languageCode
-										?.toUpperCase()
-										?.replace(/-/g, '_')
-								: 'EN';
-							const url = getDecodedUrlSlugs(
-								citiesMap?.[item]?.urlSlugs,
-							)?.[currentLang];
+						<ul>
+							{TOP_PERFORMING_CITIES.map((item, index) => {
+								const currentLang = languageCode
+									? languageCode
+											?.toUpperCase()
+											?.replace(/-/g, '_')
+									: 'EN';
+								const url = getDecodedUrlSlugs(
+									citiesMap?.[item]?.urlSlugs,
+								)?.[currentLang];
 
-							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
-								item
-							]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
+								const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
+									item
+								]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
 
-							return (
-								<FooterListItem key={index}>
-									<Link href={pagesHref} as={url}>
-										<a target={isBookingFlow && '_blank'}>
-											{citiesMap?.[item]?.displayName}
-										</a>
-									</Link>
-								</FooterListItem>
-							);
-						})}
-						<FooterListItem>
-							<Link
-								as={`${
-									!isEnglish ? `/${languageCode}` : ''
-								}/cities`}
-								href={`${!isEnglish ? `/[lang]` : ''}/cities`}
-							>
-								<a target={isBookingFlow && '_blank'}>
-									{getShowMoreText()}
-								</a>
-							</Link>
-						</FooterListItem>
+								return (
+									<FooterListItem key={index}>
+										<Link href={pagesHref} as={url}>
+											<a
+												target={
+													isBookingFlow && '_blank'
+												}
+											>
+												{citiesMap?.[item]?.displayName}
+											</a>
+										</Link>
+									</FooterListItem>
+								);
+							})}
+							<FooterListItem>
+								<Link
+									as={`${
+										!isEnglish ? `/${languageCode}` : ''
+									}/cities`}
+									href={`${
+										!isEnglish ? `/[lang]` : ''
+									}/cities`}
+								>
+									<a target={isBookingFlow && '_blank'}>
+										{getShowMoreText()}
+									</a>
+								</Link>
+							</FooterListItem>
+						</ul>
 					</FooterColumn>
 				</Conditional>
 				<FooterColumn className='footer-about'>
-					<FooterHeading>
-						<LSpan>{strings.CMN_HEADOUT}</LSpan>
-					</FooterHeading>
-					{headoutLinks.map((link, index) => (
-						<FooterListItem key={index}>
-							<Link prefetch={link.prefetch} href={link.href}>
-								<a rel={link.rel} target='_blank'>
-									{link.label}
-								</a>
-							</Link>
-						</FooterListItem>
-					))}
+					<FooterHeading>{strings.CMN_HEADOUT}</FooterHeading>
+					<ul>
+						{headoutLinks.map((link, index) => (
+							<FooterListItem key={index}>
+								<Link prefetch={link.prefetch} href={link.href}>
+									<a rel={link.rel} target='_blank'>
+										{link.label}
+									</a>
+								</Link>
+							</FooterListItem>
+						))}
+					</ul>
 				</FooterColumn>
 				<FooterColumn className='footer-partner'>
-					<FooterHeading>
-						<LSpan>{strings.CMN_PARTNERS}</LSpan>
-					</FooterHeading>
-					{partnerLinks.map((link, index) => (
-						<FooterListItem key={index}>
-							<Link
-								prefetch={false}
-								href={link.href}
-								as={link.as}
-							>
-								<a rel='noreferrer noopener' target='_blank'>
-									{link.label}
-								</a>
-							</Link>
-						</FooterListItem>
-					))}
+					<FooterHeading>{strings.CMN_PARTNERS}</FooterHeading>
+					<ul>
+						{partnerLinks.map((link, index) => (
+							<FooterListItem key={index}>
+								<Link
+									prefetch={false}
+									href={link.href}
+									as={link.as}
+								>
+									<a
+										rel='noreferrer noopener'
+										target='_blank'
+									>
+										{link.label}
+									</a>
+								</Link>
+							</FooterListItem>
+						))}
+					</ul>
 				</FooterColumn>
 				<FooterBottom>
 					<FooterBottomLinks>

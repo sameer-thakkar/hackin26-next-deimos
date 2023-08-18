@@ -97,7 +97,6 @@ export const SvgContainer = styled.div`
 `;
 
 export const BookNowButton = styled.a`
-	cursor: pointer;
 	&.link-wrapper {
 		display: flex;
 		justify-content: center;
@@ -110,6 +109,10 @@ export const BookNowButton = styled.a`
 
 		&:hover {
 			background: ${colors.PURPS_DARK};
+		}
+
+		&:focus-visible {
+			outline: 0.2rem solid ${colors.SLATE_BLACK} !important;
 		}
 
 		span.link-text {
@@ -133,11 +136,13 @@ export const TableText = styled.span`
 `;
 
 export const MoreDetailsSection = styled.div`
-	display: flex;
 	margin-top: 2.4em;
-	justify-content: center;
-	align-items: center;
-	cursor: pointer;
+
+	a {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
 `;
 
 export const AvailabilityContainer = styled.div`

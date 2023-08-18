@@ -1033,6 +1033,10 @@ class HeaderElements extends React.Component<
 												false,
 											)
 										}
+										role='button'
+										aria-expanded={
+											this.state.showAppDownloadDropdown
+										}
 									>
 										<AppIconSvg className='app-icon' />
 										<span className='elementText'>

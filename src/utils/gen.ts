@@ -665,3 +665,11 @@ export const stopEventPropagation = (
 	event.nativeEvent.stopImmediatePropagation();
 	action();
 };
+
+export const onEnterKeyPress = (
+	e: React.KeyboardEvent,
+	callbackFunction: Function,
+	...args: any[]
+) => {
+	if (e.key === 'Enter') callbackFunction(...args);
+};

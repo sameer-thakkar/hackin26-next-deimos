@@ -197,7 +197,7 @@ const OperatingHourTag = ({
 				className='oh-tag'
 				onClick={() => setShowOhTable(true)}
 			>
-				<ClockIcon />
+				<ClockIcon role='img' aria-hidden='true' />
 				<RenderOneOf
 					positionalConditions={[
 						!currentDaySchedule.closed,

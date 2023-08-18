@@ -108,10 +108,6 @@ const SubCategoryCardContainer = styled.div<{ svgUrl?: string }>`
 			background-color: ${colors.PURPS};
 		}
 	}
-
-	&:focus {
-		background: ${colors.GREY.E2};
-	}
 `;
 
 const LinkContainer = styled.li`

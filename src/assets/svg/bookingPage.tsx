@@ -105,7 +105,6 @@ export const PencilSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
 export const PlaysIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -113,6 +112,7 @@ export const PlaysIcon = (props: React.SVGProps<SVGSVGElement>) => (
 		height='20'
 		viewBox='0 0 20 20'
 		fill='none'
+		{...props}
 	>
 		<path
 			d='M5.52887 4.32568C5.87405 4.32568 6.15387 4.04586 6.15387 3.70068V2.51498C9.95927 2.87944 13.7908 2.87944 17.5962 2.51498V8.82837C17.5962 10.4208 16.9368 11.9004 15.8356 12.9573C15.7049 13.0827 15.625 13.2535 15.625 13.4345V13.5654C15.625 14.0589 16.1646 14.3461 16.5318 14.0164C17.9749 12.7204 18.8462 10.8489 18.8462 8.82837V2.35401C18.8462 1.70158 18.2834 1.19147 17.6341 1.25542C13.804 1.63263 9.94608 1.63263 6.11597 1.25542C5.46668 1.19147 4.90387 1.70158 4.90387 2.35401V3.70068C4.90387 4.04586 5.18369 4.32568 5.52887 4.32568Z'
@@ -183,6 +183,7 @@ export const ClockIcon = ({
 	width = '20',
 	height = '20',
 	color = '#444444',
+	...props
 }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -190,6 +191,7 @@ export const ClockIcon = ({
 		height={height}
 		viewBox='0 0 19 19'
 		fill='none'
+		{...props}
 	>
 		<path
 			d='M10 18.3334C14.6024 18.3334 18.3334 14.6024 18.3334 10C18.3334 5.39765 14.6024 1.66669 10 1.66669C5.39765 1.66669 1.66669 5.39765 1.66669 10C1.66669 14.6024 5.39765 18.3334 10 18.3334Z'

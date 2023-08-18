@@ -38,7 +38,11 @@ import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
 } from 'Utils/collectionsUtils';
-import { getDecodedUrlSlugs, isBlogSupportedLang } from 'Utils/gen';
+import {
+	getDecodedUrlSlugs,
+	isBlogSupportedLang,
+	onEnterKeyPress,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getStructuredFilters } from 'Utils/productUtils';
 import {
@@ -135,7 +139,6 @@ const CategoryPageWrapper = styled.div`
 	.modal-categories-selection {
 		position: absolute;
 		bottom: 0;
-		height: fit-content;
 		padding: 0;
 		margin-top: 0;
 		border-top-left-radius: 1em;
@@ -575,6 +578,9 @@ const CategoryPageElements = ({
 				</BreadCrumbContainer>
 				<CategoryNameContainer
 					onClick={onShowCategoriesModalClick}
+					onKeyDown={e =>
+						onEnterKeyPress(e, toggleCategoriesModal, true)
+					}
 					role={'button'}
 					tabIndex={0}
 				>

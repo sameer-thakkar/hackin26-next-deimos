@@ -5,7 +5,7 @@ import colors from 'Static/typography/colors';
 export const GlobalFocusStyle = createGlobalStyle`
     a:focus-visible {
         box-shadow: 0 0 0 2px ${colors.BRAND_COLORS.PURPS};
-        border-radius: .4rem;
+        border-radius: .2rem;
     }
 
     a:has(span.city-name):focus-visible {
@@ -14,7 +14,7 @@ export const GlobalFocusStyle = createGlobalStyle`
         & > div {
             outline: .2rem solid ${colors.BRAND_COLORS.PURPS};
             outline-offset: .2rem;
-            border-radius: .4rem;
+            border-radius: .2rem;
         }
     }
 
@@ -30,12 +30,12 @@ export const GlobalFocusStyle = createGlobalStyle`
     }
 
     button:focus-visible {
-        outline: .2rem solid ${colors.BRAND_COLORS.PURPS} !important;
+        outline: auto ${colors.BRAND_COLORS.PURPS} !important;
         transition: none;
     }
 
     div:focus-visible {
-        outline: .2rem solid ${colors.BRAND_COLORS.PURPS} !important;
+        outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
         transition: none;
     }
 `;

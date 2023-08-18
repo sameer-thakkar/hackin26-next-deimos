@@ -164,7 +164,7 @@ const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
 			<Container ref={containerRef}>
 				<Heading>
 					{strings.REVIEW_SECTION.HEADING}{' '}
-					<LottieContainer ref={lottieContainerRef} />
+					<LottieContainer ref={lottieContainerRef} role='none' />
 				</Heading>
 				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 					<LateralCarousel

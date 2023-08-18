@@ -53,7 +53,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { TProps, TReduxStateProps } from './interface';
 import {
 	ModalOverlay,
-	SearchInput,
 	SearchResultLinks,
 	StyledUniversalSearchStrip,
 	StyledUniversalSearchWrapper,
@@ -318,7 +317,7 @@ const UniversalSearch = ({
 						itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 					/>
 				</Conditional>
-				<SearchInput
+				<input
 					id={UNIVERSAL_SEARCH_ID}
 					type='search'
 					autoComplete='off'

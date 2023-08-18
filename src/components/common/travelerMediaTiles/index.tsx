@@ -8,6 +8,7 @@ import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
+import { onEnterKeyPress } from 'Utils/gen';
 import { getImgixImageUrlFixed, sanitiseImageUrl } from 'Utils/imageUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -45,14 +46,10 @@ const CarouselItem = ({
 	reviewIndex,
 	mediaIndex,
 }: TCarouselItemProps) => {
-	const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
-		if (e.key === 'Enter') onClick();
-	};
-
 	return (
 		<StyledImage
 			onClick={onClick}
-			onKeyDown={handleKeyPress}
+			onKeyDown={e => onEnterKeyPress(e, onClick)}
 			$width={width}
 			$height={height}
 			className='traveler-media'

@@ -65,7 +65,15 @@ const SectionsTabCarouselContainer = styled.div`
 	}
 `;
 
-const SectionsCardCarousel = styled.div<{ svgUrl?: string }>`
+const SectionsListItem = styled.li`
+	margin-right: 1.2rem;
+
+	&:last-child {
+		margin-right: 0;
+	}
+`;
+
+const SectionsCardCarousel = styled.button<{ svgUrl?: string }>`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
@@ -73,12 +81,6 @@ const SectionsCardCarousel = styled.div<{ svgUrl?: string }>`
 	padding: 1.1rem 1.5rem;
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
-	margin-right: 1.2rem;
-	cursor: pointer;
-
-	&:last-child {
-		margin-right: 0;
-	}
 
 	.sub-category-icon-wrapper {
 		width: 2rem;
@@ -206,20 +208,29 @@ class SectionsTabCarousel extends React.Component<{}, State> {
 					selected: index + 1 === activeSection,
 				});
 				return (
-					<SectionsCardCarousel
-						className={subCategoryCardClass}
-						key={id}
-						id={id}
-						onClick={() => this.onSectionTabClick({ type, title })}
-						// @ts-expect-error TS(2769): No overload matches this call.
-						categoryName={title}
-						svgUrl={getCategoryIconUrl({ entityId, isCategory })}
-					>
-						<Conditional if={!isOnCollectionsPage}>
-							<div className={'sub-category-icon-wrapper'} />
-						</Conditional>
-						<LSpan className={'sub-category-name'}>{title}</LSpan>
-					</SectionsCardCarousel>
+					<SectionsListItem>
+						<SectionsCardCarousel
+							className={subCategoryCardClass}
+							key={id}
+							id={id}
+							onClick={() =>
+								this.onSectionTabClick({ type, title })
+							}
+							// @ts-expect-error TS(2769): No overload matches this call.
+							categoryName={title}
+							svgUrl={getCategoryIconUrl({
+								entityId,
+								isCategory,
+							})}
+						>
+							<Conditional if={!isOnCollectionsPage}>
+								<div className={'sub-category-icon-wrapper'} />
+							</Conditional>
+							<LSpan className={'sub-category-name'}>
+								{title}
+							</LSpan>
+						</SectionsCardCarousel>
+					</SectionsListItem>
 				);
 			},
 		);

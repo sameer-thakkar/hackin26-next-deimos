@@ -19,6 +19,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import LH2 from '../common/localizedTags/localizedHeading2';
+import LH3 from '../common/localizedTags/localizedHeading3';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 const StripContainerStyled = styled.div`
@@ -114,7 +116,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		return (
 			<div className='why-block'>
 				{getSvg(symbol)}
-				<LSpan className='block-title'>{title}</LSpan>
+				<LH3 className='block-title'>{title}</LH3>
 				<LSpan className='block-description'>{description}</LSpan>
 			</div>
 		);
@@ -154,7 +156,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 
 	return (
 		<StripContainerStyled>
-			<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
+			<LH2 className='title'>{strings.GWHS_TITLE_DESKTOP}</LH2>
 			<div className='content'>
 				{getWhyBlock(
 					'happy-customers',

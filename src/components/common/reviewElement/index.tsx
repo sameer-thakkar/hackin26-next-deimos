@@ -11,6 +11,7 @@ import type { TReviewStoryRef } from 'Components/common/reviewCarouselStoryWrapp
 
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
+import { onEnterKeyPress } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
@@ -23,6 +24,8 @@ import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+
+import LH3 from '../localizedTags/localizedHeading3';
 
 import type { TProps } from './interface';
 import {
@@ -141,20 +144,23 @@ export default function ReviewElement({
 	}
 
 	const mobileCarousel = mobileMedia?.map(({ url }, index) => (
-		<MobileCarouselWrapper key={index} $isExpanded={isExpanded}>
+		<MobileCarouselWrapper
+			key={index}
+			$isExpanded={isExpanded}
+			onClick={() => onMediaClick(index)}
+			onKeyDown={e => onEnterKeyPress(e, onMediaClick, index)}
+			role='button'
+			tabIndex={0}
+		>
 			<Image
 				width={isExpanded ? 80 : 98}
 				height={isExpanded ? 106 : 132}
 				src={url}
 				alt='review-image'
-				onClick={() => onMediaClick(index)}
 			/>
 
 			<Conditional if={index === 2 && balanceImages}>
-				<MobileCarouselLastSlide
-					onClick={() => onMediaClick(index)}
-					$isExpanded={isExpanded}
-				>
+				<MobileCarouselLastSlide $isExpanded={isExpanded}>
 					<div className='flexContainer'>
 						<p className='balanceImages'>{strings.SEE_MORE}</p>
 					</div>
@@ -187,9 +193,9 @@ export default function ReviewElement({
 						/>
 					</ReviewerImage>
 
-					<LSpan className='reviewer-name'>
+					<LH3 className='reviewer-name'>
 						{getCapitalizedFirstName()}
-					</LSpan>
+					</LH3>
 
 					<Conditional if={!isExpanded}>
 						<LSpan className='review-time'>{getReviewTime}</LSpan>

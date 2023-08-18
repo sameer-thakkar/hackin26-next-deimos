@@ -364,14 +364,22 @@ const CollectionsPage = ({
 			<HeadingSection>
 				<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
 					<p className={'collection-ratings'}>
-						<StarSvg className={'rating-star'} />
-						<LSpan className={'average-rating'}>
+						<StarSvg
+							className={'rating-star'}
+							role='img'
+							aria-hidden='true'
+						/>
+						<LSpan className={'average-rating'} aria-hidden='true'>
 							{averageRating.toPrecision(2)}
 						</LSpan>
-						<LSpan className={'ratings-count'}>
+						<LSpan className={'ratings-count'} aria-hidden='true'>
 							({truncateNumber(ratingsCount)}{' '}
 							{strings.RATINGS.plural})
 						</LSpan>
+						<span className={'sr-only'}>
+							Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
+							{ratingsCount} {strings.RATINGS.plural}.
+						</span>
 					</p>
 				</Conditional>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>

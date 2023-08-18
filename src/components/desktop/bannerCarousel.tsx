@@ -10,6 +10,8 @@ import { getBanners } from 'Utils/stateUtils';
 
 import { BANNERS_PLATFORM } from 'Constants/constants';
 
+import colors from 'Static/typography/colors';
+
 const FeedPageBanner = styled.div<{
 	noOfSlides?: number;
 	dotsPosition?: number;
@@ -29,6 +31,11 @@ const FeedPageBanner = styled.div<{
 	.next-button-wrapper,
 	.prev-button-wrapper {
 		top: 25rem;
+	}
+
+	&:focus-within {
+		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 1.2rem;
 	}
 `;
 

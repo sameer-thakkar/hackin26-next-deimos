@@ -77,6 +77,9 @@ const ProductCardMediaCarousel = ({
 							height={height}
 							currentlyPlaying={currentIndex === 0}
 							eventTracking={true}
+							aria={{
+								label: video.fallbackImage.altText,
+							}}
 						/>
 					) : (
 						<Image

@@ -105,6 +105,7 @@ const LoadingButton = (props: Props) => {
 			href={nextPageUrl}
 			className={classNames}
 			onClick={onClick}
+			role='button'
 		>
 			{isLoading ? (
 				<div className={'spinning-loader'} />

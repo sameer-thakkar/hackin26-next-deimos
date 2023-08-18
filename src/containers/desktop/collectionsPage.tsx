@@ -385,13 +385,17 @@ const CollectionsPage = ({
 	const getCollectionRating = () => (
 		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
 			<p className={'collection-ratings'}>
-				<StarSvg width={16} height={16} />
-				<LSpan className={'average-rating'}>
+				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
+				<LSpan className={'average-rating'} aria-hidden='true'>
 					{averageRating.toPrecision(2)}
 				</LSpan>
-				<LSpan className={'ratings-count'}>
+				<LSpan className={'ratings-count'} aria-hidden='true'>
 					({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
 				</LSpan>
+				<span className={'sr-only'}>
+					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
+					{ratingsCount} {strings.RATINGS.plural}.
+				</span>
 			</p>
 		</Conditional>
 	);
@@ -466,6 +470,9 @@ const CollectionsPage = ({
 									isBanner={true}
 									eventTracking={true}
 									responsive={true}
+									aria={{
+										label: collectionDisplayName,
+									}}
 								/>
 							) : (
 								<Image

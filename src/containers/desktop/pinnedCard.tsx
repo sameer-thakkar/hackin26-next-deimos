@@ -24,7 +24,7 @@ import {
 import { StarSvg } from 'Assets/svg/feedPage';
 
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { onEnterKeyPress, truncateNumber } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import {
 	getDescriptorList,
@@ -152,6 +152,10 @@ const PinnedCardCTA = styled.button`
 	height: 4.4rem;
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+
+	&:focus-visible {
+		outline: 0.2rem solid ${colors.SLATE_BLACK} !important;
+	}
 `;
 
 interface Props {
@@ -242,6 +246,7 @@ const PinnedCardComponent = (props: Props) => {
 			})}
 			tabIndex={0}
 			onClick={handleClick}
+			onKeyDown={e => onEnterKeyPress(e, handleClick, e)}
 			role={'button'}
 		>
 			<meta itemProp='url' content={productUrl} />
@@ -333,7 +338,7 @@ const PinnedCardComponent = (props: Props) => {
 						const DescriptorSVG = descriptorSvg[icon];
 						return (
 							<Descriptor key={label}>
-								<DescriptorSVG />
+								<DescriptorSVG role='img' aria-hidden='true' />
 								<LSpan className={'descriptor-name'}>
 									{label}
 								</LSpan>

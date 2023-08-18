@@ -19,6 +19,7 @@ const DateBlockContainer = styled.div`
 	border-radius: 0.6em;
 	cursor: pointer;
 
+	&:focus-visible,
 	&:hover {
 		background-color: ${colors.PURPS_LEVEL[10]};
 
@@ -76,7 +77,7 @@ const DateBlock = (props: Props) => {
 	const dateNumber = dateObj.format('D');
 	const month = dateObj.format('MMM');
 	return (
-		<DateBlockContainer onClick={onClick}>
+		<DateBlockContainer onClick={onClick} role={'button'} tabIndex={0}>
 			<ElementSection>
 				<LSpan className={'text day-name'}>{dayName}</LSpan>
 			</ElementSection>

@@ -58,6 +58,7 @@ const MoreDatesBlock = styled.div`
 	align-items: center;
 	flex-direction: column;
 	cursor: pointer;
+	border-radius: 0.6rem;
 	span.more-dates-text {
 		width: 4em;
 		margin-top: 0.6666666667em;
@@ -349,8 +350,14 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 			<MoreDatesBlock
 				onClick={onClickMoreDates}
 				className={'more-dates-block'}
+				role={'button'}
+				tabIndex={0}
 			>
-				<CalendarSvg className={'calendar-icon'} />
+				<CalendarSvg
+					className={'calendar-icon'}
+					aria-hidden='true'
+					role='img'
+				/>
 				<LSpan className={'more-dates-text'}>
 					{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
 				</LSpan>

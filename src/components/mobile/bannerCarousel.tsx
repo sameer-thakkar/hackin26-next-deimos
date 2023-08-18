@@ -97,6 +97,10 @@ const SliderWrapper = styled.div<{
 			);
 		}
 	}
+
+	div[aria-hidden='true'] a[href] {
+		visibility: hidden;
+	}
 `;
 
 type Props = {

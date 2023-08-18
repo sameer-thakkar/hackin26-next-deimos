@@ -13,6 +13,7 @@ import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+import { onEnterKeyPress } from 'Utils/gen';
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -126,7 +127,6 @@ const BlogImage = styled.div<TStyledComponentsPropTypes>`
 `;
 
 const BlogName = styled.h3<TStyledComponentsPropTypes>`
-	margin-top: 0.8rem;
 	color: ${colors.GREY_DS.G2};
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -326,6 +326,8 @@ const BlogCard = ({
 			<StyledBlogCard
 				ref={blogCardRef}
 				onClick={handleClick}
+				onKeyDown={e => onEnterKeyPress(e, handleClick, e)}
+				tabIndex={0}
 				isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
 				isFullWidth
 			>
@@ -394,7 +396,7 @@ const BlogCard = ({
 				/>
 			</BlogImage>
 			<Link href={url}>
-				<a target='_blank'>
+				<a target='_blank' style={{ display: 'inline-block' }}>
 					<BlogName
 						dangerouslySetInnerHTML={{ __html: extractedTitle }}
 					/>

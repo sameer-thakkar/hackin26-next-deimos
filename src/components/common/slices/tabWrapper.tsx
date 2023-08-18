@@ -6,6 +6,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import Accordion from 'Components/common/slices/accordion';
 
+import { onEnterKeyPress } from 'Utils/gen';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -68,7 +70,7 @@ const StyledTabWrapper = styled.div`
 			font-size: 1.5em;
 			grid-column-gap: 2em;
 			h3 {
-				margin-bottom: 0;
+				margin: 0.2rem 0;
 			}
 		}
 		.tab-content-wrap {
@@ -91,6 +93,10 @@ const StyledTab = styled.div<{ isActive?: boolean }>`
 				`
 			: ``;
 	}}
+	&:focus-visible {
+		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.2rem;
+	}
 `;
 
 type Props = {
@@ -129,17 +135,24 @@ const TabWrapper = (props: Props) => {
 			<Conditional if={heading || hasDescription}>
 				{hasDescription ? <RichContent render={description} /> : null}
 			</Conditional>
-			<div className='tabs'>
+			<div className='tabs' role='tablist'>
 				{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 				{slices.map((slice, index) => {
+					const title = slice.primary.title;
 					return (
 						<StyledTab
 							as='h3'
 							key={index}
+							role='tab'
+							tabIndex={0}
 							isActive={activeTabId === index}
+							aria-selected={activeTabId === index}
 							onClick={() => setActiveTab(index)}
+							onKeyDown={e =>
+								onEnterKeyPress(e, setActiveTab, index)
+							}
 						>
-							{slice.primary.title}
+							{title}
 						</StyledTab>
 					);
 				})}

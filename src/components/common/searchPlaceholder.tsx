@@ -126,10 +126,16 @@ const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
 			<StyledItem
 				className={'placeholder-list-item'}
 				$typeLabel={itemFontLabel}
+				role={'presentation'}
+				aria-hidden={'true'}
 			>
 				{SEARCH_PLACEHOLDER}
 			</StyledItem>
-			<ScrollingContainer ref={scrollingContainerRef}>
+			<ScrollingContainer
+				ref={scrollingContainerRef}
+				role={'presentation'}
+				aria-hidden={'true'}
+			>
 				{SEARCH_PLACEHOLDER_ITEMS.map((item, index) => (
 					<StyledItem
 						className={'placeholder-list-item'}

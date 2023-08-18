@@ -69,6 +69,10 @@ const CollectionDetails = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		}
 	}
+
+	a {
+		display: inline-block;
+	}
 `;
 
 const CollectionHeader = styled.h3`
