@@ -126,6 +126,7 @@ type SvgSelectPaxScreenProps = {
 	availabilities: any;
 	setBookingTour: (...args: any[]) => any;
 	groupSize?: number;
+	mbName?: string;
 };
 
 class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
@@ -172,11 +173,13 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 			params: { lang },
 			selectedDate,
 			selectedTime,
+			selectedTourId,
+			selectedVariantId,
 			booking: { instantCheckout },
 			product,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
+
 		trackMwebDrawer({
 			isOpen: false,
 			flowType: getAnalyticsFlowType(product),
@@ -194,11 +197,12 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 			stage,
 			date: selectedDate,
 			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
 		});
 	};
 
 	sendAnalyticsEvent = () => {
-		// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 		const { id, booking, product, mbName } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 

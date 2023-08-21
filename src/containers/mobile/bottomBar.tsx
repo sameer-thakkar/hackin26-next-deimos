@@ -134,7 +134,6 @@ const BottomBarElements = ({
 		trackBookingFlowCTAClick({
 			label: EN.NEXT,
 			tgid: id,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 			flowType,
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 			drawerType,

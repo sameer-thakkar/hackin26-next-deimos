@@ -404,14 +404,19 @@ export const trackMwebDrawer = ({
 };
 
 export const trackBookingFlowCTAClick = ({
-	// @ts-expect-error TS(7031): Binding element 'label' implicitly has an 'any' ty... Remove this comment to see the full error message
 	label,
-	// @ts-expect-error TS(7031): Binding element 'tgid' implicitly has an 'any' typ... Remove this comment to see the full error message
 	tgid,
 	drawerType = null,
 	flowType = null,
 	ranking = null,
 	...otherProps
+}: {
+	label?: string;
+	tgid?: string | number;
+	drawerType?: string | null;
+	flowType?: string | null;
+	ranking?: any;
+	[otherProps: string]: any;
 }) => {
 	trackEvent({
 		eventName: 'Select Page CTA Clicked',

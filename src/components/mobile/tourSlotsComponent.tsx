@@ -1,8 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import Conditional from 'Components/common/conditional';
-
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig, getProduct } from 'Utils/stateUtils';
@@ -93,9 +91,6 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				),
 			});
 			this.props.onTourHighlight(filteredTime);
-		} else if (!seatSelection || (seatSelection && isHighlighted)) {
-			const { id: tourId, variantId } = tour;
-			this.onSlotClick(filteredTime, tourId, variantId);
 		}
 	};
 
@@ -177,8 +172,6 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 			showTour,
 			scheduleInfo,
 			showScheduleInfo,
-			// @ts-expect-error TS(2339): Property 'showChevron' does not exist on type 'Rea... Remove this comment to see the full error message
-			showChevron = true,
 		} = this.props;
 		const { name, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
@@ -221,13 +214,6 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				<div className='tour-timeslots-wrapper'>
 					{this.getTimeSlotList(timeSlots, filteredTime, showTour)}
 				</div>
-				<Conditional if={showChevron}>
-					<div className='button-wrapper'>
-						{isHighlighted && isAvailable ? (
-							<i className='arrow right' />
-						) : null}
-					</div>
-				</Conditional>
 			</div>
 		);
 	}

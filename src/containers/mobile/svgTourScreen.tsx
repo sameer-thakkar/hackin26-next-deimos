@@ -59,18 +59,6 @@ const ScreenWrapper = styled.div`
 		`}
 `;
 
-const GalleryWrapper = styled.div`
-	margin-bottom: 4rem;
-	padding: 0 1.6rem;
-	width: 100%;
-`;
-
-const SectionWrapper = styled.div`
-	margin-bottom: 8rem;
-	padding: 0 1.6rem;
-	width: 100%;
-`;
-
 type Props = {
 	id?: string;
 	product: any;

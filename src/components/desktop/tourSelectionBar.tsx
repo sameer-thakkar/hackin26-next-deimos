@@ -166,8 +166,7 @@ const TourSelectionBarElements = ({
 		onClick();
 		trackBookingFlowCTAClick({
 			label: EN.NEXT,
-			tgid: id,
-			// @ts-expect-error
+			tgid: id as string,
 			flowType,
 		});
 	};

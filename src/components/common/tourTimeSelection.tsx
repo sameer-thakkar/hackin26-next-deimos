@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Router } from 'next/router';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -27,6 +28,7 @@ type Props = {
 	mbName?: string;
 	onSeatMapChange: (...args: any[]) => any;
 	onTourChange?: (...args: any[]) => any;
+	router?: Router;
 };
 
 type State = any;

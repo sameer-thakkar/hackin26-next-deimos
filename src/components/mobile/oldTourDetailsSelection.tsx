@@ -231,11 +231,8 @@ const TourDetailsSelection = ({
 			trackBookingFlowCTAClick({
 				label: EN.NEXT,
 				tgid: id,
-				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				drawerType: TOUR_SELECTION_MODAL.TIME,
-				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				flowType: ANALYTICS_FLOW_TYPE.COMBO,
-				// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 				ranking: currentStep,
 			});
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
@@ -273,11 +270,8 @@ const TourDetailsSelection = ({
 				trackBookingFlowCTAClick({
 					label: EN.PROCEED_TO_PAYMENT,
 					tgid: id,
-					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					drawerType: TOUR_SELECTION_MODAL.PAX,
-					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
-					// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 					ranking: currentStep,
 				});
 				Router.push(checkoutRoute, checkoutLink);
@@ -297,11 +291,8 @@ const TourDetailsSelection = ({
 				trackBookingFlowCTAClick({
 					label: EN.NEXT,
 					tgid: id,
-					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					drawerType: TOUR_SELECTION_MODAL.PAX,
-					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
-					// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 					ranking: currentStep,
 				});
 				trackEvent({

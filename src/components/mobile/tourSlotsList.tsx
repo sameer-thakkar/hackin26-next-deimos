@@ -6,13 +6,12 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
 
-import Conditional from 'Components/common/conditional';
-
-import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import {
-	checkIfGrandPrixProduct,
-	getAnalyticsFlowType,
-} from 'Utils/bookingFlowUtils';
+	checkIsMicroband,
+	trackBookingFlowCTAClick,
+	trackEvent,
+} from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -112,16 +111,20 @@ const TourSlotsListWrapper = styled.div`
 	}
 `;
 
-const StyledNextBtnBottomBar = styled.div`
+const StyledNextBtnBottomBar = styled.div<{ $isVisible: boolean }>`
 	position: fixed;
-	bottom: 0;
+	bottom: -200px;
 	left: 0;
 	right: 0;
 	width: 100%;
 	padding: 1.4rem 2.4rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
-	z-index: 99;
+	z-index: 0;
+	opacity: 0;
+	transition: bottom 0.3s cubic-bezier(0.7, 0, 0.3, 1);
+
+	${({ $isVisible }) => $isVisible && 'bottom: 0; opacity: 1; z-index: 99'}
 `;
 
 const StyledNextBtn = styled.button`
@@ -277,10 +280,19 @@ class TourSlotsList extends TourSlotsListBase {
 	}
 
 	onNextBtnClick = () => {
-		// @ts-expect-error TS(2339): Property 'onSlotChange' does not exist on type 'Re... Remove this comment to see the full error message
-		const { filteredTime, onSlotChange } = this.props;
+		if (!this.props.highlightedTourId) {
+			return;
+		}
+
+		const { filteredTime, onSlotChange, id } = this.props as any;
 		const { tour } = (this as any).highlightedSlot;
 		const { id: tourId, variantId } = tour;
+		trackBookingFlowCTAClick({
+			drawerType: 'Seat Selection',
+			'CTA Type': 'Next',
+			tgid: id,
+		});
+
 		onSlotChange({ filteredTime, tourId, variantId });
 	};
 
@@ -314,12 +326,10 @@ class TourSlotsList extends TourSlotsListBase {
 						isAvailable={isAvailable}
 						{...tourSlotsProps}
 						onTourHighlight={(time: any) => {
-							// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-							onTourHover(tour.id, time);
+							onTourHover?.(tour.id, time);
 							this.scrollToSlot(index);
 						}}
 						pricing={pricing}
-						showChevron={!checkIfGrandPrixProduct(id)}
 					/>
 				);
 			},
@@ -327,9 +337,6 @@ class TourSlotsList extends TourSlotsListBase {
 	}
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
-		const { id } = this.props;
-
 		return (
 			<TourSlotsListWrapper
 				className={`tour-slots-list-wrapper ${
@@ -337,18 +344,16 @@ class TourSlotsList extends TourSlotsListBase {
 				}`}
 			>
 				{this.getTourSlotsComponents()}
-				<Conditional
-					if={
-						checkIfGrandPrixProduct(id) &&
-						!!this.props.highlightedTourId
-					}
+				<StyledNextBtnBottomBar
+					$isVisible={!!this.props.highlightedTourId}
 				>
-					<StyledNextBtnBottomBar>
-						<StyledNextBtn onClick={this.onNextBtnClick}>
-							{strings.NEXT}
-						</StyledNextBtn>
-					</StyledNextBtnBottomBar>
-				</Conditional>
+					<StyledNextBtn
+						onClick={this.onNextBtnClick}
+						aria-label={strings.NEXT}
+					>
+						{strings.NEXT}
+					</StyledNextBtn>
+				</StyledNextBtnBottomBar>
 			</TourSlotsListWrapper>
 		);
 	}

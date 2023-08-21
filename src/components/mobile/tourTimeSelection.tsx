@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
@@ -79,9 +80,10 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	};
 
 	componentDidMount() {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, router } = this.props;
 		const { id, selectedTime, language: lang, selectedDate } = booking;
 		const { inventoryMapByDateTime } = pricing;
+		const { tourId, time } = router?.query ?? {};
 		const availableTimeSlots = Object.keys(
 			inventoryMapByDateTime?.[selectedDate] ?? {},
 		);
@@ -100,6 +102,10 @@ class TourTimeSelection extends TourTimeSelectionBase {
 				...(selectedDate && { date: selectedDate }),
 			});
 			return;
+		}
+
+		if (!this.state.highlightedTourId && tourId) {
+			this.onTourHover(tourId, time);
 		}
 
 		this.sendAnalyticsEvent();
@@ -256,4 +262,4 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	}
 }
 
-export default withCookies(TourTimeSelection);
+export default withCookies(withRouter(TourTimeSelection as any));

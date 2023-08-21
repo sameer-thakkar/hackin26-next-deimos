@@ -271,7 +271,6 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 		trackBookingFlowCTAClick({
 			label: EN.NEXT,
 			tgid: tourGroupId,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 			flowType: getAnalyticsFlowType(product),
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});

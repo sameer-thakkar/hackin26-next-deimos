@@ -391,9 +391,7 @@ const TourDetailsSelection = ({
 								trackBookingFlowCTAClick({
 									label: EN.NEXT,
 									tgid: id,
-									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 									drawerType: MWEB_DRAWER_TYPES.PAX_DRAWER,
-									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 									flowType: getAnalyticsFlowType(product),
 									ranking: tourNumber,
 								});
