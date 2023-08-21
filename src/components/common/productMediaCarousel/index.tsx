@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
@@ -45,6 +45,7 @@ type Props = {
 	isCardActive: boolean;
 	priority?: boolean;
 	shouldDisablePointerEvents: boolean;
+	isTreatment?: boolean;
 };
 
 const dotsLimit = 5;
@@ -64,6 +65,7 @@ const ProductCardMediaCarousel = ({
 	isCardActive,
 	priority = false,
 	shouldDisablePointerEvents = false,
+	isTreatment,
 }: Props) => {
 	// Disable carousel for len(images) <= 2
 	const productImages = images.length <= 2 ? images.slice(0, 1) : images;
@@ -120,6 +122,19 @@ const ProductCardMediaCarousel = ({
 		}
 	};
 
+	const onArrowShadowClick = ({
+		event,
+		direction,
+	}: {
+		event: MouseEvent<HTMLDivElement>;
+		direction: 'left' | 'right';
+	}) => {
+		event?.stopPropagation();
+		direction === 'left'
+			? slider?.current?.prevSlide()
+			: slider?.current?.nextSlide();
+	};
+
 	useEffect(() => {
 		if (
 			isContainerOnScreen &&
@@ -163,7 +178,8 @@ const ProductCardMediaCarousel = ({
 							width={width}
 							height={height}
 							currentlyPlaying={
-								currentIndex === 0 && isCardActive
+								currentIndex === 0 &&
+								(isCardActive || !isTreatment)
 							}
 							eventTracking={true}
 							aria={{
@@ -217,8 +233,16 @@ const ProductCardMediaCarousel = ({
 				</PagintorContainer>
 			</Conditional>
 			<Conditional if={isDesktop && shouldShowCarousel}>
-				<LeftArrowShadow onClick={event => event.stopPropagation()} />
-				<RightArrowShadow onClick={event => event.stopPropagation()} />
+				<LeftArrowShadow
+					onClick={event =>
+						onArrowShadowClick({ event, direction: 'left' })
+					}
+				/>
+				<RightArrowShadow
+					onClick={event =>
+						onArrowShadowClick({ event, direction: 'right' })
+					}
+				/>
 			</Conditional>
 		</StyledContainer>
 	);

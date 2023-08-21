@@ -291,6 +291,7 @@ const ProductCardComponent = ({
 						height={204}
 						id={id}
 						priority={priority}
+						isTreatment={isTreatment}
 					/>
 				</ProductImage>
 				<ProductContent

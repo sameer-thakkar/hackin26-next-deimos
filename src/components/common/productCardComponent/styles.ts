@@ -46,9 +46,11 @@ export const ProductCard = styled.div<{
 	}
 
 	@media (min-width: 768px) {
+		top: 0;
+
 		&:hover {
-			transform: translateY(-0.3rem);
-			transition: transform 0.2s ease-in-out 0s;
+			top: -0.3rem;
+			transition: top 0.2s ease-in-out 0s;
 		}
 	}
 `;
