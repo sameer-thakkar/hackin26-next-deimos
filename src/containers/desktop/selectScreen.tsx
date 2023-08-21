@@ -46,6 +46,7 @@ import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
+	getFirstAvailableTour,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import {
@@ -277,32 +278,6 @@ const SelectScreen = ({
 
 	const isLtt = isLttShow(host);
 
-	const getFirstAvailableTour = () => {
-		const { inventoryMap, tourMap } = pricing;
-		let firstAvailableTour;
-		if (selectedDate) {
-			const inventoryByDate = inventoryMap?.[selectedDate];
-			Object.keys(inventoryByDate || {}).every(tourIdStr => {
-				const tourId = String(tourIdStr);
-				const inv = inventoryByDate[tourId];
-				const tour = tourMap?.[String(tourId)]?.[0];
-				const variantId = tour?.variantId;
-				const firstSlot = inv?.[0];
-
-				firstAvailableTour = {
-					id: tourId,
-					variantId,
-					isAvailable: true,
-					tour,
-					scheduleInventory: firstSlot,
-				};
-				return false;
-			});
-		} else {
-			return null;
-		}
-		return firstAvailableTour ?? null;
-	};
 	React.useEffect(() => {
 		if (isOpenDated) {
 			const checkoutMetadataRequestObject =
@@ -364,11 +339,14 @@ const SelectScreen = ({
 	};
 
 	const preSelectChoices = () => {
-		const firstAvailableTour = getFirstAvailableTour();
+		const firstAvailableTour = getFirstAvailableTour({
+			pricing,
+			selectedDate,
+		});
 		if (firstAvailableTour) {
 			const {
 				id: tourId,
-				tour: { variantId },
+				variantId ,
 				scheduleInventory: { startTime },
 			} = firstAvailableTour;
 			setBookingTour({ id: id, tourId: Number(tourId) });
@@ -502,7 +480,10 @@ const SelectScreen = ({
 			const { inventoryMap } = inventoryData;
 			const { tours, inventoryMapByTourDate } = pricing;
 			const hasSingleVariant = tours.length === 1;
-			const [firstTour] = tours;
+			const firstTour = getFirstAvailableTour({
+				pricing,
+				selectedDate,
+			});
 			const defaultInventory = getAvailableInventory(
 				{ date: selectedDate },
 				pricing,
@@ -576,7 +557,7 @@ const SelectScreen = ({
 	);
 	const isSingleDate = isSingleDateProduct(inventoryMap);
 	const hasSingleVariant = !isMultiVariantProduct(product);
-	const firstTour = tours?.[0];
+	const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 	let isMultiVariantSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);

@@ -30,7 +30,10 @@ import { timeComparator } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import {
+	getFirstAvailableTour,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
@@ -374,7 +377,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		}
 		if (!disableScroll) this.scrollToCenter();
 
-		const firstTour = tours?.[0];
+		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 		this.scrollToCenter();
 		const tourId = hasSingleVariant
 			? String(firstTour?.id)
@@ -568,7 +571,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			this.getTimeItemsToDisplay();
 		const hasSingleVariant = !isMultiVariantProduct(product);
 		const tour = hasSingleVariant
-			? tours?.[0]
+			? getFirstAvailableTour({ pricing, selectedDate })
 			: tourMap?.[selectedTourId?.toString()]?.[0];
 		const list = Object.keys(flexiToursTimeInventoryMap)
 			.map(timeSlot => {
@@ -751,16 +754,15 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			pricing,
 			product,
 		} = nextProps;
-		const { tours, tourMap } = pricing;
+		const { tourMap } = pricing;
 		const hasSingleVariant = !isMultiVariantProduct(product);
 		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
-		const firstTour = tours?.[0];
+		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 		const tourId = hasSingleVariant
 			? String(firstTour?.id)
 			: selectedTourId;
-
 		if (!selectedDate || !this.isSelectionAvailable(selectedDate, tourId)) {
 			return;
 		}

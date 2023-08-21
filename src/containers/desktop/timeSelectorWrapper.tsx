@@ -14,7 +14,10 @@ import { Chevron } from 'Assets/commonSvgs';
 import { timeComparator } from 'Utils/dateUtils';
 import { flatten } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import {
+	getFirstAvailableTour,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
 import { setBookingTime } from 'Actions/booking';
@@ -360,8 +363,8 @@ class TimeSelectorElement extends React.PureComponent<
 
 	getTimeSlotHTMLVerticalMode() {
 		const { product, pricing, booking } = this.props;
-		const { currency, tours } = pricing;
-		const { selectedTime } = booking;
+		const { currency } = pricing;
+		const { selectedTime, selectedDate } = booking;
 		const timeListItems = this.getTimeItemsToDisplay();
 		const hasSingleVariant = !isMultiVariantProduct(product);
 		return Object.keys(timeListItems)
@@ -373,7 +376,9 @@ class TimeSelectorElement extends React.PureComponent<
 					currency,
 				});
 				const inventory = hasSingleVariant ? invList?.[0] : null; // Since single tour
-				const tourObject = hasSingleVariant ? tours?.[0] : null;
+				const tourObject = hasSingleVariant
+					? getFirstAvailableTour({ pricing, selectedDate })
+					: null;
 				return this.getVerticalTimeListItem({
 					inventory,
 					timeSlot,

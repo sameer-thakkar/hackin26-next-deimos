@@ -1467,3 +1467,36 @@ export const getProductBoosters = ({
 		l2Booster,
 	};
 };
+
+export const getFirstAvailableTour = ({
+    pricing,
+    selectedDate,
+}: {
+    pricing: any;
+    selectedDate: string;
+}) => {
+    if (!selectedDate) return null;
+
+    const { inventoryMap, tourMap } = pricing;
+    const inventoryByDate = inventoryMap?.[selectedDate];
+
+    if (!inventoryByDate) return null;
+
+    for (const tourId in inventoryByDate) {
+        const inv = inventoryByDate[tourId];
+
+        if (inv?.length > 0) {
+            const tour = tourMap?.[tourId]?.[0];
+            const firstSlot = inv[0];
+
+            return {
+                ...tour,
+                id: tourId,
+                isAvailable: true,
+                scheduleInventory: firstSlot,
+            };
+        }
+    }
+
+    return null;
+};
