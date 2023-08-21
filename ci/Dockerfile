@@ -1,4 +1,4 @@
-FROM node:lts-alpine AS runner
+FROM node:18-alpine AS runner
 
 LABEL maintainer="Tarik <tarik@headout.com>"
 

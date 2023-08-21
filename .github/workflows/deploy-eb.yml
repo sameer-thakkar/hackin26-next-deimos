@@ -27,30 +27,31 @@ jobs:
           # Why this? No idea ¯_(ツ)_/¯
           # Refer - https://github.community/t/how-to-install-private-github-repository-via-npm-through-git-https-github-actions-workflow-ci/124302
           persist-credentials: false
-      - name: Cache node modules + NEXT cache
-        uses: actions/cache@v2
+      - name: Extract branch name
+        shell: bash
+        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+        id: extract_branch
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Cache node modules
+        uses: actions/cache@v3
         with:
           path: |
-            '**/node_modules'
-            ./.next/cache
-          key: ${{ runner.os }}-build-npm-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-build-npm-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+            ./node_modules
+          key: ${{ runner.os }}-nodejs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
       - name: Install Packages
         run: |
           git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
           yarn
       - name: Cache built NEXT
-        uses: actions/cache@v2
+        uses: actions/cache@v3
         with:
           path: |
-            ./.next
+            ./.next/
             ./public
-            ./node_modules
             ./.env.local
-          key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
+          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ steps.extract_branch.outputs.branch }}
       - name: Prepare version label
         run: |
           echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
@@ -81,22 +82,30 @@ jobs:
       APP_ENV: ${{ matrix.env }}
     steps:
       - uses: actions/checkout@v2
-      - name: Load from cache
-        uses: actions/cache@v2
+      - name: Extract branch name
+        shell: bash
+        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+      - name: restore node cache
+        uses: actions/cache@v3
         with:
           path: |
-            ./.next
-            ./public
             ./node_modules
+          key: ${{ runner.os }}-nodejs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
+      - name: restore next cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            ./.next/
+            ./public
             ./.env.local
-          key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
+          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ steps.extract_branch.outputs.branch }}
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v1
       - name: Cache Docker layers
         uses: actions/cache@v2
         with:
           path: /tmp/.buildx-cache
-          key: ${{ runner.os }}-buildx-${{ matrix.env }}-${{ github.sha }}
+          key: ${{ runner.os }}-buildx-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
           restore-keys: |
             ${{ runner.os }}-buildx-${{ matrix.env }}-
             ${{ runner.os }}-buildx-
