@@ -511,6 +511,8 @@ export const IT = {
 	CPPC_ENTER_PROMO: 'Inserisci il codice promozionale',
 	CPPC_COUPON_CODE_COPIES: 'Codice promozionale copiato!',
 	CPPC_COPY_CODE: 'COPIA IL CODICE',
+	COPY: 'COPIA',
+	COPIED: 'COPIATO',
 	CPPC_COPY_DISCOUNT_CODE: 'COPIA IL CODICE SCONTO',
 	CPPC_TAP_TO_CODE: 'TOCCA PER COPIARE',
 	CPPC_USE_CODE: {
@@ -1970,4 +1972,10 @@ export const IT = {
 	REVIEW_SECTION: {
 		HEADING: 'I nostri ospiti amano Headout',
 	},
+
+	USE_COUPON_CODE: 'USA IL CODICE DEL COUPON',
+	MINIMUM_10_OFF:
+		'A partire dal 10% di sconto se prenoti sull’app di Headout',
+	SCAN_ME: 'Codice',
+	BOOK_IN_APP: "Prenota nell'app",
 };

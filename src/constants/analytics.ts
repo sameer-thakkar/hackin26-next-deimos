@@ -140,6 +140,8 @@ export const ANALYTICS_PROPERTIES = {
 		TOAST_MSG: 'Toast Message',
 	},
 	LIVE_PRICING_ENABLED: 'Is Live Pricing Enabled',
+	APP_ONLY_DISCOUNT: 'App Only Discount',
+	PROMOCODE_DISPLAYED: 'Promocode Displayed',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -252,7 +254,14 @@ export const ANALYTICS_EVENTS = {
 		SCROLLED: 'Reviews Media Scrolled',
 		READ_MORE: 'Read More Clicked',
 	},
+	APP_DISCOUNT: {
+		POPUP_VIEWED: 'Experience Page Popup Viewed',
+		POPUP_CLOSED: 'Experience Page Popup Closed',
+		POPUP_CTA_CLICKED: 'Experience Page CTA Clicked',
+	},
 };
+
+//section names
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',
 	TOP_DESTINATIONS: 'Top Destinations',

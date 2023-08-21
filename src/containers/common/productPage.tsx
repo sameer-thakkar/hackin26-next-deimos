@@ -39,7 +39,11 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
+import {
+	APP_ONLY_DISCOUNTS_DATA,
+	HSID_DEFAULT_VALUE,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 type ProductPageElementsProps = {
@@ -119,6 +123,30 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 					...state,
 					showReviewsAfterCancellation,
 					isExperimentRecorded: true,
+				};
+			});
+		}
+	};
+
+	setPopupExperimentVariant = () => {
+		const { id, hsid } = this.props;
+		if (
+			id &&
+			!!APP_ONLY_DISCOUNTS_DATA[id] &&
+			hsid?.length &&
+			hsid !== HSID_DEFAULT_VALUE
+		) {
+			const showAppOnlyPopup =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.APP_ONLY_PRICING,
+					hsid,
+				) === VARIANTS.SHOW_APP_ONLY_PRICING;
+
+			this.setState(state => {
+				return {
+					...state,
+					showAppOnlyPopup,
+					isAppOnlyExperimentRecorded: true,
 				};
 			});
 		}

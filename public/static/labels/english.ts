@@ -536,6 +536,8 @@ export const EN = {
 	CPPC_ENTER_PROMO: 'Enter promo code',
 	CPPC_COUPON_CODE_COPIES: 'Coupon code copied!',
 	CPPC_COPY_CODE: 'COPY CODE',
+	COPY: 'Copy',
+	COPIED: 'Copied',
 	CPPC_COPY_DISCOUNT_CODE: 'COPY  DISCOUNT CODE',
 	CPPC_TAP_TO_CODE: 'TAP TO COPY',
 	CPPC_USE_CODE: {
@@ -2047,4 +2049,8 @@ export const EN = {
 	REVIEW_SECTION: {
 		HEADING: 'Millions love heading out with us',
 	},
+	USE_COUPON_CODE: 'Use Coupon Code',
+	MINIMUM_10_OFF: 'Minimum 10% off when you book on the Headout App',
+	SCAN_ME: 'Scan Me',
+	BOOK_IN_APP: 'Book in app',
 };

@@ -520,6 +520,8 @@ export const NL = {
 	CPPC_ENTER_PROMO: 'Voer de promotiecode in',
 	CPPC_COUPON_CODE_COPIES: 'Coupon code gekopieerd!',
 	CPPC_COPY_CODE: 'KOPIEER CODE',
+	COPY: 'KOPIËREN',
+	COPIED: 'GEKOPIEERD',
 	CPPC_COPY_DISCOUNT_CODE: 'KOPIEER KORTINGSCODE',
 	CPPC_TAP_TO_CODE: 'TIK OM TE KOPIËREN',
 	CPPC_USE_CODE: {
@@ -1934,4 +1936,8 @@ export const NL = {
 	REVIEW_SECTION: {
 		HEADING: 'Miljoenen zijn dol op Headout',
 	},
+	USE_COUPON_CODE: 'GEBRUIK KORTINGSCODE',
+	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',
+	SCAN_ME: 'Scan me',
+	BOOK_IN_APP: 'Boek in de app',
 };

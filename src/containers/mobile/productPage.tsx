@@ -16,6 +16,7 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
+import { PopupDrawer } from 'Components/common/appDiscountPopup';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/htmlSection';
@@ -84,6 +85,7 @@ import { updateUserAttributes } from 'Actions/user';
 import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	APP_ONLY_DISCOUNTS_DATA,
 	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -361,6 +363,8 @@ class ProductPageElements extends ProductPageBase {
 		showMoreReviewsClickCount: 0,
 		showReviewsAfterCancellation: false,
 		isExperimentRecorded: false,
+		isAppOnlyExperimentRecorded: false,
+		showAppOnlyPopup: false,
 	};
 
 	componentDidMount() {
@@ -373,6 +377,7 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		this.setReviewSectionPosition();
+		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
 
@@ -387,6 +392,13 @@ class ProductPageElements extends ProductPageBase {
 
 		if (hsid && hsid !== prevHsid && !this.state.isExperimentRecorded)
 			this.setReviewSectionPosition();
+
+		if (
+			hsid &&
+			hsid !== prevHsid &&
+			!this.state.isAppOnlyExperimentRecorded
+		)
+			this.setPopupExperimentVariant();
 	}
 
 	componentWillUnmount() {
@@ -1287,6 +1299,9 @@ class ProductPageElements extends ProductPageBase {
 							</OverlayFooterContainer>
 						</ContentOverlayWrapper>
 					</ContentOverlay>
+				</Conditional>
+				<Conditional if={this.state.showAppOnlyPopup}>
+					<PopupDrawer discountData={APP_ONLY_DISCOUNTS_DATA[id]} />
 				</Conditional>
 			</ProductPageWrapper>
 		);

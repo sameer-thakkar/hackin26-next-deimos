@@ -2135,3 +2135,50 @@ export const COLLECTIONS_LIMIT = {
 export const PRODUCT_LIST_LIMIT = {
 	DEFAULT: 30,
 };
+
+export const APP_ONLY_POPUP_STATE_KEY = 'APP_ONLY_POPUP_STATE_KEY';
+
+export type TDiscountData = {
+	id: string;
+	discountInPercentage: number;
+	deepLinkDweb: string;
+	deepLinkMweb: string;
+	qrLink: string;
+	couponCode: string;
+};
+export const APP_ONLY_DISCOUNTS_DATA: {
+	[k: string]: TDiscountData;
+} = {
+	1870: {
+		id: '1870',
+		discountInPercentage: 10,
+		deepLinkDweb: 'https://applink.headout.com/JMXU',
+		deepLinkMweb: 'https://applink.headout.com/wcJJ',
+		qrLink: 'https://cdn-imgix.headout.com/assets/images/qr-codes/1870.png',
+		couponCode: '10APP',
+	},
+	3989: {
+		id: '3989',
+		discountInPercentage: 10,
+		deepLinkDweb: 'https://applink.headout.com/5BcP',
+		deepLinkMweb: 'https://applink.headout.com/ZTHt',
+		qrLink: 'https://cdn-imgix.headout.com/assets/images/qr-codes/3989.png',
+		couponCode: '10APP',
+	},
+	1874: {
+		id: '1874',
+		discountInPercentage: 30,
+		deepLinkDweb: 'https://applink.headout.com/6d3S',
+		deepLinkMweb: 'https://applink.headout.com/pk7F',
+		qrLink: 'https://cdn-imgix.headout.com/assets/images/qr-codes/1874.png',
+		couponCode: 'APP30',
+	},
+	7372: {
+		id: '7372',
+		discountInPercentage: 10,
+		deepLinkDweb: 'https://applink.headout.com/Nr2y',
+		deepLinkMweb: 'https://applink.headout.com/obwy',
+		qrLink: 'https://cdn-imgix.headout.com/assets/images/qr-codes/7372.png',
+		couponCode: '10APP',
+	},
+};

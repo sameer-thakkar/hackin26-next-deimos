@@ -1,14 +1,23 @@
 import { MutableRefObject, useEffect } from 'react';
 
+type TOptions = {
+	onTouchEvent?: boolean;
+};
+
 const useCaptureClickOutside = (
 	elementRef: MutableRefObject<any>,
 	outsideClickHandler: any,
 	exceptionRefs: MutableRefObject<any>[] = [],
+	options?: TOptions,
 ) => {
 	useEffect(() => {
 		document.addEventListener('mousedown', handleClickOutside);
+		if (options?.onTouchEvent)
+			document.addEventListener('touchstart', handleClickOutside);
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
+			if (options?.onTouchEvent)
+				document.removeEventListener('touchstart', handleClickOutside);
 		};
 	});
 
