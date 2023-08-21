@@ -675,4 +675,4 @@ export const onEnterKeyPress = (
 };
 
 export const createSanitisedIdentifer = (str: string) =>
-	str.toUpperCase().replace(/ /g, '_').replace(/-/g, '_');
+	str?.toUpperCase()?.replace(/ /g, '_')?.replace(/-/g, '_');
