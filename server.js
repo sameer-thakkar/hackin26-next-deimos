@@ -12,6 +12,11 @@ promClient.collectDefaultMetrics({
 	register: registry,
 });
 
+const TIME = {
+	SECONDS_IN_DAY: 60 * 60 * 24,
+	SECONDS_IN_HOUR: 60 * 60,
+};
+
 const removeScripts = html => {
 	// Regular expression pattern to match script tags
 	const scriptTagPattern = /<script[\s\S]*?>[\s\S\n]*?<\/script>/gi;
@@ -150,6 +155,28 @@ app.prepare().then(() => {
 			}
 			originalEnd.call(res, data, encoding);
 		};
+		next();
+	});
+
+	server.use((req, res, next) => {
+		const isAPIRoute = /\/(fe)?api\//.test(req.path);
+		if (!isAPIRoute) {
+			const isBot = req.headers['x-bot'] === 'true';
+			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
+			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
+
+			if (isBot) {
+				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 2;
+			}
+
+			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
+			const sieCacheCtrl = `stale-if-error=${staleIfErrorTTL}`;
+
+			res.setHeader(
+				'Cache-Control',
+				`public, ${swrCacheCtrl}, ${sieCacheCtrl}`,
+			);
+		}
 		next();
 	});
 
