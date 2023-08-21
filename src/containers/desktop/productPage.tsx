@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -13,8 +13,8 @@ import ProductPageBase, {
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
 import BreadCrumb from 'Components/common/breadCrumb';
-import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HtmlSection from 'Components/common/htmlSection';
 import MapSection from 'Components/common/mapSection';
@@ -27,15 +27,18 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import VariantCardList from 'Components/common/variantCardList';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import NavigationButtons from 'Components/desktop/navigationButtons';
+import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
 import ProductOverview from 'Components/desktop/productOverview';
 import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import VideoCarousel from 'Components/desktop/videoCarousel';
-import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	getExperiencePageEventCommonProperties,
 	sendVariableToDataLayer,
@@ -46,9 +49,7 @@ import {
 	isTourGroupOpenDated,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
-import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
-import { getAccordionIndex } from 'Utils/gen';
+import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -82,9 +83,6 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const TopAttractionCarousel = dynamic(
-	() => import('Components/desktop/topAttractionCarousel'),
-);
 const OperatingHoursTable = dynamic(
 	() => import('Components/desktop/operatingHoursTable'),
 	{ ssr: true },
@@ -150,6 +148,14 @@ const SimilarProductsListWrapper = styled.div`
 
 const FeedSectionContainer = styled.div`
 	margin: 7.2rem 0;
+
+	.top-attracions-section-container {
+		padding: 0;
+
+		.cities-list-v2-scroll-wrapper {
+			margin-bottom: 0;
+		}
+	}
 `;
 
 const VariantListHeading = styled.h2`
@@ -498,8 +504,6 @@ class ProductPageElements extends ProductPageBase {
 			variantId,
 			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
 			collectionIds,
-			// @ts-expect-error TS(2339): Property 'nearByCityCodes' does not exist on type ... Remove this comment to see the full error message
-			nearByCityCodes,
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
 		} = this.props;
@@ -524,7 +528,6 @@ class ProductPageElements extends ProductPageBase {
 			allTags,
 			variants,
 			topReviews,
-			hasFreeCancellation,
 			imageUploads = [],
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
@@ -950,43 +953,19 @@ class ProductPageElements extends ProductPageBase {
 
 					<Conditional if={similarProductIds?.length}>
 						<FeedSectionContainer>
-							<SimilarProductsListWrapper>
-								<FeedSectionHeader
-									headingType='h2'
-									title={strings.SIMILAR_EXPERIENCES}
-								/>
-								<ProductCardList
-									productIds={similarProductIds}
-									showCityName={false}
-									elementsToShow={4}
-									elementsToSlide={2}
-								/>
-							</SimilarProductsListWrapper>
+							<SimilarProductList
+								similarProductIds={similarProductIds}
+							/>
 						</FeedSectionContainer>
 					</Conditional>
 
 					<Conditional if={showTopAttractions}>
 						<FeedSectionContainer>
-							<FeedSectionHeader
-								headingType='h2'
-								title={strings.formatString(
-									strings.TOP_ATTRACTION.CITY,
-									cityDisplayName,
-								)}
-							>
-								<ViewAllLink
-									to={getAllPlacesToVisitURL({
-										cityCode,
-										lang,
-									})}
-									text={strings.CMN_SEE_ALL}
-								/>
-							</FeedSectionHeader>
-							<TopAttractionCarousel
+							<TopAttractionSection
+								cityName={cityDisplayName}
 								lang={lang}
 								cityCode={cityCode}
-								currentCollectionId={primaryCollectionId}
-								showPrice={false}
+								hasTransparentBackground
 							/>
 						</FeedSectionContainer>
 					</Conditional>
@@ -1002,20 +981,7 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</Conditional>
 					<FeedSectionContainer>
-						<FeedSectionHeader
-							headingType={'h2'}
-							title={strings.NEARBY_CITIES_TO_EXPLORE}
-						>
-							<ViewAllLink
-								href={getCitiesHref(lang)}
-								to={getCitiesUrl(lang)}
-							/>
-						</FeedSectionHeader>
-						<CityCardList
-							paramLang={lang}
-							preCalculatedCityCodes={nearByCityCodes}
-							isNearByCitiesSection
-						/>
+						<NearByCitiesCarousel />
 					</FeedSectionContainer>
 				</ProductPageWrapper>
 
@@ -1032,6 +998,44 @@ class ProductPageElements extends ProductPageBase {
 		);
 	}
 }
+
+const SimilarProductList = ({
+	similarProductIds,
+}: {
+	similarProductIds: number[];
+}) => {
+	const productCarouselRef = useRef<SwiperRefActions>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
+	return (
+		<SimilarProductsListWrapper>
+			<FeedSectionHeader
+				headingType='h2'
+				title={strings.SIMILAR_EXPERIENCES}
+			>
+				<Conditional if={similarProductIds?.length > 4}>
+					<NavigationButtons
+						showLeftArrow={showLeftArrow}
+						showRightArrow={showRightArrow}
+						prevSlide={productCarouselRef.current?.prevSlide}
+						nextSlide={productCarouselRef.current?.nextSlide}
+					/>
+				</Conditional>
+			</FeedSectionHeader>
+			<ProductCardList
+				productIds={similarProductIds}
+				showCityName={false}
+				elementsToShow={4}
+				elementsToSlide={2}
+				productCarouselRef={productCarouselRef}
+				onSlideChanged={onSlideChanged}
+				parentIdentifier={createSanitisedIdentifer(
+					strings.SIMILAR_EXPERIENCES,
+				)}
+			/>
+		</SimilarProductsListWrapper>
+	);
+};
 
 const ProductPage = connectProductPage(ProductPageElements);
 

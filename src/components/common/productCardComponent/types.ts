@@ -1,3 +1,5 @@
+import { RefObject } from 'react';
+
 import { CollectionVideo } from 'Containers/mobile/collectionsPage';
 
 export type Props = {
@@ -15,4 +17,14 @@ export type Props = {
 	video?: CollectionVideo;
 	cardIndex?: number;
 	carousel?: boolean;
+	productCardRef?: RefObject<HTMLDivElement>;
+	isProductCardActive?: boolean;
+	isCardInCarousel?: boolean;
+	isParentVisible?: boolean;
+	parentIdentifier?: string;
+	updateActiveProductCard?: (activeCardIdentifier: string | null) => void;
+	updateProductCardQueue?: (
+		productCardUniqueIdentifier: string | null,
+	) => void;
+	productCardMediaExperiemntVariant?: string | null;
 };

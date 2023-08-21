@@ -49,6 +49,7 @@ import {
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
 import { getLocalTimezone } from 'Utils/dateUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import { read, write } from 'Utils/localStorageUtils';
 import {
 	getCancellationPolicyContent,
@@ -708,6 +709,9 @@ class ConfirmationPage extends React.Component<Props, State> {
 		<ProductCardList
 			productIds={(this.props as any).trendingProductIds}
 			showCityName={false}
+			parentIdentifier={createSanitisedIdentifer(
+				strings.DPCP_HANDPICK_ACTIVIY.title,
+			)}
 		/>
 	);
 

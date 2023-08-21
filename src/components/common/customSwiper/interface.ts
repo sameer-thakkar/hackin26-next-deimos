@@ -10,6 +10,7 @@ export type SwiperSlideChangedCbProps = {
 	index: number;
 	isLeftArrowEnabled: boolean;
 	isRightArrowEnabled: boolean;
+	isScrollCustom?: boolean | null;
 };
 
 export type SwiperProps = {
@@ -37,6 +38,8 @@ export type SwiperProps = {
 	nextPrevControlPosY?: string | undefined;
 	swiperRef?: MutableRefObject<SwiperRefActions | null>;
 	children: React.ReactNode[];
+	beforeChangeCallback?: (index: number) => void;
+	allowLoopOnMobile?: boolean;
 };
 
 export type SwiperIndexRange = {

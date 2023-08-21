@@ -1,13 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+import Conditional from 'Components/common/conditional';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import LateralCarousel from 'Components/common/lateralCarousel';
+import LateralCarousel, {
+	CarouselRefActions,
+} from 'Components/common/lateralCarousel';
 import ProductCardComponent from 'Components/common/productCardComponent';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCurrentCityCode,
 	getProductCard,
@@ -43,6 +49,9 @@ const RecentlyViewedListWrapper = ({
 	fetchProductIdListFromLocal,
 	productIds,
 }: Props) => {
+	const recentlyViewedCarouselRef = useRef<CarouselRefActions>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
 	useEffect(() => {
 		fetchProductIdListFromLocal(currentCityCode);
 	}, [currentCityCode, fetchProductIdListFromLocal]);
@@ -52,6 +61,7 @@ const RecentlyViewedListWrapper = ({
 	const settings = {
 		elementsToSlide: elementsToSlide ? elementsToSlide : elementsToShow - 1,
 		elementsToShow,
+		hidePrevNextArrows: true,
 	};
 
 	return (
@@ -59,9 +69,22 @@ const RecentlyViewedListWrapper = ({
 			<FeedSectionHeader
 				onScrollIntoView={onScrollIntoView}
 				title={title}
-			/>
+			>
+				<Conditional if={productIds.length > elementsToShow}>
+					<NavigationButtons
+						showLeftArrow={showLeftArrow}
+						showRightArrow={showRightArrow}
+						prevSlide={recentlyViewedCarouselRef.current?.prevSlide}
+						nextSlide={recentlyViewedCarouselRef.current?.nextSlide}
+					/>
+				</Conditional>
+			</FeedSectionHeader>
 			<ListWrapper>
-				<LateralCarousel {...settings}>
+				<LateralCarousel
+					carouselRef={recentlyViewedCarouselRef}
+					onSlideChanged={onSlideChanged}
+					{...settings}
+				>
 					{productIds.map((id, index) => {
 						const cardClassNames = classNames({
 							'product-card-v2': id,
@@ -76,6 +99,9 @@ const RecentlyViewedListWrapper = ({
 								id={id}
 								className={cardClassNames}
 								isRecentlyViewed
+								parentIdentifier={createSanitisedIdentifer(
+									title,
+								)}
 							/>
 						) : (
 							<DummyProductCard

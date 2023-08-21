@@ -1,16 +1,26 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardList from 'Components/common/productCardList';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const HeaderLeftContainer = styled.div`
+	display: flex;
+	align-items: center;
+`;
 
 const ExpandedCategoryViewElements = ({
 	lang,
@@ -18,6 +28,9 @@ const ExpandedCategoryViewElements = ({
 	section,
 	onScrollIntoView,
 }: any) => {
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+	const productCarouselRef = useRef<SwiperRefActions>(null);
+
 	const { title, urlSlugs, tourGroups } = section;
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const productIds = tourGroups.map(({ id }) => id);
@@ -37,6 +50,7 @@ const ExpandedCategoryViewElements = ({
 				cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
 		  }`
 		: '';
+
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
 			<FeedSectionHeader
@@ -44,13 +58,24 @@ const ExpandedCategoryViewElements = ({
 				onScrollIntoView={onScrollIntoView}
 			>
 				<Conditional if={productIds.length > 4}>
-					<ViewAllLink to={categoryUrlAsPath} />
+					<HeaderLeftContainer>
+						<ViewAllLink to={categoryUrlAsPath} />
+						<NavigationButtons
+							showLeftArrow={showLeftArrow}
+							showRightArrow={showRightArrow}
+							prevSlide={productCarouselRef.current?.prevSlide}
+							nextSlide={productCarouselRef.current?.nextSlide}
+						/>
+					</HeaderLeftContainer>
 				</Conditional>
 			</FeedSectionHeader>
 			<ProductCardList
 				productIds={productIds}
 				showCityName={false}
 				renderImagesInServer={true}
+				productCarouselRef={productCarouselRef}
+				onSlideChanged={onSlideChanged}
+				parentIdentifier={createSanitisedIdentifer(constructorId)}
 			/>
 		</div>
 	);

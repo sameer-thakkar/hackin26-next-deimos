@@ -35,13 +35,11 @@ export const ProductCard = styled.div<{
 	@media (max-width: 768px) {
 		margin: ${props => ((props as any).isProductPage ? '0 1.6rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
-			fullWidthCards && isTopPicks
-				? 'calc(100vw - 5rem)'
-				: fullWidthCards
+			fullWidthCards || isTopPicks
 				? 'calc(100vw - 4.8rem)'
 				: isComparisonTable
 				? '38.4rem'
-				: '27rem'};
+				: '27.2rem'};
 
 		${({ verticalGapBetweenCard }) =>
 			verticalGapBetweenCard && `margin-bottom: 3.2rem;`};
@@ -77,6 +75,7 @@ export const ProductImage = styled.div<{
 	isTopPicks?: boolean;
 	isComparisonTable?: boolean;
 	$isPinnedCard?: boolean;
+	$fullWidthCards?: boolean;
 }>`
 	overflow: hidden;
 	isolation: isolate;
@@ -92,7 +91,14 @@ export const ProductImage = styled.div<{
 
 	min-height: ${({ isComparisonTable }) =>
 		isComparisonTable ? '24rem' : '17.6rem'};
-	width: 100%;
+	width: ${({ isComparisonTable, $fullWidthCards, isTopPicks }) =>
+		$fullWidthCards && isTopPicks
+			? 'calc(100vw - 3.4rem)'
+			: $fullWidthCards
+			? 'calc(100vw - 4rem)'
+			: isComparisonTable
+			? '38.4rem'
+			: '28.2rem'};
 	position: relative;
 
 	img {
@@ -104,6 +110,12 @@ export const ProductImage = styled.div<{
 	}
 
 	@media (max-width: 768px) {
+		width: ${({ isComparisonTable, $fullWidthCards, isTopPicks }) =>
+			$fullWidthCards || isTopPicks
+				? 'calc(100vw - 4.8rem)'
+				: isComparisonTable
+				? '38.4rem'
+				: '27.2rem'};
 		min-height: ${({ $isPinnedCard }) =>
 			$isPinnedCard ? '20.4rem' : '16.8rem'};
 	}

@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import {
+	CarouselRefActions,
+	LateralCarouselRef,
+} from 'Components/common/lateralCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCloseByCityCodes } from 'Utils/stateUtils';
@@ -56,12 +62,41 @@ type CitiesPageProps = {
 	};
 };
 
+const CityCarouselNavigationButtons = ({
+	cityCodes,
+	carouselRef,
+	swiperProps,
+}: {
+	cityCodes: string[];
+	carouselRef: LateralCarouselRef;
+	swiperProps: ReturnType<typeof useSwiperArrows>;
+}) => {
+	return (
+		<Conditional if={cityCodes.length > 6}>
+			<NavigationButtons
+				showLeftArrow={swiperProps.showLeftArrow}
+				showRightArrow={swiperProps.showRightArrow}
+				prevSlide={carouselRef.current?.prevSlide}
+				nextSlide={carouselRef.current?.nextSlide}
+			/>
+		</Conditional>
+	);
+};
+
 const CitiesPage: React.FC<CitiesPageProps> = ({ lang, helmetFunctions }) => {
+	const recentSearchCarouselRef = useRef<CarouselRefActions>(null);
+	const closeByCarouselRef = useRef<CarouselRefActions>(null);
+
+	const recentSearchSwiperProps = useSwiperArrows();
+	const closeBySwiperProps = useSwiperArrows();
+
 	const closeByCityCodes = useSelector<RootStateOrAny, string[]>(state =>
 		getCloseByCityCodes(state),
 	);
 	const showTopDestinations = closeByCityCodes && closeByCityCodes.length;
-	const recentCitySearches = getRecentCitiesFromLocalStore(5);
+	const recentCitySearches = getRecentCitiesFromLocalStore(5)?.filter(
+		(cityCode: string) => !!cityCode,
+	);
 	const showRecentSearchesCarousel =
 		recentCitySearches && recentCitySearches.length;
 
@@ -74,11 +109,21 @@ const CitiesPage: React.FC<CitiesPageProps> = ({ lang, helmetFunctions }) => {
 					<div className='core-column-container'>
 						<FeedSectionHeader
 							title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
-						/>
+						>
+							<CityCarouselNavigationButtons
+								cityCodes={recentCitySearches}
+								carouselRef={recentSearchCarouselRef}
+								swiperProps={recentSearchSwiperProps}
+							/>
+						</FeedSectionHeader>
 						<CityCardList
 							renderImagesInServer={true}
 							preCalculatedCityCodes={recentCitySearches}
 							paramLang={lang}
+							citiesCarouselRef={recentSearchCarouselRef}
+							onSlideChanged={
+								recentSearchSwiperProps.onSlideChanged
+							}
 						/>
 					</div>
 				</Conditional>
@@ -86,11 +131,19 @@ const CitiesPage: React.FC<CitiesPageProps> = ({ lang, helmetFunctions }) => {
 					<div className='core-column-container'>
 						<FeedSectionHeader
 							title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
-						/>
+						>
+							<CityCarouselNavigationButtons
+								cityCodes={closeByCityCodes}
+								carouselRef={closeByCarouselRef}
+								swiperProps={closeBySwiperProps}
+							/>
+						</FeedSectionHeader>
 						<CityCardList
 							renderImagesInServer={true}
 							preCalculatedCityCodes={closeByCityCodes}
 							paramLang={lang}
+							citiesCarouselRef={closeByCarouselRef}
+							onSlideChanged={closeBySwiperProps.onSlideChanged}
 						/>
 					</div>
 				</Conditional>

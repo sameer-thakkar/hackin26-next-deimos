@@ -17,7 +17,9 @@ interface Props {
 	activeSlideTimer?: number;
 }
 
-const PaginatorWrapper = styled.ul<Pick<Props, 'rtl' | 'isOverlay' | 'bottom'>>`
+export const PaginatorWrapper = styled.ul<
+	Pick<Props, 'rtl' | 'isOverlay' | 'bottom'>
+>`
 	bottom: ${props => props.bottom}rem;
 	left: 0;
 	right: 0;
@@ -34,6 +36,8 @@ interface PaginatorButtonProps extends ComponentPropsWithoutRef<'li'> {
 	dotSize: number;
 	tabSize: number;
 	activeSlideTimer?: number;
+	$hasWhiteBackground?: boolean;
+	$shouldScaleDown?: boolean;
 }
 
 const progressAnimation = keyframes`
@@ -44,7 +48,7 @@ const progressAnimation = keyframes`
 		width: 100%;
 	}
 `;
-const PaginatorDot = styled.li<PaginatorButtonProps>`
+export const PaginatorDot = styled.li<PaginatorButtonProps>`
 	position: relative;
 	overflow: hidden;
 	isolation: isolate;
@@ -52,11 +56,15 @@ const PaginatorDot = styled.li<PaginatorButtonProps>`
 	width: ${({ isActive, dotSize, tabSize }) =>
 		isActive ? tabSize : dotSize}rem;
 	height: ${({ dotSize }) => dotSize}rem;
-	background-color: ${colors.WHITE}80;
+	background-color: ${({ $hasWhiteBackground }) =>
+		$hasWhiteBackground ? colors.WHITE : `${colors.WHITE}80`};
 	transition: width 0.5s ease;
 	border-radius: ${({ dotSize }) => dotSize}rem;
 	margin: 0 0.3rem;
 	cursor: pointer;
+	flex-shrink: 0;
+	${({ $shouldScaleDown }) => $shouldScaleDown && `transform: scale(0.8);`}
+
 	span {
 		display: ${props =>
 			props.activeSlideTimer && props.isActive ? 'inline-block' : 'none'};

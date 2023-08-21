@@ -10,18 +10,21 @@ import withCookies from 'HOC/withCookies';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { getDecodedUrlSlugs, isBlogSupportedLang } from 'Utils/gen';
+import {
+	createSanitisedIdentifer,
+	getDecodedUrlSlugs,
+	isBlogSupportedLang,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBlogsByCategoryId,
@@ -56,8 +59,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const TopAttractionCarousel = dynamic(
-	() => import('Components/desktop/topAttractionCarousel'),
+const PopularAttractionSection = dynamic(
+	() => import('Containers/desktop/popularAttractionsSection'),
 );
 const ProductCardGrid = dynamic(
 	() => import('Components/common/productCardGrid'),
@@ -65,8 +68,6 @@ const ProductCardGrid = dynamic(
 const ProductsNotFound = dynamic(
 	() => import('Components/desktop/productsNotFound'),
 );
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -113,14 +114,6 @@ const CategoryNameContainer = styled.div`
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-	}
-`;
-
-const TopAttractionsWrapper = styled.div`
-	margin-top: 4.8rem;
-
-	.top-attractions-heading {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
 
@@ -311,18 +304,11 @@ const CategoryPageElements = ({
 						</Conditional>
 
 						<Conditional if={collectionIds?.length >= 3}>
-							<TopAttractionsWrapper>
-								<LH2 className='top-attractions-heading'>
-									{strings.POPULAR_THINGS_TO_DO}
-								</LH2>
-								<TopAttractionCarousel
-									lang={lang}
-									cityCode={cityCode}
-									categoryId={categoryId}
-									subCategoryId={subCategoryId}
-									isCategoryPage
-								/>
-							</TopAttractionsWrapper>
+							<PopularAttractionSection
+								collectionIds={collectionIds}
+								categoryId={categoryId}
+								subCategoryId={subCategoryId}
+							/>
 						</Conditional>
 						<LH2 className='top-experiences-heading'>
 							{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
@@ -381,6 +367,9 @@ const CategoryPageElements = ({
 									}
 									setPageSortingParams={setPageSortingParams}
 									totalItems={totalItems}
+									parentIdentifier={createSanitisedIdentifer(
+										`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${name}`,
+									)}
 								/>
 							)}
 						</div>
@@ -409,21 +398,7 @@ const CategoryPageElements = ({
 
 				<Conditional if={showNearbyCities}>
 					<FeedSectionContainer>
-						<FeedSectionHeader
-							headingType={'h2'}
-							title={strings.NEARBY_CITIES_TO_EXPLORE}
-						>
-							<ViewAllLink
-								// @ts-expect-error TS(2322): Type '{ href: string; to: string; }' is not assign... Remove this comment to see the full error message
-								href={getCitiesHref(lang)}
-								to={getCitiesUrl(lang)}
-							/>
-						</FeedSectionHeader>
-						<CityCardList
-							paramLang={lang}
-							preCalculatedCityCodes={nearByCityCodes}
-							isNearByCitiesSection
-						/>
+						<NearByCitiesCarousel />
 					</FeedSectionContainer>
 				</Conditional>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}

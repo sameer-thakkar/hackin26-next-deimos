@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
@@ -7,24 +7,26 @@ import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
 
+import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
+
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import WishlistModal from 'Components/desktop/wishlistModal';
 
-import {
-	getExitIntentConfiguration,
-	trackEvent,
-	trackSectionViews,
-} from 'Utils/analytics';
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { getExitIntentConfiguration, trackSectionViews } from 'Utils/analytics';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	mapDispatchToProps,
@@ -68,72 +70,68 @@ type HomePageProps = {
 	cookies?: any;
 	host?: string;
 	countryCode?: string;
+	headoutPicksProductIds: number[];
+	location?: any;
+	helmetFunctions?: any;
+	setFetchNearbyCities?: any;
 };
 
-class HomePage extends React.Component<HomePageProps> {
-	componentDidMount() {
+const HomePage = ({
+	inTransition,
+	headoutPicksProductIds,
+	location,
+	helmetFunctions,
+	setFetchNearbyCities,
+}: HomePageProps) => {
+	const headoutPicksCarouselRef = useRef<SwiperRefActions>(null);
+	const citiesCarouselRef = useRef<SwiperRefActions>(null);
+
+	const headoutPicksSwiperProps = useSwiperArrows();
+	const citiesSwiperProps = useSwiperArrows();
+
+	useEffect(() => {
 		sendHomePageViewEvent();
-		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-		exitIntentDetector(false, getExitIntentConfiguration({}));
-	}
+		exitIntentDetector(false, getExitIntentConfiguration());
+	}, []);
 
-	trackBannerClick = () => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.HOME_PAGE.BANNER_CLICKED,
-		});
-	};
+	if (inTransition) return null;
 
-	render() {
-		const {
-			inTransition,
-			// @ts-expect-error TS(2339): Property 'headoutPicksProductIds' does not exist o... Remove this comment to see the full error message
-			headoutPicksProductIds,
-			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
-			location,
-			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
-			helmetFunctions,
+	const { query } = location;
+	const { lang } = query;
 
-			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
-			setFetchNearbyCities,
-		} = this.props;
-
-		if (inTransition) return null;
-
-		const { query } = location;
-		const { lang } = query;
-
-		return (
-			<div className='feed-page-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				<StaticBanner
-					banner={BANNER_HOMEPAGE}
-					searchBarProps={{
-						searchLocation: SEARCH_LOCATION.LEFT,
-						location,
-						setFetchNearbyCities,
-						autoScrollOnFocus: true,
-					}}
-				/>
-				<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
-				<WhyHeadoutSection />
-				<SpaceBlock space={6.4} />
-				<RecentlyViewedProductList
-					lang={lang}
-					className='home-page'
+	return (
+		<div className='feed-page-wrapper'>
+			<HelmetUtilities {...helmetFunctions} />
+			<StaticBanner
+				banner={BANNER_HOMEPAGE}
+				searchBarProps={{
+					searchLocation: SEARCH_LOCATION.LEFT,
+					location,
+					setFetchNearbyCities,
+					autoScrollOnFocus: true,
+				}}
+			/>
+			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
+			<WhyHeadoutSection />
+			<SpaceBlock space={6.4} />
+			<RecentlyViewedProductList
+				lang={lang}
+				className='home-page'
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+					HOME_PAGE.RECENTLY_VIEWED,
+				)}
+				title={strings.CTP_CFP_RECENTLY_CHECKED}
+			/>
+			<div className='core-column-container'>
+				<FeedSectionHeader
+					title={strings.HOME_PAGE.CITIES_HEADING}
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.RECENTLY_VIEWED,
+						HOME_PAGE.TOP_DESTINATIONS,
 					)}
-					title={strings.CTP_CFP_RECENTLY_CHECKED}
-				/>
-				<div className='core-column-container'>
-					<FeedSectionHeader
-						title={strings.HOME_PAGE.CITIES_HEADING}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.TOP_DESTINATIONS,
-						)}
-					>
+				>
+					<SectionHeaderRightContainer>
 						<ViewAllLink
 							href={`${
 								lang && lang !== 'en' ? `/[lang]` : ''
@@ -142,69 +140,89 @@ class HomePage extends React.Component<HomePageProps> {
 								lang && lang !== 'en' ? `/${lang}` : ''
 							}/cities`}
 						/>
-					</FeedSectionHeader>
-					<CityCardList
-						renderImagesInServer
-						isHomePage
-						paramLang={lang}
-					/>
-				</div>
-				<div className='core-column-container'>
-					<FeedSectionHeader
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.TOP_RECOMMENDATIONS,
-						)}
-						title={strings.CTP_CFP_HEADOUT_PICKS.title}
-					/>
-					<ProductCardList
-						productIds={headoutPicksProductIds}
-						showCityName
-					/>
-				</div>
-				<TopAttractionSection
-					lang={lang}
-					isGlobalHomePage
-					cityCode={GLOBAL_CITY_CODE}
+						<NavigationButtons
+							showLeftArrow={citiesSwiperProps.showLeftArrow}
+							showRightArrow={citiesSwiperProps.showRightArrow}
+							prevSlide={citiesCarouselRef.current?.prevSlide}
+							nextSlide={citiesCarouselRef.current?.nextSlide}
+						/>
+					</SectionHeaderRightContainer>
+				</FeedSectionHeader>
+				<CityCardList
+					renderImagesInServer
 					isHomePage
+					paramLang={lang}
+					citiesCarouselRef={citiesCarouselRef}
+					onSlideChanged={citiesSwiperProps.onSlideChanged}
+				/>
+			</div>
+			<div className='core-column-container'>
+				<FeedSectionHeader
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
+						HOME_PAGE.TOP_RECOMMENDATIONS,
 					)}
-				/>
-				<Conditional if={!lang || lang === 'en'}>
-					<ReviewsSection
-						lang={lang}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.REVIEWS,
-						)}
+					title={strings.CTP_CFP_HEADOUT_PICKS.title}
+				>
+					<NavigationButtons
+						showLeftArrow={headoutPicksSwiperProps.showLeftArrow}
+						showRightArrow={headoutPicksSwiperProps.showRightArrow}
+						prevSlide={headoutPicksCarouselRef.current?.prevSlide}
+						nextSlide={headoutPicksCarouselRef.current?.nextSlide}
 					/>
-				</Conditional>
-				<PartnersSection
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.BEST_PARTNERS,
+				</FeedSectionHeader>
+				<ProductCardList
+					productIds={headoutPicksProductIds}
+					showCityName
+					productCarouselRef={headoutPicksCarouselRef}
+					onSlideChanged={headoutPicksSwiperProps.onSlideChanged}
+					parentIdentifier={createSanitisedIdentifer(
+						strings.CTP_CFP_HEADOUT_PICKS.title,
 					)}
 				/>
-				<ThingsToDoSection
-					// @ts-expect-error TS(2322): Type '{ isGlobalHomePage: true; cityCode: string; ... Remove this comment to see the full error message
-					isGlobalHomePage
-					cityCode={GLOBAL_CITY_CODE}
+			</div>
+			<TopAttractionSection
+				lang={lang}
+				isGlobalHomePage
+				cityCode={GLOBAL_CITY_CODE}
+				isHomePage
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+					HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
+				)}
+			/>
+			<Conditional if={!lang || lang === 'en'}>
+				<ReviewsSection
 					lang={lang}
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.BROWSE_BY_THEMES,
+						HOME_PAGE.REVIEWS,
 					)}
 				/>
-				<SpaceBlock space={6} />
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<DownloadAppSection isMid={true} />
-				<WishlistModal />
-			</div>
-		);
-	}
-}
+			</Conditional>
+			<PartnersSection
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+					HOME_PAGE.BEST_PARTNERS,
+				)}
+			/>
+			<ThingsToDoSection
+				// @ts-expect-error TS(2322): Type '{ isGlobalHomePage: true; cityCode: string; ... Remove this comment to see the full error message
+				isGlobalHomePage
+				cityCode={GLOBAL_CITY_CODE}
+				lang={lang}
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+					HOME_PAGE.BROWSE_BY_THEMES,
+				)}
+			/>
+			<SpaceBlock space={6} />
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
+			<DownloadAppSection isMid={true} />
+			<WishlistModal />
+		</div>
+	);
+};
 
 const connectPage = connect(mapStateToProps, mapDispatchToProps);
 

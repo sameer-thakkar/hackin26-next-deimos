@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { MutableRefObject } from 'react';
 import styled from 'styled-components';
 
+import { Swiper } from 'Components/common/customSwiper';
+import {
+	SwiperRefActions,
+	SwiperSlideChangedCbProps,
+} from 'Components/common/customSwiper/interface';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import ProductCardComponent from 'Components/common/productCardComponent';
-
-import { Swiper } from './customSwiper';
 
 const ListWrapper = styled.div`
 	width: calc(100% + 2.4rem);
@@ -15,22 +18,25 @@ const ListWrapper = styled.div`
 `;
 
 type OwnProps = {
+	productIds: any[];
 	showCityName?: boolean;
 	renderImagesInServer?: boolean;
 	elementsToShow?: number;
 	elementsToSlide?: number;
+	productCarouselRef?: MutableRefObject<SwiperRefActions | null>;
+	onSlideChanged?: (args: Omit<SwiperSlideChangedCbProps, 'index'>) => void;
+	parentIdentifier: string;
 };
 
-// @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
-type Props = OwnProps & typeof ProductCardList.defaultProps;
-
-// @ts-expect-error TS(7022): 'ProductCardList' implicitly has type 'any' becaus... Remove this comment to see the full error message
 const ProductCardList = ({
 	productIds = [],
 	elementsToShow = 4,
 	elementsToSlide = 4,
 	showCityName,
-}: Props) => {
+	productCarouselRef,
+	onSlideChanged,
+	parentIdentifier = 'product-card-list',
+}: OwnProps) => {
 	const cardClassName = productIds.length
 		? 'product-card-v2'
 		: 'dummy-product-card';
@@ -46,6 +52,7 @@ const ProductCardList = ({
 				isProductPage={true}
 				key={productId}
 				cardIndex={index}
+				parentIdentifier={parentIdentifier}
 			/>
 		);
 	});
@@ -59,23 +66,18 @@ const ProductCardList = ({
 	return (
 		<ListWrapper>
 			<Swiper
-				nextPrevControls='show'
+				swiperRef={productCarouselRef}
+				nextPrevControls={
+					productCarouselRef && onSlideChanged ? 'hide' : 'show'
+				}
 				slidesToShow={elementsToShow}
 				slidesToScrollBy={elementsToSlide || elementsToShow - 1}
-				nextPrevControlPosX='-0.6rem'
-				nextPrevControlPosY='10rem'
+				onSlideChanged={onSlideChanged}
 			>
 				{productCardComponents}
 			</Swiper>
 		</ListWrapper>
 	);
-};
-
-ProductCardList.defaultProps = {
-	productIds: [],
-	renderImagesInServer: false,
-	elementsToShow: 4,
-	elementsToSlide: 4,
 };
 
 export default ProductCardList;

@@ -1,13 +1,18 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import BlogCard from 'Components/common/blogCard';
-import LateralCarousel from 'Components/common/lateralCarousel';
+import Conditional from 'Components/common/conditional';
+import LateralCarousel, {
+	CarouselRefActions,
+} from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 import MobileCarousel from 'Components/mobile/mobileCarousel';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import PlatformUtils from 'Utils/platformUtils';
 
 import {
@@ -36,6 +41,12 @@ const BlogsContainer = styled.div<{ hasGreyBackground: boolean }>`
 		background: ${colors.WHITE};
 		margin: 7.2rem auto;
 	}
+`;
+
+const SectionHeaderContainer = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 `;
 
 export const SectionHeading = styled.h2`
@@ -79,6 +90,9 @@ const BlogsSection = ({
 }: TBlogsSectionProps): JSX.Element => {
 	const isDesktop = PlatformUtils.isDesktop();
 
+	const blogsCarouselRef = useRef<CarouselRefActions>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
 	const getBlogPageType = () => {
 		switch (true) {
 			case pageType === PAGE_TYPE.CITY:
@@ -114,6 +128,7 @@ const BlogsSection = ({
 			isSubCategoryCarousel: true,
 			isCollectionCarousel: false,
 			isCardsArrowsRequired: true,
+			hidePrevNextArrows: true,
 		};
 
 		return (
@@ -121,7 +136,11 @@ const BlogsSection = ({
 				positionalConditions={[isDesktop, !isDesktop]}
 				noDefault={false}
 			>
-				<LateralCarousel {...carouselSettings}>
+				<LateralCarousel
+					carouselRef={blogsCarouselRef}
+					onSlideChanged={onSlideChanged}
+					{...carouselSettings}
+				>
 					{blogPosts.map((post: any, index: any) => (
 						<BlogCard
 							blogPageType={blogPageType}
@@ -256,15 +275,26 @@ const BlogsSection = ({
 	const isCityOrBroadwayLtdType =
 		blogPageType === BLOG_PAGE_TYPE.CITY || isBroadwayOrLtdCollection;
 	const hasGreyBackground = !isCityOrBroadwayLtdType && posts?.length === 1;
+	const totalBlogsInCarousel = blogsCarouselRef?.current?.totalElements ?? 0;
 
 	return (
 		<BlogsContainer
 			className='blogs-section-container'
 			hasGreyBackground={hasGreyBackground}
 		>
-			<SectionHeading className='section-heading'>
-				{getSectionHeading()}
-			</SectionHeading>
+			<SectionHeaderContainer>
+				<SectionHeading className='section-heading'>
+					{getSectionHeading()}
+				</SectionHeading>
+				<Conditional if={totalBlogsInCarousel > 4}>
+					<NavigationButtons
+						showLeftArrow={showLeftArrow}
+						showRightArrow={showRightArrow}
+						prevSlide={blogsCarouselRef.current?.prevSlide}
+						nextSlide={blogsCarouselRef.current?.nextSlide}
+					/>
+				</Conditional>
+			</SectionHeaderContainer>
 			{getBlogsSection()}
 		</BlogsContainer>
 	);

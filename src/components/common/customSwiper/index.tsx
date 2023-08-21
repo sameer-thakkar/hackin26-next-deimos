@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ArrowButton } from 'Components/desktop/carousel';
 
@@ -120,11 +120,14 @@ export const Swiper = ({
 	nextPrevControlPosY = '50%',
 	swiperRef,
 	children = [],
+	beforeChangeCallback,
+	allowLoopOnMobile = false,
 }: SwiperProps) => {
 	const [swiperWidth, setSwiperWidth] = useState(0);
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
 	const slideRefs = useRef<HTMLDivElement[]>([]);
 	const observer = useRef<IntersectionObserver | null>(null);
+	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [currIndex, setCurrIndex] = useState(0);
 	const autoPlayTimerId = useRef<number | undefined>();
 	const [renderExclusionRange, setRenderExclusionRange] =
@@ -147,6 +150,9 @@ export const Swiper = ({
 		nextPrevControlSize === 'medium' ? '3.6rem' : '2.4rem';
 	const [isCustomScrollingInProgress, setIsCustomScrollingInProgress] =
 		useState(false);
+	const [wasLastScrollCustom, setWasLastScrollCustom] = useState<
+		boolean | null
+	>(null); // null means no scroll has happened yet
 	const [customScrollTo, setCustomScrollTo] = useState<null | number>(null);
 
 	const isLoop = () => {
@@ -156,13 +162,14 @@ export const Swiper = ({
 		const firstSlide = slideRefs.current[0];
 
 		return (
-			!IS_MOBILE &&
+			(!IS_MOBILE || allowLoopOnMobile) &&
 			loop &&
 			children.length > 2 &&
 			slidesWrapperEl.offsetWidth === firstSlide.offsetWidth
 		);
 	};
 
+	// eslint-disable-next-line react-hooks/exhaustive-deps
 	const navigate = (direction: SwiperDirection) => {
 		if (isFadeInTransition) {
 			setCurrIndex(prevIndex => {
@@ -185,6 +192,10 @@ export const Swiper = ({
 			{ passive: false },
 		);
 	};
+
+	useEffect(() => {
+		setShowNextPrevControls(nextPrevControls === 'show');
+	}, [nextPrevControls]);
 
 	useEffect(() => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
@@ -234,6 +245,7 @@ export const Swiper = ({
 							slidesWrapperEl.scrollLeft,
 					  ));
 		}
+
 		const moveBy = Math.ceil(
 			(scrollTo - slidesWrapperEl.scrollLeft) / numberOfCycles,
 		);
@@ -264,7 +276,7 @@ export const Swiper = ({
 		}, SCROLL_ANIMATION_TIME_SLICE);
 	}, [isCustomScrollingInProgress, customScrollTo]);
 
-	const startAutoPlay = () => {
+	const startAutoPlay = useCallback(() => {
 		if (!autoPlay) return;
 
 		stopAutoPlay();
@@ -272,7 +284,7 @@ export const Swiper = ({
 			() => navigate('forward'),
 			autoPlayTimeMs,
 		);
-	};
+	}, [autoPlay, autoPlayTimeMs, navigate]);
 
 	const stopAutoPlay = () => {
 		window.clearInterval(autoPlayTimerId.current);
@@ -404,6 +416,20 @@ export const Swiper = ({
 							return slideIndex;
 						});
 					}
+				} else if (entry.intersectionRatio >= 0.52) {
+					const slideIndex = getSlideIndex(entry.target);
+					if (!isNaN(slideIndex)) {
+						beforeChangeCallback?.(slideIndex);
+						setCurrentPaginationIndex(slideIndex);
+						setWasLastScrollCustom(isCustomScrollingInProgress);
+
+						/* If isCustomScrollingInProgress is false, and still observer runs means 
+						it is coming because of a swipe. If it is coming from a swipe, call stopAutoplay fn 
+						if autoplay is true, and start it again. This ensures that the interval restarts. */
+						if (!isCustomScrollingInProgress) {
+							startAutoPlay(); // Didn't call stopAutoPlay as this fn intercally calls stopAutoPlay
+						}
+					}
 				}
 			});
 		};
@@ -411,7 +437,7 @@ export const Swiper = ({
 		const options = {
 			root: slidesWrapperRef?.current,
 			rootMargin: '0px',
-			threshold: 1,
+			threshold: [1, 0.52],
 		};
 
 		observer.current = new IntersectionObserver(handler, options);
@@ -420,9 +446,8 @@ export const Swiper = ({
 				observer.current.observe(node);
 			}
 		}
-
 		if (!swiperWidth) computeSwiperWidth();
-	}, [children]);
+	}, [children.length, isCustomScrollingInProgress]);
 
 	useEffect(() => {
 		if (onSlideChanged) {
@@ -430,6 +455,7 @@ export const Swiper = ({
 				index: currIndex,
 				isLeftArrowEnabled: shouldShowNextPrevBtn(true, true),
 				isRightArrowEnabled: shouldShowNextPrevBtn(false, true),
+				isScrollCustom: wasLastScrollCustom,
 			});
 		}
 
@@ -458,15 +484,16 @@ export const Swiper = ({
 		// slidesWrapperEl.style.scrollBehavior = 'initial';
 		const dir = rtlEnabled ? -1 : 1;
 		scrollLeft = Math.abs(scrollLeft);
+
 		if (scrollLeft <= width) {
 			slidesWrapperEl.prepend(childrenNodes[childrenNodes.length - 1]);
 			slidesWrapperEl.scrollLeft = (scrollLeft + width) * dir;
-		} else if (scrollWidth - scrollLeft <= width) {
+		} else if (Math.floor(scrollWidth - scrollLeft) <= width) {
 			slidesWrapperEl.append(childrenNodes[0]);
 			slidesWrapperEl.scrollLeft = (scrollLeft - width) * dir;
 		}
 		// slidesWrapperEl.style.scrollBehavior = 'smooth';
-	}, [currIndex]);
+	}, [currIndex, children.length]);
 
 	useEffect(() => {
 		if (autoPlay) {
@@ -474,7 +501,7 @@ export const Swiper = ({
 		} else {
 			stopAutoPlay();
 		}
-	}, [autoPlay]);
+	}, [autoPlay, autoPlayTimeMs, startAutoPlay]);
 
 	const shouldShowNextPrevBtn = (
 		isLeft: boolean,
@@ -527,7 +554,7 @@ export const Swiper = ({
 			<SlidesWrapper
 				rtl={rtlEnabled}
 				ref={slidesWrapperRef as any}
-				enableSnapScrolling={!isCustomScrollingInProgress}
+				$enableSnapScrolling={!isCustomScrollingInProgress}
 				style={swiperWidth ? { ...{ width: swiperWidth } } : {}}
 			>
 				{children.map((child, i) => (
@@ -543,7 +570,7 @@ export const Swiper = ({
 						slideGap={slideGap}
 						active={i === currIndex}
 						transition={transition}
-						enableSnapScrolling={!isCustomScrollingInProgress}
+						$enableSnapScrolling={!isCustomScrollingInProgress}
 					>
 						{(!batching ||
 							i <= renderExclusionRange.lower ||
@@ -561,7 +588,7 @@ export const Swiper = ({
 					{[...Array(children.length)].map((_, i) => (
 						<PaginationDot
 							key={i}
-							isActive={i === currIndex}
+							isActive={i === currentPaginationIndex}
 							data-num={i}
 						/>
 					))}
@@ -569,7 +596,10 @@ export const Swiper = ({
 			)}
 			{shouldShowNextPrevBtn(true) ? (
 				<ArrowButton
-					onClick={() => onArrowClicked(true)}
+					onClick={event => {
+						event.stopPropagation();
+						onArrowClicked(true);
+					}}
 					left
 					size={nextPrevControlDimension}
 					posX={getNextPrevPos('X')}
@@ -581,7 +611,10 @@ export const Swiper = ({
 			) : null}
 			{shouldShowNextPrevBtn(false) ? (
 				<ArrowButton
-					onClick={() => onArrowClicked(false)}
+					onClick={event => {
+						event.stopPropagation();
+						onArrowClicked(false);
+					}}
 					right
 					size={nextPrevControlDimension}
 					posX={getNextPrevPos('X')}

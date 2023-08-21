@@ -42,6 +42,7 @@ type Props = {
 	showCityName?: boolean;
 	horizontal?: boolean;
 	showMoreLinkHref?: string;
+	parentIdenfitier?: string;
 };
 
 class ProductPageCardGrid extends React.PureComponent<Props> {
@@ -81,6 +82,7 @@ class ProductPageCardGrid extends React.PureComponent<Props> {
 			showCityName,
 			renderImageInServer,
 			isProductPage: true,
+			parentIdenfitier: this.props.parentIdenfitier,
 		};
 	};
 

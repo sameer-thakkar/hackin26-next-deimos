@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { MutableRefObject, useCallback, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 import ArrowButtonList from 'Components/common/arrowButtonList';
+import type { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 
 const CarouselWrapper = styled.div`
 	position: relative;
@@ -30,21 +31,34 @@ const InnerCarouselWrapper = styled.div<{
 	}
 `;
 
+export type CarouselRefActions = {
+	totalElements: number;
+	prevSlide: () => void;
+	nextSlide: () => void;
+};
+
+export type LateralCarouselRef = MutableRefObject<CarouselRefActions | null>;
+export type LateralCarouselOnSlideChanged = (
+	props: Omit<SwiperSlideChangedCbProps, 'index'>,
+) => void;
+
 type OwnProps = {
 	className?: string;
 	innerWrapperClassName?: string;
-	elementsToShow?: number;
-	elementsToSlide?: number;
+	elementsToShow: number;
+	elementsToSlide: number;
 	isSubCategoryCarousel?: boolean;
 	flatArrows?: boolean;
 	hasEffectOnHover?: boolean;
 	buttonsFromTop?: string;
+	children: any;
+	isCollectionCarousel?: boolean;
+	isCardsArrowsRequired?: boolean;
+	carouselRef?: LateralCarouselRef;
+	onSlideChanged?: LateralCarouselOnSlideChanged;
+	hidePrevNextArrows?: boolean;
 };
 
-// @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
-type Props = OwnProps & typeof LateralCarousel.defaultProps;
-
-// @ts-expect-error TS(7022): 'LateralCarousel' implicitly has type 'any' becaus... Remove this comment to see the full error message
 const LateralCarousel = ({
 	className = '',
 	children,
@@ -57,7 +71,10 @@ const LateralCarousel = ({
 	isCardsArrowsRequired = true,
 	hasEffectOnHover = false,
 	buttonsFromTop,
-}: Props) => {
+	carouselRef,
+	onSlideChanged,
+	hidePrevNextArrows = false,
+}: OwnProps) => {
 	const target = useRef(null);
 
 	const [hidePrev, setHidePrev] = React.useState(true);
@@ -146,13 +163,31 @@ const LateralCarousel = ({
 		if (childWidth * elementsToShow >= childWidth * childrenLength)
 			setHideNext(true);
 	}, [elementsToShow, getChildWidth, getChildrenAsArray]);
+
+	useEffect(() => {
+		if (carouselRef) {
+			carouselRef.current = {
+				totalElements: children.length,
+				prevSlide: prev,
+				nextSlide: next,
+			};
+		}
+	}, [carouselRef]);
+
+	useEffect(() => {
+		onSlideChanged?.({
+			isLeftArrowEnabled: !hidePrev,
+			isRightArrowEnabled: !hideNext,
+		});
+	}, [hideNext, hidePrev, onSlideChanged]);
+
 	return (
 		<CarouselWrapper className={className}>
 			<ArrowButtonList
 				onPrev={prev}
 				onNext={next}
-				hidePrev={hidePrev}
-				hideNext={hideNext}
+				hidePrev={hidePrev || hidePrevNextArrows}
+				hideNext={hideNext || hidePrevNextArrows}
 				isSubCategoryCarousel={isSubCategoryCarousel}
 				isCollectionCarousel={isCollectionCarousel}
 				flatArrows={flatArrows}

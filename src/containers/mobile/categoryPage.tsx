@@ -39,6 +39,7 @@ import {
 	getCategoriesAndSubCategoriesInfo,
 } from 'Utils/collectionsUtils';
 import {
+	createSanitisedIdentifer,
 	getDecodedUrlSlugs,
 	isBlogSupportedLang,
 	onEnterKeyPress,
@@ -705,6 +706,9 @@ const CategoryPageElements = ({
 								isMobile
 								isFilterPage
 								eagerLoadFirstImage
+								productIdentifier={createSanitisedIdentifer(
+									`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${entityDetails.id}`,
+								)}
 							/>
 							<Divider />
 						</>

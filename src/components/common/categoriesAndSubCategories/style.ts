@@ -55,7 +55,7 @@ export const HorizontalTabSection = styled.div`
 
 	.prev-button-wrapper,
 	.next-button-wrapper {
-		top: 1.4rem;
+		top: 1.4rem !important;
 
 		&::before {
 			position: absolute;

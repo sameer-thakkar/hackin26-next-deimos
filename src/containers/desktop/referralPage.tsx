@@ -10,6 +10,7 @@ import ProductCardList from 'Components/common/productCardList';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { strings } from 'Constants/strings';
@@ -28,7 +29,15 @@ class ReferralElements extends ReferralPageBase {
 		// @ts-expect-error TS(2339): Property 'productIds' does not exist on type 'Read... Remove this comment to see the full error message
 		const { productIds } = this.props;
 		if (productIds) {
-			return <ProductCardList productIds={productIds} showCityName />;
+			return (
+				<ProductCardList
+					productIds={productIds}
+					showCityName
+					parentIdentifier={createSanitisedIdentifer(
+						'strings.REFERRAL_PAGE.GET_INSPIRED_SECTION.TITLE',
+					)}
+				/>
+			);
 		}
 		return '';
 	};

@@ -64,7 +64,7 @@ import {
 } from 'Utils/confirmationScreen';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { formatPrice } from 'Utils/gen';
+import { createSanitisedIdentifer, formatPrice } from 'Utils/gen';
 import { getImgixImageUrl } from 'Utils/imageUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import {
@@ -837,6 +837,9 @@ class ConfirmationPage extends React.Component<Props, State> {
 				productIds={(this.props as any).trendingProductIds}
 				showCityName={false}
 				showViewAllLink={false}
+				parentIdentifier={createSanitisedIdentifer(
+					strings.DPCP_HANDPICK_ACTIVIY.description,
+				)}
 			/>
 		</div>
 	);

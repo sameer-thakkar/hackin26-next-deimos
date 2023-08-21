@@ -36,6 +36,7 @@ import { ChevronRight } from 'Assets/svg/productCard';
 
 import { trackButtonClick } from 'Utils/analytics';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCancellationPolicyString } from 'Utils/productUtils';
 import { getCalendarInventories, getProductCard } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
@@ -142,7 +143,13 @@ const productDetailsSection = ({ picksInfoIds }: any) =>
 		});
 		return (
 			<TableRowElement className={elementClassName} key={id}>
-				<ProductCard id={id} isComparisonTable />
+				<ProductCard
+					id={id}
+					isComparisonTable
+					parentIdentifier={createSanitisedIdentifer(
+						'comparison-table',
+					)}
+				/>
 			</TableRowElement>
 		);
 	});

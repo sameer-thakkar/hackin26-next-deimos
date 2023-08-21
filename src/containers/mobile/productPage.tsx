@@ -54,7 +54,11 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
-import { getAccordionIndex, truncateNumber } from 'Utils/gen';
+import {
+	createSanitisedIdentifer,
+	getAccordionIndex,
+	truncateNumber,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -1136,6 +1140,9 @@ class ProductPageElements extends ProductPageBase {
 								showMoreLink=''
 								shoeMoreLinkHref=''
 								horizontal={true}
+								parentIdenfitier={createSanitisedIdentifer(
+									strings.SIMILAR_EXPERIENCES,
+								)}
 							/>
 						</FeedSectionContainer>
 					</Conditional>

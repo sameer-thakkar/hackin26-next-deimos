@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-import { MouseEventHandler, useRef } from 'react';
+import { MouseEventHandler, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -41,7 +41,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardMediaCarousel = dynamic(
-	() => import('Components/common/mediaCarousel'),
+	() => import('Components/common/productMediaCarousel'),
 );
 
 const PinnedCardWrapper = styled.div`
@@ -189,6 +189,7 @@ const PinnedCardComponent = (props: Props) => {
 	} = productCardInfo;
 
 	const ctaRef = useRef<HTMLButtonElement>(null);
+	const [isCardActive, setisCardActive] = useState(false);
 
 	const sendCtaEvent = (clickedCTA: boolean) => {
 		const eventInformation = {
@@ -248,6 +249,8 @@ const PinnedCardComponent = (props: Props) => {
 			onClick={handleClick}
 			onKeyDown={e => onEnterKeyPress(e, handleClick, e)}
 			role={'button'}
+			onMouseEnter={() => setisCardActive(true)}
+			onMouseLeave={() => setisCardActive(false)}
 		>
 			<meta itemProp='url' content={productUrl} />
 			<meta itemProp='name' content={name} />
@@ -267,6 +270,7 @@ const PinnedCardComponent = (props: Props) => {
 					width={PINNED_IMAGE.WIDTH}
 					height={PINNED_IMAGE.HEIGHT}
 					id={id}
+					isCardActive={isCardActive}
 				/>
 			</ProductImage>
 			<ProductContentSection>

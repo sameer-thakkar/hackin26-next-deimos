@@ -20,6 +20,7 @@ import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	mapDispatchToProps,
@@ -181,6 +182,9 @@ class HomePage extends React.Component<HomePageProps> {
 							productIds={headoutPicksProductIds}
 							showCityName={false}
 							horizontal={true}
+							parentIdentifier={createSanitisedIdentifer(
+								strings.CTP_CFP_HEADOUT_PICKS.title,
+							)}
 						/>
 					</div>
 				</TrackScrollIntoView>

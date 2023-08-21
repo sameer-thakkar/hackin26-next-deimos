@@ -38,7 +38,7 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -307,6 +307,9 @@ const CitiesPageElements = ({
 						productIds={availableRecommendedProductIds}
 						showCityName={false}
 						horizontal={true}
+						parentIdentifier={createSanitisedIdentifer(
+							CITY_PAGE.TOP_EXPERIENCES,
+						)}
 					/>
 				</div>
 				<TopAttractionSection

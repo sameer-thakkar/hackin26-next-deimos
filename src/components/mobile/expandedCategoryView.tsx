@@ -7,6 +7,7 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 
 import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
@@ -56,6 +57,7 @@ const ExpandedCategoryViewElements = ({
 				showMoreLink={categoryUrlAsPath}
 				className={gridClassName}
 				horizontal={true}
+				parentIdentifier={createSanitisedIdentifer(feedSectionHeader)}
 			/>
 		</div>
 	);

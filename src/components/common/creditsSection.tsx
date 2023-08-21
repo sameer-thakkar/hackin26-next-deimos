@@ -7,7 +7,7 @@ import withCookies from 'HOC/withCookies';
 
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 
-import { convertibleFormatPrice } from 'Utils/gen';
+import { convertibleFormatPrice, createSanitisedIdentifer } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCitiesMap,
@@ -230,12 +230,17 @@ class CreditsSectionElements extends React.Component<
 							productIds={bestSellerProductIds}
 							showCityName={true}
 							horizontal={true}
+							parentIdentifier={createSanitisedIdentifer(
+								'credits-subsection',
+							)}
 						/>
 					) : (
 						<ProductCardList
 							productIds={bestSellerProductIds}
 							showCityName={true}
-							horizontal={true}
+							parentIdentifier={createSanitisedIdentifer(
+								'credits-subsection',
+							)}
 						/>
 					)}
 				</div>

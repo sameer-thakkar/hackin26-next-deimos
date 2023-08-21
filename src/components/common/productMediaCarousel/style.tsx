@@ -1,4 +1,6 @@
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
+
+import { SlidesWrapper } from 'Components/common/customSwiper/styles';
 
 import colors from 'Static/typography/colors';
 
@@ -56,8 +58,13 @@ opacity: 0;
 opacity: 1;
 }`;
 
-export const StyledContainer = styled.div`
+export const StyledContainer = styled.div<{
+	$shouldDisablePointerEvents: boolean;
+}>`
+	position: relative;
 	height: 100%;
+	user-select: none;
+
 	${StyledArrowButton} {
 		visibility: hidden;
 		opacity: 0;
@@ -78,9 +85,67 @@ export const StyledContainer = styled.div`
 	}
 	.slider-list {
 		height: 100%;
+
 		img {
 			height: 100% !important;
 			object-fit: cover;
 		}
 	}
+
+	ul {
+		list-style: none;
+	}
+
+	@media (max-width: 768px) {
+		${SlidesWrapper} {
+			${({ $shouldDisablePointerEvents }) =>
+				$shouldDisablePointerEvents &&
+				`
+				pointer-events: none;
+			`}
+		}
+	}
+`;
+
+export const PagintorContainer = styled.div`
+	position: absolute;
+	bottom: 0;
+	display: flex;
+	width: 100%;
+	justify-content: center;
+`;
+
+export const OpacityAnimation = keyframes`
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+`;
+
+const ShadowCss = css`
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	width: 10%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		rgba(34, 34, 34, 0.2) 0%,
+		rgba(34, 34, 34, 0) 100%
+	);
+	opacity: 0;
+	animation: ${OpacityAnimation} 0.3s ease-in-out 0s forwards;
+`;
+
+export const LeftArrowShadow = styled.div`
+	${ShadowCss};
+	left: 0;
+`;
+
+export const RightArrowShadow = styled.div`
+	${ShadowCss};
+	right: 0;
+	transform: rotate(180deg);
 `;

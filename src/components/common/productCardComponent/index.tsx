@@ -1,18 +1,25 @@
-import React from 'react';
+import React, {
+	forwardRef,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
 import { useSelector } from 'react-redux';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import isEqual from 'lodash.isequal';
 
 import Conditional from 'Components/common/conditional';
-import Image from 'Components/common/image';
 import L1Booster from 'Components/common/l1Booster';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
+import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
+import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
@@ -26,7 +33,14 @@ import {
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
 
+import {
+	setActiveProductCard,
+	updateActiveProductCardQueue,
+} from 'Actions/productCard';
+import { getElementFromUniqueId } from 'Reducers/productCard';
+
 import { DESCRIPTORS, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
@@ -45,9 +59,7 @@ import {
 } from './styles';
 import { Props } from './types';
 
-const ProductCardMediaCarousel = dynamic(
-	() => import('Components/common/mediaCarousel'),
-);
+const isDesktop = PlatformUtils.isDesktop();
 
 const ProductCardComponent = ({
 	id,
@@ -64,11 +76,21 @@ const ProductCardComponent = ({
 	isProductPage,
 	video,
 	carousel = false,
+	productCardRef,
+	isProductCardActive = false,
+	isCardInCarousel = false,
+	isParentVisible = false,
+	parentIdentifier = 'UNIQUE_ID',
+	productCardMediaExperiemntVariant,
+	updateActiveProductCard,
+	updateProductCardQueue,
 }: Props) => {
 	const router = useRouter();
+
 	const { pathname, query } = router;
 	const { lang: paramLang } = query as { lang: string };
 
+	const [renderAllImages, setRenderAllImages] = useState(false);
 	const { productCard, city, pageType } = useSelector(state => {
 		const productCard = cardData ? cardData : getProductCard(state, id);
 		const cityCode = productCard?.cityCode;
@@ -81,6 +103,63 @@ const ProductCardComponent = ({
 			productCard,
 		};
 	});
+
+	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
+	const isTreatment =
+		productCardMediaExperiemntVariant === VARIANTS.SHOW_PRODUCT_CAROUSEL;
+
+	const handleIsActiveProductCard = (isActive: boolean) =>
+		updateActiveProductCard?.(
+			isActive ? productCardUniqueIdentifier : null,
+		);
+
+	useEffect(() => {
+		if (!isProductCardActive || renderAllImages) return;
+		setRenderAllImages(true);
+	}, [isProductCardActive, renderAllImages]);
+
+	useEffect(() => {
+		if (isDesktop || !productCardRef?.current) return;
+
+		let observer: IntersectionObserver;
+		let debouneTimeoutId: NodeJS.Timeout;
+		const shouldAttachObserver = isCardInCarousel ? isParentVisible : true;
+
+		if (shouldAttachObserver && isTreatment) {
+			observer = new IntersectionObserver(
+				entries => {
+					if (entries[0].intersectionRatio === 1) {
+						debouneTimeoutId = setTimeout(() => {
+							handleIsActiveProductCard(
+								entries[0].isIntersecting,
+							);
+						}, 200);
+					} else {
+						clearTimeout(debouneTimeoutId);
+						updateProductCardQueue?.(productCardUniqueIdentifier);
+						if (isProductCardActive) {
+							handleIsActiveProductCard(false);
+						}
+					}
+				},
+				{
+					threshold: 1,
+				},
+			);
+
+			observer.observe(productCardRef.current);
+		}
+
+		return () => {
+			observer?.disconnect();
+		};
+	}, [
+		isTreatment,
+		isParentVisible,
+		isCardInCarousel,
+		isProductCardActive,
+		productCardRef,
+	]);
 
 	const handleClick = (e: any) => {
 		e.stopPropagation();
@@ -95,7 +174,7 @@ const ProductCardComponent = ({
 				paramLang,
 			});
 
-		if (!PlatformUtils.isDesktop()) {
+		if (!isDesktop) {
 			// Do not open a new tab if on mobile
 			router.push(clickUrl);
 		} else {
@@ -123,7 +202,6 @@ const ProductCardComponent = ({
 
 	const {
 		name,
-		imageUrl,
 		listingPrice,
 		averageRating,
 		primaryCollection,
@@ -162,6 +240,7 @@ const ProductCardComponent = ({
 
 	return (
 		<ProductCard
+			ref={productCardRef}
 			className={`product-card-wrap ${className}`}
 			onClick={handleClick}
 			isComparisonTable={isComparisonTable}
@@ -169,6 +248,17 @@ const ProductCardComponent = ({
 			isTopPicks={isTopPicks}
 			verticalGapBetweenCard={verticalGapBetweenCard}
 			isProductPage={isProductPage}
+			data-unique-id={productCardUniqueIdentifier}
+			onMouseEnter={
+				isDesktop && isTreatment
+					? () => handleIsActiveProductCard(true)
+					: undefined
+			}
+			onMouseLeave={
+				isDesktop && isTreatment
+					? () => handleIsActiveProductCard(false)
+					: undefined
+			}
 		>
 			<CardContainer
 				className='product-card'
@@ -182,30 +272,26 @@ const ProductCardComponent = ({
 					<L1Booster boosterText={'🤑 ' + strings.SPECIAL_OFFER} />
 				</Conditional>
 				<ProductImage
+					$fullWidthCards={fullWidthCards}
 					$carousel={carousel}
 					$isPinnedCard={isPinnedCard}
 					isTopPicks={isTopPicks}
 					isComparisonTable={isComparisonTable}
 				>
-					{carousel && video ? (
-						<ProductCardMediaCarousel
-							images={productImages}
-							video={video}
-							width={327}
-							height={204}
-							id={id}
-						/>
-					) : (
-						<Image
-							className='product-image'
-							alt={name}
-							src={imageUrl}
-							width={327}
-							height={204}
-							layout={'responsive'}
-							priority={priority}
-						/>
-					)}
+					<ProductCardMediaCarousel
+						isCardActive={isProductCardActive}
+						shouldDisablePointerEvents={!fullWidthCards}
+						images={
+							renderAllImages
+								? productImages
+								: productImages.slice(0, 1)
+						}
+						video={video}
+						width={327}
+						height={204}
+						id={id}
+						priority={priority}
+					/>
 				</ProductImage>
 				<ProductContent
 					hasDescriptors={hasDescriptors}
@@ -287,4 +373,51 @@ const ProductCardComponent = ({
 	);
 };
 
-export default ProductCardComponent;
+const MemoizedProductCard = React.memo(
+	ProductCardComponent,
+	(prevProps, nextProps) => isEqual(prevProps, nextProps),
+);
+
+// This Wrapper re-renders every time `activeProductCard` changes, it saves ProudctCardComponent from re-rendering unnecessarily
+const ProductCardWithRef = forwardRef<JSX.Element, Props>(function Product(
+	props,
+) {
+	const productCardRef = useRef<HTMLDivElement>(null);
+
+	const { state, dispatch } = useProductCardContext();
+
+	const {
+		activeProductCard: activeProductCardUniqueId,
+		productCardMediaExperiemntVariant,
+	} = state;
+	const activeProductCard = getElementFromUniqueId(activeProductCardUniqueId);
+	const isProductCardActive =
+		!!activeProductCard && productCardRef.current === activeProductCard;
+
+	const updateActiveProductCard = useCallback(
+		(activeCardIdentifier: string | null) =>
+			dispatch(setActiveProductCard(activeCardIdentifier)),
+		[dispatch],
+	);
+
+	const updateProductCardQueue = useCallback(
+		(productCardUniqueIdentifier: string | null) =>
+			dispatch(updateActiveProductCardQueue(productCardUniqueIdentifier)),
+		[dispatch],
+	);
+
+	return (
+		<MemoizedProductCard
+			productCardRef={productCardRef}
+			isProductCardActive={isProductCardActive}
+			updateActiveProductCard={updateActiveProductCard}
+			updateProductCardQueue={updateProductCardQueue}
+			productCardMediaExperiemntVariant={
+				productCardMediaExperiemntVariant
+			}
+			{...props}
+		/>
+	);
+});
+
+export default ProductCardWithRef;

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
@@ -11,6 +11,7 @@ import withCookies from 'HOC/withCookies';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -19,16 +20,19 @@ import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/common/reviewSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import NavigationButtons from 'Components/desktop/navigationButtons';
+import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
+import { getCity } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
@@ -38,6 +42,7 @@ import {
 import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import {
+	createSanitisedIdentifer,
 	isBlogSupportedLang,
 	truncateNumber,
 	truncateWithEllipsis,
@@ -77,8 +82,6 @@ const ComparisonTable = dynamic(
 	() => import('Containers/desktop/comparisonTable'),
 );
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
@@ -532,15 +535,9 @@ const CollectionsPage = ({
 									id={`${type}_${title.replace(/ /g, '_')}`}
 									className={'carousel-sections'}
 								>
-									<FeedSectionHeader
+									<CarouselSectionList
 										title={title}
-										headingType={'h2'}
-										newDesignSystem
-									/>
-									<ProductCardList
-										productIds={tourGroupIds}
-										showCityName={false}
-										renderImagesInServer={false}
+										tourGroupIds={tourGroupIds}
 									/>
 								</SectionContainer>
 							);
@@ -576,6 +573,9 @@ const CollectionsPage = ({
 							showMoreClickCallback={onFetchCollectionsInfoById}
 							setPageSortingParams={setPageSortingParams}
 							totalItems={totalItems}
+							parentIdentifier={createSanitisedIdentifer(
+								genericSection.title,
+							)}
 						/>
 					</SectionContainer>
 				</Conditional>
@@ -637,24 +637,39 @@ const CollectionsPage = ({
 				</Conditional>
 				<Conditional if={nearByCityCodes?.length}>
 					<SectionContainer className='nearby-cities-section'>
-						<FeedSectionHeader
-							headingType={'h2'}
-							title={strings.NEARBY_CITIES_TO_EXPLORE}
-						>
-							<ViewAllLink
-								href={getCitiesHref(lang)}
-								to={getCitiesUrl(lang)}
-							/>
-						</FeedSectionHeader>
-						<CityCardList
-							paramLang={lang}
-							preCalculatedCityCodes={nearByCityCodes}
-							isNearByCitiesSection
-						/>
+						<NearByCitiesCarousel />
 					</SectionContainer>
 				</Conditional>
 			</CollectionWrapper>
 			<DownloadAppSection isMid={true} />
+		</>
+	);
+};
+
+const CarouselSectionList = ({ title, tourGroupIds }) => {
+	const carouselRef = useRef<SwiperRefActions>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
+	return (
+		<>
+			<FeedSectionHeader title={title} headingType={'h2'} newDesignSystem>
+				<Conditional if={tourGroupIds?.length > 4}>
+					<NavigationButtons
+						showLeftArrow={showLeftArrow}
+						showRightArrow={showRightArrow}
+						prevSlide={carouselRef.current?.prevSlide}
+						nextSlide={carouselRef.current?.nextSlide}
+					/>
+				</Conditional>
+			</FeedSectionHeader>
+			<ProductCardList
+				productIds={tourGroupIds}
+				showCityName={false}
+				renderImagesInServer={false}
+				productCarouselRef={carouselRef}
+				onSlideChanged={onSlideChanged}
+				parentIdentifier={createSanitisedIdentifer(title)}
+			/>
 		</>
 	);
 };

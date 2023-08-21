@@ -35,7 +35,11 @@ import {
 } from 'Utils/collectionsUtils';
 import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
+import {
+	createSanitisedIdentifer,
+	isBlogSupportedLang,
+	truncateNumber,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { changeCity } from 'Actions/city';
@@ -411,6 +415,9 @@ const CollectionsPage = ({
 						id={pinnedCardsId[0]}
 						key={pinnedCardsId[0]}
 						video={collectionVideoInfo}
+						parentIdentifier={createSanitisedIdentifer(
+							`${pinnedCardSectionTitle}-id`,
+						)}
 						carousel
 						fullWidthCards
 						renderImageInServer
@@ -445,6 +452,9 @@ const CollectionsPage = ({
 									productIds={tourGroupIds}
 									showCityName={false}
 									renderImagesInServer={false}
+									parentIdentifier={createSanitisedIdentifer(
+										`${title}-${id}`,
+									)}
 								/>
 							</div>
 						);
@@ -485,6 +495,9 @@ const CollectionsPage = ({
 						totalItems={totalItems}
 						isMobile
 						eagerLoadFirstImage={!hasPinnedCards}
+						parentIdentifier={createSanitisedIdentifer(
+							`${genericSection.title}-${id}`,
+						)}
 					/>
 				</ExploreSectionContainer>
 			</Conditional>
@@ -519,6 +532,9 @@ const CollectionsPage = ({
 							fullWidthCards
 							lang={lang}
 							comparisonTableInfo={comparisonTableInfo}
+							parentIdentifier={createSanitisedIdentifer(
+								`${headoutPicksSectionTitle}-${id}`,
+							)}
 						/>
 					))}
 				</ExploreSectionContainer>

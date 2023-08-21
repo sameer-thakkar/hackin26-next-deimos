@@ -9,9 +9,11 @@ interface OptionsTypes {
 export default function useOnScreen({
 	ref,
 	options,
+	disconnectAfterOneIntersection = false,
 }: {
 	ref: React.MutableRefObject<any>;
 	options?: OptionsTypes;
+	disconnectAfterOneIntersection?: boolean;
 }) {
 	const [isIntersecting, setIntersecting] = React.useState(false);
 	let observer: IntersectionObserver;
@@ -30,6 +32,13 @@ export default function useOnScreen({
 		};
 		// @ts-expect-error TS(2454): Variable 'observer' is used before being assigned.
 	}, [observer, ref]);
+
+	useEffect(() => {
+		if (isIntersecting && disconnectAfterOneIntersection) {
+			observer?.disconnect();
+		}
+		// @ts-expect-error TS(2454): Variable 'observer' is used before being assigned.
+	}, [disconnectAfterOneIntersection, isIntersecting, observer]);
 
 	return isIntersecting;
 }

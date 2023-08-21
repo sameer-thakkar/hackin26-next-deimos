@@ -1,14 +1,19 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
+
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import { CarouselRefActions } from 'Components/common/lateralCarousel';
+import NavigationButtons from 'Components/desktop/navigationButtons';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 
@@ -18,10 +23,13 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const TopAttractionSectionWrapper = styled.div`
+const TopAttractionSectionWrapper = styled.div<{
+	$hasTransparentBackground: boolean;
+}>`
 	margin-top: 6rem;
 	width: 100%;
-	background: ${colors.GREY['F8']};
+	background: ${({ $hasTransparentBackground }) =>
+		$hasTransparentBackground ? 'transparent' : `${colors.GREY['F8']}`}};
 
 	.view-all-link-text {
 		color: ${colors.GREY['44']};
@@ -52,6 +60,7 @@ type TopAttractionSectionProps = {
 	collectionIds?: any;
 	currentCollectionId?: any;
 	onScrollIntoView?: any;
+	hasTransparentBackground?: boolean;
 };
 
 const TopAttractionSection = ({
@@ -62,14 +71,20 @@ const TopAttractionSection = ({
 	collectionIds,
 	currentCollectionId,
 	onScrollIntoView,
+	hasTransparentBackground = false,
 }: TopAttractionSectionProps) => {
+	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
 	const updatedCollectionIds = collectionIds.filter(
 		(collectionId: any) => collectionId !== currentCollectionId,
 	);
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
-			<TopAttractionSectionWrapper>
-				<SectionContainer>
+			<TopAttractionSectionWrapper
+				$hasTransparentBackground={hasTransparentBackground}
+			>
+				<SectionContainer className='top-attracions-section-container'>
 					<FeedSectionHeader
 						title={
 							isGlobalHomePage
@@ -83,16 +98,30 @@ const TopAttractionSection = ({
 						headingType={'h2'}
 						newDesignSystem
 					>
-						<Conditional
-							if={!isGlobalHomePage && collectionIds.length > 6}
-						>
-							<ViewAllLink
-								to={getAllPlacesToVisitURL({
-									cityCode,
-									lang,
-								})}
-								text={strings.CMN_SEE_ALL}
-							/>
+						<Conditional if={collectionIds.length > 6}>
+							<SectionHeaderRightContainer>
+								<Conditional if={!isGlobalHomePage}>
+									<ViewAllLink
+										to={getAllPlacesToVisitURL({
+											cityCode,
+											lang,
+										})}
+										text={strings.CMN_SEE_ALL}
+									/>
+								</Conditional>
+								<NavigationButtons
+									showLeftArrow={showLeftArrow}
+									showRightArrow={showRightArrow}
+									prevSlide={
+										attractionsCarouselRef.current
+											?.prevSlide
+									}
+									nextSlide={
+										attractionsCarouselRef.current
+											?.nextSlide
+									}
+								/>
+							</SectionHeaderRightContainer>
 						</Conditional>
 					</FeedSectionHeader>
 					<TopAttractionCarousel
@@ -100,6 +129,8 @@ const TopAttractionSection = ({
 						cityCode={cityCode}
 						currentCollectionId={currentCollectionId}
 						showAllCards={isGlobalHomePage}
+						onSlideChanged={onSlideChanged}
+						attractionsCarouselRef={attractionsCarouselRef}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

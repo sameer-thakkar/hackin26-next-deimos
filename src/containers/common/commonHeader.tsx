@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
+import { useProductCardContext } from 'Contexts/productCardContext';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { getSandboxID } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -12,7 +16,13 @@ import {
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
-import { HOME_PAGE_CONTENT_START_ID } from 'Constants/constants';
+import { setProductCardExperimentVariant } from 'Actions/productCard';
+
+import {
+	HOME_PAGE_CONTENT_START_ID,
+	HSID_DEFAULT_VALUE,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -54,6 +64,23 @@ const CommonHeader = (props: any) => {
 	let isHomePage = isHomePageUrl(location.pathname);
 	const [homePageTransparentBar, setHomePageTransparentBar] =
 		useState(isHomePage);
+
+	const { hsid } = useSelector(state => ({
+		hsid: getSandboxID(state),
+	}));
+
+	const { state, dispatch } = useProductCardContext();
+	const { productCardMediaExperiemntVariant } = state;
+
+	useEffect(() => {
+		if (hsid !== HSID_DEFAULT_VALUE && !productCardMediaExperiemntVariant) {
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.PRODUCT_CAROUSEL,
+				hsid,
+			);
+			dispatch?.(setProductCardExperimentVariant(variant));
+		}
+	}, [dispatch, hsid, productCardMediaExperiemntVariant]);
 
 	useEffect(() => {
 		if (!isHomePage) return;

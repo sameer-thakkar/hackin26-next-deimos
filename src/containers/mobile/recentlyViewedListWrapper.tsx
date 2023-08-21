@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -8,6 +8,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import {
 	getCurrentCityCode,
 	getProductCard,
@@ -37,6 +38,14 @@ const RecentlyViewedListWrapper = ({
 	productIds,
 	fullWidthCards,
 }: Props) => {
+	const productListRef = useRef(null);
+	const isListOnScreen = useOnScreen({
+		ref: productListRef,
+		options: {
+			threshold: 0.25,
+		},
+	});
+
 	useEffect(() => {
 		fetchProductIdListFromLocal(currentCityCode);
 	}, [currentCityCode, fetchProductIdListFromLocal]);
@@ -56,7 +65,10 @@ const RecentlyViewedListWrapper = ({
 						{strings.CTP_CFP_RECENTLY_CHECKED}
 					</LH2>
 				</Heading>
-				<div className={`product-list-wrapper ${className || ''}`}>
+				<div
+					ref={productListRef}
+					className={`product-list-wrapper ${className || ''}`}
+				>
 					<div className={productGripWrapperClass}>
 						{productIds.map((id: any, index: any) => {
 							const cardClassNames = classNames({
@@ -73,7 +85,10 @@ const RecentlyViewedListWrapper = ({
 									id={id}
 									className={cardClassNames}
 									fullWidthCards={fullWidthCards}
+									isParentVisible={isListOnScreen}
 									isRecentlyViewed
+									isCardInCarousel
+									parentIdentifier={'recently-viewed-list'}
 								/>
 							) : (
 								<DummyProductCard

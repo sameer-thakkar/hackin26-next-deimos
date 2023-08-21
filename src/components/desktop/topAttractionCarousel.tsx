@@ -4,7 +4,10 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 
 import Conditional from 'Components/common/conditional';
-import LateralCarousel from 'Components/common/lateralCarousel';
+import LateralCarousel, {
+	LateralCarouselOnSlideChanged,
+	LateralCarouselRef,
+} from 'Components/common/lateralCarousel';
 import CollectionCard from 'Components/desktop/collectionCard';
 
 import {
@@ -21,6 +24,8 @@ interface ITopAttractionCarouselElement {
 	showPrice?: boolean;
 	collectionIds: string[];
 	showAllCards?: boolean;
+	onSlideChanged: LateralCarouselOnSlideChanged;
+	attractionsCarouselRef: LateralCarouselRef;
 }
 
 const TopAttractionCarouselElement = ({
@@ -29,6 +34,8 @@ const TopAttractionCarouselElement = ({
 	showPrice,
 	collectionIds,
 	showAllCards,
+	onSlideChanged,
+	attractionsCarouselRef,
 }: ITopAttractionCarouselElement) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	let collectionCards = collectionIds
@@ -50,6 +57,7 @@ const TopAttractionCarouselElement = ({
 		className: 'cities-card-list',
 		elementsToSlide: 5,
 		elementsToShow: 6,
+		hidePrevNextArrows: !!attractionsCarouselRef && !!onSlideChanged,
 	};
 	const containerClass = classNames({
 		'horizontal-scroll-wrapper': true,
@@ -63,6 +71,8 @@ const TopAttractionCarouselElement = ({
 				<LateralCarousel
 					buttonsFromTop={'13.8rem'}
 					isCollectionCarousel
+					onSlideChanged={onSlideChanged}
+					carouselRef={attractionsCarouselRef}
 					{...settings}
 				>
 					{collectionCards}

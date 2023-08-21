@@ -134,12 +134,13 @@ const DescriptiveProductCard = ({
 	fullWidthCards,
 	lang,
 	picksTourInfo,
+	parentIdentifier,
 }: any) => {
 	const HtmlSection: any = htmlSection;
 	const tourDetails = picksTourInfo[id];
 	const urlSlug = tourDetails?.urlSlugs[getApiString(lang) || 'EN'];
 	const shortSummary = tourDetails?.shortSummary;
-	const { descriptors, listingAvailability } = tourDetails;
+	const { descriptors } = tourDetails;
 	// const nextAvailableDate = listingAvailability?.nextAvailableDateObject?.date;
 	const nextAvailableDate = null; // To be reverted when pinned cards experiment is ended.
 	const hasInstantConfirmation =
@@ -158,6 +159,7 @@ const DescriptiveProductCard = ({
 				className={classNames({
 					'full-width-mobile-card': fullWidthCards,
 				})}
+				parentIdentifier={parentIdentifier}
 			/>
 
 			<Conditional if={nextAvailableDate}>

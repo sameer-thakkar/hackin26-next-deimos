@@ -673,3 +673,6 @@ export const onEnterKeyPress = (
 ) => {
 	if (e.key === 'Enter') callbackFunction(...args);
 };
+
+export const createSanitisedIdentifer = (str: string) =>
+	str.toUpperCase().replace(/ /g, '_').replace(/-/g, '_');

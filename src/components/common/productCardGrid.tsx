@@ -42,6 +42,7 @@ type ProductCardGridProps = {
 	totalItems: number;
 	isFilterPage?: boolean;
 	eagerLoadFirstImage?: boolean;
+	parentIdentifier?: string;
 };
 
 const ProductCardGrid = (props: ProductCardGridProps) => {
@@ -63,6 +64,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		totalItems,
 		isFilterPage,
 		eagerLoadFirstImage = false,
+		parentIdentifier = 'product-card-grid',
 	} = props;
 
 	const [currentProductIds, setCurrentProductIds] =
@@ -99,6 +101,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 					priority={eagerLoadFirstImage && i === 0}
 					fullWidthCards={isMobile}
 					verticalGapBetweenCard
+					parentIdentifier={parentIdentifier}
 					{...props}
 				/>
 			);

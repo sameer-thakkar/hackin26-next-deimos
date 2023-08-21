@@ -3,7 +3,10 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import LateralCarousel from 'Components/common/lateralCarousel';
+import LateralCarousel, {
+	LateralCarouselOnSlideChanged,
+	LateralCarouselRef,
+} from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { getCityUrl } from 'Utils/cityUtils';
@@ -39,6 +42,8 @@ type CityCardListElementsProps = {
 	paramLang?: string;
 	currentCityCode?: string;
 	requestCities?: (...args: any[]) => any;
+	citiesCarouselRef?: LateralCarouselRef;
+	onSlideChanged?: LateralCarouselOnSlideChanged;
 };
 
 class CityCardListElements extends Component<CityCardListElementsProps> {
@@ -66,6 +71,8 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			isHomePage,
 			// @ts-expect-error TS(2339): Property 'isNearByCitiesSection' does not exist on... Remove this comment to see the full error message
 			isNearByCitiesSection,
+			citiesCarouselRef,
+			onSlideChanged,
 		} = this.props;
 		const cityCodesToShow = preCalculatedCityCodes
 			? preCalculatedCityCodes
@@ -97,6 +104,7 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			className: 'cities-card-list',
 			elementsToSlide: 5,
 			elementsToShow: 6,
+			hidePrevNextArrows: !!citiesCarouselRef && !!onSlideChanged,
 		};
 
 		return (
@@ -108,7 +116,12 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 				<RenderOneOf
 					positionalConditions={[!showAllCards, showAllCards]}
 				>
-					<LateralCarousel buttonsFromTop={'11.2rem'} {...settings}>
+					<LateralCarousel
+						carouselRef={citiesCarouselRef}
+						onSlideChanged={onSlideChanged}
+						buttonsFromTop={'11.2rem'}
+						{...settings}
+					>
 						{cityCards}
 					</LateralCarousel>
 					<AllCardsContainer>{cityCards}</AllCardsContainer>

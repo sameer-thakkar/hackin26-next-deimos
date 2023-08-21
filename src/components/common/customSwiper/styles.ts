@@ -12,7 +12,10 @@ export const Container = styled.div`
 `;
 
 export const SlidesWrapper = styled.div<
-	Pick<SwiperProps, 'rtl'> & CSSProperties & { enableSnapScrolling: boolean }
+	Pick<SwiperProps, 'rtl'> &
+		CSSProperties & {
+			$enableSnapScrolling: boolean;
+		}
 >`
 	height: 100%;
 	width: 100%;
@@ -22,10 +25,9 @@ export const SlidesWrapper = styled.div<
 	/* Enable Safari touch scrolling physics which is needed for scroll snap */
 	-webkit-overflow-scrolling: touch;
 	white-space: nowrap;
-	${props =>
-		props.enableSnapScrolling ? 'scroll-snap-type: x mandatory;' : ''}
 	scrollbar-width: none;
-	// scroll-behavior: smooth;
+	${({ $enableSnapScrolling }) =>
+		$enableSnapScrolling && 'scroll-snap-type: x mandatory;'}
 
 	&::-webkit-scrollbar {
 		display: none;
@@ -39,11 +41,11 @@ export const Slide = styled.div<
 		'slideGap' | 'transition' | 'slideWidth' | 'slidesToShow'
 	> & {
 		active: boolean;
-		enableSnapScrolling: boolean;
+		$enableSnapScrolling: boolean;
 	}
 >`
 	${props =>
-		props.enableSnapScrolling
+		props.$enableSnapScrolling
 			? `
 		scroll-snap-align: start;
 		scroll-snap-stop: always;

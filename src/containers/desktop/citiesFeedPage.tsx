@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -11,8 +11,8 @@ import withCookies from 'HOC/withCookies';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 
 import BreadCrumb from 'Components/common/breadCrumb';
-import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardList from 'Components/common/productCardList';
 import ReviewSection from 'Components/common/reviewSection';
@@ -20,25 +20,23 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
+import NavigationButtons from 'Components/desktop/navigationButtons';
+import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import WishlistModal from 'Components/desktop/wishlistModal';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	getExitIntentConfiguration,
 	getTopProductIds,
-	trackEvent,
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import {
-	getCitiesHref,
-	getCitiesUrl,
-	getGlobalPageUrlAsPath,
-} from 'Utils/cityUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -65,7 +63,6 @@ import { updateUserAttributes } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, CITY_PAGE, HOME_PAGE } from 'Constants/analytics';
 import {
-	BANNERS_PLATFORM,
 	PAGE_TYPE,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SORT_TYPE,
@@ -76,6 +73,12 @@ const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
+
+export const SectionHeaderRightContainer = styled.div`
+	display: flex;
+	align-items: center;
+`;
+
 const RecentlyViewedProductList = dynamic(
 	() => import('Components/desktop/recentlyViewedListWrapper'),
 	{
@@ -122,13 +125,15 @@ const CitiesPageElements = ({
 	location,
 	lang,
 	helmetFunctions,
-	nearByCityCodes,
 	prismicLongFormContent,
 	sections,
 	onMountDispatch,
 	pageType,
 	blogPosts,
 }: any) => {
+	const recommendedProductsCarouselRef = useRef<SwiperRefActions>(null);
+	const recommendedSwiperProps = useSwiperArrows();
+
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies });
 	}, []);
@@ -224,16 +229,43 @@ const CitiesPageElements = ({
 										4
 									}
 								>
-									<ViewAllLink
-										href={toursHref}
-										to={toursLink}
-									/>
+									<SectionHeaderRightContainer>
+										<ViewAllLink
+											href={toursHref}
+											to={toursLink}
+										/>
+										<NavigationButtons
+											showLeftArrow={
+												recommendedSwiperProps.showLeftArrow
+											}
+											showRightArrow={
+												recommendedSwiperProps.showRightArrow
+											}
+											prevSlide={
+												recommendedProductsCarouselRef
+													.current?.prevSlide
+											}
+											nextSlide={
+												recommendedProductsCarouselRef
+													.current?.nextSlide
+											}
+										/>
+									</SectionHeaderRightContainer>
 								</Conditional>
 							</FeedSectionHeader>
 							<ProductCardList
 								productIds={availableRecommendedProductIds}
 								showCityName={false}
 								renderImagesInServer={true}
+								productCarouselRef={
+									recommendedProductsCarouselRef
+								}
+								onSlideChanged={
+									recommendedSwiperProps.onSlideChanged
+								}
+								parentIdentifier={createSanitisedIdentifer(
+									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+								)}
 							/>
 						</div>
 					) : null}
@@ -298,24 +330,7 @@ const CitiesPageElements = ({
 				<ReviewSection city={cityCode} isDesktop />
 				<SpaceBlock space={6} />
 				<div className='core-column-container'>
-					<FeedSectionHeader
-						headingType={'h2'}
-						title={strings.NEARBY_CITIES_TO_EXPLORE}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.NEARBY_CITIES,
-						)}
-					>
-						<ViewAllLink
-							href={getCitiesHref(lang)}
-							to={getCitiesUrl(lang)}
-						/>
-					</FeedSectionHeader>
-					<CityCardList
-						paramLang={lang}
-						preCalculatedCityCodes={nearByCityCodes}
-						isNearByCitiesSection
-					/>
+					<NearByCitiesCarousel />
 				</div>
 
 				<Conditional if={slices}>

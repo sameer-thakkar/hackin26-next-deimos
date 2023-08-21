@@ -30,6 +30,7 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
 } from 'Contexts/algoliaSearchContext';
+import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
 	getLastVisitedCollectionName,
@@ -199,7 +200,12 @@ const HeadoutSessionIdSetterComponent = () => {
 	);
 };
 
-class AppElements extends App {
+type Props = {
+	store: any;
+	cookies: any;
+};
+
+class AppElements extends App<Props> {
 	static getInitialProps: any;
 
 	constructor(props: any) {
@@ -245,7 +251,6 @@ class AppElements extends App {
 
 	// @ts-expect-error TS(7031): Binding element 'hsid' implicitly has an 'any' typ... Remove this comment to see the full error message
 	onHSIDReady({ hsid }) {
-		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store } = this.props;
 		const hsidResolutionTime = new Date().getTime() - this.appMountTime;
 		sendVariableToDataLayer({
@@ -512,7 +517,6 @@ class AppElements extends App {
 				user: getUser(preLoadedState),
 			};
 		}
-		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store } = this.props;
 		const state = store.getState();
 		return {
@@ -531,7 +535,6 @@ class AppElements extends App {
 			currentPage,
 			currencyCode,
 		} = this.getCustomProperties(state);
-		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store } = this.props;
 		const pageSpecificProperties = this.getPageSpecificProperties(
 			state ?? store.getState(),
@@ -543,7 +546,6 @@ class AppElements extends App {
 			location: { query, asPath },
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<A... Remove this comment to see the full error message
 			host,
-			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 			cookies: serverCookies,
 		} = this.props;
 		const { lang, id } = query;
@@ -623,13 +625,11 @@ class AppElements extends App {
 			currentPage,
 			Component,
 			pageProps,
-			// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			store,
 			// @ts-expect-error TS(2339): Property 'deviceType' does not exist on type 'Read... Remove this comment to see the full error message
 			deviceType,
 			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
 			location,
-			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 			cookies,
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<A... Remove this comment to see the full error message
 			host,
@@ -729,104 +729,110 @@ class AppElements extends App {
 						searchIndexes={ALGOLIA_SEARCH_INDEXES}
 						lang={lang}
 					>
-						<Conditional if={hsidReady}>
-							<SiftAnalytics cookies={cookies} />
-						</Conditional>
+						<ProductCardProvider>
+							<Conditional if={hsidReady}>
+								<SiftAnalytics cookies={cookies} />
+							</Conditional>
 
-						<Conditional
-							if={!isSignedIn(cookies) && !isBookingPage}
-						>
-							<GoogleOneTapSignin />
-						</Conditional>
-
-						<Conditional if={!pageLoaded}>
-							<PageLoader />
-						</Conditional>
-						<Notifications key='notifications' />
-						<NotificationToast />
-						<Conditional if={!isBiLinkGeneratorPage && pageLoaded}>
-							<BiLinkBanner
-								// @ts-expect-error
-								setShowTimerPopUp={this.setShowTimerPopUp}
-								location={location}
-								isDesktop={PlatformUtils.isDesktop()}
-							/>
-						</Conditional>
-
-						<Conditional if={pageLoaded && !hideCommonHeader}>
-							<CommonHeader
-								currentPage={currentPage}
-								setFetchNearbyCities={() =>
-									this.setFetchNearbyCities()
-								}
-							/>
-						</Conditional>
-
-						<Conditional if={isLiveChatEnabled}>
-							<LiveChat isBot={isBot} location={location} />
-						</Conditional>
-						{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
-						<StickyBanner location={location} />
-
-						<Conditional if={showComponent && pageLoaded}>
-							<main
-								key='content-main'
-								className={
-									PlatformUtils.isDesktop()
-										? headerClassDesktop
-										: headerClassMobile
-								}
-								// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-								ref={this.selfRef}
+							<Conditional
+								if={!isSignedIn(cookies) && !isBookingPage}
 							>
-								<Component
-									{...pageProps}
-									deviceType={deviceType}
+								<GoogleOneTapSignin />
+							</Conditional>
+
+							<Conditional if={!pageLoaded}>
+								<PageLoader />
+							</Conditional>
+							<Notifications key='notifications' />
+							<NotificationToast />
+							<Conditional
+								if={!isBiLinkGeneratorPage && pageLoaded}
+							>
+								<BiLinkBanner
+									// @ts-expect-error
+									setShowTimerPopUp={this.setShowTimerPopUp}
+									location={location}
+									isDesktop={PlatformUtils.isDesktop()}
+								/>
+							</Conditional>
+
+							<Conditional if={pageLoaded && !hideCommonHeader}>
+								<CommonHeader
+									currentPage={currentPage}
 									setFetchNearbyCities={() =>
 										this.setFetchNearbyCities()
 									}
 								/>
-							</main>
-						</Conditional>
+							</Conditional>
 
-						<Conditional if={!showComponent && serverStatusCode}>
-							<Error
-								statusCode={serverStatusCode}
-								location={location}
-								query={location.query}
-								err={err}
-							/>
-						</Conditional>
+							<Conditional if={isLiveChatEnabled}>
+								<LiveChat isBot={isBot} location={location} />
+							</Conditional>
+							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
+							<StickyBanner location={location} />
 
-						<Conditional if={!isBiLinkGeneratorPage}>
-							<BiLinkPopup
-								showTimerPopUp={showTimerPopUp}
-								setShowTimerPopUp={this.setShowTimerPopUp}
-								location={location}
-							/>
-						</Conditional>
-
-						<HasOffers key='has-offers' />
-
-						<Conditional if={pageLoaded && !hideCommonFooter}>
-							<WhyHeadoutStrip key='whyHeadoutStrip' />
-							<Footer />
-						</Conditional>
-						<ServiceWorker key='service-worker' />
-
-						<LoginModal location={location} />
-						<AlgoliaSearchContext.Consumer>
-							{algoliaSearchIndexes => (
-								<CloseByCities
-									{...algoliaSearchIndexes}
-									fetchNearbyCities={
-										fetchNearbyCities ||
-										currentPage === PAGE_TYPE.CITIES ||
-										currentPage === PAGE_TYPE.HOME
+							<Conditional if={showComponent && pageLoaded}>
+								<main
+									key='content-main'
+									className={
+										PlatformUtils.isDesktop()
+											? headerClassDesktop
+											: headerClassMobile
 									}
+									// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+									ref={this.selfRef}
+								>
+									<Component
+										{...pageProps}
+										deviceType={deviceType}
+										setFetchNearbyCities={() =>
+											this.setFetchNearbyCities()
+										}
+									/>
+								</main>
+							</Conditional>
+
+							<Conditional
+								if={!showComponent && serverStatusCode}
+							>
+								<Error
+									statusCode={serverStatusCode}
+									location={location}
+									query={location.query}
+									err={err}
 								/>
-							)}
-						</AlgoliaSearchContext.Consumer>
+							</Conditional>
+
+							<Conditional if={!isBiLinkGeneratorPage}>
+								<BiLinkPopup
+									showTimerPopUp={showTimerPopUp}
+									setShowTimerPopUp={this.setShowTimerPopUp}
+									location={location}
+								/>
+							</Conditional>
+
+							<HasOffers key='has-offers' />
+
+							<Conditional if={pageLoaded && !hideCommonFooter}>
+								<WhyHeadoutStrip key='whyHeadoutStrip' />
+								<Footer />
+							</Conditional>
+							<ServiceWorker key='service-worker' />
+
+							<LoginModal location={location} />
+							<AlgoliaSearchContext.Consumer>
+								{algoliaSearchIndexes => (
+									<CloseByCities
+										{...algoliaSearchIndexes}
+										fetchNearbyCities={
+											fetchNearbyCities ||
+											currentPage === PAGE_TYPE.CITIES ||
+											currentPage === PAGE_TYPE.HOME
+										}
+									/>
+								)}
+							</AlgoliaSearchContext.Consumer>
+						</ProductCardProvider>
 					</AlgoliaSearchContextProvider>
 
 					<Conditional if={typeof window !== 'undefined'}>

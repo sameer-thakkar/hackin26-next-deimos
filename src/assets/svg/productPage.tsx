@@ -232,11 +232,21 @@ export const DropdownArrowSolidSvg = (props: React.SVGProps<SVGSVGElement>) => {
 
 export const LeftArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
-		<svg viewBox='0 0 12 20' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
 			<path
-				fillRule='evenodd'
-				d='M11 18.14l-1.094 1.146L1 9.643 9.906 0 11 1.145 3.187 9.643z'
-			/>
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				strokeWidth='1.2'
+				d='M8.5 11l-5-5 5-5'
+			></path>
 		</svg>
 	);
 };
@@ -269,11 +279,21 @@ export const RightArrowSvgThicker = (props: React.SVGProps<SVGSVGElement>) => (
 
 export const RightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
-		<svg viewBox='0 0 12 20' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
 			<path
-				fillRule='evenodd'
-				d='M1 18.14l1.094 1.146L11 9.643 2.094 0 1 1.145l7.813 8.498z'
-			/>
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				strokeWidth='1.2'
+				d='M3.5 1l5 5-5 5'
+			></path>
 		</svg>
 	);
 };
