@@ -18,7 +18,6 @@ import {
 
 import withCookies from 'HOC/withCookies';
 
-import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -97,6 +96,13 @@ const GuestTitle = styled.div`
 	color: ${colors.GREY['44']};
 `;
 
+/*
+  Raising specificity as payment methods have set it to 1 which causes dropdown to underflow placeholders
+*/
+const Form = styled.form`
+	z-index: 2;
+`;
+
 type CustomFieldsState = any;
 
 class CustomFields extends React.Component<{}, CustomFieldsState> {
@@ -113,8 +119,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		}
 	}
 
-	// @ts-expect-error TS(6133): 'prevState' is declared but its value is never rea... Remove this comment to see the full error message
-	componentDidUpdate(prevProps: {}, prevState: CustomFieldsState) {
+	componentDidUpdate(prevProps: {}) {
 		// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 		const { user, booking } = this.props;
 		// @ts-expect-error TS(2339): Property 'booking' does not exist on type '{}'.
@@ -364,8 +369,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		const {
 			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type 'R... Remove this comment to see the full error message
 			forceValidate,
-			// @ts-expect-error TS(2339): Property 'productTags' does not exist on type 'Rea... Remove this comment to see the full error message
-			productTags,
 			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking,
 			// @ts-expect-error TS(2339): Property 'onSetUserDetails' does not exist on type... Remove this comment to see the full error message
@@ -603,7 +606,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			};
 
 			return (
-				<ContainerItem tailwind={`mb-3 w-full`} key={index}>
+				<ContainerItem tailwind='mb-3 w-full' key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -949,7 +952,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 	render() {
 		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
-		const { booking, productTags } = this.props;
+		const { booking } = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -974,14 +977,14 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						</LSpan>
 					</SectionSubtext>
 				</HeadingBlock>
-				<form autoComplete='off'>
+				<Form autoComplete='off'>
 					<div className='user-details-wrapper'>
 						{primaryCustomerFieldsForm}
 					</div>
 					<div className='user-details-wrapper'>
 						{remainingCustomerFieldsForm}
 					</div>
-				</form>
+				</Form>
 			</Container>
 		);
 	}

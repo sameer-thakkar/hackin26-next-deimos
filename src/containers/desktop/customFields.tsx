@@ -18,7 +18,6 @@ import {
 
 import withCookies from 'HOC/withCookies';
 
-import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
 
 import {
@@ -67,6 +66,13 @@ https://bugs.chromium.org/p/chromium/issues/detail?id=587466
 hence putting arbitrary value in autoComplete attr of each input field, so chrome will not have any suggestions to show for that value.
 */
 const RANDOM_STR = 'disable-autocomplete';
+
+/*
+  Raising specificity as payment methods have set it to 1 which causes dropdown to underflow placeholders
+*/
+const Wrapper = styled.div`
+	z-index: 2;
+`;
 
 const GuestTitle = styled.div`
 	margin-top: 4rem;
@@ -588,7 +594,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-5`}
+					tailwind='mt-5'
 					key={index}
 				>
 					<FormElement
@@ -846,7 +852,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		} else {
 			userFields = booking?.userFields;
 		}
-		const requiresMultipleGuestDetails = userFields.length > 1;
+
 		const primaryCustomerFormData = userFields?.[0].map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
@@ -954,7 +960,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		}
 
 		return (
-			<div>
+			<Wrapper>
 				<form autoComplete={'off'}>
 					<div className='user-details-wrapper'>
 						{primaryCustomerFieldsForm}
@@ -963,7 +969,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						{remainingCustomerFieldsForm}
 					</div>
 				</form>
-			</div>
+			</Wrapper>
 		);
 	}
 }
