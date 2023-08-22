@@ -48,7 +48,6 @@ const BookNowButton = styled.button<{
 	border-radius: 0.8rem;
 	text-align: center;
 	color: ${colors.WHITE};
-	height: 4.8rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -65,7 +64,7 @@ const BookNowButton = styled.button<{
         `}
 
 	.btn-text {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	}
 `;
 

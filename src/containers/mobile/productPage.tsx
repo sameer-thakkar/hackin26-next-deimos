@@ -247,7 +247,7 @@ const BookNowCTA = styled.div`
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	padding: 1.6rem 2.4rem 2rem;
+	padding: 1.2rem 2.4rem 1.2rem;
 	z-index: 97;
 	background-color: ${colors.WHITE};
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);

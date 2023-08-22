@@ -67,7 +67,9 @@ const Button = ({
 			}}
 			disabled={disabled}
 		>
-			<ButtonTextWrapper className='block'>{children}</ButtonTextWrapper>
+			<ButtonTextWrapper className='btn-text-wrapper block'>
+				{children}
+			</ButtonTextWrapper>
 		</ButtonWrapper>
 	);
 };

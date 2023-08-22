@@ -87,6 +87,17 @@ const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 	z-index: 999;
 	padding: 1.2rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	.checkout-confirm-button {
+		width: 100%;
+		border-radius: 0.8rem;
+		background-color: #9e9e9e;
+		height: initial;
+		padding-top: 1.1rem;
+		padding-bottom: 1.3rem;
+		.btn-text-wrapper {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+		}
+	}
 `;
 
 const ReleaseModalWrapper = styled.div`

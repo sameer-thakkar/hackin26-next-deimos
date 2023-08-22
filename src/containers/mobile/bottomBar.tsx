@@ -86,7 +86,7 @@ const Button = styled.div`
 		deactivateNextButton,
 	}) => (deactivateNextButton ? colors.GREY_DS.G5 : colors.PURPS)};
 	display: flex;
-	padding: 1.2rem 5rem;
+	padding: 1.1rem 5rem 1.3rem;
 	height: fit-content;
 	align-self: center;
 	text-align: center;

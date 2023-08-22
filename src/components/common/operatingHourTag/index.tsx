@@ -58,8 +58,18 @@ const StyledDrawerContainer = styled.div`
 		align-items: center;
 		padding: 1.6rem 2.4rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G2};
+		.poi-name {
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+		.oh-name {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+		.close-btn {
+			padding: 0.5rem 0 0.5rem 0.5rem;
+		}
 	}
 `;
 const StyledOHButton = styled.button`
@@ -225,8 +235,15 @@ const OperatingHourTag = ({
 				>
 					<StyledDrawerContainer>
 						<div className='drawer-header'>
-							<LSpan className='block'>{poiName}</LSpan>
-							<button onClick={handleClose}>
+							<div>
+								<LSpan className='block poi-name'>
+									{poiName}
+								</LSpan>
+								<LSpan className='block oh-name'>
+									{strings.OPERATING_HOURS}
+								</LSpan>
+							</div>
+							<button className='close-btn' onClick={handleClose}>
 								<CloseIcon className='close-icon' />
 							</button>
 						</div>
@@ -241,7 +258,9 @@ const OperatingHourTag = ({
 					<Modal open={showOhTable}>
 						<div className='operating-hours-modal'>
 							<div className='modal-header'>
-								<LSpan className='block'>{poiName}</LSpan>
+								<LSpan className='block'>
+									{poiName}: {strings.OPERATING_HOURS}
+								</LSpan>
 								<button onClick={handleClose}>
 									<CloseIcon className='close-icon' />
 								</button>
