@@ -1519,6 +1519,9 @@ export const checkComboUpsellTreatmentConditions = ({
 };
 
 export const shouldShowComboUpsellScreen = (id: string, tourId: string) => {
+	return false;
+
+	// eslint-disable-next-line no-unreachable
 	if (!id) {
 		return false;
 	}
@@ -1532,6 +1535,7 @@ export const shouldShowComboUpsellScreen = (id: string, tourId: string) => {
 
 	return checkComboUpsellTreatmentConditions({ noTrack: false });
 };
+
 export const getSeatNumbers = (
 	savedSessions: any,
 	id: any,
