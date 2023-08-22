@@ -93,7 +93,7 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 	const isInventoryAvailable =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[defaultSelectedDate];
 	const { inventoryMap } = inventoryData;
-	const isDateSelectionEnabled = isUnavailableProduct(inventoryMap);
+	const isDateSelectionEnabled = !isUnavailableProduct(inventoryMap);
 	const isTimeSelectionEnabled = Boolean(
 		selectedTourDate && !hasFlexiStartTime,
 	);
