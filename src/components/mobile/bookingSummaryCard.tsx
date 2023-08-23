@@ -1087,7 +1087,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 							tooltipHTML={tooltipText}
 							heading={strings.CMN_SIGN_IN}
 							tooltipType='cashback'
-							// @ts-expect-error TS(2322): Type 'Element | null' is not assignable to type 'n... Remove this comment to see the full error message
 							icon={
 								isMobile ? (
 									<CashWings height={3} width={3} />

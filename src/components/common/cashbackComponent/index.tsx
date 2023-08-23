@@ -50,14 +50,12 @@ const CashbackLineComponent = ({
 			<CashbackLabel>{cashbackAmount}</CashbackLabel>
 			{!isPaxSelectionDrawer && (
 				<PriceBreakupItemTooltip
-					// @ts-expect-error
 					position='br'
 					tooltipHTML={tooltip}
 					tooltipType='cashback'
 					className='noMargin'
 					trackMultiple
 				>
-					{/*@ts-expect-error*/}
 					<Info
 						className='cursor-pointer w-2 h-2'
 						color={COLORS.GRAY.G3}
@@ -118,14 +116,12 @@ const CashbackBlockComponent = ({
 					</CashbackBlockLabel>
 				</CashbackBlockContentSection>
 				<PriceBreakupItemTooltip
-					// @ts-expect-error
 					position='bl'
 					tooltipHTML={tooltip}
 					tooltipType='cashback'
 					className='noMargin'
 					trackMultiple
 				>
-					{/*@ts-expect-error*/}
 					<Info
 						className='cursor-pointer w-2 h-2'
 						color={COLORS.GRAY.G3}

@@ -487,8 +487,6 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 			<BreakupItemTooltip
 				text={cashBackHTML}
 				tooltipHTML={loginPromptSection}
-				// @ts-expect-error TS(2322): Type '{ text: Element; tooltipHTML: Element; disab... Remove this comment to see the full error message
-				disableToolTipIcon={false}
 				tooltipType='cashback'
 			/>
 		);

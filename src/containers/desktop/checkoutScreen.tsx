@@ -926,19 +926,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 				{!showcaseOnlyCurrency ? (
 					<Container tailwind='mt-2 items-center'>
-						<ContainerItem>
-							<Text
-								size='2'
-								typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-								color={colors.GREY['44']}
-								className='block'
-							>
-								{strings.formatString(
-									strings.CP_YOU_PAY,
-									billablePriceAsString || '',
-								)}
-							</Text>
-						</ContainerItem>
 						<ContainerItem className='pt-0.5'>
 							<BreakupItemTooltip
 								tooltipHTML={
@@ -957,11 +944,27 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 											: null}
 									</LP>
 								}
-								disableToolTipIcon={false}
 								tooltipType='billable currency'
 							>
-								{/* @ts-expect-error TS(2322): Type 'Element' is not assignable to type 'null | u... Remove this comment to see the full error message */}
-								{this.helpIcon}
+								<ContainerItem>
+									<Text
+										size='2'
+										typeSetLabel={
+											TYPE_LABELS.UI_LABEL_REGULAR
+										}
+										color={colors.GREY['44']}
+										className='block'
+									>
+										{billableCurrency
+											? strings.formatString(
+													strings.CP_BILLABLE
+														.CURRENCY,
+													billableCurrency?.code,
+											  )
+											: null}
+									</Text>
+									{this.helpIcon}
+								</ContainerItem>
 							</BreakupItemTooltip>
 						</ContainerItem>
 					</Container>

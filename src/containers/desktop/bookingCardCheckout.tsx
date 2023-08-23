@@ -934,12 +934,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 									}
 								</LP>
 							}
-							disableToolTipIcon={false}
-							// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 							position='br'
 							tooltipType='service fee'
 						>
-							{/* @ts-expect-error TS(2322): Type 'Element' is not assignable to type 'null | u... Remove this comment to see the full error message */}
 							{this.helpIcon}
 						</BreakupItemTooltip>
 					</StyledContainerItem>
@@ -1115,10 +1112,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					</StyledContainerItem>
 					<BreakupItemTooltip
 						tooltipHTML={loginPromptSection}
-						disableToolTipIcon={false}
 						tooltipType='cashback'
 					>
-						{/* @ts-expect-error TS(2322): Type 'Element' is not assignable to type 'null | u... Remove this comment to see the full error message */}
 						<StyledContainer>
 							{/* @ts-expect-error TS(2769): No overload matches this call. */}
 							<StyledContainerItem marginLeft={1}>
@@ -1298,7 +1293,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			cashbackAmount,
 			walletCreditsUsed,
 			walletCreditsAsString,
-			billablePriceAsString,
 		} = this.getBreakupInfo();
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -1400,21 +1394,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 						className='align-items-center'
 					>
 						<StyledContainerItem>
-							<Text
-								color={colors.GREY['44']}
-								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-								className='block'
-							>
-								{billableCurrency
-									? strings.formatString(
-											strings.CP_YOU_PAY,
-											billablePriceAsString,
-									  )
-									: null}
-							</Text>
-						</StyledContainerItem>
-
-						<StyledContainerItem>
 							<BreakupItemTooltip
 								tooltipHTML={
 									<LP className='block'>
@@ -1430,11 +1409,26 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 											: null}
 									</LP>
 								}
-								disableToolTipIcon={false}
 								tooltipType='billable currency'
 							>
-								{/* @ts-expect-error TS(2322): Type 'Element' is not assignable to type 'null | u... Remove this comment to see the full error message */}
-								{this.helpIcon}
+								<StyledContainerItem>
+									<Text
+										color={colors.GREY['44']}
+										typeSetLabel={
+											TYPE_LABELS.UI_LABEL_MEDIUM
+										}
+										className='block'
+									>
+										{billableCurrency
+											? strings.formatString(
+													strings.CP_BILLABLE
+														.CURRENCY,
+													billableCurrency?.code,
+											  )
+											: null}
+									</Text>
+									{this.helpIcon}
+								</StyledContainerItem>
 							</BreakupItemTooltip>
 						</StyledContainerItem>
 					</StyledContainer>

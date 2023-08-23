@@ -60,7 +60,6 @@ const CashbackEligible = ({ user, cashbackAsString }: Props) => {
 					<BreakupItemTooltip
 						text={cashbackText}
 						tooltipHTML={loginPromptSection}
-						// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 						position='tc'
 						tooltipType='cashback'
 					/>

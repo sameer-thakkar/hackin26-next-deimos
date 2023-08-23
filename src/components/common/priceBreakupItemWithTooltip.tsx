@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -38,21 +38,31 @@ const InfoItem = styled.div`
 	}
 `;
 
+type PriceBreakupItemTooltipPropType = {
+	position?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r' | 'tc' | 'bc';
+	text?: any;
+	tooltipType?: string;
+	tooltipHTML?: any;
+	children?: ReactElement;
+	className?: string;
+	icon?: string | ReactElement | null;
+	heading?: string;
+	triggerCondition?: 'CLICK' | 'HOVER' | null;
+	trackMultiple?: boolean;
+};
+
 const PriceBreakupItemTooltip = ({
-	// @ts-expect-error TS(7031): Binding element 'tooltipType' implicitly has an 'a... Remove this comment to see the full error message
 	tooltipType,
-	// @ts-expect-error TS(7031): Binding element 'text' implicitly has an 'any' typ... Remove this comment to see the full error message
 	text,
-	position = null,
-	// @ts-expect-error TS(7031): Binding element 'tooltipHTML' implicitly has an 'a... Remove this comment to see the full error message
+	position,
 	tooltipHTML,
-	children = null,
+	children,
 	className = '',
 	icon = null,
 	heading = '',
 	triggerCondition = null,
 	trackMultiple = false,
-}) => {
+}: PriceBreakupItemTooltipPropType) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
 	const [trackedTooltipEvent, markAsTracked] = React.useState(false);
