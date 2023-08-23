@@ -80,6 +80,7 @@ export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
 				}
 				span {
 					line-height: 2rem;
+					width: 60%;
 				}
 			}`}
 		.tour-name {
