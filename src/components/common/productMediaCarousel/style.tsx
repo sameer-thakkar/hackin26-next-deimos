@@ -1,6 +1,7 @@
 import styled, { css, keyframes } from 'styled-components';
 
 import { SlidesWrapper } from 'Components/common/customSwiper/styles';
+import { ArrowButton } from 'Components/desktop/carousel';
 
 import colors from 'Static/typography/colors';
 
@@ -94,6 +95,25 @@ export const StyledContainer = styled.div<{
 
 	ul {
 		list-style: none;
+	}
+
+	@media (min-width: 768px) {
+		${ArrowButton} {
+			justify-content: initial;
+
+			svg {
+				width: 1.2rem;
+				height: 1.2rem;
+			}
+
+			.prev-button {
+				margin: 0 0.5rem 0 0.7rem;
+			}
+
+			.next-button {
+				margin: 0 0.7rem 0 0.5rem;
+			}
+		}
 	}
 
 	@media (max-width: 768px) {

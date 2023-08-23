@@ -606,7 +606,7 @@ export const Swiper = ({
 					posY={getNextPrevPos('Y')}
 					aria-label='Previous slide'
 				>
-					<LeftArrowSvg />
+					<LeftArrowSvg className='prev-button' />
 				</ArrowButton>
 			) : null}
 			{shouldShowNextPrevBtn(false) ? (
@@ -621,7 +621,7 @@ export const Swiper = ({
 					posY={getNextPrevPos('Y')}
 					aria-label='Next slide'
 				>
-					<RightArrowSvg />
+					<RightArrowSvg className='next-button' />
 				</ArrowButton>
 			) : null}
 		</Container>
