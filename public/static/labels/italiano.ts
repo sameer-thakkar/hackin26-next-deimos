@@ -1944,6 +1944,7 @@ export const IT = {
 		PRICE_BREAKUP: 'Dettagli di prezzo',
 	},
 	TRAVELER_MEDIA: 'Le istantanee dei nostri ospiti',
+	SEAT_SELECTION: 'Selezione posti',
 	LTT: {
 		SELECT_TIME: 'Seleziona un orario',
 		AVAILABLE_TIME: 'Orario disponibile',

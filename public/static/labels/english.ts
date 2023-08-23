@@ -2036,8 +2036,8 @@ export const EN = {
 		VIEW_SELECTED_SEATS: 'View selected seats',
 		BACK_TO_SEATMAP: 'Back to the seatmap',
 		SEATS_SELECTED: {
-			SINGLE: '{0} Seat Selected',
-			PLURAL: '{0} Seats Selected',
+			SINGLE: '{0} seat selected',
+			PLURAL: '{0} seats selected',
 		},
 		SESSION_EXPIRED: {
 			HEADING: 'Oops! This session has expired.',

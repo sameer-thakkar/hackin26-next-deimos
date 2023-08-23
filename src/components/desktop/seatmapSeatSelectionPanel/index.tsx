@@ -15,6 +15,7 @@ import ButtonLoader from 'Assets/svg/buttonLoader';
 import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
 import { getProduct } from 'Utils/stateUtils';
 
+import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const SeatmapSeatSelectionPanel = ({
@@ -33,7 +34,7 @@ const SeatmapSeatSelectionPanel = ({
 }: seatmapSeatSelectionPanelProps) => {
 	const savedSeats = useRef([]);
 	const product = useSelector(state => getProduct(state, tgid));
-	const { name, id } = product;
+	const { name } = product;
 	const { totalPrice, scratchPrice } = getTotalPriceWithCurrency(
 		selectedSeats,
 		currency,
@@ -52,7 +53,9 @@ const SeatmapSeatSelectionPanel = ({
 			hasPromotionBanner={hasPromotionBanner}
 			closing={isClosing}
 		>
-			<TourHeader>
+			<TourHeader
+				$isOverflowing={String(tgid) === HARRY_POTTER_CURSED_CHILD_TGID}
+			>
 				<div className='content'>
 					<div className='tour-name'>{name}</div>
 					<DateTimeDetails id={tgid} />

@@ -29,7 +29,6 @@ export const SelectedSeatsHeading = styled.div`
 	justify-content: space-between;
 	align-items: center;
 	.seat-count {
-		text-transform: lowercase;
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 		color: ${COLORS.GRAY.G2}
 	}

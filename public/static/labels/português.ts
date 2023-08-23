@@ -1922,6 +1922,7 @@ export const PT = {
 		WHO_COMING: 'Selecione o número de visitantes',
 		PRICE_BREAKUP: 'Detalhes do preço',
 	},
+	SEAT_SELECTION: 'Selecionar assentos',
 	TRAVELER_MEDIA: 'Fotos para os nossos clientes',
 	LTT: {
 		SELECT_TIME: 'Selecionar um horário',

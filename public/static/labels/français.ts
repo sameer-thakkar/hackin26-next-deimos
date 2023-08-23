@@ -1945,6 +1945,7 @@ export const FR = {
 		WHO_COMING: 'Sélectionner le nombre de personnes',
 		PRICE_BREAKUP: 'Répartition du prix',
 	},
+	SEAT_SELECTION: 'Sélectionner vos sièges',
 	TRAVELER_MEDIA: 'Photos de nos client·e·s',
 	LTT: {
 		SELECT_TIME: 'Sélectionner une heure',

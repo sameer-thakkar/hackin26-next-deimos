@@ -31,6 +31,7 @@ export const BottomBarDetails = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
 		color: ${colors.TEXT_BEACH};
 		margin-top: 0.2rem;
+		white-space: nowrap;
 	}
 `;
 

@@ -1960,6 +1960,7 @@ export const ES = {
 		WHO_COMING: 'Selecciona el número de personas',
 		PRICE_BREAKUP: 'Desglose del precio',
 	},
+	SEAT_SELECTION: 'Seleccionar asientos',
 	TRAVELER_MEDIA: 'Fotos de nuestros viajeros',
 	LTT: {
 		SELECT_TIME: 'Selecciona un horario',

@@ -68,8 +68,13 @@ export const formatDateToYYYYMMDD = (myDate: any) => {
 	)}-${`0${myDate.getDate()}`.slice(-2)}`;
 };
 
-export const getHumanReadableDate = (formattedDate: string, lang?: string) => {
-	return dayjs(formattedDate, 'YYYY-MM-DD', lang).format('Do MMM');
+export const getHumanReadableDate = (
+	formattedDate: string,
+	lang?: string,
+	outputFormat = 'Do MMM',
+	inputFormat = 'YYYY-MM-DD',
+) => {
+	return dayjs(formattedDate, inputFormat, lang).format(outputFormat);
 };
 
 export const getDayJSLocaleAndHumanReadableDate = (
@@ -80,10 +85,17 @@ export const getDayJSLocaleAndHumanReadableDate = (
 	return getHumanReadableDate(formattedDate);
 };
 
-export const getHumanReadableTime = (formattedTime?: string, lang?: string) => {
+export const getHumanReadableTime = (
+	formattedTime?: string,
+	lang?: string,
+	outputFormat = 'LT',
+	inputFormat?: string,
+) => {
 	const format =
 		formattedTime && formattedTime?.length <= 5 ? 'HH:mm' : 'HH:mm:ss';
-	return dayjs(formattedTime, format, lang).format('LT');
+	return dayjs(formattedTime, inputFormat ?? format, lang).format(
+		outputFormat,
+	);
 };
 
 export const getHumanReadableDateTime = (inventory: any) => {

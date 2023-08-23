@@ -52,20 +52,41 @@ export const PanelWrapper = styled.aside<{
 		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
 `;
 
-export const TourHeader = styled.div`
+export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
 	padding: 2.4rem;
 	display: flex;
 	gap: 1.2rem;
 	align-items: center;
 	.content {
+		max-width: 24.586rem;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
-		.date-time-subheading {
-			height: 1.6rem;
-		}
+		${({ $isOverflowing }) =>
+			$isOverflowing &&
+			`.date-time-subheading {
+				line-height: 2rem;
+				flex-wrap: wrap;
+				.date-time-separator {
+					display: none;
+				}
+				.time-heading {
+					margin-left: 2.2rem;
+				}
+				svg {
+					position: relative;
+					top: 8px;
+				}
+				span {
+					line-height: 2rem;
+				}
+			}`}
 		.tour-name {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
 		}
 	}
 	.edit-cta {

@@ -12,9 +12,12 @@ import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSel
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowIconSvg } from 'Assets/svg/product';
 
-import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
-import dayjs from 'Utils/dayjsUtil';
-import { getBooking, getCalendarInventories } from 'Utils/stateUtils';
+import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getCurrentLanguageCode,
+} from 'Utils/stateUtils';
 
 import { setBookingDate } from 'Actions/booking';
 
@@ -33,16 +36,21 @@ const DateTimeDetails = ({
 	const inventoryData = useSelector(state =>
 		getCalendarInventories(state, id),
 	);
+	const lang = useSelector(getCurrentLanguageCode);
 
 	const { selectedDate, selectedTime } = booking ?? {};
+	const dateDetails = selectedDate
+		? getHumanReadableDate(selectedDate, lang, 'll')
+		: '';
 	const isTwoPartShow = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
 	const partTwoTime = selectedTime ? hpPartTwoTime(selectedTime) : '';
-	const partTwodayJSTime = partTwoTime ? dayjs(partTwoTime, 'HH:mm:ss') : '';
-	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
-	const dateDetails = selectedDate ? format(dateTime, 'd mmm, yyyy') : '';
+	const partTwoTimeDetails = partTwoTime
+		? getHumanReadableTime(partTwoTime, lang, ' & LT', 'HH:mm:ss')
+		: '';
 	const timeDetails =
-		selectedDate && selectedTime ? format(dateTime, 'h:MM TT') : '';
-	const partTwoTimeDetails = format(partTwodayJSTime, ' & h:MM TT');
+		selectedDate && selectedTime
+			? getHumanReadableTime(selectedTime, lang, 'LT', 'HH:mm:ss')
+			: '';
 
 	if (!selectedDate) {
 		const { sortedInventoryDates } = inventoryData;
@@ -72,7 +80,7 @@ const DateTimeDetails = ({
 				/>
 				{dateDetails}
 				<span className='date-time-separator' />
-				<span>
+				<span className='time-heading'>
 					{timeDetails}
 					<Conditional if={isTwoPartShow}>
 						{partTwoTimeDetails}

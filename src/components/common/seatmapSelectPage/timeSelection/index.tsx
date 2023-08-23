@@ -20,7 +20,7 @@ import { RightArrowIconSvg } from 'Assets/svg/product';
 
 import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
-import { format, formatTime } from 'Utils/dateUtils';
+import { format, formatTime, getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
@@ -231,6 +231,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 			highlightSelectedTimeSlot = true,
 			date,
 			booking,
+			lang,
 		} = this.props;
 		const { selectedDate } = booking ?? {};
 		const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
@@ -248,7 +249,11 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 							<div className='time'>
 								<div className='time-index'>1</div>
 								<div className='show-details'>
-									{formatTime(timeSlot?.startTime)}
+									{getHumanReadableTime(
+										timeSlot?.startTime,
+										lang,
+										'LT',
+									)}
 									<div className='duration'>
 										<Sandclock />
 										<p>{strings.DURATION}: 2hr 40min</p>
@@ -262,7 +267,11 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 							<div className='time'>
 								<div className='time-index'>2</div>
 								<div className='show-details'>
-									{formatTime(partTwoTime)}
+									{getHumanReadableTime(
+										partTwoTime,
+										lang,
+										'LT',
+									)}
 									<div className='duration'>
 										<Sandclock />
 										<p>{strings.DURATION}: 2hr 35min</p>
@@ -288,7 +297,11 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 							{strings.LTT.EXPERIENCE_AVAILABLE_ONLY_AT}
 						</div>
 						<div className='time'>
-							{formatTime(timeSlots?.[0]?.startTime)}
+							{getHumanReadableTime(
+								timeSlots?.[0]?.startTime,
+								lang,
+								'LT',
+							)}
 						</div>
 					</SingleTimeSlot>
 					{showContinueButton &&
@@ -324,7 +337,11 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 				>
 					<div className='content-column'>
 						<div className='time'>
-							{formatTime(timeSlot?.startTime)}
+							{getHumanReadableTime(
+								timeSlot?.startTime,
+								lang,
+								'LT',
+							)}
 						</div>
 						<Conditional if={hasSellingOutFastBooster}>
 							<div className='selling-fast-booster'>

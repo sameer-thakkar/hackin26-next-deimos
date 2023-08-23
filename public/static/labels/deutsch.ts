@@ -1919,6 +1919,7 @@ export const DE = {
 		WHO_COMING: 'Personenanzahl angeben',
 		PRICE_BREAKUP: 'Preisübersicht',
 	},
+	SEAT_SELECTION: 'Platzwahl',
 	TRAVELER_MEDIA: 'Schnappschüsse von unseren Gästen',
 	LTT: {
 		SELECT_TIME: 'Wählen Sie eine Zeit',
@@ -1929,20 +1930,20 @@ export const DE = {
 		INTERVAL: 'Pause',
 		EDIT: 'Ändern',
 		CLEAR_ALL: 'Alle entfernen',
-		SELECTION_CLEARED: 'Selection cleared',
-		UNDO: 'Undo',
-		TOTAL: 'Total',
-		VIEW_SELECTED_SEATS: 'View selected seats',
-		BACK_TO_SEATMAP: 'Back to the seatmap',
+		SELECTION_CLEARED: 'Auswahl entfernt',
+		UNDO: 'Rückgängig machen',
+		TOTAL: 'Gesamtbetrag',
+		VIEW_SELECTED_SEATS: 'Ausgewählte Plätze anzeigen',
+		BACK_TO_SEATMAP: 'Zurück zum Sitzplan',
 		SEATS_SELECTED: {
 			SINGLE: '{0} Platz ausgewählt',
 			PLURAL: '{0} Plätze ausgewählt',
 		},
 		SESSION_EXPIRED: {
-			HEADING: 'Oops! This session has expired.',
+			HEADING: 'Hoppla! Die Sitzung ist abgelaufen.',
 			SUBTEXT:
-				'Seems like you need some more time to confirm your selection. Please reselect the seats to proceed with the booking.',
-			CTA: 'Reselect seats',
+				'Brauchen Sie noch etwas Zeit, um Ihre Auswahl zu bestätigen? Wählen Sie die Plätze erneut aus, um mit der Buchung fortzufahren.',
+			CTA: 'Plätze erneut auswählen',
 		},
 	},
 	REVIEW_SECTION: {
