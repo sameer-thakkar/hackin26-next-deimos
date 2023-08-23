@@ -28,6 +28,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
+
 const StyledPaymentMethodCard = styled.div<{
 	isLastCard?: boolean;
 	isSelected?: boolean;
@@ -283,7 +285,7 @@ const MultiPaymentMethodSelection = ({
 	};
 
 	return (
-		<StyledPaymentMethodsWrapper>
+		<StyledPaymentMethodsWrapper id={PAYMENT_METHODS_CONTAINER_ID}>
 			<Text
 				color={colors.GREY_DS.G2}
 				typeSetLabel={TYPE_LABELS.HEADING_LARGE}

@@ -1,3 +1,5 @@
+import { PAYMENT_METHODS_CONTAINER_ID } from 'Components/common/multiPaymentMethodSelection';
+
 import requestAnimationFrame from './requestAnimFrameShimLayer';
 /* eslint-disable */
 // Get the top position of an element in the document
@@ -132,5 +134,46 @@ export const removeBodyScroll = (remove: any) => {
 		document.body.style.top = null;
 		// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string'.
 		document.body.style.position = null;
+	}
+};
+
+export const scrollToFirstInputError = ({
+	isMobile = false,
+}: {
+	isMobile: boolean;
+}) => {
+	const firstInputErrorField = document.querySelector('.input-error');
+	if (firstInputErrorField) {
+		smoothScroll(
+			firstInputErrorField,
+			250,
+			() => {
+				(firstInputErrorField as any).focus();
+			},
+			null,
+			false,
+			isMobile ? 250 : 200,
+		);
+	}
+};
+
+export const scrollToPaymentMethodsContainer = ({
+	isMobile = false,
+}: {
+	isMobile: boolean;
+}) => {
+	const paymentMethodsContainer = document?.getElementById(
+		PAYMENT_METHODS_CONTAINER_ID,
+	);
+
+	if (paymentMethodsContainer) {
+		smoothScroll(
+			paymentMethodsContainer,
+			250,
+			() => {},
+			null,
+			false,
+			isMobile ? 250 : 200,
+		);
 	}
 };

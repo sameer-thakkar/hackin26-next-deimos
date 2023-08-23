@@ -204,7 +204,9 @@ const AdyenPaymentFields = ({
 						title={strings.PMP_HOLDER_NAME.title}
 						error={cardHolderNameError}
 						noSubtitle
-						tailwind='relative'
+						tailwind={`relative ${
+							cardHolderNameError ? 'input-error' : ''
+						}`}
 					>
 						<FieldWrapper $halfWidth={!isMobile}>
 							<Input
@@ -237,7 +239,11 @@ const AdyenPaymentFields = ({
 							error={
 								adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
 							}
-							tailwind='relative'
+							tailwind={`relative ${
+								adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
+									? 'input-error'
+									: ''
+							}`}
 							noSubtitle
 						>
 							<FieldWrapper>
@@ -274,7 +280,13 @@ const AdyenPaymentFields = ({
 										ADYEN.FIELD_TYPE.EXPIRY_DATE
 									]
 								}
-								tailwind='relative'
+								tailwind={`relative ${
+									adyenFieldErrors[
+										ADYEN.FIELD_TYPE.EXPIRY_DATE
+									]
+										? 'input-error'
+										: ''
+								}`}
 								noSubtitle
 							>
 								<InputField
@@ -300,7 +312,11 @@ const AdyenPaymentFields = ({
 								size='full'
 								title={strings.PMP_CARD_CVV.title}
 								error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
-								tailwind='relative'
+								tailwind={`relative ${
+									adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
+										? 'input-error'
+										: ''
+								}`}
 								noSubtitle
 							>
 								<InputField

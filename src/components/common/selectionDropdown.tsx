@@ -186,7 +186,7 @@ const SelectionDropdown = ({
 		<DropdownWrapper
 			ref={dropdown}
 			className={`${className || ''} ${isOpen ? 'dropdown-open' : ''} ${
-				showError ? 'error' : ''
+				showError ? 'error input-error' : ''
 			}`}
 		>
 			<div

@@ -243,7 +243,7 @@ export const isFixedStart = (tour: any) => {
 export const getConstructedDateTimeData = (booking: any, pricing: any) => {
 	const { id, selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
-	const expandedDate = formatUsingDayJS(dateTime, 'ddd, Do MMM, YYYY');
+	const expandedDate = formatUsingDayJS(dateTime, 'ddd, MMM D, YYYY');
 	let timeWithoutSeconds = formatUsingDayJS(dateTime, 'LT');
 	const monthName = formatUsingDayJS(dateTime, 'mmm');
 	const dateOfMonth = formatUsingDayJS(dateTime, 'dd');

@@ -33,6 +33,10 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import {
+	scrollToFirstInputError,
+	scrollToPaymentMethodsContainer,
+} from 'Utils/scrollUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -261,6 +265,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		});
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;
 		}
 		if (bookingDataValidity.isValid) {
@@ -269,20 +274,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 			});
 			this.initiateBooking();
 		} else {
-			// scroll to first error input field
-			const firstError = document.querySelectorAll(
-				'.input-error, .input-empty',
-			);
-			if (firstError.length) {
-				(firstError[0] as any).focus();
-				firstError[0].scrollIntoView({
-					behavior: 'smooth',
-					block: 'center',
-					inline: 'nearest',
-				});
-			} else {
-				notify.show(bookingDataValidity.error, 'error', 3000);
-			}
+			// wait for the card errors' calculation (depends on forceValidate)
+			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
+			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
 	};
 
@@ -292,6 +286,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			this.setState(
 				{
 					isBookNowClicked: true,
+					forceValidate: true,
 				},
 				() => {
 					this.onMakeBooking(paymentMethod);
@@ -319,7 +314,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 	}
 
 	render() {
-		const { isKeyBoardOpen, paymentMethod, showLoader } = this.state;
+		const { forceValidate, isKeyBoardOpen, paymentMethod, showLoader } =
+			this.state;
 		const {
 			lang,
 			booking,
@@ -381,6 +377,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					<BookingUserDetails
 						// @ts-expect-error TS(2322): Type '{ isSeatMap: boolean; profileType: any; }' i... Remove this comment to see the full error message
 						profileType={profileType}
+						forceValidate={forceValidate}
 					/>
 
 					<Conditional if={pricePayable}>

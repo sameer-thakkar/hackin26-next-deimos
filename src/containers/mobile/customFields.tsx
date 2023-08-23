@@ -443,10 +443,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
 			}
-			return inputValue &&
-				inputValue.length < 1 &&
-				required &&
-				forceValidate
+			return inputValue?.length < 1 && required && forceValidate
 				? `${displayName} is missing`
 				: null;
 		};
@@ -496,7 +493,10 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		// Showing nothing on correct HTML
 		if (name === FIELD_NAME.NAME) {
 			return (
-				<ContainerItem tailwind={`mb-3 w-full`} key={index}>
+				<ContainerItem
+					tailwind={`w-full ${showErrorMessage ? 'mb-6' : 'mb-3'}`}
+					key={index}
+				>
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_FULL_NAME}
@@ -546,7 +546,10 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				blurHandler(phoneNoObject);
 			};
 			return (
-				<ContainerItem tailwind='mb-3' key={index}>
+				<ContainerItem
+					tailwind={`${showErrorMessage ? 'mb-6' : 'mb-3'}`}
+					key={index}
+				>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -660,6 +663,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					<Input
 						height={null}
 						size='full'
+						className={showErrorMessage ? 'input-error' : ''}
 						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 						handleBlur={blurHandler}
 						id={customID}
@@ -786,7 +790,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		}
 		return (
 			<React.Fragment key='email'>
-				<ContainerItem tailwind={`mb-3`} key={index}>
+				<ContainerItem
+					tailwind={`${
+						(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
+					}`}
+					key={index}
+				>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -815,7 +824,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					</FormElement>
 				</ContainerItem>
 
-				<ContainerItem tailwind={`mb-3`} key={`verify`}>
+				<ContainerItem
+					tailwind={`${
+						(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
+					}`}
+					key={`verify`}
+				>
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_CONFIRM_EMAIL}

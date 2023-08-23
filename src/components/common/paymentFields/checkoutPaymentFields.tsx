@@ -244,7 +244,9 @@ const CheckoutPaymentFields = ({
 						title={strings.PMP_HOLDER_NAME.title}
 						error={cardHolderNameError}
 						noSubtitle
-						tailwind='relative'
+						tailwind={`relative ${
+							cardHolderNameError ? 'input-error' : ''
+						}`}
 					>
 						<FieldWrapper $halfWidth={!isMobile}>
 							<Input
@@ -279,8 +281,10 @@ const CheckoutPaymentFields = ({
 							size='full'
 							title={strings.PMP_CARD_NUMBER.title}
 							error={cardNumberFieldError}
-							tailwind='relative'
 							noSubtitle
+							tailwind={`relative ${
+								cardNumberFieldError ? 'input-error' : ''
+							}`}
 						>
 							<FieldWrapper>
 								<InputField
@@ -308,7 +312,9 @@ const CheckoutPaymentFields = ({
 								size='full'
 								title={strings.PMP_CARD_EXPIRY.title}
 								error={expiryFieldError}
-								tailwind='relative'
+								tailwind={`relative ${
+									expiryFieldError ? 'input-error' : ''
+								}`}
 								noSubtitle
 							>
 								<InputField
@@ -330,7 +336,9 @@ const CheckoutPaymentFields = ({
 								size='full'
 								title={strings.PMP_CARD_CVV.title}
 								error={cvvFieldError}
-								tailwind='relative'
+								tailwind={`relative ${
+									cvvFieldError ? 'input-error' : ''
+								}`}
 								noSubtitle
 							>
 								<InputField

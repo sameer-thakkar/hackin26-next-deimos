@@ -16,6 +16,7 @@ import {
 } from 'Utils/validationUtils';
 
 import {
+	COMMON_FIELD_NAME,
 	FIELD_NAME,
 	MAX_LENGTH_FOR_PHONE_NUMBER,
 	PAYMENT_METHOD,
@@ -86,16 +87,54 @@ export const getUserFieldValidationFunc = ({ name }: any) => {
 	}
 };
 
+const getCombosUserFields = (booking: any) => {
+	const { comboSelections } = booking;
+	let userFields: any = [];
+
+	Object.values(comboSelections).forEach(
+		(tourSelectionData: any, tourIndex: number) => {
+			const { tourUserFields: tourUserFieldsArray } = tourSelectionData;
+			/* `tourUserFields` variable is an array of arrays, 
+			each index contains the user fields for one pax type. */
+			tourUserFieldsArray.forEach((tourUserFields: any) => {
+				const tourCustomUserFields = tourUserFields.filter(
+					(field: any) =>
+						field.name !== COMMON_FIELD_NAME.NAME &&
+						field.name !== COMMON_FIELD_NAME.EMAIL &&
+						field.name !== COMMON_FIELD_NAME.PHONE,
+				);
+				const userFieldsForCurrentIndex = userFields?.[tourIndex] || [];
+
+				/* The first tour's common user fields (i.e. name, email and phone) are common
+			 	to all tours, so we only need to add them once. */
+				if (tourIndex === 0) {
+					userFields[tourIndex] = [
+						...userFieldsForCurrentIndex,
+						...tourUserFields,
+					];
+				} else {
+					userFields[tourIndex] = [
+						...userFieldsForCurrentIndex,
+						...tourCustomUserFields,
+					];
+				}
+			});
+		},
+	);
+
+	return userFields;
+};
+
 export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 	let userFields;
 	if (isCombo) {
-		userFields = getCommonTourUserFields(booking);
+		userFields = getCombosUserFields(booking);
 	} else {
 		userFields = booking?.userFields;
 	}
 	// @ts-expect-error TS(7034): Variable 'errorsArray' implicitly has type 'any[]'... Remove this comment to see the full error message
 	const errorsArray = [];
-	userFields?.forEach((user: any, guestIndex: any) => {
+	userFields?.forEach((user: any) => {
 		user.forEach((field: any) => {
 			const {
 				value: fieldValue,
@@ -104,10 +143,6 @@ export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 				unFormattedValue,
 				required,
 			} = field;
-
-			if (isCombo && (fieldName === FIELD_NAME.CUSTOM || guestIndex > 0))
-				return;
-
 			const fieldId = getFieldId(field);
 			const validationFunc = getUserFieldValidationFunc(field);
 			const errorMsg = getUserFieldErrorMessage(field);

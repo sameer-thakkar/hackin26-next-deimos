@@ -506,6 +506,12 @@ export const FIELD_NAME = {
 	CUSTOM: 'CUSTOM',
 };
 
+export const COMMON_FIELD_NAME = {
+	NAME: 'NAME',
+	EMAIL: 'EMAIL',
+	PHONE: 'PHONE',
+};
+
 export const PAYMENT_FIELD_NAME = {
 	CARD_HOLDER_NAME: 'cardHolderName',
 	CARD_NUMBER: 'cardNumber',

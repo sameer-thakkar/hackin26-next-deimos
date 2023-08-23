@@ -427,10 +427,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					: null;
 			}
 
-			return inputValue &&
-				inputValue.length < 1 &&
-				required &&
-				forceValidate
+			return inputValue?.length < 1 && required && forceValidate
 				? `${displayName} is missing`
 				: null;
 		};
@@ -489,6 +486,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					>
 						<Input
 							size='full'
+							className={showErrorMessage ? 'input-error' : ''}
 							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 							handleBlur={blurHandler}
 							defaultValue={value}
@@ -536,6 +534,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						<PhoneInput
 							key={index}
 							size='full'
+							className={showErrorMessage ? 'input-error' : ''}
 							isError={showErrorMessage}
 							id={'phone'}
 							defaultCountry={defaultCountry}
@@ -653,6 +652,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					<Input
 						height={null}
 						size='full'
+						className={showErrorMessage ? 'input-error' : ''}
 						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 						handleBlur={blurHandler}
 						id={customID}
@@ -793,7 +793,11 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					>
 						<Input
 							key={index}
-							className='email-field'
+							className={`email-field ${
+								(this as any).emailErrorMessage
+									? 'input-error'
+									: ''
+							}`}
 							size='full'
 							defaultValue={value}
 							type='email'
@@ -823,7 +827,11 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					>
 						<Input
 							key={index}
-							className='email-field'
+							className={`email-field ${
+								(this as any).verifyEmailError
+									? 'input-error'
+									: ''
+							}`}
 							size='full'
 							defaultValue={value}
 							type='email'

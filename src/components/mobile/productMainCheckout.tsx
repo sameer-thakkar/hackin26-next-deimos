@@ -51,6 +51,10 @@ import {
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
+import {
+	scrollToFirstInputError,
+	scrollToPaymentMethodsContainer,
+} from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
@@ -513,6 +517,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		});
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;
 		}
 		if (bookingDataValidity.isValid) {
@@ -521,17 +526,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			}
 			this.initiateBooking();
 		} else {
-			// scroll to first error input field
-			const firstError = document.querySelectorAll('.input-error');
-
-			if (firstError.length) {
-				(firstError[0] as any).focus();
-				firstError[0].scrollIntoView({
-					behavior: 'smooth',
-					block: 'center',
-					inline: 'nearest',
-				});
-			}
+			// wait for the card errors' calculation (depends on forceValidate)
+			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
 			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
 	};

@@ -17,6 +17,7 @@ import {
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { FIELD_NAME } from 'Constants/constants';
@@ -74,6 +75,8 @@ const GuestTitle = styled.div`
 		}
 	}
 `;
+
+const isMobile = !PlatformUtils.isDesktop();
 
 const CustomTourFields = ({
 	booking,
@@ -164,6 +167,9 @@ const CustomTourFields = ({
 						title={displayNameLabel}
 						id={customID}
 						error={showErrorMessage}
+						className={`${showErrorMessage ? 'input-error' : ''} ${
+							showErrorMessage && isMobile ? 'mb-3' : ''
+						}`}
 					>
 						<Dropdown
 							key={index}
@@ -197,6 +203,7 @@ const CustomTourFields = ({
 					size='full'
 					title={displayNameLabel}
 					error={showErrorMessage}
+					tailwind={showErrorMessage && isMobile ? 'mb-3' : ''}
 				>
 					<Input
 						height={null}
@@ -205,6 +212,7 @@ const CustomTourFields = ({
 						handleBlur={onBlur}
 						id={customID}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						className={`${showErrorMessage ? 'input-error' : ''}`}
 					/>
 				</FormElement>
 			</FieldWrapper>

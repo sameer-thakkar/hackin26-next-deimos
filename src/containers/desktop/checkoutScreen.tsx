@@ -93,6 +93,10 @@ import {
 } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
+import {
+	scrollToFirstInputError,
+	scrollToPaymentMethodsContainer,
+} from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
@@ -202,11 +206,8 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	onBookNowClick = () => {
-		const { forceValidate, paymentMethod, livePricingReady } = this.state;
-		if (!forceValidate) {
-			this.setState({ forceValidate: true });
-		}
+	handleBookButtonClick = () => {
+		const { paymentMethod, livePricingReady } = this.state;
 		const {
 			booking,
 			paymentCard,
@@ -241,6 +242,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		});
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			scrollToPaymentMethodsContainer({ isMobile: false });
 			return;
 		}
 		if (bookingDataValidity.isValid) {
@@ -254,7 +256,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			this.initiateBooking();
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
+			// wait for the card errors' calculation (depends on forceValidate)
+			setTimeout(() => scrollToFirstInputError({ isMobile: false }), 100);
 		}
+	};
+
+	onBookNowClick = () => {
+		this.setState({ forceValidate: true }, () => {
+			this.handleBookButtonClick();
+		});
 	};
 
 	performLivePriceCheck = () => {
