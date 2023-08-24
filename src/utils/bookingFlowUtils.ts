@@ -69,7 +69,7 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { getABTestingVariant } from './experiments/experimentUtils';
-import { checkIfComboUpsellTGID, checkIfComboUpsellTID } from './comboUpsell';
+import { checkIfComboUpsellTGID_TID } from './comboUpsell';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -1518,18 +1518,20 @@ export const checkComboUpsellTreatmentConditions = ({
 	return Boolean(comboUpsellTreatmentCondition);
 };
 
-export const shouldShowComboUpsellScreen = (id: string, tourId: string) => {
-	return false;
-
-	// eslint-disable-next-line no-unreachable
-	if (!id) {
+export const shouldShowComboUpsellScreen = (
+	tourGroupId: string,
+	tourId: string,
+) => {
+	if (!tourGroupId) {
 		return false;
 	}
 
-	const isComboUpsellTGID = checkIfComboUpsellTGID(String(id));
-	const isComboUpsellTID = checkIfComboUpsellTID(String(tourId));
+	const isComboUpsellTGID_TID = checkIfComboUpsellTGID_TID(
+		tourGroupId,
+		tourId,
+	);
 
-	if (!isComboUpsellTGID || !isComboUpsellTID) {
+	if (!isComboUpsellTGID_TID) {
 		return false;
 	}
 

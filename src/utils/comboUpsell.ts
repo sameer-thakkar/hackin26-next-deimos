@@ -1,10 +1,6 @@
 import { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
 
-import {
-	COMBO_UPSELL_EXPERIMENT_TGIDS,
-	COMBO_UPSELL_EXPERIMENT_TIDS,
-	PROFILE_TYPE,
-} from 'Constants/constants';
+import { COMBO_UPSELL_TGID_TID_MAP, PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const getHighestAvailableDiscount = (
@@ -96,8 +92,15 @@ export const getModifiedTourIdOrder = (
 export const getPreviousTourId = (tourIds: number[], avlTourId: number) =>
 	tourIds?.find(tourId => tourId !== avlTourId);
 
-export const checkIfComboUpsellTGID = (id: string) =>
-	COMBO_UPSELL_EXPERIMENT_TGIDS?.includes(String(id));
+export const checkIfComboUpsellTGID_TID = (
+	tourGroupId: string,
+	tourId: string,
+) => {
+	const mappedTID = COMBO_UPSELL_TGID_TID_MAP[tourGroupId];
 
-export const checkIfComboUpsellTID = (tourId: string) =>
-	COMBO_UPSELL_EXPERIMENT_TIDS?.includes(String(tourId));
+	if (Array.isArray(mappedTID)) {
+		return Boolean(mappedTID?.includes(tourId));
+	}
+
+	return mappedTID === tourId;
+};

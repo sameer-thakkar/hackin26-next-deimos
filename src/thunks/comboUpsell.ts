@@ -16,12 +16,14 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchComboUpsellData =
 	({
-		id: productId,
+		id: tourGroupId,
+		tourId,
 		lang = 'en',
 		currency = 'USD',
 		req,
 	}: {
 		id: string;
+		tourId: string;
 		lang: string;
 		currency: string;
 		req?: any;
@@ -38,18 +40,21 @@ export const fetchComboUpsellData =
 		const hostName = getApiCDNBaseUrl({
 			state: getState(),
 		});
-		const url = `${hostName}/api/v1/recommendations/combo-upsell?tour-group-id=${productId}${currencyParam}${currentLanguageParam}`;
+		const url = `${hostName}/api/v1/recommendations/combo-upsell?tour-group-id=${tourGroupId}&tour-id=${tourId}${currencyParam}${currentLanguageParam}`;
 
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
-		dispatch(requestComboUpsellData({ id: productId, lang, currency }));
+		dispatch(
+			requestComboUpsellData({ id: tourGroupId, tourId, lang, currency }),
+		);
 
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(comboUpsellData =>
 				dispatch(
 					receiveComboUpsellData({
-						id: productId,
+						id: tourGroupId,
+						tourId,
 						lang,
 						currency,
 						payload: { ...comboUpsellData },

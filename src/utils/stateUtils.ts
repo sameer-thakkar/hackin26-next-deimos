@@ -647,12 +647,21 @@ export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
 };
 
-export const getComboUpsellScreenData = (state: any, productId: string) =>
-	state?.bookings?.[String(productId)]?.comboUpsell?.data ?? null;
+export const getComboUpsellScreenData = (
+	state: any,
+	tourGroupId: string,
+	tourId: string,
+) => state?.bookings?.[tourGroupId]?.comboUpsell?.data?.[tourId] ?? null;
 
-export const isComboDataFetching = (state: any, productId: string) =>
+export const isComboDataFetching = (
+	state: any,
+	tourGroupId: string,
+	tourId: string,
+) =>
 	Boolean(
-		state?.bookings?.[String(productId)]?.comboUpsell?.status?.isFetching,
+		state?.bookings?.[tourGroupId]?.comboUpsell?.status?.isFetching?.[
+			tourId
+		],
 	) ?? false;
 
 export const getIsProductFetching = (state: any, id: number | null) => {

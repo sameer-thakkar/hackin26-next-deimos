@@ -6,7 +6,6 @@ import Conditional from 'Components/common/conditional';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
 import { PaxSvgNew } from 'Assets/svg/product';
 
-import { isUnavailableProduct } from 'Utils/bookingFlowUtils';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getCalendarFetchStatus,
@@ -60,7 +59,7 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 		isCalendarTGIDFetchInProgress,
 		isCalendarTIDFetchInProgress,
 		isPriceFetchInPogress,
-		inventoryData,
+		// inventoryData,
 	} = useSelector(state => ({
 		comboBookingDetails: getBooking(state, comboTourGroupId) ?? {},
 		pricing: getPricing(state, comboTourGroupId) ?? {},
@@ -92,8 +91,10 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 	const { inventoryMapByTourDate } = pricing;
 	const isInventoryAvailable =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[defaultSelectedDate];
-	const { inventoryMap } = inventoryData;
-	const isDateSelectionEnabled = isUnavailableProduct(inventoryMap);
+
+	// const { inventoryMap } = inventoryData;
+	// const isDateSelectionEnabled = !isUnavailableProduct(inventoryMap);
+	const isDateSelectionEnabled = true;
 	const isTimeSelectionEnabled = Boolean(
 		selectedTourDate && !hasFlexiStartTime,
 	);

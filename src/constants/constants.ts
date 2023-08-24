@@ -2091,27 +2091,30 @@ export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'LISBON',
 ];
 
-export const COMBO_UPSELL_EXPERIMENT_TGIDS = [
+export const COMBO_UPSELL_TGID_TID_MAP: { [key: string]: string | string[] } = {
+	'3437': '5310',
+	'1866': '2638',
+	'6732': '17521',
+	'5730': '10294',
+	'9651': '17458',
+	'8541': '15250',
+	'6235': '11325',
+	'7563': '13770',
+	'12045': ['23110', '46004'],
+	'14126': '26842',
+	'17655': '33676',
+	'3394': '5251',
+};
+
+export const COMBO_UPSELL_NON_FEE_TGIDS = [
 	'3437',
 	'1866',
 	'6732',
 	'5730',
-	'9651',
-	'6235',
-	'8541',
+	'12045',
+	'14126',
+	'3394',
 ];
-
-export const COMBO_UPSELL_EXPERIMENT_TIDS = [
-	'5310',
-	'2638',
-	'17521',
-	'10294',
-	'17458',
-	'11325',
-	'15250',
-];
-
-export const COMBO_UPSELL_NON_FEE_TGIDS = ['3437', '1866', '6732', '5730'];
 
 export const BLIMP_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/blimpAnimation.json`;
 

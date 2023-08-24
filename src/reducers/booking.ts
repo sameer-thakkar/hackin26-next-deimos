@@ -1210,7 +1210,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.REQUEST_COMBO_UPSELL_DATA: {
 			const {
-				payload: { id },
+				payload: { id, tourId },
 			} = action;
 
 			// @ts-expect-error TS(7053)
@@ -1220,7 +1220,9 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					...booking,
 					comboUpsell: {
 						status: {
-							isFetching: true,
+							isFetching: {
+								[tourId]: true,
+							},
 						},
 					},
 				};
@@ -1234,7 +1236,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.RECEIVE_COMBO_UPSELL_DATA: {
 			const {
-				payload: { id, comboUpsellData },
+				payload: { id, tourId, comboUpsellData },
 			} = action;
 
 			// @ts-expect-error TS(7053)
@@ -1243,9 +1245,14 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				booking = {
 					...booking,
 					comboUpsell: {
-						data: comboUpsellData,
+						//TGID is handled at the top - effectively a combination of TGID + TID
+						data: {
+							[tourId]: comboUpsellData,
+						},
 						status: {
-							isFetching: false,
+							isFetching: {
+								[tourId]: false,
+							},
 						},
 					},
 				};

@@ -87,7 +87,7 @@ const BreakupDrawerWrapper = ({
 	if (!priceProfile) return null;
 
 	const { priceProfileType, persons } = priceProfile;
-	const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
+	const groupPrice = priceBreakupByPaxType?.GROUP?.retailPrice;
 
 	return (
 		<TourBreakupSection key={tourId} $isLast={isLastProduct}>

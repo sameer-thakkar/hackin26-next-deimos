@@ -462,10 +462,12 @@ export const setInstantCheckoutType = ({ id }: any) => ({
 
 export const requestComboUpsellData = ({
 	id,
+	tourId,
 	lang,
 	currency,
 }: {
 	id: string;
+	tourId: string;
 	lang: string;
 	currency: string;
 }) => {
@@ -473,6 +475,7 @@ export const requestComboUpsellData = ({
 		type: ActionTypes.REQUEST_COMBO_UPSELL_DATA,
 		payload: {
 			id,
+			tourId,
 			lang,
 			currency,
 		},
@@ -481,11 +484,13 @@ export const requestComboUpsellData = ({
 
 export const receiveComboUpsellData = ({
 	id,
+	tourId,
 	currency,
 	lang,
 	payload,
 }: {
 	id: string;
+	tourId: string;
 	currency: string;
 	lang: string;
 	payload: MComboUpsell.IComboUpsellData;
@@ -494,6 +499,7 @@ export const receiveComboUpsellData = ({
 		type: ActionTypes.RECEIVE_COMBO_UPSELL_DATA,
 		payload: {
 			id,
+			tourId,
 			currency,
 			lang,
 			comboUpsellData: { ...payload },

@@ -26,6 +26,7 @@ import { getLiveChatUrlViaGroup } from 'Utils/chatUtils';
 import { getCityName, getHighestAvailableDiscount } from 'Utils/comboUpsell';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
+	getBooking,
 	getComboUpsellScreenData,
 	getCurrentLanguageCode,
 	getHost,
@@ -84,24 +85,34 @@ const ComboUpsellScreenComponent = () => {
 		lang,
 		isComboDataFetchInProgress,
 		prevProductPricing,
+		prevSelectedTourId,
 	}: {
 		comboUpsellScreenData: MComboUpsell.IComboUpsellData;
 		lang: string;
 		isComboDataFetchInProgress: boolean;
 		prevProductPricing: any;
-	} = useSelector(state => ({
-		comboUpsellScreenData: getComboUpsellScreenData(
-			state,
-			String(initialTourGroupId),
-		),
-		isComboDataFetchInProgress: isComboDataFetching(
-			state,
-			String(initialTourGroupId),
-		),
-		lang: getCurrentLanguageCode(state),
-		host: getHost(state),
-		prevProductPricing: getPricing(state, initialTourGroupId) ?? {},
-	}));
+		prevSelectedTourId: string;
+	} = useSelector(state => {
+		const prevBookingData = getBooking(state, initialTourGroupId) ?? {};
+		const prevSelectedTourId = prevBookingData?.selectedTourId;
+
+		return {
+			comboUpsellScreenData: getComboUpsellScreenData(
+				state,
+				String(initialTourGroupId),
+				String(prevSelectedTourId),
+			),
+			isComboDataFetchInProgress: isComboDataFetching(
+				state,
+				String(initialTourGroupId),
+				String(prevSelectedTourId),
+			),
+			lang: getCurrentLanguageCode(state),
+			host: getHost(state),
+			prevProductPricing: getPricing(state, initialTourGroupId) ?? {},
+			prevSelectedTourId,
+		};
+	});
 
 	useClearSessionStorage('lastSelectedComboUpsellCardState');
 
@@ -154,12 +165,16 @@ const ComboUpsellScreenComponent = () => {
 	 * Fetching tgid-wise combo upsell data
 	 */
 	useEffect(() => {
-		if (!comboUpsellScreenData && initialTourGroupId) {
+		if (
+			!comboUpsellScreenData &&
+			initialTourGroupId &&
+			prevSelectedTourId
+		) {
 			const { currency } = prevProductPricing;
-
 			dispatch(
 				fetchComboUpsellData({
 					id: String(initialTourGroupId),
+					tourId: prevSelectedTourId,
 					lang,
 					currency: currency?.code,
 				}),
@@ -171,6 +186,7 @@ const ComboUpsellScreenComponent = () => {
 		initialTourGroupId,
 		lang,
 		prevProductPricing,
+		prevSelectedTourId,
 	]);
 
 	if (!isInternetReachable) {
