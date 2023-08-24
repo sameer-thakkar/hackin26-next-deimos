@@ -38,14 +38,12 @@ import { strings } from 'Constants/strings';
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const CategoryPageMobile = dynamic(
 	() => import('Containers/mobile/categoryPage'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );

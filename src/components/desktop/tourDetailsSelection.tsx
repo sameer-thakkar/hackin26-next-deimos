@@ -10,7 +10,6 @@ import TimeListWrapper from 'Containers/common/tourTimeList';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import PageLoader from 'Components/common/pageLoader';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { getTourSelectionState } from 'Utils/bookingUtils';

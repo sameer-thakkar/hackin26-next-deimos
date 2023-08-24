@@ -1,4 +1,5 @@
 import React from 'react';
+import type { DynamicOptionsLoadingProps } from 'next/dynamic';
 import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
@@ -98,7 +99,7 @@ const LoadingText = styled.div`
 type Props = {
 	className?: string;
 	textToDisplay?: string;
-};
+} & DynamicOptionsLoadingProps;
 
 /**
  * Use this component if you wish to cover entire screen with a loader. (it will overlay on top of components)

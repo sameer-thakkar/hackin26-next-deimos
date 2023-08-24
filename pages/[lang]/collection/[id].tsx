@@ -94,14 +94,12 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 const CollectionsDesktopPage = dynamic(
 	() => import('Containers/desktop/collectionsPage'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const CollectionsMobilePage = dynamic(
 	() => import('Containers/mobile/collectionsPage'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );

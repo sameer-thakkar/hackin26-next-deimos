@@ -43,91 +43,78 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const OldComboSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/oldComboSelectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const CheckoutScreenDesktop = dynamic(
 	() => import('Containers/desktop/checkoutWrapper'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SvgSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgSelectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SvgTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgTourScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SeatmapTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapTourScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SeatmapCheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapCheckoutScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SvgSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/svgSelectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SvgTourScreenMobile = dynamic(
 	() => import('Containers/mobile/svgTourScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SeatmapTourScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapTourScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
 const SelectScreenDesktopTreatment = dynamic(
 	() => import('Containers/desktop/selectScreenTreatment'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 		ssr: false,
 	},
@@ -136,7 +123,6 @@ const SelectScreenDesktopTreatment = dynamic(
 const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
@@ -144,7 +130,6 @@ const SelectScreenDesktop = dynamic(
 const SelectScreenMobile = dynamic(
 	() => import('Containers/mobile/selectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
@@ -152,7 +137,6 @@ const SelectScreenMobile = dynamic(
 const SelectTimeScreenMobile = dynamic(
 	() => import('Containers/mobile/selectTimeScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
@@ -160,7 +144,6 @@ const SelectTimeScreenMobile = dynamic(
 const SelectPaxScreenMobile = dynamic(
 	() => import('Containers/mobile/selectPaxScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
@@ -168,7 +151,6 @@ const SelectPaxScreenMobile = dynamic(
 const ReservationSelectScreen = dynamic(
 	() => import('Containers/common/reservationSelectScreen'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );
@@ -176,7 +158,6 @@ const ReservationSelectScreen = dynamic(
 const ComboUpsellScreen = dynamic(
 	() => import('Components/mobile/comboUpsell'),
 	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
 	},
 );

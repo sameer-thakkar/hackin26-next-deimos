@@ -939,7 +939,8 @@ class BookingSummaryCardElements extends React.PureComponent<
 			);
 		}
 
-		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
+		const groupPrice = priceBreakupByPaxType?.GROUP?.retailPrice;
+
 		return (
 			<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
 				<PaxDetails>
