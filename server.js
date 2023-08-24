@@ -160,7 +160,8 @@ app.prepare().then(() => {
 
 	server.use((req, res, next) => {
 		const isAPIRoute = /\/(fe)?api\//.test(req.path);
-		if (!isAPIRoute) {
+		const isBookingFlow = /\/book\//.test(req.path);
+		if (!isAPIRoute && !isBookingFlow) {
 			const isBot = req.headers['x-bot'] === 'true';
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
 			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
