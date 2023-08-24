@@ -69,8 +69,8 @@ import {
 	getPrimaryCollectionName,
 	getTicketValidityContent,
 	hasComboVariants,
+	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
-	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
@@ -626,7 +626,7 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const isOpenDated = isTourGroupOpenDated(product);
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		let flowType;
 		if (isOpenDated) {
 			flowType = isMultiVariant

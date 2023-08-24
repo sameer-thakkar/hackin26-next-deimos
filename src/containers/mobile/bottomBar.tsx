@@ -21,7 +21,7 @@ import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import {
 	getOpenDatedValidity,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -170,7 +170,7 @@ const BottomBarElements = ({
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 		if (!isFlexStart) {
 			const localDateTime = localDateTimeToDayJSDate(
@@ -198,7 +198,7 @@ const BottomBarElements = ({
 		if (!selectedTourId) {
 			return null;
 		}
-		if (!isMultiVariantProduct(product)) {
+		if (!hasMultipleAvailableVariants(product)) {
 			return selectedDate && !instantCheckout
 				? dayjs(selectedDate).format('ddd, MMM D, YYYY')
 				: null;

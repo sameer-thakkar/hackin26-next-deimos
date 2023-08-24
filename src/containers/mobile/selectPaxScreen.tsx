@@ -36,7 +36,7 @@ import {
 import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -212,7 +212,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	sendAnalyticsEvent = () => {
 		const { id, booking, product, pricing } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const flowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;

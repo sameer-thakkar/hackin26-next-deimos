@@ -17,7 +17,7 @@ import {
 	getPriceTag,
 	getStructuredTimeList,
 } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getPriceFetchingStatus,
@@ -80,7 +80,7 @@ const DynamicTimeListElements = (props: any) => {
 	const sendAnalyticsEvent = () => {
 		const { id, booking, pricing, isSeatmapFlow, product } = props;
 		const { selectedDate, selectedTourId } = booking;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		if (selectedDate) {
 			const structuredTimeList = getStructuredTimeList(
 				availableTimeSlots,
@@ -170,7 +170,7 @@ const DynamicTimeListElements = (props: any) => {
 
 	const getTimeSlotItems = () => {
 		const { currency } = pricing;
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const { selectedTime } = booking;
 
 		return availableTimeSlots.map((slot, index: any) => {

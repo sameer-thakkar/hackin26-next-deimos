@@ -956,7 +956,10 @@ export const getSavingsString = (
 export const getAvailableVariants = (product: any) =>
 	product?.variants?.filter((variant: any) => !!variant?.listingPrice);
 
-export const isMultiVariantProduct = (product: any) =>
+export const isSingleVariantProduct = (product: any) =>
+	product?.variants?.length === 1;
+
+export const hasMultipleAvailableVariants = (product: any) =>
 	getAvailableVariants(product)?.length > 1;
 
 export const hasComboVariants = (product: any) =>
@@ -970,7 +973,7 @@ export const hasComboVariantsInPricing = (pricing: any) =>
 	);
 
 export const isMultiVariantComboProduct = (product: any) =>
-	isMultiVariantProduct(product) && hasComboVariants(product);
+	hasMultipleAvailableVariants(product) && hasComboVariants(product);
 
 export const getProductIdFromLocation = (location: any) => location?.query?.id;
 
@@ -1469,34 +1472,34 @@ export const getProductBoosters = ({
 };
 
 export const getFirstAvailableTour = ({
-    pricing,
-    selectedDate,
+	pricing,
+	selectedDate,
 }: {
-    pricing: any;
-    selectedDate: string;
+	pricing: any;
+	selectedDate: string;
 }) => {
-    if (!selectedDate) return null;
+	if (!selectedDate) return null;
 
-    const { inventoryMap, tourMap } = pricing;
-    const inventoryByDate = inventoryMap?.[selectedDate];
+	const { inventoryMap, tourMap } = pricing;
+	const inventoryByDate = inventoryMap?.[selectedDate];
 
-    if (!inventoryByDate) return null;
+	if (!inventoryByDate) return null;
 
-    for (const tourId in inventoryByDate) {
-        const inv = inventoryByDate[tourId];
+	for (const tourId in inventoryByDate) {
+		const inv = inventoryByDate[tourId];
 
-        if (inv?.length > 0) {
-            const tour = tourMap?.[tourId]?.[0];
-            const firstSlot = inv[0];
+		if (inv?.length > 0) {
+			const tour = tourMap?.[tourId]?.[0];
+			const firstSlot = inv[0];
 
-            return {
-                ...tour,
-                id: tourId,
-                isAvailable: true,
-                scheduleInventory: firstSlot,
-            };
-        }
-    }
+			return {
+				...tour,
+				id: tourId,
+				isAvailable: true,
+				scheduleInventory: firstSlot,
+			};
+		}
+	}
 
-    return null;
+	return null;
 };

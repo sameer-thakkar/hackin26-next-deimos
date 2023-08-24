@@ -20,7 +20,7 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 
 import {
@@ -254,7 +254,7 @@ class SvgTourScreen extends React.Component<Props> {
 					<BookPageBanner id={id} markdown={bookPageInstructions} />
 				)}
 				<div className='after-date-wrapper'>
-					{!isMultiVariantProduct(product) ? (
+					{!hasMultipleAvailableVariants(product) ? (
 						<TimeSlotSelection onStageChange={this.onStageChange} />
 					) : (
 						<TourTimeSelection

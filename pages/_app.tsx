@@ -73,7 +73,7 @@ import {
 } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { initializeDynamicViewPorts } from 'Utils/polyfills/dynamicViewPort';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getAPIServerError,
@@ -456,7 +456,7 @@ class AppElements extends App<Props> {
 			case PAGE_TYPE.BOOKING:
 				const product = getProduct(state, id);
 				const isOpenDated = isTourGroupOpenDated(product);
-				const isMultiVariant = isMultiVariantProduct(product);
+				const isMultiVariant = hasMultipleAvailableVariants(product);
 				let flowType;
 				if (isOpenDated) {
 					flowType = isMultiVariant

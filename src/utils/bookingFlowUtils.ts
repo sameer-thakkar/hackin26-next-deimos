@@ -29,7 +29,7 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import { getCurrencyCodesList, getProduct } from 'Utils/stateUtils';
@@ -610,7 +610,7 @@ export const hasSeatingChart = (pricing: any) => {
 };
 
 export const getAnalyticsFlowType = (product?: any) => {
-	const isMultiVariant = isMultiVariantProduct(product);
+	const isMultiVariant = hasMultipleAvailableVariants(product);
 	if (hasComboVariants(product)) return ANALYTICS_FLOW_TYPE.COMBO;
 	if (isTourGroupOpenDated(product)) {
 		return !isMultiVariant
@@ -675,7 +675,7 @@ export const getDesktopFlowStage = (
 			tourId &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 			!isPaxOnSelectPage) ||
-		(isOpenDatedProduct && !isMultiVariantProduct(product))
+		(isOpenDatedProduct && !hasMultipleAvailableVariants(product))
 	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
@@ -739,7 +739,7 @@ export const getMobileFlowStage = (
 	}
 	if (isOpenDatedProduct && !pax) {
 		flowStage = `${BOOKING_FLOW_STAGE.CHECKOUT}/${BOOKING_FLOW_SUBSTAGE.PAX}`;
-		if (isMultiVariantProduct(product) && !(date || time || pax)) {
+		if (hasMultipleAvailableVariants(product) && !(date || time || pax)) {
 			flowStage = BOOKING_FLOW_STAGE.SELECT;
 		}
 	}

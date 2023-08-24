@@ -30,7 +30,8 @@ import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
+	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -188,7 +189,7 @@ class SelectScreen extends React.Component<
 			selectedTourId: prevSelectedTourId,
 		} = prevProps;
 		if (!pricing || isPriceFetchInProgress) return;
-		if (!selectedTourId && !isMultiVariantProduct(product)) {
+		if (!selectedTourId && !hasMultipleAvailableVariants(product)) {
 			this.setDefaultTour();
 		}
 		if (prevSelectedDate !== selectedDate) {
@@ -219,7 +220,7 @@ class SelectScreen extends React.Component<
 
 	onMoreDatesClick = () => {
 		const { id, product } = this.props;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		this.setState({ showLoader: true });
 		import(
 			/* webpackChunkName: 'MobileBookingCalendar' */ './moreDatesPopup'
@@ -310,7 +311,7 @@ class SelectScreen extends React.Component<
 			return null;
 		}
 
-		if (!isMultiVariantProduct(product)) {
+		if (!hasMultipleAvailableVariants(product)) {
 			return strings.VP_TITLE_TIME;
 		}
 
@@ -401,7 +402,7 @@ class SelectScreen extends React.Component<
 		const { inventory, inventoryMapByTourDate } = pricing;
 		const { inventoryMap } = inventoryData;
 		const isSingleDate = isSingleDateProduct(inventoryMap);
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = isSingleVariantProduct(product);
 		const inventoryTimeSlots =
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];

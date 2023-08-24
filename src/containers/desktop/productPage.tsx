@@ -62,8 +62,8 @@ import {
 	getSuffixNameFromTag,
 	getTicketValidityContent,
 	hasComboVariants,
+	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
-	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
@@ -338,7 +338,7 @@ class ProductPageElements extends ProductPageBase {
 		let flowType;
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (isOpenDated) {
-			flowType = isMultiVariantProduct(product)
+			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}

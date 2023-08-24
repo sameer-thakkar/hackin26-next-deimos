@@ -16,7 +16,7 @@ import {
 	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getDomainConfig,
@@ -161,7 +161,7 @@ const SeatmapBottomBarElements = ({
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		if (isFlexStart) {
 			return null;
 		}

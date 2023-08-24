@@ -49,7 +49,7 @@ import { getAvailableInventory } from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
 	getFirstAvailableTour,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -317,7 +317,7 @@ const SelectScreen = ({
 		selectedTourId,
 	);
 	const isSingleDate = isSingleDateProduct(inventoryMap);
-	const hasSingleVariant = !isMultiVariantProduct(product);
+	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 	const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 	const selectedTourMinPax =
 		tours?.find((t: any) => t.id === selectedTourId)?.minPax ?? 0;
@@ -347,7 +347,7 @@ const SelectScreen = ({
 			if (
 				!(
 					isSingleDateProduct(inventoryMap) ||
-					!isMultiVariantProduct(product) ||
+					!hasMultipleAvailableVariants(product) ||
 					hasSingleTimeSlot(
 						inventoryMap,
 						selectedDate,
@@ -390,7 +390,11 @@ const SelectScreen = ({
 			livePricingSupported,
 		);
 
-		if (!selectedTourId && !isMultiVariantProduct(product) && booking) {
+		if (
+			!selectedTourId &&
+			!hasMultipleAvailableVariants(product) &&
+			booking
+		) {
 			setDefaultTour();
 		}
 
@@ -411,7 +415,7 @@ const SelectScreen = ({
 		if (
 			!(
 				isSingleDateProduct(inventoryMap) ||
-				!isMultiVariantProduct(product) ||
+				!hasMultipleAvailableVariants(product) ||
 				hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId)
 			)
 		)
@@ -486,7 +490,7 @@ const SelectScreen = ({
 			if (
 				!selectedTime &&
 				isSingleDateProduct(inventoryMap) &&
-				!isMultiVariantProduct(product)
+				!hasMultipleAvailableVariants(product)
 			) {
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);

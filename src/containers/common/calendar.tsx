@@ -25,7 +25,10 @@ import {
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import PlatformUtils from 'Utils/platformUtils';
-import { hasComboVariants, isMultiVariantProduct } from 'Utils/productUtils';
+import {
+	hasComboVariants,
+	hasMultipleAvailableVariants,
+} from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
 	getBooking,
@@ -222,7 +225,7 @@ const Calendar = ({
 				else changeBookingDate({ id, date });
 				// clears the tour selection on date change
 				if (
-					isMultiVariantProduct(product) &&
+					hasMultipleAvailableVariants(product) &&
 					!isSeatmap &&
 					!isSvg &&
 					!isAltFlow

@@ -29,7 +29,10 @@ import {
 } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
-import { getTourCityCode, isMultiVariantProduct } from 'Utils/productUtils';
+import {
+	getTourCityCode,
+	hasMultipleAvailableVariants,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -532,7 +535,7 @@ class TourTimeList extends React.Component<
 		const { selectedTourDate, selectedTourTime, pricing, product, tourId } =
 			this.props;
 		const { inventoryMapByTourDate, currency } = pricing;
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const tour = getTour(pricing, tourId);
 		// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 		const invSlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];

@@ -30,7 +30,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getCalendarInventories,
 	getHost,
@@ -149,7 +149,7 @@ const TourWrapper = ({
 		if (
 			!(
 				isSingleDateProduct(inventoryMap) ||
-				!isMultiVariantProduct(product) ||
+				!hasMultipleAvailableVariants(product) ||
 				hasSingleTimeSlot(inventoryMap, selectedDate, tourId) ||
 				isSingleTimeSlot
 			)

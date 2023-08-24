@@ -32,7 +32,7 @@ import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
@@ -371,7 +371,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			product,
 		} = this.props;
 		const { tours } = pricing;
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
@@ -569,7 +569,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		if (!(this as any).timeInventoryMap) return null;
 		const { showFlexibleStartBanner, flexiToursTimeInventoryMap } =
 			this.getTimeItemsToDisplay();
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const tour = hasSingleVariant
 			? getFirstAvailableTour({ pricing, selectedDate })
 			: tourMap?.[selectedTourId?.toString()]?.[0];
@@ -755,7 +755,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			product,
 		} = nextProps;
 		const { tourMap } = pricing;
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
@@ -864,7 +864,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		}
 
 		const isSingleTimeSingleVariant =
-			(!isMultiVariantProduct(product) ||
+			(!hasMultipleAvailableVariants(product) ||
 				isMultiVariantSingleAvailability) &&
 			hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId);
 		const isSingleTime = (this as any).timeSlotsItemsLength === 1;

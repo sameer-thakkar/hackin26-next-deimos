@@ -12,7 +12,7 @@ import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -137,7 +137,7 @@ class GroupSelectionElements extends React.Component<
 	sendAnalyticsEvent = (groupSize: any) => {
 		const { booking, pricing, product } = this.props;
 		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const tourFlowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;

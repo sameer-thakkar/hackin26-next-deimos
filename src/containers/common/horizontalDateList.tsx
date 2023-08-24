@@ -35,7 +35,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -497,7 +497,7 @@ class HorizontalDateList extends React.PureComponent<
 
 		// Clear Tour Selection on Date Change
 		// isAltFlow - Alternate flow doesn't allow variants to be changed
-		if (isMultiVariantProduct(product) && !isSeatMap && !isAltFlow) {
+		if (hasMultipleAvailableVariants(product) && !isSeatMap && !isAltFlow) {
 			onTourChange({ id, defaultSelection: true });
 			onVariantChange({ id, defaultSelection: true });
 		}
@@ -729,7 +729,7 @@ class HorizontalDateList extends React.PureComponent<
 
 	sendAnalyticsEvent = () => {
 		const { id, product } = this.props;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',

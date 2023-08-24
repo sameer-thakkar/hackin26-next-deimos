@@ -6,7 +6,7 @@ import TourTimeListItem from 'Components/common/tourTimeListItem';
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
@@ -49,7 +49,7 @@ const TimeSelectionBottomDrawer = ({
 	const tour = getTour(pricing, upsellProductTourId);
 	const invSlots =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[selectedDate];
-	const hasSingleVariant = !isMultiVariantProduct(product);
+	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 	const onDropDownItemSelect = (selectedTimeKey: string) => {
 		onTimeSlotSelection({

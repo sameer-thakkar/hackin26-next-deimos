@@ -47,7 +47,8 @@ import { getAvailableInventory } from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
 	getFirstAvailableTour,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
+	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -346,7 +347,7 @@ const SelectScreen = ({
 		if (firstAvailableTour) {
 			const {
 				id: tourId,
-				variantId ,
+				variantId,
 				scheduleInventory: { startTime },
 			} = firstAvailableTour;
 			setBookingTour({ id: id, tourId: Number(tourId) });
@@ -363,7 +364,7 @@ const SelectScreen = ({
 			if (
 				!(
 					isSingleDateProduct(inventoryMap) ||
-					!isMultiVariantProduct(product) ||
+					!hasMultipleAvailableVariants(product) ||
 					hasSingleTimeSlot(
 						inventoryMap,
 						selectedDate,
@@ -406,7 +407,11 @@ const SelectScreen = ({
 			livePricingSupported,
 		);
 
-		if (!selectedTourId && !isMultiVariantProduct(product) && booking) {
+		if (
+			!selectedTourId &&
+			!hasMultipleAvailableVariants(product) &&
+			booking
+		) {
 			setDefaultTour();
 		}
 
@@ -427,7 +432,7 @@ const SelectScreen = ({
 		if (
 			!(
 				isSingleDateProduct(inventoryMap) ||
-				!isMultiVariantProduct(product) ||
+				!hasMultipleAvailableVariants(product) ||
 				hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId)
 			)
 		)
@@ -505,7 +510,7 @@ const SelectScreen = ({
 			if (
 				!selectedTime &&
 				(isSingleDateProduct(inventoryMap) ||
-					!isMultiVariantProduct(product))
+					!hasMultipleAvailableVariants(product))
 			) {
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);
@@ -549,23 +554,19 @@ const SelectScreen = ({
 
 	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryMap } = inventoryData;
-	const { tours } = pricing;
 	const isSingleTime = hasSingleTimeSlot(
 		inventoryMap,
 		selectedDate,
 		selectedTourId,
 	);
 	const isSingleDate = isSingleDateProduct(inventoryMap);
-	const hasSingleVariant = !isMultiVariantProduct(product);
+	const hasSingleVariant = isSingleVariantProduct(product);
 	const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 	let isMultiVariantSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);
 		isMultiVariantSingleAvailability =
-			!hasSingleVariant &&
-			variantList &&
-			variantList.length === 1 &&
-			variantList[0].isAvailable;
+			variantList?.length === 1 && variantList[0].isAvailable;
 	}
 
 	const onCheckoutClick = (

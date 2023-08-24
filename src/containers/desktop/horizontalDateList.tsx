@@ -28,7 +28,7 @@ import dayjs from 'Utils/dayjsUtil';
 import { floorPrice, formatPrice } from 'Utils/gen';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -489,7 +489,7 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 
 	sendAnalyticsEvent = () => {
 		const { id, product } = this.props;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',

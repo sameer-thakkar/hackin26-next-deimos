@@ -18,8 +18,8 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	hasComboVariants,
+	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
-	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -105,7 +105,7 @@ const ContentBookButton = ({
 		const isMultiVariant = isMultiVariantComboProduct(product);
 		let flowType;
 		if (isOpenDated) {
-			flowType = isMultiVariantProduct(product)
+			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}

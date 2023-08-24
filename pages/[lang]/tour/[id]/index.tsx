@@ -28,7 +28,7 @@ import {
 	getProductMetaTags,
 	getProductPageTitle,
 	getSiteMapMetaData,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 	isNoIndex,
 } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -96,7 +96,7 @@ class ProductPageElements extends ProductPageBase {
 		let flowType;
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (isOpenDated) {
-			flowType = isMultiVariantProduct(product)
+			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}

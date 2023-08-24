@@ -16,7 +16,7 @@ import { flatten } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
-	isMultiVariantProduct,
+	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
@@ -366,7 +366,7 @@ class TimeSelectorElement extends React.PureComponent<
 		const { currency } = pricing;
 		const { selectedTime, selectedDate } = booking;
 		const timeListItems = this.getTimeItemsToDisplay();
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		return Object.keys(timeListItems)
 			.map(timeSlot => {
 				const invList = timeListItems[timeSlot];

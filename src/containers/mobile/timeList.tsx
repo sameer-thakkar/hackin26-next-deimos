@@ -15,7 +15,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
-import { isMultiVariantProduct } from 'Utils/productUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
@@ -130,7 +130,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	getTimeSlotHTML() {
 		const { id, tour, pricing, booking, product } = this.props;
 		const { currency } = pricing;
-		const hasSingleVariant = !isMultiVariantProduct(product);
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const { selectedTime } = booking;
 		const timeSlots = this.getTimeSlots();
 
@@ -201,7 +201,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	sendAnalyticsEvent = () => {
 		const { id, booking, product, pricing, isSeatmapFlow } = this.props;
 		const { selectedDate, selectedTourId } = booking;
-		const isMultiVariant = isMultiVariantProduct(product);
+		const isMultiVariant = hasMultipleAvailableVariants(product);
 		if (selectedDate) {
 			const structuredTimeList = getStructuredTimeList(
 				this.getTimeSlots(),
