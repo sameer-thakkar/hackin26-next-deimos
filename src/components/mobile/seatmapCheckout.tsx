@@ -3,6 +3,8 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 
 import BookingUserDetails from 'Containers/mobile/customFields';
@@ -47,6 +49,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import TYPE_LABELS from 'Static/typography/labels';
+
 import Button from '../common/button';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { notify } from '../common/notify';
@@ -63,6 +67,17 @@ const ButtonContainer = styled.div`
 	z-index: 999;
 	padding: 1.2rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+
+	.checkout-confirm-button {
+		width: 100%;
+		border-radius: 0.8rem;
+		height: initial;
+		padding: 1.1rem 0 1.3rem;
+
+		.btn-text-wrapper {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+		}
+	}
 `;
 
 class SeatmapCheckout extends ProductMainCheckout {
