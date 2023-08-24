@@ -5,7 +5,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const BOTTOM_BAR_HEIGHT_MWEB = 8.4;
+const BOTTOM_BAR_HEIGHT_MWEB = 6.8;
 export const StyledCloseBtn = styled.button`
 	display: flex;
 	flex-direction: row;
