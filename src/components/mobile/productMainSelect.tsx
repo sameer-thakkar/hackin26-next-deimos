@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -11,11 +11,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
-import {
-	bookingFlowPush,
-	getAnalyticsFlowType,
-	hasSingleTimeSlot,
-} from 'Utils/bookingFlowUtils';
+import { bookingFlowPush, getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 
@@ -76,8 +72,10 @@ const Button = styled.button`
 const ProductMainSelect = (props: any) => {
 	const [pageLoadTracked, setPageLoadTracked] = React.useState();
 
-	const { id, booking, pricing, onTimeChange, onDateChange } = props;
-	const { selectedDate, selectedTime } = booking;
+	const { id, booking, pricing, onTimeChange, onDateChange, params } = props;
+	const { lang } = params;
+	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
+		booking;
 	const { inventoryMapByDateTime } = pricing;
 	const isSingleTime =
 		Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {})?.length === 1;
@@ -135,17 +133,7 @@ const ProductMainSelect = (props: any) => {
 		}
 	}, []);
 
-	const goToNextStage = () => {
-		const {
-			product: { id },
-			params: { lang },
-			booking: {
-				selectedTourId,
-				selectedVariantId,
-				selectedTime,
-				selectedDate,
-			},
-		} = props;
+	const goToNextStage = useCallback(() => {
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
 		bookingFlowPush({
 			id,
@@ -156,7 +144,20 @@ const ProductMainSelect = (props: any) => {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		});
-	};
+	}, [
+		id,
+		lang,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectedVariantId,
+	]);
+
+	useEffect(() => {
+		if (selectedDate && isSingleTime) {
+			goToNextStage();
+		}
+	}, [goToNextStage, isSingleTime, selectedDate]);
 
 	return (
 		<SelectContainer className='product-page-wrapper product-booking-wrapper'>
