@@ -25,9 +25,10 @@ type Props = {
 	className?: string;
 	showAsVerticalList?: boolean;
 	currentCityCode: string;
-	fetchProductIdListFromLocal: (cityCode?: string) => void;
+	fetchProductIdListFromLocal: (cityCode?: string, lang?: string) => void;
 	productIds: any[];
 	fullWidthCards?: boolean;
+	lang?: string;
 };
 const RecentlyViewedListWrapper = ({
 	onScrollIntoView,
@@ -37,6 +38,7 @@ const RecentlyViewedListWrapper = ({
 	fetchProductIdListFromLocal,
 	productIds,
 	fullWidthCards,
+	lang = 'en',
 }: Props) => {
 	const productListRef = useRef(null);
 	const isListOnScreen = useOnScreen({
@@ -47,8 +49,8 @@ const RecentlyViewedListWrapper = ({
 	});
 
 	useEffect(() => {
-		fetchProductIdListFromLocal(currentCityCode);
-	}, [currentCityCode, fetchProductIdListFromLocal]);
+		fetchProductIdListFromLocal(currentCityCode, lang);
+	}, [currentCityCode, lang, fetchProductIdListFromLocal]);
 
 	if (!productIds.length) return null;
 
@@ -122,9 +124,10 @@ const mapStateToProps = (state: any) => {
 };
 
 const mapDispatchToProps = (dispatch: any) => ({
-	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE) {
+	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE, lang = 'en') {
 		dispatch(
 			fetchRecentProductIdList({
+				lang,
 				cityCode,
 			}),
 		);

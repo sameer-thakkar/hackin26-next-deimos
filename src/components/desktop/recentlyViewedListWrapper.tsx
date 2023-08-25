@@ -38,7 +38,7 @@ type Props = {
 	currentCityCode: string;
 	productIds: any[];
 	fullWidthCards?: boolean;
-	fetchProductIdListFromLocal: (cityCode?: string) => void;
+	fetchProductIdListFromLocal: (cityCode?: string, lang?: string) => void;
 };
 const RecentlyViewedListWrapper = ({
 	elementsToShow = 4,
@@ -48,13 +48,14 @@ const RecentlyViewedListWrapper = ({
 	currentCityCode,
 	fetchProductIdListFromLocal,
 	productIds,
+	lang,
 }: Props) => {
 	const recentlyViewedCarouselRef = useRef<CarouselRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	useEffect(() => {
-		fetchProductIdListFromLocal(currentCityCode);
-	}, [currentCityCode, fetchProductIdListFromLocal]);
+		fetchProductIdListFromLocal(currentCityCode, lang);
+	}, [currentCityCode, lang, fetchProductIdListFromLocal]);
 
 	if (!productIds.length) return null;
 
@@ -135,10 +136,11 @@ const mapStateToProps = (state: any) => {
 };
 
 const mapDispatchToProps = (dispatch: any) => ({
-	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE) {
+	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE, lang = 'en') {
 		dispatch(
 			fetchRecentProductIdList({
 				cityCode: cityCode,
+				lang,
 			}),
 		);
 	},

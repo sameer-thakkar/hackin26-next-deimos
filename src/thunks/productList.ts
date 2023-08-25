@@ -76,7 +76,13 @@ export const fetchProductList =
 	};
 
 export const fetchRecentProductIdList =
-	({ cityCode = GLOBAL_CITY_CODE }: any) =>
+	({
+		cityCode = GLOBAL_CITY_CODE,
+		lang = 'en',
+	}: {
+		cityCode: string;
+		lang: string;
+	}) =>
 	(dispatch: any) => {
 		const params = SORT_TYPE_RECENTLY_VIEWED;
 		dispatch(requestRecentProductIdList({ cityCode, params }));
@@ -107,6 +113,7 @@ export const fetchRecentProductIdList =
 			fetchProductCards({
 				productIds: productIdList,
 				useSeatmapPrices: true,
+				lang,
 			}),
 		);
 	};

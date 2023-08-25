@@ -143,6 +143,7 @@ class HomePage extends React.Component<HomePageProps> {
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.RECENTLY_VIEWED,
 					)}
+					lang={paramLang}
 				/>
 				<TrackScrollIntoView
 					callback={trackSectionViews(
