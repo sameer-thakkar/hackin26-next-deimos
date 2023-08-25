@@ -129,9 +129,14 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	};
 
 	setPopupExperimentVariant = () => {
-		const { id, hsid } = this.props;
+		const {
+			id,
+			hsid,
+			product: { listingPrice },
+		} = this.props;
 		if (
 			id &&
+			listingPrice &&
 			!!APP_ONLY_DISCOUNTS_DATA[id] &&
 			hsid?.length &&
 			hsid !== HSID_DEFAULT_VALUE
