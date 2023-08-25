@@ -73,14 +73,19 @@ const PriceBreakupItemTooltip = ({
 
 	const onTooltipClick = () => {
 		if (!isClickTheTrigger && !isMobile) return;
+		const bottomBar = document.querySelector(
+			'.bottom-bar',
+		) as HTMLDivElement;
 
 		trackTooltip();
 		if (isTooltipOpen) {
 			toggleTooltip(false);
 			toggleCursorPointer(true);
+			bottomBar?.classList.add('bottom-bar-show');
 		} else {
 			toggleTooltip(true);
 			toggleCursorPointer(false);
+			bottomBar?.classList.remove('bottom-bar-show');
 		}
 	};
 

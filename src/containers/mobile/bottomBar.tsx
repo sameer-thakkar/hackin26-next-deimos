@@ -40,12 +40,12 @@ import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const BOTTOM_BAR_Z_INDEX = 1000;
 const StyledBottomBar = styled.div`
 	width: 100%;
 	border-radius: 1px;
 	background-color: ${colors.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
-	z-index: 1000;
 	position: fixed;
 	flex-direction: row;
 	bottom: 0;
@@ -56,6 +56,11 @@ const StyledBottomBar = styled.div`
 	grid-column-gap: 1.6rem;
 	grid-template-columns: 1fr 1fr;
 	justify-content: space-between;
+
+	&.bottom-bar-show {
+		z-index: ${BOTTOM_BAR_Z_INDEX};
+	}
+
 	.info {
 		display: flex;
 		flex-direction: column;
@@ -208,7 +213,9 @@ const BottomBarElements = ({
 
 	return (
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
-		<StyledBottomBar className={show ? 'bottom-bar-show' : ''}>
+		<StyledBottomBar
+			className={`bottom-bar ${show ? 'bottom-bar-show' : ''}`}
+		>
 			<div className='info'>
 				<Conditional if={!isOpenDated}>
 					<LSpan className='tour'>{getTitleText()}</LSpan>
