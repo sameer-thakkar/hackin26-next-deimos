@@ -367,9 +367,14 @@ class ProductPageElements extends ProductPageBase {
 	getSideBarContent = () => {
 		// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { product, host, cookies, user, inventoryData } = this.props;
+		const { sortedInventoryDates } = inventoryData ?? {};
 		const { id, listingPrice, city } = product;
 		const { code } = city;
-		const isInventoryAvailable = Boolean(listingPrice);
+		let isInventoryAvailable = Boolean(listingPrice);
+		if (sortedInventoryDates) {
+			isInventoryAvailable =
+				Boolean(listingPrice) && sortedInventoryDates?.length;
+		}
 		const { isCalendarOpen } = this.state;
 
 		return (

@@ -96,7 +96,14 @@ const ContentBookButton = ({
 	if (!booking) return null;
 	const { id, listingPrice } = product;
 	const { selectedDate, selectedVariantId } = booking;
-	const isProductAvailable = Boolean(listingPrice);
+	const { sortedInventoryDates } = inventoryData ?? {};
+
+	let isProductAvailable = Boolean(listingPrice);
+	if (sortedInventoryDates) {
+		isProductAvailable =
+			Boolean(listingPrice) && sortedInventoryDates?.length;
+	}
+
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
@@ -162,16 +169,9 @@ const ContentBookButton = ({
 		}
 	};
 
-	let isDisabled = false;
-
-	if (inventoryData) {
-		const { inventoryMap } = inventoryData;
-		isDisabled = inventoryMap ? isUnavailableProduct(inventoryMap) : false;
-	}
-
 	return (
 		<BookNowButton
-			isProductAvailable={isProductAvailable && !isDisabled}
+			isProductAvailable={isProductAvailable}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			onClick={isProductAvailable ? onClick : null}
 		>
