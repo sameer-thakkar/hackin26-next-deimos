@@ -3,6 +3,8 @@ import styled from 'styled-components';
 
 import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 
 const NavigationArrowsContainer = styled.div`
@@ -69,12 +71,19 @@ const NavigationButtons = ({
 }: Props) => {
 	return (
 		<NavigationArrowsContainer>
-			<ArrowButtonContainer disabled={!showLeftArrow} onClick={prevSlide}>
+			<ArrowButtonContainer
+				disabled={!showLeftArrow}
+				onClick={prevSlide}
+				aria-label={strings.PREVIOUS}
+				aria-disabled={!showLeftArrow}
+			>
 				<LeftArrowSvg />
 			</ArrowButtonContainer>
 			<ArrowButtonContainer
 				disabled={!showRightArrow}
 				onClick={nextSlide}
+				aria-label={strings.NEXT}
+				aria-disabled={!showRightArrow}
 			>
 				<RightArrowSvg />
 			</ArrowButtonContainer>
