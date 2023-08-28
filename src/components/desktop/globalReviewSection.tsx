@@ -251,7 +251,6 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 							swiperRef={slider}
 							slidesToScrollBy={1}
 							onSlideChanged={onSlideChanged}
-							scrollAnimationTimeMs={350}
 						>
 							{shuffledReviews.map(reviewData => {
 								const {

@@ -163,7 +163,6 @@ const ProductCardMediaCarousel = ({
 				nextPrevControls={isDesktop && isCardActive ? 'show' : 'hide'}
 				nextPrevControlSize='small'
 				nextPrevControlPosX='0.8rem'
-				scrollAnimationTimeMs={isDesktop ? 280 : 230}
 				autoPlay={isCardActive && !isDesktop}
 				autoPlayTimeMs={autoPlayTimeMs}
 				beforeChangeCallback={setCurrentPaginationIndex}

@@ -60,7 +60,6 @@ export const Slide = styled.div<
 			minWidth: width,
 		};
 	}}
-	transition: 1.5s all ease;
 	display: flex;
 	&:not(:last-child) {
 		${props => (props.slideGap ? `margin-right: ${props.slideGap};` : '')}

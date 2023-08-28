@@ -102,7 +102,6 @@ export const Swiper = ({
 	slidesToScrollBy = Math.max(1, slidesToShow - 1),
 	slideGap = 0,
 	transition = 'slide-in',
-	scrollAnimationTimeMs = 500,
 	rtl,
 	loop = false,
 	batching = false,
@@ -153,7 +152,6 @@ export const Swiper = ({
 	const [wasLastScrollCustom, setWasLastScrollCustom] = useState<
 		boolean | null
 	>(null); // null means no scroll has happened yet
-	const [customScrollTo, setCustomScrollTo] = useState<null | number>(null);
 
 	const isLoop = () => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
@@ -212,22 +210,18 @@ export const Swiper = ({
 		const scrollBy = slideWidth * slidesToScrollBy;
 		const maxScrollLeft =
 			slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth;
-		let scrollTo: number = Number(customScrollTo);
+		let scrollTo = 0;
 
-		if (customScrollTo === null) {
-			if (direction === 'forward') {
-				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
-				scrollTo = Math.min(scrollTo, maxScrollLeft);
-			} else if (direction === 'backward') {
-				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
-				if (!loop && scrollTo < 0) {
-					scrollTo = 0;
-				}
+		if (direction === 'forward') {
+			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
+			scrollTo = Math.min(scrollTo, maxScrollLeft);
+		} else if (direction === 'backward') {
+			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
+			if (!loop && scrollTo < 0) {
+				scrollTo = 0;
 			}
 		}
 
-		const numberOfCycles =
-			scrollAnimationTimeMs / SCROLL_ANIMATION_TIME_SLICE;
 		// right edge. Specially handle to ensure a non-edge slide is starts at the left and it does
 		// no affected when we put the snap scrolling back
 		if (
@@ -246,35 +240,23 @@ export const Swiper = ({
 					  ));
 		}
 
-		const moveBy = Math.ceil(
-			(scrollTo - slidesWrapperEl.scrollLeft) / numberOfCycles,
-		);
+		// set custom scrolling flag to false after scroll is complete
+		let scrollTimeout: NodeJS.Timeout;
+		slidesWrapperEl.addEventListener('scroll', function onScroll() {
+			clearTimeout(scrollTimeout);
+			scrollTimeout = setTimeout(() => {
+				setIsCustomScrollingInProgress(false);
+				slidesWrapperEl.removeEventListener('scroll', onScroll);
+			}, 50);
+		});
 
-		const intervalId = setInterval(() => {
-			requestAnimationFrame(() => {
-				const clampingFn =
-					direction === 'forward' ? Math.min : Math.max;
-
-				const scrollLeft = clampingFn(
-					slidesWrapperEl.scrollLeft + moveBy,
-					scrollTo,
-				);
-
-				const rerun =
-					direction === 'forward'
-						? scrollLeft < Math.min(scrollTo, maxScrollLeft)
-						: scrollLeft > scrollTo;
-
-				slidesWrapperEl.scrollLeft = scrollLeft;
-
-				if (!rerun || !moveBy) {
-					clearInterval(intervalId);
-					setCustomScrollTo(null);
-					setIsCustomScrollingInProgress(false);
-				}
+		requestAnimationFrame(() => {
+			slidesWrapperEl.scrollTo({
+				left: scrollTo,
+				behavior: 'smooth',
 			});
-		}, SCROLL_ANIMATION_TIME_SLICE);
-	}, [isCustomScrollingInProgress, customScrollTo]);
+		});
+	}, [isCustomScrollingInProgress]);
 
 	const startAutoPlay = useCallback(() => {
 		if (!autoPlay) return;
@@ -367,9 +349,7 @@ export const Swiper = ({
 								`[${DATA_INDEX_ATTRIBUTE}="${index}"]`,
 							);
 						if (slide) {
-							setCustomScrollTo(slide.offsetLeft);
-							// navigate('forward', slide.offsetLeft);
-							// slidesWrapperEl.scrollLeft = slide.offsetLeft;
+							slidesWrapperEl.scrollLeft = slide.offsetLeft;
 						}
 					}
 				},
@@ -481,7 +461,6 @@ export const Swiper = ({
 			children: childrenNodes,
 		} = slidesWrapperEl;
 
-		// slidesWrapperEl.style.scrollBehavior = 'initial';
 		const dir = rtlEnabled ? -1 : 1;
 		scrollLeft = Math.abs(scrollLeft);
 
@@ -492,7 +471,6 @@ export const Swiper = ({
 			slidesWrapperEl.append(childrenNodes[0]);
 			slidesWrapperEl.scrollLeft = (scrollLeft - width) * dir;
 		}
-		// slidesWrapperEl.style.scrollBehavior = 'smooth';
 	}, [currIndex, children.length]);
 
 	useEffect(() => {

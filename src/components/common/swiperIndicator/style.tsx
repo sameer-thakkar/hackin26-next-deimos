@@ -21,15 +21,16 @@ export const StyledDot1 = styled.button<{
 	$active: boolean;
 	$scaleDown: boolean;
 }>`
+	padding-inline: 0;
+	padding-block: 0;
 	background: rgb(255, 255, 255);
 	border-radius: 50%;
 	height: 5px;
+	width: 5px;
 	margin-left: 2px;
 	margin-right: 2px;
-	min-width: 5px;
 	opacity: ${({ $active }) => ($active ? 1 : 0.6)};
-	transition: transform 0.5s,
+	transition: transform 0.2s ease-in-out,
 		opacity 0.2s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0s;
-	width: 5px;
 	transform: scale(${({ $scaleDown }) => ($scaleDown ? 0.8 : 1)});
 `;

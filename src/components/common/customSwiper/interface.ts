@@ -20,7 +20,6 @@ export type SwiperProps = {
 	slidesToScrollBy?: number;
 	slideGap?: number;
 	transition?: 'slide-in' | 'fade-in';
-	scrollAnimationTimeMs?: number;
 	rtl?: boolean;
 	loop?: boolean;
 	batching?: boolean;
