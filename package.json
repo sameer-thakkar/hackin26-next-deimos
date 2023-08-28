@@ -29,7 +29,7 @@
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
-		"@headout/aer": "headout/aer#e8eaaa372c2bd96f11d6f8d2f247359add1310a2",
+		"@headout/aer": "headout/aer#ccf60c5a74ab5f2b4518d38a26d6f933bd2837f8",
 		"@headout/aqua": "1.22.14",
 		"@headout/fresh-aer": "2.1.1",
 		"@newrelic/next": "^0.4.0",

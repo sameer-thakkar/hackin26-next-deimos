@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+
+import { Button } from '@headout/aer';
 
 import {
 	AvailabilityContainer,
 	AvailabilitySection,
-	BookNowButton,
 	InclusionsContainer,
 	MoreDetailsSection,
 	RowHeading,
@@ -21,7 +22,6 @@ import DateListWrapper from 'Containers/desktop/dateListWrapper';
 
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ProductCard from 'Components/common/productCardComponent';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import ShimmerBlock from 'Components/desktop/shimmerBlock';
@@ -47,6 +47,7 @@ import { resetBookingStore } from 'Actions/booking';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	BUTTON_LOADING_THRESHOLD_TIME,
 	CANCELLATION_POLICY,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -55,6 +56,7 @@ import { EN } from 'Static/labels/english';
 
 const BookNowLink = ({ lang, id, flowType }: any) => {
 	let substageRoute = '';
+	const [isButtonLoading, setIsButtonLoading] = useState(false);
 
 	switch (true) {
 		case flowType === BOOKING_FLOW_TYPE.SEATMAP:
@@ -70,18 +72,26 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 		lang && lang !== 'en' ? `${lang}/` : ''
 	}book/${id}/${substageRoute}`;
 	return (
-		<BookNowButton
-			className={'link-wrapper'}
-			href={bookingFlowUrl}
+		<Button
+			size='medium'
+			color='purps'
+			variant='primary'
+			isLoading={isButtonLoading}
+			height='4.4rem'
+			text={strings.CBB_BOOK_NOW}
 			onClick={() => {
+				setIsButtonLoading(true);
+				setTimeout(
+					() => setIsButtonLoading(false),
+					BUTTON_LOADING_THRESHOLD_TIME,
+				);
+				window.open(bookingFlowUrl, '_self');
 				trackButtonClick({
 					buttonText: EN.CBB_BOOK_NOW,
 					intent: 'Book',
 				});
 			}}
-		>
-			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
-		</BookNowButton>
+		/>
 	);
 };
 

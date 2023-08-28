@@ -2,10 +2,10 @@ import React from 'react';
 import styled from 'styled-components';
 
 import {
-	Button,
 	Dropdown,
 	getFontDetailsByLabel,
 	Input,
+	OldButton,
 	TextBlock,
 } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
@@ -317,7 +317,7 @@ class AffiliatesPreferences extends React.Component<Props, State> {
 						</div>
 					) : null}
 				</div>
-				<Button
+				<OldButton
 					tailwind='rounded-lg p-1.5'
 					bgcolor={colors.PURPS}
 					onClick={this.updateMarkupDetails}
@@ -332,7 +332,7 @@ class AffiliatesPreferences extends React.Component<Props, State> {
 					>
 						{this.getButtonText()}
 					</TextBlock>
-				</Button>
+				</OldButton>
 			</StyledAffiliatesPreferences>
 		) : null;
 	}

@@ -3,10 +3,11 @@ import ReactMarkdown from 'react-markdown';
 // @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
 import htmlParser from 'react-markdown/plugins/html-parser';
 import { connect } from 'react-redux';
+import noop from 'lodash/noop';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
@@ -28,6 +29,7 @@ import {
 	getSelectedVariantId,
 	getTourOrdering,
 } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -62,47 +64,10 @@ const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 	}
 `;
 
-const Button = styled.button`
-	padding: 1rem 1rem;
-	border: 0.1rem solid
-		${props =>
-			(props as any).selected ? colors.PURPS_LEVEL[10] : colors.PURPS};
-	border-radius: 4px;
-	cursor: pointer;
-	background-color: ${props =>
-		(props as any).selected ? colors.PURPS_LEVEL[10] : colors.WHITE};
-	color: ${colors.PURPS};
-	text-align: center;
-	display: grid;
-	grid-column-gap: 0.4rem;
-	grid-auto-flow: column;
-	justify-content: center;
-	align-items: center;
-
-	@media (min-width: 768px) {
-		&:hover {
-			background-color: ${colors.PURPS_LEVEL[10]};
-			color: ${colors.PURPS};
-		}
-	}
-
-	&:disabled {
-		background-color: ${colors.GREY_DS.G7};
-		color: ${colors.GREY_DS.G4a};
-		border-color: ${colors.GREY_DS.G7};
-	}
-
-	.select-text {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-		text-transform: capitalize;
-		border: none;
-	}
-
+const ButtonWrapper = styled.button`
 	.tick-svg {
 		width: 1.6rem;
 		height: 1.6rem;
-		display: ${props => ((props as any).selected ? 'initial' : 'none')};
-
 		path {
 			stroke: ${colors.PURPS};
 		}
@@ -261,6 +226,12 @@ const TourItemElements = ({
 		tourItemRef?.current?.classList?.remove('default-auto-height');
 	}, [contentRef, windowWidth, selectedDate]);
 
+	const CTA_TEXT = isAvailable
+		? isSelected
+			? strings.SELECTED
+			: strings.CMN_SELECT?.toLowerCase()
+		: strings.NOT_AVAILABLE;
+
 	useEffect(() => {
 		if (!isVisibilityTracked && isOnScreen) {
 			trackEvent({
@@ -367,22 +338,26 @@ const TourItemElements = ({
 							}
 						/>
 					</PriceWrapper>
-
-					<Button
-						selected={isAvailable && isSelected}
-						disabled={!isAvailable}
-						// @ts-expect-error TS(2769): No overload matches this call.
-						onClick={isAvailable ? onTourSelect : null}
-					>
-						<TickSvg className='tick-svg' />
-						<span className='select-text'>
-							{isAvailable
-								? isSelected
-									? strings.SELECTED
-									: strings.CMN_SELECT?.toLowerCase()
-								: strings.NOT_AVAILABLE}
-						</span>
-					</Button>
+					<ButtonWrapper>
+						<Button
+							size='small'
+							color='purps'
+							icon={
+								isSelected ? (
+									<TickSvg className='tick-svg' />
+								) : null
+							}
+							iconPosition='front'
+							variant={
+								isAvailable && isSelected
+									? 'tertiary'
+									: 'secondary'
+							}
+							disabled={!isAvailable}
+							text={capitalizeFirstLetter(CTA_TEXT)}
+							onClick={isAvailable ? onTourSelect : noop}
+						/>
+					</ButtonWrapper>
 				</PriceCTAWrapper>
 			</CardHead>
 			<Body ref={contentRef}>

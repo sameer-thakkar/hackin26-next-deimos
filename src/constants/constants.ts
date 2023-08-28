@@ -2191,3 +2191,5 @@ export const APP_ONLY_DISCOUNTS_DATA: {
 		couponCode: '10APP',
 	},
 };
+
+export const BUTTON_LOADING_THRESHOLD_TIME = 45000;

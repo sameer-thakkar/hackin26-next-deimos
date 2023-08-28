@@ -4,7 +4,7 @@ import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import withCookies from 'HOC/withCookies';
@@ -13,7 +13,6 @@ import BookingUserDetails from 'Containers/mobile/customFields';
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import ApplePayButton from 'Components/common/applePayButton';
-import Button from 'Components/common/button';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import { notify } from 'Components/common/notify';
@@ -820,15 +819,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									lang={lang}
 								/>
 								<Button
-									primary
-									disabled={
-										bookingStatus === BOOKING_STATUS.PENDING
-									}
-									styleClassName='checkout-confirm-button'
+									size='large'
+									color='purps'
+									variant='primary'
+									height='5rem'
+									text={callToAction}
 									onClick={onClickCallback}
-								>
-									{callToAction}
-								</Button>
+								/>
 							</RenderOneOf>
 						</ButtonContainer>
 					</Conditional>

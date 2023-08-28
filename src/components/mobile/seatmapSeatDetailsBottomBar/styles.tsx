@@ -34,29 +34,12 @@ export const BottomBarDetails = styled.div`
 		white-space: nowrap;
 	}
 `;
+``;
 
-export const NextButton = styled.button<{ isLoading?: boolean }>`
-	background-color: ${colors.PURPS};
-	border-radius: 0.8rem;
-	padding: ${({ isLoading }) => !isLoading && '1.1rem 6.1rem 1.3rem'};
+export const NextButtonWrapper = styled.button<{ isLoading?: boolean }>`
 	width: 15.2rem;
 	height: 4.4rem;
-	display: flex;
-	justify-content: center;
-	opacity: 0.5;
-	cursor: pointer;
-	opacity: 1;
 	margin-left: auto;
-	&:hover {
-		background-color: darken(${COLORS.PURPS}, 10%);
-	}
-
-	&:disabled {
-		background-color: ${COLORS.GRAY.G5};
-	}
-	color: ${colors.WHITE};
-	text-transform: capitalize;
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 `;
 
 export const SelectionPageBottomBar = styled.div`

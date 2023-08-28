@@ -296,25 +296,12 @@ export const InlineLoader = styled.div`
 	}
 `;
 
-export const ContinueButton = styled.div`
-	background-color: ${colors.PURPS};
-	border-radius: 0.8rem;
-	padding: 1.1rem 2rem 1.3rem;
+export const NextButtonWrapper = styled.div`
 	width: 100%;
 	height: 4.8rem;
-	display: flex;
-	justify-content: center;
-	cursor: pointer;
 	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	&:hover {
-		background-color: darken(${COLORS.PURPS}, 10%);
-	}
 	@media (max-width: 768px) {
 		height: 4.4rem;
 		margin-top: auto;
-		font-size: 1.6rem;
-		line-height: 2rem;
-		letter-spacing: 0.06rem;
 	}
 `;

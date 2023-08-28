@@ -128,7 +128,11 @@ type BookButtonCardElementsProps = {
 	cookies?: any;
 	inventory?: any;
 	host: string;
+	showCashbackInfo?: boolean;
+	isCalendarOpen?: boolean;
 	scrollToVariantSection?: (...args: any[]) => any;
+	isButtonLoading?: boolean;
+	setIsButtonLoading: (state: boolean) => void;
 };
 
 type onFetchPricingArgs = {
@@ -283,10 +287,10 @@ class BookButtonCardElements extends React.Component<
 			user,
 			host,
 			scrollToVariantSection,
-			// @ts-expect-error TS(2339): Property 'isCalendarOpen' does not exist on type '... Remove this comment to see the full error message
 			isCalendarOpen,
-			// @ts-expect-error TS(2339): Property 'showCashbackInfo' does not exist on type... Remove this comment to see the full error message
 			showCashbackInfo,
+			isButtonLoading,
+			setIsButtonLoading,
 		} = this.props;
 		const { listingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
@@ -331,6 +335,8 @@ class BookButtonCardElements extends React.Component<
 					</Conditional>
 					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 					<ContentBookButton
+						isButtonLoading={isButtonLoading}
+						setIsButtonLoading={setIsButtonLoading}
 						openDateCalendar={this.onClickGetTickets}
 						scrollToVariantSection={scrollToVariantSection}
 					/>

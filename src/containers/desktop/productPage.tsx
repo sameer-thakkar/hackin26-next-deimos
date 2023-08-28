@@ -191,6 +191,7 @@ class ProductPageElements extends ProductPageBase {
 		isExperimentRecorded: false,
 		showAppOnlyPopup: false,
 		isAppOnlyExperimentRecorded: false,
+		isButtonLoading: false,
 	};
 
 	componentDidMount() {
@@ -331,9 +332,13 @@ class ProductPageElements extends ProductPageBase {
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
 	};
 
+	setIsButtonLoading = (state: boolean) => {
+		this.setState({ isButtonLoading: state });
+	};
+
 	handleVariantBarClick = () => {
 		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-		const { inventoryData, booking, lang, product } = this.props;
+		const { booking, lang, product } = this.props;
 		const { id, selectedVariantId, selectedDate } = booking;
 		let flowType;
 		const isOpenDated = isTourGroupOpenDated(product);
@@ -375,7 +380,7 @@ class ProductPageElements extends ProductPageBase {
 			isInventoryAvailable =
 				Boolean(listingPrice) && sortedInventoryDates?.length;
 		}
-		const { isCalendarOpen } = this.state;
+		const { isCalendarOpen, isButtonLoading } = this.state;
 
 		return (
 			<>
@@ -390,6 +395,8 @@ class ProductPageElements extends ProductPageBase {
 						cookies={cookies}
 						product={product}
 						host={host}
+						isButtonLoading={isButtonLoading}
+						setIsButtonLoading={this.setIsButtonLoading}
 						inventory={inventoryData}
 						scrollToVariantSection={() =>
 							this.scrollToVariantSection()
@@ -582,7 +589,7 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
-		const { showReviewsAfterCancellation } = this.state;
+		const { showReviewsAfterCancellation, isButtonLoading } = this.state;
 
 		return (
 			<div>
@@ -1005,6 +1012,8 @@ class ProductPageElements extends ProductPageBase {
 
 				<Conditional if={variantId}>
 					<SelectedVariantBar
+						isButtonLoading={isButtonLoading}
+						setIsButtonLoading={this.setIsButtonLoading}
 						selectedVariantId={variantId}
 						product={product}
 						onClick={this.handleVariantBarClick}

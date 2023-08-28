@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
@@ -83,20 +83,10 @@ const TourSelections = styled.div`
 	}) => (hasBookPageInstructions ? '4rem 0 2rem' : '3.2rem 0 2rem')};
 `;
 
-const NextButton = styled.button<{ $allTourDatesSelected?: boolean }>`
+const NextButtonContainer = styled.div<{ $allTourDatesSelected?: boolean }>`
 	display: ${({ $allTourDatesSelected }) =>
 		$allTourDatesSelected ? 'block' : 'none'};
 	width: 40rem;
-	padding: 1.6rem 0;
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	font-family: ${fonts.HALYARD.DISPLAY};
-	background-color: ${({
-		// @ts-expect-error TS(2339): Property 'deactivated' does not exist on type 'Pic... Remove this comment to see the full error message
-		deactivated,
-	}) => (deactivated ? colors.GREY_DS.G5 : colors.PURPS)};
-	color: ${colors.WHITE};
-	border-radius: 4px;
-	cursor: pointer;
 `;
 
 const SidebarWrapper = styled.div`
@@ -365,15 +355,20 @@ const ComboSelectScreen = ({
 								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
 							</TotalPayable>
 						</Conditional>
-						<NextButton
+						<NextButtonContainer
 							$allTourDatesSelected={
 								!unchosenTourDateIndexes.length
 							}
 							data-qa-marker='next-button'
-							onClick={handleNextClick}
 						>
-							{strings.PROCEED_TO_PAYMENT}
-						</NextButton>
+							<Button
+								size='large'
+								color='purps'
+								variant='primary'
+								onClick={handleNextClick}
+								text={strings.PROCEED_TO_PAYMENT}
+							/>
+						</NextButtonContainer>
 					</TourSelections>
 				</div>
 				<SidebarWrapper>

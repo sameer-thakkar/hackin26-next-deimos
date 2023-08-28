@@ -3,7 +3,7 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -51,7 +51,6 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import Button from '../common/button';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { notify } from '../common/notify';
 import { ProductMainCheckout } from '../common/productMainCheckout';
@@ -138,7 +137,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
-			pricing,
 			product,
 		} = this.props;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
@@ -426,15 +424,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 								lang={lang}
 							/>
 							<Button
-								primary
+								size='large'
+								color='purps'
+								variant='primary'
+								height='5rem'
+								text={callToAction}
+								onClick={onClickCallback}
 								disabled={
 									bookingStatus === BOOKING_STATUS.PENDING
 								}
-								styleClassName='checkout-confirm-button'
-								onClick={onClickCallback}
-							>
-								{callToAction}
-							</Button>
+							/>
 						</RenderOneOf>
 					</ButtonContainer>
 				</div>

@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { formatPrice } from 'Utils/gen';
 
+import { BUTTON_LOADING_THRESHOLD_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -76,29 +77,21 @@ const Price = styled.div`
 	}
 `;
 
-const Button = styled.div`
-	grid-area: cta;
-	padding: 1.2rem 8rem;
-	align-self: center;
-	text-align: center;
-	background-color: ${colors.PURPS};
-	border-radius: 0.8rem;
-	height: fit-content;
-	cursor: pointer;
-
-	.button-text {
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	}
-`;
-
 type Props = {
 	selectedVariantId?: number;
 	product: any;
 	onClick: (...args: any[]) => any;
+	isButtonLoading: boolean;
+	setIsButtonLoading: (state: boolean) => void;
 };
 
-const SelectedVariantBar = ({ selectedVariantId, product, onClick }: Props) => {
+const SelectedVariantBar = ({
+	selectedVariantId,
+	product,
+	onClick,
+	isButtonLoading,
+	setIsButtonLoading,
+}: Props) => {
 	const { variants, currency } = product;
 	const variantDetails = variants.find(
 		(variant: any) => variant?.id === selectedVariantId,
@@ -121,11 +114,21 @@ const SelectedVariantBar = ({ selectedVariantId, product, onClick }: Props) => {
 					</Conditional>
 					<span className='price-text'>{price}</span>
 				</Price>
-				<Button onClick={onClick}>
-					<LSpan className='button-text'>
-						{strings.CBB_CHECK_AVAIL}
-					</LSpan>
-				</Button>
+				<Button
+					width='32rem'
+					size='large'
+					color='purps'
+					variant='primary'
+					isLoading={isButtonLoading}
+					onClick={() => {
+						setIsButtonLoading(true);
+						setTimeout(() => {
+							setIsButtonLoading(false);
+						}, BUTTON_LOADING_THRESHOLD_TIME);
+						onClick();
+					}}
+					text={strings.CBB_CHECK_AVAIL}
+				/>
 			</BarContent>
 		</BarWrapper>
 	);

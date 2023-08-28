@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import L1Booster from 'Components/common/l1Booster';
@@ -140,22 +140,9 @@ const Descriptor = styled.div`
 	}
 `;
 
-const PinnedCardCTA = styled.button`
-	background-color: ${colors.PURPS};
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding: 1.1rem 1.6rem 1.3rem;
-	border-radius: 0.6rem;
-	text-align: center;
+const PinnedCardCTAWrapper = styled.div`
 	width: 25.2rem;
 	height: 4.4rem;
-	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-
-	&:focus-visible {
-		outline: 0.2rem solid ${colors.SLATE_BLACK} !important;
-	}
 `;
 
 interface Props {
@@ -362,9 +349,14 @@ const PinnedCardComponent = (props: Props) => {
 							cashback={cashback}
 						/>
 					</PriceContainer>
-					<PinnedCardCTA ref={ctaRef}>
-						{strings.CBB_CHECK_AVAIL}
-					</PinnedCardCTA>
+					<PinnedCardCTAWrapper ref={ctaRef}>
+						<Button
+							size='medium'
+							variant='primary'
+							color='purps'
+							text={strings.CBB_CHECK_AVAIL}
+						/>
+					</PinnedCardCTAWrapper>
 				</div>
 			</ProductDescriptorsSection>
 		</PinnedCardWrapper>

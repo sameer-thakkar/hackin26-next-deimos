@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { Button } from '@headout/aer';
 import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
@@ -7,13 +8,14 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { seatmapSeatDetailsBottomBarProps } from 'Components/mobile/seatmapSeatDetailsBottomBar/interface';
 import {
 	BottomBarDetails,
-	NextButton,
+	NextButtonWrapper,
 	SeatCountWrapper,
 	SelectionPageBottomBar,
 } from 'Components/mobile/seatmapSeatDetailsBottomBar/styles';
 
-import ButtonLoader from 'Assets/svg/buttonLoader';
 import { SeatIcon } from 'Assets/svg/selectScreen';
+
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 const SeatmapSeatDetailsBottomBar = ({
 	handleToggleView,
@@ -90,15 +92,21 @@ const SeatmapSeatDetailsBottomBar = ({
 						: strings.LTT.BACK_TO_SEATMAP}
 				</div>
 			</BottomBarDetails>
-			<NextButton
-				isLoading={isLoading}
-				onClick={() => {
-					setLoading(true);
-					onNextClick?.();
-				}}
-			>
-				{isLoading ? <ButtonLoader /> : strings.CMN_NEXT.toLowerCase()}
-			</NextButton>
+			<NextButtonWrapper>
+				<Button
+					size='medium'
+					variant='primary'
+					color='purps'
+					isLoading={isLoading}
+					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
+					height='4.4rem'
+					width='15.2rem'
+					onClick={() => {
+						setLoading(true);
+						onNextClick?.();
+					}}
+				/>
+			</NextButtonWrapper>
 		</SelectionPageBottomBar>
 	);
 };

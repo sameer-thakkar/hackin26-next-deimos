@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { Button } from '@headout/aer';
+
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
 import { seatmapSeatSelectionPanelProps } from 'Components/desktop/seatmapSeatSelectionPanel/interface';
@@ -14,6 +16,7 @@ import ButtonLoader from 'Assets/svg/buttonLoader';
 
 import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
 import { getProduct } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -87,14 +90,18 @@ const SeatmapSeatSelectionPanel = ({
 						<div className='price'>{totalPrice}</div>
 					</div>
 				</div>
-				<button
+				<Button
+					size='large'
+					color='purps'
+					variant='primary'
+					isLoading={isLoading}
+					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
+					height='4.8rem'
 					onClick={() => {
 						setLoading(true);
 						!nextButtonClicked && onNextClick();
 					}}
-				>
-					{isLoading ? <ButtonLoader /> : strings.CONTINUE}
-				</button>
+				/>
 			</BottomBar>
 		</PanelWrapper>
 	);

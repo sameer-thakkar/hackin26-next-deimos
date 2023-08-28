@@ -96,33 +96,6 @@ export const SvgContainer = styled.div`
 	}
 `;
 
-export const BookNowButton = styled.a`
-	&.link-wrapper {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		height: 4.8em;
-		width: 100%;
-		background: ${colors.PURPS};
-		border-radius: 0.8em;
-		font-size: 10px;
-
-		&:hover {
-			background: ${colors.PURPS_DARK};
-		}
-
-		&:focus-visible {
-			outline: 0.2rem solid ${colors.SLATE_BLACK} !important;
-		}
-
-		span.link-text {
-			color: ${colors.WHITE};
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-			margin-top: -0.2rem;
-		}
-	}
-`;
-
 export const TableText = styled.span`
 	&.table-text {
 		color: ${colors.GREY['44']};

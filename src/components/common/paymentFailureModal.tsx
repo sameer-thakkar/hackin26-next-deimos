@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import Lottie from 'react-lottie';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+import {  getFontDetailsByLabel, OldButton, TextBlock as Text } from '@headout/aer';
 
 import Modal from 'Components/common/modal';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -206,7 +206,7 @@ const PaymentFailureModal = ({
 					] || paymentError?.message}
 				</p>
 				<div className='button-wrapper'>
-					<Button
+					<OldButton
 						width='full'
 						tailwind='rounded-lg p-1.5'
 						handleClick={() => closeModal('CTA')}
@@ -221,7 +221,7 @@ const PaymentFailureModal = ({
 						>
 							{strings.RETRY_PAYMENT}
 						</Text>
-					</Button>
+					</OldButton>
 				</div>
 			</Conditional>
 		</div>

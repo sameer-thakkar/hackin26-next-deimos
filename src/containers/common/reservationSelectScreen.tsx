@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
@@ -70,7 +70,11 @@ import loaderCouch from 'Static/svg/loader-couch.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const AccordionHeading = styled.div<{ isDesktop: boolean; isFirst: boolean }>`
+const AccordionHeading = styled.div<{
+	isDesktop: boolean;
+	isFirst: boolean;
+	isDisabled?: boolean;
+}>`
 	${({ isDesktop, isFirst }) => {
 		const paddingTop = getRemValueForAllScreenSizes(32, isDesktop),
 			paddingBottom = getRemValueForAllScreenSizes(20, isDesktop);
@@ -103,10 +107,8 @@ const AccordionHeading = styled.div<{ isDesktop: boolean; isFirst: boolean }>`
 		display: flex !important;
 		align-items: center;
 		span {
-			color: ${({
-				// @ts-expect-error TS(2339): Property 'isDisabled' does not exist on type 'Pick... Remove this comment to see the full error message
-				isDisabled,
-			}) => (isDisabled ? colors.GREY_DS.G4a : colors.GREY_DS.G3)};
+			color: ${({ isDisabled }) =>
+				isDisabled ? colors.GREY_DS.G4a : colors.GREY_DS.G3};
 			${({ isDesktop }) =>
 				isDesktop
 					? `${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};`
@@ -131,14 +133,11 @@ const AccordionHeading = styled.div<{ isDesktop: boolean; isFirst: boolean }>`
 	}
 `;
 
-const PageWrapper = styled.div`
+const PageWrapper = styled.div<{ isDesktop?: boolean }>`
 	display: flex;
 	max-width: 1200px;
 	justify-content: space-between;
-	${({
-		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
-		isDesktop,
-	}) =>
+	${({ isDesktop }) =>
 		isDesktop
 			? `
 			margin: 40px auto;
@@ -160,10 +159,15 @@ const BookingWrapper = styled.div<{ isDesktop: boolean; ctaEnabled: boolean }>`
 		getRemValuesForStyling({ 'margin-bottom': 92 })}
 `;
 
-const ButtonWrapper = styled.div<{ isDesktop: boolean; ctaEnabled: boolean }>`
+const ButtonWrapper = styled.div<{
+	$isDesktop: boolean;
+	$ctaEnabled: boolean;
+	$maxWidth?: string;
+}>`
 	margin-top: 3.2rem;
-	${({ isDesktop }) =>
-		!isDesktop
+	max-width: ${({ $maxWidth }) => $maxWidth};
+	${({ $isDesktop }) =>
+		!$isDesktop
 			? `${getRemValuesForStyling({
 					'margin-top': 16,
 					'margin-bottom': 12,
@@ -171,8 +175,8 @@ const ButtonWrapper = styled.div<{ isDesktop: boolean; ctaEnabled: boolean }>`
 					'margin-right': 24,
 			  })}`
 			: ``}
-	${({ ctaEnabled, isDesktop }) =>
-		ctaEnabled && !isDesktop
+	${({ $ctaEnabled, $isDesktop }) =>
+		$ctaEnabled && !$isDesktop
 			? `position:fixed;bottom:0;width:100%;left:0;background-color:#fff;margin:0;${getRemValuesForStyling(
 					{
 						'padding-top': 16,
@@ -213,13 +217,14 @@ const ModalCTAWrapper = styled.div`
 	}
 `;
 
-const ModalCTAButtonWrapper = styled.div`
+const ModalCTAButtonWrapper = styled.div<{ marginBottom?: string }>`
 	width: 100%;
+	margin-bottom: ${({ marginBottom }) => marginBottom};
 `;
 
 const ReleaseModalWrapper = styled.div`
 	${({
-		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
+		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
 		isDesktop,
 	}) =>
 		!isDesktop
@@ -250,7 +255,7 @@ const LoaderImageWrapper = styled.div`
 	display: flex;
 	justify-content: center;
 	margin-bottom: ${({
-		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
+		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
 		isDesktop,
 	}) => (isDesktop ? '6rem' : '3.2rem')};
 `;
@@ -259,58 +264,17 @@ const LoaderTextWrapper = styled.div`
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: ${({
-			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
+			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
 			isDesktop,
 		}) => (isDesktop ? '1rem' : '.8rem')};
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		margin-bottom: ${({
-			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
+			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
 			isDesktop,
 		}) => (isDesktop ? '2.5rem' : '2rem')};
 	}
-`;
-
-const Button = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	${({
-		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
-		isDesktop,
-	}) =>
-		getRemValuesForStyling(
-			{
-				'padding-top': 11,
-				'padding-bottom': 13,
-			},
-			isDesktop,
-		)}
-	background-color:${({
-		// @ts-expect-error TS(2339): Property 'isSecondary' does not exist on type 'Pic... Remove this comment to see the full error message
-		isSecondary,
-		disabled,
-	}) =>
-		disabled
-			? colors.GREY_DS.G5
-			: isSecondary
-			? colors.PURPS_LEVEL[10]
-			: colors.PURPS};
-	color: ${({
-		// @ts-expect-error TS(2339): Property 'isSecondary' does not exist on type 'Pic... Remove this comment to see the full error message
-		isSecondary,
-		disabled,
-	}) =>
-		disabled ? colors.WHITE : isSecondary ? colors.PURPS : colors.WHITE};
-	border-radius: 8px;
-	width: 100%;
-	${({
-		// @ts-expect-error TS(2339): Property 'isHalfWidth' does not exist on type 'Pic... Remove this comment to see the full error message
-		isHalfWidth,
-	}) => isHalfWidth && 'max-width:384px;'}
-	margin-bottom: ${({
-		// @ts-expect-error TS(2339): Property 'marginBottom' does not exist on type 'Pi... Remove this comment to see the full error message
-		marginBottom,
-	}) => marginBottom}
 `;
 
 const BroadwaySelectPage = ({
@@ -357,7 +321,9 @@ const BroadwaySelectPage = ({
 	const [pageLoaded, setPageLoaded] = React.useState(false);
 	const [pageViewed, setPageViewed] = React.useState(false);
 	const [ctaEnabled, setCtaEnabled] = React.useState(false);
-	const [displayModal, setDisplayModal] = React.useState(false);
+	const [displayModal, setDisplayModal] = React.useState<
+		boolean | 'loader' | 'confirmation' | 'soldout' | 'release' | 'timeout'
+	>(false);
 	const bookingHeaderRef = React.createRef();
 	const calendarRef = React.createRef();
 	const timeSelectorRef = React.createRef();
@@ -435,7 +401,6 @@ const BroadwaySelectPage = ({
 			eventName: 'Select Page CTA Clicked',
 			Label: 'Confirm',
 		});
-		// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 		setDisplayModal(prevModal => {
 			prevModal !== false &&
 				trackEvent({
@@ -460,7 +425,6 @@ const BroadwaySelectPage = ({
 				selectedVariantId,
 				selectedTourId,
 			}).then((errStatus: any) => {
-				// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => "confirm... Remove this comment to see the full error message
 				setDisplayModal(prevModal => {
 					prevModal !== false &&
 						trackEvent({
@@ -471,7 +435,6 @@ const BroadwaySelectPage = ({
 				});
 			});
 		} else {
-			// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 			setDisplayModal(prevModal => {
 				prevModal !== false &&
 					trackEvent({
@@ -966,7 +929,6 @@ const BroadwaySelectPage = ({
 		let modalContent = null,
 			ctaContent = null;
 		switch (displayModal) {
-			// @ts-expect-error TS(2678): Type '"loader"' is not comparable to type 'true'.
 			case 'loader':
 				modalContent = (
 					<LoaderModalWrapper>
@@ -988,16 +950,19 @@ const BroadwaySelectPage = ({
 					</LoaderModalWrapper>
 				);
 				break;
-			// @ts-expect-error TS(2678): Type '"confirmation"' is not comparable to type 't... Remove this comment to see the full error message
 			case 'confirmation':
 				ctaContent = (
 					<>
 						<ModalCTASectionWrapper gap='0rem'>
-							{/* @ts-expect-error TS(2769): No overload matches this call. */}
-							<ModalCTAButtonWrapper isDesktop={isDesktop}>
+							<ModalCTAButtonWrapper marginBottom='1.2rem'>
 								<Button
-									// @ts-expect-error TS(2769): No overload matches this call.
-									marginBottom='1.2rem'
+									color='purps'
+									size='medium'
+									variant='primary'
+									text={
+										strings.BROADWAY_SELECT
+											.BUTTON_PROCEED_TO_PAYMENT
+									}
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -1007,17 +972,14 @@ const BroadwaySelectPage = ({
 										});
 										navigateToCheckout();
 									}}
-									isDesktop={isDesktop}
-								>
-									{
-										strings.BROADWAY_SELECT
-											.BUTTON_PROCEED_TO_PAYMENT
-									}
-								</Button>
+								/>
 							</ModalCTAButtonWrapper>
-							{/* @ts-expect-error TS(2769): No overload matches this call. */}
-							<ModalCTAButtonWrapper isDesktop={isDesktop}>
+							<ModalCTAButtonWrapper>
 								<Button
+									color='purps'
+									size='medium'
+									variant='tertiary'
+									text={strings.BROADWAY_SELECT.BUTTON_CANCEL}
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -1025,7 +987,6 @@ const BroadwaySelectPage = ({
 											Label: 'Cancel',
 											'Drawer Type': 'confirmation',
 										});
-										// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 										setDisplayModal(prevModal => {
 											prevModal !== false &&
 												trackEvent({
@@ -1036,12 +997,7 @@ const BroadwaySelectPage = ({
 											return 'release';
 										});
 									}}
-									// @ts-expect-error TS(2769): No overload matches this call.
-									isDesktop={isDesktop}
-									isSecondary
-								>
-									{strings.BROADWAY_SELECT.BUTTON_CANCEL}
-								</Button>
+								/>
 							</ModalCTAButtonWrapper>
 						</ModalCTASectionWrapper>
 					</>
@@ -1073,12 +1029,15 @@ const BroadwaySelectPage = ({
 				);
 
 				break;
-			// @ts-expect-error TS(2678): Type '"timeout"' is not comparable to type 'true'.
 			case 'timeout':
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								color='purps'
+								size='medium'
+								variant='primary'
+								text={strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT}
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
@@ -1096,11 +1055,7 @@ const BroadwaySelectPage = ({
 									});
 									resetUserSelection();
 								}}
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isDesktop={isDesktop}
-							>
-								{strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT}
-							</Button>
+							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
 				);
@@ -1119,19 +1074,24 @@ const BroadwaySelectPage = ({
 					</>
 				);
 				break;
-			// @ts-expect-error TS(2678): Type '"release"' is not comparable to type 'true'.
 			case 'release':
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								color='purps'
+								size='medium'
+								variant='tertiary'
+								text={
+									strings.BROADWAY_SELECT
+										.RELEASE_SEATS_DENY_CTA_TEXT
+								}
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
 										Label: 'Keep',
 										'Drawer Type': 'release',
 									});
-									// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 									setDisplayModal(prevModal => {
 										prevModal !== false &&
 											trackEvent({
@@ -1142,18 +1102,17 @@ const BroadwaySelectPage = ({
 										return 'confirmation';
 									});
 								}}
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isDesktop={isDesktop}
-								isSecondary
-							>
-								{
-									strings.BROADWAY_SELECT
-										.RELEASE_SEATS_DENY_CTA_TEXT
-								}
-							</Button>
+							/>
 						</ModalCTAWrapper>
 						<ModalCTAWrapper>
 							<Button
+								color='purps'
+								size='medium'
+								variant='primary'
+								text={
+									strings.BROADWAY_SELECT
+										.RELEASE_SEATS_CONFIRM_CTA_TEXT
+								}
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
@@ -1171,14 +1130,7 @@ const BroadwaySelectPage = ({
 									});
 									resetUserSelection();
 								}}
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isDesktop={isDesktop}
-							>
-								{
-									strings.BROADWAY_SELECT
-										.RELEASE_SEATS_CONFIRM_CTA_TEXT
-								}
-							</Button>
+							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
 				);
@@ -1203,12 +1155,15 @@ const BroadwaySelectPage = ({
 					</>
 				);
 				break;
-			// @ts-expect-error TS(2678): Type '"soldout"' is not comparable to type 'true'.
 			case 'soldout':
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								color='purps'
+								size='medium'
+								variant='primary'
+								text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
 								onClick={() => {
 									setDisplayModal(prevModal => {
 										trackEvent({
@@ -1227,11 +1182,7 @@ const BroadwaySelectPage = ({
 									});
 									resetUserSelection();
 								}}
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isDesktop={isDesktop}
-							>
-								{strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
-							</Button>
+							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
 				);
@@ -1254,9 +1205,7 @@ const BroadwaySelectPage = ({
 		return isDesktop ? (
 			<SlimModal
 				alertComponent={
-					// @ts-expect-error TS(2367): This condition will always return 'false' since th... Remove this comment to see the full error message
 					displayModal === 'confirmation' ||
-					// @ts-expect-error TS(2367): This condition will always return 'false' since th... Remove this comment to see the full error message
 					displayModal === 'release' ? (
 						<Timer
 							expiryTime={
@@ -1270,7 +1219,6 @@ const BroadwaySelectPage = ({
 							duration={BROADWAY_TIMER_DEFAULT}
 							text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
 							onTimeOver={() => {
-								// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 								setDisplayModal(prevModal => {
 									prevModal !== false &&
 										trackEvent({
@@ -1303,9 +1251,7 @@ const BroadwaySelectPage = ({
 			<GenericDrawer
 				content={
 					<>
-						{/* @ts-expect-error TS(2367): This condition will always return 'false' since th... Remove this comment to see the full error message */}
 						{displayModal === 'confirmation' ||
-						// @ts-expect-error TS(2367): This condition will always return 'false' since th... Remove this comment to see the full error message
 						displayModal === 'release' ? (
 							<Timer
 								expiryTime={
@@ -1321,7 +1267,6 @@ const BroadwaySelectPage = ({
 									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
 								}
 								onTimeOver={() => {
-									// @ts-expect-error TS(2345): Argument of type '(prevModal: boolean) => string' ... Remove this comment to see the full error message
 									setDisplayModal(prevModal => {
 										prevModal !== false &&
 											trackEvent({
@@ -1357,7 +1302,6 @@ const BroadwaySelectPage = ({
 			<Conditional if={isDesktop}>
 				<BookingFlowHeader headerRef={bookingHeaderRef} />
 			</Conditional>
-			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<PageWrapper isDesktop={isDesktop}>
 				<BookingWrapper isDesktop={isDesktop} ctaEnabled={ctaEnabled}>
 					{getCalendarMarkup()}
@@ -1365,19 +1309,24 @@ const BroadwaySelectPage = ({
 					{getPaxSelectionMarkup()}
 					{getSeatmapSelectionMarkup()}
 					<ButtonWrapper
-						isDesktop={isDesktop}
-						ctaEnabled={ctaEnabled}
+						$isDesktop={isDesktop}
+						$ctaEnabled={ctaEnabled}
+						$maxWidth='38.4rem'
 					>
 						<Button
-							disabled={!ctaEnabled}
+							color='purps'
+							size='medium'
+							variant='primary'
+							height='4.4rem'
+							isLoading={displayModal === 'loader'}
+							text={
+								isDesktop
+									? strings.BROADWAY_SELECT.BUTTON_GET_SEATS
+									: strings.NEXT
+							}
 							onClick={ctaClickHandler}
-							// @ts-expect-error TS(2769): No overload matches this call.
-							isHalfWidth={isDesktop}
-						>
-							{isDesktop
-								? strings.BROADWAY_SELECT.BUTTON_GET_SEATS
-								: strings.NEXT}
-						</Button>
+							disabled={!ctaEnabled}
+						/>
 					</ButtonWrapper>
 				</BookingWrapper>
 
@@ -1387,10 +1336,16 @@ const BroadwaySelectPage = ({
 							ctaSection={
 								<Button
 									disabled={!ctaEnabled}
+									color='purps'
+									size='medium'
+									variant='primary'
+									height='4.4rem'
+									isLoading={displayModal === 'loader'}
+									text={
+										strings.BROADWAY_SELECT.BUTTON_GET_SEATS
+									}
 									onClick={ctaClickHandler}
-								>
-									{strings.BROADWAY_SELECT.BUTTON_GET_SEATS}
-								</Button>
+								/>
 							}
 							disclaimerText={
 								strings.BROADWAY_SELECT.BEST_SEAT_DISCLAIMER

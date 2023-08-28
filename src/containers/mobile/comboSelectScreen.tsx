@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import PageLoader from 'Components/common/pageLoader';
 import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
@@ -43,7 +43,6 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelections = styled.div`
@@ -68,22 +67,6 @@ const ButtonWrapper = styled.div`
 	padding: 1.4rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	z-index: 5;
-`;
-
-const NextButton = styled.button`
-	width: 100%;
-	padding: 1.5rem 0;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	background-color: ${props =>
-		props.disabled ? colors.GREY_DS.G5 : colors.PURPS};
-	color: ${colors.WHITE};
-	border-radius: 0.8rem;
-	box-shadow: ${props =>
-		props.disabled
-			? `0 8px 15px ${colors.GREY_DS.G5}`
-			: '0 8px 15px rgba(128, 0, 255, 0.3)'};
-	cursor: pointer;
 `;
 
 const SummaryCardWrapper = styled.div`
@@ -268,13 +251,15 @@ const ComboSelectScreen = ({
 			</SummaryCardWrapper>
 			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<ButtonWrapper hasValidSelections={hasValidSelections}>
-				<NextButton
+				<Button
+					size='medium'
+					color='purps'
+					variant='primary'
 					data-qa-marker='next-button'
 					disabled={!hasValidSelections}
 					onClick={handleButtonClick}
-				>
-					{strings.PROCEED_TO_PAYMENT}
-				</NextButton>
+					text={strings.PROCEED_TO_PAYMENT}
+				/>
 			</ButtonWrapper>
 		</>
 	);

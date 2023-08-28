@@ -1992,9 +1992,9 @@
   dependencies:
     "@hapi/hoek" "^8.3.0"
 
-"@headout/aer@headout/aer#e8eaaa372c2bd96f11d6f8d2f247359add1310a2":
+"@headout/aer@headout/aer#ccf60c5a74ab5f2b4518d38a26d6f933bd2837f8":
   version "0.1.6"
-  resolved "git+ssh://git@github.com/headout/aer.git#e8eaaa372c2bd96f11d6f8d2f247359add1310a2"
+  resolved "git+ssh://git@github.com/headout/aer.git#ccf60c5a74ab5f2b4518d38a26d6f933bd2837f8"
   dependencies:
     classnames "^2.3.1"
     country-telephone-data "^0.6.3"
@@ -11417,9 +11417,9 @@ libnpmversion@^3.0.7:
     semver "^7.3.7"
 
 libphonenumber-js@^1.10.37:
-  version "1.10.38"
-  resolved "https://registry.yarnpkg.com/libphonenumber-js/-/libphonenumber-js-1.10.38.tgz#edb9c1f13796ab17a8484180ef937184784628e9"
-  integrity sha512-4NjVXVUmpZ9Zsqq6FXa2+MKI+KAI3tOqA0pxXgXGluhpj4ge5didmbWJpMBqGB3AVGv1SnEtKdGTbxjSEG1kCQ==
+  version "1.10.41"
+  resolved "https://registry.yarnpkg.com/libphonenumber-js/-/libphonenumber-js-1.10.41.tgz#14b6be5894bed3385808a6a088031b5b8a27c105"
+  integrity sha512-4rmmF4u4vD3eGNuuCGjCPwRwO+fIuu1WWcS7VwbPTiMFkJd8F02v8o5pY5tlYuMR+xOvJ88mtOHpkm0Tnu2LcQ==
 
 libphonenumber-js@^1.9.50:
   version "1.10.14"

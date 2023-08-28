@@ -4,7 +4,7 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -13,7 +13,6 @@ import { notify } from 'Components/common/notify';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
-	getBookingFlowRoute,
 	isFlexiStart,
 	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
@@ -33,7 +32,7 @@ import {
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -84,29 +83,9 @@ const StyledBottomBar = styled.div`
 		color: ${colors.GREY_DS.G3};
 	}
 `;
-
-const Button = styled.div`
-	background-color: ${({
-		// @ts-expect-error TS(2339): Property 'deactivateNextButton' does not exist on ... Remove this comment to see the full error message
-		deactivateNextButton,
-	}) => (deactivateNextButton ? colors.GREY_DS.G5 : colors.PURPS)};
-	display: flex;
-	padding: 1.1rem 5rem 1.3rem;
-	height: fit-content;
-	align-self: center;
-	text-align: center;
-	border-radius: 0.8rem;
-	cursor: pointer;
-	box-shadow: ${({
-		// @ts-expect-error TS(2339): Property 'deactivateNextButton' does not exist on ... Remove this comment to see the full error message
-		deactivateNextButton,
-	}) => (deactivateNextButton ? '' : '0px 8px 15px rgba(128, 0, 255, 0.3)')};
-	justify-content: center;
-
-	.button-text {
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	}
+const ButtonWrapper = styled.div`
+	width: 16.3rem;
+	height: 4.4rem;
 `;
 
 const BottomBarElements = ({
@@ -227,13 +206,16 @@ const BottomBarElements = ({
 					</LSpan>
 				</Conditional>
 			</div>
-			<Button
-				onClick={onClick}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				deactivateNextButton={deactivateNextButton}
-			>
-				<LSpan className='block button-text'>{strings.NEXT}</LSpan>
-			</Button>
+			<ButtonWrapper>
+				<Button
+					size='medium'
+					color='purps'
+					variant='primary'
+					onClick={onClick}
+					text={strings.NEXT}
+					disabled={deactivateNextButton}
+				/>
+			</ButtonWrapper>
 		</StyledBottomBar>
 	);
 };

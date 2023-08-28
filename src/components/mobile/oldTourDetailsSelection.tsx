@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import Router from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';
@@ -88,20 +88,6 @@ const ButtonWrapper = styled.div<{
 	background: ${colors.WHITE};
 	padding: 1.4rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
-`;
-
-const NextButton = styled.button`
-	width: 100%;
-	padding: 1.5rem 0;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-size: 1.6rem;
-	letter-spacing: 0.6px;
-	line-height: 2rem;
-	background-color: ${colors.PURPS};
-	color: ${colors.WHITE};
-	border-radius: 0.8rem;
-	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
-	cursor: pointer;
 `;
 
 const TourSelectionDetails = styled.div`
@@ -354,12 +340,16 @@ const TourDetailsSelection = ({
 						<DateTime>{getTourSelections()}</DateTime>
 					</TourSelectionDetails>
 				</Conditional>
-				<NextButton
+				<Button
+					size='medium'
+					color='purps'
+					variant='primary'
+					text={capitalizeFirstLetter(
+						strings.CMN_NEXT?.toLowerCase(),
+					)}
 					data-qa-marker='next-buttom'
 					onClick={handleNextClick}
-				>
-					{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}
-				</NextButton>
+				/>
 			</ButtonWrapper>
 		</TourDetailsWrapper>
 	);

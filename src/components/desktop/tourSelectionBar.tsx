@@ -6,7 +6,7 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
@@ -76,20 +76,9 @@ const SelectionDetails = styled.div`
 	}
 `;
 
-const Button = styled.div`
-	background-color: ${colors.PURPS};
-	display: flex;
-	padding: 1.2rem 5rem;
+const ButtonWrapper = styled.div`
 	height: fit-content;
-	align-self: center;
-	text-align: center;
-	border-radius: 0.8rem;
-	cursor: pointer;
-
-	.button-text {
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	}
+	width: 14.2rem;
 `;
 
 type TourSelectionBarElementsProps = {
@@ -221,9 +210,15 @@ const TourSelectionBarElements = ({
 					</TextBlock>
 				</SelectionDetails>
 
-				<Button onClick={onNextClick}>
-					<LSpan className='button-text'>{strings.NEXT}</LSpan>
-				</Button>
+				<ButtonWrapper>
+					<Button
+						size='large'
+						color='purps'
+						variant='primary'
+						text={strings.NEXT}
+						onClick={onNextClick}
+					/>
+				</ButtonWrapper>
 			</BarContent>
 		</TourSelectionBarWrapper>
 	);

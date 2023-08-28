@@ -88,12 +88,17 @@ const BookingCardColumn = styled.div`
 class ReviewsPageElements extends ReviewsPageBase {
 	state = {
 		isCalendarOpen: false,
+		isButtonLoading: false,
 	};
 
 	userReviews = getReviewsWithImageUrls(this.props.reviews);
 
 	showDateSelector = () => {
 		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+	};
+
+	setIsButtonLoading = (state: boolean) => {
+		this.setState({ isButtonLoading: state });
 	};
 
 	render() {
@@ -108,7 +113,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			cookies,
 			user,
 		} = this.props;
-		const { isCalendarOpen } = this.state;
+		const { isCalendarOpen, isButtonLoading } = this.state;
 
 		if (!product || !reviews) {
 			return <PageLoader />;
@@ -167,6 +172,10 @@ class ReviewsPageElements extends ReviewsPageBase {
 										cookies={cookies}
 										product={product}
 										host={host}
+										isButtonLoading={isButtonLoading}
+										setIsButtonLoading={
+											this.setIsButtonLoading
+										}
 										scrollToVariantSection={() =>
 											redirectScrollToVariantSection(
 												productLink,

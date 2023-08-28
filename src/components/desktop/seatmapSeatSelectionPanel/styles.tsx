@@ -108,24 +108,6 @@ export const BottomBar = styled.div<{ hasSeats: boolean; isLoading: boolean }>`
 	opacity: ${({ hasSeats }) => (hasSeats ? 1 : 0)};
 	z-index: 1;
 	box-shadow: 0 -0.2rem 1.2rem 0 #5454541a;
-	button {
-		background-color: ${colors.PURPS};
-		border-radius: 0.8rem;
-		padding: ${({ isLoading }) => !isLoading && '1.1rem 2rem 1.3rem'};
-		width: 100%;
-		height: 4.8rem;
-		display: flex;
-		justify-content: center;
-		cursor: pointer;
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-		&:hover {
-			background-color: darken(${COLORS.PURPS}, 10%);
-		}
-		&:disabled {
-			background-color: ${COLORS.GRAY.G5};
-		}
-	}
 
 	.price-section {
 		display: flex;

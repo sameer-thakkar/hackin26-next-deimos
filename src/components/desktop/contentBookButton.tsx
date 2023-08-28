@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import noop from 'lodash/noop';
 import styled from 'styled-components';
 
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import ButtonLoader from 'Assets/svg/buttonLoader';
+import { Button } from '@headout/aer';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -30,41 +29,9 @@ import {
 import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-
-const BookNowButton = styled.button`
-	text-align: center;
-	color: ${colors.WHITE};
+const BookNowButtonContainer = styled.div`
 	margin-top: 1.6em;
-	height: 5em;
-	line-height: 5.5em;
-	background: ${colors.PURPS};
-	border-radius: 0.4em;
-	transition: all 0.3s ease-in-out;
 	width: 100%;
-
-	.book-now-btn-text {
-		font-family: ${fonts.HALYARD.DISPLAY};
-		font-size: 1.6em;
-		line-height: 1em;
-		font-weight: 500;
-	}
-
-	${props =>
-		(props as any).isProductAvailable
-			? `cursor: pointer;`
-			: `
-        background: ${colors.GREY['9A']};
-		pointer-events: none;
-		&:hover {
-			cursor: default;
-		}`}
-
-	&:focus-visible,
-	&:hover {
-		box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
-	}
 `;
 
 type ContentBookButtonProps = {
@@ -74,6 +41,8 @@ type ContentBookButtonProps = {
 	openDateCalendar: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
 	lang?: any;
+	isButtonLoading?: boolean;
+	setIsButtonLoading: (state: boolean) => void;
 };
 
 const ContentBookButton = ({
@@ -83,17 +52,18 @@ const ContentBookButton = ({
 	lang,
 	scrollToVariantSection,
 	inventoryData,
+	isButtonLoading,
+	setIsButtonLoading,
 }: ContentBookButtonProps) => {
-	const [isLoading, setLoading] = useState(false);
-
 	useEffect(() => {
-		if (isLoading && inventoryData) {
-			setLoading(false);
-			goToNextStage();
+		if (isButtonLoading && inventoryData) {
+			setIsButtonLoading(false);
+			onClick();
 		}
-	}, [isLoading, inventoryData]);
+	}, [isButtonLoading, inventoryData]);
 
 	if (!booking) return null;
+
 	const { id, listingPrice } = product;
 	const { selectedDate, selectedVariantId } = booking;
 	const { sortedInventoryDates } = inventoryData ?? {};
@@ -106,11 +76,14 @@ const ContentBookButton = ({
 
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
-	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
 		let flowType;
+		if (!(isMultiVariant && !selectedVariantId) && !inventoryData) {
+			setIsButtonLoading(true);
+			return;
+		}
 		if (isOpenDated) {
 			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
@@ -123,7 +96,6 @@ const ContentBookButton = ({
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
 			});
-		if (isSeatmap && !inventoryData) setLoading(true);
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
 			scrollToVariantSection();
 		} else {
@@ -153,6 +125,7 @@ const ContentBookButton = ({
 					isOpenDated) &&
 				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
 			if (isRouteToBookingFlow) {
+				setIsButtonLoading(true);
 				routeToBookingFlow(
 					id,
 					booking,
@@ -170,17 +143,17 @@ const ContentBookButton = ({
 	};
 
 	return (
-		<BookNowButton
-			isProductAvailable={isProductAvailable}
-			// @ts-expect-error TS(2769): No overload matches this call.
-			onClick={isProductAvailable ? onClick : null}
-		>
-			{isLoading ? (
-				<ButtonLoader />
-			) : (
-				<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
-			)}
-		</BookNowButton>
+		<BookNowButtonContainer>
+			<Button
+				size='medium'
+				text={getCTAText()}
+				isLoading={isButtonLoading}
+				disabled={!isProductAvailable}
+				color='purps'
+				variant='primary'
+				onClick={isProductAvailable ? onClick : noop}
+			/>
+		</BookNowButtonContainer>
 	);
 };
 

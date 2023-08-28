@@ -2,13 +2,15 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
+import { Button } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 import { FilterTimeProps } from 'Components/common/seatmapSelectPage/timeSelection/inteface';
 import {
-	ContinueButton,
 	InlineLoader,
 	LoaderWrapper,
+	NextButtonWrapper,
 	SingleTimeSlot,
 	TimeSlot,
 	TimeSlotContainer,
@@ -22,6 +24,7 @@ import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { format, formatTime, getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getBooking,
@@ -29,6 +32,7 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -48,6 +52,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 	state = {
 		isHovered: false,
 		showLoader: false,
+		isLoading: false,
 	};
 
 	componentDidMount() {
@@ -196,6 +201,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 		});
 		const { filteredTime } = this.props;
 		if (this.props.onConfirm) {
+			this.setState({ isLoading: false });
 			this.props.onConfirm();
 			if (time && time !== filteredTime) this.onFilterTimeClick({ time });
 		}
@@ -209,15 +215,21 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 		</LoaderWrapper>
 	);
 
-	getContinueButton = (time: string) => {
+	getNextButton = (time: string) => {
 		return (
-			<ContinueButton
-				onClick={() => {
-					this.onConfirm(time);
-				}}
-			>
-				{strings.CONTINUE}
-			</ContinueButton>
+			<NextButtonWrapper>
+				<Button
+					color='purps'
+					variant='primary'
+					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
+					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
+					isLoading={this.state.isLoading}
+					onClick={() => {
+						this.setState({ isLoading: true });
+						this.onConfirm(time);
+					}}
+				/>
+			</NextButtonWrapper>
 		);
 	};
 
@@ -280,7 +292,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 							</div>
 						</TwoPartTimeSlot>
 						{showContinueButton &&
-							this.getContinueButton(timeSlot?.startTime)}
+							this.getNextButton(timeSlot?.startTime)}
 					</>
 				);
 			});
@@ -305,7 +317,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 						</div>
 					</SingleTimeSlot>
 					{showContinueButton &&
-						this.getContinueButton(timeSlots?.[0]?.startTime)}
+						this.getNextButton(timeSlots?.[0]?.startTime)}
 				</>
 			);
 

@@ -1,16 +1,6 @@
-import React from 'react';
-import styled from 'styled-components';
-
-import {
-	Button,
-	Container,
-	ContainerItem,
-	Icon,
-	TextBlock as Text,
-} from '@headout/aer';
+import { Button, Icon } from '@headout/aer';
 
 import ApplePayButton from 'Components/common/applePayButton';
-import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PayPalButton from 'Components/common/payPalButton';
 
@@ -18,12 +8,6 @@ import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import lock from 'Static/svg/desktop/lock.svg';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const TextWrapper = styled.div`
-	margin-left: 8px;
-`;
 
 const CheckoutBookButton = ({
 	lang,
@@ -36,14 +20,16 @@ const CheckoutBookButton = ({
 }: any) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	let isButtonDisabled = false;
+	let isButtonLoading = false;
 	if (bookingStatus === BOOKING_STATUS.ON_REQUEST) {
+		isButtonLoading = true;
 		bookingButtonText = strings.CPCB_ON_REQUEST;
 		isButtonDisabled = true;
 	} else if (bookingStatus === BOOKING_STATUS.PENDING) {
 		bookingButtonText = strings.CPCB_PENDING;
+		isButtonLoading = true;
 		isButtonDisabled = true;
 	}
-	let bgcolor = deactivated ? colors.GREY_DS.G5 : colors.PURPS;
 
 	switch (paymentMethod) {
 		case PAYMENT_METHOD.APPLE_PAY:
@@ -58,32 +44,16 @@ const CheckoutBookButton = ({
 		default:
 			return (
 				<Button
-					width='full'
-					tailwind='rounded-lg p-1.5'
-					handleClick={onBookNowClick}
-					id='checkout-book-button'
-					bgcolor={bgcolor}
-					disabled={isButtonDisabled}
-				>
-					<Container justify='center' align='center'>
-						<Conditional if={showLock}>
-							<ContainerItem>
-								<Icon src={lock} height={2} />
-							</ContainerItem>
-						</Conditional>
-						<TextWrapper>
-							<Text
-								typeSetLabel={TYPE_LABELS.BUTTON_BIG}
-								className='block'
-								color='white'
-								weight='bold'
-								style={{ whiteSpace: 'pre' }}
-							>
-								{bookingButtonText}
-							</Text>
-						</TextWrapper>
-					</Container>
-				</Button>
+					size='large'
+					color='purps'
+					variant='primary'
+					icon={showLock && <Icon src={lock} height={2} />}
+					isLoading={isButtonLoading}
+					text={bookingButtonText}
+					height='4.8rem'
+					onClick={onBookNowClick}
+					disabled={isButtonDisabled && deactivated}
+				/>
 			);
 	}
 };

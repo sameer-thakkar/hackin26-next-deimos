@@ -3,12 +3,14 @@ import { BaseRouter } from 'next/dist/shared/lib/router/router';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { TickSvg } from 'Assets/svg/productPage';
+
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -87,36 +89,15 @@ const Price = styled.div`
 	}
 `;
 
-const Button = styled.div`
+const ButtonWrapper = styled.div`
 	grid-area: select;
-	justify-self: end;
-	align-self: end;
-	padding: 0.8rem 1.6rem;
-	border: 1px solid ${colors.PURPS};
-	border-radius: 4px;
 	margin: 0 1.6rem 0 0;
-	background-color: ${props =>
-		(props as any).selected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	min-width: 7.5rem;
 	height: 3.35rem;
-	text-align: center;
-	transition: all 0.3s ease-in-out;
-
-	.select-text {
-		display: ${props => ((props as any).selected ? 'none' : 'initial')};
-		color: ${colors.PURPS};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-		text-transform: capitalize;
-	}
 
 	.tick-svg {
 		width: 2rem;
 		height: 1rem;
-		display: ${props => ((props as any).selected ? 'initial' : 'none')};
-	}
-
-	&:hover {
-		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	}
 `;
 
@@ -200,13 +181,17 @@ const VariantCard = ({
 					saveStringOverride={strings.SAVE_PERCENT}
 				/>
 			</Price>
-			{/* @ts-expect-error TS(2769): No overload matches this call. */}
-			<Button selected={selected}>
-				<LSpan className='select-text'>
-					{strings.CMN_SELECT.toLowerCase()}
-				</LSpan>
-				<TickSvg className='tick-svg' />
-			</Button>
+			<ButtonWrapper>
+				<Button
+					color='purps'
+					variant={!selected ? 'secondary' : 'tertiary'}
+					size='small'
+					text={capitalizeFirstLetter(
+						!selected && strings.CMN_SELECT.toLowerCase(),
+					)}
+					icon={selected && <TickSvg className='tick-svg' />}
+				/>
+			</ButtonWrapper>
 			<Description>{formatDescription(desc)}</Description>
 		</VariantCardWrapper>
 	);

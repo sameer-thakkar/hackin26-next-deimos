@@ -3,11 +3,11 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import {
-	Button,
 	Container,
 	ContainerItem,
 	Image,
 	Input,
+	OldButton,
 	TextBlock as Text,
 } from '@headout/aer';
 
@@ -364,7 +364,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 						disabled={isApplied}
 					/>
 
-					<Button
+					<OldButton
 						disabled={isApplied}
 						handleClick={this.onPromoCodeApply}
 						width='full'
@@ -380,7 +380,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 								? strings.CPPC_APPLIED
 								: strings.CPPC_APPLY?.toLowerCase()}
 						</Text>
-					</Button>
+					</OldButton>
 
 					<Conditional if={breakupFetchingStatus}>
 						<LoaderWrapper>

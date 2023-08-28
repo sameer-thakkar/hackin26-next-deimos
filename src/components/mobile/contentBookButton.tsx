@@ -1,14 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import noop from 'lodash/noop';
 
-import { getFontDetailsByLabel } from '@headout/aer';
-
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import ButtonLoader from 'Assets/svg/buttonLoader';
+import { Button } from '@headout/aer';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -23,50 +18,16 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
-	getPricing,
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 
 import {
 	ANALYTICS_FLOW_TYPE,
-	BOOKING_FLOW_TYPE,
 	DEVICE_TYPE,
 	F1_EXPERIENCE_DATE_MAP,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const BookNowButton = styled.button<{
-	isLoading?: boolean;
-	isAvailable?: boolean;
-}>`
-	background: ${colors.PURPS};
-	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
-	border-radius: 0.8rem;
-	text-align: center;
-	color: ${colors.WHITE};
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding: ${({ isLoading }) => !isLoading && '1.1rem 0 1.3rem'};
-	width: 100%;
-
-	${({ isAvailable }) =>
-		!isAvailable &&
-		`
-        background-color: ${colors.GREY['9A']};
-		box-shadow: unset;
-		background-image: none;
-		pointer-events: none;
-        `}
-
-	.btn-text {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	}
-`;
 
 type ContentBookButtonElementsProps = {
 	product?: any;
@@ -92,14 +53,6 @@ const ContentBookButtonElements = ({
 }: ContentBookButtonElementsProps) => {
 	const [isLoading, setLoading] = useState(false);
 
-	useEffect(() => {
-		if (isLoading && inventoryData) {
-			setLoading(false);
-		}
-	}, [isLoading, inventoryData]);
-
-	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
-
 	const isProductAvailable = () => {
 		const { listingPrice } = product;
 		return Boolean(listingPrice);
@@ -107,20 +60,23 @@ const ContentBookButtonElements = ({
 
 	const handleCTAClick = () => {
 		let flowType;
+		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		if (!(isMultiVariantCombo && !selectedVariantId) && !inventoryData) {
+			setLoading(true);
+			return;
+		}
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (isOpenDated) {
 			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
-		if (isSeatmap && !inventoryData) setLoading(true);
 		trackEvent({
 			eventName: 'Check Availability Clicked',
 			'Experience Date': null,
 			...getExperiencePageEventCommonProperties(product),
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
-		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const productAvailable = isProductAvailable();
 		switch (true) {
 			case handleNextStepModalClick !== undefined:
@@ -157,6 +113,7 @@ const ContentBookButtonElements = ({
 
 	const routeToBookingFlow = () => {
 		setLoaderView?.(true);
+		setLoading(true);
 
 		const { pathname, queryString } = getRoutingInfo({
 			id: product?.id,
@@ -180,6 +137,8 @@ const ContentBookButtonElements = ({
 		const isOpenDated = isTourGroupOpenDated(product);
 
 		switch (true) {
+			case !isProductAvailable():
+				return strings.CMN_UNAVAILABLE;
 			case isOpenDated && !hasComboVariants(product):
 				return strings.CBB_BOOK_NOW;
 			case isMultiVariantCombo && !selectedVariantId:
@@ -189,26 +148,24 @@ const ContentBookButtonElements = ({
 		}
 	};
 
-	return isProductAvailable() ? (
+	useEffect(() => {
+		if (isLoading && inventoryData) {
+			setLoading(false);
+			handleCTAClick();
+		}
+	}, [isLoading, inventoryData]);
+
+	return (
 		<div className='block'>
-			<BookNowButton
-				isAvailable
+			<Button
+				size='large'
+				text={getCtaText()}
 				isLoading={isLoading}
-				onClick={handleCTAClick}
-			>
-				<Conditional if={isLoading}>
-					<ButtonLoader />
-				</Conditional>
-				<Conditional if={!isLoading}>
-					<LSpan className='btn-text'>{getCtaText()}</LSpan>
-				</Conditional>
-			</BookNowButton>
-		</div>
-	) : (
-		<div className='block'>
-			<BookNowButton isAvailable={false}>
-				<LSpan className='btn-text'>{strings.CMN_UNAVAILABLE}</LSpan>
-			</BookNowButton>
+				disabled={!isProductAvailable()}
+				color='purps'
+				variant='primary'
+				onClick={isProductAvailable() ? handleCTAClick : noop}
+			/>
 		</div>
 	);
 };
