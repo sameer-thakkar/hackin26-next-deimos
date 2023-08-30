@@ -95,7 +95,7 @@ const CommonHeader = (props: any) => {
 			);
 			dispatch?.(setProductCardExperimentVariant(variant));
 		}
-	}, [dispatch, hsid, productCardMediaExperiemntVariant]);
+	}, [currentPage, dispatch, hsid, productCardMediaExperiemntVariant]);
 
 	useEffect(() => {
 		if (!isHomePage) return;
