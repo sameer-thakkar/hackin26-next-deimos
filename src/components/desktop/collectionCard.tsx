@@ -150,6 +150,7 @@ const CollectionCard = ({
 				onClick={onCardClick}
 				className={'collection-card'}
 				as={'a'}
+				target={'_blank'}
 			>
 				<CollectionCardContainer>
 					<ImageContainer>

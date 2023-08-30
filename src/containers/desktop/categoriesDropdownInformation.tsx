@@ -252,10 +252,11 @@ const CollectionCard = ({
 		collectionStartingPrice
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
+
 	return (
 		<CollectionCardWrapper
 			className={'collection-card'}
-			onClick={() => Router.push(collectionUrlAsPath)}
+			onClick={() => window.open(collectionUrlAsPath, '_blank')}
 		>
 			<Image
 				src={cardImageUrl}

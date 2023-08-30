@@ -198,6 +198,7 @@ const PinnedCardComponent = (props: Props) => {
 				productCard: productCardInfo,
 				paramLang: lang,
 			});
+
 		window.open(clickUrl, '_blank');
 	};
 
