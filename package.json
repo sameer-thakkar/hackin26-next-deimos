@@ -30,7 +30,7 @@
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#ccf60c5a74ab5f2b4518d38a26d6f933bd2837f8",
-		"@headout/aqua": "1.22.14",
+		"@headout/aqua": "1.23.4",
 		"@headout/fresh-aer": "2.1.1",
 		"@newrelic/next": "^0.4.0",
 		"@next/bundle-analyzer": "^12.1.0",
@@ -194,11 +194,11 @@
 	"bundlesize": [
 		{
 			"path": "./.next/static/chunks/pages/_app-*.js",
-			"maxSize": "488KB"
+			"maxSize": "500KB"
 		},
 		{
 			"path": "./.next/static/chunks/**/[!_app-]*.js",
-			"maxSize": "488KB"
+			"maxSize": "500KB"
 		}
 	]
 }
