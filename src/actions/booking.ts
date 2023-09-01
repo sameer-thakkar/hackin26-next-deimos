@@ -19,8 +19,7 @@ import { ActionTypes } from 'Actions/actions';
 
 import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const resetBookingStore = ({ id }) => ({
+export const resetBookingStore = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.RESET_BOOKING,
 });
@@ -32,8 +31,7 @@ export const setBookingLang = ({ id, lang }: any) => ({
 });
 
 export const setBookingVariantId = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, variantId, defaultSelection },
+	{ id, variantId, defaultSelection }: any,
 	changeQuery = true,
 ) => {
 	if (changeQuery && variantId) {
@@ -93,8 +91,7 @@ export const setBookingTime = (
 };
 
 export const setBookingTourId = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, tourId, defaultSelection },
+	{ id, tourId, defaultSelection }: any,
 	changeQuery = true,
 ) => {
 	if (changeQuery && tourId) {
@@ -109,8 +106,7 @@ export const setBookingTourId = (
 };
 
 export const setBookingPeople = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, pricing, people },
+	{ id, pricing, people }: any,
 	changeQuery = true,
 ) => {
 	if (changeQuery && hasValidPax(people)) {
@@ -126,16 +122,12 @@ export const setBookingPeople = (
 };
 
 export const setBookingSlot = ({
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	id,
-	// @ts-expect-error TS(7031): Binding element 'tourId' implicitly has an 'any' t... Remove this comment to see the full error message
 	tourId,
-	// @ts-expect-error TS(7031): Binding element 'time' implicitly has an 'any' typ... Remove this comment to see the full error message
 	time,
-	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
 	pricing,
 	people = null,
-}) => ({
+}: any) => ({
 	id: String(id),
 	tourId,
 	time,
@@ -144,8 +136,7 @@ export const setBookingSlot = ({
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const setBookingUserFields = ({ id, tourId, time, pricing }) => ({
+export const setBookingUserFields = ({ id, tourId, time, pricing }: any) => ({
 	id: String(id),
 	tourId,
 	time,
@@ -153,8 +144,7 @@ export const setBookingUserFields = ({ id, tourId, time, pricing }) => ({
 	type: ActionTypes.SET_BOOKING_USER_FIELDS,
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const setTourSlot = ({ id, tourId, time, pricing }) => ({
+export const setTourSlot = ({ id, tourId, time, pricing }: any) => ({
 	id: String(id),
 	tourId,
 	time,
@@ -163,8 +153,7 @@ export const setTourSlot = ({ id, tourId, time, pricing }) => ({
 });
 
 export const setTourDate = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, date, tourId, defaultSelection },
+	{ id, date, tourId, defaultSelection }: any,
 	changeQuery = true,
 ) => {
 	if (!defaultSelection) storeTourDateSelection(id, tourId, date);
@@ -183,8 +172,7 @@ export const setTourDate = (
 };
 
 export const setTourTime = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, time, tourId, defaultSelection },
+	{ id, time, tourId, defaultSelection }: any,
 	changeQuery = true,
 ) => {
 	if (!defaultSelection) storeTourTimeSelection(id, tourId, time);
@@ -204,8 +192,7 @@ export const setTourTime = (
 };
 
 export const setTourPeople = (
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	{ id, tourId, pricing, people },
+	{ id, tourId, pricing, people }: any,
 	changeQuery = true,
 ) => {
 	if (changeQuery && hasValidPax(people)) {
@@ -272,8 +259,7 @@ export const setPromoCode = ({ id, promoCode }: any) => ({
 	type: ActionTypes.SET_PROMO_CODE,
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const applyPromoCode = ({ id }) => ({
+export const applyPromoCode = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.APPLY_PROMO_CODE,
 });
@@ -284,8 +270,7 @@ export const setAutoAppliedCoupon = ({ id, couponCode }: any) => ({
 	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const makingBooking = ({ id }) => ({
+export const makingBooking = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.MAKING_BOOKING,
 });
@@ -390,12 +375,6 @@ export const setTourUserDetails = (id: any, tourId: any, userDetails: any) => ({
 	tourId,
 	userDetails,
 	type: ActionTypes.SET_TOUR_USER_DETAILS,
-});
-
-export const setCountyDialCode = (id: any, code: any) => ({
-	id: String(id),
-	code,
-	type: ActionTypes.SET_COUNTRY_DIAL_CODE,
 });
 
 export const setUserFieldValues = ({ id, userFieldValues }: any) => ({

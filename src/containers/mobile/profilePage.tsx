@@ -935,7 +935,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'cookies' implicitly has an 'any' ... Remove this comment to see the full error message
 	onMountDispatch({ cookies }) {
 		dispatch(changePage(PAGE_TYPE.ACCOUNT));
-		// @ts-expect-error TS(2345): Argument of type '{ cookies: any; }' is not assign... Remove this comment to see the full error message
 		dispatch(fetchUserDetails({ cookies }));
 		dispatch(fetchCurrencies());
 	},
@@ -947,7 +946,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(updateAffiliateDetails(val));
 	},
 	onFetchUserDetails: ({ cookies }: any) => {
-		// @ts-expect-error TS(2345): Argument of type '{ cookies: any; }' is not assign... Remove this comment to see the full error message
 		dispatch(fetchUserDetails({ cookies }));
 	},
 });

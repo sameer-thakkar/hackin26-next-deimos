@@ -65,8 +65,6 @@ export const getCurrentLanguageCode = (state: any) => {
 	return state?.languageStore?.code || 'en';
 };
 
-export const getTicketMap = (state: any) => state?.ticketStore;
-
 export const getLanguages = (state: any) => {
 	return state?.languageStore?.languages;
 };
@@ -249,18 +247,6 @@ export const getBreakup = (state: any, id: any) => {
 export const getBreakupFetchingStatus = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.fetchingBreakup;
 };
-
-export const getOrderList = (state: any) => state?.orderList;
-
-// this gets order status for confirmation page, which has partial data for logged out user too.
-export const getOrderStatusConfirmationStatus = (state: any) =>
-	state?.orderStatusConfirmation?.data;
-
-export const getIsFetchingOrderStatusConfirmation = (state: any) =>
-	state?.orderStatusConfirmation?.isFetching;
-
-export const getOrderDetails = (state: any, itineraryId: any) =>
-	state?.orderDetails?.[String(itineraryId)];
 
 export const getErrorInfo = (state: any) =>
 	state?.serverStatus?.pageStatus?.info;

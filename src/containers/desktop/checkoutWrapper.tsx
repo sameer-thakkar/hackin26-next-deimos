@@ -45,9 +45,6 @@ type Props = {
 	onMonthChange: (...args: any[]) => any;
 	onYearChange: (...args: any[]) => any;
 	onCVVChange: (...args: any[]) => any;
-	getOrderStatusConfirmation: (...args: any[]) => any;
-	isFetchingOrderStatusConfirmation?: boolean;
-	orderStatusConfirmation?: any;
 	onAddressChange: (...args: any[]) => any;
 	onUrgencyBannerRemove: (...args: any[]) => any;
 	onUrgencyBannerCouponApplied: (...args: any[]) => any;

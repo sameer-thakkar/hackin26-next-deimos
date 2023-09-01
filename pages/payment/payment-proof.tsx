@@ -13,7 +13,6 @@ PaymentProof.getInitialProps = async ({ query, store }: any) => {
 			lang: 'en',
 			piid: secureItineraryId,
 			callback: () => {},
-			microauthDetailsRequired: false,
 		}),
 	);
 	return {

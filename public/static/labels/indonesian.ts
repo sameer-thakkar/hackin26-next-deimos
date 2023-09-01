@@ -965,57 +965,6 @@ export const ID = {
 		TIME: 'Waktu',
 		DATE: 'Tanggal',
 	},
-	MICROAUTH_PAGE: {
-		VERIFY_OWNERSHIP: {
-			HEADING: 'Verifikasi Kepemilikan Kartu',
-			TEXT: 'Pemroses pembayaran kami telah menandai transaksi ini agar melakukan verifikasi tambahan. Hal ini dilakukan untuk melindungi pemegang kartu dan memastikan bahwa kartu ini telah digunakan secara sah untuk reservasi ini.\\n',
-			CHARGE_TEXT:
-				'\\nKami telah membebankan biaya verifikasi dalam jumlah kecil ke kartu Anda yang akan dikembalikan secara otomatis. Anda mungkin telah menerima SMS/Email pemberitahuan tentang biaya ini dan seharusnya dapat melihatnya secara online di laporan mutasi kartu Anda. Untuk mengonfirmasi bahwa Anda adalah pemegang kartu ini, silakan masukkan jumlah yang sama dengan tagihannya di kolom "Masukkan Jumlah" di bawah.',
-		},
-		VERIFY_MICROAUTH: {
-			HEADING: 'Verifikasi Biaya Tambahan',
-			FAIL_HEADING:
-				'Maaf, jumlah biaya verifikasi yang dimasukkan salah!',
-			TEXT: 'Silakan masukkan jumlah verifikasi yang benar yang dibebankan pada kartu Anda.',
-			NOTE_TEXT:
-				'Anda harus memberikan biaya tambahan yang dikenakan pada kartu Anda untuk keperluan verifikasi dan bukan pembayaran awal yang Anda lakukan untuk memesan.',
-			FAIL_TEXT:
-				'Karena jumlah yang dimasukkan salah, kami tidak dapat memverifikasi keabsahan transaksi ini. Pemesanan Anda telah dibatalkan dan seluruh jumlah uangnya telah dikembalikan. Jumlah tersebut akan muncul di akun Anda dalam waktu 24 jam berikutnya.',
-			INVALID: 'Masukkan jumlah yang valid',
-			SUCCESS: 'Verifikasi Berhasil',
-			FAIL: 'Verifikasi Gagal',
-		},
-		VERIFY_EMAIL: {
-			HEADING: {
-				OR: 'Atau Verifikasi melalui Email',
-				FAIL: 'Verifikasi melalui Email',
-			},
-			TEXT: 'Jika Anda tidak dapat mengakses mutasi atau tagihan tidak tercantum dalam mutasi, Anda memiliki opsi untuk memverifikasi tagihan dalam waktu 24 jam berikutnya. Selain itu, Anda juga bisa memberikan beberapa dokumen tambahan agar kami bisa mengonfirmasi identitas Anda sebagai pemegang kartu.  Kami telah mengirimkan email kepada Anda dengan tautan untuk memverifikasi jumlah yang dibebankan serta dokumen yang diperlukan untuk memverifikasi kepemilikan secara manual jika Anda memilih menempuh cara tersebut.  Anda juga dapat menghubungi tim layanan dukungan kami jika memerlukan bantuan tambahan.',
-			FAIL_TEXT:
-				'Kami telah mengirimkan email kepada Anda yang berisi informasi tentang dokumen yang diperlukan untuk memverifikasi kepemilikan kartu secara manual. Silakan ikuti langkah-langkah yang disebutkan dalam email tersebut untuk menyelesaikan proses verifikasi kartu.',
-		},
-		WHATS_THIS: {
-			HEADING: 'Apa ini?',
-			TEXT: 'Kami menjunjung integritas setiap transaksi pembayaran yang dilakukan di platform kami. Transaksi ini secara khusus telah ditandai oleh pemroses pembayaran kami agar melakukan verifikasi tambahan. Langkah keamanan tambahan akan membantu kami melindungi pemegang kartu dan memastikan bahwa kartu ini telah digunakan secara sah untuk reservasi ini.',
-		},
-		MONEY: {
-			HEADING: 'Apa yang terjadi dengan uang saya?',
-			TEXT: 'Mohon perhatikan bahwa kartu Anda BELUM DITAGIH dengan jumlah pemesanan dan kami belum mengunci tiket Anda. Setelah proses verifikasi selesai, tiket Anda akan diproses. Namun, jika verifikasi gagal atau Anda tidak dapat menyelesaikannya dalam waktu 48 jam ke depan, kami akan mengembalikan seluruh jumlah uangnya.',
-		},
-		FIND_CHARGE: {
-			HEADING: 'Di mana saya dapat melihat tagihan ini?',
-			TEXT: 'Untuk melihat tagihan verifikasi:\\nLogin ke situs web penerbit kartu Anda dan cari otorisasi sementara pada kartu Anda.\\nATAU\\tAnda mungkin telah menerima pemberitahuan SMS/Email yang berisi jumlah tagihannya.',
-		},
-		INPUT_SECTION: {
-			FIELD_TEXT: 'Masukkan Jumlah',
-			BUTTON_TEXT: 'Verifikasi',
-			BUTTON_PROCESSING: 'Memverifikasi',
-			INVALID: 'TIDAK VALID',
-		},
-		RETRY: {
-			ATTEMPTS_REMAINING_TEXT: 'Tersisa {0} dari {1} percobaan',
-		},
-	},
 	FREE_TOUR_CONTENT: {
 		HEADING: 'DAPATKAN WALKING TOUR SENILAI {0} GRATIS',
 		INFORMATION:
@@ -1628,9 +1577,6 @@ export const ID = {
 			'Pembayaran Gagal: ID email yang digunakan untuk pemesanan ini mungkin dimasukkan ke daftar hitam oleh gateway pembayaran kami. Silakan coba lagi dengan ID email lain.',
 		'PAY-0301': 'Transaksi Pembayaran tidak ditandai sebagai berisiko.',
 		'PAY-0302': 'Transaksi Pembayaran berakhir.',
-		'PAY-0303': 'MicroAuth sebelumnya aktif.',
-		'PAY-0304': 'Limit MicroAuth untuk transaksi dilanggar.',
-		'PAY-0305': 'Verifikasi Jumlah MicroAuth Gagal.',
 		'PAY-0300': 'Mata uang tidak didukung.',
 	},
 	INVALID_CARD_DETAILS: 'Detail kartu tidak valid',

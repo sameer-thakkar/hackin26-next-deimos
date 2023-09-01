@@ -3,7 +3,11 @@ import React, { useEffect } from 'react';
 import Lottie from 'react-lottie';
 import styled from 'styled-components';
 
-import {  getFontDetailsByLabel, OldButton, TextBlock as Text } from '@headout/aer';
+import {
+	getFontDetailsByLabel,
+	OldButton,
+	TextBlock as Text,
+} from '@headout/aer';
 
 import Modal from 'Components/common/modal';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';

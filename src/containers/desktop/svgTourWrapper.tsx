@@ -512,7 +512,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 	// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
 	onTourClick(id, time, pricing, tourId) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 		dispatch(
 			setBookingSlot({

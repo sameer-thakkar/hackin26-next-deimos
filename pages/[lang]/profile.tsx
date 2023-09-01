@@ -33,7 +33,6 @@ ProfilePageElements.getInitialProps = async (ctx: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	await store.dispatch(changePage(PAGE_TYPE.ACCOUNT));
-	// @ts-expect-error TS(2345): Argument of type '{ req: any; cookies: { [key: str... Remove this comment to see the full error message
 	await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	const getTitle = () => 'Headout: Profile Page';
 	/* eslint-disable max-len */

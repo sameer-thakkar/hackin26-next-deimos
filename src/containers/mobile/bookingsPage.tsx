@@ -60,7 +60,6 @@ const mapStateToProps = (state: any) => {
 const mapDispatchToProps = (dispatch: any) => ({
 	// @ts-expect-error
 	onMountDispatch({ cookies }) {
-		// @ts-expect-error
 		dispatch(fetchUserDetails({ cookies }));
 	},
 });

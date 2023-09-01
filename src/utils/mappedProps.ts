@@ -9,8 +9,6 @@ import {
 	getDomainConfig,
 	getGeolocationCurrency,
 	getHost,
-	getIsFetchingOrderStatusConfirmation,
-	getOrderStatusConfirmationStatus,
 	getPaymentGatewayCredentials,
 	getPriceFetchingStatus,
 	getPricing,
@@ -20,7 +18,6 @@ import {
 	getSandboxID,
 	getSelectedSeatsValidationDetails,
 	getSupportedPaymentMethods,
-	getTicketMap,
 	getUser,
 	getUserGeoLocation,
 	isBot as isBotfromStateUtils,
@@ -29,14 +26,12 @@ import {
 import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
-import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchReserveSessionKey } from 'Thunks/reserve';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
-import { fetchTickets } from 'Thunks/ticket';
 import { fetchUserDetails } from 'Thunks/user';
 import {
 	setShouldRemoveUrgencyBanner,
@@ -84,7 +79,6 @@ import { getLocationObjectFromRouter } from './urlUtils';
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	fetchUserDetails({ cookies }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ cookies: any; }' is not assign... Remove this comment to see the full error message
 		dispatch(fetchUserDetails({ cookies }));
 	},
 	fetchTrendingProducts(currentCityCode: any) {
@@ -228,12 +222,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	setPaymentError({ id, error }: any) {
 		dispatch(setPaymentError({ id, error }));
 	},
-	getOrderStatusConfirmation(itineraryId: any) {
-		dispatch(fetchOrderStatusConfirmation(itineraryId));
-	},
-	fetchTickets(secureId: any) {
-		dispatch(fetchTickets({ secureId }));
-	},
 	onFetchBreakup({ id, booking, pricing }: any) {
 		dispatch(fetchBreakup({ id, booking, pricing }));
 	},
@@ -246,9 +234,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
 	},
 	onTimeListClose(id: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: null; }' is n... Remove this comment to see the full error message
 		dispatch(setBookingTourId({ id, tourId: null }));
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; variantId: null; }' i... Remove this comment to see the full error message
 		dispatch(setBookingVariantId({ id, variantId: null }));
 	},
 	onFetchSelectedSeatsValidationDetails(seatData: any) {
@@ -342,9 +328,6 @@ export type mappedStateTypes = {
 	trendingProductIds?: any;
 	currencies?: any;
 	currencyCode?: any;
-	ticketMap?: any;
-	isFetchingOrderStatusConfirmation?: any;
-	orderStatusConfirmation?: any;
 	currentCityPhoneNumber?: any;
 	host?: string;
 	userGeoLocation?: any;
@@ -402,10 +385,6 @@ export const mapStateToProps = (
 	const currencyCode =
 		getCurrentCurrency(state) ||
 		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
-	const ticketMap = getTicketMap(state);
-	const isFetchingOrderStatusConfirmation =
-		getIsFetchingOrderStatusConfirmation(state);
-	const orderStatusConfirmation = getOrderStatusConfirmationStatus(state);
 	const host = getHost(state);
 	const hsid = getSandboxID(state);
 	const isBot = isBotfromStateUtils(state);
@@ -444,9 +423,6 @@ export const mapStateToProps = (
 		trendingProductIds,
 		currencies,
 		currencyCode,
-		ticketMap,
-		isFetchingOrderStatusConfirmation,
-		orderStatusConfirmation,
 		currentCityPhoneNumber,
 		host,
 		userGeoLocation,

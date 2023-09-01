@@ -983,57 +983,6 @@ export const PL = {
 		TIME: 'Godzina',
 		DATE: 'Data',
 	},
-	MICROAUTH_PAGE: {
-		VERIFY_OWNERSHIP: {
-			HEADING: 'Zweryfikuj właściciela karty',
-			TEXT: 'Nasz system płatniczy oznaczył tę transakcję jako wymagającą dodatkowej weryfikacji. Celem jest ochrona właściciela karty i upewnienie się, że karta została użyta zgodnie z prawem dla tej rezerwacji.\n',
-			CHARGE_TEXT:
-				'\nPobraliśmy z Twojej karty małą opłatę weryfikacyjną, która zostanie automatycznie zwrócona. Możliwe, że otrzymałeś(-aś) powiadomienie tekstowe/SMS-owe/mailowe na temat tej opłaty i powinna być ona widoczna na rachunku online Twojej karty. Aby potwierdzić, że jesteś właścicielem karty, wprowadź dokładną kwotę opłaty w polu „Wprowadź kwotę” poniżej.',
-		},
-		VERIFY_MICROAUTH: {
-			HEADING: 'Zweryfikuj dodatkową opłatę',
-			FAIL_HEADING:
-				'Przepraszamy, wprowadzona kwota opłaty weryfikacyjnej jest nieprawidłowa!',
-			TEXT: 'Wprowadź dokładną kwotę, która została pobrana z Twojej karty.',
-			NOTE_TEXT:
-				'Musisz podać kwotę dodatkowej opłaty, która została pobrana z Twojej karty w celu weryfikacji, a nie kwotę, którą zapłaciłeś(-aś) za wycieczkę.',
-			FAIL_TEXT:
-				'Wprowadzona kwota jest niepoprawna, więc nie byliśmy w stanie zweryfikować zgodności z prawem tej transakcji. Twoje zamówienie zostało anulowane, a cała kwota została zwrócona. Kwota pojawi się na Twoim koncie w ciągu 24 godzin.',
-			INVALID: 'Wprowadź prawidłową kwotę',
-			SUCCESS: 'Weryfikacja powiodła się',
-			FAIL: 'Weryfikacja nie powiodła się',
-		},
-		VERIFY_EMAIL: {
-			HEADING: {
-				OR: 'lub zweryfikuj poprzez e-mail',
-				FAIL: 'Zweryfikuj poprzez e-mail',
-			},
-			TEXT: 'Jeśli nie możesz uzyskać dostępu do wyciągu z karty lub opłata nie wyświetla się na wyciągu, możesz zweryfikować opłatę w dowolnym momencie w ciągu kolejnych 24 godzin. Możesz też dostarczyć nam dodatkowe dokumenty, które pozwolą nam potwierdzić, że jesteś właścicielem karty. Wysłaliśmy Ci wiadomość e-mail z linkiem do zweryfikowania pobranej kwoty oraz dokumenty niezbędne, żeby ręcznie zweryfikować tożsamość właściciela karty, jeśli zdecydujesz się na tę opcję. Jeśli potrzebujesz dodatkowej pomocy, możesz też skontaktować się z naszym zespołem wsparcia.',
-			FAIL_TEXT:
-				'Wysłaliśmy Ci wiadomość e-mail z informacjami na temat dokumentów niezbędnych, żeby ręcznie zweryfikować tożsamość właściciela karty. Prosimy o wykonanie kroków wymienionych w wiadomości e-mail, aby ukończyć proces weryfikacji karty.',
-		},
-		WHATS_THIS: {
-			HEADING: 'Co to?',
-			TEXT: 'Dokładamy wszelkich starań, aby wszystkie płatności dokonane na naszej platformie były uczciwe i zgodne z prawem. Ta transakcja została oznaczona przez nasz system płatniczy jako wymagająca dodatkowej weryfikacji. Ten dodatkowy krok ma na celu ochronę właściciela karty i upewnienie się, że karta została użyta zgodnie z prawem dla tej rezerwacji.',
-		},
-		MONEY: {
-			HEADING: 'Co stało się z moimi pieniędzmi?',
-			TEXT: 'Twoja karta NIE ZOSTAŁA obciążona kwotą rezerwacji i nie zarezerwowaliśmy Twoich biletów. Twoje bilety zostaną przetworzone po zakończeniu weryfikacji. Jednak jeśli weryfikacja się nie powiedzie lub nie będziesz w stanie ukończyć jej w ciągu następnych 48 godzin, zwrócimy Ci pełną kwotę.',
-		},
-		FIND_CHARGE: {
-			HEADING: 'Gdzie znaleźć tę opłatę?',
-			TEXT: 'Aby znaleźć opłatę weryfikacyjną:\nZaloguj się na stronie internetowej wydawcy karty i szukaj tymczasowej opłaty autoryzacyjnej na swojej karcie.\nLUB\tMożesz też otrzymać powiadomienie tekstowe/mailowe z kwotą opłaty.',
-		},
-		INPUT_SECTION: {
-			FIELD_TEXT: 'Wprowadź kwotę',
-			BUTTON_TEXT: 'Zweryfikuj',
-			BUTTON_PROCESSING: 'Weryfikowanie',
-			INVALID: 'NIEPRAWIDŁOWE',
-		},
-		RETRY: {
-			ATTEMPTS_REMAINING_TEXT: 'Pozostało prób: {0} z {1}',
-		},
-	},
 	FREE_TOUR_CONTENT: {
 		HEADING: 'ZDOBĄDŹ PIESZĄ WYCIECZKĘ WARTĄ {0} ZA DARMO',
 		INFORMATION:
@@ -1497,9 +1446,6 @@ export const PL = {
 			'Płatność nie powiodła się: adres e-mail użyty przy tym zamówieniu mógł zostać zablokowany przez naszą bramkę płatności. Spróbuj ponownie z innym adresem e-mail.',
 		'PAY-0301': 'Transakcja płatnicza nieoznaczona jako ryzykowna.',
 		'PAY-0302': 'Transakcja płatnicza wygasła.',
-		'PAY-0303': 'Prev MicroAuth aktywne.',
-		'PAY-0304': 'Przekroczony limit MicroAuth dla transakcji.',
-		'PAY-0305': 'Weryfikacja kwoty MicroAuth nie powiodła się.',
 		'PAY-0300': 'Waluta nieobsługiwana.',
 	},
 	INVALID_CARD_DETAILS: 'Niepoprawne dane karty',

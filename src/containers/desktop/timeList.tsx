@@ -370,11 +370,12 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			disableScroll,
 			product,
 		} = this.props;
-		const { tours } = pricing;
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
+
 		if (!hasSingleVariant && !selectedTourId) {
 			return;
 		}
+
 		if (!disableScroll) this.scrollToCenter();
 
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
@@ -386,9 +387,11 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		if (!selectedDate) {
 			return;
 		}
+
 		if (!selectedDate || !this.isSelectionAvailable(selectedDate, tourId)) {
 			return;
 		}
+
 		this.computeTimeInventoryMap(this.props);
 		const isFlexiStartTime =
 			this.getTimeItemsToDisplay().showFlexibleStartBanner;
@@ -405,6 +408,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			selectedTourId,
 			selectedDate,
 		);
+
 		return timeSlots?.length;
 	};
 

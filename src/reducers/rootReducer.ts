@@ -17,11 +17,7 @@ import { faqStore } from 'Reducers/faq';
 import { fetchingStatus, fetchStore } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
 import { languageReducer } from 'Reducers/language';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
+import { orderList } from 'Reducers/order';
 import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
@@ -35,7 +31,6 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { serverStatus } from 'Reducers/serverStatus';
 import { slotsStore } from 'Reducers/slots';
 import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ticketStore } from 'Reducers/ticket';
 import { travelerMediaStore } from 'Reducers/travelerMedia';
 import { ugcUploads } from 'Reducers/ugcUploads';
 import { userStore } from 'Reducers/user';
@@ -65,10 +60,7 @@ const rootReducer = combineReducers({
 	searchResults,
 	similarProductStore,
 	orderList,
-	orderDetails,
-	orderStatusConfirmation,
 	paymentGatewayStore,
-	ticketStore,
 	wishlistStore,
 	pricingStore,
 	referralStore,

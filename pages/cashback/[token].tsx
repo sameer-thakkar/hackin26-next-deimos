@@ -35,7 +35,6 @@ ReferralElements.getInitialProps = async (ctx: any) => {
 	const { isNoIndex, getTitle, getCanonicalUrl } = serverFunctions;
 	await store.dispatch(fetchReferralInformation({ req, token }));
 	await store.dispatch(fetchCities());
-	// @ts-expect-error TS(2345): Argument of type '{ req: any; cookies: { [key: str... Remove this comment to see the full error message
 	await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	await store.dispatch(
 		fetchProductList({

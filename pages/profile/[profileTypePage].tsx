@@ -48,7 +48,6 @@ ProfileTypePageElements.getInitialProps = async (ctx: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.ACCOUNT));
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchOrderList());
-		// @ts-expect-error TS(2345): Argument of type '{ req: any; cookies: { [key: str... Remove this comment to see the full error message
 		await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	} else {
 		if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {

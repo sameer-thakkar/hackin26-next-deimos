@@ -385,7 +385,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = (dispatch: any) => ({
 	setBookingTour(id: any, tourId: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

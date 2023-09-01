@@ -27,7 +27,6 @@ import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
 import { ClockIcon } from 'Assets/svg/bookingPage';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import {
 	CalendarSvg,
 	HelpBlackSvg,
@@ -35,6 +34,7 @@ import {
 	TicketSvg,
 	TickSvg,
 } from 'Assets/svg/desktop/checkoutPage';
+import { TicketClockSvg } from 'Assets/svg/ticketClockSvg';
 
 import { trackEvent } from 'Utils/analytics';
 import {

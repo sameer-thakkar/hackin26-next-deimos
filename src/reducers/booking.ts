@@ -23,7 +23,6 @@ import {
 	BOOKING_STATUS,
 	DATA_SOURCE_TYPE,
 	FIELD_NAME,
-	MICROAUTH_STATUS,
 	THUNK_ERROR_CODES,
 } from 'Constants/constants';
 
@@ -908,7 +907,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				[id]: booking,
 			};
 		}
-
 		case ActionTypes.SET_PAYMENT_ERROR: {
 			const { id, error } = action.payload;
 			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
@@ -926,7 +924,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				[id]: booking,
 			};
 		}
-
 		case ActionTypes.SET_FINGERPRINT_DETAILS: {
 			const { id, details } = action.payload;
 			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
@@ -939,145 +936,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
-
-		case ActionTypes.SET_MICROAUTH_DETAILS: {
-			const { id, microauthDetails } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			let booking = state?.[id];
-			if (booking) {
-				if (microauthDetails) {
-					const {
-						currencySymbol,
-						id: microauthId,
-						microauthTransactionId,
-						scale,
-						status = MICROAUTH_STATUS.PENDING,
-						maxAttempts,
-						remainingAttempts = maxAttempts,
-					} = microauthDetails;
-					const microauthDetailsMap = {
-						currencySymbol,
-						id: microauthId || microauthTransactionId,
-						scale,
-						status,
-						remainingAttempts,
-						maxAttempts,
-					};
-					booking = {
-						...booking,
-
-						microauth: {
-							...booking['microauth'],
-							microauthDetails: microauthDetailsMap,
-						},
-					};
-				}
-			} else {
-				throw new Error('Booking object not set');
-			}
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
-		case ActionTypes.SET_MICROAUTH_RESPONSE_DATA: {
-			const { id, success, msg } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			let booking = state?.[id];
-
-			if (booking) {
-				const verificationStatus = {
-					success,
-					msg,
-				};
-				booking = {
-					...booking,
-
-					microauth: {
-						...booking['microauth'],
-						microauthVerificationStatus: verificationStatus,
-					},
-				};
-			} else {
-				throw new Error('Booking object not set');
-			}
-
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
-		case ActionTypes.HANDLE_MICROAUTH_ATTEMPT_FAILURE: {
-			const { id, status } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			let booking = state?.[id];
-
-			if (booking) {
-				const remainingAttempts =
-					booking?.microauth?.microauthDetails?.remainingAttempts;
-				if (remainingAttempts > 0) {
-					booking = {
-						...booking,
-
-						microauth: {
-							...booking['microauth'],
-
-							microauthDetails: {
-								...booking['microauth']['microauthDetails'],
-								remainingAttempts: remainingAttempts - 1,
-							},
-						},
-					};
-				} else {
-					booking = {
-						...booking,
-
-						microauth: {
-							...booking['microauth'],
-
-							microauthDetails: {
-								...booking['microauth']['microauthDetails'],
-								status: status,
-							},
-						},
-					};
-				}
-			} else {
-				throw new Error('Booking object not set');
-			}
-
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
-		case ActionTypes.CHANGE_MICROAUTH_STATUS: {
-			const { id, status } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			let booking = state?.[id];
-
-			if (booking) {
-				booking = {
-					...booking,
-
-					microauth: {
-						...booking['microauth'],
-
-						microauthDetails: {
-							...booking['microauth']['microauthDetails'],
-							status: status,
-						},
-					},
-				};
-			} else {
-				throw new Error('Booking object not set');
-			}
-
 			return {
 				...state,
 				[id]: booking,

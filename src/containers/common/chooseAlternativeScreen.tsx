@@ -275,7 +275,6 @@ const ChooseAlternativePage = ({
 			piid,
 			callback: () => togglePageState(true),
 			bookingId,
-			microauthDetailsRequired: false,
 		});
 	}, [bookingId, fetchItineraryDetails, lang, piid]);
 

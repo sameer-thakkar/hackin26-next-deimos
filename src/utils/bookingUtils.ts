@@ -1315,18 +1315,6 @@ export const getPaxCount = (selectionMap: any) => {
 	return paxCount;
 };
 
-export const getMicroauthDetails = (booking: any) => {
-	return booking?.microauth?.microauthDetails;
-};
-
-export const getMicroauthVerificationStatus = (booking: any) => {
-	return booking?.microauth?.microauthVerificationStatus;
-};
-
-export const getBookingStage = (booking: any) => {
-	return booking?.stage;
-};
-
 export const getAddressLine = (startPoint: any) => {
 	let { addressLine1: address } = startPoint;
 	const { addressLine2, cityName, postalCode, state, countryCode } =
@@ -1424,14 +1412,6 @@ export const initialBookingState = {
 		inventoryDiscount: 0,
 		inventoryLocalDate: '',
 		inventoryLocalTime: '',
-		microauthDetails: {
-			currencySymbol: null,
-			id: null,
-			scale: 2,
-			status: 'PENDING',
-			maxAttempts: 3,
-			remainingAttempts: 3,
-		},
 		paymentTransactionId: null,
 		priceCouponDiscount: 0,
 		pricePayable: 0,
@@ -1463,20 +1443,6 @@ export const initialBookingState = {
 	itineraryComment: null,
 	itineraryDetails: null,
 	language: null,
-	microauth: {
-		microauthDetails: {
-			currencySymbol: null,
-			id: null,
-			scale: 2,
-			status: 'PENDING',
-			maxAttempts: 3,
-			remainingAttempts: 3,
-		},
-		microauthVerificationStatus: {
-			msg: null,
-			success: false,
-		},
-	},
 	paymentError: null,
 	paymentCard: null,
 	promoObject: null,

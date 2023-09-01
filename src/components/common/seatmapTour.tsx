@@ -28,6 +28,7 @@ type Props = {
 	mbName?: string;
 	setPaymentError: (...args: any[]) => any;
 	onClearSeatSelectionValidation: (...args: any[]) => any;
+	supportedPaymentMethods: any;
 };
 
 type State = any;

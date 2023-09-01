@@ -13,7 +13,7 @@ import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
-import { error as logError, warn } from 'Utils/logUtils';
+import { error as logError } from 'Utils/logUtils';
 import {
 	enableCheckoutTokenization,
 	fetchPaymentToken,
@@ -22,7 +22,6 @@ import {
 import { UNKNOWN } from 'Utils/resolveResponse';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
-import { enterMicroauthFlow } from 'Thunks/microauth';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	bookingRequiresUserAction,
@@ -93,17 +92,11 @@ const handlePostBooking =
 				name: 'cardCountry',
 				value: paymentInfo?.country,
 			});
-		const { chargeAction, risky } = json;
+		const { chargeAction } = json;
 		if (chargeAction) {
 			handle3DSRedirect({ bookingRequest, chargeAction });
 
 			return Promise.reject(`Redirect Type: ${chargeAction.actionType}`);
-		}
-
-		if (risky) {
-			enterMicroauthFlow({ dispatch, json, bookingRequest, id });
-
-			return Promise.reject(warn('Risky Payment'));
 		}
 
 		dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));

@@ -475,7 +475,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const onVariantChange = ({ id, variantId }: any) =>
 		store.dispatch(
-			// @ts-expect-error TS(2345): Argument of type '{ id: any; variantId: number; }'... Remove this comment to see the full error message
 			setBookingVariantId({ id, variantId: Number(variantId) }, false),
 		);
 	const onDateChange = ({ id, date }: any) => {
@@ -484,7 +483,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const onTimeChange = ({ id, time }: any) =>
 		store.dispatch(setBookingTime({ id, time }, false));
 	const onTourChange = ({ id, tourId }: any) =>
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
 		store.dispatch(setBookingTourId({ id, tourId: Number(tourId) }, false));
 	const onPeopleChange = ({ id, pricing, people }: any) =>
 		store.dispatch(setBookingPeople({ id, pricing, people }, false));
@@ -494,10 +492,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			setBookingSlot({ id, time, pricing, tourId: Number(tourId) }),
 		);
 	const onTourDateChange = ({ id, date, tourId }: any) =>
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; date: any; tourId: an... Remove this comment to see the full error message
 		store.dispatch(setTourDate({ id, date, tourId }, false));
 	const onTourTimeChange = ({ id, time, tourId }: any) => {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; tourId: an... Remove this comment to see the full error message
 		store.dispatch(setTourTime({ id, time, tourId }, false));
 	};
 	const onTourSlotChange = ({ id, time, tourId }: any) => {

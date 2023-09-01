@@ -18,7 +18,7 @@ import {
 	SavedMoneySvg,
 } from 'Assets/svg/checkout';
 import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+import { TicketClockSvg } from 'Assets/svg/ticketClockSvg';
 
 import {
 	getBookingFlowRoute,

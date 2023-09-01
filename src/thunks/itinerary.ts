@@ -30,7 +30,6 @@ import {
 	setUserFieldValues,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
-import { setMicroauthDetails } from 'Actions/microauth';
 import { changePage } from 'Actions/page';
 
 import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
@@ -47,7 +46,6 @@ const hydrateNonComboApplicationState =
 			pricePayableClientCurrencyCode: clientCurrencyCode,
 			pricePayableClientCurrencySymbol: clientCurrencySymbol,
 			seatmapInfo: seatmapDetails,
-			microauthDetails,
 			coupon,
 		} = json;
 		const {
@@ -195,7 +193,6 @@ const hydrateNonComboApplicationState =
 							id,
 							pricing: getPricing(getState(), id),
 							people,
-							// @ts-expect-error TS(2345): Argument of type '{ id: any; pricing: any; people:... Remove this comment to see the full error message
 							defaultSelection: true,
 						},
 						false,
@@ -203,7 +200,6 @@ const hydrateNonComboApplicationState =
 				);
 				dispatch(setUserFieldValues({ id, userFieldValues }));
 				dispatch(setBookingSeatMap({ id, seatMapInfo }));
-				dispatch(setMicroauthDetails({ id, microauthDetails }));
 				if (callback) {
 					callback();
 				}
@@ -220,7 +216,6 @@ const hydrateComboApplicationState =
 		const {
 			bookings,
 			pricePayableClientCurrencyCode: clientCurrencyCode,
-			microauthDetails,
 			coupon,
 		} = json;
 		const { tourGroupId: id, variantId } = bookings[0];
@@ -285,7 +280,6 @@ const hydrateComboApplicationState =
 				dispatch(changePage(PAGE_TYPE.BOOKING));
 				dispatch(setBookingLang({ id, lang }));
 				dispatch(
-					// @ts-expect-error TS(2345): Argument of type '{ id: any; variantId: number; }'... Remove this comment to see the full error message
 					setBookingVariantId({
 						id,
 						variantId: Number(variantId),
@@ -379,7 +373,6 @@ const hydrateComboApplicationState =
 					);
 				});
 				dispatch(setBookingId({ id, json }));
-				dispatch(setMicroauthDetails({ id, microauthDetails }));
 				if (callback) {
 					callback();
 				}
@@ -402,24 +395,15 @@ const handleDataFetchError = (err: any) => (dispatch: any) => {
 /**
  * Creates fetchItineraryDetails function that fetches Booking info for a particular Public Itinerary Id
  * @param lang - Client Language
- * @param piid - Public Itinerary Id
+ * @param piid - Public Itinerary ID
  * @param callback - On Success Callback
  * @param bookingId - Calls pricing API with the variantId filter corresponding to the bookingId passed (Optional)
- * @param microauthDetailsRequired - Tells the API if fetching the microauth details is required or not (Optional param that defaults to true)
  */
 export const fetchItineraryDetails =
-	({
-		lang,
-		piid,
-		callback,
-		bookingId,
-		microauthDetailsRequired = true,
-	}: any) =>
+	({ lang, piid, callback, bookingId }: any) =>
 	(dispatch: any) => {
 		dispatch(incrementAPICount());
-		return fetch(
-			`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}?microauthDetailsRequired=${microauthDetailsRequired}`,
-		)
+		return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
 			.then(response => response.json())
 			.then(json => {
 				const { bookings } = json;

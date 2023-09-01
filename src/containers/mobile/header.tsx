@@ -394,10 +394,6 @@ class HeaderElements extends React.Component<
 			BOOKING_FLOW_STAGE.CONFIRMATION,
 			location,
 		) &&
-		!doesCurrentRouteIncludeString(
-			BOOKING_FLOW_STAGE.MICROAUTH,
-			location,
-		) &&
 		!doesCurrentRouteIncludeString('choose-alternative', location);
 
 	shouldHideHeader = () => {

@@ -1,7 +1,5 @@
 import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 
-import { getUserFieldSubText } from 'Utils/bookingUtils';
-
 export const EN = {
 	...EN_AQUA,
 	OR: 'or',
@@ -1056,82 +1054,6 @@ export const EN = {
 		DATE: 'Date',
 	},
 
-	//MICROAUTH_PAGE
-	MICROAUTH_PAGE: {
-		VERIFY_OWNERSHIP: {
-			HEADING: 'Verify Card Ownership',
-			TEXT:
-				'Our payment processor has flagged this transaction for additional verification. ' +
-				'This is done to protect the cardholder and ensure that this card has been legitimately used for this reservation.\n',
-			CHARGE_TEXT:
-				'\nWe have made a small verification charge to your card that is automatically refunded. ' +
-				'You may have received a Text/SMS/Email notification of this charge and should be able to view it online on your card statement. ' +
-				'To confirm that you are the cardholder, please enter the exact amount of the charge in the "Enter Amount" field below.',
-		},
-		VERIFY_MICROAUTH: {
-			HEADING: 'Verify the Additional Charge',
-			FAIL_HEADING:
-				'Sorry, the verification charge amount that was entered was not correct!',
-			TEXT: 'Please enter the exact verification amount that was charged on your card.',
-			NOTE_TEXT:
-				'You have to provide the additional charge that was made on your card for the verification and not the original payment you made for the experience.',
-			FAIL_TEXT:
-				"Since the amount entered was incorrect, we weren't able to verify the legitimacy of this transaction." +
-				' Your booking has been cancelled and the entire amount has been refunded.' +
-				' The amount will reflect in your account within the next 24 hours.',
-			INVALID: 'Please enter a valid amount',
-			SUCCESS: 'Verification Successful',
-			FAIL: 'Verification Failed',
-		},
-		VERIFY_EMAIL: {
-			HEADING: {
-				OR: 'Or Verify by Email',
-				FAIL: 'Verify by Email',
-			},
-			TEXT:
-				'If you aren’t able to access the statement or the charge is not reflecting in the statement, ' +
-				'you have the option to verify the charge anytime within the next 24 hours. ' +
-				'Alternatively you can also provide us with some additional documents that will allow us to confirm your identity as the cardholder. ' +
-				'We have sent you an email with a link to verify the amount charged ' +
-				'as well as the documents needed to manually verify the ownership if you prefer to go via that route. ' +
-				'You can also get in touch with our support team if you need additional help.',
-			FAIL_TEXT:
-				'We have sent you an email with information on the documents needed to manually verify the ownership. ' +
-				'Kindly follow the steps mentioned in the email to complete the card verification process.',
-		},
-		WHATS_THIS: {
-			HEADING: "What's this?",
-			TEXT:
-				'We’re committed to upholding the transactional integrity of every payment on our platform. ' +
-				'This particular transaction was flagged by our payment processor for additional verification. ' +
-				'The additional security step will help us to protect the cardholder and ensure that this card has been legitimately used for this reservation.',
-		},
-		MONEY: {
-			HEADING: 'What happened to my money?',
-			TEXT:
-				'Please note that your card has NOT BEEN charged with the booking amount and we have not locked your tickets. ' +
-				'Once the verification is complete, your tickets will be processed. ' +
-				'However, if the verification fails or you are unable to complete it in the next 48 hours, we will refund the entire amount.',
-		},
-		FIND_CHARGE: {
-			HEADING: 'Where do I find this charge?',
-			TEXT:
-				'To find the verification charge:\n' +
-				'Login to your card issuer’s website and look for a temporary authorisation on your card.\n' +
-				'OR\t' +
-				'You may have received a Text/Email notification with the charge amount.',
-		},
-		INPUT_SECTION: {
-			FIELD_TEXT: 'Enter Amount',
-			BUTTON_TEXT: 'Verify',
-			BUTTON_PROCESSING: 'Verifying',
-			INVALID: 'INVALID',
-		},
-		RETRY: {
-			ATTEMPTS_REMAINING_TEXT: '{0} of {1} attempts remaining',
-		},
-	},
-
 	// Free Tours
 	FREE_TOUR_CONTENT: {
 		HEADING: 'GET A WALKING TOUR WORTH {0} FOR FREE',
@@ -1651,9 +1573,6 @@ export const EN = {
 			'Payment Failed: the email ID used for this booking may be blacklisted by our payment gateway. Please try again with a different email ID.',
 		'PAY-0301': 'Payment Transaction not marked risky.',
 		'PAY-0302': 'Payment Transaction expired.',
-		'PAY-0303': 'Prev MicroAuth active.',
-		'PAY-0304': 'MicroAuth limit for transaction breached.',
-		'PAY-0305': 'MicroAuth Amount Verification Failed.',
 		'PAY-0300': 'Currency not supported.',
 	},
 

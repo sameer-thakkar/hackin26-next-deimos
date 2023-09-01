@@ -699,10 +699,16 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 		);
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: selectedPaymentMethod,
+		});
 
 		trackEvent({
 			eventName: 'Payment Option Selected',
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 				supportedPaymentMethods?.length,

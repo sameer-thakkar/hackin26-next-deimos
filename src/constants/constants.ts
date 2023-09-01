@@ -103,14 +103,10 @@ export const BOOKING_FLOW_STAGE = {
 	SEATMAP_VARIANT: 'seatmap-variant',
 	SEATMAP_CHECKOUT: 'seatmap-checkout',
 	/* POST-CHECKOUT */
-	MICROAUTH: 'payment-verification',
 	CONFIRMATION: 'confirmation',
 };
 
-export const POST_CHECKOUT_STAGES = [
-	BOOKING_FLOW_STAGE.MICROAUTH,
-	BOOKING_FLOW_STAGE.CONFIRMATION,
-];
+export const POST_CHECKOUT_STAGES = [BOOKING_FLOW_STAGE.CONFIRMATION];
 
 export const BOOKING_FLOW_TOP_LEVEL_ROUTES = ['book', ...POST_CHECKOUT_STAGES];
 
@@ -764,29 +760,10 @@ export const CITIES_EXCLUDED_FROM_VIEWING_TICKETS = [
 
 export const PREFIX_TOGGLE_CLASS = 'prefix-hidden';
 
-export const MICROAUTH_STATUS = {
-	PENDING: 'PENDING',
-	VERIFIED: 'VERIFIED',
-	FAILED: 'FAILED',
-	INVALID: 'INVALID',
-};
-
 export const MWEB_DRAWER_TYPES = {
 	PAX_DRAWER: 'Pax Drawer',
 	TIME_DRAWER: 'Time Drawer',
 	SEATS_DRAWER: 'Selected Seats Drawer',
-};
-
-export const MICROAUTH_SOURCE = {
-	BOOKING: 'booking',
-	EMAIL: 'email',
-};
-
-export const MICROAUTH_EVENT = {
-	INITIATED: 'Microauth Initiated',
-	ATTEMPTED: 'Microauth Attempted',
-	SUCCEEDED: 'Microauth Succeeded',
-	FAILED: 'Microauth Failed',
 };
 
 export const SEARCH_DEBOUNCE_DELAY = 250;
@@ -1130,8 +1107,7 @@ export const APP_VENDOR_ICONS = {
 		'https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg',
 };
 
-export const NON_BOOKING_FLOW_REGEX =
-	/^((?!book|payment-verification|confirmation).)*$/;
+export const NON_BOOKING_FLOW_REGEX = /^((?!book|confirmation).)*$/;
 
 export const INFORMATION_BANNER_TYPE = {
 	CANCELLATION_INFO: 'CANCELLATION_INFO',

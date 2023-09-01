@@ -20,6 +20,8 @@ export const ANALYTICS_PROPERTIES = {
 		NUMBER_OF_PRICES: 'Number Of Prices',
 	},
 	PAYMENT_TYPE: 'Payment Type',
+	PAYMENT_GATEWAY: 'Payment Gateway',
+	PAYMENT_GATEWAY_TYPE: 'Payment Gateway Type',
 	NO_OF_PAYMENT_OPTIONS: 'Number Of Payment Options',
 	FIELD_NAME: 'Field Name',
 	FIELD_VALUE: 'Field Value',

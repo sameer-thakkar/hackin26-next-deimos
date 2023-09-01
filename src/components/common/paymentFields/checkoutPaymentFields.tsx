@@ -22,7 +22,7 @@ import {
 	SecurityTextWrapper,
 } from 'Components/common/paymentFields/styles';
 
-import { trackPaymentFieldAdded } from 'Utils/analytics';
+import { trackEvent, trackPaymentFieldAdded } from 'Utils/analytics';
 import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
@@ -30,8 +30,11 @@ import {
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CARD_NUMBER_PLACEHOLDER,
+	PAYMENT_GATEWAY_TYPE,
+	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -145,6 +148,15 @@ const CheckoutPaymentFields = ({
 		}
 	}, [cardHolderName?.length, forceValidate]);
 
+	const onFrameActivation = () => {
+		trackEvent({
+			eventName: 'Payment Field Iframe Loaded',
+			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+				PAYMENT_GATEWAY_TYPE.CHECKOUT,
+		});
+	};
+
 	const onFieldFocus = ({ element }: any) => {
 		switchActiveField(element);
 	};
@@ -198,6 +210,8 @@ const CheckoutPaymentFields = ({
 					cvvPlaceholder: ' ',
 				},
 				style: customCheckoutStyles,
+				// @ts-expect-error TS(2304): Cannot find name 'Frames'
+				[window.Frames?.Events?.FRAME_ACTIVATED]: onFrameActivation,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_BLUR]: onFieldBlur,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'

@@ -26,12 +26,11 @@ import {
 	SavedMoneySvg,
 } from 'Assets/svg/checkout';
 import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+import { TicketClockSvg } from 'Assets/svg/ticketClockSvg';
 
 import { trackEvent } from 'Utils/analytics';
 import {
 	checkComboUpsellTreatmentConditions,
-	checkIfArabianGrandPrixProduct,
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
@@ -1512,12 +1511,10 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	changeTourId({ id, tourId }) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: any; }' is no... Remove this comment to see the full error message
 		dispatch(setBookingTourId({ id, tourId }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	changeVariantId({ id, variantId }) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; variantId: any; }' is... Remove this comment to see the full error message
 		dispatch(setBookingVariantId({ id, variantId }));
 	},
 });
