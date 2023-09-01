@@ -26,16 +26,15 @@ const FeedPageBanner = styled.div<{
 	> div {
 		border-radius: 1.2rem;
 		overflow: hidden;
+
+		&:has(:focus-visible) {
+			outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
+		}
 	}
 
 	.next-button-wrapper,
 	.prev-button-wrapper {
 		top: 25rem;
-	}
-
-	&:focus-within {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-		border-radius: 1.2rem;
 	}
 `;
 
