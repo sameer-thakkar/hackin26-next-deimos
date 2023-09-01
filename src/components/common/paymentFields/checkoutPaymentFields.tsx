@@ -148,9 +148,10 @@ const CheckoutPaymentFields = ({
 		}
 	}, [cardHolderName?.length, forceValidate]);
 
-	const onFrameActivation = () => {
+	const onFrameActivation = ({ element }: any) => {
 		trackEvent({
 			eventName: 'Payment Field Iframe Loaded',
+			[ANALYTICS_PROPERTIES.FIELD_NAME]: element,
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				PAYMENT_GATEWAY_TYPE.CHECKOUT,

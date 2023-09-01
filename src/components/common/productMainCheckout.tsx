@@ -313,10 +313,14 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 	};
 
 	sendBookButtonClickedEvent = ({ isValid }: any) => {
-		const { product } = this.props;
+		const { product, supportedPaymentMethods } = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
 		const flowType = getAnalyticsFlowType(product);
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod,
+		});
 		trackEvent({
 			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
@@ -324,6 +328,8 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			'Flow Type': flowType,
 			'Details Valid': isValid,
 			'Payment Method': paymentMethod,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
 		});
 	};
 
