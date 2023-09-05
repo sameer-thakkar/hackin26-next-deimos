@@ -110,6 +110,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		paymentMethod: null,
 		showLoader: false,
 		isBookNowClicked: false,
+		userSubscribed: true,
 	};
 
 	componentDidMount() {
