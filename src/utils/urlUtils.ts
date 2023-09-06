@@ -114,6 +114,7 @@ export const getCurrencyFromUrl = (location: any) => {
 
 export const getLanguageFromUrl = (location: any) => {
 	const query = getQueryObject(location);
+
 	return isQueryValid(query, QUERY_PARAM.LANGUAGE_CODE)
 		? (query[QUERY_PARAM.LANGUAGE_CODE] as any).toLowerCase()
 		: null;

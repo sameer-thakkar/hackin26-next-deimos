@@ -44,19 +44,25 @@ const MapSectionWrapper = styled.div`
 	}
 `;
 
+type MapSectionProps = {
+	disableTranslate: boolean;
+	latitude: number;
+	longitude: number;
+	address: string;
+	isMobile: boolean;
+	onAddressClick: () => any;
+	showMap: boolean;
+};
+
 const MapSection = ({
-	// @ts-expect-error TS(7031): Binding element 'disableTranslate' implicitly has ... Remove this comment to see the full error message
 	disableTranslate,
-	// @ts-expect-error TS(7031): Binding element 'latitude' implicitly has an 'any'... Remove this comment to see the full error message
 	latitude,
-	// @ts-expect-error TS(7031): Binding element 'longitude' implicitly has an 'any... Remove this comment to see the full error message
 	longitude,
-	// @ts-expect-error TS(7031): Binding element 'address' implicitly has an 'any' ... Remove this comment to see the full error message
 	address,
 	isMobile = false,
-	// @ts-expect-error TS(7031): Binding element 'onAddressClick' implicitly has an... Remove this comment to see the full error message
 	onAddressClick,
-}) => {
+	showMap = true,
+}: MapSectionProps) => {
 	const lazyGMapOptions = isMobile
 		? {
 				scrollwheel: false,
@@ -95,7 +101,7 @@ const MapSection = ({
 				</AddressWrapper>
 			</Conditional>
 
-			<Conditional if={latitude}>
+			<Conditional if={latitude && showMap}>
 				<MapSectionWrapper>
 					<LazyGMap
 						// @ts-expect-error TS(2322): Type '{ lat: any; lng: any; width: string; height:... Remove this comment to see the full error message

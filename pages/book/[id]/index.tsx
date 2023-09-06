@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import cookie from 'nookies';
 
@@ -9,6 +9,7 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 import SmartLook from 'Components/common/smartLook';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	checkVariantIdValidity,
 	getBookingFlowRoutes,
@@ -79,6 +80,7 @@ import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCities } from 'Thunks/city';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
+import { fetchReviewsByTgid } from 'Thunks/review';
 import {
 	resetBookingStore,
 	setBookingDate,
@@ -96,6 +98,7 @@ import {
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -262,6 +265,12 @@ const BookingFlow = (props: any) => {
 		if (time) write('timeQuery', time);
 	}, [date, dispatch, id, instantCheckout, time]);
 
+	useEffect(() => {
+		if (!window.location.pathname.includes('/select')) {
+			sessionStorage.removeItem('prevPathName');
+		}
+	}, []);
+
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
@@ -336,6 +345,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(fetchProduct({ id, lang, req })),
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
+			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
 		]).then(() => {
 			product = getProduct(store.getState(), id);
 			store.dispatch(

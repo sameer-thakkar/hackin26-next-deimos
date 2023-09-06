@@ -1881,4 +1881,14 @@ export const PT = {
 		'Mínimo de 10% de desconto quando você reserva pelo app da Headout',
 	SCAN_ME: 'Escaneie',
 	BOOK_IN_APP: 'Reservar no app',
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Selecionar data',
+		MORE_DETAILS: 'Mais detalhes',
+		PHOTO_GALLERY: 'Galeria de fotos',
+		GOT_IT: 'Entendido',
+		HEADOUT_GALLERY: 'Galeria da Headout',
+		GUEST_SNAPSHOTS: 'Fotos de visitantes',
+	},
 };

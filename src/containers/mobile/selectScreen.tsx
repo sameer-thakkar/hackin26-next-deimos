@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import cookies from 'nookies';
 import styled from 'styled-components';
 
 import { TextBlock } from '@headout/aer';
@@ -14,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
+import { MbSelectScreen } from 'Components/mobile/mbSelectScreen';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
@@ -27,12 +29,15 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
 	hasMultipleAvailableVariants,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
+import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -57,6 +62,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -120,6 +126,7 @@ type SelectScreenProps = {
 	selectedTime?: string;
 	setBookingVariant: (...args: any[]) => any;
 	setBookingTour: (...args: any[]) => any;
+	reviews?: any;
 };
 
 type SelectScreenState = any;
@@ -134,6 +141,8 @@ class SelectScreen extends React.Component<
 		showLoader: false,
 		isNextAvailableDateClick: false,
 		showPromoBanner: false,
+		showRevampExperiment: null,
+		overlayed: false,
 	};
 
 	componentDidMount() {
@@ -143,6 +152,43 @@ class SelectScreen extends React.Component<
 		if (couponCode) this.setState({ showPromoBanner: true });
 		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
+
+		const { host, pathname } = window.location;
+		const cookie = cookies.get();
+		const hsid = cookie['h-sid'];
+		const prevPathname = sessionStorage.getItem('prevPathName');
+
+		let trackRevamp = false;
+
+		if (pathname.includes('/select')) {
+			if (
+				!(
+					prevPathname?.includes('/select') &&
+					pathname.includes('/select')
+				) ||
+				prevPathname.match(/\d+/) === pathname.match(/\d+/)
+			) {
+				trackRevamp = true;
+			}
+
+			if (prevPathname !== pathname) {
+				sessionStorage.setItem('prevPathName', pathname);
+			}
+		}
+
+		const isRevampExp =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
+				hsid,
+				!trackRevamp,
+			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
+
+		if (host.includes('book.') || !isProductionEnvironment()) {
+			this.setState({ showRevampExperiment: isRevampExp });
+		} else {
+			this.setState({ showRevampExperiment: false });
+		}
+
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
@@ -230,6 +276,10 @@ class SelectScreen extends React.Component<
 				calendarComp: component.default,
 				showLoader: false,
 			});
+
+			setTimeout(() => {
+				this.setState({ overlayed: true });
+			}, 350);
 		});
 		trackEvent({
 			eventName: 'Calendar Viewed',
@@ -242,7 +292,7 @@ class SelectScreen extends React.Component<
 	};
 
 	onCalendarClose = () => {
-		this.setState({ isCalendarOpen: false });
+		this.setState({ isCalendarOpen: false, overlayed: false });
 	};
 
 	onClickClosestAvailableDate = (val: any) => {
@@ -318,7 +368,11 @@ class SelectScreen extends React.Component<
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
 	};
 
-	showBottomBar = (showTimeStep: any) => {
+	showBottomBar = (
+		showTimeStep: any,
+		isRevampExp: boolean = false,
+		tabState?: string,
+	) => {
 		const {
 			id,
 			selectedDate,
@@ -344,6 +398,7 @@ class SelectScreen extends React.Component<
 		} else if (!selectedTime) {
 			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
 		}
+
 		const nextRoute = getBookingFlowRoute({
 			lang,
 			stage,
@@ -374,13 +429,20 @@ class SelectScreen extends React.Component<
 				drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 				error={tourOrTimeError}
 				isOpenDated={isOpenDated}
+				isRevampExp={isRevampExp}
+				tabState={tabState}
+				tourId={selectedTourId}
 			/>
 		);
 	};
 
 	render() {
-		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
-			this.state;
+		const {
+			isCalendarOpen,
+			showLoader,
+			isNextAvailableDateClick,
+			showRevampExperiment,
+		} = this.state;
 
 		const {
 			id,
@@ -395,12 +457,14 @@ class SelectScreen extends React.Component<
 			subStage,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
+			reviews,
 		} = this.props;
 		const { selectedDate, selectedTourId } = this.props;
-		if (isPriceFetchInProgress) return <PageLoader />;
+		if (isPriceFetchInProgress || this.state.showRevampExperiment === null)
+			return <PageLoader />;
 
 		const { inventory, inventoryMapByTourDate } = pricing;
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap, inventoryStructure } = inventoryData;
 		const isSingleDate = isSingleDateProduct(inventoryMap);
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const inventoryTimeSlots =
@@ -410,6 +474,44 @@ class SelectScreen extends React.Component<
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+
+		if (showRevampExperiment)
+			return (
+				<MbSelectScreen
+					id={id as string}
+					product={product}
+					state={this.state}
+					closePromoBanner={this.closePromoBanner}
+					isOpenDated={isOpenDated}
+					inventoryStructure={inventoryStructure}
+					onMoreDatesClick={this.onMoreDatesClick}
+					overlayed={this.state.overlayed}
+					onClickClosestAvailableDate={
+						this.onClickClosestAvailableDate
+					}
+					selectedTime={this.props.selectedTime}
+					hasSingleVariant={hasSingleVariant}
+					location={location}
+					onCalendarClose={this.onCalendarClose}
+					isNextAvailableDateClick={isNextAvailableDateClick}
+					isCalendarOpen={isCalendarOpen}
+					timeSelectionTitle={timeSelectionTitle}
+					getTimeSectionHTML={this.getTimeSectionHTML}
+					isSingleTime={isSingleTime}
+					isSingleDateProduct={isSingleDateProduct}
+					isSingleTour={hasSingleVariant}
+					selectedDate={selectedDate}
+					selectedTourId={selectedTourId}
+					reviews={reviews}
+					subStage={subStage}
+					showBottomBar={this.showBottomBar}
+					showLoader={showLoader}
+					inventory={inventory}
+					params={this.props.params}
+				>
+					{children}
+				</MbSelectScreen>
+			);
 
 		return (
 			<SelectScreenWrapper
@@ -520,6 +622,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		getBooking(state, id);
 	const inventoryData = getCalendarInventories(state, id);
+	const reviews = getReviewsFromStore(state?.reviewStore, id);
 
 	return {
 		id,
@@ -539,6 +642,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		isPriceFetchInProgress,
 		domainConfig: getDomainConfig(state),
 		inventoryData,
+		reviews,
 	};
 };
 

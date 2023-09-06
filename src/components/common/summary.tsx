@@ -24,6 +24,7 @@ type Props = {
 	trackSectionClick?: (...args: any[]) => any;
 	isAccordionPanelOpen?: boolean;
 	sectionLabel?: string;
+	size?: string;
 };
 
 class Summary extends React.PureComponent<Props> {
@@ -79,6 +80,7 @@ class Summary extends React.PureComponent<Props> {
 			trackSectionViews,
 			isAccordionPanelOpen,
 			sectionLabel,
+			size,
 		} = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const headings = data?.map(
@@ -104,6 +106,7 @@ class Summary extends React.PureComponent<Props> {
 								sectionLabel &&
 								sectionLabel + ' - ' + headings[index]
 							}
+							size={size}
 							heading={headings[index]}
 							htmlContent={content}
 							disableTranslate={disableTranslate}

@@ -29,12 +29,14 @@ export const PaginatorWrapper = styled.ul<
 	position: absolute;
 	margin: 0;
 	padding: 0;
+
 	list-style: none;
 `;
 interface PaginatorButtonProps extends ComponentPropsWithoutRef<'li'> {
 	isActive: boolean;
 	dotSize: number;
 	tabSize: number;
+	isVisited?: boolean;
 	activeSlideTimer?: number;
 	$hasWhiteBackground?: boolean;
 	$shouldScaleDown?: boolean;
@@ -92,6 +94,7 @@ export const Paginator = ({
 	activeSlideTimer,
 }: Props) => {
 	if (totalCount <= 1) return null;
+
 	return (
 		<PaginatorWrapper bottom={bottom}>
 			{[...Array(totalCount)].map((_, i) => (

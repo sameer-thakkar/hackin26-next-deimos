@@ -1865,4 +1865,14 @@ export const NL = {
 	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',
 	SCAN_ME: 'Scan me',
 	BOOK_IN_APP: 'Boek in de app',
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Kies datum',
+		MORE_DETAILS: 'Meer details',
+		PHOTO_GALLERY: 'Fotogalerij',
+		GOT_IT: 'Begrepen',
+		HEADOUT_GALLERY: 'Headout galerij',
+		GUEST_SNAPSHOTS: 'Kiekjes van gasten',
+	},
 };

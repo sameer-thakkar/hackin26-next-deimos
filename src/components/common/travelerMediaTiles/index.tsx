@@ -85,6 +85,7 @@ const TravelerMedia = ({
 	const [reviewMedias, setReviewMedias] = useState<
 		TReviewMediaMappedToReview[]
 	>([]);
+
 	const [reviewIndex, setReviewIndex] = useState<number>(-1);
 	const [mediaIndex, setMediaIndex] = useState<number>();
 	const [showStoryCarousel, setShowStoryCarousel] = useState(false);

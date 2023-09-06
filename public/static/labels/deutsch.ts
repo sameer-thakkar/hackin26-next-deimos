@@ -1877,4 +1877,14 @@ export const DE = {
 	MINIMUM_10_OFF: 'Mindestens 10 % Rabatt auf Buchungen in der Headout App',
 	SCAN_ME: 'Scannen',
 	BOOK_IN_APP: 'In der App buchen',
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Datum auswählen',
+		MORE_DETAILS: 'Mehr Details',
+		PHOTO_GALLERY: 'Fotogalerie',
+		GOT_IT: 'Alles klar',
+		HEADOUT_GALLERY: 'Headout Galerie',
+		GUEST_SNAPSHOTS: 'Fotos von Gästen',
+	},
 };

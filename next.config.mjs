@@ -151,6 +151,8 @@ const moduleExports = withTM(
 						'cdn-imgix-open.headout.com',
 						'cdn-imgix.headout.com',
 						'images.prismic.io',
+						's3.amazonaws.com',
+						'cdn-s3-open.headout.com',
 					],
 				},
 				// Compression responsibility is offloaded to Cloudfront.

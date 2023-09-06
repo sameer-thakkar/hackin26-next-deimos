@@ -1,0 +1,73 @@
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const SwipeContainer = styled.div`
+	width: 9.6rem;
+	position: relative;
+`;
+
+export const ProductDisplayWrapper = styled.div`
+	padding: 2.4rem 2rem 1.4rem;
+	position: relative;
+`;
+
+export const ProductDescriptionWrapper = styled.div`
+	position: relative;
+	display: flex;
+	gap: 1.6rem;
+	.carousel-image {
+		width: 9.6rem;
+		height: 6.8rem;
+		flex-shrink: 0;
+		z-index: 2;
+
+		position: relative;
+		overflow: hidden;
+	}
+	h3 {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		whitespace: nowrap;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY[44]};
+	}
+`;
+
+export const RatingsWrapper = styled.div`
+	display: flex;
+	padding-top: 0.4rem;
+	align-items: center;
+	gap: 0.2rem;
+	span {
+		color: ${colors.CANDY_1};
+		text-align: right;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+	.total-ratings {
+		text-align: right;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY[88]};
+		text-decoration-line: underline;
+	}
+`;
+
+export const CarouselContainer = styled.div`
+	border-radius: 0.6rem;
+	overflow: hidden;
+`;
+
+export const PaginatorWrapper = styled.div`
+	position: absolute;
+	bottom: 0;
+	display: flex;
+	width: 100%;
+	justify-content: center;
+	z-index: 2;
+`;

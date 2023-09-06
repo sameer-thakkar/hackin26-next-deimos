@@ -293,6 +293,20 @@ const Calendar = ({
 
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
+	const toggleBodyOverflow = (overflow: any) => {
+		if (window?.document?.body)
+			if (!overflow) {
+				window?.document?.body?.classList?.add('overflow-hidden');
+			} else if (overflow) {
+				window?.document?.body?.classList?.remove('overflow-hidden');
+			}
+	};
+
+	useEffect(() => {
+		toggleBodyOverflow(false);
+		return () => toggleBodyOverflow(true);
+	}, []);
+
 	const getDaysDiv = () => {
 		const dayInitials = dayjs.weekdaysShort();
 		const divArray = dayInitials.map((day, index) => (
@@ -574,6 +588,7 @@ const Calendar = ({
 				selfRef={selfRef}
 			/>
 		);
+
 	return (
 		<CalendarWrapperContainer
 			className={wrapperClass}

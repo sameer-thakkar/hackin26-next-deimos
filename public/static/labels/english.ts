@@ -1972,4 +1972,14 @@ export const EN = {
 	MINIMUM_10_OFF: 'Minimum 10% off when you book on the Headout App',
 	SCAN_ME: 'Scan Me',
 	BOOK_IN_APP: 'Book in app',
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Select Date',
+		MORE_DETAILS: 'More Details',
+		PHOTO_GALLERY: 'Photo Gallery',
+		GOT_IT: 'Got it',
+		HEADOUT_GALLERY: 'Headout Gallery',
+		GUEST_SNAPSHOTS: 'Guest Snapshots',
+	},
 };

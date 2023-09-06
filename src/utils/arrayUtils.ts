@@ -33,3 +33,36 @@ export const arrayMedian = (arr: Array<any>) => {
 	if (arr.length % 2) return arr[half];
 	return (arr[half - 1] + arr[half]) / 2.0;
 };
+
+export const getRandomObjectsBetweenIndices = (
+	startIndex: number,
+	stopIndex: number,
+	inputArray: any[],
+	maxSlides: number = 3,
+) => {
+	if (
+		startIndex > stopIndex ||
+		startIndex < 0 ||
+		stopIndex >= inputArray.length
+	) {
+		return [];
+	}
+
+	const objectsInRange = inputArray.slice(startIndex, stopIndex + 1);
+
+	if (objectsInRange.length <= maxSlides) {
+		return objectsInRange;
+	}
+
+	const randomIndices = new Set();
+	while (randomIndices.size < maxSlides) {
+		const randomIndex = Math.floor(Math.random() * objectsInRange.length);
+		randomIndices.add(randomIndex);
+	}
+
+	const randomObjects = Array.from(randomIndices).map(
+		(_: any, index: number) => objectsInRange[index],
+	);
+
+	return randomObjects;
+};

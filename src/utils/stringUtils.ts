@@ -136,3 +136,26 @@ export const extractInnerTextFromHTMLString = (htmlString: string) => {
 
 	return trimmedText;
 };
+
+export const truncateText = (
+	text: string,
+	maxLength: number,
+	suffix = '...',
+) => {
+	if (text.length <= maxLength) {
+		return text;
+	}
+
+	return text.substring(0, maxLength - suffix.length) + suffix;
+};
+
+export const extractFirstListItem = (markdown: any) => {
+	const listItemRegex = /^\s*-\s+(.*?)(?=\n\s*-|\n\n|$)/s;
+	const match = listItemRegex.exec(markdown);
+
+	if (match && match[1]) {
+		return match[1].trim();
+	}
+
+	return null;
+};

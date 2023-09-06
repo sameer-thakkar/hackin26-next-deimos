@@ -263,6 +263,20 @@ export const ANALYTICS_EVENTS = {
 	},
 };
 
+export const SELECT_PAGE = {
+	IMAGE_CLICKED: 'Select Page Image Clicked',
+	IMAGE_VIEWED: 'Select Page Image Viewed',
+	IMAGE_GALLERY_OPENED: 'Image Gallery Opened',
+	IMAGE_GALLERY_CLOSED: 'Image Gallery Closed',
+	TAB_SWITCH: 'Select Page Tab Switched',
+	INFO_DRAWER_OPEN: 'Important Information Drawer Opened',
+	CONTENT_TAB_SECTION: 'Content Tab Section Clicked',
+	EXPERIMENT_VIEWED: 'Experiment Viewed',
+	IMAGE_GALLERY_TAB_SWITCHED: 'Image Gallery Tab Switched',
+	RATING_WIDGET_CLICKED: 'Ratings Widget Clicked',
+	SELECT_PAGE_CTA_CLICKED: 'Select Page CTA Clicked',
+};
+
 //section names
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',
@@ -273,6 +287,7 @@ export const HOME_PAGE = {
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 };
+
 export const CITY_PAGE = {
 	RECENTLY_VIEWED: 'City Recently Viewed',
 	TOP_EXPERIENCES: 'Top Experiences',

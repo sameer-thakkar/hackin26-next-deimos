@@ -192,3 +192,57 @@ export const getCategoryIconUrl = ({
 
 export const getCountryFlagUrl = (countryCode?: string) =>
 	FLAGS_FOLDER_URL + '/' + countryCode?.toLowerCase() + '.svg';
+
+export const applyPrimaryColorFromImage = (
+	imageUrl: string,
+	container: any,
+) => {
+	if (!imageUrl) return;
+
+	let primaryColor: any;
+
+	const img = new Image();
+	const canvas = document.createElement('canvas');
+	const context: any = canvas.getContext('2d');
+
+	img.crossOrigin = 'Anonymous';
+
+	img.onload = function () {
+		canvas.width = img.width;
+		canvas.height = img.height;
+		context.drawImage(img, 0, 0, img.width, img.height);
+
+		const imageData = context.getImageData(
+			0,
+			0,
+			img.width,
+			img.height,
+		).data;
+		const colorCount: any = {};
+
+		for (
+			let i = 0;
+			i < imageData.length;
+			i += parseInt((imageData.length / 50) as any)
+		) {
+			const r = imageData[i];
+			const g = imageData[i + 1];
+			const b = imageData[i + 2];
+			const rgb = `${r},${g},${b}`;
+			colorCount[rgb] = (colorCount[rgb] || 0) + 1;
+		}
+
+		let maxCount = 0;
+
+		for (const color in colorCount) {
+			if (colorCount[color] > maxCount) {
+				maxCount = colorCount[color];
+				primaryColor = color;
+			}
+		}
+
+		container.style.background = `linear-gradient(180deg, rgba(${primaryColor}, 0.1) 0%, #fff 100%)`;
+	};
+
+	img.src = imageUrl;
+};

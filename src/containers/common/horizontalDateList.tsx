@@ -235,6 +235,7 @@ const DateListWrapper = styled.div`
 		display: grid;
 		grid-auto-flow: column;
 		align-items: end;
+		justify-content: space-between;
 		grid-column-gap: ${({
 			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Pick<... Remove this comment to see the full error message
 			isSeatMap,

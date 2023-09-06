@@ -608,6 +608,7 @@ class ProductPageElements extends ProductPageBase {
 					latitude={latitude}
 					longitude={longitude}
 					address={address}
+					showMap={false}
 					onAddressClick={this.showMapOverlay}
 					isMobile
 				/>

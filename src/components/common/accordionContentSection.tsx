@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Accordion from 'Components/common/slices/accordion';
 
@@ -9,10 +11,17 @@ import { debounce } from 'Utils/gen';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
-const Container = styled.div`
-	margin-top: 4.4rem;
+type SectionHeadingProps = {
+	$size: string;
+	$isENorDE: boolean;
+};
 
+const Container = styled.div<{
+	$size: string;
+}>`
+	margin-top: ${props => (props.$size === 'md' ? '0' : '2.4rem')};
 	details {
 		border-top: none;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
@@ -20,6 +29,7 @@ const Container = styled.div`
 
 		summary {
 			padding-top: 0;
+			${props => (props.$size === 'md' ? 'margin-top: 0;' : '')}
 
 			&:focus-visible {
 				outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
@@ -36,16 +46,21 @@ const Container = styled.div`
 	}
 `;
 
-const SectionHeading = styled.h2`
+const SectionHeading = styled.h2<SectionHeadingProps>`
 	display: inline-block;
 	color: ${colors.GREY['44']};
 	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.8px;
 	font-size: 2.4rem;
+
 	${props =>
 		// language specific capitalisation
-		(props as any).isENorDE
+		props.$size === 'md' && getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+
+	${props =>
+		// language specific capitalisation
+		props.$isENorDE
 			? 'text-transform: capitalize;'
 			: '&::first-letter { text-transform: uppercase;} '};
 
@@ -69,7 +84,6 @@ const HtmlContentWrapper = styled.div`
 			font-size: 1.8rem;
 			font-weight: 500;
 			margin-bottom: 1.6rem;
-			margin-top: 2.4rem;
 
 			:first-child {
 				margin-top: 1.6rem;
@@ -222,6 +236,7 @@ type AccordionContentSectionProps = {
 	children?: any;
 	trackSectionViews?: (...args: any[]) => any;
 	trackSectionClick?: (...args: any[]) => any;
+	size?: string;
 };
 
 const AccordionContentSection = ({
@@ -233,6 +248,7 @@ const AccordionContentSection = ({
 	isAccordionPanelOpen,
 	trackSectionViews,
 	trackSectionClick,
+	size,
 }: AccordionContentSectionProps) => {
 	const accordianRef = useRef();
 	const {
@@ -279,12 +295,19 @@ const AccordionContentSection = ({
 	}, []);
 
 	return (
-		// @ts-expect-error TS(2769): No overload matches this call.
-		<Container ref={accordianRef} className={'accordion-content'}>
+		<Container
+			// @ts-expect-error TS(2769): No overload matches this call.
+			ref={accordianRef}
+			$size={size as string}
+			className={'accordion-content'}
+		>
 			<Accordion
 				heading={
-					// @ts-expect-error TS(2769): No overload matches this call.
-					<SectionHeading isENorDE={lang === 'en' || lang === 'de'}>
+					<SectionHeading
+						// @ts-expect-error TS(2769): No overload matches this call.
+						$size={size}
+						$isENorDE={lang === 'en' || lang === 'de'}
+					>
 						<DangerousHTML
 							html={extractedHeading?.toLowerCase()}
 							className={`content-html no-translate`}

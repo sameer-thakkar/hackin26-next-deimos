@@ -107,6 +107,8 @@ const BottomBarElements = ({
 	comboUpsellRoute,
 	comboUpsellUrl,
 	tourId,
+	tabState,
+	isRevampExp = false,
 }: any) => {
 	const onClick = () => {
 		let updatedNextRoute = nextRoute;
@@ -115,13 +117,25 @@ const BottomBarElements = ({
 		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
-		trackBookingFlowCTAClick({
-			label: EN.NEXT,
-			tgid: id,
-			flowType,
-			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-			drawerType,
-		});
+    
+		isRevampExp
+			? trackBookingFlowCTAClick({
+					label: EN.NEXT,
+					tgid: id,
+					flowType,
+					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+					drawerType,
+					'Tour ID': tourId,
+					'Tab State': tabState,
+			  })
+			: trackBookingFlowCTAClick({
+					label: EN.NEXT,
+					tgid: id,
+					flowType,
+					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+					drawerType,
+			  });
+
 
 		if (comboUpsellRoute && comboUpsellUrl) {
 			if (shouldShowComboUpsellScreen(String(id), String(tourId))) {

@@ -72,14 +72,16 @@ type Props = {
 	currentLanguage?: string;
 	travelerMediaData?: TTravelerMediaProps;
 	fetchTravelerMedia?: TFetchReviewsCallback;
+	paginationStep?: number;
+	isOnSelectPage?: boolean;
 };
 
 type State = any;
 
 class ReviewSection extends React.PureComponent<Props, State> {
 	state = {
-		showCount: this.props.collapsed ? 5 : 10,
-		paginationStep: 20,
+		showCount: this.props.collapsed ? 5 : this.props.paginationStep ?? 10,
+		paginationStep: this.props.paginationStep ?? 20,
 		allReviews: this.props.userReviews,
 		displaySortOptionsDrawer: false,
 		sortOptionSelected: this.props.sortType,
@@ -206,7 +208,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		)
 			return;
 
-		if (!(this as any).isExperimentTracked) {
+		if (!(this as any).isExperimentTracked && !this.props.isOnSelectPage) {
 			this.setState({ isExperimentTracked: true });
 
 			const ABTestingVariant = getABTestingVariantBySandboxId(

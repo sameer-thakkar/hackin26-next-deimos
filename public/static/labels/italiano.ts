@@ -1902,4 +1902,14 @@ export const IT = {
 		'A partire dal 10% di sconto se prenoti sull’app di Headout',
 	SCAN_ME: 'Codice',
 	BOOK_IN_APP: "Prenota nell'app",
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Seleziona data',
+		MORE_DETAILS: 'Altri dettagli',
+		PHOTO_GALLERY: 'Galleria fotografica',
+		GOT_IT: 'Capito',
+		HEADOUT_GALLERY: 'Galleria Headout',
+		GUEST_SNAPSHOTS: 'Foto degli ospiti',
+	},
 };
