@@ -44,6 +44,7 @@ import {
 	getPeopleDescription,
 	getPeopleSelections,
 	getPriceProfile,
+	getSelectedInventory,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 	isBroadwayShow,
@@ -689,6 +690,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 	getPaxSelectionPrices = () => {
 		const {
 			booking,
+			pricing,
 			paxSelections,
 			currency,
 			product,
@@ -700,21 +702,21 @@ class BookingSummaryCardElements extends React.PureComponent<
 			breakup,
 			tourId,
 		);
-
+		const inventory = getSelectedInventory(pricing, booking);
 		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		return paxSelections.map(({ type, number }, index) => {
 			const totalPrice = priceBreakupByPaxType?.[type]?.retailPrice;
-
+			const displayName = strings.CP_PERSON_TYPES[type]
+				? strings.CP_PERSON_TYPES[type][
+						`${number > 1 ? 'plural' : 'singular'}`
+				  ]
+				: inventory?.paxValidation[type]?.displayName;
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
 					<BreakupLabel className='block bolder item-name'>
 						{isBroadwayShow(product) && seatNumbers
 							? seatNumbers
-							: `${number} ${
-									strings.CP_PERSON_TYPES[type][
-										`${number > 1 ? 'plural' : 'singular'}`
-									]
-							  }`}
+							: `${number} ${displayName}`}
 					</BreakupLabel>
 					<BreakupValue className='block-inline-flex'>
 						<span className='block bold value'>

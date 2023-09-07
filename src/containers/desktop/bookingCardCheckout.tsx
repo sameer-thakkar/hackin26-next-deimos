@@ -1216,36 +1216,27 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 			return Object.entries(selectionMap ?? {}).map(
 				([paxType, paxNum]) => {
-					const person = persons.find(
-						(person: { type?: string }) => person?.type === paxType,
-					);
-					if (person) {
-						const { displayName } = person;
-						const name =
-							(Number(paxNum) > 1
-								? strings.CP_PERSON_TYPES[paxType]?.plural
-								: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-							displayName;
+					const name = strings.CP_PERSON_TYPES[paxType]
+						? strings.CP_PERSON_TYPES[paxType][
+								`${Number(paxNum) > 1 ? 'plural' : 'singular'}`
+						  ]
+						: inventory?.paxValidation[paxType]?.displayName;
 
-						const price =
-							priceBreakupByPaxType?.[paxType]?.retailPrice;
-						if (typeof price !== 'number') return null;
-						const paxSelectionText =
-							isBroadwayShow(product) && seatNumbers
-								? seatNumbers?.join?.(', ')
-								: `${paxNum} ${name}`;
-						const priceText = formatPrice(price, currency);
-						return (
-							<Conditional key={paxType} if={Number(paxNum) > 0}>
-								<PaxDetails>
-									<PaxSelection>
-										{paxSelectionText}
-									</PaxSelection>
-									<PaxPrice>{priceText}</PaxPrice>
-								</PaxDetails>
-							</Conditional>
-						);
-					}
+					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
+					if (typeof price !== 'number') return null;
+					const paxSelectionText =
+						isBroadwayShow(product) && seatNumbers
+							? seatNumbers?.join?.(', ')
+							: `${paxNum} ${name}`;
+					const priceText = formatPrice(price, currency);
+					return (
+						<Conditional key={paxType} if={Number(paxNum) > 0}>
+							<PaxDetails>
+								<PaxSelection>{paxSelectionText}</PaxSelection>
+								<PaxPrice>{priceText}</PaxPrice>
+							</PaxDetails>
+						</Conditional>
+					);
 				},
 			);
 		}
