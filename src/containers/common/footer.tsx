@@ -446,139 +446,58 @@ const FooterElements = (props: FooterElementsProps) => {
 					<Conditional if={showCitiesList}>
 						<FooterColumn className='footer-cities'>
 							<FooterHeading>
-								<LSpan>
-									{strings.STICKY_FOOTER.HEADING.CITIES}
-								</LSpan>
+								{strings.STICKY_FOOTER.HEADING.CITIES}
 							</FooterHeading>
-							{TOP_PERFORMING_CITIES.map((item, index) => {
-								const currentLang = languageCode
-									? languageCode
-											?.toUpperCase()
-											?.replace(/-/g, '_')
-									: 'EN';
-								const url = getDecodedUrlSlugs(
-									citiesMap?.[item]?.urlSlugs,
-								)?.[currentLang];
+							<ul>
+								{TOP_PERFORMING_CITIES.map((item, index) => {
+									const currentLang = languageCode
+										? languageCode
+												?.toUpperCase()
+												?.replace(/-/g, '_')
+										: 'EN';
+									const url = getDecodedUrlSlugs(
+										citiesMap?.[item]?.urlSlugs,
+									)?.[currentLang];
 
-								const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
-									item
-								]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
+									const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
+										item
+									]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
 
-								return (
-									<Link href={pagesHref} as={url} key={index}>
-										<a
-											target={
-												isBookingFlow
-													? '_blank'
-													: undefined
-											}
-										>
-											{citiesMap?.[item]?.displayName}
+									return (
+										<FooterListItem key={index}>
+											<Link href={pagesHref} as={url}>
+												<a
+													target={
+														isBookingFlow &&
+														'_blank'
+													}
+												>
+													{
+														citiesMap?.[item]
+															?.displayName
+													}
+												</a>
+											</Link>
+										</FooterListItem>
+									);
+								})}
+								<FooterListItem>
+									<Link
+										as={`${
+											!isEnglish ? `/${languageCode}` : ''
+										}/cities`}
+										href={`${
+											!isEnglish ? `/[lang]` : ''
+										}/cities`}
+									>
+										<a target={isBookingFlow && '_blank'}>
+											{getShowMoreText()}
 										</a>
 									</Link>
-								);
-							})}
-							<Link
-								as={`${
-									!isEnglish ? `/${languageCode}` : ''
-								}/cities`}
-								href={`${!isEnglish ? `/[lang]` : ''}/cities`}
-							>
-								{/* @ts-expect-error TS(2322): Type '"_blank" | null' is not assignable to type '... Remove this comment to see the full error message */}
-								<a target={isBookingFlow ? '_blank' : null}>
-									{getShowMoreText()}
-								</a>
-							</Link>
+								</FooterListItem>
+							</ul>
 						</FooterColumn>
 					</Conditional>
-					<FooterColumn className='footer-about'>
-						<FooterHeading>
-							<LSpan>{strings.CMN_HEADOUT}</LSpan>
-						</FooterHeading>
-						<Link prefetch={false} href={'/about-us/'}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_ABOUT_US}
-							</a>
-						</Link>
-						<Link
-							href={`${
-								languageCode && languageCode !== 'en'
-									? `/${languageCode}`
-									: ''
-							}/help/`}
-						>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.HELP}
-							</a>
-						</Link>
-						<Link prefetch={false} href={'/careers/'}>
-							<a target='_blank'>{strings.FT_CAREERS}</a>
-						</Link>
-						<Link href={BLOG_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_BLOG}
-							</a>
-						</Link>
-						<Link href={COMPANY_BLOG_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_COMPANY_BLOG}
-							</a>
-						</Link>
-						<Link href={INFLUENCER_PROGRAM_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.CREATOR_PARTNERSHIPS}
-							</a>
-						</Link>
-					</FooterColumn>
-					<FooterColumn className='footer-partner'>
-						<FooterHeading>
-							<LSpan>{strings.CMN_PARTNERS}</LSpan>
-						</FooterHeading>
-						<ul>
-							{TOP_PERFORMING_CITIES.map((item, index) => {
-								const currentLang = languageCode
-									? languageCode
-											?.toUpperCase()
-											?.replace(/-/g, '_')
-									: 'EN';
-								const url = getDecodedUrlSlugs(
-									citiesMap?.[item]?.urlSlugs,
-								)?.[currentLang];
-
-								const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
-									item
-								]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
-
-								return (
-									<FooterListItem key={index}>
-										<Link href={pagesHref} as={url}>
-											<a
-												target={
-													isBookingFlow && '_blank'
-												}
-											>
-												{citiesMap?.[item]?.displayName}
-											</a>
-										</Link>
-									</FooterListItem>
-								);
-							})}
-							<FooterListItem>
-								<Link
-									as={`${
-										!isEnglish ? `/${languageCode}` : ''
-									}/cities`}
-									href={`${
-										!isEnglish ? `/[lang]` : ''
-									}/cities`}
-								>
-									<a target={isBookingFlow && '_blank'}>
-										{getShowMoreText()}
-									</a>
-								</Link>
-							</FooterListItem>
-						</ul>
-					</FooterColumn>
 					<FooterColumn className='footer-about'>
 						<FooterHeading>
 							<LSpan>{strings.CMN_HEADOUT}</LSpan>
