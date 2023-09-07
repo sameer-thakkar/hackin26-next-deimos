@@ -3,15 +3,18 @@ import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
 
-import Blimp from 'Assets/svg/header/Blimp';
-import { ByText, LeftDash, RightDash } from 'Assets/svg/header/ByHeadout';
-import HeadoutText from 'Assets/svg/header/HeadoutText';
+import HeadoutArc from 'Assets/svg/header/HeadoutArc';
+import HeadoutLogo from 'Assets/svg/header/HeadoutLogo';
+import { HeartSvg } from 'Assets/svg/heart';
 
 import { QUERY_PARAM } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 export const PageLoaderContainer = styled.div`
 	width: 100%;
@@ -21,38 +24,13 @@ export const PageLoaderContainer = styled.div`
 	z-index: 1010; // select screen bottom bar is 1000
 	top: 0;
 	left: 0;
-	background-color: ${colors.PURPS};
+	background-color: ${colors.WHITE};
 	opacity: 1;
-	will-change: transform;
-	animation: 3000ms slideUp linear;
-	transform: translateY(-100%);
-
-	&.in.close {
-		transform: translateY(-100%);
-	}
-	@keyframes slideUp {
-		0% {
-			/* 0ms */
-			opacity: 0;
-			transform: translateY(50%);
-		}
-		10% {
-			/* 300ms */
-			opacity: 1;
-			transform: translateY(0%);
-		}
-		70% {
-			/* 1800ms */
-			transform: translateY(0%);
-		}
-		80% {
-			/* 2400ms */
-			transform: translateY(-100%);
-		}
-		100% {
-			/* 3000ms */
-			transform: translateY(-100%);
-		}
+	will-change: opacity;
+	transition: opacity 250ms ease-out;
+	transition-delay: 1250ms;
+	&.in {
+		opacity: 0;
 	}
 `;
 
@@ -69,140 +47,63 @@ const PageLoaderWrapper = styled.div`
 		justify-content: center;
 		align-items: stretch;
 	}
-	.byHO {
-		display: flex;
-		justify-content: center;
-		transform: translateY(-5px);
-	}
-	.logosection {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		transform: scale(0.8);
-	}
-	.by {
-		transform: translateY(-5px);
-		margin: 0 0.6rem;
-		will-change: opacity;
-		animation: bymove 0.5s forwards;
-	}
-	.left-dash {
-		will-change: transform opacity;
+	.ho-logo {
 		opacity: 0;
-		transform-origin: right;
-		animation: dashmove 1s forwards;
-		animation-delay: 100ms;
-		svg {
-			max-height: 3rem;
-			max-width: 7rem;
+		.with-love {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+			svg {
+				display: inline-block;
+				transform: translateY(-2px);
+			}
+			margin-bottom: 1.5rem;
+		}
+		.logo {
+			margin-bottom: 2.5rem;
+			svg {
+				max-width: 18.5rem;
+				margin: 0 auto;
+			}
 		}
 	}
-	.right-dash {
-		will-change: transform opacity;
+	.ho-arc {
+		svg {
+			max-width: 100%;
+		}
+	}
+	.booster-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+		color: ${colors.PURPS_DARK};
+		margin-bottom: 1rem;
+	}
+	[data-animation] {
 		opacity: 0;
-		transform-origin: left;
-		animation: dashmove 1s forwards;
-		animation-delay: 100ms;
-		svg {
-			max-height: 3rem;
-			max-width: 7rem;
-		}
+		animation: fadeIn forwards ease-in-out 150ms;
+	}
+	[data-animation='1'] {
+		animation-delay: 50ms;
+	}
+	[data-animation='2'] {
+		//50+150+50
+		animation-delay: 250ms;
+	}
+	[data-animation='3'] {
+		// 250+150+50
+		animation-delay: 450ms;
+	}
+	[data-animation='4'] {
+		//450+150+50
+		animation-delay: 650ms;
+	}
+	[data-animation='5'] {
+		animation-delay: 850ms;
 	}
 
-	.logo {
-		will-change: transform;
-		animation: logomove 1s forwards;
-		animation-delay: 400ms;
-		svg {
-			max-height: 3rem;
-			max-width: 5.7rem;
-		}
-		transform: translate(7.25rem, 0);
-		z-index: 1;
-	}
-
-	.text {
-		will-change: transform;
-		animation: textmove 1s forwards;
-		animation-delay: 400ms;
-		svg {
-			max-height: 3rem;
-			max-width: 13.5rem;
-		}
-		opacity: 0;
-		transform: translate(-20px, 0);
-		z-index: 0;
-	}
-
-	@keyframes dashmove {
-		from {
-			transform: scale(0);
-			opacity: 0;
-		}
-		10% {
-			transform: scale(0);
-			opacity: 0;
-		}
-		to {
-			transform: scale(1);
-			opacity: 1;
-		}
-	}
-	@keyframes bymove {
+	@keyframes fadeIn {
 		from {
 			opacity: 0;
 		}
 		to {
 			opacity: 1;
-		}
-	}
-	@keyframes logomove {
-		from {
-			transform: translateX(7.25rem);
-		}
-
-		to {
-			transform: translateX(0rem);
-		}
-	}
-	@keyframes textmove {
-		from {
-			opacity: 0;
-			transform: translate(-4.625rem);
-		}
-		20% {
-			opacity: 0;
-		}
-		60% {
-			opacity: 1;
-		}
-
-		to {
-			opacity: 1;
-			transform: translate(0, 0);
-		}
-	}
-`;
-
-const WhiteBackdrop = styled.div`
-	display: block;
-	width: 100%;
-	height: 100vh;
-	position: fixed;
-	top: 0;
-	left: 0;
-	transform: translateY(-100%);
-	background-color: ${colors.WHITE};
-	opacity: 1;
-	z-index: 1009;
-	animation: 300ms holdBg linear;
-
-	@keyframes holdBg {
-		0% {
-			transform: translateY(0%);
-		}
-		100% {
-			transform: translateY(0%);
 		}
 	}
 `;
@@ -255,7 +156,7 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 	const { byHO } = router.query ?? {};
 
 	const [shouldRenderLoader, isLoaderTransitioning, , hideLoaderComponent] =
-		useDelayedUnmount(3500, !!byHO, () =>
+		useDelayedUnmount(1600, !!byHO, () =>
 			removeQueryParam(router, QUERY_PARAM.BY_HO),
 		);
 
@@ -280,7 +181,6 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 							<HoBrandAnimation />
 						</PageLoaderWrapper>
 					</PageLoaderContainer>
-					<WhiteBackdrop />
 				</>
 			</Conditional>
 		</>
@@ -290,24 +190,25 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 const HoBrandAnimation = () => {
 	return (
 		<div className='container'>
-			<div className='byHO'>
-				<div className='left-dash'>
-					<LeftDash />
+			<div data-animation='1' className='ho-logo'>
+				<div className='with-love'>
+					With <HeartSvg /> from
 				</div>
-				<div className='by'>
-					<ByText />
-				</div>
-				<div className='right-dash'>
-					<RightDash />
+				<div className='logo'>
+					<HeadoutLogo />
 				</div>
 			</div>
-			<div className='logosection'>
-				<div className='logo'>
-					<Blimp />
-				</div>
-				<div className='text'>
-					<HeadoutText />
-				</div>
+			<div data-animation='2' className='ho-arc'>
+				<HeadoutArc />
+			</div>
+			<div data-animation='3' className='booster-text 1'>
+				20,000+ Experiences
+			</div>
+			<div data-animation='4' className='booster-text 2'>
+				19 Million+ Customers
+			</div>
+			<div data-animation='5' className='booster-text 3'>
+				190+ Countries
 			</div>
 		</div>
 	);
