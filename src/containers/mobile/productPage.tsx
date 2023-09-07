@@ -809,7 +809,6 @@ class ProductPageElements extends ProductPageBase {
 			exclusions,
 			additionalInfo,
 			imageUploads = [],
-			hasFreeCancellation,
 			variants,
 			reviewsDetails,
 			vendorSanitaryInfo,

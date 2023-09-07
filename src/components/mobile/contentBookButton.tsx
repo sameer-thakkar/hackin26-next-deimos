@@ -155,6 +155,26 @@ const ContentBookButtonElements = ({
 		}
 	}, [isLoading, inventoryData]);
 
+	useEffect(() => {
+		const pageShownEvent = (event: PageTransitionEvent) => {
+			const isHistoryTraversal =
+				event.persisted || window.performance?.navigation?.type === 2;
+
+			if (isHistoryTraversal) {
+				setLoading(false);
+				setLoaderView?.(false);
+			}
+		};
+
+		/* For product page, in case the page is fetched from browser's cache, 
+		we need to set it to its intial state. */
+		window.removeEventListener('pageshow', pageShownEvent);
+
+		return () => {
+			window.addEventListener('pageshow', pageShownEvent);
+		};
+	}, [setLoaderView]);
+
 	return (
 		<div className='block'>
 			<Button
