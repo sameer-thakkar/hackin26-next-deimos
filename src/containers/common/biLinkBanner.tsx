@@ -17,7 +17,8 @@ const BiLinkBanner = ({
 		checkRouteMatch('/voucher', location) ||
 		checkRouteMatch('/manage-booking', location) ||
 		checkRouteMatch('/profile', location) ||
-		checkRouteMatch('/search', location)
+		checkRouteMatch('/search', location) ||
+		checkRouteMatch('/apps', location)
 	);
 
 	if (!canCurrentPageShowSticky) {

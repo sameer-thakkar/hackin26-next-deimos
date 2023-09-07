@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
+import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -102,19 +103,25 @@ const transparentBgGradient = `
 	background: linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);
 `;
 
-const HeaderWrapperStyled = styled.header<{ $transparentBg?: boolean }>`
+const HeaderWrapperStyled = styled.header<{
+	$transparentBg?: boolean;
+	$darkPurpleBg?: boolean;
+}>`
 	position: sticky;
 	padding-bottom: 0.1px;
 	top: 0;
 	width: 100%;
-	background-color: ${({ $transparentBg }) =>
-		!$transparentBg && colors.WHITE};
+	background-color: ${({ $transparentBg, $darkPurpleBg }) =>
+		!$transparentBg && !$darkPurpleBg && colors.WHITE};
+	${({ $darkPurpleBg }) =>
+		$darkPurpleBg && `background: ${colors.DARK_PURPLE}`};
 	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
 	z-index: ${DESKTOP_HEADER_Z_INDEX};
 	transform: translateZ(0);
 	border-bottom: ${props =>
 		(props as any).currentPage === PAGE_TYPE.HOME ||
-		(props as any).currentPage === PAGE_TYPE.CITY
+		(props as any).currentPage === PAGE_TYPE.CITY ||
+		(props as any).currentPage === PAGE_TYPE.APP_PUSH_PAGE
 			? 'none'
 			: `1px solid ${colors.GREY_DS.G6}`};
 
@@ -804,13 +811,27 @@ class HeaderElements extends React.Component<
 			doesCurrentRouteIncludeString('bilink-generator', location) ||
 			doesCurrentRouteIncludeString('/confirmation', location) ||
 			doesCurrentRouteIncludeString('/alts-cancel', location) ||
-			doesCurrentRouteIncludeString('/audio-guide', location)
+			doesCurrentRouteIncludeString('/audio-guide', location) ||
+			doesCurrentRouteIncludeString('/apps', location)
 		);
 	};
 
 	showHeaderLanguageOnly = () => {
 		const { location } = this.props;
-		return doesCurrentRouteIncludeString('/audio-guide', location);
+		const isAudioGuidePage = doesCurrentRouteIncludeString(
+			'/audio-guide',
+			location,
+		);
+		return isAudioGuidePage;
+	};
+
+	hideSignUpBox = () => {
+		const { location } = this.props;
+		const isAppTicketPage = doesCurrentRouteIncludeString(
+			'/apps',
+			location,
+		);
+		return isAppTicketPage;
 	};
 
 	selfRef = React.createRef();
@@ -848,16 +869,26 @@ class HeaderElements extends React.Component<
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
+		const isAppTicketsPage = doesCurrentRouteIncludeString(
+			'/apps',
+			location,
+		);
 		const isTransparentHeader =
 			homePageTransparentBar && isHomePageUrl(location.pathname);
+
+		const isDarkPurpleBg = isAppTicketsPage;
+
 		const shouldShowSearchStrip =
 			!isTransparentHeader &&
 			showSearch &&
-			!doesCurrentRouteIncludeString('/audio-guide', location);
+			!doesCurrentRouteIncludeString('/audio-guide', location) &&
+			!isAppTicketsPage;
+
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'/confirmation',
 			location,
 		);
+
 		const isWhiteLabelConfirmationPage =
 			isWhitelabel({ host }) && isConfirmationPage;
 
@@ -866,6 +897,7 @@ class HeaderElements extends React.Component<
 				currentPage={currentPage}
 				className={DESKTOP_HEADER_CLASSNAME}
 				$transparentBg={isTransparentHeader}
+				$darkPurpleBg={isDarkPurpleBg}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>
@@ -873,7 +905,9 @@ class HeaderElements extends React.Component<
 					<div className='header-first-row'>
 						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
 						<Logo
-							forceFullyWhitewash={isTransparentHeader}
+							forceFullyWhitewash={
+								isTransparentHeader || isDarkPurpleBg
+							}
 							clickUrl={landingUrl || '/'}
 						/>
 
@@ -894,7 +928,9 @@ class HeaderElements extends React.Component<
 							<Conditional if={!isErrorPage}>
 								<HeaderElementSection
 									// @ts-expect-error TS(2769): No overload matches this call.
-									$whiteText={isTransparentHeader}
+									$whiteText={
+										isTransparentHeader || isDarkPurpleBg
+									}
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
@@ -945,12 +981,15 @@ class HeaderElements extends React.Component<
 									>
 										<HeaderElementSection
 											// @ts-expect-error TS(2769): No overload matches this call.
-											$whiteText={isTransparentHeader}
+											$whiteText={
+												isTransparentHeader ||
+												isDarkPurpleBg
+											}
 										>
 											<HelpIcon
 												stroke={
-													isTransparentHeader &&
-													'#fff'
+													isTransparentHeader ||
+													(isDarkPurpleBg && '#fff')
 												}
 												className='helpIcon'
 											/>
@@ -978,12 +1017,16 @@ class HeaderElements extends React.Component<
 										>
 											<HeaderElementSection
 												// @ts-expect-error TS(2769): No overload matches this call.
-												$whiteText={isTransparentHeader}
+												$whiteText={
+													isTransparentHeader ||
+													isDarkPurpleBg
+												}
 											>
 												<HelpIcon
 													stroke={
-														isTransparentHeader &&
-														'#fff'
+														isTransparentHeader ||
+														(isDarkPurpleBg &&
+															'#fff')
 													}
 													className='helpIcon'
 												/>
@@ -994,11 +1037,16 @@ class HeaderElements extends React.Component<
 										</a>
 									</Link>
 								)}
-								<HeaderLoginBox
-									// @ts-expect-error TS(2769): No overload matches this call.
-									tertiaryButton={isTransparentHeader}
-								/>
-								<Loader fetchingStatus={fetchingStatus} />
+								<Conditional if={!this.hideSignUpBox()}>
+									<HeaderLoginBox
+										// @ts-expect-error TS(2769): No overload matches this call.
+										tertiaryButton={
+											isTransparentHeader ||
+											isDarkPurpleBg
+										}
+									/>
+									<Loader fetchingStatus={fetchingStatus} />
+								</Conditional>
 							</Conditional>
 						</div>
 					</div>

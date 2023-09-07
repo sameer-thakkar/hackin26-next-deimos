@@ -1678,6 +1678,8 @@ export const FR = {
 			PARAGRAPH:
 				'Rendez-vous à votre point de rencontre (et non de rendez-vous) une fois sur place. Votre hôte prendra le relais ! Faites défiler la page pour les détails du point de rencontre.',
 		},
+		EXCHANGE_TICKET_NOTE:
+			'Échangez ce bon sur place pour obtenir des billets physiques.',
 		BOOKING_DETAILS: 'Détails de la réservation',
 		IMPORTANT_INSTRUCTIONS: 'Informations importantes',
 		CANCELLATION_POLICY: `Politique d'annulation`,
@@ -1904,7 +1906,16 @@ export const FR = {
 		"Au moins -10 % lorsque vous réservez via l'application Headout",
 	SCAN_ME: 'Scannez-moi',
 	BOOK_IN_APP: "Réserver via l'app",
-
+	APP_PAGE: {
+		CITY_LINE: 'Les billets pour votre expérience à {0} vous attendent',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS:
+			'Téléchargez l’app pour accéder à vos billets dès maintenant !',
+		ACCESS_TICKET_OFFLINE: 'Accédez à votre billet hors ligne',
+		SCAN_TO_DOWNLOAD: 'Scanner pour télécharger',
+		GET_REAL_TIME_INFO: 'Obtenez des mises à jour en temps réel en chemin',
+		GET_APP_ONLY_DEALS: 'Obtenez des offres exclusives à l’app',
+		AVAILABLE_ON: 'Disponible sur',
+  },
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Sélectionner la date',
 		MORE_DETAILS: 'Plus de détails',

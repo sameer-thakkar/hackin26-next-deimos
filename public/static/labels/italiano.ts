@@ -1680,6 +1680,8 @@ export const IT = {
 			TITLE: 'Informazioni importanti',
 			PARAGRAPH: `Devi recarti prima al punto d'incontro, non direttamente alla sede dell'esperienza. Il coordinatore si prenderï¿½ cura di te! Scorri in basso per i dettagli del punto d'incontro.`,
 		},
+		EXCHANGE_TICKET_NOTE:
+			'Scambiate questo voucher presso la sede per ritirare i biglietti fisici.',
 		BOOKING_DETAILS: 'Dettagli di prenotazione',
 		IMPORTANT_INSTRUCTIONS: 'Istruzioni importanti',
 		CANCELLATION_POLICY: 'Polizza di cancellazione',
@@ -1902,7 +1904,16 @@ export const IT = {
 		'A partire dal 10% di sconto se prenoti sull’app di Headout',
 	SCAN_ME: 'Codice',
 	BOOK_IN_APP: "Prenota nell'app",
-
+	APP_PAGE: {
+		CITY_LINE: 'I tuoi biglietti per l’esperienza a {0} ti aspettano!',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS:
+			'Scarica l’app per accedere subito ai tuoi biglietti !',
+		ACCESS_TICKET_OFFLINE: 'Accedi ai biglietti offline',
+		SCAN_TO_DOWNLOAD: 'Scansiona per scaricare',
+		GET_REAL_TIME_INFO: 'Ottieni aggiornamenti in tempo reale',
+		GET_APP_ONLY_DEALS: `Sconti esclusivi sull'app`,
+		AVAILABLE_ON: 'Disponibile su',
+  },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Seleziona data',

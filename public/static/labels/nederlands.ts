@@ -1645,6 +1645,8 @@ export const NL = {
 			PARAGRAPH:
 				'Ga zodra je aankomt naar je ontmoetingspunt, niet naar de locatie. Je plaatselijke host neemt het daarna over! Scroll voor meer informatie over de ontmoetingsplaats.',
 		},
+		EXCHANGE_TICKET_NOTE:
+			'Wissel deze voucher in bij de locatie om fysieke tickets op te halen.',
 		BOOKING_DETAILS: 'Details boeking',
 		IMPORTANT_INSTRUCTIONS: 'Important Instructions',
 		CANCELLATION_POLICY: 'Annuleringsbeleid',
@@ -1865,7 +1867,16 @@ export const NL = {
 	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',
 	SCAN_ME: 'Scan me',
 	BOOK_IN_APP: 'Boek in de app',
-
+	APP_PAGE: {
+		CITY_LINE: 'Je tickets voor de {0} belevenis wachten op je!',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS:
+			'Download de app om nu toegang te krijgen tot je tickets.',
+		ACCESS_TICKET_OFFLINE: 'Offline toegang tot je ticket',
+		SCAN_TO_DOWNLOAD: 'Scannen om te downloaden',
+		GET_REAL_TIME_INFO: 'Ontvang onderweg real-time updates',
+		GET_APP_ONLY_DEALS: 'Krijg exclusieve app-only deals',
+		AVAILABLE_ON: 'Beschikbaar op',
+  },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Kies datum',

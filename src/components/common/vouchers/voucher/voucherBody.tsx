@@ -94,8 +94,10 @@ const VoucherBody = ({
 		language,
 	} = bookingDetails;
 
-	const escortedEntry: boolean =
+	const escortedEntry =
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
+	const exchangeForTicket =
+		ticketRedemptionMethod === TicketRedemptionMethods.EXCHANGE_FOR_TICKET;
 	const { ticketType, multipleTickets } = getTicket(tickets);
 	const hideAttachments: boolean =
 		calloutVisibilityOverride === TicketVisibilityOverride.HIDE ||
@@ -199,6 +201,11 @@ const VoucherBody = ({
 				<Conditional if={escortedEntry}>
 					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner type='isEscortedEntry' />
+				</Conditional>
+
+				<Conditional if={exchangeForTicket}>
+					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
+					<CalloutBanner type='isTicketExchange' />
 				</Conditional>
 
 				<Conditional if={slotSubmissionLink}>

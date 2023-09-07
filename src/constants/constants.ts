@@ -168,6 +168,7 @@ export const PAGE_TYPE = {
 	VOUCHER: 'Vouchers',
 	MANAGE_BOOKING: 'Manage Booking',
 	COMBO_UPSELL: 'Combo Upsell',
+	APP_PUSH_PAGE: 'App Download Nudge Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -2119,6 +2120,24 @@ export const COLLECTIONS_LIMIT = {
 
 export const PRODUCT_LIST_LIMIT = {
 	DEFAULT: 30,
+};
+
+export const APP_PUSH_PAGE = {
+	FALLBACK_DEEPLINK: 'https://applink.headout.com/emailAppPushFallback',
+	COUPON_ICON_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/coupon.svg',
+	FLASH_ICON_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/flash.svg',
+	HEART_ICON_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/heart.svg',
+	QR_SCANNER_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/app-push-page-qr.png',
+	STORE_ICON_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/stores.svg',
+	HEART_EYES_ICON_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/heart-eyes.svg',
+	TICKET_SCREEN_ILLUSTRATION_URL:
+		'https://cdn-imgix.headout.com/assets/images/app-push-page/ticket-screen.png',
 };
 
 export const APP_ONLY_POPUP_STATE_KEY = 'APP_ONLY_POPUP_STATE_KEY';

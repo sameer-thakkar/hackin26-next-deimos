@@ -210,6 +210,7 @@ export const ANALYTICS_EVENTS = {
 		MY_BOOKINGS: 'My Bookings',
 		WHATSAPP: 'Whatsapp',
 	},
+	APP_PUSH_PAGE: 'App Download Nudge Page Viewed',
 	VIDEO: {
 		AUTOPLAY_STARTED: 'Video Autoplay Started',
 		AUTOPLAY_FAILED: 'Video Autoplay Failed',

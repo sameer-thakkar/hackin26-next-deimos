@@ -38,6 +38,20 @@ const CalloutBanner = ({
 					</LP>
 				</VoucherCallout>
 			);
+		case 'isTicketExchange':
+			return (
+				<VoucherCallout>
+					<div className='icon-container'>
+						<InfoIcon />
+						<LH3 className='callout-heading'>
+							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
+						</LH3>
+					</div>
+					<LP className='callout-message'>
+						{strings.VOUCHER.EXCHANGE_TICKET_NOTE}
+					</LP>
+				</VoucherCallout>
+			);
 		case 'isPseudoOpenDated':
 			return (
 				<VoucherCallout>

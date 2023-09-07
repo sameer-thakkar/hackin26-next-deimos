@@ -29,6 +29,7 @@ const colors = {
 	TEXT_BEACH: '#23a1b2',
 	CHARCOAL: '#545454',
 	PURPLE: '#7b68db',
+	DARK_PURPLE: '#330066',
 	WHITE: '#ffffff',
 	WHITE_DOT3: 'rgba(255,255,255,0.3)', // DOT ALPHA
 	BLACK: '#000',

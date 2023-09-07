@@ -43,6 +43,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 700;
@@ -74,31 +75,37 @@ const FooterListItem = styled.li`
 	}
 `;
 
-const FooterBottom = styled.div`
+const FooterBottom = styled.div<{
+	isDarkBg: boolean;
+}>`
 	@media (min-width: 700px) {
 		width: 100%;
 		grid-row: 2;
-		border-top: 1px solid ${tokens.colors.GRAY.G6};
+		border-top: ${({ isDarkBg }) =>
+			isDarkBg ? 'none' : `1px solid ${tokens.colors.GRAY.G6}`};
 		grid-column: 1 / span all;
-		padding: 1.6em 0;
+		padding: ${({ isDarkBg }) => (isDarkBg ? 0 : '1.6em 0')};
 		display: flex;
 		justify-content: space-between;
-		margin-top: 6.4em;
+		margin-top: ${({ isDarkBg }) => (isDarkBg ? 0 : '6.4em')};
 	}
 
 	@media (max-width: ${breakpoint}px) {
 		grid-area: bottom;
 		display: flex;
 		flex-direction: column-reverse;
-		padding: 3rem 0 1rem;
+		padding: ${({ isDarkBg }) => (isDarkBg ? 0 : '3rem 0 1rem')};
 	}
 `;
 
-const FooterBottomLinks = styled.div`
+const FooterBottomLinks = styled.div<{
+	isDarkBg: boolean;
+}>`
 	&& > a,
 	&& > div {
 		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-		color: ${tokens.colors.GRAY.G2};
+		color: ${({ isDarkBg }) =>
+			isDarkBg ? colors.GREY_DS.G8 : tokens.colors.GRAY.G2};
 	}
 
 	&& > a {
@@ -194,11 +201,20 @@ const AddressBlock = styled.div`
 	margin-bottom: 0.8em;
 `;
 
-const FooterWrapper = styled.footer`
-	border-top: 1px solid ${tokens.colors.GRAY.G6};
+const FooterWrapper = styled.footer<{
+	isDarkBg: boolean;
+}>`
+	border-top: ${({ isDarkBg }) =>
+		`1px solid ${
+			isDarkBg ? tokens.colors.GRAY.G5 : tokens.colors.GRAY.G6
+		}`};
+	background: ${({ isDarkBg }) =>
+		isDarkBg ? colors.DARK_PURPLE : 'transparent'};
 `;
 
-const FooterBody = styled.div`
+const FooterBody = styled.div<{
+	isDarkBg: boolean;
+}>`
 	a {
 		text-decoration: none;
 		color: ${tokens.colors.GRAY.G3};
@@ -215,8 +231,8 @@ const FooterBody = styled.div`
 	// desktop
 	@media (min-width: ${breakpoint}px) {
 		width: 120em;
-		padding: 1em;
-		padding-top: 6.4em;
+		padding: ${({ isDarkBg }) =>
+			isDarkBg ? '2.4rem 1em 2.4rem 1em' : '6.4rem 1em 1em 1em'};
 		grid-template-columns: 2fr 1fr 1fr 1fr;
 		justify-items: flex-start;
 		column-gap: 4em;
@@ -273,6 +289,9 @@ const FooterElements = (props: FooterElementsProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
 	const isEnglish = languageCode === 'en';
+	const isAppTicketsPage = doesCurrentRouteIncludeString('/apps', location);
+
+	const hideFooterLists = !isAppTicketsPage;
 
 	const getShowMoreText = () => {
 		const citiesCount = (props as any).cityCodes.length - 7;
@@ -393,38 +412,127 @@ const FooterElements = (props: FooterElementsProps) => {
 	];
 
 	return (
-		<FooterWrapper>
-			<FooterBody>
-				<Branding>
-					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
-					<Logo
-						clickUrl={
-							getWhitelistedCategoryUrl({ host }) ||
-							landingUrl ||
-							'/'
-						}
-						whitewash={false}
-					/>
-					<BrandingPara className='headout-description'>
-						<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
-					</BrandingPara>
-					<BrandingPara className='made-with-love'>
-						<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}</LSpan>
-					</BrandingPara>
+		<FooterWrapper isDarkBg={isAppTicketsPage}>
+			<FooterBody isDarkBg={isAppTicketsPage}>
+				<Conditional if={hideFooterLists}>
+					<Branding>
+						{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
+						<Logo
+							clickUrl={
+								getWhitelistedCategoryUrl({ host }) ||
+								landingUrl ||
+								'/'
+							}
+							whitewash={false}
+						/>
+						<BrandingPara className='headout-description'>
+							<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
+						</BrandingPara>
+						<BrandingPara className='made-with-love'>
+							<LSpan>
+								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}
+							</LSpan>
+						</BrandingPara>
 
-					<AddressContainer>
-						<AddressBlock>
-							Headout Inc.
-							<br />
-							82 Nassau St #60351 New York, NY 10038
-						</AddressBlock>
-					</AddressContainer>
-				</Branding>
+						<AddressContainer>
+							<AddressBlock>
+								Headout Inc.
+								<br />
+								82 Nassau St #60351 New York, NY 10038
+							</AddressBlock>
+						</AddressContainer>
+					</Branding>
 
-				<Conditional if={showCitiesList}>
-					<FooterColumn className='footer-cities'>
+					<Conditional if={showCitiesList}>
+						<FooterColumn className='footer-cities'>
+							<FooterHeading>
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.CITIES}
+								</LSpan>
+							</FooterHeading>
+							{TOP_PERFORMING_CITIES.map((item, index) => {
+								const currentLang = languageCode
+									? languageCode
+											?.toUpperCase()
+											?.replace(/-/g, '_')
+									: 'EN';
+								const url = getDecodedUrlSlugs(
+									citiesMap?.[item]?.urlSlugs,
+								)?.[currentLang];
+
+								const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
+									item
+								]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
+
+								return (
+									<Link href={pagesHref} as={url} key={index}>
+										<a
+											target={
+												isBookingFlow
+													? '_blank'
+													: undefined
+											}
+										>
+											{citiesMap?.[item]?.displayName}
+										</a>
+									</Link>
+								);
+							})}
+							<Link
+								as={`${
+									!isEnglish ? `/${languageCode}` : ''
+								}/cities`}
+								href={`${!isEnglish ? `/[lang]` : ''}/cities`}
+							>
+								{/* @ts-expect-error TS(2322): Type '"_blank" | null' is not assignable to type '... Remove this comment to see the full error message */}
+								<a target={isBookingFlow ? '_blank' : null}>
+									{getShowMoreText()}
+								</a>
+							</Link>
+						</FooterColumn>
+					</Conditional>
+					<FooterColumn className='footer-about'>
 						<FooterHeading>
-							{strings.STICKY_FOOTER.HEADING.CITIES}
+							<LSpan>{strings.CMN_HEADOUT}</LSpan>
+						</FooterHeading>
+						<Link prefetch={false} href={'/about-us/'}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_ABOUT_US}
+							</a>
+						</Link>
+						<Link
+							href={`${
+								languageCode && languageCode !== 'en'
+									? `/${languageCode}`
+									: ''
+							}/help/`}
+						>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.HELP}
+							</a>
+						</Link>
+						<Link prefetch={false} href={'/careers/'}>
+							<a target='_blank'>{strings.FT_CAREERS}</a>
+						</Link>
+						<Link href={BLOG_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_BLOG}
+							</a>
+						</Link>
+						<Link href={COMPANY_BLOG_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_COMPANY_BLOG}
+							</a>
+						</Link>
+						<Link href={INFLUENCER_PROGRAM_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.CREATOR_PARTNERSHIPS}
+							</a>
+						</Link>
+					</FooterColumn>
+					<FooterColumn className='footer-partner'>
+						<FooterHeading>
+							<LSpan>{strings.CMN_PARTNERS}</LSpan>
 						</FooterHeading>
 						<ul>
 							{TOP_PERFORMING_CITIES.map((item, index) => {
@@ -471,10 +579,10 @@ const FooterElements = (props: FooterElementsProps) => {
 							</FooterListItem>
 						</ul>
 					</FooterColumn>
-				</Conditional>
-				<FooterColumn className='footer-about'>
-					<FooterHeading>{strings.CMN_HEADOUT}</FooterHeading>
-					<ul>
+					<FooterColumn className='footer-about'>
+						<FooterHeading>
+							<LSpan>{strings.CMN_HEADOUT}</LSpan>
+						</FooterHeading>
 						{headoutLinks.map((link, index) => (
 							<FooterListItem key={index}>
 								<Link prefetch={link.prefetch} href={link.href}>
@@ -484,11 +592,11 @@ const FooterElements = (props: FooterElementsProps) => {
 								</Link>
 							</FooterListItem>
 						))}
-					</ul>
-				</FooterColumn>
-				<FooterColumn className='footer-partner'>
-					<FooterHeading>{strings.CMN_PARTNERS}</FooterHeading>
-					<ul>
+					</FooterColumn>
+					<FooterColumn className='footer-partner'>
+						<FooterHeading>
+							<LSpan>{strings.CMN_PARTNERS}</LSpan>
+						</FooterHeading>
 						{partnerLinks.map((link, index) => (
 							<FooterListItem key={index}>
 								<Link
@@ -505,10 +613,10 @@ const FooterElements = (props: FooterElementsProps) => {
 								</Link>
 							</FooterListItem>
 						))}
-					</ul>
-				</FooterColumn>
-				<FooterBottom>
-					<FooterBottomLinks>
+					</FooterColumn>
+				</Conditional>
+				<FooterBottom isDarkBg={isAppTicketsPage}>
+					<FooterBottomLinks isDarkBg={isAppTicketsPage}>
 						<div>© Headout Inc</div>
 						<Link href={'/privacy-policy'} as={'/privacy-policy'}>
 							<a rel='noreferrer noopener' target='_blank'>
@@ -525,7 +633,7 @@ const FooterElements = (props: FooterElementsProps) => {
 							</a>
 						</Link>
 					</FooterBottomLinks>
-					<SocialMedia />
+					<SocialMedia isDarkBg={isAppTicketsPage} />
 				</FooterBottom>
 			</FooterBody>
 		</FooterWrapper>

@@ -9,9 +9,12 @@ const SocialMediaList = styled.ul`
 	display: flex;
 `;
 
-const SocialMediaItem = styled.li`
+const SocialMediaItem = styled.li<{
+	isDarkBg: boolean;
+}>`
 	svg {
-		fill: ${colors.CHARCOAL};
+		fill: ${({ isDarkBg }) =>
+			isDarkBg ? colors.GREY_DS.G8 : colors.CHARCOAL};
 		height: 1.25em;
 		width: 1.25em;
 		margin: 0;
@@ -77,10 +80,10 @@ const socialMediaLinks = [
 	},
 ];
 
-const SocialMedia = () => (
+const SocialMedia = ({ isDarkBg = false }: { isDarkBg?: boolean }) => (
 	<SocialMediaList>
 		{socialMediaLinks.map((social, index) => (
-			<SocialMediaItem key={index}>
+			<SocialMediaItem isDarkBg={isDarkBg} key={index}>
 				<a
 					href={social.href}
 					rel='noopener noreferrer'

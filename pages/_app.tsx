@@ -659,6 +659,10 @@ class AppElements extends App<Props> {
 			'/payment/payment-proof',
 			location,
 		);
+		const isAppTicketsPage = doesCurrentRouteIncludeString(
+			'/apps',
+			location,
+		);
 		const isVoucherPage = doesCurrentRouteIncludeString(
 			'/voucher',
 			location,
@@ -681,9 +685,12 @@ class AppElements extends App<Props> {
 			'bilink-generator',
 			location,
 		);
+
 		// to hide footer
 		const hideCommonFooter =
 			isPaymentProofPage || isVoucherPage || isSeatmapSelectPage;
+
+		const hideWhyHeadoutStrip = isAppTicketsPage;
 
 		// to hide Header
 		const hideCommonHeader = isVoucherPage;
@@ -693,7 +700,8 @@ class AppElements extends App<Props> {
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
 			!isManageBookingPage &&
-			!isConfirmationPage;
+			!isConfirmationPage &&
+			!isAppTicketsPage;
 
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
@@ -814,7 +822,9 @@ class AppElements extends App<Props> {
 							<HasOffers key='has-offers' />
 
 							<Conditional if={pageLoaded && !hideCommonFooter}>
-								<WhyHeadoutStrip key='whyHeadoutStrip' />
+								<Conditional if={!hideWhyHeadoutStrip}>
+									<WhyHeadoutStrip key='whyHeadoutStrip' />
+								</Conditional>
 								<Footer />
 							</Conditional>
 							<ServiceWorker key='service-worker' />
