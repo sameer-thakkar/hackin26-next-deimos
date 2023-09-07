@@ -410,6 +410,7 @@ const TourWrapper = ({
 					currency={currency}
 					hasOtherPrices={hasOtherPrices}
 					isOpenDated={isOpenDated}
+					lang={params?.lang || 'en'}
 					index={index}
 				/>
 			),

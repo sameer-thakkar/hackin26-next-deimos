@@ -1,6 +1,8 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
+import { concatenateUniqueAvailabilities } from 'Utils/pricingUtils';
+
 import { ActionTypes } from 'Actions/actions';
 import { pricingActions } from 'Actions/pricing';
 
@@ -127,9 +129,12 @@ const createPricingFromJson = (
 	if (!variants?.length) {
 		return null;
 	}
-	const accumulatedAvailabilities = currentAvailabilities.concat(
+
+	const accumulatedAvailabilities: any = concatenateUniqueAvailabilities(
+		currentAvailabilities,
 		pricingJson.availabilities,
 	);
+
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const variantIds = variants.map(({ id }) => id);
 	// @ts-expect-error TS(7031): Binding element 'tours' implicitly has an 'any' ty... Remove this comment to see the full error message
@@ -153,7 +158,7 @@ const createPricingFromJson = (
 	const tourIds = tours.map(({ id }) => id);
 	let inventoryMapList = accumulatedAvailabilities;
 	if (hasComboVariants) {
-		inventoryMapList = accumulatedAvailabilities.filter(inv =>
+		inventoryMapList = accumulatedAvailabilities.filter((inv: any) =>
 			tourIds.includes((inv as any)?.tourId),
 		);
 	}
@@ -224,9 +229,10 @@ export const pricingStore = (state = {}, action) => {
 				},
 			} = action;
 			const { fromDate, toDate } = pricingJSON;
-			const currentAvailabilities =
-				(state as any)?.byProductId?.[String(productId)]
-					?.availabilities ?? [];
+			const currentAvailabilities = !flushExistingInventories
+				? (state as any)?.byProductId?.[String(productId)]
+						?.availabilities ?? []
+				: [];
 			const pricing = createPricingFromJson(
 				pricingJSON,
 				variantId,

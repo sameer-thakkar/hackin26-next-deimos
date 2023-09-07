@@ -601,3 +601,30 @@ export const getInventoryBySelectedOrDefaultDate = ({
 	selectedDate: string | undefined;
 	defaultSelectedDate: string;
 }) => inventoryMapByTourDate?.[id]?.[selectedDate || defaultSelectedDate]?.[0];
+
+export function concatenateUniqueAvailabilities(
+	currentAvailabilities: any,
+	fetchedAvailabilities: any,
+) {
+	if (
+		currentAvailabilities.length === 0 ||
+		fetchedAvailabilities.length === 0
+	) {
+		return currentAvailabilities.concat(fetchedAvailabilities);
+	}
+
+	const mergedMap = new Map([
+		...currentAvailabilities.map((item: any) => {
+			const key = `${item.startDate}_${item.startTime}_${item.tourId}`;
+			return [key, item];
+		}),
+		...fetchedAvailabilities.map((item: any) => {
+			const key = `${item.startDate}_${item.startTime}_${item.tourId}`;
+			return [key, item];
+		}),
+	]);
+
+	const finalArray = Array.from(mergedMap.values());
+
+	return finalArray;
+}

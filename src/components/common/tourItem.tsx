@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 // @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
 import htmlParser from 'react-markdown/plugins/html-parser';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import noop from 'lodash/noop';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -22,6 +22,7 @@ import {
 	getAnalyticsFlowType,
 	getSelectedInventoryDiscount,
 } from 'Utils/bookingFlowUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPricing,
@@ -30,6 +31,8 @@ import {
 	getTourOrdering,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
+import { fetchPricingForRange } from 'Thunks/pricing';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -182,6 +185,7 @@ const TourItemElements = ({
 	isOpenDated,
 	product,
 	index,
+	lang,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
@@ -298,9 +302,26 @@ const TourItemElements = ({
 		if (selectedDate !== closestAvailableStrDate) {
 			setClosestAvailableDate({ id, date: closestAvailableStrDate });
 		}
-
 		scrollToTop();
 	};
+
+	const dispatch = useDispatch();
+
+	useLayoutEffect(() => {
+		if (showClosestAvailable && closestAvailable && !inventory) {
+			dispatch(
+				fetchPricingForRange({
+					productId: id,
+					variantId: variantId,
+					lang: lang,
+					fromDate: closestAvailable?.closestAvailableStrDate,
+					toDate: dayjs(closestAvailable?.closestAvailableStrDate)
+						.add(1, 'day')
+						.format('YYYY-MM-DD'),
+				}),
+			);
+		}
+	}, [showClosestAvailable, closestAvailable, inventory]);
 
 	return (
 		<TourItemWrapper ref={tourItemRef}>
