@@ -1916,7 +1916,7 @@ export const IT = {
   },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Seleziona data',
+		SELECT_DATE: 'Selezione',
 		MORE_DETAILS: 'Altri dettagli',
 		PHOTO_GALLERY: 'Galleria fotografica',
 		GOT_IT: 'Capito',

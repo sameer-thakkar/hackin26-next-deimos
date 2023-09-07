@@ -1986,7 +1986,7 @@ export const EN = {
   },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Select Date',
+		SELECT_DATE: 'Selection',
 		MORE_DETAILS: 'More Details',
 		PHOTO_GALLERY: 'Photo Gallery',
 		GOT_IT: 'Got it',

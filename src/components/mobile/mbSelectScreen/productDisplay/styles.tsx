@@ -3,17 +3,18 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const SwipeContainer = styled.div`
 	width: 9.6rem;
-	position: relative;
+	overflow: hidden;
+	flex-shrink: 0;
 `;
 
 export const ProductDisplayWrapper = styled.div`
 	padding: 2.4rem 2rem 1.4rem;
 	position: relative;
+	overflow: hidden;
 `;
 
 export const ProductDescriptionWrapper = styled.div`
@@ -61,6 +62,7 @@ export const RatingsWrapper = styled.div`
 export const CarouselContainer = styled.div`
 	border-radius: 0.6rem;
 	overflow: hidden;
+	position: relative;
 `;
 
 export const PaginatorWrapper = styled.div`

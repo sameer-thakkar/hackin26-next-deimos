@@ -1932,7 +1932,7 @@ export const ES = {
   },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Seleccionar fecha',
+		SELECT_DATE: 'Selección',
 		MORE_DETAILS: 'Más detalles',
 		PHOTO_GALLERY: 'Galería de fotos',
 		GOT_IT: 'Vale',

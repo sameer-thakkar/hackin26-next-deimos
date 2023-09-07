@@ -2,7 +2,6 @@ import { forwardRef, useCallback, useRef, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
-import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -14,7 +13,6 @@ import { applyPrimaryColorFromImage } from 'Utils/imageUtils';
 import { SELECT_PAGE } from 'Constants/analytics';
 
 import { GalleryImage } from '../photoGallery/GalleryImage';
-import { DummyImage } from '../skeletonLoader';
 
 import {
 	CarouselContainer,

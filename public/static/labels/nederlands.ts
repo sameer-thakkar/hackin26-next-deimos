@@ -1879,7 +1879,7 @@ export const NL = {
   },
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Kies datum',
+		SELECT_DATE: 'Keuze',
 		MORE_DETAILS: 'Meer details',
 		PHOTO_GALLERY: 'Fotogalerij',
 		GOT_IT: 'Begrepen',

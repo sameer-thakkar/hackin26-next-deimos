@@ -176,14 +176,14 @@ class SelectScreen extends React.Component<
 			}
 		}
 
-		const isRevampExp =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
-				hsid,
-				!trackRevamp,
-			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
-
 		if (host.includes('book.') || !isProductionEnvironment()) {
+			const isRevampExp =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
+					hsid,
+					!trackRevamp,
+				) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
+
 			this.setState({ showRevampExperiment: isRevampExp });
 		} else {
 			this.setState({ showRevampExperiment: false });

@@ -1917,7 +1917,7 @@ export const FR = {
 		AVAILABLE_ON: 'Disponible sur',
   },
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Sélectionner la date',
+		SELECT_DATE: 'Sélection',
 		MORE_DETAILS: 'Plus de détails',
 		PHOTO_GALLERY: 'Galerie photos',
 		GOT_IT: "J'ai compris",

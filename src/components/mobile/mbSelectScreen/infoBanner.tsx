@@ -164,8 +164,6 @@ export const NewInfoBanner = ({
 		? markdown.replace(/ /g, '')?.indexOf('\n-') === -1
 		: false;
 
-	const Markdown = ReactMarkdown;
-
 	return (
 		<StyledBanner
 			$showPromoBanner={showPromoBanner}
