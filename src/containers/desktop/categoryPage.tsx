@@ -18,7 +18,7 @@ import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
-import { getProductListDetails } from 'Utils/categoryUtils';
+import { getProductListCatSubcatId } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -241,7 +241,12 @@ const CategoryPageElements = ({
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+		getProductListCatSubcatId(
+			productListInfo,
+			pageSortingParams,
+			subCategoryId,
+			categoryId,
+		);
 	const productsNotFound = !isLoading && productIds.length === 0;
 	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,

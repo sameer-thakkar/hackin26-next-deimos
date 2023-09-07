@@ -1,5 +1,10 @@
 import { getWhitelistedCategoryIds } from './hostUtils';
-import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
+import {
+	addQueryParamToString,
+	getApiString,
+	getBaseUrl,
+	getSEOLanguageLabel,
+} from 'Utils/urlUtils';
 
 export const getParams = (category: any) => {
 	if (!category) return ``;
@@ -90,6 +95,28 @@ export const getDetailedCollectionData = (
 		});
 };
 
+export const getProductListCatSubcatId = (
+	productListByCityCode: any,
+	pageSortingParams: string,
+	subCategoryId: string,
+	categoryId: string,
+) => {
+	if (subCategoryId) {
+		if (!pageSortingParams.includes('subCategoryId')) {
+			pageSortingParams = addQueryParamToString(pageSortingParams, {
+				subCategoryId: subCategoryId,
+			});
+		}
+	} else if (categoryId) {
+		if (!pageSortingParams.includes('categoryId')) {
+			pageSortingParams = addQueryParamToString(pageSortingParams, {
+				categoryId: categoryId,
+			});
+		}
+	}
+
+	return getProductListDetails(productListByCityCode, pageSortingParams);
+};
 export const getProductListDetails = (
 	productListByCityCode: any,
 	pageSortingParams: any,

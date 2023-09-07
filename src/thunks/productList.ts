@@ -9,7 +9,7 @@ import fetch from 'Utils/fetchWrapper';
 import { read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { addQueryParamToString, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -146,6 +146,10 @@ export const fetchProductListByCategoryId =
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+		if (!params.includes('categoryId')) {
+			//adding categoryId here to be used as redux key
+			params = addQueryParamToString(params, { categoryId });
+		}
 		dispatch(requestProductList({ cityCode, params }));
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)
@@ -198,6 +202,12 @@ export const fetchProductListBySubCategoryId =
 			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}${unavailableTours}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
+		if (!params.includes('subCategoryId')) {
+			//adding subCateogryId here to be used as redux key
+			params = addQueryParamToString(params, {
+				subCategoryId,
+			});
+		}
 		dispatch(requestProductList({ cityCode, params }));
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)

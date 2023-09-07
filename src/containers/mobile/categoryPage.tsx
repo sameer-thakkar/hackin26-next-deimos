@@ -33,7 +33,10 @@ import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { getProductListDetails } from 'Utils/categoryUtils';
+import {
+	getProductListCatSubcatId,
+	getProductListDetails,
+} from 'Utils/categoryUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
@@ -485,7 +488,12 @@ const CategoryPageElements = ({
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+		getProductListCatSubcatId(
+			productListInfo,
+			pageSortingParams,
+			subCategoryId,
+			categoryId,
+		);
 	const doesCategoryHaveProducts = !isLoading && productIds.length > 0;
 	const categoriesGridByCityCode =
 		cityCode &&

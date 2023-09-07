@@ -71,19 +71,11 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		useState<number[]>(latestProductIds);
 
 	useEffect(() => {
-		/** Note:
-		 * This checks if values from the previous set of ids exists in the latest set.
-		 * We convert the `latestProductIds` to a set for faster look-up and use has().
-		 */
-		const latestProductIdsSet = new Set(latestProductIds);
-		const containsPreviousProductIds =
-			currentProductIds.length &&
-			currentProductIds.every(productId =>
-				latestProductIdsSet.has(productId),
-			);
-
-		/** Only set to the updated ids if the previous ids are in it. */
-		if (containsPreviousProductIds) setCurrentProductIds(latestProductIds);
+		setCurrentProductIds(
+			latestProductIds.length === 0
+				? currentProductIds
+				: latestProductIds,
+		);
 	}, [latestProductIds]);
 
 	const getProductCards = () =>
@@ -140,7 +132,6 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		setPageSortingParams(nextPageAPIQuery);
 
 		let isOldLayoutCollection;
-
 		if (collectionId) {
 			isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
 				Number(collectionId),

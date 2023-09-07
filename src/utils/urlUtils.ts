@@ -86,6 +86,15 @@ export const getQueryObjectFromUrl = (url: string) => {
 export const getStringifiedQueryFromObject = (queryJson: any, options?: any) =>
 	queryParser.stringify(queryJson, options);
 
+export const addQueryParamToString = (
+	query: string,
+	param: Record<string, string>,
+) => {
+	let parsed = queryParser.parse(query);
+	parsed = { ...parsed, ...param };
+	return queryParser.stringify(parsed);
+};
+
 export const getPathnameFromUrl = (url?: string) => {
 	if (!url) return '';
 	if (url.includes('?')) return url.slice(0, url.indexOf('?'));
