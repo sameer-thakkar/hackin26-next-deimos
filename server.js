@@ -167,7 +167,7 @@ app.prepare().then(() => {
 			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
 
 			if (isBot) {
-				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 2;
+				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 7;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
