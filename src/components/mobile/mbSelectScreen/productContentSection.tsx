@@ -26,6 +26,8 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 
 import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 
+import fonts from 'Static/typography/fonts';
+
 import OperatingHoursTable from '../operatingHoursTable';
 import ReviewSection from '../reviewSection';
 
@@ -46,6 +48,7 @@ const ProductWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 3.2rem;
+	font-family: ${fonts.HALYARD.TEXT};
 `;
 
 export const ProductContentSection = forwardRef(

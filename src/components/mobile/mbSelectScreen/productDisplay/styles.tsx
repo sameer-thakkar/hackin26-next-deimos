@@ -30,12 +30,14 @@ export const ProductDescriptionWrapper = styled.div`
 		position: relative;
 		overflow: hidden;
 	}
-	h3 {
+	h2 {
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 		whitespace: nowrap;
+		margin-top: 0;
+		margin-bottom: 0;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY[44]};
 	}

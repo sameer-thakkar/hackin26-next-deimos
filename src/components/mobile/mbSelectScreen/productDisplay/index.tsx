@@ -131,7 +131,7 @@ export const ProductDisplay = forwardRef<HTMLDivElement, ProductDisplayProps>(
 						</CarouselContainer>
 					</SwipeContainer>
 					<div>
-						<h3>{headerTitle}</h3>
+						<h2>{headerTitle}</h2>
 						<RatingsWrapper onClick={moveToReviews}>
 							<span>{averageRating}</span>
 							<StarSvg className='star-svg' />
