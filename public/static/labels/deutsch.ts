@@ -3,6 +3,7 @@ import { DE as DE_AQUA } from '@headout/aqua/src/constants/labels/deutsch';
 export const DE = {
 	...DE_AQUA,
 	OR: 'oder',
+	AT: 'um',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Nicht in Ihrer Stadt?',
 	CTP_CFP_FRET_NOT: 'Kein Problem, hier gibt es weitere Auswahlmöglichkeiten',
@@ -457,6 +458,10 @@ export const DE = {
 			GUEST: 'Jetzt anmelden und {0} Cashback erhalten!',
 			LOGGED_IN: 'Sie erhalten {0} Cashback!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Anmelden</u> und {0} Cashback sichern',
+			LOGGED_IN: 'Sie erhalten <u>{0} Cashback!</u>',
+		},
 		CASHBACK_BLOCK_HEADING: 'Sie erhalten {0} als Headout Credits',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Nutzen Sie Ihr Cashback, um Erlebnisse in über 80 Städten weltweit zu buchen!',
@@ -465,6 +470,7 @@ export const DE = {
 		DISCOUNT: 'Rabatt',
 		WALLET: 'Wallet Credits',
 		FEES: 'Gebühren',
+		FEES_FOR: 'Gebühren für {0}',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Wählen Sie die Anzahl der Tickets aus',
@@ -1169,6 +1175,8 @@ export const DE = {
 			TEXT: 'Servicegebühr',
 			TOOLTIP_TEXT:
 				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-Stunden Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
+			TOOLTIP_MESSAGE:
+				'Im Kaufpreis sind Bearbeitungsgebühren sowie Erlebniskosten enthalten.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1747,6 +1755,7 @@ export const DE = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Reisen vor:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

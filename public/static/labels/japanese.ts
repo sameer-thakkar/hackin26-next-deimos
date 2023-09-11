@@ -3,6 +3,7 @@ import { JA as JA_AQUA } from '@headout/aqua/src/constants/labels/japanese';
 export const JA = {
 	...JA_AQUA,
 	OR: '又は',
+	AT: 'at',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'ご希望の体験は無い？',
 	CTP_CFP_FRET_NOT: '心配しないで、もっと多くのオプションがあります',
@@ -294,10 +295,15 @@ export const JA = {
 		CASHBACK: {
 			GUEST: '{0}キャッシュバックを受け取る',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: 'クーポン割引',
 		DISCOUNT: '割引',
 		WALLET: 'ポイント',
 		FEES: '費用',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_FEES_DESC: 'ダミーテキスト',
 	CP_SELECT_NUMBER_OF_TIX: 'チケット数',
@@ -895,6 +901,8 @@ export const JA = {
 			TEXT: 'サービス料金',
 			TOOLTIP_TEXT:
 				'料金には、支払い処理料金および供給関連費用が含まれます。 24時間年中無休のコンシェルジュサポートを提供し、安全なグローバル市場を運営します。',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -994,6 +1002,7 @@ export const JA = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

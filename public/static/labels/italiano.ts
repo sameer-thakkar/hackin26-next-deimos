@@ -3,6 +3,7 @@ import { IT as IT_AQUA } from '@headout/aqua/src/constants/labels/italiano';
 export const IT = {
 	...IT_AQUA,
 	OR: 'o',
+	AT: 'alle',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Non è disponibile nella tua città?',
 	CTP_CFP_FRET_NOT:
@@ -859,6 +860,10 @@ export const IT = {
 			GUEST: 'Registrati e riscatta {0} in Cashback',
 			LOGGED_IN: 'Riceverai {0} in Cashback!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Iscriviti</u> per ricevere {0} di cashback!',
+			LOGGED_IN: 'Riceverai <u>{0} in Cashback!</u>',
+		},
 		CASHBACK_BLOCK_HEADING: 'Ottieni {0} in crediti di Headout',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Usa il cashback per prenotare esperienze in oltre 80 città di tutto il mondo!',
@@ -867,6 +872,7 @@ export const IT = {
 		WALLET: 'Crediti Portafoglio',
 		EXTRA_CHARGES: 'Commissione',
 		FEES: 'Tariffe',
+		FEES_FOR: 'Spese per {0}',
 	},
 	CP_EXTRA_CHARGE_TYPES: {
 		CONVENIENCE_FEE: 'Commissione',
@@ -1189,6 +1195,8 @@ export const IT = {
 			TEXT: 'Tariffa di gestione',
 			TOOLTIP_TEXT:
 				'Le tariffe di gestione includono i costi di elaborazione dei pagamenti e i costi relativi alle forniture. Le tariffe ci aiutano a offrire un supporto clienti attivo 24 ore su 24, 7 giorni su 7 e a gestire una piattaforma online globale e sicura.',
+			TOOLTIP_MESSAGE:
+				"Le spese includono i costi per l'elaborazione del pagamento e la fornitura dell'esperienza.",
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1769,6 +1777,7 @@ export const IT = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Viaggia entro:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
@@ -1913,7 +1922,7 @@ export const IT = {
 		GET_REAL_TIME_INFO: 'Ottieni aggiornamenti in tempo reale',
 		GET_APP_ONLY_DEALS: `Sconti esclusivi sull'app`,
 		AVAILABLE_ON: 'Disponibile su',
-  },
+	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Selezione',

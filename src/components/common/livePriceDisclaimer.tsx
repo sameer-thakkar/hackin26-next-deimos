@@ -9,7 +9,13 @@ import { hasUnitPricePerPaxChanged } from 'Utils/breakupUtils';
 
 import { strings } from 'Constants/strings';
 
-const LivePriceDisclaimer = ({ breakup }: { breakup: any }) => {
+const LivePriceDisclaimer = ({
+	breakup,
+	onLivePricingChange,
+}: {
+	breakup: any;
+	onLivePricingChange?: (arg: boolean) => void;
+}) => {
 	const prevBreakup = usePreviousProps(breakup);
 	const [showDisclaimer, setDisclaimer] = useState(false);
 
@@ -17,6 +23,7 @@ const LivePriceDisclaimer = ({ breakup }: { breakup: any }) => {
 		if (breakup) {
 			if (hasUnitPricePerPaxChanged(breakup, prevBreakup)) {
 				setDisclaimer(true);
+				onLivePricingChange?.(true);
 			}
 		}
 	}, [prevBreakup, breakup]);

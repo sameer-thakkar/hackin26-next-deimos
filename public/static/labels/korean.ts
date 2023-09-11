@@ -3,6 +3,7 @@ import { KO as KO_AQUA } from '@headout/aqua/src/constants/labels/korean';
 export const KO = {
 	...KO_AQUA,
 	OR: '아니면',
+	AT: 'at',
 	CTP_CFP_NOT_IN_YOUR_CITY: '원하는 여행지가 아니신가요?',
 	CTP_CFP_FRET_NOT:
 		'염려마세요, 여러분을 위한 다양한 선택지가 준비되어 있습니다',
@@ -332,10 +333,15 @@ export const KO = {
 		CASHBACK: {
 			GUEST: '{0} 캐시백 받습니다',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: '쿠폰 할인',
 		DISCOUNT: '할인',
 		WALLET: '크레딧',
 		FEES: '비용',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: '티켓 수량을 선택하세요',
@@ -889,6 +895,8 @@ export const KO = {
 			TEXT: '서비스 요금',
 			TOOLTIP_TEXT:
 				'해당 요금에는 결제 진행 비용 및 서비스 제공 관련 비용이 포함됩니다. 24시간 상시 서포트팀, 안전한 서비스, 전 세계 상품 공급을 지원이 해당됩니다.',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	SANITARY_ALERT: {
@@ -982,6 +990,7 @@ export const KO = {
 			WITHOUT_VALIDITY:
 				'날짜를 선택하지 않아도 자유롭게 예약할 수 있습니다.',
 			WITH_VALIDITY: '언제든 자유롭게 여행을 떠날 준비를 하세요',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: '1장 구매 시 1장 무료',

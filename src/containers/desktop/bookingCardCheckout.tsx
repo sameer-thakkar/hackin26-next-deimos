@@ -1776,6 +1776,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				productTags={productTags}
 				bookButtonText={bookButtonText}
 				isBookingCard
+				isDesktop
 			/>
 		);
 	};

@@ -3,6 +3,7 @@ import { PL as PL_AQUA } from '@headout/aqua/src/constants/labels/polish';
 export const PL = {
 	...PL_AQUA,
 	OR: 'lub',
+	AT: 'at',
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Nie w Twoim mieście?',
 	CTP_CFP_FRET_NOT: 'Bez obaw, jest z czego wybierać',
 	CTP_CFP_BESTSELLERS: {
@@ -452,12 +453,17 @@ export const PL = {
 			GUEST: 'Zarejestruj się i otrzymaj {0} rabatu!',
 			LOGGED_IN: 'Otrzymasz {0} w postaci rabatu!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: 'Zniżka z kuponu',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Wykorzystaj swój rabat, aby rezerwować wycieczki w ponad 80 miastach na całym świecie!',
 		DISCOUNT: 'Zniżka',
 		WALLET: 'Punkty w portfelu',
 		FEES: 'Opłaty',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Wybierz liczbę biletów',
 	MIN_PAX_MESSAGE: 'Wybierz minimalną liczbę biletów: {0}',
@@ -1072,6 +1078,8 @@ export const PL = {
 			TEXT: 'Opłata serwisowa',
 			TOOLTIP_TEXT:
 				'Opłata zawiera koszty przetwarzania płatności oraz koszty związane z dostarczaniem. Pomaga nam oferować kompleksowe wsparcie 24/7 i prowadzić bezpieczny, globalny portal.',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	SANITARY_ALERT: {
@@ -1695,6 +1703,7 @@ export const PL = {
 				'Ciesz się możliwością rezerwowania bez konieczności wybierania daty',
 			WITH_VALIDITY:
 				'Ciesz się wolnością, by pójść w dowolnym momencie przed',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Kup 1, dostań 1 za darmo',

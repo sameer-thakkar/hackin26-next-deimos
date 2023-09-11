@@ -3,6 +3,7 @@ import { ID as ID_AQUA } from '@headout/aqua/src/constants/labels/indonesian';
 export const ID = {
 	...ID_AQUA,
 	OR: 'atau',
+	AT: 'at',
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Tidak di kota Anda?',
 	CTP_CFP_FRET_NOT: 'Jangan khawatir, masih ada pilihan lain',
 	CTP_CFP_BESTSELLERS: {
@@ -409,11 +410,16 @@ export const ID = {
 			GUEST: 'Daftar dan dapatkan cashback {0}!',
 			LOGGED_IN: 'Anda akan mendapatkan cashback {0}!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: 'Kupon Diskon',
 		DISCOUNT: 'Diskon',
 		WALLET: 'Kredit Wallet',
 		FEES: 'Biaya',
 		GET: 'Dapatkan',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Pilih jumlah tiket',
 	CP_ANY_AGE: 'Usia berapa pun',
@@ -1046,6 +1052,8 @@ export const ID = {
 			TEXT: 'Biaya Layanan',
 			TOOLTIP_TEXT:
 				'Biaya termasuk biaya pemrosesan pembayaran dan biaya terkait pasokan. Hal ini membantu kami menawarkan dukungan concierge 24/7 dan menjalankan marketplace global yang aman.',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	SANITARY_ALERT: {
@@ -1734,6 +1742,7 @@ export const ID = {
 				'Nikmati kebebasan untuk memesan tanpa harus memilih tanggal',
 			WITH_VALIDITY:
 				'Nikmati kebebasan untuk pergi kapan saja pada atau sebelum',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Beli 1 Gratis 1',

@@ -648,7 +648,6 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 				</Conditional>
 
 				<PromoCode
-					// @ts-expect-error TS(2769): No overload matches this call.
 					booking={booking}
 					product={product}
 					pricing={pricing}

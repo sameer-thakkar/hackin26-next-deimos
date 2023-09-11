@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router, { useRouter, withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
@@ -29,6 +29,7 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
@@ -47,6 +48,7 @@ import {
 	getDomainConfig,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	getSupportedPaymentMethods,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
@@ -68,6 +70,7 @@ import { setBookingLang, setPaymentError } from 'Actions/booking';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_CHECKOUT_STAGES,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
@@ -77,6 +80,7 @@ import {
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
@@ -366,7 +370,7 @@ class BookingFlowData extends React.Component<
 
 	getMobileBookingFlowHeader = () => {
 		// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
-		const { product, pricing, booking, host, location } = this.props;
+		const { product, pricing, booking, host, location, hsid } = this.props;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 		const showDateTime =
@@ -374,8 +378,21 @@ class BookingFlowData extends React.Component<
 			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
 				stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT);
 
-		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))
-			return null;
+		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+			hsid,
+			true,
+		);
+
+		const shouldHideHeader = [
+			...POST_CHECKOUT_STAGES,
+			...(itineraryCardRedesignExperiment ===
+			VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
+				? BOOKING_FLOW_CHECKOUT_STAGES
+				: []),
+		];
+
+		if (!pricing || !stage || shouldHideHeader.includes(stage)) return null;
 
 		return (
 			<CustomHeader
@@ -386,7 +403,6 @@ class BookingFlowData extends React.Component<
 				showDateTime={showDateTime}
 			>
 				<BookingFlowHeader
-					// @ts-expect-error TS(2322): Type '{ title: any; stage: any; booking: any; host... Remove this comment to see the full error message
 					title={headerTitle}
 					stage={stage}
 					booking={booking}
@@ -554,6 +570,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const getInventoryData = (tourId: any) =>
 		getCalendarInventories(state, id, tourId);
 
+	const hsid = getSandboxID(state);
+
 	return {
 		id,
 		lang,
@@ -569,6 +587,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		userGeoLocation,
 		domainConfig,
 		hasCalendarData,
+		hsid,
 		getInventoryData,
 		showByHO: !!byHO,
 	};

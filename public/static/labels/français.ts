@@ -3,6 +3,7 @@ import { FR as FR_AQUA } from '@headout/aqua/src/constants/labels/français';
 export const FR = {
 	...FR_AQUA,
 	OR: 'ou',
+	AT: 'at',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Pas dans votre ville ?',
 	CTP_CFP_FRET_NOT:
@@ -459,8 +460,12 @@ export const FR = {
 	CP_UNDER_X_YEAR: 'Moins de {0} ans',
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
-			GUEST: 'Inscrivez-vous pour recevoir {0} de cashback !',
+			GUEST: 'Inscrivez-vous pour recevoir {0} de cashback!',
 			LOGGED_IN: 'Vous recevrez {0} de cashback !',
+		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
 		},
 		CASHBACK_BLOCK_HEADING: 'Vous recevrez {0} comme crédits Headout',
 		CASHBACK_BLOCK_SUBHEADING:
@@ -469,6 +474,7 @@ export const FR = {
 		DISCOUNT: 'Réduction',
 		WALLET: 'Portefeuille de credits',
 		FEES: 'Frais de réservation',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Choississez le nombre de billets.',
@@ -1181,6 +1187,8 @@ export const FR = {
 			TEXT: 'Frais de service',
 			TOOLTIP_TEXT:
 				"Les frais comprennent le traitement des paiements et les coûts liés à l'approvisionnement. Cela nous permet d'offrir un service 24h sur 24 et 7 jours sur 7 et de gérer un marché mondial sécurisé.",
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1769,6 +1777,7 @@ export const FR = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

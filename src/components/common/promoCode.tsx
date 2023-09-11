@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
@@ -154,6 +154,7 @@ type PromoCodeProps = {
 	cookies?: any;
 	openModal?: any;
 	onUrgencyBannerCouponApplied?: (...args: any[]) => any;
+	customPromoHeading?: ReactElement;
 };
 
 type PromoCodeState = any;
@@ -238,6 +239,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 							src='https://cdn-s3.headout.com/assets/gif/cashback.gif'
 							height={3}
 							width={3}
+							alt='cashback GIF'
 						/>
 					</ContainerItem>
 					<ContainerItem tailwind='items-center'>
@@ -404,13 +406,15 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 					<PromoSvg className='w-2 h-2 mb-.25' />
 				</ContainerItem>
 				<ContainerItem tailwind='promo-label'>
-					<Text
-						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
-						color={colors.GREEN_3}
-						className='block'
-					>
-						{strings.CPPC_HAVE_COUPON}
-					</Text>
+					{this.props.customPromoHeading ?? (
+						<Text
+							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+							color={colors.GREEN_3}
+							className='block'
+						>
+							{strings.CPPC_HAVE_COUPON}
+						</Text>
+					)}
 				</ContainerItem>
 			</PromoCodeText>
 		</Container>
@@ -532,4 +536,4 @@ const mapDispatchToProps = {
 
 export default withCookies(
 	connect(mapStateToProps, mapDispatchToProps)(PromoCode),
-);
+) as any; // TODO: Remove this any and add return type for withCookies

@@ -1,0 +1,163 @@
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { useBookingContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
+
+import usePreviousProps from 'Hooks/usePreviousProps';
+import { isSeatmap } from 'Utils/bookingFlowUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import { getBreakupFetchingStatus } from 'Utils/stateUtils';
+import { validateAllSelections } from 'Utils/validationUtils';
+
+import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
+import { setPromoCode } from 'Actions/booking';
+
+export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
+	const bookingContext = useBookingContext();
+	const previousBookingContext = usePreviousProps(bookingContext);
+	const fetchingStatus = useSelector(state =>
+		getBreakupFetchingStatus(state, bookingContext.id),
+	);
+
+	const dispatch = useDispatch();
+
+	const onSetPromoCode = (promoCode: any) =>
+		dispatch(setPromoCode({ id: bookingContext.id, promoCode }));
+
+	const onFetchBreakup = ({ id, booking, pricing }: any) => {
+		dispatch(fetchBreakup({ id, booking, pricing }));
+	};
+
+	const onFetchSeatmapBreakup = ({ id, booking, pricing }: any) => {
+		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
+	};
+
+	const hasTourDateChanged = (prevProps: any) => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = bookingContext;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			(tourId: any) =>
+				getTourSelectionState(booking, tourId)?.selectedTourDate !==
+				getTourSelectionState(prevBooking, tourId)?.selectedTourDate,
+		);
+	};
+
+	const hasTourTimeChanged = (prevProps: any) => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = bookingContext;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			(tourId: any) =>
+				getTourSelectionState(booking, tourId)?.selectedTourTime !==
+				getTourSelectionState(prevBooking, tourId)?.selectedTourTime,
+		);
+	};
+
+	const haveTourPeoplePaxChanged = (prevProps: any) => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = bookingContext;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			(tourId: any) =>
+				getTourSelectionState(booking, tourId)?.['tourSelectionMap'] !==
+				getTourSelectionState(prevBooking, tourId)?.[
+					'tourSelectionMap'
+				],
+		);
+	};
+
+	const haveTourGroupPaxChanged = (prevProps: any) => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = bookingContext;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			(tourId: any) =>
+				getTourSelectionState(booking, tourId)?.tourGroupSize !==
+				getTourSelectionState(prevBooking, tourId)?.tourGroupSize,
+		);
+	};
+
+	const haveComboSelectionsChanged = (prevProps: any) => {
+		if (!isCombo) return false;
+
+		return (
+			hasTourDateChanged(prevProps) ||
+			hasTourTimeChanged(prevProps) ||
+			haveTourPeoplePaxChanged(prevProps) ||
+			haveTourGroupPaxChanged(prevProps)
+		);
+	};
+
+	const triggerFetchBreakup = () => {
+		const { booking, pricing } = bookingContext;
+		const { id } = booking;
+		const isSeatmapProduct = isSeatmap(pricing);
+
+		if (isSeatmapProduct) {
+			onFetchSeatmapBreakup({
+				id,
+				booking,
+				pricing,
+			});
+		} else {
+			onFetchBreakup({
+				id,
+				booking,
+				pricing,
+			});
+		}
+	};
+
+	useEffect(() => {
+		const { booking } = bookingContext;
+		const { booking: prevBooking } = previousBookingContext;
+		const hasCustomerCountChanged =
+			booking?.selectionMap !== prevBooking?.selectionMap ||
+			booking?.groupSize !== prevBooking?.groupSize;
+
+		const shallApplyPromoCode = booking?.promoObject?.shallApplyPromoCode;
+
+		if (
+			bookingContext.user !== previousBookingContext.user ||
+			hasCustomerCountChanged ||
+			shallApplyPromoCode ||
+			haveComboSelectionsChanged(previousBookingContext)
+		) {
+			triggerFetchBreakup();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [bookingContext, previousBookingContext]);
+
+	useEffect(() => {
+		const areSelectionsValid = validateAllSelections({
+			booking: bookingContext.booking,
+			pricing: bookingContext.pricing,
+		});
+		if (
+			!bookingContext?.breakup &&
+			!fetchingStatus &&
+			areSelectionsValid &&
+			bookingContext?.booking?.selectionMap
+		) {
+			triggerFetchBreakup();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	return {
+		onSetPromoCode,
+	};
+};

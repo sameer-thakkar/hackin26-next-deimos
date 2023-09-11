@@ -7,13 +7,21 @@ import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
-import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
+import {
+	getPriceProfile,
+	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+	getScheduleInfo,
+	getTimeSlot,
+} from 'Utils/bookingUtils';
 import {
 	formatDurationToHoursMinutes,
+	formatTime,
 	formatTimeLocalised,
 	formatUsingDayJS,
+	getDayName,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { flatten, fromEntries, isNonEmptyObject, takeOutKeys } from 'Utils/gen';
 import { read, removeFromCache } from 'Utils/localStorageUtils';
 import {
@@ -1565,6 +1573,110 @@ export const loadCheckoutLibrary = () => {
 	}
 };
 
+export const getSeatMapTicketDescription = (booking: any) => {
+	const { seatMapInfo } = booking;
+	const seatsList: Array<string[]> = [];
+	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
+	Object.keys(groupedSeatSelections).forEach(seatSection => {
+		const seatInfo = groupedSeatSelections[seatSection];
+		const seatInfoString = seatInfo.map(
+			(
+				{
+					seatRow,
+					seatNumber,
+				}: {
+					seatRow: string;
+					seatNumber: string;
+				},
+				idx: number,
+			) =>
+				` ${seatRow}${seatNumber}${
+					idx !== seatInfo.length - 1 ? ',' : ''
+				}`,
+		);
+
+		seatsList.push([`${seatSection}:`, seatInfoString]);
+	});
+
+	return seatsList;
+};
+
+const getPricesWithSelectionsfromSeatmapUtils = (booking: any) => {
+	const { seatMapInfo } = booking;
+	let pricesWithSelections: any[] = [];
+	const groupedSelectionSeats = groupBy(seatMapInfo, 'seatSection');
+	Object.keys(groupedSelectionSeats).forEach(selection => {
+		const selectionMapInfo = groupedSelectionSeats[selection];
+		const groupedPriceSelection = groupBy(selectionMapInfo, 'price');
+		Object.values(groupedPriceSelection).forEach((section: any) => {
+			pricesWithSelections.push({
+				number: section.length,
+				type: section?.[0]?.seatSection,
+				price: section?.[0]?.price,
+				originalPrice: section?.[0]?.price,
+			});
+		});
+	});
+
+	return pricesWithSelections;
+};
+
+export const getPricesWithSelection = ({
+	booking,
+	pricing,
+	flowType,
+}: {
+	booking: any;
+	pricing: any;
+	flowType: string;
+}): {
+	number: number;
+	type: string;
+	price: number;
+	originalPrice: number;
+	displayName?: string;
+}[] => {
+	const priceProfile = getPriceProfile(pricing, booking);
+
+	return flowType === BOOKING_FLOW_TYPE.SEATMAP
+		? getPricesWithSelectionsfromSeatmapUtils(booking)
+		: getPricesWithSelectionsfromBookingUtils(booking, priceProfile);
+};
+
+export const getPricePayableBreakup: any = (breakup: any, pricing: any) =>
+	breakup?.map((tourBreakup: any) => {
+		const { pricePayableBreakup, tourId } = tourBreakup;
+		const extraCharges = pricePayableBreakup?.find(
+			(item: any) => item?.type === 'EXTRA_CHARGES',
+		);
+		const tour = getTour(pricing, tourId);
+
+		return {
+			tourId,
+			extraCharges,
+			tourName: tour?.variantName,
+		};
+	});
+
+export const getTourSlotDetails = (selectionState: any) => {
+	let editSectionText = '';
+	if (selectionState) {
+		const { selectedTourDate, selectedTourTime } = selectionState;
+		const dayjsDate = dayjs(selectedTourDate);
+		const day = getDayName(dayjsDate);
+		const formattedDate = dayjsDate.format('D MMMM, YYYY');
+
+		if (selectedTourTime === FLEXIBLE_START_TIME) {
+			editSectionText = `${day}, ${formattedDate}`;
+		} else {
+			editSectionText = `${day}, ${formattedDate} ${
+				strings.AT
+			} ${formatTime(selectedTourTime)}`;
+		}
+	}
+	return editSectionText;
+};
+
 export const hasReservedSessionExpired = ({ product, booking }: any) => {
 	const savedSessions = JSON.parse(
 		readFromSessionStore(RESERVATION_SESSION_STORAGE_KEY),
@@ -1581,5 +1693,6 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 			savedSessions[id][selectedVariantId].sessionExpiry,
 		),
 		currentTime = new Date();
+
 	return currentTime > expiryTime;
 };

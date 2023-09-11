@@ -3,6 +3,7 @@ import { ZH_HANS as ZH_HANS_AQUA } from '@headout/aqua/src/constants/labels/simp
 export const ZH_HANS = {
 	...ZH_HANS_AQUA,
 	OR: '或者',
+	AT: 'at',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市没有该体验？',
 	CTP_CFP_FRET_NOT: '别急，有更多选择等着您',
@@ -292,10 +293,15 @@ export const ZH_HANS = {
 		CASHBACK: {
 			GUEST: '现金返还',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: '优惠券折扣',
 		DISCOUNT: '折扣',
 		WALLET: '钱包积分',
 		FEES: '额外费用',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_FEES_DESC: '一些虚拟文字',
 	CP_SELECT_NUMBER_OF_TIX: '选择票券数量',
@@ -867,6 +873,8 @@ export const ZH_HANS = {
 			TEXT: '服务费',
 			TOOLTIP_TEXT:
 				'费用包括付款处理费和与供应有关的费用。它可以帮助我们提供24/7礼宾服务，并运营一个安全的全球市场。',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -913,6 +921,7 @@ export const ZH_HANS = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

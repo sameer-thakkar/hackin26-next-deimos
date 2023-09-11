@@ -614,7 +614,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		return <BookingPaymentDetails forceValidate={forceValidate} />;
 	};
 
-	getPaymentSection = () => {
+	getPaymentSection = (isMobile = false) => {
 		const {
 			host,
 			productTags,
@@ -655,6 +655,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					checkboxState={!userSubscribed}
 					productTags={productTags}
 					bookButtonText={getBookButtonText()}
+					isDesktop={!isMobile}
 				/>
 			</div>
 		);

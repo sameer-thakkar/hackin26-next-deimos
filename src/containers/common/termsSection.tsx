@@ -13,10 +13,17 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledTermsSection = styled.div`
+const StyledTermsSection = styled.div<{ decoratedLink?: boolean }>`
 	&& a {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${colors.TEXT_BEACH};
+		color: ${({ decoratedLink }) =>
+			decoratedLink ? colors.GREY['88'] : colors.TEXT_BEACH};
+		text-decoration: ${({ decoratedLink }) => decoratedLink && 'underline'};
+	}
+
+	& > p {
+		line-height: ${({ decoratedLink }) => decoratedLink && '20px'};
+		color: ${({ decoratedLink }) => decoratedLink && colors.GREY['88']};
 	}
 
 	@media (max-width: 768px) {
@@ -24,7 +31,10 @@ const StyledTermsSection = styled.div`
 
 		&& a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
-			color: ${colors.TEXT_BEACH};
+			color: ${({ decoratedLink }) =>
+				decoratedLink ? colors.GREY['88'] : colors.TEXT_BEACH};
+			text-decoration: ${({ decoratedLink }) =>
+				decoratedLink && 'underline'};
 		}
 	}
 `;
@@ -35,14 +45,16 @@ type TermsSectionProps = {
 	productTags?: any[];
 	headoutCreditsTermsLink?: string;
 	bookButtonText?: string;
+	decoratedLink?: boolean;
 };
 
 const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
 	bookButtonText,
+	decoratedLink = false,
 }: TermsSectionProps) => (
-	<StyledTermsSection>
+	<StyledTermsSection decoratedLink={decoratedLink}>
 		<Text
 			typeSetLabel={
 				PlatformUtils.isDesktop()

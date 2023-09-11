@@ -1,5 +1,6 @@
 export const AR = {
 	OR: 'أو',
+	AT: 'at',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'ليس في مدينتك؟',
 	CTP_CFP_FRET_NOT: 'لا داعي للقلق, هناك المزيد يمكنك الاختيار بينهم',
@@ -456,10 +457,15 @@ export const AR = {
 			GUEST: 'اشترك للحصول على استرداد نقدي بقيمة {0}!',
 			LOGGED_IN: 'ستحصل على {0} استرداد نقدي!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		COUPON_DISCOUNT: 'كوبون خصم',
 		DISCOUNT: 'خصم',
 		WALLET: 'رصيد المحفظة',
 		FEES: 'رسوم',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'اختر عدد التذاكر',
 	CP_ANY_AGE: 'أي عمر',
@@ -1126,6 +1132,8 @@ export const AR = {
 			TEXT: 'رسوم الخدمة',
 			TOOLTIP_TEXT:
 				'تشمل الرسوم رسوم معالجة الدفع والتكاليف المتعلقة بالتسليم. يساعدنا في توفير دعم الكونسيرج على مدار الساعة طوال أيام الأسبوع وإدارة سوق عالمي آمن.ن',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1612,6 +1620,7 @@ export const AR = {
 		DESCRIPTION: {
 			WITHOUT_VALIDITY: 'تمتع بحرية الحجز دون الحاجة إلى تحديد موعد',
 			WITH_VALIDITY: 'استمتع بحرية الذهاب في أي وقت أو قبل ذلك',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'اشتري 1 واحصل على 1 مجانا',

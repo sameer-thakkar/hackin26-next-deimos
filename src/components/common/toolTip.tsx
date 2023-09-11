@@ -6,7 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ToolTipWrapper = styled.div`
+const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 	position: relative;
 	height: 0;
 
@@ -24,6 +24,7 @@ const ToolTipWrapper = styled.div`
 			position: relative;
 			padding: 1.5em 2em;
 			box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.1);
+			overflow: ${({ hideOverflow }) => hideOverflow && 'hidden'};
 
 			&:before {
 				content: '';
@@ -255,6 +256,7 @@ type Props = {
 	position?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r' | 'tc' | 'bc';
 	className?: string;
 	show?: boolean;
+	hideOverflow?: boolean;
 	onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
 };
 
@@ -263,6 +265,7 @@ const ToolTip = ({
 	show,
 	position,
 	className,
+	hideOverflow = false,
 	onMouseEnter,
 }: Props) => {
 	const pos = position || 'bl';
@@ -270,6 +273,7 @@ const ToolTip = ({
 
 	return (
 		<ToolTipWrapper
+			hideOverflow={hideOverflow}
 			className={`${className || ''} ${hide} ${`core-tooltip-${pos}`}`}
 			onMouseEnter={onMouseEnter}
 		>

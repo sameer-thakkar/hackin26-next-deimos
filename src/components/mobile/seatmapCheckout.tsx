@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { LegacyRef, MutableRefObject } from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -35,6 +35,7 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	scrollToFirstInputError,
 	scrollToPaymentMethodsContainer,
@@ -47,6 +48,7 @@ import {
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -55,17 +57,21 @@ import CheckoutInformationalBanner from '../common/informationalBanner';
 import { notify } from '../common/notify';
 import { ProductMainCheckout } from '../common/productMainCheckout';
 
+import NewBookingItineraryCard from './bookingItineraryCard/bookingItineraryCard';
+import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 
 const ButtonContainer = styled.div`
 	display: flex;
+	flex-direction: column;
 	width: 100%;
 	bottom: 0;
 	background: #fff;
 	z-index: 999;
 	padding: 1.2rem 2.4rem;
-	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
+	gap: 1.6rem;
 
 	.checkout-confirm-button {
 		width: 100%;
@@ -113,6 +119,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 		userSubscribed: true,
 	};
 
+	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
+
 	componentDidMount() {
 		super.componentDidMount();
 		const {
@@ -139,7 +147,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			product,
-		} = this.props;
+			hsid,
+		} = this.props as any;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
 			this.state;
 		const {
@@ -168,10 +177,13 @@ class SeatmapCheckout extends ProductMainCheckout {
 				});
 			}
 			if (!checkoutStarted) {
-				this.setState(
-					{ checkoutStarted: true },
-					this.sendCheckoutStartedEvent,
-				);
+				this.setState({ checkoutStarted: true }, () => {
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+						hsid,
+					);
+					this.sendCheckoutStartedEvent();
+				});
 			}
 		}
 
@@ -338,8 +350,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			setPaymentError,
+			//@ts-ignore
+			hsid,
 		} = this.props;
-		const { pricePayable, profileType } = this.getProcessedData();
+		const { pricePayable, profileType, pricePayableAsString } =
+			this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const { selectedTourId } = booking;
@@ -356,6 +371,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 			tourId: selectedTourId,
 		});
 
+		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+			hsid,
+			true,
+		);
+
 		if (showLoader) {
 			return <PageLoader />;
 		}
@@ -365,6 +386,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 				className={`product-page-wrapper ${
 					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
 				}`}
+				ref={this.bookingContainerRef}
 			>
 				<div className='seatmap-checkout-page-container'>
 					<CheckoutInformationalBanner
@@ -373,12 +395,31 @@ class SeatmapCheckout extends ProductMainCheckout {
 						ticketValidity={ticketValidity}
 						booking={booking}
 					/>
-					<BookingSummarySeatmapCard
-						// @ts-expect-error TS(2769): No overload matches this call.
-						onPromoCodeApply={this.handlePromoCodeApply}
-						onPromoCodeInputChange={onPromoCodeInputChange}
-					/>
-
+					<RenderOneOf
+						positionalConditions={[
+							itineraryCardRedesignExperiment ===
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+							itineraryCardRedesignExperiment !==
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+						]}
+						noDefault
+					>
+						<NewBookingItineraryCard
+							onPromoCodeApply={this.handlePromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+							isCombo={false}
+							showTimerStrip={false}
+							containerRef={
+								this
+									.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
+							}
+						/>
+						<BookingSummarySeatmapCard
+							// @ts-expect-error TS(2769): No overload matches this call.
+							onPromoCodeApply={this.handlePromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+						/>
+					</RenderOneOf>
 					<Conditional if={!isApplePaySelected}>
 						<PaymentFailureModal
 							booking={booking}
@@ -395,7 +436,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					/>
 
 					<Conditional if={pricePayable}>
-						{this.getPaymentSection()}
+						{this.getPaymentSection(true)}
 					</Conditional>
 					{/* @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message */}
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
@@ -404,6 +445,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 							isKeyBoardOpen ? '' : 'fixed'
 						}`}
 					>
+						<Conditional
+							if={
+								itineraryCardRedesignExperiment ===
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
+							}
+						>
+							<TotalPayable
+								priceAsString={pricePayableAsString}
+							/>
+						</Conditional>
 						<RenderOneOf
 							positionalConditions={[
 								isApplePaySelected,

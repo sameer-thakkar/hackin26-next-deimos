@@ -36,7 +36,9 @@ import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPayme
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
+import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
+import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -354,7 +356,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
-		} = this.props;
+			hsid,
+		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
@@ -428,6 +431,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+						hsid,
+					);
 					this.sendCheckoutStartedEvent();
 				});
 			}
@@ -995,7 +1002,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return (
 			<PromoCode
-				// @ts-expect-error TS(2769): No overload matches this call.
 				booking={booking}
 				product={product}
 				pricing={pricing}
@@ -1016,6 +1022,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				productTags={productTags}
 				checkboxState={!this.state.userSubscribed}
 				bookButtonText={getBookButtonText()}
+				isDesktop
 			/>
 		);
 	};
@@ -1114,6 +1121,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			setPaymentError,
+			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
+			hsid,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1159,6 +1168,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		};
 		const isReservationFlowType = isReservationFlow(product);
 
+		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+			hsid,
+			true,
+		);
+
 		if (showLoader) {
 			return <PageLoader />;
 		}
@@ -1174,7 +1189,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						!isBroadwaySessionExpired
 					}
 				>
-					{/* @ts-expect-error TS(2741): Property 'isModal' is missing in type '{ expiryTim... Remove this comment to see the full error message */}
 					<Timer
 						expiryTime={
 							new Date(
@@ -1248,25 +1262,54 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						</ContainerItem>
 
 						<BookingCardCheckoutWrapper>
-							<BookingCardCheckout
-								// @ts-expect-error TS(2769): No overload matches this call.
-								productTags={productTags}
-								onBookNowClick={this.onBookNowClick}
-								bookingStatus={this.getBookingStatus()}
-								bookButtonLockStatus={this.getBookButtonLockStatus()}
-								checkboxState={!userSubscribed}
-								onCheckboxToggle={this.onCheckboxToggle}
-								bookButtonText={bookButtonText}
-								paymentMethod={paymentMethod}
-								flowType={product?.flowType}
-								minNumberofPax={this.getMinNumberOfTickets()}
-								seatNumbers={getSeatNumbers(
-									savedSessions,
-									id,
-									selectedVariantId,
-								)}
-								showPriceChangeStrip={showPriceChangeStrip}
-							/>
+							<RenderOneOf
+								positionalConditions={[
+									itineraryCardRedesignExperiment ===
+										VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+									itineraryCardRedesignExperiment !==
+										VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+								]}
+								noDefault
+							>
+								<NewBookingItineraryCard
+									productTags={productTags}
+									onBookNowClick={this.onBookNowClick}
+									bookingStatus={this.getBookingStatus()}
+									bookButtonLockStatus={this.getBookButtonLockStatus()}
+									checkboxState={!userSubscribed}
+									onCheckboxToggle={this.onCheckboxToggle}
+									bookButtonText={bookButtonText}
+									paymentMethod={
+										paymentMethod as unknown as string
+									}
+									minNumberofPax={this.getMinNumberOfTickets()}
+									seatNumbers={getSeatNumbers(
+										savedSessions,
+										id,
+										selectedVariantId,
+									)}
+									showPriceChangeStrip={showPriceChangeStrip}
+								/>
+								<BookingCardCheckout
+									// @ts-expect-error TS(2769): No overload matches this call.
+									productTags={productTags}
+									onBookNowClick={this.onBookNowClick}
+									bookingStatus={this.getBookingStatus()}
+									bookButtonLockStatus={this.getBookButtonLockStatus()}
+									checkboxState={!userSubscribed}
+									onCheckboxToggle={this.onCheckboxToggle}
+									bookButtonText={bookButtonText}
+									paymentMethod={paymentMethod}
+									flowType={product?.flowType}
+									minNumberofPax={this.getMinNumberOfTickets()}
+									seatNumbers={getSeatNumbers(
+										savedSessions,
+										id,
+										selectedVariantId,
+									)}
+									showPriceChangeStrip={showPriceChangeStrip}
+								/>
+							</RenderOneOf>
 						</BookingCardCheckoutWrapper>
 					</Container>
 					<Conditional if={showLivePricePopup}>

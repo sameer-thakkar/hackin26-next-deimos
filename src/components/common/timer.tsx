@@ -78,14 +78,14 @@ const Timer = ({
 	text = null,
 	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Function'.
 	onTimeOver = null,
-	isDesktop,
-	isModal,
+	isDesktop = false,
+	isModal = false,
 }: {
 	expiryTime: Date;
 	text: String;
 	onTimeOver: Function;
-	isDesktop: boolean;
-	isModal: boolean;
+	isDesktop?: boolean;
+	isModal?: boolean;
 }) => {
 	const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(expiryTime));
 	let intervalRef = useRef<Interval>();

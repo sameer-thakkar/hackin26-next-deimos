@@ -160,6 +160,11 @@ export const ANALYTICS_EVENTS = {
 		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',
 		POPUP_VIEWED: 'Checkout Page Popup Viewed',
 		POPUP_CLOSED: 'Checkout Page Popup Closed',
+		OFFER_OPT_OUT: 'Offer Opt Out Clicked',
+	},
+	OFFER_OPT_OUT_POSITION: {
+		ITINERARY_CARD: 'Itinerary Card',
+		CHECKOUT_FORM: 'Checkout Form',
 	},
 	HOME_PAGE: {
 		SECTION_VIEWED: 'Home Page Section Viewed',

@@ -1098,7 +1098,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 					</Conditional>
 					<Conditional if={!isOnSelectPage}>
 						<PromoCode
-							// @ts-expect-error TS(2769): No overload matches this call.
 							booking={booking}
 							product={product}
 							pricing={pricing}

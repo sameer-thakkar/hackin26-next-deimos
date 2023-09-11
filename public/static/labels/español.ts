@@ -3,6 +3,7 @@ import { ES as ES_AQUA } from '@headout/aqua/src/constants/labels/español';
 export const ES = {
 	...ES_AQUA,
 	OR: 'o',
+	AT: 'a las',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: '¿No es la ciudad que estás buscando?',
 	CTP_CFP_FRET_NOT: 'No te preocupes, tenemos otras opciones para ti',
@@ -466,10 +467,15 @@ export const ES = {
 			GUEST: 'Regístrate para obtener {0} en créditos Cashback',
 			LOGGED_IN: '¡Recibirás {0} en créditos Cashback!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Regístrate</u> para recibir {0} de cashback',
+			LOGGED_IN: 'Recibirás <u>{0} de cashback</u>',
+		},
 		CASHBACK_BLOCK_HEADING: 'Recibirás {0} en créditos Headout',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Utiliza tu cashback para reservar experiencias en más de 80 ciudades alrededor del mundo.',
 		FEES: 'Comisión',
+		FEES_FOR: 'tasas de {0}',
 	},
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
 
@@ -1203,6 +1209,8 @@ export const ES = {
 			TEXT: 'Cargo por servicio',
 			TOOLTIP_TEXT:
 				'El cargo por servicio incluye los gastos de tramitación de pagos y los gastos relacionados con proveedores. El cargo por servicio nos ayuda a ofrecer un servicio de atención al cliente 24 horas al día, 7 días a la semana y a operar una plataforma en línea, segura y global.',
+			TOOLTIP_MESSAGE:
+				'Las tasas incluyen los costes de tramitación del pago y de la experiencia.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1787,6 +1795,7 @@ export const ES = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Viaja antes de:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
@@ -1929,7 +1938,7 @@ export const ES = {
 		GET_REAL_TIME_INFO: 'Actualizaciones en tiempo real sobre la marcha',
 		GET_APP_ONLY_DEALS: 'Ofertas exclusivas solo en la app',
 		AVAILABLE_ON: 'Disponible en',
-  },
+	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Selección',

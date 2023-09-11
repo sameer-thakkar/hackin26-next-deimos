@@ -1,26 +1,31 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
-
-import { ContainerItem } from '@headout/aer';
 
 import TermsSection from 'Containers/common/termsSection';
 
 import Checkbox from 'Components/common/checkbox';
 import Conditional from 'Components/common/conditional';
 
+import { trackEvent } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
-import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-const Separator = styled.hr`
-	border-color: ${colors.GREY.E2};
+const Separator = styled.div<{ $isBookingCard?: boolean }>`
+	border-top: 1px solid ${colors.GREY.E2};
+	margin-top: ${({ $isBookingCard }) => ($isBookingCard ? '2rem' : '3.2rem')};
+`;
+
+const ContainerItem = styled.div`
+	display: flex;
+	margin-top: 2rem;
 `;
 
 const SubscriptionInfo = styled.div`
@@ -35,75 +40,83 @@ type CheckoutFootnoteProps = {
 	host?: string;
 	checkboxState?: boolean;
 	onCheckboxToggle?: (...args: any[]) => any;
-	showTermsSection?: boolean;
-	showUserSubscriptionCheckbox?: boolean;
 	productTags?: any[];
 	bookButtonText?: string;
 	isBookingCard?: any;
-	userCountryCode?: any;
+	isDesktop?: boolean;
 };
 
 const CheckoutFootnote = ({
 	host,
 	checkboxState,
 	onCheckboxToggle,
-	showTermsSection,
-	showUserSubscriptionCheckbox,
 	productTags,
 	bookButtonText,
 	isBookingCard = false,
-	userCountryCode,
-}: CheckoutFootnoteProps) => (
-	<>
-		<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
-			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
-		</Conditional>
+	isDesktop,
+}: CheckoutFootnoteProps) => {
+	const domainConfig = useSelector(getDomainConfig);
+	const userCountryCode = useSelector(getUserGeoLocation)?.userCountryCode;
+	const showUserSubscriptionCheckbox =
+		domainConfig?.userSubscriptionBox?.show;
+	const showTermsSection = domainConfig?.termsOfUsage?.show;
 
-		<Conditional
-			if={
-				!(isBookingCard && PlatformUtils.isDesktop()) &&
-				showUserSubscriptionCheckbox
-			}
-		>
-			<ContainerItem tailwind='mt-2'>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<SubscriptionInfo isBookingCard={isBookingCard}>
-					{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
-				</SubscriptionInfo>
-			</ContainerItem>
+	const onCheckboxToggleHander = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.OFFER_OPT_OUT,
+			Toggle: !checkboxState,
+			Position: ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.CHECKOUT_FORM,
+		});
 
-			<Checkbox
-				text={
-					isWhatsAppUser(userCountryCode)
-						? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP
-						: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT
+		onCheckboxToggle?.();
+	};
+
+	return (
+		<>
+			<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
+				<Separator $isBookingCard={isBookingCard} />
+			</Conditional>
+
+			<Conditional
+				if={
+					!(isBookingCard && isDesktop) &&
+					showUserSubscriptionCheckbox
 				}
-				checked={checkboxState}
-				onToggle={onCheckboxToggle}
-			/>
-			<Separator className='mt-2' />
-		</Conditional>
+			>
+				<ContainerItem>
+					{/* @ts-expect-error TS(2769): No overload matches this call. */}
+					<SubscriptionInfo isBookingCard={isBookingCard}>
+						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
+					</SubscriptionInfo>
+				</ContainerItem>
 
-		<Conditional if={showTermsSection}>
-			<ContainerItem tailwind='mt-2'>
-				<TermsSection
-					// @ts-expect-error TS(2322): Type '{ host: string | undefined; productTags: any... Remove this comment to see the full error message
-					host={host}
-					productTags={productTags}
-					headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
-					bookButtonText={bookButtonText}
+				<Checkbox
+					text={
+						isWhatsAppUser(userCountryCode)
+							? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP
+							: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT
+					}
+					checked={checkboxState}
+					onToggle={onCheckboxToggleHander}
 				/>
-			</ContainerItem>
-		</Conditional>
-	</>
-);
+				<Separator />
+			</Conditional>
 
-const mapStateToProps = (state: any) => ({
-	showUserSubscriptionCheckbox:
-		getDomainConfig(state)?.userSubscriptionBox?.show,
-	showTermsSection: getDomainConfig(state)?.termsOfUsage?.show,
-	domainLabel: getDomainConfig(state)?.domainLabel,
-	userCountryCode: getUserGeoLocation(state)?.userCountryCode,
-});
+			<Conditional if={showTermsSection}>
+				<ContainerItem>
+					<TermsSection
+						// @ts-expect-error TS(2322): Type '{ host: string | undefined; productTags: any... Remove this comment to see the full error message
+						host={host}
+						productTags={productTags}
+						headoutCreditsTermsLink={
+							CREDITS_TERMS_AND_CONDITIONS_LINK
+						}
+						bookButtonText={bookButtonText}
+					/>
+				</ContainerItem>
+			</Conditional>
+		</>
+	);
+};
 
-export default connect(mapStateToProps, null)(CheckoutFootnote);
+export default CheckoutFootnote;

@@ -1,0 +1,414 @@
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+import { CalendarG3, CalendarGreyShade } from 'Assets/svg/checkout/Calendar';
+import { EditGreyShade } from 'Assets/svg/checkout/Edit';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	getBookingFlowRoutes,
+	getPricePayableBreakup,
+	getTourSlotDetails,
+} from 'Utils/bookingFlowUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
+import { getTour } from 'Utils/pricingUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
+
+import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import { useBookingCardCheckoutContext } from '../hooks/useBookingCardCheckoutContext';
+
+import { ComboAdditionalFees } from './comboAdditionalFees';
+import { ComboPaxDetails } from './comboPaxDetails';
+
+const trackAnalytics = ({ type, id }: { type: string; id: string }) => {
+	trackEvent({
+		'Tour Group ID': Number(id),
+		eventName: 'Itinerary Card Edit Button Clicked',
+		Type: type,
+	});
+};
+
+const Layout = styled.div<{ $isMobile: boolean }>`
+	background: linear-gradient(90deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%);
+	${({ $isMobile }) =>
+		$isMobile
+			? getRemValuesForStyling({
+					'margin-top': -16,
+					'margin-bottom': 16,
+			  })
+			: getRemValuesForStyling({
+					'margin-top': -20,
+					'margin-bottom': 12,
+			  })}
+	border-top-left-radius: ${({ $isMobile }) => $isMobile && '12px'};
+	border-top-right-radius: ${({ $isMobile }) => $isMobile && '12px'};
+`;
+
+const LayoutWithoutBackground = styled.div`
+	background-color: ${colors.WHITE};
+`;
+
+const MarginedLayout = styled.div<{ $isMobile: boolean }>`
+	${({ $isMobile }) =>
+		getRemValuesForStyling({
+			'margin-top': $isMobile ? 0 : 12,
+		})}
+`;
+
+const DescriptionLayout = styled.div<{
+	$removeBottomPadding?: boolean;
+	$isMobile?: boolean;
+	$selectionDetail?: boolean;
+	$isOnSelectPage?: boolean;
+}>`
+	${({ $isMobile }) =>
+		getRemValuesForStyling({
+			'padding-top': $isMobile ? 16 : 12,
+			'padding-left': $isMobile ? 12 : 16,
+			'padding-right': $isMobile ? 12 : 16,
+			'padding-bottom': 16,
+		})}
+
+	${({ $selectionDetail, $isMobile }) =>
+		$selectionDetail &&
+		$isMobile &&
+		getRemValuesForStyling({
+			'padding-bottom': 8,
+		})};
+
+	${({ $selectionDetail, $isMobile }) =>
+		$selectionDetail &&
+		!$isMobile &&
+		getRemValuesForStyling({
+			'padding-bottom': 12,
+		})};
+
+	${({ $removeBottomPadding }) =>
+		$removeBottomPadding && 'padding-bottom: 0;'};
+
+	display: flex;
+	cursor: ${({ $isOnSelectPage }) => !$isOnSelectPage && 'pointer'};
+	gap: 0.8rem;
+`;
+
+const DescriptionColumnLayout = styled(DescriptionLayout)`
+	flex-direction: column;
+	padding-top: 0;
+	padding-bottom: 0;
+	gap: 1.2rem;
+`;
+
+const PaxLayout = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	width: 100%;
+`;
+
+const TourNumber = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+	${getRemValuesForStyling({
+		height: 20,
+		width: 20,
+	})}
+	border-radius: 4px;
+	background-color: ${colors.GREY['44']};
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: ${colors.WHITE};
+	line-height: inherit;
+`;
+const TourDescription = styled.div<{ $isMobile?: boolean }>`
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: ${({ $isMobile }) => ($isMobile ? '5px' : '6px')};
+`;
+
+const TourText = styled.div<{ $isMobile?: boolean }>`
+	${({ $isMobile }) =>
+		$isMobile
+			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+
+	color: ${colors.GREY['44']};
+`;
+
+const SelectDateLabel = styled.button`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	text-decoration: underline;
+	color: ${colors.BEACH};
+`;
+
+const TourSelection = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+`;
+
+const TourDate = styled.div`
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+`;
+
+const TourSelectionDate = styled.div<{ $isMobile?: boolean }>`
+	${({ $isMobile }) =>
+		$isMobile
+			? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.GREY['66']};
+	flex: 1;
+`;
+
+const EditTour = styled.button`
+	cursor: pointer;
+	${getRemValuesForStyling({ padding: 2 })}
+
+	&:hover {
+		border-radius: 2px;
+		background-color: ${colors.GREY.F0};
+	}
+`;
+
+const Seperator = styled.div`
+	border-top: 1px dashed ${colors.GREY_DS.G7};
+`;
+
+const TourFeeSection = ({
+	totalFees,
+	tourFeesList,
+	pricing,
+	currency,
+	isMobile,
+}: any) => (
+	<LayoutWithoutBackground>
+		<DescriptionColumnLayout $isMobile={isMobile}>
+			<Conditional if={!isMobile}>
+				<Seperator />
+			</Conditional>
+			<ComboAdditionalFees
+				totalFees={totalFees}
+				tourFeesList={tourFeesList}
+				currency={currency}
+				pricing={pricing}
+				isMobile={isMobile}
+			/>
+		</DescriptionColumnLayout>
+	</LayoutWithoutBackground>
+);
+
+const TourSelectionDetail = ({
+	tourNumber,
+	tour,
+	selectionState,
+	onTourEdit,
+	isMobile,
+	isOnSelectPage,
+}: {
+	tourNumber: number;
+	tour: any;
+	selectionState: any;
+	onTourEdit: () => void;
+	isMobile?: boolean;
+	isOnSelectPage: boolean;
+}) => {
+	const tourName = truncateWithEllipsis({
+		text: getPrefixedTourName(tour),
+		limit: isMobile ? 50 : 44,
+	});
+
+	const tourSelectionDate = getTourSlotDetails(selectionState);
+
+	return (
+		<DescriptionLayout
+			$isMobile={isMobile}
+			$selectionDetail
+			$isOnSelectPage={isOnSelectPage}
+			onClick={() => !isOnSelectPage && onTourEdit()}
+		>
+			<TourNumber>{tourNumber}</TourNumber>
+			<TourDescription $isMobile={isMobile}>
+				<TourText $isMobile={isMobile}>{tourName}</TourText>
+				<Conditional if={tourSelectionDate}>
+					<TourSelection>
+						<TourDate>
+							{isMobile ? <CalendarG3 /> : <CalendarGreyShade />}
+							<TourSelectionDate $isMobile={isMobile}>
+								{tourSelectionDate}
+							</TourSelectionDate>
+						</TourDate>
+						<Conditional if={!isOnSelectPage}>
+							<EditTour>
+								<EditGreyShade />
+							</EditTour>
+						</Conditional>
+					</TourSelection>
+				</Conditional>
+			</TourDescription>
+		</DescriptionLayout>
+	);
+};
+
+const TourSelectionAndPax = ({
+	tourId,
+	tourNumber,
+	pricing,
+	booking,
+	productId,
+	isMobile,
+	totalFees,
+	isLastTour,
+	isOnSelectPage,
+	scrollToTour,
+}: {
+	tourId: string;
+	tourNumber: number;
+	pricing: any;
+	booking: any;
+	productId: string;
+	isMobile?: boolean;
+	totalFees: number;
+	isLastTour: boolean;
+	isOnSelectPage: boolean;
+	scrollToTour?: (index: number) => void;
+}) => {
+	const tour = getTour(pricing, tourId);
+	const selectionState = getTourSelectionState(booking, tourId);
+	const { push, asPath } = useRouter();
+	const removeBottomPadding = totalFees <= 0 && isLastTour;
+
+	const onTourEdit = () => {
+		const query = getQueryObjectFromUrl(window?.location.href || asPath);
+		const modifiedQuery = {
+			...query,
+			[QUERY_PARAM.EDIT_VARIANT_ID]: tourId,
+			navigateToStep: isMobile ? tourNumber : tourNumber - 1,
+		};
+
+		const { calculatedRoute, calculatedPagesRoute } = getBookingFlowRoutes({
+			id: productId,
+			query: modifiedQuery,
+			stage: BOOKING_FLOW_STAGE.SELECT,
+		} as any);
+
+		push(calculatedPagesRoute, calculatedRoute);
+		trackAnalytics({
+			type: 'Combo Product',
+			id: productId,
+		});
+	};
+
+	if (!tour) return null;
+
+	return (
+		<>
+			<TourSelectionDetail
+				tourNumber={tourNumber}
+				tour={tour}
+				selectionState={selectionState}
+				onTourEdit={onTourEdit}
+				isMobile={isMobile}
+				isOnSelectPage={isOnSelectPage}
+			/>
+			<LayoutWithoutBackground>
+				<DescriptionLayout
+					$removeBottomPadding={removeBottomPadding}
+					$isMobile={isMobile}
+				>
+					<RenderOneOf
+						positionalConditions={[
+							selectionState,
+							!selectionState && isOnSelectPage,
+						]}
+					>
+						<PaxLayout>
+							<ComboPaxDetails
+								selectionState={selectionState}
+								tourId={tourId}
+								isMobile={isMobile}
+							/>
+						</PaxLayout>
+						<SelectDateLabel
+							onClick={() => scrollToTour?.(tourNumber - 1)}
+						>
+							{strings.SELECT_A_DATE}
+						</SelectDateLabel>
+					</RenderOneOf>
+				</DescriptionLayout>
+			</LayoutWithoutBackground>
+		</>
+	);
+};
+
+export const ComboSelection = ({
+	isMobile = false,
+	isOnSelectPage = false,
+	scrollToTour,
+}: {
+	isMobile?: boolean;
+	isOnSelectPage?: boolean;
+	scrollToTour?: (index: number) => void;
+}) => {
+	const { pricing, booking, product, breakup } =
+		useBookingCardCheckoutContext();
+
+	const breakUpList = getBookingPriceBreakupList(breakup);
+
+	const tourFeesList = getPricePayableBreakup(breakUpList, pricing) ?? [];
+
+	const totalFees = tourFeesList?.reduce(
+		(acc: any, breakupItem: any) => acc + breakupItem.extraCharges?.value,
+		0,
+	);
+
+	const { tourIds } = pricing;
+
+	return (
+		<Layout $isMobile={isMobile}>
+			<MarginedLayout $isMobile={isMobile}>
+				<>
+					{tourIds?.map((tourId: string, idx: number) => (
+						<TourSelectionAndPax
+							key={tourId}
+							tourId={tourId}
+							tourNumber={idx + 1}
+							pricing={pricing}
+							booking={booking}
+							productId={product?.id}
+							isMobile={isMobile}
+							totalFees={totalFees}
+							isLastTour={idx === tourIds.length - 1}
+							isOnSelectPage={isOnSelectPage}
+							scrollToTour={scrollToTour}
+						/>
+					))}
+					<Conditional if={totalFees > 0}>
+						<TourFeeSection
+							pricing={pricing}
+							currency={product?.currency}
+							totalFees={totalFees}
+							tourFeesList={tourFeesList}
+							isMobile={isMobile}
+						/>
+					</Conditional>
+				</>
+			</MarginedLayout>
+		</Layout>
+	);
+};

@@ -1,0 +1,82 @@
+import { MutableRefObject, useLayoutEffect } from 'react';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import { DiscountCoupon } from 'Assets/svg/checkout/DiscountCoupon';
+import { DiscountTail } from 'Assets/svg/checkout/DiscountTail';
+
+import { useDelay } from 'Hooks/useDelay';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const DiscountContainer = styled.div<{
+	$showElement: boolean;
+}>`
+	display: flex;
+	position: absolute;
+	bottom: -12px;
+	right: -200px;
+	height: 2.4rem;
+	transition: right 300ms cubic-bezier(0, 0, 0.3, 1);
+	z-index: 101;
+
+	${({ $showElement }) => $showElement && 'right: 0'}
+`;
+
+const DiscountDescription = styled.div`
+	background-color: ${colors.OKAY_GREEN};
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	${getRemValuesForStyling({
+		padding: 4,
+		'padding-right': 8,
+	})}
+`;
+
+const DiscountText = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
+	color: ${colors.WHITE};
+	text-align: right;
+`;
+
+export const DiscountStrip = ({
+	priceSavedAsString,
+	iternaryCardContainerRef,
+}: {
+	priceSavedAsString: string;
+	iternaryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
+}) => {
+	const showAnimation = useDelay(400);
+
+	useLayoutEffect(() => {
+		if (iternaryCardContainerRef?.current) {
+			iternaryCardContainerRef.current.style.overflow = 'hidden';
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- Not required
+	}, []);
+
+	return (
+		<DiscountContainer
+			$showElement={showAnimation}
+			onTransitionEnd={() => {
+				if (iternaryCardContainerRef?.current) {
+					iternaryCardContainerRef.current.style.overflow = 'initial';
+				}
+			}}
+		>
+			<DiscountTail />
+			<DiscountDescription>
+				<DiscountCoupon />
+				<DiscountText>
+					{priceSavedAsString} {strings.WISHLIST_BTN_SAVED}
+				</DiscountText>
+			</DiscountDescription>
+		</DiscountContainer>
+	);
+};

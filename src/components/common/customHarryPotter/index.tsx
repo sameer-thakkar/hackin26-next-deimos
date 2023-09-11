@@ -107,3 +107,10 @@ export const getPartTwoStartTime = (selectedTime: string, tgid: string) => {
 		? `& ${partTwoTime(selectedTime)}`
 		: '';
 };
+
+export const getShowPartTimeString = (selectedTime: string) => {
+	const partOneShowTime = getHumanReadableTime(selectedTime);
+	const partTwoShowTime = partTwoTime(selectedTime);
+
+	return `${strings.PART_ONE}: ${partOneShowTime} & ${strings.PART_TWO}: ${partTwoShowTime}`;
+};

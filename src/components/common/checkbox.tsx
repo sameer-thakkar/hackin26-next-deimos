@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -16,6 +16,7 @@ const CheckboxWrapper = styled.div`
 	margin-top: 2rem;
 	display: flex;
 	user-select: none;
+	align-items: center;
 
 	.checkbox {
 		width: 2em;
@@ -52,11 +53,12 @@ const CheckboxWrapper = styled.div`
 type Props = {
 	text?: string;
 	checked?: boolean;
+	className?: string;
+	children?: ReactElement;
 	onToggle?: (...args: any[]) => any;
 };
 
-// @ts-expect-error TS(2339): Property 'className' does not exist on type 'Props... Remove this comment to see the full error message
-const Checkbox = ({ text, checked, onToggle, className }: Props) => (
+const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 	<CheckboxWrapper>
 		<div
 			className={`checkbox ${checked ? 'checked' : ''}`}
@@ -66,7 +68,11 @@ const Checkbox = ({ text, checked, onToggle, className }: Props) => (
 				<CheckMarkSvg />
 			</Conditional>
 		</div>
-		<LSpan className={`label ${className}`}>{text}</LSpan>
+		{children ? (
+			children
+		) : (
+			<LSpan className={`label ${className}`}>{text}</LSpan>
+		)}
 	</CheckboxWrapper>
 );
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { LegacyRef, MutableRefObject } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -47,6 +47,7 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
@@ -69,11 +70,14 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import NewBookingItineraryCard from './bookingItineraryCard/bookingItineraryCard';
+import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
 import BookingSummaryCard from './bookingSummaryCard';
 import ContextualErrorCard from './contextualErrorCard';
 import WhyHeadoutStrip from './whyHeadoutStrip';
@@ -84,12 +88,15 @@ const LivePriceModal = dynamic(
 
 const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 	display: flex;
+	flex-direction: column;
 	width: 100%;
 	bottom: 0;
 	background: #fff;
 	z-index: 999;
 	padding: 1.2rem 2.4rem;
-	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
+	gap: 1.6rem;
+
 	.checkout-confirm-button {
 		width: 100%;
 		border-radius: 0.8rem;
@@ -204,6 +211,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLoader: true,
 	};
 
+	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
+
 	componentDidMount() {
 		super.componentDidMount();
 		const {
@@ -261,8 +270,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
+			hsid,
 			product,
-		} = this.props;
+		} = this.props as any;
 		const {
 			isBookingDetailsError,
 			windowWidth,
@@ -337,6 +347,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			}
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+						hsid,
+					);
 					this.sendCheckoutStartedEvent();
 				});
 			}
@@ -618,6 +632,32 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		router.push(getSelectPageURL(id));
 	};
 
+	renderCheckoutTimeRemaining = ({ savedSessions }: any) => {
+		const {
+			product: { id },
+			booking: { selectedVariantId },
+		} = this.props;
+
+		return (
+			<Timer
+				expiryTime={
+					new Date(
+						savedSessions?.[id]?.[
+							selectedVariantId
+						].reserveSessionExpiry,
+					)
+				}
+				text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
+				onTimeOver={() => {
+					this.setState({
+						isReserveSessionExpired: true,
+						showBookButton: false,
+					});
+				}}
+			></Timer>
+		);
+	};
+
 	render() {
 		const {
 			lang,
@@ -625,11 +665,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			host,
 			product,
 			onPromoCodeInputChange,
-			// @ts-expect-error TS(2339): Property 'domainConfig' does not exist on type 'Re... Remove this comment to see the full error message
 			domainConfig,
 			children,
 			setPaymentError,
-		} = this.props;
+			hsid,
+		} = this.props as any;
 		const { id } = product;
 		const { selectedVariantId } = booking;
 		const {
@@ -656,7 +696,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			return <PageLoader />;
 		}
 
-		const { pricePayable, profileType } = this.getProcessedData();
+		const { pricePayable, profileType, pricePayableAsString } =
+			this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
@@ -664,12 +705,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
+		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+			hsid,
+			true,
+		);
 
 		return (
 			<div
 				className={`product-page-wrapper ${
 					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
 				}`}
+				ref={this.bookingContainerRef}
 			>
 				{children}
 				<div className='checkout-page-container'>
@@ -677,32 +724,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						if={
 							isReservationFlow(product) &&
 							!!savedSessions &&
-							!hasReservedSessionExpired
+							!hasReservedSessionExpired &&
+							itineraryCardRedesignExperiment !==
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
 						}
 					>
 						<TimerWrapper>
-							{/* @ts-expect-error TS(2739): Type '{ expiryTime: Date; text: any; onTimeOver: (... Remove this comment to see the full error message */}
-							<Timer
-								expiryTime={
-									new Date(
-										savedSessions?.[id]?.[
-											selectedVariantId
-										].reserveSessionExpiry,
-									)
-								}
-								text={
-									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
-								}
-								onTimeOver={() => {
-									this.setState({
-										hasReservedSessionExpired: true,
-										showBookButton: false,
-									});
-								}}
-							></Timer>
+							{this.renderCheckoutTimeRemaining({
+								savedSessions,
+							})}
 						</TimerWrapper>
 					</Conditional>
-
 					<Conditional
 						if={
 							isReservationFlow(product) &&
@@ -766,18 +798,54 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							isMobile
 						/>
 					</Conditional>
-					<BookingSummaryCard
-						// @ts-ignore
-						onPromoCodeApply={this.handlePromoCodeApply}
-						onPromoCodeInputChange={onPromoCodeInputChange}
-						isCombo={(this as any).isCombo}
-						isStickyVariant={!(this as any).isCombo}
-						seatNumbers={getSeatNumbers(
-							savedSessions,
-							id,
-							selectedVariantId,
-						)}
-					/>
+					<RenderOneOf
+						positionalConditions={[
+							itineraryCardRedesignExperiment ===
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+							itineraryCardRedesignExperiment !==
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+						]}
+						noDefault
+					>
+						<NewBookingItineraryCard
+							onPromoCodeApply={this.handlePromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+							isCombo={(this as any).isCombo}
+							isStickyVariant={!(this as any).isCombo}
+							showTimerStrip={
+								isReservationFlow(product) &&
+								!!savedSessions &&
+								!hasReservedSessionExpired
+							}
+							renderCheckoutTimeRemaining={() =>
+								this.renderCheckoutTimeRemaining({
+									savedSessions,
+								})
+							}
+							seatNumbers={getSeatNumbers(
+								savedSessions,
+								id,
+								selectedVariantId,
+							)}
+							containerRef={
+								this
+									.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
+							}
+						/>
+						<BookingSummaryCard
+							// @ts-ignore
+							onPromoCodeApply={this.handlePromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+							isCombo={(this as any).isCombo}
+							isStickyVariant={!(this as any).isCombo}
+							seatNumbers={getSeatNumbers(
+								savedSessions,
+								id,
+								selectedVariantId,
+							)}
+						/>
+					</RenderOneOf>
+
 					<BookingUserDetails
 						// @ts-ignore
 						profileType={profileType}
@@ -786,7 +854,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					/>
 
 					<Conditional if={pricePayable}>
-						{this.getPaymentSection()}
+						{this.getPaymentSection(true)}
 					</Conditional>
 					{/* @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message */}
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
@@ -798,6 +866,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								isKeyBoardOpen ? '' : 'fixed'
 							}`}
 						>
+							{itineraryCardRedesignExperiment ===
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN && (
+								<TotalPayable
+									priceAsString={pricePayableAsString}
+								/>
+							)}
 							<RenderOneOf
 								positionalConditions={[
 									isApplePaySelected,

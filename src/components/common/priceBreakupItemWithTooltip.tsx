@@ -49,6 +49,8 @@ type PriceBreakupItemTooltipPropType = {
 	heading?: string;
 	triggerCondition?: 'CLICK' | 'HOVER' | null;
 	trackMultiple?: boolean;
+	hideOverflow?: boolean;
+	showInfoIconOnMobile?: boolean;
 };
 
 const PriceBreakupItemTooltip = ({
@@ -62,6 +64,8 @@ const PriceBreakupItemTooltip = ({
 	heading = '',
 	triggerCondition = null,
 	trackMultiple = false,
+	hideOverflow = false,
+	showInfoIconOnMobile = true,
 }: PriceBreakupItemTooltipPropType) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
@@ -151,6 +155,7 @@ const PriceBreakupItemTooltip = ({
 			className='info-item-tooltip-container'
 			show={isTooltipOpen}
 			onMouseEnter={onTooltipContentHover}
+			hideOverflow={hideOverflow}
 		>
 			{tooltipHTML}
 		</Tooltip>
@@ -167,7 +172,7 @@ const PriceBreakupItemTooltip = ({
 				{icon}
 				<CashbackText>{text || children}</CashbackText>
 
-				<Conditional if={isMobile}>
+				<Conditional if={isMobile && showInfoIconOnMobile}>
 					<InfoIconSvg className='tooltip-svg' />
 				</Conditional>
 			</InfoItem>

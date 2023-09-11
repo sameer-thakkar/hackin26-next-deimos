@@ -3,6 +3,7 @@ import { NL as NL_AQUA } from '@headout/aqua/src/constants/labels/nederlands';
 export const NL = {
 	...NL_AQUA,
 	OR: 'of',
+	AT: 'om',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Niet in jouw stad?',
 	CTP_CFP_FRET_NOT: 'Geen zorgen, we hebben een ruim aanbod',
@@ -450,6 +451,10 @@ export const NL = {
 			GUEST: 'Meld je aan om {0} cashback te ontvangen!',
 			LOGGED_IN: 'Je ontvangt {0} cashback!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Meld je aan</u> en ontvang {0} cashback!',
+			LOGGED_IN: 'Ontvang <u>{0} cashback</u>',
+		},
 		CASHBACK_BLOCK_HEADING: 'Je ontvangt {0} als Headout credits',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Gebruik je cashback om ervaringen te boeken in 80+ steden wereldwijd!',
@@ -457,6 +462,7 @@ export const NL = {
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee credits',
 		FEES: 'Vergoedingen',
+		FEES_FOR: 'Kosten voor {0}',
 	},
 	CP_FEES_DESC: 'Hier wat dummytekst',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecteer het aantal kaartjes',
@@ -1149,6 +1155,8 @@ export const NL = {
 			TEXT: 'Servicekosten',
 			TOOLTIP_TEXT:
 				'De kosten omvatten verwerkingskosten en aan aanbod gerelateerde kosten. Het helpt ons om 24/7 support te bieden en een veilige, wereldwijde marktplaats te coördineren.',
+			TOOLTIP_MESSAGE:
+				'De uitgaven zijn de kosten voor het verwerken van de betaling en het aanbieden van de ervaring.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1734,6 +1742,7 @@ export const NL = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Reis voor:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
@@ -1876,7 +1885,7 @@ export const NL = {
 		GET_REAL_TIME_INFO: 'Ontvang onderweg real-time updates',
 		GET_APP_ONLY_DEALS: 'Krijg exclusieve app-only deals',
 		AVAILABLE_ON: 'Beschikbaar op',
-  },
+	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Keuze',

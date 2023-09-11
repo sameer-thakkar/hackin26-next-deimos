@@ -1,0 +1,83 @@
+import { MutableRefObject, ReactElement } from 'react';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import { useBookingCardCheckoutContext } from '../hooks/useBookingCardCheckoutContext';
+
+import { DiscountStrip } from './discountStrip';
+
+const BannerContainer = styled.div`
+	position: relative;
+	${getRemValuesForStyling({
+		'margin-bottom': 20,
+	})}
+`;
+
+const BaseBanner = styled.div`
+	width: 100%;
+	border-top-left-radius: 12px;
+	border-top-right-radius: 12px;
+`;
+
+const BannerImage = styled(BaseBanner)<{ $imageUrl: string }>`
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+		url(${({ $imageUrl }) => $imageUrl});
+`;
+
+const BannerBackground = styled(BaseBanner)`
+	background-color: ${colors.BRAND_COLORS.SLATE_BLACK};
+`;
+
+const TextBlock = styled.h1`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+	${getRemValuesForStyling({
+		'padding-left': 16,
+		'padding-right': 16,
+		'padding-bottom': 20,
+		'padding-top': 20,
+	})};
+	color: #fff;
+	line-height: 24px;
+`;
+
+export const Banner = ({
+	iternaryCardContainerRef,
+	hideDiscountSection = false,
+}: {
+	iternaryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
+	hideDiscountSection?: boolean;
+}) => {
+	const { getBookingCardInfo, priceSavedAsString } =
+		useBookingCardCheckoutContext();
+	const { name, imageUrl } = getBookingCardInfo();
+
+	const Banner = ({ children }: { children: ReactElement }) =>
+		imageUrl ? (
+			<BannerImage $imageUrl={imageUrl}>{children}</BannerImage>
+		) : (
+			<BannerBackground>{children}</BannerBackground>
+		);
+
+	return (
+		<BannerContainer>
+			<Banner>
+				<TextBlock>{name}</TextBlock>
+			</Banner>
+			{priceSavedAsString && !hideDiscountSection && (
+				<DiscountStrip
+					priceSavedAsString={priceSavedAsString}
+					iternaryCardContainerRef={iternaryCardContainerRef}
+				/>
+			)}
+		</BannerContainer>
+	);
+};

@@ -3,6 +3,7 @@ import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 export const EN = {
 	...EN_AQUA,
 	OR: 'or',
+	AT: 'at',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Not in your city?',
 	CTP_CFP_FRET_NOT: "Fret not, there's more you can choose from",
@@ -467,6 +468,10 @@ export const EN = {
 			GUEST: 'Sign up to get {0} cashback!',
 			LOGGED_IN: "You'll get {0} as cashback!",
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Sign up</u> to get {0} cashback!',
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 		CASHBACK_BLOCK_HEADING: 'You will get {0} as Headout Credits',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Use your cashback to book experiences across 80+ cities worldwide!',
@@ -474,6 +479,7 @@ export const EN = {
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',
 		FEES: 'Fees',
+		FEES_FOR: 'Fees for {0}',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	MIN_PAX_MESSAGE: 'Please select a minimum of {0} tickets',
@@ -1162,6 +1168,8 @@ export const EN = {
 			TEXT: 'Service Fee',
 			TOOLTIP_TEXT:
 				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1858,6 +1866,7 @@ export const EN = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

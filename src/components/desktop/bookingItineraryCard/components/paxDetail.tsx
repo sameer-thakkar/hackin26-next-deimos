@@ -1,0 +1,186 @@
+import { ReactElement } from 'react';
+import styled from 'styled-components';
+
+import Conditional from 'Components/common/conditional';
+
+import { isBroadwayShow } from 'Utils/bookingUtils';
+import { getBookingPriceBreakup } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/gen';
+import { getTour } from 'Utils/pricingUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+import { BOOKING_FLOW_TYPE, PROFILE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+
+import { usePaxDetailContext } from '../hooks/usePaxDetailContext';
+
+import { AdditionalFees } from './additionalFees';
+import { PriceDetail } from './PriceDetail';
+
+const Layout = styled.div<{
+	$isDesktop?: boolean;
+}>`
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	${({ $isDesktop }) =>
+		$isDesktop &&
+		getRemValuesForStyling({
+			padding: 16,
+		})};
+
+	border-top: ${({ $isDesktop }) =>
+		$isDesktop && `1px solid ${colors.GREY_DS.G6}`};
+
+	${({ $isDesktop }) =>
+		!$isDesktop &&
+		getRemValuesForStyling({
+			'padding-left': 12,
+			'padding-right': 12,
+			'padding-bottom': 16,
+		})};
+`;
+
+export const PaxDetail = ({
+	seatNumbers,
+	isMobile = false,
+}: {
+	seatNumbers?: string[];
+	isMobile?: boolean;
+}) => {
+	const {
+		pricesWithSelections,
+		booking,
+		getInventory,
+		currency,
+		getPriceBreakupByPaxType,
+		breakup,
+		product,
+		pricing,
+	} = usePaxDetailContext({
+		seatNumbers,
+	});
+
+	const inventory = getInventory();
+	const priceProfile = inventory?.priceProfile;
+
+	if (!priceProfile) return null;
+
+	const { priceProfileType, persons } = priceProfile;
+	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+	const groupPrice = getBookingPriceBreakup(
+		breakup,
+		booking.selectedTourId,
+	)?.finalPrice;
+
+	let paxDetailComponent: Array<ReactElement> | ReactElement | null = null;
+
+	if (pricesWithSelections?.length === 0) {
+		paxDetailComponent = (
+			<PriceDetail
+				selection={strings.PMPCMN_NO_TICKETS_MESSAGE}
+				price={formatPrice(0, currency)}
+				isMobile={isMobile}
+			/>
+		);
+	}
+
+	if (!paxDetailComponent && isSeatmap) {
+		paxDetailComponent = pricesWithSelections.map(
+			(
+				{ number, price, originalPrice, displayName, type },
+				index: number,
+			) => {
+				const priceToShow =
+					price > originalPrice ? price : originalPrice;
+
+				const totalPriceForSelection =
+					priceToShow *
+					(priceProfileType === 'PER_GROUP' ? 1 : number);
+
+				const priceText = formatPrice(totalPriceForSelection, currency);
+
+				const paxSelectionText = `${number} ${displayName || type}`;
+
+				return (
+					<PriceDetail
+						key={index}
+						selection={paxSelectionText}
+						price={priceText}
+						isMobile={isMobile}
+					/>
+				);
+			},
+		);
+	}
+
+	if (!paxDetailComponent && priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		paxDetailComponent = Object.entries(booking.selectionMap ?? {}).map(
+			([paxType, paxNum]) => {
+				const person = persons.find(
+					(person: { type?: string }) => person?.type === paxType,
+				);
+				if (person) {
+					const { displayName } = person;
+					const name =
+						(Number(paxNum) > 1
+							? strings.CP_PERSON_TYPES[paxType]?.plural
+							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						displayName;
+
+					const price =
+						getPriceBreakupByPaxType()?.[paxType]?.retailPrice;
+
+					if (typeof price !== 'number') return <></>;
+
+					const paxSelectionText =
+						isBroadwayShow(product) && seatNumbers
+							? `${paxNum} ${
+									getTour(pricing, booking?.selectedTourId)
+										?.variantName ??
+									seatNumbers?.join?.(', ')
+							  }`
+							: `${paxNum} ${name}`;
+
+					const priceText = formatPrice(price, currency);
+
+					return (
+						<>
+							<Conditional key={paxType} if={Number(paxNum) > 0}>
+								<PriceDetail
+									selection={paxSelectionText}
+									price={priceText}
+									isMobile={isMobile}
+								/>
+							</Conditional>
+						</>
+					);
+				} else {
+					return <></>;
+				}
+			},
+		);
+	}
+
+	if (!paxDetailComponent && Number(groupPrice) > 0 && groupPrice) {
+		paxDetailComponent = (
+			<PriceDetail
+				selection={strings.formatString(
+					strings.PPD_GROUP_SIZE,
+					booking.groupSize,
+				)}
+				price={formatPrice(groupPrice, currency)}
+				isMobile={isMobile}
+			/>
+		);
+	}
+
+	return (
+		<Layout $isDesktop={!isMobile}>
+			{paxDetailComponent}
+			<AdditionalFees breakup={breakup} isMobile={isMobile} />
+		</Layout>
+	);
+};

@@ -3,6 +3,7 @@ import { PT as PT_AQUA } from '@headout/aqua/src/constants/labels/português';
 export const PT = {
 	...PT_AQUA,
 	OR: 'ou',
+	AT: 'às',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Não está na sua cidade?',
 	CTP_CFP_FRET_NOT: 'Não se preocupe, há mais opções para você',
@@ -456,6 +457,10 @@ export const PT = {
 			GUEST: 'Faça login para receber {0} de cashback!',
 			LOGGED_IN: 'Você vai receber {0} de cashback!',
 		},
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Faça login</u> e receba {0} de cashback!',
+			LOGGED_IN: 'Você vai receber <u>{0} de cashback!</u>',
+		},
 		CASHBACK_BLOCK_HEADING: 'Recibirás {0} en créditos Headout',
 		CASHBACK_BLOCK_SUBHEADING:
 			'Use o seu cashback para reservar experiências em mais de 80 cidades ao redor do mundo.',
@@ -463,6 +468,7 @@ export const PT = {
 		DISCOUNT: 'Desconto',
 		WALLET: 'Créditos na Carteira',
 		FEES: 'Taxas',
+		FEES_FOR: 'Preços por {0}',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
@@ -1163,6 +1169,8 @@ export const PT = {
 			TEXT: 'Taxa de serviço',
 			TOOLTIP_TEXT:
 				'As taxas incluem cobranças de processamento de pagamentos e custos relativos aos fornecedores. Além de permitir que tenhamos um serviço de atendimento disponível 24h e possamos oferecer um mercado global seguro',
+			TOOLTIP_MESSAGE:
+				'As taxas incluem taxas de processamento de pagamento e custos relacionados a suprimentos.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
@@ -1748,6 +1756,7 @@ export const PT = {
 			WITHOUT_VALIDITY:
 				'Enjoy the freedom to book without having to pick a date',
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			TRAVEL_BEFORE: 'Viaje antes de:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
@@ -1892,7 +1901,7 @@ export const PT = {
 		GET_REAL_TIME_INFO: 'Veja atualizações em tempo real',
 		GET_APP_ONLY_DEALS: 'Tenha descontos exclusivos pelo app',
 		AVAILABLE_ON: 'Disponível em',
-  },
+	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Seleção',

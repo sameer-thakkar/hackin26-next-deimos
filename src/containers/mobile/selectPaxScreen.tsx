@@ -328,7 +328,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 								icon={<RightArrowSvg />}
 							>
 								<BookingFlowHeader
-									// @ts-expect-error TS(2322): Type '{ title: any; stage: any; pricing: any; book... Remove this comment to see the full error message
 									title={headerTitle}
 									stage={stage}
 									pricing={pricing}

@@ -13,6 +13,8 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
 import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
@@ -32,6 +34,7 @@ import {
 	getPricePayable,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -42,6 +45,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	getQueryObjectFromUrl,
@@ -59,6 +63,7 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -113,6 +118,7 @@ type ComboSelectScreenProps = {
 	domainConfig?: any;
 	checkoutMetadata?: any;
 	onFetchCheckoutMetadata?: any;
+	hsid?: string;
 };
 
 const ComboSelectScreen = ({
@@ -123,6 +129,7 @@ const ComboSelectScreen = ({
 	domainConfig,
 	checkoutMetadata,
 	onFetchCheckoutMetadata,
+	hsid,
 }: ComboSelectScreenProps) => {
 	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const { couponCode } = router.query;
@@ -321,6 +328,12 @@ const ComboSelectScreen = ({
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 
+	const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
+		EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
+		hsid,
+		true,
+	);
+
 	return (
 		<ComboSelectScreenWrapper>
 			<BookingFlowHeader />
@@ -372,15 +385,39 @@ const ComboSelectScreen = ({
 					</TourSelections>
 				</div>
 				<SidebarWrapper>
-					<BookingCardCheckout
-						// @ts-expect-error TS(2769): No overload matches this call.
-						onBookNowClick={handleNextClick}
-						bookButtonText={strings.PROCEED_TO_PAYMENT}
-						isOnSelectPage
-						scrollToTour={scrollToTour}
-						unchosenTourDateIndexes={unchosenTourDateIndexes}
-						hasInvalidComboSelections={hasInvalidSelections()}
-					/>
+					<RenderOneOf
+						positionalConditions={[
+							itineraryCardRedesignExperiment ===
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+							itineraryCardRedesignExperiment !==
+								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+						]}
+						noDefault
+					>
+						<NewBookingItineraryCard
+							onBookNowClick={handleNextClick}
+							bookButtonText={strings.PROCEED_TO_PAYMENT}
+							isOnSelectPage
+							bookingStatus={''}
+							bookButtonLockStatus={false}
+							checkboxState={false}
+							onCheckboxToggle={() => {}}
+							paymentMethod={''}
+							minNumberofPax={0}
+							showPriceChangeStrip={false}
+							scrollToTour={scrollToTour}
+							unchosenTourDateIndexes={unchosenTourDateIndexes}
+						/>
+						<BookingCardCheckout
+							// @ts-expect-error TS(2769): No overload matches this call.
+							onBookNowClick={handleNextClick}
+							bookButtonText={strings.PROCEED_TO_PAYMENT}
+							isOnSelectPage
+							scrollToTour={scrollToTour}
+							unchosenTourDateIndexes={unchosenTourDateIndexes}
+							hasInvalidComboSelections={hasInvalidSelections()}
+						/>
+					</RenderOneOf>
 				</SidebarWrapper>
 			</PageWrapper>
 		</ComboSelectScreenWrapper>
@@ -398,6 +435,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
 		host: getHost(state),
+		hsid: getSandboxID(state),
 		domainConfig: getDomainConfig(state),
 		checkoutMetadata: getCheckoutMetadataById({
 			state,

@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 
 import { ChevronBack } from 'Assets/commonSvgs';
+import { RightArrow } from 'Assets/svg/header/RightArrow';
 import { CancelSvg } from 'Assets/svg/product';
 
 import { isServer } from 'Utils/envUtils';
@@ -16,19 +17,26 @@ import {
 
 import colors from 'Static/typography/colors';
 
-const CustomHeaderContainer = styled.div<{ showDateTime?: boolean }>`
+const CustomHeaderContainer = styled.div<{
+	$isTransparent: boolean;
+	$showDateTime?: boolean;
+}>`
 	z-index: 102;
 	position: sticky;
 	top: 0;
 	width: 100%;
 	display: flex;
-	align-items: ${({ showDateTime }) => !showDateTime && 'center'};
+	align-items: ${({ $showDateTime }) => !$showDateTime && 'center'};
 	justify-content: space-between;
-	height: ${({ showDateTime }) => (showDateTime ? '8rem' : '5.6rem')};
-	padding: ${({ showDateTime }) =>
-		showDateTime ? '1.6rem 2.4rem 1.2rem' : '0 2.4rem'};
-	background-color: rgb(255, 255, 255);
-	border-bottom: 1px solid ${colors.GREY.EB};
+	height: ${({ $showDateTime }) => ($showDateTime ? '8rem' : '5.6rem')};
+	padding: ${({ $showDateTime }) =>
+		$showDateTime ? '1.6rem 2.4rem 1.2rem' : '0 2.4rem'};
+	background-color: ${({ $isTransparent }) =>
+		$isTransparent ? 'transparent' : 'rgb(255, 255, 255)'};
+
+	border-bottom: 1px solid
+		${({ $isTransparent }) =>
+			$isTransparent ? 'rgba(226, 226, 226, 0.2)' : colors.GREY.EB};
 
 	.header-component-wrapper {
 		display: flex;
@@ -51,6 +59,7 @@ type Props = {
 	svgSymbolId?: string;
 	experienceLink?: any;
 	instantCheckout?: boolean;
+	isTransparent?: boolean;
 	showDateTime?: boolean;
 };
 
@@ -157,13 +166,15 @@ class CustomHeader extends React.Component<Props, State> {
 			icon,
 			experienceLink,
 			instantCheckout,
+			isTransparent = false,
 			showDateTime,
 		} = this.props;
 		const { href, as } = experienceLink || {};
 
 		return (
 			<CustomHeaderContainer
-				showDateTime={showDateTime}
+				$isTransparent={isTransparent}
+				$showDateTime={showDateTime}
 				className={`${className ? className.toString() : ''}`}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
@@ -180,7 +191,13 @@ class CustomHeader extends React.Component<Props, State> {
 								{icon || <CancelSvg />}
 							</Link>
 						) : (
-							<ChevronBack />
+							<>
+								{isTransparent ? (
+									<RightArrow />
+								) : (
+									<ChevronBack />
+								)}
+							</>
 						)}
 					</CloseButtonWrapper>
 				</Conditional>

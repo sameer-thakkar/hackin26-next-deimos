@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
+import { HelpIconLight } from 'Assets/svg/header/HelpIconLight';
 
 import { trackEvent } from 'Utils/analytics';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -23,10 +24,10 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const HeaderTitle = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
-const HeaderWrapper = styled.div<{ showDateTime?: boolean }>`
+const HeaderWrapper = styled.div<{ $showDateTime?: boolean }>`
 	display: flex;
 	align-items: center;
 	width: 100%;
@@ -39,7 +40,7 @@ const HeaderWrapper = styled.div<{ showDateTime?: boolean }>`
 		z-index: 999;
 		height: 2rem;
 		width: 2rem;
-		top: ${({ showDateTime }) => showDateTime && '1.6rem'};
+		top: ${({ $showDateTime }) => $showDateTime && '1.6rem'};
 	}
 `;
 
@@ -58,8 +59,9 @@ const HeaderContainer = styled.div`
 	}
 `;
 
-const HeaderContent = styled.div`
-	color: ${colors.GREY_DS.G2};
+const HeaderContent = styled.div<{ $isTransparent: boolean }>`
+	color: ${({ $isTransparent }) =>
+		$isTransparent ? colors.WHITE : colors.GREY_DS.G2};
 	text-align: center;
 	display: flex;
 	flex-direction: column;
@@ -74,6 +76,7 @@ type BookingFlowHeaderProps = {
 	showHelpLink: boolean;
 	product?: any;
 	router?: any;
+	isTransparent?: boolean;
 	showDateTime?: boolean;
 };
 
@@ -83,6 +86,7 @@ const BookingFlowHeader = ({
 	product,
 	router,
 	title,
+	isTransparent = false,
 	showDateTime,
 }: BookingFlowHeaderProps) => {
 	const {
@@ -96,9 +100,9 @@ const BookingFlowHeader = ({
 			: truncateWithEllipsis({ text: title, limit: 25 });
 
 	return (
-		<HeaderWrapper showDateTime={showDateTime}>
+		<HeaderWrapper $showDateTime={showDateTime}>
 			<HeaderContainer>
-				<HeaderContent>
+				<HeaderContent $isTransparent={isTransparent}>
 					<Link
 						passHref
 						prefetch={false}
@@ -133,7 +137,11 @@ const BookingFlowHeader = ({
 							})
 						}
 					>
-						<HelpIconMobileSvg />
+						{isTransparent ? (
+							<HelpIconLight />
+						) : (
+							<HelpIconMobileSvg />
+						)}
 					</a>
 				</Link>
 			</Conditional>
@@ -145,5 +153,6 @@ const mapStateToProps = (state: any) => ({
 	showHelpLink: getDomainConfig(state)?.['showHelpLink'],
 });
 
-// @ts-expect-error TS(2345): Argument of type 'ConnectedComponent<({ stage, sho... Remove this comment to see the full error message
-export default withRouter(connect(mapStateToProps, null)(BookingFlowHeader));
+export default withRouter(
+	connect(mapStateToProps, null)(BookingFlowHeader) as any,
+) as any; // TODO: Define return type
