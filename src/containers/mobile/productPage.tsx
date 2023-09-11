@@ -1071,6 +1071,7 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional
 						if={
 							!showReviewsAfterCancellation &&
+							topUserReviews &&
 							topUserReviews.length > 0
 						}
 					>

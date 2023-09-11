@@ -127,7 +127,7 @@ const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
 			currentLanguage={currentLanguage}
 			{...review}
 			reviewerImageUrl={
-				review.reviewerImgUrl ?? getRandomImage(reviewIndex)
+				review.reviewerImgUrl ?? getRandomImage(review.nonCustomerName)
 			}
 			isExpanded
 			onImageClick={index => onImageClick(index, review.id)}

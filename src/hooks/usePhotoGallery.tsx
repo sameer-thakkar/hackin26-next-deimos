@@ -107,7 +107,7 @@ export const usePhotoGallery = ({
 	}, [activeIndex]);
 
 	const getMediaForReviews = useCallback(() => {
-		const review = getReviewsWithImageUrls(reviews);
+		const review = getReviewsWithImageUrls(reviews as any);
 		let reviewMediaData: any = [];
 
 		review?.forEach((review: any) => {

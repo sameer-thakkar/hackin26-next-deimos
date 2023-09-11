@@ -17,16 +17,13 @@ import SocialMedia from 'Components/common/socialMedia';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
-import {
-	DefaultUserImageSvg,
-	GiftSvg,
-	RightNoTailArrow,
-} from 'Assets/svg/profilePage';
+import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
 import { trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
 import { convertibleFormatPrice } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -391,19 +388,13 @@ class ProfilePageElements extends React.Component<
 		return !isSignedInCookie ? this.getLoggedOutContent() : <LoadingDots />;
 	}
 
-	getDefaultUserImage = () => <DefaultUserImageSvg />;
-
 	getUserImage() {
 		const {
 			user: { name, imageUrl },
 		} = this.props;
 		return (
 			<div className='user-image'>
-				{imageUrl ? (
-					<img alt={name} src={imageUrl} />
-				) : (
-					this.getDefaultUserImage()
-				)}
+				<img alt={name} src={imageUrl ?? getRandomImage(name)} />
 			</div>
 		);
 	}

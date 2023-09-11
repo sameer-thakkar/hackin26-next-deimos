@@ -1,52 +1,43 @@
 import dayjs from 'Utils/dayjsUtil';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
-
-import { hashCode } from './integerUtils';
+import { hashCode } from 'Utils/integerUtils';
 import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
-} from './productUtils';
+} from 'Utils/productUtils';
 
-/**
+import { TReview } from 'ReduxTypes/review';
+
+/** ORIGINAL AUTHOR: Debanwita Mahato
+ *
  * Returns reviews with image urls by hashing the reviewer name
  * if hash is even, selects one of the default DPs
  * else selects one of the random DPs
- * @param {Object} reviews - reviews object
- * @returns reviews with image urls
  */
-export const getReviewsWithImageUrls = (reviews: any) => {
+export const getRandomImage = (nonCustomerName: string): string => {
+	const userNameHash = hashCode(nonCustomerName);
+	const totalAvatarVariants = 24;
+	const avatarIndex = userNameHash % totalAvatarVariants;
+	const isEvenNameLength = nonCustomerName.length % 2 === 0;
+	const finalAvatarIndex =
+		isEvenNameLength || avatarIndex === 0 ? avatarIndex + 1 : avatarIndex;
+
+	return `https://cdn-imgix.headout.com/reviews/avatars/Avatar_${finalAvatarIndex}.svg`;
+};
+
+export const getReviewsWithImageUrls = (
+	reviews: TReview[],
+): (TReview & { reviewerImageUrl: string })[] | null => {
 	if (!reviews) return null;
 
 	return reviews
-		.filter((review: any) => !!review?.content.length)
-		.map((review: any) => {
-			// we have SVGs from 1-24 for https://s3.amazonaws.com/headout-open/reviews/reviewAvatars/Avatar_<NUM>.svg
-			const { nonCustomerName } = review;
-			const userNameHash = hashCode(nonCustomerName);
-			if (nonCustomerName.length % 2 === 0) {
-				const totalAvatars = 24;
-				const avatarIndex = (userNameHash % totalAvatars) + 1;
-
-				return {
-					...review,
-					reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/reviewAvatars/Avatar_${avatarIndex}.svg`,
-				};
-			}
-
-			// we have images from 1-200 for https://cdn-s3-open.headout.com/reviews/<NUM>.jpg
-			const totalAvatars = 200;
-			const avatarIndex = (userNameHash % totalAvatars) + 1;
-
-			return {
-				...review,
-				reviewerImageUrl: `https://cdn-imgix-open.headout.com/reviews/${avatarIndex}.jpg`,
-			};
-		});
-};
-
-export const getRandomImage = (index: number) => {
-	const n = (index % 200) + 1;
-	return `https://cdn-imgix-open.headout.com/reviews/${n}.jpg`;
+		.filter(review => !!review.content.length)
+		.map(review => ({
+			...review,
+			reviewerImageUrl:
+				review.reviewerImgUrl ??
+				getRandomImage(review.nonCustomerName || ''),
+		}));
 };
 
 export const getReviewsCount = (reviews: any) => {

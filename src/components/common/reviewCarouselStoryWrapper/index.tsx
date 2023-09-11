@@ -5,6 +5,7 @@ import Modal from 'Components/common/modal';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getRandomImage } from 'Utils/reviewUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -91,7 +92,10 @@ export default function ReviewStoryWrapper({
 							content={content}
 							rating={rating}
 							customerName={nonCustomerName}
-							reviewerImgUrl={reviewerImageUrl ?? ''}
+							reviewerImgUrl={
+								reviewerImageUrl ??
+								getRandomImage(nonCustomerName || '')
+							}
 							reviewTime={reviewTime}
 							hideCarousel={hideCarousel}
 						/>
@@ -102,7 +106,10 @@ export default function ReviewStoryWrapper({
 							content={content}
 							rating={rating}
 							customerName={nonCustomerName}
-							reviewerImgUrl={reviewerImageUrl ?? ''}
+							reviewerImgUrl={
+								reviewerImageUrl ??
+								getRandomImage(nonCustomerName || '')
+							}
 							reviewTime={reviewTime}
 							hideCarousel={hideCarousel}
 						/>

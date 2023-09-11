@@ -14,6 +14,7 @@ import dayjs from 'Utils/dayjsUtil';
 import { onEnterKeyPress } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getRandomImage } from 'Utils/reviewUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReviewMedia } from 'ReduxTypes/review';
@@ -176,7 +177,9 @@ export default function ReviewElement({
 				rating={rating}
 				reviewMedias={reviewMedias}
 				content={reviewContent}
-				reviewerImageUrl={reviewerImageUrl}
+				reviewerImageUrl={
+					reviewerImageUrl ?? getRandomImage(nonCustomerName || '')
+				}
 				reviewTime={reviewTime}
 				reviewStoryRef={reviewStoryRef}
 			/>
@@ -187,7 +190,10 @@ export default function ReviewElement({
 						<Image
 							className='reviewer-image'
 							alt={nonCustomerName}
-							src={reviewerImageUrl ?? ''}
+							src={
+								reviewerImageUrl ??
+								getRandomImage(nonCustomerName || '')
+							}
 							width={isExpanded ? 36 : 48}
 							height={isExpanded ? 36 : 48}
 						/>

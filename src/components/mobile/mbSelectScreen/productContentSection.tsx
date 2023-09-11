@@ -324,7 +324,7 @@ export const ProductContentSection = forwardRef(
 						trackSectionClick={trackSectionClick}
 					/>
 				</Conditional>
-				<Conditional if={topUserReviews.length > 0}>
+				<Conditional if={topUserReviews && topUserReviews.length > 0}>
 					<div ref={reviewRef}>
 						<AccordionContentSection
 							heading={

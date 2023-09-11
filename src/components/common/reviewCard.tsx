@@ -5,6 +5,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
 
+import { getRandomImage } from 'Utils/reviewUtils';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -60,8 +61,10 @@ class ReviewCard extends React.PureComponent<Props> {
 						className='reviewer-image'
 						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						alt={nonCustomerName}
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-						src={reviewerImageUrl}
+						src={
+							reviewerImageUrl ??
+							getRandomImage(nonCustomerName || '')
+						}
 						width={45}
 						height={45}
 					/>

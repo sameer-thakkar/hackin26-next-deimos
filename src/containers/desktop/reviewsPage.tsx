@@ -154,7 +154,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 								</LSpan>
 							</ProductNav>
 
-							{this.userReviews.length > 0 ? (
+							{this.userReviews && this.userReviews.length > 0 ? (
 								<ReviewSection
 									params={params}
 									userReviews={this.userReviews}

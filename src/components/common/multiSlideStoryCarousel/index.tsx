@@ -206,7 +206,8 @@ const MultiSlideStoryCarousel = ({
 								key={`ms-rs-${index}`}
 								storyIndex={isActive ? currentStoryIndex : 0}
 								reviewerImgUrl={
-									reviewerImgUrl ?? getRandomImage(index)
+									reviewerImgUrl ??
+									getRandomImage(nonCustomerName)
 								}
 								content={
 									useTranslatedContent
