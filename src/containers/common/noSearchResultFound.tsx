@@ -4,13 +4,9 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import Conditional from 'Components/common/conditional';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import SearchHeader from 'Components/mobile/searchHeader';
-
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { DINO_LOTTIE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -59,25 +55,6 @@ const SearchListContainer = styled.div`
 	}
 `;
 
-const SearchedQueryHeading = styled.div`
-	width: 120rem;
-	margin: 2.4rem auto 0;
-
-	h2 {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)}
-		color: ${colors.GREY_DS.G2};
-		span.bold-text {
-			font-size: inherit;
-			font-weight: 500;
-		}
-	}
-
-	@media (max-width: 768px) {
-		width: 100%;
-		padding: 2rem;
-	}
-`;
-
 const NotFoundHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	margin-bottom: 0.8rem;
@@ -110,9 +87,14 @@ const LottieContainer = styled.div`
 	height: 30rem;
 `;
 
+const SearchPageWrapper = styled.div<{ $isMobile: boolean }>`
+	${({ $isMobile }) =>
+		$isMobile && getRemValuesForStyling({ 'margin-top': 16 })}
+`;
+
 const isDesktop = PlatformUtils.isDesktop();
 
-const NoSearchResultFound = ({ query, helmetFunctions }: any) => {
+const NoSearchResultFound = ({ helmetFunctions }: any) => {
 	const lottieContainerRef = useRef(null);
 
 	useEffect(() => {
@@ -128,19 +110,12 @@ const NoSearchResultFound = ({ query, helmetFunctions }: any) => {
 	}, []);
 
 	return (
-		<div className='search-page-wrapper'>
+		<SearchPageWrapper
+			$isMobile={!isDesktop}
+			className='search-page-wrapper'
+		>
 			<HelmetUtilities {...helmetFunctions} />
-
-			<Conditional if={!isDesktop}>
-				<SearchHeader searched={query} />
-			</Conditional>
 			<div className='no-results-found'>
-				<SearchedQueryHeading>
-					<LH2>
-						{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}{' '}
-						<LSpan className='bold-text'>{query}</LSpan>{' '}
-					</LH2>
-				</SearchedQueryHeading>
 				<SearchListContainer>
 					<LottieContainer ref={lottieContainerRef} />
 					<div>
@@ -160,7 +135,7 @@ const NoSearchResultFound = ({ query, helmetFunctions }: any) => {
 					</div>
 				</SearchListContainer>
 			</div>
-		</div>
+		</SearchPageWrapper>
 	);
 };
 

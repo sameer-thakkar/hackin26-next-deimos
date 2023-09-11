@@ -151,12 +151,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 		if (isFetching) return <PageLoader />;
 
 		if (!resultFound)
-			return (
-				<NoSearchResultFound
-					helmetFunctions={helmetFunctions}
-					query={query}
-				/>
-			);
+			return <NoSearchResultFound helmetFunctions={helmetFunctions} />;
 
 		return (
 			<div className='search-page-wrapper'>
