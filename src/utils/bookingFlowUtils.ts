@@ -1500,6 +1500,9 @@ export const checkComboUpsellTreatmentConditions = ({
 }: {
 	noTrack?: boolean;
 }) => {
+	return false;
+
+	// eslint-disable-next-line no-unreachable
 	const cookie = cookies.get();
 	const hsid = cookie[COOKIE.SANDBOX_ID];
 	const urgencyBannerObject = read('@UrgencyBanner') ?? {};
@@ -1530,6 +1533,9 @@ export const shouldShowComboUpsellScreen = (
 	tourGroupId: string,
 	tourId: string,
 ) => {
+	return false;
+
+	// eslint-disable-next-line no-unreachable
 	if (!tourGroupId) {
 		return false;
 	}
