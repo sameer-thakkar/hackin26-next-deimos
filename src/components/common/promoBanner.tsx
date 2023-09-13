@@ -56,18 +56,26 @@ const StyledPromoCodeStrip = styled.div<{ isComboSelectScreen?: boolean }>`
 	}
 `;
 
+type promoBannerType = {
+	bannerNotification: string;
+	isComboSelectScreen?: boolean;
+	onClickCloseBanner?: () => void;
+};
+
 const PromoBanner = ({
-	// @ts-expect-error TS(7031): Binding element 'bannerNotification' implicitly ha... Remove this comment to see the full error message
 	bannerNotification,
 	isComboSelectScreen = false,
-	// @ts-expect-error TS(7031): Binding element 'onClickCloseBanner' implicitly ha... Remove this comment to see the full error message
 	onClickCloseBanner,
-}) => {
+}: promoBannerType) => {
 	return (
 		<StyledPromoCodeStrip isComboSelectScreen={isComboSelectScreen}>
 			<SmileSvg className='smile-svg' />
 			<span className='promo-notification'>{bannerNotification}</span>
-			<CrossSvg className='cross-svg' onClick={onClickCloseBanner} />
+			<CrossSvg
+				className='cross-svg'
+				onClick={onClickCloseBanner}
+				aria-label='Close banner'
+			/>
 		</StyledPromoCodeStrip>
 	);
 };

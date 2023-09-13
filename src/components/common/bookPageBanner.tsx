@@ -120,15 +120,21 @@ const StyledBanner = styled.div<{
 		`};
 `;
 
+type BookPageBannerProps = {
+	id?: string;
+	markdown?: any;
+	showHeading?: boolean;
+	showPromoBanner?: boolean;
+	shouldClampText?: boolean;
+};
+
 const BookPageBanner = ({
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	id,
-	// @ts-expect-error TS(7031): Binding element 'markdown' implicitly has an 'any'... Remove this comment to see the full error message
 	markdown,
 	showHeading = true,
 	showPromoBanner = false,
 	shouldClampText = false,
-}) => {
+}: BookPageBannerProps) => {
 	const Markdown: any = ReactMarkdown;
 	const [clampText, setClampText] = React.useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = React.useState(false);
@@ -147,6 +153,7 @@ const BookPageBanner = ({
 	const isSingleItem = markdown
 		? markdown.replace(/ /g, '')?.indexOf('\n-') === -1
 		: false;
+
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}

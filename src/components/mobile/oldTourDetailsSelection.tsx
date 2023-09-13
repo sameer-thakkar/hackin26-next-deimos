@@ -319,7 +319,6 @@ const TourDetailsSelection = ({
 						</LSpan>
 					</TitleText>
 					{!!paxSelectionInfo && (
-						// @ts-expect-error TS(2741): Property 'id' is missing in type '{ markdown: any;... Remove this comment to see the full error message
 						<BookPageBanner
 							markdown={paxSelectionInfo}
 							showHeading={false}

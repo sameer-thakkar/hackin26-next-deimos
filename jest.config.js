@@ -9,6 +9,7 @@ const createJestConfig = nextJest({
 	// Provide the path to your Next.js app to load next.config.js and .env files in your test environment
 	dir: './',
 });
+
 module.exports = async () => ({
 	...(await createJestConfig(customJestConfig)()),
 	collectCoverage: true,
@@ -22,9 +23,13 @@ module.exports = async () => ({
 	setupFilesAfterEnv: [
 		'@testing-library/jest-dom/extend-expect',
 		'@testing-library/jest-dom',
+		'<rootDir>/tests/setup.ts',
+		'<rootDir>/tests/setupTranslation.ts',
 	],
 	moduleNameMapper: {
 		'\\.(scss|sass|css)$': 'identity-obj-proxy',
+		'\\.svg$': '<rootDir>/tests/svg.ts',
+		'\\Tests/helper$': '<rootDir>/tests/helper.tsx', // Resolve absolute path alias for renderWithUtil
 	},
 	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
 	testEnvironment: 'jsdom',

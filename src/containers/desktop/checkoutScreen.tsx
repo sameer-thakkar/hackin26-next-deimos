@@ -736,7 +736,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Conditional>
 
 				<Conditional if={!!paxSelectionInfo}>
-					{/* @ts-expect-error TS(2741): Property 'id' is missing in type '{ showHeading: f... Remove this comment to see the full error message */}
 					<BookPageBanner
 						showHeading={false}
 						markdown={paxSelectionInfo}

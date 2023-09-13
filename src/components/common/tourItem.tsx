@@ -415,18 +415,18 @@ const TourItemElements = ({
 	);
 };
 
-TourItemElements.PropTypes = {
+TourItemElements.propTypes = {
 	id: PropTypes.string,
 	tour: PropTypes.object,
 	inventory: PropTypes.object, // can be null also
-	isAvailable: PropTypes.bool.isRequired,
+	isAvailable: PropTypes.bool,
 	tourId: PropTypes.string.isRequired,
 	variantId: PropTypes.string.isRequired,
 	closestAvailable: PropTypes.object,
 	currency: PropTypes.object.isRequired,
 	onTourItemClick: PropTypes.func.isRequired,
 	selectedDate: PropTypes.string.isRequired,
-	selectedTime: PropTypes.string.isRequired,
+	selectedTime: PropTypes.string,
 	setClosestAvailableTime: PropTypes.func,
 	setClosestAvailableDate: PropTypes.func,
 	isSelected: PropTypes.bool,

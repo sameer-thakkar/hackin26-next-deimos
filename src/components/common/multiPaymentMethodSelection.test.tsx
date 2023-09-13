@@ -1,0 +1,159 @@
+import { useState } from 'react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import { supportedPaymentMethods } from 'Constants/mocks/booking';
+
+import MultiPaymentMethodSelection from './multiPaymentMethodSelection';
+
+jest.mock('@adyen/adyen-web', () => {});
+
+const renderCardDetails = () => <div>Card Input fields</div>;
+
+const Wrapper = ({ setFieldValue }: { setFieldValue: () => void }) => {
+	const [selectedPaymentMethod, setSelectedPaymentMethod] =
+		useState('GOOGLEPAY_CHECKOUT');
+
+	const onChange = (method: string) => setSelectedPaymentMethod(method);
+
+	return (
+		<MultiPaymentMethodSelection
+			supportedPaymentMethods={supportedPaymentMethods}
+			selectedPaymentMethod={selectedPaymentMethod}
+			customFieldValues={undefined}
+			onChange={onChange}
+			trackPaymentDetailsAdded={jest.fn()}
+			renderCardDetails={renderCardDetails}
+			setFieldValue={setFieldValue}
+		/>
+	);
+};
+
+describe('MultiPaymentMethodSelection', () => {
+	it('should successfully render the payment methods based on supportedPaymentMethods with no selected method', async () => {
+		const onChange = jest.fn();
+		const setFieldValue = jest.fn();
+
+		render(
+			<MultiPaymentMethodSelection
+				supportedPaymentMethods={supportedPaymentMethods}
+				selectedPaymentMethod={undefined}
+				customFieldValues={undefined}
+				onChange={onChange}
+				setFieldValue={setFieldValue}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderCardDetails={renderCardDetails}
+			/>,
+		);
+
+		expect(
+			screen.getByText('Select your payment option'),
+		).toBeInTheDocument();
+
+		expect(screen.getByText('4 options available')).toBeInTheDocument();
+		expect(screen.getByText('Google Pay')).toBeInTheDocument();
+		expect(screen.getByText('PayPal')).toBeInTheDocument();
+		expect(screen.getByText('Credit or Debit Card')).toBeInTheDocument();
+		expect(screen.getByText('iDEAL')).toBeInTheDocument();
+
+		expect(screen.queryAllByLabelText(/^selected/).length).toEqual(0);
+		expect(screen.getAllByLabelText(/unselected/).length).toEqual(4);
+
+		await userEvent.click(screen.getByText('PayPal'));
+
+		expect(onChange).toBeCalledWith('PAYPAL_CHECKOUT');
+	});
+
+	it('should render default selected and method change successfully', async () => {
+		const setFieldValue = jest.fn();
+
+		render(<Wrapper setFieldValue={setFieldValue} />);
+
+		expect(
+			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
+		).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText('unselected - CARD')).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - IDEAL_CHECKOUT'),
+		).toBeInTheDocument();
+
+		await userEvent.click(screen.getByText('PayPal'));
+
+		expect(
+			screen.getByLabelText('selected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+
+		await userEvent.click(screen.getByText('Credit or Debit Card'));
+
+		expect(screen.getByLabelText('selected - CARD')).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(screen.getByText('Card Input fields')).toBeInTheDocument();
+
+		await userEvent.click(screen.getByText('iDEAL'));
+
+		expect(screen.queryByText('Card Input fields')).not.toBeInTheDocument();
+		expect(screen.getByText('Issuer Name')).toBeInTheDocument();
+		const selectText = screen.getByText('Select an Option');
+
+		await userEvent.click(selectText);
+
+		expect(screen.getByText('Nederland-ABN AMRO')).toBeInTheDocument();
+		expect(screen.getByText('Nederland-ABN AMRO')).toBeInTheDocument();
+
+		await userEvent.click(screen.getByText('Nederland-ABN AMRO'));
+
+		expect(setFieldValue).toBeCalledWith(
+			'IDEAL_CHECKOUT',
+			'bic',
+			'ABNANL2A',
+		);
+	});
+
+	it('should render the payment method in order', () => {
+		const onChange = jest.fn();
+		const setFieldValue = jest.fn();
+
+		render(
+			<MultiPaymentMethodSelection
+				supportedPaymentMethods={supportedPaymentMethods.reverse()}
+				selectedPaymentMethod={undefined}
+				customFieldValues={undefined}
+				onChange={onChange}
+				setFieldValue={setFieldValue}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderCardDetails={renderCardDetails}
+			/>,
+		);
+
+		const ideal = screen.getByText('iDEAL');
+		const creditCard = screen.getByText('Credit or Debit Card');
+		const paypal = screen.getByText('PayPal');
+		const gpay = screen.getByText('Google Pay');
+		expect(supportedPaymentMethods.reverse()).toEqual(
+			supportedPaymentMethods.reverse(),
+		);
+
+		// https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition
+		// 4 represent el is postioned before - 2 positioned after
+		expect(ideal.compareDocumentPosition(creditCard)).toBe(4);
+		expect(ideal.compareDocumentPosition(paypal)).toBe(4);
+		expect(ideal.compareDocumentPosition(gpay)).toBe(4);
+
+		expect(creditCard.compareDocumentPosition(ideal)).toBe(2);
+		expect(creditCard.compareDocumentPosition(paypal)).toBe(4);
+		expect(creditCard.compareDocumentPosition(gpay)).toBe(4);
+
+		expect(paypal.compareDocumentPosition(ideal)).toBe(2);
+		expect(paypal.compareDocumentPosition(creditCard)).toBe(2);
+		expect(paypal.compareDocumentPosition(gpay)).toBe(4);
+
+		expect(gpay.compareDocumentPosition(ideal)).toBe(2);
+		expect(gpay.compareDocumentPosition(creditCard)).toBe(2);
+		expect(gpay.compareDocumentPosition(paypal)).toBe(2);
+	});
+});

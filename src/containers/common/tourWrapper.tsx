@@ -346,21 +346,25 @@ const TourWrapper = ({
 		// For single tour
 		if (tourList.length === 1) {
 			const item = tourList[0];
-			return item.isAvailable ? (
-				<div className='checkout-button-single-tour'>
-					<Button
-						// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
-						onClick={() => onCheckoutClick(item.id, item.variantId)}
-						styleClassName='tour-select-button'
-					>
-						{strings.CMN_NEXT}
-					</Button>
-				</div>
-			) : (
-				<div>
-					<span>Item not available</span>
-				</div>
-			);
+			return [
+				item.isAvailable ? (
+					<div className='checkout-button-single-tour'>
+						<Button
+							onClick={() =>
+								// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
+								onCheckoutClick(item.id, item.variantId)
+							}
+							styleClassName='tour-select-button'
+						>
+							{strings.CMN_NEXT}
+						</Button>
+					</div>
+				) : (
+					<div>
+						<span>Item not available</span>
+					</div>
+				),
+			];
 		}
 		// For multi tour case
 		const { currency } = pricing;

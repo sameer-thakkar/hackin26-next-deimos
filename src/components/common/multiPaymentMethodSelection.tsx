@@ -335,9 +335,13 @@ const MultiPaymentMethodSelection = ({
 								<div className='card-content'>
 									<div className='radio-button'>
 										{isSelected ? (
-											<RadioButtonSelected />
+											<RadioButtonSelected
+												aria-label={`selected - ${paymentMethod}`}
+											/>
 										) : (
-											<RadioButtonUnselected />
+											<RadioButtonUnselected
+												aria-label={`unselected - ${paymentMethod}`}
+											/>
 										)}
 									</div>
 									<div className='text-content'>

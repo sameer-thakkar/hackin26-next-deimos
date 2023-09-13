@@ -234,7 +234,7 @@ const BottomBarElements = ({
 	);
 };
 
-BottomBarElements.PropTypes = {
+BottomBarElements.propTypes = {
 	id: PropTypes.string,
 	booking: PropTypes.object,
 	pricing: PropTypes.object,

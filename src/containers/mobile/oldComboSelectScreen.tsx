@@ -191,7 +191,6 @@ const ComboSelectScreen = ({
 			{(currentStep === 1 || currentStep === startingStep) &&
 				currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
 				hasBookPageInstructions && (
-					// @ts-expect-error TS(2741): Property 'id' is missing in type '{ shouldClampTex... Remove this comment to see the full error message
 					<BookPageBanner
 						shouldClampText
 						markdown={bookPageInstructions}

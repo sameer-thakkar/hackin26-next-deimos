@@ -23,6 +23,7 @@
 		"prepare": "husky install",
 		"lint": "next lint",
 		"test": "jest",
+		"test:watch": "jest --watch --collectCoverageFrom= --coverageReporters=text",
 		"test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
 		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx ."
 	},
@@ -174,6 +175,7 @@
 		"jest-environment-jsdom": "^29.5.0",
 		"jscodeshift": "^0.13.1",
 		"lint-staged": "^12.3.7",
+		"next-router-mock": "^0.9.7",
 		"prettier": "^2.6.1",
 		"purify-css": "^1.2.5",
 		"raw-loader": "^4.0.2",
