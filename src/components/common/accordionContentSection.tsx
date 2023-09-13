@@ -76,6 +76,7 @@ const HtmlContentWrapper = styled.div`
 		color: ${colors.GREY['44']};
 		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 
+		h4,
 		h3,
 		h2 {
 			font-family: ${fonts.HALYARD.DISPLAY};
@@ -179,6 +180,7 @@ const HtmlContentWrapper = styled.div`
 				margin-bottom: 1.2rem;
 			}
 
+			h4,
 			h3,
 			h2,
 			strong {
