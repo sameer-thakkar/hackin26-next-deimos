@@ -1,12 +1,7 @@
 import React from 'react';
-import { BaseRouter } from 'next/dist/shared/lib/router/router';
-import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { Button, getFontDetailsByLabel } from '@headout/aer';
-
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { TickSvg } from 'Assets/svg/productPage';
 
@@ -18,15 +13,20 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import PriceBlock, { SavedTag, StyledPriceBlock } from './priceBlock';
+import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
-const VariantCardWrapper = styled.div<{ selected?: boolean }>`
+const VariantCardWrapper = styled.div<{
+	selected?: boolean;
+	desktopCardWidth?: number;
+	cardMargin?: number;
+}>`
 	display: grid;
 	grid-template-rows: repeat(3, max-content) auto;
 	grid-template-columns: 1fr auto;
 	grid-template-areas: 'name name' 'from-price select' 'price select' 'desc desc';
-	width: ${props => (props as any).desktopCardWidth || 26}rem;
-	min-width: ${props => (props as any).desktopCardWidth || 26}rem;
-	background: #ffffff;
+	width: ${props => props.desktopCardWidth || 26}rem;
+	min-width: ${props => props.desktopCardWidth || 26}rem;
+	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 7px;
 	cursor: ${({ selected }) => (selected ? 'initial' : 'pointer')};
@@ -43,15 +43,6 @@ const Name = styled.div`
 
 	.name-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	}
-`;
-
-const From = styled.div`
-	grid-area: from-price;
-	margin-left: 1.6rem;
-	align-self: end;
-
-	.from-text {
 	}
 `;
 
@@ -122,19 +113,6 @@ const Description = styled.div`
 	}
 `;
 
-const formatDescription = (desc: any) =>
-	desc?.includes('- ') ? (
-		<ul className='desc-list'>
-			{desc.split('- ').map((line: any) => (
-				<Conditional key={line} if={line}>
-					<li className='desc-text'>{line}</li>
-				</Conditional>
-			))}
-		</ul>
-	) : (
-		<LSpan className='desc-text'>{desc}</LSpan>
-	);
-
 type VariantCardProps = {
 	variantId: string;
 	handleClick: (...args: any[]) => any;
@@ -144,7 +122,6 @@ type VariantCardProps = {
 	desktopCardWidth: number;
 	cardMargin: number;
 	selected: boolean;
-	router: BaseRouter;
 };
 
 const VariantCard = ({
@@ -155,47 +132,40 @@ const VariantCard = ({
 	desc,
 	desktopCardWidth,
 	cardMargin,
-	router,
 	listingPrice,
-}: VariantCardProps) => {
-	const {
-		query: { id },
-	} = router;
+}: VariantCardProps) => (
+	<VariantCardWrapper
+		className='variant-card'
+		desktopCardWidth={desktopCardWidth}
+		cardMargin={cardMargin}
+		onClick={() => handleClick(variantId)}
+		selected={selected}
+	>
+		<Name>
+			<span className='name-text'>{name}</span>
+		</Name>
+		<Price>
+			<PriceBlock
+				listingPrice={listingPrice}
+				showSavings
+				saveStringOverride={strings.SAVE_PERCENT}
+			/>
+		</Price>
+		<ButtonWrapper>
+			<Button
+				color='purps'
+				variant={!selected ? 'secondary' : 'tertiary'}
+				size='small'
+				text={capitalizeFirstLetter(
+					!selected && strings.CMN_SELECT.toLowerCase(),
+				)}
+				icon={selected && <TickSvg className='tick-svg' />}
+			/>
+		</ButtonWrapper>
+		<Description>
+			<ReactMarkdownRenderer markdown={desc} />
+		</Description>
+	</VariantCardWrapper>
+);
 
-	return (
-		<VariantCardWrapper
-			className='variant-card'
-			// @ts-expect-error TS(2769): No overload matches this call.
-			desktopCardWidth={desktopCardWidth}
-			cardMargin={cardMargin}
-			onClick={() => handleClick(variantId)}
-			selected={selected}
-		>
-			<Name>
-				<span className='name-text'>{name}</span>
-			</Name>
-			<Price>
-				<PriceBlock
-					listingPrice={listingPrice}
-					showSavings
-					saveStringOverride={strings.SAVE_PERCENT}
-				/>
-			</Price>
-			<ButtonWrapper>
-				<Button
-					color='purps'
-					variant={!selected ? 'secondary' : 'tertiary'}
-					size='small'
-					text={capitalizeFirstLetter(
-						!selected && strings.CMN_SELECT.toLowerCase(),
-					)}
-					icon={selected && <TickSvg className='tick-svg' />}
-				/>
-			</ButtonWrapper>
-			<Description>{formatDescription(desc)}</Description>
-		</VariantCardWrapper>
-	);
-};
-
-// @ts-expect-error TS(2345): Argument of type '({ variantId, handleClick, selec... Remove this comment to see the full error message
-export default withRouter(VariantCard);
+export default VariantCard;

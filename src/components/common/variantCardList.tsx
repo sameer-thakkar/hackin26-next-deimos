@@ -76,10 +76,8 @@ const VariantCardList = ({
 		if (!listingPrice) return null;
 		return (
 			<VariantCard
-				// @ts-expect-error TS(2322): Type '{ variantId: any; key: any; handleClick: (id... Remove this comment to see the full error message
 				variantId={id}
 				key={id}
-				// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
 				handleClick={id => selectVariant(id)}
 				name={name}
 				desc={variantInfo}
