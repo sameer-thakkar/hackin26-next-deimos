@@ -27,8 +27,6 @@ type BookingItineraryCardPropsType = {
 	onBookNowClick: () => void;
 	bookingStatus: string;
 	bookButtonLockStatus: boolean;
-	checkboxState: boolean;
-	onCheckboxToggle: () => void;
 	bookButtonText: string;
 	paymentMethod: string;
 	minNumberofPax: number;
@@ -51,8 +49,6 @@ const Container = styled.div`
 
 const BookingItineraryCard = ({
 	seatNumbers,
-	checkboxState,
-	onCheckboxToggle,
 	onBookNowClick,
 	bookButtonLockStatus,
 	bookButtonText,
@@ -107,8 +103,6 @@ const BookingItineraryCard = ({
 				<Summary
 					hidePricingBlock={hidePricingBlock}
 					hasFeeDiscountSection={hasFeeDiscountSection}
-					onCheckboxToggle={onCheckboxToggle}
-					subscribed={checkboxState}
 					onBookNowClick={onBookNowClick}
 					bookButtonLockStatus={bookButtonLockStatus}
 					bookButtonText={bookButtonText}

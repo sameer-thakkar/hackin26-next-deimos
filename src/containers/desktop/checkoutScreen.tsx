@@ -1275,8 +1275,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									onBookNowClick={this.onBookNowClick}
 									bookingStatus={this.getBookingStatus()}
 									bookButtonLockStatus={this.getBookButtonLockStatus()}
-									checkboxState={!userSubscribed}
-									onCheckboxToggle={this.onCheckboxToggle}
 									bookButtonText={bookButtonText}
 									paymentMethod={
 										paymentMethod as unknown as string

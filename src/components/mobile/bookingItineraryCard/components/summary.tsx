@@ -54,8 +54,8 @@ export const Summary = ({
 						<LP className='block'>
 							{strings.formatString(
 								strings.CP_BILLABLE.DESCRIPTION,
-								<b>{currency?.code}</b>,
-								<b>{billableCurrency?.code}</b>,
+								<b>{`${currency?.currencyName} (${currency?.code})`}</b>,
+								<b>{`${billableCurrency?.currencyName} (${billableCurrency?.code})`}</b>,
 							)}
 						</LP>
 					}

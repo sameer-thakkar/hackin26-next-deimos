@@ -399,8 +399,6 @@ const ComboSelectScreen = ({
 							isOnSelectPage
 							bookingStatus={''}
 							bookButtonLockStatus={false}
-							checkboxState={false}
-							onCheckboxToggle={() => {}}
 							paymentMethod={''}
 							minNumberofPax={0}
 							showPriceChangeStrip={false}

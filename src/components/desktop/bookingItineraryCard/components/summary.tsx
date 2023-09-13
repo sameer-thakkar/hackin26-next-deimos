@@ -5,7 +5,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import TermsSection from 'Containers/common/termsSection';
 
-import Checkbox from 'Components/common/checkbox';
 import Conditional from 'Components/common/conditional';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
@@ -14,12 +13,9 @@ import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithToolt
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
-import { trackEvent } from 'Utils/analytics';
-import { isWhatsAppUser } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	CREDITS_TERMS_AND_CONDITIONS_LINK,
 	PAGE_TYPE,
@@ -53,25 +49,6 @@ const FlexLayout = styled.div`
 const ColumnLayoutWithGap = styled(FlexLayout)`
 	flex-direction: column;
 	gap: 1.6rem;
-`;
-
-const UserSubscriptionLayout = styled(ColumnLayoutWithGap)`
-	gap: 1.2rem;
-
-	& div:last-child {
-		margin-top: 0;
-	}
-
-	& .checkbox {
-		${getRemValuesForStyling({
-			width: 16,
-			height: 16,
-			padding: 2,
-			'margin-right': 8,
-		})}
-		border: 1px solid ${colors.GREY.E2};
-		background-color: ${colors.WHITE};
-	}
 `;
 
 const Spacing = styled.div`
@@ -116,25 +93,13 @@ const LivePricingContainer = styled.div<{
 	}
 `;
 
-const Separator = styled.div<{ $removeBorder?: boolean }>`
-	${({ $removeBorder }) =>
-		getRemValuesForStyling({
-			'margin-top': $removeBorder ? 0 : 16,
-			'margin-bottom': $removeBorder ? 20 : 16,
-		})}
-
-	${({ $removeBorder }) =>
-		!$removeBorder && `border-top: 1px solid ${colors.GREY_DS.G6}`}
-`;
-
-const Typography = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	color: ${colors.GREY['66']};
+const BottomSpacing = styled.div`
+	${getRemValuesForStyling({
+		'margin-bottom': 20,
+	})}
 `;
 
 export const Summary = ({
-	subscribed,
-	onCheckboxToggle,
 	onBookNowClick,
 	bookButtonLockStatus,
 	bookButtonText,
@@ -148,8 +113,6 @@ export const Summary = ({
 	hidePricingBlock = false,
 	livePricingSupported,
 }: {
-	subscribed: boolean;
-	onCheckboxToggle: () => void;
 	onBookNowClick: () => void;
 	bookButtonLockStatus: boolean;
 	bookButtonText: string;
@@ -172,21 +135,10 @@ export const Summary = ({
 	const { priceAsString, billableCurrency, currency, breakup } =
 		useBreakupContext();
 
-	const { showUserSubscriptionCheckbox, showTermsSection, userCountryCode } =
-		useTermsAndConditionContext();
+	const { showTermsSection } = useTermsAndConditionContext();
 
 	const [isLivePricingDisclaimerVisible, toggleLivePricingDisclaimer] =
 		useState(false);
-
-	const onCheckboxToggleHander = () => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.OFFER_OPT_OUT,
-			Toggle: !subscribed,
-			Position: ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.ITINERARY_CARD,
-		});
-
-		onCheckboxToggle?.();
-	};
 
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
 		PAGE_TYPE.CHECKOUT,
@@ -207,8 +159,8 @@ export const Summary = ({
 								<LP className='block'>
 									{strings.formatString(
 										strings.CP_BILLABLE.DESCRIPTION,
-										<b>{currency?.code}</b>,
-										<b>{billableCurrency?.code}</b>,
+										<b>{`${currency?.currencyName} (${currency?.code})`}</b>,
+										<b>{`${billableCurrency?.currencyName} (${billableCurrency?.code})`}</b>,
 									)}
 								</LP>
 							}
@@ -243,30 +195,10 @@ export const Summary = ({
 							onLivePricingChange={toggleLivePricingDisclaimer}
 						/>
 					</LivePricingContainer>
-					<Separator $removeBorder={isOnSelectPage} />
+					<BottomSpacing />
 				</RenderOneOf>
 			</Conditional>
 			<ColumnLayoutWithGap>
-				<Conditional
-					if={showUserSubscriptionCheckbox && !isOnSelectPage}
-				>
-					<UserSubscriptionLayout>
-						<Typography>
-							{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
-						</Typography>
-						<button onClick={onCheckboxToggleHander}>
-							<Checkbox checked={subscribed}>
-								<Typography>
-									{isWhatsAppUser(userCountryCode)
-										? strings.CHECKOUT_PAGE
-												.UNSUB_CHECKBOX_TEXT.WHATSAPP
-										: strings.CHECKOUT_PAGE
-												.UNSUB_CHECKBOX_TEXT.DEFAULT}
-								</Typography>
-							</Checkbox>
-						</button>
-					</UserSubscriptionLayout>
-				</Conditional>
 				<CheckoutBookButton
 					lang={lang}
 					bookingStatus={bookingStatus}
