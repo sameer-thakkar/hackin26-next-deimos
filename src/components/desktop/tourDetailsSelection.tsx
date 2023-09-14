@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
@@ -124,6 +124,13 @@ const TourDetailsSelection = ({
 	const showLoader =
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
 	const tourDateNotSelected = unchosenTourDateIndexes.includes(tourIndex);
+
+	const scrollToSelectedTour = useCallback(() => {
+		scrollRef?.current[tourIndex]?.scrollIntoView({
+			behavior: 'smooth',
+		});
+	}, [scrollRef, tourIndex]);
+
 	return (
 		<TourDetailsWrapper
 			ref={element => (scrollRef.current[tourIndex] = element)}
@@ -149,6 +156,7 @@ const TourDetailsSelection = ({
 					tourId={tourId}
 					pricing={pricing}
 					tourIndex={tourIndex}
+					scrollToSelectionBlock={scrollToSelectedTour}
 				/>
 
 				<Conditional if={!(isSingleDate && isSingleTime)}>

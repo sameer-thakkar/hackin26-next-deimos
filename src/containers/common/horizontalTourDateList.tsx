@@ -172,6 +172,7 @@ type HorizontalTourDateListProps = {
 	isCalendarOpen?: boolean;
 	cookies: any;
 	tourIndex: number;
+	scrollToSelectionBlock?: () => void;
 };
 
 class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps> {
@@ -300,6 +301,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		const { inventoryMap } = inventoryData;
 		const { tourIds } = pricing;
 		if (inventoryMap?.[date]) {
+			this.props.scrollToSelectionBlock?.();
 			if (changeQuery) this.trackDateSelected({ id, date, tourId });
 			changeTourDate(
 				{ id, date, tourId, tourIds, defaultSelection },
@@ -447,12 +449,24 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		return sortedInventoryDates?.[0];
 	}
 
+	onTourDateChange = (
+		arg1: {
+			id?: string;
+			date?: string;
+			tourId?: string;
+			defaultSelection?: boolean;
+		},
+		arg2: boolean,
+	) => {
+		this.props.scrollToSelectionBlock?.();
+		this.props.changeTourDate(arg1, arg2);
+	};
+
 	render() {
 		const {
 			id,
 			isCalendarOpen,
 			onClose,
-			changeTourDate,
 			tourId,
 			selectedTourDate,
 			inventoryData,
@@ -477,7 +491,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 						onClose={onClose}
 						trackDateSelected={this.trackDateSelected}
 						tourId={tourId}
-						changeTourDate={changeTourDate}
+						changeTourDate={this.onTourDateChange}
 						selectedTourDate={selectedTourDate}
 					/>
 				</Conditional>
