@@ -185,6 +185,10 @@ const externalRewrites = [
 		destination: 'https://headout.framer.website/careers-ho',
 	},
 	{
+		source: '/about-us/',
+		destination: 'https://headout.framer.website/about-ho',
+	},
+	{
 		source: '/press/',
 		destination: 'https://headout.framer.website/press-ho',
 	},
