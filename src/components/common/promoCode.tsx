@@ -104,6 +104,15 @@ const PromocodeContainer = styled.div`
 	}
 `;
 
+const PromoCodeContent = styled.div`
+	margin-top: 3.2rem;
+	margin-bottom: 0.8rem;
+
+	@media (max-width: 768px) {
+		margin-top: 2.4rem;
+	}
+`;
+
 const PromoCodeText = styled.div`
 	&& .error-msg {
 		text-decoration: none;
@@ -397,27 +406,29 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	showPromoInputText = () => (
-		<Container tailwind='mt-4 mb-1' align='center'>
-			<PromoCodeText
-				onClick={this.showPromoCode}
-				style={{ cursor: 'pointer', display: 'flex' }}
-			>
-				<ContainerItem style={{ marginTop: 3 }}>
-					<PromoSvg className='w-2 h-2 mb-.25' />
-				</ContainerItem>
-				<ContainerItem tailwind='promo-label'>
-					{this.props.customPromoHeading ?? (
-						<Text
-							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
-							color={colors.GREEN_3}
-							className='block'
-						>
-							{strings.CPPC_HAVE_COUPON}
-						</Text>
-					)}
-				</ContainerItem>
-			</PromoCodeText>
-		</Container>
+		<PromoCodeContent>
+			<Container align='center'>
+				<PromoCodeText
+					onClick={this.showPromoCode}
+					style={{ cursor: 'pointer', display: 'flex' }}
+				>
+					<ContainerItem style={{ marginTop: 3 }}>
+						<PromoSvg className='w-2 h-2 mb-.25' />
+					</ContainerItem>
+					<ContainerItem tailwind='promo-label'>
+						{this.props.customPromoHeading ?? (
+							<Text
+								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+								color={colors.GREEN_3}
+								className='block'
+							>
+								{strings.CPPC_HAVE_COUPON}
+							</Text>
+						)}
+					</ContainerItem>
+				</PromoCodeText>
+			</Container>
+		</PromoCodeContent>
 	);
 
 	handleSignInButtonClick = () => {

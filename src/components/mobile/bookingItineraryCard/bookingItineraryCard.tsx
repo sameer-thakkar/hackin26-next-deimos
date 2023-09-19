@@ -113,7 +113,7 @@ const TimerWrapper = styled.div`
 
 const PromoCodeLayout = styled.div`
 	${getRemValuesForStyling({
-		'margin-top': 32,
+		'margin-top': 24,
 		'margin-left': 24,
 		'margin-right': 24,
 		'padding-bottom': 16,

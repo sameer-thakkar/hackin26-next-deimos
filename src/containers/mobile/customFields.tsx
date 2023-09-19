@@ -70,7 +70,7 @@ hence putting arbitrary value in autoComplete attr of each input field, so chrom
 const RANDOM_STR = 'disable-autocomplete';
 
 const CustomFieldsWrapper = styled.div`
-	padding-top: 2rem;
+	padding-top: 0;
 `;
 
 const SectionHeading = styled.div`
@@ -91,7 +91,7 @@ const SectionSubtext = styled.div`
 `;
 
 const GuestTitle = styled.div`
-	margin: 3.2rem 0;
+	margin: 2.4rem 0;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 `;
@@ -980,7 +980,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		if (!userFields) return null;
 
 		return (
-			<Container tailwind='mr-3 mt-6 ml-3 flex-col'>
+			<Container tailwind='mr-3 mt-2 ml-3 flex-col'>
 				<HeadingBlock>
 					<SectionHeading id='user-details-title'>
 						{strings.CPUD_YOUR_DETAILS}

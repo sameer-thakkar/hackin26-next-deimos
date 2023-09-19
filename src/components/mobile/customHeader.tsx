@@ -41,6 +41,7 @@ const CustomHeaderContainer = styled.div<{
 	.header-component-wrapper {
 		display: flex;
 		width: 100%;
+		margin-right: 2rem;
 		justify-content: center;
 	}
 `;
