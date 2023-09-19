@@ -1,7 +1,6 @@
 # ignore all hidden files
 .*
 
-ci/
 codemod/
 tests/
 
