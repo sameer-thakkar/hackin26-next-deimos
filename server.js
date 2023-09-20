@@ -139,14 +139,19 @@ app.prepare().then(() => {
 
 	server.use((req, res, next) => {
 		const originalEnd = res.end;
+		const originalSetHeader = res.setHeader.bind(res);
+		const isBotHeader = req.headers['x-bot'] === 'true';
+		const isBotQuery = typeof req.query.bot !== 'undefined';
+		const isBot = isBotQuery || isBotHeader;
+		const isCollectionPage = /-c-\d+/.test(req.path);
+		const isExperiencePage = /-e-\d+/.test(req.path);
+
+		if (!isBot) return next();
+
 		res.end = function (data, encoding) {
-			const isBot = req.headers['x-bot'] === 'true';
-			const isBotQuery = typeof req.query.bot !== 'undefined';
-			const isCollectionPage = /-c-\d+/.test(req.path);
-			const isExperiencePage = /-e-\d+/.test(req.path);
 			if (
 				(isCollectionPage || isExperiencePage) &&
-				(isBot || isBotQuery) &&
+				isBot &&
 				res.getHeader('content-type')?.includes('text/html')
 			) {
 				const modifiedData = removeScripts(data);
@@ -155,6 +160,19 @@ app.prepare().then(() => {
 			}
 			originalEnd.call(res, data, encoding);
 		};
+
+		res.setHeader = function (name, value) {
+			/**
+			 * Cookies generate Cache Keys, Bots anyways discards these
+			 * but our CDN will still make copies of different cookie value combination
+			 * removing helps improve the CDN Hit ratio for bots.
+			 */
+			if (isBot && name.toLowerCase() === 'set-cookie') {
+				return;
+			}
+			originalSetHeader(name, value);
+		};
+
 		next();
 	});
 
