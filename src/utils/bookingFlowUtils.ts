@@ -40,13 +40,20 @@ import {
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
-import { getCurrencyCodesList, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCurrencyCodesList,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCouponCodeFromUrl,
 	getQueryFromURLByName,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
+
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -885,6 +892,16 @@ export const getCorrectRouteToBookingFlow = (
 	};
 };
 
+export const setCheckoutPageInfo = async (store: any, id: number) => {
+	const booking = getBooking(store.getState(), id);
+	const pricing = getPricing(store.getState(), id);
+	const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+		booking,
+		pricing,
+	});
+	await store.dispatch(fetchCheckoutMetadata(checkoutMetadataRequestObject));
+};
+
 export const hasValidCurrencyCode = ({
 	state,
 	currency,
@@ -1451,7 +1468,6 @@ export const getCheckoutMetadataRequestObject = ({ booking, pricing }: any) => {
 	} = booking;
 	const comboSelections = booking?.comboSelections ?? {};
 	const requestArray = [];
-
 	if (isComboVariant(pricing, selectedVariantId)) {
 		Object.keys(comboSelections).forEach(tourId => {
 			const { selectedTourDate, selectedTourTime } =

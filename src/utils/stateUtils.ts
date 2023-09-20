@@ -576,7 +576,9 @@ export const getCalendarInventories = (
 		: state?.calendarInvsStore?.byProductId?.[`${productId}`];
 };
 
-export const getFirstAvailableDateForAllTours = (state: any) => {
+export const getFirstAvailableDateForAllTours = (
+	state: any,
+): Record<string, any> => {
 	return Object.entries(state?.calendarInvsStore?.byTourId).reduce(
 		(acc, [tourId, inventories]) => {
 			// @ts-expect-error TS(2339): Property 'sortedInventoryDates' does not exist on ... Remove this comment to see the full error message

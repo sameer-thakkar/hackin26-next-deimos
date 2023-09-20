@@ -12,7 +12,7 @@ import {
 } from 'Actions/checkoutMetadata';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-interface TTourIdRequestTypes {
+export interface TTourIdRequestTypes {
 	tourId: number;
 	date: string;
 	time: string;
@@ -30,7 +30,6 @@ export const fetchCheckoutMetadata =
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v1/checkout-page-info`;
-
 		// Prevent any "Malformed request" i.e. request without any of - tourId, date or time.
 		if (
 			!requestArray.length ||

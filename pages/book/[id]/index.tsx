@@ -33,6 +33,7 @@ import {
 	isComboVariant,
 	isComboVariantFromProduct,
 	isTourGroupOpenDated,
+	setCheckoutPageInfo,
 } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
@@ -77,6 +78,10 @@ import {
 } from 'Utils/urlUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
+import {
+	fetchCheckoutMetadata,
+	TTourIdRequestTypes,
+} from 'Thunks/checkoutMetadata';
 import { fetchCities } from 'Thunks/city';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
@@ -554,6 +559,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			pricing,
 			time: firstTime,
 		});
+		if (isCheckoutPage) {
+			await setCheckoutPageInfo(store, id);
+		}
 		onVariantChange({ id, variantId: selectedVariantId });
 	}
 
@@ -613,8 +621,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				);
 				const selectedDate = isValidTourDateInUrl
 					? tourDateFromUrl
-					: // @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-					  tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store if no date selected.
+					: tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store if no date selected.
 				const dateRange = getDateWeekRange({
 					selectedDate,
 					sortedInventoryDates,
@@ -721,6 +728,30 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				...tourSelectionQuery,
 			};
 		});
+		// For combo's date and time is selected at client side and is not always available in url
+		// hence setCheckoutPageInfo cannot be directly used
+		const checkoutMetaData: Array<TTourIdRequestTypes> = tourIds.map(
+			(tourId: any) => {
+				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
+				const date = hasValidTourDate(pricing, tourDateFromUrl)
+					? tourDateFromUrl
+					: tourFirstAvailabilityDateMap[tourId];
+				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
+				const time = hasValidTime(pricing, date, tourTimeFromUrl)
+					? tourTimeFromUrl
+					: pricing.inventoryMapByTourDate[tourId][date][0].startTime;
+				return {
+					tourId,
+					date,
+					time,
+				};
+			},
+		);
+		const metaDatarequest = {
+			id: id as string,
+			requestArray: checkoutMetaData,
+		};
+		await store.dispatch(fetchCheckoutMetadata(metaDatarequest));
 		calculatedLocationFromQuery = getBookingFlowRoutes({
 			id,
 			lang,
@@ -922,6 +953,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						tourId: tourIdFromUrl,
 						time,
 					});
+					if (isCheckoutPage) {
+						await setCheckoutPageInfo(store, id);
+					}
 					const people = getValidPax(
 						pricing,
 						dateFromUrl,
@@ -1079,6 +1113,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						tourId: tourIdFromUrl,
 						time,
 					});
+					if (isCheckoutPage) {
+						await setCheckoutPageInfo(store, id);
+					}
 					const people = getValidPax(
 						pricing,
 						dateFromUrl,
@@ -1223,6 +1260,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			product,
 			deviceType,
 		);
+	}
+	if (isCheckoutPage) {
+		await setCheckoutPageInfo(store, id);
 	}
 	return {
 		helmetFunctions,
