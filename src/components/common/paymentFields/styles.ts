@@ -52,6 +52,10 @@ export const FieldWrapper = styled.div<{
 	padding-right: 2.4rem;
 
 	input {
+		::placeholder {
+			color: ${colors.GREY_DS.G3} !important;
+		}
+
 		// iframe fields are unable to use custom fonts, matching this field with the iframe fields
 		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
 			Helvetica, Arial, sans-serif !important;
@@ -80,7 +84,7 @@ export const InputField = styled.div<{
 	border: 1px solid
 		${({ $active, $invalid }: any) =>
 			$invalid
-				? colors.PINK
+				? colors.DARK_PINK
 				: $active
 				? colors.GREY_DS.G2
 				: colors.GREY_DS.G6};
@@ -121,7 +125,7 @@ export const customAdyenStyles = {
 			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
 	},
 	placeholder: {
-		color: colors.GREY_DS.G5,
+		color: colors.GREY_DS.G3,
 	},
 };
 
@@ -141,7 +145,7 @@ export const customCheckoutStyles = {
 	},
 	placeholder: {
 		base: {
-			color: colors.GREY_DS.G5,
+			color: colors.GREY_DS.G3,
 		},
 	},
 	autofill: {

@@ -40,9 +40,8 @@ type BookingItineraryCardPropsType = {
 const Container = styled.div`
 	position: relative;
 	background: #fff;
-	border: 1px solid ${colors.GREY_DS.G7};
+	border: 1px solid ${colors.GREY_DS.G6};
 	border-radius: 12px;
-	box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.06);
 	display: flex;
 	flex-direction: column;
 `;

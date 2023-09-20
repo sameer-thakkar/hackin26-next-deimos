@@ -423,6 +423,7 @@ export const ZH_HANT = {
 		DEFAULT: '若有任何更新，我們可能會與您取得聯繫',
 		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: '請輸入一個有效的電話號碼',
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即將售罄',

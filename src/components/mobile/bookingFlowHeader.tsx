@@ -23,8 +23,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const HeaderTitle = styled.div`
+const HeaderTitle = styled.h1<{ $isTransparent: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	color: ${({ $isTransparent }) =>
+		$isTransparent ? colors.WHITE : colors.GREY_DS.G2};
 `;
 
 const HeaderWrapper = styled.div<{ $showDateTime?: boolean }>`
@@ -98,7 +100,6 @@ const BookingFlowHeader = ({
 		stage === BOOKING_FLOW_STAGE.CHECKOUT
 			? strings.CPCB_CONFIRM_N_PAY
 			: truncateWithEllipsis({ text: title, limit: 25 });
-
 	return (
 		<HeaderWrapper $showDateTime={showDateTime}>
 			<HeaderContainer>
@@ -112,7 +113,9 @@ const BookingFlowHeader = ({
 						}
 					>
 						<a>
-							<HeaderTitle>{getTitle()}</HeaderTitle>
+							<HeaderTitle $isTransparent={isTransparent}>
+								{getTitle()}
+							</HeaderTitle>
 						</a>
 					</Link>
 					<Conditional if={showDateTime}>

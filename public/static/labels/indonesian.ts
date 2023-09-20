@@ -587,6 +587,7 @@ export const ID = {
 		WHATSAPP:
 			'Kami akan menghubungi untuk memberikan informasi terbaru tentang pemesanan di sini melalui SMS/Whatsapp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: 'Harap masukkan nomor telepon yang valid',
 	CP_CONFIRM_NAVIGATION:
 		'Pemesanan Anda sedang diproses dan akan terpengaruh jika Anda keluar dari halaman ini.',
@@ -1489,6 +1490,7 @@ export const ID = {
 	SELECT_TICKET: 'Pilih tiket',
 	SELECT_PREFERRED_DATE: 'Pilih tanggal pilihan Anda',
 	SELECT_PREFERRED_TIME: 'Pilih waktu pilihan Anda',
+	WHEN_DO_YOU_WANT_TO_GO: 'Kapan Anda ingin pergi?',
 	SINGLE_TIME: 'Waktu',
 	SELECT_TIME: 'Pilih Waktu',
 	SELECT_TICKET_TYPE: 'Pilih jenis tiket Anda',

@@ -146,6 +146,7 @@ const HtmlContentWrapper = styled.div`
 
 		a {
 			text-decoration: underline;
+			color: ${colors.CANDY_1};
 		}
 
 		div {

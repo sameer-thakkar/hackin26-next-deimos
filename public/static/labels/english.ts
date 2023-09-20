@@ -640,6 +640,7 @@ export const EN = {
 		DEFAULT: 'We may reach out for updates here',
 		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
 	},
+	CPUD_ERROR: 'Error : ',
 	CPUD_ERROR_PHONE: 'Please enter a valid phone number',
 	CP_CONFIRM_NAVIGATION:
 		'Your booking is in progress and will get affected if you move away from this page.',
@@ -1463,6 +1464,7 @@ export const EN = {
 	SELECT_TICKET: 'Select ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
+	WHEN_DO_YOU_WANT_TO_GO: 'When do you want to go?',
 	SINGLE_TIME: 'Time',
 	SELECT_TIME: 'Select Time',
 	SELECT_TICKET_TYPE: 'Select your ticket type',
@@ -1992,7 +1994,7 @@ export const EN = {
 		GET_REAL_TIME_INFO: 'Get real-time updates on the go',
 		GET_APP_ONLY_DEALS: 'Get app-only exclusive deals',
 		AVAILABLE_ON: 'Available on',
-  },
+	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Selection',

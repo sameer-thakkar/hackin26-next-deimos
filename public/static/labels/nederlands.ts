@@ -624,6 +624,7 @@ export const NL = {
 		DEFAULT: 'We kunnen hier contact opnemen voor updates',
 		WHATSAPP: 'We kunnen updates sturen via SMS/Whatsapp',
 	},
+	CPUD_ERROR: 'Foutmelding : ',
 	CPUD_ERROR_PHONE: 'Voer een geldig telefoonnummer in',
 	CP_CONFIRM_NAVIGATION:
 		'Je boeking wordt verwerkt en zal worden verstoord als je deze pagina verlaat.',

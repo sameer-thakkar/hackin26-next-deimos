@@ -1,5 +1,5 @@
 export const TickSvg = (props: any) => (
-	<svg viewBox='0 0 17 13' fill='none' {...props}>
+	<svg viewBox='0 0 17 13' fill='none' {...props} aria-hidden='true'>
 		<path
 			d='M16 1L5.6875 11.8333L1 6.90909'
 			stroke='#8000ff'
@@ -17,8 +17,10 @@ export const InfoIcon = (props: React.SVGProps<SVGSVGElement>) => (
 		viewBox='0 0 16 16'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
+		aria-labelledby='infoIcon'
 		{...props}
 	>
+		<title id='infoIcon'>Note</title>
 		<path
 			d='M7.99996 1.33329C4.31806 1.33329 1.33329 4.31806 1.33329 7.99996C1.33329 11.6819 4.31806 14.6666 7.99996 14.6666C11.6819 14.6666 14.6666 11.6819 14.6666 7.99996C14.6666 4.31806 11.6819 1.33329 7.99996 1.33329Z'
 			stroke='#e2e2e2'
@@ -48,6 +50,7 @@ export const PointFinger = (props: React.SVGProps<SVGSVGElement>) => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 		xmlnsXlink='http://www.w3.org/1999/xlink'
+		aria-hidden='true'
 		{...props}
 	>
 		<path d='M0.5 13.91H13.5V0.91H0.5V13.91Z' fill='url(#pattern0)' />

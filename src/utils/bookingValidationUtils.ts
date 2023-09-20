@@ -5,6 +5,7 @@ import { flatten, isEmptyString } from 'Utils/gen';
 import {
 	checkEmail,
 	checkFullName,
+	formatErrorMessage,
 	getCustomerCount,
 	getFieldId,
 	getInvalidCustomFields,
@@ -258,7 +259,9 @@ const validateCombosBookingDataOnSelectPage = (booking: any) => {
 					case !selectedTourTime:
 						return 'Please select a valid time';
 					case customerCount === 0:
-						return strings.PMPCMN_NO_TICKETS_ERROR;
+						return formatErrorMessage(
+							strings.PMPCMN_NO_TICKETS_ERROR,
+						);
 					default:
 						return '';
 				}
@@ -292,7 +295,7 @@ const validateBookingDataOnCheckoutPage = ({
 	const numberOfTixError = () =>
 		isCombo || getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: strings.PMPCMN_NO_TICKETS_ERROR;
+			: formatErrorMessage(strings.PMPCMN_NO_TICKETS_ERROR);
 
 	const maxNumberOfBookingError = () => {
 		const { selectionMap } = booking;
@@ -307,7 +310,10 @@ const validateBookingDataOnCheckoutPage = ({
 		const { maxPax } = invalidPaxDetails ?? {};
 
 		return !isCombo && !isValid && !insufficientPaxCount
-			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxPax)
+			? strings.formatString(
+					formatErrorMessage(strings.CPUD_ERROR_MAX_PAX),
+					maxPax,
+			  )
 			: '';
 	};
 

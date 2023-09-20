@@ -178,8 +178,8 @@ const SelectionLayout = ({
 	booking?: any;
 }) => {
 	const { push } = useRouter();
+	const isVariantEdit = editUrl.includes('date');
 	const EditSVG = isMobileStrip ? EditG3 : Edit;
-
 	const getTruncatedDesription = () => {
 		const capitalizedDescription = capitalizeOnlyFirstLetter(description);
 
@@ -256,7 +256,13 @@ const SelectionLayout = ({
 					</DescriptionText>
 					<Conditional if={shouldShowEditLink}>
 						<EditLink>
-							<EditSVG />
+							<EditSVG
+								aria-label={`edit ${
+									isVariantEdit
+										? 'tour preference'
+										: 'date and time'
+								}`}
+							/>
 						</EditLink>
 					</Conditional>
 				</>
@@ -346,7 +352,11 @@ export const Selection = ({
 					}
 					booking={booking}
 				>
-					{isMobileStrip ? <CalendarG3 /> : <Calendar />}
+					{isMobileStrip ? (
+						<CalendarG3 aria-label='date and time' />
+					) : (
+						<Calendar aria-label='date and time' />
+					)}
 				</SelectionLayout>
 			</Conditional>
 			<Conditional
@@ -366,7 +376,11 @@ export const Selection = ({
 						trackAnalytics({ type: 'Tour', id: product?.id })
 					}
 				>
-					{isMobileStrip ? <DestinationG3 /> : <Destination />}
+					{isMobileStrip ? (
+						<DestinationG3 aria-label='tour preference' />
+					) : (
+						<Destination aria-label='tour preference' />
+					)}
 				</SelectionLayout>
 			</Conditional>
 		</Container>

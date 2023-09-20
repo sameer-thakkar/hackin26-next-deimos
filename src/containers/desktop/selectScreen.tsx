@@ -672,10 +672,10 @@ const SelectScreen = ({
 
 					<Conditional if={!isOpenDated}>
 						<TextBlock
-							as='div'
+							as='h2'
 							color={colors.GREY_DS.G2}
 							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 						>
 							{isSingleTime && isSingleDate
 								? strings.VP_TITLE_DATE
@@ -715,10 +715,10 @@ const SelectScreen = ({
 						<Conditional if={!preSelectFirstAvailableTour}>
 							<TitlePillWrapper>
 								<TextBlock
-									as='div'
+									as='h2'
 									color={colors.GREY_DS.G2}
 									className='block'
-									typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+									typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 								>
 									{strings.VP_TITLE_SELECT_PREFERENCE}
 								</TextBlock>
@@ -731,7 +731,7 @@ const SelectScreen = ({
 									>
 										<PointFinger />
 										<TextBlock
-											as='div'
+											as='span'
 											color={colors.GREY_DS.G2}
 											className='block'
 											typeSetLabel={

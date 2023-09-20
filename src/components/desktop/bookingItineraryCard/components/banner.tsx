@@ -37,7 +37,7 @@ const BannerBackground = styled(BaseBanner)`
 	background-color: ${colors.BRAND_COLORS.SLATE_BLACK};
 `;
 
-const TextBlock = styled.h1`
+const TextBlock = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 	${getRemValuesForStyling({
 		'padding-left': 16,

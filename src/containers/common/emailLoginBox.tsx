@@ -47,7 +47,7 @@ const EmailLoginBoxWrapper = styled.div`
 	}
 
 	.error-feedback {
-		color: ${colors.WARNING_RED};
+		color: ${colors.WARNING_RED_1};
 	}
 
 	p.notranslate {

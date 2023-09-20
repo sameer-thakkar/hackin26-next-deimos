@@ -83,7 +83,7 @@ const EditSection = styled.div`
 	.edit-text {
 		text-align: right;
 		margin-left: 2.4rem;
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}
 `;

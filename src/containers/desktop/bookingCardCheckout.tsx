@@ -115,7 +115,10 @@ import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { isNormalUser } from 'Utils/userUtils';
-import { validateAllSelections } from 'Utils/validationUtils';
+import {
+	formatErrorMessage,
+	validateAllSelections,
+} from 'Utils/validationUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
@@ -195,7 +198,7 @@ const EditButton = styled.div`
 
 	.edit-text {
 		text-align: right;
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;
@@ -265,7 +268,7 @@ const EditLink = styled.a`
 	margin-left: 0.8rem;
 
 	&& {
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 	}
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
@@ -343,7 +346,7 @@ const SlotDescription = styled.div`
 `;
 
 const PromocodeSubtext = styled.div`
-	color: ${colors.BEACH};
+	color: ${colors.BEACH1};
 	margin-top: 1.6rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 `;
@@ -404,7 +407,7 @@ const SelectDate = styled.button<{ $isOnSelectPage: boolean }>`
 	display: ${({ $isOnSelectPage }) => ($isOnSelectPage ? 'block' : 'none')};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	text-decoration: underline;
-	color: ${colors.BEACH};
+	color: ${colors.BEACH1};
 `;
 
 type BookingCardCheckoutProps = {
@@ -581,9 +584,10 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const priceSavedAmount = getPriceSaved(breakup);
 		const currency = getCurrency(breakup);
 		const priceSavedAsString = formatPrice(priceSavedAmount, currency);
-		const Title = ({ name }: any) => (
+		const Title = ({ name, as }: any) => (
 			<>
 				<Text
+					as={as}
 					className='block mb-.5'
 					typeSetLabel={TYPE_LABELS.HEADING_SMALL}
 					color={colors.GREY['44']}
@@ -607,7 +611,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			return (
 				// @ts-expect-error TS(2769): No overload matches this call.
 				<StyledContainerItem marginLeft={1 / 2} className='flex-column'>
-					<Title name={name} />
+					<Title as='h2' name={name} />
 				</StyledContainerItem>
 			);
 		}
@@ -616,7 +620,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			<StyledContainer className='justify-content-between'>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<StyledContainerItem itemWidth={2 / 3} className='flex-column'>
-					<Title name={name} />
+					<Title as='h2' name={name} />
 				</StyledContainerItem>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<StyledContainerItem itemWidth={1 / 3} marginLeft={2}>
@@ -632,7 +636,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							borderRadius: '4px',
 						}}
 						fit='cover'
-						alt={`${name} poster`}
+						alt=''
 					/>
 				</StyledContainerItem>
 			</StyledContainer>
@@ -693,6 +697,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 						<CalendarSvg
 							style={{ minWidth: '1.4rem' }}
 							className='w-2 h-2 mt-.25'
+							aria-label='date and time'
 						/>
 						<SlotDescription className='block'>
 							{capitalizeOnlyFirstLetter(slotDesc)}
@@ -711,6 +716,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 									onClick={() =>
 										this.sendAnalyticsEvent('Datetime')
 									}
+									aria-label='edit date and time'
 								>
 									{strings.CMN_EDIT}
 								</EditLink>
@@ -776,6 +782,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					<TicketSvg
 						style={{ minWidth: '1.4rem' }}
 						className='w-2 h-2'
+						aria-label='tour type'
 					/>
 					<Text
 						className='block ml-1'
@@ -795,6 +802,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							<EditLink
 								className='edit-text block'
 								onClick={this.trackEditTour}
+								aria-label='edit tour type'
 							>
 								{strings.CMN_EDIT}
 							</EditLink>
@@ -815,7 +823,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			<Conditional if={ratingsCount > 20}>
 				<StyledContainer className='align-items-center'>
 					<StyledContainerItem>
-						<StarSvg className='w-2 h-2' />
+						<StarSvg className='w-2 h-2' aria-hidden='true' />
 					</StyledContainerItem>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<StyledContainerItem marginLeft={1}>
@@ -849,7 +857,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			<Conditional if={cancellable}>
 				<StyledContainer className='align-items-center'>
 					<StyledContainerItem>
-						<TickSvg className='w-2 h-2' />
+						<TickSvg className='w-2 h-2' aria-hidden='true' />
 					</StyledContainerItem>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<StyledContainerItem marginLeft={1}>
@@ -984,6 +992,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 						height='16px'
 						width='16px'
 						className='saved-money'
+						aria-hidden='true'
 					/>{' '}
 				</StyledContainerItem>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
@@ -1014,7 +1023,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			>
 				<StyledContainer className='align-items-center'>
 					<StyledContainerItem>
-						<TicketClockSvg />
+						<TicketClockSvg aria-hidden='true' />
 					</StyledContainerItem>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<StyledContainerItem marginLeft={1}>
@@ -1151,7 +1160,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const { pricesWithSelections } = this.getBookingCardInfo();
 		if (pricesWithSelections.length === 0) {
 			return this.renderPricingInfo({
-				label: ` ${strings.PMPCMN_NO_TICKETS_MESSAGE}`,
+				label: ` ${formatErrorMessage(
+					strings.PMPCMN_NO_TICKETS_MESSAGE,
+				)}`,
 				price: ` ${formatPrice(0, currency)}`,
 			});
 		}

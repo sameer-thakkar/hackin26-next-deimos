@@ -6,7 +6,11 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import groupBy from 'lodash.groupby';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+import {
+	getFontDetailsByLabel,
+	TabularDropdown,
+	TextBlock,
+} from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -297,7 +301,7 @@ const TitleText = styled.div`
 	margin: 2rem 0 2.4rem;
 
 	.select-text {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${colors.GREY['44']};
 
 		@media (max-width: 768px) {
@@ -885,9 +889,13 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			>
 				<Conditional if={showHeading}>
 					<TitleText>
-						<LSpan className='select-text'>
+						<TextBlock
+							as='h2'
+							className='select-text'
+							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+						>
 							{strings.SELECT_PREFERRED_TIME}
-						</LSpan>
+						</TextBlock>
 					</TitleText>
 				</Conditional>
 				{timeListDropdown}

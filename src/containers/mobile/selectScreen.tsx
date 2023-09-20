@@ -532,6 +532,8 @@ class SelectScreen extends React.Component<
 				<Conditional if={!isOpenDated}>
 					<Section>
 						<TextBlock
+							as='h2'
+							style={{ marginLeft: '2.4rem' }} // need to apply margin if block isn't a p
 							className='block'
 							typeSetLabel={TYPE_LABELS.HEADING_XS}
 						>
@@ -561,6 +563,8 @@ class SelectScreen extends React.Component<
 				<Section addBottomMargin>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
+							as='h2'
+							style={{ marginLeft: '2.4rem' }} // need to apply margin if block isn't a p
 							className='block'
 							typeSetLabel={TYPE_LABELS.HEADING_XS}
 						>

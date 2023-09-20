@@ -173,6 +173,7 @@ const TourSelectionBarElements = ({
 				<SelectionDetails>
 					<Conditional if={displaySelection}>
 						<TextBlock
+							as='h2'
 							typeSetLabel={TYPE_LABELS.SUBHEADING_LARGE}
 							className='block tour-name'
 						>

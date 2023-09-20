@@ -102,6 +102,7 @@ const CheckoutFlowStageDisplay = ({
 			src={getCurrentStage() === STAGES.PAY ? chevron : chevronGallery}
 			height={1.5}
 			width={1.5}
+			alt=''
 		/>
 	);
 
@@ -139,7 +140,7 @@ const CheckoutFlowStageDisplay = ({
 			<ContainerItem>
 				{showCheckoutFlow ? (
 					<Text
-						color={colors.GREY_DS.G3}
+						color={colors.GREY_DS.G2}
 						tailwind={'cursor-pointer'}
 						typeSetLabel={
 							isSeatmap
@@ -147,6 +148,7 @@ const CheckoutFlowStageDisplay = ({
 								: TYPE_LABELS.UI_LABEL_SMALL
 						}
 						className='block'
+						as='h1'
 					>
 						1. {truncateToWord(productName, 34)}
 					</Text>
@@ -156,7 +158,7 @@ const CheckoutFlowStageDisplay = ({
 						onClick={() => sendAnalyticsEvent('Product Page')}
 					>
 						<Text
-							color={colors.GREY_DS.G3}
+							color={colors.GREY_DS.G2}
 							tailwind={'cursor-pointer hover:underline'}
 							typeSetLabel={
 								isSeatmap
@@ -164,6 +166,7 @@ const CheckoutFlowStageDisplay = ({
 									: TYPE_LABELS.UI_LABEL_SMALL
 							}
 							className='block'
+							as='h1'
 						>
 							1. {experienceName}
 						</Text>
@@ -177,7 +180,7 @@ const CheckoutFlowStageDisplay = ({
 					onClick={() => sendAnalyticsEvent('Select Page')}
 				>
 					<Text
-						color={colors.GREY_DS.G3}
+						color={colors.GREY_DS.G2}
 						tailwind={'cursor-pointer hover:underline'}
 						typeSetLabel={
 							isSeatmap
@@ -196,8 +199,8 @@ const CheckoutFlowStageDisplay = ({
 				<Text
 					color={
 						getCurrentStage() === STAGES.PAY
-							? colors.GREY_DS.G3
-							: colors.GREY_DS.G4a
+							? colors.GREY_DS.G2
+							: colors.GREY_DS.G3
 					}
 					typeSetLabel={
 						isSeatmap

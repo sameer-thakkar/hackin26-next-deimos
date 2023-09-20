@@ -108,7 +108,7 @@ const StyledDate = styled.div`
 			margin-left: 0.4rem;
 
 			&.min-price {
-				color: ${colors.GREEN_3};
+				color: ${colors.OKAY_GREEN_DARK_TONE};
 				background: ${colors.SOOTHING_GREEN};
 				padding: 0 0.1rem;
 				border-radius: 0.2rem;

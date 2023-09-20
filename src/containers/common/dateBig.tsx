@@ -195,7 +195,7 @@ const Price = styled.div`
 		padding: 0 0.1rem;
 
 		&.min-price {
-			color: ${colors.GREEN_3};
+			color: ${colors.OKAY_GREEN_DARK_TONE};
 			background: ${colors.SOOTHING_GREEN};
 			border-radius: 0.2rem;
 			padding: 0.1rem;

@@ -1,12 +1,21 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import { StarIcon } from 'Constants/descriptorSvg';
+
+import TYPE_LABELS from 'Static/typography/labels';
 
 import Star from './star';
 
 const RatingContainer = styled.div`
 	display: flex;
+	align-items: center;
+	.star-count {
+		margin-left: 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+	}
 `;
 
 type Props = {
@@ -46,8 +55,7 @@ const Rating = ({ value, fillColor, isMobile }: Props) => {
 			{stars.map((val, index) => (
 				<Star fillValue={val} key={index} fillColor={fillColor} />
 			))}
-
-			<span className='sr-only'>Rated {value} out of 5</span>
+			<span className='star-count'>{value}/5</span>
 		</RatingContainer>
 	);
 };

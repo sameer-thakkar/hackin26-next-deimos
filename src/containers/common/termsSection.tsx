@@ -17,13 +17,13 @@ const StyledTermsSection = styled.div<{ decoratedLink?: boolean }>`
 	&& a {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${({ decoratedLink }) =>
-			decoratedLink ? colors.GREY['88'] : colors.TEXT_BEACH};
-		text-decoration: ${({ decoratedLink }) => decoratedLink && 'underline'};
+			decoratedLink ? colors.GREY['66'] : colors.BEACH1};
+		text-decoration: underline;
 	}
 
 	& > p {
 		line-height: ${({ decoratedLink }) => decoratedLink && '20px'};
-		color: ${({ decoratedLink }) => decoratedLink && colors.GREY['88']};
+		color: ${({ decoratedLink }) => decoratedLink && colors.GREY['66']};
 	}
 
 	@media (max-width: 768px) {
@@ -32,9 +32,8 @@ const StyledTermsSection = styled.div<{ decoratedLink?: boolean }>`
 		&& a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			color: ${({ decoratedLink }) =>
-				decoratedLink ? colors.GREY['88'] : colors.TEXT_BEACH};
-			text-decoration: ${({ decoratedLink }) =>
-				decoratedLink && 'underline'};
+				decoratedLink ? colors.GREY['66'] : colors.BEACH1};
+			text-decoration: underline;
 		}
 	}
 `;

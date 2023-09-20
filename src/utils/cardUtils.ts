@@ -13,6 +13,8 @@ import discover from 'Static/svg/desktop/discover.svg';
 import mastercard from 'Static/svg/desktop/mastercard.svg';
 import visa from 'Static/svg/desktop/visa.svg';
 
+import { formatErrorMessage } from './validationUtils';
+
 const AMERICAN_EXPRESS = 'American Express';
 const DISCOVER = 'Discover';
 const JCB = 'JCB';
@@ -266,13 +268,15 @@ export const getDefaultPaymentFieldErrorLabel = (fieldType: string) => {
 	switch (fieldType) {
 		case ADYEN.FIELD_TYPE.CARD_NUMBER:
 		case CheckoutFieldType.CARD_NUMBER:
-			return strings.CPUD_ENTER_VALID_CARD;
+			return formatErrorMessage(strings.CPUD_ENTER_VALID_CARD);
+
 		case ADYEN.FIELD_TYPE.EXPIRY_DATE:
 		case CheckoutFieldType.EXPIRY_DATE:
-			return strings.CPUD_EXPIRED_CARD_ERROR;
+			return formatErrorMessage(strings.CPUD_EXPIRED_CARD_ERROR);
+
 		case ADYEN.FIELD_TYPE.CVV:
 		case CheckoutFieldType.CVV:
-			return strings.CPUD_MIN_CVV_ERROR;
+			return formatErrorMessage(strings.CPUD_MIN_CVV_ERROR);
 		default:
 			return null;
 	}

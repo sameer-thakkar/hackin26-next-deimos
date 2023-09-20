@@ -123,7 +123,7 @@ const PromoCodeLayout = styled.div`
 
 const CustomPromoText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	color: ${colors.BEACH};
+	color: ${colors.BEACH1};
 	text-decoration: underline;
 `;
 

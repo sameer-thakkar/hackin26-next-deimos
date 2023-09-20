@@ -287,6 +287,7 @@ const MultiPaymentMethodSelection = ({
 	return (
 		<StyledPaymentMethodsWrapper id={PAYMENT_METHODS_CONTAINER_ID}>
 			<Text
+				as='h2'
 				color={colors.GREY_DS.G2}
 				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				className='block'

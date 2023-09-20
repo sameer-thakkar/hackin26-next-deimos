@@ -40,7 +40,7 @@ const NextAvailabilityDate = styled.div`
 	margin: 0.4em 1.2rem 0 1.2rem;
 
 	.next-date {
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}
 `;

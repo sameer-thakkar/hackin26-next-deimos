@@ -108,19 +108,46 @@ export const checkAmount = (amount: any) => {
 	return regex.test(amount) && Number(amount) > 0;
 };
 
+export const formatErrorMessage = (errorMessage: any) => {
+	return (
+		strings.CPUD_ERROR +
+		errorMessage[0].toLowerCase() +
+		errorMessage.slice(1)
+	);
+};
 export const getUserFieldErrorMessage = (field: any) => {
 	const { name } = field;
 	switch (name) {
 		case FIELD_NAME.NAME:
-			return strings.CPUD_ERROR_NAME;
+			return formatErrorMessage(strings.CPUD_ERROR_NAME);
 		case FIELD_NAME.EMAIL:
-			return strings.CPUD_ERROR_EMAIL;
+			return formatErrorMessage(strings.CPUD_ERROR_EMAIL);
+
 		case FIELD_NAME.PHONE:
-			return strings.CPUD_ERROR_PHONE;
+			return formatErrorMessage(strings.CPUD_ERROR_PHONE);
+
 		case FIELD_NAME.WEIGHT:
-			return strings.CPUD_ERROR_WEIGHT;
+			return formatErrorMessage(strings.CPUD_ERROR_WEIGHT);
+
 		default:
-			return strings.CPUD_ERROR_VALUE;
+			return formatErrorMessage(strings.CPUD_ERROR_VALUE);
+	}
+};
+
+export const getPaymentFieldErrorMessage = (field: string) => {
+	switch (field) {
+		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
+			return formatErrorMessage(strings.CPUD_CARD_ERROR_NAME);
+		case PAYMENT_FIELD_NAME.CARD_NUMBER:
+			return formatErrorMessage(strings.CPUD_CARD_ERROR_NUMBER);
+		case PAYMENT_FIELD_NAME.MONTH:
+			return formatErrorMessage(strings.CPUD_CARD_ERROR_MONTH);
+		case PAYMENT_FIELD_NAME.YEAR:
+			return formatErrorMessage(strings.CPUD_CARD_ERROR_YEAR);
+		case PAYMENT_FIELD_NAME.CVV:
+			return formatErrorMessage(strings.CPUD_CARD_ERROR_CVV);
+		default:
+			return formatErrorMessage(strings.CPUD_ERROR_VALUE);
 	}
 };
 
@@ -165,7 +192,7 @@ export const validateCardDetailsInBookingData = (cardDetails: any) => {
 	const nameError =
 		cardHolderName && cardHolderName.length > 0
 			? ''
-			: strings.CPUD_CARD_ERROR_NAME;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_HOLDER_NAME);
 
 	if (isCardValid) return { isValid: !nameError, error: nameError };
 
@@ -174,42 +201,50 @@ export const validateCardDetailsInBookingData = (cardDetails: any) => {
 	if (isNonEmptyObject(encryptedCardDetails)) {
 		numberError = encryptedCardDetails[ADYEN.FIELD_TYPE.CARD_NUMBER]
 			? ''
-			: strings.CPUD_CARD_ERROR_NUMBER;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
 		monthError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_MONTH]
 			? ''
-			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+			: `${getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.MONTH,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
 		yearError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_YEAR]
 			? ''
-			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+			: `${getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.MONTH,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
 		cvvError = encryptedCardDetails[ADYEN.FIELD_TYPE.CVV]
 			? ''
-			: strings.CPUD_CARD_ERROR_CVV;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
 	} else if (isNonEmptyObject(paymentFieldValidities)) {
 		numberError = paymentFieldValidities[CheckoutFieldType.CARD_NUMBER]
 			? ''
-			: strings.CPUD_CARD_ERROR_NUMBER;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
 		monthError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
 			? ''
-			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+			: `${getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.MONTH,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
 		yearError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
 			? ''
-			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+			: `${getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.MONTH,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
 		cvvError = paymentFieldValidities[CheckoutFieldType.CVV]
 			? ''
-			: strings.CPUD_CARD_ERROR_CVV;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
 	} else {
 		numberError = checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''
-			: strings.CPUD_CARD_ERROR_NUMBER;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
 		monthError = checkCardDetail(month, 1, 2, 1, 12)
 			? ''
-			: strings.CPUD_CARD_ERROR_MONTH;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.MONTH);
 		yearError = checkCardDetail(year, 2, 2, 17, 99)
 			? ''
-			: strings.CPUD_CARD_ERROR_YEAR;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR);
 		cvvError = checkCardDetail(cvv, 3, 4, null, null)
 			? ''
-			: strings.CPUD_CARD_ERROR_CVV;
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
 	}
 
 	const error =

@@ -615,6 +615,7 @@ export const AR = {
 		WHATSAPP:
 			'قد نتواصل هنا للحصول على تحديثات الحجز عبر الرسائل القصيرة / Whatsapp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: 'الرجاء إدخال رقم هاتف صحيح',
 	CP_CONFIRM_NAVIGATION: 'حجزك قيد التقدم وسيتأثر إذا ابتعدت عن هذه الصفحة.',
 
@@ -1423,6 +1424,7 @@ export const AR = {
 	SELECT_TICKET: 'أختر تذكرة',
 	SELECT_PREFERRED_DATE: 'اختر تاريخك المفضل',
 	SELECT_PREFERRED_TIME: 'اختر وقتك المفضل',
+	WHEN_DO_YOU_WANT_TO_GO: 'متى تريد الذهاب؟',
 	SINGLE_TIME: 'وقت',
 	SELECT_TIME: 'أختر وقت',
 	SELECT_TICKET_TYPE: 'حدد نوع تذكرتك',

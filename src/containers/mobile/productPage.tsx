@@ -310,7 +310,7 @@ const DetailsContentMarker = styled.div`
 `;
 
 const ViewInMapsWrapper = styled.div`
-	color: ${colors.BEACH};
+	color: ${colors.BEACH1};
 	margin-left: auto;
 	display: flex;
 	align-items: center;
@@ -324,7 +324,7 @@ const MapsIconSvgWrapper = styled.div`
 	margin-right: 1em;
 
 	svg {
-		fill: ${colors.BEACH};
+		fill: ${colors.BEACH1};
 		height: 100%;
 		width: 100%;
 	}

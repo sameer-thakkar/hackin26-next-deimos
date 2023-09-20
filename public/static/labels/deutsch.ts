@@ -644,6 +644,7 @@ export const DE = {
 		DEFAULT: 'Für etwaige Updates',
 		WHATSAPP: 'Für mögliche Updates per SMS/WhatsApp',
 	},
+	CPUD_ERROR: 'Fehler : ',
 	CPUD_ERROR_PHONE: 'Bitte eine gültige Telefonnummer eingeben',
 	CP_CONFIRM_NAVIGATION:
 		'Ihre Buchung ist in Bearbeitung und wird beeinträchtigt, wenn Sie diese Seite verlassen.',

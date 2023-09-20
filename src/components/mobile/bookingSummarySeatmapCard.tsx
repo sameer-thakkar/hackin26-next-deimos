@@ -267,7 +267,7 @@ const EditLink = styled.a`
 	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
 
 	&& {
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 	}
 `;
 
@@ -756,7 +756,7 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 			<BookingSummaryWrapper>
 				<ProductSummary>
 					<div className='title-container'>
-						<p className='name'>{name}</p>
+						<h1 className='name'>{name}</h1>
 
 						{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 						<Conditional if={priceSavedAmount > 0}>

@@ -97,14 +97,14 @@ const DropdownWrapper = styled.div`
 
 	&.error {
 		.selection-wrapper {
-			border: 1px solid ${colors.WARNING_RED};
+			border: 1px solid ${colors.WARNING_RED_1};
 		}
 
 		.error-tooltip {
 			margin-top: 8px;
 
 			span {
-				color: ${colors.WARNING_RED};
+				color: ${colors.WARNING_RED_1};
 				font-family: ${fonts.HALYARD.TEXT};
 				font-size: 12px;
 				font-weight: 500;

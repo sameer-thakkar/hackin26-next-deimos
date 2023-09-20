@@ -91,7 +91,7 @@ const Block = styled.div<{ $tourDateNotSelected?: boolean }>`
 
 const ErrorBlock = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-	color: ${colors.WARNING_RED};
+	color: ${colors.WARNING_RED_1};
 	margin-top: 1.2rem;
 `;
 

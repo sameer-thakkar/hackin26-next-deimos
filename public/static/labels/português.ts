@@ -635,6 +635,7 @@ export const PT = {
 		DEFAULT: 'Podemos entrar em contato para atualizações por aqui',
 		WHATSAPP: 'Podemos enviar atualizações por SMS/Whatsapp',
 	},
+	CPUD_ERROR: 'Erro : ',
 	CPUD_ERROR_PHONE: 'Insira um número de telefone válido',
 	CP_CONFIRM_NAVIGATION:
 		'Sua reserva está em andamento e pode ser afetada se você sair da página.',

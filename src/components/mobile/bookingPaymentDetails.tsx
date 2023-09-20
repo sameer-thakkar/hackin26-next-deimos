@@ -12,7 +12,10 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 
+import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
+
 import { trackPaymentFieldAdded } from 'Utils/analytics';
+import { getDefaultPaymentFieldErrorLabel } from 'Utils/cardUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
@@ -100,7 +103,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		});
 
 		(this as any).cardError = !isValidCardNo(cardNumber)
-			? strings.CPUD_ENTER_VALID_CARD
+			? getDefaultPaymentFieldErrorLabel(CheckoutFieldType.CARD_NUMBER)
 			: null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
@@ -121,7 +124,9 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		});
 
 		(this as any).cardCVVError =
-			cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+			cvv.length < 3
+				? getDefaultPaymentFieldErrorLabel(CheckoutFieldType.CVV)
+				: null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -151,12 +156,16 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			Number(month) > 12 ||
 			Number(year) < customCurrentYear
 		) {
-			(this as any).cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+			(this as any).cardExpiryError = getDefaultPaymentFieldErrorLabel(
+				CheckoutFieldType.EXPIRY_DATE,
+			);
 		} else if (
 			Number(month) < customMonth &&
 			Number(year) === customCurrentYear
 		) {
-			(this as any).cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+			(this as any).cardExpiryError = getDefaultPaymentFieldErrorLabel(
+				CheckoutFieldType.EXPIRY_DATE,
+			);
 		} else {
 			(this as any).cardExpiryError = null;
 		}

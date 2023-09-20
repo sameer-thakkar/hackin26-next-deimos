@@ -47,7 +47,7 @@ export const SeatDetailsWrapper = styled.div<{
 
 export const SeatDescription = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-	color: ${COLORS.GRAY.G4};
+	color: ${COLORS.GRAY.G3};
 	text-align: left;
 `;
 

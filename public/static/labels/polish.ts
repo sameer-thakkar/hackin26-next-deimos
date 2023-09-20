@@ -615,6 +615,7 @@ export const PL = {
 		WHATSAPP:
 			'Możemy poprosić Cię o informacje na temat zamówienia tu lub poprzez SMS/WhatsApp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: 'Wprowadź prawidłowy numer telefonu',
 	CP_CONFIRM_NAVIGATION:
 		'Twoje zamówienie jest w trakcie i zakłócisz je, opuszczając tę stronę.',
@@ -1361,6 +1362,7 @@ export const PL = {
 	SELECT_TICKET: 'Wybierz bilet',
 	SELECT_PREFERRED_DATE: 'Wybierz preferowaną datę',
 	SELECT_PREFERRED_TIME: 'Wybierz preferowaną godzinę',
+	WHEN_DO_YOU_WANT_TO_GO: 'Kiedy chcesz się wybrać?',
 	SINGLE_TIME: 'Godzina',
 	SELECT_TIME: 'Wybierz godzinę',
 	SELECT_TICKET_TYPE: 'Wybierz typ biletu',

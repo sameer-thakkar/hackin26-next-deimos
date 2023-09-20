@@ -623,6 +623,7 @@ export const IT = {
 		DEFAULT: 'Potremmo contattarti in caso di aggiornamenti',
 		WHATSAPP: 'Potremmo inviarti aggiornamenti via SMS/Whatsapp',
 	},
+	CPUD_ERROR: 'Errore : ',
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
 	CP_CONFIRM_NAVIGATION:
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',

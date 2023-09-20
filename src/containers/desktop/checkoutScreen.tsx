@@ -724,6 +724,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				}
 			>
 				<Text
+					as='h2'
 					color={colors.GREY['44']}
 					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 					className='block'
@@ -839,6 +840,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<Text
+					as='h2'
 					tailwind={
 						!isSeatmap &&
 						!isReservationFlowType &&

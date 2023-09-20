@@ -117,7 +117,7 @@ const BottomBarElements = ({
 		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
-    
+
 		isRevampExp
 			? trackBookingFlowCTAClick({
 					label: EN.NEXT,
@@ -135,7 +135,6 @@ const BottomBarElements = ({
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 					drawerType,
 			  });
-
 
 		if (comboUpsellRoute && comboUpsellUrl) {
 			if (shouldShowComboUpsellScreen(String(id), String(tourId))) {

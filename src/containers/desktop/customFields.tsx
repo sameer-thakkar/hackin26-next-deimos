@@ -423,12 +423,14 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				});
 				return ((value && value.length > 3) || forceValidate) &&
 					!isValid
-					? strings.PMPCMN_PHONE_NO_ERROR
+					? strings.CPUD_ERROR +
+							strings.PMPCMN_PHONE_NO_ERROR[0].toLowerCase() +
+							strings.PMPCMN_PHONE_NO_ERROR.slice(1)
 					: null;
 			}
 
 			return inputValue?.length < 1 && required && forceValidate
-				? `${displayName} is missing`
+				? `Error: ${displayName} is missing`
 				: null;
 		};
 
@@ -480,9 +482,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						subtitle={subText}
 						error={
 							showErrorMessage && showErrorMessage.length > 1
-								? strings.PMPCMN_ADD_PMPCMN_FULL_NAME
+								? strings.CPUD_ERROR +
+								  strings.PMPCMN_ADD_PMPCMN_FULL_NAME[0].toLowerCase() +
+								  strings.PMPCMN_ADD_PMPCMN_FULL_NAME.slice(1)
 								: null
 						}
+						forElement='full-name'
 					>
 						<Input
 							size='full'
@@ -493,6 +498,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 							id={'full-name'}
 							data-clarity-mask='True'
 							autoComplete={RANDOM_STR}
+							ariaDescribedBy='full-name-error'
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -530,6 +536,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						title={displayNameLabel}
 						subtitle={subText}
 						error={showErrorMessage}
+						forElement='phone'
 					>
 						<PhoneInput
 							key={index}
@@ -548,6 +555,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 							countryCodeLabel={
 								strings.PHONE_INPUT_FIELD.SEARCH_COUNTRY_CODE
 							}
+							ariaDescribedBy='phone-error'
 						/>
 					</FormElement>
 				</PhoneInputWrapper>
@@ -648,6 +656,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					title={displayNameLabel}
 					subtitle={subText}
 					error={showErrorMessage}
+					forElement={customID}
 				>
 					<Input
 						height={null}
@@ -657,6 +666,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						handleBlur={blurHandler}
 						id={customID}
 						autoComplete={RANDOM_STR}
+						ariaDescribedBy={`${customID}-error`}
 					/>
 				</FormElement>
 			</ContainerItem>
@@ -678,14 +688,21 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
-		const customErrorMessage = strings.CPUD_ERROR_EMAIL;
+		const customErrorMessage =
+			strings.CPUD_ERROR +
+			strings.CPUD_ERROR_EMAIL[0].toLowerCase() +
+			strings.CPUD_ERROR_EMAIL.slice(1);
 
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
 			const zendeskInvalidCharacters =
 				getZendeskInvalidCharacters(inputValue);
 			if (inputValue.length > 0 && zendeskInvalidCharacters)
-				return `${strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS}: ${zendeskInvalidCharacters}`;
+				return `${
+					strings.CPUD_ERROR +
+					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS[0].toLowerCase() +
+					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS.slice(1)
+				}: ${zendeskInvalidCharacters}`;
 			else if (inputValue.length > 0) return customErrorMessage;
 			return null;
 		};
@@ -790,6 +807,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						title={displayNameLabel}
 						subtitle={subText}
 						error={(this as any).emailErrorMessage}
+						forElement='primary-email'
 					>
 						<Input
 							key={index}
@@ -810,6 +828,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 							id={'primary-email'}
 							handleBlur={setEmail}
 							data-clarity-mask='True'
+							ariaDescribedBy='primary-email-error'
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -824,6 +843,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						title={strings.PMPCMN_CONFIRM_EMAIL}
 						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
 						error={(this as any).verifyEmailError}
+						forElement={`verify-${uniqueIdForLabel}`}
 					>
 						<Input
 							key={index}
@@ -844,6 +864,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 							handleBlur={verifyEmail}
 							data-clarity-mask='True'
 							autoComplete={RANDOM_STR}
+							ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
 						/>
 					</FormElement>
 				</ContainerItem>

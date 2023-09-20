@@ -1318,7 +1318,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 						isOnSelectPage={isOnSelectPage}
 					>
 						<div className='title-container'>
-							<p className='name'>{name}</p>
+							<h1 className='name'>{name}</h1>
 
 							<Conditional
 								if={!isStickyVariant && priceSavedAmount > 0}
@@ -1344,7 +1344,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 									style={{ maxHeight: 62 }}
 									fit='cover'
 									tailwind='rounded '
-									alt='product-image'
+									alt=''
 								/>
 							</div>
 						</Conditional>

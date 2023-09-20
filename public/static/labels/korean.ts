@@ -472,6 +472,7 @@ export const KO = {
 		DEFAULT: '해당 번호로 추가 정보가 전달됩니다',
 		WHATSAPP: '이메일 또는 Whatsapp으로 업데이트 및 제안을 받지 않습니다.',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
 	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',
 	PMPCMN_LIKELY_TO_SELL_OUT: '매진 직전입니다',

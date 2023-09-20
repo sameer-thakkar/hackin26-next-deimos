@@ -120,9 +120,10 @@ const MoreDatesButtonWrapper = styled.div<{
 	}
 
 	&:hover {
-		border: 1px solid ${colors.GREY_DS.G4a};
+		border: 0.1rem solid ${colors.GREY_DS.G4a};
 		border-color: ${props =>
 			(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
+		background-color: ${colors.GREY_DS.G8};
 	}
 
 	svg {
@@ -170,7 +171,7 @@ const MoreDatesButtonWrapper = styled.div<{
 		isNarrow &&
 		`
 		background: transparent;
-		border: none;
+		border:none;
 		width: 5.2rem;
 		height: 6.2rem;
 		padding: 0;

@@ -649,6 +649,7 @@ export const FR = {
 		WHATSAPP:
 			'Nous pourrions envoyer des mises à jour par SMS/sur Whatsapp',
 	},
+	CPUD_ERROR: 'Erreur : ',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',
 	CP_CONFIRM_NAVIGATION:
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
@@ -1924,7 +1925,7 @@ export const FR = {
 		GET_REAL_TIME_INFO: 'Obtenez des mises à jour en temps réel en chemin',
 		GET_APP_ONLY_DEALS: 'Obtenez des offres exclusives à l’app',
 		AVAILABLE_ON: 'Disponible sur',
-  },
+	},
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Sélection',
 		MORE_DETAILS: 'Plus de détails',

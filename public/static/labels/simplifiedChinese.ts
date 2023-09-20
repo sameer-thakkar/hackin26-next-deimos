@@ -430,6 +430,7 @@ export const ZH_HANS = {
 		DEFAULT: '若有任何更新，我们可能会与您取得联系',
 		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即将售罄',

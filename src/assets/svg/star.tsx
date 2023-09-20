@@ -14,6 +14,7 @@ export const StarFullSvg = ({
 			viewBox='0 0 16 16'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
+			aria-hidden='true'
 		>
 			<path
 				d='M8.16667 1.69995L10.2267 5.87328L14.8333 6.54662L11.5 9.79328L12.2867 14.38L8.16667 12.2133L4.04667 14.38L4.83333 9.79328L1.5 6.54662L6.10667 5.87328L8.16667 1.69995Z'
@@ -28,7 +29,7 @@ export const StarFullSvg = ({
 
 export const StarHalfSvg = ({ fill, otherProps }: any) => {
 	return (
-		<svg viewBox='0 0 19 18' {...otherProps}>
+		<svg viewBox='0 0 19 18' {...otherProps} aria-hidden='true'>
 			<g stroke='none' strokeWidth={1} fill='none' fillRule='evenodd'>
 				<g transform='translate(-154.000000, -83.000000)'>
 					<g transform='translate(154.000000, 83.000000)'>
@@ -55,6 +56,7 @@ export const StarEmptySvg = () => {
 			viewBox='0 0 16 16'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
+			aria-hidden='true'
 		>
 			<path
 				d='M8.16667 1.69995L10.2267 5.87328L14.8333 6.54662L11.5 9.79328L12.2867 14.38L8.16667 12.2133L4.04667 14.38L4.83333 9.79328L1.5 6.54662L6.10667 5.87328L8.16667 1.69995Z'

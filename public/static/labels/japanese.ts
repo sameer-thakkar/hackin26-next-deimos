@@ -444,6 +444,7 @@ export const JA = {
 		DEFAULT: 'こちらから更新についての連絡する場合があります',
 		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
 	},
+	CPUD_ERROR: '',
 	CPUD_ERROR_PHONE: '有効な電話番号を入力してください',
 
 	PMPCMN_PAYMENT_DETAILS: 'お支払い詳細を追加する',

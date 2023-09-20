@@ -67,7 +67,7 @@ const PromocodeContainer = styled.div`
 	}
 
 	button {
-		border: 1px solid ${colors.OKAY_GREEN} !important;
+		border: 1px solid ${colors.GREEN_3} !important;
 		background-color: ${colors.WHITE} !important;
 
 		&:focus {
@@ -75,7 +75,7 @@ const PromocodeContainer = styled.div`
 		}
 
 		&:hover {
-			background-color: ${colors.OKAY_GREEN} !important;
+			background-color: ${colors.GREEN_3} !important;
 
 			p {
 				color: ${colors.WHITE} !important;
@@ -248,7 +248,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 							src='https://cdn-s3.headout.com/assets/gif/cashback.gif'
 							height={3}
 							width={3}
-							alt='cashback GIF'
+							alt=''
 						/>
 					</ContainerItem>
 					<ContainerItem tailwind='items-center'>
@@ -265,7 +265,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 		} else if (couponError) {
 			return (
 				<Text
-					color={colors.WARNING_RED}
+					color={colors.WARNING_RED_1}
 					tailwind='mt-1 w-full block'
 					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 				>
@@ -359,11 +359,21 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 
 		return (
 			<ShowInputPromoCodeWrapper>
+				<ContainerItem tailwind={'mt-4 mb-2'}>
+					<Text
+						className='block'
+						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+						color={colors.GREY_DS.G2}
+						as='label'
+						for='promo-code-input'
+					>
+						{strings.CPPC_ENTER_PROMO}
+					</Text>
+				</ContainerItem>
 				<PromocodeContainer>
 					<Input
 						size='full'
 						value={promoCode}
-						placeholder={strings.CPPC_ENTER_PROMO}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 						handleChange={onPromoCodeInputChange}
 						maxLength='15'
@@ -490,7 +500,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 		const cashBackHTML = (
 			<Text
 				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-				color={colors.WARNING_RED}
+				color={colors.WARNING_RED_1}
 				tailwind='mt-1 w-full'
 				style={{ minHeight: 16 }}
 			>

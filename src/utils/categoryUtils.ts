@@ -1,10 +1,11 @@
-import { getWhitelistedCategoryIds } from './hostUtils';
 import {
 	addQueryParamToString,
 	getApiString,
 	getBaseUrl,
 	getSEOLanguageLabel,
 } from 'Utils/urlUtils';
+
+import { getWhitelistedCategoryIds } from './hostUtils';
 
 export const getParams = (category: any) => {
 	if (!category) return ``;

@@ -32,7 +32,7 @@ const AddressWrapper = styled.div`
 	}
 
 	.address-detail {
-		color: ${colors.BEACH};
+		color: ${colors.BEACH1};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	}
 `;

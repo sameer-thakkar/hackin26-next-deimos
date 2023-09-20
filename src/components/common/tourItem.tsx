@@ -281,6 +281,7 @@ const TourItemElements = ({
 		<TourItemWrapper ref={tourItemRef}>
 			<CardHead>
 				<TextBlock
+					as='h3'
 					className='block'
 					typeSetLabel={TYPE_LABELS.HEADING_SMALL}
 				>
