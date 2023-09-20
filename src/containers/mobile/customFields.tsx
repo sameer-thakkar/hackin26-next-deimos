@@ -46,7 +46,11 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { checkEmail, getZendeskInvalidCharacters } from 'Utils/validationUtils';
+import {
+	checkEmail,
+	formatErrorMessage,
+	getZendeskInvalidCharacters,
+} from 'Utils/validationUtils';
 
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 
@@ -440,9 +444,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				});
 				return ((value && value.length > 3) || forceValidate) &&
 					!isValid
-					? strings.CPUD_ERROR +
-							strings.PMPCMN_PHONE_NO_ERROR[0].toLowerCase() +
-							strings.PMPCMN_PHONE_NO_ERROR.slice(1)
+					? formatErrorMessage(strings.PMPCMN_PHONE_NO_ERROR)
 					: null;
 			}
 			return inputValue?.length < 1 && required && forceValidate
@@ -505,9 +507,9 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 						subtitle={subText}
 						error={
 							showErrorMessage && showErrorMessage.length > 1
-								? strings.CPUD_ERROR +
-								  strings.PMPCMN_ADD_PMPCMN_FULL_NAME[0].toLowerCase() +
-								  strings.PMPCMN_ADD_PMPCMN_FULL_NAME.slice(1)
+								? formatErrorMessage(
+										strings.PMPCMN_ADD_PMPCMN_FULL_NAME,
+								  )
 								: null
 						}
 						forElement='full-name'
@@ -699,21 +701,16 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
-		const customErrorMessage =
-			strings.CPUD_ERROR +
-			strings.CPUD_ERROR_EMAIL[0].toLowerCase() +
-			strings.CPUD_ERROR_EMAIL.slice(1);
+		const customErrorMessage = formatErrorMessage(strings.CPUD_ERROR_EMAIL);
 
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
 			const zendeskInvalidCharacters =
 				getZendeskInvalidCharacters(inputValue);
 			if (inputValue.length > 0 && zendeskInvalidCharacters)
-				return `${
-					strings.CPUD_ERROR +
-					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS[0].toLowerCase() +
-					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS.slice(1)
-				}: ${zendeskInvalidCharacters}`;
+				return `${formatErrorMessage(
+					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS,
+				)}: ${zendeskInvalidCharacters}`;
 			else if (inputValue.length > 0) return customErrorMessage;
 			return null;
 		};
