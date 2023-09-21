@@ -739,7 +739,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
 				const time = hasValidTime(pricing, date, tourTimeFromUrl)
 					? tourTimeFromUrl
-					: pricing.inventoryMapByTourDate[tourId][date][0].startTime;
+					: pricing.inventoryMapByTourDate?.[tourId]?.[date]?.[0]?.startTime;
 				return {
 					tourId,
 					date,
