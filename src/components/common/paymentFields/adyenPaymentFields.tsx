@@ -28,6 +28,7 @@ import {
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { formatErrorMessage } from 'Utils/validationUtils';
 
 import {
 	ADYEN,
@@ -86,7 +87,7 @@ const AdyenPaymentFields = ({
 			});
 			setCardHolderNameError(
 				cardHolderName?.length < 1
-					? strings.CARD_HOLDER_NAME_ERROR
+					? formatErrorMessage(strings.CARD_HOLDER_NAME_ERROR)
 					: null,
 			);
 		}

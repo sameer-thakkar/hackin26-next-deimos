@@ -8,6 +8,8 @@ import Conditional from 'Components/common/conditional';
 import { TickSvg } from 'Assets/svg/checkout';
 import { ChevronDownSvg } from 'Assets/svg/product';
 
+import { formatErrorMessage } from 'Utils/validationUtils';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -102,14 +104,6 @@ const DropdownWrapper = styled.div`
 
 		.error-tooltip {
 			margin-top: 8px;
-
-			span {
-				color: ${colors.WARNING_RED_1};
-				font-family: ${fonts.HALYARD.TEXT};
-				font-size: 12px;
-				font-weight: 500;
-				line-height: 12px;
-			}
 		}
 	}
 
@@ -220,10 +214,12 @@ const SelectionDropdown = ({
 			<Conditional if={showError}>
 				<div className='error-tooltip'>
 					<Text
+						as='span'
 						tailwind='block'
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						color={colors.WARNING_RED_1}
 					>
-						{strings.PLEASE_SELECT}
+						{formatErrorMessage(strings.PLEASE_SELECT)}
 					</Text>
 				</div>
 			</Conditional>

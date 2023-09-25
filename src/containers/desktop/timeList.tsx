@@ -40,6 +40,7 @@ import {
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
+import { formatErrorMessage } from 'Utils/validationUtils';
 
 import { setBookingTime } from 'Actions/booking';
 
@@ -719,9 +720,22 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 								{strings.VP_TITLE_SELECT_TIME_SLOT}
 							</Placeholder>
 						}
+						ariaLabelledBy='select-time'
+						ariaDescribedBy='select-time-error'
 					>
 						{timeSlotsList}
 					</TabularDropdown>
+					<Conditional if={highlight}>
+						<TextBlock
+							id='select-time-error'
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							className='block'
+							color={colors.WARNING_RED_1}
+							tailwind='mt-6 absolute'
+						>
+							{formatErrorMessage(strings.SELECT_PREFERRED_TIME)}
+						</TextBlock>
+					</Conditional>
 				</TimeListDropdown>
 			);
 		} else if (timeSlotsList?.length === 1) {
@@ -892,6 +906,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 						<TextBlock
 							as='h2'
 							className='select-text'
+							id='select-time'
 							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 						>
 							{strings.SELECT_PREFERRED_TIME}
