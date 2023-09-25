@@ -493,6 +493,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 		  })
 		: null;
 	switch (pageType) {
+		case FILTER_VIEW_PAGE_TYPE.PERSONA:
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			linkTexts = cityDisplayName
 				? [

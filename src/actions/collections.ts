@@ -3,6 +3,7 @@ import {
 	CollectionByCategoryIdActionTypes,
 	CollectionByCityCodeActionTypes,
 	CollectionByIdActionTypes,
+	CollectionByPersonaIdActionTypes,
 	CollectionBySubcategoryIdActionTypes,
 	CollectionCardByIdActionTypes,
 } from 'ReduxTypes/collections';
@@ -89,5 +90,25 @@ export const receiveCollectionBySubcategoryId = (
 	type: ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_SUBCATEGORY_ID,
 	cityCode,
 	subCategoryId,
+	data,
+});
+
+export const requestCollectionByPersonaId = (
+	cityCode: string,
+	personaAffinityId: number,
+): CollectionByPersonaIdActionTypes => ({
+	type: ActionTypes.REQUEST_COLLECTIONS_DATA_BY_PERSONA_ID,
+	cityCode,
+	personaAffinityId,
+});
+
+export const receiveCollectionByPersonaId = (
+	cityCode: string,
+	personaAffinityId: number,
+	data: object,
+): CollectionByPersonaIdActionTypes => ({
+	type: ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_PERSONA_ID,
+	cityCode,
+	personaAffinityId,
 	data,
 });

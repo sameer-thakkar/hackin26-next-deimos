@@ -23,7 +23,7 @@ const BlurEffectStyle = css`
 	display: none;
 `;
 
-const CarouselContainer = styled.div<{
+export const CarouselContainer = styled.div<{
 	hasPrevArrow: boolean;
 	hasNextArrow: boolean;
 }>`

@@ -13,6 +13,7 @@ import CollectionCard from 'Components/desktop/collectionCard';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
@@ -89,7 +90,7 @@ const TopAttractionCarouselElement = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { categoryId, subCategoryId, cityCode } = ownProps;
+	const { categoryId, subCategoryId, cityCode, personaId } = ownProps;
 	let collectionIds;
 
 	if (subCategoryId)
@@ -99,6 +100,12 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		);
 	else if (categoryId)
 		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+	else if (personaId)
+		collectionIds = getCollectionCardIdsByPersonaId(
+			state,
+			cityCode,
+			personaId,
+		);
 	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
 
 	return { collectionIds };

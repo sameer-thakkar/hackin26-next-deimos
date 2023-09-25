@@ -1393,6 +1393,7 @@ export const NL = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top attracties en bezienswaardigheden',
 		CITY: 'Top dingen om te doen in de {0}',
+		NO_CITY: 'Topactiviteiten',
 	},
 	PLACES_TO_VISIT: {
 		NAME: 'Bezienswaardigheden',
@@ -1872,6 +1873,9 @@ export const NL = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Miljoenen zijn dol op Headout',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: 'Ontdek volgens interesse',
 	},
 	USE_COUPON_CODE: 'GEBRUIK KORTINGSCODE',
 	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',

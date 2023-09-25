@@ -11,11 +11,12 @@ import {
 	getCanonicalUrl,
 	getMetaDescription,
 	getMetaTags,
+	getOGImageParams,
 	getTitle,
 } from 'Utils/citiesFeedPage';
 import { getDecodedUrlSlugs, getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
-import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
+import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -34,14 +35,13 @@ import {
 } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
+import { fetchPersonasByCity } from 'Thunks/persona';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchReviewsByCity } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
-	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
-	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
 	DEVICE_TYPE,
 	LFC_SLICE_TYPES,
@@ -104,52 +104,6 @@ const CityPage = (props: any) => {
 	) : (
 		<CitiesFeedPageMobile {...componentProps} />
 	);
-};
-
-const getOGimage = ({ store }: any) => {
-	const state = store.getState();
-	const cityCode = state?.city?.currentCityCode;
-	const isDesktop = PlatformUtils.isDesktop();
-	const platform = isDesktop
-		? BANNERS_PLATFORM.DESKTOP
-		: BANNERS_PLATFORM.MOBILE;
-
-	let imageUrl;
-
-	const banners =
-		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
-	if (banners?.length) imageUrl = banners[0].imageUrl;
-
-	if (!imageUrl) {
-		const isDesktop = PlatformUtils.isDesktop();
-		imageUrl = isDesktop
-			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
-			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0];
-	}
-
-	return getBannerImage({
-		imageUrl,
-		width: 768,
-		desktopImageHeight: 319,
-		mobileImageHeight: 895,
-	});
-};
-
-const getOGImageParams = ({ store, lang, url }: any) => {
-	const imageData = getOGimage({ store });
-	const title = getTitle({
-		store,
-		lang,
-	});
-	let params = {
-		title,
-		url,
-	};
-	if (imageData?.imageUrl) {
-		(params as any).imageData = imageData;
-	}
-
-	return params;
 };
 
 CityPage.getInitialProps = async ({
@@ -242,6 +196,7 @@ CityPage.getInitialProps = async ({
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
 		store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
+		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
 	];
 
 	const prismicLongFormUID = `city-${cityCode}`;

@@ -185,7 +185,6 @@ const HomePage = ({
 				lang={lang}
 				isGlobalHomePage
 				cityCode={GLOBAL_CITY_CODE}
-				isHomePage
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 					HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,

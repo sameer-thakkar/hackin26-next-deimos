@@ -1,0 +1,121 @@
+import styled, { css } from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const Container = styled.div`
+	padding: 2.4rem 0;
+`;
+
+export const InnerContainer = styled.div`
+	margin: 0 auto;
+	max-width: 120em;
+	min-width: 100em;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 4.2rem;
+
+	@media (max-width: 768px) {
+		max-width: none;
+		min-width: 100%;
+		gap: 2.4rem;
+	}
+`;
+
+export const HeadingContainer = styled.div`
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 100%;
+`;
+
+export const Heading = styled.h2`
+	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+
+	@media (max-width: 768px) {
+		padding: 0 2.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
+
+export const PersonaTitle = styled.div`
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	text-align: center;
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
+`;
+
+export const SwiperItemContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 4.8rem;
+`;
+
+export const Gallery = styled.div`
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	grid-auto-flow: column;
+	row-gap: 1.6rem;
+	column-gap: 1.2rem;
+	overflow-x: auto;
+	width: 100%;
+	padding: 0 2.4rem;
+
+	&::-webkit-scrollbar {
+		display: none;
+		height: 0;
+	}
+`;
+
+export const pill = css`
+	border-radius: 12rem;
+`;
+
+export const PersonaImage = styled.div`
+	${pill}
+	overflow: hidden;
+
+	--height: 18rem;
+	--width: 28.2rem;
+
+	height: var(--height);
+	width: var(--width);
+
+	img {
+		height: var(--height);
+		width: var(--width);
+		transition: all 0.3s;
+		transition-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+	}
+
+	@media (max-width: 768px) {
+		--height: 10rem;
+		--width: 15.6rem;
+	}
+`;
+
+export const GalleryItem = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.2rem;
+	height: min-content;
+
+	@media (min-width: 768px) {
+		&:hover {
+			${PersonaImage} {
+				img {
+					transform: scale(1.05);
+				}
+			}
+		}
+	}
+`;

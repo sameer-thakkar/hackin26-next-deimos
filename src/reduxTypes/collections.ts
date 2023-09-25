@@ -46,6 +46,7 @@ export type CollectionByIdStoreType = {
 	byCardIds: any;
 	byCategoryId: object;
 	bySubcategoryId: object;
+	byCityCodeAndPersonaId: object;
 	status: any;
 };
 
@@ -82,3 +83,20 @@ interface receiveCollectionBySubcategoryId {
 export type CollectionBySubcategoryIdActionTypes =
 	| requestCollectionBySubcategoryId
 	| receiveCollectionBySubcategoryId;
+
+interface requestCollectionByPersonaId {
+	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_PERSONA_ID;
+	cityCode: string;
+	personaAffinityId: number;
+}
+
+interface receiveCollectionByPersonaId {
+	type: typeof ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_PERSONA_ID;
+	cityCode: string;
+	personaAffinityId: number;
+	data: object;
+}
+
+export type CollectionByPersonaIdActionTypes =
+	| requestCollectionByPersonaId
+	| receiveCollectionByPersonaId;

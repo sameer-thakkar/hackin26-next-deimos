@@ -2,6 +2,7 @@ import { ActionTypes } from 'Actions/actions';
 import type {
 	TReviewActionCityParam,
 	TReviewActionCollectionParam,
+	TReviewActionPersonaParam,
 	TReviewActionTGIDParam,
 } from 'ReduxTypes/review';
 
@@ -94,4 +95,16 @@ export const appendReviewsByCity = ({
 		reviews,
 	},
 	type: ActionTypes.APPEND_REVIEWS_BY_CITY,
+});
+
+export const requestReviewsByPersona = (
+	params: Omit<TReviewActionPersonaParam, 'reviews'>,
+) => ({
+	payload: params,
+	type: ActionTypes.REQUEST_REVIEWS_BY_PERSONA,
+});
+
+export const receiveReviewsByPersona = (params: TReviewActionPersonaParam) => ({
+	payload: params,
+	type: ActionTypes.RECEIVE_REVIEWS_BY_PERSONA,
 });

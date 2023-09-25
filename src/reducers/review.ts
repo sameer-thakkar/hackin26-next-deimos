@@ -1,9 +1,11 @@
+import { generateFilterKey } from 'Utils/gen';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import { ActionTypes } from 'Actions/actions';
 import {
 	TReviewActionCityParam,
 	TReviewActionCollectionParam,
+	TReviewActionPersonaParam,
 	TReviewActionTGIDParam,
 	TReviewState,
 } from 'ReduxTypes/review';
@@ -12,11 +14,13 @@ const initialState: TReviewState = {
 	byTgIdAndFilter: {},
 	byCollectionIdAndSortOrder: {},
 	byCityAndSortOrder: {},
+	byPersonaAndCityAndSortOrder: {},
 	status: {
 		isFetching: {
 			byTgIdAndFilter: {},
 			byCollectionIdAndSortOrder: {},
 			byCityAndSortOrder: {},
+			byPersonaAndCityAndSortOrder: {},
 		},
 	},
 };
@@ -76,7 +80,7 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.REQUEST_REVIEWS_BY_COLLECTION: {
-			const { collectionId, filterType } = <TReviewActionCollectionParam>(
+			const { collectionId, sortOrder } = <TReviewActionCollectionParam>(
 				action.payload
 			);
 			return {
@@ -88,7 +92,7 @@ export const reviewStore = (
 						byCollectionIdAndSortOrder: {
 							...state.status.isFetching
 								.byCollectionIdAndSortOrder,
-							[evaluateReviewStoreKey(collectionId, filterType)]:
+							[evaluateReviewStoreKey(collectionId, sortOrder)]:
 								true,
 						},
 					},
@@ -268,6 +272,65 @@ export const reviewStore = (
 						reviews: currentReviews,
 						total,
 						nextOffset: Math.max(nextOffset, currentOffset),
+					},
+				},
+			};
+		}
+
+		case ActionTypes.REQUEST_REVIEWS_BY_PERSONA: {
+			const {
+				personaAffinityId,
+				city,
+				sortOrder = '',
+			} = <TReviewActionPersonaParam>action.payload;
+			const key = generateFilterKey(personaAffinityId, city, sortOrder);
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byPersonaAndCityAndSortOrder: {
+							...state.status.isFetching
+								.byPersonaAndCityAndSortOrder,
+							[key]: true,
+						},
+					},
+				},
+			};
+		}
+
+		case ActionTypes.RECEIVE_REVIEWS_BY_PERSONA: {
+			const {
+				reviews,
+				personaAffinityId,
+				city,
+				sortOrder = '',
+			} = <TReviewActionPersonaParam>action.payload;
+			if (!reviews) return;
+			let { items, total, nextOffset } = reviews;
+			nextOffset ??= total;
+			const reviewsMap = state?.byPersonaAndCityAndSortOrder;
+			const key = generateFilterKey(personaAffinityId, city, sortOrder);
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byPersonaAndCityAndSortOrder: {
+							...state.status.isFetching
+								.byPersonaAndCityAndSortOrder,
+							[key]: false,
+						},
+					},
+				},
+				byPersonaAndCityAndSortOrder: {
+					...reviewsMap,
+					[key]: {
+						reviews: items,
+						total,
+						nextOffset,
 					},
 				},
 			};

@@ -676,3 +676,6 @@ export const onEnterKeyPress = (
 
 export const createSanitisedIdentifer = (str: string) =>
 	str?.toUpperCase()?.replace(/ /g, '_')?.replace(/-/g, '_');
+
+export const generateFilterKey = (...ids: Array<string | number>) =>
+	ids.join('-');

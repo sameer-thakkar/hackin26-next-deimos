@@ -1,9 +1,15 @@
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getBannerImage } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 
-import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
-
-import { getDecodedUrlSlugs } from './gen';
+import {
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
+	BANNERS_PLATFORM,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
 
 const getCityDisplayName = ({ store }: any) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
@@ -52,4 +58,57 @@ const getMetaTags = ({ store }: any) => {
 	return tags;
 };
 
-export { getCanonicalUrl, getMetaDescription, getMetaTags, getTitle };
+const getOGimage = ({ store }: any) => {
+	const state = store.getState();
+	const cityCode = state?.city?.currentCityCode;
+	const isDesktop = PlatformUtils.isDesktop();
+	const platform = isDesktop
+		? BANNERS_PLATFORM.DESKTOP
+		: BANNERS_PLATFORM.MOBILE;
+
+	let imageUrl;
+
+	const banners =
+		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
+	if (banners?.length) imageUrl = banners[0].imageUrl;
+
+	if (!imageUrl) {
+		imageUrl = isDesktop
+			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
+			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0];
+	}
+
+	return getBannerImage({
+		imageUrl,
+		width: 768,
+		desktopImageHeight: 319,
+		mobileImageHeight: 895,
+	});
+};
+
+const getOGImageParams = ({ store, lang, url }: any) => {
+	const imageData = getOGimage({ store });
+	const title = getTitle({
+		store,
+		lang,
+	});
+	let params = {
+		title,
+		url,
+	};
+	if (imageData?.imageUrl) {
+		(params as any).imageData = imageData;
+	}
+
+	return params;
+};
+
+export {
+	getCanonicalUrl,
+	getCityDisplayName,
+	getMetaDescription,
+	getMetaTags,
+	getOGimage,
+	getOGImageParams,
+	getTitle,
+};

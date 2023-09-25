@@ -20,11 +20,13 @@ import {
 	receiveCollectionByCategoryId,
 	receiveCollectionByCityCode,
 	receiveCollectionById,
+	receiveCollectionByPersonaId,
 	receiveCollectionBySubcategoryId,
 	receiveCollectionCardById,
 	requestCollectionByCategoryId,
 	requestCollectionByCityCode,
 	requestCollectionById,
+	requestCollectionByPersonaId,
 	requestCollectionBySubcategoryId,
 } from 'Actions/collections';
 import { receiveProductList, receiveProducts } from 'Actions/product';
@@ -181,8 +183,17 @@ export const fetchCollections =
 		lang = 'en',
 		limit = 20,
 		includeChildCollection = false,
-		categoryId = null,
-		subCategoryId = null,
+		categoryId,
+		subCategoryId,
+		personaAffinityId,
+	}: {
+		cityCode?: string;
+		lang?: string;
+		limit?: number;
+		includeChildCollection?: boolean;
+		categoryId?: string;
+		subCategoryId?: string;
+		personaAffinityId?: number;
 	}): ThunkAction<void, any, unknown, Action<string>> =>
 	(dispatch, getState) => {
 		const cityCodeParam =
@@ -201,15 +212,20 @@ export const fetchCollections =
 		const childCollectionParam = includeChildCollection
 			? `&include-child-collections=1`
 			: '';
+		const personaParam = personaAffinityId
+			? `&personaAffinityId=${personaAffinityId}`
+			: '';
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}`;
+		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}${personaParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (categoryId) {
 			dispatch(requestCollectionByCategoryId(cityCode, categoryId));
 		} else if (subCategoryId) {
 			dispatch(requestCollectionBySubcategoryId(cityCode, subCategoryId));
+		} else if (personaAffinityId) {
+			dispatch(requestCollectionByPersonaId(cityCode, personaAffinityId));
 		} else {
 			dispatch(requestCollectionByCityCode(cityCode));
 		}
@@ -238,6 +254,14 @@ export const fetchCollections =
 						receiveCollectionBySubcategoryId(
 							cityCode,
 							subCategoryId,
+							collectionIds,
+						),
+					);
+				} else if (personaAffinityId) {
+					dispatch(
+						receiveCollectionByPersonaId(
+							cityCode,
+							personaAffinityId,
 							collectionIds,
 						),
 					);

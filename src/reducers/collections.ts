@@ -1,3 +1,5 @@
+import { generateFilterKey } from 'Utils/gen';
+
 import { ActionTypes } from 'Actions/actions';
 import { CollectionByIdStoreType } from 'ReduxTypes/collections';
 
@@ -8,6 +10,7 @@ const initialState: CollectionByIdStoreType = {
 	byCategoryId: {},
 	bySubcategoryId: {},
 	status: {},
+	byCityCodeAndPersonaId: {},
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -112,6 +115,31 @@ export const collectionsStore = (state = initialState, action) => {
 				bySubcategoryId: {
 					...state.bySubcategoryId,
 					[subCategoryId]: data,
+				},
+			};
+		}
+		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_PERSONA_ID: {
+			const { personaAffinityId, cityCode } = action;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[generateFilterKey(cityCode, personaAffinityId)]: true,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_PERSONA_ID: {
+			const { personaAffinityId, cityCode, data } = action;
+			const key = generateFilterKey(cityCode, personaAffinityId);
+			return {
+				...state,
+				status: {
+					...state.status,
+					[key]: false,
+				},
+				byCityCodeAndPersonaId: {
+					...state.byCityCodeAndPersonaId,
+					[key]: data,
 				},
 			};
 		}

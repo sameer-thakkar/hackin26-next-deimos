@@ -1,3 +1,5 @@
+import { TPaginationParams } from 'ReduxTypes/generics';
+
 export type TReviewMedia = {
 	url: string;
 	fileType: string;
@@ -36,14 +38,7 @@ export type TReview = {
 	tourGroup?: TTourGroupInfo;
 };
 
-export type TResponse = {
-	items: TReview[];
-	nextUrl?: string | null;
-	prevUrl?: string | null;
-	total: number;
-	nextOffset?: number | null;
-	prevOffset?: number | null;
-};
+export type TResponse = TPaginationParams<TReview>;
 
 export type TReviewThunkBaseParam = {
 	filterType?: string;
@@ -87,6 +82,21 @@ export type TReviewThunkCityParam = Omit<TReviewThunkBaseParam, 'filterType'> &
 
 export type TReviewActionCityParam = TReviewActionBaseParam & TCity;
 
+// PERSONA
+
+export type TPersona = { personaAffinityId: number };
+
+export type TReviewThunkPersonaParam = Omit<
+	TReviewThunkBaseParam,
+	'filterType'
+> &
+	TPersona &
+	TCity;
+
+export type TReviewActionPersonaParam = TReviewActionBaseParam &
+	TPersona &
+	TCity;
+
 export type TReviewStateReviews = Pick<TResponse, 'nextOffset' | 'total'> & {
 	reviews: TResponse['items'];
 };
@@ -95,11 +105,13 @@ export type TReviewState = {
 	byTgIdAndFilter: Record<string, TReviewStateReviews>;
 	byCollectionIdAndSortOrder: Record<string, TReviewStateReviews>;
 	byCityAndSortOrder: Record<string, TReviewStateReviews>;
+	byPersonaAndCityAndSortOrder: Record<string, TReviewStateReviews>;
 	status: {
 		isFetching: {
 			byTgIdAndFilter: Record<string, boolean>;
 			byCollectionIdAndSortOrder: Record<string, boolean>;
 			byCityAndSortOrder: Record<string, boolean>;
+			byPersonaAndCityAndSortOrder: Record<string, boolean>;
 		};
 	};
 };

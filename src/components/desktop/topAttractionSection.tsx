@@ -15,7 +15,10 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
-import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
+import {
+	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsByPersonaId,
+} from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -23,13 +26,13 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const TopAttractionSectionWrapper = styled.div<{
+export const TopAttractionSectionWrapper = styled.div<{
 	$hasTransparentBackground: boolean;
 }>`
 	margin-top: 6rem;
 	width: 100%;
 	background: ${({ $hasTransparentBackground }) =>
-		$hasTransparentBackground ? 'transparent' : `${colors.GREY['F8']}`}};
+		$hasTransparentBackground ? 'transparent' : `${colors.GREY['F8']}`};
 
 	.view-all-link-text {
 		color: ${colors.GREY['44']};
@@ -55,23 +58,27 @@ const SectionContainer = styled.div`
 type TopAttractionSectionProps = {
 	cityName?: string;
 	cityCode?: string;
+	personaId?: number;
 	lang?: string;
 	isGlobalHomePage?: boolean;
 	collectionIds?: any;
 	currentCollectionId?: any;
 	onScrollIntoView?: any;
 	hasTransparentBackground?: boolean;
+	showCityNameInHeading?: boolean;
 };
 
 const TopAttractionSection = ({
 	cityCode,
 	cityName,
+	personaId,
 	lang,
 	isGlobalHomePage,
 	collectionIds,
 	currentCollectionId,
 	onScrollIntoView,
 	hasTransparentBackground = false,
+	showCityNameInHeading = true,
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -89,10 +96,12 @@ const TopAttractionSection = ({
 						title={
 							isGlobalHomePage
 								? strings.TOP_ATTRACTION.GLOBAL
-								: strings.formatString(
+								: showCityNameInHeading
+								? strings.formatString(
 										strings.TOP_ATTRACTION.CITY,
 										cityName,
 								  )
+								: strings.TOP_ATTRACTION.NO_CITY
 						}
 						onScrollIntoView={onScrollIntoView}
 						headingType={'h2'}
@@ -127,6 +136,7 @@ const TopAttractionSection = ({
 					<TopAttractionCarousel
 						lang={lang}
 						cityCode={cityCode}
+						personaId={personaId}
 						currentCollectionId={currentCollectionId}
 						showAllCards={isGlobalHomePage}
 						onSlideChanged={onSlideChanged}
@@ -138,8 +148,14 @@ const TopAttractionSection = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => ({
-	collectionIds: getCollectionCardIdsByCityCode(state, ownProps.cityCode),
+const mapStateToProps = (
+	state: any,
+	{ personaId = -1, cityCode }: { personaId?: number; cityCode: string },
+) => ({
+	collectionIds:
+		personaId !== -1
+			? getCollectionCardIdsByPersonaId(state, cityCode, personaId)
+			: getCollectionCardIdsByCityCode(state, cityCode),
 });
 
 export default connect(mapStateToProps)(TopAttractionSection);

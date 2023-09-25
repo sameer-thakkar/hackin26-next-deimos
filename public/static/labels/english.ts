@@ -1403,6 +1403,7 @@ export const EN = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top things to do Worldwide',
 		CITY: 'Top things to do in {0}',
+		NO_CITY: 'Top things to do',
 	},
 	PLACES_TO_VISIT: {
 		NAME: 'Places to Visit',
@@ -1980,6 +1981,9 @@ export const EN = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Millions love heading out with us',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: 'Explore by Interests',
 	},
 	USE_COUPON_CODE: 'Use Coupon Code',
 	MINIMUM_10_OFF: 'Minimum 10% off when you book on the Headout App',

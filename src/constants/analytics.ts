@@ -144,6 +144,11 @@ export const ANALYTICS_PROPERTIES = {
 	LIVE_PRICING_ENABLED: 'Is Live Pricing Enabled',
 	APP_ONLY_DISCOUNT: 'App Only Discount',
 	PROMOCODE_DISPLAYED: 'Promocode Displayed',
+	FILTER_NAME: 'Filter Name',
+	ENTITY_TYPE: 'Entity Type',
+	IS_SELECTED: 'Is Selected',
+	NUMBER_OF_EXPERIENCES: 'No Of Experiences',
+	PERSONA_TYPE: 'Persona Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -267,6 +272,14 @@ export const ANALYTICS_EVENTS = {
 		POPUP_CLOSED: 'Experience Page Popup Closed',
 		POPUP_CTA_CLICKED: 'Experience Page CTA Clicked',
 	},
+	PERSONA: {
+		SELECTED: 'Persona Selected',
+		FILTER_APPLIED: 'Persona Filter Applied',
+		SECTION_VIEWED: 'Persona Page Section Viewed',
+		CATEGORY_FILTER_CLICKED: 'Category Filter Clicked',
+		EXPERIENCES_FILTERED: 'Experiences Filtered',
+		PAGE_VIEWED: 'Persona Page Viewed',
+	},
 };
 
 export const SELECT_PAGE = {
@@ -284,6 +297,13 @@ export const SELECT_PAGE = {
 };
 
 //section names
+export const PERSONA_PAGE = {
+	TOP_THINGS_TO_DO: 'Top Things To Do',
+	TOP_EXPERIENCES: 'Top Experiences',
+	REVIEWS: 'Reviews',
+	BROWSE_BY_THEMES: 'Browse By Themes',
+	NEARBY_CITIES: 'Nearby Cities',
+};
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',
 	TOP_DESTINATIONS: 'Top Destinations',

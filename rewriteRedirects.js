@@ -99,10 +99,23 @@ const internalRewrites = [
 	// Reviews pages
 	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
 	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
+	// Persona Pages
+	{
+		source: '/:lang/(.*)city-:city/(.*)-p-:personaId',
+		destination: '/:lang/cities/:city/:personaId',
+	},
+	{
+		source: '/(.*)-city-:city/(.*)-p-:personaId',
+		destination: '/en/cities/:city/:personaId?isRWFallbackLang=true',
+	},
 	// Cities Pages
 	{
 		source: '/:lang/(.*)city-:city(\\D+)',
 		destination: '/:lang/cities/:city',
+	},
+	{
+		source: '/(.*)-city-:city(\\D+)',
+		destination: '/en/cities/:city?isRWFallbackLang=true',
 	},
 	// Places to Visit pages
 	{
@@ -112,10 +125,6 @@ const internalRewrites = [
 	{
 		source: '/(.*)-pv-:city(\\D+)',
 		destination: '/en/places-to-visit/:city?isRWFallbackLang=true',
-	},
-	{
-		source: '/(.*)-city-:city(\\D+)',
-		destination: '/en/cities/:city?isRWFallbackLang=true',
 	},
 	{
 		source: '/post-covid19-travelling-to-:country',

@@ -389,6 +389,7 @@ CollectionsPage.getInitialProps = async ({
 	let videoData: VideoMetaInfo | null = null;
 	if (videos?.length > 0) {
 		const { url, metadata } = videos[0] as Video;
+		if (!metadata) return;
 		const { videoDuration: duration, uploadDate } = metadata;
 		const isVideoAvailableOnUI =
 			deviceType === DEVICE_TYPE.MOBILE

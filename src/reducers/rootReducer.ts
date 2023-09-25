@@ -21,6 +21,7 @@ import { orderList } from 'Reducers/order';
 import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
+import { personaStore } from 'Reducers/persona';
 import { pricingStore } from 'Reducers/pricing';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
@@ -63,6 +64,7 @@ const rootReducer = combineReducers({
 	paymentGatewayStore,
 	wishlistStore,
 	pricingStore,
+	personaStore,
 	referralStore,
 	faqStore,
 	reviewStore,

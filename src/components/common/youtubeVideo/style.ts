@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
 
-const disableActions = css`
+export const disableActions = css`
 	touch-action: none;
 	pointer-events: none;
 `;

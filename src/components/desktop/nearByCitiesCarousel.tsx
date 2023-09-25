@@ -16,7 +16,11 @@ import { getCurrentLanguageCode, getNearByCityCodes } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
-const NearByCitiesCarousel = () => {
+type TProps = {
+	onScrollIntoView?: (ref: any) => void;
+};
+
+const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
 	const citiesCarouselRef = useRef<CarouselRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
@@ -32,6 +36,7 @@ const NearByCitiesCarousel = () => {
 			<FeedSectionHeader
 				headingType={'h2'}
 				title={strings.NEARBY_CITIES_TO_EXPLORE}
+				onScrollIntoView={onScrollIntoView}
 			>
 				<SectionHeaderRightContainer>
 					<ViewAllLink

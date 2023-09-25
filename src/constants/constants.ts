@@ -138,6 +138,7 @@ export const ORDER_STATUS_TYPES = {
 export const PAGE_TYPE = {
 	HOME: 'Home Page',
 	CITY: 'City Page',
+	PERSONA: 'Persona Page',
 	SEARCH_LIST: 'Search Results Page',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
@@ -623,6 +624,13 @@ export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = [
 	'sort-order',
 	'limit',
 	'offset',
+];
+
+export const PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS = [
+	'offset',
+	'limit',
+	'categories',
+	'subCategories',
 ];
 
 export const FILTER_SORT_AND_OFFSET_KEYS = [
@@ -1289,6 +1297,11 @@ export const COLLECTION_PAGE_SECTIONS = {
 	CAROUSEL: 'CAROUSEL',
 };
 
+export const PERSONA_PAGE_SECTIONS = {
+	PRODUCT_CARDS: 'PRODUCT_CARDS',
+	CATEGORY_FILTER: 'CATEGORY_FILTER',
+};
+
 export const GLOBAL_CITY_CODE = 'GLOBAL';
 export const ALL_COLLECTIONS = 'ALL_COLLECTIONS';
 export const ALL_SUB_CATEGORIES = 'ALL_SUB_CATEGORIES';
@@ -1300,6 +1313,7 @@ export const FILTER_VIEW_PAGE_TYPE = {
 	CATEGORY: 'Category Page',
 	SUB_CATEGORY: 'Sub Category Page',
 	TOUR_LIST_PAGE: 'Tour List Page',
+	PERSONA: 'Persona Page',
 };
 
 export const CANCELLATION_POLICY = {
@@ -1585,6 +1599,9 @@ export const REM_VALUES = {
 
 export const ENTITY_ICONS_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/categories';
+
+export const PERSONA_ASSETS_FOLDER_LINK =
+	'https://cdn-imgix.headout.com/persona-affinity';
 
 export const LFC_SLICE_TYPES = {
 	RICH_TEXT: 'rich_text',

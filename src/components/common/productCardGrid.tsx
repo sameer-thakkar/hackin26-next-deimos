@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import classNames from 'classnames';
+import styled from 'styled-components';
 
 import LoadingButton from 'Components/common/loadingButton';
 import ProductCard from 'Components/common/productCardComponent';
@@ -16,8 +17,13 @@ import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	OLD_LAYOUT_COLLECTION_IDS,
+	PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const ConditionallyViewable = styled.div<{ $shouldShow?: boolean }>`
+	${({ $shouldShow = true }) => !$shouldShow && 'display: none;'}
+`;
 
 type ProductCardGridProps = {
 	/** Note:
@@ -43,6 +49,14 @@ type ProductCardGridProps = {
 	isFilterPage?: boolean;
 	eagerLoadFirstImage?: boolean;
 	parentIdentifier?: string;
+	personaAffinityId?: number;
+	/**
+	 * The number of products which are only for interlinking
+	 * and are not actually shown to the user, total number
+	 * of items - numberOfOnlyIndexableProducts = number of
+	 * products actually shown to the user
+	 */
+	numberOfOnlyIndexableProducts?: number;
 };
 
 const ProductCardGrid = (props: ProductCardGridProps) => {
@@ -65,6 +79,8 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		isFilterPage,
 		eagerLoadFirstImage = false,
 		parentIdentifier = 'product-card-grid',
+		personaAffinityId,
+		numberOfOnlyIndexableProducts = 0,
 	} = props;
 
 	const [currentProductIds, setCurrentProductIds] =
@@ -86,16 +102,24 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				showCityName,
 			};
 
+			const shouldShowCard = !(
+				!!nextOffset &&
+				numberOfOnlyIndexableProducts !== 0 &&
+				i >= nextOffset - numberOfOnlyIndexableProducts
+			);
+
 			return (
-				<ProductCard
-					key={productId}
-					cardIndex={i}
-					priority={eagerLoadFirstImage && i === 0}
-					fullWidthCards={isMobile}
-					verticalGapBetweenCard
-					parentIdentifier={parentIdentifier}
-					{...props}
-				/>
+				<ConditionallyViewable $shouldShow={shouldShowCard}>
+					<ProductCard
+						key={productId}
+						cardIndex={i}
+						priority={eagerLoadFirstImage && i === 0}
+						fullWidthCards={isMobile}
+						verticalGapBetweenCard
+						parentIdentifier={parentIdentifier}
+						{...props}
+					/>
+				</ConditionallyViewable>
 			);
 		});
 
@@ -107,7 +131,9 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		getQueryObject({
 			search: pageSortingParams,
 		}),
-		CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+		personaAffinityId
+			? PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS
+			: CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	);
 	// @ts-expect-error TS(2339): Property 'limit' does not exist on type '{}'.
 	const { limit = NEXT_NEW_PRODUCTS_PAGINATION } = query;
@@ -137,29 +163,35 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				Number(collectionId),
 			);
 		}
+		if (isCollectionGrid) {
+			showMoreClickCallback({
+				id: collectionId,
+				lang,
+				params: nextPageAPIQuery,
+				...(isOldLayoutCollection && {
+					includeCarouselSections: true,
+				}),
+			});
+		} else if (personaAffinityId) {
+			showMoreClickCallback(nextPageAPIQueryObj);
+		} else
+			showMoreClickCallback({
+				cityCode,
+				queryParams: nextPageAPIQuery,
+				limit: nextPageLimit,
+				nextPageUrl: null,
+				categoryId,
+			});
 
-		!isCollectionGrid
-			? showMoreClickCallback({
-					cityCode,
-					queryParams: nextPageAPIQuery,
-					limit: nextPageLimit,
-					nextPageUrl: null,
-					categoryId,
-			  })
-			: showMoreClickCallback({
-					id: collectionId,
-					lang,
-					params: nextPageAPIQuery,
-					...(isOldLayoutCollection && {
-						includeCarouselSections: true,
-					}),
-			  });
 		trackEvent({
 			eventName: 'Pagination Clicked',
 			Type: 'Show More',
 			'Next Items Count':
 				nextPageLimit > totalItems
-					? totalItems - limit
+					? Math.max(
+							totalItems - limit + numberOfOnlyIndexableProducts,
+							0,
+					  )
 					: NEXT_NEW_PRODUCTS_PAGINATION,
 		});
 		// Remove this after final testing

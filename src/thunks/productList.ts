@@ -6,10 +6,19 @@ import {
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { generateFilterKey } from 'Utils/gen';
 import { read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { addQueryParamToString, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import {
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	shouldFetch,
+} from 'Utils/stateUtils';
+import {
+	addQueryParamsToUrl,
+	addQueryParamToString,
+	getApiCDNBaseUrl,
+} from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -19,6 +28,7 @@ import {
 	requestRecentProductIdList,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { TPersonaProductListThunkParam } from 'ReduxTypes/persona';
 
 import {
 	GLOBAL_CITY_CODE,
@@ -264,6 +274,72 @@ export const fetchProductListByTag =
 						params,
 						response: json,
 						nextPage: nextPageUrl !== null,
+						url,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchProductListByPersonaId =
+	({
+		city,
+		personaAffinityId,
+		offset = 0,
+		limit = 24,
+		useSeatMap = true,
+		includeHidden = false,
+		includeUnavailable = false,
+		req,
+		categories = [],
+		subCategories = [],
+	}: TPersonaProductListThunkParam) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state).toUpperCase();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+		const urlBase = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v6/tour-groups/list-by/persona-affinity/${personaAffinityId}`;
+		const url = `${addQueryParamsToUrl(urlBase, {
+			city,
+			'use-seatmap-prices': useSeatMap ? 1 : 0,
+			'include-hidden': includeHidden,
+			'include-unavailable': includeUnavailable,
+			language: lang,
+			offset,
+			limit,
+			categoryIds: categories.join(','),
+			subCategoryIds: subCategories.join(','),
+		})!}${currencyParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		const personaParam = `pa-${personaAffinityId}-${
+			generateFilterKey(...[...categories, ...subCategories].sort()) ||
+			'DEFAULT'
+		}`;
+
+		dispatch(
+			requestProductList({
+				cityCode: city,
+				params: personaParam,
+			}),
+		);
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveProductList({
+						cityCode: city,
+						params: personaParam,
+						response: json,
 						url,
 					}),
 				);

@@ -128,6 +128,7 @@ export const getListPageScriptMeta = ({
 		switch (pageType) {
 			case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			case FILTER_VIEW_PAGE_TYPE.PERSONA:
 			case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE: {
 				const { categoryId, name, heading } = listPageInfo ?? {};
 				const {

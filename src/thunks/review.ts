@@ -11,15 +11,18 @@ import {
 	appendReviewsByCollection,
 	receiveReviewsByCity,
 	receiveReviewsByCollection,
+	receiveReviewsByPersona,
 	receiveReviewsByTgid,
 	requestReviewsByCity,
 	requestReviewsByCollection,
+	requestReviewsByPersona,
 	requestReviewsByTgid,
 } from 'Actions/review';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type {
 	TReviewThunkCityParam,
 	TReviewThunkCollectionParam,
+	TReviewThunkPersonaParam,
 	TReviewThunkTGIDParam,
 } from 'ReduxTypes/review';
 
@@ -136,6 +139,55 @@ export const fetchReviewsByCity =
 							reviews: json,
 						},
 					),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
+
+export const fetchReviewsByPersona =
+	({
+		personaAffinityId,
+		city,
+		limit = 8,
+		offset = 0,
+		sortOrder = 'DESC',
+	}: Omit<TReviewThunkPersonaParam, 'lang'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const apiCDNBaseUrl = getApiCDNBaseUrl({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v1/persona-affinities/${personaAffinityId}/reviews`;
+		const url = addQueryParamsToUrl(urlBase, {
+			city,
+			limit,
+			offset,
+			sortOrder,
+			language: lang.toUpperCase(),
+		})!;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		dispatch(
+			requestReviewsByPersona({ city, sortOrder, personaAffinityId }),
+		);
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveReviewsByPersona({
+						personaAffinityId,
+						city,
+						sortOrder,
+						reviews: json,
+					}),
 				);
 			})
 			.catch(err => {

@@ -18,6 +18,7 @@ import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
@@ -28,11 +29,15 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const TopAttractionSectionWrapper = styled.div`
+export const TopAttractionSectionWrapper = styled.div<{
+	$hasTransparentBackground: boolean;
+}>`
 	margin-top: 2.4em;
 	width: 100%;
 	${({ isCategoriesPage }) =>
 		!isCategoriesPage && `background: ${colors.GREY['F8']}`};
+	${({ $hasTransparentBackground }) =>
+		$hasTransparentBackground && 'background: transparent'};
 
 	.view-all-link-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -40,7 +45,7 @@ const TopAttractionSectionWrapper = styled.div`
 	}
 `;
 
-const FeedSectionHeader = styled.div`
+export const FeedSectionHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -68,7 +73,7 @@ const FeedSectionHeader = styled.div`
 	}
 `;
 
-const SectionContainer = styled.div`
+export const SectionContainer = styled.div`
 	${({ isCategoriesPage }) =>
 		!isCategoriesPage && `padding-top: 3.2em; padding-bottom: 1.2em`};
 	display: flex;
@@ -78,20 +83,26 @@ const SectionContainer = styled.div`
 type TopAttractionSectionProps = {
 	cityName?: string;
 	cityCode?: string;
+	personaId?: number;
 	lang?: string;
 	isGlobalHomePage?: boolean;
 	isCategoriesPage?: boolean;
+	hasTransparentBackground?: boolean;
+	showCityNameInHeading?: boolean;
 };
 
 const TopAttractionSection = ({
 	cityCode,
 	cityName,
+	personaId,
 	lang,
 	isGlobalHomePage,
 	isCategoriesPage,
 	currentCollectionId,
 	collectionIds,
 	onScrollIntoView,
+	hasTransparentBackground = false,
+	showCityNameInHeading = true,
 }: TopAttractionSectionProps) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
@@ -105,17 +116,22 @@ const TopAttractionSection = ({
 		: [];
 	return (
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
-			<TopAttractionSectionWrapper isCategoriesPage={isCategoriesPage}>
+			<TopAttractionSectionWrapper
+				isCategoriesPage={isCategoriesPage}
+				$hasTransparentBackground={hasTransparentBackground}
+			>
 				<SectionContainer isCategoriesPage={isCategoriesPage}>
 					<TrackScrollIntoView callback={onScrollIntoView}>
 						<FeedSectionHeader className='core-section-header-container'>
 							<LH2 className={'heading-text'}>
 								{!cityCode || isGlobalHomePage
 									? strings.TOP_ATTRACTION.GLOBAL
-									: strings.formatString(
+									: showCityNameInHeading
+									? strings.formatString(
 											strings.TOP_ATTRACTION.CITY,
 											cityName,
-									  )}
+									  )
+									: strings.TOP_ATTRACTION.NO_CITY}
 							</LH2>
 							<Conditional if={isCityBasedEntity}>
 								<Link
@@ -143,6 +159,7 @@ const TopAttractionSection = ({
 					<TopAttractionCarousel
 						lang={lang}
 						cityCode={cityCode || GLOBAL_CITY_CODE}
+						personaId={personaId}
 						isCategoriesPage={isCategoriesPage}
 						currentCollectionId={currentCollectionId}
 						showAllCards={isGlobalHomePage}
@@ -154,7 +171,7 @@ const TopAttractionSection = ({
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { categoryId, subCategoryId, cityCode } = ownProps;
+	const { categoryId, subCategoryId, cityCode, personaId } = ownProps;
 	let collectionIds;
 
 	if (subCategoryId)
@@ -164,6 +181,12 @@ const mapStateToProps = (state, ownProps) => {
 		);
 	else if (categoryId)
 		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+	else if (personaId)
+		collectionIds = getCollectionCardIdsByPersonaId(
+			state,
+			cityCode,
+			personaId,
+		);
 	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
 
 	return { collectionIds };

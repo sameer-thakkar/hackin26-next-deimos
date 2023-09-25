@@ -39,6 +39,7 @@ import {
 } from 'Actions/productCard';
 import { getElementFromUniqueId } from 'Reducers/productCard';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DESCRIPTORS, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -185,11 +186,24 @@ const ProductCardComponent = ({
 	};
 
 	const sendAnalyticsEvent = () => {
-		const { id } = productCard;
+		const {
+			id,
+			name,
+			primaryCollection,
+			primaryCategory,
+			primarySubCategory,
+		} = productCard;
 		trackEvent({
 			eventName: 'Experience Card Clicked',
-			'Tour Group ID': id,
-			Position: cardIndex,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: name,
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: primaryCollection?.id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: primaryCollection?.name,
+			[ANALYTICS_PROPERTIES.CATEGORY_ID]: primaryCategory?.id,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: primaryCategory?.name,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: primarySubCategory?.id,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: primarySubCategory?.name,
+			[ANALYTICS_PROPERTIES.POSITION]: cardIndex,
 			'Card Type': isComparisonTable
 				? PRODUCT_CARD_TYPE.COMPARISON
 				: isPinnedCard

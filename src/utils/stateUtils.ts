@@ -1,7 +1,9 @@
 import { getPlaceholderBanner } from 'Utils/cityUtils';
+import { generateFilterKey } from 'Utils/gen';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
+import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
 import {
@@ -497,6 +499,15 @@ export const getCollectionCardIdsBySubcategoryId = (
 	return state?.collectionsStore?.bySubcategoryId?.[subCategoryId];
 };
 
+export const getCollectionCardIdsByPersonaId = (
+	state: any,
+	cityCode: string,
+	personaId: number,
+) => {
+	const key = generateFilterKey(cityCode, personaId);
+	return state?.collectionsStore?.byCityCodeAndPersonaId?.[key];
+};
+
 export const getCollectionCardById = (state: any, id: any) => {
 	return state?.collectionsStore?.byCardIds?.[String(id)];
 };
@@ -536,6 +547,18 @@ export const getProductListByCityCode = (
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
 	return state?.productList?.[cityCode];
+};
+
+export const getProductListByPersona = (
+	state: any,
+	cityCode: string,
+	personaAffinityId: number,
+	categories: number[] = [],
+) => {
+	const key = `pa-${personaAffinityId}-${
+		generateFilterKey(...categories.sort()) || 'DEFAULT'
+	}`;
+	return state?.productList?.[cityCode]?.[key];
 };
 
 export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
@@ -702,5 +725,42 @@ export const getCollectionReviews = (
 	if (!byCollectionIdAndSortOrder[key])
 		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
 	const { reviews, total, nextOffset } = byCollectionIdAndSortOrder[key];
+	return { reviews, total, nextOffset, isFetching };
+};
+
+export const getPersonas = (state: any, city: string) =>
+	(state?.personaStore as TPersonaReduxState)?.[city];
+
+export const getPersonaByCityAndId = (state: any, city: string, id: number) =>
+	(state?.personaStore as TPersonaReduxState)?.[city].personaAffinities?.find(
+		p => p.id === id,
+	);
+
+export const getCategoriesByPersonaId = (
+	state: any,
+	city: string,
+	id: number,
+) =>
+	(state?.personaStore as TPersonaReduxState)?.[city]?.[id]
+		?.availableCategories ?? [];
+
+export const getPersonaReviews = (
+	state: any,
+	city: string,
+	persona: number,
+	sortOrder = 'DESC',
+): TReviewFetchReturn => {
+	if (!state || !state.reviewStore) return;
+	const key = generateFilterKey(persona, city, sortOrder);
+	const { isFetching, byPersonaAndCityAndSortOrder } = state.reviewStore;
+	const currentFetchingStatus =
+		isFetching?.byCollectionIdAndSortOrder[key] ?? true;
+	if (!byPersonaAndCityAndSortOrder[key])
+		return {
+			isFetching: !!currentFetchingStatus,
+			total: 0,
+			reviews: [],
+		};
+	const { reviews, total, nextOffset } = byPersonaAndCityAndSortOrder[key];
 	return { reviews, total, nextOffset, isFetching };
 };

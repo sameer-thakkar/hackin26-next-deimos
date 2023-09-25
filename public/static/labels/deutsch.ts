@@ -1401,6 +1401,7 @@ export const DE = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top-Erlebnisse weltweit',
 		CITY: 'Top-Erlebnisse in {0}',
+		NO_CITY: 'Die besten Erlebnisse',
 	},
 	PLACES_TO_VISIT: {
 		NAME: 'Top-Attraktionen',
@@ -1884,6 +1885,9 @@ export const DE = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Unsere Gäste lieben Headout',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: 'Nach Interessen erkunden',
 	},
 	USE_COUPON_CODE: 'MIT DEM CODE',
 	MINIMUM_10_OFF: 'Mindestens 10 % Rabatt auf Buchungen in der Headout App',

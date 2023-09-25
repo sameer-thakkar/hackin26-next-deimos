@@ -1425,6 +1425,7 @@ export const FR = {
 	TOP_ATTRACTION: {
 		GLOBAL: ' Meilleures choses à faire dans le monde entier',
 		CITY: 'Meilleures choses à faire à {0}',
+		NO_CITY: 'Meilleures expériences',
 	},
 	PLACES_TO_VISIT: {
 		NAME: 'Lieux a Visiter',
@@ -1910,6 +1911,9 @@ export const FR = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Des millions de personnes adorent partir avec nous',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: "Explorer par centres d'intérêt",
 	},
 	USE_COUPON_CODE: 'UTILISER LE CODE PROMO',
 	MINIMUM_10_OFF:

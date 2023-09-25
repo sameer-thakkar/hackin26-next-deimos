@@ -12,16 +12,18 @@ import {
 } from 'Components/common/travelerMediaTiles/style';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getCityReviews,
 	getCollectionReviews,
 	getCurrentLanguageCode,
+	getPersonaReviews,
 } from 'Utils/stateUtils';
 
 import type { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
 
+import { ANALYTICS_EVENTS, PERSONA_PAGE } from 'Constants/analytics';
 import { HEART_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -41,7 +43,12 @@ const MultiSlideStoryCarousel = dynamic(
 		),
 );
 
-const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
+const ReviewSection = ({
+	isDesktop = false,
+	city,
+	collection,
+	persona,
+}: TProps) => {
 	const [reviewIndex, setReviewIndex] = useState(0);
 	const [mediaIndex, setMediaIndex] = useState(0);
 	const [dataRecorded, setDataRecorded] = useState(false);
@@ -55,11 +62,14 @@ const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
 
 	const { currentLanguage, reviewData } = useSelector(state => {
 		const currentLanguage = getCurrentLanguageCode(state) as string;
-		const reviewData = (city ? getCityReviews : getCollectionReviews)(
-			state,
-			// because one of two will always be defined.
-			city ?? collection,
-		);
+		let reviewData;
+		if (collection) {
+			reviewData = getCollectionReviews(state, collection);
+		} else if (persona) {
+			reviewData = getPersonaReviews(state, city!, persona);
+		} else {
+			reviewData = getCityReviews(state, city!);
+		}
 		return { currentLanguage, reviewData };
 	});
 
@@ -91,6 +101,13 @@ const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
 		if (dataRecorded) return;
 		if (isOnScreen) {
 			trackEvent({ eventName: 'Review Section Viewed' });
+			if (persona) {
+				trackSectionViews(
+					ANALYTICS_EVENTS.PERSONA.SECTION_VIEWED,
+					PERSONA_PAGE.REVIEWS,
+					3,
+				)(containerRef);
+			}
 			setDataRecorded(true);
 		}
 	}, [dataRecorded, isOnScreen]);

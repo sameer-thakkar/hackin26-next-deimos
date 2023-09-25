@@ -47,6 +47,7 @@ import {
 	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
+	getPersonas,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -72,6 +73,13 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
+);
+
+const PersonaAffinityEntryBox = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PersonaAffinityEntryBox' */ 'Containers/common/personaAffinity/entryBox'
+		),
 );
 
 export const SectionHeaderRightContainer = styled.div`
@@ -130,6 +138,7 @@ const CitiesPageElements = ({
 	onMountDispatch,
 	pageType,
 	blogPosts,
+	shouldShowPersonaSection,
 }: any) => {
 	const recommendedProductsCarouselRef = useRef<SwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
@@ -269,6 +278,9 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
+					<Conditional if={shouldShowPersonaSection}>
+						<PersonaAffinityEntryBox />
+					</Conditional>
 					<TopAttractionSection
 						lang={lang}
 						cityCode={cityCode}
@@ -368,6 +380,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			?.productIdList || [];
 	const blogPosts = getBlogsByCityCode({ state, cityCode: cityCode });
 	const pageType = getCurrentPage(state);
+
+	const shouldShowPersonaSection =
+		(getPersonas(state, cityCode)?.personaAffinities ?? []).length > 2;
+
 	return {
 		location,
 		lang,
@@ -386,6 +402,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		sections,
 		blogPosts,
 		pageType,
+		shouldShowPersonaSection,
 	};
 };
 

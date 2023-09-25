@@ -1433,6 +1433,7 @@ export const IT = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Le migliori cose da fare in tutto il mondo',
 		CITY: 'Le migliori cose da fare a {0}',
+		NO_CITY: 'Le migliori cose da fare',
 	},
 	PLACES_TO_VISIT: {
 		NAME: 'Luoghi da Visitare',
@@ -1908,7 +1909,9 @@ export const IT = {
 	REVIEW_SECTION: {
 		HEADING: 'I nostri ospiti amano Headout',
 	},
-
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: 'Scopri in base ai tuoi interessi',
+	},
 	USE_COUPON_CODE: 'USA IL CODICE DEL COUPON',
 	MINIMUM_10_OFF:
 		'A partire dal 10% di sconto se prenoti sull’app di Headout',

@@ -4,6 +4,7 @@ import {
 	CDN_IMGIX_PRISMIC,
 	ENTITY_ICONS_FOLDER_LINK,
 	FLAGS_FOLDER_URL,
+	PERSONA_ASSETS_FOLDER_LINK,
 } from 'Constants/constants';
 
 // Some Imgix URls being called have prefxied Query Params. Remove them.
@@ -192,6 +193,10 @@ export const getCategoryIconUrl = ({
 
 export const getCountryFlagUrl = (countryCode?: string) =>
 	FLAGS_FOLDER_URL + '/' + countryCode?.toLowerCase() + '.svg';
+
+
+export const getPersonaIconById = (id: number) =>
+	`${PERSONA_ASSETS_FOLDER_LINK}/icons/${id}.svg`;
 
 export const applyPrimaryColorFromImage = (
 	imageUrl: string,
