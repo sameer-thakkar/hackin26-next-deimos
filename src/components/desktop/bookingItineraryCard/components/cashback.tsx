@@ -5,7 +5,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
 import { CashbackCoin } from 'Assets/svg/checkout/CashbackCoin';
@@ -19,7 +18,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { useBookingContext } from '../hooks/BookingStateContext';
 import { useBreakupContext } from '../hooks/useBreakupContext';
 import { usePaxDetailContext } from '../hooks/usePaxDetailContext';
 
@@ -76,48 +74,31 @@ export const Cashback = ({
 }) => {
 	const cookies = useCookies();
 	const { cashbackAmount, cashbackAsString } = useBreakupContext();
-	const { user } = useBookingContext();
 	const { pricesWithSelections } = usePaxDetailContext({ seatNumbers });
 	const renderCashbackBlock =
 		isNormalUser(cookies) &&
 		cashbackAmount > 0 &&
 		pricesWithSelections.length !== 0;
 
-	const mobileLoginPromptSection = (
-		<div className={user ? 'product-page-tooltip' : 'content-wrapper'}>
-			{user ? (
-				<LSpan className='block'>
-					{strings.formatString(
-						strings.BBC_CASHBACK_INFO,
-						cashbackAsString || '',
-					)}
-				</LSpan>
-			) : (
-				<LSpan className='block'>
-					{strings.formatString(
-						strings.BBC_LOGIN_INFO,
-						cashbackAsString || '',
-					)}
-				</LSpan>
-			)}
-			<LoginWrapper user={user} />
+	const mobilePromptSection = (
+		<div className='product-page-tooltip'>
+			<LSpan className='block'>
+				{strings.formatString(
+					strings.BBC_CASHBACK_INFO,
+					cashbackAsString || '',
+				)}
+			</LSpan>
 		</div>
 	);
 
-	const desktopLoginPromptSection = (
+	const desktopPromptSection = (
 		<div>
 			<LSpan className='block'>
-				{user
-					? strings.formatString(
-							strings.BBC_CASHBACK_INFO,
-							<b>{cashbackAsString}</b> || '',
-					  )
-					: strings.formatString(
-							strings.BBC_LOGIN_INFO,
-							<b>{cashbackAsString}</b> || '',
-					  )}
+				{strings.formatString(
+					strings.BBC_CASHBACK_INFO,
+					<b>{cashbackAsString}</b> || '',
+				)}
 			</LSpan>
-			<LoginWrapper className='mt-1.5' user={user} />
 		</div>
 	);
 
@@ -130,31 +111,19 @@ export const Cashback = ({
 						<BreakupItemTooltip
 							tooltipHTML={
 								isMobile
-									? mobileLoginPromptSection
-									: desktopLoginPromptSection
+									? mobilePromptSection
+									: desktopPromptSection
 							}
 							tooltipType='cashback'
 							showInfoIconOnMobile={false}
 						>
 							<PromoHeading>
 								<DangerousHTML
-									html={
-										user
-											? strings.formatString(
-													strings
-														.CP_BREAKUP_SECTION_TYPES
-														.CASHBACK_UNDERLINED
-														.LOGGED_IN,
-													cashbackAsString,
-											  )
-											: strings.formatString(
-													strings
-														.CP_BREAKUP_SECTION_TYPES
-														.CASHBACK_UNDERLINED
-														.GUEST,
-													cashbackAsString,
-											  )
-									}
+									html={strings.formatString(
+										strings.CP_BREAKUP_SECTION_TYPES
+											.CASHBACK_UNDERLINED.LOGGED_IN,
+										cashbackAsString,
+									)}
 								/>
 							</PromoHeading>
 						</BreakupItemTooltip>

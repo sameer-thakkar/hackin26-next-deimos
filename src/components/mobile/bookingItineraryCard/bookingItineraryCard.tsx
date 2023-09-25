@@ -108,7 +108,7 @@ const CashbackLayout = styled.div`
 const TimerWrapper = styled.div`
 	position: sticky;
 	top: 56px;
-	z-index: 100;
+	z-index: 101;
 `;
 
 const PromoCodeLayout = styled.div`

@@ -1,18 +1,28 @@
-import AnimateHeight from 'react-animate-height';
-import styled from 'styled-components';
+import { useLayoutEffect, useRef, useState } from 'react';
+import styled, { keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { Selection } from 'Components/desktop/bookingItineraryCard/components/selection';
 
-import { useDelay } from 'Hooks/useDelay';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const Layout = styled.div<{ $top: number }>`
+const CONTAINER_HEIGHT = 92;
+
+const slideDownAnimationFrame = keyframes`
+	from {
+        transform: translateY(-100%);
+    }
+    to {
+		transform: translateY(0);
+    }
+`;
+
+const Layout = styled.div<{ $top: number; $elHeight: number }>`
 	position: sticky;
 	top: ${({ $top }) => `${$top}px`};
 	${getRemValuesForStyling({
@@ -24,6 +34,9 @@ const Layout = styled.div<{ $top: number }>`
 	background-color: ${colors.WHITE};
 	z-index: 100;
 	box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.05);
+	margin-bottom: ${({ $elHeight }) => `-${$elHeight}px`};
+	animation: ${slideDownAnimationFrame} 400ms cubic-bezier(0.7, 0, 0.3, 1)
+		forwards;
 `;
 
 const Container = styled.div`
@@ -46,21 +59,22 @@ export const SelectionDetailStrip = ({
 	seatNumbers?: string[];
 	top: number;
 }) => {
-	const showAnimation = useDelay(0);
 	const truncatedHeading = truncateWithEllipsis({ text: heading, limit: 50 });
+	const containerRef = useRef<HTMLDivElement | null>(null);
+	const [elHeight, setElHeight] = useState(CONTAINER_HEIGHT);
+
+	useLayoutEffect(() => {
+		if (containerRef.current) {
+			setElHeight(containerRef.current?.getBoundingClientRect().height);
+		}
+	}, []);
 
 	return (
-		<Layout $top={top}>
-			<AnimateHeight
-				height={showAnimation ? 'auto' : 0}
-				duration={300}
-				easing='cubic-bezier(0.7, 0, 0.3, 1)'
-			>
-				<Container>
-					<Heading>{truncatedHeading}</Heading>
-					<Selection seatNumbers={seatNumbers} isMobileStrip />
-				</Container>
-			</AnimateHeight>
+		<Layout ref={containerRef} $top={top} $elHeight={elHeight}>
+			<Container>
+				<Heading>{truncatedHeading}</Heading>
+				<Selection seatNumbers={seatNumbers} isMobileStrip />
+			</Container>
 		</Layout>
 	);
 };
