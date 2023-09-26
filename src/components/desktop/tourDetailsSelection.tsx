@@ -4,6 +4,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';
 
@@ -72,6 +73,12 @@ const TourSectionContent = styled.div`
 	grid-row-gap: 6.4rem;
 	height: 100%;
 	margin-top: 4.4rem;
+`;
+
+const TitleLayout = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
 `;
 
 const TitleText = styled.div`
@@ -166,11 +173,14 @@ const TourDetailsSelection = ({
 				</Conditional>
 				<Block $tourDateNotSelected={tourDateNotSelected}>
 					<Conditional if={!showLoader}>
-						<TitleText>
-							<LSpan className='select-text'>
-								{strings.CP_SELECT_NUMBER_OF_TIX}
-							</LSpan>
-						</TitleText>
+						<TitleLayout>
+							<TitleText>
+								<LSpan className='select-text'>
+									{strings.CP_SELECT_NUMBER_OF_TIX}
+								</LSpan>
+							</TitleText>
+							<ComboUrgencyBanner tourId={tourId} />
+						</TitleLayout>
 					</Conditional>
 					{!!paxSelectionInfo && (
 						<BookPageBanner

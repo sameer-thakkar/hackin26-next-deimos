@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import { Button, getFontDetailsByLabel } from '@headout/aer';
 
+import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';
 
@@ -44,7 +45,6 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
@@ -104,6 +104,12 @@ const TourName = styled.div`
 const DateTime = styled.div`
 	color: ${colors.GREY['66']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+`;
+
+const TitleLayout = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
 `;
 
 type Props = {
@@ -313,11 +319,14 @@ const TourDetailsSelection = ({
 				</Conditional>
 
 				<Conditional if={currentSubstep === COMBO_SUBSTEP.PAX_FIELDS}>
-					<TitleText>
-						<LSpan className='select-text'>
-							{strings.CP_SELECT_NUMBER_OF_TIX}
-						</LSpan>
-					</TitleText>
+					<TitleLayout>
+						<TitleText>
+							<LSpan className='select-text'>
+								{strings.CP_SELECT_NUMBER_OF_TIX}
+							</LSpan>
+						</TitleText>
+						<ComboUrgencyBanner tourId={tourId} isMobile />
+					</TitleLayout>
 					{!!paxSelectionInfo && (
 						<BookPageBanner
 							markdown={paxSelectionInfo}
