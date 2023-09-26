@@ -187,8 +187,6 @@ const ProductImageWrapper = styled.div`
 class ProductPageElements extends ProductPageBase {
 	state = {
 		isCalendarOpen: false,
-		showReviewsAfterCancellation: false,
-		isExperimentRecorded: false,
 		showAppOnlyPopup: false,
 		isAppOnlyExperimentRecorded: false,
 		isButtonLoading: false,
@@ -207,7 +205,6 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setReviewSectionPosition();
 		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
@@ -217,7 +214,7 @@ class ProductPageElements extends ProductPageBase {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
 		const { product, inventoryData, hsid } = this.props;
-		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
+		const { inventoryData: prevInventoryData } = prevProps;
 
 		if (
 			inventoryData &&
@@ -231,9 +228,6 @@ class ProductPageElements extends ProductPageBase {
 		if (product) {
 			this.preCalculate();
 		}
-
-		if (hsid && hsid !== prevHsid && !this.state.isExperimentRecorded)
-			this.setReviewSectionPosition();
 
 		if (
 			hsid &&
@@ -589,7 +583,7 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
-		const { showReviewsAfterCancellation, isButtonLoading } = this.state;
+		const { isButtonLoading } = this.state;
 
 		return (
 			<div>
@@ -760,7 +754,9 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</Conditional>
 
-							<Conditional if={showReviewsAfterCancellation}>
+							<Conditional
+								if={topReviews && topReviews.length > 0}
+							>
 								<div id='reviews-section'>
 									<AccordionContentSection
 										heading={
@@ -878,46 +874,6 @@ class ProductPageElements extends ProductPageBase {
 										this.trackSectionInteraction
 									}
 								/>
-							</Conditional>
-
-							<Conditional
-								if={
-									!showReviewsAfterCancellation &&
-									topReviews.length > 0
-								}
-							>
-								<div id='reviews-section'>
-									<AccordionContentSection
-										heading={
-											strings.PPRS_RATINGS_AND_REVIEWS
-										}
-										sectionLabel={
-											PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
-										}
-										isAccordionPanelOpen
-										trackSectionViews={
-											this.trackSectionViews
-										}
-										trackSectionClick={
-											this.trackSectionInteraction
-										}
-									>
-										<ReviewSection
-											product={product}
-											params={query}
-											userReviews={getReviewsWithImageUrls(
-												product?.topReviews,
-											)}
-											averageRating={averageRating}
-											showCount={5}
-											collapsed
-											totalReviews={reviewsCount}
-											onShowAllClick={
-												this.trackShowAllReviews
-											}
-										/>
-									</AccordionContentSection>
-								</div>
 							</Conditional>
 							<Conditional if={(this as any).address}>
 								<AccordionContentSection

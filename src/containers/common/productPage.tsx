@@ -105,29 +105,6 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		this.updateDocumentTitle();
 	}
 
-	setReviewSectionPosition = () => {
-		const { product, hsid } = this.props;
-
-		if (
-			product.topReviews.length > 0 &&
-			hsid?.length &&
-			hsid !== HSID_DEFAULT_VALUE
-		) {
-			const showReviewsAfterCancellation =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.REVIEW_SECTION_LOCATION,
-					hsid,
-				) === VARIANTS.SHOW_REVIEW_SECTION_AFTER_CANCELLATION_SECTION;
-			this.setState(state => {
-				return {
-					...state,
-					showReviewsAfterCancellation,
-					isExperimentRecorded: true,
-				};
-			});
-		}
-	};
-
 	setPopupExperimentVariant = () => {
 		const {
 			id,

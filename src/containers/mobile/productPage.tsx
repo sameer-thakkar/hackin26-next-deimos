@@ -361,8 +361,6 @@ class ProductPageElements extends ProductPageBase {
 		nextStepCTAClicked: false,
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
-		showReviewsAfterCancellation: false,
-		isExperimentRecorded: false,
 		isAppOnlyExperimentRecorded: false,
 		showAppOnlyPopup: false,
 	};
@@ -376,7 +374,6 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setReviewSectionPosition();
 		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
@@ -389,9 +386,6 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
-
-		if (hsid && hsid !== prevHsid && !this.state.isExperimentRecorded)
-			this.setReviewSectionPosition();
 
 		if (
 			hsid &&
@@ -843,7 +837,6 @@ class ProductPageElements extends ProductPageBase {
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
-		const { showReviewsAfterCancellation } = this.state;
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -973,7 +966,9 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</Conditional>
 
-					<Conditional if={showReviewsAfterCancellation}>
+					<Conditional
+						if={topUserReviews && topUserReviews.length > 0}
+					>
 						<div id='reviews-section'>
 							<AccordionContentSection
 								heading={
@@ -1066,44 +1061,6 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 							trackSectionClick={this.trackSectionInteraction}
 						/>
-					</Conditional>
-
-					<Conditional
-						if={
-							!showReviewsAfterCancellation &&
-							topUserReviews &&
-							topUserReviews.length > 0
-						}
-					>
-						<div id='reviews-section'>
-							<AccordionContentSection
-								heading={
-									strings.PPRS_RATINGS_AND_REVIEWS +
-									` (${kFormattedRatingsCount})`
-								}
-								sectionLabel={
-									PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
-								}
-								trackSectionViews={this.trackSectionViews}
-								trackSectionClick={this.trackSectionInteraction}
-								isAccordionPanelOpen
-							>
-								<ReviewSection
-									onShowMoreClick={this.showReviewsOverlay}
-									userReviews={topUserReviews}
-									averageRating={averageRating}
-									collapsed={true}
-									reviewsCount={reviewsCount}
-									ratingsCount={ratingsCount}
-									ratingsSplit={ratingsSplit}
-									product={product}
-									trackShowMoreReviewsClicks={
-										this.trackShowMoreReviewsClicks
-									}
-									currentLanguage={this.props.lang}
-								/>
-							</AccordionContentSection>
-						</div>
 					</Conditional>
 
 					{this.showAddress()}
