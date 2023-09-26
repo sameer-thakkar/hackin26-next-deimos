@@ -984,7 +984,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 	render() {
 		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
-		const { booking } = this.props;
+		const { booking, addBottomSpacing = false } = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -998,7 +998,11 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		if (!userFields) return null;
 
 		return (
-			<Container tailwind='mr-3 mt-2 ml-3 flex-col'>
+			<Container
+				tailwind={`mr-3 mt-2 ml-3 flex-col ${
+					addBottomSpacing ? 'mb-9' : ''
+				}`}
+			>
 				<HeadingBlock>
 					<SectionHeading id='user-details-title'>
 						{strings.CPUD_YOUR_DETAILS}

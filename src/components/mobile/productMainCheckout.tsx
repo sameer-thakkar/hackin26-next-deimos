@@ -851,13 +851,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						profileType={profileType}
 						isCombo={(this as any).isCombo}
 						forceValidate={forceValidate}
+						addBottomSpacing={!pricePayable}
 					/>
 
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection(true)}
 					</Conditional>
-					{/* @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message */}
-					<WhyHeadoutStrip placement='bookingFlow' host={host} />
+					<WhyHeadoutStrip
+						// @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message
+						placement='bookingFlow'
+						host={host}
+						className={!pricePayable ? '-mt-3' : ''}
+					/>
 
 					<Conditional if={showBookButton}>
 						<ButtonContainer
