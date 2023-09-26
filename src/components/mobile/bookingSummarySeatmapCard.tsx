@@ -790,7 +790,12 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 						<CalendarIconMin />
 						<LSpan className='block'>{this.getDateTime()}</LSpan>
 						<Link href={dateEditRoute} as={dateEditURL} passHref>
-							<EditLink className='block'>
+							<EditLink
+								aria-label='edit date and time'
+								title='Edit date and time'
+								role='button'
+								className='block'
+							>
 								{strings.CMN_EDIT}
 							</EditLink>
 						</Link>
@@ -815,7 +820,12 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 								as={lastStageUrl}
 								passHref
 							>
-								<EditLink className='block'>
+								<EditLink
+									aria-label='edit seats'
+									title='Edit seats'
+									role='button'
+									className='block'
+								>
 									{strings.CMN_EDIT}
 								</EditLink>
 							</Link>

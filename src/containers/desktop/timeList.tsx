@@ -16,6 +16,7 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourTimeListItem from 'Components/common/timeListItem';
 import TimeButton from 'Components/desktop/timeButton';
+import TimeListDropdown from 'Components/desktop/timeListDropdown';
 
 import { Chevron } from 'Assets/commonSvgs';
 
@@ -51,7 +52,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const TimeListDropdown = styled.div`
+const StyledTimeListDropdown = styled.div<{ highlight: boolean }>`
 	padding: 0;
 	display: grid;
 
@@ -68,10 +69,7 @@ const TimeListDropdown = styled.div`
 		box-sizing: border-box;
 		border-radius: 4px;
 		border: 1px solid
-			${({
-				// @ts-expect-error TS(2339): Property 'highlight' does not exist on type 'Pick<... Remove this comment to see the full error message
-				highlight,
-			}) =>
+			${({ highlight }) =>
 				highlight ? colors.DS_WARNING_RED.LIGHT_TONE1 : colors.GREY.E2};
 		background-clip: padding-box;
 		position: relative;
@@ -319,13 +317,6 @@ const TimeSelectionWrapper = styled.div<{ isSingleTimeSingleTour: boolean }>`
 	align-items: center;
 `;
 
-const Placeholder = styled.div`
-	display: flex;
-	width: 100%;
-	margin-left: 0.8rem;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-`;
-
 type TimeListProps = {
 	id?: string;
 	pricing?: any;
@@ -565,114 +556,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		return getMinPriceTag({ inventories: flexiInvList, currency });
 	};
 
-	getTimeSlotsList() {
-		const { id, product, pricing, booking } = this.props;
-		const {
-			currency,
-			inventoryMapByDateTime,
-			tourMap,
-			tours,
-			availabilities,
-		} = pricing;
-		const { selectedTime, selectedDate, selectedTourId } = booking;
-		if (!(this as any).timeInventoryMap) return null;
-		const { showFlexibleStartBanner, flexiToursTimeInventoryMap } =
-			this.getTimeItemsToDisplay();
-		const hasSingleVariant = !hasMultipleAvailableVariants(product);
-		const tour = hasSingleVariant
-			? getFirstAvailableTour({ pricing, selectedDate })
-			: tourMap?.[selectedTourId?.toString()]?.[0];
-		const list = Object.keys(flexiToursTimeInventoryMap)
-			.map(timeSlot => {
-				const slot = flexiToursTimeInventoryMap[timeSlot];
-				const isActive = timeSlot === selectedTime;
-				const priceTag = getMinPriceTag({
-					inventories: slot,
-					currency,
-				});
-				const tourObject = hasSingleVariant ? tours?.[0] : tour; // Since single tour
-				const { startTime, endTime, duration } = getSchedule(
-					tourObject,
-					slot?.[0],
-				);
-				const inventoryType = getInventoryType(tourObject);
-				const openCloseTime = getOpenCloseTime(
-					startTime,
-					endTime,
-					inventoryType,
-				);
-
-				return (
-					<TourTimeListItem
-						tgid={id}
-						key={timeSlot}
-						timeSlot={timeSlot}
-						isActive={isActive}
-						priceTag={priceTag}
-						singleTimeSlotMode={
-							(this as any).timeSlotsItemsLength === 1
-						}
-						hasSingleVariant={hasSingleVariant}
-						// @ts-expect-error
-						onDropDownItemSelect={
-							isActive ? null : this.onDropDownItemSelect
-						}
-						duration={duration}
-						inventoryType={inventoryType}
-						inventory={slot?.[0]}
-						tour={tour}
-						openCloseTime={openCloseTime}
-					/>
-				);
-			})
-			.sort((a, b) => timeComparator(a, b));
-		let flexiStartTimeHTML;
-		if (showFlexibleStartBanner && (list as any).size === 0) {
-			const inventory = availabilities.find(
-				(x: any) => x?.startDate === selectedDate,
-			);
-			const { startTime, endTime, duration } = getSchedule(
-				tour,
-				inventory,
-			);
-			const inventoryType = getInventoryType(tour);
-			const isActive = selectedTime === FLEXIBLE_START_TIME;
-			flexiStartTimeHTML = (
-				<TourTimeListItem
-					key={FLEXIBLE_START_TIME}
-					timeSlot={FLEXIBLE_START_TIME}
-					isActive={isActive}
-					priceTag={this.getMinPriceTagForFlexiTime(
-						tourMap,
-						inventoryMapByDateTime,
-						selectedDate,
-						currency,
-					)}
-					singleTimeSlotMode={
-						(this as any).timeSlotsItemsLength === 1
-					}
-					hasSingleVariant={hasSingleVariant}
-					// @ts-ignore
-					onDropDownItemSelect={
-						isActive ? null : this.onDropDownItemSelect
-					}
-					openCloseTime={getOpenCloseTime(
-						startTime,
-						endTime,
-						inventoryType,
-					)}
-					inventory={inventory}
-					tour={tour}
-					duration={[null]}
-				/>
-			);
-
-			return [flexiStartTimeHTML];
-		}
-
-		return [...list];
-	}
-
 	getInventorySlotsMapByTourDate = (
 		selectedTourId: any,
 		selectedDate: any,
@@ -689,65 +572,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			pricing?.inventoryMapByTourDate?.[parseInt(selectedTourId)];
 		return tourInventory?.[selectedDate];
 	};
-
-	getTimeListDropDown() {
-		const {
-			id,
-			booking: { selectedTime },
-			// @ts-expect-error TS(2339): Property 'highlight' does not exist on type 'Reado... Remove this comment to see the full error message
-			highlight,
-		} = this.props;
-		const { isDropdownOpen } = this.state;
-		const timeSlotsList = this.getTimeSlotsList();
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		if (timeSlotsList?.length > 1) {
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
-			const selectedIndex = timeSlotsList.findIndex(
-				x => x.key === selectedTime,
-			);
-			return (
-				// @ts-expect-error TS(2769): No overload matches this call.
-				<TimeListDropdown highlight={highlight}>
-					<TabularDropdown
-						open={isDropdownOpen}
-						selectedIndex={selectedIndex}
-						onOpen={this.onDropdownOpen}
-						onClose={this.onDropdownClose}
-						onSelect={this.onDropdownSelect}
-						Chevron={Chevron}
-						placeholder={
-							<Placeholder>
-								{strings.VP_TITLE_SELECT_TIME_SLOT}
-							</Placeholder>
-						}
-						ariaLabelledBy='select-time'
-						ariaDescribedBy='select-time-error'
-					>
-						{timeSlotsList}
-					</TabularDropdown>
-					<Conditional if={highlight}>
-						<TextBlock
-							id='select-time-error'
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-							className='block'
-							color={colors.WARNING_RED_1}
-							tailwind='mt-6 absolute'
-						>
-							{formatErrorMessage(strings.SELECT_PREFERRED_TIME)}
-						</TextBlock>
-					</Conditional>
-				</TimeListDropdown>
-			);
-		} else if (timeSlotsList?.length === 1) {
-			return (
-				<div className='single-time-single-tour-wrapper'>
-					{timeSlotsList}
-				</div>
-			);
-		} else {
-			return null;
-		}
-	}
 
 	getHorizontalTimeBlock = (
 		timeSlot: any,
@@ -776,7 +600,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			pricing,
 			product,
 		} = nextProps;
-		const { tourMap } = pricing;
+
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		if (!hasSingleVariant && !selectedTourId) {
 			return;
@@ -789,24 +613,10 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			return;
 		}
 
-		// Check how this can be done better.
-		const timeSlotsInvMap = groupBy(
-			this.getInventorySlotsMapByTourDate(tourId, selectedDate),
-			'startTime',
-		);
-		const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
+		const tIM = this.getInventorySlotsMapByTourDate(tourId, selectedDate);
 
-		(this as any).timeInventoryMap = this.getInventorySlotsMapByTourDate(
-			tourId,
-			selectedDate,
-		).filter(
-			(x: { tourId: any }) =>
-				allTourKeys.indexOf(String(x?.tourId)) !== -1,
-		);
-		// Try this without setting length initially
-		(this as any).timeSlotsItemsLength = timeSlotsInvMap
-			? Object.keys(timeSlotsInvMap).length
-			: 0;
+		(this as any).timeInventoryMap = tIM;
+		(this as any).timeSlotsItemsLength = tIM?.length ?? 0;
 	}
 
 	selectFirstAvailableTimeSlot(prevProps: any) {
@@ -890,9 +700,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				isMultiVariantSingleAvailability) &&
 			hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId);
 		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
-		const timeListDropdown = this.getTimeListDropDown();
 		const showHeading = !isSingleTimeSingleVariant && !isSingleTime;
-		if (!timeListDropdown) return null;
 
 		return (
 			<TimeSelectionWrapper
@@ -913,7 +721,13 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 						</TextBlock>
 					</TitleText>
 				</Conditional>
-				{timeListDropdown}
+				<TimeListDropdown
+					{...this.props}
+					isOpen={this.state.isDropdownOpen}
+					onOpen={this.onDropdownOpen}
+					onClose={this.onDropdownClose}
+					onItemSelect={this.onDropDownItemSelect}
+				/>
 			</TimeSelectionWrapper>
 		);
 	}

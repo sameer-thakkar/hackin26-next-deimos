@@ -232,6 +232,9 @@ class TourTimeSelection extends TourTimeSelectionBase {
 										trackEditButtonClick('Datetime');
 									}}
 									className='block'
+									aria-label='select-time'
+									title='Select time'
+									role='button'
 								>
 									{strings.CMN_EDIT}
 								</EditLink>

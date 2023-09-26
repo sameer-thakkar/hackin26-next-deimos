@@ -328,6 +328,9 @@ const BookingDetailsBoxComponent = ({
 						<EditLink
 							className='block'
 							onClick={editClickHandler[0]}
+							aria-label={strings.CMN_EDIT}
+							title='Edit date'
+							role='button'
 						>
 							{strings.CMN_EDIT}
 						</EditLink>
@@ -349,6 +352,9 @@ const BookingDetailsBoxComponent = ({
 						<EditLink
 							className='block'
 							onClick={editClickHandler[1]}
+							aria-label='edit time'
+							title='Edit time'
+							role='button'
 						>
 							{strings.CMN_EDIT}
 						</EditLink>
@@ -381,6 +387,9 @@ const BookingDetailsBoxComponent = ({
 						<EditLink
 							className='block'
 							onClick={editClickHandler[2]}
+							aria-label='edit pax'
+							title='Edit pax'
+							role='button'
 						>
 							{strings.CMN_EDIT}
 						</EditLink>
@@ -407,6 +416,9 @@ const BookingDetailsBoxComponent = ({
 							<EditLink
 								className='block'
 								onClick={editClickHandler[3]}
+								aria-label='edit seat'
+								title='Edit seat'
+								role='button'
 							>
 								{strings.CMN_EDIT}
 							</EditLink>

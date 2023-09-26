@@ -674,6 +674,18 @@ export const onEnterKeyPress = (
 	if (e.key === 'Enter') callbackFunction(...args);
 };
 
+export const onEnterAndSpaceKeyPress = (
+	e: React.KeyboardEvent,
+	callbackFunction: Function,
+	...args: any[]
+) => {
+	if (e.key === 'Enter') callbackFunction(...args);
+	else if (e.key === ' ' || e.code === 'Space') {
+		e.preventDefault();
+		callbackFunction(...args);
+	}
+};
+
 export const createSanitisedIdentifer = (str: string) =>
 	str?.toUpperCase()?.replace(/ /g, '_')?.replace(/-/g, '_');
 

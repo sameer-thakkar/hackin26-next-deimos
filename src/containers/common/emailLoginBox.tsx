@@ -176,6 +176,7 @@ class EmailLoginBoxSection extends React.Component<
 						isSending ? 'disabled' : ''
 					}`}
 					onClick={this.onClickingSend}
+					aria-label={strings.EMAIL_LOGIN.SEND_LINK}
 				>
 					<LSpan>{strings.EMAIL_LOGIN.SEND_LINK}</LSpan>
 				</button>
