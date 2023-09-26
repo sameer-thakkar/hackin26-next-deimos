@@ -64,7 +64,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const MoreDatesButtonWrapper = styled.button<{
+const MoreDatesButtonWrapper = styled.div<{
 	isNarrow?: boolean;
 	isTourItemWhiteWashed?: boolean;
 }>`
@@ -230,8 +230,6 @@ const MoreDatesButtonWrapper = styled.button<{
 
 const DateListWrapper = styled.div`
 	position: relative;
-	overflow-x: auto;
-	overflow-y: hidden;
 
 	.date-list-container {
 		padding: 0;
@@ -647,12 +645,9 @@ class HorizontalDateList extends React.PureComponent<
 				onClick={onClickMoreDates}
 				isTourItemWhiteWashed={isTourItemWhiteWashed}
 				isNarrow={isNarrow}
-				role='button'
-				aria-label={strings.HORIZONTAL_DATE_LIST.MORE_DATES}
-				aria-pressed={false}
 			>
 				<div className='more-dates-button'>
-					<CalendarIconSvg aria-hidden={true} role='img' />
+					<CalendarIconSvg />
 					<p className='more-dates-button-text'>
 						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
 					</p>

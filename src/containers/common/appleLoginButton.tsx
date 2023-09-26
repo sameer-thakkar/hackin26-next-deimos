@@ -127,13 +127,8 @@ const AppleLoginButtonElements = ({
 
 	return (
 		<Conditional if={showAppleLogin}>
-			<AppleButton
-				className='login-button'
-				onClick={handleClick}
-				aria-label={strings.CNF_CONTINUE.TITLE.APPLE}
-				role='button'
-			>
-				<AppleLogoSvg alt='Apple Logo' />
+			<AppleButton className='login-button' onClick={handleClick}>
+				<AppleLogoSvg />
 				<LSpan>{strings.CNF_CONTINUE.TITLE.APPLE}</LSpan>
 			</AppleButton>
 		</Conditional>

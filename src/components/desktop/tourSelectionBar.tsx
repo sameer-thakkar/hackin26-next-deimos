@@ -218,7 +218,6 @@ const TourSelectionBarElements = ({
 						variant='primary'
 						text={strings.NEXT}
 						onClick={onNextClick}
-						aria-label='Next Button'
 					/>
 				</ButtonWrapper>
 			</BarContent>

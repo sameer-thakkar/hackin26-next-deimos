@@ -1161,9 +1161,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 				>
 					<Link href={dateEditRoute} as={dateEditURL} passHref>
 						<EditLink
-							aria-label={strings.CMN_EDIT}
-							title='Edit date'
-							role='button'
 							onClick={() => this.sendAnalyticsEvent('Datetime')}
 							className='block'
 						>
@@ -1213,13 +1210,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 				<TicketSvg />
 				<LSpan className='block'>{this.getTicketDescription()}</LSpan>
 				<Link href={lastStageRoute} as={lastStageUrl}>
-					<EditLink
-						aria-label='edit ticket'
-						title='Edit ticket'
-						role='button'
-						onClick={this.trackEditTour}
-						className='block'
-					>
+					<EditLink onClick={this.trackEditTour} className='block'>
 						{strings.CMN_EDIT}
 					</EditLink>
 				</Link>

@@ -15,7 +15,6 @@ import {
 	trackCheckoutDropdownClicked,
 	trackPaymentFieldAdded,
 } from 'Utils/analytics';
-import { onEnterAndSpaceKeyPress } from 'Utils/gen';
 import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
@@ -36,7 +35,7 @@ const StyledPaymentMethodCard = styled.div<{
 	isSelected?: boolean;
 }>`
 	cursor: pointer;
-	text-align: left;
+
 	svg {
 		height: 20px;
 		max-height: 2.5em;
@@ -243,9 +242,8 @@ const MultiPaymentMethodSelection = ({
 			return (
 				<Container
 					direction='col'
-					className='custom-field-wrapper text-left'
+					className='custom-field-wrapper'
 					key={id}
-					aria-label={label}
 				>
 					<Text
 						tailwind='block'
@@ -334,21 +332,8 @@ const MultiPaymentMethodSelection = ({
 										paymentMethod,
 									)
 								}
-								tabIndex={0}
-								onKeyDown={e =>
-									onEnterAndSpaceKeyPress(
-										e,
-										onPaymentMethodSelected,
-										index,
-										paymentMethod,
-									)
-								}
 							>
-								<div
-									className='card-content'
-									role='radio'
-									aria-checked={isSelected}
-								>
+								<div className='card-content'>
 									<div className='radio-button'>
 										{isSelected ? (
 											<RadioButtonSelected

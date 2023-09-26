@@ -66,7 +66,7 @@ const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 	}
 `;
 
-const ButtonWrapper = styled.div`
+const ButtonWrapper = styled.button`
 	.tick-svg {
 		width: 1.6rem;
 		height: 1.6rem;
@@ -332,9 +332,6 @@ const TourItemElements = ({
 							disabled={!isAvailable}
 							text={capitalizeFirstLetter(CTA_TEXT)}
 							onClick={isAvailable ? onTourSelect : noop}
-							aria-label='Select'
-							aria-disabled={!isAvailable}
-							aria-pressed={isSelected}
 						/>
 					</ButtonWrapper>
 				</PriceCTAWrapper>

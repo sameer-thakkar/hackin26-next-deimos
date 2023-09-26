@@ -274,9 +274,6 @@ const RegularCalendarForBroadway = ({
 				// @ts-expect-error TS(2769): No overload matches this call.
 				disabled={currMonthIndex <= 0}
 				onClick={() => onMonthChange(MonthScrollDir.LEFT)}
-				role='button'
-				tabIndex={0}
-				aria-label='Previous Month'
 			>
 				<RightArrowSvgThicker />
 			</ArrowButton>
@@ -287,9 +284,6 @@ const RegularCalendarForBroadway = ({
 				// @ts-expect-error TS(2769): No overload matches this call.
 				disabled={currMonthIndex >= inventoryListsMap.size - 1}
 				onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
-				role='button'
-				tabIndex={0}
-				aria-label='Next Month'
 			>
 				<RightArrowSvgThicker />
 			</ArrowButton>

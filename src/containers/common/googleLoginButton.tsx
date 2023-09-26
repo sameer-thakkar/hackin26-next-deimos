@@ -199,8 +199,6 @@ class GoogleLoginButtonElements extends React.Component<
 					className={`login-button google-login-button ${
 						loading ? 'google-login-button-disabled' : ''
 					}`}
-					aria-label={strings.CNF_CONTINUE.TITLE.GOOGLE}
-					role='button'
 				>
 					<GoogleIconSvg />
 					<LSpan>{strings.CNF_CONTINUE.TITLE.GOOGLE}</LSpan>

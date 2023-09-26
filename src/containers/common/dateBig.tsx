@@ -356,9 +356,6 @@ class DateBig extends React.Component<DateBigProps, {}> {
 					unavailable: !isAvailable,
 					'selected-date': highlightSelectedDate && selected,
 				})}
-				aria-label={dateAsString}
-				role='button'
-				aria-hidden={!isAvailable}
 				onClick={this.onClick}
 			>
 				<div className='date-label'>

@@ -710,7 +710,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 								prefetch={false}
 								as={dateEditURL}
 								href={dateEditRoute}
-								passHref
 							>
 								<EditLink
 									className='edit-text block'
@@ -718,8 +717,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 										this.sendAnalyticsEvent('Datetime')
 									}
 									aria-label='edit date and time'
-									title='Edit date and time'
-									role='button'
 								>
 									{strings.CMN_EDIT}
 								</EditLink>
@@ -801,14 +798,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							prefetch={false}
 							as={lastStageUrl}
 							href={lastStageRoute}
-							passHref
 						>
 							<EditLink
 								className='edit-text block'
 								onClick={this.trackEditTour}
 								aria-label='edit tour type'
-								title='Edit tour type'
-								role='button'
 							>
 								{strings.CMN_EDIT}
 							</EditLink>

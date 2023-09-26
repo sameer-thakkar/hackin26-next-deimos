@@ -78,7 +78,7 @@ describe('TourWrapperSection', () => {
 			polishGuidedTour.compareDocumentPosition(portugueseGuidedTour),
 		).toBe(2);
 
-		const selectTourItem = screen.getAllByLabelText('Select')[0];
+		const selectTourItem = screen.getByLabelText('Select');
 
 		await userEvent.click(selectTourItem);
 

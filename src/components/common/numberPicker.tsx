@@ -34,9 +34,8 @@ class NumberPicker extends React.Component<Props> {
 			return;
 		}
 		const newValue = Math.min(value + step, maxValue);
-		if (onChange) {
-			onChange(newValue, true);
-		}
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		onChange(newValue, true);
 	};
 
 	onDecrement = () => {
@@ -45,33 +44,21 @@ class NumberPicker extends React.Component<Props> {
 			return;
 		}
 		const newValue = Math.max(value - step, minValue);
-		if (onChange) {
-			onChange(newValue, true);
-		}
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		onChange(newValue, true);
 	};
 
 	render() {
 		const { minValue, maxValue, value } = this.props;
 		return (
 			<div className='core-number-picker'>
-				<button
-					className={`action-handle`}
-					onClick={this.onDecrement}
-					disabled={value <= minValue}
-					aria-disabled={value <= minValue}
-					aria-label='Decrease value'
-				>
+				<div className={`action-handle`} onClick={this.onDecrement}>
 					<MinusIcon disabled={value <= minValue} />
-				</button>
+				</div>
 				<p className='value'>{value}</p>
-				<button
-					className={`action-handle`}
-					onClick={this.onIncrement}
-					aria-label='Increase value'
-					aria-disabled={value >= maxValue}
-				>
+				<div className={`action-handle`} onClick={this.onIncrement}>
 					<PlusIcon disabled={value >= maxValue} />
-				</button>
+				</div>
 			</div>
 		);
 	}

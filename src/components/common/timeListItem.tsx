@@ -161,10 +161,7 @@ const TimeListWrapper = styled.div<{
       }
       `
 			: ''};
-	&.hovered {
-		background: ${colors.GREY_DS.G8};
-		border-radius: 0.4rem;
-	}
+
 	&:hover {
 		&:not(.single-time-slot-mode) {
 			${({ isActive }) =>
@@ -341,11 +338,10 @@ const Booster = styled.div`
 	}
 `;
 
-type Props = React.HTMLAttributes<HTMLDivElement> & {
+type Props = {
 	tgid?: string;
 	timeSlot?: string;
 	isActive?: boolean;
-	isHovered?: boolean;
 	singleTimeSlotMode?: boolean;
 	onDropDownItemSelect?: (...args: any[]) => any;
 	priceTag?: any;
@@ -370,7 +366,6 @@ const TimeListItem = ({
 	inventoryType,
 	openCloseTime,
 	isSelectedOption,
-	isHovered = false,
 	tour,
 	inventory,
 }: Props) => {
@@ -442,9 +437,7 @@ const TimeListItem = ({
 		<TimeListWrapper
 			isActive={isActive}
 			isSelectedOption={isSelectedOption}
-			className={`${isHovered && !isActive ? 'hovered' : ''} ${
-				singleTimeSlotMode ? 'single-time-slot-mode' : ''
-			}`}
+			className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			onClick={
 				onDropDownItemSelect

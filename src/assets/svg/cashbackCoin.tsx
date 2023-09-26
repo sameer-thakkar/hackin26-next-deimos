@@ -5,8 +5,6 @@ const CashbackCoin = () => (
 		viewBox='0 0 16 17'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
-		role='img'
-		aria-hidden='true'
 	>
 		<path
 			d='M8.68905 15.4683C5.39415 15.4683 1 13.247 1 8.80564C1 4.13445 4.09106 1.57282 8.68905 1.57282V15.4683Z'

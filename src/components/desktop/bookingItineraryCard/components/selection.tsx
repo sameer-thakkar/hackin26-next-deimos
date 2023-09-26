@@ -255,15 +255,7 @@ const SelectionLayout = ({
 						)}
 					</DescriptionText>
 					<Conditional if={shouldShowEditLink}>
-						<EditLink
-							aria-label={`edit ${
-								isVariantEdit
-									? 'tour preference container'
-									: 'date and time container'
-							}`}
-							title='Edit date'
-							role='button'
-						>
+						<EditLink>
 							<EditSVG
 								aria-label={`edit ${
 									isVariantEdit

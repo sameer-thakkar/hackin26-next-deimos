@@ -58,8 +58,6 @@ const EmailLoginButtonElements = ({ openModal }: Props) => {
 		<EmailButton
 			onClick={onClick}
 			className='login-button email-login-button'
-			aria-label={strings.CNF_CONTINUE.TITLE.EMAIL}
-			role='button'
 		>
 			<EmailIconSvg className='email-svg' />
 			<LSpan>{strings.CNF_CONTINUE.TITLE.EMAIL}</LSpan>
