@@ -3,7 +3,10 @@ import { connect } from 'react-redux';
 
 import { UrgencyBannerSticky } from '@headout/aqua';
 
+import { getProductIdFromLocation } from 'Utils/productUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
+
+import { IMG_BILINK_CODE, IMG_TGID } from 'Constants/constants';
 
 const BiLinkBanner = ({
 	location,
@@ -25,9 +28,14 @@ const BiLinkBanner = ({
 		return null;
 	}
 
+	const biLink =
+		getProductIdFromLocation(location) === IMG_TGID
+			? IMG_BILINK_CODE
+			: location.query.bi;
+
 	return (
 		<UrgencyBannerSticky
-			biLink={location.query.bi}
+			biLink={biLink}
 			setShowTimerPopUp={setShowTimerPopUp}
 			shouldRemoveUrgencyBanner={shouldRemoveUrgencyBanner}
 			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}

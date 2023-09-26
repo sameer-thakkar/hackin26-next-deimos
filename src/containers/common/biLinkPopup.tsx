@@ -8,14 +8,17 @@ import {
 } from '@headout/aqua';
 
 import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
+import { getProductIdFromLocation } from 'Utils/productUtils';
 import { getUserGeoLocation } from 'Utils/stateUtils';
-import { checkRouteMatch } from 'Utils/urlUtils';
+import { checkRouteMatch, replacePageQuery } from 'Utils/urlUtils';
 
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
+
+import { IMG_BILINK_CODE, IMG_TGID } from 'Constants/constants';
 
 const BiLinkPopup = ({
 	location,
@@ -61,7 +64,10 @@ const BiLinkPopup = ({
 			}
 		};
 
-		setBiLink(location.query.bi);
+		const currentProductId = getProductIdFromLocation(location);
+		if (currentProductId === IMG_TGID) {
+			setBiLink(IMG_BILINK_CODE);
+		} else setBiLink(location.query.bi);
 		handleUrgencyBanner();
 	}, [location]);
 
