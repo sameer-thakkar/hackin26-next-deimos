@@ -129,8 +129,8 @@ const CurrencyPickerList = (props: any) => {
 	const onCurrencyChangeClick = (currencyCode: any) => {
 		if (currentCurrencyCode !== currencyCode) {
 			onCurrencySelected({ currencyCode });
-			if (onChange) onChange();
 		}
+		if (onChange) onChange();
 	};
 
 	return (

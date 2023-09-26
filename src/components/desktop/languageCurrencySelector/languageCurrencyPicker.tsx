@@ -91,6 +91,7 @@ const LanguageCurrencyPicker = ({
 					location={location}
 					paramLang={paramLang}
 					currencyCode={currencyCode}
+					onChange={onCloseModal}
 				/>
 			</StyledPickerContainer>
 		</StyledContainer>
