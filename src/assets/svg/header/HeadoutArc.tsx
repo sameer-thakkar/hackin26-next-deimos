@@ -3,35 +3,30 @@ import React from 'react';
 const HeadoutArc = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
-			width='472'
-			height='60'
-			viewBox='60 0 350 60'
+			width='177'
+			height='9'
+			viewBox='0 0 177 9'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<g clip-path='url(#clip0_712_37433)'>
-				<path
-					d='M17.3955 148.408C35.7838 102.516 68.1486 63.5751 109.903 37.1034C151.658 10.6317 200.685 -2.02792 250.036 0.918638C299.387 3.86519 346.559 22.2684 384.867 53.5204C423.175 84.7723 450.677 127.288 463.474 175.042'
-					stroke='url(#paint0_linear_712_37433)'
-				/>
-			</g>
+			<path
+				d='M176.917 6.23435C118.568 -2.17945 59.306 -2.07635 0.986328 6.54042L1.27887 8.52039C59.4069 -0.0680618 118.474 -0.170823 176.632 8.21533L176.917 6.23435Z'
+				fill='url(#paint0_linear_936_18640)'
+			/>
 			<defs>
 				<linearGradient
-					id='paint0_linear_712_37433'
-					x1='72.6154'
-					y1='57.9527'
-					x2='392.402'
-					y2='61.4438'
+					id='paint0_linear_936_18640'
+					x1='180'
+					y1='0'
+					x2='-8.49985'
+					y2='0'
 					gradientUnits='userSpaceOnUse'
 				>
-					<stop stop-color='#8000FF' stop-opacity='0' />
-					<stop offset='0.494791' stop-color='#8000FF' />
-					<stop offset='1' stop-color='#8000FF' stop-opacity='0' />
+					<stop stop-color='white' />
+					<stop offset='0.515625' stop-color='#DFBFFF' />
+					<stop offset='1' stop-color='white' />
 				</linearGradient>
-				<clipPath id='clip0_712_37433'>
-					<rect width='472' height='60' fill='white' />
-				</clipPath>
 			</defs>
 		</svg>
 	);

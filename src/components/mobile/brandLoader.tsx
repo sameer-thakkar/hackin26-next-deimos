@@ -27,8 +27,8 @@ export const PageLoaderContainer = styled.div`
 	background-color: ${colors.WHITE};
 	opacity: 1;
 	will-change: opacity;
-	transition: opacity 250ms ease-out;
-	transition-delay: 1250ms;
+	transition: opacity 200ms ease-out;
+	transition-delay: 1490ms;
 	&.in {
 		opacity: 0;
 	}
@@ -66,44 +66,59 @@ const PageLoaderWrapper = styled.div`
 		}
 	}
 	.ho-arc {
+		margin: 2rem auto 1.8rem;
 		svg {
 			max-width: 100%;
 		}
 	}
 	.booster-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
-		color: ${colors.PURPS_DARK};
+		color: ${colors.BLACK};
 		margin-bottom: 1rem;
 	}
-	[data-animation] {
-		opacity: 0;
-		animation: fadeIn forwards ease-in-out 150ms;
-	}
-	[data-animation='1'] {
-		animation-delay: 50ms;
-	}
-	[data-animation='2'] {
-		//50+150+50
-		animation-delay: 250ms;
-	}
-	[data-animation='3'] {
-		// 250+150+50
-		animation-delay: 450ms;
-	}
-	[data-animation='4'] {
-		//450+150+50
-		animation-delay: 650ms;
-	}
-	[data-animation='5'] {
-		animation-delay: 850ms;
+	.ho-brand-animation {
+		animation: fadeOut forwards ease-in-out 200ms;
+		animation-delay: 1280ms;
+
+		[data-animation] {
+			opacity: 0;
+			animation: fadeIn forwards ease-in-out 200ms;
+		}
+		[data-animation='1'] {
+			//220
+			animation-delay: 20ms;
+		}
+		[data-animation='2'] {
+			//20+200+20
+			animation-delay: 240ms;
+		}
+		[data-animation='3'] {
+			// 240+200+20
+			animation-delay: 460ms;
+		}
+		[data-animation='4'] {
+			//460+200+20
+			animation-delay: 680ms;
+		}
 	}
 
+	.center {
+		margin: 0 auto;
+	}
 	@keyframes fadeIn {
 		from {
 			opacity: 0;
 		}
 		to {
 			opacity: 1;
+		}
+	}
+	@keyframes fadeOut {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
 		}
 	}
 `;
@@ -156,7 +171,7 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 	const { byHO } = router.query ?? {};
 
 	const [shouldRenderLoader, isLoaderTransitioning, , hideLoaderComponent] =
-		useDelayedUnmount(1600, !!byHO, () =>
+		useDelayedUnmount(1750, !!byHO, () =>
 			removeQueryParam(router, QUERY_PARAM.BY_HO),
 		);
 
@@ -189,26 +204,21 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 
 const HoBrandAnimation = () => {
 	return (
-		<div className='container'>
+		<div className='container ho-brand-animation'>
 			<div data-animation='1' className='ho-logo'>
 				<div className='with-love'>
 					With <HeartSvg /> from
 				</div>
-				<div className='logo'>
-					<HeadoutLogo />
-				</div>
 			</div>
-			<div data-animation='2' className='ho-arc'>
+			<div data-animation='2' className='ho-logo logo center'>
+				<HeadoutLogo />
+			</div>
+			<div data-animation='3' className='ho-arc'>
 				<HeadoutArc />
 			</div>
-			<div data-animation='3' className='booster-text 1'>
-				20,000+ Experiences
-			</div>
-			<div data-animation='4' className='booster-text 2'>
-				19 Million+ Customers
-			</div>
-			<div data-animation='5' className='booster-text 3'>
-				190+ Countries
+			<div data-animation='4' className='booster-text 1'>
+				Unforgettable experiences, <br />
+				curated just for you.
 			</div>
 		</div>
 	);
