@@ -710,7 +710,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			if (inputValue.length > 0 && zendeskInvalidCharacters)
 				return `${formatErrorMessage(
 					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS,
-				)}: ${zendeskInvalidCharacters}`;
+				)}- ${zendeskInvalidCharacters}`;
 			else if (inputValue.length > 0) return customErrorMessage;
 			return null;
 		};

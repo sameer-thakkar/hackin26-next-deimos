@@ -243,6 +243,7 @@ const HeaderWrapperStyled = styled.header<{
 					overflow: hidden;
 					transition: all 0.2s ease-in-out 0s !important;
 					opacity: 0;
+					visibility: hidden;
 
 					&.popup-center-align {
 						align-self: center;
@@ -265,6 +266,7 @@ const HeaderWrapperStyled = styled.header<{
 						overflow: visible;
 						opacity: 1;
 						transform: scaleY(1);
+						visibility: visible;
 					}
 
 					.currency-popup-div {
@@ -410,11 +412,13 @@ const DropdownContainer = styled.div`
 		padding: 0;
 		transition: height 200ms ease-in-out !important;
 		box-shadow: none;
+		visibility: hidden;
 	}
 
 	&.show-app-section {
 		height: 38.6rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
+		visibility: visible;
 	}
 
 	&.scrollable {

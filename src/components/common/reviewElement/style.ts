@@ -276,7 +276,7 @@ export const MobileCarouselLastSlide = styled.div<TExpandedProp>`
 
 const localizeTextExpanded = css`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	color: ${colors.BEACH};
+	color: ${colors.BEACH1};
 	margin-top: 0.6rem;
 	min-height: 1.6rem;
 	text-decoration: underline;
@@ -307,7 +307,7 @@ export const LocalizeText = styled.div<TExpandedProp>`
 export const StyledLink = styled.a`
 	&.block {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		text-decoration: underline;
 		padding-top: 0.8rem;
 		border-top: 1px solid ${colors.GREY_DS.G6};
