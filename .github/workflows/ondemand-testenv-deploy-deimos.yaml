@@ -24,7 +24,7 @@ jobs:
           ref: ${{ inputs.next_deimos_branch }}
       - uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: '18.17.1'
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v1
