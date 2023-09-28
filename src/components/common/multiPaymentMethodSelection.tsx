@@ -246,6 +246,8 @@ const MultiPaymentMethodSelection = ({
 					key={id}
 				>
 					<Text
+						as='label'
+						id='label-selection-dropdown'
 						tailwind='block'
 						color={colors.GREY_DS.G2}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
@@ -334,7 +336,10 @@ const MultiPaymentMethodSelection = ({
 								}
 							>
 								<div className='card-content'>
-									<div className='radio-button'>
+									<div
+										className='radio-button'
+										id={`radio-button-${paymentMethod}`}
+									>
 										{isSelected ? (
 											<RadioButtonSelected
 												aria-label={`selected - ${paymentMethod}`}
@@ -347,6 +352,8 @@ const MultiPaymentMethodSelection = ({
 									</div>
 									<div className='text-content'>
 										<Text
+											as='label'
+											for={`radio-button-${paymentMethod}`}
 											color={colors.GREY_DS.G2}
 											typeSetLabel={
 												TYPE_LABELS.HEADING_SMALL

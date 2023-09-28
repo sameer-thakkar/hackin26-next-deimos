@@ -208,6 +208,7 @@ const AdyenPaymentFields = ({
 						tailwind={`relative ${
 							cardHolderNameError ? 'input-error' : ''
 						}`}
+						forElement='credit-card-name'
 					>
 						<FieldWrapper $halfWidth={!isMobile}>
 							<Input
@@ -223,6 +224,7 @@ const AdyenPaymentFields = ({
 								tailwind={`fs-block ${
 									cardHolderNameError ? 'border-rhapsody' : ''
 								}`}
+								ariaDescribedBy='credit-card-name-error'
 							/>
 						</FieldWrapper>
 					</FormElement>
@@ -246,6 +248,7 @@ const AdyenPaymentFields = ({
 									: ''
 							}`}
 							noSubtitle
+							forElement='credit-card-number'
 						>
 							<FieldWrapper>
 								<InputField
@@ -258,6 +261,8 @@ const AdyenPaymentFields = ({
 											ADYEN.FIELD_TYPE.CARD_NUMBER
 										]
 									}
+									id='credit-card-number'
+									aria-describedby='credit-card-number-error'
 								>
 									<span
 										data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER}
@@ -289,6 +294,7 @@ const AdyenPaymentFields = ({
 										: ''
 								}`}
 								noSubtitle
+								forElement='credit-card-expiry'
 							>
 								<InputField
 									$active={
@@ -300,6 +306,8 @@ const AdyenPaymentFields = ({
 											ADYEN.FIELD_TYPE.EXPIRY_DATE
 										]
 									}
+									id='credit-card-expiry'
+									aria-describedby='credit-card-expiry-error'
 								>
 									<span
 										data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE}
@@ -319,6 +327,7 @@ const AdyenPaymentFields = ({
 										: ''
 								}`}
 								noSubtitle
+								forElement='credit-card-cvv'
 							>
 								<InputField
 									$active={
@@ -327,6 +336,8 @@ const AdyenPaymentFields = ({
 									$invalid={
 										!!adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
 									}
+									id='credit-card-cvv'
+									aria-describedby='credit-card-cvv-error'
 								>
 									<span data-cse={ADYEN.FIELD_TYPE.CVV} />
 									<Icon height={2} src={creditCVV} />

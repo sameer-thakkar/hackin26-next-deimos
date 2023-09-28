@@ -63,6 +63,7 @@ const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 		<div
 			className={`checkbox ${checked ? 'checked' : ''}`}
 			onClick={onToggle}
+			aria-labelledby='checkbox-label'
 		>
 			<Conditional if={checked}>
 				<CheckMarkSvg />
@@ -71,7 +72,9 @@ const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 		{children ? (
 			children
 		) : (
-			<LSpan className={`label ${className}`}>{text}</LSpan>
+			<LSpan className={`label ${className}`} id='checkbox-label'>
+				{text}
+			</LSpan>
 		)}
 	</CheckboxWrapper>
 );

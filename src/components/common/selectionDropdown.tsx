@@ -191,6 +191,8 @@ const SelectionDropdown = ({
 						onDropdownOpen();
 					}
 				}}
+				aria-describedby='error-selection-dropdown'
+				aria-labelledby='label-selection-dropdown'
 			>
 				<Conditional if={SelectedIcon}>
 					{/* @ts-expect-error TS(2604): JSX element type 'SelectedIcon' does not have any ... Remove this comment to see the full error message */}
@@ -215,6 +217,7 @@ const SelectionDropdown = ({
 				<div className='error-tooltip'>
 					<Text
 						as='span'
+						id='error-selection-dropdown'
 						tailwind='block'
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 						color={colors.WARNING_RED_1}

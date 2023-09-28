@@ -12,6 +12,7 @@ import { trackPaymentFieldAdded } from 'Utils/analytics';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+import { formatErrorMessage } from 'Utils/validationUtils';
 
 import {
 	CARD_NUMBER_PLACEHOLDER,
@@ -110,7 +111,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		});
 
 		(this as any).cardHolderError =
-			cardHolderName?.length < 1 ? strings.CARD_HOLDER_NAME_ERROR : null;
+			cardHolderName?.length < 1
+				? formatErrorMessage(strings.CARD_HOLDER_NAME_ERROR)
+				: null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
