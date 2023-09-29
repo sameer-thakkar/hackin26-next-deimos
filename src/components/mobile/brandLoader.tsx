@@ -28,7 +28,7 @@ export const PageLoaderContainer = styled.div`
 	opacity: 1;
 	will-change: opacity;
 	transition: opacity 200ms ease-out;
-	transition-delay: 1490ms;
+	transition-delay: 1900ms;
 	&.in {
 		opacity: 0;
 	}
@@ -78,7 +78,8 @@ const PageLoaderWrapper = styled.div`
 	}
 	.ho-brand-animation {
 		animation: fadeOut forwards ease-in-out 200ms;
-		animation-delay: 1280ms;
+		//880ms+1000ms=1880ms
+		animation-delay: 1900ms;
 
 		[data-animation] {
 			opacity: 0;
@@ -99,6 +100,7 @@ const PageLoaderWrapper = styled.div`
 		[data-animation='4'] {
 			//460+200+20
 			animation-delay: 680ms;
+			//ends at 680+200ms = 880ms
 		}
 	}
 
@@ -171,7 +173,7 @@ export const MBBrandLoaderWrapper = ({ hasDataLoaded }: any) => {
 	const { byHO } = router.query ?? {};
 
 	const [shouldRenderLoader, isLoaderTransitioning, , hideLoaderComponent] =
-		useDelayedUnmount(1750, !!byHO, () =>
+		useDelayedUnmount(2150, !!byHO, () =>
 			removeQueryParam(router, QUERY_PARAM.BY_HO),
 		);
 
