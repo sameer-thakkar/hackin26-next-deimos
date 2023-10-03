@@ -64,6 +64,10 @@ export const TicketContainer = styled.div`
 				justify-content: center;
 			}
 		}
+
+		.disney-font-size {
+			font-size: 0.9rem;
+		}
 	}
 
 	.disable-a {
@@ -107,6 +111,10 @@ export const TicketContainer = styled.div`
 		row-gap: 16px;
 	}
 
+	.disney-qr-grid-container {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
 	.multi-ticket-margin {
 		margin-top: 3.2rem;
 	}
@@ -115,6 +123,7 @@ export const TicketContainer = styled.div`
 		img {
 			height: 11rem;
 			width: 11rem;
+			margin: auto;
 		}
 	}
 

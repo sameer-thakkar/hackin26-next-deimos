@@ -131,7 +131,10 @@ export interface TVoucherData {
 		slotSubmissionLink: string;
 		availableSlotsLink: string;
 		bookingAdvanceHour: string;
-		isDisneyVoucher: boolean;
+		metaData: {
+			isDisneyVoucher: boolean;
+			disneyBookingId?: string;
+		};
 		multiplePage: boolean;
 		paxIndividualDetails: {
 			paxString: string;

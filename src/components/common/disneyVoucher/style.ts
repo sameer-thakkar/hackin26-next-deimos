@@ -28,40 +28,8 @@ export const StyleWrapper = styled.div`
 		color: ${colors.GREY_DS.G2};
 	}
 
-	.qr-container {
-		position: relative;
+	.ticket-container {
 		margin-top: 2.4rem;
-		width: fit-content;
-
-		.qr-ticket-type {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-			color: ${colors.GREY_DS.G2};
-			position: absolute;
-			top: 78%;
-			left: 50%;
-			-webkit-transform: translateX(-50%);
-			transform: translateX(-50%);
-			display: flex;
-			justify-content: center;
-		}
-
-		.ticket-name {
-			font-family: halyard-text;
-			font-size: 0.8rem;
-			line-height: 0.8rem;
-			color: ${colors.GREY_DS.G2};
-			font-weight: 400;
-			margin-top: 0.4rem;
-			letter-spacing: 0px;
-			text-transform: uppercase;
-			display: flex;
-			justify-content: center;
-		}
-
-		img {
-			height: 11rem;
-			width: 11rem;
-		}
 	}
 
 	@media only screen and (max-width: 640px) {
@@ -80,21 +48,8 @@ export const StyleWrapper = styled.div`
 			margin-top: 1.6rem;
 		}
 
-		.qr-container {
+		.ticket-container {
 			margin-top: 3.2rem;
-
-			.ticket-name {
-				${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
-			}
-
-			.qr-ticket-type {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			}
-
-			img {
-				height: 20rem;
-				width: 20rem;
-			}
 		}
 	}
 `;

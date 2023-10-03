@@ -1739,16 +1739,13 @@ export const IT = {
 		PURCHASE_DATE: 'Data di acquisto',
 		DISCLAIMER_HEADING: 'Liberatoria',
 		PRICE: 'Prezzo',
-		DISCLAIMER_PARAGRAPH:
-			"Questo biglietto consente l'ingresso di una persona al parco o all'evento indicato sopra. È valido " +
-			"solo per la data o le date indicate. Un biglietto non datato non garantisce l'accesso al parco o ai " +
-			"parchi in caso di eccessivo affollamento nella data in questione. L'acquirente si impegna a rispettare" +
-			"il Regolamento di ciascuna zona affisso all'ingresso. È vietato rivendere il biglietto senza " +
-			'autorizzazione. Inoltre, se non diversamente concordato, i biglietti non possono essere offerti o ' +
-			"utilizzati per scopi pubblicitari o promozionali, come ad esempio l'utilizzo della lotteria. Un " +
-			'biglietto privo del numero di serie di Disneyland® Paris non è valido. EURO DISNEY ASSOCIÉS S.A.S. - ' +
-			'SIREN 397471822 - RCS MEAUX - €2.875.978.999,40 - Licenze L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, ' +
-			'695,696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-2022-3405, 3420, 3421, 3422 e 3454.',
+		DISCLAIMER_PARAGRAPH: `Questo biglietto consente l'ingresso di una persona al parco/ai parchi o all'evento indicato sopra. È valido solo per la data o le date indicate.
+		Un biglietto non datato non garantisce l'accesso al parco/ai parchi nel caso in cui il parco sia affollato in quel giorno.
+		La persona si impegna a rispettare il regolamento di ciascuna zona affisso all'ingresso.
+		È vietato rivendere il biglietto a meno che questo venga autorizzato.
+		Inoltre, se non diversamente concordato, i biglietti non possono essere offerti o utilizzati per scopi pubblicitari o promozionali, come ad esempio per lotteria.
+		Un biglietto privo del numero di serie di Disneyland® Paris non sarà valido.
+		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 2,875,978,999.40 € - Licenze L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-2022-3405, 3420, 3421, 3422 e 3454.`,
 	},
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} a {1}',

@@ -1703,16 +1703,13 @@ export const NL = {
 		PURCHASE_DATE: 'Aankoopdatum',
 		DISCLAIMER_HEADING: 'Disclaimer',
 		PRICE: 'Prijs',
-		DISCLAIMER_PARAGRAPH:
-			'Dit ticket geeft één persoon toegang tot het(de) park(en) of het hierboven aangegeven evenement. ' +
-			'Het is alleen geldig voor de aangegeven datum(s). Een ticket zonder datum geeft geen garantie op ' +
-			'toegang tot het(de) park(en) indien het park op die dag druk bezocht is. De persoon is verplicht zich ' +
-			'in elke zone aan het reglement te houden. Het is verboden om het ticket door te verkopen zonder ' +
-			'toestemming. Bovendien mogen de tickets, tenzij anders overeengekomen, niet worden aangeboden of ' +
-			'gebruikt voor reclame- of promotiedoeleinden, d.w.z. voor loterijgebruik. Een ticket zonder ' +
-			'Disneyland® Paris-serienummer is ongeldig. EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - ' +
-			'RCS MEAUX - € 2.875.978.999,40 - Licenties L-D-2019-335, L-R -2022-678, 681, 684, 686, 689, 695, ' +
-			'696, 700, 702, 707, 712, 725, 730, 731 en 4484, LD-2022-3405, 3420, 3421, 3422 en 3454.',
+		DISCLAIMER_PARAGRAPH: `Dit ticket geeft één persoon toegang tot het (de) hierboven aangegeven park(en) of evenement.  Het is alleen geldig voor de aangegeven datum of data.
+		Een ticket zonder datum garandeert geen toegang tot het/de park(en) in het geval dat het park op die dag overvol is.
+		De persoon is verantwoordelijk voor het naleven van het reglement van elke zone dat bij de ingang is opgehangen.
+		Het is verboden om het ticket door te verkopen, tenzij hiervoor toestemming is gegeven.
+		Bovendien mogen de tickets, tenzij anders overeengekomen, niet worden aangeboden of gebruikt voor reclame- of promotiedoeleinden, d.w.z. loterijgebruik.
+		Een ticket zonder serienummer van Disneyland® Paris is ongeldig.
+		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2.875.978.999,40 - Licenties L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 en 4484, L-D-2022-3405, 3420, 3421, 3422 en 3454.`,
 	},
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',

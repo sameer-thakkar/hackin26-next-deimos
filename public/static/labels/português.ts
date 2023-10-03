@@ -1719,17 +1719,13 @@ export const PT = {
 		PURCHASE_DATE: 'Data de compra',
 		DISCLAIMER_HEADING: 'Aviso legal',
 		PRICE: 'Preço',
-		DISCLAIMER_PARAGRAPH:
-			'Este ingresso dá acesso a uma pessoa ao(s) parque(s) ou evento(s) acima relacionado(s). ' +
-			'É válido somente para a(s) data(s) indicada(s).Um ingresso sem data não garante o acesso ao(s) ' +
-			'parque(s) no caso do parque estar lotado naquele dia.A pessoa é responsável pelo cumprimento dos ' +
-			'regulamentos para cada área do parque.Estes regulamentos podem ser encontrados no ponto de entrada ' +
-			'de cada zona.A revenda dos ingress é proibida, a menos que expressamente autorizada.Além disso, ' +
-			'salvo acordo em contrário, os ingressos não devem ser oferecidos ou usados para fins publicitários ' +
-			'ou promocionais, por exemplo, loterias.Um ingresso sem um número de série da Disneyland® Paris não ' +
-			'será válido.EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - EUR 2.875.978.999, 40 - ' +
-			'Licenças L- D - 2019 - 335, L- R - 2022 - 678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, ' +
-			'725, 730, 731 e 4484, L - D - 2022 - 3405, 3420, 3421, 3422 e 3454',
+		DISCLAIMER_PARAGRAPH: `Este ingresso permite a entrada de uma pessoa no(s) parque(s) ou no evento indicado acima. Ele é válido somente para a(s) data(s) indicada(s).
+		Um ingresso sem data não garante o acesso ao(s) parque(s) no caso dele(s) estar(em) lotado(s) naquele dia.
+		A pessoa se responsabiliza pelo cumprimento das Regras de Procedimento de cada zona afixadas na entrada.
+		É proibido revender o ingresso, a menos que autorizado.
+		Além disso, salvo acordo em contrário, os ingressos não devem ser oferecidos ou usados para fins publicitários ou promocionais, como por exemplo, uso em loteria.
+		Um ingresso que não tenha um número de série da Disneyland® Paris será inválido.
+		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2.875.978.999,40 - Licenças L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-2022-3405, 3420, 3421, 3422 e 3454.`,
 	},
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} em {1}',

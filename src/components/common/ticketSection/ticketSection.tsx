@@ -10,11 +10,24 @@ import { strings } from 'Constants/strings';
 
 import { TicketContainer } from './style';
 
+interface ITicketSection {
+	ticketType: {
+		qr: any;
+		barcode: any;
+		text: any;
+		pdf: any;
+	};
+	multipleTickets: boolean;
+	isDummy: boolean;
+	isDisneyVoucher: boolean;
+}
+
 export default function TicketSection({
 	ticketType,
 	multipleTickets,
 	isDummy,
-}: any) {
+	isDisneyVoucher,
+}: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	return (
 		<TicketContainer>
@@ -67,6 +80,8 @@ export default function TicketSection({
 						'grid-container': true,
 						qrcode: true,
 						'dummy-blur': isDummy,
+						'disney-qr-grid-container':
+							isDisneyVoucher || qr?.[0]?.ticket?.id?.length > 20,
 					})}
 				>
 					{qr.map((ticket: any, idx: any) => (
@@ -84,7 +99,13 @@ export default function TicketSection({
 							</div>
 
 							<Conditional if={ticket?.name}>
-								<div className='ticket-name qr text-center'>
+								<div
+									className={`ticket-name qr text-center ${
+										isDisneyVoucher
+											? 'disney-font-size'
+											: ''
+									}`}
+								>
 									{ticket?.name}
 								</div>
 							</Conditional>

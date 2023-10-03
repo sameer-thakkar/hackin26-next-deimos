@@ -50,7 +50,7 @@ const VoucherBody = ({
 	bookingDetails,
 	isDummy,
 	pages,
-	currentPage,
+	currentPage = 1,
 }: TVoucherData) => {
 	const [isFooterOpen, setIsFooterOpen] = useState<boolean>(true);
 
@@ -88,7 +88,7 @@ const VoucherBody = ({
 		availableSlotsLink,
 		bookingAdvanceHour,
 		multiplePage,
-		isDisneyVoucher,
+		metaData,
 		paxIndividualDetails,
 		bookingCurrencyCode,
 		language,
@@ -108,9 +108,12 @@ const VoucherBody = ({
 	const cardCountry: string = card;
 	const cancellationPolicy: string = cancellation;
 	const isDurationFixed = getIsDurationFixed(tourInventoryType);
+	const isDisneyVoucher = metaData?.isDisneyVoucher ?? false;
 	const paxSellingPrice =
-		multiplePage && bookingCurrencyCode && paxIndividualDetails
-			? `${bookingCurrencyCode} ${paxIndividualDetails?.paxPrice}`
+		isDisneyVoucher && bookingCurrencyCode && paxDetails
+			? `${bookingCurrencyCode} ${
+					paxIndividualDetails?.paxPrice ?? paxDetails[0]?.paxPrice
+			  }`
 			: null;
 
 	return (
@@ -145,7 +148,9 @@ const VoucherBody = ({
 			<VoucherHeaderContainer>
 				<div>
 					<LH3>
-						{strings.VOUCHER.BOOKING_ID} {bookingID}
+						{isDisneyVoucher
+							? `${metaData.disneyBookingId}`
+							: `${strings.VOUCHER.BOOKING_ID} ${bookingID}`}
 					</LH3>
 					<h2>{parentTourGroupName ?? tourGroupName}</h2>
 					<p className='tour-name'>{tourName}</p>
@@ -223,6 +228,7 @@ const VoucherBody = ({
 						ticketType={ticketType}
 						multipleTickets={multipleTickets}
 						isDummy={isDummy}
+						isDisneyVoucher={isDisneyVoucher}
 					/>
 					<hr />
 				</Conditional>
@@ -240,14 +246,14 @@ const VoucherBody = ({
 							: undefined
 					}
 					tourStartTime={
-						tourStartTime
+						tourStartTime && !isDisneyVoucher
 							? dayjs(`${tourDate} ${tourStartTime}`).format(
 									'hh:mm A',
 							  )
 							: undefined
 					}
 					tourEndTime={
-						tourEndTime
+						tourEndTime && !isDisneyVoucher
 							? dayjs(`${tourDate} ${tourEndTime}`).format(
 									'hh:mm A',
 							  )
@@ -267,7 +273,8 @@ const VoucherBody = ({
 					paxPrice={isDisneyVoucher ? paxSellingPrice : null}
 					paxString={
 						multiplePage
-							? paxIndividualDetails?.paxString
+							? paxIndividualDetails?.paxString ??
+							  `1 ${paxDetails[currentPage - 1].displayName}`
 							: getPaxDetailString(paxDetails)
 					}
 				/>
@@ -353,7 +360,7 @@ const VoucherBody = ({
 							? dayjs(bookingCreationDate).format('MMM DD, YYYY')
 							: undefined
 					}
-					ticket={tickets?.[0]}
+					ticket={ticketType}
 				/>
 			</Conditional>
 		</VoucherContainer>
