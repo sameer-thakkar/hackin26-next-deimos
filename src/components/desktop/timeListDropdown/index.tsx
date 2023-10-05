@@ -12,6 +12,7 @@ import {
 	getFlexiTours,
 	getInventoryType,
 	getSchedule,
+	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 import { takeOutKeys } from 'Utils/gen';
@@ -96,25 +97,52 @@ const TimeListDropdown = ({
 			inventory,
 			tour,
 			duration,
-		} = timeSlotsList[0];
-		const isActive = selectedTime === FLEXIBLE_START_TIME;
+			isActive,
+			timeSlot,
+			inventoryType,
+		} = timeSlotsList[0] as any;
 
-		return (
-			<div className='single-time-single-tour-wrapper'>
-				<TimeListItem
-					key={FLEXIBLE_START_TIME}
-					timeSlot={FLEXIBLE_START_TIME}
-					isActive={isActive}
-					priceTag={priceTag}
-					singleTimeSlotMode={singleTimeSlotMode}
-					hasSingleVariant={hasSingleVariant}
-					openCloseTime={openCloseTime}
-					inventory={inventory}
-					tour={tour}
-					duration={duration}
-				/>
-			</div>
-		);
+		const isFlexiStartTime = isFlexiStart(tour);
+
+		if (isFlexiStartTime) {
+			return (
+				<div className='single-time-single-tour-wrapper'>
+					<TimeListItem
+						key={FLEXIBLE_START_TIME}
+						timeSlot={FLEXIBLE_START_TIME}
+						isActive={isActive}
+						priceTag={priceTag}
+						singleTimeSlotMode={singleTimeSlotMode}
+						hasSingleVariant={hasSingleVariant}
+						openCloseTime={openCloseTime}
+						inventory={inventory}
+						tour={tour}
+						duration={duration}
+					/>
+				</div>
+			);
+		} else {
+			return (
+				<div className='single-time-single-tour-wrapper'>
+					<TimeListItem
+						tgid={id}
+						key={timeSlot}
+						timeSlot={timeSlot}
+						isActive={true}
+						isHovered={false}
+						isSelectedOption={true}
+						priceTag={priceTag}
+						singleTimeSlotMode={singleTimeSlotMode}
+						hasSingleVariant={hasSingleVariant}
+						duration={duration}
+						inventoryType={inventoryType}
+						inventory={inventory}
+						tour={tour}
+						openCloseTime={openCloseTime}
+					/>
+				</div>
+			);
+		}
 	} else if (timeSlotsList && timeSlotsList?.length > 1) {
 		const selectedIndex = timeSlotsList.findIndex(
 			(x: any) => x.key === selectedTime,
