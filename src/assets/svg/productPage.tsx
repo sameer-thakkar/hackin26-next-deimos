@@ -260,7 +260,7 @@ export const RightArrowSvgThicker = (props: React.SVGProps<SVGSVGElement>) => (
 		xmlns='http://www.w3.org/2000/svg'
 		{...props}
 	>
-		<g clipPath='url(#clip0)'>
+		<g clipPath='url(#clipRightArrow)'>
 			<path
 				d='M4.66666 14.6666L11.3333 7.99998L4.66666 1.33331'
 				stroke='#444444'
@@ -270,7 +270,7 @@ export const RightArrowSvgThicker = (props: React.SVGProps<SVGSVGElement>) => (
 			/>
 		</g>
 		<defs>
-			<clipPath id='clip0'>
+			<clipPath id='clipRightArrow'>
 				<rect width='16' height='16' fill='white' />
 			</clipPath>
 		</defs>
@@ -335,7 +335,7 @@ export const SupportIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 				</style>
 			</defs>
 			<g id='icons-lifebuoy-support' transform='translate(0 -1)'>
-				<g id='Group' transform='translate(0.396 1.396)'>
+				<g transform='translate(0.396 1.396)'>
 					<path
 						id='Shape'
 						fill='#dff0fe'
@@ -577,7 +577,7 @@ export const IllustrationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 				transform='matrix(-1 0 0 1 4.99988 32)'
 				fill='#FFD394'
 			/>
-			<g clipPath='url(#clip0)'>
+			<g clipPath='url(#clipIllustration)'>
 				<path
 					d='M97.8326 59.29C93.6321 59.29 90.2269 56.6334 90.2269 53.3563C90.2269 50.0792 93.6321 47.4226 97.8326 47.4226C102.033 47.4226 105.438 50.0792 105.438 53.3563C105.438 56.6334 102.033 59.29 97.8326 59.29Z'
 					fill='#3F3D56'
@@ -764,7 +764,7 @@ export const IllustrationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 				/>
 			</g>
 			<defs>
-				<clipPath id='clip0'>
+				<clipPath id='clipIllustration'>
 					<rect
 						width={102}
 						height={132}

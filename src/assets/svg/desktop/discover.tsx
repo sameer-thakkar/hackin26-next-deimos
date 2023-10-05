@@ -3,7 +3,7 @@ import * as React from 'react';
 export const DiscoverSvg = (props: any) => {
 	return (
 		<svg width={28} height={16} viewBox='0 0 28 16' fill='none' {...props}>
-			<g clipPath='url(#clip0)'>
+			<g clipPath='url(#clipDiscover)'>
 				<path
 					d='M26.2289 0H1.69557C1.10647 0 0.628906 0.477563 0.628906 1.06667V14.9333C0.628906 15.5224 1.10647 16 1.69557 16H26.2289C26.818 16 27.2956 15.5224 27.2956 14.9333V1.06667C27.2956 0.477563 26.818 0 26.2289 0Z'
 					fill='white'
@@ -60,7 +60,7 @@ export const DiscoverSvg = (props: any) => {
 				/>
 			</g>
 			<defs>
-				<clipPath id='clip0'>
+				<clipPath id='clipDiscover'>
 					<rect
 						width={26.6667}
 						height={16}

@@ -488,7 +488,7 @@ export const RightNoTailArrow = (props: React.SVGProps<SVGSVGElement>) => (
 		viewBox='0 0 12 12'
 		{...props}
 	>
-		<g clipPath='url(#clip0)'>
+		<g clipPath='url(#clipProfilePage)'>
 			<path
 				stroke='#444'
 				strokeLinecap='round'
@@ -497,7 +497,7 @@ export const RightNoTailArrow = (props: React.SVGProps<SVGSVGElement>) => (
 			></path>
 		</g>
 		<defs>
-			<clipPath id='clip0'>
+			<clipPath id='clipProfilePage'>
 				<path
 					fill='#fff'
 					d='M0 0H12V12H0z'

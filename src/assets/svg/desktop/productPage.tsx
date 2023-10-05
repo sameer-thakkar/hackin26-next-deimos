@@ -242,7 +242,7 @@ export const SupportIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 				</style>
 			</defs>
 			<g id='icons-lifebuoy-support' transform='translate(0 -1)'>
-				<g id='Group' transform='translate(0.396 1.396)'>
+				<g transform='translate(0.396 1.396)'>
 					<path
 						id='Shape'
 						className='cls-1'

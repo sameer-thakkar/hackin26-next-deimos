@@ -337,7 +337,7 @@ export const SavingSvg = (props: React.SVGProps<SVGSVGElement>) => {
 					id='Checkout-v2_Boosters'
 					transform='translate(-69.000000, -1024.000000)'
 				>
-					<g id='Group' transform='translate(69.000000, 871.000000)'>
+					<g transform='translate(69.000000, 871.000000)'>
 						<g
 							id='Group-9'
 							transform='translate(0.000000, 153.000000)'
@@ -417,7 +417,7 @@ export const FreeCancellationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 					transform='translate(-69.000000, -949.000000)'
 					fillRule='nonzero'
 				>
-					<g id='Group' transform='translate(69.000000, 871.000000)'>
+					<g transform='translate(69.000000, 871.000000)'>
 						<g
 							id='Group-6'
 							transform='translate(0.000000, 78.000000)'
@@ -470,7 +470,7 @@ export const NoAdditonalFeeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 					transform='translate(-69.000000, -876.000000)'
 					fillRule='nonzero'
 				>
-					<g id='Group' transform='translate(69.000000, 871.000000)'>
+					<g transform='translate(69.000000, 871.000000)'>
 						<g
 							id='Group-3'
 							transform='translate(0.000000, 5.000000)'

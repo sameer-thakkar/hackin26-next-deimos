@@ -9,7 +9,6 @@ export const RightArrow = (props: React.SVGProps<SVGSVGElement>) => (
 	>
 		<g id='Chevron'>
 			<path
-				id='Vector'
 				d='M14.1666 1.66671L5.83329 10L14.1666 18.3334'
 				stroke='white'
 				strokeLinecap='round'
