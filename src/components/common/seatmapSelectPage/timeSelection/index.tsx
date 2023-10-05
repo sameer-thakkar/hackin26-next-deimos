@@ -22,7 +22,7 @@ import { RightArrowIconSvg } from 'Assets/svg/product';
 
 import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
-import { format, formatTime, getHumanReadableTime } from 'Utils/dateUtils';
+import { format, getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
@@ -52,6 +52,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 	state = {
 		isHovered: false,
 		showLoader: false,
+		isFetchingPricing: false,
 		isLoading: false,
 	};
 
@@ -426,10 +427,23 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 			date,
 			showSpinningLoader = true,
 			isInCalendar,
+			lang,
+			fetchPricing,
+			product: { id },
 		} = this.props;
-		const { showLoader } = this.state;
+		const { showLoader, isFetchingPricing } = this.state;
 
 		if (showSpinningLoader && (showLoader || !date || !pricing)) {
+			if (date && !pricing && fetchPricing && !isFetchingPricing) {
+				this.setState({ isFetchingPricing: true });
+				fetchPricing({
+					id,
+					selectedDate: date,
+					lang,
+				}).then(() => {
+					this.setState({ isFetchingPricing: false });
+				});
+			}
 			return this.getSpinningLoader();
 		}
 		const { availabilities } = pricing;
@@ -466,20 +480,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any) => ({
-	onTimeChange({
-		id,
-		time,
-		defaultSelection,
-	}: {
-		id?: string | number;
-		time?: any;
-		isComparisonTable?: boolean;
-		defaultSelection?: any;
-	}) {
-		dispatch(setBookingTime({ id, time, defaultSelection }));
-	},
-});
+const mapDispatchToProps = {
+	onTimeChange: setBookingTime,
+};
 
 const FilterTime = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(FilterTimeComponent),

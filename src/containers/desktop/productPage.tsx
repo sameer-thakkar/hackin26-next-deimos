@@ -513,13 +513,12 @@ class ProductPageElements extends ProductPageBase {
 			product,
 			currentCity,
 			similarProductIds,
-			// @ts-expect-error TS(2339): Property 'query' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			query,
 			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 			helmetFunctions,
 			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 			cookies,
-			selectVariantId,
+			setBookingVariantId,
 			variantId,
 			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
 			collectionIds,
@@ -655,10 +654,14 @@ class ProductPageElements extends ProductPageBase {
 												variantId: selectedVariantId,
 												product,
 											});
-											selectVariantId({
-												id,
-												variantId: selectedVariantId,
-											});
+											setBookingVariantId(
+												{
+													id,
+													variantId:
+														selectedVariantId,
+												},
+												false,
+											);
 										}}
 										// @ts-expect-error
 										selectedVariantId={variantId}

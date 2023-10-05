@@ -21,12 +21,10 @@ import {
 	getNearByCityCodes,
 	getSandboxID,
 	getSelectedVariantId,
-	getTravelerMedia,
 	getUser,
 } from 'Utils/stateUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
@@ -58,29 +56,48 @@ type ProductPageElementsProps = {
 	params?: any;
 	location?: any;
 	user?: any;
+	query?: any;
 	similarProductIds?: any;
-	preMountDispatch: (...args: any[]) => any;
-	onMountDispatch: (...args: any[]) => any;
-	onCityMismatch: (...args: any[]) => any;
-	onStageChange: (...args: any[]) => any;
+	resetBookingStore: (...args: any[]) => any;
+	changePage: (...args: any[]) => any;
+	fetchProduct: (...args: any[]) => any;
+	fetchTravelerMediaByTgid: (...args: any[]) => any;
+	fetchCalendarInventories: (...args: any[]) => any;
+	fetchSimilarProducts: (...args: any[]) => any;
+	setBookingStage: (...args: any[]) => any;
+	changeCity: (...args: any[]) => any;
+	setBookingVariantId: (...args: any[]) => any;
 	host: string;
-	selectVariantId: (...args: any[]) => any;
 	variantId?: number;
 	countryCode?: string;
 	inventoryData?: any;
 	hsid?: string;
+	isSeatmap?: boolean;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
-	componentDidMount() {
+	onComponentMount = () => {
 		const {
 			id,
 			lang,
-			preMountDispatch,
-			product,
-			currentCity,
-			onMountDispatch,
+			changePage,
+			fetchProduct,
+			fetchTravelerMediaByTgid,
+			fetchCalendarInventories,
+			fetchSimilarProducts,
+			resetBookingStore,
 		} = this.props;
+		changePage(PAGE_TYPE.EXPERIENCE);
+		fetchProduct({ id, lang });
+		fetchTravelerMediaByTgid({ tgId: id ?? '' });
+		fetchCalendarInventories({ id, shouldFetchLivePrice: true });
+		fetchSimilarProducts({ id, lang });
+		resetBookingStore({ id });
+	};
+
+	componentDidMount() {
+		const { id, lang, product, currentCity, resetBookingStore } =
+			this.props;
 		const { currency, listingPrice } = product || {};
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
@@ -90,16 +107,16 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 				value: experiencePrice,
 			});
 		}
-		preMountDispatch(id, lang);
+		resetBookingStore({ id, lang });
 		this.alignStateToProduct(product, currentCity);
-		onMountDispatch(id, lang);
+		this.onComponentMount();
 		this.updateDocumentTitle();
 	}
 
 	componentDidUpdate(prevProps: ProductPageElementsProps) {
-		const { id, lang, product, currentCity, onMountDispatch } = this.props;
+		const { id, lang, product, currentCity } = this.props;
 		if (id !== prevProps.id) {
-			onMountDispatch(id, lang);
+			this.onComponentMount();
 		}
 		this.alignStateToProduct(product, currentCity);
 		this.updateDocumentTitle();
@@ -146,17 +163,17 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	};
 
 	alignStateToProduct = (product: any, city: any) => {
-		const { onCityMismatch } = this.props;
+		const { changeCity } = this.props;
 		if (product) {
 			if (city) {
 				const productCityCode = getTourCityCode(product);
 				const currentCityCode = city?.cityCode;
 				if (currentCityCode !== productCityCode) {
-					onCityMismatch({ cityCode: productCityCode });
+					changeCity({ cityCode: productCityCode });
 				}
 			} else {
 				const productCityCode = getTourCityCode(product);
-				onCityMismatch({ cityCode: productCityCode });
+				changeCity({ cityCode: productCityCode });
 			}
 		}
 	};
@@ -208,42 +225,17 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
-	preMountDispatch(id: any) {
-		dispatch(resetBookingStore({ id }));
-	},
-	onMountDispatch(id: string | number, lang: string) {
-		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
-		dispatch(fetchProduct({ id, lang }));
-		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
-		dispatch(fetchCalendarInventories({ id, shouldFetchLivePrice: true }))
-			.then(() => {
-				dispatch(
-					fetchPricingForRange({
-						productId: id,
-						lang: lang,
-						useSeatmapPrices: true,
-					}),
-				);
-			})
-			.catch(() => {});
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; }' is not ... Remove this comment to see the full error message
-		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
-		dispatch(resetBookingStore({ id }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onStageChange({ id, stage }) {
-		dispatch(setBookingStage({ id, stage }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onCityMismatch({ cityCode }) {
-		dispatch(changeCity({ cityCode }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	selectVariantId({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId }, false));
-	},
-});
+const mapDispatchToProps = {
+	resetBookingStore,
+	changePage: changePage,
+	fetchProduct: fetchProduct,
+	fetchTravelerMediaByTgid: fetchTravelerMediaByTgid,
+	fetchSimilarProducts: fetchSimilarProducts,
+	fetchCalendarInventories: fetchCalendarInventories,
+	setBookingStage: setBookingStage,
+	changeCity: changeCity,
+	setBookingVariantId: setBookingVariantId,
+};
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);
 

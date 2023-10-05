@@ -523,7 +523,7 @@ class ProductPageElements extends ProductPageBase {
 	showReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
-		const { product, reviews, lang } = this.props;
+		const { product, reviews } = this.props;
 		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -762,11 +762,10 @@ class ProductPageElements extends ProductPageBase {
 			similarProductIds,
 			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 			cookies,
-			selectVariantId,
+			setBookingVariantId,
 			variantId,
 			// @ts-expect-error TS(2339): Property 'currentPage' does not exist on type 'Rea... Remove this comment to see the full error message
 			currentPage,
-			// @ts-expect-error TS(2339): Property 'query' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			query,
 			location,
 			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
@@ -888,10 +887,13 @@ class ProductPageElements extends ProductPageBase {
 									id,
 									variantId: selectedVariantId,
 								});
-								selectVariantId({
-									id,
-									variantId: selectedVariantId,
-								});
+								setBookingVariantId(
+									{
+										id,
+										variantId: selectedVariantId,
+									},
+									false,
+								);
 							}}
 							// @ts-expect-error TS(2322): Type '{ variants: any; selectVariant: (selectedVar... Remove this comment to see the full error message
 							selectedVariantId={variantId}
@@ -1223,7 +1225,8 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional
 					if={
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
-						inventoryData
+						inventoryData &&
+						nextStepCTAClicked
 					}
 				>
 					<SeatmapDateTimeSelectionDrawer
