@@ -182,6 +182,9 @@ const SelectionDropdown = ({
 			className={`${className || ''} ${isOpen ? 'dropdown-open' : ''} ${
 				showError ? 'error input-error' : ''
 			}`}
+			aria-expanded={isOpen}
+			aria-labelledby={`dropdown-label-${selectedLabel}`}
+			aria-describedby={`dropdown-description-${selectedLabel}`}
 		>
 			<div
 				className='selection-wrapper dropdown-item'

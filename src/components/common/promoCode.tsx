@@ -113,7 +113,7 @@ const PromoCodeContent = styled.div`
 	}
 `;
 
-const PromoCodeText = styled.div`
+const PromoCodeText = styled.button`
 	&& .error-msg {
 		text-decoration: none;
 	}
@@ -421,6 +421,8 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 				<PromoCodeText
 					onClick={this.showPromoCode}
 					style={{ cursor: 'pointer', display: 'flex' }}
+					role='button'
+					aria-label='Click to show promo code'
 				>
 					<ContainerItem style={{ marginTop: 3 }}>
 						<PromoSvg className='w-2 h-2 mb-.25' />

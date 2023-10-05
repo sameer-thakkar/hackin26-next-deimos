@@ -32,6 +32,7 @@ const initializeNoScriptGTM = (
 	auth ? (
 		<noscript>
 			<iframe
+				title='authenticated tracking Script'
 				src={`https://www.googletagmanager.com/ns.html?id=${key}&gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x`}
 				height='0'
 				width='0'
@@ -41,6 +42,7 @@ const initializeNoScriptGTM = (
 	) : (
 		<noscript>
 			<iframe
+				title='non-authenticated tracking Script'
 				src={`https://www.googletagmanager.com/ns.html?id=${key}`}
 				height='0'
 				width='0'

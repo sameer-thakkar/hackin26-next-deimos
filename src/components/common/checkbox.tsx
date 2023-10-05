@@ -17,29 +17,45 @@ const CheckboxWrapper = styled.div`
 	display: flex;
 	user-select: none;
 	align-items: center;
-
-	.checkbox {
-		width: 2em;
-		height: 2em;
-		border: 1px solid ${colors.GREY_DS.G2};
-		background-color: ${colors.WHITE};
-		flex-shrink: 0;
-		margin: 0 1em 0 0;
-		cursor: pointer;
+	label {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border-radius: 0.2em;
-
-		svg {
-			width: 1.4em;
-			height: 1.4em;
-			fill: none;
+		.checkbox-container {
+			position: relative;
+			display: flex;
+			align-items: center;
+			margin: 0 1rem 0 0;
+			svg {
+				display: none;
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: 1.5rem;
+				height: 1.5rem;
+			}
 		}
-
-		&.checked {
+	}
+	input.checkbox {
+		appearance: none;
+		background-color: #fff;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid ${colors.GREY_DS.G2};
+		background-color: ${colors.WHITE};
+		flex-shrink: 0;
+		cursor: pointer;
+		display: inline-block;
+		border-radius: 0.2rem;
+		&:focus {
+			outline: auto #8000ff;
+		}
+		&:checked {
 			background-color: ${colors.PURPS};
-			border: 1px solid ${colors.PURPS};
+			& + svg {
+				display: block;
+			}
 		}
 	}
 
@@ -61,6 +77,7 @@ type Props = {
 const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 	<CheckboxWrapper>
 		<div
+			aria-checked={checked}
 			className={`checkbox ${checked ? 'checked' : ''}`}
 			onClick={onToggle}
 			aria-labelledby='checkbox-label'

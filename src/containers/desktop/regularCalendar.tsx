@@ -363,6 +363,9 @@ const RegularCalendar = ({
 				<div
 					className='chevron-icon scroll-left'
 					onClick={() => onMonthChange(MonthScrollDir.LEFT)}
+					role='button'
+					tabIndex={0}
+					aria-label='Previous Month'
 				>
 					<RightArrowSvgThicker />
 				</div>
@@ -372,6 +375,9 @@ const RegularCalendar = ({
 				<div
 					className='chevron-icon scroll-right'
 					onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
+					role='button'
+					tabIndex={0}
+					aria-label='Next Month'
 				>
 					<RightArrowSvgThicker />
 				</div>

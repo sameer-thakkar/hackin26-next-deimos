@@ -193,7 +193,7 @@ const HeadoutSessionIdSetterComponent = () => {
 			width='0'
 			height='0'
 			tabIndex={-1}
-			title='empty'
+			title='HSID provider'
 			className='hidden'
 			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider.html`}
 		/>

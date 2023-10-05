@@ -32,7 +32,7 @@
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
-		"@headout/aer": "headout/aer#cd45c9bb00630b460acc6aa9e74041a7d920e6b5",
+		"@headout/aer": "headout/aer#7f47c6ac4d8bc1d0040fc0715fe1cc34764c00b5",
 		"@headout/aqua": "1.26.2",
 		"@headout/fresh-aer": "2.2.0",
 		"@newrelic/next": "^0.4.0",
@@ -57,6 +57,7 @@
 		"coralogix-logger": "^1.1.28",
 		"dateformat": "^5.0.3",
 		"dayjs": "^1.11.7",
+		"downshift": "^8.1.0",
 		"es6-promise": "^4.2.4",
 		"express": "^4.17.3",
 		"extensible-runtime": "^4.1.0",

@@ -56,7 +56,7 @@ const Amount = styled.div`
 	flex: 1;
 `;
 
-const PromoHeading = styled.div`
+const PromoHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 `;
 
@@ -114,6 +114,7 @@ export const Cashback = ({
 									? mobilePromptSection
 									: desktopPromptSection
 							}
+							aria-label='Cashback tooltip'
 							tooltipType='cashback'
 							showInfoIconOnMobile={false}
 						>

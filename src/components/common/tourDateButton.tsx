@@ -134,10 +134,10 @@ const TourDateButton = ({
 			$isLoading={isLoading}
 			$isSelected={isHighlighted}
 			data-qa-marker='tour-date-btn'
+			onClick={handleClick}
 		>
 			<DateListItem
 				isNarrow={isNarrow}
-				onClick={handleClick}
 				dayName={formatToDay(date)}
 				isSelected={isHighlighted}
 				isAvailable={isAvailable}

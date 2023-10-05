@@ -229,7 +229,11 @@ const HeaderLogin = ({
 			tertiaryButton={tertiaryButton}
 			className='header-login-box-wrapper'
 		>
-			<button className='login-text' onClick={handleSignInButtonClick}>
+			<button
+				aria-label={strings.CMN_SIGN_IN}
+				className='login-text'
+				onClick={handleSignInButtonClick}
+			>
 				<span className='login-text-span'>{strings.CMN_SIGN_IN}</span>
 			</button>
 		</HeaderLoginBoxWrapper>
