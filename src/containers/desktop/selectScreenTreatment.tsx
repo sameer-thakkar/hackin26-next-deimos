@@ -11,7 +11,7 @@ import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import PaxSelectionSection from 'Containers/common/paxSelectionSection';
 import TourWrapper from 'Containers/common/tourWrapper';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import TimeListWrapper from 'Containers/desktop/timeList';
+import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';

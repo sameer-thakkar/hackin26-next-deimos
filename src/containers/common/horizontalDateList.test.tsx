@@ -55,7 +55,7 @@ describe('should render the horizontal date list', () => {
 			},
 		);
 
-		const tourDateButtonEl = screen.getByText('Jul 5');
+		const tourDateButtonEl = screen.getByText('Sep 23');
 
 		expect(tourDateButtonEl).not.toHaveClass('date-number selected');
 		await userEvent.click(tourDateButtonEl);
@@ -117,11 +117,37 @@ describe('should render the horizontal date list', () => {
 		renderWithUtil(<Wrapper onClose={onClose} />, {
 			initialState: initialStateForSelectMultiDate,
 		});
-
 		const moreDates = screen.getByText('More Dates');
 		expect(moreDates).toBeInTheDocument();
 		await userEvent.click(moreDates);
 
 		expect(screen.getByText('Calendar')).toBeInTheDocument();
+	});
+	it('should successfully render the sold out dates', async () => {
+		(store as any).get.mockReturnValue(null);
+
+		const onClickMoreDates = jest.fn();
+		const onClose = jest.fn();
+
+		renderWithUtil(
+			<HorizontalDateList
+				// @ts-ignore
+				id={9379}
+				onClickMoreDates={onClickMoreDates}
+				isCalendarOpen={false}
+				onClose={onClose}
+				isLtt={false}
+			/>,
+			{
+				initialState: initialStateForSelectMultiDate,
+			},
+		);
+
+		const tourDateButtonEl = screen.getByText('Sep 28');
+		await userEvent.click(tourDateButtonEl);
+		expect(tourDateButtonEl).toHaveClass('date-number unavailable');
+		expect(tourDateButtonEl.nextSibling).toHaveClass('price unavailable');
+		expect(tourDateButtonEl.nextSibling).toHaveTextContent('-');
+		expect(onClickMoreDates).toHaveBeenCalledTimes(0);
 	});
 });

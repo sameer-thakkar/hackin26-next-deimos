@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { debug, jestPreviewConfigure } from 'jest-preview';
 import * as store from 'store';
 import { renderWithUtil } from 'Tests/helper';
 
@@ -16,22 +17,21 @@ describe('TourSelectionBar', () => {
 		renderWithUtil(
 			<TourSelectionBar
 				id='9379'
-				selectedTourId={17197}
+				selectedTourId={17000}
 				isSingleTime
 				isSingleTour={false}
-				selectedDate='2023-07-03'
+				selectedDate='2023-09-25'
 				selectedDateFormat='ddd, MMM DD'
-				selectedTime='09:45:00'
+				selectedTime='09:30:00'
 				onClick={onClick}
 			/>,
 			{
 				initialState: initialStateForSelectMultiDate,
 			},
 		);
-
 		const next = screen.getByText('Next');
-		expect(screen.getByText('French Guided Tour')).toBeInTheDocument();
-		expect(screen.getByText(/Mon, Jul 03, 09:45 AM/)).toBeInTheDocument();
+		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
+		expect(screen.getByText(/Mon, Sep 25, 09:30 AM/)).toBeInTheDocument();
 		expect(next).toBeInTheDocument();
 
 		await userEvent.click(next);

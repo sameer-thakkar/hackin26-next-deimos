@@ -1,13 +1,13 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
+import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
 import { renderWithUtil } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
 import TourWrapperSection from './tourWrapper';
-
-jest.mock('store');
 
 describe('TourWrapperSection', () => {
 	it('should render the component succcessfully when more than 1', async () => {
@@ -30,6 +30,8 @@ describe('TourWrapperSection', () => {
 		const englishGuidedTour = screen.getByText('English Guided Tour');
 		const spanishGuidedTour = screen.getByText('Spanish Guided Tour');
 		const germanGuidedTour = screen.getByText('German Guided Tour');
+		const italianGuidedTour = screen.getByText('Italian Guided tour');
+
 		const frenchGuidedTour = screen.getByText('French Guided Tour');
 		const romanianGuidedTour = screen.getByText('Romanian Guided Tour');
 		const polishGuidedTour = screen.getByText('Polish Guided Tour');
@@ -45,38 +47,26 @@ describe('TourWrapperSection', () => {
 		// https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition
 		// 4 represent el is postioned before - 2 positioned after
 		expect(
-			portugueseGuidedTour.compareDocumentPosition(englishGuidedTour),
-		).toBe(4);
-		expect(
 			englishGuidedTour.compareDocumentPosition(spanishGuidedTour),
 		).toBe(4);
 		expect(
 			spanishGuidedTour.compareDocumentPosition(germanGuidedTour),
 		).toBe(4);
 		expect(
-			spanishGuidedTour.compareDocumentPosition(portugueseGuidedTour),
-		).toBe(2);
-		expect(germanGuidedTour.compareDocumentPosition(frenchGuidedTour)).toBe(
-			4,
-		);
+			germanGuidedTour.compareDocumentPosition(italianGuidedTour),
+		).toBe(4);
 		expect(
-			germanGuidedTour.compareDocumentPosition(englishGuidedTour),
-		).toBe(2);
-		expect(
-			frenchGuidedTour.compareDocumentPosition(romanianGuidedTour),
+			italianGuidedTour.compareDocumentPosition(frenchGuidedTour),
 		).toBe(4);
 		expect(
 			frenchGuidedTour.compareDocumentPosition(portugueseGuidedTour),
-		).toBe(2);
+		).toBe(4);
+		expect(
+			portugueseGuidedTour.compareDocumentPosition(romanianGuidedTour),
+		).toBe(4);
 		expect(
 			romanianGuidedTour.compareDocumentPosition(polishGuidedTour),
 		).toBe(4);
-		expect(polishGuidedTour.compareDocumentPosition(germanGuidedTour)).toBe(
-			2,
-		);
-		expect(
-			polishGuidedTour.compareDocumentPosition(portugueseGuidedTour),
-		).toBe(2);
 
 		const selectTourItem = screen.getAllByLabelText('Select')[0];
 
@@ -84,7 +74,9 @@ describe('TourWrapperSection', () => {
 
 		expect(onTourItemClick).toBeCalledTimes(1);
 
-		const nextAvailableTour = screen.getByText('Next available on 8th Aug');
+		const nextAvailableTour = screen.getByText(
+			'Next available on 26th Sep',
+		);
 
 		await userEvent.click(nextAvailableTour);
 
@@ -171,12 +163,12 @@ describe('TourWrapperSection', () => {
 									.byProductId['9379'],
 								tourMap: [],
 								inventoryMap: {
-									'2023-06-28': {
-										'28051': [
+									'2023-09-25': {
+										'17000': [
 											{
 												startDate: '2023-06-28',
 												startTime: '14:00:00',
-												tourId: 28051,
+												tourId: 17000,
 												endTime: '16:30:00',
 												priceProfile: {
 													priceProfileType:
@@ -253,5 +245,51 @@ describe('TourWrapperSection', () => {
 		);
 
 		expect(screen.getByText('NEXT')).toBeInTheDocument();
+	});
+	it('Tour Ordering should be in the order of avialability, price, startTime', () => {
+		const onClosestAvailableClick = jest.fn();
+		const onTourItemClick = jest.fn();
+		const initialState = cloneDeep(initialStateForSelectMultiDate);
+		initialState.bookings['9379'].tourOrdering = [];
+		renderWithUtil(
+			<TourWrapperSection
+				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+				id='9379'
+				onClosestAvailableClick={onClosestAvailableClick}
+				onTourItemClick={onTourItemClick}
+				isOpenDated={false}
+			/>,
+			{ initialState },
+		);
+		const portugueseGuidedTour = screen.getByText('Portuguese Guided Tour');
+		const englishGuidedTour = screen.getByText('English Guided Tour');
+		const spanishGuidedTour = screen.getByText('Spanish Guided Tour');
+		const germanGuidedTour = screen.getByText('German Guided Tour');
+		const italianGuidedTour = screen.getByText('Italian Guided tour');
+
+		const frenchGuidedTour = screen.getByText('French Guided Tour');
+		const romanianGuidedTour = screen.getByText('Romanian Guided Tour');
+		const polishGuidedTour = screen.getByText('Polish Guided Tour');
+		expect(
+			englishGuidedTour.compareDocumentPosition(spanishGuidedTour),
+		).toBe(4);
+		expect(
+			spanishGuidedTour.compareDocumentPosition(portugueseGuidedTour),
+		).toBe(4);
+		expect(
+			portugueseGuidedTour.compareDocumentPosition(germanGuidedTour),
+		).toBe(4);
+		expect(
+			germanGuidedTour.compareDocumentPosition(italianGuidedTour),
+		).toBe(4);
+		expect(
+			italianGuidedTour.compareDocumentPosition(frenchGuidedTour),
+		).toBe(4);
+		expect(
+			frenchGuidedTour.compareDocumentPosition(romanianGuidedTour),
+		).toBe(4);
+		expect(
+			romanianGuidedTour.compareDocumentPosition(polishGuidedTour),
+		).toBe(4);
 	});
 });

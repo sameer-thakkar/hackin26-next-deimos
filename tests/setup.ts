@@ -1,3 +1,5 @@
+import { jestPreviewConfigure } from 'jest-preview';
+
 jest.mock('@headout/fresh-aer', () => ({
 	__esModule: true,
 	default: () => {},
@@ -26,6 +28,9 @@ const MockedObserver = class {
 
 	unobserve() {}
 };
+
+jest.mock('store');
+jestPreviewConfigure({ autoPreview: true });
 
 window.scrollTo = jest.fn();
 window.IntersectionObserver = MockedObserver;

@@ -8,7 +8,7 @@ import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import { Sheet } from '@headout/fresh-aer';
 
 import TimeListWrapper from 'Containers/common/tourTimeList';
-import DesktopTimeList from 'Containers/desktop/timeList';
+import DesktopTimeList from 'Containers/desktop/TimeList/timeList';
 import MobileTimeList from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
