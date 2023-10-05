@@ -233,6 +233,13 @@ const DateListWrapper = styled.div`
 	overflow-x: auto;
 	overflow-y: hidden;
 
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
 	.date-list-container {
 		padding: 0;
 		display: grid;
