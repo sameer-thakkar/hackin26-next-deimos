@@ -143,7 +143,6 @@ export const fetchProductListByCategoryId =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const unavailableTours = '&include-unavailable=true';
 		const cityParams =
 			cityCode && cityCode !== GLOBAL_CITY_CODE
 				? `&city=${cityCode}`
@@ -154,7 +153,7 @@ export const fetchProductListByCategoryId =
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
@@ -197,7 +196,6 @@ export const fetchProductListBySubCategoryId =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const unavailableTours = '&include-unavailable=true';
 		const cityParams =
 			cityCode && cityCode !== GLOBAL_CITY_CODE
 				? `&city=${cityCode}`
@@ -209,7 +207,7 @@ export const fetchProductListBySubCategoryId =
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}${unavailableTours}${useSeatMap}`;
+			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (!params.includes('subCategoryId')) {
