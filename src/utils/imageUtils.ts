@@ -194,7 +194,6 @@ export const getCategoryIconUrl = ({
 export const getCountryFlagUrl = (countryCode?: string) =>
 	FLAGS_FOLDER_URL + '/' + countryCode?.toLowerCase() + '.svg';
 
-
 export const getPersonaIconById = (id: number) =>
 	`${PERSONA_ASSETS_FOLDER_LINK}/icons/${id}.svg`;
 

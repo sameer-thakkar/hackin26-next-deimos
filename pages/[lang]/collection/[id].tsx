@@ -221,6 +221,7 @@ CollectionsPage.getInitialProps = async ({
 		isRWFallbackLang: _filteredRWFallbackLang,
 		...restQueryParams
 	} = query;
+
 	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
 	if (localizedStrings) {
 		strings.setContent({
@@ -263,19 +264,24 @@ CollectionsPage.getInitialProps = async ({
 				break;
 		}
 	}
+
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const paginationParams = getPaginationParams({
 		query,
 		id,
 		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
 	});
+
 	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
 		Number(id),
 	);
+
+	const paramCityCode = location.query?.city;
 	const earlyCollectionFetchPromise = store.dispatch(
 		fetchCollectionsInfoById({
 			id,
 			params: paginationParams,
+			cityCode: paramCityCode,
 			lang,
 			limit: isOldLayoutCollection
 				? NEXT_NEW_PRODUCTS_PAGINATION
@@ -285,7 +291,9 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		}),
 	);
+
 	store.dispatch(changePage(PAGE_TYPE.COLLECTION));
+
 	await store.dispatch(
 		fetchCollectionBasicsByIds({
 			collectionIds: id,
@@ -304,28 +312,42 @@ CollectionsPage.getInitialProps = async ({
 
 	const {
 		noIndex: collectionNoIndexTag,
-		cityCode,
+		cityCode: collectionPrimaryCityCode,
 		urlSlugs: urlSlugsMutable,
 		supportedLanguages: unFormattedSupportedLanguages,
 		title,
 		metaDescription,
 		ratingsInfo,
+		secondaryCities,
 	} = collectionBasicInfo;
 
-	const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
+	const isSecondaryCity =
+		secondaryCities &&
+		secondaryCities.length &&
+		secondaryCities.includes(paramCityCode);
+
+	const citiesMap = store.getState()?.city?.citiesMap;
+	const cityCode = isSecondaryCity
+		? paramCityCode
+		: collectionPrimaryCityCode;
+	const currentCity = citiesMap?.[cityCode];
+
 	const {
 		latitude: cityLatitude,
 		longitude: cityLongitude,
 		noIndex: isCityNoIndex,
 	} = currentCity || {};
+
 	const supportedLanguages = getLowerCaseLangCodes(
 		unFormattedSupportedLanguages,
 	);
+
 	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 		getQueryParamsFromPath(asPath),
 	);
 
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
+
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(
 			res,
@@ -333,6 +355,7 @@ CollectionsPage.getInitialProps = async ({
 			301,
 		);
 	}
+
 	const urlSlugs = urlSlugsMutable;
 	const pagePromisesList = [
 		earlyCollectionFetchPromise,
@@ -347,8 +370,14 @@ CollectionsPage.getInitialProps = async ({
 				cityCode,
 			}),
 		),
-		store.dispatch(fetchReviewsByCollection({ collectionId: id })),
+		store.dispatch(
+			fetchReviewsByCollection({
+				collectionId: id,
+				secondaryCity: isSecondaryCity ? cityCode : null,
+			}),
+		),
 	];
+
 	let prismicLongFormUID = `c-${id}`;
 	if (isServer) {
 		pagePromisesList.push(

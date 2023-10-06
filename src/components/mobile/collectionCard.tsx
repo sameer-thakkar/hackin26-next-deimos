@@ -106,9 +106,11 @@ const CollectionCard = ({
 }: any) => {
 	const { displayName, cardImageUrl, startingPrice, urlSlugs, cityCode } =
 		collectionCardInfo;
+	const cityCodeParam = currentCityCode !== cityCode ? currentCityCode : '';
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
+		city: cityCodeParam,
 	});
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;

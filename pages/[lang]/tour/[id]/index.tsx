@@ -84,25 +84,33 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { product, lang, error } = this.props;
+		const { product, lang, error, currentCityCode } = this.props;
+
 		if (error) return;
+
 		super.componentDidMount();
+
 		const { id, name, urlSlugs, city, imageUploads, experienceVideo } =
 			product;
+
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
 			value: !!experienceVideo?.url,
 		});
+
 		let flowType;
+
 		const isOpenDated = isTourGroupOpenDated(product);
+
 		if (isOpenDated) {
 			flowType = hasMultipleAvailableVariants(product)
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
+
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
-			...getExperiencePageEventCommonProperties(product),
+			...getExperiencePageEventCommonProperties(product, currentCityCode),
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
 
@@ -116,6 +124,7 @@ class ProductPageElements extends ProductPageBase {
 			imageUrl:
 				imageUploads && imageUploads?.[0] && imageUploads?.[0]?.url,
 		};
+
 		saveEntitiesToLocalStorage({
 			key: RECENTLY_VIEWED_ENTITIES,
 			value: recentlyViewedProductObj,
@@ -169,15 +178,22 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
+
 	if (!isNumericProductId(id)) {
 		return renderError(res, 404);
 	}
+
 	const apiLang = getApiString(lang);
+
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
 		});
 	}
+
+	const cityParam = location.query?.city;
+	let isSecondaryCity;
+
 	/* PrePush Server Functions */
 	try {
 		await fetch(
@@ -187,21 +203,37 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		)
 			.then(response => response.json())
 			.then(json => {
-				const { city, allTags, url: sanitizedUrl } = json;
-				store.dispatch(changeCity({ cityCode: city.code }));
+				const {
+					city,
+					allTags,
+					url: sanitizedUrl,
+					secondaryCities,
+				} = json;
+
+				isSecondaryCity =
+					secondaryCities &&
+					secondaryCities.length &&
+					secondaryCities.includes(cityParam);
+
+				const cityCode = isSecondaryCity ? cityParam : city.code;
+
+				store.dispatch(changeCity({ cityCode }));
+
 				const isOneTimeEvent =
 					allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
+
 				if (isOneTimeEvent) {
 					const computedUrl = `${getBookingLandingStageUrl(
 						sanitizedUrl,
 					)}${location.search}`;
+
 					return redirectTo(res, computedUrl);
 				}
+
 				const langParam = lang ? `/${lang.toLowerCase()}` : '';
 				const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
-				if (computedUrl === url) {
-					return Promise.resolve();
-				}
+
+				if (computedUrl === url) return Promise.resolve();
 			});
 	} catch (err) {
 		if (err && (err as any).status === 404) {
@@ -209,12 +241,20 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		}
 		return renderError(res, 500);
 	}
+
 	/* PreRender Server Functions */
 	await Promise.all([
 		store.dispatch(fetchCities()),
 		store.dispatch(changePage(PAGE_TYPE.EXPERIENCE)),
 		store.dispatch(resetBookingStore({ id })),
-		store.dispatch(fetchProduct({ id, lang, req })),
+		store.dispatch(
+			fetchProduct({
+				id,
+				lang,
+				req,
+				secondaryCity: isSecondaryCity ? cityParam : '',
+			}),
+		),
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),

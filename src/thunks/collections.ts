@@ -41,6 +41,7 @@ import {
 type FetchCollectionInfoByIdArgs = {
 	id: number;
 	params?: string;
+	cityCode?: string;
 	lang?: string;
 	limit?: number;
 	includeUnavailable?: boolean;
@@ -56,6 +57,7 @@ export const fetchCollectionsInfoById =
 	({
 		id,
 		params,
+		cityCode,
 		lang,
 		limit = PRODUCTS_GRID_DEFAULT_COUNT,
 		includeUnavailable = false,
@@ -80,9 +82,11 @@ export const fetchCollectionsInfoById =
 		const useSeatMap = `use-seatmap-prices=1`;
 		const isDesktop = PlatformUtils.isDesktop();
 		const platform = `platform=${isDesktop ? 'DESKTOP' : 'WEB'}`;
+		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
 
 		const queryParams = [
 			params,
+			secondaryCityParam,
 			currencyParam,
 			langParam,
 			limitParam,
@@ -91,12 +95,15 @@ export const fetchCollectionsInfoById =
 			useSeatMap,
 			platform,
 		];
+
 		const queryString = queryParams.filter(query => !!query).join('&');
 
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v1/collection/${id}/sections?${queryString}`;
+
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
 
@@ -299,6 +306,7 @@ export const fetchCollectionBasicsByIds =
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v1/collection?ids[]=${collectionIdParam}${langParam}${currencyParam}`;
+
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		return fetch(url)

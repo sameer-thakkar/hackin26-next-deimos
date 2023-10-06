@@ -276,13 +276,25 @@ export const getSubCategoriesInfoByCategoryId = (
 	return subCategoryInfo;
 };
 
-// @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
-export const getCollectionUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
-	urlSlugs?.[getApiString(lang) || 'EN'];
+export const getCollectionUrlAsPath = ({
+	urlSlugs,
+	lang = 'en',
+	city = '',
+}: {
+	urlSlugs: Record<string, string>;
+	lang?: string;
+	city?: string;
+}) => {
+	let slug = urlSlugs?.[getApiString(lang) || 'EN'];
+
+	if (city) slug += `?city=${city}`;
+
+	return slug;
+};
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const getCollectionUrlHref = ({ id, lang = 'en' }) =>
-	`/[lang]/collection/[id]/?id=${id}&lang=${lang}`;
+export const getCollectionUrlHref = ({ id, lang = 'en', city = '' }) =>
+	`/[lang]/collection/[id]/?id=${id}&lang=${lang}${city && `&=city${city}`}`;
 
 // @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
 export const getCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
@@ -331,7 +343,7 @@ export const getCollectionCanonicalUrl = ({
 	urlSlugs,
 	lang,
 }: {
-	urlSlugs: Object;
+	urlSlugs: Record<string, string>;
 	lang: string;
 }) =>
 	`${getBaseUrl()}${getCollectionUrlAsPath({

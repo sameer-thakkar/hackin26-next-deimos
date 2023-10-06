@@ -84,7 +84,6 @@ const CityCollectionsPage = (props: Props) => {
 	const collectionCards = collectionIds.map(collectionId => (
 		<CollectionCard key={collectionId} id={collectionId} />
 	));
-	const { cityCode } = city;
 	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
@@ -94,11 +93,6 @@ const CityCollectionsPage = (props: Props) => {
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),
 		getCityUrlAsPath({ urlSlugs, lang }),
-		'',
-	];
-	const linkHrefs = [
-		getGlobalPageUrlHref({ lang }),
-		getCityUrlHref({ lang, cityCode }),
 		'',
 	];
 

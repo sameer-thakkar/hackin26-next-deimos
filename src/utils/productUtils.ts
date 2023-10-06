@@ -135,6 +135,7 @@ export const getProductCardClickUrl = ({
 	// @ts-expect-error TS(7031): Binding element 'productCard' implicitly has an 'a... Remove this comment to see the full error message
 	productCard,
 	paramLang = 'en',
+	paramCity = null,
 	withBase = false,
 }) => {
 	const { tourGroupUrl } = productCard;
@@ -144,8 +145,9 @@ export const getProductCardClickUrl = ({
 	}
 	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
 	const entitySlug = productCard?.urlSlugs?.[getApiString(currentLang)];
+	const cityParam = paramCity ? `?city=${paramCity}` : '';
 
-	return `${withBase ? getBaseUrl() : ''}${entitySlug}`;
+	return `${withBase ? getBaseUrl() : ''}${entitySlug}${cityParam}`;
 };
 
 // @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
@@ -1103,11 +1105,21 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }: any) => {
 			),
 		);
 		linkUrls = linkUrls.concat(
-			collectionsFromRoot.map(
-				(
-					collection: any, // don't link if the collection is not active.
-				) => (collection.active ? linkUrl(collection) : ''),
-			),
+			collectionsFromRoot.map((collection: any) => {
+				if (!collection.active) return '';
+
+				const collectionLinkUrl = linkUrl(collection);
+				const isSecondaryCity = collection?.cityCode !== cityCode;
+
+				if (isSecondaryCity) {
+					const linkUrlWithSecondaryCity = new URL(collectionLinkUrl);
+					linkUrlWithSecondaryCity.searchParams.set('city', cityCode);
+
+					return linkUrlWithSecondaryCity.toString();
+				}
+
+				return collectionLinkUrl;
+			}),
 		);
 		linkTypes = linkTypes.concat(
 			collectionsFromRoot.map(() => 'Collection Page'),

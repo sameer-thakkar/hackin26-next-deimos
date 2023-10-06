@@ -30,7 +30,12 @@ import {
 	getProductCashback,
 	productHasSpecialOffer,
 } from 'Utils/productUtils';
-import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
+import {
+	getCity,
+	getCurrentCityCode,
+	getCurrentPage,
+	getProductCard,
+} from 'Utils/stateUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
 
 import {
@@ -92,18 +97,22 @@ const ProductCardComponent = ({
 	const { lang: paramLang } = query as { lang: string };
 
 	const [renderAllImages, setRenderAllImages] = useState(false);
-	const { productCard, city, pageType } = useSelector(state => {
-		const productCard = cardData ? cardData : getProductCard(state, id);
-		const cityCode = productCard?.cityCode;
-		const city = getCity(state, cityCode);
-		const pageType = getCurrentPage(state);
+	const { productCard, productCity, pageType, currentCityCode } = useSelector(
+		state => {
+			const productCard = cardData ? cardData : getProductCard(state, id);
+			const cityCode = productCard?.cityCode;
+			const productCity = getCity(state, cityCode);
+			const pageType = getCurrentPage(state);
+			const currentCityCode = getCurrentCityCode(state);
 
-		return {
-			city,
-			pageType,
-			productCard,
-		};
-	});
+			return {
+				productCity,
+				pageType,
+				productCard,
+				currentCityCode,
+			};
+		},
+	);
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
 	const isTreatment =
@@ -165,24 +174,23 @@ const ProductCardComponent = ({
 	const handleClick = (e: any) => {
 		e.stopPropagation();
 		e.preventDefault();
+
 		const { productURL, clickEvent } = productCard;
+		const productCityCode = productCity.cityCode;
+
 		clickEvent?.();
 		sendAnalyticsEvent();
+
 		const clickUrl =
 			productURL ||
 			getProductCardClickUrl({
 				productCard,
 				paramLang,
+				paramCity:
+					currentCityCode !== productCityCode ? currentCityCode : '',
 			});
 
-		if (!isDesktop) {
-			// Do not open a new tab if on mobile
-			router.push(clickUrl);
-		} else {
-			window.open(clickUrl, '_blank');
-		}
-
-		return false;
+		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
 	};
 
 	const sendAnalyticsEvent = () => {
@@ -227,7 +235,7 @@ const ProductCardComponent = ({
 	} = productCard;
 	const { l1Booster, l2Booster } = getProductBoosters({
 		productCard,
-		city,
+		city: productCity,
 		pageType,
 	});
 

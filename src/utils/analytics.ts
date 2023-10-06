@@ -429,7 +429,10 @@ export const trackBookingFlowCTAClick = ({
 	});
 };
 
-export const getExperiencePageEventCommonProperties = (product: any) => {
+export const getExperiencePageEventCommonProperties = (
+	product: any,
+	currentCityCode?: string,
+) => {
 	const {
 		language: lang,
 		id: tgid,
@@ -440,7 +443,7 @@ export const getExperiencePageEventCommonProperties = (product: any) => {
 
 	return {
 		[ANALYTICS_PROPERTIES.TGID]: Number(tgid),
-		[ANALYTICS_PROPERTIES.CITY]: code,
+		[ANALYTICS_PROPERTIES.CITY]: currentCityCode ?? code,
 		[ANALYTICS_PROPERTIES.DISPLAY_PRICE]: finalPrice,
 		[ANALYTICS_PROPERTIES.DISPLAY_CURRENCY]: currencyCode,
 		[ANALYTICS_PROPERTIES.DISCOUNT]: finalPrice < originalPrice,

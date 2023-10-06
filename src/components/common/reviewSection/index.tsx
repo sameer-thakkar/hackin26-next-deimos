@@ -148,6 +148,7 @@ const ReviewSection = ({
 			}
 			isExpanded
 			onImageClick={index => onImageClick(index, review.id)}
+			secondaryCity={city}
 		/>
 	));
 

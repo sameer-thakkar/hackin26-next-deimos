@@ -278,15 +278,17 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		const { product, currentCity } = this.props;
+		let { product, currentCity } = this.props;
+
 		// product might not exist on navigation from one product to another
-		if (!product || !currentCity) {
-			return;
-		}
+		if (!product || !currentCity) return;
+
 		const { id } = product;
-		const { displayName: cityName } = currentCity;
+		const { displayName: cityName, cityCode: currentCityCode } =
+			currentCity;
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
+
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
@@ -301,7 +303,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',
-			...getExperiencePageEventCommonProperties(product),
+			...getExperiencePageEventCommonProperties(product, currentCityCode),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,

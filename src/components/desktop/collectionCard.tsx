@@ -120,25 +120,38 @@ const CollectionCard = ({
 		cardImageUrl,
 		startingPrice,
 		urlSlugs,
-		cityCode,
+		cityCode: collectionPrimaryCityCode,
 	} = collectionCardInfo;
+
+	const cityCodeParam =
+		currentCityCode !== collectionPrimaryCityCode ? currentCityCode : '';
+
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
+		city: cityCodeParam,
 	});
-	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
+
+	const cityDisplayName = getCityDisplayName(
+		citiesMap,
+		collectionPrimaryCityCode,
+	);
+
 	let collectionStartingPrice;
+
 	if (startingPrice) {
 		const { listingPrice, currency } = startingPrice;
 		const currencyObj = currenciesMap?.[currency];
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}
+
 	let subHeading =
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
+
 	if (isSearch)
 		subHeading = collectionStartingPrice
 			? `${strings.FROM} ${collectionStartingPrice}`

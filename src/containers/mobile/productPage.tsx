@@ -611,18 +611,20 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		const { product, currentCity, inventoryData } = this.props;
+		let { product, currentCity, inventoryData } = this.props;
+
 		// product might not exist on navigation from one product to another
-		if (!product || !currentCity) {
-			return;
-		}
+		if (!product || !currentCity) return;
+
 		const { id } = product;
-		const { displayName: cityName } = currentCity;
+		const { displayName: cityName, cityCode: currentCityCode } =
+			currentCity;
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const isOpenDated = isTourGroupOpenDated(product);
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		let flowType;
+
 		if (isOpenDated) {
 			flowType = isMultiVariant
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
@@ -630,6 +632,7 @@ class ProductPageElements extends ProductPageBase {
 		} else {
 			flowType = inventoryData ? getAnalyticsFlowType(product) : null;
 		}
+
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
@@ -648,7 +651,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',
-			...getExperiencePageEventCommonProperties(product),
+			...getExperiencePageEventCommonProperties(product, currentCityCode),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,

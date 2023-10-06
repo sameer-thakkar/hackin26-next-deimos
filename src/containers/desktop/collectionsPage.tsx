@@ -1,7 +1,8 @@
 // @ts-nocheck
 import React, { useEffect, useRef } from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import classNames from 'classnames';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -32,7 +33,6 @@ import {
 	storeLastVisitedCollection,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getCity } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
@@ -48,8 +48,8 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getCurrentCity, getCurrentCityCode } from 'Utils/stateUtils';
 
-import { changeCity } from 'Actions/city';
 import type { Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -163,6 +163,11 @@ const HeadingSection = styled.div`
 				left: -0.8rem;
 				height: 100%;
 				border-left: 1px solid ${colors.GREY_DS.G6};
+			}
+		}
+		.ratings-hidden .oh-tag {
+			&::before {
+				display: none;
 			}
 		}
 		.collection-ratings {
@@ -287,6 +292,7 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
+
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -298,7 +304,9 @@ const CollectionsPage = ({
 		videos,
 		poiInfo,
 	}: { videos: Videos } = collectionsInfo;
+
 	let poiOpDaySchedule;
+
 	const { operatingSchedules, name: poiName } = poiInfo ?? {};
 
 	if (
@@ -313,14 +321,13 @@ const CollectionsPage = ({
 		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
 	}
 
-	const city = getCity(citiesMap, cityCode);
-	const { displayName } = city;
+	const city = useSelector(state => getCurrentCity(state));
+	const { displayName, cityCode: currentCityCode } = city;
 	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
 		Number(id),
 	);
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-	const dispatch = useDispatch();
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
@@ -345,8 +352,6 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		const query = location?.query;
-
-		dispatch(changeCity({ cityCode }));
 		onMountDispatch({
 			id,
 			lang,
@@ -384,9 +389,10 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
+	const showCollectionRating = shouldShowCollectionRating(ratingsInfo);
 
 	const getCollectionRating = () => (
-		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
+		<Conditional if={showCollectionRating}>
 			<p className={'collection-ratings'}>
 				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
 				<LSpan className={'average-rating'} aria-hidden='true'>
@@ -403,6 +409,10 @@ const CollectionsPage = ({
 		</Conditional>
 	);
 
+	const ratingsOHClassNames = classNames('ratings-oh', {
+		'ratings-hidden': !showCollectionRating,
+	});
+
 	return (
 		<>
 			<CollectionWrapper>
@@ -416,7 +426,7 @@ const CollectionsPage = ({
 							<LH1 className={'collection-name'}>
 								{collectionDisplayName}
 							</LH1>
-							<div className='ratings-oh'>
+							<div className={ratingsOHClassNames}>
 								{getCollectionRating()}
 								<Conditional if={poiOpDaySchedule}>
 									<OperatingHourTag
@@ -439,7 +449,7 @@ const CollectionsPage = ({
 							<LH1 className={'collection-name'}>
 								{collectionDisplayName}
 							</LH1>
-							<div className='ratings-oh'>
+							<div className={ratingsOHClassNames}>
 								{getCollectionRating()}
 								<Conditional if={poiOpDaySchedule}>
 									<OperatingHourTag
@@ -606,7 +616,7 @@ const CollectionsPage = ({
 				<TopAttractionSection
 					cityName={displayName}
 					lang={lang}
-					cityCode={cityCode}
+					cityCode={currentCityCode}
 					currentCollectionId={id}
 				/>
 				<Conditional
@@ -622,10 +632,14 @@ const CollectionsPage = ({
 				</Conditional>
 				<ThingsToDoSection
 					cityDisplayName={displayName}
-					cityCode={cityCode}
+					cityCode={currentCityCode}
 					lang={lang}
 				/>
-				<ReviewSection collection={id} isDesktop />
+				<ReviewSection
+					collection={id}
+					isDesktop
+					city={cityCode !== currentCityCode ? currentCityCode : null}
+				/>
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}

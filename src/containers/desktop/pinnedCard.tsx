@@ -31,7 +31,7 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 } from 'Utils/productUtils';
-import { getCity, getProductCard } from 'Utils/stateUtils';
+import { getCity, getCurrentCityCode, getProductCard } from 'Utils/stateUtils';
 
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
@@ -151,6 +151,7 @@ interface Props {
 	lang: string;
 	hsid: any;
 	productData?: any;
+	currentCityCode: string;
 }
 
 const PINNED_IMAGE = {
@@ -159,7 +160,7 @@ const PINNED_IMAGE = {
 };
 
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo = {}, lang } = props;
+	const { productCardInfo = {}, lang, cityInfo, currentCityCode } = props;
 
 	const {
 		id,
@@ -192,11 +193,15 @@ const PinnedCardComponent = (props: Props) => {
 		e.stopPropagation();
 		e.preventDefault();
 		sendCtaEvent(e.target === ctaRef?.current);
+
+		const { cityCode: productCityCode } = cityInfo;
 		const clickUrl =
 			productURL ||
 			getProductCardClickUrl({
 				productCard: productCardInfo,
 				paramLang: lang,
+				paramCity:
+					productCityCode !== currentCityCode ? currentCityCode : '',
 			});
 
 		window.open(clickUrl, '_blank');
@@ -374,10 +379,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const productCardInfo = getProductCard(state, id);
 	const cityCode = productCardInfo?.['cityCode'];
 	const cityInfo = getCity(state, cityCode);
+	const currentCityCode = getCurrentCityCode(state);
+
 	return {
 		productCardInfo,
 		cityInfo,
 		lang,
+		currentCityCode,
 	};
 };
 

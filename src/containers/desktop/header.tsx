@@ -683,19 +683,26 @@ class HeaderElements extends React.Component<
 	};
 
 	getTopCollectionsLink = () => {
-		// @ts-expect-error TS(2339): Property 'topCollectionsInfoByCityCode' does not e... Remove this comment to see the full error message
-		const { topCollectionsInfoByCityCode, paramLang: lang } = this.props;
+		const {
+			// @ts-expect-error TS(2339): Property 'topCollectionsInfoByCityCode' does not e... Remove this comment to see the full error message
+			topCollectionsInfoByCityCode,
+			paramLang: lang,
+			currentCityCode,
+		} = this.props;
 		return (
 			topCollectionsInfoByCityCode &&
 			topCollectionsInfoByCityCode.map((collectionCardInfo: any) => {
-				const { id, displayName, urlSlugs } = collectionCardInfo;
+				const { id, displayName, urlSlugs, cityCode } =
+					collectionCardInfo;
 				const collectionUrlAsPath = getCollectionUrlAsPath({
 					urlSlugs,
 					lang,
+					city: currentCityCode !== cityCode ? currentCityCode : '',
 				});
 				const collectionUrlHref = getCollectionUrlHref({
 					id,
 					lang,
+					city: currentCityCode !== cityCode ? currentCityCode : '',
 				});
 				return (
 					<Link

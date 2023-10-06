@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useEffect, useState } from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
@@ -26,7 +26,6 @@ import {
 	storeLastVisitedCollection,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getCity } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
@@ -41,8 +40,8 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getCurrentCity } from 'Utils/stateUtils';
 
-import { changeCity } from 'Actions/city';
 import type { Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -299,9 +298,8 @@ const CollectionsPage = ({
 		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
 	}
 
-	const city = getCity(citiesMap, cityCode);
-	const { displayName } = city;
-	const dispatch = useDispatch();
+	const city = useSelector(state => getCurrentCity(state));
+	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const pinnedCardsInfo =
@@ -325,7 +323,6 @@ const CollectionsPage = ({
 	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
 	useEffect(() => {
-		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
 
@@ -542,7 +539,7 @@ const CollectionsPage = ({
 			<TopAttractionSection
 				cityName={displayName}
 				lang={lang}
-				cityCode={cityCode}
+				cityCode={currentCityCode}
 				currentCollectionId={id}
 			/>
 			<Conditional
@@ -556,12 +553,15 @@ const CollectionsPage = ({
 			</Conditional>
 			<ThingsToDoSection
 				cityDisplayName={displayName}
-				cityCode={cityCode}
+				cityCode={currentCityCode}
 				lang={lang}
 				isOnCollectionPage
 				isMobile
 			/>
-			<ReviewSection collection={id} />
+			<ReviewSection
+				collection={id}
+				city={cityCode !== currentCityCode ? currentCityCode : null}
+			/>
 			<Conditional if={slices}>
 				<LongFormContent
 					slices={slices}

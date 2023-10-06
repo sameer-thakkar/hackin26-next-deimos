@@ -5,11 +5,7 @@ import { sendVariableToDataLayer } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
-import {
-	getPrimaryCategoryId,
-	getProductPageTitle,
-	getTourCityCode,
-} from 'Utils/productUtils';
+import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
@@ -33,7 +29,6 @@ import {
 	setBookingStage,
 	setBookingVariantId,
 } from 'Actions/booking';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -76,7 +71,7 @@ type ProductPageElementsProps = {
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
-	onComponentMount = () => {
+	onComponentMount = (secondaryCity?: string) => {
 		const {
 			id,
 			lang,
@@ -88,7 +83,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			resetBookingStore,
 		} = this.props;
 		changePage(PAGE_TYPE.EXPERIENCE);
-		fetchProduct({ id, lang });
+		fetchProduct({ id, lang, secondaryCity });
 		fetchTravelerMediaByTgid({ tgId: id ?? '' });
 		fetchCalendarInventories({ id, shouldFetchLivePrice: true });
 		fetchSimilarProducts({ id, lang });
@@ -96,9 +91,10 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	};
 
 	componentDidMount() {
-		const { id, lang, product, currentCity, resetBookingStore } =
+		const { id, lang, product, currentCityCode, resetBookingStore } =
 			this.props;
 		const { currency, listingPrice } = product || {};
+
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
 			const experiencePrice = formatPrice(finalPrice, currency);
@@ -107,18 +103,27 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 				value: experiencePrice,
 			});
 		}
+
+		const productPrimaryCityCode = product.city.code;
+		const secondaryCity =
+			currentCityCode !== productPrimaryCityCode ? currentCityCode : '';
+
 		resetBookingStore({ id, lang });
-		this.alignStateToProduct(product, currentCity);
-		this.onComponentMount();
+		this.onComponentMount(secondaryCity);
 		this.updateDocumentTitle();
 	}
 
 	componentDidUpdate(prevProps: ProductPageElementsProps) {
-		const { id, lang, product, currentCity } = this.props;
+		const { id, product, currentCityCode } = this.props;
 		if (id !== prevProps.id) {
-			this.onComponentMount();
+			const productPrimaryCityCode = product.city.code;
+			const secondaryCity =
+				currentCityCode !== productPrimaryCityCode
+					? currentCityCode
+					: '';
+
+			this.onComponentMount(secondaryCity);
 		}
-		this.alignStateToProduct(product, currentCity);
 		this.updateDocumentTitle();
 	}
 
@@ -160,22 +165,6 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	updateDocumentTitle = () => {
 		const { product } = this.props;
 		document.title = getProductPageTitle(product) || document.title;
-	};
-
-	alignStateToProduct = (product: any, city: any) => {
-		const { changeCity } = this.props;
-		if (product) {
-			if (city) {
-				const productCityCode = getTourCityCode(product);
-				const currentCityCode = city?.cityCode;
-				if (currentCityCode !== productCityCode) {
-					changeCity({ cityCode: productCityCode });
-				}
-			} else {
-				const productCityCode = getTourCityCode(product);
-				changeCity({ cityCode: productCityCode });
-			}
-		}
 	};
 }
 
@@ -233,7 +222,6 @@ const mapDispatchToProps = {
 	fetchSimilarProducts: fetchSimilarProducts,
 	fetchCalendarInventories: fetchCalendarInventories,
 	setBookingStage: setBookingStage,
-	changeCity: changeCity,
 	setBookingVariantId: setBookingVariantId,
 };
 

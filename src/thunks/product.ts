@@ -53,19 +53,42 @@ export const fetchProduct =
 		lang = 'en',
 		req,
 		clientCurrencyCode,
+		secondaryCity,
 	}: any) =>
 	(dispatch: any, getState: any) => {
+		const fetchCollectionSVGParam = 'fetch-collection-svg=false';
+		const fetchAllListingPricesParam = 'fetch-all-listing-prices=1';
+		const langParam = getApiLanguageParameter(lang);
 		const currencyCode =
 			getCurrentCurrency(getState()) || clientCurrencyCode;
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const langParam = getApiLanguageParameter(lang);
-		const unavailableTours = '&include-unavailable=true';
+		const useSeatmapPricesParam = `use-seatmap-prices=${useSeatmapPrices}`;
+		const unavailableToursParam = 'include-unavailable=true';
+		const secondaryCityParam = secondaryCity
+			? `secondary-city=${secondaryCity}`
+			: '';
+
+		const queryParams = [
+			fetchCollectionSVGParam,
+			fetchAllListingPricesParam,
+			langParam,
+			currencyParam,
+			useSeatmapPricesParam,
+			unavailableToursParam,
+			secondaryCityParam,
+		];
+
+		const queryString = queryParams.filter(query => !!query).join('&');
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v6/tour-groups/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+		})}/api/v6/tour-groups/${id}?${queryString}`;
+
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+
 		dispatch(requestProduct({ id }));
+
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(productJson =>

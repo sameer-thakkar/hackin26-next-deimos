@@ -60,6 +60,7 @@ export const fetchReviewsByTgid =
 export const fetchReviewsByCollection =
 	({
 		collectionId,
+		secondaryCity,
 		limit = 8,
 		offset = 0,
 		sortOrder = 'DESC',
@@ -76,6 +77,9 @@ export const fetchReviewsByCollection =
 			offset,
 			sortOrder,
 			language: lang.toUpperCase(),
+			...(secondaryCity && {
+				'secondary-city': secondaryCity,
+			}),
 		})!;
 
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();

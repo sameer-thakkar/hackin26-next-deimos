@@ -82,10 +82,10 @@ const TopAttractionSection = ({
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-
-	const updatedCollectionIds = collectionIds.filter(
+	const updatedCollectionIds = (collectionIds || []).filter(
 		(collectionId: any) => collectionId !== currentCollectionId,
 	);
+
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
 			<TopAttractionSectionWrapper
@@ -107,7 +107,7 @@ const TopAttractionSection = ({
 						headingType={'h2'}
 						newDesignSystem
 					>
-						<Conditional if={collectionIds.length > 6}>
+						<Conditional if={(collectionIds || []).length > 6}>
 							<SectionHeaderRightContainer>
 								<Conditional if={!isGlobalHomePage}>
 									<ViewAllLink

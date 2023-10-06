@@ -46,6 +46,7 @@ export type TReviewThunkBaseParam = {
 	limit?: number;
 	offset?: number;
 	sortOrder?: string;
+	secondaryCity?: string;
 };
 
 export type TReviewActionBaseParam = TReviewThunkBaseParam & {

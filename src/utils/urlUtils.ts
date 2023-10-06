@@ -50,6 +50,7 @@ export const getApiBaseUrl = () => {
 	if (isServer()) {
 		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
 	}
+
 	return ''; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
 };
 
@@ -57,6 +58,7 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
+
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
