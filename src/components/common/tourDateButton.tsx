@@ -56,7 +56,7 @@ const TourDateButtonContainer = styled.div<{
 }>`
 	background: none;
 
-	& > div {
+	& > button {
 		margin-top: 0;
 	}
 
