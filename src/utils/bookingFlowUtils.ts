@@ -800,7 +800,7 @@ export const getRoutingInfo = ({
 
 	return {
 		route: getBookingFlowRoute({ lang, stage: flowStage }),
-		pathname: `${langPrefix}/book/${id}/${flowStage}`,
+		pathname: `${langPrefix}/book/${id}/${flowStage}/`,
 		query,
 		queryString,
 	};
