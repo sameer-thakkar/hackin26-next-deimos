@@ -5,6 +5,8 @@ import styled from 'styled-components';
 import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 import PageLoader from 'Components/common/pageLoader';
 
+import colors from 'Static/typography/colors';
+
 import { Swiper } from '../common/customSwiper';
 
 import ProductBanner from './productBanner';
@@ -28,6 +30,12 @@ const BannerWrapper = styled.div`
 	font-size: 0;
 	white-space: nowrap;
 	overflow: hidden;
+
+	background: ${colors.BLACK};
+
+	.plyr {
+		height: calc(100% - 1.2rem);
+	}
 `;
 
 type Props = {
@@ -56,41 +64,40 @@ const ProductBannerCarousel = ({
 	};
 
 	const getBannerComponents = () => {
+		let children = banners.map((banner, i) => (
+			<ProductBanner
+				key={i}
+				banner={banner}
+				swipeOnly
+				pageType={pageType}
+				isMobile
+				priority={i === 0}
+			/>
+		));
+		if (videoUrl)
+			children = [
+				<YoutubeVideo
+					videoUrl={videoUrl}
+					loop
+					fullscreenOnPlay
+					isMobile
+					onStart={trackExperienceVideoViewed}
+				/>,
+				...children,
+			];
 		return (
-			<>
-				<Swiper
-					nextPrevControls='show'
-					paginationDots
-					onSlideChanged={onSlideChanged}
-				>
-					{banners.map((banner, i) => (
-						<ProductBanner
-							key={i}
-							banner={banner}
-							swipeOnly
-							pageType={pageType}
-							isMobile
-							priority={i === 0}
-						/>
-					))}
-				</Swiper>
-			</>
+			<Swiper
+				nextPrevControls='show'
+				paginationDots
+				onSlideChanged={onSlideChanged}
+				autoPlay={false}
+			>
+				{children}
+			</Swiper>
 		);
 	};
 
-	return videoUrl ? (
-		<YoutubeVideo
-			videoUrl={videoUrl}
-			loop
-			fullscreenOnPlay
-			isMobile
-			onStart={trackExperienceVideoViewed}
-		>
-			<BannerWrapper className={className} ref={bannerRef}>
-				{getBannerComponents()}
-			</BannerWrapper>
-		</YoutubeVideo>
-	) : (
+	return (
 		<BannerWrapper className={className} ref={bannerRef}>
 			{getBannerComponents()}
 		</BannerWrapper>

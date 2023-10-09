@@ -2,49 +2,62 @@
 import { useEffect, useRef, useState } from 'react';
 import Plyr from 'plyr';
 
-import { PlaySvg } from 'Assets/commonSvgs';
-
+import useOnScreen from 'Hooks/useOnScreen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import 'plyr/dist/plyr.css';
 
 import { IYoutubeVideoProps } from './interface';
-import {
-	StyledBigPlayButton,
-	StyledCarouselContainer,
-	StyledVideoContainer,
-} from './style';
+import { StyledContainer, StyledVideoContainer } from './style';
 
 const YoutubeVideo = ({
 	videoUrl,
 	loop,
-	children,
 	fullscreenOnPlay,
 	onStart,
+	onPlay,
+	onPause,
+	autoplay = false,
 }: IYoutubeVideoProps) => {
-	const [isPlaying, setIsPlaying] = useState(false);
-	const [playerState, setPlayerState] = useState(-1);
+	const [isPlaying, setIsPlaying] = useState(autoplay);
 	const [isSeeking, setIsSeeking] = useState(false);
-	const [hidePlayButton, setHidePlayButton] = useState(false);
 
+	const containerRef = useRef<HTMLDivElement>(null);
 	const ref = useRef<HTMLVideoElement>(null);
-	const carouselRef = useRef<HTMLDivElement>(null);
-	const playButtonRef = useRef<HTMLButtonElement>(null);
 	const plyr = useRef<Plyr>();
+
+	const isOnScreen = useOnScreen({
+		ref: containerRef,
+		options: { threshold: 0.5 },
+	});
 
 	useEffect(() => {
 		if (!ref.current || plyr.current) return;
 
 		const isWebview = PlatformUtils.isWebview();
 
+		const controls = [
+			'play-large',
+			'play',
+			'progress',
+			'current-time',
+			'duration',
+			'captions',
+			'settings',
+			'fullscreen',
+		];
+
+		if (!isWebview) controls.push('mute', 'volume');
+
 		const player = new Plyr(ref.current, {
 			loop: { active: loop ?? false },
 			fullscreen: { fallback: true, iosNative: false },
-			autoplay: true,
+			autoplay,
 			muted: isWebview,
+			controls,
 			youtube: {
-				autoplay: 0,
+				autoplay: autoplay ? 1 : 0,
 				disablekb: 1,
 				enablejsapi: 1,
 				modestbranding: 1,
@@ -64,87 +77,76 @@ const YoutubeVideo = ({
 			],
 		};
 
-		player.on('statechange', ({ detail: { code } }) =>
-			setPlayerState(code),
-		);
+		player.once('playing', () => {
+			onStart?.();
+		});
 
-		player.once('playing', () => onStart?.());
+		player.on('play', () => {
+			// if (
+			// 	fullscreenOnPlay &&
+			// 	player.fullscreen.enabled &&
+			// 	!player.fullscreen.active
+			// )
+			// 	player.fullscreen.enter();
+			setIsPlaying(true);
+			onPlay?.();
+		});
+
+		let timeout: NodeJS.Timeout | null;
+
+		player.on('pause', () => {
+			timeout = setTimeout(() => {
+				if (isSeeking || player.seeking || player.playing) return;
+				const { enabled, active, exit } = player.fullscreen;
+				if (fullscreenOnPlay && enabled && active) exit();
+				setIsPlaying(false);
+				onPause?.();
+			}, 300);
+		});
+
+		player.on('exitfullscreen', () => {
+			player.pause();
+			setIsPlaying(false);
+		});
 
 		player.once('controlsshown', () => {
 			const timeline = document.querySelector<HTMLInputElement>(
 				'input[data-plyr="seek"]',
 			);
 			if (timeline) {
-				timeline.onmousedown = () => setIsSeeking(true);
-				timeline.ontouchstart = () => setIsSeeking(true);
-				timeline.onmouseup = () => setIsSeeking(false);
-				timeline.ontouchend = () => setIsSeeking(false);
+				const alertSeeking = () => {
+					if (timeout) {
+						clearTimeout(timeout);
+						timeout = null;
+					}
+					setIsSeeking(true);
+				};
+				const alertNotSeeking = () => {
+					setIsSeeking(false);
+				};
+				timeline.onmousedown = alertSeeking;
+				timeline.ontouchstart = alertSeeking;
+				timeline.onmouseup = alertNotSeeking;
+				timeline.ontouchend = alertNotSeeking;
 			}
 			if (isWebview) {
 				player.muted = true;
-				const volumeControls = document.querySelector<HTMLDivElement>(
-					'.plyr__controls__item.plyr__volume',
-				);
-				if (volumeControls) volumeControls.style.display = 'none';
 			}
 		});
 
 		plyr.current = player;
-
-		['touchstart', 'touchmove', 'touchend'].forEach(event => {
-			playButtonRef.current?.addEventListener(event, _ => {
-				setHidePlayButton(event !== 'touchend');
-			});
-		});
 	}, [ref]);
 
 	useEffect(() => {
-		if (!plyr.current) return;
-		const seeking = isSeeking || plyr.current.seeking;
-		if ((playerState === 2 || playerState === 0) && !seeking) {
-			const { enabled, active, exit } = plyr.current.fullscreen;
-			if (fullscreenOnPlay && enabled && active) exit();
-			setIsPlaying(false);
-		} else if (playerState === 1) {
-			if (!isPlaying) setIsPlaying(true);
-		}
-
-		return () => {
-			setIsPlaying(true);
-		};
-	}, [playerState, isSeeking, plyr]);
-
-	const play = async () => {
-		if (!plyr.current) return;
-
-		await plyr.current.play();
-		if (
-			fullscreenOnPlay &&
-			plyr.current.fullscreen.enabled &&
-			!plyr.current.fullscreen.active
-		)
-			plyr.current.fullscreen.enter();
-		setIsPlaying(true);
-	};
+		if (containerRef.current && !isOnScreen) plyr.current?.pause();
+	}, [isOnScreen]);
 
 	return (
-		<>
-			<StyledCarouselContainer $isPlaying={isPlaying} ref={carouselRef}>
-				{children}
-				<StyledBigPlayButton
-					onClick={play}
-					$isPlaying={isPlaying}
-					ref={playButtonRef}
-					$hide={hidePlayButton}
-					aria-label='Play'
-				>
-					<PlaySvg />
-				</StyledBigPlayButton>
-			</StyledCarouselContainer>
+		<StyledContainer ref={containerRef}>
 			<StyledVideoContainer $isPlaying={isPlaying}>
 				<video ref={ref} />
 			</StyledVideoContainer>
-		</>
+		</StyledContainer>
 	);
 };
 

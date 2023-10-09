@@ -1,15 +1,11 @@
-import React, { FunctionComponent } from 'react';
+import { FC, FunctionComponent, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import PageLoader from 'Components/common/pageLoader';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { IYoutubeVideoProps } from 'Components/common/youtubeVideo/interface';
-import {
-	IImageCarouselProps,
-	IVideoCarousel,
-} from 'Components/desktop/videoCarousel/interface';
+import { IVideoCarousel } from 'Components/desktop/videoCarousel/interface';
 import {
 	CarouselWrapper,
 	VideoCarouselWrapper,
@@ -25,24 +21,12 @@ const YoutubeVideo = dynamic(
 	},
 ) as FunctionComponent<IYoutubeVideoProps>;
 
-const ImageCarousel = ({ imageComps }: IImageCarouselProps) => {
-	return (
-		<CarouselWrapper>
-			<Swiper nextPrevControls='show' loop autoPlay paginationDots>
-				{imageComps}
-			</Swiper>
-		</CarouselWrapper>
-	);
-};
-
 /**
  * this carousel handles the full banner
  * video carousel for product pages
- * @NOTE: this is an experiment showing YouTube
- * videos to the user
  */
 
-const VideoCarousel: React.FC<IVideoCarousel> = props => {
+const VideoCarousel: FC<IVideoCarousel> = props => {
 	const {
 		videoUrl,
 		images,
@@ -52,8 +36,9 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 		trackExperienceVideoViewed,
 		trackExperienceImageScrolled,
 	} = props;
-	const [loadedIndexes, setLoadedIndexes] = React.useState([0]);
-	const [activeIndex, setActiveIndex] = React.useState(0);
+	const [loadedIndexes, setLoadedIndexes] = useState([0]);
+	const [activeIndex, setActiveIndex] = useState(0);
+	const [autoplayEnabled, setAutoplayEnabled] = useState(true);
 
 	const onIndexChange = (index: number, deliberate = false) => {
 		setActiveIndex(index);
@@ -63,7 +48,7 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 		}
 	};
 
-	const imageComps = images.map((image, i) => (
+	let imageComps = images.map((image, i) => (
 		<Image
 			key={i}
 			className='core-carousel-image'
@@ -78,24 +63,43 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 		/>
 	));
 
+	if (videoUrl) {
+		imageComps = [
+			<YoutubeVideo
+				videoUrl={videoUrl}
+				loop
+				onStart={() => {
+					// console.log('yt:autoplay-start-cb');
+					setAutoplayEnabled(false);
+					trackExperienceVideoViewed();
+				}}
+				onPlay={() => {
+					// console.log('yt:autoplay-play-cb');
+					setAutoplayEnabled(false);
+				}}
+				onPause={() => {
+					// console.log('yt:autoplay-pause-cb');
+					setAutoplayEnabled(true);
+				}}
+			/>,
+			...imageComps,
+		];
+	}
+
 	return (
 		<VideoCarouselWrapper className={className}>
-			<RenderOneOf positionalConditions={[!videoUrl, videoUrl]} noDefault>
-				<ImageCarousel
-					onIndexChange={onIndexChange}
-					imageComps={imageComps}
-				/>
-				<YoutubeVideo
-					videoUrl={videoUrl || ''}
+			<CarouselWrapper>
+				<Swiper
+					nextPrevControls='show'
 					loop
-					onStart={trackExperienceVideoViewed}
+					paginationDots
+					autoPlay={autoplayEnabled}
+					pauseAutoPlayOnHover={false}
+					onSlideChanged={({ index }) => onIndexChange(index)}
 				>
-					<ImageCarousel
-						onIndexChange={onIndexChange}
-						imageComps={imageComps}
-					/>
-				</YoutubeVideo>
-			</RenderOneOf>
+					{imageComps}
+				</Swiper>
+			</CarouselWrapper>
 		</VideoCarouselWrapper>
 	);
 };
