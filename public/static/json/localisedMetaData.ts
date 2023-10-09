@@ -30,12 +30,10 @@ export const localizedMetaDataLabels = {
 				`Book top attractions & experiences in Dubai, Singapore, Rome, NYC, Sydney, Paris, Bangkok, and ${cityNum} more cities around the world only at Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`All The Best Experiences in ${cityName} [${year}] Save 10% | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Museums, historic landmarks, tours, cruises, theme parks & more! Book top experiences in ${cityName} at Headout. Save 10%, cancel for free & get 24/7 support. Let\'s go.`,
+			TITLE: (cityName: string) =>
+				`The Best ${cityName} Tours | Top Experiences in ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Discover the best of ${cityName} with museums, attractions, tours, cruises and more. Headout offers exclusive deals, flexible cancellations and 24/7 support.`,
 		},
 	},
 	fr: {
@@ -68,12 +66,10 @@ export const localizedMetaDataLabels = {
 				`Réservez des billets pour des attractions et des expériences à Dubaï, Rome, Paris, New York, Sydney, Singapour, Bangkok et ${cityNum} autres villes du monde avec Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`Meilleures expériences à ${cityName} [${year}] - 10 % | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Musées, visites, croisières, et plus ! Réservez les meilleures expériences à ${cityName} avec Headout. Annulation gratuite, réduction de 10 %, assistance 24/7.`,
+			TITLE: (cityName: string) =>
+				`Meilleurs tours de ${cityName} | Expériences à ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Découvrez ${cityName} avec des musées, attractions, visites, croisières, et autres. Headout propose des exclusivités, annulations flexibles et une assistance 24/7.`,
 		},
 	},
 	it: {
@@ -107,12 +103,10 @@ export const localizedMetaDataLabels = {
 				`Prenota con Headout le migliori attrazioni ed esperienze a Dubai, Singapore, Roma, NYC, Sydney, Parigi, Bangkok e in altre ${cityNum} città del mondo.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`Tutte le migliori esperienze a ${cityName} [${year}] Risparmia il 10% | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Musei, siti storici, tour, crociere, parchi a tema e altro ancora! Prenota le migliori esperienze a ${cityName} con Headout. Risparmia il 10%, cancellazioni gratis e supporto 24/7.`,
+			TITLE: (cityName: string) =>
+				`I migliori tour di ${cityName} Esperienze top a ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Scopri il meglio di ${cityName} con musei, attrazioni, tour, crociere e molto altro. Con Headout avrai offerte esclusive, cancellazioni flessibili e assistenza 24/7.`,
 		},
 	},
 	es: {
@@ -146,12 +140,10 @@ export const localizedMetaDataLabels = {
 				`Reserva las mejores atracciones y experiencias en Dubai, Singapur, Roma, Nueva York, Sydney, París, Bangkok y ${cityNum} ciudades más en todo el mundo, sólo en Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`Las mejores experiencias en ${cityName} [${year}] Ahorra 10% | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Museos, tours, cruceros, parques temáticos y mucho más. Reserva las mejores experiencias en ${cityName} con Headout. Ahorra 10%, cancelación gratis y asistencia 24/7.`,
+			TITLE: (cityName: string) =>
+				`Mejores tours en ${cityName} | Experiencias en ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Descubre lo mejor de ${cityName} con museos, atracciones, tours guiados, cruceros y más. Headout ofrece ofertas exclusivas, cancelaciones flexibles y atención 24/7.`,
 		},
 	},
 	de: {
@@ -185,12 +177,10 @@ export const localizedMetaDataLabels = {
 				`Buchen Sie Tickets für Attraktionen und Erlebnisse in Dubai, Rom, Paris, New York, Sydney, Singapur, Bangkok & ${cityNum} weiteren Städten auf der ganzen Welt bei Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`Die besten Erlebnisse in ${cityName} (${year}) 10 % Rabatt | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Sehenswürdigkeiten, Museen, Touren, Schifffahrten, Erlebnisparks uvm! Die besten Erlebnisse in ${cityName} bei Headout mit 10 % Rabatt, kostenloser Stornierung & 24-Std. Support.`,
+			TITLE: (cityName: string) =>
+				`Die besten ${cityName} Touren und Erlebnisse in ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Entdecken Sie die Top-Attraktionen in ${cityName} mit Museen, Touren, Schifffahrten uvm. Headout bietet exklusive Deals, flexible Stornierungen und 24 Std. Support.`,
 		},
 	},
 	pt: {
@@ -224,12 +214,10 @@ export const localizedMetaDataLabels = {
 				`Reserve as melhores atrações e experiências em Dubai, Singapura, Roma, NYC, Sydney, Paris, Bangkok e mais ${cityNum} cidades ao redor do mundo somente na Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`As melhores experiências em ${cityName} [${year}] Poupe 10% | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Museus, tours, cruzeiros, parques temáticos e mais! Reserve para o melhor em ${cityName} na Headout. Economize 10%, cancele gratuitamente e obtenha suporte 24x7.`,
+			TITLE: (cityName: string) =>
+				`Melhores tours em ${cityName} | Experiências em ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Descubra o melhor de ${cityName} com museus, atrações, tours, cruzeiros e mais. A Headout oferece ofertas exclusivas, cancelamentos flexíveis e suporte 24h.`,
 		},
 	},
 	nl: {
@@ -265,12 +253,10 @@ export const localizedMetaDataLabels = {
 				`Book top attractions & experiences in Dubai, Singapore, Rome, NYC, Sydney, Paris, Bangkok, and ${cityNum} more cities around the world only at Headout.`,
 		},
 		ALL_EXPERIENCES_PAGE: {
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			TITLE: (cityName, year) =>
-				`All The Best Experiences in ${cityName} [${year}] Save 10% | Headout`,
-			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
-			DESCRIPTION: cityName =>
-				`Museums, historic landmarks, tours, cruises, theme parks & more! Book top experiences in ${cityName} at Headout. Save 10%, cancel for free & get 24/7 support. Let\'s go.`,
+			TITLE: (cityName: string) =>
+				`De beste ${cityName} tours | Topervaringen in ${cityName}`,
+			DESCRIPTION: (cityName: string) =>
+				`Ontdek het beste van ${cityName} met musea, attracties, rondleidingen, boottochten en meer. Headout biedt exclusieve deals, flexibele annuleringen en 24/7 support.`,
 		},
 	},
 };

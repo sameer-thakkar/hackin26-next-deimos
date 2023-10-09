@@ -110,10 +110,10 @@ CategoryPage.getInitialProps = async ({
 		cityCode,
 		pageType: FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE,
 		helmetFunctions: {
-			title: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.TITLE')(
-				cityDisplayName,
-				new Date().getFullYear(),
-			),
+			title: getLocalizedMetaTags(
+				lang,
+				'ALL_EXPERIENCES_PAGE.TITLE',
+			)(cityDisplayName),
 			metaDescription: getLocalizedMetaTags(
 				lang,
 				'ALL_EXPERIENCES_PAGE.DESCRIPTION',
