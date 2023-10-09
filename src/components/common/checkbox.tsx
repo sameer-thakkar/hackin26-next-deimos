@@ -37,25 +37,28 @@ const CheckboxWrapper = styled.div`
 			}
 		}
 	}
-	input.checkbox {
-		appearance: none;
-		background-color: #fff;
-		width: 2rem;
-		height: 2rem;
+	.checkbox {
+		width: 2em;
+		height: 2em;
 		border: 1px solid ${colors.GREY_DS.G2};
 		background-color: ${colors.WHITE};
 		flex-shrink: 0;
+		margin: 0 1em 0 0;
 		cursor: pointer;
-		display: inline-block;
-		border-radius: 0.2rem;
-		&:focus {
-			outline: auto #8000ff;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-radius: 0.2em;
+
+		svg {
+			width: 1.4em;
+			height: 1.4em;
+			fill: none;
 		}
-		&:checked {
+
+		&.checked {
 			background-color: ${colors.PURPS};
-			& + svg {
-				display: block;
-			}
+			border: 1px solid ${colors.PURPS};
 		}
 	}
 
