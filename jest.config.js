@@ -1,5 +1,7 @@
 // more node_modules could be part of this
 const esModules = ['@headout/aer', 'dateformat'].join('|');
+const { pathsToModuleNameMapper } = require('ts-jest');
+const { compilerOptions } = require('./tsconfig');
 
 // jest.config.js
 const nextJest = require('next/jest');
@@ -29,7 +31,9 @@ module.exports = async () => ({
 	moduleNameMapper: {
 		'\\.(scss|sass|css)$': 'identity-obj-proxy',
 		'\\.svg$': '<rootDir>/tests/svg.ts',
-		'\\Tests/helper$': '<rootDir>/tests/helper.tsx', // Resolve absolute path alias for renderWithUtil
+		...pathsToModuleNameMapper(compilerOptions.paths, {
+			prefix: '<rootDir>/',
+		}),
 	},
 	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
 	testEnvironment: 'jsdom',
