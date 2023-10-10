@@ -18,7 +18,7 @@ export type SwiperProps = {
 	slidesToShow?: number;
 	slideWidth?: string;
 	slidesToScrollBy?: number;
-	slideGap?: number;
+	slideGap?: number | string;
 	transition?: 'slide-in' | 'fade-in';
 	rtl?: boolean;
 	loop?: boolean;

@@ -278,9 +278,6 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
-					<Conditional if={shouldShowPersonaSection}>
-						<PersonaAffinityEntryBox />
-					</Conditional>
 					<TopAttractionSection
 						lang={lang}
 						cityCode={cityCode}
@@ -290,7 +287,11 @@ const CitiesPageElements = ({
 							CITY_PAGE.TOP_THINGS_TO_DO,
 						)}
 					/>
-					<SpaceBlock space={7.2} />
+					<SpaceBlock space={1.8} />
+					<Conditional if={shouldShowPersonaSection}>
+						<PersonaAffinityEntryBox />
+					</Conditional>
+					<SpaceBlock space={5.4} />
 					{sections.map((section: any) => (
 						<div
 							className='core-column-container'

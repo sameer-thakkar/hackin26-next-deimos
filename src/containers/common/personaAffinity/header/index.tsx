@@ -3,6 +3,8 @@ import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import PersonaImage from 'Containers/common/personaAffinity/image';
+
 import { CategorySubCategoryIcon } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -35,7 +37,6 @@ import {
 	GradientOuterContainer,
 	Heading,
 	MobileCarousel,
-	MobileImage,
 	PersonaInfoContainer,
 	PersonaInfoInnerContainer,
 	SubHeading,
@@ -155,17 +156,16 @@ const Header = ({ currentPersonaId }: TProps) => {
 		<>
 			<Conditional if={!isDesktop}>
 				{currentPersona.image && (
-					<MobileImage>
-						<Image
-							src={currentPersona.image.url}
-							alt={
-								currentPersona.image.metadata?.altText ??
-								currentPersona.heading
-							}
-							height={240}
-							width={384}
-						/>
-					</MobileImage>
+					<PersonaImage
+						imageUrl={currentPersona.image.url}
+						alt={
+							currentPersona.image.metadata?.altText ??
+							currentPersona.heading
+						}
+						height={240}
+						width={384}
+						isHeader
+					/>
 				)}
 			</Conditional>
 			<GradientOuterContainer ref={ref}>
@@ -198,17 +198,16 @@ const Header = ({ currentPersonaId }: TProps) => {
 							<SubHeading>{currentPersona?.subtext}</SubHeading>
 						</PersonaInfoInnerContainer>
 						{currentPersona.image && isDesktop && (
-							<PersonaInfoInnerContainer className='persona-image-container'>
-								<Image
-									src={currentPersona.image.url}
-									alt={
-										currentPersona.image.metadata
-											?.altText ?? currentPersona.heading
-									}
-									height={240}
-									width={384}
-								/>
-							</PersonaInfoInnerContainer>
+							<PersonaImage
+								imageUrl={currentPersona.image.url}
+								alt={
+									currentPersona.image.metadata?.altText ??
+									currentPersona.heading
+								}
+								height={225}
+								width={360}
+								isHeader
+							/>
 						)}
 					</PersonaInfoContainer>
 				</Container>

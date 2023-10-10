@@ -321,9 +321,6 @@ const CitiesPageElements = ({
 						)}
 					/>
 				</div>
-				<Conditional if={shouldShowPersonaSection}>
-					<PersonaAffinityEntryBox />
-				</Conditional>
 				<TopAttractionSection
 					lang={paramLang}
 					cityCode={cityCode}
@@ -333,6 +330,9 @@ const CitiesPageElements = ({
 						CITY_PAGE.TOP_THINGS_TO_DO,
 					)}
 				/>
+				<Conditional if={shouldShowPersonaSection}>
+					<PersonaAffinityEntryBox />
+				</Conditional>
 				<SpaceBlock spaceHeight={2.4} />
 				{sections.map((section: any) => (
 					<ExpandedCategoryView

@@ -3,10 +3,11 @@ import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import PersonaImage from 'Containers/common/personaAffinity/image';
+
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
-import Image from 'Components/common/image';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -29,9 +30,6 @@ import {
 	Heading,
 	HeadingContainer,
 	InnerContainer,
-	PersonaImage,
-	PersonaTitle,
-	SwiperItemContainer,
 } from './styles';
 import type { TGalleryItemProps } from './types';
 
@@ -39,8 +37,8 @@ const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
 );
 
-const IMAGE_HEIGHT = 180;
-const IMAGE_WIDTH = 282;
+const IMAGE_HEIGHT = 160;
+const IMAGE_WIDTH = 258;
 
 const GalleryItem = ({
 	persona: { displayName, urlSlugs, image, heading, name },
@@ -58,18 +56,15 @@ const GalleryItem = ({
 						[ANALYTICS_PROPERTIES.PERSONA_TYPE]: name,
 					})
 				}
+				target='_blank'
 			>
-				{image && (
-					<PersonaImage>
-						<Image
-							src={image.url}
-							height={IMAGE_HEIGHT}
-							width={IMAGE_WIDTH}
-							alt={image.metadata?.altText ?? heading}
-						/>
-					</PersonaImage>
-				)}
-				<PersonaTitle>{displayName}</PersonaTitle>
+				<PersonaImage
+					displayName={displayName}
+					imageUrl={image?.url}
+					height={IMAGE_HEIGHT}
+					width={IMAGE_WIDTH}
+					alt={image?.metadata?.altText ?? heading}
+				/>
 			</StyledGalleryItem>
 		</Link>
 	);
@@ -98,24 +93,6 @@ const PersonaAffinityEntryBox = () => {
 		<GalleryItem persona={persona} lang={lang} rank={index + 1} />
 	));
 
-	const greaterHalf = Math.ceil(galleryItems.length / 2);
-
-	let swiperItems: Array<JSX.Element> = [];
-	if (galleryItems.length < 8) {
-		swiperItems = galleryItems;
-	} else {
-		const elements = new Array<Array<JSX.Element>>(greaterHalf);
-		for (let index = 0; index < galleryItems.length; index++) {
-			const element = galleryItems[index];
-			const colIndex = Math.floor(index / 2);
-			if (!elements[colIndex]) elements[colIndex] = [element];
-			else elements[colIndex].push(element);
-		}
-		swiperItems = elements.map(columnElements => (
-			<SwiperItemContainer>{columnElements}</SwiperItemContainer>
-		));
-	}
-
 	return (
 		<Container>
 			<InnerContainer>
@@ -123,13 +100,7 @@ const PersonaAffinityEntryBox = () => {
 					<Heading>
 						{strings.PERSONA_AFFINITY.SECTION_HEADING}
 					</Heading>
-					<Conditional
-						if={
-							isDesktop &&
-							galleryItems.length > 4 &&
-							galleryItems.length !== 8
-						}
-					>
+					<Conditional if={isDesktop && galleryItems.length > 4}>
 						<NavigationButtons
 							showLeftArrow={showLeftArrow}
 							showRightArrow={showRightArrow}
@@ -145,9 +116,11 @@ const PersonaAffinityEntryBox = () => {
 						swiperRef={swiperRef}
 						onSlideChanged={onSlideChanged}
 					>
-						{swiperItems}
+						{galleryItems}
 					</Swiper>
-					<Gallery>{galleryItems}</Gallery>
+					<Gallery $singleRow={galleryItems.length <= 3}>
+						{galleryItems}
+					</Gallery>
 				</RenderOneOf>
 			</InnerContainer>
 		</Container>

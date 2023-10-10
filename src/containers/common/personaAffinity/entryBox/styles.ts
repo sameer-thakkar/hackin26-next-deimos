@@ -6,7 +6,11 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const Container = styled.div`
-	padding: 2.4rem 0;
+	padding: 2.4rem 0 1.6rem;
+
+	@media (max-width: 768px) {
+		padding: 4.2rem 0 1.6rem;
+	}
 `;
 
 export const InnerContainer = styled.div`
@@ -16,12 +20,12 @@ export const InnerContainer = styled.div`
 	width: 100%;
 	display: flex;
 	flex-direction: column;
-	gap: 4.2rem;
+	gap: 2.4rem;
 
 	@media (max-width: 768px) {
 		max-width: none;
 		min-width: 100%;
-		gap: 2.4rem;
+		gap: 0.8rem;
 	}
 `;
 
@@ -44,7 +48,7 @@ export const Heading = styled.h2`
 
 export const PersonaTitle = styled.div`
 	color: ${colors.GREY_DS.G2};
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 	text-align: center;
 
 	@media (max-width: 768px) {
@@ -55,18 +59,20 @@ export const PersonaTitle = styled.div`
 export const SwiperItemContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 4.8rem;
 `;
 
-export const Gallery = styled.div`
+export const Gallery = styled.div<{ $singleRow?: boolean }>`
 	display: grid;
-	grid-template-rows: repeat(2, 1fr);
+	grid-template-rows: repeat(
+		${({ $singleRow }) => ($singleRow ? 1 : 2)},
+		1fr
+	);
 	grid-auto-flow: column;
-	row-gap: 1.6rem;
 	column-gap: 1.2rem;
 	overflow-x: auto;
 	width: 100%;
 	padding: 0 2.4rem;
+	white-space: nowrap;
 
 	&::-webkit-scrollbar {
 		display: none;
@@ -75,7 +81,7 @@ export const Gallery = styled.div`
 `;
 
 export const pill = css`
-	border-radius: 12rem;
+	border-radius: 0.8rem;
 `;
 
 export const PersonaImage = styled.div`
@@ -108,6 +114,7 @@ export const GalleryItem = styled.div`
 	align-items: center;
 	gap: 1.2rem;
 	height: min-content;
+	cursor: pointer;
 
 	@media (min-width: 768px) {
 		&:hover {

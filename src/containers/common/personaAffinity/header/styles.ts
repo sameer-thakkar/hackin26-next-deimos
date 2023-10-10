@@ -209,7 +209,7 @@ export const PersonaInfoContainer = styled.div`
 `;
 
 export const CountryInfoContainer = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
 	color: ${colors.GREY_DS.G2};
 	display: flex;
 	flex-direction: row;
@@ -234,7 +234,7 @@ export const CountryInfoContainer = styled.div`
 `;
 
 export const Heading = styled.h1`
-	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_LARGE)}
+	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_REGULAR)}
 	margin-bottom: 0.8rem;
 	color: ${colors.GREY_DS.G2};
 
@@ -245,32 +245,10 @@ export const Heading = styled.h1`
 `;
 
 export const SubHeading = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 	color: ${colors.GREY_DS.G3};
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-	}
-`;
-
-export const MobileImage = styled.div`
-	position: relative;
-	margin-bottom: 1.6rem;
-
-	img {
-		width: 100vw;
-	}
-
-	&::after {
-		content: '';
-		position: absolute;
-		height: 100%;
-		width: 100%;
-		background: linear-gradient(
-			180deg,
-			transparent 50%,
-			${colors.WHITE} 100%
-		);
-		top: 0;
 	}
 `;
