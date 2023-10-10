@@ -109,7 +109,6 @@ const Header = ({ currentPersonaId }: TProps) => {
 		(element: Element) => {
 			if (!isDesktop)
 				element.scrollIntoView({
-					behavior: 'smooth',
 					block: 'nearest',
 					inline: 'center',
 				});
