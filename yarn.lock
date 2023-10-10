@@ -2013,13 +2013,13 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.26.2":
-  version "1.26.2"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.26.2/e50a033cb883e08dae2d118ce3f41efd409422e6#e50a033cb883e08dae2d118ce3f41efd409422e6"
-  integrity sha512-4zh9gmJMjTrbxN/8tLChTvwam5+oms6Pa/puOyzB/+giP6NZ4j1F8hz8RD7NDcGRONp/Z/WwThO/KvGl+c7xPw==
+"@headout/aqua@1.28.1":
+  version "1.28.1"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.28.1/be5c2b41152cf14db7de29021526faebb3de69f3#be5c2b41152cf14db7de29021526faebb3de69f3"
+  integrity sha512-76/1MaRP8QBkQ1vc0M5VlMI0XcCHaM8sgj3wvGdxvg+Goi5tpSgrfvai1WmKopLKbTdLnC4ziHkqu3yme2V7Uw==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
-    "@tanstack/react-query" "^4.0.10"
+    "@tanstack/react-query" "^4.28.0"
     axios "^0.26.1"
     dayjs "^1.11.0"
     fuse.js "^6.6.2"
@@ -3606,6 +3606,11 @@
   dependencies:
     defer-to-connect "^1.0.1"
 
+"@tanstack/query-core@4.35.7":
+  version "4.35.7"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-4.35.7.tgz#31d6f520ab8abedb6024d2d870af8afca764d048"
+  integrity sha512-PgDJtX75ubFS0WCYFM7DqEoJ4QbxU3S5OH3gJSI40xr7UVVax3/J4CM3XUMOTs+EOT5YGEfssi3tfRVGte4DEw==
+
 "@tanstack/query-core@^4.0.0-beta.1":
   version "4.0.10"
   resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-4.0.10.tgz#cae6f818006616dc72c95c863592f5f68b47548a"
@@ -3618,6 +3623,14 @@
   dependencies:
     "@tanstack/query-core" "^4.0.0-beta.1"
     "@types/use-sync-external-store" "^0.0.3"
+    use-sync-external-store "^1.2.0"
+
+"@tanstack/react-query@^4.28.0":
+  version "4.35.7"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-4.35.7.tgz#35a1db50156411b2a9eb68a020bae416948939db"
+  integrity sha512-0MankquP/6EOM2ATfEov6ViiKemey5uTbjGlFMX1xGotwNaqC76YKDMJdHumZupPbZcZPWAeoPGEHQmVKIKoOQ==
+  dependencies:
+    "@tanstack/query-core" "4.35.7"
     use-sync-external-store "^1.2.0"
 
 "@testing-library/dom@^8.0.0":
