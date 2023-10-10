@@ -4,26 +4,32 @@
 name: Unit Tests CI
 
 on:
-  push:
-    branches: [ "master" ]
-  pull_request:
-    branches: [ "master" ]
+    push:
+        branches: ['master']
+    pull_request:
+        branches: ['master']
 
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: actions/checkout@v3
-      with:
-          persist-credentials: false
-    - name: setup node
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18.17.1'
-    - name: Install Packages
-      run: |
-        git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-        yarn
-    - run: yarn test
+    sonarcloud:
+        name: SonarCloud
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+            - name: setup node
+              uses: actions/setup-node@v3
+              with:
+                  node-version: '18.17.1'
+            - name: Install Packages
+              run: |
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+                  yarn
+            - name: Run test suites
+              run: yarn test
+            - name: SonarCloud Scan
+              uses: SonarSource/sonarcloud-github-action@master
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
