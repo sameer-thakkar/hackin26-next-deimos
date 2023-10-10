@@ -230,8 +230,6 @@ const MoreDatesButtonWrapper = styled.button<{
 
 const DateListWrapper = styled.div`
 	position: relative;
-	overflow-x: auto;
-	overflow-y: hidden;
 
 	-ms-overflow-style: none;
 	scrollbar-width: none;
@@ -271,6 +269,8 @@ const DateListWrapper = styled.div`
 	@media (max-width: 768px) {
 		width: 100%;
 		height: 100%;
+		overflow-x: auto;
+		overflow-y: hidden;
 
 		.date-list-container {
 			grid-column-gap: 0;
