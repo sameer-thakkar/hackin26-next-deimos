@@ -4,6 +4,8 @@ import {
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
+import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import {
 	getBlogsByCollectionId,
 	getCategoriesInfoByCityCode,
@@ -46,8 +48,6 @@ import {
 import { strings } from 'Constants/strings';
 
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
-
-import { getDecodedUrlSlugs } from './gen';
 
 type OwnPropsType = {
 	id?: string;
@@ -314,8 +314,8 @@ export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 
 export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
 	cityCode &&
-	`${lang && lang !== 'en' ? `/${lang}` : ''}/${strings.formatString(
-		strings.PLACES_TO_VISIT.SLUG,
+	`${lang && lang !== 'en' ? `/${lang}` : ''}/${getPlacesToVisitSlug(
+		lang,
 	)}-pv-${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
 export const getTourListPageAsPath = ({ lang, cityCode }: any) =>

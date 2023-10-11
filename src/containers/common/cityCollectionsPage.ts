@@ -1,4 +1,5 @@
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 import {
 	getBaseUrl,
@@ -44,13 +45,15 @@ const getMetaTags = ({ params }: any) => {
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${
 				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
-			}/places-to-visit/${getWebPathString(params.city)}/`,
+			}/${getPlacesToVisitSlug(lang)}-pv-${getWebPathString(
+				params.city,
+			)}/`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}/places-to-visit/${getWebPathString(
+		href: `${getBaseUrl()}/${getPlacesToVisitSlug()}-pv-${getWebPathString(
 			params.city,
 		)}/`,
 	});

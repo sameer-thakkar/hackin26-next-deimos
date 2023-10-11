@@ -8,6 +8,7 @@ import PageLoader from 'Components/common/pageLoader';
 import { isNoIndex } from 'Utils/collectionsUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getCitiesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -50,7 +51,7 @@ CityCollectionsPage.getInitialProps = async ({
 	res,
 	pathname,
 }: any) => {
-	const { city, lang } = query;
+	const { city, lang = 'en' } = query;
 	const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = getSanitizedCityName(city);
@@ -69,8 +70,8 @@ CityCollectionsPage.getInitialProps = async ({
 	const placesToVisitPath = asPath.split('?')[0].split('/')[
 		lang !== 'en' ? 2 : 1
 	];
-	const localizedPlacesToVisitPath = `${strings.formatString(
-		strings.PLACES_TO_VISIT.SLUG,
+	const localizedPlacesToVisitPath = `${getPlacesToVisitSlug(
+		lang,
 	)}-pv-${city}`;
 
 	if (

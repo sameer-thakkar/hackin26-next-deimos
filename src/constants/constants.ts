@@ -2214,3 +2214,13 @@ export const BUTTON_LOADING_THRESHOLD_TIME = 45000;
 export const IMG_TGID = '4445';
 export const IMG_BILINK_CODE =
 	'JTdCJTIydCUyMiUzQSUyMkdldCUyMDMwJTI1JTIwT2ZmJTIwb24lMjBZb3VyJTIwRmlyc3QlMjBQdXJjaGFzZSUyMGF0JTIwSGVhZG91dCUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBQcm9tbyUyMENvZGUlMjBXRUxDT01FMzAlMjB1cG9uJTIwQ2hlY2tvdXQuJTIwSHVycnklMkMlMjBMaW1pdGVkJTIwVGltZSUyME9mZmVyLiUyMiUyQyUyMnR5cGUlMjIlM0ElMjJQUk9NT19NQU5VQUwlMjIlMkMlMjJjJTIyJTNBJTIyV0VMQ09NRTMwJTIyJTJDJTIyd2lsZENhcmQlMjIlM0ElMjJEQUlMWSUyMiU3RA==';
+
+export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
+	EN: 'places-to-visit',
+	ES: 'lugares-para-visitar',
+	FR: 'lieux-a-visiter',
+	DE: 'sehenswuerdigkeiten',
+	NL: 'bezienswaardigheden',
+	PT: 'lugares-para-visitar',
+	IT: 'luoghi-da-visitare',
+};
