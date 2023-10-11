@@ -1897,10 +1897,4 @@ export const NL = {
 		HEADOUT_GALLERY: 'Headout galerij',
 		GUEST_SNAPSHOTS: 'Kiekjes van gasten',
 	},
-	COOKIE_BANNER: {
-		DESKTOP:
-			'Headout gebruikt cookies om je een betere gebruikerservaring te bieden.',
-		MOBILE: 'Wij gebruiken cookies.',
-		LEARN_MORE: 'Meer info.',
-	},
 };

@@ -24,7 +24,7 @@ export const clear = () => {
 };
 
 // @ts-expect-error TS(7006): Parameter 'key' implicitly has an 'any' type.
-export const read = (key, defaultVal: any = null) => {
+export const read = (key, defaultVal = null) => {
 	if (isEnabled()) {
 		return store.get(key, defaultVal);
 	}
