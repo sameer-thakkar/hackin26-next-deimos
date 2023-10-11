@@ -273,10 +273,7 @@ const CitiesPageElements = ({
 			</div>
 			<div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
-					<SectionsTabCarousel
-						carouselSections={sectionTabInfos}
-						marginBetweenSections={24}
-					/>
+					<SectionsTabCarousel carouselSections={sectionTabInfos} />
 				</Conditional>
 				<RecentlyViewedProductList
 					onScrollIntoView={trackSectionViews(

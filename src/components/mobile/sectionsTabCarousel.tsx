@@ -112,7 +112,6 @@ const SubCategoryCardContainer = styled.button<{ svgUrl?: boolean }>`
 const SectionsTabCarousel = ({
 	// @ts-expect-error TS(7031): Binding element 'carouselSections' implicitly has ... Remove this comment to see the full error message
 	carouselSections,
-	marginBetweenSections = 48,
 	isOnCollectionsPage = false,
 }) => {
 	const [activeSection, setActiveSection] = React.useState(0);
@@ -134,7 +133,7 @@ const SectionsTabCarousel = ({
 			const tabElementInfo = tabElement?.getBoundingClientRect();
 			if (elementDimensionInfo) {
 				const { height } = elementDimensionInfo;
-				sectionCarouselHeights.push(height + marginBetweenSections);
+				sectionCarouselHeights.push(height);
 			}
 			if (tabElementInfo) {
 				const { width } = tabElementInfo;
