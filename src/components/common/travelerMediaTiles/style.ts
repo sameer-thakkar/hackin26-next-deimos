@@ -16,27 +16,6 @@ export const StyledContainer = styled.div`
 		transform: translateX(-1.2rem);
 	}
 
-	.traveler-media-carousel {
-		transform: translateX(-2.4rem);
-
-		.arrow-button-list {
-			transform: translateX(1.2rem);
-			width: 100%;
-		}
-
-		.arrow-button-wrapper {
-			top: 12rem;
-		}
-
-		.prev-button-wrapper {
-			left: 0.6rem;
-		}
-
-		.next-button-wrapper {
-			right: -0.6rem;
-		}
-	}
-
 	@media (max-width: 768px) {
 		max-width: 34.2rem;
 	}

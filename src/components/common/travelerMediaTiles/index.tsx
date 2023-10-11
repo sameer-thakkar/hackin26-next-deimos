@@ -3,7 +3,6 @@ import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import LateralCarousel from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -27,6 +26,12 @@ import {
 	StyledHeading,
 	StyledImage,
 } from './style';
+
+const Swiper = dynamic(() =>
+	import(
+		/* webpackChunkName: "Swiper" */ 'Components/common/customSwiper'
+	).then(v => v.Swiper),
+);
 
 const MultiSlideStoryCarousel = dynamic(
 	() =>
@@ -273,15 +278,14 @@ const TravelerMedia = ({
 		<StyledContainer>
 			<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
 			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-				<LateralCarousel
-					className='traveler-media-carousel'
-					elementsToShow={4}
-					elementsToSlide={4}
-					isCardsArrowsRequired
-					isCollectionCarousel
+				<Swiper
+					slidesToScrollBy={4}
+					slidesToShow={4}
+					nextPrevControls='show'
+					nextPrevControlPosX='-.5rem'
 				>
 					{carouselItems}
-				</LateralCarousel>
+				</Swiper>
 				<MobileCarousel>{carouselItems}</MobileCarousel>
 			</RenderOneOf>
 
