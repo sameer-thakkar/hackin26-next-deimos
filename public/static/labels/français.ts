@@ -1934,4 +1934,10 @@ export const FR = {
 		HEADOUT_GALLERY: 'Galerie Headout',
 		GUEST_SNAPSHOTS: 'Clichés des client·es',
 	},
+	COOKIE_BANNER: {
+		DESKTOP:
+			'Headout utilise des cookies pour améliorer votre visite du site Web.',
+		MOBILE: 'Nous utilisons des cookies.',
+		LEARN_MORE: 'En savoir plus.',
+	},
 };

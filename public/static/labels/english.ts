@@ -2004,4 +2004,10 @@ export const EN = {
 		HEADOUT_GALLERY: 'Headout Gallery',
 		GUEST_SNAPSHOTS: 'Guest Snapshots',
 	},
+	COOKIE_BANNER: {
+		DESKTOP:
+			'Headout uses cookies, to enhance your website journey one byte at a time.',
+		MOBILE: 'Cookies at work.',
+		LEARN_MORE: 'Learn more.',
+	},
 };
