@@ -1949,10 +1949,4 @@ export const ES = {
 		HEADOUT_GALLERY: 'Galería de Headout',
 		GUEST_SNAPSHOTS: 'Fotos de viajeros',
 	},
-	COOKIE_BANNER: {
-		DESKTOP:
-			'Headout utiliza cookies para mejorar tu experiencia en el sitio web.',
-		MOBILE: 'Utilizamos cookies.',
-		LEARN_MORE: 'Más información.',
-	},
 };

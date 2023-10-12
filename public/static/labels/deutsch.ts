@@ -1908,10 +1908,4 @@ export const DE = {
 		HEADOUT_GALLERY: 'Headout Galerie',
 		GUEST_SNAPSHOTS: 'Fotos von Gästen',
 	},
-	COOKIE_BANNER: {
-		DESKTOP:
-			'Headout verwendet Cookies, um Ihnen eine bessere Nutzererfahrung zu bieten.',
-		MOBILE: 'Wir verwenden Cookies.',
-		LEARN_MORE: 'Mehr Infos.',
-	},
 };
