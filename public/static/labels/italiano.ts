@@ -1933,4 +1933,10 @@ export const IT = {
 		HEADOUT_GALLERY: 'Galleria Headout',
 		GUEST_SNAPSHOTS: 'Foto degli ospiti',
 	},
+	COOKIE_BANNER: {
+		DESKTOP:
+			'Headout utilizza i cookie per aiutarti a navigare meglio, un byte alla volta.',
+		MOBILE: 'Usiamo cookie.',
+		LEARN_MORE: 'Scopri di più.',
+	},
 };

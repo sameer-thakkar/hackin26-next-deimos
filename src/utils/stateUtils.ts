@@ -95,6 +95,9 @@ export const getCurrentCountryCode = (state: any) => {
 	return state?.city?.citiesMap?.[getCurrentCityCode(state)]?.country?.code;
 };
 
+export const getUserCountryCode = (state: any) =>
+	state?.deviceStore?.countryCode;
+
 export const getProduct = (state: any, id: any) => {
 	return state?.productStore?.byId?.[String(id)];
 };

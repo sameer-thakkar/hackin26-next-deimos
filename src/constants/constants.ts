@@ -379,6 +379,7 @@ export const CUSTOM_HEADER = {
 export const HEADER = {
 	SANDBOX_ID: 'X-H-SID',
 	BACKEND_EXPERIMENT: 'SERVER-EXP',
+	CLOUDFRONT_COUNTRY_CODE: 'cloudfront-viewer-country',
 };
 
 export const SESSION_TIME = {
@@ -2214,6 +2215,54 @@ export const BUTTON_LOADING_THRESHOLD_TIME = 45000;
 export const IMG_TGID = '4445';
 export const IMG_BILINK_CODE =
 	'JTdCJTIydCUyMiUzQSUyMkdldCUyMDMwJTI1JTIwT2ZmJTIwb24lMjBZb3VyJTIwRmlyc3QlMjBQdXJjaGFzZSUyMGF0JTIwSGVhZG91dCUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBQcm9tbyUyMENvZGUlMjBXRUxDT01FMzAlMjB1cG9uJTIwQ2hlY2tvdXQuJTIwSHVycnklMkMlMjBMaW1pdGVkJTIwVGltZSUyME9mZmVyLiUyMiUyQyUyMnR5cGUlMjIlM0ElMjJQUk9NT19NQU5VQUwlMjIlMkMlMjJjJTIyJTNBJTIyV0VMQ09NRTMwJTIyJTJDJTIyd2lsZENhcmQlMjIlM0ElMjJEQUlMWSUyMiU3RA==';
+
+export const GDPR_COUNTRY_CODES = [
+	'AT',
+	'BE',
+	'BG',
+	'HR',
+	'CY',
+	'CZ',
+	'DK',
+	'EE',
+	'FI',
+	'FR',
+	'DE',
+	'GR',
+	'HU',
+	'IE',
+	'IT',
+	'LV',
+	'LT',
+	'LU',
+	'MT',
+	'NL',
+	'PL',
+	'PT',
+	'RO',
+	'SK',
+	'SI',
+	'ES',
+	'SE',
+	'GB',
+	'CH',
+	'BH',
+	'IL',
+	'QA',
+	'TR',
+	'KE',
+	'MU',
+	'NG',
+	'ZA',
+	'UG',
+	'JP',
+	'KR',
+	'NZ',
+	'AR',
+	'BR',
+	'UY',
+	'CA',
+];
 
 export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
 	EN: 'places-to-visit',

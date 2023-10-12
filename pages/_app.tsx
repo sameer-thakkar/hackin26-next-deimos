@@ -21,6 +21,7 @@ import Footer from 'Containers/common/footer';
 import StickyBanner from 'Containers/common/stickyBanners';
 
 import Conditional from 'Components/common/conditional';
+import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
@@ -71,6 +72,7 @@ import {
 	getLocalizationLabels,
 	initGlobalLocale,
 } from 'Utils/localizationUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { initializeDynamicViewPorts } from 'Utils/polyfills/dynamicViewPort';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -125,6 +127,7 @@ import {
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
 	EVENTS,
+	HEADER,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 	LTD_COLLECTION_ID,
@@ -141,6 +144,14 @@ import { strings } from 'Constants/strings';
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
+
+const CookieBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CookieBanner' */ 'Components/common/cookieBanner'
+		),
+	{ ssr: false },
+);
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -188,6 +199,8 @@ const HeadoutSessionIdSetterComponent = () => {
 		return null;
 	}
 
+	const hsidProviderSrc = `${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider.html`;
+
 	return (
 		<iframe
 			width='0'
@@ -195,7 +208,7 @@ const HeadoutSessionIdSetterComponent = () => {
 			tabIndex={-1}
 			title='HSID provider'
 			className='hidden'
-			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider.html`}
+			src={hsidProviderSrc}
 		/>
 	);
 };
@@ -247,6 +260,11 @@ class AppElements extends App<Props> {
 		pageLoaded: true,
 		fetchNearbyCities: false,
 		hsidReady: false,
+		showCookieBanner: false,
+	};
+
+	changeCookieBannerState = (state = false) => {
+		this.setState({ ...this.state, showCookieBanner: state });
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'hsid' implicitly has an 'any' typ... Remove this comment to see the full error message
@@ -418,6 +436,9 @@ class AppElements extends App<Props> {
 				// @ts-expect-error TS(2322): Type '({ origin, data }: { origin: any; data?: {} ... Remove this comment to see the full error message
 				validatorFn: validateMessage,
 			}).then(onMessageReceived, onMessageTimeout);
+
+		this.changeCookieBannerState(!read(HIDE_COOKIE_BANNER_KEY, false));
+		write(HIDE_COOKIE_BANNER_KEY, true);
 	}
 
 	componentDidUpdate() {
@@ -641,8 +662,13 @@ class AppElements extends App<Props> {
 			err,
 		} = this.props;
 		const showComponent = !serverStatusCode;
-		const { showTimerPopUp, pageLoaded, fetchNearbyCities, hsidReady } =
-			this.state;
+		const {
+			showTimerPopUp,
+			pageLoaded,
+			fetchNearbyCities,
+			hsidReady,
+			showCookieBanner,
+		} = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
@@ -665,6 +691,10 @@ class AppElements extends App<Props> {
 		);
 		const isVoucherPage = doesCurrentRouteIncludeString(
 			'/voucher',
+			location,
+		);
+		const isPrivacyPolicyPage = doesCurrentRouteIncludeString(
+			'/privacy-policy',
 			location,
 		);
 		const isSeatmapSelectPage =
@@ -695,13 +725,17 @@ class AppElements extends App<Props> {
 		// to hide Header
 		const hideCommonHeader = isVoucherPage;
 
+		const shouldShowCookieBanner =
+			showCookieBanner && !isPrivacyPolicyPage && !isBiLinkGeneratorPage;
+
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
 			!isManageBookingPage &&
 			!isConfirmationPage &&
-			!isAppTicketsPage;
+			!isAppTicketsPage &&
+			!showCookieBanner;
 
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
@@ -741,13 +775,11 @@ class AppElements extends App<Props> {
 							<Conditional if={hsidReady}>
 								<SiftAnalytics cookies={cookies} />
 							</Conditional>
-
 							<Conditional
 								if={!isSignedIn(cookies) && !isBookingPage}
 							>
 								<GoogleOneTapSignin />
 							</Conditional>
-
 							<Conditional if={!pageLoaded}>
 								<PageLoader />
 							</Conditional>
@@ -763,7 +795,6 @@ class AppElements extends App<Props> {
 									isDesktop={PlatformUtils.isDesktop()}
 								/>
 							</Conditional>
-
 							<Conditional if={pageLoaded && !hideCommonHeader}>
 								<CommonHeader
 									currentPage={currentPage}
@@ -772,13 +803,11 @@ class AppElements extends App<Props> {
 									}
 								/>
 							</Conditional>
-
 							<Conditional if={isLiveChatEnabled}>
 								<LiveChat isBot={isBot} location={location} />
 							</Conditional>
 							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
 							<StickyBanner location={location} />
-
 							<Conditional if={showComponent && pageLoaded}>
 								<main
 									key='content-main'
@@ -799,7 +828,6 @@ class AppElements extends App<Props> {
 									/>
 								</main>
 							</Conditional>
-
 							<Conditional
 								if={!showComponent && serverStatusCode}
 							>
@@ -810,7 +838,6 @@ class AppElements extends App<Props> {
 									err={err}
 								/>
 							</Conditional>
-
 							<Conditional if={!isBiLinkGeneratorPage}>
 								<BiLinkPopup
 									showTimerPopUp={showTimerPopUp}
@@ -818,9 +845,14 @@ class AppElements extends App<Props> {
 									location={location}
 								/>
 							</Conditional>
-
+							{shouldShowCookieBanner && (
+								<CookieBanner
+									hideCookieBanner={
+										this.changeCookieBannerState
+									}
+								/>
+							)}
 							<HasOffers key='has-offers' />
-
 							<Conditional if={pageLoaded && !hideCommonFooter}>
 								<Conditional if={!hideWhyHeadoutStrip}>
 									<WhyHeadoutStrip key='whyHeadoutStrip' />
@@ -828,7 +860,6 @@ class AppElements extends App<Props> {
 								<Footer />
 							</Conditional>
 							<ServiceWorker key='service-worker' />
-
 							<LoginModal location={location} />
 							<AlgoliaSearchContext.Consumer>
 								{algoliaSearchIndexes => (
@@ -998,7 +1029,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 
 		const currencyFromUrl = getCurrencyFromUrl(location);
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
-		const countryCode = req.headers['cloudfront-viewer-country'];
+		const countryCode = req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE];
 
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);
@@ -1058,6 +1089,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				userAgent,
 				host,
 				deviceType,
+				countryCode,
 			}),
 		);
 	}
