@@ -25,7 +25,7 @@
 		"prepare": "husky install",
 		"lint": "next lint",
 		"test": "jest --coverage",
-		"test:watch": "jest --watch --collectCoverageFrom= --coverageReporters=text && jest-preview",
+		"test:watch": "jest --watch --collectCoverageFrom= --coverageReporters=text",
 		"test:watch:debug": "npm-run-all -p test:watch jest-preview",
 		"test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
 		"jest-preview": "jest-preview",
