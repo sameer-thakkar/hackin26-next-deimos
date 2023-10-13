@@ -272,8 +272,6 @@ class BookingFlowData extends React.Component<
 				inventoryData?.inventoryMap?.[date] ?? {};
 			const hasDiscount =
 				listingPrice && retailPrice && retailPrice > listingPrice;
-
-			// @ts-expect-error TS(2345): Argument of type '{ tgid: any; isDefaultDate: any;... Remove this comment to see the full error message
 			trackDateSelected({
 				tgid: id,
 				isDefaultDate,

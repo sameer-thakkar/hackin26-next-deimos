@@ -114,6 +114,7 @@ const Calendar = ({
 	routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked = true,
 	highlightSelectedDate = true,
 	comparisonTableProductInfo,
+	isSingleCalendar,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -210,7 +211,6 @@ const Calendar = ({
 
 	// @ts-expect-error TS(7006): Parameter 'date' implicitly has an 'any' type.
 	const onDateSelected = (date, priceTag, type, isFaded, isMinPrice) => {
-		const { inventoryMap } = inventoryData;
 		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
@@ -333,7 +333,12 @@ const Calendar = ({
 
 	const getCalendarType = (totalInvs: any, maxInvInAMonth: any) => {
 		if (!isSeatmap && calendarTypeOverride) return calendarTypeOverride;
-		if (!isSeatmap && totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
+		if (
+			!isSeatmap &&
+			totalInvs <= MAX_INVS_IN_DATE_LIST_CAL &&
+			isDesktop &&
+			!isSingleCalendar
+		)
 			return CAL_TYPES.DATE_LIST_CALENDAR;
 		if (!isSeatmap && maxInvInAMonth <= TOTAL_WEEK_DAYS)
 			return CAL_TYPES.SEVEN_DAY_CALENDAR;
@@ -497,8 +502,9 @@ const Calendar = ({
 
 	const getMonthInvLists = (calendarType: any) => {
 		if (
-			calendarType === CAL_TYPES.SEVEN_DAY_CALENDAR ||
-			calendarType === CAL_TYPES.DATE_LIST_CALENDAR
+			(calendarType === CAL_TYPES.SEVEN_DAY_CALENDAR ||
+				calendarType === CAL_TYPES.DATE_LIST_CALENDAR) &&
+			!isSingleCalendar
 		)
 			return getMonthWiseInventoryLists();
 		return getDateLists();
@@ -536,7 +542,7 @@ const Calendar = ({
 		const body = document.querySelector('body');
 		if (body) body.style.overflow = 'hidden';
 		return () => {
-			if (body) body.style.overflow = 'auto';
+			if (body && !allowPageScroll) body.style.overflow = 'auto';
 		};
 	}, [isDesktop]);
 
@@ -613,7 +619,7 @@ const Calendar = ({
 		onClose,
 		highlightSelectedDate,
 	};
-	if (hasCustomDateChange) {
+	if (hasCustomDateChange || isSingleCalendar) {
 		return <RegularCalendarForBroadway {...propsObj} />;
 	}
 	if (isDesktop) {

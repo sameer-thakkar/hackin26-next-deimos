@@ -283,8 +283,6 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		const { pricing, currentCityCode, citiesMap } = this.props;
 		const timeZone = citiesMap?.[currentCityCode]?.timeZone;
 		const { tourIds } = pricing;
-
-		// @ts-expect-error TS(2345): Argument of type '{ tgid: any; date: any; tourId: ... Remove this comment to see the full error message
 		trackDateSelected({
 			tgid: id,
 			date,

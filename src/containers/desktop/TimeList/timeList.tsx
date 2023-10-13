@@ -6,32 +6,21 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import groupBy from 'lodash.groupby';
 import styled from 'styled-components';
 
-import {
-	getFontDetailsByLabel,
-	TabularDropdown,
-	TextBlock,
-} from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import TourTimeListItem from 'Components/common/timeListItem';
 import TimeButton from 'Components/desktop/timeButton';
 import TimeListDropdown from 'Components/desktop/timeListDropdown';
-
-import { Chevron } from 'Assets/commonSvgs';
 
 import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getFlexiTours,
-	getInventoryType,
-	getSchedule,
 	hasSingleTimeSlot,
 	hasValidTime,
 	isFlexiTour,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { timeComparator } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
@@ -40,262 +29,16 @@ import {
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { getOpenCloseTime } from 'Utils/tourUtils';
-import { formatErrorMessage } from 'Utils/validationUtils';
 
 import { setBookingTime } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledTimeListDropdown = styled.div<{ highlight: boolean }>`
-	padding: 0;
-	display: grid;
-
-	.core-dropdown-wrapper {
-		width: 100%;
-	}
-
-	.core-dropdown {
-		width: 40rem;
-		height: unset;
-		padding: 0 1.6rem 0 0.8rem;
-		display: flex;
-		align-items: center;
-		box-sizing: border-box;
-		border-radius: 4px;
-		border: 1px solid
-			${({ highlight }) =>
-				highlight ? colors.DS_WARNING_RED.LIGHT_TONE1 : colors.GREY.E2};
-		background-clip: padding-box;
-		position: relative;
-
-		&:hover {
-			box-shadow: 0 3px 4px ${colors.GREY.F3};
-		}
-
-		.inner-label {
-			position: sticky;
-			top: 0;
-			z-index: 100;
-			background: ${colors.GREY.F8};
-			width: 100%;
-			font-size: 11px;
-			line-height: 14px;
-			padding: 12px;
-			border-radius: 4px 4px 0 0;
-		}
-
-		.list {
-			position: absolute;
-			top: 5.75rem;
-			margin-bottom: 5rem;
-			width: 100%;
-			max-height: 40rem;
-			z-index: 99;
-			background: ${colors.WHITE};
-			min-width: 100%;
-			padding: 1.2rem 0;
-			box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
-			border: 0.5px solid rgba(250, 250, 250, 0.6);
-			border-radius: 8px;
-			overflow: auto;
-			box-sizing: border-box;
-			left: 0;
-
-			.list-item {
-				position: relative;
-				width: 100%;
-				height: unset;
-				padding: 0 0.8rem;
-				display: flex;
-				align-items: center;
-				list-style: none;
-				border: none;
-
-				.time-zone {
-					display: none;
-				}
-			}
-			.list-item:last-child > div {
-				border-bottom: none;
-			}
-		}
-
-		.list {
-			.timezone-suffix {
-				display: none;
-			}
-		}
-
-		.selected-list-item {
-			display: flex;
-			align-items: center;
-			width: 100%;
-			height: 100%;
-			cursor: pointer;
-
-			.price-block {
-				display: none;
-			}
-
-			.core-arrow-wrapper {
-				height: unset;
-				padding: 2rem 0;
-				width: initial;
-
-				svg {
-					height: 0.85rem;
-				}
-			}
-
-			svg.dropdown-arrow {
-				right: 1.5em;
-				width: 1.5em;
-				height: 1.5em;
-			}
-
-			.time-list-item-container {
-				padding-right: 3.6em;
-				border-left: none !important;
-				margin-left: 0 !important;
-
-				.from-price-wrapper {
-					display: none;
-				}
-			}
-
-			.slot-info,
-			.time-slot-booster {
-				display: none;
-			}
-		}
-	}
-
-	.time-list-item-container {
-		display: flex;
-		flex-direction: row;
-		width: 100%;
-		height: unset;
-		padding: 2rem 0;
-		align-items: center;
-		justify-content: flex-start;
-		cursor: pointer;
-
-		&.single-time-slot-container {
-			padding-left: 2rem;
-			padding-right: 2rem;
-			padding-top: 0;
-			border-bottom: none;
-			display: initial;
-		}
-
-		.time-availability {
-			display: flex;
-			flex-direction: column;
-
-			.time {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-				text-align: left;
-				color: ${colors.GREY['44']};
-			}
-
-			.single-time-slot {
-				font-size: 1.2rem;
-			}
-
-			.seats-left {
-				display: flex;
-				align-items: center;
-				padding-top: 0.2em;
-
-				span {
-					font-size: 1.2rem;
-					text-align: left;
-					color: ${colors.YELLOW};
-					display: flex;
-					align-items: center;
-
-					svg {
-						fill: ${colors.YELLOW};
-						width: 1.2em;
-						height: 1.2em;
-						margin-right: 0.3em;
-					}
-				}
-			}
-		}
-	}
-
-	.time-list-button-container {
-		padding: 0 2em;
-		height: 5.8em;
-		margin-right: 2.4em;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		border: 0.1em solid ${colors.GREY.DA};
-		cursor: pointer;
-
-		&:hover {
-			.time {
-				color: ${colors.PURPS};
-			}
-		}
-
-		.time {
-			font-family: ${fonts.HALYARD.TEXT};
-			font-size: 1.7rem;
-			line-height: 2rem;
-			text-align: left;
-			color: ${colors.GREY['44']};
-
-			&.active {
-				color: ${colors.PURPS};
-			}
-		}
-
-		&.active {
-			border: 0.1rem solid ${colors.PURPS};
-			border-bottom: 0.4rem solid ${colors.PURPS};
-		}
-	}
-
-	@media (max-width: 768px) {
-		padding-bottom: 4rem;
-		grid-row-gap: 1.2rem;
-
-		.time-list-item-container {
-			margin: 0.5rem 0;
-			border: 0.1rem solid ${colors.GREY.E2};
-			border-radius: 6px;
-			height: initial;
-			min-height: initial;
-
-			.time-availability {
-				.time {
-					font-family: ${fonts.HALYARD.TEXT};
-					font-size: 1.5rem;
-					line-height: 2rem;
-					color: ${colors.GREY['44']};
-
-					&.active {
-						color: ${colors.PURPS};
-					}
-				}
-			}
-
-			&.active {
-				border: 0.1rem solid ${colors.PURPS_LEVEL[10]};
-				background: ${colors.PURPS_LEVEL[10]};
-			}
-		}
-	}
-`;
 const TitleText = styled.div`
 	margin: 2rem 0 2.4rem;
 
@@ -324,6 +67,10 @@ type TimeListProps = {
 	onTimeChange?: (...args: any[]) => any;
 	product?: any;
 	disableScroll?: boolean;
+	openUpwards?: boolean;
+	highlight?: boolean;
+	disableAutoSelect?: boolean;
+	trackSelectionEventName?: string;
 };
 
 type TimeListState = any;
@@ -433,7 +180,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const {
 			// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
 			isTimeDropdownOpen,
-			booking: { selectedTime },
 		} = this.props;
 		// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
 		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
@@ -469,13 +215,25 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	}
 
 	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
-		const { onTimeChange, id } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onTimeChange({
+		const {
+			onTimeChange,
+			id,
+			trackSelectionEventName,
+			booking: { selectedDate },
+		} = this.props;
+		onTimeChange?.({
 			id,
 			time: selectedTimeKey,
 			defaultSelection,
 		});
+		if (trackSelectionEventName)
+			trackEvent({
+				eventName: trackSelectionEventName,
+				[ANALYTICS_PROPERTIES.SELECTED_DATE]: selectedDate,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: defaultSelection
+					? 'Automatic'
+					: 'User',
+			});
 	};
 
 	onDropdownOpen = () => {
@@ -620,7 +378,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	}
 
 	selectFirstAvailableTimeSlot(prevProps: any) {
-		// @ts-expect-error TS(2339): Property 'disableAutoSelect' does not exist on typ... Remove this comment to see the full error message
 		const { pricing, booking, disableAutoSelect } = this.props;
 
 		const { booking: prevBooking } = prevProps ?? {};

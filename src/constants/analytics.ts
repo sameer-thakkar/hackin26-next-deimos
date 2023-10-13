@@ -152,6 +152,9 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
+	SELECT_PAGE_POPUP_OPENED: 'Select Page Popup Opened',
+	SELECT_PAGE_POPUP_CLOSED: 'Select Page Popup Closed',
+	SELECT_PAGE_POPUP_DATE_SELECTED: 'Select Page Popup Date Selected',
 	UNDO_DELETION_CLICKED: 'Seatmap Page Seat Undo Clicked',
 	CLEAR_ALL_CLICKED: 'Seatmap Page Clear All Seats Clicked',
 	EDIT_CLICKED: 'Seatmap Page Edit Datetime Clicked',

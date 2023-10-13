@@ -2004,6 +2004,37 @@ export const EN = {
 		HEADOUT_GALLERY: 'Headout Gallery',
 		GUEST_SNAPSHOTS: 'Guest Snapshots',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP: 'Explore more! Get a guide for an extra {0}',
+		LEVEL_UP_ALT: 'Save {0} and take a guide along',
+		DETAIL: 'Taking a guided tour is the best way to get the most from this destination. Our expert guides serve as your local buddies, sharing stories, insider gems, and travel recommendations.',
+		HEAR_FROM_OUR_GUESTS: 'Hear from our guests',
+		CTA: {
+			SKIP: "I'll skip",
+			PROCEED: 'Proceed',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED: 'Please select a language to continue.',
+			TIME_NOT_SELECTED: 'Please select a starting time to continue.',
+			DATE_CHANGED_AUTOMATICALLY: 'The date has been updated to {0}',
+		},
+		GUIDED_TOUR_REVIEWS: [
+			'Our guide Angela was great and full of knowledge of the venue',
+			'The guide was very happy to answer questions about the tour',
+			'Our guide was great & she even gave us a great lunch recommendation!',
+			'The organization and our guide made the experience very pleasant',
+			'A lot of educational content, I will surely do it again with my kids',
+			'The tour was well organised and just the right time length as well',
+			'Our guide really knew his stuff and his passion for history was clear',
+			'Good guide and organization! Will recommend!!!',
+			"Our guide's little fun facts kept us all engaged and interested",
+			"The tour went at a good pace and didn't feel rushed",
+			'Our guide Maria was able to get spots for our best viewing point',
+			"Our guide enriched our visit beyond what we would've achieved on our own",
+			'Detailed and deeply moving tour led by passionate guide',
+			'Jeff showed us aspects of the venue that we would have missed otherwise',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout uses cookies, to enhance your website journey one byte at a time.',

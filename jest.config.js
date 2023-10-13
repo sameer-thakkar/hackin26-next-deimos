@@ -15,6 +15,7 @@ const createJestConfig = nextJest({
 module.exports = async () => ({
 	...(await createJestConfig(customJestConfig)()),
 	collectCoverage: true,
+	coverageReporters: ['json', 'lcov', 'clover'],
 	collectCoverageFrom: [
 		'src/**/*.{js,jsx,ts,tsx}',
 		'!<rootDir>/node_modules/',

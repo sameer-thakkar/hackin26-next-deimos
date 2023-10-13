@@ -1515,3 +1515,29 @@ export const getFirstAvailableTour = ({
 
 	return null;
 };
+
+export const getUniqueRandomOutputs = ({
+	numArraySize = 0,
+	outputCount,
+	sampleArray,
+}: {
+	numArraySize?: number;
+	outputCount: number;
+	sampleArray?: any[];
+}) => {
+	if (
+		sampleArray
+			? outputCount > sampleArray.length
+			: outputCount > numArraySize
+	)
+		return;
+	const numbers =
+		sampleArray ?? Array.from({ length: numArraySize + 1 }, (_, i) => i);
+	const selectedOutputs = [];
+	while (selectedOutputs.length < outputCount) {
+		const randomIndex = Math.floor(Math.random() * numbers.length);
+		const selectedOutput = numbers.splice(randomIndex, 1)[0];
+		selectedOutputs.push(selectedOutput);
+	}
+	return selectedOutputs;
+};

@@ -110,6 +110,7 @@ type OwnProps = {
 	animateOpening?: boolean;
 	animateClosing?: boolean;
 	close?: boolean;
+	allowPageScroll?: boolean;
 };
 
 type Props = OwnProps & typeof Modal.defaultProps;
@@ -143,7 +144,8 @@ class Modal extends React.Component<Props> {
 
 	// Prevents scrolling background
 	toggleBodyOverflow = (isOpen: any) => {
-		if (isOpen === true && !this.bodyHasOverflowHidden()) {
+		if (this.props.allowPageScroll) return;
+		if (isOpen && !this.bodyHasOverflowHidden()) {
 			window.document.body.className +=
 				window.document.body.className === ''
 					? 'overflow-hidden'

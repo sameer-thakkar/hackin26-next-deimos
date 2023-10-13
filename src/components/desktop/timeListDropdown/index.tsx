@@ -38,6 +38,7 @@ type TProps = {
 	pricing: any;
 	booking: any;
 	highlight: boolean;
+	openUpwards: boolean;
 	isOpen: boolean;
 	onOpen: () => void;
 	onClose: () => void;
@@ -53,6 +54,7 @@ const TimeListDropdown = ({
 	onOpen,
 	onClose,
 	onItemSelect,
+	openUpwards,
 }: TProps) => {
 	const { selectedTime, selectedTourId, selectedDate } = booking;
 
@@ -149,7 +151,10 @@ const TimeListDropdown = ({
 		);
 		const selectedTimeSlot = timeSlotsList[selectedIndex];
 		return (
-			<StyledTimeListDropdown highlight={highlight}>
+			<StyledTimeListDropdown
+				highlight={highlight}
+				openUpwards={openUpwards}
+			>
 				<div className='core-dropdown' style={{ padding: 0 }}>
 					<StyledPlaceholder
 						className='selected-list-item'

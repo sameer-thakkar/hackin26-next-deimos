@@ -24,7 +24,10 @@ export const TimeSelectionWrapper = styled.div<{
 	align-items: center;
 `;
 
-export const StyledTimeListDropdown = styled.div<{ highlight: boolean }>`
+export const StyledTimeListDropdown = styled.div<{
+	openUpwards?: boolean;
+	highlight?: boolean;
+}>`
 	padding: 0;
 	display: grid;
 
@@ -61,15 +64,15 @@ export const StyledTimeListDropdown = styled.div<{ highlight: boolean }>`
 			padding: 12px;
 			border-radius: 4px 4px 0 0;
 		}
-		.list.hidden {
-			display: none;
-		}
+
 		.list {
 			position: absolute;
-			top: 5.75rem;
-			margin-bottom: 5rem;
+			top: ${({ openUpwards }) => (openUpwards ? 'auto' : '5.75rem')};
+			bottom: ${({ openUpwards }) => (openUpwards ? '5.75rem' : 'auto')};
+			max-height: ${({ openUpwards }) =>
+				openUpwards ? '23.5rem' : '40rem'};
+			margin-bottom: ${({ openUpwards }) => (openUpwards ? '0' : '5rem')};
 			width: 100%;
-			max-height: 40rem;
 			z-index: 99;
 			background: ${colors.WHITE};
 			min-width: 100%;

@@ -359,7 +359,7 @@ export const getListingPriceFromInventory = (inventory: any) => {
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
-export const getPriceTag = (inventory: any, currency: any) => {
+export const getPriceTag = (inventory: any, currency?: any) => {
 	if (!inventory) return null;
 	const { priceProfile } = inventory;
 	const listingPrice = getListingPriceFromPriceProfile(priceProfile);
@@ -628,3 +628,23 @@ export function concatenateUniqueAvailabilities(
 
 	return finalArray;
 }
+
+export const getPriceOfSelectedTour = ({
+	pricing,
+	selectedDate,
+	selectedTime,
+	selectedTour,
+}: {
+	pricing?: any;
+	selectedDate: string;
+	selectedTime: string;
+	selectedTour: number;
+}) => {
+	if (!pricing) return;
+	const { inventoryMap } = pricing;
+	return getPriceTag(
+		inventoryMap?.[selectedDate]?.[selectedTour]?.filter(
+			(slot: any) => slot.startTime === selectedTime,
+		)?.[0],
+	);
+};

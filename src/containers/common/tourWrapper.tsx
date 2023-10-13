@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -58,7 +58,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const StyledWrapper = styled.div`
+export const StyledWrapper = styled.div`
 	.next-button,
 	.prev-button {
 		svg {
@@ -96,6 +96,14 @@ const TourWrapper = ({
 	onTourItemClick: parentOnTourItemClick,
 	inventoryData,
 	isOpenDated,
+	hideVariantDetails,
+	selectedVariantId,
+	preventScroll,
+	showVariantCardForSingleTour = false,
+	gap = '1.2rem',
+	isInGuidedTourPopup = false,
+	fetchInventory = false,
+	variantName,
 }: any) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -108,7 +116,7 @@ const TourWrapper = ({
 	const onCheckoutClick = (
 		tourId: any,
 		variantId: any,
-		selectedTime: any,
+		selectedTime?: any,
 	) => {
 		if (selectedTime === FLEXIBLE_START_TIME) {
 			// Is Single Time Single Tour and Flexi product
@@ -118,10 +126,8 @@ const TourWrapper = ({
 				selectedDate,
 				selectedTime,
 			);
-			// @ts-expect-error TS(2554): Expected 5 arguments, but got 4.
 			onTourItemClick(tourId, variantId, firstAvailStartTime, true);
 		} else {
-			// @ts-expect-error TS(2554): Expected 5 arguments, but got 4.
 			onTourItemClick(tourId, variantId, selectedTime, true);
 		}
 	};
@@ -130,8 +136,8 @@ const TourWrapper = ({
 		tourId: any,
 		variantId: any,
 		selectedDateFromCard: any,
-		selectedTimeFromCard: any,
-		defaultSelection: any,
+		selectedTimeFromCard?: any,
+		defaultSelection?: any,
 		shallow = false,
 	) => {
 		const { lang, couponCode } = params;
@@ -344,14 +350,13 @@ const TourWrapper = ({
 		if (!tourList) return null;
 
 		// For single tour
-		if (tourList.length === 1) {
+		if (tourList.length === 1 && !showVariantCardForSingleTour) {
 			const item = tourList[0];
 			return [
 				item.isAvailable ? (
 					<div className='checkout-button-single-tour'>
 						<Button
 							onClick={() =>
-								// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 								onCheckoutClick(item.id, item.variantId)
 							}
 							styleClassName='tour-select-button'
@@ -416,10 +421,25 @@ const TourWrapper = ({
 					isOpenDated={isOpenDated}
 					lang={params?.lang || 'en'}
 					index={index}
+					hideVariantDetails={hideVariantDetails}
+					selectedVariantId={selectedVariantId}
+					preventScroll={preventScroll}
+					isInGuidedTourPopup={isInGuidedTourPopup}
+					variantName={variantName}
+					fetchInventory={fetchInventory}
 				/>
 			),
 		);
 	};
+
+	useEffect(() => {
+		if (!pricing) return;
+		const tourList = getTourList(pricing, selectedDate);
+		if (!showVariantCardForSingleTour || !tourList || tourList.length > 1)
+			return;
+		const { id, variantId } = tourList[0];
+		onTourItemClick(id, variantId, selectedDate, true);
+	}, [pricing, selectedDate]);
 
 	const tourSortBySavedOrder = (a: any, b: any) =>
 		tourOrdering.findIndex((tourId: string) => tourId === a.id) -
@@ -483,7 +503,7 @@ const TourWrapper = ({
 			{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 			<Conditional if={tourList?.length > 1}>
 				<ScrollableCardList
-					columnGap='1.2rem'
+					columnGap={gap}
 					elementsToShow={3}
 					icon={<ChevronBordered />}
 					flatArrows

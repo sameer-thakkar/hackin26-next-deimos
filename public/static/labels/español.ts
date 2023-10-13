@@ -1949,6 +1949,38 @@ export const ES = {
 		HEADOUT_GALLERY: 'Galería de Headout',
 		GUEST_SNAPSHOTS: 'Fotos de viajeros',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP_ALT:
+			'Ahórrate {0} y llévate un guíaAhórrate {0} y llévate un guía',
+		LEVEL_UP: 'Explora más con un guía por {0} adicionales',
+		DETAIL: 'Una visita guiada es la mejor manera de aprovechar al máximo este destino. Nuestros guías expertos serán tus compañeros de viaje y compartirán contigo historias, secretos y recomendaciones.',
+		CTA: {
+			SKIP: 'Me saltaré',
+			PROCEED: 'Proceda',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED: 'Elige un idioma para continuar.',
+			TIME_NOT_SELECTED: 'Elige una hora de inicio para continuar.',
+			DATE_CHANGED_AUTOMATICALLY: 'La fecha se ha actualizado a {0}',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Qué dicen los viajeros',
+		GUIDED_TOUR_REVIEWS: [
+			'Nuestra guía, Angela, era estupenda y conocía perfectamente el lugar',
+			'El guía estuvo encantado de responder a las preguntas sobre la visita',
+			'Nuestra guía fue estupenda e incluso nos recomendó un buen almuerzo',
+			'La organización y nuestro guía hicieron que la experiencia fuera muy agradable',
+			'Mucho contenido educativo, seguro que repetiré con mis hijos',
+			'La excursión estuvo bien organizada y además duró el tiempo justo',
+			'Nuestro guía sabía muy bien lo que hacía y su pasión por la historia era evidente',
+			'¡Buen guía y buena organización! ¡¡¡Lo recomendaré!!!',
+			'La visita transcurrió a buen ritmo y sin prisas',
+			'Jeff nos mostró aspectos del lugar que nos habríamos perdido de otra manera',
+			'La experiencia del tour fue muy buena, todo estuvo bien gestionado',
+			'',
+			'',
+			'',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout utiliza cookies para mejorar tu experiencia en el sitio web.',

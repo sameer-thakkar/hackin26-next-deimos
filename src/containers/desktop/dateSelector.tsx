@@ -93,8 +93,6 @@ class DateSelectorElement extends React.PureComponent<
 		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
 		const { citiesMap, product } = this.props;
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
-
-		// @ts-expect-error TS(2345): Argument of type '{ flowType: string; date: any; t... Remove this comment to see the full error message
 		trackDateSelected({
 			flowType: getAnalyticsFlowType(product),
 			date,

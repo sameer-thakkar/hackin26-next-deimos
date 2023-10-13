@@ -5,6 +5,7 @@ const SkeletonLoader = ({
 	width,
 	height,
 	borderRadius = '0',
+	margin,
 	className,
 }: SkeletonLoaderType) => {
 	return (
@@ -12,6 +13,7 @@ const SkeletonLoader = ({
 			width={width}
 			height={height}
 			borderRadius={borderRadius}
+			margin={margin}
 			className={className}
 		>
 			<div className='shimmer-wrapper'></div>

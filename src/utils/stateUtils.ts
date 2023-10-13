@@ -678,11 +678,13 @@ export const isComboDataFetching = (
 		],
 	) ?? false;
 
-export const getIsProductFetching = (state: any, id: number | null) => {
+export const getIsProductFetching = (
+	state: any,
+	id: number | string | null,
+) => {
 	if (!id) {
 		return false;
 	}
-
 	return Boolean(state?.productStore?.status?.isFetching?.byId[id]);
 };
 

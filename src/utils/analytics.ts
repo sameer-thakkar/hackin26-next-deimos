@@ -14,6 +14,7 @@ import {
 	getPricePayable,
 } from 'Utils/breakupUtils';
 import { getCookie } from 'Utils/cookieUtils';
+import { countNoOfDaysFromDate } from 'Utils/dateUtils';
 import defer from 'Utils/deferUtils';
 import { isServer } from 'Utils/envUtils';
 import { jsonEquals } from 'Utils/gen';
@@ -40,8 +41,8 @@ import {
 } from 'Constants/constants';
 
 // This function is the single source of truth to send events to DataLayer
-// @ts-expect-error TS(7031): Binding element 'eventName' implicitly has an 'any... Remove this comment to see the full error message
-export const trackEvent = ({ eventName, ...labelProps }) => {
+
+export const trackEvent = ({ eventName, ...labelProps }: any) => {
 	if (isServer()) return;
 	if (typeof window !== 'undefined' && !(window as any).dataLayer) {
 		console.group('trackEvent failed!');
@@ -350,26 +351,22 @@ export const trackOrderFailure = (bookingRequest: any, error: any) => {
 	});
 };
 
+export type trackDateSelectedProps = Record<string, any | undefined>;
+
 export const trackDateSelected = ({
-	// @ts-expect-error TS(7031): Binding element 'flowType' implicitly has an 'any'... Remove this comment to see the full error message
 	flowType,
-	// @ts-expect-error TS(7031): Binding element 'date' implicitly has an 'any' typ... Remove this comment to see the full error message
 	date,
-	// @ts-expect-error TS(7031): Binding element 'tourId' implicitly has an 'any' t... Remove this comment to see the full error message
+	prevDate,
 	tourId,
-	// @ts-expect-error TS(7031): Binding element 'tourIds' implicitly has an 'any' ... Remove this comment to see the full error message
 	tourIds,
-	// @ts-expect-error TS(7031): Binding element 'tgid' implicitly has an 'any' typ... Remove this comment to see the full error message
 	tgid,
-	// @ts-expect-error TS(7031): Binding element 'leadingDays' implicitly has an 'a... Remove this comment to see the full error message
 	leadingDays,
-	// @ts-expect-error TS(7031): Binding element 'isDefaultDate' implicitly has an ... Remove this comment to see the full error message
 	isDefaultDate,
 	eventName = 'Experience Date Selected',
 	hasDiscount = false,
 	...otherProps
-}) => {
-	trackEvent({
+}: trackDateSelectedProps) => {
+	const properties: trackDateSelectedProps = {
 		eventName,
 		'Experience Date': date,
 		Ranking: tourIds ? tourIds?.indexOf(Number(tourId)) + 1 : null,
@@ -381,7 +378,15 @@ export const trackDateSelected = ({
 		'Triggered By': isDefaultDate ? 'Automatic' : 'User',
 		'Discounted Seat Available': hasDiscount,
 		...otherProps,
-	});
+	};
+	if (prevDate) {
+		properties['Previous Experience Date'] = prevDate;
+		properties['Previous Experience Lead Days'] = countNoOfDaysFromDate(
+			date,
+			prevDate,
+		);
+	}
+	trackEvent(properties);
 };
 
 export const trackMwebDrawer = ({

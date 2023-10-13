@@ -1912,6 +1912,37 @@ export const PT = {
 		HEADOUT_GALLERY: 'Galeria da Headout',
 		GUEST_SNAPSHOTS: 'Fotos de visitantes',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP_ALT: 'Poupe {0} e leve um guia consigo',
+		LEVEL_UP: 'Explore mais com um guia por {0} extras',
+		DETAIL: 'Fazer uma visita guiada é a melhor maneira de aproveitar. Nossos guias são como amigos locais compartilhando histórias, informações privilegiadas e recomendações de viagem.',
+		CTA: {
+			SKIP: 'Vou pular',
+			PROCEED: 'Prosseguir',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED: 'Selecione um idioma para continuar',
+			TIME_NOT_SELECTED: 'Selecione uma hora de início para continuar',
+			DATE_CHANGED_AUTOMATICALLY: 'A data foi actualizada para {0}',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Opinião dos visitantes',
+		GUIDED_TOUR_REVIEWS: [
+			'A nossa guia Angela era óptima e conhecia muito bem o local',
+			'O guia teve todo o gosto em responder a perguntas sobre a visita',
+			'A organização e o nosso guia tornaram a experiência muito agradável',
+			'A excursão foi bem organizada e com a duração certa',
+			'Bom guia e boa organização! Recomendo!!!',
+			'A excursão decorreu a um bom ritmo e não nos sentimos apressados',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'A Headout usa cookies para aprimorar sua navegação no site, com um byte por vez.',

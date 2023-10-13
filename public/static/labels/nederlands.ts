@@ -1897,6 +1897,37 @@ export const NL = {
 		HEADOUT_GALLERY: 'Headout galerij',
 		GUEST_SNAPSHOTS: 'Kiekjes van gasten',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP_ALT: 'Bespaar {0} en neem een gids mee',
+		LEVEL_UP: 'Ontdek meer! Een gids voor {0} extra',
+		DETAIL: 'Haal het meeste uit je reis met rondleidingen. Onze deskundige gidsen zijn je vrienden ter plaatse en vertellen je verhalen, insidertips en reisaanbevelingen..',
+		ERROR: {
+			VARIANT_NOT_SELECTED: 'Kies een taal om verder te gaan.',
+			TIME_NOT_SELECTED: 'Kies een starttijd om verder te gaan.',
+			DATE_CHANGED_AUTOMATICALLY: 'De datum is bijgewerkt tot {0}',
+		},
+		CTA: {
+			SKIP: 'Ik sla over',
+			PROCEED: 'Ga verder',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Onze gasten zeggen',
+		GUIDED_TOUR_REVIEWS: [
+			'Onze gids Angela was geweldig en had veel kennis van de locatie',
+			'De gids beantwoordde graag vragen over de tour',
+			'Onze gids was geweldig en ze gaf ons zelfs een geweldige lunchaanbeveling',
+			'De organisatie en onze gids maakten de ervaring zeer aangenaam',
+			'Veel leerzame inhoud, ik zal het zeker nog eens doen met mijn kinderen',
+			'De tour was goed georganiseerd en had precies de juiste tijdsduur',
+			'Goede gids en goede organisatie! Zal aanraden!!!',
+			'De leuke weetjes van onze gids hielden ons allemaal bezig en geïnteresseerd',
+			'De tour ging in een goed tempo en voelde niet gehaast',
+			'Onze gids Maria wist plekken te bemachtigen voor ons beste uitkijkpunt',
+			'Onze gids heeft ons bezoek meer verrijkt dan we zelf hadden kunnen doen',
+			'',
+			'',
+			'',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout gebruikt cookies om je een betere gebruikerservaring te bieden.',

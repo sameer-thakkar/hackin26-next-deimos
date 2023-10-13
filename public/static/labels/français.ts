@@ -1934,6 +1934,39 @@ export const FR = {
 		HEADOUT_GALLERY: 'Galerie Headout',
 		GUEST_SNAPSHOTS: 'Clichés des client·es',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP_ALT: 'Économisez {0} et faites-vous accompagner par un guide',
+		LEVEL_UP: 'Apprenez-en plus avec un·e guide pour {0}',
+		DETAIL: 'Une visite guidée est le meilleur moyen de découvrir cette destination. Nos guides expert·es sont vos partenaires locaux : ils partagent avec vous histoires, secrets et conseils.',
+		CTA: {
+			SKIP: 'Je passe',
+			PROCEED: 'Procéder',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED:
+				'Veuillez sélectionner une langue pour continuer.',
+			TIME_NOT_SELECTED:
+				'Veuillez sélectionner une heure de début pour continuer.',
+			DATE_CHANGED_AUTOMATICALLY: 'La date a été mise à jour à {0}',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Avis de nos visiteurs',
+		GUIDED_TOUR_REVIEWS: [
+			'Notre guide Angela était formidable et connaissait parfaitement les lieux',
+			'Le guide était très heureux de répondre aux questions concernant la visite',
+			'Notre guide était formidable et nous a même recommandé un excellent déjeuner!',
+			"L'organisation et notre guide ont rendu l'expérience très agréable",
+			'Beaucoup de contenu éducatif, je le referai sûrement avec mes enfants',
+			"La visite a été bien organisée et a duré le temps qu'il fallait",
+			'Bon guide et bonne organisation! A recommander!!!',
+			'Notre guide, Maria, a réussi à nous trouver les meilleurs points de vue',
+			'Visite détaillée et émouvante menée par un guide passionné',
+			"Jeff nous a montré des aspects du lieu que nous n'aurions pas vus autrement",
+			'',
+			'',
+			'',
+			'',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout utilise des cookies pour améliorer votre visite du site Web.',

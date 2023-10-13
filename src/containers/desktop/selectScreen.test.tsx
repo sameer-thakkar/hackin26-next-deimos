@@ -16,6 +16,10 @@ jest.mock('Utils/calendarUtils', () => ({
 }));
 jest.mock('Components/common/bookPageBanner', () => () => 'PAGE BANNER');
 jest.mock('Containers/common/tourWrapper', () => () => 'Tour Wrapper');
+jest.mock(
+	'Components/desktop/GuidedTourPopup/index.tsx',
+	() => () => 'Guided Tour Popup',
+);
 
 describe('Desktop >> SelectScreen', () => {
 	it('should successfully render the component', () => {

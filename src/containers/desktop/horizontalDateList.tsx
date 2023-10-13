@@ -240,7 +240,6 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 			comparisonTableProductInfo: { cityCode },
 		} = this.props;
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
-		// @ts-expect-error TS(2345): Argument of type '{ flowType: string; tgid: string... Remove this comment to see the full error message
 		trackDateSelected({
 			flowType: 'Comparison Table',
 			tgid: id,

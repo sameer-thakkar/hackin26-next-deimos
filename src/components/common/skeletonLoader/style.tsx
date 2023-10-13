@@ -17,6 +17,7 @@ export const SkeletonLoaderWrapper = styled.div<SkeletonLoaderType>`
 	background: ${colors.GREY.F8};
 	width: ${({ width }) => width};
 	height: ${({ height }) => height};
+	margin: ${({ margin }) => margin};
 	border-radius: 0.4rem;
 	position: relative;
 	overflow: hidden;

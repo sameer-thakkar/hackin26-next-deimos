@@ -162,7 +162,6 @@ class BookButtonCardElements extends React.Component<
 			if (pricing && date && date !== prevDate) {
 				const timeZone =
 					citiesMap?.[getTourCityCode(product)]?.timeZone;
-				// @ts-expect-error TS(2345): Argument of type '{ [x: string]: any; date: any; f... Remove this comment to see the full error message
 				trackDateSelected({
 					date,
 					flowType: getAnalyticsFlowType(product),
@@ -192,7 +191,6 @@ class BookButtonCardElements extends React.Component<
 		// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 		const { citiesMap, product, mbName } = this.props;
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
-		// @ts-expect-error TS(2345): Argument of type '{ [x: string]: any; tourId: any;... Remove this comment to see the full error message
 		trackDateSelected({
 			// flowType,
 			tourId,

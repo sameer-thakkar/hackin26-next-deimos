@@ -1908,6 +1908,38 @@ export const DE = {
 		HEADOUT_GALLERY: 'Headout Galerie',
 		GUEST_SNAPSHOTS: 'Fotos von Gästen',
 	},
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP: 'Mehr mit einem Guide für {0} extra erleben',
+		LEVEL_UP_ALT: 'Sparen Sie {0} und nehmen Sie einen Führer mit',
+		DETAIL: 'Mit geführten Touren machen Sie das Beste aus Ihrer Reise. Unsere fachkundigen Reiseleiter sind Ihre Freunde vor Ort und verraten Ihnen Geschichten, Insidertipps und Reiseempfehlungen.',
+		CTA: {
+			SKIP: 'Ich überspringe',
+			PROCEED: 'Fortfahren',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED:
+				'Zum Fortfahren bitte eine Sprache auswählen.',
+			TIME_NOT_SELECTED: 'Zum Fortfahren bitte eine Startzeit auswählen.',
+			DATE_CHANGED_AUTOMATICALLY: 'Das Datum wurde auf {0} aktualisiert',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Das sagen Reisende',
+		GUIDED_TOUR_REVIEWS: [
+			'Der Reiseleiter war sehr froh, Fragen über die Tour zu beantworten',
+			'Die Organisation und unser Führer machten die Erfahrung sehr angenehm',
+			'Die Tour war gut organisiert und hatte auch genau die richtige Dauer',
+			'Gute Führung und gute Organisation! Werde ich weiterempfehlen!!!',
+			'Die Tour verlief in einem guten Tempo und fühlte sich nicht gehetzt an',
+			'Unsere Führerin Maria konnte uns die besten Aussichtspunkte besorgen',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+			'',
+		],
+	},
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout verwendet Cookies, um Ihnen eine bessere Nutzererfahrung zu bieten.',

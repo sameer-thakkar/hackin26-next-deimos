@@ -681,7 +681,7 @@ const RegularCalendar = ({
 		? getDistinctTimes(availabilities, { date: selectedDate }, true)
 				?.length > 1
 		: undefined;
-	const { selectedTime } = booking;
+	const { selectedTime } = booking ?? {};
 
 	if (!currVisibleMonth)
 		return (

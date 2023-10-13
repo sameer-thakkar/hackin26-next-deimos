@@ -389,3 +389,11 @@ export const countNoOfDaysFromToday = (targetDate: string) => {
 	//this includes the present day & excludes the targetDate
 	return dayjs(targetDate, 'YYYY-MM-DD').diff(currentDate, 'day');
 };
+
+export const getDateWeekRange = (selectedDate: string) => ({
+	fromDate: dayjs(selectedDate).subtract(6, 'day').format('YYYY-MM-DD'),
+	toDate: dayjs(selectedDate).add(6, 'day').format('YYYY-MM-DD'),
+});
+
+export const countNoOfDaysFromDate = (date1: string, date2: string) =>
+	dayjs(date1, 'YYYY-MM-DD').diff(dayjs(date2).format('YYYY-MM-DD'), 'day');

@@ -1326,7 +1326,7 @@ export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
 
 export const NOTIFY_TOAST_TYPES = {
 	SUCCESS: 'success',
-	WARN: 'warn',
+	WARN: 'warning',
 	ERROR: 'error',
 };
 
@@ -2216,6 +2216,218 @@ export const IMG_TGID = '4445';
 export const IMG_BILINK_CODE =
 	'JTdCJTIydCUyMiUzQSUyMkdldCUyMDMwJTI1JTIwT2ZmJTIwb24lMjBZb3VyJTIwRmlyc3QlMjBQdXJjaGFzZSUyMGF0JTIwSGVhZG91dCUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBQcm9tbyUyMENvZGUlMjBXRUxDT01FMzAlMjB1cG9uJTIwQ2hlY2tvdXQuJTIwSHVycnklMkMlMjBMaW1pdGVkJTIwVGltZSUyME9mZmVyLiUyMiUyQyUyMnR5cGUlMjIlM0ElMjJQUk9NT19NQU5VQUwlMjIlMkMlMjJjJTIyJTNBJTIyV0VMQ09NRTMwJTIyJTJDJTIyd2lsZENhcmQlMjIlM0ElMjJEQUlMWSUyMiU3RA==';
 
+export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
+	string,
+	{
+		guided_tour_id: string;
+		ticket_variant_id: number[];
+		ticket_tid: number[];
+		image_url?: string;
+		guided_tour_variant_name?: string;
+	}
+> = {
+	'12045': {
+		guided_tour_id: '15140',
+		ticket_variant_id: [23017, 28431],
+		ticket_tid: [23110, 22980],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/9ffb37c4142bcf2e2e1d76934bad3511--2215140-athens-guided-tour-of-the-acropolis-with-skip-the-line-entry-09.jpg',
+	},
+	'7148': {
+		guided_tour_id: '3075',
+		ticket_variant_id: [33626, 46056],
+		ticket_tid: [33599, 45899],
+	},
+	'6732': {
+		guided_tour_id: '9379',
+		ticket_variant_id: [19147],
+		ticket_tid: [17521],
+	},
+	'8869': {
+		guided_tour_id: '10988',
+		ticket_variant_id: [15975],
+		ticket_tid: [15975],
+	},
+	'7563': {
+		guided_tour_id: '6705',
+		ticket_variant_id: [13770],
+		ticket_tid: [13770],
+	},
+	'3586': {
+		guided_tour_id: '4082',
+		ticket_variant_id: [27714, 27715, 45737],
+		ticket_tid: [27784, 27785, 43065],
+	},
+	'10403': {
+		guided_tour_id: '10410',
+		ticket_variant_id: [19276, 19277],
+		ticket_tid: [19316, 19317],
+	},
+	'11290': {
+		guided_tour_id: '11291',
+		ticket_variant_id: [21324, 21325],
+		ticket_tid: [21401, 21402],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/21403/TOUR-IMAGE/52b66298-ebf9-46b5-b7c5-370b39db525e-11291-milan-direct-access-to-duomo-cathedral---rooftop-guided-tour-01.jpg',
+	},
+	'15813': {
+		guided_tour_id: '11291',
+		ticket_variant_id: [29559, 29560],
+		ticket_tid: [29586, 29587],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/21403/TOUR-IMAGE/52b66298-ebf9-46b5-b7c5-370b39db525e-11291-milan-direct-access-to-duomo-cathedral---rooftop-guided-tour-01.jpg',
+	},
+	'15817': {
+		guided_tour_id: '11291',
+		ticket_variant_id: [29566],
+		ticket_tid: [29593],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/21403/TOUR-IMAGE/52b66298-ebf9-46b5-b7c5-370b39db525e-11291-milan-direct-access-to-duomo-cathedral---rooftop-guided-tour-01.jpg',
+	},
+	'15814': {
+		guided_tour_id: '11291',
+		ticket_variant_id: [29563],
+		ticket_tid: [29590],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/21403/TOUR-IMAGE/52b66298-ebf9-46b5-b7c5-370b39db525e-11291-milan-direct-access-to-duomo-cathedral---rooftop-guided-tour-01.jpg',
+	},
+	'15815': {
+		guided_tour_id: '11291',
+		ticket_variant_id: [29564],
+		ticket_tid: [29591],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/21403/TOUR-IMAGE/52b66298-ebf9-46b5-b7c5-370b39db525e-11291-milan-direct-access-to-duomo-cathedral---rooftop-guided-tour-01.jpg',
+	},
+	'20027': {
+		guided_tour_id: '19130',
+		ticket_variant_id: [39401, 39581],
+		ticket_tid: [39382, 36333],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/83a6c2117449bfc5ec78479178702f37-19130-sintra--quinta-da-regaleira-guided-tour--ticket-included-01.jpg',
+	},
+	'18839': {
+		guided_tour_id: '19130',
+		ticket_variant_id: [36346],
+		ticket_tid: [36333],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/83a6c2117449bfc5ec78479178702f37-19130-sintra--quinta-da-regaleira-guided-tour--ticket-included-01.jpg',
+	},
+	'7632': {
+		guided_tour_id: '7713',
+		ticket_variant_id: [21898, 13876],
+		ticket_tid: [21989, 13876],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/83312f35c00065d0eb562ecfd3c65128-7713-florence-guided-tour-of-uffizi-gallery-with-priority-access-06.jpg',
+	},
+	'7600': {
+		guided_tour_id: '7604',
+		ticket_variant_id: [19495, 13827],
+		ticket_tid: [22829, 13827],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/1ddacd9922f275c4d3857ad02e2bddef-22693-florence-accademia-gallery-guided-tour-in-florence-01.jpg',
+	},
+	'13091': {
+		guided_tour_id: '19557',
+		ticket_variant_id: [25140, 49213, 44659],
+		ticket_tid: [25224, 48852, 36582],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/67d6e97248c0db496b9bc389ef2dfe5e-19557-rome-castel-sant-angelo-tour-with-fast-track-access---drinks-on-the-terrace-01.jpg',
+	},
+	'3878': {
+		guided_tour_id: '9070',
+		ticket_variant_id: [5944, 27866],
+		ticket_tid: [5944, 20165],
+	},
+	'11979': {
+		guided_tour_id: '13477',
+		ticket_variant_id: [37232, 47003],
+		ticket_tid: [37219, 46705],
+	},
+	'11698': {
+		guided_tour_id: '10109',
+		ticket_variant_id: [22112, 25299],
+		ticket_tid: [22195, 25376],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/bc7142dd9f0ea7f05e2bd895d0c8fa4a-11698-Skip-the-LineTicketstoSevilleCathedralandGiralda---002.jpg',
+	},
+	'21703': {
+		guided_tour_id: '8581',
+		ticket_variant_id: [44731, 42642],
+		ticket_tid: [33594, 42582],
+	},
+	'8586': {
+		guided_tour_id: '9769',
+		ticket_variant_id: [15364],
+		ticket_tid: [15364],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/2a5d3a5f4bbff313275c8d06ea831b24-8586-venice-museum-pass-and-doge-palace-tickets-01.jpg',
+	},
+	'8905': {
+		guided_tour_id: '15284',
+		ticket_variant_id: [17883, 32063],
+		ticket_tid: [17911, 32047],
+	},
+	'7641': {
+		guided_tour_id: '21882',
+		ticket_variant_id: [13890, 45975],
+		ticket_tid: [13890, 45818],
+	},
+	'13473': {
+		guided_tour_id: '13472',
+		ticket_variant_id: [25752],
+		ticket_tid: [25826],
+	},
+	'8870': {
+		guided_tour_id: '14304',
+		ticket_variant_id: [15976],
+		ticket_tid: [15976],
+	},
+	'11353': {
+		guided_tour_id: '10651',
+		ticket_variant_id: [21447, 34745],
+		ticket_tid: [21528, 34713],
+	},
+	'23493': {
+		guided_tour_id: '10651',
+		ticket_variant_id: [46313],
+		ticket_tid: [46155],
+	},
+	'7986': {
+		guided_tour_id: '15563',
+		ticket_variant_id: [14589],
+		ticket_tid: [14589],
+	},
+	'11978': {
+		guided_tour_id: '13478',
+		ticket_variant_id: [22877],
+		ticket_tid: [22975],
+		guided_tour_variant_name: 'hello',
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/aaa31c29f09d6e13a93b4a1e9aa4c992-1231234.jpg',
+	},
+	'13262': {
+		guided_tour_id: '13265',
+		ticket_variant_id: [25416, 28418],
+		ticket_tid: [25492, 28489],
+	},
+	'10996': {
+		guided_tour_id: '11701',
+		ticket_variant_id: [20553],
+		ticket_tid: [20641],
+	},
+	'13592': {
+		guided_tour_id: '16964',
+		ticket_variant_id: [25911],
+		ticket_tid: [25989],
+	},
+	'13486': {
+		guided_tour_id: '15402',
+		ticket_variant_id: [25772, 28979],
+		ticket_tid: [25846, 28813],
+		image_url:
+			'https://cdn-imgix.headout.com/tour/25846/TOUR-IMAGE/988fbb98-3094-4c48-9ceb-2304d3170418-13486-rome-skip-the-line-tickets-to-pantheon---audioguide-01.jpg',
+	},
+};
 export const GDPR_COUNTRY_CODES = [
 	'AT',
 	'BE',

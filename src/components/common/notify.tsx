@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { WarningSvg } from 'Assets/svg/checkout/WarningSvg';
+import { InfoIcon } from 'Assets/svg/infoIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
@@ -79,15 +80,15 @@ const ToastNotification = styled.div`
 	}
 
 	&.warning {
-		background: #f5e273;
+		background: ${colors.FADED_PALE};
 
 		span {
-			color: #333333;
+			color: ${colors.GREY_DS.G2};
 		}
 	}
 
 	.warning-icon {
-		margin-right: 1.2rem;
+		margin-right: 1rem;
 	}
 
 	.close-icon {
@@ -142,10 +143,12 @@ class Toast extends React.Component<ToastProps, ToastState> {
 				{type === 'error' && PlatformUtils.isDesktop() && (
 					<WarningSvg className='warning-icon' />
 				)}
+				{type === 'warning' && <InfoIcon className='warning-icon' />}
 				<LSpan>{text}</LSpan>
-				{type === 'error' && PlatformUtils.isDesktop() && (
-					<CloseIcon className='close-icon' onClick={this.hide} />
-				)}
+				{(type === 'error' || type === 'warning') &&
+					PlatformUtils.isDesktop() && (
+						<CloseIcon className='close-icon' onClick={this.hide} />
+					)}
 			</ToastNotification>
 		);
 	}
@@ -172,6 +175,11 @@ const show = (text, type, timeout = defaultTimeout) => {
 			trackEvent({
 				eventName: 'Error Viewed',
 				'Error Message': text,
+			});
+		} else if (type === 'warning') {
+			trackEvent({
+				eventName: 'Warning Viewed',
+				'Warn Message': text,
 			});
 		}
 		toast.displayToast(text, type, timeout);

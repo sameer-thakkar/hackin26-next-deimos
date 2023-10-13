@@ -39,13 +39,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
-const TourItemWrapper = styled.div`
+export const TourItemWrapper = styled.div<{ hideBody: boolean }>`
 	padding: 1.6rem;
 	position: relative;
 	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
 	border-radius: 0.8rem;
-	display: grid;
-	grid-template-rows: 1fr var(--tour-card-height, auto);
+	${({ hideBody }) =>
+		hideBody
+			? 'display: flex; flex-direction: column'
+			: 'display: grid; grid-template-rows:1fr var(--tour-card-height, auto)'};
 	grid-row-gap: 1.6rem;
 	align-content: start;
 	&.default-auto-height {
@@ -53,7 +55,7 @@ const TourItemWrapper = styled.div`
 	}
 `;
 
-const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
+export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 	${({ isAvailable }) => (isAvailable ? `` : `filter: grayscale(1);`)};
 	.tour-scratch-price {
 		color: ${colors.GREY_DS.G3};
@@ -82,7 +84,7 @@ const SoldoutText = styled.div`
 	margin-bottom: -0.4rem;
 `;
 
-const ClosestAvailableCTA = styled.div`
+const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	cursor: pointer;
 	display: grid;
 	grid-template-columns: auto auto;
@@ -90,6 +92,8 @@ const ClosestAvailableCTA = styled.div`
 	align-items: center;
 	justify-content: left;
 	color: ${colors.PEACHY_ORANGE};
+	margin: ${({ $isInTitle }) => $isInTitle && '0.8rem 0 0'};
+	text-decoration-line: ${({ $isInTitle }) => $isInTitle && 'underline'};
 	svg {
 		height: 1.6rem;
 		width: 1.6rem;
@@ -99,10 +103,11 @@ const ClosestAvailableCTA = styled.div`
 	}
 `;
 
-const CardHead = styled.div`
+export const CardHead = styled.div<{ hideBody: boolean }>`
 	display: grid;
 	grid-row-gap: 1.6rem;
 	grid-template-rows: auto auto 1fr;
+	flex-grow: ${({ hideBody }) => hideBody && 1};
 `;
 
 const PriceCTAWrapper = styled.div`
@@ -117,6 +122,41 @@ const Body = styled.div`
 	align-items: start;
 	height: max-content;
 `;
+
+type INextAvailableBoosterProps = {
+	handleNonAvailableTour: () => void;
+	closestAvailable: any;
+	isInTitle?: boolean;
+};
+
+const NextAvailableBooster = ({
+	handleNonAvailableTour,
+	closestAvailable,
+	isInTitle,
+}: INextAvailableBoosterProps) => (
+	<ClosestAvailableCTA
+		$isInTitle={isInTitle}
+		onClick={handleNonAvailableTour}
+	>
+		<InfoIcon />
+		<TextBlock
+			as='span'
+			color={colors.PEACHY_ORANGE}
+			className='block'
+			typeSetLabel={
+				isInTitle
+					? TYPE_LABELS.UI_LABEL_SMALL
+					: TYPE_LABELS.UI_LABEL_SMALL_HEAVY
+			}
+		>
+			{`${
+				closestAvailable?.isFutureDate
+					? strings.NEXT_AVAILABLE
+					: strings.PREV_AVAILABLE
+			} ${closestAvailable?.closestAvailableDate}`}
+		</TextBlock>
+	</ClosestAvailableCTA>
+);
 
 const TourItemElements = ({
 	id,
@@ -140,6 +180,11 @@ const TourItemElements = ({
 	product,
 	index,
 	lang,
+	hideVariantDetails = false,
+	preventScroll = false,
+	isInGuidedTourPopup = false,
+	variantName,
+	fetchInventory = true,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
@@ -193,7 +238,9 @@ const TourItemElements = ({
 	useEffect(() => {
 		if (!isVisibilityTracked && isOnScreen) {
 			trackEvent({
-				eventName: 'Tour Card Visible',
+				eventName: isInGuidedTourPopup
+					? 'Select Page Popup Variant Card Visible'
+					: 'Tour Card Visible',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
@@ -228,7 +275,9 @@ const TourItemElements = ({
 			});
 
 			trackEvent({
-				eventName: 'Variant Card Clicked',
+				eventName: isInGuidedTourPopup
+					? 'Select Page Popup Variant Selected'
+					: 'Variant Card Clicked',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
@@ -251,18 +300,26 @@ const TourItemElements = ({
 			tourGroupId: id,
 		});
 
-		onClosestAvailableClick();
+		onClosestAvailableClick({
+			dateSelected: closestAvailableStrDate,
+			prevDate: closestAvailableStrDate,
+		});
 
 		if (selectedDate !== closestAvailableStrDate) {
 			setClosestAvailableDate({ id, date: closestAvailableStrDate });
 		}
-		scrollToTop();
+		if (!preventScroll) scrollToTop();
 	};
 
 	const dispatch = useDispatch();
 
 	useLayoutEffect(() => {
-		if (showClosestAvailable && closestAvailable && !inventory) {
+		if (
+			fetchInventory &&
+			showClosestAvailable &&
+			closestAvailable &&
+			!inventory
+		) {
 			dispatch(
 				fetchPricingForRange({
 					productId: id,
@@ -278,19 +335,36 @@ const TourItemElements = ({
 	}, [showClosestAvailable, closestAvailable, inventory]);
 
 	return (
-		<TourItemWrapper ref={tourItemRef}>
-			<CardHead>
+		<TourItemWrapper hideBody={hideVariantDetails} ref={tourItemRef}>
+			<CardHead hideBody={hideVariantDetails}>
 				<TextBlock
 					as='h3'
 					className='block'
-					typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+					typeSetLabel={
+						hideVariantDetails
+							? TYPE_LABELS.HEADING_PRODUCT_CARD
+							: TYPE_LABELS.HEADING_SMALL
+					}
 				>
-					{name}
+					{variantName ? variantName : name}
+					<Conditional
+						if={hideVariantDetails && showClosestAvailable}
+					>
+						<NextAvailableBooster
+							handleNonAvailableTour={handleNonAvailableTour}
+							closestAvailable={closestAvailable}
+							isInTitle={hideVariantDetails}
+						/>
+					</Conditional>
 				</TextBlock>
-
-				<div className='descriptors'>
-					<TourSchedule tour={tour} inventory={scheduleInventory} />
-				</div>
+				<Conditional if={!isInGuidedTourPopup}>
+					<div className='descriptors'>
+						<TourSchedule
+							tour={tour}
+							inventory={scheduleInventory}
+						/>
+					</div>
+				</Conditional>
 
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>
@@ -335,36 +409,27 @@ const TourItemElements = ({
 							aria-label='Select'
 							aria-disabled={!isAvailable}
 							aria-pressed={isSelected}
+							width={isInGuidedTourPopup ? '22rem' : undefined}
 						/>
 					</ButtonWrapper>
 				</PriceCTAWrapper>
 			</CardHead>
-			<Body ref={contentRef}>
-				<Conditional if={showClosestAvailable}>
-					<ClosestAvailableCTA onClick={handleNonAvailableTour}>
-						<InfoIcon />
-						<TextBlock
-							as='span'
-							color={colors.PEACHY_ORANGE}
-							className='block'
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL_HEAVY}
-						>
-							{`${
-								closestAvailable?.isFutureDate
-									? strings.NEXT_AVAILABLE
-									: strings.PREV_AVAILABLE
-							} ${closestAvailable?.closestAvailableDate}`}
-						</TextBlock>
-					</ClosestAvailableCTA>
-				</Conditional>
-
-				<Conditional if={finalVariantInfo}>
-					<ReactMarkdownRenderer
-						markdown={finalVariantInfo}
-						hasTopBorder
-					/>
-				</Conditional>
-			</Body>
+			<Conditional if={!hideVariantDetails}>
+				<Body ref={contentRef}>
+					<Conditional if={showClosestAvailable}>
+						<NextAvailableBooster
+							handleNonAvailableTour={handleNonAvailableTour}
+							closestAvailable={closestAvailable}
+						/>
+					</Conditional>
+					<Conditional if={finalVariantInfo}>
+						<ReactMarkdownRenderer
+							markdown={finalVariantInfo}
+							hasTopBorder
+						/>
+					</Conditional>
+				</Body>
+			</Conditional>
 		</TourItemWrapper>
 	);
 };
@@ -388,7 +453,8 @@ TourItemElements.propTypes = {
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
+	const selectedVariantId =
+		ownProps.selectedVariantId ?? getSelectedVariantId(state, ownProps.id);
 	const pricing = getPricing(state, ownProps.id);
 	const product = getProduct(state, ownProps.id);
 	const tourOrdering = getTourOrdering(state, ownProps.id);

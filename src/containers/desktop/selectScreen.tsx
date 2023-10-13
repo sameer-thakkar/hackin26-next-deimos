@@ -1,9 +1,10 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useRef, useState } from 'react';
+import { connect, useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import { setCookie } from 'nookies';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
@@ -17,14 +18,23 @@ import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
+import {
+	GuidedTourPopup,
+	GuidedTourPopupLoader,
+} from 'Components/desktop/GuidedTourPopup';
 import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
-import { trackPageLoaded } from 'Utils/analytics';
+import {
+	trackDateSelected,
+	trackEvent,
+	trackPageLoaded,
+} from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
@@ -36,14 +46,19 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { isCalendarDataAvailable } from 'Utils/calendarUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { getCookie } from 'Utils/cookieUtils';
+import { getDateWeekRange } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getAvailableInventory } from 'Utils/pricingUtils';
+import {
+	getAvailableInventory,
+	getPriceOfSelectedTour,
+} from 'Utils/pricingUtils';
 import {
 	getBookPageInstructions,
 	getFirstAvailableTour,
@@ -56,6 +71,7 @@ import {
 	getCurrentLanguageCode,
 	getDomainConfig,
 	getHost,
+	getIsProductFetching,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
@@ -63,10 +79,14 @@ import {
 	getSelectedTourId,
 } from 'Utils/stateUtils';
 import { getVariantList } from 'Utils/tourUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, removePageQuery } from 'Utils/urlUtils';
 
+import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { fetchPricingForRange } from 'Thunks/pricing';
+import { fetchProduct } from 'Thunks/product';
 import {
+	resetBookingStore,
 	setBookingDate,
 	setBookingSlot,
 	setBookingTime,
@@ -74,13 +94,18 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	GUIDED_TOUR_UPGRADE_MAPPING,
+	HSID_DEFAULT_VALUE,
+	NOTIFY_TOAST_TYPES,
 	PAGE_TYPE,
+	TIME,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -257,29 +282,58 @@ const SelectScreen = ({
 	isOpenDated,
 	onFetchCheckoutMetadata,
 }: SelectScreenProps) => {
+	const dispatch = useDispatch();
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
-	const { couponCode } = router.query;
-	const [isExitIntentPopupOpen, toggleExitIntentPopup] =
-		React.useState(false);
-	const [showDateChangeBanner, toggleDateChangeBanner] =
-		React.useState(false);
-	const [isExperimentTracked, setExperimentTracked] = React.useState(false);
-	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
-	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = React.useState(false);
-	const [isFirstRender, setIsFirstRender] = React.useState(true);
+	const { couponCode, wasGuidedTourPopupOpen } = router.query;
+	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
+	const [showDateChangeBanner, toggleDateChangeBanner] = useState(false);
+	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
+	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
+	const [isFirstRender, setIsFirstRender] = useState(true);
 
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
-		React.useState(false);
-	const [pageLoadTracked, setPageLoaded] = React.useState(false);
-	const [dateUpdated, setDateUpdated] = React.useState(false);
-	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
-	// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-	const pillRef = React.createRef(null);
+		useState(false);
+	const [pageLoadTracked, setPageLoaded] = useState(false);
+	const [dateUpdated, setDateUpdated] = useState(false);
+	const [showGuidedTourPopup, setShowGuidedTourPopup] = useState(
+		wasGuidedTourPopupOpen,
+	);
+	const [guidedTourExpVariant, setGuidedTourExpVariant] = useState<any>();
+	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
+	const pillRef = useRef<HTMLDivElement>(null);
 
 	const isLtt = isLttShow(host);
 
-	React.useEffect(() => {
+	const isGuidedTourDetailsFetching = useSelector(
+		state =>
+			id &&
+			GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''] &&
+			(getIsProductFetching(
+				state,
+				GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''].guided_tour_id,
+			) ||
+				!isCalendarDataAvailable({
+					state,
+					id: GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''].guided_tour_id,
+				})),
+	);
+	const guidedTourInventoryData = useSelector(
+		state =>
+			!isGuidedTourDetailsFetching &&
+			id &&
+			getCalendarInventories(
+				state,
+				GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id,
+			),
+	);
+	const guidedTourBookingObject = useSelector(
+		state =>
+			id &&
+			getBooking(state, GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id),
+	);
+
+	useEffect(() => {
 		if (isOpenDated) {
 			const checkoutMetadataRequestObject =
 				getCheckoutMetadataRequestObject({
@@ -290,28 +344,52 @@ const SelectScreen = ({
 		}
 	}, [isOpenDated, selectedVariantId]);
 
-	React.useEffect(() => {
-		if (
-			hsid === '' ||
-			!isWhitelabel({ host }) ||
-			product?.flowType !== BOOKING_FLOW_TYPE.NORMAL ||
-			isExperimentTracked
-		)
-			return;
-
-		if (!isExperimentTracked) {
-			setExperimentTracked(true);
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				hsid,
-				true,
-			);
-		}
-	}, [hsid]);
-
-	React.useEffect(() => {
+	useEffect(() => {
 		if (isLtt) changeBookingDate({ id, date: null });
 	}, []);
+
+	useEffect(() => {
+		if (!showGuidedTourPopup || isGuidedTourDetailsFetching || !id) return;
+		const sameDateAvailableForGuidedTour =
+			guidedTourInventoryData?.sortedInventoryDates?.includes(
+				selectedDate,
+			);
+		const guideTourFirstAvailableDate =
+			guidedTourInventoryData.sortedInventoryDates?.[0];
+		const guidedTourDate = sameDateAvailableForGuidedTour
+			? selectedDate
+			: guideTourFirstAvailableDate;
+		trackDateSelected({
+			eventName: 'Select Page Popup Date Selected',
+			tgid: id,
+			date: guidedTourDate,
+			isDefaultDate: true,
+		});
+		dispatch(
+			setBookingDate({
+				id: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
+				date: guidedTourDate,
+			}),
+		);
+		const dateRange = getDateWeekRange(guidedTourDate);
+		dispatch(
+			fetchPricingForRange({
+				productId: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
+				lang: languageCode,
+				selectedDate,
+				...dateRange,
+			}),
+		);
+		if (!sameDateAvailableForGuidedTour)
+			notify.show(
+				strings.formatString(
+					strings.GUIDED_TOUR_POPUP.ERROR.DATE_CHANGED_AUTOMATICALLY,
+					dayjs(guideTourFirstAvailableDate).format('MMM D, YYYY'),
+				),
+				NOTIFY_TOAST_TYPES.WARN,
+				3000,
+			);
+	}, [showGuidedTourPopup, isGuidedTourDetailsFetching]);
 
 	const setDefaultTour = () => {
 		const { availabilities, tourMap } = pricing;
@@ -384,11 +462,46 @@ const SelectScreen = ({
 			}
 		}
 	};
-	React.useEffect(() => {
+
+	useEffect(() => {
 		toggleHighlightTimeSelection(false);
 	}, [selectedTime]);
 
-	React.useEffect(() => {
+	useEffect(() => {
+		if (
+			!hsid ||
+			hsid === HSID_DEFAULT_VALUE ||
+			guidedTourExpVariant ||
+			!(id && GUIDED_TOUR_UPGRADE_MAPPING[id])
+		)
+			return;
+		const variant = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.GUIDED_TOUR,
+			hsid,
+			false,
+			{
+				'Experiment TGID': id,
+				'Experiment Variant ID': selectedVariantId,
+				'Guided Tour TGID':
+					GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
+			},
+		);
+		setGuidedTourExpVariant(variant);
+		if (variant === VARIANTS.TREATMENT) {
+			const guidedTourId = GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id;
+			dispatch(
+				fetchProduct({
+					id: guidedTourId,
+					lang: languageCode,
+				}),
+			);
+			dispatch(fetchCalendarInventories({ id: guidedTourId }));
+			if (!guidedTourBookingObject)
+				dispatch(resetBookingStore({ id: guidedTourId }));
+		}
+	}, [hsid, id, guidedTourExpVariant]);
+
+	useEffect(() => {
 		const { listingPrice, livePricingSupported } = product;
 		const { selectedTourId } = booking;
 
@@ -466,7 +579,7 @@ const SelectScreen = ({
 		}
 	}, [selectedTime]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		setDateUpdated(true);
 		if (typeof window !== 'undefined' && pillRef?.current) {
 			const pillEl = pillRef.current;
@@ -519,11 +632,11 @@ const SelectScreen = ({
 		}
 	}, [selectedDate, pricing]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		toggleAutoScrollTimeEl(false);
 	}, [selectedDate]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
 		setPageLoaded(true);
 		if (preSelectFirstAvailableTour) preSelectChoices();
@@ -534,7 +647,7 @@ const SelectScreen = ({
 			});
 	}, [pageLoadTracked, pricing, product]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!selectedTime) {
 			if (preSelectFirstAvailableTour) preSelectChoices();
 		}
@@ -570,10 +683,12 @@ const SelectScreen = ({
 	}
 
 	const onCheckoutClick = (
+		id: string,
 		tourId: string,
 		variantId: string,
 		selectedTime: string,
 		selectedDate: string,
+		pricing: any,
 	) => {
 		const { query, pathname, asPath } = router;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -647,11 +762,106 @@ const SelectScreen = ({
 	const closeDateChangeBanner = () => {
 		toggleDateChangeBanner(false);
 	};
+
+	const onSkipGuidedTourPopup = () => {
+		setCookie(null, 'wasGuidedTourPopupSkipped', 'true', {
+			path: '/',
+			httpOnly: false,
+			maxAge: TIME.IN_HOURS,
+		});
+		removePageQuery('wasGuidedTourPopupOpen');
+		handleNextClick(true);
+	};
+
+	const handleGuidedTourPopupClose = () => {
+		if (!id) return;
+		setShowGuidedTourPopup(false);
+		dispatch(
+			resetBookingStore({
+				id: GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.guided_tour_id,
+			}),
+		);
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SELECT_PAGE_POPUP_CLOSED,
+			[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Upgrade Popup',
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Close Button',
+			'Experiment TGID': id,
+			'Experiment Variant ID': selectedVariantId,
+			'Guided Tour TGID': GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
+		});
+		onSkipGuidedTourPopup();
+	};
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
+
+	const handleNextClick = (skippedGuidedTour?: boolean) => {
+		const tourId = hasSingleVariant ? firstTour?.id : selectedTourId;
+		const variantId = hasSingleVariant
+			? firstTour?.variantId
+			: selectedVariantId;
+		if (
+			!skippedGuidedTour &&
+			id &&
+			GUIDED_TOUR_UPGRADE_MAPPING[id] &&
+			(GUIDED_TOUR_UPGRADE_MAPPING[id].ticket_tid.includes(tourId) ||
+				GUIDED_TOUR_UPGRADE_MAPPING[id].ticket_variant_id.includes(
+					variantId,
+				))
+		) {
+			if (guidedTourExpVariant === VARIANTS.TREATMENT) {
+				setShowGuidedTourPopup(true);
+				return;
+			}
+		}
+		onCheckoutClick(
+			id ?? '',
+			tourId,
+			variantId,
+			selectedTime,
+			selectedDate,
+			pricing,
+		);
+	};
+
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
+			<Conditional
+				if={showGuidedTourPopup && isGuidedTourDetailsFetching}
+			>
+				<GuidedTourPopupLoader
+					onClose={handleGuidedTourPopupClose}
+					globalTrackingProperties={{
+						'Experiment TGID': id,
+						'Experiment Variant ID': selectedVariantId,
+						'Guided Tour TGID':
+							GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']
+								?.guided_tour_id,
+					}}
+				/>
+			</Conditional>
+			<Conditional
+				if={showGuidedTourPopup && !isGuidedTourDetailsFetching}
+			>
+				<GuidedTourPopup
+					id={GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.guided_tour_id}
+					imgUrl={GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.image_url}
+					lang={languageCode}
+					onClose={handleGuidedTourPopupClose}
+					onSkip={onSkipGuidedTourPopup}
+					onCheckoutClick={onCheckoutClick}
+					ticketTgid={id}
+					ticketVariantId={selectedVariantId}
+					selectedTicketPrice={
+						getPriceOfSelectedTour({
+							pricing,
+							selectedDate,
+							selectedTime,
+							selectedTour: selectedTourId,
+						})?.price
+					}
+				/>
+			</Conditional>
 			<SelectScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
 				showPromoBanner={showPromoBanner}
@@ -725,7 +935,6 @@ const SelectScreen = ({
 
 								<Conditional if={dateUpdated}>
 									<Pill
-										// @ts-expect-error TS(2769): No overload matches this call.
 										ref={pillRef}
 										className='pointing-finger'
 									>
@@ -795,15 +1004,10 @@ const SelectScreen = ({
 					displaySelection={
 						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
-					selectedDateFormat={'ddd, MMM DD'}
+					selectedDateFormat='ddd, MMM DD'
 					onClick={() =>
-						onCheckoutClick(
-							hasSingleVariant ? firstTour?.id : selectedTourId,
-							hasSingleVariant
-								? firstTour?.variantId
-								: selectedVariantId,
-							selectedTime,
-							selectedDate,
+						handleNextClick(
+							!!getCookie('wasGuidedTourPopupSkipped'),
 						)
 					}
 				/>

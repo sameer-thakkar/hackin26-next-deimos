@@ -227,7 +227,6 @@ class AppElements extends App<Props> {
 			const { host, location } = props;
 			const { asPath } = location;
 			window.addEventListener('error', err => {
-				// @ts-expect-error TS(2345): Argument of type '{ event: string; Domain: any; Pa... Remove this comment to see the full error message
 				trackEvent({
 					event: 'Javascript Error',
 					Domain: host,

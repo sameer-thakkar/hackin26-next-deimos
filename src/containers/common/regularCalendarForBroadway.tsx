@@ -6,7 +6,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import DateBig from 'Containers/common/dateBig';
 
-import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Components, Containers */
 import Modal from 'Components/common/modalRevamped';
@@ -34,7 +33,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const ModalWrapper = styled.div``;
 
-const CalendarWrapper = styled.div`
+export const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
 	border-radius: 0.8rem;
 	border: 1px solid ${colors.GREY['EB']};
@@ -449,6 +448,7 @@ const RegularCalendarForBroadway = ({
 				type={type}
 				inventoryListsMap={inventoryListsMap}
 				wrapperClass={wrapperClass}
+				allowPageScroll={isStaticPositioned}
 			/>
 		);
 	const getCalendarWrapper = () => (
@@ -462,24 +462,18 @@ const RegularCalendarForBroadway = ({
 			{getFootNote()}
 		</CalendarWrapper>
 	);
-	return (
-		<>
-			<Conditional if={isStaticPositioned}>
-				{getCalendarWrapper()}
-			</Conditional>
+	if (isStaticPositioned) return getCalendarWrapper();
 
-			<Conditional if={!isStaticPositioned}>
-				<ModalWrapper>
-					<Modal
-						open={true}
-						containerClassName={'calendar-modal-container'}
-						contentClassName={'calendar-content-wrapper'}
-					>
-						{getCalendarWrapper()}
-					</Modal>
-				</ModalWrapper>
-			</Conditional>
-		</>
+	return (
+		<ModalWrapper>
+			<Modal
+				open={true}
+				containerClassName={'calendar-modal-container'}
+				contentClassName={'calendar-content-wrapper'}
+			>
+				{getCalendarWrapper()}
+			</Modal>
+		</ModalWrapper>
 	);
 };
 

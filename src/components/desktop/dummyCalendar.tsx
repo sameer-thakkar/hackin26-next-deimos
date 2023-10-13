@@ -171,8 +171,13 @@ const StyledDate = styled.div`
 	}
 `;
 
-// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
-const DummyCalendar = ({ type, inventoryListsMap, wrapperClass, selfRef }) => {
+const DummyCalendar = ({
+	type,
+	inventoryListsMap,
+	wrapperClass,
+	selfRef,
+	allowPageScroll,
+}: any) => {
 	const getDateListCalendar = () => {
 		return (
 			<CalendarWrapper ref={selfRef} className={wrapperClass}>
@@ -224,6 +229,7 @@ const DummyCalendar = ({ type, inventoryListsMap, wrapperClass, selfRef }) => {
 				open={true}
 				containerClassName={'calendar-modal-container'}
 				contentClassName={'calendar-content-wrapper'}
+				allowPageScroll={allowPageScroll}
 			>
 				<CalendarContainer ref={selfRef} className={wrapperClass}>
 					<div className='calendar-content'>
@@ -281,6 +287,7 @@ const DummyCalendar = ({ type, inventoryListsMap, wrapperClass, selfRef }) => {
 				open={true}
 				containerClassName={'calendar-modal-container'}
 				contentClassName={'calendar-content-wrapper'}
+				allowPageScroll={allowPageScroll}
 			>
 				<CalendarContainer ref={selfRef} className={wrapperClass}>
 					<div className='calendar-content'>

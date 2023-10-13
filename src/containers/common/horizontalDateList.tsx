@@ -309,6 +309,15 @@ type HorizontalDateListProps = {
 	onDateChange?: (...args: any[]) => any;
 	afterDateChange?: (...args: any[]) => any;
 	onClickMoreDates?: (...args: any[]) => any;
+	trackDateChangeFunc?: ({
+		date,
+		prevDate,
+		isDefaultDate,
+	}: {
+		date: string;
+		prevDate?: string;
+		isDefaultDate: boolean;
+	}) => any;
 	onClose?: (...args: any[]) => any;
 	isCalendarOpen?: boolean;
 	cookies?: any;
@@ -469,6 +478,8 @@ class HorizontalDateList extends React.PureComponent<
 			booking,
 			pricing,
 			product,
+			selectedDate: prevDate,
+			trackDateChangeFunc,
 		} = this.props;
 		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
@@ -485,7 +496,6 @@ class HorizontalDateList extends React.PureComponent<
 					{ date: selectedDateKey },
 					true,
 				);
-				// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message
 				trackDateSelected({
 					eventName: ANALYTICS_EVENTS.QUICK_DATE_SELECTED,
 					date: selectedDateKey,
@@ -497,12 +507,16 @@ class HorizontalDateList extends React.PureComponent<
 			}
 			onSeatMapDateChange(selectedDateKey);
 		} else {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onDateChange({
+			onDateChange?.({
 				id,
 				date: selectedDateKey,
 				isComparisonTable,
 				defaultSelection,
+			});
+			trackDateChangeFunc?.({
+				date: selectedDateKey,
+				prevDate,
+				isDefaultDate: defaultSelection,
 			});
 		}
 
@@ -527,7 +541,6 @@ class HorizontalDateList extends React.PureComponent<
 		const { selectedTourId } = booking;
 		const flowType = getAnalyticsFlowType(product);
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
-		// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message
 		trackDateSelected({
 			date: dateStr,
 			leadingDays: computeDaysTillExperience(dateStr, timeZone),
