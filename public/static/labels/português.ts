@@ -1912,4 +1912,10 @@ export const PT = {
 		HEADOUT_GALLERY: 'Galeria da Headout',
 		GUEST_SNAPSHOTS: 'Fotos de visitantes',
 	},
+	COOKIE_BANNER: {
+		DESKTOP:
+			'A Headout usa cookies para aprimorar sua navegação no site, com um byte por vez.',
+		MOBILE: 'O trabalho dos cookies.',
+		LEARN_MORE: 'Saiba mais.',
+	},
 };
