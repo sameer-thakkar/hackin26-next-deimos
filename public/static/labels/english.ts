@@ -93,9 +93,9 @@ export const EN = {
 	ONLINE: 'Online',
 	LAST_ENTRY: 'last entry',
 	CLOSED: 'Closed',
-	OPERATING_HOURS: 'Operating Hours',
+	OPERATING_HOURS: 'Operating hours',
 	SELECT_SCHEDULE: 'Select Schedule',
-	OPEN_TODAY: 'Open Today: {0} - {1}',
+	OPEN_TODAY: 'Open today: {0} - {1}',
 	OPENS_ON: 'Opens on {0} {1}',
 
 	//productCard.jsx

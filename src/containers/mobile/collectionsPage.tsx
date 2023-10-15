@@ -150,7 +150,7 @@ const HeadingSection = styled.div`
 		margin-bottom: 0.6rem;
 
 		.rating-star {
-			margin-top: 0.2rem;
+			margin-top: 0.1rem;
 		}
 
 		.average-rating {
@@ -160,7 +160,6 @@ const HeadingSection = styled.div`
 		}
 
 		.ratings-count {
-			padding-top: 0.1rem;
 			color: ${colors.GREY_DS.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
@@ -374,8 +373,8 @@ const CollectionsPage = ({
 							{averageRating.toPrecision(2)}
 						</LSpan>
 						<LSpan className={'ratings-count'} aria-hidden='true'>
-							({truncateNumber(ratingsCount)}{' '}
-							{strings.RATINGS.plural})
+							({truncateNumber(ratingsCount).toLowerCase()}{' '}
+							{strings.RATINGS.plural.toLowerCase()})
 						</LSpan>
 						<span className={'sr-only'}>
 							Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}

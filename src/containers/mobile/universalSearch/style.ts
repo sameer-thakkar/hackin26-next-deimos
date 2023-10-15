@@ -51,6 +51,7 @@ export const SearchInputContainer = styled.div`
 		height: 100%;
 		margin-left: 0.8rem;
 		color: ${colors.GREY['44']};
+		background-color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 		&::placeholder {

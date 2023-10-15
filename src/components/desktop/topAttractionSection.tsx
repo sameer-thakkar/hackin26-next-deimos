@@ -44,7 +44,7 @@ const SectionContainer = styled.div`
 	max-width: 120em;
 	min-width: 100em;
 	margin: 0 auto;
-	padding: 6.4rem 0 3.2rem;
+	padding: 4.2rem 0 2rem;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -89,6 +89,7 @@ const TopAttractionSection = ({
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
 			<TopAttractionSectionWrapper
+				className='top-attracions-section-wrapper'
 				$hasTransparentBackground={hasTransparentBackground}
 			>
 				<SectionContainer className='top-attracions-section-container'>

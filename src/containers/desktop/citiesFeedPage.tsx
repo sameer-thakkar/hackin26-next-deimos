@@ -82,6 +82,16 @@ const PersonaAffinityEntryBox = dynamic(
 		),
 );
 
+const CityPageContainer = styled.div`
+	.top-experiences-container {
+		margin-bottom: 3rem;
+	}
+
+	.top-attracions-section-wrapper {
+		margin-top: 0;
+	}
+`;
+
 export const SectionHeaderRightContainer = styled.div`
 	display: flex;
 	align-items: center;
@@ -196,7 +206,7 @@ const CitiesPageElements = ({
 	}/tours/${getWebPathString(cityCode)}`;
 
 	return (
-		<div className='feed-wrapper'>
+		<CityPageContainer className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
 			<div className='feed-page-wrapper'>
 				<BannerCarousel cityDisplayName={cityDisplayName} />
@@ -220,7 +230,7 @@ const CitiesPageElements = ({
 						title={strings.CTP_CFP_RECENTLY_CHECKED}
 					/>
 					{availableRecommendedProductIds?.length > 0 ? (
-						<div className='core-column-container'>
+						<div className='core-column-container top-experiences-container'>
 							<FeedSectionHeader
 								headingType={'h2'}
 								title={strings.formatString(
@@ -361,7 +371,7 @@ const CitiesPageElements = ({
 				<DownloadAppSection isMid={true} />
 				<WishlistModal />
 			</div>
-		</div>
+		</CityPageContainer>
 	);
 };
 

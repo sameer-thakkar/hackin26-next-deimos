@@ -79,7 +79,7 @@ const StyledOHButton = styled.button`
 	text-decoration-line: underline;
 	color: ${colors.GREY_DS.G4};
 	text-align: left;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+
 	svg {
 		width: 1.6rem;
 		height: 1.6rem;
@@ -88,6 +88,11 @@ const StyledOHButton = styled.button`
 		path {
 			stroke: ${colors.GREY_DS.G4};
 		}
+	}
+
+	.open-tag {
+		margin-bottom: 0.1rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 const ModalWrapper = styled.div`
@@ -121,13 +126,13 @@ const OpenTag = ({
 	currentDaySchedule: TOperatingOpenDay;
 }) => {
 	return (
-		<>
+		<span className='open-tag'>
 			{strings.formatString(
 				strings.OPEN_TODAY,
 				getHumanReadableTime(currentDaySchedule.openingTime),
 				getHumanReadableTime(currentDaySchedule.closingTime),
 			)}
-		</>
+		</span>
 	);
 };
 

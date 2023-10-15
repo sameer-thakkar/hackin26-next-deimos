@@ -161,7 +161,8 @@ const HeadingSection = styled.div`
 				display: block;
 				position: absolute;
 				left: -0.8rem;
-				height: 100%;
+				top: 0.4rem;
+				height: 1.2rem;
 				border-left: 1px solid ${colors.GREY_DS.G6};
 			}
 		}
@@ -185,9 +186,8 @@ const HeadingSection = styled.div`
 			}
 
 			.ratings-count {
-				padding-top: 0.2rem;
 				color: ${colors.GREY_DS.G3};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			}
 		}
 
@@ -399,7 +399,8 @@ const CollectionsPage = ({
 					{averageRating.toPrecision(2)}
 				</LSpan>
 				<LSpan className={'ratings-count'} aria-hidden='true'>
-					({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
+					({truncateNumber(ratingsCount).toLowerCase()}{' '}
+					{strings.RATINGS.plural.toLowerCase()})
 				</LSpan>
 				<span className={'sr-only'}>
 					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
