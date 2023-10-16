@@ -581,6 +581,23 @@ const SelectScreen = ({
 	}, [selectedTime]);
 
 	useEffect(() => {
+		// select time on mount in case of singleDatedproduct or
+		// if it doesn't has multiple variants
+		const defaultInventory = getAvailableInventory(
+			{ date: selectedDate },
+			pricing,
+		);
+		if (
+			!selectedTime &&
+			defaultInventory &&
+			(isSingleDateProduct(inventoryMap) ||
+				!hasMultipleAvailableVariants(product))
+		) {
+			setDefaultTime(id, pricing, defaultInventory);
+		}
+	}, []);
+
+	React.useEffect(() => {
 		setDateUpdated(true);
 		if (typeof window !== 'undefined' && pillRef?.current) {
 			const pillEl = pillRef.current;
@@ -616,15 +633,6 @@ const SelectScreen = ({
 			if (
 				hasSingleVariantSingleTimeSlot &&
 				defaultInventory?.startTime !== selectedTime
-			) {
-				if (defaultInventory) {
-					setDefaultTime(id, pricing, defaultInventory);
-				}
-			}
-			if (
-				!selectedTime &&
-				(isSingleDateProduct(inventoryMap) ||
-					!hasMultipleAvailableVariants(product))
 			) {
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);
