@@ -2257,37 +2257,31 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '3075',
 		ticket_variant_id: [33626, 46056, 46852],
 		ticket_tid: [33599, 45899, 46563],
-		image_url: '',
 	},
 	'6732': {
 		guided_tour_id: '9379',
 		ticket_variant_id: [19147],
 		ticket_tid: [17521],
-		image_url: '',
 	},
 	'8869': {
 		guided_tour_id: '10988',
 		ticket_variant_id: [15975],
 		ticket_tid: [15975],
-		image_url: '',
 	},
 	'7563': {
 		guided_tour_id: '6705',
 		ticket_variant_id: [13770],
 		ticket_tid: [13770],
-		image_url: '',
 	},
 	'3586': {
 		guided_tour_id: '4082',
 		ticket_variant_id: [27714, 27715, 45737],
 		ticket_tid: [27784, 27785, 43065],
-		image_url: '',
 	},
 	'10403': {
 		guided_tour_id: '10410',
 		ticket_variant_id: [19276, 19277],
 		ticket_tid: [19316, 19317],
-		image_url: '',
 	},
 	'11290': {
 		guided_tour_id: '11291',
@@ -2364,7 +2358,6 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '13477',
 		ticket_variant_id: [37232, 47003],
 		ticket_tid: [37219, 46705],
-		image_url: '',
 	},
 	'11698': {
 		guided_tour_id: '10109',
@@ -2377,7 +2370,6 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '8581',
 		ticket_variant_id: [44731, 42642],
 		ticket_tid: [33594, 42582],
-		image_url: '',
 	},
 	'8586': {
 		guided_tour_id: '9769',
@@ -2390,31 +2382,26 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '15284',
 		ticket_variant_id: [17883, 32063],
 		ticket_tid: [17911, 32047],
-		image_url: '',
 	},
 	'7641': {
 		guided_tour_id: '21882',
 		ticket_variant_id: [13890, 45975],
 		ticket_tid: [13890, 45818],
-		image_url: '',
 	},
 	'13473': {
 		guided_tour_id: '13472',
 		ticket_variant_id: [25752],
 		ticket_tid: [25826],
-		image_url: '',
 	},
 	'8870': {
 		guided_tour_id: '14304',
 		ticket_variant_id: [15976],
 		ticket_tid: [15976],
-		image_url: '',
 	},
 	'11353': {
 		guided_tour_id: '10651',
 		ticket_variant_id: [21447, 34745],
 		ticket_tid: [21528, 34713],
-		image_url: '',
 	},
 	'11978': {
 		guided_tour_id: '13478',
@@ -2428,13 +2415,11 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '11701',
 		ticket_variant_id: [20553],
 		ticket_tid: [20641],
-		image_url: '',
 	},
 	'13592': {
 		guided_tour_id: '16964',
 		ticket_variant_id: [25911],
 		ticket_tid: [25989],
-		image_url: '',
 	},
 	'13486': {
 		guided_tour_id: '15402',
@@ -2454,13 +2439,11 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '7679',
 		ticket_variant_id: [5251],
 		ticket_tid: [5251],
-		image_url: '',
 	},
 	'17925': {
 		guided_tour_id: '10117',
 		ticket_variant_id: [34250],
 		ticket_tid: [34221],
-		image_url: '',
 	},
 };
 
