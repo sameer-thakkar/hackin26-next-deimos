@@ -2248,40 +2248,46 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 > = {
 	'12045': {
 		guided_tour_id: '15140',
-		ticket_variant_id: [23017, 28431],
-		ticket_tid: [23110, 22980],
+		ticket_variant_id: [23017, 28431, 46162],
+		ticket_tid: [23110, 22980, 46004],
 		image_url:
 			'https://cdn-imgix.headout.com/media/images/9ffb37c4142bcf2e2e1d76934bad3511--2215140-athens-guided-tour-of-the-acropolis-with-skip-the-line-entry-09.jpg',
 	},
 	'7148': {
 		guided_tour_id: '3075',
-		ticket_variant_id: [33626, 46056],
-		ticket_tid: [33599, 45899],
+		ticket_variant_id: [33626, 46056, 46852],
+		ticket_tid: [33599, 45899, 46563],
+		image_url: '',
 	},
 	'6732': {
 		guided_tour_id: '9379',
 		ticket_variant_id: [19147],
 		ticket_tid: [17521],
+		image_url: '',
 	},
 	'8869': {
 		guided_tour_id: '10988',
 		ticket_variant_id: [15975],
 		ticket_tid: [15975],
+		image_url: '',
 	},
 	'7563': {
 		guided_tour_id: '6705',
 		ticket_variant_id: [13770],
 		ticket_tid: [13770],
+		image_url: '',
 	},
 	'3586': {
 		guided_tour_id: '4082',
 		ticket_variant_id: [27714, 27715, 45737],
 		ticket_tid: [27784, 27785, 43065],
+		image_url: '',
 	},
 	'10403': {
 		guided_tour_id: '10410',
 		ticket_variant_id: [19276, 19277],
 		ticket_tid: [19316, 19317],
+		image_url: '',
 	},
 	'11290': {
 		guided_tour_id: '11291',
@@ -2350,18 +2356,15 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '19557',
 		ticket_variant_id: [25140, 49213, 44659],
 		ticket_tid: [25224, 48852, 36582],
+		guided_tour_variant_name: 'English Guided Tour',
 		image_url:
 			'https://cdn-imgix.headout.com/media/images/67d6e97248c0db496b9bc389ef2dfe5e-19557-rome-castel-sant-angelo-tour-with-fast-track-access---drinks-on-the-terrace-01.jpg',
-	},
-	'3878': {
-		guided_tour_id: '9070',
-		ticket_variant_id: [5944, 27866],
-		ticket_tid: [5944, 20165],
 	},
 	'11979': {
 		guided_tour_id: '13477',
 		ticket_variant_id: [37232, 47003],
 		ticket_tid: [37219, 46705],
+		image_url: '',
 	},
 	'11698': {
 		guided_tour_id: '10109',
@@ -2374,6 +2377,7 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '8581',
 		ticket_variant_id: [44731, 42642],
 		ticket_tid: [33594, 42582],
+		image_url: '',
 	},
 	'8586': {
 		guided_tour_id: '9769',
@@ -2386,59 +2390,51 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		guided_tour_id: '15284',
 		ticket_variant_id: [17883, 32063],
 		ticket_tid: [17911, 32047],
+		image_url: '',
 	},
 	'7641': {
 		guided_tour_id: '21882',
 		ticket_variant_id: [13890, 45975],
 		ticket_tid: [13890, 45818],
+		image_url: '',
 	},
 	'13473': {
 		guided_tour_id: '13472',
 		ticket_variant_id: [25752],
 		ticket_tid: [25826],
+		image_url: '',
 	},
 	'8870': {
 		guided_tour_id: '14304',
 		ticket_variant_id: [15976],
 		ticket_tid: [15976],
+		image_url: '',
 	},
 	'11353': {
 		guided_tour_id: '10651',
 		ticket_variant_id: [21447, 34745],
 		ticket_tid: [21528, 34713],
-	},
-	'23493': {
-		guided_tour_id: '10651',
-		ticket_variant_id: [46313],
-		ticket_tid: [46155],
-	},
-	'7986': {
-		guided_tour_id: '15563',
-		ticket_variant_id: [14589],
-		ticket_tid: [14589],
+		image_url: '',
 	},
 	'11978': {
 		guided_tour_id: '13478',
 		ticket_variant_id: [22877],
 		ticket_tid: [22975],
-		guided_tour_variant_name: 'hello',
+		guided_tour_variant_name: 'English Guided Tour',
 		image_url:
 			'https://cdn-imgix.headout.com/media/images/aaa31c29f09d6e13a93b4a1e9aa4c992-1231234.jpg',
-	},
-	'13262': {
-		guided_tour_id: '13265',
-		ticket_variant_id: [25416, 28418],
-		ticket_tid: [25492, 28489],
 	},
 	'10996': {
 		guided_tour_id: '11701',
 		ticket_variant_id: [20553],
 		ticket_tid: [20641],
+		image_url: '',
 	},
 	'13592': {
 		guided_tour_id: '16964',
 		ticket_variant_id: [25911],
 		ticket_tid: [25989],
+		image_url: '',
 	},
 	'13486': {
 		guided_tour_id: '15402',
@@ -2446,6 +2442,25 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 		ticket_tid: [25846, 28813],
 		image_url:
 			'https://cdn-imgix.headout.com/tour/25846/TOUR-IMAGE/988fbb98-3094-4c48-9ceb-2304d3170418-13486-rome-skip-the-line-tickets-to-pantheon---audioguide-01.jpg',
+	},
+	'7654': {
+		guided_tour_id: '6173',
+		ticket_variant_id: [28635, 13906],
+		ticket_tid: [13903, 13906],
+		image_url:
+			'https://cdn-imgix.headout.com/media/images/fee554b65b585346868911d934efbd74-7654-TicketstoVersaillesPalace---002.jpg',
+	},
+	'3394': {
+		guided_tour_id: '7679',
+		ticket_variant_id: [5251],
+		ticket_tid: [5251],
+		image_url: '',
+	},
+	'17925': {
+		guided_tour_id: '10117',
+		ticket_variant_id: [34250],
+		ticket_tid: [34221],
+		image_url: '',
 	},
 };
 

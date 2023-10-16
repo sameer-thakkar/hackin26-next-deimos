@@ -365,12 +365,13 @@ const SelectScreen = ({
 			date: guidedTourDate,
 			isDefaultDate: true,
 		});
-		dispatch(
-			setBookingDate({
-				id: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
-				date: guidedTourDate,
-			}),
-		);
+		if (!wasGuidedTourPopupOpen)
+			dispatch(
+				setBookingDate({
+					id: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
+					date: guidedTourDate,
+				}),
+			);
 		const dateRange = getDateWeekRange(guidedTourDate);
 		dispatch(
 			fetchPricingForRange({
