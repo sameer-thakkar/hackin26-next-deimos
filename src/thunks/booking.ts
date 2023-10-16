@@ -17,7 +17,7 @@ import { error as logError } from 'Utils/logUtils';
 import {
 	enableCheckoutTokenization,
 	fetchPaymentToken,
-	handle3DSRedirect,
+	handleChargeAction,
 } from 'Utils/paymentUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -94,7 +94,7 @@ const handlePostBooking =
 			});
 		const { chargeAction } = json;
 		if (chargeAction) {
-			handle3DSRedirect({ bookingRequest, chargeAction });
+			handleChargeAction({ bookingRequest, chargeAction });
 
 			return Promise.reject(`Redirect Type: ${chargeAction.actionType}`);
 		}

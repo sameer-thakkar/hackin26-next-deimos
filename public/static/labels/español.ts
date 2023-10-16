@@ -1630,6 +1630,8 @@ export const ES = {
 	DO_NOT_REFRESH: 'Por favor, no cierres ni actualices esta página.',
 	TRANSACTION_FAILED: 'La transacción ha fallado',
 	RETRY_PAYMENT: 'Reintentar el pago',
+	PAYMENT_FAILED_RETRY:
+		'Pago fallido, por favor reinténtelo o utilice otro método.',
 
 	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
 	SEE_TICKETS: 'Ver entradas',

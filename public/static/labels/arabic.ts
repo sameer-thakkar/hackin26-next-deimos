@@ -1555,6 +1555,7 @@ export const AR = {
 	DO_NOT_REFRESH: 'من فضلك لا تغلق أو تحدث هذه الصفحة.',
 	TRANSACTION_FAILED: 'فشل الاجراء',
 	RETRY_PAYMENT: 'أعد محاولة الدفع',
+	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 
 	MUST_DO_THINGS_IN_CITY: 'يجب أن تفعل أشياء في {0}',
 	SEE_TICKETS: 'مشاهدة التذاكر',

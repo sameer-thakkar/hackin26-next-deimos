@@ -1581,6 +1581,8 @@ export const NL = {
 	DO_NOT_REFRESH: 'Sluit of ververs deze pagina a.u.b. niet.',
 	TRANSACTION_FAILED: 'Transactie mislukt',
 	RETRY_PAYMENT: 'Opnieuw betalen',
+	PAYMENT_FAILED_RETRY:
+		'Betaling mislukt, probeer het opnieuw of gebruik een andere methode.',
 
 	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
 	SEE_TICKETS: 'Zie tickets',

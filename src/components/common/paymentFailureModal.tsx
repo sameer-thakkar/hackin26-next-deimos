@@ -10,14 +10,21 @@ import {
 } from '@headout/aer';
 
 import Modal from 'Components/common/modal';
+import RenderOneOf from 'Components/common/renderOneOf';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import LoaderLottie from 'Assets/lottie/loader.json';
 import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 import { trackEvent } from 'Utils/analytics';
+import { getQueryFromURLByName } from 'Utils/urlUtils';
 
-import { BOOKING_STATUS, MODAL_CLOSE_REASON } from 'Constants/constants';
+import {
+	BOOKING_STATUS,
+	MODAL_CLOSE_REASON,
+	PAYMENT_METHOD,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -25,12 +32,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from './conditional';
 
-const PaymentStatusModal = styled.div<{ isPending?: boolean }>`
+const PaymentStatusModal = styled.div<{
+	isPending?: boolean;
+	hasErrored?: boolean;
+}>`
 	.core-modal-container .core-modal-content {
 		border-radius: 1.5rem;
 		min-width: 30vw;
 		width: 30vw;
-		min-height: ${({ isPending }) => (isPending ? '30%' : '32.5%')};
+		min-height: ${({ isPending, hasErrored }) =>
+			isPending && !hasErrored ? '30%' : '0'};
 		justify-content: start;
 		padding: 1.6rem;
 		text-align: center;
@@ -120,12 +131,19 @@ const PaymentFailureModal = ({
 	bookingStatus,
 	booking,
 	setPaymentError,
+	location,
 	isMobile,
 }: any) => {
 	const { paymentError, userFields } = booking;
 	const [eventTriggered, setEventTriggered] = React.useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
-	const isBookingStatusPending = bookingStatus === BOOKING_STATUS.PENDING;
+	const redirectType = getQueryFromURLByName(
+		window?.location || location,
+		QUERY_PARAM.REDIRECT,
+	);
+	const isBookingStatusPending =
+		bookingStatus === BOOKING_STATUS.PENDING ||
+		redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING;
 
 	const [isPending, setIsPending] = React.useState(isBookingStatusPending);
 	const [isOpen, setIsOpen] = React.useState(
@@ -157,7 +175,7 @@ const PaymentFailureModal = ({
 	const closeModal = (cause: any) => {
 		const { id } = booking ?? {};
 
-		if (isPending) return;
+		if (isPending && !paymentError) return;
 
 		const closingMethods = {
 			CTA: 'CTA clicked',
@@ -181,58 +199,62 @@ const PaymentFailureModal = ({
 
 	const getModalContent = () => (
 		<div>
-			<Conditional if={isPending}>
-				<div className='loader'>
-					<Lottie
-						options={{
-							animationData: LoaderLottie,
-							renderSettings: {
-								preserveAspectRatio: 'xMidYMid slice',
-							},
-						}}
-						height={50}
-					/>
-				</div>
-				<span className='modal-heading'>
-					{strings.TRANSACTION_PROCESSING}
-				</span>
-				<p className='modal-subtext'>{strings.DO_NOT_REFRESH}</p>
-			</Conditional>
-
-			<Conditional if={paymentError}>
-				<AlertIconSvg className='alert-icon' />
-				<span className='modal-heading'>
-					{strings.TRANSACTION_FAILED}
-				</span>
-				<p className='modal-subtext'>
-					{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
-						paymentError?.code
-					] || paymentError?.message}
-				</p>
-				<div className='button-wrapper'>
-					<OldButton
-						width='full'
-						tailwind='rounded-lg p-1.5'
-						handleClick={() => closeModal('CTA')}
-						bgcolor={colors.PURPS}
-					>
-						<Text
-							typeSetLabel={TYPE_LABELS.BUTTON_BIG}
-							className='block'
-							color='white'
-							weight='bold'
-							style={{ whiteSpace: 'pre' }}
+			<RenderOneOf
+				positionalConditions={[paymentError, isPending]}
+				noDefault
+			>
+				<>
+					<AlertIconSvg className='alert-icon' />
+					<span className='modal-heading'>
+						{strings.TRANSACTION_FAILED}
+					</span>
+					<p className='modal-subtext'>
+						{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
+							paymentError?.code
+						] || paymentError?.message}
+					</p>
+					<div className='button-wrapper'>
+						<OldButton
+							width='full'
+							tailwind='rounded-lg p-1.5'
+							handleClick={() => closeModal('CTA')}
+							bgcolor={colors.PURPS}
 						>
-							{strings.RETRY_PAYMENT}
-						</Text>
-					</OldButton>
-				</div>
-			</Conditional>
+							<Text
+								typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+								className='block'
+								color='white'
+								weight='bold'
+								style={{ whiteSpace: 'pre' }}
+							>
+								{strings.RETRY_PAYMENT}
+							</Text>
+						</OldButton>
+					</div>
+				</>
+				<>
+					<div className='loader'>
+						<Lottie
+							options={{
+								animationData: LoaderLottie,
+								renderSettings: {
+									preserveAspectRatio: 'xMidYMid slice',
+								},
+							}}
+							height={50}
+						/>
+					</div>
+					<span className='modal-heading'>
+						{strings.TRANSACTION_PROCESSING}
+					</span>
+					<p className='modal-subtext'>{strings.DO_NOT_REFRESH}</p>
+				</>
+			</RenderOneOf>
 		</div>
 	);
 
 	return (
-		<PaymentStatusModal isPending={isPending}>
+		<PaymentStatusModal isPending={isPending} hasErrored={!!paymentError}>
 			{isMobile ? (
 				<Conditional if={isOpen}>
 					<SlideUpPopup

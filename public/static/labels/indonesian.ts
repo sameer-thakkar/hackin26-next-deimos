@@ -1594,6 +1594,7 @@ export const ID = {
 	DO_NOT_REFRESH: 'Mohon jangan tutup atau refresh halaman ini.',
 	TRANSACTION_FAILED: 'Transaksi gagal',
 	RETRY_PAYMENT: 'Coba lakukan pembayaran lagi',
+	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	MUST_DO_THINGS_IN_CITY: 'Hal-hal yang harus dilakukan di {0}',
 	SEE_TICKETS: 'Lihat Tiket',
 	BROADWAY_SELECT: {

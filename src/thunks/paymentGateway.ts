@@ -62,12 +62,6 @@ export const fetchPaymentGateway =
 					);
 				}
 
-				// sendLogToCoralogix('supportedPaymentMethods', {
-				// 	request: query,
-				// 	response: json,
-				// 	user,
-				// });
-
 				dispatch(setPaymentGatewayDetails(json));
 			})
 			.catch(err => {

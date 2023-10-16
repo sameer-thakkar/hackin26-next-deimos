@@ -18,7 +18,7 @@ import {
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 
-import { IMG_BILINK_CODE, IMG_TGID } from 'Constants/constants';
+import { IMG } from 'Constants/constants';
 
 const BiLinkPopup = ({
 	location,
@@ -65,8 +65,8 @@ const BiLinkPopup = ({
 		};
 
 		const currentProductId = getProductIdFromLocation(location);
-		if (currentProductId === IMG_TGID) {
-			setBiLink(IMG_BILINK_CODE);
+		if (currentProductId === IMG.TGID) {
+			setBiLink(IMG.BILINK_CODE);
 		} else setBiLink(location.query.bi);
 		handleUrgencyBanner();
 	}, [location]);

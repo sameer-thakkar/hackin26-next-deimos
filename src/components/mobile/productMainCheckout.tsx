@@ -272,6 +272,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			hsid,
 			product,
+			location,
 		} = this.props as any;
 		const {
 			isBookingDetailsError,
@@ -328,7 +329,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			tour,
 		});
 
-		this.handle3DSLoadingState(window?.location || location);
+		this.handlePostRedirectionLoadingState(window?.location || location);
 
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
@@ -669,6 +670,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			children,
 			setPaymentError,
 			hsid,
+			location,
 		} = this.props as any;
 		const { id } = product;
 		const { selectedVariantId } = booking;
@@ -795,6 +797,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							booking={booking}
 							bookingStatus={bookingStatus}
 							setPaymentError={setPaymentError}
+							location={location}
 							isMobile
 						/>
 					</Conditional>

@@ -1586,6 +1586,8 @@ export const DE = {
 	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
 	RETRY_PAYMENT: 'Erneuter zahlungsversuch',
+	PAYMENT_FAILED_RETRY:
+		'Zahlung fehlgeschlagen, bitte versuchen Sie es erneut oder verwenden Sie eine andere Methode.',
 
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',

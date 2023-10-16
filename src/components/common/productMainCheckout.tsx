@@ -240,7 +240,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 		this.setUserSubscriptionStatus();
 
-		this.handle3DSLoadingState(window?.location || location);
+		this.handlePostRedirectionLoadingState(window?.location || location);
 
 		if (product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
@@ -338,7 +338,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		this.setState({ showBookButton: !showBookButton });
 	};
 
-	handle3DSLoadingState = (location: any) => {
+	handlePostRedirectionLoadingState = (location: any) => {
 		const { showLoader } = this.state;
 		const secureId = getSecureIdFromUrl(location);
 		const redirectResult = getRedirectResultFromUrl(location);
@@ -351,15 +351,25 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			QUERY_PARAM.CKO_SESSION_ID,
 		);
 
-		const hasAdyen3DSParams = !!secureId && !!redirectResult;
-		const hasCheckout3DSParams =
+		const hasAdyenRedirectParams =
+			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+			!!secureId &&
+			!!redirectResult;
+		const hasCheckoutRedirectParams =
 			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
 			!!secureId &&
 			!!ckoSessionId;
 
-		if ((hasAdyen3DSParams || hasCheckout3DSParams) && !showLoader) {
+		if (
+			(hasAdyenRedirectParams || hasCheckoutRedirectParams) &&
+			!showLoader
+		) {
 			this.setState({ showLoader: true });
-		} else if (!hasAdyen3DSParams && !hasCheckout3DSParams && showLoader) {
+		} else if (
+			!hasAdyenRedirectParams &&
+			!hasCheckoutRedirectParams &&
+			showLoader
+		) {
 			this.setState({ showLoader: false });
 		}
 	};

@@ -1,10 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 
 import { trackEvent } from 'Utils/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { clearValidationSeatSelection } from 'Actions/seatSelectionValidation';
@@ -43,6 +45,7 @@ class SeatmapTour extends SeatmapTourBase {
 			setPaymentError,
 			onClearSeatSelectionValidation,
 			onTourChange,
+			location,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
@@ -82,6 +85,7 @@ class SeatmapTour extends SeatmapTourBase {
 					booking={booking}
 					setPaymentError={setPaymentError}
 					bookingStatus={this.getBookingStatus()}
+					location={location}
 					isMobile
 				/>
 			</>
@@ -89,9 +93,15 @@ class SeatmapTour extends SeatmapTourBase {
 	}
 }
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { name } = getDomainConfig(state);
-	return { mbName: name };
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
+
+	return { mbName: name, location };
 };
 
 const mapDispatchToProps = {
@@ -100,4 +110,6 @@ const mapDispatchToProps = {
 	onTourChange: setBookingTourId,
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(SeatmapTour);
+export default withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SeatmapTour),
+);

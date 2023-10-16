@@ -399,7 +399,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			});
 		}
 
-		this.handle3DSLoadingState(window?.location || location);
+		this.handlePostRedirectionLoadingState(window?.location || location);
 
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
@@ -585,12 +585,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	getBookingStatus() {
 		const { product } = this.props;
+
 		if (
 			this.isBookingOnRequest() &&
 			product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 		) {
 			return BOOKING_STATUS.ON_REQUEST;
 		}
+
 		return this.props.booking?.bookingResponse?.status;
 	}
 
@@ -1124,6 +1126,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			setPaymentError,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			hsid,
+			location,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1237,6 +1240,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						booking={booking}
 						setPaymentError={setPaymentError}
 						bookingStatus={this.getBookingStatus()}
+						location={location}
 					/>
 				</Conditional>
 				<ProductBookingWrapper className='product-booking-wrapper'>

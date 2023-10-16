@@ -309,52 +309,49 @@ export const getGooglePayTokenizationSpecifications = (publicKey: any) => {
 	};
 };
 
-export const handle3DSRedirect = ({ bookingRequest, chargeAction }: any) => {
-	const { lang, publicKey, paymentGatewayType } = bookingRequest;
+export const handleChargeAction = ({ bookingRequest, chargeAction }: any) => {
+	const { lang, publicKey, paymentGatewayType, paymentMethod } =
+		bookingRequest;
 	const { actionData, actionHttpMethod, actionUrl } = chargeAction;
-	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.ADYEN:
-			const { MD, PaReq } = actionData;
-			const fetchWebpage = async () => {
-				try {
-					const configuration = {
-						locale:
-							ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
-							ADYEN.SUPPORTED_LOCALES['en'],
-						environment: isProductionEnvironment()
-							? 'live'
-							: 'test',
-						clientKey: publicKey,
-					};
-					// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
-					const checkout = await AdyenCheckout(configuration);
-					// @ts-ignore
-					checkout
-						?.create('card')
-						?.mount('#adyen-payment-fields-wrapper')
-						?.handleAction({
-							paymentMethodType: 'scheme',
-							url: actionUrl,
-							// @ts-ignore
-							data: {
-								MD,
-								PaReq,
-								TermUrl: window.location.href,
-							},
-							method: actionHttpMethod,
-							type: 'redirect',
-						});
-				} catch (error) {
-					//
-				}
-			};
-
-			fetchWebpage();
-			break;
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-		default:
-			window.location.replace(actionUrl);
-			break;
+	if (
+		paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN &&
+		paymentMethod === PAYMENT_METHOD.CARD
+	) {
+		const { MD, PaReq } = actionData;
+		const fetchWebpage = async () => {
+			try {
+				const configuration = {
+					locale:
+						ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
+						ADYEN.SUPPORTED_LOCALES['en'],
+					environment: isProductionEnvironment() ? 'live' : 'test',
+					clientKey: publicKey,
+				};
+				// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
+				const checkout = await AdyenCheckout(configuration);
+				// @ts-ignore
+				checkout
+					?.create('card')
+					?.mount('#adyen-payment-fields-wrapper')
+					?.handleAction({
+						paymentMethodType: 'scheme',
+						url: actionUrl,
+						// @ts-ignore
+						data: {
+							MD,
+							PaReq,
+							TermUrl: window.location.href,
+						},
+						method: actionHttpMethod,
+						type: 'redirect',
+					});
+			} catch (error) {
+				//
+			}
+		};
+		fetchWebpage();
+	} else {
+		window.location.replace(actionUrl);
 	}
 };
 

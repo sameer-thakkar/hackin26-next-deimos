@@ -352,6 +352,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			setPaymentError,
 			//@ts-ignore
 			hsid,
+			location,
 		} = this.props;
 		const { pricePayable, profileType, pricePayableAsString } =
 			this.getProcessedData();
@@ -425,6 +426,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 							booking={booking}
 							bookingStatus={bookingStatus}
 							setPaymentError={setPaymentError}
+							location={location}
 							isMobile
 						/>
 					</Conditional>

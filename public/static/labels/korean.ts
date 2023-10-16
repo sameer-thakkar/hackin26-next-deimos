@@ -1137,6 +1137,7 @@ export const KO = {
 	DO_NOT_REFRESH: '이 페이지를 닫거나 새로고침 버튼을 누르지 마세요.',
 	TRANSACTION_FAILED: '결제하지 못했습니다',
 	RETRY_PAYMENT: '다시 결제',
+	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	MUST_DO_THINGS_IN_CITY: '{0}에서 반드시 해봐야 할 체험',
 	SEE_TICKETS: '티켓 보기',
 	BROADWAY_SELECT: {

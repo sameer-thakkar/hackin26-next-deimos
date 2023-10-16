@@ -1615,6 +1615,8 @@ export const IT = {
 	DO_NOT_REFRESH: 'Ti preghiamo di non chiudere o aggiornare questa pagina.',
 	TRANSACTION_FAILED: 'Transazione non riuscita',
 	RETRY_PAYMENT: 'Riprova il pagamento',
+	PAYMENT_FAILED_RETRY:
+		'Il pagamento non è riuscito, si prega di riprovare o di utilizzare un altro metodo.',
 
 	MUST_DO_THINGS_IN_CITY: 'Esperienze da non perdere a {0}',
 	SEE_TICKETS: 'Visualizza i biglietti',

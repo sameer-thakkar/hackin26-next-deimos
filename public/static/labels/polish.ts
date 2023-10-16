@@ -1463,6 +1463,7 @@ export const PL = {
 	DO_NOT_REFRESH: 'Nie zamykaj ani nie odświeżaj tej strony.',
 	TRANSACTION_FAILED: 'Transakcja nie powiodła się',
 	RETRY_PAYMENT: 'Powtórz płatność',
+	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	MUST_DO_THINGS_IN_CITY: 'Atrakcje nie do przegapienia w mieście {0}',
 	SEE_TICKETS: 'Zobacz bilety',
 	BROADWAY_SELECT: {

@@ -240,6 +240,7 @@ const MultiPaymentMethodSelection = ({
 			const selectedFieldValue =
 				// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 				customFieldValues?.[selectedPaymentMethod]?.[id] || '';
+
 			return (
 				<Container
 					direction='col'
@@ -404,7 +405,6 @@ const MultiPaymentMethodSelection = ({
 												{renderCardDetails()}
 											</div>
 										</Conditional>
-
 										{/* @ts-expect-error TS(7005): Variable 'customFieldsSection' implicitly has an '... Remove this comment to see the full error message */}
 										<Conditional if={customFieldsSection}>
 											{/* @ts-expect-error TS(7005): Variable 'customFieldsSection' implicitly has an '... Remove this comment to see the full error message */}

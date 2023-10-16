@@ -33,6 +33,7 @@ import { formatErrorMessage } from 'Utils/validationUtils';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
+	HEADOUT_DOMAIN,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -150,7 +151,11 @@ const AdyenPaymentFields = ({
 
 		const configuration = {
 			locale,
-			environment: isProductionEnvironment() ? 'live' : 'test',
+			environment:
+				isProductionEnvironment() ||
+				process.env.NEXT_PUBLIC_BASE_URL?.includes(HEADOUT_DOMAIN)
+					? 'live'
+					: 'test',
 			clientKey,
 			translations: {
 				[locale as any]: ADYEN.PLACEHOLDER_LABELS,

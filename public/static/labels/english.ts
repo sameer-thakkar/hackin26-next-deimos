@@ -1592,6 +1592,7 @@ export const EN = {
 	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
 	TRANSACTION_FAILED: 'Transaction failed',
 	RETRY_PAYMENT: 'Retry payment',
+	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',

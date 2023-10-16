@@ -29,6 +29,7 @@ type Props = {
 	setPaymentError: (...args: any[]) => any;
 	onClearSeatSelectionValidation: (...args: any[]) => any;
 	supportedPaymentMethods: any;
+	location: any;
 };
 
 type State = any;
@@ -94,6 +95,7 @@ export default class SeatmapTour extends React.Component<Props, State> {
 	getBookingStatus() {
 		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 		const { flowType } = this.props;
+
 		if (
 			this.isBookingOnRequest() &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP

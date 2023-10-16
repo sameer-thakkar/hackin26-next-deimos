@@ -30,6 +30,7 @@ import {
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
@@ -74,7 +75,9 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	FPX_FAILURE_CASES,
 	PAYMENT_GATEWAY_TYPE,
+	PAYMENT_METHOD,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 	QUERY_PARAM,
@@ -151,7 +154,7 @@ class BookingFlowData extends React.Component<
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 		requestUserGeoLocation();
-		this.handle3DSRedirection(location);
+		this.handlePostRedirectionParams(location);
 		onSetBookingLang({ id, lang });
 		if (
 			isPaymentGatewaySupported({
@@ -441,7 +444,7 @@ class BookingFlowData extends React.Component<
 		);
 	};
 
-	handle3DSRedirection = (location: any) => {
+	handlePostRedirectionParams = async (location: any) => {
 		const { id, lang, onPaymentError } = this.props;
 		const secureId = getSecureIdFromUrl(location);
 		const redirectResult = getRedirectResultFromUrl(location);
@@ -449,53 +452,88 @@ class BookingFlowData extends React.Component<
 			location,
 			QUERY_PARAM.REDIRECT,
 		);
+		const resultCode = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.RESULT_CODE,
+		);
 		const ckoSessionId = getQueryFromURLByName(
 			location,
 			QUERY_PARAM.CKO_SESSION_ID,
 		);
 
-		if (secureId && redirectResult) {
-			const verificationHandler = async () => {
-				try {
-					const response = await fetch(
-						`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`,
-					);
-					if (response.ok) {
-						const result = await response.json();
-						const wasAuthSuccessful = !!result;
-						if (wasAuthSuccessful) {
-							bookingFlowReplace({
-								id,
-								lang,
-								stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-								key: secureId,
-								trackConversion: true,
-							});
-							return;
-						}
+		const verificationHandler = async () => {
+			try {
+				const response = await fetch(
+					`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`,
+				);
+
+				if (response.ok) {
+					const result = await response.json();
+					const wasAuthSuccessful = !!result;
+
+					if (wasAuthSuccessful) {
+						// Redirect to the confirmation page
+						bookingFlowReplace({
+							id,
+							lang,
+							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+							key: secureId,
+							trackConversion: true,
+						});
+						return true;
 					}
-				} catch (error) {
-					log('Error occurred while verifying payment.', error);
-					this.remove3DSQueryParams();
 				}
-				this.remove3DSQueryParams();
-				onPaymentError({
-					id,
-					error: {
-						message: strings.PAYMENT_VERIFICATION_FAILED,
-						code: 8000,
-					},
-				});
+			} catch (error) {
+				log('Error occurred while verifying payment.', error);
+			}
+
+			return false;
+		};
+
+		const pollPaymentVerification = async () => {
+			const maxPollingAttempts = 10; // Number of polling attempts
+			const pollingInterval = 3000; // Poll every 3 seconds
+			let pollingCount = 0;
+			let stageChanged = false;
+
+			const poll = async () => {
+				stageChanged = await verificationHandler();
+				pollingCount++;
+
+				if (!stageChanged) {
+					if (pollingCount < maxPollingAttempts) {
+						setTimeout(poll, pollingInterval);
+					} else {
+						await this.forceFailPayment(secureId, redirectResult);
+					}
+				}
 			};
 
-			verificationHandler();
-		} else if (
-			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
-			secureId &&
-			ckoSessionId
-		) {
-			const status = 'fail';
-			confirmPayment({ secureId, sessionId: ckoSessionId, status });
+			await poll();
+		};
+
+		if (secureId && redirectResult) {
+			if (redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING) {
+				// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
+				if (!FPX_FAILURE_CASES.includes(resultCode)) {
+					await pollPaymentVerification();
+				} else {
+					await this.forceFailPayment(secureId, redirectResult);
+				}
+			} else {
+				await verificationHandler();
+			}
+		}
+
+		if (redirectType === THREE_DS_REDIRECT_TYPE.FAILURE) {
+			if (secureId && ckoSessionId) {
+				const status = 'fail';
+				await confirmPayment({
+					secureId,
+					sessionId: ckoSessionId,
+					status,
+				});
+			}
 			onPaymentError({
 				id,
 				error: {
@@ -503,11 +541,33 @@ class BookingFlowData extends React.Component<
 					code: 8000,
 				},
 			});
-			this.remove3DSQueryParams();
+			this.removeRedirectQueryParams();
 		}
 	};
 
-	remove3DSQueryParams = () => {
+	forceFailPayment = async (secureId: any, redirectResult: any) => {
+		const { id, onPaymentError } = this.props;
+		try {
+			const requestData = getPostRequest();
+			await fetch(
+				`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${redirectResult}`,
+				requestData,
+			).finally(() => {
+				onPaymentError({
+					id,
+					error: {
+						message: strings.PAYMENT_FAILED_RETRY,
+						code: 8000,
+					},
+				});
+			});
+		} catch (error) {
+			log('Error occurred while forcing payment failure.', error);
+		}
+		this.removeRedirectQueryParams();
+	};
+
+	removeRedirectQueryParams = () => {
 		removeMultiplePageQueries([
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.REDIRECT,
@@ -517,15 +577,13 @@ class BookingFlowData extends React.Component<
 			QUERY_PARAM.CKO_SESSION_ID,
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.REDIRECT_RESULT,
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
+			QUERY_PARAM.RESULT_CODE,
 		]);
 	};
 
 	render() {
-		const {
-			children,
-			domainConfig: { host },
-			showByHO,
-		} = this.props;
+		const { children, showByHO } = this.props;
 		const { hasDataLoaded } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 

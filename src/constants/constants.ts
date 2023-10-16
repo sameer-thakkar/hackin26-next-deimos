@@ -4,6 +4,7 @@
 import { ApplePaySvg } from 'Assets/svg/checkout/ApplePaySvg';
 import { GooglePaySvg } from 'Assets/svg/checkout/GooglePaySvg';
 import { CardSvg } from 'Assets/svg/payment/CardSvg';
+import { FPXSvg } from 'Assets/svg/payment/FPX';
 import { IDealSvg } from 'Assets/svg/payment/IDealSvg';
 import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
 
@@ -665,6 +666,7 @@ export const PAYMENT_METHOD = {
 	GOOGLE_PAY: 'GOOGLEPAY_CHECKOUT',
 	PAYPAL: 'PAYPAL_CHECKOUT',
 	IDEAL: 'IDEAL_CHECKOUT',
+	FPX_ONLINE_BANKING: 'FPX_ONLINE_BANKING',
 };
 
 export const EXPRESS_CHECKOUT_OPTIONS = [
@@ -684,6 +686,7 @@ export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.GOOGLE_PAY]: GooglePaySvg,
 	[PAYMENT_METHOD.PAYPAL]: PayPalSvg,
 	[PAYMENT_METHOD.IDEAL]: IDealSvg,
+	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: FPXSvg,
 };
 
 export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
@@ -1068,6 +1071,7 @@ export const QUERY_PARAM = {
 	PAX_PREFIX: 'pax.',
 	SOURCE: 'source',
 	REDIRECT_RESULT: 'redirectResult',
+	RESULT_CODE: 'resultCode',
 	COUPON_CODE: 'couponCode',
 	TRACK_CONVERSION: 'trackConversion',
 	SELECTOR: 'selector',
@@ -2173,6 +2177,7 @@ export type TDiscountData = {
 	qrLink: string;
 	couponCode: string;
 };
+
 export const APP_ONLY_DISCOUNTS_DATA: {
 	[k: string]: TDiscountData;
 } = {
@@ -2212,9 +2217,24 @@ export const APP_ONLY_DISCOUNTS_DATA: {
 
 export const BUTTON_LOADING_THRESHOLD_TIME = 45000;
 
-export const IMG_TGID = '4445';
-export const IMG_BILINK_CODE =
-	'JTdCJTIydCUyMiUzQSUyMkdldCUyMDMwJTI1JTIwT2ZmJTIwb24lMjBZb3VyJTIwRmlyc3QlMjBQdXJjaGFzZSUyMGF0JTIwSGVhZG91dCUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBQcm9tbyUyMENvZGUlMjBXRUxDT01FMzAlMjB1cG9uJTIwQ2hlY2tvdXQuJTIwSHVycnklMkMlMjBMaW1pdGVkJTIwVGltZSUyME9mZmVyLiUyMiUyQyUyMnR5cGUlMjIlM0ElMjJQUk9NT19NQU5VQUwlMjIlMkMlMjJjJTIyJTNBJTIyV0VMQ09NRTMwJTIyJTJDJTIyd2lsZENhcmQlMjIlM0ElMjJEQUlMWSUyMiU3RA==';
+export const FPX_RESULT_CODE = {
+	AUTHORISED: 'authorised',
+	REFUSED: 'refused',
+	CANCELLED: 'cancelled',
+	ERROR: 'error',
+};
+
+export const FPX_FAILURE_CASES = [
+	FPX_RESULT_CODE.REFUSED,
+	FPX_RESULT_CODE.CANCELLED,
+	FPX_RESULT_CODE.ERROR,
+];
+
+export const IMG = {
+	TGID: '4445',
+	BILINK_CODE:
+		'JTdCJTIydCUyMiUzQSUyMkdldCUyMDMwJTI1JTIwT2ZmJTIwb24lMjBZb3VyJTIwRmlyc3QlMjBQdXJjaGFzZSUyMGF0JTIwSGVhZG91dCUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBQcm9tbyUyMENvZGUlMjBXRUxDT01FMzAlMjB1cG9uJTIwQ2hlY2tvdXQuJTIwSHVycnklMkMlMjBMaW1pdGVkJTIwVGltZSUyME9mZmVyLiUyMiUyQyUyMnR5cGUlMjIlM0ElMjJQUk9NT19NQU5VQUwlMjIlMkMlMjJjJTIyJTNBJTIyV0VMQ09NRTMwJTIyJTJDJTIyd2lsZENhcmQlMjIlM0ElMjJEQUlMWSUyMiU3RA==',
+};
 
 export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 	string,
@@ -2428,6 +2448,7 @@ export const GUIDED_TOUR_UPGRADE_MAPPING: Record<
 			'https://cdn-imgix.headout.com/tour/25846/TOUR-IMAGE/988fbb98-3094-4c48-9ceb-2304d3170418-13486-rome-skip-the-line-tickets-to-pantheon---audioguide-01.jpg',
 	},
 };
+
 export const GDPR_COUNTRY_CODES = [
 	'AT',
 	'BE',

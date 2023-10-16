@@ -1031,7 +1031,11 @@ export const getBookingData = ({
 		pricing,
 		product,
 	});
-	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${THREE_DS_REDIRECT_TYPE.FAILURE}`;
+	const redirectType =
+		paymentMethod === PAYMENT_METHOD.CARD
+			? THREE_DS_REDIRECT_TYPE.FAILURE
+			: paymentMethod;
+	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${redirectType}`;
 	const paymentDetails = {
 		cardDetails:
 			paymentMethod === PAYMENT_METHOD.CARD && finalPrice !== 0

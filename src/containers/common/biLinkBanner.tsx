@@ -6,7 +6,7 @@ import { UrgencyBannerSticky } from '@headout/aqua';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
-import { IMG_BILINK_CODE, IMG_TGID } from 'Constants/constants';
+import { IMG } from 'Constants/constants';
 
 const BiLinkBanner = ({
 	location,
@@ -29,8 +29,8 @@ const BiLinkBanner = ({
 	}
 
 	const biLink =
-		getProductIdFromLocation(location) === IMG_TGID
-			? IMG_BILINK_CODE
+		getProductIdFromLocation(location) === IMG.TGID
+			? IMG.BILINK_CODE
 			: location.query.bi;
 
 	return (

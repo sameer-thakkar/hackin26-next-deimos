@@ -1611,6 +1611,8 @@ export const FR = {
 	DO_NOT_REFRESH: 'Veuillez ne pas fermer ou rafraîchir cette page.',
 	TRANSACTION_FAILED: 'La transaction a échoué.',
 	RETRY_PAYMENT: 'Réessayer le paiement.',
+	PAYMENT_FAILED_RETRY:
+		'Le paiement a échoué, veuillez réessayer ou utiliser une autre méthode.',
 
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',
