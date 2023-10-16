@@ -138,7 +138,7 @@ const PaymentFailureModal = ({
 	const [eventTriggered, setEventTriggered] = React.useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
 	const redirectType = getQueryFromURLByName(
-		window?.location || location,
+		typeof window !== 'undefined' ? window?.location : location,
 		QUERY_PARAM.REDIRECT,
 	);
 	const isBookingStatusPending =
