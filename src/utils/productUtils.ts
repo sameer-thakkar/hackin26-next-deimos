@@ -8,9 +8,11 @@ import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import {
+	BROADWAY_COLLECTION_ID,
 	DESCRIPTORS_RANKING_LOGIC,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
+	LTD_COLLECTION_ID,
 	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
 	PROFILE_TYPE,
@@ -979,7 +981,10 @@ export const isMultiVariantComboProduct = (product: any) =>
 
 export const getProductIdFromLocation = (location: any) => location?.query?.id;
 
-export const getSuffixNameFromTag = (allTags = []) => {
+export const getSuffixNameFromTag = (
+	allTags = [],
+	useSuffixWithHypen = true,
+) => {
 	const suffixProductTagObj = allTags.filter(tag =>
 		(tag as any).includes(SUFFIX_PRODUCT_NAME),
 	);
@@ -991,7 +996,9 @@ export const getSuffixNameFromTag = (allTags = []) => {
 	}
 
 	return suffixProductTag
-		? ` - ${capitalizeFirstLetter(suffixProductTag)}`
+		? `${useSuffixWithHypen ? ' - ' : ' '}${capitalizeFirstLetter(
+				suffixProductTag,
+		  )}`
 		: '';
 };
 
@@ -1540,4 +1547,11 @@ export const getUniqueRandomOutputs = ({
 		selectedOutputs.push(selectedOutput);
 	}
 	return selectedOutputs;
+};
+
+export const shouldUseSuffixWithHypen = (primaryCollectionId: number) => {
+	return (
+		primaryCollectionId !== LTD_COLLECTION_ID &&
+		primaryCollectionId !== BROADWAY_COLLECTION_ID
+	);
 };

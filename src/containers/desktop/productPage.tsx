@@ -64,6 +64,7 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
+	shouldUseSuffixWithHypen,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
@@ -576,7 +577,10 @@ class ProductPageElements extends ProductPageBase {
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
-		const suffixProductName = getSuffixNameFromTag(allTags);
+		const suffixProductName = getSuffixNameFromTag(
+			allTags,
+			shouldUseSuffixWithHypen(primaryCollectionId),
+		);
 		const showTopAttractions = collectionIds?.filter(
 			(id: number) => id !== primaryCollectionId,
 		).length;

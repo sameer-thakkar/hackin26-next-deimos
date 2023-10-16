@@ -14,7 +14,11 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getSuffixNameFromTag } from 'Utils/productUtils';
+import {
+	getPrimaryCollectionId,
+	getSuffixNameFromTag,
+	shouldUseSuffixWithHypen,
+} from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -71,7 +75,11 @@ const ProductOverview = ({ product, cookies }: Props) => {
 	const { averageRating, ratingsCount } = reviewsDetails;
 
 	const peopleWatching = false;
-	const suffixProductName = getSuffixNameFromTag(allTags);
+	const primaryCollectionId = getPrimaryCollectionId(product);
+	const suffixProductName = getSuffixNameFromTag(
+		allTags,
+		shouldUseSuffixWithHypen(primaryCollectionId),
+	);
 
 	const trackRatingsWidgetClicks = () => {
 		trackEvent({
