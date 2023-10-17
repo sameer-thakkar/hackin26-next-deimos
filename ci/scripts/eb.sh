@@ -36,7 +36,7 @@ cat > Dockerrun.aws.json << EOL
   "containerDefinitions": [
     {
       "name": "next-deimos",
-      "image": "$ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG",
+      "image": "$ECR_DOCKER_REPO_HOST/container-images/headout-next-deimos:$DOCKER_IMAGE_TAG",
       "essential": true,
       "memoryReservation": $MEMORY_RESERVATION,
       "dockerLabels": {

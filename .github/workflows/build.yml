@@ -9,7 +9,7 @@ jobs:
     name: "Build"
     strategy:
       matrix:
-        env: ["test", "stage", "production"]
+        env: ["test", "production"]
         hasTag:
           - ${{ startsWith(github.ref, 'refs/tags/') }}
         exclude:
@@ -17,8 +17,6 @@ jobs:
             env: "production"
           - hasTag: true
             env: "test"
-          - hasTag: true
-            env: "stage"
     env:
       APP_ENV: ${{ matrix.env }}
     steps:
@@ -61,13 +59,13 @@ jobs:
           RELEASE_VERSION: ${{ env.GIT_VERSION }}
       - name: Check Bundle-sizes
         run: yarn bundlesize
-  deploy:
+  push-ecr:
     name: "Deploy"
     needs: build
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        env: ["test", "stage", "production"]
+        env: ["test", "production"]
         hasTag:
           - ${{ startsWith(github.ref, 'refs/tags/') }}
         exclude:
@@ -75,8 +73,9 @@ jobs:
             env: "production"
           - hasTag: true
             env: "test"
-          - hasTag: true
-            env: "stage"
+    outputs:
+      dockerImageTag: ${{ steps.docker_meta.outputs.version }}
+      ecrRegistryUrl: ${{ steps.login_ecr.outputs.registry }}
     env:
       AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
       APP_ENV: ${{ matrix.env }}
@@ -109,23 +108,39 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-buildx-${{ matrix.env }}-
             ${{ runner.os }}-buildx-
+
+      - name: set aws credentials
+        id: set-aws-credentials
+        run: |
+          if [[ $APP_ENV == "production" ]]; then
+              echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
+              echo "AWS_ACCESS_KEY=${{ secrets.AWS_ACCESS_KEY_ID }}" >> "$GITHUB_ENV"
+              echo "AWS_SECRET_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> "$GITHUB_ENV"
+          else
+              echo "AWS_REGION=ap-south-1" >> "$GITHUB_ENV"
+              echo "AWS_ACCESS_KEY=${{ secrets.AWS_HEADOUT_TEST_ACCESS_KEY }}" >> "$GITHUB_ENV"
+              echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
+          fi
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v1
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
+          aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
       - name: Login to Amazon ECR
-        id: login-ecr
+        id: login_ecr
         uses: aws-actions/amazon-ecr-login@v1
+
       - name: Docker meta
         id: docker_meta
         uses: docker/metadata-action@v3
         with:
-          images: ${{ steps.login-ecr.outputs.registry }}/headout/next-deimos
-          flavor: |
-            prefix=${{ matrix.env }}-
-            suffix=-{{sha}}
+          images: ${{ steps.login_ecr.outputs.registry }}/container-images/headout-next-deimos
+          tags: |
+            type=semver,pattern={{version}}
+            type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
+            type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
+
       - name: Build and push
         id: docker_build
         uses: docker/build-push-action@v2
@@ -141,12 +156,42 @@ jobs:
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache-new
           labels: ${{ steps.docker_meta.outputs.labels }}
+        # This ugly bit is necessary if you don't want your cache to grow forever
+        # till it hits GitHub's limit of 5GB.
+        # Temp fix
+        # https://github.com/docker/build-push-action/issues/252
+        # https://github.com/moby/buildkit/issues/1896
+      - name: Move cache
+        run: |
+          rm -rf /tmp/.buildx-cache
+          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+
+  create-eb-version:
+    needs: "push-ecr"
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    env:
+      AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
+      APP_ENV: "production"
+      DOCKER_IMAGE_TAG: ${{ needs.push-ecr.outputs.dockerImageTag }}
+      LONG_DESCRIPTION: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Login to Amazon ECR
+        id: login_ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
       - name: Generate deployment package
         id: prepare_deploy
         env:
-          ECR_DOCKER_REPO_HOST: ${{ steps.login-ecr.outputs.registry }}
-          DOCKER_IMAGE_TAG: ${{ steps.docker_meta.outputs.version }}
-          LONG_DESCRIPTION: ${{ github.event.head_commit.message }}
+          ECR_DOCKER_REPO_HOST: ${{ steps.login_ecr.outputs.registry }}
         run: |
           ./ci/scripts/eb.sh
           zip -r next-deimos-${DOCKER_IMAGE_TAG}.zip Dockerrun.aws.json .ebextensions/
@@ -168,12 +213,4 @@ jobs:
           --source-bundle S3Bucket="$AWS_EB_S3_BUCKET",S3Key="next-deimos/$VERSION_FILE" \
           --version-label "github-$VERSION_LABEL" \
           --description "$VERSION_DESCRIPTION"
-        # This ugly bit is necessary if you don't want your cache to grow forever
-        # till it hits GitHub's limit of 5GB.
-        # Temp fix
-        # https://github.com/docker/build-push-action/issues/252
-        # https://github.com/moby/buildkit/issues/1896
-      - name: Move cache
-        run: |
-          rm -rf /tmp/.buildx-cache
-          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+
