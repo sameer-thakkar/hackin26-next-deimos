@@ -531,7 +531,7 @@ export const GuidedTourPopup = ({
 	const onCalendarOpen = () => {
 		setIsCalendarOpen(true);
 		trackEvent({
-			evenName: 'Select Page Popup More Dates Clicked',
+			eventName: 'Select Page Popup More Dates Clicked',
 			...globalTrackingProperties,
 		});
 	};
@@ -553,7 +553,7 @@ export const GuidedTourPopup = ({
 		trackEvent({
 			eventName: 'Select Page Popup CTA Clicked',
 			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Proceed',
-			'Price Difference': priceDiff,
+			...globalTrackingProperties,
 		});
 		if (!selectedVariantId) {
 			setShakeVariantHeading(true);
