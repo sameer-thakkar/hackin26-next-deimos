@@ -22,7 +22,10 @@ export const getDomainConfig =
 				finalDomain = process.env.NEXT_PUBLIC_BASE_URL;
 				break;
 			case isOnDemandEnv():
-				finalDomain = `https://www.test-headout.com`;
+				finalDomain = process.env.NEXT_PUBLIC_BASE_URL?.replace(
+					`${process.env.DEPLOY_NAMESPACE}.deimos`,
+					'www',
+				);
 				break;
 			default:
 				finalDomain = domain;
