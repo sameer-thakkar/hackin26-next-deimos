@@ -1269,7 +1269,7 @@ export const INSTANT_CHECKOUT_TOUR_IDS = 'instantCheckoutTourIds';
 
 export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';
 
-export const CARD_NUMBER_PLACEHOLDER = 'XXXX XXXX XXXX XXXX';
+export const CARD_NUMBER_PLACEHOLDER = '0000 0000 0000 0000';
 
 export const SECURITY_COMPLIANCE_SVG =
 	'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg';
