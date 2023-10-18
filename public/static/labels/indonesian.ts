@@ -672,11 +672,11 @@ export const ID = {
 	CNF_CASHBACK_ELIGIBLE: 'Anda berhak mendapatkan cashback sebesar {0}',
 	GMHS_WHY_HEADOUT: 'Mengapa Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Kami telah melayani 15+ tamu dan kami hadir untuk Anda',
+		'Kami telah melayani 20+ tamu dan kami hadir untuk Anda',
 	GWHS_TITLE_MOBILE: 'Mengapa memercayai Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '15 juta +',
+			title: '20 juta +',
 			description: 'Pelanggan yang puas dengan 10.000+ pengalaman',
 		},
 		{
@@ -697,7 +697,7 @@ export const ID = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '15 juta +',
+			title: '20 juta +',
 			description: 'Pelanggan yang puas dengan 10.000+ pengalaman',
 		},
 		{
@@ -1302,7 +1302,7 @@ export const ID = {
 					'Headout akan membantu Anda mencari jati diri baru!',
 			},
 			CUSTOMERS: {
-				START: '15 juta +',
+				START: '20 juta +',
 				END: 'telah bergabung dengan kami',
 			},
 			EXPERIENCES: {

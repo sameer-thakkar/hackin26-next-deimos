@@ -741,11 +741,11 @@ export const FR = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
-		'Nous avons été choisis par plus de 15 millions de personnes, vous pouvez compter sur nous',
+		'Nous avons été choisis par plus de 20 millions de personnes, vous pouvez compter sur nous',
 	GWHS_TITLE_MOBILE: 'Pourquoi faire confiance à Headout ?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '+ de 15 millions de clients',
+			title: '+ de 20 millions de clients',
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},
@@ -767,7 +767,7 @@ export const FR = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: "+ d'15 millions",
+			title: "+ d'20 millions",
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},
@@ -1282,11 +1282,11 @@ export const FR = {
 					'Partez à la découverte du monde qui vous entoure !',
 			},
 			CUSTOMERS: {
-				START: 'Plus de 5 millions de personnes',
+				START: 'Plus de 20 millions de personnes',
 				END: 'nous ont fait confiance',
 			},
 			EXPERIENCES: {
-				START: 'Plus de 15 mille',
+				START: 'Plus de 10,000 mille',
 				END: 'expériences',
 			},
 		},

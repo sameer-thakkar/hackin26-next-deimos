@@ -17,7 +17,7 @@ export const IT = {
 		description: 'Scopri le esperienze disponibili per questo tema!',
 	},
 	BROWSE_BY_CATEGORIES: 'Cerca per categoria',
-	CTP_CFP_TOP_TEN_EXP: 'Le 15 migliori esperienze',
+	CTP_CFP_TOP_TEN_EXP: 'Le 20 migliori esperienze',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Le migliori esperienze in {0}',
 		description: 'Attività scelte apposta per te',
@@ -715,11 +715,11 @@ export const IT = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Perché scegliere Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Abbiamo servito oltre 15 milioni di ospiti e lavoriamo per far sì che le tue esperienze siano sempre eccezionali.',
+		'Abbiamo servito oltre 20 milioni di ospiti e lavoriamo per far sì che le tue esperienze siano sempre eccezionali.',
 	GWHS_TITLE_MOBILE: 'Perché affidarsi a Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Oltre 15 milioni di',
+			title: 'Oltre 20 milioni di',
 			description:
 				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
 		},
@@ -741,7 +741,7 @@ export const IT = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Oltre 15 milioni di',
+			title: 'Oltre 20 milioni di',
 			description:
 				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
 		},
