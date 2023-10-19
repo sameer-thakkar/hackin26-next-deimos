@@ -162,12 +162,32 @@ export const SelectionWrapper = styled.article`
 	gap: 2.6rem;
 `;
 
-export const ButtonsContainer = styled.div`
+export const ButtonsContainer = styled.div<{ $animateButton?: boolean }>`
+	@keyframes fadeIn {
+		0% {
+			opacity: 0;
+		}
+		60% {
+			opacity: 0.8;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
 	position: absolute;
 	right: 3.2rem;
 	bottom: 2.6rem;
 	display: flex;
 	gap: 2.4rem;
+	${({ $animateButton }) =>
+		$animateButton &&
+		`button:not(.skip-button-placeholder) {
+			animation: fadeIn 300ms ease-in forwards;
+		}`}
+	.skip-button-placeholder {
+		position: absolute;
+		right: 0;
+	}
 `;
 
 export const DateWrapper = styled.div`

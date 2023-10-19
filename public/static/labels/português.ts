@@ -1916,11 +1916,12 @@ export const PT = {
 	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT: 'Poupe {0} e leve um guia consigo',
-		LEVEL_UP: 'Explore mais com um guia por {0} extras',
-		DETAIL: 'Fazer uma visita guiada é a melhor maneira de aproveitar. Nossos guias são como amigos locais compartilhando histórias, informações privilegiadas e recomendações de viagem.',
+		LEVEL_UP: 'Adicione uma visita guiada por mais {0}',
+		DETAIL: 'Viva esta experiência única na vida. Nossos guias locais especializados ajudam a torná-la ainda mais inesquecível, imersiva e conveniente. Ótimas histórias, dicas, fácil acesso e muito mais.',
 		CTA: {
 			SKIP: 'Vou pular',
 			PROCEED: 'Prosseguir',
+			INCLUSIONS_CTA: 'Veja o que está incluso',
 		},
 		ERROR: {
 			VARIANT_NOT_SELECTED: 'Selecione um idioma para continuar',

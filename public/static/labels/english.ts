@@ -2006,12 +2006,13 @@ export const EN = {
 		GUEST_SNAPSHOTS: 'Guest Snapshots',
 	},
 	GUIDED_TOUR_POPUP: {
-		LEVEL_UP: 'Explore more! Get a guide for an extra {0}',
+		LEVEL_UP: 'Upgrade to a guided tour for an extra {0}',
 		LEVEL_UP_ALT: 'Save {0} and take a guide along',
-		DETAIL: 'Taking a guided tour is the best way to get the most from this destination. Our expert guides serve as your local buddies, sharing stories, insider gems, and travel recommendations.',
+		DETAIL: 'You are off to a once-in-a-lifetime experience. Make it more memorable, immersive & convenient with our curated local expert guides. Great stories, insider tips, easy access and much more.',
 		HEAR_FROM_OUR_GUESTS: 'Hear from our guests',
 		CTA: {
 			SKIP: "I'll skip",
+			INCLUSIONS_CTA: "See what's included",
 			PROCEED: 'Proceed',
 		},
 		ERROR: {

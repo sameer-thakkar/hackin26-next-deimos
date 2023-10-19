@@ -1939,11 +1939,12 @@ export const IT = {
 		SKIP: 'Skip',
 		SELECT_LANGUAGE: 'Select your preferred language',
 		LEVEL_UP_ALT: 'Risparmiate {0} dollari e portate con voi una guida',
-		LEVEL_UP: 'Scopri di più. Ottieni una guida per altri {0}',
-		DETAIL: 'Un tour guidato è il modo migliore per scoprire al meglio questa destinazione. Le nostre guide esperte ti accompagneranno, ti racconteranno storie e curiosità e ti daranno consigli.',
+		LEVEL_UP: 'Passa a un tour guidato per soli {0} in più',
+		DETAIL: "Tutto pronto per un'esperienza indimenticabile? Rendila ancora migliore scegliendo una delle nostre esperte guide locali. Ascolterai storie, consigli e molto altro ancora.",
 		CTA: {
 			SKIP: 'Salterò',
 			PROCEED: 'Procedere',
+			INCLUSIONS_CTA: 'Scopri cosa è incluso',
 		},
 		ERROR: {
 			VARIANT_NOT_SELECTED: 'Seleziona una lingua per continuare',

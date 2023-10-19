@@ -54,7 +54,10 @@ import {
 	getPriceFetchingStatusForDate,
 	getPriceStoreStatus,
 } from 'Utils/pricingUtils';
-import { getUniqueRandomOutputs } from 'Utils/productUtils';
+import {
+	getCancellationPolicyContent,
+	getUniqueRandomOutputs,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -352,7 +355,9 @@ const GuidedTourPopupSidepanel = ({
 		name,
 		exclusions,
 		inclusions,
-		cancellation,
+		cancellationPolicyV2: cancellationPolicy,
+		reschedulePolicy,
+		ticketValidity,
 		currency,
 	} = product;
 	const priceDiffFormattedString = formatPrice(Math.abs(priceDiff), currency);
@@ -408,7 +413,7 @@ const GuidedTourPopupSidepanel = ({
 						});
 					}}
 				>
-					{strings.COMBO_UPSELL.PRODUCT_MORE_DETAILS}
+					{strings.GUIDED_TOUR_POPUP.CTA.INCLUSIONS_CTA}
 					{RightArrowChevron}
 					<Conditional if={isMoreDetailsPopupOpen}>
 						<TransparentOverlay
@@ -428,7 +433,7 @@ const GuidedTourPopupSidepanel = ({
 						/>
 						<MoreDetailsPopup>
 							<div className='popup-header'>
-								{strings.COMBO_UPSELL.PRODUCT_MORE_DETAILS}
+								{strings.GUIDED_TOUR_POPUP.CTA.INCLUSIONS_CTA}
 								<span onClick={onMoreDetailsClose}>
 									{CLOSE}
 								</span>
@@ -442,7 +447,13 @@ const GuidedTourPopupSidepanel = ({
 									content={exclusions}
 									heading={strings.PP_HEADING_EXCLUSIONS}
 								/>
-								<MoreDetailsSection content={cancellation} />
+								<MoreDetailsSection
+									content={getCancellationPolicyContent({
+										cancellationPolicy,
+										reschedulePolicy,
+										ticketValidity,
+									})}
+								/>
 							</div>
 						</MoreDetailsPopup>
 					</Conditional>
@@ -750,12 +761,13 @@ export const GuidedTourPopup = ({
 						</TimeWrapper>
 					</Conditional>
 				</SelectionWrapper>
-				<ButtonsContainer>
+				<ButtonsContainer $animateButton={selectedVariantId}>
 					<Button
 						size='large'
 						color='purps'
-						variant='tertiary'
+						variant='secondary'
 						width='18rem'
+						className='skip-button'
 						onClick={() => {
 							trackEvent({
 								eventName: 'Select Page Popup CTA Clicked',
@@ -772,14 +784,38 @@ export const GuidedTourPopup = ({
 						}}
 						text={strings.COMBO_UPSELL.CTA.SKIP}
 					/>
-					<Button
-						size='large'
-						color='purps'
-						variant='primary'
-						width='18rem'
-						onClick={handleProceed}
-						text={strings.PROCEED}
-					/>
+					<Conditional if={selectedVariantId}>
+						<Button
+							size='large'
+							color='purps'
+							variant='secondary'
+							width='18rem'
+							className='skip-button-placeholder'
+							onClick={() => {
+								trackEvent({
+									eventName: 'Select Page Popup CTA Clicked',
+									[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Skip',
+									...globalTrackingProperties,
+								});
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.SELECT_PAGE_POPUP_CLOSED,
+									[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Skip',
+									...globalTrackingProperties,
+								});
+								onSkip();
+							}}
+							text={strings.COMBO_UPSELL.CTA.SKIP}
+						/>
+						<Button
+							size='large'
+							color='purps'
+							variant='primary'
+							width='18rem'
+							onClick={handleProceed}
+							text={strings.PROCEED}
+						/>
+					</Conditional>
 				</ButtonsContainer>
 			</GuidedTourPopupWrapper>
 		</>

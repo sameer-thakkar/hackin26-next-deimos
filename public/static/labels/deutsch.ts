@@ -1911,12 +1911,13 @@ export const DE = {
 		GUEST_SNAPSHOTS: 'Fotos von Gästen',
 	},
 	GUIDED_TOUR_POPUP: {
-		LEVEL_UP: 'Mehr mit einem Guide für {0} extra erleben',
+		LEVEL_UP: 'Upgrade zur geführten Tour für nur {0} mehr',
 		LEVEL_UP_ALT: 'Sparen Sie {0} und nehmen Sie einen Führer mit',
-		DETAIL: 'Mit geführten Touren machen Sie das Beste aus Ihrer Reise. Unsere fachkundigen Reiseleiter sind Ihre Freunde vor Ort und verraten Ihnen Geschichten, Insidertipps und Reiseempfehlungen.',
+		DETAIL: 'Sie sind auf dem Weg zu einem einmaligen Erlebnis. Machen Sie es noch unvergesslicher, intensiver und bequemer durch eine Tour mit unseren lokalen Experten.',
 		CTA: {
 			SKIP: 'Ich überspringe',
 			PROCEED: 'Fortfahren',
+			INCLUSIONS_CTA: 'Alle Inklusivleistungen',
 		},
 		ERROR: {
 			VARIANT_NOT_SELECTED:

@@ -1901,8 +1901,8 @@ export const NL = {
 	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT: 'Bespaar {0} en neem een gids mee',
-		LEVEL_UP: 'Ontdek meer! Een gids voor {0} extra',
-		DETAIL: 'Haal het meeste uit je reis met rondleidingen. Onze deskundige gidsen zijn je vrienden ter plaatse en vertellen je verhalen, insidertips en reisaanbevelingen..',
+		LEVEL_UP: 'Upgrade naar een rondleiding voor {0} extra',
+		DETAIL: 'Ga op weg naar een unieke ervaring. Onze zorgvuldig uitgekozen deskundige gidsen zorgen voor een onvergetelijk en ontspannen uitje met geweldige verhalen, tips, snelle toegang en meer.',
 		ERROR: {
 			VARIANT_NOT_SELECTED: 'Kies een taal om verder te gaan.',
 			TIME_NOT_SELECTED: 'Kies een starttijd om verder te gaan.',
@@ -1911,6 +1911,7 @@ export const NL = {
 		CTA: {
 			SKIP: 'Ik sla over',
 			PROCEED: 'Ga verder',
+			INCLUSIONS_CTA: 'Bekijk wat er is inbegrepen',
 		},
 		HEAR_FROM_OUR_GUESTS: 'Onze gasten zeggen',
 		GUIDED_TOUR_REVIEWS: [

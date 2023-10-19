@@ -1954,10 +1954,11 @@ export const ES = {
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT:
 			'Ahórrate {0} y llévate un guíaAhórrate {0} y llévate un guía',
-		LEVEL_UP: 'Explora más con un guía por {0} adicionales',
-		DETAIL: 'Una visita guiada es la mejor manera de aprovechar al máximo este destino. Nuestros guías expertos serán tus compañeros de viaje y compartirán contigo historias, secretos y recomendaciones.',
+		LEVEL_UP: 'Cambia a un tour guiado por {0} $ más',
+		DETAIL: '¡Te espera una experiencia única en la vida! Hazla aún más memorable, envolvente y cómoda con nuestros experimentados guías locales. Consejos de expertos, fácil acceso y mucho más.',
 		CTA: {
 			SKIP: 'Me saltaré',
+			INCLUSIONS_CTA: 'Ver lo que incluye',
 			PROCEED: 'Proceda',
 		},
 		ERROR: {
