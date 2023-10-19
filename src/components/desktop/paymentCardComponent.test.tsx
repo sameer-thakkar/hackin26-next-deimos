@@ -35,7 +35,7 @@ describe('PaymentCardComponent', () => {
 		expect(screen.getByText('Name on Card')).toBeInTheDocument();
 		expect(screen.getByText('Card Number')).toBeInTheDocument();
 		expect(
-			screen.getByPlaceholderText('XXXX XXXX XXXX XXXX'),
+			screen.getByPlaceholderText('0000 0000 0000 0000'),
 		).toBeInTheDocument();
 		expect(screen.getByText('Expiry')).toBeInTheDocument();
 		expect(screen.getByPlaceholderText('MM/YY')).toBeInTheDocument();
