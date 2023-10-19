@@ -55,12 +55,15 @@ const ContentBookButton = ({
 	isButtonLoading,
 	setIsButtonLoading,
 }: ContentBookButtonProps) => {
+	const [isButtonWaitingForInventory, setIsButtonWaitingForInventory] =
+		useState(!!inventoryData);
 	useEffect(() => {
-		if (isButtonLoading && inventoryData) {
+		if (isButtonWaitingForInventory && inventoryData) {
 			setIsButtonLoading(false);
+			setIsButtonWaitingForInventory(false);
 			onClick();
 		}
-	}, [isButtonLoading, inventoryData]);
+	}, [isButtonWaitingForInventory, inventoryData]);
 
 	if (!booking) return null;
 
@@ -82,6 +85,7 @@ const ContentBookButton = ({
 		let flowType;
 		if (!(isMultiVariant && !selectedVariantId) && !inventoryData) {
 			setIsButtonLoading(true);
+			setIsButtonWaitingForInventory(true);
 			return;
 		}
 		if (isOpenDated) {
@@ -136,6 +140,7 @@ const ContentBookButton = ({
 					true,
 					product,
 				);
+				setIsButtonLoading(false);
 			} else {
 				openDateCalendar();
 			}
