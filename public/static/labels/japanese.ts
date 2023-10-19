@@ -35,7 +35,7 @@ export const JA = {
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: '人気順',
-	CP_OUR_RECOMMENDATION: 'おすすめ',
+	CP_PICKED_FOR_YOU: 'おすすめ',
 	CP_PRICE_LOW_HIGH: '安い順',
 	CP_PRICE_HIGH_LOW: '高い順',
 

@@ -32,7 +32,7 @@ export const ID = {
 		CTA: 'Ayo Pergi',
 	},
 	CP_SORT_POPULARITY: 'Popularitas',
-	CP_OUR_RECOMMENDATION: 'Rekomendasi Kami',
+	CP_PICKED_FOR_YOU: 'Rekomendasi Kami',
 	CP_PRICE_LOW_HIGH: 'Harga (Rendah ke Tinggi)',
 	CP_PRICE_HIGH_LOW: 'Harga (Tinggi ke Rendah)',
 	CP_TOP_CARD_DESC: 'Pengalaman {0} di {1}',

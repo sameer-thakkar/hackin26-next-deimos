@@ -36,10 +36,10 @@ export const NL = {
 
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
-	CP_SORT_POPULARITY: 'Populariteit',
-	CP_OUR_RECOMMENDATION: 'Onze aanbevelingen',
-	CP_PRICE_LOW_HIGH: 'Prijs (Laag naar Hoog)',
-	CP_PRICE_HIGH_LOW: 'Prijs (Hoog naar Laag)',
+	CP_SORT_POPULARITY: 'Populairst',
+	CP_PICKED_FOR_YOU: 'Speciaal voor jou',
+	CP_PRICE_LOW_HIGH: 'Prijs (laagste eerst)',
+	CP_PRICE_HIGH_LOW: 'Prijs (hoogste eerst)',
 	WHAT_CUSTOMERS_LOVE: 'Wat klanten geweldig vinden aan {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -47,7 +47,7 @@ export const NL = {
 	CPEX_VIEW_ALL: 'Bekijk alle Ervaringen',
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filters',
-	CPF_SORT_BY: 'Sorteer op',
+	CPF_SORT_BY: 'Sorteren op',
 	CPF_PRICE_RANGE: 'Prijsbereik',
 	CPF_EVENT_TIME: 'Evenement Tijd',
 	CPF_EVENT_DATE: 'Evenement Datum',

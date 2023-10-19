@@ -33,7 +33,7 @@ export const AR = {
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: 'شعبية',
-	CP_OUR_RECOMMENDATION: 'اقتراحاتنا',
+	CP_PICKED_FOR_YOU: 'اقتراحاتنا',
 	CP_PRICE_LOW_HIGH: 'السعر (من الأدنى الى الأعلى)',
 	CP_PRICE_HIGH_LOW: 'السعر (من الأعلى الى الأدنى)',
 	WHAT_CUSTOMERS_LOVE: 'ما يحبه العملاء {0} في {1}',

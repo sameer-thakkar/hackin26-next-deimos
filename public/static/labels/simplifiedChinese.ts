@@ -35,7 +35,7 @@ export const ZH_HANS = {
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: '受欢迎度',
-	CP_OUR_RECOMMENDATION: '我们的推荐',
+	CP_PICKED_FOR_YOU: '我们的推荐',
 	CP_PRICE_LOW_HIGH: '价格 (从低到高)',
 	CP_PRICE_HIGH_LOW: '价格 (从高到低)',
 

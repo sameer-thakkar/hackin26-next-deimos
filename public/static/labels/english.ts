@@ -36,10 +36,10 @@ export const EN = {
 
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
-	CP_SORT_POPULARITY: 'Popularity',
-	CP_OUR_RECOMMENDATION: 'Our Recommendations',
-	CP_PRICE_LOW_HIGH: 'Price (Low to High)',
-	CP_PRICE_HIGH_LOW: 'Price (High to Low)',
+	CP_SORT_POPULARITY: 'Most popular',
+	CP_PICKED_FOR_YOU: 'Picked for you',
+	CP_PRICE_LOW_HIGH: 'Price (low to high)',
+	CP_PRICE_HIGH_LOW: 'Price (high to low)',
 	WHAT_CUSTOMERS_LOVE: 'What customers love about {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -47,7 +47,7 @@ export const EN = {
 	CPEX_VIEW_ALL: 'View all Experiences',
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filters',
-	CPF_SORT_BY: 'Sort By',
+	CPF_SORT_BY: 'Sort by',
 	CPF_PRICE_RANGE: 'Price Range',
 	CPF_EVENT_TIME: 'Event Time',
 	CPF_EVENT_DATE: 'Event Date',

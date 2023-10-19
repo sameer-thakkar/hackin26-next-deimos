@@ -1221,7 +1221,7 @@ export const SORT_MODE_KEY = {
 export const SORT_MODE = {
 	RECOMMENDED: {
 		key: SORT_MODE_KEY.RECOMMENDED,
-		label: 'CP_OUR_RECOMMENDATION', // cannot localize here since this gets pre-computed
+		label: 'CP_PICKED_FOR_YOU', // cannot localize here since this gets pre-computed
 		type: SORT_TYPE_MODES.RECOMMENDED,
 		order: null, // RECOMMENDED does not require a sort order. The default though is ASC.
 	},

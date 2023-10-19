@@ -37,10 +37,10 @@ export const IT = {
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
-	CP_SORT_POPULARITY: 'Popolarità',
-	CP_OUR_RECOMMENDATION: 'I Nostri Consigli',
-	CP_PRICE_LOW_HIGH: 'Prezzo (dal più basso al più alto)',
-	CP_PRICE_HIGH_LOW: 'Prezzo (dal più alto al più basso)',
+	CP_SORT_POPULARITY: 'I più popolari',
+	CP_PICKED_FOR_YOU: 'Scelti per te',
+	CP_PRICE_LOW_HIGH: 'Prezzo (dal più basso)',
+	CP_PRICE_HIGH_LOW: 'Prezzo (dal più alto)',
 	WHAT_CUSTOMERS_LOVE: '{0} a {1}: cosa è piaciuto ai clienti.',
 
 	// mobile expandedCategoryPage.jsx

@@ -37,8 +37,8 @@ export const FR = {
 
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
-	CP_SORT_POPULARITY: 'Popularité',
-	CP_OUR_RECOMMENDATION: 'Nos recommandations',
+	CP_SORT_POPULARITY: 'Les plus populaires',
+	CP_PICKED_FOR_YOU: 'Sélectionnées pour vous',
 	CP_PRICE_LOW_HIGH: 'Prix (croissant)',
 	CP_PRICE_HIGH_LOW: 'Prix (décroissant)',
 	WHAT_CUSTOMERS_LOVE: 'Ce que nos clients aiment à propos des {0} à {1}',

@@ -77,7 +77,7 @@ class SortOrders extends React.Component<Props> {
 					onClick={this.onRecommendedClicked}
 				>
 					<SortTypeText className={'sort-type-text'}>
-						{strings.CP_OUR_RECOMMENDATION}
+						{strings.CP_PICKED_FOR_YOU}
 					</SortTypeText>
 					<div className='sort-radio' />
 				</div>

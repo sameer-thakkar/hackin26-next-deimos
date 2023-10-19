@@ -26,7 +26,7 @@ export const KO = {
 		description: '당신만을 위해 엄선한 액티비티',
 	},
 	CP_SORT_POPULARITY: '인기상품',
-	CP_OUR_RECOMMENDATION: '추천상품',
+	CP_PICKED_FOR_YOU: '추천상품',
 	CP_PRICE_LOW_HIGH: '가격 (낮은가격순)',
 	CP_PRICE_HIGH_LOW: '가격 (높은가격순)',
 	CPEX_TITLE:

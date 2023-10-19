@@ -30,7 +30,7 @@ export const ZH_HANT = {
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: '受歡迎度',
-	CP_OUR_RECOMMENDATION: '我們的推薦',
+	CP_PICKED_FOR_YOU: '我們的推薦',
 	CP_PRICE_LOW_HIGH: '價格 (從低到高)',
 	CP_PRICE_HIGH_LOW: '價格 (從高到低)',
 

@@ -567,7 +567,7 @@ export const getStructuredFilters = (filters: any) => {
 				}
 				break;
 			default:
-				sortLabel = EN['CP_OUR_RECOMMENDATION'];
+				sortLabel = EN['CP_PICKED_FOR_YOU'];
 				break;
 		}
 		return {
