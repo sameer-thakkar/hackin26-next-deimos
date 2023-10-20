@@ -1440,6 +1440,7 @@ export const getProductBoosters = ({
 	availableBoostersInfo.shift();
 	switch (pageType) {
 		case PAGE_TYPE.HOME:
+		case PAGE_TYPE.SEARCH_LIST:
 			l2Booster = cityName;
 			break;
 		case PAGE_TYPE.CITY:
