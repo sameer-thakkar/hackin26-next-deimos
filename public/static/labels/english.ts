@@ -2039,7 +2039,7 @@ export const EN = {
 	},
 	COOKIE_BANNER: {
 		DESKTOP:
-			'Headout uses cookies, to enhance your website journey one byte at a time.',
+			'Headout uses cookies to enhance your website journey one byte at a time.',
 		MOBILE: 'Cookies at work.',
 		LEARN_MORE: 'Learn more.',
 	},

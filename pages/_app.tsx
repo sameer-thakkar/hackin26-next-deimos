@@ -332,7 +332,7 @@ class AppElements extends App<Props> {
 		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
 		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { store, lang } = this.props;
+		const { store, lang, isCookieBannerShown } = this.props;
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		store.dispatch(fetchUserGeoLocation());
@@ -436,8 +436,10 @@ class AppElements extends App<Props> {
 				validatorFn: validateMessage,
 			}).then(onMessageReceived, onMessageTimeout);
 
-		this.changeCookieBannerState(!read(HIDE_COOKIE_BANNER_KEY, false));
-		write(HIDE_COOKIE_BANNER_KEY, true);
+		if (isCookieBannerShown) {
+			this.changeCookieBannerState(!read(HIDE_COOKIE_BANNER_KEY, false));
+			write(HIDE_COOKIE_BANNER_KEY, true);
+		}
 	}
 
 	componentDidUpdate() {
@@ -734,7 +736,7 @@ class AppElements extends App<Props> {
 			!isManageBookingPage &&
 			!isConfirmationPage &&
 			!isAppTicketsPage &&
-			!showCookieBanner;
+			!shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
@@ -894,6 +896,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		? req.headers['x-bot'] === 'true'
 		: PlatformUtils.isBot(userAgent);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
+	const { cookieBanner } = query;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
@@ -1170,6 +1173,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		isBot: isUABot,
 		isCritical: isCritical,
 		isCriticalEnabled: isCriticalEnabled,
+		isCookieBannerShown: cookieBanner !== 'false',
 		err: ctx.err,
 	};
 };

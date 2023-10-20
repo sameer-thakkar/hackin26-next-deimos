@@ -13,7 +13,12 @@ import { getDeviceType, getUserCountryCode } from 'Utils/stateUtils';
 import { DEVICE_TYPE, GDPR_COUNTRY_CODES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { CookieContainer, StyledLink, TextContainer } from './styles';
+import {
+	CloseButton,
+	CookieContainer,
+	StyledLink,
+	TextContainer,
+} from './styles';
 import { TProps } from './types';
 
 export const HIDE_COOKIE_BANNER_KEY = 'cookie-banner-closed';
@@ -21,9 +26,12 @@ export const HIDE_COOKIE_BANNER_KEY = 'cookie-banner-closed';
 const CookieBanner = ({ hideCookieBanner }: TProps) => {
 	const [isHidden, setIsHidden] = useState(false);
 	const router = useRouter();
-	const query = useRef<any>();
+	const path = useRef<any>();
 
-	const hide = () => {
+	const hide = (
+		e?: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement, MouseEvent>,
+	) => {
+		e?.stopPropagation();
 		setTimeout(hideCookieBanner, 300);
 		setIsHidden(true);
 	};
@@ -38,12 +46,12 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 	});
 
 	useEffect(() => {
-		if (!query.current) {
-			query.current = router.query;
+		if (!path.current) {
+			path.current = router.asPath;
 			return;
 		}
 		hide();
-	}, [router.query]);
+	}, [router.asPath]);
 
 	useEffect(() => {
 		if (!isGDPRCompliant) hide();
@@ -60,7 +68,7 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 						? strings.COOKIE_BANNER.DESKTOP
 						: strings.COOKIE_BANNER.MOBILE}{' '}
 				</LSpan>
-				<Link href={'/privacy-policy'} passHref>
+				<Link href={'/privacy-policy/'} passHref>
 					<StyledLink
 						onClick={hide}
 						id='cookie-privacy-policy-link'
@@ -70,7 +78,9 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 					</StyledLink>
 				</Link>
 			</TextContainer>
-			<CrossIconSvg className='cross-icon' onClick={hide} />
+			<CloseButton onClick={hide}>
+				<CrossIconSvg />
+			</CloseButton>
 		</CookieContainer>
 	);
 };
