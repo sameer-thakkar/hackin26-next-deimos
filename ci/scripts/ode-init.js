@@ -2,9 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 const JS_REPLACEMENTS = {
-	'www.test-headout.com': `${process.env.DEPLOY_NAMESPACE}.deimos.test-headout.com`,
-	'api.test-headout.com': `${process.env.DEPLOY_NAMESPACE}.api.test-headout.com`,
-	'calipso.test-headout.internal': `${process.env.DEPLOY_NAMESPACE}.api.test-headout.com`,
+	'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.test-headout.com`,
+	'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
+	'calipso.test-headout.internal': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
 	'"test"': '"ondemand"',
 };
 

@@ -23,7 +23,7 @@ export const getDomainConfig =
 				break;
 			case isOnDemandEnv():
 				finalDomain = process.env.NEXT_PUBLIC_BASE_URL?.replace(
-					`${process.env.DEPLOY_NAMESPACE}.deimos`,
+					`${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos`,
 					'www',
 				);
 				break;
