@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import classNames from 'classnames';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -32,6 +33,7 @@ type Props = {
 	cityFeedPage?: any;
 	isHomePage?: boolean;
 	isNearbyCities?: any;
+	isCreditsPage?: boolean;
 };
 
 const HorizontalCityCardList = ({
@@ -44,6 +46,7 @@ const HorizontalCityCardList = ({
 	cityFeedPage,
 	isHomePage,
 	isNearbyCities,
+	isCreditsPage,
 }: Props) => (
 	<div
 		className={`circular-categories-container ${
@@ -73,7 +76,12 @@ const HorizontalCityCardList = ({
 				</Link>
 			</div>
 		</Conditional>
-		<div className='circular-categories-wrapper clearfix'>
+		<div
+			className={classNames({
+				'circular-categories-wrapper clearfix': true,
+				'credits-circular-categories-spacing': isCreditsPage,
+			})}
+		>
 			{cityCodes.map((cityCode: any, index: any) => {
 				if (isHomePage && index > TOP_DESTINATIONS_COUNT - 1) return;
 				if (isNearbyCities && index > NEAR_BY_CITIES_COUNT - 1) return;

@@ -215,6 +215,7 @@ class CreditsSectionElements extends React.Component<
 							citiesMap={citiesMap}
 							// @ts-expect-error TS(2322): Type '{ paramLang: any; cityCodes: any; citiesMap:... Remove this comment to see the full error message
 							imageInView={4}
+							isCreditsPage={true}
 						/>
 					) : (
 						<CityCardList
@@ -223,7 +224,7 @@ class CreditsSectionElements extends React.Component<
 						/>
 					)}
 				</div>
-				<div className='credits-subsection'>
+				<div className='credits-subsection credits-mobile-nav-spacing'>
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.BROWSE}</LH3>
 					{isMobile ? (
 						<RevampedProductCardGrid
