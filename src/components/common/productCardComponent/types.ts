@@ -26,5 +26,4 @@ export type Props = {
 	updateProductCardQueue?: (
 		productCardUniqueIdentifier: string | null,
 	) => void;
-	productCardMediaExperiemntVariant?: string | null;
 };

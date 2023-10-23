@@ -45,8 +45,7 @@ import {
 import { getElementFromUniqueId } from 'Reducers/productCard';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DESCRIPTORS, PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
+import { DESCRIPTORS, PAGE_TYPE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import {
@@ -87,7 +86,6 @@ const ProductCardComponent = ({
 	isCardInCarousel = false,
 	isParentVisible = false,
 	parentIdentifier = 'UNIQUE_ID',
-	productCardMediaExperiemntVariant,
 	updateActiveProductCard,
 	updateProductCardQueue,
 }: Props) => {
@@ -97,26 +95,29 @@ const ProductCardComponent = ({
 	const { lang: paramLang } = query as { lang: string };
 
 	const [renderAllImages, setRenderAllImages] = useState(false);
-	const { productCard, productCity, pageType, currentCityCode } = useSelector(
-		state => {
+	const { productCard, productCity, pageType, currentCityCode, currentPage } =
+		useSelector(state => {
 			const productCard = cardData ? cardData : getProductCard(state, id);
 			const cityCode = productCard?.cityCode;
 			const productCity = getCity(state, cityCode);
 			const pageType = getCurrentPage(state);
 			const currentCityCode = getCurrentCityCode(state);
+			const currentPage = getCurrentPage(state);
 
 			return {
 				productCity,
 				pageType,
 				productCard,
 				currentCityCode,
+				currentPage,
 			};
-		},
-	);
+		});
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
-	const isTreatment =
-		productCardMediaExperiemntVariant === VARIANTS.SHOW_PRODUCT_CAROUSEL;
+	const showImagesCarousel =
+		currentPage === PAGE_TYPE.HOME ||
+		currentPage === PAGE_TYPE.CITY ||
+		currentPage === PAGE_TYPE.COLLECTION;
 
 	const handleIsActiveProductCard = (isActive: boolean) =>
 		updateActiveProductCard?.(
@@ -135,7 +136,7 @@ const ProductCardComponent = ({
 		let debouneTimeoutId: NodeJS.Timeout;
 		const shouldAttachObserver = isCardInCarousel ? isParentVisible : true;
 
-		if (shouldAttachObserver && isTreatment) {
+		if (shouldAttachObserver && showImagesCarousel) {
 			observer = new IntersectionObserver(
 				entries => {
 					if (entries[0].intersectionRatio === 1) {
@@ -164,11 +165,14 @@ const ProductCardComponent = ({
 			observer?.disconnect();
 		};
 	}, [
-		isTreatment,
 		isParentVisible,
 		isCardInCarousel,
 		isProductCardActive,
 		productCardRef,
+		showImagesCarousel,
+		handleIsActiveProductCard,
+		updateProductCardQueue,
+		productCardUniqueIdentifier,
 	]);
 
 	const handleClick = (e: any) => {
@@ -272,12 +276,12 @@ const ProductCardComponent = ({
 			isProductPage={isProductPage}
 			data-unique-id={productCardUniqueIdentifier}
 			onMouseEnter={
-				isDesktop && isTreatment
+				isDesktop && showImagesCarousel
 					? () => handleIsActiveProductCard(true)
 					: undefined
 			}
 			onMouseLeave={
-				isDesktop && isTreatment
+				isDesktop && showImagesCarousel
 					? () => handleIsActiveProductCard(false)
 					: undefined
 			}
@@ -313,7 +317,7 @@ const ProductCardComponent = ({
 						height={204}
 						id={id}
 						priority={priority}
-						isTreatment={isTreatment}
+						showImagesCarousel={showImagesCarousel}
 					/>
 				</ProductImage>
 				<ProductContent
@@ -409,10 +413,7 @@ const ProductCardWithRef = forwardRef<JSX.Element, Props>(function Product(
 
 	const { state, dispatch } = useProductCardContext();
 
-	const {
-		activeProductCard: activeProductCardUniqueId,
-		productCardMediaExperiemntVariant,
-	} = state;
+	const { activeProductCard: activeProductCardUniqueId } = state;
 	const activeProductCard = getElementFromUniqueId(activeProductCardUniqueId);
 	const isProductCardActive =
 		!!activeProductCard && productCardRef.current === activeProductCard;
@@ -435,9 +436,6 @@ const ProductCardWithRef = forwardRef<JSX.Element, Props>(function Product(
 			isProductCardActive={isProductCardActive}
 			updateActiveProductCard={updateActiveProductCard}
 			updateProductCardQueue={updateProductCardQueue}
-			productCardMediaExperiemntVariant={
-				productCardMediaExperiemntVariant
-			}
 			{...props}
 		/>
 	);

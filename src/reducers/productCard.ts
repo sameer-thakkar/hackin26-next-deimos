@@ -3,20 +3,17 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	PRODUCT_CARD_ACTION_TYPES,
 	setActiveProductCard,
-	setProductCardExperimentVariant,
 	updateActiveProductCardQueue,
 } from 'Actions/productCard';
 
 export type State = {
 	activeProductCard: string | null;
 	activeProductCardQueue: string[];
-	productCardMediaExperiemntVariant: string | null;
 };
 
 export const initialState: State = {
 	activeProductCard: null,
 	activeProductCardQueue: [],
-	productCardMediaExperiemntVariant: null, // TODO: Remove this once the experiment is over
 };
 
 export const getElementFromUniqueId = (id: string | null) => {
@@ -39,8 +36,7 @@ const isDesktop = PlatformUtils.isDesktop();
 
 export type ProductCardAction =
 	| ReturnType<typeof setActiveProductCard>
-	| ReturnType<typeof updateActiveProductCardQueue>
-	| ReturnType<typeof setProductCardExperimentVariant>;
+	| ReturnType<typeof updateActiveProductCardQueue>;
 
 export const productCardReducer = (
 	state = initialState,
@@ -171,14 +167,6 @@ export const productCardReducer = (
 					productCardIdentifier =>
 						productCardIdentifier !== prevCardInViewIdentifier,
 				),
-			};
-		}
-
-		case PRODUCT_CARD_ACTION_TYPES.SET_PRODUCT_CARD_MEDIA_EXPERIMENT_VARIANT: {
-			const { variant } = action.payload;
-			return {
-				...state,
-				productCardMediaExperiemntVariant: variant,
 			};
 		}
 

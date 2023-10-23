@@ -412,7 +412,7 @@ const CollectionsPage = ({
 						key={pinnedCardsId[0]}
 						video={collectionVideoInfo}
 						parentIdentifier={createSanitisedIdentifer(
-							`${pinnedCardSectionTitle}-id`,
+							pinnedCardSectionTitle,
 						)}
 						carousel
 						fullWidthCards

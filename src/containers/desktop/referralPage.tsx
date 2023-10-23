@@ -34,7 +34,7 @@ class ReferralElements extends ReferralPageBase {
 					productIds={productIds}
 					showCityName
 					parentIdentifier={createSanitisedIdentifer(
-						'strings.REFERRAL_PAGE.GET_INSPIRED_SECTION.TITLE',
+						strings.REFERRAL_PAGE.GET_INSPIRED_SECTION.TITLE,
 					)}
 				/>
 			);

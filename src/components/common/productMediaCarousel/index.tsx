@@ -45,7 +45,7 @@ type Props = {
 	isCardActive: boolean;
 	priority?: boolean;
 	shouldDisablePointerEvents: boolean;
-	isTreatment?: boolean;
+	showImagesCarousel?: boolean;
 };
 
 const dotsLimit = 5;
@@ -65,7 +65,7 @@ const ProductCardMediaCarousel = ({
 	isCardActive,
 	priority = false,
 	shouldDisablePointerEvents = false,
-	isTreatment,
+	showImagesCarousel,
 }: Props) => {
 	// Disable carousel for len(images) <= 2
 	const productImages = images.length <= 2 ? images.slice(0, 1) : images;
@@ -178,7 +178,7 @@ const ProductCardMediaCarousel = ({
 							height={height}
 							currentlyPlaying={
 								currentIndex === 0 &&
-								(isCardActive || !isTreatment)
+								(isCardActive || !showImagesCarousel)
 							}
 							eventTracking={true}
 							aria={{

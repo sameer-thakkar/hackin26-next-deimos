@@ -1,14 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
-import { useProductCardContext } from 'Contexts/productCardContext';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getSandboxID } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -16,14 +12,7 @@ import {
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
-import { setProductCardExperimentVariant } from 'Actions/productCard';
-
-import {
-	HOME_PAGE_CONTENT_START_ID,
-	HSID_DEFAULT_VALUE,
-	PAGE_TYPE,
-} from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { HOME_PAGE_CONTENT_START_ID } from 'Constants/constants';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -54,15 +43,6 @@ const options = {
 		: '-30px 0px 0px 0px',
 };
 
-const experimentPages = [
-	PAGE_TYPE.HOME,
-	PAGE_TYPE.CITY,
-	PAGE_TYPE.COLLECTION,
-	PAGE_TYPE.CATEGORY,
-	PAGE_TYPE.SUB_CATEGORY,
-	PAGE_TYPE.TOURS,
-];
-
 const CommonHeader = (props: any) => {
 	const {
 		router: { query, pathname, asPath },
@@ -74,28 +54,6 @@ const CommonHeader = (props: any) => {
 	let isHomePage = isHomePageUrl(location.pathname);
 	const [homePageTransparentBar, setHomePageTransparentBar] =
 		useState(isHomePage);
-
-	const { hsid } = useSelector(state => ({
-		hsid: getSandboxID(state),
-	}));
-
-	const { state, dispatch } = useProductCardContext();
-	const { productCardMediaExperiemntVariant } = state;
-
-	useEffect(() => {
-		const isExperimentPage = experimentPages.includes(currentPage);
-		if (
-			hsid !== HSID_DEFAULT_VALUE &&
-			!productCardMediaExperiemntVariant &&
-			isExperimentPage
-		) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PRODUCT_CAROUSEL,
-				hsid,
-			);
-			dispatch?.(setProductCardExperimentVariant(variant));
-		}
-	}, [currentPage, dispatch, hsid, productCardMediaExperiemntVariant]);
 
 	useEffect(() => {
 		if (!isHomePage) return;
