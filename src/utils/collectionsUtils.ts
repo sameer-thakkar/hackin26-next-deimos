@@ -666,6 +666,7 @@ export const shouldShowCollectionRating = (ratingsInfo: {
 	averageRating: number;
 	ratingsCount: number;
 }) => {
+	if (!ratingsInfo) return false;
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return averageRating >= 4 && ratingsCount >= 100;
 };

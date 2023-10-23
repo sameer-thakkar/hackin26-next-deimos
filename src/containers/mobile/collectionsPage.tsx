@@ -316,10 +316,6 @@ const CollectionsPage = ({
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
-	const {
-		averageRating,
-		ratingsCount,
-	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
@@ -338,6 +334,31 @@ const CollectionsPage = ({
 	const collectionVideoInfo: CollectionVideo = {
 		url: videos?.[0]?.url,
 		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
+	};
+
+	const getCollectionRating = () => {
+		if (!shouldShowCollectionRating(ratingsInfo)) return null;
+		const { averageRating, ratingsCount } = ratingsInfo;
+		return (
+			<p className={'collection-ratings'}>
+				<StarSvg
+					className={'rating-star'}
+					role='img'
+					aria-hidden='true'
+				/>
+				<LSpan className={'average-rating'} aria-hidden='true'>
+					{averageRating.toPrecision(2)}
+				</LSpan>
+				<LSpan className={'ratings-count'} aria-hidden='true'>
+					({truncateNumber(ratingsCount).toLowerCase()}{' '}
+					{strings.RATINGS.plural.toLowerCase()})
+				</LSpan>
+				<span className={'sr-only'}>
+					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
+					{ratingsCount} {strings.RATINGS.plural}.
+				</span>
+			</p>
+		);
 	};
 
 	useEffect(() => {
@@ -362,26 +383,7 @@ const CollectionsPage = ({
 				/>
 			</BreadCrumbContainer>
 			<HeadingSection>
-				<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
-					<p className={'collection-ratings'}>
-						<StarSvg
-							className={'rating-star'}
-							role='img'
-							aria-hidden='true'
-						/>
-						<LSpan className={'average-rating'} aria-hidden='true'>
-							{averageRating.toPrecision(2)}
-						</LSpan>
-						<LSpan className={'ratings-count'} aria-hidden='true'>
-							({truncateNumber(ratingsCount).toLowerCase()}{' '}
-							{strings.RATINGS.plural.toLowerCase()})
-						</LSpan>
-						<span className={'sr-only'}>
-							Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-							{ratingsCount} {strings.RATINGS.plural}.
-						</span>
-					</p>
-				</Conditional>
+				{getCollectionRating()}
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 				<Conditional if={poiOpDaySchedule}>
 					<OperatingHourTag

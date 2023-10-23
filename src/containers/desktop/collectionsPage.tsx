@@ -48,7 +48,7 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCity } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -345,10 +345,6 @@ const CollectionsPage = ({
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
-	const {
-		averageRating,
-		ratingsCount,
-	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
 	useEffect(() => {
 		const query = location?.query;
@@ -391,8 +387,11 @@ const CollectionsPage = ({
 			: blogPosts.length >= 1;
 	const showCollectionRating = shouldShowCollectionRating(ratingsInfo);
 
-	const getCollectionRating = () => (
-		<Conditional if={showCollectionRating}>
+	const getCollectionRating = () => {
+		if (!showCollectionRating) return null;
+		const { averageRating, ratingsCount } = ratingsInfo;
+
+		return (
 			<p className={'collection-ratings'}>
 				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
 				<LSpan className={'average-rating'} aria-hidden='true'>
@@ -407,8 +406,8 @@ const CollectionsPage = ({
 					{ratingsCount} {strings.RATINGS.plural}.
 				</span>
 			</p>
-		</Conditional>
-	);
+		);
+	};
 
 	const ratingsOHClassNames = classNames('ratings-oh', {
 		'ratings-hidden': !showCollectionRating,
