@@ -1,9 +1,11 @@
+import { sendLog } from 'Server/logger';
+
 import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { shouldFetch } from 'Utils/stateUtils';
+import { getCurrentPage, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -56,6 +58,16 @@ export const fetchNearByCities =
 
 		({ cityLatitude, cityLongitude, cityCode }) =>
 		(dispatch: any, getState: any) => {
+			const currentPage = getCurrentPage(getState());
+			if (!cityLatitude || !cityLongitude) {
+				if (typeof window === 'undefined')
+					sendLog({
+						level: 'ERROR',
+						message: `cityLatitude or/and cityLongitude not defined on ${currentPage}`,
+					});
+				return;
+			}
+
 			const url = `${getApiCDNBaseUrl({
 				state: getState(),
 			})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
