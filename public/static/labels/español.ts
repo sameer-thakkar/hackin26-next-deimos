@@ -1990,4 +1990,14 @@ export const ES = {
 		MOBILE: 'Utilizamos cookies.',
 		LEARN_MORE: 'Más información.',
 	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Buscar',
+		EXPERIENCES_AND_CITIES: 'experiencias y ciudades',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubái',
+		VATICAN_MUSEUMS: 'Museos del Vaticano',
+		ROME: 'Roma',
+		EIFFEl_TOWER: 'Torre Eiffel',
+		PARIS: 'París',
+	},
 };

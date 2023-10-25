@@ -1975,4 +1975,14 @@ export const IT = {
 		MOBILE: 'Usiamo cookie.',
 		LEARN_MORE: 'Scopri di più.',
 	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Cerca:',
+		EXPERIENCES_AND_CITIES: 'esperienze e città',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubai',
+		VATICAN_MUSEUMS: 'Musei vaticani’',
+		ROME: 'Roma',
+		EIFFEl_TOWER: 'Torre Eiffel’',
+		PARIS: 'Parigi',
+	},
 };

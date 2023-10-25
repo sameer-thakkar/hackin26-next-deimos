@@ -1937,4 +1937,14 @@ export const NL = {
 		MOBILE: 'Wij gebruiken cookies.',
 		LEARN_MORE: 'Meer info.',
 	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Zoeken:',
+		EXPERIENCES_AND_CITIES: 'ervaringen en steden',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubái',
+		VATICAN_MUSEUMS: 'Vaticaanse Musea',
+		ROME: 'Rome',
+		EIFFEl_TOWER: 'Eiffeltoren',
+		PARIS: 'Parijs',
+	},
 };

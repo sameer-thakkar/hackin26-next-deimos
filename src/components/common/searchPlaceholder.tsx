@@ -3,10 +3,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import {
-	SEARCH_PLACEHOLDER,
-	SEARCH_PLACEHOLDER_ITEMS,
-} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -69,6 +66,17 @@ const getTransformOffset = (itemFontLabel: string) => {
 };
 
 const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
+	const SEARCH_PLACEHOLDER_ITEMS = [
+		strings.SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES,
+		strings.SEARCHBAR_TEXTS.BURJ_KHALIFA,
+		strings.SEARCHBAR_TEXTS.DUBAI,
+		strings.SEARCHBAR_TEXTS.VATICAN_MUSEUMS,
+		strings.SEARCHBAR_TEXTS.ROME,
+		strings.SEARCHBAR_TEXTS.EIFFEl_TOWER,
+		strings.SEARCHBAR_TEXTS.PARIS,
+		strings.SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES,
+	];
+
 	const scrollingContainerRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -129,7 +137,7 @@ const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
 				role={'presentation'}
 				aria-hidden={'true'}
 			>
-				{SEARCH_PLACEHOLDER}
+				{strings.SEARCHBAR_TEXTS.SEARCH_FOR}{' '}
 			</StyledItem>
 			<ScrollingContainer
 				ref={scrollingContainerRef}

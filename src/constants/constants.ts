@@ -2044,19 +2044,6 @@ export const SEARCH_INDEX_SETTINGS = {
 	},
 };
 
-export const SEARCH_PLACEHOLDER = 'Search for ';
-
-export const SEARCH_PLACEHOLDER_ITEMS = [
-	'experiences and cities',
-	'Burj Khalifa',
-	'Dubai',
-	'Vatican Museums',
-	'Rome',
-	'Eiffel Tower',
-	'Paris',
-	'experiences and cities',
-];
-
 export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
 
 export const UNIVERSAL_SEARCH_ID = 'universal-search-input';

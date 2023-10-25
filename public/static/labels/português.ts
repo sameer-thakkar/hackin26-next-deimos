@@ -1952,4 +1952,14 @@ export const PT = {
 		MOBILE: 'O trabalho dos cookies.',
 		LEARN_MORE: 'Saiba mais.',
 	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Pesquisar',
+		EXPERIENCES_AND_CITIES: 'experiências e cidades',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubai',
+		VATICAN_MUSEUMS: 'Museus do Vaticano',
+		ROME: 'Roma',
+		EIFFEl_TOWER: 'Torre Eiffel',
+		PARIS: 'Paris',
+	},
 };

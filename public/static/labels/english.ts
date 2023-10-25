@@ -2043,4 +2043,14 @@ export const EN = {
 		MOBILE: 'Cookies at work.',
 		LEARN_MORE: 'Learn more.',
 	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Search for',
+		EXPERIENCES_AND_CITIES: 'experiences and cities',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubai',
+		VATICAN_MUSEUMS: 'Vatican Museums',
+		ROME: 'Rome',
+		EIFFEl_TOWER: 'Eiffel Tower',
+		PARIS: 'Paris',
+	},
 };
