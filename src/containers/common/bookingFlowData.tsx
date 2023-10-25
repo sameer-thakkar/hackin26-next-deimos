@@ -491,7 +491,7 @@ class BookingFlowData extends React.Component<
 		};
 
 		const pollPaymentVerification = async () => {
-			const maxPollingAttempts = 10; // Number of polling attempts
+			const maxPollingAttempts = 15; // Number of polling attempts
 			const pollingInterval = 3000; // Poll every 3 seconds
 			let pollingCount = 0;
 			let stageChanged = false;
