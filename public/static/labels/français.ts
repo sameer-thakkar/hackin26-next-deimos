@@ -145,7 +145,8 @@ export const FR = {
 	GET_CASHBACK: 'Recevez {0} de cashback',
 	GET_CASHBACK_LONG:
 		'Profitez de {0} de cashback en réservant cette expérience',
-
+	GET_CASHBACK_HEADER:
+		'Recevez {0} de cashback sous forme de crédits Headout',
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Points forts',
 	PP_HEADING_INCLUSIONS: 'Inclus',

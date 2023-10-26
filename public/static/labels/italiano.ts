@@ -143,6 +143,7 @@ export const IT = {
 	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',
 	GET_CASHBACK: 'Ricevi {0} in cashback',
 	GET_CASHBACK_LONG: 'Prenota questa esperienza e ottieni il {0} di cashbac',
+	GET_CASHBACK_HEADER: 'Ottieni {0} di cashback in crediti Headout',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',

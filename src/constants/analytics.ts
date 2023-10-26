@@ -149,6 +149,7 @@ export const ANALYTICS_PROPERTIES = {
 	IS_SELECTED: 'Is Selected',
 	NUMBER_OF_EXPERIENCES: 'No Of Experiences',
 	PERSONA_TYPE: 'Persona Type',
+	TAB_STATE: 'Tab State',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -283,18 +284,20 @@ export const ANALYTICS_EVENTS = {
 		EXPERIENCES_FILTERED: 'Experiences Filtered',
 		PAGE_VIEWED: 'Persona Page Viewed',
 	},
+	IMAGE_GALLERY: {
+		OPENED: 'Image Gallery Opened',
+		CLOSED: 'Image Gallery Closed',
+		TAB_SWITCHED: 'Image Gallery Tab Switched',
+	},
 };
 
 export const SELECT_PAGE = {
 	IMAGE_CLICKED: 'Select Page Image Clicked',
 	IMAGE_VIEWED: 'Select Page Image Viewed',
-	IMAGE_GALLERY_OPENED: 'Image Gallery Opened',
-	IMAGE_GALLERY_CLOSED: 'Image Gallery Closed',
 	TAB_SWITCH: 'Select Page Tab Switched',
 	INFO_DRAWER_OPEN: 'Important Information Drawer Opened',
 	CONTENT_TAB_SECTION: 'Content Tab Section Clicked',
 	EXPERIMENT_VIEWED: 'Experiment Viewed',
-	IMAGE_GALLERY_TAB_SWITCHED: 'Image Gallery Tab Switched',
 	RATING_WIDGET_CLICKED: 'Ratings Widget Clicked',
 	SELECT_PAGE_CTA_CLICKED: 'Select Page CTA Clicked',
 };

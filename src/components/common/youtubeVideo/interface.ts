@@ -1,4 +1,5 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { PlyrEvent } from 'plyr';
 
 export interface IYoutubeVideoProps {
 	autoplay?: boolean;
@@ -7,7 +8,9 @@ export interface IYoutubeVideoProps {
 	children?: ReactNode;
 	loop?: boolean;
 	fullscreenOnPlay?: boolean;
+	ratio?: string;
 	onStart?: () => void;
 	onPlay?: () => void;
 	onPause?: () => void;
+	onReady?: (event: PlyrEvent) => void;
 }

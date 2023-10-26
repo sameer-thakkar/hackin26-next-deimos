@@ -137,6 +137,7 @@ export const PT = {
 	PPD_VALIDITY: 'Validade prolongada',
 	PPD_GROUP_SIZE: 'Tamanho do grupo: {0}',
 	GET_CASHBACK: 'Receba {0} em cashback',
+	GET_CASHBACK_HEADER: 'Ganhe {0} de cashback em créditos Headout',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Destaques',

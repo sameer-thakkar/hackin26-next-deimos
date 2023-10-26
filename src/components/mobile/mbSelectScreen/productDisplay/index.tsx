@@ -3,6 +3,7 @@ import { forwardRef, useCallback, useRef, useState } from 'react';
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import SwiperIndicator from 'Components/common/swiperIndicator';
+import { GalleryImage } from 'Components/mobile/photoGallery/GalleryImage';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -11,8 +12,6 @@ import { truncateNumber } from 'Utils/gen';
 import { applyPrimaryColorFromImage } from 'Utils/imageUtils';
 
 import { SELECT_PAGE } from 'Constants/analytics';
-
-import { GalleryImage } from '../photoGallery/GalleryImage';
 
 import {
 	CarouselContainer,

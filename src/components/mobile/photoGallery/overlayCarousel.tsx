@@ -1,8 +1,7 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 
 import Image from 'Components/common/image';
-
-import { DummyImage } from '../skeletonLoader';
+import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 
 import {
 	CarouselContainer,

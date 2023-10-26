@@ -796,6 +796,7 @@ class AppElements extends App<Props> {
 									isDesktop={PlatformUtils.isDesktop()}
 								/>
 							</Conditional>
+
 							<Conditional if={pageLoaded && !hideCommonHeader}>
 								<CommonHeader
 									currentPage={currentPage}
@@ -804,11 +805,13 @@ class AppElements extends App<Props> {
 									}
 								/>
 							</Conditional>
+
 							<Conditional if={isLiveChatEnabled}>
 								<LiveChat isBot={isBot} location={location} />
 							</Conditional>
 							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
 							<StickyBanner location={location} />
+
 							<Conditional if={showComponent && pageLoaded}>
 								<main
 									key='content-main'
@@ -829,6 +832,7 @@ class AppElements extends App<Props> {
 									/>
 								</main>
 							</Conditional>
+
 							<Conditional
 								if={!showComponent && serverStatusCode}
 							>

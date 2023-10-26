@@ -14,6 +14,8 @@ import {
 } from './util';
 
 const FALLBACK_IMG_URL = '//cdn-imgix-open.headout.com/fallback/landscape.svg';
+const KNOWN_SOURCE_PATTERN = /imgix|images\.prismic|i\.ytimg/;
+
 const Image: React.FC<CustomImageProps> = ({
 	height,
 	width,
@@ -36,7 +38,7 @@ const Image: React.FC<CustomImageProps> = ({
 	let futureImageStyle = style;
 	// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
 	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density, fit });
-	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);
+	const isKnownSource = KNOWN_SOURCE_PATTERN.test(finalUrl);
 
 	React.useEffect(() => {
 		const isAcceptableUnkownSource = /blog\/wp-content/.test(finalUrl);

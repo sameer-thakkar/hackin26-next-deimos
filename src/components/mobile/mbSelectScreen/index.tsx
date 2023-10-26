@@ -2,6 +2,7 @@ import {
 	FC,
 	MutableRefObject,
 	ReactNode,
+	useCallback,
 	useEffect,
 	useRef,
 	useState,
@@ -26,7 +27,11 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { trackEvent } from 'Utils/analytics';
 import { getBookPageInstructions } from 'Utils/productUtils';
 
-import { SELECT_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 import { BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -39,7 +44,7 @@ import { ProductDisplay } from './productDisplay';
 import { SelectTab } from './tabSelection';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
-const PhotoGallery = dynamic(() => import('./photoGallery'));
+const PhotoGallery = dynamic(() => import('Components/mobile/photoGallery'));
 
 const InfoContainer = styled.div`
 	padding-bottom: 6rem;
@@ -278,6 +283,54 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 		}
 	};
 
+	const trackTabSwitch = (tabState: string) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.TAB_SWITCHED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]:
+				tabState === 'gallery' ? 'HO Gallery' : 'Guest Snapshots',
+		});
+	};
+
+	const trackEventWithRanking = useCallback(
+		(activeSection: string, ranking: number) => {
+			trackEvent({
+				eventName: SELECT_PAGE.IMAGE_VIEWED,
+				[ANALYTICS_PROPERTIES.RANKING]: ranking,
+				[ANALYTICS_PROPERTIES.TAB_STATE]:
+					activeSection === 'gallery'
+						? 'HO Gallery'
+						: 'Guest Snapshots',
+			});
+		},
+		[activeSection],
+	);
+
+	const onPhotoGalleryOpen = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.OPENED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]:
+				getNonLocalisedTabState(activeSection),
+		});
+	};
+
+	const onPhotoGalleryClose = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.CLOSED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]:
+				getNonLocalisedTabState(activeSection),
+		});
+		toggleGalleryState(false);
+	};
+
+	const handleImageClick = () => {
+		trackEvent({
+			eventName: SELECT_PAGE.IMAGE_CLICKED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]:
+				getNonLocalisedTabState(activeSection),
+		});
+		setGalleryOpen(true);
+	};
+
 	return (
 		<>
 			{activeSection === strings.SELECT_PAGE_REVAMP.MORE_DETAILS && (
@@ -288,13 +341,7 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 				<ProductDisplay
 					ref={tabRef}
 					activeSection={activeSection}
-					handleImageClick={() => {
-						trackEvent({
-							eventName: SELECT_PAGE.IMAGE_CLICKED,
-							'Tab State': getNonLocalisedTabState(activeSection),
-						});
-						setGalleryOpen(true);
-					}}
+					handleImageClick={handleImageClick}
 					getNonLocalisedTabState={getNonLocalisedTabState}
 					scrollToReviews={scrollToReviews}
 					carouselImages={imageUploads ?? []}
@@ -509,17 +556,17 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 				</Conditional>
 				<Conditional if={isGalleryOpen}>
 					<PhotoGallery
-						onClose={() => {
-							trackEvent({
-								eventName: SELECT_PAGE.IMAGE_GALLERY_CLOSED,
-								'Tab State':
-									getNonLocalisedTabState(activeSection),
-							});
-							toggleGalleryState(false);
-						}}
-						activeTab={getNonLocalisedTabState(activeSection)}
+						onOpen={onPhotoGalleryOpen}
+						onClose={onPhotoGalleryClose}
 						imageUploads={imageUploads}
 						reviews={reviews}
+						onTabClick={trackTabSwitch}
+						onImagePreviewClick={(activeSection, jumpToIndex) => {
+							trackEventWithRanking(
+								activeSection,
+								jumpToIndex + 1,
+							);
+						}}
 					/>
 				</Conditional>
 			</MbSelectScreenWrapper>

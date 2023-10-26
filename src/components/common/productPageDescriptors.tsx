@@ -30,22 +30,30 @@ const DescriptorsWrapper = styled.div<{ useGridLayout?: boolean }>`
 		margin: 2em 0 2em;
 		display: block;
 		border-bottom: 1px solid ${colors.GREY.G7};
+
+		&.no-margin {
+			margin: 0 0 2rem;
+		}
 	}
 `;
 
 type Props = {
 	product: any;
 	cookies?: any;
+	className?: string;
 };
 
-const ProductPageDescriptors = ({ product }: Props) => {
+const ProductPageDescriptors = ({ product, className }: Props) => {
 	const descriptors = getDescriptorList(product).filter((x: any) => x);
 	const descriptorsLength = descriptors.length;
 
 	if (!descriptorsLength) return null;
 
 	return (
-		<DescriptorsWrapper useGridLayout={descriptorsLength > 3}>
+		<DescriptorsWrapper
+			useGridLayout={descriptorsLength > 3}
+			className={className}
+		>
 			{descriptors.map((item: any) => (
 				<TourDescriptor
 					icon={item.icon}

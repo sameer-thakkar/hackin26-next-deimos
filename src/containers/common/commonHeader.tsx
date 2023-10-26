@@ -1,18 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import cookies from 'nookies';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
-import { HOME_PAGE_CONTENT_START_ID } from 'Constants/constants';
+import {
+	EXPERIENCE_PAGE_CONTENT_START_ID,
+	HOME_PAGE_CONTENT_START_ID,
+	HSID_DEFAULT_VALUE,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -37,11 +45,9 @@ const shouldHideDesktopHeader = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString('supply-partner', location) ||
 	doesCurrentRouteIncludeString('/payment/payment-proof', location);
 
-const options = {
-	rootMargin: PlatformUtils.isDesktop()
-		? '-130px 0px 0px 0px'
-		: '-30px 0px 0px 0px',
-};
+const getOptions = (isDesktop: boolean) => ({
+	rootMargin: isDesktop ? '-130px 0px 0px 0px' : '-30px 0px 0px 0px',
+});
 
 const CommonHeader = (props: any) => {
 	const {
@@ -50,25 +56,50 @@ const CommonHeader = (props: any) => {
 		setFetchNearbyCities,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const cookie = cookies.get();
+	const hsid = cookie['h-sid'];
 	const { lang = 'en' } = query;
-	let isHomePage = isHomePageUrl(location.pathname);
-	const [homePageTransparentBar, setHomePageTransparentBar] =
-		useState(isHomePage);
+	const [isRedesignedExperiment, setIsRedesignedExperiment] = useState(false);
 
 	useEffect(() => {
-		if (!isHomePage) return;
+		if (hsid?.length && hsid !== HSID_DEFAULT_VALUE) {
+			const useRedesignedExperience =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.EXPERIENCE_PAGE_REDESIGN,
+					hsid,
+					true,
+				) === VARIANTS.SHOW_NEW_EXPERIENCE_PAGE_DESIGN;
+
+			setIsRedesignedExperiment(useRedesignedExperience);
+		}
+	}, [hsid]);
+
+	const isHomePage = isHomePageUrl(location.pathname);
+	const isExperiencePage =
+		isExperiencePageUrl(location.pathname) && isRedesignedExperiment;
+
+	const [transparentBar, setTransparentBar] = useState(
+		isHomePage || isExperiencePage,
+	);
+
+	useEffect(() => {
+		if (!isHomePage && !isExperiencePage) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
-				setHomePageTransparentBar(true);
+				setTransparentBar(true);
 			} else {
 				const eleY = entry.boundingClientRect.y;
 				const windowHeight = window.innerHeight;
-				setHomePageTransparentBar(eleY > windowHeight);
+				setTransparentBar(eleY > windowHeight);
 			}
-		}, options);
+		}, getOptions(PlatformUtils.isDesktop()));
 
-		deseparatelyGetDomEl('#' + HOME_PAGE_CONTENT_START_ID, 5, 500)
+		const contentID = isHomePage
+			? HOME_PAGE_CONTENT_START_ID
+			: EXPERIENCE_PAGE_CONTENT_START_ID;
+
+		deseparatelyGetDomEl('#' + contentID, 5, 500)
 			.then(domEl => {
 				observer.observe(domEl as Element);
 			})
@@ -78,7 +109,7 @@ const CommonHeader = (props: any) => {
 		return () => {
 			observer.disconnect();
 		};
-	}, [isHomePage]);
+	}, [isHomePage, isExperiencePage]);
 
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
@@ -89,7 +120,7 @@ const CommonHeader = (props: any) => {
 			location={location}
 			setFetchNearbyCities={setFetchNearbyCities}
 			paramLang={lang}
-			homePageTransparentBar={homePageTransparentBar}
+			transparentBar={transparentBar}
 		/>
 	);
 	const mobileHeader = (
@@ -99,7 +130,7 @@ const CommonHeader = (props: any) => {
 			// @ts-expect-error TS(2322): Type '{ key: string; show: boolean; location: { qu... Remove this comment to see the full error message
 			location={location}
 			setFetchNearbyCities={setFetchNearbyCities}
-			homePageTransparentBar={homePageTransparentBar}
+			transparentBar={transparentBar}
 		/>
 	);
 	return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;

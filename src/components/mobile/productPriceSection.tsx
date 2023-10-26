@@ -11,8 +11,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-const PriceWrapper = styled.div``;
-
 const OriginalPriceText = styled.div`
 	font-size: 1.2rem;
 	font-family: ${fonts.HALYARD.TEXT};
@@ -24,7 +22,7 @@ const OriginalPriceText = styled.div`
 	}
 `;
 
-const FinalPriceWrapper = styled.div`
+const FinalPriceWrapper = styled.div<{ $isRedesigned?: boolean }>`
 	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: 500;
 	margin-top: 1px;
@@ -35,6 +33,7 @@ const FinalPriceWrapper = styled.div`
 	.final-price-value {
 		font-size: 1.8rem;
 	}
+
 	.discount-percentage {
 		margin-left: 0.8rem;
 		padding: 0.4rem 0.6rem;
@@ -45,31 +44,43 @@ const FinalPriceWrapper = styled.div`
 		letter-spacing: 0.02rem;
 		line-height: 1.2rem;
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.GREEN_3};
-		background-color: ${colors.BACKGROUND_GREEN};
+		color: ${({ $isRedesigned }) =>
+			$isRedesigned ? colors.WHITE : colors.GREEN_3};
+		background-color: ${({ $isRedesigned }) =>
+			$isRedesigned ? colors.GREEN_3 : colors.BACKGROUND_GREEN};
 	}
 `;
 
 type Props = {
 	currency?: any;
 	listingPrice?: any;
+	isRedesigned?: boolean;
 };
 
-const ProductPriceSection = ({ currency, listingPrice }: Props) => {
+const ProductPriceSection = ({
+	currency,
+	listingPrice,
+	isRedesigned,
+}: Props) => {
 	if (!listingPrice) return null;
+
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
+
 	return (
-		<PriceWrapper>
-			<Conditional if={originalPrice > finalPrice}>
-				<OriginalPriceText>
+		<div>
+			<OriginalPriceText>
+				<Conditional if={isRedesigned || originalPrice > finalPrice}>
 					from{' '}
+				</Conditional>
+
+				<Conditional if={originalPrice > finalPrice}>
 					<span className='original-price'>
 						{formatPrice(originalPrice, currency)}
 					</span>
-				</OriginalPriceText>
-			</Conditional>
+				</Conditional>
+			</OriginalPriceText>
 
-			<FinalPriceWrapper>
+			<FinalPriceWrapper $isRedesigned={isRedesigned}>
 				<Conditional if={finalPrice}>
 					<span className='final-price-value'>
 						{formatPrice(finalPrice, currency)}
@@ -85,7 +96,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 					</LSpan>
 				</Conditional>
 			</FinalPriceWrapper>
-		</PriceWrapper>
+		</div>
 	);
 };
 

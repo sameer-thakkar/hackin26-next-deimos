@@ -15,9 +15,11 @@ const YoutubeVideo = ({
 	videoUrl,
 	loop,
 	fullscreenOnPlay,
+	ratio,
 	onStart,
 	onPlay,
 	onPause,
+	onReady,
 	autoplay = false,
 }: IYoutubeVideoProps) => {
 	const [isPlaying, setIsPlaying] = useState(autoplay);
@@ -66,6 +68,7 @@ const YoutubeVideo = ({
 				mute: isWebview ? 1 : 0,
 				origin: getBaseUrl(),
 			},
+			ratio,
 		});
 		player.source = {
 			type: 'video',
@@ -79,6 +82,10 @@ const YoutubeVideo = ({
 
 		player.once('playing', () => {
 			onStart?.();
+		});
+
+		player.on('ready', event => {
+			onReady?.(event);
 		});
 
 		player.on('play', () => {

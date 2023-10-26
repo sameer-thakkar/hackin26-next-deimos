@@ -4,21 +4,23 @@ import dayjs from 'dayjs';
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
+import YoutubeVideo from 'Components/common/youtubeVideo';
+import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { usePhotoGallery } from 'Hooks/usePhotoGallery';
+import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-
-import { DummyImage } from '../skeletonLoader';
 
 import { GalleryImage } from './GalleryImage';
 import { OverlayCarousel } from './overlayCarousel';
 import {
 	CaptionContainer,
 	CarouselImage,
+	CarouselVideo,
 	GalleryContainer,
 	ImagePreview,
 	Pill,
@@ -40,11 +42,17 @@ type Review = {
 	reviewTime: string;
 };
 
+type TabState = 'gallery' | 'reviews';
+
 type PhotoGalleryProps = {
 	imageUploads: ImageUpload[];
+	onOpen?: () => void;
 	onClose: () => void;
 	reviews: Review[];
-	activeTab?: string;
+	videoUrl?: string;
+	backgroundZIndex?: number;
+	onTabClick?: (tabState: TabState) => void;
+	onImagePreviewClick?: (tabState: TabState, index: number) => void;
 };
 
 const TAB_STATES = {
@@ -54,9 +62,12 @@ const TAB_STATES = {
 
 const PhotoGallery = ({
 	imageUploads,
+	onOpen,
 	onClose,
 	reviews,
-	activeTab,
+	backgroundZIndex,
+	onTabClick,
+	onImagePreviewClick,
 }: PhotoGalleryProps) => {
 	const {
 		activeIndex,
@@ -78,9 +89,9 @@ const PhotoGallery = ({
 		handleTabClick,
 	} = usePhotoGallery({
 		imageUploads,
+		onOpen,
 		onClose,
 		reviews,
-		activeTab,
 	});
 
 	const GalleryTabClassnames = classNames({
@@ -95,7 +106,7 @@ const PhotoGallery = ({
 		<SlideUpPopup
 			onClose={onClose}
 			heading={strings.SELECT_PAGE_REVAMP.PHOTO_GALLERY}
-			backgroundZIndex={1000}
+			backgroundZIndex={backgroundZIndex ?? 1000}
 			headerStyles={{
 				background: colors.GREY[22],
 				textAlign: 'center',
@@ -106,7 +117,7 @@ const PhotoGallery = ({
 			bodyStyles={{
 				padding: 0,
 				overflow: 'hidden',
-				height: '75vh',
+				height: '80vh',
 			}}
 			wrapperStyles={{
 				padding: 0,
@@ -122,13 +133,19 @@ const PhotoGallery = ({
 				<TabContainer $activeSection={activeSection}>
 					<div>
 						<p
-							onClick={() => handleTabClick(TAB_STATES.GALLERY)}
+							onClick={() => {
+								onTabClick?.(TAB_STATES.GALLERY as 'gallery');
+								handleTabClick(TAB_STATES.GALLERY);
+							}}
 							className={GalleryTabClassnames}
 						>
 							{strings.SELECT_PAGE_REVAMP.HEADOUT_GALLERY}
 						</p>
 						<p
-							onClick={() => handleTabClick(TAB_STATES.REVIEWS)}
+							onClick={() => {
+								onTabClick?.(TAB_STATES.REVIEWS as 'reviews');
+								handleTabClick(TAB_STATES.REVIEWS);
+							}}
 							className={ReviewTabClassnames}
 						>
 							{strings.SELECT_PAGE_REVAMP.GUEST_SNAPSHOTS}
@@ -178,21 +195,39 @@ const PhotoGallery = ({
 													/>
 													<DummyImage />
 												</div>
-												<p>{item?.nonCustomerName}</p>
+												<p>
+													{getFirstName(
+														item?.nonCustomerName,
+													)}
+												</p>
 											</UserImageWrapper>
 											<span>{reviewTime}</span>
 										</UserContainer>
 									</Conditional>
-									<CarouselImage
-										$activeSection={activeSection}
-										ref={containerRef}
-									>
-										<GalleryImage
-											item={item}
-											width={width}
-											height={height}
-										/>
-									</CarouselImage>
+
+									<Conditional if={item.youtubeUrl}>
+										<CarouselVideo>
+											<YoutubeVideo
+												autoplay
+												isMobile
+												videoUrl={item.youtubeUrl}
+											/>
+										</CarouselVideo>
+									</Conditional>
+
+									<Conditional if={!item.youtubeUrl}>
+										<CarouselImage
+											$activeSection={activeSection}
+											ref={containerRef}
+										>
+											<GalleryImage
+												item={item}
+												width={width}
+												height={height}
+											/>
+										</CarouselImage>
+									</Conditional>
+
 									<CaptionContainer>
 										<Pill>
 											<span>
@@ -218,8 +253,13 @@ const PhotoGallery = ({
 										index === imageList?.length - 1
 									}
 									onClick={() => {
-										index !== activeIndex &&
+										if (index !== activeIndex) {
+											onImagePreviewClick?.(
+												activeSection as TabState,
+												index,
+											);
 											handlePreviewClick(index);
+										}
 									}}
 									key={index}
 									ref={

@@ -60,7 +60,7 @@ import {
 	getWebPathString,
 } from './urlUtils';
 
-export const getCashbackAmount = (product: any) => {
+export const getCashbackAmount = (product: any, lang?: string) => {
 	const { listingPrice } = product;
 	if (!listingPrice) return null;
 	const { cashbackValue, cashbackType } = listingPrice;
@@ -70,7 +70,11 @@ export const getCashbackAmount = (product: any) => {
 			const priceAsString = formatPrice(cashbackValue, currency);
 			return `${priceAsString}`;
 		} else if (cashbackType === 'PERCENTAGE') {
-			return `${cashbackValue}%`;
+			const langWithSpacedSign = ['it', 'es', 'fr', 'de'];
+
+			return lang && langWithSpacedSign.includes(lang)
+				? `${cashbackValue} %`
+				: `${cashbackValue}%`;
 		}
 	}
 	return null;
@@ -1548,6 +1552,20 @@ export const getUniqueRandomOutputs = ({
 		selectedOutputs.push(selectedOutput);
 	}
 	return selectedOutputs;
+};
+
+export const getRatingColor = (colors: any, averageRating?: number): string => {
+	if (!averageRating) {
+		return colors.CANDY_1;
+	} else if (averageRating >= 4) {
+		return colors.GREEN_DARK;
+	} else if (averageRating >= 3 && averageRating < 4) {
+		return colors.GREEN_DARK_2;
+	} else if (averageRating >= 2 && averageRating < 3) {
+		return colors.JOY_MUSTARD_3;
+	} else {
+		return colors.GREY_DS.G3;
+	}
 };
 
 export const shouldUseSuffixWithHypen = (primaryCollectionId: number) => {

@@ -15,7 +15,7 @@ export const PreviewContainer = styled.div<{ $animationState: string }>`
 	bottom: 0;
 	left: 0;
 	padding-left: 2.4rem;
-	padding-bottom: 4.6rem;
+	padding-bottom: 2.4rem;
 	box-sizing: border-box;
 
 	z-index: 9999;
@@ -73,6 +73,15 @@ export const CarouselImage = styled.div<{ $activeSection: string }>`
 	overflow: hidden;
 `;
 
+export const CarouselVideo = styled.div`
+	width: 100%;
+	height: 23.4375rem;
+
+	> div {
+		height: 100%;
+	}
+`;
+
 export const CarouselContainer = styled.div<{ $activeSection: string }>`
 	z-index: -1;
 	width: 100%;
@@ -95,7 +104,7 @@ export const CarouselSlides = styled.div`
 `;
 
 export const GalleryContainer = styled.div`
-	height: 75vh;
+	height: 80vh;
 	width: 100vw;
 	overflow: hidden !important;
 	background: ${colors.BLACK};
@@ -110,7 +119,7 @@ export const CaptionContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	padding: 2.4rem;
+	padding: 1.2rem 2.4rem;
 	box-sizing: border-box;
 	gap: 1.2rem;
 	p {

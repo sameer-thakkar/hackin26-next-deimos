@@ -1,14 +1,29 @@
+import { DefaultRootState } from 'react-redux';
+
 import { combineUnique, customMergeDeep } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
 
-const initialState = {
+export interface State extends DefaultRootState {
+	byId: object;
+	byCardId: object;
+	status: {
+		isFetching: {
+			byId: object;
+			byIds: object;
+		};
+	};
+	productPageExperimentVariant: string | null;
+}
+
+export const initialState: State = {
 	byId: {},
 	byCardId: {},
 	status: { isFetching: { byId: {}, byIds: {} } },
+	productPageExperimentVariant: null,
 };
 
-const addProductCardsToState = (state: any, productCards: any) => {
+const addProductCardsToState = (state: State, productCards: any) => {
 	const productCardsById = productCards.reduce((acc: any, p: any) => {
 		const { id } = p;
 		return {
@@ -32,13 +47,11 @@ const addProductCardsToState = (state: any, productCards: any) => {
 	};
 };
 
-// @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
-export const productStore = (state = initialState, action) => {
+export const productStore = (state = initialState, action: any) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCTS: {
 			return {
 				...state,
-
 				status: {
 					...state['status'],
 
@@ -111,8 +124,7 @@ export const productStore = (state = initialState, action) => {
 	}
 };
 
-// @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
-export const similarProductStore = (state = {}, action) => {
+export const similarProductStore = (state = {}, action: any) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_SIMILAR_PRODUCTS: {
 			const { id } = action;

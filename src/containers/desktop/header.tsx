@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
-import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -493,6 +492,7 @@ type HeaderElementsProps = {
 	host?: string;
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
+	transparentBar?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -865,8 +865,7 @@ class HeaderElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
 			setFetchNearbyCities,
 			currentPage,
-			// @ts-expect-error TS(2339): Property 'homePageTransparentBar' does not exist o... Remove this comment to see the full error message
-			homePageTransparentBar,
+			transparentBar,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -885,7 +884,7 @@ class HeaderElements extends React.Component<
 			location,
 		);
 		const isTransparentHeader =
-			homePageTransparentBar && isHomePageUrl(location.pathname);
+			transparentBar && isHomePageUrl(location.pathname);
 
 		const isDarkPurpleBg = isAppTicketsPage;
 

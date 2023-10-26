@@ -39,6 +39,7 @@ type ContentBookButtonElementsProps = {
 	handleNextStepModalClick?: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
 	inventoryData?: any;
+	isRedesignedExperiment?: boolean;
 };
 
 const ContentBookButtonElements = ({
@@ -50,6 +51,7 @@ const ContentBookButtonElements = ({
 	params,
 	setLoaderView,
 	inventoryData,
+	isRedesignedExperiment,
 }: ContentBookButtonElementsProps) => {
 	const [isLoading, setLoading] = useState(false);
 
@@ -176,9 +178,9 @@ const ContentBookButtonElements = ({
 	}, [setLoaderView]);
 
 	return (
-		<div className='block'>
+		<div className='btn-wrapper'>
 			<Button
-				size='large'
+				size={isRedesignedExperiment ? 'medium' : 'large'}
 				text={getCtaText()}
 				isLoading={isLoading}
 				disabled={!isProductAvailable()}

@@ -44,11 +44,11 @@ type Props = {
 	avgRating?: number;
 	numRatings?: number;
 	reviewSectionRef?: any;
+	trackRatingsWidgetClicks?: () => void;
 };
 
 class ProductRating extends React.PureComponent<Props> {
 	onRatingClick = () => {
-		// @ts-expect-error TS(2339): Property 'trackRatingsWidgetClicks' does not exist... Remove this comment to see the full error message
 		const { trackRatingsWidgetClicks } = this.props;
 		trackRatingsWidgetClicks?.();
 		const domElement = document.querySelector('#reviews-section');

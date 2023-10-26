@@ -22,8 +22,8 @@ type Review = {
 type PhotoGalleryProps = {
 	imageUploads: ImageUpload[];
 	onClose: () => void;
+	onOpen?: () => void;
 	reviews: Review[];
-	activeTab?: string;
 };
 
 const TAB_STATES = {
@@ -34,8 +34,8 @@ const TAB_STATES = {
 export const usePhotoGallery = ({
 	imageUploads,
 	onClose,
+	onOpen,
 	reviews,
-	activeTab,
 }: PhotoGalleryProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [jumpToIndex, setJumpToIndex] = useState(0);
@@ -60,18 +60,11 @@ export const usePhotoGallery = ({
 	}, [activeSection]);
 
 	useEffect(() => {
-		trackEventWithRanking(SELECT_PAGE.IMAGE_VIEWED, jumpToIndex + 1);
-	}, [jumpToIndex]);
-
-	useEffect(() => {
 		const animationTimeout = setTimeout(() => {
 			setAnimationState('enter');
 		}, 400);
 
-		trackEvent({
-			eventName: SELECT_PAGE.IMAGE_GALLERY_OPENED,
-			'Tab State': activeTab,
-		});
+		onOpen?.();
 
 		return () => clearTimeout(animationTimeout);
 	}, []);
@@ -126,20 +119,6 @@ export const usePhotoGallery = ({
 		return reviewMediaData;
 	}, [reviews]);
 
-	const trackEventWithRanking = useCallback(
-		(eventName: string, ranking: number) => {
-			trackEvent({
-				eventName,
-				[ANALYTICS_PROPERTIES.RANKING]: ranking,
-				'Tab State':
-					activeSection === 'gallery'
-						? 'HO Gallery'
-						: 'Guest Snapshots',
-			});
-		},
-		[activeSection],
-	);
-
 	const mediaForReviews = useMemo(
 		() => getMediaForReviews(),
 		[getMediaForReviews],
@@ -171,16 +150,7 @@ export const usePhotoGallery = ({
 
 	const handleTabClick = useCallback(
 		(tabState: string) => {
-			trackEvent({
-				eventName: SELECT_PAGE.IMAGE_GALLERY_TAB_SWITCHED,
-				'Tab State':
-					tabState === TAB_STATES.GALLERY
-						? 'HO Gallery'
-						: 'Guest Snapshots',
-			});
-
 			setActiveSection(tabState);
-
 			setImageList(
 				tabState === TAB_STATES.GALLERY
 					? imageUploads
@@ -208,7 +178,6 @@ export const usePhotoGallery = ({
 		setAnimationState,
 		setSlideDimensions,
 		getMediaForReviews,
-		trackEventWithRanking,
 		mediaForReviews,
 		handlePreviewClick,
 		onAnimationEnd,

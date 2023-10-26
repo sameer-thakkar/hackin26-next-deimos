@@ -141,6 +141,7 @@ export const NL = {
 	PPD_GROUP_SIZE: 'Groepsgrootte {0}',
 	GET_CASHBACK: 'Ontvang {0} cashback',
 	GET_CASHBACK_LONG: 'Geniet van {0} cashback bij boeking van deze ervaring',
+	GET_CASHBACK_HEADER: 'Ontvang {0} cashback in Headout credits',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',

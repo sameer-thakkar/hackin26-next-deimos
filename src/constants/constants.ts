@@ -1636,6 +1636,8 @@ export const SEARCH_RESULT_TYPE = {
 export const DINO_LOTTIE_URL =
 	'https://cdn-imgix-open.headout.com/search/dino.json';
 
+export const CASHBACK_LOTTIE_URL = `https://cdn-imgix.headout.com/assets/lottie/cashbackCoinAnimation.json`;
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',
@@ -2053,6 +2055,8 @@ export const DESKTOP_HEADER_CLASSNAME = 'header-wrapper';
 export const DESKTOP_HEADER_Z_INDEX = 100;
 
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
+
+export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
 
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',

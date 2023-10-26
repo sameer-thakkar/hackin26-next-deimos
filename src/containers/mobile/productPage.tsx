@@ -32,7 +32,9 @@ import ContentBookButton from 'Components/mobile/contentBookButton';
 import CustomHeader from 'Components/mobile/customHeader';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import OldProductBannerCarousel from 'Components/mobile/oldProductBannerCarousel';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
+import ProductBannerContent from 'Components/mobile/productBannerContent';
 import ProductOverview from 'Components/mobile/productOverview';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
@@ -64,6 +66,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
+	getCashbackAmount,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -82,11 +85,16 @@ import {
 
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	PRODUCT_PAGE,
+} from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	APP_ONLY_DISCOUNTS_DATA,
 	BOOKING_FLOW_TYPE,
+	EXPERIENCE_PAGE_CONTENT_START_ID,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -101,10 +109,20 @@ const OperatingHoursTable = dynamic(
 	{ ssr: true },
 );
 
-const ProductPageWrapper = styled.div`
+const ProductPriceSection = dynamic(
+	() => import('Components/mobile/productPriceSection'),
+);
+
+const CashbackSwipesheet = dynamic(
+	() => import('Components/mobile/cashbackSwipesheet'),
+);
+
+const ProductPageWrapper = styled.div<{ $isRedesignedExperience: boolean }>`
 	position: relative;
 	width: 100%;
 	margin: auto;
+	margin-top: ${({ $isRedesignedExperience }) =>
+		$isRedesignedExperience && '-5.6rem'};
 	overflow-x: hidden;
 	background: white;
 
@@ -121,8 +139,21 @@ const ProductPageWrapper = styled.div`
 	}
 `;
 
-const BannerContainer = styled.div`
+const BannerContainer = styled.section`
 	position: relative;
+`;
+
+const BannerGradient = styled.div`
+	position: fixed;
+	background: ${colors.DARK_PURPLE_BANNER_BG};
+	background: linear-gradient(
+		177deg,
+		rgba(21, 1, 42, 0.8) 2.81%,
+		rgba(21, 1, 42, 0) 75%
+	);
+	height: 5.6rem;
+	width: 100%;
+	z-index: 1;
 `;
 
 const PhotosBannerContainer = styled.div`
@@ -138,11 +169,9 @@ const PhotosOverlayWrapper = styled.div`
 	background: #000;
 `;
 
-const ProductWrapper = styled.div`
-	border-radius: 1.6rem 1.6rem 0 0;
+const ProductWrapper = styled.div<{ $isRedesignedExperience: boolean }>`
 	padding: 2.4rem;
 	position: relative;
-	bottom: 1.6rem;
 	background-color: white;
 
 	.top-attractions-carousel-wrapper,
@@ -158,6 +187,16 @@ const ProductWrapper = styled.div`
 	.circular-categories-container {
 		margin-top: 2.4rem;
 	}
+
+	${({ $isRedesignedExperience }) =>
+		!$isRedesignedExperience
+			? `
+		border-radius: 1.6rem 1.6rem 0 0;
+		bottom: 1.6rem;
+	`
+			: `
+		padding-top: 1.2rem;
+	`}
 `;
 
 const ContentOverlay = styled.div`
@@ -242,7 +281,34 @@ const FeedSectionTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
-const BookNowCTA = styled.div`
+const getBookMapCTALangMap = () => {
+	const langMap = ['fr', 'de', 'it', 'nl', 'pt']
+		.map((lang, index, arr) => {
+			const isLast = index === arr.length - 1;
+			return `&.lang-${lang}:not(:has(span.discount-percentage))${
+				!isLast ? ',' : ''
+			}`;
+		})
+		.join('\n');
+
+	return `${langMap} {
+		button {
+			font-size: 1.4rem;
+			line-height: 1.6rem;
+			padding: 7px 16px 9px;
+
+			&::before,
+			&::after {
+				content: '\x00a0';
+				display: inline-block;
+				width: 100%;
+				word-break: break-all;
+			}
+		}
+	}`;
+};
+
+const BookNowCTA = styled.div<{ $isRedesigned?: boolean }>`
 	position: fixed;
 	left: 0;
 	bottom: 0;
@@ -251,6 +317,30 @@ const BookNowCTA = styled.div`
 	z-index: 97;
 	background-color: ${colors.WHITE};
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
+	${({ $isRedesigned }) =>
+		$isRedesigned &&
+		`
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		row-gap: 1.2rem;
+
+		div {
+			flex-grow: 1;
+
+			&:has(span.discount-percentage) {
+				flex-basis: 100%;
+			}
+		}
+
+		.btn-wrapper {
+			flex-basis: 18.2rem;
+			flex-grow: 1;
+		}
+
+		${getBookMapCTALangMap()}
+	`}
 `;
 
 const MapOverlayWrapper = styled.div`
@@ -363,6 +453,7 @@ class ProductPageElements extends ProductPageBase {
 		showMoreReviewsClickCount: 0,
 		isAppOnlyExperimentRecorded: false,
 		showAppOnlyPopup: false,
+		isRedesignedExperiment: false,
 	};
 
 	componentDidMount() {
@@ -374,6 +465,7 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setExperienceRedesignVariant();
 		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
@@ -386,6 +478,10 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid && hsid !== prevHsid && !this.state.isRedesignedExperiment) {
+			this.setExperienceRedesignVariant();
+		}
 
 		if (
 			hsid &&
@@ -566,8 +662,10 @@ class ProductPageElements extends ProductPageBase {
 		const body = (
 			<PhotosOverlayWrapper>
 				<PhotosBannerContainer>
-					<ProductBannerCarousel
-						onSwipe={this.trackExperienceImageScrolled}
+					<OldProductBannerCarousel
+						onSwipe={e =>
+							this.trackExperienceImageScrolled(e.index)
+						}
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
 						pageType={PAGE_TYPE.EXPERIENCE}
@@ -685,10 +783,49 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	trackExperienceImageScrolled = (index: any) => {
+	trackExperienceImageScrolled = (index: any, trigger?: 'User') => {
 		trackEvent({
 			eventName: 'Experience Page Image Scrolled',
 			Ranking: Number(index),
+			...getExperiencePageEventCommonProperties(this.props.product),
+			...(trigger && {
+				'Triggered By': trigger,
+			}),
+		});
+	};
+
+	trackExperienceRatingsClicked = () => {
+		trackEvent({
+			eventName: 'Ratings Widget Clicked',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackImageGalleryOpened = () => {
+		trackEvent({
+			eventName: 'Image Gallery Drawer Opened',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackImageGalleryTypeChange = (
+		galleryType: 'Headout Gallery' | 'Guest Snapshots',
+	) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.OPENED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]: galleryType,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackImageGalleryMediaClick = (
+		galleryType: 'Headout Gallery' | 'Guest Snapshots',
+		isVideo: boolean,
+	) => {
+		trackEvent({
+			eventName: 'Image Gallery Media Clicked',
+			[ANALYTICS_PROPERTIES.TAB_STATE]: galleryType,
+			'Is Video': isVideo,
 			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};
@@ -749,6 +886,14 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackCashbackDrawerOpened = () => {
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			'Tooltip Type': 'cashback',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	isInWebviewMode = () => {
 		const { location } = this.props;
 		const isInWebviewMode = getSourceFromUrl(location) === 'app';
@@ -789,6 +934,7 @@ class ProductPageElements extends ProductPageBase {
 			overlayFooter,
 			showLoaderView,
 			nextStepCTAClicked,
+			isRedesignedExperiment,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -815,7 +961,10 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 			experienceVideo = {},
 			poiInfo,
+			currency,
+			listingPrice,
 		} = product;
+
 		const videoUrl = experienceVideo?.url;
 		const topUserReviews = getReviewsWithImageUrls(topReviews);
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
@@ -839,31 +988,95 @@ class ProductPageElements extends ProductPageBase {
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
+		const cashbackAmount = getCashbackAmount(product, lang);
+
 		return (
-			<ProductPageWrapper key='content-page'>
+			<ProductPageWrapper
+				key='content-page'
+				$isRedesignedExperience={isRedesignedExperiment}
+			>
 				<HelmetUtilities {...helmetFunctions} />
 
 				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
-						<ProductBannerCarousel
-							onSwipe={this.trackExperienceImageScrolled}
-							trackExperienceVideoViewed={
-								this.trackExperienceVideoViewed
-							}
-							banners={this.getBanners()}
-							className='main-page-banner'
-							onClick={this.showPhotosOverlay}
-							pageType={PAGE_TYPE.EXPERIENCE}
-							videoUrl={videoUrl}
-						/>
+						<Conditional if={!isRedesignedExperiment}>
+							<OldProductBannerCarousel
+								onSwipe={e => {
+									this.trackExperienceImageScrolled(e.index);
+								}}
+								trackExperienceVideoViewed={
+									this.trackExperienceVideoViewed
+								}
+								banners={this.getBanners()}
+								className='main-page-banner'
+								onClick={this.showPhotosOverlay}
+								pageType={PAGE_TYPE.EXPERIENCE}
+								videoUrl={videoUrl}
+							/>
+						</Conditional>
+
+						<Conditional if={isRedesignedExperiment}>
+							<BannerGradient />
+
+							<ProductBannerCarousel
+								videoUrl={videoUrl}
+								imageUploads={imageUploads || []}
+								reviews={reviews}
+								onSwipe={e => {
+									const isManuallyTriggered =
+										e.isScrollCustom !== null &&
+										!e.isScrollCustom;
+
+									if (isManuallyTriggered) {
+										this.trackExperienceImageScrolled(
+											e.index,
+											'User',
+										);
+									}
+								}}
+								onGalleryMediaClick={
+									this.trackImageGalleryMediaClick
+								}
+								onGalleryOpen={this.trackImageGalleryOpened}
+								onGalleryChange={
+									this.trackImageGalleryTypeChange
+								}
+							/>
+
+							<ProductBannerContent
+								productName={product.name}
+								primarySubCategory={
+									product.primarySubCategory?.displayName
+								}
+								allTags={product.allTags}
+								reviewsDetails={product.reviewsDetails}
+								trackWidgetClick={
+									this.trackExperienceRatingsClicked
+								}
+							/>
+						</Conditional>
 					</BannerContainer>
 				</Conditional>
-				<ProductWrapper>
+
+				<Conditional if={isRedesignedExperiment && !!cashbackAmount}>
+					<CashbackSwipesheet
+						cashback={cashbackAmount!}
+						trackCashbackDrawerOpened={
+							this.trackCashbackDrawerOpened
+						}
+					/>
+				</Conditional>
+
+				<div id={EXPERIENCE_PAGE_CONTENT_START_ID} />
+
+				<ProductWrapper
+					$isRedesignedExperience={isRedesignedExperiment}
+				>
 					<ProductOverview
 						// @ts-expect-error TS(2769): No overload matches this call.
 						product={product}
-						disableTranslate={true}
 						cookies={cookies}
+						isRedesignedExperiment={isRedesignedExperiment}
 					/>
 
 					<Conditional if={shortSummary}>
@@ -1213,7 +1426,18 @@ class ProductPageElements extends ProductPageBase {
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 					}
 				>
-					<BookNowCTA>
+					<BookNowCTA
+						className={`lang-${lang}`}
+						$isRedesigned={isRedesignedExperiment}
+					>
+						<Conditional if={isRedesignedExperiment}>
+							<ProductPriceSection
+								currency={currency}
+								listingPrice={listingPrice}
+								isRedesigned={isRedesignedExperiment}
+							/>
+						</Conditional>
+
 						<ContentBookButton
 							handleNextStepModalClick={
 								product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
@@ -1222,6 +1446,7 @@ class ProductPageElements extends ProductPageBase {
 							}
 							setLoaderView={this.setLoaderView}
 							scrollToVariantSection={this.scrollToVariantSection}
+							isRedesignedExperiment={isRedesignedExperiment}
 						/>
 					</BookNowCTA>
 				</Conditional>
@@ -1264,6 +1489,7 @@ class ProductPageElements extends ProductPageBase {
 						</ContentOverlayWrapper>
 					</ContentOverlay>
 				</Conditional>
+
 				<Conditional if={this.state.showAppOnlyPopup}>
 					<PopupDrawer discountData={APP_ONLY_DISCOUNTS_DATA[id]} />
 				</Conditional>

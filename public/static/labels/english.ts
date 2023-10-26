@@ -139,6 +139,7 @@ export const EN = {
 	PPD_GROUP_SIZE: 'Group size {0}',
 	GET_CASHBACK: 'Get {0} cashback',
 	GET_CASHBACK_LONG: 'Get {0} Cashback on booking this experience',
+	GET_CASHBACK_HEADER: 'Get {0} cashback as Headout credits',
 	EXTENDED_VALIDITY: 'Extended Validity',
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',

@@ -20,7 +20,6 @@ import {
 const LOAD_BUFFER_SIZE = 3;
 const IS_MOBILE = !PlatformUtils.isDesktop();
 const DATA_INDEX_ATTRIBUTE = 'data-index';
-const SCROLL_ANIMATION_TIME_SLICE = 1000 / 60;
 const getSlideIndex = (slideElement: Element): number => {
 	return +(slideElement.getAttribute(DATA_INDEX_ATTRIBUTE) || 0);
 };

@@ -109,7 +109,7 @@ type ProductBannerProps = {
 	priority?: any;
 };
 
-const ProductBanner = ({
+const OldProductBanner = ({
 	banner,
 	swipeOnly,
 	style,
@@ -144,4 +144,4 @@ const ProductBanner = ({
 	);
 };
 
-export default ProductBanner;
+export default OldProductBanner;

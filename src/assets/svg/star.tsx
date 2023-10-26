@@ -1,11 +1,15 @@
 import * as React from 'react';
 
+import colors from 'Static/typography/colors';
+
 export const StarFullSvg = ({
 	height = 16,
 	width = 16,
+	color = colors.CANDY_1,
 }: {
 	height?: number;
 	width?: number;
+	color?: string;
 }) => {
 	return (
 		<svg
@@ -14,12 +18,13 @@ export const StarFullSvg = ({
 			viewBox='0 0 16 16'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
+			role='none'
 			aria-hidden='true'
 		>
 			<path
 				d='M8.16667 1.69995L10.2267 5.87328L14.8333 6.54662L11.5 9.79328L12.2867 14.38L8.16667 12.2133L4.04667 14.38L4.83333 9.79328L1.5 6.54662L6.10667 5.87328L8.16667 1.69995Z'
-				fill='#e5006e'
-				stroke='#e5006e'
+				fill={color}
+				stroke={color}
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>

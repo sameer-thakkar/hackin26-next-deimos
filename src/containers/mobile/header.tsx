@@ -44,7 +44,6 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 	isExperiencePageUrl,
-	isHomePageUrl,
 } from 'Utils/urlUtils';
 
 import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
@@ -57,6 +56,7 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -82,8 +82,10 @@ const StyledMobileHeader = styled.header<{
 				? `100`
 				: `100001`};
 		padding: 0 2.4em;
-		border-bottom: ${({ currentPage }) =>
-			currentPage === PAGE_TYPE.HOME || currentPage === PAGE_TYPE.CITY
+		border-bottom: ${({ currentPage, $transparentBg }) =>
+			currentPage === PAGE_TYPE.HOME ||
+			currentPage === PAGE_TYPE.CITY ||
+			(currentPage === PAGE_TYPE.EXPERIENCE && $transparentBg)
 				? 'none'
 				: `1px solid ${colors.GREY.EB}`};
 
@@ -291,6 +293,7 @@ type HeaderElementsProps = {
 	host?: string;
 	gtm?: any;
 	activeModal: string | null;
+	transparentBar?: boolean;
 	setActiveModal: (activeModal: string | null) => void;
 	setFetchNearbyCities?: (...args: any[]) => any;
 };
@@ -515,9 +518,7 @@ class HeaderElements extends React.Component<
 			currenciesMap,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router,
-			// @ts-expect-error TS(2339): Property 'homePageTransparentBar' does not exist o... Remove this comment to see the full error message
-			homePageTransparentBar,
-			location,
+			transparentBar,
 			setFetchNearbyCities,
 		} = this.props;
 		const { activeModal } = this.props;
@@ -536,14 +537,12 @@ class HeaderElements extends React.Component<
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-		const isTransparentBar =
-			homePageTransparentBar && isHomePageUrl(location.pathname);
 
 		return (
 			<StyledMobileHeader
 				currentPage={currentPage}
 				className='mobile-header'
-				$transparentBg={isTransparentBar}
+				$transparentBg={transparentBar}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>
@@ -558,7 +557,7 @@ class HeaderElements extends React.Component<
 						<Conditional if={!this.shouldShowBackButton()}>
 							{/* @ts-expect-error */}
 							<Logo
-								forceFullyWhitewash={homePageTransparentBar}
+								forceFullyWhitewash={transparentBar}
 								clickUrl='/'
 							/>
 						</Conditional>
@@ -576,7 +575,7 @@ class HeaderElements extends React.Component<
 							>
 								<SearchIcon
 									stroke={
-										!isTransparentBar && colors.GREY_DS.G2
+										!transparentBar && colors.GREY_DS.G2
 									}
 									role='img'
 									aria-label={
@@ -586,7 +585,7 @@ class HeaderElements extends React.Component<
 							</HeaderElementSection>
 						</Conditional>
 						<HeaderElementSection
-							$whiteText={isTransparentBar}
+							$whiteText={transparentBar}
 							onClick={this.changeLanguageOnClick}
 						>
 							<Conditional
@@ -599,7 +598,7 @@ class HeaderElements extends React.Component<
 								<GlobeIcon
 									isMobile={true}
 									className='descriptionIcon'
-									stroke={isTransparentBar && colors.WHITE}
+									stroke={transparentBar && colors.WHITE}
 									role='img'
 									aria-label={strings.LANGUAGE}
 								/>
@@ -615,7 +614,7 @@ class HeaderElements extends React.Component<
 							}
 						>
 							<HeaderElementSection
-								$whiteText={isTransparentBar}
+								$whiteText={transparentBar}
 								onClick={this.changeCurrencyOnClick}
 							>
 								<span className='elementText no-margin currency-local-symbol'>

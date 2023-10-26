@@ -9,19 +9,19 @@ type Props = {
 	show?: boolean;
 	cookies?: any;
 	setFetchNearbyCities?: any;
-	homePageTransparentBar?: any;
+	transparentBar?: any;
 };
 
 const StickyHeaderFooter = ({
 	show,
 	cookies,
 	setFetchNearbyCities,
-	homePageTransparentBar,
+	transparentBar,
 }: Props) => (
 	<Conditional if={show}>
 		<Header
 			setFetchNearbyCities={setFetchNearbyCities}
-			homePageTransparentBar={homePageTransparentBar}
+			transparentBar={transparentBar}
 			cookies={cookies}
 		/>
 		<StickyFooter />
