@@ -813,7 +813,7 @@ export const GuidedTourPopup = ({
 							variant='primary'
 							width='18rem'
 							onClick={handleProceed}
-							text={strings.PROCEED}
+							text={strings.GUIDED_TOUR_POPUP.CTA.PROCEED}
 						/>
 					</Conditional>
 				</ButtonsContainer>
