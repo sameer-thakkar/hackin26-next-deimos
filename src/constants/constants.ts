@@ -89,6 +89,7 @@ export const BOOKING_FLOW_TYPE = {
 	NORMAL: 'NORMAL',
 	RESERVATION: 'RESERVE',
 	OPEN_DATED: 'OPEN_DATED',
+	AIRPORT_TRANSFER: 'AIRPORT_TRANSFER',
 };
 
 export const BOOKING_FLOW_STAGE = {
@@ -1093,6 +1094,7 @@ export const QUERY_PARAM = {
 	IMPACT_CLICK_ID: 'irclickid',
 	LIVE_PRICE_DISMISS: 'lp-dismiss',
 	BY_HO: 'byHO',
+	AIRPORT_TRANSFER_QUOTE_ID: 'airportTransferQuoteId',
 };
 
 export const LSCACHE_PARAM = {
@@ -1154,6 +1156,7 @@ export const ANALYTICS_FLOW_TYPE = {
 	RESERVE: 'reserve',
 	OPEN_DATED_NO_VARIANT: 'Open Dated No Variant',
 	OPEN_DATED_MULTI_VARIANT: 'Open Dated Multi Variant',
+	AIRPORT_TRANSFERS: 'Airport Transfers',
 };
 
 export const CREDITS_TERMS_AND_CONDITIONS_LINK = '/credits-policy';

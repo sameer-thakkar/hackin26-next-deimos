@@ -5,6 +5,9 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
+import AirportTransfersSelectScreenDesktop from 'Containers/desktop/airportTransfers/airportTransfersSelectScreen';
+import AirportTransfersSelectScreenMobile from 'Containers/mobile/airportTransfers/airportTransfersSelectScreenMobile';
+
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
@@ -199,6 +202,9 @@ const BookingFlowRouteScreen = ({
 
 	const isOpenDated = isTourGroupOpenDated(product);
 
+	const isAirportTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
 	let finalStage = `${stageAsPerUrl}${
@@ -269,6 +275,8 @@ const BookingFlowRouteScreen = ({
 				return <ReservationSelectScreen isDesktop />;
 			case isPaxOnSelectPage:
 				return <SelectScreenDesktopTreatment />;
+			case isAirportTransfer:
+				return <AirportTransfersSelectScreenDesktop />;
 			default:
 				return <SelectScreenDesktop isOpenDated={isOpenDated} />;
 		}
@@ -285,6 +293,8 @@ const BookingFlowRouteScreen = ({
 				);
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop={false} />;
+			case isAirportTransfer:
+				return <AirportTransfersSelectScreenMobile />;
 			default:
 				return (
 					<SelectScreenMobile

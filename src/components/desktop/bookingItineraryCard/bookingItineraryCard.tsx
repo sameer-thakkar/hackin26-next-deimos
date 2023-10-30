@@ -9,8 +9,11 @@ import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/us
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 
+import { AirportTransferSelectionInfo } from './components/airportTransferSelectionInfo';
 import { Banner } from './components/banner';
 import { Cashback } from './components/cashback';
 import { ComboSelection } from './components/comboSelection';
@@ -74,6 +77,9 @@ const BookingItineraryCard = ({
 
 	const iternaryCardContainerRef = useRef<HTMLDivElement | null>(null);
 
+	const isAirportTransferFlow =
+		flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	return (
 		<Sticky buffer={isOnSelectPage ? -24 : -32}>
 			<Container ref={iternaryCardContainerRef}>
@@ -82,7 +88,11 @@ const BookingItineraryCard = ({
 					hideDiscountSection={hidePricingBlock}
 				/>
 				<RenderOneOf
-					positionalConditions={[isCombo, !isCombo]}
+					positionalConditions={[
+						isCombo,
+						!isCombo && !isAirportTransferFlow,
+						isAirportTransferFlow,
+					]}
 					noDefault
 				>
 					<ComboSelection
@@ -95,6 +105,8 @@ const BookingItineraryCard = ({
 							<PaxDetail seatNumbers={seatNumbers} />
 						</Conditional>
 					</>
+
+					<AirportTransferSelectionInfo />
 				</RenderOneOf>
 				<Conditional if={hasFeeDiscountSection && !hidePricingBlock}>
 					<Discount />

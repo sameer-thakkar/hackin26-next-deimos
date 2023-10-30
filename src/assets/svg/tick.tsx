@@ -10,8 +10,8 @@ const Tick = (props: any) => {
 			<path
 				d='M14 3.33331L5.75 12L2 8.06059'
 				stroke={props.color ?? '#444444'}
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);

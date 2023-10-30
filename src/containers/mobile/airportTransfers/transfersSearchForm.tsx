@@ -1,0 +1,109 @@
+import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import styled from 'styled-components';
+
+import { COLORS } from '@headout/fresh-aer';
+
+import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
+import Button from 'Components/common/button';
+import { DateTimeSelectorMobile } from 'Components/mobile/airportTransfers/dateTimeSelector';
+import { LocationPickerMobile } from 'Components/mobile/airportTransfers/locationPicker';
+import { PaxSelectorMobile } from 'Components/mobile/airportTransfers/paxSelector';
+
+import { isSearchFormComplete } from 'Utils/airportTransfers/index';
+import { trackEvent } from 'Utils/analytics';
+
+import { setTransferType } from 'Actions/airportTransferSearch';
+import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+
+export function TransfersSearchForm({
+	setShowResultsScreen,
+	onSearch,
+}: {
+	onSearch: () => void;
+	setShowResultsScreen: (show: boolean) => void;
+}) {
+	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
+		state => state.airportTransfersBookingDataStore,
+	);
+
+	const selectedTab = state.transferType;
+
+	const dispatch = useDispatch();
+
+	const setSelectedTab = (
+		selectedTab: TAirportTransfersSearchFormState['transferType'],
+	) => dispatch(setTransferType(selectedTab));
+
+	const isSearchDisabled = !isSearchFormComplete(state);
+
+	const handleSearchClick = () => {
+		onSearch();
+		setShowResultsScreen(true);
+
+		trackEvent({
+			eventName: 'Select Page CTA Clicked',
+			Label: 'Select',
+			Date: state.pickupDate,
+			Time: state.pickupTime,
+			TransferType:
+				state.transferType === 'AIRPORT_PICKUP'
+					? 'Airport Pickup'
+					: 'Airport Dropoff',
+		});
+	};
+
+	return (
+		<PageContainer>
+			<InputsWrapper>
+				<LocationPickerMobile
+					selectedTab={selectedTab}
+					setSelectedTab={setSelectedTab}
+				/>
+
+				<PaxSelectorMobile />
+
+				<DateTimeSelectorMobile />
+
+				<Button
+					primary
+					styleClassName='search-button'
+					disabledClassName='disabled-button'
+					disabled={isSearchDisabled}
+					onClick={isSearchDisabled ? undefined : handleSearchClick}
+				>
+					Search
+				</Button>
+			</InputsWrapper>
+		</PageContainer>
+	);
+}
+
+const PageContainer = styled.div`
+	height: 100svh;
+	padding: 2.4rem;
+	background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
+
+	${InputsWrapper} {
+		filter: none;
+		grid-template-columns: 1fr;
+		grid-auto-flow: row;
+
+		grid-row-gap: 1.6rem;
+
+		// slideUpPopup.tsx
+		.slideup-popup-content-wrapper {
+			padding-bottom: 2rem;
+		}
+
+		.slideup-popup-slide-body {
+			height: calc(100% - 7.2rem);
+			position: relative;
+			overflow: hidden !important;
+		}
+	}
+
+	.search-button {
+		width: 100%;
+		padding: 1.2rem;
+	}
+`;

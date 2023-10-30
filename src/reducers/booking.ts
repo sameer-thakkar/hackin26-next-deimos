@@ -48,6 +48,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					{ date: selectedDate, time, tourId },
 					pricing,
 				);
+
 				if (inventories) {
 					let { selectionMap, groupSize } =
 						getPeopleSelectionsFromProduct(
@@ -58,6 +59,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 						selectionMap = people?.selectionMap;
 						groupSize = people?.groupSize;
 					}
+
 					// retain pax selections on slot change in broadway flow
 					if (isBroadwayShow(id)) {
 						selectionMap = currentSelectionMap;
@@ -70,6 +72,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 						selectionMap,
 						groupSize,
 					});
+
 					booking = {
 						...booking,
 						selectedTime: time,
@@ -1112,6 +1115,28 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 								[tourId]: false,
 							},
 						},
+					},
+				};
+			} else {
+				throw new Error('Booking object not set-');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
+		case ActionTypes.SET_AIRPORT_TRANSFERS_BOOKING_QUOTE_ID: {
+			const { id, quoteId } = action;
+			// @ts-expect-error TS(7053)
+			let booking = state?.[id];
+
+			if (booking) {
+				booking = {
+					...booking,
+					airportTransfers: {
+						...booking.airportTransfers,
+						quoteId,
 					},
 				};
 			} else {

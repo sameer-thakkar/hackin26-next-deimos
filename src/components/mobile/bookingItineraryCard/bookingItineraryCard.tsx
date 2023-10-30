@@ -12,6 +12,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import PromoCode from 'Components/common/promoCode';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { AirportTransferSelectionInfo } from 'Components/desktop/bookingItineraryCard/components/airportTransferSelectionInfo';
 import { Cashback } from 'Components/desktop/bookingItineraryCard/components/cashback';
 import { ComboSelection } from 'Components/desktop/bookingItineraryCard/components/comboSelection';
 import { DiscountStrip } from 'Components/desktop/bookingItineraryCard/components/discountStrip';
@@ -28,6 +29,7 @@ import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -180,6 +182,9 @@ const BookingItineraryCard = ({
 			? timerRef.current.getBoundingClientRect().height + NAVBAR_HEIGHT
 			: NAVBAR_HEIGHT;
 
+	const isAirportTransfersFlow =
+		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	return (
 		<>
 			<Navbar isTransparent={!hasScrolled} />
@@ -197,6 +202,11 @@ const BookingItineraryCard = ({
 					/>
 				)}
 			</BannerComponent>
+
+			<Conditional if={isAirportTransfersFlow}>
+				<AirportTransferSelectionInfo />
+			</Conditional>
+
 			<Conditional
 				if={
 					showTimerStrip &&
@@ -208,7 +218,7 @@ const BookingItineraryCard = ({
 					{renderCheckoutTimeRemaining?.()}
 				</TimerWrapper>
 			</Conditional>
-			<Conditional if={!isCombo}>
+			<Conditional if={!isCombo && !isAirportTransfersFlow}>
 				<Container ref={selectionRef}>
 					<Selection seatNumbers={seatNumbers} isMobile />
 				</Container>
@@ -222,7 +232,10 @@ const BookingItineraryCard = ({
 			</Conditional>
 			<SelectionDetail>
 				<RenderOneOf
-					positionalConditions={[isCombo, !isCombo]}
+					positionalConditions={[
+						isCombo,
+						!isCombo && !isAirportTransfersFlow,
+					]}
 					noDefault
 				>
 					<ComboSelection isMobile />

@@ -219,6 +219,11 @@ export const getSelectSlotDateTime = (
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
 	}
+
+	if (booking.airportTransfers?.quoteId) {
+		isFixedStart = true;
+	}
+
 	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
 	return {
@@ -647,6 +652,7 @@ export const getBookingDetails = ({
 		promoObject,
 		seatMapInfo,
 		itineraryComment,
+		airportTransfers,
 	} = booking;
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
@@ -672,6 +678,8 @@ export const getBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+
+	const airportTransferQuoteId = airportTransfers?.quoteId;
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() || ''
@@ -689,6 +697,11 @@ export const getBookingDetails = ({
 		itineraryComment,
 		clientTimezone,
 		reserveSessionId,
+		...(airportTransferQuoteId
+			? {
+					airportTransferQuoteId,
+			  }
+			: {}),
 	};
 };
 
@@ -739,6 +752,8 @@ export const getBreakupRequest = ({
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
 
+	const isAirportTransfersFlow = !!booking.airportTransfers?.quoteId;
+
 	const bookingDetails = {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() || ''
@@ -749,6 +764,92 @@ export const getBreakupRequest = ({
 		tourId: selectedTourId,
 		peopleProfile,
 		pricePayable,
+		seatInfos: seatMapInfo,
+		clientLanguage,
+		billableValue,
+		itineraryComment,
+		clientTimezone,
+		...(isAirportTransfersFlow
+			? {
+					airportTransferQuoteId: booking.airportTransfers.quoteId,
+			  }
+			: {}),
+	};
+
+	const variantBookingBreakupDetails = {
+		bookingDetailsList: [bookingDetails],
+		productId: Number(id),
+		variantId: Number(selectedVariantId),
+	};
+
+	return {
+		variantBookingBreakupRequestList: [variantBookingBreakupDetails],
+		clientCurrency,
+		couponCode,
+	};
+};
+
+export const getAirportTransfersBreakupPayload = ({
+	booking,
+	pricing,
+	applyingPromo = true,
+	comment,
+}: {
+	booking: any;
+	pricing: any;
+	applyingPromo: boolean;
+	comment?: string;
+}) => {
+	const {
+		id,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectionMap,
+		groupSize,
+		promoObject,
+		seatMapInfo,
+		itineraryComment,
+		language: clientLanguage,
+		selectedVariantId,
+	} = booking;
+	const appliedPromoCode =
+		applyingPromo && promoObject && promoObject?.isApplied
+			? promoObject?.appliedPromoCode
+			: null;
+	const couponCode =
+		applyingPromo && promoObject
+			? promoObject?.promoCode
+			: appliedPromoCode;
+	const peopleProfile = getAMPeopleProfile({
+		selectionMap,
+		groupSize,
+		seatMapInfo,
+	});
+	const time = getFirstAvailableTimeInTourDate(
+		pricing,
+		selectedTourId,
+		selectedDate,
+		selectedTime,
+	);
+
+	const clientTimezone = getLocalTimezone();
+	const clientCurrency = getClientCurrency(pricing);
+	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+
+	const quoteId = booking.airportTransfers.quoteId;
+
+	const bookingDetails = {
+		airportTransferQuoteId: quoteId,
+		comment: `${getSmartLookUrl() || ''} | ${
+			getClarityUrl() || ''
+		} ${comment}`,
+		inventoryDate: selectedDate,
+		inventoryTime: time,
+		tourGroupId: id,
+		tourId: selectedTourId,
+		peopleProfile,
+		pricePayable: 0,
 		seatInfos: seatMapInfo,
 		clientLanguage,
 		billableValue,

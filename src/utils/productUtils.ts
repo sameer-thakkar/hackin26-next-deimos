@@ -571,6 +571,7 @@ export const getStructuredFilters = (filters: any) => {
 				}
 				break;
 			default:
+				// @ts-ignore
 				sortLabel = EN['CP_PICKED_FOR_YOU'];
 				break;
 		}
@@ -798,12 +799,16 @@ export const getProductPropertiesForConversionEvent = (product: any) => {
 export const getPrimaryImageUrl = (product: any) =>
 	product?.imageUploads?.[0]?.url;
 
-export const getTourCountryCode = (product: any) =>
+export const getTourCountryCode = (product: any): string =>
 	product?.city?.country?.code;
+
+export const getTourCountryDisplayName = (product: any): string =>
+	product?.city?.country?.displayName;
 
 export const getTourCityCode = (product: any) => product?.city?.code;
 
-export const getCityDisplayName = (product: any) => product?.city?.displayName;
+export const getCityDisplayName = (product: any): string =>
+	product?.city?.displayName;
 
 export const getCashbackString = (product: any, stringTemplate?: string) => {
 	// show max cashbackValue available

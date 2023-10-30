@@ -936,7 +936,6 @@ const BroadwaySelectPage = ({
 						<LoaderImageWrapper isDesktop={isDesktop}>
 							<Image
 								alt=''
-								// @ts-expect-error TS(2322): Type 'FC<SVGProps<SVGSVGElement>>' is not assignab... Remove this comment to see the full error message
 								src={loaderCouch}
 								width={isDesktop ? 240 : 280}
 								height={isDesktop ? 240 : 280}

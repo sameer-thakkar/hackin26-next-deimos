@@ -56,3 +56,7 @@ yalc.lock
 
 # testing coverage reports
 coverage/
+
+
+#tsbuildinfo files
+*.tsbuildinfo

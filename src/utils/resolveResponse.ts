@@ -59,8 +59,22 @@ const resolveResponse = (response: any) => {
 				return Promise.reject(makeError({ response, ...error }));
 			});
 	}
+
+	let message: string = UNKNOWN;
+	response
+		.json()
+		.then((json: any) => {
+			if (typeof json === 'object' && json !== null && 'error' in json) {
+				message =
+					(json.error?.localisedMessage as string) ||
+					(json.error?.message as string);
+			}
+		})
+		.catch(() => {
+			message = UNKNOWN;
+		});
 	// @ts-expect-error TS(2345): Argument of type '{ response: any; message: string... Remove this comment to see the full error message
-	return Promise.reject(makeError({ response, message: UNKNOWN }));
+	return Promise.reject(makeError({ response, message: message }));
 };
 
 export default resolveResponse;

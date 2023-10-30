@@ -1,9 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, Link } from '@headout/aer';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import Logo from 'Containers/common/logo';
 
@@ -14,6 +15,7 @@ import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDispla
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 import { trackEvent } from 'Utils/analytics';
+import { getCurrentBookingStage } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
 	getCurrentCity,
@@ -27,6 +29,7 @@ import {
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -71,6 +74,8 @@ const HeaderElementSection = styled.div`
 `;
 
 const CheckoutHeader = styled.div`
+	top: 0;
+	z-index: 999;
 	.core-loading-dots {
 		margin: 0 0 0 24px !important;
 	}
@@ -127,7 +132,7 @@ class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementP
 
 	render() {
 		const {
-			product: { id, name, urlSlugs },
+			product: { id, name, urlSlugs, flowType },
 			location,
 			host,
 			loginConfig,
@@ -144,8 +149,7 @@ class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementP
 		return (
 			<CheckoutHeader
 				id='checkout-header'
-				className='border-b-default border-b border-chalk sticky z-full w-full bg-white min-width-1248'
-				style={{ top: 0, zIndex: 999 }}
+				className={`border-b border-b-default border-chalk sticky z-full w-full bg-white min-width-1248 `}
 				ref={headerRef}
 			>
 				<HeaderContainer>

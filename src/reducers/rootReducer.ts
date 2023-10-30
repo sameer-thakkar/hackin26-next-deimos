@@ -1,5 +1,6 @@
 import { combineReducers } from 'redux';
 
+import { airportTransfersBookingDataStore } from 'Reducers/airportTransfersBookingDataStore';
 import { app as appStore } from 'Reducers/app';
 import { banners } from 'Reducers/banner';
 import { biLinkStore } from 'Reducers/biLink';
@@ -83,6 +84,7 @@ const rootReducer = combineReducers({
 	checkoutMetadataStore,
 	biLinkStore,
 	appStore,
+	airportTransfersBookingDataStore,
 });
 
 export default rootReducer;

@@ -1,11 +1,16 @@
 import { notify } from 'Components/common/notify';
 
 import { isComboVariant } from 'Utils/bookingFlowUtils';
-import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
+import {
+	getAirportTransfersBreakupPayload,
+	getBreakupRequest,
+	getComboBreakupRequest,
+} from 'Utils/bookingUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
+import { getProduct } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -17,7 +22,11 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
-import { THUNK_ERROR_CODES, THUNK_ERROR_TYPES } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	THUNK_ERROR_CODES,
+	THUNK_ERROR_TYPES,
+} from 'Constants/constants';
 
 export const fetchBreakup =
 	({
@@ -32,23 +41,32 @@ export const fetchBreakup =
 		applyingPromo?: boolean;
 		isComboUpsell?: boolean;
 	}) =>
-	(dispatch: any) => {
+	(dispatch: any, getState: () => any) => {
 		const promoCode = booking?.promoObject?.promoCode;
 		const { selectedVariantId } = booking;
 		const isCombo = isComboVariant(pricing, selectedVariantId);
 
 		const timestamp = new Date().getTime();
 		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
+
+		const isAirportTransferFlow =
+			getProduct(getState(), id).flowType ===
+			BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 		const getRequestObj = isCombo
 			? getComboBreakupRequest
 			: getBreakupRequest;
 
-		// @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
-		const breakupRequest = getRequestObj({
-			booking,
-			pricing,
-			applyingPromo,
-		});
+		const breakupRequest = isAirportTransferFlow
+			? // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
+			  getAirportTransfersBreakupPayload({
+					booking,
+					pricing,
+					// airportTransferData:
+					// 	getState().airportTransfersBookingDataStore,
+			  })
+			: // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
+			  getRequestObj({ booking, pricing, applyingPromo });
 
 		if (!breakupRequest) return;
 

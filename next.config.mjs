@@ -151,6 +151,7 @@ const moduleExports = withTM(
 						'cdn-imgix-open.headout.com',
 						'cdn-imgix.headout.com',
 						'images.prismic.io',
+						'static.transferz.com', // Airport transfers 
 						's3.amazonaws.com',
 						'cdn-s3-open.headout.com',
 					],

@@ -108,11 +108,10 @@ type Props = {
  * @param props.textToDisplay pass this if you wish to override the default loading text (default: 'Loading...')
  * @returns Markup for Full Page Overlay with a centered Loader Animation.
  */
-const PageLoader = ({ className, textToDisplay }: Props) => (
+const PageLoader = ({ className = '', textToDisplay }: Props) => (
 	<PageLoaderContainer
 		className={classNames({
 			'page-loader': true,
-			// @ts-expect-error TS(2464): A computed property name must be of type 'string',... Remove this comment to see the full error message
 			[className]: !!className,
 		})}
 	>

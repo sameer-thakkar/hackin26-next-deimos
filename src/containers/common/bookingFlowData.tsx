@@ -175,7 +175,11 @@ class BookingFlowData extends React.Component<
 				},
 			);
 		}
-		if (!hasCalendarData) {
+
+		const isAirportTransfersFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
+		if (!hasCalendarData && !isAirportTransfersFlow) {
 			// combos
 			if (hasComboVariants(product) && pricing) {
 				const { tourIds } = pricing;

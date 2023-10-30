@@ -425,7 +425,7 @@ export const getUpdatedUserFieldCount = ({
 	}
 	const jsUserFields = userFields;
 	const jsPrevUserFields = prevUserFields;
-	const updatedUserCount = jsUserFields.filter(
+	const updatedUserCount = jsUserFields?.filter(
 		(user: any, userIndex: any) =>
 			user.filter(
 				(field: any, fieldIndex: any) =>
@@ -434,7 +434,7 @@ export const getUpdatedUserFieldCount = ({
 					field.required,
 			).length,
 	).length;
-	const updatedOptionalFieldsCount = jsUserFields.filter(
+	const updatedOptionalFieldsCount = jsUserFields?.filter(
 		(user: any, userIndex: any) =>
 			user.filter(
 				(field: any, fieldIndex: any) =>

@@ -95,6 +95,7 @@ export const getSelectionStateQuery = ({
 	couponCode,
 	instantCheckout,
 	whitelistedQueryparams = {},
+	airportTransferQuoteId,
 }: {
 	date?: string;
 	time?: string;
@@ -104,6 +105,7 @@ export const getSelectionStateQuery = ({
 	couponCode?: any;
 	instantCheckout?: string;
 	whitelistedQueryparams?: Record<string, any>;
+	airportTransferQuoteId?: string;
 }) => ({
 	...(date && { date }),
 	...(time && { time }),
@@ -114,6 +116,7 @@ export const getSelectionStateQuery = ({
 	...(instantCheckout && {
 		instantCheckout: instantCheckout ? '1' : '',
 	}),
+	...(airportTransferQuoteId && { airportTransferQuoteId }),
 	...whitelistedQueryparams,
 });
 
@@ -129,6 +132,7 @@ export const getBookingFlowRoute = ({
 	source,
 	instantCheckout,
 	couponCode,
+	airportTransferQuoteId,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -145,6 +149,7 @@ export const getBookingFlowRoute = ({
 				pax,
 				instantCheckout,
 				couponCode,
+				airportTransferQuoteId,
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
@@ -176,6 +181,7 @@ export const getBookingFlowUrl = ({
 	source = null,
 	instantCheckout = null,
 	couponCode = null,
+	airportTransferQuoteId = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
@@ -194,11 +200,13 @@ export const getBookingFlowUrl = ({
 				pax,
 				instantCheckout,
 				couponCode,
+				...(airportTransferQuoteId && { airportTransferQuoteId }),
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
 					trackConversion,
 				}),
+
 			...(source && { source }),
 		},
 		{ sort: false },
@@ -226,6 +234,7 @@ export const bookingFlowPush = ({
 	source,
 	instantCheckout,
 	couponCode,
+	airportTransferQuoteId,
 	shallow = false,
 }: any) => {
 	const nextRoute = getBookingFlowRoute({
@@ -241,6 +250,7 @@ export const bookingFlowPush = ({
 		source,
 		instantCheckout,
 		couponCode,
+		airportTransferQuoteId,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -257,7 +267,9 @@ export const bookingFlowPush = ({
 		source,
 		instantCheckout,
 		couponCode,
+		airportTransferQuoteId,
 	});
+
 	Router.push(nextRoute, nextUrl, { shallow });
 };
 
@@ -683,6 +695,9 @@ export const getDesktopFlowStage = (
 	const { selectedDate } = booking;
 	const { flowType } = product;
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
+
+	const isAirportTransfer = flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	let flowStage;
 	if (
 		(date &&
@@ -698,6 +713,7 @@ export const getDesktopFlowStage = (
 		if (
 			flowType &&
 			!isOpenDatedProduct &&
+			!isAirportTransfer &&
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION
 		) {
@@ -718,8 +734,10 @@ export const getMobileFlowStage = (
 ) => {
 	const { date, time, tourId, pax } = validSelectionInfo;
 	const { selectedDate, selectedTime } = booking;
-	const { flowType } = product;
+	const { flowType } = product || {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
+	const isAirportTransfer = flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	let flowStage;
 
 	if (date && time && tourId && pax) {
@@ -736,7 +754,8 @@ export const getMobileFlowStage = (
 		flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 		flowType !== BOOKING_FLOW_TYPE.COMBO &&
-		!isOpenDatedProduct
+		!isOpenDatedProduct &&
+		!isAirportTransfer
 	) {
 		flowStage = `${flowType.toLowerCase()}-${flowStage}`;
 	}

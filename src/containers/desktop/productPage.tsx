@@ -532,6 +532,7 @@ class ProductPageElements extends ProductPageBase {
 		if (!product || !currentCity) {
 			return <PageLoader />;
 		}
+
 		const {
 			id,
 			summary,

@@ -5,7 +5,6 @@
 		"sourceMap": true,
 		"jsx": "preserve",
 		"allowJs": true,
-		"watch": true,
 		"lib": ["dom", "dom.iterable", "esnext"],
 		"baseUrl": "./",
 		"paths": {

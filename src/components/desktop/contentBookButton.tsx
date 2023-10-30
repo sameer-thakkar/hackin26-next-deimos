@@ -80,6 +80,9 @@ const ContentBookButton = ({
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
 
+	const isAirportTransferFlow =
+		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
 		let flowType;
@@ -126,7 +129,8 @@ const ContentBookButton = ({
 				(selectedDate ||
 					(isMultiVariant && selectedVariantId) ||
 					(!isMultiVariant && hasComboVariants(product)) ||
-					isOpenDated) &&
+					isOpenDated ||
+					isAirportTransferFlow) &&
 				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
 			if (isRouteToBookingFlow) {
 				setIsButtonLoading(true);

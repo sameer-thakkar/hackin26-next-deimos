@@ -10,3 +10,10 @@ export const getCurrencySymbolString = (code: string, localSymbol: string) =>
 	code.trim() === localSymbol.trim()
 		? code.trim()
 		: `${code.trim()} ${localSymbol.trim()}`;
+
+export const getCurrencyLocalSymbolByCode = (
+	state: any,
+	currencyCode: string,
+) => {
+	return state?.currencies?.currenciesMap?.[currencyCode]?.localSymbol;
+};

@@ -923,8 +923,8 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		}
 		const userFields = booking?.userFields;
 		const allCustomerForm = userFields
-			.slice(1)
-			.map((customer: any, customerIndex: any) => (
+			?.slice(1)
+			?.map((customer: any, customerIndex: any) => (
 				<Container
 					key={customerIndex}
 					direction='col'
@@ -954,7 +954,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				</Container>
 			));
 
-		if (userFields.length > 1 && userFields?.[1].length > 0) {
+		if (userFields?.length > 1 && userFields?.[1].length > 0) {
 			return allCustomerForm;
 		}
 		return null;

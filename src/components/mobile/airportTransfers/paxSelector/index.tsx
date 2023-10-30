@@ -1,0 +1,178 @@
+import { Dispatch, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import styled from 'styled-components';
+
+import Conditional from 'Components/common/conditional';
+import { PaxItem } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+
+import { PAXIcon } from 'Assets/svg/airportTransfers/search';
+
+import { pushStateToQuery } from 'Utils/airportTransfers';
+import { trackEvent } from 'Utils/analytics';
+
+import {
+	mwebNextStep,
+	mwebPrevStep,
+	setMwebCurrentFormStep,
+	TAirportTransfersSearchActions,
+} from 'Actions/airportTransferSearch';
+import {
+	TAirportTransfersSearchFormState,
+	TSearchFormStep,
+} from 'Reducers/airportTransfersBookingDataStore';
+
+import {
+	AIRPORT_TRANSFERS_MAX_PAX,
+	MWEB_BOTTOM_SHEET_HEIGHT_VH,
+} from 'Constants/airportTransfers';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+
+import { BottomSheetNavigation } from '../bottomSheetNavigation';
+import { Field } from '../field';
+
+export const PaxSelectorMobile = () => {
+	const [isPaxSelectOpen, setIsPaxSelectOpen] = useState(false);
+
+	const currentStep = useSelector<any, TSearchFormStep>(
+		state => state.airportTransfersBookingDataStore.currentFormStep,
+	);
+
+	const paxAndLuggage = useSelector<
+		any,
+		TAirportTransfersSearchFormState['paxAndLuggage']
+	>(state => state.airportTransfersBookingDataStore.paxAndLuggage);
+
+	const dispatch = useDispatch<Dispatch<TAirportTransfersSearchActions>>();
+
+	useEffect(() => {
+		if (currentStep === 'paxAndLuggage' && !isPaxSelectOpen) {
+			setIsPaxSelectOpen(true);
+		}
+	}, [currentStep]);
+
+	const handleFieldClick = () => {
+		dispatch(setMwebCurrentFormStep('paxAndLuggage'));
+
+		setIsPaxSelectOpen(true);
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
+			'Field Name': 'Passengers',
+		});
+	};
+
+	const fieldText = `${paxAndLuggage.PASSENGERS} Adult, ${paxAndLuggage.LUGGAGE} Luggage`;
+
+	return (
+		<PAXItemsWrapper>
+			<Field
+				icon={<PAXIcon />}
+				placeholder='Passengers'
+				onClick={handleFieldClick}
+				readOnly
+				value={fieldText}
+			/>
+
+			<Conditional if={isPaxSelectOpen}>
+				<PAXAndLuggageSelectBottomSheet
+					paxAndLuggage={paxAndLuggage}
+					dispatch={dispatch}
+					setIsPaxSelectOpen={setIsPaxSelectOpen}
+				/>
+			</Conditional>
+		</PAXItemsWrapper>
+	);
+};
+
+const PAXItemsWrapper = styled.div`
+	.slideup-popup-slide-body {
+		padding-top: 0.8rem !important;
+	}
+`;
+
+const PAXAndLuggageSelectBottomSheet = ({
+	paxAndLuggage,
+	dispatch,
+	setIsPaxSelectOpen,
+}: {
+	paxAndLuggage: TAirportTransfersSearchFormState['paxAndLuggage'];
+	dispatch: Dispatch<TAirportTransfersSearchActions>;
+	setIsPaxSelectOpen: (show: boolean) => void;
+}) => {
+	const [adultPax, setAdultPax] = useState(paxAndLuggage.PASSENGERS);
+	const [luggage, setLuggage] = useState(paxAndLuggage.LUGGAGE);
+
+	const handleNextClick = () => {
+		setIsPaxSelectOpen(false);
+
+		dispatch(mwebNextStep());
+	};
+
+	const handleBackClick = () => {
+		setIsPaxSelectOpen(false);
+
+		dispatch(mwebPrevStep());
+	};
+
+	useEffect(() => {
+		// set global state on unmount
+		return () => {
+			dispatch({
+				type: 'SET_PAX_AND_LUGGAGE',
+				payload: {
+					PASSENGERS: adultPax,
+					LUGGAGE: luggage,
+				},
+			});
+
+			pushStateToQuery({
+				paxAndLuggage: {
+					PASSENGERS: adultPax,
+					LUGGAGE: luggage,
+				},
+			});
+		};
+	}, [adultPax, dispatch, luggage]);
+
+	const handlePassengerChange = (value: number) => {
+		setAdultPax(value);
+		if (adultPax === luggage) {
+			setLuggage(value);
+		}
+	};
+
+	return (
+		<SlideUpPopup
+			showCloseButton
+			onClose={() => setIsPaxSelectOpen(false)}
+			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
+			heading='Passengers'
+		>
+			<PaxItem
+				value={adultPax}
+				setValue={handlePassengerChange}
+				label='Adult/Child'
+				description=''
+				min={1}
+				max={AIRPORT_TRANSFERS_MAX_PAX}
+			/>
+
+			<PaxItem
+				value={luggage}
+				setValue={setLuggage}
+				label='Luggage'
+				description=''
+				min={0}
+				max={AIRPORT_TRANSFERS_MAX_PAX}
+			/>
+
+			<BottomSheetNavigation
+				currentStepNumber={2}
+				handleBackClick={handleBackClick}
+				handleNextClick={handleNextClick}
+				isNextDisabled={false}
+			/>
+		</SlideUpPopup>
+	);
+};

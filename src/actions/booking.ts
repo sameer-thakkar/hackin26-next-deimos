@@ -485,3 +485,9 @@ export const receiveComboUpsellData = ({
 		},
 	};
 };
+
+export const setAirportTransfersBookingQuoteId = ({ id, quoteId }: any) => ({
+	id: String(id),
+	quoteId,
+	type: ActionTypes.SET_AIRPORT_TRANSFERS_BOOKING_QUOTE_ID,
+});

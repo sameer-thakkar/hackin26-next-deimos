@@ -26,6 +26,18 @@ const DrawerContainer = styled.div<{
 	flex-direction: column;
 	z-index: ${({ $zIndex }) => ($zIndex ? $zIndex : 999)};
 
+	&.slide-in {
+		.slideup-popup-content-wrapper {
+			transform: translateY(0%);
+		}
+	}
+
+	&.slide-out {
+		.slideup-popup-content-wrapper {
+			transform: translateY(100%);
+		}
+	}
+
 	.slideup-popup-content {
 		display: flex;
 		flex-direction: column;

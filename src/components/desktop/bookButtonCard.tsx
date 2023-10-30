@@ -320,6 +320,8 @@ class BookButtonCardElements extends React.Component<
 					<Conditional
 						if={
 							product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+							product?.flowType !==
+								BOOKING_FLOW_TYPE.AIRPORT_TRANSFER &&
 							isInventoryAvailable &&
 							!hasComboVariants(product) &&
 							!isTourGroupOpenDated(product)

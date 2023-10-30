@@ -334,6 +334,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				}),
 			});
 		}
+
+		const isAirportTranfersFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
+		if (isAirportTranfersFlow && !fetchingBreakup) {
+			onFetchBreakup({ id, booking, pricing });
+		}
+
 		if (!user) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			fetchUserDetails({ cookies });
@@ -619,6 +627,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			hsid,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
+
+		const isAirportTransfersFlow =
+			flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
+		if (isAirportTransfersFlow) return true;
 
 		return (
 			isWhitelabelHost &&

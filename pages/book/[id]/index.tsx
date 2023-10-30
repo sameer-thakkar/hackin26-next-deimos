@@ -9,7 +9,7 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 import SmartLook from 'Components/common/smartLook';
 
-import { trackEvent } from 'Utils/analytics';
+import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
 	checkVariantIdValidity,
 	getBookingFlowRoutes,
@@ -77,6 +77,7 @@ import {
 	isNumericProductId,
 } from 'Utils/urlUtils';
 
+import { fetchAirportsForTourCity } from 'Thunks/airportTransfersBookingData';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import {
 	fetchCheckoutMetadata,
@@ -86,6 +87,7 @@ import { fetchCities } from 'Thunks/city';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
+import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
 	resetBookingStore,
 	setBookingDate,
@@ -103,7 +105,6 @@ import {
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -319,6 +320,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let isOpenDated;
+
+	let isAirportTransferFlow;
 	/*
 	 *
 	 * Data required by all the components in booking flow
@@ -361,7 +364,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isBroadwayProduct = isReservationFlow(product);
 
 			isOpenDated = isTourGroupOpenDated(product);
+
+			isAirportTransferFlow =
+				product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
 		});
+
+		if (isAirportTransferFlow) {
+			await store.dispatch(fetchAirportsForTourCity(id));
+		}
 
 		/**
 		 * Calendar Data Fetch.
@@ -390,10 +400,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					store.dispatch(fetchCalendarInventories({ id, tourId })),
 				);
 		}
-		calendarAPIFetchPromises.push(
-			store.dispatch(fetchCalendarInventories({ id })),
-		);
-		await Promise.all(calendarAPIFetchPromises);
+
+		// No need to fetch calendar data for airport transfers
+		if (!isAirportTransferFlow) {
+			calendarAPIFetchPromises.push(
+				store.dispatch(fetchCalendarInventories({ id })),
+			);
+			await Promise.all(calendarAPIFetchPromises);
+		}
 
 		if (instantCheckout) {
 			store.dispatch(setInstantCheckoutType({ id }));
@@ -404,6 +418,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			variantFromUrl,
 		);
 		const dateRange = getDateWeekRange({ selectedDate: dateFromUrl });
+
 		await Promise.all([
 			store.dispatch(
 				fetchPricingForRange({
@@ -413,7 +428,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							variantId: variantFromUrl,
 						}),
 					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
-					...(dateFromUrl && !isOpenDated
+					...(dateFromUrl && !isOpenDated && !isAirportTransferFlow
 						? { ...dateRange, selectedDate: dateFromUrl }
 						: null),
 					lang: lang,
@@ -532,6 +547,32 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		onVariantChange({ id, variantId });
 	}
 	const isCombo = isComboVariant(pricing, variantId);
+
+	if (isAirportTransferFlow) {
+		const parsedStateFromQuery = parseQueryParams(location.search);
+
+		store.dispatch(setAirportTranferSearchFormState(parsedStateFromQuery));
+
+		const variant = product?.variants[0];
+		const variantId = variant?.id;
+		const tourId = variant?.tours?.[0]?.id;
+
+		onTourChange({ id, tourId: tourId });
+		onVariantChange({ id, variantId: variantId });
+
+		if (
+			parsedStateFromQuery.pickupDate &&
+			parsedStateFromQuery.pickupTime
+		) {
+			onDateChange({ id, date: parsedStateFromQuery.pickupDate });
+			onSetBookingSlot({
+				id,
+				tourId: tourId,
+				pricing,
+				time: parsedStateFromQuery.pickupTime,
+			});
+		}
+	}
 
 	if (isOpenDated) {
 		const { variantIds, tourIds, availabilities } = pricing;
@@ -1096,6 +1137,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.getState(),
 			id,
 		);
+
 		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
 			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
@@ -1195,6 +1237,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					product,
 					deviceType,
 				);
+				// console.log(
+				// 	'has valid date, time',
+				// 	calculatedLocationFromQuery,
+				// );
 				return {
 					helmetFunctions,
 					calculatedLocationFromQuery,
@@ -1239,6 +1285,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			product,
 			deviceType,
 		);
+
 		return {
 			helmetFunctions,
 			calculatedLocationFromQuery,

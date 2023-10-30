@@ -1,0 +1,324 @@
+import { Dispatch, useEffect } from 'react';
+import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import { getGeocode, getLatLng } from 'use-places-autocomplete';
+
+import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
+import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
+import Conditional from 'Components/common/conditional';
+import LoadingDots from 'Components/common/loadingDots';
+import { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
+
+import {
+	AirplaneFilledGray,
+	AirplaneOutlineIcon,
+	LocationFilledGray,
+	LocationIcon,
+	SwapIcon,
+} from 'Assets/svg/airportTransfers/search';
+
+import { useAirportsList } from 'Hooks/airportTransfers/useAirportsList';
+import { useGooglePlacesSearch } from 'Hooks/airportTransfers/useGooglePlacesSearch';
+import { pushStateToQuery } from 'Utils/airportTransfers';
+import { trackEvent } from 'Utils/analytics';
+import { log } from 'Utils/logUtils';
+
+import {
+	mwebNextStep,
+	mwebPrevStep,
+	setAirportData,
+	setLocationData,
+	setMwebCurrentFormStep,
+	TAirportTransfersSearchActions,
+} from 'Actions/airportTransferSearch';
+import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+
+import { BottomSheetNavigation } from '../bottomSheetNavigation';
+import { Field } from '../field';
+
+import {
+	SearchAndSelectOptionBottomSheet,
+	TSearchAndSelectOptionBottomSheet,
+} from './searchAndSelectOptionBottomSheet';
+import { StyledLocationPickerContainer } from './styles';
+
+export const LocationPickerMobile = ({
+	selectedTab,
+	setSelectedTab,
+}: TLocationPickerProps) => {
+	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
+		state => state.airportTransfersBookingDataStore,
+	);
+
+	const isAirportSearchOpen =
+		(state.currentFormStep === 'sourceAddress' &&
+			state.transferType === 'AIRPORT_PICKUP') ||
+		(state.currentFormStep === 'destinationAddress' &&
+			state.transferType === 'AIRPORT_DROPOFF');
+
+	const isLocationSearchOpen =
+		(state.currentFormStep === 'destinationAddress' &&
+			state.transferType === 'AIRPORT_PICKUP') ||
+		(state.currentFormStep === 'sourceAddress' &&
+			state.transferType === 'AIRPORT_DROPOFF');
+
+	const { airportData, locationData } = state;
+
+	const dispatch = useDispatch<Dispatch<TAirportTransfersSearchActions>>();
+
+	const placeholderConfig = {
+		AIRPORT_PICKUP: {
+			firstInputPlaceholder: 'Pick-up location',
+			secondInputPlaceholder: 'Dropoff location',
+		},
+		AIRPORT_DROPOFF: {
+			firstInputPlaceholder: 'Dropoff location',
+			secondInputPlaceholder: 'Pick-up location',
+		},
+	};
+
+	const { firstInputPlaceholder, secondInputPlaceholder } =
+		placeholderConfig[selectedTab];
+
+	const router = useRouter();
+
+	function handleAirportFieldClick(): void {
+		if (selectedTab === 'AIRPORT_PICKUP') {
+			dispatch(setMwebCurrentFormStep('sourceAddress'));
+		} else {
+			dispatch(setMwebCurrentFormStep('destinationAddress'));
+		}
+
+		trackEvent({
+			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			'Field Name': 'Airport Field',
+		});
+	}
+
+	function handleLocationFieldClick(): void {
+		if (selectedTab === 'AIRPORT_PICKUP') {
+			dispatch(setMwebCurrentFormStep('destinationAddress'));
+		} else {
+			dispatch(setMwebCurrentFormStep('sourceAddress'));
+		}
+
+		trackEvent({
+			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			'Field Name': 'Location Field',
+		});
+	}
+
+	function handleBackClick(): void {
+		dispatch(mwebPrevStep());
+	}
+
+	function handleNextClick(): void {
+		dispatch(mwebNextStep());
+	}
+
+	function isNextDisabled() {
+		if (isAirportSearchOpen) {
+			return !airportData.airportName || !airportData.iataCode;
+		}
+
+		if (isLocationSearchOpen) {
+			return !locationData.addressText;
+		}
+
+		return true;
+	}
+
+	function handleSwapButtonClick(): void {
+		setSelectedTab(
+			selectedTab === 'AIRPORT_PICKUP'
+				? 'AIRPORT_DROPOFF'
+				: 'AIRPORT_PICKUP',
+		);
+	}
+
+	async function onSelectAirport(
+		value: TAirportTransfersSearchFormState['airportData'],
+	) {
+		if (value.tourGroupId !== airportData.tourGroupId) {
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type '(string |... Remove this comment to see the full error message
+
+			window.location =
+				window.origin + `/book/${value.tourGroupId}/select`;
+		}
+
+		dispatch(setAirportData(value));
+	}
+
+	function onBottomSheetClose() {
+		dispatch(setMwebCurrentFormStep(null));
+	}
+
+	return (
+		<StyledLocationPickerContainer
+			$reverse={selectedTab === 'AIRPORT_DROPOFF'}
+		>
+			<Field
+				icon={<AirplaneOutlineIcon />}
+				placeholder={firstInputPlaceholder}
+				value={airportData.airportName}
+				onClick={handleAirportFieldClick}
+				readOnly
+			/>
+
+			<Conditional if={isAirportSearchOpen}>
+				<SelectAirport
+					heading={firstInputPlaceholder}
+					onCloseSheet={onBottomSheetClose}
+					selectedOption={airportData}
+					onOptionSelect={onSelectAirport}
+					listIcon={<AirplaneFilledGray />}
+					navigation={
+						<BottomSheetNavigation
+							handleBackClick={handleBackClick}
+							handleNextClick={handleNextClick}
+							isNextDisabled={isNextDisabled()}
+							currentStepNumber={
+								selectedTab === 'AIRPORT_PICKUP' ? 0 : 1
+							}
+						/>
+					}
+				/>
+			</Conditional>
+
+			<SwapButton
+				className={selectedTab === 'AIRPORT_DROPOFF' ? 'reverse' : ''}
+				onClick={handleSwapButtonClick}
+				data-qa-maker='swap-button'
+			>
+				<SwapIcon />
+			</SwapButton>
+
+			<Conditional if={isLocationSearchOpen}>
+				<SearchAndSelectLocation
+					heading={secondInputPlaceholder}
+					listIcon={<LocationFilledGray />}
+					onCloseSheet={onBottomSheetClose}
+					selectedOption={locationData.addressText}
+					navigation={
+						<BottomSheetNavigation
+							handleBackClick={handleBackClick}
+							handleNextClick={handleNextClick}
+							isNextDisabled={isNextDisabled()}
+							currentStepNumber={
+								selectedTab === 'AIRPORT_PICKUP' ? 1 : 0
+							}
+						/>
+					}
+				/>
+			</Conditional>
+
+			<Field
+				readOnly
+				icon={<LocationIcon />}
+				placeholder={secondInputPlaceholder}
+				value={locationData?.addressText}
+				onClick={handleLocationFieldClick}
+			/>
+		</StyledLocationPickerContainer>
+	);
+};
+
+const SelectAirport = (
+	props: Omit<
+		TSearchAndSelectOptionBottomSheet<
+			TAirportTransfersSearchFormState['airportData']
+		>,
+		'options'
+	>,
+) => {
+	const { cityName, country, airports } = useAirportsList();
+
+	const airportOptions = airports?.map(({ name, iataCode, tourGroupId }) => ({
+		label: name,
+		subLabel: `Airport in ${cityName}, ${country}`,
+		value: {
+			iataCode,
+			airportName: name,
+			tourGroupId: tourGroupId,
+		},
+	}));
+
+	return (
+		<>
+			<SearchAndSelectOptionBottomSheet
+				options={airportOptions}
+				{...props}
+			/>
+		</>
+	);
+};
+
+const SearchAndSelectLocation = (
+	props: Omit<
+		TSearchAndSelectOptionBottomSheet<
+			TAirportTransfersSearchFormState['locationData']['addressText']
+		>,
+		'options' | 'onOptionSelect'
+	>,
+) => {
+	const { query, setQuery, suggestionsData, isLoading, hasNoResults } =
+		useGooglePlacesSearch();
+
+	const options = suggestionsData?.map(
+		({ structured_formatting, description }) => ({
+			label: structured_formatting.main_text,
+			subLabel: structured_formatting.secondary_text,
+			value: description,
+		}),
+	);
+
+	useEffect(() => {
+		if (props.selectedOption) {
+			setQuery(props.selectedOption, false);
+		}
+	}, []);
+
+	const dispatch = useDispatch<Dispatch<TAirportTransfersSearchActions>>();
+
+	const handleOptionSelect = (addressText: string) => {
+		dispatch(
+			setLocationData({
+				addressText,
+			}),
+		);
+		setQuery(addressText, false);
+		getGeocode({ address: addressText })
+			.then(results => {
+				const { lat, lng } = getLatLng(results[0]);
+
+				const locationData = {
+					addressText,
+					lat: lat,
+					long: lng,
+				};
+
+				dispatch(setLocationData(locationData));
+
+				pushStateToQuery({
+					locationData,
+				});
+			})
+			.catch(e => log('Geocode request failed', e));
+	};
+
+	return (
+		<>
+			<SearchAndSelectOptionBottomSheet
+				options={options}
+				query={query}
+				onQueryChange={setQuery}
+				onOptionSelect={handleOptionSelect}
+				{...props}
+				noResults={hasNoResults ? <NoResults /> : null}
+				loading={isLoading ? <LoadingDots /> : null}
+			/>
+		</>
+	);
+};
