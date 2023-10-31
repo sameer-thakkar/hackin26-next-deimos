@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RootStateOrAny,useSelector } from 'react-redux';
+import { RootStateOrAny, useSelector } from 'react-redux';
 
 import { Button } from '@headout/aer';
 
@@ -140,7 +140,7 @@ export const SelectPageProductCardMobile = ({
 
 					<div>&#183;</div>
 
-					<div>2 Luggage</div>
+					<div>{vehicle.luggageCapacity} Luggage</div>
 				</PAXInfo>
 
 				<StyledFeatures>
