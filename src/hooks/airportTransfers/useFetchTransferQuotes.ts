@@ -56,11 +56,6 @@ export const useFetchTransferQuotes = (
 		state => getPricing(state, tourGroupId)?.tourIds[0] ?? 0,
 	);
 
-	const timeZone = useSelector(
-		(state: RootStateOrAny) =>
-			getProduct(state, tourGroupId)?.city?.timeZone,
-	);
-
 	const onSearch = useCallback(
 		async (update?: TAirportTransfersSearchFormStatePartialUpdate) => {
 			const isStateSame =
@@ -94,7 +89,6 @@ export const useFetchTransferQuotes = (
 							...(update ? update : {}),
 						},
 						currencyCode,
-						timeZone,
 					),
 				);
 
@@ -122,7 +116,7 @@ export const useFetchTransferQuotes = (
 				});
 			}
 		},
-		[currencyCode, tourId, searchFormState, timeZone, searchResults],
+		[currencyCode, tourId, searchFormState, searchResults],
 	);
 
 	const resetSearchResults = () => {

@@ -1,7 +1,5 @@
 import Router from 'next/router';
 import dayjs, { Dayjs } from 'dayjs';
-import dayjsTimezonePlugin from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
 
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
@@ -89,7 +87,6 @@ export const getFetchQuotesPayload = (
 	tourGroupId: number,
 	state: TAirportTransfersSearchFormState,
 	currencyCode: string,
-	timeZone: string,
 ): TAirportTransfersFetchQuotesPayload => {
 	const tripType =
 		state.transferType === 'AIRPORT_PICKUP' ? 'FROM_AIRPORT' : 'TO_AIRPORT';
@@ -107,13 +104,9 @@ export const getFetchQuotesPayload = (
 		longitude: state.locationData.long,
 	};
 
-	dayjs.extend(utc);
-	dayjs.extend(dayjsTimezonePlugin);
-
-	const pickupDateTime = dayjs
-		.tz(`${state.pickupDate} ${state.pickupTime}`, timeZone)
-		.utc()
-		.format('YYYY-MM-DDTHH:mm:ss.SSS[Z]'); // ISO8601 string
+	const pickupDateTime = dayjs(
+		`${state.pickupDate} ${state.pickupTime}`,
+	).format('YYYY-MM-DDTHH:mm:00.SSS[Z]'); // ISO8601 string
 
 	return {
 		tourId: Number(tourGroupId),
