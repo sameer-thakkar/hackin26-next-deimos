@@ -62,7 +62,6 @@ import {
 	DEVICE_TYPE,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
-	OLD_LAYOUT_COLLECTION_IDS,
 	PAGE_TYPE,
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
@@ -271,26 +270,7 @@ CollectionsPage.getInitialProps = async ({
 		id,
 		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
 	});
-
-	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
-		Number(id),
-	);
-
 	const paramCityCode = location.query?.city;
-	const earlyCollectionFetchPromise = store.dispatch(
-		fetchCollectionsInfoById({
-			id,
-			params: paginationParams,
-			cityCode: paramCityCode,
-			lang,
-			limit: isOldLayoutCollection
-				? NEXT_NEW_PRODUCTS_PAGINATION
-				: PRODUCTS_GRID_DEFAULT_COUNT,
-			...(isOldLayoutCollection && {
-				includeCarouselSections: true,
-			}),
-		}),
-	);
 
 	store.dispatch(changePage(PAGE_TYPE.COLLECTION));
 
@@ -319,7 +299,23 @@ CollectionsPage.getInitialProps = async ({
 		metaDescription,
 		ratingsInfo,
 		secondaryCities,
+		useOldDesign,
 	} = collectionBasicInfo;
+
+	const earlyCollectionFetchPromise = store.dispatch(
+		fetchCollectionsInfoById({
+			id,
+			params: paginationParams,
+			cityCode: paramCityCode,
+			lang,
+			limit: useOldDesign
+				? NEXT_NEW_PRODUCTS_PAGINATION
+				: PRODUCTS_GRID_DEFAULT_COUNT,
+			...(useOldDesign && {
+				includeCarouselSections: true,
+			}),
+		}),
+	);
 
 	const isSecondaryCity =
 		secondaryCities &&

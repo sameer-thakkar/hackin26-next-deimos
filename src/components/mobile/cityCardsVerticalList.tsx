@@ -1,4 +1,5 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -8,6 +9,7 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -23,14 +25,14 @@ const SectionHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
-const CityCardLink = styled.a`
+const CityCardLink = styled.a<{ imageSize: string }>`
 	display: flex;
 	margin-bottom: 1.6rem;
 
 	img {
 		border-radius: 0.4em;
-		width: 6rem;
-		height: 6rem;
+		width: ${({ imageSize }) => imageSize};
+		height: ${({ imageSize }) => imageSize};
 		max-width: fit-content;
 	}
 
@@ -57,54 +59,69 @@ const CityCardLink = styled.a`
 
 const onCityClick = (city: any, onCitySelected: any) => {
 	const { cityCode } = city;
-	onCitySelected({ cityCode });
+	onCitySelected?.({ cityCode });
+};
+
+export const CityVerticalCard = ({
+	imageSize = '6rem',
+	cityDetails,
+	paramLang,
+	onCitySelected,
+	showDiscoverableOnly = true,
+}: any) => {
+	if (!cityDetails || (showDiscoverableOnly && !cityDetails?.discoverable))
+		return null;
+	const {
+		cityCode,
+		displayName,
+		imageURL,
+		country: { displayName: countryDisplayName },
+	} = cityDetails;
+
+	return (
+		<Link
+			key={cityCode}
+			as={getCityUrl({ city: cityDetails, paramLang })}
+			href={getCityPageHref({ city: cityDetails, paramLang })}
+			passHref
+		>
+			<CityCardLink
+				imageSize={imageSize}
+				onClick={() => onCityClick(cityDetails, onCitySelected)}
+			>
+				<Image
+					src={imageURL}
+					width={50}
+					height={50}
+					alt={displayName}
+				/>
+				<div className='city-description'>
+					<h3 className='city-name'>{displayName}</h3>
+					<h3 className='country-name'>{countryDisplayName}</h3>
+				</div>
+			</CityCardLink>
+		</Link>
+	);
 };
 
 const renderVerticalCityCard = ({
 	cityCodes,
 	citiesMap,
-	params,
+	paramLang,
 	onCitySelected,
 }: any) =>
 	cityCodes &&
 	cityCodes.map((code: any) => {
-		const cityDetails = citiesMap && citiesMap?.[code];
-		if (!cityDetails || !cityDetails?.discoverable) return null;
-		const {
-			cityCode,
-			displayName,
-			imageURL,
-			country: { displayName: countryDisplayName },
-		} = cityDetails;
-		const { lang } = params;
-		return (
-			<Link
-				key={cityCode}
-				as={getCityUrl({ city: cityDetails, paramLang: lang })}
-				href={getCityPageHref({ city: cityDetails, paramLang: lang })}
-				passHref
-			>
-				<CityCardLink
-					onClick={() => onCityClick(cityDetails, onCitySelected)}
-				>
-					<Image
-						src={imageURL}
-						width={50}
-						height={50}
-						alt={displayName}
-					/>
-					<div className='city-description'>
-						<h3 className='city-name'>{displayName}</h3>
-						<h3 className='country-name'>{countryDisplayName}</h3>
-					</div>
-				</CityCardLink>
-			</Link>
-		);
+		<CityVerticalCard
+			cityDetail={citiesMap?.[code]}
+			paramLang={paramLang}
+			onCitySelected={onCitySelected}
+		/>;
 	});
 
 type CityCardVerticalListProps = {
 	heading?: string;
-	params?: any;
+	paramLang: string;
 	cityCodes?: any[];
 	citiesMap?: any[];
 	onCitySelected?: any;
@@ -114,7 +131,7 @@ const CityCardVerticalList = ({
 	heading,
 	cityCodes,
 	citiesMap,
-	params,
+	paramLang,
 	onCitySelected,
 }: CityCardVerticalListProps) => (
 	<Conditional if={cityCodes && cityCodes.length > 0}>
@@ -125,11 +142,17 @@ const CityCardVerticalList = ({
 			{renderVerticalCityCard({
 				cityCodes,
 				citiesMap,
-				params,
+				paramLang,
 				onCitySelected,
 			})}
 		</CardListWrapper>
 	</Conditional>
 );
 
-export default CityCardVerticalList;
+const mapStateToProps = (state: any, ownProps: CityCardVerticalListProps) => ({
+	paramLang: ownProps.paramLang,
+	cityCodes: getDiscoverableCityCodes(state),
+	citiesMap: getCitiesMap(state),
+});
+
+export default connect(mapStateToProps)(CityCardVerticalList);

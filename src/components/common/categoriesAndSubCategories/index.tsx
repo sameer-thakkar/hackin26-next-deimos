@@ -12,6 +12,7 @@ import {
 	TabHighlight,
 	TabSectionMobile,
 } from 'Components/common/categoriesAndSubCategories/style';
+import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
@@ -20,8 +21,6 @@ import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
-
-import Conditional from '../conditional';
 
 const CategoriesAndSubCategories = forwardRef<
 	HTMLDivElement,
@@ -50,18 +49,11 @@ const CategoriesAndSubCategories = forwardRef<
 			categoriesAndSubcategories &&
 			Array.from(categoriesAndSubcategories.values()).map(
 				({ entityDetails }) => {
-					const { id, name, actualName } = entityDetails;
+					const { id, actualName, heading, name } = entityDetails;
 					const svgUrl = getCategoryIconUrl({
 						entityId: id,
 						isCategory: true,
 					});
-					const title = city
-						? strings.formatString(
-								strings.BROWSE_BY_THEMES.CATEGORY_SUB_IN_CITY,
-								name,
-								city,
-						  )
-						: name;
 					const onClick: MouseEventHandler<HTMLLIElement> = e => {
 						trackClickCategory(actualName);
 						changeActiveCategory(id);
@@ -71,6 +63,7 @@ const CategoriesAndSubCategories = forwardRef<
 							inline: 'center',
 						});
 					};
+					const title = city ? heading : name;
 
 					return (
 						<Tab
@@ -127,14 +120,14 @@ const CategoriesAndSubCategories = forwardRef<
 								as,
 								href,
 								actualName,
+								heading,
 							} = entityDetails;
 
 							const viewAllText = city
 								? strings.formatString(
 										strings.BROWSE_BY_THEMES
-											.VIEW_ALL_CATEGORY_SUB_IN_CITY,
-										name,
-										city,
+											.VIEW_ALL_CATEGORY,
+										heading,
 								  )
 								: strings.formatString(
 										strings.BROWSE_BY_THEMES
@@ -154,6 +147,7 @@ const CategoriesAndSubCategories = forwardRef<
 												as,
 												href,
 												actualName,
+												heading,
 											}) => {
 												const svgUrl =
 													getCategoryIconUrl({
@@ -162,13 +156,7 @@ const CategoriesAndSubCategories = forwardRef<
 													});
 
 												const subCategoryText = city
-													? strings.formatString(
-															strings
-																.BROWSE_BY_THEMES
-																.CATEGORY_SUB_IN_CITY,
-															name,
-															city,
-													  )
+													? heading
 													: name;
 
 												return (
@@ -204,8 +192,9 @@ const CategoriesAndSubCategories = forwardRef<
 									<Link href={href} as={as} passHref>
 										<SubCategory
 											onClick={() =>
-												// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-												trackClick({ name: actualName })
+												trackClick?.({
+													name: actualName,
+												})
 											}
 										>
 											<span className='subCategoryText'>

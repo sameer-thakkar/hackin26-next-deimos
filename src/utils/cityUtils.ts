@@ -10,10 +10,12 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
+	CITIES_SITEMAP_FILTERS,
 	GLOBAL_CITY_CODE,
 	LANDING_PAGE_BANNER_TYPES,
 	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
+	SITEMAP_PAGE_LIMIT,
 } from 'Constants/constants';
 
 export const getCity = (citiesMap: any, cityCode: any) => citiesMap?.[cityCode];
@@ -133,3 +135,53 @@ export const getPlaceholderBanner = (
 	metadata: { duration: null, height: null, width: null, altText: null },
 	info: { title: null, videoFallbackUrl: null, imageRedirectUrl: null },
 });
+
+export const getCitySitemapPageListURLParams = ({
+	filter,
+	limit,
+	offset,
+}: {
+	filter?: string;
+	limit: string;
+	offset: string;
+}) => {
+	let apiFilter = '';
+	if (filter) {
+		const { apiParam } =
+			CITIES_SITEMAP_FILTERS.find(
+				filterObj => filterObj.urlParam === filter,
+			) ?? {};
+		apiFilter = apiParam ? `continent=${apiParam}&` : '';
+	}
+	const urlParams = `${apiFilter}limit=${limit}&offset=${offset}`;
+	return urlParams;
+};
+
+export const generateLimitOffsetByPage = (
+	pageNumber: string,
+	filter?: string,
+) => {
+	let limit = 100;
+	if (filter) limit = SITEMAP_PAGE_LIMIT;
+	return !pageNumber
+		? { limit: `${limit}`, offset: '0' }
+		: {
+				limit: `${limit}`,
+				offset: `${limit * (+pageNumber - 1)}`,
+		  };
+};
+
+export const getCitySitemapBasePath = ({
+	lang,
+	filter,
+	page,
+}: {
+	lang?: string;
+	filter?: string;
+	page?: string | number;
+}) => {
+	const skipPage = page && +page === 1;
+	return `${lang && lang.toLowerCase() !== 'en' ? `/${lang}` : ``}/cities/${
+		filter ? `filter-${filter}/` : ''
+	}${page && !skipPage ? `p-${page}/` : ''}`;
+};

@@ -149,6 +149,9 @@ export const ANALYTICS_PROPERTIES = {
 	IS_SELECTED: 'Is Selected',
 	NUMBER_OF_EXPERIENCES: 'No Of Experiences',
 	PERSONA_TYPE: 'Persona Type',
+	NO_OF_CITIES: 'No Of Cities',
+	NO_OF_COLLECTIONS: 'No Of Collections',
+	FILTER_VALUE: 'Filter Value',
 	TAB_STATE: 'Tab State',
 };
 
@@ -285,6 +288,14 @@ export const ANALYTICS_EVENTS = {
 		EXPERIENCES_FILTERED: 'Experiences Filtered',
 		PAGE_VIEWED: 'Persona Page Viewed',
 	},
+	SITEMAP: {
+		CITIES_FILTERED: 'Cities Filtered',
+		CITY_FILTER_APPLIED: 'City Filter Applied',
+		CITY_CARD_CLICKED: 'City Card Clicked',
+		COLLECTIONS_FILTERED: 'Collections Filtered',
+		COLLECTION_FILTER_APPLIED: 'Collection Filter Applied',
+		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
+  },
 	IMAGE_GALLERY: {
 		OPENED: 'Image Gallery Opened',
 		CLOSED: 'Image Gallery Closed',

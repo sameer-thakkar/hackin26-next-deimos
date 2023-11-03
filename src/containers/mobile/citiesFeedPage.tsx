@@ -338,7 +338,6 @@ const CitiesPageElements = ({
 						location={location}
 						className='feed-container no-padding-top'
 						gridClassName={componentName}
-						cityDisplayName={cityDisplayName}
 						section={section}
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,

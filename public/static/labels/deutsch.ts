@@ -1886,7 +1886,7 @@ export const DE = {
 		HEADING: 'Unsere Gäste lieben Headout',
 	},
 	PERSONA_AFFINITY: {
-		SECTION_HEADING: 'Nach Interessen erkunden',
+		SECTION_HEADING: '{0} – ganz nach Ihrem Geschmack',
 	},
 	USE_COUPON_CODE: 'MIT DEM CODE',
 	MINIMUM_10_OFF: 'Mindestens 10 % Rabatt auf Buchungen in der Headout App',
@@ -1960,4 +1960,13 @@ export const DE = {
 		EIFFEl_TOWER: 'Eiffelturm',
 		PARIS: 'Paris',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Asien',
+	AFRICA: 'Afrika',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Nordamerika',
+	SOUTH_AMERICA: 'Südamerika',
+	OCEANIA: 'Ozeanien',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Alle Städte weltweit entdecken',
+	DISCOVER_TOP_THINGS_WORLDWIDE: 'Die besten Erlebnisse weltweit entdecken',
 };

@@ -112,3 +112,17 @@ export const receiveCollectionByPersonaId = (
 	personaAffinityId,
 	data,
 });
+
+export const requestCollectionListByParams = (payload: { params: string }) => ({
+	type: ActionTypes.REQUEST_COLLECTIONS_LIST,
+	payload,
+});
+
+export const receiveCollectionListByParams = (payload: {
+	params: string;
+	response: any;
+	receivedAt: number;
+}) => ({
+	type: ActionTypes.RECEIVE_COLLECTIONS_LIST,
+	payload,
+});

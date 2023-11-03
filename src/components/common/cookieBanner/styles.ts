@@ -58,6 +58,8 @@ export const CookieContainer = styled.div<{ $isHidden?: boolean }>`
 	border-radius: 0.8rem;
 	border: 1px solid ${colors.GREY_DS.G6};
 	z-index: 998;
+	box-shadow: 0 0.4rem 0.8rem 0 rgba(0, 0, 0, 0.12),
+		0 -0.1rem 0.2rem 0 rgba(0, 0, 0, 0.08);
 
 	display: flex;
 	flex-direction: row;

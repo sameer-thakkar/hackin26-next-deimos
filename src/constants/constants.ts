@@ -149,7 +149,8 @@ export const PAGE_TYPE = {
 	CATEGORY_TAB: 'Category Tab Page',
 	EXPERIENCE: 'Experience Page',
 	REVIEW: 'Review Page',
-	CITIES: 'Cities page',
+	CITIES_SITEMAP: 'Cities Sitemap Page',
+	COLLECTIONS_SITEMAP: 'Collections Sitemap Page',
 	PRODUCT_CARD: 'Product Card Page',
 	PRODUCT_CARD_LIST: 'Product Card List Page',
 	ORDER_STATUS: 'Order Status Page',
@@ -1988,11 +1989,6 @@ export const WHY_HEADOUT_LIST_DATA = [
 	},
 ];
 
-export const OLD_LAYOUT_COLLECTION_IDS = [
-	167, 24, 262, 3742, 383, 337, 388, 424, 261, 110, 190, 3567, 1875, 2520,
-	1577, 3682, 2826,
-];
-
 export const ADYEN = {
 	SUPPORTED_LOCALES: {
 		en: 'en-US',
@@ -2210,6 +2206,45 @@ export const APP_ONLY_DISCOUNTS_DATA: {
 };
 
 export const BUTTON_LOADING_THRESHOLD_TIME = 45000;
+
+export const SITEMAP_PAGE_LIMIT = 102;
+
+export const CITIES_SITEMAP_FILTERS = [
+	{ label: 'TOP_100', urlParam: '', apiParam: '' },
+	{ label: 'ASIA', urlParam: 'asia', apiParam: 'ASIA' },
+	{ label: 'AFRICA', urlParam: 'africa', apiParam: 'AFRICA' },
+	{ label: 'EUROPE', urlParam: 'europe', apiParam: 'EUROPE' },
+	{
+		label: 'NORTH_AMERICA',
+		urlParam: 'north-america',
+		apiParam: 'NORTH_AMERICA',
+	},
+	{
+		label: 'SOUTH_AMERICA',
+		urlParam: 'south-america',
+		apiParam: 'SOUTH_AMERICA',
+	},
+	{
+		label: 'OCEANIA',
+		urlParam: 'oceania',
+		apiParam: 'OCEANIA',
+	},
+];
+
+export const COLLECTIONS_SITEMAP_FILTERS = [
+	{ label: 'TOP_100', urlParam: '' },
+	{ label: 'A-E', urlParam: 'a-e' },
+	{ label: 'F-K', urlParam: 'f-k' },
+	{ label: 'L-P', urlParam: 'l-p' },
+	{
+		label: 'Q-U',
+		urlParam: 'q-u',
+	},
+	{
+		label: 'V-Z',
+		urlParam: 'v-z',
+	},
+];
 
 export const FPX_RESULT_CODE = {
 	AUTHORISED: 'authorised',

@@ -38,6 +38,26 @@ export const collectionsStore = (state = initialState, action) => {
 				},
 			};
 		}
+		case ActionTypes.RECEIVE_COLLECTIONS_LIST: {
+			const { response } = action.payload;
+
+			const { collections } = response;
+
+			const mapObject = {};
+			for (const obj of collections) {
+				//@ts-expect-error
+				mapObject[obj.id] = obj;
+			}
+
+			//collections needs to be an object of id and data
+			return {
+				...state,
+				byCardIds: {
+					...state.byCardIds,
+					...mapObject,
+				},
+			};
+		}
 		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CITY_CODE: {
 			const { cityCode } = action;
 			return {

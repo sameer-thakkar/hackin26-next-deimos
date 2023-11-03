@@ -15,7 +15,6 @@ import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const HeaderLeftContainer = styled.div`
 	display: flex;
@@ -24,14 +23,13 @@ const HeaderLeftContainer = styled.div`
 
 const ExpandedCategoryViewElements = ({
 	lang,
-	cityDisplayName,
 	section,
 	onScrollIntoView,
 }: any) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const productCarouselRef = useRef<SwiperRefActions>(null);
 
-	const { title, urlSlugs, tourGroups } = section;
+	const { title, urlSlugs, tourGroups, heading } = section;
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const productIds = tourGroups.map(({ id }) => id);
 	if (!section || productIds.length === 0) {
@@ -45,16 +43,11 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
-	const feedSectionHeader = title
-		? `${title} ${
-				cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
-		  }`
-		: '';
 
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
 			<FeedSectionHeader
-				title={feedSectionHeader}
+				title={heading}
 				onScrollIntoView={onScrollIntoView}
 			>
 				<Conditional if={productIds.length > 4}>

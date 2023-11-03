@@ -72,3 +72,17 @@ export const receiveNearByCities = (codes: any, url: any) => ({
 	codes,
 	url,
 });
+
+export const requestCityListByParams = (payload: { params: string }) => ({
+	type: ActionTypes.REQUEST_CITIES_LIST,
+	payload,
+});
+
+export const receiveCityListByParams = (payload: {
+	params: string;
+	response: any;
+	receivedAt: number;
+}) => ({
+	type: ActionTypes.RECEIVE_CITIES_LIST,
+	payload,
+});

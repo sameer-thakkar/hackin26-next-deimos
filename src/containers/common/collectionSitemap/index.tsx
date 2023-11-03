@@ -1,0 +1,249 @@
+import React, { useEffect } from 'react';
+import { connect, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import FilterTabs, { StyledTab } from 'Components/common/filterTabs';
+import Paginator from 'Components/common/paginator';
+import DwebCollectionCard from 'Components/desktop/collectionCard';
+import MwebCollectionCard from 'Components/mobile/collectionCard';
+
+import { trackEvent, trackPageView } from 'Utils/analytics';
+import {
+	getCollectionSitemapBasePath,
+	getCollectionSitemapFilterSlug,
+	getCollectionSitemapPageSlug,
+} from 'Utils/collectionsUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getCollectionsCodes } from 'Utils/stateUtils';
+import { getBaseUrlWithLang } from 'Utils/urlUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	COLLECTIONS_SITEMAP_FILTERS,
+	PAGE_TYPE,
+	SITEMAP_PAGE_LIMIT,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import {
+	MainContainer,
+	StyledFilterTabsContainer,
+	StyledPaginatorContainer,
+	StyledResponsiveGrid,
+} from './style';
+
+type CollectionSitemapPageProps = {
+	location: {
+		query: object;
+		pathname: string;
+		search: string;
+		asPath: string;
+		href: string;
+	};
+	lang: string; // Defaults to 'en'.
+	helmetFunctions: {
+		title: string;
+		metaDescription: string;
+		canonicalUrl: string;
+		metaTags: {
+			rel: string;
+			hreflang: string;
+			href: string;
+		}[];
+		currentUrl: string;
+	};
+	collectionsByIdMap: any;
+	collectionCodes: string[];
+	urlParams: string;
+};
+
+const getPaginatedNextUrl = ({
+	filter,
+	page,
+	lang,
+	total,
+}: {
+	filter?: string;
+	page?: string;
+	total: number;
+	lang?: string;
+}) => {
+	return page && +page + 1 <= total
+		? `${getBaseUrlWithLang(lang)}${getCollectionSitemapBasePath({
+				filter,
+				page: page && +page + 1,
+		  })}`
+		: undefined;
+};
+
+const getPaginatedPrevUrl = ({
+	filter,
+	page,
+	lang,
+}: {
+	filter?: string;
+	page?: string;
+	lang?: string;
+}) => {
+	return page && +page - 1 > 0
+		? `${getBaseUrlWithLang(lang)}${getCollectionSitemapBasePath({
+				filter,
+				page: page && +page - 1,
+				lang,
+		  })}`
+		: undefined;
+};
+
+const CollectionSitemap: React.FC<CollectionSitemapPageProps> = ({
+	helmetFunctions,
+	collectionCodes,
+	urlParams,
+	lang,
+}) => {
+	const isMobile = !PlatformUtils.isDesktop();
+	const router = useRouter();
+	const { total } =
+		useSelector((state: any) => state?.collectionsList?.[urlParams]) ?? {};
+	const totalPages = Math.ceil(total / SITEMAP_PAGE_LIMIT);
+
+	const { query } = router;
+
+	const { filter, page = 'p-1' } = query as { filter: string; page: string };
+	const filterSlug = getCollectionSitemapFilterSlug(filter);
+	const pageSlug = getCollectionSitemapPageSlug(page);
+
+	const paginatorBasePath = getCollectionSitemapBasePath({
+		filter: filterSlug,
+		lang,
+	});
+
+	useEffect(() => {
+		trackPageView({
+			pageType: PAGE_TYPE.COLLECTIONS_SITEMAP,
+		});
+	}, []);
+
+	useEffect(() => {
+		if (!filterSlug) return;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SITEMAP.COLLECTIONS_FILTERED,
+			[ANALYTICS_PROPERTIES.NO_OF_COLLECTIONS]: collectionCodes.length,
+			[ANALYTICS_PROPERTIES.FILTER_VALUE]: filterSlug,
+		});
+	}, [collectionCodes, filterSlug]);
+
+	const trackFilterApplied = (filter: string, index: number) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SITEMAP.COLLECTION_FILTER_APPLIED,
+			Ranking: index + 1,
+			filter,
+		});
+	};
+
+	const collectionCardClick = (collectionId: string, index: number) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SITEMAP.COLLECTION_CARD_CLICKED,
+			CollectionId: collectionId,
+			Ranking: index + 1,
+		});
+	};
+
+	return (
+		<MainContainer>
+			<HelmetUtilities
+				{...helmetFunctions}
+				//@ts-expect-error
+				nextUrl={getPaginatedNextUrl({
+					filter: filterSlug,
+					page: pageSlug,
+					lang,
+					total: totalPages,
+				})}
+				prevUrl={getPaginatedPrevUrl({
+					filter: filterSlug,
+					page: pageSlug,
+					lang,
+				})}
+			/>
+			<div className='container feed-section-header'>
+				<FeedSectionHeader
+					title={strings.DISCOVER_TOP_THINGS_WORLDWIDE}
+					headingType={'h1'}
+				/>
+			</div>
+			<StyledFilterTabsContainer>
+				<FilterTabs>
+					{COLLECTIONS_SITEMAP_FILTERS.map(
+						({ label, urlParam }, index) => (
+							<StyledTab
+								className={
+									(index === 0 && !filterSlug) ||
+									urlParam === filterSlug
+										? 'selected'
+										: ''
+								}
+								key={label}
+							>
+								<a
+									href={
+										!urlParam
+											? '/collections/'
+											: `/collections/filter-${urlParam}/`
+									}
+									onClick={() =>
+										trackFilterApplied(label, index)
+									}
+									className='block btn-text'
+								>
+									{index === 0 ? strings[label] : label}
+								</a>
+							</StyledTab>
+						),
+					)}
+				</FilterTabs>
+			</StyledFilterTabsContainer>
+			<div className='core-column-container'>
+				<StyledResponsiveGrid className='collections-list-v2-scroll-wrapper'>
+					{collectionCodes?.map((collectionId: string, index) =>
+						isMobile ? (
+							<MwebCollectionCard
+								key={collectionId}
+								id={collectionId}
+								onCardClick={() =>
+									collectionCardClick(collectionId, index)
+								}
+							/>
+						) : (
+							<DwebCollectionCard
+								key={collectionId}
+								id={collectionId}
+								onCardClick={() =>
+									collectionCardClick(collectionId, index)
+								}
+							/>
+						),
+					)}
+				</StyledResponsiveGrid>
+			</div>
+			<Conditional if={filterSlug && totalPages > 1}>
+				<StyledPaginatorContainer>
+					<Paginator
+						currentPage={Number(pageSlug)}
+						totalPages={totalPages}
+						basePath={paginatorBasePath}
+					/>
+				</StyledPaginatorContainer>
+			</Conditional>
+		</MainContainer>
+	);
+};
+
+const mapStateToProps = (state: any, ownProps: any) => ({
+	paramLang: ownProps.paramLang,
+	collectionCodes: getCollectionsCodes(state, ownProps.urlParams),
+});
+
+export default connect(mapStateToProps)(CollectionSitemap);

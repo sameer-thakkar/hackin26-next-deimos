@@ -276,7 +276,6 @@ const SelectScreen = ({
 	clearTimeSelection,
 	isPriceFetchInProgress,
 	preSelectFirstAvailableTour,
-	hsid,
 	host,
 	changeBookingDate,
 	isOpenDated,
@@ -299,7 +298,9 @@ const SelectScreen = ({
 	const [showGuidedTourPopup, setShowGuidedTourPopup] = useState(
 		wasGuidedTourPopupOpen,
 	);
-	const [guidedTourExpVariant, setGuidedTourExpVariant] = useState<any>();
+	const [guidedTourExpVariant, setGuidedTourExpVariant] = useState<any>(
+		VARIANTS.CONTROL,
+	);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
 
@@ -467,40 +468,6 @@ const SelectScreen = ({
 	useEffect(() => {
 		toggleHighlightTimeSelection(false);
 	}, [selectedTime]);
-
-	useEffect(() => {
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			guidedTourExpVariant ||
-			!(id && GUIDED_TOUR_UPGRADE_MAPPING[id])
-		)
-			return;
-		const variant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.GUIDED_TOUR,
-			hsid,
-			false,
-			{
-				'Experiment TGID': id,
-				'Experiment Variant ID': selectedVariantId,
-				'Guided Tour TGID':
-					GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
-			},
-		);
-		setGuidedTourExpVariant(variant);
-		if (variant === VARIANTS.TREATMENT) {
-			const guidedTourId = GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id;
-			dispatch(
-				fetchProduct({
-					id: guidedTourId,
-					lang: languageCode,
-				}),
-			);
-			dispatch(fetchCalendarInventories({ id: guidedTourId }));
-			if (!guidedTourBookingObject)
-				dispatch(resetBookingStore({ id: guidedTourId }));
-		}
-	}, [hsid, id, guidedTourExpVariant]);
 
 	useEffect(() => {
 		const { listingPrice, livePricingSupported } = product;

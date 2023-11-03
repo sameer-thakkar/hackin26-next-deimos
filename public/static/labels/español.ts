@@ -1927,7 +1927,7 @@ export const ES = {
 		HEADING: 'A millones de personas les encanta viajar con nosotros',
 	},
 	PERSONA_AFFINITY: {
-		SECTION_HEADING: 'Explora lo que más te interesa',
+		SECTION_HEADING: '{0}, a tu manera',
 	},
 	USE_COUPON_CODE: 'UTILIZA EL CÓDIGO DE CUPÓN',
 	MINIMUM_10_OFF: 'Desde 10 % de descuento al reservar en la app de Headout',
@@ -2001,4 +2001,14 @@ export const ES = {
 		EIFFEl_TOWER: 'Torre Eiffel',
 		PARIS: 'París',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Asia',
+	AFRICA: 'África',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'América del Norte',
+	SOUTH_AMERICA: 'América del Sur',
+	OCEANIA: 'Oceanía',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Descubre las mejores cosas que hacer en el mundo',
 };

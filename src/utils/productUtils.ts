@@ -558,7 +558,7 @@ export const getStructuredFilters = (filters: any) => {
 	if (filters?.['sort-type']) {
 		const sortOrder = filters?.['sort-order'];
 		const sortType = filters?.['sort-type'];
-		let sortLabel;
+		let sortLabel: string;
 		switch (sortType) {
 			case POPULARITY:
 				sortLabel = EN['CP_SORT_POPULARITY'];

@@ -310,7 +310,6 @@ const CitiesPageElements = ({
 							<ExpandedCategoryView
 								location={location}
 								cityCode={cityCode}
-								cityDisplayName={cityDisplayName}
 								section={section}
 								onScrollIntoView={trackSectionViews(
 									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,

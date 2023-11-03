@@ -110,15 +110,21 @@ const TopAttractionSection = ({
 					>
 						<Conditional if={(collectionIds || []).length > 6}>
 							<SectionHeaderRightContainer>
-								<Conditional if={!isGlobalHomePage}>
-									<ViewAllLink
-										to={getAllPlacesToVisitURL({
-											cityCode,
-											lang,
-										})}
-										text={strings.CMN_SEE_ALL}
-									/>
-								</Conditional>
+								<ViewAllLink
+									to={
+										isGlobalHomePage
+											? `${
+													lang && lang !== 'en'
+														? `/${lang}`
+														: ''
+											  }/collections/`
+											: getAllPlacesToVisitURL({
+													cityCode,
+													lang,
+											  })
+									}
+									text={strings.CMN_SEE_ALL}
+								/>
 								<NavigationButtons
 									showLeftArrow={showLeftArrow}
 									showRightArrow={showRightArrow}

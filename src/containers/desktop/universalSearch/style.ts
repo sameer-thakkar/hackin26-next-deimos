@@ -104,8 +104,7 @@ export const UniversalSearchResultsDropdown = styled.div<{
 }>`
 	position: absolute;
 	top: 0;
-	width: ${props =>
-		(props as any).pageType === PAGE_TYPE.CITIES ? '38.4rem' : '50.8rem'};
+	width: 50.8rem;
 	border-radius: 0.8rem;
 	background: ${colors.WHITE};
 	z-index: ${({ $isSearchFocused }) => ($isSearchFocused ? 1000 : 99)};

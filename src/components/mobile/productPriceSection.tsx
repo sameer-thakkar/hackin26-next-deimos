@@ -70,7 +70,7 @@ const ProductPriceSection = ({
 		<div>
 			<OriginalPriceText>
 				<Conditional if={isRedesigned || originalPrice > finalPrice}>
-					from{' '}
+					{`${strings.FROM} `}
 				</Conditional>
 
 				<Conditional if={originalPrice > finalPrice}>

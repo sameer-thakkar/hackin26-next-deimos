@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -34,6 +34,7 @@ const ProductBannerContent = ({
 }: Props) => {
 	const { ratingsCount, averageRating } = reviewsDetails;
 	const suffixProductName = getSuffixNameFromTag(allTags);
+	const productRatingRef = useRef<HTMLButtonElement | null>(null);
 
 	const ratingColor = () => getRatingColor(colors, averageRating);
 
@@ -53,6 +54,14 @@ const ProductBannerContent = ({
 		}
 	}, [trackWidgetClick]);
 
+	useEffect(() => {
+		const ratingSection = document.querySelector('#reviews-section');
+		if (!ratingSection && productRatingRef.current) {
+			productRatingRef.current.disabled = true;
+			productRatingRef.current.ariaDisabled = 'true';
+		}
+	}, []);
+
 	return (
 		<>
 			<CategoryRatingText>
@@ -60,6 +69,7 @@ const ProductBannerContent = ({
 					<LSpan>{primarySubCategory}</LSpan>
 				</Conditional>
 				<ProductRating
+					ref={productRatingRef}
 					$ratingColor={ratingColor()}
 					onClick={onRatingClick}
 					aria-label='Read product ratings'

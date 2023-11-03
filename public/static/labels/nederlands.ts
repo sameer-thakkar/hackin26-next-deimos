@@ -1875,7 +1875,7 @@ export const NL = {
 		HEADING: 'Miljoenen zijn dol op Headout',
 	},
 	PERSONA_AFFINITY: {
-		SECTION_HEADING: 'Ontdek volgens interesse',
+		SECTION_HEADING: '{0}, op jouw manier',
 	},
 	USE_COUPON_CODE: 'GEBRUIK KORTINGSCODE',
 	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',
@@ -1948,4 +1948,14 @@ export const NL = {
 		EIFFEl_TOWER: 'Eiffeltoren',
 		PARIS: 'Parijs',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Azië',
+	AFRICA: 'Afrika',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Noord-Amerika',
+	SOUTH_AMERICA: 'Zuid-Amerika',
+	OCEANIA: 'Oceanië',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Ontdek alle steden wereldwijd ',
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Ontdek de leukste dingen om te doen wereldwijd',
 };

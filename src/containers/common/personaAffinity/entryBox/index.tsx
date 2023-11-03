@@ -13,6 +13,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import {
+	getCurrentCity,
 	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getDeviceType,
@@ -78,12 +79,14 @@ const PersonaAffinityEntryBox = () => {
 		isDesktop,
 		lang,
 		personas: { isFetching = true, personaAffinities = [] },
+		cityName,
 	} = useSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
 		const currentCity = getCurrentCityCode(state);
+		const cityName = getCurrentCity(state).displayName;
 		const personas = getPersonas(state, currentCity);
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();
-		return { isDesktop, personas, lang };
+		return { isDesktop, personas, lang, cityName };
 	}, shallowEqual);
 
 	if (isFetching || !personaAffinities || personaAffinities.length <= 2)
@@ -98,7 +101,10 @@ const PersonaAffinityEntryBox = () => {
 			<InnerContainer>
 				<HeadingContainer>
 					<Heading>
-						{strings.PERSONA_AFFINITY.SECTION_HEADING}
+						{strings.formatString(
+							strings.PERSONA_AFFINITY.SECTION_HEADING,
+							cityName,
+						)}
 					</Heading>
 					<Conditional if={isDesktop && galleryItems.length > 4}>
 						<NavigationButtons

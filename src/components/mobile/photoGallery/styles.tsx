@@ -60,6 +60,10 @@ export const SwipeContainer = styled.div<{ $activeSection: string }>`
 	width: 100%;
 	position: relative;
 	margin-bottom: 6rem;
+
+	> div:nth-child(2) {
+		height: auto;
+	}
 `;
 
 export const CarouselImage = styled.div<{ $activeSection: string }>`
@@ -104,7 +108,8 @@ export const CarouselSlides = styled.div`
 `;
 
 export const GalleryContainer = styled.div`
-	height: 80vh;
+	height: 75vh;
+	height: -webkit-fill-available;
 	width: 100vw;
 	overflow: hidden !important;
 	background: ${colors.BLACK};
@@ -141,7 +146,7 @@ export const Pill = styled.div`
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${colors.GREY.E2};
+		color: ${colors.GREY_DS.G6};
 	}
 `;
 
@@ -152,35 +157,26 @@ export const TabContainer = styled.div<{ $activeSection: string }>`
 	background: ${colors.BLACK};
 	box-sizing: border-box;
 	border-bottom: solid 0.1rem ${colors.GREY[44]};
+	color: ${colors.GREY_DS['G6']};
 
 	div {
 		display: inline-flex;
 		align-items: center;
 		position: relative;
 		gap: 3.2rem;
-		&:after {
-			content: '';
-			position: absolute;
-			width: calc(calc(50%) - 1.6rem);
-
-			${({ $activeSection }) =>
-				$activeSection === 'reviews'
-					? 'left: calc(calc(50%) + 1.6rem)'
-					: 'left: 0'};
-			bottom: 0;
-			height: 0.2rem;
-			background: white;
-			transition: all 300ms;
-		}
 	}
 
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		padding-bottom: 0.8rem;
 		transition: all 300ms cubic-bezier(0.7, -0.2, 0.3, 1.2);
+		border-bottom: solid transparent 0.2rem;
+		transition: all 300ms;
 	}
+
 	.active {
 		color: white;
+		border-bottom-color: ${colors.WHITE};
 	}
 `;
 
@@ -192,10 +188,6 @@ export const UserImageWrapper = styled.div`
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 		color: white;
-	}
-	span {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${colors.GREY.E2};
 	}
 	div {
 		height: 2.4rem;
@@ -211,4 +203,9 @@ export const UserContainer = styled.div`
 	algn-items: center;
 	justify-content: space-between;
 	padding: 0 2.4rem 2rem 2.4rem;
+
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY.E2};
+	}
 `;

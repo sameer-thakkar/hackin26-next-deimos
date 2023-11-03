@@ -133,12 +133,9 @@ const HomePage = ({
 				>
 					<SectionHeaderRightContainer>
 						<ViewAllLink
-							href={`${
-								lang && lang !== 'en' ? `/[lang]` : ''
-							}/cities`}
 							to={`${
 								lang && lang !== 'en' ? `/${lang}` : ''
-							}/cities`}
+							}/cities/`}
 						/>
 						<NavigationButtons
 							showLeftArrow={citiesSwiperProps.showLeftArrow}

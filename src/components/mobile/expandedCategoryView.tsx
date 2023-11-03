@@ -17,11 +17,10 @@ const ExpandedCategoryViewElements = ({
 	lang,
 	className,
 	gridClassName,
-	cityDisplayName,
 	section,
 	onScrollIntoView,
 }: any) => {
-	const { title, urlSlugs, tourGroups } = section;
+	const { title, urlSlugs, tourGroups, heading } = section;
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const productIds = tourGroups.map(({ id }) => id);
 	if (!section || productIds.length === 0) {
@@ -35,17 +34,12 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
-	const feedSectionHeader = title
-		? `${title} ${
-				cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
-		  }`
-		: '';
 	return (
 		<div className={className || 'expanded-category'} id={constructorId}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
 				<Heading className='feed-elements-heading core-section-header-container'>
 					<h2 css={{ minHeight: '1rem' }} className={'heading-text'}>
-						{feedSectionHeader}
+						{heading}
 					</h2>
 				</Heading>
 			</TrackScrollIntoView>
@@ -57,7 +51,7 @@ const ExpandedCategoryViewElements = ({
 				showMoreLink={categoryUrlAsPath}
 				className={gridClassName}
 				horizontal={true}
-				parentIdentifier={createSanitisedIdentifer(feedSectionHeader)}
+				parentIdentifier={createSanitisedIdentifer(heading)}
 			/>
 		</div>
 	);

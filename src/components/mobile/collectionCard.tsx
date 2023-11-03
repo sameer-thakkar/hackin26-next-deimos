@@ -104,8 +104,15 @@ const CollectionCard = ({
 	collectionNamePrefix,
 	showPrice = true,
 }: any) => {
-	const { displayName, cardImageUrl, startingPrice, urlSlugs, cityCode } =
-		collectionCardInfo;
+	const {
+		displayName,
+		cardImageUrl,
+		startingPrice,
+		urlSlugs,
+		cityCode,
+		heroImageUrl,
+		heroMedia,
+	} = collectionCardInfo;
 	const cityCodeParam = currentCityCode !== cityCode ? currentCityCode : '';
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
@@ -131,7 +138,7 @@ const CollectionCard = ({
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>
 						<Image
-							src={cardImageUrl}
+							src={cardImageUrl || heroImageUrl || heroMedia?.url}
 							width={150}
 							height={200}
 							alt={displayName}

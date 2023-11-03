@@ -99,6 +99,31 @@ const internalRewrites = [
 	// Reviews pages
 	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
 	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
+	// Cities Sitemap Pages
+	{
+		source: '/:lang/cities/filter-:filter/p-:page([0-9]+)',
+		destination: '/:lang/cities/sitemap/:filter/:page',
+	},
+	{
+		source: '/:lang/cities/filter-:filter',
+		destination: '/:lang/cities/sitemap/:filter',
+	},
+	{
+		source: '/:lang/cities',
+		destination: '/:lang/cities/sitemap',
+	},
+	{
+		source: '/cities/filter-:filter/p-:page([0-9]+)',
+		destination: '/cities/sitemap/:filter/:page',
+	},
+	{
+		source: '/cities/filter-:filter',
+		destination: '/cities/sitemap/:filter',
+	},
+	{
+		source: '/cities',
+		destination: '/cities/sitemap',
+	},
 	// Persona Pages
 	{
 		source: '/:lang/(.*)city-:city/(.*)-p-:personaId',
@@ -236,17 +261,6 @@ const oldURLToNewURLRedirects = [
 		destination: '/redirect/e-:id/',
 		permanent: true,
 	},
-	{
-		source: '/:lang/cities/:city_name/',
-		destination: '/:lang/tours-city-:city_name/',
-		permanent: true,
-	},
-	{
-		source: '/cities/:city_name/',
-		destination: '/tours-city-:city_name/',
-		permanent: true,
-	},
-
 	// Category to Collection Page
 	{
 		source: '/:lang/category/:id/:path*/',

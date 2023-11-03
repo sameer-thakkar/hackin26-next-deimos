@@ -70,6 +70,7 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 	nearByCityCodes: getNearByCityCodes(state),
 	hsid: getSandboxID(state),
+	collectionBasicInfo: getCollectionCardById(state, ownProps.id),
 });
 
 export const mapDispatchToProps = (dispatch: any) => {
@@ -688,4 +689,45 @@ export const getCollectionLimit = (currentPage: string) => {
 		default:
 			return COLLECTIONS_LIMIT.DEFAULT;
 	}
+};
+
+export const getCollectionSitemapPageListURLParams = ({
+	filter,
+	limit,
+	offset,
+}: {
+	filter?: string;
+	limit: string;
+	offset: string;
+}) => {
+	let apiFilter = '';
+	if (filter) {
+		const characterRange = filter.split('-');
+		apiFilter = `start=${characterRange?.[0]}&end=${characterRange[1]}&`;
+	}
+	const urlParams = `${apiFilter}limit=${limit}&offset=${offset}`;
+	return urlParams;
+};
+
+export const getCollectionSitemapFilterSlug = (filter: string) =>
+	filter?.substring('filter'.length + 1) ?? '';
+
+export const getCollectionSitemapPageSlug = (page: string) =>
+	page.split('-')[1];
+
+export const getCollectionSitemapBasePath = ({
+	lang,
+	filter,
+	page,
+}: {
+	lang?: string;
+	filter?: string;
+	page?: string | number;
+}) => {
+	const skipPage = page && +page === 1;
+	return `${
+		lang && lang.toLowerCase() !== 'en' ? `/${lang}` : ``
+	}/collections/${filter ? `filter-${filter}/` : ''}${
+		page && !skipPage ? `p-${page}/` : ''
+	}`;
 };

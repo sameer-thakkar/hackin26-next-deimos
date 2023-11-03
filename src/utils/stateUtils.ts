@@ -79,8 +79,24 @@ export const getCitiesMap = (state: any) => {
 	return state?.city?.citiesMap;
 };
 
+export const getCollectionsCodes = (state: any, urlParams: string) => {
+	return state?.collectionsList?.[urlParams]?.collectionIdList;
+};
+
+export const getCitiesCodes = (state: any, urlParams: string) => {
+	return state?.citiesList?.[urlParams]?.cityIdList;
+};
+
 export const getDiscoverableCityCodes = (state: any) => {
 	return state?.city?.discoverableCityCodes;
+};
+
+export const getCollectionsList = (state: any) => {
+	return state?.collectionsList;
+};
+
+export const getCitiesList = (state: any) => {
+	return state?.citiesList;
 };
 
 export const getCityCodes = (state: any) => {

@@ -70,6 +70,10 @@ export const getBaseUrl = () => process.env.NEXT_PUBLIC_BASE_URL;
 
 export const getBaseHost = () => process.env.NEXT_PUBLIC_BASE_HOST;
 
+export const getBaseUrlWithLang = (lang?: string) => {
+	return `${getBaseUrl()}${lang?.toLowerCase() !== 'en' ? `/${lang}` : ``}`;
+};
+
 export const getCategoryParams = (category: any) => {
 	const { id, tags } = category;
 	const tagsJoined = tags.join(',');

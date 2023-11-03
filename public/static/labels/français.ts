@@ -1912,7 +1912,7 @@ export const FR = {
 		HEADING: 'Des millions de personnes adorent partir avec nous',
 	},
 	PERSONA_AFFINITY: {
-		SECTION_HEADING: "Explorer par centres d'intérêt",
+		SECTION_HEADING: '{0}, selon vos goûts',
 	},
 	USE_COUPON_CODE: 'UTILISER LE CODE PROMO',
 	MINIMUM_10_OFF:
@@ -1987,4 +1987,14 @@ export const FR = {
 		EIFFEl_TOWER: 'Tour Eiffel',
 		PARIS: 'Paris',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Asie',
+	AFRICA: 'Afrique',
+	EUROPE: 'Europe',
+	NORTH_AMERICA: 'Amérique du Nord',
+	SOUTH_AMERICA: 'Amérique du Sud',
+	OCEANIA: 'Océanie',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Découvrez toutes les villes du monde ',
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Découvrez les meilleures choses à faire à travers le monde',
 };

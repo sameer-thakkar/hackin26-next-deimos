@@ -61,13 +61,16 @@ CategoriesPage.getInitialProps = async ({
 				lang,
 			}),
 		),
-		store.dispatch(
+	]);
+
+	if (currentCityCode) {
+		await store.dispatch(
 			fetchCategoriesByCityCode({
 				cityCode: GLOBAL_CITY_CODE,
 				lang,
 			}),
-		),
-	]);
+		);
+	}
 
 	return {
 		cityCode: currentCityCode,

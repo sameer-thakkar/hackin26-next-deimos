@@ -872,7 +872,6 @@ class AppElements extends App<Props> {
 										{...algoliaSearchIndexes}
 										fetchNearbyCities={
 											fetchNearbyCities ||
-											currentPage === PAGE_TYPE.CITIES ||
 											currentPage === PAGE_TYPE.HOME
 										}
 									/>

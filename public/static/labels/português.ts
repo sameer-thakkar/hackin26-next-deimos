@@ -1889,7 +1889,7 @@ export const PT = {
 		HEADING: 'Milhões de pessoas adoram viajar com a gente',
 	},
 	PERSONA_AFFINITY: {
-		SECTION_HEADING: 'Explore por interesses',
+		SECTION_HEADING: '{0}: do seu jeito',
 	},
 	USE_COUPON_CODE: 'USE O CÓDIGO DO CUPOM',
 	MINIMUM_10_OFF:
@@ -1963,4 +1963,14 @@ export const PT = {
 		EIFFEl_TOWER: 'Torre Eiffel',
 		PARIS: 'Paris',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Ásia',
+	AFRICA: 'África',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'América do Norte',
+	SOUTH_AMERICA: 'América do Sul',
+	OCEANIA: 'Oceania',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubra todas as cidades do mundo ',
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Descubra as melhores coisas para fazer no mundo',
 };

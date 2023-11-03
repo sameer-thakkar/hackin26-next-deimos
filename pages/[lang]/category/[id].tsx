@@ -147,9 +147,11 @@ CategoryPage.getInitialProps = async ({
 	pagePromisesList.push(
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY)),
 
-		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
-			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
+			fetchCategoriesByCityCode({
+				cityCode: cityCode ?? GLOBAL_CITY_CODE,
+				lang,
+			}),
 		),
 		store.dispatch(
 			fetchProductListByCategoryId({

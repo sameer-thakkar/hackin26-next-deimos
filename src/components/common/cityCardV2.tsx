@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { MouseEventHandler } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -37,12 +37,20 @@ type Props = {
 	className?: string;
 	clickUrl?: string;
 	pageHref?: string;
+	onClick?: MouseEventHandler<HTMLAnchorElement>;
+	showDiscoverableOnly?: boolean;
 };
 
 class CityCard extends React.PureComponent<Props> {
 	getCityCard() {
-		const { city, className, pageHref } = this.props;
-		if (!city || !city?.discoverable) return null;
+		const {
+			city,
+			className,
+			pageHref,
+			onClick,
+			showDiscoverableOnly = true,
+		} = this.props;
+		if (!city || (showDiscoverableOnly && !city?.discoverable)) return null;
 		const {
 			imageURL,
 			displayName,
@@ -50,7 +58,10 @@ class CityCard extends React.PureComponent<Props> {
 		} = city;
 		return (
 			<Link prefetch={false} href={pageHref ?? ''} passHref>
-				<CityCardLink className='city-card-link-wrapper block'>
+				<CityCardLink
+					onClick={onClick}
+					className='city-card-link-wrapper block'
+				>
 					<div className={`city-card-v2-wrapper ${className || ''}`}>
 						<div className='city-card'>
 							<div className='city-image-wrapper'>

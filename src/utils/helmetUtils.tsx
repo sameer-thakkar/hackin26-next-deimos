@@ -41,6 +41,8 @@ const HelmetUtilities = (props: any) => {
 		openGraphImageParamters = {
 			imageData: {},
 		},
+		nextUrl,
+		prevUrl,
 	} = props;
 
 	const canonicalUrl = React.useMemo(() => {
@@ -114,6 +116,8 @@ const HelmetUtilities = (props: any) => {
 					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
 				/>
 			) : null}
+			{nextUrl ? <link rel='next' href={nextUrl} /> : null}
+			{prevUrl ? <link rel='prev' href={prevUrl} /> : null}
 			{metaDescriptionTags
 				? metaDescriptionTags.map((item: any, index: any) => (
 						<meta key={index} {...item} />

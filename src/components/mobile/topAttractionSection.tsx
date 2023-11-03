@@ -105,7 +105,6 @@ const TopAttractionSection = ({
 	showCityNameInHeading = true,
 }: TopAttractionSectionProps) => {
 	const isCityBasedEntity = !(
-		isGlobalHomePage ||
 		!cityCode ||
 		(cityCode && cityCode === GLOBAL_CITY_CODE)
 	);
@@ -133,12 +132,22 @@ const TopAttractionSection = ({
 									  )
 									: strings.TOP_ATTRACTION.NO_CITY}
 							</LH2>
-							<Conditional if={isCityBasedEntity}>
+							<Conditional
+								if={isCityBasedEntity || isGlobalHomePage}
+							>
 								<Link
-									href={getAllPlacesToVisitURL({
-										lang,
-										cityCode,
-									})}
+									href={
+										isGlobalHomePage
+											? `${
+													lang && lang !== 'en'
+														? `/${lang}`
+														: ''
+											  }/collections/`
+											: getAllPlacesToVisitURL({
+													lang,
+													cityCode,
+											  })
+									}
 									passHref
 								>
 									<a

@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
+import RenderOneOf from 'Components/common/renderOneOf';
 import YoutubeVideo from 'Components/common/youtubeVideo';
 import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -117,11 +118,11 @@ const PhotoGallery = ({
 			bodyStyles={{
 				padding: 0,
 				overflow: 'hidden',
-				height: '80vh',
+				height: '75vh',
 			}}
 			wrapperStyles={{
 				padding: 0,
-				borderRadius: '1.2rem 1.2rem 0 0',
+				background: 'transparent',
 				overflow: 'unset',
 			}}
 			headingStyles={{ color: colors.WHITE }}
@@ -205,7 +206,12 @@ const PhotoGallery = ({
 										</UserContainer>
 									</Conditional>
 
-									<Conditional if={item.youtubeUrl}>
+									<RenderOneOf
+										positionalConditions={[
+											item.youtubeUrl,
+											!item.youtubeUrl,
+										]}
+									>
 										<CarouselVideo>
 											<YoutubeVideo
 												autoplay
@@ -213,9 +219,7 @@ const PhotoGallery = ({
 												videoUrl={item.youtubeUrl}
 											/>
 										</CarouselVideo>
-									</Conditional>
 
-									<Conditional if={!item.youtubeUrl}>
 										<CarouselImage
 											$activeSection={activeSection}
 											ref={containerRef}
@@ -226,19 +230,18 @@ const PhotoGallery = ({
 												height={height}
 											/>
 										</CarouselImage>
-									</Conditional>
-
-									<CaptionContainer>
-										<Pill>
-											<span>
-												{index + 1}/{imageList.length}
-											</span>
-										</Pill>
-									</CaptionContainer>
+									</RenderOneOf>
 								</div>
 							);
 						})}
 					</Swiper>
+					<CaptionContainer>
+						<Pill>
+							<span>
+								{activeIndex + 1}/{imageList.length}
+							</span>
+						</Pill>
+					</CaptionContainer>
 				</SwipeContainer>
 				<Conditional if={imageList?.length > 1}>
 					<PreviewContainer

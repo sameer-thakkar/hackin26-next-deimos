@@ -16,7 +16,6 @@ import {
 import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
-	OLD_LAYOUT_COLLECTION_IDS,
 	PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -73,7 +72,6 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		showMoreClickCallback,
 		isMobile,
 		setPageSortingParams,
-		collectionId,
 		isCollectionGrid,
 		totalItems,
 		isFilterPage,
@@ -157,22 +155,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		e.preventDefault();
 		setPageSortingParams(nextPageAPIQuery);
 
-		let isOldLayoutCollection;
-		if (collectionId) {
-			isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
-				Number(collectionId),
-			);
-		}
-		if (isCollectionGrid) {
-			showMoreClickCallback({
-				id: collectionId,
-				lang,
-				params: nextPageAPIQuery,
-				...(isOldLayoutCollection && {
-					includeCarouselSections: true,
-				}),
-			});
-		} else if (personaAffinityId) {
+		if (personaAffinityId) {
 			showMoreClickCallback(nextPageAPIQueryObj);
 		} else
 			showMoreClickCallback({

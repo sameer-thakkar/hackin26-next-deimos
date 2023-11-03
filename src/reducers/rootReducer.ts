@@ -10,6 +10,8 @@ import { calendarInvsStore } from 'Reducers/calendar';
 import { categoriesStore } from 'Reducers/categories';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
 import { city, cityReducer } from 'Reducers/city';
+import { citiesList } from 'Reducers/cityList';
+import { collectionsList } from 'Reducers/collectionList';
 import { collectionsStore } from 'Reducers/collections';
 import { currencies } from 'Reducers/currency';
 import { deviceStore } from 'Reducers/device';
@@ -84,6 +86,8 @@ const rootReducer = combineReducers({
 	checkoutMetadataStore,
 	biLinkStore,
 	appStore,
+	citiesList,
+	collectionsList,
 	airportTransfersBookingDataStore,
 });
 
