@@ -1988,6 +1988,11 @@ export const WHY_HEADOUT_LIST_DATA = [
 	},
 ];
 
+export const OLD_LAYOUT_COLLECTION_IDS = [
+	167, 24, 262, 3742, 383, 337, 388, 424, 261, 110, 190, 3567, 1875, 2520,
+	1577, 3682, 2826,
+];
+
 export const ADYEN = {
 	SUPPORTED_LOCALES: {
 		en: 'en-US',

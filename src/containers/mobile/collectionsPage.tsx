@@ -262,6 +262,7 @@ const CollectionsPage = ({
 	helmetFunctions,
 	location,
 	paginationParams,
+	onFetchCollectionsInfoById,
 	productListInfo,
 	pageType,
 	blogPosts,
@@ -312,7 +313,7 @@ const CollectionsPage = ({
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
 		comparisonTableInfo;
-	const { isLoading, nextPageUrl, productIds, totalItems } =
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
 
@@ -476,14 +477,18 @@ const CollectionsPage = ({
 					</Conditional>
 					<ProductCardGrid
 						isCollectionGrid
+						collectionId={id}
 						listNameInAnalytics={displayName}
 						location={location}
 						productIds={productIds}
 						pageSortingParams={pageSortingParams}
+						// nextOffset={nextOffset}
 						isLoading={isLoading}
 						nextPageUrl={nextPageUrl}
 						showCityName={false}
 						cityCode={cityCode}
+						showShowMore={!!nextOffset}
+						showMoreClickCallback={onFetchCollectionsInfoById}
 						setPageSortingParams={setPageSortingParams}
 						totalItems={totalItems}
 						isMobile

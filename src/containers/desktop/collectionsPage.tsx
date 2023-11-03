@@ -59,6 +59,7 @@ import {
 	COOKIE,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	OLD_LAYOUT_COLLECTION_IDS,
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -273,14 +274,15 @@ const StyledDivider = styled.div`
 `;
 
 const CollectionsPage = ({
-	collectionBasicInfo,
 	collectionsInfo,
 	lang,
 	location,
 	prismicLongFormContent,
+	citiesMap,
 	paginationParams,
 	productListInfo,
 	helmetFunctions,
+	onFetchCollectionsInfoById,
 	onMountDispatch,
 	cookies,
 	isFetching,
@@ -321,6 +323,9 @@ const CollectionsPage = ({
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
+	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
+		Number(id),
+	);
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const comparisonTableInfo =
@@ -343,16 +348,15 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		const query = location?.query;
-		const { useOldDesign } = collectionBasicInfo;
 		onMountDispatch({
 			id,
 			lang,
 			query,
 			isDistributionPartner,
-			limit: useOldDesign
+			limit: isOldLayoutCollection
 				? NEXT_NEW_PRODUCTS_PAGINATION
 				: PRODUCTS_GRID_DEFAULT_COUNT,
-			...(useOldDesign && {
+			...(isOldLayoutCollection && {
 				includeUnavailable: true,
 				includeCarouselSections: true,
 			}),
@@ -565,14 +569,18 @@ const CollectionsPage = ({
 						<SpaceBlock />
 						<ProductCardGrid
 							isCollectionGrid
+							collectionId={id}
 							listNameInAnalytics={displayName}
 							location={location}
 							productIds={productIds}
 							pageSortingParams={pageSortingParams}
+							// nextOffset={nextOffset}
 							isLoading={isLoading}
 							nextPageUrl={nextPageUrl}
 							showCityName={false}
 							cityCode={cityCode}
+							showShowMore={!!nextOffset}
+							showMoreClickCallback={onFetchCollectionsInfoById}
 							setPageSortingParams={setPageSortingParams}
 							totalItems={totalItems}
 							parentIdentifier={createSanitisedIdentifer(
