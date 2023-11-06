@@ -57,11 +57,11 @@ const ContentBookButton = ({
 }: ContentBookButtonProps) => {
 	const [isButtonWaitingForInventory, setIsButtonWaitingForInventory] =
 		useState(!!inventoryData);
+
 	useEffect(() => {
 		if (isButtonWaitingForInventory && inventoryData) {
 			setIsButtonLoading(false);
 			setIsButtonWaitingForInventory(false);
-			onClick();
 		}
 	}, [isButtonWaitingForInventory, inventoryData]);
 
@@ -156,8 +156,12 @@ const ContentBookButton = ({
 			<Button
 				size='medium'
 				text={getCTAText()}
-				isLoading={isButtonLoading}
-				disabled={!isProductAvailable}
+				isLoading={isButtonLoading || isButtonWaitingForInventory}
+				disabled={
+					!isProductAvailable ||
+					isButtonLoading ||
+					isButtonWaitingForInventory
+				}
 				color='purps'
 				variant='primary'
 				onClick={isProductAvailable ? onClick : noop}
