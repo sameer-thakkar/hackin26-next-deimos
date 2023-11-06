@@ -67,6 +67,7 @@ const CommonHeader = (props: any) => {
 				getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.EXPERIENCE_PAGE_REDESIGN,
 					hsid,
+					true,
 				) === VARIANTS.SHOW_NEW_EXPERIENCE_PAGE_DESIGN;
 
 			setIsRedesignedExperiment(useRedesignedExperience);

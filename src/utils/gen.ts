@@ -574,6 +574,10 @@ export const requestInterval = (fn: any, delay: any) => {
 export const checkIfStudentDiscountPage = (pageType: any) =>
 	pageType === PAGE_TYPE.STUDENT_GRADUATE_DISCOUNT;
 
+export const checkIfSitemapPage = (pageType: string) =>
+	pageType === PAGE_TYPE.CITIES_SITEMAP ||
+	pageType === PAGE_TYPE.COLLECTIONS_SITEMAP;
+
 export const generateRandomArray = (range: any) => {
 	let currentIndex = range,
 		randomIndex;

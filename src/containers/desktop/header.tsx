@@ -999,8 +999,9 @@ class HeaderElements extends React.Component<
 										>
 											<HelpIcon
 												stroke={
-													isTransparentHeader ||
-													(isDarkPurpleBg && '#fff')
+													(isTransparentHeader ||
+														isDarkPurpleBg) &&
+													'#fff'
 												}
 												className='helpIcon'
 											/>
@@ -1035,9 +1036,9 @@ class HeaderElements extends React.Component<
 											>
 												<HelpIcon
 													stroke={
-														isTransparentHeader ||
-														(isDarkPurpleBg &&
-															'#fff')
+														(isTransparentHeader ||
+															isDarkPurpleBg) &&
+														'#fff'
 													}
 													className='helpIcon'
 												/>

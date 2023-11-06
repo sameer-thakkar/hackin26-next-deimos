@@ -5,7 +5,11 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
-import { checkIfStudentDiscountPage, getDecodedUrlSlugs } from 'Utils/gen';
+import {
+	checkIfSitemapPage,
+	checkIfStudentDiscountPage,
+	getDecodedUrlSlugs,
+} from 'Utils/gen';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getApiString } from 'Utils/urlUtils';
 
@@ -54,6 +58,7 @@ const LanguageList = (props: any) => {
 	} = props;
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
+	const isSitemapPage = checkIfSitemapPage(currentPage);
 
 	const onLanguageItemClick = async ({
 		isFallback,
@@ -97,7 +102,7 @@ const LanguageList = (props: any) => {
 
 	return languageMap.map((language: any) => {
 		const { code, displayName } = language;
-		const isFallback = !isStudentDiscountPage
+		const isFallback = !(isStudentDiscountPage || isSitemapPage)
 			? !supportedLanguages?.includes(code?.toUpperCase?.())
 			: false;
 		const url = getLanguageUrl(paramLang, code);
