@@ -111,6 +111,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
+	FLEXIBLE_START_TIME,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -778,10 +779,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					? tourDateFromUrl
 					: tourFirstAvailabilityDateMap[tourId];
 				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
-				const time = hasValidTime(pricing, date, tourTimeFromUrl)
-					? tourTimeFromUrl
-					: pricing.inventoryMapByTourDate?.[tourId]?.[date]?.[0]
-							?.startTime;
+				const time =
+					hasValidTourTime(pricing, date, tourTimeFromUrl, tourId) &&
+					tourTimeFromUrl !== FLEXIBLE_START_TIME
+						? tourTimeFromUrl
+						: pricing.inventoryMapByTourDate?.[tourId]?.[date]?.[0]
+								?.startTime;
 				return {
 					tourId,
 					date,

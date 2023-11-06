@@ -8,6 +8,7 @@ import {
 } from '@headout/aqua';
 
 import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
+import { getProductIdFromLocation } from 'Utils/productUtils';
 import { getUserGeoLocation } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
@@ -16,6 +17,8 @@ import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
+
+import { HARDCODED_BILINKS } from 'Constants/constants';
 
 const BiLinkPopup = ({
 	location,
@@ -61,7 +64,17 @@ const BiLinkPopup = ({
 			}
 		};
 
-		setBiLink(location.query.bi);
+		const currentProductId: string = getProductIdFromLocation(location);
+		const biLinkCode = (HARDCODED_BILINKS as Record<string, string>)[
+			currentProductId
+		];
+
+		if (biLinkCode) {
+			setBiLink(biLinkCode);
+		} else {
+			setBiLink(location.query.bi);
+		}
+
 		handleUrgencyBanner();
 	}, [location]);
 
