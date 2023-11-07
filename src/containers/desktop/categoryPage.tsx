@@ -315,9 +315,12 @@ const CategoryPageElements = ({
 								subCategoryId={subCategoryId}
 							/>
 						</Conditional>
-						<LH2 className='top-experiences-heading'>
-							{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-						</LH2>
+						<LH1 className='top-experiences-heading'>
+							{strings.formatString(
+								strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+								cityDisplayName,
+							)}
+						</LH1>
 						<ProductCountAndSortingContainer>
 							<ProductCountContainer
 								className={
