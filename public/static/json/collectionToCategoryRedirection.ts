@@ -1238,22 +1238,10 @@ export const redirectionInfo = [
 		id: 2544,
 	},
 	{
-		cityId: 23214,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 2551,
-	},
-	{
 		cityId: 23213,
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 1463,
-	},
-	{
-		cityId: 23213,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1627,
 	},
 	{
 		cityId: 23213,
@@ -2619,12 +2607,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7582,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 579,
-	},
-	{
-		cityId: 7582,
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 2018,
@@ -2658,12 +2640,6 @@ export const redirectionInfo = [
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 2590,
-	},
-	{
-		cityId: 5893,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 2591,
 	},
 	{
 		cityId: 14095,
