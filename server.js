@@ -143,14 +143,13 @@ app.prepare().then(() => {
 		const isBotHeader = req.headers['x-bot'] === 'true';
 		const isBotQuery = typeof req.query.bot !== 'undefined';
 		const isBot = isBotQuery || isBotHeader;
-		const isCollectionPage = /-c-\d+/.test(req.path);
-		const isExperiencePage = /-e-\d+/.test(req.path);
+		const isBookingFlow = /\/book\//.test(req.path);
 
 		if (!isBot) return next();
 
 		res.end = function (data, encoding) {
 			if (
-				(isCollectionPage || isExperiencePage) &&
+				!isBookingFlow &&
 				isBot &&
 				res.getHeader('content-type')?.includes('text/html')
 			) {
