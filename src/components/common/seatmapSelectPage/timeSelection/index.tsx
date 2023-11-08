@@ -146,16 +146,11 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 
 	onFilterTimeClick = ({ time, defaultSelection }: any) => {
 		const {
-			filteredTime,
-			autoSelect,
 			onTimeChange,
 			product: { id },
 		} = this.props;
-		if (filteredTime === time && !autoSelect) {
-			onTimeChange?.({ id, time: null, defaultSelection });
-		} else {
-			onTimeChange?.({ id, time, defaultSelection });
-		}
+
+		onTimeChange?.({ id, time, defaultSelection });
 	};
 
 	routeToBookingFlow = (selectedTime: any) => {
