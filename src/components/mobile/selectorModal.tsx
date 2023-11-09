@@ -6,8 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
-import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
-import { ClearSvg } from 'Assets/svg/profilePage';
+import { CloseSVGIcon, SearchIconMobileSvg } from 'Assets/svg/feedPage';
 
 import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -36,15 +35,33 @@ const StyledHeadingContainer = styled.div<{ searchable?: boolean }>`
 		${({ searchable }) =>
 			searchable
 				? `
-			height: 2rem;
-			width: 2rem;
+			height: 1.6rem;
+			width: 1.6rem;
+			color: ${colors.GREY.G3};
 		`
 				: ``}
 		grid-column: 2 / 3;
 		grid-row: 1;
 	}
 	.modal-header {
-		margin-bottom: 1.6rem;
+		margin-bottom: 0.8rem;
+
+		.search-bar .clear-search {
+			height: 1.6rem;
+			width: 1.6rem;
+
+			svg path {
+				fill: ${colors.GREY_DS.G2};
+			}
+		}
+
+		input#currency-search-box {
+			color: ${colors.GREY_DS.G2};
+
+			&::placeholder {
+				color: ${colors.GREY_DS.G3};
+			}
+		}
 	}
 `;
 
@@ -62,11 +79,25 @@ const StyledListContainer = styled.ul`
 			}
 		}
 	}
+
+	.not-found-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		color: ${colors.GREY_DS.G2};
+	}
+
+	.selection-list-item:last-child {
+		border-bottom: none !important;
+	}
+
 	&.multiple-selection-list {
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
 		row-gap: 1.2rem;
+
+		.first-list-heading {
+			padding-top: 1.5rem;
+		}
 
 		li:last-child {
 			border-bottom: 0px !important;
@@ -210,6 +241,7 @@ class SelectorModal extends React.Component<
 							<div className='search-bar'>
 								<SearchIconMobileSvg className='search-icon' />
 								<input
+									id='currency-search-box'
 									type='text'
 									placeholder={
 										strings.STICKY_FOOTER.HEADING.SEARCH
@@ -221,67 +253,92 @@ class SelectorModal extends React.Component<
 								/>
 
 								<Conditional if={query}>
-									<div
-										className='clear-search'
-										onClick={this.clearSearchQuery}
-									>
-										<ClearSvg />
+									<div onClick={this.clearSearchQuery}>
+										<CloseSVGIcon className='clear-search' />
 									</div>
 								</Conditional>
 							</div>
 						</div>
 					</Conditional>
 				</StyledHeadingContainer>
-				<Conditional if={!multipleList}>
+				{query ? (
 					<StyledListContainer
 						className={`selection-list ${className}`}
 					>
 						<SelectorList
 							selection={selection}
-							selectionList={selectionList}
+							selectionList={[
+								...selectionList,
+								...secondarySelectionList,
+							]}
 							onSelectionChange={onSelectionChange}
-							filterPredicate={filterPredicate}
+							filterPredicate={
+								filterPredicate ?? filterPredicateFactory?.()
+							}
 							query={query}
 							useAnchorTag={useAnchorTag}
 						/>
 					</StyledListContainer>
-				</Conditional>
-				<Conditional if={multipleList}>
-					<StyledListContainer
-						className={`selection-list multiple-selection-list ${className}`}
-					>
-						<Conditional if={!!selectionList}>
-							<div>
-								<StyledListHeading className='block'>
-									<LH3>{primaryListHeading}</LH3>
-								</StyledListHeading>
+				) : (
+					<>
+						<Conditional if={!multipleList}>
+							<StyledListContainer
+								className={`selection-list ${className}`}
+							>
 								<SelectorList
 									selection={selection}
 									selectionList={selectionList}
 									onSelectionChange={onSelectionChange}
-									filterPredicate={filterPredicateFactory?.()}
+									filterPredicate={filterPredicate}
 									query={query}
 									useAnchorTag={useAnchorTag}
 								/>
-							</div>
+							</StyledListContainer>
 						</Conditional>
-						<Conditional if={!!secondarySelectionList}>
-							<div>
-								<StyledListHeading className='block'>
-									<LH3>{secondaryListHeading}</LH3>
-								</StyledListHeading>
-								<SelectorList
-									selection={selection}
-									selectionList={secondarySelectionList}
-									onSelectionChange={onSelectionChange}
-									filterPredicate={filterPredicateFactory?.()}
-									query={query}
-									useAnchorTag={useAnchorTag}
-								/>
-							</div>
+						<Conditional if={multipleList}>
+							<StyledListContainer
+								className={`selection-list multiple-selection-list ${className}`}
+							>
+								<Conditional if={!!selectionList}>
+									<div>
+										<StyledListHeading className='block first-list-heading'>
+											<LH3>{primaryListHeading}</LH3>
+										</StyledListHeading>
+										<SelectorList
+											selection={selection}
+											selectionList={selectionList}
+											onSelectionChange={
+												onSelectionChange
+											}
+											filterPredicate={filterPredicateFactory?.()}
+											query={query}
+											useAnchorTag={useAnchorTag}
+										/>
+									</div>
+								</Conditional>
+								<Conditional if={!!secondarySelectionList}>
+									<div>
+										<StyledListHeading className='block'>
+											<LH3>{secondaryListHeading}</LH3>
+										</StyledListHeading>
+										<SelectorList
+											selection={selection}
+											selectionList={
+												secondarySelectionList
+											}
+											onSelectionChange={
+												onSelectionChange
+											}
+											filterPredicate={filterPredicateFactory?.()}
+											query={query}
+											useAnchorTag={useAnchorTag}
+										/>
+									</div>
+								</Conditional>
+							</StyledListContainer>
 						</Conditional>
-					</StyledListContainer>
-				</Conditional>
+					</>
+				)}
 			</div>
 		);
 	}
@@ -302,11 +359,8 @@ const SelectorList = (props: any) => {
 		filteredList = filterPredicate({ query, list: selectionList });
 		if (!filteredList.length && !filteredList.length) {
 			return (
-				<LP>
-					{strings.formatString(
-						strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
-						query,
-					)}
+				<LP className='not-found-text'>
+					{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
 				</LP>
 			);
 		}
