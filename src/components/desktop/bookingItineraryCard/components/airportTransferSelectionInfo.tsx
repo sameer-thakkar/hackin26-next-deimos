@@ -103,11 +103,6 @@ export const AirportTransferSelectionInfo = () => {
 			<StyledVehicleName> {vehicleName}</StyledVehicleName>
 
 			<InfoRow
-				icon={<Calendar aria-label='date and time' />}
-				text={dateTimeString}
-				onEditClick={handleEdit}
-			/>
-			<InfoRow
 				icon={<CircleSVG />}
 				text={from}
 				onEditClick={handleEdit}
@@ -116,6 +111,12 @@ export const AirportTransferSelectionInfo = () => {
 			<InfoRow
 				icon={<LocationIcon className='location-icon' />}
 				text={to}
+				onEditClick={handleEdit}
+			/>
+
+			<InfoRow
+				icon={<Calendar aria-label='date and time' />}
+				text={dateTimeString}
 				onEditClick={handleEdit}
 			/>
 			<InfoRow
@@ -164,7 +165,7 @@ const DashedLine = styled.div`
 	height: 1.8rem;
 	border: 1px dashed ${COLORS.GRAY.G4};
 
-	top: 56%;
+	top: 36%;
 	left: 2.4rem;
 
 	@media (max-width: 768px) {
@@ -258,6 +259,8 @@ function formatData(data: {
 		dateTimeString: formattedDate,
 		from: transferType === 'AIRPORT_DROPOFF' ? addressText : airportName,
 		to: transferType === 'AIRPORT_DROPOFF' ? airportName : addressText,
-		paxSelectionText: `${PASSENGERS} Adults, ${LUGGAGE} luggage pieces`,
+		paxSelectionText: `${PASSENGERS} Adult${
+			PASSENGERS > 1 ? 's' : ''
+		}, ${LUGGAGE} luggage piece${LUGGAGE > 1 ? 's' : ''}`,
 	};
 }

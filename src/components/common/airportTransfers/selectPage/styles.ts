@@ -26,7 +26,7 @@ export const LocationPickerContainer = styled.div<{
 		order: ${({ $reverse }) => ($reverse ? 2 : 1)};
 	}
 
-	width: 53.5rem;
+	width: 51rem;
 
 	@media (max-width: 768px) {
 		width: auto;
@@ -150,20 +150,9 @@ export const InputsWrapper = styled.div`
 		max-width: 100%;
 		width: 11.4rem;
 
-		span {
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+		svg {
+			width: 3rem;
 		}
-
-		:hover {
-			background-color: ${COLORS.TEXT.PURPS_3};
-		}
-	}
-
-	.disabled-button {
-		background-color: ${COLORS.GRAY.G5};
-		box-shadow: none;
-
-		color: ${COLORS.GRAY.G2};
 	}
 
 	position: relative;
@@ -172,6 +161,17 @@ export const InputsWrapper = styled.div`
 	@media (max-width: 768px) {
 		.search-button {
 			width: 100%;
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+			}
+		}
+
+		.disabled-button {
+			background-color: ${COLORS.GRAY.G5};
+			box-shadow: none;
+
+			color: ${COLORS.GRAY.G2};
 		}
 
 		padding: 1.6rem;

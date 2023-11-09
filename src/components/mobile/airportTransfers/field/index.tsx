@@ -13,10 +13,19 @@ export const Field = forwardRef<
 		onInputValueChange?: (value: string) => void;
 		value?: string;
 		readOnly?: boolean;
+		onFocus?: () => void;
 	}
 >(
 	(
-		{ icon, placeholder, onClick, onInputValueChange, value, readOnly },
+		{
+			icon,
+			placeholder,
+			onClick,
+			onInputValueChange,
+			value,
+			readOnly,
+			onFocus,
+		},
 		ref,
 	) => {
 		return (
@@ -37,6 +46,7 @@ export const Field = forwardRef<
 					type='text'
 					autoComplete='off'
 					data-qa-marker={`input-${placeholder}`}
+					onFocus={onFocus}
 				/>
 
 				<Conditional if={placeholder && readOnly}>

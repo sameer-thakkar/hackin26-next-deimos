@@ -12,9 +12,9 @@ import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 
 import {
-	mwebNextStep,
-	mwebPrevStep,
-	setMwebCurrentFormStep,
+	searchFormNextStep,
+	searchFormPrevStep,
+	setCurrentFormStep,
 	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
 import {
@@ -24,7 +24,7 @@ import {
 
 import {
 	AIRPORT_TRANSFERS_MAX_PAX,
-	MWEB_BOTTOM_SHEET_HEIGHT_VH,
+	MWEB_BOTTOM_SHEET_HEIGHT_PERCENT,
 } from 'Constants/airportTransfers';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
@@ -52,7 +52,7 @@ export const PaxSelectorMobile = () => {
 	}, [currentStep]);
 
 	const handleFieldClick = () => {
-		dispatch(setMwebCurrentFormStep('paxAndLuggage'));
+		dispatch(setCurrentFormStep('paxAndLuggage'));
 
 		setIsPaxSelectOpen(true);
 
@@ -106,13 +106,13 @@ const PAXAndLuggageSelectBottomSheet = ({
 	const handleNextClick = () => {
 		setIsPaxSelectOpen(false);
 
-		dispatch(mwebNextStep());
+		dispatch(searchFormNextStep());
 	};
 
 	const handleBackClick = () => {
 		setIsPaxSelectOpen(false);
 
-		dispatch(mwebPrevStep());
+		dispatch(searchFormPrevStep());
 	};
 
 	useEffect(() => {
@@ -142,11 +142,13 @@ const PAXAndLuggageSelectBottomSheet = ({
 		}
 	};
 
+	const isNextDisabled = adultPax === 0;
+
 	return (
 		<SlideUpPopup
 			showCloseButton
 			onClose={() => setIsPaxSelectOpen(false)}
-			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
+			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
 			heading='Passengers'
 		>
 			<PaxItem
@@ -171,7 +173,7 @@ const PAXAndLuggageSelectBottomSheet = ({
 				currentStepNumber={2}
 				handleBackClick={handleBackClick}
 				handleNextClick={handleNextClick}
-				isNextDisabled={false}
+				isNextDisabled={isNextDisabled}
 			/>
 		</SlideUpPopup>
 	);

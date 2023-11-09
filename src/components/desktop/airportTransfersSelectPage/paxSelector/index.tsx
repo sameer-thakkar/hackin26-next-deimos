@@ -1,4 +1,4 @@
-import React, { Dispatch, forwardRef } from 'react';
+import React, { Dispatch, forwardRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import NumberPicker from 'Components/common/numberPicker';
@@ -40,10 +40,22 @@ export const PaxSelector = ({
 		setIsPaxSelectOpen(false),
 	);
 
-	const paxAndLuggage = useSelector<
+	const [paxAndLuggage, currentFormStep] = useSelector<
 		any,
-		TAirportTransfersSearchFormState['paxAndLuggage']
-	>(state => state.airportTransfersBookingDataStore.paxAndLuggage);
+		[
+			TAirportTransfersSearchFormState['paxAndLuggage'],
+			TAirportTransfersSearchFormState['currentFormStep'],
+		]
+	>(state => [
+		state.airportTransfersBookingDataStore.paxAndLuggage,
+		state.airportTransfersBookingDataStore.currentFormStep,
+	]);
+
+	useEffect(() => {
+		if (currentFormStep === 'paxAndLuggage' && !paxAndLuggage.PASSENGERS) {
+			setIsPaxSelectOpen(true);
+		}
+	}, [currentFormStep, paxAndLuggage.PASSENGERS]);
 
 	const fieldString = `${paxAndLuggage.PASSENGERS} Adult, ${paxAndLuggage.LUGGAGE} Luggage`;
 
@@ -78,7 +90,7 @@ export const PaxSelector = ({
 
 const PAX_OPTIONS = [
 	{
-		label: 'Passengers',
+		label: 'Adult/Child',
 		key: 'PASSENGERS',
 		description: '',
 		min: 1,

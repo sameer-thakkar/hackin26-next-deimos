@@ -25,12 +25,13 @@ import { StarFullSvg } from 'Assets/svg/star';
 import { TickMarkSvg } from 'Assets/svg/tickMark';
 
 import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
+import { getRandomNumberBetween } from 'Utils/airportTransfers';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
-import { MWEB_BOTTOM_SHEET_HEIGHT_VH } from 'Constants/airportTransfers';
+import { MWEB_BOTTOM_SHEET_HEIGHT_PERCENT } from 'Constants/airportTransfers';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan-mobile.svg';
 
@@ -136,11 +137,17 @@ export const SelectPageProductCardMobile = ({
 				</StyledTitleAndRating>
 
 				<PAXInfo>
-					<div>{vehicle.paxCapacity.GENERAL} Persons</div>
+					<div>
+						{vehicle.paxCapacity.GENERAL} Adult
+						{vehicle.paxCapacity.GENERAL > 1 ? 's' : ''}
+					</div>
 
 					<div>&#183;</div>
 
-					<div>{vehicle.luggageCapacity} Luggage</div>
+					<div>
+						{vehicle.luggageCapacity} Luggage Piece
+						{vehicle.luggageCapacity > 1 ? 's' : ''}
+					</div>
 				</PAXInfo>
 
 				<StyledFeatures>
@@ -185,13 +192,17 @@ export const SelectPageProductCardMobile = ({
 				<SlideUpPopup
 					showCloseButton
 					heading={vehicleCategoryReadableName}
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
 					onClose={() => setIsInfoSheetOpen(false)}
 				>
 					<StyledRatingSection>
-						<span className='rating-number'>4.7</span>
+						<span className='rating-number'>
+							{getRandomNumberBetween(4.3, 4.5)}
+						</span>
 						<StarFullSvg />
-						<span className='reviews-count'>(2.8k)</span>
+						<span className='reviews-count'>
+							{getRandomNumberBetween(1.3, 1.5)}k
+						</span>
 					</StyledRatingSection>
 
 					<div className='separator'></div>

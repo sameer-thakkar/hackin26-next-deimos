@@ -143,14 +143,13 @@ app.prepare().then(() => {
 		const isBotHeader = req.headers['x-bot'] === 'true';
 		const isBotQuery = typeof req.query.bot !== 'undefined';
 		const isBot = isBotQuery || isBotHeader;
-		const isCollectionPage = /-c-\d+/.test(req.path);
-		const isExperiencePage = /-e-\d+/.test(req.path);
+		const isBookingFlow = /\/book\//.test(req.path);
 
 		if (!isBot) return next();
 
 		res.end = function (data, encoding) {
 			if (
-				(isCollectionPage || isExperiencePage) &&
+				!isBookingFlow &&
 				isBot &&
 				res.getHeader('content-type')?.includes('text/html')
 			) {
@@ -183,18 +182,27 @@ app.prepare().then(() => {
 			const isBot = req.headers['x-bot'] === 'true';
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
 			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
+			let maxAge = null;
 
 			if (isBot) {
 				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 7;
+				maxAge = TIME.SECONDS_IN_DAY * 1;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
 			const sieCacheCtrl = `stale-if-error=${staleIfErrorTTL}`;
+			const maxAgeCacheCtrl = maxAge ? `max-age=${maxAge}` : '';
 
-			res.setHeader(
-				'Cache-Control',
-				`public, ${swrCacheCtrl}, ${sieCacheCtrl}`,
-			);
+			const cacheCtrlHeader = [
+				'public',
+				swrCacheCtrl,
+				sieCacheCtrl,
+				maxAgeCacheCtrl,
+			]
+				.filter(c => c)
+				.join(', ');
+
+			res.setHeader('Cache-Control', cacheCtrlHeader);
 		}
 		next();
 	});

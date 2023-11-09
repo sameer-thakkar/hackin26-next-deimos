@@ -14,6 +14,7 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
+import { getRandomNumberBetween } from 'Utils/airportTransfers';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -106,21 +107,27 @@ export const SelectPageProductCard = ({
 						<circle cx='2' cy='2' r='2' fill='#E2E2E2' />
 					</svg>
 					<StyledRatingContainer>
-						<StyledRatingNumber>4.7</StyledRatingNumber>
+						<StyledRatingNumber>
+							{getRandomNumberBetween(4.3, 4.5)}
+						</StyledRatingNumber>
 
 						<StarFullSvg />
-						<StyledReviewsNumber>(2.8k)</StyledReviewsNumber>
+						<StyledReviewsNumber>
+							({getRandomNumberBetween(1.3, 1.5)}k)
+						</StyledReviewsNumber>
 					</StyledRatingContainer>
 				</StyledTitleAndRatingWrapper>
 
 				<DescriptorsContainer>
 					<Feature>
 						<PAXIcon />
-						{vehicle.paxCapacity.GENERAL} passengers
+						{vehicle.paxCapacity.GENERAL}{' '}
+						{`Adult${vehicle.paxCapacity.GENERAL > 1 ? 's' : ''}`}
 					</Feature>
 
 					<Feature>
-						<LuggageIcon /> {vehicle.luggageCapacity} luggage
+						<LuggageIcon /> {vehicle.luggageCapacity} Luggage
+						{` piece${vehicle.luggageCapacity > 1 ? 's' : ''}`}
 					</Feature>
 				</DescriptorsContainer>
 			</InfoContainer>

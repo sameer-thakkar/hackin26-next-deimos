@@ -17,9 +17,9 @@ import {
 import { trackEvent } from 'Utils/analytics';
 
 import {
-	mwebNextStep,
-	mwebPrevStep,
-	setMwebCurrentFormStep,
+	searchFormNextStep,
+	searchFormPrevStep,
+	setCurrentFormStep,
 	setPickupDate,
 	setPickupTime,
 } from 'Actions/airportTransferSearch';
@@ -27,7 +27,7 @@ import { setBookingDate, setBookingTime } from 'Actions/booking';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
-	MWEB_BOTTOM_SHEET_HEIGHT_VH,
+	MWEB_BOTTOM_SHEET_HEIGHT_PERCENT,
 	TIME_FORMAT,
 	TIME_FORMAT_DISPLAY,
 } from 'Constants/airportTransfers';
@@ -57,7 +57,7 @@ export const DateTimeSelectorMobile = () => {
 	const handleFieldClick = (type: 'date' | 'time') => {
 		const payload = type === 'date' ? 'pickupDate' : 'pickupTime';
 
-		dispatch(setMwebCurrentFormStep(payload));
+		dispatch(setCurrentFormStep(payload));
 
 		trackEvent({
 			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
@@ -66,15 +66,15 @@ export const DateTimeSelectorMobile = () => {
 	};
 
 	const handleBackClick = () => {
-		dispatch(mwebPrevStep());
+		dispatch(searchFormPrevStep());
 	};
 
 	const handleNextClick = () => {
-		dispatch(mwebNextStep());
+		dispatch(searchFormNextStep());
 	};
 
 	const handleClose = () => {
-		dispatch(setMwebCurrentFormStep(null));
+		dispatch(setCurrentFormStep(null));
 	};
 
 	const handleTimeSelect = useCallback(
@@ -137,7 +137,7 @@ export const DateTimeSelectorMobile = () => {
 
 			<Conditional if={isDateSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
 					onClose={handleClose}
 					heading='Pickup Date'
 					showCloseButton
@@ -166,7 +166,7 @@ export const DateTimeSelectorMobile = () => {
 
 			<Conditional if={isTimeSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
 					onClose={handleClose}
 					heading='Pickup Time'
 					showCloseButton

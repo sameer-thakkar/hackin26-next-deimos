@@ -6,8 +6,6 @@ import { DatesWrapper } from 'Components/desktop/airportTransfersSelectPage/basi
 
 import { generateDaysInMonth } from 'Utils/airportTransfers/index';
 
-import { DATE_FORMAT } from 'Constants/airportTransfers';
-
 import {
 	CalendarContainer,
 	MonthsWrapper,

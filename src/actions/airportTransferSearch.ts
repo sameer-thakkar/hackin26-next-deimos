@@ -16,9 +16,9 @@ export const SET_STATE = 'SET_STATE';
 export const SET_TRANSFER_TYPE = 'SET_TRANSFER_TYPE';
 export const SET_AIRPORTS_LIST = 'SET_AIRPORTS_LIST';
 
-type MwebNextStepAction = { type: typeof MWEB_NEXT_STEP };
-type MwebPrevStepAction = { type: typeof MWEB_PREV_STEP };
-type SetMwebCurrentFormStepAction = {
+type TNextStepAction = { type: typeof MWEB_NEXT_STEP };
+type TPrevStepAction = { type: typeof MWEB_PREV_STEP };
+type SetCurrentFormStepAction = {
 	type: typeof SET_MWEB_CURRENT_FORM_STEP;
 	payload: TSearchFormStep;
 };
@@ -52,9 +52,9 @@ type SetAirportListAction = {
 };
 
 export type TAirportTransfersSearchActions =
-	| MwebNextStepAction
-	| MwebPrevStepAction
-	| SetMwebCurrentFormStepAction
+	| TNextStepAction
+	| TPrevStepAction
+	| SetCurrentFormStepAction
 	| SetAirportDataAction
 	| SetLocationDataAction
 	| SetPaxAndLuggageAction
@@ -64,17 +64,17 @@ export type TAirportTransfersSearchActions =
 	| SetTransferTypeAction
 	| SetAirportListAction;
 
-export function mwebNextStep(): MwebNextStepAction {
+export function searchFormNextStep(): TNextStepAction {
 	return { type: MWEB_NEXT_STEP };
 }
 
-export function mwebPrevStep(): MwebPrevStepAction {
+export function searchFormPrevStep(): TPrevStepAction {
 	return { type: MWEB_PREV_STEP };
 }
 
-export function setMwebCurrentFormStep(
+export function setCurrentFormStep(
 	formStep: TSearchFormStep,
-): SetMwebCurrentFormStepAction {
+): SetCurrentFormStepAction {
 	return { type: SET_MWEB_CURRENT_FORM_STEP, payload: formStep };
 }
 

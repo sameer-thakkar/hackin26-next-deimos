@@ -16,7 +16,7 @@ export type TQuotesFetchStatus = 'INIT' | 'FETCHING' | 'SUCCESS' | 'FAILURE';
 
 export type TAirportTransfersSearchFormStatePartialUpdate = Omit<
 	Partial<TAirportTransfersSearchFormState>,
-	'transferType' | 'airportsList' | 'currentFormStep'
+	'airportsList' | 'currentFormStep'
 >;
 
 const getInitialQuotes = () => ({
@@ -69,14 +69,17 @@ export const useFetchTransferQuotes = (
 				return;
 			}
 
+			const transferType =
+				update?.transferType ?? searchFormState.transferType;
+
 			setSearchResults({
 				status: {
 					...searchResults.status,
-					[searchFormState.transferType]: 'FETCHING',
+					[transferType]: 'FETCHING',
 				},
 				quotes: {
 					...searchResults.quotes,
-					[searchFormState.transferType]: [],
+					[transferType]: [],
 				},
 			});
 
@@ -95,11 +98,11 @@ export const useFetchTransferQuotes = (
 				setSearchResults({
 					status: {
 						...searchResults.status,
-						[searchFormState.transferType]: 'SUCCESS',
+						[transferType]: 'SUCCESS',
 					},
 					quotes: {
 						...searchResults.quotes,
-						[searchFormState.transferType]: data.quotes,
+						[transferType]: data.quotes,
 					},
 				});
 			} catch (error) {
@@ -107,11 +110,11 @@ export const useFetchTransferQuotes = (
 				setSearchResults({
 					status: {
 						...searchResults.status,
-						[searchFormState.transferType]: 'FAILURE',
+						[transferType]: 'FAILURE',
 					},
 					quotes: {
 						...searchResults.quotes,
-						[searchFormState.transferType]: [],
+						[transferType]: [],
 					},
 				});
 			}
@@ -119,18 +122,5 @@ export const useFetchTransferQuotes = (
 		[currencyCode, tourId, searchFormState, searchResults],
 	);
 
-	const resetSearchResults = () => {
-		setSearchResults({
-			status: {
-				...searchResults.status,
-				[searchFormState.transferType]: 'INIT',
-			},
-			quotes: {
-				...searchResults.quotes,
-				[searchFormState.transferType]: [],
-			},
-		});
-	};
-
-	return { searchResults, onSearch, resetSearchResults };
+	return { searchResults, onSearch };
 };

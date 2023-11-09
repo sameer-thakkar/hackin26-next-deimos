@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import dayjs, { Dayjs } from 'dayjs';
@@ -19,7 +19,11 @@ import {
 } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 
-import { setPickupDate, setPickupTime } from 'Actions/airportTransferSearch';
+import {
+	setCurrentFormStep,
+	setPickupDate,
+	setPickupTime,
+} from 'Actions/airportTransferSearch';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
@@ -61,6 +65,18 @@ export const DateTimeSelector = ({
 
 	const router = useRouter();
 
+	useEffect(() => {
+		if (state.currentFormStep === 'pickupDate' && !pickupDate) {
+			setIsCalendarOpen(true);
+		}
+	}, [pickupDate, state.currentFormStep]);
+
+	useEffect(() => {
+		if (state.currentFormStep === 'pickupTime' && !pickupTime) {
+			setIsTimePickerOpen(true);
+		}
+	}, [pickupTime, state.currentFormStep]);
+
 	const handleDateSelect = (date: Dayjs) => {
 		setIsCalendarOpen(false);
 
@@ -82,6 +98,8 @@ export const DateTimeSelector = ({
 		onChange({
 			pickupDate: dateFormatted,
 		});
+
+		dispatch(setCurrentFormStep('pickupTime'));
 	};
 
 	const handleTimeSelect = (time: string) => {
@@ -99,6 +117,8 @@ export const DateTimeSelector = ({
 		onChange({
 			pickupTime: time,
 		});
+
+		dispatch(setCurrentFormStep('paxAndLuggage'));
 	};
 
 	return (

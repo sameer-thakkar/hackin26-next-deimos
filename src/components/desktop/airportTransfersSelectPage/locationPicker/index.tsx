@@ -23,7 +23,7 @@ export const LocationPicker = ({
 	setSelectedTab,
 	onChange,
 }: TLocationPickerProps & {
-	onChange: (update: TAirportTransfersSearchFormStatePartialUpdate) => void;
+	onChange: (update?: TAirportTransfersSearchFormStatePartialUpdate) => void;
 }) => {
 	const handleSwapButtonClick = () => {
 		setSelectedTab(
@@ -31,6 +31,13 @@ export const LocationPicker = ({
 				? 'AIRPORT_DROPOFF'
 				: 'AIRPORT_PICKUP',
 		);
+
+		onChange({
+			transferType:
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'AIRPORT_DROPOFF'
+					: 'AIRPORT_PICKUP',
+		});
 	};
 
 	return (
@@ -63,7 +70,11 @@ export const LocationPicker = ({
 						? 'Where to?'
 						: 'Where from?'
 				}
-				placeholder='Search Destinations'
+				placeholder={
+					selectedTab === 'AIRPORT_PICKUP'
+						? 'Search Destinations'
+						: 'Search Pick-ups'
+				}
 				onChange={onChange}
 			/>
 		</LocationPickerContainer>

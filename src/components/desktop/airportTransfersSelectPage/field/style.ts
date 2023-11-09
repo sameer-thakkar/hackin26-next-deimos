@@ -27,7 +27,7 @@ export const FieldsWrapper = styled.div`
 export const FieldContainer = styled.div`
 	display: grid;
 	grid-template-columns: auto 1fr;
-	column-gap: 1.2rem;
+	column-gap: 0.8rem;
 	align-items: center;
 
 	font-family: ${fonts.HALYARD.TEXT};

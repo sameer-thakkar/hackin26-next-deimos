@@ -216,3 +216,17 @@ export const pushStateToQuery = (query: Record<string, any>) => {
 		{ shallow: true },
 	);
 };
+
+export function getRandomNumberBetween(from: number, to: number): number {
+	if (from > to) {
+		[from, to] = [to, from];
+	}
+	const result = Math.random() * (to - from) + from;
+
+	// Check if either of the input values is decimal
+	// and round the result to 1 decimal place if true
+	if (!Number.isInteger(from) || !Number.isInteger(to)) {
+		return Math.round(result * 10) / 10;
+	}
+	return result;
+}
