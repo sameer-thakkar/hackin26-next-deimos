@@ -1998,7 +1998,7 @@ export const EN = {
 	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Selection',
+		SELECT_DATE: 'Select',
 		MORE_DETAILS: 'More Details',
 		PHOTO_GALLERY: 'Photo Gallery',
 		GOT_IT: 'Got it',
