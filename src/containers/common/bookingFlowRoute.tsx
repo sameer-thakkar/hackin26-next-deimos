@@ -179,6 +179,7 @@ type BookingFlowRouteScreenProps = {
 	setFingerprintVisitorDetails?: any;
 	booking?: any;
 	pricing?: any;
+	showRevampExperiment?: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -192,6 +193,7 @@ const BookingFlowRouteScreen = ({
 	host,
 	booking,
 	setFingerprintVisitorDetails,
+	showRevampExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
@@ -300,6 +302,7 @@ const BookingFlowRouteScreen = ({
 					<SelectScreenMobile
 						isOpenDated={isOpenDated}
 						subStage={subStageAsPerUrl}
+						showRevampExperiment={showRevampExperiment}
 					/>
 				);
 		}

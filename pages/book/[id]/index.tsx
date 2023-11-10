@@ -37,6 +37,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
@@ -110,12 +111,14 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
+	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const getSelectionInfoFromUrl = (location: any) => ({
@@ -141,6 +144,7 @@ const BookingFlow = (props: any) => {
 		isCombo,
 		comboStep,
 		comboSubstep,
+		showRevampExperiment,
 	} = props;
 	const dispatch = useDispatch();
 	const {
@@ -291,6 +295,7 @@ const BookingFlow = (props: any) => {
 					isCombo={isCombo}
 					comboStep={comboStep}
 					comboSubstep={comboSubstep}
+					showRevampExperiment={showRevampExperiment}
 				/>
 			</BookingFlowData>
 		</>
@@ -301,6 +306,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const isServer = !!req;
+	const isMobile = !PlatformUtils.isDesktop();
 	const isCheckoutPage = asPath.includes('checkout');
 	const isMWebPaxSelectionStage = asPath.includes(BOOKING_FLOW_SUBSTAGE.PAX);
 	const isMWebTimeSelectionStage = asPath.includes(
@@ -338,14 +344,17 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	} = getSelectionInfoFromUrl(location);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
-	// const hsid = cookies[COOKIE.SANDBOX_ID];
-	// const isPaxOnSelectPage = hsid
-	// 	? getABTestingVariantBySandboxId(
-	// 			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-	// 			hsid,
-	// 			true,
-	// 	  ) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
-	// 	: true; // hsid doesnt exist, no way to know on server if pax selection will be on Select Page or Checkout. (keeping user on select page is safer)
+
+	const hsid = cookies[COOKIE.SANDBOX_ID];
+	const showRevampExperiment =
+		isMobile && hsid
+			? getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
+					hsid,
+					true,
+			  ) === VARIANTS.SHOW_REVAMP_SELECT_PAGE
+			: false;
+
 	let pricing: any, product: any, isBroadwayProduct: any;
 
 	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
@@ -621,6 +630,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
+			showRevampExperiment,
 		};
 	}
 
@@ -814,6 +824,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			comboStep,
 			comboSubstep,
+			showRevampExperiment,
 		};
 	}
 
@@ -874,6 +885,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
+							showRevampExperiment,
 						};
 					}
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -896,6 +908,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
+						showRevampExperiment,
 					};
 				}
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -917,6 +930,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
+					showRevampExperiment,
 				};
 			}
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -937,6 +951,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
+				showRevampExperiment,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -956,12 +971,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
+			showRevampExperiment,
 		};
 	}
 
 	// Mobile Routing
 	if (
-		!PlatformUtils.isDesktop() &&
+		isMobile &&
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 		isServer &&
 		!isCombo
@@ -1036,6 +1052,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
+							showRevampExperiment,
 						};
 					}
 					// Valid: date, tourId, time && Invalid: pax
@@ -1060,6 +1077,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
+						showRevampExperiment,
 					};
 				}
 				// Valid: date, tourId && Invalid: time, pax
@@ -1083,6 +1101,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
+					showRevampExperiment,
 				};
 			}
 			// Valid: date && Invalid: tourId, time, pax
@@ -1105,6 +1124,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
+				showRevampExperiment,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1125,6 +1145,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
+			showRevampExperiment,
 		};
 	}
 
@@ -1198,6 +1219,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
+							showRevampExperiment,
 						};
 					}
 					// Valid: date, time, tourId && Invalid: pax
@@ -1223,6 +1245,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
+						showRevampExperiment,
 					};
 				}
 				// Valid: date, time && Invalid: tourId, pax
@@ -1251,6 +1274,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
+					showRevampExperiment,
 				};
 			}
 			// Valid: date && Invalid: time, tourId, pax
@@ -1274,6 +1298,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
+				showRevampExperiment,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1296,6 +1321,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
+			showRevampExperiment,
 		};
 	}
 
@@ -1315,6 +1341,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	if (isCheckoutPage) {
 		await setCheckoutPageInfo(store, id);
 	}
+
 	return {
 		helmetFunctions,
 		cookies,
@@ -1324,6 +1351,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		errorMessageToShow,
 		location,
 		pricing,
+		showRevampExperiment,
 	};
 };
 

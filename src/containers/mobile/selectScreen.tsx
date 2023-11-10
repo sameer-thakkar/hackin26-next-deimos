@@ -127,6 +127,7 @@ type SelectScreenProps = {
 	setBookingVariant: (...args: any[]) => any;
 	setBookingTour: (...args: any[]) => any;
 	reviews?: any;
+	showRevampExperiment?: boolean;
 };
 
 type SelectScreenState = any;
@@ -141,7 +142,6 @@ class SelectScreen extends React.Component<
 		showLoader: false,
 		isNextAvailableDateClick: false,
 		showPromoBanner: false,
-		showRevampExperiment: null,
 		overlayed: false,
 	};
 
@@ -177,16 +177,11 @@ class SelectScreen extends React.Component<
 		}
 
 		if (host.includes('book.') || !isProductionEnvironment()) {
-			const isRevampExp =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
-					hsid,
-					!trackRevamp,
-				) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
-
-			this.setState({ showRevampExperiment: isRevampExp });
-		} else {
-			this.setState({ showRevampExperiment: false });
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
+				hsid,
+				!trackRevamp,
+			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
 		}
 
 		const mbName =
@@ -437,12 +432,8 @@ class SelectScreen extends React.Component<
 	};
 
 	render() {
-		const {
-			isCalendarOpen,
-			showLoader,
-			isNextAvailableDateClick,
-			showRevampExperiment,
-		} = this.state;
+		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
+			this.state;
 
 		const {
 			id,
@@ -458,10 +449,15 @@ class SelectScreen extends React.Component<
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
 			reviews,
+			showRevampExperiment,
+			location,
 		} = this.props;
+
 		const { selectedDate, selectedTourId } = this.props;
-		if (isPriceFetchInProgress || this.state.showRevampExperiment === null)
+
+		if (isPriceFetchInProgress) {
 			return <PageLoader />;
+		}
 
 		const { inventory, inventoryMapByTourDate } = pricing;
 		const { inventoryMap, inventoryStructure } = inventoryData;

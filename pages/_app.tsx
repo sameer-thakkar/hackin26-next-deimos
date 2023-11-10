@@ -781,9 +781,7 @@ class AppElements extends App<Props> {
 							>
 								<GoogleOneTapSignin />
 							</Conditional>
-							<Conditional if={!pageLoaded}>
-								<PageLoader />
-							</Conditional>
+							{!pageLoaded && <PageLoader />}
 							<Notifications key='notifications' />
 							<NotificationToast />
 							<Conditional

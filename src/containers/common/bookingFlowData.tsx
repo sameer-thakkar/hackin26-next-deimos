@@ -122,7 +122,7 @@ class BookingFlowData extends React.Component<
 	BookingFlowDataState
 > {
 	state = {
-		hasDataLoaded: typeof window === 'undefined',
+		hasDataLoaded: !!this.props.pricing && !!this.props.product,
 		initializedCheckoutLibrary: false,
 	};
 
