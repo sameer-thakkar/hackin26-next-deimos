@@ -30,6 +30,7 @@ import {
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
+	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
 	getTourSelectionState,
@@ -918,6 +919,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			pricing: { tourIds },
 		} = this.props;
 		let userFields;
+
 		if (this.isCombo) {
 			return (
 				<>
@@ -935,6 +937,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		} else {
 			userFields = booking?.userFields;
 		}
+
+		const { selectionMap, groupSize } = booking;
+		const guestList = getGuestList({
+			selectionMap,
+			groupSize,
+		});
 		const allCustomerForm = userFields
 			?.slice(1)
 			?.map((customer: any, customerIndex: any) => (
@@ -944,11 +952,13 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					tailwind='w-full pt-4'
 				>
 					<ContainerItem tailwind='w-full h-2 mt-1.5'>
-						<TextBlock
-							size='2'
-							weight='bold'
-							color='davy-grey'
-						>{`Guest ${customerIndex + 2}`}</TextBlock>
+						<TextBlock size='2' weight='bold' color='davy-grey'>
+							{guestList[customerIndex + 1] ||
+								strings.formatString(
+									strings.GUEST_NUMBER,
+									customerIndex + 2,
+								)}
+						</TextBlock>
 					</ContainerItem>
 					<ContainerItem>
 						<Container
@@ -971,6 +981,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		if (userFields?.length > 1 && userFields?.[1].length > 0) {
 			return <CustomFieldsWrapper>{allCustomerForm}</CustomFieldsWrapper>;
 		}
+
 		return null;
 	};
 

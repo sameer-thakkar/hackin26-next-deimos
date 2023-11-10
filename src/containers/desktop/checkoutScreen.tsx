@@ -442,6 +442,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					getABTestingVariantBySandboxId(
 						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
 						hsid,
+						true,
 					);
 					this.sendCheckoutStartedEvent();
 				});

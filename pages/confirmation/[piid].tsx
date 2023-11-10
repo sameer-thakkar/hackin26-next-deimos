@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import Head from 'next/head';
@@ -9,13 +10,17 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, getHost } from 'Utils/stateUtils';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const ConfirmationPageWrapper = styled.div`
@@ -28,9 +33,19 @@ const ConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
 	const isMobile = !PlatformUtils.isDesktop();
+	const cookie = cookies.get();
+	const hsid = cookie['h-sid'];
 
-	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+	const { currentCityCode, host } = useSelector(state => {
+		return {
+			currentCityCode: getCurrentCityCode(state),
+			host: getHost(state),
+		};
+	});
 	const [multiCityVariant, setMultiCityVariant] = useState('');
+
+	const [isHeadoutStampTreatment, setIsHeadoutStampTreatment] =
+		useState(false);
 
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -39,6 +54,24 @@ const ConfirmationPage = () => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (hsid && hsid !== HSID_DEFAULT_VALUE && isWhitelabel({ host })) {
+			const mbStampExperimentVariant = getABTestingVariant(
+				EXPERIMENT_NAMES.MB_FULLFILLED_BY_HEADOUT,
+				cookie,
+			);
+
+			const isTreatmentUser =
+				mbStampExperimentVariant === VARIANTS.SHOW_FULFILLED_BY_HEADOUT;
+			const isTreatmentFlowHSID = hsid === 'ho-mb-stamp-treatment';
+
+			if (isTreatmentUser || isTreatmentFlowHSID) {
+				setIsHeadoutStampTreatment(true);
+				return;
+			}
+		}
+	}, [hsid]);
 
 	useEffect(() => {
 		if (isMobile) return;
@@ -69,6 +102,7 @@ const ConfirmationPage = () => {
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
 				multiCityVariant={multiCityVariant}
+				isHeadoutStampTreatment={isHeadoutStampTreatment}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>

@@ -11,7 +11,7 @@ export const PaxSelectorContainer = styled.div<{
 	$isFocused: boolean;
 }>`
 	height: 5.8rem;
-	width: 21rem;
+	width: 20.5rem;
 
 	display: flex;
 	align-items: center;
@@ -32,7 +32,7 @@ export const PaxSelectorContainer = styled.div<{
 
 	.field {
 		flex-grow: 1;
-		padding: 1.1rem 1.6rem;
+		padding: 1.1rem 1.2rem;
 	}
 
 	svg {

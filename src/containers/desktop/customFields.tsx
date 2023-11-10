@@ -29,6 +29,7 @@ import {
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
+	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
 	getTourSelectionState,
@@ -906,6 +907,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing: { tourIds },
 		} = this.props;
+
 		if (this.isCombo) {
 			return (
 				<CustomTourFieldsContainer>
@@ -921,7 +923,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				</CustomTourFieldsContainer>
 			);
 		}
-		const userFields = booking?.userFields;
+
+		const { selectionMap, groupSize, userFields } = booking;
+		const guestList = getGuestList({
+			selectionMap,
+			groupSize,
+		});
 		const allCustomerForm = userFields
 			?.slice(1)
 			?.map((customer: any, customerIndex: any) => (
@@ -931,11 +938,13 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					tailwind='w-full pt-4'
 				>
 					<ContainerItem tailwind='w-full h-2'>
-						<TextBlock
-							size='2'
-							weight='bold'
-							color='davy-grey'
-						>{`Guest ${customerIndex + 2}`}</TextBlock>
+						<TextBlock size='2' weight='bold' color='davy-grey'>
+							{guestList[customerIndex + 1] ||
+								strings.formatString(
+									strings.GUEST_NUMBER,
+									customerIndex + 2,
+								)}
+						</TextBlock>
 					</ContainerItem>
 					<ContainerItem>
 						<Container
@@ -957,6 +966,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		if (userFields?.length > 1 && userFields?.[1].length > 0) {
 			return allCustomerForm;
 		}
+
 		return null;
 	};
 

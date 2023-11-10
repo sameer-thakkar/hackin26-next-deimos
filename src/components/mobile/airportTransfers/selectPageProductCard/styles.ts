@@ -63,7 +63,7 @@ export const StyledProductCardContainer = styled.div`
 			right: 0;
 			padding: 1.4rem 2.4rem;
 
-			background: var(--ui-colours-white, #fff);
+			background: ${COLORS.BRAND_COLORS.WHITE};
 			box-shadow: 0px -2px 6px 0px rgba(0, 0, 0, 0.08);
 
 			grid-template-columns: 1fr 1.2fr;
@@ -204,7 +204,7 @@ export const StyledFeatures = styled.div`
 
 	justify-content: space-between;
 
-	row-gap: 0.8rem;
+	gap: 0.8rem;
 
 	svg {
 		width: 1.6rem;
@@ -226,6 +226,13 @@ export const StyledFeatures = styled.div`
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 			color: ${COLORS.GRAY.G3};
+			font-size: 1.2rem;
+		}
+
+		@media (max-width: 372px) {
+			span {
+				font-size: 1.1rem;
+			}
 		}
 	}
 `;

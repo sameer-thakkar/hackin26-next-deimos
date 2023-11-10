@@ -221,6 +221,9 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	position: relative;
 	justify-content: center;
 	align-items: center;
+	background-color: transparent;
+	background-image: none;
+	padding: 0;
 
 	.descriptionIcon {
 		width: 1.2rem;

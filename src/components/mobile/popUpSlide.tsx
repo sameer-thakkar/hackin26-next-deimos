@@ -44,7 +44,8 @@ const CorePopupSlideStyled = styled.div<{
 		bottom: 0;
 		left: 0;
 		background: ${colors.WHITE};
-		height: ${({ $fullHeight }) => ($fullHeight ? '100%' : 'max-content')};
+		height: ${({ $fullHeight }) =>
+			$fullHeight ? 'calc(100% - 6.5rem)' : 'max-content'};
 		width: 100%;
 		transform: translate3d(0, 100%, 0);
 		transition: 200ms linear;
@@ -58,7 +59,7 @@ const CorePopupSlideStyled = styled.div<{
 		}
 
 		.selection-list {
-			height: calc(100% - 11.1rem);
+			height: calc(100% - 9rem);
 			overflow: auto;
 			padding: 0 2.4rem;
 		}
@@ -73,7 +74,7 @@ const CorePopupSlideStyled = styled.div<{
 			border-radius: 0.8rem;
 			border: 1px solid ${colors.GREY_DS.G6};
 			background: ${colors.WHITE};
-			margin: 0 auto 0.8rem;
+			margin: 0 auto;
 
 			.search-icon {
 				margin: 0 1rem 0 1.8rem;

@@ -10,8 +10,6 @@ import {
 	RadioButtonUnselected,
 } from 'Assets/svg/bookingPage';
 
-import { MWEB_BOTTOM_SHEET_HEIGHT_VH } from 'Constants/airportTransfers';
-
 import { Field } from '../field';
 
 import {
@@ -55,7 +53,23 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
+		const isAndroid = /android/i.test(navigator.userAgent);
+
+		// Android pushes up the input field when keyboard is opened, before bringing it back down to the middle
+		// This prevents that from happening
+		if (isAndroid) {
+			setTimeout(() => {
+				inputRef.current?.focus();
+			}, 100);
+
+			return;
+		}
+
 		inputRef.current?.focus();
+
+		setTimeout(() => {
+			window?.scrollTo(0, 50);
+		}, 100);
 	}, []);
 
 	useEffect(() => {
@@ -72,12 +86,7 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 	};
 
 	return (
-		<SlideUpPopup
-			showCloseButton
-			onClose={onCloseSheet}
-			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VH}
-			heading={heading}
-		>
+		<SlideUpPopup showCloseButton onClose={onCloseSheet} heading={heading}>
 			<Conditional if={onQueryChange}>
 				<Field
 					icon={<LocationPinIcon />}
@@ -88,6 +97,7 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 					onClick={
 						query ? () => inputRef.current?.select() : undefined
 					}
+					onFocus={() => inputRef.current?.scroll(0, 100)}
 				/>
 			</Conditional>
 

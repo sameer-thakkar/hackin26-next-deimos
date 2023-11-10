@@ -36,7 +36,7 @@ export const MonthsWrapper = styled.div`
 	flex-direction: column;
 	overflow-y: auto;
 
-	height: calc(100% - 10rem);
+	height: calc(100% - 13rem);
 
 	margin: 1rem -2.4rem;
 	padding: 0 2.4rem;

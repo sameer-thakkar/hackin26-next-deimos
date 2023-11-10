@@ -3,9 +3,9 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { LoadingWaveDots } from 'Components/common/airportTransfers/loadingWaveDots';
+import { Button } from '@headout/aer';
+
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
-import Button from 'Components/common/button';
 import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/dateTimeSelector';
 import { LocationPicker } from 'Components/desktop/airportTransfersSelectPage/locationPicker';
 import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
@@ -45,8 +45,7 @@ const AirportTransfersSelectScreenDesktop = () => {
 	const setSelectedTab = (tab: TTransferType) =>
 		dispatch(setTransferType(tab));
 
-	const { searchResults, onSearch, resetSearchResults } =
-		useFetchTransferQuotes(state);
+	const { searchResults, onSearch } = useFetchTransferQuotes(state);
 
 	const isSearchButtonDisabled =
 		!isSearchFormComplete(state) ||
@@ -145,20 +144,18 @@ const AirportTransfersSelectScreenDesktop = () => {
 						<PaxSelector onChange={searchWithUpdate} />
 
 						<Button
-							data-qa-marker='search-button'
-							primary
-							styleClassName='search-button'
-							disabledClassName='disabled-button'
+							isLoading={
+								searchResults.status[state.transferType] ===
+								'FETCHING'
+							}
+							color='purps'
+							variant='primary'
+							className='search-button'
 							disabled={isSearchButtonDisabled}
 							onClick={handleSearch}
-						>
-							{searchResults.status[state.transferType] ===
-							'FETCHING' ? (
-								<LoadingWaveDots />
-							) : (
-								'Search'
-							)}
-						</Button>
+							size='medium'
+							text={'Search'}
+						/>
 					</InputsWrapper>
 				</PaddingWrapper>
 			</SearchContainer>
@@ -174,10 +171,9 @@ const AirportTransfersSelectScreenDesktop = () => {
 export default AirportTransfersSelectScreenDesktop;
 
 const PaddingWrapper = styled.div`
-	width: 125rem;
+	width: 120rem;
 	min-width: max-content;
 	margin: 0 auto;
-	padding: 0 2.4rem;
 	height: 100%;
 	flex: 1;
 `;

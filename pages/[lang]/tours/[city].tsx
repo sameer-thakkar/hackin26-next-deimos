@@ -89,9 +89,6 @@ CategoryPage.getInitialProps = async ({
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
-			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
-		),
-		store.dispatch(
 			fetchProductList({
 				cityCode,
 				params: pageSortingParams,

@@ -1088,7 +1088,7 @@ export const EN = {
 		WORLD_COLLECTION: 'World Wide Collections',
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
-		NOTHING_FOUND: 'Nothing Found for {0}',
+		NOTHING_FOUND: 'Nothing found for {0}',
 		NO_RESULT_FOUND: 'Hmm, no results found.',
 		NO_RESULT_SUBTEXT: 'We couldn’t find anything. Try something else?',
 		GO_HOME: 'Go Home',
@@ -1998,7 +1998,7 @@ export const EN = {
 	},
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Selection',
+		SELECT_DATE: 'Select',
 		MORE_DETAILS: 'More Details',
 		PHOTO_GALLERY: 'Photo Gallery',
 		GOT_IT: 'Got it',

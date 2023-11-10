@@ -12,6 +12,7 @@ import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';
 
 import {
+	setCurrentFormStep,
 	setLocationData,
 	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
@@ -81,9 +82,12 @@ export function LocationSearch({
 					locationData,
 				});
 
+				// Triggers search
 				onChange({
 					locationData,
 				});
+
+				dispatch(setCurrentFormStep('pickupDate'));
 			})
 			.catch(e => log('Geocode request failed', e));
 	};
@@ -107,7 +111,7 @@ export function LocationSearch({
 
 	const handleBlur = () => {
 		if (!query && !inputValue && addressText) {
-			dispatch(setLocationData({ addressText: '', lat: 0, long: 0 }));
+			dispatch(setLocationData({ addressText, lat: 0, long: 0 }));
 		}
 	};
 

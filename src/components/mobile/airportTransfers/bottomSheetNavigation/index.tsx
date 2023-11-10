@@ -39,7 +39,7 @@ export const BottomSheetNavigation = ({
 );
 
 const Navigation = styled.div`
-	background-color: white;
+	background: white;
 	position: absolute;
 	bottom: 0;
 	width: 100%;
@@ -52,11 +52,14 @@ const Navigation = styled.div`
 	grid-column-gap: 0.8rem;
 	grid-row-gap: 1rem;
 
-	box-shadow: 0px -2px 12px 0px rgba(84, 84, 84, 0.1);
+	box-shadow: 0px -2px 12px 0px rgba(12, 9, 9, 0.1);
 
-	z-index: 2;
+	z-index: 99;
 
 	.progress {
+		display: none;
+		background: white;
+
 		grid-column: span 2;
 		display: flex;
 		justify-content: center;

@@ -181,6 +181,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					getABTestingVariantBySandboxId(
 						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
 						hsid,
+						true,
 					);
 					this.sendCheckoutStartedEvent();
 				});

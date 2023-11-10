@@ -331,6 +331,15 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 		setGalleryOpen(true);
 	};
 
+	useEffect(() => {
+		if (activeSection) {
+			window.scrollTo({
+				top: 0,
+				behavior: 'smooth',
+			});
+		}
+	}, [activeSection]);
+
 	return (
 		<>
 			{activeSection === strings.SELECT_PAGE_REVAMP.MORE_DETAILS && (

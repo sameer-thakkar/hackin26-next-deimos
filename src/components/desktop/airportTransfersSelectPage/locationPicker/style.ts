@@ -13,7 +13,7 @@ export const LocationSearchWrapper = styled.div`
 export const IconWrapper = styled.span`
 	position: absolute;
 	top: calc(50% - 1.2rem); // 1.1rem = 2.2rem / 2 (height of svg
-	left: 1.6rem;
+	left: 1.2rem;
 
 	svg {
 		width: 2.2rem;
@@ -33,16 +33,16 @@ export const TopText = styled.div<{
 	color: ${({ $shouldDim }) =>
 		$shouldDim ? COLORS.GRAY.G3 : COLORS.GRAY.G2};
 
-	left: 4.7rem;
+	left: 4.3rem;
 	top: 1rem;
 `;
 
 export const StyledInput = styled.input<{
 	readOnly?: boolean;
 }>`
-	border-radius: 8px;
+	border-radius: 0.8rem;
 	border: 1px solid ${COLORS.GRAY.G6};
-	padding: 2.6rem 1.4rem 1.2rem 4.6rem;
+	padding: 2.6rem 1.2rem 1.2rem 4.2rem;
 	&:focus {
 		outline: none;
 		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};

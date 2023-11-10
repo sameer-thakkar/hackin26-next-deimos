@@ -24,11 +24,11 @@ import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';
 
 import {
-	mwebNextStep,
-	mwebPrevStep,
+	searchFormNextStep,
+	searchFormPrevStep,
 	setAirportData,
+	setCurrentFormStep,
 	setLocationData,
-	setMwebCurrentFormStep,
 	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
@@ -86,9 +86,9 @@ export const LocationPickerMobile = ({
 
 	function handleAirportFieldClick(): void {
 		if (selectedTab === 'AIRPORT_PICKUP') {
-			dispatch(setMwebCurrentFormStep('sourceAddress'));
+			dispatch(setCurrentFormStep('sourceAddress'));
 		} else {
-			dispatch(setMwebCurrentFormStep('destinationAddress'));
+			dispatch(setCurrentFormStep('destinationAddress'));
 		}
 
 		trackEvent({
@@ -99,9 +99,9 @@ export const LocationPickerMobile = ({
 
 	function handleLocationFieldClick(): void {
 		if (selectedTab === 'AIRPORT_PICKUP') {
-			dispatch(setMwebCurrentFormStep('destinationAddress'));
+			dispatch(setCurrentFormStep('destinationAddress'));
 		} else {
-			dispatch(setMwebCurrentFormStep('sourceAddress'));
+			dispatch(setCurrentFormStep('sourceAddress'));
 		}
 
 		trackEvent({
@@ -111,11 +111,11 @@ export const LocationPickerMobile = ({
 	}
 
 	function handleBackClick(): void {
-		dispatch(mwebPrevStep());
+		dispatch(searchFormPrevStep());
 	}
 
 	function handleNextClick(): void {
-		dispatch(mwebNextStep());
+		dispatch(searchFormNextStep());
 	}
 
 	function isNextDisabled() {
@@ -152,7 +152,7 @@ export const LocationPickerMobile = ({
 	}
 
 	function onBottomSheetClose() {
-		dispatch(setMwebCurrentFormStep(null));
+		dispatch(setCurrentFormStep(null));
 	}
 
 	return (
@@ -300,6 +300,8 @@ const SearchAndSelectLocation = (
 				};
 
 				dispatch(setLocationData(locationData));
+
+				dispatch(searchFormNextStep());
 
 				pushStateToQuery({
 					locationData,

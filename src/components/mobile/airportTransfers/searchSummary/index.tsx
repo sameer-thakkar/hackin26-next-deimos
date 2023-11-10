@@ -55,9 +55,15 @@ export const SearchSummary = ({
 
 	return (
 		<SearchSummaryContainer data-qa-marker='search-summary'>
-			<CalendarIconMin />
+			<LocationPinIcon />
 
-			<div>{getMobileOrdinatedDate(pickupDate)}</div>
+			<div className='flex-container'>
+				<span>{sourceAddress}</span>
+
+				<TransferIcon />
+
+				<span>{destinationAddress}</span>
+			</div>
 
 			<button
 				className='edit'
@@ -67,15 +73,9 @@ export const SearchSummary = ({
 				Edit
 			</button>
 
-			<LocationPinIcon />
+			<CalendarIconMin />
 
-			<div className='flex'>
-				<span>{sourceAddress}</span>
-
-				<TransferIcon />
-
-				<span>{destinationAddress}</span>
-			</div>
+			<div>{getMobileOrdinatedDate(pickupDate)}</div>
 
 			<ClockSVGMobile />
 
@@ -85,19 +85,23 @@ export const SearchSummary = ({
 
 			<PAXIcon />
 
-			<div>{`${paxAndLuggage.PASSENGERS} Adults, ${paxAndLuggage.LUGGAGE} Luggage`}</div>
+			<div>{`${paxAndLuggage.PASSENGERS} Adult${
+				paxAndLuggage.PASSENGERS > 1 ? 's' : ''
+			}, ${paxAndLuggage.LUGGAGE} Luggage piece${
+				paxAndLuggage.LUGGAGE > 1 ? 's' : ''
+			}
+			`}</div>
 		</SearchSummaryContainer>
 	);
 };
 
 const SearchSummaryContainer = styled.div`
 	display: grid;
-	grid-template-columns: min-content 1fr max-content;
+	grid-template-columns: min-content minmax(0px, 1fr) max-content;
 	align-items: center;
 	row-gap: 1.6rem;
 	column-gap: 0.8rem;
 	padding: 2.4rem;
-
 	background-color: ${COLORS.GRAY.G8};
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -110,7 +114,7 @@ const SearchSummaryContainer = styled.div`
 		gap: 0.4rem;
 		grid-row: span 4;
 
-		align-self: flex-start;
+		align-self: start;
 
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)}
 		color: ${COLORS.BRAND_COLORS.PURPS};
@@ -125,7 +129,7 @@ const SearchSummaryContainer = styled.div`
 		}
 	}
 
-	.flex {
+	.flex-container {
 		display: flex;
 		align-items: center;
 		gap: 0.8rem;
