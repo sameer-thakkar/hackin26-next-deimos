@@ -18,6 +18,8 @@ import {
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 
+import { HARDCODED_BILINKS } from 'Constants/constants';
+
 const BiLinkPopup = ({
 	location,
 	city,
@@ -62,7 +64,16 @@ const BiLinkPopup = ({
 			}
 		};
 
-		setBiLink(location.query.bi);
+		const currentProductId: string = getProductIdFromLocation(location);
+		const biLinkCode = (HARDCODED_BILINKS as Record<string, string>)[
+			currentProductId
+		];
+
+		if (biLinkCode) {
+			setBiLink(biLinkCode);
+		} else {
+			setBiLink(location.query.bi);
+		}
 
 		handleUrgencyBanner();
 	}, [location]);

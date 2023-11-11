@@ -6,6 +6,8 @@ import { UrgencyBannerSticky } from '@headout/aqua';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
+import { HARDCODED_BILINKS } from 'Constants/constants';
+
 const BiLinkBanner = ({
 	location,
 	setShowTimerPopUp,
@@ -26,7 +28,11 @@ const BiLinkBanner = ({
 		return null;
 	}
 
-	const biLink = location.query.bi;
+	const productID: string = getProductIdFromLocation(location);
+	const hardCodedBiLink = (HARDCODED_BILINKS as Record<string, string>)[
+		productID
+	];
+	const biLink = hardCodedBiLink ?? location.query.bi;
 
 	return (
 		<UrgencyBannerSticky
