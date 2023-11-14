@@ -16,6 +16,15 @@ const redirectRules = [...redirects, ...oldURLToNewURLRedirects];
 
 const rewriteRules = [...internalRewrites, ...externalRewrites, ...apiRewrites];
 
+const imageDomains = [
+	'cdn-imgix-open.headout.com',
+	'cdn-imgix.headout.com',
+	'images.prismic.io',
+	'static.transferz.com', // Airport transfers 
+	's3.amazonaws.com',
+	'cdn-s3-open.headout.com',
+]
+
 const workboxOpts = {
 	cacheId: 'headout',
 	clientsClaim: true,
@@ -25,50 +34,76 @@ const workboxOpts = {
 	runtimeCaching: [
 		{
 			urlPattern:
-				/www\.(test-)?headout\.com((\/)?$|\/category\/|\/tour(s)?\/|\/cities\/)/,
+				/www\.(test-)?headout\.com(\/[a-z]{2})?((\/)?$|\/category\/|\/subcategory\/|\/collection\/|\/tour(s)?\/|\/cities\/|\/(.*)-(c|glca|glsc)-(\\d+)\/|\/(.*)-(ca|sc)-(\d+~\d+)\/)/,
 			handler: 'NetworkFirst',
 			options: {
 				networkTimeoutSeconds: 5,
 				cacheName: 'webpage-cache',
 				expiration: {
 					maxEntries: 20,
-					maxAgeSeconds: 3600,
+					maxAgeSeconds: 60 * 60,
 				},
+				cacheableResponse: {
+					statuses: [0, 200, 304],
+				}
 			},
 		},
 		{
 			urlPattern:
-				/www\.(test-)?headout\.com\/api(\/v\d+)?\/(banner|city|language|currency|category|ugc|review)\//,
+				/(?:www|api)\.(test-)?headout\.com\/api(\/v\d+)?\/(banners|city|language|currency|category|collection|blog|ugc|review)\//,
 			handler: 'NetworkFirst',
 			options: {
 				networkTimeoutSeconds: 3,
 				cacheName: 'api-cache',
 				expiration: {
 					maxEntries: 100,
-					maxAgeSeconds: 3600,
+					maxAgeSeconds: 60 * 60,
 				},
+				cacheableResponse: {
+					statuses: [0, 200],
+				}
 			},
 		},
 		{
-			urlPattern: /assets-web\.(test-)?headout\.com\//,
+			urlPattern: /https:\/\/cdn-imgix\.headout\.com\//,
 			handler: 'CacheFirst',
 			options: {
-				cacheName: 'cdn-assets-cache',
+				cacheName: 'cdn-assets-cache-imgix',
 				expiration: {
 					maxEntries: 100,
-					maxAgeSeconds: 86400,
+					maxAgeSeconds: 60 * 60 * 24 * 7,
 				},
+				cacheableResponse: {
+					statuses: [0, 200],
+				}
 			},
 		},
 		{
-			urlPattern: /cdn-s3\.headout\.com\/assets\/fonts\//,
+			urlPattern: /https:\/\/cdn-imgix-open\.headout\.com\//,
+			handler: 'CacheFirst',
+			options: {
+				cacheName: 'cdn-assets-cache-imgix-open',
+				expiration: {
+					maxEntries: 100,
+					maxAgeSeconds: 60 * 60 * 24 * 7,
+				},
+				cacheableResponse: {
+					statuses: [0, 200],
+				}
+			},
+		},
+		{
+			urlPattern: /https:\/\/use\.typekit\.net\/af\//,
 			handler: 'CacheFirst',
 			options: {
 				cacheName: 'cdn-fonts-cache',
 				expiration: {
 					maxEntries: 20,
-					maxAgeSeconds: 86400,
+					maxAgeSeconds: 60 * 60 * 24 * 7,
 				},
+				cacheableResponse: {
+					statuses: [0, 200],
+				}
 			},
 		},
 	],
@@ -147,14 +182,7 @@ const moduleExports = withTM(
 				},
 				images: {
 					disableStaticImages: true,
-					domains: [
-						'cdn-imgix-open.headout.com',
-						'cdn-imgix.headout.com',
-						'images.prismic.io',
-						'static.transferz.com', // Airport transfers 
-						's3.amazonaws.com',
-						'cdn-s3-open.headout.com',
-					],
+					domains: imageDomains,
 				},
 				// Compression responsibility is offloaded to Cloudfront.
 				compress: false,
@@ -228,6 +256,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
