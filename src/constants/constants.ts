@@ -1789,6 +1789,8 @@ export const HEADOUT_HELP_NUMBERS = {
 	SG: '+6531580736',
 	MY: '+601548770486',
 	PL: '+48729087896',
+	IT: '+39 02 8689 1704',
+	PT: '+351300057144',
 };
 
 export const COUPON_TYPE = {

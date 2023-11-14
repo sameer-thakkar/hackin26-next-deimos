@@ -26,6 +26,12 @@ export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 	const isPL =
 		experienceCountry == COUNTRY_CODES.POLAND ||
 		cardCountry == COUNTRY_CODES.POLAND;
+	const isIT =
+		experienceCountry == COUNTRY_CODES.ITALY ||
+		cardCountry == COUNTRY_CODES.ITALY;
+	const isPT =
+		experienceCountry == COUNTRY_CODES.PORTUGAL ||
+		cardCountry == COUNTRY_CODES.PORTUGAL;
 	const isUK =
 		experienceCountry == COUNTRY_CODES.UK ||
 		cardCountry == COUNTRY_CODES.UK ||
@@ -118,6 +124,28 @@ export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 						href={`tel:${HEADOUT_HELP_NUMBERS.UK}`}
 					>
 						{HEADOUT_HELP_NUMBERS.UK}
+					</a>
+				</HelpNumbersParagraph>
+			)}
+			{isIT && (
+				<HelpNumbersParagraph>
+					Italy{' '}
+					<a
+						className='helpPageLink'
+						href={`tel:${HEADOUT_HELP_NUMBERS.IT}`}
+					>
+						{HEADOUT_HELP_NUMBERS.IT}
+					</a>
+				</HelpNumbersParagraph>
+			)}
+			{isPT && (
+				<HelpNumbersParagraph>
+					Portugal{' '}
+					<a
+						className='helpPageLink'
+						href={`tel:${HEADOUT_HELP_NUMBERS.PT}`}
+					>
+						{HEADOUT_HELP_NUMBERS.PT}
 					</a>
 				</HelpNumbersParagraph>
 			)}
