@@ -272,3 +272,39 @@ export const hasUnitPricePerPaxChanged = (breakup: any, prevBreakup: any) => {
 		},
 	);
 };
+
+export const validateComboPaxRatio = (
+	booking: any,
+):
+	| false
+	| { delta: number; tourId: string; minPax: number; maxPax: number } => {
+	if (!booking.comboSelections) return false;
+	const totalPaxForDifferentProducts: number[] = Object.values(
+		booking.comboSelections,
+	).map(
+		({ tourSelectionMap = {} }: any) =>
+			Object.values(tourSelectionMap).reduce(
+				(accumulator: any, currentValue: any) =>
+					accumulator + currentValue,
+				0,
+			) as number,
+	);
+	const minPax = Math.min(...totalPaxForDifferentProducts);
+	const maxPax = Math.max(...totalPaxForDifferentProducts);
+
+	if (minPax === 0) return false;
+
+	if (maxPax > minPax * 2) {
+		const tourId = Object.keys(booking.comboSelections)[
+			totalPaxForDifferentProducts.indexOf(minPax)
+		];
+		return {
+			delta: Math.ceil(maxPax / 2 - minPax),
+			tourId,
+			minPax,
+			maxPax,
+		};
+	}
+
+	return false;
+};

@@ -477,6 +477,8 @@ export const PT = {
 		'Você pode usar o código promocional na página de pagamento.',
 	MIN_PAX_MESSAGE: 'Selecione uma quantidade mínima de {0} ingressos.',
 	CP_ANY_AGE: 'Qualquer idade',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Você precisa de no mínimo {0} participantes para esta experiência.',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecione pelo menos um ingresso para continuar',
 		PLURAL: 'Selecione no mínimo {0} para continuar',

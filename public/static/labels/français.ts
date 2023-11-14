@@ -483,6 +483,8 @@ export const FR = {
 		'Les codes promo sont applicables au moment du paiement.',
 	MIN_PAX_MESSAGE: 'Veuillez sélectionner {0} billets au minimum.',
 	CP_ANY_AGE: 'Tout âge',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Un minimum de {0} personnes doivent participer à cette expérience',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',
 		PLURAL: 'Veuillez sélectionner au moins {0} {1} billets pour poursuivre.',

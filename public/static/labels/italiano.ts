@@ -455,6 +455,8 @@ export const IT = {
 		'I codici promozionali possono essere attivati al momento del pagamento',
 	MIN_PAX_MESSAGE: 'Ti preghiamo di selezionare un minimo di {0} biglietti.',
 	CP_ANY_AGE: 'Qualsiasi età',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Per questa esperienza occorrono almeno {0} partecipanti.',
 	CP_VALIDATION_TEXT: {
 		SINGULAR:
 			'Ti preghiamo di selezionare almeno un biglietto prima di procedere',

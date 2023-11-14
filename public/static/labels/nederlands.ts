@@ -471,6 +471,8 @@ export const NL = {
 		'Je kunt de promocode gebruiken op de betaalpagina.',
 	MIN_PAX_MESSAGE: 'Selecteer een minimale hoeveelheid van {0} tickets.',
 	CP_ANY_AGE: 'Elke leeftijd',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Je hebt minimaal {0} deelnemers nodig voor deze ervaring.',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecteer in elk geval 1 kaartje om verder te gaan',
 		PLURAL: 'Selecteer in elk geval {0} kaartjes om verder te gaan',

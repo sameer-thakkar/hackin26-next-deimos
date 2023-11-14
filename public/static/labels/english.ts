@@ -485,6 +485,8 @@ export const EN = {
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	MIN_PAX_MESSAGE: 'Please select a minimum of {0} tickets',
 	CP_ANY_AGE: 'Any age',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'You need to have a minimum of {0} guests here.',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Please select at least one ticket to continue',
 		PLURAL: 'Please select at least {0} tickets to continue',

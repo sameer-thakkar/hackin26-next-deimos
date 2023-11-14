@@ -381,6 +381,8 @@ type Props = {
 	finalProfilePersons: any;
 	selectionMap: any;
 	currency: any;
+	inventory?: any;
+	pricing?: any;
 	onPersonSelectionChange: (...args: any[]) => any;
 };
 
@@ -404,10 +406,8 @@ class TourPersonSelection extends React.Component<Props> {
 		const {
 			currency,
 			selectionMap,
-			// @ts-expect-error TS(2339): Property 'inventory' does not exist on type 'Reado... Remove this comment to see the full error message
 			inventory,
 			tourGroupId: id,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing,
 		} = this.props;
 		const { paxValidation, paxAvailability, tourId } = inventory;
@@ -486,9 +486,10 @@ class TourPersonSelection extends React.Component<Props> {
 	};
 
 	render() {
-		const { finalProfilePersons } = this.props;
+		const { finalProfilePersons, inventory } = this.props;
+		const { tourId } = inventory;
 		return (
-			<TourPersonSelectionWrapper>
+			<TourPersonSelectionWrapper className={`pax-selection-${tourId}`}>
 				<CorePersonSelection>
 					{finalProfilePersons.map(this.renderProfile)}
 				</CorePersonSelection>

@@ -167,7 +167,7 @@ const sendAnalyticsEvent = (err: any) => {
 
 /* Show Animated Toast Message */
 // @ts-expect-error TS(7006): Parameter 'text' implicitly has an 'any' type.
-const show = (text, type, timeout = defaultTimeout) => {
+const show = (text, type, timeout = defaultTimeout, trackProps = {}) => {
 	if (isServer()) return;
 	// Render Component with Props.
 	if (toast) {
@@ -175,11 +175,13 @@ const show = (text, type, timeout = defaultTimeout) => {
 			trackEvent({
 				eventName: 'Error Viewed',
 				'Error Message': text,
+				...trackProps,
 			});
 		} else if (type === 'warning') {
 			trackEvent({
 				eventName: 'Warning Viewed',
 				'Warn Message': text,
+				...trackProps,
 			});
 		}
 		toast.displayToast(text, type, timeout);

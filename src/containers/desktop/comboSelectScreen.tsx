@@ -32,10 +32,11 @@ import {
 	getBreakupObject,
 	getCurrency,
 	getPricePayable,
+	validateComboPaxRatio,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
@@ -256,6 +257,25 @@ const ComboSelectScreen = ({
 				NOTIFY_TOAST_TYPES.ERROR,
 				5000,
 			);
+			return;
+		}
+
+		const validatedPaxRatio = validateComboPaxRatio(booking);
+		if (validatedPaxRatio) {
+			const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
+			notify.show(
+				strings.formatString(
+					strings.CP_PAX_RATIO_VALIDATION_TEXT,
+					minPax + delta,
+				),
+				NOTIFY_TOAST_TYPES.ERROR,
+				10000,
+				{ minPax, maxPax },
+			);
+			document.querySelector(`.pax-selection-${tourId}`)?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'end',
+			});
 			return;
 		}
 

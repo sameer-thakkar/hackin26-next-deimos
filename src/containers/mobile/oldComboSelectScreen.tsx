@@ -208,8 +208,10 @@ const ComboSelectScreen = ({
 					id={id}
 					tourId={tourId}
 					pricing={pricing}
+					booking={booking}
 					selectionState={getTourSelectionState(booking, tourId)}
 					isLastStep={tourIds.length === currentStep}
+					tourIds={tourIds}
 					currentStep={currentStep}
 					jumpToStep={jumpToStep}
 					currentSubstep={currentSubstep}

@@ -18,6 +18,7 @@ import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
+import { validateComboPaxRatio } from 'Utils/breakupUtils';
 import { formatTime } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -116,9 +117,11 @@ type Props = {
 	id: string;
 	tourId: string;
 	pricing: any;
+	booking: any;
 	selectionState: any;
 	isLastStep: boolean;
 	currentStep: number;
+	tourIds: any[];
 	jumpToStep: (...args: any[]) => any;
 	currentSubstep: string;
 	jumpToSubstep: (...args: any[]) => any;
@@ -136,6 +139,8 @@ const TourDetailsSelection = ({
 	currentSubstep,
 	jumpToSubstep,
 	paxSelectionInfo,
+	booking,
+	tourIds,
 }: Props) => {
 	const activeTab = React.useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
@@ -246,6 +251,21 @@ const TourDetailsSelection = ({
 					false,
 					false,
 				);
+				const validatedPaxRatio = validateComboPaxRatio(booking);
+				if (validatedPaxRatio) {
+					const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
+					notify.show(
+						strings.formatString(
+							strings.CP_PAX_RATIO_VALIDATION_TEXT,
+							minPax + delta,
+						),
+						NOTIFY_TOAST_TYPES.ERROR,
+						10000,
+						{ minPax, maxPax },
+					);
+					jumpToStep(tourIds.indexOf(parseInt(tourId)) + 1);
+					return;
+				}
 				const { lang } = Router.query;
 				const url = window?.location.href || Router.asPath;
 				const query = getQueryObjectFromUrl(url);
