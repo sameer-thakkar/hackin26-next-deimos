@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import cookies from 'nookies';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -18,9 +16,7 @@ import {
 import {
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
-	HSID_DEFAULT_VALUE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -56,27 +52,10 @@ const CommonHeader = (props: any) => {
 		setFetchNearbyCities,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const cookie = cookies.get();
-	const hsid = cookie['h-sid'];
 	const { lang = 'en' } = query;
-	const [isRedesignedExperiment, setIsRedesignedExperiment] = useState(false);
-
-	useEffect(() => {
-		if (hsid?.length && hsid !== HSID_DEFAULT_VALUE) {
-			const useRedesignedExperience =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.EXPERIENCE_PAGE_REDESIGN,
-					hsid,
-					true,
-				) === VARIANTS.SHOW_NEW_EXPERIENCE_PAGE_DESIGN;
-
-			setIsRedesignedExperiment(useRedesignedExperience);
-		}
-	}, [hsid]);
 
 	const isHomePage = isHomePageUrl(location.pathname);
-	const isExperiencePage =
-		isExperiencePageUrl(location.pathname) && isRedesignedExperiment;
+	const isExperiencePage = isExperiencePageUrl(location.pathname);
 
 	const [transparentBar, setTransparentBar] = useState(
 		isHomePage || isExperiencePage,

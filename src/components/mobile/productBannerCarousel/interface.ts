@@ -19,7 +19,7 @@ export interface IProductBanner {
 	videoUrl?: string;
 	reviews?: Review[];
 	onSwipe: (e: SwiperSlideChangedCbProps) => void;
-	onGalleryOpen: () => void;
+	onGalleryOpen?: () => void;
 	onGalleryChange: (galleryType: GalleryType) => void;
 	onGalleryMediaClick: (galleryType: GalleryType, isVideo: boolean) => void;
 }

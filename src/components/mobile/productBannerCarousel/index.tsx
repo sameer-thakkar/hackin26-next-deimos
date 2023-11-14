@@ -88,7 +88,7 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 
 	const onBannerClick = () => {
 		setGalleryOpen(true);
-		onGalleryOpen();
+		onGalleryOpen?.();
 		onGalleryChange('Headout Gallery');
 	};
 
