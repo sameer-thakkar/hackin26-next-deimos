@@ -78,13 +78,17 @@ export const BasicCalendarMobile = ({
 										month.date(day).format('YYYY-MM-DD') ===
 											date;
 
+									const qaMarker = day
+										? `calendar-day${
+												isDayBeforeToday
+													? '-disabled'
+													: ''
+										  }-${day}`
+										: '';
+
 									return (
 										<StyledDay
-											data-qa-marker={`calendar-day${
-												isDayBeforeToday
-													? '-unavailable'
-													: ''
-											}`}
+											data-qa-marker={qaMarker}
 											key={i}
 											onClick={() =>
 												handleDateClick(day, month)

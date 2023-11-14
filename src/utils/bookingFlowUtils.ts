@@ -691,7 +691,8 @@ export const getDesktopFlowStage = (
 	validSelectionInfo: any,
 	booking: any,
 ) => {
-	const { date, time, tourId, isPaxOnSelectPage } = validSelectionInfo;
+	const { date, time, tourId, isPaxOnSelectPage, airportTransferQuoteId } =
+		validSelectionInfo;
 	const { selectedDate } = booking;
 	const { flowType } = product;
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
@@ -705,7 +706,8 @@ export const getDesktopFlowStage = (
 			tourId &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 			!isPaxOnSelectPage) ||
-		(isOpenDatedProduct && !hasMultipleAvailableVariants(product))
+		(isOpenDatedProduct && !hasMultipleAvailableVariants(product)) ||
+		(isAirportTransfer && airportTransferQuoteId)
 	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {

@@ -91,6 +91,7 @@ import { fetchReviewsByTgid } from 'Thunks/review';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
 	resetBookingStore,
+	setAirportTransfersBookingQuoteId,
 	setBookingDate,
 	setBookingPeople,
 	setBookingSlot,
@@ -438,7 +439,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							variantId: variantFromUrl,
 						}),
 					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
-					...(dateFromUrl && !isOpenDated && !isAirportTransferFlow
+					...(dateFromUrl && !isOpenDated
 						? { ...dateRange, selectedDate: dateFromUrl }
 						: null),
 					lang: lang,
@@ -558,6 +559,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 	const isCombo = isComboVariant(pricing, variantId);
 
+	let airportTransferQuoteId: string | null = null;
+	// Airport transfer Checkout flow
+	if (isAirportTransferFlow) {
+		airportTransferQuoteId = query[
+			QUERY_PARAM.AIRPORT_TRANSFER_QUOTE_ID
+		] as string;
+
+		await store.dispatch(
+			setAirportTransfersBookingQuoteId({
+				id,
+				quoteId: airportTransferQuoteId,
+			}),
+		);
+	}
+
 	if (isAirportTransferFlow) {
 		const parsedStateFromQuery = parseQueryParams(location.search);
 
@@ -575,6 +591,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			parsedStateFromQuery.pickupTime
 		) {
 			onDateChange({ id, date: parsedStateFromQuery.pickupDate });
+			onTimeChange({ id, time: parsedStateFromQuery.pickupTime });
 			onSetBookingSlot({
 				id,
 				tourId: tourId,
@@ -1309,6 +1326,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				lang: lang,
 				variantId,
 				isPaxOnSelectPage,
+				airportTransferQuoteId,
 			},
 			product,
 			deviceType,

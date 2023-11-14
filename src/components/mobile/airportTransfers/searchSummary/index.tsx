@@ -68,6 +68,7 @@ export const SearchSummary = ({
 			<button
 				className='edit'
 				onClick={() => setShowResultsScreen(false)}
+				data-qa-marker='edit-search-button'
 			>
 				<PurpleEditPenSVG />
 				Edit

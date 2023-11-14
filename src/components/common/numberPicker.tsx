@@ -56,6 +56,7 @@ class NumberPicker extends React.Component<Props> {
 			<div className='core-number-picker'>
 				<button
 					className={`action-handle`}
+					data-qa-marker='decrement-button'
 					onClick={this.onDecrement}
 					disabled={value <= minValue}
 					aria-disabled={value <= minValue}
@@ -65,6 +66,7 @@ class NumberPicker extends React.Component<Props> {
 				</button>
 				<p className='value'>{value}</p>
 				<button
+					data-qa-marker='increment-button'
 					className={`action-handle`}
 					onClick={this.onIncrement}
 					aria-label='Increase value'

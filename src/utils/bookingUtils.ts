@@ -451,6 +451,7 @@ export const getSelectedInventory = (pricing: any, booking: any) => {
 		selectedDate: date,
 		selectedTime: time,
 	} = booking;
+
 	return getAvailableInventory({ date, time, tourId }, pricing);
 };
 

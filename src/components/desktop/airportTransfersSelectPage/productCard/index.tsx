@@ -14,9 +14,9 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
-import { getRandomNumberBetween } from 'Utils/airportTransfers';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
+import { getRandomNumberBetween } from 'Utils/gen';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan.svg';
@@ -153,6 +153,7 @@ export const SelectPageProductCard = ({
 					isLoading={false}
 					color='purps'
 					variant='primary'
+					data-qa-marker='select-button'
 				/>
 			</PriceAndCTASection>
 		</StyledProductCardContainer>

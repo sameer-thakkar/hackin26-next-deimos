@@ -53,7 +53,7 @@ const AirportTransfersSelectScreenDesktop = () => {
 
 	const [hasSearchedOnce, setHasSearchedOnce] = useState(false);
 
-	useSyncStateToRoute(isSearchFormComplete(state), state);
+	useSyncStateToRoute(state);
 
 	// Search on mount if the form is complete
 	useEffect(() => {

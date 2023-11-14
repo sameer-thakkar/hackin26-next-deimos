@@ -25,10 +25,10 @@ import { StarFullSvg } from 'Assets/svg/star';
 import { TickMarkSvg } from 'Assets/svg/tickMark';
 
 import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
-import { getRandomNumberBetween } from 'Utils/airportTransfers';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
+import { getRandomNumberBetween } from 'Utils/gen';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { MWEB_BOTTOM_SHEET_HEIGHT_PERCENT } from 'Constants/airportTransfers';
@@ -178,6 +178,7 @@ export const SelectPageProductCardMobile = ({
 				</PricingSection>
 
 				<Button
+					data-qa-marker='select-button'
 					onClick={handleSelectButtonClick}
 					size='medium'
 					text={'Select'}
@@ -224,6 +225,7 @@ export const SelectPageProductCardMobile = ({
 							color='purps'
 							variant='primary'
 							className='button'
+							data-qa-marker='proceed-button'
 						/>
 					</PricingSection>
 				</SlideUpPopup>

@@ -225,6 +225,7 @@ const SlideUpPopup = ({
 							onClick={() =>
 								closeClickEvent(MODAL_CLOSE_REASON.CLOSE_BUTTON)
 							}
+							data-qa-marker='mobile-popup-close-button'
 						>
 							<CloseMin />
 						</div>

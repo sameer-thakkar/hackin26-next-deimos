@@ -15,6 +15,7 @@ import { UserIcon } from 'Assets/svg/bookingPage';
 import { Calendar } from 'Assets/svg/checkout/Calendar';
 import { Edit } from 'Assets/svg/checkout/Edit';
 
+import { useSyncStateToRoute } from 'Hooks/airportTransfers/useSyncStateToRoute';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -28,6 +29,10 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const AirportTransferSelectionInfo = () => {
+	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
+		state => state.airportTransfersBookingDataStore,
+	);
+
 	const {
 		pickupDate,
 		pickupTime,
@@ -35,9 +40,7 @@ export const AirportTransferSelectionInfo = () => {
 		airportData,
 		locationData,
 		transferType,
-	} = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
-		state => state.airportTransfersBookingDataStore,
-	);
+	} = state;
 
 	const { dateTimeString, from, to, paxSelectionText } = formatData({
 		date: pickupDate,
@@ -94,6 +97,8 @@ export const AirportTransferSelectionInfo = () => {
 			});
 	}, [quoteId, vehicleCategory]);
 
+	useSyncStateToRoute(state);
+
 	const vehicleName = capitalizeFirstLetter(
 		vehicleCategory?.split('_').join(' '),
 	);
@@ -103,26 +108,36 @@ export const AirportTransferSelectionInfo = () => {
 			<StyledVehicleName> {vehicleName}</StyledVehicleName>
 
 			<InfoRow
+				icon={<Calendar aria-label='date and time' />}
+				text={dateTimeString}
+				onEditClick={handleEdit}
+				type='date and time'
+			/>
+			<InfoRow
 				icon={<CircleSVG />}
 				text={from}
 				onEditClick={handleEdit}
+				type='from location'
 			/>
 			<DashedLine />
 			<InfoRow
 				icon={<LocationIcon className='location-icon' />}
 				text={to}
 				onEditClick={handleEdit}
+				type='to location'
 			/>
 
 			<InfoRow
 				icon={<Calendar aria-label='date and time' />}
 				text={dateTimeString}
 				onEditClick={handleEdit}
+				type='date and time'
 			/>
 			<InfoRow
 				icon={<UserIcon />}
 				text={paxSelectionText}
 				onEditClick={handleEdit}
+				type='pax and luggage'
 			/>
 		</StyledContainer>
 	);
@@ -142,18 +157,23 @@ const InfoRow = ({
 	icon,
 	text,
 	onEditClick,
+	type,
 }: {
 	icon: React.ReactNode;
 	text: string;
 	onEditClick: () => void;
+	type: string;
 }) => {
 	return (
 		<StyledRowContainer>
 			{icon}
 			<span>{text}</span>
 
-			<EditLink onClick={onEditClick}>
-				<Edit aria-label={`edit ${text}`} />
+			<EditLink
+				onClick={onEditClick}
+				data-qa-marker={`edit-button-${type}`}
+			>
+				<Edit aria-label={`edit ${type}`} />
 			</EditLink>
 		</StyledRowContainer>
 	);

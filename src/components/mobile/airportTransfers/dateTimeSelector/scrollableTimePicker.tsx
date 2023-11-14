@@ -128,6 +128,9 @@ export const ScrollableTimePicker = ({
 							}`}
 							key={index}
 							data-index={index + 1}
+							data-qa-marker={`hour-${index + 1}${
+								index + 1 === centerHourIndex ? '-selected' : ''
+							}`}
 						>
 							{index + 1 < 10 ? `0${index + 1}` : index + 1}
 						</li>
@@ -146,6 +149,9 @@ export const ScrollableTimePicker = ({
 							}`}
 							key={index}
 							data-index={index}
+							data-qa-marker={`minute-${index}${
+								index === centerMinuteIndex ? '-selected' : ''
+							}`}
 						>
 							{index * 15 < 10 ? `0${index}` : index * 15}
 						</li>
@@ -164,6 +170,9 @@ export const ScrollableTimePicker = ({
 							}`}
 							key={index}
 							data-index={index}
+							data-qa-marker={`am-pm-${index}${
+								index === centerAmPmIndex ? '-selected' : ''
+							}`}
 						>
 							{item}
 						</li>

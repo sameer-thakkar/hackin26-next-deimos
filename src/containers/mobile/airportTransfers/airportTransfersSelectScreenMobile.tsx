@@ -39,7 +39,7 @@ const AirportTransfersSelectScreenMobile = () => {
 	const { searchResults, onSearch: handleSearch } =
 		useFetchTransferQuotes(state);
 
-	useSyncStateToRoute(isSearchFormComplete(state), state);
+	useSyncStateToRoute(state);
 
 	const toggleShowSearchResultsScreen = (show: boolean) => {
 		router.push(

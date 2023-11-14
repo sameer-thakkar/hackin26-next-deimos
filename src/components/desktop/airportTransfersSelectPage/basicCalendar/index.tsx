@@ -133,11 +133,15 @@ export const BasicCalendar = forwardRef<
 						!!day &&
 						currentMonth.date(day).isBefore(dayjs(), 'day');
 
+					const qaMarker = day
+						? `calendar-day${
+								isBeforeToday ? '-disabled' : ''
+						  }-${day}`
+						: '';
+
 					return (
 						<Day
-							data-qa-marker={`calendar-day${
-								isBeforeToday ? '-disabled' : ''
-							}-${index}`}
+							data-qa-marker={qaMarker}
 							key={index}
 							onClick={() => handleDateClick(day)}
 							$isSelected={

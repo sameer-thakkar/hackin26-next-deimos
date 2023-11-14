@@ -1,9 +1,10 @@
 import { useRouter } from 'next/router';
 
+import { isSearchFormComplete } from 'Utils/airportTransfers';
+
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 export const useSyncStateToRoute = (
-	isSearchFormComplete: boolean,
 	state: TAirportTransfersSearchFormState,
 ) => {
 	const router = useRouter();
@@ -11,8 +12,10 @@ export const useSyncStateToRoute = (
 	const { pickupDate, pickupTime, paxAndLuggage, locationData } =
 		router.query;
 
+	const isSearchStateComplete = isSearchFormComplete(state);
+
 	if (
-		isSearchFormComplete &&
+		isSearchStateComplete &&
 		!(pickupDate && pickupTime && paxAndLuggage && locationData)
 	) {
 		router.push(

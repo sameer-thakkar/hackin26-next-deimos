@@ -694,3 +694,17 @@ export const createSanitisedIdentifer = (str: string) =>
 
 export const generateFilterKey = (...ids: Array<string | number>) =>
 	ids.join('-');
+
+export function getRandomNumberBetween(from: number, to: number): number {
+	if (from > to) {
+		[from, to] = [to, from];
+	}
+	const result = Math.random() * (to - from) + from;
+
+	// Check if either of the input values is decimal
+	// and round the result to 1 decimal place if true
+	if (!Number.isInteger(from) || !Number.isInteger(to)) {
+		return Math.round(result * 10) / 10;
+	}
+	return result;
+}
