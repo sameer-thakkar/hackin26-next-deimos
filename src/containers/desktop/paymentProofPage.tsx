@@ -259,7 +259,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 		creationDate: dayjs(
 			booking?.bookingResponse?.bookings[0]?.creationDateTime,
 		).format('MMM Do, YYYY'),
-		currency: booking?.bookingResponse?.pricePayableClientCurrencySymbol,
+		currency: booking?.bookingResponse?.pricePayableCurrencySymbol,
 		bookings: booking?.bookingResponse?.bookings,
 		totalPrice: booking?.bookingResponse?.pricePayable,
 	};
