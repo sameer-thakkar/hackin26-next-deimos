@@ -13,6 +13,7 @@ import {
 import Conditional from 'Components/common/conditional';
 
 import {
+	getComboSelectedTourVendorId,
 	getGuestList,
 	getTourSelectionState,
 	getTourUserFields,
@@ -83,8 +84,10 @@ const CustomTourFields = ({
 	setUserDetails,
 	tourId,
 	forceValidate,
+	pricing,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
+	const vendorId = getComboSelectedTourVendorId({ booking, tourId, pricing });
 
 	if (!userFields) return null;
 
@@ -138,9 +141,18 @@ const CustomTourFields = ({
 			const values = field?.tourUserCustomFieldEnumValues;
 			let selectedIndex = null;
 
-			const formattedValues = values.map((valueObject: any) => {
+			const formattedValues = values?.filter((valueObject: any) => {
+				if (
+					vendorId &&
+					valueObject.vendorId &&
+					valueObject.vendorId !== vendorId
+				) {
+					return null;
+				}
+
 				const rawValue = valueObject;
 				rawValue.label = rawValue.value;
+
 				return rawValue;
 			});
 

@@ -36,13 +36,13 @@ const formatUserFields = (userFields: any) =>
 			name: field.type.name,
 			// ENUM values
 			tourUserCustomFieldEnumValues:
-				field.tourUserCustomField.tourUserCustomFieldEnumValues,
+				field.tourUserCustomField?.tourUserCustomFieldEnumValues,
 		};
 
 		// displayName, dataType
 		if (field.type.name === FIELD_NAME.CUSTOM) {
-			(fieldStruct as any).displayName = field.tourUserCustomField.name;
-			(fieldStruct as any).dataType = field.tourUserCustomField.type;
+			(fieldStruct as any).displayName = field.tourUserCustomField?.name;
+			(fieldStruct as any).dataType = field.tourUserCustomField?.type;
 			(fieldStruct as any).customFieldType = (
 				fieldStruct as any
 			).dataType;
@@ -159,7 +159,7 @@ const createPricingFromJson = (
 	let inventoryMapList = accumulatedAvailabilities;
 	if (hasComboVariants) {
 		inventoryMapList = accumulatedAvailabilities.filter((inv: any) =>
-			tourIds.includes((inv as any)?.tourId),
+			tourIds.includes(inv?.tourId),
 		);
 	}
 	const inventoryMapByDate = groupBy(inventoryMapList, 'startDate');

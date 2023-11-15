@@ -29,10 +29,12 @@ import {
 } from 'Utils/analytics';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import {
+	getComboSelectedTourVendorId,
 	getCommonTourUserFields,
 	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
+	getSelectedInventory,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
@@ -108,26 +110,21 @@ const Form = styled.form`
 	z-index: 2;
 `;
 
-type CustomFieldsState = any;
-
-class CustomFields extends React.Component<{}, CustomFieldsState> {
+class CustomFields extends React.Component<any, any> {
 	state = {
 		email: { value: null },
 		verifyEmail: { value: null },
 	};
 
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 		const { user } = this.props;
 		if (user) {
 			this.autofillFields();
 		}
 	}
 
-	componentDidUpdate(prevProps: {}) {
-		// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
+	componentDidUpdate(prevProps: any = {}) {
 		const { user, booking } = this.props;
-		// @ts-expect-error TS(2339): Property 'booking' does not exist on type '{}'.
 		const { booking: prevBooking } = prevProps;
 		let userFields;
 		let prevUserFields;
@@ -149,8 +146,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		const name = getNameFromUserFields({ userFields });
 		const prevName = getNameFromUserFields({ userFields: prevUserFields });
 		if (user) {
-			// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-			this.autofillFields(this.props);
+			this.autofillFields();
 		} else if (email && email !== prevEmail) {
 			identifyGuestUser({ email });
 		}
@@ -161,11 +157,8 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 	autofillFieldsForNonComboFlow = () => {
 		const {
-			// @ts-expect-error TS(2339): Property 'onSetUserDetails' does not exist on type... Remove this comment to see the full error message
 			onSetUserDetails,
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking: { userFields, id },
-			// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 			user: { name, email },
 		} = this.props;
 		if (userFields) {
@@ -204,15 +197,10 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 	autofillFieldsForComboFlow = () => {
 		const {
-			// @ts-expect-error TS(2339): Property 'onSetTourUserDetails' does not exist on ... Remove this comment to see the full error message
 			onSetTourUserDetails,
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing: { tourIds },
-			// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
 			product: { id },
-			// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 			user: { name, email },
 		} = this.props;
 		const userFieldsList = tourIds.map(
@@ -254,23 +242,22 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 	);
 
 	handleBlurForNonComboFlow = ({
-		// @ts-expect-error TS(7031): Binding element 'index' implicitly has an 'any' ty... Remove this comment to see the full error message
 		index,
-		// @ts-expect-error TS(7031): Binding element 'customerIndex' implicitly has an ... Remove this comment to see the full error message
 		customerIndex,
-		// @ts-expect-error TS(7031): Binding element 'value' implicitly has an 'any' ty... Remove this comment to see the full error message
 		value,
-		// @ts-expect-error TS(7031): Binding element 'countryCode' implicitly has an 'a... Remove this comment to see the full error message
 		countryCode,
+	}: {
+		index: number;
+		customerIndex: number;
+		value: any;
+		countryCode: string;
 	}) => {
 		const {
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking: { id, userFields },
-			// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 			user,
-			// @ts-expect-error TS(2339): Property 'onSetUserDetails' does not exist on type... Remove this comment to see the full error message
 			onSetUserDetails,
 		} = this.props;
+
 		let newUserFields = cloneDeep(userFields);
 		if (this.isPhoneField(customerIndex, index)) {
 			newUserFields[customerIndex][index].value = `+${value.replace(
@@ -293,16 +280,21 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		}
 	};
 
-	// @ts-expect-error TS(7031): Binding element 'index' implicitly has an 'any' ty... Remove this comment to see the full error message
-	handleBlurForComboFlow = ({ index, customerIndex, value, countryCode }) => {
+	handleBlurForComboFlow = ({
+		index,
+		customerIndex,
+		value,
+		countryCode,
+	}: {
+		index: number;
+		customerIndex: number;
+		value: any;
+		countryCode: string;
+	}) => {
 		const {
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing: { tourIds },
-			// @ts-expect-error TS(2339): Property 'user' does not exist on type 'Readonly<{... Remove this comment to see the full error message
 			user,
-			// @ts-expect-error TS(2339): Property 'onSetTourUserDetails' does not exist on ... Remove this comment to see the full error message
 			onSetTourUserDetails,
 		} = this.props;
 		const { id } = booking;
@@ -345,7 +337,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		: this.autofillFieldsForNonComboFlow;
 
 	isEmailField = (customerIndex: any, userFieldIndex: any) => {
-		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { booking } = this.props;
 		let userFields;
 		if (this.isCombo) {
@@ -358,7 +349,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 	};
 
 	isPhoneField = (customerIndex: any, userFieldIndex: any) => {
-		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { booking } = this.props;
 		let userFields;
 		if (this.isCombo) {
@@ -372,23 +362,31 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 	getFieldHTML = (field: any, index: any, customerIndex: any) => {
 		const {
-			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type 'R... Remove this comment to see the full error message
 			forceValidate,
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking,
-			// @ts-expect-error TS(2339): Property 'onSetUserDetails' does not exist on type... Remove this comment to see the full error message
 			onSetUserDetails,
-			// @ts-expect-error TS(2339): Property 'userGeoLocation' does not exist on type ... Remove this comment to see the full error message
 			userGeoLocation,
+			pricing,
 		} = this.props;
 		const { userCountryCode } = userGeoLocation;
-		// @ts-expect-error TS(7034): Variable 'userFields' implicitly has type 'any' in... Remove this comment to see the full error message
-		let userFields;
+
+		let userFields: any, vendorId: string;
+
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
+			const tourId = userFields?.[0]?.[0]?.tourId;
+
+			vendorId = getComboSelectedTourVendorId({
+				booking,
+				tourId,
+				pricing,
+			});
 		} else {
 			userFields = booking?.userFields;
+			const inventory = getSelectedInventory(pricing, booking) ?? {};
+			vendorId = inventory.vendorId;
 		}
+
 		const { id } = booking;
 		const {
 			displayName,
@@ -436,7 +434,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 					: null;
 			} else if (name === FIELD_NAME.PHONE) {
 				const { value, countryDialCode, unFormattedValue } =
-					// @ts-expect-error TS(7005): Variable 'userFields' implicitly has an 'any' type... Remove this comment to see the full error message
 					userFields?.['0']?.['1'] || {};
 				const isValid = validateFunction({
 					value: unFormattedValue,
@@ -473,7 +470,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			}
 			const { phoneNumber, countryDialCode } = inputValue;
 			if (countryDialCode) {
-				// @ts-expect-error TS(7005): Variable 'userFields' implicitly has an 'any' type... Remove this comment to see the full error message
 				const newUserField = cloneDeep(userFields);
 				newUserField[0][1].countryDialCode = countryDialCode;
 				onSetUserDetails(id, newUserField);
@@ -529,7 +525,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				</ContainerItem>
 			);
 		} else if (name === FIELD_NAME.PHONE) {
-			// @ts-expect-error TS(2339): Property 'userGeoLocation' does not exist on type ... Remove this comment to see the full error message
 			const { userGeoLocation, currentCountryCode = '' } = this.props;
 			const { userCountryCode } = userGeoLocation;
 			const defaultCountry = userCountryCode
@@ -592,9 +587,18 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			const values = field?.tourUserCustomFieldEnumValues;
 			let selectedIndex = null;
 
-			const formattedValues = values.map((valueObject: any) => {
+			const formattedValues = values?.filter((valueObject: any) => {
+				if (
+					vendorId &&
+					valueObject.vendorId &&
+					valueObject.vendorId !== vendorId
+				) {
+					return null;
+				}
+
 				const rawValue = valueObject;
 				rawValue.label = rawValue.value;
+
 				return rawValue;
 			});
 
@@ -881,9 +885,9 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 	};
 
 	getPrimaryCustomerFieldsForm = () => {
-		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { booking } = this.props;
 		let userFields;
+
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
@@ -892,6 +896,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		const primaryCustomerFormData = userFields?.[0].map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
+
 		return (
 			<CustomFieldsWrapper>
 				<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
@@ -908,34 +913,25 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const {
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
-			booking,
-			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type 'R... Remove this comment to see the full error message
-			forceValidate,
-			// @ts-expect-error TS(2339): Property 'onSetTourUserDetails' does not exist on ... Remove this comment to see the full error message
-			onSetTourUserDetails,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
-			pricing: { tourIds },
-		} = this.props;
-		let userFields;
+		const { booking, forceValidate, onSetTourUserDetails, pricing } =
+			this.props;
+		let userFields: any;
 
 		if (this.isCombo) {
 			return (
 				<>
-					{tourIds.map((tourId: any) => (
+					{pricing?.tourIds.map((tourId: any) => (
 						<CustomTourFields
 							tourId={tourId}
 							key={tourId}
 							forceValidate={forceValidate}
 							booking={booking}
 							setUserDetails={onSetTourUserDetails}
+							pricing={pricing}
 						/>
 					))}
 				</>
 			);
-		} else {
-			userFields = booking?.userFields;
 		}
 
 		const { selectionMap, groupSize } = booking;
@@ -994,7 +990,6 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 	};
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { booking, addBottomSpacing = false } = this.props;
 		let userFields;
 		if (this.isCombo) {

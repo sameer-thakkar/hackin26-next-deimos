@@ -683,7 +683,7 @@ export const getBookingDetails = ({
 	const airportTransferQuoteId = airportTransfers?.quoteId;
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
-			getClarityUrl() || ''
+			getClarityUrl() ?? ''
 		} ${comment}`,
 		inventoryDate: selectedDate,
 		tourGroupId: id,
@@ -757,7 +757,7 @@ export const getBreakupRequest = ({
 
 	const bookingDetails = {
 		comment: `${getSmartLookUrl() || ''} | ${
-			getClarityUrl() || ''
+			getClarityUrl() ?? ''
 		} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: time,
@@ -843,7 +843,7 @@ export const getAirportTransfersBreakupPayload = ({
 	const bookingDetails = {
 		airportTransferQuoteId: quoteId,
 		comment: `${getSmartLookUrl() || ''} | ${
-			getClarityUrl() || ''
+			getClarityUrl() ?? ''
 		} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: time,
@@ -958,7 +958,7 @@ export const getComboBreakupRequest = ({
 
 		return {
 			comment: `${getSmartLookUrl() || ''} | ${
-				getClarityUrl() || ''
+				getClarityUrl() ?? ''
 			} ${comment}`,
 			inventoryDate: selectedTourDate,
 			inventoryTime: time,
@@ -1040,7 +1040,7 @@ export const getVariantBookingRequest = ({
 
 			const bookingDetails = {
 				comment: `${getSmartLookUrl() || ''} | ${
-					getClarityUrl() || ''
+					getClarityUrl() ?? ''
 				} ${comment}`,
 				inventoryDate: selectedTourDate,
 				inventoryTime: time,
@@ -1644,4 +1644,22 @@ export const getTotalPriceWithCurrency = (seats: any, currency: any) => {
 	}
 
 	return { totalPrice, scratchPrice };
+};
+
+export const getComboSelectedTourVendorId = ({
+	booking,
+	tourId,
+	pricing,
+}: {
+	booking: any;
+	tourId: string;
+	pricing: any;
+}) => {
+	const { selectedDate: date, selectedTime: time } =
+		getTourSelectionState(booking, tourId) ?? {};
+
+	const inventory =
+		getAvailableInventory({ date, time, tourId }, pricing) ?? {};
+
+	return inventory.vendorId;
 };
