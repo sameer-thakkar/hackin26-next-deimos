@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -6,7 +6,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { truncateNumber } from 'Utils/gen';
-import { getRatingColor, getSuffixNameFromTag } from 'Utils/productUtils';
+import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -36,7 +36,7 @@ const ProductBannerContent = ({
 	const suffixProductName = getSuffixNameFromTag(allTags);
 	const productRatingRef = useRef<HTMLButtonElement | null>(null);
 
-	const ratingColor = () => getRatingColor(colors, averageRating);
+	// const ratingColor = () => getRatingColor(colors, averageRating);
 
 	const onRatingClick = useCallback(() => {
 		trackWidgetClick();
@@ -70,7 +70,7 @@ const ProductBannerContent = ({
 				</Conditional>
 				<ProductRating
 					ref={productRatingRef}
-					$ratingColor={ratingColor()}
+					$ratingColor={colors.CANDY_1}
 					onClick={onRatingClick}
 					aria-label='Read product ratings'
 				>
@@ -78,7 +78,7 @@ const ProductBannerContent = ({
 						<StarFullSvg
 							width={16}
 							height={16}
-							color={ratingColor()}
+							color={colors.CANDY_1}
 						/>
 					</Conditional>
 

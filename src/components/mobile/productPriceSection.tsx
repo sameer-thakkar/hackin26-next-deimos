@@ -61,10 +61,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	return (
 		<div>
 			<OriginalPriceText>
-				<Conditional if={originalPrice > finalPrice}>
-					{`${strings.FROM} `}
-				</Conditional>
-
+				{`${strings.FROM} `}
 				<Conditional if={originalPrice > finalPrice}>
 					<span className='original-price'>
 						{formatPrice(originalPrice, currency)}
