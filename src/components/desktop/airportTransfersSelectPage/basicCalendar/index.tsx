@@ -135,7 +135,7 @@ export const BasicCalendar = forwardRef<
 
 					const qaMarker = day
 						? `calendar-day${
-								isBeforeToday ? '-disabled' : ''
+								isBeforeToday ? '-disabled' : '-available'
 						  }-${day}`
 						: '';
 

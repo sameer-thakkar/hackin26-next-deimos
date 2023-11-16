@@ -82,7 +82,7 @@ export const BasicCalendarMobile = ({
 										? `calendar-day${
 												isDayBeforeToday
 													? '-disabled'
-													: ''
+													: '-available'
 										  }-${day}`
 										: '';
 
