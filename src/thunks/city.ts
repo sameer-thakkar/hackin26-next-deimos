@@ -25,7 +25,7 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v2/city/list/?platform=${platformParam}`;
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 180)) return Promise.resolve();
 	dispatch(requestCities());
 
 	return fetch(url)

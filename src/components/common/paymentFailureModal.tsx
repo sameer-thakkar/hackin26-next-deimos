@@ -262,6 +262,7 @@ const PaymentFailureModal = ({
 						className='popup-drawer'
 						onClose={closeModal}
 						showCloseButton={!isPending}
+						takeContentHeight
 					>
 						{getModalContent()}
 					</SlideUpPopup>

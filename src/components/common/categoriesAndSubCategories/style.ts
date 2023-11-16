@@ -168,6 +168,8 @@ export const SubCategory = styled.a`
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		overflow: hidden;
+		//since the text-overflow is set to ellipsis and we want that underlined as well so using border instead of text-decoration
+		border-bottom: 0.1rem solid ${colors.GREY_DS.G2};
 	}
 
 	&:hover {
@@ -186,7 +188,6 @@ export const SubCategory = styled.a`
 
 		.subCategoryText {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-			border-bottom: 0.1rem solid ${colors.GREY_DS.G2};
 		}
 
 		&:hover {

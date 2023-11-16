@@ -1970,4 +1970,38 @@ export const DE = {
 	OCEANIA: 'Ozeanien',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Alle Städte weltweit entdecken',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Die besten Erlebnisse weltweit entdecken',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Vorstellungstermin wählen',
+			TIME_SELECTION_HEADER: 'Vorstellungszeit wählen',
+			PAX_SELECTION_HEADER: `Anzahl der Tickets`,
+			SEAT_SELECTION_HEADER: 'Sitzplatz wählen',
+		},
+		BUTTON_CONFIRM: 'Bestätigen',
+		BUTTON_PROCEED_TO_PAYMENT: 'Zur Bezahlung',
+		BUTTON_GET_SEATS: 'Plätze sichern',
+		BUTTON_CANCEL: 'Abbrechen',
+		BEST_AVAILABLE: 'Bestplatzbuchung',
+		PROCEED_WITH_SELECTION: 'Möchten Sie mit Ihrer Auswahl fortfahren?',
+		SLOT_UNAVAILABLE: 'Nicht verfügbar',
+		BEST_SEAT_DISCLAIMER:
+			'Sie wählen den Bereich und Preis – wir die besten verfügbaren Plätze. Zusammen gekaufte Tickets werden zusammen platziert.',
+		COUNTDOWN_TIMER_TEXT: 'Reservierungszeit:',
+		YOUR_SEATS: 'Ihre Plätze',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Plätze freigeben?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Wenn Sie Ihre Bestellung ändern, geben Sie Ihre derzeitigen Plätze auf. Diese Plätze werden dann für andere Kunden verfügbar gemacht.',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Freigeben',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Behalten',
+		TIMEOUT_HEADING: 'Die Zeit ist um!',
+		TIMEOUT_TEXT:
+			'Die Reservierungszeit ist abgelaufen und Ihre Plätze wurden freigegeben. Bitte wählen Sie erneut ein Datum und einen Bereich, um zur Kasse zu gehen.',
+		TIMEOUT_CTA_TEXT: 'Okay',
+		SOLDOUT_HEADING: 'Ausverkauft',
+		SOLDOUT_TEXT:
+			'Der gewählte Bereich ist ausverkauft. Zum Fortfahren wählen Sie bitte ein anderes Datum oder einen anderen Bereich. ',
+		SOLDOUT_CTA_TEXT: 'Okay',
+		LOADER_HEADING: 'Die besten Plätze werden ausgewählt!',
+		LOADER_TEXT: 'Diese Seite bitte nicht schließen oder aktualisieren.',
+	},
 };

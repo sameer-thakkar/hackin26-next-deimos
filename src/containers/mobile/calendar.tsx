@@ -35,6 +35,7 @@ const {
 
 const CalendarWrapperContainer = styled.div<{
 	isLtt?: boolean;
+	isSvg?: boolean;
 	isStaticPositioned?: boolean;
 	showOverlay?: boolean;
 	animateOpening?: boolean;
@@ -100,10 +101,7 @@ const CalendarWrapperContainer = styled.div<{
 			0px 2px 8px rgba(0, 0, 0, 0.1);
 	}
 
-	${({
-		// @ts-expect-error TS(2339): Property 'isSvg' does not exist on type 'Pick<Deta... Remove this comment to see the full error message
-		isSvg,
-	}) =>
+	${({ isSvg }) =>
 		isSvg &&
 		`
 		top: 5.6rem;
@@ -111,6 +109,7 @@ const CalendarWrapperContainer = styled.div<{
 		.calendar-wrapper {
 			top: 5.6rem;
 			height: calc(100% - 5.6rem);
+			max-height: none;
 			box-shadow: none;
 			border-radius: 0;
 			border: none;
@@ -592,7 +591,6 @@ const Calendar = ({
 	return (
 		<CalendarWrapperContainer
 			className={wrapperClass}
-			// @ts-expect-error TS(2769): No overload matches this call.
 			isSvg={isSvg}
 			isStaticPositioned={isStaticPositioned}
 			isLtt={isLtt}

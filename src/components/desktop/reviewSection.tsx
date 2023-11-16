@@ -244,13 +244,6 @@ const ReviewSection = ({
 			);
 
 			setExperimentVariant(ABTestingVariant);
-
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: ABTestingVariant,
-			});
 		}
 	}, [hsid]);
 

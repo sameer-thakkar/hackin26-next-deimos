@@ -1975,4 +1975,39 @@ export const PT = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubra todas as cidades do mundo ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubra as melhores coisas para fazer no mundo',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Quando você deseja ir?',
+			TIME_SELECTION_HEADER: 'Que hora você prefere?',
+			PAX_SELECTION_HEADER: 'Quantos ingressos?',
+			SEAT_SELECTION_HEADER: 'Onde gostaria de se sentar?',
+		},
+		BUTTON_CONFIRM: 'Confirmar',
+		BUTTON_PROCEED_TO_PAYMENT: 'Prosseguir para o pagamento',
+		BUTTON_GET_SEATS: 'Escolher assentos',
+		BUTTON_CANCEL: 'Cancelar',
+		BEST_AVAILABLE: 'Melhores disponíveis',
+		PROCEED_WITH_SELECTION:
+			'Você gostaria de prosseguir com a sua escolha?',
+		SLOT_UNAVAILABLE: 'Indisponível',
+		BEST_SEAT_DISCLAIMER:
+			'Você receberá os melhores assentos disponíveis para a seção e o preço selecionados nesta etapa. Ingressos comprados juntos serão acomodados juntos.',
+		COUNTDOWN_TIMER_TEXT: 'Estamos guardando seus assentos para',
+		YOUR_SEATS: 'Seus assentos',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Liberar assentos?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Se você modificar seu pedido, os assentos que foram guardados para você serão liberados para outros clientes.',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Liberar',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Manter',
+		TIMEOUT_HEADING: 'Seu tempo acabou!',
+		TIMEOUT_TEXT:
+			'O tempo máximo para guardar assentos foi atingido e seus assentos foram liberados. Selecione uma data e uma seção novamente para continuar a compra.',
+		TIMEOUT_CTA_TEXT: 'Ok',
+		SOLDOUT_HEADING: 'Esgotado',
+		SOLDOUT_TEXT:
+			'A seção escolhida está esgotada, selecione outra data ou seção para continuar. ',
+		SOLDOUT_CTA_TEXT: 'Ok',
+		LOADER_HEADING: 'Escolhendo os melhores assentos!',
+		LOADER_TEXT: 'Por favor, não feche nem atualize esta página.',
+	},
 };

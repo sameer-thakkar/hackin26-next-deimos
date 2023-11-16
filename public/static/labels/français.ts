@@ -1999,4 +1999,38 @@ export const FR = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Découvrez toutes les villes du monde ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Découvrez les meilleures choses à faire à travers le monde',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Quand voulez-vous y aller ?',
+			TIME_SELECTION_HEADER: 'Quelle heure préférez-vous?',
+			PAX_SELECTION_HEADER: 'Combien de billets ?',
+			SEAT_SELECTION_HEADER: 'Où voulez-vous vous asseoir ?',
+		},
+		BUTTON_CONFIRM: 'Confirmer',
+		BUTTON_PROCEED_TO_PAYMENT: 'Procéder au paiement',
+		BUTTON_GET_SEATS: 'Obtenir des sièges',
+		BUTTON_CANCEL: 'Annuler',
+		BEST_AVAILABLE: 'Meilleure disponibilité',
+		PROCEED_WITH_SELECTION: 'Souhaitez-vous poursuivre avec votre choix?',
+		SLOT_UNAVAILABLE: 'Non disponible',
+		BEST_SEAT_DISCLAIMER:
+			'Vous recevrez les meilleurs sièges disponibles pour la section et le prix sélectionnés dans cette étape. Les billets achetés ensemble seront placés ensemble.',
+		COUNTDOWN_TIMER_TEXT: 'Nous gardons vos sièges pendant',
+		YOUR_SEATS: 'Vos sièges',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Vous changer de siège ?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			"En modifiant votre sélection, vous libérez les sièges que vous occupiez déjà. Ces sièges seront proposés à d'autres personnes.",
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Libérer les sièges',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Garder les sièges',
+		TIMEOUT_HEADING: ' Temps écoulé ! ',
+		TIMEOUT_TEXT:
+			'Le délai pour garder vos sièges a expiré et ils ont été libérés. Veuillez à nouveau sélectionner une date et une section pour procéder au paiement.',
+		TIMEOUT_CTA_TEXT: 'OK',
+		SOLDOUT_HEADING: 'Complet',
+		SOLDOUT_TEXT:
+			'La section que vous avez choisie est complète, veuillez sélectionner une autre date ou une autre section et continuer. ',
+		SOLDOUT_CTA_TEXT: 'OK',
+		LOADER_HEADING: 'Nous choisissons les meilleures places !',
+		LOADER_TEXT: 'Veuillez ne pas fermer ou actualiser cette page.',
+	},
 };

@@ -39,9 +39,12 @@ const DateTimeDetails = ({
 	const lang = useSelector(getCurrentLanguageCode);
 
 	const { selectedDate, selectedTime } = booking ?? {};
+
+	const outputFormat = lang === 'de' ? 'DD.MM.YYYY' : 'll';
 	const dateDetails = selectedDate
-		? getHumanReadableDate(selectedDate, lang, 'll')
+		? getHumanReadableDate(selectedDate, lang, outputFormat)
 		: '';
+
 	const isTwoPartShow = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
 	const partTwoTime = selectedTime ? hpPartTwoTime(selectedTime) : '';
 	const partTwoTimeDetails = partTwoTime

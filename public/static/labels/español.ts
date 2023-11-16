@@ -2013,4 +2013,38 @@ export const ES = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubre las mejores cosas que hacer en el mundo',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Seleccionar fecha',
+			TIME_SELECTION_HEADER: 'Seleccionar hora',
+			PAX_SELECTION_HEADER: `Número de entradas`,
+			SEAT_SELECTION_HEADER: 'Seleccionar asiento',
+		},
+		BUTTON_CONFIRM: 'Confirmar',
+		BUTTON_PROCEED_TO_PAYMENT: 'Continuar para pagar',
+		BUTTON_GET_SEATS: 'Escoger asientos',
+		BUTTON_CANCEL: 'Cancelar',
+		BEST_AVAILABLE: 'Mejores asientos disponibles',
+		PROCEED_WITH_SELECTION: '¿Deseas continuar con tu elección?',
+		SLOT_UNAVAILABLE: 'No disponible',
+		BEST_SEAT_DISCLAIMER:
+			'Recibirás los mejores asientos disponibles para la sección y el precio seleccionados en este paso. Si reservas varias entradas, se te asignarán asientos cercanos.',
+		COUNTDOWN_TIMER_TEXT: 'Te estamos guardando los asientos durante',
+		YOUR_SEATS: 'Tus asientos',
+		RELEASE_SEATS_CONFIRMATION_HEADING: '¿Liberar asientos?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Si modificas tu pedido, se liberarán los asientos que hayas reservado y se pondrán a disposición de otros clientes.',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Aceptar',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Mantener asientos',
+		TIMEOUT_HEADING: '¡Se acabó el tiempo!',
+		TIMEOUT_TEXT:
+			'El tiempo de reserva se ha agotado y tus asientos han sido liberados. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',
+		TIMEOUT_CTA_TEXT: 'Vale',
+		SOLDOUT_HEADING: 'Agotado',
+		SOLDOUT_TEXT:
+			'No quedan asientos disponibles en esta sección. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',
+		SOLDOUT_CTA_TEXT: 'Vale',
+		LOADER_HEADING: 'Seleccionando los mejores asientos.',
+		LOADER_TEXT: 'No cierres ni actualices esta página.',
+	},
 };

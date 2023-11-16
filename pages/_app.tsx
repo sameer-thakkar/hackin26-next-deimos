@@ -1023,6 +1023,16 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		}
 	}
 
+	// lang set in url slug takes precedence over cookie value
+	// as cookie gets set *after* the user has manually changed language
+	// which happens via url slug
+	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
+	let localizedStrings = null;
+
+	const assignLocalizationLabels = async () => {
+		localizedStrings = await getLocalizationLabels({ lang });
+	};
+
 	if (isServer) {
 		try {
 			await initCookies(req, res, ctx);
@@ -1049,6 +1059,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				}),
 			),
 			store.dispatch(fetchLanguages()),
+			assignLocalizationLabels(),
 		]);
 
 		const currencyCodesList = getCurrencyCodesList(store.getState());
@@ -1096,12 +1107,11 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			}),
 		);
 	}
-	// lang set in url slug takes precedence over cookie value
-	// as cookie gets set *after* the user has manually changed language
-	// which happens via url slug
-	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
 
-	const localizedStrings = await getLocalizationLabels({ lang });
+	if (!localizedStrings) {
+		await assignLocalizationLabels();
+	}
+
 	const pageProps = Component.getInitialProps
 		? await Component.getInitialProps({
 				...ctx,

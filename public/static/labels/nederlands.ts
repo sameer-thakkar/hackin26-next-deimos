@@ -1960,4 +1960,38 @@ export const NL = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Ontdek alle steden wereldwijd ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Ontdek de leukste dingen om te doen wereldwijd',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATUM_SELECTIE_HEADER: 'Kies voorstellingsdatum',
+			TIME_SELECTION_HEADER: 'Kies voorstellingstijd',
+			PAX_SELECTION_HEADER: 'Aantal tickets',
+			SEAT_SELECTION_HEADER: 'Kies zitplaats',
+		},
+		BUTTON_CONFIRM: 'Bevestigen',
+		BUTTON_PROCEED_TO_PAYMENT: 'Betalen',
+		BUTTON_GET_SEATS: 'Zitplaatsen bevestigen',
+		BUTTON_CANCEL: 'Annuleren',
+		BEST_AVAILABLE: 'Beste zitplaats reserveren',
+		PROCEED_WITH_SELECTION: 'Wil je doorgaan met je keuze?',
+		SLOT_UNAVAILABLE: 'Niet beschikbaar',
+		BEST_SEAT_DISCLAIMER:
+			'Jij kiest het vak en de prijs, wij kiezen de best beschikbare plaatsen. Tickets die samen zijn gekocht zullen samen worden geplaatst',
+		COUNTDOWN_TIMER_TEXT: 'Reserveringstijd:',
+		YOUR_SEATS: 'Jouw zitplaatsen',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Zitplaatsen vrijgeven?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Als je je bestelling wijzigt, geef je je huidige zitplaatsen op. Deze zitplaatsen worden dan beschikbaar gemaakt voor andere klanten',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Vrijgeven',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Houden',
+		TIMEOUT_HEADING: 'De tijd is om!',
+		TIMEOUT_TEXT:
+			'De reserveringstijd is verstreken en je plaatsen zijn vrijgegeven. Selecteer opnieuw een datum en gebied om door te gaan naar afrekenen',
+		TIMEOUT_CTA_TEXT: 'Oké',
+		SOLDOUT_HEADING: 'Uitverkocht',
+		SOLDOUT_TEXT:
+			'Het gekozen gebied is uitverkocht. Kies een andere datum of een ander gebied om verder te gaan. ',
+		SOLDOUT_CTA_TEXT: 'Oké',
+		LOADER_HEADING: 'De beste plaatsen worden geselecteerd!',
+		LOADER_TEXT: 'Sluit of herlaad deze pagina niet',
+	},
 };

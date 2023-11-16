@@ -19,11 +19,10 @@ import SortOptions from 'Components/mobile/sortOptions';
 
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getCurrentLanguageCode, getTravelerMedia } from 'Utils/stateUtils';
+import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -218,13 +217,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			);
 
 			this.setState({ experimentVariant: ABTestingVariant });
-
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: ABTestingVariant,
-			});
 		}
 	}
 

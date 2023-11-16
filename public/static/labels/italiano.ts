@@ -1997,4 +1997,38 @@ export const IT = {
 	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Scopri tutte le città in tutto il mondo',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Scopri le migliori cose da fare nel mondo',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Quando vuoi andare?',
+			TIME_SELECTION_HEADER: 'A che ora preferisci?',
+			PAX_SELECTION_HEADER: `Quanti biglietti?`,
+			SEAT_SELECTION_HEADER: 'Dove vorresti sederti?',
+		},
+		BUTTON_CONFIRM: 'Conferma',
+		BUTTON_PROCEED_TO_PAYMENT: 'Vai al pagamento',
+		BUTTON_GET_SEATS: 'Ottieni i posti',
+		BUTTON_CANCEL: 'Annulla',
+		BEST_AVAILABLE: 'Migliore disponibile',
+		PROCEED_WITH_SELECTION: 'Vuoi procedere con la tua selezione?',
+		SLOT_UNAVAILABLE: 'Non disponibile',
+		BEST_SEAT_DISCLAIMER:
+			'Riceverai i migliori posti disponibili per la sezione e il prezzo selezionati in questa fase. I biglietti acquistati insieme saranno in posti vicini.',
+		COUNTDOWN_TIMER_TEXT: 'Stiamo tenendo i tuoi posti per',
+		YOUR_SEATS: 'I tuoi posti',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Liberare i posti?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			"Modificando l'ordine liberi i posti attualmente in tuo possesso. Questi posti saranno messi a disposizione di altri clienti.",
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Libera',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Mantieni',
+		TIMEOUT_HEADING: 'Tempo scaduto!',
+		TIMEOUT_TEXT:
+			'Il timer per i posti prenotati è scaduto e i tuoi posti sono stati liberati. Seleziona una data e una sezione per andare alla cassa.',
+		TIMEOUT_CTA_TEXT: 'OK',
+		SOLDOUT_HEADING: 'Esaurito',
+		SOLDOUT_TEXT:
+			"I posti selezionati sono esauriti, seleziona un'altra data o sezione e procedi.",
+		SOLDOUT_CTA_TEXT: 'OK',
+		LOADER_HEADING: 'Selezione dei posti migliori!',
+		LOADER_TEXT: 'Non chiudere o aggiornare questa pagina.',
+	},
 };

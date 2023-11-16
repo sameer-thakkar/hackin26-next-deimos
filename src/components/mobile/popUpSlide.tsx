@@ -8,6 +8,8 @@ import Conditional from 'Components/common/conditional';
 
 import { CancelSvg } from 'Assets/svg/product';
 
+import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -205,6 +207,8 @@ const PopUpSlide = ({
 	const [startTime, setStartTime] = useState<number | null>(null);
 	const popupRef = useRef() as MutableRefObject<HTMLDivElement>;
 	const topDraggerRef = useRef() as MutableRefObject<HTMLDivElement>;
+
+	useBodyScrollLock(visible);
 
 	const clickEvent = () => {
 		if (onClose) {

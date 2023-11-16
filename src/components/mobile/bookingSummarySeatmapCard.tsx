@@ -570,7 +570,7 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 				<Conditional if={walletCreditsUsed}>
 					<BreakupRow>
 						<BreakupLabel className='tea-green'>
-							Headout Wallet
+							{strings.CMN_HEADOUT_WALLET}
 						</BreakupLabel>
 						<BreakupValue className='block tea-green'>
 							- {walletCreditsAsString}

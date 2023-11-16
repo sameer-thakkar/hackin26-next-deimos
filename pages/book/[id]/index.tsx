@@ -327,9 +327,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		});
 	}
 
-	let isOpenDated;
-
-	let isAirportTransferFlow;
+	let isOpenDated, isAirportTransferFlow;
 	/*
 	 *
 	 * Data required by all the components in booking flow
@@ -380,10 +378,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
 		});
 
-		if (isAirportTransferFlow) {
-			await store.dispatch(fetchAirportsForTourCity(id));
-		}
-
 		/**
 		 * Calendar Data Fetch.
 		 */
@@ -393,6 +387,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			variantId = getAvailableVariants(product)?.[0]?.id;
 		}
 		const isCombo = isComboVariantFromProduct(product, variantId);
+
+		const airportTransferForTourCitiesPromise: any[] = [];
+		if (isAirportTransferFlow) {
+			airportTransferForTourCitiesPromise.push(
+				store.dispatch(fetchAirportsForTourCity(id)),
+			);
+		}
 
 		let calendarAPIFetchPromises: any[] = [];
 		if (isCombo) {
@@ -417,7 +418,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			calendarAPIFetchPromises.push(
 				store.dispatch(fetchCalendarInventories({ id })),
 			);
-			await Promise.all(calendarAPIFetchPromises);
 		}
 
 		if (instantCheckout) {
@@ -431,6 +431,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		const dateRange = getDateWeekRange({ selectedDate: dateFromUrl });
 
 		await Promise.all([
+			...calendarAPIFetchPromises,
+			...airportTransferForTourCitiesPromise,
 			store.dispatch(
 				fetchPricingForRange({
 					productId: id,
@@ -676,8 +678,37 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.getState(),
 		);
 		const { inventoryMapByTourDate, sortedInventoryDates } = pricing;
-		await Promise.all(
-			tourIds.map((tourId: any) => {
+
+		// For combo's date and time is selected at client side and is not always available in url
+		// hence setCheckoutPageInfo cannot be directly used
+		const checkoutMetaData: Array<TTourIdRequestTypes> = tourIds.map(
+			(tourId: any) => {
+				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
+				const date = hasValidTourDate(pricing, tourDateFromUrl)
+					? tourDateFromUrl
+					: tourFirstAvailabilityDateMap[tourId];
+				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
+				const time =
+					hasValidTourTime(pricing, date, tourTimeFromUrl, tourId) &&
+					tourTimeFromUrl !== FLEXIBLE_START_TIME
+						? tourTimeFromUrl
+						: pricing.inventoryMapByTourDate?.[tourId]?.[date]?.[0]
+								?.startTime;
+				return {
+					tourId,
+					date,
+					time,
+				};
+			},
+		);
+
+		const metaDatarequest = {
+			id: id as string,
+			requestArray: checkoutMetaData,
+		};
+
+		await Promise.all([
+			...tourIds.map((tourId: any) => {
 				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
 				const tourMinInventoryData = getCalendarInventories(
 					store.getState(),
@@ -716,7 +747,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					);
 				}
 			}),
-		);
+			store.dispatch(fetchCheckoutMetadata(metaDatarequest)),
+		]);
 
 		tourIds.forEach((tourId: any, index: any) => {
 			let tourSelectionQuery = {};
@@ -797,33 +829,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				...tourSelectionQuery,
 			};
 		});
-		// For combo's date and time is selected at client side and is not always available in url
-		// hence setCheckoutPageInfo cannot be directly used
-		const checkoutMetaData: Array<TTourIdRequestTypes> = tourIds.map(
-			(tourId: any) => {
-				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
-				const date = hasValidTourDate(pricing, tourDateFromUrl)
-					? tourDateFromUrl
-					: tourFirstAvailabilityDateMap[tourId];
-				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
-				const time =
-					hasValidTourTime(pricing, date, tourTimeFromUrl, tourId) &&
-					tourTimeFromUrl !== FLEXIBLE_START_TIME
-						? tourTimeFromUrl
-						: pricing.inventoryMapByTourDate?.[tourId]?.[date]?.[0]
-								?.startTime;
-				return {
-					tourId,
-					date,
-					time,
-				};
-			},
-		);
-		const metaDatarequest = {
-			id: id as string,
-			requestArray: checkoutMetaData,
-		};
-		await store.dispatch(fetchCheckoutMetadata(metaDatarequest));
+
 		calculatedLocationFromQuery = getBookingFlowRoutes({
 			id,
 			lang,
@@ -1280,10 +1286,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					product,
 					deviceType,
 				);
-				// console.log(
-				// 	'has valid date, time',
-				// 	calculatedLocationFromQuery,
-				// );
+
 				return {
 					helmetFunctions,
 					calculatedLocationFromQuery,
