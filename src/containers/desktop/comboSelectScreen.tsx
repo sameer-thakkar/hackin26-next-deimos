@@ -17,7 +17,11 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
-import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackPageLoaded,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoutes,
@@ -245,9 +249,19 @@ const ComboSelectScreen = ({
 	};
 
 	const handleNextClick = () => {
+		trackBookingFlowCTAClick({
+			label: EN.PROCEED_TO_PAYMENT,
+			tgid: id,
+			flowType: getAnalyticsFlowType(product),
+		});
+
 		if (unchosenTourDateIndexes.length) {
 			setDisplayDateErrorMessage(true);
 			scrollToTour(unchosenTourDateIndexes?.[0]);
+			trackEvent({
+				eventName: 'Error Viewed',
+				'Error Message': 'Date not selected',
+			});
 			return;
 		}
 
@@ -270,7 +284,7 @@ const ComboSelectScreen = ({
 				),
 				NOTIFY_TOAST_TYPES.ERROR,
 				10000,
-				{ minPax, maxPax },
+				{ minPax, maxPax, 'Error Message': 'Combo pax ratio error' },
 			);
 			document.querySelector(`.pax-selection-${tourId}`)?.scrollIntoView({
 				behavior: 'smooth',
@@ -278,12 +292,6 @@ const ComboSelectScreen = ({
 			});
 			return;
 		}
-
-		trackBookingFlowCTAClick({
-			label: EN.PROCEED_TO_PAYMENT,
-			tgid: id,
-			flowType: getAnalyticsFlowType(product),
-		});
 
 		const url = window?.location.href || Router.asPath;
 		const currentQuery = getQueryObjectFromUrl(url);

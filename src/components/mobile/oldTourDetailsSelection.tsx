@@ -261,7 +261,11 @@ const TourDetailsSelection = ({
 						),
 						NOTIFY_TOAST_TYPES.ERROR,
 						10000,
-						{ minPax, maxPax },
+						{
+							minPax,
+							maxPax,
+							'Error Message': 'Combo pax ratio error',
+						},
 					);
 					jumpToStep(tourIds.indexOf(parseInt(tourId)) + 1);
 					return;
