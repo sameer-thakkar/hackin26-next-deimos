@@ -343,10 +343,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	} = getSelectionInfoFromUrl(location);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
+	const host = req ? req.headers.host : window.location.hostname;
 
 	const hsid = cookies[COOKIE.SANDBOX_ID];
 	const showRevampExperiment =
-		isMobile && hsid
+		isMobile && hsid && host.includes('book.')
 			? getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
 					hsid,
