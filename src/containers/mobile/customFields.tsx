@@ -915,7 +915,6 @@ class CustomFields extends React.Component<any, any> {
 	getRemainingCustomerFieldsForm = () => {
 		const { booking, forceValidate, onSetTourUserDetails, pricing } =
 			this.props;
-		let userFields: any;
 
 		if (this.isCombo) {
 			return (
@@ -934,7 +933,7 @@ class CustomFields extends React.Component<any, any> {
 			);
 		}
 
-		const { selectionMap, groupSize } = booking;
+		const { selectionMap, groupSize, userFields } = booking;
 		const guestList = getGuestList({
 			selectionMap,
 			groupSize,
@@ -947,7 +946,7 @@ class CustomFields extends React.Component<any, any> {
 					direction='col'
 					tailwind='w-full pt-4'
 				>
-					<ContainerItem tailwind='w-full h-2 mt-1.5'>
+					<ContainerItem tailwind='w-full h-2 mb-4'>
 						<TextBlock size='2' weight='bold' color='davy-grey'>
 							{guestList[customerIndex + 1] ||
 								strings.formatString(
