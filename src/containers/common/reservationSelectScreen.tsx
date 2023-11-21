@@ -339,11 +339,16 @@ const BroadwaySelectPage = ({
 			});
 	}, [displayModal]);
 	useEffect(() => {
+		const linkTagFound = Boolean(
+			document.querySelector('link#reserve-chair-animation'),
+		);
+		if (linkTagFound) return;
 		const linkElement = document.createElement('link');
 		linkElement.rel = 'preload';
 		linkElement.href = RIV_CHAIR_ANIMATION;
 		linkElement.as = 'fetch';
 		linkElement.crossOrigin = 'anonymous';
+		linkElement.id = 'reserve-chair-animation';
 		document.head.appendChild(linkElement);
 	}, []);
 
