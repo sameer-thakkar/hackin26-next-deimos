@@ -17,6 +17,18 @@ export const reserveSeats = ({
 	selectedVariantId,
 });
 
+export const cancelReservation = ({
+	id,
+	selectedVariantId,
+}: {
+	id: string;
+	selectedVariantId: string;
+}) => ({
+	id: String(id),
+	type: ActionTypes.CANCEL_RESERVE_SESSION_KEY,
+	selectedVariantId,
+});
+
 export const receiveSessionKey = ({
 	id,
 	selectedVariantId,

@@ -202,6 +202,11 @@ const moduleExports = withTM(
 						test: /(desktopStyles|mobileStyles|.*-critical-styles)\.css$/,
 						use: 'raw-loader',
 					});
+					
+					config.module.rules.push({
+						test: /\.wasm$/,
+						use: ['url-loader'],
+					});
 
 					// react-native-web
 					config.resolve.alias = {

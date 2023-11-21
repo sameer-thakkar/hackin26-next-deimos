@@ -1055,11 +1055,6 @@ export const COVID_PAGES_MORE_READS = [
 export const SLIDERS_X_AXIS_SCROLL_MIN_THRESHOLD = 5;
 export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
 
-export const ERROR_MESSAGES = {
-	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
-	LIVE_PRICE_CHECK_FAILED: 'Live Price Check Failed',
-};
-
 export const AIRTABLE_BASE_LINK =
 	'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
 
@@ -2529,6 +2524,15 @@ export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
 	PT: 'lugares-para-visitar',
 	IT: 'luoghi-da-visitare',
 };
+
+export const ERROR_MESSAGES = Object.freeze({
+	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
+	LIVE_PRICE_CHECK_FAILED: 'Live Price Check Failed',
+	USER_ABORTED: 'The user aborted a request.',
+});
+
+export const RIV_CHAIR_ANIMATION =
+	'https://cdn-imgix.headout.com/assets/rive/seatLoader.riv';
 
 export const HARDCODED_BILINKS = {
 	'14128':

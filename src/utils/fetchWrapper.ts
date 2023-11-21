@@ -7,7 +7,6 @@ import { LOG_CATEGORIES } from 'Constants/constants';
 
 import 'isomorphic-fetch';
 
-import { logClientMessages } from './logUtils';
 import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {

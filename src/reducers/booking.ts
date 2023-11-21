@@ -1030,6 +1030,35 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				...state,
 				[id]: booking,
 			};
+
+		case ActionTypes.CANCEL_RESERVE_SESSION_KEY: {
+			const { id, selectedVariantId } = action;
+			let booking = (state as any)?.[id];
+			if (booking) {
+				const fetchingStateForId =
+					booking.reserveSessions?.isFetching?.[String(id)];
+				booking = {
+					...booking,
+					reserveSessions: {
+						isFetching: {
+							...booking.reserveSessions?.isFetching,
+							[String(id)]: selectedVariantId
+								? {
+										...fetchingStateForId,
+										[String(selectedVariantId)]: false,
+								  }
+								: false,
+						},
+					},
+				};
+			}
+
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.RECEIVE_RESERVE_SESSION_KEY: {
 			const { id, selectedVariantId, payload } = action;
 			const { sessionId, sessionExpiry, seats } = payload;

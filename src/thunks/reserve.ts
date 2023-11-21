@@ -5,20 +5,25 @@ import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { receiveSessionKey, reserveSeats } from 'Actions/reserve';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+import { ERROR_MESSAGES } from 'Constants/constants';
+
 export const fetchReserveSessionKey =
 	({
-		// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 		id,
-		// @ts-expect-error TS(7031): Binding element 'selectedDate' implicitly has an '... Remove this comment to see the full error message
 		selectedDate,
-		// @ts-expect-error TS(7031): Binding element 'selectedTime' implicitly has an '... Remove this comment to see the full error message
 		selectedTime,
-		// @ts-expect-error TS(7031): Binding element 'selectedPax' implicitly has an 'a... Remove this comment to see the full error message
 		selectedPax,
-		// @ts-expect-error TS(7031): Binding element 'selectedVariantId' implicitly has... Remove this comment to see the full error message
 		selectedVariantId,
-		// @ts-expect-error TS(7031): Binding element 'selectedTourId' implicitly has an... Remove this comment to see the full error message
 		selectedTourId,
+		signal,
+	}: {
+		id: string;
+		selectedDate: string;
+		selectedTime: string;
+		selectedPax: any;
+		selectedVariantId: string;
+		selectedTourId: any;
+		signal?: AbortSignal;
 	}) =>
 	(dispatch: any, getState: any) => {
 		const url = `${getApiCDNBaseUrl({
@@ -45,6 +50,7 @@ export const fetchReserveSessionKey =
 			headers: {
 				'Content-Type': 'application/json',
 			},
+			signal,
 		})
 			.then(response => response.json())
 			.then(reservationDetails => {
@@ -62,6 +68,10 @@ export const fetchReserveSessionKey =
 				);
 			})
 			.catch(err => {
+				if (err.message === ERROR_MESSAGES.USER_ABORTED) {
+					return err;
+				}
+
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				return null;

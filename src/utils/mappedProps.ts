@@ -29,7 +29,6 @@ import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchProductList } from 'Thunks/productList';
-import { fetchReserveSessionKey } from 'Thunks/reserve';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchUserDetails } from 'Thunks/user';
@@ -268,25 +267,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				variantId,
 				lang,
 				selectedDate,
-			}),
-		);
-	},
-	onFetchReserveSessionKey({
-		id,
-		selectedDate,
-		selectedTime,
-		selectedPax,
-		selectedVariantId,
-		selectedTourId,
-	}: any) {
-		return dispatch(
-			fetchReserveSessionKey({
-				id,
-				selectedDate,
-				selectedTime,
-				selectedPax,
-				selectedVariantId,
-				selectedTourId,
 			}),
 		);
 	},

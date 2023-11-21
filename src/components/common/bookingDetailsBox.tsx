@@ -158,7 +158,6 @@ const SeatBoxWrapper = styled.div<{
 	isDesktop?: boolean;
 	paddingBottom: string;
 }>`
-	width: ${({ isDesktop }) => (isDesktop ? '35.2rem' : '32.7rem')};
 	background-color: ${colors.GREY.F8};
 	border-radius: 0.8rem;
 	padding: 1.2rem;

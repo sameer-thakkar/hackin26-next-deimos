@@ -1,6 +1,5 @@
-import React from 'react';
-import { connect } from 'react-redux';
-import Image from 'next/image';
+import { createRef, useEffect, useRef, useState } from 'react';
+import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
@@ -15,6 +14,7 @@ import BookingDetailsBox from 'Components/common/bookingDetailsBox';
 import BroadwaySeatmapSelector from 'Components/common/broadwaySeatmapSelector';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
+import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
 import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 import Timer from 'Components/common/timer';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -53,6 +53,9 @@ import {
 } from 'Utils/stylingUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
+import { fetchReserveSessionKey } from 'Thunks/reserve';
+import { cancelReservation } from 'Actions/reserve';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
@@ -61,12 +64,13 @@ import {
 	BROADWAY_MAX_PAX,
 	BROADWAY_TIMER_DEFAULT,
 	CALENDAR_CONSTS,
+	ERROR_MESSAGES,
 	PAGE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
+	RIV_CHAIR_ANIMATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import loaderCouch from 'Static/svg/loader-couch.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -247,36 +251,6 @@ const ReleaseModalWrapper = styled.div`
 			  )}`}
 `;
 
-const LoaderModalWrapper = styled.div`
-	padding: 4rem;
-`;
-
-const LoaderImageWrapper = styled.div`
-	display: flex;
-	justify-content: center;
-	margin-bottom: ${({
-		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
-		isDesktop,
-	}) => (isDesktop ? '6rem' : '3.2rem')};
-`;
-const LoaderTextWrapper = styled.div`
-	text-align: center;
-	h3 {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: ${({
-			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
-			isDesktop,
-		}) => (isDesktop ? '1rem' : '.8rem')};
-	}
-	p {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin-bottom: ${({
-			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
-			isDesktop,
-		}) => (isDesktop ? '2.5rem' : '2rem')};
-	}
-`;
-
 const BroadwaySelectPage = ({
 	id,
 	pricing,
@@ -288,7 +262,6 @@ const BroadwaySelectPage = ({
 	onVariantChange,
 	product,
 	onPeopleChange,
-	onFetchReserveSessionKey,
 	params: { lang },
 	isPriceFetchInProgress,
 	domainConfig,
@@ -315,22 +288,29 @@ const BroadwaySelectPage = ({
 				return { step: BROADWAY_ACCORDION.DATE, isOpen: true };
 		}
 	};
-	const [activeAccordion, setActiveAccordion] = React.useState(
+
+	const dispatch = useDispatch();
+	const reserveAPIfetchController = useRef<AbortController | null>(null);
+	const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	const [activeAccordion, setActiveAccordion] = useState(
 		getStartingAccordion(),
 	);
-	const [pageLoaded, setPageLoaded] = React.useState(false);
-	const [pageViewed, setPageViewed] = React.useState(false);
-	const [ctaEnabled, setCtaEnabled] = React.useState(false);
-	const [displayModal, setDisplayModal] = React.useState<
+	const [pageLoaded, setPageLoaded] = useState(false);
+	const [pageViewed, setPageViewed] = useState(false);
+	const [ctaEnabled, setCtaEnabled] = useState(false);
+	const [completeProgressBar, setCompleteProgressBar] = useState(false);
+	const [displayModal, setDisplayModal] = useState<
 		boolean | 'loader' | 'confirmation' | 'soldout' | 'release' | 'timeout'
 	>(false);
-	const bookingHeaderRef = React.createRef();
-	const calendarRef = React.createRef();
-	const timeSelectorRef = React.createRef();
-	const paxSelectorRef = React.createRef();
-	const seatmapSelectorRef = React.createRef();
+	const bookingHeaderRef = createRef();
+	const calendarRef = createRef();
+	const timeSelectorRef = createRef();
+	const paxSelectorRef = createRef();
+	const seatmapSelectorRef = createRef();
 	const flowType = ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 	const mbName = domainConfig.name === 'Headout' ? null : domainConfig.name;
+
 	if (!pageViewed) {
 		setPageViewed(true);
 		trackPageView({
@@ -338,7 +318,7 @@ const BroadwaySelectPage = ({
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 		});
 	}
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product) return;
 		setPageLoaded(true);
 
@@ -351,14 +331,24 @@ const BroadwaySelectPage = ({
 			});
 		}
 	}, [pageLoaded, pricing, product]);
-	React.useEffect(() => {
+	useEffect(() => {
 		displayModal !== false &&
 			trackEvent({
 				eventName: 'Select Page Drawer Opened',
 				'Drawer Type': displayModal,
 			});
 	}, [displayModal]);
+	useEffect(() => {
+		const linkElement = document.createElement('link');
+		linkElement.rel = 'preload';
+		linkElement.href = RIV_CHAIR_ANIMATION;
+		linkElement.as = 'fetch';
+		linkElement.crossOrigin = 'anonymous';
+		document.head.appendChild(linkElement);
+	}, []);
+
 	if (!booking || !pricing || isPriceFetchInProgress) return <PageLoader />;
+
 	const getTimeSlots = () => {
 		return Object.keys(
 			selectedDate ? pricing.inventoryMapByDateTime[selectedDate] : [],
@@ -417,22 +407,41 @@ const BroadwaySelectPage = ({
 			!isSameBookingDetails(id, selectedVariantId, pax) ||
 			isReservationExpired(id, selectedVariantId)
 		) {
-			onFetchReserveSessionKey({
-				id,
-				selectedDate,
-				selectedTime,
-				selectedPax: pax,
-				selectedVariantId,
-				selectedTourId,
-			}).then((errStatus: any) => {
-				setDisplayModal(prevModal => {
-					prevModal !== false &&
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': prevModal,
+			const controller = new AbortController();
+			reserveAPIfetchController.current = controller;
+			(
+				dispatch(
+					fetchReserveSessionKey({
+						id,
+						selectedDate,
+						selectedTime,
+						selectedPax: pax,
+						selectedVariantId,
+						selectedTourId,
+						signal: reserveAPIfetchController?.current.signal,
+					}),
+				) as any
+			).then((errStatus: any) => {
+				if (errStatus?.message === ERROR_MESSAGES.USER_ABORTED) {
+					dispatch(cancelReservation({ id, selectedVariantId }));
+				} else {
+					setCompleteProgressBar(true);
+					timerRef.current = setTimeout(() => {
+						timerRef.current = null;
+						setCompleteProgressBar(false);
+						setDisplayModal(prevModal => {
+							prevModal !== false &&
+								trackEvent({
+									eventName: 'Select Page Drawer Closed',
+									'Drawer Type': prevModal,
+								});
+							return errStatus === undefined
+								? 'confirmation'
+								: 'soldout';
 						});
-					return errStatus === undefined ? 'confirmation' : 'soldout';
-				});
+					}, 1000);
+				}
+				reserveAPIfetchController.current = null;
 			});
 		} else {
 			setDisplayModal(prevModal => {
@@ -508,6 +517,24 @@ const BroadwaySelectPage = ({
 				return seatmapSelectorRef.current;
 		}
 	};
+
+	const onLayerClose = () => {
+		if (timerRef.current) {
+			clearTimeout(timerRef.current);
+			setCompleteProgressBar(false);
+		}
+		reserveAPIfetchController.current?.abort();
+		setDisplayModal(prevModal => {
+			prevModal !== false &&
+				trackEvent({
+					eventName: 'Select Page Drawer Closed',
+					'Drawer Type': prevModal,
+					'Triggered By': 'User',
+				});
+			return false;
+		});
+	};
+
 	// @ts-expect-error TS(7006): Parameter 'nextStage' implicitly has an 'any' type... Remove this comment to see the full error message
 	const stageChangeHandler = (nextStage, reset = true, scroll) => {
 		setActiveAccordion(nextStage);
@@ -931,22 +958,10 @@ const BroadwaySelectPage = ({
 		switch (displayModal) {
 			case 'loader':
 				modalContent = (
-					<LoaderModalWrapper>
-						{/* @ts-expect-error TS(2769): No overload matches this call. */}
-						<LoaderImageWrapper isDesktop={isDesktop}>
-							<Image
-								alt=''
-								src={loaderCouch}
-								width={isDesktop ? 240 : 280}
-								height={isDesktop ? 240 : 280}
-							/>
-						</LoaderImageWrapper>
-						{/* @ts-expect-error TS(2769): No overload matches this call. */}
-						<LoaderTextWrapper isDesktop={isDesktop}>
-							<h3>{strings.BROADWAY_SELECT.LOADER_HEADING}</h3>
-							<p>{strings.BROADWAY_SELECT.LOADER_TEXT}</p>
-						</LoaderTextWrapper>
-					</LoaderModalWrapper>
+					<ReservationLoaderModal
+						isDesktop={isDesktop}
+						completeProgressBar={completeProgressBar}
+					/>
 				);
 				break;
 			case 'confirmation':
@@ -1233,16 +1248,7 @@ const BroadwaySelectPage = ({
 						/>
 					) : null
 				}
-				onClose={() =>
-					setDisplayModal(prevModal => {
-						prevModal !== false &&
-							trackEvent({
-								eventName: 'Select Page Drawer Closed',
-								'Drawer Type': prevModal,
-							});
-						return false;
-					})
-				}
+				onClose={onLayerClose}
 			>
 				{modalContent}
 			</SlimModal>
@@ -1293,6 +1299,7 @@ const BroadwaySelectPage = ({
 						[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 					});
 				}}
+				onClose={onLayerClose}
 			></GenericDrawer>
 		);
 	};
@@ -1310,7 +1317,7 @@ const BroadwaySelectPage = ({
 					<ButtonWrapper
 						$isDesktop={isDesktop}
 						$ctaEnabled={ctaEnabled}
-						$maxWidth='38.4rem'
+						$maxWidth={isDesktop ? '38.4rem' : undefined}
 					>
 						<Button
 							color='purps'
@@ -1420,7 +1427,6 @@ const BroadwaySelectPage = ({
 						></BookingDetailsBox>
 					</BookingBoxWrapper>
 				</Conditional>
-
 				{displayModal && getModalMarkup()}
 			</PageWrapper>
 		</>
