@@ -196,6 +196,10 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//cdn-imgix.headout.com'
 					/>
+					<link
+						rel='preconnect dns-prefetch'
+						href='//cdn-imgix-open.headout.com'
+					/>
 					<PreloadFontLinks />
 					<InlineFontFace />
 					<link

@@ -56,7 +56,6 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';

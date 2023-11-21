@@ -7,7 +7,8 @@ import { Swiper } from 'Components/common/customSwiper';
 import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
-import YoutubeVideo from 'Components/common/youtubeVideo';
+
+import usePageLoaded from 'Hooks/usePageLoaded';
 
 import { PRODUCT_BANNER_SIZE } from 'Constants/constants';
 
@@ -16,6 +17,9 @@ import colors from 'Static/typography/colors';
 import { GalleryType, ImageUpload, IProductBanner } from './interface';
 
 const PhotoGallery = dynamic(() => import('Components/mobile/photoGallery'));
+const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
+	ssr: false,
+});
 
 const SwiperContainer = styled.div`
 	overflow: hidden;
@@ -77,6 +81,7 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 	onGalleryChange,
 	onGalleryMediaClick,
 }) => {
+	const hasPageLoaded = usePageLoaded();
 	const [activeSlide, setActiveSlide] = useState(0);
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
 	const [galleryMedias, setGalleryMedias] = useState(imageUploads);
@@ -100,6 +105,7 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 					height={IMAGE_BANNER_HEIGHT}
 					src={item.url}
 					alt={item.alt}
+					priority={index === 0}
 				/>
 			</div>
 		),
@@ -136,8 +142,14 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 		}
 	};
 
-	const getBannerComponents = () => {
-		const media = imageUploads.map(renderBannerImages);
+	const getBannerComponents = ({
+		hasPageLoaded,
+	}: {
+		hasPageLoaded: boolean;
+	}) => {
+		const media = hasPageLoaded
+			? imageUploads.map(renderBannerImages)
+			: imageUploads.slice(0, 1).map(renderBannerImages);
 
 		if (videoUrl) {
 			return [
@@ -175,10 +187,10 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 						allowLoopOnMobile
 						onSlideChanged={onSlideChanged}
 					>
-						{getBannerComponents()}
+						{getBannerComponents({ hasPageLoaded })}
 					</Swiper>
 
-					<Conditional if={imageUploads?.length}>
+					<Conditional if={imageUploads?.length && hasPageLoaded}>
 						<PaginatorWrapper>
 							<SwiperIndicator
 								activeIndex={activeSlide}

@@ -174,6 +174,7 @@ const LiveChat = dynamic(() => import('Components/common/liveChat'), {
 const Error = dynamic(() => import('pages/_error'));
 const NotificationToast = dynamic(
 	() => import('Components/common/headoutToast'),
+	{ ssr: false },
 );
 
 const Clarity = () => {

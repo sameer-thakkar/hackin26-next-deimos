@@ -113,6 +113,7 @@ const ProductPriceSection = dynamic(
 
 const CashbackSwipesheet = dynamic(
 	() => import('Components/mobile/cashbackSwipesheet'),
+	{ ssr: false },
 );
 
 const ProductPageWrapper = styled.div`
