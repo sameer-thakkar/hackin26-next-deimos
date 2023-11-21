@@ -30,6 +30,24 @@ const FeedPageBanner = styled.div<{
 		&:has(:focus-visible) {
 			outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
 		}
+
+		animation: skeleton-shine 1.8s linear infinite forwards;
+		background: linear-gradient(
+			90deg,
+			#c6c3c3 25%,
+			#f9f7f7 50%,
+			#c6c3c3 75%
+		);
+		background-size: 200% 100%;
+
+		@keyframes skeleton-shine {
+			0% {
+				background-position: 200% 0;
+			}
+			100% {
+				background-position: -200% 0;
+			}
+		}
 	}
 
 	.next-button-wrapper,
