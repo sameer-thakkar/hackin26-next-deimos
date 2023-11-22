@@ -21,6 +21,7 @@ export const Field = ({
 		onClick={onClick}
 		className='field'
 		data-qa-marker={title + '-field'}
+		date-qa-marker-value={value}
 	>
 		{icon}
 		<Title $shouldDim={!!value}>{title}</Title>

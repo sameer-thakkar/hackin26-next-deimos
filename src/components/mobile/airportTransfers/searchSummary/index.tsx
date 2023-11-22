@@ -58,7 +58,7 @@ export const SearchSummary = ({
 			<LocationPinIcon />
 
 			<div className='flex-container'>
-				<span>{sourceAddress}</span>
+				<span data-qa-marker='search-summary'>{sourceAddress}</span>
 
 				<TransferIcon />
 

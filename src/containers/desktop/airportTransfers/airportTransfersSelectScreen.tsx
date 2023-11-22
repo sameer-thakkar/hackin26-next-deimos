@@ -16,6 +16,7 @@ import {
 } from 'Hooks/airportTransfers/useFetchTransferQuotes';
 import { useSyncStateToRoute } from 'Hooks/airportTransfers/useSyncStateToRoute';
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
+import { trackEvent } from 'Utils/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getBooking, getProduct } from 'Utils/stateUtils';
 
@@ -26,6 +27,7 @@ import {
 	TTransferType,
 } from 'Reducers/airportTransfersBookingDataStore';
 
+import { SELECT_PAGE } from 'Constants/analytics';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 import BookingFlowHeader from '../bookingFlowHeader';
@@ -122,6 +124,17 @@ const AirportTransfersSelectScreenDesktop = () => {
 	const handleSearch = async () => {
 		await onSearch();
 		setHasSearchedOnce(true);
+
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			Label: 'Search',
+			Date: state.pickupDate,
+			Time: state.pickupTime,
+			'Transfer Type':
+				state.transferType === 'AIRPORT_PICKUP'
+					? 'Airport Pickup'
+					: 'Airport Dropoff',
+		});
 	};
 
 	const hasResults = searchResults.status[state.transferType] !== 'INIT';

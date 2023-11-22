@@ -17,7 +17,7 @@ import {
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { AIRPORT_TRANSFERS_MAX_PAX } from 'Constants/airportTransfers';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { Field } from '../field';
 
@@ -62,7 +62,7 @@ export const PaxSelector = ({
 	const handleFieldClick = () => {
 		setIsPaxSelectOpen(true);
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Passengers',
 		});
 	};
@@ -138,6 +138,12 @@ const PaxSelectDropdown = forwardRef<
 
 		onChange({
 			paxAndLuggage: update,
+		});
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_PAX_UPDATED,
+			[ANALYTICS_PROPERTIES.PAX_COUNT]: value,
+			[ANALYTICS_PROPERTIES.PAX_TYPE]: 'Adult',
 		});
 	};
 

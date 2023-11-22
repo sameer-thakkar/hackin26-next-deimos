@@ -167,7 +167,7 @@ export const ANALYTICS_EVENTS = {
 	SIGN_IN_STEP_1: 'Sign In Clicked Step1',
 	MIN_PAX_BANNER_VIEWED: 'Select Page ProductBanner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
-	EXPERIENCE_TIME_SELECTED: 'Experience Time Selected',
+	EXPERIENCE_PAX_UPDATED: 'Experience Pax Updated',
 	CHECKOUT_PAGE: {
 		PRICE_CHANGE_BANNER_CLOSED: 'Price Change Banner Closed',
 		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',

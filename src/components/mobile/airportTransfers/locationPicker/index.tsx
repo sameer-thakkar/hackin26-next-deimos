@@ -33,7 +33,11 @@ import {
 } from 'Actions/airportTransferSearch';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 
 import { BottomSheetNavigation } from '../bottomSheetNavigation';
 import { Field } from '../field';
@@ -68,21 +72,23 @@ export const LocationPickerMobile = ({
 
 	const dispatch = useDispatch<Dispatch<TAirportTransfersSearchActions>>();
 
-	const placeholderConfig = {
-		AIRPORT_PICKUP: {
-			firstInputPlaceholder: 'Pick-up location',
-			secondInputPlaceholder: 'Dropoff location',
-		},
-		AIRPORT_DROPOFF: {
-			firstInputPlaceholder: 'Dropoff location',
-			secondInputPlaceholder: 'Pick-up location',
-		},
-	};
+	useEffect(() => {
+		if (isAirportSearchOpen) {
+			trackEvent({
+				eventName: 'Select Page Drawer Open',
+				'Drawer Type': 'Airport selection',
+			});
+		}
+	}, [isAirportSearchOpen]);
 
-	const { firstInputPlaceholder, secondInputPlaceholder } =
-		placeholderConfig[selectedTab];
-
-	const router = useRouter();
+	useEffect(() => {
+		if (isLocationSearchOpen) {
+			trackEvent({
+				eventName: 'Select Page Drawer Open',
+				'Drawer Type': 'Location selection',
+			});
+		}
+	}, [isLocationSearchOpen]);
 
 	function handleAirportFieldClick(): void {
 		if (selectedTab === 'AIRPORT_PICKUP') {
@@ -92,7 +98,7 @@ export const LocationPickerMobile = ({
 		}
 
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Airport Field',
 		});
 	}
@@ -105,17 +111,33 @@ export const LocationPickerMobile = ({
 		}
 
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Location Field',
 		});
 	}
 
 	function handleBackClick(): void {
 		dispatch(searchFormPrevStep());
+
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.LABEL]: 'Back',
+			'Drawer Type': `${
+				isAirportSearchOpen ? 'Airport' : 'Location'
+			} selection`,
+		});
 	}
 
 	function handleNextClick(): void {
 		dispatch(searchFormNextStep());
+
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.LABEL]: 'Next',
+			'Drawer Type': `${
+				isAirportSearchOpen ? 'Airport' : 'Location'
+			} selection`,
+		});
 	}
 
 	function isNextDisabled() {
@@ -149,11 +171,31 @@ export const LocationPickerMobile = ({
 		}
 
 		dispatch(setAirportData(value));
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+			'Field Name': 'Airport Field',
+			'Field Value': value.airportName,
+		});
 	}
 
 	function onBottomSheetClose() {
 		dispatch(setCurrentFormStep(null));
 	}
+
+	const placeholderConfig = {
+		AIRPORT_PICKUP: {
+			firstInputPlaceholder: 'Pick-up location',
+			secondInputPlaceholder: 'Dropoff location',
+		},
+		AIRPORT_DROPOFF: {
+			firstInputPlaceholder: 'Dropoff location',
+			secondInputPlaceholder: 'Pick-up location',
+		},
+	};
+
+	const { firstInputPlaceholder, secondInputPlaceholder } =
+		placeholderConfig[selectedTab];
 
 	return (
 		<StyledLocationPickerContainer
@@ -305,6 +347,12 @@ const SearchAndSelectLocation = (
 
 				pushStateToQuery({
 					locationData,
+				});
+
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+					'Field Name': 'Location Field',
+					'Field Value': addressText,
 				});
 			})
 			.catch(e => log('Geocode request failed', e));

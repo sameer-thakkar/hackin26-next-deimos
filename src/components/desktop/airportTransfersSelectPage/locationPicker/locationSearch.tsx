@@ -87,6 +87,12 @@ export function LocationSearch({
 					locationData,
 				});
 
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+					'Field Name': 'Location Field',
+					'Field Value': addressText,
+				});
+
 				dispatch(setCurrentFormStep('pickupDate'));
 			})
 			.catch(e => log('Geocode request failed', e));
@@ -100,7 +106,7 @@ export function LocationSearch({
 	const handleFieldClick = () => {
 		setShowDropdown(true);
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Location Field',
 		});
 	};

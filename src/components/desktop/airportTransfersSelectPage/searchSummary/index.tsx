@@ -39,9 +39,14 @@ export function SearchSummary() {
 			<p className='title'>Showing TRANSFERS FOR</p>
 
 			<div className='route'>
-				<span>{sourceAddress}</span> <LongRightArrowSVG />
-				<span>{destinationAddress}</span>
-				<span className='date'>{pickupDateFormatted}</span>
+				<span data-qa-marker='source-address'>{sourceAddress}</span>{' '}
+				<LongRightArrowSVG />
+				<span data-qa-maker='desitnation-address'>
+					{destinationAddress}
+				</span>
+				<span data-qa-marker='date' className='date'>
+					{pickupDateFormatted}
+				</span>
 			</div>
 		</SearchResultSummaryContainer>
 	);

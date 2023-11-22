@@ -15,6 +15,8 @@ import { trackEvent } from 'Utils/analytics';
 import { setTransferType } from 'Actions/airportTransferSearch';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
+import { SELECT_PAGE } from 'Constants/analytics';
+
 export function TransfersSearchForm({
 	setShowResultsScreen,
 	onSearch,
@@ -41,11 +43,11 @@ export function TransfersSearchForm({
 		setShowResultsScreen(true);
 
 		trackEvent({
-			eventName: 'Select Page CTA Clicked',
-			Label: 'Select',
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			Label: 'Search',
 			Date: state.pickupDate,
 			Time: state.pickupTime,
-			TransferType:
+			'Transfer Type':
 				state.transferType === 'AIRPORT_PICKUP'
 					? 'Airport Pickup'
 					: 'Airport Dropoff',

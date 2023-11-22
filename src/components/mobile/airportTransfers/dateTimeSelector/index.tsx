@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
 import dayjs, { Dayjs } from 'dayjs';
@@ -31,7 +31,11 @@ import {
 	TIME_FORMAT,
 	TIME_FORMAT_DISPLAY,
 } from 'Constants/airportTransfers';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 
 import { BasicCalendarMobile } from '../basicCalendarMobile';
 import { BottomSheetNavigation } from '../bottomSheetNavigation';
@@ -54,50 +58,88 @@ export const DateTimeSelectorMobile = () => {
 
 	const dispatch = useDispatch();
 
+	const [localTimeState, setLocalTimeState] = useState(pickupTime); // HH:mm:ss
+
+	useEffect(() => {
+		if (isDateSelectOpen) {
+			trackEvent({
+				eventName: 'Select Page Drawer Open',
+				'Drawer Type': 'Date selection',
+			});
+		}
+	}, [isDateSelectOpen]);
+
+	useEffect(() => {
+		if (isTimeSelectOpen) {
+			trackEvent({
+				eventName: 'Select Page Drawer Open',
+				'Drawer Type': 'Time selection',
+			});
+		}
+	}, [isTimeSelectOpen]);
+
 	const handleFieldClick = (type: 'date' | 'time') => {
 		const payload = type === 'date' ? 'pickupDate' : 'pickupTime';
 
 		dispatch(setCurrentFormStep(payload));
 
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': type === 'date' ? 'Pickup Date' : 'Pickup Time',
 		});
 	};
 
 	const handleBackClick = () => {
 		dispatch(searchFormPrevStep());
+
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.LABEL]: 'Back',
+			'Drawer Type': `${isDateSelectOpen ? 'Date' : 'Time'} selection`,
+		});
+	};
+
+	const handleTimeSelectClose = () => {
+		dispatch(setPickupTime(localTimeState));
+
+		pushStateToRouteQuery({
+			pickupTime: localTimeState,
+		});
+
+		dispatch(
+			setBookingTime(
+				{
+					id: Router.query.id as string,
+					time: localTimeState,
+				},
+				false,
+			),
+		);
+
+		dispatch(setCurrentFormStep(null));
 	};
 
 	const handleNextClick = () => {
-		dispatch(searchFormNextStep());
-	};
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.LABEL]: 'Next',
+			'Drawer Type': `${isDateSelectOpen ? 'Date' : 'Time'} selection`,
+		});
 
-	const handleClose = () => {
-		dispatch(setCurrentFormStep(null));
+		if (isDateSelectOpen) {
+			dispatch(searchFormNextStep());
+			return;
+		}
+		// Last step, just close the popup
+		handleTimeSelectClose();
 	};
 
 	const handleTimeSelect = useCallback(
 		(time: Dayjs) => {
 			const formattedTimeString = time.format(TIME_FORMAT);
-
-			dispatch(setPickupTime(formattedTimeString));
-
-			pushStateToRouteQuery({
-				pickupTime: formattedTimeString,
-			});
-
-			dispatch(
-				setBookingTime(
-					{
-						id: Router.query.id as string,
-						time: formattedTimeString,
-					},
-					false,
-				),
-			);
+			setLocalTimeState(formattedTimeString);
 		},
-		[dispatch],
+		[setLocalTimeState],
 	);
 
 	const handleDateSelect = (date: Dayjs) => {
@@ -138,7 +180,7 @@ export const DateTimeSelectorMobile = () => {
 			<Conditional if={isDateSelectOpen}>
 				<SlideUpPopup
 					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
-					onClose={handleClose}
+					onClose={() => dispatch(setCurrentFormStep(null))}
 					heading='Pickup Date'
 					showCloseButton
 				>
@@ -167,7 +209,7 @@ export const DateTimeSelectorMobile = () => {
 			<Conditional if={isTimeSelectOpen}>
 				<SlideUpPopup
 					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
-					onClose={handleClose}
+					onClose={handleTimeSelectClose}
 					heading='Pickup Time'
 					showCloseButton
 				>

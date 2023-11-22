@@ -32,6 +32,7 @@ import { getRandomNumberBetween } from 'Utils/gen';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { MWEB_BOTTOM_SHEET_HEIGHT_PERCENT } from 'Constants/airportTransfers';
+import { SELECT_PAGE } from 'Constants/analytics';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan-mobile.svg';
 
@@ -100,6 +101,12 @@ export const SelectPageProductCardMobile = ({
 
 	const handleSelectButtonClick = () => {
 		pushToCheckout();
+
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			'CTA Type': 'Proceed',
+			'Drawer Type': 'More Details',
+		});
 	};
 
 	const showBestValueBooster = index === 0;

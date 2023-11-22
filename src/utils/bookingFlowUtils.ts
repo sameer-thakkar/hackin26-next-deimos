@@ -651,6 +651,8 @@ export const getAnalyticsFlowType = (product?: any) => {
 		case BOOKING_FLOW_TYPE.SVG:
 		case BOOKING_FLOW_TYPE.RESERVATION:
 			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
+		case BOOKING_FLOW_TYPE.AIRPORT_TRANSFER:
+			return ANALYTICS_FLOW_TYPE.AIRPORT_TRANSFERS;
 		default:
 			return isMultiVariant
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR

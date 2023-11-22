@@ -71,8 +71,9 @@ export function AirportSearchPicker({
 
 	const handleFieldClick = () => {
 		setShowDropdown(true);
+
 		trackEvent({
-			eventName: [ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED],
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Airport Field',
 		});
 	};
@@ -93,6 +94,12 @@ export function AirportSearchPicker({
 
 		onChange({
 			airportData: value,
+		});
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+			'Field Name': 'Airport Field',
+			'Field Value': value.airportName,
 		});
 	};
 

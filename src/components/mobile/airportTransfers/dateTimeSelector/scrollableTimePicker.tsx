@@ -26,6 +26,7 @@ export const ScrollableTimePicker = ({
 		() => initMinute / 15, // 0, 1, 2, 3 (index)
 	);
 	const [centerAmPmIndex, setCenterAmPmIndex] = useState(initAmPmIndex);
+
 	const containerRef = useRef<HTMLDivElement>(null);
 
 	const hourRef = useRef<HTMLUListElement>(null);

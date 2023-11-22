@@ -129,9 +129,8 @@ export const DateTimeSelector = ({
 				onClick={() => {
 					setIsCalendarOpen(true);
 					trackEvent({
-						eventName: [
+						eventName:
 							ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-						],
 						'Field Name': 'Pickup date',
 					});
 				}}
@@ -156,9 +155,8 @@ export const DateTimeSelector = ({
 				onClick={() => {
 					setIsTimePickerOpen(true);
 					trackEvent({
-						eventName: [
+						eventName:
 							ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-						],
 						'Field Name': 'Pickup time',
 					});
 				}}
