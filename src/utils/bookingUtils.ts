@@ -954,7 +954,7 @@ export const getComboBreakupRequest = ({
 		);
 		const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 		const clientTimezone = getLocalTimezone();
-		const billableValue = booking?.breakup?.billablePrice?.value;
+		const billableValue = getBreakupObject(booking)?.billablePrice?.value;
 
 		return {
 			comment: `${getSmartLookUrl() || ''} | ${

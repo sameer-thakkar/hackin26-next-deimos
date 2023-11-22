@@ -85,7 +85,8 @@ export const getSeatmapBookingDetails = ({
 	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = booking?.breakup?.billablePrice?.value;
+	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() || ''
