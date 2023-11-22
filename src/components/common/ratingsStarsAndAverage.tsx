@@ -52,17 +52,21 @@ const RatingsAverage = styled.div`
 	}
 `;
 
-const RatingsStarsAndAverage = ({ averageRating, ratingsCount }: any) => {
+const RatingsStarsAndAverage = ({
+	averageRating,
+	ratingsCount,
+	showRatings = true,
+}: any) => {
 	const kFormattedRatingsCount = truncateNumber(ratingsCount);
 
 	return (
 		<Wrapper>
 			<RatingsAverage>
-				{averageRating.toFixed(1)}
-				<StarIcon />
+				{showRatings ? averageRating.toFixed(1) : strings.CMN_NEW}
+				{showRatings && <StarIcon />}
 			</RatingsAverage>
 
-			<Conditional if={ratingsCount}>
+			<Conditional if={ratingsCount && showRatings}>
 				<LSpan className='ratings-count'>
 					{kFormattedRatingsCount}{' '}
 					{ratingsCount > 1

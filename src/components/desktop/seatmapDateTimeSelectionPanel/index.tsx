@@ -74,7 +74,12 @@ const SeatMapSelectionPanel = ({
 	const {
 		name,
 		url,
-		reviewsDetails: { reviewsCount, averageRating, ratingsCount },
+		reviewsDetails: {
+			reviewsCount,
+			averageRating,
+			ratingsCount,
+			showRatings,
+		},
 	} = product;
 	const imageUrl =
 		product && product?.imageUploads && product?.imageUploads?.[0]
@@ -85,7 +90,7 @@ const SeatMapSelectionPanel = ({
 		height: 120,
 		quality: 25,
 	});
-	const constructStructuralData = averageRating > 0 && reviewsCount > 0;
+	const ratingsPresent = averageRating > 0 && reviewsCount > 0 && showRatings;
 	const address: string = getAddressAsString(product);
 	const { availabilities } = pricing;
 	const availableTimeSlotsLength = getDistinctTimes(
@@ -185,25 +190,23 @@ const SeatMapSelectionPanel = ({
 							{name}
 						</div>
 					</Link>
-					<Conditional if={ratingsCount > 0}>
-						<div className='rating-container'>
-							<div className='product-rating'>
-								<Conditional if={averageRating}>
-									<StarSvg className='star-svg' />
-								</Conditional>
-								<LSpan className='rating-count'>
-									{averageRating
-										? averageRating.toFixed(1)
-										: strings.CMN_NEW}
-								</LSpan>
-							</div>
-							<Conditional if={constructStructuralData}>
-								<Reviews className={'review-count'}>
-									({truncateNumber(reviewsCount)})
-								</Reviews>
+					<div className='rating-container'>
+						<div className='product-rating'>
+							<Conditional if={showRatings}>
+								<StarSvg className='star-svg' />
 							</Conditional>
+							<LSpan className='rating-count'>
+								{showRatings
+									? averageRating.toFixed(1)
+									: strings.CMN_NEW}
+							</LSpan>
 						</div>
-					</Conditional>
+						<Conditional if={ratingsPresent}>
+							<Reviews className={'review-count'}>
+								({truncateNumber(reviewsCount)})
+							</Reviews>
+						</Conditional>
+					</div>
 					<div className='experience-location'>
 						<LocationPinIcon /> {address?.split(',')?.[0]}
 					</div>

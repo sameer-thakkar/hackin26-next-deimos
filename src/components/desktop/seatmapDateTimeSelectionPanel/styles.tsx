@@ -61,8 +61,12 @@ export const TourDescriptorContent = styled.div`
 			display: flex;
 			justify-content: center;
 			align-items: center;
+
+			.star-svg {
+				margin-right: 0.2rem;
+			}
+
 			.rating-count {
-				margin-left: 0.2rem;
 				color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 			}

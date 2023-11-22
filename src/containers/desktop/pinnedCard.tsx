@@ -174,6 +174,7 @@ const PinnedCardComponent = (props: Props) => {
 		cancellationPolicy,
 		media: { productImages },
 		ratingCount,
+		showRatings = true,
 	} = productCardInfo;
 
 	const ctaRef = useRef<HTMLButtonElement>(null);
@@ -207,7 +208,7 @@ const PinnedCardComponent = (props: Props) => {
 		window.open(clickUrl, '_blank');
 	};
 
-	const constructStructuralData = averageRating > 0 && ratingCount > 0;
+	const ratingsPresent = averageRating > 0 && ratingCount > 0 && showRatings;
 	const productUrl =
 		productURL ||
 		getProductCardClickUrl({
@@ -233,7 +234,7 @@ const PinnedCardComponent = (props: Props) => {
 
 	return (
 		<PinnedCardWrapper
-			{...(constructStructuralData && {
+			{...(ratingsPresent && {
 				itemProp: 'product',
 				itemScope: true,
 				itemType: 'https://schema.org/Product',
@@ -278,7 +279,7 @@ const PinnedCardComponent = (props: Props) => {
 				</Link>
 				<ProductRatingContainer
 					className='product-review-wrapper pinned-cards-rating-container'
-					{...(constructStructuralData && {
+					{...(ratingsPresent && {
 						itemProp: 'aggregateRating',
 						itemScope: true,
 						itemType: 'https://schema.org/AggregateRating',
@@ -287,15 +288,15 @@ const PinnedCardComponent = (props: Props) => {
 					<Ratings>
 						<div className='product-rating'>
 							<LSpan className={'rating-count'}>
-								{averageRating
+								{showRatings
 									? averageRating.toFixed(1)
 									: strings.CMN_NEW}
 							</LSpan>
-							<Conditional if={averageRating}>
+							<Conditional if={showRatings}>
 								<StarSvg className='star-svg' />
 							</Conditional>
 						</div>
-						<Conditional if={constructStructuralData}>
+						<Conditional if={ratingsPresent}>
 							<meta itemProp='bestRating' content={'5'} />
 							<meta itemProp='worstRating' content={'1'} />
 							<meta
@@ -310,13 +311,15 @@ const PinnedCardComponent = (props: Props) => {
 								itemProp='reviewCount'
 								content={reviewCount}
 							/>
-							<Reviews
-								className={
-									'review-count pinned-card-review-count'
-								}
-							>
-								({truncateNumber(ratingCount)})
-							</Reviews>
+							{showRatings && (
+								<Reviews
+									className={
+										'review-count pinned-card-review-count'
+									}
+								>
+									({truncateNumber(ratingCount)})
+								</Reviews>
+							)}
 						</Conditional>
 					</Ratings>
 				</ProductRatingContainer>

@@ -12,6 +12,7 @@ import { truncateNumber } from 'Utils/gen';
 import { applyPrimaryColorFromImage } from 'Utils/imageUtils';
 
 import { SELECT_PAGE } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
 
 import {
 	CarouselContainer,
@@ -36,6 +37,7 @@ type ProductDisplayProps = {
 	activeSection: string;
 	scrollToReviews: () => void;
 	getNonLocalisedTabState: (tabState: string) => any;
+	showRatings?: boolean;
 };
 
 const dotsLimit = 5;
@@ -55,6 +57,7 @@ export const ProductDisplay = forwardRef<HTMLDivElement, ProductDisplayProps>(
 			activeSection,
 			scrollToReviews,
 			getNonLocalisedTabState,
+			showRatings = true,
 		},
 		ref: any,
 	) => {
@@ -86,6 +89,7 @@ export const ProductDisplay = forwardRef<HTMLDivElement, ProductDisplayProps>(
 			(mobileTabSize + 2 * mobileTabMargin);
 
 		const moveToReviews = () => {
+			if (!showRatings) return;
 			trackEvent({
 				eventName: SELECT_PAGE.RATING_WIDGET_CLICKED,
 				'Tab State': getNonLocalisedTabState(activeSection),
@@ -132,11 +136,17 @@ export const ProductDisplay = forwardRef<HTMLDivElement, ProductDisplayProps>(
 					<div>
 						<h2>{headerTitle}</h2>
 						<RatingsWrapper onClick={moveToReviews}>
-							<span>{averageRating}</span>
-							<StarSvg className='star-svg' />
-							<span className='total-ratings'>
-								({truncateNumber(ratingsCount)})
+							<span>
+								{showRatings ? averageRating : strings.CMN_NEW}
 							</span>
+							<Conditional if={showRatings}>
+								<>
+									<StarSvg className='star-svg' />
+									<span className='total-ratings'>
+										({truncateNumber(ratingsCount)})
+									</span>
+								</>
+							</Conditional>
 						</RatingsWrapper>
 					</div>
 				</ProductDescriptionWrapper>

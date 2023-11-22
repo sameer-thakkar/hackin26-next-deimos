@@ -912,8 +912,13 @@ class ProductPageElements extends ProductPageBase {
 
 		const videoUrl = experienceVideo?.url;
 		const topUserReviews = getReviewsWithImageUrls(topReviews);
-		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
-			reviewsDetails;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+			showRatings,
+		} = reviewsDetails;
 		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const disableTranslate = this.shouldDisableTranslate();
 		const cancellationPolicyContent = getCancellationPolicyContent({
@@ -934,6 +939,8 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 		const cashbackAmount = getCashbackAmount(product, lang);
+		const shouldShowRatings =
+			!!ratingsCount && !!averageRating && showRatings;
 
 		return (
 			<ProductPageWrapper key='content-page'>
@@ -1103,7 +1110,11 @@ class ProductPageElements extends ProductPageBase {
 					</Conditional>
 
 					<Conditional
-						if={topUserReviews && topUserReviews.length > 0}
+						if={
+							shouldShowRatings &&
+							topUserReviews &&
+							topUserReviews.length > 0
+						}
 					>
 						<div id='reviews-section'>
 							<AccordionContentSection

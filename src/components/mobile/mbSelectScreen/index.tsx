@@ -246,7 +246,7 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 
 	const {
 		name: headerTitle,
-		reviewsDetails: { averageRating, ratingsCount },
+		reviewsDetails: { averageRating, ratingsCount, showRatings },
 		imageUploads,
 	} = product;
 
@@ -357,6 +357,7 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 					averageRating={averageRating}
 					ratingsCount={ratingsCount}
 					headerTitle={headerTitle}
+					showRatings={showRatings}
 				/>
 				<SelectTab
 					isOverlayed={isCalendarOpen}

@@ -20,6 +20,7 @@ type Props = {
 	reviewsDetails: {
 		ratingsCount: number;
 		averageRating: number;
+		showRatings?: boolean;
 	};
 	allTags: any;
 	trackWidgetClick: () => void;
@@ -32,11 +33,9 @@ const ProductBannerContent = ({
 	allTags,
 	trackWidgetClick,
 }: Props) => {
-	const { ratingsCount, averageRating } = reviewsDetails;
+	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
 	const suffixProductName = getSuffixNameFromTag(allTags);
 	const productRatingRef = useRef<HTMLButtonElement | null>(null);
-
-	// const ratingColor = () => getRatingColor(colors, averageRating);
 
 	const onRatingClick = useCallback(() => {
 		trackWidgetClick();
@@ -74,7 +73,7 @@ const ProductBannerContent = ({
 					onClick={onRatingClick}
 					aria-label='Read product ratings'
 				>
-					<Conditional if={!!averageRating}>
+					<Conditional if={showRatings}>
 						<StarFullSvg
 							width={16}
 							height={16}
@@ -83,12 +82,12 @@ const ProductBannerContent = ({
 					</Conditional>
 
 					<span className='product-rating-value'>
-						{averageRating
+						{showRatings
 							? averageRating.toFixed(1)
 							: strings.CMN_NEW}
 					</span>
 
-					<Conditional if={!!averageRating}>
+					<Conditional if={showRatings}>
 						<LSpan className='product-rating-text'>
 							{`(${truncateNumber(ratingsCount)})`}
 						</LSpan>

@@ -236,6 +236,7 @@ const ProductCardComponent = ({
 		ratingCount,
 		media: { productImages },
 		microBrandsHighlight,
+		showRatings = true,
 	} = productCard;
 	const { l1Booster, l2Booster } = getProductBoosters({
 		productCard,
@@ -256,7 +257,7 @@ const ProductCardComponent = ({
 		}) || false;
 	const cashback = getProductCashback(productCard);
 	const hasDescriptors = !!listingPrice && hasInstantConfirmation;
-	const constructStructuralData = averageRating > 0 && ratingCount > 0;
+	const ratingsPresent = averageRating > 0 && ratingCount > 0 && showRatings;
 	const hasSpecialOffer =
 		!!listingPrice &&
 		productHasSpecialOffer({
@@ -359,17 +360,17 @@ const ProductCardComponent = ({
 						<Ratings>
 							<div className='product-rating'>
 								<LSpan className={'rating-count'}>
-									{averageRating
+									{showRatings
 										? averageRating.toFixed(1)
 										: strings.CMN_NEW}
 								</LSpan>
 
-								<Conditional if={averageRating}>
+								<Conditional if={showRatings}>
 									<StarSvg className='star-svg' />
 								</Conditional>
 							</div>
 
-							<Conditional if={constructStructuralData}>
+							<Conditional if={ratingsPresent}>
 								<Reviews
 									className={'review-count'}
 									aria-hidden='true'

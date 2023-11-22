@@ -560,7 +560,8 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { longitude, latitude } = startLocation;
-		const { reviewsCount, averageRating, ratingsCount } = reviewsDetails;
+		const { reviewsCount, averageRating, ratingsCount, showRatings } =
+			reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
@@ -590,6 +591,8 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
 		const { isButtonLoading } = this.state;
+		const shouldShowRatings =
+			!!ratingsCount && !!averageRating && showRatings;
 
 		return (
 			<div>
@@ -611,11 +614,12 @@ class ProductPageElements extends ProductPageBase {
 								<ProductNameWrapper>
 									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
 								</ProductNameWrapper>
-								<Conditional if={ratingsCount > 0}>
+								<Conditional if={showRatings}>
 									<ProductRating
 										reviewsCount={reviewsCount}
 										numRatings={ratingsCount}
 										avgRating={averageRating}
+										showRatings={showRatings}
 										trackRatingsWidgetClicks={
 											this.trackRatingsWidgetClicks
 										}
@@ -765,7 +769,11 @@ class ProductPageElements extends ProductPageBase {
 							</Conditional>
 
 							<Conditional
-								if={topReviews && topReviews.length > 0}
+								if={
+									showRatings &&
+									topReviews &&
+									topReviews.length > 0
+								}
 							>
 								<div id='reviews-section'>
 									<AccordionContentSection

@@ -207,6 +207,7 @@ export const ProductContentSection = forwardRef(
 			scrollToReviews,
 		}));
 
+		const { showRatings } = reviewsDetails;
 		return (
 			<ProductWrapper>
 				<Conditional if={highlights}>
@@ -327,7 +328,13 @@ export const ProductContentSection = forwardRef(
 						trackSectionClick={trackSectionClick}
 					/>
 				</Conditional>
-				<Conditional if={topUserReviews && topUserReviews.length > 0}>
+				<Conditional
+					if={
+						showRatings &&
+						topUserReviews &&
+						topUserReviews.length > 0
+					}
+				>
 					<div ref={reviewRef}>
 						<AccordionContentSection
 							heading={

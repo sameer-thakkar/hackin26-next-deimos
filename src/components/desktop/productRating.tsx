@@ -34,16 +34,19 @@ const RatingValue = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
-const ReviewLink = styled.div`
-	margin-left: 0.8rem;
+const ReviewLink = styled.div<{ $isShowingRatingsCount?: boolean }>`
+	margin-left: ${({ $isShowingRatingsCount }) =>
+		$isShowingRatingsCount ? '0.8rem' : '0'};
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-
 	.rating-link {
-		color: ${colors.GREY['66']};
+		color: ${({ $isShowingRatingsCount }) =>
+			$isShowingRatingsCount
+				? colors.GREY['66']
+				: colors.BRAND_COLORS.HEADOUT_CANDY};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-
 		&.active-link {
-			text-decoration: underline;
+			text-decoration: ${({ $isShowingRatingsCount }) =>
+				$isShowingRatingsCount ? 'underline' : 'none'};
 		}
 	}
 `;
@@ -54,6 +57,7 @@ type Props = {
 	reviewsCount?: number;
 	trackRatingsWidgetClicks?: any;
 	onClick?: () => void;
+	showRatings?: boolean;
 };
 
 const ProductRating = ({
@@ -62,6 +66,7 @@ const ProductRating = ({
 	reviewsCount,
 	trackRatingsWidgetClicks,
 	onClick,
+	showRatings = true,
 }: Props) => {
 	const onRatingClick = () => {
 		const reviewSectionNode = document?.querySelector('#reviews-section');
@@ -93,16 +98,21 @@ const ProductRating = ({
 			hasReviewsSection={reviewsCount > 0}
 			data-qa-marker='product-rating'
 		>
-			<StarIcon aria-hidden='true' role='img' />
-			<RatingValue aria-hidden='true'>
-				{avgRating?.toFixed(1)}
-			</RatingValue>
+			{showRatings && (
+				<>
+					<StarIcon aria-hidden='true' role='img' />
+					<RatingValue aria-hidden='true'>
+						{avgRating?.toFixed(1)}
+					</RatingValue>
+				</>
+			)}
 			<ReviewLink
 				role='link'
 				tabIndex={0}
 				aria-label='Scroll to reviews section'
 				aria-describedby='reviews-section'
 				onKeyDown={handleKeyPress}
+				$isShowingRatingsCount={showRatings}
 			>
 				(
 				<LSpan
@@ -110,10 +120,13 @@ const ProductRating = ({
 						reviewsCount && reviewsCount > 0 ? 'active-link' : ''
 					}`}
 				>
-					{numRatings}{' '}
-					{numRatings && numRatings > 1
-						? strings.RATINGS.plural
-						: strings.RATINGS.singular}
+					{showRatings && numRatings
+						? `${numRatings} ${
+								numRatings > 1
+									? strings.RATINGS.plural
+									: strings.RATINGS.singular
+						  }`
+						: strings.CMN_NEW}
 				</LSpan>
 				)
 			</ReviewLink>
