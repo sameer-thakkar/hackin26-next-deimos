@@ -153,36 +153,36 @@ class SelectScreen extends React.Component<
 		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
 
-		const { host, pathname } = window.location;
-		const cookie = cookies.get();
-		const hsid = cookie['h-sid'];
-		const prevPathname = sessionStorage.getItem('prevPathName');
+		// const { host, pathname } = window.location;
+		// const cookie = cookies.get();
+		// const hsid = cookie['h-sid'];
+		// const prevPathname = sessionStorage.getItem('prevPathName');
 
-		let trackRevamp = false;
+		// let trackRevamp = false;
 
-		if (pathname.includes('/select')) {
-			if (
-				!(
-					prevPathname?.includes('/select') &&
-					pathname.includes('/select')
-				) ||
-				prevPathname.match(/\d+/) === pathname.match(/\d+/)
-			) {
-				trackRevamp = true;
-			}
+		// if (pathname.includes('/select')) {
+		// 	if (
+		// 		!(
+		// 			prevPathname?.includes('/select') &&
+		// 			pathname.includes('/select')
+		// 		) ||
+		// 		prevPathname.match(/\d+/) === pathname.match(/\d+/)
+		// 	) {
+		// 		trackRevamp = true;
+		// 	}
 
-			if (prevPathname !== pathname) {
-				sessionStorage.setItem('prevPathName', pathname);
-			}
-		}
+		// 	if (prevPathname !== pathname) {
+		// 		sessionStorage.setItem('prevPathName', pathname);
+		// 	}
+		// }
 
-		if (host.includes('book.') || !isProductionEnvironment()) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
-				hsid,
-				!trackRevamp,
-			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
-		}
+		// if (host.includes('book.') || !isProductionEnvironment()) {
+		// 	getABTestingVariantBySandboxId(
+		// 		EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
+		// 		hsid,
+		// 		trackRevamp,
+		// 	) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
+		// }
 
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
