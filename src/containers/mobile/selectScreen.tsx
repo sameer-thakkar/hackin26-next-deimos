@@ -180,7 +180,7 @@ class SelectScreen extends React.Component<
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
 				hsid,
-				trackRevamp,
+				!trackRevamp,
 			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
 		}
 
