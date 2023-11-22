@@ -17,8 +17,6 @@ export enum VARIANTS {
 	HIDE_MULTI_CITIES = 'Control',
 	SHOW_NEW_ITINERARY_CARD_DESIGN = 'Treatment',
 	HIDE_NEW_ITINERARY_CARD_DESIGN = 'Control',
-	SHOW_APP_ONLY_PRICING = 'Treatment',
-	HIDE_APP_ONLY_PRICING = 'Control',
 	SHOW_REVAMP_SELECT_PAGE = 'Treatment',
 	HIDE_REVAMP_SELECT_PAGE = 'Control',
 	SHOW_NEW_EXPERIENCE_PAGE_DESIGN = 'Treatment',
@@ -37,7 +35,6 @@ export const EXPERIMENT_NAMES = {
 	COMBO_UPSELL_SCREEN_EXPERIMENT: 'Combo Upgrade Screen Experiment 2',
 	MULTI_CITIES_CONFIRMATION: 'Cross-City Recommendations Experiment',
 	ITINERARY_CARD_REDESIGN: 'Itinerary Card Revamp Experiment',
-	APP_ONLY_PRICING: 'App Only Pricing',
 	REVAMP_SELECT_PAGE: 'Revamped Select Page - 2',
 	EXPERIENCE_PAGE_REDESIGN: 'Experience Page Revamp Experiment',
 	GUIDED_TOUR: 'DWEB Guided Tours Booking Flow Upgrade Experiment',
@@ -88,11 +85,6 @@ export const EXPERIMENTS = {
 			VARIANTS.HIDE_NEW_ITINERARY_CARD_DESIGN,
 		],
 		[100, 0],
-	),
-	[EXPERIMENT_NAMES.APP_ONLY_PRICING]: new Experiment(
-		EXPERIMENT_NAMES.APP_ONLY_PRICING,
-		[VARIANTS.SHOW_APP_ONLY_PRICING, VARIANTS.HIDE_APP_ONLY_PRICING],
-		[50, 50],
 	),
 	[EXPERIMENT_NAMES.REVAMP_SELECT_PAGE]: new Experiment(
 		EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,

@@ -7,7 +7,6 @@ import { checkLastVisitedInDays } from 'Utils/dateUtils';
 import { isServer } from 'Utils/envUtils';
 
 import {
-	APP_ONLY_POPUP_STATE_KEY,
 	BOOKING_SELECTION_LSCACHE_EXPIRY,
 	LSCACHE_PARAM,
 	STORE_ENTITY_TYPE,
@@ -258,18 +257,4 @@ export const getRecentEntitiesFromLocalStore = (key: string) => {
 	if (isServer()) return;
 	let recentlyViewedEntities = read(key);
 	return recentlyViewedEntities;
-};
-
-export const getAppOnlyPopupStateFromLocalStore = (id: string) => {
-	if (isServer()) return;
-	const appOnlyState = read(APP_ONLY_POPUP_STATE_KEY);
-	if (appOnlyState) return appOnlyState[id]?.closed;
-};
-
-export const storeAppOnlyPopupState = (id: string, state: any) => {
-	let appOnlyState = read(APP_ONLY_POPUP_STATE_KEY) ?? {};
-	appOnlyState[id] = state;
-	setTimeout(() => {
-		write(APP_ONLY_POPUP_STATE_KEY, appOnlyState);
-	}, 0);
 };

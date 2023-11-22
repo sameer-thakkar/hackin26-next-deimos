@@ -16,7 +16,6 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
-import { PopupDrawer } from 'Components/common/appDiscountPopup';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/htmlSection';
@@ -91,7 +90,6 @@ import {
 } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
-	APP_ONLY_DISCOUNTS_DATA,
 	BOOKING_FLOW_TYPE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	QUERY_PARAM,
@@ -425,7 +423,6 @@ class ProductPageElements extends ProductPageBase {
 		nextStepCTAClicked: false,
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
-		isAppOnlyExperimentRecorded: false,
 		showAppOnlyPopup: false,
 		isRedesignedExperiment: false,
 	};
@@ -440,7 +437,6 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		this.setExperienceRedesignVariant();
-		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
 
@@ -456,13 +452,6 @@ class ProductPageElements extends ProductPageBase {
 		if (hsid && hsid !== prevHsid && !this.state.isRedesignedExperiment) {
 			this.setExperienceRedesignVariant();
 		}
-
-		if (
-			hsid &&
-			hsid !== prevHsid &&
-			!this.state.isAppOnlyExperimentRecorded
-		)
-			this.setPopupExperimentVariant();
 	}
 
 	componentWillUnmount() {
@@ -1410,10 +1399,6 @@ class ProductPageElements extends ProductPageBase {
 							</OverlayFooterContainer>
 						</ContentOverlayWrapper>
 					</ContentOverlay>
-				</Conditional>
-
-				<Conditional if={this.state.showAppOnlyPopup}>
-					<PopupDrawer discountData={APP_ONLY_DISCOUNTS_DATA[id]} />
 				</Conditional>
 			</ProductPageWrapper>
 		);

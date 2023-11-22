@@ -12,7 +12,6 @@ import ProductPageBase, {
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
-import { PopupDrawer } from 'Components/common/appDiscountPopup';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
@@ -77,8 +76,6 @@ import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
-	APP_ONLY_DISCOUNTS_DATA,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -206,7 +203,6 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setPopupExperimentVariant();
 		this.sendAnalyticsEvents();
 	}
 
@@ -214,7 +210,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData, hsid } = this.props;
+		const { product, inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
 
 		if (
@@ -229,13 +225,6 @@ class ProductPageElements extends ProductPageBase {
 		if (product) {
 			this.preCalculate();
 		}
-
-		if (
-			hsid &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			!this.state.isAppOnlyExperimentRecorded
-		)
-			this.setPopupExperimentVariant();
 	}
 
 	preCalculate = () => {
@@ -992,9 +981,6 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						onClick={this.handleVariantBarClick}
 					/>
-				</Conditional>
-				<Conditional if={this.state.showAppOnlyPopup}>
-					<PopupDrawer discountData={APP_ONLY_DISCOUNTS_DATA[id]} />
 				</Conditional>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<DownloadAppSection isMid={true} />

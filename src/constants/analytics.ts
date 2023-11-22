@@ -142,7 +142,6 @@ export const ANALYTICS_PROPERTIES = {
 		TOAST_MSG: 'Toast Message',
 	},
 	LIVE_PRICING_ENABLED: 'Is Live Pricing Enabled',
-	APP_ONLY_DISCOUNT: 'App Only Discount',
 	PROMOCODE_DISPLAYED: 'Promocode Displayed',
 	FILTER_NAME: 'Filter Name',
 	ENTITY_TYPE: 'Entity Type',
@@ -274,11 +273,6 @@ export const ANALYTICS_EVENTS = {
 		CLOSED: 'Story Mode Closed',
 		SCROLLED: 'Reviews Media Scrolled',
 		READ_MORE: 'Read More Clicked',
-	},
-	APP_DISCOUNT: {
-		POPUP_VIEWED: 'Experience Page Popup Viewed',
-		POPUP_CLOSED: 'Experience Page Popup Closed',
-		POPUP_CTA_CLICKED: 'Experience Page CTA Clicked',
 	},
 	PERSONA: {
 		SELECTED: 'Persona Selected',

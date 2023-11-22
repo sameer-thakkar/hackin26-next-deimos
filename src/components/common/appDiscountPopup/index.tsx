@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 
 import Copy from 'Assets/svg/copy';
@@ -6,15 +6,8 @@ import DoubleChevron from 'Assets/svg/doubleChevron';
 import Tick from 'Assets/svg/tick';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import { trackEvent } from 'Utils/analytics';
-import {
-	getAppOnlyPopupStateFromLocalStore,
-	storeAppOnlyPopupState,
-} from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { TDiscountData } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -39,6 +32,15 @@ const bottomRightPosition = {
 	bottom: '0',
 };
 
+type TDiscountData = {
+	id: string;
+	discountInPercentage: number;
+	deepLinkDweb: string;
+	deepLinkMweb: string;
+	qrLink: string;
+	couponCode: string;
+};
+
 export const PopupDrawer = ({
 	discountData,
 }: {
@@ -56,53 +58,12 @@ export const PopupDrawer = ({
 		},
 	);
 
-	useEffect(() => {
-		const isPopupClosed = getAppOnlyPopupStateFromLocalStore(
-			discountData.id,
-		);
-		if (isPopupClosed !== undefined) {
-			//closed popup previously
-			toggleIsOpen(!isPopupClosed);
-		} else {
-			//first time
-			toggleIsOpen(true);
-		}
-	}, [discountData.id]);
-
 	const toggleDrawer = () => {
-		if (isOpen) {
-			storeAppOnlyPopupState(discountData.id, { closed: true });
-		} else {
-			storeAppOnlyPopupState(discountData.id, { closed: false });
-		}
 		toggleIsOpen(!isOpen);
 	};
 
 	const toggleIsOpen = (popupState: boolean) => {
 		setIsOpen(popupState);
-		sendPopupEvent(popupState);
-	};
-
-	const sendPopupEvent = (popupViewed: boolean) => {
-		trackEvent({
-			eventName: popupViewed
-				? ANALYTICS_EVENTS.APP_DISCOUNT.POPUP_VIEWED
-				: ANALYTICS_EVENTS.APP_DISCOUNT.POPUP_CLOSED,
-			[ANALYTICS_PROPERTIES.POPUP_TYPE]:
-				ANALYTICS_PROPERTIES.APP_ONLY_DISCOUNT,
-			[ANALYTICS_PROPERTIES.APP_ONLY_DISCOUNT]:
-				discountData.discountInPercentage,
-			[ANALYTICS_PROPERTIES.PROMOCODE_DISPLAYED]: discountData.couponCode,
-		});
-	};
-	const sendPopupCTAClickEvent = (ctaType: string) => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.APP_DISCOUNT.POPUP_CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: ctaType,
-			[ANALYTICS_PROPERTIES.APP_ONLY_DISCOUNT]:
-				discountData.discountInPercentage,
-			[ANALYTICS_PROPERTIES.PROMOCODE_DISPLAYED]: discountData.couponCode,
-		});
 	};
 
 	return (
@@ -166,19 +127,10 @@ export const PopupDrawer = ({
 								<CouponCodeField
 									couponCode={discountData.couponCode}
 									isMobile={isMobile}
-									onClickEvent={() =>
-										sendPopupCTAClickEvent(
-											'Copy Coupon Code',
-										)
-									}
 								/>
 							</div>
 							<Conditional if={isMobile}>
-								<StyledBookAppBtn
-									onClick={() =>
-										sendPopupCTAClickEvent('Book In App')
-									}
-								>
+								<StyledBookAppBtn>
 									<Link
 										prefetch={false}
 										href={discountData.deepLinkMweb}
@@ -231,7 +183,7 @@ const CouponCodeField = ({
 }: {
 	couponCode: string;
 	isMobile: boolean;
-	onClickEvent: () => void;
+	onClickEvent?: () => void;
 }) => {
 	const [isCopied, setIsCopied] = useState(false);
 
