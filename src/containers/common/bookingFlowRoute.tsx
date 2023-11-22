@@ -318,14 +318,20 @@ const BookingFlowRouteScreen = ({
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
 			return isDesktop ? null : (
-				<SelectScreenMobile subStage={subStageAsPerUrl}>
+				<SelectScreenMobile
+					showRevampExperiment={showRevampExperiment}
+					subStage={subStageAsPerUrl}
+				>
 					<SelectTimeScreenMobile />
 				</SelectScreenMobile>
 			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : (
-				<SelectScreenMobile subStage={subStageAsPerUrl}>
+				<SelectScreenMobile
+					showRevampExperiment={showRevampExperiment}
+					subStage={subStageAsPerUrl}
+				>
 					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SelectScreenMobile>
