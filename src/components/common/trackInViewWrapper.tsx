@@ -9,6 +9,13 @@ const rootMargin = PlatformUtils.isDesktop()
 	: '0px 0px -200px 0px';
 
 const fireOnIntersectionOnly = true;
+
+/**
+ * Needs the tracked child element to have
+ * `core-section-header-container` class for
+ * correct `ranking` calculation.
+ */
+
 export const TrackScrollIntoView = ({
 	callback,
 	children,

@@ -5,3 +5,7 @@ export type TGalleryItemProps = {
 	lang: string;
 	rank: number;
 };
+
+export type TPersonaEntryBoxProps = {
+	onScrollIntoView?: (ref: any) => void;
+};

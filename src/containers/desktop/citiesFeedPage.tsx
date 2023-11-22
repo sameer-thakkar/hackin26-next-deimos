@@ -299,7 +299,12 @@ const CitiesPageElements = ({
 					/>
 					<SpaceBlock space={1.8} />
 					<Conditional if={shouldShowPersonaSection}>
-						<PersonaAffinityEntryBox />
+						<PersonaAffinityEntryBox
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								CITY_PAGE.PERSONA_AFFINITY,
+							)}
+						/>
 					</Conditional>
 					<SpaceBlock space={5.4} />
 					{sections.map((section: any) => (

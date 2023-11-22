@@ -9,6 +9,7 @@ import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
@@ -32,7 +33,7 @@ import {
 	HeadingContainer,
 	InnerContainer,
 } from './styles';
-import type { TGalleryItemProps } from './types';
+import type { TGalleryItemProps, TPersonaEntryBoxProps } from './types';
 
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
@@ -71,7 +72,9 @@ const GalleryItem = ({
 	);
 };
 
-const PersonaAffinityEntryBox = () => {
+const PersonaAffinityEntryBox = ({
+	onScrollIntoView,
+}: TPersonaEntryBoxProps) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const swiperRef = useRef<SwiperRefActions>(null);
 
@@ -99,22 +102,24 @@ const PersonaAffinityEntryBox = () => {
 	return (
 		<Container>
 			<InnerContainer>
-				<HeadingContainer>
-					<Heading>
-						{strings.formatString(
-							strings.PERSONA_AFFINITY.SECTION_HEADING,
-							cityName,
-						)}
-					</Heading>
-					<Conditional if={isDesktop && galleryItems.length > 4}>
-						<NavigationButtons
-							showLeftArrow={showLeftArrow}
-							showRightArrow={showRightArrow}
-							prevSlide={swiperRef.current?.prevSlide}
-							nextSlide={swiperRef.current?.nextSlide}
-						/>
-					</Conditional>
-				</HeadingContainer>
+				<TrackScrollIntoView callback={onScrollIntoView}>
+					<HeadingContainer className='core-section-header-container'>
+						<Heading>
+							{strings.formatString(
+								strings.PERSONA_AFFINITY.SECTION_HEADING,
+								cityName,
+							)}
+						</Heading>
+						<Conditional if={isDesktop && galleryItems.length > 4}>
+							<NavigationButtons
+								showLeftArrow={showLeftArrow}
+								showRightArrow={showRightArrow}
+								prevSlide={swiperRef.current?.prevSlide}
+								nextSlide={swiperRef.current?.nextSlide}
+							/>
+						</Conditional>
+					</HeadingContainer>
+				</TrackScrollIntoView>
 				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 					<Swiper
 						slidesToScrollBy={4}

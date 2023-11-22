@@ -295,7 +295,7 @@ export const ANALYTICS_EVENTS = {
 		COLLECTIONS_FILTERED: 'Collections Filtered',
 		COLLECTION_FILTER_APPLIED: 'Collection Filter Applied',
 		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
-  },
+	},
 	IMAGE_GALLERY: {
 		OPENED: 'Image Gallery Opened',
 		CLOSED: 'Image Gallery Closed',
@@ -344,6 +344,7 @@ export const CITY_PAGE = {
 	MUST_DO_THINGS: 'Must Do Things',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	NEARBY_CITIES: 'Nearby Cities',
+	PERSONA_AFFINITY: 'Persona Affinity',
 };
 export const PRODUCT_PAGE = {
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
