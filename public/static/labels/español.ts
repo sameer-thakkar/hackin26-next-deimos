@@ -1704,6 +1704,10 @@ export const ES = {
 		CONFIRMATION_NUMBER: 'Ver número de confirmación',
 		SCAN_TICKETS: 'escanear el código',
 		DOWNLOAD_TICKETS: 'Descargar la entrada',
+		ACCESS_TRACKING_LINK: 'Acceder al enlace de seguimiento',
+		TRACKING_LINK: 'Enlace de Seguimiento',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Accede a los detalles del conductor y la información del punto de encuentro aquí.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
 			'Descarga y presenta estas entradas en el recinto.',
 		ESCORTED_ENTRY_CALLOUT: {

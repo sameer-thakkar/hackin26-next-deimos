@@ -1174,6 +1174,10 @@ export const KO = {
 		CONFIRMATION_NUMBER: '확인 번호 표시',
 		SCAN_TICKETS: '티켓 스캔',
 		DOWNLOAD_TICKETS: '티켓 다운로드',
+		ACCESS_TRACKING_LINK: '추적 링크에 액세스',
+		TRACKING_LINK: '추적 링크',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'여기에서 운전자 세부 정보 및 만남 장소 정보에 액세스하세요.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
 			'티켓을 다운로드한 뒤 공연장에서 제시하세요.',
 		ESCORTED_ENTRY_CALLOUT: {

@@ -1690,6 +1690,10 @@ export const IT = {
 		CONFIRMATION_NUMBER: 'Mostra il numero di conferma',
 		SCAN_TICKETS: 'Codice da scannerizzare',
 		DOWNLOAD_TICKETS: 'Scarica il biglietto',
+		ACCESS_TRACKING_LINK: 'Accedi al link di tracciamento',
+		TRACKING_LINK: 'Collegamento di Tracciamento',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Accedi ai dettagli del conducente e alle informazioni sul punto di incontro qui.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH: `Scarica e mostra questi biglietti al sito dell'esperienza.`,
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Informazioni importanti',

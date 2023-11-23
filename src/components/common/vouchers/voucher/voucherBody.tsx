@@ -29,6 +29,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import {
+	ETourType,
 	TicketRedemptionMethods,
 	TicketVisibilityOverride,
 	TVoucherData,
@@ -72,6 +73,7 @@ const VoucherBody = ({
 		tourStartTime,
 		tourEndTime,
 		tourInventoryType,
+		tourType,
 		partnerReferenceNumber,
 		validity,
 		tourDate,
@@ -115,6 +117,19 @@ const VoucherBody = ({
 					paxIndividualDetails?.paxPrice ?? paxDetails[0]?.paxPrice
 			  }`
 			: null;
+
+	const getVoucherTicketHeading = (): string => {
+		switch (true) {
+			case tourType === ETourType.AIRPORT_TRANSFER:
+				return strings.VOUCHER.TRACKING_LINK;
+			case multipleTickets || (ticketType.pdf?.length ?? 0) >= 1:
+				return strings.VOUCHER.YOUR_TICKET;
+			case (ticketType.text?.length ?? 0) >= 1:
+				return strings.VOUCHER.CONFIRMATION_NUMBER;
+			default:
+				return strings.VOUCHER.SCAN_TICKETS;
+		}
+	};
 
 	return (
 		<VoucherContainer>
@@ -179,14 +194,7 @@ const VoucherBody = ({
 
 				<Conditional if={!hideAttachments}>
 					<div className='voucher-ticket-header'>
-						<LH2>
-							{multipleTickets || ticketType.pdf?.length >= 1
-								? strings.VOUCHER.YOUR_TICKET
-								: ticketType.text?.length >= 1
-								? strings.VOUCHER.CONFIRMATION_NUMBER
-								: strings.VOUCHER.SCAN_TICKETS}
-						</LH2>
-
+						<LH2>{getVoucherTicketHeading()}</LH2>
 						<Conditional if={multipleTickets}>
 							<LP className='ticket-subheading'>
 								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
@@ -197,7 +205,11 @@ const VoucherBody = ({
 							if={ticketType.pdf?.length >= 1 && !multipleTickets}
 						>
 							<LP className='ticket-subheading'>
-								{strings.VOUCHER.DOWNLOAD_AND_SHOW_PARAGRAPH}
+								{tourType === ETourType.AIRPORT_TRANSFER
+									? strings.VOUCHER
+											.ACCESS_DRIVER_AND_RIDE_DETAILS
+									: strings.VOUCHER
+											.DOWNLOAD_AND_SHOW_PARAGRAPH}
 							</LP>
 						</Conditional>
 					</div>
@@ -229,6 +241,7 @@ const VoucherBody = ({
 						multipleTickets={multipleTickets}
 						isDummy={isDummy}
 						isDisneyVoucher={isDisneyVoucher}
+						tourType={tourType}
 					/>
 					<hr />
 				</Conditional>

@@ -1654,6 +1654,10 @@ export const NL = {
 		CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
 		SCAN_TICKETS: 'Scan Tickets',
 		DOWNLOAD_TICKETS: 'Download ticket',
+		ACCESS_TRACKING_LINK: 'Toegang tot trackinglink',
+		TRACKING_LINK: 'Volglink',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Hier krijgt u toegang tot de details van de chauffeur en informatie over de ontmoetingsplaats.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH: 'Download en laat tickets op locatie zien',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Belangrijk',

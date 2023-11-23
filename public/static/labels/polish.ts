@@ -1618,6 +1618,10 @@ export const PL = {
 		CONFIRMATION_NUMBER: 'Pokaż numer potwierdzenia',
 		SCAN_TICKETS: 'Skanuj bilety',
 		DOWNLOAD_TICKETS: 'Pobierz bilet',
+		ACCESS_TRACKING_LINK: 'Dostęp do linku śledzenia',
+		TRACKING_LINK: 'Łącze Śledzenia',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Otrzymaj dostęp do szczegółów kierowcy i informacji o miejscu spotkania tutaj.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH: 'Pobierz te bilety i okaż je w obiekcie.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Ważne',

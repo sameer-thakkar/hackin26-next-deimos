@@ -8,6 +8,8 @@ import { LineDivider } from 'Components/common/vouchers/commonStyles';
 
 import { strings } from 'Constants/strings';
 
+import { ETourType } from '../vouchers/voucher/interface';
+
 import { TicketContainer } from './style';
 
 interface ITicketSection {
@@ -20,6 +22,7 @@ interface ITicketSection {
 	multipleTickets: boolean;
 	isDummy: boolean;
 	isDisneyVoucher: boolean;
+	tourType?: ETourType;
 }
 
 export default function TicketSection({
@@ -27,6 +30,7 @@ export default function TicketSection({
 	multipleTickets,
 	isDummy,
 	isDisneyVoucher,
+	tourType,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	return (
@@ -52,11 +56,24 @@ export default function TicketSection({
 										target='_blank'
 										rel='noopener noreferrer'
 									>
-										<button>{`${
-											strings.VOUCHER.DOWNLOAD_TICKETS
-										} ${ticket.name ? ticket.name : ''} ${
-											pdf?.length > 1 ? idx + 1 : ''
-										}`}</button>
+										<button>
+											{tourType ===
+											ETourType.AIRPORT_TRANSFER
+												? strings.VOUCHER
+														.ACCESS_TRACKING_LINK
+												: `${
+														strings.VOUCHER
+															.DOWNLOAD_TICKETS
+												  } ${
+														ticket.name
+															? ticket.name
+															: ''
+												  } ${
+														pdf?.length > 1
+															? idx + 1
+															: ''
+												  }`}
+										</button>
 									</a>
 								</div>
 							</div>

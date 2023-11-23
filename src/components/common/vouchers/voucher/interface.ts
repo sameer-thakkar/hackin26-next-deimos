@@ -105,6 +105,15 @@ export module MVoucher {
 
 export type TLanguage = 'EN' | 'DE' | 'PT' | 'ES' | 'FR' | 'NL' | 'IT';
 
+export enum ETourType {
+	AIRPORT_TRANSFER = 'AIRPORT_TRANSFER',
+	TOUR = 'TOUR',
+	EVENT = 'EVENT',
+	ATTRACTION = 'ATTRACTION',
+	ACTIVITY = 'ACTIVITY',
+	TRANSFER = 'TRANSFER ',
+}
+
 export interface TVoucherData {
 	bookingDetails: {
 		extraInformationHtml: string;
@@ -117,6 +126,7 @@ export interface TVoucherData {
 		tourStartTime: string;
 		tourEndTime: string;
 		tourInventoryType: InventoryType;
+		tourType: ETourType;
 		partnerReferenceNumber: string;
 		validity: string;
 		tourDate: string;

@@ -1687,6 +1687,7 @@ export const AR = {
 		CONFIRMATION_NUMBER: 'عرض رقم التأكيد',
 		SCAN_TICKETS: 'فحص التذاكر',
 		DOWNLOAD_TICKETS: 'تنزيل التذكرة',
+		ACCESS_TRACKING_LINK: 'الوصول إلى رابط التتبع',
 		DOWNLOAD_AND_SHOW_PARAGRAPH: 'قم بتنزيل وإظهار هذه التذاكر في المكان.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'مهم',

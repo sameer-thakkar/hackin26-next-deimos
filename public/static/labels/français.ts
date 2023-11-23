@@ -1686,6 +1686,10 @@ export const FR = {
 		CONFIRMATION_NUMBER: 'Montrez le numéro de confirmation',
 		SCAN_TICKETS: 'Scannez les billets',
 		DOWNLOAD_TICKETS: 'Télécharger le billet',
+		ACCESS_TRACKING_LINK: 'Accéder au lien de suivi',
+		TRACKING_LINK: 'Lien de Suivi',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Accédez aux détails du conducteur et aux informations sur le lieu de rencontre ici.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
 			'Téléchargez et montrez ces billets sur place.',
 		ESCORTED_ENTRY_CALLOUT: {

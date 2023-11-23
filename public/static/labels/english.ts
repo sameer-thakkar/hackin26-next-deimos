@@ -1773,6 +1773,10 @@ export const EN = {
 		CONFIRMATION_NUMBER: 'Show confirmation number',
 		SCAN_TICKETS: 'Scan tickets',
 		DOWNLOAD_TICKETS: 'Download Ticket',
+		ACCESS_TRACKING_LINK: 'Access Tracking Link',
+		TRACKING_LINK: 'Tracking Link',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Access the driver details and meeting point information here.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
 			'Download and show these tickets at the venue.',
 		ESCORTED_ENTRY_CALLOUT: {
