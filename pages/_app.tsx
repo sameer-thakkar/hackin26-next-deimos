@@ -107,6 +107,7 @@ import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
 import { getDomainConfig } from 'Thunks/domain';
 import { fetchLanguages } from 'Thunks/language';
+import { fetchUserDetails } from 'Thunks/user';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
@@ -142,6 +143,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
+import { AquaGlobalStyleObject } from 'Static/globalStyles/aqua';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
@@ -152,7 +154,6 @@ const CookieBanner = dynamic(
 		),
 	{ ssr: false },
 );
-
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -175,6 +176,11 @@ const Error = dynamic(() => import('pages/_error'));
 const NotificationToast = dynamic(
 	() => import('Components/common/headoutToast'),
 	{ ssr: false },
+);
+const MembershipFlowHandler = dynamic(() =>
+	import('Containers/common/MembershipFlowHandler').then(
+		module => module.MembershipFlowHandler,
+	),
 );
 
 const Clarity = () => {
@@ -338,6 +344,12 @@ class AppElements extends App<Props> {
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
+		const state = store.getState();
+		const userAlreadyInStore = state?.user?.user?.customerId;
+		if (!userAlreadyInStore && cookies[COOKIE.IS_SIGNED_IN]?.length) {
+			// only fetch if user is not in store
+			store.dispatch(fetchUserDetails({ cookies }));
+		}
 		if (cookies?.currentCurrency)
 			setCurrencyCookie(cookies.currentCurrency);
 
@@ -708,6 +720,7 @@ class AppElements extends App<Props> {
 				BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
 				location,
 			);
+		const isHomePage = isHomePageUrl(location.pathname);
 
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
@@ -743,7 +756,7 @@ class AppElements extends App<Props> {
 			'content-main': !isPaymentProofPage,
 		});
 		const headerClassMobile = classNames({
-			'content-main': !isHomePageUrl(location.pathname),
+			'content-main': !isHomePage,
 			'no-padding': true,
 			'bg-white': isHelpPage,
 		});
@@ -759,6 +772,7 @@ class AppElements extends App<Props> {
 					{this.getLanguageBasedGlobalStyling(lang)}
 					<AccessibilityGlobalStyle />
 					<GlobalFocusStyle />
+					<AquaGlobalStyleObject />
 					<Head>
 						{PlatformUtils.isDesktop() ? null : (
 							<meta
@@ -802,6 +816,12 @@ class AppElements extends App<Props> {
 									setFetchNearbyCities={() =>
 										this.setFetchNearbyCities()
 									}
+								/>
+							</Conditional>
+
+							<Conditional if={!isHomePage}>
+								<MembershipFlowHandler
+									isDesktop={PlatformUtils.isDesktop()}
 								/>
 							</Conditional>
 
@@ -878,7 +898,6 @@ class AppElements extends App<Props> {
 							</AlgoliaSearchContext.Consumer>
 						</ProductCardProvider>
 					</AlgoliaSearchContextProvider>
-
 					<Conditional if={typeof window !== 'undefined'}>
 						<HeadoutSessionIdSetterComponent />
 					</Conditional>

@@ -4,13 +4,21 @@ import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+import { IMembershipDetails } from '@headout/aqua';
+
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
+import { trackEvent } from 'Utils/analytics';
 import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { hashCode } from 'Utils/integerUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
-import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import {
+	getDomainConfig,
+	getHost,
+	getMembershipDetailsFromReduxStore,
+} from 'Utils/stateUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
 	PROFILE_PAGE_TAB,
@@ -22,15 +30,24 @@ import colors from 'Static/typography/colors';
 
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
+import { HeadoutMembershipRedDot } from './headoutMembershipRedDot';
+import { HeadoutProImageTag } from './headoutProImgTag';
 import LinkWrapper from './linkWrapper';
+import { MembershipLoginItemHeading } from './membershipLoginItemHeading';
 
-const HeaderUserBoxWrapper = styled.div`
+const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 	position: relative;
 	margin-left: 12px;
 	display: flex;
 	align-items: center;
-	border: 1px solid ${colors.WHITE};
+	border-width: 1px;
+	border-style: solid;
 	border-radius: 50%;
+
+	${({ isMembershipUser }) =>
+		isMembershipUser
+			? `border-width: 1.5px; border-color: rgba(241, 76, 255, 1);}`
+			: `border-color: ${colors.WHITE}`};
 
 	.user-info-wrapper {
 		height: 100%;
@@ -43,6 +60,7 @@ const HeaderUserBoxWrapper = styled.div`
 			height: 40px;
 			border-radius: 50%;
 			overflow: hidden;
+			position: relative;
 
 			svg,
 			img {
@@ -74,7 +92,7 @@ const HeaderUserBoxWrapper = styled.div`
 		&.hovered {
 			z-index: 9999;
 			top: 6rem;
-			max-height: 50em;
+			max-height: 60em;
 			transform: scaleY(1);
 			opacity: 1;
 			pointer-events: auto;
@@ -88,13 +106,24 @@ const HeaderUserBoxWrapper = styled.div`
 
 		.user-details-wrapper {
 			margin: 2em;
+			${({ isMembershipUser }) =>
+				isMembershipUser && 'margin-bottom: 1.6em;'};
 			display: flex;
+
 			.user-image {
 				width: 5em;
 				height: 5em;
 				flex-shrink: 0;
 				overflow: hidden;
 				border-radius: 50%;
+				position: relative;
+
+				${({ isMembershipUser }) =>
+					isMembershipUser &&
+					`	border-width: 1.5px; 
+						border-style: solid;
+					 	border-color: rgba(241, 76, 255, 1);}
+					`};
 
 				svg,
 				img {
@@ -130,6 +159,10 @@ const HeaderUserBoxWrapper = styled.div`
 			.user-image-large {
 				cursor: pointer;
 			}
+		}
+
+		.mt0 {
+			margin-top: 0 !important;
 		}
 
 		.account-items {
@@ -209,6 +242,7 @@ type HeaderUserBoxProps = {
 	host?: string;
 	loginConfig?: any;
 	checkoutFlow?: boolean;
+	membershipDetails?: IMembershipDetails;
 };
 
 type HeaderUserBoxState = any;
@@ -236,6 +270,9 @@ class HeaderUserBox extends React.Component<
 
 	handleUserInfoDropdown = () => {
 		this.setState({ showUserInfo: !this.state.showUserInfo });
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.USER_PROFILE.ICON_CLICKED,
+		});
 	};
 
 	handleClickOutside = () => {
@@ -245,10 +282,18 @@ class HeaderUserBox extends React.Component<
 	getUserImage = () => {
 		const {
 			user: { name, imageUrl },
+			membershipDetails,
 		} = this.props;
+
+		const isMembershipUser =
+			membershipDetails && membershipDetails?.isActivated;
+
 		return (
 			<div className='user-image'>
 				<img alt={name} src={imageUrl ?? getRandomImage(name)} />
+				<Conditional if={isMembershipUser}>
+					<HeadoutProImageTag />
+				</Conditional>
 			</div>
 		);
 	};
@@ -261,6 +306,7 @@ class HeaderUserBox extends React.Component<
 			router: {
 				query: { lang },
 			},
+			membershipDetails,
 		} = this.props;
 		const { name, email, userProfileType, affiliateDetails } = user;
 
@@ -268,9 +314,14 @@ class HeaderUserBox extends React.Component<
 		const formattedWalletAmount = convertibleFormatPrice(user);
 
 		const langURLPrefix = lang && lang !== 'en' ? `/${lang}` : '';
+		const isMembershipUser =
+			membershipDetails && membershipDetails?.isActivated;
 
 		return (
-			<HeaderUserBoxWrapper className='header-user-box-wrapper'>
+			<HeaderUserBoxWrapper
+				className='header-user-box-wrapper'
+				isMembershipUser={isMembershipUser}
+			>
 				<Conditional if={showWrapper}>
 					<div
 						className='header-user-wrapper'
@@ -302,7 +353,16 @@ class HeaderUserBox extends React.Component<
 									</div>
 								</div>
 							</div>
-							<div className='account-items'>
+							<Conditional if={isMembershipUser}>
+								<MembershipLoginItemHeading
+									membershipDetails={membershipDetails!}
+								/>
+							</Conditional>
+							<div
+								className={`account-items ${
+									isMembershipUser ? 'mt0' : ''
+								}`}
+							>
 								<Conditional
 									if={
 										markUpEnabled &&
@@ -392,6 +452,9 @@ class HeaderUserBox extends React.Component<
 						</div>
 					</div>
 				</Conditional>
+				<Conditional if={isMembershipUser}>
+					<HeadoutMembershipRedDot />
+				</Conditional>
 			</HeaderUserBoxWrapper>
 		);
 	}
@@ -399,7 +462,12 @@ class HeaderUserBox extends React.Component<
 
 const mapStateToProps = (state: any) => ({
 	host: getHost(state),
-	loginConfig: getDomainConfig(state)?.['login'],
+	loginConfig: getDomainConfig(state)?.['login'] || {
+		showGoogleLoginButton: true,
+		showWrapper: true,
+		showAppleLoginButton: true,
+	},
+	membershipDetails: getMembershipDetailsFromReduxStore(state) || null,
 });
 
 export default withRouter(

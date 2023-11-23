@@ -41,6 +41,7 @@ import {
 	getCurrency,
 	getDiscount,
 	getExtraChargesList,
+	getHeadoutMembershipDiscount,
 	getOriginalPrice,
 	getPricePayable,
 	getRetailPriceInUSD,
@@ -405,6 +406,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			);
 		}
 		const promoCodeDiscount = getDiscount(breakup) || 0;
+		const membershipDiscount = getHeadoutMembershipDiscount(breakup) || 0;
 		const address = getAddressAsString(product);
 		const slotDesc = getSelectSlotDateTimeString(booking, pricing);
 		const ticketDesc = getTicketDescription(booking, pricing);
@@ -461,6 +463,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			profileType,
 			currency,
 			promoCodeDiscount,
+			membershipDiscount,
 			priceProfile,
 			finalProfilePersons,
 			finalProfileGroups,

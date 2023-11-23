@@ -477,6 +477,7 @@ export const ES = {
 			'Utiliza tu cashback para reservar experiencias en más de 80 ciudades alrededor del mundo.',
 		FEES: 'Comisión',
 		FEES_FOR: 'tasas de {0}',
+		HEADOUT_PRO_DISCOUNT: 'Descuento Headout Pro',
 	},
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
 
@@ -2017,6 +2018,14 @@ export const ES = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubre las mejores cosas que hacer en el mundo',
+	MEMBERSHIP_FAILURE_NUDGE: {
+		OOPS_TRY_AGAIN:
+			'¡Ups! Hubo un error al inscribirte en nuestro programa de recompensas. Por favor, inténtalo de nuevo.',
+		SIGN_IN_UNSUCCESSFUL: 'Inicio de sesión sin éxito',
+		REGISTRATION_FAILED: 'Registro fallido',
+		ERROR_IN_ENROLLING:
+			'¡Ups! Hubo un error al inscribirte en nuestro programa de recompensas. Por favor, inténtalo de nuevo.',
+	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Seleccionar fecha',

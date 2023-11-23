@@ -741,3 +741,7 @@ export const getNakedDomain = (hostname: string) => {
 			: hostname.split('.').slice(1).join('.');
 	return nakedDomain;
 };
+
+export const isManageBookingPageUrl = (pathname: string) => {
+	return Boolean(pathname?.includes('/manage-booking/'));
+};

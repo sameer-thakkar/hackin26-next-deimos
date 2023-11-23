@@ -481,6 +481,7 @@ export const EN = {
 		WALLET: 'Wallet Credits',
 		FEES: 'Fees',
 		FEES_FOR: 'Fees for {0}',
+		HEADOUT_PRO_DISCOUNT: 'Headout Pro Discount',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	MIN_PAX_MESSAGE: 'Please select a minimum of {0} tickets',
@@ -2068,4 +2069,12 @@ export const EN = {
 	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Discover all cities worldwide',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Discover top things to do worldwide',
+	MEMBERSHIP_FAILURE_NUDGE: {
+		OOPS_TRY_AGAIN:
+			'Oops! There was an error while signing you in for our rewards program. Please try again.',
+		SIGN_IN_UNSUCCESSFUL: 'Sign in unsuccessful',
+		REGISTRATION_FAILED: 'Registration Failed',
+		ERROR_IN_ENROLLING:
+			'Oops! There was an error while enrolling you for our rewards program. Please try again.',
+	},
 };

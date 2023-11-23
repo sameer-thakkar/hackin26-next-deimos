@@ -299,6 +299,9 @@ export const ANALYTICS_EVENTS = {
 		FIELD_CLICKED: 'Field Clicked',
 		FIELD_ADDED: 'Field Added',
 	},
+	USER_PROFILE: {
+		ICON_CLICKED: 'Account Icon Clicked',
+	},
 };
 
 export const SELECT_PAGE = {

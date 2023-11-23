@@ -49,11 +49,18 @@ const ReviewsSection = dynamic(
 		ssr: false,
 	},
 );
+
 const PartnersSection = dynamic(
 	() => import('Components/common/partnersSection'),
 	{
 		ssr: false,
 	},
+);
+
+const MembershipFlowHandler = dynamic(() =>
+	import('Containers/common/MembershipFlowHandler').then(
+		module => module.MembershipFlowHandler,
+	),
 );
 
 /* Styled Components */
@@ -111,6 +118,7 @@ const HomePage = ({
 					autoScrollOnFocus: true,
 				}}
 			/>
+			<MembershipFlowHandler isDesktop={true} />
 			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
 			<WhyHeadoutSection />
 			<SpaceBlock space={6.4} />

@@ -7,17 +7,22 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import { HeadoutMembershipRedDot } from 'Components/common/headoutMembershipRedDot';
+import { HeadoutProImageTag } from 'Components/common/headoutProImgTag';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
 
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
+import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentPage,
 	getHost,
+	getMembershipDetailsFromReduxStore,
+	getUser,
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
@@ -27,7 +32,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const StickyFooterWrapper = styled.div`
+const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	position: fixed;
 	bottom: 0;
 	width: 100%;
@@ -38,9 +43,12 @@ const StickyFooterWrapper = styled.div`
 	justify-content: space-around;
 	align-items: center;
 	height: 6em;
+
 	.icon {
+		position: relative;
 		font-size: 10px;
 	}
+
 	.footer-element-text {
 		margin-top: 0.4em;
 		font-size: 10px;
@@ -51,10 +59,39 @@ const StickyFooterWrapper = styled.div`
 		}
 	}
 
+	.account-tab {
+		.image-container {
+			position: relative;
+
+			.user-image {
+				width: 39px;
+				height: 39px;
+				border-radius: 50%;
+				overflow: hidden;
+				position: relative;
+
+				svg,
+				img {
+					user-drag: none;
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+
+			.headout-pro-border {
+				border-width: 2px;
+				border-style: solid;
+				border-color: rgba(241, 76, 255, 1);
+			}
+		}
+	}
+
 	.active-tab {
 		.text {
 			color: ${colors.GREY['22']};
 		}
+
 		&.feed-tab {
 			svg {
 				fill: ${colors.GREY['22']};
@@ -64,6 +101,7 @@ const StickyFooterWrapper = styled.div`
 				fill: ${colors.WHITE};
 			}
 		}
+
 		&.categories-tab {
 			svg {
 				path {
@@ -72,14 +110,17 @@ const StickyFooterWrapper = styled.div`
 				}
 			}
 		}
+
 		&.account-tab {
-			svg {
+			${({ isUserLoggedIn }) =>
+				!isUserLoggedIn &&
+				`svg {
 				fill: ${colors.GREY['22']};
 				path {
 					fill: ${colors.GREY['22']};
 					stroke: ${colors.GREY['22']};
 				}
-			}
+			}`};
 		}
 	}
 `;
@@ -92,6 +133,9 @@ type StickyFooterElementsProps = {
 	currentCityCode?: string;
 	setGTMData?: (...args: any[]) => any;
 	gtm?: any;
+	paramLang: string;
+	membershipDetails: any;
+	user: any;
 };
 
 type StickyFooterElementsState = any;
@@ -133,7 +177,6 @@ class StickyFooterElements extends React.Component<
 	};
 
 	getClickUrl = (pageType: any) => {
-		// @ts-expect-error TS(2339): Property 'paramLang' does not exist on type 'Reado... Remove this comment to see the full error message
 		const { currentCityCode, paramLang, citiesMap } = this.props;
 		if (currentCityCode && pageType === 'city') {
 			const urlSlugs = getDecodedUrlSlugs(
@@ -147,6 +190,34 @@ class StickyFooterElements extends React.Component<
 			}`;
 		}
 		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
+	};
+
+	getUserImage = () => {
+		const {
+			user: { name, imageUrl },
+			membershipDetails,
+		} = this.props;
+
+		const isMembershipUser =
+			membershipDetails && membershipDetails?.isActivated;
+
+		return (
+			<div className='image-container'>
+				<div
+					className={`user-image ${
+						isMembershipUser ? 'headout-pro-border' : ''
+					}`}
+				>
+					<img alt={name} src={imageUrl ?? getRandomImage(name)} />
+					<Conditional if={isMembershipUser}>
+						<HeadoutProImageTag />
+					</Conditional>
+				</div>
+				<Conditional if={isMembershipUser}>
+					<HeadoutMembershipRedDot />
+				</Conditional>
+			</div>
+		);
 	};
 
 	removeActiveTab = () => {
@@ -206,9 +277,10 @@ class StickyFooterElements extends React.Component<
 			router: location,
 			host,
 			currentCityCode,
-			// @ts-expect-error TS(2339): Property 'paramLang' does not exist on type 'Reado... Remove this comment to see the full error message
 			paramLang,
+			user,
 		} = this.props;
+		const isUserLoggedIn = Boolean(user);
 
 		return (
 			<Conditional
@@ -220,6 +292,7 @@ class StickyFooterElements extends React.Component<
 					}`}
 					// @ts-expect-error TS(2769): No overload matches this call.
 					ref={this.stickyFooterNode}
+					isUserLoggedIn={isUserLoggedIn}
 				>
 					<Link
 						href={this.getClickUrl(currentCityCode ? 'city' : '')}
@@ -259,17 +332,26 @@ class StickyFooterElements extends React.Component<
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
 					>
 						<a
-							className={'tile account-tab'}
+							className={`tile account-tab`}
 							onClick={this.switchActiveTab}
 						>
-							<div className='icon'>
-								<AccountSvg />
-							</div>
-							<div className='footer-element-text'>
-								<LSpan className={'text'}>
-									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
-								</LSpan>
-							</div>
+							{isUserLoggedIn ? (
+								<>{this.getUserImage()}</>
+							) : (
+								<>
+									<div className='icon'>
+										<AccountSvg />
+									</div>
+									<div className='footer-element-text'>
+										<LSpan className={'text'}>
+											{
+												strings.STICKY_FOOTER.HEADING
+													.ACCOUNT
+											}
+										</LSpan>
+									</div>
+								</>
+							)}
 						</a>
 					</Link>
 				</StickyFooterWrapper>
@@ -284,6 +366,8 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	citiesMap: getCitiesMap(state),
 	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
+	membershipDetails: getMembershipDetailsFromReduxStore(state) || null,
+	user: getUser(state) || null,
 });
 
 const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));

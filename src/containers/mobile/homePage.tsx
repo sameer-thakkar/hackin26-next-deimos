@@ -48,11 +48,18 @@ const ReviewsSection = dynamic(
 		ssr: false,
 	},
 );
+
 const PartnersSection = dynamic(
 	() => import('Components/common/partnersSection'),
 	{
 		ssr: false,
 	},
+);
+
+const MembershipFlowHandler = dynamic(() =>
+	import('Containers/common/MembershipFlowHandler').then(
+		module => module.MembershipFlowHandler,
+	),
 );
 
 /* Styled Components */
@@ -136,6 +143,7 @@ class HomePage extends React.Component<HomePageProps> {
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<StaticBanner banner={BANNER_HOMEPAGE_MOBILE} />
+				<MembershipFlowHandler isDesktop={false} />
 				<div id={HOME_PAGE_CONTENT_START_ID} />
 				<WhyHeadoutSection />
 				<RecentlyViewedProductList

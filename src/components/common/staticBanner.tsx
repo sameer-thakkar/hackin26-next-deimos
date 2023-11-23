@@ -31,6 +31,7 @@ const MWEB_HEIGHT = 414;
 
 const StaticBannerStyled = styled.div`
 	position: relative;
+	z-index: 10;
 	width: 100%;
 	height: ${MWEB_HEIGHT}px;
 	background: transparent;

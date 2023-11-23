@@ -373,8 +373,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
-		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
-			this.getProcessedData();
+		const {
+			pricePayable,
+			promoCodeDiscount,
+			walletCreditsUsed,
+			membershipDiscount,
+		} = this.getProcessedData();
 		const {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
@@ -387,7 +391,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (
 			paymentMethod !== PAYMENT_METHOD.CARD &&
 			pricePayable === 0 &&
-			(promoCodeDiscount !== 0 || walletCreditsUsed > 0)
+			(promoCodeDiscount !== 0 ||
+				walletCreditsUsed > 0 ||
+				membershipDiscount !== 0)
 		) {
 			this.setState({
 				paymentMethod: PAYMENT_METHOD.CARD,

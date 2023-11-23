@@ -18,6 +18,7 @@ import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setMembershipData } from 'Actions/membership';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	deleteUserDetails,
@@ -105,6 +106,14 @@ export const fetchUserDetails =
 				if (json.customerId) {
 					dispatch(receiveUserDetails({ json }));
 				}
+				
+				if (json?.membershipDetails?.membershipId) {
+					dispatch(
+						setMembershipData({
+							membershipData: json?.membershipDetails ?? null,
+						}),
+					);
+				}
 				// @ts-expect-error TS(2345): Argument of type '{ email: any; attributes: any; }... Remove this comment to see the full error message
 				identifyUser({ email: json.email, attributes: json });
 				sendUserVariablesToDataLayer(json);
@@ -139,6 +148,14 @@ export const authenticateAffiliate =
 					setUserProfileTypeCookie({
 						userProfileType: json.userProfileType,
 					});
+					
+					if (json?.membershipDetails?.membershipId) {
+						dispatch(
+							setMembershipData({
+								membershipData: json?.membershipDetails ?? null,
+							}),
+						);
+					}
 					setIsSignedInCookie({ isSignedIn: true });
 					dispatch(receiveUserDetails({ json }));
 					window.location = json.landingUrl || '/';
@@ -184,9 +201,15 @@ export const signInUser =
 				// @ts-expect-error TS(2345): Argument of type '{ isSignedIn: boolean; cookies: ... Remove this comment to see the full error message
 				setIsSignedInCookie({ isSignedIn: true, cookies });
 				dispatch(receiveUserDetails({ json }));
+				if (json?.membershipDetails?.membershipId) {
+					dispatch(
+						setMembershipData({
+							membershipData: json?.membershipDetails ?? null,
+						}),
+					);
+				}
 				sendUserVariablesToDataLayer(json);
-				// @ts-expect-error TS(2345): Argument of type '{ email: any; attributes: any; }... Remove this comment to see the full error message
-				identifyUser({ email: json.email, attributes: json });
+				identifyUser({ emailId: json.email, attributes: json });
 				if (onSuccess) {
 					onSuccess();
 				}
@@ -267,6 +290,7 @@ export const signOut = () => (dispatch: any, getState: any) => {
 				secure: true,
 			});
 			dispatch(deleteUserDetails());
+			dispatch(setMembershipData({ membershipData: null }));
 		})
 		.then(() => {
 			if (

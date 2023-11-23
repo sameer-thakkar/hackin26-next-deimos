@@ -476,6 +476,7 @@ export const FR = {
 		WALLET: 'Portefeuille de credits',
 		FEES: 'Frais de réservation',
 		FEES_FOR: 'Fees for {0}',
+		HEADOUT_PRO_DISCOUNT: 'Remise Headout Pro',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Choississez le nombre de billets.',
@@ -2003,6 +2004,14 @@ export const FR = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Découvrez toutes les villes du monde ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Découvrez les meilleures choses à faire à travers le monde',
+	MEMBERSHIP_FAILURE_NUDGE: {
+		OOPS_TRY_AGAIN:
+			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
+		SIGN_IN_UNSUCCESSFUL: 'Échec de la connexion',
+		REGISTRATION_FAILED: 'Inscription échouée',
+		ERROR_IN_ENROLLING:
+			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
+	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quand voulez-vous y aller ?',

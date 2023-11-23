@@ -36,6 +36,9 @@ export const Discount = () => {
 		promoCodeDiscount,
 		promoCodeLabel,
 		discountAsString,
+		membershipDiscount,
+		membershipDiscountAsString,
+		membershipDiscountLabel,
 	} = useDiscountContext();
 
 	const animate = useDelay(50);
@@ -65,6 +68,13 @@ export const Discount = () => {
 					<PriceDetail
 						selection={promoCodeLabel}
 						price={`- ${discountAsString}`}
+						customTextColor={colors.GREEN_3}
+					/>
+				</Conditional>
+				<Conditional if={membershipDiscount > 0}>
+					<PriceDetail
+						selection={membershipDiscountLabel}
+						price={`- ${membershipDiscountAsString}`}
 						customTextColor={colors.GREEN_3}
 					/>
 				</Conditional>

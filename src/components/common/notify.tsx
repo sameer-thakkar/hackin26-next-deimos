@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { WarningSvg } from 'Assets/svg/checkout/WarningSvg';
 import { InfoIcon } from 'Assets/svg/infoIcon';
@@ -10,16 +12,23 @@ import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
 
-import colors from 'Static/typography/colors';
+import { HEADOUT_PRO_DARK_LOGO } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LP from './localizedTags/localizedParagraph';
 import LSpan from './localizedTags/localizedSpan';
+import Image from './image';
 
 const defaultTimeout = 8000; // ms
-// const animationDuration = 300; // ms
 
 let toast: any = null;
 
-const ToastNotification = styled.div`
+const ToastNotification = styled.div<{
+	isMembershipToast: boolean;
+}>`
 	display: flex;
 	align-items: center;
 	position: fixed;
@@ -30,8 +39,9 @@ const ToastNotification = styled.div`
 	transition: all 300ms ease;
 	transform: translate(-50%, 0);
 	border-radius: 1.2rem;
-	background: #fff;
-	padding: 1.6rem 2.4rem !important;
+	background: ${({ isMembershipToast }) =>
+		isMembershipToast ? '#FFE5E5' : colors.BRAND_COLORS.WHITE};
+	padding: 1.6rem !important;
 	text-align: center;
 
 	&.confirmation {
@@ -56,11 +66,11 @@ const ToastNotification = styled.div`
 	}
 
 	&.show {
-		transform: translate(-50%, 108px);
+		transform: translate(-50%, 110px);
 	}
 
 	&.hide {
-		transform: translate(-50%, -108px);
+		transform: translate(-50%, -125px);
 	}
 
 	&.success {
@@ -73,10 +83,6 @@ const ToastNotification = styled.div`
 		span {
 			color: #444444;
 		}
-	}
-
-	&.info {
-		background: #bababa;
 	}
 
 	&.warning {
@@ -102,6 +108,33 @@ const ToastNotification = styled.div`
 		color: #fff;
 	}
 
+	.header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.msg-container {
+		display: flex;
+	}
+
+	.divider {
+		color: rgba(214, 4, 4, 0.08);
+		margin: 1.2rem 0;
+	}
+
+	.info-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+		color: ${colors.GREY_DS.G2};
+	}
+
+	.description {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		margin-top: 0.8rem;
+		margin-bottom: 1.2rem;
+		text-align: left;
+	}
+
 	@media (max-width: 768px) {
 		width: calc(100% - 4.8rem);
 	}
@@ -116,11 +149,14 @@ type ToastState = any;
 /* React Notification Component */
 /* eslint-disable react/no-multi-comp */
 class Toast extends React.Component<ToastProps, ToastState> {
-	state = { className: '', text: '', type: '' };
-
-	// @ts-expect-error TS(7006): Parameter 'text' implicitly has an 'any' type.
-	displayToast = (text, type, timeout = defaultTimeout) => {
-		this.setState({ text, type });
+	state = { className: '', text: '', type: '', isMembershipToast: false };
+	displayToast = (
+		text: string,
+		type: 'error' | 'warning' | 'info',
+		timeout = defaultTimeout,
+		isMembershipToast = false,
+	) => {
+		this.setState({ text, type, isMembershipToast });
 		setTimeout(this.show, 100); // wait 100ms after the component is called to animate toast.
 		setTimeout(this.hide, timeout);
 	};
@@ -134,21 +170,60 @@ class Toast extends React.Component<ToastProps, ToastState> {
 	};
 
 	render() {
-		const { text, type, className } = this.state;
+		const { text, type, className, isMembershipToast } = this.state;
 		return (
 			<ToastNotification
+				isMembershipToast
 				className={`toast-notification ${type} ${className}`}
 				id='toast'
 			>
-				{type === 'error' && PlatformUtils.isDesktop() && (
-					<WarningSvg className='warning-icon' />
+				{isMembershipToast ? (
+					<>
+						<div>
+							<div className='header'>
+								<Image
+									src={HEADOUT_PRO_DARK_LOGO}
+									width={96.2}
+									height={17.4}
+									alt='headout-pro-logo'
+								/>
+								<CloseIcon
+									className='close-icon'
+									onClick={this.hide}
+								/>
+							</div>
+							<hr className='divider' />
+							<div className='msg-container'>
+								<WarningSvg className='warning-icon' />
+								<LP className='info-text'>{text}</LP>
+							</div>
+							<LP className='description'>
+								{type === 'login'
+									? strings.MEMBERSHIP_FAILURE_NUDGE
+											.OOPS_TRY_AGAIN
+									: strings.MEMBERSHIP_FAILURE_NUDGE
+											.ERROR_IN_ENROLLING}
+							</LP>
+						</div>
+					</>
+				) : (
+					<>
+						{type === 'error' && PlatformUtils.isDesktop() && (
+							<WarningSvg className='warning-icon' />
+						)}
+						{type === 'warning' && (
+							<InfoIcon className='warning-icon' />
+						)}
+						<LSpan>{text}</LSpan>
+						{(type === 'error' || type === 'warning') &&
+							PlatformUtils.isDesktop() && (
+								<CloseIcon
+									className='close-icon'
+									onClick={this.hide}
+								/>
+							)}
+					</>
 				)}
-				{type === 'warning' && <InfoIcon className='warning-icon' />}
-				<LSpan>{text}</LSpan>
-				{(type === 'error' || type === 'warning') &&
-					PlatformUtils.isDesktop() && (
-						<CloseIcon className='close-icon' onClick={this.hide} />
-					)}
 			</ToastNotification>
 		);
 	}
@@ -166,8 +241,13 @@ const sendAnalyticsEvent = (err: any) => {
 };
 
 /* Show Animated Toast Message */
-// @ts-expect-error TS(7006): Parameter 'text' implicitly has an 'any' type.
-const show = (text, type, timeout = defaultTimeout, trackProps = {}) => {
+const show = (
+	text: string,
+	type: string,
+	timeout = defaultTimeout,
+	trackProps = {},
+	isMembershipToast = false,
+) => {
 	if (isServer()) return;
 	// Render Component with Props.
 	if (toast) {
@@ -184,7 +264,7 @@ const show = (text, type, timeout = defaultTimeout, trackProps = {}) => {
 				...trackProps,
 			});
 		}
-		toast.displayToast(text, type, timeout);
+		toast.displayToast(text, type, timeout, isMembershipToast);
 	}
 };
 
@@ -195,6 +275,21 @@ const showNetworkError = (err: any) => {
 	if (err?.status && (err.localisedMessage || err.message))
 		show(err.localisedMessage || err.message, 'error');
 	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
+};
+
+const showMembershipLoginError = (err: any, errorType: 'login' | 'join') => {
+	if (isServer() || !err) return;
+	// Send Analytics Events in case of API Failure
+	sendAnalyticsEvent(err);
+	show(
+		errorType === 'login'
+			? strings.MEMBERSHIP_FAILURE_NUDGE.SIGN_IN_UNSUCCESSFUL
+			: strings.MEMBERSHIP_FAILURE_NUDGE.REGISTRATION_FAILED,
+		errorType,
+		5000,
+		{},
+		true,
+	);
 };
 
 const showConfirmation = (msg: any, timeout: any) => {
@@ -209,5 +304,10 @@ export default function ToastFunc() {
 }
 
 /* Export notification functions */
-export const notify = { show, showNetworkError, showConfirmation };
+export const notify = {
+	show,
+	showNetworkError,
+	showConfirmation,
+	showMembershipLoginError,
+};
 /* eslint-enable react/no-multi-comp */

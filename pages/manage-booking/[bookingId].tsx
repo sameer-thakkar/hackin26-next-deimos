@@ -1,3 +1,4 @@
+import React from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
@@ -146,6 +147,24 @@ const ManageBookingsWrapper = styled.div`
 				border-right: none !important;
 				max-width: calc(100vw - 4.8rem);
 			}
+		}
+	}
+
+	.slide-in-aqua {
+		@media (min-width: 600px) {
+			transform: translateX(0%);
+		}
+		@media (max-width: 600px) {
+			transform: translateY(0%);
+		}
+	}
+
+	.slide-out-aqua {
+		@media (min-width: 600px) {
+			transform: translateX(100%);
+		}
+		@media (max-width: 600px) {
+			transform: translateY(100%);
 		}
 	}
 `;

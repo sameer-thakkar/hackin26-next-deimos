@@ -5,6 +5,11 @@ jest.mock('@headout/fresh-aer', () => ({
 	default: () => {},
 }));
 
+jest.mock('@headout/aqua', () => ({
+	__esModule: true,
+	default: () => {},
+}));
+
 const MockedObserver = class {
 	readonly root: Element | null;
 

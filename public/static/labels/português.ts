@@ -470,6 +470,7 @@ export const PT = {
 		WALLET: 'Créditos na Carteira',
 		FEES: 'Taxas',
 		FEES_FOR: 'Preços por {0}',
+		HEADOUT_PRO_DISCOUNT: 'Desconto Headout Pro',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
@@ -1979,6 +1980,14 @@ export const PT = {
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubra todas as cidades do mundo ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubra as melhores coisas para fazer no mundo',
+	MEMBERSHIP_FAILURE_NUDGE: {
+		OOPS_TRY_AGAIN:
+			'Ops! Houve um erro ao inscrevê-lo em nosso programa de recompensas. Por favor, tente novamente.',
+		SIGN_IN_UNSUCCESSFUL: 'Login sem sucesso',
+		REGISTRATION_FAILED: 'Cadastro falhou',
+		ERROR_IN_ENROLLING:
+			'Ops! Houve um erro ao inscrevê-lo em nosso programa de recompensas. Por favor, tente novamente.',
+	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quando você deseja ir?',

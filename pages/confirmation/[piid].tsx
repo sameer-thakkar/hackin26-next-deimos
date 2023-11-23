@@ -24,9 +24,106 @@ import {
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
+import fonts from 'Static/typography/fonts';
+
 const ConfirmationPageWrapper = styled.div`
 	.desktop-gift-banner {
 		border-radius: 8px;
+	}
+
+	.aqua-html-content-section {
+		color: #666;
+		font-weight: 300;
+		font-family: ${fonts.HALYARD.TEXT};
+
+		p:first-of-type {
+			margin-top: 0px;
+		}
+
+		p,
+		li,
+		a {
+			@media (min-width: 600px) {
+				font-size: 1.5rem !important;
+			}
+			@media (max-width: 600px) {
+				font-size: 1.4rem !important;
+			}
+		}
+
+		li {
+			line-height: 2rem;
+			margin-bottom: 0.8rem;
+
+			strong {
+				display: inline;
+			}
+		}
+
+		ul {
+			list-style: initial;
+			padding: 0 2rem;
+
+			:not(:last-child) {
+				margin-bottom: 1.6rem;
+			}
+		}
+
+		p {
+			line-height: 2rem;
+			margin-bottom: 1rem;
+
+			:last-child {
+				margin-bottom: 0;
+			}
+
+			:first-child > strong {
+				margin-top: 0.8rem;
+			}
+
+			strong {
+				display: inline;
+			}
+		}
+
+		strong {
+			font-family: ${fonts.HALYARD.DISPLAY};
+			letter-spacing: 0.06rem;
+			display: block;
+			margin-top: 2.4rem;
+			margin-bottom: 1rem;
+
+			+ br {
+				display: none;
+			}
+		}
+
+		a {
+			text-decoration: underline;
+		}
+
+		div {
+			max-width: 88rem;
+			align-self: stretch;
+		}
+	}
+
+	.slide-in-aqua {
+		@media (min-width: 600px) {
+			transform: translateX(0%);
+		}
+		@media (max-width: 600px) {
+			transform: translateY(0%);
+		}
+	}
+
+	.slide-out-aqua {
+		@media (min-width: 600px) {
+			transform: translateX(100%);
+		}
+		@media (max-width: 600px) {
+			transform: translateY(100%);
+		}
 	}
 `;
 

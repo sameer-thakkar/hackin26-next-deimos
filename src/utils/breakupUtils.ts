@@ -1,3 +1,10 @@
+enum pricePaybleDiscountTypes {
+	WALLET = 'WALLET',
+	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
+	HEADOUT_DISCOUNT = 'HEADOUT_DISCOUNT',
+	MEMBERSHIP_DISCOUNT = 'MEMBERSHIP_DISCOUNT',
+}
+
 export const getBreakupObject = (booking: any) =>
 	booking?.breakup?.[String(booking?.selectedVariantId)];
 
@@ -48,7 +55,9 @@ export const getWalletCreditsUsedForBooking = (breakup: any) => {
 	if (!breakup) return null;
 	const pricePayableBreakup = getPricePayableBreakup(breakup);
 	const walletObj = pricePayableBreakup
-		? pricePayableBreakup.find((item: any) => item?.type === 'WALLET')
+		? pricePayableBreakup.find(
+				(item: any) => item?.type === pricePaybleDiscountTypes.WALLET,
+		  )
 		: undefined;
 	return walletObj ? walletObj?.value * -1 : undefined;
 };
@@ -97,7 +106,8 @@ export const getDiscount = (breakup: any) => {
 	const pricePayableBreakup = getPricePayableBreakup(breakup);
 	const discountObj = pricePayableBreakup
 		? pricePayableBreakup?.find(
-				(item: any) => item?.type === 'COUPON_DISCOUNT',
+				(item: any) =>
+					item?.type === pricePaybleDiscountTypes.COUPON_DISCOUNT,
 		  )
 		: null;
 	return discountObj ? discountObj?.value * -1 : null;
@@ -108,7 +118,8 @@ export const getInventoryDiscount = (breakup: any) => {
 	const pricePayableBreakup = getPricePayableBreakup(breakup);
 	const discountObj = pricePayableBreakup
 		? pricePayableBreakup.find(
-				(item: any) => item?.type === 'HEADOUT_DISCOUNT',
+				(item: any) =>
+					item?.type === pricePaybleDiscountTypes.HEADOUT_DISCOUNT,
 		  )
 		: null;
 	return discountObj ? discountObj?.value * -1 : null;
@@ -271,6 +282,18 @@ export const hasUnitPricePerPaxChanged = (breakup: any, prevBreakup: any) => {
 			);
 		},
 	);
+};
+
+export const getHeadoutMembershipDiscount = (breakup: any) => {
+	if (!breakup) return null;
+	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const membershipDiscountObj = pricePayableBreakup
+		? pricePayableBreakup?.find(
+				(item: any) =>
+					item?.type === pricePaybleDiscountTypes.MEMBERSHIP_DISCOUNT,
+		  )
+		: null;
+	return membershipDiscountObj ? membershipDiscountObj?.value * -1 : null;
 };
 
 export const validateComboPaxRatio = (

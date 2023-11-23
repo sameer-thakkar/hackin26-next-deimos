@@ -102,6 +102,7 @@ const CommonHeader = (props: any) => {
 			transparentBar={transparentBar}
 		/>
 	);
+
 	const mobileHeader = (
 		<StickyHeaderFooter
 			key='mobile-header'
@@ -112,8 +113,10 @@ const CommonHeader = (props: any) => {
 			transparentBar={transparentBar}
 		/>
 	);
-	return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;
+
+	const isDesktop = PlatformUtils.isDesktop();
+
+	return <>{isDesktop ? desktopHeader : mobileHeader}</>;
 };
 
-// @ts-expect-error TS(2345): Argument of type '(props: any) => false | Element'... Remove this comment to see the full error message
 export default withRouter(CommonHeader);

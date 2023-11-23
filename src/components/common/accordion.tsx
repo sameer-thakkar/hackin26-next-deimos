@@ -16,6 +16,7 @@ const AccordionWrapper = styled.section<{
 	isDisabled: boolean;
 	isBroadway: boolean;
 	isDesktop: boolean;
+	isHeadoutMembership?: boolean;
 }>`
 	${({ addHeaderPadding }) =>
 		addHeaderPadding ? `padding-bottom: 2.8rem;` : ``}
@@ -43,6 +44,16 @@ const AccordionWrapper = styled.section<{
 		}
 	}};
 
+	${({ isHeadoutMembership }) => isHeadoutMembership && `padding: 0 1.6rem;`}
+	${({ isHeadoutMembership, isOpen }) =>
+		isHeadoutMembership &&
+		isOpen &&
+		`background: linear-gradient(
+			to top,
+		  rgba(228, 86, 255, 0.06),
+			rgba(228, 86, 255, 0)
+		);`}
+
 	transition: grid-row-gap 0.05s ease !important;
 	:focus {
 		outline: none;
@@ -54,6 +65,7 @@ const HeaderWrapper = styled.div<{
 	isBroadway: boolean;
 	isDesktop: boolean;
 	isOpen: boolean;
+	isHeadoutMembership: boolean;
 }>`
 	display: grid;
 	grid-template-columns: 1fr auto;
@@ -64,6 +76,8 @@ const HeaderWrapper = styled.div<{
 		style += isBroadway && !isDesktop ? 'padding:0 2.4rem;' : '';
 		return style;
 	}}
+	${({ isHeadoutMembership }) =>
+		isHeadoutMembership && `border-top: 1px solid ${colors.GREY.E2};`}
 	${({ isDisabled }) =>
 		isDisabled ? `svg{path{stroke:#9F9F9F;}}h2{color:#9F9F9F}` : ``}
 	:focus {
@@ -142,6 +156,8 @@ interface IAccordionProps {
 	openHandler?: IOpenHandler;
 	isFirst?: boolean;
 	isLast?: boolean;
+	shouldStopEventPropogation?: boolean;
+	isHeadoutMembership?: boolean;
 }
 
 const Accordion = ({
@@ -159,6 +175,8 @@ const Accordion = ({
 	openHandler,
 	isFirst = false,
 	isLast = false,
+	shouldStopEventPropogation = false,
+	isHeadoutMembership = false,
 }: IAccordionProps): ReactElement => {
 	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 
@@ -172,6 +190,11 @@ const Accordion = ({
 				return;
 			}
 			setOpen(c => !c);
+
+			if (shouldStopEventPropogation) {
+				e.stopPropagation();
+			}
+
 			if (openHandler) {
 				openHandler.handleSelection(openHandler.currentStep, !isOpen);
 			}
@@ -195,6 +218,7 @@ const Accordion = ({
 			isDisabled={isDisabled}
 			isDesktop={isDesktop}
 			isBroadway={isBroadway}
+			isHeadoutMembership={isHeadoutMembership}
 		>
 			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<HeaderWrapper
@@ -204,6 +228,7 @@ const Accordion = ({
 				isBroadway={isBroadway}
 				isDesktop={isDesktop}
 				isOpen={isOpen}
+				isHeadoutMembership={isHeadoutMembership}
 			>
 				{header}
 

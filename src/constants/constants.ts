@@ -1091,6 +1091,8 @@ export const QUERY_PARAM = {
 	LIVE_PRICE_DISMISS: 'lp-dismiss',
 	BY_HO: 'byHO',
 	AIRPORT_TRANSFER_QUOTE_ID: 'airportTransferQuoteId',
+	MEMBERSHIP_DATA: 'membership_data',
+	MEMBERSHIP_META: 'membership_meta',
 };
 
 export const LSCACHE_PARAM = {
@@ -2476,6 +2478,8 @@ export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
 	PT: 'lugares-para-visitar',
 	IT: 'luoghi-da-visitare',
 };
+
+export const HEADOUT_PRO_DARK_LOGO = 'https://cdn-imgix.headout.com/assets/images/memberships/headout-pro-logo-black.png';
 
 export const ERROR_MESSAGES = Object.freeze({
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',

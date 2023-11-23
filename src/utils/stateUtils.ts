@@ -785,3 +785,16 @@ export const getPersonaReviews = (
 	const { reviews, total, nextOffset } = byPersonaAndCityAndSortOrder[key];
 	return { reviews, total, nextOffset, isFetching };
 };
+
+export const getMembershipDetailsFromReduxStore = (state: any) => {
+	const membershipDetails = state?.membershipData?.membershipDetails;
+
+	const isMembershipDetailsEmpty =
+		membershipDetails && Object.keys(membershipDetails ?? {})?.length === 0;
+
+	if (!membershipDetails || isMembershipDetailsEmpty) {
+		return null;
+	}
+
+	return membershipDetails;
+};
