@@ -16,6 +16,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode, getHost } from 'Utils/stateUtils';
 
 import {
+	BRAND_EXPERIMENT_EXEMPTED_CITIES,
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
 	HSID_DEFAULT_VALUE,
@@ -56,7 +57,16 @@ const ConfirmationPage = () => {
 	}, []);
 
 	useEffect(() => {
-		if (hsid && hsid !== HSID_DEFAULT_VALUE && isWhitelabel({ host })) {
+		const isExemptedCity =
+			currentCityCode &&
+			BRAND_EXPERIMENT_EXEMPTED_CITIES?.includes(currentCityCode);
+
+		if (
+			hsid &&
+			hsid !== HSID_DEFAULT_VALUE &&
+			isWhitelabel({ host }) &&
+			!isExemptedCity
+		) {
 			const mbStampExperimentVariant = getABTestingVariant(
 				EXPERIMENT_NAMES.MB_FULLFILLED_BY_HEADOUT,
 				cookie,
@@ -71,7 +81,7 @@ const ConfirmationPage = () => {
 				return;
 			}
 		}
-	}, [hsid]);
+	}, [hsid, currentCityCode]);
 
 	useEffect(() => {
 		if (isMobile) return;
