@@ -960,6 +960,14 @@ const BroadwaySelectPage = ({
 		const savedSessions = JSON.parse(read('reservationSessions'));
 		let modalContent = null,
 			ctaContent = null;
+		const { selectionMap } = booking;
+		const defaultPaxType = getDefaultPaxType(pricing);
+		const selectedPax = selectionMap?.[defaultPaxType];
+		const selectedSeatsInfo = `${savedSessions?.[id]?.[
+			selectedVariantId
+		]?.seats?.map(({ row, seatNumbers }: any) =>
+			seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
+		)}`;
 		switch (displayModal) {
 			case 'loader':
 				modalContent = (
@@ -1049,6 +1057,15 @@ const BroadwaySelectPage = ({
 
 				break;
 			case 'timeout':
+				trackEvent({
+					eventName: 'Error Viewed',
+					'Error Reason': 'Seats sold out',
+					'Tour Group ID': id,
+					'Seat Selection': selectedSeatsInfo,
+					'Experience Date': selectedDate,
+					'Experience Time': selectedTime,
+					'Pax Count': selectedPax,
+				});
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
@@ -1175,6 +1192,15 @@ const BroadwaySelectPage = ({
 				);
 				break;
 			case 'soldout':
+				trackEvent({
+					eventName: 'Error Viewed',
+					'Error Reason': 'Seats sold out',
+					'Tour Group ID': id,
+					'Seat Selection': selectedSeatsInfo,
+					'Experience Date': selectedDate,
+					'Experience Time': selectedTime,
+					'Pax Count': selectedPax,
+				});
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>

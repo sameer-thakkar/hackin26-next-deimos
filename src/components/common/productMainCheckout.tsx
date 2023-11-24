@@ -193,6 +193,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		livePricingReady: false,
 		showLivePricePopup: false,
 		showPriceChangeStrip: false,
+		isTimeUpTracked: false,
 		showLoader: true,
 	};
 

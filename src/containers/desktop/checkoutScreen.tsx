@@ -56,6 +56,7 @@ import {
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
+	getDefaultPaxType,
 	getSeatNumbers,
 	hasReservedSessionExpired,
 	isComboVariant,
@@ -371,8 +372,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			PAGE_TYPE.CHECKOUT,
 			livePricingSupported,
 		);
-		const { checkoutStarted, paymentMethod } = this.state;
-		const { selectionMap, groupSize, id } = booking;
+		const {
+			checkoutStarted,
+			paymentMethod,
+			isBroadwaySessionExpired,
+			isTimeUpTracked,
+		} = this.state;
+		const {
+			selectionMap,
+			groupSize,
+			id,
+			selectedDate,
+			selectedTime,
+			selectedVariantId,
+		} = booking;
+		const defaultPaxType = getDefaultPaxType(pricing);
+		const selectedPax = selectionMap?.[defaultPaxType];
+		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const {
 			pricePayable,
 			promoCodeDiscount,
@@ -387,6 +403,27 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = prevProps;
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
+		const isReservationFlowType = isReservationFlow(product);
+		if (
+			isReservationFlowType &&
+			isBroadwaySessionExpired &&
+			!isTimeUpTracked
+		) {
+			this.setState({ isTimeUpTracked: true });
+			trackEvent({
+				eventName: 'Error Viewed',
+				'Error Reason': `Time's Up`,
+				'Tour Group ID': id,
+				'Seat Selection': `${savedSessions?.[id]?.[
+					selectedVariantId
+				]?.seats?.map(({ row, seatNumbers }: any) =>
+					seatNumbers?.map((seatNum: any) => ` ${row}${seatNum}`),
+				)}`,
+				'Experience Date': selectedDate,
+				'Experience Time': selectedTime,
+				'Pax Count': selectedPax,
+			});
+		}
 		// Avoid sending request to other payment methods for 0$ payments and switch to the default CTA
 		if (
 			paymentMethod !== PAYMENT_METHOD.CARD &&
