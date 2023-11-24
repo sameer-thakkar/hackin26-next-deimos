@@ -15,14 +15,23 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
-import { checkIsMicroband, trackDateSelected } from 'Utils/analytics';
+import {
+	checkIsMicroband,
+	getExperiencePageEventCommonProperties,
+	trackDateSelected,
+	trackEvent,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
-import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
+import {
+	getCashbackAmount,
+	getTourCityCode,
+	hasComboVariants,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -42,16 +51,19 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
+import CashbackSliver from './product/cashbackSliver';
 import ContentBookButton from './contentBookButton';
 import TourBasicPriceWrapper from './tourBasicPriceWrapper';
 
-const BookNowCard = styled.div`
+const BookNowCard = styled.div<{ $isRedesigned?: boolean }>`
 	font-family: ${fonts.HALYARD.TEXT};
 	display: flex;
 	flex-direction: column;
 	position: relative;
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 0.8em;
+	border-radius: ${({ $isRedesigned }) => ($isRedesigned ? '1.6' : '0.8')}rem;
+	background: ${colors.WHITE};
 
 	.date-selection-wrapper {
 		height: 5em;
@@ -119,6 +131,7 @@ type BookButtonCardElementsProps = {
 	product?: any;
 	pricing?: any;
 	booking?: any;
+	lang?: string;
 	onDateChange?: (...args: any[]) => any;
 	onTimeChange?: (...args: any[]) => any;
 	onFetchPricing?: (...args: any[]) => any;
@@ -133,6 +146,7 @@ type BookButtonCardElementsProps = {
 	scrollToVariantSection?: (...args: any[]) => any;
 	isButtonLoading?: boolean;
 	setIsButtonLoading: (state: boolean) => void;
+	isRedesignedExperiment?: boolean;
 };
 
 type onFetchPricingArgs = {
@@ -150,6 +164,7 @@ class BookButtonCardElements extends React.Component<
 	state = {
 		isGetTicketsClicked: false,
 		isTooltipOpen: false,
+		isCashbackModalOpen: false,
 	};
 
 	componentDidUpdate(prevProps: BookButtonCardElementsProps) {
@@ -276,12 +291,21 @@ class BookButtonCardElements extends React.Component<
 		);
 	};
 
+	trackCashbackPopupOpened = () => {
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			[ANALYTICS_PROPERTIES.TOOLTIP_TYPE]: 'cashback',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
 
 	render() {
 		const {
 			product,
 			cookies,
+			lang,
 			user,
 			host,
 			scrollToVariantSection,
@@ -289,60 +313,95 @@ class BookButtonCardElements extends React.Component<
 			showCashbackInfo,
 			isButtonLoading,
 			setIsButtonLoading,
+			isRedesignedExperiment,
 		} = this.props;
-		const { listingPrice } = product;
+		const { listingPrice, flowType } = product;
 		const isInventoryAvailable = !!listingPrice;
 		const { cashbackValue } = listingPrice || {};
+		const cashbackAmount = getCashbackAmount(product, lang);
 
 		return (
-			<BookNowCard>
-				<Conditional if={showCashbackInfo}>
-					<CashbackBlock
-						product={product}
-						cookies={cookies}
-						host={host}
-						user={user}
-						// @ts-expect-error TS(2322): Type '{ product: any; cookies: any; host: string; ... Remove this comment to see the full error message
-						isProductPage
-					/>
-				</Conditional>
-
-				<Conditional
-					if={cashbackValue && cashbackValue > 0 && showCashbackInfo}
-				>
-					<Divider />
-				</Conditional>
-				<BookerBottomWrapper>
-					<Conditional if={isInventoryAvailable}>
-						<TourBasicPriceWrapper product={product} />
+			<>
+				<BookNowCard $isRedesigned={isRedesignedExperiment}>
+					<Conditional
+						if={showCashbackInfo && !isRedesignedExperiment}
+					>
+						<CashbackBlock
+							product={product}
+							cookies={cookies}
+							host={host}
+							user={user}
+							// @ts-expect-error TS(2322): Type '{ product: any; cookies: any; host: string; ... Remove this comment to see the full error message
+							isProductPage
+						/>
 					</Conditional>
 
 					<Conditional
 						if={
-							product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
-							product?.flowType !==
-								BOOKING_FLOW_TYPE.AIRPORT_TRANSFER &&
-							isInventoryAvailable &&
-							!hasComboVariants(product) &&
-							!isTourGroupOpenDated(product)
+							cashbackValue &&
+							cashbackValue > 0 &&
+							showCashbackInfo &&
+							!isRedesignedExperiment
 						}
 					>
-						{this.getDateSelector()}
+						<Divider />
 					</Conditional>
+					<BookerBottomWrapper>
+						<Conditional if={isInventoryAvailable}>
+							<TourBasicPriceWrapper
+								product={product}
+								isRedesignedExperiment={isRedesignedExperiment}
+							/>
+						</Conditional>
 
-					<Conditional if={isTourGroupOpenDated(product)}>
-						<BookNowTravelLaterBanner />
-					</Conditional>
-					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
-					<ContentBookButton
-						isButtonLoading={isButtonLoading}
-						setIsButtonLoading={setIsButtonLoading}
-						openDateCalendar={this.onClickGetTickets}
-						scrollToVariantSection={scrollToVariantSection}
+						<Conditional
+							if={
+								flowType &&
+								flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+								flowType &&
+								flowType !==
+									BOOKING_FLOW_TYPE.AIRPORT_TRANSFER &&
+								isInventoryAvailable &&
+								!hasComboVariants(product) &&
+								!isTourGroupOpenDated(product) &&
+								!isRedesignedExperiment
+							}
+						>
+							{this.getDateSelector()}
+						</Conditional>
+
+						<Conditional if={isTourGroupOpenDated(product)}>
+							<BookNowTravelLaterBanner />
+						</Conditional>
+
+						{isCalendarOpen ? this.getBookingCalendarHTML() : null}
+
+						<ContentBookButton
+							isButtonLoading={isButtonLoading}
+							setIsButtonLoading={setIsButtonLoading}
+							openDateCalendar={this.onClickGetTickets}
+							scrollToVariantSection={scrollToVariantSection}
+						/>
+
+						<Conditional if={!isRedesignedExperiment}>
+							<BestPriceGuaranteed />
+						</Conditional>
+					</BookerBottomWrapper>
+				</BookNowCard>
+
+				<Conditional
+					if={
+						showCashbackInfo &&
+						isRedesignedExperiment &&
+						!!cashbackAmount
+					}
+				>
+					<CashbackSliver
+						cashback={cashbackAmount!}
+						onSliverClicked={this.trackCashbackPopupOpened}
 					/>
-					<BestPriceGuaranteed />
-				</BookerBottomWrapper>
-			</BookNowCard>
+				</Conditional>
+			</>
 		);
 	}
 }

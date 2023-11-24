@@ -16,10 +16,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-const Wrapper = styled.div`
+const Wrapper = styled.div<{ $isRedesigned?: boolean }>`
 	margin-top: 2.4em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.8em;
+	border-radius: ${({ $isRedesigned }) => ($isRedesigned ? '1.6' : '0.8')}rem;
 `;
 
 const Header = styled.div`
@@ -49,11 +49,11 @@ const ContentWrapper = styled.div`
 	padding: 1.6em;
 `;
 
-const RowWrapper = styled.div`
+const RowWrapper = styled.div<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: flex-start;
 	svg {
-		margin-top: 1.3em;
+		margin-top: ${({ $isRedesigned }) => ($isRedesigned ? '0.5' : '1.3')}rem;
 		width: 1.4em;
 		height: 1.4em;
 	}
@@ -76,11 +76,18 @@ const Content = styled.div`
 
 type HeadoutPitchProps = {
 	showHeadoutPitch?: boolean;
+	isRedesignedExperiment?: boolean;
 };
 
-const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
+const HeadoutPitch = ({
+	showHeadoutPitch,
+	isRedesignedExperiment,
+}: HeadoutPitchProps) => (
 	<Conditional if={showHeadoutPitch}>
-		<Wrapper data-qa-marker='headout-pitch'>
+		<Wrapper
+			data-qa-marker='headout-pitch'
+			$isRedesigned={isRedesignedExperiment}
+		>
 			<Header>
 				<Title>
 					<LH2 className='why-headout-title'>
@@ -96,7 +103,7 @@ const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
 					strings.PPHP_PITCH_4,
 					strings.CMN_LIVE_CHAT,
 				].map((content, i) => (
-					<RowWrapper key={i}>
+					<RowWrapper key={i} $isRedesigned={isRedesignedExperiment}>
 						<GreenTickSvg
 							className='green-tick'
 							aria-hidden='true'
@@ -113,9 +120,9 @@ const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
 	</Conditional>
 );
 
-const mapStateToProps = (state: any) => ({
+const mapStateToProps = (state: any, ownProps: any) => ({
 	showHeadoutPitch: getDomainConfig(state)?.['showHeadoutPitch'],
+	isRedesignedExperiment: ownProps.isRedesignedExperiment,
 });
 
-// @ts-expect-error TS(2345): Argument of type 'ConnectedComponent<({ showHeadou... Remove this comment to see the full error message
 export default withRouter(connect(mapStateToProps, null)(HeadoutPitch));

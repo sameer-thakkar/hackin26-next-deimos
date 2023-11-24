@@ -1,0 +1,110 @@
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import CashbackCoin from 'Assets/svg/cashbackCoin';
+import { InfoIcon } from 'Assets/svg/selectScreen';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const CashbackModal = dynamic(
+	() => import('Components/desktop/product/cashbackModal'),
+	{ ssr: false },
+);
+
+const SliverWrapper = styled.div`
+	background: ${colors.GREY['F8']};
+	margin-top: -1.2rem;
+	padding: 2.8rem 1.2rem 1.2rem;
+	border-radius: 0 0 1.6rem 1.6rem;
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	cursor: pointer;
+
+	svg {
+		width: 2rem;
+		height: 2rem;
+	}
+
+	.cashback {
+		&-cta {
+			display: flex;
+			flex-direction: column;
+		}
+
+		&-value {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		}
+
+		&-text {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+	}
+
+	.info-icon {
+		height: 1.8rem;
+		width: 1.8rem;
+		margin-left: auto;
+		> path {
+			stroke: ${colors.GREY_DS['G4']};
+		}
+	}
+`;
+
+type CashbackSliverProps = {
+	cashback: string;
+	onSliverClicked?: () => void;
+};
+
+const CashbackSliver = ({ cashback, onSliverClicked }: CashbackSliverProps) => {
+	const [showModal, setShowModal] = useState(false);
+	const closeCashbackModal = () => setShowModal(false);
+
+	return (
+		<>
+			<SliverWrapper
+				onClick={() => {
+					onSliverClicked?.();
+					setShowModal(true);
+				}}
+				tabIndex={0}
+				role='button'
+				aria-label='Show more Cashback info'
+			>
+				<CashbackCoin />
+
+				<div className='cashback-cta'>
+					<LH2 className='cashback-value'>
+						{strings.formatString(
+							strings.GET_CASHBACK_HEADER,
+							cashback,
+						)}
+					</LH2>
+
+					<LSpan className='cashback-text'>
+						{strings.GET_CASHBACK_INFO}
+					</LSpan>
+				</div>
+
+				<InfoIcon className='info-icon' />
+			</SliverWrapper>
+
+			<CashbackModal
+				showModal={showModal}
+				cashback={cashback!}
+				closeModal={closeCashbackModal}
+			/>
+		</>
+	);
+};
+
+export default CashbackSliver;

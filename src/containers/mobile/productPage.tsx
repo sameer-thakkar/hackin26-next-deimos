@@ -428,7 +428,6 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		super.componentDidMount();
 		const { location, product } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (isMultiVariantComboProduct(product)) {
@@ -824,7 +823,7 @@ class ProductPageElements extends ProductPageBase {
 	trackCashbackDrawerOpened = () => {
 		trackEvent({
 			eventName: 'Tooltip Viewed',
-			'Tooltip Type': 'cashback',
+			[ANALYTICS_PROPERTIES.TOOLTIP_TYPE]: 'cashback',
 			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};

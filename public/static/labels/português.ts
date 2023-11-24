@@ -138,6 +138,7 @@ export const PT = {
 	PPD_GROUP_SIZE: 'Tamanho do grupo: {0}',
 	GET_CASHBACK: 'Receba {0} em cashback',
 	GET_CASHBACK_HEADER: 'Ganhe {0} de cashback em créditos Headout',
+	GET_CASHBACK_INFO: 'Use-os para economizar mais na sua próxima reserva',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Destaques',
@@ -185,6 +186,7 @@ export const PT = {
 	READ_MORE: 'Saiba mais',
 	MORE_PHOTO: 'foto',
 	MORE_PHOTOS: 'fotos',
+	VIEW_ALL_IMAGES: 'Ver todas imagens',
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO 100% SEGURO',

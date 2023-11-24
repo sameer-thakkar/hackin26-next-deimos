@@ -15,12 +15,12 @@ const YoutubeVideo = ({
 	videoUrl,
 	loop,
 	fullscreenOnPlay,
-	ratio,
 	onStart,
 	onPlay,
 	onPause,
 	onReady,
 	autoplay = false,
+	containerClass = '',
 }: IYoutubeVideoProps) => {
 	const [isPlaying, setIsPlaying] = useState(autoplay);
 	const [isSeeking, setIsSeeking] = useState(false);
@@ -68,7 +68,6 @@ const YoutubeVideo = ({
 				mute: isWebview ? 1 : 0,
 				origin: getBaseUrl(),
 			},
-			ratio,
 		});
 		player.source = {
 			type: 'video',
@@ -149,7 +148,7 @@ const YoutubeVideo = ({
 	}, [isOnScreen]);
 
 	return (
-		<StyledContainer ref={containerRef}>
+		<StyledContainer ref={containerRef} className={containerClass}>
 			<StyledVideoContainer $isPlaying={isPlaying}>
 				<video ref={ref} />
 			</StyledVideoContainer>

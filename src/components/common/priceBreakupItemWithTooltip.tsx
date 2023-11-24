@@ -10,6 +10,8 @@ import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
 import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from './conditional';
@@ -98,7 +100,9 @@ const PriceBreakupItemTooltip = ({
 
 		trackEvent({
 			eventName: 'Tooltip Viewed',
-			...(tooltipType && { 'Tooltip Type': tooltipType }),
+			...(tooltipType && {
+				[ANALYTICS_PROPERTIES.TOOLTIP_TYPE]: tooltipType,
+			}),
 		});
 		markAsTracked(true);
 	};

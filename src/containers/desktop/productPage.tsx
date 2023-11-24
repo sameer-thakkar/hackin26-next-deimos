@@ -25,8 +25,11 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import Summary from 'Components/common/summary';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import VariantCardList from 'Components/common/variantCardList';
+import MultiMediaBanner from 'Components/desktop/bannerLayouts/multiMediaBanner';
+import SingleMediaBanner from 'Components/desktop/bannerLayouts/singleMediaBanner';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRating';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
@@ -72,7 +75,11 @@ import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	PRODUCT_PAGE,
+} from 'Constants/analytics';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
@@ -89,7 +96,10 @@ const OperatingHoursTable = dynamic(
 	{ ssr: true },
 );
 
-const ProductPageWrapper = styled.div`
+const ProductPageWrapper = styled.div<{
+	$isRedesignedExperiment?: boolean;
+	$isMultiLayout?: boolean;
+}>`
 	position: relative;
 	margin: auto;
 	width: 120rem;
@@ -109,38 +119,75 @@ const ProductPageWrapper = styled.div`
 		margin: 4rem 0;
 		scroll-margin-top: 14rem;
 
-		.variant-card {
-			width: 29rem;
-		}
+		${({ $isRedesignedExperiment, $isMultiLayout }) =>
+			!$isRedesignedExperiment &&
+			!$isMultiLayout &&
+			`
+			.variant-card {
+				width: 29rem;
+			}
+		`}
 	}
 `;
 
-const ProductWrapperTop = styled.div`
-	display: flex;
-	justify-content: space-between;
+const MainContent = styled.div<{ $isMultiLayout?: boolean }>`
+	display: grid;
+	grid-template-columns: ${({ $isMultiLayout }) =>
+			$isMultiLayout ? '79.1rem' : '89.3rem'} auto;
+	grid-template-rows: auto 1fr;
+	${({ $isMultiLayout }) =>
+		$isMultiLayout
+			? `
+		grid-template-areas:
+			"top top"
+			"details sidebar";
+	`
+			: `
+		grid-template-areas:
+			"top sidebar"
+			"details sidebar";
+	`}
 	margin-bottom: 4rem;
 `;
 
-export const ProductTitleRatingsWrapper = styled.div`
+const TopWrapper = styled.div`
+	grid-area: top;
+`;
+
+const DetailsWrapper = styled.div`
+	grid-area: details;
+`;
+
+const SideBarWrapper = styled.div<{ $isMultiLayout?: boolean }>`
+	grid-area: sidebar;
+	justify-self: flex-end;
+	width: ${({ $isMultiLayout }) => ($isMultiLayout ? '38.4rem' : '28.2rem')};
+`;
+
+export const ProductTitleRatingsWrapper = styled.div<{
+	$isRedesignedExperiment?: boolean;
+}>`
+	display: flex;
+	flex-direction: column;
 	margin-bottom: 2.4rem;
-`;
 
-const ProductWrapper = styled.div`
-	/* 89.3 + 2.4(padding) + 28.3(right-column) = 120rem */
-	width: 89.3rem;
-
-	float: left;
-	min-height: 85em;
-	margin-right: 1.5rem;
-`;
-
-const RightColumnWrapper = styled.div`
-	width: 28.2rem;
+	${({ $isRedesignedExperiment }) =>
+		$isRedesignedExperiment &&
+		`
+		> h1 {
+			order: 1;
+			margin-top: 0.8rem;
+		}
+	`}
 `;
 
 const StickyWrapper = styled.div`
 	position: sticky;
 	top: 15rem;
+
+	&.offset-top {
+		margin-top: -6rem;
+	}
 `;
 
 const SimilarProductsListWrapper = styled.div`
@@ -165,17 +212,15 @@ const VariantListHeading = styled.h2`
 	margin: 4rem 0 3.2rem;
 `;
 
-export const ProductNameWrapper = styled.div`
-	display: flex;
-	align-items: center;
-`;
-
-export const ProductName = styled.h1`
+export const ProductName = styled.h1<{ $isRedesignedExperiment?: boolean }>`
 	display: flex;
 	align-items: center;
 	width: 90%;
-	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-	color: ${colors.GREY_DS.G2};
+	color: ${colors.GREY['22']};
+	${({ $isRedesignedExperiment }) =>
+		$isRedesignedExperiment
+			? getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)
+			: getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
 `;
 
 const ProductImageWrapper = styled.div`
@@ -186,12 +231,12 @@ class ProductPageElements extends ProductPageBase {
 	state = {
 		isCalendarOpen: false,
 		showAppOnlyPopup: false,
+		isRedesignedExperiment: false,
 		isAppOnlyExperimentRecorded: false,
 		isButtonLoading: false,
 	};
 
 	componentDidMount() {
-		super.componentDidMount();
 		const { location, product } = this.props;
 
 		if (product) {
@@ -203,6 +248,7 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setExperienceRedesignVariant();
 		this.sendAnalyticsEvents();
 	}
 
@@ -210,8 +256,8 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData } = this.props;
-		const { inventoryData: prevInventoryData } = prevProps;
+		const { product, inventoryData, hsid } = this.props;
+		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
 
 		if (
 			inventoryData &&
@@ -221,6 +267,10 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid && hsid !== prevHsid && !this.state.isRedesignedExperiment) {
+			this.setExperienceRedesignVariant();
+		}
 
 		if (product) {
 			this.preCalculate();
@@ -357,7 +407,8 @@ class ProductPageElements extends ProductPageBase {
 
 	getSideBarContent = () => {
 		// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
-		const { product, host, cookies, user, inventoryData } = this.props;
+		const { product, host, cookies, user, inventoryData, lang } =
+			this.props;
 		const { sortedInventoryDates } = inventoryData ?? {};
 		const { id, listingPrice, city } = product;
 		const { code } = city;
@@ -366,7 +417,8 @@ class ProductPageElements extends ProductPageBase {
 			isInventoryAvailable =
 				Boolean(listingPrice) && sortedInventoryDates?.length;
 		}
-		const { isCalendarOpen, isButtonLoading } = this.state;
+		const { isCalendarOpen, isButtonLoading, isRedesignedExperiment } =
+			this.state;
 
 		return (
 			<>
@@ -380,6 +432,7 @@ class ProductPageElements extends ProductPageBase {
 						// @ts-expect-error TS(2322): Type '{ cookies: any; product: any; host: string; ... Remove this comment to see the full error message
 						cookies={cookies}
 						product={product}
+						lang={lang}
 						host={host}
 						isButtonLoading={isButtonLoading}
 						setIsButtonLoading={this.setIsButtonLoading}
@@ -389,6 +442,7 @@ class ProductPageElements extends ProductPageBase {
 						}
 						isCalendarOpen={isCalendarOpen}
 						showDateSelector={this.showDateSelector}
+						isRedesignedExperiment={isRedesignedExperiment}
 					/>
 					<SideBarAlert
 						tourId={id}
@@ -404,16 +458,23 @@ class ProductPageElements extends ProductPageBase {
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}
 						user={user}
+						isRedesignedExperiment={isRedesignedExperiment}
 					/>
 				</RenderOneOf>
-				<HeadoutPitch />
+
+				<HeadoutPitch isRedesignedExperiment={isRedesignedExperiment} />
 			</>
 		);
 	};
 
-	getSidebarSection = (product: any) => {
-		return !isMultiVariantComboProduct(product) ? (
-			<StickyWrapper>{this.getSideBarContent()}</StickyWrapper>
+	getSidebarSection = (product: any, isRedesignedExperiment: boolean) => {
+		return isRedesignedExperiment ||
+			!isMultiVariantComboProduct(product) ? (
+			<StickyWrapper
+				className={isRedesignedExperiment ? 'offset-top' : ''}
+			>
+				{this.getSideBarContent()}
+			</StickyWrapper>
 		) : (
 			this.getSideBarContent()
 		);
@@ -500,9 +561,32 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackImageGalleryMediaClick = (
+		galleryType: 'Headout Gallery' | 'Guest Snapshots',
+		isVideo: boolean,
+	) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.MEDIA_CLICKED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]: galleryType,
+			'Is Video': isVideo,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackImageGalleryTypeChange = (
+		galleryType: 'Headout Gallery' | 'Guest Snapshots',
+	) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.IMAGE_GALLERY.OPENED,
+			[ANALYTICS_PROPERTIES.TAB_STATE]: galleryType,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	render() {
 		const {
 			product,
+			reviews,
 			currentCity,
 			similarProductIds,
 			query,
@@ -544,6 +628,7 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			poiInfo,
+			experienceVideo,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -579,14 +664,18 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
-		const { isButtonLoading } = this.state;
-		const shouldShowRatings =
-			!!ratingsCount && !!averageRating && showRatings;
+		const { isButtonLoading, isRedesignedExperiment } = this.state;
+		const useMultiLayout =
+			(!!experienceVideo?.url && imageUploads?.length > 1) ||
+			imageUploads.length >= 2;
 
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
-				<ProductPageWrapper>
+				<ProductPageWrapper
+					$isRedesignedExperiment={isRedesignedExperiment}
+					$isMultiLayout={useMultiLayout}
+				>
 					<BreadCrumb
 						linkTexts={linkTexts}
 						linkUrls={linkUrls}
@@ -597,13 +686,49 @@ class ProductPageElements extends ProductPageBase {
 						}
 						isProductPage
 					/>
-					<ProductWrapperTop>
-						<ProductWrapper>
-							<ProductTitleRatingsWrapper>
-								<ProductNameWrapper>
-									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
-								</ProductNameWrapper>
-								<Conditional if={showRatings}>
+
+					<MainContent
+						$isMultiLayout={
+							isRedesignedExperiment && useMultiLayout
+						}
+					>
+						<TopWrapper className='top-wrapper'>
+							<ProductTitleRatingsWrapper
+								$isRedesignedExperiment={
+									this.state.isRedesignedExperiment
+								}
+							>
+								<ProductName
+									data-qa-marker='product-name'
+									$isRedesignedExperiment={
+										this.state.isRedesignedExperiment
+									}
+								>
+									{name}
+									{suffixProductName}
+								</ProductName>
+
+								<Conditional
+									if={this.state.isRedesignedExperiment}
+								>
+									<ExperienceCategoryRating
+										primarySubCategory={
+											product.primarySubCategory
+												?.displayName
+										}
+										reviewsDetails={reviewsDetails}
+										trackWidgetClick={
+											this.trackRatingsWidgetClicks
+										}
+									/>
+								</Conditional>
+
+								<Conditional
+									if={
+										!this.state.isRedesignedExperiment &&
+										showRatings
+									}
+								>
 									<ProductRating
 										reviewsCount={reviewsCount}
 										numRatings={ratingsCount}
@@ -615,15 +740,46 @@ class ProductPageElements extends ProductPageBase {
 									/>
 								</Conditional>
 							</ProductTitleRatingsWrapper>
-							<Conditional if={imageUploads.length}>
+
+							<RenderOneOf
+								positionalConditions={[
+									!isRedesignedExperiment,
+									isRedesignedExperiment && useMultiLayout,
+									isRedesignedExperiment,
+								]}
+							>
 								<ProductImageWrapper>
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
-							</Conditional>
+
+								<MultiMediaBanner
+									productName={name + suffixProductName}
+									imageUploads={imageUploads}
+									reviews={reviews}
+									experienceVideo={experienceVideo}
+									onGalleryMediaClick={
+										this.trackImageGalleryMediaClick
+									}
+									onGalleryChange={
+										this.trackImageGalleryTypeChange
+									}
+								/>
+
+								<SingleMediaBanner
+									imageUpload={
+										imageUploads && imageUploads[0]
+									}
+									experienceVideo={experienceVideo}
+								/>
+							</RenderOneOf>
+						</TopWrapper>
+
+						<DetailsWrapper className='details-wrapper'>
 							<ProductOverview
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
+								isRedesignedExperiment={isRedesignedExperiment}
 							/>
 
 							<Conditional if={shortSummary}>
@@ -646,7 +802,10 @@ class ProductPageElements extends ProductPageBase {
 									<VariantListHeading>
 										{strings.SELECT_TICKET_TYPE}
 									</VariantListHeading>
+
 									<VariantCardList
+										isRedesigned={isRedesignedExperiment}
+										isMultiLayout={useMultiLayout}
 										variants={variants}
 										selectVariant={selectedVariantId => {
 											this.trackVariantSelection({
@@ -933,11 +1092,20 @@ class ProductPageElements extends ProductPageBase {
 									this.trackMissingInformation
 								}
 							/>
-						</ProductWrapper>
-						<RightColumnWrapper>
-							{this.getSidebarSection(product)}
-						</RightColumnWrapper>
-					</ProductWrapperTop>
+						</DetailsWrapper>
+
+						<SideBarWrapper
+							className='sidebar-wrapper'
+							$isMultiLayout={
+								isRedesignedExperiment && useMultiLayout
+							}
+						>
+							{this.getSidebarSection(
+								product,
+								isRedesignedExperiment,
+							)}
+						</SideBarWrapper>
+					</MainContent>
 
 					<Conditional if={similarProductIds?.length}>
 						<FeedSectionContainer>

@@ -1,0 +1,70 @@
+import dynamic from 'next/dynamic';
+import styled from 'styled-components';
+
+import RenderOneOf from 'Components/common/renderOneOf';
+
+import colors from 'Static/typography/colors';
+
+const Image = dynamic(() => import('Components/common/image'), { ssr: false });
+const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
+	ssr: false,
+});
+
+const MediaContainer = styled.div`
+	height: 50rem;
+	border-radius: 1.2rem;
+	background: ${colors.SKELETON_GREY};
+
+	.banner-image,
+	.banner-video {
+		border-radius: 1.2rem;
+	}
+
+	.banner-video {
+		height: 100%;
+	}
+`;
+
+type Media = {
+	url: string;
+	alt: string;
+	title?: string;
+	credit?: string;
+};
+
+type SingleBannerProps = {
+	imageUpload?: Media;
+	experienceVideo?: Media;
+};
+
+const SingleMediaBanner = ({
+	imageUpload,
+	experienceVideo,
+}: SingleBannerProps) => {
+	return (
+		<MediaContainer>
+			<RenderOneOf
+				positionalConditions={[
+					!!imageUpload && false,
+					!!experienceVideo,
+				]}
+			>
+				<Image
+					priority
+					src={imageUpload?.url!}
+					alt={imageUpload?.alt!}
+					className='banner-image'
+					width={893}
+					height={500}
+				/>
+
+				<YoutubeVideo
+					containerClass='banner-video'
+					videoUrl={experienceVideo?.url!}
+				/>
+			</RenderOneOf>
+		</MediaContainer>
+	);
+};
+
+export default SingleMediaBanner;

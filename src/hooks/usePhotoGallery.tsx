@@ -2,11 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 
-import { trackEvent } from 'Utils/analytics';
 import { getRandomObjectsBetweenIndices } from 'Utils/arrayUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 
 type ImageUpload = {
 	url: string;
@@ -21,15 +18,15 @@ type Review = {
 
 type PhotoGalleryProps = {
 	imageUploads: ImageUpload[];
-	onClose: () => void;
+	onClose?: () => void;
 	onOpen?: () => void;
 	reviews: Review[];
 };
 
-const TAB_STATES = {
+export const TAB_STATES = {
 	GALLERY: 'gallery',
 	REVIEWS: 'reviews',
-};
+} as const;
 
 export const usePhotoGallery = ({
 	imageUploads,
@@ -134,7 +131,7 @@ export const usePhotoGallery = ({
 
 			setImageData([...randomArr, imageList[index]]);
 
-			overlayRef.current.getAlert(randomArr.length, index > activeIndex);
+			overlayRef.current?.getAlert(randomArr.length, index > activeIndex);
 
 			setActiveIndex(index);
 			setJumpToIndex(index);

@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import VariantCard from 'Components/common/variantCard';
 
@@ -7,7 +7,11 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import ArrowButtonList from './arrowButtonList';
 
-const VariantCardSliderWrapper = styled.div`
+const VariantCardSliderWrapper = styled.div<{
+	$isRedesigned?: boolean;
+	$hideLeftGradient?: boolean;
+	$hideRightGradient?: boolean;
+}>`
 	.arrow-button-wrapper {
 		top: initial;
 		bottom: 50%;
@@ -29,15 +33,36 @@ const VariantCardSliderWrapper = styled.div`
 	@media (max-width: 768px) {
 		overflow-y: scroll;
 	}
+
+	${({ $isRedesigned }) =>
+		$isRedesigned &&
+		`
+		position: relative;
+
+		.prev-button-wrapper {
+			left: -1.8rem;
+		}
+
+		.next-button-wrapper {
+			right: -1.8rem;
+		}
+
+		.arrow-button-list {
+			width: 100%;
+			> div {
+				margin-bottom: 0;
+			}
+		}
+	`}
 `;
 
-const VariantCardSlider = styled.div`
+const VariantCardSlider = styled.div<{ $sliderPos: number }>`
 	display: grid;
 	grid-auto-flow: column;
 	grid-template-columns: max-content;
 	grid-column-gap: 1.6rem;
 	margin-bottom: 2.4rem;
-	transform: translateX(-${props => (props as any).sliderPos}rem);
+	transform: translateX(-${({ $sliderPos }) => $sliderPos}rem);
 	transition: transform 0.2s ease-in-out !important;
 
 	@media (max-width: 768px) {
@@ -49,22 +74,33 @@ const VariantCardSlider = styled.div`
 // Local constants
 const elementsToShow = 3;
 const variantCardMargin = 1.6;
-const desktopContentAreaWidth = 89.3;
+const singleLayoutAreaWidth = 89.3;
+const multiLayoutAreaWidth = 79.1;
 
 type Props = {
 	variants: any;
 	selectVariant: (...args: any[]) => any;
 	selectedVariantId?: string;
+	isRedesigned?: boolean;
+	isMultiLayout?: boolean;
 };
 
 const VariantCardList = ({
 	variants,
 	selectVariant,
 	selectedVariantId,
+	isRedesigned,
+	isMultiLayout,
 }: Props) => {
+	const redesignedAreaWidth =
+		isRedesigned && isMultiLayout
+			? multiLayoutAreaWidth
+			: singleLayoutAreaWidth;
+
 	const desktopVariantCardWidth =
-		(desktopContentAreaWidth - (elementsToShow - 1) * variantCardMargin) /
+		(redesignedAreaWidth - (elementsToShow - 1) * variantCardMargin) /
 		elementsToShow;
+
 	const availableVariants = variants.filter(
 		(variant: any) => !!variant?.listingPrice,
 	);
@@ -90,8 +126,7 @@ const VariantCardList = ({
 	});
 	const sliderContent = (
 		<VariantCardSlider
-			// @ts-expect-error TS(2769): No overload matches this call.
-			sliderPos={
+			$sliderPos={
 				(availableVariants.length - elementsToShow - cardsToTheRight) *
 				(desktopVariantCardWidth + variantCardMargin)
 			}
@@ -119,7 +154,15 @@ const VariantCardList = ({
 	);
 
 	return (
-		<VariantCardSliderWrapper>{sliderContainer}</VariantCardSliderWrapper>
+		<VariantCardSliderWrapper
+			$isRedesigned={isRedesigned}
+			$hideLeftGradient={
+				cardsToTheRight === availableVariants.length - elementsToShow
+			}
+			$hideRightGradient={cardsToTheRight < 1}
+		>
+			{sliderContainer}
+		</VariantCardSliderWrapper>
 	);
 };
 

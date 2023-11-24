@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { CurrencyTeaseSvg } from 'Assets/svg/productPage';
@@ -11,26 +13,57 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BasicPriceWrapper = styled.div`
-	.banner-from-text {
-		color: ${colors.GREY['66']};
-		font-size: 1.2em;
-		line-height: 1.6em;
+	.from-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+		font-size: 2.4rem;
+		line-height: 2.8rem;
+		text-transform: capitalize;
+	}
+
+	&.discounted {
+		.from-text {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+	}
+
+	&.no-discount {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+
+		.from-text {
+			text-transform: lowercase;
+		}
 	}
 `;
 
-const FromText = styled.div`
+const FromText = styled.div<{ $isRedesigned?: boolean }>`
 	.from-text {
-		font-size: 1.2rem;
 		color: ${colors.GREY['66']};
-		line-height: 1.6em;
+		${({ $isRedesigned }) =>
+			!$isRedesigned &&
+			`${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			text-transform: lowercase;
+			`}
+		display: flex;
+		gap: 0.4rem;
+
+		> div {
+			margin: 0;
+		}
 	}
 `;
 
 const PriceDiscountWrapper = styled.div`
 	display: flex;
 	flex-wrap: wrap;
+
+	&.no-discount > div {
+		margin-bottom: -0.2rem;
+	}
 `;
 
 const ListingPrice = styled.div`
@@ -91,24 +124,36 @@ const ListingCTA = styled.div`
 	}
 `;
 
-const TourBasicPriceWrapper = ({ product }: any) => {
+const TourBasicPriceWrapper = ({ product, isRedesignedExperiment }: any) => {
 	const { currency, listingPrice } = product;
 	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
 		listingPrice;
+	const isDiscounted = originalPrice > finalPrice;
+	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
 
 	return (
-		<BasicPriceWrapper>
+		<BasicPriceWrapper
+			className={isRedesignedExperiment && finalPriceClass}
+		>
 			{otherPricesExist && (
-				<FromText>
-					<LSpan className={`from-text`}>{strings.FROM}</LSpan>
+				<FromText $isRedesigned={isRedesignedExperiment}>
+					<LSpan className='from-text'>
+						{strings.FROM}
+						{isRedesignedExperiment && isDiscounted && (
+							<OriginalPriceText>
+								{formatPrice(originalPrice, currency)}
+							</OriginalPriceText>
+						)}
+					</LSpan>
 				</FromText>
 			)}
-			<PriceDiscountWrapper>
+
+			<PriceDiscountWrapper className={finalPriceClass}>
 				<ListingPrice>
-					<FinalPriceText>
+					<FinalPriceText className={finalPriceClass}>
 						{formatPrice(finalPrice, currency)}
 					</FinalPriceText>
-					{originalPrice > finalPrice && (
+					{isDiscounted && !isRedesignedExperiment && (
 						<OriginalPriceText>
 							{formatPrice(originalPrice, currency)}
 						</OriginalPriceText>

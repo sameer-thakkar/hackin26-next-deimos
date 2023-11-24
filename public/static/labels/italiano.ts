@@ -144,6 +144,8 @@ export const IT = {
 	GET_CASHBACK: 'Ricevi {0} in cashback',
 	GET_CASHBACK_LONG: 'Prenota questa esperienza e ottieni il {0} di cashbac',
 	GET_CASHBACK_HEADER: 'Ottieni {0} di cashback in crediti Headout',
+	GET_CASHBACK_INFO:
+		'Usali per risparmiare ancora di più sulla tua prossima prenotazione',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',
@@ -187,6 +189,7 @@ export const IT = {
 	READ_MORE: 'Leggi Tutto',
 	MORE_PHOTO: 'foto',
 	MORE_PHOTOS: 'foto',
+	VIEW_ALL_IMAGES: 'Visualizza tutte le immagini',
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',

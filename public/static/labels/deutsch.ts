@@ -141,6 +141,7 @@ export const DE = {
 	GET_CASHBACK: '{0} Cashback sichern',
 	GET_CASHBACK_LONG: 'Für dieses Erlebnis erhalten Sie {0} Cashback',
 	GET_CASHBACK_HEADER: '{0} Cashback als Headout Credits sichern',
+	GET_CASHBACK_INFO: 'Mit Credits sparen Sie mehr bei Ihrer nächsten Buchung',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -184,6 +185,7 @@ export const DE = {
 	READ_MORE: 'Weiterlesen',
 	MORE_PHOTO: 'mehr',
 	MORE_PHOTOS: 'mehr',
+	VIEW_ALL_IMAGES: 'Alle Bilder anzeigen',
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100 % SICHERE ZAHLUNGEN',

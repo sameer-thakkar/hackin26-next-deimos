@@ -1,0 +1,141 @@
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import styled from 'styled-components';
+
+import { Button, getFontDetailsByLabel } from '@headout/aer';
+
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import Modal from 'Components/common/modal';
+
+import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
+import { CASHBACK_LOTTIE_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const CashbackModalWrapper = styled.div`
+	.core-modal {
+		&-container {
+			background: rgba(0, 0, 0, 0.4);
+			cursor: pointer;
+		}
+
+		&-content {
+			min-width: auto;
+			min-height: auto;
+			border-radius: 0.8rem;
+
+			.cashback-modal {
+				width: 42rem;
+			}
+		}
+	}
+`;
+
+const IconContainer = styled.div`
+	padding: 4rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: ${colors.FADED_PALE};
+
+	.cashback-lottie {
+		height: 12rem;
+		width: 12rem;
+	}
+`;
+
+const InfoSection = styled.div`
+	padding: 2.4rem;
+
+	.cashback-header {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+
+	.cashback-text {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		margin-top: 1.2rem;
+		margin-bottom: 3.2rem;
+	}
+`;
+
+type CashbackModalProps = {
+	showModal: boolean;
+	cashback: string;
+	closeModal: () => void;
+};
+
+const CashbackModal = ({
+	showModal,
+	cashback,
+	closeModal,
+}: CashbackModalProps) => {
+	const modalRef = useRef<HTMLDivElement | null>(null);
+	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
+
+	useCaptureClickOutside(modalRef, closeModal);
+
+	useEffect(() => {
+		if (!lottieContainerRef.current) return;
+
+		import('lottie-web').then(lottie => {
+			const animation = lottie.default.loadAnimation({
+				renderer: 'svg',
+				loop: true,
+				autoplay: true,
+				path: CASHBACK_LOTTIE_URL,
+				container: lottieContainerRef.current!,
+			});
+
+			return () => {
+				animation.destroy();
+			};
+		});
+	}, [showModal]);
+
+	return createPortal(
+		showModal ? (
+			<CashbackModalWrapper>
+				<Modal open={true}>
+					<div className='cashback-modal' ref={modalRef}>
+						<IconContainer>
+							<div
+								className='cashback-lottie'
+								ref={lottieContainerRef}
+							/>
+						</IconContainer>
+
+						<InfoSection>
+							<LH2 className='cashback-header'>
+								{strings.formatString(
+									strings.GET_CASHBACK_HEADER,
+									cashback,
+								)}
+							</LH2>
+
+							<p className='cashback-text'>
+								{strings.formatString(
+									strings.BBC_CASHBACK_INFO,
+									cashback,
+								)}
+							</p>
+
+							<Button
+								size='medium'
+								text={strings.COMBO_UPSELL.OKAY}
+								color='purps'
+								variant='primary'
+								onClick={closeModal}
+							/>
+						</InfoSection>
+					</div>
+				</Modal>
+			</CashbackModalWrapper>
+		) : null,
+		document.getElementById('modal-root') as HTMLDivElement,
+	);
+};
+
+export default CashbackModal;

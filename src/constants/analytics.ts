@@ -152,6 +152,7 @@ export const ANALYTICS_PROPERTIES = {
 	NO_OF_COLLECTIONS: 'No Of Collections',
 	FILTER_VALUE: 'Filter Value',
 	TAB_STATE: 'Tab State',
+	TOOLTIP_TYPE: 'Tooltip Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -294,6 +295,7 @@ export const ANALYTICS_EVENTS = {
 		OPENED: 'Image Gallery Opened',
 		CLOSED: 'Image Gallery Closed',
 		TAB_SWITCHED: 'Image Gallery Tab Switched',
+		MEDIA_CLICKED: 'Image Gallery Media Clicked',
 	},
 	AIRPORT_TRANSFERS: {
 		FIELD_CLICKED: 'Field Clicked',

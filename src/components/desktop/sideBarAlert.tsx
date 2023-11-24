@@ -18,10 +18,11 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const Wrapper = styled.div`
-	border-radius: 0.8rem;
+const Wrapper = styled.div<{ $isRedesigned?: boolean }>`
+	border-radius: ${({ $isRedesigned }) => ($isRedesigned ? '1.6' : '0.8')}rem;
 	border: 1px solid ${colors.GREY_DS.G6};
 	padding: 2.4em 2em 2em;
+	background: ${colors.WHITE};
 `;
 
 const AlertContainer = styled.div`
@@ -169,6 +170,7 @@ type Props = {
 	currentCityCode?: string;
 	inputPlaceholder?: any;
 	user?: any;
+	isRedesignedExperiment?: boolean;
 };
 
 const SideBarAlert = ({
@@ -181,6 +183,7 @@ const SideBarAlert = ({
 	alertType,
 	currentCityCode,
 	user,
+	isRedesignedExperiment,
 }: Props) => {
 	const [email, setEmail] = React.useState('');
 	const [hasShake, setHasShake] = React.useState(false);
@@ -226,7 +229,7 @@ const SideBarAlert = ({
 	};
 
 	return (
-		<Wrapper>
+		<Wrapper $isRedesigned={isRedesignedExperiment}>
 			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<AlertContainer hide={transitioning}>
 				<AlertTextContainer>

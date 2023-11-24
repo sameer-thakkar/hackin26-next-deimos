@@ -140,6 +140,7 @@ export const EN = {
 	GET_CASHBACK: 'Get {0} cashback',
 	GET_CASHBACK_LONG: 'Get {0} Cashback on booking this experience',
 	GET_CASHBACK_HEADER: 'Get {0} cashback as Headout credits',
+	GET_CASHBACK_INFO: 'Use them to save more on your next booking',
 	EXTENDED_VALIDITY: 'Extended Validity',
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -182,6 +183,7 @@ export const EN = {
 	SEE_LESS: 'See Less',
 	MORE_PHOTO: 'more',
 	MORE_PHOTOS: 'more',
+	VIEW_ALL_IMAGES: 'View all images',
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100% SECURE PAYMENTS',

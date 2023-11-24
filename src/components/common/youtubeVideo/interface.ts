@@ -8,9 +8,9 @@ export interface IYoutubeVideoProps {
 	children?: ReactNode;
 	loop?: boolean;
 	fullscreenOnPlay?: boolean;
-	ratio?: string;
 	onStart?: () => void;
 	onPlay?: () => void;
 	onPause?: () => void;
 	onReady?: (event: PlyrEvent) => void;
+	containerClass?: string;
 }

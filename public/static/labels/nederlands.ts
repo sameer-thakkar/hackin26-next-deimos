@@ -142,6 +142,8 @@ export const NL = {
 	GET_CASHBACK: 'Ontvang {0} cashback',
 	GET_CASHBACK_LONG: 'Geniet van {0} cashback bij boeking van deze ervaring',
 	GET_CASHBACK_HEADER: 'Ontvang {0} cashback in Headout credits',
+	GET_CASHBACK_INFO:
+		'Gebruik ze om nog meer te besparen op je volgende boeking',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',
@@ -185,6 +187,7 @@ export const NL = {
 	READ_MORE: 'Lees meer',
 	MORE_PHOTO: 'meer',
 	MORE_PHOTOS: 'meer',
+	VIEW_ALL_IMAGES: "Toon alle foto's",
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100% VEILIGE BETALINGEN',

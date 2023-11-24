@@ -9,7 +9,7 @@ import YoutubeVideo from 'Components/common/youtubeVideo';
 import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
-import { usePhotoGallery } from 'Hooks/usePhotoGallery';
+import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -54,11 +54,6 @@ type PhotoGalleryProps = {
 	backgroundZIndex?: number;
 	onTabClick?: (tabState: TabState) => void;
 	onImagePreviewClick?: (tabState: TabState, index: number) => void;
-};
-
-const TAB_STATES = {
-	GALLERY: 'gallery',
-	REVIEWS: 'reviews',
 };
 
 const PhotoGallery = ({
