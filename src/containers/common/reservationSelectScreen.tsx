@@ -1059,7 +1059,7 @@ const BroadwaySelectPage = ({
 			case 'timeout':
 				trackEvent({
 					eventName: 'Error Viewed',
-					'Error Reason': 'Seats sold out',
+					'Error Reason': `Time's Up`,
 					'Tour Group ID': id,
 					'Seat Selection': selectedSeatsInfo,
 					'Experience Date': selectedDate,
