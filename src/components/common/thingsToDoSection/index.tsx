@@ -47,7 +47,7 @@ const ThingsToDoSection = ({
 	entitiesInfo.forEach(category => {
 		const { id, isCategory, categoryId } = category;
 		if (isCategory) {
-			categoriesAndSubCategoriesMap.set(id, {
+			categoriesAndSubCategoriesMap.set(+id, {
 				entityDetails: category,
 				// @ts-expect-error TS(2322): Type 'false | never[]' is not assignable to type '... Remove this comment to see the full error message
 				subCategories:
@@ -55,7 +55,7 @@ const ThingsToDoSection = ({
 			});
 		} else {
 			if (showStarredCategories)
-				categoriesAndSubCategoriesMap.set(id, {
+				categoriesAndSubCategoriesMap.set(+id, {
 					entityDetails: category,
 				});
 			else
@@ -104,5 +104,4 @@ const ThingsToDoSection = ({
 	);
 };
 
-// @ts-expect-error TS(2345): Argument of type '({ cityDisplayName, categoriesAn... Remove this comment to see the full error message
 export default connect(thingsToDoProps)(ThingsToDoSection);

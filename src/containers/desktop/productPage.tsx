@@ -1127,7 +1127,6 @@ class ProductPageElements extends ProductPageBase {
 					</Conditional>
 
 					<Conditional if={categoriesAndSubCategoriesInfo?.length}>
-						{/* @ts-expect-error TS(2322): Type '{ cityDisplayName: any; cityCode: any; lang:... Remove this comment to see the full error message */}
 						<ThingsToDoSection
 							cityDisplayName={cityDisplayName}
 							cityCode={cityCode}
@@ -1150,7 +1149,6 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<DownloadAppSection isMid={true} />
 			</div>
 		);

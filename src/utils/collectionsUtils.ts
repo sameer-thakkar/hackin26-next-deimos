@@ -32,7 +32,9 @@ import {
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
+import { setLazyOverride } from 'Thunks/app';
 import { fetchCollectionsInfoById } from 'Thunks/collections';
+import { setOverrideLazyload } from 'Actions/app';
 
 import {
 	ALL_COLLECTIONS,
@@ -117,6 +119,9 @@ export const mapDispatchToProps = (dispatch: any) => {
 					}),
 				);
 		},
+		onOverrideLazyload() {
+			return dispatch(setLazyOverride());
+		},
 	};
 };
 
@@ -184,6 +189,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 			id: ALL_COLLECTIONS,
 			isCategory: true,
 			as: getAllPlacesToVisitURL({ lang, cityCode }),
+			actualName: '',
 		});
 	}
 
@@ -194,6 +200,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 			isCategory: true,
 			href: getTourListPageHref({ lang }),
 			as: getTourListPageAsPath({ lang, cityCode }),
+			actualName: '',
 		});
 	}
 
@@ -229,6 +236,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 					href: categoryUrlHref,
 					as: categoryUrlAsPath,
 					categoryId: id,
+					actualName: '',
 				});
 			}
 			subCategories?.forEach((subCategory: any) => {

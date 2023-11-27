@@ -32,6 +32,10 @@ export const isBot = (state: any) => {
 	return !!state?.deviceStore?.isBot === true;
 };
 
+export const getLazyloadOverrideStatus = (state: any) => {
+	return !!state?.appStore?.overrideLazyload === true;
+};
+
 export const getDeviceType = (state: any) => {
 	return state?.deviceStore?.deviceType;
 };

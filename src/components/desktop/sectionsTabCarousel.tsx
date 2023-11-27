@@ -113,7 +113,10 @@ const SectionsCardCarousel = styled.button<{ svgUrl?: string }>`
 
 type State = any;
 
-class SectionsTabCarousel extends React.Component<{}, State> {
+class SectionsTabCarousel extends React.Component<
+	{ onOverrideLazyload: () => void },
+	State
+> {
 	state = {
 		innerWrapperWidth: 0,
 		activeSection: 0,
@@ -177,7 +180,9 @@ class SectionsTabCarousel extends React.Component<{}, State> {
 		}
 	};
 
-	onSectionTabClick = ({ type, title }: any) => {
+	onSectionTabClick = async ({ type, title }: any) => {
+		const { onOverrideLazyload } = this.props;
+		if (onOverrideLazyload) await onOverrideLazyload();
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const selectionElement = document.getElementById(constructedId);
 		window.scrollTo({

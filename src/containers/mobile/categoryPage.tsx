@@ -16,16 +16,12 @@ import {
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadSection from 'Components/mobile/downloadSection';
-import PopUpSlide from 'Components/mobile/popUpSlide';
 import SortOrders from 'Components/mobile/sortOrders';
-import SubCategoryCarousel from 'Components/mobile/subCategoryCarousel';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
@@ -104,6 +100,19 @@ const HorizontalCityCardList = dynamic(
 );
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
+);
+const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
+const ThingsToDoSection = dynamic(
+	() => import('Components/common/thingsToDoSection'),
+);
+const DownloadSection = dynamic(
+	() => import('Components/mobile/downloadSection'),
+);
+const SubCategoryCarousel = dynamic(
+	() => import('Components/mobile/subCategoryCarousel'),
+);
+const WhyHeadoutStrip = dynamic(
+	() => import('Components/mobile/whyHeadoutStrip'),
 );
 
 /* Styled Components */
@@ -603,62 +612,73 @@ const CategoryPageElements = ({
 					</LH1>
 					<ChevronDownSvg />
 				</CategoryNameContainer>
-				<PopUpSlide
-					visible={isCategoryModalOpen}
-					isCategoriesModal
-					onClose={onHideCategoriesModalClick}
-				>
-					<CategoryModalContent>
-						<CategoryHeadingSection>
-							<HeadingSection className={'modal-heading-section'}>
-								<LH2 className={'name'}>
-									{cityCode && cityCode !== GLOBAL_CITY_CODE
-										? strings.formatString(
-												strings.CATEGORY_PAGE
-													.CATEGORIES_CITY,
-												cityDisplayName,
-										  )
-										: strings.CATEGORY_PAGE
-												.CATEGORIES_GLOBAL}
-								</LH2>
-							</HeadingSection>
-							<CrossSvg onClick={onHideCategoriesModalClick} />
-						</CategoryHeadingSection>
-						<Divider />
-						<CategoriesGridSection>
-							{cityCode && cityCode !== GLOBAL_CITY_CODE
-								? categoriesGridByCityCode
-								: categoriesGridWorldWide}
-						</CategoriesGridSection>
-					</CategoryModalContent>
-				</PopUpSlide>
+				<LazyComponent>
+					<PopUpSlide
+						visible={isCategoryModalOpen}
+						isCategoriesModal
+						onClose={onHideCategoriesModalClick}
+					>
+						<CategoryModalContent>
+							<CategoryHeadingSection>
+								<HeadingSection
+									className={'modal-heading-section'}
+								>
+									<LH2 className={'name'}>
+										{cityCode &&
+										cityCode !== GLOBAL_CITY_CODE
+											? strings.formatString(
+													strings.CATEGORY_PAGE
+														.CATEGORIES_CITY,
+													cityDisplayName,
+											  )
+											: strings.CATEGORY_PAGE
+													.CATEGORIES_GLOBAL}
+									</LH2>
+								</HeadingSection>
+								<CrossSvg
+									onClick={onHideCategoriesModalClick}
+								/>
+							</CategoryHeadingSection>
+							<Divider />
+							<CategoriesGridSection>
+								{cityCode && cityCode !== GLOBAL_CITY_CODE
+									? categoriesGridByCityCode
+									: categoriesGridWorldWide}
+							</CategoriesGridSection>
+						</CategoryModalContent>
+					</PopUpSlide>
+				</LazyComponent>
 
 				<Conditional
 					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
 				>
-					<SubCategoryCarousel
-						lang={lang}
-						cityCode={cityCode}
-						selectedCategoryId={Number(categoryId)}
-						subCategoryCarousel
-						isSubCategoryPage={isSubCategoryPage}
-						subCategoryId={subCategoryId}
-					/>
+					<LazyComponent>
+						<SubCategoryCarousel
+							lang={lang}
+							cityCode={cityCode}
+							selectedCategoryId={Number(categoryId)}
+							subCategoryCarousel
+							isSubCategoryPage={isSubCategoryPage}
+							subCategoryId={subCategoryId}
+						/>
+					</LazyComponent>
 				</Conditional>
 
 				<Conditional if={collectionIds?.length >= 3}>
-					<TopAttractionsWrapper>
-						<LH2 className='top-attractions-heading'>
-							{strings.POPULAR_THINGS_TO_DO}
-						</LH2>
-						<TopAttractionCarousel
-							lang={lang}
-							cityCode={cityCode}
-							categoryId={categoryId}
-							subCategoryId={subCategoryId}
-							isCategoryPage
-						/>
-					</TopAttractionsWrapper>
+					<LazyComponent>
+						<TopAttractionsWrapper>
+							<LH2 className='top-attractions-heading'>
+								{strings.POPULAR_THINGS_TO_DO}
+							</LH2>
+							<TopAttractionCarousel
+								lang={lang}
+								cityCode={cityCode}
+								categoryId={categoryId}
+								subCategoryId={subCategoryId}
+								isCategoryPage
+							/>
+						</TopAttractionsWrapper>
+					</LazyComponent>
 				</Conditional>
 
 				<Conditional
@@ -729,16 +749,19 @@ const CategoryPageElements = ({
 				</div>
 
 				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
-					<BlogsSection posts={blogPosts} pageType={pageType} />
+					<LazyComponent>
+						<BlogsSection posts={blogPosts} pageType={pageType} />
+					</LazyComponent>
 				</Conditional>
-				{/* @ts-expect-error TS(2322): Type '{ cityDisplayName: any; cityCode: string; la... Remove this comment to see the full error message */}
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={lang}
-					categoryId={Number(categoryId)}
-					isMobile
-				/>
+				<LazyComponent>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+						categoryId={Number(categoryId)}
+						isMobile
+					/>
+				</LazyComponent>
 
 				<Conditional if={slices}>
 					<LongFormContent
@@ -750,19 +773,21 @@ const CategoryPageElements = ({
 				</Conditional>
 
 				<Conditional if={showNearbyCities}>
-					<FeedSectionContainer>
-						<FeedSectionHeader>
-							{strings.NEARBY_CITIES_TO_EXPLORE}
-						</FeedSectionHeader>
-						<HorizontalCityCardList
-							paramLang={lang}
-							cityCodes={nearByCityCodes}
-							citiesMap={citiesMap}
-							isNearbyCities
-							showViewAll
-							showChevron
-						/>
-					</FeedSectionContainer>
+					<LazyComponent>
+						<FeedSectionContainer>
+							<FeedSectionHeader>
+								{strings.NEARBY_CITIES_TO_EXPLORE}
+							</FeedSectionHeader>
+							<HorizontalCityCardList
+								paramLang={lang}
+								cityCodes={nearByCityCodes}
+								citiesMap={citiesMap}
+								isNearbyCities
+								showViewAll
+								showChevron
+							/>
+						</FeedSectionContainer>
+					</LazyComponent>
 				</Conditional>
 
 				<Conditional if={totalItems > 1}>
@@ -776,30 +801,38 @@ const CategoryPageElements = ({
 						<SortIconSvg className='sort-icon' />
 					</FloatingButton>
 				</Conditional>
-				<PopUpSlide
-					visible={isFilterModalOpen}
-					onClose={onFilterClose}
-					isFiltersModal
-				>
-					<CategoryModalContent>
-						<CategoryHeadingSection>
-							<HeadingSection className={'modal-heading-section'}>
-								<LH2 className={'name'}>
-									{strings.CPF_SORT_BY}
-								</LH2>
-							</HeadingSection>
-							<CrossSvg onClick={onFilterClose} />
-						</CategoryHeadingSection>
-						<Divider />
-						<SortOrders
-							// @ts-expect-error TS(2322): Type '{ onChange: (sortType: any, sortOrder: any) ... Remove this comment to see the full error message
-							onChange={onSortFiltersChanged}
-							filters={filters}
-						/>
-					</CategoryModalContent>
-				</PopUpSlide>
-				<DownloadSection />
-				<WhyHeadoutStrip />
+				<Conditional if={isFilterModalOpen}>
+					<PopUpSlide
+						visible={isFilterModalOpen}
+						onClose={onFilterClose}
+						isFiltersModal
+					>
+						<CategoryModalContent>
+							<CategoryHeadingSection>
+								<HeadingSection
+									className={'modal-heading-section'}
+								>
+									<LH2 className={'name'}>
+										{strings.CPF_SORT_BY}
+									</LH2>
+								</HeadingSection>
+								<CrossSvg onClick={onFilterClose} />
+							</CategoryHeadingSection>
+							<Divider />
+							<SortOrders
+								// @ts-expect-error TS(2322): Type '{ onChange: (sortType: any, sortOrder: any) ... Remove this comment to see the full error message
+								onChange={onSortFiltersChanged}
+								filters={filters}
+							/>
+						</CategoryModalContent>
+					</PopUpSlide>
+				</Conditional>
+				<LazyComponent>
+					<DownloadSection />
+				</LazyComponent>
+				<LazyComponent>
+					<WhyHeadoutStrip />
+				</LazyComponent>
 			</CategoryPageWrapper>
 		</>
 	);

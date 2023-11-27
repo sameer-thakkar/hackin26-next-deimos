@@ -10,14 +10,10 @@ import { COLORS } from '@headout/fresh-aer';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import ReviewSection from 'Components/common/reviewSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadSection from 'Components/mobile/downloadSection';
-import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -80,6 +76,20 @@ const LongFormContent = dynamic(
 );
 const OperatingHourTag = dynamic(
 	() => import('Components/common/operatingHourTag'),
+);
+
+const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ThingsToDoSection = dynamic(
+	() => import('Components/common/thingsToDoSection'),
+);
+const DownloadSection = dynamic(
+	() => import('Components/mobile/downloadSection'),
+);
+const TopAttractionSection = dynamic(
+	() => import('Components/mobile/topAttractionSection'),
+);
+const WhyHeadoutStrip = dynamic(
+	() => import('Components/mobile/whyHeadoutStrip'),
 );
 
 /* Styled Components */
@@ -266,6 +276,7 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	nearByCityCodes,
+	onOverrideLazyload,
 }: any) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
@@ -429,70 +440,83 @@ const CollectionsPage = ({
 					<SectionsTabCarousel
 						isOnCollectionsPage
 						carouselSections={carouselSections}
+						onOverrideLazyload={onOverrideLazyload}
 					/>
 				</Conditional>
-				{carouselSections.map(section => {
+				{carouselSections.map((section, index) => {
 					const { title, tourGroupIds, type } = section;
 					if (tourGroupIds && tourGroupIds.length > 0) {
+						const elementId = `${type}_${title.replace(/ /g, '_')}`;
 						return (
-							<div
-								key={`${type}_${title.replace(/ /g, '_')}`}
-								id={`${type}_${title.replace(/ /g, '_')}`}
-								className={'carousel-sections'}
+							<LazyComponent
+								key={elementId}
+								target={
+									!hasPinnedCards && index === 0
+										? 'NONE'
+										: 'USER'
+								}
 							>
-								<FeedSectionHeader
-									title={title}
-									headingType={'h2'}
-									newDesignSystem
-								/>
-								<RevampedProductCardGrid
-									productIds={tourGroupIds}
-									showCityName={false}
-									renderImagesInServer={false}
-									parentIdentifier={createSanitisedIdentifer(
-										`${title}-${id}`,
-									)}
-								/>
-							</div>
+								<div
+									id={elementId}
+									className={'carousel-sections'}
+								>
+									<FeedSectionHeader
+										title={title}
+										headingType={'h2'}
+										newDesignSystem
+									/>
+									<RevampedProductCardGrid
+										productIds={tourGroupIds}
+										showCityName={false}
+										renderImagesInServer={false}
+										parentIdentifier={createSanitisedIdentifer(
+											`${title}-${elementId}`,
+										)}
+									/>
+								</div>
+							</LazyComponent>
 						);
 					}
 					return null;
 				})}
 			</CarouselSectionContainer>
 			<Conditional if={genericSection.tourGroupIds.length}>
-				<ExploreSectionContainer className='explore-collections'>
-					<Conditional if={totalItems || isLoading}>
-						<>
-							<FeedSectionHeader
-								title={
-									genericSection.title ??
-									strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
-								}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<SpaceBlock />
-						</>
-					</Conditional>
-					<ProductCardGrid
-						isCollectionGrid
-						listNameInAnalytics={displayName}
-						location={location}
-						productIds={productIds}
-						pageSortingParams={pageSortingParams}
-						isLoading={isLoading}
-						nextPageUrl={nextPageUrl}
-						showCityName={false}
-						cityCode={cityCode}
-						setPageSortingParams={setPageSortingParams}
-						totalItems={totalItems}
-						isMobile
-						eagerLoadFirstImage={!hasPinnedCards}
-						parentIdentifier={createSanitisedIdentifer(
-							`${genericSection.title}-${id}`,
-						)}
-					/>
-				</ExploreSectionContainer>
+				<LazyComponent>
+					<ExploreSectionContainer className='explore-collections'>
+						<Conditional if={totalItems || isLoading}>
+							<>
+								<FeedSectionHeader
+									title={
+										genericSection.title ??
+										strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
+									}
+									headingType={'h2'}
+									newDesignSystem
+								/>
+								<SpaceBlock />
+							</>
+						</Conditional>
+						<ProductCardGrid
+							isCollectionGrid
+							collectionId={id}
+							listNameInAnalytics={displayName}
+							location={location}
+							productIds={productIds}
+							pageSortingParams={pageSortingParams}
+							isLoading={isLoading}
+							nextPageUrl={nextPageUrl}
+							showCityName={false}
+							cityCode={cityCode}
+							setPageSortingParams={setPageSortingParams}
+							totalItems={totalItems}
+							isMobile
+							eagerLoadFirstImage={!hasPinnedCards}
+							parentIdentifier={createSanitisedIdentifer(
+								`${genericSection.title}-${id}`,
+							)}
+						/>
+					</ExploreSectionContainer>
+				</LazyComponent>
 			</Conditional>
 			<Conditional
 				if={
@@ -511,53 +535,63 @@ const CollectionsPage = ({
 				>
 					<StyledDivider />
 				</Conditional>
-				<ExploreSectionContainer>
-					<FeedSectionHeader
-						title={headoutPicksSectionTitle}
-						headingType={'h2'}
-						newDesignSystem
-					/>
-					<SpaceBlock />
-					{picksInfoIds.map(id => (
-						<DescriptiveProductCards
-							id={id}
-							key={id}
-							fullWidthCards
-							lang={lang}
-							comparisonTableInfo={comparisonTableInfo}
-							parentIdentifier={createSanitisedIdentifer(
-								`${headoutPicksSectionTitle}-${id}`,
-							)}
+				<LazyComponent>
+					<ExploreSectionContainer>
+						<FeedSectionHeader
+							title={headoutPicksSectionTitle}
+							headingType={'h2'}
+							newDesignSystem
 						/>
-					))}
-				</ExploreSectionContainer>
+						<SpaceBlock />
+						{picksInfoIds.map(id => (
+							<DescriptiveProductCards
+								id={id}
+								key={id}
+								fullWidthCards
+								lang={lang}
+								comparisonTableInfo={comparisonTableInfo}
+								parentIdentifier={createSanitisedIdentifer(
+									`${headoutPicksSectionTitle}-${id}`,
+								)}
+							/>
+						))}
+					</ExploreSectionContainer>
+				</LazyComponent>
 			</Conditional>
-			<TopAttractionSection
-				cityName={displayName}
-				lang={lang}
-				cityCode={currentCityCode}
-				currentCollectionId={id}
-			/>
+			<LazyComponent>
+				<TopAttractionSection
+					cityName={displayName}
+					lang={lang}
+					cityCode={currentCityCode}
+					currentCollectionId={id}
+				/>
+			</LazyComponent>
 			<Conditional
 				if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
 			>
-				<BlogsSection
-					posts={blogPosts}
-					pageType={pageType}
-					collectionId={id}
-				/>
+				<LazyComponent>
+					<BlogsSection
+						posts={blogPosts}
+						pageType={pageType}
+						collectionId={id}
+					/>
+				</LazyComponent>
 			</Conditional>
-			<ThingsToDoSection
-				cityDisplayName={displayName}
-				cityCode={currentCityCode}
-				lang={lang}
-				isOnCollectionPage
-				isMobile
-			/>
-			<ReviewSection
-				collection={id}
-				city={cityCode !== currentCityCode ? currentCityCode : null}
-			/>
+			<LazyComponent>
+				<ThingsToDoSection
+					cityDisplayName={displayName}
+					cityCode={currentCityCode}
+					lang={lang}
+					isOnCollectionPage
+					isMobile
+				/>
+			</LazyComponent>
+			<LazyComponent>
+				<ReviewSection
+					collection={id}
+					city={cityCode !== currentCityCode ? currentCityCode : null}
+				/>
+			</LazyComponent>
 			<Conditional if={slices}>
 				<LongFormContent
 					slices={slices}
@@ -567,23 +601,29 @@ const CollectionsPage = ({
 				/>
 			</Conditional>
 			<Conditional if={nearByCityCodes?.length}>
-				<FeedSectionContainer>
-					<FeedSectionHeader
-						headingType='h2'
-						title={strings.NEARBY_CITIES_TO_EXPLORE}
-					/>
-					<HorizontalCityCardList
-						paramLang={lang}
-						cityCodes={nearByCityCodes}
-						citiesMap={citiesMap}
-						isNearbyCities
-						showViewAll
-						showChevron
-					/>
-				</FeedSectionContainer>
+				<LazyComponent>
+					<FeedSectionContainer>
+						<FeedSectionHeader
+							headingType='h2'
+							title={strings.NEARBY_CITIES_TO_EXPLORE}
+						/>
+						<HorizontalCityCardList
+							paramLang={lang}
+							cityCodes={nearByCityCodes}
+							citiesMap={citiesMap}
+							isNearbyCities
+							showViewAll
+							showChevron
+						/>
+					</FeedSectionContainer>
+				</LazyComponent>
 			</Conditional>
-			<DownloadSection />
-			<WhyHeadoutStrip className='is-collections-page' />
+			<LazyComponent>
+				<DownloadSection />
+			</LazyComponent>
+			<LazyComponent>
+				<WhyHeadoutStrip className='is-collections-page' />
+			</LazyComponent>
 		</CollectionWrapper>
 	);
 };

@@ -221,7 +221,6 @@ const HomePage = ({
 				)}
 			/>
 			<SpaceBlock space={6} />
-			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<DownloadAppSection isMid={true} />
 			<WishlistModal />
 		</div>

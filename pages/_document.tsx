@@ -7,6 +7,7 @@ import Document, {
 	Main,
 	NextScript,
 } from 'next/document';
+import Script from 'next/script';
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
 import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
@@ -303,6 +304,10 @@ class MyDocument extends Document {
 							__html: JSON.stringify(getSchemaMetaData(pathname)),
 						}}
 					/>
+					<Script
+						id='gtm-data'
+						strategy='beforeInteractive'
+					>{`var dataLayer = dataLayer || [];`}</Script>
 
 					<Conditional if={lang === 'ar'}>
 						<link

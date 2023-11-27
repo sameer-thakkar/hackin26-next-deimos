@@ -1,9 +1,11 @@
 /* eslint-disable */
 import React from 'react';
+import Script from 'next/script';
 
 const initializeGTM = (key: any, auth: any, preview: any) =>
 	auth ? (
-		<script
+		<Script
+			id='gtm-script'
 			dangerouslySetInnerHTML={{
 				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -13,7 +15,8 @@ const initializeGTM = (key: any, auth: any, preview: any) =>
 			}}
 		/>
 	) : (
-		<script
+		<Script
+			id='gtm-script-auth'
 			dangerouslySetInnerHTML={{
 				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -52,7 +55,8 @@ const initializeNoScriptGTM = (
 	);
 
 const initializeAmplitude = (key: any) => (
-	<script
+	<Script
+		id='amplitude-script'
 		type='text/javascript'
 		dangerouslySetInnerHTML={{
 			__html: ` (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
@@ -95,7 +99,7 @@ const newRelicPerformanceMonitoring = ({
 	LICENSE_KEY,
 	APPLICATION_ID,
 }: any) => (
-	<script
+	<Script
 		id='newRelicPerformanceMonitoring'
 		type='text/javascript'
 		dangerouslySetInnerHTML={{

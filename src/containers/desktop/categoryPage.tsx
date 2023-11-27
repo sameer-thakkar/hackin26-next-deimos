@@ -10,11 +10,9 @@ import withCookies from 'HOC/withCookies';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
@@ -74,6 +72,15 @@ const LongFormContent = dynamic(
 );
 const SubCategoryCarousel = dynamic(
 	() => import('Components/desktop/subCategoryCarousel'),
+);
+const ThingsToDoSection = dynamic(
+	() => import('Components/common/thingsToDoSection'),
+);
+const DownloadAppSection = dynamic(
+	() => import('Components/desktop/downloadAppSection'),
+);
+const NearByCitiesCarousel = dynamic(
+	() => import('Components/desktop/nearByCitiesCarousel'),
 );
 
 /* Styled Components */
@@ -387,15 +394,18 @@ const CategoryPageElements = ({
 				</div>
 
 				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
-					<BlogsSection posts={blogPosts} pageType={pageType} />
+					<LazyComponent>
+						<BlogsSection posts={blogPosts} pageType={pageType} />
+					</LazyComponent>
 				</Conditional>
-				{/* @ts-expect-error TS(2322): Type '{ cityDisplayName: string; cityCode: string;... Remove this comment to see the full error message */}
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={lang}
-					categoryId={Number(categoryId)}
-				/>
+				<LazyComponent>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+						categoryId={Number(categoryId)}
+					/>
+				</LazyComponent>
 
 				<Conditional if={slices}>
 					<LongFormContent
@@ -407,14 +417,17 @@ const CategoryPageElements = ({
 				</Conditional>
 
 				<Conditional if={showNearbyCities}>
-					<FeedSectionContainer>
-						<NearByCitiesCarousel />
-					</FeedSectionContainer>
+					<LazyComponent>
+						<FeedSectionContainer>
+							<NearByCitiesCarousel />
+						</FeedSectionContainer>
+					</LazyComponent>
 				</Conditional>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock space={3.8} />
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<DownloadAppSection isMid={true} />
+				<LazyComponent>
+					<DownloadAppSection isMid={true} />
+				</LazyComponent>
 			</CategoryPageWrapper>
 		</>
 	);

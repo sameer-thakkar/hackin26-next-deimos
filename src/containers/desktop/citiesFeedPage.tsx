@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
@@ -8,24 +8,15 @@ import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
 
-import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
-
-import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
-import ReviewSection from 'Components/common/reviewSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
 import NavigationButtons from 'Components/desktop/navigationButtons';
-import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
-import WishlistModal from 'Components/desktop/wishlistModal';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -36,7 +27,11 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
-import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
+import {
+	createSanitisedIdentifer,
+	deferByMs,
+	isBlogSupportedLang,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -56,6 +51,7 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 
+import { setLazyOverride } from 'Thunks/app';
 import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
@@ -73,6 +69,27 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
+);
+
+const BreadCrumb = dynamic(() => import('Components/common/breadCrumb'));
+const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ThingsToDoSection = dynamic(
+	() => import('Components/common/thingsToDoSection'),
+);
+const NearByCitiesCarousel = dynamic(
+	() => import('Components/desktop/nearByCitiesCarousel'),
+);
+const MustDoThingsSection = dynamic(
+	() => import('Containers/common/mustDoThingsSection'),
+);
+const DownloadAppSection = dynamic(
+	() => import('Components/desktop/downloadAppSection'),
+);
+const ExpandedCategoryView = dynamic(
+	() => import('Components/desktop/expandedCategoryView'),
+);
+const TopAttractionSection = dynamic(
+	() => import('Components/desktop/topAttractionSection'),
 );
 
 const PersonaAffinityEntryBox = dynamic(
@@ -149,6 +166,7 @@ const CitiesPageElements = ({
 	pageType,
 	blogPosts,
 	shouldShowPersonaSection,
+	onOverrideLazyload,
 }: any) => {
 	const recommendedProductsCarouselRef = useRef<SwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
@@ -219,6 +237,7 @@ const CitiesPageElements = ({
 						<SectionsTabCarousel
 							// @ts-expect-error TS(2769): No overload matches this call.
 							sectionTabInfos={sectionTabInfos}
+							onOverrideLazyload={onOverrideLazyload}
 						/>
 						<SpaceBlock space={3.2} />
 					</Conditional>
@@ -288,76 +307,91 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
-					<TopAttractionSection
-						lang={lang}
-						cityCode={cityCode}
-						cityName={cityDisplayName}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.TOP_THINGS_TO_DO,
-						)}
-					/>
-					<SpaceBlock space={1.8} />
-					<Conditional if={shouldShowPersonaSection}>
-						<PersonaAffinityEntryBox
+					<LazyComponent>
+						<TopAttractionSection
+							lang={lang}
+							cityCode={cityCode}
+							cityName={cityDisplayName}
 							onScrollIntoView={trackSectionViews(
 								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-								CITY_PAGE.PERSONA_AFFINITY,
+								CITY_PAGE.TOP_THINGS_TO_DO,
 							)}
 						/>
+					</LazyComponent>
+					<SpaceBlock space={1.8} />
+					<Conditional if={shouldShowPersonaSection}>
+						<LazyComponent>
+							<PersonaAffinityEntryBox
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+									CITY_PAGE.PERSONA_AFFINITY,
+								)}
+							/>
+						</LazyComponent>
 					</Conditional>
 					<SpaceBlock space={5.4} />
 					{sections.map((section: any) => (
-						<div
-							className='core-column-container'
-							key={section?.title}
-						>
-							<ExpandedCategoryView
-								location={location}
-								cityCode={cityCode}
-								section={section}
-								onScrollIntoView={trackSectionViews(
-									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-									section?.title,
-								)}
-							/>
-						</div>
+						<LazyComponent key={section?.title}>
+							<div className='core-column-container'>
+								<ExpandedCategoryView
+									location={location}
+									cityCode={cityCode}
+									cityDisplayName={cityDisplayName}
+									section={section}
+									onScrollIntoView={trackSectionViews(
+										ANALYTICS_EVENTS.CITY_PAGE
+											.SECTION_VIEWED,
+										section?.title,
+									)}
+								/>
+							</div>
+						</LazyComponent>
 					))}
 				</div>
-				<MustDoThingsSection
-					cityName={cityDisplayName}
-					cityCode={cityCode}
-					lang={lang}
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.MUST_DO_THINGS,
-					)}
-				/>
+				<LazyComponent>
+					<MustDoThingsSection
+						cityName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.MUST_DO_THINGS,
+						)}
+					/>
+				</LazyComponent>
 
 				<Conditional
 					if={blogPosts.length >= 3 && isBlogSupportedLang(lang)}
 				>
-					<SectionContainer>
-						<BlogsSection
-							city={cityDisplayName}
-							pageType={pageType}
-							posts={blogPosts}
-						/>
-					</SectionContainer>
+					<LazyComponent>
+						<SectionContainer>
+							<BlogsSection
+								city={cityDisplayName}
+								pageType={pageType}
+								posts={blogPosts}
+							/>
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={lang}
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.BROWSE_BY_THEMES,
-					)}
-				/>
-				<ReviewSection city={cityCode} isDesktop />
+				<LazyComponent>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.BROWSE_BY_THEMES,
+						)}
+					/>
+				</LazyComponent>
+				<LazyComponent>
+					<ReviewSection city={cityCode} isDesktop />
+				</LazyComponent>
 				<SpaceBlock space={6} />
 				<div className='core-column-container'>
-					<NearByCitiesCarousel />
+					<LazyComponent>
+						<NearByCitiesCarousel />
+					</LazyComponent>
 				</div>
 
 				<Conditional if={slices}>
@@ -369,11 +403,13 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<BreadCrumbContainer>
-					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+					<LazyComponent>
+						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+					</LazyComponent>
 				</BreadCrumbContainer>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<DownloadAppSection isMid={true} />
-				<WishlistModal />
+				<LazyComponent>
+					<DownloadAppSection isMid={true} />
+				</LazyComponent>
 			</div>
 		</CityPageContainer>
 	);
@@ -470,6 +506,9 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	sendUserAttributes(attributes: any) {
 		dispatch(updateUserAttributes(attributes));
+	},
+	onOverrideLazyload() {
+		return dispatch(setLazyOverride());
 	},
 });
 

@@ -75,7 +75,7 @@ const AppDetailsSection = styled.div`
 	}
 `;
 
-class DownloadAppSection extends React.Component {
+class DownloadAppSection extends React.Component<{ isMid?: boolean }> {
 	getIPhoneSection = () => (
 		<div className='phone-wrapper'>
 			<div className='iphone-wrapper'>
@@ -121,7 +121,6 @@ class DownloadAppSection extends React.Component {
 	);
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'isMid' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { isMid } = this.props;
 
 		return (

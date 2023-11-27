@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+import LazyComponent from 'Components/common/lazyComponent';
+
 import {
 	convertRichTextToAccordion,
 	extractH2AsAccordionFromRichText,
@@ -83,13 +85,15 @@ const LongFormContent = ({
 	return (
 		<LongformWrapper {...dynamicProps}>
 			{finalSlices
-				.map((slice: any, index: any) =>
-					sliceHandler(slice, {
-						wrapInFAQSchema,
-						isAccordionPanelOpen:
-							index === 0 && shouldOpenFirstAccordionPanel,
-					}),
-				)
+				.map((slice: any, index: any) => (
+					<LazyComponent key={`${slice.slice_type}_${index}`}>
+						{sliceHandler(slice, {
+							wrapInFAQSchema,
+							isAccordionPanelOpen:
+								index === 0 && shouldOpenFirstAccordionPanel,
+						})}
+					</LazyComponent>
+				))
 				.filter((slice: any) => !!slice)}
 		</LongformWrapper>
 	);

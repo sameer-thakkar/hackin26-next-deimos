@@ -110,9 +110,13 @@ const SubCategoryCardContainer = styled.button<{ svgUrl?: boolean }>`
 `;
 
 const SectionsTabCarousel = ({
-	// @ts-expect-error TS(7031): Binding element 'carouselSections' implicitly has ... Remove this comment to see the full error message
 	carouselSections,
 	isOnCollectionsPage = false,
+	onOverrideLazyload,
+}: {
+	isOnCollectionsPage?: boolean;
+	onOverrideLazyload: () => void;
+	carouselSections: any;
 }) => {
 	const [activeSection, setActiveSection] = React.useState(0);
 	const selfRef = React.useRef(null);
@@ -205,7 +209,8 @@ const SectionsTabCarousel = ({
 		}
 	};
 
-	const onSectionTabClick = ({ constructedId }: any) => {
+	const onSectionTabClick = async ({ constructedId }: any) => {
+		if (onOverrideLazyload) await onOverrideLazyload();
 		const selectionElement = document.getElementById(constructedId);
 		window.scrollTo({
 			// @ts-expect-error TS(2531): Object is possibly 'null'.

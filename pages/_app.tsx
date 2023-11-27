@@ -780,8 +780,8 @@ class AppElements extends App<Props> {
 								content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
 							/>
 						)}
-						<Analytics host={host} />
 					</Head>
+					<Analytics host={host} />
 					<AlgoliaSearchContextProvider
 						isBookingPage={isBookingPage}
 						searchIndexes={ALGOLIA_SEARCH_INDEXES}

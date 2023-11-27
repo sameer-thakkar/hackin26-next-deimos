@@ -55,8 +55,8 @@ const CategoriesAndSubCategories = forwardRef<
 						isCategory: true,
 					});
 					const onClick: MouseEventHandler<HTMLLIElement> = e => {
-						trackClickCategory(actualName);
-						changeActiveCategory(id);
+						trackClickCategory(actualName as string);
+						changeActiveCategory(+id);
 						e.currentTarget.scrollIntoView({
 							behavior: 'smooth',
 							block: 'nearest',
@@ -73,6 +73,7 @@ const CategoriesAndSubCategories = forwardRef<
 							aria-selected={
 								activeCategory === id ? 'true' : 'false'
 							}
+							key={id}
 						>
 							<TabContentContainer>
 								<CategorySubCategoryIcon
@@ -138,6 +139,7 @@ const CategoriesAndSubCategories = forwardRef<
 							return (
 								<SubCategoriesContainer
 									$isActive={activeCategory === categoryId}
+									key={`sub_cat_${categoryId}`}
 								>
 									{subCategories &&
 										subCategories.map(
@@ -165,14 +167,15 @@ const CategoriesAndSubCategories = forwardRef<
 														href={href}
 														as={as}
 														passHref
+														key={href}
 													>
 														<SubCategory
-															onClick={() =>
-																// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-																trackClick({
-																	name: actualName,
-																})
-															}
+															onClick={() => {
+																if (trackClick)
+																	trackClick({
+																		name: actualName as string,
+																	});
+															}}
 														>
 															<CategorySubCategoryIcon
 																$svgUrl={svgUrl}
@@ -210,5 +213,7 @@ const CategoriesAndSubCategories = forwardRef<
 		);
 	},
 );
+
+CategoriesAndSubCategories.displayName = 'CategoriesAndSubCategories';
 
 export default CategoriesAndSubCategories;

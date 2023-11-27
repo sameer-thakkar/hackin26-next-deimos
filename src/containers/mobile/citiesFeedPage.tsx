@@ -38,7 +38,11 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
-import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
+import {
+	createSanitisedIdentifer,
+	deferByMs,
+	isBlogSupportedLang,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -58,6 +62,7 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 
+import { setLazyOverride } from 'Thunks/app';
 import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
@@ -200,6 +205,7 @@ const CitiesPageElements = ({
 	pageType,
 	blogPosts,
 	shouldShowPersonaSection,
+	onOverrideLazyload,
 }: any) => {
 	useEffect(() => {
 		onMountDispatch({ cityCode });
@@ -273,7 +279,10 @@ const CitiesPageElements = ({
 			</div>
 			<div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
-					<SectionsTabCarousel carouselSections={sectionTabInfos} />
+					<SectionsTabCarousel
+						carouselSections={sectionTabInfos}
+						onOverrideLazyload={onOverrideLazyload}
+					/>
 				</Conditional>
 				<RecentlyViewedProductList
 					onScrollIntoView={trackSectionViews(
@@ -508,6 +517,9 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				lang: ownProps.router.query.lang,
 			}),
 		);
+	},
+	onOverrideLazyload() {
+		return dispatch(setLazyOverride());
 	},
 });
 

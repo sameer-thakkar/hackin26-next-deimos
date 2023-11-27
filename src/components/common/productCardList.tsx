@@ -1,4 +1,5 @@
 import React, { MutableRefObject } from 'react';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { Swiper } from 'Components/common/customSwiper';
@@ -7,7 +8,13 @@ import {
 	SwiperSlideChangedCbProps,
 } from 'Components/common/customSwiper/interface';
 import DummyProductCard from 'Components/common/dummyProductCard';
-import ProductCardComponent from 'Components/common/productCardComponent';
+import LazyComponent from 'Components/common/lazyComponent';
+
+import PlatformUtils from 'Utils/platformUtils';
+
+const ProductCardComponent = dynamic(
+	() => import('Components/common/productCardComponent'),
+);
 
 const ListWrapper = styled.div`
 	width: calc(100% + 2.4rem);
@@ -46,14 +53,21 @@ const ProductCardList = ({
 			className: cardClassName,
 			showCityName,
 		};
+		const shouldLazyLoad = !PlatformUtils.isDesktop()
+			? index > 3
+			: index > 7;
 		return (
-			<ProductCardComponent
-				{...props}
-				isProductPage={true}
+			<LazyComponent
+				target={shouldLazyLoad ? 'USER' : 'NONE'}
 				key={productId}
-				cardIndex={index}
-				parentIdentifier={parentIdentifier}
-			/>
+			>
+				<ProductCardComponent
+					{...props}
+					isProductPage={true}
+					cardIndex={index}
+					parentIdentifier={parentIdentifier}
+				/>
+			</LazyComponent>
 		);
 	});
 	// lateral list expects children as array;

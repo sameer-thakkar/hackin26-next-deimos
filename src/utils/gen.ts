@@ -620,6 +620,11 @@ export const deseparatelyGetDomEl = (selector: any, tries = 3, delay = 500) => {
 	});
 };
 
+export const deferByMs = (ms = 0) =>
+	new Promise(resolve => {
+		setTimeout(resolve, ms || 0);
+	});
+
 export const getDecodedUrlSlugs = (urlSlugs: Record<string, any> = {}) => {
 	const decodedUrlSlugs: Record<string, any> = {};
 	const isObjectEncoded = Object.values(urlSlugs || {}).some(urlSlug =>

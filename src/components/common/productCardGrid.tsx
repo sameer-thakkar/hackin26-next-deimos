@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+import LazyComponent from 'Components/common/lazyComponent';
 import LoadingButton from 'Components/common/loadingButton';
-import ProductCard from 'Components/common/productCardComponent';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -19,6 +20,10 @@ import {
 	PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const ProductCard = dynamic(
+	() => import('Components/common/productCardComponent'),
+);
 
 const ConditionallyViewable = styled.div<{ $shouldShow?: boolean }>`
 	${({ $shouldShow = true }) => !$shouldShow && 'display: none;'}
@@ -106,18 +111,24 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				i >= nextOffset - numberOfOnlyIndexableProducts
 			);
 
+			const isLazyLoadApplicable = isMobile ? i > 3 : i > 7; // Lazy Load on mWeb 4th Card Onwards, Lazy Load on dWeb 8th card Onwards.
+
 			return (
-				<ConditionallyViewable $shouldShow={shouldShowCard}>
-					<ProductCard
-						key={productId}
-						cardIndex={i}
-						priority={eagerLoadFirstImage && i === 0}
-						fullWidthCards={isMobile}
-						verticalGapBetweenCard
-						parentIdentifier={parentIdentifier}
-						{...props}
-					/>
-				</ConditionallyViewable>
+				<LazyComponent
+					target={isLazyLoadApplicable ? 'USER' : 'NONE'}
+					key={productId}
+				>
+					<ConditionallyViewable $shouldShow={shouldShowCard}>
+						<ProductCard
+							cardIndex={i}
+							priority={eagerLoadFirstImage && i === 0}
+							fullWidthCards={isMobile}
+							verticalGapBetweenCard
+							parentIdentifier={parentIdentifier}
+							{...props}
+						/>
+					</ConditionallyViewable>
+				</LazyComponent>
 			);
 		});
 

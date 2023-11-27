@@ -15,15 +15,11 @@ import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
-import ReviewSection from 'Components/common/reviewSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import NavigationButtons from 'Components/desktop/navigationButtons';
-import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -87,6 +83,19 @@ const LongFormContent = dynamic(
 const Video = dynamic(() => import('Components/common/video'));
 const OperatingHourTag = dynamic(
 	() => import('Components/common/operatingHourTag'),
+);
+const TopAttractionSection = dynamic(
+	() => import('Components/desktop/topAttractionSection'),
+);
+const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ThingsToDoSection = dynamic(
+	() => import('Components/common/thingsToDoSection'),
+);
+const DownloadAppSection = dynamic(
+	() => import('Components/desktop/downloadAppSection'),
+);
+const NearByCitiesCarousel = dynamic(
+	() => import('Components/desktop/nearByCitiesCarousel'),
 );
 
 /* Styled Components */
@@ -287,6 +296,7 @@ const CollectionsPage = ({
 	blogPosts,
 	pageType,
 	nearByCityCodes,
+	onOverrideLazyload,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -409,6 +419,8 @@ const CollectionsPage = ({
 		'ratings-hidden': !showCollectionRating,
 	});
 
+	const hasPinnedCard = pinnedCardsId && pinnedCardsId.length === 1;
+
 	return (
 		<>
 			<CollectionWrapper>
@@ -497,7 +509,7 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
-				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
+				<Conditional if={hasPinnedCard}>
 					<SectionContainer className={'pinned-cards'}>
 						<Conditional if={pinnedCardSectionTitle}>
 							<FeedSectionHeader
@@ -522,6 +534,7 @@ const CollectionsPage = ({
 						<SectionsTabCarousel
 							isOnCollectionsPage
 							sectionTabInfos={carouselSections}
+							onOverrideLazyload={onOverrideLazyload}
 						/>
 					</Conditional>
 					<Conditional
@@ -532,20 +545,29 @@ const CollectionsPage = ({
 					>
 						<BigSpaceBlock />
 					</Conditional>
-					{carouselSections.map(section => {
+					{carouselSections.map((section, index) => {
 						const { title, tourGroupIds, type } = section;
+						const id = `${type}_${title.replace(/ /g, '_')}`;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
-								<SectionContainer
-									key={`${type}_${title.replace(/ /g, '_')}`}
-									id={`${type}_${title.replace(/ /g, '_')}`}
-									className={'carousel-sections'}
+								<LazyComponent
+									key={id}
+									target={
+										!hasPinnedCard && index === 0
+											? 'NONE'
+											: 'USER'
+									}
 								>
-									<CarouselSectionList
-										title={title}
-										tourGroupIds={tourGroupIds}
-									/>
-								</SectionContainer>
+									<SectionContainer
+										id={id}
+										className={'carousel-sections'}
+									>
+										<CarouselSectionList
+											title={title}
+											tourGroupIds={tourGroupIds}
+										/>
+									</SectionContainer>
+								</LazyComponent>
 							);
 						}
 
@@ -553,85 +575,102 @@ const CollectionsPage = ({
 					})}
 				</SectionContainer>
 				<Conditional if={genericSection.tourGroupIds.length}>
-					<SectionContainer className='section-top-spacer'>
-						<FeedSectionHeader
-							title={
-								genericSection.title ??
-								strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
-							}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-						<SpaceBlock />
-						<ProductCardGrid
-							isCollectionGrid
-							listNameInAnalytics={displayName}
-							location={location}
-							productIds={productIds}
-							pageSortingParams={pageSortingParams}
-							isLoading={isLoading}
-							nextPageUrl={nextPageUrl}
-							showCityName={false}
-							cityCode={cityCode}
-							setPageSortingParams={setPageSortingParams}
-							totalItems={totalItems}
-							parentIdentifier={createSanitisedIdentifer(
-								genericSection.title,
-							)}
-						/>
-					</SectionContainer>
+					<LazyComponent>
+						<SectionContainer className='section-top-spacer'>
+							<FeedSectionHeader
+								title={
+									genericSection.title ??
+									strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
+								}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<SpaceBlock />
+							<ProductCardGrid
+								isCollectionGrid
+								collectionId={id}
+								listNameInAnalytics={displayName}
+								location={location}
+								productIds={productIds}
+								pageSortingParams={pageSortingParams}
+								isLoading={isLoading}
+								nextPageUrl={nextPageUrl}
+								showCityName={false}
+								cityCode={cityCode}
+								setPageSortingParams={setPageSortingParams}
+								totalItems={totalItems}
+								parentIdentifier={createSanitisedIdentifer(
+									genericSection.title,
+								)}
+							/>
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
 				<Conditional
 					if={picksInfoIds?.length >= 1 && picksInfoIds.length <= 3}
 				>
-					<Conditional
-						if={
-							(carouselSections.length >= 1 &&
-								productIds.length >= 1) ||
-							isLoading
-						}
-					>
-						<StyledDivider />
-					</Conditional>
-					<SectionContainer className={'headout-picks'}>
-						<FeedSectionHeader
-							title={headoutPicksSectionTitle}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-						<ComparisonTable
-							comparisonTableInfo={comparisonTableInfo}
-							lang={lang}
-						/>
-					</SectionContainer>
+					<LazyComponent>
+						<Conditional
+							if={
+								(carouselSections.length >= 1 &&
+									productIds.length >= 1) ||
+								isLoading
+							}
+						>
+							<StyledDivider />
+						</Conditional>
+						<SectionContainer className={'headout-picks'}>
+							<FeedSectionHeader
+								title={headoutPicksSectionTitle}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<ComparisonTable
+								comparisonTableInfo={comparisonTableInfo}
+								lang={lang}
+							/>
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
-				<TopAttractionSection
-					cityName={displayName}
-					lang={lang}
-					cityCode={currentCityCode}
-					currentCollectionId={id}
-				/>
+				<LazyComponent>
+					<TopAttractionSection
+						cityName={displayName}
+						lang={lang}
+						cityCode={currentCityCode}
+						currentCollectionId={id}
+					/>
+				</LazyComponent>
 				<Conditional
 					if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
 				>
-					<SectionContainer className='blogs-section'>
-						<BlogsSection
-							posts={blogPosts}
-							pageType={pageType}
-							collectionId={id}
-						/>
-					</SectionContainer>
+					<LazyComponent>
+						<SectionContainer className='blogs-section'>
+							<BlogsSection
+								posts={blogPosts}
+								pageType={pageType}
+								collectionId={id}
+							/>
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
-				<ThingsToDoSection
-					cityDisplayName={displayName}
-					cityCode={currentCityCode}
-					lang={lang}
-				/>
-				<ReviewSection
-					collection={id}
-					isDesktop
-					city={cityCode !== currentCityCode ? currentCityCode : null}
-				/>
+				<LazyComponent>
+					<ThingsToDoSection
+						cityDisplayName={displayName}
+						cityCode={currentCityCode}
+						lang={lang}
+					/>
+				</LazyComponent>
+				<LazyComponent>
+					<ReviewSection
+						collection={id}
+						isDesktop
+						city={
+							cityCode !== currentCityCode
+								? currentCityCode
+								: null
+						}
+					/>
+				</LazyComponent>
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}
@@ -642,12 +681,16 @@ const CollectionsPage = ({
 					/>
 				</Conditional>
 				<Conditional if={nearByCityCodes?.length}>
-					<SectionContainer className='nearby-cities-section'>
-						<NearByCitiesCarousel />
-					</SectionContainer>
+					<LazyComponent>
+						<SectionContainer className='nearby-cities-section'>
+							<NearByCitiesCarousel />
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
 			</CollectionWrapper>
-			<DownloadAppSection isMid={true} />
+			<LazyComponent>
+				<DownloadAppSection isMid={true} />
+			</LazyComponent>
 		</>
 	);
 };
