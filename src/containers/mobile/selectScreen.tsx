@@ -2,7 +2,6 @@ import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import cookies from 'nookies';
 import styled from 'styled-components';
 
 import { TextBlock } from '@headout/aer';
@@ -29,8 +28,6 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
@@ -62,7 +59,6 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -152,37 +148,6 @@ class SelectScreen extends React.Component<
 		if (couponCode) this.setState({ showPromoBanner: true });
 		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
-
-		const { host, pathname } = window.location;
-		const cookie = cookies.get();
-		const hsid = cookie['h-sid'];
-		const prevPathname = sessionStorage.getItem('prevPathName');
-
-		let trackRevamp = false;
-
-		if (pathname.includes('/select')) {
-			if (
-				!(
-					prevPathname?.includes('/select') &&
-					pathname.includes('/select')
-				) ||
-				prevPathname.match(/\d+/) === pathname.match(/\d+/)
-			) {
-				trackRevamp = true;
-			}
-
-			if (prevPathname !== pathname) {
-				sessionStorage.setItem('prevPathName', pathname);
-			}
-		}
-
-		if (host.includes('book.') || !isProductionEnvironment()) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
-				hsid,
-				!trackRevamp,
-			) === VARIANTS.SHOW_REVAMP_SELECT_PAGE;
-		}
 
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
