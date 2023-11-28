@@ -215,6 +215,7 @@ const CollectionSitemap: React.FC<CollectionSitemapPageProps> = ({
 								onCardClick={() =>
 									collectionCardClick(collectionId, index)
 								}
+								appendCityCode={false}
 							/>
 						) : (
 							<DwebCollectionCard
@@ -223,6 +224,7 @@ const CollectionSitemap: React.FC<CollectionSitemapPageProps> = ({
 								onCardClick={() =>
 									collectionCardClick(collectionId, index)
 								}
+								appendCityCode={false}
 							/>
 						),
 					)}

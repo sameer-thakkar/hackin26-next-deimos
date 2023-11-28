@@ -103,6 +103,7 @@ const CollectionCard = ({
 	currenciesMap,
 	collectionNamePrefix,
 	showPrice = true,
+	appendCityCode = true,
 }: any) => {
 	const {
 		displayName,
@@ -113,7 +114,8 @@ const CollectionCard = ({
 		heroImageUrl,
 		heroMedia,
 	} = collectionCardInfo;
-	const cityCodeParam = currentCityCode !== cityCode ? currentCityCode : '';
+	const cityCodeParam =
+		appendCityCode && currentCityCode !== cityCode ? currentCityCode : '';
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,

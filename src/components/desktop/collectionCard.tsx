@@ -113,6 +113,7 @@ const CollectionCard = ({
 	showPrice = true,
 	isSearch,
 	onCardClick,
+	appendCityCode = true,
 }: any) => {
 	const {
 		displayName,
@@ -125,7 +126,9 @@ const CollectionCard = ({
 	} = collectionCardInfo;
 
 	const cityCodeParam =
-		currentCityCode !== collectionPrimaryCityCode ? currentCityCode : '';
+		appendCityCode && currentCityCode !== collectionPrimaryCityCode
+			? currentCityCode
+			: '';
 
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
