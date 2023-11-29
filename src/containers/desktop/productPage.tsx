@@ -33,6 +33,7 @@ import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRatin
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
+import ContentSkeletonLoader from 'Components/desktop/product/contentSkeletonLoader';
 import ProductOverview from 'Components/desktop/productOverview';
 import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
@@ -234,10 +235,11 @@ class ProductPageElements extends ProductPageBase {
 		isRedesignedExperiment: false,
 		isAppOnlyExperimentRecorded: false,
 		isButtonLoading: false,
+		isLoadingContent: true,
 	};
 
 	componentDidMount() {
-		const { location, product } = this.props;
+		const { location, product, isBot } = this.props;
 
 		if (product) {
 			this.preCalculate();
@@ -248,7 +250,14 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setExperienceRedesignVariant();
+
+		if (!isBot) this.setExperienceRedesignVariant();
+
+		this.setState(state => ({
+			...state,
+			isLoadingContent: false,
+		}));
+
 		this.sendAnalyticsEvents();
 	}
 
@@ -256,7 +265,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData, hsid } = this.props;
+		const { product, inventoryData, hsid, isBot } = this.props;
 		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
 
 		if (
@@ -268,7 +277,12 @@ class ProductPageElements extends ProductPageBase {
 				value: getAnalyticsFlowType(product),
 			});
 
-		if (hsid && hsid !== prevHsid && !this.state.isRedesignedExperiment) {
+		if (
+			hsid &&
+			hsid !== prevHsid &&
+			!this.state.isRedesignedExperiment &&
+			!isBot
+		) {
 			this.setExperienceRedesignVariant();
 		}
 
@@ -687,249 +701,403 @@ class ProductPageElements extends ProductPageBase {
 						isProductPage
 					/>
 
-					<MainContent
-						$isMultiLayout={
-							isRedesignedExperiment && useMultiLayout
-						}
-					>
-						<TopWrapper className='top-wrapper'>
-							<ProductTitleRatingsWrapper
-								$isRedesignedExperiment={
-									this.state.isRedesignedExperiment
-								}
-							>
-								<ProductName
-									data-qa-marker='product-name'
+					{this.state.isLoadingContent ? (
+						<ContentSkeletonLoader />
+					) : (
+						<MainContent
+							$isMultiLayout={
+								isRedesignedExperiment && useMultiLayout
+							}
+						>
+							<TopWrapper className='top-wrapper'>
+								<ProductTitleRatingsWrapper
 									$isRedesignedExperiment={
 										this.state.isRedesignedExperiment
 									}
 								>
-									{name}
-									{suffixProductName}
-								</ProductName>
+									<ProductName
+										data-qa-marker='product-name'
+										$isRedesignedExperiment={
+											this.state.isRedesignedExperiment
+										}
+									>
+										{name}
+										{suffixProductName}
+									</ProductName>
+
+									<Conditional
+										if={this.state.isRedesignedExperiment}
+									>
+										<ExperienceCategoryRating
+											primarySubCategory={
+												product.primarySubCategory
+													?.displayName
+											}
+											reviewsDetails={reviewsDetails}
+											trackWidgetClick={
+												this.trackRatingsWidgetClicks
+											}
+										/>
+									</Conditional>
+
+									<Conditional
+										if={
+											!this.state
+												.isRedesignedExperiment &&
+											showRatings
+										}
+									>
+										<ProductRating
+											reviewsCount={reviewsCount}
+											numRatings={ratingsCount}
+											avgRating={averageRating}
+											showRatings={showRatings}
+											trackRatingsWidgetClicks={
+												this.trackRatingsWidgetClicks
+											}
+										/>
+									</Conditional>
+								</ProductTitleRatingsWrapper>
+
+								<RenderOneOf
+									positionalConditions={[
+										!isRedesignedExperiment,
+										isRedesignedExperiment &&
+											useMultiLayout,
+										isRedesignedExperiment,
+									]}
+								>
+									<ProductImageWrapper>
+										{this.getColumnWidthCarousel()}
+									</ProductImageWrapper>
+
+									<MultiMediaBanner
+										productName={name + suffixProductName}
+										imageUploads={imageUploads}
+										reviews={reviews}
+										experienceVideo={experienceVideo}
+										onGalleryMediaClick={
+											this.trackImageGalleryMediaClick
+										}
+										onGalleryChange={
+											this.trackImageGalleryTypeChange
+										}
+									/>
+
+									<SingleMediaBanner
+										imageUpload={
+											imageUploads && imageUploads[0]
+										}
+										experienceVideo={experienceVideo}
+									/>
+								</RenderOneOf>
+							</TopWrapper>
+
+							<DetailsWrapper className='details-wrapper'>
+								<ProductOverview
+									product={product}
+									disableTranslate={disableTranslate}
+									cookies={cookies}
+									isRedesignedExperiment={
+										isRedesignedExperiment
+									}
+								/>
+
+								<Conditional if={shortSummary}>
+									<div className='short-summary'>
+										<HtmlSection
+											// @ts-expect-error
+											htmlContent={shortSummary}
+											disableTranslate={disableTranslate}
+										/>
+									</div>
+								</Conditional>
 
 								<Conditional
-									if={this.state.isRedesignedExperiment}
+									if={isMultiVariantComboProduct(product)}
 								>
-									<ExperienceCategoryRating
-										primarySubCategory={
-											product.primarySubCategory
-												?.displayName
+									<div
+										ref={this.variantSection}
+										className='variant-section'
+									>
+										<VariantListHeading>
+											{strings.SELECT_TICKET_TYPE}
+										</VariantListHeading>
+
+										<VariantCardList
+											isRedesigned={
+												isRedesignedExperiment
+											}
+											isMultiLayout={useMultiLayout}
+											variants={variants}
+											selectVariant={selectedVariantId => {
+												this.trackVariantSelection({
+													id,
+													variantId:
+														selectedVariantId,
+													product,
+												});
+												setBookingVariantId(
+													{
+														id,
+														variantId:
+															selectedVariantId,
+													},
+													false,
+												);
+											}}
+											// @ts-expect-error
+											selectedVariantId={variantId}
+										/>
+									</div>
+								</Conditional>
+
+								<Conditional
+									if={
+										vendorSanitaryInfo &&
+										vendorSanitaryImages
+									}
+								>
+									<Alert
+										info={vendorSanitaryInfo}
+										images={vendorSanitaryImages}
+									/>
+								</Conditional>
+
+								<Conditional if={highlights}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_HIGHLIGHTS}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
 										}
-										reviewsDetails={reviewsDetails}
-										trackWidgetClick={
-											this.trackRatingsWidgetClicks
+										htmlContent={highlights}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
 										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+										isAccordionPanelOpen
+									/>
+								</Conditional>
+
+								<Conditional if={inclusions}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_INCLUSIONS}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_INCLUSIONS
+										}
+										htmlContent={inclusions}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+										isAccordionPanelOpen
+									/>
+								</Conditional>
+
+								<Conditional if={exclusions}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_EXCLUSIONS}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
+										}
+										htmlContent={exclusions}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+										isAccordionPanelOpen
+									/>
+								</Conditional>
+
+								<Conditional if={!highlights && summary}>
+									<Summary
+										content={summary}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_SUMMARY
+										}
+										disableTranslate={disableTranslate}
+										sectionMaxHeights={350}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+										isAccordionPanelOpen
+									/>
+								</Conditional>
+
+								<Conditional if={cancellationPolicyContent}>
+									<AccordionContentSection
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
+										}
+										htmlContent={cancellationPolicyContent}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+										isAccordionPanelOpen
 									/>
 								</Conditional>
 
 								<Conditional
 									if={
-										!this.state.isRedesignedExperiment &&
-										showRatings
+										showRatings &&
+										topReviews &&
+										topReviews.length > 0
 									}
 								>
-									<ProductRating
-										reviewsCount={reviewsCount}
-										numRatings={ratingsCount}
-										avgRating={averageRating}
-										showRatings={showRatings}
-										trackRatingsWidgetClicks={
-											this.trackRatingsWidgetClicks
+									<div id='reviews-section'>
+										<AccordionContentSection
+											heading={
+												strings.PPRS_RATINGS_AND_REVIEWS
+											}
+											sectionLabel={
+												PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+											}
+											isAccordionPanelOpen
+											trackSectionViews={
+												this.trackSectionViews
+											}
+											trackSectionClick={
+												this.trackSectionInteraction
+											}
+										>
+											<ReviewSection
+												product={product}
+												params={query}
+												userReviews={getReviewsWithImageUrls(
+													product?.topReviews,
+												)}
+												averageRating={averageRating}
+												showCount={5}
+												collapsed
+												totalReviews={reviewsCount}
+												onShowAllClick={
+													this.trackShowAllReviews
+												}
+											/>
+										</AccordionContentSection>
+									</div>
+								</Conditional>
+
+								<Conditional if={ticketValidityContent}>
+									<AccordionContentSection
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
+										}
+										// @ts-expect-error
+										htmlContent={ticketValidityContent}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
 										}
 									/>
 								</Conditional>
-							</ProductTitleRatingsWrapper>
-
-							<RenderOneOf
-								positionalConditions={[
-									!isRedesignedExperiment,
-									isRedesignedExperiment && useMultiLayout,
-									isRedesignedExperiment,
-								]}
-							>
-								<ProductImageWrapper>
-									{this.getColumnWidthCarousel()}
-								</ProductImageWrapper>
-
-								<MultiMediaBanner
-									productName={name + suffixProductName}
-									imageUploads={imageUploads}
-									reviews={reviews}
-									experienceVideo={experienceVideo}
-									onGalleryMediaClick={
-										this.trackImageGalleryMediaClick
-									}
-									onGalleryChange={
-										this.trackImageGalleryTypeChange
-									}
-								/>
-
-								<SingleMediaBanner
-									imageUpload={
-										imageUploads && imageUploads[0]
-									}
-									experienceVideo={experienceVideo}
-								/>
-							</RenderOneOf>
-						</TopWrapper>
-
-						<DetailsWrapper className='details-wrapper'>
-							<ProductOverview
-								product={product}
-								disableTranslate={disableTranslate}
-								cookies={cookies}
-								isRedesignedExperiment={isRedesignedExperiment}
-							/>
-
-							<Conditional if={shortSummary}>
-								<div className='short-summary'>
-									<HtmlSection
-										// @ts-expect-error
-										htmlContent={shortSummary}
-										disableTranslate={disableTranslate}
-									/>
-								</div>
-							</Conditional>
-
-							<Conditional
-								if={isMultiVariantComboProduct(product)}
-							>
-								<div
-									ref={this.variantSection}
-									className='variant-section'
-								>
-									<VariantListHeading>
-										{strings.SELECT_TICKET_TYPE}
-									</VariantListHeading>
-
-									<VariantCardList
-										isRedesigned={isRedesignedExperiment}
-										isMultiLayout={useMultiLayout}
-										variants={variants}
-										selectVariant={selectedVariantId => {
-											this.trackVariantSelection({
-												id,
-												variantId: selectedVariantId,
-												product,
-											});
-											setBookingVariantId(
-												{
-													id,
-													variantId:
-														selectedVariantId,
-												},
-												false,
-											);
-										}}
-										// @ts-expect-error
-										selectedVariantId={variantId}
-									/>
-								</div>
-							</Conditional>
-
-							<Conditional
-								if={vendorSanitaryInfo && vendorSanitaryImages}
-							>
-								<Alert
-									info={vendorSanitaryInfo}
-									images={vendorSanitaryImages}
-								/>
-							</Conditional>
-
-							<Conditional if={highlights}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_HIGHLIGHTS}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
-									}
-									htmlContent={highlights}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-									isAccordionPanelOpen
-								/>
-							</Conditional>
-
-							<Conditional if={inclusions}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_INCLUSIONS}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_INCLUSIONS
-									}
-									htmlContent={inclusions}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-									isAccordionPanelOpen
-								/>
-							</Conditional>
-
-							<Conditional if={exclusions}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_EXCLUSIONS}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
-									}
-									htmlContent={exclusions}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-									isAccordionPanelOpen
-								/>
-							</Conditional>
-
-							<Conditional if={!highlights && summary}>
-								<Summary
-									content={summary}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_SUMMARY
-									}
-									disableTranslate={disableTranslate}
-									sectionMaxHeights={350}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-									isAccordionPanelOpen
-								/>
-							</Conditional>
-
-							<Conditional if={cancellationPolicyContent}>
-								<AccordionContentSection
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
-									}
-									htmlContent={cancellationPolicyContent}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-									isAccordionPanelOpen
-								/>
-							</Conditional>
-
-							<Conditional
-								if={
-									showRatings &&
-									topReviews &&
-									topReviews.length > 0
-								}
-							>
-								<div id='reviews-section'>
-									<AccordionContentSection
-										heading={
-											strings.PPRS_RATINGS_AND_REVIEWS
-										}
+								<Conditional if={highlights && summary}>
+									<Summary
 										sectionLabel={
-											PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+											PRODUCT_PAGE.PP_HEADING_SUMMARY
+										}
+										content={summary}
+										disableTranslate={disableTranslate}
+										sectionMaxHeights={350}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									/>
+								</Conditional>
+								<Conditional if={showOpSchedule}>
+									<AccordionContentSection
+										sectionLabel={
+											PRODUCT_PAGE.PP_OPERATING_HOURS
+										}
+										heading={strings.OPERATING_HOURS}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									>
+										<>
+											{poiInfo?.map(
+												(
+													poiData: TPoiData,
+													index: number,
+												) =>
+													!!poiData.operatingSchedules
+														.length && (
+														<OperatingHoursTable
+															data={poiData}
+															key={
+																poiData.id +
+																index
+															}
+															lang={lang}
+														/>
+													),
+											)}
+										</>
+									</AccordionContentSection>
+								</Conditional>
+								<Conditional if={faq}>
+									<AccordionContentSection
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_FAQ
+										}
+										htmlContent={faq}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									/>
+								</Conditional>
+
+								<Conditional if={ticketInfo}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_MY_TICKETS}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_MY_TICKETS
+										}
+										htmlContent={ticketInfo}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									/>
+								</Conditional>
+								<Conditional if={(this as any).address}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_WHERE}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_WHERE
 										}
 										isAccordionPanelOpen
 										trackSectionViews={
@@ -939,173 +1107,66 @@ class ProductPageElements extends ProductPageBase {
 											this.trackSectionInteraction
 										}
 									>
-										<ReviewSection
-											product={product}
-											params={query}
-											userReviews={getReviewsWithImageUrls(
-												product?.topReviews,
-											)}
-											averageRating={averageRating}
-											showCount={5}
-											collapsed
-											totalReviews={reviewsCount}
-											onShowAllClick={
-												this.trackShowAllReviews
-											}
+										{/* @ts-expect-error TS(2741): Property 'onAddressClick' is missing in type '{ ad... Remove this comment to see the full error message */}
+										<MapSection
+											address={(this as any).address}
+											disableTranslate={disableTranslate}
+											latitude={latitude}
+											longitude={longitude}
 										/>
 									</AccordionContentSection>
-								</div>
-							</Conditional>
+								</Conditional>
 
-							<Conditional if={ticketValidityContent}>
-								<AccordionContentSection
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
-									}
-									// @ts-expect-error
-									htmlContent={ticketValidityContent}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								/>
-							</Conditional>
-							<Conditional if={highlights && summary}>
-								<Summary
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_SUMMARY
-									}
-									content={summary}
-									disableTranslate={disableTranslate}
-									sectionMaxHeights={350}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								/>
-							</Conditional>
-							<Conditional if={showOpSchedule}>
-								<AccordionContentSection
-									sectionLabel={
-										PRODUCT_PAGE.PP_OPERATING_HOURS
-									}
-									heading={strings.OPERATING_HOURS}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								>
-									<>
-										{poiInfo?.map(
-											(
-												poiData: TPoiData,
-												index: number,
-											) =>
-												!!poiData.operatingSchedules
-													.length && (
-													<OperatingHoursTable
-														data={poiData}
-														key={poiData.id + index}
-														lang={lang}
-													/>
-												),
-										)}
-									</>
-								</AccordionContentSection>
-							</Conditional>
-							<Conditional if={faq}>
-								<AccordionContentSection
-									sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
-									htmlContent={faq}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								/>
-							</Conditional>
-
-							<Conditional if={ticketInfo}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_MY_TICKETS}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_MY_TICKETS
-									}
-									htmlContent={ticketInfo}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								/>
-							</Conditional>
-							<Conditional if={(this as any).address}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_WHERE}
-									sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}
-									isAccordionPanelOpen
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								>
-									{/* @ts-expect-error TS(2741): Property 'onAddressClick' is missing in type '{ ad... Remove this comment to see the full error message */}
-									<MapSection
-										address={(this as any).address}
+								<Conditional if={additionalInfo}>
+									<AccordionContentSection
+										heading={strings.PP_HEADING_ADD_INFO}
+										sectionLabel={
+											PRODUCT_PAGE.PP_HEADING_ADD_INFO
+										}
+										htmlContent={additionalInfo}
 										disableTranslate={disableTranslate}
-										latitude={latitude}
-										longitude={longitude}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
 									/>
-								</AccordionContentSection>
-							</Conditional>
+								</Conditional>
 
-							<Conditional if={additionalInfo}>
-								<AccordionContentSection
-									heading={strings.PP_HEADING_ADD_INFO}
-									sectionLabel={
-										PRODUCT_PAGE.PP_HEADING_ADD_INFO
-									}
-									htmlContent={additionalInfo}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
+								<Conditional if={adhoc}>
+									<AccordionContentSection
+										htmlContent={adhoc}
+										disableTranslate={disableTranslate}
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									/>
+								</Conditional>
+								<MissingAnyInfo
+									product={product}
+									onMissingInfoClick={
+										this.trackMissingInformation
 									}
 								/>
-							</Conditional>
+							</DetailsWrapper>
 
-							<Conditional if={adhoc}>
-								<AccordionContentSection
-									htmlContent={adhoc}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									trackSectionClick={
-										this.trackSectionInteraction
-									}
-								/>
-							</Conditional>
-							<MissingAnyInfo
-								product={product}
-								onMissingInfoClick={
-									this.trackMissingInformation
+							<SideBarWrapper
+								className='sidebar-wrapper'
+								$isMultiLayout={
+									isRedesignedExperiment && useMultiLayout
 								}
-							/>
-						</DetailsWrapper>
-
-						<SideBarWrapper
-							className='sidebar-wrapper'
-							$isMultiLayout={
-								isRedesignedExperiment && useMultiLayout
-							}
-						>
-							{this.getSidebarSection(
-								product,
-								isRedesignedExperiment,
-							)}
-						</SideBarWrapper>
-					</MainContent>
+							>
+								{this.getSidebarSection(
+									product,
+									isRedesignedExperiment,
+								)}
+							</SideBarWrapper>
+						</MainContent>
+					)}
 
 					<Conditional if={similarProductIds?.length}>
 						<FeedSectionContainer>

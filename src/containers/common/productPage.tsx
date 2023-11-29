@@ -18,6 +18,7 @@ import {
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
+	isBot as checkIfBot,
 } from 'Utils/stateUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
@@ -64,6 +65,7 @@ type ProductPageElementsProps = {
 	inventoryData?: any;
 	hsid?: string;
 	isSeatmap?: boolean;
+	isBot?: boolean;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -173,6 +175,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			primaryCategory,
 		},
 	);
+	const isBot = checkIfBot(state);
 
 	return {
 		id,
@@ -195,6 +198,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		collectionIds,
 		nearByCityCodes,
 		categoriesAndSubCategoriesInfo,
+		isBot,
 	};
 };
 

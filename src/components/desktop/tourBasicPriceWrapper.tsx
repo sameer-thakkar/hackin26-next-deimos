@@ -26,6 +26,7 @@ const BasicPriceWrapper = styled.div`
 	&.discounted {
 		.from-text {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			font-size: 1.4rem;
 		}
 	}
 
@@ -135,7 +136,7 @@ const TourBasicPriceWrapper = ({ product, isRedesignedExperiment }: any) => {
 		<BasicPriceWrapper
 			className={isRedesignedExperiment && finalPriceClass}
 		>
-			{otherPricesExist && (
+			{(otherPricesExist || isDiscounted) && (
 				<FromText $isRedesigned={isRedesignedExperiment}>
 					<LSpan className='from-text'>
 						{strings.FROM}
