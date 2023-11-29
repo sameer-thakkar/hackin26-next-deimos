@@ -1124,6 +1124,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				host,
 				deviceType,
 				countryCode,
+				isUABot,
 			}),
 		);
 	}
