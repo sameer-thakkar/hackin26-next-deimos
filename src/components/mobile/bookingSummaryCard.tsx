@@ -199,7 +199,7 @@ const EditButton = styled.div`
 	cursor: pointer;
 
 	.edit-text {
-		color: ${colors.BEACH};
+		color: ${colors.TEXT_BEACH};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}
 `;
@@ -442,7 +442,7 @@ const EditLink = styled.a`
 	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
 
 	&& {
-		color: ${colors.BEACH};
+		color: ${colors.TEXT_BEACH};
 	}
 `;
 

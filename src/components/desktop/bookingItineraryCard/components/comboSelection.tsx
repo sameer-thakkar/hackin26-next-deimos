@@ -152,7 +152,7 @@ const TourText = styled.div<{ $isMobile?: boolean }>`
 const SelectDateLabel = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	text-decoration: underline;
-	color: ${colors.BEACH};
+	color: ${colors.TEXT_BEACH};
 `;
 
 const TourSelection = styled.div`

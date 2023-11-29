@@ -62,7 +62,7 @@ const EditLink = styled.a`
 	line-height: 2rem; // overridden to center the element with IconTextWrapper's first line
 
 	&& {
-		color: ${colors.BEACH};
+		color: ${colors.TEXT_BEACH};
 	}
 `;
 

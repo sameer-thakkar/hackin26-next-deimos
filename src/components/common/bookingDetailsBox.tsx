@@ -230,7 +230,7 @@ const DisclaimerBoxDetail = styled.div<{
 
 const EditLink = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-	color: ${colors.BEACH};
+	color: ${colors.TEXT_BEACH};
 	cursor: pointer;
 `;
 
