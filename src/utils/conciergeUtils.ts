@@ -65,7 +65,7 @@ export const triggerBookingRequestMail = (product, pricing, booking, city) => {
 	const { variantName } = tour;
 	const email = 'concierge@headout.com';
 	const subject = `Booking required for ${name}, ${cityName}`;
-	const tickets = getPeopleDescription(booking);
+	const tickets = getPeopleDescription(booking, pricing);
 	const body = encodeURIComponent(
 		[
 			`Product ID: ${id}\n`,

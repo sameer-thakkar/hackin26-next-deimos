@@ -1331,28 +1331,29 @@ export const getTourPaxDescription = ({
 		},
 		pricing,
 	);
-	const priceProfile = inventory?.priceProfile;
+
+	if (!inventory) return null;
+
+	const { priceProfile, paxValidation } = inventory;
 
 	if (!priceProfile || !tourSelectionMap) return '';
 
 	const { priceProfileType, persons } = priceProfile;
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-		return Object.entries(tourSelectionMap)
-			.map(([paxType, paxNum]) => {
-				const { displayName } =
-					persons.find((person: any) => person?.type === paxType) ||
-					{};
+		return persons
+			.map(({ type: paxType }: any) => {
+				const paxNum = tourSelectionMap?.[paxType];
 				const name =
 					(Number(paxNum) > 1
 						? strings.CP_PERSON_TYPES[paxType]?.plural
 						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-					displayName;
+					paxValidation?.[paxType]?.displayName;
 
 				if (!paxNum || !name) return '';
 
 				return `${paxNum} ${name}`;
 			})
-			.filter(x => !!x)
+			.filter((x: any) => !!x)
 			.join(', ');
 	}
 
@@ -1685,7 +1686,11 @@ export const getPricesWithSelection = ({
 
 	return flowType === BOOKING_FLOW_TYPE.SEATMAP
 		? getPricesWithSelectionsfromSeatmapUtils(booking)
-		: getPricesWithSelectionsfromBookingUtils(booking, priceProfile);
+		: getPricesWithSelectionsfromBookingUtils(
+				booking,
+				pricing,
+				priceProfile,
+		  );
 };
 
 export const getPricePayableBreakup: any = (breakup: any, pricing: any) =>

@@ -193,8 +193,8 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		livePricingReady: false,
 		showLivePricePopup: false,
 		showPriceChangeStrip: false,
-		isTimeUpTracked: false,
 		showLoader: true,
+		isTimeUpTracked: false,
 	};
 
 	componentDidMount() {
@@ -242,11 +242,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 		this.setUserSubscriptionStatus();
 
-		this.handlePostRedirectionLoadingState(window?.location || location);
-
 		if (product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
+
 		window.addEventListener('popstate', e => {
 			// If dropoff, show survey
 			if (
@@ -363,11 +362,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			!!ckoSessionId;
 
 		if (
-			(hasAdyenRedirectParams || hasCheckoutRedirectParams) &&
-			!showLoader
-		) {
-			this.setState({ showLoader: true });
-		} else if (
 			!hasAdyenRedirectParams &&
 			!hasCheckoutRedirectParams &&
 			showLoader
@@ -420,6 +414,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		const priceProfile = getPriceProfile(pricing, booking);
 		const pricesWithSelections = getPricesWithSelections(
 			booking,
+			pricing,
 			priceProfile,
 		);
 		const priceAsString = formatPrice(totalPrice, currency);

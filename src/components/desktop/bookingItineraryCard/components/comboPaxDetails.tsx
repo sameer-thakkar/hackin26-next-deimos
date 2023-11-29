@@ -6,6 +6,7 @@ import {
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getAvailableInventory } from 'Utils/pricingUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -46,7 +47,9 @@ export const ComboPaxDetails = ({
 		pricing,
 	);
 
-	const priceProfile = inventory?.priceProfile;
+	if (!inventory) return null;
+
+	const { priceProfile, paxValidation } = inventory;
 
 	if (!priceProfile) return null;
 
@@ -55,46 +58,32 @@ export const ComboPaxDetails = ({
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		return (
 			<>
-				{Object.entries(tourSelectionMap ?? {}).map(
-					([paxType, paxNum]) => {
-						const person = persons.find(
-							(person: any) => person?.type === paxType,
-						);
-						if (person) {
-							const { displayName } = person;
-							const name =
-								(Number(paxNum) > 1
-									? strings.CP_PERSON_TYPES[paxType]?.plural
-									: strings.CP_PERSON_TYPES[paxType]
-											?.singular) || displayName;
-							const price =
-								priceBreakupByPaxType?.[paxType]?.retailPrice;
+				{persons?.map(({ type: paxType }: any) => {
+					const paxNum = tourSelectionMap?.[paxType];
+					const name =
+						(Number(paxNum) > 1
+							? strings.CP_PERSON_TYPES[paxType]?.plural
+							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						paxValidation?.[paxType]?.displayName;
+					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
 
-							if (typeof price !== 'number') return <></>;
+					if (typeof price !== 'number') return <></>;
 
-							const paxSelectionText = `${paxNum} ${name}`;
-							const priceText = formatPrice(
-								price,
-								product?.currency,
-							);
+					const paxSelectionText = `${paxNum} ${name}`;
+					const priceText = formatPrice(price, product?.currency);
 
-							return (
-								<>
-									<Conditional
-										key={paxType}
-										if={Number(paxNum) > 0}
-									>
-										<PriceDetail
-											selection={paxSelectionText}
-											price={priceText}
-											isMobile={isMobile}
-										/>
-									</Conditional>
-								</>
-							);
-						}
-					},
-				)}
+					return (
+						<>
+							<Conditional key={paxType} if={Number(paxNum) > 0}>
+								<PriceDetail
+									selection={paxSelectionText}
+									price={priceText}
+									isMobile={isMobile}
+								/>
+							</Conditional>
+						</>
+					);
+				})}
 			</>
 		);
 	}

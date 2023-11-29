@@ -74,7 +74,6 @@ export const getSeatmapBookingDetails = ({
 		groupSize,
 		seatMapInfo,
 	});
-
 	const inventoryTime = getFirstAvailableTimeAcrossTours(
 		pricing,
 		selectedDate,

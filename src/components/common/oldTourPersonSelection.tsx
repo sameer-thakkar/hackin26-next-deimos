@@ -379,11 +379,6 @@ type Props = {
 };
 
 class TourPersonSelection extends React.Component<Props> {
-	getTotalSelections = () =>
-		this.props.selectionMap.reduce(
-			(people: any, total: any) => total + people,
-		);
-
 	handleSelectionChange = (personType: any, val: any, changeQuery: any) => {
 		// @ts-expect-error TS(2339): Property 'trackOnPersonChange' does not exist on t... Remove this comment to see the full error message
 		const { onPersonSelectionChange, selectionMap, trackOnPersonChange } =

@@ -387,11 +387,6 @@ type Props = {
 };
 
 class TourPersonSelection extends React.Component<Props> {
-	getTotalSelections = () =>
-		this.props.selectionMap.reduce(
-			(people: any, total: any) => total + people,
-		);
-
 	handleSelectionChange = (personType: any, val: any, changeQuery: any) => {
 		const { onPersonSelectionChange, selectionMap } = this.props;
 		const updatedSelectionMap = {

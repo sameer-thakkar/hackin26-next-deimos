@@ -550,6 +550,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				? getPricesWithSelectionsfromSeatmapUtils(booking)
 				: getPricesWithSelectionsfromBookingUtils(
 						booking,
+						pricing,
 						priceProfile,
 				  );
 		const profileType = priceProfile?.priceProfileType;
@@ -1197,7 +1198,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.priceProfile;
+
+		if (!inventory) return null;
+
+		const { priceProfile, paxValidation } = inventory;
+
 		if (!priceProfile) return null;
 
 		const { priceProfileType, persons } = priceProfile;
@@ -1231,31 +1236,30 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		}
 
 		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-			return Object.entries(selectionMap ?? {}).map(
-				([paxType, paxNum]) => {
-					const name = strings.CP_PERSON_TYPES[paxType]
-						? strings.CP_PERSON_TYPES[paxType][
-								`${Number(paxNum) > 1 ? 'plural' : 'singular'}`
-						  ]
-						: inventory?.paxValidation[paxType]?.displayName;
+			return persons.map(({ type: paxType }: any) => {
+				const paxNum = selectionMap?.[paxType];
+				const name = strings.CP_PERSON_TYPES[paxType]
+					? strings.CP_PERSON_TYPES[paxType][
+							`${Number(paxNum) > 1 ? 'plural' : 'singular'}`
+					  ]
+					: paxValidation?.[paxType]?.displayName;
 
-					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
-					if (typeof price !== 'number') return null;
-					const paxSelectionText =
-						isBroadwayShow(product) && seatNumbers
-							? seatNumbers?.join?.(', ')
-							: `${paxNum} ${name}`;
-					const priceText = formatPrice(price, currency);
-					return (
-						<Conditional key={paxType} if={Number(paxNum) > 0}>
-							<PaxDetails>
-								<PaxSelection>{paxSelectionText}</PaxSelection>
-								<PaxPrice>{priceText}</PaxPrice>
-							</PaxDetails>
-						</Conditional>
-					);
-				},
-			);
+				const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
+				if (typeof price !== 'number') return null;
+				const paxSelectionText =
+					isBroadwayShow(product) && seatNumbers
+						? seatNumbers?.join?.(', ')
+						: `${paxNum} ${name}`;
+				const priceText = formatPrice(price, currency);
+				return (
+					<Conditional key={paxType} if={Number(paxNum) > 0}>
+						<PaxDetails>
+							<PaxSelection>{paxSelectionText}</PaxSelection>
+							<PaxPrice>{priceText}</PaxPrice>
+						</PaxDetails>
+					</Conditional>
+				);
+			});
 		}
 
 		const groupPrice = getBookingPriceBreakup(
@@ -1514,41 +1518,35 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.priceProfile;
+
+		if (!inventory) return null;
+
+		const { priceProfile, paxValidation } = inventory;
 
 		if (!priceProfile) return null;
 
 		const { priceProfileType, persons } = priceProfile;
 		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-			return Object.entries(tourSelectionMap ?? {}).map(
-				([paxType, paxNum]) => {
-					const person = persons.find(
-						(person: any) => person?.type === paxType,
-					);
-					if (person) {
-						const { displayName } = person;
-						const name =
-							(Number(paxNum) > 1
-								? strings.CP_PERSON_TYPES[paxType]?.plural
-								: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-							displayName;
-						const price =
-							priceBreakupByPaxType?.[paxType]?.retailPrice;
-						const paxSelectionText = `${paxNum} ${name}`;
-						const priceText = formatPrice(price, currency);
-						return (
-							<Conditional key={paxType} if={Number(paxNum) > 0}>
-								<PaxDetails>
-									<PaxSelection>
-										{paxSelectionText}
-									</PaxSelection>
-									<PaxPrice>{priceText}</PaxPrice>
-								</PaxDetails>
-							</Conditional>
-						);
-					}
-				},
-			);
+			return persons?.map(({ type: paxType }: any) => {
+				const paxNum = tourSelectionMap?.[paxType];
+				const name =
+					(Number(paxNum) > 1
+						? strings.CP_PERSON_TYPES[paxType]?.plural
+						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+					paxValidation?.[paxType]?.displayName;
+				const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
+				const paxSelectionText = `${paxNum} ${name}`;
+				const priceText = formatPrice(price, currency);
+
+				return (
+					<Conditional key={paxType} if={Number(paxNum) > 0}>
+						<PaxDetails>
+							<PaxSelection>{paxSelectionText}</PaxSelection>
+							<PaxPrice>{priceText}</PaxPrice>
+						</PaxDetails>
+					</Conditional>
+				);
+			});
 		}
 
 		const groupPrice = priceBreakupByPaxType?.GROUP?.retailPrice;
@@ -1864,7 +1862,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	getLtdFaceValue = (price: any) => Math.ceil((price / 1.2) * 4) / 4;
 
 	getBreakupInfo = () => {
-		const { breakup, booking } = this.props;
+		const { breakup, booking, pricing } = this.props;
 		const currency = getCurrency(breakup);
 		const pricePayable = getPricePayable(breakup);
 		const priceAsString = formatPrice(pricePayable, currency);
@@ -1889,7 +1887,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const cashbackAsString = formatPrice(cashbackAmount, currency);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
-		const peopleDisplayDesc = getPeopleDisplayDescription(booking);
+		const peopleDisplayDesc = getPeopleDisplayDescription(booking, pricing);
 		const originalPrice = getOriginalPrice(breakup);
 		const originalPriceAsString = formatPrice(originalPrice, currency);
 		const creditAndPurchaseDiscount = formatPrice(

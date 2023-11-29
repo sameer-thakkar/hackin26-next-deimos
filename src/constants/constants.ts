@@ -909,17 +909,6 @@ export const SEARCH_LOCATION = {
 	LEFT: 'left',
 };
 
-export const SEARCHBAR_TYPES = {
-	NAVBAR_SEARCH: 'Navbar Search',
-	MAIN_SEARCH: 'Main Search',
-};
-
-export const APPLIED_PROMO_CODE = 'appliedCouponCode';
-
-export const PAYMENT_FAILURE_MESSAGE = 'Payment Verification Failed';
-
-export const INVALID_PHONE_NUMBER_ERROR = 'Invalid Phone Number Error';
-
 export const PROFILE_PAGE_MODAL = {
 	NONE: 'NONE',
 	CURRENCY: 'CURRENCY',
@@ -929,11 +918,6 @@ export const PROFILE_PAGE_MODAL = {
 };
 
 export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
-
-export const BROADWAY_SHOWS_LISTS = [
-	507, 508, 510, 516, 517, 519, 740, 4552, 4654, 9416, 11339, 11519, 11521,
-	17162, 17163, 17164, 17165, 17166, 17167, 17168, 17169, 17170, 17173, 17177,
-];
 
 export const HARRY_POTTER_CURSED_CHILD_TGID = '16816';
 
@@ -2479,7 +2463,8 @@ export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
 	IT: 'luoghi-da-visitare',
 };
 
-export const HEADOUT_PRO_DARK_LOGO = 'https://cdn-imgix.headout.com/assets/images/memberships/headout-pro-logo-black.png';
+export const HEADOUT_PRO_DARK_LOGO =
+	'https://cdn-imgix.headout.com/assets/images/memberships/headout-pro-logo-black.png';
 
 export const ERROR_MESSAGES = Object.freeze({
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',

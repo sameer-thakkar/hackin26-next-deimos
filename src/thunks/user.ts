@@ -106,7 +106,7 @@ export const fetchUserDetails =
 				if (json.customerId) {
 					dispatch(receiveUserDetails({ json }));
 				}
-				
+
 				if (json?.membershipDetails?.membershipId) {
 					dispatch(
 						setMembershipData({
@@ -148,7 +148,7 @@ export const authenticateAffiliate =
 					setUserProfileTypeCookie({
 						userProfileType: json.userProfileType,
 					});
-					
+
 					if (json?.membershipDetails?.membershipId) {
 						dispatch(
 							setMembershipData({

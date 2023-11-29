@@ -37,25 +37,25 @@ export const getCityName = (
 export const getEditedPaxString = (
 	selectionState: any,
 	priceProfile: any,
+	paxValidation: any,
 	tourSelectionMap: { [key: string]: any },
 ) => {
 	if (!priceProfile) return null;
+
 	const { priceProfileType, persons } = priceProfile;
 
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-		const paxDetailsArray = Object.entries(tourSelectionMap || {})
-			.filter(([_, paxNum]) => paxNum !== 0)
-			.map(([paxType, paxNum]) => {
-				const { displayName } =
-					persons.find((person: any) => person?.type === paxType) ||
-					{};
+		const paxDetailsArray = persons
+			.filter(({ type }: any) => tourSelectionMap[type] !== 0)
+			.map(({ type: paxType }: any) => {
+				const paxNum = tourSelectionMap?.[paxType];
 				const name =
 					(Number(paxNum) > 1
 						? strings.CP_PERSON_TYPES[paxType]?.plural
 						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-					displayName;
-				const paxSelectionText = `${paxNum} ${name}`;
-				return paxSelectionText;
+					paxValidation?.[paxType]?.displayName;
+
+				return `${paxNum} ${name}`;
 			});
 
 		return paxDetailsArray?.length === 1

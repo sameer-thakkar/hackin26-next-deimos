@@ -15,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import {
 	getComboSelectedTourVendorId,
 	getGuestList,
+	getTourPriceProfile,
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
@@ -81,10 +82,10 @@ const isMobile = !PlatformUtils.isDesktop();
 
 const CustomTourFields = ({
 	booking,
+	pricing,
 	setUserDetails,
 	tourId,
 	forceValidate,
-	pricing,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 	const vendorId = getComboSelectedTourVendorId({ booking, tourId, pricing });
@@ -262,26 +263,22 @@ const CustomTourFields = ({
 		if (!selectionState) return null;
 
 		const { tourSelectionMap, tourGroupSize } = selectionState;
+		const priceProfile = getTourPriceProfile(pricing, booking, tourId);
 		const guestList = getGuestList({
+			priceProfile,
 			selectionMap: tourSelectionMap,
 			groupSize: tourGroupSize,
 		});
 
 		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (
-			<>
-				<GuestTitle>
-					{guestList[guestIndex + 1] ||
-						strings.formatString(
-							strings.GUEST_NUMBER,
-							guestIndex + 2,
-						)}
-				</GuestTitle>
+			<Conditional if={!!guestList[guestIndex + 1]}>
+				<GuestTitle>{guestList[guestIndex + 1]}</GuestTitle>
 				<GuestFieldsContainer>
 					{guest.map((field: any, index: any) =>
 						getField(field, index, guestIndex + 1),
 					)}
 				</GuestFieldsContainer>
-			</>
+			</Conditional>
 		));
 	};
 

@@ -247,7 +247,11 @@ const LivePriceModal = ({
 		});
 	}, []);
 	const { selectedTourId } = booking;
-	const pricesWithSelections = getPricesWithSelections(booking, priceProfile);
+	const pricesWithSelections = getPricesWithSelections(
+		booking,
+		pricing,
+		priceProfile,
+	);
 	const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
 		breakup,
 		selectedTourId,

@@ -12,7 +12,7 @@ interface IBreakupPriceProfileContainer {
 	currency: any;
 	paxNum: any;
 	paxType: string;
-	persons: any;
+	displayName: string;
 	priceBreakupByPaxType: any;
 }
 
@@ -20,11 +20,9 @@ const BreakupPriceProfileContainer = ({
 	currency,
 	paxNum,
 	paxType,
-	persons,
+	displayName,
 	priceBreakupByPaxType,
 }: IBreakupPriceProfileContainer) => {
-	const { displayName } =
-		persons.find((person: any) => person?.type === paxType) || {};
 	const name =
 		(Number(paxNum) > 1
 			? strings.CP_PERSON_TYPES[paxType]?.plural

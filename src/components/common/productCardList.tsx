@@ -87,6 +87,7 @@ const ProductCardList = ({
 				slidesToShow={elementsToShow}
 				slidesToScrollBy={elementsToSlide || elementsToShow - 1}
 				onSlideChanged={onSlideChanged}
+				nextPrevControlPosX={'-0.8rem'}
 			>
 				{productCardComponents}
 			</Swiper>

@@ -18,7 +18,7 @@ import { formatPrice } from 'Utils/gen';
 import { useBookingContext } from './BookingStateContext';
 
 export const useBreakupContext = () => {
-	const { booking, breakup } = useBookingContext();
+	const { booking, breakup, pricing } = useBookingContext();
 	const currency = getCurrency(breakup);
 	const pricePayable = getPricePayable(breakup);
 	const priceAsString = formatPrice(pricePayable, currency);
@@ -37,7 +37,7 @@ export const useBreakupContext = () => {
 	const cashbackAsString = formatPrice(cashbackAmount, currency);
 	const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 	const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
-	const peopleDisplayDesc = getPeopleDisplayDescription(booking);
+	const peopleDisplayDesc = getPeopleDisplayDescription(booking, pricing);
 	const originalPrice = getOriginalPrice(breakup);
 	const originalPriceAsString = formatPrice(originalPrice, currency);
 	const creditAndPurchaseDiscount = formatPrice(

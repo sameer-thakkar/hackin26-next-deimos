@@ -345,6 +345,7 @@ export const CITY_PAGE = {
 	NEARBY_CITIES: 'Nearby Cities',
 	PERSONA_AFFINITY: 'Persona Affinity',
 };
+
 export const PRODUCT_PAGE = {
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
 	PP_HEADING_INCLUSIONS: 'Inclusions',
@@ -352,13 +353,13 @@ export const PRODUCT_PAGE = {
 	PP_HEADING_SUMMARY: 'Summary',
 	PP_HEADING_SIMILAR_PROD: 'Other experiences similar to {0}',
 	PP_HEADING_MY_TICKETS: 'My Tickets',
-	PP_HEADING_TICKET_VALIDITY: 'Ticket Validity',
-	PP_HEADING_CANCELLATION_POLICY: 'Cancellation Policy',
-	PP_HEADING_FAQ: 'Know Before You Go',
+	PP_HEADING_TICKET_VALIDITY: 'Ticket validity',
+	PP_HEADING_CANCELLATION_POLICY: 'Cancellation policy',
+	PP_HEADING_FAQ: 'Know before you go',
 	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
 	PP_TRENDING: 'Trending',
 	PP_HEADING_WHERE: 'Where?',
 	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
-	PP_HEADING_ADD_INFO: 'Additional Information',
-	PP_OPERATING_HOURS: 'Operating Hours',
+	PP_HEADING_ADD_INFO: 'Additional information',
+	PP_OPERATING_HOURS: 'Operating hours',
 };

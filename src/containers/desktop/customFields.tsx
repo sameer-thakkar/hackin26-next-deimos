@@ -33,6 +33,7 @@ import {
 	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
+	getPriceProfile,
 	getSelectedInventory,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
@@ -386,7 +387,7 @@ class CustomFields extends React.Component<any, any> {
 			errorMessage,
 			required,
 			value,
-		} = field;
+		} = field || {};
 
 		// Do not render custom fields on checkout page for combo flow
 		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
@@ -581,7 +582,7 @@ class CustomFields extends React.Component<any, any> {
 				return rawValue;
 			});
 
-			for (let i = 0; i < formattedValues.length; i++) {
+			for (let i = 0; i < formattedValues?.length; i++) {
 				if (formattedValues[i].value === value) {
 					selectedIndex = i;
 					break;
@@ -916,8 +917,8 @@ class CustomFields extends React.Component<any, any> {
 							key={tourId}
 							forceValidate={forceValidate}
 							booking={booking}
-							setUserDetails={onSetTourUserDetails}
 							pricing={pricing}
+							setUserDetails={onSetTourUserDetails}
 						/>
 					))}
 				</CustomTourFieldsContainer>
@@ -925,7 +926,9 @@ class CustomFields extends React.Component<any, any> {
 		}
 
 		const { selectionMap, groupSize, userFields } = booking;
+		const priceProfile = getPriceProfile(pricing, booking);
 		const guestList = getGuestList({
+			priceProfile,
 			selectionMap,
 			groupSize,
 		});

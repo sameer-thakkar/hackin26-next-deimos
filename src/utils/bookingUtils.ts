@@ -77,13 +77,12 @@ export const getCustomerCount = ({ selectionMap, groupSize }: any) =>
 		  )
 		: groupSize;
 
-export const getGuestList = ({ selectionMap, groupSize }: any) =>
+export const getGuestList = ({ priceProfile, selectionMap, groupSize }: any) =>
 	selectionMap && selectionMap.length !== 0
-		? Object.entries(selectionMap)
-				.map(([paxType, paxSelection]) =>
+		? priceProfile?.persons
+				.map(({ type: paxType }: any) =>
 					Array.from(
-						// @ts-expect-error TS(2769): No overload matches this call.
-						{ length: paxSelection },
+						{ length: selectionMap[paxType] },
 						(_x, i) =>
 							`${
 								strings.CP_PERSON_TYPES[paxType]?.singular ||
@@ -91,7 +90,10 @@ export const getGuestList = ({ selectionMap, groupSize }: any) =>
 							} ${i + 1}`,
 					),
 				)
-				.reduce((guestList, paxList) => guestList.concat(paxList), [])
+				.reduce(
+					(guestList: any, paxList: any) => guestList.concat(paxList),
+					[],
+				)
 		: Array.from({ length: groupSize }, (_x, i) =>
 				strings.formatString(strings.GUEST_NUMBER, i + 1),
 		  );
@@ -287,9 +289,10 @@ export const getTicketDescription = (booking: any, pricing: any) => {
 	return tourCount > 1 ? variantName : '';
 };
 
-export const getPeopleDisplayDescription = (booking: any) => {
+export const getPeopleDisplayDescription = (booking: any, pricing: any) => {
 	const { selectionMap, groupSize } = booking;
-	const selections = getPeopleSelections(booking);
+	const selections = getPeopleSelections(booking, pricing);
+
 	if (selectionMap && Object.entries(selectionMap).length > 0) {
 		return selections
 			.map(selection => {
@@ -320,52 +323,60 @@ export const getPeopleDisplayDescription = (booking: any) => {
 
 /**
  * @param booking
+ * @param pricing
  * @returns string 2 Adult, 1 Child or 3 tickets
  */
-export const getPeopleDescription = (booking: any) => {
-	const selections = getPeopleSelections(booking);
+export const getPeopleDescription = (booking: any, pricing: any) => {
+	const selections = getPeopleSelections(booking, pricing);
 	const selectionAsStringArray = selections.map(sel => {
 		const { number, type } = sel;
+
 		return `${number} ${capitalizeFirstLetter(type)}`;
 	});
+
 	return selectionAsStringArray.join(', ');
 };
 
 /**
  * @param booking
+ * @param pricing
  * returns {Object} {nos: [2, 1], types: ['ADULT', 'CHILD']} or {nos: [3], types: ['Tickets']}
  */
-export const getPeopleSelections = (booking: any) => {
+export const getPeopleSelections = (booking: any, pricing: any) => {
 	const { selectionMap, groupSize, comboSelections } = booking;
 	const selections = [];
 	if (selectionMap && Object.keys(selectionMap)?.length > 0) {
-		// PROFILE_TYPE = PERSON
-		for (const selection of Object.entries(selectionMap)) {
-			const type = selection[0];
-			const number = selection[1];
+		const { persons } = getPriceProfile(pricing, booking);
+		persons.forEach(({ type }: any) => {
+			const number = selectionMap[type];
 			if ((number as any) > 0) {
 				selections.push({ number, type });
 			}
-		}
-	} else if (comboSelections && Object.keys(comboSelections)?.length > 0) {
-		Object.values(comboSelections).forEach(comboSelectionMap => {
-			// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
-			const { tourSelectionMap, tourGroupSize } = comboSelectionMap;
-			if (tourSelectionMap?.length > 0) {
-				Object.entries(tourSelectionMap)?.forEach(selection => {
-					const type = selection[0];
-					const number = selection[1];
-					if ((number as any) > 0) {
-						selections.push({ number, type });
-					}
-				});
-			} else if (tourGroupSize > 0) {
-				const type = tourGroupSize > 1 ? 'Tickets' : 'Ticket';
-				selections.push({ number: tourGroupSize, type });
-			}
 		});
+	} else if (comboSelections && Object.keys(comboSelections)?.length > 0) {
+		Object.entries(comboSelections).forEach(
+			([tourId, comboSelectionMap]) => {
+				const tourPriceProfile = getTourPriceProfile(
+					pricing,
+					booking,
+					tourId,
+				);
+				// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
+				const { tourSelectionMap, tourGroupSize } = comboSelectionMap;
+				if (tourSelectionMap?.length > 0) {
+					tourPriceProfile?.persons?.forEach(({ type }: any) => {
+						const number = tourSelectionMap[type];
+						if ((number as any) > 0) {
+							selections.push({ number, type });
+						}
+					});
+				} else if (tourGroupSize > 0) {
+					const type = tourGroupSize > 1 ? 'Tickets' : 'Ticket';
+					selections.push({ number: tourGroupSize, type });
+				}
+			},
+		);
 	} else if (groupSize > 0) {
-		// PROFILE_TYPE = GROUP
 		const type = groupSize > 1 ? 'Tickets' : 'Ticket';
 		selections.push({ number: groupSize, type });
 	}
@@ -374,20 +385,22 @@ export const getPeopleSelections = (booking: any) => {
 };
 
 /**
- * @param pricing
  * @param booking
+ * @param pricing
  * @param priceProfile
  * @returns {Array} [{number: 2, type: ADULT, price: 80.50},...] or [{number: 3, type: Tickets, price: 200}]
  */
-// @ts-expect-error TS(6133): 'pricing' is declared but its value is never read.
-export const getPricesWithSelections = (booking, priceProfile) => {
-	// TODO: Check the implementation here.
+export const getPricesWithSelections = (
+	booking: any,
+	pricing: any,
+	priceProfile: any,
+): Array<any> => {
 	// @ts-expect-error TS(7034): Variable 'pricesWithSelections' implicitly has typ... Remove this comment to see the full error message
 	let pricesWithSelections = [];
 	// @ts-expect-error TS(7005): Variable 'pricesWithSelections' implicitly has an ... Remove this comment to see the full error message
 	if (!priceProfile) return pricesWithSelections;
 	const { priceProfileType, persons, groups } = priceProfile;
-	const selections = getPeopleSelections(booking);
+	const selections = getPeopleSelections(booking, pricing);
 
 	const getPerson = (personType: any) =>
 		persons.find((person: any) => person?.type === personType);
@@ -457,16 +470,17 @@ export const getSelectedInventory = (pricing: any, booking: any) => {
 
 export const getPriceProfile = (pricing: any, booking: any) => {
 	const inventory = getSelectedInventory(pricing, booking);
+
 	if (inventory) {
-		return inventory?.priceProfile;
+		return inventory.priceProfile;
 	}
+
 	const { seatmapEmbeddedUrl } = pricing;
 	const { seatMapInfo } = booking;
+
 	if (seatmapEmbeddedUrl && seatMapInfo) {
-		log('seatMapInfo', seatMapInfo);
 		return seatMapInfo.map((info: any) => ({
 			priceProfileType: PROFILE_TYPE.PER_PERSON,
-
 			persons: {
 				type: 'ADULT',
 				listingPrice: info.price,
@@ -474,6 +488,79 @@ export const getPriceProfile = (pricing: any, booking: any) => {
 			},
 		}));
 	}
+
+	return null;
+};
+
+export const getTourPriceProfile = (
+	pricing: any,
+	booking: any,
+	tourId: any,
+) => {
+	const selectionState = getTourSelectionState(booking, tourId);
+	const { selectedTourDate, selectedTourTime } = selectionState;
+	const inventory = getAvailableInventory(
+		{
+			date: selectedTourDate,
+			time: selectedTourTime,
+			tourId: Number(tourId),
+		},
+		pricing,
+	);
+
+	if (inventory) {
+		return inventory.priceProfile;
+	}
+
+	return null;
+};
+
+export const getPaxValidation = (pricing: any, booking: any) => {
+	const inventory = getSelectedInventory(pricing, booking);
+
+	if (inventory) {
+		return inventory.paxValidation;
+	}
+
+	const { seatmapEmbeddedUrl } = pricing;
+	const { seatMapInfo } = booking;
+
+	if (seatmapEmbeddedUrl && seatMapInfo) {
+		return {
+			ADULT: {
+				displayName: 'Adult',
+				description: '',
+				minPax: 0,
+				maxPax: 1742,
+				ageFrom: null,
+				ageTo: null,
+			},
+		};
+	}
+
+	return null;
+};
+
+export const getTourPaxValidation = (
+	pricing: any,
+	booking: any,
+	tourId: any,
+) => {
+	const selectionState = getTourSelectionState(booking, tourId);
+	const { selectedTourDate, selectedTourTime } = selectionState;
+	const inventory = getAvailableInventory(
+		{
+			date: selectedTourDate,
+			time: selectedTourTime,
+			tourId: Number(tourId),
+		},
+		pricing,
+	);
+
+	if (inventory) {
+		return inventory.paxValidation;
+	}
+
 	return null;
 };
 
@@ -487,7 +574,7 @@ export const getNetPricePayable = ({
 }) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 
-	let totalPrice = getTotalPriceForProfile(booking, priceProfile);
+	let totalPrice = getTotalPriceForProfile(booking, pricing, priceProfile);
 
 	const promoDiscount = booking?.promoObject?.promoCodeDiscount;
 	if (deductPromoCodeDiscount && promoDiscount) {
@@ -498,8 +585,16 @@ export const getNetPricePayable = ({
 	return totalPrice;
 };
 
-export const getTotalPriceForProfile = (booking: any, priceProfile: any) => {
-	const pricesWithSelections = getPricesWithSelections(booking, priceProfile);
+export const getTotalPriceForProfile = (
+	booking: any,
+	pricing: any,
+	priceProfile: any,
+) => {
+	const pricesWithSelections = getPricesWithSelections(
+		booking,
+		pricing,
+		priceProfile,
+	);
 
 	const { priceProfileType } = priceProfile;
 	let totalPrice = 0;
@@ -532,22 +627,25 @@ export const getSelectedNumberFromMap = (
 	return null;
 };
 
-export const getAMPersonProfile = (selection: any) => ({
-	type: selection[0],
-	people: selection[1],
-});
-
 export const getAMGroupProfile = (groupSize: any) => ({
 	people: groupSize,
 });
 
-export const getAMPeopleProfile = ({ selectionMap, groupSize }: any) => {
+export const getPeopleProfile = ({
+	selectionMap,
+	groupSize,
+	priceProfile,
+}: any) => {
 	const type =
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
-	const personProfiles = Object.entries(selectionMap ?? {})
-		.filter(x => (x as any)[1] > 0)
-		.map(x => getAMPersonProfile(x));
+	const personProfiles = priceProfile?.persons
+		.filter(({ type }: any) => selectionMap[type] > 0)
+		.map(({ type }: any) => ({
+			type,
+			people: selectionMap[type],
+		}));
+
 	return {
 		type,
 		personProfiles,
@@ -637,7 +735,6 @@ export const getBookingDetails = ({
 	pricing,
 	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
-	applyingPromo = true,
 	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
 	comment,
 	// @ts-expect-error TS(7031): Binding element 'reserveSessionId' implicitly has ... Remove this comment to see the full error message
@@ -650,25 +747,16 @@ export const getBookingDetails = ({
 		selectedTourId,
 		selectionMap,
 		groupSize,
-		promoObject,
 		seatMapInfo,
 		itineraryComment,
 		airportTransfers,
 	} = booking;
-	const appliedPromoCode =
-		applyingPromo && promoObject && promoObject?.isApplied
-			? promoObject?.appliedPromoCode
-			: null;
-	const couponCode =
-		applyingPromo && promoObject
-			? promoObject?.promoCode
-			: appliedPromoCode;
-	const peopleProfile = getAMPeopleProfile({
+	const priceProfile = getPriceProfile(pricing, booking);
+	const peopleProfile = getPeopleProfile({
 		selectionMap,
 		groupSize,
-		seatMapInfo,
+		priceProfile,
 	});
-
 	const inventoryTime = getFirstAvailableTimeAcrossTours(
 		pricing,
 		selectedDate,
@@ -728,6 +816,7 @@ export const getBreakupRequest = ({
 		language: clientLanguage,
 		selectedVariantId,
 	} = booking;
+	const priceProfile = getPriceProfile(pricing, booking);
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
 			? promoObject?.appliedPromoCode
@@ -736,10 +825,10 @@ export const getBreakupRequest = ({
 		applyingPromo && promoObject
 			? promoObject?.promoCode
 			: appliedPromoCode;
-	const peopleProfile = getAMPeopleProfile({
+	const peopleProfile = getPeopleProfile({
 		selectionMap,
 		groupSize,
-		seatMapInfo,
+		priceProfile,
 	});
 	const time = getFirstAvailableTimeInTourDate(
 		pricing,
@@ -814,6 +903,7 @@ export const getAirportTransfersBreakupPayload = ({
 		language: clientLanguage,
 		selectedVariantId,
 	} = booking;
+	const priceProfile = getPriceProfile(pricing, booking);
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
 			? promoObject?.appliedPromoCode
@@ -822,10 +912,10 @@ export const getAirportTransfersBreakupPayload = ({
 		applyingPromo && promoObject
 			? promoObject?.promoCode
 			: appliedPromoCode;
-	const peopleProfile = getAMPeopleProfile({
+	const peopleProfile = getPeopleProfile({
 		selectionMap,
 		groupSize,
-		seatMapInfo,
+		priceProfile,
 	});
 	const time = getFirstAvailableTimeInTourDate(
 		pricing,
@@ -833,11 +923,9 @@ export const getAirportTransfersBreakupPayload = ({
 		selectedDate,
 		selectedTime,
 	);
-
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
-
 	const quoteId = booking.airportTransfers.quoteId;
 
 	const bookingDetails = {
@@ -930,6 +1018,24 @@ export const getComboBreakupRequest = ({
 
 	if (hasEmptySelections) return null;
 
+	const hasAvailableInventory = Object.entries(comboSelections).every(
+		([tourId, comboSelectionMap]: any) => {
+			const { selectedTourDate, selectedTourTime } = comboSelectionMap;
+			const inventory = getAvailableInventory(
+				{
+					date: selectedTourDate,
+					time: selectedTourTime,
+					tourId: Number(tourId),
+				},
+				pricing,
+			);
+
+			return !!inventory;
+		},
+	);
+
+	if (!hasAvailableInventory) return null;
+
 	const bookingDetails = toursSelected.map((tourId: any) => {
 		const tourSelections = comboSelections?.[String(tourId)];
 
@@ -941,10 +1047,11 @@ export const getComboBreakupRequest = ({
 			tourSelectionMap,
 			tourGroupSize,
 		} = tourSelections;
-
-		const peopleProfile = getAMPeopleProfile({
+		const tourPriceProfile = getTourPriceProfile(pricing, booking, tourId);
+		const peopleProfile = getPeopleProfile({
 			selectionMap: tourSelectionMap,
 			groupSize: tourGroupSize,
+			priceProfile: tourPriceProfile,
 		});
 		const time = getFirstAvailableTimeInTourDate(
 			pricing,
@@ -1015,9 +1122,15 @@ export const getVariantBookingRequest = ({
 				tourSelectionMap,
 				tourGroupSize,
 			} = tourSelections;
-			const peopleProfile = getAMPeopleProfile({
+			const tourPriceProfile = getTourPriceProfile(
+				pricing,
+				booking,
+				tourId,
+			);
+			const peopleProfile = getPeopleProfile({
 				selectionMap: tourSelectionMap,
 				groupSize: tourGroupSize,
+				priceProfile: tourPriceProfile,
 			});
 			const time = getFirstAvailableTimeInTourDate(
 				pricing,
@@ -1239,6 +1352,7 @@ export const getCombinedAvailability = (
 
 export const getFreshUserFieldsArray = ({
 	pricing,
+	booking,
 	tourId,
 	selectionMap,
 	groupSize,
@@ -1253,7 +1367,10 @@ export const getFreshUserFieldsArray = ({
 	const userFields = tour.userFields;
 	const primaryCustomerFields: any[] = [];
 	const allCustomerFields: any[] = [];
-	const guestList = getGuestList({ selectionMap, groupSize });
+	const priceProfile = isComboVariant(pricing, booking?.selectedVariantId)
+		? getTourPriceProfile(pricing, booking, tourId)
+		: getPriceProfile(pricing, booking);
+	const guestList = getGuestList({ priceProfile, selectionMap, groupSize });
 
 	userFields.forEach((field: any) => {
 		const fieldStruct = JSON.parse(JSON.stringify(field));
@@ -1283,7 +1400,6 @@ export const getFreshUserFieldsArray = ({
 	];
 	userFieldsArray.push(primaryCustomerFields);
 	if (allCustomerFields.length > 0 && customerCount > 0) {
-		// @ts-expect-error TS(2769): No overload matches this call.
 		userFieldsArray = userFieldsArray.concat(customerArrayWithFields);
 	}
 
@@ -1292,6 +1408,7 @@ export const getFreshUserFieldsArray = ({
 
 export const getUserFieldsArray = ({
 	pricing,
+	booking,
 	tourId,
 	oldUserFields,
 	selectionMap,
@@ -1300,6 +1417,7 @@ export const getUserFieldsArray = ({
 	if (!oldUserFields) {
 		return getFreshUserFieldsArray({
 			pricing,
+			booking,
 			tourId,
 			selectionMap,
 			groupSize,
@@ -1310,6 +1428,7 @@ export const getUserFieldsArray = ({
 	if (Number(oldTourId) !== Number(tourId)) {
 		return getFreshUserFieldsArray({
 			pricing,
+			booking,
 			tourId,
 			selectionMap,
 			groupSize,
@@ -1329,6 +1448,7 @@ export const getUserFieldsArray = ({
 		if (customerCount > 1) {
 			const tempUserFields = getFreshUserFieldsArray({
 				pricing,
+				booking,
 				tourId,
 				selectionMap,
 				groupSize,
@@ -1341,6 +1461,7 @@ export const getUserFieldsArray = ({
 	} else if (customerCount > oldUserFields.length) {
 		const tempUserFields = getFreshUserFieldsArray({
 			pricing,
+			booking,
 			tourId,
 			selectionMap,
 			groupSize,

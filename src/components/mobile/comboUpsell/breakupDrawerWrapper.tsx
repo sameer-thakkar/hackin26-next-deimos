@@ -83,7 +83,11 @@ const BreakupDrawerWrapper = ({
 		},
 		pricing,
 	);
-	const priceProfile = inventory?.priceProfile;
+
+	if (!inventory) return null;
+
+	const { priceProfile, paxValidation } = inventory;
+
 	if (!priceProfile) return null;
 
 	const { priceProfileType, persons } = priceProfile;
@@ -111,18 +115,16 @@ const BreakupDrawerWrapper = ({
 			</TourDetails>
 			<TourPaxBreakupSection>
 				<Conditional if={priceProfileType === PROFILE_TYPE.PER_PERSON}>
-					{Object.entries(tourSelectionMap || {}).map(
-						([paxType, paxNum]) => (
-							<BreakupPriceProfileContainer
-								key={`${paxType}-${paxNum}`}
-								currency={currency}
-								paxNum={paxNum}
-								paxType={paxType}
-								persons={persons}
-								priceBreakupByPaxType={priceBreakupByPaxType}
-							/>
-						),
-					)}
+					{persons.map(({ type: paxType }: any) => (
+						<BreakupPriceProfileContainer
+							key={`${paxType}-${tourSelectionMap[paxType]}`}
+							currency={currency}
+							paxNum={tourSelectionMap[paxType]}
+							paxType={paxType}
+							displayName={paxValidation?.[paxType]?.displayName}
+							priceBreakupByPaxType={priceBreakupByPaxType}
+						/>
+					))}
 				</Conditional>
 				<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
 					<PaxDetails>

@@ -34,6 +34,7 @@ import {
 	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
+	getPriceProfile,
 	getSelectedInventory,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
@@ -925,8 +926,8 @@ class CustomFields extends React.Component<any, any> {
 							key={tourId}
 							forceValidate={forceValidate}
 							booking={booking}
-							setUserDetails={onSetTourUserDetails}
 							pricing={pricing}
+							setUserDetails={onSetTourUserDetails}
 						/>
 					))}
 				</>
@@ -934,7 +935,9 @@ class CustomFields extends React.Component<any, any> {
 		}
 
 		const { selectionMap, groupSize, userFields } = booking;
+		const priceProfile = getPriceProfile(pricing, booking);
 		const guestList = getGuestList({
+			priceProfile,
 			selectionMap,
 			groupSize,
 		});

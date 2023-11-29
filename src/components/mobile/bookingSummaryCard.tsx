@@ -628,7 +628,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 			  );
 
 	getBreakupInfo = () => {
-		const { breakup, booking, user } = this.props;
+		const { breakup, booking, user, pricing } = this.props;
 		const currency = getCurrency(breakup);
 		if (!currency || !breakup) return;
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
@@ -652,7 +652,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const productCashback = getProductCashbackAmount(breakup);
 		const productCashbackAsString = formatPrice(productCashback, currency);
 		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
-		const selectionText = getPeopleDescription(booking);
+		const selectionText = getPeopleDescription(booking, pricing);
 		const pricesWithSelections = (this as any).isSeatmapProduct
 			? getPricesWithSelections(booking)
 			: null;
@@ -908,36 +908,39 @@ class BookingSummaryCardElements extends React.PureComponent<
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.priceProfile;
+
+		if (!inventory) return null;
+
+		const { priceProfile, paxValidation } = inventory;
+
 		if (!priceProfile) return null;
+
 		const { priceProfileType, persons } = priceProfile;
 
 		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-			return Object.entries(tourSelectionMap || {}).map(
-				([paxType, paxNum]) => {
-					const { displayName } =
-						persons.find(
-							(person: any) => person?.type === paxType,
-						) || {};
-					const name =
-						(Number(paxNum) > 1
-							? strings.CP_PERSON_TYPES[paxType]?.plural
-							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-						displayName;
-					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
-					if (!name) return null;
-					const paxSelectionText = `${paxNum} ${name}`;
-					const priceText = formatPrice(price, currency);
-					return (
-						<Conditional key={paxType} if={Number(paxNum) > 0}>
-							<PaxDetails>
-								<PaxSelection>{paxSelectionText}</PaxSelection>
-								<PaxPrice>{priceText}</PaxPrice>
-							</PaxDetails>
-						</Conditional>
-					);
-				},
-			);
+			return persons.map(({ type: paxType }: any) => {
+				const paxNum = tourSelectionMap?.[paxType];
+				const name =
+					(Number(paxNum) > 1
+						? strings.CP_PERSON_TYPES[paxType]?.plural
+						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+					paxValidation?.[paxType]?.displayName;
+				const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
+
+				if (!name) return null;
+
+				const paxSelectionText = `${paxNum} ${name}`;
+				const priceText = formatPrice(price, currency);
+
+				return (
+					<Conditional key={paxType} if={Number(paxNum) > 0}>
+						<PaxDetails>
+							<PaxSelection>{paxSelectionText}</PaxSelection>
+							<PaxPrice>{priceText}</PaxPrice>
+						</PaxDetails>
+					</Conditional>
+				);
+			});
 		}
 
 		const groupPrice = priceBreakupByPaxType?.GROUP?.retailPrice;
@@ -960,6 +963,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 	getComboBreakupSection = () => {
 		const { pricing } = this.props;
 		const { tourIds } = pricing;
+
 		return tourIds.map((tourId: any, index: any) =>
 			this.getTourBreakupSection(tourId, index),
 		);
@@ -997,7 +1001,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 			// @ts-expect-error TS(2339): Property 'pricesWithSelections' does not exist on ... Remove this comment to see the full error message
 			pricesWithSelections,
 		} = this.getBreakupInfo();
-
 		const isMobile = !PlatformUtils.isDesktop();
 		const tooltipText = user ? (
 			<div className='product-page-tooltip'>
@@ -1479,7 +1482,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const user = getUser(state);
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile && priceProfile?.priceProfileType;
-	const paxSelections = getPeopleSelections(booking);
+	const paxSelections = getPeopleSelections(booking, pricing);
 	const currency = product?.currency;
 	const host = getHost(state);
 	const productTags = getProductTags(state, id, booking);

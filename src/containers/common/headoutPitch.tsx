@@ -53,7 +53,8 @@ const RowWrapper = styled.div<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: flex-start;
 	svg {
-		margin-top: ${({ $isRedesigned }) => ($isRedesigned ? '0.5' : '1.3')}rem;
+		margin-top: ${({ $isRedesigned }) =>
+			$isRedesigned ? '0.5' : '1.3'}rem;
 		width: 1.4em;
 		height: 1.4em;
 	}

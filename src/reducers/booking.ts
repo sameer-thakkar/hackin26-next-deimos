@@ -67,6 +67,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					}
 					const userFields = getUserFieldsArray({
 						pricing,
+						booking,
 						tourId,
 						oldUserFields,
 						selectionMap,
@@ -115,6 +116,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					const { selectionMap, groupSize } = booking;
 					const userFields = getUserFieldsArray({
 						pricing,
+						booking,
 						tourId,
 						oldUserFields,
 						selectionMap,
@@ -313,6 +315,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 							);
 						const userFields = getUserFieldsArray({
 							pricing,
+							booking,
 							tourId,
 							oldUserFields,
 							selectionMap,
@@ -355,6 +358,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					groupSize = groupSize || 0;
 					const userFields = getUserFieldsArray({
 						pricing,
+						booking,
 						tourId,
 						oldUserFields,
 						selectionMap,
@@ -815,6 +819,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				groupSize = groupSize || 0;
 				const userFields = getUserFieldsArray({
 					pricing,
+					booking,
 					tourId,
 					oldUserFields,
 					selectionMap,

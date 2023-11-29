@@ -6,7 +6,7 @@ import Conditional from 'Components/common/conditional';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
 import { PaxSvgNew } from 'Assets/svg/product';
 
-import { getPriceProfile } from 'Utils/bookingUtils';
+import { getPaxValidation, getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getCalendarFetchStatus,
 	getParallelCalendarFetchStatus,
@@ -135,6 +135,7 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 
 	const bookingObject = {};
 	const priceProfile = getPriceProfile(pricing, bookingObject);
+	const paxValidation = getPaxValidation(pricing, bookingObject);
 
 	const sections: Array<ISelectionSection> = [
 		{
@@ -179,6 +180,7 @@ const CardBottomDrawer: FC<ICardBottomDrawer> = ({
 				? getEditedPaxString(
 						comboSelectionByTourId,
 						priceProfile,
+						paxValidation,
 						tourSelectionMap,
 				  )
 				: strings.COMBO_UPSELL.WHO_COMING,

@@ -69,6 +69,7 @@ class Summary extends React.PureComponent<Props> {
 			}
 			data.push(obj);
 		}
+
 		return { preData, data };
 	};
 
@@ -86,6 +87,7 @@ class Summary extends React.PureComponent<Props> {
 		const headings = data?.map(
 			(d: any) => d.title?.match(/<h2>(.*?)<\/h2>/)[1],
 		);
+
 		return (
 			<SummaryWrapper>
 				{preData ? (

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -15,7 +14,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 type SectionHeadingProps = {
 	$size: string;
-	$isENorDE: boolean;
 };
 
 const Container = styled.div<{
@@ -54,15 +52,12 @@ const SectionHeading = styled.h2<SectionHeadingProps>`
 	letter-spacing: 0.8px;
 	font-size: 2.4rem;
 
-	${props =>
-		// language specific capitalisation
-		props.$size === 'md' && getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+	&::first-letter {
+		text-transform: uppercase;
+	}
 
 	${props =>
-		// language specific capitalisation
-		props.$isENorDE
-			? 'text-transform: capitalize;'
-			: '&::first-letter { text-transform: uppercase;} '};
+		props.$size === 'md' && getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 
 	@media (max-width: 768px) {
 		font-size: 2.1rem;
@@ -253,10 +248,7 @@ const AccordionContentSection = ({
 	trackSectionClick,
 	size,
 }: AccordionContentSectionProps) => {
-	const accordianRef = useRef();
-	const {
-		query: { lang = 'en' },
-	} = useRouter();
+	const accordionRef = useRef();
 
 	const extractedHeading = heading
 		? heading
@@ -292,7 +284,7 @@ const AccordionContentSection = ({
 			}, 300),
 		);
 		// @ts-expect-error TS(2345): Argument of type 'undefined' is not assignable to ... Remove this comment to see the full error message
-		observer.observe(accordianRef.current);
+		observer.observe(accordionRef.current);
 
 		return () => observer.disconnect();
 	}, []);
@@ -300,7 +292,7 @@ const AccordionContentSection = ({
 	return (
 		<Container
 			// @ts-expect-error TS(2769): No overload matches this call.
-			ref={accordianRef}
+			ref={accordionRef}
 			$size={size as string}
 			className={'accordion-content'}
 		>
@@ -309,7 +301,6 @@ const AccordionContentSection = ({
 					<SectionHeading
 						// @ts-expect-error TS(2769): No overload matches this call.
 						$size={size}
-						$isENorDE={lang === 'en' || lang === 'de'}
 					>
 						<DangerousHTML
 							html={extractedHeading?.toLowerCase()}

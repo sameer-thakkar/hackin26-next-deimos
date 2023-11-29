@@ -215,6 +215,7 @@ export const getInventoryWithMinPrice = (inventories: any) => {
 
 export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 	const { date, time, tourId } = tourDetails;
+
 	let filteredInventories = pricing?.availabilities
 		?.filter((inv: any) => !tourId || inv?.tourId === tourId)
 		?.filter((inv: any) => !date || inv?.startDate === date)
@@ -225,6 +226,7 @@ export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 				inv?.startTime === time
 			);
 		});
+
 	if (filteredInventories?.length > 0) {
 		let finalAvailableInventory = filteredInventories?.[0];
 		// In case more than 1 `flexible start` invs are present in array, select the one with the correct time
@@ -238,8 +240,10 @@ export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 				finalAvailableInventory = filteredInventories?.[0];
 			}
 		}
+
 		return finalAvailableInventory;
 	}
+
 	return null;
 };
 
@@ -250,7 +254,8 @@ export const validatePaxSelections = ({
 	isCombo,
 	tour,
 }: any) => {
-	if (isCombo) return { isValid: true }; // For Combo Pax Selection Validation Takes Place at Select Screen.
+	if (isCombo) return { isValid: true }; // For Combo Pax Selection Validation Takes Place at Select Screen
+
 	const { maxPax: tourMaxPax } = tour ?? {};
 	let totalPaxCount = 0;
 
@@ -261,6 +266,7 @@ export const validatePaxSelections = ({
 		const { maxPax, minPax } = paxValidation?.[paxType] || {};
 		const { availability, remaining, paxTypes } = paxGroup || {};
 		totalPaxCount += paxSelectionCount as any;
+
 		if ((paxSelectionCount as any) < minPax) {
 			return {
 				isValid: false,
@@ -314,16 +320,16 @@ export const getPeopleSelectionsFromProduct = (
 		selectionMap = {};
 	const tourMinPax = getMinPax(inventory, pricing);
 	const { priceProfile, paxValidation } = inventory;
-	const { priceProfileType, groups } = priceProfile;
+	const { priceProfileType, persons, groups } = priceProfile;
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-		selectionMap = Object.entries(paxValidation).reduce(
-			(acc, [paxType, thisPaxValidation], index) => {
+		selectionMap = persons.reduce(
+			(acc: any, person: any, index: number) => {
+				const { type } = person;
 				const isFirstKey = index === 0;
-				// @ts-expect-error TS(2339): Property 'minPax' does not exist on type 'unknown'... Remove this comment to see the full error message
-				const { minPax } = thisPaxValidation || { minPax: 0 };
+				const { minPax } = paxValidation[type] || { minPax: 0 };
 				return {
 					...acc,
-					[paxType?.toUpperCase()]:
+					[type?.toUpperCase()]:
 						isFirstKey && minPax === 0 ? 1 : minPax,
 				};
 			},
