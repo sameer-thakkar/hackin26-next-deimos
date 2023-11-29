@@ -37,7 +37,6 @@ const InnerTextOrLink = ({
 			<RenderOneOf positionalConditions={[!linkUrl, linkUrl]} noDefault>
 				<StyledBreadCrumbText
 					className={`${index === size - 1 ? 'fade-text' : ''}`}
-					$underline={underline}
 				>
 					{text}
 				</StyledBreadCrumbText>
@@ -45,7 +44,7 @@ const InnerTextOrLink = ({
 					<StyledBreadCrumbText
 						as={'a'}
 						className={`block breadcrumb-link`}
-						$underline={underline}
+						$underline
 						aria-current={underline ? 'location' : 'false'}
 					>
 						{text}
@@ -175,7 +174,6 @@ const BreadCrumb = ({
 							const linkTitle = linkTitles
 								? linkTitles[currentIndex]
 								: '';
-							const hasUnderline = currentIndex === size - 1;
 
 							return (
 								<InnerTextOrLink
@@ -186,7 +184,6 @@ const BreadCrumb = ({
 									size={size}
 									linkUrl={linkUrl}
 									chevronLimit={Math.min(size - 1, 5)}
-									underline={hasUnderline}
 								/>
 							);
 						})}

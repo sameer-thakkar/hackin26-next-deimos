@@ -46,7 +46,7 @@ export const StyledBreadCrumbText = styled.div<{ $underline?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	text-decoration: ${({ $underline }) => $underline && 'underline'};
 	&.breadcrumb-ellipsis,
-	&.breadsrumb-link {
+	&.breadcrumb-link {
 		cursor: pointer;
 	}
 	&.breadcrumb-link {
@@ -58,7 +58,6 @@ export const StyledBreadCrumbText = styled.div<{ $underline?: boolean }>`
 	}
 	&.fade-text {
 		cursor: default;
-		text-decoration: underline;
 	}
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
