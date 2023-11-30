@@ -27,19 +27,10 @@ export const fetchCitiesByParams =
 		dispatch(requestCityListByParams({ params: urlParams }));
 		//fetching status in cityList
 		//fetch / get city object from citiesMap
-		// eslint-disable-next-line no-console
-		console.log('---requestCityListByParams', { url, urlParams });
 
 		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
-				// eslint-disable-next-line no-console
-				console.log('---receiveCityListByParams', {
-					urlParams,
-					len: json?.cities?.length,
-					total: json?.total,
-				});
-
 				dispatch(
 					receiveCityListByParams({
 						params: urlParams,

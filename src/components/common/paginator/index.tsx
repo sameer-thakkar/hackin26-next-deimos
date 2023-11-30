@@ -47,12 +47,14 @@ type TProps = {
 	totalPages: number;
 	onClick?: (index: number) => void;
 	basePath?: string;
+	baseHref?: string;
 };
 function Paginator({
 	currentPage,
 	totalPages,
 	onClick,
 	basePath = '',
+	baseHref = '',
 }: TProps) {
 	const disableNext = currentPage === totalPages;
 	const disablePrev = currentPage === 1;
@@ -61,11 +63,14 @@ function Paginator({
 			<li className={'back-arrow ' + (disablePrev ? 'disable' : '')}>
 				{basePath && currentPage !== 1 ? (
 					<Link
-						href={
+						as={
 							basePath +
 							(currentPage - 1 !== 1
-								? getPageSlug(currentPage)
+								? getPageSlug(currentPage - 1)
 								: '')
+						}
+						href={
+							baseHref + (currentPage - 1 !== 1 ? '[page]/' : '')
 						}
 					>
 						<a>
@@ -90,10 +95,11 @@ function Paginator({
 				>
 					{basePath ? (
 						<Link
-							href={
+							as={
 								basePath +
 								(index !== 0 ? getPageSlug(index + 1) : '')
 							}
+							href={baseHref + (index !== 0 ? '[page]/' : '')}
 						>
 							{index + 1}
 						</Link>

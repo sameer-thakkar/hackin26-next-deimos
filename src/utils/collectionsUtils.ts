@@ -739,3 +739,20 @@ export const getCollectionSitemapBasePath = ({
 		page && !skipPage ? `p-${page}/` : ''
 	}`;
 };
+
+export const getCollectionSitemapBaseHref = ({
+	lang,
+	filter,
+	page,
+}: {
+	lang?: string;
+	filter?: string;
+	page?: string | number;
+}) => {
+	const skipPage = page && +page === 1;
+	return `${
+		lang && lang.toLowerCase() !== 'en' ? `/[lang]` : ``
+	}/collections/${filter ? `[filter]/` : ''}${
+		page && !skipPage ? `[page]/` : ''
+	}`;
+};

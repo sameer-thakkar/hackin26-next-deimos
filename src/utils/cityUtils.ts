@@ -185,3 +185,18 @@ export const getCitySitemapBasePath = ({
 		filter ? `filter-${filter}/` : ''
 	}${page && !skipPage ? `p-${page}/` : ''}`;
 };
+
+export const getCitySitemapBaseHref = ({
+	lang,
+	filter,
+	page,
+}: {
+	lang?: string;
+	filter?: string;
+	page?: string | number;
+}) => {
+	const skipPage = page && +page === 1;
+	return `${lang && lang.toLowerCase() !== 'en' ? `/[lang]` : ``}/cities/${
+		filter ? `[filter]/` : ''
+	}${page && !skipPage ? `[page]/` : ''}`;
+};

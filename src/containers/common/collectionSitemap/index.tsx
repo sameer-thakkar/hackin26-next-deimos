@@ -11,6 +11,7 @@ import MwebCollectionCard from 'Components/mobile/collectionCard';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
+	getCollectionSitemapBaseHref,
 	getCollectionSitemapBasePath,
 	getCollectionSitemapFilterSlug,
 	getCollectionSitemapPageSlug,
@@ -236,6 +237,10 @@ const CollectionSitemap: React.FC<CollectionSitemapPageProps> = ({
 						currentPage={Number(pageSlug)}
 						totalPages={totalPages}
 						basePath={paginatorBasePath}
+						baseHref={getCollectionSitemapBaseHref({
+							filter,
+							lang,
+						})}
 					/>
 				</StyledPaginatorContainer>
 			</Conditional>

@@ -10,7 +10,11 @@ import Paginator from 'Components/common/paginator';
 import { CityVerticalCard } from 'Components/mobile/cityCardsVerticalList';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { getCitySitemapBasePath, getCityUrl } from 'Utils/cityUtils';
+import {
+	getCitySitemapBaseHref,
+	getCitySitemapBasePath,
+	getCityUrl,
+} from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCitiesCodes, getCitiesMap } from 'Utils/stateUtils';
@@ -244,6 +248,10 @@ const CitiesSitemap: React.FC<CitiesPageProps> = ({
 						currentPage={Number(page)}
 						totalPages={totalPages}
 						basePath={paginatorBasePath}
+						baseHref={getCitySitemapBaseHref({
+							filter,
+							lang,
+						})}
 					/>
 				</StyledPaginatorContainer>
 			</Conditional>
