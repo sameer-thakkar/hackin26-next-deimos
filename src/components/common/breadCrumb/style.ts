@@ -52,8 +52,9 @@ export const StyledBreadCrumbText = styled.div<{ $underline?: boolean }>`
 	&.breadcrumb-link {
 		color: ${colors.GREY_DS.G3};
 		text-decoration: ${({ $underline }) => $underline && 'underline'};
+		transition: color 0.3s;
 		&:hover {
-			text-decoration: underline;
+			color: ${colors.BRAND_COLORS.PURPS};
 		}
 	}
 	&.fade-text {
