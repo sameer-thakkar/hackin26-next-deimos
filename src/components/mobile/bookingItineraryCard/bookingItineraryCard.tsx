@@ -32,7 +32,7 @@ import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import {
 	BOOKING_FLOW_TYPE,
-	HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS,
+	HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -84,7 +84,6 @@ const BannerText = styled.div`
 		'padding-right': 24,
 		'padding-bottom': 12,
 	})};
-	text-align: center;
 	color: ${colors.WHITE};
 `;
 
@@ -194,9 +193,7 @@ const BookingItineraryCard = ({
 
 	const shouldTruncateProductName =
 		isEN &&
-		HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS.includes(
-			Number(id),
-		);
+		HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS.includes(Number(id));
 
 	return (
 		<>
@@ -241,7 +238,11 @@ const BookingItineraryCard = ({
 				</Container>
 				<Conditional if={!isInView}>
 					<SelectionDetailStrip
-						heading={name}
+						heading={
+							shouldTruncateProductName
+								? removeAfterCharacter(name, ':')
+								: name
+						}
 						seatNumbers={seatNumbers}
 						top={calculateTopForSelectionStrip()}
 					/>

@@ -6,7 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS } from 'Constants/constants';
+import { HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -67,9 +67,7 @@ export const Banner = ({
 
 	const shouldTruncateProductName =
 		isEN &&
-		HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS.includes(
-			Number(id),
-		);
+		HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS.includes(Number(id));
 
 	const Banner = ({ children }: { children: ReactElement }) =>
 		imageUrl ? (

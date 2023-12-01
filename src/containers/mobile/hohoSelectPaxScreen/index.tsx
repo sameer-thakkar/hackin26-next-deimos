@@ -32,10 +32,15 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE, PAGE_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 import PaxSelectionMobile from '../selectPaxScreen';
 
@@ -120,7 +125,7 @@ export const HOHOSelectScreenMobile = () => {
 
 	const hasScrolled = useHasScrolled(bannerRef.current as HTMLElement);
 
-	const lang = query.lang;
+	const lang = query.lang || 'en';
 	const { date } = getSelectSlotDateTime(booking, pricing, lang as string);
 
 	const slotEditUrl = getBookingFlowUrl({
@@ -135,6 +140,10 @@ export const HOHOSelectScreenMobile = () => {
 	});
 
 	const ticketDescription = getTicketDescription(booking, pricing);
+
+	const shouldTruncateProductName =
+		HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS.includes(product?.id) &&
+		lang === 'en';
 
 	return (
 		<>
@@ -154,7 +163,11 @@ export const HOHOSelectScreenMobile = () => {
 					height: bannerHeight,
 				}}
 			>
-				<BannerText ref={bannerRef}>{product?.name}</BannerText>
+				<BannerText ref={bannerRef}>
+					{shouldTruncateProductName
+						? removeAfterCharacter(product?.name, ':')
+						: product?.name}
+				</BannerText>
 			</BannerComponent>
 
 			<StyledContainer>
