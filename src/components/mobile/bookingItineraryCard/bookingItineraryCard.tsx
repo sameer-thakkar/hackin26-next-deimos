@@ -27,9 +27,13 @@ import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hook
 
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
+import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -80,6 +84,7 @@ const BannerText = styled.div`
 		'padding-right': 24,
 		'padding-bottom': 12,
 	})};
+	text-align: center;
 	color: ${colors.WHITE};
 `;
 
@@ -149,7 +154,7 @@ const BookingItineraryCard = ({
 	onPromoCodeInputChange,
 	containerRef,
 }: BookingItineraryCardPropsType) => {
-	const { pricing, product, user, booking } = useBookingContext();
+	const { pricing, product, user, booking, id, lang } = useBookingContext();
 	const { getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext();
 	const { onSetPromoCode } = usePromoContext({ isCombo });
@@ -185,6 +190,14 @@ const BookingItineraryCard = ({
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
 
+	const isEN = lang === 'en';
+
+	const shouldTruncateProductName =
+		isEN &&
+		HOHO_BOOKING_ITINERARY_CARD_TRUNCATED_TOUR_NAME_TGIDS.includes(
+			Number(id),
+		);
+
 	return (
 		<>
 			<Navbar isTransparent={!hasScrolled} />
@@ -194,7 +207,11 @@ const BookingItineraryCard = ({
 					height: bannerHeight,
 				}}
 			>
-				<BannerText ref={bannerRef}>{name}</BannerText>
+				<BannerText ref={bannerRef}>
+					{shouldTruncateProductName
+						? removeAfterCharacter(name, ':')
+						: name}
+				</BannerText>
 				{priceSavedAsString && (
 					<DiscountStrip
 						priceSavedAsString={priceSavedAsString}

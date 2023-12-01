@@ -159,3 +159,11 @@ export const extractFirstListItem = (markdown: any) => {
 
 	return null;
 };
+
+/**
+ * Removes all characters after the specified character in a string. including the character itself.
+ * If the specified character is not found, the original string is returned.
+ */
+export function removeAfterCharacter(str: string, char: string) {
+	return str.slice(0, str.indexOf(char) || str.length);
+}
