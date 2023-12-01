@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -7,6 +7,7 @@ import withCookies from 'HOC/withCookies';
 
 import AirportTransfersSelectScreenDesktop from 'Containers/desktop/airportTransfers/airportTransfersSelectScreen';
 import AirportTransfersSelectScreenMobile from 'Containers/mobile/airportTransfers/airportTransfersSelectScreenMobile';
+import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
@@ -18,6 +19,7 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
 	getHost,
@@ -40,6 +42,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	QUERY_PARAM,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -216,6 +219,26 @@ const BookingFlowRouteScreen = ({
 	const isBroadway = isReservationFlow(product);
 	const isWhitelabelHost = isWhitelabel({ host });
 
+	const isHOHOPaxSelection = useRef(
+		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
+	);
+
+	React.useEffect(() => {
+		if (
+			!read(QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX) &&
+			isHOHOPaxSelection.current
+		) {
+			write(QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX, 'true');
+		}
+
+		if (
+			read(QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX) === 'true' &&
+			!isHOHOPaxSelection.current
+		) {
+			isHOHOPaxSelection.current = true;
+		}
+	}, [isHOHOPaxSelection]);
+
 	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
 	let stageAsPerQuery, subStageAsPerQuery;
 
@@ -308,6 +331,22 @@ const BookingFlowRouteScreen = ({
 		}
 	};
 
+	const getMobileSelectPaxStage = () => {
+		if (isHOHOPaxSelection.current) {
+			return <HOHOSelectScreenMobile />;
+		}
+		return (
+			<SelectScreenMobile
+				isOpenDated={isOpenDated}
+				subStage={subStageAsPerUrl}
+				showRevampExperiment={showRevampExperiment}
+			>
+				{/* @ts-expect-error */}
+				<SelectPaxScreenMobile isCombo={isCombo} />
+			</SelectScreenMobile>
+		);
+	};
+
 	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
 		return <PageLoader />;
 	}
@@ -327,15 +366,7 @@ const BookingFlowRouteScreen = ({
 			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return isDesktop ? null : (
-				<SelectScreenMobile
-					showRevampExperiment={showRevampExperiment}
-					subStage={subStageAsPerUrl}
-				>
-					{/* @ts-expect-error */}
-					<SelectPaxScreenMobile isCombo={isCombo} />
-				</SelectScreenMobile>
-			);
+			return isDesktop ? null : getMobileSelectPaxStage();
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
 			return isDesktop ? (

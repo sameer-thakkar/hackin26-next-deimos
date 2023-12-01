@@ -2052,4 +2052,5 @@ export const FR = {
 		LOADER_HEADING: 'Nous choisissons les meilleures places !',
 		LOADER_TEXT: 'Veuillez ne pas fermer ou actualiser cette page.',
 	},
+	SELECT_GUESTS: 'Sélectionner les participants',
 };

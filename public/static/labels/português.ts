@@ -2028,4 +2028,5 @@ export const PT = {
 		LOADER_HEADING: 'Escolhendo os melhores assentos!',
 		LOADER_TEXT: 'Por favor, não feche nem atualize esta página.',
 	},
+	SELECT_GUESTS: 'Selecionar participantes',
 };

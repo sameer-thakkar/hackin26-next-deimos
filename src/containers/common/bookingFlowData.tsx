@@ -31,6 +31,7 @@ import {
 } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { isHOHOFullScreenPAXEnabled } from 'Utils/hohoSelectPaxPageUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
@@ -113,6 +114,11 @@ type BookingFlowDataProps = {
 	cookies?: any;
 	onPaymentError: (...args: any[]) => any;
 	showByHO: boolean;
+	calculatedLocationFromQuery: {
+		calculatedRoute: string;
+		calculatedHref: string;
+		calculatedPagesRoute: string;
+	};
 };
 
 type BookingFlowDataState = any;
@@ -378,6 +384,7 @@ class BookingFlowData extends React.Component<
 		const { product, pricing, booking, host, location, hsid } = this.props;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
+
 		const showDateTime =
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
@@ -389,6 +396,13 @@ class BookingFlowData extends React.Component<
 			true,
 		);
 
+		const isHOHOPaxSelection =
+			isHOHOFullScreenPAXEnabled(location) &&
+			(this.props.calculatedLocationFromQuery?.calculatedHref?.includes(
+				'pax',
+			) ||
+				location.query?.slug?.includes('pax'));
+
 		const shouldHideHeader = [
 			...POST_CHECKOUT_STAGES,
 			...(itineraryCardRedesignExperiment ===
@@ -397,7 +411,13 @@ class BookingFlowData extends React.Component<
 				: []),
 		];
 
-		if (!pricing || !stage || shouldHideHeader.includes(stage)) return null;
+		if (
+			!pricing ||
+			!stage ||
+			shouldHideHeader.includes(stage) ||
+			isHOHOPaxSelection
+		)
+			return null;
 
 		return (
 			<CustomHeader

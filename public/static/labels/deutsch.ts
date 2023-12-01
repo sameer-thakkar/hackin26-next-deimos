@@ -2022,4 +2022,5 @@ export const DE = {
 		LOADER_HEADING: 'Die besten Plätze werden ausgewählt!',
 		LOADER_TEXT: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	},
+	SELECT_GUESTS: 'Gäste auswählen',
 };

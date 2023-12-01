@@ -3,6 +3,8 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 
 import BottomBar from 'Containers/mobile/bottomBar';
@@ -73,6 +75,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectionWrapper = styled.div`
 	${CorePersonSelection} {
@@ -115,6 +118,11 @@ const PaxSelectionWrapper = styled.div`
 	}
 `;
 
+const PaxSelectionHeading = styled.h3`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	margin-bottom: 2rem;
+`;
+
 type selectPaxScreenProps = {
 	id: string;
 	params: any;
@@ -136,9 +144,13 @@ type selectPaxScreenProps = {
 	isCombo?: boolean;
 	cookies: { [key: string]: string };
 	onFetchCheckoutMetadata: (...args: any[]) => any;
+	showInFullPage?: boolean;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
+	static defaultProps = {
+		showInFullPage: false,
+	};
 	componentDidMount() {
 		const {
 			id,
@@ -217,12 +229,15 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 
-		trackMwebDrawer({
-			isOpen: true,
-			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			flowType: getAnalyticsFlowType(product),
-			tgid: id,
-		});
+		const isInFullPage = this.props.showInFullPage;
+
+		if (!isInFullPage)
+			trackMwebDrawer({
+				isOpen: true,
+				type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+				flowType: getAnalyticsFlowType(product),
+				tgid: id,
+			});
 
 		trackEvent({
 			eventName: 'Pax Viewed',
@@ -234,10 +249,91 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		});
 	};
 
+	renderContents = () => {
+		const {
+			profileType,
+			selectedTourId,
+			product,
+			pricing,
+			booking,
+			host,
+			breakup,
+			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
+			checkoutMetadata,
+			location,
+			isCombo,
+		} = this.props;
+
+		const { instantCheckout } = booking;
+
+		const stage = getCurrentBookingStage(location);
+
+		const { name: headerTitle, livePricingSupported } = product;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+
+		const paxSelectionInfo = getPaxSelectionDataByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
+
+		const isInFullPage = this.props.showInFullPage;
+
+		return (
+			<>
+				<Conditional if={instantCheckout}>
+					<>
+						<CustomHeader
+							onSVGClick={this.onPaxSelectionClose}
+							instantCheckout={instantCheckout}
+							className='booking-flow-header'
+							// @ts-expect-error TS(2769): No overload matches this call.
+							icon={<RightArrowSvg />}
+						>
+							<BookingFlowHeader
+								title={headerTitle}
+								stage={stage}
+								pricing={pricing}
+								booking={booking}
+								host={host}
+								product={product}
+							/>
+						</CustomHeader>
+					</>
+				</Conditional>
+
+				<Conditional if={isInFullPage}>
+					<PaxSelectionHeading>
+						{strings.CP_SELECT_NUMBER_OF_TIX}
+					</PaxSelectionHeading>
+				</Conditional>
+
+				<Conditional if={!!paxSelectionInfo}>
+					<BookPageBanner
+						markdown={paxSelectionInfo}
+						showHeading={false}
+					/>
+				</Conditional>
+				<Conditional if={isLivePricingEnabled}>
+					<LivePriceDisclaimer breakup={breakup} />
+				</Conditional>
+
+				{profileType === PROFILE_TYPE.PER_PERSON ? (
+					// @ts-expect-error TS(2769): No overload matches this call.
+					<PersonSelection isCombo={isCombo} />
+				) : (
+					<GroupSelection />
+				)}
+			</>
+		);
+	};
+
 	render() {
 		const {
 			id,
-			profileType,
 			params: { lang, couponCode },
 			selectedDate,
 			selectedTourId,
@@ -245,25 +341,13 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			selectedTime,
 			selectionMap,
 			groupSize,
-			product,
-			pricing,
 			booking,
-			host,
-			location,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
-			isCombo,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
-			breakup,
 		} = this.props;
 		const { instantCheckout } = booking;
-		const { name: headerTitle, livePricingSupported } = product;
-
-		const isLivePricingEnabled = checkIsLivePricingEnabled(
-			PAGE_TYPE.CHECKOUT,
-			livePricingSupported,
-		);
 
 		const getNextRoute = (nextStage: string) =>
 			getBookingFlowRoute({
@@ -290,7 +374,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				couponCode,
 			});
 
-		const stage = getCurrentBookingStage(location);
 		const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);
 		const checkoutUrl = getNextUrl(BOOKING_FLOW_STAGE.CHECKOUT);
 		const comboUpsellRoute = getNextRoute(BOOKING_FLOW_STAGE.COMBO_UPSELL);
@@ -311,50 +394,20 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
 		return (
 			<PaxSelectionWrapper>
-				<SlideUpPopup
-					visible={true}
-					heading={strings.CP_SELECT_NUMBER_OF_TIX}
-					onClose={this.onPaxSelectionClose}
-					headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
-					showCloseButton={!isOpenDated}
-				>
-					<Conditional if={instantCheckout}>
-						<>
-							<CustomHeader
-								onSVGClick={this.onPaxSelectionClose}
-								instantCheckout={instantCheckout}
-								className='booking-flow-header'
-								// @ts-expect-error TS(2769): No overload matches this call.
-								icon={<RightArrowSvg />}
-							>
-								<BookingFlowHeader
-									title={headerTitle}
-									stage={stage}
-									pricing={pricing}
-									booking={booking}
-									host={host}
-									product={product}
-								/>
-							</CustomHeader>
-						</>
-					</Conditional>
+				{this.props.showInFullPage ? (
+					this.renderContents()
+				) : (
+					<SlideUpPopup
+						visible={true}
+						heading={strings.CP_SELECT_NUMBER_OF_TIX}
+						onClose={this.onPaxSelectionClose}
+						headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
+						showCloseButton={!isOpenDated}
+					>
+						{this.renderContents()}
+					</SlideUpPopup>
+				)}
 
-					<Conditional if={hasPaxSelectionInfo}>
-						<BookPageBanner
-							markdown={paxSelectionInfo}
-							showHeading={false}
-						/>
-					</Conditional>
-					<Conditional if={isLivePricingEnabled}>
-						<LivePriceDisclaimer breakup={breakup} />
-					</Conditional>
-					{profileType === PROFILE_TYPE.PER_PERSON ? (
-						// @ts-expect-error TS(2769): No overload matches this call.
-						<PersonSelection isCombo={isCombo} />
-					) : (
-						<GroupSelection />
-					)}
-				</SlideUpPopup>
 				<BottomBar
 					id={id}
 					show={!!selectedTourId}

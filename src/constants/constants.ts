@@ -1077,6 +1077,7 @@ export const QUERY_PARAM = {
 	AIRPORT_TRANSFER_QUOTE_ID: 'airportTransferQuoteId',
 	MEMBERSHIP_DATA: 'membership_data',
 	MEMBERSHIP_META: 'membership_meta',
+	HOHO_MWEB_FULL_SCREEN_PAX: 'showFullScreenPax',
 };
 
 export const LSCACHE_PARAM = {
@@ -1091,7 +1092,10 @@ export const CANONICAL_QUERY_WHITELIST = [
 	QUERY_PARAM.OFFSET,
 ];
 
-export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];
+export const QUERY_PARAM_WHITELIST = [
+	QUERY_PARAM.GA_TRACKER,
+	QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX,
+];
 
 export const HEADOUT_FROM_HOME = {
 	IMAGE: 'https://cdn-imgix-open.headout.com/headout-from-home/popup.jpg',

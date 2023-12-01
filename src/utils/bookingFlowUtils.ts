@@ -133,6 +133,7 @@ export const getBookingFlowRoute = ({
 	instantCheckout,
 	couponCode,
 	airportTransferQuoteId,
+	showFullScreenPax,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -159,6 +160,7 @@ export const getBookingFlowRoute = ({
 			...(stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
 				showPaymentDetails: true,
 			}),
+			...(showFullScreenPax && { showFullScreenPax }),
 		},
 		{ sort: false },
 	);
@@ -182,6 +184,7 @@ export const getBookingFlowUrl = ({
 	instantCheckout = null,
 	couponCode = null,
 	airportTransferQuoteId = null,
+	showFullScreenPax = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
@@ -206,8 +209,8 @@ export const getBookingFlowUrl = ({
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
 					trackConversion,
 				}),
-
 			...(source && { source }),
+			...(showFullScreenPax && { showFullScreenPax }),
 		},
 		{ sort: false },
 	);

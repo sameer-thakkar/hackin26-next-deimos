@@ -2082,4 +2082,5 @@ export const EN = {
 		ERROR_IN_ENROLLING:
 			'Oops! There was an error while enrolling you for our rewards program. Please try again.',
 	},
+	SELECT_GUESTS: 'Select Guests', // HOHO full screen pax selection
 };

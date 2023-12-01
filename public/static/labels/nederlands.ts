@@ -2013,4 +2013,5 @@ export const NL = {
 		LOADER_HEADING: 'De beste plaatsen worden geselecteerd!',
 		LOADER_TEXT: 'Sluit of herlaad deze pagina niet',
 	},
+	SELECT_GUESTS: 'Kies deelnemers',
 };

@@ -152,7 +152,7 @@ const OpenDatedLayout = ({
 	);
 };
 
-const SelectionLayout = ({
+export const SelectionLayout = ({
 	description,
 	children,
 	editUrl,

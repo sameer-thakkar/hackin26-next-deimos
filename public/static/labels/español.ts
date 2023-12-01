@@ -2065,4 +2065,5 @@ export const ES = {
 		LOADER_HEADING: 'Seleccionando los mejores asientos.',
 		LOADER_TEXT: 'No cierres ni actualices esta página.',
 	},
+	SELECT_GUESTS: 'Seleccionar participantes',
 };

@@ -2050,4 +2050,5 @@ export const IT = {
 		LOADER_HEADING: 'Selezione dei posti migliori!',
 		LOADER_TEXT: 'Non chiudere o aggiornare questa pagina.',
 	},
+	SELECT_GUESTS: 'Seleziona ospiti',
 };
