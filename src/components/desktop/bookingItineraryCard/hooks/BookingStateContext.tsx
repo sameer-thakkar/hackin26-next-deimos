@@ -75,7 +75,7 @@ export const BookingStateContext = ({
 	children: ReactElement;
 }) => {
 	const {
-		query: { id, lang },
+		query: { id, lang = 'en' },
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };
 
 	const state = useSelector(state => state);
