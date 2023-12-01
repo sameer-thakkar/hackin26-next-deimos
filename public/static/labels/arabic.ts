@@ -1554,8 +1554,11 @@ export const AR = {
 	TRANSACTION_PROCESSING: 'نحن نعالج معاملتك!',
 	DO_NOT_REFRESH: 'من فضلك لا تغلق أو تحدث هذه الصفحة.',
 	TRANSACTION_FAILED: 'فشل الاجراء',
-	RETRY_PAYMENT: 'أعد محاولة الدفع',
-	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
+	RETRY: 'أعد محاولة',
+	PAYMENT_FAILED_RETRY:
+		'فشل الدفع، يرجى إعادة المحاولة أو استخدام طريقة أخرى',
+	THREE_DS_FAILURE:
+		'لم نتمكن من مصادقة هذه المعاملة بسبب انتهاك أمني. يرجى المحاولة مرة أخرى باستخدام بطاقة مختلفة أو اختيار طريقة دفع مختلفة',
 
 	MUST_DO_THINGS_IN_CITY: 'يجب أن تفعل أشياء في {0}',
 	SEE_TICKETS: 'مشاهدة التذاكر',

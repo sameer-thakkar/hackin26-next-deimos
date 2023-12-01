@@ -1621,9 +1621,12 @@ export const IT = {
 	TRANSACTION_PROCESSING: 'Stiamo elaborando la tua transazione',
 	DO_NOT_REFRESH: 'Ti preghiamo di non chiudere o aggiornare questa pagina.',
 	TRANSACTION_FAILED: 'Transazione non riuscita',
-	RETRY_PAYMENT: 'Riprova il pagamento',
+	RETRY: 'Riprova',
 	PAYMENT_FAILED_RETRY:
 		'Il pagamento non è riuscito, si prega di riprovare o di utilizzare un altro metodo.',
+	THREE_DS_FAILURE:
+		'Non abbiamo potuto autenticare questa transazione a causa di una violazione della sicurezza. ' +
+		"Con un'altra carta o scegli una modalità di pagamento diversa.",
 
 	MUST_DO_THINGS_IN_CITY: 'Esperienze da non perdere a {0}',
 	SEE_TICKETS: 'Visualizza i biglietti',

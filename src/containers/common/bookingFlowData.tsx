@@ -541,7 +541,7 @@ class BookingFlowData extends React.Component<
 			onPaymentError({
 				id,
 				error: {
-					message: strings.PAYMENT_VERIFICATION_FAILED,
+					message: strings.THREE_DS_FAILURE,
 					code: 8000,
 				},
 			});

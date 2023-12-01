@@ -1587,9 +1587,12 @@ export const NL = {
 	TRANSACTION_PROCESSING: 'We zijn je transactie aan het verwerken.',
 	DO_NOT_REFRESH: 'Sluit of ververs deze pagina a.u.b. niet.',
 	TRANSACTION_FAILED: 'Transactie mislukt',
-	RETRY_PAYMENT: 'Opnieuw betalen',
+	RETRY: 'Opnieuw proberen',
 	PAYMENT_FAILED_RETRY:
 		'Betaling mislukt, probeer het opnieuw of gebruik een andere methode.',
+	THREE_DS_FAILURE:
+		'We konden deze transactie niet verifiëren vanwege een veiligheidsovertreding. ' +
+		'Probeer het opnieuw met een andere pas of kies een andere betaalwijze.',
 
 	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
 	SEE_TICKETS: 'Zie tickets',

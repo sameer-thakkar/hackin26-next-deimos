@@ -1590,9 +1590,12 @@ export const DE = {
 	TRANSACTION_PROCESSING: 'Ihre Transaktion wird bearbeitet!',
 	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
-	RETRY_PAYMENT: 'Erneuter zahlungsversuch',
+	RETRY: 'Erneut versuchen',
 	PAYMENT_FAILED_RETRY:
 		'Zahlung fehlgeschlagen, bitte versuchen Sie es erneut oder verwenden Sie eine andere Methode.',
+	THREE_DS_FAILURE:
+		'Wir konnten diese Transaktion wegen einer Sicherheitsverletzung nicht verifizieren. ' +
+		'Bitte versuchen Sie es erneut mit einer anderen Karte oder wählen Sie eine andere Zahlungsart.',
 
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',

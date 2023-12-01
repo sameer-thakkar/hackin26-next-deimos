@@ -1462,8 +1462,11 @@ export const PL = {
 	TRANSACTION_PROCESSING: 'Przetwarzamy Twoją transakcję!',
 	DO_NOT_REFRESH: 'Nie zamykaj ani nie odświeżaj tej strony.',
 	TRANSACTION_FAILED: 'Transakcja nie powiodła się',
-	RETRY_PAYMENT: 'Powtórz płatność',
+	RETRY: 'Powtórz',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
+	THREE_DS_FAILURE:
+		'Nie mogliśmy uwierzytelnić tej transakcji ze względu na naruszenie bezpieczeństwa. ' +
+		'Spróbuj ponownie, używając innej karty lub wybierz inną metodę płatności.',
 	MUST_DO_THINGS_IN_CITY: 'Atrakcje nie do przegapienia w mieście {0}',
 	SEE_TICKETS: 'Zobacz bilety',
 	BROADWAY_SELECT: {

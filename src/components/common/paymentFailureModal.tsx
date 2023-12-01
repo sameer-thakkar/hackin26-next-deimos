@@ -227,7 +227,7 @@ const PaymentFailureModal = ({
 								weight='bold'
 								style={{ whiteSpace: 'pre' }}
 							>
-								{strings.RETRY_PAYMENT}
+								{strings.RETRY}
 							</Text>
 						</OldButton>
 					</div>

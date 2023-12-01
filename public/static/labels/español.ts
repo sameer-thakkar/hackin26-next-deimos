@@ -1635,9 +1635,12 @@ export const ES = {
 	TRANSACTION_PROCESSING: 'Estamos procesando tu transacción',
 	DO_NOT_REFRESH: 'Por favor, no cierres ni actualices esta página.',
 	TRANSACTION_FAILED: 'La transacción ha fallado',
-	RETRY_PAYMENT: 'Reintentar el pago',
+	RETRY: 'Reintentar',
 	PAYMENT_FAILED_RETRY:
 		'Pago fallido, por favor reinténtelo o utilice otro método.',
+	THREE_DS_FAILURE:
+		'No hemos podido autentificar esta transacción debido a una violación de seguridad. ' +
+		'Por favor, inténtalo de nuevo con otra tarjeta o elige otro modo de pago.',
 
 	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
 	SEE_TICKETS: 'Ver entradas',

@@ -1596,8 +1596,11 @@ export const EN = {
 	TRANSACTION_PROCESSING: 'We are processing your transaction!',
 	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
 	TRANSACTION_FAILED: 'Transaction failed',
-	RETRY_PAYMENT: 'Retry payment',
+	RETRY: 'Retry',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
+	THREE_DS_FAILURE:
+		'We could not authenticate this transaction due to a security violation. ' +
+		'Please try again with a different card or choose a different mode of payment.',
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',

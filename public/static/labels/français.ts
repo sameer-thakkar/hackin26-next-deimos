@@ -1617,9 +1617,12 @@ export const FR = {
 		'Nous sommes en train de traiter votre transaction.',
 	DO_NOT_REFRESH: 'Veuillez ne pas fermer ou rafraîchir cette page.',
 	TRANSACTION_FAILED: 'La transaction a échoué.',
-	RETRY_PAYMENT: 'Réessayer le paiement.',
+	RETRY: 'Réessayer',
 	PAYMENT_FAILED_RETRY:
 		'Le paiement a échoué, veuillez réessayer ou utiliser une autre méthode.',
+	THREE_DS_FAILURE:
+		"Nous n'avons pas pu authentifier cette transaction en raison d'une violation de la sécurité. " +
+		'Veuillez  avec une autre carte ou choisir un autre mode de paiement.',
 
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',
