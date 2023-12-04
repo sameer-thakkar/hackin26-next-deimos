@@ -209,25 +209,8 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	changeConfirmEmailFormElementState = (isMatching = true) => {
-		this.setState({
-			confirmEmailFieldMatching: isMatching,
-		});
-	};
-
-	changeValidCharactersInEmailFieldState = (error = null) => {
-		this.setState({
-			validCharactersInEmailFieldErrorMessage: error,
-		});
-	};
-
 	handleBookButtonClick = () => {
-		const {
-			paymentMethod,
-			livePricingReady,
-			confirmEmailFieldMatching,
-			validCharactersInEmailFieldErrorMessage,
-		} = this.state;
+		const { paymentMethod, livePricingReady } = this.state;
 		const {
 			booking,
 			paymentCard,
@@ -256,8 +239,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 			tour,
-			confirmEmailFieldMatching,
-			validCharactersInEmailFieldErrorMessage,
 		});
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -272,8 +253,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				return this.performLivePriceCheck();
 			}
 
-			if (!user) identifyGuestUser(booking);
-
+			if (!user) {
+				identifyGuestUser(booking);
+			}
 			this.initiateBooking();
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
@@ -395,7 +377,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethod,
 			isBroadwaySessionExpired,
 			isTimeUpTracked,
-      confirmEmailFieldMatching,
 		} = this.state;
 		const {
 			selectionMap,
@@ -520,7 +501,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const userFieldsValidity = validateUserFieldsInBookingData(
 			booking,
 			this.isCombo,
-			confirmEmailFieldMatching,
 		);
 
 		const { updatedUserCount } = getUpdatedUserFieldCount({
@@ -945,12 +925,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					productTags={productTags}
 					forceValidate={forceValidate}
 					profileType={profileType}
-					changeConfirmEmailFormElementState={
-						this.changeConfirmEmailFormElementState
-					}
-					changeValidCharactersInEmailFieldState={
-						this.changeValidCharactersInEmailFieldState
-					}
 				/>
 			</>
 		);
