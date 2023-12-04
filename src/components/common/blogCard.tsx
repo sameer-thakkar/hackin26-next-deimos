@@ -221,6 +221,11 @@ const ActionButton = styled.a`
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	}
 
+	&:active,
+	&:hover {
+		color: ${colors.PURPS};
+	}
+
 	@media (min-width: 768px) {
 		margin-left: 4rem;
 	}

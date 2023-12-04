@@ -209,6 +209,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLivePricePopup: false,
 		livePricingReady: false,
 		showLoader: true,
+		confirmEmailFieldMatching: true,
+		validCharactersInEmailFieldErrorMessage: null,
 	};
 
 	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
@@ -439,6 +441,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	}
 
+	changeConfirmEmailFormElementState = (isMatching = true) => {
+		this.setState({
+			confirmEmailFieldMatching: isMatching,
+		});
+	};
+
+	changeValidCharactersInEmailFieldState = (error = null) => {
+		this.setState({
+			validCharactersInEmailFieldErrorMessage: error,
+		});
+	};
+
 	handleResize = () => {
 		this.setState({
 			windowWidth: window.innerWidth,
@@ -510,7 +524,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod, livePricingReady } = this.state;
+		const {
+			paymentMethod,
+			livePricingReady,
+			confirmEmailFieldMatching,
+			validCharactersInEmailFieldErrorMessage,
+		} = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -526,6 +545,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
+			confirmEmailFieldMatching,
+			validCharactersInEmailFieldErrorMessage,
 		});
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -862,6 +883,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						isCombo={(this as any).isCombo}
 						forceValidate={forceValidate}
 						addBottomSpacing={!pricePayable}
+						changeConfirmEmailFormElementState={
+							this.changeConfirmEmailFormElementState
+						}
+						changeValidCharactersInEmailFieldState={
+							this.changeValidCharactersInEmailFieldState
+						}
 					/>
 
 					<Conditional if={pricePayable}>
