@@ -17,8 +17,7 @@ const RedDotWrapper = styled.div<{ isAccountsFooter?: boolean }>`
 	right: -1px;
 	border: 2px solid ${colors.WHITE};
 	${({ isAccountsFooter }) =>
-		isAccountsFooter ? `right: -10px` : `right: -1px`};
-	${({ isAccountsFooter }) => (isAccountsFooter ? `top: -5px` : `top: 0`)};
+		isAccountsFooter ? `right: -5px` : `right: -1px`};
 `;
 
 interface IHeadoutMembershipRedDot {

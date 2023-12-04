@@ -62,10 +62,13 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	.account-tab {
 		.image-container {
 			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 
 			.user-image {
-				width: 39px;
-				height: 39px;
+				width: 24px;
+				height: 24px;
 				border-radius: 50%;
 				overflow: hidden;
 				position: relative;
@@ -214,7 +217,7 @@ class StickyFooterElements extends React.Component<
 					</Conditional>
 				</div>
 				<Conditional if={isMembershipUser}>
-					<HeadoutMembershipRedDot />
+					<HeadoutMembershipRedDot isAccountsFooter={true} />
 				</Conditional>
 			</div>
 		);
@@ -335,23 +338,20 @@ class StickyFooterElements extends React.Component<
 							className={`tile account-tab`}
 							onClick={this.switchActiveTab}
 						>
-							{isUserLoggedIn ? (
-								<>{this.getUserImage()}</>
-							) : (
-								<>
+							<>
+								{isUserLoggedIn ? (
+									<>{this.getUserImage()}</>
+								) : (
 									<div className='icon'>
 										<AccountSvg />
 									</div>
-									<div className='footer-element-text'>
-										<LSpan className={'text'}>
-											{
-												strings.STICKY_FOOTER.HEADING
-													.ACCOUNT
-											}
-										</LSpan>
-									</div>
-								</>
-							)}
+								)}
+								<div className='footer-element-text'>
+									<LSpan className={'text'}>
+										{strings.STICKY_FOOTER.HEADING.ACCOUNT}
+									</LSpan>
+								</div>
+							</>
 						</a>
 					</Link>
 				</StickyFooterWrapper>
