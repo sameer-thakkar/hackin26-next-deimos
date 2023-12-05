@@ -268,15 +268,15 @@ export const getDefaultPaymentFieldErrorLabel = (fieldType: string) => {
 	switch (fieldType) {
 		case ADYEN.FIELD_TYPE.CARD_NUMBER:
 		case CheckoutFieldType.CARD_NUMBER:
-			return formatErrorMessage(strings.CPUD_ENTER_VALID_CARD);
+			return strings.CPUD_ENTER_VALID_CARD;
 
 		case ADYEN.FIELD_TYPE.EXPIRY_DATE:
 		case CheckoutFieldType.EXPIRY_DATE:
-			return formatErrorMessage(strings.CPUD_EXPIRED_CARD_ERROR);
+			return strings.CPUD_EXPIRED_CARD_ERROR;
 
 		case ADYEN.FIELD_TYPE.CVV:
 		case CheckoutFieldType.CVV:
-			return formatErrorMessage(strings.CPUD_MIN_CVV_ERROR);
+			return strings.CPUD_MIN_CVV_ERROR;
 		default:
 			return null;
 	}

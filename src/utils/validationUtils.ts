@@ -137,17 +137,17 @@ export const getUserFieldErrorMessage = (field: any) => {
 export const getPaymentFieldErrorMessage = (field: string) => {
 	switch (field) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return formatErrorMessage(strings.CPUD_CARD_ERROR_NAME);
+			return strings.CPUD_CARD_ERROR_NAME;
 		case PAYMENT_FIELD_NAME.CARD_NUMBER:
-			return formatErrorMessage(strings.CPUD_CARD_ERROR_NUMBER);
+			return strings.CPUD_CARD_ERROR_NUMBER;
 		case PAYMENT_FIELD_NAME.MONTH:
-			return formatErrorMessage(strings.CPUD_CARD_ERROR_MONTH);
+			return strings.CPUD_CARD_ERROR_MONTH;
 		case PAYMENT_FIELD_NAME.YEAR:
-			return formatErrorMessage(strings.CPUD_CARD_ERROR_YEAR);
+			return strings.CPUD_CARD_ERROR_YEAR;
 		case PAYMENT_FIELD_NAME.CVV:
-			return formatErrorMessage(strings.CPUD_CARD_ERROR_CVV);
+			return strings.CPUD_CARD_ERROR_CVV;
 		default:
-			return formatErrorMessage(strings.CPUD_ERROR_VALUE);
+			return strings.CPUD_ERROR_VALUE;
 	}
 };
 

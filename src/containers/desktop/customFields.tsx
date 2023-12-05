@@ -432,12 +432,12 @@ class CustomFields extends React.Component<any, any> {
 				});
 				return ((value && value.length > 3) || forceValidate) &&
 					!isValid
-					? formatErrorMessage(strings.PMPCMN_PHONE_NO_ERROR)
+					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
 			}
 
 			return inputValue?.length < 1 && required && forceValidate
-				? `Error: ${displayName} is missing`
+				? `${displayName} is missing`
 				: null;
 		};
 
@@ -486,9 +486,7 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						error={
 							showErrorMessage && showErrorMessage.length > 1
-								? formatErrorMessage(
-										strings.PMPCMN_ADD_PMPCMN_FULL_NAME,
-								  )
+								? strings.PMPCMN_ADD_PMPCMN_FULL_NAME
 								: null
 						}
 						forElement='full-name'
@@ -699,8 +697,6 @@ class CustomFields extends React.Component<any, any> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
-		const customErrorMessage = formatErrorMessage(strings.CPUD_ERROR_EMAIL);
-
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
 			const zendeskInvalidCharacters =
@@ -709,7 +705,7 @@ class CustomFields extends React.Component<any, any> {
 				return `${formatErrorMessage(
 					strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS,
 				)}- ${zendeskInvalidCharacters}`;
-			else if (inputValue.length > 0) return customErrorMessage;
+			else if (inputValue.length > 0) return strings.CPUD_ERROR_EMAIL;
 			return null;
 		};
 
@@ -783,7 +779,7 @@ class CustomFields extends React.Component<any, any> {
 			) {
 				(this as any).emailErrorMessage =
 					getErrorMessage((this as any).state.email.value) ||
-					customErrorMessage;
+					strings.CPUD_ERROR_EMAIL;
 			}
 			if (
 				!(this as any).verifyEmailError &&
@@ -791,7 +787,7 @@ class CustomFields extends React.Component<any, any> {
 			) {
 				(this as any).verifyEmailError =
 					getErrorMessage((this as any).state.verifyEmail.value) ||
-					customErrorMessage;
+					strings.CPUD_ERROR_EMAIL;
 			} else if (
 				(this.state.verifyEmail.value as any)?.toLowerCase() !==
 				(this.state.email.value as any)?.toLowerCase()
