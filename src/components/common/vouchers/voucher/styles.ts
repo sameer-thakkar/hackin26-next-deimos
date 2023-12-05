@@ -244,6 +244,7 @@ export const VoucherPaxDetails = styled.div`
 	h2 {
 		color: ${colors.GREY_DS.G2};
 	}
+
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		h2 {
@@ -298,6 +299,58 @@ export const DummyCallout = styled.div`
 	}
 `;
 
+export const MachineTranslatedContentCallout = styled.div`
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 1.2rem 0.8rem;
+	border-radius: 8px;
+	background: ${colors.GREY.F8};
+	gap: 0.8rem;
+
+	.icon-container {
+		height: 2.4rem;
+		width: 2.4rem;
+	}
+
+	.text-container {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+
+		.text {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+
+		.cta {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+			color: ${colors.BEACH};
+			text-decoration: underline;
+			cursor: pointer;
+		}
+	}
+
+	/* for desktop & prints */
+	@media only screen and (min-width: 768px), print {
+		padding: 1.2rem;
+		gap: 1.2rem;
+
+		.text-container {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+
+			.text {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			}
+
+			.cta {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			}
+		}
+	}
+`;
+
 export const VoucherFooterSection = styled.details`
 	h1 {
 		margin-bottom: 8px;
@@ -319,6 +372,7 @@ export const VoucherFooterSection = styled.details`
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 			color: ${colors.GREY_DS.G2};
 		}
+
 		.arrow-icon {
 			display: none;
 		}

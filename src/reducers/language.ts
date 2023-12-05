@@ -4,6 +4,7 @@ const initialState = {
 	code: 'en',
 	isFetching: false,
 	languages: [],
+	localizedContentLanguageCode: 'en',
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -13,6 +14,7 @@ export const languageReducer = (state = initialState, action) => {
 			return {
 				...state,
 				code: action.code,
+				localizedContentLanguageCode: action.code,
 			};
 		}
 		case ActionTypes.REQUEST_LANGUAGES: {
@@ -28,6 +30,13 @@ export const languageReducer = (state = initialState, action) => {
 				...state,
 				isFetching: false,
 				languages,
+			};
+		}
+		case ActionTypes.CHANGE_LOCALIZED_CONTENT_LANGUAGE: {
+			const { lang } = action;
+			return {
+				...state,
+				localizedContentLanguageCode: lang,
 			};
 		}
 		default:

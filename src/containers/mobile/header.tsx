@@ -38,6 +38,7 @@ import {
 	getCurrentPage,
 	getHost,
 	getLanguages,
+	getLocalizedContentLanguageCode,
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -240,6 +241,7 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 			$whiteText ? colors.WHITE : colors.GREY['44']};
 		margin-left: 0.4rem;
 	}
+
 	${({ $whiteText }) =>
 		$whiteText &&
 		`
@@ -247,7 +249,6 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 				stroke: ${colors.WHITE} !important;
 			}
 		`}
-
 	.no-margin {
 		margin-left: 0;
 	}
@@ -658,6 +659,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const activeModal = getActiveModal(state);
+	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
 
 	return {
 		citiesMap: getCitiesMap(state),
@@ -666,6 +668,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currentCityCode: getCurrentCityCode(state),
 		currentPage: getCurrentPage(state),
 		lang,
+		localizedContentLanguageCode,
 		gtm: state?.gtm,
 		currencyCode: getCurrentCurrency(state),
 		currenciesMap: getCurrenciesMap(state),

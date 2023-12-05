@@ -150,7 +150,14 @@ export const PT = {
 	PP_HEADING_WHERE: 'Onde?',
 	PP_LABEL_VIEW_GMAP: 'Veja no Google Maps',
 	PP_TRENDING: 'Mais Vistos',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Algumas informações desta página foram automaticamente traduzidas.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'O conteúdo desta página está no idioma original.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Veja o conteúdo original em inglês',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Veja o conteúdo traduzido em {0}',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Leia mais',
 

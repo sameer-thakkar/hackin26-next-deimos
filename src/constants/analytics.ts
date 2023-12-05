@@ -52,6 +52,7 @@ export const ANALYTICS_PROPERTIES = {
 	USER_WALLET_CREDITS: 'User Wallet Credits',
 	CART_VALUE: 'Cart Value',
 	EXPERIENCE_PRICE: 'Experience Price',
+	EXPERIENCE_ID: 'Experience ID',
 	TRAFFIC_ORIGIN_COUNTRY: 'Traffic Origin Country',
 	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
 	EXPERIMENT: 'experiment',
@@ -145,6 +146,7 @@ export const ANALYTICS_PROPERTIES = {
 	PROMOCODE_DISPLAYED: 'Promocode Displayed',
 	FILTER_NAME: 'Filter Name',
 	ENTITY_TYPE: 'Entity Type',
+	ENTITY_ID: 'Entity ID',
 	IS_SELECTED: 'Is Selected',
 	NUMBER_OF_EXPERIENCES: 'No Of Experiences',
 	PERSONA_TYPE: 'Persona Type',
@@ -153,6 +155,8 @@ export const ANALYTICS_PROPERTIES = {
 	FILTER_VALUE: 'Filter Value',
 	TAB_STATE: 'Tab State',
 	TOOLTIP_TYPE: 'Tooltip Type',
+	CONTENT_TYPE: 'Content Type',
+	EXPERIENCE_CONTENT_TYPE: 'Experience Content Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -303,6 +307,9 @@ export const ANALYTICS_EVENTS = {
 	},
 	USER_PROFILE: {
 		ICON_CLICKED: 'Account Icon Clicked',
+	},
+	EXPERIENCE_PAGE: {
+		TRANSLATE_CONTENT_LINK_CLICKED: 'Translate Content Link Clicked',
 	},
 };
 

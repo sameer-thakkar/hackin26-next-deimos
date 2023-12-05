@@ -13,8 +13,10 @@ import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveProduct,
 	receiveProducts,
+	receiveTranslatedProductContent,
 	requestProduct,
 	requestProducts,
+	requestTranslatedProductContent,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -54,6 +56,7 @@ export const fetchProduct =
 		req,
 		clientCurrencyCode,
 		secondaryCity,
+		isTranslationRequest = false,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const fetchCollectionSVGParam = 'fetch-collection-svg=false';
@@ -85,20 +88,33 @@ export const fetchProduct =
 
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
-		dispatch(requestProduct({ id }));
+		if (isTranslationRequest) {
+			dispatch(requestTranslatedProductContent({ productId: id }));
+		} else {
+			dispatch(requestProduct({ id }));
+		}
 
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
 		return fetch(url, options)
 			.then(response => response.json())
-			.then(productJson =>
-				dispatch(
-					receiveProduct({
-						productJson,
-						url,
-					}),
-				),
-			)
+			.then(productJson => {
+				if (isTranslationRequest) {
+					dispatch(
+						receiveTranslatedProductContent({
+							productJson,
+							url,
+						}),
+					);
+				} else {
+					dispatch(
+						receiveProduct({
+							productJson,
+							url,
+						}),
+					);
+				}
+			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);

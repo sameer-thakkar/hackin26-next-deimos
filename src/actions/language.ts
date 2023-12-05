@@ -48,3 +48,10 @@ export const changeLanguage = ({ code, context = {} }) => {
 		type: ActionTypes.CHANGE_LANGUAGE,
 	};
 };
+
+export const changeLocalizedContentLanguage = ({ lang } = { lang: 'en' }) => {
+	return {
+		lang,
+		type: ActionTypes.CHANGE_LOCALIZED_CONTENT_LANGUAGE,
+	};
+};

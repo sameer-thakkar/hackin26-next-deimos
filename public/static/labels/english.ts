@@ -152,7 +152,14 @@ export const EN = {
 	PP_HEADING_WHERE: 'Where?',
 	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
 	PP_TRENDING: 'Trending',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Some parts of this page have been auto-translated.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'Content on this page is in its original language.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'See the original content in English',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'See the translated content in {0}',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Read more',
 

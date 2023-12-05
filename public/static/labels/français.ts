@@ -159,7 +159,14 @@ export const FR = {
 	PP_HEADING_WHERE: 'Où ça ?',
 	PP_LABEL_VIEW_GMAP: 'Afficher dans Google Maps',
 	PP_TRENDING: 'En vogue',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Certaines parties de cette page ont été traduites par un logiciel de traduction automatique.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		"Le contenu de cette page apparaît dans sa langue d'origine.",
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Voir le contenu original en anglais',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Voir le contenu traduit en {0}',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Poursuivre la lecture',
 

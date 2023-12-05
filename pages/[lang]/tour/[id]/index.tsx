@@ -112,6 +112,8 @@ class ProductPageElements extends ProductPageBase {
 			pageType: PAGE_TYPE.EXPERIENCE,
 			...getExperiencePageEventCommonProperties(product, currentCityCode),
 			...(isOpenDated && { 'Flow Type': flowType }),
+			[ANALYTICS_PROPERTIES.EXPERIENCE_CONTENT_TYPE]:
+				product.contentMachineTranslated ? 'MT' : 'HT',
 		});
 
 		const recentlyViewedProductObj = {

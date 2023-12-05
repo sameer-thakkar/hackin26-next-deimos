@@ -155,7 +155,14 @@ export const NL = {
 	PP_HEADING_WHERE: 'Waar?',
 	PP_LABEL_VIEW_GMAP: 'Bekijk in Google Maps',
 	PP_TRENDING: 'Trending',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Sommige delen van deze pagina zijn automatisch vertaald.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'De inhoud op deze pagina is in de oorspronkelijke taal.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Bekijk de originele inhoud in het Engels',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Bekijk de vertaalde inhoud in {0}',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Lees meer',
 

@@ -27,6 +27,7 @@ const Header = styled.div`
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
+
 	svg {
 		height: 1.3em;
 		width: 2.4em;
@@ -52,12 +53,14 @@ const ContentWrapper = styled.div`
 const RowWrapper = styled.div<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: flex-start;
+
 	svg {
 		margin-top: ${({ $isRedesigned }) =>
 			$isRedesigned ? '0.5' : '1.3'}rem;
 		width: 1.4em;
 		height: 1.4em;
 	}
+
 	:last-child > div {
 		margin-bottom: 0;
 	}
@@ -78,6 +81,7 @@ const Content = styled.div`
 type HeadoutPitchProps = {
 	showHeadoutPitch?: boolean;
 	isRedesignedExperiment?: boolean;
+	isSwitchedToOriginalLang?: boolean;
 };
 
 const HeadoutPitch = ({
@@ -124,6 +128,7 @@ const HeadoutPitch = ({
 const mapStateToProps = (state: any, ownProps: any) => ({
 	showHeadoutPitch: getDomainConfig(state)?.['showHeadoutPitch'],
 	isRedesignedExperiment: ownProps.isRedesignedExperiment,
+	isSwitchedToOriginalLang: ownProps.isSwitchedToOriginalLang,
 });
 
 export default withRouter(connect(mapStateToProps, null)(HeadoutPitch));

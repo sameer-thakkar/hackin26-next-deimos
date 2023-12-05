@@ -153,7 +153,14 @@ export const DE = {
 	PP_HEADING_WHERE: 'Adresse',
 	PP_LABEL_VIEW_GMAP: 'Auf Google Maps einsehen',
 	PP_TRENDING: 'Im Trend',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Einige Infos wurden automatisch übersetzt.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'Dies ist der Originaltext.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Originaltext auf Englisch anzeigen',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Übersetzung auf {0} anzeigen',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ weiterlesen',
 

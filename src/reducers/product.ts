@@ -7,6 +7,7 @@ import { ActionTypes } from 'Actions/actions';
 export interface State extends DefaultRootState {
 	byId: object;
 	byCardId: object;
+	byIdInEnglish: object;
 	status: {
 		isFetching: {
 			byId: object;
@@ -19,6 +20,7 @@ export interface State extends DefaultRootState {
 export const initialState: State = {
 	byId: {},
 	byCardId: {},
+	byIdInEnglish: {},
 	status: { isFetching: { byId: {}, byIds: {} } },
 	productPageExperimentVariant: null,
 };
@@ -49,7 +51,8 @@ const addProductCardsToState = (state: State, productCards: any) => {
 
 export const productStore = (state = initialState, action: any) => {
 	switch (action.type) {
-		case ActionTypes.REQUEST_PRODUCTS: {
+		case ActionTypes.REQUEST_PRODUCTS:
+		case ActionTypes.REQUEST_TRANSLATED_PRODUCT_CONTENT: {
 			return {
 				...state,
 				status: {
@@ -93,6 +96,25 @@ export const productStore = (state = initialState, action: any) => {
 			return {
 				...state,
 				byId: { ...productMap, [String(id)]: productJson },
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byId: {
+							...state.status.isFetching.byId,
+							[String(id)]: false,
+						},
+					},
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_PRODUCT_CONTENT_TRANSLATED: {
+			const { productJson } = action;
+			const { id } = productJson;
+			const productMap = state?.byIdInEnglish;
+			return {
+				...state,
+				byIdInEnglish: { ...productMap, [String(id)]: productJson },
 				status: {
 					...state.status,
 					isFetching: {

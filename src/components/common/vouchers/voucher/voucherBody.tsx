@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import dayjs from 'dayjs';
 
 import Logo from 'Containers/common/logo';
 
-import CalloutBanner from 'Components/common/callout/calloutBanner';
+import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
 import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
@@ -46,6 +47,12 @@ import {
 	VoucherPaxDetails,
 	VoucherTicketContainer,
 } from './styles';
+
+const CalloutBanner = dynamic(
+	import(
+		/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
+	),
+);
 
 const VoucherBody = ({
 	bookingDetails,
@@ -139,8 +146,7 @@ const VoucherBody = ({
 			</VoucherLogoContainer>
 
 			<Conditional if={isDummy}>
-				{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
-				<CalloutBanner type='isDummy' />
+				<CalloutBanner type={CalloutBannerTypes.isDummy} />
 			</Conditional>
 
 			<Conditional if={multiplePage}>
@@ -216,19 +222,16 @@ const VoucherBody = ({
 				</Conditional>
 
 				<Conditional if={escortedEntry}>
-					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
-					<CalloutBanner type='isEscortedEntry' />
+					<CalloutBanner type={CalloutBannerTypes.isEscortedEntry} />
 				</Conditional>
 
 				<Conditional if={exchangeForTicket}>
-					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
-					<CalloutBanner type='isTicketExchange' />
+					<CalloutBanner type={CalloutBannerTypes.isTicketExchange} />
 				</Conditional>
 
 				<Conditional if={slotSubmissionLink}>
-					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner
-						type='isPseudoOpenDated'
+						type={CalloutBannerTypes.isPseudoOpenDated}
 						availableSlotsLink={availableSlotsLink}
 						bookingAdvanceHour={bookingAdvanceHour}
 						slotSubmissionLink={slotSubmissionLink}

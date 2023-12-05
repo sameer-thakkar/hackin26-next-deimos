@@ -1,30 +1,55 @@
+import {
+	CalloutBannerProps,
+	CalloutBannerTypes,
+} from 'Components/common/callout/interface';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	DummyCallout,
+	MachineTranslatedContentCallout,
+	VoucherCallout,
+} from 'Components/common/vouchers/voucher/styles';
 
+import { TranslateIcon } from 'Assets/svg/desktop/productPage';
 import { InfoIcon } from 'Assets/svg/infoIcon';
 import WarningIcon from 'Assets/svg/warningIcon';
 
 import { strings } from 'Constants/strings';
 
-import { DummyCallout, VoucherCallout } from '../vouchers/voucher/styles';
-
 const CalloutBanner = ({
-	// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
 	type,
 	availableSlotsLink = '',
 	bookingAdvanceHour = '',
 	slotSubmissionLink = '',
-}) => {
+	currentLangDisplayName,
+	onPrimaryCtaClick,
+	isSwitchedToOriginalLang,
+}: CalloutBannerProps) => {
+	const handleMachineTranslatedPrimaryCTAClick = () => {
+		onPrimaryCtaClick?.();
+	};
+
+	const getCTAText = () => {
+		if (isSwitchedToOriginalLang) {
+			return strings.formatString(
+				strings.PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED,
+				currentLangDisplayName,
+			);
+		} else {
+			return strings.PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL;
+		}
+	};
+
 	switch (type) {
-		case 'isDummy':
+		case CalloutBannerTypes.isDummy:
 			return (
 				<DummyCallout>
 					<WarningIcon />
 					<LP>{strings.VOUCHER.DUMMY_CALLOUT_COPY}</LP>
 				</DummyCallout>
 			);
-		case 'isEscortedEntry':
+		case CalloutBannerTypes.isEscortedEntry:
 			return (
 				<VoucherCallout>
 					<div className='icon-container'>
@@ -38,7 +63,7 @@ const CalloutBanner = ({
 					</LP>
 				</VoucherCallout>
 			);
-		case 'isTicketExchange':
+		case CalloutBannerTypes.isTicketExchange:
 			return (
 				<VoucherCallout>
 					<div className='icon-container'>
@@ -52,7 +77,7 @@ const CalloutBanner = ({
 					</LP>
 				</VoucherCallout>
 			);
-		case 'isPseudoOpenDated':
+		case CalloutBannerTypes.isPseudoOpenDated:
 			return (
 				<VoucherCallout>
 					<div className='icon-container'>
@@ -131,8 +156,27 @@ const CalloutBanner = ({
 					)}
 				</VoucherCallout>
 			);
+		case CalloutBannerTypes.isMachineTranslatedContent:
+			return (
+				<MachineTranslatedContentCallout>
+					<TranslateIcon className='icon-container' />
+					<div className='text-container'>
+						<LP className='text'>
+							{isSwitchedToOriginalLang
+								? strings.PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL
+								: strings.PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED}
+						</LP>
+						<LP
+							className='cta'
+							onClick={handleMachineTranslatedPrimaryCTAClick}
+						>
+							{getCTAText()}
+						</LP>
+					</div>
+				</MachineTranslatedContentCallout>
+			);
 		default:
-			return;
+			return <></>;
 	}
 };
 

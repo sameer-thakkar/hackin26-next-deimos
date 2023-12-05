@@ -802,3 +802,11 @@ export const getMembershipDetailsFromReduxStore = (state: any) => {
 
 	return membershipDetails;
 };
+
+export const getLocalizedContentLanguageCode = (state: any) => {
+	const {
+		languageStore: { localizedContentLanguageCode },
+	} = state;
+
+	return localizedContentLanguageCode;
+};

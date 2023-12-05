@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -16,6 +16,7 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
+import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/htmlSection';
@@ -24,6 +25,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
+import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import Summary from 'Components/common/summary';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import VariantCardList from 'Components/common/variantCardList';
@@ -113,8 +115,15 @@ const CashbackSwipesheet = dynamic(
 	() => import('Components/mobile/cashbackSwipesheet'),
 	{ ssr: false },
 );
+const CalloutBanner = dynamic(
+	import(
+		/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
+	),
+);
 
-const ProductPageWrapper = styled.div`
+const ProductPageWrapper = styled.div<{
+	$hasMachineTranslatedContent?: boolean;
+}>`
 	position: relative;
 	width: 100%;
 	margin: auto;
@@ -127,7 +136,11 @@ const ProductPageWrapper = styled.div`
 
 	#short-summary-section {
 		padding-bottom: 2.4rem;
-		border-bottom: 1px solid ${colors.GREY.E2};
+		${({ $hasMachineTranslatedContent }) =>
+			!$hasMachineTranslatedContent &&
+			css`
+				border-bottom: 1px solid ${colors.GREY.E2};
+			`}
 	}
 
 	.bread-crumb-container {
@@ -241,10 +254,12 @@ const FeedSectionHeader = styled.div`
 		display: flex;
 		justify-content: center;
 		align-items: center;
+
 		.view-all-link-text {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		}
+
 		svg {
 			margin-left: 0.4em;
 			width: 1.2em;
@@ -425,6 +440,9 @@ class ProductPageElements extends ProductPageBase {
 		showMoreReviewsClickCount: 0,
 		showAppOnlyPopup: false,
 		isRedesignedExperiment: false,
+		isSwitchedToOriginalLang: false,
+		isContentTranslating: false,
+		showMachineTranslatedCalloutBanner: false,
 	};
 
 	componentDidMount() {
@@ -435,6 +453,7 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
 
@@ -829,6 +848,7 @@ class ProductPageElements extends ProductPageBase {
 
 		return isInWebviewMode;
 	};
+
 	render() {
 		const {
 			product,
@@ -854,6 +874,7 @@ class ProductPageElements extends ProductPageBase {
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
 			inventoryData,
+			langDisplayName,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -863,6 +884,8 @@ class ProductPageElements extends ProductPageBase {
 			overlayFooter,
 			showLoaderView,
 			nextStepCTAClicked,
+			isSwitchedToOriginalLang,
+			showMachineTranslatedCalloutBanner,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -926,7 +949,12 @@ class ProductPageElements extends ProductPageBase {
 			!!ratingsCount && !!averageRating && showRatings;
 
 		return (
-			<ProductPageWrapper key='content-page'>
+			<ProductPageWrapper
+				$hasMachineTranslatedContent={
+					showMachineTranslatedCalloutBanner
+				}
+				key='content-page'
+			>
 				<HelmetUtilities {...helmetFunctions} />
 
 				<Conditional if={imageUploads.length > 0}>
@@ -986,340 +1014,375 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						cookies={cookies}
 					/>
-
-					<Conditional if={shortSummary}>
-						<HtmlSection
-							// @ts-expect-error TS(2322): Type '{ id: string; htmlContent: any; disableTrans... Remove this comment to see the full error message
-							id='short-summary-section'
-							htmlContent={shortSummary}
-							disableTranslate={disableTranslate}
-						/>
+					<Conditional if={this.state.isContentTranslating}>
+						<ProductPageContentSkeleton />
 					</Conditional>
+					<Conditional if={!this.state.isContentTranslating}>
+						<Conditional if={shortSummary}>
+							<HtmlSection
+								// @ts-expect-error TS(2322): Type '{ id: string; htmlContent: any; disableTrans... Remove this comment to see the full error message
+								id='short-summary-section'
+								htmlContent={shortSummary}
+								disableTranslate={disableTranslate}
+							/>
+						</Conditional>
 
-					<Conditional if={isMultiVariantComboProduct(product)}>
-						<VariantListHeading
-							// @ts-expect-error TS(2769): No overload matches this call.
-							ref={this.variantSection}
-							className='variant-selection-heading'
-						>
-							{strings.SELECT_TICKET_TYPE}
-						</VariantListHeading>
-						<VariantCardList
-							variants={variants}
-							selectVariant={selectedVariantId => {
-								this.trackVariantSelection({
-									id,
-									variantId: selectedVariantId,
-								});
-								setBookingVariantId(
-									{
+						<Conditional if={isMultiVariantComboProduct(product)}>
+							<VariantListHeading
+								// @ts-expect-error TS(2769): No overload matches this call.
+								ref={this.variantSection}
+								className='variant-selection-heading'
+							>
+								{strings.SELECT_TICKET_TYPE}
+							</VariantListHeading>
+							<VariantCardList
+								variants={variants}
+								selectVariant={selectedVariantId => {
+									this.trackVariantSelection({
 										id,
 										variantId: selectedVariantId,
-									},
-									false,
-								);
-							}}
-							// @ts-expect-error TS(2322): Type '{ variants: any; selectVariant: (selectedVar... Remove this comment to see the full error message
-							selectedVariantId={variantId}
-						/>
-					</Conditional>
+									});
+									setBookingVariantId(
+										{
+											id,
+											variantId: selectedVariantId,
+										},
+										false,
+									);
+								}}
+								// @ts-expect-error TS(2322): Type '{ variants: any; selectVariant: (selectedVar... Remove this comment to see the full error message
+								selectedVariantId={variantId}
+							/>
+						</Conditional>
 
-					<Conditional
-						if={vendorSanitaryInfo && vendorSanitaryImages}
-					>
-						<Alert
-							info={vendorSanitaryInfo}
-							images={vendorSanitaryImages}
-						/>
-					</Conditional>
+						<Conditional
+							if={vendorSanitaryInfo && vendorSanitaryImages}
+						>
+							<Alert
+								info={vendorSanitaryInfo}
+								images={vendorSanitaryImages}
+							/>
+						</Conditional>
 
-					<Conditional if={highlights}>
-						<AccordionContentSection
-							heading={strings.PP_HEADING_HIGHLIGHTS}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS}
-							htmlContent={highlights}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-							isAccordionPanelOpen
-						/>
-					</Conditional>
-
-					<Conditional if={inclusions}>
-						<AccordionContentSection
-							heading={strings.PP_HEADING_INCLUSIONS}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_INCLUSIONS}
-							htmlContent={inclusions}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-							isAccordionPanelOpen
-						/>
-					</Conditional>
-
-					<Conditional if={exclusions}>
-						<AccordionContentSection
-							heading={strings.PP_HEADING_EXCLUSIONS}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_EXCLUSIONS}
-							htmlContent={exclusions}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-							isAccordionPanelOpen
-						/>
-					</Conditional>
-					<Conditional if={!highlights && summary}>
-						<Summary
-							content={summary}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
-							disableTranslate={disableTranslate}
-							sectionMaxHeights={150}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-							isAccordionPanelOpen
-						/>
-					</Conditional>
-
-					<Conditional if={cancellationPolicyContent}>
-						<AccordionContentSection
-							sectionLabel={
-								PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
-							}
-							htmlContent={cancellationPolicyContent}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional
-						if={
-							shouldShowRatings &&
-							topUserReviews &&
-							topUserReviews.length > 0
-						}
-					>
-						<div id='reviews-section'>
+						<Conditional if={highlights}>
+							<Conditional
+								if={showMachineTranslatedCalloutBanner}
+							>
+								<CalloutBanner
+									type={
+										CalloutBannerTypes.isMachineTranslatedContent
+									}
+									isSwitchedToOriginalLang={
+										isSwitchedToOriginalLang
+									}
+									currentLangDisplayName={langDisplayName}
+									onPrimaryCtaClick={
+										this
+											.handleMachineTranslatedCalloutPrimaryCTAClick
+									}
+								/>
+							</Conditional>
 							<AccordionContentSection
-								heading={
-									strings.PPRS_RATINGS_AND_REVIEWS +
-									` (${kFormattedRatingsCount})`
-								}
+								heading={strings.PP_HEADING_HIGHLIGHTS}
 								sectionLabel={
-									PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+									PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
 								}
+								htmlContent={highlights}
+								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
 								isAccordionPanelOpen
-							>
-								<ReviewSection
-									onShowMoreClick={this.showReviewsOverlay}
-									userReviews={topUserReviews}
-									averageRating={averageRating}
-									collapsed={true}
-									reviewsCount={reviewsCount}
-									ratingsCount={ratingsCount}
-									ratingsSplit={ratingsSplit}
-									product={product}
-									trackShowMoreReviewsClicks={
-										this.trackShowMoreReviewsClicks
-									}
-									currentLanguage={this.props.lang}
-								/>
-							</AccordionContentSection>
-						</div>
-					</Conditional>
-
-					<Conditional if={ticketValidityContent}>
-						<AccordionContentSection
-							sectionLabel={
-								PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
-							}
-							// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
-							htmlContent={ticketValidityContent}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional if={highlights && summary}>
-						<Summary
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
-							content={summary}
-							disableTranslate={disableTranslate}
-							sectionMaxHeights={150}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional if={showOpSchedule}>
-						<AccordionContentSection
-							sectionLabel={PRODUCT_PAGE.PP_OPERATING_HOURS}
-							heading={strings.OPERATING_HOURS}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						>
-							{poiInfo?.map((poiData: any, index: number) => (
-								<OperatingHoursTable
-									data={poiData}
-									key={poiData.id + index}
-									lang={lang}
-								/>
-							))}
-						</AccordionContentSection>
-					</Conditional>
-
-					<Conditional if={faq}>
-						<AccordionContentSection
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
-							htmlContent={faq}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional if={ticketInfo}>
-						<AccordionContentSection
-							heading={strings.PP_HEADING_MY_TICKETS}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_MY_TICKETS}
-							htmlContent={ticketInfo}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					{this.showAddress()}
-
-					<Conditional if={additionalInfo}>
-						<AccordionContentSection
-							heading={strings.PP_HEADING_ADD_INFO}
-							sectionLabel={PRODUCT_PAGE.PP_HEADING_ADD_INFO}
-							htmlContent={additionalInfo}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional if={adhoc}>
-						<AccordionContentSection
-							htmlContent={adhoc}
-							disableTranslate={disableTranslate}
-							trackSectionViews={this.trackSectionViews}
-							trackSectionClick={this.trackSectionInteraction}
-						/>
-					</Conditional>
-
-					<Conditional if={!this.isInWebviewMode()}>
-						<MissingAnyInfo
-							product={product}
-							onMissingInfoClick={this.trackMissingInformation}
-						/>
-					</Conditional>
-
-					<Conditional if={similarProductIds?.length > 0}>
-						<FeedSectionContainer
-							// @ts-expect-error TS(2769): No overload matches this call.
-							isInWebviewMode={this.isInWebviewMode()}
-						>
-							<FeedSectionHeader>
-								<FeedSectionTitle>
-									{strings.SIMILAR_EXPERIENCES}
-								</FeedSectionTitle>
-							</FeedSectionHeader>
-							<ProductPageCardGrid
-								// @ts-expect-error TS(2769): No overload matches this call.
-								productIds={similarProductIds}
-								showCityName={false}
-								showMoreText=''
-								showMoreLink=''
-								shoeMoreLinkHref=''
-								horizontal={true}
-								parentIdenfitier={createSanitisedIdentifer(
-									strings.SIMILAR_EXPERIENCES,
-								)}
-							/>
-						</FeedSectionContainer>
-					</Conditional>
-
-					<Conditional if={showTopAttractions}>
-						<FeedSectionContainer
-							// @ts-expect-error TS(2769): No overload matches this call.
-							isInWebviewMode={this.isInWebviewMode()}
-						>
-							<FeedSectionHeader>
-								<FeedSectionTitle>
-									{strings.formatString(
-										strings.TOP_ATTRACTION.CITY,
-										cityDisplayName,
-									)}
-								</FeedSectionTitle>
-								<Link
-									href={getAllPlacesToVisitURL({
-										lang,
-										cityCode,
-									})}
-									passHref
-								>
-									<a
-										className='view-all-link'
-										rel='noopener noreferrer'
-									>
-										<div className='view-all-link-container'>
-											<LSpan className='view-all-link-text'>
-												{strings.CMN_SEE_ALL}
-											</LSpan>
-											<ChevronRight />
-										</div>
-									</a>
-								</Link>
-							</FeedSectionHeader>
-							<TopAttractionCarousel
-								lang={lang}
-								cityCode={cityCode}
-								currentCollectionId={primaryCollectionId}
-								showPrice={false}
-							/>
-						</FeedSectionContainer>
-					</Conditional>
-
-					<Conditional if={!this.isInWebviewMode()}>
-						<Conditional
-							if={categoriesAndSubCategoriesInfo?.length}
-						>
-							<ThingsToDoSection
-								cityDisplayName={cityDisplayName}
-								cityCode={cityCode}
-								lang={lang}
-								primaryCategory={primaryCategoryId}
-								isOnExperiencePage
-								isMobile
 							/>
 						</Conditional>
+
+						<Conditional if={inclusions}>
+							<AccordionContentSection
+								heading={strings.PP_HEADING_INCLUSIONS}
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_INCLUSIONS
+								}
+								htmlContent={inclusions}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
+							/>
+						</Conditional>
+
+						<Conditional if={exclusions}>
+							<AccordionContentSection
+								heading={strings.PP_HEADING_EXCLUSIONS}
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
+								}
+								htmlContent={exclusions}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
+							/>
+						</Conditional>
+						<Conditional if={!highlights && summary}>
+							<Summary
+								content={summary}
+								sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
+								disableTranslate={disableTranslate}
+								sectionMaxHeights={150}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
+							/>
+						</Conditional>
+
+						<Conditional if={cancellationPolicyContent}>
+							<AccordionContentSection
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
+								}
+								htmlContent={cancellationPolicyContent}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional
+							if={
+								shouldShowRatings &&
+								topUserReviews &&
+								topUserReviews.length > 0
+							}
+						>
+							<div id='reviews-section'>
+								<AccordionContentSection
+									heading={
+										strings.PPRS_RATINGS_AND_REVIEWS +
+										` (${kFormattedRatingsCount})`
+									}
+									sectionLabel={
+										PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+									}
+									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
+									isAccordionPanelOpen
+								>
+									<ReviewSection
+										onShowMoreClick={
+											this.showReviewsOverlay
+										}
+										userReviews={topUserReviews}
+										averageRating={averageRating}
+										collapsed={true}
+										reviewsCount={reviewsCount}
+										ratingsCount={ratingsCount}
+										ratingsSplit={ratingsSplit}
+										product={product}
+										trackShowMoreReviewsClicks={
+											this.trackShowMoreReviewsClicks
+										}
+										currentLanguage={this.props.lang}
+									/>
+								</AccordionContentSection>
+							</div>
+						</Conditional>
+
+						<Conditional if={ticketValidityContent}>
+							<AccordionContentSection
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
+								}
+								// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
+								htmlContent={ticketValidityContent}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional if={highlights && summary}>
+							<Summary
+								sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
+								content={summary}
+								disableTranslate={disableTranslate}
+								sectionMaxHeights={150}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional if={showOpSchedule}>
+							<AccordionContentSection
+								sectionLabel={PRODUCT_PAGE.PP_OPERATING_HOURS}
+								heading={strings.OPERATING_HOURS}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							>
+								{poiInfo?.map((poiData: any, index: number) => (
+									<OperatingHoursTable
+										data={poiData}
+										key={poiData.id + index}
+										lang={lang}
+									/>
+								))}
+							</AccordionContentSection>
+						</Conditional>
+
+						<Conditional if={faq}>
+							<AccordionContentSection
+								sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
+								htmlContent={faq}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional if={ticketInfo}>
+							<AccordionContentSection
+								heading={strings.PP_HEADING_MY_TICKETS}
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_MY_TICKETS
+								}
+								htmlContent={ticketInfo}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						{this.showAddress()}
+
+						<Conditional if={additionalInfo}>
+							<AccordionContentSection
+								heading={strings.PP_HEADING_ADD_INFO}
+								sectionLabel={PRODUCT_PAGE.PP_HEADING_ADD_INFO}
+								htmlContent={additionalInfo}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional if={adhoc}>
+							<AccordionContentSection
+								htmlContent={adhoc}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
+						</Conditional>
+
+						<Conditional if={!this.isInWebviewMode()}>
+							<MissingAnyInfo
+								product={product}
+								onMissingInfoClick={
+									this.trackMissingInformation
+								}
+							/>
+						</Conditional>
+
+						<Conditional if={similarProductIds?.length > 0}>
+							<FeedSectionContainer
+								// @ts-expect-error TS(2769): No overload matches this call.
+								isInWebviewMode={this.isInWebviewMode()}
+							>
+								<FeedSectionHeader>
+									<FeedSectionTitle>
+										{strings.SIMILAR_EXPERIENCES}
+									</FeedSectionTitle>
+								</FeedSectionHeader>
+								<ProductPageCardGrid
+									// @ts-expect-error TS(2769): No overload matches this call.
+									productIds={similarProductIds}
+									showCityName={false}
+									showMoreText=''
+									showMoreLink=''
+									shoeMoreLinkHref=''
+									horizontal={true}
+									parentIdenfitier={createSanitisedIdentifer(
+										strings.SIMILAR_EXPERIENCES,
+									)}
+								/>
+							</FeedSectionContainer>
+						</Conditional>
+
+						<Conditional if={showTopAttractions}>
+							<FeedSectionContainer
+								// @ts-expect-error TS(2769): No overload matches this call.
+								isInWebviewMode={this.isInWebviewMode()}
+							>
+								<FeedSectionHeader>
+									<FeedSectionTitle>
+										{strings.formatString(
+											strings.TOP_ATTRACTION.CITY,
+											cityDisplayName,
+										)}
+									</FeedSectionTitle>
+									<Link
+										href={getAllPlacesToVisitURL({
+											lang,
+											cityCode,
+										})}
+										passHref
+									>
+										<a
+											className='view-all-link'
+											rel='noopener noreferrer'
+										>
+											<div className='view-all-link-container'>
+												<LSpan className='view-all-link-text'>
+													{strings.CMN_SEE_ALL}
+												</LSpan>
+												<ChevronRight />
+											</div>
+										</a>
+									</Link>
+								</FeedSectionHeader>
+								<TopAttractionCarousel
+									lang={lang}
+									cityCode={cityCode}
+									currentCollectionId={primaryCollectionId}
+									showPrice={false}
+								/>
+							</FeedSectionContainer>
+						</Conditional>
+
+						<Conditional if={!this.isInWebviewMode()}>
+							<Conditional
+								if={categoriesAndSubCategoriesInfo?.length}
+							>
+								<ThingsToDoSection
+									cityDisplayName={cityDisplayName}
+									cityCode={cityCode}
+									lang={lang}
+									primaryCategory={primaryCategoryId}
+									isOnExperiencePage
+									isMobile
+								/>
+							</Conditional>
+						</Conditional>
+						<FeedSectionContainer
+							// @ts-expect-error TS(2769): No overload matches this call.
+							isInWebviewMode={this.isInWebviewMode()}
+						>
+							<FeedSectionHeader>
+								<FeedSectionTitle>
+									{strings.NEARBY_CITIES_TO_EXPLORE}
+								</FeedSectionTitle>
+							</FeedSectionHeader>
+							<HorizontalCityCardList
+								paramLang={lang}
+								cityCodes={nearByCityCodes}
+								citiesMap={citiesMap}
+								isNearbyCities
+								showViewAll
+								showChevron
+							/>
+						</FeedSectionContainer>
 					</Conditional>
-					<FeedSectionContainer
-						// @ts-expect-error TS(2769): No overload matches this call.
-						isInWebviewMode={this.isInWebviewMode()}
-					>
-						<FeedSectionHeader>
-							<FeedSectionTitle>
-								{strings.NEARBY_CITIES_TO_EXPLORE}
-							</FeedSectionTitle>
-						</FeedSectionHeader>
-						<HorizontalCityCardList
-							paramLang={lang}
-							cityCodes={nearByCityCodes}
-							citiesMap={citiesMap}
-							isNearbyCities
-							showViewAll
-							showChevron
-						/>
-					</FeedSectionContainer>
 				</ProductWrapper>
 
 				<Conditional if={!this.isInWebviewMode()}>

@@ -1,10 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import { sendVariableToDataLayer } from 'Utils/analytics';
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
@@ -14,6 +15,8 @@ import {
 	getCollectionCardIdsByCityCode,
 	getCurrentPage,
 	getHost,
+	getLanguages,
+	getLocalizedContentLanguageCode,
 	getNearByCityCodes,
 	getSandboxID,
 	getSelectedVariantId,
@@ -30,11 +33,13 @@ import {
 	setBookingStage,
 	setBookingVariantId,
 } from 'Actions/booking';
+import { changeLocalizedContentLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
 
 type ProductPageElementsProps = {
 	citiesMap?: any;
@@ -45,6 +50,7 @@ type ProductPageElementsProps = {
 	topReviews?: any;
 	id?: string;
 	lang?: string;
+	langDisplayName?: string;
 	params?: any;
 	location?: any;
 	user?: any;
@@ -59,6 +65,7 @@ type ProductPageElementsProps = {
 	setBookingStage: (...args: any[]) => any;
 	changeCity: (...args: any[]) => any;
 	setBookingVariantId: (...args: any[]) => any;
+	changeLocalizedContentLanguage: (payload: { lang: string }) => void;
 	host: string;
 	variantId?: number;
 	countryCode?: string;
@@ -152,6 +159,73 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		const { product } = this.props;
 		document.title = getProductPageTitle(product) || document.title;
 	};
+
+	setMachineTranslateCalloutBannerVisibility = () => {
+		const { product } = this.props;
+		this.setState((prevState: any) => ({
+			...prevState,
+			showMachineTranslatedCalloutBanner:
+				product.contentMachineTranslated,
+		}));
+	};
+
+	handleMachineTranslatedCalloutPrimaryCTAClick = async () => {
+		const {
+			fetchProduct,
+			id,
+			lang: selectedLang,
+			product,
+			currentCityCode,
+			changeLocalizedContentLanguage,
+		} = this.props;
+		const productPrimaryCityCode = product.city.code;
+
+		const secondaryCity =
+			currentCityCode !== productPrimaryCityCode ? currentCityCode : '';
+		const lang = (this.state as any).isSwitchedToOriginalLang
+			? selectedLang!
+			: 'en';
+		this.setState((prevState: any) => ({
+			...prevState,
+			isContentTranslating: true,
+		}));
+		const [localizedStrings] = await Promise.all([
+			getLocalizationLabels({ lang }),
+			fetchProduct({
+				id,
+				lang,
+				secondaryCity,
+				isTranslationRequest: lang === 'en',
+			}),
+		]);
+		if (localizedStrings) {
+			strings.setContent({ default: localizedStrings });
+			changeLocalizedContentLanguage({ lang });
+			this.trackContentTranslationToggle(
+				!(this.state as any).isSwitchedToOriginalLang,
+			);
+			this.setState((prevState: any) => ({
+				...prevState,
+				isSwitchedToOriginalLang: !prevState.isSwitchedToOriginalLang,
+				isContentTranslating: false,
+			}));
+		}
+	};
+
+	trackContentTranslationToggle = (isSwitchedToOriginalLang: boolean) => {
+		const { product, lang } = this.props;
+		trackEvent({
+			eventName:
+				ANALYTICS_EVENTS.EXPERIENCE_PAGE.TRANSLATE_CONTENT_LINK_CLICKED,
+			Action: isSwitchedToOriginalLang
+				? 'View Original'
+				: 'Translate Content',
+			[ANALYTICS_PROPERTIES.EXPERIENCE_ID]: product.id,
+			[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+			[ANALYTICS_PROPERTIES.ENTITY_ID]: product.id,
+			[ANALYTICS_PROPERTIES.CONTENT_TYPE]: 'Experience',
+		});
+	};
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
@@ -175,16 +249,24 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			primaryCategory,
 		},
 	);
+	const languages = getLanguages(state);
+	const langDisplayName = languages.find(
+		(language: any) => language.code === lang,
+	)?.name;
 	const isBot = checkIfBot(state);
+	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
+	const productStoreKey =
+		lang === localizedContentLanguageCode ? 'byId' : 'byIdInEnglish';
 
 	return {
 		id,
 		query,
 		lang,
+		langDisplayName,
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
-		product: state?.productStore?.byId?.[String(id)],
+		product: state?.productStore?.[productStoreKey]?.[String(id)],
 		inventoryData: getCalendarInventories(state, id),
 		reviews: getReviewsFromStore(state?.reviewStore, id),
 		user: getUser(state),
@@ -211,6 +293,7 @@ const mapDispatchToProps = {
 	fetchCalendarInventories: fetchCalendarInventories,
 	setBookingStage: setBookingStage,
 	setBookingVariantId: setBookingVariantId,
+	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);

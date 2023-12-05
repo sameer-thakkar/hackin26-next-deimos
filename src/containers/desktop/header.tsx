@@ -50,6 +50,7 @@ import {
 	getFetchingStatus,
 	getHost,
 	getLanguages,
+	getLocalizedContentLanguageCode,
 	getUser,
 	getUserLandingUrl,
 	isBot,
@@ -90,12 +91,12 @@ const CategoriesDropdownInformation = dynamic(
 );
 
 const OverflowAnimation = keyframes`
-	0% {
-		overflow: hidden;
-	}
-	100% {
-		overflow: visible;
-	}
+  0% {
+    overflow: hidden;
+  }
+  100% {
+    overflow: visible;
+  }
 `;
 
 const transparentBgGradient = `
@@ -1128,12 +1129,15 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { query } = location;
 	const { lang: paramLang } = query;
 	const user = getUser(state);
+	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
+
 	return {
 		currentCityCode,
 		user,
 		query,
 		paramLang,
 		location,
+		localizedContentLanguageCode,
 		currentPage: getCurrentPage(state),
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),

@@ -7,6 +7,15 @@ export const requestProducts = ({ productIds }: any) => ({
 	type: ActionTypes.REQUEST_PRODUCTS,
 });
 
+export const requestTranslatedProductContent = ({
+	productId,
+}: {
+	productId: string;
+}) => ({
+	productId,
+	type: ActionTypes.REQUEST_TRANSLATED_PRODUCT_CONTENT,
+});
+
 // @ts-expect-error TS(7031): Binding element 'productCards' implicitly has an '... Remove this comment to see the full error message
 export const receiveProducts = ({ productCards }) => ({
 	productCards,
@@ -23,6 +32,18 @@ export const receiveProduct = ({ productJson, url }: any) => ({
 	productJson,
 	url,
 	type: ActionTypes.RECEIVE_PRODUCT,
+});
+
+export const receiveTranslatedProductContent = ({
+	productJson,
+	url,
+}: {
+	productJson: any;
+	url: string;
+}) => ({
+	productJson,
+	url,
+	type: ActionTypes.RECEIVE_PRODUCT_CONTENT_TRANSLATED,
 });
 
 export const requestProductList = ({ cityCode, params }: any) => ({

@@ -292,7 +292,11 @@ class AppElements extends App<Props> {
 
 	componentMountedRouteStartHandler = (
 		_url: string,
-		{ shallow }: { shallow: boolean },
+		{
+			shallow,
+		}: {
+			shallow: boolean;
+		},
 	) => {
 		if (!shallow) {
 			window.scrollTo({

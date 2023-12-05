@@ -157,7 +157,14 @@ export const IT = {
 	PP_HEADING_WHERE: 'Dove?',
 	PP_LABEL_VIEW_GMAP: 'Visualizza su Google Maps',
 	PP_TRENDING: 'Ultime Tendenze',
-
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Alcune parti di questa pagina sono tradotte automaticamente.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'Il contenuto di questa pagina è in lingua originale.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		"Guarda l'originale in inglese",
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Vedi il contenuto tradotto in {0}',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Scopri di più',
 
