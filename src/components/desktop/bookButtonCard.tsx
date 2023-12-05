@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import classNames from 'classnames';
 import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
@@ -90,6 +91,11 @@ const BookNowCard = styled.div<{ $isRedesigned?: boolean }>`
 			.date-selection-button {
 				cursor: not-allowed;
 			}
+		}
+
+		&.is-redesigned {
+			height: 4.8rem;
+			border-radius: 0.8rem;
 		}
 
 		.date-selection-button {
@@ -255,7 +261,7 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	getDateSelector = () => {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, isRedesignedExperiment } = this.props;
 		let dateSelected,
 			isDisabled = false;
 
@@ -277,9 +283,10 @@ class BookButtonCardElements extends React.Component<
 		};
 		return (
 			<div
-				className={`date-selection-wrapper ${
-					isDisabled ? 'is-disabled' : ''
-				}`}
+				className={classNames('date-selection-wrapper', {
+					'is-disabled': isDisabled,
+					'is-redesigned': isRedesignedExperiment,
+				})}
 				onClick={!isDisabled ? this.onClickDateSelector : () => {}}
 				onKeyDown={handleKeyPress}
 				role='button'
@@ -363,8 +370,7 @@ class BookButtonCardElements extends React.Component<
 									BOOKING_FLOW_TYPE.AIRPORT_TRANSFER &&
 								isInventoryAvailable &&
 								!hasComboVariants(product) &&
-								!isTourGroupOpenDated(product) &&
-								!isRedesignedExperiment
+								!isTourGroupOpenDated(product)
 							}
 						>
 							{this.getDateSelector()}

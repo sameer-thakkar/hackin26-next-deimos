@@ -37,10 +37,15 @@ const MediaContainer = styled.div`
 
 const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
 	.banner-media {
+		transition: filter 0.3s;
 		height: 100% !important;
 		border-radius: 1.2rem 0 0 1.2rem;
 		${({ $isVideo }) =>
-			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: cover'};
+			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: inherit'};
+	}
+
+	img:hover {
+		filter: brightness(80%) !important;
 	}
 
 	.plyr__controls {
@@ -48,6 +53,10 @@ const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
 		.plyr__menu {
 			flex: 0;
 		}
+	}
+
+	.plyr__poster {
+		background-size: cover;
 	}
 `;
 

@@ -27,6 +27,7 @@ const ExperienceCategoryWrapper = styled.div`
 	.vertical-divider {
 		border-left: 0.1rem solid ${colors.GREY['9F']};
 		height: 1.2rem;
+		margin-top: 0.4rem;
 	}
 `;
 const ProductRating = styled.button`
