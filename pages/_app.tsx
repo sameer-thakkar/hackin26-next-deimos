@@ -59,6 +59,7 @@ import {
 	isServer as isServerfromEnvUtils,
 } from 'Utils/envUtils';
 import { waitForEventWithTimeout } from 'Utils/eventUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
@@ -343,7 +344,7 @@ class AppElements extends App<Props> {
 		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
 		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { store, lang, isCookieBannerShown } = this.props;
+		const { store, lang, isCookieBannerShown, experiments } = this.props;
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		store.dispatch(fetchUserGeoLocation());
@@ -364,6 +365,10 @@ class AppElements extends App<Props> {
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 			this.onHSIDReady({ hsid: cookieHSID });
+			// experiments getting resolved on server so tagging them here for sentry
+			(experiments || []).forEach((experiment: string) => {
+				getABTestingVariantBySandboxId(experiment, cookieHSID, true);
+			});
 		}
 
 		if (experimentOverride && typeof experimentOverride === 'string') {
@@ -1168,6 +1173,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		},
 	);
 
+	const experiments = pageProps?.experiments ?? [];
+
 	initGlobalLocale({ lang, cookies });
 
 	//Redirects for evanevans.headout.com and other affiliate specific sub-domains
@@ -1211,6 +1218,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		isCriticalEnabled: isCriticalEnabled,
 		isCookieBannerShown: cookieBanner !== 'false',
 		err: ctx.err,
+		experiments,
 	};
 };
 

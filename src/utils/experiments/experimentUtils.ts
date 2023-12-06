@@ -1,9 +1,28 @@
+import { setTag as setSentryTag } from '@sentry/nextjs';
+
 import { trackEvent } from 'Utils/analytics';
+import { isServer } from 'Utils/envUtils';
 import { error } from 'Utils/logUtils';
 import UniqueId from 'Utils/uniqueId';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENTS } from 'Constants/experiments';
+
+const tagExperimentForSentry = (experiment: any, variant: string) => {
+	const [experimentTreatment, experimentControl] = experiment.bucketWeight;
+	const isFullyResolvedBucket =
+		(experimentTreatment === 100 && experimentControl === 0) ||
+		(experimentTreatment === 0 && experimentControl === 100);
+
+	// To establish an experiment that is resolved by a server function, we should track it using a server prop and subsequently tag it on the client side
+	if (
+		!isServer() &&
+		typeof window !== 'undefined' &&
+		!isFullyResolvedBucket
+	) {
+		setSentryTag(experiment.experimentName, variant);
+	}
+};
 
 export const resolveBucket = (experiment: any, cookies: any) => {
 	const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
@@ -27,6 +46,9 @@ export const getABTestingVariant = (
 			'Experiment Name': (experiment as any).experimentName,
 			'Experiment Variant': variant,
 		});
+
+	tagExperimentForSentry(experiment, variant);
+
 	return variant;
 };
 
@@ -36,15 +58,18 @@ export const getABTestingVariantBySandboxId = (
 	noTrack = false,
 	additionalEventProps: any = {},
 ) => {
-	const experiment = EXPERIMENTS[EXPERIMENT_NAME];
+	const experiment: any = EXPERIMENTS[EXPERIMENT_NAME];
 	const variant: string = experiment.getBucket(new UniqueId(sandboxId));
 	if (!noTrack && sandboxId !== HSID_DEFAULT_VALUE)
 		trackEvent({
 			eventName: 'Experiment Viewed',
-			'Experiment Name': (experiment as any).experimentName,
+			'Experiment Name': experiment.experimentName,
 			'Experiment Variant': variant,
 			...additionalEventProps,
 		});
+
+	tagExperimentForSentry(experiment, variant);
+
 	return variant;
 };
 
