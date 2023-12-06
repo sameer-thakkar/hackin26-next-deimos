@@ -171,24 +171,27 @@ class TourSlotsList extends TourSlotsListBase {
 			const highlightedSlot = (this as any).sortedTourSlotsProps.find(
 				(props: any) => props.isHighlighted,
 			);
-			(this as any).highlightedSlot = highlightedSlot;
-			const index = (this as any).sortedTourSlotsProps.indexOf(
-				highlightedSlot,
-			);
-			this.scrollToSlot(index);
+			if (highlightedSlot) {
+				(this as any).highlightedSlot = highlightedSlot;
+				const index = (this as any).sortedTourSlotsProps.indexOf(
+					highlightedSlot,
+				);
+				this.scrollToSlot(index);
 
-			// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
-			const { id, product, mbName } = this.props;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
-				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
-				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
-				[ANALYTICS_PROPERTIES.SEAT.SECTION]:
-					highlightedSlot.tour.variantName,
-				[ANALYTICS_PROPERTIES.SEAT.PRICE]:
-					this.getPriceAnalytics(highlightedSlot),
-			});
+				// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
+				const { id, product, mbName } = this.props;
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+					[ANALYTICS_PROPERTIES.TGID]: Number(id),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+						getAnalyticsFlowType(product),
+					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+					[ANALYTICS_PROPERTIES.SEAT.SECTION]:
+						highlightedSlot.tour.variantName,
+					[ANALYTICS_PROPERTIES.SEAT.PRICE]:
+						this.getPriceAnalytics(highlightedSlot),
+				});
+			}
 		}
 	}
 

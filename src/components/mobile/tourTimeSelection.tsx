@@ -249,7 +249,6 @@ class TourTimeSelection extends TourTimeSelectionBase {
 							selectedTourId={highlightedTourId}
 							seatmapData={seatmapData}
 							onSvgClick={this.onSvgClick}
-							onSvgHover={this.onSvgHover}
 						/>
 					) : null}
 				</div>

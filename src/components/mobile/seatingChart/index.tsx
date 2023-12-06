@@ -158,14 +158,11 @@ export default class SeatingChart extends React.Component<
 		this.getLinearGradientOnHover(this.svgSeatingChartContainer);
 		const selectedTourId = this.props.selectedTourId;
 		const availableSeatsDiv = document.getElementById('availableSeats');
-		this.props.tourIds.map(tourId => {
+		this.props.tourIds.forEach(tourId => {
 			const selector = `.${this.props.className} .tour-id-${tourId}`;
 			const svgElements = document.querySelectorAll(selector);
 			for (let i = 0; i < svgElements.length; i++) {
 				const svgElement = svgElements[i];
-				svgElement.addEventListener('mouseenter', () =>
-					this.handleHover(tourId),
-				);
 				svgElement.addEventListener('click', () =>
 					this.handleClick(tourId),
 				);
@@ -191,7 +188,6 @@ export default class SeatingChart extends React.Component<
 					}
 				}
 			}
-			return false;
 		});
 	}
 
@@ -199,13 +195,6 @@ export default class SeatingChart extends React.Component<
 		const { onSvgClick } = this.props;
 		if (onSvgClick) {
 			onSvgClick(tourId);
-		}
-	};
-
-	handleHover = (tourId: any) => {
-		const { onSvgHover } = this.props;
-		if (onSvgHover) {
-			onSvgHover(tourId);
 		}
 	};
 
@@ -226,7 +215,6 @@ export default class SeatingChart extends React.Component<
 					className={`seating-chart-svg ${
 						this.props.className || ''
 					}`}
-					onMouseLeave={() => this.handleHover(0)}
 					ref={node => {
 						this.svgSeatingChartContainer = node;
 					}}
