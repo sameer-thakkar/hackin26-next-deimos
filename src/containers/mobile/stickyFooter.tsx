@@ -67,8 +67,8 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 			align-items: center;
 
 			.user-image {
-				width: 24px;
-				height: 24px;
+				width: 22px;
+				height: 22px;
 				border-radius: 50%;
 				overflow: hidden;
 				position: relative;
