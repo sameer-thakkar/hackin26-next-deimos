@@ -2081,6 +2081,11 @@ export const EN = {
 	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Discover all cities worldwide',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Discover top things to do worldwide',
+	SECTION: 'Section',
+	SELECTION_LABEL: 'The best seats together in this section',
+	SELECTION_LABEL_SINGULAR: 'The best seat available in this section',
+	CLICK_ON_SEATMAP: 'Tap below to view your seats',
+	TICKET: 'Ticket',
 	MEMBERSHIP_FAILURE_NUDGE: {
 		OOPS_TRY_AGAIN:
 			'Oops! There was an error while signing you in for our rewards program. Please try again.',

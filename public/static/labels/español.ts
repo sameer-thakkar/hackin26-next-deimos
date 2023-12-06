@@ -2073,4 +2073,9 @@ export const ES = {
 		LOADER_TEXT: 'No cierres ni actualices esta página.',
 	},
 	SELECT_GUESTS: 'Seleccionar participantes',
+	SECTION: 'Sección',
+	SELECTION_LABEL: 'Los mejores asientos juntos en esta sección',
+	SELECTION_LABEL_SINGULAR: 'El mejor asiento disponible en esta sección',
+	TICKET: 'Entrada',
+	CLICK_ON_SEATMAP: 'Toca para ver tus asientos',
 };

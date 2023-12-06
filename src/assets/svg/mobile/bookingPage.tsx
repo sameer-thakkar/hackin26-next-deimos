@@ -421,3 +421,32 @@ export const TrashCircle = (props: React.SVGProps<SVGSVGElement>) => (
 		/>
 	</svg>
 );
+
+export const SeatmapExpand = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='13'
+		height='12'
+		viewBox='0 0 13 12'
+		fill='none'
+	>
+		<path
+			d='M2.15971 9.88931L11.3755 2.30225'
+			stroke='#888888'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M8.55863 2.0508L11.3755 2.30257L11.1205 5.08336'
+			stroke='#888888'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M4.97684 10.1416L2.15993 9.88982L2.41497 7.10902'
+			stroke='#888888'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

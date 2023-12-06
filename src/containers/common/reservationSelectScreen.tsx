@@ -1,12 +1,13 @@
-import { createRef, useEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
-import { withRouter } from 'next/router';
+import { useRouter, withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import ReservationModal from 'Containers/desktop/lofiReservationConfirmationModal';
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import Accordion from 'Components/common/accordion';
@@ -28,6 +29,7 @@ import {
 } from 'Assets/svg/bookingPage';
 import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
 
+import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import {
 	trackEvent,
 	trackMwebDrawer,
@@ -44,6 +46,7 @@ import {
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { smoothScroll } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
@@ -60,8 +63,10 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	BROADWAY_ACCORDION,
 	BROADWAY_MAX_PAX,
+	BROADWAY_SEAT_SELECTION_VISUALIZATION,
 	BROADWAY_TIMER_DEFAULT,
 	CALENDAR_CONSTS,
 	ERROR_MESSAGES,
@@ -69,6 +74,7 @@ import {
 	RESERVATION_SESSION_STORAGE_KEY,
 	RIV_CHAIR_ANIMATION,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -214,7 +220,7 @@ const ModalCTASectionWrapper = styled.div<{
 			: ''}
 `;
 
-const ModalCTAWrapper = styled.div`
+export const ModalCTAWrapper = styled.div`
 	&:only-child {
 		width: 100%;
 		max-width: none;
@@ -226,7 +232,7 @@ const ModalCTAButtonWrapper = styled.div<{ marginBottom?: string }>`
 	margin-bottom: ${({ marginBottom }) => marginBottom};
 `;
 
-const ReleaseModalWrapper = styled.div`
+export const ReleaseModalWrapper = styled.div`
 	${({
 		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
 		isDesktop,
@@ -266,6 +272,7 @@ const BroadwaySelectPage = ({
 	isPriceFetchInProgress,
 	domainConfig,
 	isDesktop,
+	hsid,
 }: any) => {
 	const {
 		selectedDate,
@@ -300,6 +307,7 @@ const BroadwaySelectPage = ({
 	const [pageViewed, setPageViewed] = useState(false);
 	const [ctaEnabled, setCtaEnabled] = useState(false);
 	const [completeProgressBar, setCompleteProgressBar] = useState(false);
+	const showConfirmModalTransition = useRef(false);
 	const [displayModal, setDisplayModal] = useState<
 		boolean | 'loader' | 'confirmation' | 'soldout' | 'release' | 'timeout'
 	>(false);
@@ -310,6 +318,17 @@ const BroadwaySelectPage = ({
 	const seatmapSelectorRef = createRef();
 	const flowType = ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 	const mbName = domainConfig.name === 'Headout' ? null : domainConfig.name;
+	const showSeatmap = useMemo(
+		() =>
+			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
+			isDesktop &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
+				hsid,
+				true,
+			) === VARIANTS.TREATMENT,
+		[hsid, id, isDesktop],
+	);
 
 	if (!pageViewed) {
 		setPageViewed(true);
@@ -351,6 +370,7 @@ const BroadwaySelectPage = ({
 		linkElement.id = 'reserve-chair-animation';
 		document.head.appendChild(linkElement);
 	}, []);
+	useBodyScrollLock(Boolean(displayModal));
 
 	if (!booking || !pricing || isPriceFetchInProgress) return <PageLoader />;
 
@@ -396,6 +416,15 @@ const BroadwaySelectPage = ({
 			eventName: 'Select Page CTA Clicked',
 			Label: 'Confirm',
 		});
+		if (
+			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
+			isDesktop
+		) {
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
+				hsid,
+			);
+		}
 		setDisplayModal(prevModal => {
 			prevModal !== false &&
 				trackEvent({
@@ -434,6 +463,7 @@ const BroadwaySelectPage = ({
 					timerRef.current = setTimeout(() => {
 						timerRef.current = null;
 						setCompleteProgressBar(false);
+						showConfirmModalTransition.current = true;
 						setDisplayModal(prevModal => {
 							prevModal !== false &&
 								trackEvent({
@@ -444,7 +474,7 @@ const BroadwaySelectPage = ({
 								? 'confirmation'
 								: 'soldout';
 						});
-					}, 1000);
+					}, 1100);
 				}
 				reserveAPIfetchController.current = null;
 			});
@@ -955,6 +985,17 @@ const BroadwaySelectPage = ({
 			/>
 		</Accordion>
 	);
+	const onTimeOver = () => {
+		setDisplayModal(prevModal => {
+			prevModal !== false &&
+				trackEvent({
+					eventName: 'Select Page Drawer Closed',
+					'Drawer Type': prevModal,
+				});
+			return 'timeout';
+		});
+	};
+
 	const getModalMarkup = () => {
 		if (!displayModal) return null;
 		const savedSessions = JSON.parse(read('reservationSessions'));
@@ -963,10 +1004,10 @@ const BroadwaySelectPage = ({
 		const { selectionMap } = booking;
 		const defaultPaxType = getDefaultPaxType(pricing);
 		const selectedPax = selectionMap?.[defaultPaxType];
-		const selectedSeatsInfo = `${savedSessions?.[id]?.[
-			selectedVariantId
-		]?.seats?.map(({ row, seatNumbers }: any) =>
-			seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
+		const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
+		const selectedSeatsInfo = `${seatsObject?.map(
+			({ row, seatNumbers }: any) =>
+				seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
 		)}`;
 		switch (displayModal) {
 			case 'loader':
@@ -1052,9 +1093,8 @@ const BroadwaySelectPage = ({
 						}
 						addPadding
 						isDesktop={isDesktop}
-					></BookingDetailsBox>
+					/>
 				);
-
 				break;
 			case 'timeout':
 				trackEvent({
@@ -1247,33 +1287,43 @@ const BroadwaySelectPage = ({
 				);
 				break;
 		}
+		const expiryTime = new Date(
+			savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
+		);
+		if (showSeatmap && displayModal === 'confirmation') {
+			if (isDesktop)
+				return (
+					<ReservationModal
+						id={id}
+						showTransitionState={showConfirmModalTransition}
+						closeOverlay={onLayerClose}
+						seatNumbers={selectedSeatsInfo}
+						ctaContent={ctaContent}
+						onTimeOver={onTimeOver}
+						expiryTime={expiryTime}
+						seatsObject={seatsObject}
+					/>
+				);
+			// TODO: TO BE UNCOMMENTED WHEN TAKING MWEB LIVE
+			// setDisplayModal(false);
+			// router.push(
+			// 	`/book/${id}/${BOOKING_FLOW_STAGE.SELECT}/${
+			// 		BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS
+			// 	}?${window?.location?.href?.split('?')[1] ?? ''}`,
+			// );
+			// return;
+		}
 		return isDesktop ? (
 			<SlimModal
 				alertComponent={
 					displayModal === 'confirmation' ||
 					displayModal === 'release' ? (
 						<Timer
-							expiryTime={
-								new Date(
-									savedSessions?.[id][
-										selectedVariantId
-									]?.reserveSessionExpiry,
-								)
-							}
-							// @ts-expect-error TS(2322): Type '{ expiryTime: Date; duration: number; text: ... Remove this comment to see the full error message
+							// @ts-expect-error
 							duration={BROADWAY_TIMER_DEFAULT}
 							text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
-							onTimeOver={() => {
-								setDisplayModal(prevModal => {
-									prevModal !== false &&
-										trackEvent({
-											eventName:
-												'Select Page Drawer Closed',
-											'Drawer Type': prevModal,
-										});
-									return 'timeout';
-								});
-							}}
+							onTimeOver={onTimeOver}
+							expiryTime={expiryTime}
 							isDesktop={isDesktop}
 							isModal
 						/>
@@ -1290,29 +1340,13 @@ const BroadwaySelectPage = ({
 						{displayModal === 'confirmation' ||
 						displayModal === 'release' ? (
 							<Timer
-								expiryTime={
-									new Date(
-										savedSessions[id][
-											selectedVariantId
-										].reserveSessionExpiry,
-									)
-								}
-								// @ts-expect-error TS(2322): Type '{ expiryTime: Date; duration: number; text: ... Remove this comment to see the full error message
+								expiryTime={expiryTime}
+								// @ts-expect-error
 								duration={BROADWAY_TIMER_DEFAULT}
 								text={
 									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
 								}
-								onTimeOver={() => {
-									setDisplayModal(prevModal => {
-										prevModal !== false &&
-											trackEvent({
-												eventName:
-													'Select Page Drawer Closed',
-												'Drawer Type': prevModal,
-											});
-										return 'timeout';
-									});
-								}}
+								onTimeOver={onTimeOver}
 								isDesktop={isDesktop}
 								isModal
 							/>

@@ -68,8 +68,10 @@ export const fetchReserveSessionKey =
 				);
 			})
 			.catch(err => {
-				if (err.message === ERROR_MESSAGES.USER_ABORTED) {
-					return err;
+				if (signal?.aborted) {
+					return {
+						message: ERROR_MESSAGES.USER_ABORTED,
+					};
 				}
 
 				dispatch(setAPIServerAPIStatus(url, err.status));

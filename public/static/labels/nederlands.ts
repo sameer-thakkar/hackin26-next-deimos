@@ -2021,4 +2021,9 @@ export const NL = {
 		LOADER_TEXT: 'Sluit of herlaad deze pagina niet',
 	},
 	SELECT_GUESTS: 'Kies deelnemers',
+	SECTION: 'Vak',
+	SELECTION_LABEL: 'Your seats are together',
+	SELECTION_LABEL_SINGULAR: 'De best beschikbare stoel in dit vak',
+	TICKET: 'Ticket',
+	CLICK_ON_SEATMAP: 'Click on the map to see your seats position',
 };

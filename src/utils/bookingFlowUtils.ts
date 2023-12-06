@@ -344,7 +344,8 @@ export const getCurrentBookingStage = (location: any) => {
 	let stage =
 		doesStageHaveASecureLink(pathArray[pathArray.length - 1]) ||
 		pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) ||
-		pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME)
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME) ||
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS)
 			? pathArray[pathArray.length - 3]
 			: pathArray[pathArray.length - 2];
 
@@ -1748,4 +1749,50 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 		currentTime = new Date();
 
 	return currentTime > expiryTime;
+};
+
+export const mapBroadwayInboundSectionName = (section: string) => {
+	switch (section) {
+		case 'ORCH':
+		case 'ORCHC':
+		case 'ORCHO':
+			return 'orchestra';
+		case 'MEZZ':
+		case 'MEZC':
+		case 'MEZO':
+		case 'MEZZC':
+		case 'MEZZO':
+		case 'FMEZ':
+		case 'FMEZC':
+		case 'FMEZO':
+		case 'FMEZZ':
+		case 'FMEZZC':
+		case 'FMEZZO':
+		case 'RMEZ':
+		case 'RMEZC':
+		case 'RMEZO':
+		case 'RMEZZ':
+		case 'RMEZZC':
+		case 'RMEZZO':
+			return 'mezzanine';
+		case 'BALC':
+		case 'BALCC':
+		case 'BALCO':
+			return 'balcony';
+		default:
+			return '';
+	}
+};
+
+export const mapBroadwayInboundSectionColors = (section: string) => {
+	switch (section) {
+		case 'orchestra':
+			return '#bd005b';
+		case 'mezzanine':
+			return '#a83f0b';
+		case 'balcony':
+			return '#f48c57';
+		default:
+			return '';
+	}
 };

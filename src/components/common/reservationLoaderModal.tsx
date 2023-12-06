@@ -11,8 +11,23 @@ import { RIV_CHAIR_ANIMATION } from 'Constants/constants';
 import loaderCouch from 'Static/svg/loader-couch.svg';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const LoaderModalWrapper = styled.div`
+const LoaderModalWrapper = styled.div<{ $fadeout: boolean }>`
+	@keyframes fadeOut {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+		}
+	}
 	padding: 4rem;
+	animation: name duration timing-function delay iteration-count direction
+		fill-mode;
+	& > * {
+		animation: ${({ $fadeout }) =>
+			$fadeout &&
+			'fadeOut 1.1s cubic-bezier(0.7, 0, 0.3, 1) 0.8s forwards'};
+	}
 `;
 
 const LoaderImageWrapper = styled.div<{ isDesktop: boolean }>`
@@ -151,7 +166,7 @@ export const ReservationLoaderModal = ({
 				100,
 		);
 	return (
-		<LoaderModalWrapper>
+		<LoaderModalWrapper $fadeout={completeProgressBar && isDesktop}>
 			<LoaderImageWrapper isDesktop={isDesktop}>
 				{useFallbackLogo && (
 					<Image

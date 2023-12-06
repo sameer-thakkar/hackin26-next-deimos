@@ -18,7 +18,7 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
-import { getSelectSlotDateTime } from 'Utils/bookingUtils';
+import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
@@ -164,6 +164,7 @@ export const SelectionLayout = ({
 	isMobileStrip,
 	isMultiPartShow = false,
 	booking,
+	shouldTruncateDescription = true,
 }: {
 	description: string | [string[]];
 	children: ReactElement;
@@ -175,6 +176,7 @@ export const SelectionLayout = ({
 	getTicketValidityForOpenDated?: () => string | null;
 	isMobileStrip?: boolean;
 	isMultiPartShow?: boolean;
+	shouldTruncateDescription?: boolean;
 	booking?: any;
 }) => {
 	const { push } = useRouter();
@@ -182,10 +184,10 @@ export const SelectionLayout = ({
 	const EditSVG = isMobileStrip ? EditG3 : Edit;
 	const getTruncatedDesription = () => {
 		const capitalizedDescription = capitalizeOnlyFirstLetter(description);
-
+		if (!shouldTruncateDescription) return capitalizedDescription;
 		return truncateWithEllipsis({
 			text: capitalizedDescription,
-			limit: isMobileStrip ? 50 : 40,
+			limit: isMobileStrip ? 50 : 60,
 		});
 	};
 
@@ -333,6 +335,7 @@ export const Selection = ({
 		date: selectedDate,
 		time: selectedTime,
 	});
+	const shouldTruncateDescription = !isBroadwayShow(product);
 
 	const { ticketDescription } = getBookingCardInfo();
 
@@ -380,6 +383,7 @@ export const Selection = ({
 					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}
+					shouldTruncateDescription={shouldTruncateDescription}
 					onClick={() =>
 						trackAnalytics({ type: 'Tour', id: product?.id })
 					}

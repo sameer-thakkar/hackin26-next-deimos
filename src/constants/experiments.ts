@@ -21,8 +21,8 @@ export enum VARIANTS {
 	HIDE_REVAMP_SELECT_PAGE = 'Control',
 	SHOW_NEW_EXPERIENCE_PAGE_DESIGN = 'Treatment',
 	HIDE_NEW_EXPERIENCE_PAGE_DESIGN = 'Control',
-	TREATMENT = 'TreatmentGuidedTour',
-	CONTROL = 'ControlGuidedTour',
+	TREATMENT = 'Treatment',
+	CONTROL = 'Control',
 	HIDE_FULFILLED_BY_HEADOUT = 'Control',
 	SHOW_FULFILLED_BY_HEADOUT = 'Treatment',
 }
@@ -39,6 +39,7 @@ export const EXPERIMENT_NAMES = {
 	EXPERIENCE_PAGE_REDESIGN: 'Experience Page Revamp Experiment',
 	GUIDED_TOUR: 'DWEB Guided Tours Booking Flow Upgrade Experiment',
 	MB_FULLFILLED_BY_HEADOUT: 'Fulfilled By Headout Banner Experiment',
+	RESERVATION_SEATMAP: 'Showcase Broadway Reserved Seats',
 };
 
 export const EXPERIMENTS = {
@@ -103,6 +104,11 @@ export const EXPERIMENTS = {
 		EXPERIMENT_NAMES.GUIDED_TOUR,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
 		[50, 50],
+	),
+	[EXPERIMENT_NAMES.RESERVATION_SEATMAP]: new Experiment(
+		EXPERIMENT_NAMES.GUIDED_TOUR,
+		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
+		[100, 0],
 	),
 	[EXPERIMENT_NAMES.MB_FULLFILLED_BY_HEADOUT]: new Experiment(
 		EXPERIMENT_NAMES.MB_FULLFILLED_BY_HEADOUT,

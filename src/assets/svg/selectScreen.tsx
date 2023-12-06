@@ -10,6 +10,30 @@ export const TickSvg = (props: any) => (
 	</svg>
 );
 
+export const SeatmapTickSvg = () => (
+	<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' fill='none'>
+		<g clip-path='url(#clip0_7248_2082)'>
+			<path
+				d='M3.53855 1.11572L1.74802 2.99669L0.934143 2.1417'
+				stroke='white'
+				strokeWidth='0.555608'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip0_7248_2082'>
+				<rect
+					width='3.47255'
+					height='3.47255'
+					fill='white'
+					transform='translate(0.500061 0.392334)'
+				/>
+			</clipPath>
+		</defs>
+	</svg>
+);
+
 export const InfoIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'

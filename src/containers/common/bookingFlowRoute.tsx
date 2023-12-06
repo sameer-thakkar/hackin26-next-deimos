@@ -161,6 +161,10 @@ const ReservationSelectScreen = dynamic(
 	},
 );
 
+const ReservationDetailsPage = dynamic(
+	() => import('Containers/mobile/reservationDetailsPage'),
+);
+
 const ComboUpsellScreen = dynamic(
 	() => import('Components/mobile/comboUpsell'),
 	{
@@ -354,6 +358,9 @@ const BookingFlowRouteScreen = ({
 	switch (finalStage) {
 		case BOOKING_FLOW_STAGE.SELECT:
 			return isDesktop ? getDesktopSelectStage() : getMobileSelectStage();
+
+		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS}`:
+			return <ReservationDetailsPage />;
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
 			return isDesktop ? null : (

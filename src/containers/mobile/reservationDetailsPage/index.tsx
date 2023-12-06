@@ -1,0 +1,430 @@
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import { Button } from '@headout/aer';
+import { strings } from '@headout/aqua';
+
+import {
+	ModalCTAWrapper,
+	ReleaseModalWrapper,
+} from 'Containers/common/reservationSelectScreen';
+import { ReservationSetmap } from 'Containers/common/reservationSetmap';
+import {
+	BookingDetails,
+	BookingDetailsContainer,
+	BookingDetailsHeading,
+	BookingIconTextWrapper,
+	BookingTotalPayableWrapper,
+	BottomBar,
+	ModalCTASectionWrapper,
+	PageWrapper,
+	SeatmapContainer,
+	SeatmapSvgContainer,
+	TicketBody,
+	TicketHeader,
+	TicketWrapper,
+} from 'Containers/mobile/reservationDetailsPage/styles';
+
+import Conditional from 'Components/common/conditional';
+import Timer from 'Components/common/timer';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+
+import { CalendarIcon, ClockIcon, UserIcon } from 'Assets/svg/bookingPage';
+import { SeatmapExpand } from 'Assets/svg/mobile/bookingPage';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	bookingFlowPush,
+	getDefaultPaxType,
+	getValidBroadwayPax,
+	mapBroadwayInboundSectionColors,
+	mapBroadwayInboundSectionName,
+} from 'Utils/bookingFlowUtils';
+import {
+	getSelectedNumberFromMap,
+	getSelectSlotDateTimeString,
+} from 'Utils/bookingUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
+import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
+import { read, remove } from 'Utils/sessionStoreUtil';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { getPaxFromUrl, getSanitizedPaxQuery } from 'Utils/urlUtils';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BROADWAY_TIMER_DEFAULT,
+} from 'Constants/constants';
+
+const ReleaseSwipeSheet = ({
+	handleSeatsRelease,
+	toggleModal,
+	expiryTime,
+}: {
+	handleSeatsRelease: () => void;
+	toggleModal: (state: any) => void;
+	expiryTime: Date;
+}) => (
+	<SlideUpPopup
+		popupHeight='34rem'
+		showHeading={false}
+		bodyStyles={{ padding: 0 }}
+		wrapperStyles={{ padding: 0 }}
+		onClose={() => {
+			trackEvent({
+				eventName: 'Select Page Drawer Closed',
+				'Drawer Type': 'release',
+			});
+			toggleModal(false);
+		}}
+	>
+		<Timer
+			//@ts-expect-error
+			duration={BROADWAY_TIMER_DEFAULT}
+			text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
+			expiryTime={expiryTime}
+			isModal
+		/>
+		<ReleaseModalWrapper>
+			<h3 className='modal-content-heading'>
+				{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_HEADING}
+			</h3>
+			<p className='modal-content-text'>
+				{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_TEXT}
+			</p>
+		</ReleaseModalWrapper>
+		<ModalCTASectionWrapper>
+			<ModalCTAWrapper>
+				<Button
+					color='purps'
+					size='medium'
+					variant='tertiary'
+					text={strings.BROADWAY_SELECT.RELEASE_SEATS_DENY_CTA_TEXT}
+					onClick={() => {
+						trackEvent({
+							eventName: 'Select Page CTA Clicked',
+							Label: 'Keep',
+							'Drawer Type': 'release',
+						});
+						trackEvent({
+							eventName: 'Select Page Drawer Closed',
+							'Drawer Type': 'release',
+						});
+						toggleModal(false);
+					}}
+				/>
+			</ModalCTAWrapper>
+			<ModalCTAWrapper>
+				<Button
+					color='purps'
+					size='medium'
+					variant='primary'
+					text={
+						strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRM_CTA_TEXT
+					}
+					onClick={() => {
+						trackEvent({
+							eventName: 'Select Page CTA Clicked',
+							Label: 'Release',
+							'Drawer Type': 'release',
+						});
+						handleSeatsRelease();
+					}}
+				/>
+			</ModalCTAWrapper>
+		</ModalCTASectionWrapper>
+	</SlideUpPopup>
+);
+
+const TimeOutSwipeSheet = ({ handleClick }: { handleClick: () => void }) => (
+	<SlideUpPopup
+		popupHeight='26.82rem'
+		showHeading={false}
+		bodyStyles={{ padding: 0 }}
+		wrapperStyles={{ padding: 0 }}
+		onClose={handleClick}
+	>
+		<ReleaseModalWrapper>
+			<h3 className='modal-content-heading'>
+				{strings.BROADWAY_SELECT.TIMEOUT_HEADING}
+			</h3>
+			<p className='modal-content-text'>
+				{strings.BROADWAY_SELECT.TIMEOUT_TEXT}
+			</p>
+		</ReleaseModalWrapper>
+		<ModalCTASectionWrapper>
+			<ModalCTAWrapper>
+				<Button
+					color='purps'
+					size='medium'
+					variant='primary'
+					text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
+					onClick={handleClick}
+				/>
+			</ModalCTAWrapper>
+		</ModalCTASectionWrapper>
+	</SlideUpPopup>
+);
+
+const ReservationDetailsPage = () => {
+	const router = useRouter();
+	const { id, seatmapOpen, lang } = router.query as any;
+
+	const { booking, product, pricing } = useSelector(state => ({
+		booking: getBooking(state, id),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+	}));
+
+	const [seatmapExpanded, toggleSeatmap] = useState(false);
+	const [displayModal, toggleModal] = useState<false | 'release' | 'timeout'>(
+		false,
+	);
+
+	const {
+		selectedDate,
+		selectedTime,
+		selectionMap,
+		selectedTourId,
+		selectedVariantId,
+	} = booking;
+	const { inventoryMapByDateTime, currency } = pricing;
+	const numPax = getSelectedNumberFromMap(
+		getDefaultPaxType(pricing),
+		selectionMap,
+	);
+	const { name: productName } = product;
+	const savedSessions = JSON.parse(read('reservationSessions'));
+	const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
+	const selectedSeatsInfo = `${seatsObject?.map(({ row, seatNumbers }: any) =>
+		seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
+	)}`;
+	let expiryTime = new Date(
+		savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
+	);
+	const sectionName = mapBroadwayInboundSectionName(seatsObject[0].section);
+	const people = getValidBroadwayPax(
+		pricing,
+		selectedDate,
+		selectedTime,
+		getPaxFromUrl(window.location),
+	);
+
+	const getVariantPrice = () => {
+		const selectedTour = inventoryMapByDateTime[selectedDate][
+			selectedTime
+		].find((tour: any) => tour.tourId === selectedTourId);
+		if (!selectedTour) return null;
+		const price = getListingPriceFromPriceProfile(
+			selectedTour.priceProfile,
+		);
+		return formatPrice(numPax * price, currency, true, 2);
+	};
+
+	const handleSvgClick = () => {
+		toggleSeatmap(true);
+		router.push(`${router.asPath}&seatmapOpen=true`, undefined, {
+			shallow: true,
+		});
+	};
+
+	const handleCancelClick = () => {
+		toggleModal('release');
+	};
+
+	const handleBackClick = () => {
+		toggleSeatmap(false);
+		router.back();
+	};
+
+	const onTimerOver = () => {
+		toggleModal('timeout');
+	};
+
+	const handleSeatsRelease = () => {
+		remove('reservationSessions');
+		if (seatmapExpanded) router.back();
+		router.back();
+	};
+
+	const handleConfirmClick = () => {
+		bookingFlowPush({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			pax: getSanitizedPaxQuery(people),
+		});
+	};
+
+	const onHandleTimeoutClick = () => {
+		trackEvent({
+			eventName: 'Select Page Drawer Closed',
+			'Drawer Type': 'timeout',
+		});
+		handleSeatsRelease();
+	};
+
+	useEffect(() => {
+		if (seatmapOpen === 'true') toggleSeatmap(true);
+		else toggleSeatmap(false);
+	}, [seatmapOpen]);
+
+	return (
+		<>
+			<PageWrapper>
+				<Timer
+					//@ts-expect-error
+					duration={BROADWAY_TIMER_DEFAULT}
+					text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
+					onTimeOver={onTimerOver}
+					expiryTime={expiryTime}
+					isModal
+				/>
+				<Conditional if={seatmapExpanded}>
+					<SeatmapSvgContainer>
+						<ReservationSetmap
+							key='expanded-seatmap'
+							id={id}
+							seatsObject={seatsObject}
+							uid='expanded-seaatmap'
+						/>
+					</SeatmapSvgContainer>
+				</Conditional>
+				<Conditional if={!seatmapExpanded}>
+					<BookingDetailsContainer>
+						<BookingDetailsHeading>
+							{productName}
+						</BookingDetailsHeading>
+						<BookingDetails>
+							<BookingIconTextWrapper>
+								<CalendarIcon />
+								<p className='block'>
+									{getSelectSlotDateTimeString(
+										booking,
+										pricing,
+										'EN',
+										false,
+									)}
+								</p>
+							</BookingIconTextWrapper>
+							<BookingIconTextWrapper>
+								<ClockIcon />
+								<p className='block'>
+									{getHumanReadableTime(selectedTime)}
+								</p>
+							</BookingIconTextWrapper>
+							<BookingIconTextWrapper>
+								<UserIcon />
+								<p className='block'>
+									{Object.values(selectionMap)?.some(
+										paxNum => Number(paxNum) > 0,
+									) &&
+										`${numPax} 
+									${numPax === 1 ? strings.TICKET : strings.TICKETS}`}
+								</p>
+							</BookingIconTextWrapper>
+						</BookingDetails>
+						<TicketWrapper>
+							<TicketHeader>
+								<div className='section-label'>
+									{strings.SECTION}
+								</div>
+								<div className='section-name'>
+									{capitalizeOnlyFirstLetter(sectionName)}
+								</div>
+							</TicketHeader>
+							<TicketBody
+								$sectionColor={mapBroadwayInboundSectionColors(
+									sectionName,
+								)}
+							>
+								<div className='seats-container'>
+									<div className='seat-color' />
+									<div className='seat-numbers'>
+										{selectedSeatsInfo}
+									</div>
+								</div>
+								<div className='seat-numbers-label'>
+									{numPax === 1
+										? strings.SELECTION_LABEL_SINGULAR
+										: strings.SELECTION_LABEL}
+								</div>
+							</TicketBody>
+						</TicketWrapper>
+						<SeatmapContainer>
+							<div className='heading'>
+								{strings.CLICK_ON_SEATMAP}
+							</div>
+							<div
+								className='svg-container'
+								onClick={handleSvgClick}
+							>
+								{SeatmapExpand}
+								<ReservationSetmap
+									key='small-seatmap'
+									id={id}
+									seatsObject={seatsObject}
+									uid='small-seatmap'
+								/>
+							</div>
+						</SeatmapContainer>
+					</BookingDetailsContainer>
+				</Conditional>
+				<BottomBar>
+					<BookingTotalPayableWrapper>
+						<span className='total-payable'>
+							{strings.CP_TOTAL_PAYABLE}
+						</span>
+						<span className='price'>
+							{selectedVariantId ? getVariantPrice() : 0}
+						</span>
+					</BookingTotalPayableWrapper>
+					<div className='button-container'>
+						<Button
+							onClick={
+								seatmapExpanded
+									? handleBackClick
+									: handleCancelClick
+							}
+							size='large'
+							color='purps'
+							variant='tertiary'
+							text={
+								seatmapExpanded
+									? capitalizeOnlyFirstLetter(
+											strings.CMN_BACK.toLowerCase(),
+									  )
+									: strings.BROADWAY_SELECT.BUTTON_CANCEL
+							}
+						/>
+						<Button
+							size='large'
+							color='purps'
+							variant='primary'
+							text={strings.BROADWAY_SELECT.BUTTON_CONFIRM}
+							onClick={handleConfirmClick}
+						/>
+					</div>
+				</BottomBar>
+			</PageWrapper>
+			<Conditional if={displayModal === 'release'}>
+				<ReleaseSwipeSheet
+					handleSeatsRelease={handleSeatsRelease}
+					toggleModal={toggleModal}
+					expiryTime={expiryTime}
+				/>
+			</Conditional>
+			<Conditional if={displayModal === 'timeout' || !savedSessions}>
+				<TimeOutSwipeSheet handleClick={onHandleTimeoutClick} />
+			</Conditional>
+		</>
+	);
+};
+
+export default ReservationDetailsPage;

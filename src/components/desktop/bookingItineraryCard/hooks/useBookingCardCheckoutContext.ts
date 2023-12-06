@@ -73,7 +73,6 @@ export const useBookingCardCheckoutContext = (
 				: seatNumbers && seatNumbers.length > 0
 				? seatNumbers.join(', ')
 				: getTicketDescriptionfromBookingUtils(booking, pricing);
-
 		return { name, imageUrl, ticketDescription };
 	};
 

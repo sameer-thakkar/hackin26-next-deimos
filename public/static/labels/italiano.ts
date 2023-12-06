@@ -2058,4 +2058,9 @@ export const IT = {
 		LOADER_TEXT: 'Non chiudere o aggiornare questa pagina.',
 	},
 	SELECT_GUESTS: 'Seleziona ospiti',
+	SECTION: 'Section',
+	SELECTION_LABEL: 'I migliori posti vicini in questa sezione',
+	SELECTION_LABEL_SINGULAR: 'Your seats are together',
+	TICKET: 'Ticket',
+	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
 };

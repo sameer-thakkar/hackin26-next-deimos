@@ -130,6 +130,7 @@ type Props = {
 	headingStyles?: any;
 	hideScrollBar?: boolean;
 	closeAnimationDelay?: number;
+	showHeading?: boolean;
 };
 
 const SlideUpPopup = ({
@@ -149,6 +150,7 @@ const SlideUpPopup = ({
 	hideScrollBar = false,
 	wrapperStyles,
 	closeAnimationDelay = 100,
+	showHeading = true,
 }: Props) => {
 	const [animationState, setAnimationState] = useState<string>('');
 
@@ -207,31 +209,34 @@ const SlideUpPopup = ({
 				}`}
 				style={customStyle}
 			>
-				<Header
-					className='popup-header'
-					headerPaddingBottom={headerPaddingBottom}
-					style={headerStyles}
-				>
-					<TextBlock
-						className='block'
-						style={headingStyles}
-						typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+				<Conditional if={showHeading}>
+					<Header
+						className='popup-header'
+						headerPaddingBottom={headerPaddingBottom}
+						style={headerStyles}
 					>
-						{heading}
-					</TextBlock>
-
-					<Conditional if={showCloseButton}>
-						<div
-							onClick={() =>
-								closeClickEvent(MODAL_CLOSE_REASON.CLOSE_BUTTON)
-							}
-							data-qa-marker='mobile-popup-close-button'
+						<TextBlock
+							className='block'
+							style={headingStyles}
+							typeSetLabel={TYPE_LABELS.HEADING_SMALL}
 						>
-							<CloseMin />
-						</div>
-					</Conditional>
-				</Header>
+							{heading}
+						</TextBlock>
 
+						<Conditional if={showCloseButton}>
+							<div
+								onClick={() =>
+									closeClickEvent(
+										MODAL_CLOSE_REASON.CLOSE_BUTTON,
+									)
+								}
+								data-qa-marker='mobile-popup-close-button'
+							>
+								<CloseMin />
+							</div>
+						</Conditional>
+					</Header>
+				</Conditional>
 				<div style={bodyStyles} className='slideup-popup-slide-body'>
 					{children}
 				</div>

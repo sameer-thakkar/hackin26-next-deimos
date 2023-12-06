@@ -2030,4 +2030,9 @@ export const DE = {
 		LOADER_TEXT: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	},
 	SELECT_GUESTS: 'Gäste auswählen',
+	SECTION: 'Abschnitt',
+	SELECTION_LABEL: 'Die besten Plätze nebeneinander',
+	SELECTION_LABEL_SINGULAR: 'Der beste verfügbare Platz in diesem Abschnitt',
+	TICKET: 'Ticket',
+	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
 };

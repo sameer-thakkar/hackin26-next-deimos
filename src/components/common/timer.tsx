@@ -18,7 +18,7 @@ type CommonStyleProps = {
 	isModal: boolean;
 };
 
-const TimerWrapper = styled.div<CommonStyleProps>`
+export const TimerWrapper = styled.div<CommonStyleProps>`
 	background-color: ${colors.FADED_PALE};
 	${({ isDesktop }) =>
 		getRemValuesForStyling(

@@ -2060,4 +2060,9 @@ export const FR = {
 		LOADER_TEXT: 'Veuillez ne pas fermer ou actualiser cette page.',
 	},
 	SELECT_GUESTS: 'Sélectionner les participants',
+	SECTION: 'Zone',
+	SELECTION_LABEL: 'Les meilleurs sièges réunis dans cette zone',
+	SELECTION_LABEL_SINGULAR: 'Le meilleur siège disponible dans cette zone',
+	TICKET: 'Billet',
+	CLICK_ON_SEATMAP: 'Cliquez ci-dessous pour voir vos sièges',
 };
