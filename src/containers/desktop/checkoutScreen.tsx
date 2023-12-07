@@ -60,6 +60,7 @@ import {
 	getSeatNumbers,
 	hasReservedSessionExpired,
 	isComboVariant,
+	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
 import {
 	getPrimaryUserTraitsFromBooking,
@@ -107,6 +108,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	AVAILABILITY_TYPE,
+	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
@@ -798,6 +800,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<Conditional
 				if={
+					!isExternalSeatmapProduct(product) &&
 					!isReservationFlow(product) &&
 					product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 					!this.isCombo
@@ -914,6 +917,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const { profileType } = this.getProcessedData();
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
+		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const showPaxSelectionElem =
 			!isSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
 
@@ -924,7 +928,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					tailwind={
 						!isSeatmap &&
 						!isReservationFlowType &&
-						showPaxSelectionElem
+						showPaxSelectionElem &&
+						!isExternalSeatmap
 							? 'mt-5'
 							: ''
 					}
@@ -1233,6 +1238,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const childrenProps = this.getChildrenProps();
 		const bookButtonText = getBookButtonText();
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
+		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const dismissTimeoutModal = () => {
 			remove(RESERVATION_SESSION_STORAGE_KEY);
 			onDateChange(null);
@@ -1252,7 +1258,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				variantId: null,
 				defaultSelection: true,
 			});
-			router.push(getSelectPageURL(id));
+			router.push(
+				isExternalSeatmap
+					? `/book/${id}/${BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT}`
+					: getSelectPageURL(id),
+			);
 		};
 		const isReservationFlowType = isReservationFlow(product);
 
@@ -1272,7 +1282,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 				<Conditional
 					if={
-						isReservationFlowType &&
+						(isReservationFlowType || isExternalSeatmap) &&
 						!!savedSessions &&
 						!isBroadwaySessionExpired
 					}
@@ -1296,7 +1306,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Conditional>
 
 				<Conditional
-					if={isReservationFlowType && isBroadwaySessionExpired}
+					if={
+						(isReservationFlowType || isExternalSeatmap) &&
+						isBroadwaySessionExpired
+					}
 				>
 					<SlimModal onClose={dismissTimeoutModal}>
 						{/* @ts-expect-error TS(2769): No overload matches this call. */}

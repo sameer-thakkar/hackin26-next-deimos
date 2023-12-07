@@ -23,7 +23,7 @@ const DiscountContainer = styled.div<{
 	right: -200px;
 	height: 2.4rem;
 	transition: right 300ms cubic-bezier(0, 0, 0.3, 1);
-	z-index: 101;
+	z-index: 102;
 
 	${({ $showElement }) => $showElement && 'right: 0'}
 `;

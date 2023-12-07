@@ -1,6 +1,10 @@
 import { useDispatch } from 'react-redux';
 
-import { getSeatMapTicketDescription } from 'Utils/bookingFlowUtils';
+import {
+	getEntradasTicketDescription,
+	getSeatMapTicketDescription,
+	isExternalSeatmapProduct,
+} from 'Utils/bookingFlowUtils';
 import {
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	isBroadwayShow,
@@ -60,6 +64,28 @@ export const useBookingCardCheckoutContext = (
 		});
 	};
 
+	const getTicketDescription = (
+		product: any,
+		booking: any,
+		flowType: string,
+		seatNumbers: string[] | undefined,
+		pricing: any,
+	) => {
+		if (isExternalSeatmapProduct(product)) {
+			return getEntradasTicketDescription(booking);
+		}
+
+		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {
+			return getSeatMapTicketDescription(booking);
+		}
+
+		if (seatNumbers && seatNumbers.length > 0) {
+			return seatNumbers.join(', ');
+		}
+
+		return getTicketDescriptionfromBookingUtils(booking, pricing);
+	};
+
 	const getBookingCardInfo = () => {
 		const { name } = product;
 		const imageUrl =
@@ -67,12 +93,16 @@ export const useBookingCardCheckoutContext = (
 				? product?.imageUploads?.[0]?.url
 				: null;
 
-		let ticketDescription =
-			flowType === BOOKING_FLOW_TYPE.SEATMAP
+		let ticketDescription
+    if(isExternalSeatmapProduct(product)){
+      ticketDescription = getEntradasTicketDescription(booking)
+    }else{
+      ticketDescription = flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getSeatMapTicketDescription(booking)
 				: seatNumbers && seatNumbers.length > 0
 				? seatNumbers.join(', ')
 				: getTicketDescriptionfromBookingUtils(booking, pricing);
+    }
 		return { name, imageUrl, ticketDescription };
 	};
 

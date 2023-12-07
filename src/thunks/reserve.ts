@@ -1,3 +1,5 @@
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -15,6 +17,9 @@ export const fetchReserveSessionKey =
 		selectedPax,
 		selectedVariantId,
 		selectedTourId,
+		params,
+		isExternalSeatmap = false,
+		handleExternalSeatmap,
 		signal,
 	}: {
 		id: string;
@@ -23,6 +28,9 @@ export const fetchReserveSessionKey =
 		selectedPax: any;
 		selectedVariantId: string;
 		selectedTourId: any;
+		params?: any;
+		isExternalSeatmap?: boolean;
+		handleExternalSeatmap?: any;
 		signal?: AbortSignal;
 	}) =>
 	(dispatch: any, getState: any) => {
@@ -36,6 +44,7 @@ export const fetchReserveSessionKey =
 				selectedTime,
 				selectedPax,
 				selectedVariantId,
+				...(params ? { params } : {}),
 			}),
 		);
 		return fetch(url, {
@@ -46,6 +55,7 @@ export const fetchReserveSessionKey =
 				paxNumber: selectedPax,
 				date: selectedDate,
 				time: selectedTime,
+				...(params ? { params } : {}),
 			}),
 			headers: {
 				'Content-Type': 'application/json',
@@ -66,6 +76,10 @@ export const fetchReserveSessionKey =
 						},
 					}),
 				);
+
+				if (isExternalSeatmap) {
+					handleExternalSeatmap();
+				}
 			})
 			.catch(err => {
 				if (signal?.aborted) {
@@ -73,7 +87,11 @@ export const fetchReserveSessionKey =
 						message: ERROR_MESSAGES.USER_ABORTED,
 					};
 				}
-
+				notify.show(
+					'Something went wrong, pls try re-selecting the seats',
+					'error',
+					3000,
+				);
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				return null;

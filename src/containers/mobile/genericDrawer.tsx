@@ -93,7 +93,7 @@ const GenericDrawer = ({
 				visible={visible}
 				onClick={() => {
 					if (onClose) onClose();
-					setIsVisible ? setIsVisible(false) : setVisible(false);
+					setIsVisible && setIsVisible(false);
 				}}
 			></GenericDrawerWrapper>
 			<GenericDrawerContainer

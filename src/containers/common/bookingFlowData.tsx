@@ -21,6 +21,7 @@ import {
 	getSelectedInventoryDiscount,
 	getUpdatedPaxDetails,
 	hasValidPax,
+	isExternalSeatmapProduct,
 	loadCheckoutLibrary,
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
@@ -386,9 +387,10 @@ class BookingFlowData extends React.Component<
 		const stage = getCurrentBookingStage(location);
 
 		const showDateTime =
-			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
-			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
-				stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT);
+			isExternalSeatmapProduct(product) ||
+			(product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
+				(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
+					stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT));
 
 		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,

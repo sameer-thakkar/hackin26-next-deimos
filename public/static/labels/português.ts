@@ -2036,6 +2036,7 @@ export const PT = {
 		LOADER_TEXT: 'Por favor, não feche nem atualize esta página.',
 	},
 	SELECT_GUESTS: 'Selecionar participantes',
+	ROW: 'Fileira',
 	SECTION: 'Setor',
 	SELECTION_LABEL: 'Os melhores assentos neste setor',
 	SELECTION_LABEL_SINGULAR: 'O melhor assento disponível neste setor',

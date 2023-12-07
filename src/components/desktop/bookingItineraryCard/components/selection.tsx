@@ -17,13 +17,17 @@ import {
 	checkIfGrandPrixProduct,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
 import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -308,30 +312,43 @@ export const Selection = ({
 		lang as string,
 	);
 
+	const isExternalSeatmap = isExternalSeatmapProduct(product);
+
 	const slotDescription =
 		time && product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID)
 			? `${date} ${strings.AT} ${time}`
 			: date;
 
 	const editStage = getStage(true);
-	const slotEditRoute = getBookingFlowRoute({ lang, stage: editStage });
+	const slotEditRoute = getBookingFlowRoute({
+		lang,
+		stage: isExternalSeatmap
+			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+			: editStage,
+	});
 	const slotEditUrl = getBookingFlowUrl({
 		id: product?.id,
 		lang,
-		stage: editStage,
+		stage: isExternalSeatmap
+			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+			: editStage,
 	});
 
 	const lastStage = getStage();
 	const lastStageRoute = getBookingFlowRoute({
 		lang,
-		stage: lastStage,
+		stage: isExternalSeatmap
+			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
 	});
 	const lastStageUrl = getBookingFlowUrl({
 		id: product?.id,
 		lang,
-		stage: lastStage,
+		stage: isExternalSeatmap
+			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
 	});

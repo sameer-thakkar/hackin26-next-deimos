@@ -2073,6 +2073,7 @@ export const ES = {
 		LOADER_TEXT: 'No cierres ni actualices esta página.',
 	},
 	SELECT_GUESTS: 'Seleccionar participantes',
+	ROW: 'Fila',
 	SECTION: 'Sección',
 	SELECTION_LABEL: 'Los mejores asientos juntos en esta sección',
 	SELECTION_LABEL_SINGULAR: 'El mejor asiento disponible en esta sección',

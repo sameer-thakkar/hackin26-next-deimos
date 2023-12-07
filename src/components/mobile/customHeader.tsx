@@ -21,7 +21,7 @@ const CustomHeaderContainer = styled.div<{
 	$isTransparent: boolean;
 	$showDateTime?: boolean;
 }>`
-	z-index: 102;
+	z-index: 103;
 	position: sticky;
 	top: 0;
 	width: 100%;

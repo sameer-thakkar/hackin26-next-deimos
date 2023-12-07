@@ -331,3 +331,16 @@ export const validateComboPaxRatio = (
 
 	return false;
 };
+
+export const getPricesBreakupBySeatId = (breakup: any) => {
+	if (
+		breakup?.priceBreakup?.variantBookingPriceBreakupList &&
+		breakup?.priceBreakup?.variantBookingPriceBreakupList[0]
+			?.bookingPriceBreakupList
+	) {
+		return breakup?.priceBreakup?.variantBookingPriceBreakupList[0]
+			?.bookingPriceBreakupList[0]?.priceBreakupBySeatId;
+	}
+
+	return null;
+};

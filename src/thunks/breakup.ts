@@ -1,6 +1,9 @@
 import { notify } from 'Components/common/notify';
 
-import { isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	isComboVariant,
+	isExternalSeatmapProduct,
+} from 'Utils/bookingFlowUtils';
 import {
 	getAirportTransfersBreakupPayload,
 	getBreakupRequest,
@@ -49,9 +52,12 @@ export const fetchBreakup =
 		const timestamp = new Date().getTime();
 		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
+		const product = getProduct(getState(), id);
+
 		const isAirportTransferFlow =
-			getProduct(getState(), id).flowType ===
-			BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+			product.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+
+		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
 		const getRequestObj = isCombo
 			? getComboBreakupRequest
@@ -66,7 +72,12 @@ export const fetchBreakup =
 					// 	getState().airportTransfersBookingDataStore,
 			  })
 			: // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
-			  getRequestObj({ booking, pricing, applyingPromo });
+			  getRequestObj({
+					booking,
+					pricing,
+					applyingPromo,
+					isExternalSeatmap,
+			  });
 
 		if (!breakupRequest) return;
 

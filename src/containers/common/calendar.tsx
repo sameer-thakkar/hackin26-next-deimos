@@ -12,6 +12,7 @@ import { trackEvent } from 'Utils/analytics';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
 	getAnalyticsFlowType,
+	isExternalSeatmapProduct,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -335,12 +336,17 @@ const Calendar = ({
 		if (!isSeatmap && calendarTypeOverride) return calendarTypeOverride;
 		if (
 			!isSeatmap &&
+			!isExternalSeatmapProduct(product) &&
 			totalInvs <= MAX_INVS_IN_DATE_LIST_CAL &&
 			isDesktop &&
 			!isSingleCalendar
 		)
 			return CAL_TYPES.DATE_LIST_CALENDAR;
-		if (!isSeatmap && maxInvInAMonth <= TOTAL_WEEK_DAYS)
+		if (
+			!isSeatmap &&
+			maxInvInAMonth <= TOTAL_WEEK_DAYS &&
+			!isExternalSeatmapProduct(product)
+		)
 			return CAL_TYPES.SEVEN_DAY_CALENDAR;
 		return CAL_TYPES.REGULAR_CALENDAR;
 	};

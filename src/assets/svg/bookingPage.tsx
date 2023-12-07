@@ -182,7 +182,7 @@ export const CalendarIcon = ({
 export const ClockIcon = ({
 	width = '20',
 	height = '20',
-	color = '#444444',
+	color = '#ffffff',
 	...props
 }) => (
 	<svg

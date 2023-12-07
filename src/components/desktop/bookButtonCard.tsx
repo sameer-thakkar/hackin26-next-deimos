@@ -24,6 +24,7 @@ import {
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
@@ -232,7 +233,9 @@ class BookButtonCardElements extends React.Component<
 			resetBookingTime,
 		} = this.props;
 		const { isGetTicketsClicked } = this.state;
-		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap =
+			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
+			isExternalSeatmapProduct(product);
 
 		return (
 			<Calendar

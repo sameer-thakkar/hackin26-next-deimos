@@ -11,6 +11,7 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import {
+	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 	isUnavailableProduct,
 	routeToBookingFlow,
@@ -131,7 +132,8 @@ const ContentBookButton = ({
 					(!isMultiVariant && hasComboVariants(product)) ||
 					isOpenDated ||
 					isAirportTransferFlow) &&
-				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
+				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+				!isExternalSeatmapProduct(product);
 			if (isRouteToBookingFlow) {
 				setIsButtonLoading(true);
 				routeToBookingFlow(

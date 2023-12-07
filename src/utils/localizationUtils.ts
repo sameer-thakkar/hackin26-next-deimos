@@ -7,6 +7,7 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
 	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
+	MICROSOFT_LCID_MAP,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 
@@ -128,3 +129,7 @@ export const getFirstValidLocale = (localeCodesArray: string[] = []) =>
 	localeCodesArray.filter(locale =>
 		ACTIVE_LANGUAGE_CODES.includes(locale),
 	)[0];
+
+export const getMicrosoftLCID = (langCode: string): number | undefined => {
+	return MICROSOFT_LCID_MAP[langCode];
+};

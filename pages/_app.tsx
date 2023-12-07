@@ -731,6 +731,11 @@ class AppElements extends App<Props> {
 			);
 		const isHomePage = isHomePageUrl(location.pathname);
 
+		const isExternalSeatmap = doesCurrentRouteIncludeString(
+			BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
+			location,
+		);
+
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
@@ -742,7 +747,10 @@ class AppElements extends App<Props> {
 
 		// to hide footer
 		const hideCommonFooter =
-			isPaymentProofPage || isVoucherPage || isSeatmapSelectPage;
+			isPaymentProofPage ||
+			isVoucherPage ||
+			isSeatmapSelectPage ||
+			isExternalSeatmap;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
 

@@ -101,6 +101,7 @@ export const BOOKING_FLOW_STAGE = {
 	SVG_SELECT: 'svg-select',
 	SVG_VARIANT: 'svg-variant',
 	/* SEATMAP FLOW */
+	EXTERNAL_SEATMAP_SELECT: 'seatmap-iframe-select',
 	SEATMAP_SELECT: 'seatmap-select',
 	SEATMAP_VARIANT: 'seatmap-variant',
 	SEATMAP_CHECKOUT: 'seatmap-checkout',
@@ -2488,6 +2489,16 @@ export const HARDCODED_BILINKS = {
 export const BROADWAY_SEAT_SELECTION_VISUALIZATION = [507, 508];
 
 export const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
+
+export const MICROSOFT_LCID_MAP: { [key: string]: number } = {
+	en: 1033,
+	es: 3082,
+	fr: 1036,
+	it: 1040,
+	de: 1031,
+	pt: 2070,
+	nl: 1043,
+};
 
 export const HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS = [
 	3436, 7677, 9774, 2895, 24780, 5684, 24850,

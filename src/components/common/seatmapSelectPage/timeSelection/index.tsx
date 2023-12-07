@@ -188,10 +188,20 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 			doesCurrentRouteIncludeString(BOOKING_FLOW_STAGE.SEATMAP_VARIANT, {
 				asPath: window?.location?.href,
 			});
+
+		const isExternalSeatmap = doesCurrentRouteIncludeString(
+			BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
+			{
+				asPath: window?.location?.href,
+			},
+		);
+
 		trackEvent({
 			eventName: 'Entertainment Page CTA Clicked',
 			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Continue',
-			[ANALYTICS_PROPERTIES.PAGE_TYPE]: isSeatmapPage
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: isExternalSeatmap
+				? 'Seats Page'
+				: isSeatmapPage
 				? 'Seatmap page'
 				: 'Show page',
 		});

@@ -34,6 +34,7 @@ import {
 	getCheckoutMetadataRequestObject,
 	getSeatNumbers,
 	hasReservedSessionExpired,
+	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
 import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import {
@@ -62,6 +63,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAGE_TYPE,
@@ -240,7 +242,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			fetchUserDetails({ cookies });
 		}
 		if (
-			isReservationFlow(product) &&
+			(isReservationFlow(product) || isExternalSeatmapProduct(product)) &&
 			hasReservedSessionExpired({
 				product,
 				booking,
@@ -658,7 +660,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			variantId: null,
 			defaultSelection: true,
 		});
-		router.push(getSelectPageURL(id));
+		const redirectUrl = isExternalSeatmapProduct(product)
+			? `/book/${id}/${BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT}`
+			: getSelectPageURL(id);
+		router.push(redirectUrl);
 	};
 
 	renderCheckoutTimeRemaining = ({ savedSessions }: any) => {
@@ -680,6 +685,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				onTimeOver={() => {
 					this.setState({
 						isReserveSessionExpired: true,
+						hasReservedSessionExpired: true,
 						showBookButton: false,
 					});
 				}}
@@ -752,7 +758,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				<div className='checkout-page-container'>
 					<Conditional
 						if={
-							isReservationFlow(product) &&
+							(isReservationFlow(product) ||
+								isExternalSeatmapProduct(product)) &&
 							!!savedSessions &&
 							!hasReservedSessionExpired &&
 							itineraryCardRedesignExperiment !==
@@ -767,7 +774,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</Conditional>
 					<Conditional
 						if={
-							isReservationFlow(product) &&
+							(isReservationFlow(product) ||
+								isExternalSeatmapProduct(product)) &&
 							hasReservedSessionExpired
 						}
 					>
@@ -844,7 +852,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							isCombo={(this as any).isCombo}
 							isStickyVariant={!(this as any).isCombo}
 							showTimerStrip={
-								isReservationFlow(product) &&
+								(isReservationFlow(product) ||
+									isExternalSeatmapProduct(product)) &&
 								!!savedSessions &&
 								!hasReservedSessionExpired
 							}
@@ -981,7 +990,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 export default withCookies(
 	withRouter(
-		// @ts-expect-error
+		// @ts-ignore
 		enhanceWithThunkErrors(
 			ProductMainCheckout,
 			THUNK_ERROR_TYPES.CHECKOUT_PAGE,

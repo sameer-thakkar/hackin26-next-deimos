@@ -3,8 +3,12 @@ import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
-import { getPriceProfile, isBroadwayShow } from 'Utils/bookingUtils';
-import { getBookingPriceBreakup } from 'Utils/breakupUtils';
+import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
+import { isBroadwayShow } from 'Utils/bookingUtils';
+import {
+	getBookingPriceBreakup,
+	getPricesBreakupBySeatId,
+} from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
@@ -76,6 +80,8 @@ export const PaxDetail = ({
 		breakup,
 		booking.selectedTourId,
 	)?.finalPrice;
+
+	const priceBreakupBySeatId = getPricesBreakupBySeatId(breakup);
 	let paxDetailComponent: Array<ReactElement> | ReactElement | null = null;
 
 	if (pricesWithSelections?.length === 0) {
@@ -86,6 +92,33 @@ export const PaxDetail = ({
 				isMobile={isMobile}
 			/>
 		);
+	}
+
+	if (
+		!paxDetailComponent &&
+		isExternalSeatmapProduct(product) &&
+		priceBreakupBySeatId
+	) {
+		if (priceBreakupBySeatId) {
+			paxDetailComponent = Object.keys(priceBreakupBySeatId).map(
+				(item: string, index: number) => {
+					const priceText = formatPrice(
+						priceBreakupBySeatId[item],
+						currency,
+					);
+					const paxSelectionText = item;
+
+					return (
+						<PriceDetail
+							key={index}
+							selection={paxSelectionText}
+							price={priceText}
+							isMobile={isMobile}
+						/>
+					);
+				},
+			);
+		}
 	}
 
 	if (!paxDetailComponent && isSeatmap) {

@@ -1,5 +1,6 @@
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
+import find from 'lodash/find';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
@@ -7,6 +8,7 @@ import {
 	getFirstAvailableTimeInTourDate,
 	hasReservedSessionExpired,
 	isComboVariant,
+	isExternalSeatmapProduct,
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
@@ -64,6 +66,7 @@ import { strings } from 'Constants/strings';
 
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
+import { getProduct } from './stateUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
 	const { selectionMap, groupSize } = booking;
@@ -739,6 +742,7 @@ export const getBookingDetails = ({
 	comment,
 	// @ts-expect-error TS(7031): Binding element 'reserveSessionId' implicitly has ... Remove this comment to see the full error message
 	reserveSessionId,
+	isExternalSeatmap = false,
 }) => {
 	const {
 		id,
@@ -751,6 +755,7 @@ export const getBookingDetails = ({
 		itineraryComment,
 		airportTransfers,
 	} = booking;
+
 	const priceProfile = getPriceProfile(pricing, booking);
 	const peopleProfile = getPeopleProfile({
 		selectionMap,
@@ -769,6 +774,9 @@ export const getBookingDetails = ({
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
 
 	const airportTransferQuoteId = airportTransfers?.quoteId;
+
+	const newReserveSessionId = getBookingReserveSessionId(booking, id);
+
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() ?? ''
@@ -779,7 +787,7 @@ export const getBookingDetails = ({
 		tourId: selectedTourId,
 		peopleProfile,
 		pricePayable,
-		seatInfos: seatMapInfo,
+		seatInfos: isExternalSeatmap ? null : seatMapInfo,
 		clientCurrency,
 		clientLanguage,
 		billableValue,
@@ -789,6 +797,11 @@ export const getBookingDetails = ({
 		...(airportTransferQuoteId
 			? {
 					airportTransferQuoteId,
+			  }
+			: {}),
+		...(newReserveSessionId
+			? {
+					reserveSessionId: newReserveSessionId,
 			  }
 			: {}),
 	};
@@ -802,6 +815,7 @@ export const getBreakupRequest = ({
 	applyingPromo = true,
 	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
 	comment,
+	isExternalSeatmap = false,
 }) => {
 	const {
 		id,
@@ -843,6 +857,7 @@ export const getBreakupRequest = ({
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
 
 	const isAirportTransfersFlow = !!booking.airportTransfers?.quoteId;
+	const reserveSessionId = getBookingReserveSessionId(booking, id);
 
 	const bookingDetails = {
 		comment: `${getSmartLookUrl() || ''} | ${
@@ -854,11 +869,16 @@ export const getBreakupRequest = ({
 		tourId: selectedTourId,
 		peopleProfile,
 		pricePayable,
-		seatInfos: seatMapInfo,
+		seatInfos: isExternalSeatmap ? null : seatMapInfo,
 		clientLanguage,
 		billableValue,
 		itineraryComment,
 		clientTimezone,
+		...(reserveSessionId
+			? {
+					reserveSessionId,
+			  }
+			: {}),
 		...(isAirportTransfersFlow
 			? {
 					airportTransferQuoteId: booking.airportTransfers.quoteId,
@@ -1110,6 +1130,7 @@ export const getVariantBookingRequest = ({
 	const { tourIds } = pricing;
 	const { id } = product;
 	const clientCurrency = getClientCurrency(pricing);
+	const isExternalSeatmap = isExternalSeatmapProduct(product);
 	let bookingRequestList;
 	if (isComboVariant(pricing, selectedVariantId)) {
 		bookingRequestList = tourIds.map((tourId: any) => {
@@ -1151,6 +1172,8 @@ export const getVariantBookingRequest = ({
 				tourId,
 			});
 
+			const reserveSessionId = getBookingReserveSessionId(booking, id);
+
 			const bookingDetails = {
 				comment: `${getSmartLookUrl() || ''} | ${
 					getClarityUrl() ?? ''
@@ -1161,12 +1184,17 @@ export const getVariantBookingRequest = ({
 				tourId,
 				peopleProfile,
 				pricePayable,
-				seatInfos: seatMapInfo,
+				seatInfos: isExternalSeatmap ? null : seatMapInfo,
 				clientCurrency,
 				clientLanguage: language,
 				billableValue,
 				itineraryComment,
 				clientTimezone,
+				...(reserveSessionId
+					? {
+							reserveSessionId,
+					  }
+					: {}),
 			};
 
 			return {
@@ -1183,6 +1211,7 @@ export const getVariantBookingRequest = ({
 			booking,
 			comment,
 			applyingPromo: true,
+			isExternalSeatmap,
 		};
 		if (isReservationFlow(product)) {
 			const { selectedVariantId } = booking;
@@ -1784,3 +1813,31 @@ export const getComboSelectedTourVendorId = ({
 
 	return inventory.vendorId;
 };
+
+export function findTourId(
+	pricing: any,
+	selectedDate: string,
+	selectedTime: string,
+) {
+	const entries = pricing.inventoryMapByDateTime[selectedDate];
+	if (!entries) return null;
+
+	const subEntries = selectedTime ? entries[selectedTime] : entries;
+	const foundEntry = find(subEntries, 'tourId');
+
+	return foundEntry ? foundEntry.tourId : null;
+}
+
+export function findVariantId(pricing: any, tourId: string) {
+	const tours = pricing.tourMap[tourId];
+	if (!tours) return null;
+
+	const foundTour = find(tours, 'variantId');
+
+	return foundTour ? foundTour.variantId : null;
+}
+
+export function getBookingReserveSessionId(booking: any, id: string) {
+	return booking?.reserveSessions?.sessions?.[id][booking?.selectedVariantId]
+		?.reserveSessionId;
+}

@@ -2060,6 +2060,7 @@ export const FR = {
 		LOADER_TEXT: 'Veuillez ne pas fermer ou actualiser cette page.',
 	},
 	SELECT_GUESTS: 'Sélectionner les participants',
+	ROW: 'Rangée',
 	SECTION: 'Zone',
 	SELECTION_LABEL: 'Les meilleurs sièges réunis dans cette zone',
 	SELECTION_LABEL_SINGULAR: 'Le meilleur siège disponible dans cette zone',

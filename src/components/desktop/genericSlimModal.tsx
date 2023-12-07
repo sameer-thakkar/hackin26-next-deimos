@@ -24,8 +24,8 @@ const ModalOverlay = styled.div`
 	opacity: 0.6;
 `;
 
-export const ModalWrapper = styled.div`
-	width: 400px;
+export const ModalWrapper = styled.div<{ $width: string }>`
+	width: ${({ $width }) => $width};
 	background-color: ${colors.WHITE};
 	position: fixed;
 	top: 50%;
@@ -51,20 +51,27 @@ const SlimModal = ({
 	children,
 	alertComponent = null,
 	onClose,
+	width = '400px',
+	closeOnOverlayClick = true,
 }: {
 	children?: React.ReactNode;
 	alertComponent?: React.ReactNode;
 	onClose?: Function;
+	width?: string;
+	closeOnOverlayClick?: boolean;
 }) => {
 	const [displayModal, setDisplayModal] = useState(true);
 	const overlayClickHandler = () => {
-		setDisplayModal(false);
+		if (!closeOnOverlayClick) {
+			setDisplayModal(false);
+		}
+
 		onClose && onClose();
 	};
 	return (
 		<Conditional if={displayModal}>
 			<ModalOverlay onClick={overlayClickHandler}></ModalOverlay>
-			<ModalWrapper>
+			<ModalWrapper $width={width}>
 				<Conditional if={alertComponent}>{alertComponent}</Conditional>
 				<ModalContainer>{children}</ModalContainer>
 			</ModalWrapper>

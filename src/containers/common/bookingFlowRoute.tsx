@@ -46,6 +46,8 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
+import { ExternalSeatmap } from './externalSeatmap';
+
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
@@ -356,6 +358,9 @@ const BookingFlowRouteScreen = ({
 	}
 
 	switch (finalStage) {
+		case BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT:
+			return <ExternalSeatmap isMobile={!isDesktop} />;
+
 		case BOOKING_FLOW_STAGE.SELECT:
 			return isDesktop ? getDesktopSelectStage() : getMobileSelectStage();
 

@@ -4,9 +4,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useBookingContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
-import { isSeatmap } from 'Utils/bookingFlowUtils';
+import { isExternalSeatmapProduct, isSeatmap } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
-import { getBreakupFetchingStatus } from 'Utils/stateUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import {
+	getBreakupFetchingStatus,
+	getProduct,
+	getSelectedTourId,
+} from 'Utils/stateUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
@@ -18,6 +23,8 @@ export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
 	const fetchingStatus = useSelector(state =>
 		getBreakupFetchingStatus(state, bookingContext.id),
 	);
+
+	const product = useSelector(state => getProduct(state, bookingContext.id));
 
 	const dispatch = useDispatch();
 
@@ -124,6 +131,8 @@ export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
 	useEffect(() => {
 		const { booking } = bookingContext;
 		const { booking: prevBooking } = previousBookingContext;
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+
 		const hasCustomerCountChanged =
 			booking?.selectionMap !== prevBooking?.selectionMap ||
 			booking?.groupSize !== prevBooking?.groupSize;
@@ -136,7 +145,16 @@ export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
 			shallApplyPromoCode ||
 			haveComboSelectionsChanged(previousBookingContext)
 		) {
-			triggerFetchBreakup();
+			if (
+				isExternalSeatmapProduct(product) ||
+				isReservationFlow(product)
+			) {
+				if (selectedDate && selectedTime && selectedTourId) {
+					triggerFetchBreakup();
+				}
+			} else {
+				triggerFetchBreakup();
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [bookingContext, previousBookingContext]);

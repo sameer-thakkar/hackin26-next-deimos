@@ -13,6 +13,7 @@ import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 import { HelpIconLight } from 'Assets/svg/header/HelpIconLight';
 
 import { trackEvent } from 'Utils/analytics';
+import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
@@ -123,7 +124,8 @@ const BookingFlowHeader = ({
 							id={product?.id}
 							openDateTimeDrawerOnClick
 							isSeatmapSelectPage={
-								stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT
+								stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT ||
+								isExternalSeatmapProduct(product)
 							}
 						/>
 					</Conditional>

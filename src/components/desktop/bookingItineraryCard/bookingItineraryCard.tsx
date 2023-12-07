@@ -6,7 +6,10 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import Sticky from 'Components/common/sticky';
 import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/usePromoContext';
 
-import { isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	isComboVariant,
+	isExternalSeatmapProduct,
+} from 'Utils/bookingFlowUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
@@ -61,11 +64,10 @@ const BookingItineraryCard = ({
 	scrollToTour,
 	unchosenTourDateIndexes,
 }: BookingItineraryCardPropsType) => {
-	const {
-		booking,
-		pricing,
-		product: { flowType, livePricingSupported },
-	} = useBookingCardCheckoutContext();
+	const { booking, pricing, product } = useBookingCardCheckoutContext();
+
+	const { flowType, livePricingSupported } = product;
+
 	const isCombo = isComboVariant(pricing, booking.selectedVariantId);
 	const { hasFeeDiscountSection } = useDiscountContext();
 	const areSelectionValidated = validateAllSelections({ booking, pricing });
@@ -101,7 +103,12 @@ const BookingItineraryCard = ({
 					/>
 					<>
 						<Selection seatNumbers={seatNumbers} />
-						<Conditional if={areSelectionValidated}>
+						<Conditional
+							if={
+								areSelectionValidated ||
+								isExternalSeatmapProduct(product)
+							}
+						>
 							<PaxDetail seatNumbers={seatNumbers} />
 						</Conditional>
 					</>

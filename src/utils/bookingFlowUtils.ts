@@ -48,6 +48,7 @@ import {
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
+	getApiCDNBaseUrl,
 	getCouponCodeFromUrl,
 	getQueryFromURLByName,
 	getStringifiedQueryFromObject,
@@ -83,8 +84,12 @@ import {
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
 import { getABTestingVariant } from './experiments/experimentUtils';
 import { checkIfComboUpsellTGID_TID } from './comboUpsell';
+import fetchWrapper from './fetchWrapper';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -725,7 +730,9 @@ export const getDesktopFlowStage = (
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION
 		) {
-			flowStage = `${flowType.toLowerCase()}-${flowStage}`;
+			flowStage = isExternalSeatmapProduct(product)
+				? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+				: `${flowType.toLowerCase()}-${flowStage}`;
 		}
 	}
 
@@ -765,7 +772,9 @@ export const getMobileFlowStage = (
 		!isOpenDatedProduct &&
 		!isAirportTransfer
 	) {
-		flowStage = `${flowType.toLowerCase()}-${flowStage}`;
+		flowStage = isExternalSeatmapProduct(product)
+			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+			: `${flowType.toLowerCase()}-${flowStage}`;
 	}
 	if (
 		(date || selectedDate) &&
@@ -1623,6 +1632,41 @@ export const loadCheckoutLibrary = () => {
 	}
 };
 
+export const getEntradasTicketDescription = (booking: any) => {
+	const { seatMapInfo } = booking;
+	const seatsList: Array<string[]> = [];
+	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
+	const rowMap = {} as any;
+	const sectionList = [] as any;
+
+	Object.keys(groupedSeatSelections).forEach(seatSection => {
+		const seatInfo = groupedSeatSelections[seatSection];
+		seatInfo.forEach((item: any, idx: number) => {
+			const { row, seat, area } = item;
+			if (row && seat) {
+				rowMap[String(row)] = rowMap[String(row)]
+					? [...rowMap[String(row)], idx === 0 ? seat : ` ${seat}`]
+					: [idx === 0 ? seat : ` ${seat}`];
+			} else {
+				!sectionList.includes(area) && sectionList.push(area);
+			}
+		});
+	});
+
+	if (Object.keys(rowMap)?.length) {
+		Object.keys(rowMap).forEach((item: any) => {
+			seatsList.push([`${strings.ROW} ${item}: `, `${rowMap[item]}`]);
+		});
+	}
+	if (sectionList.length) {
+		if (Object.keys(rowMap)?.length) {
+			seatsList.push([`${strings.SECTION}: `, sectionList.join(', ')]);
+		} else return sectionList.join(', ');
+	}
+
+	return seatsList;
+};
+
 export const getSeatMapTicketDescription = (booking: any) => {
 	const { seatMapInfo } = booking;
 	const seatsList: Array<string[]> = [];
@@ -1735,6 +1779,7 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 	const savedSessions = JSON.parse(
 		readFromSessionStore(RESERVATION_SESSION_STORAGE_KEY),
 	);
+
 	const { id } = product;
 	const { selectedVariantId } = booking;
 	if (
@@ -1751,6 +1796,36 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 	return currentTime > expiryTime;
 };
 
+export const isExternalSeatmapProduct = (product: any) =>
+	product?.flowType === 'SEATMAP_IFRAME';
+
+export async function fetchExternalSeatmap(
+	tourId: number,
+	selectedDate: string,
+	selectedTime: string,
+) {
+	try {
+		const response = await fetchWrapper(
+			`${getApiCDNBaseUrl({})}/api/v1/seatmap-iframe/fetch-iframe`,
+			{
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({
+					tourId: tourId,
+					date: selectedDate,
+					time: selectedTime,
+				}),
+			},
+		);
+		const data = await response.json();
+		return data.iframeLink;
+	} catch (error) {
+		notify.show('Failed to fetch seatmap', 'error', 3000);
+	}
+}
+  
 export const mapBroadwayInboundSectionName = (section: string) => {
 	switch (section) {
 		case 'ORCH':
