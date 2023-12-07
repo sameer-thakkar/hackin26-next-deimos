@@ -209,8 +209,25 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
+	setVerifyEmailFieldMatchingStatus = (isMatching = true) => {
+		this.setState({
+			confirmEmailFieldMatching: isMatching,
+		});
+	};
+
+	setInvalidEmailCharacterErrorMessage = (error = null) => {
+		this.setState({
+			invalidEmailCharacterErrorMessage: error,
+		});
+	};
+
 	handleBookButtonClick = () => {
-		const { paymentMethod, livePricingReady } = this.state;
+		const {
+			paymentMethod,
+			livePricingReady,
+			confirmEmailFieldMatching,
+			invalidEmailCharacterErrorMessage,
+		} = this.state;
 		const {
 			booking,
 			paymentCard,
@@ -239,6 +256,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 			tour,
+			confirmEmailFieldMatching,
+			invalidEmailCharacterErrorMessage,
 		});
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -377,6 +396,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethod,
 			isBroadwaySessionExpired,
 			isTimeUpTracked,
+			confirmEmailFieldMatching,
 		} = this.state;
 		const {
 			selectionMap,
@@ -501,6 +521,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const userFieldsValidity = validateUserFieldsInBookingData(
 			booking,
 			this.isCombo,
+			confirmEmailFieldMatching,
 		);
 
 		const { updatedUserCount } = getUpdatedUserFieldCount({
@@ -925,6 +946,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					productTags={productTags}
 					forceValidate={forceValidate}
 					profileType={profileType}
+					setVerifyEmailFieldMatchingStatus={
+						this.setVerifyEmailFieldMatchingStatus
+					}
+					setInvalidEmailCharacterErrorMessage={
+						this.setInvalidEmailCharacterErrorMessage
+					}
 				/>
 			</>
 		);

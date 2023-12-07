@@ -209,6 +209,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLivePricePopup: false,
 		livePricingReady: false,
 		showLoader: true,
+		confirmEmailFieldMatching: true,
+		invalidEmailCharacterErrorMessage: null,
 	};
 
 	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
@@ -439,6 +441,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	}
 
+	setVerifyEmailFieldMatchingStatus = (isMatching = true) => {
+		this.setState({
+			confirmEmailFieldMatching: isMatching,
+		});
+	};
+
+	setInvalidEmailCharacterErrorMessage = (error = null) => {
+		this.setState({
+			invalidEmailCharacterErrorMessage: error,
+		});
+	};
+
 	handleResize = () => {
 		this.setState({
 			windowWidth: window.innerWidth,
@@ -510,7 +524,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod, livePricingReady } = this.state;
+		const {
+			paymentMethod,
+			livePricingReady,
+			confirmEmailFieldMatching,
+			invalidEmailCharacterErrorMessage,
+		} = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -526,6 +545,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
+			confirmEmailFieldMatching,
+			invalidEmailCharacterErrorMessage,
 		});
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -862,6 +883,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						isCombo={(this as any).isCombo}
 						forceValidate={forceValidate}
 						addBottomSpacing={!pricePayable}
+						setVerifyEmailFieldMatchingStatus={
+							this.setVerifyEmailFieldMatchingStatus
+						}
+						setInvalidEmailCharacterErrorMessage={
+							this.setInvalidEmailCharacterErrorMessage
+						}
 					/>
 
 					<Conditional if={pricePayable}>

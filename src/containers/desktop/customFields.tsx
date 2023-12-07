@@ -168,8 +168,8 @@ class CustomFields extends React.Component<any, any> {
 			const isMailInStoreEdited = userFields?.[0]?.[emailIndex]?.edited;
 			if (
 				name &&
-				(nameInStore === '' ||
-					(nameInStore === undefined && !isStoreNameEdited))
+				(nameInStore === '' || nameInStore === undefined) &&
+				!isStoreNameEdited
 			) {
 				userFieldsName = cloneDeep(userFields);
 				userFieldsName[0][nameIndex].value = name;
@@ -177,8 +177,8 @@ class CustomFields extends React.Component<any, any> {
 			}
 			if (
 				email &&
-				(emailInStore === '' ||
-					(emailInStore === undefined && !isMailInStoreEdited))
+				(emailInStore === '' || emailInStore === undefined) &&
+				!isMailInStoreEdited
 			) {
 				userFieldsEmail = cloneDeep(userFields);
 				userFieldsEmail[0][emailIndex].value = email;
@@ -420,7 +420,7 @@ class CustomFields extends React.Component<any, any> {
 					forceValidate) &&
 					required &&
 					!validateFunction(inputValue)
-					? errorMessage
+					? formatErrorMessage(errorMessage)
 					: null;
 			} else if (name === FIELD_NAME.PHONE) {
 				const { value, countryDialCode, unFormattedValue } =
@@ -697,6 +697,12 @@ class CustomFields extends React.Component<any, any> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
+		const {
+			forceValidate,
+			setVerifyEmailFieldMatchingStatus,
+			setInvalidEmailCharacterErrorMessage,
+		} = (this as any).props;
+
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
 			const zendeskInvalidCharacters =
@@ -709,7 +715,6 @@ class CustomFields extends React.Component<any, any> {
 			return null;
 		};
 
-		const { forceValidate } = (this as any).props;
 		const verifyEmail = (inputValue: any) => {
 			if (!validateFunction(inputValue)) {
 				(this as any).verifyEmailError = getErrorMessage(inputValue);
@@ -721,6 +726,7 @@ class CustomFields extends React.Component<any, any> {
 				inputValue.toLowerCase() !==
 					(this.state.email.value as any).toLowerCase()
 			) {
+				setVerifyEmailFieldMatchingStatus?.(false);
 				(this as any).verifyEmailError =
 					strings.PMPCMN_VERIFY_EMAIL_ERROR;
 				blurHandler('');
@@ -732,6 +738,7 @@ class CustomFields extends React.Component<any, any> {
 					this.state.email.value.toLowerCase() &&
 				validateFunction(inputValue)
 			) {
+				setVerifyEmailFieldMatchingStatus?.(true);
 				blurHandler(inputValue);
 				(this as any).verifyEmailError = null;
 				(this as any).emailErrorMessage = null;
@@ -769,6 +776,10 @@ class CustomFields extends React.Component<any, any> {
 					blurHandler(inputValue);
 				}
 			}
+
+			setInvalidEmailCharacterErrorMessage(
+				(this as any).emailErrorMessage,
+			);
 			this.setState({ email: { value: inputValue } });
 		};
 
