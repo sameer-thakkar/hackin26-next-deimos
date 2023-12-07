@@ -163,7 +163,8 @@ const ReservationModal = ({
 								{strings.SECTION}
 							</div>
 							<div className='section-name'>
-								{capitalizeOnlyFirstLetter(sectionName)}
+								{sectionName &&
+									capitalizeOnlyFirstLetter(sectionName)}
 							</div>
 						</TicketHeader>
 						<TicketBody

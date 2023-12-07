@@ -1780,6 +1780,7 @@ export const mapBroadwayInboundSectionName = (section: string) => {
 		case 'BALCO':
 			return 'balcony';
 		default:
+			trackEvent({ eventName: 'Broadway missing section code', section });
 			return '';
 	}
 };

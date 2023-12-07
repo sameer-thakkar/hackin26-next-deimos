@@ -38,7 +38,7 @@ export const capitalizeFirstLetter = (str: any) => {
 };
 
 export const capitalizeOnlyFirstLetter = (s: any) =>
-	s?.[0].toUpperCase() + s.slice(1) || '';
+	s?.[0]?.toUpperCase() + s.slice(1) || '';
 
 export const startsWith = (str: any, prefixes: any) => {
 	if (str) {
