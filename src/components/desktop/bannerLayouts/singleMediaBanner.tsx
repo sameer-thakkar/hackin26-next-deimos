@@ -44,10 +44,7 @@ const SingleMediaBanner = ({
 	return (
 		<MediaContainer>
 			<RenderOneOf
-				positionalConditions={[
-					!!imageUpload && false,
-					!!experienceVideo,
-				]}
+				positionalConditions={[!!imageUpload, !!experienceVideo]}
 			>
 				<Image
 					priority
@@ -57,7 +54,6 @@ const SingleMediaBanner = ({
 					width={893}
 					height={500}
 				/>
-
 				<YoutubeVideo
 					containerClass='banner-video'
 					videoUrl={experienceVideo?.url!}
