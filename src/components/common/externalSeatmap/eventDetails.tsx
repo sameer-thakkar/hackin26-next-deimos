@@ -43,7 +43,7 @@ export const EventDetails: React.FC<ProductCardProps> = memo(
 				<EditContainer>
 					<div>
 						<FlexContainer>
-							<ClockIcon />
+							<ClockIcon color={colors.WHITE} />
 							<span>{selectedDate + ', ' + localisedTime}</span>
 						</FlexContainer>
 					</div>
