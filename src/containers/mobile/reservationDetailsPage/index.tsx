@@ -350,7 +350,7 @@ const ReservationDetailsPage = () => {
 								</p>
 							</BookingIconTextWrapper>
 							<BookingIconTextWrapper>
-								<ClockIcon color={COLORS.GRAY.G6} />
+								<ClockIcon />
 								<p className='block'>
 									{getHumanReadableTime(selectedTime)}
 								</p>
