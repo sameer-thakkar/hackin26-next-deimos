@@ -324,9 +324,7 @@ const BroadwaySelectPage = ({
 		() =>
 			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
 			getABTestingVariantBySandboxId(
-				isDesktop
-					? EXPERIMENT_NAMES.RESERVATION_SEATMAP
-					: EXPERIMENT_NAMES.RESERVATION_SEATMAP_MWEB,
+				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
 				hsid,
 				true,
 			) === VARIANTS.TREATMENT,
@@ -421,9 +419,7 @@ const BroadwaySelectPage = ({
 		});
 		if (BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id))) {
 			getABTestingVariantBySandboxId(
-				isDesktop
-					? EXPERIMENT_NAMES.RESERVATION_SEATMAP
-					: EXPERIMENT_NAMES.RESERVATION_SEATMAP_MWEB,
+				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
 				hsid,
 			);
 		}

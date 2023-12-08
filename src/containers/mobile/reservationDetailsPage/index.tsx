@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 
 import { Button } from '@headout/aer';
 import { strings } from '@headout/aqua';
+import { COLORS } from '@headout/fresh-aer';
 
 import {
 	ModalCTAWrapper,
@@ -53,7 +54,7 @@ import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getPaxFromUrl, getSanitizedPaxQuery } from 'Utils/urlUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BROADWAY_TIMER_DEFAULT,
@@ -249,7 +250,7 @@ const ReservationDetailsPage = () => {
 		trackEvent({
 			eventName: 'Seatmap Expanded',
 		});
-		router.push(`${router.asPath}&seatmapOpen=true`, undefined, {
+		router.push(`${router.asPath}?seatmapOpen=true`, undefined, {
 			shallow: true,
 		});
 	};
@@ -349,7 +350,7 @@ const ReservationDetailsPage = () => {
 								</p>
 							</BookingIconTextWrapper>
 							<BookingIconTextWrapper>
-								<ClockIcon />
+								<ClockIcon color={COLORS.GRAY.G6} />
 								<p className='block'>
 									{getHumanReadableTime(selectedTime)}
 								</p>
