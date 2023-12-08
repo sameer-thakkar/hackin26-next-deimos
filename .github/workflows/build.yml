@@ -29,6 +29,27 @@ jobs:
         shell: bash
         run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
         id: extract_branch
+      - name: set aws credentials
+        id: set-aws-credentials
+        run: |
+            if [[ $APP_ENV == "production" ]]; then
+                echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
+                echo "AWS_ACCESS_KEY=${{ secrets.AWS_ACCESS_KEY_ID }}" >> "$GITHUB_ENV"
+                echo "AWS_SECRET_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> "$GITHUB_ENV"
+                echo "STATIC_FILES_BUCKET=web-static-assets-production" >> "$GITHUB_ENV"
+            elif [[ $APP_ENV == "test" ]]; then
+                echo "AWS_REGION=ap-south-1" >> "$GITHUB_ENV"
+                echo "AWS_ACCESS_KEY=${{ secrets.AWS_HEADOUT_TEST_ACCESS_KEY }}" >> "$GITHUB_ENV"
+                echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
+                echo "STATIC_FILES_BUCKET=web-static-assets-test-1" >> "$GITHUB_ENV"
+            fi
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
+          aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
       - uses: actions/setup-node@v3
         with:
           node-version: '18.17.1'
@@ -59,6 +80,15 @@ jobs:
           RELEASE_VERSION: ${{ env.GIT_VERSION }}
       - name: Check Bundle-sizes
         run: yarn bundlesize
+
+      - name: Upload Assets to S3 🪣
+        run: |
+            aws s3 cp .next/static s3://$STATIC_FILES_BUCKET/deimos/_next/static --recursive
+
+      - name: Warmup Assets from S3 🪣
+        run: |
+            node ./ci/scripts/warmup-cache.js
+
   push-ecr:
     name: "Deploy"
     needs: build
@@ -213,4 +243,4 @@ jobs:
           --source-bundle S3Bucket="$AWS_EB_S3_BUCKET",S3Key="next-deimos/$VERSION_FILE" \
           --version-label "github-$VERSION_LABEL" \
           --description "$VERSION_DESCRIPTION"
-
+  

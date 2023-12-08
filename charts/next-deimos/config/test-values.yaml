@@ -88,6 +88,7 @@ environmentVariables:
   NEXT_PUBLIC_API_CDN_BASE_URL: "https://api.test-headout.com"
   NEXT_PUBLIC_API_BASE_URL_INTERNAL: "http://calipso.test-headout.internal"
   NEXT_PUBLIC_CDN_BASE_URL: "https://assets-web.test-headout.com"
+  NEXT_PUBLIC_ASSETS_CDN_BASE_URL: "https://assets.test-headout.com"
   NEXT_PUBLIC_NODE_ENV: "test"
   NEXT_PUBLIC_AIRTABLE_API_KEY: "keyVxWBHqS7PO79vb"
   NEXT_PUBLIC_IMGIX_TOKEN: "BknugcsnCch4C9xJ"

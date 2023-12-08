@@ -20,10 +20,10 @@ const imageDomains = [
 	'cdn-imgix-open.headout.com',
 	'cdn-imgix.headout.com',
 	'images.prismic.io',
-	'static.transferz.com', // Airport transfers 
+	'static.transferz.com', // Airport transfers
 	's3.amazonaws.com',
 	'cdn-s3-open.headout.com',
-]
+];
 
 const workboxOpts = {
 	cacheId: 'headout',
@@ -45,7 +45,7 @@ const workboxOpts = {
 				},
 				cacheableResponse: {
 					statuses: [0, 200, 304],
-				}
+				},
 			},
 		},
 		{
@@ -61,7 +61,7 @@ const workboxOpts = {
 				},
 				cacheableResponse: {
 					statuses: [0, 200],
-				}
+				},
 			},
 		},
 		{
@@ -75,7 +75,7 @@ const workboxOpts = {
 				},
 				cacheableResponse: {
 					statuses: [0, 200],
-				}
+				},
 			},
 		},
 		{
@@ -89,7 +89,7 @@ const workboxOpts = {
 				},
 				cacheableResponse: {
 					statuses: [0, 200],
-				}
+				},
 			},
 		},
 		{
@@ -103,7 +103,7 @@ const workboxOpts = {
 				},
 				cacheableResponse: {
 					statuses: [0, 200],
-				}
+				},
 			},
 		},
 	],
@@ -202,7 +202,6 @@ const moduleExports = withTM(
 						test: /(desktopStyles|mobileStyles|.*-critical-styles)\.css$/,
 						use: 'raw-loader',
 					});
-					
 					config.module.rules.push({
 						test: /\.wasm$/,
 						use: ['url-loader'],
@@ -249,10 +248,12 @@ const moduleExports = withTM(
 
 					return config;
 				},
+				assetPrefix: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
 			}),
 		),
 	),
 );
+
 const SentryWebpackPluginOptions = {
 	include: '.',
 	ignore: ['node_modules', 'next.config.js'],
@@ -261,6 +262,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

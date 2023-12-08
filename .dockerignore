@@ -7,3 +7,4 @@ tests/
 # restore these hidden files
 !.next
 !.env.local
+!.env.test

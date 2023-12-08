@@ -205,7 +205,7 @@ class MyDocument extends Document {
 					<InlineFontFace />
 					<link
 						rel='preconnect dns-prefetch'
-						href='//assets-web.headout.com'
+						href={process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL}
 					/>
 					<link
 						rel='preconnect dns-prefetch'
