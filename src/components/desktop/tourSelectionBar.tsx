@@ -78,7 +78,7 @@ const SelectionDetails = styled.div`
 
 const ButtonWrapper = styled.div`
 	height: fit-content;
-	width: 14.2rem;
+	min-width: 14.2rem;
 `;
 
 type TourSelectionBarElementsProps = {

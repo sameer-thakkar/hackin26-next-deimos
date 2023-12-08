@@ -155,6 +155,7 @@ const PhotoGallery = ({
 								onSlideChanged={e => {
 									setActiveIndex(e.index);
 								}}
+								hasRoundedCorners={true}
 							>
 								{imageList?.map((item: any, index) => {
 									return (

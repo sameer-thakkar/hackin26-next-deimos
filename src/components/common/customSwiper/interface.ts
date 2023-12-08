@@ -39,6 +39,7 @@ export type SwiperProps = {
 	children: React.ReactNode[];
 	beforeChangeCallback?: (index: number) => void;
 	allowLoopOnMobile?: boolean;
+	hasRoundedCorners?: boolean;
 };
 
 export type SwiperIndexRange = {

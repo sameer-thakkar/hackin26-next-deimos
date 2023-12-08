@@ -15,6 +15,7 @@ export const SlidesWrapper = styled.div<
 	Pick<SwiperProps, 'rtl'> &
 		CSSProperties & {
 			$enableSnapScrolling: boolean;
+			$hasRoundedCorners: boolean;
 		}
 >`
 	height: 100%;
@@ -28,6 +29,9 @@ export const SlidesWrapper = styled.div<
 	scrollbar-width: none;
 	${({ $enableSnapScrolling }) =>
 		$enableSnapScrolling && 'scroll-snap-type: x mandatory;'}
+
+	${({ $hasRoundedCorners }) =>
+		$hasRoundedCorners && 'overflow-y: hidden;  border-radius: 1.2rem;'}
 
 	&::-webkit-scrollbar {
 		display: none;

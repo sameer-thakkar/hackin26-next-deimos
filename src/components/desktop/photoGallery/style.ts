@@ -96,10 +96,6 @@ export const MainMediaContainer = styled.div`
 	width: 100%;
 	max-width: 80rem;
 
-	img {
-		border-radius: 1.2rem;
-	}
-
 	button {
 		&:has(svg.prev-button) {
 			left: -1.8rem;

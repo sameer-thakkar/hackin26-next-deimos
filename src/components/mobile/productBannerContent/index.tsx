@@ -73,19 +73,21 @@ const ProductBannerContent = ({
 					onClick={onRatingClick}
 					aria-label='Read product ratings'
 				>
-					<Conditional if={showRatings}>
-						<StarFullSvg
-							width={16}
-							height={16}
-							color={colors.CANDY_1}
-						/>
-					</Conditional>
+					<div>
+						<Conditional if={showRatings}>
+							<StarFullSvg
+								width={16}
+								height={16}
+								color={colors.CANDY_1}
+							/>
+						</Conditional>
 
-					<span className='product-rating-value'>
-						{showRatings
-							? averageRating.toFixed(1)
-							: strings.CMN_NEW}
-					</span>
+						<span className='product-rating-value'>
+							{showRatings
+								? averageRating.toFixed(1)
+								: strings.CMN_NEW}
+						</span>
+					</div>
 
 					<Conditional if={showRatings}>
 						<LSpan className='product-rating-text'>

@@ -216,7 +216,7 @@ const CustomTourFields = ({
 					size='full'
 					title={displayNameLabel}
 					error={showErrorMessage}
-					tailwind={showErrorMessage && isMobile ? 'mb-3' : ''}
+					tailwind={showErrorMessage && isMobile ? 'mb-3 w-full' : ''}
 				>
 					<Input
 						height={null}

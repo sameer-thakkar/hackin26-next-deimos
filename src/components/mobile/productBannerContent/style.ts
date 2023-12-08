@@ -37,21 +37,25 @@ export const ProductName = styled.h1`
 export const ProductRating = styled.button<{ $ratingColor: string }>`
 	display: flex;
 	align-items: center;
-	padding: 0.2rem;
+	padding: 0.2rem 0.4rem;
+	gap: 0.4rem;
 	background-color: ${colors.WHITE};
 	color: ${({ $ratingColor }) => $ratingColor};
 	border-radius: 0.4rem;
 	pointer-events: all;
 
+	div {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+	}
+
 	.product-rating-value {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-		text-transform: uppercase;
-		margin: 0 0.2rem 0 0.25rem;
-		font-size: 1.2rem;
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
 	}
 
 	.product-rating-text {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-		font-size: 1rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		text-decoration-line: underline;
 	}
 `;

@@ -120,6 +120,7 @@ export const Swiper = ({
 	children = [],
 	beforeChangeCallback,
 	allowLoopOnMobile = false,
+	hasRoundedCorners = false,
 }: SwiperProps) => {
 	const [swiperWidth, setSwiperWidth] = useState(0);
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
@@ -532,6 +533,7 @@ export const Swiper = ({
 				rtl={rtlEnabled}
 				ref={slidesWrapperRef as any}
 				$enableSnapScrolling={!isCustomScrollingInProgress}
+				$hasRoundedCorners={hasRoundedCorners}
 				style={swiperWidth ? { ...{ width: swiperWidth } } : {}}
 			>
 				{children.map((child, i) => (

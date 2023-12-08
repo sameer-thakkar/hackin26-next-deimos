@@ -180,11 +180,14 @@ class SectionsTabCarousel extends React.Component<
 		}
 	};
 
-	onSectionTabClick = async ({ type, title }: any) => {
+	onSectionTabClick = async ({ type, title }: any, index: number) => {
 		const { onOverrideLazyload } = this.props;
 		if (onOverrideLazyload) await onOverrideLazyload();
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const selectionElement = document.getElementById(constructedId);
+		this.setState({
+			activeSection: index + 1,
+		});
 		window.scrollTo({
 			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			top: selectionElement.offsetTop - 129 - 80 - 38,
@@ -202,6 +205,7 @@ class SectionsTabCarousel extends React.Component<
 
 	render() {
 		const { innerWrapperWidth, activeSection } = this.state;
+
 		// @ts-expect-error TS(2339): Property 'sectionTabInfos' does not exist on type ... Remove this comment to see the full error message
 		const { sectionTabInfos, isOnCollectionsPage } = this.props;
 		const isCardsArrowsRequired = innerWrapperWidth > 1200;
@@ -219,7 +223,7 @@ class SectionsTabCarousel extends React.Component<
 							key={id}
 							id={id}
 							onClick={() =>
-								this.onSectionTabClick({ type, title })
+								this.onSectionTabClick({ type, title }, index)
 							}
 							// @ts-expect-error TS(2769): No overload matches this call.
 							categoryName={title}

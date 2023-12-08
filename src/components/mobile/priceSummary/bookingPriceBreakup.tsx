@@ -12,6 +12,7 @@ import {
 	getCouponCashbackAmount,
 	getCurrency,
 	getDiscount,
+	getExtraChargesList,
 	getInventoryDiscount,
 	getPricePayable,
 	getPriceSaved,
@@ -55,11 +56,13 @@ const BookingPriceBreakup = (props: any) => {
 	const priceSavedAmount = getPriceSaved(breakup);
 	const priceSavedAsString = formatPrice(priceSavedAmount, currency);
 	const billableCurrency = getBillableCurrency(breakup);
+	const hasExtraCharges = getExtraChargesList(breakup)?.length;
 
 	return (
 		<Fragment>
 			<Conditional
 				if={
+					hasExtraCharges ||
 					walletCreditsUsed ||
 					promoCodeDiscount ||
 					couponCashback ||
