@@ -259,6 +259,21 @@ class ProductPageElements extends ProductPageBase {
 		showMachineTranslatedCalloutBanner: false,
 	};
 
+	constructor(props: any) {
+		super(props);
+		this.state = {
+			isCalendarOpen: false,
+			showAppOnlyPopup: false,
+			isRedesignedExperiment: false,
+			isAppOnlyExperimentRecorded: false,
+			isButtonLoading: false,
+			isSwitchedToOriginalLang: false,
+			isContentTranslating: false,
+			isLoadingContent: !props.isBot,
+			showMachineTranslatedCalloutBanner: false,
+		};
+	}
+
 	componentDidMount() {
 		const { location, product, isBot } = this.props;
 
