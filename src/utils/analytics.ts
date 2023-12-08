@@ -364,6 +364,7 @@ export const trackDateSelected = ({
 	isDefaultDate,
 	eventName = 'Experience Date Selected',
 	hasDiscount = false,
+	availableToursCount,
 	...otherProps
 }: trackDateSelectedProps) => {
 	const properties: trackDateSelectedProps = {
@@ -377,6 +378,7 @@ export const trackDateSelected = ({
 		'Lead Time Days': leadingDays ?? null,
 		'Triggered By': isDefaultDate ? 'Automatic' : 'User',
 		'Discounted Seat Available': hasDiscount,
+		'Available Tours': availableToursCount ?? null,
 		...otherProps,
 	};
 	if (prevDate) {

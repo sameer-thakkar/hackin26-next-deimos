@@ -17,6 +17,7 @@ import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
+	getAvailableToursCount,
 	getCurrentBookingStage,
 	getSelectedInventoryDiscount,
 	getUpdatedPaxDetails,
@@ -286,6 +287,13 @@ class BookingFlowData extends React.Component<
 				inventoryData?.inventoryMap?.[date] ?? {};
 			const hasDiscount =
 				listingPrice && retailPrice && retailPrice > listingPrice;
+
+			const availableToursCount =
+				flowType === ANALYTICS_FLOW_TYPE.MULTI_TOUR ||
+				flowType === ANALYTICS_FLOW_TYPE.SINGLE_TOUR
+					? getAvailableToursCount(inventoryData, date)
+					: null;
+
 			trackDateSelected({
 				tgid: id,
 				isDefaultDate,
@@ -294,6 +302,7 @@ class BookingFlowData extends React.Component<
 				date,
 				tourId,
 				hasDiscount,
+				availableToursCount,
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {

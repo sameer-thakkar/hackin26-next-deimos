@@ -19,6 +19,7 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	getAvailableToursCount,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	handleCachedDateExpiry,
@@ -53,6 +54,7 @@ import {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	CALENDAR_CONSTS,
@@ -537,16 +539,24 @@ class HorizontalDateList extends React.PureComponent<
 			comparisonTableProductInfo: { cityCode },
 			booking,
 			product,
+			inventoryData,
 		} = this.props;
-		const { selectedTourId } = booking;
+		const { selectedTourId, selectedDate } = booking;
 		const flowType = getAnalyticsFlowType(product);
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
+		const availableToursCount =
+			flowType === ANALYTICS_FLOW_TYPE.MULTI_TOUR ||
+			flowType === ANALYTICS_FLOW_TYPE.SINGLE_TOUR
+				? getAvailableToursCount(inventoryData, selectedDate)
+				: null;
+
 		trackDateSelected({
 			date: dateStr,
 			leadingDays: computeDaysTillExperience(dateStr, timeZone),
 			tgid: id,
 			flowType,
 			tourId: selectedTourId,
+			availableToursCount,
 		});
 	};
 

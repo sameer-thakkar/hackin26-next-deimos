@@ -24,6 +24,7 @@ import {
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	getAvailableToursCount,
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
@@ -36,6 +37,7 @@ import {
 } from 'Utils/productUtils';
 import {
 	getBooking,
+	getCalendarInventories,
 	getCitiesMap,
 	getDomainConfig,
 	getHost,
@@ -47,7 +49,7 @@ import { fetchPricingForRange } from 'Thunks/pricing';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -154,6 +156,8 @@ type BookButtonCardElementsProps = {
 	isButtonLoading?: boolean;
 	setIsButtonLoading: (state: boolean) => void;
 	isRedesignedExperiment?: boolean;
+	mbName?: string;
+	getInventoryData?: (...args: any[]) => any;
 };
 
 type onFetchPricingArgs = {
@@ -175,20 +179,35 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	componentDidUpdate(prevProps: BookButtonCardElementsProps) {
-		// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { product, pricing, booking, citiesMap, mbName } = this.props;
+		const {
+			product,
+			pricing,
+			booking,
+			citiesMap,
+			mbName,
+			getInventoryData,
+		} = this.props;
 		const { booking: prevBooking } = prevProps;
 		if (booking && prevBooking) {
-			const { id, selectedDate: date } = booking;
+			const { id, selectedDate: date, selectedTourId: tourId } = booking;
 			const { selectedDate: prevDate } = prevBooking;
 			if (pricing && date && date !== prevDate) {
 				const timeZone =
 					citiesMap?.[getTourCityCode(product)]?.timeZone;
+				const flowType = getAnalyticsFlowType(product);
+				const inventoryData = getInventoryData?.(tourId);
+				const availableToursCount =
+					flowType === ANALYTICS_FLOW_TYPE.MULTI_TOUR ||
+					flowType === ANALYTICS_FLOW_TYPE.SINGLE_TOUR
+						? getAvailableToursCount(inventoryData, date)
+						: null;
+
 				trackDateSelected({
 					date,
-					flowType: getAnalyticsFlowType(product),
+					flowType,
 					tgid: id,
 					leadingDays: computeDaysTillExperience(date, timeZone),
+					availableToursCount,
 					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				});
 			}
@@ -210,15 +229,22 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	trackDateSelected = ({ id, date, tourId }: any) => {
-		// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { citiesMap, product, mbName } = this.props;
+		const { citiesMap, product, mbName, getInventoryData } = this.props;
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const inventoryData = getInventoryData?.(tourId);
+		const flowType = getAnalyticsFlowType(product);
+		const availableToursCount =
+			flowType === ANALYTICS_FLOW_TYPE.MULTI_TOUR ||
+			flowType === ANALYTICS_FLOW_TYPE.SINGLE_TOUR
+				? getAvailableToursCount(inventoryData, date)
+				: null;
+
 		trackDateSelected({
-			// flowType,
 			tourId,
 			tgid: id,
 			date,
 			leadingDays: computeDaysTillExperience(date, timeZone),
+			availableToursCount,
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 	};
@@ -418,6 +444,8 @@ class BookButtonCardElements extends React.Component<
 const mapStateToProps = (state: any, ownProps: any) => {
 	const id = ownProps.router.query.id;
 	const { name, showCashbackInfo } = getDomainConfig(state);
+	const getInventoryData = (tourId: any) =>
+		getCalendarInventories(state, id, tourId);
 
 	return {
 		booking: getBooking(state, id),
@@ -427,6 +455,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host: getHost(state),
 		mbName: name,
 		showCashbackInfo,
+		getInventoryData,
 	};
 };
 

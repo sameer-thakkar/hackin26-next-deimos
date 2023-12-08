@@ -1825,7 +1825,7 @@ export async function fetchExternalSeatmap(
 		notify.show('Failed to fetch seatmap', 'error', 3000);
 	}
 }
-  
+
 export const mapBroadwayInboundSectionName = (section: string) => {
 	switch (section) {
 		case 'ORCH':
@@ -1871,4 +1871,10 @@ export const mapBroadwayInboundSectionColors = (section: string) => {
 		default:
 			return '';
 	}
+};
+
+export const getAvailableToursCount = (inventoryData: any, date: any) => {
+	const { availableTourIds } = inventoryData?.inventoryMap?.[date] ?? {};
+
+	return Array.isArray(availableTourIds) ? availableTourIds.length : null;
 };

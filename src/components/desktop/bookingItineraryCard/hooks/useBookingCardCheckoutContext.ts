@@ -93,16 +93,17 @@ export const useBookingCardCheckoutContext = (
 				? product?.imageUploads?.[0]?.url
 				: null;
 
-		let ticketDescription
-    if(isExternalSeatmapProduct(product)){
-      ticketDescription = getEntradasTicketDescription(booking)
-    }else{
-      ticketDescription = flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? getSeatMapTicketDescription(booking)
-				: seatNumbers && seatNumbers.length > 0
-				? seatNumbers.join(', ')
-				: getTicketDescriptionfromBookingUtils(booking, pricing);
-    }
+		let ticketDescription;
+		if (isExternalSeatmapProduct(product)) {
+			ticketDescription = getEntradasTicketDescription(booking);
+		} else {
+			ticketDescription =
+				flowType === BOOKING_FLOW_TYPE.SEATMAP
+					? getSeatMapTicketDescription(booking)
+					: seatNumbers && seatNumbers.length > 0
+					? seatNumbers.join(', ')
+					: getTicketDescriptionfromBookingUtils(booking, pricing);
+		}
 		return { name, imageUrl, ticketDescription };
 	};
 
