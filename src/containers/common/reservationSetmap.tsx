@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import DOMPurify from 'dompurify';
 import styled from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
@@ -67,6 +68,10 @@ const SeatmapContainer = styled.div<{
 	height: 100%;
 	position: relative;
 
+	transition: transform 800ms ease;
+	transform-origin: ${({ $highlighterPosition }) =>
+		`${$highlighterPosition?.x}px ${$highlighterPosition?.y}px`};
+
 	&::before,
 	&::after {
 		content: '';
@@ -94,7 +99,7 @@ const SeatmapContainer = styled.div<{
 			ease-in-out 1.5s infinite;
 	}
 
-	svg {
+	svg:not(.seatmap-tick-svg) {
 		width: 100%;
 		height: 100%;
 		position: absolute;
@@ -113,9 +118,12 @@ const SeatmapContainer = styled.div<{
 		opacity: 0;
 		animation: highlighterFadeIn 400ms cubic-bezier(0.6, 0, 0.4, 1) 1.1s
 			forwards;
-		svg {
-			width: 60%;
-			height: 60%;
+		.seatmap-tick-svg {
+			transform-origin: 50% 50%;
+			width: 100%;
+			height: 100%;
+			transform: scale(0.6);
+			margin: auto auto;
 		}
 	}
 	${({ $seatSelector }) => `
@@ -128,15 +136,16 @@ const SeatmapContainer = styled.div<{
 
 type ReservationSeatmapProps = {
 	id: string;
-	uid?: string;
 	seatsObject: any;
 };
 
 export const ReservationSetmap = ({
 	id,
 	seatsObject,
-	uid,
 }: ReservationSeatmapProps) => {
+	const seatmapContainerRef = useRef<HTMLDivElement | null>(null);
+	const uid = '-' + Math.ceil(Math.random() * 10000).toString();
+
 	const url = `https://cdn-s3.headout.com/lofi-seatmaps/${id}.svg`;
 	const [loading, toggleLoader] = useState(false);
 	const [svgContent, setSvgContent] = useState('');
@@ -162,7 +171,7 @@ export const ReservationSetmap = ({
 			setSectionColor(mapBroadwayInboundSectionColors(sectionName));
 		const rowName = row.toLowerCase();
 		return seatNumbers
-			.sort()
+			.sort((a: string, b: string) => parseInt(a) - parseInt(b))
 			.map(
 				(seatNum: any) => `.seat-${sectionName}-${rowName}-${seatNum}`,
 			);
@@ -180,15 +189,16 @@ export const ReservationSetmap = ({
 	}, []);
 
 	const placeTicks = () => {
-		if (loading || typeof window === 'undefined' || !document) return;
-		const seatmapContainer = document.querySelector('#seatmap-container');
+		const seatmapContainer = seatmapContainerRef.current;
+		if (loading || typeof window === 'undefined' || !seatmapContainer)
+			return;
 		if (!seatmapContainer) return;
 		const seatmapContainerRect = seatmapContainer.getBoundingClientRect();
 		seatmapContainer.querySelectorAll('.tick-container')?.forEach(tick => {
 			tick.remove();
 		});
 		seatsSelector.forEach(selector => {
-			const seat = document
+			const seat = seatmapContainer
 				.querySelector(selector)
 				?.getBoundingClientRect();
 			if (!seat) return;
@@ -205,15 +215,19 @@ export const ReservationSetmap = ({
 	};
 
 	const placeHighlighter = () => {
-		if (loading || typeof window === 'undefined' || !document) return;
-		const seatmapContainer = document
-			.querySelector('#seatmap-container')
-			?.getBoundingClientRect();
+		if (
+			loading ||
+			typeof window === 'undefined' ||
+			!seatmapContainerRef.current
+		)
+			return;
+		const seatmapContainer =
+			seatmapContainerRef.current?.getBoundingClientRect();
 		const middleSeatPointer = (seatsSelector.length - 1) / 2;
-		const middleSeat = document
+		const middleSeat = seatmapContainerRef.current
 			.querySelector(seatsSelector[Math.floor(middleSeatPointer)])
 			?.getBoundingClientRect();
-		const middleSeatTwo = document
+		const middleSeatTwo = seatmapContainerRef.current
 			.querySelector(seatsSelector[Math.ceil(middleSeatPointer)])
 			?.getBoundingClientRect();
 		if (!seatmapContainer || !middleSeat || !middleSeatTwo) return;
@@ -225,10 +239,11 @@ export const ReservationSetmap = ({
 			(isEven(seatCount)
 				? middleSeatTwo.right - middleSeat.left
 				: middleSeat.width) / 2;
-		setHighlightPosition({
+		const highlighterPosition = {
 			x: middleSeat.left - seatmapContainer.left + horizontalDelta,
 			y: middleSeat.top + verticalDelta - seatmapContainer.top,
-		});
+		};
+		setHighlightPosition(highlighterPosition);
 		setHighlighterSize(
 			middleSeat.width * (seatCount + (seatCount < 3 ? 8 : 6)),
 		);
@@ -264,9 +279,9 @@ export const ReservationSetmap = ({
 
 	return (
 		<SeatmapContainer
-			id='seatmap-container'
+			ref={seatmapContainerRef}
 			$uid={uid}
-			dangerouslySetInnerHTML={{ __html: svgContent }}
+			dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(svgContent) }}
 			$seatSelector={seatsSelector.join(',')}
 			$seatsCount={seatCount}
 			$highlighterPosition={highlighterPosition}

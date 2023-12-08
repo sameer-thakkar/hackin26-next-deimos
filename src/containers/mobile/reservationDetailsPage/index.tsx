@@ -53,6 +53,7 @@ import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getPaxFromUrl, getSanitizedPaxQuery } from 'Utils/urlUtils';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BROADWAY_TIMER_DEFAULT,
@@ -66,107 +67,127 @@ const ReleaseSwipeSheet = ({
 	handleSeatsRelease: () => void;
 	toggleModal: (state: any) => void;
 	expiryTime: Date;
-}) => (
-	<SlideUpPopup
-		popupHeight='34rem'
-		showHeading={false}
-		bodyStyles={{ padding: 0 }}
-		wrapperStyles={{ padding: 0 }}
-		onClose={() => {
-			trackEvent({
-				eventName: 'Select Page Drawer Closed',
-				'Drawer Type': 'release',
-			});
-			toggleModal(false);
-		}}
-	>
-		<Timer
-			//@ts-expect-error
-			duration={BROADWAY_TIMER_DEFAULT}
-			text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
-			expiryTime={expiryTime}
-			isModal
-		/>
-		<ReleaseModalWrapper>
-			<h3 className='modal-content-heading'>
-				{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_HEADING}
-			</h3>
-			<p className='modal-content-text'>
-				{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_TEXT}
-			</p>
-		</ReleaseModalWrapper>
-		<ModalCTASectionWrapper>
-			<ModalCTAWrapper>
-				<Button
-					color='purps'
-					size='medium'
-					variant='tertiary'
-					text={strings.BROADWAY_SELECT.RELEASE_SEATS_DENY_CTA_TEXT}
-					onClick={() => {
-						trackEvent({
-							eventName: 'Select Page CTA Clicked',
-							Label: 'Keep',
-							'Drawer Type': 'release',
-						});
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'release',
-						});
-						toggleModal(false);
-					}}
-				/>
-			</ModalCTAWrapper>
-			<ModalCTAWrapper>
-				<Button
-					color='purps'
-					size='medium'
-					variant='primary'
-					text={
-						strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRM_CTA_TEXT
-					}
-					onClick={() => {
-						trackEvent({
-							eventName: 'Select Page CTA Clicked',
-							Label: 'Release',
-							'Drawer Type': 'release',
-						});
-						handleSeatsRelease();
-					}}
-				/>
-			</ModalCTAWrapper>
-		</ModalCTASectionWrapper>
-	</SlideUpPopup>
-);
+}) => {
+	useEffect(() => {
+		trackEvent({
+			eventName: 'Select Page Drawer Opened',
+			'Drawer Type': 'release',
+		});
+	}, []);
 
-const TimeOutSwipeSheet = ({ handleClick }: { handleClick: () => void }) => (
-	<SlideUpPopup
-		popupHeight='26.82rem'
-		showHeading={false}
-		bodyStyles={{ padding: 0 }}
-		wrapperStyles={{ padding: 0 }}
-		onClose={handleClick}
-	>
-		<ReleaseModalWrapper>
-			<h3 className='modal-content-heading'>
-				{strings.BROADWAY_SELECT.TIMEOUT_HEADING}
-			</h3>
-			<p className='modal-content-text'>
-				{strings.BROADWAY_SELECT.TIMEOUT_TEXT}
-			</p>
-		</ReleaseModalWrapper>
-		<ModalCTASectionWrapper>
-			<ModalCTAWrapper>
-				<Button
-					color='purps'
-					size='medium'
-					variant='primary'
-					text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
-					onClick={handleClick}
-				/>
-			</ModalCTAWrapper>
-		</ModalCTASectionWrapper>
-	</SlideUpPopup>
-);
+	return (
+		<SlideUpPopup
+			popupHeight='34rem'
+			showHeading={false}
+			bodyStyles={{ padding: 0 }}
+			wrapperStyles={{ padding: 0 }}
+			onClose={() => {
+				trackEvent({
+					eventName: 'Select Page Drawer Closed',
+					'Drawer Type': 'release',
+				});
+				toggleModal(false);
+			}}
+		>
+			<Timer
+				//@ts-expect-error
+				duration={BROADWAY_TIMER_DEFAULT}
+				text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
+				expiryTime={expiryTime}
+				isModal
+			/>
+			<ReleaseModalWrapper>
+				<h3 className='modal-content-heading'>
+					{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_HEADING}
+				</h3>
+				<p className='modal-content-text'>
+					{strings.BROADWAY_SELECT.RELEASE_SEATS_CONFIRMATION_TEXT}
+				</p>
+			</ReleaseModalWrapper>
+			<ModalCTASectionWrapper>
+				<ModalCTAWrapper>
+					<Button
+						color='purps'
+						size='medium'
+						variant='tertiary'
+						text={
+							strings.BROADWAY_SELECT.RELEASE_SEATS_DENY_CTA_TEXT
+						}
+						onClick={() => {
+							trackEvent({
+								eventName: 'Select Page CTA Clicked',
+								Label: 'Keep',
+								'Drawer Type': 'release',
+							});
+							trackEvent({
+								eventName: 'Select Page Drawer Closed',
+								'Drawer Type': 'release',
+							});
+							toggleModal(false);
+						}}
+					/>
+				</ModalCTAWrapper>
+				<ModalCTAWrapper>
+					<Button
+						color='purps'
+						size='medium'
+						variant='primary'
+						text={
+							strings.BROADWAY_SELECT
+								.RELEASE_SEATS_CONFIRM_CTA_TEXT
+						}
+						onClick={() => {
+							trackEvent({
+								eventName: 'Select Page CTA Clicked',
+								Label: 'Release',
+								'Drawer Type': 'release',
+							});
+							handleSeatsRelease();
+						}}
+					/>
+				</ModalCTAWrapper>
+			</ModalCTASectionWrapper>
+		</SlideUpPopup>
+	);
+};
+
+const TimeOutSwipeSheet = ({ handleClick }: { handleClick: () => void }) => {
+	useEffect(() => {
+		trackEvent({
+			eventName: 'Select Page Drawer Opened',
+			'Drawer Type': 'release',
+		});
+	}, []);
+	return (
+		<SlideUpPopup
+			popupHeight='26.82rem'
+			showHeading={false}
+			bodyStyles={{ padding: 0 }}
+			wrapperStyles={{ padding: 0 }}
+			onClose={handleClick}
+		>
+			<ReleaseModalWrapper>
+				<h3 className='modal-content-heading'>
+					{strings.BROADWAY_SELECT.TIMEOUT_HEADING}
+				</h3>
+				<p className='modal-content-text'>
+					{strings.BROADWAY_SELECT.TIMEOUT_TEXT}
+				</p>
+			</ReleaseModalWrapper>
+			<ModalCTASectionWrapper>
+				<ModalCTAWrapper>
+					<Button
+						color='purps'
+						size='medium'
+						variant='primary'
+						text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
+						onClick={handleClick}
+					/>
+				</ModalCTAWrapper>
+			</ModalCTASectionWrapper>
+		</SlideUpPopup>
+	);
+};
 
 const ReservationDetailsPage = () => {
 	const router = useRouter();
@@ -220,11 +241,14 @@ const ReservationDetailsPage = () => {
 		const price = getListingPriceFromPriceProfile(
 			selectedTour.priceProfile,
 		);
-		return formatPrice(numPax * price, currency, true, 2);
+		return formatPrice(numPax * price, currency);
 	};
 
 	const handleSvgClick = () => {
 		toggleSeatmap(true);
+		trackEvent({
+			eventName: 'Seatmap Expanded',
+		});
 		router.push(`${router.asPath}&seatmapOpen=true`, undefined, {
 			shallow: true,
 		});
@@ -232,10 +256,18 @@ const ReservationDetailsPage = () => {
 
 	const handleCancelClick = () => {
 		toggleModal('release');
+		trackEvent({
+			eventName: 'Select Page Popup CTA Clicked',
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Cancel',
+		});
 	};
 
 	const handleBackClick = () => {
 		toggleSeatmap(false);
+		trackEvent({
+			eventName: 'Select Page Popup CTA Clicked',
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Back',
+		});
 		router.back();
 	};
 
@@ -250,6 +282,10 @@ const ReservationDetailsPage = () => {
 	};
 
 	const handleConfirmClick = () => {
+		trackEvent({
+			eventName: 'Select Page Popup CTA Clicked',
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Confirm',
+		});
 		bookingFlowPush({
 			id,
 			lang,
@@ -292,7 +328,6 @@ const ReservationDetailsPage = () => {
 							key='expanded-seatmap'
 							id={id}
 							seatsObject={seatsObject}
-							uid='expanded-seaatmap'
 						/>
 					</SeatmapSvgContainer>
 				</Conditional>
@@ -365,12 +400,11 @@ const ReservationDetailsPage = () => {
 								className='svg-container'
 								onClick={handleSvgClick}
 							>
-								{SeatmapExpand}
+								<SeatmapExpand />
 								<ReservationSetmap
 									key='small-seatmap'
 									id={id}
 									seatsObject={seatsObject}
-									uid='small-seatmap'
 								/>
 							</div>
 						</SeatmapContainer>

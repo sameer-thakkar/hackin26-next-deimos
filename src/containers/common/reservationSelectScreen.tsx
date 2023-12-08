@@ -38,6 +38,7 @@ import {
 } from 'Utils/analytics';
 import {
 	bookingFlowPush,
+	getBookingFlowUrl,
 	getDefaultPaxType,
 	getValidBroadwayPax,
 } from 'Utils/bookingFlowUtils';
@@ -274,6 +275,7 @@ const BroadwaySelectPage = ({
 	isDesktop,
 	hsid,
 }: any) => {
+	const router = useRouter();
 	const {
 		selectedDate,
 		selectedTime,
@@ -321,9 +323,10 @@ const BroadwaySelectPage = ({
 	const showSeatmap = useMemo(
 		() =>
 			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
-			isDesktop &&
 			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
+				isDesktop
+					? EXPERIMENT_NAMES.RESERVATION_SEATMAP
+					: EXPERIMENT_NAMES.RESERVATION_SEATMAP_MWEB,
 				hsid,
 				true,
 			) === VARIANTS.TREATMENT,
@@ -416,12 +419,11 @@ const BroadwaySelectPage = ({
 			eventName: 'Select Page CTA Clicked',
 			Label: 'Confirm',
 		});
-		if (
-			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
-			isDesktop
-		) {
+		if (BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id))) {
 			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
+				isDesktop
+					? EXPERIMENT_NAMES.RESERVATION_SEATMAP
+					: EXPERIMENT_NAMES.RESERVATION_SEATMAP_MWEB,
 				hsid,
 			);
 		}
@@ -1304,14 +1306,15 @@ const BroadwaySelectPage = ({
 						seatsObject={seatsObject}
 					/>
 				);
-			// TODO: TO BE UNCOMMENTED WHEN TAKING MWEB LIVE
-			// setDisplayModal(false);
-			// router.push(
-			// 	`/book/${id}/${BOOKING_FLOW_STAGE.SELECT}/${
-			// 		BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS
-			// 	}?${window?.location?.href?.split('?')[1] ?? ''}`,
-			// );
-			// return;
+			setDisplayModal(false);
+			const nextUrl = getBookingFlowUrl({
+				id,
+				lang,
+				stage: BOOKING_FLOW_STAGE.SELECT,
+				subStage: BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS,
+			});
+			router.push(nextUrl);
+			return;
 		}
 		return isDesktop ? (
 			<SlimModal

@@ -47,11 +47,13 @@ const LoaderTextWrapper = styled.div<{ isDesktop: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: ${({ isDesktop }) => (isDesktop ? '0.4rem' : '0.8rem')};
 		color: ${COLORS.GRAY.G2};
+		white-space: nowrap;
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		margin-bottom: ${({ isDesktop }) => (isDesktop ? '2.5rem' : '2rem')};
 		color: ${COLORS.GRAY.G2};
+		white-space: nowrap;
 	}
 `;
 

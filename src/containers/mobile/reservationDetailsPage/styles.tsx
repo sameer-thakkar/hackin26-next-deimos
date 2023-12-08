@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import css from 'styled-jsx/css';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
@@ -10,9 +9,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const PageWrapper = styled.main`
 	min-height: calc(100vh - 17.2rem);
+	min-height: calc(var(--1dvh, 1vh) * 100 - 17.2rem);
+	min-height: calc(100dvh - 17.2rem);
 	display: flex;
 	flex-direction: column;
 	position: relative;
+	margin-bottom: 11.6rem;
 	${TimerWrapper} {
 		margin-bottom: 0;
 	}
@@ -141,6 +143,7 @@ export const TicketBody = styled.div<{ $sectionColor: string }>`
 			height: 1.2rem;
 			border-radius: 100%;
 			background-color: ${({ $sectionColor }) => $sectionColor};
+			margin: auto 0;
 		}
 		.seat-numbers {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
@@ -187,6 +190,8 @@ export const BottomBar = styled.div`
 	width: 100%;
 	box-shadow: 0 -0.2rem 1.2rem 0 #5454541a;
 	padding: 1.6rem 2.4rem;
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	z-index: 100;
 	.button-container {
 		display: flex;
 		gap: 1.7rem;
@@ -223,6 +228,7 @@ export const SeatmapContainer = styled.div`
 			position: absolute;
 			top: 0.8rem;
 			right: 0.8rem;
+			z-index: 100;
 		}
 	}
 `;

@@ -2061,7 +2061,7 @@ export const IT = {
 	ROW: 'Fila',
 	SECTION: 'Sezione',
 	SELECTION_LABEL: 'I migliori posti vicini in questa sezione',
-	SELECTION_LABEL_SINGULAR: 'Your seats are together',
-	TICKET: 'Ticket',
+	SELECTION_LABEL_SINGULAR: 'Il miglior posto in questa sezione',
+	TICKET: 'Biglietto',
 	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
 };
