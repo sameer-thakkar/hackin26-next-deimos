@@ -6,6 +6,7 @@ export type SectionNavigatorProps = {
 		eventName: string;
 		additionalProperties?: object;
 	};
+	onTabSelection?: (activeTab: string) => void;
 };
 
 export type SectionNavigatorItem = {

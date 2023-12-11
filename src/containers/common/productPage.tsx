@@ -213,15 +213,21 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		}
 	};
 
+	getAccordionHeading(element: HTMLDetailsElement): string | undefined {
+		const target: HTMLHeadingElement | null =
+			element.querySelector('summary h2');
+
+		return target?.innerText;
+	}
+
 	generateNavigationSections(): SectionNavigatorItem[] {
 		const nodes = document.querySelectorAll('details');
 		const headings: string[] = [];
 
 		nodes.forEach(elem => {
-			const target: HTMLHeadingElement | null =
-				elem.querySelector('summary h2');
-			if (target) {
-				headings.push(target.innerText);
+			const heading = this.getAccordionHeading(elem);
+			if (heading) {
+				headings.push(heading);
 			}
 		});
 

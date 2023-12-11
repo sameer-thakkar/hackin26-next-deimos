@@ -28,6 +28,7 @@ const SectionNavigator = ({
 	topOffset,
 	isVisible,
 	sectionTabEventConfig,
+	onTabSelection,
 }: SectionNavigatorProps) => {
 	const observerRef = useRef<IntersectionObserver>();
 	const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -90,6 +91,7 @@ const SectionNavigator = ({
 				top: scrollPosition,
 				behavior: 'smooth',
 			});
+			onTabSelection?.(sectionId);
 			trackSectionTabClicked(sectionId);
 		}
 	};

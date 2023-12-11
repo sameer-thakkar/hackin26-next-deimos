@@ -37,8 +37,11 @@ import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRatin
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
+import ContentSkeletonLoader from 'Components/desktop/product/contentSkeletonLoader';
 import ProductOverview from 'Components/desktop/productOverview';
+import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
+import { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
@@ -584,6 +587,15 @@ class ProductPageElements extends ProductPageBase {
 		</StickyWrapper>
 	);
 
+	handleSectionNavigatorTabSelection = (activeTabId: string) => {
+		const target = document.getElementById(activeTabId);
+
+		if (target) {
+			target.setAttribute('open', 'true');
+			target.ariaExpanded = 'true';
+		}
+	};
+
 	trackVariantSelection = ({ id, variantId, product }: any) => {
 		trackEvent({
 			eventName: 'Experience Variant Selected',
@@ -803,6 +815,7 @@ class ProductPageElements extends ProductPageBase {
 						sectionTabEventConfig={
 							stickySectionNavigatorEventConfig
 						}
+						onTabSelection={this.handleSectionNavigatorTabSelection}
 					/>
 				</Conditional>
 				<ProductPageWrapper
