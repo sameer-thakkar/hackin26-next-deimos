@@ -130,6 +130,8 @@ const colors = {
 	DARK_BLOB_BG: '#FF007A',
 	DARK_PURPLE_AVATAR_BG: '#231429',
 	DARK_PURPLE_BANNER_BG: '#140029',
+	PALE_BLUE: '#EFF4FF',
+	PALE_CYAN: '#EFFCFF',
 };
 
 export default colors;

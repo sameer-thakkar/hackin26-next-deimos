@@ -16,6 +16,8 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import LongDescriptors from 'Components/common/descriptors/longDescriptors';
+import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HtmlSection from 'Components/common/htmlSection';
 import MapSection from 'Components/common/mapSection';
@@ -182,10 +184,13 @@ const SideBarWrapper = styled.div<{
 	width: ${({ $isMultiLayout }) => ($isMultiLayout ? '38.4rem' : '28.2rem')};
 `;
 
-export const ProductTitleRatingsWrapper = styled.div`
+export const ProductTitleRatingsWrapper = styled.div<{
+	$includeDescriptors?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
-	margin-bottom: 2.4rem;
+	margin-bottom: ${({ $includeDescriptors }) =>
+		$includeDescriptors ? '0.8rem' : '2.4rem'};
 `;
 
 const StickyWrapper = styled.div`
@@ -238,6 +243,7 @@ class ProductPageElements extends ProductPageBase {
 		showAppOnlyPopup: false,
 		isAppOnlyExperimentRecorded: false,
 		isButtonLoading: false,
+		isRedesignedDescriptors: false,
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
@@ -257,6 +263,7 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang: false,
 			isContentTranslating: false,
 			showMachineTranslatedCalloutBanner: false,
+			isRedesignedDescriptors: false,
 			showStickySectionNavigation: false,
 			isSectionNavigatorInitialized: false,
 			navigatorSections: [],
@@ -276,6 +283,8 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+
+		this.setDescriptorsRedesignVariant();
 
 		this.setMachineTranslateCalloutBannerVisibility();
 
@@ -308,6 +317,10 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid && hsid !== prevHsid && !this.state.isRedesignedDescriptors) {
+			this.setDescriptorsRedesignVariant();
+		}
 
 		if (product) {
 			this.preCalculate();
@@ -721,6 +734,7 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 			poiInfo,
 			experienceVideo,
+			descriptors,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -761,6 +775,7 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			isContentTranslating,
+			isRedesignedDescriptors,
 			showStickySectionNavigation,
 			isSectionNavigatorInitialized,
 			navigatorSections,
@@ -809,7 +824,9 @@ class ProductPageElements extends ProductPageBase {
 
 					<MainContent $isMultiLayout={useMultiLayout}>
 						<TopWrapper className='top-wrapper'>
-							<ProductTitleRatingsWrapper>
+							<ProductTitleRatingsWrapper
+								$includeDescriptors={isRedesignedDescriptors}
+							>
 								<ExperienceCategoryRating
 									primarySubCategory={
 										product.primarySubCategory?.displayName
@@ -825,6 +842,10 @@ class ProductPageElements extends ProductPageBase {
 									{suffixProductName}
 								</ProductName>
 							</ProductTitleRatingsWrapper>
+
+							<Conditional if={isRedesignedDescriptors}>
+								<ShortDescriptors descriptors={descriptors} />
+							</Conditional>
 
 							<RenderOneOf
 								positionalConditions={[
@@ -855,11 +876,24 @@ class ProductPageElements extends ProductPageBase {
 						</TopWrapper>
 
 						<DetailsWrapper className='details-wrapper'>
-							<ProductOverview
-								product={product}
-								disableTranslate={disableTranslate}
-								cookies={cookies}
-							/>
+							<RenderOneOf
+								positionalConditions={[
+									!isRedesignedDescriptors,
+									isRedesignedDescriptors,
+								]}
+							>
+								<ProductOverview
+									product={product}
+									disableTranslate={disableTranslate}
+									cookies={cookies}
+								/>
+
+								<LongDescriptors
+									product={product}
+									lang={lang}
+								/>
+							</RenderOneOf>
+
 							<Conditional if={isContentTranslating}>
 								<ProductPageContentSkeleton />
 							</Conditional>

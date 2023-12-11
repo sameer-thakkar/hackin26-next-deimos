@@ -16,9 +16,11 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
+import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import HtmlSection from 'Components/common/htmlSection';
 import { GMap } from 'Components/common/lazyGMap';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -439,6 +441,7 @@ class ProductPageElements extends ProductPageBase {
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
 		showAppOnlyPopup: false,
+		isRedesignedDescriptors: false,
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
@@ -452,18 +455,23 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setDescriptorsRedesignVariant();
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product } = this.props;
-		const { product: prevProduct } = prevProps;
+		const { product, hsid } = this.props;
+		const { product: prevProduct, hsid: prevHsid } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid && hsid !== prevHsid && !this.state.isRedesignedDescriptors) {
+			this.setDescriptorsRedesignVariant();
+		}
 	}
 
 	componentWillUnmount() {
@@ -885,6 +893,7 @@ class ProductPageElements extends ProductPageBase {
 			nextStepCTAClicked,
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
+			isRedesignedDescriptors,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -913,6 +922,7 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo,
 			currency,
 			listingPrice,
+			descriptors,
 		} = product;
 
 		const videoUrl = experienceVideo?.url;
@@ -989,6 +999,7 @@ class ProductPageElements extends ProductPageBase {
 							}
 							allTags={product.allTags}
 							reviewsDetails={product.reviewsDetails}
+							descriptors={isRedesignedDescriptors && descriptors}
 							trackWidgetClick={
 								this.trackExperienceRatingsClicked
 							}
@@ -1012,6 +1023,7 @@ class ProductPageElements extends ProductPageBase {
 						// @ts-expect-error TS(2769): No overload matches this call.
 						product={product}
 						cookies={cookies}
+						isRedesignedDescriptors={isRedesignedDescriptors}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

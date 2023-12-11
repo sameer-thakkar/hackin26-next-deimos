@@ -8,6 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const CategoryRatingText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 	color: ${colors.WHITE};
+	text-transform: uppercase;
 	width: 100%;
 	display: flex;
 	justify-content: space-between;
@@ -25,13 +26,17 @@ export const CategoryRatingText = styled.div`
 	pointer-events: none;
 `;
 
-export const ProductName = styled.h1`
+export const ProductName = styled.h1<{ $hasRedesignedDescriptors: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	font-size: 1.8rem;
 	line-height: 2.4rem;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
 	color: ${colors.WHITE};
 	padding: 0.2rem 2.4rem 2.4rem 2.4rem;
+	padding: ${({ $hasRedesignedDescriptors }) =>
+		$hasRedesignedDescriptors
+			? '0.2rem 2.4rem 0.8rem 2.4rem'
+			: '0.2rem 2.4rem 2.4rem 2.4rem'};
 `;
 
 export const ProductRating = styled.button<{ $ratingColor: string }>`

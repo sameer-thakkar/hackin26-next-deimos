@@ -135,13 +135,27 @@ export const FR = {
 	PPD_SKIP_LINE: 'Coupe-file',
 	PPD_FLEXI_DATE: 'Dates flexibles',
 	FLEXIBLE_DURATION: 'Durée flexible',
+	PPD_FLEXIBLE_DURATION: 'Découvrez à votre rythme',
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		'Choisissez une heure d’entrée, restez aussi longtemps que vous le souhaitez',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
 	PPD_AUDIO_GUIDE: 'Audioguide',
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		'Améliorez votre expérience avec un audioguide multilingue',
 	PPD_GUIDED_TOUR: 'Visite guidée',
 	PPD_RETURN_TRANSFERS: 'Navettes incluses',
 	PPD_MEALS_INCLUDED: 'Repas inclus',
+	PPD_MEALS_INCLUDED_SUBTEXT:
+		'Un repas somptueux fait partie de l’expérience',
 	PPD_VALIDITY: 'Validité prolongée',
 	PPD_GROUP_SIZE: 'Groupe de {0} personnes',
+	PPD_VIEW_TIMINGS: 'Voir les horaires',
+	PPD_OPEN_TODAY: 'Ouvert aujourd’hui',
+	PPD_OPENS_TODAY: 'Ouvre aujourd’hui: {0} - {1}',
+	PPD_OPENS_ON: 'Ouverture {0}: {1} - {2}',
+	PPD_CLOSES_AT: 'Ferme à {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Il n’est pas nécessaire de choisir une date. La visite est possible à tout moment jusqu’au {0}',
 	GET_CASHBACK: 'Recevez {0} de cashback',
 	GET_CASHBACK_LONG:
 		'Profitez de {0} de cashback en réservant cette expérience',

@@ -134,13 +134,27 @@ export const IT = {
 	PPD_SKIP_LINE: 'Salta la coda',
 	PPD_FLEXI_DATE: 'Date flessibili',
 	FLEXIBLE_DURATION: 'Durata flessibile',
+	PPD_FLEXIBLE_DURATION: 'Visita in autonomia',
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		"Scegli l'orario di ingresso e rimani per tutto il tempo che vuoi",
 	PPD_FREE_CANCEL: 'Cancellazione gratuita',
 	PPD_AUDIO_GUIDE: 'Audio-guida',
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		"Dai un tocco in più all'esperienza con l'audio-guida multilingue",
 	PPD_GUIDED_TOUR: 'Tour guidato',
 	PPD_RETURN_TRANSFERS: 'Trasferimenti inclusi',
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
+	PPD_MEALS_INCLUDED_SUBTEXT:
+		"Concediti un pasto magnifico come parte dell'esperienza",
 	PPD_VALIDITY: 'Validità estesa',
 	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',
+	PPD_VIEW_TIMINGS: 'Vedi gli orari',
+	PPD_OPEN_TODAY: 'Aperto oggi',
+	PPD_OPENS_TODAY: 'Apre oggi: {0} - {1}',
+	PPD_OPENS_ON: 'Apre {0}: {1} - {2}',
+	PPD_CLOSES_AT: 'Chiude a {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Non è necessario selezionare una data. La visita è possibile in qualsiasi momento fino a {0}',
 	GET_CASHBACK: 'Ricevi {0} in cashback',
 	GET_CASHBACK_LONG: 'Prenota questa esperienza e ottieni il {0} di cashbac',
 	GET_CASHBACK_HEADER: 'Ottieni {0} di cashback in crediti Headout',

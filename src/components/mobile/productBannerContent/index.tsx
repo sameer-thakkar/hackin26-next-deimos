@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
+import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { StarFullSvg } from 'Assets/svg/star';
@@ -23,6 +25,10 @@ type Props = {
 		showRatings?: boolean;
 	};
 	allTags: any;
+	descriptors?: {
+		code: string;
+		name: string;
+	}[];
 	trackWidgetClick: () => void;
 };
 
@@ -31,6 +37,7 @@ const ProductBannerContent = ({
 	primarySubCategory,
 	reviewsDetails,
 	allTags,
+	descriptors,
 	trackWidgetClick,
 }: Props) => {
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
@@ -97,7 +104,13 @@ const ProductBannerContent = ({
 				</ProductRating>
 			</CategoryRatingText>
 
-			<ProductName>{`${productName}${suffixProductName}`}</ProductName>
+			<ProductName $hasRedesignedDescriptors={!!descriptors}>
+				{`${productName}${suffixProductName}`}
+			</ProductName>
+
+			<Conditional if={descriptors}>
+				<ShortDescriptors descriptors={descriptors!} />
+			</Conditional>
 		</>
 	);
 };

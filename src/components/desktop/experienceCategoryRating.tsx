@@ -21,13 +21,13 @@ const ExperienceCategoryWrapper = styled.div`
 
 	.product-category {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		color: ${colors.GREY['G3']};
+		color: ${colors.GREY_DS['G3']};
 	}
 
 	.vertical-divider {
 		border-left: 0.1rem solid ${colors.GREY['9F']};
 		height: 1.2rem;
-		margin-top: 0.4rem;
+		margin-top: 0.2rem;
 	}
 `;
 const ProductRating = styled.button`

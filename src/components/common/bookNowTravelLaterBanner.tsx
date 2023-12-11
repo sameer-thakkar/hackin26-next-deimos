@@ -59,8 +59,12 @@ const Wrapper = styled.div<TStyledWrapper>`
 	}
 `;
 
-export const BookNowTravelLaterBanner = ({ validity, isCheckoutPage }: any) => (
-	<Wrapper isCheckoutPage={isCheckoutPage}>
+export const BookNowTravelLaterBanner = ({
+	validity,
+	isCheckoutPage,
+	className,
+}: any) => (
+	<Wrapper isCheckoutPage={isCheckoutPage} className={className}>
 		<div className='logo-wrapper'>😇</div>
 		<div className='content'>
 			<div className='header'>

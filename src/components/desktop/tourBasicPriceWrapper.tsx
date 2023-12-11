@@ -17,27 +17,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const BasicPriceWrapper = styled.div`
 	.from-text {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		font-size: 2.4rem;
-		line-height: 2.8rem;
-		text-transform: capitalize;
-	}
-
-	&.discounted {
-		.from-text {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			font-size: 1.4rem;
-		}
-	}
-
-	&.no-discount {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-
-		.from-text {
-			text-transform: lowercase;
-		}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 `;
 

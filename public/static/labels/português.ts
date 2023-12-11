@@ -129,13 +129,27 @@ export const PT = {
 	PPD_SKIP_LINE: 'Sem filas',
 	PPD_FLEXI_DATE: 'Datas flexíveis',
 	FLEXIBLE_DURATION: 'Duração flexível',
+	PPD_FLEXIBLE_DURATION: 'Explore no seu ritmo',
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		'Escolha a hora de entrada, fique o tempo que quiser',
 	PPD_FREE_CANCEL: 'Cancelamento gratuito',
 	PPD_AUDIO_GUIDE: 'Audioguia',
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		'Melhore sua experiência com um audioguia multilíngue',
 	PPD_GUIDED_TOUR: 'Tour guiado',
 	PPD_RETURN_TRANSFERS: 'Inclui translado',
 	PPD_MEALS_INCLUDED: 'Refeição incluída',
+	PPD_MEALS_INCLUDED_SUBTEXT:
+		'Aproveite uma deliciosa refeição como parte de sua experiência',
 	PPD_VALIDITY: 'Validade prolongada',
 	PPD_GROUP_SIZE: 'Tamanho do grupo: {0}',
+	PPD_VIEW_TIMINGS: 'Ver horários',
+	PPD_OPEN_TODAY: 'Aberto hoje',
+	PPD_OPENS_TODAY: 'Abre hoje: {0} - {1}',
+	PPD_OPENS_ON: 'Abre {0}: {1} - {2}',
+	PPD_CLOSES_AT: 'Fecha às {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Visite a qualquer momento até {0} sem se preocupar com a escolha da data hoje',
 	GET_CASHBACK: 'Receba {0} em cashback',
 	GET_CASHBACK_HEADER: 'Ganhe {0} de cashback em créditos Headout',
 	GET_CASHBACK_INFO: 'Use-os para economizar mais na sua próxima reserva',

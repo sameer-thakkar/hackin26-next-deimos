@@ -134,6 +134,22 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		this.updateDocumentTitle();
 	}
 
+	setDescriptorsRedesignVariant = () => {
+		const { hsid } = this.props;
+		if (hsid?.length && hsid !== HSID_DEFAULT_VALUE) {
+			const isRedesignedDescriptors =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.DESCRIPTORS_REDESIGN,
+					hsid,
+				) === VARIANTS.SHOW_NEW_EXPERIENCE_PAGE_DESCRIPTORS;
+
+			this.setState(state => ({
+				...state,
+				isRedesignedDescriptors,
+			}));
+		}
+	};
+
 	shouldDisableTranslate = () => {
 		const { language } = this.props.product;
 		// @ts-expect-error TS(2532): Object is possibly 'undefined'.

@@ -31,9 +31,7 @@ const PageLoader = ({ className = '', textToDisplay }: TPageLoaderProps) => {
 	const [showDefaultLoader, setShowDefaultLoader] = useState(true);
 
 	return (
-		<PageLoaderContainer
-			className={`page-loader ${className}`}
-		>
+		<PageLoaderContainer className={`page-loader ${className}`}>
 			<PageLoaderWrapper>
 				<GIFLoader />
 				<LoadingText>
