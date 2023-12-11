@@ -439,7 +439,6 @@ class ProductPageElements extends ProductPageBase {
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
 		showAppOnlyPopup: false,
-		isRedesignedExperiment: false,
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,

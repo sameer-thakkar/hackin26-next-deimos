@@ -1,5 +1,5 @@
 import React from 'react';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import VariantCard from 'Components/common/variantCard';
 
@@ -8,7 +8,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import ArrowButtonList from './arrowButtonList';
 
 const VariantCardSliderWrapper = styled.div<{
-	$isRedesigned?: boolean;
 	$hideLeftGradient?: boolean;
 	$hideRightGradient?: boolean;
 }>`
@@ -18,42 +17,27 @@ const VariantCardSliderWrapper = styled.div<{
 		transform: translateY(50%);
 	}
 
-	.prev-button-wrapper {
-		left: -6rem;
-	}
-
-	.next-button-wrapper {
-		right: -6rem;
-	}
-
-	.arrow-button-list {
-		transform: translateX(0);
-	}
-
 	@media (max-width: 768px) {
 		overflow-y: scroll;
 	}
 
-	${({ $isRedesigned }) =>
-		$isRedesigned &&
-		`
-		position: relative;
+	position: relative;
 
-		.prev-button-wrapper {
-			left: -1.8rem;
-		}
+	.prev-button-wrapper {
+		left: -1.8rem;
+	}
 
-		.next-button-wrapper {
-			right: -1.8rem;
-		}
+	.next-button-wrapper {
+		right: -1.8rem;
+	}
 
-		.arrow-button-list {
-			width: 100%;
-			> div {
-				margin-bottom: 0;
-			}
+	.arrow-button-list {
+		transform: translateX(0);
+		width: 100%;
+		> div {
+			margin-bottom: 0;
 		}
-	`}
+	}
 `;
 
 const VariantCardSlider = styled.div<{ $sliderPos: number }>`
@@ -81,7 +65,6 @@ type Props = {
 	variants: any;
 	selectVariant: (...args: any[]) => any;
 	selectedVariantId?: string;
-	isRedesigned?: boolean;
 	isMultiLayout?: boolean;
 };
 
@@ -89,17 +72,14 @@ const VariantCardList = ({
 	variants,
 	selectVariant,
 	selectedVariantId,
-	isRedesigned,
 	isMultiLayout,
 }: Props) => {
-	const redesignedAreaWidth =
-		isRedesigned && isMultiLayout
-			? multiLayoutAreaWidth
-			: singleLayoutAreaWidth;
+	const areaWidth = isMultiLayout
+		? multiLayoutAreaWidth
+		: singleLayoutAreaWidth;
 
 	const desktopVariantCardWidth =
-		(redesignedAreaWidth - (elementsToShow - 1) * variantCardMargin) /
-		elementsToShow;
+		(areaWidth - (elementsToShow - 1) * variantCardMargin) / elementsToShow;
 
 	const availableVariants = variants.filter(
 		(variant: any) => !!variant?.listingPrice,
@@ -155,7 +135,6 @@ const VariantCardList = ({
 
 	return (
 		<VariantCardSliderWrapper
-			$isRedesigned={isRedesigned}
 			$hideLeftGradient={
 				cardsToTheRight === availableVariants.length - elementsToShow
 			}

@@ -21,13 +21,9 @@ const flexLayout = css`
 	}
 `;
 
-const DescriptorsWrapper = styled.div<{
-	useGridLayout?: boolean;
-	$isRedesigned?: boolean;
-}>`
+const DescriptorsWrapper = styled.div<{ useGridLayout?: boolean }>`
 	${({ useGridLayout }) => (useGridLayout ? gridLayout : flexLayout)};
-	margin: ${({ $isRedesigned }) =>
-		$isRedesigned ? '2.4rem 0 2rem' : '4rem 0 2rem'};
+	margin: '2.4rem 0 2rem';
 	max-width: 100%;
 
 	@media only screen and (max-width: 768px) {
@@ -45,14 +41,9 @@ type Props = {
 	product: any;
 	cookies?: any;
 	className?: string;
-	isRedesignedExperiment?: boolean;
 };
 
-const ProductPageDescriptors = ({
-	product,
-	className,
-	isRedesignedExperiment,
-}: Props) => {
+const ProductPageDescriptors = ({ product, className }: Props) => {
 	const descriptors = getDescriptorList(product).filter((x: any) => x);
 	const descriptorsLength = descriptors.length;
 
@@ -62,7 +53,6 @@ const ProductPageDescriptors = ({
 		<DescriptorsWrapper
 			useGridLayout={descriptorsLength > 3}
 			className={className}
-			$isRedesigned={isRedesignedExperiment}
 		>
 			{descriptors.map((item: any) => (
 				<TourDescriptor

@@ -41,14 +41,9 @@ const BasicPriceWrapper = styled.div`
 	}
 `;
 
-const FromText = styled.div<{ $isRedesigned?: boolean }>`
+const FromText = styled.div`
 	.from-text {
 		color: ${colors.GREY['66']};
-		${({ $isRedesigned }) =>
-			!$isRedesigned &&
-			`${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			text-transform: lowercase;
-			`}
 		display: flex;
 		gap: 0.4rem;
 
@@ -125,7 +120,7 @@ const ListingCTA = styled.div`
 	}
 `;
 
-const TourBasicPriceWrapper = ({ product, isRedesignedExperiment }: any) => {
+const TourBasicPriceWrapper = ({ product }: any) => {
 	const { currency, listingPrice } = product;
 	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
 		listingPrice;
@@ -133,14 +128,12 @@ const TourBasicPriceWrapper = ({ product, isRedesignedExperiment }: any) => {
 	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
 
 	return (
-		<BasicPriceWrapper
-			className={isRedesignedExperiment && finalPriceClass}
-		>
+		<BasicPriceWrapper className={finalPriceClass}>
 			{(otherPricesExist || isDiscounted) && (
-				<FromText $isRedesigned={isRedesignedExperiment}>
+				<FromText>
 					<LSpan className='from-text'>
 						{strings.FROM}
-						{isRedesignedExperiment && isDiscounted && (
+						{isDiscounted && (
 							<OriginalPriceText>
 								{formatPrice(originalPrice, currency)}
 							</OriginalPriceText>
@@ -154,11 +147,6 @@ const TourBasicPriceWrapper = ({ product, isRedesignedExperiment }: any) => {
 					<FinalPriceText className={finalPriceClass}>
 						{formatPrice(finalPrice, currency)}
 					</FinalPriceText>
-					{isDiscounted && !isRedesignedExperiment && (
-						<OriginalPriceText>
-							{formatPrice(originalPrice, currency)}
-						</OriginalPriceText>
-					)}
 				</ListingPrice>
 				{bestDiscount >= 3 && (
 					<ListingCTA>

@@ -16,10 +16,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-const Wrapper = styled.div<{ $isRedesigned?: boolean }>`
+const Wrapper = styled.div`
 	margin-top: 2.4em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: ${({ $isRedesigned }) => ($isRedesigned ? '1.6' : '0.8')}rem;
+	border-radius: 1.6rem;
 `;
 
 const Header = styled.div`
@@ -50,13 +50,12 @@ const ContentWrapper = styled.div`
 	padding: 1.6em;
 `;
 
-const RowWrapper = styled.div<{ $isRedesigned?: boolean }>`
+const RowWrapper = styled.div`
 	display: flex;
 	align-items: flex-start;
 
 	svg {
-		margin-top: ${({ $isRedesigned }) =>
-			$isRedesigned ? '0.5' : '1.3'}rem;
+		margin-top: 0.5rem;
 		width: 1.4em;
 		height: 1.4em;
 	}
@@ -80,19 +79,12 @@ const Content = styled.div`
 
 type HeadoutPitchProps = {
 	showHeadoutPitch?: boolean;
-	isRedesignedExperiment?: boolean;
 	isSwitchedToOriginalLang?: boolean;
 };
 
-const HeadoutPitch = ({
-	showHeadoutPitch,
-	isRedesignedExperiment,
-}: HeadoutPitchProps) => (
+const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
 	<Conditional if={showHeadoutPitch}>
-		<Wrapper
-			data-qa-marker='headout-pitch'
-			$isRedesigned={isRedesignedExperiment}
-		>
+		<Wrapper data-qa-marker='headout-pitch'>
 			<Header>
 				<Title>
 					<LH2 className='why-headout-title'>
@@ -108,7 +100,7 @@ const HeadoutPitch = ({
 					strings.PPHP_PITCH_4,
 					strings.CMN_LIVE_CHAT,
 				].map((content, i) => (
-					<RowWrapper key={i} $isRedesigned={isRedesignedExperiment}>
+					<RowWrapper key={i}>
 						<GreenTickSvg
 							className='green-tick'
 							aria-hidden='true'
@@ -127,7 +119,6 @@ const HeadoutPitch = ({
 
 const mapStateToProps = (state: any, ownProps: any) => ({
 	showHeadoutPitch: getDomainConfig(state)?.['showHeadoutPitch'],
-	isRedesignedExperiment: ownProps.isRedesignedExperiment,
 	isSwitchedToOriginalLang: ownProps.isSwitchedToOriginalLang,
 });
 

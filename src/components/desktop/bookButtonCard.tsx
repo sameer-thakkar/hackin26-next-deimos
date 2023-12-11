@@ -59,20 +59,19 @@ import CashbackSliver from './product/cashbackSliver';
 import ContentBookButton from './contentBookButton';
 import TourBasicPriceWrapper from './tourBasicPriceWrapper';
 
-const BookNowCard = styled.div<{ $isRedesigned?: boolean }>`
+const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
 	display: flex;
 	flex-direction: column;
 	position: relative;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.8em;
-	border-radius: ${({ $isRedesigned }) => ($isRedesigned ? '1.6' : '0.8')}rem;
+	border-radius: 1.6rem;
 	background: ${colors.WHITE};
 
 	.date-selection-wrapper {
-		height: 5em;
+		height: 4.8rem;
 		border: 1px solid ${colors.GREY.E2};
-		border-radius: 0.4em;
+		border-radius: 0.8rem;
 		margin-top: 2.2em;
 		display: flex;
 		width: 100%;
@@ -94,11 +93,6 @@ const BookNowCard = styled.div<{ $isRedesigned?: boolean }>`
 			.date-selection-button {
 				cursor: not-allowed;
 			}
-		}
-
-		&.is-redesigned {
-			height: 4.8rem;
-			border-radius: 0.8rem;
 		}
 
 		.date-selection-button {
@@ -127,11 +121,6 @@ const BookNowCard = styled.div<{ $isRedesigned?: boolean }>`
 	}
 `;
 
-const Divider = styled.hr`
-	width: 100%;
-	border-color: ${colors.GREY.E2};
-`;
-
 const BookerBottomWrapper = styled.div`
 	padding: 1.8em 2em;
 `;
@@ -155,7 +144,6 @@ type BookButtonCardElementsProps = {
 	scrollToVariantSection?: (...args: any[]) => any;
 	isButtonLoading?: boolean;
 	setIsButtonLoading: (state: boolean) => void;
-	isRedesignedExperiment?: boolean;
 	mbName?: string;
 	getInventoryData?: (...args: any[]) => any;
 };
@@ -290,7 +278,7 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	getDateSelector = () => {
-		const { booking, pricing, isRedesignedExperiment } = this.props;
+		const { booking, pricing } = this.props;
 		let dateSelected,
 			isDisabled = false;
 
@@ -314,7 +302,6 @@ class BookButtonCardElements extends React.Component<
 			<div
 				className={classNames('date-selection-wrapper', {
 					'is-disabled': isDisabled,
-					'is-redesigned': isRedesignedExperiment,
 				})}
 				onClick={!isDisabled ? this.onClickDateSelector : () => {}}
 				onKeyDown={handleKeyPress}
@@ -340,54 +327,23 @@ class BookButtonCardElements extends React.Component<
 	render() {
 		const {
 			product,
-			cookies,
 			lang,
-			user,
-			host,
 			scrollToVariantSection,
 			isCalendarOpen,
 			showCashbackInfo,
 			isButtonLoading,
 			setIsButtonLoading,
-			isRedesignedExperiment,
 		} = this.props;
 		const { listingPrice, flowType } = product;
 		const isInventoryAvailable = !!listingPrice;
-		const { cashbackValue } = listingPrice || {};
 		const cashbackAmount = getCashbackAmount(product, lang);
 
 		return (
 			<>
-				<BookNowCard $isRedesigned={isRedesignedExperiment}>
-					<Conditional
-						if={showCashbackInfo && !isRedesignedExperiment}
-					>
-						<CashbackBlock
-							product={product}
-							cookies={cookies}
-							host={host}
-							user={user}
-							// @ts-expect-error TS(2322): Type '{ product: any; cookies: any; host: string; ... Remove this comment to see the full error message
-							isProductPage
-						/>
-					</Conditional>
-
-					<Conditional
-						if={
-							cashbackValue &&
-							cashbackValue > 0 &&
-							showCashbackInfo &&
-							!isRedesignedExperiment
-						}
-					>
-						<Divider />
-					</Conditional>
+				<BookNowCard>
 					<BookerBottomWrapper>
 						<Conditional if={isInventoryAvailable}>
-							<TourBasicPriceWrapper
-								product={product}
-								isRedesignedExperiment={isRedesignedExperiment}
-							/>
+							<TourBasicPriceWrapper product={product} />
 						</Conditional>
 
 						<Conditional
@@ -417,20 +373,10 @@ class BookButtonCardElements extends React.Component<
 							openDateCalendar={this.onClickGetTickets}
 							scrollToVariantSection={scrollToVariantSection}
 						/>
-
-						<Conditional if={!isRedesignedExperiment}>
-							<BestPriceGuaranteed />
-						</Conditional>
 					</BookerBottomWrapper>
 				</BookNowCard>
 
-				<Conditional
-					if={
-						showCashbackInfo &&
-						isRedesignedExperiment &&
-						!!cashbackAmount
-					}
-				>
+				<Conditional if={showCashbackInfo && !!cashbackAmount}>
 					<CashbackSliver
 						cashback={cashbackAmount!}
 						onSliverClicked={this.trackCashbackPopupOpened}
