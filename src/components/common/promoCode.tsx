@@ -14,7 +14,7 @@ import {
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
-import { InlineLoader } from 'Components/common/pageLoader';
+import { InlineLoader } from 'Components/common/pageLoader/styles';
 
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 

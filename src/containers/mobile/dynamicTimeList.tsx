@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import { InlineLoader } from 'Components/common/pageLoader';
+import { InlineLoader } from 'Components/common/pageLoader/styles';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { trackEvent } from 'Utils/analytics';

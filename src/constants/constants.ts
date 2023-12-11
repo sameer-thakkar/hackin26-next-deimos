@@ -2503,3 +2503,6 @@ export const MICROSOFT_LCID_MAP: { [key: string]: number } = {
 export const HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS = [
 	3436, 7677, 9774, 2895, 24780, 5684, 24850,
 ];
+
+export const HOLIDAY_LOADER_GIF =
+	'https://cdn-imgix.headout.com/assets/gif/holidayLoader.gif';

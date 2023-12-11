@@ -6,7 +6,8 @@ import SlimModal from 'Components/desktop/genericSlimModal';
 import { useExternalIframe } from 'Hooks/useExternalIframe';
 
 import Conditional from '../conditional';
-import PageLoader, { InlineLoader } from '../pageLoader';
+import PageLoader from '../pageLoader';
+import { InlineLoader } from '../pageLoader/styles';
 
 import { EventDetails } from './eventDetails';
 import { IframeWrapper } from './styles';

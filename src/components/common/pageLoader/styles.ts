@@ -1,16 +1,11 @@
-import React from 'react';
-import type { DynamicOptionsLoadingProps } from 'next/dynamic';
-import classNames from 'classnames';
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const PageLoaderContainer = styled.div`
+export const PageLoaderContainer = styled.div`
 	width: 100%;
 	height: 100vh;
 	text-align: center;
@@ -33,7 +28,7 @@ const PageLoaderContainer = styled.div`
 	}
 `;
 
-const PageLoaderWrapper = styled.div`
+export const PageLoaderWrapper = styled.div`
 	height: 100%;
 	width: 100%;
 	display: flex;
@@ -51,11 +46,14 @@ const SpinAnimation = keyframes`
 	}
 `;
 
-export const InlineLoader = styled.div`
+export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 	position: relative;
 	width: 4.8rem;
 	height: 4.8rem;
 	display: flex;
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.15s;
 
 	&:after,
 	&:before {
@@ -84,9 +82,17 @@ export const InlineLoader = styled.div`
 			border-width: 0.4rem;
 		}
 	}
+
+	${({ $isNotVisible }) =>
+		$isNotVisible &&
+		css`
+			visibility: hidden;
+			height: 0;
+			opacity: 0;
+		`}
 `;
 
-const LoadingText = styled.div`
+export const LoadingText = styled.div`
 	margin-top: 0.6rem;
 	margin-left: 0.6rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
@@ -96,32 +102,8 @@ const LoadingText = styled.div`
 	}
 `;
 
-type Props = {
-	className?: string;
-	textToDisplay?: string;
-} & DynamicOptionsLoadingProps;
-
-/**
- * Use this component if you wish to cover entire screen with a loader. (it will overlay on top of components)
- * for inline usages, use the Named Import `InlineLoader` from this file instead.
- *
- * @param props.textToDisplay pass this if you wish to override the default loading text (default: 'Loading...')
- * @returns Markup for Full Page Overlay with a centered Loader Animation.
- */
-const PageLoader = ({ className = '', textToDisplay }: Props) => (
-	<PageLoaderContainer
-		className={classNames({
-			'page-loader': true,
-			[className]: !!className,
-		})}
-	>
-		<PageLoaderWrapper>
-			<InlineLoader />
-			<LoadingText>
-				{textToDisplay ? textToDisplay : strings.LOADING}
-			</LoadingText>
-		</PageLoaderWrapper>
-	</PageLoaderContainer>
-);
-
-export default PageLoader;
+export const GIFContainer = styled.div`
+	position: relative;
+	height: 11.25rem;
+	width: 11.25rem;
+`;

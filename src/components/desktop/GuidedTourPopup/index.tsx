@@ -13,7 +13,7 @@ import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
-import { InlineLoader } from 'Components/common/pageLoader';
+import { InlineLoader } from 'Components/common/pageLoader/styles';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import {
 	GuidedTourPopupPropsType,
