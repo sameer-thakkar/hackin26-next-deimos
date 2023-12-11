@@ -370,7 +370,7 @@ export const IT = {
 		MALE: { singular: 'Uomo', plural: 'Uomini' },
 		FEMALE: { singular: 'Donna', plural: 'Donne' },
 		COUPLE: { singular: 'Coppia', plural: 'Coppie' },
-		GENERAL: { singular: 'Generale', plural: 'Generali' },
+		GENERAL: { singular: 'Partecipante', plural: 'Partecipanti' },
 		EUR_STUDENT: { singular: 'Studente EU', plural: 'Studenti EU' },
 		NON_EUR_STUDENT: {
 			singular: 'Studente Non-EU',

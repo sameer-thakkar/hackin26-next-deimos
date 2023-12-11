@@ -357,7 +357,7 @@ export const EN = {
 		MALE: { singular: 'Male', plural: 'Males' },
 		FEMALE: { singular: 'Female', plural: 'Females' },
 		COUPLE: { singular: 'Couple', plural: 'Couples' },
-		GENERAL: { singular: 'General', plural: 'General' },
+		GENERAL: { singular: 'Guest', plural: 'Guests' },
 		EUR_STUDENT: { singular: 'EU-Student', plural: 'EU-Students' },
 		NON_EUR_STUDENT: {
 			singular: 'Non-EU Student',
