@@ -1,10 +1,36 @@
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Colors from 'Static/typography/colors';
 import Fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const slideIn = keyframes`
+  from {
+    transform: translateY(-100%);
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    height: 5.2rem;
+    opacity: 1;
+  }
+`;
+
+const slideOut = keyframes`
+  from {
+    transform: translateY(0);
+    height: 5.2rem;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    height: 0;
+    opacity: 0;
+  }
+`;
 
 export const SectionNavigatorWrapper = styled.nav<{
 	$isVisible?: boolean;
@@ -19,11 +45,8 @@ export const SectionNavigatorWrapper = styled.nav<{
 	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : 0)};
 	z-index: 6;
 	background: ${Colors.WHITE};
-	opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
-	transform: translateY(
-		${({ $isVisible }) => ($isVisible ? '0' : '-5.2rem')}
-	);
-	transition: transform 0.3s ease-in-out;
+	animation: ${({ $isVisible }) => ($isVisible ? slideIn : slideOut)} 0.3s
+		ease-in-out;
 
 	.navigator-container {
 		height: 100%;
@@ -46,8 +69,7 @@ export const SectionNavigatorWrapper = styled.nav<{
 		display: inline-flex;
 		gap: ${({ $listGap }) => `${$listGap}px`};
 		height: 100%;
-		max-width: 120rem;
-		width: 100%;
+		width: 120em;
 		position: relative;
 	}
 

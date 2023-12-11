@@ -386,7 +386,8 @@ class ProductPageElements extends ProductPageBase {
 		};
 
 	handleScroll = () => {
-		this.isScrollingDown = this.lastScrollY < window.scrollY;
+		this.isScrollingDown =
+			this.lastScrollY < window.scrollY || window.scrollY === 0;
 		this.lastScrollY = window.scrollY;
 	};
 
