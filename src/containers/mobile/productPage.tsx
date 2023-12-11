@@ -1063,25 +1063,22 @@ class ProductPageElements extends ProductPageBase {
 								images={vendorSanitaryImages}
 							/>
 						</Conditional>
-
+						<Conditional if={showMachineTranslatedCalloutBanner}>
+							<CalloutBanner
+								type={
+									CalloutBannerTypes.isMachineTranslatedContent
+								}
+								isSwitchedToOriginalLang={
+									isSwitchedToOriginalLang
+								}
+								currentLangDisplayName={langDisplayName}
+								onPrimaryCtaClick={
+									this
+										.handleMachineTranslatedCalloutPrimaryCTAClick
+								}
+							/>
+						</Conditional>
 						<Conditional if={highlights}>
-							<Conditional
-								if={showMachineTranslatedCalloutBanner}
-							>
-								<CalloutBanner
-									type={
-										CalloutBannerTypes.isMachineTranslatedContent
-									}
-									isSwitchedToOriginalLang={
-										isSwitchedToOriginalLang
-									}
-									currentLangDisplayName={langDisplayName}
-									onPrimaryCtaClick={
-										this
-											.handleMachineTranslatedCalloutPrimaryCTAClick
-									}
-								/>
-							</Conditional>
 							<AccordionContentSection
 								heading={strings.PP_HEADING_HIGHLIGHTS}
 								sectionLabel={

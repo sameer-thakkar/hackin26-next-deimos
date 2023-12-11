@@ -11,6 +11,7 @@ const SummaryWrapper = styled.div`
 	#pre-data {
 		margin-bottom: 4em;
 	}
+
 	#pre-data-mobile {
 		margin-bottom: 3em;
 	}

@@ -1,6 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
+import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
+
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -211,6 +213,30 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			}));
 		}
 	};
+
+	generateNavigationSections(): SectionNavigatorItem[] {
+		const nodes = document.querySelectorAll('details');
+		const headings: string[] = [];
+
+		nodes.forEach(elem => {
+			const target: HTMLHeadingElement | null =
+				elem.querySelector('summary h2');
+			if (target) {
+				headings.push(target.innerText);
+			}
+		});
+
+		nodes.forEach((elem, index) => {
+			elem.id = headings[index];
+		});
+
+		return Array.from(nodes).map(({ id }) => {
+			return {
+				sectionId: id,
+				label: id,
+			};
+		});
+	}
 
 	trackContentTranslationToggle = (isSwitchedToOriginalLang: boolean) => {
 		const { product, lang } = this.props;

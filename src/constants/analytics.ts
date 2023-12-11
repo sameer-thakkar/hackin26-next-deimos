@@ -157,6 +157,7 @@ export const ANALYTICS_PROPERTIES = {
 	TOOLTIP_TYPE: 'Tooltip Type',
 	CONTENT_TYPE: 'Content Type',
 	EXPERIENCE_CONTENT_TYPE: 'Experience Content Type',
+	SECTION_NAVIGATION_OPTION_TYPE: 'Option Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -310,6 +311,8 @@ export const ANALYTICS_EVENTS = {
 	},
 	EXPERIENCE_PAGE: {
 		TRANSLATE_CONTENT_LINK_CLICKED: 'Translate Content Link Clicked',
+		STICKY_SECTION_NAVIGATION_OPTION_CLICKED:
+			'Sticky Action Button Option Clicked',
 	},
 };
 

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { createRef, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
@@ -39,6 +39,7 @@ import ContentSkeletonLoader from 'Components/desktop/product/contentSkeletonLoa
 import ProductOverview from 'Components/desktop/productOverview';
 import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
+import { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
@@ -101,6 +102,11 @@ const OperatingHoursTable = dynamic(
 const CalloutBanner = dynamic(
 	import(
 		/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
+	),
+);
+const SectionNavigator = dynamic(
+	import(
+		/* webpackChunkName: 'SectionNavigator' */ 'Components/desktop/sectionNavigator'
 	),
 );
 
@@ -200,7 +206,7 @@ export const ProductTitleRatingsWrapper = styled.div<{
 
 const StickyWrapper = styled.div`
 	position: sticky;
-	top: 15rem;
+	top: 20.8rem;
 
 	&.offset-top {
 		margin-top: -6rem;
@@ -247,6 +253,10 @@ const ProductImageWrapper = styled.div`
 `;
 
 class ProductPageElements extends ProductPageBase {
+	stickySectionNavigationBarTriggerRef = createRef<HTMLDivElement>();
+	stickySectionNavigationObserver: IntersectionObserver | null = null;
+	lastScrollY = 0;
+	isScrollingDown = true;
 	state = {
 		isCalendarOpen: false,
 		showAppOnlyPopup: false,
@@ -257,6 +267,10 @@ class ProductPageElements extends ProductPageBase {
 		isContentTranslating: false,
 		isLoadingContent: true,
 		showMachineTranslatedCalloutBanner: false,
+		showStickySectionNavigation: false,
+		isSectionNavigatorInitialized: false,
+		navigatorSections: [],
+		isStickySectionNavigationObservableInitialized: false,
 	};
 
 	constructor(props: any) {
@@ -271,6 +285,10 @@ class ProductPageElements extends ProductPageBase {
 			isContentTranslating: false,
 			isLoadingContent: !props.isBot,
 			showMachineTranslatedCalloutBanner: false,
+			showStickySectionNavigation: false,
+			isSectionNavigatorInitialized: false,
+			navigatorSections: [],
+			isStickySectionNavigationObservableInitialized: false,
 		};
 	}
 
@@ -295,6 +313,17 @@ class ProductPageElements extends ProductPageBase {
 			...state,
 			isLoadingContent: false,
 		}));
+
+		this.stickySectionNavigationObserver = new IntersectionObserver(
+			this.handleStickySectionNavigationTrigger,
+			{
+				root: null,
+				rootMargin: '0px',
+				threshold: 1,
+			},
+		);
+
+		window.addEventListener('scroll', this.handleScroll);
 
 		this.sendAnalyticsEvents();
 	}
@@ -326,8 +355,68 @@ class ProductPageElements extends ProductPageBase {
 
 		if (product) {
 			this.preCalculate();
+			this.initialiseSectionNavigator();
 		}
 	}
+
+	componentWillUnmount() {
+		this.stickySectionNavigationObserver?.disconnect();
+		window.removeEventListener('scroll', this.handleScroll);
+	}
+
+	initialiseSectionNavigator = () => {
+		const {
+			isSectionNavigatorInitialized,
+			isStickySectionNavigationObservableInitialized,
+		} = this.state;
+		if (
+			this.stickySectionNavigationBarTriggerRef?.current &&
+			!isStickySectionNavigationObservableInitialized
+		) {
+			this.stickySectionNavigationObserver?.observe(
+				this.stickySectionNavigationBarTriggerRef.current,
+			);
+			this.setState((prevState: any) => ({
+				...prevState,
+				isStickySectionNavigationObservableInitialized: true,
+			}));
+		}
+
+		if (!isSectionNavigatorInitialized) {
+			const navigatorSections = this.generateNavigationSections();
+			this.setState((prevState: any) => ({
+				...prevState,
+				isSectionNavigatorInitialized: true,
+				navigatorSections,
+			}));
+		}
+	};
+
+	handleStickySectionNavigationTrigger: IntersectionObserverCallback =
+		entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					this.setState((prevState: any) => {
+						return {
+							...prevState,
+							showStickySectionNavigation: true,
+						};
+					});
+				} else if (!entry.isIntersecting && !this.isScrollingDown) {
+					this.setState((prevState: any) => {
+						return {
+							...prevState,
+							showStickySectionNavigation: false,
+						};
+					});
+				}
+			});
+		};
+
+	handleScroll = () => {
+		this.isScrollingDown = this.lastScrollY < window.scrollY;
+		this.lastScrollY = window.scrollY;
+	};
 
 	preCalculate = () => {
 		const { product } = this.props;
@@ -728,14 +817,35 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			isContentTranslating,
+			showStickySectionNavigation,
+			isSectionNavigatorInitialized,
+			navigatorSections,
 		} = this.state;
 		const useMultiLayout =
 			(!!experienceVideo?.url && imageUploads?.length > 1) ||
 			imageUploads.length >= 2;
+		const stickySectionNavigatorEventConfig = {
+			eventName:
+				ANALYTICS_EVENTS.EXPERIENCE_PAGE
+					.STICKY_SECTION_NAVIGATION_OPTION_CLICKED,
+			additionalProperties: {
+				...getExperiencePageEventCommonProperties(product),
+			},
+		};
 
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
+				<Conditional if={isSectionNavigatorInitialized}>
+					<SectionNavigator
+						sections={navigatorSections}
+						topOffset={206}
+						isVisible={showStickySectionNavigation}
+						sectionTabEventConfig={
+							stickySectionNavigatorEventConfig
+						}
+					/>
+				</Conditional>
 				<ProductPageWrapper
 					$isRedesignedExperiment={isRedesignedExperiment}
 					$isMultiLayout={useMultiLayout}
@@ -870,6 +980,12 @@ class ProductPageElements extends ProductPageBase {
 											/>
 										</div>
 									</Conditional>
+									<div
+										ref={
+											this
+												.stickySectionNavigationBarTriggerRef
+										}
+									/>
 
 									<Conditional
 										if={isMultiVariantComboProduct(product)}
@@ -921,29 +1037,26 @@ class ProductPageElements extends ProductPageBase {
 											images={vendorSanitaryImages}
 										/>
 									</Conditional>
-
-									<Conditional if={highlights}>
-										<Conditional
-											if={
-												showMachineTranslatedCalloutBanner
+									<Conditional
+										if={showMachineTranslatedCalloutBanner}
+									>
+										<CalloutBanner
+											type={
+												CalloutBannerTypes.isMachineTranslatedContent
 											}
-										>
-											<CalloutBanner
-												type={
-													CalloutBannerTypes.isMachineTranslatedContent
-												}
-												isSwitchedToOriginalLang={
-													isSwitchedToOriginalLang
-												}
-												currentLangDisplayName={
-													langDisplayName
-												}
-												onPrimaryCtaClick={
-													this
-														.handleMachineTranslatedCalloutPrimaryCTAClick
-												}
-											/>
-										</Conditional>
+											isSwitchedToOriginalLang={
+												isSwitchedToOriginalLang
+											}
+											currentLangDisplayName={
+												langDisplayName
+											}
+											onPrimaryCtaClick={
+												this
+													.handleMachineTranslatedCalloutPrimaryCTAClick
+											}
+										/>
+									</Conditional>
+									<Conditional if={highlights}>
 										<AccordionContentSection
 											heading={
 												strings.PP_HEADING_HIGHLIGHTS

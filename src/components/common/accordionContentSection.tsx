@@ -20,6 +20,7 @@ const Container = styled.div<{
 	$size: string;
 }>`
 	margin-top: ${props => (props.$size === 'md' ? '0' : '2.4rem')};
+
 	details {
 		border-top: none;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
@@ -27,8 +28,8 @@ const Container = styled.div<{
 
 		summary {
 			padding-top: 0;
-			${props => (props.$size === 'md' ? 'margin-top: 0;' : '')}
 
+			${props => (props.$size === 'md' ? 'margin-top: 0;' : '')}
 			&:focus-visible {
 				outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
 				outline-offset: 0.2rem;
@@ -148,6 +149,7 @@ const HtmlContentWrapper = styled.div`
 			max-width: 88rem;
 			align-self: stretch;
 		}
+
 		iframe {
 			max-width: 100%;
 		}
