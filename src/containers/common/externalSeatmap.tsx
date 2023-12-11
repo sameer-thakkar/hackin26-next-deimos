@@ -11,7 +11,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
 
 import { useExternalSeatmap } from 'Hooks/useExternalSeatmap';
-import { trackDateSelected } from 'Utils/analytics';
+import { trackDateSelected, trackPageView } from 'Utils/analytics';
 import { getFirstSlotForSelectedTour } from 'Utils/bookingFlowUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { getBooking, getPricing } from 'Utils/stateUtils';
@@ -38,7 +38,7 @@ type BookingFlowCalendarProps = {
 };
 
 type ExternalSeatmapProps = {
-	isMobile: boolean;
+	isMobile?: boolean;
 };
 
 const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
@@ -121,11 +121,13 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 
 	useEffect(() => {
 		if ((!selectedDate || !selectedTime) && pricing) {
-			setTimeout(() => {
-				handleDefaultState();
-			}, 2000);
+			isMobile
+				? handleDefaultState()
+				: setTimeout(() => {
+						handleDefaultState();
+				  }, 1500);
 		}
-	}, [pricing]);
+	}, []);
 
 	return (
 		<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
@@ -135,6 +137,7 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 				autoSelectTimeSlots={true}
 				openCalendarFirst={true}
 				handleToggle={hideCalendar}
+				highlightSelectedTimeSlot={true}
 			/>
 			<Calendar
 				id={id}
@@ -148,9 +151,11 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 				showTimeSlots={true}
 				onFetchPricing={onFetchPricing}
 				isSeatmap={true}
+				isLtt={true}
 				afterDateChange={() => {
 					resetBookingTime({ id: id as string });
 				}}
+				routeToBookingFlow={false}
 				excludedClassesForClosingCalendar={[
 					'date-selection-wrapper',
 					'date-selection-button',
@@ -162,8 +167,8 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 	);
 };
 
-export const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
-	({ isMobile }) => {
+const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
+	({ isMobile = false }) => {
 		const {
 			showCalendar,
 			hideCalendar,
@@ -175,6 +180,12 @@ export const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
 			iframeLoaded,
 			setIframeLoaded,
 		} = useExternalSeatmap();
+
+		useEffect(() => {
+			trackPageView({
+				pageType: 'Seats Page',
+			});
+		}, []);
 
 		return (
 			<ExternalSelectWrapper ref={seatmapContainerRef}>
@@ -205,3 +216,5 @@ export const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
 );
 
 ExternalSeatmap.displayName = 'External Seatmap';
+
+export default ExternalSeatmap;

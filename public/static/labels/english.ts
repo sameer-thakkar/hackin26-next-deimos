@@ -2096,4 +2096,11 @@ export const EN = {
 	},
 	SELECT_GUESTS: 'Select Guests', // HOHO full screen pax selection
 	ROW: 'Row',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'The seats that you selected are no longer available. Please select different seats.',
+		FETCH_FAILED:
+			'Failed to fetch the seats. Please select the desired show time again.',
+		LOADING_TEXT: 'Confirming your Seats',
+	},
 };

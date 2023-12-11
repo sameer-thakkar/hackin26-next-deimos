@@ -1,9 +1,16 @@
 import React, { FC } from 'react';
 import styled from 'styled-components';
 
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { useExternalIframe } from 'Hooks/useExternalIframe';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from '../conditional';
 import PageLoader from '../pageLoader';
@@ -43,9 +50,13 @@ export const ExternalIframeWrapper: FC<ExternalIframeWrapperProps> = ({
 	return (
 		<>
 			<Conditional if={reservationLoading}>
-				<SlimModal closeOnOverlayClick={false} width='20rem'>
-					<LoadingModal>
+				<SlimModal
+					closeOnOverlayClick={false}
+					width={isMobile ? '15rem' : '20rem'}
+				>
+					<LoadingModal $isMobile={isMobile}>
 						<InlineLoader />
+						<p>{strings.EXTERNAL_SEATMAP.LOADING_TEXT}</p>
 					</LoadingModal>
 				</SlimModal>
 			</Conditional>
@@ -62,11 +73,17 @@ export const ExternalIframeWrapper: FC<ExternalIframeWrapperProps> = ({
 	);
 };
 
-const LoadingModal = styled.div`
-	background: white;
+const LoadingModal = styled.div<{ $isMobile: boolean }>`
+	background: ${colors.WHITE};
 	border-radius: 1.2rem;
-	height: 20rem;
+	height: ${props => (props.$isMobile ? '15rem' : '20rem')};
+	width: ${props => (props.$isMobile ? '15rem' : '20rem')};
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	flex-direction: column;
+	gap: 1.6rem;
+	padding: 1.6rem;
+	text-align: center;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
 `;

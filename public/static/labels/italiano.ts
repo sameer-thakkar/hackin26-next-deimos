@@ -2064,4 +2064,11 @@ export const IT = {
 	SELECTION_LABEL_SINGULAR: 'Il miglior posto in questa sezione',
 	TICKET: 'Biglietto',
 	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'I posti selezionati non sono più disponibili. Ti preghiamo di scegliere un altro posto.',
+		FETCH_FAILED:
+			"Non è stato possibile recuperare i posti. Seleziona nuovamente l'orario dello spettacolo desiderato.",
+		LOADING_TEXT: 'Conferma dei posti',
+	},
 };

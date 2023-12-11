@@ -2066,4 +2066,11 @@ export const FR = {
 	SELECTION_LABEL_SINGULAR: 'Le meilleur siège disponible dans cette zone',
 	TICKET: 'Billet',
 	CLICK_ON_SEATMAP: 'Cliquez ci-dessous pour voir vos sièges',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Les sièges que vous avez sélectionnés ne sont plus disponibles. Veuillez sélectionner d’autres sièges .',
+		FETCH_FAILED:
+			"Les sièges n'ont pas pu être sélectionnés. Veuillez sélectionner à nouveau l'heure de spectacle souhaitée.",
+		LOADING_TEXT: 'Confirmation de vos sièges en cours',
+	},
 };

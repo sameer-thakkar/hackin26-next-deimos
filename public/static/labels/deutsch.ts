@@ -2035,4 +2035,11 @@ export const DE = {
 	SELECTION_LABEL_SINGULAR: 'Der beste verfügbare Platz in diesem Abschnitt',
 	TICKET: 'Ticket',
 	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Diese Plätze sind nicht mehr verfügbar. Bitte wählen Sie andere Plätze.',
+		FETCH_FAILED:
+			'Die Plätze konnten nicht abgerufen werden. Bitte wählen Sie die gewünschte Vorstellungszeit erneut aus.',
+		LOADING_TEXT: 'Plätze werden bestätigt',
+	},
 };

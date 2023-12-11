@@ -46,7 +46,12 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
-import { ExternalSeatmap } from './externalSeatmap';
+const ExternalSeatmap = dynamic(
+	() => import('Containers/common/externalSeatmap'),
+	{
+		loading: PageLoader,
+	},
+);
 
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),

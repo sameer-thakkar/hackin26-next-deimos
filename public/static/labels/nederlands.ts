@@ -2027,4 +2027,11 @@ export const NL = {
 	SELECTION_LABEL_SINGULAR: 'De best beschikbare stoel in dit vak',
 	TICKET: 'Ticket',
 	CLICK_ON_SEATMAP: 'Tik en toon zitplaatsen',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Deze plaatsen zijn niet langer beschikbaar. Kies een andere zitplaats.',
+		FETCH_FAILED:
+			'Het was niet mogelijk om de zitplaatsen te selecteren. Kies de gewenste voorstellingstijd opnieuw.',
+		LOADING_TEXT: 'Bevestiging van zitplaatsen',
+	},
 };

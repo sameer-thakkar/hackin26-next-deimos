@@ -8,6 +8,8 @@ import { notify } from 'Components/common/notify';
 import { getUniqueListBy } from 'Utils/arrayUtils';
 import { getMicrosoftLCID } from 'Utils/localizationUtils';
 
+import { strings } from 'Constants/strings';
+
 import fetchWrapper from './fetchWrapper';
 import { getApiCDNBaseUrl } from './urlUtils';
 
@@ -45,7 +47,7 @@ export const fetchExternalSeatmap = async ({
 
 		if (data?.iframeLink) return data?.iframeLink;
 	} catch (err: any) {
-		notify.show('Seatmap fetch failed', 'error', 3000);
+		notify.show(strings.EXTERNAL_SEATMAP.FETCH_FAILED, 'error', 3000);
 	}
 };
 

@@ -2079,4 +2079,11 @@ export const ES = {
 	SELECTION_LABEL_SINGULAR: 'El mejor asiento disponible en esta sección',
 	TICKET: 'Entrada',
 	CLICK_ON_SEATMAP: 'Toca para ver tus asientos',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Los asientos que has seleccionado ya no están disponibles. Selecciona otros asientos.',
+		FETCH_FAILED:
+			'No se han podido seleccionar los asientos. Vuelve a seleccionar la hora de espectáculo deseada.',
+		LOADING_TEXT: 'Confirmando tus asientos',
+	},
 };

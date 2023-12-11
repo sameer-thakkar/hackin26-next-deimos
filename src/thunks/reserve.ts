@@ -8,6 +8,7 @@ import { receiveSessionKey, reserveSeats } from 'Actions/reserve';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { ERROR_MESSAGES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 export const fetchReserveSessionKey =
 	({
@@ -88,7 +89,7 @@ export const fetchReserveSessionKey =
 					};
 				}
 				notify.show(
-					'Something went wrong, pls try re-selecting the seats',
+					strings.EXTERNAL_SEATMAP.RESERVATION_FAILED,
 					'error',
 					3000,
 				);

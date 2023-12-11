@@ -62,7 +62,7 @@ const SlimModal = ({
 }) => {
 	const [displayModal, setDisplayModal] = useState(true);
 	const overlayClickHandler = () => {
-		if (!closeOnOverlayClick) {
+		if (closeOnOverlayClick) {
 			setDisplayModal(false);
 		}
 

@@ -62,7 +62,7 @@ export const useExternalIframe = (
 		);
 		bookingFlowPush({
 			id,
-			lang: 'en',
+			lang: router?.query?.lang ?? 'en',
 			stage: BOOKING_FLOW_STAGE.CHECKOUT,
 			date: selectedDate,
 			time: selectedTime,
