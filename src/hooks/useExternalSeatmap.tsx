@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import { findTourId, findVariantId } from 'Utils/bookingUtils';
 import { fetchExternalSeatmap } from 'Utils/entradasIframe';
 import { getBooking, getPricing } from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 export const useExternalSeatmap = () => {
 	const [showCalendar, setShowCalendar] = useState(false);
@@ -86,6 +88,18 @@ export const useExternalSeatmap = () => {
 			[ANALYTICS_PROPERTIES.TOUR_GROUP_ID]: id,
 		});
 	}, [id]);
+
+	useEffect(() => {
+		if (
+			doesCurrentRouteIncludeString(
+				BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
+				router,
+			)
+		)
+			trackPageView({
+				pageType: 'Seats Page',
+			});
+	}, []);
 
 	return {
 		showCalendar,

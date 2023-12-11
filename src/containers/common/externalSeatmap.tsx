@@ -1,5 +1,6 @@
 import React, { memo, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Calendar from 'Containers/common/calendar';
@@ -11,10 +12,11 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
 
 import { useExternalSeatmap } from 'Hooks/useExternalSeatmap';
-import { trackDateSelected, trackPageView } from 'Utils/analytics';
+import { trackDateSelected } from 'Utils/analytics';
 import { getFirstSlotForSelectedTour } from 'Utils/bookingFlowUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { getBooking, getPricing } from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import {
@@ -23,6 +25,8 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
+
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 const ExternalSelectWrapper = styled.div`
 	width: 100vw;
@@ -54,6 +58,8 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 	);
 
 	const pricing = useSelector(state => getPricing(state, id));
+
+	const router = useRouter();
 
 	function onTimeChange({ id, time, defaultSelection }: any) {
 		dispatch(setBookingTime({ id, time, defaultSelection }));
@@ -121,11 +127,13 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 
 	useEffect(() => {
 		if ((!selectedDate || !selectedTime) && pricing) {
-			isMobile
-				? handleDefaultState()
-				: setTimeout(() => {
-						handleDefaultState();
-				  }, 1500);
+			if (
+				doesCurrentRouteIncludeString(
+					BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
+					router,
+				)
+			)
+				handleDefaultState();
 		}
 	}, []);
 
@@ -180,12 +188,6 @@ const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
 			iframeLoaded,
 			setIframeLoaded,
 		} = useExternalSeatmap();
-
-		useEffect(() => {
-			trackPageView({
-				pageType: 'Seats Page',
-			});
-		}, []);
 
 		return (
 			<ExternalSelectWrapper ref={seatmapContainerRef}>
