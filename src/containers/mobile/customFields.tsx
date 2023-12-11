@@ -447,7 +447,7 @@ class CustomFields extends React.Component<any, any> {
 					: null;
 			}
 			return inputValue?.length < 1 && required && forceValidate
-				? `Error: ${displayName} is missing`
+				? `${displayName} is missing`
 				: null;
 		};
 
