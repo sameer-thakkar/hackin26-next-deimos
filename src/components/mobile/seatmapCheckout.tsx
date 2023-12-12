@@ -117,6 +117,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 		showLoader: false,
 		isBookNowClicked: false,
 		userSubscribed: true,
+		confirmEmailFieldMatching: true,
+		invalidEmailCharacterErrorMessage: null,
 	};
 
 	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
@@ -274,10 +276,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
+		const { confirmEmailFieldMatching, invalidEmailCharacterErrorMessage } =
+			this.state;
+
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
+
 		const { paxAvailability, paxValidation, tour } =
 			this.getProcessedData();
+
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -289,7 +296,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paxAvailability,
 			paxValidation,
 			tour,
+			confirmEmailFieldMatching,
+			invalidEmailCharacterErrorMessage,
 		});
+
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: true });
@@ -335,6 +345,18 @@ class SeatmapCheckout extends ProductMainCheckout {
 		callToAction: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
+
+	setVerifyEmailFieldMatchingStatus = (isMatching = true) => {
+		this.setState({
+			confirmEmailFieldMatching: isMatching,
+		});
+	};
+
+	setInvalidEmailCharacterErrorMessage = (error = null) => {
+		this.setState({
+			invalidEmailCharacterErrorMessage: error,
+		});
+	};
 
 	componentWillUnmount() {
 		window.removeEventListener('resize', this.handleResize);
@@ -437,6 +459,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 						profileType={profileType}
 						forceValidate={forceValidate}
 						addBottomSpacing={!pricePayable}
+						setVerifyEmailFieldMatchingStatus={
+							this.setVerifyEmailFieldMatchingStatus
+						}
+						setInvalidEmailCharacterErrorMessage={
+							this.setInvalidEmailCharacterErrorMessage
+						}
 					/>
 
 					<Conditional if={pricePayable}>
