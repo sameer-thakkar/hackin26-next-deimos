@@ -40,6 +40,7 @@ import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllPlacesToVisitURL } from './collectionsUtils';
 import {
 	addDay,
+	checkIfDateInBetweenDateRange,
 	format,
 	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
@@ -1578,4 +1579,18 @@ export const shouldUseSuffixWithHypen = (primaryCollectionId: number) => {
 		primaryCollectionId !== LTD_COLLECTION_ID &&
 		primaryCollectionId !== BROADWAY_COLLECTION_ID
 	);
+};
+
+export const getTgidBilink = (state: any, location: any) => {
+	const byProductId = state?.biLinkStore?.byProductId ?? {};
+	const currentProductId = getProductIdFromLocation(location);
+
+	const { bi, startTime, endTime } = byProductId[currentProductId] ?? {};
+	const isActive = checkIfDateInBetweenDateRange({
+		date: dayjs().toString(),
+		startDate: startTime,
+		endDate: endTime,
+	});
+	if (!isActive) return null;
+	else return bi;
 };

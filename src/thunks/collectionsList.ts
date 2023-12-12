@@ -32,18 +32,9 @@ export const fetchCollectionsByParams =
 
 		dispatch(requestCollectionListByParams({ params: urlParams }));
 
-		// eslint-disable-next-line no-console
-		console.log('---requestCollectionListByParams', { urlParams });
-
 		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
-				// eslint-disable-next-line no-console
-				console.log('---receiveCollectionListByParams', {
-					urlParams,
-					len: json?.cities?.length,
-					total: json?.total,
-				});
 				dispatch(
 					receiveCollectionListByParams({
 						params: urlParams,

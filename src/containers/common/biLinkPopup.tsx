@@ -8,17 +8,24 @@ import {
 } from '@headout/aqua';
 
 import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
-import { getProductIdFromLocation } from 'Utils/productUtils';
+import { getProductIdFromLocation, getTgidBilink } from 'Utils/productUtils';
 import { getUserGeoLocation } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
+import { fetchTgidBilinkConfig } from 'Thunks/bilink';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 
-import { HARDCODED_BILINKS } from 'Constants/constants';
+export type TBilinkConfig = {
+	[key: string]: {
+		bi: string;
+		startTime: string;
+		endTime: string;
+	};
+};
 
 const BiLinkPopup = ({
 	location,
@@ -28,6 +35,8 @@ const BiLinkPopup = ({
 	isBiLinkCouponApplied,
 	onShouldRemoveUrgencyBanner,
 	onUrgencyBannerCouponApplied,
+	tgidBilink,
+	requestBilinkConfig,
 }: any) => {
 	const [biLink, setBiLink] = useState(location.query.bi);
 	let bannerInfoFromBiLink = getBannerInfo(location, city);
@@ -64,23 +73,20 @@ const BiLinkPopup = ({
 			}
 		};
 
-		const currentProductId: string = getProductIdFromLocation(location);
-		const biLinkCode = (HARDCODED_BILINKS as Record<string, string>)[
-			currentProductId
-		];
-
-		if (biLinkCode) {
-			setBiLink(biLinkCode);
-		} else {
-			setBiLink(location.query.bi);
-		}
-
+		setBiLink(location.query.bi);
 		handleUrgencyBanner();
 	}, [location]);
 
+	useEffect(() => {
+		const currentProductId = getProductIdFromLocation(location);
+		if (currentProductId) {
+			requestBilinkConfig();
+		}
+	}, [requestBilinkConfig, location]);
+
 	return (
 		<UrgencyBannerPopup
-			biLink={biLink}
+			biLink={tgidBilink || biLink}
 			setShowTimerPopUp={setShowTimerPopUp}
 			showTimerPopUp={showTimerPopUp}
 			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
@@ -89,15 +95,19 @@ const BiLinkPopup = ({
 	);
 };
 
-const mapStateToProps = (state: any) => ({
+const mapStateToProps = (state: any, ownProps: any) => ({
 	city: state?.city,
 	userGeoLocation: getUserGeoLocation(state),
 	isBiLinkCouponApplied: state?.biLinkStore?.isBiLinkCouponApplied,
+	tgidBilink: getTgidBilink(state, ownProps.location),
 });
 
 const mapDispatchToProps = (dispatch: any) => ({
 	requestUserGeoLocation() {
 		dispatch(fetchUserGeoLocation());
+	},
+	requestBilinkConfig() {
+		dispatch(fetchTgidBilinkConfig());
 	},
 	onUrgencyBannerCouponApplied: setUrgencyBannerCouponApplied,
 	onShouldRemoveUrgencyBanner: setShouldRemoveUrgencyBanner,

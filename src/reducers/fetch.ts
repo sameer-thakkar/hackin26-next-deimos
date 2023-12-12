@@ -22,6 +22,7 @@ export const fetchStore = (state = {}, action: any) => {
 		case ActionTypes.RECEIVE_CATEGORY_SECTIONS:
 		case ActionTypes.RECEIVE_CATEGORIES_AND_SUBCATEGORIES:
 		case ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID:
+		case ActionTypes.RECEIVE_TGID_BILINK_CONFIG:
 			return fetched(action.url);
 		default:
 			return state;
