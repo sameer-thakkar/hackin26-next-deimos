@@ -181,6 +181,7 @@ export const FR = {
 		'Voir le contenu original en anglais',
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Voir le contenu traduit en {0}',
+	PP_SCROLL_TO_TOP: 'Défiler vers le haut',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Poursuivre la lecture',
 

@@ -178,6 +178,7 @@ export const ES = {
 		'Ver el contenido original en inglés',
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Ver el contenido traducido en {0}',
+	PP_SCROLL_TO_TOP: 'Desplazarse hacia arriba',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: 'Leer más',
 

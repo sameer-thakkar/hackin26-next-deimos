@@ -311,6 +311,7 @@ export const ANALYTICS_EVENTS = {
 	},
 	EXPERIENCE_PAGE: {
 		TRANSLATE_CONTENT_LINK_CLICKED: 'Translate Content Link Clicked',
+		FLOATING_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
 		STICKY_SECTION_NAVIGATION_OPTION_CLICKED:
 			'Sticky Action Button Option Clicked',
 	},

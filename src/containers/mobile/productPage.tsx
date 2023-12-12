@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
@@ -41,6 +41,7 @@ import ProductOverview from 'Components/mobile/productOverview';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
 import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
+import type { SectionNavigatorItem } from 'Components/mobile/sectionNavigator/interface';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
@@ -120,6 +121,12 @@ const CashbackSwipesheet = dynamic(
 const CalloutBanner = dynamic(
 	import(
 		/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
+	),
+);
+
+const SectionNavigator = dynamic(
+	import(
+		/* webpackChunkName: 'SectionNavigator */ 'Components/mobile/sectionNavigator'
 	),
 );
 
@@ -429,6 +436,9 @@ class ProductPageElements extends ProductPageBase {
 		host: PropTypes.string,
 	};
 
+	lastScrollY = 0;
+	isScrollingDown = true;
+
 	state = {
 		overlayVisible: false,
 		overlayHeader: 'header stuff',
@@ -445,6 +455,9 @@ class ProductPageElements extends ProductPageBase {
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
+		isSectionNavigatorInitialized: false,
+		navigatorSections: [],
+		isStickySectionNavigationObservableInitialized: false,
 	};
 
 	componentDidMount() {
@@ -469,6 +482,8 @@ class ProductPageElements extends ProductPageBase {
 				value: getAnalyticsFlowType(product),
 			});
 
+		if (product) this.initialiseSectionNavigator();
+
 		if (hsid && hsid !== prevHsid && !this.state.isRedesignedDescriptors) {
 			this.setDescriptorsRedesignVariant();
 		}
@@ -478,6 +493,19 @@ class ProductPageElements extends ProductPageBase {
 		removeBodyScroll(false);
 		this.setLoaderView(false);
 	}
+
+	initialiseSectionNavigator = () => {
+		const { isSectionNavigatorInitialized } = this.state;
+
+		if (!isSectionNavigatorInitialized) {
+			const navigatorSections = this.generateNavigationSections();
+			this.setState((prevState: any) => ({
+				...prevState,
+				isSectionNavigatorInitialized: true,
+				navigatorSections,
+			}));
+		}
+	};
 
 	trackShowMoreReviewsClicks = () => {
 		const { product } = this.props;
@@ -849,6 +877,24 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackFloatingNavigatorItemClicked = (section: string) => {
+		trackEvent({
+			eventName:
+				ANALYTICS_EVENTS.EXPERIENCE_PAGE
+					.STICKY_SECTION_NAVIGATION_OPTION_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION_NAVIGATION_OPTION_TYPE]: section,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackFloatingNavigatorClicked = () => {
+		trackEvent({
+			eventName:
+				ANALYTICS_EVENTS.EXPERIENCE_PAGE.FLOATING_ACTION_BUTTON_CLICKED,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	isInWebviewMode = () => {
 		const { location } = this.props;
 		const isInWebviewMode = getSourceFromUrl(location) === 'app';
@@ -893,6 +939,7 @@ class ProductPageElements extends ProductPageBase {
 			nextStepCTAClicked,
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
+			navigatorSections,
 			isRedesignedDescriptors,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
@@ -1464,6 +1511,15 @@ class ProductPageElements extends ProductPageBase {
 						</ContentOverlayWrapper>
 					</ContentOverlay>
 				</Conditional>
+
+				<SectionNavigator
+					sections={navigatorSections}
+					topOffset={96}
+					onSectionClick={(section: string) => {
+						this.trackFloatingNavigatorItemClicked(section);
+					}}
+					onMenuToggle={this.trackFloatingNavigatorClicked}
+				/>
 			</ProductPageWrapper>
 		);
 	}

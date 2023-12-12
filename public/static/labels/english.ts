@@ -174,6 +174,7 @@ export const EN = {
 		'See the original content in English',
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'See the translated content in {0}',
+	PP_SCROLL_TO_TOP: 'Scroll to the top',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Read more',
 

@@ -150,7 +150,10 @@ const SectionNavigator = ({
 		}, 100);
 	};
 
-	const trackSectionTabClicked = (tab: string) => {
+	const trackSectionTabClicked = (label: string) => {
+		const pattern = /\([^)]*\)/g;
+		const tab = label.replace(pattern, '').trim();
+
 		trackEvent({
 			eventName: sectionTabEventConfig.eventName,
 			[ANALYTICS_PROPERTIES.SECTION_NAVIGATION_OPTION_TYPE]: tab,
