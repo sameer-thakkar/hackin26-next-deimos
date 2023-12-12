@@ -1,4 +1,4 @@
-import React, { createRef, useRef } from 'react';
+import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
@@ -37,11 +37,8 @@ import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRatin
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
-import ContentSkeletonLoader from 'Components/desktop/product/contentSkeletonLoader';
 import ProductOverview from 'Components/desktop/productOverview';
-import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
-import { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
@@ -237,7 +234,6 @@ export const ProductName = styled.h1`
 `;
 
 class ProductPageElements extends ProductPageBase {
-	stickySectionNavigationBarTriggerRef = createRef<HTMLDivElement>();
 	stickySectionNavigationObserver: IntersectionObserver | null = null;
 	lastScrollY = 0;
 	isScrollingDown = true;
@@ -296,7 +292,7 @@ class ProductPageElements extends ProductPageBase {
 			{
 				root: null,
 				rootMargin: '0px',
-				threshold: 1,
+				threshold: 0.4,
 			},
 		);
 
@@ -341,24 +337,24 @@ class ProductPageElements extends ProductPageBase {
 			isSectionNavigatorInitialized,
 			isStickySectionNavigationObservableInitialized,
 		} = this.state;
+
 		if (
-			this.stickySectionNavigationBarTriggerRef?.current &&
+			!isSectionNavigatorInitialized &&
 			!isStickySectionNavigationObservableInitialized
 		) {
-			this.stickySectionNavigationObserver?.observe(
-				this.stickySectionNavigationBarTriggerRef.current,
-			);
-			this.setState((prevState: any) => ({
-				...prevState,
-				isStickySectionNavigationObservableInitialized: true,
-			}));
-		}
-
-		if (!isSectionNavigatorInitialized) {
 			const navigatorSections = this.generateNavigationSections();
+			const element = document.getElementById(
+				navigatorSections?.[0].sectionId,
+			);
+
+			if (element) {
+				this.stickySectionNavigationObserver?.observe(element);
+			}
+
 			this.setState((prevState: any) => ({
 				...prevState,
 				isSectionNavigatorInitialized: true,
+				isStickySectionNavigationObservableInitialized: true,
 				navigatorSections,
 			}));
 		}
@@ -921,13 +917,6 @@ class ProductPageElements extends ProductPageBase {
 										/>
 									</div>
 								</Conditional>
-								<div
-									ref={
-										this
-											.stickySectionNavigationBarTriggerRef
-									}
-								/>
-
 								<Conditional
 									if={isMultiVariantComboProduct(product)}
 								>
