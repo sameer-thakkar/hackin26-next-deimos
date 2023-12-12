@@ -305,7 +305,7 @@ const AccordionContentSection = ({
 						$size={size}
 					>
 						<DangerousHTML
-							html={extractedHeading?.toLowerCase()}
+							html={extractedHeading?.toString()}
 							className={`content-html no-translate`}
 						/>
 					</SectionHeading>
