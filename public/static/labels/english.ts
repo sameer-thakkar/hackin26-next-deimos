@@ -597,6 +597,7 @@ export const EN = {
 
 	CPUD_YOUR_DETAILS: 'Enter Guest Details',
 	CPUD_ENTER_DETAILS: 'Enter guest details',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: 'Your order details will be sent here',
 		confirmationLabel: 'Confirm Email',
@@ -1517,7 +1518,7 @@ export const EN = {
 	GROUP_PRICE_DISPLAYED: 'Price displayed is total for the group',
 	GROUP_OF: 'Group of {0}',
 	ENTER_DETAILS: 'Enter the details',
-	PRIMARY_GUEST: 'Primary Guest',
+	PRIMARY_GUEST: 'Primary guest',
 	GUEST_NUMBER: 'Guest {0}',
 	NUMBER_OF_HOURS: '{0} hours',
 	SHOW_ALL: 'Show all',

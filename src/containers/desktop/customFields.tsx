@@ -18,6 +18,7 @@ import {
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
 
 import {
@@ -82,8 +83,9 @@ const Wrapper = styled.div`
 	z-index: 2;
 `;
 
-const GuestTitle = styled.div`
-	margin-top: 4rem;
+const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
+	margin-top: ${({ $addBuffer }) => ($addBuffer ? '4rem' : 0)};
+	height: ${({ $addBuffer }) => ($addBuffer ? '16px' : 'auto')};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	color: ${colors.GREY['44']};
 `;
@@ -883,7 +885,7 @@ class CustomFields extends React.Component<any, any> {
 		);
 	};
 
-	getPrimaryCustomerFieldsForm = () => {
+	getPrimaryCustomerFieldsForm = (showTitle: boolean) => {
 		const { booking } = this.props;
 		let userFields;
 
@@ -899,7 +901,9 @@ class CustomFields extends React.Component<any, any> {
 
 		return (
 			<>
-				<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
+				<Conditional if={showTitle}>
+					<GuestTitle $addBuffer>{strings.PRIMARY_GUEST}</GuestTitle>
+				</Conditional>
 				<ContainerItem tailwind='w-full'>
 					<Container tailwind='flex-wrap w-full' justify='between'>
 						{primaryCustomerFormData}
@@ -914,18 +918,28 @@ class CustomFields extends React.Component<any, any> {
 			this.props;
 
 		if (this.isCombo) {
+			// Opting for a function call instead of JSX to prevent the creation of a react object during rendering when null is returned.
+			const comboTourUserFields = pricing?.tourIds.map((tourId: any) =>
+				CustomTourFields({
+					tourId,
+					forceValidate,
+					booking,
+					pricing,
+					setUserDetails: onSetTourUserDetails,
+				}),
+			);
+
+			const hasComboTourUserFields = comboTourUserFields?.some(
+				(field: any) => !!field,
+			);
+
+			if (!hasComboTourUserFields) {
+				return null;
+			}
+
 			return (
 				<CustomTourFieldsContainer>
-					{pricing?.tourIds.map((tourId: any) => (
-						<CustomTourFields
-							tourId={tourId}
-							key={tourId}
-							forceValidate={forceValidate}
-							booking={booking}
-							pricing={pricing}
-							setUserDetails={onSetTourUserDetails}
-						/>
-					))}
+					{comboTourUserFields}
 				</CustomTourFieldsContainer>
 			);
 		}
@@ -946,13 +960,13 @@ class CustomFields extends React.Component<any, any> {
 					tailwind='w-full pt-4'
 				>
 					<ContainerItem tailwind='w-full h-2'>
-						<TextBlock size='2' weight='bold' color='davy-grey'>
+						<GuestTitle>
 							{guestList[customerIndex + 1] ||
 								strings.formatString(
 									strings.GUEST_NUMBER,
 									customerIndex + 2,
 								)}
-						</TextBlock>
+						</GuestTitle>
 					</ContainerItem>
 					<ContainerItem>
 						<Container
@@ -987,32 +1001,47 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	render() {
-		const { booking } = this.props;
+		const { booking, addExtraMargin = false } = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
 			userFields = booking?.userFields;
 		}
-		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
 		const remainingCustomerFieldsForm =
 			this.getRemainingCustomerFieldsForm();
+		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm(
+			!!remainingCustomerFieldsForm,
+		);
 
 		if (!userFields) {
 			return <div>No user fields present!</div>;
 		}
 
 		return (
-			<Wrapper>
-				<form autoComplete={'off'}>
-					<div className='user-details-wrapper'>
-						{primaryCustomerFieldsForm}
-					</div>
-					<div className='user-details-wrapper'>
-						{remainingCustomerFieldsForm}
-					</div>
-				</form>
-			</Wrapper>
+			<>
+				<TextBlock
+					as='h2'
+					tailwind={addExtraMargin ? 'mt-3' : ''}
+					className='block'
+					color={colors.GREY['44']}
+					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+				>
+					{remainingCustomerFieldsForm
+						? strings.CPUD_ENTER_DETAILS
+						: strings.LEAD_GUEST_DETAILS}
+				</TextBlock>
+				<Wrapper>
+					<form autoComplete={'off'}>
+						<div className='user-details-wrapper'>
+							{primaryCustomerFieldsForm}
+						</div>
+						<div className='user-details-wrapper'>
+							{remainingCustomerFieldsForm}
+						</div>
+					</form>
+				</Wrapper>
+			</>
 		);
 	}
 }
@@ -1042,8 +1071,9 @@ const mapDispatchToProps = {
 };
 
 const CustomFieldsContainer = withRouter(
-	// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
-	withCookies(connect(mapStateToProps, mapDispatchToProps)(CustomFields)),
-);
+	withCookies(
+		connect(mapStateToProps, mapDispatchToProps)(CustomFields),
+	) as any,
+) as any;
 
 export default CustomFieldsContainer;

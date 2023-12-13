@@ -593,6 +593,7 @@ export const DE = {
 
 	CPUD_YOUR_DETAILS: 'Geben Sie die Gästeangaben ein',
 	CPUD_ENTER_DETAILS: 'Geben Sie die Gästeangaben ein',
+	LEAD_GUEST_DETAILS: 'Angaben zum Hauptgast',
 	CPUD_EMAIL: {
 		description:
 			'Ihre Bestellinformationen werden an diese Adresse geschickt',
@@ -1477,7 +1478,7 @@ export const DE = {
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Zur Wunschliste hinzugefügt',
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Von der Wunschliste entfernt',
 	ADD_TO_WISHLIST: 'Zur Wunschliste hinzufügen',
-	WISHLIST_BTN_SAVED: 'Gespeichert',
+	WISHLIST_BTN_SAVED: 'gespart',
 	WISHLIST_BTN_SAVE: 'Speichern',
 
 	// Loading spinner

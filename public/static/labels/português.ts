@@ -588,6 +588,7 @@ export const PT = {
 
 	CPUD_YOUR_DETAILS: 'Insira informações do participante',
 	CPUD_ENTER_DETAILS: 'Insira informações do participante',
+	LEAD_GUEST_DETAILS: 'Dados do visitante principal',
 	CPUD_EMAIL: {
 		description: 'Os detalhes da compra serão enviados por aqui',
 		confirmationLabel: 'Confirmar e-mail',
@@ -1484,7 +1485,7 @@ export const PT = {
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Adicionado à lista de desejos',
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Removido da lista de desejos',
 	ADD_TO_WISHLIST: 'Adicionar à lista de desejos',
-	WISHLIST_BTN_SAVED: 'Salvo',
+	WISHLIST_BTN_SAVED: 'de desconto',
 	WISHLIST_BTN_SAVE: 'Salvar',
 
 	// Loading spinner

@@ -599,6 +599,7 @@ export const FR = {
 
 	CPUD_YOUR_DETAILS: "Entrez les coordonnées de l'invité",
 	CPUD_ENTER_DETAILS: "Entrez les coordonnées de l'invité",
+	LEAD_GUEST_DETAILS: 'Coordonnées personnelles',
 	CPUD_EMAIL: {
 		description: 'Les détails de votre commande vous seront envoyés ici.',
 		confirmationLabel: "Confirmer l'e-mail",
@@ -1504,7 +1505,7 @@ export const FR = {
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Ajouté à la liste de favoris',
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de favoris',
 	ADD_TO_WISHLIST: 'Ajouter à la liste de favoris',
-	WISHLIST_BTN_SAVED: 'Enregistré',
+	WISHLIST_BTN_SAVED: 'de réduction',
 	WISHLIST_BTN_SAVE: 'Enregistrer',
 
 	// Loading spinner

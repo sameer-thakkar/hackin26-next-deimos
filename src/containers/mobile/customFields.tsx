@@ -13,13 +13,12 @@ import {
 	getFontDetailsByLabel,
 	Input,
 	PhoneInput,
-	TextBlock,
 } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import {
 	identifyGuestUser,
@@ -81,8 +80,9 @@ const CustomFieldsWrapper = styled.div`
 	padding-top: 0;
 `;
 
-const SectionHeading = styled.h2`
+const SectionHeading = styled.h2<{ $addBottomMargin?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 1.6rem'};
 `;
 
 const HeadingBlock = styled.div`
@@ -91,15 +91,8 @@ const HeadingBlock = styled.div`
 	margin-top: 0.4rem;
 `;
 
-const SectionSubtext = styled.div`
-	.subtext {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		color: ${colors.GREY['44']};
-	}
-`;
-
-const GuestTitle = styled.div`
-	margin: 2.4rem 0;
+const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
+	margin: ${({ $addBuffer }) => ($addBuffer ? '2.4rem 0' : 0)};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 `;
@@ -890,7 +883,7 @@ class CustomFields extends React.Component<any, any> {
 		);
 	};
 
-	getPrimaryCustomerFieldsForm = () => {
+	getPrimaryCustomerFieldsForm = (showTitle: boolean) => {
 		const { booking } = this.props;
 		let userFields;
 
@@ -905,7 +898,9 @@ class CustomFields extends React.Component<any, any> {
 
 		return (
 			<CustomFieldsWrapper>
-				<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
+				<Conditional if={showTitle}>
+					<GuestTitle $addBuffer>{strings.PRIMARY_GUEST}</GuestTitle>
+				</Conditional>
 				<ContainerItem tailwind='w-full mt-1.5'>
 					<Container
 						tailwind='w-full flex-col'
@@ -923,20 +918,27 @@ class CustomFields extends React.Component<any, any> {
 			this.props;
 
 		if (this.isCombo) {
-			return (
-				<>
-					{pricing?.tourIds.map((tourId: any) => (
-						<CustomTourFields
-							tourId={tourId}
-							key={tourId}
-							forceValidate={forceValidate}
-							booking={booking}
-							pricing={pricing}
-							setUserDetails={onSetTourUserDetails}
-						/>
-					))}
-				</>
+			// Opting for a function call instead of JSX to prevent the creation of a react object during rendering when null is returned.
+			const comboTourUserFields = pricing?.tourIds.map((tourId: any) =>
+				CustomTourFields({
+					tourId,
+					forceValidate,
+					booking,
+					pricing,
+					setUserDetails: onSetTourUserDetails,
+					isMobile: true,
+				}),
 			);
+
+			const hasComboTourUserFields = comboTourUserFields?.some(
+				(field: any) => !!field,
+			);
+
+			if (!hasComboTourUserFields) {
+				return null;
+			}
+
+			return comboTourUserFields;
 		}
 
 		const { selectionMap, groupSize, userFields } = booking;
@@ -955,13 +957,13 @@ class CustomFields extends React.Component<any, any> {
 					tailwind='w-full pt-4'
 				>
 					<ContainerItem tailwind='w-full h-2 mb-4'>
-						<TextBlock size='2' weight='bold' color='davy-grey'>
+						<GuestTitle>
 							{guestList[customerIndex + 1] ||
 								strings.formatString(
 									strings.GUEST_NUMBER,
 									customerIndex + 2,
 								)}
-						</TextBlock>
+						</GuestTitle>
 					</ContainerItem>
 					<ContainerItem>
 						<Container
@@ -1004,27 +1006,30 @@ class CustomFields extends React.Component<any, any> {
 		} else {
 			userFields = booking?.userFields;
 		}
-		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
 		const remainingCustomerFieldsForm =
 			this.getRemainingCustomerFieldsForm();
+
+		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm(
+			!!remainingCustomerFieldsForm,
+		);
 
 		if (!userFields) return null;
 
 		return (
 			<Container
-				tailwind={`mr-3 mt-2 ml-3 flex-col ${
+				tailwind={`mx-3 mt-3 flex-col ${
 					addBottomSpacing ? 'mb-9' : ''
 				}`}
 			>
 				<HeadingBlock>
-					<SectionHeading id='user-details-title'>
-						{strings.CPUD_YOUR_DETAILS}
+					<SectionHeading
+						id='user-details-title'
+						$addBottomMargin={!remainingCustomerFieldsForm}
+					>
+						{remainingCustomerFieldsForm
+							? strings.CPUD_ENTER_DETAILS
+							: strings.LEAD_GUEST_DETAILS}
 					</SectionHeading>
-					<SectionSubtext>
-						<LSpan className='subtext'>
-							{strings.CP_SUBTEXT_DETAILS_FORM}
-						</LSpan>
-					</SectionSubtext>
 				</HeadingBlock>
 				<Form autoComplete='off'>
 					<div className='user-details-wrapper'>
@@ -1064,8 +1069,9 @@ const mapDispatchToProps = {
 };
 
 const CustomFieldsContainer = withRouter(
-	// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
-	withCookies(connect(mapStateToProps, mapDispatchToProps)(CustomFields)),
-);
+	withCookies(
+		connect(mapStateToProps, mapDispatchToProps)(CustomFields),
+	) as any,
+) as any;
 
 export default CustomFieldsContainer;

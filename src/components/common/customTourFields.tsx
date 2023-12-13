@@ -19,7 +19,6 @@ import {
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { FIELD_NAME } from 'Constants/constants';
@@ -38,7 +37,7 @@ const CustomTourFieldsWrapper = styled.div`
 `;
 
 const FieldWrapper = styled.div`
-	margin-top: 4rem;
+	margin-top: 3.6rem;
 	width: calc(50% - 12px);
 	display: flex;
 	flex-direction: column;
@@ -63,22 +62,14 @@ const GuestFieldsContainer = styled.div`
 	}
 `;
 
-const GuestTitle = styled.div`
-	margin-top: 4rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+const GuestTitle = styled.div<{ $isMobile: boolean }>`
+	margin-top: ${({ $isMobile }) => ($isMobile ? '3.6rem' : '4.2rem')};
+	${({ $isMobile }) =>
+		getFontDetailsByLabel(
+			$isMobile ? TYPE_LABELS.HEADING_SMALL : TYPE_LABELS.HEADING_REGULAR,
+		)};
 	color: ${colors.GREY['44']};
-
-	@media (max-width: 768px) {
-		margin-top: 3.2rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-
-		&:first-child {
-			margin-top: 1.6rem;
-		}
-	}
 `;
-
-const isMobile = !PlatformUtils.isDesktop();
 
 const CustomTourFields = ({
 	booking,
@@ -86,6 +77,7 @@ const CustomTourFields = ({
 	setUserDetails,
 	tourId,
 	forceValidate,
+	isMobile = false,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 	const vendorId = getComboSelectedTourVendorId({ booking, tourId, pricing });
@@ -241,12 +233,16 @@ const CustomTourFields = ({
 			(field: any) => !!field,
 		);
 
+		if (!hasPrimaryGuestFields) {
+			return null;
+		}
+
 		return (
 			<>
-				<Conditional
-					if={hasPrimaryGuestFields && requiresMultipleGuestDetails}
-				>
-					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
+				<Conditional if={requiresMultipleGuestDetails}>
+					<GuestTitle $isMobile={isMobile}>
+						{strings.PRIMARY_GUEST}
+					</GuestTitle>
 				</Conditional>
 				<GuestFieldsContainer>
 					{primaryGuestFields}
@@ -271,8 +267,13 @@ const CustomTourFields = ({
 		});
 
 		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (
-			<Conditional if={!!guestList[guestIndex + 1]}>
-				<GuestTitle>{guestList[guestIndex + 1]}</GuestTitle>
+			<Conditional
+				if={!!guestList[guestIndex + 1]}
+				key={guestList[guestIndex + 1]}
+			>
+				<GuestTitle $isMobile={isMobile}>
+					{guestList[guestIndex + 1]}
+				</GuestTitle>
 				<GuestFieldsContainer>
 					{guest.map((field: any, index: any) =>
 						getField(field, index, guestIndex + 1),
@@ -282,10 +283,17 @@ const CustomTourFields = ({
 		));
 	};
 
+	const primaryGuestFields = getPrimaryGuestFields();
+	const remainingGuestFields = getRemainingGuestFields();
+
+	if (!primaryGuestFields && !remainingGuestFields) {
+		return null;
+	}
+
 	return (
 		<CustomTourFieldsWrapper>
-			{getPrimaryGuestFields()}
-			{getRemainingGuestFields()}
+			{primaryGuestFields}
+			{remainingGuestFields}
 		</CustomTourFieldsWrapper>
 	);
 };

@@ -388,6 +388,7 @@ export const JA = {
 
 	CPUD_YOUR_DETAILS: 'ゲストの詳細を入力してください',
 	CPUD_ENTER_DETAILS: 'ゲストの詳細を入力してください',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: 'ご予約詳細はこちらに送信されます',
 		confirmationLabel: 'メールアドレスをご確認してください',

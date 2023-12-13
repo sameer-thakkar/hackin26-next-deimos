@@ -2509,3 +2509,9 @@ export const HOLIDAY_LOADER_GIF =
 
 export const BI_LINK_URL =
 	'https://cdn-s3.headout.com/bilink-tgid-config/bilink-tgid-map.json';
+
+export const CTA_TYPE = {
+	CANCEL: 'Cancel',
+	BACK: 'Back',
+	CONFIRM: 'Confirm',
+};

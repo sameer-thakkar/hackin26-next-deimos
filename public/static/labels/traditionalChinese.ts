@@ -370,6 +370,7 @@ export const ZH_HANT = {
 
 	CPUD_YOUR_DETAILS: '輸入客人詳情',
 	CPUD_ENTER_DETAILS: '輸入客人詳情',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: '您的預訂詳情將被發送至這裏',
 		confirmationLabel: '請確認電子郵件',

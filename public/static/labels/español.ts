@@ -611,6 +611,7 @@ export const ES = {
 	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Ingresa los datos del participante',
 	CPUD_ENTER_DETAILS: 'Introduce tus datos de contacto',
+	LEAD_GUEST_DETAILS: 'Datos del visitante principal',
 	CPUD_EMAIL: {
 		description: 'Los detalles de tu reserva serán enviados aquí',
 		confirmationLabel: 'Confirmar correo electrónico',
@@ -1518,7 +1519,7 @@ export const ES = {
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Eliminado de la lista de deseos',
 	ADD_TO_WISHLIST: 'Agregar a la lista de deseos',
 	// product page
-	WISHLIST_BTN_SAVED: 'Guardado',
+	WISHLIST_BTN_SAVED: 'de ahorro',
 	WISHLIST_BTN_SAVE: 'Guardar',
 
 	// Loading spinner

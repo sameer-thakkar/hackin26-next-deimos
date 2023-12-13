@@ -455,7 +455,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 					</Conditional>
 
 					<BookingUserDetails
-						// @ts-expect-error TS(2322): Type '{ isSeatMap: boolean; profileType: any; }' i... Remove this comment to see the full error message
 						profileType={profileType}
 						forceValidate={forceValidate}
 						addBottomSpacing={!pricePayable}

@@ -412,6 +412,7 @@ export const KO = {
 	CPPC_CASHBACK_APPLIED: '적용완료 {0}. {1} 추가 캐시백이 적립됩니다',
 	CPUD_YOUR_DETAILS: '고객 상세 정보를 입력하세요',
 	CPUD_ENTER_DETAILS: '고객 상세 정보를 입력하세요',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: '주문 정보가 여기로 발송됩니다',
 		confirmationLabel: '이메일을 확인하세요',

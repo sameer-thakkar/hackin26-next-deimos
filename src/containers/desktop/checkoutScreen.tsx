@@ -919,46 +919,25 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const isReservationFlowType = isReservationFlow(product);
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const showPaxSelectionElem =
-			!isSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
+			!isReservationFlowType &&
+			!isSeatmap &&
+			!isExternalSeatmap &&
+			!this.isCombo &&
+			!this.shouldSkipPaxSelection();
 
 		return (
-			<>
-				<Text
-					as='h2'
-					tailwind={
-						!isSeatmap &&
-						!isReservationFlowType &&
-						showPaxSelectionElem &&
-						!isExternalSeatmap
-							? 'mt-5'
-							: ''
-					}
-					className='block'
-					color={colors.GREY['44']}
-					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
-				>
-					{strings.CPUD_ENTER_DETAILS}
-				</Text>
-				<Text
-					className='mt-.5 block'
-					color={colors.GREY['44']}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-				>
-					{strings.PMPCMN_BOOK_TEXT}
-				</Text>
-				<CustomFieldsContainer
-					// @ts-expect-error TS(2322): Type '{ productTags: any; forceValidate: boolean; ... Remove this comment to see the full error message
-					productTags={productTags}
-					forceValidate={forceValidate}
-					profileType={profileType}
-					setVerifyEmailFieldMatchingStatus={
-						this.setVerifyEmailFieldMatchingStatus
-					}
-					setInvalidEmailCharacterErrorMessage={
-						this.setInvalidEmailCharacterErrorMessage
-					}
-				/>
-			</>
+			<CustomFieldsContainer
+				productTags={productTags}
+				forceValidate={forceValidate}
+				profileType={profileType}
+				setVerifyEmailFieldMatchingStatus={
+					this.setVerifyEmailFieldMatchingStatus
+				}
+				setInvalidEmailCharacterErrorMessage={
+					this.setInvalidEmailCharacterErrorMessage
+				}
+				addExtraMargin={showPaxSelectionElem}
+			/>
 		);
 	};
 

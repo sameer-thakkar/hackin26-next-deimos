@@ -543,6 +543,7 @@ export const PL = {
 	CPPC_CASHBACK_APPLIED: 'Zastosowano {0}. Otrzymasz {1} dodatkowego rabatu',
 	CPUD_YOUR_DETAILS: 'Wprowadź dane gości',
 	CPUD_ENTER_DETAILS: 'Wprowadź dane gości',
+	LEAD_GUEST_DETAILS: 'Dane głównego gościa',
 	CPUD_EMAIL: {
 		description: 'Tu zostaną wysłane szczegóły Twojego zamówienia',
 		confirmationLabel: 'Potwierdź adres e-mail',

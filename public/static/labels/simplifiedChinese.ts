@@ -376,6 +376,7 @@ export const ZH_HANS = {
 
 	CPUD_YOUR_DETAILS: '输入客人详情',
 	CPUD_ENTER_DETAILS: '输入客人详情',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: '您的预定详情将被发送至这里',
 		confirmationLabel: '请确认电子邮件',

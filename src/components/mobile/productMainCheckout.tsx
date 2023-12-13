@@ -887,7 +887,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</RenderOneOf>
 
 					<BookingUserDetails
-						// @ts-ignore
 						profileType={profileType}
 						isCombo={(this as any).isCombo}
 						forceValidate={forceValidate}

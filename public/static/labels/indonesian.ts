@@ -498,6 +498,7 @@ export const ID = {
 		'{0} digunakan. Anda akan menerima cashback tambahan sebesar {1}',
 	CPUD_YOUR_DETAILS: 'Masukkan Detail Tamu',
 	CPUD_ENTER_DETAILS: 'Masukkan detail tamu',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: 'Detail pesanan Anda akan dikirim ke sini',
 		confirmationLabel: 'Konfirmasikan Email',

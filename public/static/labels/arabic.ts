@@ -549,6 +549,7 @@ export const AR = {
 
 	CPUD_YOUR_DETAILS: 'أدخل بيانات النزيل',
 	CPUD_ENTER_DETAILS: 'أدخل بيانات النزيل',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: 'تفاصيل طلبك سيتم إرسالها هنا',
 		confirmationLabel: 'قم بتأكيد البريد الإلكتروني',

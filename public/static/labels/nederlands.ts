@@ -580,6 +580,7 @@ export const NL = {
 
 	CPUD_YOUR_DETAILS: 'Voeg gastgegevens toe',
 	CPUD_ENTER_DETAILS: 'Voeg gastgegevens toe',
+	LEAD_GUEST_DETAILS: 'Gegevens hoofdgast',
 	CPUD_EMAIL: {
 		description: 'Je bestelgegevens worden hier naartoe verzonden',
 		confirmationLabel: 'Bevestig Email',
@@ -1470,7 +1471,7 @@ export const NL = {
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Verwijderd van wenslijst',
 	ADD_TO_WISHLIST: 'Voeg toe aan verlanglijstje',
 	// product page
-	WISHLIST_BTN_SAVED: 'Bewaard',
+	WISHLIST_BTN_SAVED: 'bespaard',
 	WISHLIST_BTN_SAVE: 'Bewaar',
 
 	// Loading spinner

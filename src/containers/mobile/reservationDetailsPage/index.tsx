@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 
 import { Button } from '@headout/aer';
 import { strings } from '@headout/aqua';
-import { COLORS } from '@headout/fresh-aer';
 
 import {
 	ModalCTAWrapper,
@@ -58,6 +57,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BROADWAY_TIMER_DEFAULT,
+	CTA_TYPE,
 } from 'Constants/constants';
 
 const ReleaseSwipeSheet = ({
@@ -245,6 +245,18 @@ const ReservationDetailsPage = () => {
 		return formatPrice(numPax * price, currency);
 	};
 
+	const trackCTAClickedEvent = (label: string) => {
+		trackEvent({
+			eventName: 'Select Page Popup CTA Clicked',
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: label,
+		});
+		trackEvent({
+			eventName: 'Select Page CTA Clicked',
+			'Drawer Type': 'confirmation',
+			[ANALYTICS_PROPERTIES.LABEL]: label,
+		});
+	};
+
 	const handleSvgClick = () => {
 		toggleSeatmap(true);
 		trackEvent({
@@ -257,18 +269,12 @@ const ReservationDetailsPage = () => {
 
 	const handleCancelClick = () => {
 		toggleModal('release');
-		trackEvent({
-			eventName: 'Select Page Popup CTA Clicked',
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Cancel',
-		});
+		trackCTAClickedEvent(CTA_TYPE.CANCEL);
 	};
 
 	const handleBackClick = () => {
 		toggleSeatmap(false);
-		trackEvent({
-			eventName: 'Select Page Popup CTA Clicked',
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Back',
-		});
+		trackCTAClickedEvent(CTA_TYPE.BACK);
 		router.back();
 	};
 
@@ -283,10 +289,7 @@ const ReservationDetailsPage = () => {
 	};
 
 	const handleConfirmClick = () => {
-		trackEvent({
-			eventName: 'Select Page Popup CTA Clicked',
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Confirm',
-		});
+		trackCTAClickedEvent(CTA_TYPE.CONFIRM);
 		bookingFlowPush({
 			id,
 			lang,
@@ -311,6 +314,13 @@ const ReservationDetailsPage = () => {
 		if (seatmapOpen === 'true') toggleSeatmap(true);
 		else toggleSeatmap(false);
 	}, [seatmapOpen]);
+
+	useEffect(() => {
+		trackEvent({
+			eventName: 'Select Page Drawer Opened',
+			'Drawer Type': 'confirmation',
+		});
+	}, []);
 
 	return (
 		<>
