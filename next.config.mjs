@@ -248,7 +248,10 @@ const moduleExports = withTM(
 
 					return config;
 				},
-				assetPrefix: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
+				assetPrefix:
+					process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+						? null
+						: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
 			}),
 		),
 	),
