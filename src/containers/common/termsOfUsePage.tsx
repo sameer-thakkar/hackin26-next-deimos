@@ -2,21 +2,27 @@ import { useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
+import { COLORS } from '@headout/fresh-aer';
+
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
-type TermsOfUseElementsProps = {
+export type TermsOfUseElementsProps = {
 	onMountDispatch?: (...args: any[]) => any;
 };
 
-const StyledTermsList = styled.ol`
+export const StyledTermsList = styled.ol`
 	margin-left: 1rem;
 	padding-left: 1.5rem;
 	list-style-type: none;
 	counter-reset: item;
+
+	a {
+		color: ${COLORS.TEXT.BEACH};
+	}
 
 	& > li {
 		display: table;
@@ -54,7 +60,7 @@ const StyledTermsList = styled.ol`
 	}
 `;
 
-const StyledTermsSectionTitle = styled.div`
+export const StyledTermsSectionTitle = styled.div`
 	font-size: 1.8rem;
 	padding-top: 1em;
 	margin-bottom: 0.4em;
