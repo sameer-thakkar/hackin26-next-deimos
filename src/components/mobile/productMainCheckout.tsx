@@ -211,8 +211,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLivePricePopup: false,
 		livePricingReady: false,
 		showLoader: true,
-		confirmEmailFieldMatching: true,
-		invalidEmailCharacterErrorMessage: null,
 	};
 
 	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
@@ -526,12 +524,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
-		const {
-			paymentMethod,
-			livePricingReady,
-			confirmEmailFieldMatching,
-			invalidEmailCharacterErrorMessage,
-		} = this.state;
+		const { paymentMethod, livePricingReady } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -547,8 +540,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
-			confirmEmailFieldMatching,
-			invalidEmailCharacterErrorMessage,
 		});
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(

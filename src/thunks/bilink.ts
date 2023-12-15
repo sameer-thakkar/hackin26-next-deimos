@@ -27,6 +27,6 @@ export const fetchTgidBilinkConfig = () => (dispatch: any, getState: any) => {
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			error(err);
-			notify.showNetworkError(err);
+			// notify.showNetworkError(err);
 		});
 };

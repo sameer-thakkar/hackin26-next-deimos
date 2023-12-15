@@ -698,11 +698,7 @@ class CustomFields extends React.Component<any, any> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
-		const {
-			forceValidate,
-			setVerifyEmailFieldMatchingStatus,
-			setInvalidEmailCharacterErrorMessage,
-		} = (this as any).props;
+		const { forceValidate } = (this as any).props;
 
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
@@ -728,7 +724,6 @@ class CustomFields extends React.Component<any, any> {
 				(this as any).verifyEmailError =
 					strings.PMPCMN_VERIFY_EMAIL_ERROR;
 				blurHandler('');
-				setVerifyEmailFieldMatchingStatus?.(false);
 			}
 			if (
 				validateFunction(this.state.email.value) &&
@@ -740,7 +735,6 @@ class CustomFields extends React.Component<any, any> {
 				blurHandler(inputValue);
 				(this as any).verifyEmailError = null;
 				(this as any).emailErrorMessage = null;
-				setVerifyEmailFieldMatchingStatus?.(true);
 			}
 			this.setState({ verifyEmail: { value: inputValue } });
 		};
@@ -776,9 +770,6 @@ class CustomFields extends React.Component<any, any> {
 				}
 			}
 
-			setInvalidEmailCharacterErrorMessage(
-				(this as any).emailErrorMessage,
-			);
 			this.setState({ email: { value: inputValue } });
 		};
 

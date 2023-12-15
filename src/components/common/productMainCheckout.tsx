@@ -195,8 +195,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		showPriceChangeStrip: false,
 		showLoader: true,
 		isTimeUpTracked: false,
-		confirmEmailFieldMatching: true,
-		invalidEmailCharacterErrorMessage: null,
 	};
 
 	componentDidMount() {

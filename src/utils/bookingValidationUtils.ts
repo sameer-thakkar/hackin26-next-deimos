@@ -126,27 +126,17 @@ const getCombosUserFields = (booking: any) => {
 	return userFields;
 };
 
-export const validateUserFieldsInBookingData = (
-	booking: any,
-	isCombo: any,
-	confirmEmailFieldMatching = true,
-	invalidEmailCharacterErrorMessage = null,
-) => {
+export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 	let userFields;
 	if (isCombo) {
 		userFields = getCombosUserFields(booking);
 	} else {
 		userFields = booking?.userFields;
 	}
-
-	let finalErrorObject: {
-		isValid: boolean;
-		error: string;
-		fieldId?: string;
-	} | null = null;
+	// @ts-expect-error TS(7034): Variable 'errorsArray' implicitly has type 'any[]'... Remove this comment to see the full error message
+	const errorsArray = [];
 	userFields?.forEach((user: any) => {
-		user?.forEach((field: any) => {
-			if (!field) return;
+		user.forEach((field: any) => {
 			const {
 				value: fieldValue,
 				name: fieldName,
@@ -168,20 +158,9 @@ export const validateUserFieldsInBookingData = (
 			)
 				? ''
 				: errorMsg;
-
-			if (invalidEmailCharacterErrorMessage) {
-				finalErrorObject = {
-					isValid: !invalidEmailCharacterErrorMessage,
-					error: invalidEmailCharacterErrorMessage,
-				};
-			} else if (!confirmEmailFieldMatching) {
-				finalErrorObject = {
-					isValid: confirmEmailFieldMatching,
-					error: strings.PMPCMN_VERIFY_EMAIL_ERROR,
-				};
-			} else if (error && required) {
+			if (error && required) {
 				const isValid = !error;
-				finalErrorObject = { isValid, error, fieldId };
+				errorsArray.push({ isValid, error, fieldId });
 			}
 		});
 	});
@@ -215,26 +194,16 @@ export const validateUserFieldsInBookingData = (
 			)
 				? ''
 				: errorMsg;
-
-			if (invalidEmailCharacterErrorMessage) {
-				finalErrorObject = {
-					isValid: !invalidEmailCharacterErrorMessage,
-					error: invalidEmailCharacterErrorMessage,
-				};
-			} else if (!confirmEmailFieldMatching) {
-				finalErrorObject = {
-					isValid: confirmEmailFieldMatching,
-					error: strings.PMPCMN_VERIFY_EMAIL_ERROR,
-				};
-			} else if (error && required) {
+			if (error && required) {
 				const isValid = !error;
-				finalErrorObject = { isValid, error, fieldId };
+				errorsArray.push({ isValid, error, fieldId });
 			}
 		});
 	}
-	if (finalErrorObject) {
+	if (errorsArray.length) {
 		// for now send first error
-		return finalErrorObject;
+		// @ts-expect-error TS(7005): Variable 'errorsArray' implicitly has an 'any[]' t... Remove this comment to see the full error message
+		return errorsArray[0];
 	}
 	return {
 		isValid: true,
@@ -320,8 +289,6 @@ const validateBookingDataOnCheckoutPage = ({
 	customPaymentFieldValues,
 	isCombo,
 	tour,
-	confirmEmailFieldMatching,
-	invalidEmailCharacterErrorMessage,
 }: any) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
@@ -354,8 +321,6 @@ const validateBookingDataOnCheckoutPage = ({
 		const userFieldsValidity = validateUserFieldsInBookingData(
 			booking,
 			isCombo,
-			confirmEmailFieldMatching,
-			invalidEmailCharacterErrorMessage,
 		);
 
 		return userFieldsValidity.isValid ? '' : userFieldsValidity.error;
@@ -418,8 +383,6 @@ export const validateBookingData = ({
 	customPaymentFieldValues,
 	isCombo,
 	tour,
-	confirmEmailFieldMatching,
-	invalidEmailCharacterErrorMessage,
 }: any) => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
@@ -439,8 +402,6 @@ export const validateBookingData = ({
 			customPaymentFieldValues,
 			isCombo,
 			tour,
-			confirmEmailFieldMatching,
-			invalidEmailCharacterErrorMessage,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};
