@@ -127,6 +127,7 @@ CategoryPage.getInitialProps = async ({
 					localizedStrings,
 				}),
 			],
+			pageSortingParams,
 		},
 	};
 };

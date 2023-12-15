@@ -20,6 +20,7 @@ import {
 	getProductListByPersona,
 } from 'Utils/stateUtils';
 import {
+	addFilterAndSortingKeys,
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
@@ -118,6 +119,7 @@ export const getInitialProps = async ({
 	const currentCityCode = getSanitizedCityName(city);
 
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { href } = location;
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
@@ -212,6 +214,10 @@ export const getInitialProps = async ({
 
 	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
 
+	const pageSortingParams = getStringifiedQueryFromObject(
+		addFilterAndSortingKeys(query),
+	);
+
 	return {
 		params: query,
 		paginationParams,
@@ -224,7 +230,7 @@ export const getInitialProps = async ({
 		nearByCityCodes: getNearByCityCodes(store.getState()),
 		helmetFunctions: {
 			title: metaTitle,
-			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, href),
 			metaDescription: metaDescription,
 			openGraphImageParamters: getOGImageParams({
 				store,
@@ -254,6 +260,7 @@ export const getInitialProps = async ({
 					listPageInfo: persona,
 				}),
 			],
+			pageSortingParams,
 		},
 	};
 };
