@@ -108,12 +108,6 @@ export const AirportTransferSelectionInfo = () => {
 			<StyledVehicleName> {vehicleName}</StyledVehicleName>
 
 			<InfoRow
-				icon={<Calendar aria-label='date and time' />}
-				text={dateTimeString}
-				onEditClick={handleEdit}
-				type='date and time'
-			/>
-			<InfoRow
 				icon={<CircleSVG />}
 				text={from}
 				onEditClick={handleEdit}
