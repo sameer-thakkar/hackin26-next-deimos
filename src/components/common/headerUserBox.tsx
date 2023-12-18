@@ -10,7 +10,7 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 import { trackEvent } from 'Utils/analytics';
 import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
-import { hashCode } from 'Utils/integerUtils';
+import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getDomainConfig,
@@ -235,6 +235,16 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 	}
 `;
 
+const CreditsWrapper = styled.div<{ $isWhitelabel: boolean }>`
+	&:hover {
+		// important is required as classnames are taking precedence over styled components
+		.label {
+			color: ${({ $isWhitelabel }) =>
+				$isWhitelabel ? colors.CHARCOAL : colors.PURPS} !important;
+		}
+	}
+`;
+
 type HeaderUserBoxProps = {
 	user?: any;
 	onSignOut?: (...args: any[]) => any;
@@ -243,6 +253,7 @@ type HeaderUserBoxProps = {
 	loginConfig?: any;
 	checkoutFlow?: boolean;
 	membershipDetails?: IMembershipDetails;
+	router: any;
 };
 
 type HeaderUserBoxState = any;
@@ -264,8 +275,7 @@ class HeaderUserBox extends React.Component<
 			this.setState({ showHover: true });
 			Router.replace('/');
 		}
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onSignOut();
+		onSignOut?.();
 	};
 
 	handleUserInfoDropdown = () => {
@@ -290,6 +300,7 @@ class HeaderUserBox extends React.Component<
 
 		return (
 			<div className='user-image'>
+				{/*eslint-disable-next-line @next/next/no-img-element*/}
 				<img alt={name} src={imageUrl ?? getRandomImage(name)} />
 				<Conditional if={isMembershipUser}>
 					<HeadoutProImageTag />
@@ -298,24 +309,40 @@ class HeaderUserBox extends React.Component<
 		);
 	};
 
+	getUserCreditsSection = () => {
+		const formattedWalletAmount = convertibleFormatPrice(this.props.user);
+
+		return (
+			<>
+				<div className='label'>
+					<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+				</div>
+				<div className='wallet-amount'>
+					<span>{formattedWalletAmount}</span>
+				</div>
+			</>
+		);
+	};
+
 	render() {
 		const {
 			user,
 			loginConfig: { showWrapper },
-			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router: {
 				query: { lang },
 			},
 			membershipDetails,
+			host,
 		} = this.props;
 		const { name, email, userProfileType, affiliateDetails } = user;
 
 		const { markUpEnabled } = affiliateDetails ?? {};
-		const formattedWalletAmount = convertibleFormatPrice(user);
 
 		const langURLPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 		const isMembershipUser =
 			membershipDetails && membershipDetails?.isActivated;
+		const isWhitelabel =
+			isWhitelabelledHost({ host }) || (host ?? '').startsWith('book.');
 
 		return (
 			<HeaderUserBoxWrapper
@@ -389,21 +416,26 @@ class HeaderUserBox extends React.Component<
 										</a>
 									</Link>
 								</Conditional>
-								<Link
-									href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
-									prefetch={false}
-								>
-									<a
-										className='item-link account-item'
-										rel='nofollow'
+								<Conditional if={!isWhitelabel}>
+									<Link
+										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
+										prefetch={false}
 									>
-										<div className='label'>
-											<LSpan>
-												{strings.UPP_TABS.RESERVATIONS}
-											</LSpan>
-										</div>
-									</a>
-								</Link>
+										<a
+											className='item-link account-item'
+											rel='nofollow'
+										>
+											<div className='label'>
+												<LSpan>
+													{
+														strings.UPP_TABS
+															.RESERVATIONS
+													}
+												</LSpan>
+											</div>
+										</a>
+									</Link>
+								</Conditional>
 
 								<Conditional
 									if={
@@ -411,32 +443,27 @@ class HeaderUserBox extends React.Component<
 										UserProfileTypes.DISTRIBUTION_PARTNER
 									}
 								>
-									<div className='account-item wallet-wrapper'>
-										<LinkWrapper
-											href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
-											url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
-											className={'item-link'}
-										>
-											<a
-												className='item-link'
-												rel='nofollow'
+									<CreditsWrapper
+										$isWhitelabel={isWhitelabel}
+										className='account-item wallet-wrapper'
+									>
+										{isWhitelabel ? (
+											<>{this.getUserCreditsSection()}</>
+										) : (
+											<LinkWrapper
+												href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
+												url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
+												className={'item-link'}
 											>
-												<div className='label'>
-													<LSpan>
-														{
-															strings.UPP_TABS
-																.CREDITS
-														}
-													</LSpan>
-												</div>
-												<div className='wallet-amount'>
-													<span>
-														{formattedWalletAmount}
-													</span>
-												</div>
-											</a>
-										</LinkWrapper>
-									</div>
+												<a
+													className='item-link'
+													rel='nofollow'
+												>
+													{this.getUserCreditsSection()}
+												</a>
+											</LinkWrapper>
+										)}
+									</CreditsWrapper>
 								</Conditional>
 								<div
 									className='account-item sign-out-wrapper'

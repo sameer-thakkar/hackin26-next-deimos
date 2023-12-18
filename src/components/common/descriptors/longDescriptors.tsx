@@ -79,6 +79,8 @@ const DESCRIPTORS_RANKING = [
 	'MEALS_INCLUDED',
 ];
 
+const dateFormat = 'YYYY-MM-DD';
+
 const LongDescriptors = ({ product, lang }: any) => {
 	const {
 		descriptors,
@@ -210,16 +212,25 @@ const LongDescriptors = ({ product, lang }: any) => {
 		const currentDaySchedule =
 			operatingDaySchedules[currentDayScheduleIndex];
 		const currentTimeAtExperience = dayjs().tz(experienceTimeZone);
+
+		const openingDateTimeFormat = currentDaySchedule?.openingTime
+			? `${currentTimeAtExperience.format(dateFormat)} ${
+					currentDaySchedule.openingTime
+			  }`
+			: currentTimeAtExperience.format(dateFormat);
 		const openingDateTime = dayjs.tz(
-			`${currentTimeAtExperience.format('YYYY-MM-DD')} ${
-				currentDaySchedule.openingTime
-			}`,
+			openingDateTimeFormat,
 			experienceTimeZone,
 		);
+
+		const closingDateTimeFormat = currentDaySchedule?.closingTime
+			? `${currentTimeAtExperience.format(dateFormat)} ${
+					currentDaySchedule.closingTime
+			  }`
+			: currentTimeAtExperience.format(dateFormat);
+
 		const closingDateTime = dayjs.tz(
-			`${currentTimeAtExperience.format('YYYY-MM-DD')} ${
-				currentDaySchedule.closingTime
-			}`,
+			closingDateTimeFormat,
 			experienceTimeZone,
 		);
 
