@@ -22,7 +22,7 @@ const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
 const PhotoGallery = dynamic(() => import('Components/desktop/photoGallery'));
 
 const MediaContainer = styled.div`
-	height: 39.6rem;
+	height: 38.75rem;
 	width: 104%;
 	margin-left: -2%;
 	display: flex;
@@ -41,7 +41,7 @@ const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
 		height: 100% !important;
 		border-radius: 1.2rem 0 0 1.2rem;
 		${({ $isVideo }) =>
-			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: inherit'};
+			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: cover'};
 	}
 
 	img:hover {
@@ -76,7 +76,7 @@ const RightColumnImages = styled.div<{ $isSingleImage: boolean }>`
 		height: ${({ $isSingleImage }) =>
 			$isSingleImage
 				? '100%'
-				: 'calc((39.6rem / 2) - 0.4rem)'} !important;
+				: 'calc((38.75rem / 2) - 0.4rem)'} !important;
 
 		& img {
 			height: 100% !important;
@@ -180,10 +180,12 @@ const MultiMediaBanner = ({
 		return (
 			<div className='media-item'>
 				<Image
+					priority={true}
 					src={imageUploads[1]?.url}
 					alt={imageUploads[1]?.alt}
 					width={616}
 					height={396}
+					onClick={() => handleShowGallery(1)}
 				/>
 			</div>
 		);
@@ -206,8 +208,8 @@ const MultiMediaBanner = ({
 							className='banner-media'
 							src={imageUploads[0]?.url}
 							alt={imageUploads[0]?.alt}
-							width={700}
-							height={402}
+							width={620}
+							height={387.5}
 							onClick={() => handleShowGallery(0)}
 						/>
 					</RenderOneOf>
