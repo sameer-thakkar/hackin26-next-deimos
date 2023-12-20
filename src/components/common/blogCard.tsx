@@ -90,6 +90,7 @@ const BlogImage = styled.div<TStyledComponentsPropTypes>`
 	border-radius: 0.4rem;
 	width: 28.2rem;
 	height: 17.6rem;
+	margin-bottom: 0.8rem;
 
 	img {
 		height: 100%;
@@ -168,7 +169,7 @@ const BlogDescription = styled.p<TStyledComponentsPropTypes>`
 			isCityOrBroadwayLtdType
 				? `
 			margin: 0 1.6rem 2.4rem 1.6rem;`
-				: `margin-bottom: 1.6rem;`}
+				: `margin-bottom: 1.6rem;`};
 
 		@media (min-width: 768px) {
 			width: 88%;

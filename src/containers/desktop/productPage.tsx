@@ -228,7 +228,7 @@ export const ProductName = styled.h1`
 	display: flex;
 	align-items: center;
 	margin-top: 0.8rem;
-	width: 90%;
+	width: 75%;
 	color: ${colors.GREY['22']};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 `;

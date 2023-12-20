@@ -287,14 +287,14 @@ const PinnedCardComponent = (props: Props) => {
 				>
 					<Ratings>
 						<div className='product-rating'>
+							<Conditional if={showRatings}>
+								<StarSvg className='star-svg' />
+							</Conditional>
 							<LSpan className={'rating-count'}>
 								{showRatings
 									? averageRating.toFixed(1)
 									: strings.CMN_NEW}
 							</LSpan>
-							<Conditional if={showRatings}>
-								<StarSvg className='star-svg' />
-							</Conditional>
 						</div>
 						<Conditional if={ratingsPresent}>
 							<meta itemProp='bestRating' content={'5'} />

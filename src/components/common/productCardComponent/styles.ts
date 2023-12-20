@@ -188,7 +188,7 @@ export const ProductRatingContainer = styled.div`
 	}
 
 	svg {
-		margin: 1px 0 0 0.2rem;
+		margin: 1px 0.2rem 0 0;
 		height: 1.2rem;
 		width: 1.2rem;
 		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};

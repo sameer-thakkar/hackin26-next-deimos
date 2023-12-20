@@ -206,7 +206,7 @@ const TourItemElements = ({
 
 	const isOnScreen = useOnScreen({ ref: tourItemRef });
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		// this effect sets the content height across all cards, to make
 		// all cards consistent. at the time, i exhausted all CSS only methods.
 		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.

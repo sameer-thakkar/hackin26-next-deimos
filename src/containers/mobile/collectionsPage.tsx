@@ -361,7 +361,7 @@ const CollectionsPage = ({
 				</LSpan>
 				<LSpan className={'ratings-count'} aria-hidden='true'>
 					({truncateNumber(ratingsCount).toLowerCase()}{' '}
-					{strings.RATINGS.plural.toLowerCase()})
+					{strings.RATINGS.plural})
 				</LSpan>
 				<span className={'sr-only'}>
 					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
