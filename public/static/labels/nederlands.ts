@@ -175,7 +175,7 @@ export const NL = {
 		'Bekijk de originele inhoud in het Engels',
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Bekijk de vertaalde inhoud in {0}',
-	PP_SCROLL_TO_TOP: 'Scroll omhoog',
+	PP_SCROLL_TO_TOP: 'Scroll naar boven',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Lees meer',
 

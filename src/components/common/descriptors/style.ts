@@ -85,8 +85,6 @@ export const InfoWrapper = styled.div`
 
 		p {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-			line-height: 1.4;
-			font-size: 1.2rem;
 		}
 	}
 
@@ -95,8 +93,8 @@ export const InfoWrapper = styled.div`
 	}
 
 	p {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY_DS['G3']};
+		line-height: 1.4 !important;
 	}
 
 	@media (min-width: 768px) {
@@ -115,16 +113,16 @@ export const InfoWrapper = styled.div`
 				color: ${colors.GREY_DS['G3']};
 			}
 		}
-
-		&.bold-subtext p {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			font-size: 1.5rem;
-		}
 	}
 `;
 
 export const DescriptorTitle = styled.h3`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+`;
+
+export const DescriptorText = styled.p`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	font-size: 1.2rem !important;
 `;
 
 export const DescriptorAction = styled.button`
