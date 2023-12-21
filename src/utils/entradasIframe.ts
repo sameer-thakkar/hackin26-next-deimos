@@ -8,6 +8,7 @@ import { notify } from 'Components/common/notify';
 import { getUniqueListBy } from 'Utils/arrayUtils';
 import { getMicrosoftLCID } from 'Utils/localizationUtils';
 
+import { MICROSOFT_LCID_MAP } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import fetchWrapper from './fetchWrapper';
@@ -156,7 +157,10 @@ export const hideSeatHover = (iframeDoc: Document) => {
 };
 
 export const changeSeatmapLanguage = (lang: string, iframeWindow: any) => {
-	const langId = getMicrosoftLCID(lang);
+	const langId = Object.keys(MICROSOFT_LCID_MAP).includes(lang)
+		? getMicrosoftLCID(lang)
+		: getMicrosoftLCID('es');
+
 	if (langId) {
 		iframeWindow.changeSeatmapLanguage(langId);
 	}

@@ -2492,11 +2492,10 @@ export const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
 
 export const MICROSOFT_LCID_MAP: { [key: string]: number } = {
 	en: 1033,
-	es: 3082,
+	es: 1034,
 	fr: 1036,
 	it: 1040,
 	de: 1031,
-	pt: 2070,
 	nl: 1043,
 };
 
