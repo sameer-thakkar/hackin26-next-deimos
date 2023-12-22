@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 
 type PrismicResponse = Awaited<
-	Promise<ReturnType<typeof getPrismicSlicesFromApi>>
+	Promise<ReturnType<typeof getPrismicSlicesForEntity>>
 >;
 
 const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
@@ -14,10 +14,9 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	useEffect(() => {
 		if (serverLFC.id === currentLFCUID) return;
 
-		getPrismicSlicesFromApi({
-			uid: currentLFCUID,
-			lang: lang as string,
-		}).then(setLfcContent);
+		getPrismicSlicesForEntity({ id: currentLFCUID, lang, req: null }).then(
+			setLfcContent,
+		);
 	}, []);
 
 	return lfcContent?.id === currentLFCUID ? lfcContent : {};

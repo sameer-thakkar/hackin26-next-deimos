@@ -30,7 +30,7 @@ import {
 	VideoMetaInfo,
 } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getCollectionCardById, getDeviceType } from 'Utils/stateUtils';
 import {
@@ -377,7 +377,7 @@ CollectionsPage.getInitialProps = async ({
 	let prismicLongFormUID = `c-${id}`;
 	if (isServer) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({ uid: prismicLongFormUID, lang }),
+			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
 		);
 	}
 

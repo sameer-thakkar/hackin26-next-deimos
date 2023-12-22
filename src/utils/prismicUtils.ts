@@ -1,10 +1,4 @@
-import { isDevelopmentEnvironment } from 'Utils/envUtils';
-
-import {
-	LOCALHOST,
-	PRISMIC_CUSTOM_TYPES,
-	PRISMIC_LOCALE_MAP,
-} from 'Constants/constants';
+import { PRISMIC_CUSTOM_TYPES, PRISMIC_LOCALE_MAP } from 'Constants/constants';
 
 import { PrismicClient } from '../../config/prismic-config';
 
@@ -194,18 +188,6 @@ export const convertRichTextToAccordion = (
 	};
 };
 
-type SlicesData = {
-	slices?: Array<any>;
-	metaDescriptionOverride?: string;
-	metaTitleOverride?: string;
-	entityHeadingOverride?: string;
-	entitySubtextOverride?: string;
-	lfcSuffixOverride?: string;
-	wrapInFAQSchema?: boolean;
-	id?: string;
-	error?: any;
-};
-
 /*
 	UUID - `identifier-id-cityID`
 	City Page - `city-london`
@@ -219,11 +201,16 @@ export const getPrismicSlicesForEntity = async ({
 	id,
 	lang,
 	req,
-}: {
-	id: string;
-	lang: string;
-	req: any;
-}): Promise<SlicesData> =>
+}: any): Promise<{
+	slices?: Array<any>;
+	metaDescriptionOverride?: string;
+	metaTitleOverride?: string;
+	entityHeadingOverride?: string;
+	entitySubtextOverride?: string;
+	lfcSuffixOverride?: string;
+	wrapInFAQSchema?: boolean;
+	id?: string;
+}> =>
 	(await PrismicClient(req)
 		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id?.toLowerCase(), {
 			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
@@ -264,24 +251,6 @@ export const getPrismicSlicesForEntity = async ({
 				};
 			}
 		})
-		.catch((error: any) => {
-			return { error };
+		.catch(() => {
+			return {};
 		})) || {};
-
-export const getPrismicSlicesFromApi = async ({
-	uid,
-	lang,
-}: {
-	uid: string;
-	lang: string;
-}): Promise<SlicesData> => {
-	const domain = isDevelopmentEnvironment()
-		? LOCALHOST
-		: process.env.NEXT_PUBLIC_BASE_URL;
-	const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/`;
-
-	const response = await fetch(endPoint);
-	const slices = await response.json();
-
-	return slices;
-};

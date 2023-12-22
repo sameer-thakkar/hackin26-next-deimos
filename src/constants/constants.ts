@@ -2514,7 +2514,3 @@ export const CTA_TYPE = {
 	BACK: 'Back',
 	CONFIRM: 'Confirm',
 };
-
-export const SHORTER_CACHE_AGE = 10;
-
-export const LOCALHOST = 'http://localhost:4000';
