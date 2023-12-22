@@ -20,7 +20,7 @@ import {
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
@@ -177,7 +177,7 @@ SubCategoryPage.getInitialProps = async ({
 		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityId}`;
 	if (isServer) {
 		pagePromisesList.push(
-			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+			getPrismicSlicesFromApi({ uid: prismicLongFormUID, lang }),
 		);
 	}
 
