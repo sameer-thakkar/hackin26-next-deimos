@@ -38,12 +38,12 @@ export const PageLoaderWrapper = styled.div`
 `;
 
 const SpinAnimation = keyframes`
-	0% {
-		transform: rotate(0deg);
-	}
-	100% {
-		transform: rotate(360deg);
-	}
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 `;
 
 export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
@@ -104,6 +104,6 @@ export const LoadingText = styled.div`
 
 export const GIFContainer = styled.div`
 	position: relative;
-	height: 11.25rem;
-	width: 11.25rem;
+	height: 7.2rem;
+	width: 7.2rem;
 `;

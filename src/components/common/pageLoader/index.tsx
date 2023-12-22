@@ -1,16 +1,15 @@
-import React, { useState } from 'react';
-import classNames from 'classnames';
+import React from 'react';
 
-import { HOLIDAY_LOADER_GIF } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
+import Conditional from 'Components/common/conditional';
 import {
 	GIFContainer,
 	LoadingText,
 	PageLoaderContainer,
 	PageLoaderWrapper,
-} from './styles';
-import { TPageLoaderProps } from './types';
+} from 'Components/common/pageLoader/styles';
+import type { TPageLoaderProps } from 'Components/common/pageLoader/types';
+
+import { HOLIDAY_LOADER_GIF } from 'Constants/constants';
 
 export const GIFLoader = () => {
 	return (
@@ -28,15 +27,13 @@ export const GIFLoader = () => {
  * @returns Markup for Full Page Overlay with a centered Loader Animation.
  */
 const PageLoader = ({ className = '', textToDisplay }: TPageLoaderProps) => {
-	const [showDefaultLoader, setShowDefaultLoader] = useState(true);
-
 	return (
 		<PageLoaderContainer className={`page-loader ${className}`}>
 			<PageLoaderWrapper>
 				<GIFLoader />
-				<LoadingText>
-					{textToDisplay ? textToDisplay : strings.LOADING}
-				</LoadingText>
+				<Conditional if={textToDisplay}>
+					<LoadingText>{textToDisplay}</LoadingText>
+				</Conditional>
 			</PageLoaderWrapper>
 		</PageLoaderContainer>
 	);
