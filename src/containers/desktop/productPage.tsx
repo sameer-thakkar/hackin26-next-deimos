@@ -307,7 +307,7 @@ class ProductPageElements extends ProductPageBase {
 		super.componentDidUpdate(prevProps, prevState);
 		const { product, inventoryData, hsid, isBot } = this.props;
 		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
-
+		const { isSwitchedToOriginalLang } = prevState;
 		if (
 			inventoryData &&
 			inventoryData?.flowType !== prevInventoryData?.flowType
@@ -323,7 +323,7 @@ class ProductPageElements extends ProductPageBase {
 
 		if (product) {
 			this.preCalculate();
-			this.initialiseSectionNavigator();
+			this.initialiseSectionNavigator(isSwitchedToOriginalLang);
 		}
 	}
 
@@ -332,15 +332,16 @@ class ProductPageElements extends ProductPageBase {
 		window.removeEventListener('scroll', this.handleScroll);
 	}
 
-	initialiseSectionNavigator = () => {
+	initialiseSectionNavigator = (prevIsSwitchedToOriginalLang: boolean) => {
 		const {
 			isSectionNavigatorInitialized,
 			isStickySectionNavigationObservableInitialized,
+			isSwitchedToOriginalLang: currentIsSwitchedToOriginalLang,
 		} = this.state;
-
 		if (
-			!isSectionNavigatorInitialized &&
-			!isStickySectionNavigationObservableInitialized
+			(!isSectionNavigatorInitialized &&
+				!isStickySectionNavigationObservableInitialized) ||
+			prevIsSwitchedToOriginalLang !== currentIsSwitchedToOriginalLang
 		) {
 			const navigatorSections = this.generateNavigationSections();
 			const element = document.getElementById(
