@@ -35,6 +35,15 @@ const apiRewrites = [
 ];
 
 const internalRewrites = [
+	/**
+	 * Prismic API route:
+	 * The UIDs used for the prismic docs (for eg: city-ROME, glca-1, c-167), matches the URL pattern of the page,
+	 * this rewrite would supersede rest of the rewrites.
+	 */
+	{
+		source: '/feapi/prismic/:path*',
+		destination: '/api/prismic/:path*',
+	},
 	// experience page
 	// Weird bug with nextJS. asPath with nested url is not accurate.
 	// This is causing infinite redirection. Accurate query lang is not present in ctx object :/.

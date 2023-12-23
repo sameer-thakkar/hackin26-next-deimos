@@ -20,7 +20,7 @@ import {
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCategoriesInfoById,
@@ -101,7 +101,7 @@ CategoryPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const isServer = !!req;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang, id, cityId } = query;
+	const { lang, id, cityId, bypassCache = '' } = query;
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -175,7 +175,11 @@ CategoryPage.getInitialProps = async ({
 		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
 	if (isServer) {
 		pagePromisesList.push(
-			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+			getPrismicSlicesFromApi({
+				uid: prismicLongFormUID,
+				lang,
+				bypassCache,
+			}),
 		);
 	}
 

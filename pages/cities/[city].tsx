@@ -17,7 +17,7 @@ import { getDecodedUrlSlugs, getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getCitiesMap, getDeviceType } from 'Utils/stateUtils';
 import {
@@ -170,7 +170,7 @@ CityPage.getInitialProps = async ({
 	}
 
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { city, lang } = query;
+	const { city, lang, bypassCache = '' } = query;
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
@@ -247,7 +247,11 @@ CityPage.getInitialProps = async ({
 	const prismicLongFormUID = `city-${cityCode}`;
 	if (isServer) {
 		pagePromisesList.push(
-			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+			getPrismicSlicesFromApi({
+				uid: prismicLongFormUID,
+				lang,
+				bypassCache,
+			}),
 		);
 	}
 
