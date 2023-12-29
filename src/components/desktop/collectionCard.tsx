@@ -125,8 +125,12 @@ const CollectionCard = ({
 		cityCode: collectionPrimaryCityCode,
 	} = collectionCardInfo;
 
+	const isGlobalCity =
+		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
 	const cityCodeParam =
-		appendCityCode && currentCityCode !== collectionPrimaryCityCode
+		appendCityCode &&
+		!isGlobalCity &&
+		currentCityCode !== collectionPrimaryCityCode
 			? currentCityCode
 			: '';
 

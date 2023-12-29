@@ -698,7 +698,11 @@ class HeaderElements extends React.Component<
 				const collectionUrlAsPath = getCollectionUrlAsPath({
 					urlSlugs,
 					lang,
-					city: currentCityCode !== cityCode ? currentCityCode : '',
+					city:
+						currentCityCode !== cityCode &&
+						currentCityCode !== GLOBAL_CITY_CODE
+							? currentCityCode
+							: '',
 				});
 				const collectionUrlHref = getCollectionUrlHref({
 					id,

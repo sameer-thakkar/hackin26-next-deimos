@@ -238,7 +238,10 @@ const CollectionCard = ({
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
-		city: currentCityCode !== cityCode ? currentCityCode : '',
+		city:
+			currentCityCode !== cityCode && currentCityCode !== GLOBAL_CITY_CODE
+				? currentCityCode
+				: '',
 	});
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;

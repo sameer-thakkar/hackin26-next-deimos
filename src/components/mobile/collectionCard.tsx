@@ -114,8 +114,12 @@ const CollectionCard = ({
 		heroImageUrl,
 		heroMedia,
 	} = collectionCardInfo;
+	const isGlobalCity =
+		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
 	const cityCodeParam =
-		appendCityCode && currentCityCode !== cityCode ? currentCityCode : '';
+		appendCityCode && !isGlobalCity && currentCityCode !== cityCode
+			? currentCityCode
+			: '';
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,

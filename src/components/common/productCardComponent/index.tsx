@@ -45,7 +45,12 @@ import {
 import { getElementFromUniqueId } from 'Reducers/productCard';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DESCRIPTORS, PAGE_TYPE, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import {
+	DESCRIPTORS,
+	GLOBAL_CITY_CODE,
+	PAGE_TYPE,
+	PRODUCT_CARD_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import {
@@ -191,7 +196,10 @@ const ProductCardComponent = ({
 				productCard,
 				paramLang,
 				paramCity:
-					currentCityCode !== productCityCode ? currentCityCode : '',
+					currentCityCode !== productCityCode &&
+					currentCityCode !== GLOBAL_CITY_CODE
+						? currentCityCode
+						: '',
 			});
 
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
