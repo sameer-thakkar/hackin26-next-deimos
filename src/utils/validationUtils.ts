@@ -111,8 +111,8 @@ export const checkAmount = (amount: any) => {
 export const formatErrorMessage = (errorMessage: any) => {
 	return (
 		strings.CPUD_ERROR +
-		errorMessage[0].toLowerCase() +
-		errorMessage.slice(1)
+		errorMessage?.[0].toLowerCase() +
+		errorMessage?.slice(1)
 	);
 };
 export const getUserFieldErrorMessage = (field: any) => {
