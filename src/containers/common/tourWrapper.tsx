@@ -102,7 +102,7 @@ const TourWrapper = ({
 	showVariantCardForSingleTour = false,
 	gap = '1.2rem',
 	isInGuidedTourPopup = false,
-	fetchInventory = true,
+	fetchInventory = false,
 	variantName,
 }: any) => {
 	/*
