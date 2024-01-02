@@ -325,6 +325,7 @@ const TourItemElements = ({
 					productId: id,
 					variantId: variantId,
 					lang: lang,
+					shouldSkipEarlyReturn: true,
 					fromDate: closestAvailable?.closestAvailableStrDate,
 					toDate: dayjs(closestAvailable?.closestAvailableStrDate)
 						.add(1, 'day')
