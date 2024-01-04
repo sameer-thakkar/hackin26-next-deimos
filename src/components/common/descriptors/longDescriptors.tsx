@@ -42,7 +42,6 @@ import {
 	Descriptor,
 	DescriptorAction,
 	DescriptorsWrapper,
-	DescriptorText,
 	DescriptorTitle,
 	IconWrapper,
 	InfoWrapper,
@@ -328,7 +327,7 @@ const LongDescriptors = ({ product, lang }: any) => {
 							>
 								<DescriptorTitle>{label}</DescriptorTitle>
 								<Conditional if={subtext}>
-									<DescriptorText>{subtext}</DescriptorText>
+									<p className='descriptor-text'>{subtext}</p>
 								</Conditional>
 							</InfoWrapper>
 
