@@ -100,7 +100,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	componentDidMount() {
 		const { id, lang, product, currentCityCode, resetBookingStore } =
 			this.props;
-		const { currency, listingPrice } = product || {};
+		const { currency, listingPrice, city: productCity } = product || {};
 
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
@@ -111,7 +111,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			});
 		}
 
-		const productPrimaryCityCode = product.city.code;
+		const productPrimaryCityCode = productCity.code;
 		const secondaryCity =
 			currentCityCode !== productPrimaryCityCode ? currentCityCode : '';
 

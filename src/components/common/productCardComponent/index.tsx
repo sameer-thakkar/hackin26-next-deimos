@@ -185,7 +185,7 @@ const ProductCardComponent = ({
 		e.preventDefault();
 
 		const { productURL, clickEvent } = productCard;
-		const productCityCode = productCity.cityCode;
+		const { cityCode: productCityCode } = productCity;
 
 		clickEvent?.();
 		sendAnalyticsEvent();
@@ -199,7 +199,7 @@ const ProductCardComponent = ({
 					currentCityCode !== productCityCode &&
 					currentCityCode !== GLOBAL_CITY_CODE
 						? currentCityCode
-						: '',
+						: null,
 			});
 
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');

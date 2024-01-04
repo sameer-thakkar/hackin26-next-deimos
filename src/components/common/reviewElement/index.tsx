@@ -62,7 +62,6 @@ export default function ReviewElement({
 	currentLanguage = 'en',
 	isExpanded = false,
 	tourGroup,
-	secondaryCity,
 	onImageClick,
 }: TProps) {
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
@@ -300,11 +299,7 @@ export default function ReviewElement({
 				</Conditional>
 				<Conditional if={isExpanded && tourGroup}>
 					<StyledLink
-						href={
-							secondaryCity
-								? `${tourGroup?.url}?city=${secondaryCity}`
-								: tourGroup?.url
-						}
+						href={tourGroup?.url}
 						className='block'
 						onClick={() => {
 							trackEvent({
