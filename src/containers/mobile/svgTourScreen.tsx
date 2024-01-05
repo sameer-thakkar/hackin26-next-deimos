@@ -34,29 +34,38 @@ const ScreenWrapper = styled.div`
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
 	}) =>
-		hasBookPageInstructions &&
-		css`
-			overflow-x: unset;
+		hasBookPageInstructions
+			? css`
+					overflow-x: unset;
 
-			.tour-time-selection-wrapper {
-				position: relative;
+					.tour-time-selection-wrapper {
+						position: relative;
 
-				.seat-time-selector-wrapper {
-					position: sticky;
-					top: 5.6rem;
-					height: fit-content;
-				}
+						.seat-time-selector-wrapper {
+							position: sticky;
+							top: 5.6rem;
+							height: fit-content;
+						}
 
-				.times-wrapper {
-					padding-top: 0;
-					margin-top: 3rem;
-				}
-			}
+						.times-wrapper {
+							padding-top: 0;
+							margin-top: 3rem;
+						}
+					}
 
-			.instructions-banner {
-				margin: 1.6rem 0 3.2rem;
-			}
-		`}
+					.instructions-banner {
+						margin: 1.6rem 0 3.2rem;
+					}
+			  `
+			: css`
+					.seat-time-selector-wrapper {
+						top: 5.6rem;
+					}
+
+					.times-wrapper {
+						padding-top: 33.2rem;
+					}
+			  `}
 `;
 
 type Props = {
