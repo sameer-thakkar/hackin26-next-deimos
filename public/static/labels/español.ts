@@ -161,9 +161,9 @@ export const ES = {
 	GET_CASHBACK_INFO: 'Utilízalos para ahorrar en tu próxima reserva',
 
 	// productPage.jsx, PP
-	PP_HEADING_HIGHLIGHTS: 'Lo más Destacado',
+	PP_HEADING_HIGHLIGHTS: 'Lo más destacado',
 	PP_HEADING_INCLUSIONS: 'Incluye',
-	PP_HEADING_EXCLUSIONS: 'No Incluye',
+	PP_HEADING_EXCLUSIONS: 'No incluye',
 	PP_HEADING_ADD_INFO: 'Información Adicional',
 	PP_HEADING_SIMILAR_PROD: 'Experiencias similares a {0}',
 	PP_HEADING_MY_TICKETS: 'Mis Entradas',
