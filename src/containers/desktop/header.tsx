@@ -332,6 +332,7 @@ const HeaderElementSection = styled.div`
 		}) => ($whiteText ? colors.WHITE : colors.GREY['44'])};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4rem;
+		background-color: ${colors.TRANSPARENT};
 	}
 
 	.no-margin {

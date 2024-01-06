@@ -1970,7 +1970,7 @@ export const NL = {
 		DESKTOP:
 			'Headout gebruikt cookies om je een betere gebruikerservaring te bieden.',
 		MOBILE: 'Wij gebruiken cookies.',
-		LEARN_MORE: 'Meer info.',
+		LEARN_MORE: 'Meer info',
 	},
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Zoeken:',

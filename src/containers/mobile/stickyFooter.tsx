@@ -90,6 +90,11 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 		}
 	}
 
+	.categories-tab {
+		background-color: ${colors.WHITE};
+		border: none;
+	}
+
 	.active-tab {
 		.text {
 			color: ${colors.GREY['22']};

@@ -1981,7 +1981,7 @@ export const DE = {
 		DESKTOP:
 			'Headout verwendet Cookies, um Ihnen eine bessere Nutzererfahrung zu bieten.',
 		MOBILE: 'Wir verwenden Cookies.',
-		LEARN_MORE: 'Mehr Infos.',
+		LEARN_MORE: 'Mehr Infos',
 	},
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Suche:',

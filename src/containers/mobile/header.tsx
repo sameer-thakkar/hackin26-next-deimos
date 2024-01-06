@@ -221,7 +221,7 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	position: relative;
 	justify-content: center;
 	align-items: center;
-	background-color: transparent;
+	background-color: ${colors.TRANSPARENT};
 	background-image: none;
 	padding: 0;
 

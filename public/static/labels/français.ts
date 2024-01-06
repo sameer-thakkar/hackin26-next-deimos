@@ -2011,7 +2011,7 @@ export const FR = {
 		DESKTOP:
 			'Headout utilise des cookies pour améliorer votre visite du site Web.',
 		MOBILE: 'Nous utilisons des cookies.',
-		LEARN_MORE: 'En savoir plus.',
+		LEARN_MORE: 'En savoir plus',
 	},
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Recherche',

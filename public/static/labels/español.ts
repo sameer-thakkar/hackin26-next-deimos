@@ -2023,7 +2023,7 @@ export const ES = {
 		DESKTOP:
 			'Headout utiliza cookies para mejorar tu experiencia en el sitio web.',
 		MOBILE: 'Utilizamos cookies.',
-		LEARN_MORE: 'Más información.',
+		LEARN_MORE: 'Más información',
 	},
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Buscar',

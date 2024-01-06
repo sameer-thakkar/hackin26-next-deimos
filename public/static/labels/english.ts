@@ -2076,7 +2076,7 @@ export const EN = {
 		DESKTOP:
 			'Headout uses cookies to enhance your website journey one byte at a time.',
 		MOBILE: 'Cookies at work.',
-		LEARN_MORE: 'Learn more.',
+		LEARN_MORE: 'Learn more',
 	},
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Search for',

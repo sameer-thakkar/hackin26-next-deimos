@@ -30,6 +30,8 @@ export const TextContainer = styled.div`
 
 export const CloseButton = styled.button`
 	padding: 1.8rem 1.6rem;
+	background-color: ${colors.WHITE};
+	border: none;
 
 	svg {
 		fill: ${colors.GREY_DS.G2};
