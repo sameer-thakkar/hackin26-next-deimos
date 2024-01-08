@@ -53,6 +53,7 @@ const SingleMediaBanner = ({
 					className='banner-image'
 					width={893}
 					height={500}
+					cropFaces={false}
 				/>
 				<YoutubeVideo
 					containerClass='banner-video'

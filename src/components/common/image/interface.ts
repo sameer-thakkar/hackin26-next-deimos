@@ -15,4 +15,5 @@ export interface CustomImageProps extends ImageProps {
 	layout?: ILayoutValue;
 	fill?: boolean;
 	fit?: string;
+	cropFaces?: boolean;
 }

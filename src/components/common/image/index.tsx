@@ -2,9 +2,6 @@ import React from 'react';
 import NextFutureImage from 'next/future/image';
 
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
-import { logClientMessages } from 'Utils/logUtils';
-
-import { ERROR_MESSAGES } from 'Constants/constants';
 
 import { CustomImageProps } from './interface';
 import {
@@ -28,6 +25,7 @@ const Image: React.FC<CustomImageProps> = ({
 	useImg = false, // TODO: Get rid of useImg prop once NextJS removes wrappers for images. (feature is currently in Beta)
 	style = {},
 	fit = null,
+	cropFaces = true,
 	...otherProps
 }) => {
 	const sanitizedUrl = sanitiseImageUrl({
@@ -36,8 +34,14 @@ const Image: React.FC<CustomImageProps> = ({
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;
-	// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
-	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density, fit });
+	finalUrl = makeIMGIXUrl({
+		height,
+		width,
+		url: finalUrl,
+		density,
+		fit,
+		cropFaces,
+	});
 	const isKnownSource = KNOWN_SOURCE_PATTERN.test(finalUrl);
 
 	React.useEffect(() => {
