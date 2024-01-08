@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import { connect } from 'react-redux';
 
-import { getBaseUrl } from 'Utils/urlUtils';
-
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
@@ -544,6 +542,20 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 
 				<li>
 					<StyledTermsSectionTitle>
+						GOVERNING LAW AND JURISDICTION
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							These Terms and Conditions shall be governed by and
+							construed in all respects in accordance with English
+							law and the parties agree to submit to the exclusive
+							jurisdiction of the English courts.
+						</li>
+					</ol>
+				</li>
+
+				<li>
+					<StyledTermsSectionTitle>
 						DISPUTE RESOLUTION
 					</StyledTermsSectionTitle>
 					<ol>
@@ -558,28 +570,40 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						<li>
 							Although this does not restrict your rights to
 							pursue court proceedings, if we are unable to settle
-							any dispute by negotiation within 21 days, the
-							parties may attempt to settle it by mediation. To,
-							initiate a mediation a party must give written
-							notice to the other parties to the dispute
-							requesting a mediation. The mediation shall be
-							conducted in accordance with the STAR Code of
-							Practice and Dispute Resolution Procedure current at
-							the date of the referral which sets out, the
-							procedures to be adopted, the process of selection
-							of the mediator and the costs involved, and which
-							terms are deemed incorporated into this agreement.
+							any dispute by negotiation and you are not satisfied
+							with our final response, you may attempt to settle
+							it through Alternative Dispute Resolution and can
+							contact The Society of Ticket Agents and Retailers
+							(STAR). We are members of STAR and they provide a
+							free and approved dispute resolution service for
+							customers of STAR members.
 						</li>
 						<li>
-							STAR can be contacted at:
+							To register a dispute through STAR, you should visit <a href='https://www.star.org.uk/dispute-resolution/'>
+								https://www.star.org.uk/dispute-resolution/
+							</a> and follow the steps there and complete the relevant
+							form. If you would prefer to write to them, their
+							address is:
+							<br />
+							Society of Ticket Agents and Retailers (STAR)
 							<br /> Blake House
 							<br /> 18 Blake Street
 							<br /> YORK
 							<br /> YO1 8QG
-							<br />
-							<a href='www.star.org.uk/dispute-resolution/'>
-								www.star.org.uk/dispute-resolution/
+						</li>
+					</ol>
+				</li>
+
+				<li>
+					<StyledTermsSectionTitle>
+						PRIVACY AND DATA PROTECTION
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							Please refer our privacy policy by clicking <a href='https://www.headout.com/privacy-policy/'>
+								here
 							</a>
+							.
 						</li>
 					</ol>
 				</li>
@@ -730,19 +754,6 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						<li>
 							Nothing in this clause shall operate to limit or
 							exclude any liability for fraud.
-						</li>
-					</ol>
-				</li>
-				<li>
-					<StyledTermsSectionTitle>
-						GOVERNING LAW AND JURISDICTION
-					</StyledTermsSectionTitle>
-					<ol>
-						<li>
-							These Terms and Conditions shall be governed by and
-							construed in all respects in accordance with English
-							law and the parties agree to submit to the exclusive
-							jurisdiction of the English courts.
 						</li>
 					</ol>
 				</li>
