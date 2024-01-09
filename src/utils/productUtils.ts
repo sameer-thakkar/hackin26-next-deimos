@@ -168,13 +168,17 @@ export const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
 };
 
 export const getSiteMapMetaData = ({
-	// @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
 	product,
-	// @ts-expect-error TS(7031): Binding element 'currentCity' implicitly has an 'a... Remove this comment to see the full error message
 	currentCity,
 	lang = 'en',
-	// @ts-expect-error TS(7031): Binding element 'slots' implicitly has an 'any' ty... Remove this comment to see the full error message
 	slots,
+	categoriesAndSubCategoriesInfo,
+}: {
+	product: any;
+	currentCity: any;
+	lang?: string;
+	slots?: any;
+	categoriesAndSubCategoriesInfo: any;
 }) => {
 	const {
 		id: sku,
@@ -238,6 +242,10 @@ export const getSiteMapMetaData = ({
 		product,
 		city: currentCity,
 		lang,
+		...shouldShowEntitiesInBreadcrumbs({
+			product,
+			categoriesAndSubCategoriesInfo,
+		}),
 	});
 	const breadcrumbData = {
 		'@context': 'https://schema.org',
@@ -1060,7 +1068,19 @@ export const productHasSpecialOffer = ({ microBrandsHighlight }: any) => {
 export const getBookPageInstructions = (product: any) =>
 	product?.selectPageInstructions;
 
-export const getBreadcrumbsForProductPage = ({ product, city, lang }: any) => {
+export const getBreadcrumbsForProductPage = ({
+	product,
+	city,
+	lang,
+	showCategory,
+	showSubCategory,
+}: {
+	product: any;
+	city: any;
+	lang: any;
+	showCategory: boolean;
+	showSubCategory: boolean;
+}) => {
 	const apiLang = getApiString(lang);
 	const { displayName: cityDisplayName, cityCode } = city;
 	const cityUrlSlugs = getDecodedUrlSlugs(city?.urlSlugs);
@@ -1080,7 +1100,7 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }: any) => {
 		],
 		linkTypes = ['Home Page', 'City Page'];
 
-	if (primaryCategory) {
+	if (primaryCategory && showCategory) {
 		if (primaryCategory?.displayName === TICKETS_CATEGORY) {
 			linkTexts = linkTexts.concat([strings.PLACES_TO_VISIT.NAME]);
 			linkTitles = linkTitles.concat([
@@ -1095,19 +1115,17 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }: any) => {
 			linkTypes.push('Attractions Page');
 		}
 
-		linkTexts = linkTexts.concat([
-			primaryCategory?.displayName,
-			primarySubCategory?.displayName,
-		]);
-		linkTitles = linkTitles.concat([
-			primaryCategory?.heading,
-			primarySubCategory?.heading,
-		]);
-		linkUrls = linkUrls.concat([
-			linkUrl(primaryCategory),
-			linkUrl(primarySubCategory),
-		]);
-		linkTypes = linkTypes.concat(['Category Page', 'Sub-Category Page']);
+		linkTexts = linkTexts.concat([primaryCategory?.displayName]);
+		linkTitles = linkTitles.concat([primaryCategory?.heading]);
+		linkUrls = linkUrls.concat([linkUrl(primaryCategory)]);
+		linkTypes = linkTypes.concat(['Category Page']);
+
+		if (showSubCategory) {
+			linkTexts = linkTexts.concat([primarySubCategory?.displayName]);
+			linkTitles = linkTitles.concat([primarySubCategory?.heading]);
+			linkUrls = linkUrls.concat([linkUrl(primarySubCategory)]);
+			linkTypes = linkTypes.concat(['Sub-Category Page']);
+		}
 	}
 
 	if (collectionsFromRoot.length > 0) {
@@ -1593,4 +1611,36 @@ export const getTgidBilink = (state: any, location: any) => {
 	});
 	if (!isActive) return null;
 	else return bi;
+};
+
+export const shouldShowEntitiesInBreadcrumbs = ({
+	product,
+	categoriesAndSubCategoriesInfo,
+}: {
+	product: any;
+	categoriesAndSubCategoriesInfo: any;
+}) => {
+	const {
+		primaryCategory: { id: primaryCategoryId },
+		primarySubCategory: { id: primarySubCategoryId },
+	} = product;
+
+	let showCategory = false,
+		showSubCategory = false;
+
+	categoriesAndSubCategoriesInfo.forEach(
+		(entity: { id: number; isCategory: boolean }) => {
+			const { id, isCategory } = entity;
+			if (isCategory && id === primaryCategoryId) {
+				showCategory = true;
+			} else if (id === primarySubCategoryId) {
+				showSubCategory = true;
+			}
+		},
+	);
+
+	return {
+		showCategory,
+		showSubCategory,
+	};
 };

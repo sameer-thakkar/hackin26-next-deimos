@@ -69,6 +69,7 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
+	shouldShowEntitiesInBreadcrumbs,
 	shouldUseSuffixWithHypen,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -750,8 +751,7 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { longitude, latitude } = startLocation;
-		const { reviewsCount, averageRating, ratingsCount, showRatings } =
-			reviewsDetails;
+		const { reviewsCount, averageRating, showRatings } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
@@ -760,6 +760,10 @@ class ProductPageElements extends ProductPageBase {
 				product,
 				city: currentCity,
 				lang,
+				...shouldShowEntitiesInBreadcrumbs({
+					product,
+					categoriesAndSubCategoriesInfo,
+				}),
 			});
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,

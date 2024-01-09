@@ -1,4 +1,4 @@
-import React, { createRef } from 'react';
+import React from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
@@ -16,11 +16,9 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
-import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import HtmlSection from 'Components/common/htmlSection';
 import { GMap } from 'Components/common/lazyGMap';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -41,7 +39,6 @@ import ProductOverview from 'Components/mobile/productOverview';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
 import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
-import type { SectionNavigatorItem } from 'Components/mobile/sectionNavigator/interface';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
@@ -77,6 +74,7 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 	isMultiVariantComboProduct,
+	shouldShowEntitiesInBreadcrumbs,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
@@ -1003,6 +1001,10 @@ class ProductPageElements extends ProductPageBase {
 		const cashbackAmount = getCashbackAmount(product, lang);
 		const shouldShowRatings =
 			!!ratingsCount && !!averageRating && showRatings;
+		const shouldShowEntities = shouldShowEntitiesInBreadcrumbs({
+			product,
+			categoriesAndSubCategoriesInfo,
+		});
 
 		return (
 			<ProductPageWrapper
@@ -1445,6 +1447,7 @@ class ProductPageElements extends ProductPageBase {
 						params={query}
 						location={location}
 						currentPage={currentPage}
+						shouldShowEntities={shouldShowEntities}
 					/>
 					<DownloadSection />
 					<WhyHeadoutStrip />

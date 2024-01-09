@@ -20,6 +20,7 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import fetch from 'Utils/fetchWrapper';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -153,13 +154,25 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-// @ts-expect-error TS(7031): Binding element 'currentCity' implicitly has an 'a... Remove this comment to see the full error message
-ProductPageElements.getMetaScript = ({ currentCity, product, lang, slots }) => {
+ProductPageElements.getMetaScript = ({
+	currentCity,
+	product,
+	lang,
+	slots,
+	categoriesAndSubCategoriesInfo,
+}: {
+	currentCity: any;
+	product: any;
+	lang: any;
+	slots: any;
+	categoriesAndSubCategoriesInfo: any;
+}) => {
 	const schemaMetaData = getSiteMapMetaData({
 		product,
 		currentCity,
 		lang,
 		slots,
+		categoriesAndSubCategoriesInfo,
 	});
 	return embedStructuredData({
 		id: 'productPageSchemaScript',
@@ -288,9 +301,16 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const state = store.getState();
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
-	const getMetaScript = ({ params }: any) => {
+
+	const getMetaScript = ({ store, params }: any) => {
 		const product = getProduct(state, params.id);
 		const slots = getSlots(state, params.id);
+		const categoriesAndSubCategoriesInfo =
+			getCategoriesAndSubCategoriesInfo(store.getState(), {
+				cityCode: currentCityCode,
+				lang,
+			});
+
 		if (!product || !currentCity) {
 			return null;
 		}
@@ -299,8 +319,10 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			product,
 			lang: params.lang,
 			slots,
+			categoriesAndSubCategoriesInfo,
 		});
 	};
+
 	const {
 		latitude: cityLatitude,
 		longitude: cityLongitude,

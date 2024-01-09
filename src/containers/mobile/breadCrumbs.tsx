@@ -24,9 +24,15 @@ type BreadCrumbsProps = {
 	currentPage?: string;
 	params?: any;
 	citiesMap?: any;
+	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
 };
 
-const BreadCrumbs = ({ params, product, citiesMap }: BreadCrumbsProps) => {
+const BreadCrumbs = ({
+	params,
+	product,
+	citiesMap,
+	shouldShowEntities,
+}: BreadCrumbsProps) => {
 	if (!product) return null;
 
 	const {
@@ -40,6 +46,7 @@ const BreadCrumbs = ({ params, product, citiesMap }: BreadCrumbsProps) => {
 			product,
 			city: currentCity,
 			lang,
+			...shouldShowEntities,
 		});
 
 	const trackNavigationBreadcrumbsClick = (type: any) => {

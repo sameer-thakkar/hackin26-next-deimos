@@ -34,7 +34,6 @@ import {
 
 import { setLazyOverride } from 'Thunks/app';
 import { fetchCollectionsInfoById } from 'Thunks/collections';
-import { setOverrideLazyload } from 'Actions/app';
 
 import {
 	ALL_COLLECTIONS,
