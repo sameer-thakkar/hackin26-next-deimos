@@ -131,7 +131,7 @@ const WhyHeadoutStrip = ({
 	const getWhyBlock = (svg: any, title: any, description: any) => (
 		<div className='why-headout-block'>
 			{getSvg(svg)}
-			<h3 className='block-title'>{title}</h3>
+			<p className='block-title'>{title}</p>
 			<span className='block-description'>{description}</span>
 		</div>
 	);

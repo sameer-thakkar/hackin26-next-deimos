@@ -5,6 +5,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg';
 import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
 import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
@@ -20,7 +22,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import LH2 from '../common/localizedTags/localizedHeading2';
-import LH3 from '../common/localizedTags/localizedHeading3';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 const StripContainerStyled = styled.div`
@@ -116,7 +117,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		return (
 			<div className='why-block'>
 				{getSvg(symbol)}
-				<LH3 className='block-title'>{title}</LH3>
+				<LP className='block-title'>{title}</LP>
 				<LSpan className='block-description'>{description}</LSpan>
 			</div>
 		);

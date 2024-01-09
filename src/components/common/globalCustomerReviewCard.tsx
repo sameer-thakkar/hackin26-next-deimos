@@ -11,7 +11,6 @@ import { getBaseHost } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import LH3 from './localizedTags/localizedHeading3';
 import LP from './localizedTags/localizedParagraph';
 import Avatar from './avatar';
 import Image from './image';
@@ -89,7 +88,7 @@ const StyledUser = styled.div`
 	min-width: 0;
 	height: auto;
 `;
-const StyledUserName = styled(LH3)`
+const StyledUserName = styled(LP)`
 	grid-area: user-name;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	color: ${colors.WHITE};
@@ -213,7 +212,9 @@ const ReviewCard = ({
 								bgColor={colors.DARK_PURPLE_AVATAR_BG}
 								style={{ gridArea: 'user-img' }}
 							/>
-							<StyledUserName>{customerName}</StyledUserName>
+							<StyledUserName className='block'>
+								{customerName}
+							</StyledUserName>
 							<StyledUserCountry>
 								{customerCountryCode && (
 									<StyledFlagSvg url={flagUrl} />

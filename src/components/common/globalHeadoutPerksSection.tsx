@@ -69,7 +69,7 @@ const StyledLogo = styled.div<{ $color: string }>`
 		margin-bottom: 1.6rem;
 	}
 `;
-const StyledTitle = styled.h2`
+const StyledTitle = styled.p`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 	color: ${colors.GREY_DS.G2};
 	margin-bottom: 0.4rem;

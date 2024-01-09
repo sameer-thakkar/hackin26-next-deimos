@@ -27,6 +27,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import LH3 from '../localizedTags/localizedHeading3';
+import LP from '../localizedTags/localizedParagraph';
 
 import type { TProps } from './interface';
 import {
@@ -199,9 +200,9 @@ export default function ReviewElement({
 						/>
 					</ReviewerImage>
 
-					<LH3 className='reviewer-name'>
+					<LP className='reviewer-name block'>
 						{getCapitalizedFirstName()}
-					</LH3>
+					</LP>
 
 					<Conditional if={!isExpanded}>
 						<LSpan className='review-time'>{getReviewTime}</LSpan>
