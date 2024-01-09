@@ -2503,9 +2503,6 @@ export const HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS = [
 	3436, 7677, 9774, 2895, 24780, 5684, 24850,
 ];
 
-export const HOLIDAY_LOADER_GIF =
-	'https://cdn-imgix.headout.com/assets/gif/holidayLoader.gif';
-
 export const BI_LINK_URL =
 	'https://cdn-s3.headout.com/bilink-tgid-config/bilink-tgid-map.json';
 

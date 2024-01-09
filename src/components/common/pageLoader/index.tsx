@@ -3,18 +3,21 @@ import React from 'react';
 import Conditional from 'Components/common/conditional';
 import {
 	GIFContainer,
+	InlineLoader,
 	LoadingText,
 	PageLoaderContainer,
 	PageLoaderWrapper,
 } from 'Components/common/pageLoader/styles';
 import type { TPageLoaderProps } from 'Components/common/pageLoader/types';
 
-import { HOLIDAY_LOADER_GIF } from 'Constants/constants';
-
-export const GIFLoader = () => {
+/**
+ * keeping this for any more gif based loader changes.
+ * @returns gif loader
+ */
+export const GIFLoader = (gif: string, alt?: string) => {
 	return (
 		<GIFContainer>
-			<img src={HOLIDAY_LOADER_GIF} />
+			<img src={gif} alt={alt} />
 		</GIFContainer>
 	);
 };
@@ -30,7 +33,7 @@ const PageLoader = ({ className = '', textToDisplay }: TPageLoaderProps) => {
 	return (
 		<PageLoaderContainer className={`page-loader ${className}`}>
 			<PageLoaderWrapper>
-				<GIFLoader />
+				<InlineLoader />
 				<Conditional if={textToDisplay}>
 					<LoadingText>{textToDisplay}</LoadingText>
 				</Conditional>

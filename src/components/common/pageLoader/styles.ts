@@ -48,8 +48,8 @@ const SpinAnimation = keyframes`
 
 export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 	position: relative;
-	width: 4.8rem;
-	height: 4.8rem;
+	width: 3.6rem;
+	height: 3.6rem;
 	display: flex;
 	opacity: 1;
 	visibility: visible;
@@ -60,7 +60,7 @@ export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 		content: '';
 		position: absolute;
 		border-radius: 100%;
-		border: 0.6rem solid ${colors.GREY_DS.G8};
+		border: 0.4rem solid ${colors.GREY_DS.G8};
 		width: 100%;
 		height: 100%;
 	}
@@ -69,18 +69,6 @@ export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 		border-top-color: ${colors.PURPS};
 		z-index: 1;
 		animation: ${SpinAnimation} 1s infinite;
-	}
-
-	@media (max-width: 768px) {
-		width: 3.6rem;
-		height: 3.6rem;
-
-		&:after,
-		&:before {
-			width: 3.6rem;
-			height: 3.6rem;
-			border-width: 0.4rem;
-		}
 	}
 
 	${({ $isNotVisible }) =>

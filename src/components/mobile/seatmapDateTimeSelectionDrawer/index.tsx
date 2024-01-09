@@ -5,7 +5,6 @@ import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 
 import Conditional from 'Components/common/conditional';
-import { GIFLoader } from 'Components/common/pageLoader';
 import { InlineLoader } from 'Components/common/pageLoader/styles';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import { SeatmapDateTimeSelectionDrawerProps } from 'Components/mobile/seatmapDateTimeSelectionDrawer/interface';
@@ -191,7 +190,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 			>
 				{isTransitioning ? (
 					<LoaderContainer>
-						<GIFLoader />
+						<InlineLoader />
 					</LoaderContainer>
 				) : (
 					<>
