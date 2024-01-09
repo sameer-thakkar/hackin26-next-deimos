@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { trackEvent } from 'Utils/analytics';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
@@ -20,6 +21,7 @@ import {
 	getCurrentCityCode,
 } from 'Utils/stateUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -104,6 +106,7 @@ const CollectionCard = ({
 	collectionNamePrefix,
 	showPrice = true,
 	appendCityCode = true,
+	index,
 }: any) => {
 	const {
 		displayName,
@@ -113,6 +116,7 @@ const CollectionCard = ({
 		cityCode,
 		heroImageUrl,
 		heroMedia,
+		name,
 	} = collectionCardInfo;
 	const isGlobalCity =
 		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
@@ -138,9 +142,23 @@ const CollectionCard = ({
 		collectionStartingPrice
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
+
+	const onClick = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
+			'Collection ID': id,
+			'Collection Name': name,
+			...(index !== undefined && { Ranking: index + 1 }),
+		});
+	};
+
 	return (
 		<Link href={collectionUrlAsPath} key={id} passHref>
-			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
+			<CollectionContainerWrapper
+				className={'collection-card'}
+				as={'a'}
+				onClick={onClick}
+			>
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>
 						<Image

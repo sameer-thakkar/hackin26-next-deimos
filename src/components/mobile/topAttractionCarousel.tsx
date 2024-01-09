@@ -44,6 +44,7 @@ const TopAttractionCarouselElement = ({
 				key={collectionId}
 				id={collectionId}
 				showPrice={showPrice}
+				index={index}
 			/>
 		));
 
