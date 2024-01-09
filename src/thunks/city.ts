@@ -5,7 +5,11 @@ import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentPage, shouldFetch } from 'Utils/stateUtils';
+import {
+	getCurrentLanguageCode,
+	getCurrentPage,
+	shouldFetch,
+} from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -16,16 +20,21 @@ import {
 	requestCities,
 	requestNearbyCities,
 } from 'Actions/city';
+import { purgeCityUrlCache } from 'Actions/fetch';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCities = () => (dispatch: any, getState: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
+	const currentLanguageCode = getCurrentLanguageCode(getState());
 
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v2/city/list/?platform=${platformParam}`;
+	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
+
 	if (!shouldFetch(getState(), url, 180)) return Promise.resolve();
+
+	dispatch(purgeCityUrlCache());
 	dispatch(requestCities());
 
 	return fetch(url)

@@ -24,6 +24,20 @@ export const fetchStore = (state = {}, action: any) => {
 		case ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID:
 		case ActionTypes.RECEIVE_TGID_BILINK_CONFIG:
 			return fetched(action.url);
+		case ActionTypes.PURGE_CITY_LIST_CACHE:
+			const filteredUrlKeys = Object.keys(state).filter(urlKey => {
+				return !urlKey.includes('/city/list');
+			});
+			let filteredUrlCache: Record<string, number> = {};
+			filteredUrlKeys.forEach(key => {
+				filteredUrlCache = {
+					...filteredUrlCache,
+					[key]: (state as any)[key],
+				};
+			});
+			return {
+				...filteredUrlCache,
+			};
 		default:
 			return state;
 	}

@@ -1150,6 +1150,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		await assignLocalizationLabels();
 	}
 
+	await store.dispatch(fetchCities());
+
 	const pageProps = Component.getInitialProps
 		? await Component.getInitialProps({
 				...ctx,

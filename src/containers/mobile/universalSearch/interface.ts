@@ -7,7 +7,7 @@ export type TProps = {
 export type TReduxStateProps = {
 	citiesMap: Array<Object>;
 	closeByCityCodes: Array<string>;
-	currentCity?: { displayName: string; cityCode: string };
+	currentCity?: { displayName: string; cityCode: string; name: string };
 	lang: string;
 	collectionsMap: Array<Object>;
 	collectionIds: Array<string>;
