@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import DropDown from 'Components/common/breadCrumb/components/dropdown';
@@ -79,7 +79,7 @@ const BreadCrumb = ({
 
 	const size = Math.min(linkTexts.length, linkUrls.length);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const onWindowSizeChange = () => {
 			if (!ellipsisRef || !ellipsisRef.current || !ref || !ref.current)
 				return;
