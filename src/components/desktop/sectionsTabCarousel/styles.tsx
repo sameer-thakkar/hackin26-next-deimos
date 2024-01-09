@@ -1,0 +1,105 @@
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const SectionsTabCarouselContainer = styled.div`
+	width: 100%;
+	margin: 3.2rem auto 2.4rem;
+	padding: 1.6rem 0;
+	position: sticky;
+	top: 12.8em;
+	background: ${colors.WHITE};
+	z-index: 6;
+
+	.cities-card-list {
+		width: 120rem;
+		margin: 0 auto;
+	}
+
+	.prev-button-wrapper {
+		left: 0;
+		top: 2.2rem;
+		height: 4em;
+		width: 3.2em;
+		background: ${colors.WHITE};
+	}
+
+	.next-button-wrapper {
+		right: 0;
+		top: 2.2rem;
+		height: 4em;
+		width: 3.2em;
+		background: ${colors.WHITE};
+	}
+
+	.arrow-button {
+		width: 3.2em;
+		height: 3.2em;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin-top: -1.6em;
+
+		svg {
+			width: 1.2em;
+			height: 1.2em;
+		}
+	}
+
+	.arrow-button-list {
+		width: 100%;
+		transform: none;
+	}
+`;
+
+export const SectionsListItem = styled.li`
+	margin-right: 1.2rem;
+
+	&:last-child {
+		margin-right: 0;
+	}
+`;
+
+export const SectionsCardCarousel = styled.button<{
+	svgUrl?: string;
+	categoryName?: string;
+}>`
+	display: flex;
+	border: 1px solid ${colors.GREY['E2']};
+	justify-content: center;
+	align-items: center;
+	padding: 1.1rem 1.5rem;
+	border-radius: 0.4em;
+	background: ${colors.WHITE};
+
+	.sub-category-icon-wrapper {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
+	}
+
+	.sub-category-name {
+		color: ${colors.GREY_DS.G2};
+		white-space: nowrap;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+	}
+
+	&:hover,
+	&.selected {
+		background: ${colors.PURPS_LEVEL[10]};
+		border: 1px solid ${colors.PURPS_LEVEL[10]};
+
+		.sub-category-name {
+			color: ${colors.PURPS};
+		}
+
+		.sub-category-icon-wrapper {
+			background-color: ${colors.PURPS};
+		}
+	}
+`;

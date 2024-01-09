@@ -1550,6 +1550,7 @@ export const CLARITY_PLAYER_URL = 'https://clarity.microsoft.com/player/';
 export const MUST_DO_THINGS_CARDS_COUNT = { MIN: 4, MAX: 8 };
 
 export const SECTION_CONSTRUCTOR_PREFIX = 'CAROUSEL';
+export const LAZY_COMPONENT_SECTION_WRAPPER_PREFIX = 'LAZY_CAROUSEL';
 
 export const VALIDITY_TYPES = {
 	UNTIL_DATE: 'UNTIL_DATE',

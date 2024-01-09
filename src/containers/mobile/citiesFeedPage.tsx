@@ -37,12 +37,8 @@ import {
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
-import {
-	createSanitisedIdentifer,
-	deferByMs,
-	isBlogSupportedLang,
-} from 'Utils/gen';
+import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -70,12 +66,7 @@ import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import {
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-	SECTION_CONSTRUCTOR_PREFIX,
-	SORT_TYPE,
-} from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_LOCATION, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -112,9 +103,11 @@ const CityPageWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		color: ${colors.GREY['44']};
 	}
+
 	.no-padding-top {
 		padding-top: 0;
 	}
+
 	.circular-categories-container .nearby-cities-see-all {
 		top: 4px;
 	}
@@ -237,27 +230,7 @@ const CitiesPageElements = ({
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
-	const sectionTabInfos = sections.map((section: any) => {
-		const title = section?.title;
-		const tourGroupIds = section?.tourGroups;
-		const someTourGroupId = tourGroupIds?.find(
-			(tgid: any) => tgid?.primaryCategory && tgid?.primarySubCategory,
-		);
-		const { primaryCategory = {}, primarySubCategory = {} } =
-			someTourGroupId ?? {};
-		const isCategory = primaryCategory?.displayName === title;
-		const entityId = isCategory
-			? primaryCategory?.id
-			: primarySubCategory?.id;
-
-		return {
-			type: SECTION_CONSTRUCTOR_PREFIX,
-			tourGroupIds,
-			title,
-			entityId,
-			isCategory,
-		};
-	});
+	const sectionTabInfos = getSectionTabInfos(sections);
 
 	const toursLink = `${
 		paramLang && paramLang !== 'en' ? `/${paramLang}` : ''

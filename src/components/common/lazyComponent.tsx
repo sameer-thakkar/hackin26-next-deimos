@@ -2,6 +2,8 @@ import React, { PropsWithChildren, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
+import Conditional from 'Components/common/conditional';
+
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	getLazyloadOverrideStatus,
@@ -16,6 +18,7 @@ const LazyComponent = ({
 	children,
 	target = 'USER',
 	placeHolderHeight = DEFAULT_PLACEHOLDER_HEIGHT,
+	id,
 }: PropsWithChildren<{
 	/**
 	 * Target:
@@ -30,6 +33,7 @@ const LazyComponent = ({
 	 **/
 	target?: 'BOT' | 'USER' | 'BOTH' | 'NONE';
 	placeHolderHeight?: string;
+	id?: string;
 }>) => {
 	const lazyElementRef = useRef<HTMLDivElement>(null);
 	const isIntersecting = useOnScreen({
@@ -59,16 +63,20 @@ const LazyComponent = ({
 		}
 	}, [isBot, target, isIntersecting, overrideLazyLoad]);
 
-	if (shouldRender) return <>{children}</>;
-
 	// TODO: After React 18 Upgrade, move this block to work with `useTransition` + actual shimmer placeholder.
 	return (
-		<PlaceHolder
-			style={{
-				minHeight: placeHolderHeight || DEFAULT_PLACEHOLDER_HEIGHT,
-			}}
-			ref={lazyElementRef}
-		/>
+		<div id={id}>
+			<Conditional if={shouldRender}>{children}</Conditional>
+			<Conditional if={!shouldRender}>
+				<PlaceHolder
+					style={{
+						minHeight:
+							placeHolderHeight || DEFAULT_PLACEHOLDER_HEIGHT,
+					}}
+					ref={lazyElementRef}
+				/>
+			</Conditional>
+		</div>
 	);
 };
 

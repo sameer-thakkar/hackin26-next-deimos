@@ -1,3 +1,5 @@
+import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+
 import { isServer } from 'Utils/envUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import { read, write } from 'Utils/localStorageUtils';
@@ -5,6 +7,7 @@ import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 import { getApiCDNBaseUrl, getApiString } from 'Utils/urlUtils';
 
 import type { BannerData } from 'ReduxTypes/banner';
+import { CategoryType } from 'ReduxTypes/categories';
 
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
@@ -13,8 +16,10 @@ import {
 	CITIES_SITEMAP_FILTERS,
 	GLOBAL_CITY_CODE,
 	LANDING_PAGE_BANNER_TYPES,
+	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
+	SECTION_CONSTRUCTOR_PREFIX,
 	SITEMAP_PAGE_LIMIT,
 } from 'Constants/constants';
 
@@ -199,4 +204,37 @@ export const getCitySitemapBaseHref = ({
 	return `${lang && lang.toLowerCase() !== 'en' ? `/[lang]` : ``}/cities/${
 		filter ? `[filter]/` : ''
 	}${page && !skipPage ? `[page]/` : ''}`;
+};
+export const getSectionContainerId = ({
+	type,
+	title,
+	suffix = '',
+}: {
+	type: string;
+	title: string;
+	suffix?: string;
+}) => {
+	return `${type}_${title.replace(/ /g, '_')}${suffix}`;
+};
+
+export const getSectionTabInfos = (sections: any[]): SectionTabInfo[] => {
+	return sections.map((section: any) => {
+		const {
+			title,
+			tourGroups,
+			category: { type: categoryType, id: categoryId },
+		} = section;
+
+		return {
+			type: SECTION_CONSTRUCTOR_PREFIX,
+			tourGroups,
+			title,
+			entityId: categoryId,
+			isCategory: categoryType === CategoryType.CATEGORY,
+			lazyContainerId: getSectionContainerId({
+				type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+				title,
+			}),
+		};
+	});
 };

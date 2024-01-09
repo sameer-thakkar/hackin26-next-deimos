@@ -29,6 +29,7 @@ import {
 	storeLastVisitedCollection,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
+import { getSectionContainerId } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
@@ -53,6 +54,7 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PRODUCTS_GRID_DEFAULT_COUNT,
@@ -153,17 +155,21 @@ const HeadingSection = styled.div`
 		flex-direction: column;
 		justify-content: center;
 		align-items: flex-start;
+
 		.collection-name {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 		}
+
 		.ratings-oh {
 			display: flex;
 			align-items: center;
 			gap: 1.6rem;
 		}
+
 		.oh-tag {
 			position: relative;
+
 			&::before {
 				content: ' ';
 				display: block;
@@ -174,16 +180,19 @@ const HeadingSection = styled.div`
 				border-left: 1px solid ${colors.GREY_DS.G6};
 			}
 		}
+
 		.ratings-hidden .oh-tag {
 			&::before {
 				display: none;
 			}
 		}
+
 		.collection-ratings {
 			display: flex;
 			align-items: center;
 			column-gap: 0.4rem;
 			margin-top: 0.8rem;
+
 			svg {
 				margin-top: 0.26rem;
 			}
@@ -341,8 +350,15 @@ const CollectionsPage = ({
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
-	const carouselSections =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
+	const carouselSections = collectionSectionProductMap[
+		COLLECTION_PAGE_SECTIONS.CAROUSEL
+	].map(section => ({
+		...section,
+		lazyContainerId: getSectionContainerId({
+			type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+			title: section.title,
+		}),
+	}));
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
@@ -535,6 +551,8 @@ const CollectionsPage = ({
 							isOnCollectionsPage
 							sectionTabInfos={carouselSections}
 							onOverrideLazyload={onOverrideLazyload}
+							topOffset={206}
+							resetAtTop
 						/>
 					</Conditional>
 					<Conditional
@@ -546,12 +564,14 @@ const CollectionsPage = ({
 						<BigSpaceBlock />
 					</Conditional>
 					{carouselSections.map((section, index) => {
-						const { title, tourGroupIds, type } = section;
-						const id = `${type}_${title.replace(/ /g, '_')}`;
+						const { title, tourGroupIds, type, lazyContainerId } =
+							section;
+						const id = getSectionContainerId({ type, title });
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
 								<LazyComponent
-									key={id}
+									key={lazyContainerId}
+									id={lazyContainerId}
 									target={
 										!hasPinnedCard && index === 0
 											? 'NONE'

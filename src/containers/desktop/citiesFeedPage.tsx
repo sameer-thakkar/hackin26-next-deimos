@@ -26,12 +26,8 @@ import {
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
-import {
-	createSanitisedIdentifer,
-	deferByMs,
-	isBlogSupportedLang,
-} from 'Utils/gen';
+import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -59,11 +55,7 @@ import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, CITY_PAGE, HOME_PAGE } from 'Constants/analytics';
-import {
-	PAGE_TYPE,
-	SECTION_CONSTRUCTOR_PREFIX,
-	SORT_TYPE,
-} from 'Constants/constants';
+import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
@@ -195,27 +187,7 @@ const CitiesPageElements = ({
 	];
 	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
 
-	const sectionTabInfos = sections.map((section: any) => {
-		const title = section?.title;
-		const tourGroupIds = section?.tourGroups;
-		const someTourGroupId = tourGroupIds?.find(
-			(tgid: any) => tgid?.primaryCategory && tgid?.primarySubCategory,
-		);
-		const { primaryCategory = {}, primarySubCategory = {} } =
-			someTourGroupId ?? {};
-		const isCategory = primaryCategory?.displayName === title;
-		const entityId = isCategory
-			? primaryCategory?.id
-			: primarySubCategory?.id;
-
-		return {
-			type: SECTION_CONSTRUCTOR_PREFIX,
-			tourGroupIds,
-			title,
-			entityId,
-			isCategory,
-		};
-	});
+	const sectionTabInfos = getSectionTabInfos(sections);
 
 	const toursHref = `${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
 
@@ -235,9 +207,10 @@ const CitiesPageElements = ({
 
 					<Conditional if={sectionTabInfos?.length >= 4}>
 						<SectionsTabCarousel
-							// @ts-expect-error TS(2769): No overload matches this call.
 							sectionTabInfos={sectionTabInfos}
 							onOverrideLazyload={onOverrideLazyload}
+							topOffset={206}
+							resetAtTop
 						/>
 						<SpaceBlock space={3.2} />
 					</Conditional>
@@ -330,8 +303,11 @@ const CitiesPageElements = ({
 						</LazyComponent>
 					</Conditional>
 					<SpaceBlock space={5.4} />
-					{sections.map((section: any) => (
-						<LazyComponent key={section?.title}>
+					{sections.map((section: any, index: number) => (
+						<LazyComponent
+							key={section?.title}
+							id={sectionTabInfos[index]?.lazyContainerId}
+						>
 							<div className='core-column-container'>
 								<ExpandedCategoryView
 									location={location}
