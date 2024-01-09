@@ -171,7 +171,7 @@ export const KO = {
 		'우리의 고성능 시스템이 여러분이 선택한 구역 내 최적의 좌석을 자동으로 선정하여 드릴 수 있습니다.',
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '더 많은 날짜',
-		FOOTNOTE: '* 모든 가격은 {0}입니다',
+		FOOTNOTE: '모든 가격은 {0}입니다',
 		WHICH_DAY: '요일',
 	},
 	VPTLI_ENTER_INFO: '운영 시간 내 원하는 시간을 입력하세요',

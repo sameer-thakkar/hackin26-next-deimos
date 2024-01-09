@@ -381,6 +381,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					showUndo={showUndo}
 					undoSeatClear={this.undoSeatClear}
 					hasPromotionBanner={hasPromotionBanner}
+					currency={currency}
 				/>
 				<Conditional if={isSeatSelectionPanelOpen}>
 					<SeatmapSeatSelectionPanel
@@ -389,7 +390,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						tgid={id}
 						selectedSeats={seats}
 						clearSelectedSeats={this.onClear}
-						currency={currency ? currency.localSymbol ?? '$' : '$'}
+						currency={currency}
 						invalidBookableFromSelectedSeats={
 							modifiedInvalidBookableFromSelectedSeats
 						}

@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
-import { Image } from '@headout/aer';
+import { Image, TextBlock } from '@headout/aer';
 
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleTourDate from 'Containers/common/singleDate';
@@ -18,6 +18,7 @@ import { seatMapSelectionPanelProps } from 'Components/desktop/seatmapDateTimeSe
 import {
 	DateSelection,
 	PanelWrapper,
+	SelectDateTitleBlock,
 	TimeSelection,
 	TourDescriptor,
 	TourDescriptorContent,
@@ -36,6 +37,7 @@ import { getAddressAsString } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
+	getCurrenciesMap,
 	getHost,
 	getPricing,
 	getProduct,
@@ -50,12 +52,14 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SeatMapSelectionPanel = ({
 	id,
 	showUndo,
 	undoSeatClear,
 	hasPromotionBanner,
+	currency
 }: seatMapSelectionPanelProps) => {
 	const dispatch = useDispatch();
 	const router = useRouter();
@@ -220,9 +224,24 @@ const SeatMapSelectionPanel = ({
 					<SingleTourDate id={id} showDateOnly isNarrow />
 				</Conditional>
 				<Conditional if={!isSingleDateTour}>
-					<div className='heading'>
-						{strings.VP_TITLE_SELECT_DATE}
-					</div>
+					<SelectDateTitleBlock>
+						<TextBlock
+							as='h2'
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+						>
+							{strings.VP_TITLE_SELECT_DATE}
+						</TextBlock>
+						<TextBlock
+							className='block'
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						>
+							{strings.formatString(
+								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+								`${currency?.code || ''} (${currency?.localSymbol || ''})`,
+							)}
+						</TextBlock>
+					</SelectDateTitleBlock>
 					<HorizontalDateList
 						// @ts-expect-error
 						id={id}

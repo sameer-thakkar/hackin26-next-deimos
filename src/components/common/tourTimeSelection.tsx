@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Router } from 'next/router';
+import NextRouter from 'next/router';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -328,6 +329,7 @@ class TourTimeSelection extends React.Component<Props, State> {
 			filteredTime: time,
 		} = this.props;
 		const { seatmapLoadStartedTimestamp } = this.state;
+		const language = NextRouter?.router?.query?.lang || 'en';
 		if (this.props.filteredTime) {
 			// this.sendMessageToIframe(seatMapListenerType.init);
 			this.sendMessageToIframe(seatMapListenerType.initPlugin, {
@@ -336,6 +338,7 @@ class TourTimeSelection extends React.Component<Props, State> {
 					time,
 					currencyCode: currency ? currency?.code : null,
 					deviceType,
+					language,
 				},
 			});
 			trackEvent({

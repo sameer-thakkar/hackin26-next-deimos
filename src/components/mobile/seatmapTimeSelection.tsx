@@ -478,7 +478,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						clearSelectedSeats={this.clearSeats}
 						selectedSeats={isSeatCleared ? [] : seats || []}
 						inventoryMap={inventoryMap}
-						currency={currency ? currency.localSymbol || '$' : '$'}
+						currency={currency}
 						onSeatRemoved={id => this.removedSeatWithId(id)}
 						onSeatAdd={id => this.addSeatWithId(id)}
 						invalidBookableFromSelectedSeats={

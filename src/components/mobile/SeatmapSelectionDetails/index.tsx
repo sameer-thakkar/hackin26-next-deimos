@@ -21,7 +21,7 @@ import { CrossSvg } from 'Assets/svg/product';
 
 import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
+import { getTotalPriceForAllSeats } from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 
@@ -89,7 +89,7 @@ const SeatmapSeatsColumn = ({
 	};
 	const { name, id } = product ?? {};
 	const isTwoPartShow = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
-	const { totalPrice, scratchPrice } = getTotalPriceWithCurrency(
+	const { totalPrice, scratchPrice } = getTotalPriceForAllSeats(
 		selectedSeats,
 		currency,
 	);

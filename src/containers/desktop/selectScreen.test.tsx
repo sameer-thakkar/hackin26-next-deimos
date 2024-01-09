@@ -7,13 +7,6 @@ import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 import SelectPage from './selectScreen';
 
 jest.mock('store');
-jest.mock('Utils/calendarUtils', () => ({
-	getCalendarFetchStatus: jest.fn().mockReturnValue(false),
-	getPriceTagFromCalendarInv: jest.fn().mockReturnValue({
-		price: 799,
-		currency: 'EUR',
-	}),
-}));
 jest.mock('Components/common/bookPageBanner', () => () => 'PAGE BANNER');
 jest.mock('Containers/common/tourWrapper', () => () => 'Tour Wrapper');
 jest.mock(

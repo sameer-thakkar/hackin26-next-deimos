@@ -30955,7 +30955,7 @@ export const initialStateForSelectMultiDate = {
 	},
 	currencies: {
 		currenciesMap: {
-			EURO: {
+			EUR: {
 				code: 'EUR',
 				currencyName: 'Euro',
 				symbol: 'EUR',

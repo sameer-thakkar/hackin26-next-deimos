@@ -183,13 +183,11 @@ export class DatePickerBig extends React.Component<
 		const { isComparisonTable, selectedDate } = this.props;
 		let priceToShow;
 		let cutPriceToShow;
-		let displayCurrency;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
-			displayCurrency = currency;
-			priceToShow = floorPrice(price);
+			priceToShow = `${currency} ${floorPrice(price)}`;
 			cutPriceToShow =
-				originalPrice > price ? floorPrice(originalPrice) : null;
+				originalPrice > price ? `${currency} ${floorPrice(originalPrice)}` : '';
 		}
 
 		return (
@@ -211,8 +209,6 @@ export class DatePickerBig extends React.Component<
 								)
 						: null
 				}
-				// @ts-ignore
-				currency={displayCurrency}
 				// @ts-ignore
 				isComparisonTable={isComparisonTable}
 				// @ts-ignore

@@ -19,6 +19,11 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
+import {
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
@@ -323,6 +328,12 @@ const RegularCalendar = ({
 	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
 	const [timeSlotsVisible, setTimeSlotsVisible] = useState(false);
 	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(false);
+	const pricingTrimRule = usePricingTrimingRule(
+		inventoryListsMap,
+		currVisibleMonth,
+		nextVisibleMonth,
+		currenciesMap,
+	);
 	const [dateSelectedInSecondMonth, setDateSelectedInSecondMonth] =
 		useState(false);
 
@@ -415,26 +426,21 @@ const RegularCalendar = ({
 						inventory ?? {};
 					let displayCurrency,
 						displayPrice,
-						displayCutPrice,
-						isMinPriceDate = false,
-						// @ts-expect-error TS(7034): Variable 'isFaded' implicitly has type 'any' in so... Remove this comment to see the full error message
-						isFaded;
+						isMinPriceDate = false;
 
 					const hasDiscount =
 						isLtt &&
 						(retailPrice > listingPrice || discountAvailable);
 					if (priceTag) {
-						const { price, currency, originalPrice } = priceTag;
-						displayCutPrice =
-							originalPrice > price
-								? floorPrice(originalPrice)
-								: null;
+						const { price, currency } = priceTag;
 						displayCurrency = currency;
-						displayPrice = price;
+						displayPrice = getPriceFormatWithTrimRule(
+							price,
+							currenciesMap?.[priceTag.currency],
+							pricingTrimRule,
+						);
 						isMinPriceDate = price <= medianPrice;
-						isFaded = String(price).length >= 8 ? true : false;
 					}
-
 					return (
 						<DateBig
 							isAvailable={invDetails.isAvailable}
@@ -446,7 +452,6 @@ const RegularCalendar = ({
 							medianPrice={medianPrice}
 							unavailableText={''}
 							currency={displayCurrency}
-							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							hasDiscount={hasDiscount}
@@ -456,8 +461,6 @@ const RegularCalendar = ({
 									fullDateAsString,
 									priceTag,
 									type,
-									// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
-									isFaded,
 									isMinPriceDate,
 									hasDiscount,
 								);
@@ -498,12 +501,10 @@ const RegularCalendar = ({
 					)}
 					<span>
 						<InfoIcon />
-						{strings
-							.formatString(
-								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-								`${currencyName} (${symbol})`,
-							)
-							.replace('*', '')}
+						{strings.formatString(
+							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+							`${currencyName} (${symbol})`,
+						)}
 					</span>
 				</span>
 			</StyledFootNote>

@@ -278,7 +278,7 @@ export const DE = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Weitere Termine',
-		FOOTNOTE: '* Alle Preise sind in {0}',
+		FOOTNOTE: 'Alle Preise sind in {0}',
 		WHICH_DAY: 'Welches Datum?',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER: '* Die Startzeit ist in Ihrer Zeitzone {0}',

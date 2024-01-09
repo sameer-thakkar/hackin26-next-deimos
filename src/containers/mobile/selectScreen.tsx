@@ -9,6 +9,7 @@ import { TextBlock } from '@headout/aer';
 import DateList from 'Containers/common/horizontalDateList';
 import TourWrapperSection from 'Containers/common/tourWrapper';
 
+import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import LivePriceBanner from 'Components/common/livePriceBanner';
@@ -38,6 +39,7 @@ import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
 	getCalendarInventories,
+	getCurrenciesMap,
 	getDomainConfig,
 	getPriceFetchingStatus,
 	getPricing,
@@ -59,6 +61,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -124,6 +127,7 @@ type SelectScreenProps = {
 	setBookingTour: (...args: any[]) => any;
 	reviews?: any;
 	showRevampExperiment?: boolean;
+	currenciesMap: ICurrency[];
 };
 
 type SelectScreenState = any;
@@ -416,6 +420,7 @@ class SelectScreen extends React.Component<
 			reviews,
 			showRevampExperiment,
 			location,
+			currenciesMap,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -435,7 +440,7 @@ class SelectScreen extends React.Component<
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
-
+		const currencyCode = product?.listingPrice?.currencyCode;
 		if (showRevampExperiment)
 			return (
 				<MbSelectScreen
@@ -492,16 +497,28 @@ class SelectScreen extends React.Component<
 
 				<Conditional if={!isOpenDated}>
 					<Section>
-						<TextBlock
-							as='h2'
-							style={{ marginLeft: '2.4rem' }} // need to apply margin if block isn't a p
-							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_XS}
-						>
-							{isSingleDate
-								? strings.VP_TITLE_DATE
-								: strings.VP_TITLE_SELECT_DATE}
-						</TextBlock>
+						<div style={{ marginLeft: '2.4rem' }}>
+							<TextBlock
+								as='h2'
+								style={{ marginBottom: '0.4rem' }}
+								className='block'
+								typeSetLabel={TYPE_LABELS.HEADING_XS}
+							>
+								{isSingleDate
+									? strings.VP_TITLE_DATE
+									: strings.VP_TITLE_SELECT_DATE}
+							</TextBlock>
+							<TextBlock
+								className='block'
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							>
+								{strings.formatString(
+									strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+									`${currencyCode} (${currenciesMap[currencyCode].localSymbol})`,
+								)}
+							</TextBlock>
+						</div>
+
 						{!isSingleDate ? (
 							<DateList
 								// @ts-expect-error TS(2769): No overload matches this call.
@@ -587,6 +604,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getBooking(state, id);
 	const inventoryData = getCalendarInventories(state, id);
 	const reviews = getReviewsFromStore(state?.reviewStore, id);
+	const currenciesMap = getCurrenciesMap(state);
 
 	return {
 		id,
@@ -607,6 +625,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		domainConfig: getDomainConfig(state),
 		inventoryData,
 		reviews,
+		currenciesMap,
 	};
 };
 

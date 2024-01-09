@@ -128,7 +128,6 @@ class PriceFilter extends React.Component<Props, State> {
 		const { start, end } = this.state;
 		const value = { min: start, max: end };
 		const { currency, min, max } = this.props;
-		const currencySymbol = currency?.localSymbol;
 		return (
 			<div className='price-filter'>
 				<InputRange
@@ -148,9 +147,7 @@ class PriceFilter extends React.Component<Props, State> {
 						</div>
 						<div>
 							<LSpan className={'value'}>
-								{formatPrice(value.min, {
-									localSymbol: currencySymbol,
-								})}
+								{formatPrice(value.min, currency)}
 							</LSpan>
 						</div>
 					</InputPriceSection>
@@ -162,9 +159,7 @@ class PriceFilter extends React.Component<Props, State> {
 						</div>
 						<div>
 							<LSpan className={'value'}>
-								{formatPrice(value.max, {
-									localSymbol: currencySymbol,
-								})}
+								{formatPrice(value.max, currency)}
 							</LSpan>
 						</div>
 					</InputPriceSection>

@@ -47,6 +47,8 @@ import {
 import { strings } from 'Constants/strings';
 
 import TimeList from './timeList';
+import { TextBlock } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {

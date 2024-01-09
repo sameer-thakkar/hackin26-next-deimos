@@ -22,7 +22,7 @@ import {
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
-import { isWhatsAppUser } from 'Utils/gen';
+import { formatPrice, isWhatsAppUser } from 'Utils/gen';
 import { log } from 'Utils/logUtils';
 import {
 	getAvailableInventory,
@@ -62,6 +62,7 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import { getClarityUrl } from './clarityUtils';
@@ -1777,23 +1778,21 @@ export const getUnchosenTours = (tourIds: number[], tourSelections: any) => {
 		);
 };
 
-export const getTotalPriceWithCurrency = (seats: any, currency: any) => {
-	let totalPrice = '',
-		scratchPrice = '';
+export const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
+	let totalPrice = 0,
+		scratchPrice = 0;
 	if (seats && seats.length > 0) {
-		let seatPrice = 0,
-			seatsOriginalPrice = 0;
 		seats?.forEach((seat: any) => {
 			if (!seat) return;
-			seatPrice += parseFloat(seat.price);
-			seatsOriginalPrice += parseFloat(seat.originalPrice);
+			totalPrice += parseFloat(seat.price);
+			scratchPrice += parseFloat(seat.originalPrice);
 		});
-		totalPrice = `${currency}${seatPrice.toFixed(2)}`;
-		if (seatPrice !== seatsOriginalPrice)
-			scratchPrice = `${currency}${seatsOriginalPrice.toFixed(2)}`;
 	}
 
-	return { totalPrice, scratchPrice };
+	return { 
+		totalPrice: formatPrice(totalPrice, currency),
+		scratchPrice: totalPrice !== scratchPrice ? formatPrice(scratchPrice, currency) : ''
+	}
 };
 
 export const getComboSelectedTourVendorId = ({

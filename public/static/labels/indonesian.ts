@@ -199,7 +199,7 @@ export const ID = {
 		'Sistem cerdas kami akan secara otomatis memilihkan tempat duduk terbaik yang tersedia di bagian yang Anda pilih.',
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Tanggal Lainnya',
-		FOOTNOTE: '* Semua harga dalam {0}',
+		FOOTNOTE: 'Semua harga dalam {0}',
 		WHICH_DAY: 'Hari apa?',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER: '*Waktu mulai  sesuai zona waktu Anda {0}',

@@ -12,7 +12,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
-import { formatPrice } from 'Utils/gen';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
 	getCitiesMap,
 	getCollectionCardById,
@@ -150,7 +150,11 @@ const CollectionCard = ({
 	if (startingPrice) {
 		const { listingPrice, currency } = startingPrice;
 		const currencyObj = currenciesMap?.[currency];
-		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
+		collectionStartingPrice = getLocalisedPrice(
+			listingPrice,
+			currencyObj,
+			lang,
+		);
 	}
 
 	let subHeading =

@@ -385,7 +385,6 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		);
 	}
-
 	const promiseResponsesList = await Promise.all(pagePromisesList);
 	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
 	if (collectionInfo && collectionInfo.apiError) {

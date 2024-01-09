@@ -122,3 +122,7 @@ export const TimeSelection = styled.section`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 	}
 `;
+
+export const SelectDateTitleBlock = styled.div`
+	margin-bottom: 2rem
+`;

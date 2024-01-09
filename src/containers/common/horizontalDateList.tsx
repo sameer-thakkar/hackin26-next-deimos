@@ -27,8 +27,13 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getCalendarFetchStatus,
+	getPricesToDisplay,
 	getPriceTagFromCalendarInv,
 } from 'Utils/calendarUtils';
+import {
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
@@ -61,6 +66,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -333,6 +339,7 @@ type HorizontalDateListProps = {
 	inventoryData?: any;
 	routeToBookingFlow?: boolean;
 	highlightSelectedDateInCalendar?: boolean;
+	currenciesMap: ICurrency[];
 };
 
 type HorizontalDateListState = any;
@@ -387,6 +394,7 @@ class HorizontalDateList extends React.PureComponent<
 
 	state = {
 		isSingleCalendarMonth: false,
+		trimRule: undefined,
 	};
 
 	componentDidMount() {
@@ -400,6 +408,14 @@ class HorizontalDateList extends React.PureComponent<
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
+
+		const pricesToDisplay = getPricesToDisplay(
+			inventoryData,
+			(this as any).datesToDisplay,
+			this.props.currenciesMap,
+		);
+		this.setState({ trimRule: getPricingTrimRule(pricesToDisplay) });
+
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -585,8 +601,6 @@ class HorizontalDateList extends React.PureComponent<
 			selectedDate,
 			inventoryData,
 			hidePrice,
-			// @ts-expect-error TS(2339): Property 'currenciesMap' does not exist on type 'R... Remove this comment to see the full error message
-			currenciesMap,
 			isCalendarFetchInProgress,
 			product,
 			isTourItemWhiteWashed = false,
@@ -622,21 +636,17 @@ class HorizontalDateList extends React.PureComponent<
 				: false;
 			const minInventory = minInventoryMap.get(dateStr);
 			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
-			let priceAsString = 'NA';
+			let priceAsString = '';
 			let isDiscounted = false;
-			if (priceTag) {
+			if (priceTag && this.state.trimRule != null) {
 				const { price, currency, discount } = priceTag;
 				if (discount) isDiscounted = true;
-				const priceTagCurrency = currenciesMap[currency];
-				priceAsString = formatPrice(price, priceTagCurrency, true);
-				// Round up the price when length is more than 6
-				if (priceAsString.length > PRICE_ROUND_UP_THRESHOLD) {
-					priceAsString = formatPrice(
-						toFixedWithPrecision(price, 0),
-						priceTagCurrency,
-						true,
-					);
-				}
+				const priceTagCurrency = this.props.currenciesMap[currency];
+				priceAsString = getPriceFormatWithTrimRule(
+					price,
+					priceTagCurrency,
+					this.state.trimRule,
+				);
 			}
 			dateBlocks.push(
 				<TourDateButton

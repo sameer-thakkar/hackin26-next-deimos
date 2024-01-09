@@ -285,7 +285,7 @@ export const IT = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Altre date',
-		FOOTNOTE: '* Tutti i prezzi sono in {0}',
+		FOOTNOTE: 'Tutti i prezzi sono in {0}',
 		WHICH_DAY: 'Seleziona una data',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER:

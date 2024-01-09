@@ -278,7 +278,7 @@ export const NL = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Meer Data',
-		FOOTNOTE: '* Alle prijzen zijn in {0}',
+		FOOTNOTE: 'Alle prijzen zijn in {0}',
 		WHICH_DAY: 'Welke dag?',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER: '*De aanvangstijd in jouw tijdzone is om {0}',

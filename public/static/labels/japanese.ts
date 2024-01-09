@@ -197,7 +197,7 @@ export const JA = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '他の日付',
-		FOOTNOTE: '*{0}にすべての価格',
+		FOOTNOTE: '{0}にすべての価格',
 		WHICH_DAY: 'どの日?',
 	},
 	// timeListItem.jsx

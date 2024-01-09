@@ -1,3 +1,4 @@
+import { ICurrency } from 'Constants/currency';
 import { getCalendarInventories } from 'Utils/stateUtils';
 
 export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
@@ -14,6 +15,16 @@ export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
 		currency,
 	};
 };
+
+export const getPricesToDisplay = (inventoryData: any, datesToDisplay: any, currenciesMap: any) => {
+	return datesToDisplay?.reduce((pricesToDisplay: {price: number, currency: ICurrency}[], date: string) => {
+		const priceForDate = getPriceTagFromCalendarInv(inventoryData.inventoryMap[date], inventoryData.currency);
+		if (priceForDate) {
+			pricesToDisplay.push({ price: priceForDate.price, currency: currenciesMap?.[inventoryData.currency] })
+		}
+		return pricesToDisplay;
+	}, [])
+}
 
 // @ts-expect-error TS(7031): Binding element 'state' implicitly has an 'any' ty... Remove this comment to see the full error message
 export const isCalendarDataAvailable = ({ state, id, tourIds = [] }) => {

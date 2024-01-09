@@ -183,7 +183,7 @@ const Calendar = ({
 	);
 
 	// @ts-expect-error TS(7006): Parameter 'date' implicitly has an 'any' type.
-	const sendDateSelectedEvent = (date, type, isFaded, isMinPrice) => {
+	const sendDateSelectedEvent = (date, type, isMinPrice) => {
 		if (trackDateSelected) {
 			trackDateSelected({ date, tourId, id });
 		}
@@ -195,7 +195,6 @@ const Calendar = ({
 				'Selected Date': date,
 				'Table Type': isComparisonTable ? 'Comparison Table' : 'Normal',
 				'Calendar Type': type,
-				'Is Price Faded': isFaded,
 				'Is Minimum Price': isMinPrice,
 			});
 	};
@@ -211,14 +210,14 @@ const Calendar = ({
 	};
 
 	// @ts-expect-error TS(7006): Parameter 'date' implicitly has an 'any' type.
-	const onDateSelected = (date, priceTag, type, isFaded, isMinPrice) => {
+	const onDateSelected = (date, priceTag, type, isMinPrice) => {
 		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
 			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
-			sendDateSelectedEvent(date, type, isFaded, isMinPrice);
+			sendDateSelectedEvent(date, type, isMinPrice);
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
 			} else {

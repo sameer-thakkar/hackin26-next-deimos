@@ -19,6 +19,8 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { PriceDetail } from './PriceDetail';
+import { useSelector } from 'react-redux';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 const Row = styled.div`
 	display: flex;
@@ -80,6 +82,8 @@ export const ComboAdditionalFees = ({
 }) => {
 	const isDesktop = !isMobile;
 
+	const currenciesMap = useSelector((state) => getCurrenciesMap(state))
+
 	const tooltipHtml = (
 		<>
 			<Layout>
@@ -100,7 +104,7 @@ export const ComboAdditionalFees = ({
 										limit: 25,
 									}),
 								)}
-								price={formatPrice(extraChargesValue, currency)}
+								price={formatPrice(extraChargesValue, currenciesMap[currency])}
 								isMobile={isMobile}
 							/>
 						</Conditional>
@@ -131,7 +135,7 @@ export const ComboAdditionalFees = ({
 				</FeeText>
 			</PriceBreakupItemTooltip>
 			<FeeValue $isDesktop={isDesktop}>
-				{formatPrice(totalFees, currency)}
+				{formatPrice(totalFees, currenciesMap[currency])}
 			</FeeValue>
 		</Row>
 	);

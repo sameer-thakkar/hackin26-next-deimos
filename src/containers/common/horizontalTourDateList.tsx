@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -16,7 +16,14 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { trackDateSelected } from 'Utils/analytics';
 import { validateTourDateSelection } from 'Utils/bookingFlowUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import {
+	getPricesToDisplay,
+	getPriceTagFromCalendarInv,
+} from 'Utils/calendarUtils';
+import {
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice } from 'Utils/gen';
@@ -34,6 +41,7 @@ import {
 import { setTourDate } from 'Actions/booking';
 
 import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -174,6 +182,7 @@ type HorizontalTourDateListProps = {
 	cookies: any;
 	tourIndex: number;
 	scrollToSelectionBlock?: () => void;
+	currenciesMap: ICurrency[];
 };
 
 class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps> {
@@ -219,16 +228,31 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
 	}
+	state = {
+		trimRule: null,
+	};
 
 	componentDidMount() {
-		const { selectedTourDate, inventoryData, id, tourId, tourIndex } =
-			this.props;
+		const {
+			selectedTourDate,
+			inventoryData,
+			id,
+			tourId,
+			tourIndex,
+			currenciesMap,
+		} = this.props;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			this.props.selectedTourDate,
 		);
 
 		// Calculate dates that actually should be displayed in horizontal date list
 		(this as any).datesToDisplay = this.getDatesToDisplay({ toStartDate });
+		const pricesToDisplay = getPricesToDisplay(
+			inventoryData,
+			(this as any).datesToDisplay,
+			currenciesMap,
+		);
+		this.setState({ trimRule: getPricingTrimRule(pricesToDisplay) });
 
 		// Compute is each date sold out or not to avoid computation
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
@@ -310,7 +334,6 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 	};
 
 	getDateBlocks = () => {
-		// @ts-expect-error TS(2339): Property 'currenciesMap' does not exist on type 'R... Remove this comment to see the full error message
 		const { selectedTourDate, inventoryData, currenciesMap } = this.props;
 		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
 		const dateBlocks = [];
@@ -324,10 +347,14 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 				currency,
 			);
 			let priceAsString = 'NA';
-			if (priceTag) {
+			if (priceTag && this.state.trimRule != null) {
 				const { price, currency } = priceTag;
 				const currencyObj = currenciesMap[currency];
-				priceAsString = formatPrice(price, currencyObj, true);
+				priceAsString = getPriceFormatWithTrimRule(
+					price,
+					currencyObj,
+					this.state.trimRule,
+				);
 			}
 			const showMonth = HorizontalTourDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
@@ -469,8 +496,11 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 			tourId,
 			selectedTourDate,
 			inventoryData,
+			currenciesMap,
 		} = this.props;
 		if (!inventoryData) return null;
+		const currencyObj = currenciesMap[inventoryData.currency];
+		const isDesktop = PlatformUtils.isDesktop();
 		return (
 			<TourDateListWrapper
 				ref={node => {
@@ -483,7 +513,18 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 						? this.getMoreDatesButton()
 						: null}
 				</div>
-
+				<Conditional if={isDesktop}>
+					<TextBlock
+						className='block'
+						style={{marginTop: '0.5rem'}}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					>
+						{strings.formatString(
+							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+							`${currencyObj?.code || ''} (${currencyObj?.localSymbol || ''})`,
+						)}
+					</TextBlock>
+				</Conditional>
 				<Conditional if={isCalendarOpen}>
 					<Calendar
 						id={id}

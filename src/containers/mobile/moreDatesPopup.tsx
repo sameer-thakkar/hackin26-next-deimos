@@ -138,7 +138,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				{this.getCalendarHTML()}
 				<div className='bottom-bar'>
 					<LSpan>
-						{strings.formatString(
+						* {strings.formatString(
 							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 							`${currencyName} (${localSymbol})`,
 						)}

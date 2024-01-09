@@ -12,16 +12,12 @@ import { PromoIcon } from 'Assets/svg/promoIcon';
 
 import { formatPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
-import { isAlphabeticString } from 'Utils/stringUtils';
 
-import { CALENDAR_CONSTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Colors, Labels, Constants */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.4rem;
@@ -231,19 +227,17 @@ const Price = styled.div`
 
 interface DateBigProps {
 	dateAsString?: string;
-	cutPrice?: number;
-	price?: number;
+	cutPrice?: string;
+	price?: string;
 	isAvailable?: boolean;
 	isEmpty?: boolean;
 	isMinPrice?: boolean;
-	currency?: any;
 	onClick?: (...args: any[]) => any;
 	isSvgOrSeatMap?: boolean;
 	fullDate?: string;
 	selectedDate?: string;
 	hidePrice?: boolean;
 	highlightSelectedDate?: boolean;
-	currenciesMap?: any;
 }
 
 class DateBig extends React.Component<DateBigProps, {}> {
@@ -257,61 +251,28 @@ class DateBig extends React.Component<DateBigProps, {}> {
 			price,
 			cutPrice,
 			isAvailable,
-			currency,
 			isMinPrice,
 			// @ts-expect-error TS(2339): Property 'isSvgOrSeatmap' does not exist on type '... Remove this comment to see the full error message
 			isSvgOrSeatmap,
-			currenciesMap,
 		} = this.props;
-		const currencyObj = currenciesMap[currency];
 
 		const cutPriceDiv = cutPrice ? (
 			<div className='cut-price-wrapper'>
-				<span className='cut-price'>
-					{formatPrice(cutPrice, currencyObj, true)}
-				</span>
+				<span className='cut-price'>{cutPrice}</span>
 			</div>
 		) : (
 			''
 		);
-
-		const getFadedChars = (price: any) =>
-			price.length === FADED_DATE_PRICE_LEN
-				? price.slice(FADED_DATE_PRICE_LEN - 1, priceLength)
-				: '';
-
-		let priceWithCurrency = '';
-		const priceAsString = price ? String(price) : '';
-		const priceLength = priceAsString.length;
-
-		if (currencyObj) {
-			const { localSymbol } = currencyObj;
-			let space = '';
-			if (isAlphabeticString(localSymbol)) space = ' ';
-			priceWithCurrency = `${localSymbol}${space}${priceAsString}`;
-		}
-
 		return isAvailable ? (
 			<PriceWrapper>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<Price isSvgOrSeatmap={isSvgOrSeatmap}>
 					<span
-						className={`price ${isMinPrice ? 'min-price' : ''} ${
-							priceLength === FADED_DATE_PRICE_LEN &&
-							!isSvgOrSeatmap
-								? 'faded-price'
-								: ''
+						className={`price ${
+							isMinPrice && price ? 'min-price' : ''
 						}`}
-						faded-chars={getFadedChars(priceAsString)}
 					>
-						{priceWithCurrency.length > 6 &&
-						priceLength < FADED_DATE_PRICE_LEN &&
-						!isSvgOrSeatmap
-							? price
-							: priceLength === FADED_DATE_PRICE_LEN &&
-							  !isSvgOrSeatmap
-							? priceAsString.slice(0, FADED_DATE_PRICE_LEN - 1)
-							: formatPrice(price, currencyObj, true)}
+						{price}
 					</span>
 				</Price>
 				{cutPriceDiv}
@@ -376,8 +337,4 @@ class DateBig extends React.Component<DateBigProps, {}> {
 	}
 }
 
-const mapStateToProps = (state: any) => ({
-	currenciesMap: getCurrenciesMap(state),
-});
-
-export default connect(mapStateToProps)(DateBig);
+export default DateBig;

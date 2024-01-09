@@ -61,6 +61,10 @@ const TourDateButtonContainer = styled.div<{
 	}
 
 	.price {
+		min-height: 2rem;
+		@media (max-width: 768px) {
+			min-height: 1.2rem;
+		}
 		&.unavailable {
 			text-transform: capitalize;
 		}

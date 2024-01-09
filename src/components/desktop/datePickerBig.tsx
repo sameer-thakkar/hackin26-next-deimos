@@ -260,16 +260,15 @@ const DatePickerBigElements = ({
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
 			displayCurrency = currency;
-			priceToShow = floorPrice(price);
+			priceToShow = `${currency} ${floorPrice(price)}`;
 			cutPriceToShow =
-				originalPrice > price ? floorPrice(originalPrice) : null;
+				originalPrice > price ? `${currency} ${floorPrice(originalPrice)}` : '';
 		}
 		return (
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
 				price={priceToShow}
-				// @ts-expect-error TS(2322): Type 'number | null | undefined' is not assignable... Remove this comment to see the full error message
 				cutPrice={cutPriceToShow}
 				// @ts-expect-error TS(2322): Type '(() => void) | null' is not assignable to ty... Remove this comment to see the full error message
 				onClick={
@@ -280,7 +279,6 @@ const DatePickerBigElements = ({
 								)
 						: null
 				}
-				currency={displayCurrency}
 				isComparisonTable={isComparisonTable}
 				key={key}
 				isSvgOrSeatmap={true}

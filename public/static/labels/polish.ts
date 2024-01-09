@@ -209,7 +209,7 @@ export const PL = {
 		'Nasz inteligentny system automatycznie wybierze najlepsze miejsca w wybranej przez Ciebie sekcji.',
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Więcej dat',
-		FOOTNOTE: '* Wszystkie ceny są podane w {0}',
+		FOOTNOTE: 'Wszystkie ceny są podane w {0}',
 		WHICH_DAY: 'Który dzień?',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER:

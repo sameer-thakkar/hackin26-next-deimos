@@ -190,7 +190,7 @@ export const ZH_HANT = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '更多日期',
-		FOOTNOTE: '* 所有價格在{0}内',
+		FOOTNOTE: '所有價格在{0}内',
 		WHICH_DAY: '哪天?',
 	},
 	// timeListItem.jsx

@@ -1,8 +1,10 @@
 import { MutableRefObject } from 'react';
 
+import { ICurrency } from 'Constants/currency';
+
 export type seatmapSeatsContainerProps = {
 	selectedSeats?: any[];
-	currency?: string;
+	currency: ICurrency
 	onSeatAdd?: (...args: any[]) => any;
 	invalidBookableFromSelectedSeats?: any;
 	clearSelectedSeats?: (...args: any[]) => any;

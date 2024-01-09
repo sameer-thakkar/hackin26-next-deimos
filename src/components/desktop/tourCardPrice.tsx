@@ -20,11 +20,11 @@ const TourCardPrice = ({ inventory, currency }: Props) => {
 		<div className='tour-card-price-wrapper'>
 			<div className='tour-card-price-details'>
 				<div className='final-price'>
-					{formatPrice(price, currency, true, 6)}
+					{formatPrice(price, currency)}
 				</div>
 				{originalPrice > price ? (
 					<div className='original-price'>
-						{formatPrice(originalPrice, currency, true, 6)}
+						{formatPrice(originalPrice, currency)}
 					</div>
 				) : null}
 			</div>

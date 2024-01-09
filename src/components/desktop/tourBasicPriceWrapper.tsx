@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -7,7 +8,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { CurrencyTeaseSvg } from 'Assets/svg/productPage';
 
-import { formatPrice } from 'Utils/gen';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -107,6 +109,8 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 	const isDiscounted = originalPrice > finalPrice;
 	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
 
+	const language = useSelector(state => getCurrentLanguageCode(state));
+
 	return (
 		<BasicPriceWrapper className={finalPriceClass}>
 			{(otherPricesExist || isDiscounted) && (
@@ -115,7 +119,11 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 						{strings.FROM}
 						{isDiscounted && (
 							<OriginalPriceText>
-								{formatPrice(originalPrice, currency)}
+								{getLocalisedPrice(
+									originalPrice,
+									currency,
+									language,
+								)}
 							</OriginalPriceText>
 						)}
 					</LSpan>
@@ -125,7 +133,7 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 			<PriceDiscountWrapper className={finalPriceClass}>
 				<ListingPrice>
 					<FinalPriceText className={finalPriceClass}>
-						{formatPrice(finalPrice, currency)}
+						{getLocalisedPrice(finalPrice, currency, language)}
 					</FinalPriceText>
 				</ListingPrice>
 				{bestDiscount >= 3 && (

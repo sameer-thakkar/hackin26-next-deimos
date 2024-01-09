@@ -13,6 +13,8 @@ import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
+import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
+import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
@@ -232,6 +234,7 @@ const RegularCalendarForBroadway = ({
 }: any) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
+	const pricingTrimRule = usePricingTrimingRule(inventoryListsMap, currVisibleMonth, nextVisibleMonth, currenciesMap)
 	const isDesktop = PlatformUtils.isDesktop();
 
 	const onMonthChange = (direction: any) => {
@@ -319,21 +322,13 @@ const RegularCalendarForBroadway = ({
 					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 					let displayCurrency,
 						displayPrice,
-						displayCutPrice,
-						isMinPriceDate = false,
-						// @ts-expect-error TS(7034): Variable 'isFaded' implicitly has type 'any' in so... Remove this comment to see the full error message
-						isFaded;
+						isMinPriceDate = false;
 
 					if (priceTag) {
-						const { price, currency, originalPrice } = priceTag;
-						displayCutPrice =
-							originalPrice > price
-								? floorPrice(originalPrice)
-								: null;
+						const { price, currency } = priceTag;
 						displayCurrency = currency;
-						displayPrice = price;
+						displayPrice = getPriceFormatWithTrimRule(price, currenciesMap?.[priceTag.currency], pricingTrimRule)
 						isMinPriceDate = price <= medianPrice;
-						isFaded = String(price).length >= 8 ? true : false;
 					}
 
 					return (
@@ -347,7 +342,6 @@ const RegularCalendarForBroadway = ({
 							medianPrice={medianPrice}
 							unavailableText={''}
 							currency={displayCurrency}
-							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							onClick={() =>
@@ -355,8 +349,6 @@ const RegularCalendarForBroadway = ({
 									fullDateAsString,
 									priceTag,
 									type,
-									// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
-									isFaded,
 									isMinPriceDate,
 								)
 							}
@@ -378,7 +370,7 @@ const RegularCalendarForBroadway = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{strings.formatString(
+					* {strings.formatString(
 						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 						`${currencyName} (${symbol})`,
 					)}

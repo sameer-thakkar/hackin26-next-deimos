@@ -174,21 +174,13 @@ const SevenDaysCalendar = ({
 				const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 				let displayCurrency,
 					displayPrice,
-					displayCutPrice,
-					isMinPriceDate = false,
-					// @ts-expect-error TS(7034): Variable 'isFaded' implicitly has type 'any' in so... Remove this comment to see the full error message
-					isFaded;
+					isMinPriceDate = false;
 
 				if (priceTag) {
-					const { price, currency, originalPrice } = priceTag;
-					displayCutPrice =
-						originalPrice > price
-							? floorPrice(originalPrice)
-							: null;
+					const { price, currency } = priceTag;
 					displayCurrency = currency;
 					displayPrice = price;
 					isMinPriceDate = price <= medianPrice;
-					isFaded = String(price).length >= 8 ? true : false;
 				}
 
 				return (
@@ -203,7 +195,6 @@ const SevenDaysCalendar = ({
 							medianPrice={medianPrice}
 							unavailableText={''}
 							currency={displayCurrency}
-							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							onClick={() =>
@@ -211,8 +202,6 @@ const SevenDaysCalendar = ({
 									fullDateAsString,
 									priceTag,
 									type,
-									// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
-									isFaded,
 									isMinPriceDate,
 								)
 							}
@@ -285,7 +274,7 @@ const SevenDaysCalendar = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{strings.formatString(
+					* {strings.formatString(
 						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 						`${currencyName} (${symbol})`,
 					)}

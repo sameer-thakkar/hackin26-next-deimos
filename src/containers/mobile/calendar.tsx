@@ -13,10 +13,12 @@ import { CalendarNewSvg } from 'Assets/svg/calendar';
 import { InfoIcon } from 'Assets/svg/infoIcon';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
+import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
-import { getProduct } from 'Utils/stateUtils';
+import { getCurrenciesMap, getProduct } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
 /* colors, typographies, constants */
@@ -27,7 +29,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const {
 	CAL_TYPES,
-	FADED_DATE_PRICE_LEN,
 	MONTHS_FIRST_INDEX,
 	MONTHS_LAST_INDEX,
 	TOTAL_WEEK_DAYS,
@@ -287,9 +288,11 @@ const Calendar = ({
 	animateOpening = true,
 	animateClosing = true,
 	highlightSelectedDate = true,
+	currenciesMap
 }: any) => {
-	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(null);
-
+	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(new Map());
+	const inventoryMonths = truncatedInvListsMap.keys()
+	const trimRule = usePricingTrimingRule(truncatedInvListsMap, inventoryMonths.next().value, inventoryMonths.next().value, currenciesMap)
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const toggleBodyOverflow = (overflow: any) => {
@@ -355,7 +358,7 @@ const Calendar = ({
 								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 								`${currencyName} (${symbol})`,
 							)
-							.replace('*', '')}
+						}
 					</span>
 				</span>
 			</StyledFootNote>
@@ -445,28 +448,14 @@ const Calendar = ({
 				const dateAsString = String(new Date(date).getUTCDate());
 				const selectedDateAsString = String(selectedDate);
 				const fullDateAsString = format(date, 'yyyy-mm-dd', true);
-				let displayCurrency,
-					displayPrice,
-					displayCutPrice,
-					isMinPriceDate = false,
-					// @ts-expect-error TS(7034): Variable 'isFaded' implicitly has type 'any' in so... Remove this comment to see the full error message
-					isFaded;
+				let displayPrice,
+					isMinPriceDate = false;
 				const hasDiscount =
 					isLtt && (retailPrice > listingPrice || discountAvailable);
 				if (priceTag) {
-					const { price, currency, originalPrice } = priceTag;
-					displayCutPrice =
-						originalPrice > price
-							? floorPrice(originalPrice)
-							: null;
-
-					displayCurrency = currency;
-					displayPrice = price;
+					const { price, currency } = priceTag;
+					displayPrice = getPriceFormatWithTrimRule(price, currenciesMap[currency], trimRule);
 					isMinPriceDate = price <= medianPrice;
-					isFaded =
-						String(price).length >= FADED_DATE_PRICE_LEN
-							? true
-							: false;
 				}
 
 				const handleDateSelect = () => {
@@ -474,8 +463,6 @@ const Calendar = ({
 						fullDateAsString,
 						priceTag,
 						type,
-						// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
-						isFaded,
 						isMinPriceDate,
 					);
 					afterDateChange?.();
@@ -495,8 +482,6 @@ const Calendar = ({
 							// @ts-expect-error TS(2322): Type 'any' is not assignable to type 'never'.
 							medianPrice={medianPrice}
 							unavailableText={''}
-							currency={displayCurrency}
-							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							onClick={handleDateSelect}
@@ -570,7 +555,6 @@ const Calendar = ({
 			}
 			invListsMap.set(months[0], firstMonthInvs);
 		}
-		// @ts-expect-error TS(2345): Argument of type 'Map<unknown, unknown>' is not as... Remove this comment to see the full error message
 		setTruncatedInvListsMap(invListsMap);
 	}, [inventoryListsMap, type]);
 
@@ -609,6 +593,7 @@ const Calendar = ({
 
 const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.id),
+	currenciesMap: getCurrenciesMap(state),
 });
 
 export default connect(mapStateToProps)(Calendar);

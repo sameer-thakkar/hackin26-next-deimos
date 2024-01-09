@@ -5,6 +5,8 @@ import styled, { css } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
+import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
 import { floorPrice, formatPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
@@ -134,6 +136,13 @@ const DateListCalendar = ({
 	sendCalendarOpenedEvent,
 	currenciesMap,
 }: any) => {
+	const inventoryMonths = inventoryListsMap.keys()
+	const pricingTrimRule = usePricingTrimingRule(
+		inventoryListsMap,
+		inventoryMonths.next().value,
+		inventoryMonths.next().value,
+		currenciesMap,
+	);
 	const getCalendarHTML = () => {
 		const invMonths = [...inventoryListsMap.keys()];
 
@@ -148,7 +157,11 @@ const DateListCalendar = ({
 				const isSelected = fullDateAsString === selectedDate;
 				const cutPrice =
 					originalPrice > price ? floorPrice(originalPrice) : null;
-
+				const priceToDisplay = getPriceFormatWithTrimRule(
+					price,
+					currencyObj,
+					pricingTrimRule,
+				);
 				return (
 					<StyledDate
 						className={classNames({ selected: isSelected })}
@@ -167,16 +180,21 @@ const DateListCalendar = ({
 						<div className='price-wrapper'>
 							{cutPrice && (
 								<span className='original-price'>
-									{formatPrice(cutPrice, currencyObj, true)}
+									{getPriceFormatWithTrimRule(
+										cutPrice,
+										currencyObj,
+										pricingTrimRule,
+									)}
 								</span>
 							)}
 							<span
 								className={classNames({
 									'display-price': true,
-									'min-price': isMinPriceDate,
+									'min-price':
+										isMinPriceDate && priceToDisplay,
 								})}
 							>
-								{formatPrice(price, currencyObj, true)}
+								{priceToDisplay}
 							</span>
 						</div>
 					</StyledDate>

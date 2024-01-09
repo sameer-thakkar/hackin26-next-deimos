@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -20,6 +20,7 @@ import {
 	getSelectedNumberFromMap,
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
@@ -288,7 +289,12 @@ const BookingDetailsBoxComponent = ({
 		const price = getListingPriceFromPriceProfile(
 			selectedTour.priceProfile,
 		);
-		return `${currency.localSymbol}${(numPax * price).toFixed(2)}`;
+
+		return getLocalisedPrice(
+			Number(numPax * price),
+			currency,
+			(Router?.router?.query?.lang || 'en') as string,
+		);
 	};
 	const getSeatVariantName = () =>
 		product.variants.filter(

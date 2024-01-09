@@ -68,6 +68,7 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
+	getCurrenciesMap,
 	getCurrentLanguageCode,
 	getDomainConfig,
 	getHost,
@@ -105,6 +106,7 @@ import {
 	PAGE_TYPE,
 	TIME,
 } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -259,6 +261,7 @@ type SelectScreenProps = {
 	changeBookingDate: any;
 	isOpenDated: any;
 	onFetchCheckoutMetadata: any;
+	currenciesMap: ICurrency[];
 };
 
 const SelectScreen = ({
@@ -280,6 +283,7 @@ const SelectScreen = ({
 	changeBookingDate,
 	isOpenDated,
 	onFetchCheckoutMetadata,
+	currenciesMap,
 }: SelectScreenProps) => {
 	const dispatch = useDispatch();
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
@@ -333,7 +337,7 @@ const SelectScreen = ({
 			id &&
 			getBooking(state, GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id),
 	);
-
+	const currencyCode = product.listingPrice?.currencyCode;
 	useEffect(() => {
 		if (isOpenDated) {
 			const checkoutMetadataRequestObject =
@@ -857,17 +861,28 @@ const SelectScreen = ({
 					)}
 
 					<Conditional if={!isOpenDated}>
-						<TextBlock
-							as='h2'
-							color={colors.GREY_DS.G2}
-							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
-						>
-							{isSingleTime && isSingleDate
-								? strings.VP_TITLE_DATE
-								: strings.VP_TITLE_SELECT_DATE}
-						</TextBlock>
-
+						<div>
+							<TextBlock
+								as='h2'
+								color={colors.GREY_DS.G2}
+								className='block'
+								style={{ marginBottom: '0.5rem' }}
+								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+							>
+								{isSingleTime && isSingleDate
+									? strings.VP_TITLE_DATE
+									: strings.VP_TITLE_SELECT_DATE}
+							</TextBlock>
+							<TextBlock
+								className='block'
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							>
+								{strings.formatString(
+									strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+									`${currencyCode} (${currenciesMap[currencyCode]?.localSymbol})`,
+								)}
+							</TextBlock>
+						</div>
 						{/* @ts-expect-error TS(2739): Type '{ inventoryData: any; id: string | undefined... Remove this comment to see the full error message */}
 						<DateListWrapper
 							inventoryData={inventoryData}
@@ -1020,6 +1035,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const hsid = getSandboxID(state);
 	const host = getHost(state);
 	const domainConfig = getDomainConfig(state);
+	const currenciesMap = getCurrenciesMap(state);
 
 	return {
 		id,
@@ -1034,6 +1050,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		hsid,
 		domainConfig,
 		host,
+		currenciesMap,
 	};
 };
 

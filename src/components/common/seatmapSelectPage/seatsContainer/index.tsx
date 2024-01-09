@@ -12,7 +12,8 @@ import {
 import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
 
 import { trackEvent } from 'Utils/analytics';
-import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
+import { getTotalPriceForAllSeats } from 'Utils/bookingUtils';
+import { formatPrice } from 'Utils/gen';
 import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -115,7 +116,7 @@ const SeatmapSeatsContainer = ({
 		return orderedSeatSelection
 			.map((seat: any, _index: any) => {
 				const seatCopy = Object.assign({}, seat);
-				seatCopy.priceWithCurrency = `${currency}${seat.price}`;
+				seatCopy.priceWithCurrency = formatPrice(seat.price, currency);
 				return seatCopy;
 			})
 			.map((seat: any, _index: any) => {
@@ -127,10 +128,11 @@ const SeatmapSeatsContainer = ({
 					color,
 					description,
 				} = seat;
-				const { totalPrice, scratchPrice } = getTotalPriceWithCurrency(
+				const { totalPrice, scratchPrice } = getTotalPriceForAllSeats(
 					[seat],
 					currency,
 				);
+
 				const onSeatDelete = (identity: any) => {
 					onSeatRemoved(identity);
 				};

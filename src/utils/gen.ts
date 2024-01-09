@@ -12,17 +12,14 @@ import {
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
-	TRAILING_CURRENCY_SYMBOLS_LANGS,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
+import { getLocalisedPrice, isValidPrice } from './currencyUtils';
 import { clear, read, write } from './localStorageUtils';
-import {
-	isAlphabeticString,
-	replaceDotByComma,
-	stripUnnecessaryDecimals,
-} from './stringUtils';
+import { replaceDotByComma, stripUnnecessaryDecimals } from './stringUtils';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {
@@ -49,43 +46,16 @@ export const getProfileText = (ageFrom: any, ageTo: any) => {
 	return strings.CP_ANY_AGE;
 };
 
-/**
- * Formats the price with currency symbol and its precision
- * @param {number} price: Price Value as a Number
- * @param {object} currency: Currency object with localSymbol and precision
- * @param truncate: Boolean value which governs whether the resulting price is truncated or not
- * @param truncateAfter: Integer that specifies the minimum digits a number should be for it to be truncated (truncate parameter should be true)
- */
 export const formatPrice = (
-	price: any,
-	currency: any,
-	truncate = false,
-	truncateAfter = 3,
+	price: number | null | undefined,
+	currency: ICurrency,
 ) => {
-	if (!currency) return '';
-
-	const { localSymbol } = currency;
-	let space = '';
-	if (isAlphabeticString(localSymbol)) space = ' ';
-
-	// check to show currency before / after the amount
 	const lang = Router?.router?.query?.lang || 'en';
-	const showCurrencySymbolAfterAmount =
-		// @ts-expect-error TS(2345): Argument of type 'string | string[]' is not assign... Remove this comment to see the full error message
-		TRAILING_CURRENCY_SYMBOLS_LANGS.includes(lang);
 
-	const leadingSymbol = showCurrencySymbolAfterAmount ? '' : localSymbol;
-	const trailingSymbol = showCurrencySymbolAfterAmount
-		? ` ${localSymbol}`
-		: '';
-
-	return `${leadingSymbol}${space}${formatPriceValue(
-		price,
-		currency,
-		truncate,
-		truncateAfter,
-		lang,
-	)}${trailingSymbol}`;
+	if (isValidPrice(price)) {
+		return getLocalisedPrice(price as number, currency, lang as string);
+	}
+	return '';
 };
 
 export const convertibleFormatPrice = (user: any) => {

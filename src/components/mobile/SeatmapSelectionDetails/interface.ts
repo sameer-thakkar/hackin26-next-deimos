@@ -1,7 +1,9 @@
+import { ICurrency } from "Constants/currency";
+
 export type seatmapSeatsColumnProps = {
 	inventoryMap?: any;
 	selectedSeats?: any[];
-	currency?: string;
+	currency: ICurrency;
 	onSeatRemoved?: (...args: any[]) => any;
 	onNextClick?: (...args: any[]) => any;
 	onSeatAdd?: (...args: any[]) => any;

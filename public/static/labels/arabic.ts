@@ -230,7 +230,7 @@ export const AR = {
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'مزيد من التواريخ',
-		FOOTNOTE: '* جميع الأسعار بعملة {0}',
+		FOOTNOTE: 'جميع الأسعار بعملة {0}',
 		WHICH_DAY: 'أي يوم؟',
 	},
 	TIMELIST_TIMEZONE_DISCLAIMER: '*وقت البدء بتوقيت',
