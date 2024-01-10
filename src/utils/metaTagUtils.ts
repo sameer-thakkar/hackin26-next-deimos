@@ -19,6 +19,7 @@ import {
 
 import {
 	FILTER_VIEW_PAGE_TYPE,
+	OPENGRAPH_VIDEO_URL,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { ORGANIZATION, WEBSITE } from 'Constants/schema';
@@ -289,17 +290,24 @@ export const getTwitterCardAndOGImageMetaTags = ({
 	url,
 }: any) => {
 	return [
-		`<meta property="twitter:image" content="${imageData.imageUrl}"/>`,
-		`<meta property="twitter:card" content="summary_large_image"/>`,
-		`<meta property="twitter:title" content="${title ?? 'Headout'}"/>`,
-		`<meta property="twitter:site" content="@headout"/>`,
-		`<meta property="og:image:type" content="${url}"/>`,
-		`<meta property="og:image:url" content="${imageData.imageUrl}"/>`,
-		`<meta property="og:image:secure_url" content="${imageData.imageUrl}"/>`,
+		'<meta property="og:type" content="website">',
+		`<meta property="og:title" content="${title ?? 'Headout'}"/>`,
+		`<meta property="og:url" content="${url}">`,
+		'<meta property="og:video:type" content="video/mp4">',
+		`<meta property="og:video" content="${OPENGRAPH_VIDEO_URL}">`,
+		`<meta property="og:video:url" content="${OPENGRAPH_VIDEO_URL}">`,
+		`<meta property="og:video:secure_url" content="${OPENGRAPH_VIDEO_URL}">`,
+		`<meta property="og:image" content="${imageData.imageUrl}"/>`,
+		`<meta property="og:image:alt" content="${title}"/>`,
 		`<meta property="og:image:width" content="${imageData.width}"/>`,
 		`<meta property="og:image:height" content="${imageData.height}"/>`,
-		`<meta property="og:image:alt" content="${title}"/>`,
-		`<meta property="og:image" content="${imageData.imageUrl}"/>`,
+		`<meta property="og:image:url" content="${imageData.imageUrl}"/>`,
+		`<meta property="og:image:secure_url" content="${imageData.imageUrl}"/>`,
+		'<meta property="twitter:card" content="summary_large_image"/>',
+		`<meta property="twitter:image" content="${imageData.imageUrl}"/>`,
+		`<meta property="twitter:title" content="${title ?? 'Headout'}"/>`,
+		'<meta property="twitter:site" content="@headout"/>',
+		`<meta property="twitter:url" content="${url}">`,
 	];
 };
 

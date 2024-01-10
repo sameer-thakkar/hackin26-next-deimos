@@ -304,6 +304,9 @@ export const FINGERPRINT_PUBLIC_API_KEY = 'FKrnFQBPaWEB22nmjlmq';
 
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
+export const OPENGRAPH_VIDEO_URL =
+	'https://cdn-imgix-open.headout.com/V2+Headout+GIF+with+Logo.mp4';
+
 export const BANNER_HOMEPAGE = {
 	imageUrl:
 		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop.png',
