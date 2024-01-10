@@ -732,6 +732,8 @@ export const getDesktopFlowStage = (
 		) {
 			flowStage = isExternalSeatmapProduct(product)
 				? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
+				: flowType === BOOKING_FLOW_TYPE.SVG
+				? BOOKING_FLOW_STAGE.SVG_VARIANT
 				: `${flowType.toLowerCase()}-${flowStage}`;
 		}
 	}

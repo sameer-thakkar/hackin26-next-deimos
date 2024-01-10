@@ -71,12 +71,7 @@ const CheckoutScreenDesktop = dynamic(
 		loading: PageLoader,
 	},
 );
-const SvgSelectScreenDesktop = dynamic(
-	() => import('Containers/desktop/svgSelectScreen'),
-	{
-		loading: PageLoader,
-	},
-);
+
 const SvgTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgTourScreen'),
 	{
@@ -402,7 +397,7 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SVG_SELECT:
 			return isDesktop ? (
-				<SvgSelectScreenDesktop />
+				<SvgTourScreenDesktop />
 			) : (
 				<SvgSelectScreenMobile />
 			);
