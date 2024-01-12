@@ -2490,7 +2490,9 @@ export const HARDCODED_BILINKS = {
 		'JTdCJTIydCUyMiUzQSUyMkV4dHJhJTIwMTUlMjUlMjBPZmYlMjBvbiUyMFlvdXIlMjBGaXJzdCUyMFB1cmNoYXNlJTIwb2YlMjBWaWV3JTIwQXQlMjBUaGUlMjBQYWxtJTIwVGlja2V0cyUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBjb2RlJTIwRlJFU0gxNSUyMHVwb24lMjBjaGVja291dC4lMjBIdXJyeSUyQyUyMGxpbWl0ZWQlMjB0aW1lJTIwb2ZmZXIlMjBvbmx5LiUyMiUyQyUyMmMlMjIlM0ElMjJGUkVTSDE1JTIyJTJDJTIydHlwZSUyMiUzQSUyMlBST01PX01BTlVBTCUyMiUyQyUyMndpbGRDYXJkJTIyJTNBJTIyREFJTFklMjIlN0Q%3D',
 };
 
-export const BROADWAY_SEAT_SELECTION_VISUALIZATION = [507, 508];
+export const BROADWAY_SEAT_SELECTION_VISUALIZATION = [
+	507, 508, 519, 10017, 11845, 730, 1293, 24533, 17676, 19636, 512,
+];
 
 export const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
 
@@ -2519,3 +2521,12 @@ export const CTA_TYPE = {
 export const SHORTER_CACHE_AGE = 10;
 
 export const LOCALHOST = 'http://localhost:4000';
+
+export enum broadwaySectionNames {
+	ORCH = 'orchestra',
+	FMEZ = 'frontmezzanine',
+	RMEZ = 'rearmezzanine',
+	MEZ = 'mezzanine',
+	BALC = 'balcony',
+	DRESS = 'dresscircle',
+}

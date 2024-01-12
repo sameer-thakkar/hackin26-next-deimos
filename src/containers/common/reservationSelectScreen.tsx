@@ -1,4 +1,4 @@
-import { createRef, useEffect, useMemo, useRef, useState } from 'react';
+import { createRef, useEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -47,7 +47,6 @@ import {
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { smoothScroll } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
@@ -75,7 +74,6 @@ import {
 	RESERVATION_SESSION_STORAGE_KEY,
 	RIV_CHAIR_ANIMATION,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -273,7 +271,6 @@ const BroadwaySelectPage = ({
 	isPriceFetchInProgress,
 	domainConfig,
 	isDesktop,
-	hsid,
 }: any) => {
 	const router = useRouter();
 	const {
@@ -320,15 +317,8 @@ const BroadwaySelectPage = ({
 	const seatmapSelectorRef = createRef();
 	const flowType = ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 	const mbName = domainConfig.name === 'Headout' ? null : domainConfig.name;
-	const showSeatmap = useMemo(
-		() =>
-			BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id)) &&
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
-				hsid,
-				true,
-			) === VARIANTS.TREATMENT,
-		[hsid, id, isDesktop],
+	const showSeatmap = BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(
+		parseInt(id),
 	);
 
 	if (!pageViewed) {
@@ -417,12 +407,6 @@ const BroadwaySelectPage = ({
 			eventName: 'Select Page CTA Clicked',
 			Label: 'Confirm',
 		});
-		if (BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id))) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVATION_SEATMAP,
-				hsid,
-			);
-		}
 		setDisplayModal(prevModal => {
 			prevModal !== false &&
 				trackEvent({

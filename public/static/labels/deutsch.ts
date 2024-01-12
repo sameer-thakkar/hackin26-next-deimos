@@ -2041,7 +2041,8 @@ export const DE = {
 		SOLDOUT_TEXT:
 			'Der gewählte Bereich ist ausverkauft. Zum Fortfahren wählen Sie bitte ein anderes Datum oder einen anderen Bereich. ',
 		SOLDOUT_CTA_TEXT: 'Okay',
-		LOADER_HEADING: 'Die besten Plätze werden ausgewählt!',
+		LOADER_HEADING:
+			'Einen kleinen Moment bitte,<br/>wir suchen die besten Plätze für Sie!',
 		LOADER_TEXT: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	},
 	SELECT_GUESTS: 'Gäste auswählen',

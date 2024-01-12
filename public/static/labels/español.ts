@@ -2084,7 +2084,7 @@ export const ES = {
 		SOLDOUT_TEXT:
 			'No quedan asientos disponibles en esta sección. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',
 		SOLDOUT_CTA_TEXT: 'Vale',
-		LOADER_HEADING: 'Seleccionando los mejores asientos.',
+		LOADER_HEADING: `Estamos buscando los mejores asientos para ti, ¡enseguida volvemos!`,
 		LOADER_TEXT: 'No cierres ni actualices esta página.',
 	},
 	SELECT_GUESTS: 'Seleccionar participantes',

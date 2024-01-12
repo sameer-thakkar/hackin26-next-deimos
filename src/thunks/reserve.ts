@@ -88,11 +88,12 @@ export const fetchReserveSessionKey =
 						message: ERROR_MESSAGES.USER_ABORTED,
 					};
 				}
-				notify.show(
-					strings.EXTERNAL_SEATMAP.RESERVATION_FAILED,
-					'error',
-					3000,
-				);
+				if (isExternalSeatmap)
+					notify.show(
+						strings.EXTERNAL_SEATMAP.RESERVATION_FAILED,
+						'error',
+						3000,
+					);
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				return null;

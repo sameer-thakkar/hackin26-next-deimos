@@ -683,3 +683,13 @@ export function getRandomNumberBetween(from: number, to: number): number {
 	}
 	return result;
 }
+
+export const isSubstring = (
+	str: string,
+	substr: string,
+	caseInsensitive: boolean,
+) => {
+	if (caseInsensitive)
+		return str?.toUpperCase()?.search(substr?.toUpperCase()) !== -1;
+	return str?.search(substr) !== -1;
+};

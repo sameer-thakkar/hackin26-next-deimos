@@ -20,7 +20,7 @@ const LoaderModalWrapper = styled.div<{ $fadeout: boolean }>`
 			opacity: 0;
 		}
 	}
-	padding: 4rem;
+	padding: 6rem;
 	animation: name duration timing-function delay iteration-count direction
 		fill-mode;
 	& > * {
@@ -47,13 +47,10 @@ const LoaderTextWrapper = styled.div<{ isDesktop: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: ${({ isDesktop }) => (isDesktop ? '0.4rem' : '0.8rem')};
 		color: ${COLORS.GRAY.G2};
-		white-space: nowrap;
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin-bottom: ${({ isDesktop }) => (isDesktop ? '2.5rem' : '2rem')};
 		color: ${COLORS.GRAY.G2};
-		white-space: nowrap;
 	}
 `;
 
@@ -191,7 +188,11 @@ export const ReservationLoaderModal = ({
 				/>
 			</ProgressBarWrapper>
 			<LoaderTextWrapper isDesktop={isDesktop}>
-				<h3>{strings.BROADWAY_SELECT.LOADER_HEADING}</h3>
+				<h3
+					dangerouslySetInnerHTML={{
+						__html: strings.BROADWAY_SELECT.LOADER_HEADING,
+					}}
+				/>
 				<p>{strings.BROADWAY_SELECT.LOADER_TEXT}</p>
 			</LoaderTextWrapper>
 		</LoaderModalWrapper>

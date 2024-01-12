@@ -137,7 +137,7 @@ describe('TourWrapperSection', () => {
 		).not.toBeInTheDocument();
 	});
 
-	it('should render next if only one tour is availble', () => {
+	it('should render next if only one tour is available', () => {
 		(store as any).get.mockReturnValue(null);
 
 		const onClosestAvailableClick = jest.fn();

@@ -2048,7 +2048,8 @@ export const PT = {
 		SOLDOUT_TEXT:
 			'A seção escolhida está esgotada, selecione outra data ou seção para continuar. ',
 		SOLDOUT_CTA_TEXT: 'Ok',
-		LOADER_HEADING: 'Escolhendo os melhores assentos!',
+		LOADER_HEADING:
+			'Aguarde um pouquinho, estamos buscando os melhores assentos para você!',
 		LOADER_TEXT: 'Por favor, não feche nem atualize esta página.',
 	},
 	SELECT_GUESTS: 'Selecionar participantes',

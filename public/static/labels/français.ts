@@ -2072,7 +2072,8 @@ export const FR = {
 		SOLDOUT_TEXT:
 			'La section que vous avez choisie est complète, veuillez sélectionner une autre date ou une autre section et continuer. ',
 		SOLDOUT_CTA_TEXT: 'OK',
-		LOADER_HEADING: 'Nous choisissons les meilleures places !',
+		LOADER_HEADING:
+			'Un petit instant, nous vous trouvons les meilleurs sièges de la salle.',
 		LOADER_TEXT: 'Veuillez ne pas fermer ou actualiser cette page.',
 	},
 	SELECT_GUESTS: 'Sélectionner les participants',

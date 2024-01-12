@@ -29,6 +29,7 @@ import {
 	getDefaultPaxType,
 	mapBroadwayInboundSectionColors,
 	mapBroadwayInboundSectionName,
+	mapBroadwayInboundSectionToDisplayName,
 } from 'Utils/bookingFlowUtils';
 import {
 	getSelectedNumberFromMap,
@@ -164,7 +165,9 @@ const ReservationModal = ({
 							</div>
 							<div className='section-name'>
 								{sectionName &&
-									capitalizeOnlyFirstLetter(sectionName)}
+									mapBroadwayInboundSectionToDisplayName(
+										sectionName,
+									)}
 							</div>
 						</TicketHeader>
 						<TicketBody

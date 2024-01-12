@@ -351,7 +351,7 @@ class BookingFlowData extends React.Component<
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
 				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
-				'Seat Section': isBroadway ? variant?.[0]?.name : undefined,
+				'Seat Section': isBroadway ? variant?.name : undefined,
 				'Section Price': isBroadway ? price : undefined,
 				'Seats Left': isBroadway
 					? selectedInventory.paxAvailability[0].remaining

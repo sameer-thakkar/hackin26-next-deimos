@@ -2070,7 +2070,8 @@ export const IT = {
 		SOLDOUT_TEXT:
 			"I posti selezionati sono esauriti, seleziona un'altra data o sezione e procedi.",
 		SOLDOUT_CTA_TEXT: 'OK',
-		LOADER_HEADING: 'Selezione dei posti migliori!',
+		LOADER_HEADING:
+			'Stiamo cercando i posti migliori per te, ci siamo quasi!',
 		LOADER_TEXT: 'Non chiudere o aggiornare questa pagina.',
 	},
 	SELECT_GUESTS: 'Seleziona ospiti',

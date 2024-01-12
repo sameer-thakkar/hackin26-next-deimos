@@ -1649,7 +1649,7 @@ export const EN = {
 		YOUR_SEATS: 'Your Seats',
 		RELEASE_SEATS_CONFIRMATION_HEADING: 'Release Seats?',
 		RELEASE_SEATS_CONFIRMATION_TEXT:
-			'Modifying your order will release the seats you are currently holding. These seats will be made availble to other customers.',
+			'Modifying your order will release the seats you are currently holding. These seats will be made available to other customers.',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Release',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Keep',
 		TIMEOUT_HEADING: "Time's Up!",
@@ -1660,7 +1660,8 @@ export const EN = {
 		SOLDOUT_TEXT:
 			'Your selected section is sold out, please select a different date or section and proceed. ',
 		SOLDOUT_CTA_TEXT: 'Okay',
-		LOADER_HEADING: 'Selecting the best seats!',
+		LOADER_HEADING:
+			"We're finding the best seats in the house for you, hold tight!",
 		LOADER_TEXT: 'Please do not close or refresh this page.',
 	},
 	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',

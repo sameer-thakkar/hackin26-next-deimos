@@ -2031,7 +2031,8 @@ export const NL = {
 		SOLDOUT_TEXT:
 			'Het gekozen gebied is uitverkocht. Kies een andere datum of een ander gebied om verder te gaan. ',
 		SOLDOUT_CTA_TEXT: 'Oké',
-		LOADER_HEADING: 'De beste plaatsen worden geselecteerd!',
+		LOADER_HEADING:
+			'Een ogenblik geduld alstublieft, we zoeken de beste plaatsen voor je!',
 		LOADER_TEXT: 'Sluit of herlaad deze pagina niet',
 	},
 	SELECT_GUESTS: 'Kies deelnemers',

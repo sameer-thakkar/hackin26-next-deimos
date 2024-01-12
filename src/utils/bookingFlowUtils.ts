@@ -22,7 +22,13 @@ import {
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { flatten, fromEntries, isNonEmptyObject, takeOutKeys } from 'Utils/gen';
+import {
+	flatten,
+	fromEntries,
+	isNonEmptyObject,
+	isSubstring,
+	takeOutKeys,
+} from 'Utils/gen';
 import { read, removeFromCache } from 'Utils/localStorageUtils';
 import {
 	getAvailableInventory,
@@ -63,6 +69,7 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	BROADWAY_MAX_PAX,
+	broadwaySectionNames,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	COOKIE,
 	DEVICE_TYPE,
@@ -1829,33 +1836,19 @@ export async function fetchExternalSeatmap(
 }
 
 export const mapBroadwayInboundSectionName = (section: string) => {
-	switch (section) {
-		case 'ORCH':
-		case 'ORCHC':
-		case 'ORCHO':
-			return 'orchestra';
-		case 'MEZZ':
-		case 'MEZC':
-		case 'MEZO':
-		case 'MEZZC':
-		case 'MEZZO':
-		case 'FMEZ':
-		case 'FMEZC':
-		case 'FMEZO':
-		case 'FMEZZ':
-		case 'FMEZZC':
-		case 'FMEZZO':
-		case 'RMEZ':
-		case 'RMEZC':
-		case 'RMEZO':
-		case 'RMEZZ':
-		case 'RMEZZC':
-		case 'RMEZZO':
-			return 'mezzanine';
-		case 'BALC':
-		case 'BALCC':
-		case 'BALCO':
-			return 'balcony';
+	switch (true) {
+		case isSubstring(section, 'ORCH', true):
+			return broadwaySectionNames.ORCH;
+		case isSubstring(section, 'FMEZ', true):
+			return broadwaySectionNames.FMEZ;
+		case isSubstring(section, 'RMEZ', true):
+			return broadwaySectionNames.RMEZ;
+		case isSubstring(section, 'MEZ', true):
+			return broadwaySectionNames.MEZ;
+		case isSubstring(section, 'BALC', true):
+			return broadwaySectionNames.BALC;
+		case isSubstring(section, 'DRESS', true):
+			return broadwaySectionNames.DRESS;
 		default:
 			trackEvent({ eventName: 'Broadway missing section code', section });
 			return '';
@@ -1864,12 +1857,35 @@ export const mapBroadwayInboundSectionName = (section: string) => {
 
 export const mapBroadwayInboundSectionColors = (section: string) => {
 	switch (section) {
-		case 'orchestra':
+		case broadwaySectionNames.ORCH:
 			return '#bd005b';
-		case 'mezzanine':
+		case broadwaySectionNames.DRESS:
+			return '#0F43BD';
+		case broadwaySectionNames.FMEZ:
+		case broadwaySectionNames.RMEZ:
+		case broadwaySectionNames.MEZ:
 			return '#a83f0b';
-		case 'balcony':
+		case broadwaySectionNames.BALC:
 			return '#f48c57';
+		default:
+			return '';
+	}
+};
+
+export const mapBroadwayInboundSectionToDisplayName = (section: string) => {
+	switch (section) {
+		case broadwaySectionNames.ORCH:
+			return 'Orchestra';
+		case broadwaySectionNames.DRESS:
+			return 'Dress Circle';
+		case broadwaySectionNames.FMEZ:
+			return 'Front Mezzanine';
+		case broadwaySectionNames.RMEZ:
+			return 'Rear Mezzanine';
+		case broadwaySectionNames.MEZ:
+			return 'Mezzanine';
+		case broadwaySectionNames.BALC:
+			return 'Balcony';
 		default:
 			return '';
 	}
