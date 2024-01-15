@@ -1004,8 +1004,12 @@ export const hasValidTime = (pricing: any, date: any, time: any) => {
 export const validateTimeSelection = (pricing: any, date: any, time: any) =>
 	hasValidTime(pricing, date, time) ? time : null;
 
-// @ts-expect-error TS(7006): Parameter 'pricing' implicitly has an 'any' type.
-export const hasValidTourTime = (pricing, date, time, tourId) => {
+export const hasValidTourTime = (
+	pricing: any,
+	date: any,
+	time: any,
+	tourId: any,
+) => {
 	const { inventoryMapByTourDate } = pricing;
 	return (
 		inventoryMapByTourDate?.[Number(tourId)]?.[date]?.some(

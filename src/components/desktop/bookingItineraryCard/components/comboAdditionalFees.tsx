@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -9,9 +10,11 @@ import { Info } from 'Assets/svg/checkout/Info';
 
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
+import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -19,8 +22,6 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { PriceDetail } from './PriceDetail';
-import { useSelector } from 'react-redux';
-import { getCurrenciesMap } from 'Utils/stateUtils';
 
 const Row = styled.div`
 	display: flex;
@@ -75,14 +76,12 @@ export const ComboAdditionalFees = ({
 	isMobile = false,
 }: {
 	totalFees: number;
-	currency: string;
+	currency: ICurrency;
 	tourFeesList: Array<Record<string, any>>;
 	pricing: any;
 	isMobile?: boolean;
 }) => {
 	const isDesktop = !isMobile;
-
-	const currenciesMap = useSelector((state) => getCurrenciesMap(state))
 
 	const tooltipHtml = (
 		<>
@@ -104,7 +103,7 @@ export const ComboAdditionalFees = ({
 										limit: 25,
 									}),
 								)}
-								price={formatPrice(extraChargesValue, currenciesMap[currency])}
+								price={formatPrice(extraChargesValue, currency)}
 								isMobile={isMobile}
 							/>
 						</Conditional>
@@ -135,7 +134,7 @@ export const ComboAdditionalFees = ({
 				</FeeText>
 			</PriceBreakupItemTooltip>
 			<FeeValue $isDesktop={isDesktop}>
-				{formatPrice(totalFees, currenciesMap[currency])}
+				{formatPrice(totalFees, currency)}
 			</FeeValue>
 		</Row>
 	);

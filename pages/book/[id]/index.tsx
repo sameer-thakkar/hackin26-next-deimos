@@ -449,7 +449,63 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				}),
 			),
 		]);
+
 		pricing = getPricing(store.getState(), id);
+
+		if (isCombo) {
+			const { inventoryMapByTourDate, sortedInventoryDates, tourIds } =
+				pricing;
+			const tourFirstAvailabilityDateMap =
+				getFirstAvailableDateForAllTours(store.getState());
+
+			await Promise.all([
+				...tourIds.map((tourId: any) => {
+					const tourDateFromUrl = getTourDateFromUrl(
+						location,
+						tourId,
+					);
+					const tourMinInventoryData = getCalendarInventories(
+						store.getState(),
+						id,
+						tourId,
+					);
+					const isValidTourDateInUrl = hasValidTourDate(
+						tourMinInventoryData,
+						tourDateFromUrl,
+					);
+					const selectedDate = isValidTourDateInUrl
+						? tourDateFromUrl
+						: tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store if no date selected.
+					const dateRange = getDateWeekRange({
+						selectedDate,
+						sortedInventoryDates,
+					});
+					const dateInventoryMap = inventoryMapByTourDate?.[tourId];
+					const isTourInventoryEmpty =
+						Object.keys(dateInventoryMap ?? {})?.length === 0;
+					const isSelectedDateTourInventoryEmpty =
+						isValidTourDateInUrl &&
+						// @ts-expect-error TS(2538): Type '(string | null)[]' cannot be used as an inde... Remove this comment to see the full error message
+						!inventoryMapByTourDate?.[tourId]?.[tourDateFromUrl]
+							?.length;
+
+					if (
+						isTourInventoryEmpty ||
+						isSelectedDateTourInventoryEmpty
+					) {
+						return store.dispatch(
+							fetchPricingForRange({
+								productId: id,
+								variantId: variantFromUrl as string,
+								lang: lang,
+								selectedDate,
+								...dateRange,
+							}),
+						);
+					}
+				}),
+			]);
+		}
 	}
 
 	if (!isServer && !product) {
@@ -669,16 +725,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		let comboSubstep = COMBO_SUBSTEP.DATE_TIME;
 		let isEditFlow = false;
 
-		/**
-		 * Combo Handler for Edge Case where start date of two (or more) tourIds part of combo
-		 * are weeks/months apart (since we only fetch 1st week initially, if other tids are not
-		 * within that range, there wont be any inventory for other tourIds)
-		 * Or When landing directly with weeks apart dates selected for each tour.
-		 */
 		const tourFirstAvailabilityDateMap = getFirstAvailableDateForAllTours(
 			store.getState(),
 		);
-		const { inventoryMapByTourDate, sortedInventoryDates } = pricing;
 
 		// For combo's date and time is selected at client side and is not always available in url
 		// hence setCheckoutPageInfo cannot be directly used
@@ -708,48 +757,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			requestArray: checkoutMetaData,
 		};
 
-		await Promise.all([
-			...tourIds.map((tourId: any) => {
-				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
-				const tourMinInventoryData = getCalendarInventories(
-					store.getState(),
-					id,
-					tourId,
-				);
-				const isValidTourDateInUrl = hasValidTourDate(
-					tourMinInventoryData,
-					tourDateFromUrl,
-				);
-				const selectedDate = isValidTourDateInUrl
-					? tourDateFromUrl
-					: tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store if no date selected.
-				const dateRange = getDateWeekRange({
-					selectedDate,
-					sortedInventoryDates,
-				});
-
-				const dateInventoryMap = inventoryMapByTourDate?.[tourId];
-				const isTourInventoryEmpty =
-					Object.keys(dateInventoryMap ?? {})?.length === 0;
-				const isSelectedDateTourInventoryEmpty =
-					isValidTourDateInUrl &&
-					// @ts-expect-error TS(2538): Type '(string | null)[]' cannot be used as an inde... Remove this comment to see the full error message
-					!inventoryMapByTourDate?.[tourId]?.[tourDateFromUrl]
-						?.length;
-				if (isTourInventoryEmpty || isSelectedDateTourInventoryEmpty) {
-					return store.dispatch(
-						fetchPricingForRange({
-							productId: id,
-							variantId: variantFromUrl as string,
-							lang: lang,
-							selectedDate,
-							...dateRange,
-						}),
-					);
-				}
-			}),
-			store.dispatch(fetchCheckoutMetadata(metaDatarequest)),
-		]);
+		await store.dispatch(fetchCheckoutMetadata(metaDatarequest));
 
 		tourIds.forEach((tourId: any, index: any) => {
 			let tourSelectionQuery = {};
