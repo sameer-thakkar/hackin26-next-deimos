@@ -306,11 +306,9 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 			dateBlocks.push(
 				isComparisonTable ? (
 					<DateBlock
-						// @ts-expect-error TS(2322): Type '{ id: any; key: any; dateObj: Dayjs; isAvail... Remove this comment to see the full error message
 						id={dateStr}
 						key={dateStr}
 						dateObj={dayjs(dateStr)}
-						isAvailable={Boolean(inventory)}
 						isSoldOut={isSoldOut}
 						priceAsString={priceAsString}
 						onClick={() => this.goToBookingFlow(dateStr)}

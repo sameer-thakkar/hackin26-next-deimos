@@ -9,7 +9,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const DateBlockContainer = styled.div`
+const DateBlockContainer = styled.div<{ $soldOut: boolean }>`
 	display: flex;
 	flex-direction: column;
 	height: 7.4em;
@@ -21,15 +21,21 @@ const DateBlockContainer = styled.div`
 
 	&:focus-visible,
 	&:hover {
-		background-color: ${colors.PURPS_LEVEL[10]};
+		${({ $soldOut }) =>
+			$soldOut
+				? `
+			cursor: initial;
+			background-color: ${colors.GREY_DS.G8};`
+				: `
+			background-color: ${colors.PURPS_LEVEL['10']};
 
-		.text {
-			color: ${colors.PURPS};
-		}
+			.text, .date {
+				color: ${colors.PURPS};
+			}`}
 	}
 `;
 
-const ElementSection = styled.div`
+const ElementSection = styled.div<{ $soldOut?: boolean }>`
 	width: 5.2em;
 	display: flex;
 	justify-content: center;
@@ -49,12 +55,9 @@ const ElementSection = styled.div`
 	}
 
 	.date {
-		color: ${colors.GREY['44']};
+		color: ${({ $soldOut }) =>
+			$soldOut ? colors.GREY['66'] : colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-
-		&:hover {
-			color: ${colors.PURPS};
-		}
 	}
 
 	.price {
@@ -68,26 +71,38 @@ const ElementSection = styled.div`
 	}
 `;
 
-type Props = {};
+type Props = {
+	id: any;
+	dateObj: any;
+	priceAsString: string | undefined;
+	onClick: () => void;
+	isSoldOut: boolean;
+};
 
 const DateBlock = (props: Props) => {
-	// @ts-expect-error TS(2339): Property 'dateObj' does not exist on type 'Props'.
-	const { dateObj, priceAsString, onClick } = props;
+	const { dateObj, priceAsString, onClick, isSoldOut } = props;
 	const dayName = dateObj.format('ddd').replace('.', '');
 	const dateNumber = dateObj.format('D');
 	const month = dateObj.format('MMM');
 	return (
-		<DateBlockContainer onClick={onClick} role={'button'} tabIndex={0}>
+		<DateBlockContainer
+			onClick={!isSoldOut ? onClick : undefined}
+			role={'button'}
+			tabIndex={0}
+			$soldOut={isSoldOut}
+		>
 			<ElementSection>
 				<LSpan className={'text day-name'}>{dayName}</LSpan>
 			</ElementSection>
-			<ElementSection className={'date-section'}>
+			<ElementSection className={'date-section'} $soldOut={isSoldOut}>
 				<LSpan className={'text date'}>
 					{month}&nbsp;{dateNumber}
 				</LSpan>
 			</ElementSection>
 			<ElementSection>
-				<LSpan className={'text price'}>{priceAsString}</LSpan>
+				<LSpan className={'text price'}>
+					{isSoldOut ? '-' : priceAsString}
+				</LSpan>
 			</ElementSection>
 		</DateBlockContainer>
 	);
