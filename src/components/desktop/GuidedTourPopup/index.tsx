@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import { Button } from '@headout/aer';
-import { strings } from '@headout/aqua';
 
 import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
@@ -76,6 +75,7 @@ import {
 	PRICE_FETCH_STATUS,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
 
 const Reviews = ({ reviewText, className, children }: TReviewProps) => {
 	return (

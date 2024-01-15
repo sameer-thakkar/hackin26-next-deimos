@@ -132,10 +132,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 			);
 		});
 
-	const {
-		href,
-		query: { lang },
-	} = location;
+	const { href } = location;
 	const query = keepKeysBasedOnConstant(
 		getQueryObject({
 			search: pageSortingParams,

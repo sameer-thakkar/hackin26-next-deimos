@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 
 import { Button } from '@headout/aer';
-import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -16,6 +15,8 @@ import {
 import { SeatIcon } from 'Assets/svg/selectScreen';
 
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
+import { strings } from 'Constants/strings';
 
 const SeatmapSeatDetailsBottomBar = ({
 	handleToggleView,

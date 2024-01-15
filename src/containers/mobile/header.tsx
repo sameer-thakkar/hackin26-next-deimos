@@ -1,18 +1,14 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from '@headout/aqua';
 
 import Logo from 'Containers/common/logo';
-import CurrencySelector from 'Containers/mobile/currencySelector';
-import LanguageSelector from 'Containers/mobile/languageSelector';
-import UniversalSearch from 'Containers/mobile/universalSearch';
 
 import Conditional from 'Components/common/conditional';
-import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { Chevron } from 'Assets/commonSvgs';
 import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
@@ -57,10 +53,42 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const PopUpSlide = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PopUpSlide' */ 'Components/mobile/popUpSlide'
+		),
+	{
+		ssr: false,
+	},
+);
+const CurrencySelector = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CurrencySelector' */ 'Containers/mobile/currencySelector'
+		),
+	{ ssr: false },
+);
+const LanguageSelector = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LanguageSelector' */ 'Containers/mobile/languageSelector'
+		),
+	{ ssr: false },
+);
+const UniversalSearch = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'UniversalSearch' */ 'Containers/mobile/universalSearch'
+		),
+	{ ssr: false },
+);
 
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.header<{

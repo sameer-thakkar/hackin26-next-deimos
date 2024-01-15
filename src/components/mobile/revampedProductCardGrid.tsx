@@ -24,6 +24,7 @@ type Props = {
 	fullWidthCards?: boolean;
 	showAsVerticalList?: boolean;
 	parentIdentifier?: string;
+	hasPriorityImage?: boolean;
 };
 const RevampedProductCardGrid = ({
 	productIds = [],
@@ -36,6 +37,7 @@ const RevampedProductCardGrid = ({
 	showViewAllLink = true,
 	lang,
 	parentIdentifier = 'revamped-product-card-grid',
+	hasPriorityImage = false,
 }: Props) => {
 	const productListRef = useRef<HTMLDivElement>(null);
 	const isListOnScreen = useOnScreen({
@@ -68,6 +70,7 @@ const RevampedProductCardGrid = ({
 						'full-width-mobile-card': fullWidthCards,
 					})}
 					parentIdentifier={parentIdentifier}
+					priority={hasPriorityImage ? index === 0 : false}
 				/>
 			);
 		});
@@ -76,7 +79,7 @@ const RevampedProductCardGrid = ({
 			.map(productId => ({
 				id: productId,
 			}))
-			.map(props => (
+			.map((props, index) => (
 				<ProductCardComponent
 					key={props.id}
 					fullWidthCards={fullWidthCards}
@@ -87,6 +90,7 @@ const RevampedProductCardGrid = ({
 						'full-width-mobile-card': fullWidthCards,
 					})}
 					parentIdentifier={parentIdentifier}
+					priority={hasPriorityImage ? index === 0 : false}
 					{...props}
 				/>
 			));

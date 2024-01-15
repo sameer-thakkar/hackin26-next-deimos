@@ -3,10 +3,10 @@ import { useRive } from '@rive-app/react-canvas';
 import styled, { keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel, Image } from '@headout/aer';
-import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import { RIV_CHAIR_ANIMATION } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import loaderCouch from 'Static/svg/loader-couch.svg';
 import TYPE_LABELS from 'Static/typography/labels';

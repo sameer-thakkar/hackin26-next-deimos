@@ -1,5 +1,5 @@
 import AdyenCheckout from '@adyen/adyen-web';
-import * as Sentry from '@sentry/nextjs';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
@@ -286,7 +286,7 @@ export const getGooglePaySupportType = async (cookies: any) => {
 		}
 		return NOT_SUPPORTED;
 	} catch (error) {
-		Sentry.captureException(error, {
+		sendLogToSentry(error, {
 			tags: {
 				exceptionLabel: SENTRY_TAGS.GOOGLE_PAY_API_FAILED,
 			},

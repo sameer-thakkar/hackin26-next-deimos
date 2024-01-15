@@ -238,9 +238,16 @@ const UniversalSearch = ({
 		const resultsContainer = resultsContainerRef.current;
 		const blurInput = () => input.blur();
 
-		resultsContainer?.addEventListener('touchstart', blurInput);
+		const options: AddEventListenerOptions & EventListenerOptions = {
+			passive: true,
+		};
+		resultsContainer?.addEventListener('touchstart', blurInput, options);
 		return () => {
-			resultsContainer?.removeEventListener('touchstart', blurInput);
+			resultsContainer?.removeEventListener(
+				'touchstart',
+				blurInput,
+				options,
+			);
 		};
 	}, []);
 

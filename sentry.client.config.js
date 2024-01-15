@@ -1,8 +1,8 @@
-import * as Sentry from '@sentry/nextjs';
+import { init as initSentry } from '@sentry/nextjs';
 
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 
-Sentry.init({
+initSentry({
 	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN_CLIENT,
 	environment: process.env.NEXT_PUBLIC_NODE_ENV,
 	tracesSampler: samplingContext => {

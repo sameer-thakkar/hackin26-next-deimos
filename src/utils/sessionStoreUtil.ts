@@ -1,7 +1,7 @@
 /**
  * Created by shivam on 9/13/17.
  */
-import * as Sentry from '@sentry/nextjs';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'sess... Remove this comment to see the full error message
 import sessionStore from 'sessionstorage';
 
@@ -23,9 +23,7 @@ export const write = (key: any, value: any) => {
 		sessionStore.setItem(key, value);
 	} catch (e) {
 		clear();
-		Sentry.captureException(
-			new Error('Session Store overflowed and cleared'),
-		);
+		sendLogToSentry(new Error('Session Store overflowed and cleared'));
 	}
 };
 

@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Button } from '@headout/aer';
-import { strings } from '@headout/aqua';
 
 import {
 	ModalCTAWrapper,
@@ -60,6 +59,7 @@ import {
 	BROADWAY_TIMER_DEFAULT,
 	CTA_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const ReleaseSwipeSheet = ({
 	handleSeatsRelease,

@@ -77,7 +77,6 @@ const LongFormContent = dynamic(
 const OperatingHourTag = dynamic(
 	() => import('Components/common/operatingHourTag'),
 );
-
 const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
 const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
@@ -428,7 +427,6 @@ const CollectionsPage = ({
 						)}
 						carousel
 						fullWidthCards
-						renderImageInServer
 						isMobile
 						isPinnedCard
 						priority
@@ -447,13 +445,13 @@ const CollectionsPage = ({
 					const { title, tourGroupIds, type } = section;
 					if (tourGroupIds && tourGroupIds.length > 0) {
 						const elementId = `${type}_${title.replace(/ /g, '_')}`;
+						const shouldRenderWithPriority =
+							!hasPinnedCards && index === 0;
 						return (
 							<LazyComponent
 								key={elementId}
 								target={
-									!hasPinnedCards && index === 0
-										? 'NONE'
-										: 'USER'
+									shouldRenderWithPriority ? 'NONE' : 'USER'
 								}
 							>
 								<div
@@ -468,10 +466,12 @@ const CollectionsPage = ({
 									<RevampedProductCardGrid
 										productIds={tourGroupIds}
 										showCityName={false}
-										renderImagesInServer={false}
 										parentIdentifier={createSanitisedIdentifer(
 											`${title}-${elementId}`,
 										)}
+										hasPriorityImage={
+											shouldRenderWithPriority
+										}
 									/>
 								</div>
 							</LazyComponent>

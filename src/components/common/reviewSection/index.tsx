@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
-import LateralCarousel from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ReviewElement from 'Components/common/reviewElement';
@@ -36,6 +35,9 @@ import {
 	MobileCarousel,
 } from './style';
 
+const LateralCarousel = dynamic(
+	() => import('Components/common/lateralCarousel'),
+);
 const MultiSlideStoryCarousel = dynamic(
 	() =>
 		import(

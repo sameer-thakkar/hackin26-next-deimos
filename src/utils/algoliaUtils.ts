@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import type { SearchIndex } from 'algoliasearch/lite';
 
 const getAlgoliaIndexSetting = (
@@ -53,7 +53,7 @@ export const getSearchResultsForIndex = async ({
 		const { hits } = await searchIndex.search(query, algoliaRequestOptions);
 		return hits;
 	} catch (error) {
-		Sentry.captureException(error);
+		sendLogToSentry(error);
 		return [];
 	}
 };

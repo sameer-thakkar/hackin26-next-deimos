@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -10,7 +11,6 @@ import type {
 	TOperatingOpenDay,
 } from 'Components/desktop/operatingHoursTable/type';
 import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
-import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { ClockIcon } from 'Assets/svg/bookingPage';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
@@ -31,6 +31,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import LSpan from '../localizedTags/localizedSpan';
 import Modal from '../modal';
+
+const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
 
 const StyledDrawerContainer = styled.div`
 	tbody {

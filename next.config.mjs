@@ -167,7 +167,7 @@ const moduleExports = withTM(
 				},
 				optimizeFonts: false,
 				trailingSlash: true,
-				productionBrowserSourceMaps: true,
+				productionBrowserSourceMaps: process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
 				generateInDevMode: false, // Generate service worker in dev mode
 				workboxOpts: workboxOpts,
 				dontAutoRegisterSw: true,
@@ -265,6 +265,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

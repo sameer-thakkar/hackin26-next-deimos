@@ -1,16 +1,13 @@
 import React, { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import BlogCard from 'Components/common/blogCard';
 import Conditional from 'Components/common/conditional';
-import LateralCarousel, {
-	CarouselRefActions,
-} from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
-import NavigationButtons from 'Components/desktop/navigationButtons';
-import MobileCarousel from 'Components/mobile/mobileCarousel';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import PlatformUtils from 'Utils/platformUtils';
@@ -26,6 +23,16 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const LateralCarousel = dynamic(
+	() => import('Components/common/lateralCarousel'),
+);
+const MobileCarousel = dynamic(
+	() => import('Components/mobile/mobileCarousel'),
+);
+const NavigationButtons = dynamic(
+	() => import('Components/desktop/navigationButtons'),
+);
 
 const BlogsContainer = styled.div<{ hasGreyBackground: boolean }>`
 	margin-top: 4.8rem;

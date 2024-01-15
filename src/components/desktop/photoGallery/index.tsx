@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
-import { strings } from '@headout/aqua';
-
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
@@ -15,6 +13,8 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
 import { getFirstName } from 'Utils/stringUtils';
+
+import { strings } from 'Constants/strings';
 
 import {
 	CaptionContainer,

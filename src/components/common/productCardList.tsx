@@ -7,11 +7,13 @@ import {
 	SwiperRefActions,
 	SwiperSlideChangedCbProps,
 } from 'Components/common/customSwiper/interface';
-import DummyProductCard from 'Components/common/dummyProductCard';
 import LazyComponent from 'Components/common/lazyComponent';
 
 import PlatformUtils from 'Utils/platformUtils';
 
+const DummyProductCard = dynamic(
+	() => import('Components/common/dummyProductCard'),
+);
 const ProductCardComponent = dynamic(
 	() => import('Components/common/productCardComponent'),
 );

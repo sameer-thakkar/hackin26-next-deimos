@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import lscache from 'lscache';
 import * as store from 'store';
 
@@ -36,9 +36,7 @@ export const write = (key: any, value: any) => {
 			store.set(key, value);
 		} catch (e) {
 			clear();
-			Sentry.captureException(
-				new Error('Local Store overflowed and cleared'),
-			);
+			sendLogToSentry(new Error('Local Store overflowed and cleared'));
 		}
 	}
 };

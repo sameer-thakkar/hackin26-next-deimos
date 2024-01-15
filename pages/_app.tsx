@@ -2,7 +2,6 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
-import Head from 'next/head';
 import Router from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import classNames from 'classnames';
@@ -10,7 +9,6 @@ import classNames from 'classnames';
 import Cookies from 'js-cookie';
 import cookie, { setCookie } from 'nookies';
 import { StyleSheetManager } from 'styled-components';
-import rtlPlugin from 'stylis-plugin-rtl';
 
 import { ErrorCode, renderError } from 'Server/errors';
 import { initializeClarity } from 'Server/initializeTrackingScripts';
@@ -26,7 +24,6 @@ import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
-import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
@@ -168,7 +165,9 @@ const GoogleOneTapSignin = dynamic(
 	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
 );
-const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'));
+const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'), {
+	ssr: false,
+});
 const Analytics = dynamic(() => import('Components/common/analytics'));
 const LiveChat = dynamic(() => import('Components/common/liveChat'), {
 	ssr: false,
@@ -178,10 +177,17 @@ const NotificationToast = dynamic(
 	() => import('Components/common/headoutToast'),
 	{ ssr: false },
 );
-const MembershipFlowHandler = dynamic(() =>
-	import('Containers/common/MembershipFlowHandler').then(
-		module => module.MembershipFlowHandler,
-	),
+const MembershipFlowHandler = dynamic(
+	() =>
+		import(
+			/* webchunkName: 'MembershipFlowHandler' */ 'Containers/common/MembershipFlowHandler'
+		).then(module => module.MembershipFlowHandler),
+	{
+		ssr: false,
+	},
+);
+const WhyHeadoutStrip = dynamic(
+	() => import('Components/desktop/whyHeadoutStrip'),
 );
 
 const Clarity = () => {
@@ -231,8 +237,9 @@ class AppElements extends App<Props> {
 
 	constructor(props: any) {
 		super(props);
+
+		const { host, location, lang } = props;
 		if (!isServerfromEnvUtils()) {
-			const { host, location } = props;
 			const { asPath } = location;
 			window.addEventListener('error', err => {
 				trackEvent({
@@ -249,6 +256,11 @@ class AppElements extends App<Props> {
 		strings.setContent({
 			default: props.localizedStrings,
 		});
+
+		if (RTL_LANGUAGE_CODES.includes(lang)) {
+			this.rtlPlugin = require('stylis-plugin-rtl').default;
+		}
+
 		const { cookies, isBot, store } = props;
 		const state = store.getState();
 		this.setCustomDimension(state);
@@ -261,6 +273,7 @@ class AppElements extends App<Props> {
 	}
 
 	appMountTime = 0;
+	rtlPlugin = null;
 
 	state = {
 		showTimerPopUp: false,
@@ -780,24 +793,13 @@ class AppElements extends App<Props> {
 
 		return (
 			<StyleSheetManager
-				// @ts-expect-error TS(2769): No overload matches this call.
-				stylisPlugins={
-					RTL_LANGUAGE_CODES.includes(lang) ? [rtlPlugin] : []
-				}
+				stylisPlugins={this.rtlPlugin ? [this.rtlPlugin] : []}
 			>
 				<Provider store={store}>
 					{this.getLanguageBasedGlobalStyling(lang)}
 					<AccessibilityGlobalStyle />
 					<GlobalFocusStyle />
 					<AquaGlobalStyleObject />
-					<Head>
-						{PlatformUtils.isDesktop() ? null : (
-							<meta
-								name='viewport'
-								content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
-							/>
-						)}
-					</Head>
 					<Analytics host={host} />
 					<AlgoliaSearchContextProvider
 						isBookingPage={isBookingPage}

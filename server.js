@@ -178,6 +178,8 @@ app.prepare().then(() => {
 	server.use((req, res, next) => {
 		const isAPIRoute = /\/(fe)?api\//.test(req.path);
 		const isBookingFlow = /\/book\//.test(req.path);
+		const isStaticCssRoute = /\/static\/css\//.test(req.path);
+
 		if (!isAPIRoute && !isBookingFlow) {
 			const isBot = req.headers['x-bot'] === 'true';
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
@@ -187,6 +189,8 @@ app.prepare().then(() => {
 			if (isBot) {
 				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 7;
 				maxAge = TIME.SECONDS_IN_DAY * 4;
+			} else if (isStaticCssRoute) {
+				maxAge = TIME.SECONDS_IN_DAY * 1;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;

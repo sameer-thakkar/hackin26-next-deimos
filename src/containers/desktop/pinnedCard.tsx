@@ -10,7 +10,6 @@ import styled from 'styled-components';
 import { Button, getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
-import L1Booster from 'Components/common/l1Booster';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
@@ -40,6 +39,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const L1Booster = dynamic(() => import('Components/common/l1Booster'));
 const ProductCardMediaCarousel = dynamic(
 	() => import('Components/common/productMediaCarousel'),
 );

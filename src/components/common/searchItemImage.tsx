@@ -112,7 +112,6 @@ const SearchItemImage = ({
 						height={42}
 						alt={alt}
 						onError={handleImageError}
-						priority
 					/>
 				</IconContainer>
 			</MainContainer>

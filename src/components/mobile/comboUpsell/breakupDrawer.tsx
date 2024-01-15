@@ -1,11 +1,11 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-import { strings } from '@headout/aqua';
-
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getModifiedTourIdOrder } from 'Utils/comboUpsell';
 import { getHost } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
 
 import BookingPriceBreakup from '../priceSummary/bookingPriceBreakup';
 import SlideUpPopup from '../slideUpPopup';

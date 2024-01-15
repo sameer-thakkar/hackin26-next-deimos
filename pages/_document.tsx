@@ -1,18 +1,12 @@
 import React from 'react';
 import { AppRegistry } from 'react-native';
-import Document, {
-	DocumentContext,
-	Head,
-	Html,
-	Main,
-	NextScript,
-} from 'next/document';
+import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
 import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
 import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
-import * as Sentry from '@sentry/nextjs';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import { ServerStyleSheet } from 'styled-components';
 
 import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
@@ -56,13 +50,13 @@ import {
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console
 	console.log({ unhandledRejection });
-	Sentry.captureException(unhandledRejection);
+	sendLogToSentry(unhandledRejection);
 });
 
 process.on('uncaughtException', uncaughtException => {
 	// eslint-disable-next-line no-console
 	console.log({ uncaughtException });
-	Sentry.captureException(uncaughtException);
+	sendLogToSentry(uncaughtException);
 });
 
 class MyDocument extends Document {
@@ -248,6 +242,12 @@ class MyDocument extends Document {
 							}.css`}
 						/>
 					) : null}
+					{PlatformUtils.isDesktop() ? null : (
+						<meta
+							name='viewport'
+							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
+						/>
+					)}
 					{isWhitelabelHost ? null : (
 						<meta
 							name='apple-mobile-web-app-title'

@@ -1,6 +1,5 @@
 import { forwardRef } from 'react';
 
-import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
@@ -8,10 +7,11 @@ import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
 
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+
+import { strings } from 'Constants/strings';
 
 import type { TProps } from './interface';
 import {

@@ -8,8 +8,6 @@ import {
 } from 'react';
 import styled from 'styled-components';
 
-import { strings } from '@headout/aqua';
-
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Conditional from 'Components/common/conditional';
 import MapSection from 'Components/common/mapSection';
@@ -25,6 +23,7 @@ import {
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 
 import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
 

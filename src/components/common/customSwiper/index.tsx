@@ -242,13 +242,19 @@ export const Swiper = ({
 
 		// set custom scrolling flag to false after scroll is complete
 		let scrollTimeout: NodeJS.Timeout;
-		slidesWrapperEl.addEventListener('scroll', function onScroll() {
-			clearTimeout(scrollTimeout);
-			scrollTimeout = setTimeout(() => {
-				setIsCustomScrollingInProgress(false);
-				slidesWrapperEl.removeEventListener('scroll', onScroll);
-			}, 50);
-		});
+		slidesWrapperEl.addEventListener(
+			'scroll',
+			function onScroll() {
+				clearTimeout(scrollTimeout);
+				scrollTimeout = setTimeout(() => {
+					setIsCustomScrollingInProgress(false);
+					slidesWrapperEl.removeEventListener('scroll', onScroll);
+				}, 50);
+			},
+			{
+				passive: true,
+			},
+		);
 
 		requestAnimationFrame(() => {
 			slidesWrapperEl.scrollTo({
@@ -364,10 +370,12 @@ export const Swiper = ({
 			slidesWrapperEl.parentElement?.addEventListener(
 				startEvent,
 				onMouseEnter,
+				{ passive: true },
 			);
 			slidesWrapperEl.parentElement?.addEventListener(
 				endEvent,
 				onMouseLeave,
+				{ passive: true },
 			);
 		}
 

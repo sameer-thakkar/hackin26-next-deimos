@@ -13,6 +13,7 @@ import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import usePageLoaded from 'Hooks/usePageLoaded';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -77,6 +78,7 @@ const ProductCardMediaCarousel = ({
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isFirstSlideTracked, setIsFirstSlideTracked] = useState(false);
 
+	const hasPageLoaded = usePageLoaded();
 	const isContainerOnScreen = useOnScreen({
 		ref: containerRef,
 		options: {
@@ -163,7 +165,7 @@ const ProductCardMediaCarousel = ({
 				nextPrevControls={isDesktop && isCardActive ? 'show' : 'hide'}
 				nextPrevControlSize='small'
 				nextPrevControlPosX='0.8rem'
-				autoPlay={isCardActive && !isDesktop}
+				autoPlay={isCardActive && !isDesktop && hasPageLoaded}
 				autoPlayTimeMs={autoPlayTimeMs}
 				beforeChangeCallback={setCurrentPaginationIndex}
 				allowLoopOnMobile

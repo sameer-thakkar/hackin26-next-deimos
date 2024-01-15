@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -18,8 +18,6 @@ import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import PageLoader from 'Components/common/pageLoader';
-import NavigationButtons from 'Components/desktop/navigationButtons';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -99,6 +97,10 @@ const DownloadAppSection = dynamic(
 const NearByCitiesCarousel = dynamic(
 	() => import('Components/desktop/nearByCitiesCarousel'),
 );
+const NavigationButtons = dynamic(
+	() => import('Components/desktop/navigationButtons'),
+);
+const PageLoader = dynamic(() => import('Components/common/pageLoader'));
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -308,7 +310,7 @@ const CollectionsPage = ({
 	onOverrideLazyload,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
-		React.useState(paginationParams);
+		useState(paginationParams);
 
 	const {
 		id,
@@ -361,7 +363,7 @@ const CollectionsPage = ({
 	}));
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
-	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
@@ -408,29 +410,6 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 	const showCollectionRating = shouldShowCollectionRating(ratingsInfo);
-
-	const getCollectionRating = () => {
-		if (!showCollectionRating) return null;
-		const { averageRating, ratingsCount } = ratingsInfo;
-
-		return (
-			<p className={'collection-ratings'}>
-				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
-				<LSpan className={'average-rating'} aria-hidden='true'>
-					{averageRating.toPrecision(2)}
-				</LSpan>
-				<LSpan className={'ratings-count'} aria-hidden='true'>
-					({truncateNumber(ratingsCount).toLowerCase()}{' '}
-					{strings.RATINGS.plural})
-				</LSpan>
-				<span className={'sr-only'}>
-					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-					{ratingsCount} {strings.RATINGS.plural}.
-				</span>
-			</p>
-		);
-	};
-
 	const ratingsOHClassNames = classNames('ratings-oh', {
 		'ratings-hidden': !showCollectionRating,
 	});
@@ -451,7 +430,10 @@ const CollectionsPage = ({
 								{collectionDisplayName}
 							</LH1>
 							<div className={ratingsOHClassNames}>
-								{getCollectionRating()}
+								<CollectionRating
+									showCollectionRating={showCollectionRating}
+									ratingsInfo={ratingsInfo}
+								/>
 								<Conditional if={poiOpDaySchedule}>
 									<OperatingHourTag
 										operatingDaySchedules={poiOpDaySchedule}
@@ -474,7 +456,10 @@ const CollectionsPage = ({
 								{collectionDisplayName}
 							</LH1>
 							<div className={ratingsOHClassNames}>
-								{getCollectionRating()}
+								<CollectionRating
+									showCollectionRating={showCollectionRating}
+									ratingsInfo={ratingsInfo}
+								/>
 								<Conditional if={poiOpDaySchedule}>
 									<OperatingHourTag
 										operatingDaySchedules={poiOpDaySchedule}
@@ -740,6 +725,28 @@ const CarouselSectionList = ({ title, tourGroupIds }) => {
 				parentIdentifier={createSanitisedIdentifer(title)}
 			/>
 		</>
+	);
+};
+
+const CollectionRating = ({ showCollectionRating, ratingsInfo }) => {
+	if (!showCollectionRating) return null;
+
+	const { averageRating, ratingsCount } = ratingsInfo;
+	return (
+		<p className={'collection-ratings'}>
+			<StarSvg width={16} height={16} role='img' aria-hidden='true' />
+			<LSpan className={'average-rating'} aria-hidden='true'>
+				{averageRating.toPrecision(2)}
+			</LSpan>
+			<LSpan className={'ratings-count'} aria-hidden='true'>
+				({truncateNumber(ratingsCount).toLowerCase()}{' '}
+				{strings.RATINGS.plural})
+			</LSpan>
+			<span className={'sr-only'}>
+				Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
+				{ratingsCount} {strings.RATINGS.plural}.
+			</span>
+		</p>
 	);
 };
 

@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { strings } from '@headout/aqua';
-
 import { ReservationSetmap } from 'Containers/common/reservationSetmap';
 import { TReservationModalProps } from 'Containers/desktop/lofiReservationConfirmationModal/interface';
 import {
@@ -19,7 +17,6 @@ import {
 	TicketHeader,
 	TicketWrapper,
 } from 'Containers/desktop/lofiReservationConfirmationModal/styles';
-import { ModalOverlay } from 'Containers/desktop/universalSearch/style';
 
 import Timer from 'Components/common/timer';
 
@@ -38,9 +35,9 @@ import {
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { BROADWAY_TIMER_DEFAULT } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const ReservationModal = ({
 	showTransitionState,

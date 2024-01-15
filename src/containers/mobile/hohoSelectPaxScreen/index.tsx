@@ -2,8 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { strings } from '@headout/aqua';
-
 import { SelectionLayout } from 'Components/desktop/bookingItineraryCard/components/selection';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
@@ -41,6 +39,7 @@ import {
 	HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import PaxSelectionMobile from '../selectPaxScreen';
 

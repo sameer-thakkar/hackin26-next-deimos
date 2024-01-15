@@ -1,7 +1,7 @@
-import * as Sentry from '@sentry/nextjs';
+import { init as initSentry } from '@sentry/nextjs';
 import { ProfilingIntegration } from '@sentry/profiling-node';
 
-Sentry.init({
+initSentry({
 	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN_SERVER,
 	tracesSampleRate: 0.05,
 	debug: false,

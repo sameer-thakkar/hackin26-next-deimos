@@ -1,13 +1,13 @@
-import { MutableRefObject, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Lottie from 'lottie-web';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from '@headout/aqua';
 
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CASHBACK_LOTTIE_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

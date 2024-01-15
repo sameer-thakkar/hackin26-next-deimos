@@ -9,10 +9,22 @@ import LinkWrapper from 'Components/common/linkWrapper';
 import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
 
 import { isWhitelabel } from 'Utils/hostUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 
 import { LogoWrapper } from './__style';
 import { ILogoSection, IMapStateToProps } from './interface';
+
+const LOGO_DIMENSIONS = {
+	MOBILE: {
+		width: 112.5,
+		height: 18,
+	},
+	DESKTOP: {
+		width: 153,
+		height: 24,
+	},
+};
 
 const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	logo,
@@ -40,6 +52,11 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 		'whitelabel-logo': isWhitelabelHost,
 		'with-powered-by': showPoweredLogo,
 	});
+	const logoDimensions = !isWhitelabelHost
+		? PlatformUtils.isDesktop()
+			? LOGO_DIMENSIONS.DESKTOP
+			: LOGO_DIMENSIONS.MOBILE
+		: {};
 
 	return (
 		<LinkWrapper
@@ -53,9 +70,9 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 					src={logoUrl}
 					alt='Headout logo. Link to home.'
 					className={logoClassNames}
-					useImg
 					priority
 					layout={layout}
+					{...logoDimensions}
 				/>
 
 				<Conditional if={showPoweredLogo}>

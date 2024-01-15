@@ -1,5 +1,3 @@
-import { strings } from '@headout/aqua';
-
 import { renderError } from 'Server/errors';
 
 import {
@@ -46,6 +44,7 @@ import {
 	PAGE_TYPE,
 	PERSONA_PAGE_SECTIONS,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const getPaginationParams = ({ query, id, type }: any) => {
 	const { limit, offset, categories, subCategories } = query;

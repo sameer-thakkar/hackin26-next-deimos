@@ -20,7 +20,10 @@ import {
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
-	() => import('Containers/mobile/stickyHeaderFooter'),
+	() =>
+		import(
+			/* webpackChunkName: 'StickyHeaderFooter' */ 'Containers/mobile/stickyHeaderFooter'
+		),
 );
 
 const shouldShowStickyHeaderFooter = (location: any) =>

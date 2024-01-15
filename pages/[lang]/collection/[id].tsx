@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import Error from 'pages/_error';
 
 import { renderError } from 'Server/errors';
 
@@ -90,6 +89,9 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 	return params;
 };
 
+const Error = dynamic(() => import('pages/_error'), {
+	loading: PageLoader,
+});
 const CollectionsDesktopPage = dynamic(
 	() => import('Containers/desktop/collectionsPage'),
 	{
@@ -273,14 +275,15 @@ CollectionsPage.getInitialProps = async ({
 	});
 	const paramCityCode = location.query?.city;
 
-	store.dispatch(changePage(PAGE_TYPE.COLLECTION));
-
-	await store.dispatch(
-		fetchCollectionBasicsByIds({
-			collectionIds: id,
-			lang,
-		}),
-	);
+	await Promise.all([
+		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
+		store.dispatch(
+			fetchCollectionBasicsByIds({
+				collectionIds: id,
+				lang,
+			}),
+		),
+	]);
 
 	const collectionBasicInfo = getCollectionCardById(store.getState(), id);
 	if (collectionBasicInfo && collectionBasicInfo.apiError) {
