@@ -130,7 +130,7 @@ export const DateBigWrapper = styled.div`
 				}
 			}
 		}
-	`}
+	`};
 
 	@media (max-width: 768px) {
 		width: 4.8rem;
@@ -153,7 +153,7 @@ export const DateBigWrapper = styled.div`
 			width: 14.28571%;
 			margin: 0;
 			box-shadow: none;
-		`}
+		`};
 	}
 `;
 
@@ -212,7 +212,7 @@ const Price = styled.div`
 		.price {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 		}
-		`}
+		`};
 
 	@media (max-width: 768px) {
 		.price {

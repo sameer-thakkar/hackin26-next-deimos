@@ -291,13 +291,17 @@ export const experienceDateTimeToUTC = ({
 /**
  * Converts the given time - HH:MM:SS to localised time - HH:MM
  * @param {string} timeAsString in HH:MM:SS format
- * @param {string} [locale] locale/lang - en, fr, it, de, etc.
+ * @param {string} lang language code - en, fr, it, de, etc.
  */
-export const formatTimeLocalised = (timeAsString: string, locale: string) => {
+export const formatTimeLocalised = (
+	timeAsString: string | undefined,
+	lang: string | undefined,
+) => {
 	const localLocale = dayjs(timeAsString, 'hh:mm:ss');
-	if (locale) {
-		localLocale.locale(locale);
+	if (lang) {
+		localLocale.locale(lang);
 	}
+
 	return localLocale.format('LT');
 };
 

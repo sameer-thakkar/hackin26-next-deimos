@@ -18,7 +18,7 @@ export const ES = {
 	BROWSE_BY_CATEGORIES: 'Busca por categoría',
 	CTP_CFP_TOP_TEN_EXP: 'Las Mejores Experiencias',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Las Mejores Experiencias en {0}',
+		title: 'Las mejores experiencias en {0}',
 		description: 'Actividades elegidas especialmente para ti',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
@@ -989,7 +989,7 @@ export const ES = {
 	CMN_AWESOME: '¡Genial!',
 	CMN_NOTIFY_YOU:
 		'Te notificaremos cuando la experiencia esté disponible de nuevo.',
-	CMN_SEE_ALL: 'Ver Todos',
+	CMN_SEE_ALL: 'Ver todo',
 	CMN_EDIT: 'EDITAR',
 	CMN_MODIFY: 'Modificar',
 	CMN_PROMO_CODE: 'Código Promocional',

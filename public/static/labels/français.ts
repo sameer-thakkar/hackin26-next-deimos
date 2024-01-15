@@ -2044,7 +2044,7 @@ export const FR = {
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quand voulez-vous y aller ?',
-			TIME_SELECTION_HEADER: 'Quelle heure préférez-vous?',
+			TIME_SELECTION_HEADER: 'Quelle heure préférez-vous ?',
 			PAX_SELECTION_HEADER: 'Combien de billets ?',
 			SEAT_SELECTION_HEADER: 'Où voulez-vous vous asseoir ?',
 		},

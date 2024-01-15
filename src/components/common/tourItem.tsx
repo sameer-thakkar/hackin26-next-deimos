@@ -393,7 +393,7 @@ const TourItemElements = ({
 							size='small'
 							color='purps'
 							icon={
-								isSelected ? (
+								isAvailable && isSelected ? (
 									<TickSvg className='tick-svg' />
 								) : null
 							}
@@ -408,7 +408,7 @@ const TourItemElements = ({
 							onClick={isAvailable ? onTourSelect : noop}
 							aria-label='Select'
 							aria-disabled={!isAvailable}
-							aria-pressed={isSelected}
+							aria-pressed={isAvailable && isSelected}
 							width={isInGuidedTourPopup ? '22rem' : undefined}
 						/>
 					</ButtonWrapper>

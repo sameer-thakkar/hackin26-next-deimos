@@ -87,7 +87,7 @@ const EmailContainer = styled.div`
 		}
 	}
 
-	${props => (props as any).shake && `animation: shake 0.3s 1;`}
+	${props => (props as any).shake && `animation: shake 0.3s 1;`};
 
 	@keyframes shake {
 		12.5% {
@@ -113,7 +113,6 @@ const AlertButton = styled.div`
 	text-align: center;
 	margin-top: 1.2rem;
 	color: ${colors.WHITE};
-	text-transform: capitalize;
 	pointer-events: all;
 	cursor: pointer;
 	padding: 1.1rem 0 1.3rem;

@@ -5,7 +5,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { formatTime } from 'Utils/dateUtils';
+import { formatTimeLocalised } from 'Utils/dateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -75,6 +75,7 @@ type TimeButtonProps = {
 	onClick?: (...args: any[]) => any;
 	isDesktop?: boolean;
 	useBroadwayFlowStyling?: boolean;
+	lang?: string;
 };
 
 const TimeButton = ({
@@ -82,13 +83,14 @@ const TimeButton = ({
 	time,
 	useBroadwayFlowStyling,
 	isDesktop,
+	lang,
 }: TimeButtonProps) => (
 	<StyledTimeButton
 		className={selected ? 'selected' : ''}
 		useBroadwayFlowStyling={useBroadwayFlowStyling}
 		isDesktop={isDesktop}
 	>
-		{formatTime(time)}
+		{formatTimeLocalised(time, lang)}
 	</StyledTimeButton>
 );
 
@@ -141,6 +143,7 @@ type TimeSelectorProps = {
 	isDesktop?: boolean;
 	id?: string;
 	broadwayClick?: any;
+	lang?: string;
 };
 
 type TimeSelectorState = any;
@@ -182,8 +185,10 @@ class TimeSelector extends React.Component<
 	};
 
 	getTimeBubbles(times: any) {
-		const selectedTimeSlot = this.props.filteredTime;
-		const { useBroadwayFlowStyling, isDesktop } = this.props;
+		const { lang, filteredTime, useBroadwayFlowStyling, isDesktop } =
+			this.props;
+		const selectedTimeSlot = filteredTime;
+
 		return times.map((time: any, index: any) => (
 			<TimeBubbleWrapper
 				key={index}
@@ -202,6 +207,7 @@ class TimeSelector extends React.Component<
 					time={time}
 					useBroadwayFlowStyling={useBroadwayFlowStyling}
 					isDesktop={isDesktop}
+					lang={lang}
 				/>
 			</TimeBubbleWrapper>
 		));
@@ -234,6 +240,7 @@ class TimeSelector extends React.Component<
 }
 
 const mapStateToProps = (_state: any, ownProps: any) => ({
+	lang: ownProps.router.query.lang,
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,

@@ -591,7 +591,7 @@ export const EN = {
 	CPPC_LOGIN_BUTTON: 'Continue with Facebook to apply coupon',
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'Applied {0}. You saved {1} and will receive {2} additional cashback',
-	CPPC_DISCOUNT_APPLIED: 'Applied {0}. You saved {1}',
+	CPPC_DISCOUNT_APPLIED: 'Applied {0}. Woohoo, you saved {1}! 🥳',
 	CPPC_CASHBACK_APPLIED:
 		'Applied {0}. You will receive {1} additional cashback',
 

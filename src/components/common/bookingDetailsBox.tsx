@@ -96,12 +96,14 @@ const BoxDetail = styled.p<{
 			  )}};${getRemValuesForStyling({ 'margin-bottom': 12 })}`}
 `;
 
-const IconTextWrapper = styled.span`
+const IconTextWrapper = styled.div`
 	display: flex;
 	align-items: center;
+
 	svg {
 		margin-right: 8px;
 	}
+
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 	}
