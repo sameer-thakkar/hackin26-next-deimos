@@ -76,7 +76,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		onTimeChange: PropTypes.func,
 		onSlotChange: PropTypes.func,
 		onStageChange: PropTypes.func,
-		availableSeatsMap: PropTypes.object
+		availableSeatsMap: PropTypes.object,
 	};
 
 	componentDidMount() {

@@ -124,5 +124,5 @@ export const TimeSelection = styled.section`
 `;
 
 export const SelectDateTitleBlock = styled.div`
-	margin-bottom: 2rem
+	margin-bottom: 2rem;
 `;

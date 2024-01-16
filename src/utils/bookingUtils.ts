@@ -1789,10 +1789,13 @@ export const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
 		});
 	}
 
-	return { 
+	return {
 		totalPrice: formatPrice(totalPrice, currency),
-		scratchPrice: totalPrice !== scratchPrice ? formatPrice(scratchPrice, currency) : ''
-	}
+		scratchPrice:
+			totalPrice !== scratchPrice
+				? formatPrice(scratchPrice, currency)
+				: '',
+	};
 };
 
 export const getComboSelectedTourVendorId = ({

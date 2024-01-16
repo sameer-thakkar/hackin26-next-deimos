@@ -41,7 +41,7 @@ const SeatmapSeatSelectionPanel = ({
 	const { name } = product;
 	const { totalPrice, scratchPrice } = getTotalPriceForAllSeats(
 		selectedSeats,
-		currency
+		currency,
 	);
 
 	const [isLoading, setLoading] = useState(false);
@@ -87,9 +87,7 @@ const SeatmapSeatSelectionPanel = ({
 				<div className='price-section'>
 					<div className='desc'>{strings.LTT.TOTAL}</div>
 					<div className='prices'>
-						<div className='scratch-price'>
-							{scratchPrice}
-						</div>
+						<div className='scratch-price'>{scratchPrice}</div>
 						<div className='price'>{totalPrice}</div>
 					</div>
 				</div>

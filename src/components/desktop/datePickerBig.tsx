@@ -262,7 +262,9 @@ const DatePickerBigElements = ({
 			displayCurrency = currency;
 			priceToShow = `${currency} ${floorPrice(price)}`;
 			cutPriceToShow =
-				originalPrice > price ? `${currency} ${floorPrice(originalPrice)}` : '';
+				originalPrice > price
+					? `${currency} ${floorPrice(originalPrice)}`
+					: '';
 		}
 		return (
 			<DateBig

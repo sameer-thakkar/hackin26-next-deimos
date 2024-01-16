@@ -14,6 +14,13 @@ export type TOperatingOpenDay = {
 	closed: false;
 };
 
+export type TOperatingSchedule = {
+	startDate: string;
+	endDate: string;
+	scheduleName: string;
+	operatingDaySchedules: Array<TOperatingDaySchedule>;
+};
+
 export type TOperatingDaySchedule = TOperatingOpenDay | TOperatingCloseDay;
 
 export type TOperatingHoursSchedule = {

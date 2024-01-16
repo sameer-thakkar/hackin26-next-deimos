@@ -136,7 +136,7 @@ const DateListCalendar = ({
 	sendCalendarOpenedEvent,
 	currenciesMap,
 }: any) => {
-	const inventoryMonths = inventoryListsMap.keys()
+	const inventoryMonths = inventoryListsMap.keys();
 	const pricingTrimRule = usePricingTrimingRule(
 		inventoryListsMap,
 		inventoryMonths.next().value,

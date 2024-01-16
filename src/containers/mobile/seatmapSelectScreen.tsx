@@ -3,6 +3,8 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+import { TextBlock } from '@headout/aer';
+
 import DateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
 import SeatmapBottomBar from 'Containers/mobile/seatmapBottomBar';
@@ -46,9 +48,9 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import TimeList from './timeList';
-import { TextBlock } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import TimeList from './timeList';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {

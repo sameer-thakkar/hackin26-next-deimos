@@ -4,7 +4,7 @@ import { ICurrency } from 'Constants/currency';
 
 export type seatmapSeatsContainerProps = {
 	selectedSeats?: any[];
-	currency: ICurrency
+	currency: ICurrency;
 	onSeatAdd?: (...args: any[]) => any;
 	invalidBookableFromSelectedSeats?: any;
 	clearSelectedSeats?: (...args: any[]) => any;

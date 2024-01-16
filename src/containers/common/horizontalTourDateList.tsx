@@ -516,12 +516,14 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 				<Conditional if={isDesktop}>
 					<TextBlock
 						className='block'
-						style={{marginTop: '0.5rem'}}
+						style={{ marginTop: '0.5rem' }}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
 						{strings.formatString(
 							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-							`${currencyObj?.code || ''} (${currencyObj?.localSymbol || ''})`,
+							`${currencyObj?.code || ''} (${
+								currencyObj?.localSymbol || ''
+							})`,
 						)}
 					</TextBlock>
 				</Conditional>

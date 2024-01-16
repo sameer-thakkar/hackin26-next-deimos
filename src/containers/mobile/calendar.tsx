@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
@@ -17,7 +17,6 @@ import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { floorPrice } from 'Utils/gen';
 import { getCurrenciesMap, getProduct } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
@@ -27,12 +26,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const {
-	CAL_TYPES,
-	MONTHS_FIRST_INDEX,
-	MONTHS_LAST_INDEX,
-	TOTAL_WEEK_DAYS,
-} = CALENDAR_CONSTS;
+const { CAL_TYPES, MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX, TOTAL_WEEK_DAYS } =
+	CALENDAR_CONSTS;
 
 const CalendarWrapperContainer = styled.div<{
 	isLtt?: boolean;
@@ -159,6 +154,7 @@ const MonthWrapper = styled.div`
 
 const MonthTitle = styled.div`
 	margin: 0 0 2.4rem 0.5rem;
+
 	.monthName {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G3};
@@ -168,6 +164,7 @@ const MonthTitle = styled.div`
 		position: relative;
 		font-weight: 400;
 		text-align: left;
+
 		&:after {
 			content: '';
 			position: absolute;
@@ -253,12 +250,15 @@ const StyledFootNote = styled.div`
 		color: ${colors.GREY_DS.G3};
 		display: flex;
 		flex-direction: column;
+
 		span {
 			&.promo-legend {
 				margin-bottom: 6px;
 			}
+
 			display: flex;
 			align-items: center;
+
 			svg {
 				margin-right: 4px;
 			}
@@ -288,11 +288,16 @@ const Calendar = ({
 	animateOpening = true,
 	animateClosing = true,
 	highlightSelectedDate = true,
-	currenciesMap
+	currenciesMap,
 }: any) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(new Map());
-	const inventoryMonths = truncatedInvListsMap.keys()
-	const trimRule = usePricingTrimingRule(truncatedInvListsMap, inventoryMonths.next().value, inventoryMonths.next().value, currenciesMap)
+	const inventoryMonths = truncatedInvListsMap.keys();
+	const trimRule = usePricingTrimingRule(
+		truncatedInvListsMap,
+		inventoryMonths.next().value,
+		inventoryMonths.next().value,
+		currenciesMap,
+	);
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 	const toggleBodyOverflow = (overflow: any) => {
@@ -353,12 +358,10 @@ const Calendar = ({
 
 					<span>
 						<InfoIcon />
-						{strings
-							.formatString(
-								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-								`${currencyName} (${symbol})`,
-							)
-						}
+						{strings.formatString(
+							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+							`${currencyName} (${symbol})`,
+						)}
 					</span>
 				</span>
 			</StyledFootNote>
@@ -454,7 +457,11 @@ const Calendar = ({
 					isLtt && (retailPrice > listingPrice || discountAvailable);
 				if (priceTag) {
 					const { price, currency } = priceTag;
-					displayPrice = getPriceFormatWithTrimRule(price, currenciesMap[currency], trimRule);
+					displayPrice = getPriceFormatWithTrimRule(
+						price,
+						currenciesMap[currency],
+						trimRule,
+					);
 					isMinPriceDate = price <= medianPrice;
 				}
 

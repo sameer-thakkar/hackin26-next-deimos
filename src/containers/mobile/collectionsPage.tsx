@@ -28,8 +28,6 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
-import dayjs from 'Utils/dayjsUtil';
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
@@ -199,6 +197,10 @@ const HeadingSection = styled.div`
 		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
+
+	.operating-hour-tag-wrapper {
+		margin-top: 2rem;
+	}
 `;
 
 const CarouselSectionContainer = styled.div`
@@ -291,20 +293,7 @@ const CollectionsPage = ({
 		videos,
 		poiInfo,
 	}: { videos: Videos } = collectionsInfo;
-	let poiOpDaySchedule;
 	const { operatingSchedules, name: poiName } = poiInfo ?? {};
-
-	if (
-		!!operatingSchedules &&
-		operatingSchedules?.length &&
-		checkIfDateInBetweenDateRange({
-			date: dayjs().toString(),
-			startDate: operatingSchedules[0].startDate,
-			endDate: operatingSchedules[0].endDate,
-		})
-	) {
-		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
-	}
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -394,18 +383,19 @@ const CollectionsPage = ({
 			<HeadingSection>
 				{getCollectionRating()}
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
-				<Conditional if={poiOpDaySchedule}>
-					<OperatingHourTag
-						operatingDaySchedules={poiOpDaySchedule}
-						poiName={poiName}
-						lang={lang}
-						scheduleEndDate={operatingSchedules?.[0]?.endDate}
-					/>
-				</Conditional>
 				<Conditional if={subtext}>
 					<ReadMoreBox height={68} readMoreHeight={48}>
 						<LH2 className={'collection-desc'}>{subtext}</LH2>
 					</ReadMoreBox>
+				</Conditional>
+				<Conditional if={operatingSchedules}>
+					<div className='operating-hour-tag-wrapper'>
+						<OperatingHourTag
+							operatingSchedules={operatingSchedules}
+							poiName={poiName}
+							lang={lang}
+						/>
+					</div>
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>

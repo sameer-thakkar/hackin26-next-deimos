@@ -83,6 +83,8 @@ export const ComboAdditionalFees = ({
 }) => {
 	const isDesktop = !isMobile;
 
+	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+
 	const tooltipHtml = (
 		<>
 			<Layout>
@@ -103,7 +105,10 @@ export const ComboAdditionalFees = ({
 										limit: 25,
 									}),
 								)}
-								price={formatPrice(extraChargesValue, currency)}
+								price={formatPrice(
+									extraChargesValue,
+									currenciesMap[currency],
+								)}
 								isMobile={isMobile}
 							/>
 						</Conditional>

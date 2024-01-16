@@ -234,7 +234,12 @@ const RegularCalendarForBroadway = ({
 }: any) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
-	const pricingTrimRule = usePricingTrimingRule(inventoryListsMap, currVisibleMonth, nextVisibleMonth, currenciesMap)
+	const pricingTrimRule = usePricingTrimingRule(
+		inventoryListsMap,
+		currVisibleMonth,
+		nextVisibleMonth,
+		currenciesMap,
+	);
 	const isDesktop = PlatformUtils.isDesktop();
 
 	const onMonthChange = (direction: any) => {
@@ -327,7 +332,11 @@ const RegularCalendarForBroadway = ({
 					if (priceTag) {
 						const { price, currency } = priceTag;
 						displayCurrency = currency;
-						displayPrice = getPriceFormatWithTrimRule(price, currenciesMap?.[priceTag.currency], pricingTrimRule)
+						displayPrice = getPriceFormatWithTrimRule(
+							price,
+							currenciesMap?.[priceTag.currency],
+							pricingTrimRule,
+						);
 						isMinPriceDate = price <= medianPrice;
 					}
 
@@ -370,7 +379,8 @@ const RegularCalendarForBroadway = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					* {strings.formatString(
+					*{' '}
+					{strings.formatString(
 						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 						`${currencyName} (${symbol})`,
 					)}

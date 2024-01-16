@@ -34,8 +34,6 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
-import dayjs from 'Utils/dayjsUtil';
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
@@ -163,10 +161,20 @@ const HeadingSection = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 		}
 
+		.operating-hour-tag-content-separator {
+			margin: 1.6rem 2.4rem 1.6rem 0;
+			width: 100%;
+			max-width: 42rem;
+			background: ${colors.GREY.E2};
+			border: none;
+			height: 0.1rem;
+		}
+
 		.ratings-oh {
 			display: flex;
 			align-items: center;
 			gap: 1.6rem;
+			margin-bottom: 0.8rem;
 		}
 
 		.oh-tag {
@@ -206,7 +214,7 @@ const HeadingSection = styled.div`
 
 			.ratings-count {
 				color: ${colors.GREY_DS.G3};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 			}
 		}
 
@@ -324,21 +332,7 @@ const CollectionsPage = ({
 		poiInfo,
 	}: { videos: Videos } = collectionsInfo;
 
-	let poiOpDaySchedule;
-
 	const { operatingSchedules, name: poiName } = poiInfo ?? {};
-
-	if (
-		!!operatingSchedules &&
-		operatingSchedules?.length &&
-		checkIfDateInBetweenDateRange({
-			date: dayjs().toString(),
-			startDate: operatingSchedules[0].startDate,
-			endDate: operatingSchedules[0].endDate,
-		})
-	) {
-		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
-	}
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -426,57 +420,55 @@ const CollectionsPage = ({
 				<Conditional if={!subtext}>
 					<HeadingSection>
 						<div className='content-container'>
-							<LH1 className={'collection-name'}>
-								{collectionDisplayName}
-							</LH1>
 							<div className={ratingsOHClassNames}>
 								<CollectionRating
 									showCollectionRating={showCollectionRating}
 									ratingsInfo={ratingsInfo}
 								/>
-								<Conditional if={poiOpDaySchedule}>
-									<OperatingHourTag
-										operatingDaySchedules={poiOpDaySchedule}
-										poiName={poiName}
-										lang={lang}
-										scheduleEndDate={
-											operatingSchedules?.[0]?.endDate
-										}
-									/>
-								</Conditional>
 							</div>
-							<SpaceBlock size={4} />
+							<LH1 className={'collection-name'}>
+								<CollectionRating
+									showCollectionRating={showCollectionRating}
+									ratingsInfo={ratingsInfo}
+								/>
+							</LH1>
+							<SpaceBlock size={1.6} />
+							<Conditional if={operatingSchedules}>
+								<OperatingHourTag
+									operatingSchedules={operatingSchedules}
+									poiName={poiName}
+									lang={lang}
+								/>
+							</Conditional>
 						</div>
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={subtext}>
 					<HeadingSection>
 						<div className='content-container'>
-							<LH1 className={'collection-name'}>
-								{collectionDisplayName}
-							</LH1>
 							<div className={ratingsOHClassNames}>
 								<CollectionRating
 									showCollectionRating={showCollectionRating}
 									ratingsInfo={ratingsInfo}
 								/>
-								<Conditional if={poiOpDaySchedule}>
-									<OperatingHourTag
-										operatingDaySchedules={poiOpDaySchedule}
-										poiName={poiName}
-										lang={lang}
-										scheduleEndDate={
-											operatingSchedules?.[0]?.endDate
-										}
-									/>
-								</Conditional>
 							</div>
+							<LH1 className={'collection-name'}>
+								{collectionDisplayName}
+							</LH1>
 							<LSpan className={'collection-desc'}>
 								{truncateWithEllipsis({
 									text: subtext,
 									limit: 400,
 								})}
 							</LSpan>
+							<Conditional if={operatingSchedules}>
+								<hr className='operating-hour-tag-content-separator' />
+								<OperatingHourTag
+									operatingSchedules={operatingSchedules}
+									poiName={poiName}
+									lang={lang}
+								/>
+							</Conditional>
 						</div>
 						<ImageWrapper>
 							{videos?.length ? (

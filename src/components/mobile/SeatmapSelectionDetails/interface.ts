@@ -1,4 +1,4 @@
-import { ICurrency } from "Constants/currency";
+import { ICurrency } from 'Constants/currency';
 
 export type seatmapSeatsColumnProps = {
 	inventoryMap?: any;

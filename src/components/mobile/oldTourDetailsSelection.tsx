@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import Router from 'next/router';
 import styled from 'styled-components';
 
-import { Button, TextBlock, getFontDetailsByLabel } from '@headout/aer';
+import { Button, getFontDetailsByLabel,TextBlock } from '@headout/aer';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
@@ -332,12 +332,14 @@ const TourDetailsSelection = ({
 					</TitleText>
 					<TextBlock
 						className='block'
-						style={{marginTop: '0.4rem'}}
+						style={{ marginTop: '0.4rem' }}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
 						{strings.formatString(
 							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-							`${pricing?.currency?.code || ''} (${pricing?.currency?.localSymbol || ''})`,
+							`${pricing?.currency?.code || ''} (${
+								pricing?.currency?.localSymbol || ''
+							})`,
 						)}
 					</TextBlock>
 					<TourDateListWrapper

@@ -26,9 +26,11 @@ const StyledTable = styled.table`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 			display: flex;
 			gap: 2.4rem;
+
 			td {
 				width: 22rem;
 			}
+
 			&.active {
 				font-weight: 500;
 				color: ${colors.PURPS_DARK};
@@ -55,44 +57,42 @@ const Table = ({
 	return (
 		<StyledTable>
 			<tbody>
-				{operatingDaySchedules.map(
-					(dayObj: TOperatingDaySchedule, index: number) => {
-						const localeWeekday =
-							localeMap[dayObj.dayOfWeek.toLowerCase()];
-						const isActive =
-							isActiveSchedule &&
-							isSameWeekday(localeWeekday, undefined, timezone);
+				{operatingDaySchedules.map((dayObj, index) => {
+					const localeWeekday =
+						localeMap[dayObj.dayOfWeek.toLowerCase()];
+					const isActive =
+						isActiveSchedule &&
+						isSameWeekday(localeWeekday, undefined, timezone);
 
-						let operationalHrTime;
-						if (dayObj.openingTime && dayObj.closingTime)
-							operationalHrTime =
-								getHumanReadableTime(dayObj.openingTime, lang) +
-								' - ' +
-								getHumanReadableTime(dayObj.closingTime, lang);
+					let operationalHrTime;
+					if (dayObj.openingTime && dayObj.closingTime)
+						operationalHrTime =
+							getHumanReadableTime(dayObj.openingTime, lang) +
+							' - ' +
+							getHumanReadableTime(dayObj.closingTime, lang);
 
-						return (
-							<tr
-								className={isActive ? 'active' : ''}
-								key={index + dayObj.dayOfWeek}
-							>
-								<td>{localeWeekday}</td>
-								<td>
-									{dayObj.closed
-										? strings.CLOSED
-										: operationalHrTime}
-								</td>
-								<td>
-									<Conditional if={dayObj.lastEntryTime}>
-										{strings.LAST_ENTRY}{' '}
-										{getHumanReadableTime(
-											dayObj.lastEntryTime as string,
-										)}
-									</Conditional>
-								</td>
-							</tr>
-						);
-					},
-				)}
+					return (
+						<tr
+							className={isActive ? 'active' : ''}
+							key={index + dayObj.dayOfWeek}
+						>
+							<td>{localeWeekday}</td>
+							<td>
+								{dayObj.closed
+									? strings.CLOSED
+									: operationalHrTime}
+							</td>
+							<td>
+								<Conditional if={dayObj.lastEntryTime}>
+									{strings.LAST_ENTRY}{' '}
+									{getHumanReadableTime(
+										dayObj.lastEntryTime as string,
+									)}
+								</Conditional>
+							</td>
+						</tr>
+					);
+				})}
 			</tbody>
 		</StyledTable>
 	);

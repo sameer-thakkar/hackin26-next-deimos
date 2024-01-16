@@ -16,6 +16,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTable = styled.table`
 	width: 100%;
+
 	tbody {
 		padding: 1.6rem 1.6rem 0.8rem;
 		display: flex;
@@ -23,27 +24,33 @@ const StyledTable = styled.table`
 		gap: 1.2rem;
 		width: 100%;
 		color: ${colors.GREY_DS.G3};
+
 		tr {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 			display: flex;
 			justify-content: space-between;
 			gap: 1.6rem;
 			padding-bottom: 1.2rem;
+
 			&:not(:last-child) {
 				border-bottom: solid 1px ${colors.GREY_DS.G7};
 			}
+
 			&.active {
 				font-weight: 500;
 				color: ${colors.PURPS_DARK};
 			}
+
 			td {
 				&:first-child {
 					flex-shrink: 0;
 					width: 8.8rem;
 				}
+
 				&:last-child {
 					width: 19.1rem;
 					flex-grow: 1;
+
 					.last-entry-time {
 						color: ${colors.GREY_DS.G4};
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
@@ -73,45 +80,43 @@ function Table({
 	return (
 		<StyledTable>
 			<tbody>
-				{operatingDaySchedules.map(
-					(dayObj: TOperatingDaySchedule, index: number) => {
-						const localeWeekday =
-							localeMap[dayObj.dayOfWeek.toLowerCase()];
+				{operatingDaySchedules.map((dayObj, index) => {
+					const localeWeekday =
+						localeMap[dayObj.dayOfWeek.toLowerCase()];
 
-						let operationalHrTime;
-						if (dayObj.openingTime && dayObj.closingTime)
-							operationalHrTime =
-								getHumanReadableTime(dayObj.openingTime, lang) +
-								' - ' +
-								getHumanReadableTime(dayObj.closingTime, lang);
-						const isActive =
-							isActiveSchedule &&
-							isSameWeekday(localeWeekday, true, timezone);
+					let operationalHrTime;
+					if (dayObj.openingTime && dayObj.closingTime)
+						operationalHrTime =
+							getHumanReadableTime(dayObj.openingTime, lang) +
+							' - ' +
+							getHumanReadableTime(dayObj.closingTime, lang);
+					const isActive =
+						isActiveSchedule &&
+						isSameWeekday(localeWeekday, true, timezone);
 
-						return (
-							<tr
-								className={isActive ? 'active' : ''}
-								key={index + dayObj.dayOfWeek}
-							>
-								<td>{localeWeekday}</td>
-								<td>
-									{dayObj.closed
-										? strings.CLOSED
-										: operationalHrTime}
+					return (
+						<tr
+							className={isActive ? 'active' : ''}
+							key={index + dayObj.dayOfWeek}
+						>
+							<td>{localeWeekday}</td>
+							<td>
+								{dayObj.closed
+									? strings.CLOSED
+									: operationalHrTime}
 
-									<Conditional if={dayObj.lastEntryTime}>
-										<div className='last-entry-time'>
-											{strings.LAST_ENTRY}{' '}
-											{getHumanReadableTime(
-												dayObj.lastEntryTime as string,
-											)}
-										</div>
-									</Conditional>
-								</td>
-							</tr>
-						);
-					},
-				)}
+								<Conditional if={dayObj.lastEntryTime}>
+									<div className='last-entry-time'>
+										{strings.LAST_ENTRY}{' '}
+										{getHumanReadableTime(
+											dayObj.lastEntryTime as string,
+										)}
+									</div>
+								</Conditional>
+							</td>
+						</tr>
+					);
+				})}
 			</tbody>
 		</StyledTable>
 	);

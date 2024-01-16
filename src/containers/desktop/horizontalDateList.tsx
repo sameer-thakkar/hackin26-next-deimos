@@ -23,8 +23,14 @@ import {
 	handleCachedDateExpiry,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
-import { getPricesToDisplay,getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
-import { getPriceFormatWithTrimRule, getPricingTrimRule } from 'Utils/currencyUtils';
+import {
+	getPricesToDisplay,
+	getPriceTagFromCalendarInv,
+} from 'Utils/calendarUtils';
+import {
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice, formatPrice } from 'Utils/gen';
@@ -145,7 +151,7 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 
 	state = {
 		isSingleCalendarMonth: false,
-		trimRule: undefined
+		trimRule: undefined,
 	};
 
 	componentDidMount() {
@@ -158,14 +164,18 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 
 		// Calculate dates that actually should be displayed in horizontal date list
 		(this as any).datesToDisplay = this.getDatesToDisplay({ toStartDate });
-		
+
 		// Compute is each date sold out or not to avoid computation
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
 
-		const pricesToDisplay = getPricesToDisplay(inventoryData, (this as any).datesToDisplay, this.props.currenciesMap)
-		this.setState({ trimRule: getPricingTrimRule(pricesToDisplay) })
+		const pricesToDisplay = getPricesToDisplay(
+			inventoryData,
+			(this as any).datesToDisplay,
+			this.props.currenciesMap,
+		);
+		this.setState({ trimRule: getPricingTrimRule(pricesToDisplay) });
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -301,7 +311,11 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 			if (priceTag) {
 				const { price, currency } = priceTag;
 				const priceTagCurrency = currenciesMap[currency];
-				priceAsString = getPriceFormatWithTrimRule(price, priceTagCurrency, this.state.trimRule)
+				priceAsString = getPriceFormatWithTrimRule(
+					price,
+					priceTagCurrency,
+					this.state.trimRule,
+				);
 			}
 			dateBlocks.push(
 				isComparisonTable ? (

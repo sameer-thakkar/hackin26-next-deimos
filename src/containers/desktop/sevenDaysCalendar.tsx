@@ -274,7 +274,8 @@ const SevenDaysCalendar = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					* {strings.formatString(
+					*{' '}
+					{strings.formatString(
 						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 						`${currencyName} (${symbol})`,
 					)}

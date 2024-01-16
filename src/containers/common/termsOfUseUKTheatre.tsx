@@ -579,9 +579,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							customers of STAR members.
 						</li>
 						<li>
-							To register a dispute through STAR, you should visit <a href='https://www.star.org.uk/dispute-resolution/'>
+							To register a dispute through STAR, you should visit{' '}
+							<a href='https://www.star.org.uk/dispute-resolution/'>
 								https://www.star.org.uk/dispute-resolution/
-							</a> and follow the steps there and complete the relevant
+							</a>{' '}
+							and follow the steps there and complete the relevant
 							form. If you would prefer to write to them, their
 							address is:
 							<br />
@@ -600,7 +602,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 					</StyledTermsSectionTitle>
 					<ol>
 						<li>
-							Please refer our privacy policy by clicking <a href='https://www.headout.com/privacy-policy/'>
+							Please refer our privacy policy by clicking{' '}
+							<a href='https://www.headout.com/privacy-policy/'>
 								here
 							</a>
 							.

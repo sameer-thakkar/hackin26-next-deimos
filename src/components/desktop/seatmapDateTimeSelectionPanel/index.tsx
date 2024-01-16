@@ -52,6 +52,7 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SeatMapSelectionPanel = ({
@@ -59,7 +60,7 @@ const SeatMapSelectionPanel = ({
 	showUndo,
 	undoSeatClear,
 	hasPromotionBanner,
-	currency
+	currency,
 }: seatMapSelectionPanelProps) => {
 	const dispatch = useDispatch();
 	const router = useRouter();
@@ -238,7 +239,9 @@ const SeatMapSelectionPanel = ({
 						>
 							{strings.formatString(
 								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-								`${currency?.code || ''} (${currency?.localSymbol || ''})`,
+								`${currency?.code || ''} (${
+									currency?.localSymbol || ''
+								})`,
 							)}
 						</TextBlock>
 					</SelectDateTitleBlock>

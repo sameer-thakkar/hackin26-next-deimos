@@ -1,9 +1,9 @@
-import { ICurrency } from "Constants/currency";
+import { ICurrency } from 'Constants/currency';
 
 export type seatmapSeatSelectionPanelProps = {
 	tgid?: string;
 	selectedSeats?: any[];
-	currency: ICurrency
+	currency: ICurrency;
 	onSeatAdd?: (...args: any[]) => any;
 	invalidBookableFromSelectedSeats?: any;
 	clearSelectedSeats?: (...args: any[]) => any;

@@ -187,7 +187,9 @@ export class DatePickerBig extends React.Component<
 			const { price, originalPrice, currency } = priceTag;
 			priceToShow = `${currency} ${floorPrice(price)}`;
 			cutPriceToShow =
-				originalPrice > price ? `${currency} ${floorPrice(originalPrice)}` : '';
+				originalPrice > price
+					? `${currency} ${floorPrice(originalPrice)}`
+					: '';
 		}
 
 		return (
