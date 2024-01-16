@@ -57,6 +57,7 @@ type OwnProps = {
 	carouselRef?: LateralCarouselRef;
 	onSlideChanged?: LateralCarouselOnSlideChanged;
 	hidePrevNextArrows?: boolean;
+	customChildrenLength?: number;
 };
 
 const LateralCarousel = ({
@@ -74,8 +75,9 @@ const LateralCarousel = ({
 	carouselRef,
 	onSlideChanged,
 	hidePrevNextArrows = false,
+	customChildrenLength,
 }: OwnProps) => {
-	const target = useRef(null);
+	const target = useRef<HTMLDivElement>(null);
 
 	const [hidePrev, setHidePrev] = React.useState(true);
 	const [hideNext, setHideNext] = React.useState(false);
@@ -89,8 +91,12 @@ const LateralCarousel = ({
 
 	const getChildWidth = useCallback(() => {
 		// @ts-expect-error TS(2531): Object is possibly 'null'.
-		return target.current.offsetWidth / getChildrenAsArray().length;
+		return target.current.offsetWidth / getChildLength();
 	}, [getChildrenAsArray]);
+
+	const getChildLength = useCallback(() => {
+		return customChildrenLength || getChildrenAsArray().length;
+	}, [customChildrenLength, getChildrenAsArray]);
 
 	const prev = () => {
 		const element = target.current,
@@ -146,7 +152,10 @@ const LateralCarousel = ({
 		if (element.style.left === '0px') setHidePrev(true);
 		else setHidePrev(false);
 
-		if (Math.abs(currentLeft) + elementsToShow * childWidth === elWidth)
+		if (
+			Math.round(Math.abs(currentLeft) + elementsToShow * childWidth) ===
+			elWidth
+		)
 			setHideNext(true);
 		else setHideNext(false);
 	};
@@ -158,7 +167,7 @@ const LateralCarousel = ({
 
 	useEffect(() => {
 		const childWidth = getChildWidth();
-		const childrenLength = getChildrenAsArray().length;
+		const childrenLength = getChildLength();
 
 		if (childWidth * elementsToShow >= childWidth * childrenLength)
 			setHideNext(true);

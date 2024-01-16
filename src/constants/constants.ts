@@ -1582,6 +1582,46 @@ export const BLOGS_SUPPORTED_LANG = ['en'];
 export const BLOG_FALLBACK_IMAGE =
 	'https://cdn-imgix-open.headout.com/blog/media/images/Blog.png';
 
+export const BLOG_CARD_IMAGE_HEIGHT = {
+	desk: {
+		default: 284,
+		small: 112,
+	},
+	mweb: {
+		default: 88,
+	},
+};
+
+export const BLOG_CARD_IMAGE_WIDTH = {
+	desk: {
+		default: 282,
+		small: 180,
+	},
+	mweb: {
+		default: 141,
+	},
+};
+
+export const BLOG_GUIDE_CARD_IMAGE_HEIGHT = {
+	desk: {
+		default: 379,
+	},
+	mweb: {
+		default: 152,
+	},
+};
+
+export const BLOG_GUIDE_CARD_IMAGE_WIDTH = {
+	desk: {
+		default: 262,
+	},
+	mweb: {
+		default: 290,
+	},
+};
+export const BLOG_GUIDE_CARD_MAP_IMAGE_HEIGHT = 146;
+export const BLOG_GUIDE_CARD_MAP_IMAGE_WIDTH = 155;
+
 export const LTD_COLLECTION_ID = 167;
 
 export const BROADWAY_COLLECTION_ID = 24;

@@ -106,6 +106,7 @@ const CategoryPageWrapper = styled.div`
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+
 		svg {
 			height: 40em;
 			width: 40em;
