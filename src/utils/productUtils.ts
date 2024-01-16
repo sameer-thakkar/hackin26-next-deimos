@@ -49,6 +49,7 @@ import {
 	getDurationInDays,
 	getDurationInHours,
 	getHumanReadableDateTime,
+	getHumanReadableTime,
 	isDateValid,
 } from './dateUtils';
 import { formatPrice, getDecodedUrlSlugs } from './gen';
@@ -1578,20 +1579,6 @@ export const getUniqueRandomOutputs = ({
 	return selectedOutputs;
 };
 
-export const getRatingColor = (colors: any, averageRating?: number): string => {
-	if (!averageRating) {
-		return colors.CANDY_1;
-	} else if (averageRating >= 4) {
-		return colors.GREEN_DARK;
-	} else if (averageRating >= 3 && averageRating < 4) {
-		return colors.GREEN_DARK_2;
-	} else if (averageRating >= 2 && averageRating < 3) {
-		return colors.JOY_MUSTARD_3;
-	} else {
-		return colors.GREY_DS.G3;
-	}
-};
-
 export const shouldUseSuffixWithHypen = (primaryCollectionId: number) => {
 	return (
 		primaryCollectionId !== LTD_COLLECTION_ID &&
@@ -1613,6 +1600,215 @@ export const getTgidBilink = (state: any, location: any) => {
 	else return bi;
 };
 
+export const getOperatingHoursInfo = (
+	operatingSchedules: {
+		startDate: string;
+		endDate: string;
+		scheduleName: string;
+		operatingDaySchedules: {
+			dayOfWeek: string;
+			openingTime: string | null;
+			closingTime: string | null;
+			lastEntryTime: string | null;
+			closed: boolean;
+		}[];
+	}[],
+	experienceTimezone: string,
+) => {
+	const currentExperienceDateTime = dayjs().tz(experienceTimezone);
+	const dateFormat = 'YYYY-MM-DD';
+	const availableOperatingSchedule = operatingSchedules.find(
+		operatingSchedule => {
+			const {
+				startDate: scheduleStartDate,
+				endDate: scheduleEndDate,
+				operatingDaySchedules,
+			} = operatingSchedule;
+
+			const startDate = dayjs(scheduleStartDate).tz(experienceTimezone);
+			const endDate = dayjs(scheduleEndDate).tz(experienceTimezone);
+
+			return (
+				currentExperienceDateTime.isBetween(startDate, endDate) &&
+				Object.values(operatingDaySchedules).some(
+					daySchedule => !daySchedule.closed,
+				)
+			);
+		},
+	);
+
+	if (!availableOperatingSchedule) {
+		// Find the next available operating schedule.
+		const nextAvailableOperatingSchedule = operatingSchedules.find(
+			operatingSchedule => {
+				const { startDate: scheduleStartDate, operatingDaySchedules } =
+					operatingSchedule;
+
+				const startDate =
+					dayjs(scheduleStartDate).tz(experienceTimezone);
+
+				return (
+					currentExperienceDateTime.isBefore(startDate) &&
+					Object.values(operatingDaySchedules).some(
+						daySchedule => !daySchedule.closed,
+					)
+				);
+			},
+		);
+
+		if (!nextAvailableOperatingSchedule) {
+			return {
+				isOpen: false,
+				subtext: null,
+				label: strings.CLOSED,
+			};
+		}
+
+		const { startDate, operatingDaySchedules } =
+			nextAvailableOperatingSchedule;
+		const nextAvailableStartDate = dayjs(startDate).tz(experienceTimezone);
+		const nextAvailableDaySchedule = operatingDaySchedules.find(
+			daySchedule =>
+				!daySchedule.closed &&
+				nextAvailableStartDate
+					.locale('en')
+					.format('dddd')
+					.toUpperCase(),
+		);
+
+		const nextAvailableOperatingHoursInfo = {
+			isOpen: false,
+			subtext:
+				!!nextAvailableDaySchedule?.openingTime &&
+				!!nextAvailableDaySchedule?.closingTime &&
+				`${getHumanReadableTime(
+					nextAvailableDaySchedule.openingTime,
+				)} - ${getHumanReadableTime(
+					nextAvailableDaySchedule.closingTime,
+				)}`,
+			label: strings.formatString(
+				strings.PPD_OPENS_ON,
+				nextAvailableStartDate.format('D MMM YYYY'),
+			),
+			operatingDaySchedules,
+		};
+
+		return nextAvailableOperatingHoursInfo;
+	}
+
+	const { operatingDaySchedules } = availableOperatingSchedule;
+
+	const currentDaySchedule = operatingDaySchedules.find(
+		({ dayOfWeek }) =>
+			dayOfWeek ===
+			currentExperienceDateTime.locale('en').format('dddd').toUpperCase(),
+	);
+
+	const closingDateTimeFormat = currentDaySchedule?.closingTime
+		? `${currentExperienceDateTime.format(dateFormat)} ${
+				currentDaySchedule.closingTime
+		  }`
+		: currentExperienceDateTime.format(dateFormat);
+
+	const openingDateTimeFormat = currentDaySchedule?.openingTime
+		? `${currentExperienceDateTime.format(dateFormat)} ${
+				currentDaySchedule.openingTime
+		  }`
+		: currentExperienceDateTime.format(dateFormat);
+
+	const openingDateTime = dayjs.tz(openingDateTimeFormat, experienceTimezone);
+	const closingDateTime = dayjs.tz(closingDateTimeFormat, experienceTimezone);
+
+	const operatingHoursInfo = {
+		isOpen: true,
+		label: strings.PPD_OPEN_TODAY,
+		subtext:
+			!!currentDaySchedule?.openingTime &&
+			!!currentDaySchedule?.closingTime &&
+			`${getHumanReadableTime(
+				currentDaySchedule.openingTime,
+			)} - ${getHumanReadableTime(currentDaySchedule.closingTime)}`,
+		operatingDaySchedules,
+	};
+
+	if (
+		!currentDaySchedule ||
+		currentDaySchedule?.closed ||
+		(!closingDateTime.isBefore(openingDateTime) &&
+			currentExperienceDateTime.isAfter(closingDateTime))
+	) {
+		let nextAvailableOperatingDay = null;
+		let daysUntilNextAvailableDay = 1;
+
+		while (!nextAvailableOperatingDay && daysUntilNextAvailableDay <= 7) {
+			const currentOperatingDaySchedule = operatingDaySchedules.find(
+				({ dayOfWeek }) =>
+					dayOfWeek ===
+					currentExperienceDateTime
+						.add(daysUntilNextAvailableDay, 'day')
+						.locale('en')
+						.format('dddd')
+						.toUpperCase(),
+			);
+
+			if (!currentOperatingDaySchedule!.closed) {
+				nextAvailableOperatingDay = currentOperatingDaySchedule;
+				break;
+			}
+
+			daysUntilNextAvailableDay += 1;
+		}
+
+		operatingHoursInfo.operatingDaySchedules = operatingDaySchedules;
+		operatingHoursInfo.subtext =
+			!!nextAvailableOperatingDay?.openingTime &&
+			!!nextAvailableOperatingDay?.closingTime &&
+			`${getHumanReadableTime(
+				nextAvailableOperatingDay.openingTime,
+			)} - ${getHumanReadableTime(
+				nextAvailableOperatingDay.closingTime,
+			)}`;
+
+		if (daysUntilNextAvailableDay === 1) {
+			const updatedOperatingHoursInfo = {
+				...operatingHoursInfo,
+				isOpen: false,
+				label: strings.PPD_OPENS_TOMORROW,
+			};
+
+			return updatedOperatingHoursInfo;
+		} else if (
+			daysUntilNextAvailableDay > 1 &&
+			daysUntilNextAvailableDay <= 7
+		) {
+			const nextAvailableStartDate = currentExperienceDateTime
+				.add(daysUntilNextAvailableDay, 'days')
+				.format('dddd');
+
+			const updatedOperatingHoursInfo = {
+				...operatingHoursInfo,
+				isOpen: false,
+				label: strings.formatString(
+					strings.PPD_OPENS_ON,
+					nextAvailableStartDate,
+				),
+			};
+
+			return updatedOperatingHoursInfo;
+		} else {
+			const updatedOperatingHoursInfo = {
+				...operatingHoursInfo,
+				isOpen: false,
+				label: strings.CLOSED,
+			};
+
+			return updatedOperatingHoursInfo;
+		}
+	}
+
+	return operatingHoursInfo;
+};
+
 export const shouldShowEntitiesInBreadcrumbs = ({
 	product,
 	categoriesAndSubCategoriesInfo,
@@ -1620,7 +1816,10 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	product: any;
 	categoriesAndSubCategoriesInfo: any;
 }) => {
-	const { primaryCategory, primarySubCategory } = product;
+	const {
+		primaryCategory: { id: primaryCategoryId },
+		primarySubCategory: { id: primarySubCategoryId },
+	} = product;
 
 	let showCategory = false,
 		showSubCategory = false;
@@ -1628,9 +1827,9 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	categoriesAndSubCategoriesInfo.forEach(
 		(entity: { id: number; isCategory: boolean }) => {
 			const { id, isCategory } = entity;
-			if (isCategory && id === primaryCategory?.id) {
+			if (isCategory && id === primaryCategoryId) {
 				showCategory = true;
-			} else if (id === primarySubCategory?.id) {
+			} else if (id === primarySubCategoryId) {
 				showSubCategory = true;
 			}
 		},

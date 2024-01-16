@@ -43,14 +43,14 @@ export const OperatingHoursClosed = () => {
 			viewBox='0 0 20 20'
 		>
 			<path
-				fill='#CC7E63'
-				stroke='#CC7E63'
+				fill='#888888'
+				stroke='#888888'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 				d='M3 6.5h14c.662 0 1.1.468 1.1.929v8.642c0 .461-.438.929-1.1.929H3c-.662 0-1.1-.468-1.1-.929V7.43c0-.461.438-.929 1.1-.929z'
 			></path>
 			<path
-				stroke='#CC7E63'
+				stroke='#888888'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 				d='M7.5 5l1.732-2.078a1 1 0 011.536 0L12.5 5'

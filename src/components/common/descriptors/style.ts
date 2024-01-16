@@ -19,41 +19,20 @@ export const DescriptorsWrapper = styled.div`
 	}
 `;
 
-export const Descriptor = styled.div<{
-	$descriptors: number;
-}>`
+export const Descriptor = styled.div`
 	display: flex;
 	align-items: flex-start;
 	gap: 0.8rem;
 
 	@media (min-width: 768px) {
-		flex-direction: column;
-		flex: 0 0 calc(25% - 2.4rem);
-
+		flex: 0 0 calc(50% - 2.4rem);
 		button {
 			margin-top: -0.4rem;
 		}
 
-		${({ $descriptors }) =>
-			$descriptors <= 2 &&
-			`
-		 	flex-direction: row;
-
-            &:first-child:not(:has(button)) {
-                flex: 0 0 28.2rem;
-            }
-
-			&:last-child {
-				flex: 1;
-			}
-
-			&:has(button) {
-				button {
-					margin-left: 2.4rem;
-                    margin-top: 1.2rem;
-				}
-			}
-		`}
+		&:has(button) > button {
+			margin: 1.2rem 2.4rem 0 auto;
+		}
 	}
 `;
 
@@ -66,6 +45,7 @@ export const IconWrapper = styled.div<{ $backgroundColor: string }>`
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	margin-top: 0.2rem;
 
 	svg {
 		height: 2rem;
@@ -94,7 +74,7 @@ export const InfoWrapper = styled.div`
 		align-self: center;
 	}
 
-	p {
+	.descriptor-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY_DS['G3']};
 	}

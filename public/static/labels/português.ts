@@ -146,7 +146,8 @@ export const PT = {
 	PPD_VIEW_TIMINGS: 'Ver horários',
 	PPD_OPEN_TODAY: 'Aberto hoje',
 	PPD_OPENS_TODAY: 'Abre hoje: {0} - {1}',
-	PPD_OPENS_ON: 'Abre {0}: {1} - {2}',
+	PPD_OPENS_TOMORROW: 'Abre amanhã',
+	PPD_OPENS_ON: 'Abre {0}',
 	PPD_CLOSES_AT: 'Fecha às {0}',
 	PPD_EXTENDED_VALIDITY:
 		'Visite a qualquer momento até {0} sem se preocupar com a escolha da data hoje',

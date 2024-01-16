@@ -29,5 +29,6 @@ export type TPoiData = {
 };
 export type TProps = {
 	data: TPoiData;
+	timezone?: string;
 	lang?: string;
 };

@@ -146,8 +146,8 @@ export const EN = {
 	PPD_GROUP_SIZE: 'Group size {0}',
 	PPD_VIEW_TIMINGS: 'View timings',
 	PPD_OPEN_TODAY: 'Open today',
-	PPD_OPENS_TODAY: 'Opens today: {0} - {1}',
-	PPD_OPENS_ON: 'Opens {0}: {1} - {2}',
+	PPD_OPENS_TOMORROW: 'Opens tomorrow',
+	PPD_OPENS_ON: 'Opens {0}',
 	PPD_CLOSES_AT: 'Closes at {0}',
 	PPD_EXTENDED_VALIDITY:
 		'Visit anytime until {0} without worrying about committing to a date today',

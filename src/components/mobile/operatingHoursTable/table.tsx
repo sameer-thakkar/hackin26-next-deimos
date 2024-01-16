@@ -58,10 +58,12 @@ function Table({
 	operatingDaySchedules,
 	isActiveSchedule,
 	lang,
+	timezone,
 }: {
 	operatingDaySchedules: TOperatingDaySchedule[];
 	isActiveSchedule: boolean;
 	lang?: string;
+	timezone?: string;
 }) {
 	const localeMap = useMemo(
 		() => getWeekdayLocaleMap({ currentLang: lang, short: true }),
@@ -84,7 +86,7 @@ function Table({
 								getHumanReadableTime(dayObj.closingTime, lang);
 						const isActive =
 							isActiveSchedule &&
-							isSameWeekday(localeWeekday, true);
+							isSameWeekday(localeWeekday, true, timezone);
 
 						return (
 							<tr

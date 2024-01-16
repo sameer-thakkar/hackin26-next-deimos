@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -8,7 +8,6 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
-import type { TOperatingOpenDay } from 'Components/desktop/operatingHoursTable/type';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
@@ -24,16 +23,12 @@ import {
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import {
-	countNoOfDaysFromToday,
-	formatDurationToHoursMinutes,
-	getHumanReadableTime,
-} from 'Utils/dateUtils';
+import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
+import { getOperatingHoursInfo } from 'Utils/productUtils';
 import { getDeviceType } from 'Utils/stateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { CALENDAR_CONSTS, DEVICE_TYPE } from 'Constants/constants';
+import { DEVICE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -69,16 +64,14 @@ type ProductDescriptor = {
 };
 
 const DESCRIPTORS_RANKING = [
+	'OPERATING_HOURS',
 	'FREE_CANCELLATION',
 	'EXTENDED_VALIDITY',
 	'FLEXIBLE_DURATION',
 	'DURATION',
-	'OPERATING_HOURS',
 	'AUDIO_GUIDE',
 	'MEALS_INCLUDED',
 ];
-
-const dateFormat = 'YYYY-MM-DD';
 
 const LongDescriptors = ({ product, lang }: any) => {
 	const {
@@ -90,8 +83,11 @@ const LongDescriptors = ({ product, lang }: any) => {
 		ticketValidity,
 		city,
 	} = product;
+	const { timeZone: experienceTimezone } = city;
 
 	const [showOhTable, setShowOhTable] = useState(false);
+	const [operatingDaySchedules, setOperatingDaySchedules] = useState([]);
+	const [experienceDescriptors, setExperienceDescriptors] = useState([]);
 	const isMobile = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
 	);
@@ -148,7 +144,10 @@ const LongDescriptors = ({ product, lang }: any) => {
 			boldSubtext: true,
 		},
 		OPERATING_HOURS: {
-			background: colors.FADED_GREEN,
+			// Default to closed.
+			icon: <OperatingHoursClosed />,
+			background: colors.GREY_DS.G8,
+			label: strings.CLOSED,
 			actionLabel: strings.PPD_VIEW_TIMINGS,
 			action: showOperatingHours,
 		},
@@ -166,139 +165,73 @@ const LongDescriptors = ({ product, lang }: any) => {
 		},
 	};
 
-	const availableDescriptors = descriptors
-		.filter((descriptor: ProductDescriptor) =>
-			DESCRIPTORS_RANKING.includes(descriptor.code),
-		)
-		.map(({ code }: ProductDescriptor) => code);
-
-	if (
-		isTourGroupOpenDated(product) &&
-		availableDescriptors.includes('EXTENDED_VALIDITY')
-	) {
-		const extendedValidityIndex =
-			availableDescriptors.indexOf('EXTENDED_VALIDITY');
-		availableDescriptors.splice(extendedValidityIndex, 1);
-	}
-
-	if (!minDuration || !maxDuration) {
-		availableDescriptors.push('FLEXIBLE_DURATION');
-	} else {
-		availableDescriptors.push('DURATION');
-	}
-
-	const hasOperatingHours =
-		poiInfo?.length &&
-		poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
-
-	if (hasOperatingHours) {
-		const { timeZone: experienceTimeZone } = city;
-
-		availableDescriptors.push('OPERATING_HOURS');
-		const { operatingSchedules } = poiInfo.find(
-			(poiData: any) => poiData.operatingSchedules?.length,
-		);
-
-		const { operatingDaySchedules, endDate: operatingSchedulesEndDate } =
-			operatingSchedules[0];
-
-		const currentDayScheduleIndex = operatingDaySchedules.findIndex(
-			(day: any) =>
-				day.dayOfWeek.toLowerCase() ===
-				dayjs().locale('en').format('dddd').toLowerCase(),
-		);
-
-		const currentDaySchedule =
-			operatingDaySchedules[currentDayScheduleIndex];
-		const currentTimeAtExperience = dayjs().tz(experienceTimeZone);
-
-		const openingDateTimeFormat = currentDaySchedule?.openingTime
-			? `${currentTimeAtExperience.format(dateFormat)} ${
-					currentDaySchedule.openingTime
-			  }`
-			: currentTimeAtExperience.format(dateFormat);
-		const openingDateTime = dayjs.tz(
-			openingDateTimeFormat,
-			experienceTimeZone,
-		);
-
-		const closingDateTimeFormat = currentDaySchedule?.closingTime
-			? `${currentTimeAtExperience.format(dateFormat)} ${
-					currentDaySchedule.closingTime
-			  }`
-			: currentTimeAtExperience.format(dateFormat);
-
-		const closingDateTime = dayjs.tz(
-			closingDateTimeFormat,
-			experienceTimeZone,
-		);
-
-		// Check if the experience is open today, but client's time is still early.
-		if (
-			!currentDaySchedule.closed &&
-			currentTimeAtExperience.isBefore(openingDateTime)
-		) {
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
-				<OperatingHoursClosed />
-			);
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background = colors.FADED_PALE;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = strings.CLOSED;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = strings.formatString(
-				strings.PPD_OPENS_TODAY,
-				getHumanReadableTime(currentDaySchedule.openingTime),
-				getHumanReadableTime(currentDaySchedule.closingTime),
-			);
-		} else if (
-			currentDaySchedule.closed ||
-			currentTimeAtExperience.isAfter(closingDateTime)
-		) {
-			const endDateLimit =
-				countNoOfDaysFromToday(operatingSchedulesEndDate) +
-				currentDayScheduleIndex;
-			let nextDayIndex = currentDaySchedule.closed
-				? currentDayScheduleIndex
-				: currentDayScheduleIndex + 1;
-
-			while (
-				operatingDaySchedules[nextDayIndex % 7].closed &&
-				nextDayIndex < endDateLimit &&
-				nextDayIndex < CALENDAR_CONSTS.TOTAL_WEEK_DAYS * 2 - 1
+	useEffect(() => {
+		const availableDescriptors = descriptors
+			.filter((descriptor: ProductDescriptor) =>
+				DESCRIPTORS_RANKING.includes(descriptor.code),
 			)
-				nextDayIndex++;
+			.map(({ code }: ProductDescriptor) => code);
 
-			const nextDaySchedule = operatingDaySchedules[
-				nextDayIndex % CALENDAR_CONSTS.TOTAL_WEEK_DAYS
-			] as TOperatingOpenDay;
-
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
-				<OperatingHoursClosed />
-			);
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background = colors.FADED_PALE;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = strings.CLOSED;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = strings.formatString(
-				strings.PPD_OPENS_ON,
-				capitalizeFirstLetter(nextDaySchedule.dayOfWeek),
-				getHumanReadableTime(nextDaySchedule.openingTime),
-				getHumanReadableTime(nextDaySchedule.closingTime),
-			);
-		} else {
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = <OperatingHoursOpen />;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = strings.PPD_OPEN_TODAY;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = strings.formatString(
-				strings.PPD_CLOSES_AT,
-				getHumanReadableTime(currentDaySchedule.closingTime),
-			);
+		if (
+			isTourGroupOpenDated(product) &&
+			availableDescriptors.includes('EXTENDED_VALIDITY')
+		) {
+			const extendedValidityIndex =
+				availableDescriptors.indexOf('EXTENDED_VALIDITY');
+			availableDescriptors.splice(extendedValidityIndex, 1);
 		}
-	}
 
-	const descriptorsList: Record<string, any>[] = DESCRIPTORS_RANKING.filter(
-		(code: string) => availableDescriptors.includes(code),
-	).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
+		if (!minDuration || !maxDuration) {
+			availableDescriptors.push('FLEXIBLE_DURATION');
+		} else {
+			availableDescriptors.push('DURATION');
+		}
+
+		const hasOperatingHours =
+			poiInfo?.length &&
+			poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
+
+		if (hasOperatingHours) {
+			availableDescriptors.push('OPERATING_HOURS');
+
+			const { operatingSchedules } = poiInfo.find(
+				(poiData: any) => poiData.operatingSchedules?.length,
+			);
+
+			const operatingHoursInfo = getOperatingHoursInfo(
+				operatingSchedules,
+				experienceTimezone,
+			);
+
+			const { label, subtext, isOpen, operatingDaySchedules }: any =
+				operatingHoursInfo;
+
+			if (operatingDaySchedules)
+				setOperatingDaySchedules(operatingDaySchedules);
+
+			if (isOpen) {
+				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
+					<OperatingHoursOpen />
+				);
+				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
+					colors.FADED_GREEN;
+			}
+
+			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = label;
+			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = subtext;
+		}
+
+		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
+			(code: string) => availableDescriptors.includes(code),
+		).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
+
+		setExperienceDescriptors(mappedDescriptorsList);
+	}, []);
 
 	return (
 		<>
 			<DescriptorsWrapper>
-				{descriptorsList.map((descriptor, index) => {
+				{experienceDescriptors.map((descriptor, index) => {
 					const {
 						boldSubtext,
 						subtext,
@@ -310,10 +243,7 @@ const LongDescriptors = ({ product, lang }: any) => {
 						actionLabel,
 					} = descriptor;
 					return (
-						<Descriptor
-							key={index}
-							$descriptors={descriptorsList.length}
-						>
+						<Descriptor key={index}>
 							<IconWrapper $backgroundColor={background}>
 								{icon}
 							</IconWrapper>
@@ -327,7 +257,9 @@ const LongDescriptors = ({ product, lang }: any) => {
 							>
 								<DescriptorTitle>{label}</DescriptorTitle>
 								<Conditional if={subtext}>
-									<p className='descriptor-text'>{subtext}</p>
+									<div className='descriptor-text'>
+										{subtext}
+									</div>
 								</Conditional>
 							</InfoWrapper>
 
@@ -341,7 +273,7 @@ const LongDescriptors = ({ product, lang }: any) => {
 				})}
 			</DescriptorsWrapper>
 
-			{!!hasOperatingHours && (
+			{operatingDaySchedules.length > 0 && (
 				<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
 					<PopUpSlide
 						visible={showOhTable}
@@ -371,12 +303,10 @@ const LongDescriptors = ({ product, lang }: any) => {
 							</div>
 
 							<OhMwebTable
-								operatingDaySchedules={
-									poiInfo[0].operatingSchedules?.[0]
-										.operatingDaySchedules
-								}
+								operatingDaySchedules={operatingDaySchedules}
 								isActiveSchedule={true}
 								lang={lang}
+								timezone={experienceTimezone}
 							/>
 						</StyledDrawerContainer>
 					</PopUpSlide>
@@ -396,11 +326,11 @@ const LongDescriptors = ({ product, lang }: any) => {
 
 								<OhDwebTable
 									operatingDaySchedules={
-										poiInfo[0].operatingSchedules[0]
-											.operatingDaySchedules
+										operatingDaySchedules
 									}
 									isActiveSchedule={true}
 									lang={lang}
+									timezone={experienceTimezone}
 								/>
 							</div>
 						</Modal>

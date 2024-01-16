@@ -147,7 +147,8 @@ export const DE = {
 	PPD_VIEW_TIMINGS: 'Zeiten anzeigen',
 	PPD_OPEN_TODAY: 'Heute geöffnet',
 	PPD_OPENS_TODAY: 'Öffnet heute: {0} - {1}',
-	PPD_OPENS_ON: 'Eröffnet am {0}: {1} - {2}',
+	PPD_OPENS_TOMORROW: 'Öffnet morgen',
+	PPD_OPENS_ON: 'Öffnet {0}',
 	PPD_CLOSES_AT: 'Schließt um {0}',
 	PPD_EXTENDED_VALIDITY:
 		'Es muss kein Datum ausgewählt werden. Der Besuch ist jederzeit möglich bis zum {0}',

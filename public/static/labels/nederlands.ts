@@ -147,7 +147,8 @@ export const NL = {
 	PPD_VIEW_TIMINGS: 'Bekijk openingstijden',
 	PPD_OPEN_TODAY: 'Vandaag open',
 	PPD_OPENS_TODAY: 'Vandaag open: {0} - {1}',
-	PPD_OPENS_ON: 'Opent {0}: {1} - {2}',
+	PPD_OPENS_TOMORROW: 'Opent morgen',
+	PPD_OPENS_ON: 'Opent {0}',
 	PPD_CLOSES_AT: 'Sluit om {0}',
 	PPD_EXTENDED_VALIDITY:
 		'Er hoeft geen datum geselecteerd te worden. Het bezoek is op elk moment mogelijk tot {0}',

@@ -55,15 +55,20 @@ export const createDateRangeList = (
 		}),
 	);
 
-export const isSameWeekday = (day: string, short?: boolean) => {
+export const isSameWeekday = (
+	day: string,
+	short?: boolean,
+	timezone?: string,
+) => {
 	return (
 		dayjs()
+			.tz(timezone)
 			.format(short ? 'ddd' : 'dddd')
 			.toLowerCase() === day.toLowerCase()
 	);
 };
 
-const OperatingHoursTable = ({ data, lang }: TProps) => {
+const OperatingHoursTable = ({ data, lang, timezone }: TProps) => {
 	const { operatingSchedules, name } = data;
 	const [dateRangeIndex, setDateRangeIndex] = useState(0);
 
@@ -79,7 +84,7 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 	const isCurrentSchedule =
 		dateRangeIndex === 0 &&
 		checkIfDateInBetweenDateRange({
-			date: dayjs().toString(),
+			date: dayjs().tz(timezone).toString(),
 			startDate: operatingSchedules[0].startDate,
 			endDate: operatingSchedules[0].endDate,
 		});
