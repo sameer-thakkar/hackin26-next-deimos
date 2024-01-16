@@ -128,7 +128,7 @@ export const ProductContent = styled.div<{
 	isTopPicks?: boolean;
 }>`
 	display: grid;
-	grid-gap: 0.4em;
+	grid-gap: 0.4em 0;
 	grid-template-columns: 1fr auto;
 	grid-template-areas:
 		'tour-l2booster tour-rating'
@@ -188,7 +188,7 @@ export const ProductRatingContainer = styled.div`
 	}
 
 	svg {
-		margin: 1px 0.2rem 0 0;
+		margin: 2px 0.2rem 0 0;
 		height: 1.2rem;
 		width: 1.2rem;
 		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
@@ -198,12 +198,13 @@ export const ProductRatingContainer = styled.div`
 export const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
+
 	.product-rating {
 		letter-spacing: 0.05rem;
 		text-transform: uppercase;
 		display: flex;
 		justify-content: center;
-		align-items: baseline;
+		align-items: center;
 		color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
@@ -211,7 +212,7 @@ export const Ratings = styled.div`
 
 export const Reviews = styled.span`
 	&.review-count {
-		margin-left: 0.4rem;
+		margin-left: 0.2rem;
 		text-transform: uppercase;
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};

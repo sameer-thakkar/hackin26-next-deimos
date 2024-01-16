@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
+import Conditional from 'Components/common/conditional';
+import { CarouselRefActions } from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ReviewElement from 'Components/common/reviewElement';
@@ -11,6 +13,7 @@ import {
 } from 'Components/common/travelerMediaTiles/style';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
@@ -31,6 +34,7 @@ import {
 	Container,
 	GradientWrapper,
 	Heading,
+	HeadingWrapper,
 	LottieContainer,
 	MobileCarousel,
 } from './style';
@@ -43,6 +47,9 @@ const MultiSlideStoryCarousel = dynamic(
 		import(
 			/* webpackChunkName: "MultiSlideStoryCarousel" */ 'Components/common/multiSlideStoryCarousel'
 		),
+);
+const NavigationButtons = dynamic(
+	() => import('Components/desktop/navigationButtons'),
 );
 
 const ReviewSection = ({
@@ -79,6 +86,8 @@ const ReviewSection = ({
 		ref: containerRef,
 		options: { threshold: 0.25 },
 	});
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+	const desktopReviewCarouselRef = useRef<CarouselRefActions>(null);
 
 	useEffect(() => {
 		if (!reviewData) return;
@@ -181,16 +190,33 @@ const ReviewSection = ({
 				</Modal>
 			</ModalContainer>
 			<Container ref={containerRef}>
-				<Heading>
-					{strings.REVIEW_SECTION.HEADING}{' '}
-					<LottieContainer ref={lottieContainerRef} role='none' />
-				</Heading>
+				<HeadingWrapper>
+					<Heading>
+						{strings.REVIEW_SECTION.HEADING}{' '}
+						<LottieContainer ref={lottieContainerRef} role='none' />
+					</Heading>
+					<Conditional if={reviewItems?.length > 4 && isDesktop}>
+						<NavigationButtons
+							showLeftArrow={showLeftArrow}
+							showRightArrow={showRightArrow}
+							prevSlide={
+								desktopReviewCarouselRef.current?.prevSlide
+							}
+							nextSlide={
+								desktopReviewCarouselRef.current?.nextSlide
+							}
+						/>
+					</Conditional>
+				</HeadingWrapper>
+
 				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 					<LateralCarousel
 						elementsToShow={4}
 						elementsToSlide={4}
-						isCardsArrowsRequired={true}
+						isCardsArrowsRequired={false}
 						isCollectionCarousel={true}
+						carouselRef={desktopReviewCarouselRef}
+						onSlideChanged={onSlideChanged}
 					>
 						{reviewItems}
 					</LateralCarousel>

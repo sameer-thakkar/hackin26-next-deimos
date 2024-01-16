@@ -23,29 +23,29 @@ const OriginalPriceText = styled.div`
 `;
 
 const FinalPriceWrapper = styled.div`
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: 500;
-	margin-top: 1px;
-	font-family: 500;
-	display: flex;
-	align-items: center;
+  font-family: ${fonts.HALYARD.DISPLAY};
+  font-weight: 500;
+  margin-top: 1px;
+  font-family: 500;
+  display: flex;
+  align-items: center;
 
-	.final-price-value {
-		font-size: 1.8rem;
-	}
+  .final-price-value {
+    font-size: 1.8rem;
+  }
 
-	.discount-percentage {
-		margin-left: 0.8rem;
-		padding: 0.4rem 0.6rem;
-		border-radius: 0.2rem;
+  .discount-percentage {
+    margin-left: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.4rem;
 
-		font-size: 1.1rem;
-		font-family: ${fonts.HALYARD.TEXT};
-		letter-spacing: 0.02rem;
-		line-height: 1.2rem;
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.WHITE};
-		background-color: ${colors.GREEN_3};
+    font-size: 1.1rem;
+    font-family: ${fonts.HALYARD.TEXT};
+    letter-spacing: 0.02rem;
+    line-height: 1.2rem;
+    font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+    color: ${colors.WHITE};
+    background-color: ${colors.GREEN_3};
 `;
 
 type Props = {

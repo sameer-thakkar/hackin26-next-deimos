@@ -1,12 +1,20 @@
 import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
-import styled from 'styled-components';
-
-import { getFontDetailsByLabel } from '@headout/aer';
 
 import BlogCard from 'Components/common/blogCard';
+import { BlogCardVariant } from 'Components/common/blogCard/interface';
+import type {
+	TBlogPostType,
+	TBlogsSectionProps,
+} from 'Components/common/blogsSection/interface';
+import {
+	BlogsContainer,
+	MobileBlogsContainer,
+	SectionHeaderContainer,
+	SectionHeading,
+} from 'Components/common/blogsSection/styles';
 import Conditional from 'Components/common/conditional';
-import type { CarouselRefActions } from 'Components/common/lateralCarousel';
+import { CarouselRefActions } from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -21,73 +29,18 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
+const BlogGuideCard = dynamic(
+	() =>
+		import(
+			/*webpackChunkName: 'BlogGuideCard' */ 'Components/common/blogGuideCard'
+		),
+);
 const LateralCarousel = dynamic(
 	() => import('Components/common/lateralCarousel'),
-);
-const MobileCarousel = dynamic(
-	() => import('Components/mobile/mobileCarousel'),
 );
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
 );
-
-const BlogsContainer = styled.div<{ hasGreyBackground: boolean }>`
-	margin-top: 4.8rem;
-
-	${({ hasGreyBackground }) =>
-		hasGreyBackground &&
-		`
-		padding-top: 2.4rem;
-		background: ${colors.GREY_DS.G8};
-	`}
-
-	@media (min-width: 768px) {
-		background: ${colors.WHITE};
-		margin: 7.2rem auto;
-	}
-`;
-
-const SectionHeaderContainer = styled.div`
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-`;
-
-export const SectionHeading = styled.h2`
-	margin-bottom: 2.4rem;
-	margin-left: 2.4rem;
-	color: ${colors.GREY_DS.G2};
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-
-	@media (min-width: 768px) {
-		margin-left: 0;
-		margin-bottom: 2rem;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
-`;
-
-const SpaceBlock = styled.div<{ space: number }>`
-	width: 100%;
-	height: ${({ space }) => `${space}rem`};
-`;
-
-export interface TBlogPostType {
-	title: string;
-	summary: string;
-	imageUrl: string;
-	type: string;
-	url: string;
-}
-
-interface TBlogsSectionProps {
-	pageType: string;
-	posts: Array<TBlogPostType>;
-	collectionId?: number;
-	city?: string;
-}
 
 const BlogsSection = ({
 	pageType,
@@ -115,19 +68,66 @@ const BlogsSection = ({
 		}
 	};
 
-	// @ts-expect-error TS(7006): Parameter 'blogPosts' implicitly has an 'any' type... Remove this comment to see the full error message
-	const getBlogsCarousel = (blogPosts, forceCarousel = false) => {
-		if (blogPosts.length === 1 && !forceCarousel)
-			return (
-				<>
-					{isDesktop && <SpaceBlock space={1.2} />}
-					<BlogCard
-						blogPageType={blogPageType}
-						post={blogPosts[0]}
-						isFullWidth
-					/>
-				</>
-			);
+	const populateBlogGuideInBlogPosts = (
+		blogPosts: Array<TBlogPostType>,
+		guide?: TBlogPostType,
+	): Array<
+		TBlogPostType & {
+			isGuideCard?: boolean;
+		}
+	> => {
+		if (guide) {
+			return [{ ...guide, isGuideCard: true }, ...blogPosts];
+		}
+
+		return blogPosts;
+	};
+
+	const getBlogCardElement = (
+		post: TBlogPostType & {
+			isGuideCard?: boolean;
+		},
+		index: number,
+	) => {
+		return (
+			<RenderOneOf
+				positionalConditions={[post.isGuideCard, !post.isGuideCard]}
+			>
+				<BlogGuideCard
+					post={post}
+					blogPageType={blogPageType}
+					city={city}
+					rank={index}
+				/>
+				<BlogCard
+					blogPageType={blogPageType}
+					key={post.title}
+					post={post}
+					rank={index}
+				/>
+			</RenderOneOf>
+		);
+	};
+
+	const getBlogsCarousel = ({
+		blogPosts,
+		forceCarousel = false,
+		guide,
+	}: {
+		blogPosts: Array<TBlogPostType>;
+		forceCarousel?: boolean;
+		guide?: TBlogPostType;
+	}) => {
+		if (blogPosts.length <= 2 && !forceCarousel && !guide) {
+			return blogPosts.map((post, index) => (
+				<BlogCard
+					post={post}
+					blogPageType={blogPageType}
+					key={index}
+					variant={BlogCardVariant.SMALL}
+				/>
+			));
+		}
 
 		const carouselSettings = {
 			elementsToSlide: 2,
@@ -136,6 +136,10 @@ const BlogsSection = ({
 			isCollectionCarousel: false,
 			isCardsArrowsRequired: true,
 			hidePrevNextArrows: true,
+			// Adding 2 since the width of the guide card = 2 blog card
+			customChildrenLength: guide
+				? blogPosts.length + 2
+				: blogPosts.length,
 		};
 
 		return (
@@ -148,25 +152,15 @@ const BlogsSection = ({
 					onSlideChanged={onSlideChanged}
 					{...carouselSettings}
 				>
-					{blogPosts.map((post: any, index: any) => (
-						<BlogCard
-							blogPageType={blogPageType}
-							key={post.title}
-							post={post}
-							rank={index}
-						/>
-					))}
+					{populateBlogGuideInBlogPosts(blogPosts, guide).map(
+						(post, index) => getBlogCardElement(post, index),
+					)}
 				</LateralCarousel>
-				<MobileCarousel>
-					{blogPosts.map((post: any, index: any) => (
-						<BlogCard
-							blogPageType={blogPageType}
-							key={post.title}
-							post={post}
-							rank={index}
-						/>
-					))}
-				</MobileCarousel>
+				<MobileBlogsContainer>
+					{populateBlogGuideInBlogPosts(blogPosts, guide).map(
+						(post, index) => getBlogCardElement(post, index),
+					)}
+				</MobileBlogsContainer>
 			</RenderOneOf>
 		);
 	};
@@ -207,20 +201,13 @@ const BlogsSection = ({
 	const getCityOrBroadwayLTDBlogCards = ({ blogs, guide }: any) => {
 		return (
 			<>
-				{blogs && blogs.length >= 1 && getBlogsCarousel(blogs, true)}
-				{blogs.length >= 1 && guide ? (
-					<SpaceBlock space={isDesktop ? 7.2 : 6.4} />
-				) : (
-					<SpaceBlock space={isDesktop ? 1.2 : 0} />
-				)}
-				{guide && (
-					<BlogCard
-						blogPageType={blogPageType}
-						city={city}
-						isFullWidth
-						post={guide}
-					/>
-				)}
+				{blogs &&
+					blogs.length >= 1 &&
+					getBlogsCarousel({
+						blogPosts: blogs,
+						forceCarousel: true,
+						guide,
+					})}
 			</>
 		);
 	};
@@ -241,10 +228,10 @@ const BlogsSection = ({
 						guide,
 					});
 				}
-				return getBlogsCarousel(posts);
+				return getBlogsCarousel({ blogPosts: posts });
 			case PAGE_TYPE.CATEGORY:
 			case PAGE_TYPE.SUB_CATEGORY:
-				return getBlogsCarousel(posts);
+				return getBlogsCarousel({ blogPosts: posts });
 			case PAGE_TYPE.CITY:
 				const { blogs, guide } = getBlogsDataForCityBroadwayLtd({
 					isCity: true,

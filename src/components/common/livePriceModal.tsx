@@ -39,6 +39,7 @@ import {
 } from 'Utils/breakupUtils';
 import { formatPrice as formatPriceUtil } from 'Utils/gen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -187,12 +188,10 @@ const LivePriceModal = ({
 	id,
 	onCheckout,
 	onClose,
-	isDesktop = false,
 }: {
 	id: string;
 	onCheckout: () => void;
 	onClose: (args?: { noTrack?: boolean }) => void;
-	isDesktop?: boolean;
 }) => {
 	const { booking, priceProfile, breakup, pricing, lang, host, product } =
 		useSelector(state => {
@@ -221,16 +220,11 @@ const LivePriceModal = ({
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
-			case BOOKING_FLOW_TYPE.SVG: {
-				const svgStage = isDesktop
-					? BOOKING_FLOW_STAGE.SVG_VARIANT
-					: BOOKING_FLOW_STAGE.SVG_SELECT;
-
+			case BOOKING_FLOW_TYPE.SVG:
 				stage = isBroadwayShow(id)
 					? BOOKING_FLOW_STAGE.SELECT
-					: svgStage;
+					: BOOKING_FLOW_STAGE.SVG_SELECT;
 				break;
-			}
 			default:
 				stage = BOOKING_FLOW_STAGE.SELECT;
 		}
@@ -241,7 +235,7 @@ const LivePriceModal = ({
 			stage,
 		});
 		return `${selectPageUrl}?${QUERY_PARAM.LIVE_PRICE_DISMISS}=true`;
-	}, [product?.flowType, id, lang, isDesktop]);
+	}, [product?.flowType, lang, id]);
 
 	useEffect(() => {
 		trackEvent({
@@ -278,7 +272,9 @@ const LivePriceModal = ({
 		inventoryDiscount > 0 || walletCreditsUsed > 0 || breakup?.usingCoupon;
 	const hasPriceIncreased = priceDelta > 0;
 
-	const ParentComponent = isDesktop ? SlimModal : GenericDrawer;
+	const ParentComponent = PlatformUtils.isDesktop()
+		? SlimModal
+		: GenericDrawer;
 	const IconComponent = hasPriceIncreased
 		? PriceIncreaseIcon
 		: PriceDecreaseIcon;
@@ -310,7 +306,7 @@ const LivePriceModal = ({
 		<Container>
 			<ParentComponent
 				onClose={onClose}
-				{...(!isDesktop && {
+				{...(!PlatformUtils.isDesktop() && {
 					$containerStyles: drawerContainerStyles,
 				})}
 			>
