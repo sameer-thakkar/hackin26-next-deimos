@@ -1165,7 +1165,7 @@ export const IT = {
 	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Seleziona data e ora',
 	//singleDate.jsx
-	NOT_AVAILABLE: 'Non è disponibile',
+	NOT_AVAILABLE: 'Non disponibile',
 
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {

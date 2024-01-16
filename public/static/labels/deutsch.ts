@@ -137,12 +137,12 @@ export const DE = {
 	PPD_AUDIO_GUIDE: 'Audioguide',
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Ein intensiveres Erlebnis mit einem mehrsprachigen Audioguide',
-	PPD_GUIDED_TOUR: 'Geführte tour',
+	PPD_GUIDED_TOUR: 'Geführte Tour',
 	PPD_RETURN_TRANSFERS: 'Transfer inklusive',
 	PPD_MEALS_INCLUDED: 'Inkl. mahlzeit',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Ein leckeres Essen ist in diesem Erlebnis inbegriffen',
-	PPD_VALIDITY: 'Verlängerte gültigkeit',
+	PPD_VALIDITY: 'Verlängerte Gültigkeit',
 	PPD_GROUP_SIZE: 'Gruppengröße {0}',
 	PPD_VIEW_TIMINGS: 'Zeiten anzeigen',
 	PPD_OPEN_TODAY: 'Heute geöffnet',
