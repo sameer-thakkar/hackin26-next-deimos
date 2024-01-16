@@ -52,6 +52,9 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 		'whitelabel-logo': isWhitelabelHost,
 		'with-powered-by': showPoweredLogo,
 	});
+
+	//TODO: This needs to be revisited - @rajat2502
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const logoDimensions = !isWhitelabelHost
 		? PlatformUtils.isDesktop()
 			? LOGO_DIMENSIONS.DESKTOP
@@ -70,11 +73,10 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 					src={logoUrl}
 					alt='Headout logo. Link to home.'
 					className={logoClassNames}
+					useImg
 					priority
 					layout={layout}
-					{...logoDimensions}
 				/>
-
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />
 				</Conditional>
