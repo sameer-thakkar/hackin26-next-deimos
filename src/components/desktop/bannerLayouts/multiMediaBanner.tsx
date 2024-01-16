@@ -1,25 +1,36 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Image from 'Components/common/image';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
 
 import { ImageSvg } from 'Assets/commonSvgs';
+
+import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
-	ssr: false,
-});
-
-const PhotoGallery = dynamic(() => import('Components/desktop/photoGallery'));
+const PlayButton = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PlayButton' */ 'Components/common/video/playButton'
+		),
+);
+const PhotoGallery = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PhotoGallery' */ 'Components/desktop/photoGallery'
+		),
+	{
+		ssr: false,
+	},
+);
 
 const MediaContainer = styled.div`
 	height: 38.75rem;
@@ -36,6 +47,8 @@ const MediaContainer = styled.div`
 `;
 
 const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
+	position: relative;
+
 	.banner-media {
 		transition: filter 0.3s;
 		height: 100% !important;
@@ -46,17 +59,6 @@ const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
 
 	img:hover {
 		filter: brightness(80%) !important;
-	}
-
-	.plyr__controls {
-		.plyr__time,
-		.plyr__menu {
-			flex: 0;
-		}
-	}
-
-	.plyr__poster {
-		background-size: cover;
 	}
 `;
 
@@ -144,7 +146,10 @@ const MultiMediaBanner = ({
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
 	const [initialIndex, setInitialIndex] = useState(0);
+	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
+
+	const hasVideo = !!experienceVideo?.url;
 
 	const handleShowGallery = (index: number) => {
 		onGalleryChange?.(TAB_MAP.gallery);
@@ -152,26 +157,23 @@ const MultiMediaBanner = ({
 		setShowGallery(true);
 	};
 
-	const hasVideo = !!experienceVideo?.url;
 	const renderRightImages = useCallback(() => {
 		if (
 			(hasVideo && imageUploads.length >= 4) ||
 			(!hasVideo && imageUploads.length >= 5)
 		) {
-			const indexStart = hasVideo ? 0 : 1;
-			const indexEnd = hasVideo ? 4 : 5;
-
+			const indexStart = 1,
+				indexEnd = 5;
 			return imageUploads
 				.slice(indexStart, indexEnd)
 				.map((image, index) => (
 					<div key={index} className='media-item'>
 						<Image
-							priority={index === 0}
 							src={image?.url}
 							alt={image?.alt}
 							width={304}
 							height={194}
-							onClick={() => handleShowGallery(index)}
+							onClick={() => handleShowGallery(index + 1)}
 						/>
 					</div>
 				));
@@ -180,7 +182,6 @@ const MultiMediaBanner = ({
 		return (
 			<div className='media-item'>
 				<Image
-					priority={true}
 					src={imageUploads[1]?.url}
 					alt={imageUploads[1]?.alt}
 					width={616}
@@ -191,28 +192,36 @@ const MultiMediaBanner = ({
 		);
 	}, [imageUploads]);
 
+	useEffect(() => {
+		if (experienceVideo?.url) {
+			const youtubeUrl = experienceVideo.url;
+			const thumbnailUrl = getThumbnailFromYTVideoUrl(youtubeUrl);
+
+			const video = {
+				url: thumbnailUrl,
+				alt: 'Youtube Video',
+				youtubeUrl,
+			};
+			setGalleryMedia([video, ...galleryMedia]);
+		}
+	}, [experienceVideo?.url]);
+
 	return (
 		<>
 			<MediaContainer>
 				<LeftMediaContainer $isVideo={hasVideo}>
-					<RenderOneOf
-						positionalConditions={[hasVideo, imageUploads[0]?.url]}
-					>
-						<YoutubeVideo
-							containerClass='banner-media'
-							videoUrl={experienceVideo?.url}
-						/>
-
-						<Image
-							priority
-							className='banner-media'
-							src={imageUploads[0]?.url}
-							alt={imageUploads[0]?.alt}
-							width={620}
-							height={387.5}
-							onClick={() => handleShowGallery(0)}
-						/>
-					</RenderOneOf>
+					<Image
+						priority
+						className='banner-media'
+						src={imageUploads[0]?.url}
+						alt={imageUploads[0]?.alt}
+						width={620}
+						height={387.5}
+						onClick={() => handleShowGallery(0)}
+					/>
+					{hasVideo && (
+						<PlayButton onClick={() => handleShowGallery(0)} />
+					)}
 				</LeftMediaContainer>
 
 				<RightColumnImages
@@ -234,7 +243,7 @@ const MultiMediaBanner = ({
 				productName={productName}
 				showGallery={showGallery}
 				reviews={reviews || []}
-				imageUploads={imageUploads}
+				imageUploads={galleryMedia}
 				videoUrl={experienceVideo?.url}
 				initialIndex={initialIndex}
 				onClose={() => setShowGallery(false)}

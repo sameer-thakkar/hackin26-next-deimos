@@ -1,9 +1,10 @@
 import React, { forwardRef, MouseEventHandler, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
-	CategorySubCategoryIcon,
 	HorizontalTabSection,
 	SubCategoriesContainer,
 	SubCategory,
@@ -14,13 +15,19 @@ import {
 } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
-import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
+
+const DynamicWidthContentCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DynamicWidthContentCarousel' */ 'Components/desktop/dynamicWidthContentCarousel'
+		),
+);
 
 const CategoriesAndSubCategories = forwardRef<
 	HTMLDivElement,
@@ -77,9 +84,10 @@ const CategoriesAndSubCategories = forwardRef<
 						>
 							<TabContentContainer>
 								<CategorySubCategoryIcon
-									$isActive={activeCategory === id}
-									$svgUrl={svgUrl}
-									$isCategory
+									isActive={activeCategory === id}
+									svgUrl={svgUrl}
+									isCategory
+									name={title!}
 								/>
 								<span className='categoryText'>{title}</span>
 								<Conditional if={activeCategory === id}>
@@ -178,7 +186,14 @@ const CategoriesAndSubCategories = forwardRef<
 															}}
 														>
 															<CategorySubCategoryIcon
-																$svgUrl={svgUrl}
+																isActive={false}
+																isCategory={
+																	false
+																}
+																name={
+																	subCategoryText!
+																}
+																svgUrl={svgUrl}
 																className='subCategoryIcon'
 															/>
 															<span className='subCategoryText'>

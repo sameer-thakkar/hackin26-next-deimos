@@ -7,6 +7,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
+import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
@@ -87,14 +89,6 @@ const SubCategoryCardContainer = styled.div<{ svgUrl?: string }>`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 	}
 
-	.sub-category-icon-wrapper {
-		width: 2rem;
-		height: 2rem;
-		margin-right: 0.8rem;
-		background-color: ${colors.GREY_DS.G2};
-		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
-	}
-
 	&:hover,
 	&.selected {
 		background: ${colors.PURPS_LEVEL[10]};
@@ -104,8 +98,8 @@ const SubCategoryCardContainer = styled.div<{ svgUrl?: string }>`
 			color: ${colors.PURPS};
 		}
 
-		.sub-category-icon-wrapper {
-			background-color: ${colors.PURPS};
+		.sub-category-icon img {
+			${EntityIconActiveStyles}
 		}
 	}
 `;
@@ -154,11 +148,12 @@ class SubCategoryCarouselElement extends React.Component<
 		const isCardsArrowsRequired = innerWrapperWidth > 894;
 		const subCollectionCards = subCategoriesInfo.map(subCategory => {
 			const { name, as, id } = subCategory;
+			const isSelected = isSubCategoryPage
+				? Number(id) === Number(subCategoryId)
+				: id === ALL_SUB_CATEGORIES;
 			const subCategoryCardClass = classNames({
 				'sub-category-filters-link': true,
-				selected: isSubCategoryPage
-					? Number(id) === Number(subCategoryId)
-					: id === ALL_SUB_CATEGORIES,
+				selected: isSelected,
 			});
 			return (
 				<LinkContainer key={id}>
@@ -169,7 +164,15 @@ class SubCategoryCarouselElement extends React.Component<
 							svgUrl={getCategoryIconUrl({ entityId: id })}
 						>
 							{id !== ALL_SUB_CATEGORIES && (
-								<div className={'sub-category-icon-wrapper'} />
+								<CategorySubCategoryIcon
+									isActive={isSelected}
+									isCategory={false}
+									svgUrl={getCategoryIconUrl({
+										entityId: id,
+									})}
+									name={name}
+									className='sub-category-icon'
+								/>
 							)}
 							<LSpan className={'sub-category-name'}>
 								{name}

@@ -6,6 +6,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
+import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -32,7 +34,7 @@ const SubCategoryCarouselContainer = styled.div`
 	}
 `;
 
-const SubCategoryCardContainer = styled.a<{ svgUrl: string }>`
+const SubCategoryCardContainer = styled.a`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
@@ -42,14 +44,6 @@ const SubCategoryCardContainer = styled.a<{ svgUrl: string }>`
 	background: ${colors.WHITE};
 	margin-right: 0.8rem;
 	cursor: pointer;
-
-	.sub-category-icon-wrapper {
-		width: 1.6rem;
-		height: 1.6rem;
-		margin-right: 0.8rem;
-		background-color: ${colors.GREY_DS.G2};
-		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
-	}
 
 	.sub-category-name {
 		color: ${colors.GREY['44']};
@@ -66,8 +60,8 @@ const SubCategoryCardContainer = styled.a<{ svgUrl: string }>`
 			color: ${colors.PURPS};
 		}
 
-		.sub-category-icon-wrapper {
-			background: ${colors.PURPS};
+		.sub-category-icon img {
+			${EntityIconActiveStyles}
 		}
 	}
 
@@ -98,20 +92,26 @@ const SubCategoryCarouselElement = (props: Props) => {
 	);
 	const subCollectionCards = subCategoriesInfo.map(subCategory => {
 		const { name, as, id } = subCategory;
+		const isSelected = isSubCategoryPage
+			? Number(id) === Number(subCategoryId)
+			: id === ALL_SUB_CATEGORIES;
 		const subCategoryCardClass = classNames({
-			selected: isSubCategoryPage
-				? Number(id) === Number(subCategoryId)
-				: id === ALL_SUB_CATEGORIES,
+			selected: isSelected,
 		});
 		return (
 			<Link href={as} key={id} passHref>
 				<SubCategoryCardContainer
 					className={subCategoryCardClass}
 					as={'a'}
-					svgUrl={getCategoryIconUrl({ entityId: id })}
 				>
 					<Conditional if={id !== ALL_SUB_CATEGORIES}>
-						<div className='sub-category-icon-wrapper' />
+						<CategorySubCategoryIcon
+							isActive={isSelected}
+							isCategory={false}
+							svgUrl={getCategoryIconUrl({ entityId: id })}
+							name={name}
+							className={'sub-category-icon'}
+						/>
 					</Conditional>
 					<LSpan className={'sub-category-name'}>{name}</LSpan>
 				</SubCategoryCardContainer>

@@ -32,6 +32,11 @@ export const ProductCard = styled.div<{
 		color: ${colors.GREY['44']};
 	}
 
+	&:active:not(:focus-within) {
+		transition: transform 0.35s ease-in-out 0s;
+		transform: scale(0.96);
+	}
+
 	@media (max-width: 768px) {
 		margin: ${props => ((props as any).isProductPage ? '0 1.6rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>

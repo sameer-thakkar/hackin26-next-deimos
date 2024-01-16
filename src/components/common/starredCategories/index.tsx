@@ -1,8 +1,8 @@
 import React, { forwardRef } from 'react';
 import Link from 'next/link';
 
+import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import {
-	CategorySubCategoryIcon,
 	SubCategoriesContainer,
 	SubCategory,
 } from 'Components/common/categoriesAndSubCategories/style';
@@ -47,10 +47,11 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 									}
 								>
 									<CategorySubCategoryIcon
-										$svgUrl={svgUrl}
+										isActive={false}
+										isCategory={isCategory}
+										name={subCategoryText!}
+										svgUrl={svgUrl}
 										className='subCategoryIcon'
-										role='img'
-										aria-hidden='true'
 									/>
 									<span className='subCategoryText'>
 										{subCategoryText}

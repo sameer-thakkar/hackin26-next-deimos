@@ -54,6 +54,12 @@ export const ImagePreview = styled.div<{
 			`
 				: ''};
 	}
+
+	img {
+		width: 100%;
+		height: 100% !important;
+		object-fit: cover;
+	}
 `;
 
 export const SwipeContainer = styled.div<{ $activeSection: string }>`

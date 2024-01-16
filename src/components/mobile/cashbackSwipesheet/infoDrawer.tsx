@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import Lottie from 'lottie-web';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -66,11 +65,13 @@ const InfoDrawer: React.FC<InfoDrawerProps> = ({
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 
-		Lottie.loadAnimation({
-			autoplay: true,
-			loop: true,
-			path: CASHBACK_LOTTIE_URL,
-			container: lottieContainerRef.current,
+		import('lottie-web').then(lottieWebInstance => {
+			lottieWebInstance.default.loadAnimation({
+				autoplay: true,
+				loop: true,
+				path: CASHBACK_LOTTIE_URL,
+				container: lottieContainerRef.current!,
+			});
 		});
 	}, []);
 

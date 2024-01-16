@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 import styled from 'styled-components';
@@ -8,11 +9,10 @@ import withCookies from 'HOC/withCookies';
 
 import Calendar from 'Containers/common/calendar';
 
-import BestPriceGuaranteed from 'Components/common/bestPriceGuaranteed';
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
-import { CashbackBlock } from 'Components/common/cashbackBlock';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ContentBookButton from 'Components/desktop/contentBookButton';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
@@ -55,9 +55,18 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
-import CashbackSliver from './product/cashbackSliver';
-import ContentBookButton from './contentBookButton';
-import TourBasicPriceWrapper from './tourBasicPriceWrapper';
+const CashbackSliver = dynamic(
+	() =>
+		import(
+			/* webchunkName: 'CashbackSliver' */ 'Components/desktop/product/cashbackSliver'
+		),
+);
+const TourBasicPriceWrapper = dynamic(
+	() =>
+		import(
+			/* webchunkName: 'TourBasicPriceWrapper' */ 'Components/desktop/tourBasicPriceWrapper'
+		),
+);
 
 const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};

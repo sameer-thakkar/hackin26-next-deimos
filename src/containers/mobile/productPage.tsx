@@ -15,30 +15,20 @@ import ProductPageBase, {
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
-import Alert from 'Components/common/alert';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import HtmlSection from 'Components/common/htmlSection';
 import { GMap } from 'Components/common/lazyGMap';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
-import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
-import Summary from 'Components/common/summary';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import VariantCardList from 'Components/common/variantCardList';
-import ContentBookButton from 'Components/mobile/contentBookButton';
-import CustomHeader from 'Components/mobile/customHeader';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductBannerContent from 'Components/mobile/productBannerContent';
 import ProductOverview from 'Components/mobile/productOverview';
-import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
-import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
@@ -103,6 +93,61 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const Alert = dynamic(
+	() => import(/* webpackChunkName: 'Alert' */ 'Components/common/alert'),
+);
+const HtmlSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HtmlSection' */ 'Components/common/htmlSection'
+		),
+);
+const ProductPageContentSkeleton = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductPageContentSkeleton' */ 'Components/common/productPageContentSkeleton'
+		),
+);
+const Summary = dynamic(
+	() => import(/* webpackChunkName: 'Summary' */ 'Components/common/summary'),
+);
+const ThingsToDoSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+		),
+);
+const VariantCardList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'VariantCardList' */ 'Components/common/variantCardList'
+		),
+);
+const ContentBookButton = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ContentBookButton' */ 'Components/mobile/contentBookButton'
+		),
+);
+const CustomHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CustomHeader' */ 'Components/mobile/customHeader'
+		),
+);
+const ProductPageCardGrid = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductPageCardGrid' */ 'Components/mobile/productPageCardGrid'
+		),
+);
+const SeatmapDateTimeSelectionDrawer = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SeatmapDateTimeSelectionDrawer' */ 'Components/mobile/seatmapDateTimeSelectionDrawer'
+		),
+);
+
 const OperatingHoursTable = dynamic(
 	() => import('Components/mobile/operatingHoursTable'),
 	{ ssr: true },
@@ -124,7 +169,7 @@ const CalloutBanner = dynamic(
 
 const SectionNavigator = dynamic(
 	import(
-		/* webpackChunkName: 'SectionNavigator */ 'Components/mobile/sectionNavigator'
+		/* webpackChunkName: 'SectionNavigator' */ 'Components/mobile/sectionNavigator'
 	),
 );
 

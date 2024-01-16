@@ -4,7 +4,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import { pill } from 'Containers/common/personaAffinity/entryBox/styles';
 
-import { CategorySubCategoryIcon } from 'Components/common/categoriesAndSubCategories/style';
 import { GradientWrapper } from 'Components/common/reviewSection/style';
 import { disableActions } from 'Components/common/youtubeVideo/style';
 import { CarouselContainer } from 'Components/desktop/dynamicWidthContentCarousel';
@@ -103,6 +102,28 @@ export const Container = styled.div`
 	}
 `;
 
+export const EntityIcon = styled.div<{
+	$isActive?: boolean;
+	$isCategory?: boolean;
+	$svgUrl?: string;
+}>`
+	flex-shrink: 1;
+	height: 2rem;
+	width: 2rem;
+	margin: 0.2rem ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 0.2rem
+		0.2rem;
+
+	background-color: ${({ $isActive }) =>
+		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
+	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
+
+	@media (max-width: 768px) {
+		height: 1.6rem;
+		width: 1.6rem;
+		margin: 0.2rem 0.8rem 0.2rem 0.2rem;
+	}
+`;
+
 export const CarouselItem = styled.a<{ $isActive?: boolean }>`
 	padding: 1rem 1.2rem;
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
@@ -121,7 +142,7 @@ export const CarouselItem = styled.a<{ $isActive?: boolean }>`
 	cursor: ${({ $isActive }) => ($isActive ? 'not-allowed' : 'pointer')};
 	${({ $isActive }) => $isActive && disableActions}
 
-	${CategorySubCategoryIcon} {
+	${EntityIcon} {
 		margin: 0;
 		margin-right: 0.6rem;
 		fill: ${colors.GREY_DS.G3};
@@ -148,7 +169,7 @@ export const MobileCarousel = styled.div`
 		padding: 0.8rem;
 		margin: 0 0.4rem;
 
-		${CategorySubCategoryIcon} {
+		${EntityIcon} {
 			margin-right: 0.4rem;
 			height: 1.6rem;
 			width: 1.6rem;

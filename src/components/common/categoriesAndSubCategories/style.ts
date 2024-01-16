@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -105,18 +105,23 @@ export const TabSectionMobile = styled.ul`
 	}
 `;
 
-export const CategorySubCategoryIcon = styled.div<{
+export const EntityIconActiveStyles = css`
+	filter: invert(21%) sepia() saturate(10000%) hue-rotate(270deg)
+		brightness(86%) contrast(137%) !important;
+`;
+
+export const CategorySubCategoryIconContainer = styled.div<{
 	$isActive?: boolean;
-	$svgUrl: string;
 	$isCategory?: boolean;
 }>`
 	flex-shrink: 1;
-	background-color: ${({ $isActive }) =>
-		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
-	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
 	height: 2rem;
 	width: 2rem;
 	margin: 2px ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 2px 2px;
+
+	img {
+		${({ $isActive }) => $isActive && EntityIconActiveStyles}
+	}
 
 	@media (max-width: 768px) {
 		height: 1.6rem;
@@ -177,8 +182,8 @@ export const SubCategory = styled.a`
 			color: ${colors.BRAND_COLORS.PURPS};
 		}
 
-		.subCategoryIcon {
-			background-color: ${colors.BRAND_COLORS.PURPS};
+		.subCategoryIcon > img {
+			${EntityIconActiveStyles}
 		}
 	}
 

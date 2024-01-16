@@ -2,6 +2,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -64,7 +66,6 @@ export const SectionsListItem = styled.li`
 `;
 
 export const SectionsCardCarousel = styled.button<{
-	svgUrl?: string;
 	categoryName?: string;
 }>`
 	display: flex;
@@ -74,14 +75,6 @@ export const SectionsCardCarousel = styled.button<{
 	padding: 1.1rem 1.5rem;
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
-
-	.sub-category-icon-wrapper {
-		width: 2rem;
-		height: 2rem;
-		margin-right: 0.8rem;
-		background-color: ${colors.GREY_DS.G2};
-		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
-	}
 
 	.sub-category-name {
 		color: ${colors.GREY_DS.G2};
@@ -100,6 +93,10 @@ export const SectionsCardCarousel = styled.button<{
 
 		.sub-category-icon-wrapper {
 			background-color: ${colors.PURPS};
+		}
+
+		.sub-category-icon {
+			${EntityIconActiveStyles}
 		}
 	}
 `;

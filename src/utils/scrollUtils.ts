@@ -1,4 +1,4 @@
-import { PAYMENT_METHODS_CONTAINER_ID } from 'Components/common/multiPaymentMethodSelection';
+import { PAYMENT_METHODS_CONTAINER_ID } from 'Constants/constants';
 
 import requestAnimationFrame from './requestAnimFrameShimLayer';
 /* eslint-disable */

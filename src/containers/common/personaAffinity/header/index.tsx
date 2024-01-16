@@ -5,7 +5,6 @@ import Link from 'next/link';
 
 import PersonaImage from 'Containers/common/personaAffinity/image';
 
-import { CategorySubCategoryIcon } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -34,6 +33,7 @@ import {
 	CarouselItem,
 	Container,
 	CountryInfoContainer,
+	EntityIcon,
 	GradientOuterContainer,
 	Heading,
 	MobileCarousel,
@@ -130,7 +130,7 @@ const Header = ({ currentPersonaId }: TProps) => {
 
 	const carouselItems = personaAffinities?.map(
 		({ displayName, id, urlSlugs, name }, index) => (
-			<Link href={urlSlugs[lang.toUpperCase()]} passHref>
+			<Link href={urlSlugs[lang.toUpperCase()]} passHref key={index}>
 				<CarouselItem
 					$isActive={id === currentPersonaId}
 					onClick={e => {
@@ -144,7 +144,7 @@ const Header = ({ currentPersonaId }: TProps) => {
 					data-persona-list-id={`dpli-${id}`}
 					aria-disabled={id === currentPersonaId}
 				>
-					<CategorySubCategoryIcon $svgUrl={getPersonaIconById(id)} />
+					<EntityIcon $svgUrl={getPersonaIconById(id)} />
 					{displayName}
 				</CarouselItem>
 			</Link>

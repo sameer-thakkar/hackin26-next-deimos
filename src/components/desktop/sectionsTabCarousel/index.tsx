@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
+import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
@@ -133,8 +134,9 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 		const { title, type, entityId, isCategory, lazyContainerId } =
 			sectionTab;
 		const id = getSectionContainerId({ type, title, suffix: '_tabs' });
+		const isSelected = activeSectionId === lazyContainerId;
 		const subCategoryCardClass = classNames({
-			selected: activeSectionId === lazyContainerId,
+			selected: isSelected,
 		});
 
 		return (
@@ -145,13 +147,17 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 					id={id}
 					onClick={() => onSectionTabClick(sectionTab)}
 					categoryName={title}
-					svgUrl={getCategoryIconUrl({
-						entityId,
-						isCategory,
-					})}
 				>
 					<Conditional if={!isOnCollectionsPage}>
-						<div className={'sub-category-icon-wrapper'} />
+						<CategorySubCategoryIcon
+							isActive={isSelected}
+							name={title}
+							className={'sub-category-icon'}
+							svgUrl={getCategoryIconUrl({
+								entityId,
+								isCategory,
+							})}
+						/>
 					</Conditional>
 					<LSpan className={'sub-category-name'}>{title}</LSpan>
 				</SectionsCardCarousel>

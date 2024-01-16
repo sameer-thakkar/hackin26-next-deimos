@@ -5,7 +5,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import colors from 'Static/typography/colors';
 
-const Image = dynamic(() => import('Components/common/image'), { ssr: false });
+const Image = dynamic(() => import('Components/common/image'));
 const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
 	ssr: false,
 });
@@ -44,8 +44,12 @@ const SingleMediaBanner = ({
 	return (
 		<MediaContainer>
 			<RenderOneOf
-				positionalConditions={[!!imageUpload, !!experienceVideo]}
+				positionalConditions={[!!experienceVideo, !!imageUpload]}
 			>
+				<YoutubeVideo
+					containerClass='banner-video'
+					videoUrl={experienceVideo?.url!}
+				/>
 				<Image
 					priority
 					src={imageUpload?.url!}
@@ -54,10 +58,6 @@ const SingleMediaBanner = ({
 					width={893}
 					height={500}
 					cropFaces={false}
-				/>
-				<YoutubeVideo
-					containerClass='banner-video'
-					videoUrl={experienceVideo?.url!}
 				/>
 			</RenderOneOf>
 		</MediaContainer>

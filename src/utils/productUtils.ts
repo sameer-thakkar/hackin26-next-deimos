@@ -1840,3 +1840,9 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 		showSubCategory,
 	};
 };
+
+export const getThumbnailFromYTVideoUrl = (videoUrl: string) => {
+	// video url format: 'https://youtu.be/<video-id>?someQuery'
+	const videoId = new URL(videoUrl).pathname.split('/').pop();
+	return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+};

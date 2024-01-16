@@ -16,33 +16,17 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
-import LongDescriptors from 'Components/common/descriptors/longDescriptors';
-import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import HtmlSection from 'Components/common/htmlSection';
-import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
-import ProductCardList from 'Components/common/productCardList';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
-import Summary from 'Components/common/summary';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import VariantCardList from 'Components/common/variantCardList';
-import MultiMediaBanner from 'Components/desktop/bannerLayouts/multiMediaBanner';
-import SingleMediaBanner from 'Components/desktop/bannerLayouts/singleMediaBanner';
-import BookButtonCard from 'Components/desktop/bookButtonCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRating';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
-import ProductOverview from 'Components/desktop/productOverview';
-import ReviewSection from 'Components/desktop/reviewSection';
-import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
-import SideBarAlert from 'Components/desktop/sideBarAlert';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import VideoCarousel from 'Components/desktop/videoCarousel';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
@@ -95,8 +79,92 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const LongDescriptors = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LongDescriptors' */ 'Components/common/descriptors/longDescriptors'
+		),
+);
+const ShortDescriptors = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ShortDescriptors' */ 'Components/common/descriptors/shortDescriptors'
+		),
+);
+const HtmlSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HtmlSection' */ 'Components/common/htmlSection'
+		),
+);
+const MapSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'MapSection' */ 'Components/common/mapSection'
+		),
+);
+const ProductCardList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductCardList' */ 'Components/common/productCardList'
+		),
+);
+const Summary = dynamic(
+	() => import(/* webpackChunkName: 'Summary' */ 'Components/common/summary'),
+);
+const ThingsToDoSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+		),
+);
+const VariantCardList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'VariantCardList' */ 'Components/common/variantCardList'
+		),
+);
+const MultiMediaBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'MultiMediaBanner' */ 'Components/desktop/bannerLayouts/multiMediaBanner'
+		),
+);
+const SingleMediaBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SingleMediaBanner' */ 'Components/desktop/bannerLayouts/singleMediaBanner'
+		),
+);
+const ProductOverview = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductOverview' */ 'Components/desktop/productOverview'
+		),
+);
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ReviewSection' */ 'Components/desktop/reviewSection'
+		),
+);
+const SelectedVariantBar = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SelectedVariantBar' */ 'Components/desktop/selectedVariantBar'
+		),
+);
+const SideBarAlert = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SideBarAlert' */ 'Components/desktop/sideBarAlert'
+		),
+);
 const OperatingHoursTable = dynamic(
-	() => import('Components/desktop/operatingHoursTable'),
+	() =>
+		import(
+			/* webpackChunkName: 'OperatingHoursTable' */ 'Components/desktop/operatingHoursTable'
+		),
 	{ ssr: true },
 );
 const CalloutBanner = dynamic(
@@ -108,6 +176,12 @@ const SectionNavigator = dynamic(
 	import(
 		/* webpackChunkName: 'SectionNavigator' */ 'Components/desktop/sectionNavigator'
 	),
+);
+const BookButtonCard = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BookButtonCard' */ 'Components/desktop/bookButtonCard'
+		),
 );
 
 const ProductPageWrapper = styled.div<{
@@ -395,38 +469,6 @@ class ProductPageElements extends ProductPageBase {
 		(this as any).userReviews = getReviewsWithImageUrls(
 			product?.topReviews,
 		);
-	};
-
-	getColumnWidthCarousel = () => {
-		const { imageUploads = [], experienceVideo = {} } = this.props.product;
-		const trackExperienceVideoViewed = () => {
-			trackEvent({
-				eventName: 'Experience Page Video Viewed',
-				...getExperiencePageEventCommonProperties(this.props.product),
-			});
-		};
-		const trackExperienceImageScrolled = (index: any) => {
-			trackEvent({
-				eventName: 'Experience Page Image Scrolled',
-				Ranking: Number(index),
-				...getExperiencePageEventCommonProperties(this.props.product),
-			});
-		};
-
-		if (imageUploads.length > 0) {
-			return (
-				<VideoCarousel
-					className='column-width'
-					width={800}
-					height={500}
-					images={imageUploads}
-					videoUrl={experienceVideo?.url}
-					trackExperienceVideoViewed={trackExperienceVideoViewed}
-					trackExperienceImageScrolled={trackExperienceImageScrolled}
-				/>
-			);
-		}
-		return null;
 	};
 
 	sendAnalyticsEvents = () => {

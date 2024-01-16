@@ -1,4 +1,5 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
@@ -8,7 +9,8 @@ import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interf
 import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
-import usePageLoaded from 'Hooks/usePageLoaded';
+import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
+import { isBot as isBotFromStateUtils } from 'Utils/stateUtils';
 
 import { PRODUCT_BANNER_SIZE } from 'Constants/constants';
 
@@ -16,10 +18,21 @@ import colors from 'Static/typography/colors';
 
 import { GalleryType, ImageUpload, IProductBanner } from './interface';
 
-const PhotoGallery = dynamic(() => import('Components/mobile/photoGallery'));
-const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
-	ssr: false,
-});
+const PlayButton = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PlayButton' */ 'Components/common/video/playButton'
+		),
+);
+const PhotoGallery = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PhotoGallery' */ 'Components/mobile/photoGallery'
+		),
+	{
+		ssr: false,
+	},
+);
 
 const SwiperContainer = styled.div`
 	overflow: hidden;
@@ -31,18 +44,6 @@ const CarouselContainer = styled.div`
 	position: relative;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
 	height: 272px;
-
-	.plyr {
-		height: 100%;
-
-		&__poster {
-			background-size: cover;
-		}
-
-		&__control--overlaid {
-			top: 45%;
-		}
-	}
 
 	.carousel-image > img {
 		height: 100% !important;
@@ -81,8 +82,12 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 	onGalleryChange,
 	onGalleryMediaClick,
 }) => {
-	const hasPageLoaded = usePageLoaded();
+	const { isBot } = useSelector(state => ({
+		isBot: isBotFromStateUtils(state),
+	}));
+
 	const [activeSlide, setActiveSlide] = useState(0);
+	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
 	const [galleryMedias, setGalleryMedias] = useState(imageUploads);
 
@@ -91,82 +96,50 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 		onSwipe(e);
 	};
 
-	const onBannerClick = () => {
+	const onBannerClick = useCallback(() => {
 		setGalleryOpen(true);
 		onGalleryOpen?.();
 		onGalleryChange('Headout Gallery');
-	};
+	}, [onGalleryOpen, onGalleryChange]);
 
 	const renderBannerImages = useCallback(
-		(item: ImageUpload, index: number) => (
-			<div key={item.alt + index} className='carousel-image'>
-				<Image
-					width={IMAGE_BANNER_WIDTH}
-					height={IMAGE_BANNER_HEIGHT}
-					src={item.url}
-					alt={item.alt}
-					priority={index === 0}
-				/>
-			</div>
-		),
-		[],
+		(item: ImageUpload, index: number) => {
+			const showPlayButton = !!videoUrl && currentPaginationIndex === 0;
+			return (
+				<div key={item.alt + index} className='carousel-image'>
+					<Image
+						width={IMAGE_BANNER_WIDTH}
+						height={IMAGE_BANNER_HEIGHT}
+						src={item.url}
+						alt={item.alt}
+						priority={index === 0}
+					/>
+					{showPlayButton && <PlayButton onClick={onBannerClick} />}
+				</div>
+			);
+		},
+		[currentPaginationIndex, onBannerClick, videoUrl],
 	);
 
-	const overridePlyrBehavior = () => {
-		const plyrButton: HTMLButtonElement | null = document.querySelector(
-			'button.plyr__control--overlaid',
-		);
-		const plyrThumbnail: HTMLDivElement | null =
-			document.querySelector('div.plyr__poster');
+	const getBannerComponents = () => imageUploads.map(renderBannerImages);
 
-		if (plyrButton) {
-			plyrButton.disabled = true;
-			plyrButton.ariaDisabled = 'true';
-		}
+	useEffect(() => {
+		const addVideoToGallery = (youtubeUrl: string) => {
+			const thumbnailUrl = getThumbnailFromYTVideoUrl(youtubeUrl);
 
-		if (plyrThumbnail) {
-			const thumbnailComputedStyle =
-				getComputedStyle(plyrThumbnail).backgroundImage;
-			const thumbnailUrl = thumbnailComputedStyle.replace(
-				/url\(["']?(.*?)["']?\)/,
-				'$1',
-			);
-
-			const media = {
+			const video = {
 				url: thumbnailUrl,
-				alt: 'YouTube Thumbnail Image',
-				youtubeUrl: videoUrl,
+				alt: 'Youtube Video',
+				youtubeUrl,
 			};
 
-			setGalleryMedias([media, ...galleryMedias]);
-		}
-	};
-
-	const getBannerComponents = ({
-		hasPageLoaded,
-	}: {
-		hasPageLoaded: boolean;
-	}) => {
-		const media = hasPageLoaded
-			? imageUploads.map(renderBannerImages)
-			: imageUploads.slice(0, 1).map(renderBannerImages);
+			setGalleryMedias([video, ...galleryMedias]);
+		};
 
 		if (videoUrl) {
-			return [
-				<YoutubeVideo
-					key='carousel-yt-video'
-					videoUrl={videoUrl}
-					onReady={overridePlyrBehavior}
-					loop
-					fullscreenOnPlay
-					isMobile
-				/>,
-				...media,
-			];
+			addVideoToGallery(videoUrl);
 		}
-
-		return media;
-	};
+	}, [videoUrl]);
 
 	const containerWidthOverride =
 		(DOTS_LIMIT - 1) * (MOBILE_DOT_SIZE + 2 * MOBILE_DOT_MARGIN) +
@@ -182,15 +155,16 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 				>
 					<Swiper
 						loop
-						autoPlay
+						autoPlay={!isBot}
 						pauseAutoPlayOnHover
 						allowLoopOnMobile
 						onSlideChanged={onSlideChanged}
+						beforeChangeCallback={setCurrentPaginationIndex}
 					>
-						{getBannerComponents({ hasPageLoaded })}
+						{getBannerComponents()}
 					</Swiper>
 
-					<Conditional if={imageUploads?.length && hasPageLoaded}>
+					<Conditional if={imageUploads?.length}>
 						<PaginatorWrapper>
 							<SwiperIndicator
 								activeIndex={activeSlide}

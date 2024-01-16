@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
@@ -7,6 +8,7 @@ import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Modal from 'Components/common/modal';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
@@ -32,9 +34,17 @@ import {
 	UserImageWrapper,
 } from './style';
 
+const YoutubeVideo = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'YoutubeVideo' */ 'Components/common/youtubeVideo'
+		),
+);
+
 type ImageUpload = {
 	url: string;
 	alt: string;
+	youtubeUrl?: string;
 };
 
 type Review = {
@@ -70,7 +80,7 @@ const PhotoGallery = ({
 	const modalRef = useRef<HTMLDivElement | null>(null);
 	const {
 		ref,
-		imageList,
+		imageList: mediaList,
 		activeIndex,
 		activeSection,
 		jumpToIndex,
@@ -102,7 +112,7 @@ const PhotoGallery = ({
 		active: activeSection === TAB_STATES.REVIEWS,
 	});
 
-	const reviewData = imageList[activeIndex] as any;
+	const reviewData = mediaList[activeIndex] as any;
 	const reviewTime =
 		reviewData?.reviewTime &&
 		dayjs(reviewData.reviewTime).format('MMM, YYYY');
@@ -157,24 +167,36 @@ const PhotoGallery = ({
 								}}
 								hasRoundedCorners={true}
 							>
-								{imageList?.map((item: any, index) => {
+								{mediaList?.map((item: any, index) => {
 									return (
-										<Image
-											style={{
-												width: 'auto',
-											}}
+										<RenderOneOf
 											key={index}
-											width={800}
-											height={500}
-											layout='fill'
-											src={item?.url}
-											alt={item?.name}
-											enhance={
-												activeSection ===
-													TAB_STATES['REVIEWS'] &&
-												reviewData
-											}
-										/>
+											positionalConditions={[
+												item.youtubeUrl,
+												!item.youtubeUrl,
+											]}
+										>
+											<YoutubeVideo
+												autoplay
+												isMobile
+												videoUrl={item.youtubeUrl}
+											/>
+											<Image
+												style={{
+													width: 'auto',
+												}}
+												width={800}
+												height={500}
+												layout='fill'
+												src={item?.url}
+												alt={item?.name}
+												enhance={
+													activeSection ===
+														TAB_STATES['REVIEWS'] &&
+													reviewData
+												}
+											/>
+										</RenderOneOf>
 									);
 								})}
 							</Swiper>
@@ -184,7 +206,7 @@ const PhotoGallery = ({
 
 						<PhotoGallerySidebar>
 							<PreviewContainer>
-								{imageList?.map((item, index: number) => {
+								{mediaList?.map((item, index: number) => {
 									return (
 										<PreviewItem
 											key={index}

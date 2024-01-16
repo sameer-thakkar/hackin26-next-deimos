@@ -32,6 +32,8 @@ const Wrapper = styled.div<TStyledWrapper>`
 	}
 
 	.content {
+		width: 100%;
+
 		.header {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 			color: ${colors.BANNER_ORANGE_TEXT};
@@ -41,7 +43,7 @@ const Wrapper = styled.div<TStyledWrapper>`
 			margin-top: 0.4rem;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			color: ${colors.GREY.G3};
-			width: 213px;
+
 			.validity {
 				font-weight: 500;
 			}

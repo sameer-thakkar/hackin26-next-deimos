@@ -2,6 +2,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { ArrowButton } from 'Components/desktop/carousel';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -104,6 +106,10 @@ export const MainMediaContainer = styled.div`
 			right: -1.8rem;
 		}
 	}
+
+	${ArrowButton} {
+		z-index: 3;
+	}
 `;
 
 export const PhotoGallerySidebar = styled.div`
@@ -129,6 +135,9 @@ export const PreviewItem = styled.li`
 	height: 10rem;
 
 	img {
+		width: 100%;
+		height: 100% !important;
+		object-fit: cover;
 		border-radius: 0.8rem;
 		transition: border 150ms linear;
 		&.active {

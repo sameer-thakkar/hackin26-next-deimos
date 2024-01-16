@@ -13,7 +13,6 @@ import {
 	getLangAlternateTags,
 	getPaginationParams,
 	getQueryParamsFromPath,
-	getRedirectionCollectionToCategoryInfo,
 	isNoIndex,
 	isOldQueryParameter,
 	removeCategoryDefaultParamsKeys,
@@ -67,6 +66,8 @@ import {
 	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
 
 const getCollectionImageData = ({ state, id }: any) => {
 	const collectionData = getCollectionCardById(state, id);
@@ -203,6 +204,17 @@ const CollectionsPage = (props: any) => {
 };
 
 CollectionsPage.displayName = 'CollectionPage';
+
+const getRedirectionCollectionToCategoryInfo = (collectionId: any) => {
+	let targetDestinationInfo = null;
+	redirectionInfo.every(redirectInfo => {
+		const { id } = redirectInfo;
+		const isIdToRedirection = Number(collectionId) === Number(id);
+		targetDestinationInfo = isIdToRedirection ? redirectInfo : null;
+		return !isIdToRedirection;
+	});
+	return targetDestinationInfo;
+};
 
 CollectionsPage.getInitialProps = async ({
 	store,

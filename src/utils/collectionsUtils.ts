@@ -48,8 +48,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
-
 type OwnPropsType = {
 	id?: string;
 	cityCode?: string;
@@ -586,17 +584,6 @@ export const getBreadCrumbsForFilterViewPage = ({
 		// @ts-expect-error TS(7005): Variable 'linkHrefs' implicitly has an 'any[]' typ... Remove this comment to see the full error message
 		linkHrefs,
 	};
-};
-
-export const getRedirectionCollectionToCategoryInfo = (collectionId: any) => {
-	let targetDestinationInfo = null;
-	redirectionInfo.every(redirectInfo => {
-		const { id } = redirectInfo;
-		const isIdToRedirection = Number(collectionId) === Number(id);
-		targetDestinationInfo = isIdToRedirection ? redirectInfo : null;
-		return !isIdToRedirection;
-	});
-	return targetDestinationInfo;
 };
 
 export const removeCategoryDefaultParamsKeys = (query: any) => {

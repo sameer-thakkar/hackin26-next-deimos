@@ -14,21 +14,23 @@ import {
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
 import { EN } from 'Static/labels/english';
 
-import 'dayjs/locale/fr';
-import 'dayjs/locale/es';
-import 'dayjs/locale/de';
-import 'dayjs/locale/it';
-import 'dayjs/locale/pt';
-import 'dayjs/locale/nl';
-import 'dayjs/locale/ja';
-import 'dayjs/locale/ko';
-import 'dayjs/locale/zh-cn';
-import 'dayjs/locale/zh-tw';
-import 'dayjs/locale/ar';
-import 'dayjs/locale/pl';
-import 'dayjs/locale/id';
+const dayjsLocaleImportMappings = {
+	fr: () => import('dayjs/locale/fr'),
+	es: () => import('dayjs/locale/es'),
+	de: () => import('dayjs/locale/de'),
+	it: () => import('dayjs/locale/it'),
+	pt: () => import('dayjs/locale/pt'),
+	nl: () => import('dayjs/locale/nl'),
+	ja: () => import('dayjs/locale/ja'),
+	ko: () => import('dayjs/locale/ko'),
+	'zh-cn': () => import('dayjs/locale/zh-cn'),
+	'zh-tw': () => import('dayjs/locale/zh-tw'),
+	ar: () => import('dayjs/locale/ar'),
+	pl: () => import('dayjs/locale/pl'),
+	id: () => import('dayjs/locale/id'),
+};
 
-export const initGlobalLocale = ({
+export const initGlobalLocale = async ({
 	lang,
 	cookies,
 }: {
@@ -45,6 +47,13 @@ export const initGlobalLocale = ({
 	} else if (localeCode === 'zh-hant') {
 		localeCode = 'zh-tw';
 	}
+
+	if (localeCode !== 'en') {
+		await dayjsLocaleImportMappings[
+			localeCode as keyof typeof dayjsLocaleImportMappings
+		]();
+	}
+
 	// Set language from dayJS
 	dayjs.locale(localeCode);
 };

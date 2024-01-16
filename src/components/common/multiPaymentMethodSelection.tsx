@@ -23,13 +23,15 @@ import {
 } from 'Utils/paymentUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DROPDOWN_TYPES, PAYMENT_METHOD } from 'Constants/constants';
+import {
+	DROPDOWN_TYPES,
+	PAYMENT_METHOD,
+	PAYMENT_METHODS_CONTAINER_ID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
 
 const StyledPaymentMethodCard = styled.div<{
 	isLastCard?: boolean;

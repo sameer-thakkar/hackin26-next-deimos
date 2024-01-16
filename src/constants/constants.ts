@@ -2530,3 +2530,5 @@ export enum broadwaySectionNames {
 	BALC = 'balcony',
 	DRESS = 'dresscircle',
 }
+
+export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';

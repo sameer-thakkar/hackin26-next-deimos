@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
@@ -5,7 +6,6 @@ import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import RenderOneOf from 'Components/common/renderOneOf';
-import YoutubeVideo from 'Components/common/youtubeVideo';
 import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -31,6 +31,13 @@ import {
 	UserContainer,
 	UserImageWrapper,
 } from './styles';
+
+const YoutubeVideo = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'YoutubeVideo' */ 'Components/common/youtubeVideo'
+		),
+);
 
 type ImageUpload = {
 	url: string;
