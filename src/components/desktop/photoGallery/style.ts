@@ -108,7 +108,8 @@ export const MainMediaContainer = styled.div`
 
 export const PhotoGallerySidebar = styled.div`
 	height: 100%;
-	overflow: auto;
+	overflow-x: hidden;
+	overflow-y: scroll;
 `;
 
 export const PreviewContainer = styled.ul`
