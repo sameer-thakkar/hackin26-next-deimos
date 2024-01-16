@@ -105,10 +105,7 @@ export const ComboAdditionalFees = ({
 										limit: 25,
 									}),
 								)}
-								price={formatPrice(
-									extraChargesValue,
-									currenciesMap[currency],
-								)}
+								price={formatPrice(extraChargesValue, currency)}
 								isMobile={isMobile}
 							/>
 						</Conditional>
