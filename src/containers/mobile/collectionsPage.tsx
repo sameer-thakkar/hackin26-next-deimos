@@ -388,7 +388,7 @@ const CollectionsPage = ({
 						<LH2 className={'collection-desc'}>{subtext}</LH2>
 					</ReadMoreBox>
 				</Conditional>
-				<Conditional if={operatingSchedules}>
+				<Conditional if={operatingSchedules?.length}>
 					<div className='operating-hour-tag-wrapper'>
 						<OperatingHourTag
 							operatingSchedules={operatingSchedules}

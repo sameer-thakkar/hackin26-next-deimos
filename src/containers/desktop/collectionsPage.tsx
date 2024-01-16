@@ -433,7 +433,7 @@ const CollectionsPage = ({
 								/>
 							</LH1>
 							<SpaceBlock size={1.6} />
-							<Conditional if={operatingSchedules}>
+							<Conditional if={operatingSchedules?.length}>
 								<OperatingHourTag
 									operatingSchedules={operatingSchedules}
 									poiName={poiName}
@@ -461,7 +461,7 @@ const CollectionsPage = ({
 									limit: 400,
 								})}
 							</LSpan>
-							<Conditional if={operatingSchedules}>
+							<Conditional if={operatingSchedules?.length}>
 								<hr className='operating-hour-tag-content-separator' />
 								<OperatingHourTag
 									operatingSchedules={operatingSchedules}
