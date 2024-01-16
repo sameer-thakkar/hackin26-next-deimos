@@ -289,7 +289,7 @@ export const fetchProductListByPersonaId =
 		city,
 		personaAffinityId,
 		offset = 0,
-		limit = 24,
+		limit = 12,
 		useSeatMap = true,
 		includeHidden = false,
 		includeUnavailable = false,

@@ -1,5 +1,5 @@
 export type TProps = {
 	currentPersonaId: number;
-	location: object;
+	location: Record<string, any>;
 	paginationParams: string;
 };

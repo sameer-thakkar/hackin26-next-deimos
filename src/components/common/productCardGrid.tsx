@@ -25,10 +25,6 @@ const ProductCard = dynamic(
 	() => import('Components/common/productCardComponent'),
 );
 
-const ConditionallyViewable = styled.div<{ $shouldShow?: boolean }>`
-	${({ $shouldShow = true }) => !$shouldShow && 'display: none;'}
-`;
-
 type ProductCardGridProps = {
 	/** Note:
 	 * `[key: string]: any` is for any unmapped types.
@@ -54,13 +50,6 @@ type ProductCardGridProps = {
 	eagerLoadFirstImage?: boolean;
 	parentIdentifier?: string;
 	personaAffinityId?: number;
-	/**
-	 * The number of products which are only for interlinking
-	 * and are not actually shown to the user, total number
-	 * of items - numberOfOnlyIndexableProducts = number of
-	 * products actually shown to the user
-	 */
-	numberOfOnlyIndexableProducts?: number;
 };
 
 const ProductCardGrid = (props: ProductCardGridProps) => {
@@ -83,7 +72,6 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		eagerLoadFirstImage = false,
 		parentIdentifier = 'product-card-grid',
 		personaAffinityId,
-		numberOfOnlyIndexableProducts = 0,
 	} = props;
 
 	const [currentProductIds, setCurrentProductIds] =
@@ -97,19 +85,13 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		);
 	}, [latestProductIds]);
 
-	const getProductCards = () =>
-		currentProductIds?.map((productId: number, i: number) => {
+	const getProductCards = () => {
+		return currentProductIds?.map((productId: number, i: number) => {
 			const props = {
 				id: productId,
 				className: 'product-card-v2',
 				showCityName,
 			};
-
-			const shouldShowCard = !(
-				!!nextOffset &&
-				numberOfOnlyIndexableProducts !== 0 &&
-				i >= nextOffset - numberOfOnlyIndexableProducts
-			);
 
 			const isLazyLoadApplicable = isMobile ? i > 3 : i > 7; // Lazy Load on mWeb 4th Card Onwards, Lazy Load on dWeb 8th card Onwards.
 
@@ -118,19 +100,18 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 					target={isLazyLoadApplicable ? 'USER' : 'NONE'}
 					key={productId}
 				>
-					<ConditionallyViewable $shouldShow={shouldShowCard}>
-						<ProductCard
-							cardIndex={i}
-							priority={eagerLoadFirstImage && i === 0}
-							fullWidthCards={isMobile}
-							verticalGapBetweenCard
-							parentIdentifier={parentIdentifier}
-							{...props}
-						/>
-					</ConditionallyViewable>
+					<ProductCard
+						cardIndex={i}
+						priority={eagerLoadFirstImage && i === 0}
+						fullWidthCards={isMobile}
+						verticalGapBetweenCard
+						parentIdentifier={parentIdentifier}
+						{...props}
+					/>
 				</LazyComponent>
 			);
 		});
+	};
 
 	const { href } = location;
 	const query = keepKeysBasedOnConstant(
@@ -179,10 +160,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 			Type: 'Show More',
 			'Next Items Count':
 				nextPageLimit > totalItems
-					? Math.max(
-							totalItems - limit + numberOfOnlyIndexableProducts,
-							0,
-					  )
+					? Math.max(totalItems - limit, 0)
 					: NEXT_NEW_PRODUCTS_PAGINATION,
 		});
 		// Remove this after final testing

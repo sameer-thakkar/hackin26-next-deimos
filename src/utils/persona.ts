@@ -16,6 +16,7 @@ import {
 	getNearByCityCodes,
 	getPersonaByCityAndId,
 	getProductListByPersona,
+	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
@@ -41,6 +42,7 @@ import {
 	BANNERS_PLATFORM,
 	DEVICE_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	PERSONA_PAGE_SECTIONS,
 } from 'Constants/constants';
@@ -133,6 +135,7 @@ export const getInitialProps = async ({
 	if (!persona) return renderError(res, 404);
 	const { urlSlugs, noIndex, metaTitle, metaDescription } = persona;
 	const deviceType = getDeviceType(state);
+	const isBot = isBotFromStateUtils(state);
 	const correctLangUrl = urlSlugs[apiLang];
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
@@ -144,6 +147,12 @@ export const getInitialProps = async ({
 	const subCategoryList =
 		subCategories?.split(',').map((c: string) => Number(c)) ?? [];
 
+	const newLimit = limit
+		? limit
+		: isBot
+		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+		: NEXT_NEW_PRODUCTS_PAGINATION;
+
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.PERSONA)),
 		store.dispatch(changeCity({ cityCode: currentCityCode })),
@@ -154,7 +163,7 @@ export const getInitialProps = async ({
 				categories: categoryList,
 				subCategories: subCategoryList,
 				offset,
-				limit,
+				limit: newLimit,
 			}),
 		),
 		store.dispatch(
@@ -197,6 +206,8 @@ export const getInitialProps = async ({
 			}),
 		),
 	]);
+
+	query.limit = newLimit;
 
 	const paginationParams = getPaginationParams({
 		query,

@@ -136,6 +136,7 @@ const FilterBox = ({
 
 	const fetchProducts = useCallback(
 		(params?: { offset: number; limit: number }) => {
+			if (!selectedCategories || !categories) return;
 			dispatch(
 				fetchProductListByPersonaId({
 					city: currentCityCode,
@@ -160,8 +161,7 @@ const FilterBox = ({
 	);
 
 	useEffect(() => {
-		if (!categories) return;
-		fetchProducts();
+		fetchProducts(location.query ?? {});
 	}, [fetchProducts]);
 
 	useEffect(() => {
@@ -375,11 +375,6 @@ const FilterBox = ({
 					}
 					showMoreClickCallback={fetchProducts}
 					isMobile={!isDesktop}
-					numberOfOnlyIndexableProducts={
-						productCardsInfo?.lastUpdatedPageInfo?.nextOffset === 24
-							? 12
-							: 0
-					}
 				/>
 				<DummyGrid>
 					{Array.from(new Array(isDesktop ? 8 : 3)).map(() => (
