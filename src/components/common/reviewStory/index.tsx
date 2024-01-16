@@ -81,6 +81,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 					onTouchStart={() => isActive && onHold?.()}
 					onMouseUp={() => isActive && onHoldLeave?.()}
 					onTouchEnd={() => isActive && onHoldLeave?.()}
+					enhance
 				/>
 
 				<OverlayContainer
@@ -96,6 +97,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 							height={isActive ? 48 : 32}
 							src={reviewerImgUrl}
 							alt={customerName}
+							enhance
 						/>
 
 						<Conditional if={isActive}>

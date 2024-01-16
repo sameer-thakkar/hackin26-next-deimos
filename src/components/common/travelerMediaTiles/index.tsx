@@ -72,6 +72,7 @@ const CarouselItem = ({
 				height={height}
 				alt={fileName}
 				onLoad={onLoad}
+				enhance
 			/>
 		</StyledImage>
 	);

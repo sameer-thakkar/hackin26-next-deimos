@@ -102,6 +102,7 @@ export const makeIMGIXUrl = ({
 	fm = null,
 	quality = null,
 	fit = 'min',
+	enhance = false,
 	cropFaces = true,
 }: {
 	url: string;
@@ -110,6 +111,7 @@ export const makeIMGIXUrl = ({
 	density?: number;
 	fm?: string | null;
 	quality?: string | null;
+	enhance?: boolean;
 	fit?: string | null;
 	cropFaces?: boolean;
 }) => {
@@ -122,7 +124,7 @@ export const makeIMGIXUrl = ({
 	if (format) query.set('fm', format);
 	if (cropFaces) query.set('crop', 'faces');
 
-	query.set('auto', 'compress,format');
+	query.set('auto', enhance ? 'enhance' : 'compress,format');
 	query.set('fit', !fit ? 'min' : fit);
 
 	return `${url}?${query.toString()}`;

@@ -198,6 +198,7 @@ const ReviewCard = ({
 					alt={experienceName}
 					title={experienceName}
 					layout={'responsive'}
+					enhance
 				/>
 			</StyledCardImg>
 			<StyledCardContent>

@@ -25,6 +25,7 @@ const Image: React.FC<CustomImageProps> = ({
 	useImg = false, // TODO: Get rid of useImg prop once NextJS removes wrappers for images. (feature is currently in Beta)
 	style = {},
 	fit = null,
+	enhance,
 	cropFaces = true,
 	...otherProps
 }) => {
@@ -39,6 +40,7 @@ const Image: React.FC<CustomImageProps> = ({
 		width,
 		url: finalUrl,
 		density,
+		enhance,
 		fit,
 		cropFaces,
 	});

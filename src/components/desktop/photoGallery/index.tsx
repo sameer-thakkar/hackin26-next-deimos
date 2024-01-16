@@ -169,6 +169,11 @@ const PhotoGallery = ({
 											layout='fill'
 											src={item?.url}
 											alt={item?.name}
+											enhance={
+												activeSection ===
+													TAB_STATES['REVIEWS'] &&
+												reviewData
+											}
 										/>
 									);
 								})}
@@ -214,6 +219,11 @@ const PhotoGallery = ({
 														? 'active'
 														: ''
 												}
+												enhance={
+													activeSection ===
+														TAB_STATES['REVIEWS'] &&
+													reviewData
+												}
 											/>
 										</PreviewItem>
 									);
@@ -236,6 +246,7 @@ const PhotoGallery = ({
 										height={32}
 										width={32}
 										alt={reviewData?.nonCustomerName}
+										enhance
 									/>
 								</UserImageWrapper>
 

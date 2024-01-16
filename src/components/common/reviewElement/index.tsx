@@ -133,6 +133,7 @@ export default function ReviewElement({
 				src={url}
 				alt='review-image'
 				onClick={() => onMediaClick(index)}
+				enhance
 			/>
 		</div>
 	));
@@ -159,6 +160,7 @@ export default function ReviewElement({
 				height={isExpanded ? 106 : 132}
 				src={url}
 				alt='review-image'
+				enhance
 			/>
 
 			<Conditional if={index === 2 && balanceImages}>
