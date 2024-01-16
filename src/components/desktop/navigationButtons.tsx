@@ -12,10 +12,13 @@ const NavigationArrowsContainer = styled.div`
 	display: flex;
 `;
 
-const ArrowButtonContainer = styled.button`
-	cusror: pointer;
-	width: 3.2rem;
-	height: 3.2rem;
+const ArrowButtonContainer = styled.button<{ $size?: 'default' | 'small' }>`
+	--button-size: ${({ $size }) => ($size === 'small' ? '2.8rem' : '3.2rem')};
+	--icon-size: ${({ $size }) => ($size === 'small' ? '1.2rem' : '1.6rem')};
+
+	cursor: pointer;
+	width: var(--button-size);
+	height: var(--button-size);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -23,8 +26,8 @@ const ArrowButtonContainer = styled.button`
 	border-radius: 50%;
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: var(--icon-size);
+		height: var(--icon-size);
 
 		path {
 			stroke: ${colors.GREY_DS.G3};
@@ -61,6 +64,7 @@ type Props = {
 	showRightArrow: boolean;
 	prevSlide?: () => void;
 	nextSlide?: () => void;
+	size?: 'default' | 'small';
 };
 
 const NavigationButtons = ({
@@ -68,6 +72,7 @@ const NavigationButtons = ({
 	showRightArrow,
 	prevSlide,
 	nextSlide,
+	size = 'default',
 }: Props) => {
 	return (
 		<NavigationArrowsContainer>
@@ -76,6 +81,7 @@ const NavigationButtons = ({
 				onClick={prevSlide}
 				aria-label={strings.PREVIOUS}
 				aria-disabled={!showLeftArrow}
+				$size={size}
 			>
 				<LeftArrowSvg />
 			</ArrowButtonContainer>
@@ -84,6 +90,7 @@ const NavigationButtons = ({
 				onClick={nextSlide}
 				aria-label={strings.NEXT}
 				aria-disabled={!showRightArrow}
+				$size={size}
 			>
 				<RightArrowSvg />
 			</ArrowButtonContainer>

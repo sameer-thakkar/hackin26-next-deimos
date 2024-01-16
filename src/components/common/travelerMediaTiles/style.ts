@@ -21,6 +21,19 @@ export const StyledContainer = styled.div`
 	}
 `;
 
+export const StyledHeadingWrapper = styled.div`
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 100%;
+
+	@media only screen and (min-width: 768px), print {
+		.navigation-buttons-container {
+			margin-right: 1.2rem;
+		}
+	}
+`;
+
 export const StyledHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	margin-bottom: 2.4rem;
@@ -32,12 +45,12 @@ export const StyledHeading = styled.div`
 `;
 
 const shimmer = keyframes`
-	from {
-		transform: rotate(15deg) translate(-90%, -50%)
-	}
-	to {
-		transform: rotate(15deg) translate(10%, -50%)
-	}
+  from {
+    transform: rotate(15deg) translate(-90%, -50%)
+  }
+  to {
+    transform: rotate(15deg) translate(10%, -50%)
+  }
 `;
 
 const shimmerStyle = css`
@@ -71,10 +84,9 @@ export const StyledImage = styled.div<{
 	cursor: pointer;
 	position: relative;
 	overflow: hidden;
-	margin: 0.2rem 1.2rem;
+	margin: 0.2rem 1.2rem 0.2rem 0;
 
 	${({ $showShimmer }) => $showShimmer && shimmerStyle}
-
 	img {
 		height: 100%;
 		width: 100%;
