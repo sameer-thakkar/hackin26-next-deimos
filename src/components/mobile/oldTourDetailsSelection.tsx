@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import Router from 'next/router';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel,TextBlock } from '@headout/aer';
+import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
