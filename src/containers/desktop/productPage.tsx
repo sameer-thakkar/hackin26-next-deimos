@@ -844,7 +844,7 @@ class ProductPageElements extends ProductPageBase {
 							>
 								<ExperienceCategoryRating
 									primarySubCategory={
-										product.primarySubCategory?.displayName
+										product.primarySubCategory
 									}
 									reviewsDetails={reviewsDetails}
 									trackWidgetClick={

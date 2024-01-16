@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef } from 'react';
-import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
 import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
@@ -8,17 +7,23 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { truncateNumber } from 'Utils/gen';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { CategoryRatingText, ProductName, ProductRating } from './style';
+import {
+	CategoryRatingText,
+	PrimarySubCategoryIcon,
+	ProductName,
+	ProductRating,
+} from './style';
 
 type Props = {
 	productName: string;
-	primarySubCategory: string | null;
+	primarySubCategory?: Record<string, any>;
 	reviewsDetails: {
 		ratingsCount: number;
 		averageRating: number;
@@ -68,24 +73,40 @@ const ProductBannerContent = ({
 		}
 	}, []);
 
+	const categoryIconUrl =
+		!!primarySubCategory &&
+		getCategoryIconUrl({
+			entityId: primarySubCategory.id,
+			isCategory: false,
+		});
+
 	return (
 		<>
 			<CategoryRatingText>
-				<Conditional if={!!primarySubCategory}>
-					<LSpan>{primarySubCategory}</LSpan>
+				<Conditional if={!!primarySubCategory?.displayName}>
+					<LSpan className='product-category'>
+						<PrimarySubCategoryIcon
+							className='product-category-icon'
+							$svgUrl={categoryIconUrl}
+							role='img'
+							aria-hidden='true'
+						/>
+
+						{primarySubCategory?.displayName}
+					</LSpan>
 				</Conditional>
+
 				<ProductRating
 					ref={productRatingRef}
-					$ratingColor={colors.CANDY_1}
 					onClick={onRatingClick}
 					aria-label='Read product ratings'
 				>
 					<div>
 						<Conditional if={showRatings}>
 							<StarFullSvg
-								width={16}
-								height={16}
-								color={colors.CANDY_1}
+								width={14}
+								height={14}
+								color={colors.CANDY_PINK}
 							/>
 						</Conditional>
 

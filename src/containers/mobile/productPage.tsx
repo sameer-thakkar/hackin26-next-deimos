@@ -945,6 +945,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const {
 			id,
+			name,
 			summary,
 			shortSummary,
 			highlights,
@@ -968,6 +969,8 @@ class ProductPageElements extends ProductPageBase {
 			currency,
 			listingPrice,
 			descriptors,
+			primarySubCategory,
+			allTags,
 		} = product;
 
 		const videoUrl = experienceVideo?.url;
@@ -1042,12 +1045,10 @@ class ProductPageElements extends ProductPageBase {
 						/>
 
 						<ProductBannerContent
-							productName={product.name}
-							primarySubCategory={
-								product.primarySubCategory?.displayName
-							}
-							allTags={product.allTags}
-							reviewsDetails={product.reviewsDetails}
+							productName={name}
+							primarySubCategory={primarySubCategory}
+							allTags={allTags}
+							reviewsDetails={reviewsDetails}
 							descriptors={isRedesignedDescriptors && descriptors}
 							trackWidgetClick={
 								this.trackExperienceRatingsClicked

@@ -8,6 +8,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { StarFullSvg } from 'Assets/svg/star';
 
+import { getCategoryIconUrl } from 'Utils/imageUtils';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -20,13 +22,20 @@ const ExperienceCategoryWrapper = styled.div`
 	margin-top: 1.4rem;
 
 	.product-category {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+		display: flex;
+		gap: 0.4rem;
+		align-items: center;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		font-weight: 400;
+		text-transform: uppercase;
 		color: ${colors.GREY_DS['G3']};
 	}
 
-	.vertical-divider {
-		border-left: 0.1rem solid ${colors.GREY['9F']};
-		height: 1.2rem;
+	.dot-spacer {
+		background: ${colors.GREY_DS['G4a']};
+		height: 0.4rem;
+		width: 0.4rem;
+		border-radius: 1rem;
 		margin-top: 0.2rem;
 	}
 `;
@@ -35,24 +44,33 @@ const ProductRating = styled.button`
 	align-items: center;
 
 	.product-rating-value {
-		margin-left: 0.2rem;
+		margin-left: 0.4rem;
 		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		text-decoration: underline;
 	}
 
 	.product-rating-text {
-		margin-left: 0.4rem;
-		color: ${colors.GREY['G3']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		font-size: 1.5rem;
-		span {
-			text-decoration: underline;
-		}
+		margin-left: 0.2rem;
+		color: ${colors.CANDY_1};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+
+	svg {
+		margin-top: 0.2rem;
 	}
 `;
 
+const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
+	background-color: ${colors.GREY_DS['G3']};
+	height: 1.4rem;
+	width: 1.4rem;
+	margin-top: 0.2rem;
+	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
+`;
+
 type Props = {
-	primarySubCategory: string | null;
+	primarySubCategory?: Record<string, any>;
 	reviewsDetails: {
 		ratingsCount: number;
 		averageRating: number;
@@ -86,11 +104,27 @@ const ExperienceCategoryRating = ({
 		}
 	}, [trackWidgetClick]);
 
+	const categoryIconUrl =
+		!!primarySubCategory &&
+		getCategoryIconUrl({
+			entityId: primarySubCategory.id,
+			isCategory: false,
+		});
+
 	return (
 		<ExperienceCategoryWrapper>
-			<Conditional if={!!primarySubCategory}>
-				<LSpan className='product-category'>{primarySubCategory}</LSpan>
-				<div className='vertical-divider' />
+			<Conditional if={!!primarySubCategory?.displayName}>
+				<LSpan className='product-category'>
+					<PrimarySubCategoryIcon
+						$svgUrl={categoryIconUrl}
+						role='img'
+						aria-hidden='true'
+					/>
+
+					{primarySubCategory?.displayName}
+				</LSpan>
+
+				<div className='dot-spacer' />
 			</Conditional>
 
 			<ProductRating
@@ -99,8 +133,8 @@ const ExperienceCategoryRating = ({
 			>
 				<Conditional if={!!averageRating}>
 					<StarFullSvg
-						width={16}
-						height={16}
+						width={12}
+						height={12}
 						color={colors.CANDY_1}
 					/>
 				</Conditional>
@@ -111,9 +145,7 @@ const ExperienceCategoryRating = ({
 
 				<Conditional if={!!averageRating}>
 					<div className='product-rating-text'>
-						{'('}
-						<LSpan>{formattedRatingsCount}</LSpan>
-						{')'}
+						{`(${formattedRatingsCount})`}
 					</div>
 				</Conditional>
 			</ProductRating>
