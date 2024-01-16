@@ -64,13 +64,7 @@ export const useBookingCardCheckoutContext = (
 		});
 	};
 
-	const getTicketDescription = (
-		product: any,
-		booking: any,
-		flowType: string,
-		seatNumbers: string[] | undefined,
-		pricing: any,
-	) => {
+	const getTicketDescription = () => {
 		if (isExternalSeatmapProduct(product)) {
 			return getEntradasTicketDescription(booking);
 		}
@@ -93,17 +87,8 @@ export const useBookingCardCheckoutContext = (
 				? product?.imageUploads?.[0]?.url
 				: null;
 
-		let ticketDescription;
-		if (isExternalSeatmapProduct(product)) {
-			ticketDescription = getEntradasTicketDescription(booking);
-		} else {
-			ticketDescription =
-				flowType === BOOKING_FLOW_TYPE.SEATMAP
-					? getSeatMapTicketDescription(booking)
-					: seatNumbers && seatNumbers.length > 0
-					? seatNumbers.join(', ')
-					: getTicketDescriptionfromBookingUtils(booking, pricing);
-		}
+		const ticketDescription = getTicketDescription();
+
 		return { name, imageUrl, ticketDescription };
 	};
 
@@ -114,7 +99,13 @@ export const useBookingCardCheckoutContext = (
 		return inventoryDiscount + discount;
 	};
 
-	const getStage = (stageForDateSelect = false) => {
+	const getStage = ({
+		stageForDateSelect = false,
+		isMobile,
+	}: {
+		stageForDateSelect?: boolean;
+		isMobile: boolean;
+	}) => {
 		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return stageForDateSelect
 				? BOOKING_FLOW_STAGE.SEATMAP_SELECT
@@ -124,7 +115,7 @@ export const useBookingCardCheckoutContext = (
 		if (flowType === BOOKING_FLOW_TYPE.SVG) {
 			return isBroadwayShow(product?.id)
 				? BOOKING_FLOW_STAGE.SELECT
-				: stageForDateSelect
+				: isMobile
 				? BOOKING_FLOW_STAGE.SVG_SELECT
 				: BOOKING_FLOW_STAGE.SVG_VARIANT;
 		}

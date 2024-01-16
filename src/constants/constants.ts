@@ -304,6 +304,9 @@ export const FINGERPRINT_PUBLIC_API_KEY = 'FKrnFQBPaWEB22nmjlmq';
 
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
+export const OPENGRAPH_VIDEO_URL =
+	'https://cdn-imgix-open.headout.com/V2+Headout+GIF+with+Logo.mp4';
+
 export const BANNER_HOMEPAGE = {
 	imageUrl:
 		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop.png',
@@ -1579,46 +1582,6 @@ export const BLOGS_SUPPORTED_LANG = ['en'];
 export const BLOG_FALLBACK_IMAGE =
 	'https://cdn-imgix-open.headout.com/blog/media/images/Blog.png';
 
-export const BLOG_CARD_IMAGE_HEIGHT = {
-	desk: {
-		default: 284,
-		small: 112,
-	},
-	mweb: {
-		default: 88,
-	},
-};
-
-export const BLOG_CARD_IMAGE_WIDTH = {
-	desk: {
-		default: 282,
-		small: 180,
-	},
-	mweb: {
-		default: 141,
-	},
-};
-
-export const BLOG_GUIDE_CARD_IMAGE_HEIGHT = {
-	desk: {
-		default: 379,
-	},
-	mweb: {
-		default: 152,
-	},
-};
-
-export const BLOG_GUIDE_CARD_IMAGE_WIDTH = {
-	desk: {
-		default: 262,
-	},
-	mweb: {
-		default: 290,
-	},
-};
-export const BLOG_GUIDE_CARD_MAP_IMAGE_HEIGHT = 146;
-export const BLOG_GUIDE_CARD_MAP_IMAGE_WIDTH = 155;
-
 export const LTD_COLLECTION_ID = 167;
 
 export const BROADWAY_COLLECTION_ID = 24;
@@ -1810,7 +1773,7 @@ export const PARTNERS_IMAGES = {
 export const HEADOUT_HELP_NUMBERS = {
 	AUS: '+61370663969',
 	USA: '+1 347 897 0100',
-	FR: '+33644632370',
+	FR: '+33755537735',
 	UK: '(+44) 117 325 5305',
 	ES: '+34931227339',
 	UAE: '+9718000321171',

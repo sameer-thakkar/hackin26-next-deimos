@@ -1370,7 +1370,7 @@ export const DE = {
 		SEARCH_INPUT_PLACEHOLDER: 'Finden Sie Ihr nächstes Abenteuer',
 		CLOSE_CITIES: 'Top-Reiseziele in Ihrer Nähe',
 		ALL_LOCATION: 'Entdecken Sie Städte auf der ganzen Welt',
-		RECENT_SEARCHES: 'Letzte suchen',
+		RECENT_SEARCHES: 'Letzte Suchen',
 		USE_MY_LOCATION: 'Meinen Standort verwenden',
 		TOP_LOCATION: 'Top-Reiseziele',
 		EXPLORE_LOCATIONS: 'Alle Reiseziele entdecken',

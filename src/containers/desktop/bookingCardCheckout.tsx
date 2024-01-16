@@ -672,7 +672,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			case BOOKING_FLOW_TYPE.SVG:
 				stage = isBroadwayShow(id)
 					? BOOKING_FLOW_STAGE.SELECT
-					: BOOKING_FLOW_STAGE.SVG_SELECT;
+					: BOOKING_FLOW_STAGE.SVG_VARIANT;
 				break;
 			default:
 				stage = BOOKING_FLOW_STAGE.SELECT;

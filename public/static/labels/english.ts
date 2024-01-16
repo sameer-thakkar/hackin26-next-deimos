@@ -1371,7 +1371,7 @@ export const EN = {
 		HEADING_MOBILE: 'Search experiences',
 		SEARCH_INPUT_PLACEHOLDER: 'Find your next adventure here',
 		CLOSE_CITIES: 'Top Destinations Near You',
-		RECENT_SEARCHES: 'Recently searched',
+		RECENT_SEARCHES: 'Recently Searched',
 		USE_MY_LOCATION: 'Use my location',
 		TOP_LOCATION: 'Top Destinations',
 		EXPLORE_LOCATIONS: 'Explore all destinations',

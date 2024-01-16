@@ -2,13 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
-import NavigationButtons from 'Components/desktop/navigationButtons';
 
-import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
 import { getImgixImageUrlFixed, sanitiseImageUrl } from 'Utils/imageUtils';
@@ -27,7 +24,6 @@ import {
 	ModalStoryContainer,
 	StyledContainer,
 	StyledHeading,
-	StyledHeadingWrapper,
 	StyledImage,
 } from './style';
 
@@ -105,8 +101,7 @@ const TravelerMedia = ({
 	const [isLoaded, setIsLoaded] = useState<boolean[]>([]);
 
 	const observer = useRef<IntersectionObserver | null>(null);
-	const mediaCarouselRef = useRef<SwiperRefActions>(null);
-	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
 	const imageHeight = isDesktop ? 240 : 130;
 	const imageWidth = isDesktop ? 180 : 98;
 
@@ -282,26 +277,13 @@ const TravelerMedia = ({
 
 	return (
 		<StyledContainer>
-			<StyledHeadingWrapper>
-				<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
-				<Conditional if={carouselItems?.length > 4 && isDesktop}>
-					<div className='navigation-buttons-container'>
-						<NavigationButtons
-							showLeftArrow={showLeftArrow}
-							showRightArrow={showRightArrow}
-							prevSlide={mediaCarouselRef.current?.prevSlide}
-							nextSlide={mediaCarouselRef.current?.nextSlide}
-							size='small'
-						/>
-					</div>
-				</Conditional>
-			</StyledHeadingWrapper>
+			<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
 			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 				<Swiper
 					slidesToScrollBy={4}
 					slidesToShow={4}
-					swiperRef={mediaCarouselRef}
-					onSlideChanged={onSlideChanged}
+					nextPrevControls='show'
+					nextPrevControlPosX='-.5rem'
 				>
 					{carouselItems}
 				</Swiper>

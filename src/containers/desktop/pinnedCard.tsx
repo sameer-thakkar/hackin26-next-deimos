@@ -90,7 +90,6 @@ const ProductHeadingLink = styled.a`
 const ProductBoostersL3 = styled.div`
 	margin: 1.4rem 0 0;
 	height: 2rem;
-
 	.l3-boosters {
 		color: ${colors.BLUE_TERTIARY};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
@@ -130,7 +129,6 @@ const Descriptor = styled.div`
 	grid-template-columns: 1.6rem auto;
 	grid-column-gap: 0.8rem;
 	width: 50%;
-
 	span.descriptor-name {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

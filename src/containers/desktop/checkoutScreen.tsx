@@ -1369,6 +1369,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							id={id}
 							onCheckout={this.onBookNowClick}
 							onClose={this.onLivePriceModalClose}
+							isDesktop
 						/>
 					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />

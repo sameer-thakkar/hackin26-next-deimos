@@ -6,6 +6,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { CurrencyTeaseSvg } from 'Assets/svg/productPage';
+
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -36,7 +38,6 @@ const FromText = styled.div`
 const PriceDiscountWrapper = styled.div`
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
 
 	&.no-discount > div {
 		margin-bottom: -0.2rem;
@@ -48,7 +49,8 @@ const ListingPrice = styled.div`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	margin-right: 1.2rem;
+	margin-right: 1.2em;
+	margin-bottom: 0.4rem;
 `;
 
 const FinalPriceText = styled.div`
@@ -75,19 +77,28 @@ const OriginalPriceText = styled.div`
 `;
 
 const ListingCTA = styled.div`
-	background-color: ${colors.GREEN_3};
+	background-color: ${colors.BACKGROUND_GREEN};
 	overflow: auto;
-	color: ${colors.WHITE};
+	color: ${colors.GREEN_3};
 	display: flex;
 	align-self: center;
 	text-align: left;
-	border-radius: 0.4rem;
-	padding: 0.2rem 0.6rem 0.3rem 0.6rem;
+	border-radius: 0.2em;
+	padding: 0.4em 0.6em;
 	width: fit-content;
 
 	.discount-percentage {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-		color: ${colors.WHITE};
+		color: ${colors.GREEN_3};
+		font-weight: 400;
+		font-size: 1.3em;
+		line-height: 1.2em;
+
+		svg {
+			float: left;
+			margin-right: 0.4rem;
+			width: 1.3em;
+			height: 1.3em;
+		}
 	}
 `;
 
@@ -132,6 +143,10 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 								strings.BBC_SAVE_DISCOUNT,
 								bestDiscount,
 							)}
+							<CurrencyTeaseSvg
+								role='presentation'
+								aria-hidden='true'
+							/>
 						</LSpan>
 					</ListingCTA>
 				)}

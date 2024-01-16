@@ -37,14 +37,14 @@ const RatingsAverage = styled.div`
 	font-size: 3.6rem;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	margin-top: -1rem;
-	gap: 0.5rem;
 
 	svg {
+		margin-left: 0.5rem;
 		transform: translateY(5%);
 		align-self: center;
 		display: inline-block;
-		height: 2.8rem;
-		width: 2.8rem;
+		height: 3rem;
+		width: 2.5rem;
 	}
 
 	@media (max-width: 768px) {
@@ -62,8 +62,8 @@ const RatingsStarsAndAverage = ({
 	return (
 		<Wrapper>
 			<RatingsAverage>
-				{showRatings && <StarIcon />}
 				{showRatings ? averageRating.toFixed(1) : strings.CMN_NEW}
+				{showRatings && <StarIcon />}
 			</RatingsAverage>
 
 			<Conditional if={ratingsCount && showRatings}>

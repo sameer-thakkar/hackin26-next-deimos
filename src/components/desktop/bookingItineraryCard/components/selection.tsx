@@ -319,7 +319,10 @@ export const Selection = ({
 			? `${date} ${strings.AT} ${time}`
 			: date;
 
-	const editStage = getStage(true);
+	const editStage = getStage({
+		stageForDateSelect: true,
+		isMobile: isMobile || isMobileStrip,
+	});
 	const slotEditRoute = getBookingFlowRoute({
 		lang,
 		stage: isExternalSeatmap
@@ -334,7 +337,10 @@ export const Selection = ({
 			: editStage,
 	});
 
-	const lastStage = getStage();
+	const lastStage = getStage({
+		isMobile: isMobile || isMobileStrip,
+	});
+
 	const lastStageRoute = getBookingFlowRoute({
 		lang,
 		stage: isExternalSeatmap

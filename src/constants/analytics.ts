@@ -316,10 +316,6 @@ export const ANALYTICS_EVENTS = {
 		STICKY_SECTION_NAVIGATION_OPTION_CLICKED:
 			'Sticky Action Button Option Clicked',
 	},
-	BLOG_SECTION: {
-		BLOG_CARD_CLICKED: 'Blog Card Clicked',
-		BLOG_CARD_VIEWED: 'Blog Card Viewed',
-	},
 };
 
 export const SELECT_PAGE = {

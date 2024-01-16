@@ -19,14 +19,6 @@ export const Container = styled.div`
 	}
 `;
 
-export const HeadingWrapper = styled.div`
-	display: flex;
-	flex-direction: row;
-	width: 100%;
-	justify-content: space-between;
-	align-items: center;
-`;
-
 export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	margin-bottom: 3.2rem;
@@ -36,7 +28,6 @@ export const Heading = styled.h2`
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		width: 100%;
 		justify-content: space-between;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: 2.4rem;

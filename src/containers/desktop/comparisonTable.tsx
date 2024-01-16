@@ -63,7 +63,7 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_VARIANT?.toLowerCase()}/`;
 			break;
 		case flowType === BOOKING_FLOW_TYPE.SVG:
-			substageRoute = `${BOOKING_FLOW_STAGE.SVG_SELECT?.toLowerCase()}/`;
+			substageRoute = `${BOOKING_FLOW_STAGE.SVG_VARIANT?.toLowerCase()}/`;
 			break;
 		default:
 			substageRoute = '';

@@ -26,7 +26,6 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	.tour-price {
 		grid-area: price;
 		color: ${colors.GREY['66']};
-		margin-right: 0.2rem;
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
 				? getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)
@@ -52,12 +51,11 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 `;
 
 export const SavedTag = styled.div`
-	padding: 0.2rem 0.4rem 0.3rem 0.4rem;
-	color: ${colors.WHITE};
-	border-radius: 0.4rem;
-	letter-spacing: 0.02rem;
+	padding: 0.2rem 0.4rem;
+	background-color: ${colors.BACKGROUND_GREEN};
+	border-radius: 0.2em;
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
-	background-color: ${colors.GREEN_3};
+	color: ${colors.GREEN_3};
 	text-transform: none;
 	text-align: center;
 	grid-area: saved;
