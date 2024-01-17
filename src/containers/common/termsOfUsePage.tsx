@@ -85,7 +85,15 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 			</p>
 			<p>
 				These Terms of Use will be effective from the Last Updated date
-				mentioned above ("Terms of Use").
+				mentioned above ("Terms of Use") and apply to all Bookings
+				except bookings for UK theatre. If you choose to make a UK
+				theatre booking with Headout, You understand and agree that You
+				will be bound by a separate set of conditions that can be
+				accessed by clicking{' '}
+				<a href='https://www.headout.com/terms-of-use-uk-theatre/'>
+					here
+				</a>
+				.
 			</p>
 
 			<StyledTermsList>
@@ -1419,17 +1427,6 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							and supersede all prior and contemporaneous
 							communications, representations, discussions, and
 							agreements concerning such subject matter.
-						</li>
-						<li>
-							UK Theatre terms and conditions: if You choose to
-							make a UK theatre booking with Headout, You
-							understand and agree that You will be bound by a
-							separate set of conditions that can be accessed by
-							clicking{' '}
-							<a href='https://www.headout.com/terms-of-use-uk-theatre/'>
-								here
-							</a>
-							.
 						</li>
 					</ol>
 				</li>
