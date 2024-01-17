@@ -2572,3 +2572,8 @@ export enum broadwaySectionNames {
 }
 
 export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
+
+export const CELEBRATION_IMAGE = {
+	MOBILE: 'https://cdn-imgix.headout.com/celebrations/parag-mweb-2.png',
+	DESKTOP: 'https://cdn-imgix.headout.com/celebrations/parag-dweb-2.png',
+};

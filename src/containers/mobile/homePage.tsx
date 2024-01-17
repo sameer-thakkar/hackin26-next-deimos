@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { CelebrationsBanner } from 'Components/common/celebrationsBanner';
 import Conditional from 'Components/common/conditional';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
@@ -32,6 +33,7 @@ import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
+	CELEBRATION_IMAGE,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
@@ -231,6 +233,10 @@ class HomePage extends React.Component<HomePageProps> {
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
+					isMobile
+				/>
+				<CelebrationsBanner
+					source={CELEBRATION_IMAGE.MOBILE}
 					isMobile
 				/>
 				<DownloadSection />
