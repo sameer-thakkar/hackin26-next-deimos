@@ -29,7 +29,7 @@ export const ThingsToDoSectionWrapper = styled.div<{
 		max-width: unset;
 		min-width: unset;
 		width: 100%;
-		margin: 4.8rem 0 2.4rem;
+		margin: 4.8rem 0;
 
 		.horizontalTabSection {
 			margin-top: 2.4em;

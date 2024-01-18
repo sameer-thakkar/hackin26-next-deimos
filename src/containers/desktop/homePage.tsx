@@ -9,7 +9,6 @@ import withCookies from 'HOC/withCookies';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
-import { CelebrationsBanner } from 'Components/common/celebrationsBanner';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
@@ -38,7 +37,6 @@ import {
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE,
-	CELEBRATION_IMAGE,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
@@ -222,8 +220,6 @@ const HomePage = ({
 					HOME_PAGE.BROWSE_BY_THEMES,
 				)}
 			/>
-			<SpaceBlock space={6} />
-			<CelebrationsBanner source={CELEBRATION_IMAGE.DESKTOP} />
 			<SpaceBlock space={6} />
 			<DownloadAppSection isMid={true} />
 			<WishlistModal />
