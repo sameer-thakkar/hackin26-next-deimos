@@ -25,11 +25,15 @@ export const HeadingWrapper = styled.div`
 	width: 100%;
 	justify-content: space-between;
 	align-items: center;
+	margin-bottom: 3.2rem;
+
+	@media (max-width: 768px) {
+		margin-bottom: 2.4rem;
+	}
 `;
 
 export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	margin-bottom: 3.2rem;
 
 	@media (max-width: 768px) {
 		padding: 0 2.4rem;
@@ -39,7 +43,6 @@ export const Heading = styled.h2`
 		width: 100%;
 		justify-content: space-between;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: 2.4rem;
 	}
 `;
 
