@@ -494,7 +494,6 @@ class ProductPageElements extends ProductPageBase {
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
 		showAppOnlyPopup: false,
-		isRedesignedDescriptors: false,
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
@@ -511,7 +510,6 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setDescriptorsRedesignVariant();
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
@@ -526,10 +524,6 @@ class ProductPageElements extends ProductPageBase {
 			});
 
 		if (product) this.initialiseSectionNavigator();
-
-		if (hsid && hsid !== prevHsid && !this.state.isRedesignedDescriptors) {
-			this.setDescriptorsRedesignVariant();
-		}
 	}
 
 	componentWillUnmount() {
@@ -983,7 +977,6 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			navigatorSections,
-			isRedesignedDescriptors,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1094,7 +1087,7 @@ class ProductPageElements extends ProductPageBase {
 							primarySubCategory={primarySubCategory}
 							allTags={allTags}
 							reviewsDetails={reviewsDetails}
-							descriptors={isRedesignedDescriptors && descriptors}
+							descriptors={descriptors}
 							trackWidgetClick={
 								this.trackExperienceRatingsClicked
 							}
@@ -1118,7 +1111,6 @@ class ProductPageElements extends ProductPageBase {
 						// @ts-expect-error TS(2769): No overload matches this call.
 						product={product}
 						cookies={cookies}
-						isRedesignedDescriptors={isRedesignedDescriptors}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

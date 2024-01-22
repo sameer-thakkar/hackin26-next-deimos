@@ -136,12 +136,6 @@ const SingleMediaBanner = dynamic(
 			/* webpackChunkName: 'SingleMediaBanner' */ 'Components/desktop/bannerLayouts/singleMediaBanner'
 		),
 );
-const ProductOverview = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ProductOverview' */ 'Components/desktop/productOverview'
-		),
-);
 const ReviewSection = dynamic(
 	() =>
 		import(
@@ -264,8 +258,7 @@ export const ProductTitleRatingsWrapper = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	margin-bottom: ${({ $includeDescriptors }) =>
-		$includeDescriptors ? '0.8rem' : '2.4rem'};
+	margin-bottom: 0.8rem;
 `;
 
 const StickyWrapper = styled.div`
@@ -317,7 +310,6 @@ class ProductPageElements extends ProductPageBase {
 		showAppOnlyPopup: false,
 		isAppOnlyExperimentRecorded: false,
 		isButtonLoading: false,
-		isRedesignedDescriptors: false,
 		isSwitchedToOriginalLang: false,
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
@@ -337,7 +329,6 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang: false,
 			isContentTranslating: false,
 			showMachineTranslatedCalloutBanner: false,
-			isRedesignedDescriptors: false,
 			showStickySectionNavigation: false,
 			isSectionNavigatorInitialized: false,
 			navigatorSections: [],
@@ -357,8 +348,6 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-
-		this.setDescriptorsRedesignVariant();
 
 		this.setMachineTranslateCalloutBannerVisibility();
 
@@ -391,10 +380,6 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
-
-		if (hsid && hsid !== prevHsid && !this.state.isRedesignedDescriptors) {
-			this.setDescriptorsRedesignVariant();
-		}
 
 		if (product) {
 			this.preCalculate();
@@ -831,7 +816,6 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			isContentTranslating,
-			isRedesignedDescriptors,
 			showStickySectionNavigation,
 			isSectionNavigatorInitialized,
 			navigatorSections,
@@ -881,9 +865,7 @@ class ProductPageElements extends ProductPageBase {
 
 					<MainContent $isMultiLayout={useMultiLayout}>
 						<TopWrapper className='top-wrapper'>
-							<ProductTitleRatingsWrapper
-								$includeDescriptors={isRedesignedDescriptors}
-							>
+							<ProductTitleRatingsWrapper>
 								<ExperienceCategoryRating
 									primarySubCategory={
 										product.primarySubCategory
@@ -900,9 +882,7 @@ class ProductPageElements extends ProductPageBase {
 								</ProductName>
 							</ProductTitleRatingsWrapper>
 
-							<Conditional if={isRedesignedDescriptors}>
-								<ShortDescriptors descriptors={descriptors} />
-							</Conditional>
+							<ShortDescriptors descriptors={descriptors} />
 
 							<RenderOneOf
 								positionalConditions={[
@@ -933,24 +913,7 @@ class ProductPageElements extends ProductPageBase {
 						</TopWrapper>
 
 						<DetailsWrapper className='details-wrapper'>
-							<RenderOneOf
-								positionalConditions={[
-									!isRedesignedDescriptors,
-									isRedesignedDescriptors,
-								]}
-							>
-								<ProductOverview
-									product={product}
-									disableTranslate={disableTranslate}
-									cookies={cookies}
-								/>
-
-								<LongDescriptors
-									product={product}
-									lang={lang}
-								/>
-							</RenderOneOf>
-
+							<LongDescriptors product={product} lang={lang} />
 							<Conditional if={isContentTranslating}>
 								<ProductPageContentSkeleton />
 							</Conditional>
