@@ -50,3 +50,14 @@ export const MobileBlogsContainer = styled.div`
 	flex-direction: column;
 	padding: 0 2.4rem;
 `;
+
+export const NoCarouselBlogsContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	padding: 0 2.4rem;
+
+	@media only screen and (min-width: 768px), print {
+		flex-direction: row;
+		padding: 0;
+	}
+`;

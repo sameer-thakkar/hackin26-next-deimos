@@ -49,6 +49,12 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 			@media only screen and (min-width: 768px), print {
 				flex-direction: row;
 				gap: 2.4rem;
+				width: 58.8rem;
+				margin: 3.7rem 2.4rem 0 0;
+
+				&:last-child {
+					margin-right: 0;
+				}
 			}
 		`}
 `;
@@ -127,4 +133,12 @@ export const BlogName = styled.h2<TStyledComponentsPropTypes>`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		margin-bottom: 0.8rem;
 	}
+
+	${({ variant }) =>
+		variant === BlogCardVariant.SMALL &&
+		css`
+			@media only screen and (min-width: 768px), print {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			}
+		`}
 `;

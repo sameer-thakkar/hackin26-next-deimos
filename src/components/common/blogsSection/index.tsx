@@ -10,6 +10,7 @@ import type {
 import {
 	BlogsContainer,
 	MobileBlogsContainer,
+	NoCarouselBlogsContainer,
 	SectionHeaderContainer,
 	SectionHeading,
 } from 'Components/common/blogsSection/styles';
@@ -119,14 +120,18 @@ const BlogsSection = ({
 		guide?: TBlogPostType;
 	}) => {
 		if (blogPosts.length <= 2 && !forceCarousel && !guide) {
-			return blogPosts.map((post, index) => (
-				<BlogCard
-					post={post}
-					blogPageType={blogPageType}
-					key={index}
-					variant={BlogCardVariant.SMALL}
-				/>
-			));
+			return (
+				<NoCarouselBlogsContainer>
+					{blogPosts.map((post, index) => (
+						<BlogCard
+							post={post}
+							blogPageType={blogPageType}
+							key={`blog-card-${index}`}
+							variant={BlogCardVariant.SMALL}
+						/>
+					))}
+				</NoCarouselBlogsContainer>
+			);
 		}
 
 		const carouselSettings = {
