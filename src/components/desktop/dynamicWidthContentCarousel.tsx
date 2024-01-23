@@ -152,7 +152,6 @@ const DynamicWidthContentCarousel = ({
 			for (let i = 0; i < childrenWidths?.length - 1; i++) {
 				const childWidth = childrenWidths[i];
 				newLeft -= childWidth;
-
 				if (Math.abs(currentLeft) <= Math.abs(newLeft)) {
 					// @ts-expect-error TS(2531): Object is possibly 'null'.
 					element.style.left = `${newLeft + childWidth}px`;
@@ -177,11 +176,10 @@ const DynamicWidthContentCarousel = ({
 			const elementLeft = element?.style?.left;
 			const currentLeft = elementLeft ? parseFloat(elementLeft) : 0;
 			let newLeft = 0;
-
 			for (let i = 0; i < childrenWidths?.length - 1; i++) {
 				const childWidth = childrenWidths[i];
 				newLeft -= childWidth;
-				if (currentLeft > newLeft) {
+				if (Math.floor(currentLeft) > Math.floor(newLeft)) {
 					// @ts-expect-error TS(2531): Object is possibly 'null'.
 					element.style.left = `${newLeft}px`;
 					break;
