@@ -6,11 +6,10 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import { Button, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
@@ -141,11 +140,11 @@ const TourSelectionBarElements = ({
 	}, []);
 
 	React.useEffect(() => {
-		// Scroll into view in case single time experience
-		if (isSingleTime) {
+		// Scroll into view in case single time experience or open dated
+		if (isSingleTime || isOpenDated) {
 			scrollToCenter();
 		}
-	}, [isSingleTime, selectedTourId, scrollToCenter]);
+	}, [isSingleTime, selectedTourId, scrollToCenter, isOpenDated]);
 
 	const onNextClick = () => {
 		const {

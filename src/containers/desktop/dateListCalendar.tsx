@@ -125,6 +125,7 @@ const StyledDate = styled.div`
 `;
 
 const DateListCalendar = ({
+	node,
 	selfRef,
 	inventoryListsMap,
 	medianPrice,
@@ -202,6 +203,13 @@ const DateListCalendar = ({
 			});
 		});
 	};
+
+	useEffect(() => {
+		(node as any)?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+		});
+	}, [node]);
 
 	useEffect(() => {
 		sendCalendarOpenedEvent(id, type);

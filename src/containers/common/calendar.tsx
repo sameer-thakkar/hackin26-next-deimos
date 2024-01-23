@@ -595,6 +595,7 @@ const Calendar = ({
 	} = router;
 	const propsObj = {
 		id,
+		node,
 		type: calendarType,
 		medianPrice,
 		inventoryListsMap,
