@@ -1277,6 +1277,7 @@ const BroadwaySelectPage = ({
 				return (
 					<ReservationModal
 						id={id}
+						isDesktop={isDesktop}
 						showTransitionState={showConfirmModalTransition}
 						closeOverlay={onLayerClose}
 						seatNumbers={selectedSeatsInfo}

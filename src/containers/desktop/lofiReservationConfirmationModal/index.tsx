@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { ReservationSetmap } from 'Containers/common/reservationSetmap';
+import { ReservationSeatmap } from 'Containers/common/reservationSeatmap';
 import { TReservationModalProps } from 'Containers/desktop/lofiReservationConfirmationModal/interface';
 import {
 	BackgroundOverlay,
@@ -48,6 +48,7 @@ const ReservationModal = ({
 	expiryTime,
 	id,
 	seatsObject,
+	isDesktop,
 }: TReservationModalProps) => {
 	const { product, booking, pricing } = useSelector(state => ({
 		product: getProduct(state, id),
@@ -83,9 +84,14 @@ const ReservationModal = ({
 	const [transitioning, toggleTransition] = useState(
 		showTransitionState.current,
 	);
+	const [isPanning, setIsPanning] = useState(false);
 
 	const onCloseOverlay = (e: any) => {
-		if (modalRef.current && modalRef.current.contains(e.target)) return;
+		if (
+			isPanning ||
+			(modalRef.current && modalRef.current.contains(e.target))
+		)
+			return;
 		closeOverlay();
 	};
 
@@ -109,7 +115,13 @@ const ReservationModal = ({
 				$animateContent={showTransitionState.current}
 			>
 				<SvgContainer>
-					<ReservationSetmap id={id} seatsObject={seatsObject} />
+					<ReservationSeatmap
+						id={id}
+						isDesktop={isDesktop}
+						seatsObject={seatsObject}
+						setIsPanning={setIsPanning}
+						showMinimap
+					/>
 				</SvgContainer>
 				<BookingDetailsContainer>
 					<Timer

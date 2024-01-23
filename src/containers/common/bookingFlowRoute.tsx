@@ -365,7 +365,7 @@ const BookingFlowRouteScreen = ({
 			return isDesktop ? getDesktopSelectStage() : getMobileSelectStage();
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS}`:
-			return <ReservationDetailsPage />;
+			return <ReservationDetailsPage isDesktop={isDesktop} />;
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
 			return isDesktop ? null : (

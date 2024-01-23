@@ -9,4 +9,5 @@ export type TReservationModalProps = {
 	onTimeOver: () => void;
 	id: string;
 	seatsObject: any;
+	isDesktop: boolean;
 };

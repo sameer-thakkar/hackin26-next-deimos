@@ -4,11 +4,11 @@ import { useRouter } from 'next/router';
 
 import { Button } from '@headout/aer';
 
+import { ReservationSeatmap } from 'Containers/common/reservationSeatmap';
 import {
 	ModalCTAWrapper,
 	ReleaseModalWrapper,
 } from 'Containers/common/reservationSelectScreen';
-import { ReservationSetmap } from 'Containers/common/reservationSetmap';
 import {
 	BookingDetails,
 	BookingDetailsContainer,
@@ -191,7 +191,7 @@ const TimeOutSwipeSheet = ({ handleClick }: { handleClick: () => void }) => {
 	);
 };
 
-const ReservationDetailsPage = () => {
+const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 	const router = useRouter();
 	const { id, seatmapOpen, lang } = router.query as any;
 
@@ -227,7 +227,7 @@ const ReservationDetailsPage = () => {
 	let expiryTime = new Date(
 		savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
 	);
-	const sectionName = mapBroadwayInboundSectionName(seatsObject[0].section);
+	const sectionName = mapBroadwayInboundSectionName(seatsObject?.[0].section);
 	const people = getValidBroadwayPax(
 		pricing,
 		selectedDate,
@@ -336,10 +336,12 @@ const ReservationDetailsPage = () => {
 				/>
 				<Conditional if={seatmapExpanded}>
 					<SeatmapSvgContainer>
-						<ReservationSetmap
+						<ReservationSeatmap
 							key='expanded-seatmap'
+							isDesktop={isDesktop}
 							id={id}
 							seatsObject={seatsObject}
+							showMinimap
 						/>
 					</SeatmapSvgContainer>
 				</Conditional>
@@ -415,10 +417,15 @@ const ReservationDetailsPage = () => {
 								onClick={handleSvgClick}
 							>
 								<SeatmapExpand />
-								<ReservationSetmap
+								<ReservationSeatmap
 									key='small-seatmap'
 									id={id}
+									isDesktop={isDesktop}
 									seatsObject={seatsObject}
+									disablePan
+									disableZoomInteractions
+									showZoomControls={false}
+									autoZoom
 								/>
 							</div>
 						</SeatmapContainer>

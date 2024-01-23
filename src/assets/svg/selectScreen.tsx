@@ -12,20 +12,27 @@ export const TickSvg = (props: any) => (
 
 export const SeatmapTickSvg = () => (
 	<svg
-		className='seatmap-tick-svg'
 		xmlns='http://www.w3.org/2000/svg'
+		width='60%'
+		height='60%'
 		viewBox='0 0 4 4'
 		fill='none'
+		className='seatmap-tick-svg'
 	>
-		<g>
+		<g clipPath='url(.tick-svg)'>
 			<path
-				d='M3.53855 1.11572L1.74802 2.99669L0.934143 2.1417'
+				d='M3.03849 1.61572L1.24796 3.49669L0.434082 2.6417'
 				stroke='white'
 				strokeWidth='0.555608'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 		</g>
+		<defs>
+			<clipPath className='tick-svg'>
+				<rect width='100%' height='100%' fill='white' />
+			</clipPath>
+		</defs>
 	</svg>
 );
 
@@ -175,7 +182,7 @@ export const SeatIcon = () => (
 			d='M2.65814 14.5166H13.1263C13.9912 14.5166 14.6924 15.2178 14.6924 16.0827V16.0827C14.6924 16.9477 13.9912 17.6488 13.1263 17.6488H4.47809C3.62701 17.6488 2.91382 17.0052 2.82683 16.1585L2.65814 14.5166Z'
 			stroke='#8000FF'
 			stroke-width='1.2296'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M8.32574 11.4932L15.7954 11.4932'
@@ -226,8 +233,77 @@ export const RightArrowChevron = (
 			d='M3.50049 10.9995L8.50049 5.99951L3.50049 0.999512'
 			stroke='#FF007A'
 			stroke-width='1.84615'
-			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinecap='round'
+			strokeLinejoin='round'
 		/>
+	</svg>
+);
+
+export const ZoomIn = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='21'
+		height='20'
+		viewBox='0 0 21 20'
+		fill='none'
+	>
+		<path
+			d='M10.5 4.16663V15.8333M4.66667 9.99996H16.3333'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const ZoomOut = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='21'
+		height='20'
+		viewBox='0 0 21 20'
+		fill='none'
+	>
+		<path
+			d='M4.66667 10L16.3333 10'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const ResetZoom = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='21'
+		height='20'
+		viewBox='0 0 21 20'
+		fill='none'
+	>
+		<g clip-path='url(#clip0_6882_11671)'>
+			<path
+				d='M19.6667 3.33331V8.33331H14.6667'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M17.575 12.5C17.0333 14.0332 16.008 15.3489 14.6535 16.2487C13.299 17.1485 11.6887 17.5838 10.0654 17.4888C8.44199 17.3938 6.89346 16.7738 5.65313 15.7222C4.4128 14.6706 3.54785 13.2443 3.18864 11.6584C2.82942 10.0724 2.9954 8.41263 3.66155 6.92919C4.32771 5.44576 5.45795 4.21902 6.88196 3.43384C8.30598 2.64865 9.94661 2.34755 11.5566 2.57592C13.1667 2.80429 14.6588 3.54975 15.8083 4.69997L19.6667 8.3333'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip0_6882_11671'>
+				<rect
+					width='20'
+					height='20'
+					fill='white'
+					transform='translate(0.5)'
+				/>
+			</clipPath>
+		</defs>
 	</svg>
 );

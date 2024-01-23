@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { TransformWrapper } from 'react-zoom-pan-pinch';
 import DOMPurify from 'dompurify';
-import styled from 'styled-components';
 
-import { COLORS } from '@headout/fresh-aer';
+import { ReservationSeatmapProps } from 'Containers/common/reservationSeatmap/interface';
+import { Seatmap } from 'Containers/common/reservationSeatmap/seatmap';
 
 import { InlineLoader } from 'Components/common/seatmapSelectPage/timeSelection/styles';
 
@@ -14,136 +15,21 @@ import {
 	mapBroadwayInboundSectionName,
 } from 'Utils/bookingFlowUtils';
 import { isEven } from 'Utils/gen';
-import { cleanSeatMapSvg } from 'Utils/svgUtils';
 
 import { broadwaySectionNames } from 'Constants/constants';
 
-const SeatmapContainer = styled.div<{
-	$seatSelector?: string;
-	$seatsCount?: number;
-	$highlighterPosition?: { x?: number; y?: number };
-	$highlightSize: number;
-	$tickContainerSize: number;
-	$sectionColor: string;
-	$uid?: string;
-}>`
-	@keyframes animateSeats {
-		from {
-			background-color: initial;
-			z-index: initial;
-			opacity: initial;
-		}
-		to {
-			fill: ${({ $sectionColor }) => $sectionColor};
-		}
-	}
-	@keyframes highlighterFadeIn {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-	@keyframes ${({ $uid }) => `pulsateHighlighter${$uid ?? ''}`} {
-		0% {
-			opacity: 0;
-		}
-		32% {
-			opacity: 0;
-		}
-		33% {
-			opacity: 1;
-			transform: ${({ $highlighterPosition }) =>
-					`translate(${$highlighterPosition?.x}px, ${$highlighterPosition?.y}px)`}
-				scale(1);
-		}
-		100% {
-			opacity: 0;
-			transform: ${({ $highlighterPosition }) =>
-					`translate(${$highlighterPosition?.x}px, ${$highlighterPosition?.y}px)`}
-				scale(2);
-		}
-	}
-
-	width: 100%;
-	height: 100%;
-	position: relative;
-
-	transition: transform 800ms ease;
-	transform-origin: ${({ $highlighterPosition }) =>
-		`${$highlighterPosition?.x}px ${$highlighterPosition?.y}px`};
-
-	&::before,
-	&::after {
-		content: '';
-		position: absolute;
-		width: ${({ $highlightSize }) => `${$highlightSize}px`};
-		height: ${({ $highlightSize }) => `${$highlightSize}px`};
-		left: ${({ $highlightSize }) => `-${$highlightSize / 2}px`};
-		top: ${({ $highlightSize }) => `-${$highlightSize / 2}px`};
-		transform: ${({ $highlighterPosition }) =>
-			`translate(${$highlighterPosition?.x}px, ${$highlighterPosition?.y}px)`};
-		border-radius: 100%;
-		border: 0.1206rem solid ${({ $sectionColor }) => $sectionColor};
-		opacity: 0;
-		z-index: 5;
-	}
-	&::before {
-		background: ${({ $sectionColor }) => `${$sectionColor}30`};
-		animation: highlighterFadeIn 300ms cubic-bezier(0.6, 0, 0.4, 1) 600ms
-			forwards;
-		box-shadow: 0 0 100rem 100rem ${COLORS.GRAY.G7}40;
-	}
-	&::after {
-		opacity: 0;
-		animation: ${({ $uid }) => `pulsateHighlighter${$uid ?? ''}`} 1.5s
-			ease-in-out 1.5s infinite;
-	}
-
-	svg:not(.seatmap-tick-svg) {
-		width: 100%;
-		height: 100%;
-		position: absolute;
-		z-index: 0;
-	}
-	.tick-container {
-		width: ${({ $tickContainerSize }) => `${$tickContainerSize}px`};
-		height: ${({ $tickContainerSize }) => `${$tickContainerSize}px`};
-		left: ${({ $highlightSize }) => `-${$highlightSize / 2}px`};
-		top: ${({ $highlightSize }) => `-${$highlightSize / 2}px`};
-		position: absolute;
-		z-index: 10;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		opacity: 0;
-		animation: highlighterFadeIn 400ms cubic-bezier(0.6, 0, 0.4, 1) 1.1s
-			forwards;
-		.seatmap-tick-svg {
-			transform-origin: 50% 50%;
-			width: 100%;
-			height: 100%;
-			transform: scale(0.6);
-			margin: auto auto;
-		}
-	}
-	${({ $seatSelector }) => `
-		${$seatSelector} {
-			z-index: 100;
-			animation: animateSeats 400ms cubic-bezier(0.6, 0, 0.4, 1) 1.1s forwards;
-		}
-	`}
-`;
-
-type ReservationSeatmapProps = {
-	id: string;
-	seatsObject: any;
-};
-
-export const ReservationSetmap = ({
+export const ReservationSeatmap = ({
 	id,
 	seatsObject,
+	disablePan = false,
+	disableZoomInteractions = false,
+	showZoomControls = true,
+	minScale = 1,
+	maxScale = 3,
+	autoZoom = false,
+	setIsPanning,
+	showMinimap = false,
+	isDesktop,
 }: ReservationSeatmapProps) => {
 	const seatmapContainerRef = useRef<HTMLDivElement | null>(null);
 	const uid = '-' + Math.ceil(Math.random() * 10000).toString();
@@ -154,6 +40,7 @@ export const ReservationSetmap = ({
 	const [highlighterSize, setHighlighterSize] = useState(0);
 	const [tickContainerSize, setTickContainerSize] = useState(0);
 	const [sectionColor, setSectionColor] = useState('');
+	const [minimapVisible, toggleMinimap] = useState(false);
 	const [highlighterPosition, setHighlightPosition] = useState<{
 		x?: number;
 		y?: number;
@@ -217,8 +104,7 @@ export const ReservationSetmap = ({
 
 	const placeTicks = () => {
 		const seatmapContainer = seatmapContainerRef.current;
-		if (loading || typeof window === 'undefined' || !seatmapContainer)
-			return;
+		if (typeof window === 'undefined' || !seatmapContainer) return;
 		if (!seatmapContainer) return;
 		const seatmapContainerRect = seatmapContainer.getBoundingClientRect();
 		seatmapContainer.querySelectorAll('.tick-container')?.forEach(tick => {
@@ -240,11 +126,7 @@ export const ReservationSetmap = ({
 	};
 
 	const placeHighlighter = () => {
-		if (
-			loading ||
-			typeof window === 'undefined' ||
-			!seatmapContainerRef.current
-		)
+		if (typeof window === 'undefined' || !seatmapContainerRef.current)
 			return;
 		const seatmapContainer =
 			seatmapContainerRef.current?.getBoundingClientRect();
@@ -260,7 +142,7 @@ export const ReservationSetmap = ({
 		if (!seatmapContainer || !middleSeat || !middleSeatTwo) return;
 		const verticalDelta =
 			(isEven(seatCount)
-				? middleSeat.top - middleSeatTwo.top
+				? middleSeat.top - middleSeatTwo.top + middleSeat.height / 2
 				: middleSeat.height) / 2;
 		const horizontalDelta =
 			(isEven(seatCount)
@@ -282,19 +164,21 @@ export const ReservationSetmap = ({
 		placeTicks();
 	};
 
-	const handleSvgFetch = async () => {
+	const handleSvgFetch = useCallback(async () => {
 		toggleLoader(true);
 		const res = await fetch(url, { credentials: 'same-origin' });
-		const text = await res.text();
-		setSvgContent(cleanSeatMapSvg(text));
+		const svgHtmlString = await res.text();
+		setSvgContent(DOMPurify.sanitize(svgHtmlString));
 		toggleLoader(false);
-	};
+	}, [url]);
 
 	useEffect(() => {
 		handleSvgFetch();
 	}, []);
 
 	useEffect(() => {
+		if (loading || !seatmapContainerRef || !seatmapContainerRef.current)
+			return;
 		handleResize();
 		window.addEventListener('resize', handleResize);
 		return () => {
@@ -305,16 +189,54 @@ export const ReservationSetmap = ({
 	if (loading) return <InlineLoader />;
 
 	return (
-		<SeatmapContainer
-			ref={seatmapContainerRef}
-			$uid={uid}
-			dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(svgContent) }}
-			$seatSelector={[...seatsSelector, ...fallBackSelector].join(',')}
-			$seatsCount={seatCount}
-			$highlighterPosition={highlighterPosition}
-			$highlightSize={highlighterSize}
-			$tickContainerSize={tickContainerSize}
-			$sectionColor={sectionColor}
-		/>
+		<>
+			<TransformWrapper
+				centerOnInit
+				centerZoomedOut
+				initialScale={minScale}
+				minScale={minScale}
+				maxScale={maxScale}
+				disabled={disableZoomInteractions}
+				doubleClick={{ disabled: true }}
+				wheel={{ step: 1, smoothStep: 0.006 }}
+				pinch={{ step: 2 }}
+				panning={{ velocityDisabled: true, disabled: disablePan }}
+				onPanningStart={() => {
+					setIsPanning?.(true);
+				}}
+				onPanningStop={() => {
+					setTimeout(() => setIsPanning && setIsPanning(false), 1);
+				}}
+				onZoom={ref => {
+					const scale = ref.state.scale;
+					if (scale > minScale) return toggleMinimap(true);
+					toggleMinimap(false);
+				}}
+			>
+				{({ zoomOut, zoomToElement }) => {
+					return (
+						<Seatmap
+							zoomToElement={zoomToElement}
+							autoZoom={autoZoom}
+							isDesktop={isDesktop}
+							uid={uid}
+							seatmapContainerRef={seatmapContainerRef}
+							svgContent={svgContent}
+							seatsSelector={seatsSelector}
+							seatCount={seatCount}
+							highlighterPosition={highlighterPosition}
+							highlighterSize={highlighterSize}
+							tickContainerSize={tickContainerSize}
+							sectionColor={sectionColor}
+							minimapVisible={minimapVisible}
+							showZoomControls={showZoomControls}
+							showMinimap={showMinimap}
+							toggleMinimap={toggleMinimap}
+							zoomOut={zoomOut}
+						/>
+					);
+				}}
+			</TransformWrapper>
+		</>
 	);
 };

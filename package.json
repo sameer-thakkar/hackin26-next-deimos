@@ -120,6 +120,7 @@
 		"react-scroll": "^1.8.6",
 		"react-share": "^4.4.0",
 		"react-slick": "^0.28.1",
+		"react-zoom-pan-pinch": "^3.3.0",
 		"redux": "^4.1.2",
 		"redux-devtools-extension": "^2.13.9",
 		"redux-thunk": "^2.4.1",
