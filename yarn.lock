@@ -1999,9 +1999,9 @@
   dependencies:
     "@hapi/hoek" "^8.3.0"
 
-"@headout/aer@headout/aer#745fe887e2cf239ddea7f1e5a31a69a4181fa540":
+"@headout/aer@headout/aer#b3bc0c97839a770219604e7b0b2270dd37689e95":
   version "0.1.7"
-  resolved "git+ssh://git@github.com/headout/aer.git#745fe887e2cf239ddea7f1e5a31a69a4181fa540"
+  resolved "git+ssh://git@github.com/headout/aer.git#b3bc0c97839a770219604e7b0b2270dd37689e95"
   dependencies:
     classnames "^2.3.1"
     country-telephone-data "^0.6.3"

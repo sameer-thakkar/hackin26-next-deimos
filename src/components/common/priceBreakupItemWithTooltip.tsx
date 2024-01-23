@@ -47,6 +47,7 @@ type PriceBreakupItemTooltipPropType = {
 	tooltipHTML?: any;
 	children?: ReactElement;
 	className?: string;
+	qaMarker?: string;
 	icon?: string | ReactElement | null;
 	heading?: string;
 	triggerCondition?: 'CLICK' | 'HOVER' | null;
@@ -68,6 +69,7 @@ const PriceBreakupItemTooltip = ({
 	trackMultiple = false,
 	hideOverflow = false,
 	showInfoIconOnMobile = true,
+	qaMarker,
 }: PriceBreakupItemTooltipPropType) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
@@ -171,6 +173,7 @@ const PriceBreakupItemTooltip = ({
 			onMouseEnter={onTooltipHover}
 			onMouseLeave={handleHoverOut}
 			role='tooltip'
+			data-qa-marker={qaMarker}
 		>
 			<InfoItem className='cursor-pointer' onClick={onTooltipClick}>
 				{icon}

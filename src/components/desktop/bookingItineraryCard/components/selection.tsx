@@ -28,6 +28,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -120,15 +121,17 @@ const OpenDatedLayout = ({
 	getTicketValidityForOpenDated,
 	children,
 	isMobileStrip,
+	qaMarker,
 }: {
 	getTicketValidityForOpenDated?: () => string | null;
 	children: ReactElement;
 	isMobileStrip?: boolean;
+	qaMarker?: string;
 }) => {
 	const descriptionText = getTicketValidityForOpenDated?.() ?? null;
 
 	return (
-		<DescriptionText>
+		<DescriptionText data-qa-marker={qaMarker}>
 			{children}
 			<div>
 				{descriptionText ? (
@@ -169,6 +172,7 @@ export const SelectionLayout = ({
 	isMultiPartShow = false,
 	booking,
 	shouldTruncateDescription = true,
+	qaMarker,
 }: {
 	description: string | [string[]];
 	children: ReactElement;
@@ -182,6 +186,7 @@ export const SelectionLayout = ({
 	isMultiPartShow?: boolean;
 	shouldTruncateDescription?: boolean;
 	booking?: any;
+	qaMarker?: string;
 }) => {
 	const { push } = useRouter();
 	const isVariantEdit = editUrl.includes('date');
@@ -213,6 +218,7 @@ export const SelectionLayout = ({
 						getTicketValidityForOpenDated
 					}
 					isMobileStrip={isMobileStrip}
+					qaMarker={qaMarker}
 				>
 					{children}
 				</OpenDatedLayout>
@@ -244,10 +250,13 @@ export const SelectionLayout = ({
 									isMultiPartShow,
 								]}
 							>
-								<TextBlock $isMobileStrip={isMobileStrip}>
+								<TextBlock
+									$isMobileStrip={isMobileStrip}
+									data-qa-marker={qaMarker}
+								>
 									{getTruncatedDesription()}
 								</TextBlock>
-								<DescriptionBlock>
+								<DescriptionBlock data-qa-marker={qaMarker}>
 									<TextBlock $isMobileStrip={isMobileStrip}>
 										{getTruncatedDesription()}
 									</TextBlock>
@@ -269,6 +278,7 @@ export const SelectionLayout = ({
 							}`}
 							title='Edit date'
 							role='button'
+							data-qa-marker={qaMarker && `${qaMarker}-edit`}
 						>
 							<EditSVG
 								aria-label={`edit ${
@@ -385,6 +395,7 @@ export const Selection = ({
 						product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID)
 					}
 					booking={booking}
+					qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
 				>
 					{isMobileStrip ? (
 						<CalendarG3 aria-label='date and time' />
@@ -407,6 +418,9 @@ export const Selection = ({
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}
 					shouldTruncateDescription={shouldTruncateDescription}
+					qaMarker={
+						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.VARIANT_NAME
+					}
 					onClick={() =>
 						trackAnalytics({ type: 'Tour', id: product?.id })
 					}

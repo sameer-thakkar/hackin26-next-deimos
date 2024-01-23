@@ -7,6 +7,7 @@ import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS } from 'Constants/constants';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -79,7 +80,11 @@ export const Banner = ({
 	return (
 		<BannerContainer>
 			<Banner>
-				<TextBlock>
+				<TextBlock
+					data-qa-marker={
+						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
+					}
+				>
 					{shouldTruncateProductName
 						? removeAfterCharacter(name, ':')
 						: name}

@@ -1900,3 +1900,10 @@ export const getAvailableToursCount = (inventoryData: any, date: any) => {
 
 	return Array.isArray(availableTourIds) ? availableTourIds.length : null;
 };
+
+export const getUserFieldQAMarkers = (identifier: string) => ({
+	title: identifier,
+	subtext: `${identifier}-subtext`,
+	error: `${identifier}-error`,
+	inputBox: `${identifier}-input-box`,
+});

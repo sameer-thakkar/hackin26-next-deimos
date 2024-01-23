@@ -26,7 +26,7 @@ import {
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
 } from 'Utils/analytics';
-import { isComboVariant } from 'Utils/bookingFlowUtils';
+import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getComboSelectedTourVendorId,
 	getCommonTourUserFields,
@@ -62,6 +62,7 @@ import {
 	FIELD_NAME,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
@@ -502,6 +503,9 @@ class CustomFields extends React.Component<any, any> {
 								: null
 						}
 						forElement='full-name'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.FULL_NAME,
+						)}
 					>
 						<Input
 							className={showErrorMessage ? 'input-error' : ''}
@@ -552,6 +556,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						error={showErrorMessage}
 						forElement='phone'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.PHONE_NUMBER,
+						)}
 					>
 						<PhoneInput
 							className={showErrorMessage ? 'input-error' : ''}
@@ -811,6 +818,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						error={(this as any).emailErrorMessage}
 						forElement='primary-email'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
+						)}
 					>
 						<Input
 							className={`email-field ${
@@ -847,6 +857,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
 						error={(this as any).verifyEmailError}
 						forElement={`verify-${uniqueIdForLabel}`}
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.CONFIRM_EMAIL,
+						)}
 					>
 						<Input
 							className={`email-field ${

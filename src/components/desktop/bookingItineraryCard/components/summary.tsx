@@ -20,6 +20,7 @@ import {
 	CREDITS_TERMS_AND_CONDITIONS_LINK,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -150,7 +151,14 @@ export const Summary = ({
 			<Conditional if={!hidePricingBlock}>
 				<Spacing>
 					<FlexLayout>
-						<Text>{strings.CP_TOTAL_PAYABLE}</Text>
+						<Text
+							data-qa-marker={
+								QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
+									.TOTAL_PAYABLE
+							}
+						>
+							{strings.CP_TOTAL_PAYABLE}
+						</Text>
 						<Text>{priceAsString}</Text>
 					</FlexLayout>
 					<Conditional if={billableCurrency?.code !== currency?.code}>

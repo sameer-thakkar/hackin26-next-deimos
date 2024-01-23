@@ -8,6 +8,7 @@ import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -62,6 +63,7 @@ const TermsSection = ({
 			}
 			className='block'
 			color={colors.GREY['44']}
+			data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.TERMS}
 		>
 			{strings.formatString(
 				strings.PMPCMN_TERMS_1,

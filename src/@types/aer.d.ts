@@ -1,5 +1,7 @@
 declare module '@headout/aer' {
-	type ButtonType = import('./declarationTypes').ButtonType;
+	type ButtonPropsType = import('./declarationTypes').ButtonPropsType;
+	type FormElementPropsType =
+		import('./declarationTypes').FormElementPropsType;
 	function getFontDetailsByLabel(label: string): string;
 	const tokens = {
 		colors: Record<string, any>,
@@ -16,7 +18,7 @@ declare module '@headout/aer' {
 	const Dropdown = React.Component;
 	const Container = React.Component;
 	const ContainerItem = React.Component;
-	const FormElement = React.Component;
+	const FormElement = React.Component<FormElementPropsType>;
 	const DateListItem = React.Component;
 	const TabularDropdown = React.Component;
 	const Button = React.Component<ButtonType>;

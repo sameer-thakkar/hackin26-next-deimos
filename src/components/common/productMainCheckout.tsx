@@ -96,6 +96,7 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -206,7 +207,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
 			host,
-			location,
 		} = this.props;
 
 		const { paymentMethod } = this.state;
@@ -515,6 +515,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				</TotalPayableBlock>
 				<Conditional if={billableCurrency?.code !== currency?.code}>
 					<BreakupItemTooltip
+						qaMarker={
+							QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
+								.BILLABLE_CURRENCY_TOOLTIP
+						}
 						text={
 							billableCurrency
 								? strings.formatString(
@@ -687,7 +691,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 	sendCheckoutStartedEvent = () => {
 		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { booking, pricing, citiesMap, product } = this.props;
+		const { booking, citiesMap, product } = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(getBreakupObject(booking));

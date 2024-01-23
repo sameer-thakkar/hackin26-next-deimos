@@ -27,7 +27,7 @@ import {
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
 } from 'Utils/analytics';
-import { isComboVariant } from 'Utils/bookingFlowUtils';
+import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getComboSelectedTourVendorId,
 	getCommonTourUserFields,
@@ -62,6 +62,7 @@ import {
 	FIELD_NAME,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
@@ -474,6 +475,7 @@ class CustomFields extends React.Component<any, any> {
 		};
 
 		const showErrorMessage = checkErrorMessage(value);
+
 		// Showing nothing on correct HTML
 		if (name === FIELD_NAME.NAME) {
 			return (
@@ -492,6 +494,9 @@ class CustomFields extends React.Component<any, any> {
 								: null
 						}
 						forElement='full-name'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.FULL_NAME,
+						)}
 					>
 						<Input
 							size='full'
@@ -503,6 +508,12 @@ class CustomFields extends React.Component<any, any> {
 							data-clarity-mask='True'
 							autoComplete={RANDOM_STR}
 							ariaDescribedBy='full-name-error'
+							data-qa-marker={
+								getUserFieldQAMarkers(
+									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
+										.FULL_NAME,
+								).inputBox
+							}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -540,6 +551,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						error={showErrorMessage}
 						forElement='phone'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.PHONE_NUMBER,
+						)}
 					>
 						<PhoneInput
 							key={index}
@@ -812,6 +826,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						error={(this as any).emailErrorMessage}
 						forElement='primary-email'
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
+						)}
 					>
 						<Input
 							key={index}
@@ -833,6 +850,11 @@ class CustomFields extends React.Component<any, any> {
 							handleBlur={setEmail}
 							data-clarity-mask='True'
 							ariaDescribedBy='primary-email-error'
+							data-qa-marker={
+								getUserFieldQAMarkers(
+									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
+								).inputBox
+							}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -848,6 +870,9 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
 						error={(this as any).verifyEmailError}
 						forElement={`verify-${uniqueIdForLabel}`}
+						qaMarkers={getUserFieldQAMarkers(
+							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.CONFIRM_EMAIL,
+						)}
 					>
 						<Input
 							key={index}
@@ -869,6 +894,12 @@ class CustomFields extends React.Component<any, any> {
 							data-clarity-mask='True'
 							autoComplete={RANDOM_STR}
 							ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
+							data-qa-marker={
+								getUserFieldQAMarkers(
+									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
+										.CONFIRM_EMAIL,
+								).inputBox
+							}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -1017,6 +1048,7 @@ class CustomFields extends React.Component<any, any> {
 					className='block'
 					color={colors.GREY['44']}
 					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+					data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.TITLE}
 				>
 					{remainingCustomerFieldsForm
 						? strings.CPUD_ENTER_DETAILS

@@ -120,6 +120,7 @@ import {
 	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import Lightning from 'Static/svg/desktop/lightning.svg';
@@ -790,6 +791,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					color={colors.GREY['44']}
 					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 					className='block'
+					data-qa-marker={
+						QA_MARKERS.CHECKOUT_PAGE.PAX_SELECTION_TITLE
+					}
 				>
 					{strings.GUESTS}
 				</Text>
