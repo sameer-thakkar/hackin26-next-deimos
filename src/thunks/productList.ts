@@ -325,7 +325,7 @@ export const fetchProductListByPersonaId =
 
 		dispatch(
 			requestProductList({
-				cityCode: city,
+				cityCode: city.toUpperCase(),
 				params: personaParam,
 			}),
 		);
@@ -335,7 +335,7 @@ export const fetchProductListByPersonaId =
 			.then(json => {
 				dispatch(
 					receiveProductList({
-						cityCode: city,
+						cityCode: city.toUpperCase(),
 						params: personaParam,
 						response: json,
 						url,

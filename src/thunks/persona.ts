@@ -47,7 +47,12 @@ export const fetchPersonasByCity =
 		return fetch(url)
 			.then(response => response.json())
 			.then(json =>
-				dispatch(receivePersonasByCity({ city, response: json })),
+				dispatch(
+					receivePersonasByCity({
+						city,
+						response: json,
+					}),
+				),
 			)
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

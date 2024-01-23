@@ -581,7 +581,7 @@ export const getProductListByPersona = (
 	const key = `pa-${personaAffinityId}-${
 		generateFilterKey(...categories.sort()) || 'DEFAULT'
 	}`;
-	return state?.productList?.[cityCode]?.[key];
+	return state?.productList?.[cityCode.toUpperCase()]?.[key];
 };
 
 export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
