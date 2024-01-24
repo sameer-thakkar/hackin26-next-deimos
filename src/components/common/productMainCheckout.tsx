@@ -810,10 +810,15 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 	makeApplePayBooking = ({ totalAmount, currencyCode, callback }: any) => {
 		// @ts-expect-error TS(2339): Property 'userGeoLocation' does not exist on type ... Remove this comment to see the full error message
-		const { product, host, userGeoLocation } = this.props;
+		const { product, host, userGeoLocation, supportedPaymentMethods } =
+			this.props;
 		const { id } = product;
 		const tourCountry = getTourCountryCode(product);
 		const { userCountryCode } = userGeoLocation || {};
+		const { paymentGateway } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: PAYMENT_METHOD.APPLE_PAY,
+		});
 		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
 		const request = {
 			countryCode:
@@ -832,6 +837,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				session,
 				tourCountry,
 				merchantLabel,
+				paymentGateway,
 			});
 			session.begin();
 			const onSuccess = () =>
@@ -843,24 +849,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					status: 1,
 				});
 			session.onpaymentauthorized = (event: any) => {
-				const applePaymentData = event.payment.token.paymentData;
-				const {
-					version,
-					data,
-					signature,
-					header: {
-						ephemeralPublicKey,
-						publicKeyHash,
-						transactionId,
-					},
-				} = applePaymentData;
-				const applePayInfo = {
-					version,
-					data,
-					signature,
-					ephemeralPublicKey,
-					publicKeyHash,
-					transactionId,
+				const externalPaymentSourceInfo = {
+					applePayInfo: JSON.stringify(
+						event.payment.token.paymentData,
+					),
 				};
 				trackEvent({
 					eventName: 'Apple Pay Auth Successful',
@@ -868,7 +860,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					'Currency Code': currencyCode,
 					'Cart Value': totalAmount,
 				});
-				callback(onSuccess, onFailure, applePayInfo);
+				callback(onSuccess, onFailure, externalPaymentSourceInfo);
 			};
 			session.oncancel = () => {
 				trackEvent({

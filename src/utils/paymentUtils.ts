@@ -196,11 +196,12 @@ export const validateApplePayMerchant = async ({
 	session,
 	tourCountry,
 	merchantLabel,
+	paymentGateway,
 }: any) => {
 	const request = getPostRequest();
 
 	await fetch(
-		`${getApiBaseUrl()}/api/v2/payment-gateway/applepay/validate-merchant?tourCountry=${tourCountry}&merchantLabel=${merchantLabel}`,
+		`${getApiBaseUrl()}/api/v2/payment-gateway/applepay/validate-merchant?tourCountry=${tourCountry}&merchantLabel=${merchantLabel}&paymentGateway=${paymentGateway}`,
 		request,
 	)
 		.then(response => response.json())
