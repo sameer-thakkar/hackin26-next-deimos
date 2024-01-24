@@ -84,6 +84,8 @@ const LongDescriptors = ({ product, lang }: any) => {
 		city,
 	} = product;
 	const { timeZone: experienceTimezone } = city;
+	const { ticketValidityUntilDate, ticketValidityUntilDaysFromPurchase } =
+		ticketValidity;
 
 	const [showOhTable, setShowOhTable] = useState(false);
 	const [operatingDaySchedules, setOperatingDaySchedules] = useState([]);
@@ -121,9 +123,14 @@ const LongDescriptors = ({ product, lang }: any) => {
 			label: strings.PPD_VALIDITY,
 			subtext: strings.formatString(
 				strings.PPD_EXTENDED_VALIDITY,
-				dayjs(ticketValidity.ticketValidityUntilDate).format(
-					'D MMM, YYYY',
-				),
+				ticketValidityUntilDate
+					? dayjs(ticketValidityUntilDate)
+							.tz(experienceTimezone)
+							.format('D MMM, YYYY')
+					: dayjs()
+							.tz(experienceTimezone)
+							.add(ticketValidityUntilDaysFromPurchase, 'days')
+							.format('D MMM, YYYY'),
 			),
 		},
 		FLEXIBLE_DURATION: {
