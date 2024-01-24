@@ -141,6 +141,7 @@ const SeatmapSeatsContainer = ({
 						key={`${id}animation`}
 						id={id}
 						seat={seatNumber}
+						seatDetails={seat}
 						section={seatSection}
 						row={seatRow}
 						isUndoSeat={undoSeat === id}

@@ -371,7 +371,7 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 					<div className='right-side'>
 						<div className='content-column'>
 							<div className='price-block-time-slot'>
-								{listingPrice !== retailPrice && (
+								{retailPrice > listingPrice && (
 									<span className='scratch-price-time-slot'>
 										{formatPrice(retailPrice, currency)}
 									</span>

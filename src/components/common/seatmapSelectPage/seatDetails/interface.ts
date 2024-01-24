@@ -18,4 +18,9 @@ export type seatmapSeatDetailsProps = {
 	setDeletedSeatHeight?: (...args: any[]) => any;
 	cleared?: boolean;
 	idx: number;
+	seatDetails: {
+		currency: string;
+		originalPrice: string;
+		price: string;
+	};
 };

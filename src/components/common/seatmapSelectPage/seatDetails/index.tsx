@@ -16,6 +16,7 @@ const SeatmapSeatDetails = ({
 	id,
 	row,
 	seat,
+	seatDetails,
 	section,
 	priceWithCurrency,
 	color,
@@ -35,6 +36,11 @@ const SeatmapSeatDetails = ({
 			onCloseClick?.(id);
 		}, 600);
 	};
+
+	const {
+		originalPrice: originalPriceWithoutCurrency,
+		price: retailPriceWithoutCurrency,
+	} = seatDetails;
 	return (
 		<SlideOutAndDeleteWrapper
 			targetRef={selfRef}
@@ -67,7 +73,12 @@ const SeatmapSeatDetails = ({
 							<div className='seat-section'>{section}</div>
 						</div>
 						<div className='seat-price'>
-							<div className='scratch-price'>{originalPrice}</div>
+							{retailPriceWithoutCurrency <
+								originalPriceWithoutCurrency && (
+								<div className='scratch-price'>
+									{originalPrice}
+								</div>
+							)}
 							<div className='discounted-price'>
 								{priceWithCurrency}
 							</div>

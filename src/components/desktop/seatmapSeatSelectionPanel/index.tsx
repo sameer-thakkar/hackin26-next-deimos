@@ -12,10 +12,7 @@ import {
 	TourHeader,
 } from 'Components/desktop/seatmapSeatSelectionPanel/styles';
 
-import ButtonLoader from 'Assets/svg/buttonLoader';
-
 import { getTotalPriceForAllSeats } from 'Utils/bookingUtils';
-import { formatPrice } from 'Utils/gen';
 import { getProduct } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
@@ -39,10 +36,12 @@ const SeatmapSeatSelectionPanel = ({
 	const savedSeats = useRef([]);
 	const product = useSelector(state => getProduct(state, tgid));
 	const { name } = product;
-	const { totalPrice, scratchPrice } = getTotalPriceForAllSeats(
-		selectedSeats,
-		currency,
-	);
+	const {
+		totalPrice,
+		scratchPrice,
+		totalPriceWithoutCurrency,
+		scratchPriceWithoutCurrency,
+	} = getTotalPriceForAllSeats(selectedSeats, currency);
 
 	const [isLoading, setLoading] = useState(false);
 
@@ -87,7 +86,10 @@ const SeatmapSeatSelectionPanel = ({
 				<div className='price-section'>
 					<div className='desc'>{strings.LTT.TOTAL}</div>
 					<div className='prices'>
-						<div className='scratch-price'>{scratchPrice}</div>
+						{scratchPriceWithoutCurrency >
+							totalPriceWithoutCurrency && (
+							<div className='scratch-price'>{scratchPrice}</div>
+						)}
 						<div className='price'>{totalPrice}</div>
 					</div>
 				</div>

@@ -1795,6 +1795,8 @@ export const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
 			totalPrice !== scratchPrice
 				? formatPrice(scratchPrice, currency)
 				: '',
+		totalPriceWithoutCurrency: totalPrice,
+		scratchPriceWithoutCurrency: scratchPrice,
 	};
 };
 

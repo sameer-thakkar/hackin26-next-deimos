@@ -89,10 +89,12 @@ const SeatmapSeatsColumn = ({
 	};
 	const { name, id } = product ?? {};
 	const isTwoPartShow = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
-	const { totalPrice, scratchPrice } = getTotalPriceForAllSeats(
-		selectedSeats,
-		currency,
-	);
+	const {
+		totalPrice,
+		scratchPrice,
+		totalPriceWithoutCurrency,
+		scratchPriceWithoutCurrency,
+	} = getTotalPriceForAllSeats(selectedSeats, currency);
 	const imageUrl =
 		product && product?.imageUploads && product?.imageUploads?.[0]
 			? product?.imageUploads?.[0]?.url
@@ -171,6 +173,8 @@ const SeatmapSeatsColumn = ({
 					selectedSeats={selectedSeats}
 					totalPrice={totalPrice}
 					scratchPrice={scratchPrice}
+					totalPriceWithoutCurrency={totalPriceWithoutCurrency}
+					scratchPriceWithoutCurrency={scratchPriceWithoutCurrency}
 					collapsed={collapsed}
 					nextButtonClicked={nextButtonClicked}
 					onNextClick={onNextClick}

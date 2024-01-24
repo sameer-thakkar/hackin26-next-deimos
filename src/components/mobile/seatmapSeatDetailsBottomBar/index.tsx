@@ -23,6 +23,8 @@ const SeatmapSeatDetailsBottomBar = ({
 	selectedSeats,
 	totalPrice,
 	scratchPrice,
+	totalPriceWithoutCurrency,
+	scratchPriceWithoutCurrency,
 	collapsed,
 	nextButtonClicked,
 	onNextClick,
@@ -83,7 +85,11 @@ const SeatmapSeatDetailsBottomBar = ({
 				</div>
 			</SeatCountWrapper>
 			<BottomBarDetails onClick={handleToggleView}>
-				<LSpan className='scratch-price'>{scratchPrice}</LSpan>
+				<Conditional
+					if={scratchPriceWithoutCurrency > totalPriceWithoutCurrency}
+				>
+					<LSpan className='scratch-price'>{scratchPrice}</LSpan>
+				</Conditional>
 				<Conditional if={totalPrice}>
 					<LSpan className='price-block'>{totalPrice}</LSpan>
 				</Conditional>
