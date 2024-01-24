@@ -65,34 +65,6 @@ const workboxOpts = {
 			},
 		},
 		{
-			urlPattern: /https:\/\/cdn-imgix\.headout\.com\//,
-			handler: 'CacheFirst',
-			options: {
-				cacheName: 'cdn-assets-cache-imgix',
-				expiration: {
-					maxEntries: 100,
-					maxAgeSeconds: 60 * 60 * 24 * 7,
-				},
-				cacheableResponse: {
-					statuses: [0, 200],
-				},
-			},
-		},
-		{
-			urlPattern: /https:\/\/cdn-imgix-open\.headout\.com\//,
-			handler: 'CacheFirst',
-			options: {
-				cacheName: 'cdn-assets-cache-imgix-open',
-				expiration: {
-					maxEntries: 100,
-					maxAgeSeconds: 60 * 60 * 24 * 7,
-				},
-				cacheableResponse: {
-					statuses: [0, 200],
-				},
-			},
-		},
-		{
 			urlPattern: /https:\/\/use\.typekit\.net\/af\//,
 			handler: 'CacheFirst',
 			options: {
