@@ -128,7 +128,10 @@ export const getVariantList = (
 export const getPrefixedTourName = (tour: any) => {
 	if (!tour) return '';
 
-	const { name, parentProductName } = tour;
+	const { name, parentProductName, primaryVariantName } = tour;
+	const localisedName = primaryVariantName || name;
 
-	return parentProductName ? `${parentProductName}: ${name}` : name;
+	return parentProductName
+		? `${parentProductName}: ${localisedName}`
+		: localisedName;
 };
