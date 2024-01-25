@@ -1,4 +1,4 @@
-import { MutableRefObject, useLayoutEffect } from 'react';
+import { MutableRefObject, useEffect } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -54,7 +54,7 @@ export const DiscountStrip = ({
 }) => {
 	const showAnimation = useDelay(400);
 
-	useLayoutEffect(() => {
+	useEffect(() => {
 		if (iternaryCardContainerRef?.current) {
 			iternaryCardContainerRef.current.style.overflow = 'hidden';
 		}

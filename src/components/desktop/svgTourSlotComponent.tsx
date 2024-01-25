@@ -95,8 +95,8 @@ const SvgTourItemContent = styled.div<{
 	}
 
 	.name {
-		width: 14em;
-		margin-right: 3.2em;
+		width: 30rem;
+		margin-right: 3.2rem;
 
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};

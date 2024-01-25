@@ -541,7 +541,6 @@ const SelectScreen = ({
 		if (selectedDate && selectedVariantId) {
 			setIsFirstRender(false);
 		}
-		toggleAutoScrollTimeEl(false);
 		setIsTimeDropdownOpen(true);
 	}, [selectedDate, selectedTourId, selectedVariantId]);
 	useDidUpdateEffect(() => {

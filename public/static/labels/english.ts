@@ -1398,7 +1398,7 @@ export const EN = {
 	TOP_COLLECTIONS_IN: 'Top Collections in {0}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'The world on your tap',
+		TITLE: 'The world on tap',
 		SUB_HEADING:
 			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
 	},

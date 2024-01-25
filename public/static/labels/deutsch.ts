@@ -976,6 +976,7 @@ export const DE = {
 	CMN_NEWLY_ARRIVED: 'Neu',
 	CMN_LOADING: 'Wird geladen ... ',
 	CMN_UNAVAILABLE: 'Nicht verfügbar',
+	CMN_NEW: 'Neu',
 	FROM: 'ab',
 	CMN_SAVE_UPTO_PERCENT: 'Bis zu {0} % Rabatt',
 	CMN_MORE: 'Mehr',

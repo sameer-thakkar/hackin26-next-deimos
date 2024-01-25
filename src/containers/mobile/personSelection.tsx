@@ -462,14 +462,14 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
-		const { type, retailPrice: inventoryRetailPrice } = profile;
+		const { type, listingPrice: inventoryListingPrice } = profile;
 		const breakupPaxObject = breakupByPaxType[type];
-		const { retailPrice: breakupRetailPrice } = breakupPaxObject ?? {};
+		const { listingPrice: breakupListingPrice } = breakupPaxObject ?? {};
 		const isPriceFromBreakup = isLivePricingEnabled && breakupPaxObject;
 
 		const price = isPriceFromBreakup
-			? breakupRetailPrice
-			: inventoryRetailPrice;
+			? breakupListingPrice
+			: inventoryListingPrice;
 		const { displayName, ageFrom, ageTo, description } =
 			paxValidation?.[type] || {};
 

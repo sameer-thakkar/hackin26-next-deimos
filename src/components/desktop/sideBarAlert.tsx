@@ -254,10 +254,7 @@ const SideBarAlert = ({
 					</EmailContainer>
 				</Conditional>
 				<AlertButton onClick={handleClick}>
-					<span className='alert-button-text'>
-						{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
-						{buttonText.toLowerCase()}
-					</span>
+					<span className='alert-button-text'>{buttonText}</span>
 				</AlertButton>
 			</AlertContainer>
 			<SuccessContainer className={`${transitioning ? 'show' : 'hide'} `}>

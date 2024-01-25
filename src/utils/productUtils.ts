@@ -957,7 +957,7 @@ export const getSavingsString = (
 	if (cashback && !isNaN(cashback)) {
 		const saveString = strings.formatString(
 			strings.PRODUCT_CARD.SAVE,
-			Math.floor(savings),
+			Math.round(savings),
 		);
 		const cashbackString = strings.formatString(
 			strings.PRODUCT_CARD.CASHBACK,
@@ -969,7 +969,7 @@ export const getSavingsString = (
 			saveStringOverride
 				? saveStringOverride
 				: strings.CMN_SAVE_UPTO_PERCENT,
-			Math.floor(savings),
+			Math.round(savings),
 		);
 	}
 
