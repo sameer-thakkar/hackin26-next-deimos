@@ -97,6 +97,7 @@ const VoucherBody = ({
 		availableSlotsLink,
 		bookingAdvanceHour,
 		multiplePage,
+		showPaxPriceForMultiPageVoucher,
 		metaData,
 		paxIndividualDetails,
 		bookingCurrencyCode,
@@ -118,8 +119,10 @@ const VoucherBody = ({
 	const cancellationPolicy: string = cancellation;
 	const isDurationFixed = getIsDurationFixed(tourInventoryType);
 	const isDisneyVoucher = metaData?.isDisneyVoucher ?? false;
+	const shouldShowPaxPrice =
+		isDisneyVoucher || (multiplePage && showPaxPriceForMultiPageVoucher);
 	const paxSellingPrice =
-		isDisneyVoucher && bookingCurrencyCode && paxDetails
+		bookingCurrencyCode && paxDetails
 			? `${bookingCurrencyCode} ${
 					paxIndividualDetails?.paxPrice ?? paxDetails[0]?.paxPrice
 			  }`
@@ -286,7 +289,7 @@ const VoucherBody = ({
 					seatmapDetails={getSeatmapDetailString(seatmapDetails)}
 					vendorName={vendorName}
 					vendorContactInfo={vendorContactInfo}
-					paxPrice={isDisneyVoucher ? paxSellingPrice : null}
+					paxPrice={shouldShowPaxPrice ? paxSellingPrice : null}
 					paxString={
 						multiplePage
 							? paxIndividualDetails?.paxString ??

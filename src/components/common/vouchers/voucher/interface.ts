@@ -148,6 +148,7 @@ export interface TVoucherData {
 			disneyBookingId?: string;
 		};
 		multiplePage: boolean;
+		showPaxPriceForMultiPageVoucher: boolean;
 		paxIndividualDetails: {
 			paxString: string;
 			paxPrice: number;
