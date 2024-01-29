@@ -917,6 +917,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	const { lang, subCategoryId, categoryId, pageType } = ownProps;
+	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 	let fetchProductListFunc;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
@@ -933,6 +934,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 		// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
 		onFetchProductList({ cityCode, queryParams, nextPageUrl }) {
 			dispatch(
+				// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 				fetchProductListFunc({
 					cityCode,
 					subCategoryId,
