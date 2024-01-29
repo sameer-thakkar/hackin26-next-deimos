@@ -323,14 +323,14 @@ const CategoryPageElements = ({
 								subCategoryId={subCategoryId}
 							/>
 						</Conditional>
-						<LH1 className='top-experiences-heading'>
+						<LH2 className='top-experiences-heading'>
 							{cityDisplayName
 								? strings.formatString(
 										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 										cityDisplayName,
 								  )
 								: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-						</LH1>
+						</LH2>
 						<ProductCountAndSortingContainer>
 							<ProductCountContainer
 								className={
@@ -504,7 +504,6 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	const { lang, subCategoryId, categoryId, pageType } = ownProps;
-	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 	let fetchProductListFunc;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
@@ -520,7 +519,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	return {
 		onFetchProductList({ cityCode, queryParams, nextPageUrl }: any) {
 			dispatch(
-				// @ts-expect-error TS(7005): Variable 'fetchProductListFunc' implicitly has an ... Remove this comment to see the full error message
 				fetchProductListFunc({
 					cityCode,
 					subCategoryId,
