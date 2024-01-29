@@ -21,6 +21,7 @@ import {
 	getPaymentMethodDisplayName,
 	getPaymentOptions,
 } from 'Utils/paymentUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -95,6 +96,8 @@ const StyledPaymentMethodCard = styled.div<{
 	}
 
 	@media (max-width: 768px) {
+		scroll-margin: 14rem; // 5.6 (header) + 1.4 padding of floating selection detail strip + 7rem (height of floating selection detail strip)
+
 		.card-content {
 			padding-top: 3.2rem;
 
@@ -287,8 +290,34 @@ const MultiPaymentMethodSelection = ({
 		});
 	}
 
-	const onPaymentMethodSelected = (_index: number, paymentMethod: any) => {
+	const onPaymentMethodSelected = (
+		e: React.MouseEvent<HTMLDivElement, MouseEvent>,
+		index: number,
+		paymentMethod: any,
+	) => {
 		onChange(paymentMethod);
+
+		// Handle collapsing of card fields when user selects a different payment method
+		const isPaymentMethodAfterCard =
+			availablePaymentMethods?.findIndex(
+				(method: any) => method?.value === PAYMENT_METHOD.CARD,
+			) < index;
+
+		if (
+			isPaymentMethodAfterCard &&
+			!PlatformUtils.isDesktop() &&
+			selectedPaymentMethod === PAYMENT_METHOD.CARD
+		) {
+			e.currentTarget?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'end',
+			});
+		} else {
+			e.currentTarget?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'start',
+			});
+		}
 	};
 
 	return (
@@ -333,8 +362,14 @@ const MultiPaymentMethodSelection = ({
 									index + 1
 								}
 								isSelected={isSelected}
-								onClick={() =>
+								onClick={(
+									e: React.MouseEvent<
+										HTMLDivElement,
+										MouseEvent
+									>,
+								) =>
 									onPaymentMethodSelected(
+										e,
 										index,
 										paymentMethod,
 									)
