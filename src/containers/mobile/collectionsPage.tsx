@@ -278,6 +278,7 @@ const CollectionsPage = ({
 	blogPosts,
 	nearByCityCodes,
 	onOverrideLazyload,
+	poiInfo,
 }: any) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
@@ -291,7 +292,6 @@ const CollectionsPage = ({
 		ratingsInfo,
 		heroImageUrl,
 		videos,
-		poiInfo,
 	}: { videos: Videos } = collectionsInfo;
 	const { operatingSchedules, name: poiName } = poiInfo ?? {};
 

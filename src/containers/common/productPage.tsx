@@ -20,6 +20,7 @@ import {
 	getLanguages,
 	getLocalizedContentLanguageCode,
 	getNearByCityCodes,
+	getPoiInfo,
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
@@ -37,6 +38,7 @@ import {
 } from 'Actions/booking';
 import { changeLocalizedContentLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
+import { TPoi } from 'ReduxTypes/poi';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
@@ -75,6 +77,7 @@ type ProductPageElementsProps = {
 	hsid?: string;
 	isSeatmap?: boolean;
 	isBot?: boolean;
+	poiInfo?: any;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -273,6 +276,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const productStoreKey =
 		lang === localizedContentLanguageCode ? 'byId' : 'byIdInEnglish';
 
+	const poiInfo = getPoiInfo(state, { tgid: id });
+
 	return {
 		id,
 		query,
@@ -296,6 +301,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		nearByCityCodes,
 		categoriesAndSubCategoriesInfo,
 		isBot,
+		poiInfo,
 	};
 };
 

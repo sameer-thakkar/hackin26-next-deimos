@@ -743,6 +743,7 @@ class ProductPageElements extends ProductPageBase {
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
 			langDisplayName,
+			poiInfo,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -770,7 +771,6 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
-			poiInfo,
 			experienceVideo,
 			descriptors,
 		} = product;

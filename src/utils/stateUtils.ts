@@ -4,6 +4,7 @@ import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
+import { TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
 import {
@@ -809,4 +810,37 @@ export const getLocalizedContentLanguageCode = (state: any) => {
 	} = state;
 
 	return localizedContentLanguageCode;
+};
+
+export const getPoiInfoById = (state: { poiStore?: TReduxState }, id: number) =>
+	state.poiStore?.byId?.[id];
+
+/**
+ * @param state redux state
+ * @param query either one of tgid or collectionID is required
+ * @returns poi info for sent query
+ */
+export const getPoiInfo = (
+	state: { poiStore?: TReduxState },
+	{
+		tgid,
+		collectionID,
+	}: {
+		tgid?: number;
+		collectionID?: number;
+	},
+) => {
+	switch (true) {
+		case !!tgid:
+			return state.poiStore?.byTgId?.[tgid!]?.map(
+				poiId => state.poiStore?.byId?.[poiId],
+			);
+		case !!collectionID: {
+			return state.poiStore?.byCollectionId?.[collectionID!]?.map(
+				poiId => state.poiStore?.byId?.[poiId],
+			);
+		}
+		default:
+			return [];
+	}
 };

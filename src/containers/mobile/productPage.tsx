@@ -965,6 +965,7 @@ class ProductPageElements extends ProductPageBase {
 			categoriesAndSubCategoriesInfo,
 			inventoryData,
 			langDisplayName,
+			poiInfo,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -1003,7 +1004,6 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			experienceVideo = {},
-			poiInfo,
 			currency,
 			listingPrice,
 			descriptors,

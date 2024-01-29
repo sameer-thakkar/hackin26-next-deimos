@@ -26,6 +26,7 @@ import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { personaStore } from 'Reducers/persona';
+import { poiStore } from 'Reducers/poi';
 import { pricingStore } from 'Reducers/pricing';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
@@ -91,6 +92,7 @@ const rootReducer = combineReducers({
 	collectionsList,
 	airportTransfersBookingDataStore,
 	membershipData: membershipReducer,
+	poiStore,
 });
 
 export default rootReducer;

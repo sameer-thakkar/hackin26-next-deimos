@@ -19,6 +19,7 @@ import {
 	getCurrentPage,
 	getFetchingStatus,
 	getNearByCityCodes,
+	getPoiInfo,
 	getProductListByCityCode,
 	getSandboxID,
 	getStarredCategoriesInfoByCityCode,
@@ -70,6 +71,7 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	nearByCityCodes: getNearByCityCodes(state),
 	hsid: getSandboxID(state),
 	collectionBasicInfo: getCollectionCardById(state, ownProps.id),
+	poiInfo: getPoiInfo(state, { collectionID: Number(ownProps.id) })?.[0],
 });
 
 export const mapDispatchToProps = (dispatch: any) => {

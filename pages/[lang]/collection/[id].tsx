@@ -48,6 +48,7 @@ import {
 	fetchCollections,
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
+import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -371,6 +372,9 @@ CollectionsPage.getInitialProps = async ({
 	const urlSlugs = urlSlugsMutable;
 	const pagePromisesList = [
 		earlyCollectionFetchPromise,
+		store.dispatch(
+			fetchPoiInfo({ collectionId: id, operatingSchedules: true }),
+		),
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),

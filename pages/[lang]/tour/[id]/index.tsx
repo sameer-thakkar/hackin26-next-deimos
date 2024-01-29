@@ -47,6 +47,7 @@ import {
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCities, fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
+import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
@@ -274,6 +275,9 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),
 		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
+		store.dispatch(
+			fetchPoiInfo({ tourgroupId: id, operatingSchedules: true }),
+		),
 	]);
 	const product = getProduct(store.getState(), id);
 	const { urlSlugs, canonicalUrl } = product;
