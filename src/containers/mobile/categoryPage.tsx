@@ -29,10 +29,7 @@ import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import {
-	getProductListCatSubcatId,
-	getProductListDetails,
-} from 'Utils/categoryUtils';
+import { getProductListCatSubcatId } from 'Utils/categoryUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,

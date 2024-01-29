@@ -3,9 +3,10 @@ import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import type { UrlObject } from 'next-router-mock/dist/MemoryRouter';
 import { render as rtlRender } from '@testing-library/react';
-import { jestPreviewConfigure } from 'jest-preview';
 
 import { configureStore } from 'Store/configureStore';
+
+export { mockAPICall } from './mockServer';
 
 jest.mock('next/router', () => require('next-router-mock'));
 

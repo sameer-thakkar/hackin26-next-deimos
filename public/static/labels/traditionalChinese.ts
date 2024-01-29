@@ -932,4 +932,9 @@ export const ZH_HANT = {
 		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
 	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 };

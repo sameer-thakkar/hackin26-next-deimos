@@ -241,6 +241,7 @@ export const TIME = {
 	SECONDS_IN_MONTH: 24 * 60 * 60 * 30,
 	SECONDS_IN_DAY: 24 * 60 * 60,
 	SECONDS_IN_HOUR: 60 * 60,
+	SECONDS_IN_MINUTE: 60,
 	IN_YEARS: 365 * 24 * 60 * 60 * 1000,
 	IN_DAYS: 24 * 60 * 60 * 1000,
 	IN_HOURS: 60 * 60 * 1000,
@@ -375,6 +376,7 @@ export const COOKIE = {
 	CASHBACK_EXP_VIEWED: 'cshbck-exp',
 	IMPACT_CLICK_ID: 'irclickid',
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
+	LIVE_INVENTORY: 'live-inventory',
 };
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
@@ -2561,6 +2563,8 @@ export const CTA_TYPE = {
 export const SHORTER_CACHE_AGE = 10;
 
 export const LOCALHOST = 'http://localhost:4000';
+
+export const COOKIE_DELIMITER = '-';
 
 export enum broadwaySectionNames {
 	ORCH = 'orchestra',

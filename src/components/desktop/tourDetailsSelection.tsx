@@ -133,7 +133,7 @@ const TourDetailsSelection = ({
 	const tourDateNotSelected = unchosenTourDateIndexes.includes(tourIndex);
 
 	const scrollToSelectedTour = useCallback(() => {
-		scrollRef?.current[tourIndex]?.scrollIntoView({
+		scrollRef?.current[tourIndex]?.scrollIntoView?.({
 			behavior: 'smooth',
 		});
 	}, [scrollRef, tourIndex]);

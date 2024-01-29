@@ -1973,6 +1973,11 @@ export const IT = {
 		HEADOUT_GALLERY: 'Galleria Headout',
 		GUEST_SNAPSHOTS: 'Foto degli ospiti',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Questo orario non è più disponibile.',
+		DIFFERENT_SLOT: 'Seleziona una diversa fascia oraria.',
+		CTA: 'Prenota nuovo orario',
+	},
 	GUIDED_TOUR_POPUP: {
 		SKIP: 'Skip',
 		SELECT_LANGUAGE: 'Select your preferred language',

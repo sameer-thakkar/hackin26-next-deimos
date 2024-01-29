@@ -9,9 +9,9 @@ import { TextBlock } from '@headout/aer';
 import DateList from 'Containers/common/horizontalDateList';
 import TourWrapperSection from 'Containers/common/tourWrapper';
 
-import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
@@ -19,6 +19,7 @@ import { MbSelectScreen } from 'Components/mobile/mbSelectScreen';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
+import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -672,8 +673,28 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
+const SelectPageWithLiveInventory = (props: SelectScreenProps) => {
+	const [showLiveInventoryPopup, toggleLiveInventoryPopup] =
+		useLiveInventoryPopup();
+
+	const onLiveInventoryModalClose = () => toggleLiveInventoryPopup(false);
+
+	return (
+		<>
+			<SelectScreen {...props} />
+			<Conditional if={showLiveInventoryPopup}>
+				<LiveInventoryModal
+					isMobile
+					onClick={onLiveInventoryModalClose}
+					onClose={onLiveInventoryModalClose}
+				/>
+			</Conditional>
+		</>
+	);
+};
+
 const SelectPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(SelectScreen),
+	connect(mapStateToProps, mapDispatchToProps)(SelectPageWithLiveInventory),
 );
 
 export default SelectPage;

@@ -16,14 +16,24 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
+import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
-import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
+import {
+	getBookingFlowRoute,
+	getBookingFlowRoutes,
+	getBookingFlowUrl,
+	getToursForLiveInventoryCheck,
+} from 'Utils/bookingFlowUtils';
 import { validateComboPaxRatio } from 'Utils/breakupUtils';
 import { formatTime } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-import { getCalendarInventories } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getProduct,
+} from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
 	changePageQuery,
@@ -121,11 +131,11 @@ type Props = {
 	selectionState: any;
 	isLastStep: boolean;
 	currentStep: number;
-	tourIds: any[];
 	jumpToStep: (...args: any[]) => any;
 	currentSubstep: string;
 	jumpToSubstep: (...args: any[]) => any;
 	paxSelectionInfo: any;
+	tourIds?: any[];
 };
 
 const TourDetailsSelection = ({
@@ -139,17 +149,15 @@ const TourDetailsSelection = ({
 	currentSubstep,
 	jumpToSubstep,
 	paxSelectionInfo,
-	booking,
 	tourIds,
 }: Props) => {
 	const activeTab = React.useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
-	const { tourMinInventoryData } = useSelector(state => {
-		return {
-			tourMinInventoryData:
-				getCalendarInventories(state, id, tourId) ?? {},
-		};
-	});
+	const { tourMinInventoryData, product, booking } = useSelector(state => ({
+		tourMinInventoryData: getCalendarInventories(state, id, tourId) ?? {},
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+	}));
 	const { sortedInventoryDates } = tourMinInventoryData;
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
@@ -161,6 +169,13 @@ const TourDetailsSelection = ({
 	const showLoader =
 		selectionState?.selectedTourDate &&
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
+
+	const {
+		isLiveInventoryCheckInProgress,
+		requestLiveInventoryCheckByProduct,
+		fetchNonCachedInventoryForCombos,
+		trackLiveInventoryEvent,
+	} = useLiveInventorySupport({ tourGroupId: id });
 
 	React.useEffect(() => {
 		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
@@ -192,7 +207,7 @@ const TourDetailsSelection = ({
 		return <PageLoader />;
 	}
 
-	const handleNextClick = () => {
+	const handleNextClick = async () => {
 		if (!selectionState) return;
 
 		const {
@@ -201,6 +216,7 @@ const TourDetailsSelection = ({
 			tourSelectionMap,
 			tourGroupSize,
 		} = selectionState;
+		const { liveInventoryCheck } = product;
 
 		if (currentSubstep === COMBO_SUBSTEP.DATE_TIME) {
 			const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
@@ -222,7 +238,7 @@ const TourDetailsSelection = ({
 				false,
 			);
 			jumpToSubstep(COMBO_SUBSTEP.PAX_FIELDS);
-			(activeTab.current as any)?.scrollIntoView({
+			(activeTab.current as any)?.scrollIntoView?.({
 				behavior: 'smooth',
 			});
 			trackBookingFlowCTAClick({
@@ -246,6 +262,43 @@ const TourDetailsSelection = ({
 				groupSize: tourGroupSize,
 			};
 			if (isLastStep) {
+				if (liveInventoryCheck) {
+					const tours = getToursForLiveInventoryCheck({
+						tourIds,
+						booking,
+					});
+
+					const shouldUpdateInventory =
+						await requestLiveInventoryCheckByProduct(tours);
+
+					if (shouldUpdateInventory && tourIds) {
+						fetchNonCachedInventoryForCombos({
+							tours,
+							tourIds,
+						});
+						trackLiveInventoryEvent({ tourIds });
+
+						const selectStageRoute = getBookingFlowRoute({
+							stage: BOOKING_FLOW_STAGE.SELECT,
+							lang: Router.query.lang,
+							whitelistedQueryparams: {
+								showInventoryPopup: true,
+							},
+						});
+
+						const selectStageUrl = getBookingFlowUrl({
+							id,
+							stage: BOOKING_FLOW_STAGE.SELECT,
+							lang: Router.query.lang,
+							whitelistedQueryparams: {
+								showInventoryPopup: true,
+							},
+						});
+
+						return Router.push(selectStageRoute, selectStageUrl);
+					}
+				}
+
 				changePageQuery(
 					getSanitizedTourPaxQuery(people, tourId),
 					false,
@@ -267,7 +320,9 @@ const TourDetailsSelection = ({
 							'Error Message': 'Combo pax ratio error',
 						},
 					);
-					jumpToStep(tourIds.indexOf(parseInt(tourId)) + 1);
+					if (tourIds) {
+						jumpToStep(tourIds.indexOf(parseInt(tourId)) + 1);
+					}
 					return;
 				}
 				const { lang } = Router.query;
@@ -301,7 +356,7 @@ const TourDetailsSelection = ({
 				pushPageQuery(getSanitizedTourPaxQuery(people, tourId), false);
 				jumpToStep(currentStep + 1);
 				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);
-				(activeTab.current as any)?.scrollIntoView({
+				(activeTab.current as any)?.scrollIntoView?.({
 					behavior: 'smooth',
 				});
 				trackBookingFlowCTAClick({
@@ -393,6 +448,7 @@ const TourDetailsSelection = ({
 					)}
 					data-qa-marker='next-buttom'
 					onClick={handleNextClick}
+					isLoading={isLiveInventoryCheckInProgress}
 				/>
 			</ButtonWrapper>
 		</TourDetailsWrapper>

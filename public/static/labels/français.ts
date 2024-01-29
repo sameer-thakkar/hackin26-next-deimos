@@ -1974,6 +1974,11 @@ export const FR = {
 		HEADOUT_GALLERY: 'Galerie Headout',
 		GUEST_SNAPSHOTS: 'Clichés des client·es',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: "Ce créneau n'est plus disponible.",
+		DIFFERENT_SLOT: 'Veuillez sélectionner un autre créneau.',
+		CTA: 'Réserver un autre créneau',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT: 'Économisez {0} et faites-vous accompagner par un guide',
 		LEVEL_UP: 'Optez pour une visite guidée pour {0} de plus',

@@ -1951,6 +1951,11 @@ export const PT = {
 		HEADOUT_GALLERY: 'Galeria da Headout',
 		GUEST_SNAPSHOTS: 'Fotos de visitantes',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Este horário não está mais disponível.',
+		DIFFERENT_SLOT: 'Selecione um horário diferente.',
+		CTA: 'Reservar outro horário',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT: 'Poupe {0} e leve um guia consigo',
 		LEVEL_UP: 'Adicione uma visita guiada por mais {0}',

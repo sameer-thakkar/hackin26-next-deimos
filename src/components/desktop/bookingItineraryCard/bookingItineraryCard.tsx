@@ -41,6 +41,7 @@ type BookingItineraryCardPropsType = {
 	isOnSelectPage?: boolean;
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
+	clickToActionLoadingState?: boolean;
 };
 
 const Container = styled.div`
@@ -63,6 +64,7 @@ const BookingItineraryCard = ({
 	isOnSelectPage = false,
 	scrollToTour,
 	unchosenTourDateIndexes,
+	clickToActionLoadingState = false,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext();
 
@@ -131,6 +133,7 @@ const BookingItineraryCard = ({
 					flowType={flowType}
 					isOnSelectPage={isOnSelectPage}
 					livePricingSupported={livePricingSupported}
+					clickToActionLoadingState={clickToActionLoadingState}
 				/>
 			</Container>
 			<Conditional if={!isOnSelectPage}>

@@ -16,6 +16,7 @@ import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
@@ -30,6 +31,7 @@ import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
 	trackDateSelected,
 	trackEvent,
@@ -52,7 +54,6 @@ import { getCookie } from 'Utils/cookieUtils';
 import { getDateWeekRange } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import {
@@ -82,10 +83,8 @@ import {
 import { getVariantList } from 'Utils/tourUtils';
 import { getLocationObjectFromRouter, removePageQuery } from 'Utils/urlUtils';
 
-import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchPricingForRange } from 'Thunks/pricing';
-import { fetchProduct } from 'Thunks/product';
 import {
 	resetBookingStore,
 	setBookingDate,
@@ -101,13 +100,13 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	GUIDED_TOUR_UPGRADE_MAPPING,
-	HSID_DEFAULT_VALUE,
 	NOTIFY_TOAST_TYPES,
 	PAGE_TYPE,
+	QUERY_PARAM,
 	TIME,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -294,7 +293,7 @@ const SelectScreen = ({
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
 	const [isFirstRender, setIsFirstRender] = useState(true);
-
+	const [showLiveInventoryPopup, toggleLiveInventoryPopup] = useState(false);
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		useState(false);
 	const [pageLoadTracked, setPageLoaded] = useState(false);
@@ -307,8 +306,16 @@ const SelectScreen = ({
 	);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
-
 	const isLtt = isLttShow(host);
+
+	const {
+		isLiveInventoryCheckInProgress,
+		requestLiveInventoryCheckByProduct,
+		fetchNonCachedInventory,
+		trackLiveInventoryEvent,
+	} = useLiveInventorySupport({
+		tourGroupId: Number(router.query.id),
+	});
 
 	const isGuidedTourDetailsFetching = useSelector(
 		state =>
@@ -468,7 +475,6 @@ const SelectScreen = ({
 			}
 		}
 	};
-
 	useEffect(() => {
 		toggleHighlightTimeSelection(false);
 	}, [selectedTime]);
@@ -644,6 +650,15 @@ const SelectScreen = ({
 		setShowPromoBanner(false);
 	};
 
+	const onLiveInventoryModalClose = () => {
+		window?.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+		toggleLiveInventoryPopup(false);
+	};
+
 	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryMap } = inventoryData;
 	const isSingleTime = hasSingleTimeSlot(
@@ -661,7 +676,7 @@ const SelectScreen = ({
 			variantList?.length === 1 && variantList[0].isAvailable;
 	}
 
-	const onCheckoutClick = (
+	const onCheckoutClick = async (
 		id: string,
 		tourId: string,
 		variantId: string,
@@ -669,7 +684,46 @@ const SelectScreen = ({
 		selectedDate: string,
 		pricing: any,
 	) => {
+		const { liveInventoryCheck } = product;
 		const { query, pathname, asPath } = router;
+
+		if (liveInventoryCheck) {
+			const shouldUpdateInventory =
+				await requestLiveInventoryCheckByProduct([
+					{
+						tourId,
+						inventoryLocalDate: selectedDate,
+						inventoryLocalTime: selectedTime,
+						bookingFlowType: 'VARIANT',
+					},
+				]);
+
+			if (shouldUpdateInventory) {
+				toggleLiveInventoryPopup(true);
+				trackLiveInventoryEvent({ tourId, variantId });
+
+				dispatch(
+					setBookingTourId({
+						id: query.id,
+						tourId: null,
+						defaultSelection: null,
+					}),
+				);
+				removePageQuery(QUERY_PARAM.TOUR_ID);
+
+				dispatch(
+					setBookingVariantId({
+						id: query.id,
+						variantId: null,
+						defaultSelection: null,
+					}),
+				);
+				removePageQuery(QUERY_PARAM.VARIANT_ID);
+
+				return fetchNonCachedInventory({ selectedDate });
+			}
+		}
+
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const currentStage = getCurrentBookingStage(location);
 		const stage =
@@ -994,6 +1048,7 @@ const SelectScreen = ({
 					displaySelection={
 						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
+					clickToActionLoadingState={isLiveInventoryCheckInProgress}
 					selectedDateFormat='ddd, MMM DD'
 					onClick={() =>
 						handleNextClick(
@@ -1004,6 +1059,12 @@ const SelectScreen = ({
 				<LivePriceBanner />
 			</SelectScreenWrapper>
 
+			<Conditional if={showLiveInventoryPopup}>
+				<LiveInventoryModal
+					onClick={onLiveInventoryModalClose}
+					onClose={onLiveInventoryModalClose}
+				/>
+			</Conditional>
 			<ImageModal
 				onClose={() => {
 					toggleExitIntentPopup(false);

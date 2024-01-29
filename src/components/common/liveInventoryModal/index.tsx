@@ -1,0 +1,125 @@
+import Image from 'next/image';
+import styled, { css } from 'styled-components';
+
+import { Button, getFontDetailsByLabel } from '@headout/aer';
+
+import GenericDrawer, { ContentWrapper } from 'Containers/mobile/genericDrawer';
+
+import SlimModal, {
+	ModalContainer,
+	ModalWrapper,
+} from 'Components/desktop/genericSlimModal';
+
+import { trackEvent } from 'Utils/analytics';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const Layout = styled.div`
+	${ModalWrapper} {
+		background-color: ${colors.WHITE};
+		padding: 2.4rem;
+	}
+	${ModalContainer} {
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+	}
+	${ContentWrapper} {
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+	}
+`;
+
+const ContentContainer = styled.div<{ $isMobile: boolean }>`
+	display: flex;
+	flex-direction: column;
+	gap: ${({ $isMobile }) => ($isMobile ? '0.4rem' : '0.8rem')};
+	align-items: center;
+`;
+
+const Heading = styled.h1<{ $isMobile: boolean }>`
+	${({ $isMobile }) =>
+		$isMobile
+			? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
+			: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	color: ${colors.GREY['44']};
+`;
+
+const Details = styled.article`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	color: ${colors.GREY['66']};
+`;
+
+const TextLayout = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+`;
+
+const drawerContainerStyles = css`
+	z-index: 1000;
+	padding: 2.4rem;
+	padding-top: 1.6rem;
+	background-color: ${colors.WHITE};
+	border-radius: 20px 20px 0px 0px;
+`;
+
+export const LiveInventoryModal = ({
+	isMobile = false,
+	onClick,
+	onClose,
+}: {
+	isMobile?: boolean;
+	onClick: () => void;
+	onClose: () => void;
+}) => {
+	const Modal = isMobile ? GenericDrawer : SlimModal;
+
+	const clickHandler = () => {
+		trackEvent({
+			eventName: 'Error Popup CTA Clicked',
+			'CTA Type': 'Book another slot',
+		});
+		onClick();
+	};
+
+	return (
+		<Layout>
+			<Modal
+				onClose={onClose}
+				{...(isMobile && {
+					$containerStyles: drawerContainerStyles,
+				})}
+			>
+				<ContentContainer $isMobile={isMobile}>
+					<Image
+						src='https://cdn-imgix.headout.com/assets/images/common/unavailable_tour.png'
+						alt='liveInventoryIllustration'
+						width={isMobile ? 327 : 352}
+						height={isMobile ? 181 : 195}
+					/>
+					<TextLayout>
+						<Heading $isMobile={isMobile}>
+							{strings.LIVE_INVENTORY.SLOT_UNAVAILABLE}
+						</Heading>
+						<Details>
+							{strings.LIVE_INVENTORY.DIFFERENT_SLOT}
+						</Details>
+					</TextLayout>
+				</ContentContainer>
+				<Button
+					size='medium'
+					color='purps'
+					variant='primary'
+					text={strings.LIVE_INVENTORY.CTA}
+					onClick={clickHandler}
+				/>
+			</Modal>
+		</Layout>
+	);
+};

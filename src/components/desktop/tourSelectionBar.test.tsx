@@ -1,6 +1,5 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { debug, jestPreviewConfigure } from 'jest-preview';
 import * as store from 'store';
 import { renderWithUtil } from 'Tests/helper';
 

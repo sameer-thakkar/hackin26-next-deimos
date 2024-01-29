@@ -1,23 +1,33 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import * as store from 'store';
-import { renderWithUtil } from 'Tests/helper';
+import { mockAPICall, renderWithUtil } from 'Tests/helper';
 
+import { COOKIE } from 'Constants/constants';
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
 import SelectPage from './selectScreen';
 
+let liveInventoryMockedCookie = '6732';
+
 jest.mock('store');
 jest.mock('Components/common/bookPageBanner', () => () => 'PAGE BANNER');
-jest.mock('Containers/common/tourWrapper', () => () => 'Tour Wrapper');
-jest.mock(
-	'Components/desktop/GuidedTourPopup/index.tsx',
-	() => () => 'Guided Tour Popup',
-);
+jest.mock('Components/desktop/GuidedTourPopup/index.tsx', () => ({
+	GuidedTourPopup: () => 'Guided Tour Popup',
+	GuidedTourPopupLoader: () => 'Guided Tour Popup Loader',
+}));
+jest.mock('nookies', () => ({
+	get: () => ({
+		[COOKIE.LIVE_INVENTORY]: liveInventoryMockedCookie,
+	}),
+	setCookie: jest.fn().mockImplementation((_ctx, _name, value) => {
+		liveInventoryMockedCookie = value;
+	}),
+}));
 
 describe('Desktop >> SelectScreen', () => {
+	(store as any).get.mockReturnValue(null);
 	it('should successfully render the component', () => {
-		(store as any).get.mockReturnValue(null);
-
 		renderWithUtil(<SelectPage />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
@@ -51,5 +61,47 @@ describe('Desktop >> SelectScreen', () => {
 
 		expect(screen.getByText('More Dates')).toBeInTheDocument();
 		expect(screen.getByText('Select your preference')).toBeInTheDocument();
+	});
+
+	it('should render the live inventory modal successfully', async () => {
+		mockAPICall({
+			url: 'https://api.test-headout.com/api/v1/live-inventory',
+			method: 'post',
+			status: 200,
+			response: {
+				success: false,
+			},
+		});
+
+		renderWithUtil(<SelectPage />, {
+			initialState: initialStateForSelectMultiDate,
+			initialRoute: {
+				pathname: '/book/[id]/[...slug]',
+				query: {
+					id: '9379',
+					slug: ['select'],
+				},
+			},
+		});
+
+		await userEvent.click(screen.getAllByLabelText('Select')[0]);
+		expect(liveInventoryMockedCookie).toEqual('6732');
+
+		await act(async () => {
+			await userEvent.click(screen.getByText('Next'));
+
+			expect(
+				screen.getByText('This slot is not available anymore.'),
+			).toBeInTheDocument();
+
+			const liveInventoryCTA = screen.getByText('Book another slot');
+			await userEvent.click(liveInventoryCTA);
+
+			expect(
+				screen.queryByText('This slot is not available anymore.'),
+			).not.toBeInTheDocument();
+
+			expect(liveInventoryMockedCookie).toEqual('6732-9379');
+		});
 	});
 });

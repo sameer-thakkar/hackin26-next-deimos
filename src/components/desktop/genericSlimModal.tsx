@@ -70,7 +70,10 @@ const SlimModal = ({
 	};
 	return (
 		<Conditional if={displayModal}>
-			<ModalOverlay onClick={overlayClickHandler}></ModalOverlay>
+			<ModalOverlay
+				onClick={overlayClickHandler}
+				data-testid='modalOverlay'
+			></ModalOverlay>
 			<ModalWrapper $width={width}>
 				<Conditional if={alertComponent}>{alertComponent}</Conditional>
 				<ModalContainer>{children}</ModalContainer>

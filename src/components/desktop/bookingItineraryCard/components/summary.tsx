@@ -113,6 +113,7 @@ export const Summary = ({
 	hasFeeDiscountSection,
 	hidePricingBlock = false,
 	livePricingSupported,
+	clickToActionLoadingState = false,
 }: {
 	onBookNowClick: () => void;
 	bookButtonLockStatus: boolean;
@@ -126,6 +127,7 @@ export const Summary = ({
 	hasFeeDiscountSection: boolean;
 	hidePricingBlock?: boolean;
 	livePricingSupported?: string;
+	clickToActionLoadingState?: boolean;
 }) => {
 	const { lang, bookingStatus, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
@@ -218,6 +220,7 @@ export const Summary = ({
 					paymentMethod={paymentMethod}
 					flowType={flowType}
 					deactivated={isDeactivated() || !hasValidSelections()}
+					clickToActionLoadingState={clickToActionLoadingState}
 				/>
 				<Conditional if={showTermsSection && !isOnSelectPage}>
 					<TermsSection

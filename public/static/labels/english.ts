@@ -2041,6 +2041,11 @@ export const EN = {
 		HEADOUT_GALLERY: 'Headout Gallery',
 		GUEST_SNAPSHOTS: 'Guest Snapshots',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore.',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP: 'Upgrade to a guided tour for an extra {0}',
 		LEVEL_UP_ALT: 'Save {0} and take a guide along',

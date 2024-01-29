@@ -1767,4 +1767,9 @@ export const ID = {
 		'Kamu tidak puas? Uangmu kami kembalikan. Bukannya sombong, hanya percaya diri.',
 	HOME_PAGE_BANNER_HEADING:
 		'Tur terbaik di berbagai belahan dunia yang dipilih khusus untukmu',
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 };

@@ -1,7 +1,6 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import Router from 'next/router';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { Button, getFontDetailsByLabel } from '@headout/aer';
@@ -10,17 +9,22 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
+import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
 	isFlexiStart,
 	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
 import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import {
+	getFirstAvailableTour,
 	getOpenDatedValidity,
 	hasMultipleAvailableVariants,
+	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -30,6 +34,8 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+
+import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -109,14 +115,91 @@ const BottomBarElements = ({
 	tourId,
 	tabState,
 	isRevampExp = false,
+	isPaxStage = false,
+	onNextClickHandler = () => {},
 }: any) => {
-	const onClick = () => {
+	const {
+		isLiveInventoryCheckInProgress,
+		requestLiveInventoryCheckByProduct,
+		fetchNonCachedInventory,
+		trackLiveInventoryEvent,
+	} = useLiveInventorySupport({
+		tourGroupId: Number(id),
+	});
+	const dispatch = useDispatch();
+
+	const onClick = async () => {
 		let updatedNextRoute = nextRoute;
 		let updatedNextUrl = nextUrl;
+		const { liveInventoryCheck } = product;
+		const { selectedDate, selectedTime, selectionMap, selectedVariantId } =
+			booking;
 
 		const flowType = getAnalyticsFlowType(product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		const hasSingleVariant = isSingleVariantProduct(product);
+		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
+
+		if (isPaxStage && liveInventoryCheck) {
+			const shouldUpdateInventory =
+				await requestLiveInventoryCheckByProduct([
+					{
+						tourId,
+						inventoryLocalDate: selectedDate,
+						inventoryLocalTime: selectedTime,
+						bookingFlowType: 'VARIANT',
+						paxTypeMap: selectionMap,
+					},
+				]);
+
+			onNextClickHandler?.(shouldUpdateInventory);
+
+			if (shouldUpdateInventory) {
+				fetchNonCachedInventory({
+					selectedDate,
+				});
+				trackLiveInventoryEvent({
+					tourId,
+					variantId: hasSingleVariant
+						? firstTour?.variantId
+						: selectedVariantId,
+				});
+
+				dispatch(
+					setBookingTourId({
+						id,
+						tourId: null,
+						defaultSelection: null,
+					}),
+				);
+
+				dispatch(
+					setBookingVariantId({
+						id,
+						variantId: null,
+						defaultSelection: null,
+					}),
+				);
+
+				const selectStageRoute = getBookingFlowRoute({
+					stage: BOOKING_FLOW_STAGE.SELECT,
+					lang: Router.query.lang,
+					date: selectedDate,
+					whitelistedQueryparams: { showInventoryPopup: true },
+				});
+
+				const selectStageUrl = getBookingFlowUrl({
+					id,
+					stage: BOOKING_FLOW_STAGE.SELECT,
+					lang: Router.query.lang,
+					date: selectedDate,
+					whitelistedQueryparams: { showInventoryPopup: true },
+				});
+
+				return Router.push(selectStageRoute, selectStageUrl);
+			}
+		}
 
 		isRevampExp
 			? trackBookingFlowCTAClick({
@@ -227,27 +310,11 @@ const BottomBarElements = ({
 					onClick={onClick}
 					text={strings.NEXT}
 					disabled={deactivateNextButton}
+					isLoading={isLiveInventoryCheckInProgress}
 				/>
 			</ButtonWrapper>
 		</StyledBottomBar>
 	);
-};
-
-BottomBarElements.propTypes = {
-	id: PropTypes.string,
-	booking: PropTypes.object,
-	pricing: PropTypes.object,
-	product: PropTypes.object,
-	nextUrl: PropTypes.string,
-	nextRoute: PropTypes.string,
-	replaceUrl: PropTypes.bool,
-	show: PropTypes.bool,
-	onClick: PropTypes.func,
-	domainConfig: PropTypes.object,
-};
-
-BottomBarElements.defaultProps = {
-	replaceUrl: false,
 };
 
 const mapStateToProps = (state: any, ownProps: any) => ({

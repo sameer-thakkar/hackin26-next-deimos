@@ -436,6 +436,7 @@ type BookingCardCheckoutProps = {
 	id?: string | number;
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
+	clickToActionLoadingState?: boolean;
 };
 
 class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
@@ -1803,6 +1804,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			onBookNowClick,
 			bookButtonLockStatus,
 			bookButtonText,
+			clickToActionLoadingState = false,
 			// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
 			isOnSelectPage,
 			// @ts-expect-error TS(2339): Property 'paymentMethod' does not exist on type 'R... Remove this comment to see the full error message
@@ -1850,6 +1852,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
 					flowType={flowType}
+					clickToActionLoadingState={clickToActionLoadingState}
 					deactivated={
 						deactivated ||
 						(isPaxOnSelectPage && !this.areSelectionsValid())

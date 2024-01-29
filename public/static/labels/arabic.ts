@@ -1770,4 +1770,9 @@ export const AR = {
 	HAPPY_HEADOUTING: 'سعيد Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'نأمل أن تستمتع بتجربتك معنا. متشوقون لرؤيتك مرة أخرى!',
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 };

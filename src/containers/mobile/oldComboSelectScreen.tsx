@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -8,9 +8,11 @@ import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
 
+import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import { trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -76,12 +78,14 @@ const ComboSelectScreen = ({
 	onFetchCheckoutMetadata,
 	checkoutMetadata,
 }: ComboSelectScreenProps) => {
-	const [pageLoadTracked, setPageLoaded] = React.useState(false);
-	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
-	const [currentSubstep, jumpToSubstep] = React.useState(
+	const [pageLoadTracked, setPageLoaded] = useState(false);
+	const [currentStep, jumpToStep] = useState(startingStep || 1);
+	const [currentSubstep, jumpToSubstep] = useState(
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
 	);
-	const [showPromoBanner, setShowPromoBanner] = React.useState(false);
+	const [showPromoBanner, setShowPromoBanner] = useState(false);
+	const [showLiveInventoryPopup, toggleLiveInventoryPopup] =
+		useLiveInventoryPopup();
 
 	useLayoutEffect(() => {
 		const { navigateToStep } = Router.query;
@@ -133,6 +137,7 @@ const ComboSelectScreen = ({
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
 	};
+	const onLiveInventoryModalClose = () => toggleLiveInventoryPopup(false);
 
 	useEffect(() => {
 		/* Dummy logic because we don't have the complete booking
@@ -180,49 +185,58 @@ const ComboSelectScreen = ({
 	const hasBookPageInstructions = !!bookPageInstructions;
 
 	return (
-		<ComboSelectScreenWrapper>
-			<Conditional if={showPromoBanner}>
-				<PromoBanner
-					bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
-					isComboSelectScreen={true}
-					onClickCloseBanner={closePromoBanner}
-				/>
-			</Conditional>
-			{(currentStep === 1 || currentStep === startingStep) &&
-				currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
-				hasBookPageInstructions && (
-					<BookPageBanner
-						shouldClampText
-						markdown={bookPageInstructions}
+		<>
+			<ComboSelectScreenWrapper>
+				<Conditional if={showPromoBanner}>
+					<PromoBanner
+						bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+						isComboSelectScreen={true}
+						onClickCloseBanner={closePromoBanner}
 					/>
-				)}
-			<TourSelectionSummary
-				booking={booking}
-				pricing={pricing}
-				currentStep={currentStep}
-				jumpToStep={jumpToStep}
-				jumpToSubstep={jumpToSubstep}
-			/>
-			<TourSelections>
-				<TourDetailsSelection
-					id={id}
-					tourId={tourId}
-					pricing={pricing}
+				</Conditional>
+				{(currentStep === 1 || currentStep === startingStep) &&
+					currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
+					hasBookPageInstructions && (
+						<BookPageBanner
+							shouldClampText
+							markdown={bookPageInstructions}
+						/>
+					)}
+				<TourSelectionSummary
 					booking={booking}
-					selectionState={getTourSelectionState(booking, tourId)}
-					isLastStep={tourIds.length === currentStep}
-					tourIds={tourIds}
+					pricing={pricing}
 					currentStep={currentStep}
 					jumpToStep={jumpToStep}
-					currentSubstep={currentSubstep}
 					jumpToSubstep={jumpToSubstep}
-					paxSelectionInfo={getPaxSelectionDataByTourId({
-						checkoutMetadata,
-						tourId,
-					})}
 				/>
-			</TourSelections>
-		</ComboSelectScreenWrapper>
+				<TourSelections>
+					<TourDetailsSelection
+						id={id}
+						tourId={tourId}
+						pricing={pricing}
+						booking={booking}
+						selectionState={getTourSelectionState(booking, tourId)}
+						isLastStep={tourIds.length === currentStep}
+						currentStep={currentStep}
+						jumpToStep={jumpToStep}
+						currentSubstep={currentSubstep}
+						jumpToSubstep={jumpToSubstep}
+						tourIds={tourIds}
+						paxSelectionInfo={getPaxSelectionDataByTourId({
+							checkoutMetadata,
+							tourId,
+						})}
+					/>
+				</TourSelections>
+			</ComboSelectScreenWrapper>
+			<Conditional if={showLiveInventoryPopup}>
+				<LiveInventoryModal
+					isMobile
+					onClick={onLiveInventoryModalClose}
+					onClose={onLiveInventoryModalClose}
+				/>
+			</Conditional>
+		</>
 	);
 };
 

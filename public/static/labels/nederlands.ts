@@ -1935,6 +1935,11 @@ export const NL = {
 		HEADOUT_GALLERY: 'Headout galerij',
 		GUEST_SNAPSHOTS: 'Kiekjes van gasten',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Dit tijdslot is niet langer beschikbaar',
+		DIFFERENT_SLOT: 'Kies een ander tijdslot',
+		CTA: 'Boek een ander tijdslot',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT: 'Bespaar {0} en neem een gids mee',
 		LEVEL_UP: 'Upgrade naar een rondleiding voor {0} extra',

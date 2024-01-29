@@ -1,5 +1,8 @@
+import cookies from 'nookies';
+
 import { notify } from 'Components/common/notify';
 
+import { validateLiveInventoryFromCache } from 'Utils/bookingFlowUtils';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -43,6 +46,7 @@ export const fetchPricingForRange =
 		selectedDate,
 		flushExistingInventories = false,
 		shouldSkipEarlyReturn = false,
+		shouldFetchLiveInventory = false,
 	}: {
 		productId: string | number;
 		useSeatmapPrices?: boolean;
@@ -55,6 +59,7 @@ export const fetchPricingForRange =
 		selectedDate?: string;
 		flushExistingInventories?: boolean;
 		shouldSkipEarlyReturn?: boolean;
+		shouldFetchLiveInventory?: boolean;
 	}) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -84,22 +89,40 @@ export const fetchPricingForRange =
 		const currenciesMap = getCurrenciesMap(getState());
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
-		const { livePricingSupported } = product || {};
+		const { livePricingSupported, liveInventoryCheck } = product || {};
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
 			livePricingSupported,
 		);
+
+		let forceFetchInventoryFromDB = false;
+
+		if (
+			typeof window !== 'undefined' &&
+			!shouldFetchLiveInventory &&
+			liveInventoryCheck
+		) {
+			const Cookies = cookies.get();
+			forceFetchInventoryFromDB = validateLiveInventoryFromCache(
+				Cookies,
+				`${productId}`,
+			);
+		}
+
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
 		const variantIdParam = variantId ? `&variantId=${variantId}` : '';
 		const paxSelectionsParam = paxSelections
 			? `&paxSelections=${JSON.stringify(paxSelections)}`
 			: '';
-		const hostName = isLivePricingEnabled
-			? getApiBaseUrl()
-			: getApiCDNBaseUrl({
-					state: getState(),
-			  });
+		const hostName =
+			isLivePricingEnabled ||
+			shouldFetchLiveInventory ||
+			forceFetchInventoryFromDB
+				? getApiBaseUrl()
+				: getApiCDNBaseUrl({
+						state: getState(),
+				  });
 
 		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};

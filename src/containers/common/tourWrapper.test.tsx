@@ -5,7 +5,7 @@ import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
 import { renderWithUtil } from 'Tests/helper';
 
-import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
+import { initialStateForSelect } from 'Constants/mocks/booking';
 
 import TourWrapperSection from './tourWrapper';
 
@@ -23,7 +23,7 @@ describe('TourWrapperSection', () => {
 				onTourItemClick={onTourItemClick}
 				isOpenDated={false}
 			/>,
-			{ initialState: initialStateForSelectMultiDate },
+			{ initialState: initialStateForSelect },
 		);
 
 		const portugueseGuidedTour = screen.getByText('Portuguese Guided Tour');
@@ -119,11 +119,11 @@ describe('TourWrapperSection', () => {
 			/>,
 			{
 				initialState: {
-					...initialStateForSelectMultiDate,
+					...initialStateForSelect,
 					bookings: {
-						...initialStateForSelectMultiDate.bookings,
+						...initialStateForSelect.bookings,
 						'9379': {
-							...initialStateForSelectMultiDate.bookings['9379'],
+							...initialStateForSelect.bookings['9379'],
 							selectedDate: null,
 						},
 					},
@@ -152,14 +152,13 @@ describe('TourWrapperSection', () => {
 			/>,
 			{
 				initialState: {
-					...initialStateForSelectMultiDate,
+					...initialStateForSelect,
 					pricingStore: {
-						...initialStateForSelectMultiDate.pricingStore,
+						...initialStateForSelect.pricingStore,
 						byProductId: {
-							...initialStateForSelectMultiDate.pricingStore
-								.byProductId,
+							...initialStateForSelect.pricingStore.byProductId,
 							'9379': {
-								...initialStateForSelectMultiDate.pricingStore
+								...initialStateForSelect.pricingStore
 									.byProductId['9379'],
 								tourMap: [],
 								inventoryMap: {
@@ -249,7 +248,7 @@ describe('TourWrapperSection', () => {
 	it('Tour Ordering should be in the order of avialability, price, startTime', () => {
 		const onClosestAvailableClick = jest.fn();
 		const onTourItemClick = jest.fn();
-		const initialState = cloneDeep(initialStateForSelectMultiDate);
+		const initialState = cloneDeep(initialStateForSelect);
 		initialState.bookings['9379'].tourOrdering = [];
 		renderWithUtil(
 			<TourWrapperSection

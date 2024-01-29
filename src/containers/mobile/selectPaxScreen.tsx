@@ -222,7 +222,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, product, pricing } = this.props;
+		const { id, booking, product } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const flowType = isMultiVariant
@@ -425,6 +425,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					comboUpsellRoute={comboUpsellRoute}
 					comboUpsellUrl={comboUpsellUrl}
 					tourId={selectedTourId}
+					isPaxStage
 				/>
 			</PaxSelectionWrapper>
 		);

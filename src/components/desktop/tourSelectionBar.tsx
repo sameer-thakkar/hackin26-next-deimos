@@ -102,6 +102,7 @@ type TourSelectionBarElementsProps = {
 	experienceTimeZone: any;
 	selectedVariantId?: number;
 	host?: string;
+	clickToActionLoadingState?: boolean;
 };
 
 const TourSelectionBarElements = ({
@@ -123,6 +124,7 @@ const TourSelectionBarElements = ({
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
+	clickToActionLoadingState = false,
 }: TourSelectionBarElementsProps) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
@@ -218,6 +220,7 @@ const TourSelectionBarElements = ({
 						text={strings.NEXT}
 						onClick={onNextClick}
 						aria-label='Next Button'
+						isLoading={clickToActionLoadingState}
 					/>
 				</ButtonWrapper>
 			</BarContent>

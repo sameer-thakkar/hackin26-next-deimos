@@ -1987,6 +1987,11 @@ export const ES = {
 		HEADOUT_GALLERY: 'Galería de Headout',
 		GUEST_SNAPSHOTS: 'Fotos de viajeros',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Este horario ya no está disponible.',
+		DIFFERENT_SLOT: 'Selecciona otra franja horaria.',
+		CTA: 'Reservar otra franja horaria',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP_ALT:
 			'Ahórrate {0} y llévate un guíaAhórrate {0} y llévate un guía',

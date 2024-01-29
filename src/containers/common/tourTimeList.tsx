@@ -442,7 +442,11 @@ class TourTimeList extends React.Component<
 	}
 
 	componentDidUpdate(prevProps: TourTimeListProps) {
-		if (this.props.selectedTourDate !== prevProps.selectedTourDate) {
+		// only fire up if the selectedTourDate has a valid value
+		if (
+			!!this.props.selectedTourDate &&
+			this.props.selectedTourDate !== prevProps.selectedTourDate
+		) {
 			this.selectFirstAvailableTimeSlot();
 		}
 	}

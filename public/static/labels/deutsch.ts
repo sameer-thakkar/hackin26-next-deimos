@@ -1946,6 +1946,11 @@ export const DE = {
 		HEADOUT_GALLERY: 'Headout Galerie',
 		GUEST_SNAPSHOTS: 'Fotos von Gästen',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Dieses Zeitfenster ist nicht mehr verfügbar.',
+		DIFFERENT_SLOT: 'Bitte wählen Sie ein anderes Zeitfenster aus.',
+		CTA: 'Anderes Zeitfenster buchen',
+	},
 	GUIDED_TOUR_POPUP: {
 		LEVEL_UP: 'Upgrade zur geführten Tour für nur {0} mehr',
 		LEVEL_UP_ALT: 'Sparen Sie {0} und nehmen Sie einen Führer mit',

@@ -17,6 +17,7 @@ const CheckoutBookButton = ({
 	showLock,
 	paymentMethod,
 	deactivated,
+	clickToActionLoadingState = false,
 }: any) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	let isButtonDisabled = false;
@@ -48,7 +49,7 @@ const CheckoutBookButton = ({
 					color='purps'
 					variant='primary'
 					icon={showLock && <Icon src={lock} height={2} />}
-					isLoading={isButtonLoading}
+					isLoading={isButtonLoading || clickToActionLoadingState}
 					text={bookingButtonText}
 					height='4.8rem'
 					onClick={onBookNowClick}

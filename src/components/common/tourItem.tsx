@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import noop from 'lodash/noop';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
@@ -432,24 +431,6 @@ const TourItemElements = ({
 			</Conditional>
 		</TourItemWrapper>
 	);
-};
-
-TourItemElements.propTypes = {
-	id: PropTypes.string,
-	tour: PropTypes.object,
-	inventory: PropTypes.object, // can be null also
-	isAvailable: PropTypes.bool,
-	tourId: PropTypes.string.isRequired,
-	variantId: PropTypes.string.isRequired,
-	closestAvailable: PropTypes.object,
-	currency: PropTypes.object.isRequired,
-	onTourItemClick: PropTypes.func.isRequired,
-	selectedDate: PropTypes.string.isRequired,
-	selectedTime: PropTypes.string,
-	setClosestAvailableTime: PropTypes.func,
-	setClosestAvailableDate: PropTypes.func,
-	isSelected: PropTypes.bool,
-	isOpenDated: PropTypes.bool,
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {

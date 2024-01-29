@@ -6,12 +6,14 @@ import cookies from 'nookies';
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
+import type { LiveInventoryPropsType } from 'Hooks/useLiveInventorySupport';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
 	getScheduleInfo,
 	getTimeSlot,
+	getTourSelectionState,
 } from 'Utils/bookingUtils';
 import {
 	formatDurationToHoursMinutes,
@@ -72,6 +74,7 @@ import {
 	broadwaySectionNames,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	COOKIE,
+	COOKIE_DELIMITER,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
@@ -90,9 +93,6 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
-
-import fonts from 'Static/typography/fonts';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { getABTestingVariant } from './experiments/experimentUtils';
 import { checkIfComboUpsellTGID_TID } from './comboUpsell';
@@ -144,6 +144,7 @@ export const getBookingFlowRoute = ({
 	source,
 	instantCheckout,
 	couponCode,
+	whitelistedQueryparams = {},
 	airportTransferQuoteId,
 	showFullScreenPax,
 }: any) => {
@@ -162,6 +163,7 @@ export const getBookingFlowRoute = ({
 				pax,
 				instantCheckout,
 				couponCode,
+				whitelistedQueryparams,
 				airportTransferQuoteId,
 			}),
 			...(trackConversion &&
@@ -195,6 +197,7 @@ export const getBookingFlowUrl = ({
 	source = null,
 	instantCheckout = null,
 	couponCode = null,
+	whitelistedQueryparams = {},
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
 }: any) => {
@@ -215,6 +218,7 @@ export const getBookingFlowUrl = ({
 				pax,
 				instantCheckout,
 				couponCode,
+				whitelistedQueryparams,
 				...(airportTransferQuoteId && { airportTransferQuoteId }),
 			}),
 			...(trackConversion &&
@@ -226,6 +230,7 @@ export const getBookingFlowUrl = ({
 		},
 		{ sort: false },
 	);
+
 	const query = queryString ? `?${queryString}` : '';
 	return `${langPrefix}${routeWithId}${flowStage}${keySuffix}${query}`;
 };
@@ -685,8 +690,7 @@ export const getInitialBookingStage = (pricing: any) => {
 	return BOOKING_FLOW_STAGE.SELECT;
 };
 
-// @ts-expect-error TS(6133): 'id' is declared but its value is never read.
-export const resetBookingFlow = ({ id, lang, pricing }) => {
+export const resetBookingFlow = ({ lang, pricing }: any) => {
 	bookingFlowReplace({
 		// @ts-expect-error TS(2693): 'any' only refers to a type, but is being used as ... Remove this comment to see the full error message
 		id: any,
@@ -1899,6 +1903,41 @@ export const getAvailableToursCount = (inventoryData: any, date: any) => {
 	const { availableTourIds } = inventoryData?.inventoryMap?.[date] ?? {};
 
 	return Array.isArray(availableTourIds) ? availableTourIds.length : null;
+};
+
+export const getToursForLiveInventoryCheck = ({
+	tourIds,
+	booking,
+}: {
+	tourIds?: string[];
+	booking: Record<string, any>;
+}): LiveInventoryPropsType[] =>
+	(tourIds ?? [])?.map((tourId: string) => {
+		const { selectedTourDate, selectedTourTime, tourSelectionMap } =
+			getTourSelectionState(booking, tourId) ?? {};
+
+		return {
+			tourId,
+			inventoryLocalDate: selectedTourDate,
+			inventoryLocalTime: selectedTourTime,
+			bookingFlowType: 'VARIANT',
+			paxTypeMap: tourSelectionMap,
+		};
+	});
+
+export const validateLiveInventoryFromCache = (
+	cookies: {
+		[key: string]: string;
+	},
+	id: string,
+) => {
+	const failedLiveInventoryIdsCookie: string | undefined =
+		cookies[COOKIE.LIVE_INVENTORY];
+	const failedLiveInventoryIds = failedLiveInventoryIdsCookie
+		? failedLiveInventoryIdsCookie.split(COOKIE_DELIMITER)
+		: [];
+
+	return failedLiveInventoryIds.includes(id);
 };
 
 export const getUserFieldQAMarkers = (identifier: string) => ({

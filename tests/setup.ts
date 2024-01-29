@@ -1,8 +1,11 @@
 import { jestPreviewConfigure } from 'jest-preview';
 
+import { COLORS } from '@headout/fresh-aer/src/constants/colors';
+
 jest.mock('@headout/fresh-aer', () => ({
 	__esModule: true,
 	default: () => {},
+	COLORS,
 }));
 
 jest.mock('@headout/aqua', () => ({
@@ -37,11 +40,6 @@ const MockedObserver = class {
 jest.mock('store');
 jestPreviewConfigure({ autoPreview: true });
 
-window.scrollTo = jest.fn();
 window.IntersectionObserver = MockedObserver;
-
-/**
- * This empty export makes the setup file as module so that yarn build does not break.
- * This can be removed if we add any import statement to this file.
- */
-export {};
+Object.defineProperty(window, 'scrollTo', { value: jest.fn(), writable: true });
+Object.defineProperty(window, 'scroll', { value: jest.fn(), writable: true });

@@ -34,6 +34,7 @@ import {
 	isComboVariantFromProduct,
 	isTourGroupOpenDated,
 	setCheckoutPageInfo,
+	validateLiveInventoryFromCache,
 } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
@@ -346,6 +347,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const host = req ? req.headers.host : window.location.hostname;
 
 	const hsid = cookies[COOKIE.SANDBOX_ID];
+
+	const shouldFetchLiveInventory = validateLiveInventoryFromCache(
+		cookies,
+		`${id}`,
+	);
+
 	const showRevampExperiment =
 		isMobile && hsid && host.includes('book.')
 			? getABTestingVariantBySandboxId(
@@ -410,14 +417,22 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 			if (tourIds.length)
 				calendarAPIFetchPromises = tourIds.map((tourId: any) =>
-					store.dispatch(fetchCalendarInventories({ id, tourId })),
+					store.dispatch(
+						fetchCalendarInventories({
+							id,
+							tourId,
+							shouldFetchLiveInventory,
+						}),
+					),
 				);
 		}
 
 		// No need to fetch calendar data for airport transfers
 		if (!isAirportTransferFlow) {
 			calendarAPIFetchPromises.push(
-				store.dispatch(fetchCalendarInventories({ id })),
+				store.dispatch(
+					fetchCalendarInventories({ id, shouldFetchLiveInventory }),
+				),
 			);
 		}
 
@@ -446,6 +461,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						? { ...dateRange, selectedDate: dateFromUrl }
 						: null),
 					lang: lang,
+					shouldFetchLiveInventory,
 				}),
 			),
 		]);
@@ -499,6 +515,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 								variantId: variantFromUrl as string,
 								lang: lang,
 								selectedDate,
+								shouldFetchLiveInventory,
 								...dateRange,
 							}),
 						);

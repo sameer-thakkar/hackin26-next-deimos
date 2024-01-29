@@ -655,10 +655,17 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getCurrentCurrency(state) ||
 		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
 	const domainConfig = getDomainConfig(state);
+	const flowType = getAnalyticsFlowType(product);
+	const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
+
 	let hasCalendarData = false;
 	if (pricing) {
 		const { tourIds = [] } = pricing;
-		hasCalendarData = isCalendarDataAvailable({ state, id, tourIds });
+		hasCalendarData = isCalendarDataAvailable({
+			state,
+			id,
+			tourIds: isCombo ? tourIds : [],
+		});
 	}
 	const getInventoryData = (tourId: any) =>
 		getCalendarInventories(state, id, tourId);

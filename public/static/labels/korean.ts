@@ -1264,4 +1264,9 @@ export const KO = {
 	HAPPY_HEADOUTING: 'Headout과 함께 즐거운 여행 되세요💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'즐거운 여행이 되시기를 바랍니다. 다시 만날 날을 기다리겠습니다!',
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 };

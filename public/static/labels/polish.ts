@@ -1931,4 +1931,9 @@ export const PL = {
 			'Failed to fetch the seats. Please select the desired show time again.',
 		LOADING_TEXT: 'Confirming your Seats',
 	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'This slot is not available anymore',
+		DIFFERENT_SLOT: 'Please select a different slot.',
+		CTA: 'Book another slot',
+	},
 };

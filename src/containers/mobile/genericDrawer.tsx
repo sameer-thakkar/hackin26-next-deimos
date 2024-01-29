@@ -4,10 +4,6 @@ import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
-import { trackMwebDrawer } from 'Utils/analytics';
-
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
 const GenericDrawerWrapper = styled.div<{ visible: boolean }>`
 	position: fixed;
 	top: 0;
@@ -17,7 +13,8 @@ const GenericDrawerWrapper = styled.div<{ visible: boolean }>`
 	width: 100%;
 	height: 100%;
 	background: rgba(34, 34, 34, 0.4);
-	z-index: 102;
+	// increasing zIndex w.r.t src/components/mobile/customHeader.tsx
+	z-index: 103;
 	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
 
@@ -48,7 +45,7 @@ export const GenericDrawerContainer = styled.div<{
 	}
 	${({ $containerStyles }) => $containerStyles}
 `;
-const ContentWrapper = styled.div`
+export const ContentWrapper = styled.div`
 	background-color: #ffffff;
 	border-radius: 20px 20px 0px 0px;
 	overflow: hidden;

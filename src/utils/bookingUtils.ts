@@ -1102,6 +1102,10 @@ export const getComboBreakupRequest = ({
 		};
 	});
 
+	if (!bookingDetails?.length) {
+		return null;
+	}
+
 	const variantBookingBreakupDetails = {
 		bookingDetailsList: bookingDetails,
 		productId: Number(id),
@@ -1691,7 +1695,7 @@ export const initialBookingState = {
 		uiOrderId: null,
 	},
 	breakup: null,
-	comboSelections: null,
+	comboSelections: {},
 	fetchingBreakup: null,
 	groupSize: 0,
 	id: null,

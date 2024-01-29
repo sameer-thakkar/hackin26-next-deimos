@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -11,12 +11,14 @@ import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
+import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
 	trackBookingFlowCTAClick,
 	trackEvent,
@@ -26,6 +28,7 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoutes,
 	getCheckoutMetadataRequestObject,
+	getToursForLiveInventoryCheck,
 } from 'Utils/bookingFlowUtils';
 import {
 	getTourSelectionState,
@@ -40,7 +43,7 @@ import {
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
@@ -51,15 +54,18 @@ import {
 	getPricing,
 	getProduct,
 	getSandboxID,
+	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import {
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
 	removePageQuery,
+	replacePageQuery,
 } from 'Utils/urlUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { resetBookingStore, setBookingVariantId } from 'Actions/booking';
 
 import {
 	ANALYTICS_FLOW_TYPE,
@@ -72,7 +78,6 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
-import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -124,6 +129,7 @@ type ComboSelectScreenProps = {
 	checkoutMetadata?: any;
 	onFetchCheckoutMetadata?: any;
 	hsid?: string;
+	selectedVariantId: string;
 };
 
 const ComboSelectScreen = ({
@@ -135,10 +141,13 @@ const ComboSelectScreen = ({
 	checkoutMetadata,
 	onFetchCheckoutMetadata,
 	hsid,
+	selectedVariantId,
 }: ComboSelectScreenProps) => {
+	const dispatch = useDispatch();
 	const [pageLoadTracked, setPageLoaded] = useState(false);
+	const [showLiveInventoryPopup, toggleLiveInventoryPopup] = useState(false);
 	const { couponCode } = router.query;
-	const { id } = product;
+	const { id, liveInventoryCheck } = product;
 	const { tourIds } = pricing;
 	const tourSelections = booking?.comboSelections;
 	let unchosenTourDateIndexes: number[] = [];
@@ -151,12 +160,24 @@ const ComboSelectScreen = ({
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
 	};
+	const onLiveInventoryModalClose = () => toggleLiveInventoryPopup(false);
 	const [displayDateErrorMessage, setDisplayDateErrorMessage] =
 		useState(false);
 	const scrollRef = useRef<HTMLDivElement[]>([]);
+	const {
+		isLiveInventoryCheckInProgress,
+		requestLiveInventoryCheckByProduct,
+		fetchNonCachedInventoryForCombos,
+		trackLiveInventoryEvent,
+	} = useLiveInventorySupport({
+		tourGroupId: id,
+	});
+
 	const scrollToTour = (tourIndex: number) => {
 		if (scrollRef.current) {
-			scrollRef.current[tourIndex].scrollIntoView({ behavior: 'smooth' });
+			scrollRef.current[tourIndex].scrollIntoView?.({
+				behavior: 'smooth',
+			});
 		}
 	};
 
@@ -248,7 +269,7 @@ const ComboSelectScreen = ({
 		});
 	};
 
-	const handleNextClick = () => {
+	const handleNextClick = async () => {
 		trackBookingFlowCTAClick({
 			label: EN.PROCEED_TO_PAYMENT,
 			tgid: id,
@@ -291,6 +312,36 @@ const ComboSelectScreen = ({
 				block: 'end',
 			});
 			return;
+		}
+
+		if (liveInventoryCheck) {
+			const tours = getToursForLiveInventoryCheck({ tourIds, booking });
+
+			const shouldUpdateInventory =
+				await requestLiveInventoryCheckByProduct(tours);
+
+			if (shouldUpdateInventory) {
+				window?.scrollTo({
+					top: 0,
+					left: 0,
+					behavior: 'smooth',
+				});
+				toggleLiveInventoryPopup(true);
+				trackLiveInventoryEvent({ tourIds });
+				replacePageQuery({}, false, {});
+				dispatch(resetBookingStore({ id }));
+				dispatch(
+					setBookingVariantId(
+						{
+							id,
+							variantId: selectedVariantId,
+						},
+						false,
+					),
+				);
+
+				return fetchNonCachedInventoryForCombos({ tours, tourIds });
+			}
 		}
 
 		const url = window?.location.href || Router.asPath;
@@ -363,89 +414,108 @@ const ComboSelectScreen = ({
 	);
 
 	return (
-		<ComboSelectScreenWrapper>
-			<BookingFlowHeader />
-			<PageWrapper>
-				<div>
-					{hasBookPageInstructions && (
-						<BookPageBanner markdown={bookPageInstructions} />
-					)}
+		<>
+			<ComboSelectScreenWrapper>
+				<BookingFlowHeader />
+				<PageWrapper>
+					<div>
+						{hasBookPageInstructions && (
+							<BookPageBanner markdown={bookPageInstructions} />
+						)}
 
-					<TourSelections
-						// @ts-expect-error TS(2769): No overload matches this call.
-						hasBookPageInstructions={hasBookPageInstructions}
-					>
-						<Conditional if={showPromoBanner}>
-							<PromoBanner
-								bannerNotification={
-									strings.CPCD_PROMO_CODE_APPLIED
-								}
-								isComboSelectScreen={true}
-								onClickCloseBanner={closePromoBanner}
-							/>
-						</Conditional>
-						{tourLevelSelections}
+						<TourSelections
+							// @ts-expect-error TS(2769): No overload matches this call.
+							hasBookPageInstructions={hasBookPageInstructions}
+						>
+							<Conditional if={showPromoBanner}>
+								<PromoBanner
+									bannerNotification={
+										strings.CPCD_PROMO_CODE_APPLIED
+									}
+									isComboSelectScreen={true}
+									onClickCloseBanner={closePromoBanner}
+								/>
+							</Conditional>
+							{tourLevelSelections}
 
-						<Conditional if={totalPayable}>
-							<TotalPayable
+							<Conditional if={totalPayable}>
+								<TotalPayable
+									$allTourDatesSelected={
+										!unchosenTourDateIndexes.length
+									}
+								>
+									{strings.CP_TOTAL_PAYABLE}: {totalPayable}
+								</TotalPayable>
+							</Conditional>
+							<NextButtonContainer
 								$allTourDatesSelected={
 									!unchosenTourDateIndexes.length
 								}
+								data-qa-marker='next-button'
 							>
-								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
-							</TotalPayable>
-						</Conditional>
-						<NextButtonContainer
-							$allTourDatesSelected={
-								!unchosenTourDateIndexes.length
-							}
-							data-qa-marker='next-button'
+								<Button
+									size='large'
+									color='purps'
+									variant='primary'
+									onClick={handleNextClick}
+									text={strings.PROCEED_TO_PAYMENT}
+									isLoading={isLiveInventoryCheckInProgress}
+								/>
+							</NextButtonContainer>
+						</TourSelections>
+					</div>
+					<SidebarWrapper>
+						<RenderOneOf
+							positionalConditions={[
+								itineraryCardRedesignExperiment ===
+									VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+								itineraryCardRedesignExperiment !==
+									VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
+							]}
+							noDefault
 						>
-							<Button
-								size='large'
-								color='purps'
-								variant='primary'
-								onClick={handleNextClick}
-								text={strings.PROCEED_TO_PAYMENT}
+							<NewBookingItineraryCard
+								onBookNowClick={handleNextClick}
+								bookButtonText={strings.PROCEED_TO_PAYMENT}
+								isOnSelectPage
+								bookingStatus={''}
+								bookButtonLockStatus={false}
+								paymentMethod={''}
+								minNumberofPax={0}
+								showPriceChangeStrip={false}
+								scrollToTour={scrollToTour}
+								unchosenTourDateIndexes={
+									unchosenTourDateIndexes
+								}
+								clickToActionLoadingState={
+									isLiveInventoryCheckInProgress
+								}
 							/>
-						</NextButtonContainer>
-					</TourSelections>
-				</div>
-				<SidebarWrapper>
-					<RenderOneOf
-						positionalConditions={[
-							itineraryCardRedesignExperiment ===
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-							itineraryCardRedesignExperiment !==
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-						]}
-						noDefault
-					>
-						<NewBookingItineraryCard
-							onBookNowClick={handleNextClick}
-							bookButtonText={strings.PROCEED_TO_PAYMENT}
-							isOnSelectPage
-							bookingStatus={''}
-							bookButtonLockStatus={false}
-							paymentMethod={''}
-							minNumberofPax={0}
-							showPriceChangeStrip={false}
-							scrollToTour={scrollToTour}
-							unchosenTourDateIndexes={unchosenTourDateIndexes}
-						/>
-						<BookingCardCheckout
-							// @ts-expect-error TS(2769): No overload matches this call.
-							onBookNowClick={handleNextClick}
-							bookButtonText={strings.PROCEED_TO_PAYMENT}
-							isOnSelectPage
-							scrollToTour={scrollToTour}
-							unchosenTourDateIndexes={unchosenTourDateIndexes}
-							hasInvalidComboSelections={hasInvalidSelections()}
-						/>
-					</RenderOneOf>
-				</SidebarWrapper>
-			</PageWrapper>
-		</ComboSelectScreenWrapper>
+							<BookingCardCheckout
+								// @ts-expect-error TS(2769): No overload matches this call.
+								onBookNowClick={handleNextClick}
+								bookButtonText={strings.PROCEED_TO_PAYMENT}
+								isOnSelectPage
+								scrollToTour={scrollToTour}
+								unchosenTourDateIndexes={
+									unchosenTourDateIndexes
+								}
+								hasInvalidComboSelections={hasInvalidSelections()}
+								clickToActionLoadingState={
+									isLiveInventoryCheckInProgress
+								}
+							/>
+						</RenderOneOf>
+					</SidebarWrapper>
+				</PageWrapper>
+			</ComboSelectScreenWrapper>
+			<Conditional if={showLiveInventoryPopup}>
+				<LiveInventoryModal
+					onClick={onLiveInventoryModalClose}
+					onClose={onLiveInventoryModalClose}
+				/>
+			</Conditional>
+		</>
 	);
 };
 
@@ -462,6 +532,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host: getHost(state),
 		hsid: getSandboxID(state),
 		domainConfig: getDomainConfig(state),
+		selectedVariantId: getSelectedVariantId(state, id),
 		checkoutMetadata: getCheckoutMetadataById({
 			state,
 			id,
