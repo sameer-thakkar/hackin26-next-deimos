@@ -61,3 +61,9 @@ export const NoCarouselBlogsContainer = styled.div`
 		padding: 0;
 	}
 `;
+
+export const BlogsCarouselContainer = styled.div`
+	@media only screen and (min-width: 768px), print {
+		margin-left: 1.15rem;
+	}
+`;

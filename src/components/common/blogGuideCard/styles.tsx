@@ -80,7 +80,7 @@ export const BlogGuideCardContent = styled.div<{
 
 	.get-inspired-cta {
 		background: ${Colors.WHITE};
-		padding: 0.8rem 1.2rem;
+		padding: 0.8rem 1.2rem 1rem;
 		border-radius: 0.4rem;
 		display: flex;
 		width: fit-content;
@@ -95,6 +95,16 @@ export const BlogGuideCardContent = styled.div<{
 
 		&:active {
 			transform: scale(0.95);
+		}
+	}
+
+	@media only screen and (min-width: 768px), print {
+		.description {
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 	}
 `;

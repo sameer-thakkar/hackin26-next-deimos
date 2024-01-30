@@ -8,6 +8,7 @@ import type {
 	TBlogsSectionProps,
 } from 'Components/common/blogsSection/interface';
 import {
+	BlogsCarouselContainer,
 	BlogsContainer,
 	MobileBlogsContainer,
 	NoCarouselBlogsContainer,
@@ -148,25 +149,27 @@ const BlogsSection = ({
 		};
 
 		return (
-			<RenderOneOf
-				positionalConditions={[isDesktop, !isDesktop]}
-				noDefault={false}
-			>
-				<LateralCarousel
-					carouselRef={blogsCarouselRef}
-					onSlideChanged={onSlideChanged}
-					{...carouselSettings}
+			<BlogsCarouselContainer>
+				<RenderOneOf
+					positionalConditions={[isDesktop, !isDesktop]}
+					noDefault={false}
 				>
-					{populateBlogGuideInBlogPosts(blogPosts, guide).map(
-						(post, index) => getBlogCardElement(post, index),
-					)}
-				</LateralCarousel>
-				<MobileBlogsContainer>
-					{populateBlogGuideInBlogPosts(blogPosts, guide).map(
-						(post, index) => getBlogCardElement(post, index),
-					)}
-				</MobileBlogsContainer>
-			</RenderOneOf>
+					<LateralCarousel
+						carouselRef={blogsCarouselRef}
+						onSlideChanged={onSlideChanged}
+						{...carouselSettings}
+					>
+						{populateBlogGuideInBlogPosts(blogPosts, guide).map(
+							(post, index) => getBlogCardElement(post, index),
+						)}
+					</LateralCarousel>
+					<MobileBlogsContainer>
+						{populateBlogGuideInBlogPosts(blogPosts, guide).map(
+							(post, index) => getBlogCardElement(post, index),
+						)}
+					</MobileBlogsContainer>
+				</RenderOneOf>
+			</BlogsCarouselContainer>
 		);
 	};
 

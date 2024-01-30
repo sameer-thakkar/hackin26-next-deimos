@@ -47,28 +47,28 @@ const featuresList: Array<{
 			url: `https://${CDN_IMGIX_BASE_SERVER}/blog-guide/Specials.svg`,
 			alt: 'Specials',
 		},
-		description: 'Discover top attractions & hidden gems',
+		description: 'Top attractions & hidden gems',
 	},
 	{
 		icon: {
 			url: `https://${CDN_IMGIX_BASE_SERVER}/blog-guide/Ticket.svg`,
 			alt: 'Tickets',
 		},
-		description: 'Insider tips on tickets and timings',
+		description: 'Tips on tickets and timings',
 	},
 	{
 		icon: {
 			url: `https://${CDN_IMGIX_BASE_SERVER}/blog-guide/Food.svg`,
 			alt: 'Food',
 		},
-		description: 'Best spots for dining, shopping, and fun',
+		description: 'Best of food, shopping & fun',
 	},
 	{
 		icon: {
 			url: `https://${CDN_IMGIX_BASE_SERVER}/blog-guide/Shows.svg`,
 			alt: 'Shows',
 		},
-		description: 'Seasonal highlights and local events',
+		description: 'Seasonal and local events',
 	},
 ];
 const mapIcon = `https://${CDN_IMGIX_BASE_SERVER}/blog-guide/Map.svg`;

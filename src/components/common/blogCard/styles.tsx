@@ -130,15 +130,7 @@ export const BlogName = styled.h2<TStyledComponentsPropTypes>`
 	margin-bottom: 0.4rem;
 
 	@media only screen and (min-width: 768px), print {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: 0.8rem;
 	}
-
-	${({ variant }) =>
-		variant === BlogCardVariant.SMALL &&
-		css`
-			@media only screen and (min-width: 768px), print {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-			}
-		`}
 `;
