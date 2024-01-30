@@ -913,7 +913,11 @@ class ProductPageElements extends ProductPageBase {
 						</TopWrapper>
 
 						<DetailsWrapper className='details-wrapper'>
-							<LongDescriptors product={product} lang={lang} />
+							<LongDescriptors
+								product={product}
+								lang={lang}
+								poiInfo={poiInfo}
+							/>
 							<Conditional if={isContentTranslating}>
 								<ProductPageContentSkeleton />
 							</Conditional>

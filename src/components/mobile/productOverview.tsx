@@ -19,6 +19,7 @@ type Props = {
 	product?: any;
 	cookies?: any;
 	lang: string;
+	poiInfo?: any;
 };
 
 const ProductOverview = ({
@@ -26,6 +27,7 @@ const ProductOverview = ({
 	// @ts-expect-error TS(6133): 'cookies' is declared but its value is never read.
 	cookies,
 	lang,
+	poiInfo,
 }: Props) => {
 	return (
 		<Wrapper>
@@ -33,7 +35,7 @@ const ProductOverview = ({
 				<BookNowTravelLaterBanner className='open-dated-banner' />
 			</Conditional>
 
-			<LongDescriptors product={product} lang={lang} />
+			<LongDescriptors product={product} lang={lang} poiInfo={poiInfo} />
 		</Wrapper>
 	);
 };

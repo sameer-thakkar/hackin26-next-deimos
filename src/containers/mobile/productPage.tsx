@@ -1111,6 +1111,7 @@ class ProductPageElements extends ProductPageBase {
 						// @ts-expect-error TS(2769): No overload matches this call.
 						product={product}
 						cookies={cookies}
+						poiInfo={poiInfo}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

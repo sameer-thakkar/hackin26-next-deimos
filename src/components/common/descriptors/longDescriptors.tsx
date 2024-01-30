@@ -73,13 +73,12 @@ const DESCRIPTORS_RANKING = [
 	'MEALS_INCLUDED',
 ];
 
-const LongDescriptors = ({ product, lang }: any) => {
+const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
 		minDuration,
 		maxDuration,
-		poiInfo,
 		ticketValidity,
 		city,
 	} = product;
