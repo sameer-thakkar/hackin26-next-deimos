@@ -1028,6 +1028,20 @@ export const IT = {
 	CMN_CLOSE: 'Chiudi',
 	PRODUCT_META_DESCRIPTION:
 		'Prenota adesso i tuoi biglietti per {0} {1}! I migliori prezzi e le migliori offerte per {0}. Troverai qui informazioni, orari, recensioni e foto.',
+
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Le migliori cose da fare su Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Le migliori cose da fare su Headout | {0} | p. {1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Scopri e prenota le migliori cose da fare in tutto il mondo su Headout. Da attrazioni uniche a esperienze fuori dal comune, fino agli ultimi spettacoli in città.',
+
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Le più belle città del mondo - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Le città principali in {0} – Headout – p. {1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		"Qui puoi trovare le città che devi assolutamente visitare. Ti aspetta un'avventura all'insegna di luoghi splendidi ed esperienze uniche.",
+
 	TICKETS: 'Biglietti',
 	TOURS: 'Visite',
 	CATEGORIES: 'Categorie',

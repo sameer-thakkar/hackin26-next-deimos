@@ -15,7 +15,7 @@ import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { fetchCitiesByParams } from 'Thunks/cityList';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import { CITIES_SITEMAP_FILTERS, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const CitiesSitemapPage = (props: any) => (
@@ -59,12 +59,28 @@ CitiesSitemapPage.getInitialProps = async ({
 		offset,
 	});
 
+	const getMetaTitle = () => {
+		const filterObject = CITIES_SITEMAP_FILTERS.find(
+			(filterObj: any) => filterObj.urlParam === filter,
+		);
+		const filterLabel = strings[filterObject?.label ?? ''];
+		return filter
+			? strings.formatString(
+					strings.CITIES_SITEMAP_META_TITLE_FILTER_PAGE,
+					filterLabel,
+					page ?? '1',
+			  )
+			: strings.CITIES_SITEMAP_META_TITLE_WORLD_BASE;
+	};
+
 	return {
 		location,
 		lang,
 		params: query,
 		urlParams,
 		helmetFunctions: {
+			title: getMetaTitle(),
+			metaDescription: strings.CITIES_SITEMAP_META_DESCRIPTION,
 			canonicalUrl: getLocalizedSelfCanonicalUrl(
 				lang,
 				getCitySitemapBasePath({

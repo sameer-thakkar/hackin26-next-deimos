@@ -68,13 +68,23 @@ CollectionsSitemapPage.getInitialProps = async ({
 	});
 
 	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS_SITEMAP));
-
+	const getMetaTitle = () => {
+		return filter
+			? strings.formatString(
+					strings.COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE,
+					filterSlug.toUpperCase(),
+					page ?? '1',
+			  )
+			: strings.COLLECTIONS_SITEMAP_META_TITLE_BASE;
+	};
 	return {
 		location,
 		lang,
 		params: query,
 		urlParams,
 		helmetFunctions: {
+			title: getMetaTitle(),
+			metaDescription: strings.COLLECTIONS_SITEMAP_META_DESCRIPTION,
 			canonicalUrl: getLocalizedSelfCanonicalUrl(
 				lang,
 				getCollectionSitemapBasePath({

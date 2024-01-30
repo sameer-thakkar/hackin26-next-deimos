@@ -1003,6 +1003,17 @@ export const EN = {
 	CMN_CLOSE: 'Close',
 	PRODUCT_META_DESCRIPTION:
 		'Book your {0} {1} tickets now! Best prices and deals for {0}. Find more information, timings, reviews and photos here.',
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Top Things to do on Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Top Things to do on Headout | {0} | p{1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Discover and book the best things to do around the world on Headout. From iconic attractions to offbeat experiences, from bucket list items to the latest shows in town.',
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Top Cities to Visit in the World - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Top Cities to Visit in {0} - Headout - p{1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Check out our list of awesome cities to visit - from iconic landmarks to unforgettable experiences, these destinations are perfect for your next adventure.',
 	TICKETS: 'Tickets',
 	SEAT_SELECTION: 'Seat Selection',
 	TOURS: 'Tours',

@@ -994,6 +994,17 @@ export const NL = {
 	CMN_CLOSE: 'Sluit',
 	PRODUCT_META_DESCRIPTION:
 		"Reserveer nu je {0} {1} kaartjes! De beste prijzen en aanbiedingen voor {0}. Vind hier meer informatie, tijdstippen, recensies en foto's.",
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Topactiviteiten op Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Topactiviteiten op Headout | {0} | pg. {1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Ontdek en boek topactiviteiten wereldwijd op Headout. Van iconische trekpleisters tot unieke ervaringen, van items op je bucketlist tot de nieuwste shows in de stad.',
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Bezoek de mooiste steden ter wereld - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Topsteden in {0} – Headout – pg. {1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Hier vind je de beste steden die je zeker moet bezoeken. Je volgende avontuur vol iconische bezienswaardigheden en unieke ervaringen wacht op je.',
 	TICKETS: 'Kaartjes',
 	TOURS: 'Tours',
 	CATEGORIES: 'Categorieën',

@@ -1005,6 +1005,20 @@ export const PT = {
 	CMN_CLOSE: 'Fechar',
 	PRODUCT_META_DESCRIPTION:
 		'Compre seus ingressos para {0} {1} agora! Melhores ofertas e preços para {0}. Mais informações, horários, avaliações e fotos aqui.',
+
+	COLLECTIONS_SITEMAP_META_TITLE_BASE:
+		'As melhores coisas para fazer na Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'As melhores coisas para fazer na Headout | {0} | pág. {1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Descubra e reserve as melhores coisas para fazer em todo o mundo na Headout: de atrações populares e experiências fora do comum às últimas novidades e espetáculos.',
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'As melhores cidades do mundo - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'As principais cidades na {0} – Headout – pág. {1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Confira nossa lista de cidades incríveis para visitar. De pontos turísticos icônicos a experiências inesquecíveis, esses destinos são perfeitos para a sua próxima aventura.',
+
 	TICKETS: 'Ingressos',
 	TOURS: 'Tours',
 	CATEGORIES: 'Categorias',

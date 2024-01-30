@@ -1010,6 +1010,20 @@ export const DE = {
 
 	PRODUCT_META_DESCRIPTION:
 		'Buchen Sie jetzt Ihre {0} {1} Tickets! Die besten Preise und Angebote für {0}. Weitere Informationen, Zeiten, Bewertungen und Fotos finden Sie hier.',
+
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Top-Erlebnisse mit Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Top-Erlebnisse mit Headout | {0} | S. {1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Entdecken und buchen Sie Erlebnisse auf der ganzen Welt bei Headout. Von berühmten Wahrzeichen bis zu ausgefallenen Abenteuern, den neuesten Shows und Bucket List-Ideen.',
+
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Die schönsten Städte der Welt besuchen - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Top-Städte in {0} – Headout – S. {1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Hier finden Sie die besten Städte, die man unbedingt besuchen sollte. Ihr nächstes Abenteuer wartet mit ikonischen Sehenswürdigkeiten und einmaligen Erlebnissen.',
+
 	TICKETS: 'Tickets',
 	TOURS: 'Touren',
 	CATEGORIES: 'Kategorien',
