@@ -4,6 +4,7 @@ import type { PlyrEvent } from 'plyr';
 export interface IYoutubeVideoProps {
 	autoplay?: boolean;
 	videoUrl: string;
+	thumbnailUrl?: string;
 	isMobile?: boolean;
 	children?: ReactNode;
 	loop?: boolean;

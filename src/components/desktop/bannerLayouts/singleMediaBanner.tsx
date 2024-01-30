@@ -48,6 +48,7 @@ const SingleMediaBanner = ({
 			>
 				<YoutubeVideo
 					containerClass='banner-video'
+					thumbnailUrl={imageUpload?.url}
 					videoUrl={experienceVideo?.url!}
 				/>
 				<Image

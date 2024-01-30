@@ -13,6 +13,7 @@ import { StyledContainer, StyledVideoContainer } from './style';
 
 const YoutubeVideo = ({
 	videoUrl,
+	thumbnailUrl,
 	loop,
 	fullscreenOnPlay,
 	onStart,
@@ -84,6 +85,8 @@ const YoutubeVideo = ({
 		});
 
 		player.on('ready', event => {
+			if (thumbnailUrl) player.poster = thumbnailUrl;
+
 			onReady?.(event);
 		});
 
