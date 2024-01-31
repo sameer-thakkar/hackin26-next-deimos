@@ -1,7 +1,7 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
 
 import { getCommonTourUserFields } from 'Utils/bookingUtils';
-import { flatten, isEmptyString } from 'Utils/gen';
+import { checkIsCorrectNumType, flatten, isEmptyString } from 'Utils/gen';
 import {
 	checkEmail,
 	checkFullName,
@@ -73,7 +73,7 @@ const checkBookingEmail = (value?: string) => {
  * @param name the user field or just the name of the user field as an object
  * @returns {function} the validation function for that user field
  */
-export const getUserFieldValidationFunc = ({ name }: any) => {
+export const getUserFieldValidationFunc = ({ name, dataType, value }: any) => {
 	switch (name) {
 		case FIELD_NAME.NAME:
 			return checkFullName;
@@ -82,8 +82,14 @@ export const getUserFieldValidationFunc = ({ name }: any) => {
 		case FIELD_NAME.PHONE:
 			return checkPhoneNumberValidity;
 		case FIELD_NAME.WEIGHT:
+			if (value && (dataType === 'INT' || dataType === 'FLOAT'))
+				return (fieldValue: any) =>
+					checkIsCorrectNumType(fieldValue, dataType);
 			return isEmptyString;
 		default:
+			if (value && (dataType === 'INT' || dataType === 'FLOAT'))
+				return (fieldValue: any) =>
+					checkIsCorrectNumType(fieldValue, dataType);
 			return isEmptyString;
 	}
 };

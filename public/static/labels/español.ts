@@ -684,6 +684,7 @@ export const ES = {
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'¡Lo sentimos! la dirección de correo electrónico no coincide',
 	PMPCMN_PHONE_NO_ERROR: 'Por favor introduce un número de teléfono válido',
+	PMPCMN_NUMBER_ERROR: 'Introduce un valor numérico válido',
 	PMPCMN_FULL_NAME: 'Nombre completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',

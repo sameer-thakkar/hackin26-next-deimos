@@ -684,6 +684,22 @@ export function getRandomNumberBetween(from: number, to: number): number {
 	return result;
 }
 
+export const checkIsCorrectNumType = (
+	value: any,
+	dataType: 'INT' | 'FLOAT',
+) => {
+	if (value && (dataType === 'INT' || dataType === 'FLOAT') && isNaN(value)) {
+		return false;
+	} else if (
+		value &&
+		dataType === 'INT' &&
+		!isNaN(value) &&
+		!Number.isInteger(parseFloat(value))
+	)
+		return false;
+	return true;
+}
+
 export const isSubstring = (
 	str: string,
 	substr: string,

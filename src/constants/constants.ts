@@ -518,6 +518,7 @@ export const FIELD_NAME = {
 	PHONE: 'PHONE',
 	WEIGHT: 'WEIGHT',
 	CUSTOM: 'CUSTOM',
+	ADDRESS: 'ADDRESS',
 };
 
 export const COMMON_FIELD_NAME = {

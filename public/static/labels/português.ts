@@ -656,6 +656,7 @@ export const PT = {
 	PMPCMN_CONFIRM_EMAIL: 'Confirme o e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! E-mails inseridos não correspondem`,
 	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone celular válido',
+	PMPCMN_NUMBER_ERROR: 'Insira um número válido',
 	PMPCMN_FULL_NAME: 'Nome Completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Os detalhes do seu cartão estão protegidos com criptografia SSL de 2048 bits.',

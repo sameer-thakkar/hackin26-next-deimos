@@ -663,6 +663,7 @@ export const DE = {
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
 	PMPCMN_PHONE_NO_ERROR: 'Geben Sie eine gültige Handynummer an',
+	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
 	PMPCMN_FULL_NAME: 'Vollständiger Name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Ihre Kartendaten werden mit 2048-bit SSL-Verschlüsselung gesichert.',

@@ -660,6 +660,7 @@ export const EN = {
 	PMPCMN_CONFIRM_EMAIL: 'Confirm Email',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! the email IDs don't match`,
 	PMPCMN_PHONE_NO_ERROR: 'Add a valid mobile number',
+	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
 	PMPCMN_FULL_NAME: 'Full Name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Your card details are secured using 2048-bit SSL encryption.',

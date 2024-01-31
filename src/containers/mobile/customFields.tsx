@@ -40,6 +40,7 @@ import {
 	getUserFieldSubText,
 } from 'Utils/bookingUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
+import { checkIsCorrectNumType } from 'Utils/gen';
 import {
 	getBooking,
 	getCurrentCountryCode,
@@ -420,7 +421,11 @@ class CustomFields extends React.Component<any, any> {
 		}
 
 		const checkErrorMessage = (inputValue: any) => {
-			if (name !== FIELD_NAME.PHONE && name !== FIELD_NAME.CUSTOM) {
+			if (
+				name !== FIELD_NAME.PHONE &&
+				name !== FIELD_NAME.CUSTOM &&
+				name !== FIELD_NAME.ADDRESS
+			) {
 				return ((edited && inputValue && inputValue.length > 0) ||
 					forceValidate) &&
 					required &&
@@ -439,7 +444,14 @@ class CustomFields extends React.Component<any, any> {
 					!isValid
 					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
+			} else if (
+				inputValue &&
+				(dataType === 'INT' || dataType === 'FLOAT') &&
+				!checkIsCorrectNumType(inputValue, dataType)
+			) {
+				return strings.PMPCMN_NUMBER_ERROR;
 			}
+
 			return inputValue?.length < 1 && required && forceValidate
 				? `${displayName} is missing`
 				: null;

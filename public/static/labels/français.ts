@@ -670,6 +670,7 @@ export const FR = {
 	PMPCMN_CONFIRM_EMAIL: "Confirmer L'adresse E-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oups ! Les identifiants e-mail ne correspondent pas.`,
 	PMPCMN_PHONE_NO_ERROR: 'Ajouter un numéro de téléphone valide',
+	PMPCMN_NUMBER_ERROR: 'Ajouter un chiffre valide',
 	PMPCMN_FULL_NAME: 'Nom complet',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Les détails de votre carte sont sécurisés grâce à un cryptage SSL 2048 bits.',

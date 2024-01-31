@@ -644,6 +644,7 @@ export const NL = {
 	PMPCMN_CONFIRM_EMAIL: 'Bevestig Je Email',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
 	PMPCMN_PHONE_NO_ERROR: 'Voeg een geldig mobiel nummer toe',
+	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
 	PMPCMN_FULL_NAME: 'Volledige naam',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
