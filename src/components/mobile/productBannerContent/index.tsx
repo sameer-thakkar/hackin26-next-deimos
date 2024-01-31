@@ -110,7 +110,11 @@ const ProductBannerContent = ({
 							/>
 						</Conditional>
 
-						<span className='product-rating-value'>
+						<span
+							className={`product-rating-value ${
+								showRatings ? 'rating' : 'new'
+							}`}
+						>
 							{showRatings
 								? averageRating.toFixed(1)
 								: strings.CMN_NEW}

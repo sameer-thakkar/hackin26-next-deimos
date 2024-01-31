@@ -44,10 +44,17 @@ const ProductRating = styled.button`
 	align-items: center;
 
 	.product-rating-value {
-		margin-left: 0.4rem;
 		color: ${colors.CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		text-decoration: underline;
+
+		&.rating {
+			text-decoration: underline;
+			margin-left: 0.4rem;
+		}
+
+		&.new {
+			cursor: initial;
+		}
 	}
 
 	.product-rating-text {
@@ -74,6 +81,7 @@ type Props = {
 	reviewsDetails: {
 		ratingsCount: number;
 		averageRating: number;
+		showRatings?: boolean;
 	};
 	trackWidgetClick?: () => void;
 };
@@ -85,11 +93,12 @@ const ExperienceCategoryRating = ({
 	reviewsDetails,
 	trackWidgetClick,
 }: Props) => {
-	const { ratingsCount, averageRating } = reviewsDetails;
+	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
 	const formattedRatingsCount = ratingsCount
 		.toLocaleString()
 		.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 	const onRatingClick = useCallback(() => {
+		if (!showRatings) return;
 		trackWidgetClick?.();
 		const ratingSection = document.querySelector('#reviews-section');
 		if (ratingSection) {
@@ -123,7 +132,6 @@ const ExperienceCategoryRating = ({
 
 					{primarySubCategory?.displayName}
 				</LSpan>
-
 				<div className='dot-spacer' />
 			</Conditional>
 
@@ -131,7 +139,7 @@ const ExperienceCategoryRating = ({
 				onClick={onRatingClick}
 				aria-label='View product ratings'
 			>
-				<Conditional if={!!averageRating}>
+				<Conditional if={showRatings}>
 					<StarFullSvg
 						width={12}
 						height={12}
@@ -139,11 +147,15 @@ const ExperienceCategoryRating = ({
 					/>
 				</Conditional>
 
-				<span className='product-rating-value'>
-					{averageRating ? averageRating.toFixed(1) : strings.CMN_NEW}
+				<span
+					className={`product-rating-value ${
+						showRatings ? 'rating' : 'new'
+					}`}
+				>
+					{showRatings ? averageRating.toFixed(1) : strings.CMN_NEW}
 				</span>
 
-				<Conditional if={!!averageRating}>
+				<Conditional if={showRatings}>
 					<div className='product-rating-text'>
 						{`(${formattedRatingsCount})`}
 					</div>
