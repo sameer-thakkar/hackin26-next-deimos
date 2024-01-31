@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import { setCookie } from 'nookies';
 
 import { trackEvent } from 'Utils/analytics';
@@ -85,7 +86,13 @@ export const useLiveInventorySupport = ({
 
 				return shouldFetchInventoryFromDb;
 			} catch (e) {
-				// send log to sentry or coralogix
+				sendLogToSentry('live-inventory api exception', {
+					extra: {
+						url,
+						request,
+						error: e,
+					},
+				});
 			} finally {
 				updateLiveInventoryProgress(false);
 			}
