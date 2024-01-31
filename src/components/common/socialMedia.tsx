@@ -1,100 +1,62 @@
-import React from 'react';
+import * as React from 'react';
 import styled from 'styled-components';
 
-import { FbLogoSvg, InstagramLogoSvg, TwitterLogoSvg } from 'Assets/svg/social';
+import { tokens } from '@headout/aer';
 
-import colors from 'Static/typography/colors';
+import {
+	FbLogoFilledSvg,
+	InstagramLogoFilledSvg,
+	LinkedInLogoFilledSvg,
+	PinterestLogoFilledSvg,
+	XLogoFilledSvg,
+	YoutubeLogoFilledSvg,
+} from 'Assets/svg/social';
 
-const SocialMediaList = styled.ul`
-	display: flex;
-`;
-
-const SocialMediaItem = styled.li<{
+const Row = styled.ul<{
 	isDarkBg: boolean;
 }>`
-	svg {
+	display: flex;
+	justify-content: flex-start;
+	gap: 0.3rem;
+	align-items: center;
+`;
+
+const RowItem = styled.li<{
+	isDarkBg: boolean;
+}>`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+
+	& > svg {
 		fill: ${({ isDarkBg }) =>
-			isDarkBg ? colors.GREY_DS.G8 : colors.CHARCOAL};
-		height: 1.25em;
-		width: 1.25em;
-		margin: 0;
-	}
-
-	margin-right: 1.5em;
-	margin-left: 0;
-
-	@media screen and (min-width: 700px) {
-		margin-right: 0;
-		margin-left: 1.6em;
-	}
-
-	&:focus-within {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-		outline-offset: 0.2rem;
-		border-radius: 0.4rem;
-
-		& > a:focus-visible {
-			box-shadow: none;
-		}
+			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G3};
 	}
 `;
 
-const socialMediaLinks = [
-	{
-		title: 'Facebook',
-		logo: (
-			<FbLogoSvg
-				className='facebook-logo'
-				role='img'
-				aria-label='Navigate to Headout on Facebook'
-				focusable='false'
-			/>
-		),
-		href: 'https://www.facebook.com/headoutapp',
-	},
-	{
-		title: 'Twitter',
-		logo: (
-			<TwitterLogoSvg
-				className='twitter-logo'
-				role='img'
-				aria-label='Navigate to Headout on Twitter'
-				focusable='false'
-			/>
-		),
-		href: 'https://twitter.com/headout',
-		label: "Navigate to Headout's Twitter",
-	},
-	{
-		title: 'Instagram',
-		logo: (
-			<InstagramLogoSvg
-				className='instagram-logo'
-				role='img'
-				aria-label='Navigate to Headout on Instagram'
-				focusable='false'
-			/>
-		),
-		href: 'https://www.instagram.com/headout',
-		label: "Navigate to Headout's Instagram",
-	},
-];
+const SocialMedia = ({ isDarkBg = false }: { isDarkBg?: boolean }) => {
+	const socialIcons = [
+		<PinterestLogoFilledSvg key={'pinterest'} />,
+		<LinkedInLogoFilledSvg key={'linkedin'} />,
+		<YoutubeLogoFilledSvg key={'youtube'} />,
+		<FbLogoFilledSvg key={'facebook'} />,
+		<XLogoFilledSvg key={'twitter'} />,
+		<InstagramLogoFilledSvg key={'instagram'} />,
+	];
 
-const SocialMedia = ({ isDarkBg = false }: { isDarkBg?: boolean }) => (
-	<SocialMediaList>
-		{socialMediaLinks.map((social, index) => (
-			<SocialMediaItem isDarkBg={isDarkBg} key={index}>
-				<a
-					href={social.href}
-					rel='noopener noreferrer'
-					target='_blank'
-					title={`Headout - ${social.title}`}
-				>
-					{social.logo}
-				</a>
-			</SocialMediaItem>
-		))}
-	</SocialMediaList>
-);
+	return (
+		<Row isDarkBg={isDarkBg}>
+			{socialIcons.map(icon => {
+				return (
+					<RowItem key={icon.key} isDarkBg={isDarkBg}>
+						{icon}
+					</RowItem>
+				);
+			})}
+		</Row>
+	);
+};
 
 export default SocialMedia;

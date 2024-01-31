@@ -1694,6 +1694,7 @@ export const PL = {
 	STEP: 'Krok',
 	NUMERIC_ONE: '1',
 	DOWNLOAD_HEADOUT_APP: 'Pobierz aplikację Headout na swój telefon komórkowy',
+	DOWNLOAD_HEADOUT: 'Pobierz aplikację Headout',
 	NUMERIC_TWO: '2',
 	TAP_ON_ACCOUNT_ICON: 'Stuknij ikonę konta na pasku nawigacyjnym',
 	NUMERIC_THREE: '3',

@@ -317,6 +317,7 @@ export const CashWings = ({
 		})}
 		width={width || staticWings ? 3 : 2}
 		height={height || staticWings ? 3 : 2}
+		alt='Cash Icon'
 	/>
 );
 

@@ -6,14 +6,17 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel, tokens } from '@headout/aer';
 
+import AcceptedMethods from 'Containers/common/acceptedPayments';
 import Logo from 'Containers/common/logo';
 
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getLiveChatUrlViaGroup } from 'Utils/chatUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -35,10 +38,13 @@ import {
 import {
 	AFFILIATES_PORTAL_LINK,
 	BLOG_LINK,
-	COMPANY_BLOG_LINK,
+	CONTACT_ICONS,
+	DOWNLOAD_APP_QR,
+	DOWNLOAD_APP_QR_DIM,
+	FOOTER_CONTACT_ICON_DIM,
+	HEADOUT_SUPPORT_LINE,
 	HUB_LINK,
 	INFLUENCER_PROGRAM_LINK,
-	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -46,23 +52,31 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const breakpoint = 700;
+const breakpoint = 750;
+const url = getLiveChatUrlViaGroup(15);
 
 const FooterHeading = styled(LH2)`
-	margin-bottom: 1.6rem;
-	${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
-	color: ${tokens.colors.GRAY.G2};
-`;
+	position: relative;
+	margin-bottom: 1rem;
+	text-transform: uppercase;
+	padding-bottom: 0.5rem;
 
-const FooterColumn = styled.div`
-	@media (max-width: ${breakpoint}px) {
-		margin-bottom: 4rem;
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		height: 0.0625rem;
+		width: 7.5rem;
+		background: linear-gradient(90deg, #666 0%, rgba(255, 255, 255, 0));
+	}
+
+	&& > span {
+		${() => getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)}
+		color: ${tokens.colors.GRAY.G2};
 	}
 `;
-
-const FooterListItem = styled.li`
-	display: flex;
-
+const FooterBlock = styled.div`
 	&& > a {
 		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
@@ -73,39 +87,70 @@ const FooterListItem = styled.li`
 			color: ${tokens.colors.BRAND_COLORS.PURPS};
 		}
 	}
+
+	@media (max-width: ${breakpoint}px) {
+		margin-bottom: 4.6rem;
+	}
+`;
+
+const FooterListItem = styled.li`
+	display: flex;
+
+	&& > a {
+		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+		color: ${tokens.colors.GRAY.G3};
+		margin-bottom: 1.2rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+
+		&:hover {
+			color: ${tokens.colors.BRAND_COLORS.PURPS};
+		}
+	}
 `;
 
 const FooterBottom = styled.div<{
 	isDarkBg: boolean;
 }>`
-	@media (min-width: 700px) {
-		width: 100%;
-		grid-row: 2;
+	display: flex;
+	width: 100%;
+	padding: 1.5rem;
+
+	@media (min-width: ${breakpoint}px) {
 		border-top: ${({ isDarkBg }) =>
 			isDarkBg ? 'none' : `1px solid ${tokens.colors.GRAY.G6}`};
 		grid-column: 1 / span all;
-		padding: ${({ isDarkBg }) => (isDarkBg ? 0 : '1.6em 0')};
+		max-width: 124.8rem;
 		display: flex;
 		justify-content: space-between;
-		margin-top: ${({ isDarkBg }) => (isDarkBg ? 0 : '6.4em')};
+		margin-top: 0em;
+
+		.social-media-links {
+			svg {
+				margin-right: 0;
+				margin-left: 1.6rem;
+			}
+		}
 	}
 
 	@media (max-width: ${breakpoint}px) {
 		grid-area: bottom;
+		padding: 0 2.4rem 6rem;
 		display: flex;
 		flex-direction: column-reverse;
-		padding: ${({ isDarkBg }) => (isDarkBg ? 0 : '3rem 0 1rem')};
 	}
 `;
 
 const FooterBottomLinks = styled.div<{
 	isDarkBg: boolean;
 }>`
+	display: flex;
 	&& > a,
-	&& > div {
+	&& > span {
 		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 		color: ${({ isDarkBg }) =>
-			isDarkBg ? colors.GREY_DS.G8 : tokens.colors.GRAY.G2};
+			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G2};
 	}
 
 	&& > a {
@@ -115,90 +160,30 @@ const FooterBottomLinks = styled.div<{
 	}
 
 	@media (min-width: ${breakpoint}px) {
-		display: grid;
-		grid-auto-flow: column;
+		display: flex;
+		grid-auto-flow: row;
 		column-gap: 1.6em;
+		justify-content: space-between;
+		flex-direction: row-reverse;
 	}
 
 	@media (max-width: ${breakpoint}px) {
-		margin-top: 2em;
+		border-top: 0.063rem solid ${tokens.colors.GRAY.G6};
+		padding-top: 2rem;
+		margin-top: 2rem;
 		display: flex;
 		flex-wrap: wrap;
 
-		a,
-		div {
-			margin-right: 1em;
-			margin-bottom: 1em;
-		}
-	}
-`;
-
-const Branding = styled.div`
-	.logo-wrapper {
-		display: flex;
-		justify-content: center;
-		flex-direction: column;
-
-		@media (min-width: ${breakpoint}px) {
-			margin-right: 4em;
-		}
-
-		@media (max-width: ${breakpoint}px) {
-			grid-area: logo;
-			margin-bottom: 4rem;
-		}
-
-		.main-logo-wrapper {
-			height: 1.6em;
-
-			img:not(.whitelabel-logo) {
-				height: 100%;
-			}
-		}
-	}
-
-	// desktop
-	@media (min-width: ${breakpoint}px) {
-		max-width: 36em;
-	}
-
-	// mobile
-	@media (max-width: ${breakpoint}px) {
-		display: contents;
-
-		.headout-description {
+		.dot-1 {
 			display: none;
 		}
 
-		.made-with-love {
-			grid-area: love;
-			padding-top: 3rem;
-			border-top: 1px solid ${tokens.colors.GRAY.G6};
+		a,
+		span {
+			margin-right: 1rem;
+			margin-bottom: 1rem;
 		}
 	}
-`;
-
-const BrandingPara = styled.div`
-	padding-top: 1.6em;
-
-	&& > span {
-		${() => getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
-		color: ${tokens.colors.GRAY.G3};
-	}
-`;
-
-const AddressContainer = styled.div`
-	margin-top: 4.8em;
-
-	@media (max-width: ${breakpoint}px) {
-		grid-area: address;
-	}
-`;
-
-const AddressBlock = styled.div`
-	${() => getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-	color: ${tokens.colors.GRAY.G3};
-	margin-bottom: 0.8em;
 `;
 
 const FooterWrapper = styled.footer<{
@@ -210,49 +195,113 @@ const FooterWrapper = styled.footer<{
 		}`};
 	background: ${({ isDarkBg }) =>
 		isDarkBg ? colors.DARK_PURPLE : 'transparent'};
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	justify-items: flex-start;
+	align-items: center;
 `;
 
-const FooterBody = styled.div<{
-	isDarkBg: boolean;
-}>`
+const StoreLinks = styled.div`
+	display: flex;
+	padding: 8px 16px 8px 8px;
+	align-items: center;
+	gap: 1.4rem;
+	border-radius: 12px;
+	border: 1px solid ${tokens.colors.GRAY.G6};
+	background: ${tokens.colors.GRAY.G8};
+	${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+`;
+
+const FooterHeader = styled.div`
+	display: grid;
+	margin: auto;
+	width: 100%;
+
+	@media (min-width: ${breakpoint}px) {
+		max-width: 124.8rem;
+		justify-items: flex-start;
+		padding: 6.4rem 2.4rem 4rem;
+	}
+
+	@media (max-width: ${breakpoint}px) {
+		padding: 4.6rem 2.4rem;
+		justify-items: flex-start;
+	}
+
+	&& > logo {
+		align-self: start;
+		justify-self: start;
+	}
+`;
+
+const FooterContent = styled.div`
+	display: grid;
+	margin: auto;
+	grid-auto-rows: auto;
+	padding: 0rem 2.4rem;
+	width: 100%;
+
 	a {
 		text-decoration: none;
 		color: ${tokens.colors.GRAY.G3};
 		transition: color 0.2s ease;
-
 		&:hover {
 			color: ${tokens.colors.BRAND_COLORS.PURPS};
 		}
 	}
 
-	display: grid;
-	margin: auto;
-
-	// desktop
 	@media (min-width: ${breakpoint}px) {
-		width: 120em;
-		padding: ${({ isDarkBg }) =>
-			isDarkBg ? '2.4rem 1em 2.4rem 1em' : '6.4rem 1em 1em 1em'};
-		grid-template-columns: 2fr 1fr 1fr 1fr;
+		grid-template-columns: repeat(4, 1fr);
+		grid-template-rows: auto 4.4rem;
+		grid-template-areas:
+			'help-1 cities-2 company-3 partner-4'
+			'downloads-5 hide-6 hide-7 payments-8';
+		column-gap: 8rem;
+		max-width: 124.8rem;
 		justify-items: flex-start;
-		column-gap: 4em;
+	}
+	@media (max-width: ${breakpoint}px) {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: auto auto auto auto;
+		grid-template-areas:
+			'help-1 help-1'
+			'cities-2 company-3'
+			'partner-4 partner-4'
+			'payments-8 payments-8';
+		column-gap: 2.5rem;
 	}
 
-	// mobile
-	@media (max-width: ${breakpoint}px) {
-		grid-template-areas: 'logo logo' 'cities about' 'partner partner' 'love love' 'address address' 'bottom bottom';
-		padding: 4rem 1.75em 10rem 3rem;
-
-		.footer-cities {
-			grid-area: cities;
+	.help-1 {
+		grid-area: help-1;
+	}
+	.downloads-5 {
+		grid-area: downloads-5;
+		@media (min-width: ${breakpoint}px) {
+			transform: translateY(-11.4rem);
+			width: 240px;
 		}
-
-		.footer-about {
-			grid-area: about;
+		@media (max-width: ${breakpoint}px) {
+			transform: translateY(0rem);
+			display: none;
 		}
-
-		.footer-partner {
-			grid-area: partner;
+	}
+	.cities-2 {
+		grid-area: cities-2;
+	}
+	.company-3 {
+		grid-area: company-3;
+	}
+	.partner-4 {
+		grid-area: partner-4;
+	}
+	.payments-8 {
+		grid-area: payments-8;
+		@media (min-width: ${breakpoint}px) {
+			transform: translateY(-12rem);
+		}
+		@media (max-width: ${breakpoint}px) {
+			transform: translateY(0rem);
 		}
 	}
 `;
@@ -275,6 +324,7 @@ type FooterLink = {
 	prefetch?: boolean;
 	rel?: string;
 	as?: string;
+	icon?: string;
 };
 
 const FooterElements = (props: FooterElementsProps) => {
@@ -290,7 +340,6 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
 	const isEnglish = languageCode === 'en';
 	const isAppTicketsPage = doesCurrentRouteIncludeString('/apps', location);
-
 	const hideFooterLists = !isAppTicketsPage;
 
 	const getShowMoreText = () => {
@@ -323,6 +372,7 @@ const FooterElements = (props: FooterElementsProps) => {
 			'bilink-generator',
 			location,
 		);
+		// CHECK ITS USAGE
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'confirmation',
 			location,
@@ -348,6 +398,35 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	if (shouldHideFooter()) return null;
 
+	const contactLinks: FooterLink[] = [
+		{
+			label: strings.FT_HELP_CENTER,
+			href: `${
+				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
+			}/help/`,
+			rel: 'noreferrer noopener',
+			icon: CONTACT_ICONS.HELP,
+		},
+		{
+			label: strings.FT_CHAT,
+			href: url,
+			rel: 'noreferrer noopener',
+			icon: CONTACT_ICONS.MESSAGE,
+		},
+		{
+			label: strings.FT_CALL,
+			href: `tel:${HEADOUT_SUPPORT_LINE}`,
+			rel: 'noreferrer noopener',
+			icon: CONTACT_ICONS.PHONE,
+		},
+		{
+			label: strings.FT_SUPPORT_MAIL,
+			href: 'mailto:support@headout.com',
+			rel: 'noreferrer noopener',
+			icon: CONTACT_ICONS.EMAIL,
+		},
+	];
+
 	const headoutLinks: FooterLink[] = [
 		{
 			label: strings.FT_ABOUT_US,
@@ -356,32 +435,24 @@ const FooterElements = (props: FooterElementsProps) => {
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.HELP,
-			href: `${
-				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
-			}/help/`,
-			rel: 'noreferrer noopener',
-		},
-		{
 			label: strings.FT_CAREERS,
 			href: '/careers/',
 			prefetch: false,
 		},
 		{
-			label: strings.FT_BLOG,
-			href: BLOG_LINK,
-			prefetch: false,
+			label: strings.FT_PRESS_MEDIA,
+			href: '/press/',
 			rel: 'noreferrer noopener',
 		},
 		{
 			label: strings.FT_COMPANY_BLOG,
-			href: COMPANY_BLOG_LINK,
+			href: '/newsroom/',
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.CREATOR_PARTNERSHIPS,
-			href: INFLUENCER_PROGRAM_LINK,
+			label: strings.FT_TRAVEL_BLOG,
+			href: BLOG_LINK,
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
@@ -389,11 +460,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const partnerLinks: FooterLink[] = [
 		{
-			label: strings.FT_JOIN_HEADOUT,
-			href: JOIN_HEADOUT_LINK,
-		},
-		{
-			label: strings.FT_HUB,
+			label: strings.FT_HUB_SUPPLY,
 			href: HUB_LINK,
 		},
 		{
@@ -401,52 +468,76 @@ const FooterElements = (props: FooterElementsProps) => {
 			href: AFFILIATES_PORTAL_LINK,
 		},
 		{
-			as: `${
-				!isEnglish ? `/${languageCode}` : ''
-			}/student-and-graduate-discount/`,
-			href: `${
-				!isEnglish ? `/[lang]` : ''
-			}/student-and-graduate-discount/`,
-			label: strings.FT_STUDENT_GRADUATE_DISCOUNT,
+			label: strings.CREATOR_PARTNERSHIPS,
+			href: INFLUENCER_PROGRAM_LINK,
 		},
 	];
 
 	return (
 		<FooterWrapper isDarkBg={isAppTicketsPage}>
-			<FooterBody isDarkBg={isAppTicketsPage}>
-				<Conditional if={hideFooterLists}>
-					<Branding>
-						{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
-						<Logo
-							clickUrl={
-								getWhitelistedCategoryUrl({ host }) ||
-								landingUrl ||
-								'/'
-							}
-							whitewash={false}
-						/>
-						<BrandingPara className='headout-description'>
-							<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
-						</BrandingPara>
-						<BrandingPara className='made-with-love'>
-							<LSpan>
-								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}
-							</LSpan>
-						</BrandingPara>
+			<Conditional if={hideFooterLists}>
+				<FooterHeader>
+					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
+					<Logo
+						clickUrl={
+							getWhitelistedCategoryUrl({ host }) ||
+							landingUrl ||
+							'/'
+						}
+						whitewash={false}
+					/>
+				</FooterHeader>
 
-						<AddressContainer>
-							<AddressBlock>
-								Headout Inc.
-								<br />
-								82 Nassau St #60351 New York, NY 10038
-							</AddressBlock>
-						</AddressContainer>
-					</Branding>
+				<FooterContent>
+					<FooterBlock className='help-1'>
+						<FooterHeading>
+							<LSpan>
+								{strings.STICKY_FOOTER.HEADING.GETHELP}
+							</LSpan>
+						</FooterHeading>
+						<ul>
+							{contactLinks.map((link, index) => (
+								<FooterListItem key={index}>
+									<Link
+										prefetch={false}
+										href={link.href}
+										as={link.as}
+									>
+										<a
+											rel='noreferrer noopener'
+											target='_blank'
+										>
+											<Image
+												src={link.icon!}
+												width={FOOTER_CONTACT_ICON_DIM}
+												height={FOOTER_CONTACT_ICON_DIM}
+												alt=''
+											/>{' '}
+											{link.label}
+										</a>
+									</Link>
+								</FooterListItem>
+							))}
+						</ul>
+					</FooterBlock>
+					<FooterBlock className='downloads-5'>
+						<StoreLinks>
+							<Image
+								src={DOWNLOAD_APP_QR}
+								width={DOWNLOAD_APP_QR_DIM}
+								height={DOWNLOAD_APP_QR_DIM}
+								alt={strings.SCAN_CODES}
+							/>{' '}
+							<LSpan>{strings.DOWNLOAD_HEADOUT}</LSpan>
+						</StoreLinks>
+					</FooterBlock>
 
 					<Conditional if={showCitiesList}>
-						<FooterColumn className='footer-cities'>
+						<FooterBlock className='cities-2'>
 							<FooterHeading>
-								{strings.STICKY_FOOTER.HEADING.CITIES}
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.CITIES}
+								</LSpan>
 							</FooterHeading>
 							<ul>
 								{TOP_PERFORMING_CITIES.map((item, index) => {
@@ -496,65 +587,102 @@ const FooterElements = (props: FooterElementsProps) => {
 									</Link>
 								</FooterListItem>
 							</ul>
-						</FooterColumn>
+						</FooterBlock>
 					</Conditional>
-					<FooterColumn className='footer-about'>
+
+					<FooterBlock className='company-3'>
 						<FooterHeading>
-							<LSpan>{strings.CMN_HEADOUT}</LSpan>
+							<LSpan>
+								{strings.STICKY_FOOTER.HEADING.COMPANY}
+							</LSpan>
 						</FooterHeading>
-						{headoutLinks.map((link, index) => (
-							<FooterListItem key={index}>
-								<Link prefetch={link.prefetch} href={link.href}>
-									<a rel={link.rel} target='_blank'>
-										{link.label}
-									</a>
-								</Link>
-							</FooterListItem>
-						))}
-					</FooterColumn>
-					<FooterColumn className='footer-partner'>
+						<ul>
+							{headoutLinks.map((link, index) => (
+								<FooterListItem key={index}>
+									<Link
+										prefetch={false}
+										href={link.href}
+										as={link.as}
+									>
+										<a
+											rel='noreferrer noopener'
+											target='_blank'
+										>
+											{link.label}
+										</a>
+									</Link>
+								</FooterListItem>
+							))}
+						</ul>
+					</FooterBlock>
+
+					<FooterBlock className='partner-4'>
 						<FooterHeading>
 							<LSpan>{strings.CMN_PARTNERS}</LSpan>
 						</FooterHeading>
-						{partnerLinks.map((link, index) => (
-							<FooterListItem key={index}>
-								<Link
-									prefetch={false}
-									href={link.href}
-									as={link.as}
-								>
-									<a
-										rel='noreferrer noopener'
-										target='_blank'
+						<ul>
+							{partnerLinks.map((link, index) => (
+								<FooterListItem key={index}>
+									<Link
+										prefetch={false}
+										href={link.href}
+										as={link.as}
 									>
-										{link.label}
-									</a>
-								</Link>
-							</FooterListItem>
-						))}
-					</FooterColumn>
-				</Conditional>
-				<FooterBottom isDarkBg={isAppTicketsPage}>
-					<FooterBottomLinks isDarkBg={isAppTicketsPage}>
-						<div>© Headout Inc</div>
-						<Link href={'/privacy-policy'} as={'/privacy-policy'}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_PRIVACY_POLICY}
-							</a>
-						</Link>
-						<Link
-							prefetch={false}
-							href={'/terms-of-use'}
-							as={'/terms-of-use'}
-						>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_TERMS_USE}
-							</a>
-						</Link>
-					</FooterBottomLinks>
-					<SocialMedia isDarkBg={isAppTicketsPage} />
-				</FooterBottom>
-			</FooterBody>
+										<a
+											rel='noreferrer noopener'
+											target='_blank'
+										>
+											{link.label}
+										</a>
+									</Link>
+								</FooterListItem>
+							))}
+						</ul>
+					</FooterBlock>
+					<FooterBlock className='payments-8'>
+						<FooterHeading>
+							<LSpan>
+								{
+									strings.STICKY_FOOTER.HEADING
+										.ACCEPTED_PAYMENTS
+								}
+							</LSpan>
+						</FooterHeading>
+						<AcceptedMethods />
+					</FooterBlock>
+				</FooterContent>
+			</Conditional>
+			<FooterBottom isDarkBg={isAppTicketsPage}>
+				<FooterBottomLinks
+					isDarkBg={isAppTicketsPage}
+					className='FooterBottomLinks'
+				>
+					<Link
+						prefetch={false}
+						href={'/terms-of-use'}
+						as={'/terms-of-use'}
+					>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_TERMS_USE}
+						</a>
+					</Link>
+					<span className='dot-2' aria-hidden='true'>
+						•
+					</span>
+					<Link href={'/privacy-policy'} as={'/privacy-policy'}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_PRIVACY_POLICY}
+						</a>
+					</Link>
+					<span className='dot-1' aria-hidden='true'>
+						•
+					</span>
+					<span>
+						© Headout Inc, 82 Nassau St #60351 New York, NY 10038
+					</span>
+				</FooterBottomLinks>
+				<SocialMedia isDarkBg={isAppTicketsPage} />
+			</FooterBottom>
 		</FooterWrapper>
 	);
 };

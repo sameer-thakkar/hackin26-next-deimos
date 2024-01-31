@@ -306,7 +306,7 @@ export const FINGERPRINT_PUBLIC_API_KEY = 'FKrnFQBPaWEB22nmjlmq';
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
 export const OPENGRAPH_VIDEO_URL =
-	'https://cdn-imgix-open.headout.com/V2+Headout+GIF+with+Logo.mp4';
+	'https://cdn-imgix-open.headout.com/opengraph/headout.mp4';
 
 export const BANNER_HOMEPAGE = {
 	imageUrl:
@@ -1121,6 +1121,34 @@ export const APP_VENDOR_ICONS = {
 	APPSTORE:
 		'https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg',
 };
+
+export const CONTACT_ICONS = {
+	EMAIL: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Mail.svg',
+	PHONE: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Phone.svg',
+	HELP: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Help.svg',
+	MESSAGE:
+		'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Message.svg',
+};
+
+export const PAYMENT_CARD_ICONS = {
+	APPLEPAY:
+		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/ApplePay.svg',
+	GPAY: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/GPay.svg',
+	VISA: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/Visa.svg',
+	MASTERCARD:
+		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MasterCard.svg',
+	MAESTROCARD:
+		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MaestroCard.svg',
+	IDEAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/IDealCard.svg',
+	DISCOVER:
+		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DiscoverCard.svg',
+	DINERS: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DinerClub.svg',
+
+	AMEX: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/AmexCard.svg',
+};
+
+export const DOWNLOAD_APP_QR =
+	'https://cdn-imgix-open.headout.com/headout-connect/app_download.svg';
 
 export const NON_BOOKING_FLOW_REGEX = /^((?!book|confirmation).)*$/;
 
@@ -2164,7 +2192,7 @@ export const F1_EXPERIENCE_DATE_MAP = {
 	'21071': '2023-09-01',
 	'23520': '2023-07-30',
 };
-
+export const UAE_COUNTRY_CODE = 'ae';
 export const COLLECTIONS_LIMIT = {
 	PLACES_TO_VISIT: 100,
 	GLOBAL_HOMEPAGE: 30,
@@ -2577,3 +2605,8 @@ export enum broadwaySectionNames {
 }
 
 export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
+
+export const APP_VENDOR_IMAGE_HEIGHT = 45;
+export const APP_VENDOR_IMAGE_WIDTH = 140;
+export const FOOTER_CONTACT_ICON_DIM = 12;
+export const DOWNLOAD_APP_QR_DIM = 84;

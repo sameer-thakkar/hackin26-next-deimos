@@ -64,6 +64,7 @@ export const FR = {
 	FROM_TO_TIME: 'De {0} à {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
+
 	STICKY_FOOTER: {
 		HEADING: {
 			PROFILE: 'Profil',
@@ -74,6 +75,10 @@ export const FR = {
 			HELP: 'Aide',
 			MORE: 'Plus',
 			ACCOUNT: 'Compte',
+			CATEGORIES: 'Catégories',
+			GETHELP: "Obtenir de l'aide 24/7",
+			COMPANY: 'Entreprise',
+			ACCEPTED_PAYMENTS: 'Moyens de paiement',
 		},
 	},
 	CFP_OUR_COLLECTIONS: 'Nos collections',
@@ -956,19 +961,32 @@ export const FR = {
 	FT_HEADOUT_EXPERIENCE:
 		"Headout façonne notre manière de découvrir nos villes à l'avenir.",
 	FT_CONTACT_EMAIL: "N'hésitez pas à nous contacter par e-mail. ",
-	FT_CAREERS: 'Carrières',
+	// FT_CAREERS: 'Carrières',
 	FT_PRIVACY_POLICY: 'Politique de confidentialité',
 	FT_TERMS_USE: "Conditions d'utilisation",
 	FT_HUB: 'Hub pour partenaires',
 	FT_JOIN_HEADOUT: 'Rejoindre Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Fait avec ❤️\u00A0à travers le 🌎',
-	FT_ABOUT_US: 'Qui sommes-nous ?',
+	// FT_ABOUT_US: 'Qui sommes-nous ?',
 	FT_BLOG: 'Blog de voyage',
-	FT_COMPANY_BLOG: 'Notre blog',
-	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
-	FT_AFFILIATES_PORTAL: 'Espace affiliés',
+	// FT_COMPANY_BLOG: 'Notre blog',
 	FT_SP_SUPPORT: 'Espace fournisseurs',
 	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
+	/* Section-1 */
+	FT_HELP_CENTER: 'Assistance',
+	FT_CHAT: 'Chattez avec nous',
+	FT_CALL: 'Appelez le +13478970100',
+	FT_SUPPORT_MAIL: 'support@headout.com',
+	/* Section-3 */
+	FT_ABOUT_US: 'À propos',
+	FT_CAREERS: 'Carrières',
+	FT_PRESS_MEDIA: 'Presse',
+	FT_COMPANY_BLOG: 'Blog',
+	FT_TRAVEL_BLOG: 'Blog de voyage',
+	/* Section-4 */
+	FT_HUB_SUPPLY: "Hub | Partenaire d'approvisionnement",
+	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
+	FT_AFFILIATES_PORTAL: 'Espace affiliés',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: "Nous n'avons rien à vous proposer ici.",
@@ -1812,6 +1830,7 @@ export const FR = {
 	STEP: 'Étape',
 	NUMERIC_ONE: '1',
 	DOWNLOAD_HEADOUT_APP: `Téléchargez l'application Headout sur votre téléphone portable.`,
+	DOWNLOAD_HEADOUT: `Téléchargez l'application Headout`,
 	NUMERIC_TWO: '2',
 	TAP_ON_ACCOUNT_ICON: `Tapez sur l'icône du compte dans la barre de navigation.`,
 	NUMERIC_THREE: '3',

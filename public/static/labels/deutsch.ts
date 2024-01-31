@@ -68,12 +68,16 @@ export const DE = {
 		HEADING: {
 			PROFILE: 'Profil',
 			CITIES: 'Städte',
-			EXPLORE: 'entdecken',
-			COLLECTIONS: 'Kategorien',
-			SEARCH: 'Suchen',
+			EXPLORE: 'Entdecken',
+			COLLECTIONS: 'Kollektionen',
+			SEARCH: 'Suche',
 			HELP: 'Hilfe',
 			MORE: 'Mehr',
 			ACCOUNT: 'Konto',
+			CATEGORIES: 'Kategorien',
+			GETHELP: 'Support',
+			COMPANY: 'Unternehmen',
+			ACCEPTED_PAYMENTS: 'Zahlungsoptionen',
 		},
 	},
 	CFP_OUR_COLLECTIONS: 'Unsere Kategorien',
@@ -943,19 +947,30 @@ export const DE = {
 	/* ************** Footer ******************* */
 	FT_HEADOUT_EXPERIENCE: 'Mit Headout erleben wir unsere Städte neu.',
 	FT_CONTACT_EMAIL: 'Gern können Sie uns per E-Mail kontaktieren:',
-	FT_CAREERS: 'Karriere',
 	FT_PRIVACY_POLICY: 'Datenschutzrichtlinie',
 	FT_TERMS_USE: 'Nutzungsbedingungen',
 	FT_HUB: 'Partner Hub',
 	FT_JOIN_HEADOUT: 'Zusammenarbeit',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Mit ❤️\u00A0auf der ganzen 🌎',
-	FT_ABOUT_US: 'Über uns',
 	FT_BLOG: 'Reiseblog',
-	FT_COMPANY_BLOG: 'Unternehmensblog',
-	CREATOR_PARTNERSHIPS: 'Influencer Kooperation',
-	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Partner Support',
 	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
+	/* Section-1 */
+	FT_HELP_CENTER: 'Hilfeseite',
+	FT_CHAT: 'Live-Chat',
+	FT_CALL: '+1 3478 9701 00',
+	FT_SUPPORT_MAIL: 'support@headout.com',
+
+	/* Section-3 */
+	FT_ABOUT_US: 'Über uns',
+	FT_CAREERS: 'Karriere',
+	FT_PRESS_MEDIA: 'Presse und Medien',
+	FT_COMPANY_BLOG: 'Blog',
+	FT_TRAVEL_BLOG: 'Reiseblog',
+	/* Section-4 */
+	FT_HUB_SUPPLY: 'Hub/Partner',
+	CREATOR_PARTNERSHIPS: 'Influencer Kooperation',
+	FT_AFFILIATES_PORTAL: 'Affiliates',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Zur Startseite',
@@ -1786,6 +1801,7 @@ export const DE = {
 	STEP: 'Schritt',
 	NUMERIC_ONE: '1',
 	DOWNLOAD_HEADOUT_APP: 'Die Headout App aufs Smartphone herunterladen',
+	DOWNLOAD_HEADOUT: 'Laden Sie die Headout-App herunter',
 	NUMERIC_TWO: '2',
 	TAP_ON_ACCOUNT_ICON:
 		'In der Navigationsleiste auf das Account-Symbol tippen',

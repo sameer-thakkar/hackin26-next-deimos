@@ -75,6 +75,10 @@ export const ES = {
 			HELP: 'Ayuda',
 			MORE: 'Más',
 			ACCOUNT: 'Cuenta',
+			CATEGORIES: 'Categorías',
+			GETHELP: 'Atención 24/7',
+			COMPANY: 'Empresa',
+			ACCEPTED_PAYMENTS: 'Métodos de pago',
 		},
 	},
 
@@ -968,19 +972,32 @@ export const ES = {
 	FT_HEADOUT_EXPERIENCE:
 		'Headout está construyendo una nueva forma de descubrir las ciudades.',
 	FT_CONTACT_EMAIL: 'No dudes en ponerte en contacto vía correo electrónico',
-	FT_CAREERS: 'Trabaja con Nosotros',
 	FT_PRIVACY_POLICY: 'Políticas de Privacidad',
 	FT_TERMS_USE: 'Términos de Uso',
 	FT_HUB: 'Hub para socios proveedores',
 	FT_JOIN_HEADOUT: 'Regístrate en Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️\u00A0desde todo el 🌎',
-	FT_ABOUT_US: 'Conócenos',
 	FT_BLOG: 'Blog de viajes',
-	FT_COMPANY_BLOG: 'Blog de empresa',
-	CREATOR_PARTNERSHIPS: 'Colaboración con influencers',
-	FT_AFFILIATES_PORTAL: 'Portal de afiliados',
 	FT_SP_SUPPORT: 'Soporte a colaboradores',
 	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
+
+	/* Section-1 */
+	FT_HELP_CENTER: 'Centro de asistencia',
+	FT_CHAT: 'Chatea con nosotros',
+	FT_CALL: 'Llama al +13478970100',
+	FT_SUPPORT_MAIL: 'support@headout.com',
+
+	/* Section-3 */
+	FT_ABOUT_US: 'Sobre nosotros',
+	FT_CAREERS: 'Empleos',
+	FT_PRESS_MEDIA: 'Prensa y medios',
+	FT_COMPANY_BLOG: 'Blog',
+	FT_TRAVEL_BLOG: 'Blog de viajes',
+
+	/* Section-4 */
+	FT_HUB_SUPPLY: 'Hub | Socio proveedor',
+	FT_AFFILIATES_PORTAL: 'Affiliates',
+	CREATOR_PARTNERSHIPS: 'Creator Partnerships',
 
 	//* ---------Common--------- *//
 	CMN_GO_HOME: 'Ir a Inicio',
@@ -1825,6 +1842,7 @@ export const ES = {
 	STEP: 'Paso',
 	NUMERIC_ONE: '1',
 	DOWNLOAD_HEADOUT_APP: 'Descarga la app de Headout en tu móvil',
+	DOWNLOAD_HEADOUT: 'Descarga la aplicación Headout',
 	NUMERIC_TWO: '2',
 	TAP_ON_ACCOUNT_ICON: 'Toca el icono de la cuenta en la barra de navegación',
 	NUMERIC_THREE: '3',
