@@ -226,8 +226,7 @@ export const getSiteMapMetaData = ({
 					bestRating: 5,
 					worstRating: 1,
 					...(averageRating && { ratingValue: averageRating }),
-					...(ratingsCount && { ratingCount: ratingsCount }),
-					...(reviewsCount && { reviewCount: reviewsCount }),
+					...(ratingsCount && { reviewCount: ratingsCount }),
 				};
 			}
 		}

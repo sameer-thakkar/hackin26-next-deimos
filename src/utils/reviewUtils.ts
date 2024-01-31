@@ -52,7 +52,8 @@ export const getCanonicalURL = ({ product, paramLang }: any) => {
 };
 
 export const getSiteMapMetaData = (product: any, reviews: any) => {
-	const { name, imageUploads, averageRating, reviewCount } = product;
+	const { name, imageUploads, reviewsDetails } = product;
+	const { averageRating, ratingsCount } = reviewsDetails;
 	const imageUrl = imageUploads.length
 		? sanitiseURLProtocol(
 				imageUploads?.[0]?.url,
@@ -70,7 +71,7 @@ export const getSiteMapMetaData = (product: any, reviews: any) => {
 			aggregateRating: {
 				'@type': 'AggregateRating',
 				ratingValue: averageRating,
-				reviewCount,
+				reviewCount: ratingsCount,
 			},
 		},
 		reviewRating: {

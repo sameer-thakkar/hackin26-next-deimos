@@ -219,7 +219,7 @@ export const getCollectionRatingsScriptMeta = ({ collection }: any) => {
 			'@type': 'AggregateRating',
 			ratingValue: averageRating.toPrecision(2),
 			bestRating: 5,
-			ratingCount: ratingsCount,
+			reviewCount: ratingsCount,
 		},
 		offers: {
 			'@type': 'AggregateOffer',
