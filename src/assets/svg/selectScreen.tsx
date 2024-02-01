@@ -10,29 +10,39 @@ export const TickSvg = (props: any) => (
 	</svg>
 );
 
-export const SeatmapTickSvg = () => (
+export const SeatmapTickSvg = ({
+	width,
+	height,
+	id,
+}: {
+	width: number;
+	height: number;
+	id?: string;
+}) => (
 	<svg
+		viewBox='267.474 82.995 12 12'
 		xmlns='http://www.w3.org/2000/svg'
-		width='60%'
-		height='60%'
-		viewBox='0 0 4 4'
-		fill='none'
+		width={width}
+		height={height}
 		className='seatmap-tick-svg'
 	>
-		<g clipPath='url(.tick-svg)'>
-			<path
-				d='M3.03849 1.61572L1.24796 3.49669L0.434082 2.6417'
-				stroke='white'
-				strokeWidth='0.555608'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath className='tick-svg'>
-				<rect width='100%' height='100%' fill='white' />
-			</clipPath>
-		</defs>
+		<circle
+			xmlns='http://www.w3.org/2000/svg'
+			className={id}
+			r='6'
+			cx='273.474'
+			cy='88.995'
+			fill='#ECECEF'
+			transform='matrix(1, 0, 0, 1, 2.842170943040401e-14, 5.684341886080802e-14)'
+		/>
+		<path
+			id={`${id}-tick`}
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M 277.209 86.517 C 277.474 86.769 277.484 87.188 277.232 87.453 L 272.931 91.971 C 272.806 92.102 272.632 92.177 272.451 92.177 C 272.27 92.177 272.096 92.102 271.972 91.971 L 270.016 89.917 C 269.764 89.652 269.775 89.233 270.04 88.981 C 270.304 88.729 270.723 88.739 270.976 89.004 L 272.451 90.554 L 276.273 86.54 C 276.525 86.275 276.944 86.264 277.209 86.517 Z'
+			fill='white'
+			transform='matrix(1, 0, 0, 1, 2.842170943040401e-14, 5.684341886080802e-14)'
+		/>
 	</svg>
 );
 

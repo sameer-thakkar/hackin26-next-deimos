@@ -91,9 +91,6 @@ export const SeatmapContainer = styled.div<{
 		z-index: 0;
 	}
 	.tick-container {
-		width: ${({ $tickContainerSize }) => `calc(${$tickContainerSize}px)`};
-		height: ${({ $tickContainerSize }) => `calc(${$tickContainerSize}px)`};
-		position: absolute;
 		z-index: 30;
 		display: flex;
 		justify-content: center;

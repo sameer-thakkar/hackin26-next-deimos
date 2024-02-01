@@ -22,6 +22,7 @@ export type SeatmapProps = {
 	seatmapContainerRef: MutableRefObject<HTMLDivElement | null>;
 	svgContent: string;
 	seatsSelector: string[];
+	fallBackSelector: string[];
 	seatCount: number;
 	highlighterPosition?: { x?: number; y?: number };
 	highlighterSize: number;
@@ -32,6 +33,7 @@ export type SeatmapProps = {
 	showMinimap: boolean;
 	toggleMinimap: Dispatch<SetStateAction<boolean>>;
 	zoomOut: Function;
+	trackZoom: Function;
 };
 
 export type ZoomControlPanelComponentProps = {
@@ -41,4 +43,9 @@ export type ZoomControlPanelComponentProps = {
 	seatmapElement: JSX.Element;
 	onZoomIn: () => void;
 	onZoomOut: () => void;
+};
+
+export type getterProps = {
+	selector: string;
+	idx: number;
 };

@@ -25,18 +25,30 @@ export const Seatmap = ({
 	isDesktop,
 	autoZoom,
 	zoomToElement,
+	fallBackSelector,
+	trackZoom,
 }: SeatmapProps) => {
 	const timeoutRef = useRef<NodeJS.Timeout>();
 	const zoomToHighLighter = () => {
+		trackZoom();
 		toggleMinimap(true);
 		const length = seatsSelector.length - 1;
-		const middleTickSelector = seatsSelector[Math.round(length / 2)];
+		const selectorPresent = Boolean(
+			seatmapContainerRef.current?.querySelector(
+				seatsSelector[Math.round(length / 2)],
+			),
+		);
+		const middleTickSelector = selectorPresent
+			? seatsSelector[Math.round(length / 2)]
+			: fallBackSelector[Math.round(length / 2)];
 		zoomToElement(`${middleTickSelector?.substring?.(1)}-tick`);
 	};
 
 	useEffect(() => {
-		if (autoZoom)
+		if (autoZoom) {
+			trackZoom();
 			timeoutRef.current = setTimeout(() => zoomToHighLighter(), 1500);
+		}
 		return () => {
 			if (timeoutRef.current) clearTimeout(timeoutRef.current);
 		};
@@ -50,7 +62,7 @@ export const Seatmap = ({
 			dangerouslySetInnerHTML={{
 				__html: svgContent,
 			}}
-			$seatSelector={seatsSelector.join(',')}
+			$seatSelector={[...seatsSelector, ...fallBackSelector].join(',')}
 			$seatsCount={seatCount}
 			$highlighterPosition={highlighterPosition}
 			$highlightSize={highlighterSize}
@@ -71,6 +83,7 @@ export const Seatmap = ({
 					seatmapElement={seatmapElement}
 					onZoomIn={zoomToHighLighter}
 					onZoomOut={() => {
+						trackZoom();
 						zoomOut(2);
 						toggleMinimap(false);
 					}}

@@ -3,19 +3,24 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { TransformWrapper } from 'react-zoom-pan-pinch';
 import DOMPurify from 'dompurify';
 
-import { ReservationSeatmapProps } from 'Containers/common/reservationSeatmap/interface';
+import {
+	getterProps,
+	ReservationSeatmapProps,
+} from 'Containers/common/reservationSeatmap/interface';
 import { Seatmap } from 'Containers/common/reservationSeatmap/seatmap';
 
 import { InlineLoader } from 'Components/common/seatmapSelectPage/timeSelection/styles';
 
 import { SeatmapTickSvg } from 'Assets/svg/selectScreen';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	mapBroadwayInboundSectionColors,
 	mapBroadwayInboundSectionName,
 } from 'Utils/bookingFlowUtils';
-import { isEven } from 'Utils/gen';
+import { debounce, isEven } from 'Utils/gen';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { broadwaySectionNames } from 'Constants/constants';
 
 export const ReservationSeatmap = ({
@@ -88,13 +93,7 @@ export const ReservationSeatmap = ({
 		return { seatCount, seatsSelector, fallBackSelector };
 	}, []);
 
-	const getBoundingRects = ({
-		selector,
-		idx,
-	}: {
-		selector: string;
-		idx: number;
-	}) =>
+	const getBoundingRects = ({ selector, idx }: getterProps) =>
 		seatmapContainerRef.current
 			?.querySelector(selector)
 			?.getBoundingClientRect() ||
@@ -102,26 +101,45 @@ export const ReservationSeatmap = ({
 			?.querySelector(fallBackSelector[idx])
 			?.getBoundingClientRect();
 
+	const getSVGPositionAttributes = ({ selector, idx }: getterProps) => {
+		const seatRef =
+			seatmapContainerRef.current?.querySelector(selector) ||
+			seatmapContainerRef.current?.querySelector(fallBackSelector[idx]);
+		return {
+			cx: parseFloat(seatRef?.getAttribute('cx') ?? ''),
+			cy: parseFloat(seatRef?.getAttribute('cy') ?? ''),
+			r: parseFloat(seatRef?.getAttribute('r') ?? ''),
+			seatRef,
+		};
+	};
+
 	const placeTicks = () => {
-		const seatmapContainer = seatmapContainerRef.current;
-		if (typeof window === 'undefined' || !seatmapContainer) return;
-		if (!seatmapContainer) return;
-		const seatmapContainerRect = seatmapContainer.getBoundingClientRect();
-		seatmapContainer.querySelectorAll('.tick-container')?.forEach(tick => {
-			tick.remove();
-		});
+		const seatmapSvgContainer =
+			seatmapContainerRef.current?.querySelector('svg');
+		if (typeof window === 'undefined' || !seatmapSvgContainer) return;
+
 		seatsSelector.forEach((selector, idx) => {
-			const seat = getBoundingRects({ selector, idx });
-			if (!seat) return;
-			const tickElement = document.createElement('div');
-			tickElement.classList.add('tick-container');
-			tickElement.id = `${selector.slice(1)}-tick`;
-			tickElement.style.left = `${
-				seat?.left - seatmapContainerRect.left
-			}px`;
-			tickElement.style.top = `${seat?.top - seatmapContainerRect.top}px`;
-			tickElement.innerHTML = renderToStaticMarkup(<SeatmapTickSvg />);
-			seatmapContainer.appendChild(tickElement);
+			const { cx, cy, r, seatRef } = getSVGPositionAttributes({
+				selector,
+				idx,
+			});
+			if (!cx || !cy || !r) return;
+			const tickContainerElement = document.createElementNS(
+				'http://www.w3.org/2000/svg',
+				'g',
+			);
+			tickContainerElement.setAttribute(
+				'transform',
+				`translate(${cx - r}, ${cy - r})`,
+			);
+			tickContainerElement.innerHTML = renderToStaticMarkup(
+				<SeatmapTickSvg
+					width={2 * r}
+					height={2 * r}
+					id={seatRef?.classList.value}
+				/>,
+			);
+			seatRef?.replaceWith(tickContainerElement);
 		});
 	};
 
@@ -172,6 +190,15 @@ export const ReservationSeatmap = ({
 		toggleLoader(false);
 	}, [url]);
 
+	const trackZoom = debounce(
+		() =>
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.ZOOMED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+			}),
+		1000,
+	);
+
 	useEffect(() => {
 		handleSvgFetch();
 	}, []);
@@ -208,6 +235,7 @@ export const ReservationSeatmap = ({
 					setTimeout(() => setIsPanning && setIsPanning(false), 1);
 				}}
 				onZoom={ref => {
+					trackZoom();
 					const scale = ref.state.scale;
 					if (scale > minScale) return toggleMinimap(true);
 					toggleMinimap(false);
@@ -223,6 +251,7 @@ export const ReservationSeatmap = ({
 							seatmapContainerRef={seatmapContainerRef}
 							svgContent={svgContent}
 							seatsSelector={seatsSelector}
+							fallBackSelector={fallBackSelector}
 							seatCount={seatCount}
 							highlighterPosition={highlighterPosition}
 							highlighterSize={highlighterSize}
@@ -233,6 +262,7 @@ export const ReservationSeatmap = ({
 							showMinimap={showMinimap}
 							toggleMinimap={toggleMinimap}
 							zoomOut={zoomOut}
+							trackZoom={trackZoom}
 						/>
 					);
 				}}
