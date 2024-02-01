@@ -1,13 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import {
-	Dropdown,
-	getFontDetailsByLabel,
-	Input,
-	OldButton,
-	TextBlock,
-} from '@headout/aer';
+import Dropdown from '@headout/aer/src/atoms/Dropdown';
+import Input from '@headout/aer/src/atoms/Input';
+import OldButton from '@headout/aer/src/atoms/OldButton';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
 import LH1 from 'Components/common/localizedTags/localizedHeading1';

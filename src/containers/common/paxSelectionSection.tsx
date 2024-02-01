@@ -5,7 +5,7 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import GroupSelection from 'Components/common/groupSelection';

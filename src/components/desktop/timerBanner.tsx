@@ -3,7 +3,7 @@ import Router from 'next/router';
 import type { Duration } from 'dayjs/plugin/duration';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';

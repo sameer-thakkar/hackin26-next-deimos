@@ -6,7 +6,8 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { Button, TextBlock } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';

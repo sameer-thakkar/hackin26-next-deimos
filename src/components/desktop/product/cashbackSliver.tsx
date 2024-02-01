@@ -2,7 +2,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';

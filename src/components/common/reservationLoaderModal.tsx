@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { useRive } from '@rive-app/react-canvas';
 import styled, { keyframes } from 'styled-components';
 
-import { getFontDetailsByLabel, Image } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
 import { RIV_CHAIR_ANIMATION } from 'Constants/constants';

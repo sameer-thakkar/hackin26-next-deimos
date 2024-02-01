@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';

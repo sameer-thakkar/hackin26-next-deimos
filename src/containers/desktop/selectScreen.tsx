@@ -7,7 +7,8 @@ import { withRouter } from 'next/router';
 import { setCookie } from 'nookies';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import TourWrapper from 'Containers/common/tourWrapper';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';

@@ -3,11 +3,9 @@ import React, { useEffect } from 'react';
 import Lottie from 'react-lottie';
 import styled from 'styled-components';
 
-import {
-	getFontDetailsByLabel,
-	OldButton,
-	TextBlock as Text,
-} from '@headout/aer';
+import OldButton from '@headout/aer/src/atoms/OldButton';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';

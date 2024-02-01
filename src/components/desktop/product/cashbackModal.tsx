@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Modal from 'Components/common/modal';

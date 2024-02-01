@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 

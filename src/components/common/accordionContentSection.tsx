@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Accordion from 'Components/common/slices/accordion';

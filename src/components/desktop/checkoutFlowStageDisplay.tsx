@@ -2,12 +2,10 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
-import {
-	Container,
-	ContainerItem,
-	Icon,
-	TextBlock as Text,
-} from '@headout/aer';
+import Icon from '@headout/aer/src/atoms/Icon';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 
 import { trackEvent } from 'Utils/analytics';
 import {

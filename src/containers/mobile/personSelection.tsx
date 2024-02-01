@@ -3,7 +3,8 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

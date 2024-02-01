@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Router from 'next/router';
 import styled, { keyframes } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';

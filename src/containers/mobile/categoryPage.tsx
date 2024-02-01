@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

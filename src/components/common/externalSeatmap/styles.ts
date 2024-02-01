@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';

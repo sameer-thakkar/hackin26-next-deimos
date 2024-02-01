@@ -10,7 +10,8 @@ import {
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import DateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';

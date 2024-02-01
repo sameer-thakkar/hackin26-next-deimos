@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';

@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled, { css } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 

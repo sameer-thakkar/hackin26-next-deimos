@@ -1,7 +1,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
-import { tokens } from '@headout/aer';
+import tokens from '@headout/aer/src/tokens/index';
 
 import {
 	FbLogoFilledSvg,

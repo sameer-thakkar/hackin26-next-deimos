@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import styled, { css } from 'styled-components';
 
-import { Button, getFontDetailsByLabel } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import GenericDrawer, { ContentWrapper } from 'Containers/mobile/genericDrawer';
 

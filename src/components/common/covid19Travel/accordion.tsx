@@ -2,7 +2,7 @@ import React from 'react';
 import animateHeight from 'react-animate-height';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { Chevron } from 'Assets/commonSvgs';
 

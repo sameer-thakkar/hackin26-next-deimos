@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';

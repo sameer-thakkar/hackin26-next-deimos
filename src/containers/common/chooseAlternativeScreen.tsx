@@ -4,7 +4,8 @@ import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Sheet } from '@headout/fresh-aer';
 
 import TimeListWrapper from 'Containers/common/tourTimeList';

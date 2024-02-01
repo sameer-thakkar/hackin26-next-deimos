@@ -2,7 +2,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
 import LSpan from 'Components/common/localizedTags/localizedSpan';

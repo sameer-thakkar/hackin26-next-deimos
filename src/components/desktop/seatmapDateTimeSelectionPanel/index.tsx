@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
-import { Image, TextBlock } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
 
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleTourDate from 'Containers/common/singleDate';

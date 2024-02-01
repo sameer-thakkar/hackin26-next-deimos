@@ -1,7 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 
 import Conditional from 'Components/common/conditional';
 import NumberPicker from 'Components/common/numberPicker';

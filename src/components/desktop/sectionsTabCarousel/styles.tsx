@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
 

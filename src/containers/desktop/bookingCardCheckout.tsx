@@ -5,7 +5,9 @@ import Router, { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, Image, TextBlock as Text } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

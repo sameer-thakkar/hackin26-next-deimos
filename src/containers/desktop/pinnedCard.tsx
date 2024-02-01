@@ -7,7 +7,8 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';

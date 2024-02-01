@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import type { TStyledComponentsPropTypes } from 'Components/common/blogCard/interface';
 import { BlogCardVariant } from 'Components/common/blogCard/interface';

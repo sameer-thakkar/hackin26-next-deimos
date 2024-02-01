@@ -3,12 +3,10 @@ import React from 'react';
 import cloneDeep from 'lodash.clonedeep';
 import styled from 'styled-components';
 
-import {
-	Dropdown,
-	FormElement,
-	getFontDetailsByLabel,
-	Input,
-} from '@headout/aer';
+import Dropdown from '@headout/aer/src/atoms/Dropdown';
+import Input from '@headout/aer/src/atoms/Input';
+import FormElement from '@headout/aer/src/molecules/FormElement';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 

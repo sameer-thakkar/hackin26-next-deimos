@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import { Icon } from '@headout/aer';
+import Icon from '@headout/aer/src/atoms/Icon';
 
 import { PAYMENT_CARD_ICONS } from 'Constants/constants';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css, keyframes } from 'styled-components';
 
-import { DateListItem } from '@headout/aer';
+import DateListItem from '@headout/aer/src/molecules/DateListItem';
 
 import { formatToDay } from 'Utils/dateUtils';
 

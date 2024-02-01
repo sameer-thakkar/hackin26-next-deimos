@@ -6,13 +6,11 @@ import isEqual from 'lodash.isequal';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
 
-import {
-	Container,
-	ContainerItem,
-	getFontDetailsByLabel,
-	Icon,
-	TextBlock as Text,
-} from '@headout/aer';
+import Icon from '@headout/aer/src/atoms/Icon';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

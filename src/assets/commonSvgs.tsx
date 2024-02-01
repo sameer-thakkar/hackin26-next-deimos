@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Image } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
 
 import { getImgixUrl } from 'Utils/imageUtils';
 

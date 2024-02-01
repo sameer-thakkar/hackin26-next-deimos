@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';

@@ -791,6 +791,8 @@ class AppElements extends App<Props> {
 			'bg-white': isHelpPage,
 		});
 
+		console.log('Aer imports optimizations build.');
+
 		return (
 			<StyleSheetManager
 				stylisPlugins={this.rtlPlugin ? [this.rtlPlugin] : []}

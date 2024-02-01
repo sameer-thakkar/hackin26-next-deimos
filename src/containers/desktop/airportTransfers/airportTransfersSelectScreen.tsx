@@ -3,7 +3,7 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
 import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/dateTimeSelector';

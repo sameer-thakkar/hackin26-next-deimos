@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {

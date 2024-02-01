@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, Image } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

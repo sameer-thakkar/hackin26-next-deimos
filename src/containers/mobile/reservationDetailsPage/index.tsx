@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import { ReservationSeatmap } from 'Containers/common/reservationSeatmap';
 import {

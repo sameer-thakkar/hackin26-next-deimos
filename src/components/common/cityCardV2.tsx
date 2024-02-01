@@ -2,7 +2,7 @@ import React, { MouseEventHandler } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Image from 'Components/common/image';
 

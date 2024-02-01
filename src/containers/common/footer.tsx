@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, tokens } from '@headout/aer';
+import tokens from '@headout/aer/src/tokens/index';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import AcceptedMethods from 'Containers/common/acceptedPayments';
 import Logo from 'Containers/common/logo';

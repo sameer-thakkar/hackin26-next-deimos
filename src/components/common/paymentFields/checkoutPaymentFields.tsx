@@ -1,12 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
-import {
-	FormElement,
-	Icon,
-	Image,
-	Input,
-	TextBlock as Text,
-} from '@headout/aer';
+import Icon from '@headout/aer/src/atoms/Icon';
+import Image from '@headout/aer/src/atoms/Image';
+import Input from '@headout/aer/src/atoms/Input';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import FormElement from '@headout/aer/src/molecules/FormElement';
 
 import {
 	CheckoutFieldType,

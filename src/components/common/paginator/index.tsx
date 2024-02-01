@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { ChevronLeftSvg } from 'Assets/svg/desktop/chevronLeft';
 import { ChevronRightSvg } from 'Assets/svg/desktop/chevronRight';

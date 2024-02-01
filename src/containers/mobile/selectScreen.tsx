@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { TextBlock } from '@headout/aer';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
 
 import DateList from 'Containers/common/horizontalDateList';
 import TourWrapperSection from 'Containers/common/tourWrapper';

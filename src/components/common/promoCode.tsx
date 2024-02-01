@@ -2,14 +2,12 @@ import React, { ReactElement } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import {
-	Container,
-	ContainerItem,
-	Image,
-	Input,
-	OldButton,
-	TextBlock as Text,
-} from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import Input from '@headout/aer/src/atoms/Input';
+import OldButton from '@headout/aer/src/atoms/OldButton';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 
 import withCookies from 'HOC/withCookies';
 

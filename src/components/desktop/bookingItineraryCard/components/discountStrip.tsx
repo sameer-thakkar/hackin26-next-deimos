@@ -1,7 +1,7 @@
 import { MutableRefObject, useEffect } from 'react';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { DiscountCoupon } from 'Assets/svg/checkout/DiscountCoupon';
 import { DiscountTail } from 'Assets/svg/checkout/DiscountTail';

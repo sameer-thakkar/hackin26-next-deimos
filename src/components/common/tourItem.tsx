@@ -3,7 +3,9 @@ import { connect, useDispatch } from 'react-redux';
 import noop from 'lodash/noop';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';

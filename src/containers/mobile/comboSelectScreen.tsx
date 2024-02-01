@@ -3,7 +3,8 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { Button, getFontDetailsByLabel } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import PageLoader from 'Components/common/pageLoader';
 import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';

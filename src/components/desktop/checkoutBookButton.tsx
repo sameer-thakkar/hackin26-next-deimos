@@ -1,4 +1,5 @@
-import { Button, Icon } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
+import Icon from '@headout/aer/src/atoms/Icon';
 
 import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';

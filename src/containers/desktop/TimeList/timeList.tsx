@@ -6,7 +6,8 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import groupBy from 'lodash.groupby';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import TimeButton from 'Components/desktop/timeButton';

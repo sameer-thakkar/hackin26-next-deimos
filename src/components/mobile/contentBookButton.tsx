@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import noop from 'lodash/noop';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import {
 	getExperiencePageEventCommonProperties,

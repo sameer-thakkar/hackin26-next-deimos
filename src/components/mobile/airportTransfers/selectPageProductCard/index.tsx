@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import { AirportTransferFeaturesList } from 'Components/common/airportTransfers/featuresList';
 import {

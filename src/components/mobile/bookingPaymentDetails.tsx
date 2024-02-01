@@ -3,14 +3,12 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import {
-	Container,
-	ContainerItem,
-	FormElement,
-	Image,
-	Input,
-	TextBlock as Text,
-} from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import Input from '@headout/aer/src/atoms/Input';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import FormElement from '@headout/aer/src/molecules/FormElement';
 
 import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
 

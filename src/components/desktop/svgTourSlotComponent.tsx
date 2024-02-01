@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import { TickSvg } from 'Assets/svg/selectScreen';

@@ -5,15 +5,13 @@ import { withRouter } from 'next/router';
 import cloneDeep from 'lodash.clonedeep';
 import styled from 'styled-components';
 
-import {
-	Container,
-	ContainerItem,
-	Dropdown,
-	FormElement,
-	getFontDetailsByLabel,
-	Input,
-	PhoneInput,
-} from '@headout/aer';
+import Dropdown from '@headout/aer/src/atoms/Dropdown';
+import Input from '@headout/aer/src/atoms/Input';
+import PhoneInput from '@headout/aer/src/atoms/PhoneInput';
+import Container from '@headout/aer/src/layout/Container';
+import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import FormElement from '@headout/aer/src/molecules/FormElement';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 

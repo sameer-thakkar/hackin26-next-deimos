@@ -1,6 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { PAGE_TYPE } from 'Constants/constants';
 

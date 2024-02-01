@@ -1,7 +1,7 @@
 import { RootStateOrAny, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
 import { LongRightArrowSVG } from 'Assets/svg/airportTransfers/productCard';

@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import FilterBox from 'Containers/common/personaAffinity/filterBox';
 import Header from 'Containers/common/personaAffinity/header';

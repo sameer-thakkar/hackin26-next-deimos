@@ -1,6 +1,6 @@
 import styled, { css, keyframes } from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { ANIMATION_DURATION_PER_IMAGE } from 'Hooks/useReviewStory';
 

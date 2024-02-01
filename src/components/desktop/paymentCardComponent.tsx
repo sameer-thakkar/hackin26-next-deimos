@@ -3,7 +3,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { FormElement, Image, Input, TextBlock as Text } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
+import Input from '@headout/aer/src/atoms/Input';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import FormElement from '@headout/aer/src/molecules/FormElement';
 
 import AcceptedCreditCards from 'Components/common/acceptedCreditCards';
 import Conditional from 'Components/common/conditional';

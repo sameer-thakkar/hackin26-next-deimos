@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { AnimationItem } from 'lottie-web';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { useScrollIntoView } from 'Hooks/useScrollIntoView';
 

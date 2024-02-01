@@ -1,4 +1,4 @@
-import { Icon } from '@headout/aer';
+import Icon from '@headout/aer/src/atoms/Icon';
 
 import glasses from 'Static/svg/glasses.svg';
 

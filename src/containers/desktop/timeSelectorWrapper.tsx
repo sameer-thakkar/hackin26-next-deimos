@@ -4,7 +4,8 @@ import { connect } from 'react-redux';
 import groupBy from 'lodash.groupby';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import TimeListItem from 'Components/common/timeListItem';
 import TourTimeButton from 'Components/desktop/TourTimeButton';

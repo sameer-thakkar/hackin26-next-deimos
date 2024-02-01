@@ -1,7 +1,7 @@
 /* eslint-disable import/extensions */
 import { useEffect, useRef, useState } from 'react';
 
-import { Image } from '@headout/aer';
+import Image from '@headout/aer/src/atoms/Image';
 import { COLORS } from '@headout/fresh-aer';
 
 import {

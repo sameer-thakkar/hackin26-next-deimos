@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel } from '@headout/aer';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Image from 'Components/common/image';
 import { GalleryType } from 'Components/mobile/productBannerCarousel/interface';

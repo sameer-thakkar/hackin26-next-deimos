@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 import noop from 'lodash/noop';
 import styled from 'styled-components';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import {
 	getExperiencePageEventCommonProperties,

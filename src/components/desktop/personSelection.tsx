@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Container, TextBlock as Text } from '@headout/aer';
+import Text from '@headout/aer/src/atoms/TextBlock';
+import Container from '@headout/aer/src/layout/Container';
 
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';

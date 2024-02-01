@@ -1,7 +1,7 @@
 import { RootStateOrAny, useSelector } from 'react-redux';
 import Image from 'next/image';
 
-import { Button } from '@headout/aer';
+import Button from '@headout/aer/src/atoms/Button';
 
 import {
 	BestValueBooster,
