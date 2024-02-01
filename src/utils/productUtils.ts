@@ -1842,3 +1842,6 @@ export const getThumbnailFromYTVideoUrl = (videoUrl: string) => {
 	const videoId = new URL(videoUrl).pathname.split('/').pop();
 	return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
 };
+
+export const isLttCollectionId = (product: any) =>
+	getPrimaryCollectionId(product) === LTD_COLLECTION_ID;

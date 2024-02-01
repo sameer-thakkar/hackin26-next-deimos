@@ -41,7 +41,10 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
-import { hasMultipleAvailableVariants } from 'Utils/productUtils';
+import {
+	hasMultipleAvailableVariants,
+	isLttCollectionId,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -800,14 +803,14 @@ class HorizontalDateList extends React.PureComponent<
 			isSeatMap,
 			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
 			isAltFlow,
-			// @ts-expect-error TS(2339): Property 'isLtt' does not exist on type 'Readonly<... Remove this comment to see the full error message
-			isLtt,
 			showTimeSlotsInCalendar,
 			routeToBookingFlow,
 			highlightSelectedDateInCalendar = true,
+			product,
 		} = this.props;
 
 		if (!inventoryData) return null;
+		const isLtt = isLttCollectionId(product);
 
 		return (
 			// @ts-expect-error TS(2769): No overload matches this call.

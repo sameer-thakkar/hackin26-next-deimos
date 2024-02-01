@@ -17,6 +17,7 @@ import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { isLttCollectionId } from 'Utils/productUtils';
 import { getCurrenciesMap, getProduct } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
@@ -280,7 +281,6 @@ const Calendar = ({
 	id,
 	isSvg,
 	isStaticPositioned,
-	isLtt,
 	inventoryMap,
 	afterDateChange,
 	isCalendarClosing,
@@ -299,6 +299,7 @@ const Calendar = ({
 		currenciesMap,
 	);
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+	const isLtt = isLttCollectionId(product);
 
 	const toggleBodyOverflow = (overflow: any) => {
 		if (window?.document?.body)

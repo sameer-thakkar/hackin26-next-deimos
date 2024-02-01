@@ -34,6 +34,7 @@ import {
 	getCashbackAmount,
 	getTourCityCode,
 	hasComboVariants,
+	isLttCollectionId,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -259,6 +260,7 @@ class BookButtonCardElements extends React.Component<
 		const isSeatmap =
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
 			isExternalSeatmapProduct(product);
+		const isLtt = isLttCollectionId(product);
 
 		return (
 			<Calendar
@@ -276,6 +278,7 @@ class BookButtonCardElements extends React.Component<
 				afterDateChange={() => {
 					resetBookingTime({ id: String(product?.id) });
 				}}
+				isLtt={isLtt}
 				excludedClassesForClosingCalendar={[
 					'date-selection-wrapper',
 					'date-selection-button',
