@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -26,11 +27,9 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import LH3 from '../localizedTags/localizedHeading3';
-import LP from '../localizedTags/localizedParagraph';
-
 import type { TProps } from './interface';
 import {
+	CountryAndDateContainer,
 	DesktopCarouselContainer,
 	LocalizeText,
 	MobileCarouselContainer,
@@ -40,7 +39,8 @@ import {
 	ReadMoreBtn,
 	ReviewContent,
 	ReviewContentWrapper,
-	ReviewerCountry,
+	ReviewerCountryFlag,
+	ReviewerCountryName,
 	ReviewerImage,
 	ReviewHeader,
 	ReviewWrapper,
@@ -185,10 +185,15 @@ export default function ReviewElement({
 				}
 				reviewTime={reviewTime}
 				reviewStoryRef={reviewStoryRef}
+				nonCustomerCountryCode={nonCustomerCountryCode}
+				nonCustomerCountryName={nonCustomerCountryName}
 			/>
 
 			<ReviewWrapper $isExpanded={isExpanded}>
-				<ReviewHeader $isExpanded={isExpanded}>
+				<ReviewHeader
+					$isExpanded={isExpanded}
+					$hasCountryDetails={!!nonCustomerCountryName}
+				>
 					<ReviewerImage $isExpanded={isExpanded}>
 						<Image
 							className='reviewer-image'
@@ -200,34 +205,46 @@ export default function ReviewElement({
 							width={isExpanded ? 36 : 48}
 							height={isExpanded ? 36 : 48}
 						/>
+						<Conditional if={nonCustomerCountryCode}>
+							<ReviewerCountryFlag $isExpanded={isExpanded}>
+								<Image
+									src={getCountryFlagUrl(
+										nonCustomerCountryCode!,
+									)}
+									alt={
+										nonCustomerCountryCode ?? 'country flag'
+									}
+									height={14}
+									width={14}
+									className='country-flag'
+								/>
+							</ReviewerCountryFlag>
+						</Conditional>
 					</ReviewerImage>
 
 					<LP className='reviewer-name block'>
 						{getCapitalizedFirstName()}
 					</LP>
 
-					<Conditional if={!isExpanded}>
-						<LSpan className='review-time'>{getReviewTime}</LSpan>
-					</Conditional>
-
 					<RatingContainer $isExpanded={isExpanded}>
-						<Rating value={rating} fillColor={colors.CANDY_PINK} />
+						<Rating
+							value={rating}
+							fillColor={colors.BRAND_COLORS.HEADOUT_CANDY}
+						/>
 					</RatingContainer>
 
-					<Conditional if={isExpanded && nonCustomerCountryCode}>
-						<ReviewerCountry>
-							<Image
-								src={getCountryFlagUrl(nonCustomerCountryCode!)}
-								alt={nonCustomerCountryCode ?? 'country flag'}
-								height={14}
-								width={14}
-								className='country-flag'
-							/>
-							<div className='country-name'>
+					<CountryAndDateContainer>
+						<Conditional if={nonCustomerCountryName}>
+							<ReviewerCountryName $isExpanded={isExpanded}>
 								{nonCustomerCountryName}
-							</div>
-						</ReviewerCountry>
-					</Conditional>
+							</ReviewerCountryName>
+						</Conditional>
+						<Conditional if={!isExpanded}>
+							<LSpan className='review-time'>
+								{getReviewTime}
+							</LSpan>
+						</Conditional>
+					</CountryAndDateContainer>
 				</ReviewHeader>
 
 				<Conditional if={reviewMedias?.length && isExpanded}>

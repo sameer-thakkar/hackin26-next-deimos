@@ -6,6 +6,8 @@ export type TBaseProps = {
 	content?: string | null;
 	rating?: number;
 	customerName: string;
+	customerCountryCode?: string | null;
+	customerCountryName?: string | null;
 	reviewerImgUrl: string;
 	reviewTime?: number | null;
 };

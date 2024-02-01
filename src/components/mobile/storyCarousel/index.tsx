@@ -23,6 +23,8 @@ const StoryCarouselMobile = ({
 	reviewerImgUrl,
 	reviewTime,
 	hideCarousel,
+	customerCountryCode,
+	customerCountryName,
 }: TProps) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -111,6 +113,8 @@ const StoryCarouselMobile = ({
 				ref={ref}
 				onHold={onHold}
 				onHoldLeave={onHoldLeave}
+				customerCountryCode={customerCountryCode}
+				customerCountryName={customerCountryName}
 			>
 				<CloseButton
 					onClick={() => {

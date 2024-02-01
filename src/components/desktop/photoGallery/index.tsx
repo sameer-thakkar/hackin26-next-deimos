@@ -14,6 +14,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
+import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -31,7 +32,10 @@ import {
 	PreviewItem,
 	TopWrapper,
 	UserContainer,
+	UserCountryFlag,
+	UserCountryName,
 	UserImageWrapper,
+	UserName,
 } from './style';
 
 const YoutubeVideo = dynamic(
@@ -261,7 +265,11 @@ const PhotoGallery = ({
 								reviewData
 							}
 						>
-							<UserContainer>
+							<UserContainer
+								$hasCountryDetails={
+									reviewData?.nonCustomerCountryName
+								}
+							>
 								<UserImageWrapper>
 									<Image
 										src={reviewData?.reviewerImageUrl}
@@ -270,11 +278,36 @@ const PhotoGallery = ({
 										alt={reviewData?.nonCustomerName}
 										enhance
 									/>
+									<Conditional
+										if={reviewData?.nonCustomerCountryCode}
+									>
+										<UserCountryFlag>
+											<Image
+												src={getCountryFlagUrl(
+													reviewData?.nonCustomerCountryCode!,
+												)}
+												alt={
+													reviewData?.nonCustomerCountryCode ??
+													'country flag'
+												}
+												height={14}
+												width={14}
+												className='country-flag'
+											/>
+										</UserCountryFlag>
+									</Conditional>
 								</UserImageWrapper>
 
-								<p>
+								<UserName>
 									{getFirstName(reviewData?.nonCustomerName)}
-								</p>
+								</UserName>
+								<Conditional
+									if={reviewData?.nonCustomerCountryName}
+								>
+									<UserCountryName className='block'>
+										{reviewData?.nonCustomerCountryName}
+									</UserCountryName>
+								</Conditional>
 							</UserContainer>
 
 							<span>{reviewTime}</span>

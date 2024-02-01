@@ -100,7 +100,7 @@ export const CarouselContainer = styled.div<{ $activeSection: string }>`
 	margin: 0 auto;
 	overflow: hidden;
 	${({ $activeSection }) =>
-		$activeSection === 'reviews' ? 'top: 4.4rem;' : 'top: 0'};
+		$activeSection === 'reviews' ? 'top: 5.6rem;' : 'top: 0'};
 	position: absolute;
 `;
 
@@ -187,31 +187,73 @@ export const TabContainer = styled.div<{ $activeSection: string }>`
 `;
 
 export const UserImageWrapper = styled.div`
+	grid-area: user-image;
 	display: flex;
 	align-items: center;
 	gap: 0.8rem;
+	position: relative;
+`;
 
-	p {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		color: white;
-	}
-	div {
-		height: 2.4rem;
-		width: 2.4rem;
+export const UserImageContainer = styled.div`
+	&,
+	& div {
+		height: 3.6rem;
+		width: 3.6rem;
 		border-radius: 50%;
 		position: relative;
 		overflow: hidden;
+
+		img {
+			height: 3.6rem;
+			width: 3.6rem;
+		}
 	}
 `;
 
-export const UserContainer = styled.div`
-	display: flex;
-	algn-items: center;
+export const UserContainer = styled.div<{ $hasCountryDetails?: boolean }>`
+	display: grid;
+	grid-template-areas: ${({ $hasCountryDetails }) =>
+		$hasCountryDetails
+			? "'user-image user-name date' 'user-image user-country date'"
+			: "'user-image user-name date'"};
+	grid-template-columns: min-content 1fr max-content;
+	column-gap: 0.8rem;
+	align-items: center;
 	justify-content: space-between;
 	padding: 0 2.4rem 2rem 2.4rem;
 
 	span {
+		grid-area: date;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY.E2};
+	}
+`;
+
+export const UserName = styled.p`
+	grid-area: user-name;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	color: white;
+`;
+
+export const UserCountryName = styled.p`
+	grid-area: user-country;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.GREY.E2};
+`;
+
+export const UserCountryFlag = styled.div`
+	display: inline-block;
+	border-radius: 50%;
+	overflow: hidden;
+	position: absolute;
+
+	height: 1.5rem;
+	width: 1.5rem;
+	right: -0.2rem;
+	bottom: -0.05rem;
+	border: 0.05rem solid ${colors.GREY_DS.G6};
+
+	img {
+		transform: scale(1.5) translateY(10%);
 	}
 `;

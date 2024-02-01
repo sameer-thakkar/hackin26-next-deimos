@@ -10,6 +10,7 @@ import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
+import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -29,7 +30,11 @@ import {
 	SwipeContainer,
 	TabContainer,
 	UserContainer,
+	UserCountryFlag,
+	UserCountryName,
+	UserImageContainer,
 	UserImageWrapper,
+	UserName,
 } from './styles';
 
 const YoutubeVideo = dynamic(
@@ -183,9 +188,13 @@ const PhotoGallery = ({
 									<Conditional
 										if={activeSection === 'reviews'}
 									>
-										<UserContainer>
+										<UserContainer
+											$hasCountryDetails={
+												item?.nonCustomerCountryName
+											}
+										>
 											<UserImageWrapper>
-												<div>
+												<UserImageContainer>
 													<Image
 														src={
 															item?.reviewerImageUrl
@@ -197,13 +206,44 @@ const PhotoGallery = ({
 														}
 													/>
 													<DummyImage />
-												</div>
-												<p>
-													{getFirstName(
-														item?.nonCustomerName,
-													)}
-												</p>
+												</UserImageContainer>
+												<Conditional
+													if={
+														item?.nonCustomerCountryCode
+													}
+												>
+													<UserCountryFlag>
+														<Image
+															src={getCountryFlagUrl(
+																item?.nonCustomerCountryCode!,
+															)}
+															alt={
+																item?.nonCustomerCountryCode ??
+																'country flag'
+															}
+															height={14}
+															width={14}
+															className='country-flag'
+														/>
+													</UserCountryFlag>
+												</Conditional>
 											</UserImageWrapper>
+											<UserName className='block'>
+												{getFirstName(
+													item?.nonCustomerName,
+												)}
+											</UserName>
+											<Conditional
+												if={
+													item?.nonCustomerCountryName
+												}
+											>
+												<UserCountryName className='block'>
+													{
+														item?.nonCustomerCountryName
+													}
+												</UserCountryName>
+											</Conditional>
 											<span>{reviewTime}</span>
 										</UserContainer>
 									</Conditional>

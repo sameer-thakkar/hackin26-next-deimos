@@ -161,24 +161,54 @@ export const CaptionContainer = styled.div`
 	}
 `;
 
-export const UserContainer = styled.div`
-	display: flex;
+export const UserContainer = styled.div<{ $hasCountryDetails?: boolean }>`
+	display: grid;
+	grid-template-areas: ${({ $hasCountryDetails }) =>
+		$hasCountryDetails
+			? "'user-image user-name' 'user-image user-country'"
+			: "'user-image user-name'"};
+	column-gap: 1.2rem;
 	align-items: center;
-	gap: 1.2rem;
+`;
 
-	p {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		color: ${colors.WHITE};
-	}
+export const UserName = styled.p`
+	grid-area: user-name;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	color: ${colors.WHITE};
+`;
+
+export const UserCountryName = styled.p`
+	grid-area: user-country;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.WHITE};
 `;
 
 export const UserImageWrapper = styled.div`
+	grid-area: user-image;
 	height: 3.2rem;
 	width: 3.2rem;
 	border-radius: 50%;
 	background: ${colors.GREY_DS['G2']};
+	position: relative;
 
 	img {
 		border-radius: 50%;
+	}
+`;
+
+export const UserCountryFlag = styled.div`
+	display: inline-block;
+	border-radius: 50%;
+	overflow: hidden;
+	position: absolute;
+
+	height: 1.5rem;
+	width: 1.5rem;
+	right: -0.2rem;
+	bottom: -0.05rem;
+	border: 0.05rem solid ${colors.GREY_DS.G6};
+
+	img {
+		transform: scale(1.5) translateY(10%);
 	}
 `;

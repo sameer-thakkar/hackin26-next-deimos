@@ -195,6 +195,8 @@ const MultiSlideStoryCarousel = ({
 							translatedContent,
 							reviewMedias,
 							nonCustomerName,
+							nonCustomerCountryCode,
+							nonCustomerCountryName,
 							reviewTime,
 							rating,
 						},
@@ -216,6 +218,8 @@ const MultiSlideStoryCarousel = ({
 								}
 								reviewMedias={reviewMedias}
 								customerName={nonCustomerName}
+								customerCountryName={nonCustomerCountryName}
+								customerCountryCode={nonCustomerCountryCode}
 								reviewTime={reviewTime}
 								rating={rating}
 								readMore={readMore}

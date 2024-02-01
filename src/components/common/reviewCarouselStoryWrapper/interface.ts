@@ -8,6 +8,8 @@ export type TProps = {
 	reviewTime?: number;
 	reviewMedias?: { url: string }[];
 	reviewStoryRef?: MutableRefObject<TReviewStoryRef | null>;
+	nonCustomerCountryCode?: string | null;
+	nonCustomerCountryName?: string | null;
 };
 
 export type TReviewStoryRef = {

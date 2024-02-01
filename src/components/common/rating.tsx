@@ -9,7 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import Star from './star';
 
-const RatingContainer = styled.div`
+export const RatingContainer = styled.div`
 	display: flex;
 	align-items: center;
 	.star-count {

@@ -33,6 +33,8 @@ export default function ReviewStoryWrapper({
 	reviewTime,
 	reviewMedias,
 	reviewStoryRef,
+	nonCustomerCountryCode,
+	nonCustomerCountryName,
 }: TProps) {
 	const [showStoryCarousel, setShowStoryCarousel] = useState(false);
 	const [storyIndex, setStoryIndex] = useState(0);
@@ -98,6 +100,8 @@ export default function ReviewStoryWrapper({
 							}
 							reviewTime={reviewTime}
 							hideCarousel={hideCarousel}
+							customerCountryName={nonCustomerCountryName}
+							customerCountryCode={nonCustomerCountryCode}
 						/>
 					) : (
 						<StoryCarouselMobile
@@ -112,6 +116,8 @@ export default function ReviewStoryWrapper({
 							}
 							reviewTime={reviewTime}
 							hideCarousel={hideCarousel}
+							customerCountryName={nonCustomerCountryName}
+							customerCountryCode={nonCustomerCountryCode}
 						/>
 					)}
 				</ModalStoryContainer>

@@ -79,55 +79,115 @@ export const ReviewCaptionContainer = styled.div<{
 
 export const ReviewerNameRatingContainer = styled.div`
 	width: 100%;
-
-	.reviewer-name {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	}
-
-	.review-time {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${colors.WHITE};
-	}
 `;
 
 export const ReviewerNameTimeContainer = styled.div`
 	display: flex;
 	justify-content: start;
-	align-items: center;
-	gap: 0.8rem;
+	align-items: start;
+	flex-direction: column;
+	gap: 0.4rem;
 	width: 100%;
 `;
 
+export const ReviewerCountryTimeContainer = styled.div`
+	grid-area: country-date;
+	display: flex;
+	justify-content: start;
+	align-items: center;
+
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	color: ${colors.GREY.F8};
+
+	.review-country-name {
+		&::after {
+			content: '';
+			display: inline-block;
+			height: 0.4rem;
+			width: 0.4rem;
+			border-radius: 0.4rem;
+			background: #d9d9d9;
+			margin: 0 0.6rem;
+			transform: translateY(-50%);
+		}
+	}
+`;
+
 export const RatingContainer = styled.div`
+	grid-area: rating;
 	margin-top: 0.4rem;
 
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+
+	.star-count {
+		color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
+	}
+
 	@media (max-width: 768px) {
-		margin-top: 0.2rem;
+		margin-top: 0.8rem;
+	}
+`;
+
+export const ReviewerCountryFlag = styled.div`
+	display: inline-block;
+	border-radius: 50%;
+	overflow: hidden;
+	position: absolute;
+
+	height: 2rem;
+	width: 2rem;
+	right: -0.2rem;
+	bottom: -0.05rem;
+	border: 0.05rem solid ${colors.GREY_DS.G6};
+
+	img {
+		transform: scale(1.5);
+	}
+`;
+
+export const ReviewerImage = styled.div`
+	grid-area: image;
+	border-radius: 50%;
+	width: 4.8rem;
+	height: 4.8rem;
+	position: relative;
+
+	img {
+		min-width: 4.8rem;
+		min-height: 4.8rem;
 	}
 `;
 
 export const ReviewerDetails = styled.div<{ isActive?: boolean }>`
-	display: flex;
+	display: grid;
+	grid-template-areas: 'image name' 'image country-date' 'rating rating';
+	grid-template-columns: min-content max-content;
+	row-gap: 0.4rem;
+	column-gap: 1rem;
 	align-items: center;
-	margin-bottom: ${({ isActive }) => (isActive ? 1.6 : 0)}rem;
+	margin-bottom: ${({ isActive }) => (isActive ? 1.2 : 0)}rem;
 
 	picture {
 		width: auto;
 	}
 
-	.reviewer-image {
-		width: ${({ isActive }) => (isActive ? 4.8 : 3.2)}rem;
-		height: ${({ isActive }) => (isActive ? 4.8 : 3.2)}rem;
-		border-radius: 50%;
-		margin-right: 0.8rem;
+	${ReviewerImage} {
+		transition: opacity 0.3s;
+		opacity: ${({ isActive }) => (isActive ? 1 : 0)};
+		${ReviewerCountryFlag} {
+			img {
+				min-width: 2rem;
+				min-height: 2rem;
+			}
+		}
 	}
 
-	@media (max-width: 768px) {
-		margin-bottom: 1.6rem;
-		.reviewer-image {
-			width: 4.8rem;
-			height: 4.8rem;
-		}
+	.reviewer-name {
+		grid-area: name;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 `;
 

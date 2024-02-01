@@ -10,6 +10,8 @@ export type TReducedReviewWithMedia = {
 	reviewMedias: TReviewMedia[];
 	translatedContent?: string | null;
 	useTranslatedContent: boolean;
+	nonCustomerCountryCode?: string | null;
+	nonCustomerCountryName?: string | null;
 };
 
 export type TResponse = {

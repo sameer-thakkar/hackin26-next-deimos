@@ -5,6 +5,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { RatingContainer as InnerRatingContainer } from '../rating';
+
 type TExpandedProp = {
 	$isExpanded?: boolean;
 };
@@ -33,15 +35,20 @@ export const ReviewWrapper = styled.div<TExpandedProp>`
 	}
 `;
 
-export const ReviewHeader = styled.div<TExpandedProp>`
+export const ReviewHeader = styled.div<
+	TExpandedProp & { $hasCountryDetails?: boolean }
+>`
 	display: grid;
-	grid-template-areas: ${({ $isExpanded }) =>
-		$isExpanded
-			? "'image name rating' 'image country rating'"
-			: "'image name date' 'image rating date'"};
-	grid-template-columns: max-content auto max-content;
+	grid-template-areas: ${({ $isExpanded, $hasCountryDetails }) =>
+		!$isExpanded
+			? "'image name' 'image country-date' 'rating rating'"
+			: $hasCountryDetails
+			? "'image name rating' 'image country-date rating'"
+			: "'image name rating'"};
 
-	margin: 1rem 0 1.6rem 0;
+	grid-template-columns: min-content 1fr max-content;
+
+	margin: 1rem 0 1.2rem 0;
 	${({ $isExpanded }) =>
 		$isExpanded
 			? 'margin-top: 0;'
@@ -49,11 +56,8 @@ export const ReviewHeader = styled.div<TExpandedProp>`
 	align-items: center;
 
 	.review-time {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY_DS.G3};
-		margin-left: auto;
-		grid-area: date;
-		justify-self: stretch;
 	}
 
 	.reviewer-name {
@@ -95,6 +99,7 @@ export const ReviewerImage = styled.div<TExpandedProp>`
 	margin-right: 0.8rem;
 	width: 4.8rem;
 	height: 4.8rem;
+	position: relative;
 
 	img {
 		width: 4.8rem;
@@ -111,35 +116,77 @@ export const ReviewerImage = styled.div<TExpandedProp>`
 
 export const RatingContainer = styled.div<TExpandedProp>`
 	grid-area: rating;
-	${({ $isExpanded }) => $isExpanded && 'justify-self: end;'}
+	${({ $isExpanded }) =>
+		$isExpanded ? 'justify-self: end;' : 'margin-top: 0.8rem;'}
+
+	${InnerRatingContainer} {
+		.star-count {
+			color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		}
+
+		svg {
+			height: 1.6rem;
+			width: 1.6rem;
+		}
+	}
 `;
 
-export const ReviewerCountry = styled.div`
-	grid-area: country;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	color: ${colors.GREY_DS.G4};
-	display: flex;
-	flex-direction: row;
-	gap: 0.4rem;
-	align-items: center;
+export const ReviewerCountryName = styled.div<TExpandedProp>`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.GREY_DS.G3};
+	position: relative;
 
-	.country-name {
-		display: -webkit-box;
-		-webkit-line-clamp: 1;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
+	${({ $isExpanded }) =>
+		$isExpanded
+			? css`
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+					display: -webkit-box;
+					-webkit-line-clamp: 1;
+					-webkit-box-orient: vertical;
+					overflow: hidden;
+					text-overflow: ellipsis;
+			  `
+			: css`
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
-	.country-flag {
-		display: inline-block;
-		height: 1.4rem;
-		width: 1.4rem;
+					&::after {
+						content: '';
+						display: inline-block;
+						height: 0.4rem;
+						width: 0.4rem;
+						border-radius: 0.4rem;
+						background: #d9d9d9;
+						margin: 0 0.6rem;
+						transform: translateY(-50%);
+					}
+			  `}
+`;
 
-		img {
-			height: 1.4rem;
-			width: 1.4rem;
-		}
+export const ReviewerCountryFlag = styled.div<TExpandedProp>`
+	display: inline-block;
+	border-radius: 50%;
+	overflow: hidden;
+	position: absolute;
+	border: 0.05rem solid ${colors.GREY_DS.G6};
+
+	right: -0.2rem;
+	bottom: -0.05rem;
+
+	${({ $isExpanded }) =>
+		!$isExpanded
+			? css`
+					height: 2rem;
+					width: 2rem;
+			  `
+			: css`
+					height: 1.6rem;
+					width: 1.6rem;
+			  `}
+
+	img {
+		height: 100%;
+		transform: scale(1.5) translateY(10%);
 	}
 `;
 
@@ -314,4 +361,11 @@ export const StyledLink = styled.a`
 		margin-top: 0.8rem;
 		height: 4.9rem;
 	}
+`;
+
+export const CountryAndDateContainer = styled.div`
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	grid-area: country-date;
 `;

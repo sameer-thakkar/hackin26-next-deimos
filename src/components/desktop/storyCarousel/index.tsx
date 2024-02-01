@@ -30,6 +30,8 @@ const StoryCarouselDesktop = ({
 	reviewerImgUrl,
 	reviewTime,
 	hideCarousel,
+	customerCountryCode,
+	customerCountryName,
 }: TProps) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const {
@@ -105,6 +107,8 @@ const StoryCarouselDesktop = ({
 				ref={ref}
 				onHold={onHold}
 				onHoldLeave={onHoldLeave}
+				customerCountryCode={customerCountryCode}
+				customerCountryName={customerCountryName}
 			/>
 
 			<NextButton

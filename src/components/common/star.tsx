@@ -18,8 +18,7 @@ const StarSvg = ({ fillValue, fillColor }: any) => {
 	} else if (fillValue < 0.75) {
 		return <StarHalfSvg fill={fillColor} />;
 	}
-	// @ts-expect-error TS(2322): Type '{ fill: any; }' is not assignable to type 'I... Remove this comment to see the full error message
-	return <StarFullSvg fill={fillColor} />;
+	return <StarFullSvg color={fillColor} />;
 };
 
 const Star = ({ fillValue, fillColor }: any) => (

@@ -9,6 +9,7 @@ import Rating from 'Components/common/rating';
 
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
+import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -20,7 +21,10 @@ import {
 	ReadMoreBtn,
 	ReviewCaptionContainer,
 	ReviewContent,
+	ReviewerCountryFlag,
+	ReviewerCountryTimeContainer,
 	ReviewerDetails,
+	ReviewerImage,
 	ReviewerNameRatingContainer,
 	ReviewerNameTimeContainer,
 	StoryContainer,
@@ -47,6 +51,8 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 			reviewIndex = 0,
 			onHold,
 			onHoldLeave,
+			customerCountryCode,
+			customerCountryName,
 		},
 		ref,
 	) => {
@@ -91,34 +97,55 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 
 				<ReviewCaptionContainer readMore={readMore} isActive={isActive}>
 					<ReviewerDetails isActive={isActive}>
-						<Image
-							className='reviewer-image'
-							width={isActive ? 48 : 32}
-							height={isActive ? 48 : 32}
-							src={reviewerImgUrl}
-							alt={customerName}
-							enhance
-						/>
+						<ReviewerImage>
+							<Image
+								width={isActive ? 48 : 32}
+								height={isActive ? 48 : 32}
+								src={reviewerImgUrl}
+								alt={customerName}
+								enhance
+							/>
+							<Conditional if={customerCountryCode}>
+								<ReviewerCountryFlag>
+									<Image
+										src={getCountryFlagUrl(
+											customerCountryCode!,
+										)}
+										alt={
+											customerCountryCode ??
+											'country flag'
+										}
+										height={14}
+										width={14}
+										className='country-flag'
+									/>
+								</ReviewerCountryFlag>
+							</Conditional>
+						</ReviewerImage>
 
 						<Conditional if={isActive}>
-							<ReviewerNameRatingContainer>
-								<ReviewerNameTimeContainer>
-									<LSpan className='reviewer-name'>
-										{getCapitalizedFirstName}
-									</LSpan>
+							<>
+								<LSpan className='reviewer-name'>
+									{getCapitalizedFirstName}
+								</LSpan>
 
+								<ReviewerCountryTimeContainer>
+									<Conditional if={customerCountryName}>
+										<LSpan className='review-country-name'>
+											{customerCountryName}
+										</LSpan>
+									</Conditional>
 									<LSpan className='review-time'>
 										{getReviewTime}
 									</LSpan>
-								</ReviewerNameTimeContainer>
-
+								</ReviewerCountryTimeContainer>
 								<RatingContainer>
 									<Rating
 										value={rating}
 										fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
 									/>
 								</RatingContainer>
-							</ReviewerNameRatingContainer>
+							</>
 						</Conditional>
 					</ReviewerDetails>
 
