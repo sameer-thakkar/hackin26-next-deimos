@@ -36,6 +36,7 @@ interface VideoTypeProps {
 		labelledBy?: string;
 		label?: string;
 	};
+	preventVideoClickEventPropagation?: boolean;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -56,6 +57,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	eventTracking,
 	aria,
 	useVideoPoster = false,
+	preventVideoClickEventPropagation = true,
 }) => {
 	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
 	const videoRef = useRef(null as HTMLVideoElement);
@@ -138,7 +140,9 @@ const Video: React.FC<VideoTypeProps> = ({
 	}, [currentlyPlaying, videoLoaded]);
 
 	const handleVideoClick = (e: any) => {
-		e.stopPropagation();
+		if (preventVideoClickEventPropagation) {
+			e.stopPropagation();
+		}
 		videoRef.current.play();
 
 		if (isPaused) {

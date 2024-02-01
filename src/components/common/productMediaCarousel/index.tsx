@@ -186,6 +186,7 @@ const ProductCardMediaCarousel = ({
 							aria={{
 								label: video.fallbackImage.altText,
 							}}
+							preventVideoClickEventPropagation={false}
 						/>
 					) : (
 						<Image
