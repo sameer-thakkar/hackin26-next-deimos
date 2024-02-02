@@ -427,10 +427,7 @@ const CollectionsPage = ({
 								/>
 							</div>
 							<LH1 className={'collection-name'}>
-								<CollectionRating
-									showCollectionRating={showCollectionRating}
-									ratingsInfo={ratingsInfo}
-								/>
+								{collectionDisplayName}
 							</LH1>
 							<SpaceBlock size={1.6} />
 							<Conditional if={operatingSchedules?.length}>

@@ -1273,12 +1273,12 @@ export const redirectionInfo = [
 		targetPage: 'SubCategory',
 		id: 183,
 	},
-	{
-		cityId: 15096,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 191,
-	},
+	// {
+	// 	cityId: 15096,
+	// 	targetId: 1060,
+	// 	targetPage: 'SubCategory',
+	// 	id: 191,
+	// },
 	{
 		cityId: 15096,
 		targetId: 1008,
