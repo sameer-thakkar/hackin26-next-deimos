@@ -139,7 +139,6 @@ const FilterBox = ({
 			if (!selectedCategories || !categories) return;
 			dispatch(
 				fetchProductListByPersonaId({
-					city: currentCityCode,
 					personaAffinityId: currentPersonaId,
 					categories: categories
 						.filter(
@@ -154,6 +153,7 @@ const FilterBox = ({
 						)
 						.map(({ id }) => id),
 					...params,
+					city: currentCityCode,
 				}),
 			);
 		},
