@@ -68,6 +68,7 @@ const VoucherBody = ({
 		bookingCreationDate,
 		customerName,
 		paxDetails,
+		comboProduct,
 		tour: {
 			parentTourGroupName,
 			tourGroupName,
@@ -127,6 +128,9 @@ const VoucherBody = ({
 					paxIndividualDetails?.paxPrice ?? paxDetails[0]?.paxPrice
 			  }`
 			: null;
+	const tourGroupHeadingDisplay = comboProduct
+		? parentTourGroupName
+		: tourGroupName;
 
 	const getVoucherTicketHeading = (): string => {
 		switch (true) {
@@ -176,7 +180,7 @@ const VoucherBody = ({
 							? `${metaData.disneyBookingId}`
 							: `${strings.VOUCHER.BOOKING_ID} ${bookingID}`}
 					</LH3>
-					<h2>{parentTourGroupName ?? tourGroupName}</h2>
+					<h2>{tourGroupHeadingDisplay}</h2>
 					<p className='tour-name'>{tourName}</p>
 				</div>
 

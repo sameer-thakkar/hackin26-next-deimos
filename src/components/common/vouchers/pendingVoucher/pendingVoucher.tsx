@@ -15,18 +15,31 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 import { strings } from 'Constants/strings';
 
 import { LineDivider } from '../commonStyles';
+import { TVoucherData } from '../voucher/interface';
 
 import { PendingVoucherContainer } from './styles';
 
-export default function PendingVoucher({ bookingDetails, language }: any) {
+interface IPendingVoucher extends TVoucherData {
+	language: string;
+}
+
+export default function PendingVoucher({
+	bookingDetails,
+	language,
+}: Pick<IPendingVoucher, 'bookingDetails' | 'language'>) {
 	const {
 		extraInformationHtml,
 		bookingID,
 		tour,
+		comboProduct,
 		tourStartTime,
 		tourDate,
 		vendor,
 	} = bookingDetails;
+
+	const displayTourName = comboProduct
+		? tour?.parentTourGroupName
+		: tour?.tourGroupName;
 
 	return (
 		<PendingVoucherContainer>
@@ -52,7 +65,7 @@ export default function PendingVoucher({ bookingDetails, language }: any) {
 						</div>
 					)}
 				</div>
-				<h2>{tour.tourGroupName}</h2>
+				<h2>{displayTourName}</h2>
 				<h4>
 					{tourDate ? dayjs(tourDate).format('MMM DD, YYYY') : ''},{' '}
 					{tourStartTime

@@ -118,6 +118,7 @@ export interface TVoucherData {
 	bookingDetails: {
 		extraInformationHtml: string;
 		bookingID: string;
+		comboProduct?: boolean;
 		bookingCreationDate: string;
 		customerName: string;
 		paxDetails: MVoucher.IPaxDetail[];
