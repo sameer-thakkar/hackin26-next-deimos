@@ -158,6 +158,7 @@ export const ReviewerImage = styled.div`
 	img {
 		min-width: 4.8rem;
 		min-height: 4.8rem;
+		border-radius: 50%;
 	}
 `;
 
