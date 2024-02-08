@@ -59,6 +59,7 @@ export const SubmitReview: React.FC<ISendbirdSubmitReview> = props => {
 						width={ICON_DIMENSIONS}
 						alt='Not happy'
 						className='rating-image'
+						loading='eager'
 					/>
 				</div>
 				<div
@@ -73,6 +74,7 @@ export const SubmitReview: React.FC<ISendbirdSubmitReview> = props => {
 						width={ICON_DIMENSIONS}
 						alt='Happy'
 						className='rating-image'
+						loading='eager'
 					/>
 				</div>
 			</div>
