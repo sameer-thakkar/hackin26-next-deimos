@@ -16,6 +16,7 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getValidatedTourTime,
 	isFlexiStart,
 	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
@@ -36,7 +37,11 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
-import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -143,14 +148,20 @@ const BottomBarElements = ({
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 
 		if (isPaxStage && liveInventoryCheck) {
+			const inventoryLocalTime = getValidatedTourTime({
+				pricing,
+				tourId,
+				selectedDate,
+				selectedTime,
+			});
 			const shouldUpdateInventory =
 				await requestLiveInventoryCheckByProduct([
 					{
 						tourId,
 						inventoryLocalDate: selectedDate,
-						inventoryLocalTime: selectedTime,
+						inventoryLocalTime,
 						bookingFlowType: 'VARIANT',
-						paxTypeMap: selectionMap,
+						paxToCountMap: selectionMap,
 					},
 				]);
 
@@ -167,18 +178,28 @@ const BottomBarElements = ({
 						: selectedVariantId,
 				});
 
-				dispatch(
-					setBookingTourId({
-						id,
-						tourId: null,
-						defaultSelection: null,
-					}),
-				);
+				if (!hasSingleVariant) {
+					dispatch(
+						setBookingTourId({
+							id,
+							tourId: null,
+							defaultSelection: null,
+						}),
+					);
+
+					dispatch(
+						setBookingVariantId({
+							id,
+							variantId: null,
+							defaultSelection: null,
+						}),
+					);
+				}
 
 				dispatch(
-					setBookingVariantId({
+					setBookingTime({
 						id,
-						variantId: null,
+						time: null,
 						defaultSelection: null,
 					}),
 				);

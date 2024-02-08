@@ -268,6 +268,7 @@ const TourDetailsSelection = ({
 					const tours = getToursForLiveInventoryCheck({
 						tourIds,
 						booking,
+						pricing,
 					});
 
 					const shouldUpdateInventory =
@@ -277,12 +278,14 @@ const TourDetailsSelection = ({
 						fetchNonCachedInventoryForCombos({
 							tours,
 							tourIds,
+							variantId: booking?.selectedVariantId,
 						});
 						trackLiveInventoryEvent({ tourIds });
 
 						const selectStageRoute = getBookingFlowRoute({
 							stage: BOOKING_FLOW_STAGE.SELECT,
 							lang: Router.query.lang,
+							variantId: booking?.selectedVariantId,
 							whitelistedQueryparams: {
 								showInventoryPopup: true,
 							},
@@ -292,6 +295,7 @@ const TourDetailsSelection = ({
 							id,
 							stage: BOOKING_FLOW_STAGE.SELECT,
 							lang: Router.query.lang,
+							variantId: booking?.selectedVariantId,
 							whitelistedQueryparams: {
 								showInventoryPopup: true,
 							},

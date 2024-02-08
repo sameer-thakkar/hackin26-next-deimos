@@ -181,7 +181,10 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 	componentDidUpdate(prevProps: selectPaxScreenProps) {
 		const { id, booking, pricing, onFetchBreakup } = this.props;
-		if (hasCustomerCountChanged(booking, prevProps.booking)) {
+		if (
+			validateAllSelections({ booking, pricing }) &&
+			hasCustomerCountChanged(booking, prevProps.booking)
+		) {
 			onFetchBreakup({ id, booking, pricing, applyingPromo: false });
 		}
 	}

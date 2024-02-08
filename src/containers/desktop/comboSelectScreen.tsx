@@ -60,6 +60,7 @@ import {
 import {
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
+	pushPageQuery,
 	removePageQuery,
 	replacePageQuery,
 } from 'Utils/urlUtils';
@@ -316,7 +317,11 @@ const ComboSelectScreen = ({
 		}
 
 		if (liveInventoryCheck) {
-			const tours = getToursForLiveInventoryCheck({ tourIds, booking });
+			const tours = getToursForLiveInventoryCheck({
+				tourIds,
+				booking,
+				pricing,
+			});
 
 			const shouldUpdateInventory =
 				await requestLiveInventoryCheckByProduct(tours);
@@ -331,17 +336,25 @@ const ComboSelectScreen = ({
 				trackLiveInventoryEvent({ tourIds });
 				replacePageQuery({}, false, {});
 				dispatch(resetBookingStore({ id }));
-				dispatch(
-					setBookingVariantId(
-						{
-							id,
-							variantId: selectedVariantId,
-						},
-						false,
-					),
-				);
+				if (selectedVariantId) {
+					dispatch(
+						setBookingVariantId(
+							{
+								id,
+								variantId: selectedVariantId,
+							},
+							false,
+						),
+					);
 
-				return fetchNonCachedInventoryForCombos({ tours, tourIds });
+					pushPageQuery({ variantId: selectedVariantId }, false, {});
+				}
+
+				return fetchNonCachedInventoryForCombos({
+					tours,
+					tourIds,
+					variantId: selectedVariantId,
+				});
 			}
 		}
 

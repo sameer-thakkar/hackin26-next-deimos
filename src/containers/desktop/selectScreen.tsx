@@ -43,12 +43,18 @@ import {
 	getAnalyticsFlowType,
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
+	getDefaultPaxTypeMap,
 	getFirstSlotForSelectedTour,
+	getValidatedTourTime,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
+import {
+	getPriceProfile,
+	isLttShow,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { getCookie } from 'Utils/cookieUtils';
@@ -688,38 +694,69 @@ const SelectScreen = ({
 		const { liveInventoryCheck } = product;
 		const { query, pathname, asPath } = router;
 
+		if (
+			!selectedTime ||
+			!validateTimeSelection(pricing, selectedDate, selectedTime)
+		) {
+			toggleHighlightTimeSelection(true);
+			return;
+		}
+
 		if (liveInventoryCheck) {
+			// Since PAX selection is on checkout so hardcoding primary PAX type with 2
+			const priceProfile = getPriceProfile(pricing, booking);
+			const paxToCountMap = getDefaultPaxTypeMap(priceProfile);
+			const inventoryLocalTime = getValidatedTourTime({
+				pricing,
+				tourId,
+				selectedDate,
+				selectedTime,
+			});
+
 			const shouldUpdateInventory =
 				await requestLiveInventoryCheckByProduct([
 					{
 						tourId,
 						inventoryLocalDate: selectedDate,
-						inventoryLocalTime: selectedTime,
+						inventoryLocalTime,
 						bookingFlowType: 'VARIANT',
+						paxToCountMap,
 					},
 				]);
 
 			if (shouldUpdateInventory) {
+				const hasSingleVariant = isSingleVariantProduct(product);
 				toggleLiveInventoryPopup(true);
 				trackLiveInventoryEvent({ tourId, variantId });
 
-				dispatch(
-					setBookingTourId({
-						id: query.id,
-						tourId: null,
-						defaultSelection: null,
-					}),
-				);
-				removePageQuery(QUERY_PARAM.TOUR_ID);
+				if (!hasSingleVariant) {
+					dispatch(
+						setBookingTourId({
+							id: query.id,
+							tourId: null,
+							defaultSelection: null,
+						}),
+					);
+					removePageQuery(QUERY_PARAM.TOUR_ID);
+
+					dispatch(
+						setBookingVariantId({
+							id: query.id,
+							variantId: null,
+							defaultSelection: null,
+						}),
+					);
+					removePageQuery(QUERY_PARAM.VARIANT_ID);
+				}
 
 				dispatch(
-					setBookingVariantId({
+					setBookingTime({
 						id: query.id,
-						variantId: null,
+						time: null,
 						defaultSelection: null,
 					}),
 				);
-				removePageQuery(QUERY_PARAM.VARIANT_ID);
+				removePageQuery(QUERY_PARAM.TIME);
 
 				return fetchNonCachedInventory({ selectedDate });
 			}
@@ -731,13 +768,6 @@ const SelectScreen = ({
 			currentStage === BOOKING_FLOW_STAGE.SEATMAP_SELECT
 				? BOOKING_FLOW_STAGE.SEATMAP_VARIANT
 				: BOOKING_FLOW_STAGE.CHECKOUT;
-		if (
-			!selectedTime ||
-			!validateTimeSelection(pricing, selectedDate, selectedTime)
-		) {
-			toggleHighlightTimeSelection(true);
-			return;
-		}
 
 		if (selectedTime === FLEXIBLE_START_TIME) {
 			// Is Single Time Single Tour and Flexi product

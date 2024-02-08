@@ -1905,23 +1905,56 @@ export const getAvailableToursCount = (inventoryData: any, date: any) => {
 	return Array.isArray(availableTourIds) ? availableTourIds.length : null;
 };
 
+export const getValidatedTourTime = ({
+	pricing,
+	tourId,
+	selectedDate,
+	selectedTime,
+}: {
+	pricing: any;
+	tourId: string;
+	selectedDate: string;
+	selectedTime: string;
+}) => {
+	if (selectedTime === FLEXIBLE_START_TIME) {
+		const { startTime } = getFirstSlotForSelectedTour({
+			pricing,
+			selectedDate,
+			tourId,
+		});
+
+		return startTime;
+	}
+
+	return selectedTime;
+};
+
 export const getToursForLiveInventoryCheck = ({
 	tourIds,
 	booking,
+	pricing,
 }: {
 	tourIds?: string[];
 	booking: Record<string, any>;
+	pricing: Record<string, any>;
 }): LiveInventoryPropsType[] =>
 	(tourIds ?? [])?.map((tourId: string) => {
 		const { selectedTourDate, selectedTourTime, tourSelectionMap } =
 			getTourSelectionState(booking, tourId) ?? {};
 
+		const inventoryLocalTime = getValidatedTourTime({
+			pricing,
+			tourId,
+			selectedDate: selectedTourDate,
+			selectedTime: selectedTourTime,
+		});
+
 		return {
 			tourId,
 			inventoryLocalDate: selectedTourDate,
-			inventoryLocalTime: selectedTourTime,
+			inventoryLocalTime,
 			bookingFlowType: 'VARIANT',
-			paxTypeMap: tourSelectionMap,
+			paxToCountMap: tourSelectionMap,
 		};
 	});
 
@@ -1946,3 +1979,20 @@ export const getUserFieldQAMarkers = (identifier: string) => ({
 	error: `${identifier}-error`,
 	inputBox: `${identifier}-input-box`,
 });
+
+export const getDefaultPaxTypeMap = (
+	priceProfile: Record<string, any> | null,
+) => {
+	const profileType = priceProfile?.persons ?? [];
+
+	const isGroupTypeProduct =
+		priceProfile?.priceProfileType === PROFILE_TYPE.PER_GROUP;
+	const primaryProfile = profileType[0] ?? {};
+
+	const defaultPaxType = isGroupTypeProduct
+		? PAX_TYPES.GROUP
+		: PAX_TYPES.ADULT;
+	const primaryPaxType = primaryProfile.type ?? defaultPaxType;
+
+	return { [primaryPaxType]: 2 };
+};

@@ -234,6 +234,7 @@ export const AVAILABILITY_TYPE = {
 
 export const PAX_TYPES = {
 	GROUP: 'GROUP',
+	ADULT: 'ADULT',
 };
 
 export const TIME = {

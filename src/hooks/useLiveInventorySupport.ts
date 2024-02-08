@@ -22,7 +22,7 @@ export type LiveInventoryPropsType = {
 	inventoryLocalDate: string;
 	inventoryLocalTime: string;
 	bookingFlowType?: 'VARIANT';
-	paxTypeMap?: Record<string, number>;
+	paxToCountMap: Record<string, number>;
 };
 
 export const useLiveInventorySupport = ({
@@ -104,9 +104,11 @@ export const useLiveInventorySupport = ({
 		({
 			tourIds,
 			tours,
+			variantId,
 		}: {
 			tourIds: string[];
 			tours: LiveInventoryPropsType[];
+			variantId?: string;
 		}) => {
 			const calendarAPIFetchPromises = tourIds.map((tourId: any) =>
 				dispatch(
@@ -165,6 +167,7 @@ export const useLiveInventorySupport = ({
 						productId: tourGroupId,
 						flushExistingInventories: true,
 						shouldFetchLiveInventory: true,
+						variantId,
 						...(dateRange ?? {}),
 					}),
 				),
