@@ -12,13 +12,14 @@ import { read, write } from 'store/storages/localStorage';
 
 import { trackTravelAssistantEnabled } from '@headout/aqua';
 
-import { hideChatWidget } from 'Utils/chatUtils';
+import { addStyleToHideChatWidget } from 'Utils/chatUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	closeSendbirdOverlay,
 	FLUFFY_LOCAL_STORAGE_KEYS,
 } from 'Utils/sendbirdUtils';
 import {
+	getDomainConfig,
 	getIsFluffyActive,
 	getIsSendbirdOverlayOpen,
 	getSendbirdDesktopOverlayExitAnimation,
@@ -32,6 +33,7 @@ import {
 	isManageBookingPageUrl,
 } from 'Utils/urlUtils';
 
+import { setDomainConfig } from 'Actions/domainConfig';
 import {
 	setEnableSendbirdDesktopOverlayExitAnimation,
 	setIsFluffyActive,
@@ -84,6 +86,7 @@ export const SendbirdFab = (props: ISendbirdFab) => {
 		isFluffyActive,
 		isSendbirdOverlayOpen,
 		enableDesktopExitAnimation,
+		domainConfig,
 	} = useSelector(state => ({
 		globalUser: getUser(state),
 		sendbirdUser: getSendbirdUserContextSlice(state),
@@ -91,6 +94,7 @@ export const SendbirdFab = (props: ISendbirdFab) => {
 		isSendbirdOverlayOpen: getIsSendbirdOverlayOpen(state),
 		enableDesktopExitAnimation:
 			getSendbirdDesktopOverlayExitAnimation(state),
+		domainConfig: getDomainConfig(state),
 	}));
 
 	const isFluffyAnimationShownOnMB = useMemo(
@@ -110,6 +114,15 @@ export const SendbirdFab = (props: ISendbirdFab) => {
 				isCityPage),
 		[isCityPage, isHomePage, isManageBookingPage, location, sendbirdUser],
 	);
+
+	const disableLivechat = () => {
+		dispatch(
+			setDomainConfig({
+				...domainConfig,
+				disableLiveChat: true,
+			}),
+		);
+	};
 
 	const onFluffyIconClick = useCallback(() => {
 		if (!isDesktop) {
@@ -203,7 +216,7 @@ export const SendbirdFab = (props: ISendbirdFab) => {
 	useEffect(() => {
 		if (sendbirdUser?.isTravelAssistantEnabled) {
 			try {
-				hideChatWidget();
+				disableLivechat();
 			} catch (error) {
 				//no-op
 			}
@@ -239,6 +252,8 @@ export const SendbirdFab = (props: ISendbirdFab) => {
 					setDisplayFabActive();
 				}, 2400);
 			}
+
+			disableLivechat();
 		}
 
 		return () => {

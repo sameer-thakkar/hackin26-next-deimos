@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify';
+
 import { SALES_TRACKER_ID } from 'Constants/constants';
 
 import { getLiveChatLicenceKey } from './keyUtils';
@@ -124,4 +126,21 @@ export const hideChatWidget = () => {
 	const chatContainer = document.getElementById('chat-widget-container');
 	if (!chatContainer) return;
 	chatContainer.style.display = 'none';
+};
+
+export const addStyleToHideChatWidget = () => {
+	if (!document.getElementById('hideChatWidgetStyle')) {
+		const styleTag = document.createElement('style');
+		styleTag.id = 'hideChatWidgetStyle';
+		styleTag.innerHTML = DOMPurify.sanitize(
+			`#chat-widget-container { display: none; }`,
+		);
+		document.head.appendChild(styleTag);
+
+		return () => {
+			document.head.removeChild(styleTag);
+		};
+	}
+
+	return () => {};
 };

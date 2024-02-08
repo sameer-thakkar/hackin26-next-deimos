@@ -17,10 +17,12 @@ const LiveChat = ({ isBot, location }: Props) => {
 	const isLiveChatDisabled = useSelector(
 		state => getDomainConfig(state)?.disableLiveChat,
 	);
+
 	React.useEffect(() => {
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
-		if (!isBot && !isLiveChatDisabled) {
-			isHelpPage
+
+		if (!isBot) {
+			isHelpPage || isLiveChatDisabled
 				? loadChat({
 						isDelayed: false,
 						hideChatBubble: true,
