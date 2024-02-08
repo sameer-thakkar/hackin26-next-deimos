@@ -19,7 +19,7 @@ type ImageObj = {
 	title?: string;
 };
 
-interface VideoTypeProps {
+export interface VideoTypeProps {
 	url: string;
 	fallbackImage?: ImageObj;
 	isMuted?: boolean;
@@ -204,7 +204,7 @@ const Video: React.FC<VideoTypeProps> = ({
 				loop={isLooped}
 				width={width}
 				height={height}
-				poster={useVideoPoster && fallbackImageUrl}
+				poster={useVideoPoster ? fallbackImageUrl : undefined}
 				$responsive={responsive}
 				aria-label={aria?.label}
 				aria-labelledby={aria?.labelledBy}

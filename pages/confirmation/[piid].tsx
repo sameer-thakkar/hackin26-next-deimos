@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
@@ -13,9 +13,14 @@ import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode } from 'Utils/stateUtils';
 
+import { changePage } from 'Actions/page';
+import { setSendbirdUserContext } from 'Actions/sendbird';
+import { ISendbirdUser } from 'Reducers/sendbird';
+
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
+	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -122,17 +127,21 @@ const ConfirmationPageWrapper = styled.div`
 	}
 `;
 
+const isMobile = !PlatformUtils.isDesktop();
 const ConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
-	const isMobile = !PlatformUtils.isDesktop();
-
-	const { currentCityCode } = useSelector(state => {
-		return {
-			currentCityCode: getCurrentCityCode(state),
-		};
-	});
+	const dispatch = useDispatch();
+	const { currentCityCode } = useSelector(state => ({
+		currentCityCode: getCurrentCityCode(state),
+	}));
 	const [multiCityVariant, setMultiCityVariant] = useState('');
+	const setSendbirdWebUserContext = (sendbirdUser: ISendbirdUser) => {
+		const { name, email } = sendbirdUser || {};
+		if (name && email) {
+			dispatch(setSendbirdUserContext(sendbirdUser));
+		}
+	};
 
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -144,7 +153,6 @@ const ConfirmationPage = () => {
 
 	useEffect(() => {
 		if (isMobile) return;
-
 		const overrideToTreatmentFlow =
 			cookies.get()[COOKIE.SANDBOX_ID] === 'nearby_city_treatment';
 
@@ -171,10 +179,20 @@ const ConfirmationPage = () => {
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
 				multiCityVariant={multiCityVariant}
+				setSendbirdWebUserContext={setSendbirdWebUserContext}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
 	);
+};
+
+/**
+ * Setting the page type to be order confirmation
+ */
+ConfirmationPage.getInitialProps = async ({ store }: any) => {
+	await store.dispatch(changePage(PAGE_TYPE.ORDER_CONFIRMATION));
+
+	return {};
 };
 
 export default ConfirmationPage;

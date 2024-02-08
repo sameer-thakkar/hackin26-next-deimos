@@ -165,6 +165,23 @@ const GoogleOneTapSignin = dynamic(
 	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
 );
+
+const SendbirdScreenHandler = dynamic(
+	() =>
+		import('Components/common/sendbird/ScreenHandler').then(
+			module => module.SendbirdScreenHandler,
+		),
+	{ ssr: true },
+);
+
+const SendbirdFab = dynamic(
+	() =>
+		import('Components/common/sendbird/SendbirdFab').then(
+			module => module.SendbirdFab,
+		),
+	{ ssr: true },
+);
+
 const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'), {
 	ssr: false,
 });
@@ -801,6 +818,9 @@ class AppElements extends App<Props> {
 					<GlobalFocusStyle />
 					<AquaGlobalStyleObject />
 					<Analytics host={host} />
+					<SendbirdScreenHandler />
+
+					<SendbirdFab location={location} />
 					<AlgoliaSearchContextProvider
 						isBookingPage={isBookingPage}
 						searchIndexes={ALGOLIA_SEARCH_INDEXES}
@@ -828,7 +848,6 @@ class AppElements extends App<Props> {
 									isDesktop={PlatformUtils.isDesktop()}
 								/>
 							</Conditional>
-
 							<Conditional if={pageLoaded && !hideCommonHeader}>
 								<CommonHeader
 									currentPage={currentPage}

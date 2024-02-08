@@ -168,7 +168,7 @@ export const PAGE_TYPE = {
 	SELECT: 'Select Page',
 	TOURS: 'Tours Page',
 	CHECKOUT: 'Checkout Page',
-	ORDER_CONFIRMATION: 'Order Confirmation Page',
+	ORDER_CONFIRMATION: 'Bookings Confirmation Page',
 	REFERRAL: 'Referral Page',
 	SCHOLARSHIP: 'Scholarship Page',
 	ERROR: 'Error Page',
@@ -1523,6 +1523,7 @@ export const DESCRIPTORS_RANKING_LOGIC = [
 export const MODAL_CLOSE_REASON = {
 	CLICK_OUTSIDE: 'CLICK_OUTSIDE',
 	CLOSE_BUTTON: 'CLOSE_BUTTON',
+	AUTOMATIC: 'AUTOMATIC',
 };
 
 export const MAX_DESCRIPTORS_DISPLAYED = 6;
@@ -2592,6 +2593,27 @@ export const CTA_TYPE = {
 export const SHORTER_CACHE_AGE = 10;
 
 export const LOCALHOST = 'http://localhost:4000';
+
+export const SENDBIRD_MASCOT = {
+	VIDEO_URL:
+		'https://cdn-imgix.headout.com/assets/images/sendbird/mascot.mp4',
+	PLACEHOLDER_IMAGE_URL:
+		'https://cdn-imgix.headout.com/assets/images/sendbird/mascot_placeholder_7.png',
+};
+
+export const FLUFFY_LOTTIE = {
+	LOADING_URL:
+		'https://tourlandish.s3.amazonaws.com/assets/lottie/mascotLoader.json',
+	WAVE_URL:
+		'https://tourlandish.s3.amazonaws.com/assets/lottie/fluffyWave.json',
+	ICON_URL:
+		'https://tourlandish.s3.amazonaws.com/assets/lottie/fluffyIcon.json',
+};
+
+export const FLUFFY_RATING_IMAGE_URLS = {
+	POSITIVE: 'https://cdn-imgix.headout.com/assets/images/sendbird/happy.png',
+	NEGATIVE: 'https://cdn-imgix.headout.com/assets/images/sendbird/sad.png',
+};
 
 export const COOKIE_DELIMITER = '-';
 

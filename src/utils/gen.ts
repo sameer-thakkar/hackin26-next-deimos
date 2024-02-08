@@ -698,7 +698,7 @@ export const checkIsCorrectNumType = (
 	)
 		return false;
 	return true;
-}
+};
 
 export const isSubstring = (
 	str: string,

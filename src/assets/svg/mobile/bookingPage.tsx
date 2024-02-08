@@ -450,3 +450,29 @@ export const SeatmapExpand = () => (
 		/>
 	</svg>
 );
+
+export const CrossIconWhite = (props: React.SVGProps<SVGSVGElement>) => {
+	return (
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width={12}
+			height={12}
+			viewBox='0 0 12 12'
+			fill='none'
+			{...props}
+		>
+			<path
+				d='M11.3327 0.666992L0.666016 11.3337'
+				stroke='white'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M0.666016 0.666992L11.3327 11.3337'
+				stroke='white'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

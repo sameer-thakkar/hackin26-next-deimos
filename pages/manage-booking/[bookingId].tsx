@@ -1,9 +1,12 @@
 import React from 'react';
+import { useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { changePage } from 'Actions/page';
+import { setSendbirdUserContext } from 'Actions/sendbird';
+import { ISendbirdUser } from 'Reducers/sendbird';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -173,11 +176,20 @@ const ManageBookings = () => {
 	const { query } = useRouter();
 	const { bookingId, emailId } = query;
 
+	const dispatch = useDispatch();
+	const setSendbirdWebUserContext = (sendbirdUser: ISendbirdUser) => {
+		const { name, email } = sendbirdUser || {};
+		if (name && email) {
+			dispatch(setSendbirdUserContext(sendbirdUser));
+		}
+	};
+
 	return (
 		<ManageBookingsWrapper>
 			<ManageBookingScreen
 				bookingId={bookingId ? Number(bookingId) : undefined}
 				emailId={emailId ? (emailId as string) : undefined}
+				setSendbirdWebUserContext={setSendbirdWebUserContext}
 			/>
 		</ManageBookingsWrapper>
 	);

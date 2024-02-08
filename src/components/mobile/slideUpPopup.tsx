@@ -1,4 +1,11 @@
-import { useEffect, useState } from 'react';
+import {
+	forwardRef,
+	ReactNode,
+	RefAttributes,
+	useEffect,
+	useImperativeHandle,
+	useState,
+} from 'react';
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
@@ -16,9 +23,10 @@ const DrawerContainer = styled.div<{
 	$zIndex?: number;
 	$animationState?: string | null;
 	$hideScrollBar?: boolean;
+	$disableTop?: boolean;
 }>`
 	position: fixed;
-	top: 0;
+	${({ $disableTop }) => (!$disableTop ? 'top: 0;' : '')};
 	left: 0;
 	right: 0;
 	bottom: 0;
@@ -112,9 +120,13 @@ const Header = styled.div<{ headerPaddingBottom?: number }>`
 		headerPaddingBottom ? `${headerPaddingBottom}rem` : '2.4rem'};
 `;
 
-type Props = {
+export interface ISlideUpPopupRef {
+	closePopup: () => void;
+}
+
+export interface ISlideUpPoupup {
 	children?: any;
-	heading?: string;
+	heading?: string | JSX.Element;
 	visible?: boolean;
 	onClose?: (...args: any[]) => any;
 	isFullWidthSlider?: boolean;
@@ -131,40 +143,48 @@ type Props = {
 	hideScrollBar?: boolean;
 	closeAnimationDelay?: number;
 	showHeading?: boolean;
-};
+	closeBtnDimensions?: number;
+	withoutBackground?: boolean;
+	shouldToggleBodyOverflow?: boolean;
+	disableTopPositionForDrawer?: boolean;
+}
 
-const SlideUpPopup = ({
-	heading,
-	children,
-	isFullWidthSlider,
-	onClose,
-	headerPaddingBottom,
-	showCloseButton = true,
-	popupHeight = '80%',
-	backgroundZIndex,
-	minRemGapFromTop,
-	takeContentHeight = false,
-	headerStyles,
-	bodyStyles,
-	headingStyles,
-	hideScrollBar = false,
-	wrapperStyles,
-	closeAnimationDelay = 100,
-	showHeading = true,
-}: Props) => {
+const SlideUpPopup: React.ForwardRefExoticComponent<
+	ISlideUpPoupup & { children?: ReactNode } & RefAttributes<ISlideUpPopupRef>
+> = forwardRef((props, popupRef) => {
+	const {
+		heading,
+		children,
+		isFullWidthSlider,
+		onClose,
+		headerPaddingBottom,
+		showCloseButton = true,
+		popupHeight = '80%',
+		backgroundZIndex,
+		minRemGapFromTop,
+		takeContentHeight = false,
+		headerStyles,
+		bodyStyles,
+		headingStyles,
+		hideScrollBar = false,
+		wrapperStyles,
+		closeAnimationDelay = 100,
+		showHeading = true,
+		closeBtnDimensions = 20,
+		withoutBackground = false,
+		shouldToggleBodyOverflow = false,
+		disableTopPositionForDrawer = false,
+	} = props;
 	const [animationState, setAnimationState] = useState<string>('');
 
-	// slide in animation enabler
-	useEffect(() => {
-		setTimeout(() => {
-			setAnimationState('enter');
-		}, 50);
-	}, []);
-
-	useEffect(() => {
-		toggleBodyOverflow(false);
-		return () => toggleBodyOverflow(true);
-	});
+	const toggleBodyOverflow = (overflow: any) => {
+		if (window?.document?.body)
+			if (!overflow) {
+				window?.document?.body?.classList?.add('overflow-hidden');
+			} else if (overflow) {
+				window?.document?.body?.classList?.remove('overflow-hidden');
+			}
+	};
 
 	const closeClickEvent = (cause: any) => {
 		toggleBodyOverflow(true);
@@ -176,33 +196,54 @@ const SlideUpPopup = ({
 		}
 	};
 
-	const toggleBodyOverflow = (overflow: any) => {
-		if (window?.document?.body)
-			if (!overflow) {
-				window?.document?.body?.classList?.add('overflow-hidden');
-			} else if (overflow) {
-				window?.document?.body?.classList?.remove('overflow-hidden');
-			}
-	};
-
 	const customStyle = {
 		height: takeContentHeight ? 'auto' : popupHeight,
 		maxHeight: minRemGapFromTop && `calc(100vh - ${minRemGapFromTop}rem)`,
 		...wrapperStyles,
 	};
 
+	// slide in animation enabler
+	useEffect(() => {
+		let timeoutId: NodeJS.Timeout;
+		timeoutId = setTimeout(() => {
+			setAnimationState('enter');
+		}, 50);
+
+		return () => {
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+			}
+		};
+	}, []);
+
+	useEffect(() => {
+		toggleBodyOverflow(shouldToggleBodyOverflow);
+		return () => toggleBodyOverflow(true);
+	});
+
+	useImperativeHandle(popupRef, () => {
+		return {
+			closePopup: () => {
+				closeClickEvent(MODAL_CLOSE_REASON.AUTOMATIC);
+			},
+		};
+	});
+
 	return (
 		<DrawerContainer
 			$zIndex={backgroundZIndex}
 			$animationState={animationState}
 			$hideScrollBar={hideScrollBar}
+			$disableTop={disableTopPositionForDrawer}
 			className='drawer-container'
 		>
-			<Background
-				onClick={() =>
-					closeClickEvent(MODAL_CLOSE_REASON.CLICK_OUTSIDE)
-				}
-			/>
+			<Conditional if={!withoutBackground}>
+				<Background
+					onClick={() =>
+						closeClickEvent(MODAL_CLOSE_REASON.CLICK_OUTSIDE)
+					}
+				/>
+			</Conditional>
 			<div
 				className={`slideup-popup-content-wrapper ${
 					isFullWidthSlider ? 'full-width' : ''
@@ -222,7 +263,6 @@ const SlideUpPopup = ({
 						>
 							{heading}
 						</TextBlock>
-
 						<Conditional if={showCloseButton}>
 							<div
 								onClick={() =>
@@ -232,7 +272,10 @@ const SlideUpPopup = ({
 								}
 								data-qa-marker='mobile-popup-close-button'
 							>
-								<CloseMin />
+								<CloseMin
+									width={closeBtnDimensions}
+									height={closeBtnDimensions}
+								/>
 							</div>
 						</Conditional>
 					</Header>
@@ -243,6 +286,7 @@ const SlideUpPopup = ({
 			</div>
 		</DrawerContainer>
 	);
-};
+});
 
+SlideUpPopup.displayName = 'SlideUpPopup';
 export default SlideUpPopup;

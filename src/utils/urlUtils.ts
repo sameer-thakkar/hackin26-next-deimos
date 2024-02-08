@@ -728,7 +728,7 @@ export const addQueryParamsToUrl = (
 };
 
 export const checkRouteMatch = (routeToCheck: string, location: BaseRouter) => {
-	const { asPath, pathname } = location;
+	const { asPath, pathname } = location || {};
 
 	return asPath?.includes(routeToCheck) || pathname?.includes(routeToCheck);
 };

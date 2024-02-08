@@ -14,6 +14,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { updateFluffyActiveStatus } from 'Utils/sendbirdUtils';
 import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 

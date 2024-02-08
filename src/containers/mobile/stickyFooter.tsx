@@ -37,7 +37,7 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	bottom: 0;
 	width: 100%;
 	background-color: #fff;
-	z-index: 100;
+	z-index: 10003;
 	border-top: 1px solid #e2e2e2;
 	display: flex;
 	justify-content: space-around;
