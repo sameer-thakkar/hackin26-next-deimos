@@ -13,6 +13,11 @@ jest.mock('@headout/aqua', () => ({
 	default: () => {},
 }));
 
+jest.mock('@headout/aqua/src/constants/labels/english', () => ({
+	__esModule: true,
+	default: () => {},
+}));
+
 const MockedObserver = class {
 	readonly root: Element | null;
 
