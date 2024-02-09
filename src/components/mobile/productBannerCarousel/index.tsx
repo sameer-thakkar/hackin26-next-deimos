@@ -185,6 +185,14 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 
 			<Conditional if={isGalleryOpen}>
 				<PhotoGallery
+					isGalleryOpen
+					initialIndex={
+						activeSlide === 0 && videoUrl
+							? 0
+							: videoUrl
+							? activeSlide + 1
+							: activeSlide
+					}
 					onClose={() => {
 						setGalleryOpen(false);
 					}}

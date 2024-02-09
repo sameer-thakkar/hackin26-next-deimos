@@ -28,6 +28,7 @@ import {
 	PhotoGallerySidebar,
 	PhotoGalleryTabs,
 	PhotoGalleryWrapper,
+	Pill,
 	PreviewContainer,
 	PreviewItem,
 	TopWrapper,
@@ -98,15 +99,17 @@ const PhotoGallery = ({
 		reviews,
 	});
 
-	useCaptureClickOutside(modalRef, onClose);
-
 	useEffect(() => {
-		if (initialIndex) setActiveIndex(initialIndex);
+		setActiveIndex(initialIndex);
 
 		if (activeSection !== TAB_STATES.GALLERY) {
 			handleTabClick(TAB_STATES.GALLERY);
 		}
-	}, [initialIndex]);
+	}, [showGallery]);
+
+	useEffect(() => {
+		setActiveIndex(0);
+	}, [activeSection]);
 
 	const GalleryTabClassnames = classNames({
 		active: activeSection === TAB_STATES.GALLERY,
@@ -121,6 +124,14 @@ const PhotoGallery = ({
 		reviewData?.reviewTime &&
 		dayjs(reviewData.reviewTime).format('MMM, YYYY');
 
+	const handleCloseGallery = () => {
+		setActiveIndex(initialIndex);
+		handleTabClick(TAB_STATES.GALLERY);
+		onClose();
+	};
+
+	useCaptureClickOutside(modalRef, handleCloseGallery);
+
 	return (
 		<PhotoGalleryWrapper>
 			<Modal open={showGallery}>
@@ -129,7 +140,7 @@ const PhotoGallery = ({
 						<PhotoGalleryHeader>
 							<LH2>{productName}</LH2>
 							<CloseButton
-								onClick={onClose}
+								onClick={handleCloseGallery}
 								aria-label='Close media gallery'
 							>
 								<CloseIcon height={16} width={16} />
@@ -163,6 +174,9 @@ const PhotoGallery = ({
 
 					<PhotoGalleryMediaContainer>
 						<MainMediaContainer>
+							<Pill>
+								{activeIndex + 1}/{mediaList.length}
+							</Pill>
 							<Swiper
 								swiperRef={ref}
 								nextPrevControls='show'

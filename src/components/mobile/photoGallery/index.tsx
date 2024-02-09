@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
@@ -58,6 +59,8 @@ type Review = {
 type TabState = 'gallery' | 'reviews';
 
 type PhotoGalleryProps = {
+	isGalleryOpen?: boolean;
+	initialIndex?: number;
 	imageUploads: ImageUpload[];
 	onOpen?: () => void;
 	onClose: () => void;
@@ -69,6 +72,8 @@ type PhotoGalleryProps = {
 };
 
 const PhotoGallery = ({
+	isGalleryOpen,
+	initialIndex,
 	imageUploads,
 	onOpen,
 	onClose,
@@ -109,6 +114,13 @@ const PhotoGallery = ({
 	const ReviewTabClassnames = classNames({
 		active: activeSection === TAB_STATES.REVIEWS,
 	});
+
+	useEffect(() => {
+		if (initialIndex) setActiveIndex(initialIndex);
+		if (activeSection !== TAB_STATES.GALLERY) {
+			handleTabClick(TAB_STATES.GALLERY);
+		}
+	}, [isGalleryOpen]);
 
 	return (
 		<SlideUpPopup
@@ -256,7 +268,7 @@ const PhotoGallery = ({
 									>
 										<CarouselVideo>
 											<YoutubeVideo
-												autoplay
+												autoplay={initialIndex === 0}
 												isMobile
 												videoUrl={item.youtubeUrl}
 											/>

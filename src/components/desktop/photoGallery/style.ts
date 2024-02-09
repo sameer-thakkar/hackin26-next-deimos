@@ -97,6 +97,8 @@ export const MainMediaContainer = styled.div`
 	height: 100%;
 	width: 100%;
 	max-width: 80rem;
+	background: ${colors.SKELETON_GREY};
+	border-radius: 1.2rem;
 
 	button {
 		&:has(svg.prev-button) {
@@ -110,6 +112,18 @@ export const MainMediaContainer = styled.div`
 	${ArrowButton} {
 		z-index: 3;
 	}
+`;
+
+export const Pill = styled.div`
+	position: absolute;
+	border-radius: 1.7rem;
+	background: rgba(34, 34, 34, 0.8);
+	top: 1.6rem;
+	right: 1.6rem;
+	padding: 0.3rem 0.8rem 0.5rem 0.8rem;
+	z-index: 2;
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 `;
 
 export const PhotoGallerySidebar = styled.div`
@@ -140,9 +154,15 @@ export const PreviewItem = styled.li`
 		object-fit: cover;
 		border-radius: 0.8rem;
 		transition: border 150ms linear;
+		background: ${colors.SKELETON_GREY};
+
 		&.active {
 			border: solid ${colors.WHITE} 2px;
 			border-radius: 1rem;
+		}
+
+		&:hover {
+			cursor: pointer;
 		}
 	}
 `;

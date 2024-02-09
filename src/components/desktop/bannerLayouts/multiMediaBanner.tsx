@@ -173,7 +173,9 @@ const MultiMediaBanner = ({
 							alt={image?.alt}
 							width={304}
 							height={194}
-							onClick={() => handleShowGallery(index + 1)}
+							onClick={() =>
+								handleShowGallery(index + (hasVideo ? +2 : 1))
+							}
 						/>
 					</div>
 				));
