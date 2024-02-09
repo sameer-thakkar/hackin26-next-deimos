@@ -5,12 +5,24 @@ import classNames from 'classnames';
 import dayjs from 'dayjs';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	Descriptor,
+	DescriptorAction,
+	DescriptorsWrapper,
+	DescriptorTitle,
+	IconWrapper,
+	InfoWrapper,
+	LongDescriptorsWrapper,
+	ModalWrapper,
+} from 'Components/common/descriptors/style';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
+import type {
+	TOperatingDaySchedule,
+	TPoiData,
+} from 'Components/desktop/operatingHoursTable/type';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import AudioGuide from 'Assets/svg/descriptors/audioGuide';
 import Duration from 'Assets/svg/descriptors/duration';
 import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
@@ -33,44 +45,46 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import {
-	Descriptor,
-	DescriptorAction,
-	DescriptorsWrapper,
-	DescriptorTitle,
-	IconWrapper,
-	InfoWrapper,
-	ModalWrapper,
-	StyledDrawerContainer,
-} from './style';
+import { ProductDescriptors } from './interface';
 
-const OhDwebTable = dynamic(
-	() => import('Components/desktop/operatingHoursTable/table'),
-	{
-		ssr: false,
-	},
+const SingleOhTableMweb = dynamic(
+	() => import('Components/common/descriptors/singleOhTableMweb'),
+	{ ssr: false },
 );
 
-const OhMwebTable = dynamic(
-	() => import('Components/mobile/operatingHoursTable/table'),
-	{
-		ssr: false,
-	},
+const SingleOhTableDweb = dynamic(
+	() => import('Components/common/descriptors/singleOhTableDweb'),
+	{ ssr: false },
+);
+
+const ComboOhTableMweb = dynamic(
+	() => import('Components/common/descriptors/comboOhTableMweb'),
+	{ ssr: false },
+);
+
+const ComboOhTableDweb = dynamic(
+	() => import('Components/common/descriptors/comboOhTableDweb'),
+	{ ssr: false },
 );
 
 type ProductDescriptor = {
-	code: string;
+	code: ProductDescriptors;
 	name: string;
 };
 
-const DESCRIPTORS_RANKING = [
-	'OPERATING_HOURS',
-	'FREE_CANCELLATION',
-	'EXTENDED_VALIDITY',
-	'FLEXIBLE_DURATION',
-	'DURATION',
-	'AUDIO_GUIDE',
-	'MEALS_INCLUDED',
+type OperatingHoursTableInfo = {
+	isCombo: boolean;
+	daySchedules: any;
+};
+
+const DESCRIPTORS_RANKING: ProductDescriptors[] = [
+	ProductDescriptors.OPERATING_HOURS,
+	ProductDescriptors.FREE_CANCELLATION,
+	ProductDescriptors.EXTENDED_VALIDITY,
+	ProductDescriptors.FLEXIBLE_DURATION,
+	ProductDescriptors.DURATION,
+	ProductDescriptors.AUDIO_GUIDE,
+	ProductDescriptors.MEALS_INCLUDED,
 ];
 
 const LongDescriptors = ({ product, lang, poiInfo }: any) => {
@@ -87,7 +101,8 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 		ticketValidity;
 
 	const [showOhTable, setShowOhTable] = useState(false);
-	const [operatingDaySchedules, setOperatingDaySchedules] = useState([]);
+	const [operatingHoursTableInfo, setOperatingHoursTableInfo] =
+		useState<OperatingHoursTableInfo | null>(null);
 	const [experienceDescriptors, setExperienceDescriptors] = useState([]);
 	const isMobile = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
@@ -123,9 +138,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 			subtext: strings.formatString(
 				strings.PPD_EXTENDED_VALIDITY,
 				ticketValidityUntilDate
-					? dayjs(ticketValidityUntilDate)
-							.tz(experienceTimezone)
-							.format('D MMM, YYYY')
+					? dayjs(ticketValidityUntilDate).format('D MMM, YYYY')
 					: dayjs()
 							.tz(experienceTimezone)
 							.add(ticketValidityUntilDaysFromPurchase, 'days')
@@ -150,7 +163,6 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 			boldSubtext: true,
 		},
 		OPERATING_HOURS: {
-			// Default to closed.
 			icon: <OperatingHoursClosed />,
 			background: colors.GREY_DS.G8,
 			label: strings.CLOSED,
@@ -180,51 +192,112 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 
 		if (
 			isTourGroupOpenDated(product) &&
-			availableDescriptors.includes('EXTENDED_VALIDITY')
+			availableDescriptors.includes(ProductDescriptors.EXTENDED_VALIDITY)
 		) {
-			const extendedValidityIndex =
-				availableDescriptors.indexOf('EXTENDED_VALIDITY');
+			const extendedValidityIndex = availableDescriptors.indexOf(
+				ProductDescriptors.EXTENDED_VALIDITY,
+			);
 			availableDescriptors.splice(extendedValidityIndex, 1);
 		}
 
 		if (!minDuration || !maxDuration) {
-			availableDescriptors.push('FLEXIBLE_DURATION');
+			availableDescriptors.push(ProductDescriptors.FLEXIBLE_DURATION);
 		} else {
-			availableDescriptors.push('DURATION');
+			availableDescriptors.push(ProductDescriptors.DURATION);
 		}
 
 		const hasOperatingHours =
 			poiInfo?.length &&
-			poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
+			poiInfo.some(
+				(poiData: TPoiData) => poiData.operatingSchedules?.length,
+			);
 
 		if (hasOperatingHours) {
-			availableDescriptors.push('OPERATING_HOURS');
+			availableDescriptors.push(ProductDescriptors.OPERATING_HOURS);
 
-			const { operatingSchedules } = poiInfo.find(
-				(poiData: any) => poiData.operatingSchedules?.length,
+			const operatingHoursInfo = poiInfo.map(
+				({ name, operatingSchedules }: TPoiData) =>
+					getOperatingHoursInfo(
+						name,
+						operatingSchedules,
+						experienceTimezone,
+					),
 			);
 
-			const operatingHoursInfo = getOperatingHoursInfo(
-				operatingSchedules,
-				experienceTimezone,
-			);
+			if (operatingHoursInfo.length > 1) {
+				const closedOperatingHours = operatingHoursInfo
+					.filter(({ isOpen }: { isOpen: boolean }) => !isOpen)
+					.sort((a: any, b: any) => {
+						if (
+							a.nextAvailableStartDate &&
+							!b.nextAvailableStartDate
+						) {
+							return -1;
+						} else if (
+							!a.nextAvailableStartDate &&
+							b.nextAvailableStartDate
+						) {
+							return 1;
+						} else if (
+							a.label !== strings.PPD_OPENS_TOMORROW &&
+							b.label === strings.PPD_OPENS_TOMORROW
+						) {
+							return -1;
+						} else if (
+							a.label === strings.PPD_OPENS_TOMORROW &&
+							b.label !== strings.PPD_OPENS_TOMORROW
+						) {
+							return 1;
+						} else {
+							return 0;
+						}
+					});
 
-			const { label, subtext, isOpen, operatingDaySchedules }: any =
-				operatingHoursInfo;
+				if (closedOperatingHours.length) {
+					const closedOperatingHoursInfo = closedOperatingHours[0];
 
-			if (operatingDaySchedules)
-				setOperatingDaySchedules(operatingDaySchedules);
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label =
+						closedOperatingHoursInfo.label;
+				} else {
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
+						<OperatingHoursOpen />
+					);
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
+						colors.FADED_GREEN;
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label =
+						operatingHoursInfo[0].label;
+				}
 
-			if (isOpen) {
-				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
-					<OperatingHoursOpen />
-				);
-				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
-					colors.FADED_GREEN;
+				setOperatingHoursTableInfo({
+					isCombo: true,
+					daySchedules: operatingHoursInfo.map(
+						({ poiName, operatingDaySchedules }: any) => ({
+							poiName,
+							operatingDaySchedules,
+						}),
+					),
+				});
+			} else {
+				const { label, subtext, isOpen, operatingDaySchedules } =
+					operatingHoursInfo[0];
+
+				if (operatingDaySchedules)
+					setOperatingHoursTableInfo({
+						isCombo: false,
+						daySchedules: operatingDaySchedules,
+					});
+
+				if (isOpen) {
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
+						<OperatingHoursOpen />
+					);
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
+						colors.FADED_GREEN;
+				}
+
+				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = label;
+				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = subtext;
 			}
-
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = label;
-			LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = subtext;
 		}
 
 		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
@@ -235,7 +308,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 	}, []);
 
 	return (
-		<>
+		<LongDescriptorsWrapper>
 			<DescriptorsWrapper>
 				{experienceDescriptors.map((descriptor, index) => {
 					const {
@@ -249,13 +322,24 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 						actionLabel,
 					} = descriptor;
 					return (
-						<Descriptor key={index}>
-							<IconWrapper $backgroundColor={background}>
+						<Descriptor
+							key={index}
+							className={classNames({
+								'is-combo':
+									!!operatingHoursTableInfo?.isCombo &&
+									!!action,
+							})}
+						>
+							<IconWrapper
+								$backgroundColor={background}
+								className='descriptor-icon'
+							>
 								{icon}
 							</IconWrapper>
 
 							<InfoWrapper
 								className={classNames({
+									'descriptor-info': true,
 									'bold-subtext': boldSubtext,
 									'no-subtext': !subtext,
 									'reversed-column': reversedColumn,
@@ -270,7 +354,14 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 							</InfoWrapper>
 
 							<Conditional if={action}>
-								<DescriptorAction onClick={action}>
+								<DescriptorAction
+									onClick={action}
+									className={classNames({
+										'descriptor-action': true,
+										'combo-action':
+											!!operatingHoursTableInfo?.isCombo,
+									})}
+								>
 									{actionLabel}
 								</DescriptorAction>
 							</Conditional>
@@ -279,71 +370,78 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 				})}
 			</DescriptorsWrapper>
 
-			{operatingDaySchedules.length > 0 && (
+			{!!operatingHoursTableInfo && (
 				<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
 					<PopUpSlide
 						visible={showOhTable}
-						isSelectorModal={true}
-						ContainerClassName='confirmation-popup-content language-popup-content'
 						allowTouchEvents
+						isSelectorModal={true}
 						fullHeight={false}
 						onClose={handleClose}
+						ContainerClassName={classNames({
+							'combo-popup-content':
+								!!operatingHoursTableInfo?.isCombo,
+						})}
 					>
-						<StyledDrawerContainer>
-							<div className='drawer-header'>
-								<div>
-									<LSpan className='block poi-name'>
-										{poiInfo[0].name}
-									</LSpan>
-									<LSpan className='block oh-name'>
-										{strings.OPERATING_HOURS}
-									</LSpan>
-								</div>
-
-								<button
-									className='close-btn'
-									onClick={handleClose}
-								>
-									<CloseIcon className='close-icon' />
-								</button>
-							</div>
-
-							<OhMwebTable
-								operatingDaySchedules={operatingDaySchedules}
-								isActiveSchedule={true}
+						<RenderOneOf
+							positionalConditions={[
+								!operatingHoursTableInfo.isCombo,
+								operatingHoursTableInfo.isCombo,
+							]}
+						>
+							<SingleOhTableMweb
+								poiName={poiInfo[0].name}
+								closeCallback={handleClose}
+								daySchedules={
+									operatingHoursTableInfo.daySchedules
+								}
 								lang={lang}
 								timezone={experienceTimezone}
 							/>
-						</StyledDrawerContainer>
+
+							<ComboOhTableMweb
+								daySchedules={
+									operatingHoursTableInfo.daySchedules
+								}
+								closeCallback={handleClose}
+								lang={lang}
+								timezone={experienceTimezone}
+							/>
+						</RenderOneOf>
 					</PopUpSlide>
 
 					<ModalWrapper onClick={handleClose}>
 						<Modal open={showOhTable}>
-							<div className='operating-hours-modal'>
-								<div className='modal-header'>
-									<LSpan className='block'>
-										{poiInfo[0].name}:{' '}
-										{strings.OPERATING_HOURS}
-									</LSpan>
-									<button onClick={handleClose}>
-										<CloseIcon className='close-icon' />
-									</button>
-								</div>
-
-								<OhDwebTable
-									operatingDaySchedules={
-										operatingDaySchedules
+							<RenderOneOf
+								positionalConditions={[
+									!operatingHoursTableInfo.isCombo,
+									operatingHoursTableInfo.isCombo,
+								]}
+							>
+								<SingleOhTableDweb
+									poiName={poiInfo[0].name}
+									closeCallback={handleClose}
+									daySchedules={
+										operatingHoursTableInfo.daySchedules
 									}
-									isActiveSchedule={true}
 									lang={lang}
 									timezone={experienceTimezone}
 								/>
-							</div>
+
+								<ComboOhTableDweb
+									daySchedules={
+										operatingHoursTableInfo.daySchedules
+									}
+									closeCallback={handleClose}
+									lang={lang}
+									timezone={experienceTimezone}
+								/>
+							</RenderOneOf>
 						</Modal>
 					</ModalWrapper>
 				</RenderOneOf>
 			)}
-		</>
+		</LongDescriptorsWrapper>
 	);
 };
 

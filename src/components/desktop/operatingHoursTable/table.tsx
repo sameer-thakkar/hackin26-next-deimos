@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import classNames from 'classnames';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -15,14 +16,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTable = styled.table`
-	tbody {
+	.oh-dweb-tbody {
 		padding: 2.4rem 3.2rem 3.2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 1.6rem;
 		color: ${colors.GREY_DS.G3};
 
-		tr {
+		.oh-dweb-tr {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 			display: flex;
 			gap: 2.4rem;
@@ -56,7 +57,7 @@ const Table = ({
 
 	return (
 		<StyledTable>
-			<tbody>
+			<tbody className='oh-dweb-tbody'>
 				{operatingDaySchedules.map((dayObj, index) => {
 					const localeWeekday =
 						localeMap[dayObj.dayOfWeek.toLowerCase()];
@@ -73,7 +74,10 @@ const Table = ({
 
 					return (
 						<tr
-							className={isActive ? 'active' : ''}
+							className={classNames({
+								'oh-dweb-tr': true,
+								active: isActive,
+							})}
 							key={index + dayObj.dayOfWeek}
 						>
 							<td>{localeWeekday}</td>

@@ -8,6 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { StarFullSvg } from 'Assets/svg/star';
 
+import { truncateNumber } from 'Utils/gen';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { strings } from 'Constants/strings';
@@ -61,6 +62,10 @@ const ProductRating = styled.button`
 		margin-left: 0.2rem;
 		color: ${colors.CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+
+		span {
+			text-decoration: underline;
+		}
 	}
 
 	svg {
@@ -157,7 +162,9 @@ const ExperienceCategoryRating = ({
 
 				<Conditional if={showRatings}>
 					<div className='product-rating-text'>
-						{`(${formattedRatingsCount})`}
+						{'('}
+						<LSpan>{truncateNumber(ratingsCount)}</LSpan>
+						{')'}
 					</div>
 				</Conditional>
 			</ProductRating>

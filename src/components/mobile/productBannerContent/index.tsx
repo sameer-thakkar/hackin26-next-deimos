@@ -122,9 +122,11 @@ const ProductBannerContent = ({
 					</div>
 
 					<Conditional if={showRatings}>
-						<LSpan className='product-rating-text'>
-							{`(${truncateNumber(ratingsCount)})`}
-						</LSpan>
+						<div className='product-rating-text'>
+							{'('}
+							<LSpan>{truncateNumber(ratingsCount)}</LSpan>
+							{')'}
+						</div>
 					</Conditional>
 				</ProductRating>
 			</CategoryRatingText>

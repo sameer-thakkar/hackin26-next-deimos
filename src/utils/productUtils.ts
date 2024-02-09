@@ -1,6 +1,8 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
+import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
+
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import dayjs from 'Utils/dayjsUtil';
 import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
@@ -1600,17 +1602,12 @@ export const getTgidBilink = (state: any, location: any) => {
 };
 
 export const getOperatingHoursInfo = (
+	poiName: string,
 	operatingSchedules: {
 		startDate: string;
 		endDate: string;
 		scheduleName: string;
-		operatingDaySchedules: {
-			dayOfWeek: string;
-			openingTime: string | null;
-			closingTime: string | null;
-			lastEntryTime: string | null;
-			closed: boolean;
-		}[];
+		operatingDaySchedules: TOperatingDaySchedule[];
 	}[],
 	experienceTimezone: string,
 ) => {
@@ -1660,20 +1657,35 @@ export const getOperatingHoursInfo = (
 				isOpen: false,
 				subtext: null,
 				label: strings.CLOSED,
+				poiName,
 			};
 		}
 
 		const { startDate, operatingDaySchedules } =
 			nextAvailableOperatingSchedule;
-		const nextAvailableStartDate = dayjs(startDate).tz(experienceTimezone);
-		const nextAvailableDaySchedule = operatingDaySchedules.find(
-			daySchedule =>
-				!daySchedule.closed &&
-				nextAvailableStartDate
-					.locale('en')
-					.format('dddd')
-					.toUpperCase(),
-		);
+
+		let nextAvailableStartDate = dayjs(startDate);
+		let nextAvailableDaySchedule: TOperatingDaySchedule | null = null;
+		let dayIteration = 0;
+
+		while (!nextAvailableDaySchedule && dayIteration < 7) {
+			const currentDaySchedule = operatingDaySchedules.find(
+				daySchedule =>
+					daySchedule.dayOfWeek ===
+					nextAvailableStartDate
+						.locale('en')
+						.format('dddd')
+						.toUpperCase(),
+			)!;
+
+			if (currentDaySchedule.closed) {
+				nextAvailableStartDate = nextAvailableStartDate.add(1, 'day');
+				dayIteration++;
+				continue;
+			}
+
+			nextAvailableDaySchedule = currentDaySchedule;
+		}
 
 		const nextAvailableOperatingHoursInfo = {
 			isOpen: false,
@@ -1689,7 +1701,9 @@ export const getOperatingHoursInfo = (
 				strings.PPD_OPENS_ON,
 				nextAvailableStartDate.format('D MMM YYYY'),
 			),
+			poiName,
 			operatingDaySchedules,
+			nextAvailableStartDate: nextAvailableStartDate.format(),
 		};
 
 		return nextAvailableOperatingHoursInfo;
@@ -1719,6 +1733,7 @@ export const getOperatingHoursInfo = (
 	const closingDateTime = dayjs.tz(closingDateTimeFormat, experienceTimezone);
 
 	const operatingHoursInfo = {
+		poiName,
 		isOpen: true,
 		label: strings.PPD_OPEN_TODAY,
 		subtext:
@@ -1815,7 +1830,10 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	product: any;
 	categoriesAndSubCategoriesInfo: any;
 }) => {
-	const { primaryCategory, primarySubCategory } = product;
+	const {
+		primaryCategory: { id: primaryCategoryId },
+		primarySubCategory: { id: primarySubCategoryId },
+	} = product;
 
 	let showCategory = false,
 		showSubCategory = false;
@@ -1823,9 +1841,9 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	categoriesAndSubCategoriesInfo.forEach(
 		(entity: { id: number; isCategory: boolean }) => {
 			const { id, isCategory } = entity;
-			if (isCategory && id === primaryCategory?.id) {
+			if (isCategory && id === primaryCategoryId) {
 				showCategory = true;
-			} else if (id === primarySubCategory?.id) {
+			} else if (id === primarySubCategoryId) {
 				showSubCategory = true;
 			}
 		},

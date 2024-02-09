@@ -136,6 +136,7 @@ const OperatingHourTag = ({
 	};
 
 	const operatingHoursInfo = getOperatingHoursInfo(
+		poiName,
 		operatingSchedules,
 		cityTimeZone,
 	);
