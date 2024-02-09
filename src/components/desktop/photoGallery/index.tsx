@@ -66,7 +66,6 @@ type PhotoGalleryProps = {
 	initialIndex: number;
 	imageUploads: ImageUpload[];
 	reviews: Review[];
-	videoUrl?: string;
 	onClose: () => void;
 	onTabClick?: (tabState: TabState) => void;
 	onImagePreviewClick?: (tabState: TabState, index: number) => void;
@@ -195,7 +194,7 @@ const PhotoGallery = ({
 											]}
 										>
 											<YoutubeVideo
-												autoplay
+												autoplay={initialIndex === 0}
 												isMobile
 												videoUrl={item.youtubeUrl}
 											/>

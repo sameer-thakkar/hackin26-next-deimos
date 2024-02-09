@@ -51,6 +51,7 @@ const SingleMediaBanner = ({
 					thumbnailUrl={imageUpload?.url}
 					videoUrl={experienceVideo?.url!}
 				/>
+
 				<Image
 					priority
 					src={imageUpload?.url!}

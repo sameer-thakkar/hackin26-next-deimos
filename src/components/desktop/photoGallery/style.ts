@@ -101,6 +101,8 @@ export const MainMediaContainer = styled.div`
 	border-radius: 1.2rem;
 
 	button {
+		z-index: 3;
+
 		&:has(svg.prev-button) {
 			left: -1.8rem;
 		}

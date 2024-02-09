@@ -149,19 +149,16 @@ const MultiMediaBanner = ({
 	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
 
-	const hasVideo = !!experienceVideo?.url;
-
 	const handleShowGallery = (index: number) => {
 		onGalleryChange?.(TAB_MAP.gallery);
 		setInitialIndex(index);
 		setShowGallery(true);
 	};
 
+	const hasVideo = !!experienceVideo?.url;
+
 	const renderRightImages = useCallback(() => {
-		if (
-			(hasVideo && imageUploads.length >= 4) ||
-			(!hasVideo && imageUploads.length >= 5)
-		) {
+		if (imageUploads.length >= 5) {
 			const indexStart = 1,
 				indexEnd = 5;
 			return imageUploads
@@ -188,7 +185,7 @@ const MultiMediaBanner = ({
 					alt={imageUploads[1]?.alt}
 					width={616}
 					height={396}
-					onClick={() => handleShowGallery(1)}
+					onClick={() => handleShowGallery(hasVideo ? 2 : 1)}
 				/>
 			</div>
 		);
@@ -204,6 +201,7 @@ const MultiMediaBanner = ({
 				alt: 'Youtube Video',
 				youtubeUrl,
 			};
+
 			setGalleryMedia([video, ...galleryMedia]);
 		}
 	}, [experienceVideo?.url]);
@@ -226,12 +224,7 @@ const MultiMediaBanner = ({
 					)}
 				</LeftMediaContainer>
 
-				<RightColumnImages
-					$isSingleImage={
-						(hasVideo && !imageUploads.length) ||
-						(!hasVideo && imageUploads.length < 5)
-					}
-				>
+				<RightColumnImages $isSingleImage={imageUploads.length < 5}>
 					{renderRightImages()}
 				</RightColumnImages>
 
@@ -246,16 +239,18 @@ const MultiMediaBanner = ({
 				showGallery={showGallery}
 				reviews={reviews || []}
 				imageUploads={galleryMedia}
-				videoUrl={experienceVideo?.url}
 				initialIndex={initialIndex}
 				onClose={() => setShowGallery(false)}
 				onTabClick={tabState => {
 					const galleryType = TAB_MAP[tabState];
 					onGalleryChange?.(galleryType as GalleryType);
 				}}
-				onImagePreviewClick={(tabState, _index) => {
+				onImagePreviewClick={(tabState, index) => {
 					const galleryType = TAB_MAP[tabState];
-					onGalleryMediaClick?.(galleryType as GalleryType, false);
+					onGalleryMediaClick?.(
+						galleryType as GalleryType,
+						hasVideo && index === 0,
+					);
 				}}
 			/>
 		</>
