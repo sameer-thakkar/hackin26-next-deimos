@@ -1830,10 +1830,7 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	product: any;
 	categoriesAndSubCategoriesInfo: any;
 }) => {
-	const {
-		primaryCategory: { id: primaryCategoryId },
-		primarySubCategory: { id: primarySubCategoryId },
-	} = product;
+	const { primaryCategory, primarySubCategory } = product;
 
 	let showCategory = false,
 		showSubCategory = false;
@@ -1841,9 +1838,9 @@ export const shouldShowEntitiesInBreadcrumbs = ({
 	categoriesAndSubCategoriesInfo.forEach(
 		(entity: { id: number; isCategory: boolean }) => {
 			const { id, isCategory } = entity;
-			if (isCategory && id === primaryCategoryId) {
+			if (isCategory && id === primaryCategory?.id) {
 				showCategory = true;
-			} else if (id === primarySubCategoryId) {
+			} else if (id === primarySubCategory?.id) {
 				showSubCategory = true;
 			}
 		},
