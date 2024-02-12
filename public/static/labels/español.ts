@@ -991,11 +991,13 @@ export const ES = {
 	FT_ABOUT_US: 'Sobre nosotros',
 	FT_CAREERS: 'Empleos',
 	FT_PRESS_MEDIA: 'Prensa y medios',
+	FT_NEWSROOM: 'Noticias',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Blog de viajes',
 
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Socio proveedor',
+	FT_EXP_PARTNERS: 'Nuestros socios',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	CREATOR_PARTNERSHIPS: 'Creator Partnerships',
 

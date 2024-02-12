@@ -957,10 +957,12 @@ export const PT = {
 	FT_ABOUT_US: 'Sobre nós',
 	FT_CAREERS: 'Carreiras',
 	FT_PRESS_MEDIA: 'Imprensa e mídia',
+	FT_NEWSROOM: 'Notícias',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Blog de viagem',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Parceiro de vendas',
+	FT_EXP_PARTNERS: 'Nossos parceiros',
 	CREATOR_PARTNERSHIPS: 'Parcerias com influenciadores',
 	FT_AFFILIATES_PORTAL: 'Portal dos afiliados',
 

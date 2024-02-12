@@ -1161,6 +1161,8 @@ export const BLOG_LINK = 'https://www.headout.com/blog/';
 
 export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 
+export const HEADOUT_STUDIO_LINK = 'https://www.headout.studio/';
+
 export const INFLUENCER_PROGRAM_LINK =
 	'https://headouthub.notion.site/Headout-Creator-Partnerships-d9c127c010174a18a4af8789e2ff6854';
 

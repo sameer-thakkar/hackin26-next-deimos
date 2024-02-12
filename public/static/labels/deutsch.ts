@@ -965,10 +965,12 @@ export const DE = {
 	FT_ABOUT_US: 'Über uns',
 	FT_CAREERS: 'Karriere',
 	FT_PRESS_MEDIA: 'Presse und Medien',
+	FT_NEWSROOM: 'News',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Reiseblog',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub/Partner',
+	FT_EXP_PARTNERS: 'Erlebnispartner',
 	CREATOR_PARTNERSHIPS: 'Influencer Kooperation',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 

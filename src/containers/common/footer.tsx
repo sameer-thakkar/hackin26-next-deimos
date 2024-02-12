@@ -16,6 +16,9 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
+import { MailIcon, MessageIcon, PhoneIcon } from 'Assets/svg/contact';
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getLiveChatUrlViaGroup } from 'Utils/chatUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
@@ -39,13 +42,13 @@ import {
 import {
 	AFFILIATES_PORTAL_LINK,
 	BLOG_LINK,
-	CONTACT_ICONS,
 	DOWNLOAD_APP_QR,
 	DOWNLOAD_APP_QR_DIM,
 	FOOTER_CONTACT_ICON_DIM,
+	HEADOUT_STUDIO_LINK,
 	HEADOUT_SUPPORT_LINE,
-	HUB_LINK,
 	INFLUENCER_PROGRAM_LINK,
+	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -73,13 +76,13 @@ const FooterHeading = styled(LH2)`
 	}
 
 	&& > span {
-		${() => getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)}
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)}
 		color: ${tokens.colors.GRAY.G2};
 	}
 `;
 const FooterBlock = styled.div`
 	&& > a {
-		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
 		margin-bottom: 1.2rem;
 		display: block;
@@ -98,16 +101,23 @@ const FooterListItem = styled.li`
 	display: flex;
 
 	&& > a {
-		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
 		margin-bottom: 1.2rem;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+	}
+	&:hover {
+		color: ${tokens.colors.BRAND_COLORS.PURPS};
 
-		&:hover {
-			color: ${tokens.colors.BRAND_COLORS.PURPS};
+		& path {
+			stroke: ${tokens.colors.BRAND_COLORS.PURPS};
 		}
+	}
+
+	&&:last-of-type svg {
+		margin-top: 3px;
 	}
 `;
 
@@ -149,7 +159,7 @@ const FooterBottomLinks = styled.div<{
 	display: flex;
 	&& > a,
 	&& > span {
-		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 		color: ${({ isDarkBg }) =>
 			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G2};
 	}
@@ -211,7 +221,9 @@ const StoreLinks = styled.div`
 	border-radius: 12px;
 	border: 1px solid ${tokens.colors.GRAY.G6};
 	background: ${tokens.colors.GRAY.G8};
-	${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	span:not(.block) {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	}
 `;
 
 const FooterHeader = styled.div`
@@ -325,7 +337,7 @@ type FooterLink = {
 	prefetch?: boolean;
 	rel?: string;
 	as?: string;
-	icon?: string;
+	icon?: JSX.Element;
 };
 
 const FooterElements = (props: FooterElementsProps) => {
@@ -406,25 +418,25 @@ const FooterElements = (props: FooterElementsProps) => {
 				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
 			}/help/`,
 			rel: 'noreferrer noopener',
-			icon: CONTACT_ICONS.HELP,
+			icon: <HelpIcon width={FOOTER_CONTACT_ICON_DIM} />,
 		},
 		{
 			label: strings.FT_CHAT,
 			href: url,
 			rel: 'noreferrer noopener',
-			icon: CONTACT_ICONS.MESSAGE,
+			icon: <MessageIcon />,
 		},
 		{
 			label: strings.FT_CALL,
 			href: `tel:${HEADOUT_SUPPORT_LINE}`,
 			rel: 'noreferrer noopener',
-			icon: CONTACT_ICONS.PHONE,
+			icon: <PhoneIcon />,
 		},
 		{
 			label: strings.FT_SUPPORT_MAIL,
 			href: 'mailto:support@headout.com',
 			rel: 'noreferrer noopener',
-			icon: CONTACT_ICONS.EMAIL,
+			icon: <MailIcon />,
 		},
 	];
 
@@ -446,8 +458,14 @@ const FooterElements = (props: FooterElementsProps) => {
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.FT_COMPANY_BLOG,
+			label: strings.FT_NEWSROOM,
 			href: '/newsroom/',
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
+		{
+			label: strings.FT_COMPANY_BLOG,
+			href: HEADOUT_STUDIO_LINK,
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
@@ -461,8 +479,8 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const partnerLinks: FooterLink[] = [
 		{
-			label: strings.FT_HUB_SUPPLY,
-			href: HUB_LINK,
+			label: strings.FT_EXP_PARTNERS,
+			href: JOIN_HEADOUT_LINK,
 		},
 		{
 			label: strings.FT_AFFILIATES_PORTAL,
@@ -508,12 +526,7 @@ const FooterElements = (props: FooterElementsProps) => {
 											rel='noreferrer noopener'
 											target='_blank'
 										>
-											<Image
-												src={link.icon!}
-												width={FOOTER_CONTACT_ICON_DIM}
-												height={FOOTER_CONTACT_ICON_DIM}
-												alt=''
-											/>{' '}
+											{link.icon}
 											{link.label}
 										</a>
 									</Link>

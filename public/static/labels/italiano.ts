@@ -982,10 +982,12 @@ export const IT = {
 	FT_ABOUT_US: 'Chi siamo',
 	FT_CAREERS: 'Carriera',
 	FT_PRESS_MEDIA: 'Ufficio stampa',
+	FT_NEWSROOM: 'Notizie',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Blog di viaggio',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
+	FT_EXP_PARTNERS: 'I nostri partner',
 	CREATOR_PARTNERSHIPS: 'Collaborazioni con influencers',
 	FT_AFFILIATES_PORTAL: 'Portale per affiliati',
 

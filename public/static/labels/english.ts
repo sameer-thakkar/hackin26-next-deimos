@@ -955,13 +955,14 @@ export const EN = {
 	FT_ABOUT_US: 'About Us',
 	FT_CAREERS: 'Careers',
 	FT_PRESS_MEDIA: 'Press & Media',
+	FT_NEWSROOM: 'Newsroom',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Travel Blog',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
+	FT_EXP_PARTNERS: 'Experience Partners',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	CREATOR_PARTNERSHIPS: 'Creator Partnerships',
-
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Go Home',
 	CMN_HEADOUT: 'Headout',

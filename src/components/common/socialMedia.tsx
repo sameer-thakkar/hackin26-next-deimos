@@ -34,6 +34,15 @@ const RowItem = styled.li<{
 		fill: ${({ isDarkBg }) =>
 			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G3};
 	}
+
+	&:hover {
+		svg {
+			fill: ${({ isDarkBg }) =>
+				isDarkBg
+					? tokens.colors.BRAND_COLORS.WHITE
+					: tokens.colors.BRAND_COLORS.PURPS};
+		}
+	}
 `;
 
 const SocialMedia = ({ isDarkBg = false }: { isDarkBg?: boolean }) => {

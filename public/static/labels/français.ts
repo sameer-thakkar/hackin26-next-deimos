@@ -981,10 +981,12 @@ export const FR = {
 	FT_ABOUT_US: 'À propos',
 	FT_CAREERS: 'Carrières',
 	FT_PRESS_MEDIA: 'Presse',
+	FT_NEWSROOM: 'Actualités',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Blog de voyage',
 	/* Section-4 */
 	FT_HUB_SUPPLY: "Hub | Partenaire d'approvisionnement",
+	FT_EXP_PARTNERS: 'Nos partenaires',
 	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
 	FT_AFFILIATES_PORTAL: 'Espace affiliés',
 

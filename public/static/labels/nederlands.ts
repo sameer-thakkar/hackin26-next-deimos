@@ -948,10 +948,12 @@ export const NL = {
 	FT_ABOUT_US: 'Over ons',
 	FT_CAREERS: 'Carrière',
 	FT_PRESS_MEDIA: 'Pers & media',
+	FT_NEWSROOM: 'Nieuws',
 	FT_COMPANY_BLOG: 'Blog',
 	FT_TRAVEL_BLOG: 'Reisblog',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
+	FT_EXP_PARTNERS: 'Ervaringspartners',
 	FT_AFFILIATES_PORTAL: 'Aangesloten ondernemingen',
 	CREATOR_PARTNERSHIPS: 'Samenwerkingen met influencers',
 
