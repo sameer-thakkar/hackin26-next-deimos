@@ -27,13 +27,9 @@ import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hook
 
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
-import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import {
-	BOOKING_FLOW_TYPE,
-	HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS,
-} from 'Constants/constants';
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -153,7 +149,7 @@ const BookingItineraryCard = ({
 	onPromoCodeInputChange,
 	containerRef,
 }: BookingItineraryCardPropsType) => {
-	const { pricing, product, user, booking, id, lang } = useBookingContext();
+	const { pricing, product, user, booking } = useBookingContext();
 	const { getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext();
 	const { onSetPromoCode } = usePromoContext({ isCombo });
@@ -189,12 +185,6 @@ const BookingItineraryCard = ({
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
 
-	const isEN = lang === 'en';
-
-	const shouldTruncateProductName =
-		isEN &&
-		HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS.includes(Number(id));
-
 	return (
 		<>
 			<Navbar isTransparent={!hasScrolled} />
@@ -204,11 +194,7 @@ const BookingItineraryCard = ({
 					height: bannerHeight,
 				}}
 			>
-				<BannerText ref={bannerRef}>
-					{shouldTruncateProductName
-						? removeAfterCharacter(name, ':')
-						: name}
-				</BannerText>
+				<BannerText ref={bannerRef}>{name}</BannerText>
 				{priceSavedAsString && (
 					<DiscountStrip
 						priceSavedAsString={priceSavedAsString}
@@ -238,11 +224,7 @@ const BookingItineraryCard = ({
 				</Container>
 				<Conditional if={!isInView}>
 					<SelectionDetailStrip
-						heading={
-							shouldTruncateProductName
-								? removeAfterCharacter(name, ':')
-								: name
-						}
+						heading={name}
 						seatNumbers={seatNumbers}
 						top={calculateTopForSelectionStrip()}
 					/>

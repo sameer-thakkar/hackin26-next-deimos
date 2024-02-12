@@ -3,10 +3,8 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { removeAfterCharacter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 
 import colors from 'Static/typography/colors';
@@ -60,15 +58,9 @@ export const Banner = ({
 	iternaryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
 	hideDiscountSection?: boolean;
 }) => {
-	const { getBookingCardInfo, priceSavedAsString, id, lang } =
+	const { getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext();
 	const { name, imageUrl } = getBookingCardInfo();
-
-	const isEN = lang === 'en';
-
-	const shouldTruncateProductName =
-		isEN &&
-		HOHO_BOOKING_FLOW_TRUNCATED_TOUR_NAME_TGIDS.includes(Number(id));
 
 	const Banner = ({ children }: { children: ReactElement }) =>
 		imageUrl ? (
@@ -85,9 +77,7 @@ export const Banner = ({
 						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
 					}
 				>
-					{shouldTruncateProductName
-						? removeAfterCharacter(name, ':')
-						: name}
+					{name}
 				</TextBlock>
 			</Banner>
 			{priceSavedAsString && !hideDiscountSection && (
