@@ -34,22 +34,6 @@ const workboxOpts = {
 	runtimeCaching: [
 		{
 			urlPattern:
-				/www\.(test-)?headout\.com(\/[a-z]{2})?((\/)?$|\/category\/|\/subcategory\/|\/collection\/|\/tour(s)?\/|\/cities\/|\/(.*)-(c|glca|glsc)-(\\d+)\/|\/(.*)-(ca|sc)-(\d+~\d+)\/)/,
-			handler: 'NetworkFirst',
-			options: {
-				networkTimeoutSeconds: 5,
-				cacheName: 'webpage-cache',
-				expiration: {
-					maxEntries: 20,
-					maxAgeSeconds: 60 * 60,
-				},
-				cacheableResponse: {
-					statuses: [0, 200, 304],
-				},
-			},
-		},
-		{
-			urlPattern:
 				/(?:www|api)\.(test-)?headout\.com\/api(\/v\d+)?\/(banners|city|language|currency|category|collection|blog|ugc|review)\//,
 			handler: 'NetworkFirst',
 			options: {
