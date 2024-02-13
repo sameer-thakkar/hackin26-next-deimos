@@ -16,6 +16,7 @@ import {
 	getDescriptorsMap,
 	LTD_COLLECTION_ID,
 	MAX_DESCRIPTORS_DISPLAYED,
+	OUT_OF_SCHMEA_EXPERIMENT_TGIDS,
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
@@ -192,6 +193,9 @@ export const getSiteMapMetaData = ({
 		topReviews,
 		shortSummary,
 	} = product;
+	const isExperimentTGID = OUT_OF_SCHMEA_EXPERIMENT_TGIDS.includes(
+		Number(sku),
+	);
 	// @ts-expect-error TS(7034): Variable 'imageUrls' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	const imageUrls = [];
 	for (const imgObject of imageUploads) {
@@ -201,7 +205,7 @@ export const getSiteMapMetaData = ({
 		);
 	}
 	let metaData = null;
-	if (listingPrice) {
+	if (listingPrice || isExperimentTGID) {
 		metaData = {
 			'@context': 'http://www.schema.org',
 			'@type': 'Product',
@@ -320,18 +324,24 @@ export const getLocationSchema = (product: any) => {
 	};
 };
 
-// @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
-export const getOffersSchema = ({ product, lang = 'en' }) => {
-	const { listingPrice } = product;
-	if (!listingPrice) {
-		return null;
-	}
+const getOffersSchema = ({
+	product,
+	lang = 'en',
+}: {
+	product: any;
+	lang: string;
+}) => {
+	const { listingPrice, currency } = product;
 
 	return {
 		'@type': 'Offer',
-		price: listingPrice?.finalPrice,
-		priceCurrency: listingPrice?.currencyCode,
-		availability: 'http://schema.org/InStock',
+		price: listingPrice ? listingPrice?.finalPrice : 0,
+		priceCurrency: listingPrice
+			? listingPrice?.currencyCode
+			: currency.code,
+		availability: listingPrice
+			? 'http://schema.org/InStock'
+			: 'http://schema.org/OutOfStock',
 		itemCondition: 'http://schema.org/NewCondition',
 		url: getURLSlugForEntity({ product, paramLang: lang }),
 	};
