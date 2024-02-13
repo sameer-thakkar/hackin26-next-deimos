@@ -190,7 +190,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		checkoutStarted: false,
 		paymentMethod: null,
 		showBookButton: true,
-		isBroadwaySessionExpired: true,
+		isBroadwaySessionExpired: undefined,
 		livePricingReady: false,
 		showLivePricePopup: false,
 		showPriceChangeStrip: false,

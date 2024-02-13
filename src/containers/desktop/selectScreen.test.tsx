@@ -65,7 +65,7 @@ describe('Desktop >> SelectScreen', () => {
 
 	it('should render the live inventory modal successfully', async () => {
 		mockAPICall({
-			url: 'https://api.test-headout.com/api/v1/live-inventory',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/live-inventory`,
 			method: 'post',
 			status: 200,
 			response: {

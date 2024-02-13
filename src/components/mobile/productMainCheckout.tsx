@@ -118,7 +118,6 @@ const ReleaseModalWrapper = styled.div`
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: 0.8rem;
-		border-bottom: 1px solid ${colors.GREY.E2};
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
@@ -670,7 +669,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					new Date(
 						savedSessions?.[id]?.[
 							selectedVariantId
-						].reserveSessionExpiry,
+						]?.reserveSessionExpiry,
 					)
 				}
 				text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
@@ -815,8 +814,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 								});
 							}}
-							// @ts-ignore
-							onDismiss={this.dismissTimeoutModal}
+							onClose={this.dismissTimeoutModal}
 						/>
 					</Conditional>
 

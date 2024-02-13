@@ -1,28 +1,33 @@
-import React from 'react';
-import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import withCookies from 'HOC/withCookies';
+import { COLORS } from '@headout/fresh-aer/src/constants/colors';
 
 import Conditional from 'Components/common/conditional';
 
 import {
 	getSortedTourSlotsProps,
+	isBroadwaySectionSoldOut,
 	isTourAvailableAtFilteredTime,
 } from 'Utils/bookingFlowUtils';
 import { isFixedStart } from 'Utils/bookingUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { filterInventoriesByDate } from 'Utils/pricingUtils';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { getBooking, getPricing, getSeatSvg } from 'Utils/stateUtils';
 import {
 	formatOriginalPrice,
 	formatTimeSlotPrice,
 	getDiscountText,
 	hasDiscount,
 } from 'Utils/timeSlotUtils';
+
+import {
+	setBookingPeople,
+	setBookingSlot,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -33,103 +38,107 @@ const SlotsWrapper = styled.div`
 	width: 100%;
 `;
 
-const TourSlotsWrapper = styled.div<{ isDesktop?: boolean }>`
-	border: 1px solid ${colors.GREY.E2};
-	border-radius: 6px;
+const TourSlotsWrapper = styled.div<{
+	$isHighlighted?: boolean;
+	isSoldOut?: boolean;
+}>`
+	border: 0.1rem solid ${colors.GREY.E2};
+	border-radius: 0.6rem;
 	cursor: pointer;
 	width: 100%;
-	${({ isDesktop }) =>
-		getRemValuesForStyling(
-			{
-				'padding-top': isDesktop ? 16 : 12,
-				'padding-bottom': isDesktop ? 16 : 12,
-				'padding-left': isDesktop ? 20 : 12,
-				'padding-right': isDesktop ? 20 : 12,
-				'margin-bottom': isDesktop ? 16 : 12,
-			},
-			isDesktop,
-		)}
+	margin-bottom: 1.2rem;
+	padding: 1.6rem 2rem;
 	display: flex;
 	justify-content: space-between;
-	${props =>
-		(props as any).isHighlighted
-			? `
-			border-color:${colors.PURPS_LEVEL[10]};
-			background-color:${colors.PURPS_LEVEL[10]}`
-			: ''}
-	${props => (!(props as any).isAvailable ? `pointer-events:none;` : '')};
+	${({ $isHighlighted }) =>
+		$isHighlighted &&
+		`
+		border-color:${colors.PURPS_LEVEL[10]};
+		background-color:${colors.PURPS_LEVEL[10]}
+		`}
+	${({ isSoldOut }) =>
+		isSoldOut &&
+		`
+			cursor: default;
+			pointer-events:none;
+			background-color: ${COLORS.GRAY.G7}
+		`};
 	.tour-description-wrapper {
 		max-width: 50%;
+		user-select: none;
+	}
+	.tour-timeslots-wrapper {
+		color: ${COLORS.GRAY.G3};
+		user-select: none;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+		@media (max-width: 768px) {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+		}
+	}
+	@media (max-width: 768px) {
+		padding: 1.2rem;
+		margin-bottom: 1.2rem;
 	}
 `;
 
 const MainContentStyling = styled.span<{
-	isHighlighted?: boolean;
-	isDesktop?: boolean;
+	$isHighlighted?: boolean;
 }>`
-	color: ${({ isHighlighted }) =>
-		isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
+	color: ${({ $isHighlighted }) =>
+		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
 	display: inline-block !important;
-	${({ isDesktop }) =>
-		isDesktop
-			? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
-			: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+	}
 `;
 const OriginalPriceTag = styled.span<{
-	isHighlighted?: boolean;
-	isDesktop?: boolean;
+	$isHighlighted?: boolean;
 }>`
 	display: inline-block !important;
 	text-decoration: line-through !important;
-	color: ${({ isHighlighted }) =>
-		isHighlighted ? colors.PURPS : colors.GREY_DS.G4};
-	${({ isDesktop }) =>
-		isDesktop
-			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
+	color: ${({ $isHighlighted }) =>
+		$isHighlighted ? colors.PURPS : colors.GREY_DS.G4};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+	}
 `;
 
 const TimeSlotDiscount = styled.span<{
-	isHighlighted?: boolean;
-	isDesktop?: boolean;
+	$isHighlighted?: boolean;
 }>`
 	display: flex !important;
 	justify-content: end;
 	span {
-		${({ isHighlighted }) =>
-			isHighlighted
-				? `background-color: ${colors.WHITE};color: ${colors.PURPS};`
-				: `background-color: ${colors.SOOTHING_GREEN};color: ${colors.GREEN_3};`}
+		${({ $isHighlighted }) =>
+			$isHighlighted
+				? `
+					background-color: ${colors.WHITE};
+					color: ${colors.PURPS};
+				`
+				: `
+					background-color: ${colors.SOOTHING_GREEN};
+					color: ${colors.GREEN_3};
+				`}
 		border-radius: 0.2rem;
-		${({ isDesktop }) =>
-			getRemValuesForStyling(
-				{
-					'padding-left': 4,
-					'padding-right': 4,
-					'padding-top': 2,
-					'padding-bottom': 2,
-					'margin-top': 5,
-				},
-				isDesktop,
-			)}
+		padding: 0.2rem 0.4rem;
 		display: inline-block !important;
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 	}
 `;
 
 const DiscountedPrice = styled.span<{
-	isHighlighted?: boolean;
-	isDesktop?: boolean;
+	$isHighlighted?: boolean;
 }>`
 	display: inline-block !important;
 	margin-left: 0.4rem;
-	color: ${({ isHighlighted }) =>
-		isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
-	${({ isDesktop }) => {
-		return isDesktop
-			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY);
-	}};
+	color: ${({ $isHighlighted }) =>
+		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+	}
 `;
 
 const SeatingChartWrapper = styled.div`
@@ -137,20 +146,101 @@ const SeatingChartWrapper = styled.div`
 	margin: 0 auto;
 `;
 
-const BroadwaySeatmapSelector = ({
+const getTimeSlotPriceTag = (timeSlot: any, isHighlighted: any) => {
+	const discountString =
+		strings.formatString(strings.SAVE_PERCENT, 16) +
+		getDiscountText(timeSlot);
+	return (
+		<div className='time-slot-price-tag-wrapper'>
+			<div className='time-slot-prices'>
+				<Conditional if={hasDiscount(timeSlot)}>
+					<OriginalPriceTag
+						className='block'
+						$isHighlighted={isHighlighted}
+					>
+						{formatOriginalPrice(timeSlot)}
+					</OriginalPriceTag>
+				</Conditional>
+				<DiscountedPrice
+					className='block'
+					$isHighlighted={isHighlighted}
+				>
+					{formatTimeSlotPrice(timeSlot)}
+				</DiscountedPrice>
+			</div>
+
+			<Conditional if={hasDiscount(timeSlot)}>
+				<TimeSlotDiscount
+					className='block'
+					$isHighlighted={isHighlighted}
+				>
+					<span className='block'>{discountString}</span>
+				</TimeSlotDiscount>
+			</Conditional>
+		</div>
+	);
+};
+
+export const BroadwaySeatmapSelector = ({
 	id,
-	booking,
-	seatSVG,
-	pricing,
-	onSlotChange,
-	onTourChange,
-	onVariantChange,
-	onPeopleChange,
 	availableSeatsMap,
 	variantSelected,
 	hideUnavailableVariants,
-	isDesktop,
 }: any) => {
+	const dispatch = useDispatch();
+	const { booking, pricing, seatSVG } = useSelector(state => ({
+		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
+		seatSVG: getSeatSvg(state, id),
+	}));
+
+	const onSlotChange = ({
+		id,
+		pricing,
+		time,
+		tourId,
+	}: {
+		id: string;
+		pricing: any;
+		time: string;
+		tourId: string;
+	}) => {
+		dispatch(setBookingSlot({ id, pricing, time, tourId }));
+	};
+	const onTourChange = ({
+		id,
+		tourId,
+		defaultSelection,
+	}: {
+		id: string;
+		defaultSelection: boolean;
+		tourId: string;
+	}) => {
+		dispatch(
+			setBookingTourId({ id, tourId: Number(tourId), defaultSelection }),
+		);
+	};
+	const onVariantChange = ({
+		id,
+		variantId,
+		defaultSelection,
+	}: {
+		id: string;
+		defaultSelection: boolean;
+		variantId: string;
+	}) => {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
+	};
+	const onPeopleChange = ({ id, pricing, people }: any) => {
+		dispatch(setBookingPeople({ id, pricing, people }));
+	};
+
 	const {
 		selectedTourId,
 		selectionMap,
@@ -159,11 +249,12 @@ const BroadwaySeatmapSelector = ({
 		selectedTime,
 	} = booking;
 	const { seatingChartUpload } = pricing;
-	const [highlightedTourId, setHighlightedTourId] = React.useState(
+	const [highlightedTourId, setHighlightedTourId] = useState(
 		selectedTourId ?? 0,
 	);
-	const svgContainer = React.useRef();
-	React.useEffect(() => {
+	const svgContainer = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
 		selectedTourId ? variantSelected(true) : variantSelected(false);
 	}, [selectedTourId]);
 
@@ -176,65 +267,20 @@ const BroadwaySeatmapSelector = ({
 		availableSeatsMap,
 	});
 
-	const getTimeSlotPriceTag = (timeSlot: any, isHighlighted: any) => (
-		<div className='time-slot-price-tag-wrapper'>
-			<div className='time-slot-prices'>
-				<Conditional if={hasDiscount(timeSlot)}>
-					<OriginalPriceTag
-						className='block'
-						isDesktop={isDesktop}
-						isHighlighted={isHighlighted}
-					>
-						{formatOriginalPrice(timeSlot)}
-					</OriginalPriceTag>
-				</Conditional>
-				<DiscountedPrice
-					className='block'
-					isHighlighted={isHighlighted}
-					isDesktop={isDesktop}
-				>
-					{formatTimeSlotPrice(timeSlot)}
-				</DiscountedPrice>
-			</div>
-
-			<Conditional if={hasDiscount(timeSlot)}>
-				<TimeSlotDiscount
-					isDesktop={isDesktop}
-					className={'block'}
-					isHighlighted={isHighlighted}
-				>
-					<span className='block'>
-						{`save ${Math.floor(16)}%` + getDiscountText(timeSlot)}
-					</span>
-				</TimeSlotDiscount>
-			</Conditional>
-		</div>
-	);
 	const getTimeSlotList = (
 		timeSlots: any,
 		filteredTime: any,
 		showTour: any,
 		tour: any,
 		isHighlighted: any,
-		isDesktop: any,
 	) => {
 		const filteredTimeSlots = timeSlots.filter(
 			(slot: any) => slot?.time === filteredTime,
 		);
 		if (!isFixedStart(tour)) {
-			return getTimeSlotPriceTag(
-				timeSlots?.[0],
-				isHighlighted,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 3.
-				isDesktop,
-			);
+			return getTimeSlotPriceTag(timeSlots?.[0], isHighlighted);
 		} else if (filteredTimeSlots.length > 0 || !showTour) {
-			return getTimeSlotPriceTag(
-				filteredTimeSlots?.[0],
-				isHighlighted,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 3.
-				isDesktop,
-			);
+			return getTimeSlotPriceTag(filteredTimeSlots?.[0], isHighlighted);
 		}
 		return null;
 	};
@@ -264,7 +310,7 @@ const BroadwaySeatmapSelector = ({
 		});
 		variantSelected(true);
 	};
-	React.useEffect(() => {
+	useEffect(() => {
 		setHighlightedTourId(selectedTourId);
 	}, [selectedTourId]);
 	return (
@@ -278,7 +324,18 @@ const BroadwaySeatmapSelector = ({
 						filteredTime,
 						showTour,
 					} = tourSlotsProps;
-					const { variantName, variantId } = tour;
+					const { variantName } = tour;
+					const isSoldOut =
+						typeof window !== 'undefined'
+							? Boolean(
+									isBroadwaySectionSoldOut({
+										tgid: id,
+										date: selectedDate,
+										time: selectedTime,
+										tourId: tour.id,
+									}),
+							  )
+							: false;
 					const isAvailable =
 						isTourAvailableAtFilteredTime(tourSlotsProps);
 					if (hideUnavailableVariants && !isAvailable) return null;
@@ -286,37 +343,34 @@ const BroadwaySeatmapSelector = ({
 					if (isAvailable)
 						return (
 							<TourSlotsWrapper
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isAvailable={isAvailable}
-								isHighlighted={isHighlighted}
+								isSoldOut={isSoldOut}
+								$isHighlighted={isHighlighted && !isSoldOut}
 								key={index}
 								onClick={() => slotClickHandler(tour)}
-								isDesktop={isDesktop}
 							>
 								<div className='tour-description-wrapper'>
 									<div className='tour-name'>
 										<MainContentStyling
 											className='block'
-											isHighlighted={isHighlighted}
-											isDesktop={isDesktop}
+											$isHighlighted={
+												isHighlighted && !isSoldOut
+											}
 										>
 											{variantName}
 										</MainContentStyling>
 									</div>
 								</div>
 								<div className='tour-timeslots-wrapper'>
-									{!isAvailable
+									{isSoldOut
 										? strings.BROADWAY_SELECT
 												.SLOT_UNAVAILABLE
-										: null}
-									{/* @ts-expect-error TS(2554): Expected 6 arguments, but got 5. */}
-									{getTimeSlotList(
-										timeSlots,
-										filteredTime,
-										showTour,
-										tour,
-										isHighlighted,
-									)}
+										: getTimeSlotList(
+												timeSlots,
+												filteredTime,
+												showTour,
+												tour,
+												isHighlighted,
+										  )}
 								</div>
 							</TourSlotsWrapper>
 						);
@@ -328,19 +382,9 @@ const BroadwaySeatmapSelector = ({
 					dangerouslySetInnerHTML={{
 						__html: seatSVG,
 					}}
-					// @ts-expect-error TS(2769): No overload matches this call.
 					ref={svgContainer}
-				></SeatingChartWrapper>
+				/>
 			</Conditional>
 		</>
 	);
 };
-
-const BroadwaySeatmapSelectorComponent = withRouter(
-	// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
-	withCookies(
-		connect(mapStateToProps, mapDispatchToProps)(BroadwaySeatmapSelector),
-	),
-);
-
-export default BroadwaySeatmapSelectorComponent;

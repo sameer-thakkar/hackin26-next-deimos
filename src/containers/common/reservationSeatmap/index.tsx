@@ -75,6 +75,11 @@ export const ReservationSeatmap = ({
 					fallBackSelector.push(
 						`.seat-${broadwaySectionNames.MEZ}-${rowName}-${seatNum}`,
 					);
+				if (sectionName === broadwaySectionNames.MMEZ) {
+					fallBackSelector.push(
+						`.seat-${broadwaySectionNames.RMEZ}-${rowName}-${seatNum}`,
+					);
+				}
 				return `.seat-${sectionName}-${rowName}-${seatNum}`;
 			});
 		return { seatsSelector, fallBackSelector };

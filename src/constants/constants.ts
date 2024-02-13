@@ -2566,7 +2566,8 @@ export const HARDCODED_BILINKS = {
 };
 
 export const BROADWAY_SEAT_SELECTION_VISUALIZATION = [
-	507, 508, 519, 10017, 11845, 730, 1293, 24533, 17676, 19636, 512,
+	10017, 11340, 1293, 19633, 23939, 24671, 24920, 25023, 519, 5838, 10069,
+	11845, 17676, 19636, 24533, 24863, 24929, 512, 5806, 730, 508, 507,
 ];
 
 export const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
@@ -2620,6 +2621,7 @@ export enum broadwaySectionNames {
 	ORCH = 'orchestra',
 	FMEZ = 'frontmezzanine',
 	RMEZ = 'rearmezzanine',
+	MMEZ = 'midmezzanine',
 	MEZ = 'mezzanine',
 	BALC = 'balcony',
 	DRESS = 'dresscircle',

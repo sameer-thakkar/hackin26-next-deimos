@@ -10,7 +10,7 @@ describe('mWeb >> BottomBar', () => {
 	it('should render the component successfully', async () => {
 		const onNextClickHandler = jest.fn();
 		mockAPICall({
-			url: 'https://api.test-headout.com/api/v1/live-inventory',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/live-inventory`,
 			method: 'post',
 			status: 200,
 			response: {

@@ -823,3 +823,9 @@ export const trackCityBannerClick = () => {
 		eventName: ANALYTICS_EVENTS.CITY_PAGE_BANNER_CLICKED,
 	});
 };
+
+export const trackItineraryEditButtonClicked = (type: string) =>
+	trackEvent({
+		eventName: 'Itinerary Card Edit Button Clicked',
+		[ANALYTICS_PROPERTIES.TYPE]: type,
+	});

@@ -386,6 +386,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectedDate,
 			selectedTime,
 			selectedVariantId,
+			fetchingBreakup,
 		} = booking;
 		const defaultPaxType = getDefaultPaxType(pricing);
 		const selectedPax = selectionMap?.[defaultPaxType];
@@ -435,6 +436,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		) {
 			this.setState({
 				paymentMethod: PAYMENT_METHOD.CARD,
+			});
+		}
+
+		if (
+			!fetchingBreakup &&
+			!breakup &&
+			isBroadwaySessionExpired === undefined
+		) {
+			this.setState({
+				isBroadwaySessionExpired: hasReservedSessionExpired({
+					product,
+					booking,
+				}),
 			});
 		}
 
@@ -1246,7 +1260,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							new Date(
 								savedSessions?.[id]?.[
 									selectedVariantId
-								].reserveSessionExpiry,
+								]?.reserveSessionExpiry,
 							)
 						}
 						text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
@@ -1262,7 +1276,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<Conditional
 					if={
 						(isReservationFlowType || isExternalSeatmap) &&
-						isBroadwaySessionExpired
+						(!savedSessions?.[id]?.[selectedVariantId] ||
+							isBroadwaySessionExpired)
 					}
 				>
 					<SlimModal onClose={dismissTimeoutModal}>

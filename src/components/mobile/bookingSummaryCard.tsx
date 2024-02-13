@@ -31,7 +31,6 @@ import { TicketClockSvg } from 'Assets/svg/ticketClockSvg';
 
 import { trackEvent } from 'Utils/analytics';
 import {
-	checkComboUpsellTreatmentConditions,
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
@@ -836,8 +835,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const { pricing, booking, isOnSelectPage } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
-		const isUnderComboUpsellExperiment =
-			checkComboUpsellTreatmentConditions({ noTrack: true });
+		const isUnderComboUpsellExperiment = false;
 
 		if (!tour || !selectionState) return null;
 

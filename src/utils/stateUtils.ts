@@ -888,3 +888,6 @@ export const getPoiInfo = (
 			return [];
 	}
 };
+
+export const getSeatSvg = (state: any, id: string) =>
+	state?.seatSVGs?.[String(id)]?.svg;

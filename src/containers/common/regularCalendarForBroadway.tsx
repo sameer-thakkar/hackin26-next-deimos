@@ -17,7 +17,6 @@ import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { floorPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCitiesMap,
@@ -101,6 +100,7 @@ const TopBar = styled.div`
 				display: inline-flex;
 				justify-content: center;
 				color: ${colors.GREY_DS.G4};
+				user-select: none;
 			}
 		}
 	}
@@ -155,6 +155,7 @@ const MonthTitle = styled.div`
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
 		margin: 0 4rem 0 3.6rem;
+		user-select: none;
 
 		&.first {
 			${({

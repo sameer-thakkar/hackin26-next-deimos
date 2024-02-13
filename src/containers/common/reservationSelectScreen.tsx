@@ -12,8 +12,8 @@ import ReservationModal from 'Containers/desktop/lofiReservationConfirmationModa
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import Accordion from 'Components/common/accordion';
-import BookingDetailsBox from 'Components/common/bookingDetailsBox';
-import BroadwaySeatmapSelector from 'Components/common/broadwaySeatmapSelector';
+import { BookingItineraryCard } from 'Components/common/broadwayItineraryCard';
+import { BroadwaySeatmapSelector } from 'Components/common/broadwaySeatmapSelector';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
@@ -33,15 +33,18 @@ import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import {
 	trackEvent,
+	trackItineraryEditButtonClicked,
 	trackMwebDrawer,
 	trackPageLoaded,
 	trackPageView,
 } from 'Utils/analytics';
 import {
+	areAllBroadwaySectionsSoldOut,
 	bookingFlowPush,
 	getBookingFlowUrl,
 	getDefaultPaxType,
 	getValidBroadwayPax,
+	saveBroadwaySoldOutSectionSession,
 } from 'Utils/bookingFlowUtils';
 import {
 	getSelectedNumberFromMap,
@@ -501,6 +504,15 @@ const BroadwaySelectPage = ({
 		!selectionMap ||
 		Object.values(selectionMap)?.every(paxNum => !paxNum);
 
+	const removeSectionSelection = () => {
+		onTourChange({ id, tourId: null, defaultSelection: true });
+		onVariantChange({
+			id,
+			variantId: null,
+			defaultSelection: true,
+		});
+	};
+
 	const resetUserSelection = () => {
 		remove(RESERVATION_SESSION_STORAGE_KEY);
 		setActiveAccordion({ step: BROADWAY_ACCORDION.DATE, isOpen: true });
@@ -515,12 +527,7 @@ const BroadwaySelectPage = ({
 				defaultSelection: true,
 			},
 		});
-		onTourChange({ id, tourId: null, defaultSelection: true });
-		onVariantChange({
-			id,
-			variantId: null,
-			defaultSelection: true,
-		});
+		removeSectionSelection();
 		smoothScroll(calendarRef.current, 200, () => {}, null, false, 80);
 	};
 	const getDOMRefFromStage = (stage: any) => {
@@ -541,6 +548,15 @@ const BroadwaySelectPage = ({
 			clearTimeout(timerRef.current);
 			setCompleteProgressBar(false);
 		}
+		if (displayModal === 'soldout')
+			areAllBroadwaySectionsSoldOut({
+				pricing,
+				date: selectedDate,
+				time: selectedTime,
+				tgid: id,
+			})
+				? resetUserSelection()
+				: removeSectionSelection();
 		reserveAPIfetchController.current?.abort();
 		setDisplayModal(prevModal => {
 			prevModal !== false &&
@@ -959,11 +975,9 @@ const BroadwaySelectPage = ({
 			customIcon={<ChevronWithBoundingBox />}
 		>
 			<BroadwaySeatmapSelector
-				// @ts-expect-error TS(2322): Type '{ id: any; availableSeatsMap: any; variantSe... Remove this comment to see the full error message
 				id={id}
 				availableSeatsMap={availableSeatsMap}
 				variantSelected={setCtaEnabled}
-				hideUnavailableVariants
 				isDesktop={isDesktop}
 			/>
 		</Accordion>
@@ -977,6 +991,52 @@ const BroadwaySelectPage = ({
 				});
 			return 'timeout';
 		});
+	};
+	const itineraryEditHandlers = {
+		date: () => {
+			trackItineraryEditButtonClicked(BROADWAY_ACCORDION.DATE);
+			stageChangeHandler(
+				{
+					step: BROADWAY_ACCORDION.DATE,
+					isOpen: true,
+				},
+				false,
+				true,
+			);
+		},
+		time: () => {
+			trackItineraryEditButtonClicked(BROADWAY_ACCORDION.TIME);
+			stageChangeHandler(
+				{
+					step: BROADWAY_ACCORDION.TIME,
+					isOpen: true,
+				},
+				false,
+				true,
+			);
+		},
+		pax: () => {
+			trackItineraryEditButtonClicked(BROADWAY_ACCORDION.PAX);
+			stageChangeHandler(
+				{
+					step: BROADWAY_ACCORDION.PAX,
+					isOpen: true,
+				},
+				false,
+				true,
+			);
+		},
+		variant: () => {
+			trackItineraryEditButtonClicked(BROADWAY_ACCORDION.TOUR);
+			stageChangeHandler(
+				{
+					step: BROADWAY_ACCORDION.TOUR,
+					isOpen: true,
+				},
+				false,
+				true,
+			);
+		},
 	};
 
 	const getModalMarkup = () => {
@@ -1054,9 +1114,10 @@ const BroadwaySelectPage = ({
 					</>
 				);
 				modalContent = (
-					<BookingDetailsBox
+					<BookingItineraryCard
+						addPadding
+						id={id}
 						ctaSection={isDesktop ? ctaContent : null}
-						displaySeats={false}
 						displayBorder={false}
 						seatNumbers={`${savedSessions?.[id][
 							selectedVariantId
@@ -1074,8 +1135,7 @@ const BroadwaySelectPage = ({
 										TYPE_LABELS.SUBHEADING_LARGE,
 								  )}`
 						}
-						addPadding
-						isDesktop={isDesktop}
+						seatsObject={seatsObject}
 					/>
 				);
 				break;
@@ -1112,7 +1172,6 @@ const BroadwaySelectPage = ({
 											});
 										return false;
 									});
-									resetUserSelection();
 								}}
 							/>
 						</ModalCTAWrapper>
@@ -1224,6 +1283,12 @@ const BroadwaySelectPage = ({
 					'Experience Time': selectedTime,
 					'Pax Count': selectedPax,
 				});
+				saveBroadwaySoldOutSectionSession({
+					tgid: id,
+					date: selectedDate,
+					time: selectedTime,
+					tourId: selectedTourId,
+				});
 				ctaContent = (
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
@@ -1233,6 +1298,14 @@ const BroadwaySelectPage = ({
 								variant='primary'
 								text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
 								onClick={() => {
+									areAllBroadwaySectionsSoldOut({
+										pricing,
+										date: selectedDate,
+										time: selectedTime,
+										tgid: id,
+									})
+										? resetUserSelection()
+										: removeSectionSelection();
 									setDisplayModal(prevModal => {
 										trackEvent({
 											eventName:
@@ -1248,7 +1321,6 @@ const BroadwaySelectPage = ({
 											});
 										return false;
 									});
-									resetUserSelection();
 								}}
 							/>
 						</ModalCTAWrapper>
@@ -1388,7 +1460,15 @@ const BroadwaySelectPage = ({
 
 				<Conditional if={isDesktop}>
 					<BookingBoxWrapper>
-						<BookingDetailsBox
+						<BookingItineraryCard
+							displayBorder
+							disclaimerText={
+								strings.BROADWAY_SELECT.BEST_SEAT_DISCLAIMER
+							}
+							disclaimerHeading={
+								strings.BROADWAY_SELECT.BEST_AVAILABLE
+							}
+							id={id}
 							ctaSection={
 								<Button
 									disabled={!ctaEnabled}
@@ -1403,78 +1483,8 @@ const BroadwaySelectPage = ({
 									onClick={ctaClickHandler}
 								/>
 							}
-							disclaimerText={
-								strings.BROADWAY_SELECT.BEST_SEAT_DISCLAIMER
-							}
-							disclaimerHeading={
-								strings.BROADWAY_SELECT.BEST_AVAILABLE
-							}
-							disclaimerTick
-							displayBorder
-							editClickHandler={[
-								() => {
-									trackEvent({
-										eventName:
-											'Itinerary Card Edit Button Clicked',
-										Type: BROADWAY_ACCORDION.DATE,
-									});
-									stageChangeHandler(
-										{
-											step: BROADWAY_ACCORDION.DATE,
-											isOpen: true,
-										},
-										false,
-										true,
-									);
-								},
-								() => {
-									trackEvent({
-										eventName:
-											'Itinerary Card Edit Button Clicked',
-										Type: BROADWAY_ACCORDION.TIME,
-									});
-									stageChangeHandler(
-										{
-											step: BROADWAY_ACCORDION.TIME,
-											isOpen: true,
-										},
-										false,
-										true,
-									);
-								},
-								() => {
-									trackEvent({
-										eventName:
-											'Itinerary Card Edit Button Clicked',
-										Type: BROADWAY_ACCORDION.PAX,
-									});
-									stageChangeHandler(
-										{
-											step: BROADWAY_ACCORDION.PAX,
-											isOpen: true,
-										},
-										false,
-										true,
-									);
-								},
-								() => {
-									trackEvent({
-										eventName:
-											'Itinerary Card Edit Button Clicked',
-										Type: BROADWAY_ACCORDION.TOUR,
-									});
-									stageChangeHandler(
-										{
-											step: BROADWAY_ACCORDION.TOUR,
-											isOpen: true,
-										},
-										false,
-										true,
-									);
-								},
-							]}
-							isDesktop
-						></BookingDetailsBox>
+							editClickHandler={itineraryEditHandlers}
+						/>
 					</BookingBoxWrapper>
 				</Conditional>
 				{displayModal && getModalMarkup()}

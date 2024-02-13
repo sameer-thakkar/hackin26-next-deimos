@@ -20,13 +20,9 @@ import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
-import {
-	getPriceFormatWithTrimRule,
-	getPricingTrimRule,
-} from 'Utils/currencyUtils';
+import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { floorPrice } from 'Utils/gen';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getCitiesMap,
@@ -113,6 +109,7 @@ const TopBar = styled.div`
 				display: inline-flex;
 				justify-content: center;
 				color: ${colors.GREY_DS.G4};
+				user-select: none;
 			}
 		}
 	}
@@ -182,6 +179,7 @@ const MonthTitle = styled.div`
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
 		margin: 0 6.4rem 0 3.6rem;
+		user-select: none;
 
 		&.first {
 			margin: 0 4rem 0 5.7rem;

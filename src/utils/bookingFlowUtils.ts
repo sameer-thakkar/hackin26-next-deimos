@@ -1,7 +1,7 @@
 import Router from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
-import cookies from 'nookies';
+import Cookies from 'nookies';
 
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
@@ -12,9 +12,11 @@ import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
 	getScheduleInfo,
+	getSelectedNumberFromMap,
 	getTimeSlot,
 	getTourSelectionState,
 } from 'Utils/bookingUtils';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
 	formatDurationToHoursMinutes,
 	formatTime,
@@ -31,7 +33,7 @@ import {
 	isSubstring,
 	takeOutKeys,
 } from 'Utils/gen';
-import { read, removeFromCache } from 'Utils/localStorageUtils';
+import { removeFromCache } from 'Utils/localStorageUtils';
 import {
 	getAvailableInventory,
 	getDistinctTimes,
@@ -47,7 +49,10 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
-import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
+import {
+	read as readFromSessionStore,
+	write as writeToSessionStore,
+} from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
 	getCurrencyCodesList,
@@ -78,7 +83,6 @@ import {
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
-	HSID_DEFAULT_VALUE,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
 	INVENTORY_TYPE,
@@ -90,12 +94,10 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
 	RESERVATION_SESSION_STORAGE_KEY,
+	TIME,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-import { getABTestingVariant } from './experiments/experimentUtils';
-import { checkIfComboUpsellTGID_TID } from './comboUpsell';
 import fetchWrapper from './fetchWrapper';
 
 export const getSelectionStateQuery = ({
@@ -1565,69 +1567,12 @@ export const checkIfSaudiGrandPrixProduct = (id?: string | number) =>
 export const checkIfArabianGrandPrixProduct = (id?: string | number) =>
 	checkIfBahrainGrandPrixProduct(id) || checkIfSaudiGrandPrixProduct(id);
 
-export const checkComboUpsellTreatmentConditions = ({
-	noTrack = false,
-}: {
-	noTrack?: boolean;
-}) => {
-	return false;
-
-	// eslint-disable-next-line no-unreachable
-	const cookie = cookies.get();
-	const hsid = cookie[COOKIE.SANDBOX_ID];
-	const urgencyBannerObject = read('@UrgencyBanner') ?? {};
-	const isHOCOCouponPresent = urgencyBannerObject?.c
-		?.toUpperCase()
-		.startsWith('HOCO');
-
-	if (!hsid || (hsid && hsid === HSID_DEFAULT_VALUE) || isHOCOCouponPresent) {
-		return false;
-	}
-
-	const comboUpsellExperimentVariant = getABTestingVariant(
-		EXPERIMENT_NAMES.COMBO_UPSELL_SCREEN_EXPERIMENT,
-		cookie,
-		noTrack,
-	);
-	const isTreatmentUser =
-		comboUpsellExperimentVariant?.toLowerCase() === 'treatment';
-	const isTreatmentFlowHSID = hsid === 'combo-upsell-ex-treatment';
-
-	const comboUpsellTreatmentCondition =
-		isTreatmentUser || isTreatmentFlowHSID;
-
-	return Boolean(comboUpsellTreatmentCondition);
-};
-
-export const shouldShowComboUpsellScreen = (
-	tourGroupId: string,
-	tourId: string,
-) => {
-	return false;
-
-	// eslint-disable-next-line no-unreachable
-	if (!tourGroupId) {
-		return false;
-	}
-
-	const isComboUpsellTGID_TID = checkIfComboUpsellTGID_TID(
-		tourGroupId,
-		tourId,
-	);
-
-	if (!isComboUpsellTGID_TID) {
-		return false;
-	}
-
-	return checkComboUpsellTreatmentConditions({ noTrack: false });
-};
-
 export const getSeatNumbers = (
 	savedSessions: any,
 	id: any,
 	selectedVariantId: any,
 ) => {
-	const seatsList = savedSessions?.[id]?.[selectedVariantId].seats;
+	const seatsList = savedSessions?.[id]?.[selectedVariantId]?.seats;
 
 	return seatsList?.map(({ row, seatNumbers }: any) =>
 		seatNumbers?.map((seatNum: any) =>
@@ -1806,10 +1751,9 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 	)
 		return true;
 	const expiryTime = new Date(
-			savedSessions[id][selectedVariantId].sessionExpiry,
+			savedSessions[id][selectedVariantId].reserveSessionExpiry,
 		),
 		currentTime = new Date();
-
 	return currentTime > expiryTime;
 };
 
@@ -1851,6 +1795,8 @@ export const mapBroadwayInboundSectionName = (section: string) => {
 			return broadwaySectionNames.FMEZ;
 		case isSubstring(section, 'RMEZ', true):
 			return broadwaySectionNames.RMEZ;
+		case isSubstring(section, 'MMEZ', true):
+			return broadwaySectionNames.MMEZ;
 		case isSubstring(section, 'MEZ', true):
 			return broadwaySectionNames.MEZ;
 		case isSubstring(section, 'BALC', true):
@@ -1872,6 +1818,7 @@ export const mapBroadwayInboundSectionColors = (section: string) => {
 		case broadwaySectionNames.FMEZ:
 		case broadwaySectionNames.RMEZ:
 		case broadwaySectionNames.MEZ:
+		case broadwaySectionNames.MMEZ:
 			return '#a83f0b';
 		case broadwaySectionNames.BALC:
 			return '#f48c57';
@@ -1890,6 +1837,8 @@ export const mapBroadwayInboundSectionToDisplayName = (section: string) => {
 			return 'Front Mezzanine';
 		case broadwaySectionNames.RMEZ:
 			return 'Rear Mezzanine';
+		case broadwaySectionNames.MMEZ:
+			return 'Mid Mezzanine';
 		case broadwaySectionNames.MEZ:
 			return 'Mezzanine';
 		case broadwaySectionNames.BALC:
@@ -1980,6 +1929,76 @@ export const getUserFieldQAMarkers = (identifier: string) => ({
 	inputBox: `${identifier}-input-box`,
 });
 
+export const saveBroadwaySoldOutSectionSession = ({
+	tgid,
+	date,
+	time,
+	tourId,
+}: {
+	tgid?: string;
+	date: string;
+	time: string;
+	tourId: string;
+}) => {
+	Cookies.set(
+		null,
+		`broadway-soldout-${tgid}-${date}-${time}-${tourId}`,
+		'true',
+		{
+			httpOnly: false,
+			path: '/',
+			maxAge: TIME.SECONDS_IN_HOUR * 0.5,
+		},
+	);
+};
+
+export const isBroadwaySectionSoldOut = ({
+	tgid,
+	date,
+	time,
+	tourId,
+}: {
+	tgid?: string;
+	date: string;
+	time: string;
+	tourId: string;
+}) => Cookies.get()?.[`broadway-soldout-${tgid}-${date}-${time}-${tourId}`];
+
+export const getBroadwayVariantPrice = ({
+	pricing,
+	booking,
+	lang,
+}: {
+	pricing: any;
+	booking: any;
+	lang: string;
+}) => {
+	const { inventoryMapByDateTime, currency } = pricing;
+	const { selectedDate, selectedTime, selectionMap, selectedTourId } =
+		booking;
+	const numPax = getSelectedNumberFromMap(
+		getDefaultPaxType(pricing),
+		selectionMap,
+	);
+	const selectedTour = inventoryMapByDateTime[selectedDate][
+		selectedTime
+	].find((tour: any) => tour.tourId === selectedTourId);
+	if (!selectedTour) return null;
+	const price = getListingPriceFromPriceProfile(selectedTour.priceProfile);
+
+	return getLocalisedPrice(Number(numPax * price), currency, lang);
+};
+
+export const getBroadwaySeatVariantName = ({
+	product,
+	selectedVariantId,
+}: {
+	product: any;
+	selectedVariantId: string;
+}) =>
+	product.variants.filter(
+		(variant: any) => variant.id === selectedVariantId,
+	)[0]?.name;
 export const getDefaultPaxTypeMap = (
 	priceProfile: Record<string, any> | null,
 ) => {
@@ -1995,4 +2014,29 @@ export const getDefaultPaxTypeMap = (
 	const primaryPaxType = primaryProfile.type ?? defaultPaxType;
 
 	return { [primaryPaxType]: 2 };
+};
+
+export const areAllBroadwaySectionsSoldOut = ({
+	pricing,
+	tgid,
+	date,
+	time,
+}: {
+	pricing: any;
+	tgid: string;
+	date: string;
+	time: string;
+}) => {
+	const inventoryMap = pricing?.inventoryMapByDateTime?.[date]?.[time];
+	return inventoryMap.reduce(
+		(acc: any, tour: any) =>
+			acc &&
+			isBroadwaySectionSoldOut({
+				tgid,
+				date,
+				time,
+				tourId: tour.tourId,
+			}),
+		true,
+	);
 };

@@ -304,8 +304,7 @@ export const ChairIcon = ({ color = '#444444' }) => (
 	</svg>
 );
 
-// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
-export const TickIcon = (props: React.SVGProps<SVGSVGElement>) => (
+export const TickIcon = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'

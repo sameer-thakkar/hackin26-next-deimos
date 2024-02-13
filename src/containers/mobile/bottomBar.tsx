@@ -18,7 +18,6 @@ import {
 	getBookingFlowUrl,
 	getValidatedTourTime,
 	isFlexiStart,
-	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
 import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -116,8 +115,6 @@ const BottomBarElements = ({
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
-	comboUpsellRoute,
-	comboUpsellUrl,
 	tourId,
 	tabState,
 	isRevampExp = false,
@@ -240,13 +237,6 @@ const BottomBarElements = ({
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 					drawerType,
 			  });
-
-		if (comboUpsellRoute && comboUpsellUrl) {
-			if (shouldShowComboUpsellScreen(String(id), String(tourId))) {
-				updatedNextRoute = comboUpsellRoute;
-				updatedNextUrl = comboUpsellUrl;
-			}
-		}
 
 		if (error) {
 			notify.show(error, 'error', 3000);
