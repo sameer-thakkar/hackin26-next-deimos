@@ -10,16 +10,19 @@ import { CloseSvg } from 'Assets/svg/productCard';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { debounce, truncateWithEllipsis } from 'Utils/gen';
 
+import { EXPERIENCE_PAGE_CONTENT_START_ID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { SectionNavigatorProps } from './interface';
 import {
 	GradientOverlay,
+	NavigatorIndicator,
 	NavigatorItem,
+	NavigatorItems,
+	NavigatorLine,
 	NavigatorMenu,
 	NavigatorToggle,
 	SectionNavigatorWrapper,
-	ToggleContainer,
 } from './style';
 
 let isAutoScrolled = false;
@@ -27,6 +30,7 @@ let isAutoScrolled = false;
 const SectionNavigator = ({
 	sections,
 	topOffset,
+	listingPrice,
 	onSectionClick,
 	onMenuToggle,
 }: SectionNavigatorProps) => {
@@ -35,11 +39,14 @@ const SectionNavigator = ({
 	const [overlayMode, setOverlayMode] = useState<'top' | 'bottom' | null>(
 		null,
 	);
+	const [showNavigator, setShowNavigator] = useState(false);
 
-	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const menuRef = useRef<HTMLUListElement | null>(null);
+	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
+
+	const { finalPrice, originalPrice } = listingPrice;
 
 	useCaptureClickOutside(wrapperRef, () => setShowMenu(false), [], {
 		onTouchEvent: true,
@@ -125,6 +132,25 @@ const SectionNavigator = ({
 		}, 100);
 	};
 
+	const handleMenuScroll = useCallback(() => {
+		const menuElement = menuRef.current;
+
+		if (!menuElement) return;
+
+		const isAtBottom =
+			Math.abs(
+				menuElement.scrollHeight -
+					menuElement.scrollTop -
+					menuElement.clientHeight,
+			) < 2;
+
+		if (isAtBottom) {
+			setOverlayMode('top');
+		} else {
+			setOverlayMode('bottom');
+		}
+	}, [menuRef]);
+
 	useEffect(() => {
 		registerIntersectionObserver();
 
@@ -132,6 +158,32 @@ const SectionNavigator = ({
 			observerRef.current?.disconnect();
 		};
 	}, [sections, registerIntersectionObserver]);
+
+	useEffect(() => {
+		const contentObserver = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setShowNavigator(false);
+				} else {
+					const eleY = entry.boundingClientRect.y;
+					const windowHeight = window.innerHeight;
+					setShowNavigator(eleY <= windowHeight);
+				}
+			},
+			{
+				rootMargin: '-56px 0px 0px 0px',
+			},
+		);
+
+		const contentEl = document.getElementById(
+			EXPERIENCE_PAGE_CONTENT_START_ID,
+		);
+		contentObserver.observe(contentEl!);
+
+		return () => {
+			contentObserver.disconnect();
+		};
+	}, []);
 
 	useEffect(() => {
 		window.addEventListener('scroll', handleScroll);
@@ -142,34 +194,29 @@ const SectionNavigator = ({
 	}, []);
 
 	useEffect(() => {
-		const handleMenuScroll = debounce(() => {
-			const isAtBottom =
-				menuRef.current &&
-				menuRef.current.scrollHeight - menuRef.current.scrollTop ===
-					menuRef.current.clientHeight;
-
-			isAtBottom ? setOverlayMode('top') : setOverlayMode('bottom');
-		}, 100);
+		let menuRefCurrent = menuRef.current;
 
 		if (showMenu) {
 			document.body.style.overflow = 'hidden';
 
-			const menuHeight =
-				(menuRef.current && menuRef.current?.clientHeight) || 0;
+			const menuHeight = menuRefCurrent?.clientHeight || 0;
 
-			if (menuHeight && menuHeight >= 320) {
-				menuRef.current?.addEventListener('scroll', handleMenuScroll);
+			if (menuHeight >= 290) {
+				menuRefCurrent?.addEventListener('scroll', handleMenuScroll);
+
+				// Set initial overlay mode to bottom.
+				if (!overlayMode) setOverlayMode('bottom');
 			}
 		} else {
 			document.body.style.overflow = '';
 		}
 
 		return () => {
-			if (menuRef.current) {
-				menuRef.current.removeEventListener('scroll', handleMenuScroll);
+			if (menuRefCurrent) {
+				menuRefCurrent.removeEventListener('scroll', handleMenuScroll);
 			}
 		};
-	}, [showMenu]);
+	}, [showMenu, handleMenuScroll]);
 
 	const toggleMenu = () => {
 		setShowMenu(!showMenu);
@@ -190,42 +237,54 @@ const SectionNavigator = ({
 	};
 
 	return (
-		<SectionNavigatorWrapper ref={wrapperRef}>
+		<SectionNavigatorWrapper
+			ref={wrapperRef}
+			$hasDiscount={originalPrice > finalPrice}
+			className={showNavigator ? 'is-visible' : ''}
+		>
 			<Conditional if={showMenu}>
 				<NavigatorMenu
-					ref={menuRef}
 					className={classNames({
 						'is-active': showMenu,
 					})}
 				>
-					<NavigatorItem>
-						<button onClick={scrollToTop}>
-							{strings.PP_SCROLL_TO_TOP}
-						</button>
-					</NavigatorItem>
+					<NavigatorLine />
+					<NavigatorItems ref={menuRef}>
+						<NavigatorItem>
+							<button onClick={scrollToTop}>
+								{strings.PP_SCROLL_TO_TOP}
+							</button>
+						</NavigatorItem>
 
-					{sections.map((section, index) => {
-						const { sectionId, label } = section;
-						return (
-							<NavigatorItem
-								key={index}
-								className={classNames({
-									'is-active': activeSection === sectionId,
-								})}
-							>
-								<button
-									onClick={() =>
-										handleSectionClick(sectionId)
-									}
-								>
-									{truncateWithEllipsis({
-										text: label,
-										limit: 30,
+						{sections.map((section, index) => {
+							const { sectionId, label } = section;
+							return (
+								<NavigatorItem
+									key={index}
+									className={classNames({
+										'is-active':
+											activeSection === sectionId,
 									})}
-								</button>
-							</NavigatorItem>
-						);
-					})}
+								>
+									<Conditional
+										if={activeSection === sectionId}
+									>
+										<NavigatorIndicator />
+									</Conditional>
+									<button
+										onClick={() =>
+											handleSectionClick(sectionId)
+										}
+									>
+										{truncateWithEllipsis({
+											text: label,
+											limit: 30,
+										})}
+									</button>
+								</NavigatorItem>
+							);
+						})}
+					</NavigatorItems>
 				</NavigatorMenu>
 
 				<Conditional if={!!overlayMode}>
@@ -233,17 +292,17 @@ const SectionNavigator = ({
 				</Conditional>
 			</Conditional>
 
-			<ToggleContainer
+			<NavigatorToggle
 				aria-label={`${showMenu ? 'Close' : 'Open'} navigator menu`}
 				onClick={toggleMenu}
 			>
-				<NavigatorToggle>
+				<div className='navigator-icon'>
 					<RenderOneOf positionalConditions={[!showMenu, showMenu]}>
-						<BurgerMenu height={24} width={24} />
-						<CloseSvg height={16} width={16} />
+						<BurgerMenu height={16} width={16} />
+						<CloseSvg height={12} width={12} />
 					</RenderOneOf>
-				</NavigatorToggle>
-			</ToggleContainer>
+				</div>
+			</NavigatorToggle>
 		</SectionNavigatorWrapper>
 	);
 };

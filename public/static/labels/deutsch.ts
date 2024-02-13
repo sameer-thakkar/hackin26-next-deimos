@@ -180,6 +180,7 @@ export const DE = {
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Übersetzung auf {0} anzeigen',
 	PP_SCROLL_TO_TOP: 'Nach oben scrollen',
+	PP_MENU: 'Menü',
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ weiterlesen',
 

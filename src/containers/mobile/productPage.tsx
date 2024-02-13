@@ -481,6 +481,7 @@ class ProductPageElements extends ProductPageBase {
 
 	lastScrollY = 0;
 	isScrollingDown = true;
+	floatingSectionNavigatorObserver: IntersectionObserver | null = null;
 
 	state = {
 		overlayVisible: false,
@@ -511,12 +512,13 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		this.setMachineTranslateCalloutBannerVisibility();
+
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, hsid } = this.props;
-		const { product: prevProduct, hsid: prevHsid } = prevProps;
+		const { product } = this.props;
+		const { product: prevProduct } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
@@ -1557,6 +1559,7 @@ class ProductPageElements extends ProductPageBase {
 				<SectionNavigator
 					sections={navigatorSections}
 					topOffset={96}
+					listingPrice={listingPrice}
 					onSectionClick={(section: string) => {
 						this.trackFloatingNavigatorItemClicked(section);
 					}}
