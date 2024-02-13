@@ -88,6 +88,7 @@ const PriceBlock = ({
 	noPriceFallback = null,
 	addOfferMetaData = false,
 	isPinnedCard = false,
+	showBestDiscount = false,
 }: {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -98,13 +99,21 @@ const PriceBlock = ({
 	noPriceFallback?: React.Component | null;
 	addOfferMetaData?: boolean;
 	isPinnedCard?: boolean;
+	showBestDiscount?: boolean;
 }) => {
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
 
-	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
-		listingPrice || {};
-	const savingsPercentage = getSavingsPercent({ originalPrice, finalPrice });
+	const {
+		originalPrice,
+		finalPrice,
+		bestDiscount,
+		currencyCode,
+		otherPricesExist,
+	} = listingPrice || {};
+
+	const savingsPercentage = showBestDiscount ? bestDiscount : getSavingsPercent({ originalPrice, finalPrice });
+
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
 	const savingsString = getSavingsString(
 		savings,
@@ -118,13 +127,7 @@ const PriceBlock = ({
 				<span className='tour-scratch-price'>
 					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
 
-					<Conditional
-						if={
-							showScratchPrice &&
-							scratchPriceAvailable &&
-							savingsPercentage >= 3
-						}
-					>
+					<Conditional if={showScratchPrice && scratchPriceAvailable}>
 						<Price
 							currencyCode={currencyCode}
 							amount={originalPrice}

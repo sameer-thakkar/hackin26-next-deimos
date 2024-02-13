@@ -42,7 +42,7 @@ const PriceInfo = ({ hasSingleVariant, priceTag, showFrom }: Props) => {
 					</span>
 				}
 			/>
-			{discountInPercent && discountInPercent > 0 ? (
+			{discountInPercent && discountInPercent >= 3 ? (
 				<div>
 					<LSpan className='discount'>
 						{PlatformUtils.isDesktop()

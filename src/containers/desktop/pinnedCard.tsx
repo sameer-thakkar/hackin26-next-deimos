@@ -359,6 +359,7 @@ const PinnedCardComponent = (props: Props) => {
 							listingPrice={listingPrice}
 							showSavings={true}
 							cashback={cashback}
+							showBestDiscount
 						/>
 					</PriceContainer>
 					<PinnedCardCTAWrapper ref={ctaRef}>

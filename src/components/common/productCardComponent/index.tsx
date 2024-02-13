@@ -396,6 +396,7 @@ const ProductCardComponent = ({
 						<PriceBlock
 							listingPrice={listingPrice}
 							showSavings={true}
+							showBestDiscount
 							cashback={cashback}
 							addOfferMetaData={
 								!(isListPageUrl(pathname) || isCityPageUrl)
