@@ -142,6 +142,8 @@ const createPricingFromJson = (
 	let { tours } =
 		// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 		variants.find(({ id }) => Number(id) === Number(variantId)) ||
+		// @ts-expect-error TS(7031): Binding element 'listingPrice' implicitly has an 'any' type.
+		variants.find(({ listingPrice }) => listingPrice) ||
 		variants[0];
 	if (!hasComboVariants) {
 		// @ts-expect-error TS(7031): Binding element 'tours' implicitly has an 'any' ty... Remove this comment to see the full error message

@@ -394,6 +394,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		if (!isMultiVariant && hasComboVariants(product)) {
 			variantId = getAvailableVariants(product)?.[0]?.id;
 		}
+
 		const isCombo = isComboVariantFromProduct(product, variantId);
 
 		const airportTransferForTourCitiesPromise: any[] = [];
