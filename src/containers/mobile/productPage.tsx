@@ -392,6 +392,7 @@ const MapSectionWrapper = styled.div`
 	position: absolute;
 	bottom: 2.4rem;
 	padding: 2.4rem;
+
 	width: 100%;
 `;
 
@@ -402,7 +403,7 @@ const MapDetailsContent = styled.div`
 	background-color: #ffffff;
 	position: relative;
 	z-index: 10;
-	margin-bottom: -2em;
+	margin-bottom: 2rem;
 	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
 	display: flex;
 	flex-direction: column;

@@ -105,20 +105,9 @@ const BookingFlowHeader = ({
 		<HeaderWrapper $showDateTime={showDateTime}>
 			<HeaderContainer>
 				<HeaderContent $isTransparent={isTransparent}>
-					<Link
-						passHref
-						prefetch={false}
-						href={
-							urlSlugs?.[getApiString(lang)] ||
-							urlSlugs?.[getApiString('en')]
-						}
-					>
-						<a>
-							<HeaderTitle $isTransparent={isTransparent}>
-								{getTitle()}
-							</HeaderTitle>
-						</a>
-					</Link>
+					<HeaderTitle $isTransparent={isTransparent}>
+						{getTitle()}
+					</HeaderTitle>
 					<Conditional if={showDateTime}>
 						<DateTimeDetails
 							id={product?.id}

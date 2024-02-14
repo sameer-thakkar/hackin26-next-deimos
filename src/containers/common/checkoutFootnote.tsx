@@ -105,7 +105,6 @@ const CheckoutFootnote = ({
 			<Conditional if={showTermsSection}>
 				<ContainerItem>
 					<TermsSection
-						// @ts-expect-error TS(2322): Type '{ host: string | undefined; productTags: any... Remove this comment to see the full error message
 						host={host}
 						productTags={productTags}
 						headoutCreditsTermsLink={

@@ -29,6 +29,10 @@ const SectionContainer = styled.div`
 		&:first-child {
 			margin-left: 0;
 		}
+
+		&:focus {
+			outline: none;
+		}
 	}
 
 	.feed-section-header-title {

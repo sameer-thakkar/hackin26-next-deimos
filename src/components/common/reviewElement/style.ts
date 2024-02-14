@@ -20,7 +20,7 @@ const expandedWrapperStyle = css`
 	background-color: ${colors.WHITE};
 	display: flex;
 	flex-direction: column;
-	min-height: 41.3rem;
+	min-height: 34rem;
 `;
 
 export const ReviewWrapper = styled.div<TExpandedProp>`
@@ -213,7 +213,6 @@ export const ReviewContent = styled.div<
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 	${({ $isExpanded }) => $isExpanded && reviewContentExpanded};
-
 	@media (max-width: 768px) {
 		line-height: 2rem;
 		font-size: 1.4rem;
