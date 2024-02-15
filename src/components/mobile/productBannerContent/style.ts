@@ -74,10 +74,6 @@ export const ProductRating = styled.button`
 
 	.product-rating-value {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-
-		&.rating {
-			text-decoration-line: underline;
-		}
 	}
 
 	.product-rating-text {

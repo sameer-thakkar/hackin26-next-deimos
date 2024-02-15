@@ -49,7 +49,6 @@ const ProductRating = styled.button`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 
 		&.rating {
-			text-decoration: underline;
 			margin-left: 0.4rem;
 		}
 
