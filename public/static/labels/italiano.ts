@@ -77,7 +77,7 @@ export const IT = {
 			CATEGORIES: 'Categorie',
 			GETHELP: 'Assistenza 24/7',
 			COMPANY: 'Azienda',
-			ACCEPTED_PAYMENTS: 'Pagamenti accettati',
+			ACCEPTED_PAYMENTS: 'METODI DI PAGAMENTO ACCETTATI',
 		},
 	},
 	CFP_OUR_COLLECTIONS: 'Le Nostre Collezioni',

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import Icon from '@headout/aer/src/atoms/Icon';
+import Image from 'Components/common/image';
 
 import { PAYMENT_CARD_ICONS } from 'Constants/constants';
 
@@ -18,6 +18,8 @@ const GridItem = styled.div`
 	height: 28px;
 `;
 
+const PAYMENT_METHOD_DIM = 28;
+
 const AcceptedMethods: React.FC = () => {
 	const PAYMENT_METHODS = Object.entries(PAYMENT_CARD_ICONS);
 
@@ -26,7 +28,13 @@ const AcceptedMethods: React.FC = () => {
 			{PAYMENT_METHODS.map(([iconName, iconURL]) => {
 				return (
 					<GridItem key={iconName}>
-						<Icon src={iconURL} alt={iconName} />
+						<Image
+							src={iconURL}
+							alt={iconName}
+							width={PAYMENT_METHOD_DIM}
+							height={PAYMENT_METHOD_DIM}
+							layout={'responsive'}
+						/>
 					</GridItem>
 				);
 			})}

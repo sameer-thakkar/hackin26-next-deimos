@@ -108,11 +108,22 @@ const FooterListItem = styled.li`
 		align-items: center;
 		gap: 0.5rem;
 	}
+
+	& path.helpIcon-path-fill {
+		fill: ${tokens.colors.GRAY.G3};
+		stroke: transparent;
+	}
+
 	&:hover {
 		color: ${tokens.colors.BRAND_COLORS.PURPS};
 
 		& path {
 			stroke: ${tokens.colors.BRAND_COLORS.PURPS};
+		}
+
+		& path.helpIcon-path-fill {
+			fill: ${tokens.colors.BRAND_COLORS.PURPS};
+			stroke: transparent;
 		}
 	}
 
