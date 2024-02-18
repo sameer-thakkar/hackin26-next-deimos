@@ -46,7 +46,7 @@ const SectionNavigator = ({
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
 
-	const { finalPrice, originalPrice } = listingPrice;
+	const { finalPrice, originalPrice } = listingPrice ?? {};
 
 	useCaptureClickOutside(wrapperRef, () => setShowMenu(false), [], {
 		onTouchEvent: true,
