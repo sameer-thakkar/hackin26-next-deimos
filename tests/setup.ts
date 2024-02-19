@@ -1,11 +1,8 @@
 import { jestPreviewConfigure } from 'jest-preview';
 
-import { COLORS } from '@headout/fresh-aer/src/constants/colors';
-
 jest.mock('@headout/fresh-aer', () => ({
 	__esModule: true,
 	default: () => {},
-	COLORS,
 }));
 
 jest.mock('@headout/aqua', () => ({
