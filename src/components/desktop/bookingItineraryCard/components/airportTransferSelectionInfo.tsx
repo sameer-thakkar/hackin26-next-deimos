@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import { notify } from 'Components/common/notify';
 
@@ -176,7 +177,7 @@ const DashedLine = styled.div`
 	position: absolute;
 
 	height: 1.8rem;
-	border: 1px dashed ${colors.GREY_DS.G4};
+	border: 1px dashed ${COLORS.GRAY.G4};
 
 	top: 36%;
 	left: 2.4rem;
@@ -209,7 +210,7 @@ const StyledRowContainer = styled.div`
 	align-items: center;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	color: ${colors.GREY_DS.G2};
+	color: ${COLORS.GRAY.G2};
 
 	span {
 		white-space: nowrap;
@@ -230,7 +231,7 @@ const StyledRowContainer = styled.div`
 		width: 1.4rem;
 		margin-left: 0.2rem;
 		path {
-			fill: ${colors.GREY_DS.G3};
+			fill: ${COLORS.GRAY.G3};
 		}
 	}
 `;

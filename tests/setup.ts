@@ -1,8 +1,12 @@
 import { jestPreviewConfigure } from 'jest-preview';
 
+//@ts-ignore -- Does not have expose to this path
+import { COLORS } from '@headout/fresh-aer/lib/module/constants/colors';
+
 jest.mock('@headout/fresh-aer', () => ({
 	__esModule: true,
 	default: () => {},
+	COLORS,
 }));
 
 jest.mock('@headout/aqua', () => ({
