@@ -97,24 +97,10 @@ export const SelectPageProductCard = ({
 				<StyledTitleAndRatingWrapper>
 					<StyledTitle>{vehicleCategoryReadableName}</StyledTitle>
 
-					<svg
-						xmlns='http://www.w3.org/2000/svg'
-						width='4'
-						height='4'
-						viewBox='0 0 4 4'
-						fill='none'
-					>
-						<circle cx='2' cy='2' r='2' fill='#E2E2E2' />
-					</svg>
 					<StyledRatingContainer>
-						<StyledRatingNumber>
-							{getRandomNumberBetween(4.3, 4.5)}
-						</StyledRatingNumber>
+						<StyledRatingNumber></StyledRatingNumber>
 
-						<StarFullSvg />
-						<StyledReviewsNumber>
-							({getRandomNumberBetween(1.3, 1.5)}k)
-						</StyledReviewsNumber>
+						<StyledReviewsNumber></StyledReviewsNumber>
 					</StyledRatingContainer>
 				</StyledTitleAndRatingWrapper>
 

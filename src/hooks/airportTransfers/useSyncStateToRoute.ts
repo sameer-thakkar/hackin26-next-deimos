@@ -18,7 +18,7 @@ export const useSyncStateToRoute = (
 		isSearchStateComplete &&
 		!(pickupDate && pickupTime && paxAndLuggage && locationData)
 	) {
-		router.push(
+		router.replace(
 			{
 				pathname: router.pathname,
 				query: {

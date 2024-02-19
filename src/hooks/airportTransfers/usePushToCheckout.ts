@@ -2,7 +2,7 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { trackEvent } from 'Utils/analytics';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import {
 	getCurrentLanguageCode,
 	getPricing,
@@ -64,7 +64,7 @@ export const usePushToCheckout = ({
 			}),
 		);
 
-		bookingFlowPush({
+		bookingFlowReplace({
 			id: productId,
 			lang: languageCode,
 			stage: BOOKING_FLOW_STAGE.CHECKOUT,

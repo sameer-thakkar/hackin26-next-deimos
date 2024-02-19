@@ -67,6 +67,8 @@ export const useGooglePlacesSearch = () => {
 	};
 };
 
+const BOUNDS_PADDING_IN_KM = 50;
+
 const useProductCityBounds = (tourId: string) => {
 	const { cityName, countryName } = useSelector(state =>
 		getCityAndCountryDisplayName(state, tourId),
@@ -84,7 +86,11 @@ const useProductCityBounds = (tourId: string) => {
 			const { viewport, bounds } = geometry;
 
 			if (bounds) {
-				setBounds(bounds);
+				const extendedBounds = extendBounds(
+					bounds,
+					BOUNDS_PADDING_IN_KM,
+				);
+				setBounds(extendedBounds);
 				return;
 			}
 
@@ -93,7 +99,12 @@ const useProductCityBounds = (tourId: string) => {
 
 			const generatedBounds = new google.maps.LatLngBounds(sw, ne);
 
-			setBounds(generatedBounds);
+			const extendedBounds = extendBounds(
+				generatedBounds,
+				BOUNDS_PADDING_IN_KM,
+			);
+
+			setBounds(extendedBounds);
 		});
 		// isScriptLoaded is a dependency because we want window.google and window.google.maps to be defined
 	}, [cityName, countryName, isScriptLoaded]);
@@ -114,3 +125,30 @@ const getCityAndCountryDisplayName = (
 		cityName,
 	};
 };
+
+function extendBounds(bounds: google.maps.LatLngBounds, kilometers: number) {
+	function kmToLat(km: number) {
+		return km / 111;
+	}
+
+	function kmToLng(km: number, latitude: number) {
+		return km / (111 * Math.cos(latitude * (Math.PI / 180)));
+	}
+
+	// Get the NE and SW points of the bounds
+	const ne = bounds.getNorthEast();
+	const sw = bounds.getSouthWest();
+
+	// Calculate the new latitude/longitude
+	const newNorth = ne.lat() + kmToLat(kilometers);
+	const newEast = ne.lng() + kmToLng(kilometers, ne.lat());
+	const newSouth = sw.lat() - kmToLat(kilometers);
+	const newWest = sw.lng() - kmToLng(kilometers, sw.lat());
+
+	const extendedBounds = new google.maps.LatLngBounds(
+		new google.maps.LatLng(newSouth, newWest),
+		new google.maps.LatLng(newNorth, newEast),
+	);
+
+	return extendedBounds;
+}

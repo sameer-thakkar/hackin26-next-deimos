@@ -137,9 +137,8 @@ export const SelectPageProductCardMobile = ({
 					<div className='title'>{vehicleCategoryReadableName}</div>
 
 					<StyledRatingSection>
-						<span className='rating-number'>4.7</span>
-						<StarFullSvg />
-						<span className='reviews-count'>(2.8k)</span>
+						<span className='rating-number'></span>
+						<span className='reviews-count'></span>
 					</StyledRatingSection>
 				</StyledTitleAndRating>
 
@@ -204,13 +203,8 @@ export const SelectPageProductCardMobile = ({
 					onClose={() => setIsInfoSheetOpen(false)}
 				>
 					<StyledRatingSection>
-						<span className='rating-number'>
-							{getRandomNumberBetween(4.3, 4.5)}
-						</span>
-						<StarFullSvg />
-						<span className='reviews-count'>
-							{getRandomNumberBetween(1.3, 1.5)}k
-						</span>
+						<span className='rating-number'></span>
+						<span className='reviews-count'></span>
 					</StyledRatingSection>
 
 					<div className='separator'></div>
