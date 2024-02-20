@@ -1319,13 +1319,17 @@ class ProductPageElements extends ProductPageBase {
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
 							>
-								{poiInfo?.map((poiData: any, index: number) => (
-									<OperatingHoursTable
-										data={poiData}
-										key={poiData.id + index}
-										lang={lang}
-									/>
-								))}
+								{poiInfo?.map(
+									(poiData: any, index: number) =>
+										!!poiData.operatingSchedules
+											?.length && (
+											<OperatingHoursTable
+												data={poiData}
+												key={poiData.id + index}
+												lang={lang}
+											/>
+										),
+								)}
 							</AccordionContentSection>
 						</Conditional>
 

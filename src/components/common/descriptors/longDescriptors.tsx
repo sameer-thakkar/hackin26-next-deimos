@@ -215,14 +215,15 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 		if (hasOperatingHours) {
 			availableDescriptors.push(ProductDescriptors.OPERATING_HOURS);
 
-			const operatingHoursInfo = poiInfo.map(
-				({ name, operatingSchedules }: TPoiData) =>
+			const operatingHoursInfo = poiInfo
+				.map(({ name, operatingSchedules }: TPoiData) =>
 					getOperatingHoursInfo(
 						name,
 						operatingSchedules,
 						experienceTimezone,
 					),
-			);
+				)
+				.filter((info: any) => !!info.operatingDaySchedules);
 
 			if (operatingHoursInfo.length > 1) {
 				const closedOperatingHours = operatingHoursInfo
