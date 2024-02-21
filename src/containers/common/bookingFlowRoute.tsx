@@ -12,8 +12,8 @@ import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
+import { getFingerprintVisitorId } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getFingerprintVisitorId } from 'Utils/bookingUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
@@ -279,7 +279,7 @@ const BookingFlowRouteScreen = ({
 			const details = await getFingerprintVisitorId();
 			setFingerprintVisitorDetails({ id, details });
 		};
-		if (!fingerprintVisitorDetails && isProductionEnvironment()) {
+		if (!fingerprintVisitorDetails) {
 			fetchAndSetFingerprintDetails();
 		}
 	}, []);

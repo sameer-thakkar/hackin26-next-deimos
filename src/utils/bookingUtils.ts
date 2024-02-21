@@ -1,5 +1,3 @@
-import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import find from 'lodash/find';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
@@ -1746,26 +1744,6 @@ export const shouldShowValidity = (validityType: any) => {
 		validityType === VALIDITY_TYPES.UNTIL_DATE ||
 		validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
 	);
-};
-
-export const getFingerprintVisitorId = async (extendedResult = true) => {
-	try {
-		const fingerprint = await FingerprintJS.load({
-			apiKey: FINGERPRINT_PUBLIC_API_KEY,
-		});
-		const result = await fingerprint.get({
-			extendedResult,
-			timeout: 30000,
-		});
-		return result;
-	} catch (error) {
-		sendLogToSentry(error, {
-			tags: {
-				exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
-			},
-		});
-		return null;
-	}
 };
 
 export const hasCustomerCountChanged = (booking: any, prevBooking: any) =>

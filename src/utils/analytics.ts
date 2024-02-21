@@ -1,4 +1,7 @@
 /* eslint-disable no-console */
+import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
+
 import SmartLook from 'Components/common/smartLook';
 
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -35,9 +38,11 @@ import { getFirstLastName } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	FINGERPRINT_PUBLIC_API_KEY,
 	HSID_COOKIE_NAME,
 	PROFILE_TYPE,
 	SEARCH_ENTITY_TYPE,
+	SENTRY_TAGS,
 } from 'Constants/constants';
 
 // This function is the single source of truth to send events to DataLayer
@@ -822,6 +827,36 @@ export const trackCityBannerClick = () => {
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.CITY_PAGE_BANNER_CLICKED,
 	});
+};
+
+export const getFingerprintVisitorId = async (extendedResult = true) => {
+	try {
+		const fingerprint = await FingerprintJS.load({
+			apiKey: FINGERPRINT_PUBLIC_API_KEY,
+			scriptUrlPattern: [
+				`https://metrics.headout.com/web/v3/${FINGERPRINT_PUBLIC_API_KEY}/loader_v3.8.1.js`,
+				FingerprintJS.defaultScriptUrlPattern,
+			],
+			endpoint: [
+				'https://metrics.headout.com',
+				FingerprintJS.defaultEndpoint,
+			],
+		});
+		const result = await fingerprint.get({
+			extendedResult,
+			timeout: 30000,
+		});
+
+		return result;
+	} catch (error) {
+		sendLogToSentry(error, {
+			tags: {
+				exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
+			},
+		});
+
+		return null;
+	}
 };
 
 export const trackItineraryEditButtonClicked = (type: string) =>
