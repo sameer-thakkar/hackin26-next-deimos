@@ -128,7 +128,7 @@ class DownloadAppSection extends React.Component<{ isMid?: boolean }> {
 			<DownloadAppContainer isMid={isMid}>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<AppDetailsSection isMid={isMid}>
-					<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}!</LH2>
+					<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}</LH2>
 					<LSpan className='subtitle'>
 						{strings.DOWNLOAD_APPS.SUB_HEADING}
 					</LSpan>

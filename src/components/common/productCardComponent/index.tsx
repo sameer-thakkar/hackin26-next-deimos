@@ -119,10 +119,6 @@ const ProductCardComponent = ({
 		});
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
-	const showImagesCarousel =
-		currentPage === PAGE_TYPE.HOME ||
-		currentPage === PAGE_TYPE.CITY ||
-		currentPage === PAGE_TYPE.COLLECTION;
 
 	const handleIsActiveProductCard = (isActive: boolean) =>
 		updateActiveProductCard?.(
@@ -141,7 +137,7 @@ const ProductCardComponent = ({
 		let debouneTimeoutId: NodeJS.Timeout;
 		const shouldAttachObserver = isCardInCarousel ? isParentVisible : true;
 
-		if (shouldAttachObserver && showImagesCarousel) {
+		if (shouldAttachObserver) {
 			observer = new IntersectionObserver(
 				entries => {
 					if (entries[0].intersectionRatio === 1) {
@@ -174,7 +170,6 @@ const ProductCardComponent = ({
 		isCardInCarousel,
 		isProductCardActive,
 		productCardRef,
-		showImagesCarousel,
 		handleIsActiveProductCard,
 		updateProductCardQueue,
 		productCardUniqueIdentifier,
@@ -285,14 +280,10 @@ const ProductCardComponent = ({
 			isProductPage={isProductPage}
 			data-unique-id={productCardUniqueIdentifier}
 			onMouseEnter={
-				isDesktop && showImagesCarousel
-					? () => handleIsActiveProductCard(true)
-					: undefined
+				isDesktop ? () => handleIsActiveProductCard(true) : undefined
 			}
 			onMouseLeave={
-				isDesktop && showImagesCarousel
-					? () => handleIsActiveProductCard(false)
-					: undefined
+				isDesktop ? () => handleIsActiveProductCard(false) : undefined
 			}
 		>
 			<CardContainer
@@ -326,7 +317,6 @@ const ProductCardComponent = ({
 						height={204}
 						id={id}
 						priority={priority}
-						showImagesCarousel={showImagesCarousel}
 					/>
 				</ProductImage>
 				<ProductContent

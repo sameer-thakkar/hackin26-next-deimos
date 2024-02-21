@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -14,6 +15,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import {
@@ -134,6 +136,9 @@ export const Summary = ({
 			isCombo,
 			minNumberofPax,
 		});
+	const { host } = useSelector(state => ({
+		host: getHost(state),
+	}));
 
 	const { priceAsString, billableCurrency, currency, breakup } =
 		useBreakupContext();
@@ -230,6 +235,7 @@ export const Summary = ({
 						}
 						bookButtonText={bookButtonText}
 						decoratedLink
+						host={host}
 					/>
 				</Conditional>
 			</ColumnLayoutWithGap>

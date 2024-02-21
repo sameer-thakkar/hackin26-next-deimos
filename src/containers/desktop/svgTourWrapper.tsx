@@ -220,15 +220,13 @@ class SvgTourWrapperElement extends React.Component<
 			hoveredItemData: this.getHoveredItemData(tourId),
 		});
 
-		if (checkIfGrandPrixProduct(id)) {
-			const variantId = getVariantId(pricing, tourId);
-			onTourClick(Number(id), selectedTime, pricing, Number(tourId));
-			onVariantChange({
-				id: Number(id),
-				variantId,
-				defaultSelection: false,
-			});
-		}
+		const variantId = getVariantId(pricing, tourId);
+		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
+		onVariantChange({
+			id: Number(id),
+			variantId,
+			defaultSelection: false,
+		});
 	};
 
 	onTourItemClick = (tourId: any, variantId: any) => {

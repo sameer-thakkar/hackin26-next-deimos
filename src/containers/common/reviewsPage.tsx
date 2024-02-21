@@ -56,19 +56,21 @@ class ReviewsPageElements extends React.Component<ReviewsPageElementsProps> {
 
 	componentDidMount() {
 		const { id, preMountDispatch, onMountDispatch, params } = this.props;
+		const { lang } = params;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		preMountDispatch(id);
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onMountDispatch(id);
+		onMountDispatch(id, lang);
 		this.updateDocumentTitle();
 	}
 
 	componentDidUpdate(prevProps: ReviewsPageElementsProps) {
-		const { id, onMountDispatch, onUrlChange, currentCityCode } =
+		const { id, onMountDispatch, onUrlChange, currentCityCode, params } =
 			this.props;
+		const { lang } = params;
 		if (id !== prevProps.id) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onMountDispatch(id, BOOKING_FLOW_STAGE.CONTENT, currentCityCode);
+			onMountDispatch(id, lang);
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onUrlChange({ id });
 		}
@@ -104,9 +106,9 @@ const mapDispatchToProps = (dispatch: any) => ({
 	preMountDispatch(id: any) {
 		dispatch(resetBookingStore({ id }));
 	},
-	onMountDispatch(id: string | number) {
+	onMountDispatch(id: string | number, lang: string) {
 		dispatch(changePage(PAGE_TYPE.REVIEW));
-		dispatch(fetchProduct({ id }));
+		dispatch(fetchProduct({ id, lang }));
 		dispatch(fetchCalendarInventories({ id }));
 		dispatch(fetchReviewsByTgid({ tgId: id.toString(), limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 		dispatch(fetchTravelerMediaByTgid({ tgId: id }));

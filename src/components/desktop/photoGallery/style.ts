@@ -132,6 +132,14 @@ export const PhotoGallerySidebar = styled.div`
 	height: 100%;
 	overflow-x: hidden;
 	overflow-y: scroll;
+
+	&::-webkit-scrollbar {
+		width: 0;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: transparent;
+	}
 `;
 
 export const PreviewContainer = styled.ul`

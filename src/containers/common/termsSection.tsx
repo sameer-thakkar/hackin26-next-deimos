@@ -52,7 +52,7 @@ type TermsSectionProps = {
 	headoutCreditsTermsLink?: string;
 	bookButtonText?: string;
 	decoratedLink?: boolean;
-	host?: string;
+	host: string | undefined;
 };
 
 const TermsSection = ({
@@ -64,6 +64,10 @@ const TermsSection = ({
 }: TermsSectionProps) => {
 	const isWhitelabel =
 		isWhitelabelledHost({ host }) || (host ?? '').startsWith('book.');
+	const microbrandUrl =
+		isWhitelabel && host
+			? `https://${host.replace('book.', 'www.')}`
+			: undefined;
 
 	return (
 		<StyledTermsSection
@@ -88,7 +92,9 @@ const TermsSection = ({
 					prefetch={false}
 					href={
 						isWhitelabel
-							? 'https://headout.com'
+							? microbrandUrl
+								? `${microbrandUrl}/terms/`
+								: 'www.headout.com'
 							: '' + termsOfUsageLink
 					}
 					target='_blank'
@@ -99,7 +105,9 @@ const TermsSection = ({
 				<Link
 					href={
 						isWhitelabel
-							? 'https://headout.com'
+							? microbrandUrl
+								? `${microbrandUrl}/privacy-policy/`
+								: 'www.headout.com'
 							: '' + privacyPolicyLink
 					}
 					target='_blank'

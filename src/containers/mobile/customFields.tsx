@@ -730,7 +730,7 @@ class CustomFields extends React.Component<any, any> {
 		const verifyEmail = (inputValue: any) => {
 			if (!validateFunction(inputValue)) {
 				(this as any).verifyEmailError = getErrorMessage(inputValue);
-				blurHandler(inputValue);
+				blurHandler('');
 			}
 			if (
 				this.state.email.value &&

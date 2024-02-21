@@ -165,7 +165,7 @@ export const EN = {
 	PP_HEADING_EXCLUSIONS: 'Exclusions',
 	PP_HEADING_ADD_INFO: 'Additional Information',
 	PP_HEADING_SIMILAR_PROD: 'Other experiences similar to {0}',
-	PP_HEADING_MY_TICKETS: 'My Tickets',
+	PP_HEADING_MY_TICKETS: 'My tickets',
 	PP_HEADING_WHERE: 'Where?',
 	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
 	PP_TRENDING: 'Trending',
@@ -1423,7 +1423,7 @@ export const EN = {
 	TOP_COLLECTIONS_IN: 'Top Collections in {0}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'The world on tap',
+		TITLE: 'World at your tap.',
 		SUB_HEADING:
 			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
 	},
@@ -1691,7 +1691,7 @@ export const EN = {
 	},
 	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',
 	OUR_PARTNERS_WORLDWIDE: 'Our Trusted Partners Worldwide',
-	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
+	CANCELLATION_POLICY_HEADING: 'Cancellation policy',
 	CANCELLATION_POLICY: {
 		HEADING: 'Amendment Policy',
 		NON_CANCELLABLE_NON_RESCHEDULABLE:
