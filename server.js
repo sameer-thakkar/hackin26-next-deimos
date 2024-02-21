@@ -151,7 +151,8 @@ app.prepare().then(() => {
 			if (
 				!isBookingFlow &&
 				isBot &&
-				res.getHeader('content-type')?.includes('text/html')
+				res.getHeader('content-type')?.includes('text/html') &&
+				data
 			) {
 				const modifiedData = removeScripts(data);
 				res.setHeader('Content-Length', getByteLength(modifiedData));
