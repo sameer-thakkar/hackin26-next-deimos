@@ -961,15 +961,12 @@ export const FR = {
 	FT_HEADOUT_EXPERIENCE:
 		"Headout façonne notre manière de découvrir nos villes à l'avenir.",
 	FT_CONTACT_EMAIL: "N'hésitez pas à nous contacter par e-mail. ",
-	// FT_CAREERS: 'Carrières',
 	FT_PRIVACY_POLICY: 'Politique de confidentialité',
 	FT_TERMS_USE: "Conditions d'utilisation",
 	FT_HUB: 'Hub pour partenaires',
 	FT_JOIN_HEADOUT: 'Rejoindre Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Fait avec ❤️\u00A0à travers le 🌎',
-	// FT_ABOUT_US: 'Qui sommes-nous ?',
 	FT_BLOG: 'Blog de voyage',
-	// FT_COMPANY_BLOG: 'Notre blog',
 	FT_SP_SUPPORT: 'Espace fournisseurs',
 	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
 	/* Section-1 */
@@ -979,10 +976,11 @@ export const FR = {
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	/* Section-3 */
 	FT_ABOUT_US: 'À propos',
+	FT_OUR_STORY: 'Our story',
 	FT_CAREERS: 'Carrières',
 	FT_PRESS_MEDIA: 'Presse',
 	FT_NEWSROOM: 'Actualités',
-	FT_COMPANY_BLOG: 'Blog',
+	FT_COMPANY_BLOG: 'Notre blog',
 	FT_TRAVEL_BLOG: 'Blog de voyage',
 	/* Section-4 */
 	FT_HUB_SUPPLY: "Hub | Partenaire d'approvisionnement",

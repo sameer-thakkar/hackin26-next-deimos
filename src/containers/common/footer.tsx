@@ -353,6 +353,7 @@ type FooterLink = {
 
 const FooterElements = (props: FooterElementsProps) => {
 	const {
+		currentCityCode,
 		landingUrl,
 		city: { citiesMap },
 		host,
@@ -453,7 +454,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const headoutLinks: FooterLink[] = [
 		{
-			label: strings.FT_ABOUT_US,
+			label: strings.FT_OUR_STORY,
 			href: '/about-us/',
 			prefetch: false,
 			rel: 'noreferrer noopener',
@@ -464,14 +465,8 @@ const FooterElements = (props: FooterElementsProps) => {
 			prefetch: false,
 		},
 		{
-			label: strings.FT_PRESS_MEDIA,
-			href: '/press/',
-			rel: 'noreferrer noopener',
-		},
-		{
 			label: strings.FT_NEWSROOM,
 			href: '/newsroom/',
-			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
 		{
@@ -617,9 +612,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 					<FooterBlock className='company-3'>
 						<FooterHeading>
-							<LSpan>
-								{strings.STICKY_FOOTER.HEADING.COMPANY}
-							</LSpan>
+							<LSpan>{strings.CMN_HEADOUT}</LSpan>
 						</FooterHeading>
 						<ul>
 							{headoutLinks.map((link, index) => (
@@ -706,7 +699,10 @@ const FooterElements = (props: FooterElementsProps) => {
 						© Headout Inc, 82 Nassau St #60351 New York, NY 10038
 					</span>
 				</FooterBottomLinks>
-				<SocialMedia isDarkBg={isAppTicketsPage} />
+				<SocialMedia
+					isDarkBg={isAppTicketsPage}
+					currentCityCode={currentCityCode}
+				/>
 			</FooterBottom>
 		</FooterWrapper>
 	);

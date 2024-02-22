@@ -7,12 +7,13 @@ import {
 	FbLogoFilledSvg,
 	InstagramLogoFilledSvg,
 	LinkedInLogoFilledSvg,
-	PinterestLogoFilledSvg,
 	XLogoFilledSvg,
 	YoutubeLogoFilledSvg,
 } from 'Assets/svg/social';
 
-const Row = styled.ul<{
+import { SOCIAL_LINKS } from 'Constants/constants';
+
+const StyledSocialLinks = styled.ul<{
 	isDarkBg: boolean;
 }>`
 	display: flex;
@@ -21,7 +22,7 @@ const Row = styled.ul<{
 	align-items: center;
 `;
 
-const RowItem = styled.li<{
+const SocialIcon = styled.li<{
 	isDarkBg: boolean;
 }>`
 	display: flex;
@@ -30,13 +31,13 @@ const RowItem = styled.li<{
 	width: 28px;
 	height: 28px;
 
-	& > svg {
+	& svg {
 		fill: ${({ isDarkBg }) =>
 			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G3};
 	}
 
 	&:hover {
-		svg {
+		& svg {
 			fill: ${({ isDarkBg }) =>
 				isDarkBg
 					? tokens.colors.BRAND_COLORS.WHITE
@@ -45,26 +46,55 @@ const RowItem = styled.li<{
 	}
 `;
 
-const SocialMedia = ({ isDarkBg = false }: { isDarkBg?: boolean }) => {
-	const socialIcons = [
-		<PinterestLogoFilledSvg key={'pinterest'} />,
-		<LinkedInLogoFilledSvg key={'linkedin'} />,
-		<YoutubeLogoFilledSvg key={'youtube'} />,
-		<FbLogoFilledSvg key={'facebook'} />,
-		<XLogoFilledSvg key={'twitter'} />,
-		<InstagramLogoFilledSvg key={'instagram'} />,
+const SocialMedia = ({
+	isDarkBg = false,
+	currentCityCode,
+}: {
+	isDarkBg?: boolean;
+	currentCityCode?: string;
+}) => {
+	const SOCIAL_DETAILS = [
+		{
+			href: SOCIAL_LINKS.LINKEDIN_URL,
+			icon: <LinkedInLogoFilledSvg key={'linkedin'} />,
+		},
+		{
+			href:
+				currentCityCode === 'DUBAI'
+					? SOCIAL_LINKS.INSTAGRAM_HEADOUT_DUBAI_URL
+					: SOCIAL_LINKS.INSTAGRAM_HEADOUT_URL,
+			icon: <InstagramLogoFilledSvg key={'instagram'} />,
+		},
+		{
+			href: SOCIAL_LINKS.YOUTUBE_URL,
+			icon: <YoutubeLogoFilledSvg key={'youtube'} />,
+		},
+		{
+			href: SOCIAL_LINKS.FB_URL,
+			icon: <FbLogoFilledSvg key={'facebook'} />,
+		},
+		{
+			href: SOCIAL_LINKS.TWITTER_URL,
+			icon: <XLogoFilledSvg key={'twitter'} />,
+		},
 	];
 
 	return (
-		<Row isDarkBg={isDarkBg}>
-			{socialIcons.map(icon => {
+		<StyledSocialLinks isDarkBg={isDarkBg}>
+			{SOCIAL_DETAILS.map(item => {
 				return (
-					<RowItem key={icon.key} isDarkBg={isDarkBg}>
-						{icon}
-					</RowItem>
+					<SocialIcon key={item.icon.key} isDarkBg={isDarkBg}>
+						<a
+							href={item.href}
+							target='_blank'
+							rel='noreferrer noopener'
+						>
+							{item.icon}
+						</a>
+					</SocialIcon>
 				);
 			})}
-		</Row>
+		</StyledSocialLinks>
 	);
 };
 

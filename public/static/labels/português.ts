@@ -956,10 +956,11 @@ export const PT = {
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	/* Section-3 */
 	FT_ABOUT_US: 'Sobre nós',
+	FT_OUR_STORY: 'Nossa história',
 	FT_CAREERS: 'Carreiras',
 	FT_PRESS_MEDIA: 'Imprensa e mídia',
 	FT_NEWSROOM: 'Notícias',
-	FT_COMPANY_BLOG: 'Blog',
+	FT_COMPANY_BLOG: 'Nosso blog',
 	FT_TRAVEL_BLOG: 'Blog de viagem',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Parceiro de vendas',

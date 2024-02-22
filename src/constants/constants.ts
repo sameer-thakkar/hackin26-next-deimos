@@ -1132,20 +1132,30 @@ export const CONTACT_ICONS = {
 };
 
 export const PAYMENT_CARD_ICONS = {
-	APPLEPAY:
-		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/ApplePay.svg',
-	GPAY: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/GPay.svg',
 	VISA: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/Visa.svg',
 	MASTERCARD:
 		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MasterCard.svg',
+	AMEX: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/AmexCard.svg',
+	PAYPAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/PayPalLight.svg',
 	MAESTROCARD:
 		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MaestroCard.svg',
-	IDEAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/IDealCard.svg',
+	APPLEPAY:
+		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/ApplePay.svg',
+	GPAY: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/GPay.svg',
 	DISCOVER:
 		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DiscoverCard.svg',
 	DINERS: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DinerClub.svg',
+	IDEAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/IDealCard.svg',
+};
 
-	AMEX: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/AmexCard.svg',
+export const SOCIAL_LINKS = {
+	FB_URL: 'https://www.facebook.com/headoutapp',
+	TWITTER_URL: 'https://www.twitter.com/headout',
+	INSTAGRAM_HEADOUT_URL: 'https://www.instagram.com/headout/',
+	INSTAGRAM_HEADOUT_DUBAI_URL: 'https://www.instagram.com/headoutuae/',
+	PINTEREST_URL: 'https://in.pinterest.com/headout/',
+	YOUTUBE_URL: 'https://www.youtube.com/c/Headout-Official',
+	LINKEDIN_URL: 'https://www.linkedin.com/company/headout-com/mycompany/',
 };
 
 export const DOWNLOAD_APP_QR =

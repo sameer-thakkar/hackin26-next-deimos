@@ -980,10 +980,11 @@ export const IT = {
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	/* Section-3 */
 	FT_ABOUT_US: 'Chi siamo',
+	FT_OUR_STORY: 'La nostra storia',
 	FT_CAREERS: 'Carriera',
 	FT_PRESS_MEDIA: 'Ufficio stampa',
 	FT_NEWSROOM: 'Notizie',
-	FT_COMPANY_BLOG: 'Blog',
+	FT_COMPANY_BLOG: 'Il nostro blog',
 	FT_TRAVEL_BLOG: 'Blog di viaggio',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',

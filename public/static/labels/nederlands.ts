@@ -946,10 +946,11 @@ export const NL = {
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	/* Section-3 */
 	FT_ABOUT_US: 'Over ons',
+	FT_OUR_STORY: 'Over ons',
 	FT_CAREERS: 'Carrière',
 	FT_PRESS_MEDIA: 'Pers & media',
 	FT_NEWSROOM: 'Nieuws',
-	FT_COMPANY_BLOG: 'Blog',
+	FT_COMPANY_BLOG: 'Onze blog',
 	FT_TRAVEL_BLOG: 'Reisblog',
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
