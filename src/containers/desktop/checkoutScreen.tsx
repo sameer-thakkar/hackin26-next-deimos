@@ -338,8 +338,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		const isPrivateAirportTranferFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-			product?.flowType === 'AIRPORT_TRANSFER';
+			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 		if (isPrivateAirportTranferFlow && !fetchingBreakup) {
 			onFetchBreakup({ id, booking, pricing });
@@ -689,8 +688,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const isWhitelabelHost = isWhitelabel({ host });
 
 		const isPrivateAirportTransferFlow =
-			flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-			flowType === 'AIRPORT_TRANSFER';
+			flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 		if (isPrivateAirportTransferFlow) return true;
 

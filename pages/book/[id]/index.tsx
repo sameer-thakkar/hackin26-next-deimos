@@ -384,8 +384,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 			isPrivateAirportTransferFlow =
 				product?.flowType ===
-					BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-				product?.flowType === 'AIRPORT_TRANSFER';
+				BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 		});
 
 		/**

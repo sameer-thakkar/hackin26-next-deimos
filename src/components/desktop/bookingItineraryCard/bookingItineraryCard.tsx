@@ -82,8 +82,7 @@ const BookingItineraryCard = ({
 	const iternaryCardContainerRef = useRef<HTMLDivElement | null>(null);
 
 	const isPrivateAirportTransferFlow =
-		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-		product?.flowType === 'AIRPORT_TRANSFER';
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	return (
 		<Sticky buffer={isOnSelectPage ? -24 : -32}>

@@ -55,8 +55,7 @@ export const fetchBreakup =
 		const product = getProduct(getState(), id);
 
 		const isPrivateAirportTransferFlow =
-			product.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-			product?.flowType === 'AIRPORT_TRANSFER';
+			product.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 

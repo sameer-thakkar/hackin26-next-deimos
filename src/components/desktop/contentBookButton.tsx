@@ -82,8 +82,7 @@ const ContentBookButton = ({
 	const isOpenDated = isTourGroupOpenDated(product);
 
 	const isPrivateAirportTransferFlow =
-		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-		product?.flowType === 'AIRPORT_TRANSFER';
+		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);

@@ -722,8 +722,7 @@ export const getDesktopFlowStage = (
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
 
 	const isPrivateAirportTransfer =
-		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-		flowType === 'AIRPORT_TRANSFER';
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	let flowStage;
 	if (
@@ -769,8 +768,7 @@ export const getMobileFlowStage = (
 	const { flowType } = product || {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
 	const isPrivateAirportTransfer =
-		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-		flowType === 'AIRPORT_TRANSFER';
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	let flowStage;
 

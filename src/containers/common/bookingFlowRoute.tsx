@@ -214,8 +214,7 @@ const BookingFlowRouteScreen = ({
 	const isOpenDated = isTourGroupOpenDated(product);
 
 	const isPrivateAirportTransfer =
-		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
-		product?.flowType === 'AIRPORT_TRANSFER';
+		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
