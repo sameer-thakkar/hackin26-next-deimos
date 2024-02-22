@@ -61,6 +61,7 @@ export const StyledOperatingHoursTagContent = styled.div<{
 		&-icon {
 			height: 1.2rem;
 			width: 1.2rem;
+			margin-top: 0.2rem;
 		}
 
 		&-subtext {

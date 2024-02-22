@@ -117,7 +117,7 @@ export const CategorySubCategoryIconContainer = styled.div<{
 	flex-shrink: 1;
 	height: 2rem;
 	width: 2rem;
-	margin: 2px ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 2px 2px;
+	margin: 0 ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 0 0.2rem;
 
 	img {
 		${({ $isActive }) => $isActive && EntityIconActiveStyles}
