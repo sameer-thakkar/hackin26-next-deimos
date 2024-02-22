@@ -674,7 +674,7 @@ export const getAnalyticsFlowType = (product?: any) => {
 		case BOOKING_FLOW_TYPE.SVG:
 		case BOOKING_FLOW_TYPE.RESERVATION:
 			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
-		case BOOKING_FLOW_TYPE.AIRPORT_TRANSFER:
+		case BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER:
 			return ANALYTICS_FLOW_TYPE.AIRPORT_TRANSFERS;
 		default:
 			return isMultiVariant
@@ -721,7 +721,9 @@ export const getDesktopFlowStage = (
 	const { flowType } = product;
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
 
-	const isAirportTransfer = flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+	const isPrivateAirportTransfer =
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+		flowType === 'AIRPORT_TRANSFER';
 
 	let flowStage;
 	if (
@@ -731,7 +733,7 @@ export const getDesktopFlowStage = (
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 			!isPaxOnSelectPage) ||
 		(isOpenDatedProduct && !hasMultipleAvailableVariants(product)) ||
-		(isAirportTransfer && airportTransferQuoteId)
+		(isPrivateAirportTransfer && airportTransferQuoteId)
 	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
@@ -739,7 +741,7 @@ export const getDesktopFlowStage = (
 		if (
 			flowType &&
 			!isOpenDatedProduct &&
-			!isAirportTransfer &&
+			!isPrivateAirportTransfer &&
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION
 		) {
@@ -766,7 +768,9 @@ export const getMobileFlowStage = (
 	const { selectedDate, selectedTime } = booking;
 	const { flowType } = product || {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
-	const isAirportTransfer = flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+	const isPrivateAirportTransfer =
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+		flowType === 'AIRPORT_TRANSFER';
 
 	let flowStage;
 
@@ -785,7 +789,7 @@ export const getMobileFlowStage = (
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 		flowType !== BOOKING_FLOW_TYPE.COMBO &&
 		!isOpenDatedProduct &&
-		!isAirportTransfer
+		!isPrivateAirportTransfer
 	) {
 		flowStage = isExternalSeatmapProduct(product)
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT

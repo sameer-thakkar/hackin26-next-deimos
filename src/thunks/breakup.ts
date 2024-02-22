@@ -54,8 +54,9 @@ export const fetchBreakup =
 
 		const product = getProduct(getState(), id);
 
-		const isAirportTransferFlow =
-			product.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+		const isPrivateAirportTransferFlow =
+			product.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+			product?.flowType === 'AIRPORT_TRANSFER';
 
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
@@ -63,7 +64,7 @@ export const fetchBreakup =
 			? getComboBreakupRequest
 			: getBreakupRequest;
 
-		const breakupRequest = isAirportTransferFlow
+		const breakupRequest = isPrivateAirportTransferFlow
 			? // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
 			  getAirportTransfersBreakupPayload({
 					booking,

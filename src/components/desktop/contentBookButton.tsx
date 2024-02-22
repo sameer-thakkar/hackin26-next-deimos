@@ -81,8 +81,9 @@ const ContentBookButton = ({
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
 
-	const isAirportTransferFlow =
-		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+	const isPrivateAirportTransferFlow =
+		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+		product?.flowType === 'AIRPORT_TRANSFER';
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
@@ -131,7 +132,7 @@ const ContentBookButton = ({
 					(isMultiVariant && selectedVariantId) ||
 					(!isMultiVariant && hasComboVariants(product)) ||
 					isOpenDated ||
-					isAirportTransferFlow) &&
+					isPrivateAirportTransferFlow) &&
 				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 				!isExternalSeatmapProduct(product);
 			if (isRouteToBookingFlow) {

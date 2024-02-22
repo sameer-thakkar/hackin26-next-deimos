@@ -213,8 +213,9 @@ const BookingFlowRouteScreen = ({
 
 	const isOpenDated = isTourGroupOpenDated(product);
 
-	const isAirportTransfer =
-		product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+	const isPrivateAirportTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+		product?.flowType === 'AIRPORT_TRANSFER';
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
@@ -306,7 +307,7 @@ const BookingFlowRouteScreen = ({
 				return <ReservationSelectScreen isDesktop />;
 			case isPaxOnSelectPage:
 				return <SelectScreenDesktopTreatment />;
-			case isAirportTransfer:
+			case isPrivateAirportTransfer:
 				return <AirportTransfersSelectScreenDesktop />;
 			default:
 				return <SelectScreenDesktop isOpenDated={isOpenDated} />;
@@ -324,7 +325,7 @@ const BookingFlowRouteScreen = ({
 				);
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop={false} />;
-			case isAirportTransfer:
+			case isPrivateAirportTransfer:
 				return <AirportTransfersSelectScreenMobile />;
 			default:
 				return (

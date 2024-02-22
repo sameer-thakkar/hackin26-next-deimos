@@ -364,7 +364,8 @@ class BookButtonCardElements extends React.Component<
 								flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 								flowType &&
 								flowType !==
-									BOOKING_FLOW_TYPE.AIRPORT_TRANSFER &&
+									BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER &&
+								flowType !== 'AIRPORT_TRANSFER' &&
 								isInventoryAvailable &&
 								!hasComboVariants(product) &&
 								!isTourGroupOpenDated(product)

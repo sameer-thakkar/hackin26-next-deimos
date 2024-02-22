@@ -337,10 +337,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			});
 		}
 
-		const isAirportTranfersFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+		const isPrivateAirportTranferFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+			product?.flowType === 'AIRPORT_TRANSFER';
 
-		if (isAirportTranfersFlow && !fetchingBreakup) {
+		if (isPrivateAirportTranferFlow && !fetchingBreakup) {
 			onFetchBreakup({ id, booking, pricing });
 		}
 
@@ -687,10 +688,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 
-		const isAirportTransfersFlow =
-			flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+		const isPrivateAirportTransferFlow =
+			flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+			flowType === 'AIRPORT_TRANSFER';
 
-		if (isAirportTransfersFlow) return true;
+		if (isPrivateAirportTransferFlow) return true;
 
 		return (
 			isWhitelabelHost &&

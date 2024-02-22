@@ -81,8 +81,9 @@ const BookingItineraryCard = ({
 
 	const iternaryCardContainerRef = useRef<HTMLDivElement | null>(null);
 
-	const isAirportTransferFlow =
-		flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+	const isPrivateAirportTransferFlow =
+		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+		product?.flowType === 'AIRPORT_TRANSFER';
 
 	return (
 		<Sticky buffer={isOnSelectPage ? -24 : -32}>
@@ -94,8 +95,8 @@ const BookingItineraryCard = ({
 				<RenderOneOf
 					positionalConditions={[
 						isCombo,
-						!isCombo && !isAirportTransferFlow,
-						isAirportTransferFlow,
+						!isCombo && !isPrivateAirportTransferFlow,
+						isPrivateAirportTransferFlow,
 					]}
 					noDefault
 				>

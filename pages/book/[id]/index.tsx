@@ -328,7 +328,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		});
 	}
 
-	let isOpenDated, isAirportTransferFlow;
+	let isOpenDated, isPrivateAirportTransferFlow;
 	/*
 	 *
 	 * Data required by all the components in booking flow
@@ -382,8 +382,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 			isOpenDated = isTourGroupOpenDated(product);
 
-			isAirportTransferFlow =
-				product?.flowType === BOOKING_FLOW_TYPE.AIRPORT_TRANSFER;
+			isPrivateAirportTransferFlow =
+				product?.flowType ===
+					BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER ||
+				product?.flowType === 'AIRPORT_TRANSFER';
 		});
 
 		/**
@@ -398,7 +400,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		const isCombo = isComboVariantFromProduct(product, variantId);
 
 		const airportTransferForTourCitiesPromise: any[] = [];
-		if (isAirportTransferFlow) {
+		if (isPrivateAirportTransferFlow) {
 			airportTransferForTourCitiesPromise.push(
 				store.dispatch(fetchAirportsForTourCity(id)),
 			);
@@ -429,7 +431,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 
 		// No need to fetch calendar data for airport transfers
-		if (!isAirportTransferFlow) {
+		if (!isPrivateAirportTransferFlow) {
 			calendarAPIFetchPromises.push(
 				store.dispatch(
 					fetchCalendarInventories({ id, shouldFetchLiveInventory }),
@@ -638,7 +640,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	let airportTransferQuoteId: string | null = null;
 	// Airport transfer Checkout flow
-	if (isAirportTransferFlow) {
+	if (isPrivateAirportTransferFlow) {
 		airportTransferQuoteId = query[
 			QUERY_PARAM.AIRPORT_TRANSFER_QUOTE_ID
 		] as string;
@@ -651,7 +653,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 	}
 
-	if (isAirportTransferFlow) {
+	if (isPrivateAirportTransferFlow) {
 		const parsedStateFromQuery = parseQueryParams(location.search);
 
 		store.dispatch(setAirportTranferSearchFormState(parsedStateFromQuery));
