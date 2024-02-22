@@ -161,12 +161,14 @@ ProductPageElements.getMetaScript = ({
 	lang,
 	slots,
 	categoriesAndSubCategoriesInfo,
+	localizedStrings,
 }: {
 	currentCity: any;
 	product: any;
 	lang: any;
 	slots: any;
 	categoriesAndSubCategoriesInfo: any;
+	localizedStrings: TStaticStringLabels;
 }) => {
 	const schemaMetaData = getSiteMapMetaData({
 		product,
@@ -174,6 +176,7 @@ ProductPageElements.getMetaScript = ({
 		lang,
 		slots,
 		categoriesAndSubCategoriesInfo,
+		localizedStrings,
 	});
 	return embedStructuredData({
 		id: 'productPageSchemaScript',
@@ -306,7 +309,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 
-	const getMetaScript = ({ store, params }: any) => {
+	const getMetaScript = ({ store, params, localizedStrings }: any) => {
 		const product = getProduct(state, params.id);
 		const slots = getSlots(state, params.id);
 		const categoriesAndSubCategoriesInfo =
@@ -324,6 +327,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			lang: params.lang,
 			slots,
 			categoriesAndSubCategoriesInfo,
+			localizedStrings,
 		});
 	};
 
@@ -372,7 +376,9 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query }),
 			isNoIndex: isProductNoIndex,
-			scripts: [getMetaScript({ store, params: query })],
+			scripts: [
+				getMetaScript({ store, params: query, localizedStrings }),
+			],
 			currentUrl,
 		},
 		isBot,

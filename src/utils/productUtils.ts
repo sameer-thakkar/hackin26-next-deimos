@@ -177,12 +177,14 @@ export const getSiteMapMetaData = ({
 	lang = 'en',
 	slots,
 	categoriesAndSubCategoriesInfo,
+	localizedStrings,
 }: {
 	product: any;
 	currentCity: any;
 	lang?: string;
 	slots?: any;
 	categoriesAndSubCategoriesInfo: any;
+	localizedStrings: TStaticStringLabels;
 }) => {
 	const {
 		id: sku,
@@ -247,6 +249,7 @@ export const getSiteMapMetaData = ({
 	const { linkUrls, linkTitles } = getBreadcrumbsForProductPage({
 		product,
 		city: currentCity,
+		serverStrings: localizedStrings,
 		lang,
 		...shouldShowEntitiesInBreadcrumbs({
 			product,
@@ -1086,13 +1089,19 @@ export const getBreadcrumbsForProductPage = ({
 	lang,
 	showCategory,
 	showSubCategory,
+	serverStrings,
 }: {
 	product: any;
 	city: any;
 	lang: any;
 	showCategory: boolean;
 	showSubCategory: boolean;
+	serverStrings?: TStaticStringLabels;
 }) => {
+	if (serverStrings)
+		strings.setContent({
+			default: serverStrings,
+		});
 	const apiLang = getApiString(lang);
 	const { displayName: cityDisplayName, cityCode } = city;
 	const cityUrlSlugs = getDecodedUrlSlugs(city?.urlSlugs);
@@ -1104,7 +1113,10 @@ export const getBreadcrumbsForProductPage = ({
 	let linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName],
 		linkTitles = [
 			strings.BREADCRUMB_HOME,
-			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+			strings.formatString(
+				strings.THINGS_TO_DO_IN_CITY,
+				cityDisplayName,
+			) as string,
 		],
 		linkUrls = [
 			getGlobalPageUrlAsPath(lang),
@@ -1119,7 +1131,7 @@ export const getBreadcrumbsForProductPage = ({
 				strings.formatString(
 					strings.PLACES_TO_VISIT.TITLE,
 					cityDisplayName,
-				),
+				) as string,
 			]);
 			linkUrls = linkUrls.concat([
 				getAllPlacesToVisitURL({ lang, cityCode }),

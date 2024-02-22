@@ -123,7 +123,8 @@ const moduleExports = withTM(
 				},
 				optimizeFonts: false,
 				trailingSlash: true,
-				productionBrowserSourceMaps: process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
+				productionBrowserSourceMaps:
+					process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
 				generateInDevMode: false, // Generate service worker in dev mode
 				workboxOpts: workboxOpts,
 				dontAutoRegisterSw: true,
@@ -204,10 +205,11 @@ const moduleExports = withTM(
 
 					return config;
 				},
-				assetPrefix:
-					process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
-						? null
-						: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
+				assetPrefix: ['ondemand', 'development'].includes(
+					process.env.NEXT_PUBLIC_NODE_ENV,
+				)
+					? null
+					: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
 			}),
 		),
 	),
@@ -221,6 +223,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
