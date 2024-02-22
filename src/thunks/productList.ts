@@ -7,7 +7,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { generateFilterKey } from 'Utils/gen';
-import { read } from 'Utils/localStorageUtils';
+import { deDupeRecentProductIdList, read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCurrentCurrency,
@@ -113,6 +113,8 @@ export const fetchRecentProductIdList =
 				({ cityCode: productCityCode }: any) =>
 					productCityCode === cityCode,
 			);
+		else if (cityCode === GLOBAL_CITY_CODE)
+			products = deDupeRecentProductIdList(products);
 
 		const productIdList = products?.map((p: any) => p.id) || [];
 

@@ -682,6 +682,11 @@ const getSectionIndex = (target: any) => {
 	return currentIndex + 1;
 };
 
+/**
+ * Needs the tracked child element to have
+ * `core-section-header-container` className for
+ * correct `ranking` calculation.
+ */
 export const trackSectionViews = (
 	eventName: string,
 	sectionName: string,

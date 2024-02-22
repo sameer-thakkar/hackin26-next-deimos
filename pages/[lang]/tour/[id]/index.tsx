@@ -92,8 +92,7 @@ class ProductPageElements extends ProductPageBase {
 
 		super.componentDidMount();
 
-		const { id, name, urlSlugs, city, imageUploads, experienceVideo } =
-			product;
+		const { id, name, urlSlugs, imageUploads, experienceVideo } = product;
 
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -122,7 +121,7 @@ class ProductPageElements extends ProductPageBase {
 			id,
 			pageAsPath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 			displayName: name,
-			cityCode: city?.code,
+			cityCode: currentCityCode,
 			searchType: SEARCH_ENTITY_TYPE.PRODUCT,
 			entityType: SEARCH_ENTITY_TYPE.PRODUCT,
 			imageUrl:

@@ -220,6 +220,7 @@ const CitiesPageElements = ({
 							HOME_PAGE.RECENTLY_VIEWED,
 						)}
 						title={strings.CTP_CFP_RECENTLY_CHECKED}
+						lang={lang}
 					/>
 					{availableRecommendedProductIds?.length > 0 ? (
 						<div className='core-column-container top-experiences-container'>

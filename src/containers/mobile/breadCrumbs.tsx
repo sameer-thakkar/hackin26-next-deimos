@@ -24,23 +24,24 @@ type BreadCrumbsProps = {
 	currentPage?: string;
 	params?: any;
 	citiesMap?: any;
+	currentCityCode: string;
 	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
 };
 
 const BreadCrumbs = ({
 	params,
 	product,
+	currentCityCode,
 	citiesMap,
 	shouldShowEntities,
 }: BreadCrumbsProps) => {
 	if (!product) return null;
-
 	const {
 		city: { code },
 	} = product;
 	const { lang = 'en' } = params;
 
-	const currentCity = citiesMap?.[code];
+	const currentCity = citiesMap?.[currentCityCode ?? code];
 	const { linkTexts, linkUrls, linkTitles, linkTypes } =
 		getBreadcrumbsForProductPage({
 			product,
@@ -76,6 +77,7 @@ const BreadCrumbs = ({
 const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.params.id),
 	citiesMap: getCitiesMap(state),
+	currentCityCode: state?.city?.currentCityCode,
 });
 
 const createBreadCrumbsPage = (comp: any) => connect(mapStateToProps)(comp);

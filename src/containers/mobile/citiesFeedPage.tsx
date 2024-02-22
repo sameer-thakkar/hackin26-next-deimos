@@ -262,6 +262,7 @@ const CitiesPageElements = ({
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.RECENTLY_VIEWED,
 					)}
+					lang={paramLang}
 				/>
 				<div className='feed-container no-padding-top'>
 					<HeadingSection>

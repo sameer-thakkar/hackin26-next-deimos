@@ -226,18 +226,22 @@ export const saveEntitiesToLocalStorage = ({ key, value }: any) => {
 					cityCode: entityCityCode,
 					id: entityId,
 				} = entity;
+
 				if (searchType === 'city' && searchType === entityType) {
 					return cityCode === entityCityCode;
 				} else if (
 					searchType === 'product' &&
 					searchType === entityType
 				) {
-					return id === entityId;
+					return cityCode === entityCityCode
+						? id === entityId
+						: false;
 				} else {
 					return id === entityId;
 				}
 			},
 		);
+
 		if (ifEntityAlreadyExists !== -1)
 			recentlyViewedEntities.splice(ifEntityAlreadyExists, 1);
 		const newRecentlyViewedEntities = [value, ...recentlyViewedEntities];
@@ -255,4 +259,17 @@ export const getRecentEntitiesFromLocalStore = (key: string) => {
 	if (isServer()) return;
 	let recentlyViewedEntities = read(key);
 	return recentlyViewedEntities;
+};
+
+export const deDupeRecentProductIdList = (products: any[]) => {
+	return products?.reduce((filteredProducts, current) => {
+		// Check if there's already an object with the same id in the filteredProducts
+		const existingObject = filteredProducts.find(
+			(p: any) => p.id === current.id,
+		);
+		if (!existingObject) {
+			filteredProducts.push(current);
+		}
+		return filteredProducts;
+	}, []);
 };
