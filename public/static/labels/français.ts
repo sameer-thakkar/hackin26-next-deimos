@@ -865,7 +865,8 @@ export const FR = {
 				DESC:
 					"Vous pouvez utiliser ces crédits pour acheter tout type d'expérience sur Headout partout dans le monde et économiser de l'argent." +
 					"Ils seront automatiquement utilisés au moment du paiement. N'attendez plus !",
-				MESSAGE: 'Vos crédits sont valables à vie.',
+				MESSAGE:
+					"Vos crédits sont valables pendant un an à compter de la date d'émission.",
 			},
 			EXPLORE: 'Explorez nos meilleures destinations',
 			BROWSE: 'Parcourez la sélection de Headout',
@@ -1314,7 +1315,8 @@ export const FR = {
 	FAQ: 'Foire aux questions',
 	WALLET_PAGE_BUY_CREDITS: {
 		BASE_CURRENCY: 'Cela vaut ',
-		VALIDITY: 'Vos crédits sont valables pour toujours.',
+		VALIDITY:
+			"Vos crédits sont valables pendant un an à compter de la date d'émission.",
 	},
 	CBB_BOOK_NOW: 'Réserver',
 	REFERRAL_PAGE: {

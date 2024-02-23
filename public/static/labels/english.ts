@@ -844,7 +844,8 @@ export const EN = {
 				DESC:
 					'You can use these credits to buy any experience on Headout anywhere in the world and save money. ' +
 					"They'll be automatically applied on check out. So what are you waiting for?",
-				MESSAGE: 'Your Credits are valid forever.',
+				MESSAGE:
+					'Your credits are valid for 1 year from the issued date.',
 			},
 			EXPLORE: 'Explore Top Cities',
 			BROWSE: 'Browse Headout Picks',
@@ -1285,7 +1286,7 @@ export const EN = {
 	FAQ: 'Frequently asked questions',
 	WALLET_PAGE_BUY_CREDITS: {
 		BASE_CURRENCY: 'That’s worth',
-		VALIDITY: 'Your Credits are valid forever',
+		VALIDITY: 'Your credits are valid for 1 year from the issued date',
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {

@@ -838,7 +838,8 @@ export const IT = {
 				DESC:
 					'Puoi usare questi crediti accumulati nel tuo Wallet per acquistare esperienze Headout in ogni angolo del mondo e risparmiare denaro. ' +
 					'I crediti verranno aggiunti automaticamente al tuo Wallet dopo aver effettuato una prenotazione per esperienze che garantiscono un Cashback. Cosa aspetti? Prova subito!',
-				MESSAGE: 'I tuoi Crediti sono validi per sempre.',
+				MESSAGE:
+					'I tuoi crediti sono validi per un anno dalla data di emissione.',
 			},
 			EXPLORE: 'Esplora le Città Più Importanti',
 			BROWSE: 'Sfoglia Le Scelte dello Staff di Headout',
@@ -1322,7 +1323,8 @@ export const IT = {
 	FAQ: 'Domande Frequenti',
 	WALLET_PAGE_BUY_CREDITS: {
 		BASE_CURRENCY: 'Il valore è di ',
-		VALIDITY: 'I tuoi Crediti sono validi per sempre.',
+		VALIDITY:
+			'I tuoi crediti sono validi per un anno dalla data di emissione.',
 	},
 	CBB_BOOK_NOW: 'Prenota ora',
 	REFERRAL_PAGE: {

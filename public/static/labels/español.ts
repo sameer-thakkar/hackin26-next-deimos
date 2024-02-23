@@ -876,7 +876,8 @@ export const ES = {
 				DESC:
 					'Puedes usar tus Créditos Headout para comprar cualquier experiencia con nosotros, en cualquier parte del mundo y ahorrar dinero. ' +
 					'Se aplicarán automáticamente en el último paso de tu reserva. Así de simple, ¿qué estás esperando?',
-				MESSAGE: 'Tus créditos tienen validez indefinida.',
+				MESSAGE:
+					'Estos créditos son válidos durante 1 año a partir de la fecha de emisión.',
 			},
 			EXPLORE: 'Explora los mejores destinos',
 			BROWSE: 'Consulta la mejor selección de Headout',

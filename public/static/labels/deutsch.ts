@@ -854,7 +854,8 @@ export const DE = {
 				DESC:
 					'Mit Credits können Sie bei Headout jedes Erlebnis auf der ganzen Welt buchen und Geld sparen. ' +
 					'Credits werden bei der Buchung automatisch angewendet. Also – worauf warten Sie noch?',
-				MESSAGE: 'Ihre Credits sind für immer gültig.',
+				MESSAGE:
+					'Ihre Credits sind ab dem Ausstellungsdatum 1 Jahr lang gültig.',
 			},
 			EXPLORE: 'Die besten Städte entdecken',
 			BROWSE: 'Headout Tipps ansehen',

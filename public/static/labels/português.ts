@@ -846,7 +846,8 @@ export const PT = {
 				DESC:
 					'Você pode usar os créditos para adquirir qualquer experiência da Headout em qualquer parte do mundo e economizar. ' +
 					'Os créditos serão automaticamente adicionados no pagamento. O que está esperando?',
-				MESSAGE: 'Seus créditos são válidos para sempre.',
+				MESSAGE:
+					'Seus créditos são válidos por 1 ano a partir da data de emissão.',
 			},
 			EXPLORE: 'Explore as cidades mais populares',
 			BROWSE: 'Navegue pelas Seleções da Headout',
@@ -1290,7 +1291,8 @@ export const PT = {
 			'Você também pode comprar créditos Headout e receber até 25% de bônus.',
 		CTA_TEXT: 'Comprar agora',
 		BASE_CURRENCY: 'Valor',
-		VALIDITY: 'Seus créditos possuem validade ilimitada',
+		VALIDITY:
+			'Seus créditos são válidos por 1 ano a partir da data de emissão.',
 	},
 	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {

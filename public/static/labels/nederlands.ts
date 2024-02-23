@@ -835,7 +835,8 @@ export const NL = {
 				DESC:
 					'Je kunt deze credits gebruiken om elke ervaring op Headout overal ter wereld te kopen en geld te besparen. ' +
 					'Ze worden automatisch toegepast bij het uitchecken. Dus waar wacht je op?',
-				MESSAGE: 'Je credits zijn voor altijd geldig.',
+				MESSAGE:
+					'Je credits zijn 1 jaar geldig vanaf de datum van uitgifte.',
 			},
 			EXPLORE: 'Verken Topsteden',
 			BROWSE: 'Verken Headouts Tips',
@@ -1279,7 +1280,7 @@ export const NL = {
 			'Je kunt ook Headout-credits kopen en tot 25% bonuscredits krijgen.',
 		CTA_TEXT: 'Koop Nu',
 		BASE_CURRENCY: 'Ter waarde van',
-		VALIDITY: 'Je credits zijn voor altijd geldig',
+		VALIDITY: 'Je credits zijn 1 jaar geldig vanaf de datum van uitgifte.',
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
