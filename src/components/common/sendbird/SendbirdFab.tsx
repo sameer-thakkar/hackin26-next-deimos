@@ -12,7 +12,6 @@ import { read, write } from 'store/storages/localStorage';
 
 import { trackTravelAssistantEnabled } from '@headout/aqua';
 
-import { addStyleToHideChatWidget } from 'Utils/chatUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	closeSendbirdOverlay,

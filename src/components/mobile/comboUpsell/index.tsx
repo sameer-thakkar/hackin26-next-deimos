@@ -22,7 +22,6 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
-import { getLiveChatUrlViaGroup } from 'Utils/chatUtils';
 import { getCityName, getHighestAvailableDiscount } from 'Utils/comboUpsell';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
@@ -34,6 +33,7 @@ import {
 	isComboDataFetching,
 } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
+import { getZendeskChatURL } from 'Utils/zenchatUtils';
 
 import { fetchComboUpsellData } from 'Thunks/comboUpsell';
 
@@ -244,7 +244,7 @@ const ComboUpsellScreenComponent = () => {
 						[ANALYTICS_PROPERTIES.COMBO_UPSELL.CTA_TYPE]:
 							'Chat With Us',
 					});
-					const url = getLiveChatUrlViaGroup(15);
+					const url = getZendeskChatURL();
 					window.open(url, '_blank', 'noopener,noreferrer');
 				}}
 				runOnMount={() => {

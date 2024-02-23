@@ -742,6 +742,11 @@ export const getNakedDomain = (hostname: string) => {
 	return nakedDomain;
 };
 
-export const isManageBookingPageUrl = (pathname: string) => {
-	return Boolean(pathname?.includes('/manage-booking/'));
-};
+export const isManageBookingPageUrl = (pathname: string) =>
+	Boolean(pathname?.includes('/manage-booking/'));
+
+export const isHelpPageUrl = (pathname: string): boolean =>
+	Boolean(pathname?.includes('/help'));
+
+export const isConfirmationPageUrl = (pathname: string): boolean =>
+	Boolean(pathname?.includes('/confirmation'));

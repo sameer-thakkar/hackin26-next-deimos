@@ -186,7 +186,7 @@ const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'), {
 	ssr: false,
 });
 const Analytics = dynamic(() => import('Components/common/analytics'));
-const LiveChat = dynamic(() => import('Components/common/liveChat'), {
+const ZendeskChat = dynamic(() => import('Components/common/zendeskChat'), {
 	ssr: false,
 });
 const Error = dynamic(() => import('pages/_error'));
@@ -790,7 +790,7 @@ class AppElements extends App<Props> {
 		const shouldShowCookieBanner =
 			showCookieBanner && !isPrivacyPolicyPage && !isBiLinkGeneratorPage;
 
-		const isLiveChatEnabled =
+		const isZendeskChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
@@ -863,9 +863,11 @@ class AppElements extends App<Props> {
 								/>
 							</Conditional>
 
-							<Conditional if={isLiveChatEnabled}>
-								<LiveChat isBot={isBot} location={location} />
-							</Conditional>
+							<ZendeskChat
+								isBot={isBot}
+								location={location}
+								isZendeskChatEnabled={isZendeskChatEnabled}
+							/>
 							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
 							<StickyBanner location={location} />
 

@@ -41,6 +41,7 @@ import {
 	getSelectorModalFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
+import { getZendeskChatURL } from 'Utils/zenchatUtils';
 
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
@@ -618,70 +619,75 @@ class ProfilePageElements extends React.Component<
 		);
 	}
 
-	getHelpSection = () => (
-		<div className='help-section'>
-			<LSpan className='section-header'>{strings.CMN_CONTACT.help}</LSpan>
-			<div
-				className='profile-page-item'
-				onClick={() =>
-					this.trackPageEventHandler(
-						ANALYTICS_EVENTS.PROFILE_PAGE.CHAT_WITH_US,
-					)
-				}
-			>
-				<a
-					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=2'
-					target='_blank'
-					rel='noopener noreferrer'
-					className='left-side'
-				>
-					<div className='left-side'>
-						<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
-					</div>
-					<div className='right-side'>
-						<RightNoTailArrow className='down-arrow' />
-					</div>
-				</a>
-			</div>
-			<div className='profile-page-item'>
-				<a
-					href='https://wa.me/18592512464?text='
-					target='_blank'
-					rel='noopener noreferrer'
-					className='left-side'
-					onClick={() =>
-						this.trackPageEventHandler(
-							ANALYTICS_EVENTS.PROFILE_PAGE.WHATSAPP,
-						)
-					}
-				>
-					<div className='left-side'>
-						<LSpan>{strings.CMN_CONTACT.whatsapp}</LSpan>
-					</div>
-					<div className='right-side'>
-						<RightNoTailArrow className='down-arrow' />
-					</div>
-				</a>
-			</div>
-			<Link href='/help/' className='left-side'>
-				<a
+	getHelpSection = () => {
+		const chatURL = getZendeskChatURL();
+		return (
+			<div className='help-section'>
+				<LSpan className='section-header'>
+					{strings.CMN_CONTACT.help}
+				</LSpan>
+				<div
 					className='profile-page-item'
 					onClick={() =>
 						this.trackPageEventHandler(
-							ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
+							ANALYTICS_EVENTS.PROFILE_PAGE.CHAT_WITH_US,
 						)
 					}
 				>
-					<div className='left-side'>
-						<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
-					</div>
-					<div className='right-side'>
-						<RightNoTailArrow className='down-arrow' />
-					</div>
-				</a>
-			</Link>
-		</div>
-	);
+					<a
+						href={chatURL}
+						target='_blank'
+						rel='noopener noreferrer'
+						className='left-side'
+					>
+						<div className='left-side'>
+							<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
+						</div>
+						<div className='right-side'>
+							<RightNoTailArrow className='down-arrow' />
+						</div>
+					</a>
+				</div>
+				<div className='profile-page-item'>
+					<a
+						href='https://wa.me/18592512464?text='
+						target='_blank'
+						rel='noopener noreferrer'
+						className='left-side'
+						onClick={() =>
+							this.trackPageEventHandler(
+								ANALYTICS_EVENTS.PROFILE_PAGE.WHATSAPP,
+							)
+						}
+					>
+						<div className='left-side'>
+							<LSpan>{strings.CMN_CONTACT.whatsapp}</LSpan>
+						</div>
+						<div className='right-side'>
+							<RightNoTailArrow className='down-arrow' />
+						</div>
+					</a>
+				</div>
+				<Link href='/help/' className='left-side'>
+					<a
+						className='profile-page-item'
+						onClick={() =>
+							this.trackPageEventHandler(
+								ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
+							)
+						}
+					>
+						<div className='left-side'>
+							<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
+						</div>
+						<div className='right-side'>
+							<RightNoTailArrow className='down-arrow' />
+						</div>
+					</a>
+				</Link>
+			</div>
+		);
+	};
 
 	getLegalSection = (lang: any) => (
 		<div className='legal-section'>

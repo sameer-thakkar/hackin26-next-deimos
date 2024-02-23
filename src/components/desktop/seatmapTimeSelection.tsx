@@ -10,9 +10,9 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { hideChatWidget } from 'Utils/chatUtils';
 import { log } from 'Utils/logUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
+import { hideZendeskChatWidget } from 'Utils/zenchatUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -33,7 +33,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	refreshTime = Date.now();
 
 	componentDidMount() {
-		hideChatWidget();
+		hideZendeskChatWidget();
 		window.addEventListener('message', message =>
 			this.processMessage(message),
 		);

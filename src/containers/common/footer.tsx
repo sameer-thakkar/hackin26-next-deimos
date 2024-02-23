@@ -20,7 +20,6 @@ import { MailIcon, MessageIcon, PhoneIcon } from 'Assets/svg/contact';
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import { getLiveChatUrlViaGroup } from 'Utils/chatUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -38,6 +37,7 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
+import { getZendeskChatURL } from 'Utils/zenchatUtils';
 
 import {
 	AFFILIATES_PORTAL_LINK,
@@ -57,7 +57,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 750;
-const url = getLiveChatUrlViaGroup(15);
+const url = getZendeskChatURL();
 
 const FooterHeading = styled(LH2)`
 	position: relative;
