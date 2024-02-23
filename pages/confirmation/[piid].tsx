@@ -130,7 +130,7 @@ const ConfirmationPageWrapper = styled.div`
 const isMobile = !PlatformUtils.isDesktop();
 const ConfirmationPage = () => {
 	const router = useRouter();
-	const { piid, showPaymentDetails } = router.query;
+	const { piid, showPaymentDetails, trackConversion } = router.query;
 	const dispatch = useDispatch();
 	const { currentCityCode } = useSelector(state => ({
 		currentCityCode: getCurrentCityCode(state),
@@ -169,6 +169,15 @@ const ConfirmationPage = () => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [currentCityCode]);
 
+	const showPaymentSuccessfulScreen =
+		showPaymentDetails && typeof showPaymentDetails === 'string'
+			? JSON.parse(showPaymentDetails)
+			: false;
+	const trackConversionBooleanValue =
+		trackConversion && typeof trackConversion === 'string'
+			? JSON.parse(trackConversion)
+			: false;
+
 	return (
 		<ConfirmationPageWrapper>
 			<Head>
@@ -177,9 +186,10 @@ const ConfirmationPage = () => {
 			<ConfirmationScreen
 				// @ts-ignore
 				piid={piid}
-				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
+				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
 				setSendbirdWebUserContext={setSendbirdWebUserContext}
+				trackConversion={trackConversionBooleanValue}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
