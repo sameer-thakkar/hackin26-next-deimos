@@ -6,7 +6,10 @@ const Voucher = dynamic(() =>
 
 const Booking = () => {
 	return (
-		<div className='voucher-mobile-container'>
+		<div
+			className='voucher-mobile-container'
+			style={{ display: 'flex', flexDirection: 'column' }}
+		>
 			<Voucher />
 		</div>
 	);
