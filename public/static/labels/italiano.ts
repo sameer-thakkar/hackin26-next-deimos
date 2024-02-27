@@ -217,6 +217,14 @@ export const IT = {
 	MORE_PHOTO: 'foto',
 	MORE_PHOTOS: 'foto',
 	VIEW_ALL_IMAGES: 'Visualizza tutte le immagini',
+	COOKIE_CONSENT: {
+		BASIC_DESCRIPTION:
+			'Usiamo cookie e tecnologie simili per molti scopi, tra cui migliorare la tua esperienza sul nostro sito e annunci pubblicitari. ',
+		MANAGE_PREFERENCES: 'Gestisci le preferenze',
+		ACCEPT: 'Accetta',
+		ALLOW_ALL: 'Consenti tutti',
+		DENY_ALL: 'Rifiuta tutti',
+	},
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',

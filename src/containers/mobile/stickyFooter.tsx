@@ -44,6 +44,10 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	align-items: center;
 	height: 6em;
 
+	&.lower-zindex {
+		z-index: 10;
+	}
+
 	.icon {
 		position: relative;
 		font-size: 10px;

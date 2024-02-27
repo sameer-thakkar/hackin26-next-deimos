@@ -21,6 +21,7 @@ import StickyBanner from 'Containers/common/stickyBanners';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
+import LazyComponent from 'Components/common/lazyComponent';
 import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -145,10 +146,10 @@ import { AquaGlobalStyleObject } from 'Static/globalStyles/aqua';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
-const CookieBanner = dynamic(
+const ConsentBanner = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'CookieBanner' */ 'Components/common/cookieBanner'
+			/* webpackChunkName: 'ConsentBanner' */ 'Components/common/consent'
 		),
 	{ ssr: false },
 );
@@ -909,13 +910,7 @@ class AppElements extends App<Props> {
 									location={location}
 								/>
 							</Conditional>
-							{shouldShowCookieBanner && (
-								<CookieBanner
-									hideCookieBanner={
-										this.changeCookieBannerState
-									}
-								/>
-							)}
+
 							<HasOffers key='has-offers' />
 							<Conditional if={pageLoaded && !hideCommonFooter}>
 								<Conditional if={!hideWhyHeadoutStrip}>
@@ -943,6 +938,10 @@ class AppElements extends App<Props> {
 					</Conditional>
 					<div id='modal-root' />
 					<Clarity />
+					<ConsentBanner
+						hideCookieBanner={this.changeCookieBannerState}
+						shouldShowCookieBanner={shouldShowCookieBanner}
+					/>
 				</Provider>
 			</StyleSheetManager>
 		);

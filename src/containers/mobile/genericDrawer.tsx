@@ -97,7 +97,9 @@ const GenericDrawer = ({
 				$containerStyles={$containerStyles}
 				className={visible ? 'active' : ''}
 			>
-				<ContentWrapper>{content || children}</ContentWrapper>
+				<ContentWrapper className='drawer-content'>
+					{content || children}
+				</ContentWrapper>
 				<Conditional if={cta}>
 					<CTAWrapper>{cta}</CTAWrapper>
 				</Conditional>

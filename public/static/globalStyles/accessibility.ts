@@ -17,4 +17,8 @@ export const AccessibilityGlobalStyle = createGlobalStyle`
         white-space: nowrap;
         border-width: 0;
     }
+
+    .scroll-lock {
+        overflow: hidden;
+    }
 `;

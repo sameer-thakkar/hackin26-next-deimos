@@ -40,6 +40,7 @@ export const EXPERIMENT_NAMES = {
 	REVAMP_SELECT_PAGE: 'Revamped Select Page - 2',
 	GUIDED_TOUR: 'DWEB Guided Tours Booking Flow Upgrade Experiment',
 	MB_FULLFILLED_BY_HEADOUT: 'Fulfilled By Headout Banner Experiment',
+	CONSENT_BANNER_EXPERIMENT: 'Consent Banner Experiment',
 };
 
 export const EXPERIMENTS = {
@@ -99,5 +100,10 @@ export const EXPERIMENTS = {
 			VARIANTS.SHOW_FULFILLED_BY_HEADOUT,
 		],
 		[50, 50],
+	),
+	[EXPERIMENT_NAMES.CONSENT_BANNER_EXPERIMENT]: new Experiment(
+		EXPERIMENT_NAMES.CONSENT_BANNER_EXPERIMENT,
+		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
+		[100, 0],
 	),
 };

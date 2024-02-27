@@ -128,6 +128,16 @@ const ToastNotification = styled.div<{
 		color: ${colors.GREY_DS.G2};
 	}
 
+	&.info {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+		background-color: ${colors.BRAND_COLORS.WHITE};
+		box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
+			0px -1px 2px 0px rgba(0, 0, 0, 0.08);
+		span {
+			color: ${colors.GREY_DS.G2};
+		}
+	}
+
 	.description {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		margin-top: 0.8rem;

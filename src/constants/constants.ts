@@ -378,6 +378,7 @@ export const COOKIE = {
 	IMPACT_CLICK_ID: 'irclickid',
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
 	LIVE_INVENTORY: 'live-inventory',
+	CONSENT_POLICY_STATE: 'consent-state',
 };
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';

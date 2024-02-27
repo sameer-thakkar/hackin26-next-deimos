@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getSandboxID } from 'Utils/stateUtils';
 
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 
@@ -10,19 +12,21 @@ import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 type Props = {
 	shouldResolveVariant?: boolean;
 	EXPERIMENT_TYPE: string;
-	sandboxId: string | null;
 	noTrack?: boolean;
 	additionalEventProps?: any;
 };
 const useABTesting = ({
 	shouldResolveVariant = true,
 	EXPERIMENT_TYPE,
-	sandboxId,
 	noTrack = false,
 	additionalEventProps,
 }: Props) => {
 	const [variant, setVariant] = React.useState<string | null>(null);
-
+	const { sandboxId } = useSelector(state => {
+		return {
+			sandboxId: getSandboxID(state),
+		};
+	});
 	useEffect(() => {
 		if (
 			!shouldResolveVariant ||

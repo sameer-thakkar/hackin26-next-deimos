@@ -24,7 +24,7 @@ const DrawerWrapper = styled.div`
 	grid-row-gap: 2.4rem;
 `;
 
-const DrawerContainer = styled.div`
+const DrawerContainer = styled.div<{ $drawerStyles: any }>`
 	.shadow {
 		position: fixed;
 		height: 100%;
@@ -34,6 +34,7 @@ const DrawerContainer = styled.div`
 		z-index: 1000;
 		background: rgba(0, 0, 0, 0.5);
 	}
+	${({ $drawerStyles }) => $drawerStyles}
 `;
 
 const CoreDrawerText = styled.div`
@@ -82,6 +83,7 @@ type Props = {
 	closeHandler?: any;
 	contents?: any;
 	isActive?: boolean;
+	drawerStyles?: any;
 };
 
 const Drawer = ({
@@ -91,6 +93,7 @@ const Drawer = ({
 	className,
 	heading,
 	children,
+	drawerStyles,
 }: Props) => {
 	const [isOpen, setIsOpen] = React.useState(isActive || false);
 	const hide = isOpen ? '' : 'hide';
@@ -100,7 +103,7 @@ const Drawer = ({
 	};
 
 	return (
-		<DrawerContainer>
+		<DrawerContainer $drawerStyles={drawerStyles}>
 			<div className='shadow' onClick={onClose} />
 			<DrawerWrapper className={`${className || ''} ${hide}`}>
 				<HeadingContainer>
