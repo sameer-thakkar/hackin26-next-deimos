@@ -148,6 +148,9 @@ export const getBillableCurrency = (breakup: any) => {
 		: null;
 };
 
+export const getBillableCurrencyCode = (breakup: any) =>
+	breakup?.billablePrice?.currency?.code || null;
+
 export const getBillablePrice = (breakup: any) => {
 	if (!breakup) return null;
 

@@ -10,7 +10,7 @@ import {
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import {
-	getBillableCurrency,
+	getBillableCurrencyCode,
 	getBillablePrice,
 	getBreakupObject,
 	getPricePayable,
@@ -26,7 +26,6 @@ import {
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
 import { formatPrice, isWhatsAppUser } from 'Utils/gen';
-import { log } from 'Utils/logUtils';
 import {
 	getAvailableInventory,
 	getClientCurrency,
@@ -53,7 +52,6 @@ import {
 	FIELD_ERROR,
 	FIELD_LEVEL,
 	FIELD_NAME,
-	FINGERPRINT_PUBLIC_API_KEY,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_TYPE,
 	PAGE_TYPE,
@@ -61,7 +59,6 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
-	SENTRY_TAGS,
 	THREE_DS_REDIRECT_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
@@ -70,7 +67,6 @@ import { strings } from 'Constants/strings';
 
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
-import { getProduct } from './stateUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
 	const { selectionMap, groupSize } = booking;
@@ -777,7 +773,7 @@ export const getBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBillablePrice(breakup);
-	const billableCurrency = getBillableCurrency(breakup);
+	const billableCurrency = getBillableCurrencyCode(breakup);
 
 	const airportTransferQuoteId = airportTransfers?.quoteId;
 
@@ -1171,7 +1167,7 @@ export const getVariantBookingRequest = ({
 			const clientTimezone = getLocalTimezone();
 			const pricePayable = Number(getPricePayable(breakup));
 			const billableValue = getBillablePrice(breakup);
-			const billableCurrency = getBillableCurrency(breakup);
+			const billableCurrency = getBillableCurrencyCode(breakup);
 
 			const listBookingUserFields = getTourUserDetails({
 				booking,

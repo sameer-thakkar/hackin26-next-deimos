@@ -9,7 +9,7 @@ import { strings } from 'Constants/strings';
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getAMGroupProfile } from './bookingUtils';
 import {
-	getBillableCurrency,
+	getBillableCurrencyCode,
 	getBillablePrice,
 	getBreakupObject,
 	getDiscount,
@@ -92,7 +92,7 @@ export const getSeatmapBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBillablePrice(breakup);
-	const billableCurrency = getBillableCurrency(breakup);
+	const billableCurrency = getBillableCurrencyCode(breakup);
 
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
