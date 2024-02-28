@@ -198,6 +198,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 					aria={{
 						label: 'Various cities and experiences showcase',
 					}}
+					imageDensity={1.2}
 				/>
 			</StyledVideoContainer>
 			<StyledOverlay />

@@ -1,4 +1,5 @@
 import { MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
@@ -16,6 +17,7 @@ import useOnScreen from 'Hooks/useOnScreen';
 import usePageLoaded from 'Hooks/usePageLoaded';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { isBot as isBotfromStateUtils } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -66,8 +68,9 @@ const ProductCardMediaCarousel = ({
 	priority = false,
 	shouldDisablePointerEvents = false,
 }: Props) => {
-	// Disable carousel for len(images) <= 2
-	const productImages = images.length <= 2 ? images.slice(0, 1) : images;
+	const { isBot } = useSelector(state => ({
+		isBot: isBotfromStateUtils(state),
+	}));
 
 	const containerRef = useRef<HTMLDivElement>(null);
 	const slider = useRef<SwiperRefActions>(null);
@@ -75,6 +78,7 @@ const ProductCardMediaCarousel = ({
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isFirstSlideTracked, setIsFirstSlideTracked] = useState(false);
+	const [areAllImagesRendered, setAreAllImagesRendered] = useState(false);
 
 	const hasPageLoaded = usePageLoaded();
 	const isContainerOnScreen = useOnScreen({
@@ -87,6 +91,11 @@ const ProductCardMediaCarousel = ({
 
 	const autoPlayTimeMs =
 		currentPaginationIndex === 0 && video?.url ? 15000 : 3000;
+	// Disable carousel for len(images) <= 2
+	const productImages =
+		(isCardActive || areAllImagesRendered || isBot) && images.length > 2
+			? images
+			: images.slice(0, 1);
 	const shouldShowCarousel = isCardActive && productImages.length > 1;
 
 	const trackSlideChange = useCallback(
@@ -150,6 +159,14 @@ const ProductCardMediaCarousel = ({
 		isFirstSlideTracked,
 		trackSlideChange,
 	]);
+
+	useEffect(() => {
+		if (areAllImagesRendered) return;
+
+		if (isCardActive) {
+			setAreAllImagesRendered(true);
+		}
+	}, [areAllImagesRendered, isCardActive]);
 
 	return (
 		<StyledContainer

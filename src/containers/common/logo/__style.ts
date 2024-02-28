@@ -12,7 +12,7 @@ export const LogoWrapper = styled.div`
 	img {
 		width: 15.3rem;
 		&.whitewash {
-			filter: brightness(0) invert(1);
+			filter: brightness(0) invert(1) !important;
 		}
 	}
 

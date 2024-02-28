@@ -8,6 +8,7 @@ import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { DEFAULT_IMAGE_DENSITY } from 'Constants/constants';
 
 import Conditional from '../conditional';
 
@@ -37,6 +38,7 @@ export interface VideoTypeProps {
 		label?: string;
 	};
 	preventVideoClickEventPropagation?: boolean;
+	imageDensity?: number;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -58,6 +60,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	aria,
 	useVideoPoster = false,
 	preventVideoClickEventPropagation = true,
+	imageDensity = DEFAULT_IMAGE_DENSITY,
 }) => {
 	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
 	const videoRef = useRef(null as HTMLVideoElement);
@@ -186,6 +189,7 @@ const Video: React.FC<VideoTypeProps> = ({
 					onClick={handleVideoClick}
 					layout={responsive ? undefined : 'responsive'}
 					priority={true}
+					density={imageDensity}
 				/>
 			</Conditional>
 			<Conditional if={isAutoplayDisabled && isPaused}>

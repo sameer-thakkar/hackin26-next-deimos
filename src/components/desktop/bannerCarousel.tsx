@@ -23,6 +23,10 @@ const FeedPageBanner = styled.div<{
 	margin: 0.8rem auto 0 auto;
 	overflow: visible;
 
+	img {
+		height: 50rem !important;
+	}
+
 	> div {
 		border-radius: 1.2rem;
 		overflow: hidden;

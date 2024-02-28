@@ -35,7 +35,7 @@ const BannerTextContainer = styled.div<{ isVideo?: boolean }>`
 		top: 2.2rem;
 		left: 4.2rem;
 	`}
-	z-index: 1;
+	z-index: 2;
 `;
 
 const BannerHeading = styled.h1<{ isVideo?: boolean }>`
@@ -148,10 +148,10 @@ const Banner = ({
 						altText,
 					}}
 					responsive
-					useVideoPoster
 					aria={{
 						label: altText,
 					}}
+					imageDensity={1.2}
 				/>
 			) : (
 				<Image
@@ -161,6 +161,7 @@ const Banner = ({
 					layout={'responsive'}
 					priority={renderImage}
 					alt={altText}
+					density={1.2}
 				/>
 			)}
 		</SliderImageWrapper>

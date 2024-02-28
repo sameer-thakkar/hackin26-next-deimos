@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -7,7 +8,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import Video from 'Components/common/video';
 
 import { trackCityBannerClick } from 'Utils/analytics';
 import { getBannerDimensions } from 'Utils/gen';
@@ -21,6 +21,10 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const Video = dynamic(
+	() => import(/* webchunkName: 'Video' */ 'Components/common/video'),
+);
 
 const BannerTextContainer = styled.div<{ isVideo: boolean }>`
 	display: flex;
@@ -36,7 +40,7 @@ const BannerTextContainer = styled.div<{ isVideo: boolean }>`
 		left: 2.4em;
 		right: 2.6rem;
 	`}
-	z-index: 1;
+	z-index: 2;
 `;
 
 const BannerHeading = styled.h1`
@@ -108,10 +112,10 @@ const Banner = ({
 							}}
 							responsive={true}
 							eventTracking={false}
-							useVideoPoster
 							aria={{
 								label: altText,
 							}}
+							imageDensity={1.2}
 						/>
 					) : (
 						<Image
@@ -121,6 +125,7 @@ const Banner = ({
 							height={height}
 							priority={bannerIndex === 0}
 							role='presentation'
+							density={1.2}
 						/>
 					)}
 				</div>

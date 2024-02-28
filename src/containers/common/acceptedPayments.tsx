@@ -34,6 +34,7 @@ const AcceptedMethods: React.FC = () => {
 							width={PAYMENT_METHOD_DIM}
 							height={PAYMENT_METHOD_DIM}
 							layout={'responsive'}
+							placeholder={'empty'} // image is small, so no need for blur
 						/>
 					</GridItem>
 				);
