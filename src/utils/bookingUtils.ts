@@ -9,7 +9,12 @@ import {
 	isExternalSeatmapProduct,
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
-import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import {
+	getBillableCurrency,
+	getBillablePrice,
+	getBreakupObject,
+	getPricePayable,
+} from 'Utils/breakupUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
 import {
 	datetimeStrToTimezone,
@@ -766,11 +771,13 @@ export const getBookingDetails = ({
 		selectedDate,
 		selectedTime,
 	);
-	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
+	const breakup = getBreakupObject(booking);
+	const pricePayable = Number(getPricePayable(breakup));
 	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+	const billableValue = getBillablePrice(breakup);
+	const billableCurrency = getBillableCurrency(breakup);
 
 	const airportTransferQuoteId = airportTransfers?.quoteId;
 
@@ -790,19 +797,16 @@ export const getBookingDetails = ({
 		clientCurrency,
 		clientLanguage,
 		billableValue,
+		billableCurrency,
 		itineraryComment,
 		clientTimezone,
 		reserveSessionId,
-		...(airportTransferQuoteId
-			? {
-					airportTransferQuoteId,
-			  }
-			: {}),
-		...(newReserveSessionId
-			? {
-					reserveSessionId: newReserveSessionId,
-			  }
-			: {}),
+		...(airportTransferQuoteId && {
+			airportTransferQuoteId,
+		}),
+		...(newReserveSessionId && {
+			reserveSessionId: newReserveSessionId,
+		}),
 	};
 };
 
@@ -1162,13 +1166,12 @@ export const getVariantBookingRequest = ({
 				selectedTourDate,
 				selectedTourTime,
 			);
-			const pricePayable = Number(
-				getPricePayable(getBreakupObject(booking)),
-			);
 
-			const breakUp = getBreakupObject(booking);
+			const breakup = getBreakupObject(booking);
 			const clientTimezone = getLocalTimezone();
-			const billableValue = breakUp?.billablePrice?.value;
+			const pricePayable = Number(getPricePayable(breakup));
+			const billableValue = getBillablePrice(breakup);
+			const billableCurrency = getBillableCurrency(breakup);
 
 			const listBookingUserFields = getTourUserDetails({
 				booking,
@@ -1191,6 +1194,7 @@ export const getVariantBookingRequest = ({
 				clientCurrency,
 				clientLanguage: language,
 				billableValue,
+				billableCurrency,
 				itineraryComment,
 				clientTimezone,
 				...(reserveSessionId

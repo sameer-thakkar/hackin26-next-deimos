@@ -141,15 +141,18 @@ export const getExtraChargesList = (breakup: any) => {
 };
 
 export const getBillableCurrency = (breakup: any) => {
-	if (!breakup) return undefined;
+	if (!breakup) return null;
+
 	return breakup?.billablePrice?.currency
 		? breakup?.billablePrice?.currency
-		: undefined;
+		: null;
 };
 
 export const getBillablePrice = (breakup: any) => {
 	if (!breakup) return null;
+
 	const billablePrice = breakup?.billablePrice?.value;
+
 	return billablePrice || billablePrice === 0 ? billablePrice : null;
 };
 
@@ -162,12 +165,15 @@ export const getCurrency = (breakup: any) => {
 
 export const getPricePayable = (breakup: any) => {
 	if (!breakup) return null;
+
 	const pricePayable = breakup?.priceBreakup?.pricePayable;
+
 	return pricePayable || pricePayable === 0 ? pricePayable : null;
 };
 
 export const getPriceDelta = (breakup: any) => {
 	if (!breakup) return null;
+
 	return breakup?.priceDelta;
 };
 

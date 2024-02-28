@@ -8,7 +8,13 @@ import { strings } from 'Constants/strings';
 
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getAMGroupProfile } from './bookingUtils';
-import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
+import {
+	getBillableCurrency,
+	getBillablePrice,
+	getBreakupObject,
+	getDiscount,
+	getPricePayable,
+} from './breakupUtils';
 import { getClarityUrl } from './clarityUtils';
 import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
 import { getClientCurrency, getTour } from './pricingUtils';
@@ -79,12 +85,14 @@ export const getSeatmapBookingDetails = ({
 		selectedDate,
 		selectedTime,
 	);
-	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
+	const breakup = getBreakupObject(booking);
+	const pricePayable = Number(getPricePayable(breakup));
 	const bookables = getBookables(seatMapInfo);
 	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+	const billableValue = getBillablePrice(breakup);
+	const billableCurrency = getBillableCurrency(breakup);
 
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
@@ -103,6 +111,7 @@ export const getSeatmapBookingDetails = ({
 		clientLanguage,
 		clientTimezone,
 		billableValue,
+		billableCurrency,
 		itineraryComment,
 	};
 };
