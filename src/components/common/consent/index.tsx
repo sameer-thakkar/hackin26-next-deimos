@@ -79,7 +79,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		if (actor === 'User') {
 			Cookies.set({}, COOKIE.CONSENT_POLICY_STATE, state, {
 				domain: getNakedDomain(host),
-				path: '',
+				path: '/',
 				expires: new Date(Date.now() + TIME.IN_DAYS * 31),
 			});
 			notify.show(
