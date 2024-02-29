@@ -33,7 +33,6 @@ import {
 	PreviewItem,
 	TopWrapper,
 	UserContainer,
-	UserCountryFlag,
 	UserCountryName,
 	UserImageWrapper,
 	UserName,
@@ -291,24 +290,6 @@ const PhotoGallery = ({
 										alt={reviewData?.nonCustomerName}
 										enhance
 									/>
-									<Conditional
-										if={reviewData?.nonCustomerCountryCode}
-									>
-										<UserCountryFlag>
-											<Image
-												src={getCountryFlagUrl(
-													reviewData?.nonCustomerCountryCode!,
-												)}
-												alt={
-													reviewData?.nonCustomerCountryCode ??
-													'country flag'
-												}
-												height={14}
-												width={14}
-												className='country-flag'
-											/>
-										</UserCountryFlag>
-									</Conditional>
 								</UserImageWrapper>
 
 								<UserName>

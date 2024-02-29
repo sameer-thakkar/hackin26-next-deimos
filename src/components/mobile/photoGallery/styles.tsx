@@ -240,20 +240,3 @@ export const UserCountryName = styled.p`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	color: ${colors.GREY.E2};
 `;
-
-export const UserCountryFlag = styled.div`
-	display: inline-block;
-	border-radius: 50%;
-	overflow: hidden;
-	position: absolute;
-
-	height: 1.5rem;
-	width: 1.5rem;
-	right: -0.2rem;
-	bottom: -0.05rem;
-	border: 0.05rem solid ${colors.GREY_DS.G6};
-
-	img {
-		transform: scale(1.5) translateY(10%);
-	}
-`;

@@ -1116,6 +1116,7 @@ class ProductPageElements extends ProductPageBase {
 												averageRating={averageRating}
 												showCount={5}
 												collapsed
+												compactHeader
 												totalReviews={reviewsCount}
 												onShowAllClick={
 													this.trackShowAllReviews

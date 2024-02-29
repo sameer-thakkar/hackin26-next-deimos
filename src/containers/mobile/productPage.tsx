@@ -696,6 +696,7 @@ class ProductPageElements extends ProductPageBase {
 					userReviews={userReviews}
 					averageRating={averageRating}
 					collapsed={false}
+					compactHeader
 					reviewsCount={reviewsCount}
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
@@ -1274,6 +1275,7 @@ class ProductPageElements extends ProductPageBase {
 										userReviews={topUserReviews}
 										averageRating={averageRating}
 										collapsed={true}
+										compactHeader
 										reviewsCount={reviewsCount}
 										ratingsCount={ratingsCount}
 										ratingsSplit={ratingsSplit}

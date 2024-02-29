@@ -161,6 +161,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 									showCount={20}
 									product={product}
 									showSortOption={true}
+									compactHeader
 								/>
 							) : null}
 						</ReviewsWrapper>

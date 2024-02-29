@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { useSelector } from 'react-redux';
 
 import { COLORS } from '@headout/fresh-aer';
 
@@ -10,8 +11,10 @@ import Rating from 'Components/common/rating';
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import type { TProps } from './interface';
@@ -25,8 +28,6 @@ import {
 	ReviewerCountryTimeContainer,
 	ReviewerDetails,
 	ReviewerImage,
-	ReviewerNameRatingContainer,
-	ReviewerNameTimeContainer,
 	StoryContainer,
 	StoryTimerBar,
 	StoryTimerContainer,
@@ -64,6 +65,10 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 		);
 
 		const { height } = useWindowSize();
+		const currentPage = useSelector(state => getCurrentPage(state));
+		const hideCountryFlag =
+			currentPage === PAGE_TYPE.EXPERIENCE ||
+			currentPage === PAGE_TYPE.REVIEW;
 
 		return (
 			<StoryContainer
@@ -105,7 +110,9 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 								alt={customerName}
 								enhance
 							/>
-							<Conditional if={customerCountryCode}>
+							<Conditional
+								if={!hideCountryFlag && customerCountryCode}
+							>
 								<ReviewerCountryFlag>
 									<Image
 										src={getCountryFlagUrl(
@@ -130,7 +137,12 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 								</LSpan>
 
 								<ReviewerCountryTimeContainer>
-									<Conditional if={customerCountryName}>
+									<Conditional
+										if={
+											!hideCountryFlag &&
+											customerCountryName
+										}
+									>
 										<LSpan className='review-country-name'>
 											{customerCountryName}
 										</LSpan>
@@ -139,6 +151,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 										{getReviewTime}
 									</LSpan>
 								</ReviewerCountryTimeContainer>
+
 								<RatingContainer>
 									<Rating
 										value={rating}

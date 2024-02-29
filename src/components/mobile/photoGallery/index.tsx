@@ -31,7 +31,6 @@ import {
 	SwipeContainer,
 	TabContainer,
 	UserContainer,
-	UserCountryFlag,
 	UserCountryName,
 	UserImageContainer,
 	UserImageWrapper,
@@ -219,26 +218,6 @@ const PhotoGallery = ({
 													/>
 													<DummyImage />
 												</UserImageContainer>
-												<Conditional
-													if={
-														item?.nonCustomerCountryCode
-													}
-												>
-													<UserCountryFlag>
-														<Image
-															src={getCountryFlagUrl(
-																item?.nonCustomerCountryCode!,
-															)}
-															alt={
-																item?.nonCustomerCountryCode ??
-																'country flag'
-															}
-															height={14}
-															width={14}
-															className='country-flag'
-														/>
-													</UserCountryFlag>
-												</Conditional>
 											</UserImageWrapper>
 											<UserName className='block'>
 												{getFirstName(

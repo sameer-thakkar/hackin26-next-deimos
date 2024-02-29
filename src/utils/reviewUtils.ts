@@ -30,14 +30,12 @@ export const getReviewsWithImageUrls = (
 ): (TReview & { reviewerImageUrl: string })[] | null => {
 	if (!reviews) return null;
 
-	return reviews
-		.filter(review => !!review.content.length)
-		.map(review => ({
-			...review,
-			reviewerImageUrl:
-				review.reviewerImgUrl ??
-				getRandomImage(review.nonCustomerName || ''),
-		}));
+	return reviews.map(review => ({
+		...review,
+		reviewerImageUrl:
+			review.reviewerImgUrl ??
+			getRandomImage(review.nonCustomerName || ''),
+	}));
 };
 
 export const getReviewsCount = (reviews: any) => {

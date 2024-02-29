@@ -179,6 +179,7 @@ type Props = {
 	lang?: string;
 	userReviews?: any;
 	collapsed?: boolean;
+	compactHeader?: boolean;
 	showCount?: number;
 	totalReviews?: number;
 	onShowAllClick?: () => void;
@@ -191,6 +192,7 @@ const ReviewSection = ({
 	product,
 	params,
 	collapsed,
+	compactHeader,
 	showCount: initialShowCount,
 	totalReviews: totalReviewsCount,
 	onShowAllClick,
@@ -351,6 +353,7 @@ const ReviewSection = ({
 				key={userReview.id}
 				experimentVariant={experimentVariant}
 				currentLanguage={params.lang}
+				compactHeader={compactHeader}
 				{...userReview}
 			/>
 		),

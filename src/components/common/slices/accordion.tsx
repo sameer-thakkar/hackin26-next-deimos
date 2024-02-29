@@ -74,9 +74,6 @@ const Title = styled.summary`
 `;
 
 const ContentBlock = styled.div`
-	display: grid;
-	grid-row-gap: 1em;
-
 	p {
 		margin: 0;
 	}

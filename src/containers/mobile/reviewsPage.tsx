@@ -99,6 +99,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 					userReviews={userReviews}
 					averageRating={averageRating}
 					collapsed={false}
+					compactHeader
 					reviewsCount={reviewsCount}
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}

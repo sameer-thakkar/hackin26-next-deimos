@@ -225,20 +225,3 @@ export const UserImageWrapper = styled.div`
 		border-radius: 50%;
 	}
 `;
-
-export const UserCountryFlag = styled.div`
-	display: inline-block;
-	border-radius: 50%;
-	overflow: hidden;
-	position: absolute;
-
-	height: 1.5rem;
-	width: 1.5rem;
-	right: -0.2rem;
-	bottom: -0.05rem;
-	border: 0.05rem solid ${colors.GREY_DS.G6};
-
-	img {
-		transform: scale(1.5) translateY(10%);
-	}
-`;

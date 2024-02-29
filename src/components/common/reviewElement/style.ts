@@ -35,51 +35,24 @@ export const ReviewWrapper = styled.div<TExpandedProp>`
 	}
 `;
 
-export const ReviewHeader = styled.div<
-	TExpandedProp & { $hasCountryDetails?: boolean }
->`
-	display: grid;
-	grid-template-areas: ${({ $isExpanded, $hasCountryDetails }) =>
-		!$isExpanded
-			? "'image name' 'image country-date' 'rating rating'"
-			: $hasCountryDetails
-			? "'image name rating' 'image country-date rating'"
-			: "'image name rating'"};
+export const ReviewHeaderCompact = styled.div`
+	display: flex;
+`;
 
-	grid-template-columns: min-content 1fr max-content;
-
-	margin: 1rem 0 1.2rem 0;
-	${({ $isExpanded }) =>
-		$isExpanded
-			? 'margin-top: 0;'
-			: 'grid-row-gap: 0.4rem; grid-column-gap: 0.5rem;'}
-	align-items: center;
-
-	.review-time {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		color: ${colors.GREY_DS.G3};
-	}
-
+export const ReviewInfo = styled.div`
+	flex-grow: 1;
 	.reviewer-name {
-		overflow: hidden;
-		width: 100%;
-		${({ $isExpanded }) =>
-			getFontDetailsByLabel(
-				$isExpanded
-					? TYPE_LABELS.HEADING_XS
-					: TYPE_LABELS.HEADING_SMALL,
-			)};
-		color: ${colors.GREY_DS.G2};
-		text-overflow: ellipsis;
-		word-wrap: break-word;
-		white-space: nowrap;
-		grid-area: name;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		margin-left: 0.2rem;
 	}
+`;
 
-	@media (max-width: 768px) {
-		.reviewer-name {
-			margin-bottom: 0.2rem;
-		}
+export const ReviewDateTime = styled.p`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.GREY_DS.G3};
+
+	@media screen and (min-width: 768px) {
+		align-self: center;
 	}
 `;
 
@@ -114,87 +87,12 @@ export const ReviewerImage = styled.div<TExpandedProp>`
 	}
 `;
 
-export const RatingContainer = styled.div<TExpandedProp>`
-	grid-area: rating;
-	${({ $isExpanded }) =>
-		$isExpanded ? 'justify-self: end;' : 'margin-top: 0.8rem;'}
-
-	${InnerRatingContainer} {
-		.star-count {
-			color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		}
-
-		svg {
-			height: 1.6rem;
-			width: 1.6rem;
-		}
-	}
-`;
-
-export const ReviewerCountryName = styled.div<TExpandedProp>`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	color: ${colors.GREY_DS.G3};
-	position: relative;
-
-	${({ $isExpanded }) =>
-		$isExpanded
-			? css`
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-					display: -webkit-box;
-					-webkit-line-clamp: 1;
-					-webkit-box-orient: vertical;
-					overflow: hidden;
-					text-overflow: ellipsis;
-			  `
-			: css`
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-
-					&::after {
-						content: '';
-						display: inline-block;
-						height: 0.4rem;
-						width: 0.4rem;
-						border-radius: 0.4rem;
-						background: #d9d9d9;
-						margin: 0 0.6rem;
-						transform: translateY(-50%);
-					}
-			  `}
-`;
-
-export const ReviewerCountryFlag = styled.div<TExpandedProp>`
-	display: inline-block;
-	border-radius: 50%;
-	overflow: hidden;
-	position: absolute;
-	border: 0.05rem solid ${colors.GREY_DS.G6};
-
-	right: -0.2rem;
-	bottom: -0.05rem;
-
-	${({ $isExpanded }) =>
-		!$isExpanded
-			? css`
-					height: 2rem;
-					width: 2rem;
-			  `
-			: css`
-					height: 1.6rem;
-					width: 1.6rem;
-			  `}
-
-	img {
-		height: 100%;
-		transform: scale(1.5) translateY(10%);
-	}
-`;
-
 export const ReviewContentWrapper = styled.div`
 	display: inline-block;
 	flex: 1;
 	word-break: break-word;
 	hyphens: auto;
+	margin-top: 1.2rem;
 `;
 
 export const reviewContentExpanded = css`
@@ -359,6 +257,120 @@ export const StyledLink = styled.a`
 		border-top: 1px solid ${colors.GREY_DS.G6};
 		margin-top: 0.8rem;
 		height: 4.9rem;
+	}
+`;
+
+export const ReviewHeader = styled.div<
+	TExpandedProp & { $hasCountryDetails?: boolean }
+>`
+	display: grid;
+	grid-template-areas: ${({ $isExpanded, $hasCountryDetails }) =>
+		!$isExpanded
+			? "'image name' 'image country-date' 'rating rating'"
+			: $hasCountryDetails
+			? "'image name rating' 'image country-date rating'"
+			: "'image name rating'"};
+	grid-template-columns: min-content 1fr max-content;
+	margin: 1rem 0 1.2rem 0;
+	${({ $isExpanded }) =>
+		$isExpanded
+			? 'margin-top: 0;'
+			: 'grid-row-gap: 0.4rem; grid-column-gap: 0.5rem;'}
+	align-items: center;
+	.review-time {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		color: ${colors.GREY_DS.G3};
+	}
+
+	.reviewer-name {
+		overflow: hidden;
+		width: 100%;
+		${({ $isExpanded }) =>
+			getFontDetailsByLabel(
+				$isExpanded
+					? TYPE_LABELS.HEADING_XS
+					: TYPE_LABELS.HEADING_SMALL,
+			)};
+		color: ${colors.GREY_DS.G2};
+		text-overflow: ellipsis;
+		word-wrap: break-word;
+		white-space: nowrap;
+		grid-area: name;
+	}
+
+	@media (max-width: 768px) {
+		.reviewer-name {
+			margin-bottom: 0.2rem;
+		}
+	}
+`;
+
+export const RatingContainer = styled.div<TExpandedProp>`
+	grid-area: rating;
+	${({ $isExpanded }) =>
+		$isExpanded ? 'justify-self: end;' : 'margin-top: 0.8rem;'}
+	${InnerRatingContainer} {
+		.star-count {
+			color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		}
+		svg {
+			height: 1.6rem;
+			width: 1.6rem;
+		}
+	}
+`;
+
+export const ReviewerCountryName = styled.div<TExpandedProp>`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.GREY_DS.G3};
+	position: relative;
+	${({ $isExpanded }) =>
+		$isExpanded
+			? css`
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+					display: -webkit-box;
+					-webkit-line-clamp: 1;
+					-webkit-box-orient: vertical;
+					overflow: hidden;
+					text-overflow: ellipsis;
+			  `
+			: css`
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+					&::after {
+						content: '';
+						display: inline-block;
+						height: 0.4rem;
+						width: 0.4rem;
+						border-radius: 0.4rem;
+						background: #d9d9d9;
+						margin: 0 0.6rem;
+						transform: translateY(-50%);
+					}
+			  `}
+`;
+
+export const ReviewerCountryFlag = styled.div<TExpandedProp>`
+	display: inline-block;
+	border-radius: 50%;
+	overflow: hidden;
+	position: absolute;
+	border: 0.05rem solid ${colors.GREY_DS.G6};
+	right: -0.2rem;
+	bottom: -0.05rem;
+	${({ $isExpanded }) =>
+		!$isExpanded
+			? css`
+					height: 2rem;
+					width: 2rem;
+			  `
+			: css`
+					height: 1.6rem;
+					width: 1.6rem;
+			  `}
+	img {
+		height: 100%;
+		transform: scale(1.5) translateY(10%);
 	}
 `;
 

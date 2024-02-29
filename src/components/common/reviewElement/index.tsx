@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -16,12 +17,13 @@ import { onEnterKeyPress } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReviewMedia } from 'ReduxTypes/review';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
+import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -39,10 +41,13 @@ import {
 	ReadMoreBtn,
 	ReviewContent,
 	ReviewContentWrapper,
+	ReviewDateTime,
 	ReviewerCountryFlag,
 	ReviewerCountryName,
 	ReviewerImage,
 	ReviewHeader,
+	ReviewHeaderCompact,
+	ReviewInfo,
 	ReviewWrapper,
 	StyledLink,
 } from './style';
@@ -63,6 +68,7 @@ export default function ReviewElement({
 	currentLanguage = 'en',
 	isExpanded = false,
 	tourGroup,
+	compactHeader,
 	onImageClick,
 }: TProps) {
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
@@ -173,6 +179,11 @@ export default function ReviewElement({
 		</MobileCarouselWrapper>
 	));
 
+	const currentPage = useSelector(state => getCurrentPage(state));
+	const hideCountryFlag =
+		currentPage === PAGE_TYPE.EXPERIENCE ||
+		currentPage === PAGE_TYPE.REVIEW;
+
 	return (
 		<>
 			<ReviewStoryWrapper
@@ -190,62 +201,101 @@ export default function ReviewElement({
 			/>
 
 			<ReviewWrapper $isExpanded={isExpanded}>
-				<ReviewHeader
-					$isExpanded={isExpanded}
-					$hasCountryDetails={!!nonCustomerCountryName}
+				<RenderOneOf
+					positionalConditions={[compactHeader, !compactHeader]}
 				>
-					<ReviewerImage $isExpanded={isExpanded}>
-						<Image
-							className='reviewer-image'
-							alt={nonCustomerName}
-							src={
-								reviewerImageUrl ??
-								getRandomImage(nonCustomerName || '')
-							}
-							width={isExpanded ? 36 : 48}
-							height={isExpanded ? 36 : 48}
-						/>
-						<Conditional if={nonCustomerCountryCode}>
-							<ReviewerCountryFlag $isExpanded={isExpanded}>
-								<Image
-									src={getCountryFlagUrl(
-										nonCustomerCountryCode!,
-									)}
-									alt={
-										nonCustomerCountryCode ?? 'country flag'
-									}
-									height={14}
-									width={14}
-									className='country-flag'
-								/>
-							</ReviewerCountryFlag>
-						</Conditional>
-					</ReviewerImage>
+					<ReviewHeaderCompact>
+						<ReviewerImage>
+							<Image
+								className='reviewer-image'
+								alt={nonCustomerName}
+								src={
+									reviewerImageUrl ??
+									getRandomImage(nonCustomerName || '')
+								}
+								width={isExpanded ? 36 : 48}
+								height={isExpanded ? 36 : 48}
+							/>
+						</ReviewerImage>
 
-					<LP className='reviewer-name block'>
-						{getCapitalizedFirstName()}
-					</LP>
+						<ReviewInfo>
+							<LP className='reviewer-name block'>
+								{getCapitalizedFirstName()}
+							</LP>
 
-					<RatingContainer $isExpanded={isExpanded}>
-						<Rating
-							value={rating}
-							fillColor={colors.BRAND_COLORS.HEADOUT_CANDY}
-						/>
-					</RatingContainer>
+							<Rating
+								value={rating}
+								fillColor={colors.BRAND_COLORS.HEADOUT_CANDY}
+							/>
+						</ReviewInfo>
 
-					<CountryAndDateContainer>
-						<Conditional if={nonCustomerCountryName}>
-							<ReviewerCountryName $isExpanded={isExpanded}>
-								{nonCustomerCountryName}
-							</ReviewerCountryName>
-						</Conditional>
-						<Conditional if={!isExpanded}>
-							<LSpan className='review-time'>
-								{getReviewTime}
-							</LSpan>
-						</Conditional>
-					</CountryAndDateContainer>
-				</ReviewHeader>
+						<ReviewDateTime>{getReviewTime}</ReviewDateTime>
+					</ReviewHeaderCompact>
+
+					<ReviewHeader
+						$isExpanded={isExpanded}
+						$hasCountryDetails={
+							!!nonCustomerCountryName && !hideCountryFlag
+						}
+					>
+						<ReviewerImage $isExpanded={isExpanded}>
+							<Image
+								className='reviewer-image'
+								alt={nonCustomerName}
+								src={
+									reviewerImageUrl ??
+									getRandomImage(nonCustomerName || '')
+								}
+								width={isExpanded ? 36 : 48}
+								height={isExpanded ? 36 : 48}
+							/>
+							<Conditional
+								if={nonCustomerCountryCode && !hideCountryFlag}
+							>
+								<ReviewerCountryFlag $isExpanded={isExpanded}>
+									<Image
+										src={getCountryFlagUrl(
+											nonCustomerCountryCode!,
+										)}
+										alt={
+											nonCustomerCountryCode ??
+											'country flag'
+										}
+										height={14}
+										width={14}
+										className='country-flag'
+									/>
+								</ReviewerCountryFlag>
+							</Conditional>
+						</ReviewerImage>
+
+						<LP className='reviewer-name block'>
+							{getCapitalizedFirstName()}
+						</LP>
+
+						<RatingContainer $isExpanded={isExpanded}>
+							<Rating
+								value={rating}
+								fillColor={colors.BRAND_COLORS.HEADOUT_CANDY}
+							/>
+						</RatingContainer>
+
+						<CountryAndDateContainer>
+							<Conditional
+								if={nonCustomerCountryName && !hideCountryFlag}
+							>
+								<ReviewerCountryName $isExpanded={isExpanded}>
+									{nonCustomerCountryName}
+								</ReviewerCountryName>
+							</Conditional>
+							<Conditional if={!isExpanded}>
+								<LSpan className='review-time'>
+									{getReviewTime}
+								</LSpan>
+							</Conditional>
+						</CountryAndDateContainer>
+					</ReviewHeader>
+				</RenderOneOf>
 
 				<Conditional if={reviewMedias?.length && isExpanded}>
 					<MobileCarouselContainer $isExpanded={isExpanded}>
@@ -253,52 +303,54 @@ export default function ReviewElement({
 					</MobileCarouselContainer>
 				</Conditional>
 
-				<ReviewContentWrapper>
-					<ReviewContent
-						ref={reviewContentRef}
-						readMore={readMore}
-						className='translate'
-						$isExpanded={isExpanded}
-						$shouldLimitLines={
-							reviewMedias.length > 0 && useTranslatedContent
-						}
-					>
-						{reviewContent}
-					</ReviewContent>
-
-					<Conditional if={showMoreBtn && !isExpanded}>
-						<ReadMoreBtn
-							className='read-more'
-							onClick={toggleContent}
-						>
-							{readMore
-								? `${strings.READ_MORE} +`
-								: `${strings.SEE_LESS} -`}
-						</ReadMoreBtn>
-					</Conditional>
-					<Conditional if={useTranslatedContent}>
-						<LocalizeText
-							onClick={toggleReviewContent}
+				<Conditional if={reviewContent}>
+					<ReviewContentWrapper>
+						<ReviewContent
+							ref={reviewContentRef}
+							readMore={readMore}
+							className='translate'
 							$isExpanded={isExpanded}
+							$shouldLimitLines={
+								reviewMedias.length > 0 && useTranslatedContent
+							}
 						>
-							{reviewContent === content
-								? strings.formatString(
-										strings.REVIEW_LOC.TRANSLATE,
-										strings.REVIEW_LOC.LANGUAGES[
-											currentLanguage.toUpperCase()
-										],
-								  )
-								: isSupportedLanguage
-								? strings.formatString(
-										strings.REVIEW_LOC.VIEW_ORIGINAL,
-										strings.REVIEW_LOC.LANGUAGES[
-											sourceLanguage!.toUpperCase()
-										],
-								  )
-								: strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG}
-						</LocalizeText>
-					</Conditional>
-				</ReviewContentWrapper>
+							{reviewContent}
+						</ReviewContent>
+
+						<Conditional if={showMoreBtn && !isExpanded}>
+							<ReadMoreBtn
+								className='read-more'
+								onClick={toggleContent}
+							>
+								{readMore
+									? `${strings.READ_MORE} +`
+									: `${strings.SEE_LESS} -`}
+							</ReadMoreBtn>
+						</Conditional>
+						<Conditional if={useTranslatedContent}>
+							<LocalizeText
+								onClick={toggleReviewContent}
+								$isExpanded={isExpanded}
+							>
+								{reviewContent === content
+									? strings.formatString(
+											strings.REVIEW_LOC.TRANSLATE,
+											strings.REVIEW_LOC.LANGUAGES[
+												currentLanguage.toUpperCase()
+											],
+									  )
+									: isSupportedLanguage
+									? strings.formatString(
+											strings.REVIEW_LOC.VIEW_ORIGINAL,
+											strings.REVIEW_LOC.LANGUAGES[
+												sourceLanguage!.toUpperCase()
+											],
+									  )
+									: strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG}
+							</LocalizeText>
+						</Conditional>
+					</ReviewContentWrapper>
+				</Conditional>
 
 				<Conditional
 					if={
