@@ -4015,4 +4015,16 @@ export const redirectionInfo = [
 		targetPage: 'SubCategory',
 		targetId: 1060,
 	},
+	{
+		cityId: 8325,
+		id: 2520,
+		targetPage: 'Category',
+		targetId: 18,
+	},
+	{
+		cityId: 23715,
+		id: 4988,
+		targetPage: 'Category',
+		targetId: 18,
+	},
 ];
