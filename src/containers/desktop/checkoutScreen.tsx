@@ -103,7 +103,11 @@ import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	TRIGGERED_BY,
+} from 'Constants/analytics';
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -210,7 +214,7 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	handleBookButtonClick = () => {
+	handleBookButtonClick = (position: string) => {
 		const { paymentMethod, livePricingReady } = this.state;
 		const {
 			booking,
@@ -243,6 +247,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		});
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
+			position,
 		});
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
@@ -265,9 +270,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 	};
 
-	onBookNowClick = () => {
+	onBookNowClick = (position = 'Checkout Form') => {
 		this.setState({ forceValidate: true }, () => {
-			this.handleBookButtonClick();
+			this.handleBookButtonClick(position);
 		});
 	};
 
@@ -291,7 +296,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					{
 						livePricingReady: true,
 					},
-					this.onBookNowClick,
+					() => {
+						this.onBookNowClick();
+					},
 				);
 			}
 		});
@@ -460,9 +467,21 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
-			this.setState({
-				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
-			});
+			const selectedPaymentMethod =
+				supportedPaymentMethods[0]?.paymentMethod;
+
+			this.setState(
+				{
+					paymentMethod: selectedPaymentMethod,
+				},
+				() => {
+					this.sendPaymentSelectedEvent(
+						selectedPaymentMethod,
+						supportedPaymentMethods,
+						TRIGGERED_BY.AUTOMATIC,
+					);
+				},
+			);
 		}
 
 		this.handlePostRedirectionLoadingState(window?.location || location);
@@ -861,6 +880,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<AdyenPaymentFields
 					lang={lang}
 					paymentCard={paymentCard}
+					paymentGateway={paymentGateway}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
 					setCardValidity={setCardValidity}
@@ -883,6 +903,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					}
 					forceValidate={forceValidate}
 					publicKey={publicKey}
+					paymentGateway={paymentGateway}
 				/>
 			);
 		}
@@ -901,6 +922,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				paymentCard={paymentCard}
 				forceValidate={forceValidate}
 				supportedPaymentMethods={supportedPaymentMethods}
+				paymentGateway={paymentGateway}
+				paymentGatewayType={paymentGatewayType}
 			/>
 		);
 	};
@@ -961,7 +984,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<MultiPaymentMethodSelection
 						// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 						selectedPaymentMethod={paymentMethod}
-						onChange={paymentMethod => {
+						onChange={(
+							paymentMethod,
+							triggeredBy = TRIGGERED_BY.USER,
+						) => {
 							this.setState({
 								paymentMethod,
 								forceValidate: false,
@@ -969,6 +995,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							this.sendPaymentSelectedEvent(
 								paymentMethod,
 								supportedPaymentMethods,
+								triggeredBy,
 							);
 						}}
 						supportedPaymentMethods={supportedPaymentMethods}
@@ -1112,7 +1139,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						lang={lang}
 						className='product-checkout-button'
 						bookingStatus={this.getBookingStatus()}
-						onBookNowClick={this.onBookNowClick}
+						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonLockStatus={this.getBookButtonLockStatus()}
 						bookButtonText={getBookButtonText()}
 						showLock
@@ -1344,7 +1371,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							>
 								<NewBookingItineraryCard
 									productTags={productTags}
-									onBookNowClick={this.onBookNowClick}
+									onBookNowClick={() =>
+										this.onBookNowClick('Itinerary Card')
+									}
 									bookingStatus={this.getBookingStatus()}
 									bookButtonLockStatus={this.getBookButtonLockStatus()}
 									bookButtonText={bookButtonText}
@@ -1362,7 +1391,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								<BookingCardCheckout
 									// @ts-expect-error TS(2769): No overload matches this call.
 									productTags={productTags}
-									onBookNowClick={this.onBookNowClick}
+									onBookNowClick={() =>
+										this.onBookNowClick('Itinerary Card')
+									}
 									bookingStatus={this.getBookingStatus()}
 									bookButtonLockStatus={this.getBookButtonLockStatus()}
 									checkboxState={!userSubscribed}
@@ -1384,7 +1415,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<Conditional if={showLivePricePopup}>
 						<LivePriceModal
 							id={id}
-							onCheckout={this.onBookNowClick}
+							onCheckout={() => this.onBookNowClick()}
 							onClose={this.onLivePriceModalClose}
 							isDesktop
 						/>

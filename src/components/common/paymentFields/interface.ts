@@ -6,6 +6,7 @@ export type CheckoutProps = {
 	forceValidate: boolean;
 	publicKey: string;
 	isMobile?: boolean;
+	paymentGateway: string;
 };
 
 export enum CheckoutFieldType {
@@ -13,3 +14,9 @@ export enum CheckoutFieldType {
 	EXPIRY_DATE = 'expiry-date',
 	CVV = 'cvv',
 }
+
+export const CHECKOUT_ANALYTICS_FIELD_NAME = {
+	'card-number': 'Card Number',
+	'expiry-date': 'Expiry',
+	cvv: 'CVV',
+};

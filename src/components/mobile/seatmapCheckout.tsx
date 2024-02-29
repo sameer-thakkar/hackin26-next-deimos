@@ -43,7 +43,7 @@ import {
 } from 'Utils/scrollUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
@@ -241,6 +241,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
+					paymentMethod === PAYMENT_METHOD.CARD ||
+					paymentMethod === PAYMENT_METHOD.IDEAL ||
+					paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING
+						? TRIGGERED_BY.USER
+						: TRIGGERED_BY.AUTOMATIC,
 			});
 		}
 	}

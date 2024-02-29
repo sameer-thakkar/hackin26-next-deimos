@@ -379,3 +379,8 @@ export const PRODUCT_PAGE = {
 	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_OPERATING_HOURS: 'Operating hours',
 };
+
+export const TRIGGERED_BY = {
+	USER: 'User',
+	AUTOMATIC: 'Automatic',
+};

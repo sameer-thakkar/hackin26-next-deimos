@@ -80,7 +80,7 @@ import {
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
@@ -203,17 +203,26 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			pricing,
 			product,
 			supportedPaymentMethods,
-			booking: { selectedVariantId },
-			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
+			booking,
 			hsid,
 			host,
-		} = this.props;
+			citiesMap,
+		} = this.props as any;
 
 		const { paymentMethod } = this.state;
+		const {
+			selectedVariantId,
+			id: bookingProductId,
+			selectedDate,
+			selectedTime,
+		} = booking;
 
-		const { id, flowType: productFlowType } = product;
+		const { id, flowType: productFlowType, name: productName } = product;
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
 		const isWhitelabelHost = isWhitelabel({ host });
+		const { profileType } = this.getProcessedData();
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+
 		(this as any).isPaxSelectionSkipped =
 			isWhitelabelHost &&
 			productFlowType === BOOKING_FLOW_TYPE.NORMAL &&
@@ -225,7 +234,21 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		const analyticsFlowType = getAnalyticsFlowType(product);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
-			'Flow Type': analyticsFlowType,
+			[ANALYTICS_PROPERTIES.IS_GROUP]:
+				profileType === PROFILE_TYPE.PER_GROUP,
+			[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]: computeDaysTillExperience(
+				selectedDate,
+				timeZone,
+			),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: productName,
+			'Tour Group ID': bookingProductId,
+			'Experience Date Time': experienceDateTimeToUTC({
+				dateStr: selectedDate,
+				timeStr: selectedTime,
+				originalTimezone: timeZone,
+				targetTimezone: 'UTC',
+			}),
 		});
 
 		if (
@@ -235,9 +258,21 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
-			this.setState({
-				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
-			});
+			const selectedPaymentMethod =
+				supportedPaymentMethods[0]?.paymentMethod;
+
+			this.setState(
+				{
+					paymentMethod: selectedPaymentMethod,
+				},
+				() => {
+					this.sendPaymentSelectedEvent(
+						selectedPaymentMethod,
+						supportedPaymentMethods,
+						TRIGGERED_BY.AUTOMATIC,
+					);
+				},
+			);
 		}
 
 		this.setUserSubscriptionStatus();
@@ -313,7 +348,13 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		});
 	};
 
-	sendBookButtonClickedEvent = ({ isValid }: any) => {
+	sendBookButtonClickedEvent = ({
+		isValid,
+		position = 'Checkout Form',
+	}: {
+		isValid: boolean;
+		position?: string;
+	}) => {
 		const { product, supportedPaymentMethods } = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
@@ -329,6 +370,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			'Flow Type': flowType,
 			'Details Valid': isValid,
 			'Payment Method': paymentMethod,
+			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
 		});
@@ -553,19 +595,30 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			const { id } = booking;
 			const breakup = getBreakupObject(booking);
 			const cartValue = getRetailPriceInUSD(breakup);
+			const isCardPaymentMethod = paymentMethod === PAYMENT_METHOD.CARD;
+			const isIdealPaymentMethod = paymentMethod === PAYMENT_METHOD.IDEAL;
+			const isFpxPaymentMethod =
+				paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING;
+
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
-				...(paymentMethod === PAYMENT_METHOD.CARD && {
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
+					isCardPaymentMethod ||
+					isIdealPaymentMethod ||
+					isFpxPaymentMethod
+						? TRIGGERED_BY.USER
+						: TRIGGERED_BY.AUTOMATIC,
+				...(isCardPaymentMethod && {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
 				}),
 			});
 		},
-		500,
+		1000,
 	);
 
 	getPaymentCardSection = () => {
@@ -596,6 +649,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				<AdyenPaymentFields
 					lang={lang}
 					paymentCard={paymentCard}
+					paymentGateway={paymentGateway}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
 					setCardValidity={setCardValidity}
@@ -619,12 +673,19 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					}
 					forceValidate={forceValidate}
 					publicKey={publicKey}
+					paymentGateway={paymentGateway}
 					isMobile
 				/>
 			);
 		}
 
-		return <BookingPaymentDetails forceValidate={forceValidate} />;
+		return (
+			<BookingPaymentDetails
+				forceValidate={forceValidate}
+				paymentGateway={paymentGateway}
+				paymentGatewayType={paymentGatewayType}
+			/>
+		);
 	};
 
 	getPaymentSection = (isMobile = false) => {
@@ -642,7 +703,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				<MultiPaymentMethodSelection
 					// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 					selectedPaymentMethod={paymentMethod}
-					onChange={paymentMethod => {
+					onChange={(
+						paymentMethod,
+						triggeredBy = TRIGGERED_BY.USER,
+					) => {
 						this.setState({
 							paymentMethod,
 							forceValidate: false,
@@ -650,6 +714,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 						this.sendPaymentSelectedEvent(
 							paymentMethod,
 							supportedPaymentMethods,
+							triggeredBy,
 						);
 					}}
 					supportedPaymentMethods={supportedPaymentMethods}
@@ -715,6 +780,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 	sendPaymentSelectedEvent = (
 		selectedPaymentMethod: any,
 		supportedPaymentMethods: any,
+		triggeredBy = TRIGGERED_BY.USER,
 	) => {
 		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
@@ -732,6 +798,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 				supportedPaymentMethods?.length,
+			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
 		});
 	};
 

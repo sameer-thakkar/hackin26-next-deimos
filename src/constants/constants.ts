@@ -2094,6 +2094,11 @@ export const ADYEN = {
 		'creditCard.cvcField.placeholder.4digits': '',
 		'creditCard.cvcField.placeholder.3digits': '',
 	},
+	ANALYTICS_FIELD_NAME: {
+		encryptedCardNumber: 'Card Number',
+		encryptedExpiryDate: 'Expiry',
+		encryptedSecurityCode: 'CVV',
+	},
 };
 
 export const SEARCH_ENTITY_TYPE = {

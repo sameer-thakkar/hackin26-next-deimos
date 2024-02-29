@@ -56,6 +56,7 @@ import {
 
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 
+import { TRIGGERED_BY } from 'Constants/analytics';
 import {
 	DROPDOWN_TYPES,
 	FIELD_NAME,
@@ -156,8 +157,7 @@ class CustomFields extends React.Component<any, any> {
 			user: { name, email },
 		} = this.props;
 		if (userFields) {
-			let userFieldsName;
-			let userFieldsEmail;
+			let shouldCommitToState = false;
 			const nameIndex = userFields?.[0].findIndex(
 				(item: any) => item?.name === FIELD_NAME.NAME,
 			);
@@ -168,23 +168,44 @@ class CustomFields extends React.Component<any, any> {
 			);
 			const isMailInStoreEdited = userFields?.[0]?.[emailIndex]?.edited;
 			const emailInStore = userFields?.[0]?.[emailIndex]?.value;
+			const clonedUserFields = cloneDeep(userFields);
+
 			if (
 				name &&
 				(nameInStore === '' || nameInStore === undefined) &&
 				!isStoreNameEdited
 			) {
-				userFieldsName = cloneDeep(userFields);
-				userFieldsName[0][nameIndex].value = name;
-				onSetUserDetails(id, userFieldsName);
+				shouldCommitToState = true;
+				clonedUserFields[0][nameIndex].value = name;
+				trackCheckoutFieldAdded({
+					fieldName: clonedUserFields[0][nameIndex]?.displayName,
+					fieldValue: name,
+					triggeredBy: TRIGGERED_BY.AUTOMATIC,
+				});
 			}
+
 			if (
 				email &&
 				(emailInStore === '' || emailInStore === undefined) &&
 				!isMailInStoreEdited
 			) {
-				userFieldsEmail = cloneDeep(userFields);
-				userFieldsEmail[0][emailIndex].value = email;
-				onSetUserDetails(id, userFieldsEmail);
+				shouldCommitToState = true;
+				clonedUserFields[0][emailIndex].value = email;
+				trackCheckoutFieldAdded({
+					fieldName: clonedUserFields[0][emailIndex]?.displayName,
+					fieldValue: email,
+					triggeredBy: TRIGGERED_BY.AUTOMATIC,
+				});
+
+				trackCheckoutFieldAdded({
+					fieldName: 'Confirm Email',
+					fieldValue: email,
+					triggeredBy: TRIGGERED_BY.AUTOMATIC,
+				});
+			}
+
+			if (shouldCommitToState) {
+				onSetUserDetails(id, clonedUserFields);
 			}
 		}
 	};
@@ -204,8 +225,7 @@ class CustomFields extends React.Component<any, any> {
 		userFieldsList.forEach((userFields: any, i: any) => {
 			const tourId = tourIds?.[i];
 			if (userFields) {
-				let userFieldsName;
-				let userFieldsEmail;
+				let shouldCommitToState = false;
 				const nameIndex = userFields?.[0].findIndex(
 					(item: any) => item?.name === FIELD_NAME.NAME,
 				);
@@ -214,15 +234,36 @@ class CustomFields extends React.Component<any, any> {
 					(item: any) => item?.name === FIELD_NAME.EMAIL,
 				);
 				const emailInStore = userFields?.[0]?.[emailIndex]?.value;
+				const clonedUserFields = cloneDeep(userFields);
+
 				if (nameInStore === '' || nameInStore === undefined) {
-					userFieldsName = cloneDeep(userFields);
-					userFieldsName[0][nameIndex].value = name;
-					onSetTourUserDetails(id, tourId, userFieldsName);
+					shouldCommitToState = true;
+					clonedUserFields[0][nameIndex].value = name;
+					trackCheckoutFieldAdded({
+						fieldName: clonedUserFields[0][nameIndex]?.displayName,
+						fieldValue: name,
+						triggeredBy: TRIGGERED_BY.AUTOMATIC,
+					});
 				}
+
 				if (emailInStore === '' || emailInStore === undefined) {
-					userFieldsEmail = cloneDeep(userFields);
-					userFieldsEmail[0][emailIndex].value = email;
-					onSetTourUserDetails(id, tourId, userFieldsEmail);
+					shouldCommitToState = true;
+					clonedUserFields[0][emailIndex].value = email;
+					trackCheckoutFieldAdded({
+						fieldName: clonedUserFields[0][emailIndex]?.displayName,
+						fieldValue: email,
+						triggeredBy: TRIGGERED_BY.AUTOMATIC,
+					});
+
+					trackCheckoutFieldAdded({
+						fieldName: 'Confirm Email',
+						fieldValue: email,
+						triggeredBy: TRIGGERED_BY.AUTOMATIC,
+					});
+				}
+
+				if (shouldCommitToState) {
+					onSetTourUserDetails(id, tourId, clonedUserFields);
 				}
 			}
 		});
@@ -455,14 +496,17 @@ class CustomFields extends React.Component<any, any> {
 				: null;
 		};
 
-		const blurHandler = (inputValue: any) => {
-			trackCheckoutFieldAdded({
-				fieldName: displayNameLabel,
-				fieldValue:
-					name !== FIELD_NAME.PHONE
-						? inputValue
-						: inputValue?.phoneNumber,
-			});
+		// shouldTrack should be handled manually if false is required in case Input from aer as second paramenter becomes a event object
+		const blurHandler = (inputValue: any, shouldTrack = true) => {
+			if (shouldTrack) {
+				trackCheckoutFieldAdded({
+					fieldName: displayNameLabel,
+					fieldValue:
+						name !== FIELD_NAME.PHONE
+							? inputValue
+							: inputValue?.phoneNumber,
+				});
+			}
 
 			if (name !== FIELD_NAME.PHONE) {
 				this.handleBlur({
@@ -640,7 +684,6 @@ class CustomFields extends React.Component<any, any> {
 						subtitle={subText}
 						id={customID}
 						error={showErrorMessage}
-						onClick={trackDropdownClick}
 					>
 						<Dropdown
 							className={showErrorMessage ? 'input-error' : ''}
@@ -659,6 +702,7 @@ class CustomFields extends React.Component<any, any> {
 							isSearchable
 							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 							options={formattedValues}
+							onFocus={trackDropdownClick}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -728,9 +772,14 @@ class CustomFields extends React.Component<any, any> {
 		};
 
 		const verifyEmail = (inputValue: any) => {
+			trackCheckoutFieldAdded({
+				fieldName: 'Confirm Email',
+				fieldValue: inputValue,
+			});
+
 			if (!validateFunction(inputValue)) {
 				(this as any).verifyEmailError = getErrorMessage(inputValue);
-				blurHandler('');
+				blurHandler('', false);
 			}
 			if (
 				this.state.email.value &&
@@ -740,7 +789,7 @@ class CustomFields extends React.Component<any, any> {
 			) {
 				(this as any).verifyEmailError =
 					strings.PMPCMN_VERIFY_EMAIL_ERROR;
-				blurHandler('');
+				blurHandler('', false);
 			}
 			if (
 				validateFunction(this.state.email.value) &&
@@ -749,7 +798,7 @@ class CustomFields extends React.Component<any, any> {
 					this.state.email.value.toLowerCase() &&
 				validateFunction(inputValue)
 			) {
-				blurHandler(inputValue);
+				blurHandler(inputValue, false);
 				(this as any).verifyEmailError = null;
 				(this as any).emailErrorMessage = null;
 			}
@@ -757,6 +806,11 @@ class CustomFields extends React.Component<any, any> {
 		};
 
 		const setEmail = (inputValue: any) => {
+			trackCheckoutFieldAdded({
+				fieldName: displayNameLabel,
+				fieldValue: inputValue,
+			});
+
 			if (!validateFunction(inputValue)) {
 				(this as any).emailErrorMessage = getErrorMessage(inputValue);
 				if (
@@ -766,7 +820,7 @@ class CustomFields extends React.Component<any, any> {
 				)
 					(this as any).verifyEmailError =
 						getErrorMessage(inputValue);
-				blurHandler('');
+				blurHandler('', false);
 			} else {
 				(this as any).emailErrorMessage = null;
 				if (
@@ -776,14 +830,14 @@ class CustomFields extends React.Component<any, any> {
 				) {
 					(this as any).verifyEmailError =
 						strings.PMPCMN_VERIFY_EMAIL_ERROR;
-					blurHandler('');
+					blurHandler('', false);
 				} else if (
 					this.state.verifyEmail.value &&
 					inputValue.toLowerCase() ===
 						(this.state.verifyEmail.value as any).toLowerCase()
 				) {
 					(this as any).verifyEmailError = null;
-					blurHandler(inputValue);
+					blurHandler(inputValue, false);
 				}
 			}
 

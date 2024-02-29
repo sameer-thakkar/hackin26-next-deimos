@@ -12,6 +12,7 @@ import AcceptedCreditCards from 'Components/common/acceptedCreditCards';
 import Conditional from 'Components/common/conditional';
 
 import { trackPaymentFieldAdded } from 'Utils/analytics';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
@@ -21,6 +22,7 @@ import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
@@ -66,8 +68,18 @@ const CardDetails = styled(Container)<{ $error: boolean }>`
 	margin-bottom: ${({ $error }) => ($error ? '20px' : 0)};
 `;
 
+const CardDetailsColumnLayout = styled(CardDetails)<{ $error: boolean }>`
+	flex-direction: column;
+	align-items: flex-start;
+	gap: ${({ $error }) => ($error ? '6rem' : '4rem')};
+`;
+
 const CardDetailsItem = styled(Container)`
 	width: 50%;
+`;
+
+const CardDetailsCustomWidth = styled(Container)`
+	width: 62%;
 `;
 
 const CardSensitiveDetail = styled(Container)`
@@ -81,6 +93,13 @@ const CardTypeItem = styled(Container)`
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
+
+	componentDidMount(): void {
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.RESTRUCTURED_PAY_VIA_CARD_FIELDS,
+			this.props.hsid,
+		);
+	}
 
 	setPaymentCardIcon(number: any) {
 		const cardProvider = identifyCardProvider(number);
@@ -108,15 +127,20 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
-		trackPaymentFieldAdded({
-			fieldName: 'Card Holder Name',
-			paymentType: 'CARD',
-		});
-
 		(this as any).cardHolderError =
 			cardHolderName?.length < 1
 				? formatErrorMessage(strings.CARD_HOLDER_NAME_ERROR)
 				: null;
+
+		if (!(this as any).cardHolderError) {
+			trackPaymentFieldAdded({
+				fieldName: 'Card Holder Name',
+				paymentType: 'CARD',
+				paymentGateway: this.props.paymentGateway,
+				paymentGatewayType: this.props.paymentGatewayType,
+			});
+		}
+
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -131,14 +155,19 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
-		trackPaymentFieldAdded({
-			fieldName: 'Card Number',
-			paymentType: 'CARD',
-		});
-
 		(this as any).cardError = !isValidCardNo(cardNumber)
 			? strings.CPUD_ENTER_VALID_CARD
 			: null;
+
+		if (!(this as any).cardError) {
+			trackPaymentFieldAdded({
+				fieldName: 'Card Number',
+				paymentType: 'CARD',
+				paymentGateway: this.props.paymentGateway,
+				paymentGatewayType: this.props.paymentGatewayType,
+			});
+		}
+
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -151,12 +180,19 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			this.forceUpdate();
 			return;
 		}
-		trackPaymentFieldAdded({
-			fieldName: 'CVV',
-			paymentType: 'CARD',
-		});
+
 		(this as any).cardCVVError =
 			cvv?.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+
+		if (!(this as any).cardCVVError) {
+			trackPaymentFieldAdded({
+				fieldName: 'CVV',
+				paymentType: 'CARD',
+				paymentGateway: this.props.paymentGateway,
+				paymentGatewayType: this.props.paymentGatewayType,
+			});
+		}
+
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -178,11 +214,6 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
-		trackPaymentFieldAdded({
-			fieldName: 'Expiry',
-			paymentType: 'CARD',
-		});
-
 		// Valid Current Year
 		if (
 			Number(month) < 1 ||
@@ -195,6 +226,15 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			(this as any).cardExpiryError = null;
 		}
 
+		if (!(this as any).cardExpiryError) {
+			trackPaymentFieldAdded({
+				fieldName: 'Expiry',
+				paymentType: 'CARD',
+				paymentGateway: this.props.paymentGateway,
+				paymentGatewayType: this.props.paymentGatewayType,
+			});
+		}
+
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -205,6 +245,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			paymentCard,
 			supportedPaymentMethods = [],
 			forceValidate,
+			hsid,
 		} = this.props;
 		const { cardHolderName, cvv } = paymentCard;
 
@@ -216,6 +257,215 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		}
 
 		const expiryText = this.getExpiryText();
+		const restructuredPayViaCardExperiment = getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.RESTRUCTURED_PAY_VIA_CARD_FIELDS,
+			hsid,
+			true,
+		);
+
+		if (
+			restructuredPayViaCardExperiment ===
+			VARIANTS.SHOW_RESTRUCTURED_CARD_FIELD
+		) {
+			return (
+				<>
+					<FormContainer>
+						<FormContainerItem $error={(this as any).cardError}>
+							<FormElement
+								size='full'
+								title={strings.PMP_CARD_NUMBER.title}
+								error={(this as any).cardError}
+								noSubtitle
+							>
+								<CardGenericDetail>
+									<Container>
+										<FieldWrapper $width='62%'>
+											<Input
+												placeholder={
+													CARD_NUMBER_PLACEHOLDER
+												}
+												size='full'
+												id='credit-card-number'
+												className='card-number-field'
+												handleBlur={this.validateCardNo}
+												handleChange={
+													this.handleCardNumberChange
+												}
+												value={this.getCardNumberText()}
+												maxLength={19}
+												icon={this.icon}
+												tailwind={`fs-block ${
+													(this as any).cardError
+														? 'border-rhapsody focus:border-rhapsody'
+														: ''
+												}`}
+												autoComplete='cc-number'
+												data-clarity-mask='True'
+											/>
+										</FieldWrapper>
+									</Container>
+								</CardGenericDetail>
+							</FormElement>
+						</FormContainerItem>
+
+						<CardDetailsColumnLayout
+							$error={
+								(this as any).cardHolderError ||
+								(this as any).cardExpiryError ||
+								(this as any).cardCVVError
+							}
+						>
+							<CardDetailsCustomWidth>
+								<CardSensitiveDetail>
+									<FieldWrapper>
+										<FormElement
+											size='full'
+											title={
+												strings.PMP_CARD_EXPIRY.title
+											}
+											error={
+												(this as any).cardExpiryError
+											}
+											noSubtitle
+										>
+											<Input
+												placeholder={
+													strings.PMP_CARD_EXPIRY.hint
+												}
+												size='full'
+												label={
+													strings.PMP_CARD_EXPIRY
+														.title
+												}
+												maxLength={5}
+												id='credit-card-expiry'
+												className='card-expiry-field'
+												value={expiryText}
+												tailwind={`fs-block ${
+													(this as any)
+														.cardExpiryError
+														? 'border-rhapsody'
+														: ''
+												}`}
+												handleChange={
+													this.onExpiryChange
+												}
+												handleBlur={
+													this.validateCardExpiry
+												}
+												autoComplete='cc-exp'
+												data-clarity-mask='True'
+											/>
+										</FormElement>
+									</FieldWrapper>
+
+									<FieldWrapper>
+										<FormElement
+											size='full'
+											title={strings.PMP_CARD_CVV.title}
+											error={(this as any).cardCVVError}
+											noSubtitle
+										>
+											<Input
+												placeholder=''
+												size='full'
+												id='credit-card-cvv'
+												className='card-cvv-field'
+												label={
+													strings.PMP_CARD_CVV.title
+												}
+												handleChange={this.onCVVChange}
+												value={cvv}
+												handleBlur={
+													this.validateCardCVV
+												}
+												maxLength={4}
+												tailwind={`fs-block ${
+													(this as any).cardCVVError
+														? 'border-rhapsody'
+														: ''
+												}`}
+												icon={creditCVV}
+												autoComplete='cc-csc'
+												data-clarity-mask='True'
+											/>
+										</FormElement>
+									</FieldWrapper>
+								</CardSensitiveDetail>
+							</CardDetailsCustomWidth>
+							<CardDetailsCustomWidth>
+								<FormElement
+									size='full'
+									title={strings.PMP_HOLDER_NAME.title}
+									error={(this as any).cardHolderError}
+									noSubtitle
+								>
+									<CardGenericDetail>
+										<Container>
+											<FieldWrapper>
+												<Input
+													size='full'
+													id='credit-card-name'
+													handleChange={
+														this
+															.onCardHolderNameChange
+													}
+													value={cardHolderName}
+													placeholder={cardHolderName}
+													handleBlur={
+														this
+															.validateCardHolderName
+													}
+													tailwind={`fs-block ${
+														(this as any)
+															.cardHolderError
+															? 'border-rhapsody'
+															: ''
+													}`}
+													autoComplete='cc-name'
+													noSubtitle
+													data-clarity-mask='True'
+												/>
+											</FieldWrapper>
+										</Container>
+									</CardGenericDetail>
+								</FormElement>
+							</CardDetailsCustomWidth>
+						</CardDetailsColumnLayout>
+
+						<Conditional if={supportedPaymentMethods.length <= 1}>
+							<CardTypeItem>
+								<AcceptedCreditCards />
+							</CardTypeItem>
+						</Conditional>
+
+						<CardTypeItem data-manas='true'>
+							<Text
+								className={'block'}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+								color={colors.GREY['44']}
+							>
+								{strings.PMPCMN_CARD_SECURE_TEXT}
+							</Text>
+						</CardTypeItem>
+					</FormContainer>
+
+					<Container>
+						<Image
+							fit='contain'
+							style={{ width: 250 }}
+							tailwind='mt-2'
+							alt='security compliance SVG'
+							src={getImgixUrl({
+								url: SECURITY_COMPLIANCE_SVG,
+								height: 16,
+								quality: 70,
+							})}
+						/>
+					</Container>
+				</>
+			);
+		}
 
 		return (
 			<>

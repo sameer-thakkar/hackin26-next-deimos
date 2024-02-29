@@ -10,7 +10,6 @@ import {
 	isCardNumberPotentiallyValid,
 	isValidCardNo,
 } from 'Utils/paymentUtils';
-import { getTourCountryCode } from 'Utils/productUtils';
 import { checkCardDetail } from 'Utils/validationUtils';
 
 import { strings } from 'Constants/strings';
@@ -20,12 +19,15 @@ type Props = {
 	pricing?: any;
 	product?: any;
 	paymentCard?: any;
+	paymentGateway?: string;
+	paymentGatewayType?: string;
 	supportedPaymentMethods?: any[];
 	onAddressChange?: (...args: any[]) => any;
 	forceValidate?: boolean;
 	showAddress?: boolean;
 	isSeatMap?: boolean;
 	profileType?: string;
+	hsid?: string;
 	onShowPayment?: (...args: any[]) => any;
 	onCardHolderNameChange?: (...args: any[]) => any;
 	onCardNumberChange?: (...args: any[]) => any;

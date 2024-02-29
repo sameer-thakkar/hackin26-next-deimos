@@ -21,11 +21,12 @@ import { onEnterKeyPress } from 'Utils/gen';
 import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
+	getPaymentMethodInfo,
 	getPaymentOptions,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
@@ -195,6 +196,11 @@ const MultiPaymentMethodSelection = ({
 	renderCardDetails,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
+	const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		supportedPaymentMethods,
+		paymentMethod: selectedPaymentMethod,
+	});
+
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const firstPaymentMethod = availablePaymentMethods?.[0].value;
 	const customFields = supportedPaymentMethods?.find(
@@ -203,7 +209,7 @@ const MultiPaymentMethodSelection = ({
 
 	useEffect(() => {
 		if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
-			onChange(firstPaymentMethod);
+			onChange(firstPaymentMethod, TRIGGERED_BY.AUTOMATIC);
 		}
 	}, [
 		firstPaymentMethod,
@@ -231,65 +237,67 @@ const MultiPaymentMethodSelection = ({
 		trackPaymentDetailsAdded,
 	]);
 
-	// @ts-expect-error TS(7034): Variable 'customFieldsSection' implicitly has type... Remove this comment to see the full error message
-	let customFieldsSection;
+	let customFieldsSection: any;
 	if (customFields?.length > 0) {
-		// @ts-expect-error TS(7031): Binding element 'label' implicitly has an 'any' ty... Remove this comment to see the full error message
-		customFieldsSection = customFields?.map(({ label, id, options }) => {
-			const onFieldValueChange = (value: any) => {
-				trackPaymentFieldAdded({
-					fieldName: label,
-					paymentType: selectedPaymentMethod,
-				});
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-				setFieldValue(selectedPaymentMethod, id, value);
-			};
-			const selectedFieldValue =
-				// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
-				customFieldValues?.[selectedPaymentMethod]?.[id] || '';
+		customFieldsSection = customFields?.map(
+			({ label, id, options }: any) => {
+				const onFieldValueChange = (value: any) => {
+					trackPaymentFieldAdded({
+						fieldName: label,
+						paymentType: selectedPaymentMethod,
+						paymentGateway,
+						paymentGatewayType,
+					});
+					setFieldValue?.(selectedPaymentMethod, id, value);
+				};
+				const selectedFieldValue =
+					// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
+					customFieldValues?.[selectedPaymentMethod]?.[id] || '';
 
-			return (
-				<Container
-					direction='col'
-					className='custom-field-wrapper text-left'
-					key={id}
-					aria-label={label}
-				>
-					<Text
-						as='label'
-						id='label-selection-dropdown'
-						tailwind='block'
-						color={colors.GREY_DS.G2}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+				return (
+					<Container
+						direction='col'
+						className='custom-field-wrapper text-left'
+						key={id}
+						aria-label={label}
 					>
-						{label}
-					</Text>
-					<ContainerItem tailwind='relative mt-1'>
-						<SelectionDropdown
-							className='payment-custom-field'
-							selectedValue={selectedFieldValue}
-							selectedLabel={getCustomPaymentFieldLabel(
-								options,
-								selectedFieldValue,
-							)}
-							onChange={onFieldValueChange}
-							options={options}
-							forceValidate={forceValidate}
-							onDropdownOpen={() => {
-								// @ts-expect-error TS(2345): Argument of type '{ [x: string]: string | number |... Remove this comment to see the full error message
-								trackCheckoutDropdownClicked({
-									dropdownType: DROPDOWN_TYPES.PAYMENT_FIELD,
-									[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
-										supportedPaymentMethods?.length,
-									[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
-										selectedPaymentMethod,
-								});
-							}}
-						/>
-					</ContainerItem>
-				</Container>
-			);
-		});
+						<Text
+							as='label'
+							id='label-selection-dropdown'
+							tailwind='block'
+							color={colors.GREY_DS.G2}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+						>
+							{label}
+						</Text>
+						<ContainerItem tailwind='relative mt-1'>
+							<SelectionDropdown
+								className='payment-custom-field'
+								selectedValue={selectedFieldValue}
+								selectedLabel={getCustomPaymentFieldLabel(
+									options,
+									selectedFieldValue,
+								)}
+								onChange={onFieldValueChange}
+								options={options}
+								forceValidate={forceValidate}
+								onDropdownOpen={() => {
+									// @ts-expect-error TS(2345): Argument of type '{ [x: string]: string | number |... Remove this comment to see the full error message
+									trackCheckoutDropdownClicked({
+										dropdownType:
+											DROPDOWN_TYPES.PAYMENT_FIELD,
+										[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
+											supportedPaymentMethods?.length,
+										[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
+											selectedPaymentMethod,
+									});
+								}}
+							/>
+						</ContainerItem>
+					</Container>
+				);
+			},
+		);
 	}
 
 	const onPaymentMethodSelected = (
@@ -297,28 +305,30 @@ const MultiPaymentMethodSelection = ({
 		index: number,
 		paymentMethod: any,
 	) => {
-		onChange(paymentMethod);
+		if (selectedPaymentMethod !== paymentMethod) {
+			onChange(paymentMethod);
 
-		// Handle collapsing of card fields when user selects a different payment method
-		const isPaymentMethodAfterCard =
-			availablePaymentMethods?.findIndex(
-				(method: any) => method?.value === PAYMENT_METHOD.CARD,
-			) < index;
+			// Handle collapsing of card fields when user selects a different payment method
+			const isPaymentMethodAfterCard =
+				availablePaymentMethods?.findIndex(
+					(method: any) => method?.value === PAYMENT_METHOD.CARD,
+				) < index;
 
-		if (
-			isPaymentMethodAfterCard &&
-			!PlatformUtils.isDesktop() &&
-			selectedPaymentMethod === PAYMENT_METHOD.CARD
-		) {
-			e.currentTarget?.scrollIntoView({
-				behavior: 'smooth',
-				block: 'end',
-			});
-		} else {
-			e.currentTarget?.scrollIntoView({
-				behavior: 'smooth',
-				block: 'start',
-			});
+			if (
+				isPaymentMethodAfterCard &&
+				!PlatformUtils.isDesktop() &&
+				selectedPaymentMethod === PAYMENT_METHOD.CARD
+			) {
+				e.currentTarget?.scrollIntoView({
+					behavior: 'smooth',
+					block: 'end',
+				});
+			} else {
+				e.currentTarget?.scrollIntoView({
+					behavior: 'smooth',
+					block: 'start',
+				});
+			}
 		}
 	};
 
@@ -444,9 +454,7 @@ const MultiPaymentMethodSelection = ({
 												{renderCardDetails()}
 											</div>
 										</Conditional>
-										{/* @ts-expect-error TS(7005): Variable 'customFieldsSection' implicitly has an '... Remove this comment to see the full error message */}
 										<Conditional if={customFieldsSection}>
-											{/* @ts-expect-error TS(7005): Variable 'customFieldsSection' implicitly has an '... Remove this comment to see the full error message */}
 											{customFieldsSection}
 										</Conditional>
 									</div>

@@ -26,7 +26,15 @@ export const FormElementWrapper = styled.div<{
 	}
 `;
 
-export const FieldRowWrapper = styled.div<{ $errored?: boolean }>`
+export const FormElementWrapperWithCustomWidth = styled(FormElementWrapper)<{
+	$customWidth: string | null;
+}>`
+	width: ${({ $customWidth }) => $customWidth ?? '100%'};
+`;
+
+export const FieldRowWrapper = styled.div<{
+	$errored?: boolean;
+}>`
 	display: flex;
 	margin-top: 3.2rem;
 	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
@@ -43,6 +51,13 @@ export const FieldRowWrapper = styled.div<{ $errored?: boolean }>`
 			margin-top: ${({ $errored }) => ($errored ? '4.4rem' : '2.4rem')};
 		}
 	}
+`;
+
+export const FieldRowWrapperColumnLayout = styled(FieldRowWrapper)<{
+	$errored?: boolean;
+}>`
+	flex-direction: column;
+	gap: ${({ $errored }) => ($errored ? '5.2rem' : '3.2rem')};
 `;
 
 export const FieldWrapper = styled.div<{

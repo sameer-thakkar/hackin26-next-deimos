@@ -36,7 +36,11 @@ import {
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { getFirstLastName } from 'Utils/stringUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	TRIGGERED_BY,
+} from 'Constants/analytics';
 import {
 	FINGERPRINT_PUBLIC_API_KEY,
 	HSID_COOKIE_NAME,
@@ -119,12 +123,17 @@ export const trackButtonClick = ({ buttonText, intent }: any) => {
 	});
 };
 
-export const trackCheckoutFieldAdded = ({ fieldName, fieldValue }: any) => {
+export const trackCheckoutFieldAdded = ({
+	fieldName,
+	fieldValue,
+	triggeredBy = TRIGGERED_BY.USER,
+}: any) => {
 	if (!fieldValue?.trim()?.length) return;
 	trackEvent({
 		eventName: 'Checkout Customer Field Added',
 		[ANALYTICS_PROPERTIES.FIELD_NAME]: fieldName,
 		[ANALYTICS_PROPERTIES.FIELD_VALUE]: fieldValue,
+		[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
 	});
 };
 
@@ -142,11 +151,18 @@ export const trackCheckoutDropdownClicked = ({
 	});
 };
 
-export const trackPaymentFieldAdded = ({ fieldName, paymentType }: any) => {
+export const trackPaymentFieldAdded = ({
+	fieldName,
+	paymentType,
+	paymentGateway,
+	paymentGatewayType,
+}: any) => {
 	trackEvent({
 		eventName: 'Payment Field Added',
 		[ANALYTICS_PROPERTIES.FIELD_NAME]: fieldName,
 		[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: paymentType,
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
 	});
 };
 
