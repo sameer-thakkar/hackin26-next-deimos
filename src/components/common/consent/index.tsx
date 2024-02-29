@@ -16,10 +16,15 @@ import { notify } from 'Components/common/notify';
 import useABTesting from 'Hooks/useABTesting';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { getHost } from 'Utils/stateUtils';
+import { getHost, getUserCountryCode } from 'Utils/stateUtils';
 import { getNakedDomain } from 'Utils/urlUtils';
 
-import { COOKIE, TIME } from 'Constants/constants';
+import {
+	COOKIE,
+	DEVICE_TYPE,
+	GDPR_COUNTRY_CODES,
+	TIME,
+} from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import {
@@ -57,6 +62,14 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 	const { pathname } = useRouter();
 	const isPrivacyPage = pathname.includes('privacy-policy');
 	const isMobile = !PlatformUtils.isDesktop();
+
+	const { isGDPRApplicable } = useSelector(state => {
+		const countryCode = getUserCountryCode(state);
+		const isGDPRApplicable =
+			!countryCode || GDPR_COUNTRY_CODES.includes(countryCode);
+
+		return { isGDPRApplicable };
+	});
 
 	const variant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.CONSENT_BANNER_EXPERIMENT,
@@ -148,20 +161,12 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		if (typeof cookieState === 'undefined') {
 			setVisibility(true);
 		}
-		if (cookieState === 'granted') {
-			onConsentUpdate({ state: 'granted', actor: 'Logic' });
-		}
-		if (cookieState === 'denied') {
-			onConsentUpdate({ state: 'denied', actor: 'Logic' });
-		}
 	}, [isPrivacyPage]);
 
-	if (variant === VARIANTS.CONTROL)
-		return (
-			<Conditional if={shouldShowCookieBanner}>
-				<CookieBanner hideCookieBanner={hideCookieBanner} />
-			</Conditional>
-		);
+	if (!variant || !isGDPRApplicable) return null;
+
+	if (variant === VARIANTS.CONTROL && shouldShowCookieBanner)
+		return <CookieBanner hideCookieBanner={hideCookieBanner} />;
 
 	const onShowModal = () => {
 		setShowModal(true);
