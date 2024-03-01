@@ -130,7 +130,14 @@ const hydrateNonComboApplicationState =
 		dispatch(setBookingId({ id, json }));
 
 		return Promise.all([
-			dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
+			dispatch(
+				fetchProduct({
+					id,
+					lang,
+					clientCurrencyCode,
+					message: `non combo application state - server - ${piid} ${bookingId}`,
+				}),
+			),
 			dispatch(fetchCities()),
 			dispatch(
 				fetchCalendarInventories({
@@ -254,7 +261,14 @@ const hydrateComboApplicationState =
 			),
 		);
 		return Promise.all([
-			dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
+			dispatch(
+				fetchProduct({
+					id,
+					lang,
+					clientCurrencyCode,
+					message: `combo application state - server - ${piid} ${bookingId}`,
+				}),
+			),
 			dispatch(fetchCities()),
 			...calendarPromises,
 		])

@@ -108,7 +108,13 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 	onMountDispatch(id: string | number, lang: string) {
 		dispatch(changePage(PAGE_TYPE.REVIEW));
-		dispatch(fetchProduct({ id, lang }));
+		dispatch(
+			fetchProduct({
+				id,
+				lang,
+				message: `reviews page - client - ${window?.location?.href}`,
+			}),
+		);
 		dispatch(fetchCalendarInventories({ id }));
 		dispatch(fetchReviewsByTgid({ tgId: id.toString(), limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
@@ -203,7 +209,13 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 const fetchData = ({ store, params }: any) =>
 	Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.REVIEW)),
-		store.dispatch(fetchProduct({ id: params.id, lang: params.lang })),
+		store.dispatch(
+			fetchProduct({
+				id: params.id,
+				lang: params.lang,
+				message: `reviews page - server`,
+			}),
+		),
 		store.dispatch(
 			fetchReviewsByTgid({
 				tgId: params.id,

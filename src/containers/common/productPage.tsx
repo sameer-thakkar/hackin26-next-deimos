@@ -93,7 +93,12 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			resetBookingStore,
 		} = this.props;
 		changePage(PAGE_TYPE.EXPERIENCE);
-		fetchProduct({ id, lang, secondaryCity });
+		fetchProduct({
+			id,
+			lang,
+			secondaryCity,
+			message: `product page - client - ${window?.location?.href}`,
+		});
 		fetchTravelerMediaByTgid({ tgId: id ?? '' });
 		fetchCalendarInventories({ id, shouldFetchLivePrice: true });
 		fetchSimilarProducts({ id, lang });
@@ -184,6 +189,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 				lang,
 				secondaryCity,
 				isTranslationRequest: lang === 'en',
+				message: `product page - machine translation - client - ${window?.location?.href}`,
 			}),
 		]);
 		if (localizedStrings) {

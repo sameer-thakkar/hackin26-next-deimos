@@ -367,7 +367,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
 	if (isServer) {
 		await Promise.all([
-			store.dispatch(fetchProduct({ id, lang, req })),
+			store.dispatch(
+				fetchProduct({
+					id,
+					lang,
+					req,
+					message: `book page - server - ${currentUrl}`,
+				}),
+			),
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
 			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
@@ -528,7 +535,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	if (!isServer && !product) {
-		await store.dispatch(fetchProduct({ id, lang, req }));
+		await store.dispatch(
+			fetchProduct({
+				id,
+				lang,
+				req,
+				message: `book page - client - ${currentUrl}`,
+			}),
+		);
 		product = getProduct(store.getState(), id);
 	}
 

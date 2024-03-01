@@ -230,7 +230,11 @@ const UpsellProductCardWrapper = ({
 	useEffect(() => {
 		if (isCardSelected && !comboProductDetails && comboTourGroupId) {
 			dispatch(
-				fetchProduct({ id: comboTourGroupId, lang: lang ?? 'en' }),
+				fetchProduct({
+					id: comboTourGroupId,
+					lang: lang ?? 'en',
+					message: `combo upsell - client - ${window?.location?.href}`,
+				}),
 			);
 		}
 	}, [

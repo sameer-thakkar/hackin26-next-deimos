@@ -271,6 +271,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				lang,
 				req,
 				secondaryCity: isSecondaryCity ? cityParam : '',
+				message: `product page - server - ${url}`,
 			}),
 		),
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message

@@ -327,7 +327,13 @@ const ProductScreenBottomDrawer = ({
 
 	useEffect(() => {
 		if (!product && id) {
-			dispatch(fetchProduct({ id, lang: lang ?? 'en' }));
+			dispatch(
+				fetchProduct({
+					id,
+					lang: lang ?? 'en',
+					message: `combo upsell drawer - client - ${window?.location?.href}`,
+				}),
+			);
 		}
 	}, [id, lang, product, dispatch]);
 

@@ -94,7 +94,12 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
 	onMountDispatch(id: any, stage: any, currentCity: any) {
 		dispatch(changePage(PAGE_TYPE.BOOKING));
-		dispatch(fetchProduct({ id }));
+		dispatch(
+			fetchProduct({
+				id,
+				message: `checkout page - client - ${window?.location?.href}`,
+			}),
+		);
 		dispatch(
 			fetchProductList({
 				cityCode: currentCity?.cityCode,

@@ -1,3 +1,5 @@
+import { sendLog } from 'Server/logger';
+
 import { notify } from 'Components/common/notify';
 
 import {
@@ -57,6 +59,7 @@ export const fetchProduct =
 		clientCurrencyCode,
 		secondaryCity,
 		isTranslationRequest = false,
+		message,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const fetchCollectionSVGParam = 'fetch-collection-svg=false';
@@ -85,6 +88,13 @@ export const fetchProduct =
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v6/tour-groups/${id}?${queryString}`;
+
+		if (!id) {
+			sendLog({
+				level: 'ERROR',
+				message: `fetchProduct called without id - ${message}`,
+			});
+		}
 
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
