@@ -224,6 +224,7 @@ export const FR = {
 		BASIC_DESCRIPTION:
 			'Nous utilisons des cookies et des technologies similaires à de nombreuses fins, notamment pour améliorer votre expérience sur notre site et pour les publicités.',
 		MANAGE_PREFERENCES: 'Gérer les préférences',
+		PREFERNCES_SAVED: 'Vos préférences ont été sauvegardées.',
 		ACCEPT: 'Ok',
 		ALLOW_ALL: 'Autoriser tout',
 		DENY_ALL: 'Refuser tout',
