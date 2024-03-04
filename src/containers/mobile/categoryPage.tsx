@@ -565,6 +565,7 @@ const CategoryPageElements = ({
 	const isNoIndex = doesUrlContainsSortingParams
 		? true
 		: helmetFunctions?.isNoIndex;
+	const shouldShowCollections = collectionIds?.length >= 3;
 
 	return (
 		<>
@@ -609,6 +610,103 @@ const CategoryPageElements = ({
 					</LH1>
 					<ChevronDownSvg />
 				</CategoryNameContainer>
+
+				<Conditional
+					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
+				>
+					<SubCategoryCarousel
+						lang={lang}
+						cityCode={cityCode}
+						selectedCategoryId={Number(categoryId)}
+						subCategoryCarousel
+						isSubCategoryPage={isSubCategoryPage}
+						subCategoryId={subCategoryId}
+					/>
+				</Conditional>
+
+				<Conditional if={shouldShowCollections}>
+					<TopAttractionsWrapper>
+						<LH2 className='top-attractions-heading'>
+							{strings.POPULAR_THINGS_TO_DO}
+						</LH2>
+						<TopAttractionCarousel
+							lang={lang}
+							cityCode={cityCode}
+							categoryId={categoryId}
+							subCategoryId={subCategoryId}
+							isCategoryPage
+						/>
+					</TopAttractionsWrapper>
+				</Conditional>
+
+				<Conditional
+					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
+				>
+					<LH2 className='top-experiences-heading'>
+						{cityDisplayName
+							? strings.formatString(
+									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									cityDisplayName,
+							  )
+							: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+					</LH2>
+				</Conditional>
+				<ResultsDataAndCityName>
+					<LSpan className='city-name'>{regionName}</LSpan>
+
+					<Conditional if={!isLoading}>
+						<LSpan className='numbers-info'>
+							{totalItems > 1
+								? strings.formatString(
+										strings.CATEGORY_PAGE
+											.NUMBERS_OF_EXPERIENCES,
+										totalItems || 0,
+								  )
+								: strings.formatString(
+										strings.CATEGORY_PAGE
+											.NUMBERS_OF_EXPERIENCE,
+										totalItems || 0,
+								  )}
+						</LSpan>
+					</Conditional>
+				</ResultsDataAndCityName>
+
+				<div className='feed-container'>
+					{!doesCategoryHaveProducts && !isLoading ? (
+						<ProductsNotFoundContainer>
+							<NotfoundSvg />
+							<LP className={'no-results-text'}>
+								{strings.CATEGORY_PAGE.NO_RESULTS_FOUND}
+							</LP>
+						</ProductsNotFoundContainer>
+					) : (
+						<>
+							<ProductCardGrid
+								location={location}
+								productIds={productIds}
+								pageSortingParams={pageSortingParams}
+								nextOffset={nextOffset}
+								isLoading={isLoading}
+								nextPageUrl={nextPageUrl}
+								showCityName={false}
+								cityCode={cityCode}
+								categoryId={categoryId}
+								showShowMore={!!nextOffset}
+								showMoreClickCallback={onFetchProductList}
+								totalItems={totalItems}
+								setPageSortingParams={setPageSortingParams}
+								isMobile
+								isFilterPage
+								eagerLoadFirstImage
+								productIdentifier={createSanitisedIdentifer(
+									`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${entityDetails.id}`,
+								)}
+							/>
+							<Divider />
+						</>
+					)}
+				</div>
+
 				<LazyComponent>
 					<PopUpSlide
 						visible={isCategoryModalOpen}
@@ -645,105 +743,6 @@ const CategoryPageElements = ({
 						</CategoryModalContent>
 					</PopUpSlide>
 				</LazyComponent>
-
-				<Conditional
-					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
-				>
-					<LazyComponent>
-						<SubCategoryCarousel
-							lang={lang}
-							cityCode={cityCode}
-							selectedCategoryId={Number(categoryId)}
-							subCategoryCarousel
-							isSubCategoryPage={isSubCategoryPage}
-							subCategoryId={subCategoryId}
-						/>
-					</LazyComponent>
-				</Conditional>
-
-				<Conditional if={collectionIds?.length >= 3}>
-					<LazyComponent>
-						<TopAttractionsWrapper>
-							<LH2 className='top-attractions-heading'>
-								{strings.POPULAR_THINGS_TO_DO}
-							</LH2>
-							<TopAttractionCarousel
-								lang={lang}
-								cityCode={cityCode}
-								categoryId={categoryId}
-								subCategoryId={subCategoryId}
-								isCategoryPage
-							/>
-						</TopAttractionsWrapper>
-					</LazyComponent>
-				</Conditional>
-
-				<Conditional
-					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
-				>
-					<LH2 className='top-experiences-heading'>
-						{cityDisplayName
-							? strings.formatString(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									cityDisplayName,
-							  )
-							: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-					</LH2>
-				</Conditional>
-				<ResultsDataAndCityName>
-					<LSpan className='city-name'>{regionName}</LSpan>
-
-					<Conditional if={!isLoading}>
-						<LSpan className='numbers-info'>
-							{totalItems > 1
-								? strings.formatString(
-										strings.CATEGORY_PAGE
-											.NUMBERS_OF_EXPERIENCES,
-										totalItems || 0,
-								  )
-								: strings.formatString(
-										strings.CATEGORY_PAGE
-											.NUMBERS_OF_EXPERIENCE,
-										totalItems || 0,
-								  )}
-						</LSpan>
-					</Conditional>
-				</ResultsDataAndCityName>
-				<div className='feed-container'>
-					{!doesCategoryHaveProducts && !isLoading ? (
-						<ProductsNotFoundContainer>
-							<NotfoundSvg />
-							<LP className={'no-results-text'}>
-								{strings.CATEGORY_PAGE.NO_RESULTS_FOUND}
-							</LP>
-						</ProductsNotFoundContainer>
-					) : (
-						<>
-							<ProductCardGrid
-								location={location}
-								productIds={productIds}
-								pageSortingParams={pageSortingParams}
-								nextOffset={nextOffset}
-								isLoading={isLoading}
-								nextPageUrl={nextPageUrl}
-								showCityName={false}
-								cityCode={cityCode}
-								categoryId={categoryId}
-								showShowMore={!!nextOffset}
-								showMoreClickCallback={onFetchProductList}
-								totalItems={totalItems}
-								setPageSortingParams={setPageSortingParams}
-								isMobile
-								isFilterPage
-								eagerLoadFirstImage
-								productIdentifier={createSanitisedIdentifer(
-									`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${entityDetails.id}`,
-								)}
-							/>
-							<Divider />
-						</>
-					)}
-				</div>
 
 				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
 					<LazyComponent>
