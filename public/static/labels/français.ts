@@ -1811,6 +1811,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			END_TIME: 'Fin',
 			VALID_UNTIL: `Valable jusqu'au`,
 			LOCATION_REACH_HERE: 'Adresse',
+			PICKUP_LOCATION: 'point de rencontre',
 			DIRECTIONS: `Comment s'y rendre`,
 			LOCAL_PARTNER_DETAILS: 'Coordonnées du partenaire local',
 			PARTNER_REF_NUMBER: 'Numéro de référence du partenaire',

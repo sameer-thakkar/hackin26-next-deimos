@@ -1790,6 +1790,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			END_TIME: 'Horário de encerramento',
 			VALID_UNTIL: 'Válido até',
 			LOCATION_REACH_HERE: 'Ponto de encontro',
+			PICKUP_LOCATION: 'Local de retirada',
 			DIRECTIONS: 'Direções para ochegar',
 			LOCAL_PARTNER_DETAILS: 'Dados do representante local',
 			PARTNER_REF_NUMBER: 'Código do representante',

@@ -1649,6 +1649,7 @@ export const PL = {
 			END_TIME: 'Godzina zakończenia',
 			VALID_UNTIL: 'Ważne do',
 			LOCATION_REACH_HERE: 'Miejsce (udaj się tam)',
+			PICKUP_LOCATION: 'Miejsce spotkania',
 			DIRECTIONS: 'Wskazówki dojazdu',
 			LOCAL_PARTNER_DETAILS: 'Dane lokalnego partnera',
 			PARTNER_REF_NUMBER: 'Numer referencyjny partnera',

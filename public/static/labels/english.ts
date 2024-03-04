@@ -1893,6 +1893,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			END_TIME: 'End time',
 			VALID_UNTIL: 'Valid until',
 			LOCATION_REACH_HERE: 'Location (Reach here)',
+			PICKUP_LOCATION: 'Pickup Location',
 			DIRECTIONS: 'Directions',
 			LOCAL_PARTNER_DETAILS: 'Local partner details',
 			PARTNER_REF_NUMBER: 'Partner ref number',

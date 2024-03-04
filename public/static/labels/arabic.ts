@@ -1715,6 +1715,7 @@ export const AR = {
 			END_TIME: 'وقت الانتهاء',
 			VALID_UNTIL: 'صالح حتى',
 			LOCATION_REACH_HERE: 'الموقع (الوصول هنا)',
+			PICKUP_LOCATION: 'موقع الالتقاء',
 			DIRECTIONS: 'الاتجاهات',
 			LOCAL_PARTNER_DETAILS: 'بيانات المندوب المحلي',
 			PARTNER_REF_NUMBER: 'رقم المرجع للمندوب',

@@ -6,6 +6,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { strings } from 'Constants/strings';
 
+import { TVoucherGridDetailProps } from '../vouchers/voucher/interface';
+
 import {
 	LineDivider,
 	SpanFourResponsiveContainer,
@@ -20,6 +22,7 @@ export default function VoucherGridDetails({
 	customerName,
 	paxString,
 	paxPrice,
+	pickupLocation,
 	meetingPointAddress,
 	meetingPointLongitude,
 	meetingPointLatitude,
@@ -33,13 +36,11 @@ export default function VoucherGridDetails({
 	vendorName,
 	vendorContactInfo,
 	isOpenDated,
-}: any) {
-	const partnerReferenceNumberList =
-		partnerReferenceNumber &&
-		partnerReferenceNumber.replace(/, /g, ' ').split(',');
-	const vendorContactInfoList = vendorContactInfo
-		? vendorContactInfo.split(',')
-		: false;
+}: Readonly<TVoucherGridDetailProps>) {
+	const partnerReferenceNumberList = partnerReferenceNumber
+		?.replace(/, /g, ' ')
+		?.split(',');
+	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
 
 	return (
 		<VoucherGridContainer>
@@ -115,17 +116,21 @@ export default function VoucherGridDetails({
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
-			<Conditional if={meetingPointAddress}>
+			<Conditional if={meetingPointAddress || pickupLocation}>
 				<>
 					<LineDivider />
-
 					<SpanFourResponsiveContainer>
-						<LH4>{strings.VOUCHER.GRID.LOCATION_REACH_HERE}</LH4>
+						<LH4>
+							{pickupLocation
+								? strings.VOUCHER.GRID.PICKUP_LOCATION
+								: strings.VOUCHER.GRID.LOCATION_REACH_HERE}
+						</LH4>
 						<p className='voucher-grid-paragraph'>
-							{meetingPointAddress}
+							{pickupLocation ?? meetingPointAddress}
 						</p>
-
-						<Conditional if={meetingPointLatitude}>
+						<Conditional
+							if={meetingPointLatitude && !pickupLocation}
+						>
 							<VoucherGridLink
 								href={`https://www.google.com/maps/search/?api=1&query=${meetingPointLatitude},${meetingPointLongitude}`}
 								target='_blank'

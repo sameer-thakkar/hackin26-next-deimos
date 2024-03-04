@@ -114,6 +114,23 @@ export enum ETourType {
 	TRANSFER = 'TRANSFER ',
 }
 
+export enum EAdditionalVoucherFields {
+	PICKUP_LOCATION = 'PICKUP_LOCATION',
+}
+
+export enum EAdditionalVoucherFieldTypes {
+	TEXT = 'TEXT',
+	URL = 'URL',
+}
+
+export interface IAdditionalVoucherField {
+	heading: string;
+	value: string | number;
+	url?: string;
+	additionalVoucherFieldName: EAdditionalVoucherFields;
+	additionalVoucherFieldType: EAdditionalVoucherFieldTypes;
+}
+
 export interface TVoucherData {
 	bookingDetails: {
 		extraInformationHtml: string;
@@ -154,10 +171,31 @@ export interface TVoucherData {
 			paxString: string;
 			paxPrice: number;
 		};
+		pickupLocation?: string;
 		bookingCurrencyCode: string;
 		language: TLanguage;
 	};
 	isDummy: boolean;
 	pages?: number;
 	currentPage?: number;
+}
+
+export interface TVoucherGridDetailProps {
+	customerName: string;
+	meetingPointAddress?: any;
+	meetingPointLatitude?: any;
+	meetingPointLongitude?: any;
+	tourDuration?: string;
+	tourStartTime?: string;
+	tourEndTime?: string;
+	partnerReferenceNumber: string;
+	validity: string;
+	pickupLocation?: string;
+	tourDate?: string;
+	seatmapDetails: string | null;
+	vendorName: string;
+	isOpenDated: boolean;
+	paxString?: string;
+	paxPrice: string | null;
+	vendorContactInfo: string;
 }

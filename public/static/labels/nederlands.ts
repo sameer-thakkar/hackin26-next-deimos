@@ -1771,6 +1771,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			END_TIME: 'Eindtijd',
 			VALID_UNTIL: 'Geldig tot',
 			LOCATION_REACH_HERE: 'Locatie (Hier bekijken)',
+			PICKUP_LOCATION: 'Ophaallocatie',
 			DIRECTIONS: 'Routebeschrijving',
 			LOCAL_PARTNER_DETAILS: 'Lokale partner details',
 			PARTNER_REF_NUMBER: 'Partner referentie nummer',

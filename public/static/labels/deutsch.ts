@@ -1786,6 +1786,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			END_TIME: 'Ende',
 			VALID_UNTIL: 'Gültigkeitsende',
 			LOCATION_REACH_HERE: 'Standort (bitte hier erscheinen)',
+			PICKUP_LOCATION: 'Abholort',
 			DIRECTIONS: 'Wegbeschreibung',
 			LOCAL_PARTNER_DETAILS: 'Lokaler Partner',
 			PARTNER_REF_NUMBER: 'Partnerreferenznummer',

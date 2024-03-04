@@ -1826,6 +1826,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			END_TIME: 'Fin',
 			VALID_UNTIL: 'Válido hasta',
 			LOCATION_REACH_HERE: 'Preséntate en',
+			PICKUP_LOCATION: 'Punto de encuentro',
 			DIRECTIONS: 'Directions',
 			LOCAL_PARTNER_DETAILS: 'Socio local - Nombre y contacto',
 			PARTNER_REF_NUMBER: 'Socio local - Núm. de referencia',

@@ -1208,6 +1208,7 @@ export const KO = {
 			END_TIME: '만료 시간',
 			VALID_UNTIL: '유효기간',
 			LOCATION_REACH_HERE: '위치(집결 장소)',
+			PICKUP_LOCATION: '픽업 장소',
 			DIRECTIONS: '방향',
 			LOCAL_PARTNER_DETAILS: '현지 파트너 세부 정보',
 			PARTNER_REF_NUMBER: '파트너 연락처',

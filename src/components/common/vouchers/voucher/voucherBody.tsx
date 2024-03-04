@@ -30,6 +30,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import {
+	EAdditionalVoucherFields,
 	ETourType,
 	TicketRedemptionMethods,
 	TicketVisibilityOverride,
@@ -103,6 +104,7 @@ const VoucherBody = ({
 		paxIndividualDetails,
 		bookingCurrencyCode,
 		language,
+		pickupLocation,
 	} = bookingDetails;
 
 	const escortedEntry =
@@ -260,6 +262,7 @@ const VoucherBody = ({
 				<LH2>{strings.VOUCHER.BOOKING_DETAILS}</LH2>
 				<VoucherGridDetails
 					customerName={customerName}
+					pickupLocation={pickupLocation}
 					meetingPointAddress={meetingPointAddress}
 					meetingPointLongitude={meetingPointLongitude}
 					meetingPointLatitude={meetingPointLatitude}

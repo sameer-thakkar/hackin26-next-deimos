@@ -1792,6 +1792,7 @@ export const IT = {
 			END_TIME: 'Orario della fine',
 			VALID_UNTIL: 'Valido fino alla data',
 			LOCATION_REACH_HERE: 'Indirizzo (da raggiungere)',
+			PICKUP_LOCATION: "Punto d'incontro",
 			DIRECTIONS: 'Direzioni stradali',
 			LOCAL_PARTNER_DETAILS: 'Dettagli del partner locale',
 			PARTNER_REF_NUMBER: 'Numero di riferimento del partner',
