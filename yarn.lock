@@ -2019,10 +2019,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.38.6":
-  version "1.38.6"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.38.6/05b69a9306f80acb7e25786a14595be67cc154de#05b69a9306f80acb7e25786a14595be67cc154de"
-  integrity sha512-nKvfnKZFxoHWAr3kntRCwNyoruzJOvrd+BFNyvf3kQd46wDsg46Z4k9WBPu06ftniyMH9B1qmjPRnsgjnAY2pw==
+"@headout/aqua@1.38.8":
+  version "1.38.8"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.38.8/e8c7f862cdc097649af71dd7f788c9d3136389ef#e8c7f862cdc097649af71dd7f788c9d3136389ef"
+  integrity sha512-IsqpySS4RMdsa5MSUb1cNSDiA21WyAUE5I+9Pfo8m0iW3cYM4urtk4LVvOA5rG7ub/dS0tZ4ofLckaktGAmt7A==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
