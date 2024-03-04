@@ -159,7 +159,7 @@ interface Props {
 
 const PINNED_IMAGE = {
 	WIDTH: 384,
-	HEIGHT: 256,
+	HEIGHT: 240,
 };
 
 const PinnedCardComponent = (props: Props) => {

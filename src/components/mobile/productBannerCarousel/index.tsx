@@ -43,7 +43,7 @@ const CarouselContainer = styled.div`
 	overflow: hidden;
 	position: relative;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
-	height: 272px;
+	aspect-ratio: 16/10;
 
 	.carousel-image > img {
 		height: 100% !important;
@@ -105,6 +105,7 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 	const renderBannerImages = useCallback(
 		(item: ImageUpload, index: number) => {
 			const showPlayButton = !!videoUrl && currentPaginationIndex === 0;
+
 			return (
 				<div key={item.alt + index} className='carousel-image'>
 					<Image

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -75,7 +75,11 @@ export const SwipeContainer = styled.div<{ $activeSection: string }>`
 export const CarouselImage = styled.div<{ $activeSection: string }>`
 	width: 100%;
 	${({ $activeSection }) =>
-		$activeSection === 'reviews' ? 'height: 36vh;' : 'height: 23.4375rem'};
+		$activeSection === 'reviews'
+			? 'height: 36vh;'
+			: css`
+					aspect-ratio: 16/10;
+			  `};
 
 	flex-shrink: 0;
 	z-index: 2;
