@@ -41,7 +41,6 @@ import {
 import {
 	areAllBroadwaySectionsSoldOut,
 	bookingFlowPush,
-	getBookingFlowUrl,
 	getDefaultPaxType,
 	getValidBroadwayPax,
 	saveBroadwaySoldOutSectionSession,
@@ -1361,13 +1360,23 @@ const BroadwaySelectPage = ({
 					/>
 				);
 			setDisplayModal(false);
-			const nextUrl = getBookingFlowUrl({
+			const people = getValidBroadwayPax(
+				pricing,
+				selectedDate,
+				selectedTime,
+				selectionMap,
+			);
+			bookingFlowPush({
 				id,
 				lang,
 				stage: BOOKING_FLOW_STAGE.SELECT,
 				subStage: BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery(people),
 			});
-			router.push(nextUrl);
 			return;
 		}
 		return isDesktop ? (

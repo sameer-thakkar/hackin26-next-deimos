@@ -232,7 +232,7 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 		pricing,
 		selectedDate,
 		selectedTime,
-		getPaxFromUrl(window.location),
+		selectionMap,
 	);
 
 	const getVariantPrice = () => {
