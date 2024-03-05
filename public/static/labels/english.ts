@@ -357,7 +357,7 @@ export const EN = {
 			'We use cookies and similar technologies for many purposes, including to improve your experience on our site and for ads.',
 		MANAGE_PREFERENCES: 'Manage preferences',
 		COOKIES: 'Cookies:',
-		ACCEPT: 'Ok',
+		ACCEPT: 'Okay',
 		PREFERNCES_SAVED: 'Your preferences have been saved',
 		ALLOW_ALL: 'Allow all',
 		DENY_ALL: 'Deny all',

@@ -163,11 +163,6 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		}
 	}, [isPrivacyPage]);
 
-	if (!variant || !isGDPRApplicable) return null;
-
-	if (variant === VARIANTS.CONTROL && shouldShowCookieBanner)
-		return <CookieBanner hideCookieBanner={hideCookieBanner} />;
-
 	const onShowModal = () => {
 		setShowModal(true);
 	};
@@ -175,6 +170,11 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 	const onHideModal = () => {
 		setShowModal(false);
 	};
+
+	if (!variant || !isGDPRApplicable) return null;
+
+	if (variant === VARIANTS.CONTROL && shouldShowCookieBanner)
+		return <CookieBanner hideCookieBanner={hideCookieBanner} />;
 
 	if (showModal) {
 		return (
