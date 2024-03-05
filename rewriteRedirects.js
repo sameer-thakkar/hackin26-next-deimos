@@ -344,16 +344,6 @@ const redirects = [
 		permanent: true,
 	},
 	{
-		source: '/attractions/:slug*/',
-		destination: '/places-to-visit/:slug*',
-		permanent: true,
-	},
-	{
-		source: '/:lang/attractions/:slug*/',
-		destination: '/:lang/places-to-visit/:slug*',
-		permanent: true,
-	},
-	{
 		source: '/places-to-visit',
 		destination: '/cities',
 		permanent: true,

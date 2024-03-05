@@ -125,6 +125,21 @@ app.prepare().then(() => {
 		return res.send(await registry.metrics());
 	});
 
+	server.get('/:lang?/attractions/*', (req, res, next) => {
+		const { params, headers } = req;
+		const path = params?.[0];
+
+		if (path && !path.includes('-e-')) {
+			const host = headers.host;
+			const protocol = req.secure ? 'https://' : 'http://';
+			const langParam = params?.lang ? `${params.lang}/` : '';
+			const redirectUrl = `${protocol}${host}/${langParam}places-to-visit/${path}`;
+			res.redirect(301, redirectUrl);
+		} else {
+			next();
+		}
+	});
+
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/:lang/*', (req, res, next) => {
 		const lang = req?.params?.lang;
