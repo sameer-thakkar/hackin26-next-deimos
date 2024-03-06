@@ -52,7 +52,8 @@ const BiLinkPopup = ({
 		checkRouteMatch('/manage-booking', location) ||
 		checkRouteMatch('/profile', location) ||
 		checkRouteMatch('/search', location) ||
-		checkRouteMatch('/apps', location)
+		checkRouteMatch('/apps', location) ||
+		checkRouteMatch('/choose-alternative', location)
 	);
 
 	useEffect(() => {
