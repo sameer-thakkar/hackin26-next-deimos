@@ -1938,4 +1938,132 @@ export const PL = {
 		DIFFERENT_SLOT: 'Please select a different slot.',
 		CTA: 'Book another slot',
 	},
+	CTP_CFP_RECENTLY_CHECKED: 'Ostatnio oglądane:',
+	LAST_ENTRY: 'ostatni wpis',
+	CLOSED: 'Zamknięte',
+	OPERATING_HOURS: 'Godziny działania',
+	SELECT_SCHEDULE: 'Wybierz harmonogram',
+	OPEN_TODAY: 'Otwarte dzisiaj: {0} - {1}',
+	OPENS_ON: 'Otwarte {0} {1}',
+	PPD_FLEXIBLE_DURATION: 'Odkrywaj w swoim tempie',
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		'Wybierz godzinę wejścia i zostań tak długo, jak chcesz',
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		'Ciesz się lepszymi wrażeniami dzięki wielojęzycznemu przewodnikowi audio',
+	PPD_MEALS_INCLUDED_SUBTEXT:
+		'Delektuj się pysznym posiłkiem w ramach swojej wycieczki',
+	PPD_VIEW_TIMINGS: 'Wyświetl terminy',
+	PPD_OPEN_TODAY: 'Otwarte dzisiaj',
+	PPD_OPENS_TOMORROW: 'Otwarte jutro',
+	PPD_OPENS_ON: 'Otwarte {0}',
+	PPD_CLOSES_AT: 'Zamknięte o {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Odwiedź miejsce w dowolnym momencie przed {0} i nie martw się wybieraniem dokładnej daty',
+	GET_CASHBACK_LONG: 'Otrzymaj {0} cashbacku za rezerwację tej aktywności',
+	GET_CASHBACK_HEADER: 'Otrzymaj {0} cashbacku w postaci punktów Headout',
+	GET_CASHBACK_INFO:
+		'Wykorzystaj je, aby zaoszczędzić więcej przy następnej rezerwacji',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Niektóre części tej strony zostały przetłumaczone automatycznie.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'Treść tej strony jest w oryginalnym języku.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Zobacz oryginalną treść w języku angielskim',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Zobacz treść przetłumaczoną na język {0}',
+	PP_SCROLL_TO_TOP: 'Przewiń do góry',
+	VIEW_ALL_IMAGES: 'Wyświetl wszystkie obrazy',
+	VP_TITLE_TWO_PART_TIME_SLOT: 'Spektakl w dwóch częściach',
+	CP_PAX_RATIO_VALIDATION_TEXT: 'Musisz mieć tutaj co najmniej {0} gości.',
+	COPY: 'Kopiuj',
+	COPIED: 'Skopiowano',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'Wiadomość e-mail zawiera nieprawidłowy znak',
+	PMPCMN_NUMBER_ERROR: 'Dodaj prawidłową wartość liczbową',
+	CONFIRMATION_PAGE_TITLE: 'Headout: strona potwierdzenia',
+	FT_HELP_CENTER: 'Centrum pomocy',
+	FT_CHAT: 'Czatuj z nami',
+	FT_CALL: 'Zadzwoń +13478970100',
+	FT_SUPPORT_MAIL: 'support@headout.com',
+	FT_PRESS_MEDIA: 'Prasa i media',
+	FT_NEWSROOM: 'Aktualności',
+	FT_TRAVEL_BLOG: 'Blog podróżniczy',
+	FT_HUB_SUPPLY: 'Hub | Dostawcy',
+	FT_EXP_PARTNERS: 'Doświadczeni partnerzy',
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Popularne atrakcje na Headout',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Popularne atrakcje na Headout | {0} | str {1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Odkrywaj i rezerwuj najlepsze atrakcje z całego świata na Headout. Od kultowych zabytków po przygody poza utartym szlakiem, od podróżniczych marzeń po najnowsze spektakle w mieście.',
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Popularne miasta na świecie - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Popularne miasta: {0} - Headout - str {1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Sprawdź naszą listę miast, które trzeba odwiedzić - od kultowych zabytków po niezapomniane aktywności, to idealne miejsca na Twoją następną przygodę.',
+	SEAT_SELECTION: 'Wybór miejsca',
+	POPULAR_CURRENCIES: 'Popularne waluty',
+	MORE_CURRENCIES: 'Więcej walut',
+	WHERE_HEADING: 'Dokąd się wybierasz?',
+	PLACES_TO_VISIT: {
+		NAME: 'Miejsca do odwiedzenia',
+		TITLE: 'Miejsca do odwiedzenia: {0}',
+		SLUG: 'miejsca-do-odwiedzenia',
+	},
+	SHOW_TIMINGS: 'TERMINY SPEKTAKLI',
+	PART_ONE: 'Część 1',
+	PART_TWO: 'Część 2',
+	DURATION: 'Czas trwania',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Wybrane miejsca obowiązują na obu częściach spektaklu',
+		PLAY_INFO: 'Ta sztuka jest dwuczęściowym spektaklem.',
+	},
+	SELECT_DATE_TO_PROCEED: 'Wybierz datę, aby kontynuować',
+	SELECT_A_DATE: 'Wybierz datę',
+	OUR_PARTNERS_WORLDWIDE: 'Nasi zaufani partnerzy na całym świecie',
+	CONTINUE: 'Kontynuuj',
+	PICK_ANOTHER_DATE: 'Wybierz inną datę',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Gratulacje, właśnie zaoszczędzono dodatkowe {0}! 🎉',
+			SUB_TEXT:
+				'Cena za tę aktywność spadła. Ciesz się oszczędnościami i dziękujemy za wybranie naszych usług.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'Uwaga! Cena za tę aktywność została zaktualizowana.',
+			SUB_TEXT:
+				'Cena wzrosła o {0}. Czasem zdarza się to z powodu zmian cen w ostatniej chwili dokonanych przez lokalnego partnera. Zapewniamy, że jest to najniższa cena dla wybranego przedziału.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Dynamiczny cennik',
+			DESCRIPTION:
+				'Ceny tej aktywności mogą się zmienić w momencie rezerwacji ze względu na popyt i sezonowość.',
+		},
+	},
+	SENDBIRD: {
+		REVIEW: {
+			HOW_WELL:
+				'W jakim stopniu udało mi się odpowiedzieć na Twoje pytania?',
+			GLAD: 'Cieszę się, że udało mi się Ci pomóc.',
+			SEE_YOU: 'Do zobaczenia wkrótce!',
+			SORRY: 'Przykro mi!',
+			HOW_IMPROVE: 'Chętnie dowiem się, jak mogę się poprawić.',
+			THANK_YOU: 'Dziękujemy za Twoją opinię. Do zobaczenia!',
+		},
+		INTRO: {
+			READY: 'Chcesz zwiedzić Dubaj jak profesjonalista?',
+			COVERED: 'Możesz na mnie liczyć.',
+			FROM_ATTRACTIONS:
+				'Od atrakcji, restauracji i wskazówek od lokalsów,',
+			GOT_DETAILS: 'znam wszystkie szczegóły.',
+			NAVIGATE_DUBAI:
+				'Poruszaj się po Dubaju bez wysiłku ze swoim towarzyszem podróży Fluffym!',
+			KNOW_BUDDY:
+				'Możesz liczyć na swojego wtajemniczonego kumpla od podróży. Proś o sugestie i pomysły, kiedy tylko chcesz.',
+			ASK_THIS: 'NIE MASZ PEWNOŚCI, O CO SPYTAĆ? SPRÓBUJ TEGO',
+		},
+		FLUFFY_LOADING: 'Fluffy się ładuje...',
+		FLUFFY_HEADING: 'Fluffy',
+	},
 };
