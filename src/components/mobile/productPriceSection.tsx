@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -32,6 +33,10 @@ const FinalPriceWrapper = styled.div`
 
   .final-price-value {
     font-size: 1.8rem;
+
+	&.discounted {
+		color: ${colors.OKAY_GREEN_DARK_TONE};
+	}
   }
 
   .discount-percentage {
@@ -51,18 +56,24 @@ const FinalPriceWrapper = styled.div`
 type Props = {
 	currency?: any;
 	listingPrice?: any;
+	isRedesigned: boolean;
 };
 
-const ProductPriceSection = ({ currency, listingPrice }: Props) => {
+const ProductPriceSection = ({
+	currency,
+	listingPrice,
+	isRedesigned,
+}: Props) => {
 	if (!listingPrice) return null;
 
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
+	const isDiscounted = originalPrice > finalPrice;
 
 	return (
-		<div>
+		<div className='product-price-section'>
 			<OriginalPriceText>
 				{`${strings.FROM} `}
-				<Conditional if={originalPrice > finalPrice}>
+				<Conditional if={isDiscounted}>
 					<span className='original-price'>
 						{formatPrice(originalPrice, currency)}
 					</span>
@@ -71,12 +82,17 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 
 			<FinalPriceWrapper>
 				<Conditional if={finalPrice}>
-					<span className='final-price-value'>
+					<span
+						className={classNames({
+							'final-price-value': true,
+							discounted: isDiscounted && isRedesigned,
+						})}
+					>
 						{formatPrice(finalPrice, currency)}
 					</span>
 				</Conditional>
 
-				<Conditional if={bestDiscount >= 3}>
+				<Conditional if={bestDiscount >= 3 && !isRedesigned}>
 					<LSpan className='discount-percentage'>
 						{strings.formatString(
 							strings.SAVE_PERCENT,

@@ -20,6 +20,7 @@ const Wrapper = styled.div`
 	margin-top: 2.4em;
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 1.6rem;
+	background: ${colors.WHITE};
 `;
 
 const Header = styled.div`

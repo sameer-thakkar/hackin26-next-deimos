@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import classNames from 'classnames';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -71,6 +72,7 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -217,28 +219,33 @@ const ProductPageWrapper = styled.div<{
 
 const MainContent = styled.div<{
 	$isMultiLayout?: boolean;
+	$isRedesigned: boolean;
 }>`
 	display: grid;
-	grid-template-columns: ${({ $isMultiLayout }) =>
-			$isMultiLayout ? '79.1rem' : '89.3rem'} auto;
-	grid-template-rows: auto 1fr;
-	${({ $isMultiLayout }) =>
+	${({ $isMultiLayout, $isRedesigned }) =>
 		$isMultiLayout
 			? `
+		grid-template-columns: ${$isRedesigned ? 79.2 : 79.1}rem auto;
 		grid-template-areas:
 			"top top"
 			"details sidebar";
 	`
 			: `
+		grid-template-columns: ${$isRedesigned ? 79.2 : 89.2}rem auto;
 		grid-template-areas:
 			"top sidebar"
 			"details sidebar";
 	`}
+
+	grid-template-rows: auto 1fr;
 	margin-bottom: 4rem;
 `;
 
-const TopWrapper = styled.div`
+const TopWrapper = styled.div<{ $isRedesigned: boolean }>`
 	grid-area: top;
+	display: flex;
+	flex-direction: column;
+	${({ $isRedesigned }) => $isRedesigned && 'margin-top: 1.6rem'}
 `;
 
 const DetailsWrapper = styled.div`
@@ -246,11 +253,22 @@ const DetailsWrapper = styled.div`
 `;
 
 const SideBarWrapper = styled.div<{
+	$isRedesigned: boolean;
 	$isMultiLayout?: boolean;
 }>`
 	grid-area: sidebar;
 	justify-self: flex-end;
-	width: ${({ $isMultiLayout }) => ($isMultiLayout ? '38.4rem' : '28.2rem')};
+
+	${({ $isRedesigned, $isMultiLayout }) =>
+		$isRedesigned
+			? `
+				margin-top: ${$isMultiLayout ? 2.4 : 1.4}rem;
+				width: 38.4rem;
+			`
+			: `
+				width: ${$isMultiLayout ? 38.4 : 28.2}rem;
+				margin-top: -6rem;
+			`}
 `;
 
 export const ProductTitleRatingsWrapper = styled.div<{
@@ -261,13 +279,13 @@ export const ProductTitleRatingsWrapper = styled.div<{
 	margin-bottom: 0.8rem;
 `;
 
-const StickyWrapper = styled.div`
+const StickyWrapper = styled.div<{
+	$isRedesigned: boolean;
+	$isMultiLayout: boolean;
+}>`
 	position: sticky;
 	top: 20.8rem;
-
-	&.offset-top {
-		margin-top: -6rem;
-	}
+	top: ${({ $isRedesigned }) => ($isRedesigned ? 14.2 : 20.8)}rem;
 `;
 
 const SimilarProductsListWrapper = styled.div`
@@ -292,13 +310,21 @@ const VariantListHeading = styled.h2`
 	margin: 4rem 0 3.2rem;
 `;
 
-export const ProductName = styled.h1`
+export const ProductName = styled.h1<{ $isRedesigned: boolean }>`
 	display: flex;
 	align-items: center;
 	margin-top: 0.8rem;
-	width: 75%;
 	color: ${colors.GREY['22']};
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+
+	${({ $isRedesigned }) =>
+		$isRedesigned
+			? `
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	`
+			: `
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+		width: 75%;
+	`}
 `;
 
 class ProductPageElements extends ProductPageBase {
@@ -317,6 +343,7 @@ class ProductPageElements extends ProductPageBase {
 		isSectionNavigatorInitialized: false,
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
+		isRedesignedVariant: false,
 	};
 
 	constructor(props: any) {
@@ -333,6 +360,7 @@ class ProductPageElements extends ProductPageBase {
 			isSectionNavigatorInitialized: false,
 			navigatorSections: [],
 			isStickySectionNavigationObservableInitialized: false,
+			isRedesignedVariant: false,
 		};
 	}
 
@@ -349,6 +377,7 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 
+		this.setExperienceRedesignVariant();
 		this.setMachineTranslateCalloutBannerVisibility();
 
 		this.stickySectionNavigationObserver = new IntersectionObserver(
@@ -369,7 +398,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData, hsid, isBot } = this.props;
+		const { product, inventoryData, hsid } = this.props;
 		const { inventoryData: prevInventoryData, hsid: prevHsid } = prevProps;
 		const { isSwitchedToOriginalLang } = prevState;
 		if (
@@ -380,6 +409,10 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid !== prevHsid && hsid !== HSID_DEFAULT_VALUE) {
+			this.setExperienceRedesignVariant();
+		}
 
 		if (product) {
 			this.preCalculate();
@@ -607,8 +640,11 @@ class ProductPageElements extends ProductPageBase {
 		);
 	};
 
-	getSidebarSection = () => (
-		<StickyWrapper className='offset-top'>
+	getSidebarSection = (useMultiLayout: boolean) => (
+		<StickyWrapper
+			$isRedesigned={this.state.isRedesignedVariant}
+			$isMultiLayout={useMultiLayout}
+		>
 			{this.getSideBarContent()}
 		</StickyWrapper>
 	);
@@ -819,10 +855,13 @@ class ProductPageElements extends ProductPageBase {
 			showStickySectionNavigation,
 			isSectionNavigatorInitialized,
 			navigatorSections,
+			isRedesignedVariant,
 		} = this.state;
+
 		const useMultiLayout =
 			(!!experienceVideo?.url && imageUploads?.length > 1) ||
 			imageUploads.length >= 2;
+
 		const stickySectionNavigatorEventConfig = {
 			eventName:
 				ANALYTICS_EVENTS.EXPERIENCE_PAGE
@@ -840,6 +879,7 @@ class ProductPageElements extends ProductPageBase {
 						sections={navigatorSections}
 						topOffset={206}
 						isVisible={showStickySectionNavigation}
+						isRedesignedVariant={isRedesignedVariant}
 						sectionTabEventConfig={
 							stickySectionNavigatorEventConfig
 						}
@@ -863,26 +903,40 @@ class ProductPageElements extends ProductPageBase {
 						isProductPage
 					/>
 
-					<MainContent $isMultiLayout={useMultiLayout}>
-						<TopWrapper className='top-wrapper'>
-							<ProductTitleRatingsWrapper>
-								<ExperienceCategoryRating
-									primarySubCategory={
-										product.primarySubCategory
-									}
-									reviewsDetails={reviewsDetails}
-									trackWidgetClick={
-										this.trackRatingsWidgetClicks
-									}
-								/>
+					<MainContent
+						$isMultiLayout={useMultiLayout}
+						$isRedesigned={isRedesignedVariant}
+					>
+						<TopWrapper
+							className='top-wrapper'
+							$isRedesigned={isRedesignedVariant}
+						>
+							<Conditional if={!isRedesignedVariant}>
+								<ProductTitleRatingsWrapper className='product-title-ratings'>
+									<ExperienceCategoryRating
+										primarySubCategory={
+											product.primarySubCategory
+										}
+										reviewsDetails={reviewsDetails}
+										isRedesignedVariant={
+											isRedesignedVariant
+										}
+										trackWidgetClick={
+											this.trackRatingsWidgetClicks
+										}
+									/>
 
-								<ProductName data-qa-marker='product-name'>
-									{name}
-									{suffixProductName}
-								</ProductName>
-							</ProductTitleRatingsWrapper>
+									<ProductName
+										data-qa-marker='product-name'
+										$isRedesigned={isRedesignedVariant}
+									>
+										{name}
+										{suffixProductName}
+									</ProductName>
+								</ProductTitleRatingsWrapper>
 
-							<ShortDescriptors descriptors={descriptors} />
+								<ShortDescriptors descriptors={descriptors} />
+							</Conditional>
 
 							<RenderOneOf
 								positionalConditions={[
@@ -891,6 +945,7 @@ class ProductPageElements extends ProductPageBase {
 								]}
 							>
 								<MultiMediaBanner
+									isRedesignedVariant={isRedesignedVariant}
 									productName={name + suffixProductName}
 									imageUploads={imageUploads}
 									reviews={reviews}
@@ -908,15 +963,47 @@ class ProductPageElements extends ProductPageBase {
 										imageUploads && imageUploads[0]
 									}
 									experienceVideo={experienceVideo}
+									isRedesigned={isRedesignedVariant}
 								/>
 							</RenderOneOf>
 						</TopWrapper>
 
 						<DetailsWrapper className='details-wrapper'>
+							<Conditional if={isRedesignedVariant}>
+								<ProductTitleRatingsWrapper className='product-title-ratings'>
+									<ExperienceCategoryRating
+										primarySubCategory={
+											product.primarySubCategory
+										}
+										reviewsDetails={reviewsDetails}
+										isRedesignedVariant={
+											isRedesignedVariant
+										}
+										trackWidgetClick={
+											this.trackRatingsWidgetClicks
+										}
+									/>
+
+									<ProductName
+										data-qa-marker='product-name'
+										$isRedesigned={isRedesignedVariant}
+									>
+										{name}
+										{suffixProductName}
+									</ProductName>
+								</ProductTitleRatingsWrapper>
+
+								<ShortDescriptors
+									descriptors={descriptors}
+									isRedesigned={isRedesignedVariant}
+								/>
+							</Conditional>
+
 							<LongDescriptors
 								product={product}
 								lang={lang}
 								poiInfo={poiInfo}
+								isRedesigned={isRedesignedVariant}
 							/>
 							<Conditional if={isContentTranslating}>
 								<ProductPageContentSkeleton />
@@ -1290,8 +1377,9 @@ class ProductPageElements extends ProductPageBase {
 						<SideBarWrapper
 							className='sidebar-wrapper'
 							$isMultiLayout={useMultiLayout}
+							$isRedesigned={isRedesignedVariant}
 						>
-							{this.getSidebarSection()}
+							{this.getSidebarSection(useMultiLayout)}
 						</SideBarWrapper>
 					</MainContent>
 

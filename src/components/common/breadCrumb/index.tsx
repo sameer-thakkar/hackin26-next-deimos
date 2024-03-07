@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import DropDown from 'Components/common/breadCrumb/components/dropdown';
@@ -105,7 +105,8 @@ const BreadCrumb = ({
 	};
 
 	const hideMoreLinks = () => {
-		setIsDropdownVisible(false);
+		if (!isDropdownVisible) return;
+		setTimeout(() => setIsDropdownVisible(false), 150);
 	};
 
 	return (

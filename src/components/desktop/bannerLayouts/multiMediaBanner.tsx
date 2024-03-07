@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -32,22 +32,43 @@ const PhotoGallery = dynamic(
 	},
 );
 
-const MediaContainer = styled.div`
-	height: 38.75rem;
-	width: 104%;
-	margin-left: -2%;
+const MediaContainer = styled.div<{
+	$isDualLayout: boolean;
+	$isRedesigned: boolean;
+}>`
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: row-wrap;
 	gap: 0.8rem;
 
-	div {
-		flex: 1;
-	}
+	${({ $isRedesigned, $isDualLayout }) =>
+		!$isRedesigned
+			? `
+		width: 104%;
+		margin-left: -2%;
+		height: 38.75rem;
+
+		.media-container-item {
+			flex: 1;
+		}
+	`
+			: `
+		height: ${$isDualLayout ? 37.2 : 37.5}rem;
+	`}
 `;
 
-const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
+const LeftMediaContainer = styled.div<{
+	$isRedesigned: boolean;
+	$isDualLayout: boolean;
+	$isVideo?: boolean;
+}>`
 	position: relative;
+
+	${({ $isRedesigned, $isDualLayout }) =>
+		$isRedesigned &&
+		`
+		width: ${$isDualLayout ? 59.6 : 60}rem;
+	`}
 
 	.banner-media {
 		transition: filter 0.3s;
@@ -58,11 +79,21 @@ const LeftMediaContainer = styled.div<{ $isVideo?: boolean }>`
 	}
 
 	img:hover {
-		filter: brightness(80%) !important;
+		cursor: pointer;
+		filter: brightness(80%);
 	}
 `;
 
-const RightColumnImages = styled.div<{ $isSingleImage: boolean }>`
+const RightColumnImages = styled.div<{
+	$isSingleImage: boolean;
+	$isRedesigned: boolean;
+}>`
+	${({ $isRedesigned, $isSingleImage }) =>
+		$isRedesigned &&
+		css`
+			width: ${$isSingleImage ? 59.6 : 59.2}rem;
+		`}
+
 	display: ${({ $isSingleImage }) => ($isSingleImage ? 'block' : 'grid')};
 	grid-template-columns: repeat(2, 1fr);
 	gap: 0.8rem;
@@ -75,10 +106,12 @@ const RightColumnImages = styled.div<{ $isSingleImage: boolean }>`
 			filter: brightness(80%);
 		}
 
-		height: ${({ $isSingleImage }) =>
+		height: ${({ $isSingleImage, $isRedesigned }) =>
 			$isSingleImage
 				? '100%'
-				: 'calc((38.75rem / 2) - 0.4rem)'} !important;
+				: `calc((${$isRedesigned ? '37.5rem' : '38.75rem'} / 2) - ${
+						$isRedesigned ? '0.45rem' : '0.4rem'
+				  })`} !important;
 
 		& img {
 			height: 100% !important;
@@ -98,7 +131,7 @@ const RightColumnImages = styled.div<{ $isSingleImage: boolean }>`
 	}
 `;
 
-const ViewAll = styled.button`
+const ViewAll = styled.button<{ $isRedesigned: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	position: absolute;
 	margin-top: 1.6rem;
@@ -108,6 +141,12 @@ const ViewAll = styled.button`
 	display: flex;
 	gap: 0.4rem;
 	border-radius: 0.4rem;
+
+	${({ $isRedesigned }) =>
+		$isRedesigned &&
+		`
+		right: 1.35rem;
+	`}
 `;
 
 type Media = {
@@ -128,6 +167,7 @@ type MediaBannerProps = {
 	imageUploads: Media[];
 	reviews: Review[];
 	experienceVideo: Media;
+	isRedesignedVariant: boolean;
 	onGalleryChange?: (galleryType: GalleryType) => void;
 	onGalleryMediaClick?: (galleryType: GalleryType, isVideo: boolean) => void;
 };
@@ -142,6 +182,7 @@ const MultiMediaBanner = ({
 	imageUploads,
 	reviews,
 	experienceVideo,
+	isRedesignedVariant,
 	onGalleryChange,
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
@@ -168,8 +209,8 @@ const MultiMediaBanner = ({
 						<Image
 							src={image?.url}
 							alt={image?.alt}
-							width={304}
-							height={194}
+							width={isRedesignedVariant ? 292 : 304}
+							height={isRedesignedVariant ? 183 : 194}
 							onClick={() =>
 								handleShowGallery(index + (hasVideo ? +2 : 1))
 							}
@@ -183,8 +224,8 @@ const MultiMediaBanner = ({
 				<Image
 					src={imageUploads[1]?.url}
 					alt={imageUploads[1]?.alt}
-					width={616}
-					height={396}
+					width={isRedesignedVariant ? 596 : 616}
+					height={isRedesignedVariant ? 372 : 396}
 					onClick={() => handleShowGallery(hasVideo ? 2 : 1)}
 				/>
 			</div>
@@ -208,8 +249,17 @@ const MultiMediaBanner = ({
 
 	return (
 		<>
-			<MediaContainer>
-				<LeftMediaContainer $isVideo={hasVideo}>
+			<MediaContainer
+				className='media-container'
+				$isDualLayout={imageUploads.length < 5}
+				$isRedesigned={isRedesignedVariant}
+			>
+				<LeftMediaContainer
+					className='media-container-item'
+					$isVideo={hasVideo}
+					$isDualLayout={imageUploads.length < 5}
+					$isRedesigned={isRedesignedVariant}
+				>
 					<Image
 						priority
 						className='banner-media'
@@ -224,11 +274,18 @@ const MultiMediaBanner = ({
 					)}
 				</LeftMediaContainer>
 
-				<RightColumnImages $isSingleImage={imageUploads.length < 5}>
+				<RightColumnImages
+					className='media-container-item'
+					$isSingleImage={imageUploads.length < 5}
+					$isRedesigned={isRedesignedVariant}
+				>
 					{renderRightImages()}
 				</RightColumnImages>
 
-				<ViewAll onClick={() => handleShowGallery(0)}>
+				<ViewAll
+					onClick={() => handleShowGallery(0)}
+					$isRedesigned={isRedesignedVariant}
+				>
 					<ImageSvg height='18' width='18' />
 					{strings.VIEW_ALL_IMAGES}
 				</ViewAll>

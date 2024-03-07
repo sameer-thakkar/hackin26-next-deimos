@@ -3,22 +3,17 @@ import classNames from 'classnames';
 
 import { strings } from '@headout/aqua';
 
+import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import { ComboMwebDrawerContainer } from 'Components/common/descriptors/style';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { truncateWithEllipsis } from 'Utils/gen';
 
-type TPoiDaySchedule = {
-	poiName: string;
-	operatingDaySchedules: TOperatingDaySchedule[];
-};
-
 type TComboOhTableMwebProps = {
-	daySchedules: TPoiDaySchedule[];
+	daySchedules: TComboDaySchedule[];
 	closeCallback: () => void;
 	lang: string;
 	timezone: string;
@@ -30,7 +25,7 @@ const ComboOhTableMweb = ({
 	lang,
 	timezone,
 }: TComboOhTableMwebProps) => {
-	const [currentOh, setCurrentOh] = useState<TPoiDaySchedule>(
+	const [currentOh, setCurrentOh] = useState<TComboDaySchedule>(
 		daySchedules[0],
 	);
 

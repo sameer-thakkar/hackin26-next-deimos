@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -16,7 +16,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ExperienceCategoryWrapper = styled.div`
+const ExperienceCategoryWrapper = styled.div<{ $isRedesigned: boolean }>`
 	display: flex;
 	align-items: center;
 	gap: 0.8rem;
@@ -26,11 +26,20 @@ const ExperienceCategoryWrapper = styled.div`
 		display: flex;
 		gap: 0.4rem;
 		align-items: center;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 		font-weight: 400;
 		text-transform: uppercase;
 		color: ${colors.GREY_DS['G3']};
 	}
+	${({ $isRedesigned }) =>
+		$isRedesigned &&
+		`
+		margin-top: 2.4rem;
+		gap: 1.2rem;
+		.product-category {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		}
+	`}
 
 	.dot-spacer {
 		background: ${colors.GREY_DS['G4a']};
@@ -40,19 +49,28 @@ const ExperienceCategoryWrapper = styled.div`
 		margin-top: 0.2rem;
 	}
 `;
-const ProductRating = styled.button`
+const ProductRating = styled.button<{
+	$hasReviews?: boolean;
+	$isRedesigned: boolean;
+}>`
 	display: flex;
 	align-items: center;
 
 	.product-rating-value {
 		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		${({ $isRedesigned }) =>
+			getFontDetailsByLabel(
+				$isRedesigned
+					? TYPE_LABELS.UI_LABEL_LARGE_HEAVY
+					: TYPE_LABELS.UI_LABEL_REGULAR_HEAVY,
+			)}
 
 		&.rating {
 			margin-left: 0.4rem;
 		}
 
 		&.new {
+			text-transform: uppercase;
 			cursor: initial;
 		}
 	}
@@ -60,10 +78,20 @@ const ProductRating = styled.button`
 	.product-rating-text {
 		margin-left: 0.2rem;
 		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${({ $isRedesigned }) =>
+			getFontDetailsByLabel(
+				$isRedesigned
+					? TYPE_LABELS.UI_LABEL_LARGE
+					: TYPE_LABELS.UI_LABEL_REGULAR,
+			)}
 
 		span {
-			text-decoration: underline;
+			all: unset;
+			${({ $hasReviews }) =>
+				$hasReviews &&
+				css`
+					text-decoration: underline;
+				`}
 		}
 	}
 
@@ -83,10 +111,12 @@ const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
 type Props = {
 	primarySubCategory?: Record<string, any>;
 	reviewsDetails: {
+		reviewsCount: number;
 		ratingsCount: number;
 		averageRating: number;
 		showRatings?: boolean;
 	};
+	isRedesignedVariant: boolean;
 	trackWidgetClick?: () => void;
 };
 
@@ -95,12 +125,12 @@ const ACCORDION_TITLE_HEIGHT = 140;
 const ExperienceCategoryRating = ({
 	primarySubCategory,
 	reviewsDetails,
+	isRedesignedVariant,
 	trackWidgetClick,
 }: Props) => {
-	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
-	const formattedRatingsCount = ratingsCount
-		.toLocaleString()
-		.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+	const { reviewsCount, ratingsCount, averageRating, showRatings } =
+		reviewsDetails;
+
 	const onRatingClick = useCallback(() => {
 		if (!showRatings) return;
 		trackWidgetClick?.();
@@ -125,28 +155,33 @@ const ExperienceCategoryRating = ({
 		});
 
 	return (
-		<ExperienceCategoryWrapper>
+		<ExperienceCategoryWrapper $isRedesigned={isRedesignedVariant}>
 			<Conditional if={!!primarySubCategory?.displayName}>
 				<LSpan className='product-category'>
-					<PrimarySubCategoryIcon
-						$svgUrl={categoryIconUrl}
-						role='img'
-						aria-hidden='true'
-					/>
+					<Conditional if={!isRedesignedVariant}>
+						<PrimarySubCategoryIcon
+							$svgUrl={categoryIconUrl}
+							role='img'
+							aria-hidden='true'
+						/>
+					</Conditional>
 
 					{primarySubCategory?.displayName}
 				</LSpan>
+
 				<div className='dot-spacer' />
 			</Conditional>
 
 			<ProductRating
 				onClick={onRatingClick}
 				aria-label='View product ratings'
+				$hasReviews={reviewsCount > 0}
+				$isRedesigned={isRedesignedVariant}
 			>
 				<Conditional if={showRatings}>
 					<StarFullSvg
-						width={12}
-						height={12}
+						width={isRedesignedVariant ? 16 : 12}
+						height={isRedesignedVariant ? 16 : 12}
 						color={colors.CANDY_1}
 					/>
 				</Conditional>
@@ -162,7 +197,10 @@ const ExperienceCategoryRating = ({
 				<Conditional if={showRatings}>
 					<div className='product-rating-text'>
 						{'('}
-						<LSpan>{truncateNumber(ratingsCount)}</LSpan>
+						<LSpan>
+							{truncateNumber(ratingsCount)}{' '}
+							{strings.REVIEWS.toLowerCase()}
+						</LSpan>
 						{')'}
 					</div>
 				</Conditional>

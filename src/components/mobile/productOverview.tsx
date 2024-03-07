@@ -20,6 +20,7 @@ type Props = {
 	cookies?: any;
 	lang: string;
 	poiInfo?: any;
+	isRedesigned?: boolean;
 };
 
 const ProductOverview = ({
@@ -28,6 +29,7 @@ const ProductOverview = ({
 	cookies,
 	lang,
 	poiInfo,
+	isRedesigned,
 }: Props) => {
 	return (
 		<Wrapper>
@@ -35,7 +37,12 @@ const ProductOverview = ({
 				<BookNowTravelLaterBanner className='open-dated-banner' />
 			</Conditional>
 
-			<LongDescriptors product={product} lang={lang} poiInfo={poiInfo} />
+			<LongDescriptors
+				product={product}
+				lang={lang}
+				poiInfo={poiInfo}
+				isRedesigned={isRedesigned}
+			/>
 		</Wrapper>
 	);
 };

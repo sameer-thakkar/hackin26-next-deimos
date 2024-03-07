@@ -76,8 +76,7 @@ export const StyledBreadCrumbDropdown = styled.div<{
 	border-radius: 4px;
 	top: ${({ $posY }) => `${$posY}px`};
 	left: ${({ $posX }) => `${$posX}px`};
-	background-color: #ffffff;
-	width: 13.2rem;
+	background-color: ${colors.WHITE};
 	display: flex;
 	flex-direction: column;
 	gap: 0.8rem;

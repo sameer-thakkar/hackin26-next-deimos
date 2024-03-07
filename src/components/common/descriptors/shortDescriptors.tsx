@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -7,7 +7,7 @@ import { getDescriptorObject } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DescriptorsWrapper = styled.ul`
+const DescriptorsWrapper = styled.ul<{ $isRedesigned?: boolean }>`
 	overflow: scroll;
 	white-space: nowrap;
 	display: flex;
@@ -21,8 +21,12 @@ const DescriptorsWrapper = styled.ul`
 	@media (min-width: 768px) {
 		background: none;
 		color: ${colors.GREY_DS['G3']};
-		margin-bottom: 2.4rem;
 		padding: 0;
+		${({ $isRedesigned }) =>
+			!$isRedesigned &&
+			css`
+				margin-bottom: 2.4rem;
+			`}
 	}
 `;
 
@@ -53,6 +57,7 @@ type TShortDescriptorsProps = {
 		code: string;
 		name: string;
 	}[];
+	isRedesigned?: boolean;
 };
 
 const SHORT_DESCRIPTORS_CODE = [
@@ -62,13 +67,19 @@ const SHORT_DESCRIPTORS_CODE = [
 	'HOTEL_PICKUP',
 ];
 
-const ShortDescriptors = ({ descriptors }: TShortDescriptorsProps) => {
+const ShortDescriptors = ({
+	descriptors,
+	isRedesigned,
+}: TShortDescriptorsProps) => {
 	const mappedDescriptors = descriptors
 		.filter(({ code }) => SHORT_DESCRIPTORS_CODE.includes(code))
 		.map(({ code }) => getDescriptorObject(code));
 
 	return (
-		<DescriptorsWrapper>
+		<DescriptorsWrapper
+			className='short-descriptors'
+			$isRedesigned={isRedesigned}
+		>
 			{mappedDescriptors.map((descriptor, index) => (
 				<DescriptorItem key={index}>
 					<span>{descriptor.label}</span>

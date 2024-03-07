@@ -6,8 +6,15 @@ import dayjs from 'dayjs';
 
 import Conditional from 'Components/common/conditional';
 import {
+	ProductDescriptor,
+	ProductDescriptors,
+	TComboDaySchedule,
+	TOperatingHoursTableInfo,
+} from 'Components/common/descriptors/interface';
+import {
 	Descriptor,
 	DescriptorAction,
+	DescriptorActionTitle,
 	DescriptorsWrapper,
 	DescriptorTitle,
 	IconWrapper,
@@ -15,6 +22,7 @@ import {
 	LongDescriptorsWrapper,
 	ModalWrapper,
 } from 'Components/common/descriptors/style';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import type {
@@ -23,6 +31,7 @@ import type {
 } from 'Components/desktop/operatingHoursTable/type';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
+import { ChevronRightSvg } from 'Assets/svg/collections';
 import AudioGuide from 'Assets/svg/descriptors/audioGuide';
 import Duration from 'Assets/svg/descriptors/duration';
 import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
@@ -45,8 +54,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { ProductDescriptors } from './interface';
-
 const SingleOhTableMweb = dynamic(
 	() => import('Components/common/descriptors/singleOhTableMweb'),
 	{ ssr: false },
@@ -67,16 +74,6 @@ const ComboOhTableDweb = dynamic(
 	{ ssr: false },
 );
 
-type ProductDescriptor = {
-	code: ProductDescriptors;
-	name: string;
-};
-
-type OperatingHoursTableInfo = {
-	isCombo: boolean;
-	daySchedules: any;
-};
-
 const DESCRIPTORS_RANKING: ProductDescriptors[] = [
 	ProductDescriptors.OPERATING_HOURS,
 	ProductDescriptors.FREE_CANCELLATION,
@@ -87,7 +84,19 @@ const DESCRIPTORS_RANKING: ProductDescriptors[] = [
 	ProductDescriptors.MEALS_INCLUDED,
 ];
 
-const LongDescriptors = ({ product, lang, poiInfo }: any) => {
+type TLongDescriptorsProps = {
+	product: Record<string, any>;
+	lang: string;
+	poiInfo: Record<string, any>;
+	isRedesigned?: boolean;
+};
+
+const LongDescriptors = ({
+	product,
+	lang,
+	poiInfo,
+	isRedesigned,
+}: TLongDescriptorsProps) => {
 	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
@@ -102,7 +111,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 
 	const [showOhTable, setShowOhTable] = useState(false);
 	const [operatingHoursTableInfo, setOperatingHoursTableInfo] =
-		useState<OperatingHoursTableInfo | null>(null);
+		useState<TOperatingHoursTableInfo | null>(null);
 	const [experienceDescriptors, setExperienceDescriptors] = useState([]);
 	const isMobile = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
@@ -265,6 +274,8 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 					);
 					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
 						colors.FADED_GREEN;
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.labelColor =
+						colors.GREEN_3;
 					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label =
 						operatingHoursInfo[0].label;
 				}
@@ -294,6 +305,8 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 					);
 					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
 						colors.FADED_GREEN;
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.labelColor =
+						colors.GREEN_3;
 				}
 
 				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = label;
@@ -321,6 +334,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 						label,
 						action,
 						actionLabel,
+						labelColor,
 					} = descriptor;
 					return (
 						<Descriptor
@@ -346,7 +360,29 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 									'reversed-column': reversedColumn,
 								})}
 							>
-								<DescriptorTitle>{label}</DescriptorTitle>
+								<RenderOneOf
+									positionalConditions={[
+										isRedesigned && action,
+										!isRedesigned,
+									]}
+								>
+									<DescriptorActionTitle
+										$labelColor={labelColor}
+										aria-label={actionLabel}
+										onClick={action}
+									>
+										<LP className='descriptor-label'>
+											{label}
+										</LP>
+										<ChevronRightSvg
+											className='descriptor-icon'
+											stroke={labelColor}
+										/>
+									</DescriptorActionTitle>
+
+									<DescriptorTitle>{label}</DescriptorTitle>
+								</RenderOneOf>
+
 								<Conditional if={subtext}>
 									<div className='descriptor-text'>
 										{subtext}
@@ -354,7 +390,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 								</Conditional>
 							</InfoWrapper>
 
-							<Conditional if={action}>
+							<Conditional if={!isRedesigned && action}>
 								<DescriptorAction
 									onClick={action}
 									className={classNames({
@@ -394,7 +430,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 								poiName={poiInfo[0].name}
 								closeCallback={handleClose}
 								daySchedules={
-									operatingHoursTableInfo.daySchedules
+									operatingHoursTableInfo.daySchedules as TOperatingDaySchedule[]
 								}
 								lang={lang}
 								timezone={experienceTimezone}
@@ -402,7 +438,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 
 							<ComboOhTableMweb
 								daySchedules={
-									operatingHoursTableInfo.daySchedules
+									operatingHoursTableInfo.daySchedules as TComboDaySchedule[]
 								}
 								closeCallback={handleClose}
 								lang={lang}
@@ -423,7 +459,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 									poiName={poiInfo[0].name}
 									closeCallback={handleClose}
 									daySchedules={
-										operatingHoursTableInfo.daySchedules
+										operatingHoursTableInfo.daySchedules as TOperatingDaySchedule[]
 									}
 									lang={lang}
 									timezone={experienceTimezone}
@@ -431,7 +467,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: any) => {
 
 								<ComboOhTableDweb
 									daySchedules={
-										operatingHoursTableInfo.daySchedules
+										operatingHoursTableInfo.daySchedules as TComboDaySchedule[]
 									}
 									closeCallback={handleClose}
 									lang={lang}

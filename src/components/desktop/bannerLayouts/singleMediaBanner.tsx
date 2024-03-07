@@ -10,8 +10,8 @@ const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
 	ssr: false,
 });
 
-const MediaContainer = styled.div<{ $hasVideo: boolean }>`
-	height: ${({ $hasVideo }) => ($hasVideo ? '50rem' : '55.8rem')};
+const MediaContainer = styled.div<{ $isRedesigned: boolean }>`
+	height: ${({ $isRedesigned }) => ($isRedesigned ? 49.5 : 50)}rem;
 	border-radius: 1.2rem;
 	background: ${colors.SKELETON_GREY};
 
@@ -35,14 +35,19 @@ type Media = {
 type SingleBannerProps = {
 	imageUpload?: Media;
 	experienceVideo?: Media;
+	isRedesigned: boolean;
 };
 
 const SingleMediaBanner = ({
 	imageUpload,
 	experienceVideo,
+	isRedesigned,
 }: SingleBannerProps) => {
 	return (
-		<MediaContainer $hasVideo={!!experienceVideo}>
+		<MediaContainer
+			className='media-container'
+			$isRedesigned={isRedesigned}
+		>
 			<RenderOneOf
 				positionalConditions={[!!experienceVideo, !!imageUpload]}
 			>
@@ -57,8 +62,8 @@ const SingleMediaBanner = ({
 					src={imageUpload?.url!}
 					alt={imageUpload?.alt!}
 					className='banner-image'
-					width={893}
-					height={558}
+					width={isRedesigned ? 792 : 893}
+					height={isRedesigned ? 495 : 500}
 					cropFaces={false}
 				/>
 			</RenderOneOf>

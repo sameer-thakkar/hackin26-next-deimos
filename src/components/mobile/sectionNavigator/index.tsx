@@ -31,6 +31,7 @@ const SectionNavigator = ({
 	sections,
 	topOffset,
 	listingPrice,
+	isRedesigned,
 	onSectionClick,
 	onMenuToggle,
 }: SectionNavigatorProps) => {
@@ -239,8 +240,9 @@ const SectionNavigator = ({
 	return (
 		<SectionNavigatorWrapper
 			ref={wrapperRef}
-			$hasDiscount={originalPrice > finalPrice}
 			className={showNavigator ? 'is-visible' : ''}
+			$hasDiscount={originalPrice > finalPrice}
+			$isRedesigned={isRedesigned}
 		>
 			<Conditional if={showMenu}>
 				<NavigatorMenu

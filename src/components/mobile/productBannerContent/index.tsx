@@ -73,25 +73,11 @@ const ProductBannerContent = ({
 		}
 	}, []);
 
-	const categoryIconUrl =
-		!!primarySubCategory &&
-		getCategoryIconUrl({
-			entityId: primarySubCategory.id,
-			isCategory: false,
-		});
-
 	return (
 		<>
 			<CategoryRatingText>
 				<Conditional if={!!primarySubCategory?.displayName}>
 					<LSpan className='product-category'>
-						<PrimarySubCategoryIcon
-							className='product-category-icon'
-							$svgUrl={categoryIconUrl}
-							role='img'
-							aria-hidden='true'
-						/>
-
 						{primarySubCategory?.displayName}
 					</LSpan>
 				</Conditional>

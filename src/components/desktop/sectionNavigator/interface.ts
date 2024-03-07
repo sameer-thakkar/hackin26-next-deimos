@@ -2,6 +2,7 @@ export type SectionNavigatorProps = {
 	sections: SectionNavigatorItem[];
 	topOffset: number;
 	isVisible?: boolean;
+	isRedesignedVariant?: boolean;
 	sectionTabEventConfig: {
 		eventName: string;
 		additionalProperties?: object;

@@ -6,7 +6,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const CategoryRatingText = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 	color: ${colors.WHITE};
 	text-transform: uppercase;
 	width: 100%;
@@ -24,16 +24,6 @@ export const CategoryRatingText = styled.div`
 	position: relative;
 	margin-top: -8rem;
 	pointer-events: none;
-
-	.product-category {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-
-		&-icon {
-			margin-bottom: 0.2rem;
-		}
-	}
 `;
 
 export const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
@@ -45,7 +35,7 @@ export const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
 `;
 
 export const ProductName = styled.h1<{ $hasRedesignedDescriptors: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	font-size: 1.8rem;
 	line-height: 2.4rem;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
@@ -72,15 +62,21 @@ export const ProductRating = styled.button`
 		gap: 0.2rem;
 	}
 
-	.product-rating-value {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-	}
+	.product-rating {
+		&-value {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 
-	.product-rating-text {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			&.new {
+				text-transform: uppercase;
+			}
+		}
 
-		span {
-			text-decoration-line: underline;
+		&-text {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+
+			span {
+				text-decoration-line: underline;
+			}
 		}
 	}
 

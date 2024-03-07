@@ -5,7 +5,10 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const SectionNavigatorWrapper = styled.div<{ $hasDiscount: boolean }>`
+export const SectionNavigatorWrapper = styled.div<{
+	$hasDiscount: boolean;
+	$isRedesigned: boolean;
+}>`
 	position: fixed;
 	bottom: 0;
 	right: 2.4rem;
@@ -15,11 +18,18 @@ export const SectionNavigatorWrapper = styled.div<{ $hasDiscount: boolean }>`
 	z-index: 2;
 	transition: transform 0.3s;
 
-	&.is-visible {
-		transform: translateY(
-			-${({ $hasDiscount }) => ($hasDiscount ? 14 : 8)}rem
-		);
-	}
+	${({ $isRedesigned, $hasDiscount }) =>
+		$isRedesigned
+			? `
+		&.is-visible {
+			transform: translateY(-${$hasDiscount ? 12 : 8}rem);
+		}
+	`
+			: `
+		&.is-visible {
+			transform: translateY(-${$hasDiscount ? 14 : 8}rem);
+		}
+	`}
 `;
 
 export const NavigatorToggle = styled.button`

@@ -58,6 +58,7 @@ import {
 import {
 	doesCurrentRouteIncludeString,
 	getWebPathString,
+	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
@@ -495,6 +496,7 @@ type HeaderElementsProps = {
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
 	transparentBar?: boolean;
+	hideHeaderSecondRow?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -532,6 +534,7 @@ class HeaderElements extends React.Component<
 			limit: getCollectionLimit(currentPage!),
 		});
 		const elem = this.selfRef.current;
+
 		if (!isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
@@ -822,6 +825,7 @@ class HeaderElements extends React.Component<
 		const { location } = this.props;
 
 		return (
+			this.props.hideHeaderSecondRow ||
 			isHomePageUrl(location.pathname) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('/cities', location) ||

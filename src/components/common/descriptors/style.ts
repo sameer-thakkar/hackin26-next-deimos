@@ -45,6 +45,10 @@ export const Descriptor = styled.div`
 
 				&-info {
 					grid-area: info;
+
+					&.no-subtext {
+						margin-top: 1rem;
+					}
 				}
 
 				&-action {
@@ -94,14 +98,15 @@ export const InfoWrapper = styled.div`
 	gap: 0.4rem;
 
 	&.bold-subtext {
-		h3 {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		}
+		.descriptor {
+			&-label {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				font-size: 1.2rem;
+			}
 
-		p {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-			line-height: 1.4;
-			font-size: 1.2rem;
+			&-text {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+			}
 		}
 	}
 
@@ -131,15 +136,41 @@ export const InfoWrapper = styled.div`
 			}
 		}
 
-		&.bold-subtext > .descriptor-text {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			font-size: 1.5rem;
+		&.bold-subtext {
+			.descriptor {
+				&-label {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+				}
+
+				&-text {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+					font-size: 1.5rem;
+				}
+			}
 		}
 	}
 `;
 
 export const DescriptorTitle = styled.h3`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+`;
+
+export const DescriptorActionTitle = styled.button<{ $labelColor?: string }>`
+	display: flex;
+	align-items: center;
+	gap: 0.2rem;
+	margin-bottom: -0.2rem;
+
+	.descriptor {
+		&-label {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+			${({ $labelColor }) => $labelColor && `color: ${$labelColor};`}
+		}
+
+		&-icon {
+			margin-top: 0.2rem;
+		}
+	}
 `;
 
 export const DescriptorAction = styled.button`

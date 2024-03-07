@@ -38,7 +38,6 @@ import {
 } from 'Actions/booking';
 import { changeLocalizedContentLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
-import { TPoi } from 'ReduxTypes/poi';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
@@ -141,6 +140,23 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		}
 		this.updateDocumentTitle();
 	}
+
+	setExperienceRedesignVariant = () => {
+		const { hsid } = this.props;
+
+		if (hsid?.length && hsid !== HSID_DEFAULT_VALUE) {
+			const isRedesignedVariant =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.EXPERIENCE_PAGE_REDESIGN,
+					hsid,
+				) === VARIANTS.SHOW_EXPERIENCE_PAGE_REVAMP;
+
+			this.setState(state => ({
+				...state,
+				isRedesignedVariant,
+			}));
+		}
+	};
 
 	shouldDisableTranslate = () => {
 		const { language } = this.props.product;

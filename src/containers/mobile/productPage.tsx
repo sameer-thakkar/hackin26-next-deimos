@@ -19,10 +19,14 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import { GMap } from 'Components/common/lazyGMap';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import BookNowCTALoader from 'Components/mobile/bookNowCtaLoader';
+import DiscountSliver from 'Components/mobile/discountSliver';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
@@ -85,6 +89,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
+	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -351,33 +356,47 @@ const getBookMapCTALangMap = () => {
 	}`;
 };
 
-const BookNowCTA = styled.div`
+const BookNowCTA = styled.div<{
+	$isRedesigned: boolean;
+	$isDiscounted: boolean;
+}>`
 	position: fixed;
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	padding: 1.2rem 2.4rem 1.2rem;
 	z-index: 97;
-	background-color: ${colors.WHITE};
-	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: wrap;
-	row-gap: 1.2rem;
 
-	div {
-		flex-grow: 1;
+	.book-cta {
+		z-index: 2;
+		position: relative;
+		display: flex;
+		padding: 1.2rem 2.4rem 1.2rem;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		row-gap: 1.2rem;
+		background-color: ${colors.WHITE};
+		${({ $isDiscounted }) =>
+			!$isDiscounted &&
+			'box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);'}
 
-		&:has(span.discount-percentage) {
-			flex-basis: 100%;
+		.product-price-section,
+		.btn-wrapper {
+			flex-grow: 1;
+			&:has(span.discount-percentage) {
+				flex-basis: 100%;
+			}
 		}
 	}
 
-	.btn-wrapper {
-		flex-basis: 18.2rem;
-		flex-grow: 1;
-	}
+	${({ $isRedesigned }) =>
+		!$isRedesigned &&
+		`
+		.btn-wrapper {
+			flex-basis: 18.2rem;
+			flex-grow: 1;
+		}
+	`}
 
 	${getBookMapCTALangMap()}
 `;
@@ -502,6 +521,8 @@ class ProductPageElements extends ProductPageBase {
 		isSectionNavigatorInitialized: false,
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
+		isRedesignedVariant: false,
+		isLoadingRedesignVariant: true,
 	};
 
 	componentDidMount() {
@@ -512,19 +533,28 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		this.setMachineTranslateCalloutBannerVisibility();
 
+		this.setExperienceRedesignVariant();
+		this.setState(state => ({
+			...state,
+			isLoadingRedesignVariant: false,
+		}));
+		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product } = this.props;
-		const { product: prevProduct } = prevProps;
+		const { product, hsid } = this.props;
+		const { product: prevProduct, hsid: prevHsid } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid !== prevHsid && hsid !== HSID_DEFAULT_VALUE) {
+			this.setExperienceRedesignVariant();
+		}
 
 		if (product) this.initialiseSectionNavigator();
 	}
@@ -982,6 +1012,7 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			navigatorSections,
+			isRedesignedVariant,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1050,6 +1081,7 @@ class ProductPageElements extends ProductPageBase {
 			product,
 			categoriesAndSubCategoriesInfo,
 		});
+		const { bestDiscount, originalPrice, finalPrice } = listingPrice;
 
 		return (
 			<ProductPageWrapper
@@ -1116,6 +1148,7 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						cookies={cookies}
 						poiInfo={poiInfo}
+						isRedesigned={isRedesignedVariant}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />
@@ -1506,21 +1539,34 @@ class ProductPageElements extends ProductPageBase {
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 					}
 				>
-					<BookNowCTA className={`lang-${lang}`}>
-						<ProductPriceSection
-							currency={currency}
-							listingPrice={listingPrice}
-						/>
+					<BookNowCTA
+						className={`lang-${lang}`}
+						$isRedesigned={false}
+						$isDiscounted={originalPrice > finalPrice}
+					>
+						<div className='book-cta'>
+							<ProductPriceSection
+								currency={currency}
+								listingPrice={listingPrice}
+								isRedesigned={false}
+							/>
 
-						<ContentBookButton
-							handleNextStepModalClick={
-								product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
-									? () => this.handleNextStepModalClick(true)
-									: undefined
-							}
-							setLoaderView={this.setLoaderView}
-							scrollToVariantSection={this.scrollToVariantSection}
-						/>
+							<ContentBookButton
+								handleNextStepModalClick={
+									product?.flowType ===
+									BOOKING_FLOW_TYPE.SEATMAP
+										? () =>
+												this.handleNextStepModalClick(
+													true,
+												)
+										: undefined
+								}
+								setLoaderView={this.setLoaderView}
+								scrollToVariantSection={
+									this.scrollToVariantSection
+								}
+							/>
+						</div>
 					</BookNowCTA>
 				</Conditional>
 				<Conditional
@@ -1571,6 +1617,7 @@ class ProductPageElements extends ProductPageBase {
 						this.trackFloatingNavigatorItemClicked(section);
 					}}
 					onMenuToggle={this.trackFloatingNavigatorClicked}
+					isRedesigned={isRedesignedVariant}
 				/>
 			</ProductPageWrapper>
 		);
