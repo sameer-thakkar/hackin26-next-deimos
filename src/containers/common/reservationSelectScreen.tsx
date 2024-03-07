@@ -408,7 +408,7 @@ const BroadwaySelectPage = ({
 	const ctaClickHandler = () => {
 		trackEvent({
 			eventName: 'Select Page CTA Clicked',
-			Label: 'Confirm',
+			Label: 'Get Seats',
 		});
 		setDisplayModal(prevModal => {
 			prevModal !== false &&
