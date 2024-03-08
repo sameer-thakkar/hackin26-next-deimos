@@ -67,6 +67,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.RESTRUCTURED_PAY_VIA_CARD_FIELDS,
 			this.props.hsid,
+			true,
 		);
 	}
 

@@ -281,6 +281,7 @@ const CheckoutPaymentFields = ({
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.RESTRUCTURED_PAY_VIA_CARD_FIELDS,
 				hsid,
+				true,
 			),
 		[hsid],
 	);
