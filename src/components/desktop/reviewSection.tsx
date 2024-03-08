@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import cookies from 'nookies';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
@@ -37,15 +39,26 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const AggregatedCountries = dynamic(
+	() =>
+		/* webpackChunkName: 'AggregatedCountries' */ import(
+			'Components/common/aggregatedCountries'
+		),
+);
+
 const Wrapper = styled.div`
 	margin-bottom: 2rem;
 `;
 
-const Ratings = styled.div`
+const Ratings = styled.div<{ $hideBottomBorder?: boolean }>`
 	padding: 2rem 0;
 	display: flex;
 	justify-content: space-between;
-	border-bottom: 1px dashed ${colors.GREY.E2};
+	${({ $hideBottomBorder }) =>
+		!$hideBottomBorder &&
+		css`
+			border-bottom: 1px dashed ${colors.GREY.E2};
+		`};
 `;
 
 const RatingsGraph = styled.div`
@@ -53,7 +66,7 @@ const RatingsGraph = styled.div`
 	padding-left: 4em;
 	flex: 1 1 auto;
 	max-width: 45.4rem;
-	margin-right: 10%;
+	margin-right: 2%;
 `;
 
 const ReviewElementsWrapper = styled.div`
@@ -186,6 +199,7 @@ type Props = {
 	showSortOption?: boolean;
 	travelerMediaData?: TTravelerMediaProps;
 	fetchTravelerMedia?: TFetchReviewsCallback;
+	reviewCountries?: TReviewCountries;
 };
 
 const ReviewSection = ({
@@ -201,6 +215,7 @@ const ReviewSection = ({
 	fetchTravelerMedia,
 	lang,
 	userReviews,
+	reviewCountries,
 }: Props) => {
 	const [showCount, setShowCount] = useState(initialShowCount || 3);
 	const [paginationStep] = useState(20);
@@ -381,7 +396,7 @@ const ReviewSection = ({
 
 	return (
 		<Wrapper>
-			<Ratings>
+			<Ratings $hideBottomBorder={!!reviewCountries?.countries?.length}>
 				<RatingsStarsAndAverage
 					ratingsCount={ratingsCount}
 					averageRating={averageRating}
@@ -392,6 +407,15 @@ const ReviewSection = ({
 					{ratingBarComps}
 				</RatingsGraph>
 			</Ratings>
+
+			<Conditional
+				if={
+					!!reviewCountries?.countries?.length &&
+					reviewCountries.countries.length > 5
+				}
+			>
+				<AggregatedCountries reviewCountries={reviewCountries!} />
+			</Conditional>
 
 			<Conditional if={travelerMediaData}>
 				<TravelerMedia

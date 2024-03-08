@@ -10,7 +10,6 @@ export const StyledContainer = styled.div`
 	max-width: 82.7rem;
 	width: 100%;
 	padding-bottom: 2.4rem;
-	border-bottom: 1px dashed ${colors.GREY.E2};
 
 	.traveler-media-carousel-container {
 		transform: translateX(-1.2rem);

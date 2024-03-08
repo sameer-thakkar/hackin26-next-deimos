@@ -190,6 +190,8 @@ export const ES = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Valoraciones y reseñas',
 	PPRS_REVIEWS_WITH_COUNT: 'Puntuación y Reseñas ({0})',
+	PPRS_AGGREGATED_COUNTRIES:
+		'Esta experiencia le ha encantado a visitantes procedentes de <strong>{0}</strong> y <strong>de {1} países</strong> más',
 	PPPR_REVIEWS: 'Reseñas',
 
 	PPPR_SHOW_MORE_CTA: 'Mostrar más Reseñas',

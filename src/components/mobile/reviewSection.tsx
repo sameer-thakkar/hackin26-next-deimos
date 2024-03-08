@@ -1,10 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import cookies from 'nookies';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
@@ -15,7 +17,6 @@ import type {
 	TFetchReviewsCallback,
 	TProps as TTravelerMediaProps,
 } from 'Components/common/travelerMediaTiles/interface';
-import SortOptions from 'Components/mobile/sortOptions';
 
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -30,6 +31,19 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const AggregatedCountries = dynamic(
+	() =>
+		/* webpackChunkName: 'AggregatedCountries' */ import(
+			'Components/common/aggregatedCountries'
+		),
+);
+const SortOptions = dynamic(
+	() =>
+		/* webpackChunkName: 'SortOptions' */ import(
+			'Components/mobile/sortOptions'
+		),
+);
 
 const Wrapper = styled.div`
 	margin: 0.8rem 0;
@@ -53,7 +67,6 @@ const ShowMoreButton = styled.button`
 
 const RatingsGraph = styled.div`
 	padding-bottom: 1.6rem;
-	border-bottom: 1px dashed ${colors.GREY['E2']};
 `;
 
 type Props = {
@@ -64,6 +77,7 @@ type Props = {
 	reviewsCount?: number;
 	ratingsCount?: number;
 	ratingsSplit?: any;
+	reviewCountries?: TReviewCountries;
 	product?: any;
 	trackShowMoreReviewsClicks?: (...args: any[]) => any;
 	showSortOption?: boolean;
@@ -231,6 +245,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			travelerMediaData,
 			fetchTravelerMedia,
 			product: { id },
+			reviewCountries,
 		} = this.props;
 		const {
 			showCount,
@@ -284,21 +299,22 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					<RatingsGraph>
 						{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
 						{ratingBarComps}
-
-						<Conditional if={showSortOption}>
-							<SortOptions
-								displaySortDrawer={this.displaySortDrawer}
-								sortOptionSelected={sortOptionSelected}
-								displaySortOptionsDrawer={
-									displaySortOptionsDrawer
-								}
-								handleSortOptions={this.handleSortOptions}
-								applySort={this.applySort}
-								closeDrawerHandler={this.closeDrawerHandler}
-							/>
-						</Conditional>
 					</RatingsGraph>
 				</div>
+
+				<Conditional
+					if={
+						!!reviewCountries?.countries?.length &&
+						reviewCountries.countries.length > 5
+					}
+				>
+					<AggregatedCountries
+						slideAnimation
+						lang={currentLanguage}
+						reviewCountries={reviewCountries!}
+					/>
+				</Conditional>
+
 				<Conditional if={travelerMediaData}>
 					<TravelerMedia
 						{...travelerMediaData!}
@@ -307,7 +323,19 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						tgid={id}
 					/>
 				</Conditional>
+
 				{reviewSectionComps}
+
+				<Conditional if={showSortOption}>
+					<SortOptions
+						displaySortDrawer={this.displaySortDrawer}
+						sortOptionSelected={sortOptionSelected}
+						displaySortOptionsDrawer={displaySortOptionsDrawer}
+						handleSortOptions={this.handleSortOptions}
+						applySort={this.applySort}
+						closeDrawerHandler={this.closeDrawerHandler}
+					/>
+				</Conditional>
 
 				<Conditional if={showCount < this.getShowAllReviewsCount()}>
 					{collapsed ? (

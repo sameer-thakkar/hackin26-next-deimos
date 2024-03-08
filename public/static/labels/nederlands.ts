@@ -187,6 +187,8 @@ export const NL = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Waarderingen & Reviews',
 	PPRS_REVIEWS_WITH_COUNT: 'Waarderingen & Reviews ({0})',
+	PPRS_AGGREGATED_COUNTRIES:
+		'Bezoekers uit <strong>{0}</strong> en <strong>{0} andere landen</strong> hebben genoten van deze ervaring',
 	PPPR_SHOW_MORE_CTA: 'Toon meer recensies',
 	PPPR_OUT_OF_5: 'van 5',
 	RATING_LEVEL: {

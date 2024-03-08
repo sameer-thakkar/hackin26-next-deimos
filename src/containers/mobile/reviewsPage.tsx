@@ -72,8 +72,13 @@ class ReviewsPageElements extends ReviewsPageBase {
 
 		const userReviews = (this as any).userReviews;
 		const { reviewsDetails, name } = product;
-		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
-			reviewsDetails;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+			reviewCountries,
+		} = reviewsDetails;
 		const productLink = getURLSlugForEntity({
 			product,
 			paramLang: params.lang,
@@ -105,6 +110,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 					ratingsSplit={ratingsSplit}
 					currentLanguage={params.lang}
 					product={product}
+					reviewCountries={reviewCountries}
 				/>
 			</ReviewsPageWrapper>
 		);

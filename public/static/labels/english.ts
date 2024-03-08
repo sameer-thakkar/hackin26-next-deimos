@@ -186,6 +186,8 @@ export const EN = {
 	PPRS_REVIEWS_WITH_COUNT: 'Ratings & Reviews ({0})',
 	PPPR_SHOW_MORE_CTA: 'Show more reviews',
 	PPPR_OUT_OF_5: 'out of 5',
+	PPRS_AGGREGATED_COUNTRIES:
+		'Guests from <strong>{0}</strong> and <strong>over {1} countries</strong> have loved this experience',
 	RATING_LEVEL: {
 		5: 'Excellent',
 		4: 'Very Good',

@@ -707,8 +707,13 @@ class ProductPageElements extends ProductPageBase {
 			return;
 		}
 		const { reviewsDetails } = product;
-		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
-			reviewsDetails;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+			reviewCountries,
+		} = reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(reviews);
 		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const header = (
@@ -730,6 +735,7 @@ class ProductPageElements extends ProductPageBase {
 					reviewsCount={reviewsCount}
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
+					reviewCountries={reviewCountries}
 					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
 					showSortOption={true}
 					sortType={strings.MOST_RELEVANT}
@@ -1054,6 +1060,7 @@ class ProductPageElements extends ProductPageBase {
 			averageRating,
 			ratingsSplit,
 			showRatings,
+			reviewCountries,
 		} = reviewsDetails;
 		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const disableTranslate = this.shouldDisableTranslate();
@@ -1312,6 +1319,7 @@ class ProductPageElements extends ProductPageBase {
 										reviewsCount={reviewsCount}
 										ratingsCount={ratingsCount}
 										ratingsSplit={ratingsSplit}
+										reviewCountries={reviewCountries}
 										product={product}
 										trackShowMoreReviewsClicks={
 											this.trackShowMoreReviewsClicks

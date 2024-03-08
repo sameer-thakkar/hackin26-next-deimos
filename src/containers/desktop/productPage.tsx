@@ -814,7 +814,8 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { longitude, latitude } = startLocation;
-		const { reviewsCount, averageRating, showRatings } = reviewsDetails;
+		const { reviewsCount, averageRating, showRatings, reviewCountries } =
+			reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
@@ -1200,6 +1201,9 @@ class ProductPageElements extends ProductPageBase {
 												userReviews={getReviewsWithImageUrls(
 													product?.topReviews,
 												)}
+												reviewCountries={
+													reviewCountries
+												}
 												averageRating={averageRating}
 												showCount={5}
 												collapsed

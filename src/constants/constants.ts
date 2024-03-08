@@ -1719,6 +1719,9 @@ export const DINO_LOTTIE_URL =
 
 export const CASHBACK_LOTTIE_URL = `https://cdn-imgix.headout.com/assets/lottie/cashbackCoinAnimation.json`;
 
+export const HEARTS_LOTTIE_URL =
+	'https://cdn-imgix.headout.com/assets/lottie/reviewCountryBannerBackgroundHearts.json';
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',

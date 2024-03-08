@@ -119,7 +119,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			return <PageLoader />;
 		}
 
-		const { id, name, listingPrice, city } = product;
+		const { id, name, listingPrice, city, reviewsDetails } = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
 		const productLink = getURLSlugForEntity({
@@ -161,6 +161,9 @@ class ReviewsPageElements extends ReviewsPageBase {
 									showCount={20}
 									product={product}
 									showSortOption={true}
+									reviewCountries={
+										reviewsDetails.reviewCountries
+									}
 									compactHeader
 								/>
 							) : null}
