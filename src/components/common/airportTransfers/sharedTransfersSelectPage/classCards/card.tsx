@@ -45,6 +45,7 @@ export const ClassCard = ({
 	currency,
 	tgid,
 	onSelect,
+	index,
 }: TClassCardProps) => {
 	const { variantInfo, variantName } = useSelector(state => {
 		const tour = getTour(getPricing(state, tgid), tourId) as ITour;
@@ -116,7 +117,7 @@ export const ClassCard = ({
 			$selected={isSelected}
 			$isUnavailable={!isAvailable}
 			onClick={handleSelect}
-			data-qa-marker={`tier-card-${tier}`}
+			data-qa-marker={`tier-card-${index}`}
 		>
 			<Header
 				$isFullWidth={isFullWidth}

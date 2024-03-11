@@ -11,6 +11,7 @@ export type TClassCardProps = {
 	tgid: string;
 	currency: ICurrency;
 	onSelect: () => void;
+	index: number;
 };
 
 export type TClassCardData = {

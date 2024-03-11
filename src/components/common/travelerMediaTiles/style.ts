@@ -29,6 +29,7 @@ export const StyledHeadingWrapper = styled.div`
 	@media only screen and (min-width: 768px), print {
 		.navigation-buttons-container {
 			margin-right: 1.2rem;
+			z-index: 1;
 		}
 	}
 `;

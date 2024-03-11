@@ -208,7 +208,11 @@ export const PickupDropoffLocationField = ({
 							onClick={e => handleValueClick(option, e)}
 							$isSelected={option.value === selectedOption?.value}
 							$isUnavailable={!option.isAvailable}
-							data-qa-marker={`location-field-${label.withValue}-option-${option.value}`}
+							data-qa-marker={`location-field-${
+								label.withValue
+							}-option-${option.value}${
+								!option.isAvailable ? '-unavailable' : ''
+							}`}
 						>
 							<span className='option-icon'>{optionsIcon}</span>
 
@@ -256,7 +260,11 @@ export const PickupDropoffLocationField = ({
 									option.value === selectedOption?.value
 								}
 								$isUnavailable={!option.isAvailable}
-								data-qa-marker={`location-field-${label.withValue}-option-${option.value}`}
+								data-qa-marker={`location-field-${
+									label.withValue
+								}-option-${option.value}${
+									!option.isAvailable ? '-unavailable' : ''
+								}`}
 							>
 								<span className='option-icon'>
 									{optionsIcon}

@@ -119,8 +119,12 @@ export const ClassCards = ({
 			ref={containerRef}
 		>
 			{cardsData?.map(
-				({ tier, inventory, isAvailable, hasOtherPrices, tourId }) => (
+				(
+					{ tier, inventory, isAvailable, hasOtherPrices, tourId },
+					index,
+				) => (
 					<ClassCard
+						index={index}
 						tourId={tourId}
 						key={tourId}
 						tgid={productId}

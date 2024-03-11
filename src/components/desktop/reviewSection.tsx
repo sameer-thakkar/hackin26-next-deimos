@@ -70,7 +70,7 @@ const RatingsGraph = styled.div`
 `;
 
 const ReviewElementsWrapper = styled.div`
-	width: 90%;
+	width: 98%;
 `;
 
 const ShowMoreButton = styled.button`
