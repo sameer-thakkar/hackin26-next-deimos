@@ -2134,4 +2134,25 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Die Plätze konnten nicht abgerufen werden. Bitte wählen Sie die gewünschte Vorstellungszeit erneut aus.',
 		LOADING_TEXT: 'Plätze werden bestätigt',
 	},
+
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Einfache Fahrt',
+		ROUND_TRIP: 'Hin- und Rückfahrt',
+		FROM: 'Von',
+		TO: 'Nach',
+		STANDARD_TICKET: 'Standardticket',
+		BUSINESS_FIRST_CLASS_TICKET: '1. Klasse Business-Ticket',
+		TRAVEL_ANY_TIME:
+			'Fahrten sind jederzeit innerhalb der Betriebszeiten möglich:',
+		ONE_WAY_TRANSFER: 'Einfache Fahrt',
+		ROUND_TRIP_TRANSFER: 'Hin- und Rückfahrt',
+		WHERE_FROM: 'Start',
+		WHERE_TO: 'Ziel',
+		TICKET_TYPE_UNAVAILABLE: 'Nicht verfügbar',
+		NO_TRIPS_FOUND: 'Keine Fahrten gefunden',
+		TRY_RESETTING_FILTERS:
+			'Versuchen Sie, die Filter zurückzusetzen, um Ergebnisse zu sehen',
+		RESET_FILTERS: 'Filter zurücksetzen',
+		READ_LESS: 'Weniger lesen',
+	},
 };

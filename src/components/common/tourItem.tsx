@@ -29,6 +29,7 @@ import {
 	getTourOrdering,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { cleanupVariantInfo } from 'Utils/variantUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
@@ -188,15 +189,8 @@ const TourItemElements = ({
 	fetchInventory = true,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
-	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
-		/^\s*[\r\n]/gm,
-		'',
-	);
-	const finalVariantInfo = emptyLinesTrimmedVariantInfo
-		?.trim()
-		?.startsWith('<li>')
-		? `<ul>${emptyLinesTrimmedVariantInfo}</ul>`
-		: emptyLinesTrimmedVariantInfo;
+	const finalVariantInfo = cleanupVariantInfo(variantInfo);
+
 	const contentRef = useRef<HTMLDivElement | null>(null);
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
 	const { width: windowWidth } = useWindowSize();
@@ -376,7 +370,6 @@ const TourItemElements = ({
 								hasOtherPrices,
 							)}
 							showSavings
-							// @ts-expect-error TS(2740): Type 'Element' is missing the following properties... Remove this comment to see the full error message
 							noPriceFallback={
 								<SoldoutText>
 									<TextBlock

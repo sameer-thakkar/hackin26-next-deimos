@@ -207,9 +207,7 @@ export const getInventoryWithMinPrice = (inventories: any) => {
 	};
 
 	return inventories.reduce((current: any, prev: any) => {
-		return priceOf(current?.priceProfile) < priceOf(prev?.priceProfile)
-			? current
-			: prev;
+		return priceOf(current) < priceOf(prev) ? current : prev;
 	}, {});
 };
 

@@ -90,6 +90,7 @@ export const BOOKING_FLOW_TYPE = {
 	RESERVATION: 'RESERVE',
 	OPEN_DATED: 'OPEN_DATED',
 	PRIVATE_AIRPORT_TRANSFER: 'PRIVATE_AIRPORT_TRANSFER',
+	SHARED_AIRPORT_TRANSFER: 'SHARED_AIRPORT_TRANSFER',
 };
 
 export const BOOKING_FLOW_STAGE = {
@@ -1192,7 +1193,8 @@ export const ANALYTICS_FLOW_TYPE = {
 	RESERVE: 'reserve',
 	OPEN_DATED_NO_VARIANT: 'Open Dated No Variant',
 	OPEN_DATED_MULTI_VARIANT: 'Open Dated Multi Variant',
-	AIRPORT_TRANSFERS: 'Airport Transfers',
+	PRIVATE_AIRPORT_TRANSFERS: 'Private Airport Transfers',
+	SHARED_AIRPORT_TRANSFERS: 'Shared Airport Transfers',
 };
 
 export const CREDITS_TERMS_AND_CONDITIONS_LINK = '/credits-policy';

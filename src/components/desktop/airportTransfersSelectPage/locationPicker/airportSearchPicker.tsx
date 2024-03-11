@@ -4,8 +4,8 @@ import { useRouter } from 'next/router';
 
 import LoadingDots from 'Components/common/loadingDots';
 
-import { useAirportsList } from 'Hooks/airportTransfers/useAirportsList';
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/airportTransfers/useFetchTransferQuotes';
+import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
+import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
 

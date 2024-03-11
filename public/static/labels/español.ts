@@ -2174,4 +2174,24 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'No se han podido seleccionar los asientos. Vuelve a seleccionar la hora de espectáculo deseada.',
 		LOADING_TEXT: 'Confirmando tus asientos',
 	},
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Ida',
+		ROUND_TRIP: 'Ida y vuelta',
+		FROM: 'Desde',
+		TO: 'Hacia',
+		STANDARD_TICKET: 'Billete estándar',
+		BUSINESS_FIRST_CLASS_TICKET: 'Billete de 1.ª clase',
+		TRAVEL_ANY_TIME:
+			'Viaja en cualquier momento dentro del horario de funcionamiento',
+		ONE_WAY_TRANSFER: 'Traslado de ida',
+		ROUND_TRIP_TRANSFER: 'Traslado de ida y vuelta',
+		WHERE_FROM: 'Desde',
+		WHERE_TO: 'Hacia',
+		TICKET_TYPE_UNAVAILABLE: 'No disponible',
+		NO_TRIPS_FOUND: 'No se han encontrado traslados',
+		TRY_RESETTING_FILTERS:
+			'Prueba a restablecer los filtros para ver los resultados',
+		RESET_FILTERS: 'Restablecer filtros',
+		READ_LESS: 'Leer menos',
+	},
 };

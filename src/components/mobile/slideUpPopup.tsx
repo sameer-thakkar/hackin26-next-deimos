@@ -64,7 +64,7 @@ const DrawerContainer = styled.div<{
 
 		transform: ${({ $animationState }) =>
 			$animationState === 'enter' ? 'translateY(0)' : 'translateY(100%)'};
-		transition: all 250ms cubic-bezier(0, 0, 0.3, 1);
+		transition: all 250ms cubic-bezier(0.7, 0, 0.3, 1);
 
 		${({ $hideScrollBar }) =>
 			$hideScrollBar
@@ -103,7 +103,7 @@ const Background = styled.div`
 	height: 100%;
 	width: 100%;
 	background-color: rgba(0, 0, 0, 0.7);
-	transition: 200ms linear;
+	transition: 300ms cubic-bezier(0.7, 0, 0.3, 1);
 `;
 
 const Header = styled.div<{ headerPaddingBottom?: number }>`
@@ -168,7 +168,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 		headingStyles,
 		hideScrollBar = false,
 		wrapperStyles,
-		closeAnimationDelay = 100,
+		closeAnimationDelay = 300,
 		showHeading = true,
 		closeBtnDimensions = 20,
 		withoutBackground = false,

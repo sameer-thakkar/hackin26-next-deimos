@@ -15,7 +15,7 @@ import { UserIcon } from 'Assets/svg/bookingPage';
 import { Calendar } from 'Assets/svg/checkout/Calendar';
 import { Edit } from 'Assets/svg/checkout/Edit';
 
-import { useSyncStateToRoute } from 'Hooks/airportTransfers/useSyncStateToRoute';
+import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';

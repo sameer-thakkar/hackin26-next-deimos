@@ -2138,4 +2138,25 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Não foi possível selecionar os assentos. Selecione novamente a hora desejada do espetáculo.',
 		LOADING_TEXT: 'Confirmando seus assentos',
 	},
+
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Somente ida',
+		ROUND_TRIP: 'Ida e volta',
+		FROM: 'Partida',
+		TO: 'Chegada',
+		STANDARD_TICKET: 'Bilhete padrão',
+		BUSINESS_FIRST_CLASS_TICKET: 'Bilhete de 1ª classe executiva',
+		TRAVEL_ANY_TIME:
+			'Viaje a qualquer momento dentro do horário de funcionamento',
+		ONE_WAY_TRANSFER: 'Traslado de ida',
+		ROUND_TRIP_TRANSFER: 'Traslado de ida e volta',
+		WHERE_FROM: 'De onde?',
+		WHERE_TO: 'Para onde?',
+		TICKET_TYPE_UNAVAILABLE: 'Indisponível',
+		NO_TRIPS_FOUND: 'Nenhum traslado encontrado',
+		TRY_RESETTING_FILTERS:
+			'Tente redefinir os filtros para ver os resultados',
+		RESET_FILTERS: 'Redefinir filtros',
+		READ_LESS: 'Leia menos',
+	},
 };

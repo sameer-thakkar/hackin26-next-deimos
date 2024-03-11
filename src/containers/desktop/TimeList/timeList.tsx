@@ -34,7 +34,7 @@ import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { setBookingTime } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -72,6 +72,7 @@ type TimeListProps = {
 	highlight?: boolean;
 	disableAutoSelect?: boolean;
 	trackSelectionEventName?: string;
+	scrollIntoView?: boolean;
 };
 
 type TimeListState = any;
@@ -91,20 +92,27 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		isDropdownOpen: false,
 	};
 
-	scrollToCenter = () => {
+	scrollToCenter = (isDropdownOffScreen?: boolean) => {
 		const containerEl = (this as any).containerRef.current;
 		// @ts-expect-error TS(2339): Property 'shouldAutoScroll' does not exist on type... Remove this comment to see the full error message
 		const { shouldAutoScroll } = this.props;
 		if (!containerEl || !shouldAutoScroll) return;
-		const containerRect = containerEl.getBoundingClientRect();
-		const offset = 100;
-		const scrollTopDistance = window?.scrollY + containerRect.top;
-		const screenCenterDistance = window?.innerHeight / 2;
-		const elementHeight = containerRect.height + offset;
-		const scrollPosition =
-			scrollTopDistance - screenCenterDistance + elementHeight;
+		if (this.props.scrollIntoView && !isDropdownOffScreen) {
+			containerEl.scrollIntoView({
+				behavior: 'smooth',
+				block: 'nearest',
+			});
+		} else {
+			const containerRect = containerEl.getBoundingClientRect();
+			const offset = 100;
+			const scrollTopDistance = window?.scrollY + containerRect.top;
+			const screenCenterDistance = window?.innerHeight / 2;
+			const elementHeight = containerRect.height + offset;
+			const scrollPosition =
+				scrollTopDistance - screenCenterDistance + elementHeight;
 
-		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
+			if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
+		}
 	};
 
 	componentDidMount() {
@@ -205,7 +213,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				const isDropdownOffscreen = windowHeight < top + height;
 
 				if (isDropdownOffscreen) {
-					this.scrollToCenter();
+					this.scrollToCenter(isDropdownOffscreen);
 				}
 			} catch (e) {
 				//
@@ -407,6 +415,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			return;
 		}
 		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
+		// this.computeTimeInventoryMap(this.props);
 		const firstTimeSlot = this.getFirstAvailableTimeKey();
 
 		if (
@@ -420,14 +429,29 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			return;
 		}
 
-		// On first render, i.e when `prevSelectedDate` is undefined, select the first timeslot
-		if (!disableAutoSelect)
+		if (!disableAutoSelect) {
+			// On first render, i.e when `prevSelectedDate` is undefined, select the first timeslot
+			let selectedTimeKey = prevSelectedDate
+				? selectedTime
+				: firstTimeSlot;
+
+			const isSharedAirportTransferFlow =
+				this.props.product?.flowType ===
+				BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
+			if (isSharedAirportTransferFlow && selectedTime && !isSingleTime) {
+				// check if the selected time is available in the inventory for tour
+				selectedTimeKey =
+					(this as any).timeInventoryMap.find(
+						(i: any) => i.startTime === selectedTime,
+					)?.startTime ?? null;
+			}
+
 			this.onTimeSlotClick({
-				selectedTimeKey: prevSelectedDate
-					? selectedTime
-					: firstTimeSlot,
+				selectedTimeKey,
 				defaultSelection: true,
 			});
+		}
 	}
 
 	/*

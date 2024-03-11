@@ -13,8 +13,8 @@ import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSe
 import {
 	TAirportTransfersSearchFormStatePartialUpdate,
 	useFetchTransferQuotes,
-} from 'Hooks/airportTransfers/useFetchTransferQuotes';
-import { useSyncStateToRoute } from 'Hooks/airportTransfers/useSyncStateToRoute';
+} from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
@@ -35,7 +35,7 @@ import BookingFlowHeader from '../bookingFlowHeader';
 import { SearchResults } from './searchResults';
 import { MainContainer, SearchContainer } from './styles';
 
-const AirportTransfersSelectScreenDesktop = () => {
+const PrivateAirportTransfersSelectScreenDesktop = () => {
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
 	);
@@ -78,7 +78,7 @@ const AirportTransfersSelectScreenDesktop = () => {
 
 	useEffect(() => {
 		triggerSelectPageEvents({
-			flowType: ANALYTICS_FLOW_TYPE.AIRPORT_TRANSFERS,
+			flowType: ANALYTICS_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFERS,
 			price: null,
 			currencyCode: currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,
@@ -181,7 +181,7 @@ const AirportTransfersSelectScreenDesktop = () => {
 	);
 };
 
-export default AirportTransfersSelectScreenDesktop;
+export default PrivateAirportTransfersSelectScreenDesktop;
 
 const PaddingWrapper = styled.div`
 	width: 120rem;

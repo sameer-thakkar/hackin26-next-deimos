@@ -49,10 +49,7 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
-import {
-	read as readFromSessionStore,
-	write as writeToSessionStore,
-} from 'Utils/sessionStoreUtil';
+import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
 	getCurrencyCodesList,
@@ -675,7 +672,9 @@ export const getAnalyticsFlowType = (product?: any) => {
 		case BOOKING_FLOW_TYPE.RESERVATION:
 			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 		case BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER:
-			return ANALYTICS_FLOW_TYPE.AIRPORT_TRANSFERS;
+			return ANALYTICS_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFERS;
+		case BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER:
+			return ANALYTICS_FLOW_TYPE.SHARED_AIRPORT_TRANSFERS;
 		default:
 			return isMultiVariant
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
@@ -724,6 +723,9 @@ export const getDesktopFlowStage = (
 	const isPrivateAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
+	const isSharedAirportTransfer =
+		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
 	let flowStage;
 	if (
 		(date &&
@@ -741,6 +743,7 @@ export const getDesktopFlowStage = (
 			flowType &&
 			!isOpenDatedProduct &&
 			!isPrivateAirportTransfer &&
+			!isSharedAirportTransfer &&
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION
 		) {
@@ -770,6 +773,9 @@ export const getMobileFlowStage = (
 	const isPrivateAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
+	const isSharedAirportTransfer =
+		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
 	let flowStage;
 
 	if (date && time && tourId && pax) {
@@ -787,7 +793,8 @@ export const getMobileFlowStage = (
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 		flowType !== BOOKING_FLOW_TYPE.COMBO &&
 		!isOpenDatedProduct &&
-		!isPrivateAirportTransfer
+		!isPrivateAirportTransfer &&
+		!isSharedAirportTransfer
 	) {
 		flowStage = isExternalSeatmapProduct(product)
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT

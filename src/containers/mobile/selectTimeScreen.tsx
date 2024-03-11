@@ -8,6 +8,7 @@ import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
+	hasSingleTimeSlot,
 } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
@@ -18,7 +19,11 @@ import {
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE, MWEB_DRAWER_TYPES } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	MWEB_DRAWER_TYPES,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TimeList from './timeList';
@@ -89,11 +94,32 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 	};
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'timeSlots' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { id, selectedTourId, timeSlots } = this.props;
+		const {
+			id,
+			selectedTourId,
+			// @ts-expect-error TS(2339): Property 'timeSlots' does not exist on type 'Reado... Remove this comment to see the full error message
+			timeSlots,
+			product,
+			pricing,
+			selectedDate,
+		} = this.props;
+
+		const showCustomHeightForSharedTransferFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER &&
+			hasSingleTimeSlot(
+				pricing?.inventoryMap,
+				selectedDate,
+				selectedTourId,
+			);
+
 		return (
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
+					popupHeight={
+						showCustomHeightForSharedTransferFlow
+							? '40dvh'
+							: undefined
+					}
 					visible={selectedTourId !== null}
 					heading={
 						timeSlots?.length > 1

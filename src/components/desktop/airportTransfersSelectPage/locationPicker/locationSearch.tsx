@@ -5,7 +5,7 @@ import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
 import LoadingDots from 'Components/common/loadingDots';
 
-import { useGooglePlacesSearch } from 'Hooks/airportTransfers/useGooglePlacesSearch';
+import { useGooglePlacesSearch } from 'Hooks/privateAirportTransfers/useGooglePlacesSearch';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';

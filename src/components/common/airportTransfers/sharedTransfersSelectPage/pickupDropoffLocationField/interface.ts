@@ -1,0 +1,29 @@
+import type { ReactNode } from 'react';
+
+export type TOption = {
+	value: string;
+	displayValue: string;
+	priceString: string;
+	isAvailable: boolean;
+};
+
+export type TPickupDropoffLocationFieldProps = {
+	position: 'first' | 'second';
+	label: {
+		withValue: string;
+		withoutValue: string;
+	};
+	displayValue: string | null;
+	options: TOption[];
+	selectedOption: TOption | null;
+	onOptionSelect: (option: TOption) => void;
+	fieldIcon: ReactNode;
+	optionsIcon: ReactNode;
+	isMobile?: boolean;
+	showNoBorderOnMobile?: boolean;
+	ignoredClickElementRefs: React.RefObject<HTMLElement>[];
+	className: string;
+	isOptionSelectionOpen: boolean;
+	setIsOptionSelectionOpen: (value: boolean) => void;
+	mwebDrawerHeadingLabel: string;
+};

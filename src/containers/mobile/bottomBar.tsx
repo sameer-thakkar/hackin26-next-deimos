@@ -120,6 +120,7 @@ const BottomBarElements = ({
 	isRevampExp = false,
 	isPaxStage = false,
 	onNextClickHandler = () => {},
+	subtitleTextOverride = null,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -310,7 +311,7 @@ const BottomBarElements = ({
 
 				<Conditional if={!instantCheckout}>
 					<LSpan className='date-time block'>
-						{getSubtitleText()}
+						{subtitleTextOverride ?? getSubtitleText()}
 					</LSpan>
 				</Conditional>
 			</div>

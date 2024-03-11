@@ -104,6 +104,8 @@ type TourSelectionBarElementsProps = {
 	selectedVariantId?: number;
 	host?: string;
 	clickToActionLoadingState?: boolean;
+	containerClassName?: string;
+	disableScroll?: boolean;
 };
 
 const TourSelectionBarElements = ({
@@ -126,12 +128,15 @@ const TourSelectionBarElements = ({
 	checkoutMetadata,
 	experienceTimeZone,
 	clickToActionLoadingState = false,
+	containerClassName = '',
+	disableScroll = false,
 }: TourSelectionBarElementsProps) => {
-	const containerRef = React.useRef(null);
+	const containerRef = React.useRef<HTMLDivElement>(null);
 	const router = useRouter();
 	const scrollToCenter = React.useCallback(() => {
 		const containerEl = containerRef?.current;
-		if (!containerEl) return;
+		if (!containerEl || disableScroll) return;
+
 		const containerRect = (containerEl as any).getBoundingClientRect();
 		const scrollTopDistance = window?.scrollY + containerRect.top;
 		const screenCenterDistance = window?.innerHeight / 2;
@@ -170,7 +175,11 @@ const TourSelectionBarElements = ({
 	const partTwoTime = hpPartTwoTime(selectedTime);
 	const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
 	return (
-		<TourSelectionBarWrapper $marginTop={marginTop} ref={containerRef}>
+		<TourSelectionBarWrapper
+			$marginTop={marginTop}
+			ref={containerRef}
+			className={containerClassName}
+		>
 			<BarContent>
 				<SelectionDetails>
 					<Conditional if={displaySelection}>

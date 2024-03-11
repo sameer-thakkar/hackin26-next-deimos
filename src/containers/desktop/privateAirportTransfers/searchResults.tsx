@@ -8,10 +8,9 @@ import { NoResults } from 'Components/common/airportTransfers/selectPage/noResul
 import Conditional from 'Components/common/conditional';
 import { SelectPageProductCard } from 'Components/desktop/airportTransfersSelectPage/productCard';
 import { ProductCardSkeleton } from 'Components/desktop/airportTransfersSelectPage/productCard/productCardSkeletonLoader';
+import { SearchSummary } from 'Components/desktop/airportTransfersSelectPage/searchSummary';
 
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
-
-import { SearchSummary } from '../../../components/desktop/airportTransfersSelectPage/searchSummary';
 
 export const SearchResults = ({
 	status,

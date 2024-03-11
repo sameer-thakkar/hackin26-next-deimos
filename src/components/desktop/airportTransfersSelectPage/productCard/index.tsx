@@ -13,7 +13,7 @@ import { LuggageIcon, PAXIcon } from 'Assets/svg/airportTransfers/productCard';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { StarFullSvg } from 'Assets/svg/star';
 
-import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
+import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
 import { getRandomNumberBetween } from 'Utils/gen';

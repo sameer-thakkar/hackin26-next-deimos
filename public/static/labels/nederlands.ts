@@ -2118,4 +2118,25 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Het was niet mogelijk om de zitplaatsen te selecteren. Kies de gewenste voorstellingstijd opnieuw.',
 		LOADING_TEXT: 'Bevestiging van zitplaatsen',
 	},
+
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Enkele reis',
+		ROUND_TRIP: 'Heen en terug',
+		FROM: 'Van',
+		TO: 'Naar',
+		STANDARD_TICKET: 'Standaardticket',
+		BUSINESS_FIRST_CLASS_TICKET: '1e klas business ticket',
+		TRAVEL_ANY_TIME:
+			'Reizen zijn mogelijk op elk moment tijdens kantooruren',
+		ONE_WAY_TRANSFER: 'Enkele reis',
+		ROUND_TRIP_TRANSFER: 'Heen- en terugreis',
+		WHERE_FROM: 'Start',
+		WHERE_TO: 'Bestemming',
+		TICKET_TYPE_UNAVAILABLE: 'Niet beschikbaar',
+		NO_TRIPS_FOUND: 'Geen reizen gevonden',
+		TRY_RESETTING_FILTERS:
+			'Probeer de filters opnieuw in te stellen om resultaten te zien',
+		RESET_FILTERS: 'Filters terugzetten',
+		READ_LESS: 'Lees minder',
+	},
 };

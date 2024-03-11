@@ -17,8 +17,8 @@ import {
 	SwapIcon,
 } from 'Assets/svg/airportTransfers/search';
 
-import { useAirportsList } from 'Hooks/airportTransfers/useAirportsList';
-import { useGooglePlacesSearch } from 'Hooks/airportTransfers/useGooglePlacesSearch';
+import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
+import { useGooglePlacesSearch } from 'Hooks/privateAirportTransfers/useGooglePlacesSearch';
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';

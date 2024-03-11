@@ -24,7 +24,7 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { StarFullSvg } from 'Assets/svg/star';
 import { TickMarkSvg } from 'Assets/svg/tickMark';
 
-import { usePushToCheckout } from 'Hooks/airportTransfers/usePushToCheckout';
+import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';

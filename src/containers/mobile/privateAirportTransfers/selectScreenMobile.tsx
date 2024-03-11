@@ -11,8 +11,8 @@ import { ProductCardSkeletonLoaderMobile } from 'Components/mobile/airportTransf
 
 import { NoResultsSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 
-import { useFetchTransferQuotes } from 'Hooks/airportTransfers/useFetchTransferQuotes';
-import { useSyncStateToRoute } from 'Hooks/airportTransfers/useSyncStateToRoute';
+import { useFetchTransferQuotes } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { isSearchFormComplete } from 'Utils/airportTransfers';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getProduct } from 'Utils/stateUtils';
@@ -25,7 +25,7 @@ import { TransfersSearchForm } from './transfersSearchForm';
 
 const MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM = 'showMwebSearchResultsScreen';
 
-const AirportTransfersSelectScreenMobile = () => {
+const PrivateAirportTransfersSelectScreenMobile = () => {
 	const router = useRouter();
 
 	const showSearchResultsScreen =
@@ -80,7 +80,7 @@ const AirportTransfersSelectScreenMobile = () => {
 
 	useEffect(() => {
 		triggerSelectPageEvents({
-			flowType: ANALYTICS_FLOW_TYPE.AIRPORT_TRANSFERS,
+			flowType: ANALYTICS_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFERS,
 			price: null,
 			currencyCode: currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,
@@ -138,7 +138,7 @@ const AirportTransfersSelectScreenMobile = () => {
 	);
 };
 
-export default AirportTransfersSelectScreenMobile;
+export default PrivateAirportTransfersSelectScreenMobile;
 
 const StyledContainer = styled.div`
 	padding: 2.4rem;

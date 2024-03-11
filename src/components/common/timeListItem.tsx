@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -13,9 +14,11 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { ClockMin } from 'Assets/svg/selectScreen';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getProduct } from 'Utils/stateUtils';
 
 import {
 	AVAILABILITY_TYPE,
+	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_DURATION_TYPE,
@@ -409,6 +412,10 @@ const TimeListItem = ({
 		? strings.formatString(strings.VPVD_FIXED, duration)
 		: null;
 
+	const isSharedAirportTransferFlow =
+		useSelector(state => getProduct(state, tgid)?.flowType) ===
+		BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
 	if (
 		singleTimeSlotMode &&
 		openCloseTime &&
@@ -420,7 +427,9 @@ const TimeListItem = ({
 			<TimeListStrip>
 				<ClockMin className='min-clock' />
 				<div className='single-time-slot'>
-					{strings.VPTLI_ENTER_INFO}
+					{isSharedAirportTransferFlow
+						? strings.SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME
+						: strings.VPTLI_ENTER_INFO}
 					{': '}
 					<Time>
 						{strings.formatString(

@@ -11,7 +11,7 @@ import Conditional from 'Components/common/conditional';
 
 import { CalendarIcon, ClockIcon } from 'Assets/svg/airportTransfers/search';
 
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/airportTransfers/useFetchTransferQuotes';
+import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import {
 	getOrdinatedDate,

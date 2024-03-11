@@ -53,17 +53,17 @@ export const SwapButton = styled.button`
 	border: none;
 	background: none;
 	cursor: pointer;
-	transform: rotate(-90deg);
+	transform: rotate(90deg);
 
 	svg {
 		width: 3.2rem;
 		height: 3.2rem;
 	}
 
-	transition: transform 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+	transition: transform 0.3s cubic-bezier(0.7, 1, 0.3, 1);
 
 	&.reverse {
-		transform: rotate(90deg);
+		transform: rotate(270deg);
 	}
 
 	:hover circle {

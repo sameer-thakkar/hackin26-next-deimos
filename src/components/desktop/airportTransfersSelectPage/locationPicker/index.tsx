@@ -12,7 +12,7 @@ import {
 	SwapIcon,
 } from 'Assets/svg/airportTransfers/search';
 
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/airportTransfers/useFetchTransferQuotes';
+import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 
 import { AirportSearchPicker } from './airportSearchPicker';
 import { TLocationPickerProps } from './interface';

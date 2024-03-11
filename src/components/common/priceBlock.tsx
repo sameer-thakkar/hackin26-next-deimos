@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -96,7 +96,7 @@ const PriceBlock = ({
 	showSavings?: boolean;
 	cashback?: string | null;
 	saveStringOverride?: string;
-	noPriceFallback?: React.Component | null;
+	noPriceFallback?: ReactNode | null;
 	addOfferMetaData?: boolean;
 	isPinnedCard?: boolean;
 	showBestDiscount?: boolean;
@@ -112,7 +112,9 @@ const PriceBlock = ({
 		otherPricesExist,
 	} = listingPrice || {};
 
-	const savingsPercentage = showBestDiscount ? bestDiscount : getSavingsPercent({ originalPrice, finalPrice });
+	const savingsPercentage = showBestDiscount
+		? bestDiscount
+		: getSavingsPercent({ originalPrice, finalPrice });
 
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
 	const savingsString = getSavingsString(

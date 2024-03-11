@@ -91,9 +91,11 @@ const MoreDatesButtonWrapper = styled.div`
 		}
 	}
 
-	&:hover {
-		border: 1px solid ${colors.GREY['9F']};
-		background-color: ${colors.GREY_DS.G8};
+	@media (hover: hover) {
+		&:hover {
+			border: 1px solid ${colors.GREY['9F']};
+			background-color: ${colors.GREY_DS.G8};
+		}
 	}
 
 	svg {

@@ -5,8 +5,6 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import AirportTransfersSelectScreenDesktop from 'Containers/desktop/airportTransfers/airportTransfersSelectScreen';
-import AirportTransfersSelectScreenMobile from 'Containers/mobile/airportTransfers/airportTransfersSelectScreenMobile';
 import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 
 import { notify } from 'Components/common/notify';
@@ -14,7 +12,6 @@ import PageLoader from 'Components/common/pageLoader';
 
 import { getFingerprintVisitorId } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -174,6 +171,41 @@ const ComboUpsellScreen = dynamic(
 	},
 );
 
+const PrivateAirportTransfersSelectScreenMobile = dynamic(
+	() =>
+		import('Containers/mobile/privateAirportTransfers/selectScreenMobile'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const PrivateAirportTransfersSelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/privateAirportTransfers/selectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const SharedAirportTransferSelectScreenMobile = dynamic(
+	() =>
+		import(
+			'Containers/mobile/sharedAirportTransfers/selectScreenMobile'
+		).then(m => m.SharedAirportTransferSelectScreenMobile),
+	{
+		loading: PageLoader,
+	},
+);
+
+const SharedAirportTransferSelectScreenDesktop = dynamic(
+	() =>
+		import(
+			'Containers/desktop/sharedAirportTransfers/selectScreenDesktop'
+		).then(m => m.SharedAirportTransferSelectScreenDesktop),
+	{
+		loading: PageLoader,
+	},
+);
+
 type BookingFlowRouteScreenProps = {
 	location?: any;
 	calculatedLocationFromQuery?: any;
@@ -215,6 +247,9 @@ const BookingFlowRouteScreen = ({
 
 	const isPrivateAirportTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
+
+	const isSharedAirportTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
@@ -306,8 +341,10 @@ const BookingFlowRouteScreen = ({
 				return <ReservationSelectScreen isDesktop />;
 			case isPaxOnSelectPage:
 				return <SelectScreenDesktopTreatment />;
+			case isSharedAirportTransfer:
+				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
-				return <AirportTransfersSelectScreenDesktop />;
+				return <PrivateAirportTransfersSelectScreenDesktop />;
 			default:
 				return <SelectScreenDesktop isOpenDated={isOpenDated} />;
 		}
@@ -324,8 +361,14 @@ const BookingFlowRouteScreen = ({
 				);
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop={false} />;
+			case isSharedAirportTransfer:
+				return (
+					<SharedAirportTransferSelectScreenMobile
+						subStage={subStageAsPerUrl}
+					/>
+				);
 			case isPrivateAirportTransfer:
-				return <AirportTransfersSelectScreenMobile />;
+				return <PrivateAirportTransfersSelectScreenMobile />;
 			default:
 				return (
 					<SelectScreenMobile
@@ -341,6 +384,16 @@ const BookingFlowRouteScreen = ({
 		if (isHOHOPaxSelection.current) {
 			return <HOHOSelectScreenMobile />;
 		}
+
+		if (isSharedAirportTransfer)
+			return (
+				<SharedAirportTransferSelectScreenMobile
+					subStage={subStageAsPerUrl}
+				>
+					{/* @ts-expect-error */}
+					<SelectPaxScreenMobile isCombo={isCombo} />
+				</SharedAirportTransferSelectScreenMobile>
+			);
 		return (
 			<SelectScreenMobile
 				isOpenDated={isOpenDated}
@@ -367,8 +420,18 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS}`:
 			return <ReservationDetailsPage isDesktop={isDesktop} />;
 
-		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
-			return isDesktop ? null : (
+		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`: {
+			if (isDesktop) return null;
+			if (isSharedAirportTransfer)
+				return (
+					<SharedAirportTransferSelectScreenMobile
+						subStage={subStageAsPerUrl}
+					>
+						<SelectTimeScreenMobile />
+					</SharedAirportTransferSelectScreenMobile>
+				);
+
+			return (
 				<SelectScreenMobile
 					showRevampExperiment={showRevampExperiment}
 					subStage={subStageAsPerUrl}
@@ -376,6 +439,7 @@ const BookingFlowRouteScreen = ({
 					<SelectTimeScreenMobile />
 				</SelectScreenMobile>
 			);
+		}
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : getMobileSelectPaxStage();

@@ -184,10 +184,10 @@ class BookingFlowData extends React.Component<
 			);
 		}
 
-		const isAirportTransfersFlow =
+		const isPrivateAirportTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
-		if (!hasCalendarData && !isAirportTransfersFlow) {
+		if (!hasCalendarData && !isPrivateAirportTransferFlow) {
 			// combos
 			if (hasComboVariants(product) && pricing) {
 				const { tourIds } = pricing;

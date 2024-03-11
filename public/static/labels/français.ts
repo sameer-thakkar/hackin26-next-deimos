@@ -2164,4 +2164,25 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			"Les sièges n'ont pas pu être sélectionnés. Veuillez sélectionner à nouveau l'heure de spectacle souhaitée.",
 		LOADING_TEXT: 'Confirmation de vos sièges en cours',
 	},
+
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Aller simple',
+		ROUND_TRIP: 'Aller-retour',
+		FROM: 'Depuis',
+		TO: 'Vers',
+		STANDARD_TICKET: 'Billet standard',
+		BUSINESS_FIRST_CLASS_TICKET: 'Billet 1ère classe affaires',
+		TRAVEL_ANY_TIME:
+			'Voyagez à tout moment pendant les horaires d’ouverture',
+		ONE_WAY_TRANSFER: 'Navette aller simple',
+		ROUND_TRIP_TRANSFER: 'Navette aller-retour',
+		WHERE_FROM: 'Depuis',
+		WHERE_TO: 'Vers',
+		TICKET_TYPE_UNAVAILABLE: 'Indisponible',
+		NO_TRIPS_FOUND: 'Aucun voyage trouvé',
+		TRY_RESETTING_FILTERS:
+			'Essayez de réinitialiser les filtres afin de voir des résultats',
+		RESET_FILTERS: 'Modifier les filtres',
+		READ_LESS: 'Lire moins',
+	},
 };

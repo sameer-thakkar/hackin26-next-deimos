@@ -130,11 +130,13 @@ const MoreDatesButtonWrapper = styled.button<{
 		}
 	}
 
-	&:hover {
-		border: 0.1rem solid ${colors.GREY_DS.G4a};
-		border-color: ${props =>
-			(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
-		background-color: ${colors.GREY_DS.G8};
+	@media (hover: hover) {
+		&:hover {
+			border: 0.1rem solid ${colors.GREY_DS.G4a};
+			border-color: ${props =>
+				(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
+			background-color: ${colors.GREY_DS.G8};
+		}
 	}
 
 	svg {
@@ -343,6 +345,7 @@ type HorizontalDateListProps = {
 	routeToBookingFlow?: boolean;
 	highlightSelectedDateInCalendar?: boolean;
 	currenciesMap: ICurrency[];
+	wrapperClassName?: string;
 };
 
 type HorizontalDateListState = any;
@@ -401,7 +404,7 @@ class HorizontalDateList extends React.PureComponent<
 	};
 
 	componentDidMount() {
-		const { selectedDate, inventoryData, id } = this.props;
+		const { selectedDate, inventoryData, id, product } = this.props;
 		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
 
 		// Calculate dates that actually should be displayed in horizontal date list
@@ -429,7 +432,14 @@ class HorizontalDateList extends React.PureComponent<
 		const firstDateToDisplay =
 			validCachedDate || (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
-		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
+
+		const isSharedAirportTransferFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+		if (
+			inventoryMap?.[firstDateToDisplay] &&
+			!selectedDate &&
+			!isSharedAirportTransferFlow // shared transfer flow takes care of selecting a date
+		) {
 			this.onDateBlockClick({
 				selectedDateKey: firstDateToDisplay,
 				defaultSelection: true,
@@ -541,8 +551,10 @@ class HorizontalDateList extends React.PureComponent<
 			});
 		}
 
-		// Clear Tour Selection on Date Change
-		// isAltFlow - Alternate flow doesn't allow variants to be changed
+		/* Clear Tour Selection on Date Change
+		 isAltFlow - Alternate flow doesn't allow variants to be changed
+		 @remark - Alternate flow includes Shared airport transfers
+		*/
 		if (hasMultipleAvailableVariants(product) && !isSeatMap && !isAltFlow) {
 			onTourChange({ id, defaultSelection: true });
 			onVariantChange({ id, defaultSelection: true });
@@ -806,6 +818,7 @@ class HorizontalDateList extends React.PureComponent<
 			showTimeSlotsInCalendar,
 			routeToBookingFlow,
 			highlightSelectedDateInCalendar = true,
+			wrapperClassName,
 			product,
 		} = this.props;
 
@@ -814,7 +827,7 @@ class HorizontalDateList extends React.PureComponent<
 
 		return (
 			// @ts-expect-error TS(2769): No overload matches this call.
-			<DateListWrapper isSeatMap={isSeatMap}>
+			<DateListWrapper isSeatMap={isSeatMap} className={wrapperClassName}>
 				<div
 					ref={node => {
 						(this as any).dateScroll = node;
