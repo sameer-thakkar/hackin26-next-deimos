@@ -1,10 +1,11 @@
 import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { generateFilterKey } from 'Utils/gen';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
-import { TReduxState } from 'ReduxTypes/poi';
+import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
 import {
@@ -891,3 +892,37 @@ export const getPoiInfo = (
 
 export const getSeatSvg = (state: any, id: string) =>
 	state?.seatSVGs?.[String(id)]?.svg;
+
+export const getFetchPoiInfoBaseApiUrl = (
+	state: any,
+	{
+		poiId,
+		tourgroupId,
+		collectionId,
+		content,
+		location,
+		operatingSchedules,
+		language,
+	}: TPOIThunkParams & { language: string },
+) => {
+	let baseUrl;
+
+	if (poiId) {
+		baseUrl = `${getApiCDNBaseUrl(state)}/api/v1/pois/${poiId}`;
+	} else if (tourgroupId) {
+		baseUrl = `${getApiCDNBaseUrl(
+			state,
+		)}/api/v6/tour-groups/${tourgroupId}/pois`;
+	} else if (collectionId) {
+		baseUrl = `${getApiCDNBaseUrl(
+			state,
+		)}/api/v1/collection/${collectionId}/pois`;
+	}
+
+	return addQueryParamsToUrl(baseUrl, {
+		content,
+		location,
+		operatingSchedules,
+		language,
+	})!;
+};

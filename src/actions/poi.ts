@@ -2,7 +2,9 @@ import {
 	TPOIActionCollectionParam,
 	TPOIActionParam,
 	TPOIActionTGIDParam,
-	TResponse,
+	TPOIResponseByCollectionId,
+	TPOIResponseById,
+	TPOIResponseByTourGroupId,
 } from 'ReduxTypes/poi';
 
 export enum POIActions {
@@ -42,9 +44,9 @@ export const requestPOIInfoByCollectionId = (
 });
 
 export const receivePOIInfoById = (
-	info: TPOIActionParam & { response: TResponse },
+	info: TPOIActionParam & { response: TPOIResponseById },
 ): {
-	payload: TPOIActionParam & { response: TResponse };
+	payload: TPOIActionParam & { response: TPOIResponseById };
 	type: POIActions.RECEIVE_POI_INFO_BY_ID;
 } => ({
 	payload: info,
@@ -52,9 +54,9 @@ export const receivePOIInfoById = (
 });
 
 export const receivePOIInfoByTgId = (
-	info: TPOIActionTGIDParam & { response: TResponse },
+	info: TPOIActionTGIDParam & { response: TPOIResponseByTourGroupId },
 ): {
-	payload: TPOIActionTGIDParam & { response: TResponse };
+	payload: TPOIActionTGIDParam & { response: TPOIResponseByTourGroupId };
 	type: POIActions.RECEIVE_POI_INFO_BY_TGID;
 } => ({
 	payload: info,
@@ -62,9 +64,11 @@ export const receivePOIInfoByTgId = (
 });
 
 export const receivePOIInfoByCollectionId = (
-	info: TPOIActionCollectionParam & { response: TResponse },
+	info: TPOIActionCollectionParam & { response: TPOIResponseByCollectionId },
 ): {
-	payload: TPOIActionCollectionParam & { response: TResponse };
+	payload: TPOIActionCollectionParam & {
+		response: TPOIResponseByCollectionId;
+	};
 	type: POIActions.RECEIVE_POI_INFO_BY_COLLECTION_ID;
 } => ({
 	payload: info,

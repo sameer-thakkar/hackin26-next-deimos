@@ -74,12 +74,13 @@ export const poiStore = (
 
 		case POIActions.RECEIVE_POI_INFO_BY_ID: {
 			const { id, response } = payload;
-			if (!response || !response.length) return state;
+			if (!response?.poi) return state;
+
 			return {
 				...state,
 				byId: {
 					...state.byId,
-					[id]: response[0].poi,
+					[id]: response.poi,
 				},
 				isFetching: {
 					...state.isFetching,
@@ -94,7 +95,7 @@ export const poiStore = (
 		case POIActions.RECEIVE_POI_INFO_BY_TGID: {
 			const { tgid, response } = payload;
 			const poiObj: Record<number, TPoi> = {};
-			response.forEach(({ poi }) => (poiObj[poi.id] = poi));
+			response.pois?.forEach(poiItem => (poiObj[poiItem.id] = poiItem));
 			return {
 				...state,
 				byId: {
@@ -118,7 +119,7 @@ export const poiStore = (
 		case POIActions.RECEIVE_POI_INFO_BY_COLLECTION_ID: {
 			const { collectionId, response } = payload;
 			const poiObj: Record<number, TPoi> = {};
-			response.forEach(({ poi }) => (poiObj[poi.id] = poi));
+			response.pois?.forEach(poiItem => (poiObj[poiItem.id] = poiItem));
 			return {
 				...state,
 				byId: {

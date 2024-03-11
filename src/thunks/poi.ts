@@ -1,8 +1,11 @@
 import { notify } from 'Components/common/notify';
 
 import { error } from 'Utils/logUtils';
-import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import {
+	getCurrentLanguageCode,
+	getFetchPoiInfoBaseApiUrl,
+	shouldFetch,
+} from 'Utils/stateUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -29,17 +32,15 @@ export const fetchPoiInfo =
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrl({
-			state,
-		})}/api/v1/poi/${poiId ? `${poiId}/` : ''}`;
-		const url = addQueryParamsToUrl(urlBase, {
-			...(tourgroupId && { tourgroupId }),
-			...(collectionId && { collectionId }),
+		const url = getFetchPoiInfoBaseApiUrl(state, {
+			poiId,
+			tourgroupId,
+			collectionId,
 			content,
 			location,
 			operatingSchedules,
 			language: lang,
-		})!;
+		});
 
 		if (!shouldFetch(state, url, 120)) return Promise.resolve();
 

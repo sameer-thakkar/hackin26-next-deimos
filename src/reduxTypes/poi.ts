@@ -50,7 +50,19 @@ export type TPOIActionCollectionParam = TPOIActionBaseParam & {
 	collectionId: number;
 };
 
-export type TResponse = Array<{ poi: TPoi }>;
+export type TPOIResponseByCollectionId = {
+	collectionId: number;
+	pois: Array<TPoi>;
+};
+
+export type TPOIResponseByTourGroupId = {
+	tourGroupId: number;
+	pois: Array<TPoi>;
+};
+
+export type TPOIResponseById = {
+	poi: TPoi;
+};
 
 // REDUCER
 
