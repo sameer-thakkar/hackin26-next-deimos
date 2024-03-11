@@ -13,6 +13,7 @@ export const SearchUnitContainer = styled.div<{
 	margin-top: -0.8rem;
 	position: relative;
 
+	z-index: 1;
 	@media (max-width: 768px) {
 		z-index: ${({ $isAnyPopupOpenOnMweb }) =>
 			$isAnyPopupOpenOnMweb ? 1112 : 1};
