@@ -378,7 +378,9 @@ const BookNowCTA = styled.div<{
 		background-color: ${colors.WHITE};
 		${({ $isDiscounted }) =>
 			!$isDiscounted &&
-			'box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);'}
+			css`
+				box-shadow: 0 -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+			`}
 
 		.product-price-section,
 		.btn-wrapper {
@@ -392,6 +394,10 @@ const BookNowCTA = styled.div<{
 	${({ $isRedesigned }) =>
 		!$isRedesigned &&
 		`
+		.book-cta {
+			box-shadow: 0 -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+		}
+
 		.btn-wrapper {
 			flex-basis: 18.2rem;
 			flex-grow: 1;

@@ -339,6 +339,7 @@ const LongDescriptors = ({
 					return (
 						<Descriptor
 							key={index}
+							$isRedesigned={isRedesigned}
 							className={classNames({
 								'is-combo':
 									!!operatingHoursTableInfo?.isCombo &&

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -25,7 +25,7 @@ export const DescriptorsWrapper = styled.div`
 	}
 `;
 
-export const Descriptor = styled.div`
+export const Descriptor = styled.div<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: flex-start;
 	gap: 0.8rem;
@@ -46,9 +46,13 @@ export const Descriptor = styled.div`
 				&-info {
 					grid-area: info;
 
-					&.no-subtext {
-						margin-top: 1rem;
-					}
+					${({ $isRedesigned }) =>
+						$isRedesigned &&
+						css`
+							&.no-subtext {
+								margin-top: 1rem;
+							}
+						`};
 				}
 
 				&-action {
