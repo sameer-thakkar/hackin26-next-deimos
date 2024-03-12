@@ -377,6 +377,7 @@ CategoryPage.getInitialProps = async ({
 					params: query,
 					listPageInfo: categoryInfo,
 					pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
+					localizedStrings,
 				}),
 				...(faqSlices.length
 					? [getFaqSlicesScriptMeta({ slices: faqSlices })]

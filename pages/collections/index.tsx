@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { renderError } from 'Server/errors';
+
 import CollectionsSitemap from 'Containers/common/collectionSitemap';
 
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
@@ -12,6 +14,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getHrefLangTags } from 'Utils/metaTagUtils';
+import { getCollectionsCodes } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCollectionsByParams } from 'Thunks/collectionsList';
@@ -35,6 +38,7 @@ CollectionsSitemapPage.getInitialProps = async ({
 	pathname,
 	asPath,
 	localizedStrings,
+	res,
 }: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -66,6 +70,9 @@ CollectionsSitemapPage.getInitialProps = async ({
 		limit,
 		offset,
 	});
+	const collectionIds = getCollectionsCodes(store.getState(), urlParams);
+
+	if (!collectionIds?.length) return renderError(res, 404);
 
 	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS_SITEMAP));
 	const getMetaTitle = () => {
