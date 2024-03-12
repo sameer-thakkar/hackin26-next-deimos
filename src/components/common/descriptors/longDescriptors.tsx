@@ -137,7 +137,7 @@ const LongDescriptors = ({
 			label: strings.PPD_FREE_CANCEL,
 			subtext: strings.formatString(
 				strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS,
-				cancellationPolicy.cancellableUpTo / 60,
+				Math.floor(cancellationPolicy.cancellableUpTo / 60),
 			),
 		},
 		EXTENDED_VALIDITY: {
