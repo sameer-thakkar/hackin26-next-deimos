@@ -22,6 +22,9 @@ const SortTypeText = styled.span`
 
 type Props = {
 	filterPage?: boolean;
+	onChange?: (sortType: any, sortOrder: any) => void;
+	filters?: any;
+	productIds?: Array<number>;
 };
 
 class SortOrders extends React.Component<Props> {

@@ -27,6 +27,7 @@ const Image: React.FC<CustomImageProps> = ({
 	fit = null,
 	enhance,
 	cropFaces = true,
+	useEmptyPlaceholder = false,
 	...otherProps
 }) => {
 	const sanitizedUrl = sanitiseImageUrl({
@@ -84,6 +85,14 @@ const Image: React.FC<CustomImageProps> = ({
 		...getLayoutAssociatedFutureImageStyle(layout),
 	};
 
+	const getImagePlaceholderType = () => {
+		if (useEmptyPlaceholder) {
+			return 'empty';
+		} else {
+			return priority ? 'empty' : 'blur';
+		}
+	};
+
 	return (
 		<NextFutureImage
 			// @ts-expect-error TS(2322): Type 'number | null | undefined' is not assignable... Remove this comment to see the full error message
@@ -95,7 +104,7 @@ const Image: React.FC<CustomImageProps> = ({
 			loader={imgixLoader}
 			src={finalUrl}
 			alt={altText || ''}
-			placeholder={!priority ? 'blur' : 'empty'}
+			placeholder={getImagePlaceholderType()}
 			blurDataURL={blurDataURL}
 			css={{
 				filter: 'unset !important',

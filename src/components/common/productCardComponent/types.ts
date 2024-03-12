@@ -21,6 +21,7 @@ export type Props = {
 	isProductCardActive?: boolean;
 	isCardInCarousel?: boolean;
 	isParentVisible?: boolean;
+	isOnProductCardGrid?: boolean;
 	parentIdentifier?: string;
 	updateActiveProductCard?: (activeCardIdentifier: string | null) => void;
 	updateProductCardQueue?: (

@@ -35,14 +35,14 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const CategoryPageDesktop = dynamic(
-	() => import('Containers/desktop/categoryPage'),
+const GlobalCategoryPageDesktop = dynamic(
+	() => import('Containers/desktop/globalCategoryPage'),
 	{
 		loading: PageLoader,
 	},
 );
-const CategoryPageMobile = dynamic(
-	() => import('Containers/mobile/categoryPage'),
+const GlobalCategoryPageMobile = dynamic(
+	() => import('Containers/mobile/globalCategoryPage'),
 	{
 		loading: PageLoader,
 	},
@@ -54,9 +54,9 @@ const CategoryPage = (props: any) => {
 	if (error) return <Error statusCode={statusCode} />;
 
 	return PlatformUtils.isDesktop() ? (
-		<CategoryPageDesktop {...props} />
+		<GlobalCategoryPageDesktop {...props} />
 	) : (
-		<CategoryPageMobile {...props} />
+		<GlobalCategoryPageMobile {...props} />
 	);
 };
 

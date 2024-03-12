@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
-import styled from 'styled-components';
 
+import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 import LoadingButton from 'Components/common/loadingButton';
 
 import { trackEvent } from 'Utils/analytics';
+import { scrollElementToBelowHeader } from 'Utils/gen';
 import {
 	getQueryObject,
 	getStringifiedQueryFromObject,
@@ -14,8 +15,10 @@ import {
 	replacePageQuery,
 } from 'Utils/urlUtils';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+	CITY_CATEGORY_PAGE_FILTER_AND_PAGINATION_KEYS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS,
 } from 'Constants/constants';
@@ -50,7 +53,19 @@ type ProductCardGridProps = {
 	eagerLoadFirstImage?: boolean;
 	parentIdentifier?: string;
 	personaAffinityId?: number;
+	isCityCategoryPage?: boolean;
+	selectedSubCategoryIds?: number[];
+	showCollapseAllBtn?: boolean;
+	autoScrollToLastProductCard?: boolean;
+	sectionHeadingHTMLElement?: HTMLElement | null;
+	cardsToLoad?: number;
+	expandScrollOffset?: number;
+	collapseScrollOffset?: number;
 };
+
+let INITIAL_LIMIT_PAGINATION = NEXT_NEW_PRODUCTS_PAGINATION;
+let LAST_PRODUCT_CARD_ID: number;
+let USE_EXPAND_AUTO_SCROLL_FLAG = false;
 
 const ProductCardGrid = (props: ProductCardGridProps) => {
 	const {
@@ -72,10 +87,31 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		eagerLoadFirstImage = false,
 		parentIdentifier = 'product-card-grid',
 		personaAffinityId,
+		isCityCategoryPage,
+		selectedSubCategoryIds,
+		showCollapseAllBtn,
+		autoScrollToLastProductCard,
+		cardsToLoad = NEXT_NEW_PRODUCTS_PAGINATION,
+		sectionHeadingHTMLElement,
+		expandScrollOffset,
+		collapseScrollOffset,
 	} = props;
+	const EXPAND_SCROLL_OFFSET = expandScrollOffset
+		? expandScrollOffset
+		: isMobile
+		? 115
+		: 210;
+	const COLLAPSE_SCROLL_OFFSET = collapseScrollOffset
+		? collapseScrollOffset
+		: isMobile
+		? 94
+		: 112;
 
 	const [currentProductIds, setCurrentProductIds] =
 		useState<number[]>(latestProductIds);
+	const [hasCollapsed, setHasCollapsed] = useState(false);
+	const [hasUsedShowMore, setHasUsedShowMore] = useState(false);
+	const [showMoreClickCount, setShowMoreClickCount] = useState(1);
 
 	useEffect(() => {
 		setCurrentProductIds(
@@ -84,6 +120,48 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				: latestProductIds,
 		);
 	}, [latestProductIds]);
+
+	useEffect(() => {
+		// Resetting click count as soon as the filters change
+		setShowMoreClickCount(1);
+	}, [selectedSubCategoryIds]);
+
+	useEffect(() => {
+		// Auto Focuses on the latest card
+		if (
+			currentProductIds?.length &&
+			autoScrollToLastProductCard &&
+			LAST_PRODUCT_CARD_ID &&
+			USE_EXPAND_AUTO_SCROLL_FLAG
+		) {
+			scrollToProductCardById(LAST_PRODUCT_CARD_ID);
+		}
+		LAST_PRODUCT_CARD_ID = currentProductIds[currentProductIds.length - 1];
+		USE_EXPAND_AUTO_SCROLL_FLAG = false;
+	}, [currentProductIds]);
+
+	const scrollToProductCardById = (productCardId: number) => {
+		const productCardElem = document.getElementById(
+			`product-card-container-${productCardId}`,
+		);
+
+		const productCardElemBoundingRect =
+			productCardElem?.getBoundingClientRect();
+
+		if (productCardElemBoundingRect) {
+			setTimeout(() => {
+				window.scrollTo({
+					top:
+						window.scrollY +
+						productCardElemBoundingRect.top +
+						productCardElemBoundingRect.height -
+						EXPAND_SCROLL_OFFSET,
+
+					behavior: 'smooth',
+				});
+			}, 100);
+		}
+	};
 
 	const getProductCards = () => {
 		return currentProductIds?.map((productId: number, i: number) => {
@@ -99,6 +177,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				<LazyComponent
 					target={isLazyLoadApplicable ? 'USER' : 'NONE'}
 					key={productId}
+					id={`product-card-container-${productId}`}
 				>
 					<ProductCard
 						cardIndex={i}
@@ -106,6 +185,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 						fullWidthCards={isMobile}
 						verticalGapBetweenCard
 						parentIdentifier={parentIdentifier}
+						isOnProductCardGrid
 						{...props}
 					/>
 				</LazyComponent>
@@ -114,25 +194,38 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 	};
 
 	const { href } = location;
+
+	const getConstantQueryParamKeys = () => {
+		if (personaAffinityId) {
+			return PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS;
+		} else if (isCityCategoryPage) {
+			return CITY_CATEGORY_PAGE_FILTER_AND_PAGINATION_KEYS;
+		} else {
+			return CATEGORY_PAGE_DEFAULT_SORTING_PARAMS;
+		}
+	};
+
 	const query = keepKeysBasedOnConstant(
 		getQueryObject({
 			search: pageSortingParams,
 		}),
-		personaAffinityId
-			? PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS
-			: CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+		getConstantQueryParamKeys(),
 	);
+
 	// @ts-expect-error TS(2339): Property 'limit' does not exist on type '{}'.
-	const { limit = NEXT_NEW_PRODUCTS_PAGINATION } = query;
-	const nextPageLimit = limit
-		? Number(limit) + NEXT_NEW_PRODUCTS_PAGINATION
-		: NEXT_NEW_PRODUCTS_PAGINATION;
+	const { limit = cardsToLoad } = query;
+
+	useEffect(() => {
+		INITIAL_LIMIT_PAGINATION = limit;
+	}, []);
+
+	const nextPageLimit = limit ? Number(limit) + cardsToLoad : cardsToLoad;
 	const nextPageAPIQueryObj = Object.assign({}, query, {
 		offset: 0,
 		limit: nextPageLimit,
 	});
 	const nextPageAPIQueryObjForBot = Object.assign({}, query, {
-		offset: nextPageLimit - NEXT_NEW_PRODUCTS_PAGINATION,
+		offset: nextPageLimit - cardsToLoad,
 		limit: nextPageLimit,
 	});
 	const nextPageAPIQuery = getStringifiedQueryFromObject(nextPageAPIQueryObj);
@@ -140,9 +233,58 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		nextPageAPIQueryObjForBot,
 	);
 	const nextPageUrlForBot = `${href}?${nextPageAPIQueryForBot}`;
+
 	const onShowMoreClick = (e: MouseEvent) => {
 		e.preventDefault();
 		setPageSortingParams(nextPageAPIQuery);
+		setHasCollapsed(false);
+		setHasUsedShowMore(true);
+		USE_EXPAND_AUTO_SCROLL_FLAG = true;
+
+		if (personaAffinityId) {
+			showMoreClickCallback(nextPageAPIQueryObj);
+		} else
+			showMoreClickCallback({
+				cityCode,
+				queryParams: nextPageAPIQuery,
+				limit: nextPageLimit,
+				nextPageUrl: null,
+				categoryId,
+			});
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.PAGINATION_CLICKED,
+			[ANALYTICS_PROPERTIES.TYPE]: 'Show More',
+			'Next Items Count':
+				nextPageLimit > totalItems
+					? Math.max(totalItems - limit, 0)
+					: cardsToLoad,
+			[ANALYTICS_PROPERTIES.CLICK_COUNT]: showMoreClickCount,
+		});
+		setShowMoreClickCount(prevCount => prevCount + 1);
+		let finalPageQueryObj: Record<string, any> = {
+			...nextPageAPIQueryObj,
+		};
+		if (isCityCategoryPage && selectedSubCategoryIds?.length) {
+			finalPageQueryObj = {
+				...finalPageQueryObj,
+				subCategoryIds: selectedSubCategoryIds.join(', '),
+			};
+		}
+
+		replacePageQuery(finalPageQueryObj, false, {});
+	};
+
+	const onCollapseAllClick = (e: MouseEvent) => {
+		e.preventDefault();
+		let initialPageAPIQueryObj: Record<string, any> = {
+			...nextPageAPIQueryObj,
+			offset: 0,
+			limit: INITIAL_LIMIT_PAGINATION,
+		};
+		const initialPageAPIQuery = getStringifiedQueryFromObject(
+			initialPageAPIQueryObj,
+		);
+		setPageSortingParams(initialPageAPIQuery);
 
 		if (personaAffinityId) {
 			showMoreClickCallback(nextPageAPIQueryObj);
@@ -155,18 +297,30 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				categoryId,
 			});
 
+		if (isCityCategoryPage && selectedSubCategoryIds?.length) {
+			initialPageAPIQueryObj = {
+				...initialPageAPIQueryObj,
+				subCategoryIds: selectedSubCategoryIds.join(', '),
+			};
+		}
+		setHasCollapsed(true);
+		setShowMoreClickCount(1);
 		trackEvent({
-			eventName: 'Pagination Clicked',
-			Type: 'Show More',
-			'Next Items Count':
-				nextPageLimit > totalItems
-					? Math.max(totalItems - limit, 0)
-					: NEXT_NEW_PRODUCTS_PAGINATION,
+			eventName: ANALYTICS_EVENTS.PAGINATION_CLICKED,
+			[ANALYTICS_PROPERTIES.TYPE]: 'Collapse All',
 		});
-		// Remove this after final testing
-		// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
-		replacePageQuery(nextPageAPIQueryObj, false);
+
+		if (autoScrollToLastProductCard && sectionHeadingHTMLElement) {
+			scrollElementToBelowHeader(
+				sectionHeadingHTMLElement,
+				COLLAPSE_SCROLL_OFFSET,
+				isMobile,
+			);
+		}
+
+		replacePageQuery(initialPageAPIQueryObj, false, {});
 	};
+
 	const productListWrapperClass = classNames({
 		'product-list-wrapper': true,
 		'mobile-list-wrapper': isMobile,
@@ -187,7 +341,9 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 			<div className={productGridWrapperClass}>{getProductCards()}</div>
 			{!showMoreItem && (
 				<div className='display-flex'>
-					{(!!nextOffset && nextOffset > 0) || isLoading ? (
+					{(!!nextOffset && nextOffset > 0) ||
+					isLoading ||
+					hasCollapsed ? (
 						<LoadingButton
 							text={strings.SHOW_MORE}
 							isLoading={isLoading}
@@ -197,7 +353,17 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 							// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
 							isMobile={isMobile}
 						/>
-					) : null}
+					) : (
+						<Conditional if={hasUsedShowMore && showCollapseAllBtn}>
+							<LoadingButton
+								text={strings.COLLAPSE_ALL}
+								onClick={onCollapseAllClick}
+								classNames={loadingButtonClass}
+								// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
+								isMobile={isMobile}
+							/>
+						</Conditional>
+					)}
 				</div>
 			)}
 		</div>

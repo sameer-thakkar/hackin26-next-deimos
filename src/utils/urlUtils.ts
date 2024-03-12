@@ -13,8 +13,10 @@ import {
 	FILTER_AND_SORT_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
+	NEXT_NEW_PRODUCTS_PAGINATION,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
+	SORT_FILTER_KEYS,
 	UserProfileTypes,
 } from 'Constants/constants';
 
@@ -750,3 +752,24 @@ export const isHelpPageUrl = (pathname: string): boolean =>
 
 export const isConfirmationPageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/confirmation'));
+
+export const getPageNumberFromPageSortingParams = (
+	pageSortingParams: string,
+	limit: number = NEXT_NEW_PRODUCTS_PAGINATION,
+) => {
+	try {
+		const queryObject = new URLSearchParams(pageSortingParams);
+		const pageNo = parseInt(queryObject.get(QUERY_PARAM.LIMIT)!) / limit;
+		return pageNo ? pageNo : null;
+	} catch (e) {
+		return null;
+	}
+};
+
+export const hasUrlSortingParams = (pageSortingParams: string) => {
+	const queryObject = new URLSearchParams(pageSortingParams);
+	return (
+		queryObject.has(SORT_FILTER_KEYS[0]) ||
+		queryObject.has(SORT_FILTER_KEYS[1])
+	);
+};

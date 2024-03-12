@@ -43,7 +43,9 @@ const FilterWrapper = styled.div`
 	}
 `;
 
-const FilterApplyWrapper = styled.div<{ filters?: Record<string, any>[] }>`
+const FilterApplyWrapper = styled.div<{
+	filters?: Record<string, any>[];
+}>`
 	position: fixed;
 	left: 0;
 	right: 0;
@@ -279,11 +281,10 @@ const FiltersSection = (props: FiltersSectionProps) => {
 				<LH3 className='section-name'>{strings.CPF_SORT_BY}</LH3>
 				<div className='filter-section-content'>
 					<SortOrders
-						// @ts-expect-error TS(2322): Type '{ onChange: (sortType: any, sortOrder: any) ... Remove this comment to see the full error message
 						onChange={onSortFiltersChanged}
 						filters={filters}
 						productIds={productIds}
-						filterPage={true}
+						filterPage
 					/>
 				</div>
 				<LH3 className='section-name'>{strings.CPF_EVENT_DATE}</LH3>

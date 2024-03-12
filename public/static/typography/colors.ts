@@ -54,6 +54,7 @@ const colors = {
 		FA: '#fafafa',
 		G3: '#828282',
 		G7: '#f0f0f0',
+		G8: '#F8F8F8',
 		['6A']: '#6a6a6a',
 		['9A']: '#9a9a9a',
 		['9F']: '#9f9f9f',
@@ -130,6 +131,7 @@ const colors = {
 	DARK_BLOB_BG: '#FF007A',
 	DARK_PURPLE_AVATAR_BG: '#231429',
 	DARK_PURPLE_BANNER_BG: '#140029',
+	DARK_PURPLE_CARD_BG: '#2e1f3e',
 	PALE_BLUE: '#EFF4FF',
 	PALE_CYAN: '#EFFCFF',
 };

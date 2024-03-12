@@ -1,3 +1,5 @@
+import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
+
 import {
 	getCityUrlAsPath,
 	getCityUrlHref,
@@ -58,6 +60,7 @@ type OwnPropsType = {
 	lang?: string;
 	isExperiencePage?: boolean;
 	isOnCollectionPage?: boolean;
+	isOnTicketedSubCategoryPage?: boolean;
 	primaryCategory?: string | number;
 };
 
@@ -164,13 +167,14 @@ export const categoryDropdownProps = (
 export const getCategoriesAndSubCategoriesInfo = (
 	state: any,
 	ownProps: OwnPropsType,
-) => {
+): Array<TCategoriesAndSubCategoriesInfoItem> => {
 	const {
 		cityCode = GLOBAL_CITY_CODE,
 		isHeaderDropdown,
 		isFilters,
 		subCategoryCarousel,
 		lang,
+		isOnTicketedSubCategoryPage,
 	} = ownProps;
 	let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
 	const cityId = getCityIdByCityCode(state, cityCode);
@@ -267,20 +271,25 @@ export const getCategoriesAndSubCategoriesInfo = (
 				});
 			});
 		});
+
+	if (isOnTicketedSubCategoryPage) {
+		categoriesAndSubCategoriesInfo = categoriesAndSubCategoriesInfo.filter(
+			({ id }) => id !== ALL_SUB_CATEGORIES,
+		);
+	}
+
 	return categoriesAndSubCategoriesInfo;
 };
 
 export const getSubCategoriesInfoByCategoryId = (
-	categoriesAndSubCategoriesInfo: any,
-	selectedCategoryId: any,
+	categoriesAndSubCategoriesInfo: Array<TCategoriesAndSubCategoriesInfoItem>,
+	selectedCategoryId: number,
 ) => {
-	// @ts-expect-error TS(7034): Variable 'subCategoryInfo' implicitly has type 'an... Remove this comment to see the full error message
-	let subCategoryInfo = [];
+	let subCategoryInfo: Array<TCategoriesAndSubCategoriesInfoItem> = [];
 	categoriesAndSubCategoriesInfo.forEach((category: any) => {
 		const { categoryId } = category;
 		if (categoryId === selectedCategoryId) subCategoryInfo.push(category);
 	});
-	// @ts-expect-error TS(7005): Variable 'subCategoryInfo' implicitly has an 'any[... Remove this comment to see the full error message
 	return subCategoryInfo;
 };
 

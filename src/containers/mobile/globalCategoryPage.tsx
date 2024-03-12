@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
+import type { TGlobalCategoryPageProps } from 'Containers/desktop/globalCategoryPage';
 import {
 	CategoriesGridSection,
 	CategoryBlock,
@@ -106,7 +107,7 @@ const DownloadSection = dynamic(
 	() => import('Components/mobile/downloadSection'),
 );
 const SubCategoryCarousel = dynamic(
-	() => import('Components/mobile/subCategoryCarousel'),
+	() => import('Components/common/subCategoryCarousel'),
 );
 const WhyHeadoutStrip = dynamic(
 	() => import('Components/mobile/whyHeadoutStrip'),
@@ -237,10 +238,12 @@ const ResultsDataAndCityName = styled.div`
 	margin: 3.2rem 2.4rem 0;
 	justify-content: space-between;
 	align-items: flex-end;
+
 	.city-name {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	}
+
 	.numbers-info {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -253,26 +256,29 @@ const ProductsNotFoundContainer = styled.div`
 	justify-content: center;
 	align-items: center;
 	margin: 2.4em 0;
+
 	svg {
 		width: 24em;
 		height: 24em;
 	}
+
 	p.no-results-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 
-const CategoryModalContent = styled.div`
+export const CategoryModalContent = styled.div`
 	display: flex;
 	flex-direction: column;
 	margin-bottom: 1.2em;
+
 	.modal-heading-section {
 		margin: 0;
 	}
 `;
 
-const CategoryHeadingSection = styled.div`
+export const CategoryHeadingSection = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -281,6 +287,7 @@ const CategoryHeadingSection = styled.div`
 	svg {
 		width: 1.6em;
 		height: 1.6em;
+
 		path {
 			stroke: ${colors.GREY['44']};
 		}
@@ -316,47 +323,28 @@ const FeedSectionHeader = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
-const CategoryPageElements = ({
-	// @ts-expect-error TS(7031): Binding element 'categoryId' implicitly has an 'an... Remove this comment to see the full error message
+const GlobalCategoryPageElements = ({
 	categoryId,
-	// @ts-expect-error TS(7031): Binding element 'pageType' implicitly has an 'any'... Remove this comment to see the full error message
 	pageType,
-	// @ts-expect-error TS(7031): Binding element 'lang' implicitly has an 'any' typ... Remove this comment to see the full error message
 	lang,
-	// @ts-expect-error TS(7031): Binding element 'city' implicitly has an 'any' typ... Remove this comment to see the full error message
 	city,
-	// @ts-expect-error TS(7031): Binding element 'helmetFunctions' implicitly has a... Remove this comment to see the full error message
 	helmetFunctions,
-	// @ts-expect-error TS(7031): Binding element 'location' implicitly has an 'any'... Remove this comment to see the full error message
 	location,
-	// @ts-expect-error TS(7031): Binding element 'productListInfo' implicitly has a... Remove this comment to see the full error message
 	productListInfo,
-	// @ts-expect-error TS(7031): Binding element 'onFetchProductList' implicitly ha... Remove this comment to see the full error message
 	onFetchProductList,
-	// @ts-expect-error TS(7031): Binding element 'entityDetails' implicitly has an ... Remove this comment to see the full error message
 	entityDetails,
-	// @ts-expect-error TS(7031): Binding element 'categoriesAndSubCategoriesInfoByC... Remove this comment to see the full error message
 	categoriesAndSubCategoriesInfoByCityCode,
-	// @ts-expect-error TS(7031): Binding element 'categoriesAndSubCategoriesInfoWor... Remove this comment to see the full error message
 	categoriesAndSubCategoriesInfoWorldWide,
-	// @ts-expect-error TS(7031): Binding element 'isSubCategoryPage' implicitly has... Remove this comment to see the full error message
 	isSubCategoryPage,
-	// @ts-expect-error TS(7031): Binding element 'subCategoryId' implicitly has an ... Remove this comment to see the full error message
 	subCategoryId,
-	// @ts-expect-error TS(7031): Binding element 'categoryDetails' implicitly has a... Remove this comment to see the full error message
 	categoryDetails,
-	// @ts-expect-error TS(7031): Binding element 'prismicLongFormContent' implicitl... Remove this comment to see the full error message
 	prismicLongFormContent,
-	// @ts-expect-error TS(7031): Binding element 'collectionIds' implicitly has an ... Remove this comment to see the full error message
 	collectionIds,
-	// @ts-expect-error TS(7031): Binding element 'blogPosts' implicitly has an 'any... Remove this comment to see the full error message
 	blogPosts,
-	// @ts-expect-error TS(7031): Binding element 'nearByCityCodes' implicitly has a... Remove this comment to see the full error message
 	nearByCityCodes,
-	// @ts-expect-error TS(7031): Binding element 'citiesMap' implicitly has an 'any... Remove this comment to see the full error message
 	citiesMap,
 	...props
-}) => {
+}: TGlobalCategoryPageProps) => {
 	const [filters, setFilters] = React.useState(getFilters(location) || {});
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
@@ -620,7 +608,7 @@ const CategoryPageElements = ({
 						selectedCategoryId={Number(categoryId)}
 						subCategoryCarousel
 						isSubCategoryPage={isSubCategoryPage}
-						subCategoryId={subCategoryId}
+						subCategoryId={Number(subCategoryId)}
 					/>
 				</Conditional>
 
@@ -690,7 +678,7 @@ const CategoryPageElements = ({
 								nextPageUrl={nextPageUrl}
 								showCityName={false}
 								cityCode={cityCode}
-								categoryId={categoryId}
+								categoryId={Number(categoryId)}
 								showShowMore={!!nextOffset}
 								showMoreClickCallback={onFetchProductList}
 								totalItems={totalItems}
@@ -816,7 +804,6 @@ const CategoryPageElements = ({
 							</CategoryHeadingSection>
 							<Divider />
 							<SortOrders
-								// @ts-expect-error TS(2322): Type '{ onChange: (sortType: any, sortOrder: any) ... Remove this comment to see the full error message
 								onChange={onSortFiltersChanged}
 								filters={filters}
 							/>
@@ -945,8 +932,10 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	};
 };
 
-const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
+const connectGlobalCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
+const GlobalCategoryPage = connectGlobalCategoryPage(
+	withCookies(GlobalCategoryPageElements),
+);
 
-export default CategoryPage;
+export default GlobalCategoryPage;

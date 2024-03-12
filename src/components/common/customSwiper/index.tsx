@@ -412,8 +412,8 @@ export const Swiper = ({
 						setWasLastScrollCustom(isCustomScrollingInProgress);
 
 						/* If isCustomScrollingInProgress is false, and still observer runs means 
-						it is coming because of a swipe. If it is coming from a swipe, call stopAutoplay fn 
-						if autoplay is true, and start it again. This ensures that the interval restarts. */
+                        it is coming because of a swipe. If it is coming from a swipe, call stopAutoplay fn 
+                        if autoplay is true, and start it again. This ensures that the interval restarts. */
 						if (!isCustomScrollingInProgress) {
 							startAutoPlay(); // Didn't call stopAutoPlay as this fn intercally calls stopAutoPlay
 						}

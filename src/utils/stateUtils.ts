@@ -1,9 +1,16 @@
+import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { generateFilterKey } from 'Utils/gen';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import {
+	addQueryParamsToUrl,
+	addQueryParamToString,
+	getApiCDNBaseUrl,
+} from 'Utils/urlUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
+import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
+import type { TCollection } from 'ReduxTypes/collection';
 import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
@@ -195,8 +202,10 @@ export const getBanners = ({
 	const {
 		bannersList = [],
 		isFetching,
-	}: { bannersList?: BannersData; isFetching?: boolean } =
-		state?.banners?.[cityKey]?.[platformParam] || {};
+	}: {
+		bannersList?: BannersData;
+		isFetching?: boolean;
+	} = state?.banners?.[cityKey]?.[platformParam] || {};
 
 	switch (true) {
 		case bannersList?.length > 0:
@@ -533,7 +542,7 @@ export const getCollectionCardIdsByPersonaId = (
 	return state?.collectionsStore?.byCityCodeAndPersonaId?.[key];
 };
 
-export const getCollectionCardById = (state: any, id: any) => {
+export const getCollectionCardById = (state: any, id: any): TCollection => {
 	return state?.collectionsStore?.byCardIds?.[String(id)];
 };
 
@@ -541,7 +550,7 @@ export const getCategoriesInfoById = (
 	state: any,
 	id: any,
 	cityCode = GLOBAL_CITY_CODE,
-) => {
+): TCategory => {
 	return state?.categoriesStore?.categories?.[cityCode]?.[String(id)];
 };
 
@@ -549,7 +558,7 @@ export const getSubCategoriesInfoById = (
 	state: any,
 	id: any,
 	cityCode = GLOBAL_CITY_CODE,
-) => {
+): TSubCategory => {
 	return state?.categoriesStore?.subCategories?.[cityCode]?.[String(id)];
 };
 
@@ -584,6 +593,51 @@ export const getProductListByPersona = (
 		generateFilterKey(...categories.sort()) || 'DEFAULT'
 	}`;
 	return state?.productList?.[cityCode.toUpperCase()]?.[key];
+};
+
+export const getProductListByCategoryIdWithSubCategoryFilter = (
+	state: any,
+	categoryId: number,
+	cityCode: string,
+	pageSortingParams: string,
+	subCategoryIds: Array<number> = [],
+) => {
+	let params = pageSortingParams;
+	if (!params.includes('categoryId')) {
+		params = addQueryParamToString(params, {
+			categoryId: categoryId.toString(),
+		});
+	}
+
+	if (subCategoryIds.length) {
+		params = addQueryParamToString(params, {
+			subCategoryIds: generateFilterKey(...[...subCategoryIds].sort()),
+		});
+	}
+
+	return getProductListDetails(
+		state?.productList?.[cityCode.toUpperCase()],
+		params,
+	);
+};
+
+export const getProductListBySubCategoryId = (
+	state: any,
+	subCategoryId: number,
+	cityCode: string,
+	pageSortingParams: string,
+) => {
+	let params = pageSortingParams;
+	if (!params.includes('subCategoryId')) {
+		params = addQueryParamToString(params, {
+			subCategoryId: subCategoryId.toString(),
+		});
+	}
+
+	return getProductListDetails(
+		state?.productList?.[cityCode.toUpperCase()],
+		params,
+	);
 };
 
 export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
@@ -857,8 +911,12 @@ export const getLocalizedContentLanguageCode = (state: any) => {
 	return localizedContentLanguageCode;
 };
 
-export const getPoiInfoById = (state: { poiStore?: TReduxState }, id: number) =>
-	state.poiStore?.byId?.[id];
+export const getPoiInfoById = (
+	state: {
+		poiStore?: TReduxState;
+	},
+	id: number,
+) => state.poiStore?.byId?.[id];
 
 /**
  * @param state redux state
@@ -866,7 +924,9 @@ export const getPoiInfoById = (state: { poiStore?: TReduxState }, id: number) =>
  * @returns poi info for sent query
  */
 export const getPoiInfo = (
-	state: { poiStore?: TReduxState },
+	state: {
+		poiStore?: TReduxState;
+	},
 	{
 		tgid,
 		collectionID,
@@ -892,6 +952,20 @@ export const getPoiInfo = (
 
 export const getSeatSvg = (state: any, id: string) =>
 	state?.seatSVGs?.[String(id)]?.svg;
+
+export const getSubCategoryFiltersDataByCategoryId = (
+	state: any,
+	categoryId: number,
+	useCollectionFilter?: boolean,
+): Array<TSubCategory> => {
+	const reduxKey = useCollectionFilter
+		? 'subCategoriesFilterDataByCategoryIdWithCollectionFilter'
+		: 'subCategoriesFilterDataByCategoryId';
+
+	const { categoriesStore } = state;
+
+	return categoriesStore[reduxKey][categoryId] ?? [];
+};
 
 export const getFetchPoiInfoBaseApiUrl = (
 	state: any,

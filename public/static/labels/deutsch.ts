@@ -1524,6 +1524,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		MAX_PRICE: 'Höchstpreis',
 	},
 	SHOW_MORE: 'Mehr anzeigen',
+	COLLAPSE_ALL: 'Alle ausblenden',
 	BREADCRUMB_HOME: 'Hauptmenü',
 	WORLDWIDE: 'Weltweit',
 	NEARBY_DESTINATION: 'Reiseziele in der Nähe',

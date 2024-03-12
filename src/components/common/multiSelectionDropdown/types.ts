@@ -4,7 +4,11 @@ export type TProps = {
 		title: string;
 		iconUrl?: string;
 	}[];
-	onSelect: (index: number, isSelected: boolean) => void;
+	onSelect: (
+		index: number,
+		isSelected: boolean,
+		identifier: string | number,
+	) => void;
 	onReset: () => void;
 	optionsStates: Array<boolean>;
 	className?: string;

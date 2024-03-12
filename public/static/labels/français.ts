@@ -1549,6 +1549,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		MAX_PRICE: 'Prix max',
 	},
 	SHOW_MORE: 'Voir plus',
+	COLLAPSE_ALL: 'Masquer tout',
 	BREADCRUMB_HOME: 'Accueil',
 	WORLDWIDE: 'à travers le monde',
 	NEARBY_DESTINATION: 'Destinations à proximité',

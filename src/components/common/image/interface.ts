@@ -17,4 +17,5 @@ export interface CustomImageProps extends ImageProps {
 	fit?: string;
 	enhance?: boolean;
 	cropFaces?: boolean;
+	useEmptyPlaceholder?: boolean;
 }

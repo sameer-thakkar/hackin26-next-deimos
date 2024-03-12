@@ -89,6 +89,7 @@ const MultiSelectionDropDown = ({
 				<DropdownItem
 					$isSelected={isSelected}
 					data-dropdown-id={`dd-${identifier}`}
+					key={identifier}
 				>
 					<DropdownItemInfoContainer>
 						<Conditional if={iconUrl}>
@@ -103,7 +104,7 @@ const MultiSelectionDropDown = ({
 						value={identifier}
 						checked={isSelected}
 						onChange={e => {
-							onSelect(index, e.target.checked);
+							onSelect(index, e.target.checked, identifier);
 						}}
 					/>
 					<CheckBoxContainer>

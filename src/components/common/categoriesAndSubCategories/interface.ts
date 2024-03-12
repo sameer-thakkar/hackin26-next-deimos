@@ -7,3 +7,12 @@ export interface ICategoriesAndSubCategoriesProps {
 	city?: string;
 	trackClick?: ({ name, rank }: { name: string; rank?: number }) => void;
 }
+
+export type TCategoriesAndSubCategoriesInfoItem = {
+	name: string;
+	id: string;
+	isCategory: boolean;
+	as: any;
+	actualName: string;
+	href?: string;
+};

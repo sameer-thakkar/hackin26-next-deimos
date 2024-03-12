@@ -1,0 +1,338 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+
+import { StyledCityCategoryTopExperiences } from 'Containers/common/cityCategoryPage/cityCategoryTopExperiences/styles';
+import type { TCityCategoryTopExperienceProps } from 'Containers/common/cityCategoryPage/interface';
+import { DummyGrid } from 'Containers/common/personaAffinity/filterBox/styles';
+
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import type { TMultiSelectionFilterOptionItem } from 'Components/common/multiSelectionFilter/interface';
+import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionFilter/interface';
+import ProductCardGrid from 'Components/common/productCardGrid';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+import { trackEvent } from 'Utils/analytics';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
+import {
+	getProductListByCategoryIdWithSubCategoryFilter,
+	getProductListBySubCategoryId,
+	getSubCategoryFiltersDataByCategoryId,
+} from 'Utils/stateUtils';
+
+import {
+	fetchProductListByCategoryId,
+	fetchProductListBySubCategoryId,
+} from 'Thunks/productList';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	CATEGORY_TYPE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const DummyProductCard = dynamic(
+	() =>
+		import(
+			/*webpackChunkName: DummyProductCard */ 'Components/common/dummyProductCard'
+		),
+);
+const MultiSelectionFilter = dynamic(
+	() =>
+		import(
+			/*webpackChunkName: MultiSelectionFilter */ 'Components/common/multiSelectionFilter'
+		),
+);
+const ProductListSortAndCountDesktop = dynamic(
+	() =>
+		import(
+			/*webpackChunkName: ProductListSortAndCountDesktop */ 'Containers/desktop/cityCategory/productListSortAndCount'
+		),
+);
+const ProductListSortAndCountMobile = dynamic(
+	() =>
+		import(
+			/*webpackChunkName: ProductListSortAndCountMobile */ 'Containers/mobile/cityCategory/productListSortAndCount'
+		),
+);
+
+const FILTERS_TO_SHOW_OUTSIDE = 5;
+
+const CityCategoryTopExperiences = ({
+	categoryId,
+	location,
+	pageSortingParams,
+	setPageSortingParams,
+	isDesktop,
+	cityDisplayName,
+	cityCode,
+	productListLimit = NEXT_NEW_PRODUCTS_PAGINATION,
+	subCategoryId,
+	isSubCategoryPage,
+}: TCityCategoryTopExperienceProps) => {
+	const DESK_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 32 : 112;
+
+	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 32 : 94;
+
+	const dispatch = useDispatch();
+	const subCategoryFiltersData = useSelector(state =>
+		getSubCategoryFiltersDataByCategoryId(state, Number(categoryId)),
+	);
+	const sectionHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
+	const [selectedSubCategories, setSelectedSubCategories] = useState<
+		boolean[]
+	>(() => subCategoryFiltersData.map(() => false));
+	const [isRefetch, setIsRefetch] = useState(false);
+
+	const selectedSubCategoryIds = subCategoryFiltersData
+		?.filter((_: any, index: number) => selectedSubCategories[index])
+		.map((item: any) => item.id);
+
+	const { isLoading, productIds, nextOffset, totalItems } = useSelector(
+		state =>
+			isSubCategoryPage
+				? getProductListBySubCategoryId(
+						state,
+						Number(subCategoryId),
+						cityCode,
+						pageSortingParams,
+				  )
+				: getProductListByCategoryIdWithSubCategoryFilter(
+						state,
+						Number(categoryId),
+						cityCode,
+						pageSortingParams,
+						selectedSubCategoryIds,
+				  ),
+	);
+
+	const fetchTopExperiencesProducts = useCallback(
+		(params?: { offset: number; limit: number }) => {
+			if (isSubCategoryPage) {
+				dispatch(
+					fetchProductListBySubCategoryId({
+						...params,
+						limit: params?.limit || productListLimit,
+						params: pageSortingParams,
+						cityCode,
+						subCategoryId: Number(subCategoryId),
+					}),
+				);
+			} else {
+				dispatch(
+					fetchProductListByCategoryId({
+						...params,
+						limit: params?.limit || productListLimit,
+						params: pageSortingParams,
+						cityCode,
+						categoryId: categoryId,
+						subCategoryIds: selectedSubCategoryIds ?? [],
+					}),
+				);
+			}
+		},
+		[selectedSubCategories, categoryId, pageSortingParams],
+	);
+
+	useEffect(() => {
+		sectionHeadingRef.current = document.querySelector(
+			'.top-experiences-heading',
+		);
+	}, []);
+
+	const getSubCategoryFilterPosition = (
+		subcategoryId: number,
+	): Array<TMultiSelectionFilterPosition> => {
+		const positions = [
+			isDesktop
+				? TMultiSelectionFilterPosition.DROPDOWN
+				: TMultiSelectionFilterPosition.DRAWER,
+		];
+		const idx = subCategoryFiltersData.findIndex(
+			({ id }: any) => id === subcategoryId,
+		);
+
+		if (idx < FILTERS_TO_SHOW_OUTSIDE) {
+			positions.push(TMultiSelectionFilterPosition.PILL);
+		}
+
+		return positions;
+	};
+
+	const handleFilterSelection = (
+		selectedOption: TMultiSelectionFilterOptionItem,
+		position: TMultiSelectionFilterPosition,
+		isSelected: boolean,
+	) => {
+		setIsRefetch(true);
+		trackSubCategoryFilter(selectedOption, position, isSelected);
+	};
+
+	const handleFilterReset = (
+		options: TMultiSelectionFilterOptionItem[],
+		selectionConfig: boolean[],
+	) => {
+		options.forEach((item, index) => {
+			const isSelected = selectionConfig[index];
+			if (!isSelected) return;
+			trackSubCategoryFilter(
+				item,
+				isDesktop
+					? TMultiSelectionFilterPosition.DROPDOWN
+					: TMultiSelectionFilterPosition.DRAWER,
+				false,
+			);
+		});
+	};
+
+	const trackSubCategoryFilter = (
+		subCategoryItem: TMultiSelectionFilterOptionItem,
+		position: TMultiSelectionFilterPosition,
+		isSelected = false,
+	) => {
+		const { id, displayName, rank } = subCategoryItem;
+		trackEvent({
+			eventName:
+				ANALYTICS_EVENTS.CATEGORY_SUBCATEGORY_PAGE
+					.CATEGORY_FILTER_CLICKED,
+			[ANALYTICS_PROPERTIES.RANKING]: rank,
+			[ANALYTICS_PROPERTIES.POSITION]: position,
+			[ANALYTICS_PROPERTIES.IS_SELECTED]: isSelected,
+			[ANALYTICS_PROPERTIES.ENTITY_TYPE]: CATEGORY_TYPE.SUB_CATEGORY,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: id,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: displayName,
+		});
+	};
+
+	const subCategoryFilterOptions: Array<TMultiSelectionFilterOptionItem> =
+		subCategoryFiltersData?.map(
+			({ displayName, rank, id }: any, index: number) => {
+				return {
+					displayName,
+					rank,
+					id,
+					positions: getSubCategoryFilterPosition(id),
+					icon: {
+						url: getCategoryIconUrl({
+							entityId: id,
+							isCategory: false,
+						}),
+						alt: displayName,
+					},
+					initialIndex: index,
+				};
+			},
+		);
+
+	useEffect(() => {
+		fetchTopExperiencesProducts(location.query ?? {});
+	}, [fetchTopExperiencesProducts]);
+
+	useEffect(() => {
+		if (!isLoading) {
+			setIsRefetch(false);
+		}
+	}, [isLoading, selectedSubCategories]);
+
+	return (
+		<StyledCityCategoryTopExperiences
+			className='top-experiences-section'
+			$noFiltersShown={subCategoryFiltersData?.length < 3}
+		>
+			<LH2 className='top-experiences-heading'>
+				{cityDisplayName
+					? strings.formatString(
+							strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+							cityDisplayName,
+					  )
+					: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+			</LH2>
+			<RenderOneOf
+				positionalConditions={[
+					!isSubCategoryPage && subCategoryFilterOptions?.length >= 3,
+					isSubCategoryPage && isDesktop,
+					isSubCategoryPage && !isDesktop,
+				]}
+				noDefault
+			>
+				<div className='top-experiences-filter'>
+					<MultiSelectionFilter
+						options={subCategoryFilterOptions}
+						selectedOptions={selectedSubCategories}
+						setSelectedOptions={setSelectedSubCategories}
+						showDropdown={
+							subCategoryFilterOptions?.length >
+							FILTERS_TO_SHOW_OUTSIDE
+						}
+						onSelection={handleFilterSelection}
+						onReset={handleFilterReset}
+						urlConfigKey='subCategoryIds'
+						useUrlUpdates
+					/>
+				</div>
+				<ProductListSortAndCountDesktop
+					totalItems={totalItems}
+					cityCode={cityCode}
+					categoryId={categoryId}
+					productIds={productIds}
+					location={location}
+					subCategoryId={subCategoryId!}
+					pageSortingParams={pageSortingParams}
+					setPageSortingParams={setPageSortingParams}
+					fetchTopExperiencesProducts={fetchTopExperiencesProducts}
+				/>
+				<ProductListSortAndCountMobile
+					totalItems={totalItems}
+					location={location}
+					setPageSortingParams={setPageSortingParams}
+					fetchTopExperiencesProducts={fetchTopExperiencesProducts}
+					cityName={cityDisplayName}
+				/>
+			</RenderOneOf>
+
+			<div className='top-experiences-products'>
+				<RenderOneOf positionalConditions={[!isRefetch, isRefetch]}>
+					<ProductCardGrid
+						cityCode={cityCode}
+						location={location}
+						pageSortingParams={pageSortingParams}
+						setPageSortingParams={setPageSortingParams}
+						productIds={productIds}
+						nextOffset={nextOffset}
+						totalItems={totalItems}
+						isLoading={isLoading}
+						showShowMore={!!nextOffset}
+						showMoreClickCallback={fetchTopExperiencesProducts}
+						isMobile={!isDesktop}
+						categoryId={Number(categoryId)}
+						isCityCategoryPage
+						selectedSubCategoryIds={selectedSubCategoryIds}
+						showCollapseAllBtn
+						autoScrollToLastProductCard
+						cardsToLoad={productListLimit}
+						sectionHeadingHTMLElement={sectionHeadingRef?.current}
+						collapseScrollOffset={
+							isDesktop
+								? DESK_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET
+								: MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET
+						}
+					/>
+					<DummyGrid>
+						{Array.from(new Array(isDesktop ? 8 : 3)).map(
+							(_, index: number) => (
+								<DummyProductCard
+									key={index}
+									className={isDesktop ? '' : 'dummy-card-pa'}
+								/>
+							),
+						)}
+					</DummyGrid>
+				</RenderOneOf>
+			</div>
+		</StyledCityCategoryTopExperiences>
+	);
+};
+
+export default CityCategoryTopExperiences;

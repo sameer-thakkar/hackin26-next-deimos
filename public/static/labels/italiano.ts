@@ -1536,6 +1536,7 @@ export const IT = {
 		MAX_PRICE: 'Prezzo massimo',
 	},
 	SHOW_MORE: 'Mostra tutto',
+	COLLAPSE_ALL: 'Nascondi tutto',
 	BREADCRUMB_HOME: 'Menu principale',
 	WORLDWIDE: 'Tutto il mondo',
 	NEARBY_DESTINATION: 'Destinazioni nelle vicinanze',

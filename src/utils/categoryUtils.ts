@@ -5,6 +5,10 @@ import {
 	getSEOLanguageLabel,
 } from 'Utils/urlUtils';
 
+import type { TCategory } from 'ReduxTypes/categories';
+
+import { TICKET_CATEGORY_ID } from 'Constants/constants';
+
 import { getWhitelistedCategoryIds } from './hostUtils';
 
 export const getParams = (category: any) => {
@@ -22,10 +26,13 @@ export const getCityFromLocationObject = (location: any) => {
 };
 
 export const getCategoryUrl = ({
-	// @ts-expect-error TS(7031): Binding element 'category' implicitly has an 'any'... Remove this comment to see the full error message
 	category,
 	paramLang = 'en',
 	withBase = false,
+}: {
+	category: TCategory;
+	paramLang?: string;
+	withBase?: boolean;
 }) => {
 	const { id: categoryId } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 	if (!category || !categoryId) return null;
@@ -155,4 +162,8 @@ export const getProductListDetails = (
 		nextOffset: nextPageOffset,
 		prevOffset: prevPageOffset,
 	};
+};
+
+export const checkIfTicketCategory = (categoryDetails: Partial<TCategory>) => {
+	return Number(categoryDetails.id) === TICKET_CATEGORY_ID;
 };

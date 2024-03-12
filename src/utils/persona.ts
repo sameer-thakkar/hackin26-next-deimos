@@ -144,8 +144,13 @@ export const getInitialProps = async ({
 
 	const categoryList =
 		categories?.split(',').map((c: string) => Number(c)) ?? [];
+	const decodedSubCategories = decodeURIComponent(subCategories);
+
 	const subCategoryList =
-		subCategories?.split(',').map((c: string) => Number(c)) ?? [];
+		decodedSubCategories
+			?.split(',')
+			.map((c: string) => Number(c))
+			.filter(c => !isNaN(c)) || [];
 
 	const newLimit = limit
 		? limit

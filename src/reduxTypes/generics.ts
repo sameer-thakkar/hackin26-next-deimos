@@ -1,3 +1,5 @@
+import { TOperatingSchedule } from 'Components/desktop/operatingHoursTable/type';
+
 export enum MediaType {
 	IMAGE = 'IMAGE',
 	VIDEO = 'VIDEO',
@@ -42,4 +44,43 @@ export type TPaginationParams<T = any> = {
 	total: number;
 	nextOffset?: number | null;
 	prevOffset?: number | null;
+};
+
+export type TMicroBrandInfo = {
+	descriptors?: any;
+	highlights?: any;
+	supportedLanguages?: string[];
+	metaTitle?: string;
+	metaDescription?: string;
+};
+
+export type TRatingsInfo = {
+	ratingsCount: number;
+	averageRating: number;
+};
+
+export type TPOIInfo = {
+	poi: {
+		id: number;
+		name: string;
+		type?: string;
+		subType?: string;
+		parentPOIId?: number;
+		childPOIIds?: number[];
+		linkedCollectionId?: number;
+		linkedTourGroups?: number[];
+		nature: any;
+		yearOpened?: string;
+		unescoYear?: string;
+		architectedBy?: string;
+		architecturalStyle?: string;
+		visitorsPerYear?: number;
+		seatingCapacity: any;
+		expectedWaitTime: any;
+		bestTimeToVisit: any;
+		recommendedDuration: any;
+		location: any;
+		operatingSchedules: TOperatingSchedule[];
+		content: any;
+	};
 };

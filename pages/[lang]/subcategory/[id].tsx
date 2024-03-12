@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { renderError } from 'Server/errors';
 
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
@@ -25,7 +26,9 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
 	getCityCodeFromCityId,
+	getDeviceType,
 	getSubCategoriesInfoById,
+	isBot,
 } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
@@ -44,6 +47,7 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
+	DEVICE_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	LFC_SLICE_TYPES,
@@ -52,14 +56,29 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const CategoryPageDesktop = dynamic(
-	() => import('Containers/desktop/categoryPage'),
+const GlobalCategoryPageDesktop = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: GlobalCategoryPageDesktop */ 'Containers/desktop/globalCategoryPage'
+		),
 	{
 		loading: PageLoader,
 	},
 );
-const CategoryPageMobile = dynamic(
-	() => import('Containers/mobile/categoryPage'),
+const GlobalCategoryPageMobile = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: GlobalCategoryPageMobile */ 'Containers/mobile/globalCategoryPage'
+		),
+	{
+		loading: PageLoader,
+	},
+);
+const CitySubCategoryPage = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: CitySubCategoryPage */ 'Containers/common/citySubCategoryPage'
+		),
 	{
 		loading: PageLoader,
 	},
@@ -67,7 +86,7 @@ const CategoryPageMobile = dynamic(
 const Error = dynamic(() => import('pages/_error'));
 
 const SubCategoryPage = (props: any) => {
-	const { error, statusCode, prismicLongFormUID } = props;
+	const { prismicLongFormUID } = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 
 	const prismicLongFormContent = useCSRLongform(
@@ -79,12 +98,24 @@ const SubCategoryPage = (props: any) => {
 		prismicLongFormContent,
 	};
 
+	const { isGlobalSubCategoryPage, error, statusCode } = componentProps;
+
+	const isDesktop = PlatformUtils.isDesktop();
+
 	if (error) return <Error statusCode={statusCode} />;
 
-	return PlatformUtils.isDesktop() ? (
-		<CategoryPageDesktop {...componentProps} />
-	) : (
-		<CategoryPageMobile {...componentProps} />
+	return (
+		<RenderOneOf
+			positionalConditions={[
+				isGlobalSubCategoryPage && isDesktop,
+				isGlobalSubCategoryPage && !isDesktop,
+				!isGlobalSubCategoryPage,
+			]}
+		>
+			<GlobalCategoryPageDesktop {...componentProps} />
+			<GlobalCategoryPageMobile {...componentProps} />
+			<CitySubCategoryPage {...componentProps} />
+		</RenderOneOf>
 	);
 };
 
@@ -102,6 +133,7 @@ SubCategoryPage.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId, bypassCache = '' } = query;
 	const isServer = !!req;
+	const deviceType = getDeviceType(store.getState());
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -127,10 +159,20 @@ SubCategoryPage.getInitialProps = async ({
 			: false;
 
 	const pagePromisesList = [];
+	let productListLimit = NEXT_NEW_PRODUCTS_PAGINATION;
+	const isUser = !isBot(store.getState());
+	productListLimit = !isUser
+		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+		: productListLimit;
+
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
 		const cityLatitude = currentCity?.latitude;
 		const cityLongitude = currentCity?.longitude;
+
+		if (isUser) {
+			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
+		}
 
 		pagePromisesList.push(
 			store.dispatch(changeCity({ cityCode })),
@@ -158,7 +200,7 @@ SubCategoryPage.getInitialProps = async ({
 			fetchProductListBySubCategoryId({
 				cityCode,
 				params: pageSortingParams,
-				limit: NEXT_NEW_PRODUCTS_PAGINATION,
+				limit: productListLimit,
 				lang,
 				subCategoryId: id,
 			}),
@@ -231,6 +273,7 @@ SubCategoryPage.getInitialProps = async ({
 		pageSortingParams,
 		cityCode,
 		isSubCategoryPage: true,
+		isGlobalSubCategoryPage: cityCode === GLOBAL_CITY_CODE,
 		pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 		subCategoryId: id,
 		serverPrismicLongFormContent,

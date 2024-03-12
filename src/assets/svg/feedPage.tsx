@@ -1,6 +1,10 @@
 import * as React from 'react';
 
-export const StarSvg = (props: any) => {
+export const StarSvg = ({
+	stroke = '#e5006e',
+	fill = '#e5006e',
+	...props
+}: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -13,8 +17,8 @@ export const StarSvg = (props: any) => {
 			{...props}
 		>
 			<path
-				fill='#e5006e'
-				stroke='#e5006e'
+				fill={fill}
+				stroke={stroke}
 				strokeLinecap='round'
 				strokeLinejoin='round'
 				d='M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z'

@@ -25,7 +25,7 @@ import {
 	handleSearchResultsClick,
 } from 'Utils/analytics';
 import { getDetailedCityData } from 'Utils/cityUtils';
-import { scrollElementToBelowDesktopHeader } from 'Utils/gen';
+import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
@@ -163,7 +163,7 @@ const UniversalSearch = ({
 		const isHomePage = isHomePageUrl(location.pathname);
 
 		if (autoScrollOnFocus) {
-			scrollElementToBelowDesktopHeader(
+			scrollElementToBelowHeader(
 				containerRef.current,
 				isHomePage ? 150 : 5,
 			);

@@ -6,18 +6,21 @@ import {
 	getFetchPoiInfoBaseApiUrl,
 	shouldFetch,
 } from 'Utils/stateUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
+	receiveBatchPOIInfoById,
 	receivePOIInfoByCollectionId,
 	receivePOIInfoById,
 	receivePOIInfoByTgId,
+	requestBatchPOIInfoById,
 	requestPOIInfoByCollectionId,
 	requestPOIInfoById,
 	requestPOIInfoByTgId,
 } from 'Actions/poi';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { TPOIThunkParams } from 'ReduxTypes/poi';
+import type { TBatchPOIThunkParams, TPOIThunkParams } from 'ReduxTypes/poi';
 
 export const fetchPoiInfo =
 	({
@@ -121,6 +124,61 @@ export const fetchPoiInfo =
 						);
 						break;
 				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
+
+export const batchFetchPOIInfo =
+	({
+		poiIds,
+		content = false,
+		location = false,
+		operatingSchedules = false,
+	}: TBatchPOIThunkParams) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state).toUpperCase();
+		const urlBase = `${getApiCDNBaseUrl({
+			state,
+		})}/api/v1/pois`;
+		const url = addQueryParamsToUrl(urlBase, {
+			'ids[]': poiIds,
+			content,
+			location,
+			operatingSchedules,
+			language: lang,
+		})!;
+
+		if (!shouldFetch(state, url, 120)) return Promise.resolve();
+
+		dispatch(
+			requestBatchPOIInfoById({
+				ids: poiIds,
+				language: lang,
+				content,
+				location,
+				operatingSchedules,
+			}),
+		);
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveBatchPOIInfoById({
+						ids: poiIds,
+						language: lang,
+						content,
+						location,
+						operatingSchedules,
+						response: json,
+					}),
+				);
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

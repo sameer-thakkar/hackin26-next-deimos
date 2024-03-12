@@ -1562,6 +1562,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		MAX_PRICE: 'Precio máximo',
 	},
 	SHOW_MORE: 'Mostrar más',
+	COLLAPSE_ALL: 'Ocultar todo',
 	BREADCRUMB_HOME: 'Inicio',
 	WORLDWIDE: 'En el mundo',
 	NEARBY_DESTINATION: 'Destinos cercanos',

@@ -648,6 +648,14 @@ export const PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS = [
 	'subCategories',
 ];
 
+export const CITY_CATEGORY_PAGE_FILTER_AND_PAGINATION_KEYS = [
+	'offset',
+	'limit',
+	'subCategoryIds',
+	'sort-type',
+	'sort-order',
+];
+
 export const FILTER_SORT_AND_OFFSET_KEYS = [
 	'filter-dates[]',
 	'filter-times[]',
@@ -2660,3 +2668,9 @@ export const OUT_OF_SCHMEA_EXPERIMENT_TGIDS = [
 ];
 
 export const DEFAULT_IMAGE_DENSITY = 1.5;
+
+export const MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT = 315;
+
+export const TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT = 3;
+
+export const TICKET_CATEGORY_ID = 1;

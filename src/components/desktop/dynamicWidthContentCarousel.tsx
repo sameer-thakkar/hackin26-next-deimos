@@ -165,7 +165,6 @@ const DynamicWidthContentCarousel = ({
 				direction: 'Left',
 			});
 		}
-		onScrollChange();
 	};
 
 	const onNext = () => {
@@ -192,7 +191,6 @@ const DynamicWidthContentCarousel = ({
 				direction: 'Right',
 			});
 		}
-		onScrollChange();
 	};
 
 	const setBreakPoints = () => {
@@ -236,7 +234,6 @@ const DynamicWidthContentCarousel = ({
 			);
 			// @ts-expect-error TS(2345): Argument of type 'number[]' is not assignable to p... Remove this comment to see the full error message
 			setChildrenWidths(widthsArray);
-			onScrollChange();
 		}
 	};
 
@@ -246,6 +243,27 @@ const DynamicWidthContentCarousel = ({
 
 	useEffect(() => {
 		setChildrenWidthsOnMutation();
+	}, []);
+
+	useEffect(() => {
+		onScrollChange();
+	}, []);
+
+	useEffect(() => {
+		const observer = new MutationObserver(mutationList => {
+			for (const mutation of mutationList) {
+				if (mutation.type === 'attributes') {
+					onScrollChange();
+				}
+			}
+		});
+		if (target?.current) {
+			observer.observe(target.current, { attributes: true });
+		}
+
+		return () => {
+			observer.disconnect();
+		};
 	}, []);
 
 	return (

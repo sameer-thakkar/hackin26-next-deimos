@@ -3,12 +3,12 @@ import styled, { css, keyframes } from 'styled-components';
 import { COLORS } from '@headout/fresh-aer';
 
 const fadeOutAnimation = keyframes`
-0% {
-  opacity: initial;
-}
-100% {
-  opacity: 0;
-}
+  0% {
+    opacity: initial;
+  }
+  100% {
+    opacity: 0;
+  }
 `;
 
 const fadeInCSS = css`
@@ -28,18 +28,21 @@ export const VideoContainer = styled.div<{
 	display: grid;
 	justify-items: end;
 	width: 100%;
+
 	img {
 		z-index: 1;
 		object-fit: cover;
 		width: 100%;
 		height: 100% !important;
 	}
+
 	img,
 	video {
 		grid-row: 1 / 2;
 		grid-column: 1 / 2;
 	}
-	${({ $fadeInVideo }) => $fadeInVideo && fadeInCSS}
+
+	${({ $fadeInVideo }) => $fadeInVideo && fadeInCSS};
 
 	@media (min-width: 768px) {
 		width: ${({ width, $responsive }) =>

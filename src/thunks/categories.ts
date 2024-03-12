@@ -15,6 +15,7 @@ import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import {
 	receiveCategories,
 	receiveCategorySections,
+	receiveSubcategoryFiltersByCategoryId,
 	requestCategories,
 } from 'Actions/categories';
 import { receiveProducts } from 'Actions/product';
@@ -38,6 +39,7 @@ export const fetchCategoriesByCityCode =
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v2/category?${queryString}`;
+
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCategories(cityCode));
 
@@ -79,6 +81,49 @@ export const fetchCategoryFeed =
 				);
 				dispatch(receiveProducts({ productCards }));
 				dispatch(receiveCategorySections(sections, city));
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchSubcategoryFiltersByCategoryId =
+	({
+		categoryId,
+		cityCode,
+		minProductCount,
+		lang = 'en',
+		useCollectionFilter = false,
+	}: {
+		categoryId: number;
+		cityCode: string;
+		minProductCount: number;
+		lang?: string;
+		useCollectionFilter?: boolean;
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const langParam = getApiLanguageParameter(lang);
+
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				const { subCategories } = json;
+
+				dispatch(
+					receiveSubcategoryFiltersByCategoryId({
+						subCategories,
+						categoryId,
+						useCollectionFilter: useCollectionFilter,
+					}),
+				);
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

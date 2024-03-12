@@ -1,5 +1,59 @@
-import { MediaType, TMedia } from 'ReduxTypes/generics';
+import type {
+	MediaType,
+	TMedia,
+	TMicroBrandInfo,
+	TPOIInfo,
+	TRatingsInfo,
+} from 'ReduxTypes/generics';
 
 export type Video = TMedia<MediaType.VIDEO>;
 
 export type Videos = Array<Video>;
+
+export type TCollection = {
+	id: number;
+	name: string;
+	displayName: string;
+	cityCode: string;
+	urlSlug: string;
+	heroImageUrl: string;
+	cardImageUrl: string;
+	title: string;
+	heading: string;
+	subtext: string;
+	longFormDescription: any;
+	metaDescription: string;
+	primaryParentId: number;
+	super: boolean;
+	tags: string[];
+	parentIds: number[];
+	childrenIds: number[];
+	canonicalUrl: any;
+	noIndex: boolean;
+	supportedLanguages: string[];
+	language: string;
+	urlSlugs: Record<string, string>;
+	startingPrice: TCategoryStartingPrice;
+	parentCollections: any;
+	active: boolean;
+	ratingsInfo: TRatingsInfo;
+	collectionVideo: any;
+	videos: TMedia<MediaType.VIDEO>[];
+	poiId?: number;
+	poiInfo?: TPOIInfo;
+	heroMedia: TMedia;
+	cardMedia: TMedia;
+	secondaryCities: any[];
+	microBrandInfo: TMicroBrandInfo;
+	useOldDesign: boolean;
+	personaAffinityTags: { id: string; name: string }[];
+	apiError?: {
+		statusCode: number;
+	};
+};
+
+export type TCategoryStartingPrice = {
+	listingPrice: number;
+	currency: string;
+	tourGroupId: number;
+};

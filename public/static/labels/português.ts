@@ -1526,6 +1526,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		MAX_PRICE: 'Preço máximo',
 	},
 	SHOW_MORE: 'Ver mais',
+	COLLAPSE_ALL: 'Ocultar tudo',
 	BREADCRUMB_HOME: 'Início',
 	WORLDWIDE: 'pelo mundo',
 	NEARBY_DESTINATION: 'Destinos próximos',

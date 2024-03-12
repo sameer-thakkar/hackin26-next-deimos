@@ -398,6 +398,7 @@ export const flatten = (obj: any) => {
 export function debounce(func, wait, immediate = false) {
 	// @ts-expect-error TS(7034): Variable 'timeout' implicitly has type 'any' in so... Remove this comment to see the full error message
 	let timeout;
+
 	function cancel() {
 		// @ts-expect-error TS(7005): Variable 'timeout' implicitly has an 'any' type.
 		if (timeout !== undefined) {
@@ -405,6 +406,7 @@ export function debounce(func, wait, immediate = false) {
 			clearTimeout(timeout);
 		}
 	}
+
 	function debouncedFn() {
 		// @ts-expect-error TS(2683): 'this' implicitly has type 'any' because it does n... Remove this comment to see the full error message
 		let context = this,
@@ -417,6 +419,7 @@ export function debounce(func, wait, immediate = false) {
 		}, wait);
 		if (immediate && !timeout) func.apply(context, args);
 	}
+
 	debouncedFn.cancel = cancel;
 	return debouncedFn;
 }
@@ -489,15 +492,22 @@ export const isErrorStatusCode = (statusCode: any) =>
 export const checkIfErrorPage = (pageType: any) =>
 	[PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(pageType);
 
-// @ts-expect-error TS(7006): Parameter 'elementRef' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
+export const scrollElementToBelowHeader = (
+	elementRef: HTMLElement,
+	offset = 0,
+	isMobile = false,
+) => {
 	const containerCurrentYPos = parseInt(
-		elementRef.getBoundingClientRect().top,
+		elementRef.getBoundingClientRect().top.toString(),
 	);
+
+	const elementSelector = !isMobile ? '.header-wrapper' : '.mobile-header';
+
 	const headerHeight = parseInt(
-		// @ts-expect-error TS(2345): Argument of type 'number | undefined' is not assig... Remove this comment to see the full error message
-		document.querySelector('.header-wrapper')?.getBoundingClientRect()
-			.height,
+		document
+			.querySelector(elementSelector)
+			?.getBoundingClientRect()
+			.height.toString()!,
 	);
 	if (containerCurrentYPos !== headerHeight)
 		window.scrollTo({
@@ -528,6 +538,7 @@ export const requestInterval = (fn: any, delay: any) => {
 				stop = true;
 			},
 		};
+
 	function loop() {
 		if (!stop) (handle as any).value = requestAnimFrame(loop);
 		let current = new Date().getTime(),
@@ -537,6 +548,7 @@ export const requestInterval = (fn: any, delay: any) => {
 			start = new Date().getTime();
 		}
 	}
+
 	(handle as any).value = requestAnimFrame(loop);
 	return handle;
 };

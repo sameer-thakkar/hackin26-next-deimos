@@ -15,7 +15,7 @@ import colors from 'Static/typography/colors';
 
 import sliceHandler from './slices/sliceHandler';
 
-const LongformWrapper = styled.div`
+export const LongformWrapper = styled.div`
 	font-size: 10px;
 	display: grid;
 	grid-row-gap: 2.4rem;

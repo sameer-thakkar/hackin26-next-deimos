@@ -140,6 +140,7 @@ export const fetchProductListByCategoryId =
 		useSeatmapPrices = false,
 		lang = 'en',
 		req,
+		subCategoryIds = [],
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
@@ -151,15 +152,25 @@ export const fetchProductListByCategoryId =
 				: '';
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
+		const subCategoryFilterParam = subCategoryIds.length
+			? `&subCategoryIds=${subCategoryIds.join(', ')}`
+			: '';
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
+			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${subCategoryFilterParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
 			params = addQueryParamToString(params, { categoryId });
+		}
+		if (!params.includes('subCategoryIds') && subCategoryIds.length) {
+			params = addQueryParamToString(params, {
+				subCategoryIds: generateFilterKey(
+					...[...subCategoryIds].sort(),
+				),
+			});
 		}
 		dispatch(requestProductList({ cityCode, params }));
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
@@ -307,6 +318,7 @@ export const fetchProductListByPersonaId =
 		const urlBase = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v6/tour-groups/list-by/persona-affinity/${personaAffinityId}`;
+
 		const url = `${addQueryParamsToUrl(urlBase, {
 			city,
 			'use-seatmap-prices': useSeatMap ? 1 : 0,

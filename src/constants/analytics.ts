@@ -158,6 +158,11 @@ export const ANALYTICS_PROPERTIES = {
 	CONTENT_TYPE: 'Content Type',
 	EXPERIENCE_CONTENT_TYPE: 'Experience Content Type',
 	SECTION_NAVIGATION_OPTION_TYPE: 'Option Type',
+	TAB_NAME: 'Tab Name',
+	DIRECTION: 'Direction',
+	CLICK_COUNT: 'Click Count',
+	CARD_TYPE: 'Card Type',
+	EXPANSION_TYPE: 'Expansion Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -320,6 +325,15 @@ export const ANALYTICS_EVENTS = {
 		BLOG_CARD_CLICKED: 'Blog Card Clicked',
 		BLOG_CARD_VIEWED: 'Blog Card Viewed',
 	},
+	CATEGORY_SUBCATEGORY_PAGE: {
+		TAB_CLICKED: 'Category Page Tab Clicked',
+		COLLECTION_CARD_IMAGE_EXPANDED: 'Card Image Expanded',
+		COLLECTION_CARD_DESCRIPTION_EXPANDED: 'Card Description Expanded',
+		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
+		CATEGORY_FILTER_CLICKED: 'Category Filter Clicked',
+		CATEGORY_CTA_CLICKED: 'Category Page CTA Clicked',
+	},
+	PAGINATION_CLICKED: 'Pagination Clicked',
 };
 
 export const SELECT_PAGE = {
@@ -383,4 +397,9 @@ export const PRODUCT_PAGE = {
 export const TRIGGERED_BY = {
 	USER: 'User',
 	AUTOMATIC: 'Automatic',
+};
+
+export const CATEGORY_SUBCATEGORY_PAGE = {
+	POPULAR_THINGS_TO_DO: 'Popular Things to do',
+	TOP_EXPERIENCES: 'Top Experiences',
 };

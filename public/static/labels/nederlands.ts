@@ -1509,6 +1509,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		MAX_PRICE: 'Maximale prijs',
 	},
 	SHOW_MORE: 'Toon meer',
+	COLLAPSE_ALL: 'Verberg alles',
 	BREADCRUMB_HOME: 'Thuis',
 	WORLDWIDE: 'Wereldwijd',
 	NEARBY_DESTINATION: 'Bestemmingen in de buurt',

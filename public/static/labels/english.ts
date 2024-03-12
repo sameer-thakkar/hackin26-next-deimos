@@ -1519,6 +1519,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		MAX_PRICE: 'Max Price',
 	},
 	SHOW_MORE: 'Show more',
+	COLLAPSE_ALL: 'Collapse All',
 	BREADCRUMB_HOME: 'Home',
 	WORLDWIDE: 'WorldWide',
 	NEARBY_DESTINATION: 'Nearby Destinations',

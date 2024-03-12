@@ -44,7 +44,10 @@ import {
 } from 'Actions/productCard';
 import { getElementFromUniqueId } from 'Reducers/productCard';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_PROPERTIES,
+	CATEGORY_SUBCATEGORY_PAGE,
+} from 'Constants/analytics';
 import {
 	DESCRIPTORS,
 	GLOBAL_CITY_CODE,
@@ -84,6 +87,7 @@ const ProductCardComponent = ({
 	isTopPicks,
 	verticalGapBetweenCard,
 	isProductPage,
+	isOnProductCardGrid,
 	video,
 	carousel = false,
 	productCardRef,
@@ -208,6 +212,13 @@ const ProductCardComponent = ({
 			primaryCategory,
 			primarySubCategory,
 		} = productCard;
+		const sectionDataPayload = isOnProductCardGrid
+			? {
+					[ANALYTICS_PROPERTIES.SECTION]:
+						CATEGORY_SUBCATEGORY_PAGE.TOP_EXPERIENCES,
+			  }
+			: {};
+
 		trackEvent({
 			eventName: 'Experience Card Clicked',
 			[ANALYTICS_PROPERTIES.TGID]: id,
@@ -226,6 +237,7 @@ const ProductCardComponent = ({
 				: isRecentlyViewed
 				? PRODUCT_CARD_TYPE.RECENTLY_VIEWED
 				: PRODUCT_CARD_TYPE.STANDARD,
+			...sectionDataPayload,
 		});
 	};
 

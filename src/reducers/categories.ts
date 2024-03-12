@@ -11,6 +11,8 @@ const initialState: CategoriesStoreType = {
 	sections: {},
 	status: {},
 	starredCategoriesAndSubCategoriesByCityCode: {},
+	subCategoriesFilterDataByCategoryId: {},
+	subCategoriesFilterDataByCategoryIdWithCollectionFilter: {},
 };
 
 export const categoriesStore = (state = initialState, action: any) => {
@@ -94,6 +96,23 @@ export const categoriesStore = (state = initialState, action: any) => {
 				sections: {
 					...state.sections,
 					[cityCode]: sections,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_SUBCATEGORY_FILTERS_BY_CATEGORY: {
+			const {
+				payload: { subCategories, categoryId, useCollectionFilter },
+			} = action;
+
+			const reduxKey = useCollectionFilter
+				? 'subCategoriesFilterDataByCategoryIdWithCollectionFilter'
+				: 'subCategoriesFilterDataByCategoryId';
+
+			return {
+				...state,
+				[reduxKey]: {
+					...state[reduxKey],
+					[categoryId]: subCategories,
 				},
 			};
 		}

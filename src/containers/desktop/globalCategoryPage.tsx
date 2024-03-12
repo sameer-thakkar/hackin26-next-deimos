@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
+import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -17,7 +18,10 @@ import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
-import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import {
+	getBreadCrumbsForFilterViewPage,
+	getCategoriesAndSubCategoriesInfo,
+} from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
 	getDecodedUrlSlugs,
@@ -35,7 +39,12 @@ import {
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { getFilters } from 'Utils/urlUtils';
+import {
+	getFilters,
+	getLocationObjectFromRouter,
+	getPageNumberFromPageSortingParams,
+	hasUrlSortingParams,
+} from 'Utils/urlUtils';
 
 import {
 	fetchProductList,
@@ -43,14 +52,13 @@ import {
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CATEGORY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
-	QUERY_PARAM,
-	SORT_FILTER_KEYS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -71,7 +79,7 @@ const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
 const SubCategoryCarousel = dynamic(
-	() => import('Components/desktop/subCategoryCarousel'),
+	() => import('Components/common/subCategoryCarousel'),
 );
 const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
@@ -82,6 +90,42 @@ const DownloadAppSection = dynamic(
 const NearByCitiesCarousel = dynamic(
 	() => import('Components/desktop/nearByCitiesCarousel'),
 );
+
+/* types */
+export type TGlobalCategoryPageProps = {
+	cityCode: string;
+	location: ReturnType<typeof getLocationObjectFromRouter>;
+	pageSortingParams: string;
+	city: any;
+	entityDetails: any;
+	categoryId: string;
+	subCategoryId: string;
+	pageType: string;
+	lang: string;
+	collectionIds: Array<string>;
+	blogPosts: Array<TBlogPostType>;
+	categoriesAndSubCategoriesInfoByCityCode: ReturnType<
+		typeof getCategoriesAndSubCategoriesInfo
+	>;
+	categoriesAndSubCategoriesInfoWorldWide: ReturnType<
+		typeof getCategoriesAndSubCategoriesInfo
+	>;
+	categoryDetails?: any;
+	citiesMap: any;
+	offset: number;
+	limit: number;
+	productListInfo: any;
+	isSubCategoryPage: boolean;
+	helmetFunctions: any;
+	onFetchProductList: (args: {
+		cityCode: any;
+		queryParams: any;
+		nextPageUrl: any;
+	}) => void;
+	prismicLongFormContent: Record<string, any>;
+	nearByCityCodes: Array<string>;
+	query: Record<string, any>;
+};
 
 /* Styled Components */
 const CategoryPageWrapper = styled.div`
@@ -162,7 +206,7 @@ const FeedSectionContainer = styled.div`
 	margin: 7.2rem 0 0;
 `;
 
-const CategoryPageElements = ({
+const GlobalCategoryPageElements = ({
 	location,
 	city,
 	pageType,
@@ -180,7 +224,7 @@ const CategoryPageElements = ({
 	pageSortingParams: pageSortingParamsProp,
 	blogPosts,
 	nearByCityCodes,
-}: any) => {
+}: TGlobalCategoryPageProps) => {
 	const [pageSortingParams, setPageSortingParams] = React.useState(
 		pageSortingParamsProp,
 	);
@@ -188,33 +232,17 @@ const CategoryPageElements = ({
 	const sendPageViewEvent = () => {
 		trackPageView({
 			pageType: PAGE_TYPE.CATEGORY,
-			'Entity Type':
+			[ANALYTICS_PROPERTIES.ENTITY_TYPE]:
 				FILTER_VIEW_PAGE_TYPE.CATEGORY === pageType
 					? CATEGORY_TYPE.CATEGORY
 					: CATEGORY_TYPE.SUB_CATEGORY,
 		});
 	};
 
-	const inferredPageNo = useMemo(() => {
-		try {
-			const queryObject = new URLSearchParams(pageSortingParams);
-			const pageNo =
-				// @ts-expect-error TS(2345): Argument of type 'string | null' is not assignable... Remove this comment to see the full error message
-				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
-				NEXT_NEW_PRODUCTS_PAGINATION;
-			return pageNo ? pageNo : null;
-		} catch (e) {
-			return null;
-		}
-	}, [pageSortingParams]);
+	const inferredPageNo =
+		getPageNumberFromPageSortingParams(pageSortingParams);
 
-	const doesUrlContainsSortingParams = useMemo(() => {
-		const queryObject = new URLSearchParams(pageSortingParams);
-		return (
-			queryObject.has(SORT_FILTER_KEYS[0]) ||
-			queryObject.has(SORT_FILTER_KEYS[1])
-		);
-	}, [pageSortingParams]);
+	const doesUrlContainsSortingParams = hasUrlSortingParams(pageSortingParams);
 
 	useEffect(() => {
 		sendPageViewEvent();
@@ -312,7 +340,7 @@ const CategoryPageElements = ({
 								selectedCategoryId={Number(categoryId)}
 								subCategoryCarousel
 								isSubCategoryPage={isSubCategoryPage}
-								subCategoryId={subCategoryId}
+								subCategoryId={Number(subCategoryId)}
 							/>
 						</Conditional>
 
@@ -378,7 +406,7 @@ const CategoryPageElements = ({
 									nextPageUrl={nextPageUrl}
 									showCityName={false}
 									cityCode={cityCode}
-									categoryId={categoryId}
+									categoryId={Number(categoryId)}
 									showShowMore={!!nextOffset}
 									showMoreClickCallback={
 										onFetchProductListCallback
@@ -535,10 +563,10 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	};
 };
 
-const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
+const connectGlobalCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CategoryPage = withRouter(
-	connectCategoryPage(withCookies(CategoryPageElements)),
+const GlobalCategoryPage = withRouter(
+	connectGlobalCategoryPage(withCookies(GlobalCategoryPageElements)),
 );
 
-export default CategoryPage;
+export default GlobalCategoryPage;

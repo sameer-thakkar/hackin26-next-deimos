@@ -1,8 +1,10 @@
 import {
 	POIActions,
+	receiveBatchPOIInfoById,
 	receivePOIInfoByCollectionId,
 	receivePOIInfoById,
 	receivePOIInfoByTgId,
+	requestBatchPOIInfoById,
 	requestPOIInfoByCollectionId,
 	requestPOIInfoById,
 	requestPOIInfoByTgId,
@@ -23,11 +25,13 @@ export const poiStore = (
 		type,
 	}:
 		| ReturnType<typeof requestPOIInfoById>
+		| ReturnType<typeof requestBatchPOIInfoById>
 		| ReturnType<typeof receivePOIInfoById>
 		| ReturnType<typeof requestPOIInfoByTgId>
 		| ReturnType<typeof receivePOIInfoByTgId>
 		| ReturnType<typeof requestPOIInfoByCollectionId>
-		| ReturnType<typeof receivePOIInfoByCollectionId>,
+		| ReturnType<typeof receivePOIInfoByCollectionId>
+		| ReturnType<typeof receiveBatchPOIInfoById>,
 ): TReduxState => {
 	switch (type) {
 		case POIActions.REQUEST_POI_INFO_BY_ID: {
@@ -39,6 +43,27 @@ export const poiStore = (
 					byId: {
 						...state.isFetching.byId,
 						[id]: true,
+					},
+				},
+			};
+		}
+
+		case POIActions.REQUEST_BATCH_POI_INFO_BY_ID: {
+			const { ids } = payload;
+			const fetchingPayload = ids?.reduce((payload, id) => {
+				return {
+					...payload,
+					[id]: true,
+				};
+			}, {});
+
+			return {
+				...state,
+				isFetching: {
+					...state.isFetching,
+					byId: {
+						...state.isFetching.byId,
+						...fetchingPayload,
 					},
 				},
 			};
@@ -87,6 +112,38 @@ export const poiStore = (
 					byId: {
 						...state.isFetching.byId,
 						[id]: false,
+					},
+				},
+			};
+		}
+
+		case POIActions.RECEIVE_BATCH_POI_INFO_BY_ID: {
+			const { ids, response } = payload;
+			const fetchingPayload = ids?.reduce((payload, id) => {
+				return {
+					...payload,
+					[id]: false,
+				};
+			}, {});
+			const { pois } = response;
+			const dataPayload = ids?.reduce((payload, id) => {
+				return {
+					...payload,
+					[id]: pois.find(({ id: poiId }) => id === poiId),
+				};
+			}, {});
+
+			return {
+				...state,
+				byId: {
+					...state.byId,
+					...dataPayload,
+				},
+				isFetching: {
+					...state.isFetching,
+					byId: {
+						...state.isFetching.byId,
+						...fetchingPayload,
 					},
 				},
 			};

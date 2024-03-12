@@ -23,6 +23,7 @@ export type TPoi = {
 	id: number;
 	name: string;
 	type: string;
+	subType?: string;
 	operatingSchedules: Array<TPOIOperatingSchedule>;
 };
 
@@ -37,15 +38,31 @@ export type TPOIThunkParams = {
 	operatingSchedules?: boolean;
 };
 
+export type TBatchPOIThunkParams = {
+	poiIds: number[];
+	content?: boolean;
+	location?: boolean;
+	operatingSchedules?: boolean;
+};
+
 // ACTION
 
 type TPOIActionBaseParam = Pick<
 	TPOIThunkParams,
 	'content' | 'location' | 'operatingSchedules'
-> & { language: string };
+> & {
+	language: string;
+};
 
-export type TPOIActionParam = TPOIActionBaseParam & { id: number };
-export type TPOIActionTGIDParam = TPOIActionBaseParam & { tgid: number };
+export type TPOIActionParam = TPOIActionBaseParam & {
+	id: number;
+};
+export type TPOIBatchActionParam = TPOIActionBaseParam & {
+	ids: number[];
+};
+export type TPOIActionTGIDParam = TPOIActionBaseParam & {
+	tgid: number;
+};
 export type TPOIActionCollectionParam = TPOIActionBaseParam & {
 	collectionId: number;
 };
@@ -64,6 +81,9 @@ export type TPOIResponseById = {
 	poi: TPoi;
 };
 
+export type TBatchPOIResponse = {
+	pois: Array<TPoi>;
+};
 // REDUCER
 
 export type TReduxState = {
