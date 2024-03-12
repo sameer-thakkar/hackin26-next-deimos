@@ -2190,29 +2190,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Failed to fetch the seats. Please select the desired show time again.',
 		LOADING_TEXT: 'Confirming your Seats',
 	},
-	SENDBIRD: {
-		REVIEW: {
-			HOW_WELL: 'How well was I able to answer your questions?',
-			GLAD: "I'm glad I was helpful.",
-			SEE_YOU: 'See you again soon!',
-			SORRY: 'Really sorry for this!',
-			HOW_IMPROVE: 'Would love to know how I can improve.',
-			THANK_YOU: 'Thank you for your feedback. See you soon!',
-		},
-		INTRO: {
-			READY: 'Ready to explore Dubai like a pro?',
-			COVERED: `I've got you covered`,
-			FROM_ATTRACTIONS: 'From attractions, dining, and insider tips,',
-			GOT_DETAILS: "I've got all the details.",
-			NAVIGATE_DUBAI:
-				'Navigate Dubai effortlessly with your travel buddy Fluffy!',
-			KNOW_BUDDY:
-				'Your know it all buddy for all things travel is here. Ask for suggestions and ideas on the go.',
-			ASK_THIS: 'NOT SURE WHAT TO ASK? TRY THESE',
-		},
-		FLUFFY_LOADING: 'Fluffy is loading...',
-		FLUFFY_HEADING: 'Fluffy',
-	},
 	SHARED_AIRPORT_TRANSFER: {
 		ONE_WAY: 'One way',
 		ROUND_TRIP: 'Round trip',

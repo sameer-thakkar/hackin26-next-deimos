@@ -34,7 +34,7 @@ const ToastNotification = styled.div<{
 	position: fixed;
 	top: -50px;
 	left: 50%;
-	z-index: 100006;
+	z-index: 99999;
 	pointer-events: none;
 	transition: all 300ms ease;
 	transform: translate(-50%, 0);

@@ -14,8 +14,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode } from 'Utils/stateUtils';
 
 import { changePage } from 'Actions/page';
-import { setSendbirdUserContext } from 'Actions/sendbird';
-import { ISendbirdUser } from 'Reducers/sendbird';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
@@ -136,12 +134,6 @@ const ConfirmationPage = () => {
 		currentCityCode: getCurrentCityCode(state),
 	}));
 	const [multiCityVariant, setMultiCityVariant] = useState('');
-	const setSendbirdWebUserContext = (sendbirdUser: ISendbirdUser) => {
-		const { name, email } = sendbirdUser || {};
-		if (name && email) {
-			dispatch(setSendbirdUserContext(sendbirdUser));
-		}
-	};
 
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -188,7 +180,6 @@ const ConfirmationPage = () => {
 				piid={piid}
 				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
-				setSendbirdWebUserContext={setSendbirdWebUserContext}
 				trackConversion={trackConversionBooleanValue}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}

@@ -2623,27 +2623,6 @@ export const SHORTER_CACHE_AGE = 10;
 
 export const LOCALHOST = 'http://localhost:4000';
 
-export const SENDBIRD_MASCOT = {
-	VIDEO_URL:
-		'https://cdn-imgix.headout.com/assets/images/sendbird/mascot.mp4',
-	PLACEHOLDER_IMAGE_URL:
-		'https://cdn-imgix.headout.com/assets/images/sendbird/mascot_placeholder_7.png',
-};
-
-export const FLUFFY_LOTTIE = {
-	LOADING_URL:
-		'https://tourlandish.s3.amazonaws.com/assets/lottie/mascotLoader.json',
-	WAVE_URL:
-		'https://tourlandish.s3.amazonaws.com/assets/lottie/fluffyWave.json',
-	ICON_URL:
-		'https://tourlandish.s3.amazonaws.com/assets/lottie/fluffyIcon.json',
-};
-
-export const FLUFFY_RATING_IMAGE_URLS = {
-	POSITIVE: 'https://cdn-imgix.headout.com/assets/images/sendbird/happy.png',
-	NEGATIVE: 'https://cdn-imgix.headout.com/assets/images/sendbird/sad.png',
-};
-
 export const COOKIE_DELIMITER = '-';
 
 export enum broadwaySectionNames {

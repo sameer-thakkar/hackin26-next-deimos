@@ -44,8 +44,6 @@ import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { voucherReducer } from 'Reducers/voucher';
 import { wishlistStore } from 'Reducers/wishlist';
 
-import { sendbirdReducer } from './sendbird';
-
 const rootReducer = combineReducers({
 	city,
 	page,
@@ -94,7 +92,6 @@ const rootReducer = combineReducers({
 	collectionsList,
 	airportTransfersBookingDataStore,
 	membershipData: membershipReducer,
-	sendbirdStore: sendbirdReducer,
 	poiStore,
 });
 

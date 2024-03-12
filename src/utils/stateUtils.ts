@@ -859,50 +859,6 @@ export const getMembershipDetailsFromReduxStore = (state: any) => {
 	return membershipDetails;
 };
 
-export const getIsSendbirdOverlayOpen = (state: any) => {
-	const {
-		sendbirdStore: { isSendbirdOverlayOpen },
-	} = state || {};
-	return Boolean(isSendbirdOverlayOpen);
-};
-
-export const getIsFluffyActive = (state: any) => {
-	const {
-		sendbirdStore: { isFluffyActive },
-	} = state || {};
-	return Boolean(isFluffyActive);
-};
-
-export const getSendbirdUserContextSlice = (state: any) => {
-	const {
-		sendbirdStore: { sendbirdUserContextSlice },
-	} = state || {};
-	return sendbirdUserContextSlice;
-};
-
-export const getHasUserInteractedWithSendbirdChat = (state: any) => {
-	const {
-		sendbirdStore: { hasUserInteractedWithChatScreen },
-	} = state || {};
-	return hasUserInteractedWithChatScreen;
-};
-
-export const getIsSendbirdReviewSheetOpenedInCurrentSession = (state: any) => {
-	const {
-		sendbirdStore: { isReviewSheetShownInCurrentSession },
-	} = state || {};
-
-	return isReviewSheetShownInCurrentSession;
-};
-
-export const getSendbirdDesktopOverlayExitAnimation = (state: any) => {
-	const {
-		sendbirdStore: { enableDesktopOverlayExitAnimation },
-	} = state || {};
-
-	return enableDesktopOverlayExitAnimation;
-};
-
 export const getLocalizedContentLanguageCode = (state: any) => {
 	const {
 		languageStore: { localizedContentLanguageCode },
