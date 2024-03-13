@@ -357,6 +357,7 @@ CategoryPage.getInitialProps = async ({
 		pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
 		prismicLongFormUID,
 		serverPrismicLongFormContent,
+		productListLimit,
 		helmetFunctions: {
 			title: metaTitle,
 			metaDescription,

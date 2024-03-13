@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -38,6 +38,7 @@ import {
 	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
+	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import {
 	getFilters,
@@ -228,6 +229,7 @@ const GlobalCategoryPageElements = ({
 	const [pageSortingParams, setPageSortingParams] = React.useState(
 		pageSortingParamsProp,
 	);
+	const isBot = useSelector(state => isBotFromStateUtils(state));
 
 	const sendPageViewEvent = () => {
 		trackPageView({
@@ -308,6 +310,9 @@ const GlobalCategoryPageElements = ({
 	const isNoIndex = doesUrlContainsSortingParams
 		? true
 		: helmetFunctions?.isNoIndex;
+	const PRODUCT_LIST_LIMIT = isBot
+		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+		: NEXT_NEW_PRODUCTS_PAGINATION;
 
 	return (
 		<>
@@ -416,6 +421,7 @@ const GlobalCategoryPageElements = ({
 									parentIdentifier={createSanitisedIdentifer(
 										`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${name}`,
 									)}
+									cardsToLoad={PRODUCT_LIST_LIMIT}
 								/>
 							)}
 						</div>
@@ -531,7 +537,8 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 };
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
-	const { lang, subCategoryId, categoryId, pageType } = ownProps;
+	const { lang, subCategoryId, categoryId, pageType, productListLimit } =
+		ownProps;
 	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 	let fetchProductListFunc;
 	switch (pageType) {
@@ -555,7 +562,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 					categoryId,
 					params: queryParams,
 					nextPageUrl,
-					limit: NEXT_NEW_PRODUCTS_PAGINATION,
+					limit: productListLimit,
 					lang,
 				}),
 			);

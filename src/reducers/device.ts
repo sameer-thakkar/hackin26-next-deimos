@@ -1,5 +1,3 @@
-import PlatformUtils from 'Utils/platformUtils';
-
 import { deviceActions } from 'Actions/device';
 
 export const deviceStore = (state = {}, action: any) => {

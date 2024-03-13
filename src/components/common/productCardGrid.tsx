@@ -226,7 +226,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 	});
 	const nextPageAPIQueryObjForBot = Object.assign({}, query, {
 		offset: nextPageOffsetForBots,
-		limit: INITIAL_LIMIT_PAGINATION,
+		limit: cardsToLoad,
 	});
 	const nextPageAPIQuery = getStringifiedQueryFromObject(nextPageAPIQueryObj);
 	const nextPageAPIQueryForBot = getStringifiedQueryFromObject(

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
@@ -54,6 +54,7 @@ import {
 	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
+	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import {
 	getFilters,
@@ -355,6 +356,7 @@ const GlobalCategoryPageElements = ({
 	const [pageSortingParams, setPageSortingParams] = React.useState(
 		props.pageSortingParams,
 	);
+	const isBot = useSelector(state => isBotFromStateUtils(state));
 
 	useEffect(() => {
 		sendPageViewEvent();
@@ -554,6 +556,9 @@ const GlobalCategoryPageElements = ({
 		? true
 		: helmetFunctions?.isNoIndex;
 	const shouldShowCollections = collectionIds?.length >= 3;
+	const PRODUCT_LIST_LIMIT = isBot
+		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+		: NEXT_NEW_PRODUCTS_PAGINATION;
 
 	return (
 		<>
@@ -689,6 +694,7 @@ const GlobalCategoryPageElements = ({
 								productIdentifier={createSanitisedIdentifer(
 									`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${entityDetails.id}`,
 								)}
+								cardsToLoad={PRODUCT_LIST_LIMIT}
 							/>
 							<Divider />
 						</>
@@ -899,7 +905,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 };
 
 const mapDispatchToProps = (dispatch: any, ownProps: any) => {
-	const { lang, subCategoryId, categoryId, pageType } = ownProps;
+	const { lang, subCategoryId, categoryId, pageType, productListLimit } =
+		ownProps;
 	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 	let fetchProductListFunc;
 	switch (pageType) {
@@ -924,7 +931,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 					categoryId,
 					params: queryParams,
 					nextPageUrl,
-					limit: NEXT_NEW_PRODUCTS_PAGINATION,
+					limit: productListLimit,
 					lang,
 				}),
 			);
