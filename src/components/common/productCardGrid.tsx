@@ -205,28 +205,28 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		}
 	};
 
-	const query = keepKeysBasedOnConstant(
+	const query: Record<string, any> = keepKeysBasedOnConstant(
 		getQueryObject({
 			search: pageSortingParams,
 		}),
 		getConstantQueryParamKeys(),
 	);
 
-	// @ts-expect-error TS(2339): Property 'limit' does not exist on type '{}'.
-	const { limit = cardsToLoad } = query;
+	const { limit = cardsToLoad, offset: pageOffset = 0 } = query;
 
 	useEffect(() => {
 		INITIAL_LIMIT_PAGINATION = limit;
 	}, []);
 
 	const nextPageLimit = limit ? Number(limit) + cardsToLoad : cardsToLoad;
+	const nextPageOffsetForBots = Number(pageOffset) + cardsToLoad;
 	const nextPageAPIQueryObj = Object.assign({}, query, {
 		offset: 0,
 		limit: nextPageLimit,
 	});
 	const nextPageAPIQueryObjForBot = Object.assign({}, query, {
-		offset: nextPageLimit - cardsToLoad,
-		limit: nextPageLimit,
+		offset: nextPageOffsetForBots,
+		limit: INITIAL_LIMIT_PAGINATION,
 	});
 	const nextPageAPIQuery = getStringifiedQueryFromObject(nextPageAPIQueryObj);
 	const nextPageAPIQueryForBot = getStringifiedQueryFromObject(
