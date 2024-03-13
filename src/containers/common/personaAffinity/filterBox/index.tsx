@@ -24,6 +24,7 @@ import {
 	getCurrentCityCode,
 	getDeviceType,
 	getProductListByPersona,
+	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 
 import { fetchProductListByPersonaId } from 'Thunks/productList';
@@ -34,7 +35,7 @@ import {
 	ANALYTICS_PROPERTIES,
 	PERSONA_PAGE,
 } from 'Constants/analytics';
-import { DEVICE_TYPE } from 'Constants/constants';
+import { DEVICE_TYPE, NEXT_NEW_PRODUCTS_PAGINATION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const MultiSelectionFilter = dynamic(
@@ -66,22 +67,27 @@ const FilterBox = ({
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 
-	const { categories, currentCityCode, isDesktop } = useSelector(state => {
-		const currentCityCode = getCurrentCityCode(state);
-		const cityName = getCurrentCity(state)?.displayName;
-		const categories = getCategoriesByPersonaId(
-			state,
-			currentCityCode,
-			currentPersonaId,
-		);
-		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
-		return {
-			categories,
-			currentCityCode,
-			isDesktop,
-			cityName,
-		};
-	}, shallowEqual);
+	const { categories, currentCityCode, isDesktop, isBot } = useSelector(
+		state => {
+			const currentCityCode = getCurrentCityCode(state);
+			const cityName = getCurrentCity(state)?.displayName;
+			const categories = getCategoriesByPersonaId(
+				state,
+				currentCityCode,
+				currentPersonaId,
+			);
+			const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
+			const isBot = isBotFromStateUtils(state);
+			return {
+				categories,
+				currentCityCode,
+				isDesktop,
+				cityName,
+				isBot,
+			};
+		},
+		shallowEqual,
+	);
 
 	const [selectedCategories, setSelectedCategories] = useState<boolean[]>(
 		categories.map(() => false),
@@ -101,6 +107,9 @@ const FilterBox = ({
 	});
 
 	const dispatch = useDispatch();
+	const productListLimit = isBot
+		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+		: NEXT_NEW_PRODUCTS_PAGINATION;
 
 	const fetchProducts = useCallback(
 		(params?: { offset: number; limit: number }) => {
@@ -281,6 +290,7 @@ const FilterBox = ({
 					}
 					showMoreClickCallback={fetchProducts}
 					isMobile={!isDesktop}
+					cardsToLoad={productListLimit}
 				/>
 				<DummyGrid>
 					{Array.from(new Array(isDesktop ? 8 : 3)).map(() => (

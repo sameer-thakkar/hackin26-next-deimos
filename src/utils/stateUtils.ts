@@ -867,12 +867,8 @@ export const getLocalizedContentLanguageCode = (state: any) => {
 	return localizedContentLanguageCode;
 };
 
-export const getPoiInfoById = (
-	state: {
-		poiStore?: TReduxState;
-	},
-	id: number,
-) => state.poiStore?.byId?.[id];
+export const getPoiInfoById = (state: { poiStore?: TReduxState }, id: number) =>
+	state.poiStore?.byId?.[id];
 
 /**
  * @param state redux state

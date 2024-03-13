@@ -212,8 +212,6 @@ export const getInitialProps = async ({
 		),
 	]);
 
-	query.limit = newLimit;
-
 	const paginationParams = getPaginationParams({
 		query,
 		id: personaId,

@@ -45,6 +45,7 @@ import { fetchCollections } from 'Thunks/collections';
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
+import type { TCollection } from 'ReduxTypes/collection';
 
 import {
 	DEVICE_TYPE,

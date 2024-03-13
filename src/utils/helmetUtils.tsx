@@ -131,7 +131,7 @@ const HelmetUtilities = (props: any) => {
 				? metaTags.map((item: any) => {
 						/* Workaround to prevent `&` in query params encoded to `&amp;` */
 						/* TODO: replace the `head` tag with `Fragment/RawHTML` 
-						once this gets implemented by react team: https://github.com/reactjs/rfcs/pull/129 */
+                once this gets implemented by react team: https://github.com/reactjs/rfcs/pull/129 */
 						if (item.hreflang && item.href.indexOf('&') > 0)
 							return (
 								<head
