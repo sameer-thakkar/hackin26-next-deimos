@@ -76,7 +76,7 @@ export const StyledCollectionStackCard = styled.div<{
 			width: 100%;
 			padding: 8rem 1.6rem 1.6rem;
 			background: linear-gradient(
-				190.03deg,
+				186deg,
 				rgba(21, 1, 42, 0) 17.34%,
 				#15012a 75.15%
 			);
@@ -116,7 +116,7 @@ export const StyledCollectionStackCard = styled.div<{
 			height: 35.6rem;
 
 			.content-container {
-				padding-top: 9.2rem;
+				padding-top: 10.2rem;
 			}
 
 			.card-heading {

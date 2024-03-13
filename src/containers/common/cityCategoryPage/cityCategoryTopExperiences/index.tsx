@@ -73,7 +73,7 @@ const CityCategoryTopExperiences = ({
 }: TCityCategoryTopExperienceProps) => {
 	const DESK_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 32 : 112;
 
-	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 32 : 94;
+	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 20 : 82;
 
 	const dispatch = useDispatch();
 	const subCategoryFiltersData = useSelector(state =>

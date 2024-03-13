@@ -174,6 +174,7 @@ export const StyledCollectionSliderCard = styled.div<{
 			&-label {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				color: ${Colors.WHITE};
+				margin-bottom: 0.2rem;
 			}
 		}
 	}
