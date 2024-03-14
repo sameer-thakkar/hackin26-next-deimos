@@ -49,7 +49,7 @@ export const TourItemWrapper = styled.div<{ hideBody: boolean }>`
 	${({ hideBody }) =>
 		hideBody
 			? 'display: flex; flex-direction: column'
-			: 'display: grid; grid-template-rows:1fr var(--tour-card-height, auto)'};
+			: 'display: grid; grid-template-rows: subgrid; grid-row-start: span 2'};
 	grid-row-gap: 1.6rem;
 	align-content: start;
 	&.default-auto-height {
@@ -205,7 +205,12 @@ const TourItemElements = ({
 		// this effect sets the content height across all cards, to make
 		// all cards consistent. at the time, i exhausted all CSS only methods.
 		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.
-		if (typeof window === 'undefined' || !tourItemRef?.current) return;
+		if (
+			CSS?.supports('grid-template-rows', 'subgrid') ||
+			typeof window === 'undefined' ||
+			!tourItemRef?.current
+		)
+			return;
 		tourItemRef?.current?.classList?.add('default-auto-height');
 		const prevMaxHeight =
 			parseFloat(
