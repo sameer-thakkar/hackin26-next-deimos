@@ -168,7 +168,7 @@ const CollectionSliderCard = ({
 					carouselElement.scrollLeft +
 					cardRef.current?.clientWidth +
 					carouselOffset;
-				smoothScrollToWithLinearEasing(carouselElement, left, 350);
+				smoothScrollToWithLinearEasing(carouselElement, left, 230);
 			}
 		}
 	};

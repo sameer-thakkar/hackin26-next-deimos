@@ -2,10 +2,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import {
-	BlogsCarouselContainer,
-	BlogsContainer,
-} from 'Components/common/blogsSection/styles';
+import { BlogsContainer } from 'Components/common/blogsSection/styles';
 import { LongformWrapper } from 'Components/common/longFormContent';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 
@@ -28,10 +25,6 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 
 	${LongformWrapper} {
 		padding: 4.8rem 2.4rem 0;
-	}
-
-	${BlogsCarouselContainer} {
-		margin-left: 0;
 	}
 
 	${BlogsContainer} {

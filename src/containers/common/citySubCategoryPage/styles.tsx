@@ -118,7 +118,6 @@ export const StyledSubCategoryRatingsContainer = styled(
 		$isTicketCategory ? '2.2rem' : '0.4rem'};
 
 	@media only screen and (min-width: 768px), print {
-		margin-bottom: ${({ $isTicketCategory }) =>
-			$isTicketCategory ? '0.8rem' : '0.4rem'};
+		margin-bottom: 0.8rem;
 	}
 `;

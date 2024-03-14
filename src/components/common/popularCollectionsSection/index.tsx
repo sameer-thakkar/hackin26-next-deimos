@@ -118,12 +118,12 @@ const PopularCollectionsSection = ({
 			smoothScrollToWithLinearEasing(
 				carouselRef!,
 				initialCarouselScroll,
-				350,
+				230,
 			);
 
 			setTimeout(() => {
 				setExpandedCardId(null);
-			}, 350);
+			}, 230);
 		});
 	};
 

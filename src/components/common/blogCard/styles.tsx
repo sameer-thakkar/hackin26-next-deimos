@@ -93,6 +93,7 @@ export const BlogImage = styled.div<TStyledComponentsPropTypes>`
 export const BlogContentWrapper = styled.a`
 	display: flex;
 	flex-direction: column;
+	overflow: hidden;
 `;
 
 export const BlogDescription = styled.p<TStyledComponentsPropTypes>`
