@@ -15,11 +15,14 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import PageLoader from 'Components/common/pageLoader';
+import { SlideInAnimate } from 'Components/common/slideInAnimate';
 
 import { useOpenFirstLocationField } from 'Hooks/sharedAirportTransfers/useOpenFirstLocationField';
+import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLoading';
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
+import usePreviousProps from 'Hooks/usePreviousProps';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -132,6 +135,14 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		selectedTourId,
 	});
 
+	const { isLoading, withSimulateLoading } = useSimulatedLoading(400);
+
+	const prevDate = usePreviousProps(selectedDate);
+
+	useEffect(() => {
+		if (prevDate !== selectedDate) withSimulateLoading()();
+	}, [selectedDate, prevDate]);
+
 	useUpdateBookingStore({
 		finalFilteredTourIds,
 		pricing,
@@ -139,6 +150,18 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		selectedDate,
 		selectionState,
 	});
+
+	const {
+		isTerminalOptionsOpen,
+		setIsTerminalOptionsOpen,
+		isDestinationOptionsOpen,
+		setIsDestinationOptionsOpen,
+		openFirstLocationField,
+	} = useOpenFirstLocationField(
+		potentialPropertyValuesMap,
+		selectionState,
+		selectedDate,
+	);
 
 	// Tracking
 	useEffect(() => {
@@ -167,18 +190,6 @@ export const SharedAirportTransferSelectScreenMobile = ({
 			mbName,
 		});
 	}, []);
-
-	const {
-		isTerminalOptionsOpen,
-		setIsTerminalOptionsOpen,
-		isDestinationOptionsOpen,
-		setIsDestinationOptionsOpen,
-		openFirstLocationField,
-	} = useOpenFirstLocationField(
-		potentialPropertyValuesMap,
-		selectionState,
-		selectedDate,
-	);
 
 	const isPageLoadTracked = useRef(false);
 
@@ -344,7 +355,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						availableProperitesBasedOnSelection.DESTINATION
 					}
 					selectionState={selectionState}
-					setSelectionState={setSelectionState}
+					setSelectionState={withSimulateLoading(setSelectionState)}
 					selectedDate={selectedDate}
 					isTerminalOptionsOpen={isTerminalOptionsOpen}
 					setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
@@ -374,30 +385,45 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						possibleTiers={potentialPropertyValuesMap['TIER']}
 						selectionState={selectionState}
 						setSelectionState={setSelectionState}
+						isLoading={isLoading}
 					/>
 				</FadeInAnimate>
 			</Section>
 
 			{children}
 
-			<Conditional
-				if={
+			<SlideInAnimate
+				in={
 					(subStage === '' ||
 						subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
-					selectedTourId
+					selectedTourId &&
+					!isLoading
 				}
+				animateDurationInMS={300}
+				additionalStyles={{
+					position: 'fixed',
+					bottom: 0,
+					left: 0,
+					right: 0,
+					zIndex: 1111,
+				}}
 			>
 				<BottomBar
+					containerClassName='shared-at-bottom-bar'
 					id={productId}
 					show={!!selectedTourId}
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
-					drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 					error={null}
 					isOpenDated={false}
 					isRevampExp={false}
 					tabState={undefined}
 					tourId={selectedTourId}
+					drawerType={
+						subStage === ''
+							? 'Main Select Page'
+							: MWEB_DRAWER_TYPES.TIME_DRAWER
+					}
 					subtitleTextOverride={
 						!selectedTime
 							? localDateTimeToDayJSDate(selectedDate).format(
@@ -406,7 +432,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 							: null
 					}
 				/>
-			</Conditional>
+			</SlideInAnimate>
 
 			{showLoader && !isCalendarOpen && pricing?.inventory ? (
 				<PageLoader className={'more-date-loader'} />

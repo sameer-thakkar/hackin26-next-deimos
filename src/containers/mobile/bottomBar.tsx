@@ -121,6 +121,7 @@ const BottomBarElements = ({
 	isPaxStage = false,
 	onNextClickHandler = () => {},
 	subtitleTextOverride = null,
+	containerClassName = '',
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -302,7 +303,9 @@ const BottomBarElements = ({
 	return (
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
 		<StyledBottomBar
-			className={`bottom-bar ${show ? 'bottom-bar-show' : ''}`}
+			className={`bottom-bar ${
+				show ? 'bottom-bar-show' : ''
+			} ${containerClassName}`}
 		>
 			<div className='info'>
 				<Conditional if={!isOpenDated}>

@@ -17,12 +17,14 @@ export const useUpdateBookingStore = ({
 	productId,
 	selectedDate,
 	selectionState,
+	disable = false,
 }: {
 	finalFilteredTourIds: string[];
 	pricing: any;
 	productId: number;
 	selectedDate: string;
 	selectionState: TPropertiesSelectionState;
+	disable?: boolean;
 }) => {
 	const dispatch = useDispatch();
 
@@ -36,7 +38,7 @@ export const useUpdateBookingStore = ({
 	);
 
 	useEffect(() => {
-		if (!areAllProperitesSelected) {
+		if (!areAllProperitesSelected || disable) {
 			return;
 		}
 

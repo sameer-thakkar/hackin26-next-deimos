@@ -7,8 +7,13 @@ export const MainContainer = styled.div`
 	max-width: 124.8rem;
 	margin: 3.2rem auto;
 
-	min-height: 80dvh;
 	align-items: start;
+
+	min-height: 90vh;
+
+	@media (max-height: 840px) {
+		min-height: 118vh;
+	}
 `;
 
 export const MainContentWrapper = styled.div<{

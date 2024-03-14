@@ -1,5 +1,6 @@
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
+import PlatformUtils from 'Utils/platformUtils';
 import { getInventoryWithMinPrice } from 'Utils/pricingUtils';
 
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
@@ -147,7 +148,7 @@ export const getInitialSelectionState = ({
 		AIRPORT: null,
 		TERMINAL: null,
 		DESTINATION: null,
-		TIER: null,
+		TIER: potentialPropertyValuesMap.TIER?.length ? null : undefined,
 	} as TPropertiesSelectionState;
 
 	if (potentialTerminals?.length > 1 && potentialDesitnations.length > 1) {
@@ -173,6 +174,15 @@ export const getInitialSelectionState = ({
 	}
 
 	// Single terminal, single destination
+
+	// On desktop, do not make a tier selection
+	if (PlatformUtils.isDesktop()) {
+		return {
+			...initialSelectionState,
+			AIRPORT: airportName,
+			DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+		};
+	}
 
 	const availableTiers = getAvailablePropertyValues(
 		directionFilteredTourPropertiesMap,

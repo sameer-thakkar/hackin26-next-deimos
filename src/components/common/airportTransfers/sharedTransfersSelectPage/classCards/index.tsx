@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { getVariantId } from 'Utils/bookingFlowUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import { getInventoryMap, getPricing } from 'Utils/stateUtils';
@@ -14,6 +15,7 @@ import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { ClassCard } from './card';
+import { CardSkeletonLoader } from './skeletonLoader';
 import { ClassCardsContainer } from './style';
 import { priceOf, sortTiers } from './utils';
 
@@ -22,11 +24,17 @@ export const ClassCards = ({
 	selectedDate,
 	selectionState,
 	setSelectionState,
+	selectedTourId,
+	setShouldAutoSelectTourId,
+	isLoading,
 }: {
 	possibleTiers: string[] | null;
 	selectedDate: string;
 	selectionState: TPropertiesSelectionState;
 	setSelectionState: (state: TPropertiesSelectionState) => void;
+	selectedTourId?: number;
+	setShouldAutoSelectTourId?: (disable: boolean) => void;
+	isLoading: boolean;
 }) => {
 	const router = useRouter();
 	const productId = router.query.id as string;
@@ -110,7 +118,24 @@ export const ClassCards = ({
 			}),
 		);
 
-		scrollToNextSelection(containerRef);
+		setShouldAutoSelectTourId?.(true);
+
+		scrollIntoViewIfNeeded(containerRef);
+
+		if (!PlatformUtils.isDesktop()) {
+			return;
+		}
+
+		setTimeout(() => {
+			const tourSelectionSection = document.querySelector(
+				'.tour-selection-section',
+			);
+
+			tourSelectionSection?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'nearest',
+			});
+		}, 350); // ~300ms is the duration of the cardn load animation
 	};
 
 	return (
@@ -122,33 +147,45 @@ export const ClassCards = ({
 				(
 					{ tier, inventory, isAvailable, hasOtherPrices, tourId },
 					index,
-				) => (
-					<ClassCard
-						index={index}
-						tourId={tourId}
-						key={tourId}
-						tgid={productId}
-						currency={pricing?.currency}
-						inventory={inventory}
-						isAvailable={isAvailable}
-						hasOtherPrices={hasOtherPrices}
-						tier={tier as string}
-						isSelected={
-							selectionState.TIER === tier ||
-							!possibleTiers?.length
-						}
-						isFullWidth={
-							possibleTiers?.length === 1 || !possibleTiers
-						}
-						onSelect={() => onSelect(tier as string)}
-					/>
-				),
+				) =>
+					isLoading ? (
+						<CardSkeletonLoader
+							key={tourId}
+							isFullWidth={
+								possibleTiers?.length === 1 || !possibleTiers
+							}
+						/>
+					) : (
+						<ClassCard
+							index={index}
+							tourId={tourId}
+							key={tourId}
+							tgid={productId}
+							currency={pricing?.currency}
+							inventory={inventory}
+							isAvailable={isAvailable}
+							hasOtherPrices={hasOtherPrices}
+							tier={tier as string}
+							isSelected={
+								// If tier does not exist, on desktop selection is determined by the selected tour id
+								!possibleTiers?.length
+									? PlatformUtils.isDesktop()
+										? tourId === selectedTourId
+										: true
+									: selectionState.TIER === tier
+							}
+							isFullWidth={
+								possibleTiers?.length === 1 || !possibleTiers
+							}
+							onSelect={() => onSelect(tier as string)}
+						/>
+					),
 			)}
 		</ClassCardsContainer>
 	);
 };
 
-function scrollToNextSelection(containerRef: React.RefObject<HTMLElement>) {
+function scrollIntoViewIfNeeded(containerRef: React.RefObject<HTMLElement>) {
 	const containerEl = containerRef?.current;
 
 	if (!containerEl) return;
@@ -174,7 +211,6 @@ function scrollToNextSelection(containerRef: React.RefObject<HTMLElement>) {
 
 	window.scrollBy({
 		behavior: 'smooth',
-		left: 0,
 		top: containerRect.bottom - windowHeight + 120,
 	});
 }

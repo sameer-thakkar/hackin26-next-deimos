@@ -16,9 +16,11 @@ import PageLoader from 'Components/common/pageLoader';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { useOpenFirstLocationField } from 'Hooks/sharedAirportTransfers/useOpenFirstLocationField';
+import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLoading';
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
@@ -86,6 +88,10 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		selectedVariantId,
 	} = useSelector(state => getBooking(state, productId));
 
+	const [shouldAutoSelectTourId, setShouldAutoSelectTourId] = useState(
+		!!selectedTourId,
+	);
+
 	const inventoryData = useSelector(state =>
 		getCalendarInventories(state, productId),
 	);
@@ -126,10 +132,11 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 
 	useUpdateBookingStore({
 		finalFilteredTourIds,
-		selectionState: selectionState,
-		selectedDate,
 		pricing,
 		productId: parseInt(productId as string),
+		selectedDate,
+		selectionState,
+		disable: !shouldAutoSelectTourId,
 	});
 
 	const isSingleTime = hasSingleTimeSlot(
@@ -163,6 +170,12 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		selectionState,
 		selectedDate,
 	);
+
+	const { isLoading, withSimulateLoading } = useSimulatedLoading(700);
+
+	useDidUpdateEffect(() => {
+		withSimulateLoading()();
+	}, [selectedDate]);
 
 	useEffect(() => {
 		if (!isSingleTime) {
@@ -338,7 +351,9 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								availableProperitesBasedOnSelection.DESTINATION
 							}
 							selectionState={selectionState}
-							setSelectionState={setSelectionState}
+							setSelectionState={withSimulateLoading(
+								setSelectionState,
+							)}
 							isTerminalOptionsOpen={isTerminalOptionsOpen}
 							setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
 							isDestinationOptionsOpen={isDestinationOptionsOpen}
@@ -373,12 +388,21 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								}
 								selectionState={selectionState}
 								setSelectionState={setSelectionState}
+								selectedTourId={selectedTourId}
+								setShouldAutoSelectTourId={
+									setShouldAutoSelectTourId
+								}
+								isLoading={isLoading}
 							/>
 						</FadeInAnimate>
 					</Section>
 
 					<FadeInAnimate
-						in={!!selectedVariantId && !isPriceFetchInProgress}
+						in={
+							!!selectedVariantId &&
+							!isPriceFetchInProgress &&
+							!isLoading
+						}
 					>
 						<Section>
 							<TimeListWrapper
@@ -401,7 +425,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						</Section>
 					</FadeInAnimate>
 
-					<FadeInAnimate in={!!selectedTourId}>
+					<FadeInAnimate in={!!selectedTourId && !isLoading}>
 						<Section className='tour-selection-section'>
 							<TourSelectionBar
 								id={productId}

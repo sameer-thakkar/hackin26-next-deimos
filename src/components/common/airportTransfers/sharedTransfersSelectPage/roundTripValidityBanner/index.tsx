@@ -163,5 +163,9 @@ const Container = styled.div`
 
 	@media (max-width: 768px) {
 		padding-inline: 1.2rem;
+
+		svg {
+			margin-top: 0.6rem;
+		}
 	}
 `;

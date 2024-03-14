@@ -207,13 +207,21 @@ export function SearchUnit({
 		if (isFirstTapOnRoundTripTab.current && showRoundTripValidityBanner) {
 			isFirstTapOnRoundTripTab.current = false;
 
-			// scroll to the top of the section
-			window.scrollTo({
-				top:
-					(sectionRef.current?.getBoundingClientRect()?.top ?? 0) +
-					window.scrollY,
-				behavior: 'smooth',
-			});
+			const sectionTop = sectionRef.current?.getBoundingClientRect()?.top;
+
+			// scroll only if its not already at the top of the section
+
+			if (sectionTop && sectionTop > 100) {
+				setTimeout(
+					() => {
+						window.scrollTo({
+							top: sectionTop - 80,
+							behavior: 'smooth',
+						});
+					},
+					isMobile ? 500 : 650,
+				);
+			}
 		}
 
 		setTripType(TRIP_TYPE_OPTIONS.ROUND_TRIP);

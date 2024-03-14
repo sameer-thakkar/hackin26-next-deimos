@@ -37,6 +37,17 @@ export const SelectScreenWrapper = styled.div<{
 	}
 
 	padding-bottom: 4rem;
+
+	& .shared-at-bottom-bar {
+		position: static;
+
+		// Disable hover on mobile
+		@media (max-width: 768px) {
+			button:hover {
+				background-color: ${COLORS.BRAND_COLORS.PURPS};
+			}
+		}
+	}
 `;
 
 export const Section = styled.div<{ addBottomMargin?: boolean }>`
