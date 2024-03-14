@@ -249,6 +249,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		variantId: selectedVariantId,
 		couponCode,
 	});
+
 	const nextUrl = getBookingFlowUrl({
 		id: productId,
 		lang,
@@ -260,6 +261,12 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		variantId: selectedVariantId,
 		couponCode,
 	});
+
+	useEffect(() => {
+		if (selectedTourId) {
+			router.prefetch(nextUrl);
+		}
+	}, [selectedTourId, nextUrl, router]);
 
 	const bookPageInstructions = getBookPageInstructions(product);
 
