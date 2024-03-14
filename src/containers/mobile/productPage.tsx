@@ -1094,7 +1094,10 @@ class ProductPageElements extends ProductPageBase {
 			product,
 			categoriesAndSubCategoriesInfo,
 		});
-		const { bestDiscount, originalPrice, finalPrice } = listingPrice;
+
+		const isDiscounted =
+			listingPrice &&
+			listingPrice.originalPrice > listingPrice.finalPrice;
 
 		return (
 			<ProductPageWrapper
@@ -1556,7 +1559,7 @@ class ProductPageElements extends ProductPageBase {
 					<BookNowCTA
 						className={`lang-${lang}`}
 						$isRedesigned={false}
-						$isDiscounted={originalPrice > finalPrice}
+						$isDiscounted={isDiscounted}
 					>
 						<div className='book-cta'>
 							<ProductPriceSection
