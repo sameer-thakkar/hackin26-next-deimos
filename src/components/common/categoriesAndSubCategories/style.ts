@@ -106,8 +106,8 @@ export const TabSectionMobile = styled.ul`
 `;
 
 export const EntityIconActiveStyles = css`
-	filter: invert(21%) sepia() saturate(10000%) hue-rotate(270deg)
-		brightness(86%) contrast(137%) !important;
+	filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg)
+		brightness(86%) contrast(100%) !important;
 `;
 
 export const CategorySubCategoryIconContainer = styled.div<{
