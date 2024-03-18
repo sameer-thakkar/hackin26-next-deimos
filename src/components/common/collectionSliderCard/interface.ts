@@ -20,4 +20,5 @@ export type TCollectionSliderCardProps = {
 	isTwoCardVariant?: boolean;
 	additionalDataEventProperties?: Record<string, any>;
 	showPoiInfo?: boolean;
+	animateLastCard?: boolean;
 };

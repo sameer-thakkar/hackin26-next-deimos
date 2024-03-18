@@ -47,6 +47,7 @@ const CollectionSliderCard = ({
 	isTwoCardVariant,
 	additionalDataEventProperties = {},
 	showPoiInfo,
+	animateLastCard = false,
 }: TCollectionSliderCardProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const COLLAPSED_IMAGE_HEIGHT = isDesktop ? 347 : 322;
@@ -250,7 +251,8 @@ const CollectionSliderCard = ({
 				$isInView={isDesktop || (!isDesktop && isOnScreen)}
 				$isLastInScreen={
 					Math.max(...Array.from(visibleIndices ?? [])) === rank &&
-					rank >= CAROUSEL_MIN_SLIDES_DESK
+					rank >= CAROUSEL_MIN_SLIDES_DESK &&
+					!animateLastCard
 				}
 				$isTwoCardVariant={isTwoCardVariant}
 				$isDescriptionClamped={isDescriptionClamped}

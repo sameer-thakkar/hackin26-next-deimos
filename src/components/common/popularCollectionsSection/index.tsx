@@ -151,6 +151,7 @@ const PopularCollectionsSection = ({
 				carouselGap={CAROUSEL_GAP_DESK}
 				additionalDataEventProperties={additionalDataEventProperties}
 				showPoiInfo={!subcategoryId}
+				animateLastCard={topCollections.length === MIN_CAROUSEL_LENGTH}
 			/>
 		),
 	);
