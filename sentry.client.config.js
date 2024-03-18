@@ -1,4 +1,4 @@
-import { init as initSentry } from '@sentry/nextjs';
+import { browserTracingIntegration, init as initSentry } from '@sentry/nextjs';
 
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 
@@ -29,4 +29,9 @@ initSentry({
 	debug: false,
 	autoSessionTracking: false,
 	ignoreUrls: [/https?:\/\/(www\.)?(localhost|next-deimos)\.com/],
+	integrations: [
+		browserTracingIntegration({
+			enableInp: true,
+		}),
+	],
 });
