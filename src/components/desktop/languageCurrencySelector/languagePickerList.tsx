@@ -83,8 +83,9 @@ const LanguageList = (props: any) => {
 	const getLanguageUrl = (paramLang = 'en', code) => {
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend
+		const queryString = location?.search ?? '';
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap?.[getApiString(code)];
+			return urlSlugsLanguageMap?.[getApiString(code)] + queryString;
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;

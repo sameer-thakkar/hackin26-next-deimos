@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
@@ -13,6 +13,7 @@ export const ProductCard = styled.div<{
 	isTopPicks?: boolean;
 	verticalGapBetweenCard?: boolean;
 	isProductPage?: boolean;
+	highlighted?: boolean;
 }>`
 	position: relative;
 	display: flex;
@@ -36,7 +37,6 @@ export const ProductCard = styled.div<{
 		transition: transform 0.35s ease-in-out 0s;
 		transform: scale(0.96);
 	}
-
 	@media (max-width: 768px) {
 		margin: ${props => ((props as any).isProductPage ? '0 1.6rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
@@ -58,6 +58,16 @@ export const ProductCard = styled.div<{
 			transition: top 0.2s ease-in-out 0s;
 		}
 	}
+
+	${({ highlighted }) =>
+		highlighted &&
+		css`
+			width: 100% !important;
+			padding: 1.2rem;
+			background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
+			border: 1px solid ${COLORS.PURPS_LEVEL[20]};
+			border-radius: 1.2rem;
+		`}
 `;
 
 export const CardContainer = styled.div<{
@@ -70,7 +80,7 @@ export const CardContainer = styled.div<{
 		isComparisonTable ? `auto` : '17.6rem auto'};
 	width: 100%;
 	align-content: start;
-
+	position: relative;
 	@media (max-width: 768px) {
 		grid-template-rows: ${({ fullWidthCards }) =>
 			fullWidthCards ? `auto` : '16.8rem auto'};
@@ -255,5 +265,60 @@ export const Descriptor = styled.div`
 	svg {
 		height: 1.6rem;
 		width: 1.6rem;
+	}
+`;
+
+export const StyledYourPickContainer = styled.div`
+	position: absolute;
+	top: -3px;
+	left: 0;
+	z-index: 11;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: min-content;
+	@media (max-width: 768px) {
+		top: -5px;
+	}
+	.your-pick-badge-svg {
+		position: absolute;
+		@media (max-width: 768px) {
+			width: 12.9rem;
+			height: 2.6rem;
+		}
+	}
+	.your-pick-text {
+		position: relative;
+		bottom: 3px;
+		z-index: 2;
+
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: flex-end;
+
+		color: ${colors.WHITE};
+
+		text-transform: uppercase;
+		font-family: halyard-display, sans-serif;
+		font-style: italic;
+		font-weight: 600;
+		line-height: 20px;
+		letter-spacing: 0.6px;
+		text-align: center;
+		text-shadow: 0px 1px 4px #6600cc;
+		font-size: 1.2rem;
+
+		@media (min-width: 768px) {
+			text-transform: uppercase;
+			font-family: halyard-display, sans-serif;
+			font-style: italic;
+			font-weight: 600;
+			line-height: 20px;
+			letter-spacing: 0.6px;
+			text-align: center;
+			font-size: 1.4rem;
+		}
 	}
 `;

@@ -15,6 +15,7 @@ import {
 	getQueryParamsFromPath,
 	isNoIndex,
 	isOldQueryParameter,
+	isValidTTDParams,
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
@@ -49,6 +50,7 @@ import {
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
+import { fetchProductCards } from 'Thunks/product';
 import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -393,6 +395,18 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		),
 	];
+	const { product_id, utm_source, utm_medium } = query;
+	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+		pagePromisesList.push(
+			store.dispatch(
+				fetchProductCards({
+					productIds: [product_id],
+					useSeatmapPrices: true,
+					lang,
+				}),
+			),
+		);
+	}
 
 	let prismicLongFormUID = `c-${id}`;
 	if (isServer) {

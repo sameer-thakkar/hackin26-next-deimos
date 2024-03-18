@@ -83,20 +83,21 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 	getLanguageUrl = (paramLang = 'en', code) => {
 		// @ts-expect-error TS(2339): Property 'urlSlugsLanguageMap' does not exist on t... Remove this comment to see the full error message
 		const { location, urlSlugsLanguageMap } = this.props;
+		const queryString = location?.search ?? '';
 
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend.
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap?.[getApiString(code)];
+			return urlSlugsLanguageMap?.[getApiString(code)] + queryString;
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${location.href}${location.search || ''}`;
+			return `/${code}${location.href}${queryString}`;
 		}
 
 		// Refactor this block. This should be differently handled for entities.
-		return `${location.href}${location.search || ''}`.replace(
+		return `${location.href}${queryString}`.replace(
 			`/${paramLang}/`,
 			`/${code}/`,
 		);

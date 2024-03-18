@@ -30,6 +30,7 @@ import { getProductListDetails } from 'Utils/categoryUtils';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
+	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldShowCollectionRating,
@@ -41,7 +42,7 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity } from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -317,6 +318,7 @@ const CollectionsPage = ({
 	nearByCityCodes,
 	onOverrideLazyload,
 	poiInfo,
+	query,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
@@ -344,17 +346,8 @@ const CollectionsPage = ({
 		comparisonTableInfo;
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
-	const carouselSections = collectionSectionProductMap[
-		COLLECTION_PAGE_SECTIONS.CAROUSEL
-	].map(section => ({
-		...section,
-		lazyContainerId: getSectionContainerId({
-			type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-			title: section.title,
-		}),
-	}));
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const { isLoading, nextPageUrl, productIds, totalItems } =
@@ -390,10 +383,6 @@ const CollectionsPage = ({
 		});
 	}, []);
 
-	if (isDistributionPartner && isFetching) {
-		return <PageLoader />;
-	}
-
 	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
 		collection: collectionsInfo,
 		city,
@@ -408,8 +397,55 @@ const CollectionsPage = ({
 		'ratings-hidden': !showCollectionRating,
 	});
 
-	const hasPinnedCard = pinnedCardsId && pinnedCardsId.length === 1;
+	let filteredProductIdList = [...productIds];
+	let carouselSections = collectionSectionProductMap[
+		COLLECTION_PAGE_SECTIONS.CAROUSEL
+	].map(section => ({
+		...section,
+		lazyContainerId: getSectionContainerId({
+			type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+			title: section.title,
+		}),
+	}));
+	const hasCarouselSections = !!carouselSections?.length;
 
+	let highlightTGID;
+	const { product_id, utm_source, utm_medium } = query;
+	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+		highlightTGID = Number(product_id);
+	}
+
+	const hasValidHighlightedTGID = useSelector(
+		state => !!getProductCard(state, highlightTGID),
+	);
+
+	if (hasValidHighlightedTGID) {
+		if (!hasCarouselSections) {
+			filteredProductIdList = productIds.filter(
+				id => id !== highlightTGID,
+			);
+			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
+				filteredProductIdList.unshift(pinnedCardsId[0]);
+			filteredProductIdList = filteredProductIdList.slice(0, 8);
+		} else {
+			carouselSections = carouselSections
+				.map(({ tourGroupIds, ...section }) => ({
+					...section,
+					tourGroupIds: tourGroupIds?.filter(
+						id => id !== highlightTGID,
+					),
+				}))
+				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
+		}
+		pinnedCardsId = [highlightTGID];
+		pinnedCardSectionTitle = '';
+	}
+
+	const hasPinnedCard = pinnedCardsId?.length;
+
+	if (isDistributionPartner && isFetching) {
+		return <PageLoader />;
+	}
 	return (
 		<>
 			<CollectionWrapper>
@@ -509,6 +545,7 @@ const CollectionsPage = ({
 							/>
 						</Conditional>
 						<PinnedCard
+							userPickPinnedCard={hasValidHighlightedTGID}
 							id={pinnedCardsId[0]}
 							eagerLoadImage={!subtext}
 						/>
@@ -585,7 +622,7 @@ const CollectionsPage = ({
 								collectionId={id}
 								listNameInAnalytics={displayName}
 								location={location}
-								productIds={productIds}
+								productIds={filteredProductIdList}
 								pageSortingParams={pageSortingParams}
 								isLoading={isLoading}
 								nextPageUrl={nextPageUrl}

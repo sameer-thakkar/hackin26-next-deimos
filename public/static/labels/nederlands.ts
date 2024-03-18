@@ -107,6 +107,7 @@ export const NL = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		SAVE: 'Bespaar {0}%',
+		YOUR_PICK: 'Jouw keuze',
 	},
 
 	// contentBookButton.jsx

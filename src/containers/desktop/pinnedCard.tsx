@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -19,6 +19,7 @@ import {
 	ProductRatingContainer,
 	Ratings,
 	Reviews,
+	StyledYourPickContainer,
 } from 'Components/common/productCardComponent/styles';
 
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -44,10 +45,22 @@ const L1Booster = dynamic(() => import('Components/common/l1Booster'));
 const ProductCardMediaCarousel = dynamic(
 	() => import('Components/common/productMediaCarousel'),
 );
+const YourPickBadge = dynamic(
+	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),
+);
+const YourPickStar = dynamic(
+	() => import(/* webchunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
+);
 
-const PinnedCardWrapper = styled.div`
+const PinnedCardWrapper = styled.div<{ highlightedCard: boolean }>`
 	display: grid;
-	background-color: ${colors.GREY['F8']};
+	background-color: ${({ highlightedCard }) =>
+		highlightedCard ? colors.WHITE : colors.GREY['F8']};
+	${({ highlightedCard }) =>
+		highlightedCard &&
+		css`
+			border: 1px solid ${colors.GREY_DS.G6};
+		`};
 	border-radius: 1.6rem;
 	width: 100%;
 	position: relative;
@@ -148,6 +161,10 @@ const PinnedCardCTAWrapper = styled.div`
 	height: 4.4rem;
 `;
 
+const StyledImageBadgeContainer = styled.div`
+	position: relative;
+`;
+
 interface Props {
 	productCardInfo: any;
 	cityInfo: object;
@@ -155,6 +172,8 @@ interface Props {
 	hsid: any;
 	productData?: any;
 	currentCityCode: string;
+	//ttd pinned card
+	userPickPinnedCard?: boolean;
 }
 
 const PINNED_IMAGE = {
@@ -163,8 +182,16 @@ const PINNED_IMAGE = {
 };
 
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo = {}, lang, cityInfo, currentCityCode } = props;
+	const ctaRef = useRef<HTMLButtonElement>(null);
+	const [isCardActive, setisCardActive] = useState(false);
 
+	const {
+		productCardInfo,
+		lang,
+		cityInfo,
+		currentCityCode,
+		userPickPinnedCard = false,
+	} = props;
 	const {
 		id,
 		name,
@@ -180,14 +207,13 @@ const PinnedCardComponent = (props: Props) => {
 		showRatings = true,
 	} = productCardInfo;
 
-	const ctaRef = useRef<HTMLButtonElement>(null);
-	const [isCardActive, setisCardActive] = useState(false);
-
 	const sendCtaEvent = (clickedCTA: boolean) => {
 		const eventInformation = {
 			eventName: 'Experience Card Clicked',
 			'Tour Group ID': id,
-			'Card Type': PRODUCT_CARD_TYPE.PINNED,
+			'Card Type': userPickPinnedCard
+				? PRODUCT_CARD_TYPE.GOOGLE_TTD_PINNED
+				: PRODUCT_CARD_TYPE.PINNED,
 			'CTA Clicked': clickedCTA,
 		};
 		trackEvent(eventInformation);
@@ -248,6 +274,7 @@ const PinnedCardComponent = (props: Props) => {
 			role={'button'}
 			onMouseEnter={() => setisCardActive(true)}
 			onMouseLeave={() => setisCardActive(false)}
+			highlightedCard={userPickPinnedCard}
 		>
 			<meta itemProp='url' content={productUrl} />
 			<meta itemProp='name' content={name} />
@@ -255,21 +282,34 @@ const PinnedCardComponent = (props: Props) => {
 			<Conditional if={hasFreeCancellation}>
 				<L1Booster
 					style={{
-						top: '1.2rem',
+						top: userPickPinnedCard ? '1.8rem' : '1.2rem',
 						left: '1.2rem',
 					}}
 					boosterText={strings.PPD_FREE_CANCEL}
 				/>
 			</Conditional>
-			<ProductImage>
-				<ProductCardMediaCarousel
-					images={productImages}
-					width={PINNED_IMAGE.WIDTH}
-					height={PINNED_IMAGE.HEIGHT}
-					id={id}
-					isCardActive={isCardActive}
-				/>
-			</ProductImage>
+			<StyledImageBadgeContainer>
+				<Conditional if={userPickPinnedCard}>
+					<StyledYourPickContainer>
+						<YourPickBadge />
+						<div className='your-pick-text'>
+							<YourPickStar />
+							<span className='block'>
+								{strings.PRODUCT_CARD.YOUR_PICK}
+							</span>
+						</div>
+					</StyledYourPickContainer>
+				</Conditional>
+				<ProductImage>
+					<ProductCardMediaCarousel
+						images={productImages}
+						width={PINNED_IMAGE.WIDTH}
+						height={PINNED_IMAGE.HEIGHT}
+						id={id}
+						isCardActive={isCardActive}
+					/>
+				</ProductImage>
+			</StyledImageBadgeContainer>
 			<ProductContentSection>
 				<Link prefetch={false} href={productUrl} passHref>
 					<ProductHeadingLink

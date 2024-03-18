@@ -753,3 +753,11 @@ export const getCollectionSitemapBaseHref = ({
 		page && !skipPage ? `[page]/` : ''
 	}`;
 };
+
+export const isValidTTDParams = (
+	productId: string | number,
+	utmSource: string,
+	utmMedium: string,
+) => {
+	return productId && utmSource === 'google' && utmMedium === 'ttd';
+};

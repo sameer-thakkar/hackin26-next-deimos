@@ -27,4 +27,5 @@ export type Props = {
 	updateProductCardQueue?: (
 		productCardUniqueIdentifier: string | null,
 	) => void;
+	highlightedCard?: boolean;
 };

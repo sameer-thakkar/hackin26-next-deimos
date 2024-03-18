@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
@@ -24,6 +24,7 @@ import {
 import { getProductListDetails } from 'Utils/categoryUtils';
 import {
 	getBreadcrumbsForCollectionPage,
+	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldShowCollectionRating,
@@ -34,7 +35,7 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity } from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -126,20 +127,37 @@ const ExploreSectionContainer = styled.div`
 	}
 `;
 
-const PinnedSection = styled.div`
+const PinnedSection = styled.div<{
+	hasCarouselSections?: boolean;
+	highlightedCard?: boolean;
+}>`
 	padding: 3.2rem 2.4rem 2.4rem;
-	position: relative;
+	${({ highlightedCard }) =>
+		highlightedCard &&
+		css`
+			padding: 2rem 1.1rem 1rem;
+		`};
+	${({ hasCarouselSections }) =>
+		hasCarouselSections &&
+		css`
+			padding-bottom: 0rem;
+		`};
 
-	&::after {
-		position: absolute;
-		left: 2.4rem;
-		right: 2.4rem;
-		bottom: -1rem;
-		content: '';
-		display: block;
-		border-bottom: 1px solid ${COLORS.GRAY.G6};
-		height: 0;
-	}
+	position: relative;
+	${({ highlightedCard }) =>
+		!highlightedCard &&
+		css`
+			&::after {
+				position: absolute;
+				left: 2.4rem;
+				right: 2.4rem;
+				bottom: -1rem;
+				content: '';
+				display: block;
+				border-bottom: 1px solid ${COLORS.GRAY.G6};
+				height: 0;
+			}
+		`};
 `;
 
 const HeadingSection = styled.div`
@@ -279,6 +297,7 @@ const CollectionsPage = ({
 	nearByCityCodes,
 	onOverrideLazyload,
 	poiInfo,
+	query,
 }: any) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
@@ -301,10 +320,8 @@ const CollectionsPage = ({
 		prismicLongFormContent || {};
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
-	const carouselSections =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const comparisonTableInfo =
@@ -313,7 +330,6 @@ const CollectionsPage = ({
 		comparisonTableInfo;
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
-	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
@@ -370,6 +386,45 @@ const CollectionsPage = ({
 		});
 	}, []);
 
+	let filteredProductIdList = [...productIds];
+
+	let carouselSections =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
+	const hasCarouselSections = !!carouselSections.length;
+
+	let highlightTGID;
+	const { product_id, utm_source, utm_medium } = query;
+	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+		highlightTGID = Number(product_id);
+	}
+	const hasValidHighlightedTGID = useSelector(
+		state => !!getProductCard(state, highlightTGID),
+	);
+
+	if (hasValidHighlightedTGID) {
+		if (!hasCarouselSections) {
+			filteredProductIdList = productIds.filter(
+				id => id !== highlightTGID,
+			);
+			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
+				filteredProductIdList.unshift(pinnedCardsId[0]);
+			filteredProductIdList = filteredProductIdList.slice(0, 8);
+		} else {
+			carouselSections = carouselSections
+				.map(({ tourGroupIds, ...section }) => ({
+					...section,
+					tourGroupIds: tourGroupIds?.filter(
+						id => id !== highlightTGID,
+					),
+				}))
+				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
+		}
+		pinnedCardsId = [highlightTGID];
+		pinnedCardSectionTitle = '';
+	}
+
+	const hasPinnedCards = !!pinnedCardsId?.length;
+
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -399,7 +454,10 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
-				<PinnedSection>
+				<PinnedSection
+					hasCarouselSections={hasCarouselSections}
+					highlightedCard={hasValidHighlightedTGID}
+				>
 					<Conditional if={pinnedCardSectionTitle}>
 						<FeedSectionHeader
 							title={pinnedCardSectionTitle}
@@ -411,7 +469,11 @@ const CollectionsPage = ({
 					<ProductCard
 						id={pinnedCardsId[0]}
 						key={pinnedCardsId[0]}
-						video={collectionVideoInfo}
+						video={
+							!hasValidHighlightedTGID
+								? collectionVideoInfo
+								: undefined
+						}
 						parentIdentifier={createSanitisedIdentifer(
 							pinnedCardSectionTitle,
 						)}
@@ -420,56 +482,64 @@ const CollectionsPage = ({
 						isMobile
 						isPinnedCard
 						priority
+						highlightedCard={hasValidHighlightedTGID}
 					/>
 				</PinnedSection>
 			</Conditional>
-			<CarouselSectionContainer>
-				<Conditional if={carouselSections?.length >= 4}>
-					<SectionsTabCarousel
-						isOnCollectionsPage
-						carouselSections={carouselSections}
-						onOverrideLazyload={onOverrideLazyload}
-					/>
-				</Conditional>
-				{carouselSections.map((section, index) => {
-					const { title, tourGroupIds, type } = section;
-					if (tourGroupIds && tourGroupIds.length > 0) {
-						const elementId = `${type}_${title.replace(/ /g, '_')}`;
-						const shouldRenderWithPriority =
-							!hasPinnedCards && index === 0;
-						return (
-							<LazyComponent
-								key={elementId}
-								target={
-									shouldRenderWithPriority ? 'NONE' : 'USER'
-								}
-							>
-								<div
-									id={elementId}
-									className={'carousel-sections'}
+			<Conditional if={hasCarouselSections}>
+				<CarouselSectionContainer>
+					<Conditional if={carouselSections?.length >= 4}>
+						<SectionsTabCarousel
+							isOnCollectionsPage
+							carouselSections={carouselSections}
+							onOverrideLazyload={onOverrideLazyload}
+						/>
+					</Conditional>
+					{carouselSections.map((section, index) => {
+						const { title, tourGroupIds, type } = section;
+						if (tourGroupIds && tourGroupIds.length > 0) {
+							const elementId = `${type}_${title.replace(
+								/ /g,
+								'_',
+							)}`;
+							const shouldRenderWithPriority =
+								!hasPinnedCards && index === 0;
+							return (
+								<LazyComponent
+									key={elementId}
+									target={
+										shouldRenderWithPriority
+											? 'NONE'
+											: 'USER'
+									}
 								>
-									<FeedSectionHeader
-										title={title}
-										headingType={'h2'}
-										newDesignSystem
-									/>
-									<RevampedProductCardGrid
-										productIds={tourGroupIds}
-										showCityName={false}
-										parentIdentifier={createSanitisedIdentifer(
-											`${title}-${elementId}`,
-										)}
-										hasPriorityImage={
-											shouldRenderWithPriority
-										}
-									/>
-								</div>
-							</LazyComponent>
-						);
-					}
-					return null;
-				})}
-			</CarouselSectionContainer>
+									<div
+										id={elementId}
+										className={'carousel-sections'}
+									>
+										<FeedSectionHeader
+											title={title}
+											headingType={'h2'}
+											newDesignSystem
+										/>
+										<RevampedProductCardGrid
+											productIds={tourGroupIds}
+											showCityName={false}
+											parentIdentifier={createSanitisedIdentifer(
+												`${title}-${elementId}`,
+											)}
+											hasPriorityImage={
+												shouldRenderWithPriority
+											}
+										/>
+									</div>
+								</LazyComponent>
+							);
+						}
+						return null;
+					})}
+				</CarouselSectionContainer>
+			</Conditional>
 			<Conditional if={genericSection.tourGroupIds.length}>
 				<LazyComponent>
 					<ExploreSectionContainer className='explore-collections'>
@@ -491,7 +561,7 @@ const CollectionsPage = ({
 							collectionId={id}
 							listNameInAnalytics={displayName}
 							location={location}
-							productIds={productIds}
+							productIds={filteredProductIdList}
 							pageSortingParams={pageSortingParams}
 							isLoading={isLoading}
 							nextPageUrl={nextPageUrl}

@@ -109,6 +109,7 @@ export const DE = {
 	PRODUCT_CARD: {
 		SAVE: '{0} % Rabatt',
 		CASHBACK: '{0} Cashback',
+		YOUR_PICK: 'Ihre Auswahl',
 	},
 
 	// contentBookButton.jsx

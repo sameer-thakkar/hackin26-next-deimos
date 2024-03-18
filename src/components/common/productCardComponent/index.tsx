@@ -6,6 +6,7 @@ import React, {
 	useState,
 } from 'react';
 import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
@@ -69,8 +70,16 @@ import {
 	ProductTitle,
 	Ratings,
 	Reviews,
+	StyledYourPickContainer,
 } from './styles';
 import { Props } from './types';
+
+const YourPickBadge = dynamic(
+	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),
+);
+const YourPickStar = dynamic(
+	() => import(/* webchunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
+);
 
 const isDesktop = PlatformUtils.isDesktop();
 
@@ -97,6 +106,7 @@ const ProductCardComponent = ({
 	parentIdentifier = 'UNIQUE_ID',
 	updateActiveProductCard,
 	updateProductCardQueue,
+	highlightedCard = false,
 }: Props) => {
 	const router = useRouter();
 
@@ -232,6 +242,8 @@ const ProductCardComponent = ({
 			[ANALYTICS_PROPERTIES.POSITION]: cardIndex,
 			'Card Type': isComparisonTable
 				? PRODUCT_CARD_TYPE.COMPARISON
+				: highlightedCard
+				? PRODUCT_CARD_TYPE.GOOGLE_TTD_PINNED
 				: isPinnedCard
 				? PRODUCT_CARD_TYPE.PINNED
 				: isRecentlyViewed
@@ -284,6 +296,7 @@ const ProductCardComponent = ({
 		<ProductCard
 			ref={productCardRef}
 			className={`product-card-wrap ${className}`}
+			highlighted={highlightedCard}
 			onClick={handleClick}
 			isComparisonTable={isComparisonTable}
 			fullWidthCards={fullWidthCards}
@@ -298,6 +311,17 @@ const ProductCardComponent = ({
 				isDesktop ? () => handleIsActiveProductCard(false) : undefined
 			}
 		>
+			<Conditional if={highlightedCard}>
+				<StyledYourPickContainer>
+					<YourPickBadge />
+					<div className='your-pick-text'>
+						<YourPickStar />
+						<span className='block'>
+							{strings.PRODUCT_CARD.YOUR_PICK}
+						</span>
+					</div>
+				</StyledYourPickContainer>
+			</Conditional>
 			<CardContainer
 				className='product-card'
 				fullWidthCards={fullWidthCards}
