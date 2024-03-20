@@ -35,7 +35,6 @@ const slideOut = keyframes`
 export const SectionNavigatorWrapper = styled.nav<{
 	$isVisible?: boolean;
 	$listGap: number;
-	$isRedesigned?: boolean;
 }>`
 	display: flex;
 	justify-content: center;
@@ -43,7 +42,7 @@ export const SectionNavigatorWrapper = styled.nav<{
 	border-bottom: ${({ $isVisible }) => ($isVisible ? '1px' : 0)} solid
 		${Colors.GREY.E2};
 	position: sticky;
-	top: ${({ $isRedesigned }) => ($isRedesigned ? 7.9 : 12.9)}rem;
+	top: 7.9rem;
 	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : 0)};
 	z-index: 6;
 	background: ${Colors.WHITE};

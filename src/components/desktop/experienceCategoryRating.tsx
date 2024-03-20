@@ -16,30 +16,20 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ExperienceCategoryWrapper = styled.div<{ $isRedesigned: boolean }>`
+const ExperienceCategoryWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
-	margin-top: 1.4rem;
+	gap: 1.2rem;
+	margin-top: 2.4rem;
 
 	.product-category {
 		display: flex;
-		gap: 0.4rem;
+		gap: 1.2rem;
 		align-items: center;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		font-weight: 400;
 		text-transform: uppercase;
 		color: ${colors.GREY_DS['G3']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	}
-	${({ $isRedesigned }) =>
-		$isRedesigned &&
-		`
-		margin-top: 2.4rem;
-		gap: 1.2rem;
-		.product-category {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-		}
-	`}
 
 	.dot-spacer {
 		background: ${colors.GREY_DS['G4a']};
@@ -49,21 +39,13 @@ const ExperienceCategoryWrapper = styled.div<{ $isRedesigned: boolean }>`
 		margin-top: 0.2rem;
 	}
 `;
-const ProductRating = styled.button<{
-	$hasReviews?: boolean;
-	$isRedesigned: boolean;
-}>`
+const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 	display: flex;
 	align-items: center;
 
 	.product-rating-value {
 		color: ${colors.CANDY_1};
-		${({ $isRedesigned }) =>
-			getFontDetailsByLabel(
-				$isRedesigned
-					? TYPE_LABELS.UI_LABEL_LARGE_HEAVY
-					: TYPE_LABELS.UI_LABEL_REGULAR_HEAVY,
-			)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
 
 		&.rating {
 			margin-left: 0.4rem;
@@ -78,12 +60,7 @@ const ProductRating = styled.button<{
 	.product-rating-text {
 		margin-left: 0.2rem;
 		color: ${colors.CANDY_1};
-		${({ $isRedesigned }) =>
-			getFontDetailsByLabel(
-				$isRedesigned
-					? TYPE_LABELS.UI_LABEL_LARGE
-					: TYPE_LABELS.UI_LABEL_REGULAR,
-			)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 
 		span {
 			all: unset;
@@ -100,14 +77,6 @@ const ProductRating = styled.button<{
 	}
 `;
 
-const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
-	background-color: ${colors.GREY_DS['G3']};
-	height: 1.4rem;
-	width: 1.4rem;
-	margin-top: 0.2rem;
-	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
-`;
-
 type Props = {
 	primarySubCategory?: Record<string, any>;
 	reviewsDetails: {
@@ -116,7 +85,6 @@ type Props = {
 		averageRating: number;
 		showRatings?: boolean;
 	};
-	isRedesignedVariant: boolean;
 	trackWidgetClick?: () => void;
 };
 
@@ -125,7 +93,6 @@ const ACCORDION_TITLE_HEIGHT = 140;
 const ExperienceCategoryRating = ({
 	primarySubCategory,
 	reviewsDetails,
-	isRedesignedVariant,
 	trackWidgetClick,
 }: Props) => {
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
@@ -155,17 +122,9 @@ const ExperienceCategoryRating = ({
 		});
 
 	return (
-		<ExperienceCategoryWrapper $isRedesigned={isRedesignedVariant}>
+		<ExperienceCategoryWrapper>
 			<Conditional if={!!primarySubCategory?.displayName}>
 				<LSpan className='product-category'>
-					<Conditional if={!isRedesignedVariant}>
-						<PrimarySubCategoryIcon
-							$svgUrl={categoryIconUrl}
-							role='img'
-							aria-hidden='true'
-						/>
-					</Conditional>
-
 					{primarySubCategory?.displayName}
 				</LSpan>
 
@@ -176,12 +135,11 @@ const ExperienceCategoryRating = ({
 				onClick={onRatingClick}
 				aria-label='View product ratings'
 				$hasReviews={reviewsCount > 0}
-				$isRedesigned={isRedesignedVariant}
 			>
 				<Conditional if={showRatings}>
 					<StarFullSvg
-						width={isRedesignedVariant ? 16 : 12}
-						height={isRedesignedVariant ? 16 : 12}
+						width={16}
+						height={16}
 						color={colors.CANDY_1}
 					/>
 				</Conditional>

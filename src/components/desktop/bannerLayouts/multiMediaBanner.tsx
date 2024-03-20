@@ -32,43 +32,28 @@ const PhotoGallery = dynamic(
 	},
 );
 
-const MediaContainer = styled.div<{
-	$isDualLayout: boolean;
-	$isRedesigned: boolean;
-}>`
+const MediaContainer = styled.div<{ $isDualLayout: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: row-wrap;
 	gap: 0.8rem;
 
-	${({ $isRedesigned, $isDualLayout }) =>
-		!$isRedesigned
-			? `
-		width: 104%;
-		margin-left: -2%;
-		height: 38.75rem;
-
-		.media-container-item {
-			flex: 1;
-		}
-	`
-			: `
-		height: ${$isDualLayout ? 37.2 : 37.5}rem;
-	`}
+	${({ $isDualLayout }) =>
+		css`
+			height: ${$isDualLayout ? 37.2 : 37.5}rem;
+		`}
 `;
 
 const LeftMediaContainer = styled.div<{
-	$isRedesigned: boolean;
 	$isDualLayout: boolean;
 	$isVideo?: boolean;
 }>`
 	position: relative;
 
-	${({ $isRedesigned, $isDualLayout }) =>
-		$isRedesigned &&
-		`
-		width: ${$isDualLayout ? 59.6 : 60}rem;
-	`}
+	${({ $isDualLayout }) =>
+		css`
+			width: ${$isDualLayout ? 59.6 : 60}rem;
+		`}
 
 	.banner-media {
 		transition: filter 0.3s;
@@ -86,10 +71,8 @@ const LeftMediaContainer = styled.div<{
 
 const RightColumnImages = styled.div<{
 	$isSingleImage: boolean;
-	$isRedesigned: boolean;
 }>`
-	${({ $isRedesigned, $isSingleImage }) =>
-		$isRedesigned &&
+	${({ $isSingleImage }) =>
 		css`
 			width: ${$isSingleImage ? 59.6 : 59.2}rem;
 		`}
@@ -106,12 +89,8 @@ const RightColumnImages = styled.div<{
 			filter: brightness(80%);
 		}
 
-		height: ${({ $isSingleImage, $isRedesigned }) =>
-			$isSingleImage
-				? '100%'
-				: `calc((${$isRedesigned ? '37.5rem' : '38.75rem'} / 2) - ${
-						$isRedesigned ? '0.45rem' : '0.4rem'
-				  })`} !important;
+		height: ${({ $isSingleImage }) =>
+			$isSingleImage ? '100%' : `calc((37.5rem / 2) - 0.45rem)`};
 
 		& img {
 			height: 100% !important;
@@ -131,22 +110,16 @@ const RightColumnImages = styled.div<{
 	}
 `;
 
-const ViewAll = styled.button<{ $isRedesigned: boolean }>`
+const ViewAll = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	position: absolute;
 	margin-top: 1.6rem;
-	right: -1.2rem;
 	background: ${colors.WHITE};
 	padding: 0.8rem 0.8rem;
 	display: flex;
 	gap: 0.4rem;
 	border-radius: 0.4rem;
-
-	${({ $isRedesigned }) =>
-		$isRedesigned &&
-		`
-		right: 1.35rem;
-	`}
+	right: 1.35rem;
 `;
 
 type Media = {
@@ -167,7 +140,6 @@ type MediaBannerProps = {
 	imageUploads: Media[];
 	reviews: Review[];
 	experienceVideo: Media;
-	isRedesignedVariant: boolean;
 	onGalleryChange?: (galleryType: GalleryType) => void;
 	onGalleryMediaClick?: (galleryType: GalleryType, isVideo: boolean) => void;
 };
@@ -182,7 +154,6 @@ const MultiMediaBanner = ({
 	imageUploads,
 	reviews,
 	experienceVideo,
-	isRedesignedVariant,
 	onGalleryChange,
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
@@ -209,8 +180,8 @@ const MultiMediaBanner = ({
 						<Image
 							src={image?.url}
 							alt={image?.alt}
-							width={isRedesignedVariant ? 292 : 304}
-							height={isRedesignedVariant ? 183 : 194}
+							width={292}
+							height={183}
 							onClick={() =>
 								handleShowGallery(index + (hasVideo ? +2 : 1))
 							}
@@ -224,8 +195,8 @@ const MultiMediaBanner = ({
 				<Image
 					src={imageUploads[1]?.url}
 					alt={imageUploads[1]?.alt}
-					width={isRedesignedVariant ? 596 : 616}
-					height={isRedesignedVariant ? 372 : 396}
+					width={596}
+					height={372}
 					onClick={() => handleShowGallery(hasVideo ? 2 : 1)}
 				/>
 			</div>
@@ -252,13 +223,11 @@ const MultiMediaBanner = ({
 			<MediaContainer
 				className='media-container'
 				$isDualLayout={imageUploads.length < 5}
-				$isRedesigned={isRedesignedVariant}
 			>
 				<LeftMediaContainer
 					className='media-container-item'
 					$isVideo={hasVideo}
 					$isDualLayout={imageUploads.length < 5}
-					$isRedesigned={isRedesignedVariant}
 				>
 					<Image
 						priority
@@ -277,15 +246,11 @@ const MultiMediaBanner = ({
 				<RightColumnImages
 					className='media-container-item'
 					$isSingleImage={imageUploads.length < 5}
-					$isRedesigned={isRedesignedVariant}
 				>
 					{renderRightImages()}
 				</RightColumnImages>
 
-				<ViewAll
-					onClick={() => handleShowGallery(0)}
-					$isRedesigned={isRedesignedVariant}
-				>
+				<ViewAll onClick={() => handleShowGallery(0)}>
 					<ImageSvg height='18' width='18' />
 					{strings.VIEW_ALL_IMAGES}
 				</ViewAll>

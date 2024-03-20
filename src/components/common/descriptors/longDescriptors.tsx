@@ -88,15 +88,9 @@ type TLongDescriptorsProps = {
 	product: Record<string, any>;
 	lang: string;
 	poiInfo: Record<string, any>;
-	isRedesigned?: boolean;
 };
 
-const LongDescriptors = ({
-	product,
-	lang,
-	poiInfo,
-	isRedesigned,
-}: TLongDescriptorsProps) => {
+const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
@@ -339,7 +333,6 @@ const LongDescriptors = ({
 					return (
 						<Descriptor
 							key={index}
-							$isRedesigned={isRedesigned}
 							className={classNames({
 								'is-combo':
 									!!operatingHoursTableInfo?.isCombo &&
@@ -362,10 +355,7 @@ const LongDescriptors = ({
 								})}
 							>
 								<RenderOneOf
-									positionalConditions={[
-										isRedesigned && action,
-										!isRedesigned,
-									]}
+									positionalConditions={[action, !action]}
 								>
 									<DescriptorActionTitle
 										$labelColor={labelColor}
@@ -390,19 +380,6 @@ const LongDescriptors = ({
 									</div>
 								</Conditional>
 							</InfoWrapper>
-
-							<Conditional if={!isRedesigned && action}>
-								<DescriptorAction
-									onClick={action}
-									className={classNames({
-										'descriptor-action': true,
-										'combo-action':
-											!!operatingHoursTableInfo?.isCombo,
-									})}
-								>
-									{actionLabel}
-								</DescriptorAction>
-							</Conditional>
 						</Descriptor>
 					);
 				})}

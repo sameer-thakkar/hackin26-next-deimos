@@ -528,7 +528,6 @@ class ProductPageElements extends ProductPageBase {
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
 		isRedesignedVariant: false,
-		isLoadingRedesignVariant: true,
 	};
 
 	componentDidMount() {
@@ -540,11 +539,6 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 
-		this.setExperienceRedesignVariant();
-		this.setState(state => ({
-			...state,
-			isLoadingRedesignVariant: false,
-		}));
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
@@ -557,10 +551,6 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
-
-		if (hsid !== prevHsid && hsid !== HSID_DEFAULT_VALUE) {
-			this.setExperienceRedesignVariant();
-		}
 
 		if (product) this.initialiseSectionNavigator();
 	}
@@ -1164,7 +1154,6 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						cookies={cookies}
 						poiInfo={poiInfo}
-						isRedesigned={isRedesignedVariant}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />
@@ -1634,7 +1623,6 @@ class ProductPageElements extends ProductPageBase {
 						this.trackFloatingNavigatorItemClicked(section);
 					}}
 					onMenuToggle={this.trackFloatingNavigatorClicked}
-					isRedesigned={isRedesignedVariant}
 				/>
 			</ProductPageWrapper>
 		);

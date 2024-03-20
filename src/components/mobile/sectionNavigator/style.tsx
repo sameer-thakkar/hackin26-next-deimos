@@ -7,7 +7,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const SectionNavigatorWrapper = styled.div<{
 	$hasDiscount: boolean;
-	$isRedesigned: boolean;
 }>`
 	position: fixed;
 	bottom: 0;
@@ -18,14 +17,8 @@ export const SectionNavigatorWrapper = styled.div<{
 	z-index: 2;
 	transition: transform 0.3s;
 
-	${({ $isRedesigned, $hasDiscount }) =>
-		$isRedesigned
-			? `
-		&.is-visible {
-			transform: translateY(-${$hasDiscount ? 14 : 8}rem);
-		}
-	`
-			: `
+	${({ $hasDiscount }) =>
+		`
 		&.is-visible {
 			transform: translateY(-${$hasDiscount ? 14 : 8}rem);
 		}

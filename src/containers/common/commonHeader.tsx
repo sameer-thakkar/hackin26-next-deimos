@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getSandboxID } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -20,7 +17,6 @@ import {
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -60,17 +56,8 @@ const CommonHeader = (props: any) => {
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
-	const hsid = useSelector(state => getSandboxID(state));
-
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
-	const isRedesignedExperiment =
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.EXPERIENCE_PAGE_REDESIGN,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_EXPERIENCE_PAGE_REVAMP;
-
 	const [transparentBar, setTransparentBar] = useState(
 		isHomePage || isExperiencePage,
 	);
@@ -114,7 +101,6 @@ const CommonHeader = (props: any) => {
 			setFetchNearbyCities={setFetchNearbyCities}
 			paramLang={lang}
 			transparentBar={transparentBar}
-			hideHeaderSecondRow={isRedesignedExperiment && isExperiencePage}
 		/>
 	);
 

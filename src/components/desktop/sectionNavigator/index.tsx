@@ -27,7 +27,6 @@ const SectionNavigator = ({
 	sections,
 	topOffset,
 	isVisible,
-	isRedesignedVariant,
 	sectionTabEventConfig,
 	onTabSelection,
 }: SectionNavigatorProps) => {
@@ -188,7 +187,6 @@ const SectionNavigator = ({
 		<SectionNavigatorWrapper
 			$isVisible={isVisible}
 			$listGap={sectionTabGap}
-			$isRedesigned={isRedesignedVariant}
 		>
 			<DynamicWidthContentCarousel
 				className='navigator-container'

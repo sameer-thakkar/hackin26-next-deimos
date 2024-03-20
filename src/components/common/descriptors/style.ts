@@ -25,7 +25,7 @@ export const DescriptorsWrapper = styled.div`
 	}
 `;
 
-export const Descriptor = styled.div<{ $isRedesigned?: boolean }>`
+export const Descriptor = styled.div`
 	display: flex;
 	align-items: flex-start;
 	gap: 0.8rem;
@@ -46,13 +46,9 @@ export const Descriptor = styled.div<{ $isRedesigned?: boolean }>`
 				&-info {
 					grid-area: info;
 
-					${({ $isRedesigned }) =>
-						$isRedesigned &&
-						css`
-							&.no-subtext {
-								margin-top: 1rem;
-							}
-						`};
+					&.no-subtext {
+						margin-top: 1rem;
+					}
 				}
 
 				&-action {

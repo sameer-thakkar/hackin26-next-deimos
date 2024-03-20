@@ -496,7 +496,6 @@ type HeaderElementsProps = {
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
 	transparentBar?: boolean;
-	hideHeaderSecondRow?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -825,8 +824,8 @@ class HeaderElements extends React.Component<
 		const { location } = this.props;
 
 		return (
-			this.props.hideHeaderSecondRow ||
 			isHomePageUrl(location.pathname) ||
+			isExperiencePageUrl(location.pathname) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('/cities', location) ||
 			doesCurrentRouteIncludeString('collections', location) ||
