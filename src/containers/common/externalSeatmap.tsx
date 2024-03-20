@@ -175,47 +175,47 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 	);
 };
 
-const ExternalSeatmap: React.FC<ExternalSeatmapProps> = memo(
-	({ isMobile = false }) => {
-		const {
-			showCalendar,
-			hideCalendar,
-			id,
-			editCalendar,
-			seatmapContainerRef,
-			externalSeatmapHtml,
-			iframeLoadingStartTime,
-			iframeLoaded,
-			setIframeLoaded,
-		} = useExternalSeatmap();
+const ExternalSeatmap: React.FC<ExternalSeatmapProps> = ({
+	isMobile = false,
+}) => {
+	const {
+		showCalendar,
+		hideCalendar,
+		id,
+		editCalendar,
+		seatmapContainerRef,
+		externalSeatmapHtml,
+		iframeLoadingStartTime,
+		iframeLoaded,
+		setIframeLoaded,
+	} = useExternalSeatmap();
 
-		return (
-			<ExternalSelectWrapper ref={seatmapContainerRef}>
-				<Conditional if={!isMobile}>
-					<BookingFlowHeader isSeatmap />
-				</Conditional>
-				<Conditional if={showCalendar}>
-					<BookingFlowCalendar
-						showCalendar={showCalendar}
-						hideCalendar={hideCalendar}
-						isMobile={isMobile}
-						id={id as string}
-					/>
-				</Conditional>
-				<ExternalIframeWrapper
-					// @ts-expect-error
-					externalSeatmapHtml={externalSeatmapHtml as string}
-					onEditClick={editCalendar}
+	return (
+		<ExternalSelectWrapper ref={seatmapContainerRef}>
+			<Conditional if={!isMobile}>
+				<BookingFlowHeader isSeatmap />
+			</Conditional>
+			<Conditional if={showCalendar}>
+				<BookingFlowCalendar
+					showCalendar={showCalendar}
+					hideCalendar={hideCalendar}
 					isMobile={isMobile}
 					id={id as string}
-					iframeLoaded={iframeLoaded}
-					setIframeLoaded={setIframeLoaded}
-					iframeLoadingStartTime={iframeLoadingStartTime}
 				/>
-			</ExternalSelectWrapper>
-		);
-	},
-);
+			</Conditional>
+			<ExternalIframeWrapper
+				// @ts-expect-error
+				externalSeatmapHtml={externalSeatmapHtml as string}
+				onEditClick={editCalendar}
+				isMobile={isMobile}
+				id={id as string}
+				iframeLoaded={iframeLoaded}
+				setIframeLoaded={setIframeLoaded}
+				iframeLoadingStartTime={iframeLoadingStartTime}
+			/>
+		</ExternalSelectWrapper>
+	);
+};
 
 ExternalSeatmap.displayName = 'External Seatmap';
 
