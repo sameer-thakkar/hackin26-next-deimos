@@ -242,6 +242,7 @@ class CreditsSectionElements extends React.Component<
 							parentIdentifier={createSanitisedIdentifer(
 								'credits-subsection',
 							)}
+							arrowIconTopPosition='25%'
 						/>
 					)}
 				</div>

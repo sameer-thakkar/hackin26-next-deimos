@@ -75,7 +75,7 @@ export const ArrowButton = styled.button<{
 	background-color: ${colors.WHITE};
 	position: absolute;
 	top: ${props => props.posY || '50%'};
-	transform: translateY(-50%);
+	transform: translateY(${props => (props.posY ? `-${props.posY}` : '-50%')});
 	width: ${props => props.size || '4em'};
 	height: ${props => props.size || '4em'};
 	border-radius: 3em;

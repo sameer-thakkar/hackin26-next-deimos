@@ -35,6 +35,7 @@ type OwnProps = {
 	productCarouselRef?: MutableRefObject<SwiperRefActions | null>;
 	onSlideChanged?: (args: Omit<SwiperSlideChangedCbProps, 'index'>) => void;
 	parentIdentifier: string;
+	arrowIconTopPosition?: string;
 };
 
 const ProductCardList = ({
@@ -45,6 +46,7 @@ const ProductCardList = ({
 	productCarouselRef,
 	onSlideChanged,
 	parentIdentifier = 'product-card-list',
+	arrowIconTopPosition = '50%',
 }: OwnProps) => {
 	const cardClassName = productIds.length
 		? 'product-card-v2'
@@ -90,6 +92,7 @@ const ProductCardList = ({
 				slidesToScrollBy={elementsToSlide || elementsToShow - 1}
 				onSlideChanged={onSlideChanged}
 				nextPrevControlPosX={'-0.8rem'}
+				nextPrevControlPosY={arrowIconTopPosition}
 			>
 				{productCardComponents}
 			</Swiper>
