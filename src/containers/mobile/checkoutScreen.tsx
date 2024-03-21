@@ -37,7 +37,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			onUrgencyBannerRemove: PropTypes.func,
 			onUrgencyBannerCouponApplied: PropTypes.func,
 		};
-		state = { autoApplied: false };
+		state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
 		componentDidMount() {
 			// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
@@ -146,16 +146,19 @@ function propsGetterWrapper(WrappedComponent: any) {
 			if (
 				urgencyBannerCoupon &&
 				urgencyBannerType === 'PROMO_AUTO' &&
-				!this.state.autoApplied &&
 				!location?.pathname.includes('/checkout/pax') &&
-				breakup &&
-				!isApplied
+				breakup
 			) {
-				this.setState({ autoApplied: true }, () => {
-					onSetPromoCode(urgencyBannerInfoFromStore.c);
-					onPromoCodeApply({ id, booking });
-				});
-				onUrgencyBannerCouponApplied(true);
+				if (!this.state.autoApplied && !isApplied) {
+					this.setState({ autoApplied: true }, () => {
+						onSetPromoCode(urgencyBannerInfoFromStore.c);
+						onPromoCodeApply({ id, booking });
+					});
+				} else if (!this.state.isHOCOSuccessPopupShown && isApplied) {
+					this.setState({ isHOCOSuccessPopupShown: true }, () => {
+						onUrgencyBannerCouponApplied(true);
+					});
+				}
 			}
 		}
 

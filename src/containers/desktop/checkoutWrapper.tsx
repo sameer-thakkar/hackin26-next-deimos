@@ -53,7 +53,7 @@ type Props = {
 type State = any;
 
 class CheckoutWrapper extends React.Component<Props, State> {
-	state = { autoApplied: false };
+	state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
@@ -91,18 +91,22 @@ class CheckoutWrapper extends React.Component<Props, State> {
 
 		const { type: urgencyBannerType, c: urgencyBannerCoupon } =
 			urgencyBannerInfoFromStore ?? {};
+
 		if (
 			urgencyBannerCoupon &&
 			urgencyBannerType === 'PROMO_AUTO' &&
-			!this.state.autoApplied &&
-			breakup &&
-			!isApplied
+			breakup
 		) {
-			this.setState({ autoApplied: true }, () => {
-				onSetPromoCode(urgencyBannerInfoFromStore.c);
-				onPromoCodeApply({ id, booking });
-			});
-			onUrgencyBannerCouponApplied(true);
+			if (!this.state.autoApplied && !isApplied) {
+				this.setState({ autoApplied: true }, () => {
+					onSetPromoCode(urgencyBannerInfoFromStore.c);
+					onPromoCodeApply({ id, booking });
+				});
+			} else if (!this.state.isHOCOSuccessPopupShown && isApplied) {
+				this.setState({ isHOCOSuccessPopupShown: true }, () => {
+					onUrgencyBannerCouponApplied(true);
+				});
+			}
 		}
 	}
 
