@@ -2564,9 +2564,7 @@ export const GDPR_COUNTRY_CODES = [
 	'KR',
 	'NZ',
 	'AR',
-	'BR',
 	'UY',
-	'CA',
 ];
 
 export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
