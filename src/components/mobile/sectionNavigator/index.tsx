@@ -8,7 +8,7 @@ import BurgerMenu from 'Assets/svg/burgerMenu';
 import { CloseSvg } from 'Assets/svg/productCard';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import { debounce, truncateWithEllipsis } from 'Utils/gen';
+import { truncateWithEllipsis } from 'Utils/gen';
 
 import { EXPERIENCE_PAGE_CONTENT_START_ID } from 'Constants/constants';
 import { strings } from 'Constants/strings';

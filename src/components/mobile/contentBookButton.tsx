@@ -79,7 +79,7 @@ const ContentBookButtonElements = ({
 		});
 		const productAvailable = isProductAvailable();
 		switch (true) {
-			case handleNextStepModalClick !== undefined:
+			case !!handleNextStepModalClick:
 				handleNextStepModalClick?.();
 				break;
 			case isMultiVariantCombo && !selectedVariantId:

@@ -26,7 +26,6 @@ import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import BookNowCTALoader from 'Components/mobile/bookNowCtaLoader';
-import DiscountSliver from 'Components/mobile/discountSliver';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
@@ -150,6 +149,13 @@ const SeatmapDateTimeSelectionDrawer = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'SeatmapDateTimeSelectionDrawer' */ 'Components/mobile/seatmapDateTimeSelectionDrawer'
+		),
+);
+
+const DiscountSliver = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DiscountSliver' */ 'Components/mobile/discountSliver'
 		),
 );
 
@@ -528,6 +534,7 @@ class ProductPageElements extends ProductPageBase {
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
 		isRedesignedVariant: false,
+		isLoadingRedesignedVariant: true,
 	};
 
 	componentDidMount() {
@@ -538,6 +545,15 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+
+		this.setExperienceRedesignVariant();
+
+		setTimeout(() => {
+			this.setState(state => ({
+				...state,
+				isLoadingRedesignedVariant: false,
+			}));
+		}, 150);
 
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
@@ -551,6 +567,17 @@ class ProductPageElements extends ProductPageBase {
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (hsid !== prevHsid && hsid !== HSID_DEFAULT_VALUE) {
+			this.setExperienceRedesignVariant();
+
+			setTimeout(() => {
+				this.setState(state => ({
+					...state,
+					isLoadingRedesignedVariant: false,
+				}));
+			}, 150);
+		}
 
 		if (product) this.initialiseSectionNavigator();
 	}
@@ -1015,6 +1042,7 @@ class ProductPageElements extends ProductPageBase {
 			showMachineTranslatedCalloutBanner,
 			navigatorSections,
 			isRedesignedVariant,
+			isLoadingRedesignedVariant,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1539,41 +1567,58 @@ class ProductPageElements extends ProductPageBase {
 					<DownloadSection />
 					<WhyHeadoutStrip />
 				</Conditional>
+
 				<Conditional
 					if={
 						!nextStepCTAClicked ||
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 					}
 				>
-					<BookNowCTA
-						className={`lang-${lang}`}
-						$isRedesigned={false}
-						$isDiscounted={isDiscounted}
+					<RenderOneOf
+						positionalConditions={[
+							isLoadingRedesignedVariant,
+							!isLoadingRedesignedVariant,
+						]}
 					>
-						<div className='book-cta'>
-							<ProductPriceSection
-								currency={currency}
-								listingPrice={listingPrice}
-								isRedesigned={false}
-							/>
+						<BookNowCTALoader />
+						<BookNowCTA
+							className={`lang-${lang}`}
+							$isRedesigned={isRedesignedVariant}
+							$isDiscounted={isDiscounted}
+						>
+							<Conditional
+								if={
+									isRedesignedVariant &&
+									listingPrice?.bestDiscount
+								}
+							>
+								<DiscountSliver
+									bestDiscount={listingPrice.bestDiscount}
+								/>
+							</Conditional>
 
-							<ContentBookButton
-								handleNextStepModalClick={
-									product?.flowType ===
-									BOOKING_FLOW_TYPE.SEATMAP
-										? () =>
-												this.handleNextStepModalClick(
-													true,
-												)
-										: undefined
-								}
-								setLoaderView={this.setLoaderView}
-								scrollToVariantSection={
-									this.scrollToVariantSection
-								}
-							/>
-						</div>
-					</BookNowCTA>
+							<div className='book-cta'>
+								<ProductPriceSection
+									currency={currency}
+									listingPrice={listingPrice}
+									isRedesigned={isRedesignedVariant}
+								/>
+
+								<ContentBookButton
+									handleNextStepModalClick={
+										product?.flowType ===
+											BOOKING_FLOW_TYPE.SEATMAP &&
+										(() =>
+											this.handleNextStepModalClick(true))
+									}
+									setLoaderView={this.setLoaderView}
+									scrollToVariantSection={
+										this.scrollToVariantSection
+									}
+								/>
+							</div>
+						</BookNowCTA>
+					</RenderOneOf>
 				</Conditional>
 				<Conditional
 					if={

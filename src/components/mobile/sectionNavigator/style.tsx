@@ -20,7 +20,7 @@ export const SectionNavigatorWrapper = styled.div<{
 	${({ $hasDiscount }) =>
 		`
 		&.is-visible {
-			transform: translateY(-${$hasDiscount ? 14 : 8}rem);
+			transform: translateY(-${$hasDiscount ? 12 : 8}rem);
 		}
 	`}
 `;
