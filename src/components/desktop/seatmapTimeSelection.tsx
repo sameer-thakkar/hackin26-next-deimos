@@ -17,6 +17,7 @@ import { hideZendeskChatWidget } from 'Utils/zenchatUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	GIF_LOADER_URL,
 	SEATMAP_RESIZE_THRESHOLD,
 	seatMapListenerType,
 } from 'Constants/constants';
@@ -355,7 +356,10 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					<Conditional
 						if={!seatmapLoaded || !filteredTime || !currency}
 					>
-						<PageLoader className='seatmap-loader' />
+						<PageLoader
+							gifSrc={GIF_LOADER_URL}
+							className='seatmap-loader'
+						/>
 					</Conditional>
 					<Conditional if={filteredTime}>
 						{/* have date & filtered-time as a key to force re-render

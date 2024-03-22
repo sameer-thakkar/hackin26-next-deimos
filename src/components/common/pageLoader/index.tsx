@@ -1,4 +1,4 @@
-import React from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import {
@@ -10,14 +10,31 @@ import {
 } from 'Components/common/pageLoader/styles';
 import type { TPageLoaderProps } from 'Components/common/pageLoader/types';
 
+import { GIF_LOADER_WHITE_BG_URL } from 'Constants/constants';
+
 /**
  * keeping this for any more gif based loader changes.
  * @returns gif loader
  */
-export const GIFLoader = (gif: string, alt?: string) => {
+export const GIFLoader = ({
+	gif,
+	alt = '',
+	isGIFLoaded,
+	setIsGIFLoaded,
+}: {
+	gif: string;
+	alt?: string;
+	isGIFLoaded: boolean;
+	setIsGIFLoaded: Dispatch<SetStateAction<boolean>>;
+}) => {
+	const onLoadComplete = () => {
+		setIsGIFLoaded(true);
+	};
+
 	return (
-		<GIFContainer>
-			<img src={gif} alt={alt} />
+		<GIFContainer $isLoaded={isGIFLoaded}>
+			{/* NextJS image component does not support gif, hence using <img> element */}
+			<img src={gif} alt={alt} onLoad={onLoadComplete} />
 		</GIFContainer>
 	);
 };
@@ -29,11 +46,26 @@ export const GIFLoader = (gif: string, alt?: string) => {
  * @param props.textToDisplay pass this if you wish to override the default loading text (default: 'Loading...')
  * @returns Markup for Full Page Overlay with a centered Loader Animation.
  */
-const PageLoader = ({ className = '', textToDisplay }: TPageLoaderProps) => {
+const PageLoader = ({
+	className = '',
+	textToDisplay = 'Loading',
+	gifSrc,
+}: TPageLoaderProps) => {
+	const [isGIFLoaded, setIsGIFLoaded] = useState(false);
+
 	return (
 		<PageLoaderContainer className={`page-loader ${className}`}>
 			<PageLoaderWrapper>
-				<InlineLoader />
+				<GIFLoader
+					gif={gifSrc ?? GIF_LOADER_WHITE_BG_URL}
+					alt='Loading'
+					isGIFLoaded={isGIFLoaded}
+					setIsGIFLoaded={setIsGIFLoaded}
+				/>
+
+				<Conditional if={!isGIFLoaded}>
+					<InlineLoader />
+				</Conditional>
 				<Conditional if={textToDisplay}>
 					<LoadingText>{textToDisplay}</LoadingText>
 				</Conditional>

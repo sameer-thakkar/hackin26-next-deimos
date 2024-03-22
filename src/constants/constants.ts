@@ -2652,3 +2652,7 @@ export const MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT = 315;
 export const TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT = 3;
 
 export const TICKET_CATEGORY_ID = 1;
+
+export const GIF_LOADER_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoader.gif`;
+
+export const GIF_LOADER_WHITE_BG_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoaderWhiteBg.gif`;

@@ -81,17 +81,26 @@ export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 `;
 
 export const LoadingText = styled.div`
-	margin-top: 0.6rem;
-	margin-left: 0.6rem;
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	margin-top: 1.6rem;
+	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 `;
 
-export const GIFContainer = styled.div`
+export const GIFContainer = styled.div<{
+	$isLoaded?: boolean;
+}>`
 	position: relative;
-	height: 7.2rem;
-	width: 7.2rem;
+	height: 8.8rem;
+	width: 8.8rem;
+	opacity: ${({ $isLoaded }) => ($isLoaded ? 1 : 0)};
+	transition: opacity 0.3s linear;
+
+	@media only screen and (min-width: 768px) {
+		height: 12.8rem;
+		width: 12.8rem;
+	}
 `;
