@@ -1593,7 +1593,7 @@ class ProductPageElements extends ProductPageBase {
 								}
 							>
 								<DiscountSliver
-									bestDiscount={listingPrice.bestDiscount}
+									bestDiscount={listingPrice?.bestDiscount}
 								/>
 							</Conditional>
 
