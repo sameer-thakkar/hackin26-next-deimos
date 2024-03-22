@@ -76,7 +76,7 @@ const ProductsNotFoundElements = ({
 				</p>
 			);
 		}
-		let cityPageUrl = `${lang ? '/[lang]' : ''}/${
+		let cityPageUrl = `${lang && lang !== 'en' ? '/[lang]' : ''}/${
 			city ? 'cities/[city]' : ''
 		}`;
 		if (citiesMap && currentCityCode)
@@ -89,9 +89,10 @@ const ProductsNotFoundElements = ({
 		return (
 			<p>
 				<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withoutFilter}</LSpan>
+				&nbsp;
 				<Link href={cityPageUrl}>
 					<a className=''>
-						<LSpan>&nbsp;{strings.CMN_GO_HOME}</LSpan>
+						<LSpan>{strings.CMN_GO_HOME}</LSpan>
 					</a>
 				</Link>
 				.
