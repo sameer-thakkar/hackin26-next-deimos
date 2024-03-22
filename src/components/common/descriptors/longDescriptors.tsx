@@ -163,7 +163,6 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 				: minDuration
 				? formatDurationToHoursMinutes(minDuration)
 				: '',
-			boldSubtext: true,
 		},
 		OPERATING_HOURS: {
 			icon: <OperatingHoursClosed />,

@@ -95,7 +95,7 @@ const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 	width: 100%;
 	bottom: 0;
 	background: #fff;
-	z-index: 999;
+	z-index: 100;
 	padding: 1.2rem 2.4rem;
 	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
 	gap: 1.6rem;

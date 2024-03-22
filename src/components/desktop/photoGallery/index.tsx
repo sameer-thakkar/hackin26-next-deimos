@@ -176,6 +176,7 @@ const PhotoGallery = ({
 								{activeIndex + 1}/{mediaList.length}
 							</Pill>
 							<Swiper
+								key={mediaList?.length}
 								swiperRef={ref}
 								nextPrevControls='show'
 								onSlideChanged={e => {

@@ -1,36 +1,10 @@
-import styled, { css, keyframes } from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Colors from 'Static/typography/colors';
 import Fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const slideIn = keyframes`
-  from {
-    transform: translateY(-100%);
-    height: 0;
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    height: 5.2rem;
-    opacity: 1;
-  }
-`;
-
-const slideOut = keyframes`
-  from {
-    transform: translateY(0);
-    height: 5.2rem;
-    opacity: 1;
-  }
-  to {
-    transform: translateY(-100%);
-    height: 0;
-    opacity: 0;
-  }
-`;
 
 export const SectionNavigatorWrapper = styled.nav<{
 	$isVisible?: boolean;
@@ -46,8 +20,13 @@ export const SectionNavigatorWrapper = styled.nav<{
 	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : 0)};
 	z-index: 6;
 	background: ${Colors.WHITE};
-	animation: ${({ $isVisible }) => ($isVisible ? slideIn : slideOut)} 0.3s
-		ease-in-out;
+	transition: transform 0.3s ease-in-out, height 0.3s ease-in-out,
+		opacity 0.3s ease-in-out;
+
+	transform: ${({ $isVisible }) =>
+		$isVisible ? 'translateY(0)' : 'translateY(-100%)'};
+	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : '0')};
+	opacity: ${({ $isVisible }) => ($isVisible ? '1' : '0')};
 
 	.navigator-container {
 		height: 100%;
