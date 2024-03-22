@@ -36,6 +36,7 @@ const CategoriesDropdownWrapper = styled.div`
 	width: 100vw;
 	height: 51.3em;
 	border-bottom: 1px solid ${colors.GREY['E2']};
+	background-color: ${colors.WHITE};
 `;
 
 const CategoriesDropdownContainer = styled.div`

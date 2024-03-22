@@ -21,7 +21,6 @@ import StickyBanner from 'Containers/common/stickyBanners';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
-import LazyComponent from 'Components/common/lazyComponent';
 import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -46,12 +45,6 @@ import {
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
-import {
-	initCriticalPath,
-	isCriticalEnabledPath,
-	isCriticalPath,
-	loadCSSAsynchronously,
-} from 'Utils/criticalCssUtils';
 import {
 	isProductionEnvironment,
 	isServer as isServerfromEnvUtils,
@@ -143,8 +136,28 @@ import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
 import { AquaGlobalStyleObject } from 'Static/globalStyles/aqua';
-import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
+
+const ArabicGlobalStyle = dynamic(() =>
+	import('Static/globalStyles/arabic').then(
+		module => module.ArabicGlobalStyle,
+	),
+);
+const DesktopStyles = dynamic(() =>
+	import('Static/globalStyles/desktopStyles').then(
+		module => module.DesktopStyles,
+	),
+);
+const MobileStyles = dynamic(() =>
+	import('Static/globalStyles/mobileStyles').then(
+		module => module.MobileStyles,
+	),
+);
+const ReactSelectStyles = dynamic(() =>
+	import('Static/globalStyles/reactSelect').then(
+		module => module.ReactSelectStyles,
+	),
+);
 
 const ConsentBanner = dynamic(
 	() =>
@@ -328,36 +341,7 @@ class AppElements extends App<Props> {
 		this.setState({ pageLoaded: true });
 	};
 
-	onWindowLoadCallback = () => {
-		loadCSSAsynchronously(
-			PlatformUtils.isDesktop()
-				? '/static/css/desktopStyles.css'
-				: '/static/css/mobileStyles.css',
-			document.getElementById('critical-style'),
-		);
-		initCriticalPath(this.props, true);
-	};
-
-	loadCriticalCSS() {
-		// @ts-expect-error TS(2339): Property 'isCriticalEnabled' does not exist on typ... Remove this comment to see the full error message
-		const { isCriticalEnabled, isCritical } = this.props;
-
-		if (!isCritical || !isCriticalEnabled) {
-			return;
-		}
-
-		if (document.readyState === 'complete') {
-			this.onWindowLoadCallback();
-
-			return;
-		}
-
-		window.addEventListener('load', this.onWindowLoadCallback);
-	}
-
 	componentDidMount() {
-		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown, experiments } = this.props;
 		const { hostname } = location;
@@ -759,6 +743,10 @@ class AppElements extends App<Props> {
 			'bilink-generator',
 			location,
 		);
+		const isCheckoutPage = doesCurrentRouteIncludeString(
+			'checkout',
+			location,
+		);
 
 		// to hide footer
 		const hideCommonFooter =
@@ -799,6 +787,12 @@ class AppElements extends App<Props> {
 			>
 				<Provider store={store}>
 					{this.getLanguageBasedGlobalStyling(lang)}
+					{PlatformUtils.isDesktop() ? (
+						<DesktopStyles />
+					) : (
+						<MobileStyles />
+					)}
+					{isCheckoutPage && <ReactSelectStyles />}
 					<AccessibilityGlobalStyle />
 					<GlobalFocusStyle />
 					<AquaGlobalStyleObject />
@@ -943,8 +937,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const paramLang = query.lang;
 	const isRewriteFallbackLang = query.isRWFallbackLang;
 	const languageFromUrl = getLanguageFromUrl(location);
-	const isCritical = isCriticalPath(ctx);
-	const isCriticalEnabled = isCriticalEnabledPath(pathname);
 	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
 	const { host } = req ? req.headers : window.location;
 
@@ -1227,8 +1219,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		host,
 		localizedStrings,
 		isBot: isUABot,
-		isCritical: isCritical,
-		isCriticalEnabled: isCriticalEnabled,
 		isCookieBannerShown: cookieBanner !== 'false',
 		err: ctx.err,
 		experiments,

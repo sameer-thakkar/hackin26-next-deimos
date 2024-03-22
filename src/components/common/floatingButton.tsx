@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 
 interface Props {
 	clickCallback?: any;
@@ -6,15 +7,25 @@ interface Props {
 	children?: any;
 }
 
+const CoreFab = styled.div`
+	bottom: 9rem;
+	display: flex;
+	flex-direction: row;
+	left: 50%;
+	position: fixed;
+	text-align: center;
+	transform: translateX(-50%);
+`;
+
 const FloatingButton = (props: Props) => {
 	const { className, children, clickCallback } = props;
 	const clickEvent = () => {
 		if (clickCallback) clickCallback();
 	};
 	return (
-		<div className={`core-fab ${className}`} onClick={clickEvent}>
+		<CoreFab className={`core-fab ${className}`} onClick={clickEvent}>
 			{children}
-		</div>
+		</CoreFab>
 	);
 };
 

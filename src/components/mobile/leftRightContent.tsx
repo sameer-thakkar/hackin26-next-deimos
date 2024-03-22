@@ -4,6 +4,7 @@
 	-> Child components will have space in between, both left and right aligned.
 */
 import React from 'react';
+import styled from 'styled-components';
 
 type Props = {
 	left?: React.ReactNode;
@@ -11,15 +12,21 @@ type Props = {
 	className?: string;
 };
 
+const MainWrapper = styled.div`
+	align-items: flex-end;
+	display: flex;
+	justify-content: space-between;
+`;
+
 const LeftRightContent = ({ left, right, className }: Props) => (
-	<div
+	<MainWrapper
 		className={
 			className ? `${className} left-right-content` : 'left-right-content'
 		}
 	>
 		{left ? <div className='left-content'>{left}</div> : null}
 		{right ? <div className='right-content'>{right}</div> : null}
-	</div>
+	</MainWrapper>
 );
 
 export default LeftRightContent;

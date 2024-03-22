@@ -14,6 +14,26 @@ export type TermsOfUseElementsProps = {
 	onMountDispatch?: (...args: any[]) => any;
 };
 
+const PageWrapper = styled.div`
+	p {
+		margin: 0.66666667em 0;
+	}
+
+	p,
+	p:not(.block):not(sup) {
+		font-size: 1.4em;
+		line-height: 1.6;
+	}
+
+	@media (min-width: 768px) {
+		p:not(.block):not(sup) {
+			font-size: 1.5rem;
+			line-height: 1.4;
+			text-decoration: none;
+		}
+	}
+`;
+
 export const StyledTermsList = styled.ol`
 	margin-left: 1rem;
 	padding-left: 1.5rem;
@@ -78,7 +98,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
  */
 
 	return (
-		<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
+		<PageWrapper className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
 			<h1 className='compliance-page-heading-1'>Headout: Terms of Use</h1>
 			<p>
 				<b>Last Updated:</b> 17th January 2024
@@ -1431,7 +1451,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 					</ol>
 				</li>
 			</StyledTermsList>
-		</div>
+		</PageWrapper>
 	);
 };
 

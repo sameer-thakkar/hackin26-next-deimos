@@ -39,6 +39,85 @@ import ProductCardList from './productCardList';
 const isDesktop = PlatformUtils.isDesktop();
 
 /* Styled Components */
+const StyledCreditsSection = styled.div`
+	@media (max-width: 768px) {
+		.credits-subsection {
+			margin-top: 5em;
+			padding: 0 1.5em;
+		}
+
+		.credits-subsection .empty-credits-note {
+			margin-top: 1em;
+		}
+
+		.credits-subsection .empty-credits-note span {
+			color: #60c !important;
+			font-family: halyard-text;
+			font-size: 1.4rem;
+			font-weight: 500;
+			letter-spacing: 0;
+			line-height: 16px;
+			text-align: left;
+		}
+
+		.credits-subsection h1,
+		.credits-subsection h2 {
+			color: #444;
+			font-family: halyard-display;
+			font-weight: 500;
+			letter-spacing: 0.8px;
+			line-height: 28px;
+			text-align: left;
+		}
+		.credits-subsection h2 {
+			font-size: 2.1rem;
+		}
+
+		.credits-subsection .credits-info-desc {
+			margin-top: 1.6rem;
+		}
+
+		.credits-subsection p {
+			font-family: halyard-text;
+			font-size: 1.4rem;
+			font-weight: 300;
+			letter-spacing: 0;
+			line-height: 20px;
+			text-align: left;
+		}
+
+		.credits-subsection h3 {
+			color: #444;
+			font-family: halyard-display;
+			font-size: 1.8rem;
+			font-weight: 400;
+			letter-spacing: 0.6px;
+			line-height: 24px;
+			text-align: left;
+		}
+
+		.credits-subsection .circular-categories-container {
+			margin-top: 2em;
+		}
+
+		.credits-subsection .credits-circular-categories-spacing {
+			padding: 0;
+		}
+
+		.credits-mobile-nav-spacing {
+			margin-bottom: 6rem;
+		}
+
+		.credits-subsection .product-list-wrapper {
+			margin-top: 2em;
+		}
+
+		.product-grid-wrapper {
+			padding-left: 0;
+		}
+	}
+`;
+
 const CreditText = styled.div`
 	display: flex;
 	align-items: center;
@@ -138,7 +217,7 @@ class CreditsSectionElements extends React.Component<
 		const { walletCredits } = user;
 
 		return (
-			<div
+			<StyledCreditsSection
 				style={{ padding: `${isMobile ? '0' : '0 36px'}` }}
 				className='credits-section'
 			>
@@ -246,7 +325,7 @@ class CreditsSectionElements extends React.Component<
 						/>
 					)}
 				</div>
-			</div>
+			</StyledCreditsSection>
 		);
 	}
 }

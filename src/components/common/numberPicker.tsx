@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 
 import { MinusIcon, PlusIcon } from 'Assets/svg/mobile/bookingPage';
 
@@ -11,6 +12,36 @@ type OwnProps = {
 };
 
 type Props = OwnProps & typeof NumberPicker.defaultProps;
+
+const CoreNumberPicker = styled.div`
+	display: inline-flex;
+	align-items: center;
+
+	.action-handle {
+		align-items: center;
+		box-sizing: border-box;
+		justify-content: center;
+		border: none;
+		cursor: pointer;
+		display: flex;
+	}
+	.disabled {
+		background: #f0f0f0;
+		color: #888;
+		cursor: auto;
+	}
+	.value {
+		color: #545454;
+		font-family: halyard-text, sans-serif;
+		font-size: 15px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 20px;
+		margin: 0;
+		text-align: center;
+		width: 2em;
+	}
+`;
 
 class NumberPicker extends React.Component<Props> {
 	static defaultProps = {
@@ -53,7 +84,7 @@ class NumberPicker extends React.Component<Props> {
 	render() {
 		const { minValue, maxValue, value } = this.props;
 		return (
-			<div className='core-number-picker'>
+			<CoreNumberPicker className='core-number-picker'>
 				<button
 					className={`action-handle`}
 					data-qa-marker='decrement-button'
@@ -74,7 +105,7 @@ class NumberPicker extends React.Component<Props> {
 				>
 					<PlusIcon disabled={value >= maxValue} />
 				</button>
-			</div>
+			</CoreNumberPicker>
 		);
 	}
 }

@@ -132,6 +132,10 @@ export type TGlobalCategoryPageProps = {
 const CategoryPageWrapper = styled.div`
 	&.tourlist-wrapper {
 		padding: 3.2rem 0 0;
+		margin: auto;
+		max-width: 120em;
+		min-width: 120em;
+		overflow: visible;
 	}
 
 	&.full-width .main-content-wrapper {

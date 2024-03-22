@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import styled from 'styled-components';
 
 import { ALL_COLLECTIONS } from 'Constants/constants';
 
@@ -14,6 +15,24 @@ type Props = {
 };
 
 type State = any;
+
+const StyledLinkTextElement = styled.div`
+	&.headout-picks-popup-div .popup-container .popup-div {
+		background-color: #fff;
+		box-shadow: none;
+		line-height: normal;
+		position: absolute;
+		top: 3.2em;
+		white-space: normal;
+		z-index: 200;
+	}
+
+	&.browse-by-categories-popup .popup-container .popup-div {
+		display: flex;
+		justify-content: center;
+		left: 0;
+	}
+`;
 
 class HoverLink extends React.Component<Props, State> {
 	state = { showPopup: false, style: {} };
@@ -42,7 +61,7 @@ class HoverLink extends React.Component<Props, State> {
 		const { showPopup } = this.state;
 		if (!isLink) {
 			return (
-				<div
+				<StyledLinkTextElement
 					className={className}
 					onClick={this.onClick}
 					onMouseEnter={this.showPopupBox}
@@ -66,13 +85,14 @@ class HoverLink extends React.Component<Props, State> {
 							{children}
 						</div>
 					</div>
-				</div>
+				</StyledLinkTextElement>
 			);
 		}
 		return (
 			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 			<Link prefetch={false} href={href} as={to}>
-				<a
+				<StyledLinkTextElement
+					as={'a'}
 					className={className}
 					onClick={this.onClick}
 					onMouseEnter={this.showPopupBox}
@@ -90,7 +110,7 @@ class HoverLink extends React.Component<Props, State> {
 							{children}
 						</div>
 					</div>
-				</a>
+				</StyledLinkTextElement>
 			</Link>
 		);
 	};

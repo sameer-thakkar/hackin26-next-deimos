@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
+import styled from 'styled-components';
 
 import SearchProductCard from 'Components/common/searchProductCard';
 
@@ -15,6 +16,35 @@ type SearchCardGridProps = {
 	citiesMap: any;
 };
 
+const SearchWrapper = styled.div`
+	margin: auto;
+	max-width: 120em;
+	width: 100%;
+
+	.search-grid-wrapper {
+		grid-gap: 3.2em 2.3em;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		width: 100%;
+	}
+
+	.search-wrapper .search-grid-wrapper:after {
+		clear: both;
+		content: '';
+		display: block;
+		height: 0;
+	}
+
+	@media (max-width: 768px) {
+		padding: 0 2rem;
+		margin-bottom: 4.7rem;
+
+		.search-grid-wrapper {
+			grid-template-columns: 1fr;
+		}
+	}
+`;
+
 function SearchCardGridElements({
 	products,
 	citiesMap,
@@ -28,7 +58,7 @@ function SearchCardGridElements({
 	} = router;
 
 	return (
-		<div className={`search-wrapper ${className}`}>
+		<SearchWrapper className={`search-wrapper ${className}`}>
 			<div className='search-grid-wrapper'>
 				{products.map((productData: any, index: any) => {
 					const {
@@ -66,7 +96,7 @@ function SearchCardGridElements({
 					);
 				})}
 			</div>
-		</div>
+		</SearchWrapper>
 	);
 }
 

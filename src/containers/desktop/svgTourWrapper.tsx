@@ -71,6 +71,12 @@ const NewTourTimeSelectionWrapper = styled.div`
 	.tour-slots-scrolling-wrapper {
 		border-top: none !important;
 	}
+
+	.general-info-section {
+		align-items: flex-start;
+		display: flex;
+		padding-bottom: 1.2rem;
+	}
 `;
 
 const StyledSvgTourWrapper = styled.div`

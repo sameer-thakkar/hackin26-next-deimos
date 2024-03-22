@@ -336,6 +336,7 @@ const CorePersonSelection = styled.div`
 				display: flex;
 				align-items: center;
 				margin-left: 0;
+				justify-content: center;
 
 				.action-handle {
 					height: 3.2rem;

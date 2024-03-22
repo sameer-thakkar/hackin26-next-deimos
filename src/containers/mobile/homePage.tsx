@@ -78,7 +78,7 @@ const HomePageWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY['66']};
 	}
-	.headout-picks-title {
+	.feed-elements-heading.headout-picks-title {
 		margin-top: 4.8em;
 	}
 `;

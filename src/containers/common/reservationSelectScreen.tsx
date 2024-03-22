@@ -115,7 +115,7 @@ const AccordionHeading = styled.div<{
 			return style;
 		}
 	}}
-	h2 {
+	&.accordion-heading h2 {
 		display: flex !important;
 		align-items: center;
 		span {
@@ -689,6 +689,7 @@ const BroadwaySelectPage = ({
 						activeAccordion.step === BROADWAY_ACCORDION.DATE &&
 						activeAccordion.isOpen
 					}
+					className={'accordion-heading'}
 				>
 					<h2 className='block'>
 						<CalendarIcon color={colors.GREY_DS.G3} />
@@ -769,6 +770,7 @@ const BroadwaySelectPage = ({
 					ref={timeSelectorRef}
 					isDesktop={isDesktop}
 					isBroadway={true}
+					className={'accordion-heading'}
 				>
 					<h2 className='block'>
 						<ClockIcon
@@ -843,6 +845,7 @@ const BroadwaySelectPage = ({
 					// @ts-expect-error TS(2769): No overload matches this call.
 					ref={paxSelectorRef}
 					isDesktop={isDesktop}
+					className={'accordion-heading'}
 				>
 					<h2 className='block'>
 						<TicketIcon
@@ -923,6 +926,7 @@ const BroadwaySelectPage = ({
 					ref={seatmapSelectorRef}
 					isLast={true}
 					isDesktop={isDesktop}
+					className={'accordion-heading'}
 				>
 					<h2 className='block'>
 						<ChairIcon

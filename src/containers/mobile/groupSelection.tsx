@@ -45,6 +45,11 @@ const MobileGroupSelection = styled.div`
 	}
 
 	.group-selection-item {
+		display: inline-flex;
+		align-items: center;
+		box-sizing: border-box;
+		height: 5rem;
+		min-width: 100%;
 		padding: 1.6rem 0 2rem;
 		border-bottom: 1px dashed ${colors.GREY_DS.G6};
 
@@ -54,6 +59,7 @@ const MobileGroupSelection = styled.div`
 
 		.label {
 			color: ${colors.GREY_DS.G2};
+			text-align: left;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
@@ -61,6 +67,11 @@ const MobileGroupSelection = styled.div`
 			margin-top: 0.4rem;
 			margin-left: 0.4rem;
 			color: ${colors.GREY_DS.G4};
+			align-self: inherit;
+			font-size: 1.1em;
+			margin-right: 0.3rem;
+			text-align: right;
+			text-decoration: line-through;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
 
@@ -68,11 +79,20 @@ const MobileGroupSelection = styled.div`
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
 		}
+
+		.price-tag {
+			display: flex;
+			flex: 1;
+			flex-direction: row;
+			justify-content: flex-end;
+		}
 	}
 
 	.group-selection-info {
 		margin: 1.6rem 0;
 		color: ${colors.GREY_DS.G2};
+		text-align: right;
+		width: 100%;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;

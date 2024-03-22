@@ -368,6 +368,14 @@ export const CorePersonSelection = styled.div`
 
 const TourPersonSelectionWrapper = styled.div`
 	width: 100%;
+	align-items: center;
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	padding-bottom: 4rem;
+	position: relative;
+
 	.price-label,
 	.price-value {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

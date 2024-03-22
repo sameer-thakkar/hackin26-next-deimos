@@ -7,6 +7,76 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
+const CoreModalContainer = styled.div`
+	align-items: center;
+	background: rgba(0, 0, 0, 0.5);
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	display: flex;
+	height: 100%;
+	justify-content: center;
+	left: 0;
+	opacity: 1;
+	position: fixed;
+	top: 0;
+	-webkit-transition: all 0.2s ease;
+	-moz-transition: all 0.2s ease;
+	-ms-transition: all 0.2s ease;
+	-o-transition: all 0.2s ease;
+	width: 100%;
+	z-index: 999;
+
+	.right-end-modal {
+		align-items: flex-start !important;
+		justify-content: flex-end !important;
+	}
+
+	.core-modal-content {
+		align-items: center;
+		background: #fff;
+		-webkit-box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		-moz-box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 50%;
+		min-width: 80%;
+		overflow: auto;
+		position: relative;
+	}
+
+	.core-modal-content.display-block {
+		display: block;
+	}
+	.core-modal-content.fixed-width {
+		min-width: auto;
+		width: 37.5em;
+	}
+	.core-modal-content.large-fixed-width {
+		min-width: auto;
+		width: 60em;
+	}
+	.core-modal-content.full-width {
+		min-width: auto;
+		width: 100vw;
+	}
+	.core-modal-content.full-width-height {
+		height: 100vh;
+		min-width: auto;
+		width: 100vw;
+	}
+	.core-modal-hide {
+		height: 0;
+		opacity: 0;
+		top: 50%;
+	}
+`;
+
 const CloseButton = styled.div`
 	height: 2.4rem;
 	width: 2.4rem;
@@ -88,7 +158,7 @@ class Modal extends React.Component<Props> {
 			showCloseButton,
 		} = this.props;
 		return preserveContent || open ? (
-			<div
+			<CoreModalContainer
 				className={`core-modal-container ${containerClassName} ${
 					!open ? `core-modal-hide ${containerHideClassName}` : ''
 				}`}
@@ -121,7 +191,7 @@ class Modal extends React.Component<Props> {
 					</Conditional>
 					{children}
 				</div>
-			</div>
+			</CoreModalContainer>
 		) : null;
 	}
 }

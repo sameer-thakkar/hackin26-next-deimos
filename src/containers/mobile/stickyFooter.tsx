@@ -44,6 +44,17 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	align-items: center;
 	height: 6em;
 
+	.tile {
+		align-items: center;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		font-size: 10px;
+		justify-content: center;
+		text-align: center;
+		width: 33%;
+	}
+
 	&.lower-zindex {
 		z-index: 10;
 	}

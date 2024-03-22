@@ -8,12 +8,14 @@ import { ErrorSvg } from 'Assets/svg/alert/ErrorSvg';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
 
+import { PageWrapper } from './notFound';
+
 type ErrorElementsProps = {
 	errorInfo?: string;
 };
 
 const ErrorElements = ({ errorInfo }: ErrorElementsProps) => (
-	<div id='error-page'>
+	<PageWrapper id='error-page'>
 		<div id='main-fold-wrapper'>
 			<div id='main-fold-content'>
 				<div id='page-header'>
@@ -34,7 +36,7 @@ const ErrorElements = ({ errorInfo }: ErrorElementsProps) => (
 				<p>{errorInfo}</p>
 			</div>
 		</Conditional>
-	</div>
+	</PageWrapper>
 );
 
 const mapStateToProps = (state: any) => ({

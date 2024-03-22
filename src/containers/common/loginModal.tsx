@@ -225,7 +225,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	}
 
 	onOutsideClick = (e: any) => {
-		if (String(e.target.className).trim() === 'core-modal-container') {
+		if (String(e.target.className).includes('core-modal-container')) {
 			this.triggerClose();
 		}
 	};

@@ -92,7 +92,7 @@ const MoreDatesButtonWrapper = styled.button<{
 	cursor: pointer;
 	border-radius: 8px;
 	position: relative;
-	height: 100%;
+	height: 9.2rem;
 	pointer-events: ${props =>
 		(props as any).isCalendarOpen ? 'none' : 'auto'};
 
@@ -106,19 +106,6 @@ const MoreDatesButtonWrapper = styled.button<{
 		.more-dates-button-text {
 			margin-top: 0.4rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		}
-	}
-
-	.booking-calendar-container-dual-month {
-		right: unset;
-
-		&.comparison-table {
-			top: 0;
-			left: 0;
-			right: 0;
-			width: 100%;
-			height: 100%;
-			justify-content: flex-start;
 		}
 	}
 

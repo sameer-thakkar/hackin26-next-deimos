@@ -13,6 +13,39 @@ const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
 
 /* Styled Components */
+const StyledSortOrders = styled.div`
+	.sort-orders-item {
+		align-items: center;
+		display: flex;
+		justify-content: space-between;
+		margin-top: 1.2em;
+	}
+
+	.sort-radio {
+		border: 1px solid #c4c4c4;
+		border-radius: 50%;
+		float: right;
+		height: 2em;
+		position: relative;
+		width: 2em;
+
+		&:after {
+			border-radius: 50%;
+			content: '';
+			height: 0.8rem;
+			left: 50%;
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			width: 0.8rem;
+		}
+	}
+
+	.sort-orders-item.highlighted .sort-radio {
+		border: 6px solid #8000ff;
+	}
+`;
+
 const SortTypeText = styled.span`
 	&.sort-type-text {
 		color: ${colors.GREY['44']};
@@ -72,7 +105,7 @@ class SortOrders extends React.Component<Props> {
 
 	render() {
 		return (
-			<div className='sort-orders'>
+			<StyledSortOrders className='sort-orders'>
 				<div
 					className={`sort-orders-item ${
 						this.isRecommendedOrder() ? 'highlighted' : ''
@@ -117,7 +150,7 @@ class SortOrders extends React.Component<Props> {
 					</SortTypeText>
 					<div className='sort-radio' />
 				</div>
-			</div>
+			</StyledSortOrders>
 		);
 	}
 }

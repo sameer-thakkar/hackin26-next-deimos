@@ -29,6 +29,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const TourTimeSelectionWrapper = styled.div`
+	height: 100%;
+`;
+
 const SelectionSummary = styled.div`
 	display: grid;
 	grid-template-columns: 1fr auto;
@@ -215,7 +219,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		};
 
 		return (
-			<div
+			<TourTimeSelectionWrapper
 				className={`tour-time-selection-wrapper  time-list${
 					seatSVG ? ' seat-list' : ''
 				}`}
@@ -259,7 +263,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 						{...tourSlotsListProps}
 					/>
 				</div>
-			</div>
+			</TourTimeSelectionWrapper>
 		);
 	}
 }

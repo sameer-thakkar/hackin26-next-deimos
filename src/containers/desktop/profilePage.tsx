@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
+import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
 
@@ -14,12 +15,9 @@ import ResetPassword from 'Components/desktop/resetPassword';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 import WishlistModal from 'Components/desktop/wishlistModal';
 
-import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
-
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
-import { getLargerFacebookImage } from 'Utils/imageUtils';
 import {
 	getCurrenciesMap,
 	getCurrentCityCode,
@@ -52,6 +50,61 @@ import { strings } from 'Constants/strings';
 const MyBookingsScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.MyBookingsScreen),
 );
+
+const ProfileContentWrapper = styled.div`
+	margin: 0 120px;
+
+	.credits-subsection h1,
+	.credits-subsection h2 {
+		color: #444;
+		font-family: halyard-display;
+		font-size: 2.4rem;
+		font-weight: 500;
+		letter-spacing: 0.8px;
+		text-align: left;
+	}
+
+	.credits-subsection .empty-credits-note {
+		margin-top: 1em;
+	}
+
+	.credits-subsection .empty-credits-note span {
+		color: #60c !important;
+		font-family: halyard-text;
+		font-size: 1.7rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		line-height: 20px;
+		text-align: left;
+	}
+
+	.credits-subsection {
+		margin-top: 5em;
+	}
+
+	.credits-subsection .credits-info-desc {
+		margin-top: 1.6rem;
+	}
+
+	.credits-subsection p {
+		font-family: halyard-text;
+		font-size: 1.4rem;
+		font-weight: 300;
+		letter-spacing: 0;
+		line-height: 20px;
+		text-align: left;
+	}
+
+	.credits-subsection h3 {
+		color: #444;
+		font-family: halyard-display;
+		font-size: 2.4rem;
+		font-weight: 400;
+		letter-spacing: 0.8px;
+		line-height: 28px;
+		text-align: left;
+	}
+`;
 
 type ProfilePageElementsProps = {
 	onMountDispatch?: (...args: any[]) => any;
@@ -200,11 +253,11 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		return (
 			<div className='profile-page-desktop-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<div className='profile-content-wrapper'>
+				<ProfileContentWrapper className='profile-content-wrapper'>
 					<div>
 						<div className=''>{this.getMiddleContentSection()}</div>
 					</div>
-				</div>
+				</ProfileContentWrapper>
 				<WishlistModal />
 			</div>
 		);

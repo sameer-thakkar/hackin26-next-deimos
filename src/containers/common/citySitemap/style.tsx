@@ -60,10 +60,14 @@ export const StyledResponsiveGrid = styled.div`
 	flex-wrap: wrap;
 	width: 100%;
 	margin: 0 auto;
+
 	@media (min-width: 768px) {
-		width: 123rem;
-		padding: 0;
-		margin-inline-start: -1.2rem;
-		justify-content: initial;
+		&.cities-list-v2-scroll-wrapper {
+			width: 123rem;
+			padding: 0;
+			margin-inline-start: -1.2rem;
+			margin-top: 0;
+			justify-content: initial;
+		}
 	}
 `;

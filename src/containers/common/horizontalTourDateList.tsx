@@ -78,9 +78,6 @@ const MoreDatesButtonWrapper = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
-	.booking-calendar-container-dual-month {
-		right: unset;
-	}
 
 	.more-dates-button-text {
 		span {

@@ -1,4 +1,4 @@
-import React, { forwardRef, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
@@ -10,15 +10,11 @@ import { getBanners } from 'Utils/stateUtils';
 
 import { BANNERS_PLATFORM } from 'Constants/constants';
 
-const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
+const Swiper = dynamic(() =>
+	import('Components/common/customSwiper').then(module => module.Swiper),
+);
 
-const Slider = forwardRef(function Slider(props, ref) {
-	// @ts-expect-error TS(2786): 'SlickSlider' cannot be used as a JSX component.
-	return <SlickSlider {...props} sliderRef={ref} />;
-});
-
-const slideWidth = 34.3,
-	paddingX = 0.4;
+const slideWidth = 34.3;
 
 const SliderWrapper = styled.div<{
 	noOfSlides?: number;
@@ -28,25 +24,6 @@ const SliderWrapper = styled.div<{
 	margin-top: 0.4rem;
 	height: 40rem;
 
-	.slick-slide > div {
-		padding: 0 ${paddingX}rem;
-	}
-
-	.slick-track {
-		display: inline-flex;
-		background-size: cover;
-		background-position: center;
-		transform: translate3d(
-			calc(
-				-${slideWidth + 2 * paddingX}rem * ${({ noOfSlides }) =>
-						noOfSlides} + ((100vw - ${slideWidth + 2 * paddingX}rem) /
-							2)
-			),
-			0,
-			0
-		);
-	}
-
 	.banner-image {
 		width: ${slideWidth}rem !important;
 		height: 40rem;
@@ -54,19 +31,12 @@ const SliderWrapper = styled.div<{
 		background-size: cover;
 		background-position: center;
 		position: relative;
-		width: ${slideWidth}rem;
-		border-radius: 1.2rem;
 		overflow: hidden;
 		isolation: isolate;
 
 		img {
-			border-radius: 1.2rem;
 			object-fit: cover;
 		}
-	}
-
-	.slick-list {
-		overflow: hidden !important;
 	}
 
 	.video-container {
@@ -74,7 +44,6 @@ const SliderWrapper = styled.div<{
 		img,
 		video {
 			width: 100%;
-			border-radius: 1.2rem;
 			object-fit: cover;
 		}
 		img {
@@ -103,13 +72,18 @@ const SliderWrapper = styled.div<{
 	}
 `;
 
+const SwiperWrapper = styled.div`
+	width: ${slideWidth}rem;
+	margin: 0 auto;
+	border-radius: 1.2rem;
+	overflow: hidden;
+`;
+
 type Props = {
 	cityDisplayName: string;
 };
 
 const BannerCarousel = ({ cityDisplayName }: Props) => {
-	const slider = useRef(null);
-
 	const { banners } = useSelector(state => ({
 		banners: getBanners({ state, platform: BANNERS_PLATFORM.MOBILE }),
 	}));
@@ -117,55 +91,52 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 	const [currentIndex, setCurrentIndex] = useState(0);
 
 	const currentSlideDuration = currentIndex === 0 ? 15000 : 5000;
-	const sliderSettings = {
-		infinite: true,
-		slidesToShow: 1,
-		centerMode: true,
-		variableWidth: true,
-		centerPadding: '0px',
-		arrows: false,
-		autoplay: true,
-		autoplaySpeed: currentSlideDuration,
-		beforeChange: (_: any, index: number) =>
-			setCurrentPaginatorIndex(index),
-		afterChange: (index: number) => setCurrentIndex(index),
-	};
 
 	if (banners.length === 1) {
 		return (
 			<SliderWrapper isSingleBanner>
-				<Banner
-					banner={banners?.[0]}
-					cityDisplayName={cityDisplayName}
-					bannerIndex={0}
-				/>
+				<SwiperWrapper>
+					<Banner
+						banner={banners?.[0]}
+						cityDisplayName={cityDisplayName}
+						bannerIndex={0}
+					/>
+				</SwiperWrapper>
 			</SliderWrapper>
 		);
 	}
 
 	return (
 		<SliderWrapper noOfSlides={banners.length}>
-			{/* @ts-expect-error TS(2322): Type '{ children: any; infinite: boolean; slidesTo... Remove this comment to see the full error message */}
-			<Slider ref={slider} {...sliderSettings}>
-				{banners.map((banner: any, i: any) => (
-					<Banner
-						key={i}
-						banner={banner}
-						isActive={currentIndex === i}
-						cityDisplayName={cityDisplayName}
-						bannerIndex={i}
-						swipeOnly
-					/>
-				))}
-			</Slider>
+			<SwiperWrapper>
+				<Swiper
+					loop
+					autoPlay
+					allowLoopOnMobile
+					autoPlayTimeMs={currentSlideDuration}
+					beforeChangeCallback={index =>
+						setCurrentPaginatorIndex(index)
+					}
+					onSlideChanged={event => setCurrentIndex(event.index)}
+				>
+					{banners.map((banner: any, i: any) => (
+						<Banner
+							key={i}
+							banner={banner}
+							isActive={currentIndex === i}
+							cityDisplayName={cityDisplayName}
+							bannerIndex={i}
+							swipeOnly
+						/>
+					))}
+				</Swiper>
+			</SwiperWrapper>
 			<Paginator
 				tabSize={2.4}
 				dotSize={0.6}
 				bottom={3}
 				totalCount={banners.length}
 				activeIndex={currentPaginatorIndex}
-				// @ts-expect-error
-				onDotClick={index => slider.current?.slickGoTo(index)}
 				activeSlideTimer={currentSlideDuration}
 			/>
 		</SliderWrapper>

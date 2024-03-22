@@ -296,6 +296,11 @@ const Placeholder = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 `;
 
+const HorizontalTimeList = styled.div`
+	display: flex;
+	align-items: center;
+`;
+
 type TimeSelectorElementProps = {
 	id?: string;
 	pricing?: any;
@@ -439,7 +444,11 @@ class TimeSelectorElement extends React.PureComponent<
 			})
 
 			.sort((a, b) => timeComparator(a, b));
-		return <div className='horizontal-time-list'>{list}</div>;
+		return (
+			<HorizontalTimeList className='horizontal-time-list'>
+				{list}
+			</HorizontalTimeList>
+		);
 	}
 
 	getHorizontalTimeBlock = (timeSlot: any, isActive: any) => (

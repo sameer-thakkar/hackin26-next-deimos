@@ -248,6 +248,10 @@ export const TabContentContainer = styled.button`
 		border-radius: 0.4rem;
 		box-shadow: none;
 	}
+
+	&:focus {
+		outline: none;
+	}
 `;
 
 export const TabHighlight = styled.div`

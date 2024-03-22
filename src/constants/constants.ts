@@ -371,7 +371,6 @@ export const COOKIE = {
 	AFFILIATE_CODE: 'affiliate_code',
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
-	CRITICAL_CSS: 'critical-css-set',
 	TIME_URGENCY_SHOWN: 'time-urgency-shown',
 	CLARITY_PROJECT_ID: 'clarity-pid',
 	LOGIN_SUCCESS_TRACKER: 'magic-signin-success',

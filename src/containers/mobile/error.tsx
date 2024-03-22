@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
@@ -12,8 +13,36 @@ type ErrorElementsProps = {
 	errorInfo?: string;
 };
 
+const ErrorPageWrapper = styled.div`
+	#main-fold-wrapper {
+		align-items: center;
+		display: flex;
+		height: 70vh;
+		justify-content: center;
+	}
+
+	#main-fold-content {
+		padding: 5vh 10vw;
+		text-align: center;
+	}
+
+	h1 {
+		color: #cbcbcb;
+		font-family: halyard-display, -apple-system, BlinkMacSystemFont,
+			Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+		font-size: 4.6em !important;
+		font-weight: 900;
+		line-height: 1;
+	}
+
+	h2 {
+		color: #9a9a9a;
+		margin-top: 5vh;
+	}
+`;
+
 const ErrorElements = ({ errorInfo }: ErrorElementsProps) => (
-	<div id='error-page'>
+	<ErrorPageWrapper id='error-page'>
 		<div id='main-fold-wrapper'>
 			<div id='main-fold-content'>
 				<div id='page-header'>
@@ -30,7 +59,7 @@ const ErrorElements = ({ errorInfo }: ErrorElementsProps) => (
 				<p>{errorInfo}</p>
 			</div>
 		</Conditional>
-	</div>
+	</ErrorPageWrapper>
 );
 
 const mapStateToProps = (state: any) => ({

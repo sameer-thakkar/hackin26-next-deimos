@@ -2,10 +2,6 @@ import React from 'react';
 import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
-// @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
-import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
-// @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../public/static/... Remove this comment to see the full error message
-import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import { ServerStyleSheet } from 'styled-components';
 
@@ -19,12 +15,6 @@ import {
 import Conditional from 'Components/common/conditional';
 import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
 
-import {
-	getCriticalCSSFileForPath,
-	initCriticalPath,
-	isCriticalEnabledPath,
-	isCriticalPath,
-} from 'Utils/criticalCssUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
@@ -83,61 +73,14 @@ class MyDocument extends Document {
 			const host = getHost(store.getState());
 			const favicon = getConfigs(store.getState())?.faviconUrl;
 			const initialProps = await Document.getInitialProps(ctx);
-			const isCritical = isCriticalPath(ctx);
-			const isCriticalEnabledForPath = isCriticalEnabledPath(pathname);
-			let stylesElement;
-
-			if (isCriticalEnabledForPath) {
-				if (isCritical) {
-					// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-					initCriticalPath(res);
-					const criticalCSSString =
-						getCriticalCSSFileForPath(pathname);
-					stylesElement = (
-						<>
-							{initialProps.styles}
-							<style
-								id='critical-style'
-								dangerouslySetInnerHTML={{
-									__html:
-										deviceType === DEVICE_TYPE.DESKTOP
-											? criticalCSSString.desktop
-											: criticalCSSString.mobile,
-								}}
-							/>
-							{sheet.getStyleElement()}
-							{getReactNativeWebStyleElement()}
-							{getBreakpointResponsiveStyleElement()}
-						</>
-					);
-				} else {
-					stylesElement = (
-						<>
-							{initialProps.styles}
-							{sheet.getStyleElement()}
-							{getReactNativeWebStyleElement()}
-							{getBreakpointResponsiveStyleElement()}
-						</>
-					);
-				}
-			} else {
-				stylesElement = (
-					<>
-						{initialProps.styles}
-						<style
-							dangerouslySetInnerHTML={{
-								__html:
-									deviceType === DEVICE_TYPE.DESKTOP
-										? desktopCss
-										: mobileCss,
-							}}
-						/>
-						{sheet.getStyleElement()}
-						{getReactNativeWebStyleElement()}
-						{getBreakpointResponsiveStyleElement()}
-					</>
-				);
-			}
+			let stylesElement = (
+				<>
+					{initialProps.styles}
+					{sheet.getStyleElement()}
+					{getReactNativeWebStyleElement()}
+					{getBreakpointResponsiveStyleElement()}
+				</>
+			);
 
 			return {
 				...initialProps,
@@ -146,8 +89,6 @@ class MyDocument extends Document {
 				deviceType,
 				lang: lang || 'en',
 				styles: stylesElement,
-				isCritical,
-				isCriticalEnabledForPath,
 				pathname,
 			};
 		} finally {
@@ -165,15 +106,8 @@ class MyDocument extends Document {
 			lang,
 			// @ts-expect-error TS(2339): Property 'pathname' does not exist on type 'Readon... Remove this comment to see the full error message
 			pathname,
-			// @ts-expect-error TS(2339): Property 'deviceType' does not exist on type 'Read... Remove this comment to see the full error message
-			deviceType,
-			// @ts-expect-error TS(2339): Property 'isCritical' does not exist on type 'Read... Remove this comment to see the full error message
-			isCritical,
-			// @ts-expect-error TS(2339): Property 'isCriticalEnabledForPath' does not exist... Remove this comment to see the full error message
-			isCriticalEnabledForPath,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
-		const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
 		const textDirection = RTL_LANGUAGE_CODES.includes(lang) ? 'rtl' : 'ltr';
 
 		return (
@@ -234,14 +168,6 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
-					{!isCritical && isCriticalEnabledForPath ? (
-						<link
-							rel='stylesheet'
-							href={`/static/css/${
-								isMobile ? 'mobileStyles' : 'desktopStyles'
-							}.css`}
-						/>
-					) : null}
 					{PlatformUtils.isDesktop() ? null : (
 						<meta
 							name='viewport'

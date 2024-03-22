@@ -21,6 +21,42 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const SearchPageWrapper = styled.div`
+	.search-count-display {
+		font-family: halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI,
+			Roboto, Helvetica, Arial, sans-serif;
+		margin: 0 auto;
+		padding: 4em 0 2em;
+		width: 120em;
+
+		span {
+			font-size: 2rem;
+			font-weight: 300;
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding-bottom: 5rem;
+
+		.search-grid-wrapper {
+			grid-gap: 3.7em 1.6em;
+			display: grid;
+			grid-template-columns: 1fr;
+		}
+
+		.search-count-display {
+			padding: 0 2.4rem 2rem;
+			width: unset;
+			margin: unset;
+
+			span {
+				font-size: 1.4rem;
+				line-height: 1.6;
+			}
+		}
+	}
+`;
+
 const ShowMoreButton = styled.button`
 	display: flex;
 	justify-content: center;
@@ -133,7 +169,7 @@ const ProductCollectionSection = ({
 		});
 	};
 	return (
-		<div className='search-page-wrapper'>
+		<SearchPageWrapper className='search-page-wrapper'>
 			<Conditional if={!!filteredCollectionHits?.length}>
 				<DangerousHTML
 					className={'search-count-display'}
@@ -174,7 +210,7 @@ const ProductCollectionSection = ({
 					</ShowMoreButton>
 				</Conditional>
 			</Conditional>
-		</div>
+		</SearchPageWrapper>
 	);
 };
 

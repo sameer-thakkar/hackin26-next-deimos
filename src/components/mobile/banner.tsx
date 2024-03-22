@@ -41,6 +41,7 @@ const BannerTextContainer = styled.div<{ isVideo: boolean }>`
 		right: 2.6rem;
 	`}
 	z-index: 2;
+	white-space: initial;
 `;
 
 const BannerHeading = styled.h1`

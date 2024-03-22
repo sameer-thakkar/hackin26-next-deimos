@@ -145,10 +145,10 @@ const HeadingSection = styled.div`
 		}
 
 		svg {
-			height: 1rem;
-			width: 1rem;
+			height: 1.2rem;
+			width: 1.2rem;
 			stroke: #444;
-			margin-left: 0.3em;
+			margin-left: 0.4rem;
 			stroke-width: 0.13rem;
 		}
 

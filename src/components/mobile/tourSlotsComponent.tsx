@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -18,6 +19,14 @@ import { strings } from 'Constants/strings';
 import DangerousHTML from '../common/dangerousHTML';
 
 import ReadMore from './readMore';
+
+const TourDescriptionWrapper = styled.div`
+	align-content: normal;
+	align-items: flex-start;
+	flex: 1;
+	justify-content: center;
+	padding-right: 1em;
+`;
 
 type TourSlotsComponentProps = {
 	id?: string;
@@ -184,7 +193,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				ref={node => ((this as any).wrapper = node)}
 				onClick={isAvailable ? this.onTourClick : undefined}
 			>
-				<div className='tour-description-wrapper'>
+				<TourDescriptionWrapper className='tour-description-wrapper'>
 					<div className='tour-name'>
 						<span>{name}</span>
 					</div>
@@ -210,7 +219,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 							<span>{scheduleInfo}</span>
 						</div>
 					) : null}
-				</div>
+				</TourDescriptionWrapper>
 				<div className='tour-timeslots-wrapper'>
 					{this.getTimeSlotList(timeSlots, filteredTime, showTour)}
 				</div>

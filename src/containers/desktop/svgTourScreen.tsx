@@ -83,7 +83,7 @@ const DateTimeWrapper = styled.div`
 	}
 
 	.date-selection-wrapper {
-		margin-top: 0;
+		margin-top: 0 !important;
 	}
 
 	.date-selection-button {

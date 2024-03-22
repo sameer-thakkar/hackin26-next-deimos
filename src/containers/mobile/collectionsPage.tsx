@@ -203,12 +203,36 @@ const HeadingSection = styled.div`
 	.core-read-more-container {
 		padding-bottom: 0;
 		margin-top: 1.2rem;
+		overflow: hidden;
+		position: relative;
+
+		.core-read-more-box {
+			overflow: hidden;
+		}
+
+		.core-read-more-text:before {
+			background: hsla(0, 0%, 100%, 0);
+			background: linear-gradient(180deg, hsla(0, 0%, 100%, 0), #fff);
+			content: '';
+			height: 60px;
+			pointer-events: none;
+			position: absolute;
+			transform: translateY(-100%);
+			width: 100%;
+			z-index: -1;
+			left: 0;
+		}
 	}
 
 	.core-read-more-text {
 		transform: translateY(0) !important;
 		text-align: start !important;
 		background: ${colors.WHITE};
+		cursor: pointer;
+		height: 20px;
+		line-height: 20px;
+		position: absolute;
+		width: 100%;
 	}
 
 	.expanded-read-more-text-content {

@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 
 import LateralCarousel from 'Components/common/lateralCarousel';
 import { SearchCollectionCard } from 'Components/desktop/collectionCard';
@@ -12,6 +13,12 @@ type Props = {
 	lang?: string;
 	categoryClickTarget?: '_blank' | '_self';
 };
+
+const CollectionWrapper = styled.div`
+	margin: auto;
+	max-width: 120em;
+	width: 100%;
+`;
 
 // @ts-expect-error TS(2339): Property 'query' does not exist on type 'Props'.
 const SearchCollectionCardList = ({ collections, query }: Props) => {
@@ -43,11 +50,11 @@ const SearchCollectionCardList = ({ collections, query }: Props) => {
 		elementsToShow: 6,
 	};
 	return (
-		<div className='horizontal-scroll-wrapper collection-wrapper-search'>
+		<CollectionWrapper className='horizontal-scroll-wrapper collection-wrapper-search'>
 			<LateralCarousel isCollectionCarousel {...settings}>
 				{collectionCards}
 			</LateralCarousel>
-		</div>
+		</CollectionWrapper>
 	);
 };
 
