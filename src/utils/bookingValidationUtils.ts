@@ -47,7 +47,8 @@ export const checkPhoneNumberValidity = (field: any) => {
 	if (value === countryDialCode || !countryDialCode || !value) {
 		return false;
 	}
-	if (value.length >= 18 || value.length <= countryDialCode.length) {
+
+	if (value.length > 18 || value.length <= countryDialCode.length) {
 		return false;
 	}
 	const unformattedValue = value.replace(/\D+/g, '');
