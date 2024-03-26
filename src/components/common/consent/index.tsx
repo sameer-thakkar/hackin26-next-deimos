@@ -63,12 +63,12 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 	const isPrivacyPage = pathname.includes('privacy-policy');
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const { isGDPRApplicable } = useSelector(state => {
+	const { isGDPRApplicable, countryCode } = useSelector(state => {
 		const countryCode = getUserCountryCode(state);
 		const isGDPRApplicable =
 			!countryCode || GDPR_COUNTRY_CODES.includes(countryCode);
 
-		return { isGDPRApplicable };
+		return { isGDPRApplicable, countryCode };
 	});
 
 	const variant = useABTesting({
@@ -158,10 +158,14 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		] as TConsentState;
 
 		if (isPrivacyPage) return;
-		if (typeof cookieState === 'undefined') {
+		if (typeof cookieState === 'undefined' && !isVisible) {
 			setVisibility(true);
+			trackEvent({
+				eventName: 'Consent Banner Viewed',
+				'Is Country Fallback': !countryCode,
+			});
 		}
-	}, [isPrivacyPage]);
+	}, [isPrivacyPage, countryCode, isVisible]);
 
 	const onShowModal = () => {
 		setShowModal(true);
@@ -225,14 +229,14 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 					<div>{strings.COOKIE_CONSENT.BASIC_DESCRIPTION}</div>
 				</TextContainer>
 				<ActionContainer>
+					<CancelButton onClick={onShowModal}>
+						{strings.COOKIE_CONSENT.MANAGE_PREFERENCES}
+					</CancelButton>
 					<ActionButton
 						onClick={() => onConsentUpdate({ state: 'granted' })}
 					>
 						{strings.COOKIE_CONSENT.ACCEPT}
 					</ActionButton>
-					<CancelButton onClick={onShowModal}>
-						{strings.COOKIE_CONSENT.MANAGE_PREFERENCES}
-					</CancelButton>
 				</ActionContainer>
 			</ConsentContainer>
 		</ConsentFixedWrapper>

@@ -223,7 +223,7 @@ export const IT = {
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:
 			'Usiamo cookie e tecnologie simili per molti scopi, tra cui migliorare la tua esperienza sul nostro sito e annunci pubblicitari. ',
-		MANAGE_PREFERENCES: 'Gestisci le preferenze',
+		MANAGE_PREFERENCES: 'Gestisci',
 		PREFERNCES_SAVED: 'Le tue preferenze sono state salvate.',
 		ACCEPT: 'Accetta',
 		ALLOW_ALL: 'Consenti tutti',

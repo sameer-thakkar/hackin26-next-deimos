@@ -9,6 +9,8 @@ export const TextContainer = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 	color: ${COLORS.GRAY.G2};
 	width: max-content;
+	display: flex;
+	align-items: center;
 
 	.link-container {
 		margin-top: 1.6rem;
@@ -20,7 +22,7 @@ export const TextContainer = styled.div`
 	width: auto;
 
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 		padding-right: 1.2rem;
 	}
 `;
@@ -32,27 +34,27 @@ export const PopupButtonsContainer = styled.div`
 `;
 
 export const BaseButton = styled.button`
-	padding: 1.1rem 4rem 1.3rem;
+	padding: 0.8rem 0;
 	border: none;
-	border-radius: 0.8rem;
+	border-radius: 0.4rem;
 	cursor: pointer;
 	display: block;
-	min-width: 20rem;
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+	min-width: 15.75rem;
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 
 	@media (max-width: 768px) {
-		padding: 1.2rem 1rem 0.9rem 1.9rem;
+		padding: 0.8rem 0;
 	}
 `;
 
 export const ActionButton = styled(BaseButton)`
-	background-color: ${COLORS.PURPS_LEVEL[10]};
-	color: ${COLORS.BRAND_COLORS.PURPS};
+	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	color: ${COLORS.BRAND_COLORS.WHITE};
 `;
 
 export const AllowButton = styled(BaseButton)`
-	color: ${COLORS.PURPS_LEVEL[10]};
-	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	background: ${COLORS.BRAND_COLORS.PURPS};
+	color: ${COLORS.BRAND_COLORS.WHITE};
 `;
 
 const hidden = css`
@@ -62,42 +64,47 @@ const hidden = css`
 	opacity: 0;
 `;
 
-export const CancelButton = styled.div`
+export const CancelButton = styled(BaseButton)`
 	cursor: pointer;
 	text-align: center;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
+	background: ${COLORS.BRAND_COLORS.PURPS};
+	color: ${COLORS.BRAND_COLORS.WHITE};
 
-	color: ${COLORS.TEXT.PURPS_3};
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	border: 1px solid;
+	padding: calc(0.8rem - 1px) 0;
+	color: ${COLORS.BRAND_COLORS.PURPS};
+
+	@media (max-width: 768px) {
+		padding: calc(0.8rem - 1px) 0;
+	}
 `;
 
 export const ConsentFixedWrapper = styled.div<{
 	$isHidden?: boolean;
 }>`
+	background: ${COLORS.BRAND_COLORS.WHITE};
 	position: fixed;
-	bottom: 2rem;
 	left: 0;
+	bottom: 0;
 	width: 100%;
 	z-index: 100003;
 	${({ $isHidden }) => $isHidden && hidden}
-
+	box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
+		0px -1px 2px 0px rgba(0, 0, 0, 0.08);
 	@media (max-width: 768px) {
-		border-radius: 1.2rem;
 		max-width: 100%;
-		left: 0rem;
-		bottom: 1.2rem;
 		transform: unset;
 		margin: unset;
 	}
 `;
 
 export const ConsentContainer = styled.div`
-	padding: 1.6rem;
-	background: ${COLORS.BRAND_COLORS.WHITE};
-	border-radius: 1.2rem;
+	padding: 1.6rem 2.4rem;
 
-	max-width: 62rem;
+	max-width: 120rem;
 	margin: auto;
-	width: calc(100% - 2rem);
 
 	display: grid;
 	grid-template-columns: 1fr auto;
@@ -108,11 +115,8 @@ export const ConsentContainer = styled.div`
 
 	visibility: visible;
 	opacity: 1;
-	box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
-		0px -1px 2px 0px rgba(0, 0, 0, 0.08);
 
 	@media (max-width: 768px) {
-		width: calc(100% - 3.2rem);
 		grid-template-columns: 1fr;
 		margin: auto;
 	}
@@ -125,12 +129,13 @@ export const ActionContainer = styled.div`
 	align-items: start;
 	align-content: start;
 	row-gap: 1.2rem;
+	grid-auto-flow: column;
 
 	@media (max-width: 768px) {
 		display: grid;
 		justify-content: unset;
 		row-gap: 1.2rem;
-		margin-top: 1.2rem;
+		margin-top: 1.6rem;
 		button {
 			width: 100%;
 		}

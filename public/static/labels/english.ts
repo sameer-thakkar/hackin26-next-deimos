@@ -358,7 +358,7 @@ export const EN = {
 		COOKIE_POLICY: 'Cookie policy',
 		BASIC_DESCRIPTION:
 			'We use cookies and similar technologies for many purposes, including to improve your experience on our site and for ads.',
-		MANAGE_PREFERENCES: 'Manage preferences',
+		MANAGE_PREFERENCES: 'Manage',
 		COOKIES: 'Cookies:',
 		ACCEPT: 'Okay',
 		PREFERNCES_SAVED: 'Your preferences have been saved',
