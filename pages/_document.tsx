@@ -7,10 +7,7 @@ import { ServerStyleSheet } from 'styled-components';
 
 import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
 
-import {
-	initializeNoScriptGTM,
-	newRelicPerformanceMonitoring,
-} from 'Server/initializeTrackingScripts';
+import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 
 import Conditional from 'Components/common/conditional';
 import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
@@ -33,7 +30,6 @@ import { getSEOLanguageLabel } from 'Utils/urlUtils';
 import {
 	APP_DEEP_LINKS,
 	DEVICE_TYPE,
-	NEWRELIC_RUM_CONFIG,
 	RTL_LANGUAGE_CODES,
 } from 'Constants/constants';
 
@@ -116,11 +112,6 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					{isProductionEnvironment()
-						? newRelicPerformanceMonitoring(
-								NEWRELIC_RUM_CONFIG.PRODUCTION,
-						  )
-						: null}
 					<link
 						rel='preconnect dns-prefetch'
 						href='//cdn-imgix.headout.com'
@@ -230,6 +221,14 @@ class MyDocument extends Document {
 							__html: JSON.stringify(getSchemaMetaData(pathname)),
 						}}
 					/>
+					{isProductionEnvironment() ? (
+						<Script
+							id='newRelicPerformanceMonitoring'
+							type='text/javascript'
+							strategy='beforeInteractive'
+							src={`${process.env.NEXT_PUBLIC_BASE_URL}/scripts/newrelic.js`}
+						/>
+					) : null}
 					<Script
 						id='gtm-data'
 						strategy='beforeInteractive'

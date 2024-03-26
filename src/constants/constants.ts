@@ -263,16 +263,6 @@ export const EVENTS = {
 	},
 };
 
-export const NEWRELIC_RUM_CONFIG = {
-	PRODUCTION: {
-		ACCOUNT_ID: '1433779',
-		TRUST_KEY: '1433779',
-		AGENT_ID: '1069559177',
-		LICENSE_KEY: '0d442e939c',
-		APPLICATION_ID: '1069559177',
-	},
-};
-
 export const GTM_KEY_PROD = {
 	COMMON: 'GTM-NPMNPB',
 };
