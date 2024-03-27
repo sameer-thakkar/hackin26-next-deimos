@@ -1,4 +1,6 @@
-# Next Deimos
+# Next Deimos  [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=headout_next-deimos&metric=coverage&token=7fc29bf7ec08d9bdeeedffbd0a30ded66a4b4341)](https://sonarcloud.io/summary/new_code?id=headout_next-deimos)
+
+
 
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
 
