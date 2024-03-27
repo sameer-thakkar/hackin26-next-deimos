@@ -19,13 +19,10 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import { GMap } from 'Components/common/lazyGMap';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
-import RenderOneOf from 'Components/common/renderOneOf';
-import BookNowCTALoader from 'Components/mobile/bookNowCtaLoader';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
@@ -363,7 +360,6 @@ const getBookMapCTALangMap = () => {
 };
 
 const BookNowCTA = styled.div<{
-	$isRedesigned: boolean;
 	$isDiscounted: boolean;
 }>`
 	position: fixed;
@@ -396,19 +392,6 @@ const BookNowCTA = styled.div<{
 			}
 		}
 	}
-
-	${({ $isRedesigned }) =>
-		!$isRedesigned &&
-		`
-		.book-cta {
-			box-shadow: 0 -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
-		}
-
-		.btn-wrapper {
-			flex-basis: 18.2rem;
-			flex-grow: 1;
-		}
-	`}
 
 	${getBookMapCTALangMap()}
 `;
@@ -533,8 +516,6 @@ class ProductPageElements extends ProductPageBase {
 		isSectionNavigatorInitialized: false,
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
-		isRedesignedVariant: false,
-		isLoadingRedesignedVariant: true,
 	};
 
 	componentDidMount() {
@@ -546,38 +527,18 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 
-		this.setExperienceRedesignVariant();
-
-		setTimeout(() => {
-			this.setState(state => ({
-				...state,
-				isLoadingRedesignedVariant: false,
-			}));
-		}, 150);
-
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, hsid } = this.props;
-		const { product: prevProduct, hsid: prevHsid } = prevProps;
+		const { product } = this.props;
+		const { product: prevProduct } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
-
-		if (hsid !== prevHsid && hsid !== HSID_DEFAULT_VALUE) {
-			this.setExperienceRedesignVariant();
-
-			setTimeout(() => {
-				this.setState(state => ({
-					...state,
-					isLoadingRedesignedVariant: false,
-				}));
-			}, 150);
-		}
 
 		if (product) this.initialiseSectionNavigator();
 	}
@@ -1041,8 +1002,6 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			navigatorSections,
-			isRedesignedVariant,
-			isLoadingRedesignedVariant,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1574,52 +1533,37 @@ class ProductPageElements extends ProductPageBase {
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
 					}
 				>
-					<RenderOneOf
-						positionalConditions={[
-							isLoadingRedesignedVariant,
-							!isLoadingRedesignedVariant,
-						]}
+					<BookNowCTA
+						className={`lang-${lang}`}
+						$isDiscounted={isDiscounted}
 					>
-						<BookNowCTALoader />
-						<BookNowCTA
-							className={`lang-${lang}`}
-							$isRedesigned={isRedesignedVariant}
-							$isDiscounted={isDiscounted}
-						>
-							<Conditional
-								if={
-									isRedesignedVariant &&
-									listingPrice?.bestDiscount
+						<Conditional if={listingPrice?.bestDiscount}>
+							<DiscountSliver
+								bestDiscount={listingPrice?.bestDiscount}
+							/>
+						</Conditional>
+
+						<div className='book-cta'>
+							<ProductPriceSection
+								currency={currency}
+								listingPrice={listingPrice}
+							/>
+
+							<ContentBookButton
+								handleNextStepModalClick={
+									product?.flowType ===
+										BOOKING_FLOW_TYPE.SEATMAP &&
+									(() => this.handleNextStepModalClick(true))
 								}
-							>
-								<DiscountSliver
-									bestDiscount={listingPrice?.bestDiscount}
-								/>
-							</Conditional>
-
-							<div className='book-cta'>
-								<ProductPriceSection
-									currency={currency}
-									listingPrice={listingPrice}
-									isRedesigned={isRedesignedVariant}
-								/>
-
-								<ContentBookButton
-									handleNextStepModalClick={
-										product?.flowType ===
-											BOOKING_FLOW_TYPE.SEATMAP &&
-										(() =>
-											this.handleNextStepModalClick(true))
-									}
-									setLoaderView={this.setLoaderView}
-									scrollToVariantSection={
-										this.scrollToVariantSection
-									}
-								/>
-							</div>
-						</BookNowCTA>
-					</RenderOneOf>
+								setLoaderView={this.setLoaderView}
+								scrollToVariantSection={
+									this.scrollToVariantSection
+								}
+							/>
+						</div>
+					</BookNowCTA>
 				</Conditional>
+
 				<Conditional
 					if={
 						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&

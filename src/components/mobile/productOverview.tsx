@@ -20,7 +20,6 @@ type Props = {
 	cookies?: any;
 	lang: string;
 	poiInfo?: any;
-	isRedesigned?: boolean;
 };
 
 const ProductOverview = ({

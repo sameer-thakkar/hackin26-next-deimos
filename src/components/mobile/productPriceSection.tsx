@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { formatPrice } from 'Utils/gen';
 
@@ -56,14 +55,9 @@ const FinalPriceWrapper = styled.div`
 type Props = {
 	currency?: any;
 	listingPrice?: any;
-	isRedesigned: boolean;
 };
 
-const ProductPriceSection = ({
-	currency,
-	listingPrice,
-	isRedesigned,
-}: Props) => {
+const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	if (!listingPrice) return null;
 
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
@@ -85,20 +79,11 @@ const ProductPriceSection = ({
 					<span
 						className={classNames({
 							'final-price-value': true,
-							discounted: isDiscounted && isRedesigned,
+							discounted: isDiscounted,
 						})}
 					>
 						{formatPrice(finalPrice, currency)}
 					</span>
-				</Conditional>
-
-				<Conditional if={bestDiscount >= 3 && !isRedesigned}>
-					<LSpan className='discount-percentage'>
-						{strings.formatString(
-							strings.SAVE_PERCENT,
-							bestDiscount,
-						)}
-					</LSpan>
 				</Conditional>
 			</FinalPriceWrapper>
 		</div>
