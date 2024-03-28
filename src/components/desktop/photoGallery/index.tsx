@@ -14,7 +14,6 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
-import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -132,7 +131,7 @@ const PhotoGallery = ({
 
 	return (
 		<PhotoGalleryWrapper>
-			<Modal open={showGallery}>
+			<Modal open={showGallery} onRequestClose={handleCloseGallery}>
 				<div className='gallery-modal' ref={modalRef}>
 					<TopWrapper>
 						<PhotoGalleryHeader>

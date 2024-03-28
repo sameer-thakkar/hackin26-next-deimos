@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -121,10 +121,10 @@ const Calendar = ({
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
 	const CALENDAR_CLOSE_TIME = isDesktop ? 150 : 250;
 	let calendarType: any;
-	const [node, setNode] = React.useState(null);
-	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
-	const [isCalendarClosing, setCalendarClosing] = React.useState(false);
-	const [isCalendarOpening, setCalendarOpening] = React.useState(true);
+	const [node, setNode] = useState(null);
+	const [minInventoryMap, setMinInventoryMap] = useState(null);
+	const [isCalendarClosing, setCalendarClosing] = useState(false);
+	const [isCalendarOpening, setCalendarOpening] = useState(true);
 	const hasCustomDateChange = !!onDateChange;
 	const closeCalendar = ({ isDelayed = true, isOverlayClicked = false }) => {
 		if (!hasCustomDateChange && !showTimeSlots)
@@ -146,11 +146,14 @@ const Calendar = ({
 	const handleClose = (e: any) => {
 		const { target } = e;
 		const targetClassList = [...target.classList];
+
 		if (!closeOnOverlayClicked) {
 			notify.show(strings.PLEASE_SELECT_DATE, 'error', 4000);
 			return;
 		}
+
 		if (isCalendarOpening && animateOpening) return;
+
 		// don't close if target has excluded class
 		if (
 			!excludedClassesForClosingCalendar?.some((el: any) =>
@@ -166,11 +169,11 @@ const Calendar = ({
 		}
 	};
 
-	const getNode = React.useCallback(node => {
+	const getNode = useCallback(node => {
 		if (node !== null) setNode(node);
 	}, []);
 
-	const sendCalendarOpenedEvent = React.useCallback(
+	const sendCalendarOpenedEvent = useCallback(
 		(id, type) => {
 			trackEvent({
 				eventName: 'Calendar Opened',
@@ -277,7 +280,7 @@ const Calendar = ({
 		return inventory?.listingPrice;
 	};
 
-	const computeMinInventoryMap = React.useCallback(() => {
+	const computeMinInventoryMap = useCallback(() => {
 		let { inventoryMap } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		// @ts-expect-error TS(2345): Argument of type 'Map<string, unknown>' is not ass... Remove this comment to see the full error message
@@ -528,20 +531,41 @@ const Calendar = ({
 
 	useCaptureClickOutside({ current: node }, handleClose);
 
-	React.useEffect(() => {
+	useEffect(() => {
+		const handleKeyPress = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') {
+				setCalendarClosing(true);
+				setTimeout(() => {
+					if (afterDelayOnOverlayClick) afterDelayOnOverlayClick();
+					closeCalendar({ isDelayed: false, isOverlayClicked: true });
+				}, CALENDAR_CLOSE_TIME);
+			}
+		};
+
+		if (node) {
+			window.addEventListener('keydown', handleKeyPress);
+
+			return () => {
+				window.removeEventListener('keydown', handleKeyPress);
+			};
+		}
+	}, [node]);
+
+	useEffect(() => {
 		if (minInventoryMap)
 			setTimeout(() => {
 				setCalendarOpening(false);
 			}, OVERLAY_DISABLED_TIME);
 	}, [minInventoryMap]);
-	React.useEffect(() => {
+
+	useEffect(() => {
 		if (inventoryData) {
 			computeMinInventoryMap();
 		}
 	}, [computeMinInventoryMap, inventoryData]);
 
 	// remove window scroll when mobile calendar is open
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === 'undefined' || allowPageScroll || isDesktop)
 			return;
 		const body = document.querySelector('body');
@@ -551,7 +575,7 @@ const Calendar = ({
 		};
 	}, [isDesktop]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (isDesktop && shouldScrollIntoView && node) {
 			(node as any).scrollIntoView({
 				behavior: 'smooth',
@@ -560,9 +584,9 @@ const Calendar = ({
 		}
 	}, [isDesktop, node, shouldScrollIntoView]);
 
-	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+	const [isVisibilityTracked, setTrackVisibility] = useState(false);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!isVisibilityTracked && minInventoryMap && isSvg) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_VIEWED,

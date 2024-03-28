@@ -1,6 +1,5 @@
 import React from 'react';
 import Carousel from 'nuka-carousel';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import HtmlSection from 'Components/common/htmlSection';

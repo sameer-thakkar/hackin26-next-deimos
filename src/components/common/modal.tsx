@@ -112,6 +112,7 @@ class Modal extends React.Component<Props> {
 
 	componentDidMount() {
 		this.toggleBodyOverflow(this.props.open);
+		window.addEventListener('keydown', this.handleKeyDown);
 	}
 
 	UNSAFE_componentWillReceiveProps(nextProps: any) {
@@ -120,11 +121,19 @@ class Modal extends React.Component<Props> {
 
 	componentWillUnmount() {
 		this.toggleBodyOverflow(false);
+		window.removeEventListener('keydown', this.handleKeyDown);
 	}
 
 	bodyHasOverflowHidden() {
 		return window.document.body.className.includes('overflow-hidden');
 	}
+
+	handleKeyDown = (event: KeyboardEvent) => {
+		const { open, onRequestClose } = this.props;
+		if (event.key === 'Escape' && open && onRequestClose) {
+			onRequestClose();
+		}
+	};
 
 	// Prevents scrolling background
 	toggleBodyOverflow = (isOpen: any) => {
