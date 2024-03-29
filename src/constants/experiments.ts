@@ -43,7 +43,7 @@ export const EXPERIMENT_NAMES = {
 	GUIDED_TOUR: 'DWEB Guided Tours Booking Flow Upgrade Experiment',
 	MB_FULLFILLED_BY_HEADOUT: 'Fulfilled By Headout Banner Experiment',
 	CONSENT_BANNER_EXPERIMENT: 'Consent Banner Experiment',
-	EXPERIENCE_PAGE_REDESIGN: 'Experience Page Revamp 4',
+	EXPERIENCE_PAGE_REDESIGN: 'Experience Page Revamp 5',
 	RESTRUCTURED_PAY_VIA_CARD_FIELDS: 'Card Information Autofill Experiment',
 };
 

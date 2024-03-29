@@ -9,18 +9,17 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { truncateNumber } from 'Utils/gen';
-import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ExperienceCategoryWrapper = styled.div`
+const ExperienceCategoryWrapper = styled.div<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: center;
 	gap: 1.2rem;
-	margin-top: 2.4rem;
+	margin-top: ${({ $isRedesigned }) => ($isRedesigned ? 1.2 : 2.4)}rem;
 
 	.product-category {
 		display: flex;
@@ -85,6 +84,7 @@ type Props = {
 		averageRating: number;
 		showRatings?: boolean;
 	};
+	isRedesigned?: boolean;
 	trackWidgetClick?: () => void;
 };
 
@@ -93,6 +93,7 @@ const ACCORDION_TITLE_HEIGHT = 140;
 const ExperienceCategoryRating = ({
 	primarySubCategory,
 	reviewsDetails,
+	isRedesigned,
 	trackWidgetClick,
 }: Props) => {
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
@@ -114,15 +115,8 @@ const ExperienceCategoryRating = ({
 		}
 	}, [trackWidgetClick]);
 
-	const categoryIconUrl =
-		!!primarySubCategory &&
-		getCategoryIconUrl({
-			entityId: primarySubCategory.id,
-			isCategory: false,
-		});
-
 	return (
-		<ExperienceCategoryWrapper>
+		<ExperienceCategoryWrapper $isRedesigned={isRedesigned}>
 			<Conditional if={!!primarySubCategory?.displayName}>
 				<LSpan className='product-category'>
 					{primarySubCategory?.displayName}

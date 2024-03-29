@@ -2,12 +2,14 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { getDescriptorObject } from 'Utils/productUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DescriptorsWrapper = styled.ul`
+const DescriptorsWrapper = styled.ul<{ $isRedesigned?: boolean }>`
 	overflow: scroll;
 	white-space: nowrap;
 	display: flex;
@@ -22,13 +24,21 @@ const DescriptorsWrapper = styled.ul`
 		background: none;
 		color: ${colors.GREY_DS['G3']};
 		padding: 0;
+		${({ $isRedesigned }) =>
+			$isRedesigned &&
+			css`
+				margin-top: 2.4rem;
+			`}
 	}
 `;
 
-const DescriptorItem = styled.li`
+const DescriptorItem = styled.li<{ $isRedesigned?: boolean }>`
 	display: flex;
 	align-items: center;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+
+	.descriptor-label {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
 
 	.dot-spacer {
 		width: 0.4rem;
@@ -39,11 +49,27 @@ const DescriptorItem = styled.li`
 	}
 
 	@media (min-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		.descriptor-label {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+
 		.dot-spacer {
 			margin: 0.2rem 1.2rem 0 1.2rem;
 			background: ${colors.GREY_DS['G4a']};
 		}
+
+		${({ $isRedesigned }) =>
+			$isRedesigned &&
+			css`
+				.descriptor-label {
+					color: ${colors.GREY[44]};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+				}
+
+				.dot-spacer {
+					background: ${colors.GREY[44]};
+				}
+			`}
 	}
 `;
 
@@ -52,6 +78,7 @@ type TShortDescriptorsProps = {
 		code: string;
 		name: string;
 	}[];
+	isRedesigned?: boolean;
 };
 
 const SHORT_DESCRIPTORS_CODE = [
@@ -61,16 +88,24 @@ const SHORT_DESCRIPTORS_CODE = [
 	'HOTEL_PICKUP',
 ];
 
-const ShortDescriptors = ({ descriptors }: TShortDescriptorsProps) => {
+const ShortDescriptors = ({
+	descriptors,
+	isRedesigned,
+}: TShortDescriptorsProps) => {
 	const mappedDescriptors = descriptors
 		.filter(({ code }) => SHORT_DESCRIPTORS_CODE.includes(code))
 		.map(({ code }) => getDescriptorObject(code));
 
 	return (
-		<DescriptorsWrapper className='short-descriptors'>
+		<DescriptorsWrapper
+			className='short-descriptors'
+			$isRedesigned={isRedesigned}
+		>
 			{mappedDescriptors.map((descriptor, index) => (
-				<DescriptorItem key={index}>
-					<span>{descriptor.label}</span>
+				<DescriptorItem key={index} $isRedesigned={isRedesigned}>
+					<LSpan className='descriptor-label'>
+						{descriptor.label}
+					</LSpan>
 					{index < mappedDescriptors.length - 1 && (
 						<div className='dot-spacer'></div>
 					)}
