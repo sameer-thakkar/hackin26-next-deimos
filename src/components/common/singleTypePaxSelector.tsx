@@ -37,8 +37,23 @@ const PaxWrapper = styled.div<{ isDesktop: boolean; addBottomMargin: boolean }>`
 	${({ isDesktop }) =>
 		!isDesktop &&
 		`
+		${getRemValuesForStyling({
+			'margin-bottom': 12,
+		})}
 		&:nth-child(3n){
 			margin-right:0;
+		}
+			@media (max-width: 375px) {
+				&:nth-child(3n):not(:nth-child(6n)) {
+					${getRemValuesForStyling({
+						'margin-right': 16,
+					})}
+
+				&:nth-child(2n){
+					margin-right:0;
+				}
+
+			}
 		}
 	`}
 	

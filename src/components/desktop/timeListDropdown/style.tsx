@@ -84,6 +84,35 @@ export const StyledTimeListDropdown = styled.div<{
 			box-sizing: border-box;
 			left: 0;
 
+			&::-webkit-scrollbar {
+				width: 0.4rem;
+				border-radius: 0.4rem;
+			}
+			&::-webkit-scrollbar-track {
+				background-color: ${colors.GREY.F8};
+			}
+			&::-webkit-scrollbar-thumb {
+				background-color: ${colors.GREY.E2};
+				border-radius: 5px;
+			}
+
+			padding-right: 0.8rem;
+			& > ul {
+				overflow: auto;
+				max-height: 40rem;
+				&::-webkit-scrollbar {
+					width: 0.4rem;
+					border-radius: 0.4rem;
+				}
+				&::-webkit-scrollbar-track {
+					background-color: ${colors.GREY.F8};
+				}
+				&::-webkit-scrollbar-thumb {
+					background-color: ${colors.GREY.E2};
+					border-radius: 5px;
+				}
+			}
+
 			.list-item {
 				position: relative;
 				width: 100%;
