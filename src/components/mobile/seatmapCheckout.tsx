@@ -37,6 +37,7 @@ import {
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import {
 	scrollToFirstInputError,
 	scrollToPaymentMethodsContainer,
@@ -184,7 +185,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 						hsid,
 						true,
 					);
-					this.sendCheckoutStartedEvent();
+					const shouldTrackCheckoutStartedEvent =
+						!hasRedirectedFromPaymentFlow(location);
+
+					if (shouldTrackCheckoutStartedEvent) {
+						this.sendCheckoutStartedEvent();
+					}
 				});
 			}
 		}

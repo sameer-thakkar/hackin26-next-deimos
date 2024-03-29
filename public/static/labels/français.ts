@@ -359,7 +359,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// FromPrice.jsx
 	SAVE_PERCENT: 'Économisez {0}%',
-	SAVE_UPTO_PERCENT: "Économisez jusqu'à {0} %",
+	SAVE_UPTO_PERCENT: "Jusqu'à - {0} %",
 
 	// bottomBar.jsx
 	NEXT: 'Prochaine étape',
@@ -1043,7 +1043,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CMN_LOADING: 'Chargement',
 	CMN_UNAVAILABLE: 'Indisponible',
 	FROM: 'À partir de',
-	CMN_SAVE_UPTO_PERCENT: "Économisez jusqu'à {0} %",
+	CMN_SAVE_UPTO_PERCENT: "Jusqu'à - {0} %",
 	CMN_MORE: 'Plus',
 	CMN_NOW: 'Maintenant',
 	CMN_NOTE: 'REMARQUE :',

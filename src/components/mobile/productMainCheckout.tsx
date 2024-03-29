@@ -51,6 +51,7 @@ import {
 } from 'Utils/breakupUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import {
@@ -361,7 +362,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						hsid,
 						true,
 					);
-					this.sendCheckoutStartedEvent();
+					const shouldTrackCheckoutStartedEvent =
+						!hasRedirectedFromPaymentFlow(location);
+
+					if (shouldTrackCheckoutStartedEvent) {
+						this.sendCheckoutStartedEvent();
+					}
 				});
 			}
 		}

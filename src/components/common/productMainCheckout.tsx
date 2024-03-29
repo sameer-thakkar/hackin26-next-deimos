@@ -60,6 +60,7 @@ import {
 	getGooglePayTokenizationSpecifications,
 	getPaymentGatewayCredentials,
 	getPaymentMethodInfo,
+	hasRedirectedFromPaymentFlow,
 	identifyCardProvider,
 	validateApplePayMerchant,
 } from 'Utils/paymentUtils';
@@ -207,6 +208,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			hsid,
 			host,
 			citiesMap,
+			location,
 		} = this.props as any;
 
 		const { paymentMethod } = this.state;
@@ -232,24 +234,26 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				true,
 			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
 		const analyticsFlowType = getAnalyticsFlowType(product);
-		trackPageView({
-			pageType: PAGE_TYPE.CHECKOUT,
-			[ANALYTICS_PROPERTIES.IS_GROUP]:
-				profileType === PROFILE_TYPE.PER_GROUP,
-			[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]: computeDaysTillExperience(
-				selectedDate,
-				timeZone,
-			),
-			[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
-			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: productName,
-			'Tour Group ID': bookingProductId,
-			'Experience Date Time': experienceDateTimeToUTC({
-				dateStr: selectedDate,
-				timeStr: selectedTime,
-				originalTimezone: timeZone,
-				targetTimezone: 'UTC',
-			}),
-		});
+		const shouldTrackPageView = !hasRedirectedFromPaymentFlow(location);
+
+		if (shouldTrackPageView) {
+			trackPageView({
+				pageType: PAGE_TYPE.CHECKOUT,
+				[ANALYTICS_PROPERTIES.IS_GROUP]:
+					profileType === PROFILE_TYPE.PER_GROUP,
+				[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]:
+					computeDaysTillExperience(selectedDate, timeZone),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
+				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: productName,
+				'Tour Group ID': bookingProductId,
+				'Experience Date Time': experienceDateTimeToUTC({
+					dateStr: selectedDate,
+					timeStr: selectedTime,
+					originalTimezone: timeZone,
+					targetTimezone: 'UTC',
+				}),
+			});
+		}
 
 		if (
 			!paymentMethod &&

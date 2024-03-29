@@ -242,7 +242,11 @@ const TopWrapper = styled.div<{ $isRedesigned: boolean }>`
 	grid-area: top;
 	display: flex;
 	flex-direction: column;
-	${({ $isRedesigned }) => !$isRedesigned && css `margin-top: 1.6rem;`}
+	${({ $isRedesigned }) =>
+		!$isRedesigned &&
+		css`
+			margin-top: 1.6rem;
+		`}
 `;
 
 const DetailsWrapper = styled.div`

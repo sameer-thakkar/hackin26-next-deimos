@@ -173,6 +173,7 @@ export const SelectionLayout = ({
 	booking,
 	shouldTruncateDescription = true,
 	qaMarker,
+	isMobile,
 }: {
 	description: string | [string[]];
 	children: ReactElement;
@@ -187,6 +188,7 @@ export const SelectionLayout = ({
 	shouldTruncateDescription?: boolean;
 	booking?: any;
 	qaMarker?: string;
+	isMobile: boolean;
 }) => {
 	const { push } = useRouter();
 	const isVariantEdit = editUrl.includes('date');
@@ -196,7 +198,7 @@ export const SelectionLayout = ({
 		if (!shouldTruncateDescription) return capitalizedDescription;
 		return truncateWithEllipsis({
 			text: capitalizedDescription,
-			limit: isMobileStrip ? 50 : 60,
+			limit: isMobileStrip ? 50 : isMobile ? 60 : 44,
 		});
 	};
 
@@ -380,6 +382,7 @@ export const Selection = ({
 			<Conditional if={!booking.instantCheckout}>
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
+					isMobile={isMobile}
 					description={slotDescription}
 					editRoute={slotEditRoute}
 					editUrl={slotEditUrl}
@@ -413,6 +416,7 @@ export const Selection = ({
 			>
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
+					isMobile={isMobile}
 					description={ticketDescription}
 					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}

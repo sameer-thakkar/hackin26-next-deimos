@@ -15,7 +15,7 @@ export const useSummaryCheckoutContext = ({
 	isCombo: boolean;
 	minNumberofPax: number;
 }) => {
-	const { lang, bookingStatus, pricing, booking } = useBookingContext();
+	const { lang, pricing, booking } = useBookingContext();
 
 	const hasInvalidSelections = () => {
 		return pricing?.tourIds.some((tourId: any) => {
@@ -52,7 +52,6 @@ export const useSummaryCheckoutContext = ({
 
 	return {
 		lang,
-		bookingStatus,
 		isDeactivated,
 		hasValidSelections,
 	};

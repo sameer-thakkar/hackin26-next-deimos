@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useCallback, useEffect, useState } from 'react';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -14,10 +13,8 @@ import {
 } from 'Components/common/paymentFields/interface';
 import {
 	customCheckoutStyles,
-	FieldRowWrapper,
 	FieldRowWrapperColumnLayout,
 	FieldWrapper,
-	FormElementWrapper,
 	FormElementWrapperWithCustomWidth,
 	FormWrapper,
 	InputField,
@@ -29,10 +26,8 @@ import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
-import { getSandboxID } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -41,7 +36,6 @@ import {
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
@@ -70,7 +64,6 @@ const CheckoutPaymentFields = ({
 	const [cardNumberFieldError, setCardNumberFieldError] = useState('');
 	const [expiryFieldError, setExpiryFieldError] = useState('');
 	const [cvvFieldError, setCVVFieldError] = useState('');
-	const hsid = useSelector(getSandboxID);
 
 	const { cardHolderName } = paymentCard;
 
@@ -276,251 +269,52 @@ const CheckoutPaymentFields = ({
 		}
 	}, [forceValidate, validateCardHolderName]);
 
-	const restructuredPayViaCardExperiment = useMemo(
-		() =>
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESTRUCTURED_PAY_VIA_CARD_FIELDS,
-				hsid,
-				true,
-			),
-		[hsid],
-	);
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
-
-	if (
-		restructuredPayViaCardExperiment ===
-		VARIANTS.SHOW_RESTRUCTURED_CARD_FIELD
-	) {
-		return (
-			<>
-				<FormWrapper>
-					<FormElementWrapperWithCustomWidth
-						$errored={!!cardNumberFieldError}
-						$customWidth={customFormWrapperWidth}
-					>
-						<FormElement
-							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
-							error={cardNumberFieldError}
-							noSubtitle
-							tailwind={`relative ${
-								cardNumberFieldError ? 'input-error' : ''
-							}`}
-						>
-							<FieldWrapper>
-								<InputField
-									$active={
-										activeField ===
-										CheckoutFieldType.CARD_NUMBER
-									}
-									$invalid={!!cardNumberFieldError}
-								>
-									<div
-										className={`${CheckoutFieldType.CARD_NUMBER}-frame w-full`}
-									></div>
-									<Icon
-										height={2}
-										src={getBrandIcon(brand)}
-									/>
-								</InputField>
-							</FieldWrapper>
-						</FormElement>
-					</FormElementWrapperWithCustomWidth>
-					<FieldRowWrapperColumnLayout
-						$errored={
-							!!(
-								expiryFieldError ||
-								cvvFieldError ||
-								cardHolderNameError
-							)
-						}
-					>
-						<FormElementWrapperWithCustomWidth
-							$customWidth={customFormWrapperWidth}
-						>
-							<FieldWrapper>
-								<FormElement
-									size='full'
-									title={strings.PMP_CARD_EXPIRY.title}
-									error={expiryFieldError}
-									tailwind={`relative ${
-										expiryFieldError ? 'input-error' : ''
-									}`}
-									noSubtitle
-								>
-									<InputField
-										$active={
-											activeField ===
-											CheckoutFieldType.EXPIRY_DATE
-										}
-										$invalid={!!expiryFieldError}
-									>
-										<div
-											className={`${CheckoutFieldType.EXPIRY_DATE}-frame`}
-										></div>
-									</InputField>
-								</FormElement>
-							</FieldWrapper>
-
-							<FieldWrapper>
-								<FormElement
-									size='full'
-									title={strings.PMP_CARD_CVV.title}
-									error={cvvFieldError}
-									tailwind={`relative ${
-										cvvFieldError ? 'input-error' : ''
-									}`}
-									noSubtitle
-								>
-									<InputField
-										$active={
-											activeField ===
-											CheckoutFieldType.CVV
-										}
-										$invalid={!!cvvFieldError}
-									>
-										<div
-											className={`${CheckoutFieldType.CVV}-frame`}
-										></div>
-										<Icon height={2} src={creditCVV} />
-									</InputField>
-								</FormElement>
-							</FieldWrapper>
-						</FormElementWrapperWithCustomWidth>
-						<FormElementWrapperWithCustomWidth
-							$customWidth={customFormWrapperWidth}
-						>
-							<FormElement
-								size='full'
-								title={strings.PMP_HOLDER_NAME.title}
-								error={cardHolderNameError}
-								noSubtitle
-								tailwind={`relative ${
-									cardHolderNameError ? 'input-error' : ''
-								}`}
-							>
-								<FieldWrapper>
-									<Input
-										size='full'
-										id='credit-card-name'
-										handleChange={onCardHolderNameChange}
-										value={cardHolderName}
-										placeholder={cardHolderName}
-										handleBlur={validateCardHolderName}
-										autoComplete='cc-name'
-										noSubtitle
-										data-clarity-mask='True'
-										tailwind={`fs-block ${
-											cardHolderNameError
-												? 'border-rhapsody'
-												: ''
-										}`}
-									/>
-								</FieldWrapper>
-							</FormElement>
-						</FormElementWrapperWithCustomWidth>
-					</FieldRowWrapperColumnLayout>
-
-					<SecurityTextWrapper>
-						<Text
-							className={'block'}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-							color={colors.GREY['44']}
-						>
-							{strings.PMPCMN_CARD_SECURE_TEXT}
-						</Text>
-					</SecurityTextWrapper>
-				</FormWrapper>
-
-				<div>
-					<Image
-						fit='contain'
-						style={{ width: 250 }}
-						tailwind='mt-2'
-						src={getImgixUrl({
-							url: SECURITY_COMPLIANCE_SVG,
-							height: 16,
-							quality: 70,
-						})}
-						alt={strings.PBTI_DESC_1}
-					/>
-				</div>
-			</>
-		);
-	}
 
 	return (
 		<>
 			<FormWrapper>
-				<FormElementWrapper $errored={!!cardHolderNameError}>
+				<FormElementWrapperWithCustomWidth
+					$errored={!!cardNumberFieldError}
+					$customWidth={customFormWrapperWidth}
+				>
 					<FormElement
 						size='full'
-						title={strings.PMP_HOLDER_NAME.title}
-						error={cardHolderNameError}
+						title={strings.PMP_CARD_NUMBER.title}
+						error={cardNumberFieldError}
 						noSubtitle
 						tailwind={`relative ${
-							cardHolderNameError ? 'input-error' : ''
+							cardNumberFieldError ? 'input-error' : ''
 						}`}
 					>
-						<FieldWrapper $halfWidth={!isMobile}>
-							<Input
-								size='full'
-								id='credit-card-name'
-								handleChange={onCardHolderNameChange}
-								value={cardHolderName}
-								placeholder={cardHolderName}
-								handleBlur={validateCardHolderName}
-								autoComplete='cc-name'
-								noSubtitle
-								data-clarity-mask='True'
-								tailwind={`fs-block ${
-									cardHolderNameError ? 'border-rhapsody' : ''
-								}`}
-							/>
+						<FieldWrapper>
+							<InputField
+								$active={
+									activeField ===
+									CheckoutFieldType.CARD_NUMBER
+								}
+								$invalid={!!cardNumberFieldError}
+							>
+								<div
+									className={`${CheckoutFieldType.CARD_NUMBER}-frame w-full`}
+								></div>
+								<Icon height={2} src={getBrandIcon(brand)} />
+							</InputField>
 						</FieldWrapper>
 					</FormElement>
-				</FormElementWrapper>
-
-				<FieldRowWrapper
+				</FormElementWrapperWithCustomWidth>
+				<FieldRowWrapperColumnLayout
 					$errored={
 						!!(
-							cardNumberFieldError ||
 							expiryFieldError ||
-							cvvFieldError
+							cvvFieldError ||
+							cardHolderNameError
 						)
 					}
 				>
-					<FormElementWrapper $halfWidth={!isMobile}>
-						<FormElement
-							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
-							error={cardNumberFieldError}
-							noSubtitle
-							tailwind={`relative ${
-								cardNumberFieldError ? 'input-error' : ''
-							}`}
-						>
-							<FieldWrapper>
-								<InputField
-									$active={
-										activeField ===
-										CheckoutFieldType.CARD_NUMBER
-									}
-									$invalid={!!cardNumberFieldError}
-								>
-									<div
-										className={`${CheckoutFieldType.CARD_NUMBER}-frame`}
-									></div>
-									<Icon
-										height={2}
-										src={getBrandIcon(brand)}
-									/>
-								</InputField>
-							</FieldWrapper>
-						</FormElement>
-					</FormElementWrapper>
-
-					<FormElementWrapper $halfWidth={!isMobile}>
+					<FormElementWrapperWithCustomWidth
+						$customWidth={customFormWrapperWidth}
+					>
 						<FieldWrapper>
 							<FormElement
 								size='full'
@@ -568,8 +362,40 @@ const CheckoutPaymentFields = ({
 								</InputField>
 							</FormElement>
 						</FieldWrapper>
-					</FormElementWrapper>
-				</FieldRowWrapper>
+					</FormElementWrapperWithCustomWidth>
+					<FormElementWrapperWithCustomWidth
+						$customWidth={customFormWrapperWidth}
+					>
+						<FormElement
+							size='full'
+							title={strings.PMP_HOLDER_NAME.title}
+							error={cardHolderNameError}
+							noSubtitle
+							tailwind={`relative ${
+								cardHolderNameError ? 'input-error' : ''
+							}`}
+						>
+							<FieldWrapper>
+								<Input
+									size='full'
+									id='credit-card-name'
+									handleChange={onCardHolderNameChange}
+									value={cardHolderName}
+									placeholder={cardHolderName}
+									handleBlur={validateCardHolderName}
+									autoComplete='cc-name'
+									noSubtitle
+									data-clarity-mask='True'
+									tailwind={`fs-block ${
+										cardHolderNameError
+											? 'border-rhapsody'
+											: ''
+									}`}
+								/>
+							</FieldWrapper>
+						</FormElement>
+					</FormElementWrapperWithCustomWidth>
+				</FieldRowWrapperColumnLayout>
 
 				<SecurityTextWrapper>
 					<Text

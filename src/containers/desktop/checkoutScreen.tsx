@@ -92,6 +92,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getPaymentGatewayCredentials,
 	getPaymentMethodInfo,
+	hasRedirectedFromPaymentFlow,
 } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
@@ -521,7 +522,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						hsid,
 						true,
 					);
-					this.sendCheckoutStartedEvent();
+
+					const shouldTrackCheckoutStartedEvent =
+						!hasRedirectedFromPaymentFlow(location);
+
+					if (shouldTrackCheckoutStartedEvent) {
+						this.sendCheckoutStartedEvent();
+					}
 				});
 			}
 		}
@@ -1138,7 +1145,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<CheckoutBookButton
 						lang={lang}
 						className='product-checkout-button'
-						bookingStatus={this.getBookingStatus()}
 						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonLockStatus={this.getBookButtonLockStatus()}
 						bookButtonText={getBookButtonText()}

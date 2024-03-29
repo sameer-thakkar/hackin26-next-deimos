@@ -131,7 +131,7 @@ export const Summary = ({
 	livePricingSupported?: string;
 	clickToActionLoadingState?: boolean;
 }) => {
-	const { lang, bookingStatus, isDeactivated, hasValidSelections } =
+	const { lang, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
 			isCombo,
 			minNumberofPax,
@@ -216,7 +216,6 @@ export const Summary = ({
 			<ColumnLayoutWithGap>
 				<CheckoutBookButton
 					lang={lang}
-					bookingStatus={bookingStatus}
 					className='product-checkout-button'
 					onBookNowClick={onBookNowClick}
 					bookButtonLockStatus={bookButtonLockStatus}

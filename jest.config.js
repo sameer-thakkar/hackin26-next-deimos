@@ -1,7 +1,10 @@
 // more node_modules could be part of this
-const esModules = ['@headout/aer', 'dateformat', '@headout/fresh-aer'].join(
-	'|',
-);
+const esModules = [
+	'@headout/aer',
+	'dateformat',
+	'@headout/fresh-aer',
+	'preact',
+].join('|');
 const { pathsToModuleNameMapper } = require('ts-jest');
 const { compilerOptions } = require('./tsconfig');
 

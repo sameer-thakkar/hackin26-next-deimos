@@ -16,6 +16,7 @@ import {
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PAYMENT_METHOD_ICONS,
+	QUERY_PARAM,
 	SENTRY_TAGS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -23,7 +24,12 @@ import { strings } from 'Constants/strings';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
-import { getApiBaseUrl } from './urlUtils';
+import {
+	getApiBaseUrl,
+	getQueryFromURLByName,
+	getRedirectResultFromUrl,
+	getSecureIdFromUrl,
+} from './urlUtils';
 
 export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType } = bookingRequest;
@@ -365,4 +371,18 @@ export const enableCheckoutTokenization = (bookingRequest: any) => {
 		// @ts-expect-error TS(2304): Cannot find name 'Frames'
 		Frames?.enableSubmitForm();
 	}
+};
+
+export const hasRedirectedFromPaymentFlow = (location: any) => {
+	const secureId = getSecureIdFromUrl(location);
+	const redirectResult = getRedirectResultFromUrl(location);
+	const ckoSessionId = getQueryFromURLByName(
+		location,
+		QUERY_PARAM.CKO_SESSION_ID,
+	);
+
+	const hasAdyenRedirectParams = !!secureId && !!redirectResult;
+	const hasCheckoutRedirectParams = !!secureId && !!ckoSessionId;
+
+	return hasAdyenRedirectParams || hasCheckoutRedirectParams;
 };

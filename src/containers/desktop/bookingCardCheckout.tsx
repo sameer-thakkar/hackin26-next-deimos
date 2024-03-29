@@ -1802,7 +1802,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	renderCheckoutBookButton = () => {
 		const {
 			lang,
-			bookingStatus,
 			onBookNowClick,
 			bookButtonLockStatus,
 			bookButtonText,
@@ -1847,7 +1846,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				<CheckoutBookButton
 					lang={lang}
 					className='product-checkout-button'
-					bookingStatus={bookingStatus}
 					onBookNowClick={onBookNowClick}
 					bookButtonLockStatus={bookButtonLockStatus}
 					bookButtonText={bookButtonText}
