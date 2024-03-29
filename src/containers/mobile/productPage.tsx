@@ -281,7 +281,6 @@ const OverlayBodyContainer = styled.div`
 	flex: 1;
 	overflow: hidden;
 	overflow-y: scroll;
-	padding-top: 5em;
 `;
 
 const OverlayFooterContainer = styled.div`
@@ -724,6 +723,7 @@ class ProductPageElements extends ProductPageBase {
 					showSortOption={true}
 					sortType={strings.MOST_RELEVANT}
 					product={product}
+					currentLanguage={this.props.lang}
 				/>
 			</ReviewOverlayWrapper>
 		);

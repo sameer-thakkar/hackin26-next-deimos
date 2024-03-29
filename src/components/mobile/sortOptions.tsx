@@ -17,7 +17,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SortContainer = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2.4rem;
 	cursor: pointer;
 	position: relative;
 `;
@@ -26,6 +26,10 @@ const SortTitleContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+
+	.sort-option-label {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+	}
 
 	.sort-option-btn {
 		display: flex;
@@ -143,7 +147,7 @@ const SortOptions = ({
 					});
 				}}
 			>
-				<span>{strings.SORT_BY}:</span>
+				<span className='sort-option-label'>{strings.SORT_BY}:</span>
 				<span className='sort-option-btn'>
 					{sortOptionSelected}
 					<Chevron orientation='down' />

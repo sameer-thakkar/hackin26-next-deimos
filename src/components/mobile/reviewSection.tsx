@@ -69,6 +69,10 @@ const RatingsGraph = styled.div`
 	padding-bottom: 1.6rem;
 `;
 
+const Divider = styled.div`
+	border-bottom: 1px dashed ${colors.GREY_DS['G6']};
+`;
+
 type Props = {
 	userReviews?: any;
 	averageRating?: number;
@@ -322,9 +326,9 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						lang={currentLanguage}
 						tgid={id}
 					/>
-				</Conditional>
 
-				{reviewSectionComps}
+					<Divider />
+				</Conditional>
 
 				<Conditional if={showSortOption}>
 					<SortOptions
@@ -336,6 +340,8 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						closeDrawerHandler={this.closeDrawerHandler}
 					/>
 				</Conditional>
+
+				{reviewSectionComps}
 
 				<Conditional if={showCount < this.getShowAllReviewsCount()}>
 					{collapsed ? (

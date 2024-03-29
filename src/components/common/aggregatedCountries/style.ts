@@ -7,9 +7,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const LangHeights = css`
 	&.lang-it,
-	&.lang-es,
-	&.lang-nl {
+	&.lang-pt,
+	&.lang-es {
 		height: 7.2rem;
+	}
+
+	&.lang-nl {
+		height: 9.2rem;
 	}
 `;
 
