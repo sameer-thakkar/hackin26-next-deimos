@@ -2012,10 +2012,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.38.15":
-  version "1.38.15"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.38.15/ab29a5fadf1923369ccd7d098baebb40e3e49bb6#ab29a5fadf1923369ccd7d098baebb40e3e49bb6"
-  integrity sha512-nqmmT9vSJrGc/A5D/pt4mC64zM9a7BlbtfR13qsE2FNYlYKFxJ8BefJBYeM5DTc8AOIi2xutUmnfrSwGrGIO6A==
+"@headout/aqua@1.39.1":
+  version "1.39.1"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.39.1/31a72f9535823abbb22ddfb69774466f0b65b2ae#31a72f9535823abbb22ddfb69774466f0b65b2ae"
+  integrity sha512-GjZaMlVEWzJylWllVPtv6Dc6m6vBA2hLqV0Hrobojym8rUAWlA/99Uy9r/wVaY2ob08Z2TmKb+cMkU90WSWXwA==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
@@ -3960,6 +3960,13 @@
   version "4.5.6"
   resolved "https://registry.yarnpkg.com/@types/lodash.isequal/-/lodash.isequal-4.5.6.tgz#ff42a1b8e20caa59a97e446a77dc57db923bc02b"
   integrity sha512-Ww4UGSe3DmtvLLJm2F16hDwEQSv7U0Rr8SujLUA2wHI2D2dm8kPu6Et+/y303LfjTIwSBKXB/YTUcAKpem/XEg==
+  dependencies:
+    "@types/lodash" "*"
+
+"@types/lodash.mergewith@^4.6.9":
+  version "4.6.9"
+  resolved "https://registry.yarnpkg.com/@types/lodash.mergewith/-/lodash.mergewith-4.6.9.tgz#7093028a36de3cae4495d03b9d92c351cab1f8bf"
+  integrity sha512-fgkoCAOF47K7sxrQ7Mlud2TH023itugZs2bUg8h/KzT+BnZNrR2jAOmaokbLunHNnobXVWOezAeNn/lZqwxkcw==
   dependencies:
     "@types/lodash" "*"
 
@@ -11950,6 +11957,11 @@ lodash.merge@^4.6.2:
   version "4.6.2"
   resolved "https://registry.yarnpkg.com/lodash.merge/-/lodash.merge-4.6.2.tgz#558aa53b43b661e1925a0afdfa36a9a1085fe57a"
   integrity sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==
+
+lodash.mergewith@^4.6.2:
+  version "4.6.2"
+  resolved "https://registry.yarnpkg.com/lodash.mergewith/-/lodash.mergewith-4.6.2.tgz#617121f89ac55f59047c7aec1ccd6654c6590f55"
+  integrity sha512-GK3g5RPZWTRSeLSpgP8Xhra+pnjBC56q9FZYe1d5RN3TJ35dbkGy3YqBSMbyCrlbi+CM9Z3Jk5yTL7RCsqboyQ==
 
 lodash.set@^4.3.2:
   version "4.3.2"

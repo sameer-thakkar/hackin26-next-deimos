@@ -8,7 +8,7 @@ import withCookies from 'HOC/withCookies';
 
 import PageLoader from 'Components/common/pageLoader';
 
-import { getUser } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getUser } from 'Utils/stateUtils';
 
 import { fetchUserDetails } from 'Thunks/user';
 
@@ -22,6 +22,7 @@ type BookingsPageComponentProps = {
 	onMountDispatch?: (...args: any[]) => any;
 	user?: any;
 	cookies?: any;
+	languageCode: string;
 };
 
 const BookingsPageWrapper = styled.div`
@@ -38,14 +39,15 @@ class BookingsPageComponent extends React.Component<BookingsPageComponentProps> 
 		}
 	}
 	render() {
-		const { user } = this.props;
+		const { user, languageCode } = this.props;
 		if (!user) {
 			return <PageLoader />;
 		}
 
 		return (
 			<BookingsPageWrapper>
-				<MyBookingsScreen />
+				{/* @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'. */}
+				<MyBookingsScreen language={languageCode} />
 			</BookingsPageWrapper>
 		);
 	}
@@ -54,6 +56,7 @@ class BookingsPageComponent extends React.Component<BookingsPageComponentProps> 
 const mapStateToProps = (state: any) => {
 	return {
 		user: getUser(state),
+		languageCode: getCurrentLanguageCode(state),
 	};
 };
 

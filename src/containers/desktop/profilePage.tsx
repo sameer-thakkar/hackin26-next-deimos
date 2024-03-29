@@ -21,6 +21,7 @@ import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import {
 	getCurrenciesMap,
 	getCurrentCityCode,
+	getCurrentLanguageCode,
 	getHost,
 	getProductIdListFromState,
 	getResetPassword,
@@ -118,6 +119,7 @@ type ProfilePageElementsProps = {
 	cookies?: any;
 	resetPassword?: any;
 	params?: any;
+	languageCode: string;
 };
 
 class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
@@ -146,11 +148,13 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			currenciesMap,
 			resetPassword,
 			onResetAffiliatePassword,
+			languageCode,
 		} = this.props;
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
 			case PROFILE_PAGE_TAB.BOOKING: {
-				return <MyBookingsScreen />;
+				// @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
+				return <MyBookingsScreen language={languageCode} />;
 			}
 			case PROFILE_PAGE_TAB.CREDITS: {
 				return <CreditsSection />;
@@ -176,7 +180,8 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 				);
 			}
 			default:
-				return <MyBookingsScreen />;
+				// @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
+				return <MyBookingsScreen language={languageCode} />;
 		}
 	};
 
@@ -253,11 +258,7 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		return (
 			<div className='profile-page-desktop-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<ProfileContentWrapper className='profile-content-wrapper'>
-					<div>
-						<div className=''>{this.getMiddleContentSection()}</div>
-					</div>
-				</ProfileContentWrapper>
+				<div className=''>{this.getMiddleContentSection()}</div>
 				<WishlistModal />
 			</div>
 		);
@@ -283,6 +284,7 @@ const mapStateToProps = (state: any) => {
 		currentCityCode,
 		currenciesMap,
 		recommendedProductIds,
+		languageCode: getCurrentLanguageCode(state),
 	};
 };
 
