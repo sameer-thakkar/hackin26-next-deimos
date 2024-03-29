@@ -148,25 +148,29 @@ const VoucherBody = ({
 	};
 
 	return (
-		<VoucherContainer>
-			<VoucherLogoContainer>
+		<VoucherContainer data-testid='qaid-voucher-container'>
+			<VoucherLogoContainer data-testid='qaid-voucher-logo-container'>
 				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
-				<Logo clickUrl={'/'} />
+				<Logo clickUrl={'/'} data-testid='qaid-headout-logo' />
 			</VoucherLogoContainer>
 
 			<Conditional if={isDummy}>
-				<CalloutBanner type={CalloutBannerTypes.isDummy} />
+				<CalloutBanner
+					type={CalloutBannerTypes.isDummy}
+					data-testid='qaid-callout-banner'
+				/>
 			</Conditional>
 
 			<Conditional if={multiplePage}>
-				<PageIndicator>
+				<PageIndicator data-testid='qaid-page-indicator'>
 					<Image
 						width={12}
 						height={14}
 						alt='Ticket Icon'
 						src='https://cdn-imgix-open.headout.com/voucher/ticketIcon.svg'
+						data-testid='qaid-ticket-icon'
 					/>
-					<p className='page-count'>
+					<p className='page-count' data-testid='qaid-page-count'>
 						{strings.formatString(
 							strings.VOUCHER.TICKET_PAX_COUNT,
 							currentPage ?? 1,
@@ -175,29 +179,34 @@ const VoucherBody = ({
 					</p>
 				</PageIndicator>
 			</Conditional>
-			<VoucherHeaderContainer>
+			<VoucherHeaderContainer data-testid='qaid-voucher-header-container'>
 				<div>
-					<LH3>
+					<LH3 data-testid='qaid-disney-booking-id'>
 						{isDisneyVoucher
 							? `${metaData.disneyBookingId}`
 							: `${strings.VOUCHER.BOOKING_ID} ${bookingID}`}
 					</LH3>
-					<h2>{tourGroupHeadingDisplay}</h2>
-					<p className='tour-name'>{tourName}</p>
+					<h2 data-testid='qaid-tour-group-heading'>
+						{tourGroupHeadingDisplay}
+					</h2>
+					<p className='tour-name' data-testid='qaid-tour-name'>
+						{tourName}
+					</p>
 				</div>
 
 				<Conditional if={vendorImage}>
-					<VendorImage>
+					<VendorImage data-testid='qaid-vendor-image'>
 						<Image
 							width='100%'
 							height='100%'
 							alt='tmp'
 							src={vendorImage}
+							data-testid='qaid-image'
 						/>
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-			<VoucherTicketContainer>
+			<VoucherTicketContainer data-testid='qaid-voucher-ticket-container'>
 				<Conditional
 					if={
 						calloutVisibilityOverride !==
@@ -208,10 +217,18 @@ const VoucherBody = ({
 				</Conditional>
 
 				<Conditional if={!hideAttachments}>
-					<div className='voucher-ticket-header'>
-						<LH2>{getVoucherTicketHeading()}</LH2>
+					<div
+						className='voucher-ticket-header'
+						data-testid='qaid-voucher-ticket-header'
+					>
+						<LH2 data-testid='qaid-voucher-ticket-heading'>
+							{getVoucherTicketHeading()}
+						</LH2>
 						<Conditional if={multipleTickets}>
-							<LP className='ticket-subheading'>
+							<LP
+								className='ticket-subheading'
+								data-testid='qaid-ticket-subheading'
+							>
 								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
 							</LP>
 						</Conditional>
@@ -219,7 +236,10 @@ const VoucherBody = ({
 						<Conditional
 							if={ticketType.pdf?.length >= 1 && !multipleTickets}
 						>
-							<LP className='ticket-subheading'>
+							<LP
+								className='ticket-subheading'
+								data-testid='qaid-ticket-subheading'
+							>
 								{tourType === ETourType.AIRPORT_TRANSFER
 									? strings.VOUCHER
 											.ACCESS_DRIVER_AND_RIDE_DETAILS
@@ -231,11 +251,17 @@ const VoucherBody = ({
 				</Conditional>
 
 				<Conditional if={escortedEntry}>
-					<CalloutBanner type={CalloutBannerTypes.isEscortedEntry} />
+					<CalloutBanner
+						type={CalloutBannerTypes.isEscortedEntry}
+						data-testid='qaid-callout-banner'
+					/>
 				</Conditional>
 
 				<Conditional if={exchangeForTicket}>
-					<CalloutBanner type={CalloutBannerTypes.isTicketExchange} />
+					<CalloutBanner
+						type={CalloutBannerTypes.isTicketExchange}
+						data-testid='qaid-callout-banner'
+					/>
 				</Conditional>
 
 				<Conditional if={slotSubmissionLink}>
@@ -244,6 +270,7 @@ const VoucherBody = ({
 						availableSlotsLink={availableSlotsLink}
 						bookingAdvanceHour={bookingAdvanceHour}
 						slotSubmissionLink={slotSubmissionLink}
+						data-testid='qaid-callout-banner'
 					/>
 				</Conditional>
 
@@ -258,8 +285,10 @@ const VoucherBody = ({
 					<hr />
 				</Conditional>
 			</VoucherTicketContainer>
-			<VoucherPaxDetails>
-				<LH2>{strings.VOUCHER.BOOKING_DETAILS}</LH2>
+			<VoucherPaxDetails data-testid='qaid-voucher-pax-details'>
+				<LH2 data-testid='qaid-booking-details-heading'>
+					{strings.VOUCHER.BOOKING_DETAILS}
+				</LH2>
 				<VoucherGridDetails
 					customerName={customerName}
 					pickupLocation={pickupLocation}
@@ -312,13 +341,20 @@ const VoucherBody = ({
 					<VoucherFooterSection
 						onClick={() => setIsFooterOpen(prev => !prev)}
 						open
+						data-testid='qaid-voucher-footer-section'
 					>
-						<summary className='flex-row'>
-							<LH1>{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}</LH1>
+						<summary
+							className='flex-row'
+							data-testid='qaid-summary'
+						>
+							<LH1 data-testid='qaid-important-instructions-heading'>
+								{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
+							</LH1>
 							<div
 								className={`arrow-icon ${
 									isFooterOpen ? 'rotate' : ''
 								}`}
+								data-testid='qaid-arrow-icon'
 							>
 								<svg
 									width='16'
@@ -335,7 +371,10 @@ const VoucherBody = ({
 								</svg>
 							</div>
 						</summary>
-						<div className='redemption-instruction'>
+						<div
+							className='redemption-instruction'
+							data-testid='qaid-redemption-instruction'
+						>
 							<RedemptionInstruction
 								data={extraInformationHtml}
 							/>
@@ -347,13 +386,13 @@ const VoucherBody = ({
 			<Conditional if={cancellationPolicy}>
 				<div>
 					<hr />
-					<VoucherCancellationPolicy>
+					<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
 						<LH3>{strings.VOUCHER.CANCELLATION_POLICY}</LH3>
 						<p>{cancellationPolicy}</p>
 					</VoucherCancellationPolicy>
 				</div>
 			</Conditional>
-			<VoucherHelpSection>
+			<VoucherHelpSection data-testid='qaid-voucher-help-section'>
 				<hr />
 				<LH3>{strings.VOUCHER.NEED_HELP}</LH3>
 				<LP className='help-section-paragraph'>
@@ -364,6 +403,7 @@ const VoucherBody = ({
 						href={`${getBaseUrl()}/help/`}
 						target='_blank'
 						rel='noreferrer'
+						data-testid='qaid-help-page-link'
 					>
 						{`${getBaseUrl()}/help`}
 					</a>
