@@ -15,11 +15,26 @@ import { formatPrice } from 'Utils/gen';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const PriceContainer = styled.div`
+const PriceWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: end;
+`;
+
+const FinalPriceContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	column-gap: 0.4rem;
+`;
+
+const OriginalPriceContainer = styled.div`
+	margin-top: 0.8rem;
+
+	p {
+		text-decoration: line-through;
+	}
 `;
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
@@ -138,8 +153,8 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 				</ContainerItem>
 
 				<ContainerItem width='1/4' tailwind='ml-3 justify-end relative'>
-					<Container direction='col' justify='center' align='end'>
-						<PriceContainer>
+					<PriceWrapper>
+						<FinalPriceContainer>
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 								className='block'
@@ -151,21 +166,20 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 							>
 								{formatPrice(totalPrice, currency)}
 							</Text>
-						</PriceContainer>
+						</FinalPriceContainer>
 
 						<Conditional if={hasDiscount}>
-							<ContainerItem tailwind='mt-1'>
+							<OriginalPriceContainer>
 								<Text
 									color={colors.GREY_DS.G4}
-									tailwind='line-through'
 									typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 									className='block'
 								>
 									{formatPrice(totalOrignalPrice, currency)}
 								</Text>
-							</ContainerItem>
+							</OriginalPriceContainer>
 						</Conditional>
-					</Container>
+					</PriceWrapper>
 				</ContainerItem>
 			</Container>
 		);
