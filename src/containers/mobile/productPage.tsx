@@ -54,6 +54,7 @@ import {
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
+	checkIfMultiVariantComboProduct,
 	getAddressAsString,
 	getCancellationPolicyContent,
 	getCashbackAmount,
@@ -63,7 +64,6 @@ import {
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isMultiVariantComboProduct,
 	shouldShowEntitiesInBreadcrumbs,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -520,7 +520,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
 		const { location, product } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			if (isMultiVariantComboProduct(product)) {
+			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
@@ -1155,7 +1155,9 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						<Conditional if={isMultiVariantComboProduct(product)}>
+						<Conditional
+							if={checkIfMultiVariantComboProduct(product)}
+						>
 							<VariantListHeading
 								// @ts-expect-error TS(2769): No overload matches this call.
 								ref={this.variantSection}

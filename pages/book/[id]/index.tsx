@@ -45,12 +45,12 @@ import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import {
+	checkIfMultiVariantComboProduct,
 	getAvailableVariants,
 	getProductMetaDescription,
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
-	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
@@ -398,8 +398,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		 * Calendar Data Fetch.
 		 */
 		let variantId = Number(variantFromUrl);
-		const isMultiVariant = isMultiVariantComboProduct(product);
-		if (!isMultiVariant && hasComboVariants(product)) {
+		const isMultiVariantComboProduct =
+			checkIfMultiVariantComboProduct(product);
+		if (!isMultiVariantComboProduct && hasComboVariants(product)) {
 			variantId = getAvailableVariants(product)?.[0]?.id;
 		}
 
@@ -605,7 +606,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	let errorMessageToShow = null;
 	pricing = getPricing(store.getState(), id);
 	const booking = getBooking(store.getState(), id);
-	const isMultiVariant = isMultiVariantComboProduct(product);
+	const isMultiVariantComboProduct = checkIfMultiVariantComboProduct(product);
 	const onVariantChange = ({ id, variantId }: any) =>
 		store.dispatch(
 			setBookingVariantId({ id, variantId: Number(variantId) }, false),
@@ -645,7 +646,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	let variantId = variantFromUrl;
 	// Auto-select Variant in case of single variant product
-	if (!isMultiVariant && hasComboVariants(product)) {
+	if (!isMultiVariantComboProduct && hasComboVariants(product)) {
 		variantId = getAvailableVariants(product)?.[0]?.id;
 		onVariantChange({ id, variantId });
 	}
@@ -725,7 +726,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		onVariantChange({ id, variantId: selectedVariantId });
 	}
 
-	if (isMultiVariant && !hasValidVariant(pricing, variantId)) {
+	if (isMultiVariantComboProduct && !hasValidVariant(pricing, variantId)) {
 		const { id } = product;
 		const productPageQuery = '?variantId=UNSELECTED';
 		return {

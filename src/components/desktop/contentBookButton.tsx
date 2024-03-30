@@ -17,9 +17,9 @@ import {
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import {
+	checkIfMultiVariantComboProduct,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -78,16 +78,18 @@ const ContentBookButton = ({
 			Boolean(listingPrice) && sortedInventoryDates?.length;
 	}
 
-	const isMultiVariant = isMultiVariantComboProduct(product);
+	const isMultiVariantComboProduct = checkIfMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
 
 	const isPrivateAirportTransferFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	const onClick = () => {
-		const isMultiVariant = isMultiVariantComboProduct(product);
 		let flowType;
-		if (!(isMultiVariant && !selectedVariantId) && !inventoryData) {
+		if (
+			!(isMultiVariantComboProduct && !selectedVariantId) &&
+			!inventoryData
+		) {
 			setIsButtonLoading(true);
 			setIsButtonWaitingForInventory(true);
 			return;
@@ -97,14 +99,18 @@ const ContentBookButton = ({
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
-		if (!isMultiVariant)
+		if (!isMultiVariantComboProduct)
 			trackEvent({
 				eventName: 'Check Availability Clicked',
 				'Experience Date': selectedDate,
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
 			});
-		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
+		if (
+			isMultiVariantComboProduct &&
+			!selectedVariantId &&
+			scrollToVariantSection
+		) {
 			scrollToVariantSection();
 		} else {
 			goToNextStage();
@@ -117,7 +123,7 @@ const ContentBookButton = ({
 				return strings.CBB_BOOK_NOW;
 			case !isProductAvailable:
 				return strings.CMN_UNAVAILABLE;
-			case isMultiVariant && !selectedVariantId:
+			case isMultiVariantComboProduct && !selectedVariantId:
 				return strings.SELECT_TICKET;
 			default:
 				return strings.CBB_CHECK_AVAIL;
@@ -128,8 +134,9 @@ const ContentBookButton = ({
 		if (inventoryData) {
 			const isRouteToBookingFlow =
 				(selectedDate ||
-					(isMultiVariant && selectedVariantId) ||
-					(!isMultiVariant && hasComboVariants(product)) ||
+					(isMultiVariantComboProduct && selectedVariantId) ||
+					(!isMultiVariantComboProduct &&
+						hasComboVariants(product)) ||
 					isOpenDated ||
 					isPrivateAirportTransferFlow) &&
 				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&

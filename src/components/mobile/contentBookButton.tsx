@@ -11,9 +11,9 @@ import {
 } from 'Utils/analytics';
 import { getRoutingInfo, isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import {
+	checkIfMultiVariantComboProduct,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -60,7 +60,7 @@ const ContentBookButtonElements = ({
 
 	const handleCTAClick = () => {
 		let flowType;
-		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		const isMultiVariantCombo = checkIfMultiVariantComboProduct(product);
 		if (!(isMultiVariantCombo && !selectedVariantId) && !inventoryData) {
 			setLoading(true);
 			return;
@@ -133,7 +133,7 @@ const ContentBookButtonElements = ({
 	};
 
 	const getCtaText = () => {
-		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		const isMultiVariantCombo = checkIfMultiVariantComboProduct(product);
 		const isOpenDated = isTourGroupOpenDated(product);
 
 		switch (true) {

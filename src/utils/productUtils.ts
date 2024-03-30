@@ -1009,7 +1009,7 @@ export const hasComboVariantsInPricing = (pricing: any) =>
 		(variant: any) => variant?.tours?.length > 1,
 	);
 
-export const isMultiVariantComboProduct = (product: any) =>
+export const checkIfMultiVariantComboProduct = (product: any) =>
 	hasMultipleAvailableVariants(product) && hasComboVariants(product);
 
 export const getProductIdFromLocation = (location: any) => location?.query?.id;

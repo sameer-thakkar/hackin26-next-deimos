@@ -27,6 +27,10 @@ const FinalPriceContainer = styled.div`
 	justify-content: center;
 	align-items: center;
 	column-gap: 0.4rem;
+
+	p {
+		color: ${colors.GREY_DS.G2};
+	}
 `;
 
 const OriginalPriceContainer = styled.div`

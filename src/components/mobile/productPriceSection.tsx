@@ -26,7 +26,6 @@ const FinalPriceWrapper = styled.div`
   font-family: ${fonts.HALYARD.DISPLAY};
   font-weight: 500;
   margin-top: 1px;
-  font-family: 500;
   display: flex;
   align-items: center;
 

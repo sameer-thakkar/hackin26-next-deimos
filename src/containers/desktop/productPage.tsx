@@ -43,6 +43,7 @@ import {
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
+	checkIfMultiVariantComboProduct,
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
 	getCancellationPolicyContent,
@@ -53,7 +54,6 @@ import {
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isMultiVariantComboProduct,
 	shouldShowEntitiesInBreadcrumbs,
 	shouldUseSuffixWithHypen,
 } from 'Utils/productUtils';
@@ -353,7 +353,7 @@ class ProductPageElements extends ProductPageBase {
 			this.preCalculate();
 		}
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			if (isMultiVariantComboProduct(product)) {
+			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
@@ -510,7 +510,7 @@ class ProductPageElements extends ProductPageBase {
 		const { product, inventoryData } = this.props;
 		const { id } = product;
 		const variantSectionNode = this.variantSection.current;
-		if (isMultiVariantComboProduct(product) && inventoryData)
+		if (checkIfMultiVariantComboProduct(product) && inventoryData)
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
@@ -981,7 +981,9 @@ class ProductPageElements extends ProductPageBase {
 									</div>
 								</Conditional>
 								<Conditional
-									if={isMultiVariantComboProduct(product)}
+									if={checkIfMultiVariantComboProduct(
+										product,
+									)}
 								>
 									<div
 										ref={this.variantSection}
