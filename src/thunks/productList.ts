@@ -1,3 +1,5 @@
+import queryParser from 'query-string';
+
 import { notify } from 'Components/common/notify';
 
 import { checkLastVisitedInDays } from 'Utils/dateUtils';
@@ -19,6 +21,7 @@ import {
 	addQueryParamToString,
 	getApiCDNBaseUrl,
 } from 'Utils/urlUtils';
+import { isNumber } from 'Utils/validationUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -32,6 +35,8 @@ import { TPersonaProductListThunkParam } from 'ReduxTypes/persona';
 
 import {
 	GLOBAL_CITY_CODE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE_RECENTLY_VIEWED,
 } from 'Constants/constants';
@@ -155,11 +160,31 @@ export const fetchProductListByCategoryId =
 		const subCategoryFilterParam = subCategoryIds.length
 			? `&subCategoryIds=${subCategoryIds.join(', ')}`
 			: '';
+		let parsedQueryParams = queryParser.parse(params);
+
+		if (
+			parsedQueryParams[QUERY_PARAM.LIMIT] &&
+			!isNumber(parsedQueryParams[QUERY_PARAM.LIMIT] as string)
+		) {
+			parsedQueryParams[QUERY_PARAM.LIMIT] =
+				NEXT_NEW_PRODUCTS_PAGINATION.toString();
+		}
+
+		if (
+			parsedQueryParams[QUERY_PARAM.OFFSET] &&
+			!isNumber(parsedQueryParams[QUERY_PARAM.OFFSET] as string)
+		) {
+			parsedQueryParams[QUERY_PARAM.OFFSET] = '0';
+		}
+
+		const parsedQueryParamsString =
+			queryParser.stringify(parsedQueryParams);
+
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${subCategoryFilterParam}`;
+			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${subCategoryFilterParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
@@ -216,11 +241,32 @@ export const fetchProductListBySubCategoryId =
 		const useSeatMap = `&use-seatmap-prices=1`;
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
+
+		let parsedQueryParams = queryParser.parse(params);
+
+		if (
+			parsedQueryParams[QUERY_PARAM.LIMIT] &&
+			!isNumber(parsedQueryParams[QUERY_PARAM.LIMIT] as string)
+		) {
+			parsedQueryParams[QUERY_PARAM.LIMIT] =
+				NEXT_NEW_PRODUCTS_PAGINATION.toString();
+		}
+
+		if (
+			parsedQueryParams[QUERY_PARAM.OFFSET] &&
+			!isNumber(parsedQueryParams[QUERY_PARAM.OFFSET] as string)
+		) {
+			parsedQueryParams[QUERY_PARAM.OFFSET] = '0';
+		}
+
+		const parsedQueryParamsString =
+			queryParser.stringify(parsedQueryParams);
+
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
+			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (!params.includes('subCategoryId')) {

@@ -39,6 +39,7 @@ import {
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
@@ -62,6 +63,7 @@ import {
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
+	QUERY_PARAM,
 	TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -159,9 +161,12 @@ CategoryPage.getInitialProps = async ({
 	if (!cityCode) {
 		return renderError(res, 404);
 	}
+	const sanitizedQueryParams: Record<string, string> =
+		getSanitizedQueryParams(query, [QUERY_PARAM.LIMIT, QUERY_PARAM.OFFSET]);
+
 	const pageSortingParams = getStringifiedQueryFromObject({
 		categoryId: id,
-		...addFilterAndSortingKeys(query),
+		...addFilterAndSortingKeys(sanitizedQueryParams),
 	});
 	const isCityNoIndex = isCityCodeNotGlobal(cityCode)
 		? getCitiesMap(store.getState())?.[cityCode]?.noIndex

@@ -35,6 +35,7 @@ import {
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
@@ -45,7 +46,6 @@ import { fetchCollections } from 'Thunks/collections';
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import type { TCollection } from 'ReduxTypes/collection';
 
 import {
 	DEVICE_TYPE,
@@ -54,6 +54,7 @@ import {
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
+	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -150,9 +151,12 @@ SubCategoryPage.getInitialProps = async ({
 	if (!cityCode) {
 		return renderError(res, 404);
 	}
+	const sanitizedQueryParams: Record<string, string> =
+		getSanitizedQueryParams(query, [QUERY_PARAM.LIMIT, QUERY_PARAM.OFFSET]);
+
 	const pageSortingParams = getStringifiedQueryFromObject({
 		subCategoryId: id,
-		...addFilterAndSortingKeys(query),
+		...addFilterAndSortingKeys(sanitizedQueryParams),
 	});
 	const isCityNoIndex =
 		cityCode && cityCode !== GLOBAL_CITY_CODE

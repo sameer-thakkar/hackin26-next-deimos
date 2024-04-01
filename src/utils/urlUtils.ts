@@ -773,3 +773,21 @@ export const hasUrlSortingParams = (pageSortingParams: string) => {
 		queryObject.has(SORT_FILTER_KEYS[1])
 	);
 };
+
+export const getSanitizedQueryParams = (
+	queryParams: Record<string, any>,
+	allowedKeys: string[],
+) => {
+	let newQueryObj = {};
+
+	Object.keys(queryParams).forEach(key => {
+		if (allowedKeys.includes(key)) {
+			newQueryObj = {
+				...newQueryObj,
+				[key]: queryParams[key],
+			};
+		}
+	});
+
+	return newQueryObj;
+};

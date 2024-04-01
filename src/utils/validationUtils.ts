@@ -344,3 +344,7 @@ export const validateAllSelections = ({ booking, pricing }: any) => {
 		return isDateValid && isTimeValid;
 	}
 };
+
+export const isNumber = (value: string) => {
+	return !isNaN(Number(value));
+};

@@ -14,6 +14,7 @@ import {
 	keepKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
+import { isNumber } from 'Utils/validationUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -212,7 +213,11 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		getConstantQueryParamKeys(),
 	);
 
-	const { limit = cardsToLoad, offset: pageOffset = 0 } = query;
+	let { limit, offset: pageOffset = 0 } = query;
+
+	if (!isNumber(limit)) {
+		limit = cardsToLoad;
+	}
 
 	useEffect(() => {
 		INITIAL_LIMIT_PAGINATION = limit;
