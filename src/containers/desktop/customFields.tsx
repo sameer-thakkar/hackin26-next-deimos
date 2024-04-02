@@ -27,13 +27,11 @@ import {
 } from 'Utils/analytics';
 import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
-	getComboSelectedTourVendorId,
 	getCommonTourUserFields,
 	getGuestList,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
 	getPriceProfile,
-	getSelectedInventory,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
@@ -394,29 +392,14 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	getFieldHTML = (field: any, index: any, customerIndex: any) => {
-		const {
-			forceValidate,
-			booking,
-			onSetUserDetails,
-			userGeoLocation,
-			pricing,
-		} = this.props;
+		const { forceValidate, booking, onSetUserDetails, userGeoLocation } =
+			this.props;
 		const { userCountryCode } = userGeoLocation;
-		let userFields: any, vendorId: string;
-
+		let userFields: any;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
-			const tourId = userFields?.[0]?.[0]?.tourId;
-
-			vendorId = getComboSelectedTourVendorId({
-				booking,
-				tourId,
-				pricing,
-			});
 		} else {
 			userFields = booking?.userFields;
-			const inventory = getSelectedInventory(pricing, booking) ?? {};
-			vendorId = inventory.vendorId;
 		}
 
 		const { id } = booking;
@@ -429,6 +412,7 @@ class CustomFields extends React.Component<any, any> {
 			errorMessage,
 			required,
 			value,
+			description,
 		} = field || {};
 
 		// Do not render custom fields on checkout page for combo flow
@@ -438,8 +422,8 @@ class CustomFields extends React.Component<any, any> {
 		let customID;
 		let subText =
 			customerIndex === 0
-				? getUserFieldSubText({ name, userCountryCode })
-				: '';
+				? getUserFieldSubText({ name, userCountryCode, description })
+				: description ?? '';
 
 		if (displayNameLabel) {
 			customID = `${displayNameLabel
@@ -489,7 +473,7 @@ class CustomFields extends React.Component<any, any> {
 			}
 
 			return inputValue?.length < 1 && required && forceValidate
-				? `${displayName} is missing`
+				? strings.ERROR_IS_REQUIRED
 				: null;
 		};
 
@@ -631,18 +615,10 @@ class CustomFields extends React.Component<any, any> {
 				</PhoneInputWrapper>
 			);
 		} else if (dataType === 'ENUM') {
-			const values = field?.tourUserCustomFieldEnumValues;
+			const values = field?.userFieldOptions;
 			let selectedIndex = null;
 
-			const formattedValues = values?.filter((valueObject: any) => {
-				if (
-					vendorId &&
-					valueObject.vendorId &&
-					valueObject.vendorId !== vendorId
-				) {
-					return null;
-				}
-
+			const formattedValues = values?.map((valueObject: any) => {
 				const rawValue = valueObject;
 				rawValue.label = rawValue.value;
 
@@ -650,14 +626,19 @@ class CustomFields extends React.Component<any, any> {
 			});
 
 			for (let i = 0; i < formattedValues?.length; i++) {
-				if (formattedValues[i].value === value) {
+				if (
+					formattedValues[i].enFallbackValue === value ||
+					formattedValues[i].value === value
+				) {
 					selectedIndex = i;
 					break;
 				}
 			}
 
 			const dropDownChangeHandler = (optionObject: any) => {
-				const selectedValue = optionObject.value;
+				// Preference to enFallbackValue not the translated string i.e value which is rendered
+				const selectedValue =
+					optionObject.enFallbackValue || optionObject.value;
 				trackCheckoutFieldAdded({
 					fieldName: displayNameLabel,
 					fieldValue: selectedValue,

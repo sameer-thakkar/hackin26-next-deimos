@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { mockAPICall, renderWithUtil } from 'Tests/helper';
+import { mockAPICall, renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
@@ -18,7 +18,7 @@ describe('mWeb >> BottomBar', () => {
 			},
 		});
 
-		renderWithUtil(
+		renderWithEnv(
 			<BottomBar
 				id='9379'
 				show={true}
@@ -40,9 +40,9 @@ describe('mWeb >> BottomBar', () => {
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
 		expect(screen.getByText('Mon, Sep 25, 9:30 AM')).toBeInTheDocument();
 		const nextCTA = screen.getByText('Next');
-
-		await userEvent.click(nextCTA);
-
-		expect(onNextClickHandler).toBeCalledWith(true);
+		await act(async () => {
+			await userEvent.click(nextCTA);
+			expect(onNextClickHandler).toBeCalledWith(true);
+		});
 	});
 });

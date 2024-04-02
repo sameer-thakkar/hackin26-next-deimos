@@ -460,10 +460,6 @@ export const getPriceFetchingStatus = (state: any, productId: any) => {
 	return state?.pricingStore?.status?.isFetching?.[productId];
 };
 
-export const getOriginalPricingObject = (state: any, productId: any) => {
-	return state?.pricingStore?.byProductIdCopy?.[String(productId)];
-};
-
 export const getCurrentCityTimeZone = (state: any) => {
 	const currentCity = state?.city?.currentCityCode;
 	return state?.city?.citiesMap?.[currentCity]?.timeZone;

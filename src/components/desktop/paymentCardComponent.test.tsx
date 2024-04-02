@@ -1,20 +1,19 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as store from 'store';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
 import PaymentCardComponent from './paymentCardComponent';
 
-jest.mock('@adyen/adyen-web', () => {});
 jest.mock('store');
 
 describe('PaymentCardComponent', () => {
 	it('should render the component successfully', async () => {
 		(store as any).get.mockReturnValue(null);
 
-		const { container } = renderWithUtil(<PaymentCardComponent />, {
+		const { container } = renderWithEnv(<PaymentCardComponent />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
@@ -85,7 +84,7 @@ describe('PaymentCardComponent', () => {
 	it('should render the error state of the form', async () => {
 		(store as any).get.mockReturnValue(null);
 
-		const { container } = renderWithUtil(<PaymentCardComponent />, {
+		const { container } = renderWithEnv(<PaymentCardComponent />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

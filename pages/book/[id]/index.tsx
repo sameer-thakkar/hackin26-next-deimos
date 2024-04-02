@@ -86,7 +86,10 @@ import {
 	TTourIdRequestTypes,
 } from 'Thunks/checkoutMetadata';
 import { fetchCities } from 'Thunks/city';
-import { fetchPricingForRange } from 'Thunks/pricing';
+import {
+	fetchAndSetCustomFieldsToPricingStore,
+	fetchPricingForRange,
+} from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
@@ -459,6 +462,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		await Promise.all([
 			...calendarAPIFetchPromises,
 			...airportTransferForTourCitiesPromise,
+			fetchAndSetCustomFieldsToPricingStore({
+				id,
+				state: store.getState(),
+				dispatch: store.dispatch,
+			}),
 			store.dispatch(
 				fetchPricingForRange({
 					productId: id,

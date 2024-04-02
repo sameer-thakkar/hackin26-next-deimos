@@ -1,12 +1,10 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { mockAPICall, renderWithUtil } from 'Tests/helper';
+import { mockAPICall, renderWithEnv } from 'Tests/helper';
 
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
 import ComboSelectPage from './comboSelectScreen';
-
-jest.mock('@adyen/adyen-web', () => {});
 
 describe('select screen >> Combos', () => {
 	it('should render the component successfully with live inventory modal', async () => {
@@ -19,7 +17,7 @@ describe('select screen >> Combos', () => {
 			},
 		});
 
-		renderWithUtil(<ComboSelectPage startingStep={1} />, {
+		renderWithEnv(<ComboSelectPage startingStep={1} />, {
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
 				query: {

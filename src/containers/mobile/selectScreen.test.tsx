@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
@@ -13,7 +13,7 @@ jest.mock('Components/mobile/mbSelectScreen', () => ({
 
 describe('mWeb >> Select', () => {
 	it('should render the component successfully with live inventory modal', async () => {
-		renderWithUtil(<SelectPage />, {
+		renderWithEnv(<SelectPage />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

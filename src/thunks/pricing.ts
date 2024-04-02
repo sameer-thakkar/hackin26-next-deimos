@@ -1,4 +1,7 @@
+import type { RootStateOrAny } from 'react-redux';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cookies from 'nookies';
+import type { Dispatch } from 'redux';
 
 import { notify } from 'Components/common/notify';
 
@@ -18,6 +21,7 @@ import {
 	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getCurrentCurrency,
+	getCurrentLanguageCode,
 	getProduct,
 	getProductVariants,
 } from 'Utils/stateUtils';
@@ -25,6 +29,7 @@ import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import {
 	receivePricingForRange,
+	recieveUserFields,
 	requestPricingForRange,
 } from 'Actions/pricing';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -156,3 +161,38 @@ export const fetchPricingForRange =
 				notify.showNetworkError(err);
 			});
 	};
+
+export const fetchAndSetCustomFieldsToPricingStore = async ({
+	state,
+	dispatch,
+	id,
+}: {
+	state: RootStateOrAny;
+	id: string;
+	dispatch: Dispatch<any>;
+}) => {
+	try {
+		const hostName = getApiCDNBaseUrl({
+			state,
+		});
+		const language = getCurrentLanguageCode(state) || 'en';
+		const languageParam = getApiLanguageParameter(language);
+		const url = `${hostName}/api/v1/user-field/tour-group/${id}?${languageParam}`;
+		const response = await fetch(url);
+		const userFields = await response.json();
+
+		dispatch(
+			recieveUserFields({
+				productId: id,
+				userFields,
+			}),
+		);
+	} catch (e) {
+		sendLogToSentry('user-field-tour-group api exception', {
+			extra: {
+				id,
+				error: e,
+			},
+		});
+	}
+};

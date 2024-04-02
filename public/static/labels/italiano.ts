@@ -625,6 +625,7 @@ export const IT = {
 	CPCF_LAST_NAME: { displayname: 'Cognome', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Si prega di inserire un valore valido.', // text input
+	ERROR_IS_REQUIRED: 'Questo campo è obbligatorio',
 	CPUD_CARD_ERROR_NAME:
 		'Si prega di inserire un nome valido per il titolare della carta.',
 	CPUD_CARD_ERROR_NUMBER: 'Inserisci un numero di carta valido.',

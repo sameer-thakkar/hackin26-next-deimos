@@ -25,7 +25,7 @@ import {
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
-import { formatPrice, isWhatsAppUser } from 'Utils/gen';
+import { formatPrice, isNonEmptyObject, isWhatsAppUser } from 'Utils/gen';
 import {
 	getAvailableInventory,
 	getClientCurrency,
@@ -67,6 +67,7 @@ import { strings } from 'Constants/strings';
 
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
+import { formatUserFields } from './userFieldUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
 	const { selectionMap, groupSize } = booking;
@@ -123,7 +124,11 @@ export const getUserFieldErrorMessage = ({ name }: any) => {
 /**
  * @returns {string} the error message for that user field
  */
-export const getUserFieldSubText = ({ name, userCountryCode }: any) => {
+export const getUserFieldSubText = ({
+	name,
+	userCountryCode,
+	description,
+}: any) => {
 	switch (name) {
 		case FIELD_NAME.NAME:
 			return strings.CPUD_NAME_HELPER_TEXT;
@@ -134,7 +139,7 @@ export const getUserFieldSubText = ({ name, userCountryCode }: any) => {
 				? strings.PHONE_HELPER_TEXT.WHATSAPP
 				: strings.PHONE_HELPER_TEXT.DEFAULT;
 		default:
-			return '';
+			return description ?? '';
 	}
 };
 
@@ -664,6 +669,7 @@ export const getAMCustomerUser = ({ booking }: any) => {
 		const singleUserFields = [];
 		user.forEach((field: any) => {
 			if (!field) return;
+			// vendorId has been mutated in bookingStore as per selection so validate the vendor if in future we want to pass that to bookingAPIObject
 			const fieldObj = {
 				tourUserFieldId: field?.id,
 				tourUserFieldType: field?.name,
@@ -696,6 +702,7 @@ export const getTourUserDetails = ({ booking, tourId }: any) => {
 		const singleUserFields = [];
 		user.forEach((field: any) => {
 			if (!field) return;
+			// vendorId has been mutated in bookingStore as per selection so validate the vendor if in future we want to pass that to bookingAPIObject
 			const fieldObj = {
 				tourUserFieldId: field?.id,
 				tourUserFieldType: field?.name,
@@ -1389,17 +1396,39 @@ export const getFreshUserFieldsArray = ({
 	selectionMap,
 	groupSize,
 }: any) => {
-	const tours = pricing?.tours;
-	const tour =
-		tours.find((tour: any) => tour.id === Number(tourId)) || tours[0];
+	const isCombo = isComboVariant(pricing, booking?.selectedVariantId);
+	const vendorId = isCombo
+		? getComboSelectedTourVendorId({
+				booking,
+				tourId: Number(tourId),
+				pricing,
+		  })
+		: (getSelectedInventory(pricing, booking) ?? {}).vendorId;
+
+	const { vendorLevelUserFields = {}, defaultUserFields } =
+		pricing?.userFields?.[booking?.selectedVariantId]?.[tourId] ?? {};
+
+	const vendorLevelFields =
+		vendorLevelUserFields[vendorId] ?? defaultUserFields;
+
+	const unFormattedUserFields = isNonEmptyObject(vendorLevelUserFields)
+		? vendorLevelFields
+		: defaultUserFields;
+
+	if (!unFormattedUserFields) {
+		return null;
+	}
+
+	const userFields = formatUserFields(unFormattedUserFields, vendorId);
+
 	const customerCount = getCustomerCount({
 		selectionMap,
 		groupSize,
 	});
-	const userFields = tour.userFields;
+
 	const primaryCustomerFields: any[] = [];
 	const allCustomerFields: any[] = [];
-	const priceProfile = isComboVariant(pricing, booking?.selectedVariantId)
+	const priceProfile = isCombo
 		? getTourPriceProfile(pricing, booking, tourId)
 		: getPriceProfile(pricing, booking);
 	const guestList = getGuestList({ priceProfile, selectionMap, groupSize });
@@ -1426,6 +1455,7 @@ export const getFreshUserFieldsArray = ({
 	}
 
 	let userFieldsArray = [];
+
 	[primaryCustomerFields[1], primaryCustomerFields[2]] = [
 		primaryCustomerFields[2],
 		primaryCustomerFields[1],
@@ -1456,8 +1486,18 @@ export const getUserFieldsArray = ({
 		});
 	}
 
+	const isCombo = isComboVariant(pricing, booking?.selectedVariantId);
+	const vendorId = isCombo
+		? getComboSelectedTourVendorId({
+				booking,
+				tourId: Number(tourId),
+				pricing,
+		  })
+		: (getSelectedInventory(pricing, booking) ?? {}).vendorId;
+	const oldVendorId = oldUserFields?.[0]?.[0]?.vendorId;
 	const oldTourId = oldUserFields?.[0]?.[0]?.tourId;
-	if (Number(oldTourId) !== Number(tourId)) {
+
+	if (Number(oldTourId) !== Number(tourId) || oldVendorId !== vendorId) {
 		return getFreshUserFieldsArray({
 			pricing,
 			booking,
@@ -1485,7 +1525,7 @@ export const getUserFieldsArray = ({
 				selectionMap,
 				groupSize,
 			});
-			newUserFields = tempUserFields.slice(1);
+			newUserFields = tempUserFields?.slice(1);
 			newUserFields.unshift(oldUserFields?.[0]);
 			return newUserFields;
 		}
@@ -1498,7 +1538,7 @@ export const getUserFieldsArray = ({
 			selectionMap,
 			groupSize,
 		});
-		const endOfOldUserFields = tempUserFields.slice(oldUserFields.length);
+		const endOfOldUserFields = tempUserFields?.slice(oldUserFields.length);
 		newUserFields = [].concat(oldUserFields);
 		newUserFields = newUserFields.concat(endOfOldUserFields);
 		return newUserFields;
@@ -1788,10 +1828,10 @@ export const getComboSelectedTourVendorId = ({
 	pricing,
 }: {
 	booking: any;
-	tourId: string;
+	tourId: number;
 	pricing: any;
 }) => {
-	const { selectedDate: date, selectedTime: time } =
+	const { selectedTourDate: date, selectedTourTime: time } =
 		getTourSelectionState(booking, tourId) ?? {};
 
 	const inventory =

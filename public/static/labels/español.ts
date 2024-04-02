@@ -685,6 +685,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPCF_LAST_NAME: { displayname: 'Apellido(s)', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Por favor, introduce un valor válido', // text input
+	ERROR_IS_REQUIRED: 'Este campo es obligatorio',
 	CPUD_CARD_ERROR_NAME: 'Por favor, introduce un nombre válido del titular',
 	CPUD_CARD_ERROR_NUMBER: 'Por favor, introduce un número de tarjeta válido',
 	CPUD_CARD_ERROR_MONTH: 'Mes inválido',

@@ -136,14 +136,6 @@ export const setBookingSlot = ({
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
 
-export const setBookingUserFields = ({ id, tourId, time, pricing }: any) => ({
-	id: String(id),
-	tourId,
-	time,
-	pricing,
-	type: ActionTypes.SET_BOOKING_USER_FIELDS,
-});
-
 export const setTourSlot = ({ id, tourId, time, pricing }: any) => ({
 	id: String(id),
 	tourId,
@@ -490,4 +482,22 @@ export const setAirportTransfersBookingQuoteId = ({ id, quoteId }: any) => ({
 	id: String(id),
 	quoteId,
 	type: ActionTypes.SET_AIRPORT_TRANSFERS_BOOKING_QUOTE_ID,
+});
+
+export const setBookingUserFields = ({
+	id,
+	tourId,
+	pricing,
+	time,
+}: {
+	id: string;
+	tourId: string;
+	time: string;
+	pricing: Record<string, any>;
+}) => ({
+	id: String(id),
+	tourId,
+	pricing,
+	time,
+	type: ActionTypes.SET_BOOKING_USER_FIELDS,
 });

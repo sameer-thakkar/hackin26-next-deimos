@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import * as store from 'store';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { comboBookingAndPricing } from 'Constants/mocks/comboSelect';
 
@@ -12,7 +12,7 @@ describe('Select >> ComboUrgencyBanner', () => {
 	(store as any).get.mockReturnValue(null);
 
 	it('should render the component successfully with availability > 20', () => {
-		renderWithUtil(<ComboUrgencyBanner tourId='48335' />, {
+		renderWithEnv(<ComboUrgencyBanner tourId='48335' />, {
 			initialState: comboBookingAndPricing,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
@@ -30,7 +30,7 @@ describe('Select >> ComboUrgencyBanner', () => {
 	});
 
 	it('should render the component successfully with availability > 1', () => {
-		renderWithUtil(<ComboUrgencyBanner tourId='29059' />, {
+		renderWithEnv(<ComboUrgencyBanner tourId='29059' />, {
 			initialState: comboBookingAndPricing,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

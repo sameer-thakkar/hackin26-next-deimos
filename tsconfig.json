@@ -25,7 +25,8 @@
 			"Actions/*": ["src/actions/*"],
 			"Reducers/*": ["src/reducers/*"],
 			"ReduxTypes/*": ["src/reduxTypes/*"],
-			"Tests/*": ["tests/*"]
+			"Tests/*": ["tests/*"],
+			"Models/*": ["src/models/*"]
 		},
 		"skipLibCheck": true,
 		"strict": true,

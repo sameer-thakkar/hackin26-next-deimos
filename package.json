@@ -144,6 +144,7 @@
 		"@testing-library/dom": "^9.0.1",
 		"@testing-library/jest-dom": "^5.16.5",
 		"@testing-library/react": "12.1.2",
+		"@testing-library/react-hooks": "^8.0.1",
 		"@testing-library/user-event": "^14.4.3",
 		"@types/dateformat": "^5.0.0",
 		"@types/google.maps": "^3.54.0",

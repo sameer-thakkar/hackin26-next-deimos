@@ -674,6 +674,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPCF_LAST_NAME: { displayname: 'Nom de famille', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Veuillez saisir une valeur valide ', // text input
+	ERROR_IS_REQUIRED: 'Ce champ est obligatoire',
 	CPUD_CARD_ERROR_NAME: 'Veuillez saisir un nom de titulaire de carte valide',
 	CPUD_CARD_ERROR_NUMBER: 'Veuillez entrer un numéro de carte valide',
 	CPUD_CARD_ERROR_MONTH: 'Mois non valide',

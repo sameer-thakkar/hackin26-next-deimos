@@ -1,7 +1,7 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as store from 'store';
-import { mockAPICall, renderWithUtil } from 'Tests/helper';
+import { mockAPICall, renderWithEnv } from 'Tests/helper';
 
 import { COOKIE } from 'Constants/constants';
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
@@ -28,7 +28,7 @@ jest.mock('nookies', () => ({
 describe('Desktop >> SelectScreen', () => {
 	(store as any).get.mockReturnValue(null);
 	it('should successfully render the component', () => {
-		renderWithUtil(<SelectPage />, {
+		renderWithEnv(<SelectPage />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
@@ -73,7 +73,7 @@ describe('Desktop >> SelectScreen', () => {
 			},
 		});
 
-		renderWithUtil(<SelectPage />, {
+		renderWithEnv(<SelectPage />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

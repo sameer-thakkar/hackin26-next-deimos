@@ -649,6 +649,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPCF_LAST_NAME: { displayname: 'Achternaam', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Vul a.u.b. een geldige waarde in', // text input
+	ERROR_IS_REQUIRED: 'Dit veld moet ingevuld zijn',
 	CPUD_CARD_ERROR_NAME: 'Vul a.u.b. een geldige naam van de kaarthouder in',
 	CPUD_CARD_ERROR_NUMBER: 'Vul a.u.b. een geldig kaartnummer in',
 	CPUD_CARD_ERROR_MONTH: 'Ongeldige maand',

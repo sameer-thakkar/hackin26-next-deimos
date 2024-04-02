@@ -1,8 +1,10 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import { Provider } from 'react-redux';
+import { Provider, RootStateOrAny } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import type { UrlObject } from 'next-router-mock/dist/MemoryRouter';
 import { render as rtlRender } from '@testing-library/react';
+// We need up upgrade the @testing-library/react to get hooks functionality in the same package but the support is only for React > 17
+import { renderHook as rtlRenderHook } from '@testing-library/react-hooks';
 
 import { configureStore } from 'Store/configureStore';
 
@@ -10,10 +12,10 @@ export { mockAPICall } from './mockServer';
 
 jest.mock('next/router', () => require('next-router-mock'));
 
-export function renderWithUtil(
+export function renderWithEnv(
 	ui: ReactElement,
 	options: {
-		initialState?: Record<string, any>;
+		initialState?: RootStateOrAny;
 		store?: ReturnType<typeof configureStore>;
 		initialRoute?: string | UrlObject;
 	} = {},
@@ -34,4 +36,37 @@ export function renderWithUtil(
 	);
 
 	return { store, ...rtlRender(ui, { wrapper: Wrapper, ...renderOptions }) };
+}
+
+export function renderHookWithEnv<S>(
+	hook: (param: S) => any,
+	param: S,
+	options: {
+		initialState?: RootStateOrAny;
+		store?: ReturnType<typeof configureStore>;
+		initialRoute?: string | UrlObject;
+	} = {},
+) {
+	const {
+		initialState = {},
+		store = configureStore(initialState),
+		initialRoute = null,
+		...renderOptions
+	} = options;
+
+	if (initialRoute) {
+		mockRouter.push(initialRoute);
+	}
+
+	const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
+		<Provider store={store}>{children}</Provider>
+	);
+
+	return {
+		store,
+		...rtlRenderHook(() => hook(param), {
+			wrapper: Wrapper,
+			...renderOptions,
+		}),
+	};
 }

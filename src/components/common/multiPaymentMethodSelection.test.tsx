@@ -6,8 +6,6 @@ import { supportedPaymentMethods } from 'Constants/mocks/booking';
 
 import MultiPaymentMethodSelection from './multiPaymentMethodSelection';
 
-jest.mock('@adyen/adyen-web', () => {});
-
 const renderCardDetails = () => <div>Card Input fields</div>;
 
 const Wrapper = ({ setFieldValue }: { setFieldValue: () => void }) => {

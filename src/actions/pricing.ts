@@ -1,3 +1,5 @@
+import type { customUserFieldType } from 'Models/customField';
+
 import { ActionTypes } from 'Actions/actions';
 
 export const pricingActions = {
@@ -42,10 +44,16 @@ export const receivePricingForRange = ({
 	},
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const resetPricingStore = ({ id }) => ({
-	type: ActionTypes.RESET_PRICING,
+export const recieveUserFields = ({
+	productId,
+	userFields,
+}: {
+	productId: string;
+	userFields: customUserFieldType[];
+}) => ({
+	type: ActionTypes.RECIEVE_USER_FIELDS,
 	payload: {
-		productId: id,
+		productId,
+		userFields,
 	},
 });

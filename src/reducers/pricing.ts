@@ -1,57 +1,13 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+import type { customUserFieldType } from 'Models/customField';
 
 import { concatenateUniqueAvailabilities } from 'Utils/pricingUtils';
 
 import { ActionTypes } from 'Actions/actions';
 import { pricingActions } from 'Actions/pricing';
 
-import { FIELD_NAME, PRICE_RANGE_DELIMETER } from 'Constants/constants';
-
-/**
- *  Takes in userFields array and returns new userFields after
- *	formatting each field object present in the userFields.
- *  @param userFields
- *  @returns userFields
- */
-
-const formatUserFields = (userFields: any) =>
-	userFields.map((field: any) => {
-		const fieldStruct = {
-			id: field.id,
-			// regex, errorMessage
-			errorMessage: field.type.errorMessage,
-			// required, tourId
-			required: field.required,
-			tourId: field.tourId,
-			// Other
-			maxLength: field.type.maxLength,
-			maxValue: field.type.maxValue,
-			minLength: field.type.minLength,
-			minValue: field.type.minValue,
-			// Default Value
-			value: '',
-			// level: ALL_CUSTOMER, PRIMARY_CUSTOMER
-			level: field.level,
-			name: field.type.name,
-			// ENUM values
-			tourUserCustomFieldEnumValues:
-				field.tourUserCustomField?.tourUserCustomFieldEnumValues,
-		};
-
-		// displayName, dataType
-		if (field.type.name === FIELD_NAME.CUSTOM) {
-			(fieldStruct as any).displayName = field.tourUserCustomField?.name;
-			(fieldStruct as any).dataType = field.tourUserCustomField?.type;
-			(fieldStruct as any).customFieldType = (
-				fieldStruct as any
-			).dataType;
-		} else {
-			(fieldStruct as any).displayName = field.type.displayName;
-			(fieldStruct as any).dataType = field.type.dataType;
-		}
-		return fieldStruct;
-	});
+import { PRICE_RANGE_DELIMETER } from 'Constants/constants';
 
 // Sorting the timeslots by time, assuming that the startTime values are all in a standard 'HH:MM:SS' format
 const createInventoryMapByDateTour = (inventoryMapByDate: any) => {
@@ -125,6 +81,7 @@ const createPricingFromJson = (
 	variants: any,
 	currency: any,
 	currentAvailabilities = [],
+	userFields: customUserFieldType[],
 ) => {
 	if (!variants?.length) {
 		return null;
@@ -150,12 +107,13 @@ const createPricingFromJson = (
 		tours = variants.map(({ tours }) => tours[0]);
 	}
 	tours = tours.map((tour: any) => {
-		const { userFields: unformattedUserFields, ...otherTourProps } = tour;
+		//TODO: Removes userfield from tour level - This can be removed post v6-product API has been deprecated.
+		const { userFields: _unformattedUserFields, ...otherTourProps } = tour;
 		return {
-			userFields: formatUserFields(unformattedUserFields),
 			...otherTourProps,
 		};
 	});
+
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const tourIds = tours.map(({ id }) => id);
 	let inventoryMapList = accumulatedAvailabilities;
@@ -192,11 +150,11 @@ const createPricingFromJson = (
 		...pricingJson,
 		currency,
 		availabilities: accumulatedAvailabilities,
+		userFields,
 	};
 };
 
-// @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
-export const pricingStore = (state = {}, action) => {
+export const pricingStore = (state: any = {}, action: any) => {
 	switch (action.type) {
 		case pricingActions.REQUEST_PRICING_FOR_RANGE: {
 			const {
@@ -206,10 +164,8 @@ export const pricingStore = (state = {}, action) => {
 			return {
 				...state,
 				status: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state?.['status'],
 					isFetching: {
-						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.['status']?.['isFetching'],
 						[String(productId)]: true,
 						[`${String(productId)}${PRICE_RANGE_DELIMETER}${
@@ -235,22 +191,22 @@ export const pricingStore = (state = {}, action) => {
 				? (state as any)?.byProductId?.[String(productId)]
 						?.availabilities ?? []
 				: [];
+			const userFields =
+				state?.byProductId?.[String(productId)]?.userFields;
+
 			const pricing = createPricingFromJson(
 				pricingJSON,
 				variantId,
 				variants,
 				currenciesMap[pricingJSON?.currencyCode],
 				currentAvailabilities,
+				userFields,
 			);
 
 			return {
 				...state,
 				byProductId: {
 					...(state as any)['byProductId'],
-					[String(productId)]: pricing,
-				},
-				byProductIdCopy: {
-					...(state as any).byProductIdCopy,
 					[String(productId)]: pricing,
 				},
 				status: {
@@ -267,21 +223,27 @@ export const pricingStore = (state = {}, action) => {
 				},
 			};
 		}
-		case ActionTypes.RESET_PRICING: {
+
+		case ActionTypes.RECIEVE_USER_FIELDS: {
 			const {
-				payload: { productId },
+				payload: { productId, userFields },
 			} = action;
-			const pricing = {};
+
+			const productPricingState =
+				state?.byProductId?.[String(productId)] ?? {};
 
 			return {
 				...state,
-
 				byProductId: {
-					...(state as any)['byProductId'],
-					[String(productId)]: pricing,
+					...state['byProductId'],
+					[String(productId)]: {
+						...productPricingState,
+						userFields,
+					},
 				},
 			};
 		}
+
 		default:
 			return state;
 	}

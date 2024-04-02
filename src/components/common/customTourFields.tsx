@@ -11,7 +11,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Conditional from 'Components/common/conditional';
 
 import {
-	getComboSelectedTourVendorId,
 	getGuestList,
 	getTourPriceProfile,
 	getTourSelectionState,
@@ -78,7 +77,6 @@ const CustomTourFields = ({
 	isMobile = false,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
-	const vendorId = getComboSelectedTourVendorId({ booking, tourId, pricing });
 
 	if (!userFields) return null;
 
@@ -99,7 +97,8 @@ const CustomTourFields = ({
 	};
 
 	const getField = (field: any, index: any, guestIndex: any) => {
-		const { displayName, dataType, name, required, value } = field;
+		const { displayName, dataType, name, required, value, description } =
+			field;
 
 		if (name !== FIELD_NAME.CUSTOM && guestIndex === 0) return null;
 
@@ -115,7 +114,7 @@ const CustomTourFields = ({
 			inputValue?.length < 1 &&
 			required &&
 			forceValidate &&
-			`${displayName} is missing`;
+			strings.ERROR_IS_REQUIRED;
 
 		const onBlur = (inputValue: any) => {
 			handleBlur({
@@ -129,18 +128,10 @@ const CustomTourFields = ({
 		const showErrorMessage = checkErrorMessage(value);
 
 		if (dataType === 'ENUM') {
-			const values = field?.tourUserCustomFieldEnumValues;
+			const values = field?.userFieldOptions;
 			let selectedIndex = null;
 
-			const formattedValues = values?.filter((valueObject: any) => {
-				if (
-					vendorId &&
-					valueObject.vendorId &&
-					valueObject.vendorId !== vendorId
-				) {
-					return null;
-				}
-
+			const formattedValues = values?.map((valueObject: any) => {
 				const rawValue = valueObject;
 				rawValue.label = rawValue.value;
 
@@ -148,14 +139,19 @@ const CustomTourFields = ({
 			});
 
 			for (let i = 0; i < formattedValues.length; i++) {
-				if (formattedValues[i].value === value) {
+				if (
+					formattedValues[i].enFallbackValue === value ||
+					formattedValues[i].value === value
+				) {
 					selectedIndex = i;
 					break;
 				}
 			}
 
 			const dropDownChangeHandler = (optionObject: any) => {
-				const selectedValue = optionObject.value;
+				// Preference to enFallbackValue not the translated string i.e value which is rendered
+				const selectedValue =
+					optionObject.enFallbackValue || optionObject.value;
 				handleBlur({
 					index,
 					guestIndex,
@@ -170,6 +166,7 @@ const CustomTourFields = ({
 						title={displayNameLabel}
 						id={customID}
 						error={showErrorMessage}
+						subtitle={description ?? ''}
 						className={`${showErrorMessage ? 'input-error' : ''} ${
 							showErrorMessage && isMobile ? 'mb-3' : ''
 						}`}
@@ -206,6 +203,7 @@ const CustomTourFields = ({
 					size='full'
 					title={displayNameLabel}
 					error={showErrorMessage}
+					subtitle={description ?? ''}
 					tailwind={showErrorMessage && isMobile ? 'mb-3 w-full' : ''}
 				>
 					<Input

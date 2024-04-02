@@ -30,6 +30,7 @@ import {
 	getBookingFlowRoutes,
 	getCheckoutMetadataRequestObject,
 	getToursForLiveInventoryCheck,
+	setNewUserFieldsToStore,
 } from 'Utils/bookingFlowUtils';
 import {
 	getTourSelectionState,
@@ -360,6 +361,17 @@ const ComboSelectScreen = ({
 
 		const url = window?.location.href || Router.asPath;
 		const currentQuery = getQueryObjectFromUrl(url);
+
+		// Revalidate  and set user fields based on final selection
+		tourIds.forEach((tourId: string) =>
+			setNewUserFieldsToStore({
+				dispatch,
+				pricing,
+				booking,
+				tourId,
+				id,
+			}),
+		);
 
 		const query = tourIds.reduce((query: any, tourId: any) => {
 			const selectionState = getTourSelectionState(booking, tourId);

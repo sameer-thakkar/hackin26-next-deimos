@@ -667,6 +667,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CPCF_LAST_NAME: { displayname: 'Nachname', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Bitte einen gültigen Wert eingeben', // text input
+	ERROR_IS_REQUIRED: 'Dieses Feld muss ausgefüllt werden',
 	CPUD_CARD_ERROR_NAME: 'Bitte einen gültigen Karteninhabernamen eingeben',
 	CPUD_CARD_ERROR_NUMBER: 'Bitte eine gültige Kartennummer eingeben',
 	CPUD_CARD_ERROR_MONTH: 'Ungültiger Monat',

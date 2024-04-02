@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelect } from 'Constants/mocks/booking';
 
@@ -15,7 +15,7 @@ describe('TourWrapperSection', () => {
 
 		const onClosestAvailableClick = jest.fn();
 		const onTourItemClick = jest.fn();
-		renderWithUtil(
+		renderWithEnv(
 			<TourWrapperSection
 				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
 				id='9379'
@@ -109,7 +109,7 @@ describe('TourWrapperSection', () => {
 
 		const onClosestAvailableClick = jest.fn();
 		const onTourItemClick = jest.fn();
-		renderWithUtil(
+		renderWithEnv(
 			<TourWrapperSection
 				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
 				id='9379'
@@ -142,7 +142,7 @@ describe('TourWrapperSection', () => {
 
 		const onClosestAvailableClick = jest.fn();
 		const onTourItemClick = jest.fn();
-		renderWithUtil(
+		renderWithEnv(
 			<TourWrapperSection
 				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
 				id='9379'
@@ -250,7 +250,7 @@ describe('TourWrapperSection', () => {
 		const onTourItemClick = jest.fn();
 		const initialState = cloneDeep(initialStateForSelect);
 		initialState.bookings['9379'].tourOrdering = [];
-		renderWithUtil(
+		renderWithEnv(
 			<TourWrapperSection
 				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
 				id='9379'

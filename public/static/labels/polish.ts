@@ -564,6 +564,7 @@ export const PL = {
 	CPUD_MIN_CVV_ERROR: 'Wymagane minimalnie 3 znaki',
 	CPUD_EXPIRED_CARD_ERROR: 'Ta karta wygasła, spróbuj użyć innej',
 	CPUD_ERROR_VALUE: 'Upewnij się, że wszystkie pola są uzupełnione poprawnie',
+	ERROR_IS_REQUIRED: 'This field is required',
 	SIGN_IN_TO_APPLY: {
 		message: 'Musisz {0}, aby użyć tego kuponu.',
 		sign_in: 'się zalogować',

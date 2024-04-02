@@ -570,6 +570,7 @@ export const AR = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'هذه البطاقة منتهية الصلاحية ، يرجى المحاولة مرة أخرى',
 	CPUD_ERROR_VALUE: 'يرجى التأكد من ملء جميع الحقول بشكل صحيح',
+	ERROR_IS_REQUIRED: 'This field is required',
 
 	// CARD VALIDATION
 	CPUD_CARD_ERROR_NAME: 'الرجاء اخال الاسم صحيح',

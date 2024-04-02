@@ -15,6 +15,7 @@ import {
 	getSelectedNumberFromMap,
 	getTimeSlot,
 	getTourSelectionState,
+	getUserFieldsArray,
 } from 'Utils/bookingUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
@@ -65,6 +66,7 @@ import {
 } from 'Utils/urlUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { setTourUserDetails } from 'Actions/booking';
 
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -2048,4 +2050,38 @@ export const areAllBroadwaySectionsSoldOut = ({
 			}),
 		true,
 	);
+};
+
+export const setNewUserFieldsToStore = ({
+	dispatch,
+	booking,
+	pricing,
+	tourId,
+	id,
+}: {
+	dispatch: any;
+	pricing: any;
+	booking: any;
+	tourId: any;
+	id: string;
+}) => {
+	const tourSelections = getTourSelectionState(booking, tourId);
+	if (tourSelections) {
+		const {
+			tourUserFields: oldUserFields,
+			tourSelectionMap,
+			tourGroupSize,
+		} = tourSelections;
+
+		const userFields = getUserFieldsArray({
+			pricing,
+			booking,
+			tourId,
+			oldUserFields,
+			selectionMap: tourSelectionMap,
+			groupSize: tourGroupSize,
+		});
+
+		dispatch(setTourUserDetails(id, tourId, userFields));
+	}
 };

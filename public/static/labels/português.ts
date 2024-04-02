@@ -658,6 +658,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPCF_LAST_NAME: { displayname: 'Sobrenome', prompt: '' },
 
 	CPUD_ERROR_VALUE: 'Insira um valor válido', // text input
+	ERROR_IS_REQUIRED: 'Este campo é obrigatório',
 	CPUD_CARD_ERROR_NAME: 'Insira um nome válido de titular do cartão',
 	CPUD_CARD_ERROR_NUMBER: 'Insira um número válido de cartão',
 	CPUD_CARD_ERROR_MONTH: 'Mês inválido',

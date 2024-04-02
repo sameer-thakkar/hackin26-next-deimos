@@ -10,6 +10,7 @@ import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
+import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -279,6 +280,8 @@ const BookingFlowRouteScreen = ({
 			isHOHOPaxSelection.current = true;
 		}
 	}, [isHOHOPaxSelection]);
+
+	useSetUserCustomField({ id });
 
 	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
 	let stageAsPerQuery, subStageAsPerQuery;

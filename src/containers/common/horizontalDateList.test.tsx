@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as store from 'store';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
@@ -41,7 +41,7 @@ describe('should render the horizontal date list', () => {
 		const onClickMoreDates = jest.fn();
 		const onClose = jest.fn();
 
-		renderWithUtil(
+		renderWithEnv(
 			<HorizontalDateList
 				// @ts-ignore
 				id={9379}
@@ -74,7 +74,7 @@ describe('should render the horizontal date list', () => {
 		const onClickMoreDates = jest.fn();
 		const onClose = jest.fn();
 
-		renderWithUtil(
+		renderWithEnv(
 			<HorizontalDateList
 				// @ts-ignore
 				id={9379}
@@ -114,7 +114,7 @@ describe('should render the horizontal date list', () => {
 
 		const onClose = jest.fn();
 
-		renderWithUtil(<Wrapper onClose={onClose} />, {
+		renderWithEnv(<Wrapper onClose={onClose} />, {
 			initialState: initialStateForSelectMultiDate,
 		});
 		const moreDates = screen.getByText('More Dates');
@@ -129,7 +129,7 @@ describe('should render the horizontal date list', () => {
 		const onClickMoreDates = jest.fn();
 		const onClose = jest.fn();
 
-		renderWithUtil(
+		renderWithEnv(
 			<HorizontalDateList
 				// @ts-ignore
 				id={9379}

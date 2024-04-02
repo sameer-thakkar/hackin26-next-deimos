@@ -519,6 +519,7 @@ export const ID = {
 	CPUD_EXPIRED_CARD_ERROR:
 		'Kartu ini telah kedaluwarsa, silakan coba yang lain',
 	CPUD_ERROR_VALUE: 'Pastikan semua kolom diisi dengan benar',
+	ERROR_IS_REQUIRED: 'This field is required',
 	SIGN_IN_TO_APPLY: {
 		message: 'Anda harus {0} untuk menggunakan kupon ini.',
 		sign_in: 'Masuk',

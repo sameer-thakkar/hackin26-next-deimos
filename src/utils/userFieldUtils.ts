@@ -1,3 +1,9 @@
+import {
+	createUserFieldModel,
+	type customUserFieldModelType,
+	type customUserFieldType,
+} from 'Models/customField';
+
 import { FIELD_NAME } from 'Constants/constants';
 
 export const getCustomFieldEmail = ({ userFields }: any) => {
@@ -29,3 +35,11 @@ export const getCustomFieldName = ({ userFields }: any) => {
 	}
 	return '';
 };
+
+export const formatUserFields = (
+	userFields: customUserFieldType[],
+	selectedVendorId: number,
+): customUserFieldModelType[] =>
+	userFields.map((field: customUserFieldType) =>
+		createUserFieldModel(field, selectedVendorId),
+	);

@@ -26,12 +26,14 @@ import {
 	THUNK_ERROR_CODES,
 } from 'Constants/constants';
 
-export const bookings = (state = getAllBookingsFromStore(), action: any) => {
+export const bookings = (
+	state: any = getAllBookingsFromStore(),
+	action: any,
+) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
 			const { id, pricing, people } = action;
 			let { time, tourId } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const {
@@ -97,7 +99,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_BOOKING_USER_FIELDS: {
 			const { id, pricing } = action;
 			let { time, tourId } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const {
@@ -144,7 +145,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_SEATMAP: {
 			const { id, seatMapInfo } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -161,7 +161,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_DATE: {
 			const { id, date, defaultSelection } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -187,7 +186,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_TIME: {
 			const { time, defaultSelection, id } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -204,7 +202,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_TOUR_ID: {
 			const { id, tourId, defaultSelection } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -223,7 +220,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_VARIANT_ID: {
 			const { id, variantId, defaultSelection } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -242,7 +238,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_TOUR_DATE: {
 			const { id, date, tourId } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				if (!booking?.comboSelections) {
@@ -269,7 +264,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_TOUR_TIME: {
 			const { id, time, tourId, defaultSelection } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -293,7 +287,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_TOUR_SLOT: {
 			const { id, tourId, pricing } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const tourSelections = getTourSelectionState(booking, tourId);
@@ -348,7 +341,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_TOUR_PEOPLE: {
 			const { id, tourId, pricing } = action.payload;
 			let { selectionMap, groupSize } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const tourSelections = getTourSelectionState(booking, tourId);
@@ -403,7 +395,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_TOUR_ORDERING: {
 			const { id } = action;
 			const { tourOrdering } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -421,7 +412,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_AUTO_APPLIED_COUPON: {
 			const { id } = action;
 			const { couponCode } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -438,7 +428,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_LANG: {
 			const { id, lang = 'en' } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -455,7 +444,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_ITINERARY_COMMENT: {
 			const { id, comment } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -472,7 +460,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.MAKING_BOOKING: {
 			const { id } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -513,7 +500,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.MADE_BOOKING: {
 			const { id, status } = action; // const {id, json, status} = action;
 			// TODO: parse json and update
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -534,7 +520,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_USER_DETAILS: {
 			const { id, userDetails } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -551,7 +536,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_TOUR_USER_DETAILS: {
 			const { id, tourId, userDetails } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const comboSelections = {
@@ -574,7 +558,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_COUNTRY_DIAL_CODE: {
 			const { id, code } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -592,7 +575,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_USER_FIELD_VALUES: {
 			const { id, userFieldValues } = action;
 			const { name, email, phone } = userFieldValues;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const { userFields } = booking;
@@ -628,7 +610,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_TOUR_USER_FIELD_VALUES: {
 			const { id, tourId, userFieldValues } = action;
 			const { name, email, phone } = userFieldValues;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const { tourUserFields: userFields } = getTourSelectionState(
@@ -671,7 +652,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.FETCHING_BREAKUP: {
 			const { id, promoCode, timestamp } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const promoObject = {
@@ -700,7 +680,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.FETCHED_BREAKUP: {
 			const { id, couponCode, breakup, selectedVariantId } = action;
 			const { usingCoupon, appliedCoupon } = breakup;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			const isLatestFetchData =
 				action.timestamp >= booking?.breakupFetchTimestamp;
@@ -738,7 +717,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 
 		case ActionTypes.SET_PROMO_CODE: {
 			const { id, promoCode } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -759,7 +737,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.APPLY_PROMO_CODE: {
 			const { id } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -780,7 +757,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_STAGE: {
 			const { id, stage } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -810,7 +786,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		case ActionTypes.SET_BOOKING_PEOPLE: {
 			const { id, pricing } = action;
 			let { selectionMap, groupSize } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const { selectedTourId: tourId, userFields: oldUserFields } =
@@ -850,7 +825,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				bookingResponse.bookings[0].inventoryLocalTime;
 			bookingResponse.freeTourInfo =
 				bookingResponse.bookings[0].freeTourInfo;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -867,7 +841,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOKING_ID: {
 			const { id, bookingResponse } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const isCombo = bookingResponse?.bookings?.length > 1;
@@ -900,7 +873,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_BOOK_BUTTON_LOCK: {
 			const { id, status } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -917,7 +889,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_PAYMENT_ERROR: {
 			const { id, error } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -934,7 +905,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_FINGERPRINT_DETAILS: {
 			const { id, details } = action.payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -951,7 +921,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_ITINERARY_DETAILS: {
 			const { id, itineraryDetails } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -968,7 +937,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.SET_INSTANT_CHECKOUT_TYPE: {
 			const { id } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -987,7 +955,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 			const {
 				payload: { id, variantBreakup, variantId },
 			} = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (!booking) {
 				throw new Error('Booking object not set-');
@@ -1009,7 +976,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 		}
 		case ActionTypes.REQUEST_RESERVE_SESSION_KEY:
 			const { id, selectedVariantId } = action;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const fetchingStateForId =
@@ -1038,7 +1004,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 
 		case ActionTypes.CANCEL_RESERVE_SESSION_KEY: {
 			const { id, selectedVariantId } = action;
-			let booking = (state as any)?.[id];
+			let booking = state?.[id];
 			if (booking) {
 				const fetchingStateForId =
 					booking.reserveSessions?.isFetching?.[String(id)];
@@ -1068,7 +1034,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 			const { id, selectedVariantId, payload } = action;
 			const { sessionId, sessionExpiry, seats, reserveSessionId } =
 				payload;
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			let booking = state?.[id];
 			if (booking) {
 				const fetchingStateForId =
@@ -1110,7 +1075,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				payload: { id, tourId },
 			} = action;
 
-			// @ts-expect-error TS(7053)
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -1136,7 +1100,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				payload: { id, tourId, comboUpsellData },
 			} = action;
 
-			// @ts-expect-error TS(7053)
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -1164,7 +1127,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 
 		case ActionTypes.SET_AIRPORT_TRANSFERS_BOOKING_QUOTE_ID: {
 			const { id, quoteId } = action;
-			// @ts-expect-error TS(7053)
 			let booking = state?.[id];
 
 			if (booking) {

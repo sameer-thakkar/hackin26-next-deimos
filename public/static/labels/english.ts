@@ -657,6 +657,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'Invalid expiry date',
 	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
+	ERROR_IS_REQUIRED: 'This field is required',
 	SIGN_IN_TO_APPLY: {
 		message: 'You need to {0} to apply this coupon.',
 		sign_in: 'sign in',

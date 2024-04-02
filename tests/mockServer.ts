@@ -22,7 +22,7 @@ export const mockAPICall = ({
 	method?: restMethods;
 	url: string;
 	status?: number;
-	response: Record<string, string | number | boolean>;
+	response: Record<string, string | number | boolean | any>;
 }) => {
 	server.use(
 		requestHandler[method](url, (_, res, ctx) =>

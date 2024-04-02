@@ -1,9 +1,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { debug } from 'jest-preview';
 // @ts-expect-error no types
 import cloneDeep from 'lodash.clonedeep';
-import { renderWithUtil } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 import { flexiDurationPricingStore } from 'Constants/mocks/pricingStore/flexiDurationPricingStore';
@@ -16,7 +15,7 @@ jest.mock('store', () => ({ enabled: false, get: null }));
 
 describe('TimeList', () => {
 	it('should successfully render the component', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -39,7 +38,7 @@ describe('TimeList', () => {
 		expect(screen.queryByText('SEK 1,055.36')).toBeInTheDocument();
 	});
 	it('To open dropdown list on click of user event', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -58,7 +57,7 @@ describe('TimeList', () => {
 		expect(screen.queryByText('12:00 PM')).toBeInTheDocument();
 	});
 	it('Dropdown list opens by default', async () => {
-		const { rerender } = renderWithUtil(
+		const { rerender } = renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -90,7 +89,7 @@ describe('TimeList', () => {
 	});
 
 	it('flexi time booking', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -113,7 +112,7 @@ describe('TimeList', () => {
 		expect(screen.queryByText('9:30 AM - 10:00 PM')).toBeInTheDocument();
 	});
 	it('single time slot available', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -141,7 +140,7 @@ describe('TimeList', () => {
 		expect(screen.queryByText('9:30 AM')).toBeInTheDocument();
 	});
 	it('should display duration in case of fixed duration inventoryType', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -160,7 +159,7 @@ describe('TimeList', () => {
 		).toBeInTheDocument();
 	});
 	it('Should display closing time in case of flexible duration', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -185,7 +184,7 @@ describe('TimeList', () => {
 	});
 
 	it('Should display selling fast ticket booster in case of only 1 ticket remaining', async () => {
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -207,7 +206,7 @@ describe('TimeList', () => {
 		store.bookings['9379'].selectedDate = '2023-09-26';
 		store.bookings['9379'].selectedTime = '08:30:00';
 		// const ComponentToRender = () =>
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -227,8 +226,7 @@ describe('TimeList', () => {
 		const store = cloneDeep(initialStateForSelectMultiDate);
 		store.bookings['9379'].selectedDate = '2023-09-26';
 		store.bookings['9379'].selectedTime = '08:30:00';
-		// const ComponentToRender = () =>
-		renderWithUtil(
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
@@ -247,10 +245,8 @@ describe('TimeList', () => {
 
 	it('Should be able to select slot from list in dropdown', async () => {
 		const store = cloneDeep(initialStateForSelectMultiDate);
-		// store.bookings['9379'].selectedDate = '2023-09-26'
-		// store.bookings['9379'].selectedTime = '08:30:00'
-		// const ComponentToRender = () =>
-		renderWithUtil(
+
+		renderWithEnv(
 			<TimeListWrapper
 				id={'9379'}
 				tourId={17000}
