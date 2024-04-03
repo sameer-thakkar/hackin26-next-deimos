@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
@@ -10,16 +10,19 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
 
 import { changePage } from 'Actions/page';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
@@ -125,15 +128,23 @@ const ConfirmationPageWrapper = styled.div`
 	}
 `;
 
+type TProximityExperimentBucketVariants = 'TREATMENT' | 'CONTROL' | undefined;
+
+const PROXIMITY_BYPASS = 'proximity_treatment';
 const isMobile = !PlatformUtils.isDesktop();
+
 const ConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails, trackConversion } = router.query;
-	const dispatch = useDispatch();
-	const { currentCityCode } = useSelector(state => ({
-		currentCityCode: getCurrentCityCode(state),
-	}));
 	const [multiCityVariant, setMultiCityVariant] = useState('');
+	const [proximityExVariant, setProximityExVariant] =
+		useState<TProximityExperimentBucketVariants>();
+	const [isProximityExTracked, setIsProximityExTracked] =
+		useState<boolean>(false);
+	const { currentCityCode, hsid } = useSelector(state => ({
+		currentCityCode: getCurrentCityCode(state),
+		hsid: getSandboxID(state),
+	}));
 
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -142,6 +153,31 @@ const ConfirmationPage = () => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (hsid) {
+			if (hsid === PROXIMITY_BYPASS) {
+				setProximityExVariant(VARIANTS.PROXIMITY_TREATMENT);
+				return;
+			}
+
+			if (hsid !== HSID_DEFAULT_VALUE && !isProximityExTracked) {
+				setIsProximityExTracked(true);
+
+				const experimentVariant = getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PROXIMITY_CONF_PAGE_EXPERIMENT,
+					hsid,
+					true, //no tracking - this is done in aqua
+				);
+				if (
+					experimentVariant === VARIANTS.PROXIMITY_TREATMENT ||
+					experimentVariant === VARIANTS.PROXIMITY_CONTROL
+				) {
+					setProximityExVariant(experimentVariant);
+				}
+			}
+		}
+	}, [hsid, currentCityCode]);
 
 	useEffect(() => {
 		if (isMobile) return;
@@ -181,6 +217,7 @@ const ConfirmationPage = () => {
 				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
 				trackConversion={trackConversionBooleanValue}
+				confProximityExperimentVariant={proximityExVariant}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
@@ -192,7 +229,6 @@ const ConfirmationPage = () => {
  */
 ConfirmationPage.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.ORDER_CONFIRMATION));
-
 	return {};
 };
 
