@@ -35,7 +35,10 @@ import { changePage } from 'Actions/page';
 import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
 
 import { fetchCities } from './city';
-import { fetchPricingForRange } from './pricing';
+import {
+	fetchAndSetCustomFieldsToPricingStore,
+	fetchPricingForRange,
+} from './pricing';
 import { fetchProduct } from './product';
 
 const hydrateNonComboApplicationState =
@@ -145,6 +148,11 @@ const hydrateNonComboApplicationState =
 					currency: clientCurrencyCode,
 				}),
 			),
+			fetchAndSetCustomFieldsToPricingStore({
+				id,
+				state: getState(),
+				dispatch: dispatch,
+			}),
 		])
 			.then(() => {
 				// Fetching Price Separately since its dependent on Product.
@@ -270,6 +278,11 @@ const hydrateComboApplicationState =
 				}),
 			),
 			dispatch(fetchCities()),
+			fetchAndSetCustomFieldsToPricingStore({
+				id,
+				state: getState(),
+				dispatch: dispatch,
+			}),
 			...calendarPromises,
 		])
 			.then(() =>
