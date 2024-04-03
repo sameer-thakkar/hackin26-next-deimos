@@ -3,6 +3,7 @@ const esModules = [
 	'@headout/aer',
 	'dateformat',
 	'@headout/fresh-aer',
+	'@headout/brok',
 	'preact',
 ].join('|');
 const { pathsToModuleNameMapper } = require('ts-jest');

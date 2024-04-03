@@ -2012,10 +2012,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.39.1":
-  version "1.39.1"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.39.1/31a72f9535823abbb22ddfb69774466f0b65b2ae#31a72f9535823abbb22ddfb69774466f0b65b2ae"
-  integrity sha512-GjZaMlVEWzJylWllVPtv6Dc6m6vBA2hLqV0Hrobojym8rUAWlA/99Uy9r/wVaY2ob08Z2TmKb+cMkU90WSWXwA==
+"@headout/aqua@1.40.2":
+  version "1.40.2"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.40.2/43793c2aa7ce25cf1b45b1d3769bfcdb3adf4c7b#43793c2aa7ce25cf1b45b1d3769bfcdb3adf4c7b"
+  integrity sha512-RTvVH59aj7RLjgyPGLmFEQATePxCbZuspuJ57PlgCf/G57ovDiAG6BmijCtjEIF/MJC2F5hwULcjXqZKpsnAGg==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
@@ -2023,6 +2023,13 @@
     dayjs "^1.11.0"
     fuse.js "^6.6.2"
     react-native-shadow-2 "^6.0.6"
+
+"@headout/brok@1.1.2":
+  version "1.1.2"
+  resolved "https://npm.pkg.github.com/download/@headout/brok/1.1.2/92369d0dbca7f6de8257f0ac3839fdf2c48a03fa#92369d0dbca7f6de8257f0ac3839fdf2c48a03fa"
+  integrity sha512-b3AvhMqRFBx3TadnLSZxr+dM1W/H+cIHqt8o0v8IwAhLkPqJw+RoB7nuKDw/G+zu6o0mP6p6GrTx+PeLOvnCLA==
+  dependencies:
+    axios "^1.4.0"
 
 "@headout/fresh-aer@2.3.4":
   version "2.3.4"
@@ -4991,6 +4998,15 @@ axios@^0.26.1:
   integrity sha512-fPwcX4EvnSHuInCMItEhAGnaSEXRBjtzh9fOtsE6E1G6p7vl7edEeZe11QHf18+6+9gR5PbKV/sGKNaD8YaMeA==
   dependencies:
     follow-redirects "^1.14.8"
+
+axios@^1.4.0:
+  version "1.6.8"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.6.8.tgz#66d294951f5d988a00e87a0ffb955316a619ea66"
+  integrity sha512-v/ZHtJDU39mDpyBoFVkETcd/uNdxrWRrg3bKpOKzXFA6Bvqopts6ALSMU3y6ijYxbw2B+wPrIv46egTzJXCLGQ==
+  dependencies:
+    follow-redirects "^1.15.6"
+    form-data "^4.0.0"
+    proxy-from-env "^1.1.0"
 
 axobject-query@^2.2.0:
   version "2.2.0"
@@ -8674,6 +8690,11 @@ follow-redirects@^1.14.0, follow-redirects@^1.14.8:
   version "1.15.2"
   resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.15.2.tgz#b460864144ba63f2681096f274c4e57026da2c13"
   integrity sha512-VQLG33o04KaQ8uYi2tVNbdrWp1QWxNNea+nmIB4EVM28v0hmP17z7aG1+wAkNzVq4KeXTq3221ye5qTJP91JwA==
+
+follow-redirects@^1.15.6:
+  version "1.15.6"
+  resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.15.6.tgz#7f815c0cda4249c74ff09e95ef97c23b5fd0399b"
+  integrity sha512-wWN62YITEaOpSK584EZXJafH1AGpO8RVgElfkuXbTOrPX4fIfOyEpW/CsiNd8JdYrAoOvafRTOEnvsO++qCqFA==
 
 for-each@^0.3.3:
   version "0.3.3"
