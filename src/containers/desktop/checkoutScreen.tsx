@@ -15,7 +15,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import withCookies from 'HOC/withCookies';
 
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
-import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import CustomFieldsContainer from 'Containers/desktop/customFields';
 
@@ -34,7 +33,6 @@ import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPayme
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
-import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
 import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
@@ -414,6 +412,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
 		const isReservationFlowType = isReservationFlow(product);
+
 		if (
 			isReservationFlowType &&
 			isBroadwaySessionExpired &&
@@ -517,12 +516,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
-					getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-						hsid,
-						true,
-					);
-
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
 
@@ -1214,15 +1207,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			setPaymentError,
-			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
-			hsid,
 			location,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
 		const {
 			paymentMethod,
-			userSubscribed,
 			isBroadwaySessionExpired,
 			showLivePricePopup,
 			showPriceChangeStrip,
@@ -1266,12 +1256,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			);
 		};
 		const isReservationFlowType = isReservationFlow(product);
-
-		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-			hsid,
-			true,
-		);
 
 		if (showLoader) {
 			return <PageLoader />;
@@ -1366,56 +1350,25 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						</ContainerItem>
 
 						<BookingCardCheckoutWrapper>
-							<RenderOneOf
-								positionalConditions={[
-									itineraryCardRedesignExperiment ===
-										VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-									itineraryCardRedesignExperiment !==
-										VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-								]}
-								noDefault
-							>
-								<NewBookingItineraryCard
-									productTags={productTags}
-									onBookNowClick={() =>
-										this.onBookNowClick('Itinerary Card')
-									}
-									bookingStatus={this.getBookingStatus()}
-									bookButtonLockStatus={this.getBookButtonLockStatus()}
-									bookButtonText={bookButtonText}
-									paymentMethod={
-										paymentMethod as unknown as string
-									}
-									minNumberofPax={this.getMinNumberOfTickets()}
-									seatNumbers={getSeatNumbers(
-										savedSessions,
-										id,
-										selectedVariantId,
-									)}
-									showPriceChangeStrip={showPriceChangeStrip}
-								/>
-								<BookingCardCheckout
-									// @ts-expect-error TS(2769): No overload matches this call.
-									productTags={productTags}
-									onBookNowClick={() =>
-										this.onBookNowClick('Itinerary Card')
-									}
-									bookingStatus={this.getBookingStatus()}
-									bookButtonLockStatus={this.getBookButtonLockStatus()}
-									checkboxState={!userSubscribed}
-									onCheckboxToggle={this.onCheckboxToggle}
-									bookButtonText={bookButtonText}
-									paymentMethod={paymentMethod}
-									flowType={product?.flowType}
-									minNumberofPax={this.getMinNumberOfTickets()}
-									seatNumbers={getSeatNumbers(
-										savedSessions,
-										id,
-										selectedVariantId,
-									)}
-									showPriceChangeStrip={showPriceChangeStrip}
-								/>
-							</RenderOneOf>
+							<NewBookingItineraryCard
+								productTags={productTags}
+								onBookNowClick={() =>
+									this.onBookNowClick('Itinerary Card')
+								}
+								bookingStatus={this.getBookingStatus()}
+								bookButtonLockStatus={this.getBookButtonLockStatus()}
+								bookButtonText={bookButtonText}
+								paymentMethod={
+									paymentMethod as unknown as string
+								}
+								minNumberofPax={this.getMinNumberOfTickets()}
+								seatNumbers={getSeatNumbers(
+									savedSessions,
+									id,
+									selectedVariantId,
+								)}
+								showPriceChangeStrip={showPriceChangeStrip}
+							/>
 						</BookingCardCheckoutWrapper>
 					</Container>
 					<Conditional if={showLivePricePopup}>

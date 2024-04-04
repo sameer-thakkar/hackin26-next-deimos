@@ -49,7 +49,6 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
@@ -74,7 +73,6 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -82,7 +80,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import NewBookingItineraryCard from './bookingItineraryCard/bookingItineraryCard';
 import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
-import BookingSummaryCard from './bookingSummaryCard';
 import ContextualErrorCard from './contextualErrorCard';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 
@@ -159,12 +156,6 @@ const ModalConfirmButton = styled.button<{
 	border-radius: 8px;
 	width: 100%;
 	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
-`;
-
-const TimerWrapper = styled.div`
-	position: sticky;
-	top: 56px;
-	z-index: 99;
 `;
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
@@ -273,7 +264,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
-			hsid,
 			product,
 			location,
 		} = this.props as any;
@@ -357,11 +347,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			}
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
-					getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-						hsid,
-						true,
-					);
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
 
@@ -700,7 +685,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			domainConfig,
 			children,
 			setPaymentError,
-			hsid,
 			location,
 		} = this.props as any;
 		const { id } = product;
@@ -738,11 +722,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
-		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-			hsid,
-			true,
-		);
+		const showTimer =
+			(isReservationFlow(product) || isExternalSeatmapProduct(product)) &&
+			!!savedSessions &&
+			!hasReservedSessionExpired;
 
 		return (
 			<div
@@ -753,22 +736,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			>
 				{children}
 				<div className='checkout-page-container'>
-					<Conditional
-						if={
-							(isReservationFlow(product) ||
-								isExternalSeatmapProduct(product)) &&
-							!!savedSessions &&
-							!hasReservedSessionExpired &&
-							itineraryCardRedesignExperiment !==
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
-						}
-					>
-						<TimerWrapper>
-							{this.renderCheckoutTimeRemaining({
-								savedSessions,
-							})}
-						</TimerWrapper>
-					</Conditional>
 					<Conditional
 						if={
 							(isReservationFlow(product) ||
@@ -833,54 +800,28 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							isMobile
 						/>
 					</Conditional>
-					<RenderOneOf
-						positionalConditions={[
-							itineraryCardRedesignExperiment ===
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-							itineraryCardRedesignExperiment !==
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-						]}
-						noDefault
-					>
-						<NewBookingItineraryCard
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-							isCombo={(this as any).isCombo}
-							isStickyVariant={!(this as any).isCombo}
-							showTimerStrip={
-								(isReservationFlow(product) ||
-									isExternalSeatmapProduct(product)) &&
-								!!savedSessions &&
-								!hasReservedSessionExpired
-							}
-							renderCheckoutTimeRemaining={() =>
-								this.renderCheckoutTimeRemaining({
-									savedSessions,
-								})
-							}
-							seatNumbers={getSeatNumbers(
+
+					<NewBookingItineraryCard
+						onPromoCodeApply={this.handlePromoCodeApply}
+						onPromoCodeInputChange={onPromoCodeInputChange}
+						isCombo={(this as any).isCombo}
+						isStickyVariant={!(this as any).isCombo}
+						showTimerStrip={showTimer}
+						renderCheckoutTimeRemaining={() =>
+							this.renderCheckoutTimeRemaining({
 								savedSessions,
-								id,
-								selectedVariantId,
-							)}
-							containerRef={
-								this
-									.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
-							}
-						/>
-						<BookingSummaryCard
-							// @ts-ignore
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-							isCombo={(this as any).isCombo}
-							isStickyVariant={!(this as any).isCombo}
-							seatNumbers={getSeatNumbers(
-								savedSessions,
-								id,
-								selectedVariantId,
-							)}
-						/>
-					</RenderOneOf>
+							})
+						}
+						seatNumbers={getSeatNumbers(
+							savedSessions,
+							id,
+							selectedVariantId,
+						)}
+						containerRef={
+							this
+								.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
+						}
+					/>
 
 					<BookingUserDetails
 						profileType={profileType}
@@ -912,12 +853,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								isKeyBoardOpen ? '' : 'fixed'
 							}`}
 						>
-							{itineraryCardRedesignExperiment ===
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN && (
-								<TotalPayable
-									priceAsString={pricePayableAsString}
-								/>
-							)}
+							<TotalPayable
+								priceAsString={pricePayableAsString}
+							/>
 							<RenderOneOf
 								positionalConditions={[
 									isApplePaySelected,

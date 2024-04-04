@@ -10,7 +10,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { Calendar, CalendarG3 } from 'Assets/svg/checkout/Calendar';
 import { Destination, DestinationG3 } from 'Assets/svg/checkout/Destination';
-import { Edit, EditG3 } from 'Assets/svg/checkout/Edit';
+import { Timer } from 'Assets/svg/checkout/timer';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -20,13 +20,17 @@ import {
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
 import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
+import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
+import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
+import { getFormattedValidUntilDate } from 'Utils/productUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
 	HARRY_POTTER_CURSED_CHILD_TGID,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
@@ -61,16 +65,18 @@ const Container = styled.div<{
 		})}
 `;
 
-const Layout = styled.div<{ $cursorPointer: boolean }>`
+const Layout = styled.div<{ $cursorPointer: boolean; $alignStart?: boolean }>`
 	display: flex;
 	justify-content: space-between;
-	align-items: center;
+	align-items: ${({ $alignStart }) =>
+		$alignStart ? 'flex-start' : 'center'};
 	cursor: ${({ $cursorPointer }) => $cursorPointer && 'pointer'};
 `;
 
-const DescriptionText = styled.div`
+const DescriptionText = styled.div<{ $alignStart?: boolean }>`
 	display: flex;
-	align-items: center;
+	align-items: ${({ $alignStart }) =>
+		$alignStart ? 'flex-start' : 'center'};
 	gap: 0.6rem;
 `;
 
@@ -97,7 +103,7 @@ const TextBlockLight = styled(TextBlock)<{ $isMobileStrip?: boolean }>`
 		$isMobileStrip
 			? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)
 			: getFontDetailsByLabel(TYPE_LABELS.LIST_MEDIUM)};
-	color: ${colors.GREY['88']};
+	color: ${colors.GREY_DS.G2};
 `;
 
 const TextBlockBold = styled(TextBlock)<{ $isMobileStrip?: boolean }>`
@@ -108,13 +114,20 @@ const TextBlockBold = styled(TextBlock)<{ $isMobileStrip?: boolean }>`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 `;
 
-const EditLink = styled.button`
-	${getRemValuesForStyling({ padding: 2 })}
+const EditLink = styled.button<{ $isMobileStrip?: boolean }>`
+	${({ $isMobileStrip }) =>
+		$isMobileStrip
+			? getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE)
+			: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+	letter-spacing: ${({ $isMobileStrip }) =>
+		$isMobileStrip ? '0.8px' : '0.6px'};
+	text-transform: uppercase;
+	color: ${colors.BEACH};
+	margin-top: 1px;
+`;
 
-	&:hover {
-		border-radius: 2px;
-		background-color: ${colors.GREY.F0};
-	}
+const MarginedBlock = styled.div`
+	margin-top: -3px;
 `;
 
 const OpenDatedLayout = ({
@@ -177,10 +190,10 @@ export const SelectionLayout = ({
 }: {
 	description: string | [string[]];
 	children: ReactElement;
-	editUrl: string;
+	editUrl?: string;
 	editRoute: string;
 	shouldShowEditLink?: boolean;
-	onClick: () => void;
+	onClick?: () => void;
 	isOpenDated?: boolean;
 	getTicketValidityForOpenDated?: () => string | null;
 	isMobileStrip?: boolean;
@@ -191,8 +204,7 @@ export const SelectionLayout = ({
 	isMobile: boolean;
 }) => {
 	const { push } = useRouter();
-	const isVariantEdit = editUrl.includes('date');
-	const EditSVG = isMobileStrip ? EditG3 : Edit;
+	const isVariantEdit = editUrl?.includes('date');
 	const getTruncatedDesription = () => {
 		const capitalizedDescription = capitalizeOnlyFirstLetter(description);
 		if (!shouldTruncateDescription) return capitalizedDescription;
@@ -204,15 +216,18 @@ export const SelectionLayout = ({
 
 	const onClickHandler = () => {
 		if (shouldShowEditLink && !isOpenDated) {
-			onClick();
+			onClick?.();
 			push(editRoute, editUrl);
 		}
 	};
+
+	const alignItemAtStart = Array.isArray(description);
 
 	return (
 		<Layout
 			onClick={onClickHandler}
 			$cursorPointer={shouldShowEditLink && !isOpenDated}
+			$alignStart={alignItemAtStart}
 		>
 			{isOpenDated ? (
 				<OpenDatedLayout
@@ -226,10 +241,10 @@ export const SelectionLayout = ({
 				</OpenDatedLayout>
 			) : (
 				<>
-					<DescriptionText>
+					<DescriptionText $alignStart={alignItemAtStart}>
 						{children}
 						{Array.isArray(description) ? (
-							<div>
+							<MarginedBlock>
 								{description.map(([name, seats]: string[]) => (
 									<div key={seats}>
 										<TextBlock
@@ -244,7 +259,7 @@ export const SelectionLayout = ({
 										</TextBlockLight>
 									</div>
 								))}
-							</div>
+							</MarginedBlock>
 						) : (
 							<RenderOneOf
 								positionalConditions={[
@@ -275,20 +290,15 @@ export const SelectionLayout = ({
 						<EditLink
 							aria-label={`edit ${
 								isVariantEdit
-									? 'tour preference container'
-									: 'date and time container'
+									? 'tour preference'
+									: 'date and time'
 							}`}
 							title='Edit date'
 							role='button'
 							data-qa-marker={qaMarker && `${qaMarker}-edit`}
+							$isMobileStrip={isMobileStrip}
 						>
-							<EditSVG
-								aria-label={`edit ${
-									isVariantEdit
-										? 'tour preference'
-										: 'date and time'
-								}`}
-							/>
+							{strings.CMN_EDIT}
 						</EditLink>
 					</Conditional>
 				</>
@@ -314,6 +324,8 @@ export const Selection = ({
 		selectedDate,
 		selectedTime,
 		isOpenDated,
+		checkoutMetadata,
+		experienceTimeZone,
 		getBookingCardInfo,
 		getStage,
 		getTicketValidityForOpenDated,
@@ -373,6 +385,22 @@ export const Selection = ({
 	const shouldTruncateDescription = !isBroadwayShow(product);
 
 	const { ticketDescription } = getBookingCardInfo();
+
+	const ticketValidity = getTicketValidityByTourId({
+		checkoutMetadata,
+		tourId: booking?.selectedTourId,
+	});
+
+	const { ticketValidityType: validityType } = ticketValidity;
+
+	const getTicketValidityDescription = () =>
+		strings.formatString(
+			strings.VALIDITY.VALID_UNTIL,
+			getFormattedValidUntilDate({
+				ticketValidity,
+				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
+			}),
+		);
 
 	return (
 		<Container
@@ -434,6 +462,25 @@ export const Selection = ({
 					) : (
 						<Destination aria-label='tour preference' />
 					)}
+				</SelectionLayout>
+			</Conditional>
+			<Conditional
+				if={
+					!isOpenDated &&
+					!isMobileStrip &&
+					(validityType === VALIDITY_TYPES.UNTIL_DATE ||
+						validityType ===
+							VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE)
+				}
+			>
+				<SelectionLayout
+					isMobile={isMobile}
+					shouldTruncateDescription={false}
+					description={getTicketValidityDescription()}
+					shouldShowEditLink={false}
+					editRoute=''
+				>
+					<Timer />
 				</SelectionLayout>
 			</Conditional>
 		</Container>

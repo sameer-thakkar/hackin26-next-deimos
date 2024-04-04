@@ -7,7 +7,6 @@ import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { CalendarG3, CalendarGreyShade } from 'Assets/svg/checkout/Calendar';
-import { EditGreyShade } from 'Assets/svg/checkout/Edit';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -158,13 +157,13 @@ const SelectDateLabel = styled.button`
 const TourSelection = styled.div`
 	display: flex;
 	justify-content: space-between;
-	align-items: center;
+	align-items: flex-start;
 `;
 
 const TourDate = styled.div`
 	display: flex;
 	gap: 0.6rem;
-	align-items: center;
+	align-items: flex-start;
 `;
 
 const TourSelectionDate = styled.div<{ $isMobile?: boolean }>`
@@ -172,18 +171,22 @@ const TourSelectionDate = styled.div<{ $isMobile?: boolean }>`
 		$isMobile
 			? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	line-height: ${({ $isMobile }) => ($isMobile ? '16px' : '20px')};
 	color: ${colors.GREY['66']};
 	flex: 1;
 `;
 
-const EditTour = styled.button`
-	cursor: pointer;
-	${getRemValuesForStyling({ padding: 2 })}
+const EditTour = styled.button<{ $isMobile?: boolean }>`
+	${({ $isMobile }) =>
+		$isMobile
+			? getFontDetailsByLabel(TYPE_LABELS.MISC_BOOSTER)
+			: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
 
-	&:hover {
-		border-radius: 2px;
-		background-color: ${colors.GREY.F0};
-	}
+	margin-top: ${({ $isMobile }) => ($isMobile ? '3px' : '2px')};
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: ${colors.BEACH};
+	margin-top: 1px;
 `;
 
 const Seperator = styled.div`
@@ -254,8 +257,8 @@ const TourSelectionDetail = ({
 							</TourSelectionDate>
 						</TourDate>
 						<Conditional if={!isOnSelectPage}>
-							<EditTour>
-								<EditGreyShade />
+							<EditTour $isMobile={isMobile}>
+								{strings.CMN_EDIT}
 							</EditTour>
 						</Conditional>
 					</TourSelection>

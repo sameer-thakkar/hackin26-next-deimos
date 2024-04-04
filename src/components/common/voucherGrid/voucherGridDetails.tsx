@@ -195,7 +195,10 @@ export default function VoucherGridDetails({
 								? strings.VOUCHER.GRID.PICKUP_LOCATION
 								: strings.VOUCHER.GRID.LOCATION_REACH_HERE}
 						</LH4>
-						<p data-testid='qaid-meeting-point-address' className='voucher-grid-paragraph'>
+						<p
+							data-testid='qaid-meeting-point-address'
+							className='voucher-grid-paragraph'
+						>
 							{pickupLocation ?? meetingPointAddress}
 						</p>
 						<Conditional

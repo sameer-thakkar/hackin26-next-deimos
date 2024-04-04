@@ -99,11 +99,14 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 		});
 
 		dispatch(
-			setBookingTourId({
-				id,
-				tourId: parseInt(tourId, 10),
-				defaultSelection: true,
-			}),
+			setBookingTourId(
+				{
+					id,
+					tourId: parseInt(tourId, 10),
+					defaultSelection: true,
+				},
+				false,
+			),
 		);
 
 		dispatch(
@@ -115,11 +118,14 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 		);
 
 		dispatch(
-			setBookingVariantId({
-				id,
-				variantId: Number(variantId),
-				defaultSelection: true,
-			}),
+			setBookingVariantId(
+				{
+					id,
+					variantId: Number(variantId),
+					defaultSelection: true,
+				},
+				false,
+			),
 		);
 
 		dispatch(setBookingTime({ id, time: defaultSlot.startTime }));

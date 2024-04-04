@@ -36,7 +36,6 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import {
 	scrollToFirstInputError,
@@ -50,7 +49,6 @@ import {
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -61,7 +59,6 @@ import { ProductMainCheckout } from '../common/productMainCheckout';
 
 import NewBookingItineraryCard from './bookingItineraryCard/bookingItineraryCard';
 import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
-import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 
 const ButtonContainer = styled.div`
@@ -149,7 +146,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			product,
-			hsid,
 		} = this.props as any;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
 			this.state;
@@ -180,11 +176,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			}
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
-					getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-						hsid,
-						true,
-					);
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
 
@@ -368,8 +359,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			setPaymentError,
-			//@ts-ignore
-			hsid,
 			location,
 		} = this.props;
 		const { pricePayable, profileType, pricePayableAsString } =
@@ -390,12 +379,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			tourId: selectedTourId,
 		});
 
-		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-			hsid,
-			true,
-		);
-
 		if (showLoader) {
 			return <PageLoader />;
 		}
@@ -414,31 +397,17 @@ class SeatmapCheckout extends ProductMainCheckout {
 						ticketValidity={ticketValidity}
 						booking={booking}
 					/>
-					<RenderOneOf
-						positionalConditions={[
-							itineraryCardRedesignExperiment ===
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-							itineraryCardRedesignExperiment !==
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN,
-						]}
-						noDefault
-					>
-						<NewBookingItineraryCard
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-							isCombo={false}
-							showTimerStrip={false}
-							containerRef={
-								this
-									.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
-							}
-						/>
-						<BookingSummarySeatmapCard
-							// @ts-expect-error TS(2769): No overload matches this call.
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-						/>
-					</RenderOneOf>
+
+					<NewBookingItineraryCard
+						onPromoCodeApply={this.handlePromoCodeApply}
+						onPromoCodeInputChange={onPromoCodeInputChange}
+						isCombo={false}
+						showTimerStrip={false}
+						containerRef={
+							this
+								.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
+						}
+					/>
 					<Conditional if={!isApplePaySelected}>
 						<PaymentFailureModal
 							booking={booking}
@@ -469,16 +438,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 							isKeyBoardOpen ? '' : 'fixed'
 						}`}
 					>
-						<Conditional
-							if={
-								itineraryCardRedesignExperiment ===
-								VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
-							}
-						>
-							<TotalPayable
-								priceAsString={pricePayableAsString}
-							/>
-						</Conditional>
+						<TotalPayable priceAsString={pricePayableAsString} />
 						<RenderOneOf
 							positionalConditions={[
 								isApplePaySelected,

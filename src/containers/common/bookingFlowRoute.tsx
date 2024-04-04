@@ -12,7 +12,10 @@ import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId } from 'Utils/analytics';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import {
+	isExternalSeatmapProduct,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -327,8 +330,22 @@ const BookingFlowRouteScreen = ({
 			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
 				calculatedLocationFromQuery;
 
+			if (
+				isExternalSeatmapProduct(product) &&
+				!booking?.seatMapInfo?.length &&
+				calculatedRoute.includes(BOOKING_FLOW_STAGE.CHECKOUT)
+			) {
+				{
+					const updatedRoute = calculatedRoute.replace(
+						BOOKING_FLOW_STAGE.CHECKOUT,
+						BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
+					);
+
+					Router.replace(calculatedPagesRoute, updatedRoute);
+				}
+			}
 			// @ts-expect-error TS(7005): Variable 'stageAsPerQuery' implicitly has an 'any'... Remove this comment to see the full error message
-			if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
+			else if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
 				Router.replace(calculatedPagesRoute, calculatedRoute);
 			} else if (calculatedHref?.includes('/tour')) {
 				Router.replace(calculatedPagesRoute, calculatedRoute);

@@ -31,7 +31,6 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { isHOHOFullScreenPAXEnabled } from 'Utils/hohoSelectPaxPageUtils';
 import { write } from 'Utils/localStorageUtils';
@@ -86,7 +85,6 @@ import {
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
@@ -391,7 +389,7 @@ class BookingFlowData extends React.Component<
 
 	getMobileBookingFlowHeader = () => {
 		// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
-		const { product, pricing, booking, host, location, hsid } = this.props;
+		const { product, pricing, booking, host, location } = this.props;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 
@@ -400,12 +398,6 @@ class BookingFlowData extends React.Component<
 			(product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 				(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
 					stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT));
-
-		const itineraryCardRedesignExperiment = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.ITINERARY_CARD_REDESIGN,
-			hsid,
-			true,
-		);
 
 		const isHOHOPaxSelection =
 			isHOHOFullScreenPAXEnabled(location) &&
@@ -416,10 +408,7 @@ class BookingFlowData extends React.Component<
 
 		const shouldHideHeader = [
 			...POST_CHECKOUT_STAGES,
-			...(itineraryCardRedesignExperiment ===
-			VARIANTS.SHOW_NEW_ITINERARY_CARD_DESIGN
-				? BOOKING_FLOW_CHECKOUT_STAGES
-				: []),
+			...BOOKING_FLOW_CHECKOUT_STAGES,
 		];
 
 		if (
