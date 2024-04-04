@@ -18,6 +18,7 @@ import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 import StickyBanner from 'Containers/common/stickyBanners';
 
+import Analytics from 'Components/common/analytics';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
@@ -183,7 +184,6 @@ const GoogleOneTapSignin = dynamic(
 const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'), {
 	ssr: false,
 });
-const Analytics = dynamic(() => import('Components/common/analytics'));
 const ZendeskChat = dynamic(() => import('Components/common/zendeskChat'), {
 	ssr: false,
 });

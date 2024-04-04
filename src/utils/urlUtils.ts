@@ -736,11 +736,14 @@ export const checkRouteMatch = (routeToCheck: string, location: BaseRouter) => {
 };
 
 export const getNakedDomain = (hostname: string) => {
+	if (hostname.includes('localhost'))
+		return hostname.split(':').at(0) as string;
+	const sliceCount = hostname.includes('deimos.test-headout') ? 2 : 1; // handle ODEs.
 	const domainParts = hostname.split('.');
 	const nakedDomain =
 		domainParts.length === 2
 			? hostname
-			: hostname.split('.').slice(1).join('.');
+			: hostname.split('.').slice(sliceCount).join('.');
 	return nakedDomain;
 };
 

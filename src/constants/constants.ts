@@ -369,6 +369,7 @@ export const COOKIE = {
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
 	LIVE_INVENTORY: 'live-inventory',
 	CONSENT_POLICY_STATE: 'consent-state',
+	HEADOUT_ATTRIBUTION_TRACKER: 'h-attr',
 };
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
@@ -1086,6 +1087,8 @@ export const QUERY_PARAM = {
 	MEMBERSHIP_DATA: 'membership_data',
 	MEMBERSHIP_META: 'membership_meta',
 	HOHO_MWEB_FULL_SCREEN_PAX: 'showFullScreenPax',
+	ATRIBUTION_CHANNEL_ID: 'ci',
+	ATRIBUTION_CHANNEL_META: 'cm',
 };
 
 export const LSCACHE_PARAM = {

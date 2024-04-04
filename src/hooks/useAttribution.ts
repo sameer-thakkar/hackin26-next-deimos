@@ -1,0 +1,135 @@
+import { useCallback, useEffect } from 'react';
+import Cookies from 'nookies';
+
+import { partialObjectEquals } from 'Utils/gen';
+import { getNakedDomain, replacePageQuery } from 'Utils/urlUtils';
+
+import { COOKIE, QUERY_PARAM, TIME } from 'Constants/constants';
+
+type THOAttribution = {
+	ci?: string | null; // Channel Id
+	cm?: string | null; // Channel Metadata
+	ref?: string; // Referrer
+	lp: string; // Landing Page
+	ts: number; // Timestamp
+};
+
+const MAX_ATTRIBUTION_LENGTH = 20;
+
+const useAttribution = () => {
+	const onAttemptAttribution = useCallback(() => {
+		const cookies = Cookies.get();
+		const { search, host, href } = location;
+		const { referrer } = document;
+		const [queryStrippedHref] = href.split('?');
+		const searchParams = new URLSearchParams(search ?? '?');
+		const ci = searchParams.get(QUERY_PARAM.ATRIBUTION_CHANNEL_ID);
+		const cm = searchParams.get(QUERY_PARAM.ATRIBUTION_CHANNEL_META);
+		const currentHost = getNakedDomain(host);
+		/**
+		 * PS: is likely direct traffic, not guaranteed.
+		 * no-follow config and/or privacy centric browsers.
+		 */
+		const isDirectTraffic = !referrer?.length;
+		const isInlinkTraffic = referrer?.includes(currentHost);
+
+		if (ci || cm) {
+			searchParams.delete(QUERY_PARAM.ATRIBUTION_CHANNEL_ID);
+			searchParams.delete(QUERY_PARAM.ATRIBUTION_CHANNEL_META);
+			const query: Record<string, any> = {};
+			const params = searchParams.entries();
+			Array.from(params).forEach(([key, value]) => {
+				query[key] = value;
+			});
+			replacePageQuery(query, false, {});
+		}
+
+		/**
+		 * Attempt to restore cookie.
+		 */
+		let currentAttr: Array<THOAttribution> = [];
+		try {
+			currentAttr = JSON.parse(
+				cookies[COOKIE.HEADOUT_ATTRIBUTION_TRACKER],
+			);
+		} catch (e) {
+			currentAttr = [];
+		}
+		const originalAttrLen = currentAttr.length;
+		const recentMostAttr = currentAttr.at(-1) as THOAttribution;
+
+		switch (true) {
+			// external traffic
+			case !isInlinkTraffic && !!ci?.length:
+				currentAttr.push({
+					ci,
+					...(referrer && { ref: referrer }),
+					...(cm && { cm }),
+					lp: queryStrippedHref,
+					ts: Date.now(),
+				});
+				break;
+
+			// Direct Traffic but has some channel identifers.
+			// or referrer hidden / blocked.
+			case isDirectTraffic && (!!ci?.length || !!cm?.length):
+				currentAttr.push({
+					...(ci && { ci }),
+					...(cm && { cm }),
+					lp: queryStrippedHref,
+					ts: Date.now(),
+				});
+				break;
+
+			// External Legacy Traffic. (no ci && cm)
+			case !isInlinkTraffic && !isDirectTraffic:
+				currentAttr.push({
+					lp: queryStrippedHref,
+					ts: Date.now(),
+					ref: referrer,
+				});
+				break;
+
+			// Default case, is external traffic
+			case !isInlinkTraffic && isDirectTraffic:
+				currentAttr.push({
+					lp: queryStrippedHref,
+					ts: Date.now(),
+				});
+		}
+
+		if (originalAttrLen !== currentAttr.length) {
+			const newAttribution = currentAttr.at(-1) as THOAttribution;
+
+			// If newAttr is identical to recentMostAttr, remove old entry.
+			if (
+				recentMostAttr &&
+				partialObjectEquals(newAttribution, recentMostAttr, ['ts'])
+			) {
+				currentAttr.splice(-2, 2);
+				currentAttr.push({
+					...newAttribution,
+				});
+			}
+			// Keep only the recent most MAX_ATTRIBUTION_LENGTH attributions.
+			currentAttr.splice(0, currentAttr.length - MAX_ATTRIBUTION_LENGTH);
+
+			Cookies.set(
+				{},
+				COOKIE.HEADOUT_ATTRIBUTION_TRACKER,
+				JSON.stringify(currentAttr),
+				{
+					path: '/',
+					domain: currentHost,
+					expires: new Date(Date.now() + TIME.IN_DAYS * 31),
+				},
+			);
+		}
+	}, []);
+
+	useEffect(() => {
+		onAttemptAttribution();
+	}, [onAttemptAttribution]);
+};
+
+export default useAttribution;
