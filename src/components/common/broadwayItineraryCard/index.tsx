@@ -20,6 +20,7 @@ import {
 	TicketTearPoint,
 } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
+import { ExtraChargesPriceBreakup } from 'Components/common/extraChargesPriceBreakup';
 
 import {
 	CalendarIcon,
@@ -56,6 +57,7 @@ export const BookingItineraryCard = ({
 	customDisclaimerHeadingFontStyling = null,
 	addPadding = false,
 	seatsObject,
+	isDesktop,
 }: BroadwayItineraryCardProps) => {
 	const router = useRouter();
 	const lang = (router.query.lang || 'en') as string;
@@ -68,15 +70,14 @@ export const BookingItineraryCard = ({
 	const {
 		selectedDate,
 		selectedTime,
-		selectionMap,
 		selectedTourId,
 		selectedVariantId,
+		selectionMap,
 	} = booking;
 	const numPax = getSelectedNumberFromMap(
 		getDefaultPaxType(pricing),
 		selectionMap,
 	);
-
 	const reservedSectionName = mapBroadwayInboundSectionToDisplayName(
 		mapBroadwayInboundSectionName(seatsObject?.[0]?.section ?? ''),
 	);
@@ -233,6 +234,13 @@ export const BookingItineraryCard = ({
 						</Conditional>
 					</ItineraryDisclaimer>
 				</Conditional>
+				<ExtraChargesPriceBreakup
+					pricing={pricing}
+					booking={booking}
+					product={product}
+					seatNumbers={seatNumbers}
+					isDesktop={isDesktop}
+				/>
 				<PayableWrapper>
 					<div>{strings.CP_TOTAL_PAYABLE}</div>
 					<div>{variantPrice}</div>

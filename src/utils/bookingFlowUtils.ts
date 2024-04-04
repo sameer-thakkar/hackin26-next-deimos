@@ -1975,6 +1975,21 @@ export const isBroadwaySectionSoldOut = ({
 	tourId: string;
 }) => Cookies.get()?.[`broadway-soldout-${tgid}-${date}-${time}-${tourId}`];
 
+export const getSelectedTour = ({
+	pricing,
+	booking,
+}: {
+	pricing: any;
+	booking: any;
+}) => {
+	const { selectedDate, selectedTime, selectedTourId } = booking;
+	const { inventoryMapByDateTime } = pricing;
+
+	return inventoryMapByDateTime?.[selectedDate]?.[selectedTime]?.find(
+		(tour: any) => tour.tourId === selectedTourId,
+	);
+};
+
 export const getBroadwayVariantPrice = ({
 	pricing,
 	booking,
@@ -1984,20 +1999,39 @@ export const getBroadwayVariantPrice = ({
 	booking: any;
 	lang: string;
 }) => {
-	const { inventoryMapByDateTime, currency } = pricing;
-	const { selectedDate, selectedTime, selectionMap, selectedTourId } =
-		booking;
+	const { currency } = pricing;
+	const { selectionMap } = booking;
 	const numPax = getSelectedNumberFromMap(
 		getDefaultPaxType(pricing),
 		selectionMap,
 	);
-	const selectedTour = inventoryMapByDateTime[selectedDate][
-		selectedTime
-	].find((tour: any) => tour.tourId === selectedTourId);
+	const selectedTour = getSelectedTour({ pricing, booking });
+
 	if (!selectedTour) return null;
+
 	const price = getListingPriceFromPriceProfile(selectedTour.priceProfile);
 
 	return getLocalisedPrice(Number(numPax * price), currency, lang);
+};
+
+export const getDefaultPriceProfileData = ({
+	pricing,
+	booking,
+}: {
+	pricing: any;
+	booking: any;
+}) => {
+	const selectedTour = getSelectedTour({ pricing, booking });
+
+	if (!selectedTour) return null;
+
+	const { priceProfileType, persons, groups } = selectedTour.priceProfile;
+
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		return persons?.[0];
+	}
+
+	return groups?.[0];
 };
 
 export const getBroadwaySeatVariantName = ({

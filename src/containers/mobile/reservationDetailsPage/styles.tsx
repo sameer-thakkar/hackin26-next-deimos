@@ -180,21 +180,44 @@ export const BookingTotalPayableWrapper = styled.div`
 	}
 `;
 
-export const BottomBar = styled.div`
+export const TotalPayableRightSection = styled.div`
+	display: flex;
+	justify-content: end;
+	width: fit-content;
+	gap: 0.8rem;
+`;
+
+export const BottomBar = styled.div<{
+	$showBreakup: boolean;
+}>`
 	display: flex;
 	position: fixed;
 	flex-direction: column;
 	bottom: 0;
-	height: 11.6rem;
 	gap: 1.2rem;
 	width: 100%;
 	box-shadow: 0 -0.2rem 1.2rem 0 #5454541a;
 	padding: 1.6rem 2.4rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	z-index: 100;
+
 	.button-container {
 		display: flex;
 		gap: 1.7rem;
+	}
+
+	.extra-charges-breakup-wrapper {
+		${({ $showBreakup }) =>
+			$showBreakup
+				? `max-height: 100%; transition: max-height 400ms ease-in-out, padding 400ms ease-in-out;`
+				: `max-height: 0; padding: 0; transition: max-height 350ms ease-out, padding 350ms ease-out;`};
+		overflow: hidden;
+		height: 100%;
+	}
+
+	.breakup-toggle {
+		transform: ${({ $showBreakup }) =>
+			$showBreakup ? 'rotate(0deg)' : 'rotate(180deg)'};
 	}
 `;
 

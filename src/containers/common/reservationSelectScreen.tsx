@@ -1139,6 +1139,7 @@ const BroadwaySelectPage = ({
 								  )}`
 						}
 						seatsObject={seatsObject}
+						isDesktop={isDesktop}
 					/>
 				);
 				break;
@@ -1497,6 +1498,7 @@ const BroadwaySelectPage = ({
 								/>
 							}
 							editClickHandler={itineraryEditHandlers}
+							isDesktop={isDesktop}
 						/>
 					</BookingBoxWrapper>
 				</Conditional>

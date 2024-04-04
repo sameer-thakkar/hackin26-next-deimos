@@ -79,8 +79,14 @@ export const BookingDetailsContainer = styled.div`
 	height: fit-content;
 	width: 35.2rem;
 	margin-left: auto;
+
 	& > div {
 		border-radius: 0.4rem;
+	}
+
+	.extra-charges-breakup-wrapper {
+		margin-top: 3.2rem;
+		padding-bottom: 0;
 	}
 `;
 

@@ -18,6 +18,7 @@ import {
 	TicketWrapper,
 } from 'Containers/desktop/lofiReservationConfirmationModal/styles';
 
+import { ExtraChargesPriceBreakup } from 'Components/common/extraChargesPriceBreakup';
 import Timer from 'Components/common/timer';
 
 import { CalendarIcon, ClockIcon, UserIcon } from 'Assets/svg/bookingPage';
@@ -197,6 +198,13 @@ const ReservationModal = ({
 							</div>
 						</TicketBody>
 					</TicketWrapper>
+					<ExtraChargesPriceBreakup
+						pricing={pricing}
+						booking={booking}
+						product={product}
+						seatNumbers={seatNumbers}
+						isDesktop={isDesktop}
+					/>
 					<BookingTotalPayableWrapper>
 						<span className='total-payable'>
 							{strings.CP_TOTAL_PAYABLE}
