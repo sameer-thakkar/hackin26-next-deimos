@@ -239,13 +239,15 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 					.sort((a: any, b: any) => {
 						if (
 							a.nextAvailableStartDate &&
-							!b.nextAvailableStartDate
-						) {
-							return -1;
-						} else if (
-							!a.nextAvailableStartDate &&
 							b.nextAvailableStartDate
 						) {
+							return (
+								Date.parse(b.nextAvailableStartDate) -
+								Date.parse(a.nextAvailableStartDate)
+							);
+						} else if (a.nextAvailableStartDate) {
+							return -1;
+						} else if (b.nextAvailableStartDate) {
 							return 1;
 						} else if (
 							a.label !== strings.PPD_OPENS_TOMORROW &&

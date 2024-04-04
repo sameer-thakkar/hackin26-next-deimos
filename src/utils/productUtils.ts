@@ -1828,6 +1828,9 @@ export const getOperatingHoursInfo = (
 					strings.PPD_OPENS_ON,
 					nextAvailableStartDate,
 				),
+				nextAvailableStartDate: currentExperienceDateTime
+					.add(daysUntilNextAvailableDay, 'days')
+					.format(),
 			};
 
 			return updatedOperatingHoursInfo;
