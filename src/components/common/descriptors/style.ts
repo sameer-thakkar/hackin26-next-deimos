@@ -90,6 +90,11 @@ export const IconWrapper = styled.div<{ $backgroundColor: string }>`
 		height: 2rem;
 		width: 2rem;
 	}
+
+	@media only screen and (min-width: 768px) {
+		width: 4.5rem;
+		height: 4.5rem;
+	}
 `;
 
 export const InfoWrapper = styled.div`
@@ -100,12 +105,11 @@ export const InfoWrapper = styled.div`
 	&.bold-subtext {
 		.descriptor {
 			&-label {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-				font-size: 1.2rem;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 
 			&-text {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 			}
 		}
 	}
@@ -139,12 +143,12 @@ export const InfoWrapper = styled.div`
 		&.bold-subtext {
 			.descriptor {
 				&-label {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 				}
 
 				&-text {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-					font-size: 1.5rem;
+					color: ${colors.GREY_DS['G2']};
 				}
 			}
 		}

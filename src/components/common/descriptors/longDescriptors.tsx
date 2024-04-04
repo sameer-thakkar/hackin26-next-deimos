@@ -158,11 +158,17 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 			icon: <Duration />,
 			background: colors.FADED_PALE,
 			label: strings.DURATION,
-			subtext: maxDuration
-				? formatDurationToHoursMinutes(maxDuration)
-				: minDuration
-				? formatDurationToHoursMinutes(minDuration)
-				: '',
+			boldSubtext: true,
+			subtext:
+				maxDuration && minDuration && maxDuration !== minDuration
+					? `${formatDurationToHoursMinutes(
+							minDuration,
+					  )} - ${formatDurationToHoursMinutes(maxDuration)}`
+					: maxDuration
+					? formatDurationToHoursMinutes(maxDuration)
+					: minDuration
+					? formatDurationToHoursMinutes(minDuration)
+					: '',
 		},
 		OPERATING_HOURS: {
 			icon: <OperatingHoursClosed />,
@@ -370,7 +376,9 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 										/>
 									</DescriptorActionTitle>
 
-									<DescriptorTitle>{label}</DescriptorTitle>
+									<DescriptorTitle className='descriptor-label'>
+										{label}
+									</DescriptorTitle>
 								</RenderOneOf>
 
 								<Conditional if={subtext}>
