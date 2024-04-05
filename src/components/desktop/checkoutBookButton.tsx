@@ -55,6 +55,7 @@ const CheckoutBookButton = ({
 					height='4.8rem'
 					onClick={onBookNowClick}
 					disabled={isButtonDisabled && deactivated}
+					data-qa-marker={bookingButtonText}
 				/>
 			);
 	}

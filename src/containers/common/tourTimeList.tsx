@@ -140,11 +140,11 @@ const TourTimeDropdownWrapper = styled.div`
 	}
 `;
 
-const TimeListDropdown = styled.div`
+const TimeListDropdown = styled.div<{ modalView?: boolean }>`
 	padding: 0;
 	display: grid;
 	max-height: 48rem;
-	overflow: ${props => ((props as any).modalView ? 'scroll' : 'visible')};
+	overflow: ${props => (props.modalView ? 'scroll' : 'visible')};
 
 	.core-dropdown {
 		width: 40rem;
@@ -615,8 +615,10 @@ class TourTimeList extends React.Component<
 								: strings.SELECT_PREFERRED_TIME}
 						</LSpan>
 					</TitleText>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
-					<TimeListDropdown modalView={modalView}>
+					<TimeListDropdown
+						modalView={modalView}
+						data-qa-marker='time-dropdown'
+					>
 						{isDesktop ? (
 							<TabularDropdown
 								open={isDropdownOpen}

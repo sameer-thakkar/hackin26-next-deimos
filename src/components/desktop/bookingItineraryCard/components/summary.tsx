@@ -157,15 +157,13 @@ export const Summary = ({
 		<Layout $showBorder={!hasFeeDiscountSection}>
 			<Conditional if={!hidePricingBlock}>
 				<Spacing>
-					<FlexLayout>
-						<Text
-							data-qa-marker={
-								QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
-									.TOTAL_PAYABLE
-							}
-						>
-							{strings.CP_TOTAL_PAYABLE}
-						</Text>
+					<FlexLayout
+						data-qa-marker={
+							QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
+								.TOTAL_PAYABLE
+						}
+					>
+						<Text>{strings.CP_TOTAL_PAYABLE}</Text>
 						<Text>{priceAsString}</Text>
 					</FlexLayout>
 					<Conditional if={billableCurrency?.code !== currency?.code}>

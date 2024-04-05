@@ -123,6 +123,7 @@ type VariantCardProps = {
 	desktopCardWidth: number;
 	cardMargin: number;
 	selected: boolean;
+	index: number;
 };
 
 const VariantCard = ({
@@ -134,6 +135,7 @@ const VariantCard = ({
 	desktopCardWidth,
 	cardMargin,
 	listingPrice,
+	index,
 }: VariantCardProps) => (
 	<VariantCardWrapper
 		className='variant-card'
@@ -141,9 +143,15 @@ const VariantCard = ({
 		cardMargin={cardMargin}
 		onClick={() => handleClick(variantId)}
 		selected={selected}
+		data-qa-marker={`tour-variant-card-${index + 1}`}
 	>
 		<Name>
-			<span className='name-text'>{name}</span>
+			<span
+				className='name-text'
+				data-qa-marker={`tour-variant-name-${index + 1}`}
+			>
+				{name}
+			</span>
 		</Name>
 		<Price>
 			<PriceBlock
@@ -161,6 +169,8 @@ const VariantCard = ({
 					!selected && strings.CMN_SELECT.toLowerCase(),
 				)}
 				icon={selected && <TickSvg className='tick-svg' />}
+				data-qa-marker={`tour-CTA-select-${index + 1}`}
+				aria-disabled={selected}
 			/>
 		</ButtonWrapper>
 		<Description>

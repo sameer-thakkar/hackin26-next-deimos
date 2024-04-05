@@ -32,7 +32,7 @@ const TourDateListWrapper = ({
 	};
 
 	return (
-		<div className='date-list-wrapper'>
+		<div className='date-list-wrapper' data-qa-marker='date-strip'>
 			{sortedInventoryDates?.length > 1 ? (
 				<HorizontalTourDateList
 					// @ts-expect-error TS(2769): No overload matches this call.

@@ -458,6 +458,7 @@ const ComboSelectScreen = ({
 									$allTourDatesSelected={
 										!unchosenTourDateIndexes.length
 									}
+									data-qa-marker='total-payable'
 								>
 									{strings.CP_TOTAL_PAYABLE}: {totalPayable}
 								</TotalPayable>

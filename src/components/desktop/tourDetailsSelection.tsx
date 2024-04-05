@@ -141,10 +141,13 @@ const TourDetailsSelection = ({
 	return (
 		<TourDetailsWrapper
 			ref={element => (scrollRef.current[tourIndex] = element)}
+			data-qa-marker={`variant-${tourIndex + 1}`}
 		>
 			<TourSectionHeading>
-				<StepNumber>{tourIndex + 1}</StepNumber>
-				<TourName>
+				<StepNumber data-qa-marker={`variant-number-${tourIndex + 1}`}>
+					{tourIndex + 1}
+				</StepNumber>
+				<TourName data-qa-marker={`variant-title-${tourIndex + 1}`}>
 					<LSpan className='tour-name-text'>
 						{getPrefixedTourName(tour)}
 					</LSpan>
@@ -175,7 +178,12 @@ const TourDetailsSelection = ({
 					<Conditional if={!showLoader}>
 						<TitleLayout>
 							<TitleText>
-								<LSpan className='select-text'>
+								<LSpan
+									className='select-text'
+									data-qa-marker={`variant-pax${
+										tourIndex + 1
+									}`}
+								>
 									{strings.CP_SELECT_NUMBER_OF_TIX}
 								</LSpan>
 							</TitleText>

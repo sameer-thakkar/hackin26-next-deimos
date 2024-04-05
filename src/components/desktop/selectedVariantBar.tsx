@@ -121,6 +121,7 @@ const SelectedVariantBar = ({
 					color='purps'
 					variant='primary'
 					isLoading={isButtonLoading}
+					data-qa-marker='tour-CTA-button'
 					onClick={() => {
 						setIsButtonLoading(true);
 						setTimeout(() => {

@@ -87,23 +87,26 @@ const VariantCardList = ({
 	const [cardsToTheRight, setCardsToTheRight] = React.useState(
 		availableVariants.length - elementsToShow,
 	);
-	const variantCards = availableVariants.map((variant: any) => {
-		const { id, name, listingPrice, variantInfo } = variant;
-		if (!listingPrice) return null;
-		return (
-			<VariantCard
-				variantId={id}
-				key={id}
-				handleClick={id => selectVariant(id)}
-				name={name}
-				desc={variantInfo}
-				desktopCardWidth={desktopVariantCardWidth}
-				cardMargin={variantCardMargin}
-				selected={id === selectedVariantId}
-				listingPrice={listingPrice}
-			/>
-		);
-	});
+	const variantCards = availableVariants.map(
+		(variant: any, index: number) => {
+			const { id, name, listingPrice, variantInfo } = variant;
+			if (!listingPrice) return null;
+			return (
+				<VariantCard
+					variantId={id}
+					key={id}
+					handleClick={id => selectVariant(id)}
+					name={name}
+					desc={variantInfo}
+					desktopCardWidth={desktopVariantCardWidth}
+					cardMargin={variantCardMargin}
+					selected={id === selectedVariantId}
+					listingPrice={listingPrice}
+					index={index}
+				/>
+			);
+		},
+	);
 	const sliderContent = (
 		<VariantCardSlider
 			$sliderPos={

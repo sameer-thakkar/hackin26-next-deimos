@@ -174,6 +174,7 @@ const ContentBookButton = ({
 				color='purps'
 				variant='primary'
 				onClick={isProductAvailable ? onClick : noop}
+				data-qa-marker='tour-CTA-button'
 			/>
 		</BookNowButtonContainer>
 	);

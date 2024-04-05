@@ -441,13 +441,16 @@ class TourPersonSelection extends React.Component<Props> {
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
 		const profileText = description || getProfileText(ageFrom, ageTo);
+		const paxName = strings.CP_PERSON_TYPES[type]?.singular || displayName;
 
 		return (
-			<div key={type} className='person-profile'>
+			<div
+				key={type}
+				className='person-profile'
+				data-qa-marker={`pax-${paxName}`}
+			>
 				<div className='profile-description'>
-					<LP className='profile-type'>
-						{strings.CP_PERSON_TYPES[type]?.singular || displayName}
-					</LP>
+					<LP className='profile-type'>{paxName}</LP>
 					<p className='profile-text'>{profileText}</p>
 				</div>
 				<NumberPicker

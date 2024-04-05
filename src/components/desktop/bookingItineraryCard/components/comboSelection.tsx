@@ -245,9 +245,16 @@ const TourSelectionDetail = ({
 			$isOnSelectPage={isOnSelectPage}
 			onClick={() => !isOnSelectPage && onTourEdit()}
 		>
-			<TourNumber>{tourNumber}</TourNumber>
+			<TourNumber data-qa-marker={`variant-number-${tourNumber}`}>
+				{tourNumber}
+			</TourNumber>
 			<TourDescription $isMobile={isMobile}>
-				<TourText $isMobile={isMobile}>{tourName}</TourText>
+				<TourText
+					$isMobile={isMobile}
+					data-qa-marker={`variant-it-title-${tourNumber}`}
+				>
+					{tourName}
+				</TourText>
 				<Conditional if={tourSelectionDate}>
 					<TourSelection>
 						<TourDate>
@@ -349,6 +356,7 @@ const TourSelectionAndPax = ({
 						</PaxLayout>
 						<SelectDateLabel
 							onClick={() => scrollToTour?.(tourNumber - 1)}
+							data-qa-marker={`select-it-date-${tourNumber}`}
 						>
 							{strings.SELECT_A_DATE}
 						</SelectDateLabel>

@@ -392,7 +392,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 				// @ts-expect-error TS(2769): No overload matches this call.
 				isCalendarOpen={isCalendarOpen}
 			>
-				<div className='more-dates-button'>
+				<div className='more-dates-button' data-qa-marker='more-dates'>
 					<CalendarIconSvg />
 					<p className='more-dates-button-text'>
 						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
