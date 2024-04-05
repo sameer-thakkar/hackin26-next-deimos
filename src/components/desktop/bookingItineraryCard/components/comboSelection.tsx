@@ -245,7 +245,7 @@ const TourSelectionDetail = ({
 			$isOnSelectPage={isOnSelectPage}
 			onClick={() => !isOnSelectPage && onTourEdit()}
 		>
-			<TourNumber data-qa-marker={`variant-number-${tourNumber}`}>
+			<TourNumber data-qa-marker={`variant-it-number-${tourNumber}`}>
 				{tourNumber}
 			</TourNumber>
 			<TourDescription $isMobile={isMobile}>
