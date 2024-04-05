@@ -3,6 +3,18 @@ import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import {
+	Container,
+	Gallery,
+	GalleryItem as StyledGalleryItem,
+	Heading,
+	HeadingContainer,
+	InnerContainer,
+} from 'Containers/common/personaAffinity/entryBox/styles';
+import type {
+	TGalleryItemProps,
+	TPersonaEntryBoxProps,
+} from 'Containers/common/personaAffinity/entryBox/types';
 import PersonaImage from 'Containers/common/personaAffinity/image';
 
 import Conditional from 'Components/common/conditional';
@@ -24,16 +36,6 @@ import {
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import {
-	Container,
-	Gallery,
-	GalleryItem as StyledGalleryItem,
-	Heading,
-	HeadingContainer,
-	InnerContainer,
-} from './styles';
-import type { TGalleryItemProps, TPersonaEntryBoxProps } from './types';
 
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),

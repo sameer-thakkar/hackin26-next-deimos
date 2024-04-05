@@ -12,11 +12,18 @@ const entryBoxImageStyles = css`
 	--padding: 1.2rem;
 	margin: 0.8rem 0;
 	--image-br: 0.8rem;
-	box-shadow: 0px 2px 8px 0px #0000000d;
+	box-shadow: 0 2px 8px 0 #0000000d;
 	border: 1px solid ${colors.GREY_DS.G7};
+	height: 100%;
+	width: 100%;
+	justify-content: stretch;
 
 	svg {
 		top: calc(var(--height) - 1.9 * var(--padding));
+	}
+
+	img {
+		margin-bottom: 0.4rem;
 	}
 
 	@media (max-width: 768px) {
@@ -36,7 +43,8 @@ export const PersonaTitle = styled.div`
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 	text-align: center;
-	margin-top: 0.4rem;
+	margin: auto 0;
+	white-space: pre-wrap;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
@@ -55,7 +63,7 @@ const headerImageStyles = css`
 
 	transform: rotate(-4.5deg);
 	border-radius: 1.6rem;
-	box-shadow: 0px 2px 8px 0px #0000000d;
+	box-shadow: 0 2px 8px 0 #0000000d;
 
 	svg {
 		bottom: calc(var(--padding) - 0.2rem);
@@ -83,15 +91,14 @@ const headerImageStyles = css`
 `;
 
 export const PersonaImageContainer = styled.div<{ $isHeader?: boolean }>`
-	${({ $isHeader }) => ($isHeader ? headerImageStyles : entryBoxImageStyles)}
 	background-color: white;
 	overflow: hidden;
-
 	padding: var(--padding);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+	${({ $isHeader }) => ($isHeader ? headerImageStyles : entryBoxImageStyles)}
 
 	position: relative;
 

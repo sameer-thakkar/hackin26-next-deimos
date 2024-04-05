@@ -1,8 +1,11 @@
+import {
+	PersonaImageContainer,
+	PersonaTitle,
+} from 'Containers/common/personaAffinity/image/styles';
+
 import Image from 'Components/common/image';
 
 import PersonaPaperOverlay from 'Assets/svg/personaPaperOverlay';
-
-import { PersonaImageContainer, PersonaTitle } from './styles';
 
 type Props = {
 	imageUrl?: string;

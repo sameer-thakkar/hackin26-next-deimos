@@ -2,6 +2,8 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { SlidesWrapper } from 'Components/common/customSwiper/styles';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -26,6 +28,12 @@ export const InnerContainer = styled.div`
 		max-width: none;
 		min-width: 100%;
 		gap: 0.8rem;
+	}
+
+	@media only screen and (min-width: 768px), print {
+		${SlidesWrapper} {
+			margin-left: -1.2rem;
+		}
 	}
 `;
 
@@ -85,25 +93,22 @@ export const pill = css`
 `;
 
 export const PersonaImage = styled.div`
-	${pill}
+	${pill};
 	overflow: hidden;
 
 	--height: 18rem;
-	--width: 28.2rem;
-
 	height: var(--height);
-	width: var(--width);
+	width: 100%;
 
 	img {
 		height: var(--height);
-		width: var(--width);
+		width: 100%;
 		transition: all 0.3s;
 		transition-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
 	}
 
 	@media (max-width: 768px) {
 		--height: 10rem;
-		--width: 15.6rem;
 	}
 `;
 
@@ -113,10 +118,14 @@ export const GalleryItem = styled.div`
 	justify-content: center;
 	align-items: center;
 	gap: 1.2rem;
-	height: min-content;
+	height: 100%;
 	cursor: pointer;
+	width: 15.6rem;
 
 	@media (min-width: 768px) {
+		margin: 0 1.2rem;
+		width: 28.2rem;
+
 		&:hover {
 			${PersonaImage} {
 				img {
