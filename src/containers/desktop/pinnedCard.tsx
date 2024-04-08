@@ -80,10 +80,15 @@ const ProductImage = styled.div`
 	border-radius: 1.6rem 0 0 1.6rem;
 	overflow: hidden;
 	isolation: isolate;
+
+	@media only screen and (max-width: 1250px) {
+		// filling the image to full container in case of smaller laptops
+		height: 100%;
+	}
 `;
 
 const ProductContentSection = styled.div`
-	padding: 3.2rem 2.4rem 2.4rem;
+	padding: 2rem 2.4rem;
 	display: flex;
 	flex-direction: column;
 `;
