@@ -118,7 +118,6 @@ describe('Desktop >> Checkout Screen', () => {
 		initialState.bookings[9379].userFields[0][0].value = 'Manas Kumar';
 		initialState.bookings[9379].userFields[0][1] = {
 			id: 53984,
-			errorMessage: null,
 			required: true,
 			tourId: 17000,
 			maxLength: 40,
@@ -128,7 +127,6 @@ describe('Desktop >> Checkout Screen', () => {
 			value: '+919620279612',
 			level: 'PRIMARY_CUSTOMER',
 			name: 'PHONE',
-			tourUserCustomFieldEnumValues: null,
 			displayName: 'Phone',
 			dataType: 'STRING',
 			edited: false,

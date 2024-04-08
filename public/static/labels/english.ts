@@ -649,6 +649,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
 	CPUD_NAME_HELPER_TEXT: 'Same as on your ID',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please add the full name',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
 	CPUD_ERROR_MAX_PAX: 'Maximum {0} people are allowed for this tour',

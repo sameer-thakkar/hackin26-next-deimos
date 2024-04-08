@@ -604,6 +604,8 @@ export const IT = {
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
 	CPUD_NAME_HELPER_TEXT:
 		"Usa gli stessi dati presenti sul tuo documento d'identità",
+	USER_FIELDS_NAME_DESCRIPTION: 'Come sul documento di identità',
+	USER_FIELDS_UNQIUE_NAME: 'I nomi degli ospiti non possono essere identici.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
 	CPUD_ERROR_WEIGHT: 'Per favore, inserisci un peso valido',
 	CPUD_ERROR_MAX_PAX:

@@ -561,6 +561,9 @@ export const AR = {
 	CPUD_ERROR_EMAIL: 'أضف معرف بريد إلكتروني صالحًا',
 	CPUD_DROPDOWN_HELP: 'ابحث أو حدد خيارك',
 	CPUD_NAME_HELPER_TEXT: 'مطابق لبطاقة الهوية',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'الرجاء إضافة الاسم الكامل',
 	CPUD_ERROR_WEIGHT: 'الرجاء إدخال وزن صالح',
 	CPUD_ERROR_MAX_PAX: 'الحد الأقصى المسموح به لعدد {0} شخص لهذه الجولة',

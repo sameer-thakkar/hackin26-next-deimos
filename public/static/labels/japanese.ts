@@ -400,6 +400,9 @@ export const JA = {
 	CPUD_ERROR_EMAIL: '有効なメールアドレスを入力してください',
 	CPUD_DROPDOWN_HELP: 'オプションを検索または選択してください',
 	CPUD_NAME_HELPER_TEXT: 'IDの名前と同じ',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '氏名を追加',
 	CPUD_ERROR_WEIGHT: '有効な体重を入力してください',
 	CPUD_ERROR_MAX_PAX: 'このツアーには最大{0}人が参加できます',

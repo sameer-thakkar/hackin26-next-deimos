@@ -510,6 +510,9 @@ export const ID = {
 	CPUD_ERROR_EMAIL: 'Tambahkan ID email yang valid',
 	CPUD_DROPDOWN_HELP: 'Cari atau pilih opsi Anda',
 	CPUD_NAME_HELPER_TEXT: 'Sama seperti di ID Anda',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Silakan tambahkan nama lengkap',
 	CPUD_ERROR_WEIGHT: 'Silakan masukkan berat yang valid',
 	CPUD_ERROR_MAX_PAX: 'Jumlah maksimal peserta tur ini adalah {0} orang',

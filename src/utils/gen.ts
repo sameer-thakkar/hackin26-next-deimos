@@ -310,7 +310,7 @@ export const fromEntries = (iterable: any) =>
 		{},
 	);
 
-export const isEmptyString = (val: any) => val && val.length > 0;
+export const isEmptyString = (val: any) => val && val.trim().length > 0;
 
 export const isNonEmptyObject = (obj: any) =>
 	obj && typeof obj === 'object' && Object.keys(obj).length > 0;

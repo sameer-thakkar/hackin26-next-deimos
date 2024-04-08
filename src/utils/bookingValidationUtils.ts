@@ -1,19 +1,19 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
 
 import { getCommonTourUserFields } from 'Utils/bookingUtils';
-import { checkIsCorrectNumType, flatten, isEmptyString } from 'Utils/gen';
+import { checkIsCorrectNumType, isEmptyString } from 'Utils/gen';
 import {
 	checkEmail,
 	checkFullName,
 	formatErrorMessage,
 	getCustomerCount,
 	getFieldId,
-	getInvalidCustomFields,
 	getTotalPassengersFromBooking,
 	getUserFieldErrorMessage,
 	UNKNOWN_ERROR,
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
+	validateUniqueFullName,
 } from 'Utils/validationUtils';
 
 import {
@@ -64,6 +64,27 @@ export const checkPhoneNumberValidity = (field: any) => {
 	}
 
 	return value && parsePhoneNumberFromString(String(value))?.isValid();
+};
+
+const checkNameFieldValidity = ({
+	userFields,
+	currentIndex,
+	currentValue,
+}: {
+	userFields: any;
+	currentIndex: number;
+	currentValue: string;
+}) => {
+	const hasFullName = checkFullName(currentValue);
+
+	if (!hasFullName) {
+		return false;
+	}
+
+	return !validateUniqueFullName({
+		userFields,
+		currentSelectionIndex: currentIndex,
+	});
 };
 
 const checkBookingEmail = (value?: string) => {
@@ -133,90 +154,113 @@ const getCombosUserFields = (booking: any) => {
 	return userFields;
 };
 
-export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
-	let userFields;
-	if (isCombo) {
-		userFields = getCombosUserFields(booking);
-	} else {
-		userFields = booking?.userFields;
-	}
-	// @ts-expect-error TS(7034): Variable 'errorsArray' implicitly has type 'any[]'... Remove this comment to see the full error message
-	const errorsArray = [];
-	userFields?.forEach((user: any) => {
-		user.forEach((field: any) => {
-			const {
-				value: fieldValue,
-				name: fieldName,
-				countryDialCode,
-				unFormattedValue,
-				required,
-			} = field;
-			const fieldId = getFieldId(field);
-			const validationFunc = getUserFieldValidationFunc(field);
-			const errorMsg = getUserFieldErrorMessage(field);
-			const error = (
-				fieldValue && fieldName === FIELD_NAME.PHONE
-					? checkPhoneNumberValidity({
-							value: unFormattedValue,
-							countryDialCode,
-							phoneNumber: fieldValue,
-					  })
-					: validationFunc(fieldValue)
-			)
-				? ''
-				: errorMsg;
-			if (error && required) {
-				const isValid = !error;
-				errorsArray.push({ isValid, error, fieldId });
-			}
+const validateUserField = ({
+	field,
+	currentIndex,
+	userFields,
+	errorsArray,
+}: {
+	field: Record<string, any>;
+	currentIndex: number;
+	userFields: any;
+	errorsArray: {
+		isValid: boolean;
+		error: string;
+		fieldId: string;
+		userFieldsSize: number | null;
+	}[];
+}) => {
+	const {
+		value: fieldValue,
+		name: fieldName,
+		countryDialCode,
+		unFormattedValue,
+		required,
+	} = field;
+	const fieldId = getFieldId(field);
+	const validationFunc =
+		fieldName === FIELD_NAME.NAME
+			? () =>
+					checkNameFieldValidity({
+						userFields,
+						currentIndex,
+						currentValue: fieldValue,
+					})
+			: getUserFieldValidationFunc(field);
+	const errorMsg = getUserFieldErrorMessage(field);
+	const error = (
+		fieldValue && fieldName === FIELD_NAME.PHONE
+			? checkPhoneNumberValidity({
+					value: unFormattedValue,
+					countryDialCode,
+					phoneNumber: fieldValue,
+			  })
+			: validationFunc(fieldValue)
+	)
+		? ''
+		: errorMsg;
+	if (error && required) {
+		const isValid = !error;
+		errorsArray.push({
+			isValid,
+			error,
+			fieldId,
+			userFieldsSize: null,
 		});
-	});
+	}
+};
+
+export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
+	const errorsArray: {
+		isValid: boolean;
+		error: string;
+		fieldId: string;
+		userFieldsSize: number;
+	}[] = [];
+	let userFieldsSize: number;
 	if (isCombo) {
 		const { comboSelections } = booking;
-		const invalidCustomFields = flatten(
-			Object.values(comboSelections)?.map(tourSelections =>
-				getInvalidCustomFields((tourSelections as any)?.tourUserFields),
-			),
-		);
-		invalidCustomFields.forEach(field => {
-			const {
-				value: fieldValue,
-				name: fieldName,
-				countryDialCode,
-				unFormattedValue,
-				required,
-			} = field;
+		const userFields = getCombosUserFields(booking);
+		userFieldsSize = userFields?.length;
+		Object.values(comboSelections).forEach((tourSelectionData: any) => {
+			const { tourUserFields: comboUserFields } = tourSelectionData;
 
-			const fieldId = getFieldId(field);
-			const validationFunc = getUserFieldValidationFunc(field);
-			const errorMsg = getUserFieldErrorMessage(field);
-			const error = (
-				fieldValue && fieldName === FIELD_NAME.PHONE
-					? checkPhoneNumberValidity({
-							value: unFormattedValue,
-							countryDialCode,
-							phoneNumber: fieldValue,
-					  })
-					: validationFunc(fieldValue)
-			)
-				? ''
-				: errorMsg;
-			if (error && required) {
-				const isValid = !error;
-				errorsArray.push({ isValid, error, fieldId });
-			}
+			comboUserFields?.forEach((user: any, currentIndex: number) => {
+				user.forEach((field: any) =>
+					validateUserField({
+						field,
+						currentIndex,
+						userFields: comboUserFields,
+						errorsArray,
+					}),
+				);
+			});
+		});
+	} else {
+		const userFields = booking?.userFields;
+		userFieldsSize = userFields?.length;
+
+		userFields?.forEach((user: any, currentIndex: number) => {
+			user.forEach((field: any) =>
+				validateUserField({
+					field,
+					currentIndex,
+					userFields,
+					errorsArray,
+				}),
+			);
 		});
 	}
+
 	if (errorsArray.length) {
 		// for now send first error
-		// @ts-expect-error TS(7005): Variable 'errorsArray' implicitly has an 'any[]' t... Remove this comment to see the full error message
 		return errorsArray[0];
 	}
 	return {
 		isValid: true,
 		fieldId: '',
 		error: '',
-		userFieldsSize: userFields?.length,
+		userFieldsSize,
 	};
 };
 

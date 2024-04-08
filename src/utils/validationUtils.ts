@@ -5,7 +5,6 @@ import { isNonEmptyObject } from 'Utils/gen';
 
 import {
 	ADYEN,
-	FIELD_LEVEL,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	PAYMENT_FIELD_NAME,
@@ -62,6 +61,44 @@ export const checkFullName = (fullName: any) => {
 	}
 
 	return hasAtLeastTwoParts && hasAtLeastOneNonInitial;
+};
+
+export const validateUniqueFullName = ({
+	userFields,
+	currentSelectionIndex,
+}: {
+	userFields: any;
+	currentSelectionIndex: number;
+}): string | null => {
+	if (!userFields) {
+		return null;
+	}
+
+	const currentSelectedUserFieldNameValue = userFields[currentSelectionIndex]
+		?.find((field: any) => field.name === FIELD_NAME.NAME)
+		?.value?.trim()
+		?.toLocaleLowerCase();
+
+	if (!currentSelectedUserFieldNameValue) {
+		return null;
+	}
+
+	const hasSameFullNameValue = userFields.some((user: any, idx: number) => {
+		if (idx === currentSelectionIndex) {
+			return false;
+		}
+
+		const nameUserField = user.find(
+			(field: any) => field.name === FIELD_NAME.NAME,
+		);
+
+		return (
+			nameUserField?.value?.trim()?.toLocaleLowerCase() ===
+			currentSelectedUserFieldNameValue
+		);
+	});
+
+	return hasSameFullNameValue ? strings.USER_FIELDS_UNQIUE_NAME : null;
 };
 
 export const checkEmail = (
@@ -282,19 +319,6 @@ export const isParsedAmountValid = (parsedAmount: any, scale: any) => {
 	const regex = scale === 2 ? /^[0-9]\d*((\.\d{0,2})?)$/ : /^[1-9][0-9]*$/;
 	return parsedAmount && regex.test(parsedAmount);
 };
-
-export const getInvalidCustomFields = (userFields: any) =>
-	userFields.map(
-		(userField: any, guestIndex: any) =>
-			userField.filter(
-				(field: any) =>
-					(field?.name === FIELD_NAME.CUSTOM ||
-						(field?.level === FIELD_LEVEL.ALL_CUSTOMER &&
-							guestIndex > 0)) &&
-					field?.required &&
-					field?.value?.length === 0,
-			)?.length > 0,
-	);
 
 export const validateTourPaxSelections = (
 	tourSelectionMap: any,

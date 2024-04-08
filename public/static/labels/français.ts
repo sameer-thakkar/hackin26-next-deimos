@@ -653,6 +653,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
 	CPUD_NAME_HELPER_TEXT:
 		"Veillez à entrer la même information que sur votre carte d'identité.",
+	USER_FIELDS_NAME_DESCRIPTION:
+		"Identique à celui qui figure sur la carte d'identité.",
+	USER_FIELDS_UNQIUE_NAME:
+		'Les noms des participant·e·s ne peuvent pas être identiques.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Ajoutez le nom complet.',
 	CPUD_ERROR_WEIGHT: 'Veuillez entrer le poids.',
 	CPUD_ERROR_MAX_PAX:

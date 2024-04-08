@@ -648,6 +648,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'Die E-Mail-Adresse enthält ungültige Zeichen',
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
 	CPUD_NAME_HELPER_TEXT: 'Wie auf Ihrem Ausweis angegeben',
+	USER_FIELDS_NAME_DESCRIPTION: 'Wie auf dem Ausweis angegeben',
+	USER_FIELDS_UNQIUE_NAME: 'Gästenamen können nicht identisch sein',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte einen vollständigen Namen eingeben',
 	CPUD_ERROR_WEIGHT: 'Bitte ein gültiges Gewicht eingeben',
 	CPUD_ERROR_MAX_PAX: 'Maximal {0} Personen können an dieser Tour teilnehmen',

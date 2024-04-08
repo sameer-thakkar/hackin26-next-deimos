@@ -1,0 +1,68 @@
+import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
+import { strings } from 'Constants/strings';
+
+import { validateUniqueFullName } from './validationUtils';
+
+describe('validationUtils', () => {
+	it('util >> validateUniqueFullName', () => {
+		const bookingState = initialStateForSelectMultiDate.bookings[9379];
+		bookingState.userFields[0][0].value = 'Manas Kumar';
+
+		bookingState.userFields.push([
+			{
+				id: 53982,
+				required: true,
+				tourId: 17000,
+				vendorId: null,
+				value: 'Manas Kumar',
+				level: 'ALL_CUSTOMER',
+				name: 'NAME',
+				userFieldOptions: null,
+				dataType: 'STRING',
+				displayName: 'Full Name',
+				description: 'Please enter your full name',
+				type: 'NAME',
+				edited: false,
+			},
+		]);
+
+		expect(
+			validateUniqueFullName({
+				userFields: bookingState.userFields,
+				currentSelectionIndex: 0,
+			}),
+		).toEqual(strings.USER_FIELDS_UNQIUE_NAME);
+
+		expect(
+			validateUniqueFullName({
+				userFields: bookingState.userFields,
+				currentSelectionIndex: 1,
+			}),
+		).toEqual(strings.USER_FIELDS_UNQIUE_NAME);
+
+		bookingState.userFields[0][0].value = 'Manas Kumar 26';
+
+		expect(
+			validateUniqueFullName({
+				userFields: bookingState.userFields,
+				currentSelectionIndex: 1,
+			}),
+		).toEqual(null);
+
+		expect(
+			validateUniqueFullName({
+				userFields: null,
+				currentSelectionIndex: 1,
+			}),
+		).toEqual(null);
+
+		bookingState.userFields[0][0].value = '';
+
+		expect(
+			validateUniqueFullName({
+				userFields: bookingState.userFields,
+				currentSelectionIndex: 0,
+			}),
+		).toEqual(null);
+	});
+});

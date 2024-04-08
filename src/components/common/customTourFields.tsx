@@ -17,6 +17,7 @@ import {
 	getTourUserFields,
 } from 'Utils/bookingUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { validateUniqueFullName } from 'Utils/validationUtils';
 
 import { FIELD_NAME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -97,8 +98,14 @@ const CustomTourFields = ({
 	};
 
 	const getField = (field: any, index: any, guestIndex: any) => {
-		const { displayName, dataType, name, required, value, description } =
-			field;
+		const {
+			displayName,
+			dataType,
+			name,
+			required,
+			value,
+			description = '',
+		} = field;
 
 		if (name !== FIELD_NAME.CUSTOM && guestIndex === 0) return null;
 
@@ -111,7 +118,7 @@ const CustomTourFields = ({
 		}
 
 		const checkErrorMessage = (inputValue: any) =>
-			inputValue?.length < 1 &&
+			inputValue?.trim()?.length < 1 &&
 			required &&
 			forceValidate &&
 			strings.ERROR_IS_REQUIRED;
@@ -125,7 +132,16 @@ const CustomTourFields = ({
 			});
 		};
 
-		const showErrorMessage = checkErrorMessage(value);
+		let showErrorMessage = checkErrorMessage(value);
+
+		if (name === FIELD_NAME.NAME) {
+			showErrorMessage =
+				showErrorMessage ||
+				validateUniqueFullName({
+					userFields,
+					currentSelectionIndex: guestIndex,
+				});
+		}
 
 		if (dataType === 'ENUM') {
 			const values = field?.userFieldOptions;
@@ -203,7 +219,11 @@ const CustomTourFields = ({
 					size='full'
 					title={displayNameLabel}
 					error={showErrorMessage}
-					subtitle={description ?? ''}
+					subtitle={
+						!description && name === FIELD_NAME.NAME
+							? strings.USER_FIELDS_NAME_DESCRIPTION
+							: description
+					}
 					tailwind={showErrorMessage && isMobile ? 'mb-3 w-full' : ''}
 				>
 					<Input

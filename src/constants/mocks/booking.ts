@@ -23955,7 +23955,7 @@ export const initialStateForSelectMultiDate = {
 						required: true,
 						tourId: 17000,
 						vendorId: null,
-						value: '+',
+						value: '',
 						level: 'PRIMARY_CUSTOMER',
 						name: 'PHONE',
 						userFieldOptions: null,
@@ -23965,7 +23965,7 @@ export const initialStateForSelectMultiDate = {
 						type: 'PHONE',
 						edited: false,
 						unFormattedValue: '',
-						countryDialCode: '+39',
+						countryDialCode: '+91',
 					},
 					{
 						id: 53983,

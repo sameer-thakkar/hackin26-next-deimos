@@ -631,6 +631,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'De e-mail bevat ongeldige tekens',
 	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
 	CPUD_NAME_HELPER_TEXT: 'Hetzelfde als op je ID',
+	USER_FIELDS_NAME_DESCRIPTION: 'Zoals vermeld op de identiteitskaart',
+	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voeg volledige naam toe',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
 	CPUD_ERROR_MAX_PAX: 'Er zijn maximaal {0} mensen toegestaan bij deze tour',

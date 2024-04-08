@@ -424,6 +424,9 @@ export const KO = {
 	CPUD_ERROR_EMAIL: '유효한 이메일 주소를 입력하세요',
 	CPUD_DROPDOWN_HELP: '옵션을 검색 또는 선택하세요',
 	CPUD_NAME_HELPER_TEXT: 'ID와 동일하게 입력하세요',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '이름을 추가하세요',
 	CPUD_ERROR_WEIGHT: '정확한 몸무게를 입력하세요',
 	CPUD_ERROR_MAX_PAX: '해당 투어는 최대 {0} 의 인원을 수용합니다',

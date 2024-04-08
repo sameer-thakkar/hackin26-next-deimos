@@ -97,8 +97,8 @@ describe('desktop >> customFields', () => {
 		).toBeInTheDocument();
 	});
 
-	it('should render userFields with all the guest details', () => {
-		renderWithEnv(<CustomFieldsContainer />, {
+	it('should render userFields with all the guest details and should not have duplicate names', async () => {
+		const { container } = renderWithEnv(<CustomFieldsContainer />, {
 			initialState: {
 				...initialStateForSelectMultiDate,
 				bookings: {
@@ -125,6 +125,25 @@ describe('desktop >> customFields', () => {
 		expect(screen.getByText('Enter guest details')).toBeInTheDocument();
 		expect(screen.getByText('Primary guest')).toBeInTheDocument();
 		expect(screen.getByText('Guest 2')).toBeInTheDocument();
+
+		const secondaryGuestFullNameField =
+			container.querySelectorAll('#full-name')[1];
+		const DOBField = container.querySelector(
+			'#date-of\\ birth\\ \\(yyyy-mm-dd\\)-0',
+		) as Element;
+
+		await act(async () => {
+			await userEvent.click(secondaryGuestFullNameField);
+			await userEvent.type(secondaryGuestFullNameField, 'Manas Kumar');
+			await userEvent.type(DOBField, '26 Feb');
+			await userEvent.click(screen.getByText('Enter guest details'));
+		});
+
+		expect(
+			screen.getByText(
+				/Guest names cannot be the same for more than one guest./,
+			),
+		).toBeInTheDocument();
 	});
 
 	it('should render the combo bookings fields successfully', () => {

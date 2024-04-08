@@ -664,6 +664,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
 	CPUD_NAME_HELPER_TEXT:
 		'Introduce el nombre tal y como aparece en tu identificación',
+	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
+	USER_FIELDS_UNQIUE_NAME:
+		'Los nombres de los participantes no pueden ser idénticos.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Por favor introduce el nombre completo',
 	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:

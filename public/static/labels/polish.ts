@@ -556,6 +556,9 @@ export const PL = {
 	CPUD_ERROR_EMAIL: 'Wprowadź ważny adres e-mail',
 	CPUD_DROPDOWN_HELP: 'Szukaj lub wybierz swoją opcję',
 	CPUD_NAME_HELPER_TEXT: 'Takie same jak w Twoim dowodzie osobistym',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Wprowadź pełne imię i nazwisko',
 	CPUD_ERROR_WEIGHT: 'Wprowadź prawidłową wagę',
 	CPUD_ERROR_MAX_PAX: 'Na tę wycieczkę może udać się maksymalnie {0} ludzi',

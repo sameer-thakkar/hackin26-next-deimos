@@ -382,6 +382,9 @@ export const ZH_HANT = {
 	CPUD_ERROR_EMAIL: '請輸入正確電子郵件地址',
 	CPUD_DROPDOWN_HELP: '搜索或選擇您的選項',
 	CPUD_NAME_HELPER_TEXT: '與您護照上的一致',
+	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
+	USER_FIELDS_UNQIUE_NAME:
+		'Guest names cannot be the same for more than one guest.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '請輸入體重',
 	CPUD_ERROR_MAX_PAX: '此行程最多{0}人出行',

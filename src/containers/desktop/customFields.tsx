@@ -50,6 +50,7 @@ import {
 	checkEmail,
 	formatErrorMessage,
 	getZendeskInvalidCharacters,
+	validateUniqueFullName,
 } from 'Utils/validationUtils';
 
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
@@ -472,7 +473,7 @@ class CustomFields extends React.Component<any, any> {
 				return strings.PMPCMN_NUMBER_ERROR;
 			}
 
-			return inputValue?.length < 1 && required && forceValidate
+			return inputValue?.trim()?.length < 1 && required && forceValidate
 				? strings.ERROR_IS_REQUIRED
 				: null;
 		};
@@ -515,6 +516,14 @@ class CustomFields extends React.Component<any, any> {
 
 		// Showing nothing on correct HTML
 		if (name === FIELD_NAME.NAME) {
+			const errorMessage =
+				showErrorMessage && showErrorMessage.length > 1
+					? strings.PMPCMN_ADD_PMPCMN_FULL_NAME
+					: validateUniqueFullName({
+							userFields: customerIndex === 0 ? null : userFields,
+							currentSelectionIndex: customerIndex,
+					  });
+
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
@@ -524,12 +533,10 @@ class CustomFields extends React.Component<any, any> {
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_FULL_NAME}
-						subtitle={subText}
-						error={
-							showErrorMessage && showErrorMessage.length > 1
-								? strings.PMPCMN_ADD_PMPCMN_FULL_NAME
-								: null
+						subtitle={
+							subText || strings.USER_FIELDS_NAME_DESCRIPTION
 						}
+						error={errorMessage ?? null}
 						forElement='full-name'
 						qaMarkers={getUserFieldQAMarkers(
 							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.FULL_NAME,
@@ -537,8 +544,8 @@ class CustomFields extends React.Component<any, any> {
 					>
 						<Input
 							size='full'
-							className={showErrorMessage ? 'input-error' : ''}
-							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
+							className={errorMessage ? 'input-error' : ''}
+							tailwind={errorMessage ? 'border-rhapsody' : ''}
 							handleBlur={blurHandler}
 							defaultValue={value}
 							id={'full-name'}

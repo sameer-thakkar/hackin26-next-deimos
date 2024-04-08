@@ -639,6 +639,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'O endereço de e-mail contém caracteres inválidos',
 	CPUD_DROPDOWN_HELP: 'Procure ou selecione sua opção',
 	CPUD_NAME_HELPER_TEXT: 'Como em seu documento de identidade',
+	USER_FIELDS_NAME_DESCRIPTION: 'Como no documento de identidade',
+	USER_FIELDS_UNQIUE_NAME: 'Os nomes dos visitantes não podem ser idênticos.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira o nome completo',
 	CPUD_ERROR_WEIGHT: 'Insira um peso válido',
 	CPUD_ERROR_MAX_PAX: 'Máximo de {0} pessoas permitidas nesta experiência',
