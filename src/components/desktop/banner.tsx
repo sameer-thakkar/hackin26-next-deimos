@@ -62,6 +62,7 @@ const BannerSubHeading = styled.p`
 const SliderImageWrapper = styled.div`
 	width: 100%;
 	position: relative;
+	height: 100%;
 `;
 
 type Props = {

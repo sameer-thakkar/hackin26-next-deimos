@@ -4,6 +4,7 @@ import styled from 'styled-components';
 
 import { Swiper } from 'Components/common/customSwiper';
 import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
+import { SlidesWrapper } from 'Components/common/customSwiper/styles';
 import Banner from 'Components/desktop/banner';
 
 import { getBanners } from 'Utils/stateUtils';
@@ -57,6 +58,10 @@ const FeedPageBanner = styled.div<{
 	.next-button-wrapper,
 	.prev-button-wrapper {
 		top: 25rem;
+	}
+
+	${SlidesWrapper} {
+		overflow-y: hidden;
 	}
 `;
 
