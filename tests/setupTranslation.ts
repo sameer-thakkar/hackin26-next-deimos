@@ -25,6 +25,7 @@ jest.mock('Constants/strings', () => ({
 					}),
 				string,
 			),
+		setConteent: () => {},
 		...AquaEnglish,
 		...DeimosEnglish,
 	},
