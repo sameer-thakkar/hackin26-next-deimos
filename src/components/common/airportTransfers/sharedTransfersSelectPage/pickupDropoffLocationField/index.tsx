@@ -4,6 +4,7 @@ import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
+import { notify } from 'Components/common/notify';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { Info } from 'Assets/commonSvgs';
@@ -15,6 +16,8 @@ import { ChevronDownSvg } from 'Assets/svg/productPage';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
+
+import { NOTIFY_TOAST_TYPES } from 'Constants/constants';
 
 import { TOption, TPickupDropoffLocationFieldProps } from './interface';
 import {
@@ -36,11 +39,13 @@ export const PickupDropoffLocationField = ({
 	isMobile = false,
 	showNoBorderOnMobile,
 	ignoredClickElementRefs,
-	className,
 	onOptionSelect,
 	isOptionSelectionOpen,
 	setIsOptionSelectionOpen,
-	mwebDrawerHeadingLabel,
+	className,
+	showSingleLocationToastOnDesktop,
+	animateChevron,
+	type,
 }: TPickupDropoffLocationFieldProps) => {
 	const hasMultipleOptions = options?.length > 1;
 
@@ -69,7 +74,31 @@ export const PickupDropoffLocationField = ({
 	const handleFieldClick = (
 		e: React.MouseEvent<HTMLDivElement, MouseEvent>,
 	) => {
-		if (!hasMultipleOptions) return;
+		if (!hasMultipleOptions) {
+			if (isMobile) {
+				notify.show(
+					type === 'DESTINATION'
+						? strings.SHARED_AIRPORT_TRANSFER
+								.ONLY_ONE_DESTINATION_AVAILABLE
+						: strings.SHARED_AIRPORT_TRANSFER
+								.ONLY_ONE_AIRPORT_AVAILABLE,
+					NOTIFY_TOAST_TYPES.WARN,
+					2000,
+				);
+			} else {
+				showSingleLocationToastOnDesktop?.({
+					text:
+						type === 'DESTINATION'
+							? strings.SHARED_AIRPORT_TRANSFER
+									.ONLY_ONE_DESTINATION_AVAILABLE
+							: strings.SHARED_AIRPORT_TRANSFER
+									.ONLY_ONE_AIRPORT_AVAILABLE,
+					show: true,
+				});
+			}
+
+			return;
+		}
 
 		trackFilterClick(isOptionSelectionOpen, position);
 
@@ -187,7 +216,7 @@ export const PickupDropoffLocationField = ({
 						<ChevronDownSvg
 							className={`chevron ${
 								isOptionSelectionOpen ? 'dropdown-open' : ''
-							}`}
+							} ${animateChevron ? 'animate-chevron' : ''}`}
 						/>
 					</div>
 				) : null}
@@ -248,7 +277,7 @@ export const PickupDropoffLocationField = ({
 					popupHeight='50vh'
 					backgroundZIndex={1001} // more than header and bottom bar z-index
 					showCloseButton
-					heading={mwebDrawerHeadingLabel}
+					heading={label.withoutValue}
 					onClose={() => setIsOptionSelectionOpen(false)}
 				>
 					<div className='scroll'>

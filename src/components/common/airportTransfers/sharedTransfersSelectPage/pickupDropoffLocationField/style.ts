@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
@@ -46,6 +46,13 @@ export const FieldWrapper = styled.div<{
 		}
 	}
 `;
+
+const bounceRight = keyframes`
+  0% {opacity: 0; transform: translateY(-8px)}
+  20%{opacity: 1; transform:translateY(0px)}
+  80%{opacity: 1; transform:translateY(0px)}
+  100%{opacity: 0; transform:translateY(8px)} 
+  `;
 
 export const FieldContainer = styled.div<{
 	$clickable?: boolean;
@@ -158,9 +165,18 @@ export const FieldContainer = styled.div<{
 		}
 
 		.chevron {
-			transform: rotate(-90deg);
+			rotate: -90deg;
 			width: 1.4rem;
 			height: 1.4rem;
+			margin-right: 0.8rem;
+		}
+
+		.animate-chevron {
+			transition: transform 300ms cubic-bezier(0.3, 1, 0.7, 1);
+			animation-name: ${bounceRight};
+			animation-duration: 1.5s;
+			animation-iteration-count: infinite;
+			animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1.5);
 		}
 
 		.dropdown-open {
@@ -201,8 +217,9 @@ export const StyledLabel = styled.div<{
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				  `
 				: css`
-						color: ${COLORS.GRAY.G4};
-						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+						color: ${COLORS.GRAY.G3};
+						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+						font-size: 1.5rem;
 				  `};
 	} ;
 `;

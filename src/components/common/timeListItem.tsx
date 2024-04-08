@@ -413,7 +413,7 @@ const TimeListItem = ({
 		: null;
 
 	const isSharedAirportTransferFlow =
-		useSelector(state => getProduct(state, tgid)?.flowType) ===
+		useSelector(state => getProduct(state, tour?.productId)?.flowType) ===
 		BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
 	if (
@@ -423,6 +423,7 @@ const TimeListItem = ({
 		inventoryType !== INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
 	) {
 		const { startTime, endTime } = inventory;
+
 		return (
 			<TimeListStrip>
 				<ClockMin className='min-clock' />

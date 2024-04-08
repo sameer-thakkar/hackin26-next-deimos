@@ -2159,5 +2159,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Versuchen Sie, die Filter zurückzusetzen, um Ergebnisse zu sehen',
 		RESET_FILTERS: 'Filter zurücksetzen',
 		READ_LESS: 'Weniger lesen',
+		SELECT_YOUR_TICKET: 'Wählen Sie Ihr Ticket',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE:
+			'Es ist nur eine Ticketoption verfügbar',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Es ist nur ein Ziel verfügbar',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Es ist nur ein Flughafen verfügbar',
 	},
 };

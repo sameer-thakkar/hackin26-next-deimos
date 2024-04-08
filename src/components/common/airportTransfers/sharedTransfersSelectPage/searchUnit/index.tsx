@@ -44,6 +44,7 @@ import {
 	animateSwapLocationFields,
 	closeAndOpenAlreadyOpenDropdown,
 	generateOptions,
+	getFirstLocationFieldToOpen,
 	getTerminalDisplayValue,
 	shouldShowRoundTripValidityBanner,
 } from './utils';
@@ -63,7 +64,7 @@ export function SearchUnit({
 	setIsTerminalOptionsOpen,
 	isDestinationOptionsOpen,
 	setIsDestinationOptionsOpen,
-	sectionRef,
+	showSingleLocationToastOnDesktop,
 }: TSearchUnitProps) {
 	const tripType = selectionState.TRIP_TYPE;
 	const selectedDirection = selectionState.DIRECTION;
@@ -186,8 +187,6 @@ export function SearchUnit({
 		setTripType(TRIP_TYPE_OPTIONS.ONE_WAY);
 	};
 
-	const isFirstTapOnRoundTripTab = useRef(true);
-
 	const handleRoundTripTabClick = () => {
 		closeAndOpenAlreadyOpenDropdown(
 			isTerminalOptionsOpen,
@@ -195,34 +194,6 @@ export function SearchUnit({
 			setIsTerminalOptionsOpen,
 			setIsDestinationOptionsOpen,
 		);
-
-		const showRoundTripValidityBanner = shouldShowRoundTripValidityBanner(
-			{
-				...selectionState,
-				TRIP_TYPE: TRIP_TYPE_OPTIONS.ROUND_TRIP,
-			},
-			potentialPropertyValuesMap,
-		);
-
-		if (isFirstTapOnRoundTripTab.current && showRoundTripValidityBanner) {
-			isFirstTapOnRoundTripTab.current = false;
-
-			const sectionTop = sectionRef.current?.getBoundingClientRect()?.top;
-
-			// scroll only if its not already at the top of the section
-
-			if (sectionTop && sectionTop > 100) {
-				setTimeout(
-					() => {
-						window.scrollTo({
-							top: sectionTop - 80,
-							behavior: 'smooth',
-						});
-					},
-					isMobile ? 500 : 650,
-				);
-			}
-		}
 
 		setTripType(TRIP_TYPE_OPTIONS.ROUND_TRIP);
 	};
@@ -252,11 +223,12 @@ export function SearchUnit({
 	const handleTerminalOptionSelect = (option: any) => {
 		setSelectionState({ ...selectionState, TERMINAL: option.value });
 
-		if (
+		const isDestinationSelectionNext =
 			potentialPropertyValuesMap.DESTINATION.length > 1 &&
 			!selectionState.DESTINATION &&
-			selectionState.DIRECTION === DIRECTION_OPTIONS.FROM_AIRPORT
-		) {
+			selectionState.DIRECTION === DIRECTION_OPTIONS.FROM_AIRPORT;
+
+		if (isDestinationSelectionNext) {
 			setTimeout(() => {
 				setIsDestinationOptionsOpen(true);
 			}, 300);
@@ -266,11 +238,12 @@ export function SearchUnit({
 	const handleDestinationOptionSelect = (option: any) => {
 		setSelectionState({ ...selectionState, DESTINATION: option.value });
 
-		if (
+		const isTerminalSelectionNext =
 			potentialPropertyValuesMap.TERMINAL?.length > 1 &&
 			!selectionState.TERMINAL &&
-			selectionState.DIRECTION === DIRECTION_OPTIONS.TO_AIRPORT
-		) {
+			selectionState.DIRECTION === DIRECTION_OPTIONS.TO_AIRPORT;
+
+		if (isTerminalSelectionNext) {
 			setTimeout(() => {
 				setIsTerminalOptionsOpen(true);
 			}, 300);
@@ -278,7 +251,7 @@ export function SearchUnit({
 	};
 
 	return (
-		<div>
+		<div className='search-unit-wrapper'>
 			<SearchUnitContainer
 				$isAnyPopupOpenOnMweb={
 					isTerminalOptionsOpen || isDestinationOptionsOpen
@@ -315,6 +288,7 @@ export function SearchUnit({
 				<InputsWrapper $areTabButtonsHidden={doesOnlyOneTripTypeExist}>
 					<BorderedContainer>
 						<PickupDropoffLocationField
+							type='AIRPORT'
 							isOptionSelectionOpen={isTerminalOptionsOpen}
 							setIsOptionSelectionOpen={setIsTerminalOptionsOpen}
 							className={LOCATION_FIELD_CLASS}
@@ -365,10 +339,14 @@ export function SearchUnit({
 								) ?? null
 							}
 							onOptionSelect={handleTerminalOptionSelect}
-							mwebDrawerHeadingLabel={
-								direction !== DIRECTION_OPTIONS.FROM_AIRPORT
-									? strings.SHARED_AIRPORT_TRANSFER.WHERE_TO
-									: strings.SHARED_AIRPORT_TRANSFER.WHERE_FROM
+							showSingleLocationToastOnDesktop={
+								showSingleLocationToastOnDesktop
+							}
+							animateChevron={
+								getFirstLocationFieldToOpen(
+									selectionState,
+									potentialPropertyValuesMap,
+								) === 'TERMINAL'
 							}
 						/>
 
@@ -396,9 +374,13 @@ export function SearchUnit({
 						</div>
 
 						<PickupDropoffLocationField
+							type='DESTINATION'
 							isOptionSelectionOpen={isDestinationOptionsOpen}
 							setIsOptionSelectionOpen={
 								setIsDestinationOptionsOpen
+							}
+							showSingleLocationToastOnDesktop={
+								showSingleLocationToastOnDesktop
 							}
 							className={LOCATION_FIELD_CLASS}
 							ignoredClickElementRefs={[
@@ -437,11 +419,6 @@ export function SearchUnit({
 													.FROM,
 									  }
 							}
-							mwebDrawerHeadingLabel={
-								direction === DIRECTION_OPTIONS.FROM_AIRPORT
-									? strings.SHARED_AIRPORT_TRANSFER.WHERE_TO
-									: strings.SHARED_AIRPORT_TRANSFER.WHERE_FROM
-							}
 							displayValue={selectionState.DESTINATION ?? ''}
 							options={destinationOptions}
 							selectedOption={
@@ -450,6 +427,12 @@ export function SearchUnit({
 								) ?? null
 							}
 							onOptionSelect={handleDestinationOptionSelect}
+							animateChevron={
+								getFirstLocationFieldToOpen(
+									selectionState,
+									potentialPropertyValuesMap,
+								) === 'DESTINATION'
+							}
 						/>
 					</BorderedContainer>
 				</InputsWrapper>

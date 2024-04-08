@@ -2199,5 +2199,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Prueba a restablecer los filtros para ver los resultados',
 		RESET_FILTERS: 'Restablecer filtros',
 		READ_LESS: 'Leer menos',
+		SELECT_YOUR_TICKET: 'Selecciona el tipo de billete',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE:
+			'Solo hay una opción de billete disponible',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Solo hay un destino disponible',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
 	},
 };

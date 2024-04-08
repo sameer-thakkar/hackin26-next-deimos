@@ -10,7 +10,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const SearchUnitContainer = styled.div<{
 	$isAnyPopupOpenOnMweb?: boolean;
 }>`
-	margin-top: -0.8rem;
+	margin-top: -1rem;
 	position: relative;
 
 	z-index: 1;

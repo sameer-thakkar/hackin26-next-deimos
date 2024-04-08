@@ -94,7 +94,7 @@ const ToastNotification = styled.div<{
 	}
 
 	.warning-icon {
-		margin-right: 1rem;
+		margin-right: 0.8rem;
 	}
 
 	.close-icon {

@@ -17,6 +17,8 @@ import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import PageLoader from 'Components/common/pageLoader';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
+
 import { useOpenFirstLocationField } from 'Hooks/sharedAirportTransfers/useOpenFirstLocationField';
 import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLoading';
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
@@ -59,8 +61,9 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import BottomBar from '../bottomBar';
+import TimeList from '../timeList';
 
-import { Section, SelectScreenWrapper } from './style';
+import { Section, SelectScreenWrapper, SingleTourTimeList } from './style';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -77,6 +80,8 @@ export const SharedAirportTransferSelectScreenMobile = ({
 	const [isNextAvailableDateClick, setIsNextAvailableDateClick] =
 		useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(false);
+	const [skipSingleTimeScrollAnimation, setSkipSingleTimeScrollAnimation] =
+		useState(true);
 
 	const searchUnitSectionRef = useRef<HTMLDivElement>(null);
 
@@ -96,6 +101,10 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		selectedTourId,
 		selectedVariantId,
 	} = useSelector(state => getBooking(state, productId));
+
+	const [shouldAutoSelectTourId, setShouldAutoSelectTourId] = useState(
+		!!selectedTourId,
+	);
 
 	const inventoryData = useSelector(state =>
 		getCalendarInventories(state, productId),
@@ -149,6 +158,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		productId: parseInt(productId as string),
 		selectedDate,
 		selectionState,
+		disable: !shouldAutoSelectTourId,
 	});
 
 	const {
@@ -206,6 +216,8 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		}
 	}, [pricing, isPriceFetchInProgress]);
 
+	useEffect(() => {}, []);
+
 	const onMoreDatesClick = () => {
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		setShowLoader(true);
@@ -234,8 +246,13 @@ export const SharedAirportTransferSelectScreenMobile = ({
 	};
 
 	const stage = BOOKING_FLOW_STAGE.SELECT;
+
+	const isSingleTime =
+		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
+			?.length === 1;
+
 	const nextStage =
-		subStage === ''
+		subStage === '' && !isSingleTime
 			? BOOKING_FLOW_SUBSTAGE.TIME
 			: BOOKING_FLOW_SUBSTAGE.PAX;
 
@@ -270,7 +287,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 
 	const bookPageInstructions = getBookPageInstructions(product);
 
-	const timeSelectionTitle = getTourTimeSectionTitle(
+	const timeSelectionTitle = getTierSelectionSectionTitle(
 		inventoryData?.inventoryMap,
 	);
 
@@ -304,6 +321,25 @@ export const SharedAirportTransferSelectScreenMobile = ({
 			)}
 
 			<Section>
+				<SearchUnit
+					isMobile
+					potentialPropertyValuesMap={potentialPropertyValuesMap}
+					availableTourIdPropertiesMap={availableTourIdProperitesMap}
+					availableTerminals={
+						availableProperitesBasedOnSelection.TERMINAL
+					}
+					availableDestinations={
+						availableProperitesBasedOnSelection.DESTINATION
+					}
+					selectionState={selectionState}
+					setSelectionState={withSimulateLoading(setSelectionState)}
+					selectedDate={selectedDate}
+					isTerminalOptionsOpen={isTerminalOptionsOpen}
+					setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
+					isDestinationOptionsOpen={isDestinationOptionsOpen}
+					setIsDestinationOptionsOpen={setIsDestinationOptionsOpen}
+				/>
+
 				<div className='date-select-text'>
 					<TextBlock
 						as='h2'
@@ -340,36 +376,38 @@ export const SharedAirportTransferSelectScreenMobile = ({
 			</Section>
 
 			<Section ref={searchUnitSectionRef} className='last-section'>
-				<Conditional if={timeSelectionTitle}>
-					<TextBlock
-						as='h2'
-						className='block'
-						typeSetLabel={TYPE_LABELS.HEADING_XS}
-						color={COLORS.GRAY.G1}
-					>
-						{timeSelectionTitle}
-					</TextBlock>
-				</Conditional>
+				<div>
+					<Conditional if={timeSelectionTitle && !hideTierSelection}>
+						<TextBlock
+							as='h2'
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+							color={COLORS.GRAY.G1}
+						>
+							{timeSelectionTitle}
+						</TextBlock>
+					</Conditional>
 
-				<SearchUnit
-					isMobile
-					potentialPropertyValuesMap={potentialPropertyValuesMap}
-					availableTourIdPropertiesMap={availableTourIdProperitesMap}
-					availableTerminals={
-						availableProperitesBasedOnSelection.TERMINAL
-					}
-					availableDestinations={
-						availableProperitesBasedOnSelection.DESTINATION
-					}
-					selectionState={selectionState}
-					setSelectionState={withSimulateLoading(setSelectionState)}
-					selectedDate={selectedDate}
-					isTerminalOptionsOpen={isTerminalOptionsOpen}
-					setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
-					isDestinationOptionsOpen={isDestinationOptionsOpen}
-					setIsDestinationOptionsOpen={setIsDestinationOptionsOpen}
-					sectionRef={searchUnitSectionRef}
-				/>
+					<Conditional
+						if={
+							!potentialPropertyValuesMap.TIER &&
+							!hideTierSelection
+						}
+					>
+						<TextBlock
+							as='div'
+							color={COLORS.GRAY.G2}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							className='only-one-ticket-text'
+						>
+							<LightningSvg />{' '}
+							{
+								strings.SHARED_AIRPORT_TRANSFER
+									.ONLY_ONE_TICKET_TYPE_AVAILABLE
+							}
+						</TextBlock>
+					</Conditional>
+				</div>
 
 				<Conditional if={finalFilteredTourIds.length === 0}>
 					<NoResultsErrorState
@@ -391,10 +429,26 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						selectedDate={selectedDate}
 						possibleTiers={potentialPropertyValuesMap['TIER']}
 						selectionState={selectionState}
-						setSelectionState={setSelectionState}
+						setSelectionState={state => {
+							setSkipSingleTimeScrollAnimation(false);
+							setSelectionState(state);
+						}}
 						isLoading={isLoading}
+						setShouldAutoSelectTourId={setShouldAutoSelectTourId}
+						selectedTourId={selectedTourId}
 					/>
 				</FadeInAnimate>
+
+				<Conditional if={!!selectedTourId}>
+					<SingleTourTimeList>
+						<TimeList
+							id={productId}
+							tourId={selectedTourId}
+							shouldAutoScroll={isSingleTime}
+							scrollIntoView={skipSingleTimeScrollAnimation}
+						/>
+					</SingleTourTimeList>
+				</Conditional>
 			</Section>
 
 			{children}
@@ -414,6 +468,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 					right: 0,
 					zIndex: 1111,
 				}}
+				enterTransitionDelayString={isSingleTime ? '400ms' : ''}
 			>
 				<BottomBar
 					containerClassName='shared-at-bottom-bar'
@@ -448,10 +503,10 @@ export const SharedAirportTransferSelectScreenMobile = ({
 	);
 };
 
-const getTourTimeSectionTitle = (inventoryMap: any) => {
+const getTierSelectionSectionTitle = (inventoryMap: any) => {
 	if (isUnavailableProduct(inventoryMap)) {
 		return null;
 	}
 
-	return strings.VP_TITLE_SELECT_PREFERENCE;
+	return strings.SHARED_AIRPORT_TRANSFER.SELECT_YOUR_TICKET;
 };

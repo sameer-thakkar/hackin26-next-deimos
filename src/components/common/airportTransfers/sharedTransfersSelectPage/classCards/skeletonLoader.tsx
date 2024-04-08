@@ -2,21 +2,37 @@ import styled, { keyframes } from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
 
+import Conditional from 'Components/common/conditional';
+
+import PlatformUtils from 'Utils/platformUtils';
+
 export const CardSkeletonLoader = ({
 	isFullWidth = true,
 }: {
 	isFullWidth?: boolean;
 }) => {
+	const isMobile = !PlatformUtils.isDesktop();
 	if (isFullWidth) {
 		return (
 			<Container>
 				<FlexBox>
-					<Box $width='60%' $margin='0' />
-					<Box $width='10%' $margin='0' />
+					<Box $width={isMobile ? '85%' : '60%'} $margin='0' />
+					<Conditional if={!isMobile}>
+						<Box $width='10%' $margin='0' />
+					</Conditional>
 				</FlexBox>
+
+				<Conditional if={isMobile}>
+					<Box
+						$width='25%'
+						$height='1.4rem'
+						$margin='1.6rem 0 0.4rem 0'
+					/>
+					<Box $width='30%' $height='2rem' $margin='0 0 0.4rem 0' />
+				</Conditional>
 				<Box
 					$width='100%'
-					$height='6rem'
+					$height={isMobile ? '5rem' : '6rem'}
 					$margin='1.6rem 0 0 0'
 					$borderRadius='0.8rem'
 					className='full-width'

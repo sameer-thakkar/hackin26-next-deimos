@@ -25,5 +25,13 @@ export type TPickupDropoffLocationFieldProps = {
 	className: string;
 	isOptionSelectionOpen: boolean;
 	setIsOptionSelectionOpen: (value: boolean) => void;
-	mwebDrawerHeadingLabel: string;
+	showSingleLocationToastOnDesktop?: ({
+		text,
+		show,
+	}: {
+		text: string;
+		show: boolean;
+	}) => void;
+	animateChevron: boolean;
+	type: 'AIRPORT' | 'DESTINATION';
 };

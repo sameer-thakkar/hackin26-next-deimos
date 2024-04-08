@@ -20,5 +20,11 @@ export type TSearchUnitProps = {
 	setIsTerminalOptionsOpen: Dispatch<SetStateAction<boolean>>;
 	isDestinationOptionsOpen: boolean;
 	setIsDestinationOptionsOpen: Dispatch<SetStateAction<boolean>>;
-	sectionRef: React.RefObject<HTMLDivElement>;
+	showSingleLocationToastOnDesktop?: ({
+		text,
+		show,
+	}: {
+		text: string;
+		show: boolean;
+	}) => void;
 };

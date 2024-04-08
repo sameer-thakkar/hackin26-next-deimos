@@ -3,12 +3,15 @@ import { Transition } from 'react-transition-group';
 
 const defaultAnimationDuration = 300;
 
-const transitionStyles = {
-	entering: { transform: 'translateY(0%)', transitionDelay: '100ms' },
+const transitionStyles = (enterTransitionDelayString = '100ms') => ({
+	entering: {
+		transform: 'translateY(0%)',
+		transitionDelay: enterTransitionDelayString,
+	},
 	entered: { transform: 'translateY(0%)' },
 	exiting: { transform: 'translateY(140%)' },
 	exited: { transform: 'translateY(140%)' },
-};
+});
 
 interface SlideInAnimateProps {
 	in: boolean;
@@ -18,6 +21,7 @@ interface SlideInAnimateProps {
 	noAnimateOnExit?: boolean;
 	wrapperQAMarker?: string;
 	additionalStyles?: React.CSSProperties;
+	enterTransitionDelayString?: string;
 }
 
 export function SlideInAnimate({
@@ -28,8 +32,13 @@ export function SlideInAnimate({
 	noAnimateOnExit = false,
 	wrapperQAMarker,
 	additionalStyles,
+	enterTransitionDelayString,
 }: SlideInAnimateProps) {
 	const nodeRef = useRef(null);
+
+	const transitionStylesWithDelay = transitionStyles(
+		enterTransitionDelayString,
+	);
 
 	return (
 		<Transition nodeRef={nodeRef} in={inProp} timeout={animateDurationInMS}>
@@ -42,7 +51,7 @@ export function SlideInAnimate({
 						transition: noAnimateOnExit
 							? ''
 							: `transform ${animateDurationInMS}ms cubic-bezier(0.3, 1, 0.7, 1)`,
-						...transitionStyles[
+						...(transitionStylesWithDelay as any)[
 							state as keyof typeof transitionStyles
 						],
 					}}

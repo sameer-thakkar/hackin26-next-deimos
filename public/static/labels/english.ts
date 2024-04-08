@@ -2212,5 +2212,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		TRY_RESETTING_FILTERS: 'Try resetting filters to see results',
 		RESET_FILTERS: 'Reset filters',
 		READ_LESS: 'Read less',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE: 'Only one ticket type is available',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Only one destination is available',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Only one airport is available',
+		SELECT_YOUR_TICKET: 'Select your ticket',
 	},
 };

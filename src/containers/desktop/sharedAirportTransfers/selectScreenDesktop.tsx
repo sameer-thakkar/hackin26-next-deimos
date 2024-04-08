@@ -12,8 +12,12 @@ import { SearchUnit } from 'Components/common/airportTransfers/sharedTransfersSe
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
+
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
+import { CloseMin, InfoIcon } from 'Assets/svg/selectScreen';
 
 import { useOpenFirstLocationField } from 'Hooks/sharedAirportTransfers/useOpenFirstLocationField';
 import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLoading';
@@ -53,7 +57,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 import BookingFlowHeader from '../bookingFlowHeader';
 import TimeListWrapper from '../TimeList/timeList';
 
-import { MainContainer, MainContentWrapper, Section } from './style';
+import {
+	InfoBanner,
+	MainContainer,
+	MainContentWrapper,
+	Section,
+} from './style';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -63,7 +72,15 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 	const [shouldScrollToTimeSelection, setShouldScrollToTimeSelection] =
 		useState(false);
 
-	const searchUnitSectionRef = useRef<HTMLDivElement>(null);
+	const [
+		showSingleLocationOptionToastOnDesktop,
+		setShowSingleLocationOptionToastOnDesktop,
+	] = useState({
+		text: '',
+		show: false,
+	});
+
+	const tierSelectionUnit = useRef<HTMLDivElement>(null);
 
 	const router = useRouter();
 	const { id: productId, couponCode } = router.query;
@@ -292,13 +309,62 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						/>
 					</Conditional>
 
+					<Conditional
+						if={showSingleLocationOptionToastOnDesktop.show}
+					>
+						<InfoBanner>
+							<InfoIcon />
+							<LSpan className='block'>
+								{showSingleLocationOptionToastOnDesktop.text}
+							</LSpan>
+							<CloseMin
+								className={'close-icon'}
+								onClick={() =>
+									setShowSingleLocationOptionToastOnDesktop({
+										text: '',
+										show: false,
+									})
+								}
+							/>
+						</InfoBanner>
+					</Conditional>
+
 					<Section>
+						<SearchUnit
+							selectedDate={selectedDate}
+							potentialPropertyValuesMap={
+								potentialPropertyValuesMap
+							}
+							availableTourIdPropertiesMap={
+								availableTourIdProperitesMap
+							}
+							availableTerminals={
+								availableProperitesBasedOnSelection.TERMINAL
+							}
+							availableDestinations={
+								availableProperitesBasedOnSelection.DESTINATION
+							}
+							selectionState={selectionState}
+							setSelectionState={withSimulateLoading(
+								setSelectionState,
+							)}
+							isTerminalOptionsOpen={isTerminalOptionsOpen}
+							setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
+							isDestinationOptionsOpen={isDestinationOptionsOpen}
+							setIsDestinationOptionsOpen={
+								setIsDestinationOptionsOpen
+							}
+							showSingleLocationToastOnDesktop={
+								setShowSingleLocationOptionToastOnDesktop
+							}
+						/>
+
 						<div>
 							<TextBlock
 								as='h2'
 								color={COLORS.GRAY.G1}
-								className='block mb-1'
-								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+								className='block date-heading'
+								typeSetLabel={TYPE_LABELS.HEADING_SMALL}
 							>
 								{strings.VP_TITLE_SELECT_DATE}
 							</TextBlock>
@@ -326,42 +392,35 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						<PageLoader />
 					</Conditional>
 
-					<Section ref={searchUnitSectionRef}>
-						<TextBlock
-							as='div'
-							color={COLORS.GRAY.G1}
-							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
-						>
-							{strings.VP_TITLE_SELECT_PREFERENCE}
-						</TextBlock>
+					<Section ref={tierSelectionUnit}>
+						<FadeInAnimate in={!hideTierSelection}>
+							<TextBlock
+								as='div'
+								color={COLORS.GRAY.G1}
+								className='block'
+								typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+							>
+								{
+									strings.SHARED_AIRPORT_TRANSFER
+										.SELECT_YOUR_TICKET
+								}
+							</TextBlock>
 
-						<SearchUnit
-							selectedDate={selectedDate}
-							potentialPropertyValuesMap={
-								potentialPropertyValuesMap
-							}
-							availableTourIdPropertiesMap={
-								availableTourIdProperitesMap
-							}
-							availableTerminals={
-								availableProperitesBasedOnSelection.TERMINAL
-							}
-							availableDestinations={
-								availableProperitesBasedOnSelection.DESTINATION
-							}
-							selectionState={selectionState}
-							setSelectionState={withSimulateLoading(
-								setSelectionState,
-							)}
-							isTerminalOptionsOpen={isTerminalOptionsOpen}
-							setIsTerminalOptionsOpen={setIsTerminalOptionsOpen}
-							isDestinationOptionsOpen={isDestinationOptionsOpen}
-							setIsDestinationOptionsOpen={
-								setIsDestinationOptionsOpen
-							}
-							sectionRef={searchUnitSectionRef}
-						/>
+							<Conditional if={!potentialPropertyValuesMap.TIER}>
+								<TextBlock
+									as='div'
+									color={COLORS.GRAY.G2}
+									typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+									className='only-one-ticket-text'
+								>
+									<LightningSvg />{' '}
+									{
+										strings.SHARED_AIRPORT_TRANSFER
+											.ONLY_ONE_TICKET_TYPE_AVAILABLE
+									}
+								</TextBlock>
+							</Conditional>
+						</FadeInAnimate>
 
 						<Conditional if={finalFilteredTourIds.length === 0}>
 							<NoResultsErrorState
@@ -376,7 +435,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 									potentialPropertyValuesMap
 								}
 								openFirstLocationField={openFirstLocationField}
-								sectionRef={searchUnitSectionRef}
+								sectionRef={tierSelectionUnit}
 							/>
 						</Conditional>
 

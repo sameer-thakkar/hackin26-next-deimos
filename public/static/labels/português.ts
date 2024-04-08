@@ -2163,5 +2163,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Tente redefinir os filtros para ver os resultados',
 		RESET_FILTERS: 'Redefinir filtros',
 		READ_LESS: 'Leia menos',
+		SELECT_YOUR_TICKET: 'Selecione o bilhete',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE: 'Apenas um tipo de bilhete disponível',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Apenas um destino disponível',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Apenas um aeroporto disponível',
 	},
 };

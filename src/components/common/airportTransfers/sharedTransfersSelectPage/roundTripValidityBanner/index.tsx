@@ -138,6 +138,10 @@ const Container = styled.div`
 		padding-top: 2.4rem;
 		padding-bottom: 1.2rem;
 		margin-bottom: -1.6rem;
+
+		@media (max-width: 768px) {
+			padding-top: 2.8rem;
+		}
 	}
 
 	&.slide-exit-done {

@@ -135,7 +135,7 @@ export const ClassCards = ({
 				behavior: 'smooth',
 				block: 'nearest',
 			});
-		}, 350); // ~300ms is the duration of the cardn load animation
+		}, 350); // ~300ms is the duration of the card load animation
 	};
 
 	return (
@@ -167,11 +167,9 @@ export const ClassCards = ({
 							hasOtherPrices={hasOtherPrices}
 							tier={tier as string}
 							isSelected={
-								// If tier does not exist, on desktop selection is determined by the selected tour id
+								// If tier does not exist, selection is determined by the selected tour id
 								!possibleTiers?.length
-									? PlatformUtils.isDesktop()
-										? tourId === selectedTourId
-										: true
+									? tourId === selectedTourId
 									: selectionState.TIER === tier
 							}
 							isFullWidth={

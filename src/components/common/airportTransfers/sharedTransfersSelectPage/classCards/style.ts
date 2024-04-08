@@ -260,6 +260,7 @@ export const VariantInfo = styled.div<{
 
 	@media (max-width: 768px) {
 		ul {
+			margin-left: 1.5rem;
 			gap: 0.8rem;
 			display: grid;
 			li {

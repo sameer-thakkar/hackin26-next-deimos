@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { RefObject } from 'react';
 import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -42,12 +42,15 @@ type VerticalTimeListProps = {
 	tour?: any;
 	showFrom?: any;
 	isSeatmapFlow?: boolean;
+	scrollIntoView?: boolean;
 };
 
 class VerticalTimeList extends React.Component<VerticalTimeListProps> {
+	containerRef: RefObject<HTMLDivElement>;
+
 	constructor(props: VerticalTimeListProps) {
 		super(props);
-		(this as any).containerRef = React.createRef();
+		this.containerRef = React.createRef<HTMLDivElement>();
 	}
 
 	scrollToCenter = () => {
@@ -74,6 +77,9 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 		} = this.props;
 		this.sendAnalyticsEvent();
 		this.selectFirstAvailableTimeSlot(selectedTime);
+		if (this.props.scrollIntoView) {
+			this.containerRef.current?.scrollIntoView();
+		}
 		if (shouldAutoScroll) this.scrollToCenter();
 	}
 

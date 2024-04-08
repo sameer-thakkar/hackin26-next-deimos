@@ -6,10 +6,10 @@ export const SelectScreenWrapper = styled.div<{
 	$hasBookPageInstructions: boolean;
 }>`
 	display: flex;
-	row-gap: 2.4rem;
+	row-gap: 2.8rem;
 	flex-direction: column;
 	margin: ${({ $hasBookPageInstructions }) =>
-		$hasBookPageInstructions ? '1.6rem auto 3.2rem' : '1.6rem auto'};
+		$hasBookPageInstructions ? '2.4rem auto 3.2rem' : '2.4rem auto'};
 
 	.page-loader {
 		z-index: 10;
@@ -34,6 +34,7 @@ export const SelectScreenWrapper = styled.div<{
 
 	.time-list {
 		padding-bottom: 2.8rem;
+		margin-top: 0.8rem;
 	}
 
 	padding-bottom: 4rem;
@@ -61,8 +62,19 @@ export const Section = styled.div<{ addBottomMargin?: boolean }>`
 
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
 
+	.date-select-text {
+		margin-top: 0.4rem;
+	}
+
 	&.last-section {
 		border-bottom: 0;
+	}
+
+	.only-one-ticket-text {
+		display: flex;
+		align-items: center;
+		margin-top: 0.4rem;
+		gap: 0.4rem;
 	}
 `;
 

@@ -2163,5 +2163,10 @@ export const IT = {
 		TRY_RESETTING_FILTERS: 'Prova a reimpostare i filtri',
 		RESET_FILTERS: 'Reimposta i filtri',
 		READ_LESS: 'Leggi di meno',
+		SELECT_YOUR_TICKET: 'Seleziona il biglietto',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE:
+			'È disponibile un solo tipo di biglietto',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'È disponibile una sola destinazione',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'È disponibile un solo aeroporto',
 	},
 };
