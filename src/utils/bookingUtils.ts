@@ -1,4 +1,9 @@
 import find from 'lodash/find';
+import {
+	createUserFieldModel,
+	customUserFieldModelType,
+	customUserFieldType,
+} from 'Models/customField';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
@@ -67,7 +72,6 @@ import { strings } from 'Constants/strings';
 
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
-import { formatUserFields } from './userFieldUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
 	const { selectionMap, groupSize } = booking;
@@ -1388,6 +1392,14 @@ export const getCombinedAvailability = (
 		})
 		.reduce(combineAvailability, { isLimited: true, seatsLeft: 0 });
 };
+
+export const formatUserFields = (
+	userFields: customUserFieldType[],
+	selectedVendorId: number,
+): customUserFieldModelType[] =>
+	userFields.map((field: customUserFieldType) =>
+		createUserFieldModel(field, selectedVendorId),
+	);
 
 export const getFreshUserFieldsArray = ({
 	pricing,

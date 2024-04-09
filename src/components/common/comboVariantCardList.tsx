@@ -34,6 +34,7 @@ const VariantCardSliderWrapper = styled.div<{
 	.arrow-button-list {
 		transform: translateX(0);
 		width: 100%;
+
 		> div {
 			margin-bottom: 0;
 		}
@@ -87,10 +88,16 @@ const ComboVariantCardList = ({
 	const [cardsToTheRight, setCardsToTheRight] = React.useState(
 		availableVariants.length - elementsToShow,
 	);
-	const variantCards = availableVariants.map(
-		(variant: any, index: number) => {
+	const variantCards = availableVariants
+		.sort(
+			(a: any, b: any) =>
+				a.listingPrice.finalPrice - b.listingPrice.finalPrice,
+		)
+		.map((variant: any, index: number) => {
 			const { id, name, listingPrice, variantInfo } = variant;
+
 			if (!listingPrice) return null;
+
 			return (
 				<ComboVariantCard
 					variantId={id}
@@ -105,8 +112,7 @@ const ComboVariantCardList = ({
 					index={index}
 				/>
 			);
-		},
-	);
+		});
 	const sliderContent = (
 		<VariantCardSlider
 			$sliderPos={
