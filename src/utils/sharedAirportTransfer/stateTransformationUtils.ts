@@ -68,7 +68,6 @@ export const getAvailablePropertyValues = (
 
 export const getInitialSelectionState = ({
 	allAvailableTourIdPropertiesMap,
-	inventoryForDate,
 	selectedTourId,
 	potentialPropertyValuesMap,
 }: {
