@@ -15,7 +15,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import DateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
-import TourWrapperSection from 'Containers/common/tourWrapper';
+import VariantCardList from 'Containers/common/variantCardList';
 
 import Conditional from 'Components/common/conditional';
 import { Markdown } from 'Components/common/covid19Travel/elements';
@@ -177,6 +177,7 @@ const NavWrapper = styled.div`
 
 type SelectScreenProps = {
 	product: any;
+	pricing: any;
 	state: any;
 	closePromoBanner: () => void;
 	isOpenDated: boolean;
@@ -205,10 +206,18 @@ type SelectScreenProps = {
 	overlayed?: boolean;
 	params?: any;
 	selectedTime?: any;
+	onVariantChange: any;
+	onTourClick: any;
+	onSlotSelect: any;
+	setClosestAvailableDate: any;
+	setBookingTime: any;
+	selectedVariantId: any;
+	inventoryData: any;
 };
 
 export const MbSelectScreen: FC<SelectScreenProps> = props => {
 	const {
+		pricing,
 		product,
 		state,
 		closePromoBanner,
@@ -237,6 +246,13 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 		hasSingleVariant,
 		overlayed,
 		params,
+		onVariantChange,
+		onTourClick,
+		onSlotSelect,
+		setClosestAvailableDate,
+		setBookingTime,
+		selectedVariantId,
+		inventoryData,
 	} = props;
 
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
@@ -436,13 +452,25 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 							</Conditional>
 
 							<Conditional if={!hasSingleVariant}>
-								<TourWrapperSection
-									// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+								<VariantCardList
 									id={id}
+									product={product}
+									pricing={pricing}
 									onClosestAvailableClick={
 										onClickClosestAvailableDate
 									}
 									isOpenDated={isOpenDated}
+									params={params}
+									onVariantChange={onVariantChange}
+									onTourClick={onTourClick}
+									onSlotSelect={onSlotSelect}
+									setClosestAvailableDate={
+										setClosestAvailableDate
+									}
+									setBookingTime={setBookingTime}
+									selectedDate={selectedDate}
+									selectedVariantId={selectedVariantId}
+									inventoryData={inventoryData}
 								/>
 							</Conditional>
 

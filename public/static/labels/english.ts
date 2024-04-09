@@ -1199,7 +1199,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SVG_FLOW_VIEW_DESC: 'Your seats will be together with unrestricted view',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'You saved',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Select date and time',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Not available',

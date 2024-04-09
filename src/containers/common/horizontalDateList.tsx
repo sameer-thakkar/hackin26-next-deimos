@@ -332,6 +332,7 @@ type HorizontalDateListProps = {
 	routeToBookingFlow?: boolean;
 	highlightSelectedDateInCalendar?: boolean;
 	currenciesMap: ICurrency[];
+	closeDateChangedBanner?: any;
 	wrapperClassName?: string;
 };
 
@@ -498,6 +499,7 @@ class HorizontalDateList extends React.PureComponent<
 			product,
 			selectedDate: prevDate,
 			trackDateChangeFunc,
+			closeDateChangedBanner,
 		} = this.props;
 		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
@@ -537,6 +539,8 @@ class HorizontalDateList extends React.PureComponent<
 				isDefaultDate: defaultSelection,
 			});
 		}
+
+		if (closeDateChangedBanner) closeDateChangedBanner();
 
 		/* Clear Tour Selection on Date Change
 		 isAltFlow - Alternate flow doesn't allow variants to be changed
@@ -807,6 +811,7 @@ class HorizontalDateList extends React.PureComponent<
 			highlightSelectedDateInCalendar = true,
 			wrapperClassName,
 			product,
+			closeDateChangedBanner,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -845,6 +850,7 @@ class HorizontalDateList extends React.PureComponent<
 						isLtt={isLtt}
 						afterDateChange={afterDateChange}
 						highlightSelectedDate={highlightSelectedDateInCalendar}
+						closeDateChangedBanner={closeDateChangedBanner}
 					/>
 				</Conditional>
 			</DateListWrapper>

@@ -1212,7 +1212,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'Ihre Sitzplätze sind nebeneinander und mit uneingeschränkter Sicht.',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Ersparnis:',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Zeit und Datum wählen',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Nicht verfügbar',

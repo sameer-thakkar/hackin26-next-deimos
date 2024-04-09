@@ -1,182 +1,455 @@
-import React from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import noop from 'lodash/noop';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { TickSvg } from 'Assets/svg/productPage';
+import Conditional from 'Components/common/conditional';
+import PriceBlock from 'Components/common/priceBlock';
+import TourSchedule from 'Components/desktop/tourSchedule';
 
+import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
+
+import useOnScreen from 'Hooks/useOnScreen';
+import useWindowSize from 'Hooks/useWindowSize';
+import { trackEvent } from 'Utils/analytics';
+import {
+	cleanupVariantInfo,
+	getAnalyticsFlowType,
+	getSelectedInventoryDiscount,
+} from 'Utils/bookingFlowUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { getListingPrice } from 'Utils/pricingUtils';
+import { getPricing, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
+import { fetchPricingForRange } from 'Thunks/pricing';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import PriceBlock, { SavedTag, StyledPriceBlock } from './priceBlock';
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
-const VariantCardWrapper = styled.div<{
-	selected?: boolean;
-	desktopCardWidth?: number;
-	cardMargin?: number;
-}>`
-	display: grid;
-	grid-template-rows: repeat(3, max-content) auto;
-	grid-template-columns: 1fr auto;
-	grid-template-areas: 'name name' 'from-price select' 'price select' 'desc desc';
-	width: ${props => props.desktopCardWidth || 26}rem;
-	min-width: ${props => props.desktopCardWidth || 26}rem;
-	background: ${colors.WHITE};
-	border: 1px solid ${colors.GREY.E2};
-	border-radius: 7px;
-	cursor: ${({ selected }) => (selected ? 'initial' : 'pointer')};
-
-	@media (max-width: 768px) {
-		min-width: 24.8rem;
-		width: 24.8rem;
+export const StyledVariantCardWrapper = styled.div<{ hideBody: boolean }>`
+	padding: 1.6rem;
+	position: relative;
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+	border-radius: 0.8rem;
+	${({ hideBody }) =>
+		hideBody
+			? 'display: flex; flex-direction: column'
+			: 'display: grid; grid-template-rows: subgrid; grid-row-start: span 2'};
+	grid-row-gap: 1.6rem;
+	align-content: start;
+	&.default-auto-height {
+		grid-template-rows: 1fr auto;
 	}
 `;
 
-const Name = styled.div`
-	grid-area: name;
-	margin: 1.6rem;
+export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
+	${({ isAvailable }) => (isAvailable ? `` : `filter: grayscale(1);`)};
 
-	.name-text {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	.tour-scratch-price {
+		color: ${colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 	}
-`;
 
-const Price = styled.div`
-	grid-area: price;
-	margin-left: 1.6rem;
-	align-self: start;
-
-	${StyledPriceBlock} {
-		grid-gap: 0;
-		grid-column-gap: 0.4rem;
-
-		.tour-scratch-price {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-			color: ${colors.GREY['88']};
-
-			span {
-				color: ${colors.GREY['88']};
-			}
-		}
-
-		.tour-price {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			color: ${colors.GREY['44']};
-		}
-
-		${SavedTag} {
-			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-			padding: 0.2rem 0.4rem;
-			border-radius: 0.2rem;
-			background: ${colors.SOOTHING_GREEN};
-			color: ${colors.GREEN_3};
-			text-transform: initial;
-		}
+	.tour-price {
+		color: ${({ isAvailable }) =>
+			isAvailable ? colors.GREY_DS.G2 : colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	}
 `;
 
 const ButtonWrapper = styled.div`
-	grid-area: select;
-	margin: 0 1.6rem 0 0;
-	min-width: 7.5rem;
-	height: 3.35rem;
-
 	.tick-svg {
-		width: 2rem;
-		height: 1rem;
+		width: 1.6rem;
+		height: 1.6rem;
+		path {
+			stroke: ${colors.PURPS};
+		}
 	}
 `;
 
-const Description = styled.div`
-	grid-area: desc;
-	margin-top: 1.6rem;
-	padding: 1.6rem;
-	border-top: 1px solid ${colors.GREY.F0};
-	border-radius: 0 0 7px 7px;
+const SoldoutText = styled.div`
+	color: ${colors.GREY_DS.G2};
+	text-transform: capitalize;
+	margin-bottom: -0.4rem;
+`;
 
-	.desc-list {
-		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
-		list-style: initial;
-		padding-left: 1.6rem;
-	}
-
-	.desc-text {
-		white-space: pre-line;
-		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
-		margin-bottom: 0.8rem;
-		color: ${colors.GREY['44']};
+const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
+	cursor: pointer;
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-column-gap: 0.4rem;
+	align-items: center;
+	justify-content: left;
+	color: ${colors.PEACHY_ORANGE};
+	margin: ${({ $isInTitle }) => $isInTitle && '0.8rem 0 0'};
+	text-decoration-line: ${({ $isInTitle }) => $isInTitle && 'underline'};
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+		path {
+			stroke: ${colors.PEACHY_ORANGE};
+		}
 	}
 `;
 
-type VariantCardProps = {
-	variantId: string;
-	handleClick: (...args: any[]) => any;
-	name: string;
-	listingPrice: any;
-	desc: string;
-	desktopCardWidth: number;
-	cardMargin: number;
-	selected: boolean;
-	index: number;
+export const CardHead = styled.div<{ hideBody: boolean }>`
+	display: grid;
+	grid-row-gap: 1.6rem;
+	grid-template-rows: auto auto 1fr;
+	flex-grow: ${({ hideBody }) => hideBody && 1};
+`;
+
+const PriceCTAWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 1.6rem;
+	align-self: end;
+`;
+
+const Body = styled.div`
+	grid-row-gap: 1.6rem;
+	display: grid;
+	align-items: start;
+	height: max-content;
+`;
+
+type INextAvailableBoosterProps = {
+	handleNonAvailableTour: () => void;
+	closestAvailable: any;
+	isInTitle?: boolean;
 };
 
-const VariantCard = ({
-	variantId,
-	handleClick,
-	selected,
-	name,
-	desc,
-	desktopCardWidth,
-	cardMargin,
-	listingPrice,
-	index,
-}: VariantCardProps) => (
-	<VariantCardWrapper
-		className='variant-card'
-		desktopCardWidth={desktopCardWidth}
-		cardMargin={cardMargin}
-		onClick={() => handleClick(variantId)}
-		selected={selected}
-		data-qa-marker={`tour-variant-card-${index + 1}`}
+const NextAvailableBooster = ({
+	handleNonAvailableTour,
+	closestAvailable,
+	isInTitle,
+}: INextAvailableBoosterProps) => (
+	<ClosestAvailableCTA
+		$isInTitle={isInTitle}
+		onClick={handleNonAvailableTour}
 	>
-		<Name>
-			<span
-				className='name-text'
-				data-qa-marker={`tour-variant-name-${index + 1}`}
-			>
-				{name}
-			</span>
-		</Name>
-		<Price>
-			<PriceBlock
-				listingPrice={listingPrice}
-				showSavings
-				saveStringOverride={strings.SAVE_PERCENT}
-			/>
-		</Price>
-		<ButtonWrapper>
-			<Button
-				color='purps'
-				variant={!selected ? 'secondary' : 'tertiary'}
-				size='small'
-				text={capitalizeFirstLetter(
-					!selected && strings.CMN_SELECT.toLowerCase(),
-				)}
-				icon={selected && <TickSvg className='tick-svg' />}
-				data-qa-marker={`tour-CTA-select-${index + 1}`}
-				aria-disabled={selected}
-			/>
-		</ButtonWrapper>
-		<Description>
-			<ReactMarkdownRenderer markdown={desc} />
-		</Description>
-	</VariantCardWrapper>
+		<InfoIcon />
+		<TextBlock
+			as='span'
+			color={colors.PEACHY_ORANGE}
+			className='block'
+			typeSetLabel={
+				isInTitle
+					? TYPE_LABELS.UI_LABEL_SMALL
+					: TYPE_LABELS.UI_LABEL_SMALL_HEAVY
+			}
+		>
+			{`${
+				closestAvailable?.isFutureDate
+					? strings.NEXT_AVAILABLE
+					: strings.PREV_AVAILABLE
+			} ${closestAvailable?.closestAvailableDate}`}
+		</TextBlock>
+	</ClosestAvailableCTA>
 );
+
+const VariantCard = ({
+	id,
+	selectedDate,
+	setClosestAvailableDate,
+	closestAvailable,
+	handleClosestAvailableClick,
+	tour,
+	isAvailable,
+	inventory,
+	currency,
+	tourId,
+	variantId,
+	onVariantCardClick,
+	hasOtherPrices,
+	scheduleInventory,
+	isOpenDated,
+	index,
+	lang,
+	hideVariantDetails = false,
+	preventScroll = true,
+	isInGuidedTourPopup = false,
+	variantName,
+	fetchInventory = true,
+	toggleAutoScrollTimeEl,
+}: any) => {
+	const { variantInfo, variantName: name } = tour || {};
+	const finalVariantInfo = cleanupVariantInfo(variantInfo);
+	const contentRef = useRef<HTMLDivElement | null>(null);
+	const tourItemRef = useRef<HTMLDivElement | null>(null);
+	const { width: windowWidth } = useWindowSize();
+	const showClosestAvailable =
+		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
+	const [isVisibilityTracked, setTrackVisibility] = useState(false);
+
+	const isOnScreen = useOnScreen({ ref: tourItemRef });
+
+	const { selectedVariantId, pricing, product } = useSelector(state => {
+		const selectedVariantId = getSelectedVariantId(state, id);
+		const pricing = getPricing(state, id);
+		const product = getProduct(state, id);
+
+		return {
+			selectedVariantId,
+			pricing,
+			product,
+		};
+	});
+
+	const isSelected = selectedVariantId === variantId;
+
+	useLayoutEffect(() => {
+		// this effect sets the content height across all cards, to make
+		// all cards consistent. at the time, i exhausted all CSS only methods.
+		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.
+		if (
+			CSS?.supports('grid-template-rows', 'subgrid') ||
+			typeof window === 'undefined' ||
+			!tourItemRef?.current
+		)
+			return;
+		tourItemRef?.current?.classList?.add('default-auto-height');
+		const prevMaxHeight =
+			parseFloat(
+				document.documentElement.style.getPropertyValue(
+					'--tour-card-height',
+				),
+			) || 0;
+		const currentHeight = contentRef.current
+			?.clientHeight as unknown as number;
+
+		if (currentHeight > prevMaxHeight)
+			document.documentElement.style.setProperty(
+				'--tour-card-height',
+				`${currentHeight}px`,
+			);
+		tourItemRef?.current?.classList?.remove('default-auto-height');
+	}, [contentRef, windowWidth, selectedDate]);
+
+	const CTA_TEXT = isAvailable
+		? isSelected
+			? strings.SELECTED
+			: strings.CMN_SELECT?.toLowerCase()
+		: strings.NOT_AVAILABLE;
+
+	useEffect(() => {
+		if (!isVisibilityTracked && isOnScreen) {
+			trackEvent({
+				eventName: isInGuidedTourPopup
+					? 'Select Page Popup Variant Card Visible'
+					: 'Tour Card Visible',
+				[ANALYTICS_PROPERTIES.TID]: tourId,
+				[ANALYTICS_PROPERTIES.VID]: variantId,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			});
+			setTrackVisibility(true);
+		}
+	}, [isOnScreen]);
+
+	const onTourSelect = () => {
+		if (isAvailable) {
+			const { startDate, startTime } = scheduleInventory;
+			if (isSelected) {
+				onVariantCardClick(null, null, startDate, null, null, true);
+			} else {
+				onVariantCardClick(
+					tourId,
+					variantId,
+					startDate,
+					startTime,
+					null,
+					true,
+				);
+				if (toggleAutoScrollTimeEl) toggleAutoScrollTimeEl(true);
+			}
+
+			const discount = getSelectedInventoryDiscount({
+				pricing,
+				tourId: Number(tourId),
+				date: startDate,
+			});
+
+			trackEvent({
+				eventName: isInGuidedTourPopup
+					? 'Select Page Popup Variant Selected'
+					: 'Variant Card Clicked',
+				[ANALYTICS_PROPERTIES.TID]: tourId,
+				[ANALYTICS_PROPERTIES.VID]: variantId,
+				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			});
+		}
+	};
+
+	const scrollToTop = () =>
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+
+	const handleNonAvailableTour = () => {
+		const { closestAvailableStrDate } = closestAvailable;
+		trackEvent({
+			eventName: 'Next Availability Clicked',
+			tourGroupId: id,
+		});
+
+		handleClosestAvailableClick({
+			tourId,
+			closestDate: closestAvailableStrDate,
+		});
+
+		if (selectedDate !== closestAvailableStrDate) {
+			if (toggleAutoScrollTimeEl) toggleAutoScrollTimeEl(false);
+			setClosestAvailableDate({ id, date: closestAvailableStrDate });
+			onVariantCardClick(
+				null,
+				null,
+				closestAvailableStrDate,
+				null,
+				null,
+				true,
+			);
+		}
+		if (!preventScroll) scrollToTop();
+	};
+
+	const dispatch = useDispatch();
+
+	useLayoutEffect(() => {
+		if (
+			fetchInventory &&
+			showClosestAvailable &&
+			closestAvailable &&
+			!inventory
+		) {
+			dispatch(
+				fetchPricingForRange({
+					productId: id,
+					variantId: variantId,
+					lang: lang,
+					shouldSkipEarlyReturn: true,
+					fromDate: closestAvailable?.closestAvailableStrDate,
+					toDate: dayjs(closestAvailable?.closestAvailableStrDate)
+						.add(1, 'day')
+						.format('YYYY-MM-DD'),
+				}),
+			);
+		}
+	}, [showClosestAvailable, closestAvailable, inventory]);
+
+	return (
+		<StyledVariantCardWrapper
+			hideBody={hideVariantDetails}
+			ref={tourItemRef}
+		>
+			<CardHead hideBody={hideVariantDetails}>
+				<TextBlock
+					as='h3'
+					className='block'
+					typeSetLabel={
+						hideVariantDetails
+							? TYPE_LABELS.HEADING_PRODUCT_CARD
+							: TYPE_LABELS.HEADING_SMALL
+					}
+				>
+					{variantName ? variantName : name}
+					<Conditional
+						if={hideVariantDetails && showClosestAvailable}
+					>
+						<NextAvailableBooster
+							handleNonAvailableTour={handleNonAvailableTour}
+							closestAvailable={closestAvailable}
+							isInTitle={hideVariantDetails}
+						/>
+					</Conditional>
+				</TextBlock>
+				<Conditional if={!isInGuidedTourPopup}>
+					<div className='descriptors'>
+						<TourSchedule
+							tour={tour}
+							inventory={scheduleInventory}
+						/>
+					</div>
+				</Conditional>
+
+				<PriceCTAWrapper>
+					<PriceWrapper isAvailable={isAvailable}>
+						<PriceBlock
+							listingPrice={getListingPrice(
+								inventory,
+								currency,
+								hasOtherPrices,
+							)}
+							showSavings
+							noPriceFallback={
+								<SoldoutText>
+									<TextBlock
+										className='block'
+										typeSetLabel={TYPE_LABELS.HEADING_XS}
+									>
+										{strings.CMN_SOLD_OUT?.toLowerCase()}
+									</TextBlock>
+								</SoldoutText>
+							}
+						/>
+					</PriceWrapper>
+					<ButtonWrapper>
+						<Button
+							size='small'
+							color='purps'
+							icon={
+								isAvailable && isSelected ? (
+									<TickSvg className='tick-svg' />
+								) : null
+							}
+							iconPosition='front'
+							variant={
+								isAvailable && isSelected
+									? 'tertiary'
+									: 'secondary'
+							}
+							disabled={!isAvailable}
+							text={capitalizeFirstLetter(CTA_TEXT)}
+							onClick={isAvailable ? onTourSelect : noop}
+							aria-label='Select'
+							aria-disabled={!isAvailable}
+							aria-pressed={isAvailable && isSelected}
+							width={isInGuidedTourPopup ? '22rem' : undefined}
+						/>
+					</ButtonWrapper>
+				</PriceCTAWrapper>
+			</CardHead>
+			<Conditional if={!hideVariantDetails}>
+				<Body ref={contentRef}>
+					<Conditional if={showClosestAvailable}>
+						<NextAvailableBooster
+							handleNonAvailableTour={handleNonAvailableTour}
+							closestAvailable={closestAvailable}
+						/>
+					</Conditional>
+					<Conditional if={finalVariantInfo}>
+						<ReactMarkdownRenderer
+							markdown={finalVariantInfo}
+							hasTopBorder
+						/>
+					</Conditional>
+				</Body>
+			</Conditional>
+		</StyledVariantCardWrapper>
+	);
+};
 
 export default VariantCard;

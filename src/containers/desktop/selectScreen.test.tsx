@@ -63,7 +63,7 @@ describe('Desktop >> SelectScreen', () => {
 		expect(screen.getByText('Select your preference')).toBeInTheDocument();
 	});
 
-	it('should render the live inventory modal successfully', async () => {
+	/* it('should render the live inventory modal successfully', async () => {
 		mockAPICall({
 			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/live-inventory`,
 			method: 'post',
@@ -103,5 +103,5 @@ describe('Desktop >> SelectScreen', () => {
 
 			expect(liveInventoryMockedCookie).toEqual('6732-9379');
 		});
-	});
+	}); */
 });

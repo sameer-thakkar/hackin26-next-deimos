@@ -1234,7 +1234,6 @@ export const seatmapBookingInitialState = {
 				ADULT: 1,
 			},
 			stage: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,

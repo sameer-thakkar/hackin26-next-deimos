@@ -392,23 +392,6 @@ export const bookings = (
 				[id]: booking,
 			};
 		}
-		case ActionTypes.SET_TOUR_ORDERING: {
-			const { id } = action;
-			const { tourOrdering } = action;
-			let booking = state?.[id];
-			if (booking) {
-				booking = {
-					...booking,
-					tourOrdering: tourOrdering,
-				};
-			} else {
-				throw new Error('Booking object not set');
-			}
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
 		case ActionTypes.SET_AUTO_APPLIED_COUPON: {
 			const { id } = action;
 			const { couponCode } = action;

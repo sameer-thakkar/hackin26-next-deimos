@@ -1245,7 +1245,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Tus asientos fueron seleccionados juntos, con vista total del escenario',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Has ahorrado',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Selecciona una fecha y un horario',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'No está disponible',

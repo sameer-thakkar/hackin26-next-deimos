@@ -349,7 +349,6 @@ export const comboBookingAndPricing = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,

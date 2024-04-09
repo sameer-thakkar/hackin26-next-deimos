@@ -17,11 +17,11 @@ import {
 } from 'Assets/svg/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
+import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getListingPrice, getTour } from 'Utils/pricingUtils';
 import { ITour } from 'Utils/sharedAirportTransfer/types';
 import { getPricing } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
-import { cleanupVariantInfo } from 'Utils/variantUtils';
 
 import {
 	TRIP_TYPE_OPTIONS,

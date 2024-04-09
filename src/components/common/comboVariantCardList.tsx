@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import VariantCard from 'Components/common/variantCard';
+import { ComboVariantCard } from 'Components/common/comboVariantCard';
 
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -68,7 +68,7 @@ type Props = {
 	isMultiLayout?: boolean;
 };
 
-const VariantCardList = ({
+const ComboVariantCardList = ({
 	variants,
 	selectVariant,
 	selectedVariantId,
@@ -92,7 +92,7 @@ const VariantCardList = ({
 			const { id, name, listingPrice, variantInfo } = variant;
 			if (!listingPrice) return null;
 			return (
-				<VariantCard
+				<ComboVariantCard
 					variantId={id}
 					key={id}
 					handleClick={id => selectVariant(id)}
@@ -148,4 +148,4 @@ const VariantCardList = ({
 	);
 };
 
-export default VariantCardList;
+export default ComboVariantCardList;

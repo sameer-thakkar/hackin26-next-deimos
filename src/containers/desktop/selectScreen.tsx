@@ -10,7 +10,7 @@ import styled from 'styled-components';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import TourWrapper from 'Containers/common/tourWrapper';
+import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 
@@ -258,7 +258,7 @@ type SelectScreenProps = {
 	setBookingTour: any;
 	languageCode: any;
 	setSlot: any;
-	clearTimeSelection: any;
+	changeTimeSelection: any;
 	isPriceFetchInProgress: any;
 	preSelectFirstAvailableTour: any;
 	hsid: any;
@@ -268,6 +268,7 @@ type SelectScreenProps = {
 	isOpenDated: any;
 	onFetchCheckoutMetadata: any;
 	currenciesMap: ICurrency[];
+	params: any;
 };
 
 const SelectScreen = ({
@@ -282,7 +283,7 @@ const SelectScreen = ({
 	setBookingTour,
 	languageCode,
 	setSlot,
-	clearTimeSelection,
+	changeTimeSelection,
 	isPriceFetchInProgress,
 	preSelectFirstAvailableTour,
 	host,
@@ -290,13 +291,14 @@ const SelectScreen = ({
 	isOpenDated,
 	onFetchCheckoutMetadata,
 	currenciesMap,
+	params,
 }: SelectScreenProps) => {
 	const dispatch = useDispatch();
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
 	const { couponCode, wasGuidedTourPopupOpen } = router.query;
 	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
-	const [showDateChangeBanner, toggleDateChangeBanner] = useState(false);
+	const [showDateChangedBanner, toggleDateChangedBanner] = useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
 	const [isFirstRender, setIsFirstRender] = useState(true);
@@ -471,7 +473,7 @@ const SelectScreen = ({
 					isSingleTimeSlot
 				)
 			) {
-				clearTimeSelection({ id: id });
+				changeTimeSelection({ id: id, time: null });
 			} else {
 				setSlot({
 					id: id,
@@ -534,8 +536,8 @@ const SelectScreen = ({
 				hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId)
 			)
 		)
-			clearTimeSelection({ id, time: null });
-	}, [clearTimeSelection, id, selectedDate]);
+			changeTimeSelection({ id, time: null });
+	}, [changeTimeSelection, id, selectedDate]);
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
@@ -547,7 +549,7 @@ const SelectScreen = ({
 				1 &&
 			!isFirstRender
 		) {
-			clearTimeSelection({ id, time: null });
+			changeTimeSelection({ id, time: null });
 		}
 
 		// TimeSlot dropdown is only rendered when date and variant have been selected
@@ -556,10 +558,11 @@ const SelectScreen = ({
 		}
 		setIsTimeDropdownOpen(true);
 	}, [selectedDate, selectedTourId, selectedVariantId]);
+
 	useDidUpdateEffect(() => {
 		if (selectedTime) {
 			setIsTimeDropdownOpen(false);
-			toggleAutoScrollTimeEl(true);
+			//toggleAutoScrollTimeEl(true);
 		}
 	}, [selectedTime]);
 
@@ -648,10 +651,6 @@ const SelectScreen = ({
 	if (!pricing || !product || isPriceFetchInProgress) {
 		return <PageLoader />;
 	}
-
-	const onTourItemClick = () => {
-		toggleAutoScrollTimeEl(true);
-	};
 
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
@@ -820,11 +819,12 @@ const SelectScreen = ({
 	};
 
 	const onClosestAvailableClick = () => {
-		toggleDateChangeBanner(true);
+		toggleDateChangedBanner(true);
+		toggleAutoScrollTimeEl(false);
 	};
 
-	const closeDateChangeBanner = () => {
-		toggleDateChangeBanner(false);
+	const closeDateChangedBanner = () => {
+		toggleDateChangedBanner(false);
 	};
 
 	const onSkipGuidedTourPopup = () => {
@@ -924,6 +924,12 @@ const SelectScreen = ({
 							selectedTour: selectedTourId,
 						})?.price
 					}
+					params={params}
+					onVariantChange={setBookingVariant}
+					onTourClick={setBookingTour}
+					onSlotSelect={setSlot}
+					setClosestAvailableDate={changeBookingDate}
+					setBookingTime={setTime}
 				/>
 			</Conditional>
 			<SelectScreenWrapper
@@ -967,12 +973,12 @@ const SelectScreen = ({
 								)}
 							</TextBlock>
 						</div>
-						{/* @ts-expect-error TS(2739): Type '{ inventoryData: any; id: string | undefined... Remove this comment to see the full error message */}
 						<DateListWrapper
 							inventoryData={inventoryData}
 							id={id}
 							calendarOpenByDefault={isLtt && !selectedDate}
 							isLtt={isLtt}
+							closeDateChangedBanner={closeDateChangedBanner}
 						/>
 					</Conditional>
 				</Section>
@@ -981,7 +987,7 @@ const SelectScreen = ({
 					if={!hasSingleVariant && !isMultiVariantSingleAvailability}
 				>
 					<Section>
-						<Conditional if={showDateChangeBanner}>
+						<Conditional if={showDateChangedBanner}>
 							<InfoBanner>
 								<InfoIcon />
 								<LSpan className='block'>
@@ -992,7 +998,7 @@ const SelectScreen = ({
 								</LSpan>
 								<CloseMin
 									className={'close-icon'}
-									onClick={closeDateChangeBanner}
+									onClick={closeDateChangedBanner}
 								/>
 							</InfoBanner>
 						</Conditional>
@@ -1027,14 +1033,24 @@ const SelectScreen = ({
 									</Pill>
 								</Conditional>
 							</TitlePillWrapper>
-							<TourWrapper
-								// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+							<VariantCardList
 								id={id}
+								product={product}
+								pricing={pricing}
 								onClosestAvailableClick={
 									onClosestAvailableClick
 								}
-								onTourItemClick={onTourItemClick}
+								toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 								isOpenDated={isOpenDated}
+								params={params}
+								onVariantChange={setBookingVariant}
+								onTourClick={setBookingTour}
+								onSlotSelect={setBookingSlot}
+								setClosestAvailableDate={changeBookingDate}
+								setBookingTime={setBookingTime}
+								selectedDate={selectedDate}
+								selectedVariantId={selectedVariantId}
+								inventoryData={inventoryData}
 							/>
 						</Conditional>
 					</Section>
@@ -1061,6 +1077,7 @@ const SelectScreen = ({
 								isMultiVariantSingleAvailability
 							}
 							shouldAutoScroll={autoScrollTimeEl}
+							toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 							highlight={highlightTimeSelection}
 							isTimeDropdownOpen={isTimeDropdownOpen}
 							setDefaultOpen={setIsTimeDropdownOpen}
@@ -1130,6 +1147,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 	return {
 		id,
+		params: ownProps.router.query,
 		pricing,
 		inventoryData,
 		product,
@@ -1150,7 +1168,7 @@ const mapDispatchToProps = {
 	setBookingTour: setBookingTourId,
 	setTime: setBookingTime,
 	setBookingVariant: setBookingVariantId,
-	clearTimeSelection: setBookingTime,
+	changeTimeSelection: setBookingTime,
 	changeBookingDate: setBookingDate,
 	onFetchCheckoutMetadata: fetchCheckoutMetadata,
 };

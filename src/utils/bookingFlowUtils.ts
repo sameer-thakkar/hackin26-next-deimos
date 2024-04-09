@@ -408,16 +408,20 @@ export const getMetaDescription = ({ store, params }: any) => {
 	getProductMetaDescription(getProduct(store.getState(), params.id));
 };
 
-export const getMinPriceOfTourId = (
+export const getMinPriceOfTour = (
 	tourId: any,
 	pricing: any,
 	selectedDate: any,
 ) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
+
 	const { inventoryMap } = pricing;
 	const availabilities = inventoryMap?.[selectedDate]?.[tourId];
+
 	if (!availabilities) return Number.MAX_SAFE_INTEGER;
+
 	const inventory = getInventoryWithMinPrice(availabilities);
+
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
@@ -482,7 +486,7 @@ export const getFirstAvailableTimeInTourDate = (
 		  )?.[0]
 		: selectedTime;
 
-export const getTourList = (pricing: any, selectedDate: any) => {
+export const getVariantList = (pricing: any, selectedDate: any) => {
 	const { inventoryMap, tourMap } = pricing || {};
 	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 	// @ts-expect-error TS(7034): Variable 'availableKeys' implicitly has type 'any'... Remove this comment to see the full error message
@@ -501,15 +505,14 @@ export const getTourList = (pricing: any, selectedDate: any) => {
 	// Sort keys to match server and client rendering
 	availableKeys = availableKeys.sort(
 		(a, b) =>
-			getMinPriceOfTourId(a, pricing, selectedDate) -
-			getMinPriceOfTourId(b, pricing, selectedDate),
+			getMinPriceOfTour(a, pricing, selectedDate) -
+			getMinPriceOfTour(b, pricing, selectedDate),
 	);
 	// @ts-expect-error TS(7005): Variable 'unavailableKeys' implicitly has an 'any[... Remove this comment to see the full error message
 	unavailableKeys = unavailableKeys.sort((a, b) => Number(a) - Number(b));
-	// @ts-expect-error TS(7034): Variable 'tourObjectList' implicitly has type 'any... Remove this comment to see the full error message
-	const tourObjectList = [];
+	const variantObjectList: any[] = [];
 	availableKeys.forEach(item => {
-		tourObjectList.push({
+		variantObjectList.push({
 			id: item,
 			isAvailable: true,
 			nextAvailable: '',
@@ -529,15 +532,15 @@ export const getTourList = (pricing: any, selectedDate: any) => {
 			const dateTime = localDateToJsDate(nextAvailable);
 			nextAvailable = formatUsingDayJS(dateTime, 'ddd, D MMM');
 		}
-		tourObjectList.push({
+		variantObjectList.push({
 			id: item,
 			isAvailable: false,
 			nextAvailable,
 			nextAvailableJsDate,
 		});
 	});
-	// @ts-expect-error TS(7005): Variable 'tourObjectList' implicitly has an 'any[]... Remove this comment to see the full error message
-	return tourObjectList;
+
+	return variantObjectList;
 };
 
 /**
@@ -549,6 +552,7 @@ export const getSchedule = (tour: any, inventory: any) => {
 	if (inventory && tour) {
 		const { startTime, endTime } = inventory;
 		const { duration } = tour;
+
 		return {
 			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			startTime: formatTimeLocalised(startTime),
@@ -557,6 +561,7 @@ export const getSchedule = (tour: any, inventory: any) => {
 			duration: formatDurationToHoursMinutes(duration),
 		};
 	}
+
 	return {
 		startTime: null,
 		endTime: null,
@@ -566,6 +571,7 @@ export const getSchedule = (tour: any, inventory: any) => {
 
 export const isFlexiProduct = (pricing: any) => {
 	const tours = pricing?.tours;
+
 	return tours?.some(
 		(tour: any) =>
 			tour?.inventoryType ===
@@ -583,6 +589,7 @@ export const isMixedInventoryType = ({ tours }: any) => {
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION,
 	);
+
 	return hasFlexi && hasNonFlexi;
 };
 
@@ -1059,8 +1066,8 @@ export const hasValidTourUnderTime = (pricing, date, time, tour) => {
 export const hasValidTour = (pricing: any, date: any, tour: any) => {
 	const tourId = Number(tour);
 	// @ts-expect-error TS(2554): Expected 2 arguments, but got 4.
-	const tourList = getTourList(pricing, date, false, true);
-	return !!tourList.find(
+	const variantList = getVariantList(pricing, date, false, true);
+	return !!variantList.find(
 		({ id: validTourId, isAvailable }) =>
 			tourId === Number(validTourId) && isAvailable,
 	);
@@ -2084,6 +2091,26 @@ export const areAllBroadwaySectionsSoldOut = ({
 			}),
 		true,
 	);
+};
+
+/**
+ * Cleans up the variant information by removing empty lines and adding HTML tags if necessary.
+ *
+ * @param variantInfo The variant information to be cleaned up.
+ * @returns The cleaned up variant information.
+ */
+export const cleanupVariantInfo = (variantInfo: string) => {
+	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
+		/^\s*[\r\n]/gm,
+		'',
+	);
+	const finalVariantInfo = emptyLinesTrimmedVariantInfo
+		?.trim()
+		?.startsWith('<li>')
+		? `<ul>${emptyLinesTrimmedVariantInfo}</ul>`
+		: emptyLinesTrimmedVariantInfo;
+
+	return finalVariantInfo;
 };
 
 export const setNewUserFieldsToStore = ({

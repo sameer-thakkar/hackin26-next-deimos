@@ -73,6 +73,7 @@ type TimeListProps = {
 	disableAutoSelect?: boolean;
 	trackSelectionEventName?: string;
 	scrollIntoView?: boolean;
+	toggleAutoScrollTimeEl?: (...args: any[]) => any;
 };
 
 type TimeListState = any;
@@ -95,7 +96,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	scrollToCenter = (isDropdownOffScreen?: boolean) => {
 		const containerEl = (this as any).containerRef.current;
 		// @ts-expect-error TS(2339): Property 'shouldAutoScroll' does not exist on type... Remove this comment to see the full error message
-		const { shouldAutoScroll } = this.props;
+		const { shouldAutoScroll, toggleAutoScrollTimeEl } = this.props;
 		if (!containerEl || !shouldAutoScroll) return;
 		if (this.props.scrollIntoView && !isDropdownOffScreen) {
 			containerEl.scrollIntoView({
@@ -113,6 +114,8 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 
 			if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
 		}
+
+		if (toggleAutoScrollTimeEl) toggleAutoScrollTimeEl(false);
 	};
 
 	componentDidMount() {

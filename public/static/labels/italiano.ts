@@ -1210,7 +1210,7 @@ export const IT = {
 		'I tuoi posti a sedere saranno vicini e con vista non ostruita da ostacoli',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Puoi risparmiare',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Seleziona data e ora',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Non disponibile',

@@ -1226,7 +1226,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SVG_FLOW_VIEW_DESC: 'Vos sièges sont côte à côte et la vue est dégagée.',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Vous avez économisé',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: "Séléctionnez la date et l'heure",
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Indisponible',

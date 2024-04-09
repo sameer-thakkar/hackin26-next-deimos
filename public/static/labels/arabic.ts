@@ -1076,7 +1076,7 @@ export const AR = {
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'قمت بحفظ',
 
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'أختر التاريخ والوقت',
 
 	//singleDate.jsx

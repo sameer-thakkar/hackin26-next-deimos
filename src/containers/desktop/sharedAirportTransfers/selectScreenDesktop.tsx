@@ -379,7 +379,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								)}
 							</TextBlock>
 						</div>
-						{/* @ts-expect-error TS(2739): Type '{ inventoryData: any; id: string | undefined... Remove this comment to see the full error message */}
 						<DateListWrapper
 							inventoryData={inventoryData}
 							id={productId}

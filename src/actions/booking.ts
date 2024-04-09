@@ -215,12 +215,6 @@ export const setBookingStage = ({ id, stage }: any) => ({
 	type: ActionTypes.SET_BOOKING_STAGE,
 });
 
-export const setTourOrdering = ({ id, tourOrdering }: any) => ({
-	id: String(id),
-	tourOrdering,
-	type: ActionTypes.SET_TOUR_ORDERING,
-});
-
 export const setItineraryComment = ({ id, comment }: any) => ({
 	id: String(id),
 	comment,

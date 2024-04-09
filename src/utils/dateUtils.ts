@@ -106,7 +106,8 @@ export const getHumanReadableDateTime = (inventory: any) => {
 };
 
 export const localDateToJsDate = (dateString?: string) => {
-	if (!dateString) return '';
+	if (!dateString) dayjs().toDate();
+
 	return dayjs(dateString, 'YYYY-MM-DD').toDate();
 };
 

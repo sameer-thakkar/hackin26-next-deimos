@@ -358,10 +358,6 @@ export const getGroupSize = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.groupSize;
 };
 
-export const getTourOrdering = (state: any, id: any) => {
-	return state?.bookings?.[String(id)]?.tourOrdering;
-};
-
 export const getComboSelections = (state: any, id: any) =>
 	getBooking(state, id)?.comboSelections;
 

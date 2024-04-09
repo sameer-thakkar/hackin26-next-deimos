@@ -24000,7 +24000,6 @@ export const initialStateForSelectMultiDate = {
 					},
 				],
 			],
-			tourOrdering: ['17000', '17001', '28051'],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -52713,16 +52712,6 @@ export const initialStateForSelect = {
 						fieldID: 3,
 					},
 				],
-			],
-			tourOrdering: [
-				'17000',
-				'17001',
-				'17002',
-				'17003',
-				'17197',
-				'28051',
-				'33924',
-				'28052',
 			],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {

@@ -154,6 +154,7 @@ const PriceBlock = ({
 			</Conditional>
 		</>
 	);
+
 	return addOfferMetaData ? (
 		<StyledPriceBlock
 			itemScope

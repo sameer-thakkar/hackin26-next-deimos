@@ -519,7 +519,6 @@ const ChooseAlternativePage = ({
 							? strings.VP_TITLE_DATE
 							: strings.VP_TITLE_SELECT_DATE}
 					</TextBlock>
-					{/* @ts-expect-error TS(2739): Type '{ inventoryData: any; id: any; lang: any; hi... Remove this comment to see the full error message */}
 					<DateList
 						inventoryData={inventoryData}
 						id={id}

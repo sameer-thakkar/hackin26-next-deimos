@@ -828,7 +828,7 @@ export const ZH_HANS = {
 	SVG_FLOW_VIEW_DESC: '您的座位将被安排在不受限制视野区域',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '你已保存',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: '选择日期和时间',
 	//singleDate.jsx
 	NOT_AVAILABLE: '无法使用',

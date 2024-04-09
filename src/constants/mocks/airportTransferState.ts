@@ -253,7 +253,6 @@ export const airportTransferState = {
 					},
 				],
 			],
-			tourOrdering: [],
 			fingerprintVisitorDetails: {
 				requestId: '1710427781274.GCOwFB',
 				browserName: 'Chrome',

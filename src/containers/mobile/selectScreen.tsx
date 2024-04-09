@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 
 import DateList from 'Containers/common/horizontalDateList';
-import TourWrapperSection from 'Containers/common/tourWrapper';
+import VariantCardList from 'Containers/common/variantCardList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -50,6 +50,8 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
+	setBookingDate,
+	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
@@ -126,6 +128,9 @@ type SelectScreenProps = {
 	selectedTime?: string;
 	setBookingVariant: (...args: any[]) => any;
 	setBookingTour: (...args: any[]) => any;
+	setBookingDate: (...args: any[]) => any;
+	setBookingTime: (...args: any[]) => any;
+	setBookingSlot: (...args: any[]) => any;
 	reviews?: any;
 	showRevampExperiment?: boolean;
 	currenciesMap: ICurrency[];
@@ -277,7 +282,7 @@ class SelectScreen extends React.Component<
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			setBookingVariant({ id, variantId, defaultSelection: true });
-			setBookingTour(id, tourId, true);
+			setBookingTour({ id, tourId, defaultSelection: true });
 		}
 	};
 
@@ -422,6 +427,13 @@ class SelectScreen extends React.Component<
 			showRevampExperiment,
 			location,
 			currenciesMap,
+			params,
+			setBookingVariant,
+			setBookingTour,
+			setBookingDate,
+			setBookingTime,
+			setBookingSlot,
+			selectedVariantId,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -447,6 +459,7 @@ class SelectScreen extends React.Component<
 				<MbSelectScreen
 					id={id as string}
 					product={product}
+					pricing={pricing}
 					state={this.state}
 					closePromoBanner={this.closePromoBanner}
 					isOpenDated={isOpenDated}
@@ -474,7 +487,14 @@ class SelectScreen extends React.Component<
 					showBottomBar={this.showBottomBar}
 					showLoader={showLoader}
 					inventory={inventory}
-					params={this.props.params}
+					params={params}
+					onVariantChange={setBookingVariant}
+					onTourClick={setBookingTour}
+					onSlotSelect={setBookingSlot}
+					setClosestAvailableDate={setBookingDate}
+					setBookingTime={setBookingTime}
+					selectedVariantId={selectedVariantId}
+					inventoryData={inventoryData}
 				>
 					{children}
 				</MbSelectScreen>
@@ -553,13 +573,23 @@ class SelectScreen extends React.Component<
 					{/* {this.getTourTimeSectionHTML()} */}
 
 					<Conditional if={!hasSingleVariant}>
-						<TourWrapperSection
-							// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+						<VariantCardList
 							id={id}
+							product={product}
+							pricing={pricing}
 							onClosestAvailableClick={
 								this.onClickClosestAvailableDate
 							}
 							isOpenDated={isOpenDated}
+							params={params}
+							onVariantChange={setBookingVariant}
+							onTourClick={setBookingTour}
+							onSlotSelect={setBookingSlot}
+							setClosestAvailableDate={setBookingDate}
+							setBookingTime={setBookingTime}
+							selectedDate={selectedDate}
+							selectedVariantId={selectedVariantId}
+							inventoryData={inventoryData}
 						/>
 					</Conditional>
 
@@ -644,8 +674,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 		);
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	setBookingVariant({ id, variantId, defaultSelection }) {
+	setBookingVariant({ id, variantId, defaultSelection }: any) {
 		dispatch(
 			setBookingVariantId({
 				id,
@@ -654,8 +683,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 			}),
 		);
 	},
-	// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
-	setBookingTour(id, tourId, defaultSelection) {
+	setBookingTour({ id, tourId, defaultSelection }: any) {
 		dispatch(
 			setBookingTourId({
 				id,
@@ -663,6 +691,15 @@ const mapDispatchToProps = (dispatch: any) => ({
 				defaultSelection,
 			}),
 		);
+	},
+	setBookingDate({ id, date }: any) {
+		dispatch(setBookingDate({ id, date }, false));
+	},
+	setBookingTime({ id, time }: any) {
+		dispatch(setBookingTime({ id, time }, false));
+	},
+	setBookingSlot({ id, pricing, time, tourId }: any) {
+		dispatch(setBookingSlot({ id, pricing, time, tourId }));
 	},
 	clearBookingTime(id: any) {
 		dispatch(setBookingTime({ id, time: null }));

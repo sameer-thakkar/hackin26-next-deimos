@@ -78,7 +78,6 @@ export const multiVariantReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -222,7 +221,6 @@ export const multiVariantCheckoutReduxinitialState = {
 					},
 				],
 			],
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			isDefaultDate: undefined,
 			isDefaultTime: undefined,
@@ -314,7 +312,6 @@ export const hifiReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -402,7 +399,6 @@ export const lofiReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -2192,7 +2188,6 @@ export const comboReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -2408,7 +2403,6 @@ export const comboCheckoutReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
-			tourOrdering: [],
 			fingerprintVisitorDetails: null,
 			isDefaultVariant: undefined,
 			comboUpsell: {

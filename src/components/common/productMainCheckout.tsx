@@ -78,8 +78,6 @@ import {
 	getRedirectResultFromUrl,
 	getSecureIdFromUrl,
 } from 'Utils/urlUtils';
-import { getCustomFieldEmail } from 'Utils/userFieldUtils';
-import { checkEmail } from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
@@ -742,21 +740,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			</div>
 		);
 	};
-
-	makeSettingsForSurvey(nextProps: any) {
-		const { booking: nextBooking } = nextProps;
-		const emailField = getCustomFieldEmail(nextBooking);
-		if (
-			emailField &&
-			checkEmail(emailField) &&
-			!(this as any).showSurveyOnExit &&
-			!isSurveyDone(SURVEY.CHECKOUT_EXIT)
-		) {
-			const state = { key: 'showExitSurvey' }; // state object
-			history.pushState(state, 'showExitSurvey', '');
-			(this as any).showSurveyOnExit = true;
-		}
-	}
 
 	sendCheckoutStartedEvent = () => {
 		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message

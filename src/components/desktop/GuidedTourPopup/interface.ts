@@ -17,6 +17,12 @@ export type GuidedTourPopupPropsType = {
 		selectedDate: string,
 		pricing: string,
 	) => void;
+	params: any;
+	onVariantChange: any;
+	onTourClick: any;
+	onSlotSelect: any;
+	setClosestAvailableDate: any;
+	setBookingTime: any;
 };
 
 export type TReviewProps = {
@@ -32,12 +38,23 @@ export type TMoreDetailsSectionProps = {
 };
 
 export type GuidedTourVariantSectionProps = {
+	id: string;
+	product: any;
+	pricing: any;
 	isPriceFetchInProgress: boolean;
 	globalTrackingProperties: any;
 	shakeVariantHeading: boolean;
 	setShakeVariantHeading: Dispatch<SetStateAction<boolean>>;
 	ticketTgid?: string;
-	id: string;
+	params: any;
+	onVariantChange: any;
+	onTourClick: any;
+	onSlotSelect: any;
+	setClosestAvailableDate: any;
+	setBookingTime: any;
+	selectedDate: any;
+	selectedVariantId: any;
+	inventoryData: any;
 };
 
 export type GuidedTourPopupSidepanelProps = {

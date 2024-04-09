@@ -118,10 +118,10 @@ const ThingsToDoSection = dynamic(
 			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
 		),
 );
-const VariantCardList = dynamic(
+const ComboVariantCardList = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'VariantCardList' */ 'Components/common/variantCardList'
+			/* webpackChunkName: 'ComboVariantCardList' */ 'Components/common/comboVariantCardList'
 		),
 );
 const ContentBookButton = dynamic(
@@ -1165,7 +1165,7 @@ class ProductPageElements extends ProductPageBase {
 							>
 								{strings.SELECT_TICKET_TYPE}
 							</VariantListHeading>
-							<VariantCardList
+							<ComboVariantCardList
 								variants={variants}
 								selectVariant={selectedVariantId => {
 									this.trackVariantSelection({

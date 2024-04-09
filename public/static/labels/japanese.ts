@@ -858,7 +858,7 @@ export const JA = {
 	SVG_FLOW_VIEW_DESC: '座席は無制限地域にあります',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '保存しました',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: '日付と時間を選択してください',
 	//singleDate.jsx
 	NOT_AVAILABLE: '受付不可',

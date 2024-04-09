@@ -1203,7 +1203,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'Seus assentos serão juntos e com uma boa vista para o palco',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Você economizou',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Selecione data e hora',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Indisponível',

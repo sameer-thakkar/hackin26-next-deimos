@@ -60,12 +60,14 @@ const ComboSelectScreenDesktop = dynamic(
 		loading: PageLoader,
 	},
 );
+
 const OldComboSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/oldComboSelectScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const CheckoutScreenDesktop = dynamic(
 	() => import('Containers/desktop/checkoutWrapper'),
 	{
@@ -79,48 +81,56 @@ const SvgTourScreenDesktop = dynamic(
 		loading: PageLoader,
 	},
 );
+
 const SeatmapTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapTourScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SeatmapCheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapCheckoutScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SvgSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/svgSelectScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SvgTourScreenMobile = dynamic(
 	() => import('Containers/mobile/svgTourScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SeatmapTourScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapTourScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const SelectScreenDesktopTreatment = dynamic(
 	() => import('Containers/desktop/selectScreenTreatment'),
 	{

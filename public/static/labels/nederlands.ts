@@ -1187,7 +1187,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SVG_FLOW_VIEW_DESC: 'je plekken bieden een onbeperkt zicht',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Je bespaart',
-	//tourWrapper.jsx
+	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Kies een datum en tijdstip',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Niet beschikbaar',

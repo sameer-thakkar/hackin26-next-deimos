@@ -6,7 +6,7 @@ import Button from '@headout/aer/src/atoms/Button';
 
 import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
-import TourWrapperSection from 'Containers/common/tourWrapper';
+import VariantCardList from 'Containers/common/variantCardList';
 import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 
 import Conditional from 'Components/common/conditional';
@@ -245,12 +245,23 @@ export const GuidedTourPopupLoader = ({
 };
 
 export const GuidedTourVariantSection = ({
+	id,
+	product,
+	pricing,
 	isPriceFetchInProgress,
 	shakeVariantHeading,
 	setShakeVariantHeading,
 	ticketTgid,
-	id,
 	globalTrackingProperties,
+	params,
+	onVariantChange,
+	onTourClick,
+	onSlotSelect,
+	setClosestAvailableDate,
+	setBookingTime,
+	selectedDate,
+	selectedVariantId,
+	inventoryData,
 }: GuidedTourVariantSectionProps) => {
 	const variantContainerRef = useRef(null);
 	const isVariantContainerOnScreen = useOnScreen({
@@ -321,12 +332,13 @@ export const GuidedTourVariantSection = ({
 			>
 				{strings.VP_TITLE_SELECT_PREFERENCE}
 			</h2>
-			<TourWrapperSection
-				// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+			<VariantCardList
 				id={id}
+				product={product}
+				pricing={pricing}
 				onClosestAvailableClick={onClosestAvailableClick}
 				gap='2.4rem'
-				showVariantCardForSingleTour
+				showVariantCardForSingleVariant
 				hideVariantDetails
 				preventScroll
 				isInGuidedTourPopup
@@ -336,6 +348,15 @@ export const GuidedTourVariantSection = ({
 					GUIDED_TOUR_UPGRADE_MAPPING[ticketTgid]
 						.guided_tour_variant_name
 				}
+				params={params}
+				onVariantChange={onVariantChange}
+				onTourClick={onTourClick}
+				onSlotSelect={onSlotSelect}
+				setClosestAvailableDate={setClosestAvailableDate}
+				setBookingTime={setBookingTime}
+				selectedDate={selectedDate}
+				selectedVariantId={selectedVariantId}
+				inventoryData={inventoryData}
 			/>
 		</VariantWrapper>
 	);
@@ -476,6 +497,12 @@ export const GuidedTourPopup = ({
 	selectedTicketPrice,
 	ticketTgid,
 	ticketVariantId,
+	params,
+	onVariantChange,
+	onTourClick,
+	onSlotSelect,
+	setClosestAvailableDate,
+	setBookingTime,
 }: GuidedTourPopupPropsType) => {
 	const dateContainerRef = useRef(null);
 	const timeContainerRef = useRef(null);
@@ -729,6 +756,8 @@ export const GuidedTourPopup = ({
 					</DateWrapper>
 
 					<GuidedTourVariantSection
+						product={product}
+						pricing={pricing}
 						globalTrackingProperties={globalTrackingProperties}
 						isPriceFetchInProgress={
 							isPriceFetchInProgress || !Object.keys(pricing)
@@ -737,6 +766,15 @@ export const GuidedTourPopup = ({
 						id={id}
 						shakeVariantHeading={shakeVariantHeading}
 						ticketTgid={ticketTgid}
+						params={params}
+						onVariantChange={onVariantChange}
+						onTourClick={onTourClick}
+						onSlotSelect={onSlotSelect}
+						setClosestAvailableDate={setClosestAvailableDate}
+						setBookingTime={setBookingTime}
+						selectedDate={selectedDate}
+						selectedVariantId={selectedVariantId}
+						inventoryData={inventoryData}
 					/>
 					<Conditional if={selectedVariantId}>
 						<TimeWrapper

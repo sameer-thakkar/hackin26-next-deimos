@@ -116,6 +116,7 @@ const Calendar = ({
 	highlightSelectedDate = true,
 	comparisonTableProductInfo,
 	isSingleCalendar,
+	closeDateChangedBanner,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -264,6 +265,9 @@ const Calendar = ({
 				isComparisonTable ? comparisonTableProductInfo : product,
 			);
 		}
+
+		if (closeDateChangedBanner) closeDateChangedBanner();
+
 		if (hasCustomDateChange) {
 			onDateChange();
 			trackEvent({

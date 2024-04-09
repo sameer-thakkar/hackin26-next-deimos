@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
 import useWindowSize from 'Hooks/useWindowSize';
@@ -98,36 +98,33 @@ export const CardSlider = styled.div<{
 const defaultContentAreaWidth = 76.3;
 
 const ScrollableCardList = ({
-	// @ts-expect-error TS(7031): Binding element 'children' implicitly has an 'any'... Remove this comment to see the full error message
 	children,
-	// @ts-expect-error TS(7031): Binding element 'elementsToShow' implicitly has an... Remove this comment to see the full error message
 	elementsToShow,
-	// @ts-expect-error TS(7031): Binding element 'columnGap' implicitly has an 'any... Remove this comment to see the full error message
 	columnGap,
-	// @ts-expect-error TS(7031): Binding element 'icon' implicitly has an 'any' typ... Remove this comment to see the full error message
 	icon,
-	// @ts-expect-error TS(7031): Binding element 'flatArrows' implicitly has an 'an... Remove this comment to see the full error message
 	flatArrows,
 	containerWidth: providedContainerWidth = 'auto',
-	// @ts-expect-error TS(7031): Binding element 'onScroll' implicitly has an 'any'... Remove this comment to see the full error message
 	onScroll,
-}) => {
+	scrollToPos,
+	setScrollPos,
+}: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const containerRef = React.useRef(null);
 	const { width: windowWidth } = useWindowSize();
 	const slidesCount = children?.length;
+	const initialCardsToTheRight = slidesCount - elementsToShow;
 	const [containerWidthInRem, setContainerWidth] = React.useState(
 		defaultContentAreaWidth,
 	);
 	const [cardsToTheRight, setCardsToTheRight] = React.useState(
-		slidesCount - elementsToShow,
+		initialCardsToTheRight,
 	);
 
 	const cardWidth =
 		(containerWidthInRem - (elementsToShow - 1) * parseFloat(columnGap)) /
 		elementsToShow;
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (
 			isDesktop &&
 			providedContainerWidth === 'auto' &&
@@ -144,6 +141,13 @@ const ScrollableCardList = ({
 			); // divided by baseFontSize to convert to rem.
 		}
 	}, [providedContainerWidth, containerRef, isDesktop, windowWidth]);
+
+	useEffect(() => {
+		if (scrollToPos !== null) {
+			setCardsToTheRight(initialCardsToTheRight - scrollToPos);
+			setScrollPos(null);
+		}
+	}, [scrollToPos]);
 
 	const sliderContent = (
 		<SlidesWrapper columnGap={parseFloat(columnGap)} isMobile={!isDesktop}>
