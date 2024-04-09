@@ -46,14 +46,16 @@ export default function PendingVoucher({
 			<div className='flex-container'>
 				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
-				<LH3>
+				<LH3 testId='qaid-booking-id'>
 					{strings.VOUCHER.BOOKING_ID} {bookingID}
 				</LH3>
 			</div>
 			<LineDivider />
 			<div className=''>
 				<div className='flex-container'>
-					<LH2>{strings.VOUCHER.PENDING.EVENT_DETAILS}</LH2>
+					<LH2 testId='qaid-event-details'>
+						{strings.VOUCHER.PENDING.EVENT_DETAILS}
+					</LH2>
 					{vendor.imageUrl && (
 						<div className=''>
 							<Image
@@ -61,12 +63,13 @@ export default function PendingVoucher({
 								alt='Vendor Logo'
 								width={124}
 								height={72}
+								data-testid='qaid-vendor-logo'
 							/>
 						</div>
 					)}
 				</div>
-				<h2>{displayTourName}</h2>
-				<h4>
+				<h2 data-testid='qaid-display-tour-name'>{displayTourName}</h2>
+				<h4 data-testid='qaid-tour-date-time'>
 					{tourDate ? dayjs(tourDate).format('MMM DD, YYYY') : ''},{' '}
 					{tourStartTime
 						? dayjs(`${tourDate} ${tourStartTime}`).format(
@@ -75,20 +78,26 @@ export default function PendingVoucher({
 						: ''}
 				</h4>
 			</div>
-			<div className='status'>
-				<InfoIcon />
+			<div data-testid='qaid-status-container' className='status'>
+				<InfoIcon data-testid='qaid-info-icon' />
 				<div>
-					<LH3>{strings.VOUCHER.PENDING.STATUS_PENDING}</LH3>
-					<LP>
+					<LH3 testId='qaid-pending-status'>
+						{strings.VOUCHER.PENDING.STATUS_PENDING}
+					</LH3>
+					<LP testId='qaid-reservation-progress'>
 						{strings.VOUCHER.PENDING.RESERVATION_UNDER_PROGRESS}
 					</LP>
-					<LP>{strings.VOUCHER.PENDING.KINDLY_REFRESH}</LP>
+					<LP testId='qaid-kindly-refresh'>
+						{strings.VOUCHER.PENDING.KINDLY_REFRESH}
+					</LP>
 				</div>
 			</div>
 
 			<LineDivider />
 
-			<LH2>{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}</LH2>
+			<LH2 testId='qaid-important-instructions'>
+				{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
+			</LH2>
 			<RedemptionInstruction data={extraInformationHtml} />
 			<HelpSection className='voucher-pending-note' language={language} />
 		</PendingVoucherContainer>

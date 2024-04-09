@@ -181,7 +181,7 @@ const VoucherBody = ({
 			</Conditional>
 			<VoucherHeaderContainer data-testid='qaid-voucher-header-container'>
 				<div>
-					<LH3 data-testid='qaid-disney-booking-id'>
+					<LH3 testId='qaid-disney-booking-id'>
 						{isDisneyVoucher
 							? `${metaData.disneyBookingId}`
 							: `${strings.VOUCHER.BOOKING_ID} ${bookingID}`}
@@ -221,7 +221,7 @@ const VoucherBody = ({
 						className='voucher-ticket-header'
 						data-testid='qaid-voucher-ticket-header'
 					>
-						<LH2 data-testid='qaid-voucher-ticket-heading'>
+						<LH2 testId='qaid-voucher-ticket-heading'>
 							{getVoucherTicketHeading()}
 						</LH2>
 						<Conditional if={multipleTickets}>
@@ -286,7 +286,7 @@ const VoucherBody = ({
 				</Conditional>
 			</VoucherTicketContainer>
 			<VoucherPaxDetails data-testid='qaid-voucher-pax-details'>
-				<LH2 data-testid='qaid-booking-details-heading'>
+				<LH2 testId='qaid-booking-details-heading'>
 					{strings.VOUCHER.BOOKING_DETAILS}
 				</LH2>
 				<VoucherGridDetails

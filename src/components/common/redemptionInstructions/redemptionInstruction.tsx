@@ -7,6 +7,7 @@ export default function RedemptionInstruction({ data }: any) {
 	return (
 		<RedemptionContainer>
 			<div
+				data-testid='qaid-redemption-instructions'
 				className='footer-instructions'
 				dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(data) }}
 			/>

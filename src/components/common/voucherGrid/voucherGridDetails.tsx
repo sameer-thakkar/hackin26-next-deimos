@@ -45,7 +45,7 @@ export default function VoucherGridDetails({
 	return (
 		<VoucherGridContainer data-testid='qaid-voucher-grid-container'>
 			<SpanTwoResponsiveContainerFixedRowOne>
-				<LH4 data-testid='qaid-purchased-by-heading'>
+				<LH4 testId='qaid-purchased-by-heading'>
 					{strings.VOUCHER.GRID.PURCHASED_BY}
 				</LH4>
 				<p
@@ -59,7 +59,7 @@ export default function VoucherGridDetails({
 			<SpanTwoResponsiveContainerFixedRowOne
 				two={!paxPrice && !seatmapDetails}
 			>
-				<LH4 data-testid='qaid-guest-heading'>
+				<LH4 testId='qaid-guest-heading'>
 					{strings.VOUCHER.GRID.GUEST}
 				</LH4>
 				<p
@@ -72,7 +72,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={paxPrice}>
 				<SpanTwoResponsiveContainerFixedRowOne>
-					<LH4 data-testid='qaid-price-heading'>
+					<LH4 testId='qaid-price-heading'>
 						{strings.VOUCHER.PRICE}
 					</LH4>
 					<p
@@ -86,7 +86,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={seatmapDetails}>
 				<SpanTwoResponsiveContainerFixedRowOne two>
-					<LH4 data-testid='qaid-seats-heading'>
+					<LH4 testId='qaid-seats-heading'>
 						{strings.VOUCHER.GRID.SEATS}
 					</LH4>
 					<p
@@ -102,7 +102,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={!isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-experience-date-heading'>
+					<LH4 testId='qaid-experience-date-heading'>
 						{strings.VOUCHER.GRID.EXPERIENCE_DATE}
 					</LH4>
 					<p
@@ -116,7 +116,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={validity && isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-valid-until-heading'>
+					<LH4 testId='qaid-valid-until-heading'>
 						{strings.VOUCHER.GRID.VALID_UNTIL}
 					</LH4>
 					<p
@@ -130,7 +130,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={tourStartTime}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-start-time-heading'>
+					<LH4 testId='qaid-start-time-heading'>
 						{strings.VOUCHER.GRID.START_TIME}
 					</LH4>
 					<p
@@ -146,7 +146,7 @@ export default function VoucherGridDetails({
 				if={tourEndTime && tourEndTime !== '00:00:00' && !isOpenDated}
 			>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-end-time-heading'>
+					<LH4 testId='qaid-end-time-heading'>
 						{strings.VOUCHER.GRID.END_TIME}
 					</LH4>
 					<p
@@ -160,7 +160,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={tourDuration}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-duration-heading'>
+					<LH4 testId='qaid-duration-heading'>
 						{strings.VOUCHER.GRID.DURATION}
 					</LH4>
 					<p
@@ -174,7 +174,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={validity && !isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-valid-until-heading'>
+					<LH4 testId='qaid-valid-until-heading'>
 						{strings.VOUCHER.GRID.VALID_UNTIL}
 					</LH4>
 					<p
@@ -190,7 +190,7 @@ export default function VoucherGridDetails({
 				<>
 					<LineDivider />
 					<SpanFourResponsiveContainer>
-						<LH4 data-testid='qaid-location-reach-here-heading'>
+						<LH4 testId='qaid-location-reach-here-heading'>
 							{pickupLocation
 								? strings.VOUCHER.GRID.PICKUP_LOCATION
 								: strings.VOUCHER.GRID.LOCATION_REACH_HERE}
@@ -223,7 +223,7 @@ export default function VoucherGridDetails({
 
 			<Conditional if={vendorName}>
 				<SpanTwoContainer>
-					<LH4 data-testid='qaid-local-partner-details-heading'>
+					<LH4 testId='qaid-local-partner-details-heading'>
 						{strings.VOUCHER.GRID.LOCAL_PARTNER_DETAILS}
 					</LH4>
 					<p
@@ -251,7 +251,7 @@ export default function VoucherGridDetails({
 
 			{partnerReferenceNumber && (
 				<SpanTwoContainer>
-					<LH4 data-testid='qaid-partner-ref-number-heading'>
+					<LH4 testId='qaid-partner-ref-number-heading'>
 						{strings.VOUCHER.GRID.PARTNER_REF_NUMBER}
 					</LH4>
 					{partnerReferenceNumberList.map((number: any, idx: any) => (

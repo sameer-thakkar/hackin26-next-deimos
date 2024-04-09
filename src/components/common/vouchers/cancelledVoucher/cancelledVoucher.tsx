@@ -12,11 +12,17 @@ import { CancelledVoucherContainer } from './styles';
 export default function CancelledVoucher({ language }: any) {
 	return (
 		<CancelledVoucherContainer>
-			<div className='voucher-logo-container'>
+			<div
+				className='voucher-logo-container'
+				data-testid='qaid-voucher-logo-container'
+			>
 				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
 			</div>
-			<LH2 className='voucher-cancel-heading'>
+			<LH2
+				className='voucher-cancel-heading'
+				data-testid='qaid-voucher-cancel-heading'
+			>
 				{strings.VOUCHER.CANCEL_RESERVATION_PENDING}
 			</LH2>
 			<HelpSection

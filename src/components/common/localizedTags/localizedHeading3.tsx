@@ -5,14 +5,20 @@ type Props = {
 	className?: string;
 	onClick?: (...args: any[]) => any;
 	children?: React.ReactNode;
+	testId?: string;
 };
 
 /**
  * Localized h3 component
  * Disable google-translate by default
  */
-const LH3 = ({ id, className, onClick, children }: Props) => (
-	<h3 id={id} className={`notranslate ${className || ''}`} onClick={onClick}>
+const LH3 = ({ id, className, onClick, children, testId }: Props) => (
+	<h3
+		{...(testId && { 'data-testid': testId })}
+		id={id}
+		className={`notranslate ${className || ''}`}
+		onClick={onClick}
+	>
 		{children}
 	</h3>
 );

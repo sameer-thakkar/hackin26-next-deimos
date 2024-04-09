@@ -5,14 +5,20 @@ interface Props extends ComponentPropsWithoutRef<'p'> {
 	className?: string;
 	onClick?: (...args: any[]) => any;
 	children?: React.ReactNode;
+	testId?: string;
 }
 
 /**
  * Localized paragraph component
  * Disable google-translate by default
  */
-const LP = ({ id, className, onClick, children }: Props) => (
-	<p id={id} className={`notranslate ${className || ''}`} onClick={onClick}>
+const LP = ({ id, className, onClick, children, testId }: Props) => (
+	<p
+		{...(testId && { 'data-testid': testId })}
+		id={id}
+		className={`notranslate ${className || ''}`}
+		onClick={onClick}
+	>
 		{children}
 	</p>
 );

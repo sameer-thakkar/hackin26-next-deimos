@@ -5,14 +5,20 @@ interface Props extends ComponentPropsWithoutRef<'h4'> {
 	className?: string;
 	onClick?: (...args: any[]) => any;
 	children?: React.ReactNode;
+	testId?: string;
 }
 
 /**
  * Localized h4 component
  * Disable google-translate by default
  */
-const LH4 = ({ id, className, onClick, children }: Props) => (
-	<h4 id={id} className={`notranslate ${className || ''}`} onClick={onClick}>
+const LH4 = ({ id, className, onClick, children, testId }: Props) => (
+	<h4
+		{...(testId && { 'data-testid': testId })}
+		id={id}
+		className={`notranslate ${className || ''}`}
+		onClick={onClick}
+	>
 		{children}
 	</h4>
 );

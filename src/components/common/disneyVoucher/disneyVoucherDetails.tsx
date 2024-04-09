@@ -5,15 +5,17 @@ import Conditional from 'Components/common/conditional';
 
 import { strings } from 'Constants/strings';
 
+import LH2 from '../localizedTags/localizedHeading2';
+import LH4 from '../localizedTags/localizedHeading4';
 import TicketSection from '../ticketSection/ticketSection';
 
 import { StyleWrapper } from './style';
 
 const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 	<StyleWrapper>
-		<h2 data-testid='qaid-disclaimer-heading'>
+		<LH2 testId='qaid-disclaimer-heading'>
 			{strings.VOUCHER.DISCLAIMER_HEADING}
-		</h2>
+		</LH2>
 		<p
 			className='disclaimer-paragraph'
 			data-testid='qaid-disclaimer-paragraph'
@@ -22,9 +24,9 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 		</p>
 
 		<Conditional if={bookingPurchaseDate}>
-			<h4 data-testid='qaid-purchase-date-heading'>
+			<LH4 testId='qaid-purchase-date-heading'>
 				{strings.VOUCHER.PURCHASE_DATE}
-			</h4>
+			</LH4>
 			<p className='date' data-testid='qaid-purchase-date'>
 				{bookingPurchaseDate}
 			</p>
