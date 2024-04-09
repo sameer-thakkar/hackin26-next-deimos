@@ -260,7 +260,8 @@ export const VariantInfo = styled.div<{
 
 	@media (max-width: 768px) {
 		ul {
-			margin-left: 1.5rem;
+			margin-left: ${({ $isFullWidth }) =>
+				$isFullWidth ? '1.5rem' : '0'};
 			gap: 0.8rem;
 			display: grid;
 			li {
@@ -268,8 +269,8 @@ export const VariantInfo = styled.div<{
 				font-size: 1.4rem;
 				${({ $isFullWidth }) =>
 					!$isFullWidth &&
-					`text-indent: -1.8rem;
-				padding-left: 1.8rem;`};
+					`text-indent: -1.6rem;
+				padding-left: 1.6rem;`};
 			}
 		}
 	}
