@@ -870,10 +870,19 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 
 		return result;
 	} catch (error) {
-		sendLogToSentry(error, {
-			tags: {
-				exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
+		// sendLogToSentry(error, {
+		// 	tags: {
+		// 		exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
+		// 	},
+		// });
+		sendLogToSentry('Fingerprint Error', {
+			extra: {
+				error,
 			},
+		});
+		trackEvent({
+			eventName: 'Fingerprint Error Occurred',
+			Error: JSON.stringify(error),
 		});
 
 		return null;
