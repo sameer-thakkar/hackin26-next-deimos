@@ -329,7 +329,7 @@ const VoucherBody = ({
 					paxString={
 						multiplePage
 							? paxIndividualDetails?.paxString ??
-							  `1 ${paxDetails[currentPage - 1].displayName}`
+							  `1 ${paxDetails[currentPage - 1]?.displayName}`
 							: getPaxDetailString(paxDetails)
 					}
 				/>
