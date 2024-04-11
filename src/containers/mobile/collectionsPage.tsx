@@ -125,10 +125,13 @@ const ExploreSectionContainer = styled.div`
 	&.explore-collections {
 		margin: 3.2em 2.4em 0 2.4em;
 	}
+
+	.product-list-wrapper .product-grid-wrapper {
+		padding: 0;
+	}
 `;
 
 const PinnedSection = styled.div<{
-	hasCarouselSections?: boolean;
 	highlightedCard?: boolean;
 }>`
 	padding: 3.2rem 2.4rem 2.4rem;
@@ -136,11 +139,6 @@ const PinnedSection = styled.div<{
 		highlightedCard &&
 		css`
 			padding: 2rem 1.1rem 1rem;
-		`};
-	${({ hasCarouselSections }) =>
-		hasCarouselSections &&
-		css`
-			padding-bottom: 0rem;
 		`};
 
 	position: relative;
@@ -254,7 +252,6 @@ const CarouselSectionContainer = styled.div`
 	.carousel-sections {
 		display: flex;
 		flex-direction: column;
-		margin-bottom: 4.8em;
 
 		.core-section-text-container {
 			margin: 0 0 2.4em 2.4em;
@@ -478,10 +475,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
-				<PinnedSection
-					hasCarouselSections={hasCarouselSections}
-					highlightedCard={hasValidHighlightedTGID}
-				>
+				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
 					<Conditional if={pinnedCardSectionTitle}>
 						<FeedSectionHeader
 							title={pinnedCardSectionTitle}
