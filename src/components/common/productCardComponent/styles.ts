@@ -189,6 +189,8 @@ export const ProductTitle = styled.h3`
 		-webkit-box-orient: vertical !important;
 		-webkit-line-clamp: 3;
 		overflow: hidden;
+		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
+		padding-bottom: 1px;
 	}
 `;
 

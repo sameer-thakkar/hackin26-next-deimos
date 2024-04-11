@@ -93,6 +93,11 @@ const PaymentStatusModal = styled.div<{
 		align-self: center;
 		margin: 0 auto;
 		width: 38.4rem;
+
+		& > button {
+			border-radius: 0.5rem;
+			padding: 12px !important;
+		}
 	}
 
 	.popup-header {
@@ -214,7 +219,6 @@ const PaymentFailureModal = ({
 					<div className='button-wrapper'>
 						<OldButton
 							width='full'
-							tailwind='rounded-lg p-1.5'
 							handleClick={() => closeModal('CTA')}
 							bgcolor={colors.PURPS}
 						>

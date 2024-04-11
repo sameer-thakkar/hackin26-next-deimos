@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Router from 'next/router';
 import styled from 'styled-components';
 
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+
 import withCookies from 'HOC/withCookies';
 
 import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
@@ -48,62 +50,149 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const MyBookingsScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.MyBookingsScreen),
 );
 
 const ProfileContentWrapper = styled.div`
-	margin: 0 120px;
-
-	.credits-subsection h1,
-	.credits-subsection h2 {
-		color: #444;
-		font-family: halyard-display;
-		font-size: 2.4rem;
-		font-weight: 500;
-		letter-spacing: 0.8px;
-		text-align: left;
-	}
-
-	.credits-subsection .empty-credits-note {
-		margin-top: 1em;
-	}
-
-	.credits-subsection .empty-credits-note span {
-		color: #60c !important;
-		font-family: halyard-text;
-		font-size: 1.7rem;
-		font-weight: 500;
-		letter-spacing: 0;
-		line-height: 20px;
-		text-align: left;
-	}
-
+	max-width: 120rem;
+	margin: 0 auto;
 	.credits-subsection {
 		margin-top: 5em;
+
+		.credits-info-desc {
+			margin-top: 1.6rem;
+		}
+
+		h1,
+		h2 {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
+			text-align: left;
+			color: ${colors.GREY_DS.G2};
+		}
+
+		h3 {
+			font-family: halyard-display;
+			font-size: 2.4rem;
+			font-weight: 400;
+			line-height: 28px;
+			letter-spacing: 0.8px;
+			text-align: left;
+			color: ${colors.GREY_DS.G2};
+		}
+
+		h4 {
+			font-size: 1.6em;
+		}
+
+		p {
+			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)}
+			text-align: left;
+		}
+
+		.total-credits-note {
+			margin-top: 1.2em;
+			justify-content: flex-start;
+			display: flex;
+			align-items: flex-end;
+
+			img {
+				width: 2.4em;
+				height: 2.4em;
+			}
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR)}
+				text-align: left;
+			}
+		}
+
+		.empty-credits-note {
+			margin-top: 1em;
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)}
+				text-align: left;
+				color: ${colors.PURPS_DARK} !important;
+			}
+		}
+
+		.horizontal-scroll-wrapper {
+			width: 100%;
+
+			.arrow-button-list {
+				margin-top: 0;
+
+				.circular-list-inner-wrapper {
+					transform: scale(0.92) translateX(-5.5em);
+				}
+			}
+		}
+
+		.product-card-list-wrapper {
+			width: 100%;
+			margin-top: 2em;
+		}
 	}
 
-	.credits-subsection .credits-info-desc {
-		margin-top: 1.6rem;
-	}
+	.buy-credits-section {
+		display: flex;
+		background: ${colors.SOOTHING_GREEN};
+		width: 50vw;
+		height: 20em;
+		justify-content: space-between;
 
-	.credits-subsection p {
-		font-family: halyard-text;
-		font-size: 1.4rem;
-		font-weight: 300;
-		letter-spacing: 0;
-		line-height: 20px;
-		text-align: left;
-	}
+		.coins-image {
+			margin-right: 1.6em;
 
-	.credits-subsection h3 {
-		color: #444;
-		font-family: halyard-display;
-		font-size: 2.4rem;
-		font-weight: 400;
-		letter-spacing: 0.8px;
-		line-height: 28px;
-		text-align: left;
+			img {
+				height: 18.6em;
+			}
+		}
+
+		.content-section {
+			display: flex;
+			flex-direction: column;
+			padding: 2.4em;
+
+			.heading {
+				font-size: 2.2em;
+				font-family: 'halyard-display, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+				font-weight: 600;
+				color: #185332;
+				margin-bottom: 0.8em;
+				line-height: 1em;
+			}
+
+			.sub-text {
+				font-size: 1.1em;
+				font-family: 'halyard-text, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+				font-weight: normal;
+				color: #185332;
+				margin-bottom: 1.6em;
+				max-width: 65%;
+				line-height: 1em;
+			}
+
+			.buy-now {
+				cursor: pointer;
+				text-align: center;
+				width: 12em;
+				height: 4.8em;
+				background: ${colors.OKAY_GREEN};
+				padding: 1.6em 0;
+
+				span {
+					font-size: 1.6em;
+					font-weight: 800;
+					color: ${colors.WHITE};
+					font-family: 'halyard-display, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+				}
+			}
+		}
 	}
 `;
 
@@ -157,7 +246,11 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 				return <MyBookingsScreen language={languageCode} />;
 			}
 			case PROFILE_PAGE_TAB.CREDITS: {
-				return <CreditsSection />;
+				return (
+					<ProfileContentWrapper>
+						<CreditsSection />
+					</ProfileContentWrapper>
+				);
 			}
 			case PROFILE_PAGE_TAB.PRICE_MARKUP: {
 				return (

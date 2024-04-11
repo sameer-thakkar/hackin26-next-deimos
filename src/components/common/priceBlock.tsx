@@ -126,7 +126,7 @@ const PriceBlock = ({
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
-				<span className='tour-scratch-price'>
+				<div className='tour-scratch-price'>
 					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
 
 					<Conditional if={showScratchPrice && scratchPriceAvailable}>
@@ -135,7 +135,7 @@ const PriceBlock = ({
 							amount={originalPrice}
 						/>
 					</Conditional>
-				</span>
+				</div>
 			</Conditional>
 			<Price
 				className='tour-price'

@@ -197,7 +197,7 @@ export const PT = {
 	},
 	PPPR_LOAD_MORE: 'Mostrar mais {0} comentários',
 	CUSTOMER_REVIEWS: '{0} comentários de clientes',
-	REVIEW_COUNT: '{0} comentários',
+	REVIEW_COUNT: '{0} avaliações',
 	COLLECTIONS_IN: 'Coleções em {0}',
 	EXPERIENCES_IN: '{0} Experiências em {1}',
 	TOP_COLLECTIONS_IN: 'Melhores coleções em {0}',

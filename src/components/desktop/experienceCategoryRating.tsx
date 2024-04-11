@@ -150,8 +150,10 @@ const ExperienceCategoryRating = ({
 					<div className='product-rating-text'>
 						{'('}
 						<LSpan>
-							{truncateNumber(ratingsCount)}{' '}
-							{strings.REVIEWS.toLowerCase()}
+							{strings.formatString(
+								strings.REVIEW_COUNT,
+								truncateNumber(ratingsCount) ?? 0,
+							)}
 						</LSpan>
 						{')'}
 					</div>

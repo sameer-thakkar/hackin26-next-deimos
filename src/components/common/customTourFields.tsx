@@ -17,7 +17,7 @@ import {
 	getTourUserFields,
 } from 'Utils/bookingUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { validateUniqueFullName } from 'Utils/validationUtils';
+import { checkFullName, validateUniqueFullName } from 'Utils/validationUtils';
 
 import { FIELD_NAME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -135,12 +135,19 @@ const CustomTourFields = ({
 		let showErrorMessage = checkErrorMessage(value);
 
 		if (name === FIELD_NAME.NAME) {
-			showErrorMessage =
-				showErrorMessage ||
-				validateUniqueFullName({
+			const validateFullName = (ipValue: string) => {
+				const hasFullName = checkFullName(ipValue);
+
+				if (!hasFullName && required && forceValidate) {
+					return strings.CPUD_ERROR_NAME;
+				}
+
+				return validateUniqueFullName({
 					userFields,
 					currentSelectionIndex: guestIndex,
 				});
+			};
+			showErrorMessage = showErrorMessage || validateFullName(value);
 		}
 
 		if (dataType === 'ENUM') {

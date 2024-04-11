@@ -217,10 +217,7 @@ class CreditsSectionElements extends React.Component<
 		const { walletCredits } = user;
 
 		return (
-			<StyledCreditsSection
-				style={{ padding: `${isMobile ? '0' : '0 36px'}` }}
-				className='credits-section'
-			>
+			<StyledCreditsSection className='credits-section'>
 				<Conditional if={!isMobile}>
 					<div
 						style={{ marginTop: '23px' }}

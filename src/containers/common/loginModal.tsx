@@ -120,7 +120,6 @@ const LoginModalWrapper = styled.div`
 		.core-modal-content {
 			width: 100%;
 			height: 85%;
-			padding: 1.5em;
 			bottom: 0;
 			position: fixed;
 

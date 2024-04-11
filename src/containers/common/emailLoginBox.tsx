@@ -34,6 +34,8 @@ const EmailLoginBoxWrapper = styled.div`
 		margin-top: 0.8rem;
 
 		input {
+			outline: 0;
+			width: 100%;
 			padding: 1.6rem 1.4rem;
 			height: 4.8rem;
 			border: 1px solid ${colors.GREY_DS.G6};

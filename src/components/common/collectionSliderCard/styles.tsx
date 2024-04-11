@@ -20,6 +20,7 @@ export const StyledCollectionSliderCard = styled.div<{
 	flex-shrink: 0;
 	margin-right: 1.6rem;
 	cursor: pointer;
+	z-index: 0;
 
 	.card-body {
 		position: relative;
