@@ -45,6 +45,7 @@ export const StyledOperatingHoursTagContent = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	gap: 0.2rem;
 
 	.status {

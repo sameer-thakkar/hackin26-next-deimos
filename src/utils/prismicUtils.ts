@@ -1,3 +1,5 @@
+import { sendLog } from 'Server/logger';
+
 import { isDevelopmentEnvironment } from 'Utils/envUtils';
 
 import {
@@ -277,14 +279,22 @@ export const getPrismicSlicesFromApi = async ({
 	lang: string;
 	bypassCache?: string;
 }): Promise<SlicesData> => {
-	const domain = isDevelopmentEnvironment()
-		? LOCALHOST
-		: process.env.NEXT_PUBLIC_BASE_URL;
-	const bypassCache̦Param = bypassCache ? '?bypassCache=true' : '';
-	const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
+	try {
+		const domain = isDevelopmentEnvironment()
+			? LOCALHOST
+			: process.env.NEXT_PUBLIC_BASE_URL;
+		const bypassCache̦Param = bypassCache ? '?bypassCache=true' : '';
+		const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
 
-	const response = await fetch(endPoint);
-	const slices = await response.json();
+		const response = await fetch(endPoint);
+		const slices = await response.json();
 
-	return slices;
+		return slices;
+	} catch (error) {
+		sendLog({
+			err: error,
+			message: 'Error fetching Prismic Slices',
+		});
+		return {};
+	}
 };

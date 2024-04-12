@@ -166,10 +166,12 @@ const OperatingHourTag = ({
 				<StyledOperatingHoursTagContent $labelColor={labelColor}>
 					<div className='status'>
 						<LP className='status-text'>{label}</LP>
-						<ChevronRightSvg
-							className='status-icon'
-							stroke={labelColor}
-						/>
+						{!!operatingDaySchedules && (
+							<ChevronRightSvg
+								className='status-icon'
+								stroke={labelColor}
+							/>
+						)}
 					</div>
 					<Conditional if={subtext}>
 						<LP className='status-subtext'>{subtext}</LP>

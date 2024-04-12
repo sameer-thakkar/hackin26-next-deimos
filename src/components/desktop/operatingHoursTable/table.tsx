@@ -40,7 +40,7 @@ const StyledTable = styled.table`
 	}
 `;
 const Table = ({
-	operatingDaySchedules,
+	operatingDaySchedules = [],
 	isActiveSchedule,
 	lang,
 	timezone,
