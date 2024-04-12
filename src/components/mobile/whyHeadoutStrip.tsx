@@ -20,8 +20,11 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const WhyHeadoutContainer = styled.div`
+const WhyHeadoutContainer = styled.div<{
+	$marginTopOverride?: string;
+}>`
 	margin: 4.8rem 2.4rem;
+	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '4.8rem'};
 
 	&.is-collections-page {
 		margin-top: 0;
@@ -69,12 +72,14 @@ const WhyHeadoutContainer = styled.div`
 type WhyHeadoutStripProps = {
 	showWhyHeadoutBlock?: boolean;
 	className?: string;
+	marginTopOverride?: string;
 };
 const WhyHeadoutStrip = ({
 	// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
 	router: location,
 	showWhyHeadoutBlock,
 	className = '',
+	marginTopOverride,
 }: WhyHeadoutStripProps) => {
 	const shouldHideStrip = () => {
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -137,7 +142,10 @@ const WhyHeadoutStrip = ({
 	);
 
 	return (
-		<WhyHeadoutContainer className={className}>
+		<WhyHeadoutContainer
+			$marginTopOverride={marginTopOverride}
+			className={className}
+		>
 			<h2 className='title'>{strings.GWHS_TITLE_DESKTOP}</h2>
 			<div className='content'>
 				{getWhyBlock(

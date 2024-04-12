@@ -843,7 +843,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						// @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message
 						placement='bookingFlow'
 						host={host}
-						className={!pricePayable ? '-mt-3' : ''}
+						marginTopOverride={!pricePayable ? '-3rem' : ''}
 					/>
 
 					<Conditional if={showBookButton}>

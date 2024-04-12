@@ -1077,9 +1077,10 @@ class CustomFields extends React.Component<any, any> {
 
 		return (
 			<Container
-				tailwind={`mx-3 mt-3 flex-col ${
-					addBottomSpacing ? 'mb-9' : ''
-				}`}
+				tailwind={`mx-3 mt-3 flex-col`}
+				style={{
+					marginBottom: addBottomSpacing ? '7.2rem' : '',
+				}}
 			>
 				<HeadingBlock>
 					<SectionHeading
