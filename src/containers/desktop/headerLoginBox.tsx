@@ -10,12 +10,7 @@ import HeaderUserBox from 'Components/common/headerUserBox';
 import LoadingDots from 'Components/common/loadingDots';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	getCurrentPage,
-	getUser,
-	getUserFetchStatus,
-	getWishlistCount,
-} from 'Utils/stateUtils';
+import { getCurrentPage, getUser, getUserFetchStatus } from 'Utils/stateUtils';
 
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import { openLoginModal } from 'Actions/user';
@@ -174,7 +169,6 @@ const HeaderLoginBoxWrapper = styled.div`
 type HeaderLoginProps = {
 	currentPage: string;
 	user?: any;
-	wishlistCount?: number;
 	onSignOut?: (...args: any[]) => any;
 	checkoutFlow?: boolean;
 	onFetchUserDetails?: (...args: any[]) => any;
@@ -182,7 +176,6 @@ type HeaderLoginProps = {
 	cookies?: any;
 	openModal?: (...args: any[]) => any;
 	isUserInfoLoading?: boolean;
-	ignoreWishList?: boolean;
 	tertiaryButton?: any;
 };
 
@@ -191,12 +184,10 @@ const HeaderLogin = ({
 	cookies,
 	onSignOut,
 	user,
-	wishlistCount,
 	currentPage,
 	isUserInfoLoading,
 	openModal,
 	checkoutFlow,
-	ignoreWishList,
 	tertiaryButton,
 }: HeaderLoginProps) => {
 	React.useEffect(() => {
@@ -214,14 +205,12 @@ const HeaderLogin = ({
 	if (user) {
 		return (
 			<HeaderUserBox
-				// @ts-expect-error TS(2322): Type '{ user: any; onSignOut: () => any; wishlistC... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type '{ user: any; onSignOut: () => any... Remove this comment to see the full error message
 				user={user}
 				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onSignOut={() => onSignOut({ cookies })}
-				wishlistCount={wishlistCount}
 				currentPage={currentPage}
 				checkoutFlow={checkoutFlow}
-				ignoreWishList={ignoreWishList}
 			/>
 		);
 	}
@@ -248,7 +237,6 @@ const HeaderLogin = ({
 const mapStateToProps = (state: any) => ({
 	currentPage: getCurrentPage(state),
 	user: getUser(state),
-	wishlistCount: getWishlistCount(state),
 	isUserInfoLoading: getUserFetchStatus(state),
 });
 

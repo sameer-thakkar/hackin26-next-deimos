@@ -275,43 +275,6 @@ export const ChevronRightSvgNew = ({
 	);
 };
 
-export const WishlistFlagSvg = (props: React.SVGProps<SVGSVGElement>) => {
-	return (
-		<svg viewBox='0 0 15 18' fill='none' {...props}>
-			<path
-				d='M13.4444 17L7.22222 12.5556L1 17V2.77778C1 2.30628 1.1873 1.8541 1.5207 1.5207C1.8541 1.1873 2.30628 1 2.77778 1H11.6667C12.1382 1 12.5903 1.1873 12.9237 1.5207C13.2571 1.8541 13.4444 2.30628 13.4444 2.77778V17Z'
-				stroke='white'
-				strokeWidth='1.5'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
-	);
-};
-
-export const WishListFlagSvgNew = ({ strokeColor, otherProps }: any) => {
-	return (
-		<svg
-			xmlns='http://www.w3.org/2000/svg'
-			width='24'
-			height='24'
-			fill='none'
-			viewBox='0 0 24 24'
-			{...otherProps}
-		>
-			<path
-				fill='#747474'
-				fillOpacity='0.3'
-				stroke={strokeColor ?? '#fff'}
-				strokeLinecap='round'
-				strokeLinejoin='round'
-				strokeWidth='1.5'
-				d='M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z'
-			></path>
-		</svg>
-	);
-};
-
 export const CloseSVGIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		viewBox='0 0 16 16'

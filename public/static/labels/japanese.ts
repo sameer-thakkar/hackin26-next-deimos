@@ -608,7 +608,6 @@ export const JA = {
 			BROWSE: 'Headoutのオススメ',
 		},
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'この体験は{ウィッシュリストに追加しました。',
 	DPWL_LOVE_THIS:
 		'これが大好き？Facebookを登録するだけで、すぐにご希望リストを用意します。',

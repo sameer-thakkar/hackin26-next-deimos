@@ -15,7 +15,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import ResetPassword from 'Components/desktop/resetPassword';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
-import WishlistModal from 'Components/desktop/wishlistModal';
 
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -352,7 +351,6 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			<div className='profile-page-desktop-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<div className=''>{this.getMiddleContentSection()}</div>
-				<WishlistModal />
 			</div>
 		);
 	}

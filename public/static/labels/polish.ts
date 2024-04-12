@@ -961,7 +961,6 @@ export const PL = {
 		UPCOMING: 'Nadchodzące',
 		PREV: 'Poprzednie',
 		MANAGE: 'Zarządzaj przeszłymi i nadchodzącymi rezerwacjami',
-		WISHLISTS: 'Listy życzeń',
 		SETTINGS: 'Ustawienia',
 		LEGAL: 'Informacje prawne',
 		FAQ_SHORT: 'Często zadawane pytania',

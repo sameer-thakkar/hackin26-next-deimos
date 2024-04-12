@@ -863,7 +863,6 @@ export const IT = {
 		EXPLORE_NEW: 'Esplora nuove attività',
 		CITY: 'Città',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION:
 		'Questa esperienza è stata  aggiunta alla tua lista dei desideri.',
 	DPWL_LOVE_THIS:
@@ -1124,7 +1123,6 @@ export const IT = {
 		UPCOMING: 'Imminenti',
 		PREV: 'Precedenti',
 		MANAGE: 'Gestisci le tue prenotazioni passate e future',
-		WISHLISTS: 'Liste dei desideri',
 		SETTINGS: 'Impostazioni',
 		LEGAL: 'Informazioni legali',
 		FAQ_SHORT: 'Domande frequenti',

@@ -16,7 +16,6 @@ import PageLoader from 'Components/common/pageLoader';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
 import ReviewSection from 'Components/desktop/reviewSection';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
-import WishlistModal from 'Components/desktop/wishlistModal';
 
 import { LeftArrowSvg } from 'Assets/svg/product';
 
@@ -220,7 +219,6 @@ class ReviewsPageElements extends ReviewsPageBase {
 						</BookingCardColumn>
 					</ReviewsWrapperTop>
 				</ReviewsPageWrapper>
-				<WishlistModal />
 			</>
 		);
 	}

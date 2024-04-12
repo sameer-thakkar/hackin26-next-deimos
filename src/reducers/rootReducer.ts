@@ -42,7 +42,6 @@ import { ugcUploads } from 'Reducers/ugcUploads';
 import { userStore } from 'Reducers/user';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { voucherReducer } from 'Reducers/voucher';
-import { wishlistStore } from 'Reducers/wishlist';
 
 const rootReducer = combineReducers({
 	city,
@@ -67,7 +66,6 @@ const rootReducer = combineReducers({
 	similarProductStore,
 	orderList,
 	paymentGatewayStore,
-	wishlistStore,
 	pricingStore,
 	personaStore,
 	referralStore,

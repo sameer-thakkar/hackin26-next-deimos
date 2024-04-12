@@ -1,5 +1,4 @@
 import { ActionTypes } from 'Actions/actions';
-import { wishlistActions } from 'Actions/wishlist';
 
 export const fetchStore = (state = {}, action: any) => {
 	const fetched = (url: any) => ({
@@ -14,7 +13,6 @@ export const fetchStore = (state = {}, action: any) => {
 		case ActionTypes.RECEIVE_PRODUCTS:
 		case ActionTypes.RECEIVE_CITIES:
 		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG:
-		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_BANNERS:
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_LANGUAGES:
@@ -56,7 +54,6 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 		case ActionTypes.REQUEST_CURRENCIES:
 		case ActionTypes.REQUEST_PRODUCTS:
 		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG:
-		case wishlistActions.REQUEST_USER_WISHLISTS:
 		case ActionTypes.INCREMENT_API_COUNT:
 		case ActionTypes.REQUEST_LANGUAGES: {
 			return {
@@ -72,7 +69,6 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:
-		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_LANGUAGES:
 		case ActionTypes.DECREMENT_API_COUNT: {
 			return {

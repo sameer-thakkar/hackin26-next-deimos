@@ -390,33 +390,6 @@ export const getPaymentGatewayCredentials = (state: any) =>
 export const getCustomPaymentFieldValues = (state: any) =>
 	state?.paymentGatewayStore?.customPaymentFieldValues;
 
-export const getWishlistStore = (state: any) => {
-	return state?.wishlistStore;
-};
-
-export const getWishlistCount = (state: any) => {
-	const user = getUser(state);
-	const wishlistStore = getWishlistStore(state);
-	if (user) {
-		// count number of unique products in wishlist
-		const userId = user?.customerId.toString();
-		const userWishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
-		let wishlistedProductIds = userWishlistIds.reduce(
-			(acc: any, wId: any) => {
-				const productIds =
-					wishlistStore?.byId?.wishlistsById?.[wId]?.tourGroupIds ||
-					[];
-				return acc.concat(productIds);
-			},
-			[],
-		);
-		// @ts-expect-error TS(2802): Type 'Set<unknown>' can only be iterated through w... Remove this comment to see the full error message
-		wishlistedProductIds = [...new Set(wishlistedProductIds)];
-		return wishlistedProductIds.length;
-	}
-	return 0;
-};
-
 export const getSearchResults = (state: any, query: any, cityCode: any) => {
 	return state?.searchResults?.[query]?.[cityCode || 'WORLD']?.results;
 };

@@ -776,7 +776,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			EMAIL: 'Continue with email',
 		},
 		DESCRIPTION:
-			'Get access to order-status, wishlists & many more additional cashbacks',
+			'Get access to order-status & many more additional cashbacks',
 	},
 	UPCOMING_MONTHS_STRIP: 'Dates not available in {0}',
 	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Dates not available in {0}',
@@ -787,8 +787,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		WHY_JOIN_HEADOUT: 'Why join Headout?',
 		LOGIN_PITCH_1:
 			'Get exclusive deals and discounts available only to our members',
-		LOGIN_PITCH_2:
-			'Create your own alerts and wish-lists so you never miss out',
+		LOGIN_PITCH_2: 'Create your own alerts so you never miss out',
 		LOGIN_PITCH_3: 'Get personalized recommendations and checkout faster',
 	},
 	// seatmapConfirmation.jsx
@@ -894,7 +893,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		EXPLORE_NEW: 'Explore new activites',
 		CITY: 'City',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'This experience has been added to your wishlist.',
 	DPWL_LOVE_THIS:
 		'Love this? All you need to do now is to login using Facebook, and we will have your wishlist ready in no time.',
@@ -1118,7 +1116,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		UPCOMING: 'Upcoming',
 		PREV: 'Previous',
 		MANAGE: 'Manage your past & upcoming reservations',
-		WISHLISTS: 'Wishlists',
 		SETTINGS: 'Settings',
 		LEGAL: 'Legal',
 		FAQ_SHORT: 'FAQs',

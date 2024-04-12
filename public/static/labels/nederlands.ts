@@ -880,7 +880,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		EXPLORE_NEW: 'Ontdek nieuwe activiteiten',
 		CITY: 'Stad',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Deze ervaring is toegevoegd aan je verlanglijst.',
 	DPWL_LOVE_THIS:
 		'Vind je dit geweldig? Het enige dat je nu hoeft te doen, is in te loggen met Facebook, en we hebben je verlanglijst binnen de kortste keren klaar.',
@@ -1106,7 +1105,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		UPCOMING: 'Aankomend',
 		PREV: 'Vorige',
 		MANAGE: 'Beheer je eerdere en aanstaande reserveringen',
-		WISHLISTS: 'Wenslijsten',
 		SETTINGS: 'Instellingen',
 		LEGAL: 'Juridische informatie',
 		FAQ_SHORT: 'Veelgestelde vragen',

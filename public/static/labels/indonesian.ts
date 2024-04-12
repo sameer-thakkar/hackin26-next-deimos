@@ -942,7 +942,6 @@ export const ID = {
 		UPCOMING: 'Berikutnya',
 		PREV: 'Sebelumnya',
 		MANAGE: 'Kelola reservasi Anda sebelumnya dan berikutnya',
-		WISHLISTS: 'Daftar Keinginan',
 		SETTINGS: 'Pengaturan',
 		LEGAL: 'Legal',
 		FAQ_SHORT: 'FAQ',

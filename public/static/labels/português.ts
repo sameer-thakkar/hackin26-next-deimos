@@ -891,7 +891,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		EXPLORE_NEW: 'Explore novas atividades',
 		CITY: 'Cidade',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Esta experiência foi adicionada a sua lista de desejos.',
 	DPWL_LOVE_THIS:
 		'Gostou? Você só precisa fazer o login com o Facebook e sua lista de desejos estará pronta.',
@@ -1120,7 +1119,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		UPCOMING: 'Próximas',
 		PREV: 'Passadas',
 		MANAGE: 'Gerencie suas reservas futuras e passadas',
-		WISHLISTS: 'Lista de desejos',
 		SETTINGS: 'Configurações',
 		LEGAL: 'Informações legais',
 		FAQ_SHORT: 'Preguntas frequentes',

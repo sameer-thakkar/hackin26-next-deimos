@@ -580,7 +580,6 @@ export const ZH_HANS = {
 			BROWSE: '浏览Headout精选',
 		},
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: '{0}该体验已{1}添加至您的心愿单。',
 	DPWL_LOVE_THIS: '喜欢这个？只需用脸书登录，我们将立即准备好您的愿望清单。',
 	DPWL_PERSONALISE: '您可以通过创建用户心愿单进行个性化管理。',

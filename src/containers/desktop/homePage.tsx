@@ -22,7 +22,6 @@ import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
-import WishlistModal from 'Components/desktop/wishlistModal';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getExitIntentConfiguration, trackSectionViews } from 'Utils/analytics';
@@ -222,7 +221,6 @@ const HomePage = ({
 			/>
 			<SpaceBlock space={6} />
 			<DownloadAppSection isMid={true} />
-			<WishlistModal />
 		</div>
 	);
 };

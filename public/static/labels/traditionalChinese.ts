@@ -569,7 +569,6 @@ export const ZH_HANT = {
 			BROWSE: '瀏覽Headout精選',
 		},
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: '{0}該體驗已{1}添加至您的心願清單。',
 	DPWL_LOVE_THIS: '喜歡這個？只需用臉書登錄，我們立即準備好您的願望清單。',
 	DPWL_PERSONALISE: '您可以通過創建用戶心願清單進行個性化管理。',

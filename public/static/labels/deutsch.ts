@@ -900,7 +900,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		EXPLORE_NEW: 'Neue Aktivitäten entdecken',
 		CITY: 'Stadt',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Diese Angebot wurde zu Ihrer Wunschliste hinzugefügt.',
 	DPWL_LOVE_THIS:
 		'Interessiert? Loggen Sie sich einfach über Facebook ein, und Ihre Wunschliste ist in kürzester Zeit verfügbar.',
@@ -1129,7 +1128,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		UPCOMING: 'Bevorstehend',
 		PREV: 'Vergangen',
 		MANAGE: 'Verwalten Sie Ihre vergangenen und bevorstehenden Buchungen',
-		WISHLISTS: 'Wunschliste',
 		SETTINGS: 'Einstellungen',
 		LEGAL: 'Rechtliches',
 		FAQ_SHORT: 'Häufig gestellte Fragen',

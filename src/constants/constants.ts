@@ -159,7 +159,6 @@ export const PAGE_TYPE = {
 	ORDER_STATUS: 'Order Status Page',
 	ABOUT_US: 'About Us Page',
 	ACCOUNT: 'Account Page',
-	WISHLIST: 'Wishlist Page',
 	PRIVACY_POLICY: 'Privacy Policy Page',
 	TERMS_OF_USE: 'Terms Of Use Page',
 	APP_SHOWCASE: 'App Showcase Page',

@@ -37,8 +37,6 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 
-import { fetchUserWishlists } from './wishlist';
-
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }: any) => {
 	if (userProfileType === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		Cookies.set(
@@ -119,11 +117,6 @@ export const fetchUserDetails =
 				sendUserVariablesToDataLayer(json);
 				if (onSuccess) onSuccess();
 				return json;
-			})
-			.then(json => {
-				if (json.customerId) {
-					dispatch(fetchUserWishlists(json.customerId));
-				}
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
@@ -214,11 +207,6 @@ export const signInUser =
 					onSuccess();
 				}
 				return json;
-			})
-			.then(json => {
-				if (json.customerId) {
-					dispatch(fetchUserWishlists(json.customerId));
-				}
 			})
 			.catch(err => {
 				error(

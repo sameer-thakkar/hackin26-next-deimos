@@ -923,7 +923,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		CITY: 'Ciudad',
 	},
 
-	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Esta experiencia ha  sido añadida a tu lista de deseos.',
 	DPWL_LOVE_THIS:
 		'¿Te gusta esta experiencia?  Todo lo que tienes que hacer ahora es iniciar sesión con Facebook, y tendremos tu lista de favoritos preparada en unos momentos.',
@@ -1158,7 +1157,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		UPCOMING: 'Próximo',
 		PREV: 'Anterior',
 		MANAGE: 'Gestiona los detalles de todas tus reservas',
-		WISHLISTS: 'Listas de deseos',
 		SETTINGS: 'Configuración',
 		LEGAL: 'Información legal',
 		FAQ_SHORT: 'Preguntas frecuentes',

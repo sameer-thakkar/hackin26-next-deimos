@@ -912,7 +912,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		EXPLORE_NEW: 'Explorer de nouvelles activités',
 		CITY: 'Ville',
 	},
-	//wishListModal.jsx
 	DPWL_DESCRIPTION:
 		'Cette expérience a  été ajoutée à votre liste de souhaits.',
 	DPWL_LOVE_THIS:
@@ -1142,7 +1141,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		PREV: 'Précédent',
 		MANAGE: 'Gérer vos réservations passées et à venir',
 		SIGN_OUT: 'Se déconnecter',
-		WISHLISTS: 'Favoris',
 		SETTINGS: 'Paramètres',
 		LEGAL: 'Légal',
 		FAQ_SHORT: 'Foire aux questions',
