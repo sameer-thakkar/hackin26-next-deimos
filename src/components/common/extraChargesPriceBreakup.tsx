@@ -11,7 +11,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { strings } from 'Constants/strings';
 

@@ -27,7 +27,6 @@ import {
 } from 'Containers/mobile/reservationDetailsPage/styles';
 
 import Conditional from 'Components/common/conditional';
-import { ExtraChargesPriceBreakup } from 'Components/common/extraChargesPriceBreakup';
 import Timer from 'Components/common/timer';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -54,7 +53,7 @@ import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
-import { getPaxFromUrl, getSanitizedPaxQuery } from 'Utils/urlUtils';
+import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -205,7 +204,6 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 	}));
 
 	const [seatmapExpanded, toggleSeatmap] = useState(false);
-	const [showBreakup, toggleBreakupVisibility] = useState(false);
 	const [displayModal, toggleModal] = useState<false | 'release' | 'timeout'>(
 		false,
 	);
@@ -435,7 +433,7 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 						</SeatmapContainer>
 					</BookingDetailsContainer>
 				</Conditional>
-				<BottomBar $showBreakup={showBreakup}>
+				<BottomBar>
 					<BookingTotalPayableWrapper>
 						<span className='total-payable'>
 							{strings.CP_TOTAL_PAYABLE}
@@ -444,21 +442,8 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 							<span className='price'>
 								{selectedVariantId ? getVariantPrice() : 0}
 							</span>
-							<CircularUpChevron
-								onClick={() =>
-									toggleBreakupVisibility(!showBreakup)
-								}
-								className='breakup-toggle'
-							/>
 						</TotalPayableRightSection>
 					</BookingTotalPayableWrapper>
-					<ExtraChargesPriceBreakup
-						pricing={pricing}
-						booking={booking}
-						product={product}
-						seatNumbers={selectedSeatsInfo}
-						isDesktop={false}
-					/>
 					<div className='button-container'>
 						<Button
 							onClick={
