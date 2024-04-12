@@ -90,11 +90,6 @@ export const IconWrapper = styled.div<{ $backgroundColor: string }>`
 		height: 2rem;
 		width: 2rem;
 	}
-
-	@media only screen and (min-width: 768px) {
-		width: 4.5rem;
-		height: 4.5rem;
-	}
 `;
 
 export const InfoWrapper = styled.div`
@@ -173,6 +168,12 @@ export const DescriptorActionTitle = styled.button<{ $labelColor?: string }>`
 
 		&-icon {
 			margin-top: 0.2rem;
+		}
+	}
+
+	@media only screen and (min-width: 768px) {
+		.descriptor-label {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
 `;

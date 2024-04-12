@@ -804,11 +804,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Why Headout?',
 	GWHS_TITLE_DESKTOP:
-		"We've served 20 million+ guests and we are here for you",
+		"We've served 25 million+ guests and we are here for you",
 	GWHS_TITLE_MOBILE: 'Why trust Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '20 million +',
+			title: '25 million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -827,7 +827,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '20 million +',
+			title: '25 million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
