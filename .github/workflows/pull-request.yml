@@ -17,7 +17,7 @@ jobs:
               --data '{
             "pr_name": "${{ github.event.pull_request.title }}"
             }' | jq .is_valid)
-          if [ "$RES" = "true" ]; then
+          if [ "$RES" != "true" ]; then
             echo "::error::type-enum:type must be one of [build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test]"
             echo "::error::$RES"
             exit 1
