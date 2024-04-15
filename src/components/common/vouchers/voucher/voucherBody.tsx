@@ -295,6 +295,7 @@ const VoucherBody = ({
 					meetingPointAddress={meetingPointAddress}
 					meetingPointLongitude={meetingPointLongitude}
 					meetingPointLatitude={meetingPointLatitude}
+					inventoryType={tourInventoryType}
 					tourDuration={
 						tourDuration && isDurationFixed
 							? timeConversion(tourDuration)

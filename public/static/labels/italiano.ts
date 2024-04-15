@@ -1790,10 +1790,13 @@ export const IT = {
 		GRID: {
 			PURCHASED_BY: 'Acquistato da',
 			GUEST: 'Ospiti',
+			TIME: 'Orario',
 			SEATS: 'Posti a sedere',
 			EXPERIENCE_DATE: `Data dell'esperienza`,
 			DURATION: 'Durata',
 			START_TIME: 'Orario di inizio',
+			CLOSING_TIME: 'Orario di chiusura',
+			OPENING_TIME: 'Orario di apertura',
 			END_TIME: 'Orario della fine',
 			VALID_UNTIL: 'Valido fino alla data',
 			LOCATION_REACH_HERE: 'Indirizzo (da raggiungere)',

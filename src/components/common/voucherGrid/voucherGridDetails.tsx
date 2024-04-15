@@ -6,7 +6,10 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { strings } from 'Constants/strings';
 
-import { TVoucherGridDetailProps } from '../vouchers/voucher/interface';
+import {
+	InventoryType,
+	TVoucherGridDetailProps,
+} from '../vouchers/voucher/interface';
 
 import {
 	LineDivider,
@@ -36,11 +39,26 @@ export default function VoucherGridDetails({
 	vendorName,
 	vendorContactInfo,
 	isOpenDated,
+	inventoryType,
 }: Readonly<TVoucherGridDetailProps>) {
 	const partnerReferenceNumberList = partnerReferenceNumber
 		?.replace(/, /g, ' ')
 		?.split(',');
 	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
+
+	const startTimeHeading = (inventoryType: InventoryType) => {
+		switch (inventoryType) {
+			case InventoryType.FIXED_START_FLEXIBLE_DURATION:
+				return strings.VOUCHER.GRID.TIME;
+			case InventoryType.FIXED_START_FIXED_DURATION:
+				return strings.VOUCHER.GRID.START_TIME;
+			case InventoryType.FLEXIBLE_START_FLEXIBLE_DURATION:
+			case InventoryType.FLEXIBLE_START_FIXED_DURATION:
+				return strings.VOUCHER.GRID.OPENING_TIME;
+			default:
+				return null;
+		}
+	};
 
 	return (
 		<VoucherGridContainer data-testid='qaid-voucher-grid-container'>
@@ -131,7 +149,7 @@ export default function VoucherGridDetails({
 			<Conditional if={tourStartTime}>
 				<SpanTwoResponsiveContainerFixedRowThree>
 					<LH4 testId='qaid-start-time-heading'>
-						{strings.VOUCHER.GRID.START_TIME}
+						{startTimeHeading(inventoryType)}
 					</LH4>
 					<p
 						className='voucher-grid-paragraph'
@@ -143,11 +161,17 @@ export default function VoucherGridDetails({
 			</Conditional>
 
 			<Conditional
-				if={tourEndTime && tourEndTime !== '00:00:00' && !isOpenDated}
+				if={
+					tourEndTime &&
+					tourEndTime !== '00:00:00' &&
+					!isOpenDated &&
+					inventoryType ===
+						InventoryType.FLEXIBLE_START_FLEXIBLE_DURATION
+				}
 			>
 				<SpanTwoResponsiveContainerFixedRowThree>
 					<LH4 testId='qaid-end-time-heading'>
-						{strings.VOUCHER.GRID.END_TIME}
+						{strings.VOUCHER.GRID.CLOSING_TIME}
 					</LH4>
 					<p
 						className='voucher-grid-paragraph'

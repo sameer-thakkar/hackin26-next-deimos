@@ -198,4 +198,5 @@ export interface TVoucherGridDetailProps {
 	paxString?: string;
 	paxPrice: string | null;
 	vendorContactInfo: string;
+	inventoryType: InventoryType;
 }
