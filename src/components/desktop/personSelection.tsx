@@ -3,11 +3,18 @@ import React from 'react';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 
+import { notify } from 'Components/common/notify';
+
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
+import {
+	getMinMaxPaxForPaxType,
+	getRemainingAvailabilityForPersonType,
+	getRemainingForPersonTypeText,
+	getSharedRemainingAvailability,
+} from 'Utils/pricingUtils';
 
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -29,9 +36,7 @@ export default class PersonSelection extends PersonSelectionBase {
 			tourGroupId,
 			// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
 			paxValidation,
-			// @ts-expect-error TS(2339): Property 'paxAvailability' does not exist on type ... Remove this comment to see the full error message
 			paxAvailability,
-			// @ts-expect-error TS(2339): Property 'tour' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			tour,
 			product,
 			breakup,
@@ -120,11 +125,45 @@ export default class PersonSelection extends PersonSelectionBase {
 						}}
 						key={index}
 						id={tourGroupId}
+						paxAvailability={paxAvailability}
+						greaterThanMaxSelectionAttempted={
+							this.greaterThanMaxSelectionAttempted
+						}
 					/>
 				);
 			},
 		);
 	}
+
+	greaterThanMaxSelectionAttempted = ({
+		value,
+		personType,
+	}: {
+		value: number;
+		personType: string;
+	}) => {
+		const { paxAvailability, selectionMap } = this.props;
+		const availableTickets = getRemainingAvailabilityForPersonType({
+			paxAvailability,
+			personType: personType!,
+		});
+		const remainingText = getRemainingForPersonTypeText({
+			paxAvailability,
+			personType: personType!,
+		});
+
+		if (paxAvailability.length <= 1) {
+			const remaining = getSharedRemainingAvailability(paxAvailability);
+			const total = Object.values(
+				selectionMap as Record<string, number>,
+			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
+			if (total >= remaining) {
+				notify.show(remainingText, 'error', 2000);
+			}
+		} else if (value >= availableTickets) {
+			notify.show(remainingText, 'error', 2000);
+		}
+	};
 
 	render() {
 		const nonGroupComponents = this.getNonGroupComponents();

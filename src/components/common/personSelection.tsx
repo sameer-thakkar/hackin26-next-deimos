@@ -12,6 +12,8 @@ type Props = {
 	onPersonSelectionChange?: (...args: any[]) => any;
 	product: any;
 	breakup: any;
+	paxAvailability: PaxAvailability[];
+	tour: Record<string, any>;
 };
 
 export default class PersonSelection extends React.Component<Props> {

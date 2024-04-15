@@ -9,6 +9,7 @@ type OwnProps = {
 	minValue?: number;
 	maxValue?: number;
 	value?: number;
+	greaterThanMaxSelectionAttempted?: (value: number) => void;
 };
 
 type Props = OwnProps & typeof NumberPicker.defaultProps;
@@ -54,14 +55,20 @@ class NumberPicker extends React.Component<Props> {
 	componentDidMount() {
 		const { value, minValue, maxValue, onChange } = this.props;
 		if (value >= minValue && value <= maxValue) {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onChange(value, false);
+			onChange?.(value, false);
 		}
 	}
 
 	onIncrement = () => {
-		const { step, value, maxValue, onChange } = this.props;
+		const {
+			step,
+			value,
+			maxValue,
+			onChange,
+			greaterThanMaxSelectionAttempted,
+		} = this.props;
 		if (value >= maxValue) {
+			greaterThanMaxSelectionAttempted?.(value);
 			return;
 		}
 		const newValue = Math.min(value + step, maxValue);

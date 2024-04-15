@@ -79,7 +79,6 @@ const ToastNotification = styled.div<{
 
 	&.error {
 		background: #ffe6e6;
-
 		span {
 			color: #444444;
 		}

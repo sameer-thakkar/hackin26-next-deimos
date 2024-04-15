@@ -15,7 +15,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledBanner = styled.div<{
+export const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
 	clampText: boolean;
 	isSingleItem: boolean;

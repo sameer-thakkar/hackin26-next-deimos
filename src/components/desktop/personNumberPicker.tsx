@@ -4,13 +4,19 @@ import styled from 'styled-components';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import NumberPicker from 'Components/common/numberPicker';
 import PersonNumberPickerBase from 'Components/common/personNumberPicker';
 
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
+
 import { isBroadwayShow } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
+import { getRemainingForPersonTypeText } from 'Utils/pricingUtils';
+
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -38,6 +44,27 @@ const OriginalPriceContainer = styled.div`
 
 	p {
 		text-decoration: line-through;
+	}
+`;
+
+const RemainingPaxCount = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.GREY_DS.G2};
+
+	svg {
+		height: 1.2rem;
+		width: 1.2rem;
+		margin-right: 0.2rem;
+	}
+	span {
+		height: 0.4rem;
+		width: 0.4rem;
+		background-color: ${colors.GREY_DS.G5};
+		border-radius: 100%;
+		margin: 0 0.6rem;
 	}
 `;
 
@@ -110,6 +137,9 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			maxNumber: max,
 			selectedNumber,
 			isPriceFromBreakup,
+			paxAvailability,
+			personType,
+			greaterThanMaxSelectionAttempted,
 		} = this.props;
 
 		const totalPrice = isPriceFromBreakup
@@ -119,6 +149,10 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			? originalPrice
 			: originalPrice * Math.max(selectedNumber, 1);
 
+		const remainingText = getRemainingForPersonTypeText({
+			paxAvailability,
+			personType: personType!,
+		});
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
@@ -131,6 +165,28 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 							>
 								{displayName}
 							</Text>
+							<Conditional
+								if={
+									remainingText &&
+									remainingText !==
+										strings.CVRB.SELL_OUT_SOON &&
+									paxAvailability.length > 1
+								}
+							>
+								<RemainingPaxCount>
+									<span></span>
+									<LightningSvg />
+									<Text
+										className='block'
+										color={colors.GREY_DS.G2}
+										typeSetLabel={
+											TYPE_LABELS.UI_LABEL_SMALL
+										}
+									>
+										{remainingText}
+									</Text>
+								</RemainingPaxCount>
+							</Conditional>
 						</ContainerItem>
 
 						<ContainerItem tailwind='mt-1'>
@@ -152,6 +208,12 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 							maxValue={max}
 							value={selectedNumber}
 							onChange={this.onChange}
+							greaterThanMaxSelectionAttempted={value =>
+								greaterThanMaxSelectionAttempted?.({
+									value,
+									personType: personType ?? '',
+								})
+							}
 						/>
 					</Container>
 				</ContainerItem>

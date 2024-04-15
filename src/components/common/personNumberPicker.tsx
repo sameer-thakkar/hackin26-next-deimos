@@ -12,6 +12,14 @@ type Props = {
 	cutPrice?: string;
 	onSelectionChange?: (...args: any[]) => any;
 	isPriceFromBreakup?: boolean;
+	paxAvailability: PaxAvailability[];
+	greaterThanMaxSelectionAttempted?: ({
+		value,
+		personType,
+	}: {
+		value: number;
+		personType: string;
+	}) => void;
 };
 
 export default class PersonNumberPicker extends React.Component<Props> {

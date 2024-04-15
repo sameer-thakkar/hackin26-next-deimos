@@ -775,6 +775,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} else if (remaining === 1) {
 			remainingText = strings.VPVI_TICKET_LEFT;
 		}
+		if (
+			paxAvailability?.length > 1 &&
+			(paxAvailability as PaxAvailability[]).find(
+				availability => availability.remaining <= 20,
+			)
+		)
+			return;
 
 		return (
 			<Container align='center'>
@@ -798,9 +805,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
-			booking: { selectedTourId },
+			booking,
+			pricing,
 			product,
 		} = this.props;
+		const { selectedTourId } = booking;
+		const inventory = getSelectedInventory(pricing, booking);
+		const { paxAvailability } = inventory;
+
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -829,9 +841,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					{strings.GUESTS}
 				</Text>
 
-				<Conditional if={seatsInfoContent}>
-					<Container tailwind='mt-1'>{seatsInfoContent}</Container>
-				</Conditional>
+				{<Container tailwind='mt-1'>{seatsInfoContent}</Container>}
 
 				<Conditional if={!!paxSelectionInfo}>
 					<BookPageBanner

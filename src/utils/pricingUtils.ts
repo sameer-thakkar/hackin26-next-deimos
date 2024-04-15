@@ -652,3 +652,79 @@ export const getPriceOfSelectedTour = ({
 		)?.[0],
 	);
 };
+
+export const getSharedRemainingAvailability = (
+	paxAvailability: PaxAvailability[],
+) => {
+	const remaining = paxAvailability?.reduce(
+		(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
+		0,
+	);
+
+	return remaining;
+};
+
+export const getSharedRemainingAvailabilityText = (
+	paxAvailability: PaxAvailability[],
+) => {
+	const { availability } = paxAvailability?.[0] || {};
+
+	const remaining = getSharedRemainingAvailability(paxAvailability);
+
+	let remainingText: string | null = null;
+
+	if (availability !== AVAILABILITY_TYPE.LIMITED) return null;
+
+	if (remaining > 20) {
+		remainingText = strings.CVRB.SELL_OUT_SOON;
+	} else if (remaining > 1) {
+		remainingText = strings.formatString(
+			strings.VPVI_TICKETS_LEFT,
+			remaining,
+		);
+	} else if (remaining === 1) {
+		remainingText = strings.VPVI_TICKET_LEFT;
+	}
+
+	return remainingText;
+};
+
+export const getRemainingAvailabilityForPersonType = ({
+	paxAvailability,
+	personType,
+}: {
+	paxAvailability: PaxAvailability[];
+	personType: string;
+}) => {
+	const paxTypeAvailability = paxAvailability.find(availability =>
+		availability.paxTypes.includes(personType!),
+	);
+	if (paxTypeAvailability?.availability !== AVAILABILITY_TYPE.LIMITED)
+		return Number.MAX_SAFE_INTEGER;
+	const remaining = paxTypeAvailability?.remaining;
+
+	return remaining;
+};
+
+export const getRemainingForPersonTypeText = ({
+	paxAvailability,
+	personType,
+}: {
+	paxAvailability: PaxAvailability[];
+	personType: string;
+}) => {
+	const remaining = getRemainingAvailabilityForPersonType({
+		paxAvailability,
+		personType,
+	});
+
+	if (!remaining) return '';
+
+	if (remaining > 20) {
+		return strings.CVRB.SELL_OUT_SOON;
+	} else if (remaining > 1) {
+		return strings.formatString(strings.VPVI_TICKETS_LEFT, remaining);
+	} else if (remaining === 1) {
+		return strings.VPVI_TICKET_LEFT;
+	}
+};

@@ -8,9 +8,13 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import { notify } from 'Components/common/notify';
 import NumberPicker from 'Components/common/numberPicker';
 import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
+
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
 import { trackEvent } from 'Utils/analytics';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
@@ -22,7 +26,13 @@ import {
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+import {
+	getMinMaxPaxForPaxType,
+	getRemainingAvailabilityForPersonType,
+	getRemainingForPersonTypeText,
+	getSharedRemainingAvailability,
+	getTour,
+} from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -366,7 +376,7 @@ export const CorePersonSelection = styled.div`
 	}
 `;
 
-const TourPersonSelectionWrapper = styled.div`
+export const TourPersonSelectionWrapper = styled.div`
 	width: 100%;
 	align-items: center;
 	box-sizing: border-box;
@@ -380,6 +390,21 @@ const TourPersonSelectionWrapper = styled.div`
 	.price-value {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['44']};
+	}
+`;
+
+const RemainingPaxCount = styled.div`
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	margin-top: 1.2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	color: ${colors.GREY_DS.G2};
+	grid-column: span 2;
+	svg {
+		height: 1.2rem;
+		width: 1.2rem;
+		margin-right: 0.4rem;
 	}
 `;
 
@@ -401,6 +426,8 @@ type PersonSelectionElementsProps = {
 	isCombo?: boolean;
 	selectedVariantId?: number;
 	isLivePricingEnabled?: boolean;
+	paxAvailability: PaxAvailability[];
+	tour: Record<string, any>;
 };
 
 class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
@@ -451,6 +478,30 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 				: tourFlowType,
 		});
 	};
+	greaterThanMaxSelectionAttempted = (value: number, type: string) => {
+		const { paxAvailability, selectionMap } = this.props;
+		const availableTickets = getRemainingAvailabilityForPersonType({
+			paxAvailability,
+			personType: type!,
+		});
+		const remainingText = getRemainingForPersonTypeText({
+			paxAvailability,
+			personType: type!,
+		});
+
+		if (paxAvailability.length <= 1) {
+			const remaining = getSharedRemainingAvailability(paxAvailability);
+
+			const total = Object.values(
+				selectionMap as Record<string, number>,
+			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
+			if (total >= remaining) {
+				notify.show(remainingText, 'error', 2000);
+			}
+		} else if (value >= availableTickets) {
+			notify.show(remainingText, 'error', 2000);
+		}
+	};
 
 	// @ts-expect-error TS(7006): Parameter 'profile' implicitly has an 'any' type.
 	renderProfile = (profile, i, data, isOverlay = false) => {
@@ -460,9 +511,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			id,
 			// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
 			paxValidation,
-			// @ts-expect-error TS(2339): Property 'paxAvailability' does not exist on type ... Remove this comment to see the full error message
 			paxAvailability,
-			// @ts-expect-error TS(2339): Property 'tour' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			tour,
 			breakupByPaxType,
 			isLivePricingEnabled,
@@ -506,6 +555,11 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			: price * (isOverlay ? 1 : Math.max(selectionCount, 1));
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
+		const remainingText = getRemainingForPersonTypeText({
+			paxAvailability,
+			personType: type!,
+		});
+
 		return (
 			<div key={type} className='person-profile'>
 				<div className='profile-description'>
@@ -522,6 +576,9 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 						this.onPickerChange(type, value);
 					}}
 					step={isBroadwayShow ? 2 : 1}
+					greaterThanMaxSelectionAttempted={value =>
+						this.greaterThanMaxSelectionAttempted(value, type)
+					}
 				/>
 				<div className='profile-price'>
 					<p className='list-price'>
@@ -540,6 +597,24 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 						</Text>
 					</p>
 				</div>
+				<Conditional
+					if={
+						remainingText &&
+						remainingText !== strings.CVRB.SELL_OUT_SOON &&
+						paxAvailability.length > 1
+					}
+				>
+					<RemainingPaxCount>
+						<LightningSvg />
+						<Text
+							className='block'
+							color={colors.GREY_DS.G2}
+							typeSetLabel={TYPE_LABELS.MISC_TAG_REGULAR}
+						>
+							{remainingText}
+						</Text>
+					</RemainingPaxCount>
+				</Conditional>
 			</div>
 		);
 	};

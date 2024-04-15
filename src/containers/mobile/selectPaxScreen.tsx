@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
@@ -11,9 +12,10 @@ import BottomBar from 'Containers/mobile/bottomBar';
 import GroupSelection from 'Containers/mobile/groupSelection';
 import PersonSelection, {
 	CorePersonSelection,
+	TourPersonSelectionWrapper,
 } from 'Containers/mobile/personSelection';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
+import BookPageBanner, { StyledBanner } from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import {
 	LivePriceStripContainer,
@@ -24,6 +26,7 @@ import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { RightArrowSvg } from 'Assets/svg/product';
 
 import { checkIsMicroband, trackEvent, trackMwebDrawer } from 'Utils/analytics';
@@ -35,9 +38,14 @@ import {
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 } from 'Utils/bookingFlowUtils';
-import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
+import {
+	getPriceProfile,
+	getSelectedInventory,
+	hasCustomerCountChanged,
+} from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -77,7 +85,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const PaxSelectionWrapper = styled.div`
+const PaxSelectionWrapper = styled.div<{ $hasPaxSelectionInfo: boolean }>`
 	${CorePersonSelection} {
 		grid-row-gap: 1.6rem;
 		.person-profile {
@@ -116,11 +124,59 @@ const PaxSelectionWrapper = styled.div`
 	.instructions-banner {
 		margin-bottom: 2.4rem;
 	}
+	.popup-header {
+		padding-bottom: ${({ $hasPaxSelectionInfo }) =>
+			$hasPaxSelectionInfo ? '1.6rem' : '0.8rem'};
+	}
 `;
 
 const PaxSelectionHeading = styled.h3`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	margin-bottom: 2rem;
+`;
+
+const RemainingPaxCount = styled.div`
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	margin-top: 2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	color: ${colors.GREY_DS.G2};
+	grid-column: span 2;
+	.lightning {
+		svg {
+			height: 1.2rem;
+			width: 1.2rem;
+		}
+		margin-right: 0.4rem;
+		height: 2rem;
+		width: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: ${colors.FADED_PALE};
+		border-radius: 100%;
+	}
+`;
+
+const SelectPaxScreenWrapper = styled.div<{
+	$paxSelectionInfo?: boolean;
+	$hasSharedInventory?: boolean;
+}>`
+	${StyledBanner} {
+		margin: 0;
+	}
+	${RemainingPaxCount} {
+		${({ $paxSelectionInfo }) => !$paxSelectionInfo && 'margin-top: 0'}
+	}
+	#selection-wrapper {
+		${TourPersonSelectionWrapper} {
+			${({ $hasSharedInventory }) =>
+				$hasSharedInventory
+					? 'margin-top: 2.4rem'
+					: 'margin-top: 1.6rem'}
+		}
+	}
 `;
 
 type selectPaxScreenProps = {
@@ -272,6 +328,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const stage = getCurrentBookingStage(location);
 
 		const { name: headerTitle, livePricingSupported } = product;
+		const inventory = getSelectedInventory(pricing, booking);
+		const { paxAvailability } = inventory || {};
 
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
@@ -285,8 +343,17 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		const isInFullPage = this.props.showInFullPage;
 
+		const remainingText =
+			getSharedRemainingAvailabilityText(paxAvailability);
+		const hasSharedInventory = paxAvailability.length <= 1;
 		return (
-			<>
+			<SelectPaxScreenWrapper
+				$hasSharedInventory={
+					hasSharedInventory ||
+					remainingText === strings.CVRB.SELL_OUT_SOON
+				}
+				$paxSelectionInfo={!!paxSelectionInfo}
+			>
 				<Conditional if={instantCheckout}>
 					<>
 						<CustomHeader
@@ -307,30 +374,51 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						</CustomHeader>
 					</>
 				</Conditional>
-
 				<Conditional if={isInFullPage}>
 					<PaxSelectionHeading>
 						{strings.CP_SELECT_NUMBER_OF_TIX}
 					</PaxSelectionHeading>
 				</Conditional>
-
 				<Conditional if={!!paxSelectionInfo}>
 					<BookPageBanner
 						markdown={paxSelectionInfo}
 						showHeading={false}
 					/>
 				</Conditional>
+				<Conditional
+					if={
+						remainingText &&
+						(hasSharedInventory ||
+							(paxAvailability as PaxAvailability[]).every(
+								availability => availability.remaining > 20,
+							))
+					}
+				>
+					<RemainingPaxCount>
+						<span className='lightning'>
+							<LightningSvg />
+						</span>
+						<Text
+							className='block'
+							color={colors.GREY_DS.G2}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_XS}
+						>
+							{remainingText}
+						</Text>
+					</RemainingPaxCount>
+				</Conditional>
 				<Conditional if={isLivePricingEnabled}>
 					<LivePriceDisclaimer breakup={breakup} />
 				</Conditional>
-
-				{profileType === PROFILE_TYPE.PER_PERSON ? (
-					// @ts-expect-error TS(2769): No overload matches this call.
-					<PersonSelection isCombo={isCombo} />
-				) : (
-					<GroupSelection />
-				)}
-			</>
+				<div id='selection-wrapper'>
+					{profileType === PROFILE_TYPE.PER_PERSON ? (
+						// @ts-expect-error TS(2769): No overload matches this call.
+						<PersonSelection isCombo={isCombo} />
+					) : (
+						<GroupSelection />
+					)}
+				</div>
+			</SelectPaxScreenWrapper>
 		);
 	};
 
@@ -396,7 +484,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		});
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
 		return (
-			<PaxSelectionWrapper>
+			<PaxSelectionWrapper $hasPaxSelectionInfo={hasPaxSelectionInfo}>
 				{this.props.showInFullPage ? (
 					this.renderContents()
 				) : (
