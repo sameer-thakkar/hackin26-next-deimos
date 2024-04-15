@@ -10,16 +10,15 @@ jobs:
     steps:
       - name: Check PR Name
         run: |
-          RES=$(curl --silent \
-            --request POST \
-            --header 'x-api-key: ${{ secrets.AWS_CONVENTION_COMMIT_API_KEY }}' \
-            --header 'content-type: application/json' \
-            --url '${{ secrets.AWS_CONVENTION_COMMIT_API_ENDPOINT }}' \
-            --data '{"message": "${{ github.event.pull_request.title }}" }')
-          if [ "$RES" != "OK" ];then
-            echo "::error::type-enum:type must be one of [build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test]"
-            echo "::error::$RES"
-            exit 1
+          RES=$(curl --location 'https://medusa.test-headout.com/twirp/medusa.pb.ci.Linter/CheckPRName' \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json' \
+            --header 'x-api-key: 3139e0d6-d67d-4085-aca6-2ef6b20965fa' \
+              --data '{
+            "pr_name": "${{ github.event.pull_request.title }}"
+            }' | jq .is_valid)
+          if [ "$RES" = "true" ]; then
+            echo "SUCCESS"
           else
-              echo "SUCCESS"
+          exit 1
           fi
