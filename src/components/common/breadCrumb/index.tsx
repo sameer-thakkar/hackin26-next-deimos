@@ -1,4 +1,10 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, {
+	MutableRefObject,
+	useCallback,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from 'react';
 import Link from 'next/link';
 
 import DropDown from 'Components/common/breadCrumb/components/dropdown';
@@ -74,25 +80,30 @@ const BreadCrumb = ({
 	const ref = useRef<HTMLOListElement | null>(null);
 
 	const ellipsisRef = useRef<HTMLDivElement | null>(null);
+	const dropDownTimerRef: MutableRefObject<NodeJS.Timeout | null> =
+		useRef(null);
 	const [dropdownPosition, setDropdownPosition] =
 		useState<IDropdownPosition>();
 
 	const size = Math.min(linkTexts.length, linkUrls.length);
 
+	const onWindowSizeChange = () => {
+		if (!ellipsisRef || !ellipsisRef.current || !ref || !ref.current)
+			return;
+		const { height, bottom } = ref.current.getBoundingClientRect();
+		const { right } = ellipsisRef.current.getBoundingClientRect();
+		const posX = right;
+		const posY = isMobile ? ref.current.offsetTop + height + 60 : bottom;
+		setDropdownPosition({ posX, posY });
+	};
+
 	useLayoutEffect(() => {
-		const onWindowSizeChange = () => {
-			if (!ellipsisRef || !ellipsisRef.current || !ref || !ref.current)
-				return;
-			const { height, bottom } = ref.current.getBoundingClientRect();
-			const { right } = ellipsisRef.current.getBoundingClientRect();
-			const posX = right;
-			const posY = isMobile
-				? ref.current.offsetTop + height + 60
-				: bottom;
-			setDropdownPosition({ posX, posY });
-		};
 		onWindowSizeChange();
 		window.addEventListener('resize', onWindowSizeChange);
+
+		return () => {
+			window.removeEventListener('resize', onWindowSizeChange);
+		};
 	}, []);
 
 	const onBreadcrumbClick = (index: number) => {
@@ -106,7 +117,14 @@ const BreadCrumb = ({
 
 	const hideMoreLinks = () => {
 		if (!isDropdownVisible) return;
-		setTimeout(() => setIsDropdownVisible(false), 150);
+		dropDownTimerRef.current = setTimeout(
+			() => setIsDropdownVisible(false),
+			150,
+		);
+	};
+
+	const handleDropdownMouseEnter = () => {
+		if (dropDownTimerRef?.current) clearTimeout(dropDownTimerRef.current);
 	};
 
 	return (
@@ -148,15 +166,20 @@ const BreadCrumb = ({
 						>
 							...
 							<Conditional if={isDropdownVisible}>
-								<DropDown
-									linkTexts={linkTexts}
-									linkUrls={linkUrls}
-									linkTitles={linkTitles}
-									showMoreLinks={showMoreLinks}
-									size={size}
-									posX={dropdownPosition?.posX}
-									posY={dropdownPosition?.posY}
-								/>
+								<div
+									onMouseEnter={handleDropdownMouseEnter}
+									onMouseLeave={hideMoreLinks}
+								>
+									<DropDown
+										linkTexts={linkTexts}
+										linkUrls={linkUrls}
+										linkTitles={linkTitles}
+										showMoreLinks={showMoreLinks}
+										size={size}
+										posX={dropdownPosition?.posX}
+										posY={dropdownPosition?.posY}
+									/>
+								</div>
 							</Conditional>
 						</StyledBreadCrumbText>
 						<ChevronRight
