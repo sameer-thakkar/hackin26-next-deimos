@@ -16,7 +16,6 @@ import {
 	getDescriptorsMap,
 	LTD_COLLECTION_ID,
 	MAX_DESCRIPTORS_DISPLAYED,
-	OUT_OF_SCHMEA_EXPERIMENT_TGIDS,
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
@@ -195,9 +194,6 @@ export const getSiteMapMetaData = ({
 		topReviews,
 		shortSummary,
 	} = product;
-	const isExperimentTGID = OUT_OF_SCHMEA_EXPERIMENT_TGIDS.includes(
-		Number(sku),
-	);
 	// @ts-expect-error TS(7034): Variable 'imageUrls' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	const imageUrls = [];
 	for (const imgObject of imageUploads) {
@@ -206,45 +202,41 @@ export const getSiteMapMetaData = ({
 			sanitiseURLProtocol(imageUrl, 'auto=compress&w=768&h=480&fit=min'),
 		);
 	}
-	let metaData = null;
-	if (listingPrice || isExperimentTGID) {
-		metaData = {
-			'@context': 'http://www.schema.org',
-			'@type': 'Product',
-			url: getURLSlugForEntity({ product, paramLang: lang }),
-			brand: {
-				'@type': 'Organization',
-				name: 'Headout',
-			},
-			name,
-			image: imageUrls[0],
-			description: shortSummary,
-			sku,
-			productID: sku,
-			offers: getOffersSchema({ product, lang }),
-		};
+	const metaData = {
+		'@context': 'http://www.schema.org',
+		'@type': 'Product',
+		url: getURLSlugForEntity({ product, paramLang: lang }),
+		brand: {
+			'@type': 'Organization',
+			name: 'Headout',
+		},
+		name,
+		image: imageUrls[0],
+		description: shortSummary,
+		sku,
+		productID: sku,
+		offers: getOffersSchema({ product, lang }),
+	};
 
-		// Adding AggregateRating as a part of StructuredData
-		if (reviewsDetails) {
-			const { reviewsCount, averageRating, ratingsCount } =
-				reviewsDetails;
-			if (reviewsCount || averageRating || ratingsCount) {
-				(metaData as any).aggregateRating = {
-					'@type': 'AggregateRating',
-					bestRating: 5,
-					worstRating: 1,
-					...(averageRating && { ratingValue: averageRating }),
-					...(ratingsCount && { reviewCount: ratingsCount }),
-				};
-			}
+	// Adding AggregateRating as a part of StructuredData
+	if (reviewsDetails) {
+		const { reviewsCount, averageRating, ratingsCount } = reviewsDetails;
+		if (reviewsCount || averageRating || ratingsCount) {
+			(metaData as any).aggregateRating = {
+				'@type': 'AggregateRating',
+				bestRating: 5,
+				worstRating: 1,
+				...(averageRating && { ratingValue: averageRating }),
+				...(ratingsCount && { reviewCount: ratingsCount }),
+			};
 		}
-		// Adding Reviews as a part of StructuredData
-		if (topReviews) {
-			(metaData as any).review = getReviewsSchema({
-				topReviews,
-				name,
-			});
-		}
+	}
+	// Adding Reviews as a part of StructuredData
+	if (topReviews) {
+		(metaData as any).review = getReviewsSchema({
+			topReviews,
+			name,
+		});
 	}
 	const { linkUrls, linkTitles } = getBreadcrumbsForProductPage({
 		product,
