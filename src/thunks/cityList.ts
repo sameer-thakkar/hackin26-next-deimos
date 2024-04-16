@@ -8,15 +8,13 @@ import { decrementAPICount } from 'Actions/apiCount';
 import { receiveCityListByParams, requestCityListByParams } from 'Actions/city';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-type TParams = { filter?: string; limit: string; offset: string };
+type TParams = { filter?: string };
 export const fetchCitiesByParams =
 	({ params }: { params: TParams }) =>
 	(dispatch: any, getState: any) => {
-		const { filter, limit, offset } = params;
+		const { filter } = params;
 		const urlParams = getCitySitemapPageListURLParams({
 			filter,
-			limit,
-			offset,
 		});
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),

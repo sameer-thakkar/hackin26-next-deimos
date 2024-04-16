@@ -2166,4 +2166,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Es ist nur ein Ziel verfügbar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Es ist nur ein Flughafen verfügbar',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Kommende Reiseziele',
 };

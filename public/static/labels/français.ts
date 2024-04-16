@@ -2197,4 +2197,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Une seule destination est disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Un seul aéroport est disponible',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Prochaines destinations',
 };

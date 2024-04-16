@@ -2217,4 +2217,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Only one airport is available',
 		SELECT_YOUR_TICKET: 'Select your ticket',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Upcoming destinations',
 };

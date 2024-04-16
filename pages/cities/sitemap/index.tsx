@@ -47,16 +47,10 @@ CitiesSitemapPage.getInitialProps = async ({
 
 	await store.dispatch(changePage(PAGE_TYPE.CITIES_SITEMAP));
 
-	const { limit, offset } = generateLimitOffsetByPage(page ?? '1', filter);
-
-	await store.dispatch(
-		fetchCitiesByParams({ params: { filter, limit, offset } }),
-	);
+	await store.dispatch(fetchCitiesByParams({ params: { filter } }));
 
 	const urlParams = getCitySitemapPageListURLParams({
 		filter,
-		limit,
-		offset,
 	});
 
 	const getMetaTitle = () => {

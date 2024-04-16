@@ -10,6 +10,7 @@ import {
 
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
+import type { TCity } from 'ReduxTypes/city';
 import type { TCollection } from 'ReduxTypes/collection';
 import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
@@ -88,7 +89,7 @@ export const getCurrentCity = (state: any) => {
 	return state?.city?.citiesMap?.[getCurrentCityCode(state)];
 };
 
-export const getCitiesMap = (state: any) => {
+export const getCitiesMap = (state: any): Record<string, TCity> => {
 	return state?.city?.citiesMap;
 };
 
@@ -98,6 +99,20 @@ export const getCollectionsCodes = (state: any, urlParams: string) => {
 
 export const getCitiesCodes = (state: any, urlParams: string) => {
 	return state?.citiesList?.[urlParams]?.cityIdList;
+};
+
+export const getDiscoverableCityCodesByParams = (
+	state: any,
+	urlParams: string,
+) => {
+	return state?.citiesList?.[urlParams]?.discoverableCityIdList;
+};
+
+export const getNonDiscoverableCityCodesByParams = (
+	state: any,
+	urlParams: string,
+) => {
+	return state?.citiesList?.[urlParams]?.nonDiscoverableCityIdList;
 };
 
 export const getDiscoverableCityCodes = (state: any) => {

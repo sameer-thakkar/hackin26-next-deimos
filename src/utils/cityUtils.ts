@@ -143,12 +143,8 @@ export const getPlaceholderBanner = (
 
 export const getCitySitemapPageListURLParams = ({
 	filter,
-	limit,
-	offset,
 }: {
 	filter?: string;
-	limit: string;
-	offset: string;
 }) => {
 	let apiFilter = '';
 	if (filter) {
@@ -156,10 +152,10 @@ export const getCitySitemapPageListURLParams = ({
 			CITIES_SITEMAP_FILTERS.find(
 				filterObj => filterObj.urlParam === filter,
 			) ?? {};
-		apiFilter = apiParam ? `continent=${apiParam}&` : '';
+		apiFilter = apiParam ? `continent=${apiParam}` : '';
 	}
-	const urlParams = `${apiFilter}limit=${limit}&offset=${offset}`;
-	return urlParams;
+
+	return apiFilter;
 };
 
 export const generateLimitOffsetByPage = (
@@ -191,20 +187,6 @@ export const getCitySitemapBasePath = ({
 	}${page && !skipPage ? `p-${page}/` : ''}`;
 };
 
-export const getCitySitemapBaseHref = ({
-	lang,
-	filter,
-	page,
-}: {
-	lang?: string;
-	filter?: string;
-	page?: string | number;
-}) => {
-	const skipPage = page && +page === 1;
-	return `${lang && lang.toLowerCase() !== 'en' ? `/[lang]` : ``}/cities/${
-		filter ? `[filter]/` : ''
-	}${page && !skipPage ? `[page]/` : ''}`;
-};
 export const getSectionContainerId = ({
 	type,
 	title,

@@ -2169,4 +2169,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Apenas um destino disponível',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Apenas um aeroporto disponível',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Destinos futuros',
 };

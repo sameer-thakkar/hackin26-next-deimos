@@ -84,3 +84,12 @@ export type TPOIInfo = {
 		content: any;
 	};
 };
+
+export type TCurrency = {
+	code: string;
+	currencyName: string;
+	symbol: string;
+	localSymbol: string;
+	precision: number;
+	currency: string;
+};

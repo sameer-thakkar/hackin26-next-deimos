@@ -1,3 +1,5 @@
+import type { TCity } from 'ReduxTypes/city';
+
 export type TProps = {
 	location?: any;
 	autoScrollOnFocus?: boolean;
@@ -6,7 +8,7 @@ export type TProps = {
 };
 
 export type TReduxStateProps = {
-	citiesMap: Array<Object>;
+	citiesMap: Record<string, TCity>;
 	closeByCityCodes: Array<string>;
 	currentCity: { displayName: string; cityCode: string; name: string };
 	showCitiesList: boolean;

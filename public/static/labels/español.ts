@@ -2206,4 +2206,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Solo hay un destino disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Próximos destinos',
 };

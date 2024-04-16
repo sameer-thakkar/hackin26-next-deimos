@@ -1,3 +1,5 @@
+import type { TCity } from 'ReduxTypes/city';
+
 export type TProps = {
 	visible: boolean;
 	onClose: () => void;
@@ -5,7 +7,7 @@ export type TProps = {
 };
 
 export type TReduxStateProps = {
-	citiesMap: Array<Object>;
+	citiesMap: Record<string, TCity>;
 	closeByCityCodes: Array<string>;
 	currentCity?: { displayName: string; cityCode: string; name: string };
 	lang: string;

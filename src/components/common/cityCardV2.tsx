@@ -26,9 +26,9 @@ const CityCountryName = styled.span`
 `;
 const CityCardLink = styled.a`
 	&.city-card-link-wrapper {
-		width: 18em;
-		height: 26em;
-		margin: 1em 2.4em 2.4em 0;
+		width: 18rem;
+		min-height: 26rem;
+		margin: 1rem 2.4rem 2.4rem 0;
 	}
 `;
 

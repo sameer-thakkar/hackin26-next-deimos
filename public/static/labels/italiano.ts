@@ -2170,4 +2170,6 @@ export const IT = {
 		ONLY_ONE_DESTINATION_AVAILABLE: 'È disponibile una sola destinazione',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'È disponibile un solo aeroporto',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',
 };

@@ -22,16 +22,33 @@ export const citiesList = (state = {}, action: any) => {
 				response,
 				receivedAt,
 			} = action.payload;
-			const { nextOffset, prevOffset, total, prevUrl, nextUrl } =
-				response;
+			const {
+				nextOffset,
+				prevOffset,
+				total,
+				prevUrl,
+				nextUrl,
+				cities,
+				discoverableCities,
+				nonDiscoverableCities,
+			} = response;
 
-			const cityIdList = response.cities?.map(
+			const cityIdList = cities?.map(
 				({ cityCode }: { cityCode: string }) => cityCode,
 			);
+			const discoverableCityIdList = discoverableCities?.map(
+				({ cityCode }: { cityCode: string }) => cityCode,
+			);
+			const nonDiscoverableCityIdList = nonDiscoverableCities?.map(
+				({ cityCode }: { cityCode: string }) => cityCode,
+			);
+
 			const partialMap = {
 				metaData,
 				lastUpdatedPageInfo,
 				cityIdList,
+				discoverableCityIdList,
+				nonDiscoverableCityIdList,
 				receivedAt,
 				nextOffset,
 				prevOffset,

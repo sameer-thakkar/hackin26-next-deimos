@@ -11,6 +11,8 @@ import Image from 'Components/common/image';
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
+import type { TCity } from 'ReduxTypes/city';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -68,7 +70,7 @@ export const CityVerticalCard = ({
 	paramLang,
 	onCitySelected,
 	showDiscoverableOnly = true,
-}: any) => {
+}: TCityVerticalCardProps) => {
 	if (!cityDetails || (showDiscoverableOnly && !cityDetails?.discoverable))
 		return null;
 	const {
@@ -113,19 +115,25 @@ const renderVerticalCityCard = ({
 	cityCodes &&
 	cityCodes.map((code: any) => {
 		<CityVerticalCard
-			cityDetail={citiesMap?.[code]}
+			cityDetails={citiesMap?.[code] as TCity}
 			paramLang={paramLang}
 			onCitySelected={onCitySelected}
 		/>;
 	});
 
-type CityCardVerticalListProps = {
+type TCityCardVerticalListProps = {
 	heading?: string;
 	paramLang: string;
 	cityCodes?: any[];
-	citiesMap?: any[];
+	citiesMap?: Record<string, TCity>;
 	onCitySelected?: any;
 };
+
+type TCityVerticalCardProps = {
+	cityDetails?: TCity;
+	showDiscoverableOnly?: boolean;
+	imageSize?: string;
+} & TCityCardVerticalListProps;
 
 const CityCardVerticalList = ({
 	heading,
@@ -133,7 +141,7 @@ const CityCardVerticalList = ({
 	citiesMap,
 	paramLang,
 	onCitySelected,
-}: CityCardVerticalListProps) => (
+}: TCityCardVerticalListProps) => (
 	<Conditional if={cityCodes && cityCodes.length > 0}>
 		<CardListWrapper>
 			<Conditional if={heading}>
@@ -149,7 +157,7 @@ const CityCardVerticalList = ({
 	</Conditional>
 );
 
-const mapStateToProps = (state: any, ownProps: CityCardVerticalListProps) => ({
+const mapStateToProps = (state: any, ownProps: TCityCardVerticalListProps) => ({
 	paramLang: ownProps.paramLang,
 	cityCodes: getDiscoverableCityCodes(state),
 	citiesMap: getCitiesMap(state),

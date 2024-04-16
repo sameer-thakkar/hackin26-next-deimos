@@ -2149,4 +2149,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Slechts 1 bestemming beschikbaar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Slechts 1 luchthaven beschikbaar',
 	},
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',
 };
