@@ -1,6 +1,6 @@
 import cookie from 'nookies';
 
-import { getBaseUrl } from 'Utils/urlUtils';
+import { getBaseUrl, getNakedDomain } from 'Utils/urlUtils';
 
 import { ActionTypes } from 'Actions/actions';
 
@@ -16,32 +16,37 @@ export const receiveLanguages = ({ list, url }: any) => ({
 	receivedAt: Date.now(),
 });
 
-// @ts-expect-error TS(7031): Binding element 'code' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const changeLanguage = ({ code, context = {} }) => {
+export const changeLanguage = ({
+	code,
+	context = {},
+}: {
+	code: string;
+	context?: any;
+}) => {
 	let sanitizedCode = code;
 	if (!ACTIVE_LANGUAGE_CODES.includes(code)) {
 		sanitizedCode = 'en';
 	}
-	cookie.set(context, COOKIE.CONTENT_LANG, sanitizedCode, {
-		httpOnly: false,
-		path: '/',
-	});
-	cookie.destroy(context, COOKIE.GOOGLE_TRANSLATE, {
-		httpOnly: false,
-		path: '/',
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		domain: getBaseUrl().replace('https://www', ''),
-	});
-	cookie.set(context, COOKIE.GOOGLE_TRANSLATE, `/en/${sanitizedCode}`, {
-		httpOnly: false,
-		path: '/',
-	});
-	cookie.set(context, COOKIE.GOOGLE_TRANSLATE, `/en/${sanitizedCode}`, {
-		httpOnly: false,
-		path: '/',
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		domain: getBaseUrl().replace('https://www', ''),
-	});
+	const host = context?.req
+		? context.req.headers.host
+		: typeof window !== 'undefined'
+		? window.location.host
+		: getBaseUrl();
+	const nakedDomain = getNakedDomain(host);
+	const cookies = cookie.get(context);
+	const cookieLang = cookies[COOKIE.CONTENT_LANG];
+	if (cookieLang !== sanitizedCode) {
+		cookie.set(context, COOKIE.CONTENT_LANG, sanitizedCode, {
+			httpOnly: false,
+			path: '/',
+			domain: nakedDomain,
+		});
+		cookie.set(context, COOKIE.GOOGLE_TRANSLATE, `/en/${sanitizedCode}`, {
+			httpOnly: false,
+			path: '/',
+			domain: nakedDomain,
+		});
+	}
 
 	return {
 		code: sanitizedCode,
