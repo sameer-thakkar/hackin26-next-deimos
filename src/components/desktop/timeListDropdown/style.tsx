@@ -65,51 +65,52 @@ export const StyledTimeListDropdown = styled.div<{
 			border-radius: 4px 4px 0 0;
 		}
 
-		.list {
+		.list-wrapper {
 			position: absolute;
 			top: ${({ openUpwards }) => (openUpwards ? 'auto' : '5.75rem')};
 			bottom: ${({ openUpwards }) => (openUpwards ? '5.75rem' : 'auto')};
-			max-height: ${({ openUpwards }) =>
-				openUpwards ? '23.5rem' : '40rem'};
-			margin-bottom: ${({ openUpwards }) => (openUpwards ? '0' : '5rem')};
+			padding-bottom: ${({ openUpwards }) =>
+				openUpwards ? '0' : '2rem'};
 			width: 100%;
 			z-index: 99;
 			background: ${colors.WHITE};
 			min-width: 100%;
-			padding: 1.2rem 0;
-			box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
-			border: 0.5px solid rgba(250, 250, 250, 0.6);
-			border-radius: 8px;
-			overflow: auto;
-			box-sizing: border-box;
-			left: 0;
 
-			&::-webkit-scrollbar {
-				width: 0.4rem;
-				border-radius: 0.4rem;
-			}
-			&::-webkit-scrollbar-track {
-				background-color: ${colors.GREY.F8};
-			}
-			&::-webkit-scrollbar-thumb {
-				background-color: ${colors.GREY.E2};
-				border-radius: 5px;
+			.list {
+				padding: 1.4rem 0.4rem 1.4rem 0;
+				box-shadow: 0 0 1px rgba(0, 0, 0, 0.1),
+					0 2px 8px rgba(0, 0, 0, 0.1);
+				border: 0.5px solid rgba(250, 250, 250, 0.6);
+				border-radius: 0.8rem;
 			}
 
-			padding-right: 0.8rem;
-			& > ul {
+			.list-content {
+				width: 100%;
+				background: ${colors.WHITE};
 				overflow: auto;
-				max-height: 40rem;
-				&::-webkit-scrollbar {
-					width: 0.4rem;
-					border-radius: 0.4rem;
+				box-sizing: border-box;
+				left: 0;
+				max-height: ${({ openUpwards }) =>
+					openUpwards ? '23.5rem' : '40rem'};
+
+				@supports (scrollbar-width: thin) and
+					(not (-webkit-appearance: none)) {
+					scrollbar-width: thin;
+					scrollbar-color: ${colors.GREY.E2} ${colors.GREY.F8};
 				}
-				&::-webkit-scrollbar-track {
-					background-color: ${colors.GREY.F8};
-				}
-				&::-webkit-scrollbar-thumb {
-					background-color: ${colors.GREY.E2};
-					border-radius: 5px;
+
+				@supports (-webkit-appearance: none) {
+					&::-webkit-scrollbar {
+						width: 0.4rem;
+						border-radius: 0.4rem;
+					}
+					&::-webkit-scrollbar-track {
+						background-color: ${colors.GREY.F8};
+					}
+					&::-webkit-scrollbar-thumb {
+						background-color: ${colors.GREY.E2};
+						border-radius: 5px;
+					}
 				}
 			}
 

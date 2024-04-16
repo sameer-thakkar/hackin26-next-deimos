@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 import { useSelect } from 'downshift';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
@@ -186,33 +186,16 @@ const TimeListDropdown = ({
 							<Chevron orientation={isOpen ? 'up' : 'down'} />
 						</div>
 					</StyledPlaceholder>
-					<ul
-						className={`list ${!isOpen && 'hidden'}`}
-						{...getMenuProps()}
-					>
-						{isOpen &&
-							timeSlotsList.map(
-								(
-									{
-										id,
-										key,
-										timeSlot,
-										isActive,
-										priceTag,
-										hasSingleVariant,
-										duration,
-										inventoryType,
-										inventory,
-										tour,
-										openCloseTime,
-									}: any,
-									index,
-								) => (
-									<li
-										className='list-item'
-										key={timeSlot}
-										{...getItemProps({
-											item: {
+					<div className='list-wrapper'>
+						<ul
+							className={`list ${!isOpen && 'hidden'}`}
+							{...getMenuProps()}
+						>
+							<div className='list-content'>
+								{isOpen &&
+									timeSlotsList.map(
+										(
+											{
 												id,
 												key,
 												timeSlot,
@@ -224,33 +207,61 @@ const TimeListDropdown = ({
 												inventory,
 												tour,
 												openCloseTime,
-											},
+											}: any,
 											index,
-										})}
-									>
-										<TimeListItem
-											tgid={id}
-											key={timeSlot}
-											timeSlot={timeSlot}
-											isActive={isActive}
-											isHovered={
-												highlightedIndex === index
-											}
-											priceTag={priceTag}
-											singleTimeSlotMode={
-												singleTimeSlotMode
-											}
-											hasSingleVariant={hasSingleVariant}
-											duration={duration}
-											inventoryType={inventoryType}
-											inventory={inventory}
-											tour={tour}
-											openCloseTime={openCloseTime}
-										/>
-									</li>
-								),
-							)}
-					</ul>
+										) => (
+											<li
+												className='list-item'
+												key={timeSlot}
+												{...getItemProps({
+													item: {
+														id,
+														key,
+														timeSlot,
+														isActive,
+														priceTag,
+														hasSingleVariant,
+														duration,
+														inventoryType,
+														inventory,
+														tour,
+														openCloseTime,
+													},
+													index,
+												})}
+											>
+												<TimeListItem
+													tgid={id}
+													key={timeSlot}
+													timeSlot={timeSlot}
+													isActive={isActive}
+													isHovered={
+														highlightedIndex ===
+														index
+													}
+													priceTag={priceTag}
+													singleTimeSlotMode={
+														singleTimeSlotMode
+													}
+													hasSingleVariant={
+														hasSingleVariant
+													}
+													duration={duration}
+													inventoryType={
+														inventoryType
+													}
+													inventory={inventory}
+													tour={tour}
+													openCloseTime={
+														openCloseTime
+													}
+												/>
+											</li>
+										),
+									)}
+							</div>
+						</ul>
+					</div>
 				</div>
 			</StyledTimeListDropdown>
 		);
