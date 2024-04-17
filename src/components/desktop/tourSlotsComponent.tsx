@@ -149,6 +149,9 @@ export default class TourSlotsComponent extends React.Component<Props> {
 				className={`tour-slots-wrapper ${
 					isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}
+				data-qa-marker={`preference-${name}-${
+					isAvailable ? 'available' : 'unavailable'
+				}`}
 			>
 				<div
 					className='tour-layer'

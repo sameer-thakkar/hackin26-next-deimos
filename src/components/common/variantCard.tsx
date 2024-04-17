@@ -354,6 +354,9 @@ const VariantCard = ({
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
 			ref={tourItemRef}
+			data-qa-marker={`variant-card-${
+				isAvailable ? 'available' : 'soldout'
+			}`}
 		>
 			<CardHead hideBody={hideVariantDetails}>
 				<TextBlock
@@ -408,6 +411,9 @@ const VariantCard = ({
 					</PriceWrapper>
 					<ButtonWrapper>
 						<Button
+							data-qa-marker={`select-cta-${
+								isAvailable ? 'available' : 'soldout'
+							}-${index + 1}`}
 							size='small'
 							color='purps'
 							icon={

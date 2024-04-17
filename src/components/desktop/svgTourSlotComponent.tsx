@@ -370,6 +370,9 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 				// @ts-expect-error TS(2769): No overload matches this call.
 				onClick={isAvailable ? this.onClick : null}
 				onMouseEnter={() => onTourHover(tourId)}
+				data-qa-marker={`preference-${name}-${
+					isAvailable ? 'available' : 'unavailable'
+				}`}
 			>
 				<SvgTourItemContent
 					className='svg-tours-item-content'
@@ -409,7 +412,14 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 							}`}
 						>
 							<div className='button-wrapper'>
-								<Button styleClassName='tour-select-button'>
+								<Button
+									styleClassName='tour-select-button'
+									data-qa-maker={`select-button-${name}-${
+										isAvailable
+											? 'available'
+											: 'unavailable'
+									}`}
+								>
 									<TickSvg className='tick-svg' />
 									{isSelected
 										? strings.SELECTED
