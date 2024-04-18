@@ -9,7 +9,7 @@ import {
 
 import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { getProductIdFromLocation, getTgidBilink } from 'Utils/productUtils';
-import { getUserGeoLocation } from 'Utils/stateUtils';
+import { getCurrentPage, getUserGeoLocation } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 import { fetchTgidBilinkConfig } from 'Thunks/bilink';
@@ -18,6 +18,8 @@ import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
+
+import { PAGE_TYPE } from 'Constants/constants';
 
 export type TBilinkConfig = {
 	[key: string]: {
@@ -37,6 +39,7 @@ const BiLinkPopup = ({
 	onUrgencyBannerCouponApplied,
 	tgidBilink,
 	requestBilinkConfig,
+	currentPage,
 }: any) => {
 	const [biLink, setBiLink] = useState(location.query.bi);
 	let bannerInfoFromBiLink = getBannerInfo(location, city);
@@ -80,7 +83,7 @@ const BiLinkPopup = ({
 
 	useEffect(() => {
 		const currentProductId = getProductIdFromLocation(location);
-		if (currentProductId) {
+		if (currentProductId && currentPage === PAGE_TYPE.EXPERIENCE) {
 			requestBilinkConfig();
 		}
 	}, [requestBilinkConfig, location]);
@@ -101,6 +104,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	userGeoLocation: getUserGeoLocation(state),
 	isBiLinkCouponApplied: state?.biLinkStore?.isBiLinkCouponApplied,
 	tgidBilink: getTgidBilink(state, ownProps.location),
+	currentPage: getCurrentPage(state),
 });
 
 const mapDispatchToProps = (dispatch: any) => ({
