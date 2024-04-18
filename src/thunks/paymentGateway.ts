@@ -28,7 +28,7 @@ export const fetchPaymentGateway =
 		const query = {
 			tourGroupId: id,
 			tourCity,
-			userCountry: userCountryCode,
+			...(userCountryCode && { userCountry: userCountryCode }),
 			...(applePaySupport && { applePaySupport }),
 			...(googlePaySupport && { googlePaySupport }),
 		};

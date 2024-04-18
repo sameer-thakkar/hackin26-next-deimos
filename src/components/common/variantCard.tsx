@@ -181,6 +181,7 @@ const VariantCard = ({
 	variantName,
 	fetchInventory = true,
 	toggleAutoScrollTimeEl,
+	isPriceFetchInProgress,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
@@ -333,7 +334,8 @@ const VariantCard = ({
 			fetchInventory &&
 			showClosestAvailable &&
 			closestAvailable &&
-			!inventory
+			!inventory &&
+			!isPriceFetchInProgress
 		) {
 			dispatch(
 				fetchPricingForRange({

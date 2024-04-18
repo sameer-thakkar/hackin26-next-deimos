@@ -213,6 +213,7 @@ type SelectScreenProps = {
 	setBookingTime: any;
 	selectedVariantId: any;
 	inventoryData: any;
+	isPriceFetchInProgress: boolean;
 };
 
 export const MbSelectScreen: FC<SelectScreenProps> = props => {
@@ -253,6 +254,7 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 		setBookingTime,
 		selectedVariantId,
 		inventoryData,
+		isPriceFetchInProgress,
 	} = props;
 
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
@@ -471,6 +473,9 @@ export const MbSelectScreen: FC<SelectScreenProps> = props => {
 									selectedDate={selectedDate}
 									selectedVariantId={selectedVariantId}
 									inventoryData={inventoryData}
+									isPriceFetchInProgress={
+										isPriceFetchInProgress
+									}
 								/>
 							</Conditional>
 

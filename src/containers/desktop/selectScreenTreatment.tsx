@@ -813,6 +813,9 @@ const SelectScreen = ({
 									selectedDate={selectedDate}
 									selectedVariantId={selectedVariantId}
 									inventoryData={inventoryData}
+									isPriceFetchInProgress={
+										isPriceFetchInProgress
+									}
 								/>
 							</Conditional>
 						</Section>

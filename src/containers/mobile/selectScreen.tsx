@@ -495,6 +495,7 @@ class SelectScreen extends React.Component<
 					setBookingTime={setBookingTime}
 					selectedVariantId={selectedVariantId}
 					inventoryData={inventoryData}
+					isPriceFetchInProgress={isPriceFetchInProgress}
 				>
 					{children}
 				</MbSelectScreen>
@@ -590,6 +591,7 @@ class SelectScreen extends React.Component<
 							selectedDate={selectedDate}
 							selectedVariantId={selectedVariantId}
 							inventoryData={inventoryData}
+							isPriceFetchInProgress={isPriceFetchInProgress}
 						/>
 					</Conditional>
 

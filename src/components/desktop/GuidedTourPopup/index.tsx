@@ -357,6 +357,7 @@ export const GuidedTourVariantSection = ({
 				selectedDate={selectedDate}
 				selectedVariantId={selectedVariantId}
 				inventoryData={inventoryData}
+				isPriceFetchInProgress={isPriceFetchInProgress}
 			/>
 		</VariantWrapper>
 	);

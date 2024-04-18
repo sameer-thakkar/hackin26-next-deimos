@@ -80,6 +80,7 @@ const VariantCardList = ({
 	isInGuidedTourPopup = false,
 	fetchInventory = true,
 	variantName,
+	isPriceFetchInProgress = false,
 }: any) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -425,6 +426,7 @@ const VariantCardList = ({
 						variantName={variantName}
 						fetchInventory={fetchInventory}
 						toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
+						isPriceFetchInProgress={isPriceFetchInProgress}
 					/>
 				),
 			);

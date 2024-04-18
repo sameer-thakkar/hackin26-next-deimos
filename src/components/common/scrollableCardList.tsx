@@ -145,10 +145,7 @@ const ScrollableCardList = ({
 	useEffect(() => {
 		if (scrollToPos !== null && shouldRenderSlider) {
 			setCardsToTheRight(
-				Math.max(
-					initialCardsToTheRight - scrollToPos,
-					elementsToShow - 1,
-				),
+				Math.max(initialCardsToTheRight - scrollToPos, 0),
 			);
 			setScrollPos(null);
 		}

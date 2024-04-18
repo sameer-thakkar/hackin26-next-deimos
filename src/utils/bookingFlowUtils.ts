@@ -2051,6 +2051,7 @@ export const getBroadwaySeatVariantName = ({
 	product.variants.filter(
 		(variant: any) => variant.id === selectedVariantId,
 	)[0]?.name;
+
 export const getDefaultPaxTypeMap = (
 	priceProfile: Record<string, any> | null,
 ) => {
