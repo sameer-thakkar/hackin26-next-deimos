@@ -119,10 +119,10 @@ const ScrollableCardList = ({
 	const [cardsToTheRight, setCardsToTheRight] = React.useState(
 		initialCardsToTheRight,
 	);
-
 	const cardWidth =
 		(containerWidthInRem - (elementsToShow - 1) * parseFloat(columnGap)) /
 		elementsToShow;
+	const shouldRenderSlider = isDesktop && slidesCount > elementsToShow;
 
 	useEffect(() => {
 		if (
@@ -143,8 +143,13 @@ const ScrollableCardList = ({
 	}, [providedContainerWidth, containerRef, isDesktop, windowWidth]);
 
 	useEffect(() => {
-		if (scrollToPos !== null) {
-			setCardsToTheRight(initialCardsToTheRight - scrollToPos);
+		if (scrollToPos !== null && shouldRenderSlider) {
+			setCardsToTheRight(
+				Math.max(
+					initialCardsToTheRight - scrollToPos,
+					elementsToShow - 1,
+				),
+			);
 			setScrollPos(null);
 		}
 	}, [scrollToPos]);
@@ -176,34 +181,33 @@ const ScrollableCardList = ({
 		onScroll({ direction: 1 });
 	};
 
-	const sliderContainer =
-		isDesktop && slidesCount > elementsToShow ? (
-			<SliderWrapper>
-				<ArrowButton
-					onClick={onPrev}
-					icon={icon}
-					disabled={hidePrev}
-					className='prev-button'
-					flatArrows={flatArrows}
-					aria={{
-						label: 'Previous slide',
-					}}
-				/>
-				<ArrowButton
-					onClick={onNext}
-					icon={icon}
-					disabled={hideNext}
-					className='next-button'
-					flatArrows={flatArrows}
-					aria={{
-						label: 'Next slide',
-					}}
-				/>
-				{sliderContent}
-			</SliderWrapper>
-		) : (
-			sliderContent
-		);
+	const sliderContainer = shouldRenderSlider ? (
+		<SliderWrapper>
+			<ArrowButton
+				onClick={onPrev}
+				icon={icon}
+				disabled={hidePrev}
+				className='prev-button'
+				flatArrows={flatArrows}
+				aria={{
+					label: 'Previous slide',
+				}}
+			/>
+			<ArrowButton
+				onClick={onNext}
+				icon={icon}
+				disabled={hideNext}
+				className='next-button'
+				flatArrows={flatArrows}
+				aria={{
+					label: 'Next slide',
+				}}
+			/>
+			{sliderContent}
+		</SliderWrapper>
+	) : (
+		sliderContent
+	);
 
 	return (
 		<CardSliderWrapper
