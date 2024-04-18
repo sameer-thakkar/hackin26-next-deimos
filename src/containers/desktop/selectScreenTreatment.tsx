@@ -510,7 +510,7 @@ const SelectScreen = ({
 	}, [selectedDate]);
 
 	React.useEffect(() => {
-		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
+		if (!pricing || !product || isPriceFetchInProgress) return;
 		setPageLoaded(true);
 		if (preSelectFirstAvailableTour) preSelectChoices();
 		if (!pageLoadTracked)
@@ -550,7 +550,7 @@ const SelectScreen = ({
 		}
 	}, [hsid]);
 
-	if (!pricing || !product || isPriceFetchInProgress) return <PageLoader />;
+	if (!pricing || !product) return <PageLoader />;
 
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
@@ -818,7 +818,7 @@ const SelectScreen = ({
 						</Section>
 					</Conditional>
 
-					<Conditional if={isPriceFetchInProgress}>
+					<Conditional if={!pricing && isPriceFetchInProgress}>
 						<PageLoader />
 					</Conditional>
 

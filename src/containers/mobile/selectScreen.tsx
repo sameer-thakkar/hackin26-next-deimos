@@ -438,7 +438,7 @@ class SelectScreen extends React.Component<
 
 		const { selectedDate, selectedTourId } = this.props;
 
-		if (isPriceFetchInProgress) {
+		if (!pricing && isPriceFetchInProgress) {
 			return <PageLoader />;
 		}
 

@@ -632,7 +632,7 @@ const SelectScreen = ({
 	}, [selectedDate]);
 
 	useEffect(() => {
-		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
+		if (!pricing || !product || isPriceFetchInProgress) return;
 		setPageLoaded(true);
 		if (preSelectFirstAvailableTour) preSelectChoices();
 		if (!pageLoadTracked)
@@ -648,7 +648,7 @@ const SelectScreen = ({
 		}
 	}, [selectedTime]);
 
-	if (!pricing || !product || isPriceFetchInProgress) {
+	if (!pricing || !product) {
 		return <PageLoader />;
 	}
 
@@ -1056,7 +1056,7 @@ const SelectScreen = ({
 					</Section>
 				</Conditional>
 
-				<Conditional if={isPriceFetchInProgress}>
+				<Conditional if={!pricing && isPriceFetchInProgress}>
 					<PageLoader />
 				</Conditional>
 

@@ -387,7 +387,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						/>
 					</Section>
 
-					<Conditional if={isPriceFetchInProgress}>
+					<Conditional if={!pricing && isPriceFetchInProgress}>
 						<PageLoader />
 					</Conditional>
 

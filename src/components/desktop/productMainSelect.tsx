@@ -77,7 +77,6 @@ const ProductMainSelect = ({
 	domainConfig,
 	onDateChange,
 	onTimeChange,
-	isPriceFetchInProgress,
 }: Props) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 
@@ -157,55 +156,49 @@ const ProductMainSelect = ({
 	};
 
 	if (booking && product && pricing) {
-		if (isPriceFetchInProgress) return <PageLoader />;
+		const { selectedDate, selectedTime } = booking;
+		const { name, averageRating } = product;
+		const address = getAddressAsString(product);
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
 
-		if (booking && product && pricing) {
-			const { selectedDate, selectedTime } = booking;
-			const { name, averageRating } = product;
-			const address = getAddressAsString(product);
-			const bookPageInstructions = getBookPageInstructions(product);
-			const hasBookPageInstructions = !!bookPageInstructions;
-
-			return (
-				<ProductBookingWrapper className='product-booking-wrapper'>
-					<BookingFlowHeader />
-					<div className='product-page-wrapper product-select-wrapper'>
-						<div className='product-page-pane-wrapper'>
-							<div className='product-page-center'>
-								{hasBookPageInstructions && !isSvg && (
-									<BookPageBanner
-										markdown={bookPageInstructions}
-									/>
-								)}
-								<div className='before-date-wrapper'>
-									<div className='product-booking-header'>
-										<LSpan>
-											{strings.BBC_CTA_PICK_DATE}
-										</LSpan>
-									</div>
-									<DatePickerBig
-										onDateChange={onDateChange}
-										goToNextStage={goToNextStage}
-									/>
-								</div>
-							</div>
-							<div className='product-page-right'>
-								<BookingCardBooking
-									name={name}
-									address={address}
-									avgRating={averageRating}
-									selectedDate={selectedDate}
-									selectedTime={selectedTime}
+		return (
+			<ProductBookingWrapper className='product-booking-wrapper'>
+				<BookingFlowHeader />
+				<div className='product-page-wrapper product-select-wrapper'>
+					<div className='product-page-pane-wrapper'>
+						<div className='product-page-center'>
+							{hasBookPageInstructions && !isSvg && (
+								<BookPageBanner
+									markdown={bookPageInstructions}
 								/>
-								{/* @ts-expect-error TS(2769): No overload matches this call. */}
-								<SupportCard currentCity={currentCity} />
-								<HeadoutPitch />
+							)}
+							<div className='before-date-wrapper'>
+								<div className='product-booking-header'>
+									<LSpan>{strings.BBC_CTA_PICK_DATE}</LSpan>
+								</div>
+								<DatePickerBig
+									onDateChange={onDateChange}
+									goToNextStage={goToNextStage}
+								/>
 							</div>
 						</div>
+						<div className='product-page-right'>
+							<BookingCardBooking
+								name={name}
+								address={address}
+								avgRating={averageRating}
+								selectedDate={selectedDate}
+								selectedTime={selectedTime}
+							/>
+							{/* @ts-expect-error TS(2769): No overload matches this call. */}
+							<SupportCard currentCity={currentCity} />
+							<HeadoutPitch />
+						</div>
 					</div>
-				</ProductBookingWrapper>
-			);
-		}
+				</div>
+			</ProductBookingWrapper>
+		);
 	}
 	return null;
 };
