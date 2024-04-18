@@ -48,7 +48,7 @@ export const GIFLoader = ({
  */
 const PageLoader = ({
 	className = '',
-	textToDisplay = 'Loading',
+	textToDisplay,
 	gifSrc,
 }: TPageLoaderProps) => {
 	const [isGIFLoaded, setIsGIFLoaded] = useState(false);

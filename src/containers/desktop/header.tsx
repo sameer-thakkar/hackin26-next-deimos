@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
+import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -127,22 +128,22 @@ const HeaderWrapperStyled = styled.header<{
 			: `1px solid ${colors.GREY_DS.G6}`};
 
 	.header {
-		min-width: 100em;
-		max-width: 120em;
+		min-width: 100rem;
+		max-width: 120rem;
 		margin: 0 auto;
 		justify-content: space-between;
-		padding-top: 1.6em;
+		padding-top: 1.6rem;
 
 		.header-first-row {
 			display: flex;
-			height: 4.8em;
+			height: 4.8rem;
 			flex: 1;
 			align-items: center;
 			justify-content: space-between;
 			margin-bottom: 1.6rem;
 
 			.logo-wrapper {
-				margin-right: 1.6em;
+				margin-right: 1.6rem;
 				display: flex;
 				justify-content: center;
 				flex-direction: column;
@@ -164,8 +165,8 @@ const HeaderWrapperStyled = styled.header<{
 			}
 
 			.sign-out-link {
-				line-height: 4em;
-				margin-left: 4em;
+				line-height: 4rem;
+				margin-left: 4rem;
 
 				&:hover {
 					color: ${colors.PURPS};
@@ -173,7 +174,7 @@ const HeaderWrapperStyled = styled.header<{
 			}
 
 			.core-loading-dots {
-				margin: 0 1.2em;
+				margin: 0 1.2rem;
 				width: auto;
 			}
 		}
@@ -181,6 +182,79 @@ const HeaderWrapperStyled = styled.header<{
 		.left,
 		.right {
 			display: flex;
+		}
+
+		.left {
+			max-width: calc(100% - 16rem);
+			position: relative;
+
+			&:after {
+				content: '';
+				position: absolute;
+				top: 0;
+				right: 0;
+				height: 100%;
+				width: 0;
+				opacity: 0;
+				background: linear-gradient(
+					270deg,
+					#ffffff 23.07%,
+					rgba(255, 255, 255, 0) 100%
+				);
+				z-index: 2;
+				transition: opacity 300ms ease-in;
+			}
+
+			&.scrollable {
+				&:after {
+					opacity: 1;
+					width: 18rem;
+				}
+
+				.left-scroll-container > .header-element-wrapper:last-of-type {
+					margin-right: 18rem;
+				}
+			}
+		}
+
+		.left-scroll-container {
+			display: flex;
+			width: 100%;
+			overflow: auto;
+			white-space: nowrap;
+			position: relative;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		.headout-picks-popup-div {
+			position: relative;
+
+			&:after {
+				position: absolute;
+				top: 0;
+				right: -12rem;
+				content: '';
+				width: 0;
+				height: 100%;
+				background: linear-gradient(
+					90deg,
+					#ffffff 23.07%,
+					rgba(255, 255, 255, 0) 100%
+				);
+				opacity: 0;
+				z-index: 2;
+				transition: opacity 300ms ease-in;
+			}
+
+			&.scrolled {
+				&:after {
+					width: 12rem;
+					opacity: 1;
+				}
+			}
 		}
 
 		.highlightText {
@@ -196,6 +270,7 @@ const HeaderWrapperStyled = styled.header<{
 			height: 4.8rem;
 			transition: all 0.3s linear 0s;
 			animation: ${OverflowAnimation} 0.3s 1;
+			margin-bottom: 0.1rem;
 
 			.categories-dropdown-header {
 				.categories-dropdown-small-text {
@@ -280,13 +355,16 @@ const HeaderWrapperStyled = styled.header<{
 		.header-element-wrapper {
 			position: relative;
 			font-size: 10px;
-			margin-right: 3em;
+			margin-right: 3rem;
 			cursor: pointer !important;
 			padding: 1.2rem 0;
 
 			&:hover {
 				span.header-element-text {
 					color: ${colors.PURPS} !important;
+					display: inline-block;
+					text-overflow: ellipsis;
+					overflow: hidden;
 				}
 			}
 
@@ -321,8 +399,8 @@ const HeaderElementSection = styled.div`
 	user-select: none;
 
 	.descriptionIcon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1.6rem;
+		height: 1.6rem;
 	}
 
 	.elementText {
@@ -346,7 +424,7 @@ const HeaderElementSection = styled.div`
 			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
 			$whiteText,
 		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
-		border-radius: 0.4em;
+		border-radius: 0.4rem;
 	}
 
 	&.selected {
@@ -370,20 +448,20 @@ const GhostViewSection = styled.div`
 	margin: 0;
 	flex: 1;
 	display: flex;
-	height: 4.8em;
+	height: 4.8rem;
 `;
 
 const DropdownContainer = styled.div`
 	display: flex;
 	position: absolute;
-	top: 4.8em;
+	top: 4.8rem;
 	background: ${colors.WHITE};
-	border-radius: 0.4em;
-	padding: 1.2em 0;
+	border-radius: 0.4rem;
+	padding: 1.2rem 0;
 	left: 0;
 	width: max-content;
 	z-index: 99999;
-	max-height: 60em;
+	max-height: 60rem;
 	overflow-y: auto;
 	pointer-events: auto;
 
@@ -398,7 +476,7 @@ const DropdownContainer = styled.div`
 	}
 
 	&.fixed-width {
-		width: 14.8em;
+		width: 14.8rem;
 	}
 
 	&.full-width {
@@ -408,7 +486,7 @@ const DropdownContainer = styled.div`
 	&.app-download-section {
 		display: flex;
 		flex: 1;
-		top: 12em;
+		top: 12rem;
 		height: 0;
 		border: 0;
 		padding: 0;
@@ -429,8 +507,8 @@ const DropdownContainer = styled.div`
 		}
 
 		&::-webkit-scrollbar {
-			width: 0.2em;
-			height: 0.2em;
+			width: 0.2rem;
+			height: 0.2rem;
 		}
 
 		&::-webkit-scrollbar-thumb {
@@ -460,8 +538,8 @@ const AppDownloadSection = styled.div`
 	}
 
 	.app-icon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1.6rem;
+		height: 1.6rem;
 		cursor: pointer;
 	}
 
@@ -470,6 +548,9 @@ const AppDownloadSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4rem;
 		cursor: pointer;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 `;
 
@@ -511,7 +592,10 @@ class HeaderElements extends React.Component<
 		showMoreElementsDropdown: false,
 		showAppDownloadDropdown: false,
 		selectedCategoryId: ALL_COLLECTIONS,
+		isHeaderCollectionsScrolled: false,
+		isHeaderCollectionScrollable: false,
 	};
+	collectionHeaderListRef = createRef<HTMLDivElement>();
 
 	componentDidMount() {
 		const {
@@ -575,6 +659,7 @@ class HeaderElements extends React.Component<
 				characterData: false,
 			});
 		}
+		this.checkCollectionHeaderDivOverflow();
 	}
 
 	componentDidUpdate(
@@ -733,46 +818,10 @@ class HeaderElements extends React.Component<
 	};
 
 	getHeaderLeftItems = () => {
-		const { currentCityCode, host, currentPage, paramLang } = this.props;
-		const { selectedCategoryId } = this.state;
-		const changeCategory = (category: any) => {
-			this.setState({ selectedCategoryId: category });
-		};
+		const { host, currentPage } = this.props;
+
 		if (!showCategories({ host })) return null;
-		const text = (
-			<div className='categories-dropdown-header'>
-				<div className='categories-dropdown-large-text'>
-					<HamburgerIcon className={'menu-icon'} />
-					<StyledSpan className={'header-element-text'}>
-						{strings.ALL_CATEGORIES}
-					</StyledSpan>
-				</div>
-			</div>
-		);
-		const headoutPicks = (
-			<HoverLink
-				href={this.getCollectionsClickHref()}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				to={this.getCollectionsClickUrl()}
-				className={`header-element-wrapper headout-picks-popup-div browse-by-categories-popup ${
-					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
-				}`}
-				changeCategory={changeCategory}
-				text={text}
-				isLink={false}
-				key='headout-picks'
-				isHeaderDropdown
-			>
-				<CategoriesDropdownInformation
-					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-					lang={paramLang}
-					cityCode={currentCityCode || GLOBAL_CITY_CODE}
-					selectedCategoryId={selectedCategoryId}
-					setSelectedCategoryId={changeCategory}
-					isHeaderDropdown
-				/>
-			</HoverLink>
-		);
+
 		const bestSellers = (
 			<div
 				// @ts-expect-error TS(2322): Type '{ children: Element; href: string; onClick: ... Remove this comment to see the full error message
@@ -797,11 +846,55 @@ class HeaderElements extends React.Component<
 		);
 
 		const topThreeCollections = this.getTopCollectionsLink();
-		return [
-			headoutPicks,
-			bestSellers,
-			topThreeCollections && [...topThreeCollections],
-		];
+
+		return [bestSellers, topThreeCollections && [...topThreeCollections]];
+	};
+
+	getAllCategoriesTab = () => {
+		const { currentCityCode, host, currentPage, paramLang } = this.props;
+		const { selectedCategoryId, isHeaderCollectionsScrolled } = this.state;
+
+		const changeCategory = (category: any) => {
+			this.setState({ selectedCategoryId: category });
+		};
+
+		const text = (
+			<div className='categories-dropdown-header'>
+				<div className='categories-dropdown-large-text'>
+					<HamburgerIcon className={'menu-icon'} />
+					<StyledSpan className={'header-element-text'}>
+						{strings.ALL_CATEGORIES}
+					</StyledSpan>
+				</div>
+			</div>
+		);
+
+		return (
+			<HoverLink
+				href={this.getCollectionsClickHref()}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				to={this.getCollectionsClickUrl()}
+				className={classNames(
+					`header-element-wrapper headout-picks-popup-div browse-by-categories-popup`,
+					currentPage === PAGE_TYPE.COLLECTION && 'selected',
+					isHeaderCollectionsScrolled && 'scrolled',
+				)}
+				changeCategory={changeCategory}
+				text={text}
+				isLink={false}
+				key='headout-picks'
+				isHeaderDropdown
+			>
+				<CategoriesDropdownInformation
+					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+					lang={paramLang}
+					cityCode={currentCityCode || GLOBAL_CITY_CODE}
+					selectedCategoryId={selectedCategoryId}
+					setSelectedCategoryId={changeCategory}
+					isHeaderDropdown
+				/>
+			</HoverLink>
+		);
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'nextCityCode' implicitly has an '... Remove this comment to see the full error message
@@ -855,10 +948,37 @@ class HeaderElements extends React.Component<
 		return isAppTicketPage;
 	};
 
+	handleHeaderLeftScroll = () => {
+		const { current } = this.collectionHeaderListRef ?? {};
+
+		if (current) {
+			this.setState({
+				...this.state,
+				isHeaderCollectionsScrolled: current.scrollLeft > 0,
+			});
+		}
+	};
+
+	checkCollectionHeaderDivOverflow = () => {
+		const { current } = this.collectionHeaderListRef ?? {};
+
+		if (current) {
+			this.setState({
+				...this.state,
+				isHeaderCollectionScrollable:
+					current.scrollWidth > current.clientWidth,
+			});
+		}
+	};
+
 	selfRef = React.createRef();
 
 	render() {
-		const { showLanguageDropdown, showAppDownloadDropdown } = this.state;
+		const {
+			showLanguageDropdown,
+			showAppDownloadDropdown,
+			isHeaderCollectionScrollable,
+		} = this.state;
 		const {
 			landingUrl,
 			host,
@@ -1076,8 +1196,22 @@ class HeaderElements extends React.Component<
 							className='header-second-row'
 							aria-label='Main navigation'
 						>
-							<div className='left'>
-								{this.getHeaderLeftItems()}
+							<div
+								className={classNames(
+									'left',
+									isHeaderCollectionScrollable &&
+										'scrollable',
+								)}
+							>
+								{this.getAllCategoriesTab()}
+
+								<div
+									ref={this.collectionHeaderListRef}
+									className='left-scroll-container'
+									onScroll={this.handleHeaderLeftScroll}
+								>
+									{this.getHeaderLeftItems()}
+								</div>
 							</div>
 							<div className='right'>
 								<Conditional if={showDownloadHeadoutApp}>

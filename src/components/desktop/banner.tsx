@@ -63,6 +63,12 @@ const SliderImageWrapper = styled.div`
 	width: 100%;
 	position: relative;
 	height: 100%;
+	overflow: hidden;
+	border-radius: 1.2rem;
+
+	.video-container {
+		height: 50rem;
+	}
 `;
 
 type Props = {

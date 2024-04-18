@@ -11,8 +11,6 @@ import { getBanners } from 'Utils/stateUtils';
 
 import { BANNERS_PLATFORM } from 'Constants/constants';
 
-import colors from 'Static/typography/colors';
-
 const FeedPageBanner = styled.div<{
 	noOfSlides?: number;
 	dotsPosition?: number;
@@ -22,9 +20,11 @@ const FeedPageBanner = styled.div<{
 	height: 50rem;
 	position: relative;
 	margin: 0.8rem auto 0 auto;
-	overflow: visible;
+	border-radius: 1.2rem;
+	overflow: hidden;
 
-	img {
+	img,
+	video {
 		height: 50rem !important;
 	}
 
@@ -78,6 +78,7 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 				loop
 				paginationDots
 				onSlideChanged={onSlideChanged}
+				hasRoundedCorners
 			>
 				{banners.map((banner: any, i: number) => (
 					<Banner
