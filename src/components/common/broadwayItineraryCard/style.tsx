@@ -164,12 +164,18 @@ export const EditLink = styled.div`
 export const PayableWrapper = styled.div`
 	border-top: 1px solid ${colors.GREY.E2};
 	display: flex;
-	padding: 2.4rem 0 3.6rem;
+	padding-top: 2.4rem;
 	justify-content: space-between;
+
 	div {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
+
 	@media (max-width: 768px) {
-		padding: 1.6rem 0 1.2rem;
+		padding-top: 1.6rem;
 	}
+`;
+
+export const PriceBreakupWrapper = styled.div`
+	margin-bottom: 2.4rem;
 `;

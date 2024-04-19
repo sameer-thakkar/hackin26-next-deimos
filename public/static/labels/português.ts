@@ -1267,6 +1267,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'As taxas incluem cobranças de processamento de pagamentos e custos relativos aos fornecedores. Além de permitir que tenhamos um serviço de atendimento disponível 24h e possamos oferecer um mercado global seguro',
 			TOOLTIP_MESSAGE:
 				'As taxas incluem taxas de processamento de pagamento e custos relacionados a suprimentos.',
+			INCL: 'inclui {0} de taxas de serviço',
 		},
 	},
 	// COVID-19 SANITARY ALERT

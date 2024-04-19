@@ -230,11 +230,15 @@ export const BookingTotalPayableWrapper = styled.div`
 	justify-content: space-between;
 	padding-top: 2.3rem;
 	border-top: 1px ${COLORS.GRAY.G6} solid;
-	margin: 1.6rem 0;
+	margin-top: 1.6rem;
 	border-radius: 0 !important;
 	.total-payable,
 	.price {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${COLORS.GRAY.G2};
 	}
+`;
+
+export const PriceBreakupWrapper = styled.div`
+	margin-bottom: 1.6rem;
 `;

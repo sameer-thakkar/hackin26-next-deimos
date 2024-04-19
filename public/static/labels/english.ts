@@ -1264,6 +1264,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	// COVID-19 SANITARY ALERT

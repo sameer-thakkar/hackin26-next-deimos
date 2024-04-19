@@ -1290,6 +1290,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Les frais comprennent le traitement des paiements et les coûts liés à l'approvisionnement. Cela nous permet d'offrir un service 24h sur 24 et 7 jours sur 7 et de gérer un marché mondial sécurisé.",
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: '{0} de frais de service inclus',
 		},
 	},
 	// COVID-19 SANITARY ALERT

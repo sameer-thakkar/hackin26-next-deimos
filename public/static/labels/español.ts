@@ -1309,6 +1309,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				'El cargo por servicio incluye los gastos de tramitación de pagos y los gastos relacionados con proveedores. El cargo por servicio nos ayuda a ofrecer un servicio de atención al cliente 24 horas al día, 7 días a la semana y a operar una plataforma en línea, segura y global.',
 			TOOLTIP_MESSAGE:
 				'Las tasas incluyen los costes de tramitación del pago y de la experiencia.',
+			INCL: 'incl. {0} de tasas de servicio',
 		},
 	},
 	// COVID-19 SANITARY ALERT

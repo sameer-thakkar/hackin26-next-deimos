@@ -1085,6 +1085,7 @@ export const PL = {
 				'Opłata zawiera koszty przetwarzania płatności oraz koszty związane z dostarczaniem. Pomaga nam oferować kompleksowe wsparcie 24/7 i prowadzić bezpieczny, globalny portal.',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	SANITARY_ALERT: {

@@ -1276,6 +1276,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-Stunden Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
 			TOOLTIP_MESSAGE:
 				'Im Kaufpreis sind Bearbeitungsgebühren sowie Erlebniskosten enthalten.',
+			INCL: 'inkl. {0} Servicegebühren',
 		},
 	},
 	// COVID-19 SANITARY ALERT

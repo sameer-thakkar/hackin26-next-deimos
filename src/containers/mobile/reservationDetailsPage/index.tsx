@@ -27,11 +27,11 @@ import {
 } from 'Containers/mobile/reservationDetailsPage/styles';
 
 import Conditional from 'Components/common/conditional';
+import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import Timer from 'Components/common/timer';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { CalendarIcon, ClockIcon, UserIcon } from 'Assets/svg/bookingPage';
-import { CircularUpChevron } from 'Assets/svg/circularUpChevron';
 import { SeatmapExpand } from 'Assets/svg/mobile/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
@@ -434,16 +434,22 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 					</BookingDetailsContainer>
 				</Conditional>
 				<BottomBar>
-					<BookingTotalPayableWrapper>
-						<span className='total-payable'>
-							{strings.CP_TOTAL_PAYABLE}
-						</span>
-						<TotalPayableRightSection>
-							<span className='price'>
-								{selectedVariantId ? getVariantPrice() : 0}
+					<div>
+						<BookingTotalPayableWrapper>
+							<span className='total-payable'>
+								{strings.CP_TOTAL_PAYABLE}
 							</span>
-						</TotalPayableRightSection>
-					</BookingTotalPayableWrapper>
+							<TotalPayableRightSection>
+								<span className='price'>
+									{selectedVariantId ? getVariantPrice() : 0}
+								</span>
+							</TotalPayableRightSection>
+						</BookingTotalPayableWrapper>
+						<ServiceFeesSubtext
+							pricing={pricing}
+							booking={booking}
+						/>
+					</div>
 					<div className='button-container'>
 						<Button
 							onClick={

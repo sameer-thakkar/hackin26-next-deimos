@@ -869,6 +869,7 @@ export const ZH_HANT = {
 				'費用包括付款處理費和與供應商有關的費用。它可以幫助我們提供24/7禮賓服務，並運營一個安全的全球市場。',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	// COVID-19 SANITARY ALERT

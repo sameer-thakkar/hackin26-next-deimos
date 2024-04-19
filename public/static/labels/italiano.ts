@@ -1275,6 +1275,7 @@ export const IT = {
 				'Le tariffe di gestione includono i costi di elaborazione dei pagamenti e i costi relativi alle forniture. Le tariffe ci aiutano a offrire un supporto clienti attivo 24 ore su 24, 7 giorni su 7 e a gestire una piattaforma online globale e sicura.',
 			TOOLTIP_MESSAGE:
 				"Le spese includono i costi per l'elaborazione del pagamento e la fornitura dell'esperienza.",
+			INCL: 'Include {0} di tassa di servizio',
 		},
 	},
 	// COVID-19 SANITARY ALERT

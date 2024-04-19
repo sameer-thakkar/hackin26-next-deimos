@@ -12,12 +12,14 @@ import {
 	BookingTotalPayableWrapper,
 	ModalTransitionState,
 	ModalWrapper,
+	PriceBreakupWrapper,
 	SvgContainer,
 	TicketBody,
 	TicketHeader,
 	TicketWrapper,
 } from 'Containers/desktop/lofiReservationConfirmationModal/styles';
 
+import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import Timer from 'Components/common/timer';
 
 import { CalendarIcon, ClockIcon, UserIcon } from 'Assets/svg/bookingPage';
@@ -197,14 +199,20 @@ const ReservationModal = ({
 							</div>
 						</TicketBody>
 					</TicketWrapper>
-					<BookingTotalPayableWrapper>
-						<span className='total-payable'>
-							{strings.CP_TOTAL_PAYABLE}
-						</span>
-						<span className='price'>
-							{selectedVariantId ? getVariantPrice() : 0}
-						</span>
-					</BookingTotalPayableWrapper>
+					<PriceBreakupWrapper>
+						<BookingTotalPayableWrapper>
+							<span className='total-payable'>
+								{strings.CP_TOTAL_PAYABLE}
+							</span>
+							<span className='price'>
+								{selectedVariantId ? getVariantPrice() : 0}
+							</span>
+						</BookingTotalPayableWrapper>
+						<ServiceFeesSubtext
+							pricing={pricing}
+							booking={booking}
+						/>
+					</PriceBreakupWrapper>
 					{ctaContent}
 				</BookingDetailsContainer>
 			</ModalWrapper>

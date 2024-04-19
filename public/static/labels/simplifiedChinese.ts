@@ -879,6 +879,7 @@ export const ZH_HANS = {
 				'费用包括付款处理费和与供应有关的费用。它可以帮助我们提供24/7礼宾服务，并运营一个安全的全球市场。',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	// COVID-19 SANITARY ALERT

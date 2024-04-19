@@ -907,6 +907,7 @@ export const JA = {
 				'料金には、支払い処理料金および供給関連費用が含まれます。 24時間年中無休のコンシェルジュサポートを提供し、安全なグローバル市場を運営します。',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	// COVID-19 SANITARY ALERT

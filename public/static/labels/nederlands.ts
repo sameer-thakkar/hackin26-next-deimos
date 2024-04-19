@@ -1250,6 +1250,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				'De kosten omvatten verwerkingskosten en aan aanbod gerelateerde kosten. Het helpt ons om 24/7 support te bieden en een veilige, wereldwijde marktplaats te coördineren.',
 			TOOLTIP_MESSAGE:
 				'De uitgaven zijn de kosten voor het verwerken van de betaling en het aanbieden van de ervaring.',
+			INCL: 'incl. {0} servicekosten',
 		},
 	},
 	// COVID-19 SANITARY ALERT

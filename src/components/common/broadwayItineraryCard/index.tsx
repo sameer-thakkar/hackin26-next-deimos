@@ -15,11 +15,13 @@ import {
 	ItineraryDetailWrapper,
 	ItineraryDisclaimer,
 	PayableWrapper,
+	PriceBreakupWrapper,
 	SeatBoxWrapper,
 	SeatDetailsContainer,
 	TicketTearPoint,
 } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
+import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 
 import {
 	CalendarIcon,
@@ -231,10 +233,13 @@ export const BookingItineraryCard = ({
 						</Conditional>
 					</ItineraryDisclaimer>
 				</Conditional>
-				<PayableWrapper>
-					<div>{strings.CP_TOTAL_PAYABLE}</div>
-					<div>{variantPrice}</div>
-				</PayableWrapper>
+				<PriceBreakupWrapper>
+					<PayableWrapper>
+						<div>{strings.CP_TOTAL_PAYABLE}</div>
+						<div>{variantPrice}</div>
+					</PayableWrapper>
+					<ServiceFeesSubtext pricing={pricing} booking={booking} />
+				</PriceBreakupWrapper>
 				{ctaSection}
 			</ItineraryCardBody>
 		</ItineraryCard>

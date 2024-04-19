@@ -1138,6 +1138,7 @@ export const AR = {
 				'تشمل الرسوم رسوم معالجة الدفع والتكاليف المتعلقة بالتسليم. يساعدنا في توفير دعم الكونسيرج على مدار الساعة طوال أيام الأسبوع وإدارة سوق عالمي آمن.ن',
 			TOOLTIP_MESSAGE:
 				'The fees includes payment processing charges and supply related costs.',
+			INCL: 'incl. {0} service fees',
 		},
 	},
 	// COVID-19 SANITARY ALERT
