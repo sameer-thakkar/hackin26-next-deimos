@@ -339,7 +339,13 @@ const GlobalCategoryPageElements = ({
 				<div className='pane-wrapper'>
 					<div className='main-content-wrapper'>
 						<CategoryNameContainer>
-							<LH1 className={'category-name'}>{heading}</LH1>
+							<LH1 className={'category-name'}>
+								{heading ??
+									strings.formatString(
+										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+										cityDisplayName,
+									)}
+							</LH1>
 						</CategoryNameContainer>
 
 						<Conditional if={!isTourListPage}>
@@ -360,14 +366,17 @@ const GlobalCategoryPageElements = ({
 								subCategoryId={subCategoryId}
 							/>
 						</Conditional>
-						<LH2 className='top-experiences-heading'>
-							{cityDisplayName
-								? strings.formatString(
-										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-										cityDisplayName,
-								  )
-								: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-						</LH2>
+						<Conditional if={!isTourListPage}>
+							<LH2 className='top-experiences-heading'>
+								{cityDisplayName
+									? strings.formatString(
+											strings.CTP_CFP_TOP_EXP_IN_CITY
+												.title,
+											cityDisplayName,
+									  )
+									: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+							</LH2>
+						</Conditional>
 						<ProductCountAndSortingContainer>
 							<ProductCountContainer
 								className={
