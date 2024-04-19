@@ -210,7 +210,7 @@ export const SelectionLayout = ({
 		if (!shouldTruncateDescription) return capitalizedDescription;
 		return truncateWithEllipsis({
 			text: capitalizedDescription,
-			limit: isMobileStrip ? 50 : isMobile ? 60 : 44,
+			limit: isMobileStrip ? 50 : isMobile ? 60 : 76,
 		});
 	};
 

@@ -80,7 +80,7 @@ const ReadMoreBox = ({
 				style={{
 					maxHeight:
 						isExpanded && isInclusions
-							? '400px'
+							? 'max-content'
 							: isExpanded
 							? READ_MORE_BOX_MAX_HEIGHT
 							: `${height}px`,

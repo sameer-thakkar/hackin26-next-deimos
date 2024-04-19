@@ -175,7 +175,6 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 	const containerClass = classNames({
 		'horizontal-scroll-wrapper': true,
 		'no-arrow-button-city-search': !isCardsArrowsRequired,
-		'cities-list-v2-scroll-wrapper': true,
 		'sections-tab-container': true,
 	});
 

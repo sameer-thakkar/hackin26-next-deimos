@@ -65,6 +65,10 @@ const TimeListWrapper = styled.div<{
 	flex-wrap: wrap !important;
 	border:0 none !important;
 	padding: 0 !important;
+
+	@media (max-width: 374px) {
+		gap: 1.2rem;
+	}
 	`
 			: ``}
 `;

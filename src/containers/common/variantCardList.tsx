@@ -154,6 +154,7 @@ const VariantCardList = ({
 			setBookingTime({ id, time: null });
 		} else {
 			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
+			setBookingTime({ id, time: selectedTimeFromCard });
 		}
 
 		if (!PlatformUtils.isDesktop()) {
