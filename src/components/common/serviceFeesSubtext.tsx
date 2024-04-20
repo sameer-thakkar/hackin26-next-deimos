@@ -26,6 +26,7 @@ const SubtextWrapper = styled.div`
 const SubtextSection = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_XS)}
 	color: ${colors.GREY['44']};
+	filter: opacity(0.7);
 `;
 
 export const ServiceFeesSubtext = ({
