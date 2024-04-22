@@ -64,6 +64,12 @@ const LoginModalWrapper = styled.div`
 					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 				}
 
+				.email-sent-svg {
+					height: 4rem;
+					width: 4rem;
+					margin-bottom: 1rem;
+				}
+
 				.login-modal-subtitle {
 					grid-area: subtitle;
 					margin-top: 0.8rem;

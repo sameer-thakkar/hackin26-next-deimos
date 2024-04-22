@@ -13,10 +13,11 @@ type Props = {
 
 const LoginEmailSent = ({ email }: Props) => (
 	<div className='email-sent-wrapper'>
-		<EmailSentSvg />
-		<LH2>{strings.EMAIL_LOGIN.CHECK}</LH2>
+		<div className='email-sent-svg'>
+			<EmailSentSvg />
+		</div>
+		<LH2 className='login-modal-title'>{strings.EMAIL_LOGIN.CHECK}</LH2>
 		<LP>{strings.formatString(strings.EMAIL_LOGIN.INSTRUCTIONS, email)}</LP>
 	</div>
 );
-
 export default LoginEmailSent;
