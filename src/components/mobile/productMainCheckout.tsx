@@ -64,6 +64,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
@@ -203,6 +204,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLivePricePopup: false,
 		livePricingReady: false,
 		showLoader: true,
+		livePriceCheckInProgress: false,
 	};
 
 	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
@@ -473,6 +475,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
 			this.props;
 
+		let applePaySession: any = null;
+		if (this.state.paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+			const request = this.getApplePayRequestObject();
+			applePaySession = new (window as any).ApplePaySession(
+				APPLE_PAY.VERSION,
+				request,
+			);
+			this.setState({
+				livePriceCheckInProgress: true,
+			});
+		}
+
 		onValidateBookingLivePriceBreakup({
 			booking,
 			pricing,
@@ -482,14 +496,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				this.setState({
 					showLivePricePopup: true,
 					livePricingReady: true,
+					livePriceCheckInProgress: false,
 				});
 			} else {
 				// If Prices have not changed, proceed to make booking.
 				this.setState(
 					{
 						livePricingReady: true,
+						livePriceCheckInProgress: false,
 					},
-					this.onMakeBooking,
+					() => this.onMakeBooking(applePaySession),
 				);
 			}
 		});
@@ -507,7 +523,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		});
 	};
 
-	onMakeBooking = () => {
+	onMakeBooking = (applePaySession: any = null) => {
 		const {
 			product,
 			booking,
@@ -550,7 +566,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			if (isLivePricingEnabled && !livePricingReady) {
 				return this.performLivePriceCheck();
 			}
-			this.initiateBooking();
+			this.initiateBooking(applePaySession);
 		} else {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
@@ -700,6 +716,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			hasReservedSessionExpired,
 			showLivePricePopup,
 			showLoader,
+			livePriceCheckInProgress,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -791,7 +808,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						/>
 					</Conditional>
 
-					<Conditional if={!isApplePaySelected}>
+					<Conditional
+						if={!isApplePaySelected || livePriceCheckInProgress}
+					>
 						<PaymentFailureModal
 							booking={booking}
 							bookingStatus={bookingStatus}

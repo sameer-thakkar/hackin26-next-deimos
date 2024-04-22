@@ -108,6 +108,7 @@ import {
 	TRIGGERED_BY,
 } from 'Constants/analytics';
 import {
+	APPLE_PAY,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
@@ -213,7 +214,7 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	handleBookButtonClick = (position: string) => {
+	handleBookButtonClick = (position: string, applePaySession: any = null) => {
 		const { paymentMethod, livePricingReady } = this.state;
 		const {
 			booking,
@@ -255,13 +256,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 		if (bookingDataValidity.isValid) {
 			if (isLivePricingEnabled && !livePricingReady) {
-				return this.performLivePriceCheck();
+				return this.performLivePriceCheck(position);
 			}
 
 			if (!user) {
 				identifyGuestUser(booking);
 			}
-			this.initiateBooking();
+			this.initiateBooking(applePaySession);
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
 			// wait for the card errors' calculation (depends on forceValidate)
@@ -269,34 +270,50 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 	};
 
-	onBookNowClick = (position = 'Checkout Form') => {
+	onBookNowClick = (
+		position = 'Checkout Form',
+		applePaySession: any = null,
+	) => {
 		this.setState({ forceValidate: true }, () => {
-			this.handleBookButtonClick(position);
+			this.handleBookButtonClick(position, applePaySession);
 		});
 	};
 
-	performLivePriceCheck = () => {
+	performLivePriceCheck = (position: string) => {
 		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
 			this.props;
 
+		let applePaySession: any = null;
+		if (this.state.paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+			const request = this.getApplePayRequestObject();
+			applePaySession = new (window as any).ApplePaySession(
+				APPLE_PAY.VERSION,
+				request,
+			);
+			this.setState({
+				livePriceCheckInProgress: true,
+			});
+		}
 		onValidateBookingLivePriceBreakup({
 			booking,
 			pricing,
 			product,
-		}).then(({ priceDelta }) => {
+		}).then(({ priceDelta }: { priceDelta: number }) => {
 			if (typeof priceDelta === 'number' && priceDelta !== 0) {
 				this.setState({
 					showLivePricePopup: true,
 					livePricingReady: true,
+					livePriceCheckInProgress: false,
 				});
 			} else {
 				// If Prices have not changed, proceed to make booking.
 				this.setState(
 					{
 						livePricingReady: true,
+						livePriceCheckInProgress: false,
 					},
 					() => {
-						this.onBookNowClick();
+						this.onBookNowClick(position, applePaySession);
 					},
 				);
 			}
@@ -372,7 +389,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
-			hsid,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -1227,6 +1243,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			showLivePricePopup,
 			showPriceChangeStrip,
 			showLoader,
+			livePriceCheckInProgress,
 		} = this.state;
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
@@ -1328,7 +1345,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					</SlimModal>
 				</Conditional>
 
-				<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
+				<Conditional
+					if={
+						paymentMethod !== PAYMENT_METHOD.APPLE_PAY ||
+						livePriceCheckInProgress
+					}
+				>
 					<PaymentFailureModal
 						booking={booking}
 						setPaymentError={setPaymentError}

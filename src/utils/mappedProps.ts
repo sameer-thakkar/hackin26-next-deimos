@@ -38,6 +38,7 @@ import {
 } from 'Actions/biLink';
 import {
 	applyPromoCode,
+	madeBooking,
 	resetBookingStore,
 	setBookingDate,
 	setBookingPeople,
@@ -283,6 +284,14 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	onUrgencyBannerCouponApplied(val: any) {
 		dispatch(setUrgencyBannerCouponApplied(val));
+	},
+	resetBookingStatus(id: string) {
+		dispatch(
+			madeBooking({
+				id,
+				status: '',
+			}),
+		);
 	},
 });
 

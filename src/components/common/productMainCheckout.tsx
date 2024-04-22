@@ -54,6 +54,7 @@ import {
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getGooglePayClient,
@@ -161,6 +162,7 @@ type Props = {
 	onFetchBreakup: (...args: any[]) => any;
 	onFetchSeatmapBreakup: (...args: any[]) => any;
 	onFetchCheckoutMetadata: (...args: any[]) => any;
+	resetBookingStatus: (id: string) => void;
 	cookies?: any;
 	params?: any;
 	host?: string;
@@ -195,6 +197,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		showPriceChangeStrip: false,
 		showLoader: true,
 		isTimeUpTracked: false,
+		livePriceCheckInProgress: false,
 	};
 
 	componentDidMount() {
@@ -798,6 +801,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		totalAmount,
 		currencyCode,
 		callback,
+		onError,
 	}: any) => {
 		const { host, supportedPaymentMethods, paymentGatewayCredentials } =
 			this.props;
@@ -858,35 +862,54 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				gPayInfo,
 			);
 		} catch (err) {
+			onError?.();
 			error(err);
 		}
 	};
 
-	makeApplePayBooking = ({ totalAmount, currencyCode, callback }: any) => {
-		// @ts-expect-error TS(2339): Property 'userGeoLocation' does not exist on type ... Remove this comment to see the full error message
-		const { product, host, userGeoLocation, supportedPaymentMethods } =
-			this.props;
+	getApplePayRequestObject = () => {
+		const { product, userGeoLocation, host } = this.props as any;
+		const { userCountryCode } = userGeoLocation || {};
+		const tourCountry = getTourCountryCode(product);
+		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
+		const { billablePrice, billableCurrency } = this.getProcessedData();
+		const { code } = billableCurrency;
+
+		return {
+			countryCode:
+				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
+			currencyCode: code,
+			supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
+			merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
+			total: { label: merchantLabel, amount: billablePrice },
+		};
+	};
+
+	makeApplePayBooking = ({
+		totalAmount,
+		currencyCode,
+		applePaySession,
+		callback,
+		onError,
+	}: any) => {
+		const { product, host, supportedPaymentMethods } = this.props;
 		const { id } = product;
 		const tourCountry = getTourCountryCode(product);
-		const { userCountryCode } = userGeoLocation || {};
 		const { paymentGateway } = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.APPLE_PAY,
 		});
 		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
-		const request = {
-			countryCode:
-				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
-			currencyCode,
-			supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
-			merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
-			total: { label: merchantLabel, amount: totalAmount },
-		};
+		const request = this.getApplePayRequestObject();
+		let session = applePaySession;
+
 		try {
-			const session = new (window as any).ApplePaySession(
-				APPLE_PAY.VERSION,
-				request,
-			);
+			if (!session) {
+				session = new (window as any).ApplePaySession(
+					APPLE_PAY.VERSION,
+					request,
+				);
+			}
 			session.onvalidatemerchant = validateApplePayMerchant({
 				session,
 				tourCountry,
@@ -898,10 +921,12 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				session.completePayment({
 					status: 0,
 				});
-			const onFailure = () =>
+			const onFailure = () => {
+				onError?.();
 				session.completePayment({
 					status: 1,
 				});
+			};
 			session.onpaymentauthorized = (event: any) => {
 				const externalPaymentSourceInfo = {
 					applePayInfo: JSON.stringify(
@@ -917,6 +942,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				callback(onSuccess, onFailure, externalPaymentSourceInfo);
 			};
 			session.oncancel = () => {
+				onError?.();
 				trackEvent({
 					eventName: 'Apple Pay UI Dismissed',
 					'Tour Group ID': id,
@@ -925,11 +951,12 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				});
 			};
 		} catch (e) {
+			onError?.();
 			error(e);
 		}
 	};
 
-	initiateBooking = () => {
+	initiateBooking = (applePaySession: any = null) => {
 		const {
 			product,
 			pricing,
@@ -941,9 +968,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			paymentGatewayCredentials,
 			customPaymentFieldValues,
 			onStageChange,
+			resetBookingStatus,
 		} = this.props;
 		const { paymentMethod, userSubscribed } = this.state;
-		const { id } = product;
+		const { id, livePricingSupported } = product;
 		const { billableCurrency, billablePrice } = this.getProcessedData();
 		const { code } = billableCurrency;
 		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
@@ -954,6 +982,11 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			paymentGatewayCredentials,
 			paymentGateway,
 		});
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+
 		const externalPaymentSourceInfo =
 			paymentMethod && customPaymentFieldValues?.[paymentMethod]
 				? customPaymentFieldValues[paymentMethod]
@@ -999,12 +1032,23 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				totalAmount: billablePrice,
 				currencyCode: code,
 				callback: makeCustomBooking,
+				applePaySession,
+				onError: () => {
+					if (isLivePricingEnabled) {
+						resetBookingStatus?.(bookingRequest.id);
+					}
+				},
 			});
 		} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
 			this.makeGooglePayBooking({
 				totalAmount: billablePrice,
 				currencyCode: code,
 				callback: makeCustomBooking,
+				onError: () => {
+					if (isLivePricingEnabled) {
+						resetBookingStatus?.(bookingRequest.id);
+					}
+				},
 			});
 		} else {
 			makeBooking({ bookingRequest, successCallback: onStageChange });
