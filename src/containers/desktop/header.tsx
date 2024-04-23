@@ -499,6 +499,7 @@ const DropdownContainer = styled.div`
 		height: 38.6rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 		visibility: visible;
+		overflow: hidden;
 	}
 
 	&.scrollable {
