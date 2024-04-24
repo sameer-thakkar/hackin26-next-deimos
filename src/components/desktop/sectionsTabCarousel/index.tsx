@@ -89,8 +89,8 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 		});
 	}, [sectionTabInfos, topOffset]);
 
-	const onSectionTabClick = ({ lazyContainerId }: SectionTabInfo) => {
-		onOverrideLazyload?.();
+	const onSectionTabClick = async ({ lazyContainerId }: SectionTabInfo) => {
+		await onOverrideLazyload?.();
 		const target = document.getElementById(lazyContainerId);
 		if (target) {
 			const rect = target.getBoundingClientRect();
