@@ -207,6 +207,9 @@ const moduleExports = withTM(
 				)
 					? null
 					: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
+				experimental: {
+					nextScriptWorkers: true,
+				}
 			}),
 		),
 	),

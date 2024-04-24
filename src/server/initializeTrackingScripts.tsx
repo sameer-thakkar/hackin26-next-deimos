@@ -2,30 +2,32 @@
 import React from 'react';
 import Script from 'next/script';
 
-const initializeGTM = (key: any, auth: any, preview: any) =>
-	auth ? (
-		<Script
-			id='gtm-script'
-			dangerouslySetInnerHTML={{
-				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x&id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','${key}');`,
-			}}
-		/>
-	) : (
-		<Script
-			id='gtm-script-auth'
-			dangerouslySetInnerHTML={{
-				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','${key}');`,
-			}}
-		/>
+const initializeGTM = (key: any, auth: any, preview: any) => {
+	const params = new URLSearchParams();
+	params.append('id', key);
+
+	if (preview) params.append('gtm_preview', preview);
+	if (auth) {
+		params.append('gtm_auth', auth);
+		params.append('gtm_cookies_win', 'x');
+	}
+	const queryString = params.toString();
+	const scriptSource = `https://www.googletagmanager.com/gtm.js?${queryString}`;
+
+	return (
+		<>
+			<Script id='gtm-script' strategy='worker' src={scriptSource} />
+			<Script id='gtm-content' strategy='worker'>
+				{`
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({
+					'gtm.start': new Date().getTime(),
+					event: 'gtm.js',
+				});`}
+			</Script>
+		</>
 	);
+};
 
 const initializeNoScriptGTM = (
 	key: string,

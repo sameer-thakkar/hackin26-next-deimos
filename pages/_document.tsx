@@ -214,6 +214,13 @@ class MyDocument extends Document {
 						getGTMAuth(),
 						getGTMPreview(),
 					)}
+					<Script
+						id={'initializeEventsLayer'}
+						type='text/javascript'
+						strategy={'beforeInteractive'}
+					>
+						{`var eventsLayer = window.eventsLayer || [];`}
+					</Script>
 					<script
 						id='appSchemaMetaData'
 						type='application/ld+json'
@@ -230,9 +237,26 @@ class MyDocument extends Document {
 						/>
 					) : null}
 					<Script
-						id='gtm-data'
+						id='partytown-config'
 						strategy='beforeInteractive'
-					>{`var dataLayer = dataLayer || [];`}</Script>
+						data-partytown-config
+						dangerouslySetInnerHTML={{
+							__html: `
+							partytown = {
+								lib: "/_next/static/~partytown/",
+								forward: ["dataLayer", "dataLayer.map", "dataLayer.push"],
+								logCalls: true,
+								logGetters: true,
+								logSetters: true,
+								logImageRequests: true,
+								logMainAccess: true,
+								logSendBeaconRequests: true,
+								logStackTraces: false,
+								logScriptExecution: true
+							};
+							`,
+						}}
+					/>
 
 					<Conditional if={lang === 'ar'}>
 						<link
