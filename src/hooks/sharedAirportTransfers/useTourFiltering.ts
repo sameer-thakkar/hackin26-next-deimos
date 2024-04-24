@@ -1,11 +1,16 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	generatePotentialPropertyValuesMap,
 	getAvailableTourIdPropertiesMap,
 	getInitialSelectionState,
 	sequentiallyFilterProperties,
 } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { getSandboxID } from 'Utils/stateUtils';
+
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const useTourFiltering = ({
 	pricing,
@@ -27,12 +32,21 @@ export const useTourFiltering = ({
 		pricing?.tours,
 	);
 
+	const sandboxId = useSelector(getSandboxID);
+
 	const [selectionState, setSelectionState] = useState(() =>
 		getInitialSelectionState({
 			allAvailableTourIdPropertiesMap: availableTourIdProperitesMap,
 			inventoryForDate: pricing?.inventoryMap?.[selectedDate],
 			selectedTourId,
 			potentialPropertyValuesMap,
+			preSelectTier:
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
+					sandboxId,
+					true,
+				) ===
+				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT,
 		}),
 	);
 

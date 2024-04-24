@@ -22,6 +22,7 @@ export const NoResultsErrorState = ({
 	potentialPropertyValuesMap,
 	openFirstLocationField,
 	sectionRef,
+	abTestingVariant,
 }: TNoResultsErrorStateProps) => {
 	const ref = useRef<HTMLParagraphElement>(null);
 
@@ -47,6 +48,7 @@ export const NoResultsErrorState = ({
 			inventoryForDate: inventoryForSelectedDate,
 			selectedTourId: null,
 			potentialPropertyValuesMap,
+			preSelectTier: abTestingVariant === 'Treatment',
 		});
 
 		setSelectionState(initialSelectionState);

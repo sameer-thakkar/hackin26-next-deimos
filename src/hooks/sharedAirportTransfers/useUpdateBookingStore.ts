@@ -38,6 +38,24 @@ export const useUpdateBookingStore = ({
 	);
 
 	useEffect(() => {
+		if (!areAllProperitesSelected) {
+			dispatch(
+				setBookingTourId({
+					id: productId,
+					tourId: null,
+				}),
+			);
+
+			dispatch(
+				setBookingVariantId({
+					id: productId,
+					variantId: null,
+				}),
+			);
+		}
+	}, [dispatch, areAllProperitesSelected, productId]);
+
+	useEffect(() => {
 		if (!areAllProperitesSelected || disable) {
 			return;
 		}
@@ -72,5 +90,6 @@ export const useUpdateBookingStore = ({
 		productId,
 		selectedDate,
 		areAllProperitesSelected,
+		disable,
 	]);
 };

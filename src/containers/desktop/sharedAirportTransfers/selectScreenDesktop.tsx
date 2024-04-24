@@ -24,6 +24,7 @@ import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLo
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
+import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	bookingFlowPush,
@@ -50,6 +51,7 @@ import {
 } from 'Actions/booking';
 
 import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -105,6 +107,11 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		selectedVariantId,
 	} = useSelector(state => getBooking(state, productId));
 
+	const abTestingVariant = useABTesting({
+		EXPERIMENT_TYPE:
+			EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
+	});
+
 	const [shouldAutoSelectTourId, setShouldAutoSelectTourId] = useState(
 		!!selectedTourId,
 	);
@@ -153,7 +160,10 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		productId: parseInt(productId as string),
 		selectedDate,
 		selectionState,
-		disable: !shouldAutoSelectTourId,
+		disable:
+			!shouldAutoSelectTourId &&
+			abTestingVariant !==
+				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT,
 	});
 
 	const isSingleTime = hasSingleTimeSlot(
@@ -296,6 +306,8 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 			!selectionState.DESTINATION) ||
 		finalFilteredTourIds.length === 0;
 
+	if (!abTestingVariant || isPriceFetchInProgress) return <PageLoader />;
+
 	return (
 		<>
 			<BookingFlowHeader />
@@ -379,6 +391,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								)}
 							</TextBlock>
 						</div>
+
 						<DateListWrapper
 							inventoryData={inventoryData}
 							id={productId}
@@ -435,6 +448,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								}
 								openFirstLocationField={openFirstLocationField}
 								sectionRef={tierSelectionUnit}
+								abTestingVariant={abTestingVariant}
 							/>
 						</Conditional>
 
@@ -447,6 +461,10 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								selectionState={selectionState}
 								setSelectionState={setSelectionState}
 								selectedTourId={selectedTourId}
+								shouldAutoSelectTier={
+									abTestingVariant ===
+									VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT
+								}
 								setShouldAutoSelectTourId={
 									setShouldAutoSelectTourId
 								}

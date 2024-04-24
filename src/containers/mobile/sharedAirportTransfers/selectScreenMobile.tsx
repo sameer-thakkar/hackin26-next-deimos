@@ -24,6 +24,7 @@ import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLo
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
+import useABTesting from 'Hooks/useABTesting';
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
@@ -56,6 +57,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -101,6 +103,11 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		selectedTourId,
 		selectedVariantId,
 	} = useSelector(state => getBooking(state, productId));
+
+	const abTestingVariant = useABTesting({
+		EXPERIMENT_TYPE:
+			EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
+	});
 
 	const [shouldAutoSelectTourId, setShouldAutoSelectTourId] = useState(
 		!!selectedTourId,
@@ -158,7 +165,10 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		productId: parseInt(productId as string),
 		selectedDate,
 		selectionState,
-		disable: !shouldAutoSelectTourId,
+		disable:
+			!shouldAutoSelectTourId &&
+			abTestingVariant !==
+				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT,
 	});
 
 	const {
@@ -300,7 +310,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 			!selectionState.DESTINATION) ||
 		finalFilteredTourIds.length === 0;
 
-	if (isPriceFetchInProgress) {
+	if (isPriceFetchInProgress || !abTestingVariant) {
 		return <PageLoader />;
 	}
 
@@ -421,6 +431,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						potentialPropertyValuesMap={potentialPropertyValuesMap}
 						openFirstLocationField={openFirstLocationField}
 						sectionRef={searchUnitSectionRef}
+						abTestingVariant={abTestingVariant}
 					/>
 				</Conditional>
 
@@ -434,13 +445,22 @@ export const SharedAirportTransferSelectScreenMobile = ({
 							setSelectionState(state);
 						}}
 						isLoading={isLoading}
+						shouldAutoSelectTier={
+							abTestingVariant ===
+							VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT
+						}
 						setShouldAutoSelectTourId={setShouldAutoSelectTourId}
 						selectedTourId={selectedTourId}
 					/>
 				</FadeInAnimate>
 
 				<Conditional if={!!selectedTourId}>
-					<SingleTourTimeList>
+					<SingleTourTimeList
+						$showContent={
+							abTestingVariant ===
+							VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_CONTROL
+						}
+					>
 						<TimeList
 							id={productId}
 							tourId={selectedTourId}
@@ -468,7 +488,13 @@ export const SharedAirportTransferSelectScreenMobile = ({
 					right: 0,
 					zIndex: 1111,
 				}}
-				enterTransitionDelayString={isSingleTime ? '400ms' : ''}
+				enterTransitionDelayString={
+					isSingleTime &&
+					abTestingVariant !==
+						VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT
+						? '400ms'
+						: ''
+				}
 			>
 				<BottomBar
 					containerClassName='shared-at-bottom-bar'

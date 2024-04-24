@@ -425,7 +425,7 @@ const TimeListItem = ({
 		const { startTime, endTime } = inventory;
 
 		return (
-			<TimeListStrip>
+			<TimeListStrip className='timelist-strip'>
 				<ClockMin className='min-clock' />
 				<div className='single-time-slot'>
 					{isSharedAirportTransferFlow

@@ -16,7 +16,9 @@ export function getTicketLabel({
 	strings: Record<string, any>;
 }): string {
 	if ((!tier || isFullWidth) && isAvailable)
-		return `${strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET} : ${variantName}`;
+		return `${strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET} ${
+			variantName ? `: ${variantName}` : ''
+		}`;
 
 	if (tier === 'STANDARD')
 		return strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET;

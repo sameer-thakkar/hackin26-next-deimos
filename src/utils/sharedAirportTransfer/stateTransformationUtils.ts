@@ -1,5 +1,7 @@
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
+import { getInventoryWithMinPrice } from 'Utils/pricingUtils';
+
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { filterTourPropertiesMap } from './filteringUtils';
@@ -70,6 +72,8 @@ export const getInitialSelectionState = ({
 	allAvailableTourIdPropertiesMap,
 	selectedTourId,
 	potentialPropertyValuesMap,
+	inventoryForDate,
+	preSelectTier,
 }: {
 	allAvailableTourIdPropertiesMap: TTourIdPropertiesMap;
 	inventoryForDate: any;
@@ -78,6 +82,7 @@ export const getInitialSelectionState = ({
 		keyof TPropertiesSelectionState,
 		string[]
 	>;
+	preSelectTier: boolean;
 }) => {
 	// If a tour is selected, return the properties of the selected tour
 	if (selectedTourId) {
@@ -171,10 +176,39 @@ export const getInitialSelectionState = ({
 
 	// Single terminal, single destination
 
+	if (!preSelectTier) {
+		return {
+			...initialSelectionState,
+			AIRPORT: airportName,
+			DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+		};
+	}
+
+	const availableTiers = getAvailablePropertyValues(
+		directionFilteredTourPropertiesMap,
+		TOUR_PROPERTY_TYPE.TIER,
+	);
+
+	const filteredToursIds = Object.keys(directionFilteredTourPropertiesMap);
+
+	const minPricedInventoryTourId = getInventoryWithMinPrice(
+		filteredToursIds.flatMap(tourId => inventoryForDate?.[tourId]) ?? [],
+	)?.tourId;
+
+	const minPriceTourTier =
+		directionFilteredTourPropertiesMap[minPricedInventoryTourId]?.find(
+			t => t.type === TOUR_PROPERTY_TYPE.TIER,
+		)?.value ?? null;
+
 	return {
 		...initialSelectionState,
 		AIRPORT: airportName,
 		DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+
+		TIER:
+			availableTiers.size === 1
+				? Array.from(availableTiers.values())?.[0] ?? null
+				: minPriceTourTier,
 	};
 };
 

@@ -21,4 +21,5 @@ export type TNoResultsErrorStateProps = {
 	) => void;
 
 	sectionRef: RefObject<HTMLDivElement>;
+	abTestingVariant: string;
 };
