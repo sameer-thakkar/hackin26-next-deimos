@@ -9,7 +9,7 @@ import { getDescriptorObject } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DescriptorsWrapper = styled.ul<{ $isRedesigned?: boolean }>`
+const DescriptorsWrapper = styled.ul`
 	overflow: scroll;
 	white-space: nowrap;
 	display: flex;
@@ -24,15 +24,11 @@ const DescriptorsWrapper = styled.ul<{ $isRedesigned?: boolean }>`
 		background: none;
 		color: ${colors.GREY_DS['G3']};
 		padding: 0;
-		${({ $isRedesigned }) =>
-			$isRedesigned &&
-			css`
-				margin-top: 2.4rem;
-			`}
+		margin-top: 2.4rem;
 	}
 `;
 
-const DescriptorItem = styled.li<{ $isRedesigned?: boolean }>`
+const DescriptorItem = styled.li`
 	display: flex;
 	align-items: center;
 
@@ -50,26 +46,13 @@ const DescriptorItem = styled.li<{ $isRedesigned?: boolean }>`
 
 	@media (min-width: 768px) {
 		.descriptor-label {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			color: ${colors.GREY[44]};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		}
 
 		.dot-spacer {
-			margin: 0.2rem 1.2rem 0 1.2rem;
-			background: ${colors.GREY_DS['G4a']};
+			background: ${colors.GREY[44]};
 		}
-
-		${({ $isRedesigned }) =>
-			$isRedesigned &&
-			css`
-				.descriptor-label {
-					color: ${colors.GREY[44]};
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-				}
-
-				.dot-spacer {
-					background: ${colors.GREY[44]};
-				}
-			`}
 	}
 `;
 
@@ -78,7 +61,6 @@ type TShortDescriptorsProps = {
 		code: string;
 		name: string;
 	}[];
-	isRedesigned?: boolean;
 };
 
 const SHORT_DESCRIPTORS_CODE = [
@@ -88,21 +70,15 @@ const SHORT_DESCRIPTORS_CODE = [
 	'HOTEL_PICKUP',
 ];
 
-const ShortDescriptors = ({
-	descriptors,
-	isRedesigned,
-}: TShortDescriptorsProps) => {
+const ShortDescriptors = ({ descriptors }: TShortDescriptorsProps) => {
 	const mappedDescriptors = descriptors
 		.filter(({ code }) => SHORT_DESCRIPTORS_CODE.includes(code))
 		.map(({ code }) => getDescriptorObject(code));
 
 	return (
-		<DescriptorsWrapper
-			className='short-descriptors'
-			$isRedesigned={isRedesigned}
-		>
+		<DescriptorsWrapper className='short-descriptors'>
 			{mappedDescriptors.map((descriptor, index) => (
-				<DescriptorItem key={index} $isRedesigned={isRedesigned}>
+				<DescriptorItem key={index}>
 					<LSpan className='descriptor-label'>
 						{descriptor.label}
 					</LSpan>

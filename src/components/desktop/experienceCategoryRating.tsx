@@ -15,11 +15,11 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ExperienceCategoryWrapper = styled.div<{ $isRedesigned?: boolean }>`
+const ExperienceCategoryWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 1.2rem;
-	margin-top: ${({ $isRedesigned }) => ($isRedesigned ? 1.2 : 2.4)}rem;
+	margin-top: 1.2rem;
 
 	.product-category {
 		display: flex;
@@ -84,7 +84,6 @@ type Props = {
 		averageRating: number;
 		showRatings?: boolean;
 	};
-	isRedesigned?: boolean;
 	trackWidgetClick?: () => void;
 };
 
@@ -93,7 +92,6 @@ const ACCORDION_TITLE_HEIGHT = 140;
 const ExperienceCategoryRating = ({
 	primarySubCategory,
 	reviewsDetails,
-	isRedesigned,
 	trackWidgetClick,
 }: Props) => {
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
@@ -116,7 +114,7 @@ const ExperienceCategoryRating = ({
 	}, [trackWidgetClick]);
 
 	return (
-		<ExperienceCategoryWrapper $isRedesigned={isRedesigned}>
+		<ExperienceCategoryWrapper>
 			<Conditional if={!!primarySubCategory?.displayName}>
 				<LSpan className='product-category'>
 					{primarySubCategory?.displayName}
