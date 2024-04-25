@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
@@ -47,13 +47,16 @@ export const MainContentWrapper = styled.div<{
 	}
 `;
 
-export const Section = styled.div`
+export const Section = styled.div<{ $showBottomBorder?: boolean }>`
 	display: grid;
 	grid-row-gap: 2.8rem;
 	max-width: 79.3rem;
 	column-gap: 0.8rem;
-
-	border-bottom: 1px solid ${COLORS.GRAY.G6};
+	${({ $showBottomBorder }) =>
+		$showBottomBorder !== false &&
+		css`
+			border-bottom: 1px solid ${COLORS.GRAY.G6};
+		`}
 	padding-bottom: 2.8rem;
 
 	&.hidden-element {

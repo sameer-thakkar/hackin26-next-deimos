@@ -306,6 +306,9 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 			!selectionState.DESTINATION) ||
 		finalFilteredTourIds.length === 0;
 
+	const showTimeListSection =
+		!!selectedVariantId && !isPriceFetchInProgress && !isLoading;
+
 	if (!abTestingVariant || isPriceFetchInProgress) return <PageLoader />;
 
 	return (
@@ -404,7 +407,10 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						<PageLoader />
 					</Conditional>
 
-					<Section ref={tierSelectionUnit}>
+					<Section
+						ref={tierSelectionUnit}
+						$showBottomBorder={!showTimeListSection}
+					>
 						<FadeInAnimate in={!hideTierSelection}>
 							<TextBlock
 								as='div'
@@ -473,14 +479,8 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						</FadeInAnimate>
 					</Section>
 
-					<FadeInAnimate
-						in={
-							!!selectedVariantId &&
-							!isPriceFetchInProgress &&
-							!isLoading
-						}
-					>
-						<Section>
+					<FadeInAnimate in={showTimeListSection}>
+						<Section $showBottomBorder={false}>
 							<TimeListWrapper
 								id={productId}
 								tourId={selectedTourId}

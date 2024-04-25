@@ -47,6 +47,7 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
+	isDevelopmentEnvironment,
 	isProductionEnvironment,
 	isServer as isServerfromEnvUtils,
 } from 'Utils/envUtils';
@@ -760,6 +761,8 @@ class AppElements extends App<Props> {
 		// to hide Header
 		const hideCommonHeader = isVoucherPage;
 
+		const isDev = isDevelopmentEnvironment();
+
 		const shouldShowCookieBanner =
 			showCookieBanner && !isPrivacyPolicyPage && !isBiLinkGeneratorPage;
 
@@ -913,10 +916,12 @@ class AppElements extends App<Props> {
 					</Conditional>
 					<div id='modal-root' />
 					<Clarity />
-					<ConsentBanner
-						hideCookieBanner={this.changeCookieBannerState}
-						shouldShowCookieBanner={shouldShowCookieBanner}
-					/>
+					<Conditional if={!isDev}>
+						<ConsentBanner
+							hideCookieBanner={this.changeCookieBannerState}
+							shouldShowCookieBanner={shouldShowCookieBanner}
+						/>
+					</Conditional>
 				</Provider>
 			</StyleSheetManager>
 		);

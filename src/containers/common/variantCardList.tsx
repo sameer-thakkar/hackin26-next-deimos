@@ -58,6 +58,8 @@ export const StyledWrapper = styled.div`
 	}
 `;
 
+const isDesktop = PlatformUtils.isDesktop();
+
 const VariantCardList = ({
 	id,
 	params,
@@ -154,10 +156,10 @@ const VariantCardList = ({
 			setBookingTime({ id, time: null });
 		} else {
 			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
-			setBookingTime({ id, time: selectedTimeFromCard });
+			if (isDesktop) setBookingTime({ id, time: selectedTimeFromCard });
 		}
 
-		if (!PlatformUtils.isDesktop()) {
+		if (!isDesktop) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
 			const subStage = !isSingleTimeSlot && BOOKING_FLOW_SUBSTAGE.TIME;
 			bookingFlowPush({
