@@ -192,33 +192,35 @@ const HomePage = ({
 					)}
 				/>
 			</div>
-			<TrackScrollIntoView
-				callback={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.PROMO_BANNER.DISNEYLAND_PARIS,
-				)}
-			>
-				<div className='core-column-container'>
-					<ImagePromoBanner
-						onBannerClick={() =>
-							trackEvent({
-								eventName:
-									ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
-								'CTA Type': 'Banner',
-								Label: 'Book Now',
-							})
-						}
-						tgid={DISNEYLAND_PARIS_PROMO.TGID}
-						lang={lang}
-						imageUrl={
-							DISNEYLAND_PARIS_PROMO.BANNER_IMAGE_URL.DESKTOP
-						}
-						imageAlt={DISNEYLAND_PARIS_PROMO.BANNER_ALT_TEXT}
-						height={200}
-						width={1200}
-					/>
-				</div>
-			</TrackScrollIntoView>
+			<Conditional if={!lang || lang === 'en'}>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.PROMO_BANNER.DISNEYLAND_PARIS,
+					)}
+				>
+					<div className='core-column-container'>
+						<ImagePromoBanner
+							onBannerClick={() =>
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
+									'CTA Type': 'Banner',
+									Label: 'Book Now',
+								})
+							}
+							tgid={DISNEYLAND_PARIS_PROMO.TGID}
+							lang={lang}
+							imageUrl={
+								DISNEYLAND_PARIS_PROMO.BANNER_IMAGE_URL.DESKTOP
+							}
+							imageAlt={DISNEYLAND_PARIS_PROMO.BANNER_ALT_TEXT}
+							height={200}
+							width={1200}
+						/>
+					</div>
+				</TrackScrollIntoView>
+			</Conditional>
 			<TopAttractionSection
 				lang={lang}
 				isGlobalHomePage
