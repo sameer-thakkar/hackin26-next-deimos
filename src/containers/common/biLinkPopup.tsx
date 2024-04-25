@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 
 import {
 	getUrgencyBannerSettingFromStore,
-	updateUrgencyBannerSetting,
+	updateUrgencyBannerActivationSetting,
 	UrgencyBannerPopup,
 } from '@headout/aqua';
 
@@ -67,12 +67,10 @@ const BiLinkPopup = ({
 			const urgencyBannerSetting =
 				await getUrgencyBannerSettingFromStore();
 
-			const { coupon, shouldActivate, biParam, promotionType } =
-				urgencyBannerSetting ?? {};
+			const { shouldActivate, biParam } = urgencyBannerSetting ?? {};
 
 			if (shouldActivate && biParam && canCurrentPageShowPopup) {
-				// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
-				updateUrgencyBannerSetting(false, coupon, promotionType);
+				updateUrgencyBannerActivationSetting(false);
 				setBiLink(biParam);
 			}
 		};
