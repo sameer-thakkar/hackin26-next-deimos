@@ -1922,6 +1922,16 @@ export const GRAND_PRIX = {
 	],
 };
 
+export const DISNEYLAND_PARIS_PROMO = {
+	TGID: 10209,
+	BANNER_IMAGE_URL: {
+		DESKTOP:
+			'https://cdn-imgix.headout.com/assets/images/banner/DisneylandParis-DWEB-Promo.png',
+		MOBILE: 'https://cdn-imgix.headout.com/assets/images/banner/DisneylandParis-MWEB-Promo.png',
+	},
+	BANNER_ALT_TEXT: "Disneyland® Paris: Kids' prices for all, through April",
+};
+
 export const MEMBERSHIP = {
 	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],
 	PRODUCT_TGID: 21252,

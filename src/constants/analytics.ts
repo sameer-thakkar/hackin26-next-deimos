@@ -193,6 +193,7 @@ export const ANALYTICS_EVENTS = {
 	HOME_PAGE: {
 		SECTION_VIEWED: 'Home Page Section Viewed',
 		BANNER_CLICKED: 'Home Page ProductBanner Clicked',
+		CTA_CLICKED: 'Home Page CTA Clicked',
 	},
 	CITY_PAGE: {
 		SECTION_VIEWED: 'City Page Section Viewed',
@@ -364,6 +365,9 @@ export const HOME_PAGE = {
 	REVIEWS: 'Reviews',
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
+	PROMO_BANNER: {
+		DISNEYLAND_PARIS: 'Disneyland Promo Banner',
+	},
 };
 
 export const CITY_PAGE = {
