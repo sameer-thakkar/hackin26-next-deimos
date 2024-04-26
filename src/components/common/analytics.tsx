@@ -3,6 +3,7 @@ import React from 'react';
 import { initializeGTM } from 'Server/initializeTrackingScripts';
 
 import useAttribution from 'Hooks/useAttribution';
+import useReportVitals from 'Hooks/useReportVitals';
 import {
 	getExternalGTMKey,
 	getGTMAuth,
@@ -14,6 +15,7 @@ import { DEVICE_TYPE } from 'Constants/constants';
 
 const Analytics = ({ host }: any) => {
 	const externalGTMKey = getExternalGTMKey(host);
+	useReportVitals();
 	useAttribution();
 
 	return (
