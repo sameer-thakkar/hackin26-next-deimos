@@ -239,10 +239,6 @@ const externalRewrites = [
 		source: '/newsroom/:path*',
 		destination: 'https://headout.framer.website/:path*',
 	},
-	{
-		source: '/:lang?/f1-spin-to-win/',
-		destination: 'https://circumstances-quit-455647.framer.app/',
-	},
 ];
 
 const oldURLToNewURLRedirects = [
