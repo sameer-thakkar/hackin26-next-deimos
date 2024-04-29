@@ -27,14 +27,13 @@
 		"test:watch:debug": "npm-run-all -p test:watch jest-preview",
 		"test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
 		"jest-preview": "jest-preview",
-		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx .",
-		"partytown": "partytown copylib public/~partytown"
+		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx ."
 	},
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#c25b071d44b9edc67555063ba29594225b597e5e",
-		"@headout/aqua": "1.41.7",
+		"@headout/aqua": "1.41.8",
 		"@headout/brok": "1.1.2",
 		"@headout/fresh-aer": "2.3.4",
 		"@newrelic/next": "^0.4.0",
@@ -138,7 +137,6 @@
 		"why-did-you-update": "1.0.8"
 	},
 	"devDependencies": {
-		"@builder.io/partytown": "^0.10.1",
 		"@commitlint/cli": "^16.2.3",
 		"@commitlint/config-conventional": "^16.2.1",
 		"@fullhuman/postcss-purgecss": "^4.1.3",

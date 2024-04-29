@@ -64,9 +64,6 @@ export const trackEvent = ({ eventName, ...labelProps }: any) => {
 		...labelProps,
 	};
 	(window as any).dataLayer.push(allProps);
-	/* Push properties (events/variables) to dataLayer and clone to eventsLayer 
-	for Data/QA visibility, as GTM operates in a separate worker thread. */
-	(window as any).eventsLayer.push(allProps);
 };
 
 export const sendVariableToDataLayer = ({ name, value }: any) => {
@@ -78,8 +75,8 @@ export const sendVariableToDataLayer = ({ name, value }: any) => {
 		return;
 	}
 
-	const lastVariableEntry = (window as any).eventsLayer[
-		(window as any).eventsLayer
+	const lastVariableEntry = (window as any).dataLayer[
+		(window as any).dataLayer
 			.map((prop: {}) => Object.keys(prop)[0])
 			.lastIndexOf(name)
 	];
@@ -94,9 +91,6 @@ export const sendVariableToDataLayer = ({ name, value }: any) => {
 	}
 
 	(window as any).dataLayer.push({
-		[name]: value,
-	});
-	(window as any).eventsLayer.push({
 		[name]: value,
 	});
 };
