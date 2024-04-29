@@ -207,7 +207,11 @@ const BreadCrumb = ({
 									text={text}
 									size={size}
 									linkUrl={linkUrl}
-									chevronLimit={Math.min(size - 1, 5)}
+									chevronLimit={
+										isProductPage
+											? size
+											: Math.min(size - 1, 5)
+									}
 								/>
 							);
 						})}
