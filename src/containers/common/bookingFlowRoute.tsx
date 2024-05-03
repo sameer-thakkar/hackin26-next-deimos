@@ -235,6 +235,7 @@ type BookingFlowRouteScreenProps = {
 	booking?: any;
 	pricing?: any;
 	showRevampExperiment?: boolean;
+	showLangFiltersExperiment?: boolean | null;
 };
 
 const BookingFlowRouteScreen = ({
@@ -249,6 +250,7 @@ const BookingFlowRouteScreen = ({
 	booking,
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
+	showLangFiltersExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
@@ -376,7 +378,12 @@ const BookingFlowRouteScreen = ({
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
 			default:
-				return <SelectScreenDesktop isOpenDated={isOpenDated} />;
+				return (
+					<SelectScreenDesktop
+						isOpenDated={isOpenDated}
+						showLangFiltersExperiment={showLangFiltersExperiment}
+					/>
+				);
 		}
 	};
 
@@ -405,6 +412,7 @@ const BookingFlowRouteScreen = ({
 						isOpenDated={isOpenDated}
 						subStage={subStageAsPerUrl}
 						showRevampExperiment={showRevampExperiment}
+						showLangFiltersExperiment={showLangFiltersExperiment}
 					/>
 				);
 		}
@@ -429,6 +437,7 @@ const BookingFlowRouteScreen = ({
 				isOpenDated={isOpenDated}
 				subStage={subStageAsPerUrl}
 				showRevampExperiment={showRevampExperiment}
+				showLangFiltersExperiment={showLangFiltersExperiment}
 			>
 				{/* @ts-expect-error */}
 				<SelectPaxScreenMobile isCombo={isCombo} />
@@ -465,6 +474,7 @@ const BookingFlowRouteScreen = ({
 				<SelectScreenMobile
 					showRevampExperiment={showRevampExperiment}
 					subStage={subStageAsPerUrl}
+					showLangFiltersExperiment={showLangFiltersExperiment}
 				>
 					<SelectTimeScreenMobile />
 				</SelectScreenMobile>

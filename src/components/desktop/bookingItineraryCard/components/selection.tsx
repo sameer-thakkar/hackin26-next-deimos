@@ -1,8 +1,10 @@
 import { ReactElement } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
@@ -10,6 +12,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { Calendar, CalendarG3 } from 'Assets/svg/checkout/Calendar';
 import { Destination, DestinationG3 } from 'Assets/svg/checkout/Destination';
+import { Language } from 'Assets/svg/checkout/Language';
 import { Timer } from 'Assets/svg/checkout/timer';
 
 import { trackEvent } from 'Utils/analytics';
@@ -22,8 +25,13 @@ import {
 import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import {
+	getABTestingVariant,
+	getABTestingVariantBySandboxId,
+} from 'Utils/experiments/experimentUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
+import { getSandboxID } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
@@ -32,6 +40,7 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -201,7 +210,7 @@ export const SelectionLayout = ({
 	shouldTruncateDescription?: boolean;
 	booking?: any;
 	qaMarker?: string;
-	isMobile: boolean;
+	isMobile?: boolean;
 }) => {
 	const { push } = useRouter();
 	const isVariantEdit = editUrl?.includes('date');
@@ -316,6 +325,12 @@ export const Selection = ({
 	isMobileStrip?: boolean;
 	isMobile?: boolean;
 }) => {
+	const hsid = useSelector(state => getSandboxID(state));
+	const showLanguageSelection = getABTestingVariantBySandboxId(
+		EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
+		hsid,
+		true,
+	);
 	const {
 		booking,
 		pricing,
@@ -384,7 +399,7 @@ export const Selection = ({
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 
-	const { ticketDescription } = getBookingCardInfo();
+	const { ticketDescription, tourLanguage } = getBookingCardInfo();
 
 	const ticketValidity = getTicketValidityByTourId({
 		checkoutMetadata,
@@ -462,6 +477,27 @@ export const Selection = ({
 					) : (
 						<Destination aria-label='tour preference' />
 					)}
+				</SelectionLayout>
+			</Conditional>
+			<Conditional if={tourLanguage && showLanguageSelection}>
+				<SelectionLayout
+					isMobileStrip={isMobileStrip}
+					description={strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}
+					editRoute={lastStageRoute}
+					editUrl={lastStageUrl}
+					shouldShowEditLink={!booking.instantCheckout}
+					shouldTruncateDescription={shouldTruncateDescription}
+					qaMarker='itinerary-card-language'
+					onClick={() =>
+						trackAnalytics({ type: 'Language', id: product?.id })
+					}
+				>
+					<Language
+						width={isMobileStrip ? 16 : 20}
+						height={isMobileStrip ? 16 : 20}
+						aria-label='language preference'
+						stroke={isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2}
+					/>
 				</SelectionLayout>
 			</Conditional>
 			<Conditional

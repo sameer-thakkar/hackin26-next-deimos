@@ -1550,6 +1550,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	AVAILABLE_ONLY_ON_DATE: 'Deze ervaring is alleen beschikbaar op deze datum',
 	AVAILABLE_ONLY_ON_TIME:
 		'Deze ervaring is alleen beschikbaar op dit tijdstip',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Deze rondleiding is alleen beschikbaar in het',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Deze ervaring is alleen beschikbaar op deze datum en tijd',
 	SHOW_TIMINGS: 'Showtijden',
@@ -1569,6 +1570,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	ITINERARY_ID: 'Code reisroute',
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
 	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
+	SELECT_PREFERRED_LANGUAGE: 'Kies je taal',
+	CHOOSE_LANGUAGE: 'Kies een taal',
 	SINGLE_TIME: 'Tijd',
 	SELECT_TIME: 'Selecteer tijd',
 	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',
@@ -2150,6 +2153,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Slechts 1 bestemming beschikbaar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Slechts 1 luchthaven beschikbaar',
 	},
+	PAYABLE_PER_PERSON: 'Prijs per persoon',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',
 };

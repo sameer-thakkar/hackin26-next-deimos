@@ -10,7 +10,7 @@ import { ITour, TTourIdPropertiesMap } from './types';
 export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 	const tourIdPropertiesMap: TTourIdPropertiesMap = {};
 	tours.forEach((tour: any) => {
-		if (tour.additionalProperties.length) {
+		if (tour.additionalProperties?.length) {
 			tourIdPropertiesMap[tour.id] = tour.additionalProperties;
 		}
 	});

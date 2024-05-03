@@ -504,7 +504,7 @@ class HorizontalDateList extends React.PureComponent<
 		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
 		const inventory = inventoryMap?.[selectedDateKey];
-		if (!inventory) {
+		if (!inventory || selectedDateKey === prevDate) {
 			return;
 		}
 

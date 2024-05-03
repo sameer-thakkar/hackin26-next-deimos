@@ -1559,6 +1559,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SELECT_TICKET: 'Select ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
+	SELECT_PREFERRED_LANGUAGE: 'Select your language',
+	CHOOSE_LANGUAGE: 'Choose language',
 	WHEN_DO_YOU_WANT_TO_GO: 'When do you want to go?',
 	SINGLE_TIME: 'Time',
 	SELECT_TIME: 'Select Time',
@@ -1569,6 +1571,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	ITINERARY_ID: 'Itinerary ID',
 	AVAILABLE_ONLY_ON_DATE: 'This experience is available only on this date',
 	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'This guided tour is available only in',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'This experience is available only on this date and time',
 	SHOW_TIMINGS: 'SHOW TIMINGS',
@@ -2218,6 +2221,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Only one airport is available',
 		SELECT_YOUR_TICKET: 'Select your ticket',
 	},
+	PAYABLE_PER_PERSON: 'Payable per person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Upcoming destinations',
 };

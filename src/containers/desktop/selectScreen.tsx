@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -17,6 +17,7 @@ import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
+import { LanguageSelectorWrapper } from 'Components/common/langSelector/selectorWrapper';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -40,11 +41,13 @@ import {
 } from 'Utils/analytics';
 import {
 	bookingFlowPush,
+	checkNonLanguageToursExist,
 	getAnalyticsFlowType,
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	getDefaultPaxTypeMap,
 	getFirstSlotForSelectedTour,
+	getLanguageVsTourIdMapping,
 	getValidatedTourTime,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
@@ -73,6 +76,7 @@ import {
 	hasMultipleAvailableVariants,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
+import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -111,9 +115,10 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 	TIME,
+	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
-import { VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -166,12 +171,13 @@ const SelectScreenWrapper = styled.div<{
 	}
 `;
 
-const TitlePillWrapper = styled.div`
+const TitlePillWrapper = styled.div<{ addTopMargin?: boolean }>`
 	display: grid;
 	align-items: center;
 	grid-template-columns: auto auto;
 	justify-content: left;
 	column-gap: 1.2rem;
+	margin-top: ${({ addTopMargin }) => addTopMargin && '2.8rem'};
 `;
 
 const Pill = styled.div`
@@ -260,8 +266,6 @@ type SelectScreenProps = {
 	setSlot: any;
 	changeTimeSelection: any;
 	isPriceFetchInProgress: any;
-	preSelectFirstAvailableTour: any;
-	hsid: any;
 	host: any;
 	domainConfig: any;
 	changeBookingDate: any;
@@ -269,6 +273,7 @@ type SelectScreenProps = {
 	onFetchCheckoutMetadata: any;
 	currenciesMap: ICurrency[];
 	params: any;
+	showLangFiltersExperiment?: boolean | null;
 };
 
 const SelectScreen = ({
@@ -285,14 +290,20 @@ const SelectScreen = ({
 	setSlot,
 	changeTimeSelection,
 	isPriceFetchInProgress,
-	preSelectFirstAvailableTour,
 	host,
 	changeBookingDate,
 	isOpenDated,
 	onFetchCheckoutMetadata,
 	currenciesMap,
 	params,
+	showLangFiltersExperiment,
 }: SelectScreenProps) => {
+	const showLanguageFilters =
+		showLangFiltersExperiment &&
+		Object.keys(
+			generatePotentialPropertyValuesMap(pricing.tours),
+		)?.includes(TOUR_PROPERTIES.LANG);
+
 	const dispatch = useDispatch();
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
@@ -306,17 +317,18 @@ const SelectScreen = ({
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		useState(false);
 	const [pageLoadTracked, setPageLoaded] = useState(false);
+	const [isExperimentTracked, setExperimentTracked] = useState(false);
 	const [dateUpdated, setDateUpdated] = useState(false);
 	const [showGuidedTourPopup, setShowGuidedTourPopup] = useState(
 		wasGuidedTourPopupOpen,
 	);
-	const [guidedTourExpVariant, setGuidedTourExpVariant] = useState<any>(
-		VARIANTS.CONTROL,
-	);
+	const [guidedTourExpVariant] = useState<any>(VARIANTS.CONTROL);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
 	const isLtt = isLttShow(host);
-
+	const [selectedLanguage, setSelectedLanguage] = useState<string | null>(
+		null,
+	);
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -348,11 +360,6 @@ const SelectScreen = ({
 				GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id,
 			),
 	);
-	const guidedTourBookingObject = useSelector(
-		state =>
-			id &&
-			getBooking(state, GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id),
-	);
 	const currencyCode = product.listingPrice?.currencyCode;
 	useEffect(() => {
 		if (isOpenDated) {
@@ -368,6 +375,22 @@ const SelectScreen = ({
 	useEffect(() => {
 		if (isLtt) changeBookingDate({ id, date: null });
 	}, []);
+
+	useEffect(() => {
+		const isGuidedTour = Object.keys(
+			generatePotentialPropertyValuesMap(pricing.tours),
+		)?.includes(TOUR_PROPERTIES.LANG);
+		if (!isExperimentTracked && isGuidedTour && showLangFiltersExperiment!==null) {
+			setExperimentTracked(true);
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				'Experiment Name': EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
+				'Experiment Variant': showLangFiltersExperiment
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+			});
+		}
+	}, [isExperimentTracked, showLangFiltersExperiment]);
 
 	useEffect(() => {
 		if (!showGuidedTourPopup || isGuidedTourDetailsFetching || !id) return;
@@ -530,13 +553,13 @@ const SelectScreen = ({
 		// Reset time selection on date change.
 		const { inventoryMap } = inventoryData;
 		if (
-			!(
-				isSingleDateProduct(inventoryMap) ||
-				!hasMultipleAvailableVariants(product) ||
-				hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId)
-			)
+			isSingleDateProduct(inventoryMap) ||
+			!hasMultipleAvailableVariants(product) ||
+			hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId) ||
+			showLanguageFilters
 		)
-			changeTimeSelection({ id, time: null });
+			return;
+		changeTimeSelection({ id, time: null });
 	}, [changeTimeSelection, id, selectedDate]);
 
 	useDidUpdateEffect(() => {
@@ -583,7 +606,7 @@ const SelectScreen = ({
 		}
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		setDateUpdated(true);
 		if (typeof window !== 'undefined' && pillRef?.current) {
 			const pillEl = pillRef.current;
@@ -599,7 +622,6 @@ const SelectScreen = ({
 			}
 		}
 		if (pricing) {
-			const { inventoryMap } = inventoryData;
 			const { tours, inventoryMapByTourDate } = pricing;
 			const hasSingleVariant = tours.length === 1;
 			const firstTour = getFirstAvailableTour({
@@ -614,7 +636,6 @@ const SelectScreen = ({
 				? inventoryMapByTourDate?.[firstTour?.id]?.[selectedDate]
 						?.length === 1
 				: false;
-			if (preSelectFirstAvailableTour) preSelectChoices();
 			// Auto select time if single time slot + current selected time is not valid.
 			if (
 				hasSingleVariantSingleTimeSlot &&
@@ -634,7 +655,6 @@ const SelectScreen = ({
 	useEffect(() => {
 		if (!pricing || !product || isPriceFetchInProgress) return;
 		setPageLoaded(true);
-		if (preSelectFirstAvailableTour) preSelectChoices();
 		if (!pageLoadTracked)
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
@@ -642,11 +662,105 @@ const SelectScreen = ({
 			});
 	}, [pageLoadTracked, pricing, product]);
 
-	useEffect(() => {
-		if (!selectedTime) {
-			if (preSelectFirstAvailableTour) preSelectChoices();
-		}
-	}, [selectedTime]);
+	const getLangFilters = useCallback(() => {
+		if (!showLanguageFilters || !id) return null;
+		return (
+			<LanguageSelectorWrapper
+				id={id}
+				onClosestAvailableClick={onClosestAvailableClick}
+				languageSelected={selectedLanguage ?? null}
+				setSelectedLanguage={setSelectedLanguage}
+				showLoading={isPriceFetchInProgress}
+				toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
+			/>
+		);
+	}, [id, selectedLanguage, showLanguageFilters, isPriceFetchInProgress]);
+
+	const getHorizontalVariantCards = useCallback(() => {
+		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+		if (
+			showLanguageFilters &&
+			!checkNonLanguageToursExist(pricing) &&
+			!selectedLanguage
+		)
+			return null;
+		if (
+			showLanguageFilters &&
+			!checkNonLanguageToursExist(pricing) &&
+			selectedLanguage &&
+			languageVsTourIdMapping[selectedLanguage].length === 1
+		)
+			return null;
+		return (
+			<>
+				<TitlePillWrapper addTopMargin={Boolean(showLanguageFilters)}>
+					<TextBlock
+						as='h2'
+						color={colors.GREY_DS.G2}
+						className='block'
+						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+					>
+						{strings.VP_TITLE_SELECT_PREFERENCE}
+					</TextBlock>
+
+					<Conditional if={dateUpdated}>
+						<Pill ref={pillRef} className='pointing-finger'>
+							<PointFinger />
+							<TextBlock
+								as='span'
+								color={colors.GREY_DS.G2}
+								className='block'
+								typeSetLabel={
+									TYPE_LABELS.UI_LABEL_REGULAR_HEAVY
+								}
+							>
+								{strings.HERE}
+							</TextBlock>
+						</Pill>
+					</Conditional>
+				</TitlePillWrapper>
+				<VariantCardList
+					id={id}
+					product={product}
+					pricing={pricing}
+					onClosestAvailableClick={onClosestAvailableClick}
+					toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
+					isOpenDated={isOpenDated}
+					params={params}
+					onVariantChange={setBookingVariant}
+					onTourClick={setBookingTour}
+					onSlotSelect={setBookingSlot}
+					setClosestAvailableDate={changeBookingDate}
+					setBookingTime={changeTimeSelection}
+					selectedDate={selectedDate}
+					selectedVariantId={selectedVariantId}
+					inventoryData={inventoryData}
+					showVariantCardForSingleVariant={showLanguageFilters}
+					languageSelected={
+						showLanguageFilters ? selectedLanguage : undefined
+					}
+					isPriceFetchInProgress={isPriceFetchInProgress}
+				/>
+			</>
+		);
+	}, [
+		changeBookingDate,
+		dateUpdated,
+		id,
+		inventoryData,
+		isOpenDated,
+		params,
+		pricing,
+		product,
+		selectedDate,
+		selectedLanguage,
+		selectedVariantId,
+		setBookingTour,
+		setBookingVariant,
+		showLanguageFilters,
+		isPriceFetchInProgress,
+		changeTimeSelection,
+	]);
 
 	if (!pricing || !product) {
 		return <PageLoader />;
@@ -748,13 +862,11 @@ const SelectScreen = ({
 					removePageQuery(QUERY_PARAM.VARIANT_ID);
 				}
 
-				dispatch(
-					setBookingTime({
-						id: query.id,
-						time: null,
-						defaultSelection: null,
-					}),
-				);
+				changeTimeSelection({
+					id: query.id,
+					time: null,
+					defaultSelection: null,
+				});
 				removePageQuery(QUERY_PARAM.TIME);
 
 				return fetchNonCachedInventory({ selectedDate });
@@ -984,7 +1096,11 @@ const SelectScreen = ({
 				</Section>
 
 				<Conditional
-					if={!hasSingleVariant && !isMultiVariantSingleAvailability}
+					if={
+						(!hasSingleVariant &&
+							!isMultiVariantSingleAvailability) ||
+						showLanguageFilters
+					}
 				>
 					<Section>
 						<Conditional if={showDateChangedBanner}>
@@ -1002,58 +1118,8 @@ const SelectScreen = ({
 								/>
 							</InfoBanner>
 						</Conditional>
-
-						<Conditional if={!preSelectFirstAvailableTour}>
-							<TitlePillWrapper>
-								<TextBlock
-									as='h2'
-									color={colors.GREY_DS.G2}
-									className='block'
-									typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
-								>
-									{strings.VP_TITLE_SELECT_PREFERENCE}
-								</TextBlock>
-
-								<Conditional if={dateUpdated}>
-									<Pill
-										ref={pillRef}
-										className='pointing-finger'
-									>
-										<PointFinger />
-										<TextBlock
-											as='span'
-											color={colors.GREY_DS.G2}
-											className='block'
-											typeSetLabel={
-												TYPE_LABELS.UI_LABEL_REGULAR_HEAVY
-											}
-										>
-											{strings.HERE}
-										</TextBlock>
-									</Pill>
-								</Conditional>
-							</TitlePillWrapper>
-							<VariantCardList
-								id={id}
-								product={product}
-								pricing={pricing}
-								onClosestAvailableClick={
-									onClosestAvailableClick
-								}
-								toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
-								isOpenDated={isOpenDated}
-								params={params}
-								onVariantChange={setBookingVariant}
-								onTourClick={setBookingTour}
-								onSlotSelect={setBookingSlot}
-								setClosestAvailableDate={changeBookingDate}
-								setBookingTime={setTime}
-								selectedDate={selectedDate}
-								selectedVariantId={selectedVariantId}
-								inventoryData={inventoryData}
-								isPriceFetchInProgress={isPriceFetchInProgress}
-							/>
-						</Conditional>
+						<Section>{getLangFilters()}</Section>
+						{getHorizontalVariantCards()}
 					</Section>
 				</Conditional>
 
@@ -1094,6 +1160,7 @@ const SelectScreen = ({
 					hasSingleVariant={hasSingleVariant}
 					selectedTime={selectedTime}
 					isSingleTime={isSingleTime}
+					showPricePerPerson={showLanguageFilters}
 					displaySelection={
 						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
@@ -1141,7 +1208,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const tourId = getSelectedTourId(state, id);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { couponCode } = ownProps.router.query;
-	const hsid = getSandboxID(state);
 	const host = getHost(state);
 	const domainConfig = getDomainConfig(state);
 	const currenciesMap = getCurrenciesMap(state);
@@ -1157,7 +1223,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		languageCode: getCurrentLanguageCode(state),
 		isPriceFetchInProgress,
 		promoCode: couponCode,
-		hsid,
 		domainConfig,
 		host,
 		currenciesMap,

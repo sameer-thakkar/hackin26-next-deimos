@@ -81,6 +81,10 @@ export const SpanTwoContainer = styled.div`
 	grid-column: span 2 / span 2;
 `;
 
+export const SpanOneContainer = styled.div`
+	grid-column: span 1 / span 1;
+`;
+
 export const LineDivider = styled.div`
 	display: none;
 	@media only screen and (min-width: 720px), print {

@@ -436,7 +436,7 @@ const GuidedTourPopupSidepanel = ({
 					}}
 				>
 					{strings.GUIDED_TOUR_POPUP.CTA.INCLUSIONS_CTA}
-					{RightArrowChevron}
+					<RightArrowChevron />
 					<Conditional if={isMoreDetailsPopupOpen}>
 						<TransparentOverlay
 							onClick={e => {

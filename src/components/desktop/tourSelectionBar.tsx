@@ -1,5 +1,5 @@
 /* eslint-disable import/namespace */
-import React from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -8,6 +8,7 @@ import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
@@ -18,11 +19,14 @@ import {
 	isFlexiStart,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { getPriceTag } from 'Utils/pricingUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
+	getCurrentLanguageCode,
 	getHost,
 	getPricing,
 	getProduct,
@@ -51,17 +55,31 @@ const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	@media (min-width: 1024px) and (max-width: 1280px) {
 		max-width: 99.125rem;
 	}
-
 	@media (min-width: 1280px) and (max-width: 1400px) {
 		max-width: 88.11rem;
 	}
 `;
 
 const BarContent = styled.div`
-	display: grid;
-	grid-template-columns: auto auto;
-	justify-content: space-between;
+	display: flex;
 	margin: 0 auto;
+	align-items: center;
+`;
+
+const PayableSection = styled.div`
+	margin: 0.2rem 2.4rem 0.2rem 3.2rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: end;
+	height: 4.4rem;
+	gap: 0.4rem;
+	.info {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	}
+	.per-person-price {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	}
 `;
 
 const SelectionDetails = styled.div`
@@ -70,7 +88,7 @@ const SelectionDetails = styled.div`
 	justify-self: end;
 	align-self: center;
 	max-width: 40rem;
-
+	margin-right: auto;
 	.tour-name {
 		color: ${colors.GREY['44']};
 	}
@@ -106,6 +124,10 @@ type TourSelectionBarElementsProps = {
 	clickToActionLoadingState?: boolean;
 	containerClassName?: string;
 	disableScroll?: boolean;
+	showPricePerPerson?: boolean;
+	priceTag: any;
+	currency: any;
+	lang: string;
 };
 
 const TourSelectionBarElements = ({
@@ -130,10 +152,14 @@ const TourSelectionBarElements = ({
 	clickToActionLoadingState = false,
 	containerClassName = '',
 	disableScroll = false,
+	showPricePerPerson,
+	priceTag,
+	lang,
+	currency,
 }: TourSelectionBarElementsProps) => {
-	const containerRef = React.useRef<HTMLDivElement>(null);
+	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
-	const scrollToCenter = React.useCallback(() => {
+	const scrollToCenter = useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl || disableScroll) return;
 
@@ -147,7 +173,7 @@ const TourSelectionBarElements = ({
 		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		// Scroll into view in case single time experience or open dated
 		if (isSingleTime || isOpenDated) {
 			scrollToCenter();
@@ -174,6 +200,7 @@ const TourSelectionBarElements = ({
 	// Harry Potter Cursed Child Harcoded Time
 	const partTwoTime = hpPartTwoTime(selectedTime);
 	const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
+
 	return (
 		<TourSelectionBarWrapper
 			$marginTop={marginTop}
@@ -221,7 +248,19 @@ const TourSelectionBarElements = ({
 						</Conditional>
 					</TextBlock>
 				</SelectionDetails>
-
+				<Conditional if={showPricePerPerson && priceTag}>
+					<PayableSection>
+						<div className='info'>{strings.PAYABLE_PER_PERSON}</div>
+						<div className='per-person-price'>
+							{priceTag &&
+								getLocalisedPrice(
+									priceTag.price,
+									currency,
+									lang,
+								)}
+						</div>
+					</PayableSection>
+				</Conditional>
 				<ButtonWrapper>
 					<Button
 						size='large'
@@ -239,8 +278,9 @@ const TourSelectionBarElements = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id, selectedTourId, selectedDate } = ownProps;
+	const { id, selectedTourId, selectedDate, selectedTime } = ownProps;
 	const pricing = getPricing(state, id);
+	const { inventoryMapByTourDate, currency } = pricing ?? {};
 	const host = getHost(state);
 	const product = getProduct(state, id);
 	const flowType = getAnalyticsFlowType(product);
@@ -254,8 +294,19 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
 			?.length;
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+	const lang = getCurrentLanguageCode(state);
 
 	const experienceTimeZone = getCurrentCityTimeZone(state);
+	const inventory = inventoryMapByTourDate?.[selectedTourId]?.[
+		selectedDate
+	]?.filter((inv: any) => inv.startTime === selectedTime)?.[0];
+	const firstAvailableInventory =
+		inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.[0];
+
+	const priceTag = getPriceTag(
+		selectedTime ? inventory ?? firstAvailableInventory : null,
+		currency,
+	);
 
 	return {
 		id,
@@ -269,6 +320,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		isOpenDated,
 		checkoutMetadata,
 		experienceTimeZone,
+		priceTag,
+		lang,
+		currency,
 	};
 };
 

@@ -53,7 +53,7 @@ const TimeListWrapper = styled.div<{
 
 		.single-time-slot {
 			margin-top: 0.8rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 			color: ${colors.GREY['66']};
 		}
 
@@ -88,7 +88,7 @@ const TimeListWrapper = styled.div<{
 		.time-availability {
 			.single-time-slot {
 				margin: 0 0 0.6rem;
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 				color: ${colors.PEACHY_ORANGE};
 			}
 

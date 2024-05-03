@@ -30,6 +30,7 @@ export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 			viewBox='0 0 16 8'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
+			className='chevron'
 		>
 			<path
 				d='M1.33341 0.666686L8.00008 7.33335L14.6667 0.666687'

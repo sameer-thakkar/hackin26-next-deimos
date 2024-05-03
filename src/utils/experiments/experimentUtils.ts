@@ -38,7 +38,7 @@ export const getABTestingVariant = (
 	cookies: any,
 	noTrack = false,
 ) => {
-	const experiment = (EXPERIMENTS as any)[EXPERIMENT_TYPE];
+	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
 	const variant = resolveBucket(experiment, cookies);
 	if (!noTrack)
 		trackEvent({

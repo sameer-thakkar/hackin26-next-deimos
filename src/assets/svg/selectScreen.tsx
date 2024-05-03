@@ -231,17 +231,21 @@ export const DoubleQuotesIcon = (
 	</svg>
 );
 
-export const RightArrowChevron = (
+export const RightArrowChevron = ({
+	color = '#FF007A',
+	width = '12',
+	height = '12',
+}) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
-		width='12'
-		height='12'
+		width={width}
+		height={height}
 		viewBox='0 0 12 12'
 		fill='none'
 	>
 		<path
 			d='M3.50049 10.9995L8.50049 5.99951L3.50049 0.999512'
-			stroke='#FF007A'
+			stroke={color}
 			stroke-width='1.84615'
 			strokeLinecap='round'
 			strokeLinejoin='round'

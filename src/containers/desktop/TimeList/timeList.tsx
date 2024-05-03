@@ -41,8 +41,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TitleText = styled.div`
-	margin: 2rem 0 2.4rem;
-
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${colors.GREY['44']};

@@ -953,8 +953,8 @@ export const getSavingsPercent = ({ originalPrice, finalPrice }: any) =>
 
 export const getSavingsString = (
 	savings: any,
-	cashback: any,
-	saveStringOverride: any,
+	cashback?: any,
+	saveStringOverride?: any,
 ) => {
 	let savingsString = '';
 

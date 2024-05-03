@@ -119,6 +119,8 @@ export const ANALYTICS_PROPERTIES = {
 	AUTOPLAY_LOAD_TIME: 'Autoplay Load Time',
 	POSITION: 'Position',
 	TOUR_GROUP_ID: 'Tour Group Id',
+	TOUR_ID: 'Tour Id',
+	VARIANT_ID: 'Variant Id',
 	BANNER: 'Banner',
 	PRODUCT_CARD: 'Product Card',
 	BROWSE_BY_THEMES: {
@@ -163,6 +165,7 @@ export const ANALYTICS_PROPERTIES = {
 	CLICK_COUNT: 'Click Count',
 	CARD_TYPE: 'Card Type',
 	EXPANSION_TYPE: 'Expansion Type',
+	DRAWER_TYPE: 'Drawer Type',
 };
 
 export const ANALYTICS_EVENTS = {

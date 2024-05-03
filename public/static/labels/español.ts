@@ -1604,6 +1604,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Esta experiencia solo está disponible en esta fecha',
 	AVAILABLE_ONLY_ON_TIME:
 		'Esta experiencia solo está disponible en este horario',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Esta visita guiada solo está disponible en',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Esta experiencia solo está disponible en esta fecha y este horario',
 	SHOW_TIMINGS: 'HORARIOS DE LOS ESPECTÁCULOS',
@@ -1623,7 +1624,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	ITINERARY_ID: 'Número de itinerario',
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
 	SELECT_PREFERRED_TIME: 'Elige una hora de visita',
-	SINGLE_TIME: 'Hora de inicio',
+	SELECT_PREFERRED_LANGUAGE: 'Selecciona el idioma',
+	CHOOSE_LANGUAGE: 'Elegir idioma',
 	SELECT_TIME: 'Selecciona una hora de inicio',
 	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
 	GROUP_OF: 'Grupo de {0}',
@@ -2207,6 +2209,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Solo hay un destino disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
 	},
+	PAYABLE_PER_PERSON: 'Precio por persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Próximos destinos',
 };

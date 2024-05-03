@@ -1592,6 +1592,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		"Cette expérience n'est disponible qu'à cette date.",
 	AVAILABLE_ONLY_ON_TIME:
 		"Cette expérience n'est disponible qu'à ce moment-là.",
+	AVAILABLE_ONLY_IN_LANGUAGE: "Cette visite guidée n'est disponible qu'en",
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		"Cette expérience n'est disponible qu'à cette date et à cette heure.",
 	SHOW_TIMINGS: 'Horaires du spectacle',
@@ -1611,6 +1612,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	ITINERARY_ID: "Numéro de l'itinéraire",
 	SELECT_PREFERRED_DATE: 'Sélectionnez votre date préférée',
 	SELECT_PREFERRED_TIME: 'Sélectionnez votre heure préférée',
+	SELECT_PREFERRED_LANGUAGE: 'Sélectionnez votre langue',
+	CHOOSE_LANGUAGE: 'Choisissez une langue',
 	SINGLE_TIME: 'Horaires',
 	SELECT_TIME: 'Sélectionnez un créneau horaire',
 	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',
@@ -2198,6 +2201,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Une seule destination est disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Un seul aéroport est disponible',
 	},
+	PAYABLE_PER_PERSON: 'Prix par personne',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Prochaines destinations',
 };

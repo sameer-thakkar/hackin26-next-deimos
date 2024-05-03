@@ -14,6 +14,7 @@ import {
 import {
 	LineDivider,
 	SpanFourResponsiveContainer,
+	SpanOneContainer,
 	SpanTwoContainer,
 	SpanTwoResponsiveContainerFixedRowOne,
 	SpanTwoResponsiveContainerFixedRowThree,
@@ -39,12 +40,16 @@ export default function VoucherGridDetails({
 	vendorName,
 	vendorContactInfo,
 	isOpenDated,
+	guidedTourLanguageCode,
 	inventoryType,
 }: Readonly<TVoucherGridDetailProps>) {
 	const partnerReferenceNumberList = partnerReferenceNumber
 		?.replace(/, /g, ' ')
 		?.split(',');
 	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
+	const guidedTourLanguage =
+		guidedTourLanguageCode &&
+		strings.GUIDED_TOUR_LANGUAGES[guidedTourLanguageCode];
 
 	const startTimeHeading = (inventoryType: InventoryType) => {
 		switch (inventoryType) {
@@ -196,6 +201,22 @@ export default function VoucherGridDetails({
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
+			<Conditional
+				if={guidedTourLanguage && (!tourDuration || !tourEndTime)}
+			>
+				<SpanTwoResponsiveContainerFixedRowThree>
+					<LH4 data-testid='qaid-language-heading'>
+						{strings.LANGUAGE}
+					</LH4>
+					<p
+						className='voucher-grid-paragraph'
+						data-testid='qaid-tour-language'
+					>
+						{guidedTourLanguage}
+					</p>
+				</SpanTwoResponsiveContainerFixedRowThree>
+			</Conditional>
+
 			<Conditional if={validity && !isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
 					<LH4 testId='qaid-valid-until-heading'>
@@ -244,6 +265,20 @@ export default function VoucherGridDetails({
 				</>
 			</Conditional>
 			<LineDivider />
+
+			<Conditional if={guidedTourLanguage && tourDuration && tourEndTime}>
+				<SpanOneContainer>
+					<LH4 data-testid='qaid-language-heading'>
+						{strings.LANGUAGE}
+					</LH4>
+					<p
+						className='voucher-grid-paragraph'
+						data-testid='qaid-tour-language'
+					>
+						{guidedTourLanguage}
+					</p>
+				</SpanOneContainer>
+			</Conditional>
 
 			<Conditional if={vendorName}>
 				<SpanTwoContainer>

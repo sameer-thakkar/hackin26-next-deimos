@@ -9,6 +9,7 @@ import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTourDate,
+	getGuidedTourLanguageCode,
 	hasReservedSessionExpired,
 	isComboVariant,
 	isExternalSeatmapProduct,

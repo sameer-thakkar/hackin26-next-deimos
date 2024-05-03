@@ -2,6 +2,7 @@ import { useDispatch } from 'react-redux';
 
 import {
 	getEntradasTicketDescription,
+	getGuidedTourLanguageCode,
 	getSeatMapTicketDescription,
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
@@ -13,6 +14,7 @@ import { getDiscount, getInventoryDiscount } from 'Utils/breakupUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
+import { getTour } from 'Utils/pricingUtils';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
@@ -88,8 +90,10 @@ export const useBookingCardCheckoutContext = (
 				: null;
 
 		const ticketDescription = getTicketDescription();
-
-		return { name, imageUrl, ticketDescription };
+		const tourLanguage = getGuidedTourLanguageCode(
+			getTour(pricing, booking.selectedTourId),
+		);
+		return { name, imageUrl, ticketDescription, tourLanguage };
 	};
 
 	const getPriceSaved = () => {

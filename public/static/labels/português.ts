@@ -1567,6 +1567,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	AVAILABLE_ONLY_ON_DATE: 'A experiência está disponível apenas nesta data.',
 	AVAILABLE_ONLY_ON_TIME:
 		'A experiência está disponível apenas neste horário.',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Este tour guiado está disponível apenas em',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'A experiência está disponível apenas nesta data e horário.',
 	UNAVAILABLE_ON_DATE: 'Indisponível nesta data.',
@@ -1577,6 +1578,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SELECT_TICKET_TYPE: 'Selecione o tipo de ingresso',
 	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',
 	SELECT_PREFERRED_TIME: 'Selecione o horário de sua preferência',
+	SELECT_PREFERRED_LANGUAGE: 'Escolha o idioma',
+	CHOOSE_LANGUAGE: 'Escolher idioma',
 	SINGLE_TIME: 'Horário',
 	SELECT_TIME: 'Selecione o horário de início',
 	GROUP_PRICE_DISPLAYED: 'O preço apresentado é o total para o grupo',
@@ -2170,6 +2173,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Apenas um destino disponível',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Apenas um aeroporto disponível',
 	},
+	PAYABLE_PER_PERSON: 'Preço por pessoa',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinos futuros',
 };

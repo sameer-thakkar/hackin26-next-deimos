@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 import useWindowSize from 'Hooks/useWindowSize';
@@ -109,15 +109,15 @@ const ScrollableCardList = ({
 	setScrollPos,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const containerRef = React.useRef(null);
+	const containerRef = useRef(null);
 	const { width: windowWidth } = useWindowSize();
 	const slidesCount = children?.length;
 	const initialCardsToTheRight = slidesCount - elementsToShow;
-	const [containerWidthInRem, setContainerWidth] = React.useState(
+	const [containerWidthInRem, setContainerWidth] = useState(
 		defaultContentAreaWidth,
 	);
-	const [cardsToTheRight, setCardsToTheRight] = React.useState(
-		initialCardsToTheRight,
+	const [cardsToTheRight, setCardsToTheRight] = useState(
+		initialCardsToTheRight > 0 ? initialCardsToTheRight : 0,
 	);
 	const cardWidth =
 		(containerWidthInRem - (elementsToShow - 1) * parseFloat(columnGap)) /
@@ -150,6 +150,10 @@ const ScrollableCardList = ({
 			setScrollPos(null);
 		}
 	}, [scrollToPos]);
+
+	useEffect(() => {
+		setCardsToTheRight(slidesCount - elementsToShow);
+	}, [elementsToShow, slidesCount]);
 
 	const sliderContent = (
 		<SlidesWrapper columnGap={parseFloat(columnGap)} isMobile={!isDesktop}>

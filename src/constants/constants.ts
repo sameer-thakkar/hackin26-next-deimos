@@ -792,6 +792,7 @@ export const MWEB_DRAWER_TYPES = {
 	PAX_DRAWER: 'Pax Drawer',
 	TIME_DRAWER: 'Time Drawer',
 	SEATS_DRAWER: 'Selected Seats Drawer',
+	VARIANTS_DRAWER: 'Variant Cards Drawer',
 };
 
 export const SEARCH_DEBOUNCE_DELAY = 250;
@@ -2619,6 +2620,7 @@ export const CTA_TYPE = {
 	CANCEL: 'Cancel',
 	BACK: 'Back',
 	CONFIRM: 'Confirm',
+	SELECT: 'Select',
 };
 
 export const SHORTER_CACHE_AGE = 10;
@@ -2651,6 +2653,10 @@ export const MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT = 315;
 export const TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT = 3;
 
 export const TICKET_CATEGORY_ID = 1;
+
+export const TOUR_PROPERTIES = {
+	LANG: 'LANGUAGE_CODE',
+};
 
 export const GIF_LOADER_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoader.gif`;
 

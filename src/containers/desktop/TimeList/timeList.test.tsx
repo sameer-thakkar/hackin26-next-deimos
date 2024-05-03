@@ -34,7 +34,6 @@ describe('TimeList', () => {
 		).toBeInTheDocument();
 		expect(screen.queryByText('9:30 AM')).toBeInTheDocument();
 		expect(screen.queryByText('12:00 PM')).not.toBeInTheDocument();
-		// screen.debug()
 		expect(screen.queryByText('SEK 1,055.36')).toBeInTheDocument();
 	});
 	it('To open dropdown list on click of user event', async () => {

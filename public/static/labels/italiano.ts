@@ -1579,6 +1579,7 @@ export const IT = {
 		'Questa esperienza è disponibile solo in questa data',
 	AVAILABLE_ONLY_ON_TIME:
 		'Questa esperienza è disponibile solo in questo orario',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Questo tour guidato è disponibile solo in',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Questa esperienza è disponibile solo in questa data e ora',
 	SHOW_TIMINGS: 'ORARI DELLO SPETTACOLO',
@@ -1598,6 +1599,8 @@ export const IT = {
 	ITINERARY_ID: 'Codice itinerario',
 	SELECT_PREFERRED_DATE: 'Seleziona la data preferita',
 	SELECT_PREFERRED_TIME: "Seleziona l'orario preferito",
+	SELECT_PREFERRED_LANGUAGE: 'Seleziona la tua lingua',
+	CHOOSE_LANGUAGE: 'Seleziona la lingua',
 	SINGLE_TIME: 'Orario',
 	SELECT_TIME: "Seleziona l'orario desiderato",
 	GROUP_PRICE_DISPLAYED: 'Il prezzo visualizzato è il totale per il gruppo',
@@ -2171,6 +2174,7 @@ export const IT = {
 		ONLY_ONE_DESTINATION_AVAILABLE: 'È disponibile una sola destinazione',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'È disponibile un solo aeroporto',
 	},
+	PAYABLE_PER_PERSON: 'Prezzo a persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',
 };

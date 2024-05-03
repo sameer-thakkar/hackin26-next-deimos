@@ -78,6 +78,19 @@ const UnavailableTag = () => (
 	<StyledUnavailableTag>{strings.CMN_UNAVAILABLE}</StyledUnavailableTag>
 );
 
+type PriceBlockProps = {
+	showScratchPrice?: boolean;
+	listingPrice: any;
+	prefix?: boolean;
+	showSavings?: boolean;
+	cashback?: string | null;
+	saveStringOverride?: string;
+	noPriceFallback?: ReactNode | React.Component | null;
+	addOfferMetaData?: boolean;
+	isPinnedCard?: boolean;
+	showBestDiscount?: boolean;
+};
+
 const PriceBlock = ({
 	listingPrice,
 	cashback,
@@ -89,18 +102,7 @@ const PriceBlock = ({
 	addOfferMetaData = false,
 	isPinnedCard = false,
 	showBestDiscount = false,
-}: {
-	showScratchPrice?: boolean;
-	listingPrice: any;
-	prefix?: boolean;
-	showSavings?: boolean;
-	cashback?: string | null;
-	saveStringOverride?: string;
-	noPriceFallback?: ReactNode | null;
-	addOfferMetaData?: boolean;
-	isPinnedCard?: boolean;
-	showBestDiscount?: boolean;
-}) => {
+}: PriceBlockProps) => {
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
 

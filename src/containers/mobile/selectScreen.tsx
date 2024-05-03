@@ -2,34 +2,45 @@ import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
+import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import DateList from 'Containers/common/horizontalDateList';
 import VariantCardList from 'Containers/common/variantCardList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import { LanguageList } from 'Components/common/langSelector/languageList';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
+import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 import { MbSelectScreen } from 'Components/mobile/mbSelectScreen';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
+import { Info } from 'Assets/commonSvgs';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
+	checkNonLanguageToursExist,
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
+	getGuidedTourLanguageCode,
+	getLanguageVsTourIdMapping,
 	isSingleDateProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
@@ -37,6 +48,7 @@ import {
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
+import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -45,7 +57,9 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getSandboxID,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
@@ -57,21 +71,24 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
+	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
 import SingleDateBlock from '../common/singleDate';
 
-import BottomBar from './bottomBar';
+import BottomBar, { StyledBottomBar } from './bottomBar';
 import TimeList from './timeList';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
@@ -113,6 +130,46 @@ const SingleTourTimeList = styled.div`
 	}
 `;
 
+const LanguageListWrapper = styled.div`
+	margin: 0 2.4rem;
+`;
+
+const DateChangeBannerAnimation = keyframes`
+	from {
+		max-height: 0;
+	} to {
+		max-height: 20rem;
+	}
+`;
+
+const DateChangeBanner = styled.div<{ addMargin?: boolean }>`
+	padding: 1rem 1.2rem;
+	border-radius: 0.8rem;
+	display: flex;
+	gap: 1rem;
+	align-items: start;
+	background-color: ${COLORS.BACKGROUND.FADED_PALE};
+	margin: ${({ addMargin }) => addMargin && '0 1.6rem'};
+	overflow: hidden;
+	animation: ${DateChangeBannerAnimation} 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-top: 0.3rem;
+		path {
+			stroke: ${COLORS.TEXT.JOY_MUSTARD_3};
+		}
+	}
+	p {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+		line-height: 2.2rem;
+		b {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+			line-height: 2.2rem;
+		}
+	}
+`;
+
 type SelectScreenProps = {
 	id?: string;
 	params?: any;
@@ -121,12 +178,12 @@ type SelectScreenProps = {
 	pricing?: any;
 	booking?: any;
 	onMountDispatch?: (...args: any[]) => any;
-	onTimeListClose?: (...args: any[]) => any;
 	selectedDate?: string;
 	selectedTourId?: number;
 	selectedVariantId?: number;
 	selectedTime?: string;
 	setBookingVariant: (...args: any[]) => any;
+	onTimeListClose: (...args: any[]) => any;
 	setBookingTour: (...args: any[]) => any;
 	setBookingDate: (...args: any[]) => any;
 	setBookingTime: (...args: any[]) => any;
@@ -134,6 +191,11 @@ type SelectScreenProps = {
 	reviews?: any;
 	showRevampExperiment?: boolean;
 	currenciesMap: ICurrency[];
+	router: any;
+	hsid?: string;
+	subStage: string;
+	isPriceFetchInProgress?: boolean;
+	showLangFiltersExperiment?: boolean | null;
 };
 
 type SelectScreenState = any;
@@ -149,7 +211,14 @@ class SelectScreen extends React.Component<
 		isNextAvailableDateClick: false,
 		showPromoBanner: false,
 		overlayed: false,
+		languageSelected: null,
+		showTicketSwipeSheet: false,
+		showDateChangeBanner: false,
+		isExperimentTracked: false,
 	};
+	showLanguageFilters = Object.keys(
+		generatePotentialPropertyValuesMap(this.props.pricing.tours),
+	).includes(TOUR_PROPERTIES.LANG);
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
@@ -170,7 +239,7 @@ class SelectScreen extends React.Component<
 			PAGE_TYPE.BOOKING,
 			livePricingSupported,
 		);
-
+		this.setGuidedTourLangFilterExperimentVariant();
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -189,7 +258,6 @@ class SelectScreen extends React.Component<
 			selectedTourId,
 			selectedDate,
 			pricing,
-			// @ts-expect-error TS(2339): Property 'isPriceFetchInProgress' does not exist o... Remove this comment to see the full error message
 			isPriceFetchInProgress,
 			// @ts-expect-error TS(2339): Property 'clearBookingTime' does not exist on type... Remove this comment to see the full error message
 			clearBookingTime,
@@ -219,7 +287,7 @@ class SelectScreen extends React.Component<
 				});
 			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		}
-
+		this.setGuidedTourLangFilterExperimentVariant();
 		if (!(this.state as any).isPageLoadTracked)
 			this.setState(
 				{
@@ -261,6 +329,28 @@ class SelectScreen extends React.Component<
 		});
 	};
 
+	setGuidedTourLangFilterExperimentVariant = () => {
+		const { showLangFiltersExperiment } = this.props;
+		const { isExperimentTracked } = this.state;
+		const isGuidedTour = Object.keys(
+			generatePotentialPropertyValuesMap(this.props.pricing.tours),
+		).includes(TOUR_PROPERTIES.LANG);
+		if (
+			!isExperimentTracked &&
+			isGuidedTour &&
+			showLangFiltersExperiment !== null
+		) {
+			this.setState({ isExperimentTracked: true });
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				'Experiment Name': EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
+				'Experiment Variant': showLangFiltersExperiment
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+			});
+		}
+	};
+
 	onCalendarClose = () => {
 		this.setState({ isCalendarOpen: false, overlayed: false });
 	};
@@ -268,6 +358,7 @@ class SelectScreen extends React.Component<
 	onClickClosestAvailableDate = (val: any) => {
 		this.setState({
 			isNextAvailableDateClick: val,
+			showDateChangeBanner: true,
 		});
 	};
 	closePromoBanner = () => {
@@ -300,20 +391,38 @@ class SelectScreen extends React.Component<
 	};
 
 	getTimeSectionHTML = () => {
-		const { id, selectedTourId, pricing, selectedDate } = this.props;
+		const {
+			id,
+			selectedTourId,
+			pricing,
+			selectedDate,
+			subStage,
+			showLangFiltersExperiment,
+		} = this.props;
+		const { showTicketSwipeSheet, languageSelected } = this.state;
 		const { inventoryMapByTourDate } = pricing;
 		const inventoryTimeSlots =
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
-
+		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+		if (
+			this.showLanguageFilters &&
+			showLangFiltersExperiment &&
+			(!languageSelected ||
+				checkNonLanguageToursExist(pricing) ||
+				languageVsTourIdMapping[languageSelected].length !== 1 ||
+				!isSingleTime ||
+				(subStage !== '' && !isSingleTime))
+		)
+			return null;
 		return (
 			<Conditional if={!!selectedTourId}>
 				<SingleTourTimeList>
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
-						shouldAutoScroll={isSingleTime}
+						shouldAutoScroll={isSingleTime && !showTicketSwipeSheet}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -327,13 +436,13 @@ class SelectScreen extends React.Component<
 			inventoryData: { inventoryMap },
 		} = this.props;
 
-		if (isUnavailableProduct(inventoryMap)) {
-			return null;
-		}
+		if (isUnavailableProduct(inventoryMap)) return null;
 
-		if (!hasMultipleAvailableVariants(product)) {
+		if (!hasMultipleAvailableVariants(product))
 			return strings.VP_TITLE_TIME;
-		}
+
+		if (this.showLanguageFilters && this.props.showLangFiltersExperiment)
+			return strings.SELECT_PREFERRED_LANGUAGE;
 
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
 	};
@@ -349,12 +458,16 @@ class SelectScreen extends React.Component<
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
-			// @ts-expect-error TS(2339): Property 'subStage' does not exist on type 'Readon... Remove this comment to see the full error message
 			subStage,
 			params: { lang, couponCode },
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
+			router,
+			pricing,
+			showLangFiltersExperiment,
 		} = this.props;
+		const { languageSelected } = this.state;
+		const { inventoryMapByTourDate } = pricing;
 		const stage = isOpenDated
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
@@ -362,12 +475,22 @@ class SelectScreen extends React.Component<
 			subStage === '' && showTimeStep && !isOpenDated
 				? BOOKING_FLOW_SUBSTAGE.TIME
 				: BOOKING_FLOW_SUBSTAGE.PAX;
+
+		const inventoryTimeSlots =
+			inventoryMapByTourDate?.[selectedTourId ?? '']?.[
+				selectedDate ?? ''
+			];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
 		let tourOrTimeError = '';
 		if (!selectedVariantId) {
 			tourOrTimeError = strings.SELECT_TICKET_TYPE;
 		} else if (!selectedTime) {
 			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
 		}
+		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+
+		const selectedTour = pricing.tourMap[selectedTourId ?? '']?.[0];
+		const selectedTourLanguage = getGuidedTourLanguageCode(selectedTour);
 
 		const nextRoute = getBookingFlowRoute({
 			lang,
@@ -390,6 +513,95 @@ class SelectScreen extends React.Component<
 			variantId: selectedVariantId,
 			couponCode,
 		});
+
+		if (
+			this.showLanguageFilters &&
+			showLangFiltersExperiment &&
+			!languageSelected &&
+			subStage === ''
+		)
+			return;
+
+		if (
+			this.showLanguageFilters &&
+			showLangFiltersExperiment &&
+			this.state.showTicketSwipeSheet
+		)
+			return (
+				<BottomBar
+					id={id}
+					show
+					nextRoute={nextRoute}
+					nextUrl={nextUrl}
+					drawerType={MWEB_DRAWER_TYPES.VARIANTS_DRAWER}
+					isOpenDated={isOpenDated}
+					tourId={selectedTourId}
+					showDateOnly
+					deactivateNextButton={!selectedTourId}
+					defaultName={
+						selectedTourId && !selectedTourLanguage
+							? selectedTour.variantName ?? selectedTour.name
+							: strings.GUIDED_TOUR_LANGUAGES[
+									languageSelected ?? ''
+							  ]
+					}
+				/>
+			);
+
+		if (
+			this.showLanguageFilters &&
+			showLangFiltersExperiment &&
+			languageSelected &&
+			subStage === '' &&
+			(checkNonLanguageToursExist(pricing) ||
+				languageVsTourIdMapping[languageSelected].length !== 1)
+		)
+			return (
+				<StyledBottomBar>
+					<Button
+						size='medium'
+						color='purps'
+						variant='primary'
+						onClick={() => {
+							trackEvent({
+								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+								[ANALYTICS_PROPERTIES.LABEL]: 'Select ticket',
+							});
+							this.setState({ showTicketSwipeSheet: true });
+						}}
+						text={capitalizeOnlyFirstLetter(
+							strings.SELECT_TICKET.toLowerCase(),
+						)}
+					/>
+				</StyledBottomBar>
+			);
+
+		if (
+			this.showLanguageFilters &&
+			showLangFiltersExperiment &&
+			subStage === '' &&
+			!isSingleTime
+		)
+			return (
+				<StyledBottomBar>
+					<Button
+						size='medium'
+						color='purps'
+						variant='primary'
+						onClick={() => {
+							trackEvent({
+								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+								[ANALYTICS_PROPERTIES.LABEL]: 'Select time',
+							});
+							router.push(nextRoute, nextUrl);
+						}}
+						text={capitalizeOnlyFirstLetter(
+							strings.SELECT_TIME.toLowerCase(),
+						)}
+					/>
+				</StyledBottomBar>
+			);
+
 		return (
 			<BottomBar
 				id={id}
@@ -406,20 +618,74 @@ class SelectScreen extends React.Component<
 		);
 	};
 
+	getLangFilters = () => {
+		const {
+			id,
+			isPriceFetchInProgress,
+			subStage,
+			showLangFiltersExperiment,
+		} = this.props;
+		const { languageSelected } = this.state;
+		if ((!this.showLanguageFilters && showLangFiltersExperiment) || !id)
+			return null;
+		return (
+			<LanguageListWrapper>
+				<LanguageList
+					id={id}
+					onClosestAvailableClick={this.onClickClosestAvailableDate}
+					clearBookingObjectOnLangChange={subStage === ''}
+					selectByDefault
+					languageSelected={languageSelected}
+					showLoading={isPriceFetchInProgress}
+					onTourClick={(lang?: string | null) => {
+						this.setState({ languageSelected: lang });
+					}}
+				/>
+			</LanguageListWrapper>
+		);
+	};
+
+	getDateChangeBanner = ({ addMargin }: { addMargin?: boolean }) => {
+		const {
+			selectedDate,
+			params: { lang },
+		} = this.props;
+		const { showDateChangeBanner } = this.state;
+		if (!showDateChangeBanner) return null;
+		return (
+			<DateChangeBanner
+				addMargin={addMargin}
+				data-qa-marker='select-page-date-changed-banner'
+			>
+				<Info />
+				<p>
+					{strings.VP_DATE_CHANGED} <br />
+					<b>
+						{selectedDate &&
+							getHumanReadableDate(selectedDate, lang, 'MMMM Do')}
+					</b>
+				</p>
+			</DateChangeBanner>
+		);
+	};
+
 	render() {
-		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
-			this.state;
+		const {
+			isCalendarOpen,
+			showLoader,
+			isNextAvailableDateClick,
+			languageSelected,
+			showTicketSwipeSheet,
+		} = this.state;
 
 		const {
 			id,
 			children,
 			pricing,
 			product,
-			// @ts-expect-error TS(2339): Property 'isPriceFetchInProgress' does not exist o... Remove this comment to see the full error message
 			isPriceFetchInProgress,
 			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData,
-			// @ts-expect-error TS(2339): Property 'subStage' does not exist on type 'Readon... Remove this comment to see the full error message
 			subStage,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
@@ -434,6 +700,7 @@ class SelectScreen extends React.Component<
 			setBookingTime,
 			setBookingSlot,
 			selectedVariantId,
+			showLangFiltersExperiment,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -447,8 +714,9 @@ class SelectScreen extends React.Component<
 		const isSingleDate = isSingleDateProduct(inventoryMap);
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const inventoryTimeSlots =
-			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
-			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+			inventoryMapByTourDate?.[selectedTourId ?? '']?.[
+				selectedDate ?? ''
+			];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
@@ -495,7 +763,7 @@ class SelectScreen extends React.Component<
 					setBookingTime={setBookingTime}
 					selectedVariantId={selectedVariantId}
 					inventoryData={inventoryData}
-					isPriceFetchInProgress={isPriceFetchInProgress}
+					isPriceFetchInProgress={Boolean(isPriceFetchInProgress)}
 				>
 					{children}
 				</MbSelectScreen>
@@ -554,12 +822,18 @@ class SelectScreen extends React.Component<
 									isNextAvailableDateClick
 								}
 								isCalendarOpen={isCalendarOpen}
+								closeDateChangedBanner={() => {
+									this.setState({
+										showDateChangeBanner: false,
+									});
+								}}
 							/>
 						) : (
 							<SingleDateBlock id={id} />
 						)}
 					</Section>
 				</Conditional>
+				{this.getDateChangeBanner({ addMargin: true })}
 				<Section addBottomMargin>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
@@ -571,9 +845,15 @@ class SelectScreen extends React.Component<
 							{timeSelectionTitle}
 						</TextBlock>
 					</Conditional>
-					{/* {this.getTourTimeSectionHTML()} */}
-
-					<Conditional if={!hasSingleVariant}>
+					<Conditional
+						if={
+							!hasSingleVariant &&
+							!(
+								this.showLanguageFilters &&
+								showLangFiltersExperiment
+							)
+						}
+					>
 						<VariantCardList
 							id={id}
 							product={product}
@@ -592,32 +872,89 @@ class SelectScreen extends React.Component<
 							selectedVariantId={selectedVariantId}
 							inventoryData={inventoryData}
 							isPriceFetchInProgress={isPriceFetchInProgress}
+							routeToNextStepOnVariantClick={
+								!(
+									this.showLanguageFilters &&
+									showLangFiltersExperiment
+								)
+							}
 						/>
 					</Conditional>
 
 					<Conditional
 						if={
-							hasSingleVariant ||
-							(isSingleTime &&
-								selectedDate &&
-								selectedTourId &&
-								!isOpenDated)
+							this.showLanguageFilters &&
+							showLangFiltersExperiment
+						}
+					>
+						{this.getLangFilters()}
+					</Conditional>
+
+					<Conditional
+						if={
+							this.showLanguageFilters &&
+							showLangFiltersExperiment &&
+							!languageSelected
+								? false
+								: hasSingleVariant ||
+								  (isSingleTime &&
+										selectedDate &&
+										selectedTourId &&
+										!isOpenDated)
 						}
 					>
 						{this.getTimeSectionHTML()}
 					</Conditional>
 				</Section>
 				{children}
+				<Conditional if={showTicketSwipeSheet}>
+					<SlideUpPopup
+						visible={showTicketSwipeSheet}
+						heading={strings.VP_TITLE_SELECT_PREFERENCE}
+						onClose={() => {
+							this.setState({ showTicketSwipeSheet: false });
+							this.props.onTimeListClose?.(id);
+							this.setState({
+								showDateChangeBanner: false,
+							});
+							trackEvent({
+								eventName: 'Select page drawer close',
+								[ANALYTICS_PROPERTIES.DRAWER_TYPE]:
+									MWEB_DRAWER_TYPES.VARIANTS_DRAWER,
+							});
+						}}
+					>
+						<LanguageVariantSwipeSheet
+							langSelected={languageSelected ?? ''}
+							dateChangeBanner={this.getDateChangeBanner({
+								addMargin: false,
+							})}
+							id={id ?? ''}
+							onClosestAvailableClick={
+								this.onClickClosestAvailableDate
+							}
+						/>
+					</SlideUpPopup>
+				</Conditional>
 				<LivePriceBanner />
 
 				<Conditional
 					if={
 						(subStage === '' ||
 							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
-						selectedTourId
+						(selectedTourId || languageSelected)
 					}
 				>
-					{this.showBottomBar(!(hasSingleVariant || isSingleTime))}
+					{this.showBottomBar(
+						!(
+							(hasSingleVariant &&
+								!(
+									this.showLanguageFilters &&
+									showLangFiltersExperiment
+								)) ||
+							isSingleTime
+						) || showTicketSwipeSheet,
+					)}
 				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
@@ -632,6 +969,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
+	const hsid = getSandboxID(state);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		getBooking(state, id);
@@ -659,6 +997,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		inventoryData,
 		reviews,
 		currenciesMap,
+		hsid,
 	};
 };
 

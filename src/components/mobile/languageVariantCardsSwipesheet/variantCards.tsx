@@ -1,0 +1,335 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import dayjs from 'dayjs';
+
+import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
+import { COLORS } from '@headout/fresh-aer';
+
+import Conditional from 'Components/common/conditional';
+import Price from 'Components/common/price';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
+import { VariantCardProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
+import {
+	ReadMoreSection,
+	VariantBody,
+	VariantBodyLeftGroup,
+	VariantCardWrapper,
+} from 'Components/mobile/languageVariantCardsSwipesheet/styles';
+
+import { Chevron } from 'Assets/commonSvgs';
+import { CalendarIcon } from 'Assets/svg/bookingPage';
+import { RightArrowChevron } from 'Assets/svg/selectScreen';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	cleanupVariantInfo,
+	hasSingleTimeSlot,
+	isSingleDateProduct,
+} from 'Utils/bookingFlowUtils';
+import { getListingPrice } from 'Utils/pricingUtils';
+import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCurrentLanguageCode,
+	getPricing,
+} from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+
+import { fetchPricingForRange } from 'Thunks/pricing';
+import {
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
+import { CTA_TYPE, MWEB_DRAWER_TYPES } from 'Constants/constants';
+
+export const VariantCard = ({
+	tour,
+	inventory,
+	currency,
+	hasOtherPrices,
+	isAvailable,
+	closestAvailable,
+	isOpenDated,
+	tourId,
+	onClosestAvailableClick,
+	scheduleInventory,
+	tgid,
+	variantId,
+}: VariantCardProps) => {
+	const dispatch = useDispatch();
+
+	const [isReadMoreOpen, toggleReadMore] = useState(false);
+
+	const {
+		pricing,
+		booking: { selectedDate, selectedTourId, selectedVariantId },
+		lang,
+	} = useSelector(state => ({
+		pricing: getPricing(state, tgid),
+		booking: getBooking(state, tgid),
+		lang: getCurrentLanguageCode(state),
+	}));
+	const isSelected =
+		selectedTourId == tourId && selectedVariantId == variantId;
+	const { variantInfo, name, variantName } = tour;
+	const listingPrice = getListingPrice(inventory, currency, hasOtherPrices);
+	const { originalPrice, finalPrice, currencyCode } = listingPrice || {};
+	const savingsPercentage = getSavingsPercent({
+		originalPrice,
+		finalPrice,
+	});
+	const savings = listingPrice ? savingsPercentage : 0;
+	const savingsString = getSavingsString(savings, null, strings.SAVE_PERCENT);
+	const scratchPriceAvailable = originalPrice > finalPrice;
+	const showClosestAvailable =
+		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
+	const { closestAvailableStrDate } = closestAvailable || {};
+	const finalVariantInfo = cleanupVariantInfo(variantInfo);
+
+	const setClosestAvailableDate = useCallback(
+		({ id, date }: { id: string; date: string }) => {
+			dispatch(setBookingDate({ id, date }));
+		},
+		[dispatch],
+	);
+
+	const onTourSelect = () => {
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.DRAWER_TYPE]:
+				MWEB_DRAWER_TYPES.VARIANTS_DRAWER,
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: CTA_TYPE.SELECT,
+			[ANALYTICS_PROPERTIES.TOUR_ID]: tourId,
+			[ANALYTICS_PROPERTIES.VARIANT_ID]: variantId,
+		});
+		const { startTime, startDate } = scheduleInventory || {};
+		if (!isSelected) {
+			dispatch(
+				setBookingTourId({
+					id: tgid,
+					tourId: parseInt(tourId, 10),
+				}),
+			);
+			dispatch(
+				setBookingVariantId({
+					id: tgid,
+					variantId: Number(variantId),
+				}),
+			);
+			const { inventoryMap } = pricing;
+			const isSingleTimeSlot = hasSingleTimeSlot(
+				inventoryMap,
+				startDate,
+				tourId,
+			);
+			if (!isSingleDateProduct(inventoryMap) && !isSingleTimeSlot) {
+				dispatch(setBookingTime({ id: tgid, time: null }));
+			} else {
+				dispatch(
+					setBookingSlot({
+						id: tgid,
+						pricing,
+						tourId: parseInt(tourId, 10),
+						time: startTime,
+					}),
+				);
+			}
+		} else {
+			dispatch(
+				setBookingTourId({
+					id: tgid,
+					tourId: null,
+				}),
+			);
+			dispatch(
+				setBookingVariantId({
+					id: tgid,
+					variantId: null,
+				}),
+			);
+			dispatch(setBookingTime({ id: tgid, time: null }));
+		}
+	};
+
+	const handleNonAvailableTour = useCallback(
+		(closestAvailableStrDate: string) => {
+			trackEvent({
+				eventName: 'Next Availability Clicked',
+				tourGroupId: tgid,
+			});
+			onClosestAvailableClick();
+			if (selectedDate !== closestAvailableStrDate) {
+				setClosestAvailableDate({
+					id: tgid,
+					date: closestAvailableStrDate,
+				});
+			}
+		},
+		[tgid, onClosestAvailableClick, selectedDate, setClosestAvailableDate],
+	);
+
+	useEffect(() => {
+		if (showClosestAvailable && closestAvailable && !inventory) {
+			dispatch(
+				fetchPricingForRange({
+					productId: tgid,
+					variantId: variantId,
+					lang: lang,
+					fromDate: closestAvailable?.closestAvailableStrDate,
+					shouldSkipEarlyReturn: true,
+					toDate: dayjs(closestAvailable?.closestAvailableStrDate)
+						.add(1, 'day')
+						.format('YYYY-MM-DD'),
+				}),
+			);
+		}
+	}, [showClosestAvailable, closestAvailable, inventory]);
+
+	return (
+		<VariantCardWrapper
+			isSelected={isSelected}
+			isUnavailable={!listingPrice || !isAvailable}
+			data-qa-marker='swipe-sheet-variant-card-wrapper'
+		>
+			<div
+				className='tour-name'
+				data-qa-marker='swipe-sheet-variant-header'
+			>
+				<span data-qa-marker='swipe-sheet-variant-header-tour-name'>
+					{variantName ?? name}
+				</span>
+				<Conditional if={!listingPrice && !showClosestAvailable}>
+					<span
+						className='sold-out-label'
+						data-qa-marker='swipe-sheet-variant-sold-out'
+					>
+						{strings.SOLD_OUT}
+					</span>
+				</Conditional>
+			</div>
+			<Conditional if={listingPrice || showClosestAvailable}>
+				<VariantBody isAvailable={!showClosestAvailable}>
+					<VariantBodyLeftGroup unavailable={!isAvailable}>
+						<Conditional
+							if={hasOtherPrices || scratchPriceAvailable}
+						>
+							<div
+								className='scratch-price'
+								data-qa-marker='swipe-sheet-variant-scratch-price'
+							>
+								{hasOtherPrices && strings.FROM + ' '}
+								<Conditional if={scratchPriceAvailable}>
+									<Price
+										currencyCode={currencyCode}
+										amount={originalPrice}
+										className='scratch scratch-price'
+									/>
+								</Conditional>
+							</div>
+						</Conditional>
+						<div
+							className='price-composition'
+							data-qa-marker='swipe-sheet-variant-price'
+						>
+							<Price
+								className='price'
+								currencyCode={currencyCode}
+								amount={finalPrice}
+							/>
+							<Conditional
+								if={savingsPercentage >= 3 || savingsString}
+							>
+								<div
+									className='save-booster-tag'
+									data-qa-marker='swipe-sheet-variant-booster-tag'
+								>
+									{savingsString}
+								</div>
+							</Conditional>
+						</div>
+					</VariantBodyLeftGroup>
+					<Button
+						size='small'
+						color='purps'
+						variant={isSelected ? 'tertiary' : 'secondary'}
+						data-qa-marker='swipe-sheet-variant-cta'
+						width='min-content'
+						disabled={Boolean(showClosestAvailable)}
+						onClick={onTourSelect}
+						text={capitalizeOnlyFirstLetter(
+							showClosestAvailable
+								? strings.NOT_AVAILABLE
+								: isSelected
+								? strings.SELECTED
+								: strings.CMN_SELECT.toLowerCase(),
+						)}
+					/>
+				</VariantBody>
+				<Conditional if={showClosestAvailable}>
+					<div
+						className='closest-availability'
+						data-qa-marker='swipe-sheet-variant-closest-availability-cta'
+						onClick={() => {
+							handleNonAvailableTour(closestAvailableStrDate);
+							onTourSelect();
+						}}
+					>
+						<CalendarIcon
+							width='14'
+							height='14'
+							color={COLORS.TEXT.PEACHY_ORANGE_3}
+						/>
+						<span>
+							{`${
+								closestAvailable?.isFutureDate
+									? strings.NEXT_AVAILABLE
+									: strings.PREV_AVAILABLE
+							} ${closestAvailable?.closestAvailableDate}`}
+						</span>
+						<RightArrowChevron
+							width='10'
+							height='10'
+							color={COLORS.TEXT.PEACHY_ORANGE_3}
+						/>
+					</div>
+				</Conditional>
+			</Conditional>
+			<ReadMoreSection isReadMoreOpen={isReadMoreOpen}>
+				<div
+					className='heading-wrapper'
+					data-qa-marker='swipe-sheet-variant-read-more-cta'
+					onClick={() => {
+						trackEvent({
+							eventName: 'Variant Card CTA Clicked',
+							[ANALYTICS_PROPERTIES.CTA_TYPE]: isReadMoreOpen
+								? 'Read Less'
+								: 'Read More',
+						});
+						toggleReadMore(state => !state);
+					}}
+				>
+					{capitalizeOnlyFirstLetter(
+						isReadMoreOpen
+							? strings.SHARED_AIRPORT_TRANSFER.READ_LESS
+							: strings.READ_MORE.toLowerCase(),
+					)}
+					<Chevron orientation={isReadMoreOpen ? 'up' : 'down'} />
+				</div>
+				<Conditional if={finalVariantInfo}>
+					<div
+						className='read-more-content'
+						data-qa-marker='swipe-sheet-variant-read-more-content'
+					>
+						<ReactMarkdownRenderer markdown={finalVariantInfo} />
+					</div>
+				</Conditional>
+			</ReadMoreSection>
+		</VariantCardWrapper>
+	);
+};

@@ -9,6 +9,7 @@ import {
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 
@@ -77,7 +78,7 @@ const DrawerContainer = styled.div<{
 				: ''}
 
 		.slideup-popup-slide-body {
-			padding: 0 2.4rem;
+			padding: 0 1.6rem;
 			background: white;
 			display: flex;
 
@@ -109,15 +110,17 @@ const Background = styled.div`
 const Header = styled.div<{ headerPaddingBottom?: number }>`
 	display: grid;
 	grid-template-columns: 1fr 2rem;
-	padding: 2.4rem;
+	padding: 1.6rem;
 	position: sticky;
 	top: 0;
 	z-index: 1;
 	background: ${colors.WHITE};
 	border-top-left-radius: 2rem;
 	border-top-right-radius: 2rem;
+	border-bottom: 1px solid ${COLORS.GRAY.G6};
+	margin-bottom: 2.4rem;
 	padding-bottom: ${({ headerPaddingBottom }) =>
-		headerPaddingBottom ? `${headerPaddingBottom}rem` : '2.4rem'};
+		headerPaddingBottom ? `${headerPaddingBottom}rem` : '1.6rem'};
 `;
 
 export interface ISlideUpPopupRef {

@@ -119,6 +119,7 @@ import {
 	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
+	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -150,6 +151,7 @@ const BookingFlow = (props: any) => {
 		comboStep,
 		comboSubstep,
 		showRevampExperiment,
+		showLangFiltersExperiment,
 	} = props;
 	const dispatch = useDispatch();
 	const {
@@ -301,6 +303,7 @@ const BookingFlow = (props: any) => {
 					comboStep={comboStep}
 					comboSubstep={comboSubstep}
 					showRevampExperiment={showRevampExperiment}
+					showLangFiltersExperiment={showLangFiltersExperiment}
 				/>
 			</BookingFlowData>
 		</>
@@ -364,6 +367,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					true,
 			  ) === VARIANTS.SHOW_REVAMP_SELECT_PAGE
 			: false;
+
+	const showLangFiltersExperiment = query?.experimentOverride
+		? query?.experimentOverride === VARIANTS.TREATMENT
+		: hsid && hsid !== HSID_DEFAULT_VALUE
+		? getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
+				hsid,
+				true,
+		  ) === VARIANTS.TREATMENT
+		: null;
+
+	const experimentVariants = {
+		showRevampExperiment,
+		showLangFiltersExperiment,
+	};
 
 	let pricing: any, product: any, isBroadwayProduct: any;
 
@@ -748,7 +766,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
-			showRevampExperiment,
+			...experimentVariants,
 		};
 	}
 
@@ -898,7 +916,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			comboStep,
 			comboSubstep,
-			showRevampExperiment,
+			...experimentVariants,
 		};
 	}
 
@@ -959,7 +977,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
-							showRevampExperiment,
+							...experimentVariants,
 						};
 					}
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -982,7 +1000,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
-						showRevampExperiment,
+						...experimentVariants,
 					};
 				}
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1004,7 +1022,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
-					showRevampExperiment,
+					...experimentVariants,
 				};
 			}
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1025,7 +1043,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
-				showRevampExperiment,
+				...experimentVariants,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1045,7 +1063,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
-			showRevampExperiment,
+			...experimentVariants,
 		};
 	}
 
@@ -1126,7 +1144,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
-							showRevampExperiment,
+							...experimentVariants,
 						};
 					}
 					// Valid: date, tourId, time && Invalid: pax
@@ -1151,7 +1169,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
-						showRevampExperiment,
+						...experimentVariants,
 					};
 				}
 				// Valid: date, tourId && Invalid: time, pax
@@ -1175,7 +1193,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
-					showRevampExperiment,
+					...experimentVariants,
 				};
 			}
 			// Valid: date && Invalid: tourId, time, pax
@@ -1198,7 +1216,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
-				showRevampExperiment,
+				...experimentVariants,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1219,7 +1237,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
-			showRevampExperiment,
+			...experimentVariants,
 		};
 	}
 
@@ -1293,7 +1311,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							isCombo,
 							errorMessageToShow,
 							location,
-							showRevampExperiment,
+							...experimentVariants,
 						};
 					}
 					// Valid: date, time, tourId && Invalid: pax
@@ -1319,7 +1337,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						isCombo,
 						errorMessageToShow,
 						location,
-						showRevampExperiment,
+						...experimentVariants,
 					};
 				}
 				// Valid: date, time && Invalid: tourId, pax
@@ -1345,7 +1363,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					isCombo,
 					errorMessageToShow,
 					location,
-					showRevampExperiment,
+					...experimentVariants,
 				};
 			}
 			// Valid: date && Invalid: time, tourId, pax
@@ -1369,7 +1387,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				isCombo,
 				errorMessageToShow,
 				location,
-				showRevampExperiment,
+				...experimentVariants,
 			};
 		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
@@ -1393,7 +1411,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isCombo,
 			errorMessageToShow,
 			location,
-			showRevampExperiment,
+			...experimentVariants,
 		};
 	}
 
@@ -1423,7 +1441,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		errorMessageToShow,
 		location,
 		pricing,
-		showRevampExperiment,
+		...experimentVariants,
 	};
 };
 

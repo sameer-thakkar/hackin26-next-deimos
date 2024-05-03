@@ -51,7 +51,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const BOTTOM_BAR_Z_INDEX = 1000;
-const StyledBottomBar = styled.div`
+export const StyledBottomBar = styled.div`
 	width: 100%;
 	border-radius: 1px;
 	background-color: ${colors.WHITE};
@@ -60,11 +60,10 @@ const StyledBottomBar = styled.div`
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 1.4rem 2.4rem;
+	padding: 1.4rem 1.6rem;
 	align-items: center;
-	display: grid;
-	grid-column-gap: 1.6rem;
-	grid-template-columns: 1fr 1fr;
+	display: flex;
+	gap: 1.6rem;
 	justify-content: space-between;
 
 	&.bottom-bar-show {
@@ -122,6 +121,8 @@ const BottomBarElements = ({
 	onNextClickHandler = () => {},
 	subtitleTextOverride = null,
 	containerClassName = '',
+	defaultName,
+	showDateOnly,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -260,6 +261,13 @@ const BottomBarElements = ({
 				selectedTourId,
 			});
 		}
+		if (showDateOnly) {
+			const localDateTime = localDateTimeToDayJSDate(
+				selectedDate,
+				selectedTime || '',
+			);
+			return localDateTime.format('ddd, MMM D');
+		}
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
 		}
@@ -269,7 +277,7 @@ const BottomBarElements = ({
 		if (!isFlexStart) {
 			const localDateTime = localDateTimeToDayJSDate(
 				selectedDate,
-				`${selectedTime || ''}`,
+				selectedTime || '',
 			);
 			const formatString = hasSingleVariant ? 'LT' : 'ddd, MMM D, LT';
 			return localDateTime.format(formatString);
@@ -289,6 +297,7 @@ const BottomBarElements = ({
 	 */
 	const getTitleText = () => {
 		const { selectedDate, selectedTourId } = booking;
+		if (defaultName) return defaultName;
 		if (!selectedTourId) {
 			return null;
 		}

@@ -40,6 +40,7 @@ import {
 	getDistinctTimes,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
+	getPriceTag,
 	getTour,
 	validatePaxSelections,
 } from 'Utils/pricingUtils';
@@ -51,6 +52,7 @@ import {
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
+import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCurrencyCodesList,
@@ -94,6 +96,7 @@ import {
 	QUERY_PARAM_WHITELIST,
 	RESERVATION_SESSION_STORAGE_KEY,
 	TIME,
+	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -622,7 +625,8 @@ export const hasSingleTimeSlot = (
 
 	return (
 		isNonEmptyObject(availableTimeSlots) &&
-		Object.keys(availableTimeSlots).length === 1
+		(Object.keys(availableTimeSlots).length === 1 ||
+			availableTimeSlots.length === 1)
 	);
 };
 
@@ -1065,8 +1069,7 @@ export const hasValidTourUnderTime = (pricing, date, time, tour) => {
 
 export const hasValidTour = (pricing: any, date: any, tour: any) => {
 	const tourId = Number(tour);
-	// @ts-expect-error TS(2554): Expected 2 arguments, but got 4.
-	const variantList = getVariantList(pricing, date, false, true);
+	const variantList = getVariantList(pricing, date);
 	return !!variantList.find(
 		({ id: validTourId, isAvailable }) =>
 			tourId === Number(validTourId) && isAvailable,
@@ -2094,6 +2097,426 @@ export const areAllBroadwaySectionsSoldOut = ({
 	);
 };
 
+export const getClosestDatesAvailable = ({
+	tourId,
+	inventoryData,
+	selectedDate,
+}: {
+	tourId: number;
+	inventoryData: any;
+	selectedDate: string;
+}) => {
+	const { sortedInventoryDates, inventoryMap } = inventoryData;
+	let nextAvailableDates: any[] = [],
+		prevAvailableDates: any[] = [];
+
+	sortedInventoryDates.forEach((date: any) => {
+		const isAvailable =
+			inventoryMap?.[date]?.availableTourIds?.includes(tourId);
+
+		if (!isAvailable) return;
+
+		if (date >= selectedDate && inventoryMap?.[date]) {
+			nextAvailableDates.push(date);
+		} else {
+			prevAvailableDates.unshift(date); //Check for previous available inventory in case no next available inventory is present
+		}
+	});
+
+	let isFutureDate = !!nextAvailableDates.length;
+	const [nextAvailableDate] = nextAvailableDates;
+	const [prevAvailableDate] = prevAvailableDates;
+	let closestAvailableDate = isFutureDate
+		? nextAvailableDate
+		: prevAvailableDate;
+
+	if (nextAvailableDates.length && prevAvailableDates.length) {
+		const selectedDateInMs = new Date(selectedDate).getTime();
+		const nextAvailableDateInMs = new Date(nextAvailableDate).getTime();
+		const prevAvailableDateInMs = new Date(prevAvailableDate).getTime();
+		const selectedToPrevDelta = Math.abs(
+			selectedDateInMs - prevAvailableDateInMs,
+		);
+		const selectedToNextDelta = Math.abs(
+			selectedDateInMs - nextAvailableDateInMs,
+		);
+
+		if (selectedToPrevDelta > selectedToNextDelta) {
+			isFutureDate = true;
+			closestAvailableDate = nextAvailableDate;
+		} else {
+			isFutureDate = false;
+			closestAvailableDate = prevAvailableDate;
+		}
+	}
+
+	return {
+		closestAvailableDate,
+		isFutureDate,
+	};
+};
+
+export const getClosestAvailableInventory = ({
+	closestAvailableDate,
+	tourId,
+	pricing,
+}: {
+	closestAvailableDate: any;
+	tourId: any;
+	pricing: any;
+}) => {
+	const { inventoryMap } = pricing;
+	return inventoryMap?.[closestAvailableDate]?.[tourId]?.[0];
+};
+
+const getClosestAvailableInfo = ({
+	tourId,
+	pricing,
+	inventoryData,
+	selectedDate,
+}: {
+	tourId: any;
+	pricing: any;
+	inventoryData: any;
+	selectedDate: string;
+}) => {
+	const { closestAvailableDate, isFutureDate } = getClosestDatesAvailable({
+		tourId: Number(tourId),
+		inventoryData,
+		selectedDate,
+	});
+	if (closestAvailableDate) {
+		return {
+			closestAvailableDate: dayjs(
+				localDateToJsDate(closestAvailableDate),
+			).format('Do MMM'),
+			closestAvailableInventory: getClosestAvailableInventory({
+				closestAvailableDate,
+				tourId,
+				pricing,
+			}),
+			closestAvailableStrDate: closestAvailableDate,
+			isFutureDate,
+		};
+	}
+	return null;
+};
+
+const getAdditionalProperty = (tour: any, type: string) => {
+	switch (type) {
+		case TOUR_PROPERTIES.LANG:
+			return getGuidedTourLanguageCode(tour);
+	}
+	return null;
+};
+
+export const getGuidedTourLanguageCode = (tour: any) => {
+	return tour?.additionalProperties?.find(
+		(property: Record<string, string>) =>
+			property.type === TOUR_PROPERTIES.LANG,
+	)?.value;
+};
+
+export const getLanguageVsTourIdMapping = (pricing: any) => {
+	const langVsTourIdMapping: Record<string, number[]> = {};
+	Object.entries(generateTourIdPropertiesMap(pricing?.tours)).forEach(
+		([tourId, obj]: any) => {
+			const lang = getGuidedTourLanguageCode({
+				additionalProperties: obj,
+			});
+			if (langVsTourIdMapping[lang])
+				langVsTourIdMapping[lang].push(tourId);
+			else langVsTourIdMapping[lang] = [tourId];
+		},
+	);
+	return langVsTourIdMapping;
+};
+
+export const getPropertyVsTourIdMapping = ({
+	pricing,
+	type,
+}: {
+	pricing: any;
+	type: string;
+}): Record<string, number[]> => {
+	switch (type) {
+		case TOUR_PROPERTIES.LANG:
+			return getLanguageVsTourIdMapping(pricing);
+	}
+	return {};
+};
+
+export const getFilteredVariantList = ({
+	pricing,
+	selectedDate,
+	inventoryData,
+	filterAdditionalProperty,
+}: {
+	pricing: any;
+	selectedDate: any;
+	inventoryData: any;
+	filterAdditionalProperty?: string;
+}) => {
+	const { inventoryMap, tourMap } = pricing;
+	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
+	const availableVariants: any[] = [];
+	let unavailableVariants: any[] = [];
+	const additionalProperties: string[] = [];
+	const propertyVsTourIdMapping = getPropertyVsTourIdMapping({
+		pricing,
+		type: TOUR_PROPERTIES.LANG,
+	});
+	if (selectedDate) {
+		const inventoryByDate = inventoryMap?.[selectedDate];
+		Object.keys(inventoryByDate || {}).forEach(tourIdStr => {
+			const tourId = String(tourIdStr);
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
+			const additionalProperty: string = getAdditionalProperty(
+				tour,
+				TOUR_PROPERTIES.LANG,
+			);
+			if (filterAdditionalProperty && !additionalProperty) return;
+			const inv = filterAdditionalProperty
+				? propertyVsTourIdMapping[additionalProperty].flatMap(
+						(tourId: number) => inventoryByDate[tourId],
+				  )
+				: inventoryByDate[tourId];
+			const priceOf = (inventory: any) => {
+				if (!inventory?.priceProfile) return Number.MAX_SAFE_INTEGER;
+				return getListingPriceFromPriceProfile(inventory?.priceProfile);
+			};
+			let minPriceInv = inv.reduce((current: any, prev: any) => {
+				return priceOf(current) < priceOf(prev) ? current : prev;
+			}, {});
+
+			const hasOtherPrices = inv.some(
+				(thisInv: any) => priceOf(thisInv) !== priceOf(minPriceInv),
+			);
+			const firstSlot = inv?.[0];
+
+			availableVariants.push({
+				tourId,
+				variantId,
+				isAvailable: true,
+				closestAvailable: null,
+				tour,
+				inventory: minPriceInv,
+				scheduleInventory: firstSlot,
+				hasOtherPrices,
+				hasDuplicateProperty:
+					additionalProperties.includes(additionalProperty),
+			});
+			if (
+				filterAdditionalProperty &&
+				!additionalProperties.includes(additionalProperty)
+			) {
+				additionalProperties.push(additionalProperty);
+			}
+		});
+
+		const availableTourKeys = availableVariants.map(
+			variant => variant.tourId,
+		);
+		const unavailableTourKeys = allKeys
+			.filter(x => {
+				let isTourValid = !availableTourKeys.includes(x);
+				if (isTourValid && filterAdditionalProperty) {
+					const tourLang = getAdditionalProperty(
+						tourMap[x][0],
+						TOUR_PROPERTIES.LANG,
+					);
+					isTourValid =
+						isTourValid &&
+						tourLang &&
+						!additionalProperties.includes(tourLang);
+					if (!additionalProperties.includes(tourLang))
+						additionalProperties.push(tourLang);
+				}
+				return isTourValid;
+			})
+			.sort((a: any, b: any) => Number(a.tourId) - Number(b.tourId));
+
+		unavailableVariants = unavailableTourKeys.map(tourId => {
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
+			const closestInfo = getClosestAvailableInfo({
+				tourId,
+				inventoryData,
+				selectedDate,
+				pricing,
+			});
+
+			return {
+				tourId,
+				variantId,
+				closestAvailable: closestInfo,
+				tour,
+				inventory: closestInfo
+					? closestInfo.closestAvailableInventory
+					: null,
+				scheduleInventory: closestInfo
+					? closestInfo.closestAvailableInventory
+					: null,
+				offer: false,
+			};
+		});
+	} else {
+		return null;
+	}
+	return availableVariants.concat(unavailableVariants);
+};
+
+export const getVariantOrdering = ({
+	variantList,
+	pricing,
+	lang,
+	selectedDate,
+	sortByLanguage = true,
+}: {
+	variantList: any;
+	pricing: any;
+	lang?: string;
+	selectedDate: string;
+	sortByLanguage?: boolean;
+}) => {
+	const { currency } = pricing;
+
+	/* Sorting logic:
+		1. Sort by Price (if unavailable sort by next available price)
+		2. If next available not present, keep at last
+	*/
+	const variantSortingLogic = (a: any, b: any) => {
+		const sortByProximity = (a: any, b: any) => {
+			if (!a.closestAvailable && !b.closestAvailable) {
+				return 0;
+			} else if (!a.closestAvailable && b.closestAvailable) {
+				return 1;
+			} else if (a.closestAvailable && !b.closestAvailable) {
+				return -1;
+			} else {
+				const aDate = localDateToJsDate(
+					a.closestAvailable.closestAvailableStrDate,
+				);
+				const bDate = localDateToJsDate(
+					b.closestAvailable.closestAvailableStrDate,
+				);
+				const currentDate = localDateToJsDate(selectedDate);
+				const aDifference = Math.abs(
+					aDate.getTime() - currentDate.getTime(),
+				);
+				const bDifference = Math.abs(
+					bDate.getTime() - currentDate.getTime(),
+				);
+
+				return aDifference - bDifference;
+			}
+		};
+
+		const sortByTourLanguage = () => {
+			const tourALang = getAdditionalProperty(
+				a.tour,
+				TOUR_PROPERTIES.LANG,
+			)?.toLowerCase();
+			const tourBLang = getAdditionalProperty(
+				b.tour,
+				TOUR_PROPERTIES.LANG,
+			)?.toLowerCase();
+			const currLang = lang?.toLowerCase();
+
+			if (lang && tourALang && tourBLang) {
+				if (tourALang === currLang && tourBLang !== currLang) {
+					return -1;
+				} else if (tourBLang === currLang && tourALang !== currLang) {
+					return 1;
+				}
+			}
+			return null;
+		};
+		const tourLanguageSort = sortByTourLanguage();
+		if (sortByLanguage && tourLanguageSort) return tourLanguageSort;
+		if (a.isAvailable && !b.isAvailable) {
+			return -1;
+		} else if (!a.isAvailable && b.isAvailable) {
+			return 1;
+		} else if (a.isAvailable && b.isAvailable) {
+			if (a.offer && !b.offer) {
+				return -1; // a < b
+			} else if (!a.offer && b.offer) {
+				return 1; // a > b
+			} else if ((a.offer && b.offer) || (!a.offer && !b.offer)) {
+				const { price: priceOfA }: any = getPriceTag(
+					a.inventory,
+					currency,
+				);
+				const { price: priceOfB }: any = getPriceTag(
+					b.inventory,
+					currency,
+				);
+				// if same price then sort according to start time
+				if (priceOfA === priceOfB) {
+					const aStartTime = a.scheduleInventory?.startTime;
+					const bStartTime = b.scheduleInventory?.startTime;
+
+					if (aStartTime < bStartTime) {
+						return -1;
+					}
+
+					return 1;
+				}
+
+				return priceOfA - priceOfB;
+			}
+		} else {
+			if (!a.closestAvailable && !!b.closestAvailable) {
+				return 1;
+			} else if (!!a.closestAvailable && !b.closestAvailable) {
+				return -1;
+			} else {
+				const proximityComparison = sortByProximity(a, b);
+
+				if (proximityComparison !== 0) {
+					return proximityComparison;
+				} else {
+					const { price: priceOfA = 0 }: any =
+						getPriceTag(a.inventory, currency) ?? {};
+					const { price: priceOfB = 0 }: any =
+						getPriceTag(b.inventory, currency) ?? {};
+
+					return priceOfA - priceOfB;
+				}
+			}
+		}
+		// both inventory unavailable case, assume equal, no sorting logic
+		return 0;
+	};
+	return variantList.sort(variantSortingLogic);
+};
+
+export const getLanguageToursFiltered = ({
+	tourList,
+	languageSelected,
+}: {
+	tourList: any;
+	languageSelected?: string;
+}) => {
+	return tourList.filter((tour: any) => {
+		const tourLanguage = getGuidedTourLanguageCode(tour.tour);
+		if (!tourLanguage) return true;
+		if (languageSelected === undefined) return true;
+		return tourLanguage === languageSelected;
+	});
+};
+
+export const checkNonLanguageToursExist = (pricing: any) => {
+	const { tourIds } = pricing;
+	const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+	const tourIdsWithLanguage = Object.values(languageVsTourIdMapping).flatMap(
+		(tourIds: number[]) => tourIds,
+	);
+	return tourIds?.length !== tourIdsWithLanguage.length;
+};
+
 /**
  * Cleans up the variant information by removing empty lines and adding HTML tags if necessary.
  *
@@ -2113,7 +2536,6 @@ export const cleanupVariantInfo = (variantInfo: string) => {
 
 	return finalVariantInfo;
 };
-
 export const setNewUserFieldsToStore = ({
 	dispatch,
 	booking,

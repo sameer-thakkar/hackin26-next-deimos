@@ -30,7 +30,6 @@ import {
 import { strings } from 'Constants/strings';
 
 import {
-	EAdditionalVoucherFields,
 	ETourType,
 	TicketRedemptionMethods,
 	TicketVisibilityOverride,
@@ -77,6 +76,7 @@ const VoucherBody = ({
 			meetingPointAddress,
 			meetingPointLongitude,
 			meetingPointLatitude,
+			tourProperties,
 		},
 		tourDuration,
 		tourStartTime,
@@ -295,6 +295,7 @@ const VoucherBody = ({
 					meetingPointAddress={meetingPointAddress}
 					meetingPointLongitude={meetingPointLongitude}
 					meetingPointLatitude={meetingPointLatitude}
+					guidedTourLanguageCode={tourProperties?.LANGUAGE_CODE}
 					inventoryType={tourInventoryType}
 					tourDuration={
 						tourDuration && isDurationFixed

@@ -1564,6 +1564,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	AVAILABLE_ONLY_ON_DATE:
 		'Dieses Erlebnis ist nur an diesem Datum verfügbar.',
 	AVAILABLE_ONLY_ON_TIME: 'Dieses Erlebnis ist nur zu dieser Zeit verfügbar.',
+	AVAILABLE_ONLY_IN_LANGUAGE:
+		'Diese geführte Tour ist nur in der folgenden Sprache verfügbar:',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Dieses Erlebnis ist nur an diesem Datum und zu dieser Zeit verfügbar.',
 	SHOW_TIMINGS: 'SHOWZEITEN',
@@ -1583,6 +1585,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	ITINERARY_ID: 'Reiseroutennummer',
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
 	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
+	SELECT_PREFERRED_LANGUAGE: 'Wählen Sie Ihre Sprache aus',
+	CHOOSE_LANGUAGE: 'Sprache wählen',
 	SINGLE_TIME: 'Uhrzeit',
 	SELECT_TIME: 'Wählen Sie Ihre gewünschte Uhrzeit',
 	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',
@@ -2167,6 +2171,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Es ist nur ein Ziel verfügbar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Es ist nur ein Flughafen verfügbar',
 	},
+	PAYABLE_PER_PERSON: 'Preis pro Person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Kommende Reiseziele',
 };

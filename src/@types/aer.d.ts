@@ -35,7 +35,8 @@ declare module '@headout/aer/src/atoms/DropdownList' {
 }
 
 declare module '@headout/aer/src/atoms/Button' {
-	export default React.Component;
+	type ButtonPropsType = import('./declarationTypes').ButtonPropsType;
+	export default React.Component<ButtonPropsType>;
 }
 
 declare module '@headout/aer/src/layout/Container' {

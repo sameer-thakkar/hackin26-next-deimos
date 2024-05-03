@@ -162,7 +162,7 @@ const VariantCard = ({
 	selectedDate,
 	setClosestAvailableDate,
 	closestAvailable,
-	handleClosestAvailableClick,
+	onClosestAvailableClick,
 	tour,
 	isAvailable,
 	inventory,
@@ -307,9 +307,9 @@ const VariantCard = ({
 			tourGroupId: id,
 		});
 
-		handleClosestAvailableClick({
-			tourId,
-			closestDate: closestAvailableStrDate,
+		onClosestAvailableClick({
+			dateSelected: closestAvailableStrDate,
+			prevDate: closestAvailableStrDate,
 		});
 
 		if (selectedDate !== closestAvailableStrDate) {
