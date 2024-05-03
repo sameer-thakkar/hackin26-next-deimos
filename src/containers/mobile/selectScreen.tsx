@@ -239,7 +239,6 @@ class SelectScreen extends React.Component<
 			PAGE_TYPE.BOOKING,
 			livePricingSupported,
 		);
-		this.setGuidedTourLangFilterExperimentVariant();
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -287,7 +286,6 @@ class SelectScreen extends React.Component<
 				});
 			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		}
-		this.setGuidedTourLangFilterExperimentVariant();
 		if (!(this.state as any).isPageLoadTracked)
 			this.setState(
 				{
@@ -327,28 +325,6 @@ class SelectScreen extends React.Component<
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
-	};
-
-	setGuidedTourLangFilterExperimentVariant = () => {
-		const { showLangFiltersExperiment } = this.props;
-		const { isExperimentTracked } = this.state;
-		const isGuidedTour = Object.keys(
-			generatePotentialPropertyValuesMap(this.props.pricing.tours),
-		).includes(TOUR_PROPERTIES.LANG);
-		if (
-			!isExperimentTracked &&
-			isGuidedTour &&
-			showLangFiltersExperiment !== null
-		) {
-			this.setState({ isExperimentTracked: true });
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				'Experiment Name': EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
-				'Experiment Variant': showLangFiltersExperiment
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-		}
 	};
 
 	onCalendarClose = () => {

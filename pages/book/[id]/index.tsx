@@ -119,7 +119,6 @@ import {
 	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
-	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -368,19 +367,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			  ) === VARIANTS.SHOW_REVAMP_SELECT_PAGE
 			: false;
 
-	const showLangFiltersExperiment = query?.experimentOverride
-		? query?.experimentOverride === VARIANTS.TREATMENT
-		: hsid && hsid !== HSID_DEFAULT_VALUE
-		? getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
-				hsid,
-				true,
-		  ) === VARIANTS.TREATMENT
-		: null;
-
 	const experimentVariants = {
 		showRevampExperiment,
-		showLangFiltersExperiment,
+		showLangFiltersExperiment: true,
 	};
 
 	let pricing: any, product: any, isBroadwayProduct: any;

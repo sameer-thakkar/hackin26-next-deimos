@@ -46,6 +46,7 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
+import { COLORS } from '@headout/fresh-aer';
 
 export const BookingItineraryCard = ({
 	id,
@@ -114,7 +115,7 @@ export const BookingItineraryCard = ({
 			<ItineraryCardBody>
 				<ItineraryDetail>
 					<ItineraryDetailWrapper>
-						<CalendarIcon />
+						<CalendarIcon color={COLORS.GRAY.G2} />
 						<div className='details'>{dateString}</div>
 					</ItineraryDetailWrapper>
 

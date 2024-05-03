@@ -88,7 +88,6 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getSelectedTourId,
 } from 'Utils/stateUtils';
 import { getVariantList } from 'Utils/tourUtils';
@@ -118,7 +117,7 @@ import {
 	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -317,7 +316,6 @@ const SelectScreen = ({
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		useState(false);
 	const [pageLoadTracked, setPageLoaded] = useState(false);
-	const [isExperimentTracked, setExperimentTracked] = useState(false);
 	const [dateUpdated, setDateUpdated] = useState(false);
 	const [showGuidedTourPopup, setShowGuidedTourPopup] = useState(
 		wasGuidedTourPopupOpen,
@@ -375,22 +373,6 @@ const SelectScreen = ({
 	useEffect(() => {
 		if (isLtt) changeBookingDate({ id, date: null });
 	}, []);
-
-	useEffect(() => {
-		const isGuidedTour = Object.keys(
-			generatePotentialPropertyValuesMap(pricing.tours),
-		)?.includes(TOUR_PROPERTIES.LANG);
-		if (!isExperimentTracked && isGuidedTour && showLangFiltersExperiment!==null) {
-			setExperimentTracked(true);
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				'Experiment Name': EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
-				'Experiment Variant': showLangFiltersExperiment
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-		}
-	}, [isExperimentTracked, showLangFiltersExperiment]);
 
 	useEffect(() => {
 		if (!showGuidedTourPopup || isGuidedTourDetailsFetching || !id) return;
