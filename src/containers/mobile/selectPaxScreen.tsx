@@ -91,6 +91,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
+	PAX_TYPES,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
@@ -160,9 +161,12 @@ const PaxSelectionWrapper = styled.div<{
 		`};
 `;
 
-const PaxSelectionHeading = styled.h3`
+const PaxSelectionHeading = styled.h3<{
+	$isExperimentalSelectScreen?: boolean;
+}>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	margin-bottom: 2rem;
+	margin-bottom: ${({ $isExperimentalSelectScreen }) =>
+		$isExperimentalSelectScreen ? '1.6rem' : '2rem'};
 `;
 
 const RemainingPaxCount = styled.div`
@@ -284,6 +288,7 @@ type selectPaxScreenProps = {
 	cookies: { [key: string]: string };
 	onFetchCheckoutMetadata: (...args: any[]) => any;
 	showInFullPage?: boolean;
+	disableBottomBar?: boolean;
 	sandboxId: string;
 	selectedSharedAirportTransferTier: string;
 };
@@ -300,6 +305,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			onFetchBreakup,
 			onFetchCheckoutMetadata,
 			params: { lang },
+			profileType,
 		} = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
@@ -316,8 +322,16 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			pricing,
 		});
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
-		if (validateAllSelections({ booking, pricing }))
-			onFetchBreakup({ id, booking, pricing, applyingPromo: false });
+
+		if (validateAllSelections({ booking, pricing })) {
+			if (
+				(booking?.selectionMap &&
+					Object?.keys(booking?.selectionMap)?.length) ||
+				booking?.groupSize
+			) {
+				onFetchBreakup({ id, booking, pricing, applyingPromo: false });
+			}
+		}
 	}
 
 	componentDidUpdate(prevProps: selectPaxScreenProps) {
@@ -519,8 +533,14 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				</Conditional>
 
 				<Conditional if={isInFullPage}>
-					<PaxSelectionHeading>
-						{strings.CP_SELECT_NUMBER_OF_TIX}
+					<PaxSelectionHeading
+						$isExperimentalSelectScreen={
+							booking?.isExperimentalFlow
+						}
+					>
+						{booking?.isExperimentalFlow
+							? strings.NEW_SELECT_PAGE.SELECT_PAX
+							: strings.CP_SELECT_NUMBER_OF_TIX}
 					</PaxSelectionHeading>
 				</Conditional>
 
@@ -539,6 +559,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					<BookPageBanner
 						markdown={paxSelectionInfo}
 						showHeading={false}
+						isExperimentalSelectPage={booking?.isExperimentalFlow}
 					/>
 				</Conditional>
 
@@ -594,6 +615,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			checkoutMetadata,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
+			disableBottomBar,
 			product,
 			sandboxId,
 			pricing,
@@ -697,26 +719,27 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						{this.renderContents()}
 					</SlideUpPopup>
 				)}
-
-				<BottomBar
-					id={id}
-					show={!!selectedTourId}
-					nextRoute={checkoutRoute}
-					nextUrl={checkoutUrl}
-					replaceUrl={true}
-					instantCheckout={instantCheckout}
-					error={paxError}
-					drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
-					deactivateNextButton={
-						getCustomerCount({ selectionMap, groupSize }) < 1
-					}
-					isOpenDated={isOpenDated}
-					selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
-					comboUpsellRoute={comboUpsellRoute}
-					comboUpsellUrl={comboUpsellUrl}
-					tourId={selectedTourId}
-					isPaxStage
-				/>
+				<Conditional if={!disableBottomBar}>
+					<BottomBar
+						id={id}
+						show={!!selectedTourId}
+						nextRoute={checkoutRoute}
+						nextUrl={checkoutUrl}
+						replaceUrl={true}
+						instantCheckout={instantCheckout}
+						error={paxError}
+						drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
+						deactivateNextButton={
+							getCustomerCount({ selectionMap, groupSize }) < 1
+						}
+						isOpenDated={isOpenDated}
+						selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
+						comboUpsellRoute={comboUpsellRoute}
+						comboUpsellUrl={comboUpsellUrl}
+						tourId={selectedTourId}
+						isPaxStage
+					/>
+				</Conditional>
 			</PaxSelectionWrapper>
 		);
 	}

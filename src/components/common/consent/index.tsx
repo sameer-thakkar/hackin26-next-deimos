@@ -9,7 +9,6 @@ import { strings } from '@headout/aqua';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
-import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
 
@@ -223,7 +222,10 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 	}
 
 	return (
-		<ConsentFixedWrapper $isHidden={!isVisible}>
+		<ConsentFixedWrapper
+			// TODO: remove this before pushing to prod
+			$isHidden={!isVisible}
+		>
 			<ConsentContainer key={'cookie-banner'}>
 				<TextContainer>
 					<div>{strings.COOKIE_CONSENT.BASIC_DESCRIPTION}</div>

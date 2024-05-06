@@ -117,19 +117,23 @@ const BookingPriceBreakup = (props: any) => {
 				</BreakupRow>
 			) : null}
 			<Separator noMargin />
-			<TotalPayableWrapper>
-				<div className='payable-title'>{strings.CP_TOTAL_PAYABLE}</div>
-				<div className='payable-value'>{priceAsString}</div>
+			<Conditional if={!booking?.isExperimentalFlow}>
+				<TotalPayableWrapper>
+					<div className='payable-title'>
+						{strings.CP_TOTAL_PAYABLE}
+					</div>
+					<div className='payable-value'>{priceAsString}</div>
 
-				<Conditional if={isStickyVariant && priceSavedAmount > 0}>
-					<SavedBooster>
-						<SavedMoneySvg className='saved-money' />
-						<LSpan className='block'>
-							{strings.YOU_SAVED} {priceSavedAsString}
-						</LSpan>
-					</SavedBooster>
-				</Conditional>
-			</TotalPayableWrapper>
+					<Conditional if={isStickyVariant && priceSavedAmount > 0}>
+						<SavedBooster>
+							<SavedMoneySvg className='saved-money' />
+							<LSpan className='block'>
+								{strings.YOU_SAVED} {priceSavedAsString}
+							</LSpan>
+						</SavedBooster>
+					</Conditional>
+				</TotalPayableWrapper>
+			</Conditional>
 		</Fragment>
 	);
 };

@@ -2177,4 +2177,18 @@ export const IT = {
 	PAYABLE_PER_PERSON: 'Prezzo a persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',
+
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Le tue opzioni',
+		READ_MORE: 'Più dettagli',
+		READ_LESS: 'Meno dettagli',
+		STAY_INFORMED: 'Da sapere',
+		SINGLE_TIME: 'Una sola fascia oraria disponibile',
+		VISIT_ANYTIME: 'Visita quando vuoi',
+		UNAVAILABLE_DATE: 'Questa data non è disponibile',
+		SELECT_PAX: 'Selezionare gli ospiti',
+		GUEST: 'ospite',
+		GUESTS: 'ospiti',
+	},
 };

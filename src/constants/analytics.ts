@@ -8,6 +8,7 @@ export const ANALYTICS_PROPERTIES = {
 	MONTHS_SHOWN: 'Months Shown',
 	MONTH: 'Month',
 	EXPERIENCE_TIME: 'Experience Time',
+	EXPERIENCE_DATE: 'Experience Date',
 	RANKING: 'Ranking',
 	SEAT: {
 		NUMBER: 'Seat Number',
@@ -165,6 +166,7 @@ export const ANALYTICS_PROPERTIES = {
 	CLICK_COUNT: 'Click Count',
 	CARD_TYPE: 'Card Type',
 	EXPANSION_TYPE: 'Expansion Type',
+	DATE_RANGE_SELECTED: 'Date Range Selected',
 	DRAWER_TYPE: 'Drawer Type',
 };
 
@@ -350,6 +352,8 @@ export const SELECT_PAGE = {
 	EXPERIMENT_VIEWED: 'Experiment Viewed',
 	RATING_WIDGET_CLICKED: 'Ratings Widget Clicked',
 	SELECT_PAGE_CTA_CLICKED: 'Select Page CTA Clicked',
+	DATE_FILTER_APPLIED: 'Date Filter Applied',
+	DRAWER_TYPE: 'Drawer Type',
 };
 
 //section names

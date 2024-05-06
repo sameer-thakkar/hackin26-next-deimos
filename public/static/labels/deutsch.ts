@@ -2174,4 +2174,18 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PAYABLE_PER_PERSON: 'Preis pro Person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Kommende Reiseziele',
+
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Ihre Optionen',
+		READ_MORE: 'Mehr anzeigen',
+		READ_LESS: 'Weniger anzeigen',
+		STAY_INFORMED: 'Gut zu wissen',
+		SINGLE_TIME: 'Nur ein Zeitfenster verfügbar',
+		VISIT_ANYTIME: 'Besuch jederzeit möglich',
+		UNAVAILABLE_DATE: 'Dieser Termin ist nicht verfügbar',
+		SELECT_PAX: 'Wählen Sie Gäste',
+		GUEST: 'Gast',
+		GUESTS: 'Gäste',
+	},
 };

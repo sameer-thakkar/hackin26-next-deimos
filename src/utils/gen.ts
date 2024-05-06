@@ -1,6 +1,6 @@
 import Router from 'next/router';
 
-import { format, localDateToJsDate } from 'Utils/dateUtils';
+import { format, getDateMonth, localDateToJsDate } from 'Utils/dateUtils';
 
 import {
 	BANNER_IMAGE_SIZE,
@@ -739,3 +739,21 @@ export const partialObjectEquals = <
 		return objectA[key] === objectB[key];
 	});
 };
+
+export const buildDateListEntry = (
+	date: string,
+	label: string | null = null,
+) => ({
+	label: label || getDateMonth(date),
+	value: date,
+});
+
+export function isElementInViewport(el: HTMLElement, offset = 0) {
+	const rect = el.getBoundingClientRect();
+	return (
+		rect.top >= offset &&
+		rect.bottom <=
+			(window.innerHeight - offset ||
+				document.documentElement.clientHeight - offset)
+	);
+}

@@ -158,14 +158,21 @@ type ToastState = any;
 /* React Notification Component */
 /* eslint-disable react/no-multi-comp */
 class Toast extends React.Component<ToastProps, ToastState> {
-	state = { className: '', text: '', type: '', isMembershipToast: false };
+	state = {
+		className: '',
+		text: '',
+		type: '',
+		isMembershipToast: false,
+		showErrorIcon: false,
+	};
 	displayToast = (
 		text: string,
 		type: 'error' | 'warning' | 'info',
 		timeout = defaultTimeout,
 		isMembershipToast = false,
+		showErrorIcon = false,
 	) => {
-		this.setState({ text, type, isMembershipToast });
+		this.setState({ text, type, isMembershipToast, showErrorIcon });
 		setTimeout(this.show, 100); // wait 100ms after the component is called to animate toast.
 		setTimeout(this.hide, timeout);
 	};
@@ -179,7 +186,8 @@ class Toast extends React.Component<ToastProps, ToastState> {
 	};
 
 	render() {
-		const { text, type, className, isMembershipToast } = this.state;
+		const { text, type, className, isMembershipToast, showErrorIcon } =
+			this.state;
 		return (
 			<ToastNotification
 				isMembershipToast
@@ -217,9 +225,10 @@ class Toast extends React.Component<ToastProps, ToastState> {
 					</>
 				) : (
 					<>
-						{type === 'error' && PlatformUtils.isDesktop() && (
-							<WarningSvg className='warning-icon' />
-						)}
+						{type === 'error' &&
+							(PlatformUtils.isDesktop() || showErrorIcon) && (
+								<WarningSvg className='warning-icon' />
+							)}
 						{type === 'warning' && (
 							<InfoIcon className='warning-icon' />
 						)}
@@ -256,6 +265,7 @@ const show = (
 	timeout = defaultTimeout,
 	trackProps = {},
 	isMembershipToast = false,
+	showErrorIcon = false,
 ) => {
 	if (isServer()) return;
 	// Render Component with Props.
@@ -273,7 +283,13 @@ const show = (
 				...trackProps,
 			});
 		}
-		toast.displayToast(text, type, timeout, isMembershipToast);
+		toast.displayToast(
+			text,
+			type,
+			timeout,
+			isMembershipToast,
+			showErrorIcon,
+		);
 	}
 };
 

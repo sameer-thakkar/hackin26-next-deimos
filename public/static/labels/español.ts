@@ -2212,4 +2212,18 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PAYABLE_PER_PERSON: 'Precio por persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Próximos destinos',
+
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Opciones',
+		READ_MORE: 'Ver más',
+		READ_LESS: 'Ver menos',
+		STAY_INFORMED: 'Ten en cuenta',
+		SINGLE_TIME: 'Solo hay una franja horaria disponible',
+		VISIT_ANYTIME: 'Visita posible a cualquier hora',
+		UNAVAILABLE_DATE: 'Fecha no disponibl',
+		SELECT_PAX: 'Seleccionar invitados',
+		GUEST: 'invitado',
+		GUESTS: 'invitados',
+	},
 };

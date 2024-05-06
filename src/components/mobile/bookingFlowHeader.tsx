@@ -16,7 +16,6 @@ import { trackEvent } from 'Utils/analytics';
 import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { getApiString } from 'Utils/urlUtils';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -81,26 +80,25 @@ type BookingFlowHeaderProps = {
 	router?: any;
 	isTransparent?: boolean;
 	showDateTime?: boolean;
+	isExperimentalSelectPage?: boolean;
 };
 
 const BookingFlowHeader = ({
 	stage,
 	showHelpLink,
 	product,
-	router,
 	title,
 	isTransparent = false,
 	showDateTime,
+	isExperimentalSelectPage,
 }: BookingFlowHeaderProps) => {
-	const {
-		query: { lang = 'en' },
-	} = router;
-	const { urlSlugs } = product;
-
 	const getTitle = () =>
 		stage === BOOKING_FLOW_STAGE.CHECKOUT
 			? strings.CPCB_CONFIRM_N_PAY
+			: isExperimentalSelectPage
+			? strings.NEW_SELECT_PAGE.SELECT_OPTIONS
 			: truncateWithEllipsis({ text: title, limit: 25 });
+
 	return (
 		<HeaderWrapper $showDateTime={showDateTime}>
 			<HeaderContainer>

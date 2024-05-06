@@ -117,6 +117,7 @@ const Calendar = ({
 	comparisonTableProductInfo,
 	isSingleCalendar,
 	closeDateChangedBanner,
+	disableTourChange,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -221,7 +222,16 @@ const Calendar = ({
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
 			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
-			sendDateSelectedEvent(date, type, isMinPrice);
+			if (!booking?.isExperimentalFlow) {
+				sendDateSelectedEvent(date, type, isMinPrice);
+			} else {
+				trackEvent({
+					eventName: 'Experience Date Selected',
+					'Experience Date': date,
+					Discount: isMinPrice,
+				});
+			}
+
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
 			} else {
@@ -232,7 +242,8 @@ const Calendar = ({
 					hasMultipleAvailableVariants(product) &&
 					!isSeatmap &&
 					!isSvg &&
-					!isAltFlow
+					!isAltFlow &&
+					!disableTourChange
 				) {
 					onTourChange({ id, tourId: null, defaultSelection: true });
 					onVariantChange({
@@ -534,6 +545,13 @@ const Calendar = ({
 	};
 
 	useCaptureClickOutside({ current: node }, handleClose);
+
+	useEffect(() => {
+		trackEvent({
+			eventName: 'Select Page Drawer Open',
+			drawerType: 'Calendar',
+		});
+	}, []);
 
 	useEffect(() => {
 		const handleKeyPress = (event: KeyboardEvent) => {

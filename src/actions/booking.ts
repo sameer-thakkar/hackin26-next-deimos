@@ -48,13 +48,19 @@ export const setBookingVariantId = (
 };
 
 export const setBookingDate = (
-	{ id, date, isComparisonTable, defaultSelection }: any,
+	{
+		id,
+		date,
+		isComparisonTable,
+		defaultSelection,
+		isNonBookingFlow = true,
+	}: any,
 	changeQuery = true,
 ) => {
 	if (!defaultSelection) storeDateSelection(id, date);
 	if (changeQuery && date && !isComparisonTable) {
 		write('dateQuery', date);
-		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
+		changePageQuery({ [QUERY_PARAM.DATE]: date }, false, isNonBookingFlow);
 	}
 	return {
 		id: String(id),
@@ -494,4 +500,16 @@ export const setBookingUserFields = ({
 	pricing,
 	time,
 	type: ActionTypes.SET_BOOKING_USER_FIELDS,
+});
+
+export const setVariantFlow = ({
+	id,
+	isExperimentalFlow = false,
+}: {
+	id: string;
+	isExperimentalFlow?: boolean;
+}) => ({
+	id: String(id),
+	isExperimentalFlow,
+	type: ActionTypes.SET_VARIANT_FLOW,
 });

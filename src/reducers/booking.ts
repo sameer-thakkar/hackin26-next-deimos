@@ -1129,6 +1129,24 @@ export const bookings = (
 			};
 		}
 
+		case ActionTypes.SET_VARIANT_FLOW: {
+			const { id, isExperimentalFlow } = action;
+			let booking = state?.[id];
+
+			if (booking) {
+				booking = {
+					...booking,
+					isExperimentalFlow: isExperimentalFlow,
+				};
+			} else {
+				throw new Error('Booking object not set-');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		default:
 			return state;
 	}

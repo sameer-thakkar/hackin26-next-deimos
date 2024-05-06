@@ -4,7 +4,12 @@ import Image from '@headout/aer/src/atoms/Image';
 
 import { getImgixUrl } from 'Utils/imageUtils';
 
-export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
+export const Chevron = ({
+	orientation = 'down',
+	strokeColor = '#444',
+	height = '8',
+	width = '16',
+}) => {
 	let transform = '';
 	switch (orientation) {
 		case 'down':
@@ -25,8 +30,8 @@ export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 	return (
 		<svg
 			css={transform}
-			width='16'
-			height='8'
+			width={width}
+			height={height}
 			viewBox='0 0 16 8'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'

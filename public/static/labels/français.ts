@@ -2204,4 +2204,17 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PAYABLE_PER_PERSON: 'Prix par personne',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Prochaines destinations',
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Vos options',
+		READ_MORE: "Plus d'informations",
+		READ_LESS: "Moins d'informations",
+		STAY_INFORMED: 'Bon à savoir',
+		SINGLE_TIME: 'Un seul créneau horaire disponible',
+		VISIT_ANYTIME: 'Visitez à tout moment',
+		UNAVAILABLE_DATE: 'Cette date est indisponible',
+		SELECT_PAX: 'Sélectionner les invités',
+		GUEST: 'invité',
+		GUESTS: 'invités',
+	},
 };

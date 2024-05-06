@@ -201,3 +201,39 @@ export const smoothScrollToWithLinearEasing = (
 
 	requestAnimationFrame(animate);
 };
+
+export const moveContainer = (
+	parentContainer: HTMLElement | typeof window,
+	childElement: HTMLElement,
+	offset = 0,
+) => {
+	const childPositionRelativeToParent = childElement.offsetTop - offset;
+	parentContainer.scrollTo({
+		top: childPositionRelativeToParent,
+		behavior: 'smooth',
+	});
+};
+
+export const autoScrollToView = (
+	element: HTMLElement,
+	condition: boolean,
+	delay = 0,
+) => {
+	let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+	if (condition && element) {
+		timeoutId = setTimeout(() => {
+			element.scrollIntoView({
+				behavior: 'smooth',
+				block: 'center',
+			});
+			sessionStorage.removeItem('fromCheckout');
+		}, delay);
+	}
+
+	return () => {
+		if (timeoutId) {
+			clearTimeout(timeoutId);
+		}
+	};
+};

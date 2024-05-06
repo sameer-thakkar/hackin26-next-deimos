@@ -1879,3 +1879,21 @@ export function getBookingReserveSessionId(booking: any, id: string) {
 	return booking?.reserveSessions?.sessions?.[id][booking?.selectedVariantId]
 		?.reserveSessionId;
 }
+
+export const getTotalGuestCount = (booking: any) => {
+	if (booking.groupSize ?? booking.tourGroupSize) {
+		return booking.groupSize ?? booking.tourGroupSize;
+	}
+
+	if (booking.seatMapInfo) {
+		return booking.seatMapInfo.length;
+	}
+
+	const selectionMap: Record<string, number> =
+		booking.selectionMap || booking.tourSelectionMap;
+
+	return Object.values(selectionMap ?? {}).reduce(
+		(acc: number, selectionValue: number) => acc + selectionValue,
+		0,
+	);
+};

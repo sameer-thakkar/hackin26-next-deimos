@@ -20,6 +20,7 @@ import colors from 'Static/typography/colors';
 const CustomHeaderContainer = styled.div<{
 	$isTransparent: boolean;
 	$showDateTime?: boolean;
+	$isExperimentalFlow?: boolean;
 }>`
 	z-index: 103;
 	position: sticky;
@@ -29,8 +30,10 @@ const CustomHeaderContainer = styled.div<{
 	align-items: ${({ $showDateTime }) => !$showDateTime && 'center'};
 	justify-content: space-between;
 	height: ${({ $showDateTime }) => ($showDateTime ? '8rem' : '5.6rem')};
-	padding: ${({ $showDateTime }) =>
-		$showDateTime ? '1.6rem 2.4rem 1.2rem' : '0 2.4rem'};
+	padding: ${({ $showDateTime, $isExperimentalFlow }) =>
+		$showDateTime
+			? '1.6rem 2.4rem 1.2rem'
+			: `0 ${$isExperimentalFlow ? '1.6rem' : '2.4rem'}`};
 	background-color: ${({ $isTransparent }) =>
 		$isTransparent ? 'transparent' : 'rgb(255, 255, 255)'};
 
@@ -62,6 +65,7 @@ type Props = {
 	instantCheckout?: boolean;
 	isTransparent?: boolean;
 	showDateTime?: boolean;
+	isExperimentalFlow?: boolean;
 };
 
 type State = any;
@@ -169,6 +173,7 @@ class CustomHeader extends React.Component<Props, State> {
 			instantCheckout,
 			isTransparent = false,
 			showDateTime,
+			isExperimentalFlow,
 		} = this.props;
 		const { href, as } = experienceLink || {};
 
@@ -177,6 +182,7 @@ class CustomHeader extends React.Component<Props, State> {
 				$isTransparent={isTransparent}
 				$showDateTime={showDateTime}
 				className={`${className ? className.toString() : ''}`}
+				$isExperimentalFlow={isExperimentalFlow}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

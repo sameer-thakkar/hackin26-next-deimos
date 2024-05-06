@@ -292,16 +292,30 @@ class BookingFlowData extends React.Component<
 					? getAvailableToursCount(inventoryData, date)
 					: null;
 
-			trackDateSelected({
-				tgid: id,
-				isDefaultDate,
-				flowType,
-				leadingDays: computeDaysTillExperience(date, timeZone),
-				date,
-				tourId,
-				hasDiscount,
-				availableToursCount,
-			});
+			if (!booking?.isExperimentalFlow) {
+				trackDateSelected({
+					tgid: id,
+					isDefaultDate,
+					flowType,
+					leadingDays: computeDaysTillExperience(date, timeZone),
+					date,
+					tourId,
+					hasDiscount,
+					availableToursCount,
+				});
+			} else {
+				if (isDefaultDate) {
+					trackEvent({
+						eventName: 'Experience Date Auto Selected',
+						[ANALYTICS_PROPERTIES.EXPERIENCE_DATE]: date,
+						'Lead Time Days': computeDaysTillExperienceWithTime({
+							experienceDate: date,
+							experienceTime: time,
+							timeZone,
+						}),
+					});
+				}
+			}
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
 			const discount = getSelectedInventoryDiscount({
@@ -309,22 +323,36 @@ class BookingFlowData extends React.Component<
 				tourId,
 				date,
 			});
-			trackEvent({
-				eventName: 'Experience Time Selected',
-				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
-				[ANALYTICS_PROPERTIES.EXPERIENCE_TIME]: time,
-				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isDefaultTime
-					? 'Automatic'
-					: 'User',
-				leadingDays: computeDaysTillExperienceWithTime({
-					experienceDate: date,
-					experienceTime: time,
-					timeZone,
-				}),
-				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-			});
+			if (booking?.isExperimentalFlow) {
+				trackEvent({
+					eventName: isDefaultTime
+						? 'Experience Time Auto Selected'
+						: 'Experience Time Selected',
+					[ANALYTICS_PROPERTIES.EXPERIENCE_TIME]: time,
+					'Lead Time Days': computeDaysTillExperienceWithTime({
+						experienceDate: date,
+						experienceTime: time,
+						timeZone,
+					}),
+				});
+			} else {
+				trackEvent({
+					eventName: 'Experience Time Selected',
+					[ANALYTICS_PROPERTIES.TGID]: Number(id),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+					[ANALYTICS_PROPERTIES.EXPERIENCE_TIME]: time,
+					[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+					[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isDefaultTime
+						? 'Automatic'
+						: 'User',
+					leadingDays: computeDaysTillExperienceWithTime({
+						experienceDate: date,
+						experienceTime: time,
+						timeZone,
+					}),
+					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+				});
+			}
 		}
 		if (
 			(tourId && tourId !== prevTourId) ||
@@ -416,8 +444,9 @@ class BookingFlowData extends React.Component<
 			!stage ||
 			shouldHideHeader.includes(stage) ||
 			isHOHOPaxSelection
-		)
+		) {
 			return null;
+		}
 
 		return (
 			<CustomHeader
@@ -428,6 +457,7 @@ class BookingFlowData extends React.Component<
 				// @ts-expect-error TS(2769): No overload matches this call.
 				icon={<RightArrowSvg />}
 				showDateTime={showDateTime}
+				isExperimentalFlow={booking?.isExperimentalFlow}
 			>
 				<BookingFlowHeader
 					title={headerTitle}
@@ -436,6 +466,7 @@ class BookingFlowData extends React.Component<
 					host={host}
 					product={product}
 					showDateTime={showDateTime}
+					isExperimentalSelectPage={booking?.isExperimentalFlow}
 				/>
 			</CustomHeader>
 		);

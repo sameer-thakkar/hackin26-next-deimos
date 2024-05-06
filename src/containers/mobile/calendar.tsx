@@ -73,9 +73,9 @@ const CalendarWrapperContainer = styled.div<{
 
 		animation: ${({ animateOpening, animateClosing, close }) => {
 			if (close && animateClosing)
-				return `closeAnimation 250ms cubic-bezier(0.7,0,1,1) forwards`;
+				return `closeAnimation 350ms cubic-bezier(0.7, 0, 0.3, 1) forwards`;
 			if (animateOpening)
-				return `openAnimation 400ms cubic-bezier(0.7,0,0.3,1) forwards`;
+				return `openAnimation 350ms cubic-bezier(0.7, 0, 0.3, 1) forwards`;
 		}};
 		${({ isStaticPositioned, isLtt }) =>
 			!isStaticPositioned &&

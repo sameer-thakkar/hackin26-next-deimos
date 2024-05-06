@@ -2659,3 +2659,20 @@ export const TOUR_PROPERTIES = {
 export const GIF_LOADER_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoader.gif`;
 
 export const GIF_LOADER_WHITE_BG_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoaderWhiteBg.gif`;
+
+export const BOOKING_STAGES: {
+	PAX_SELECTION: string;
+	TIME_SELECTION: string;
+} = {
+	PAX_SELECTION: 'PAX_SELECTION',
+	TIME_SELECTION: 'TIME_SELECTION',
+};
+
+export const DISABLE_SELECT_EXPERIMENT_LIST = [
+	'6172',
+	'6173',
+	'7713',
+	'8908',
+	'15406',
+	'25518',
+];

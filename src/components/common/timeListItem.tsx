@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
@@ -14,6 +14,8 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { ClockMin } from 'Assets/svg/selectScreen';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { isElementInViewport } from 'Utils/gen';
+import { moveContainer } from 'Utils/scrollUtils';
 import { getProduct } from 'Utils/stateUtils';
 
 import {
@@ -34,6 +36,7 @@ import LSpan from './localizedTags/localizedSpan';
 const TimeListWrapper = styled.div<{
 	isSelectedOption?: boolean;
 	isActive?: boolean;
+	$isExperimentalCard?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -127,51 +130,52 @@ const TimeListWrapper = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		}
 	}
-	${({ isActive, isSelectedOption }) =>
+	${({ isActive, isSelectedOption, $isExperimentalCard }) =>
 		isActive && !isSelectedOption
 			? `
       background: ${colors.PURPS_LEVEL[10]};
       border-radius: .4rem;
       border-bottom-color: transparent;
+	  transition: all 200ms cubic-bezier(0.7, 0, 0.3, 1);
       &:not(.single-time-slot-mode) {
         .slot-info {
           .slot-info-text {
-            color: ${colors.PURPS};
+            color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
           }
         }
         .from-price-wrapper {
           .discount {
             background: ${colors.WHITE};
-            color: ${colors.PURPS};
+           color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
           }
         }
         .time-availability {
           .time {
-            color: ${colors.PURPS};
+           color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
           }
         }
     
         .from-price-wrapper {
           .right-content {
             .final-price {
-              color: ${colors.PURPS};
+              color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
             }
           }
         }
 				.time-slot-booster {
-					color: ${colors.PURPS};
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 				}
       }
       `
 			: ''};
 	&.hovered {
-		background: ${colors.GREY_DS.G8};
+		background: red;
 		border-radius: 0.4rem;
 	}
 	&:hover {
 		&:not(.single-time-slot-mode) {
-			${({ isActive }) =>
-				!isActive
+			${({ isActive, $isExperimentalCard }) =>
+				!isActive && !$isExperimentalCard
 					? `
           background: ${colors.GREY_DS.G8}; 
           border-radius: .4rem;
@@ -196,8 +200,10 @@ const TimeListWrapper = styled.div<{
 			grid-row-gap: 0.4rem;
 
 			.discount {
-				background: ${colors.SOOTHING_GREEN};
-				color: ${colors.GREEN_3};
+				background: ${$isExperimentalCard =>
+					$isExperimentalCard ? '#088943' : colors.SOOTHING_GREEN};
+				color: ${$isExperimentalCard =>
+					$isExperimentalCard ? colors.WHITE : colors.GREEN_3};
 				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 				padding: 0.2rem 0.4rem;
 				border-radius: 2px;
@@ -208,6 +214,8 @@ const TimeListWrapper = styled.div<{
 		.from-price-wrapper {
 			.final-price {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+				${$isExperimentalCard =>
+					$isExperimentalCard && `color: ${colors.GREY_DS.G2};`}
 			}
 
 			.original-price {
@@ -220,35 +228,35 @@ const TimeListWrapper = styled.div<{
 			width: auto;
 		}
 
-		${({ isActive }) =>
+		${({ isActive, $isExperimentalCard }) =>
 			isActive
 				? `
 			background: ${colors.PURPS_LEVEL[10]};
-			color: ${colors.PURPS};
+			color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 			border-color: transparent;
 			
 			.time-availability {
 				.time,
 				.single-time-slot {
-					color: ${colors.PURPS};
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 				}
 			}
 			
 			.from-price-wrapper {
 				.final-price,
 				.original-price {
-					color: ${colors.PURPS};
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 				}
 				.discount { 
 					background:${colors.SOFT_WHITE};
-					color: ${colors.PURPS};
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 				}
 			}
 			
 			&:not(.single-time-slot-mode) {
 				.slot-info {
 					.slot-info-text {
-						color: ${colors.PURPS};
+						color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
 					}
 				}
 			}
@@ -265,7 +273,7 @@ const TimeListWrapper = styled.div<{
 	}
 `;
 
-const TimeListStrip = styled.div`
+const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
@@ -273,7 +281,8 @@ const TimeListStrip = styled.div`
 	padding: 1.6rem 2rem;
 	border-radius: 1.2rem;
 	cursor: default;
-	background-color: ${colors.FADED_PALE};
+	background-color: ${({ $isExperimentalFlow }) =>
+		$isExperimentalFlow ? colors.PURPS_LEVEL[10] : colors.FADED_PALE};
 	div {
 		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -359,6 +368,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	isSelectedOption?: any;
 	tour?: any;
 	inventory?: any;
+	isExperimentalCard?: boolean;
 };
 
 const TimeListItem = ({
@@ -376,7 +386,35 @@ const TimeListItem = ({
 	isHovered = false,
 	tour,
 	inventory,
+	isExperimentalCard,
 }: Props) => {
+	const timeItemRef = useRef(null) as any;
+
+	useEffect(() => {
+		let timeoutId: NodeJS.Timeout | null = null;
+
+		if (
+			isActive &&
+			timeItemRef.current &&
+			!isElementInViewport(timeItemRef?.current) &&
+			document.getElementById('time-wrapper')
+		) {
+			timeoutId = setTimeout(() => {
+				moveContainer(
+					document.getElementById('time-wrapper') as any,
+					timeItemRef.current,
+					100,
+				);
+			}, 600);
+		}
+
+		return () => {
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+			}
+		};
+	}, [isActive, timeItemRef]);
+
 	const getBooster = ({ inventory }: any) => {
 		if (inventory) {
 			const remaining = inventory?.paxAvailability?.reduce(
@@ -425,7 +463,10 @@ const TimeListItem = ({
 		const { startTime, endTime } = inventory;
 
 		return (
-			<TimeListStrip className='timelist-strip'>
+			<TimeListStrip
+				className='timelist-strip'
+				$isExperimentalFlow={isExperimentalCard}
+			>
 				<ClockMin className='min-clock' />
 				<div className='single-time-slot'>
 					{isSharedAirportTransferFlow
@@ -451,10 +492,12 @@ const TimeListItem = ({
 	return (
 		<TimeListWrapper
 			isActive={isActive}
+			$isExperimentalCard={isExperimentalCard}
 			isSelectedOption={isSelectedOption}
 			className={`${isHovered && !isActive ? 'hovered' : ''} ${
 				singleTimeSlotMode ? 'single-time-slot-mode' : ''
 			}`}
+			ref={timeItemRef}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			onClick={
 				onDropDownItemSelect

@@ -402,3 +402,69 @@ export const getDateWeekRange = (selectedDate: string) => ({
 
 export const countNoOfDaysFromDate = (date1: string, date2: string) =>
 	dayjs(date1, 'YYYY-MM-DD').diff(dayjs(date2).format('YYYY-MM-DD'), 'day');
+
+export function categorizeDates(availableDates: string[]): {
+	today: string | null;
+	tomorrow: string | null;
+	otherDates: string[];
+} {
+	const result: {
+		today: string | null;
+		tomorrow: string | null;
+		otherDates: string[];
+	} = {
+		today: null,
+		tomorrow: null,
+		otherDates: [],
+	};
+
+	const getDateOnly = (dateStr: string): Date => {
+		const date = new Date(dateStr);
+		return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+	};
+
+	const today = getDateOnly(new Date().toISOString());
+	const tomorrow = new Date(today);
+
+	tomorrow.setDate(tomorrow.getDate() + 1);
+
+	availableDates.forEach((dateStr: string) => {
+		const date = getDateOnly(dateStr);
+		if (date.getTime() === today.getTime()) {
+			result.today = dateStr;
+		} else if (date.getTime() === tomorrow.getTime()) {
+			result.tomorrow = dateStr;
+		} else {
+			result.otherDates.push(dateStr);
+			return;
+		}
+	});
+
+	return result;
+}
+
+export const getNextTwoDates = (date: string) => {
+	const formattedDate = dayjs(date);
+	const tomorrow = formattedDate.add(1, 'day').format('YYYY-MM-DD');
+	const dayAfter = formattedDate.add(2, 'day').format('YYYY-MM-DD');
+
+	return [date, tomorrow, dayAfter];
+};
+
+export function formatDate(date: string) {
+	if (!date) return;
+
+	const inputDate = dayjs(date);
+	const today = dayjs();
+	const tomorrow = dayjs().add(1, 'day');
+
+	if (inputDate.isSame(today, 'day')) {
+		return `${strings.VPDB_TODAY}, ${today.format('DD MMM, YYYY')}`;
+	} else if (inputDate.isSame(tomorrow, 'day')) {
+		return `${strings.VPDB_TOM}, ${tomorrow.format('DD MMM, YYYY')}`;
+	} else {
+		return inputDate.format('DD MMM, YYYY');
+	}
+}
+
+export const getDateMonth = (date: string) => dayjs(date).format('DD MMMM');

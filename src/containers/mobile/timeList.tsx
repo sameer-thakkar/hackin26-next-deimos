@@ -21,7 +21,11 @@ import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
 
-import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	BOOKING_STAGES,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -43,10 +47,13 @@ type VerticalTimeListProps = {
 	showFrom?: any;
 	isSeatmapFlow?: boolean;
 	scrollIntoView?: boolean;
+	disableDefaultSelection?: boolean;
+	changeBookingStage?: any;
 };
 
 class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	containerRef: RefObject<HTMLDivElement>;
+	timeout: ReturnType<typeof setTimeout> | null = null;
 
 	constructor(props: VerticalTimeListProps) {
 		super(props);
@@ -74,9 +81,11 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 			booking: { selectedTime },
 			// @ts-expect-error TS(2339): Property 'shouldAutoScroll' does not exist on type... Remove this comment to see the full error message
 			shouldAutoScroll,
+			disableDefaultSelection,
 		} = this.props;
 		this.sendAnalyticsEvent();
-		this.selectFirstAvailableTimeSlot(selectedTime);
+		if (!disableDefaultSelection)
+			this.selectFirstAvailableTimeSlot(selectedTime);
 		if (this.props.scrollIntoView) {
 			this.containerRef.current?.scrollIntoView();
 		}
@@ -107,7 +116,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	}
 
 	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
-		const { id, pricing, onTimeChange } = this.props;
+		const { id, pricing, onTimeChange, changeBookingStage } = this.props;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onTimeChange({
 			id,
@@ -116,6 +125,10 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 			pricing,
 			defaultSelection,
 		});
+
+		this.timeout = setTimeout(() => {
+			changeBookingStage?.(BOOKING_STAGES.PAX_SELECTION);
+		}, 350);
 	};
 
 	getSelectedTourId = () => this.props.booking?.selectedTourId;
@@ -173,6 +186,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 					openCloseTime={openCloseTime}
 					inventory={slot}
 					tour={tour}
+					isExperimentalCard={booking?.isExperimentalFlow}
 				/>
 			);
 		});
@@ -230,6 +244,12 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 			});
 		}
 	};
+
+	componentWillUnmount() {
+		if (this.timeout) {
+			clearTimeout(this.timeout);
+		}
+	}
 
 	render() {
 		const {

@@ -136,6 +136,7 @@ export const PlaysIcon = (props: React.SVGProps<SVGSVGElement>) => (
 		/>
 	</svg>
 );
+
 export const CalendarIcon = ({
 	width = '20',
 	height = '20',

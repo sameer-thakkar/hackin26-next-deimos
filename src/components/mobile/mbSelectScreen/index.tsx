@@ -54,7 +54,7 @@ const InfoContainer = styled.div`
 const StyledBottomBar = styled.div`
 	width: 100%;
 	border-radius: 0.1rem;
-	background-color: ${colors.WHITE};
+
 	box-shadow: 0 -0.2rem 0.6rem rgba(0, 0, 0, 0.08);
 	z-index: 3;
 	position: fixed;
@@ -89,7 +89,6 @@ const MarkdownContainer = styled.div`
 		list-style: none;
 		margin-left: 0;
 		padding: 0 1.2rem;
-
 		li {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			margin-bottom: 0.375rem;

@@ -2224,4 +2224,18 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PAYABLE_PER_PERSON: 'Payable per person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Upcoming destinations',
+
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Your options',
+		READ_MORE: 'Read more',
+		READ_LESS: 'Read less',
+		STAY_INFORMED: 'Good to know',
+		SINGLE_TIME: 'Only one timeslot available',
+		VISIT_ANYTIME: 'Visit anytime',
+		UNAVAILABLE_DATE: 'This date is unavailable',
+		SELECT_PAX: 'Select guests',
+		GUEST: 'guest',
+		GUESTS: 'guests',
+	},
 };

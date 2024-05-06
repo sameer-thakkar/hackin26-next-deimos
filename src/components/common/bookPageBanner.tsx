@@ -20,6 +20,7 @@ export const StyledBanner = styled.div<{
 	clampText: boolean;
 	isSingleItem: boolean;
 	$isArabianGrandPrixProduct: boolean;
+	$isExperimentalSelectPage?: boolean;
 }>`
 	width: 100%;
 	max-width: 120rem;
@@ -45,7 +46,12 @@ export const StyledBanner = styled.div<{
 		ul {
 			list-style: ${({ isSingleItem }) =>
 				isSingleItem ? 'none' : 'disc'};
-			margin-left: ${({ isSingleItem }) => (isSingleItem ? '0' : '2rem')};
+			margin-left: ${({ isSingleItem, $isExperimentalSelectPage }) =>
+				isSingleItem
+					? '0'
+					: $isExperimentalSelectPage
+					? '1rem'
+					: '2rem'};
 
 			li {
 				margin-left: 0.4rem;
@@ -63,7 +69,8 @@ export const StyledBanner = styled.div<{
 		margin-top: 0;
 
 		.markdown-container {
-			width: calc(100vw - 4.8rem);
+			width: ${({ $isExperimentalSelectPage }) =>
+				$isExperimentalSelectPage ? '100%' : 'calc(100vw - 4.8rem)'};
 			padding: 1.6rem;
 			margin: auto;
 
@@ -126,6 +133,7 @@ type BookPageBannerProps = {
 	showHeading?: boolean;
 	showPromoBanner?: boolean;
 	shouldClampText?: boolean;
+	isExperimentalSelectPage?: boolean;
 };
 
 const BookPageBanner = ({
@@ -134,6 +142,7 @@ const BookPageBanner = ({
 	showHeading = true,
 	showPromoBanner = false,
 	shouldClampText = false,
+	isExperimentalSelectPage = false,
 }: BookPageBannerProps) => {
 	const Markdown: any = ReactMarkdown;
 	const [clampText, setClampText] = React.useState(shouldClampText);
@@ -161,6 +170,7 @@ const BookPageBanner = ({
 			className='instructions-banner'
 			isSingleItem={isSingleItem}
 			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
+			$isExperimentalSelectPage={isExperimentalSelectPage}
 		>
 			<div className='markdown-container'>
 				{showHeading && !isArabianGrandPrixProduct && (

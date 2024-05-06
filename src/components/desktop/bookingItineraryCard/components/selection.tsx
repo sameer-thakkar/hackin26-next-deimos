@@ -362,11 +362,18 @@ export const Selection = ({
 		stageForDateSelect: true,
 		isMobile: isMobile || isMobileStrip,
 	});
+
+	const { selectedVariantId, selectedTourId, isExperimentalFlow } = booking;
+
 	const slotEditRoute = getBookingFlowRoute({
 		lang,
 		stage: isExternalSeatmap
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
 			: editStage,
+		...(isExperimentalFlow && {
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+		}),
 	});
 	const slotEditUrl = getBookingFlowUrl({
 		id: product?.id,
@@ -374,6 +381,10 @@ export const Selection = ({
 		stage: isExternalSeatmap
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
 			: editStage,
+		...(isExperimentalFlow && {
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+		}),
 	});
 
 	const lastStage = getStage({
@@ -387,6 +398,10 @@ export const Selection = ({
 			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
+		...(isExperimentalFlow && {
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+		}),
 	});
 	const lastStageUrl = getBookingFlowUrl({
 		id: product?.id,
@@ -396,6 +411,10 @@ export const Selection = ({
 			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
+		...(isExperimentalFlow && {
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+		}),
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 

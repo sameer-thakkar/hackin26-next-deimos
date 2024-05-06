@@ -2156,4 +2156,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PAYABLE_PER_PERSON: 'Prijs per persoon',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Opties',
+		READ_MORE: 'Meer tonen',
+		READ_LESS: 'Minder tonen',
+		STAY_INFORMED: 'Goed om te weten',
+		SINGLE_TIME: 'Slechts één tijdslot beschikbaar',
+		VISIT_ANYTIME: 'Bezoek mogelijk op elk moment',
+		UNAVAILABLE_DATE: 'Deze datum is onbeschikbaar',
+		SELECT_PAX: 'Selecteer gasten',
+		GUEST: 'gast',
+		GUESTS: 'gasten',
+	},
 };

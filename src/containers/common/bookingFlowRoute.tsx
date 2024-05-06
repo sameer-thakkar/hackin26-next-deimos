@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -6,12 +6,13 @@ import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 
 import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
+import { MobileSelectScreenWrapper } from 'Containers/mobile/mobileSelectScreen';
 
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId } from 'Utils/analytics';
+import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
@@ -21,6 +22,7 @@ import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
+import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getHost,
@@ -39,11 +41,14 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
+	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -251,8 +256,10 @@ const BookingFlowRouteScreen = ({
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
 	showLangFiltersExperiment,
+	pricing,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
+
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -337,6 +344,26 @@ const BookingFlowRouteScreen = ({
 		}
 	}, []);
 
+	useEffect(() => {
+		if (
+			!Object.keys(
+				generatePotentialPropertyValuesMap(pricing.tours),
+			)?.includes(TOUR_PROPERTIES.LANG) &&
+			hsid &&
+			hsid !== HSID_DEFAULT_VALUE &&
+			product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+			stageAsPerUrl.includes('select')
+		)
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SELECT_REVAMP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+			});
+	}, []);
+
 	React.useEffect(() => {
 		if (calculatedLocationFromQuery) {
 			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
@@ -406,6 +433,8 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
+			case showRevampExperiment:
+				return <MobileSelectScreenWrapper />;
 			default:
 				return (
 					<SelectScreenMobile
@@ -432,6 +461,9 @@ const BookingFlowRouteScreen = ({
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
+
+		if (showRevampExperiment) return <MobileSelectScreenWrapper />;
+
 		return (
 			<SelectScreenMobile
 				isOpenDated={isOpenDated}
@@ -469,6 +501,8 @@ const BookingFlowRouteScreen = ({
 						<SelectTimeScreenMobile />
 					</SharedAirportTransferSelectScreenMobile>
 				);
+
+			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
 
 			return (
 				<SelectScreenMobile

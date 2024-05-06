@@ -1,0 +1,208 @@
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useMemo,
+	useState,
+} from 'react';
+import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
+
+import Conditional from 'Components/common/conditional';
+
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
+import { getCustomerCount } from 'Utils/bookingUtils';
+import {
+	getBooking,
+	getCurrentLanguageCode,
+	getGroupSize,
+	getPriceFetchingStatus,
+	getProduct,
+} from 'Utils/stateUtils';
+import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const BottomBar = dynamic(
+	() =>
+		import('Components/mobile/experimentalSelectScreen/variants/bottombar'),
+);
+
+type BOOKING_STAGE_TYPE = 'PAX_SELECTION' | 'TIME_SELECTION';
+
+type ProductContextType = {
+	bookingStage: BOOKING_STAGE_TYPE;
+	changeBookingState: (stage: any) => void;
+	tgid: string;
+	showCalendar: boolean;
+	toggleCalendar: (state: boolean) => void;
+	isDefaultTime: boolean;
+	setDefaultTime: (state: boolean) => void;
+	isPriceFetchInProgress: boolean;
+};
+
+const VariantCardContext = createContext({} as ProductContextType);
+
+export const VariantCardProvider: React.FC = ({ children }) => {
+	const router = useRouter();
+
+	const {
+		query: { id },
+	} = router;
+
+	const [showCalendar, setShowCalendar] = useState(false);
+	const [isDefaultTime, setDefaultTime] = useState(false);
+
+	const changeBookingState = (stage: BOOKING_STAGE_TYPE | null) => {
+		let newQuery: { [key: string]: any } = { ...router.query };
+
+		if (stage) {
+			newQuery.selectionStage = stage;
+		} else {
+			delete newQuery.selectionStage;
+		}
+
+		const method =
+			router.query.selectionStage === undefined ? 'push' : 'replace';
+
+		router[method](
+			{
+				pathname: router.pathname,
+				query: newQuery,
+			},
+			undefined,
+			{ shallow: true },
+		);
+	};
+
+	const toggleCalendar = (state: boolean) => setShowCalendar(state);
+
+	const bookingDetails = useSelector(state => getBooking(state, id));
+	const product = useSelector(state => getProduct(state, id));
+	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const groupSize = useSelector(state => getGroupSize(state, id));
+	const isPriceFetchInProgress = useSelector(state =>
+		getPriceFetchingStatus(state, id),
+	);
+
+	const {
+		selectedDate,
+		selectedTourId,
+		selectedTime,
+		selectedVariantId,
+		selectionMap,
+		instantCheckout,
+	} = bookingDetails;
+
+	const getNextRoute = useCallback(
+		(nextStage: string) =>
+			getBookingFlowRoute({
+				lang,
+				stage: nextStage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				couponCode: null,
+			}),
+		[
+			lang,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			selectionMap,
+			groupSize,
+		],
+	);
+
+	const getNextUrl = useCallback(
+		(nextStage: string) =>
+			getBookingFlowUrl({
+				id,
+				lang,
+				stage: nextStage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				couponCode: null,
+			}),
+		[
+			id,
+			lang,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			selectionMap,
+			groupSize,
+		],
+	);
+
+	const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);
+	const checkoutUrl = getNextUrl(BOOKING_FLOW_STAGE.CHECKOUT);
+	const comboUpsellRoute = getNextRoute(BOOKING_FLOW_STAGE.COMBO_UPSELL);
+	const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
+
+	const isOpenDated = useMemo(() => isTourGroupOpenDated(product), [product]);
+
+	let paxError = '';
+	if (getCustomerCount({ selectionMap, groupSize }) < 1) {
+		paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
+	}
+
+	return (
+		<VariantCardContext.Provider
+			value={{
+				bookingStage: router?.query?.selectionStage as any,
+				changeBookingState,
+				tgid: id as string,
+				showCalendar,
+				toggleCalendar,
+				isDefaultTime,
+				setDefaultTime,
+				isPriceFetchInProgress,
+			}}
+		>
+			{children}
+			<Conditional if={selectedTourId}>
+				<BottomBar
+					id={id}
+					show={!!selectedTourId}
+					nextRoute={checkoutRoute}
+					nextUrl={checkoutUrl}
+					replaceUrl={true}
+					instantCheckout={instantCheckout}
+					error={paxError}
+					drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
+					deactivateNextButton={
+						getCustomerCount({ selectionMap, groupSize }) < 1
+					}
+					isDefaultTime={isDefaultTime}
+					isNewVariantCard={true}
+					isOpenDated={isOpenDated}
+					selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
+					comboUpsellRoute={comboUpsellRoute}
+					comboUpsellUrl={comboUpsellUrl}
+					tourId={selectedTourId}
+					isPaxStage
+				/>
+			</Conditional>
+		</VariantCardContext.Provider>
+	);
+};
+
+export const useVariantCard = () => useContext(VariantCardContext);

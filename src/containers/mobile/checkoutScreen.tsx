@@ -48,6 +48,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			// Note: This is to prefetch the flags png we use in checkout page
 			const flagImg = new Image();
 			flagImg.src = getImgixCompressedImageUrl(FLAGS_IMAGE);
+			sessionStorage.setItem('fromCheckout', 'true');
 		}
 
 		beforeUnloadHandler = (e: any) => {

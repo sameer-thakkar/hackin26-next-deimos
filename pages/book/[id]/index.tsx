@@ -53,6 +53,7 @@ import {
 	hasComboVariants,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -117,11 +118,14 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
+	DISABLE_SELECT_EXPERIMENT_LIST,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
+	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
+	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -349,7 +353,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	} = getSelectionInfoFromUrl(location);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
-	const host = req ? req.headers.host : window.location.hostname;
 
 	const hsid = cookies[COOKIE.SANDBOX_ID];
 
@@ -357,20 +360,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		cookies,
 		`${id}`,
 	);
-
-	const showRevampExperiment =
-		isMobile && hsid && host.includes('book.')
-			? getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.REVAMP_SELECT_PAGE,
-					hsid,
-					true,
-			  ) === VARIANTS.SHOW_REVAMP_SELECT_PAGE
-			: false;
-
-	const experimentVariants = {
-		showRevampExperiment,
-		showLangFiltersExperiment: true,
-	};
 
 	let pricing: any, product: any, isBroadwayProduct: any;
 
@@ -561,6 +550,41 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 		product = getProduct(store.getState(), id);
 	}
+
+	let showRevampExperiment = false;
+
+	if (
+		isMobile &&
+		id &&
+		product &&
+		pricing &&
+		!Object.keys(
+			generatePotentialPropertyValuesMap(pricing.tours),
+		)?.includes(TOUR_PROPERTIES.LANG) &&
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
+	) {
+		if (query?.experimentOverride) {
+			if (query?.experimentOverride === VARIANTS.TREATMENT) {
+				showRevampExperiment = true;
+			} else {
+				showRevampExperiment = false;
+			}
+		} else {
+			showRevampExperiment =
+				hsid && hsid !== HSID_DEFAULT_VALUE
+					? getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.SELECT_REVAMP,
+							hsid,
+							true,
+					  ) === VARIANTS.TREATMENT
+					: false;
+		}
+	}
+
+	const experimentVariants = {
+		showRevampExperiment,
+		showLangFiltersExperiment: true,
+	};
 
 	const { livePricingSupported } = product || {};
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
