@@ -22,7 +22,6 @@ import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
-import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getHost,
@@ -46,9 +45,9 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	DISABLE_SELECT_EXPERIMENT_LIST,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -256,7 +255,6 @@ const BookingFlowRouteScreen = ({
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
 	showLangFiltersExperiment,
-	pricing,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
@@ -346,10 +344,9 @@ const BookingFlowRouteScreen = ({
 
 	useEffect(() => {
 		if (
-			!Object.keys(
-				generatePotentialPropertyValuesMap(pricing.tours),
-			)?.includes(TOUR_PROPERTIES.LANG) &&
+			!DISABLE_SELECT_EXPERIMENT_LIST.includes(id) &&
 			hsid &&
+			!isDesktop &&
 			hsid !== HSID_DEFAULT_VALUE &&
 			product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 			stageAsPerUrl.includes('select')

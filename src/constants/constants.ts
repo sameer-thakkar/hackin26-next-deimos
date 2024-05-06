@@ -2675,4 +2675,5 @@ export const DISABLE_SELECT_EXPERIMENT_LIST = [
 	'8908',
 	'15406',
 	'25518',
+	'10988',
 ];

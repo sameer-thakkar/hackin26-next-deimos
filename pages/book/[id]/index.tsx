@@ -125,7 +125,6 @@ import {
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -557,14 +556,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isMobile &&
 		id &&
 		product &&
-		pricing &&
-		!Object.keys(
-			generatePotentialPropertyValuesMap(pricing.tours),
-		)?.includes(TOUR_PROPERTIES.LANG) &&
+		!DISABLE_SELECT_EXPERIMENT_LIST.includes(id) &&
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
 	) {
-		if (query?.experimentOverride) {
-			if (query?.experimentOverride === VARIANTS.TREATMENT) {
+		if (query?.experimentVariant) {
+			if (query?.experimentVariant === VARIANTS.TREATMENT) {
 				showRevampExperiment = true;
 			} else {
 				showRevampExperiment = false;
