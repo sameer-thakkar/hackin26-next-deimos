@@ -35,6 +35,7 @@ const TopAttractionCarouselElement = ({
 	showPrice = true,
 	collectionIds,
 	showAllCards = false,
+	attractionsCountLimit,
 }) => {
 	let collectionCards = collectionIds
 		.filter(collectionId => collectionId !== currentCollectionId)
@@ -49,7 +50,10 @@ const TopAttractionCarouselElement = ({
 		));
 
 	if (!showAllCards) {
-		collectionCards = collectionCards.slice(0, TOP_ATTRACTIONS_COUNT);
+		collectionCards = collectionCards.slice(
+			0,
+			attractionsCountLimit ?? TOP_ATTRACTIONS_COUNT,
+		);
 	}
 
 	return (

@@ -66,6 +66,7 @@ type TopAttractionSectionProps = {
 	onScrollIntoView?: any;
 	hasTransparentBackground?: boolean;
 	showCityNameInHeading?: boolean;
+	attractionsCountLimit?: number;
 };
 
 const TopAttractionSection = ({
@@ -79,6 +80,7 @@ const TopAttractionSection = ({
 	onScrollIntoView,
 	hasTransparentBackground = false,
 	showCityNameInHeading = true,
+	attractionsCountLimit,
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -148,6 +150,7 @@ const TopAttractionSection = ({
 						showAllCards={isGlobalHomePage}
 						onSlideChanged={onSlideChanged}
 						attractionsCarouselRef={attractionsCarouselRef}
+						attractionsCountLimit={attractionsCountLimit}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

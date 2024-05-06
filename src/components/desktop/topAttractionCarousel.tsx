@@ -27,6 +27,7 @@ interface ITopAttractionCarouselElement {
 	showAllCards?: boolean;
 	onSlideChanged: LateralCarouselOnSlideChanged;
 	attractionsCarouselRef: LateralCarouselRef;
+	attractionsCountLimit?: number;
 }
 
 const TopAttractionCarouselElement = ({
@@ -37,6 +38,7 @@ const TopAttractionCarouselElement = ({
 	showAllCards,
 	onSlideChanged,
 	attractionsCarouselRef,
+	attractionsCountLimit,
 }: ITopAttractionCarouselElement) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	let collectionCards = collectionIds
@@ -52,7 +54,10 @@ const TopAttractionCarouselElement = ({
 		));
 
 	if (!showAllCards) {
-		collectionCards = collectionCards.slice(0, TOP_ATTRACTIONS_COUNT);
+		collectionCards = collectionCards.slice(
+			0,
+			attractionsCountLimit ?? TOP_ATTRACTIONS_COUNT,
+		);
 	}
 
 	const settings = {

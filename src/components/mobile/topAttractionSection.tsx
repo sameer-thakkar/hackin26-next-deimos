@@ -89,6 +89,7 @@ type TopAttractionSectionProps = {
 	isCategoriesPage?: boolean;
 	hasTransparentBackground?: boolean;
 	showCityNameInHeading?: boolean;
+	attractionsCountLimit?: number;
 };
 
 const TopAttractionSection = ({
@@ -103,6 +104,7 @@ const TopAttractionSection = ({
 	onScrollIntoView,
 	hasTransparentBackground = false,
 	showCityNameInHeading = true,
+	attractionsCountLimit,
 }: TopAttractionSectionProps) => {
 	const isCityBasedEntity = !(
 		!cityCode ||
@@ -172,6 +174,7 @@ const TopAttractionSection = ({
 						isCategoriesPage={isCategoriesPage}
 						currentCollectionId={currentCollectionId}
 						showAllCards={isGlobalHomePage}
+						attractionsCountLimit={attractionsCountLimit}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

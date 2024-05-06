@@ -669,6 +669,7 @@ const CollectionsPage = ({
 						lang={lang}
 						cityCode={currentCityCode}
 						currentCollectionId={id}
+						attractionsCountLimit={15}
 					/>
 				</LazyComponent>
 				<Conditional

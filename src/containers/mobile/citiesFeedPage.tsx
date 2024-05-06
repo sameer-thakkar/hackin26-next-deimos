@@ -309,6 +309,7 @@ const CitiesPageElements = ({
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.TOP_THINGS_TO_DO,
 					)}
+					attractionsCountLimit={15}
 				/>
 				<Conditional if={shouldShowPersonaSection}>
 					<PersonaAffinityEntryBox
