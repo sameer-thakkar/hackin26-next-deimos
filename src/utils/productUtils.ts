@@ -1624,7 +1624,7 @@ export const getOperatingHoursInfo = (
 		operatingDaySchedules: TOperatingDaySchedule[];
 	}[],
 	experienceTimezone: string,
-) => {
+): any => {
 	const currentExperienceDateTime = dayjs().tz(experienceTimezone);
 	const dateFormat = 'YYYY-MM-DD';
 	const availableOperatingSchedule = operatingSchedules.find(
@@ -1635,11 +1635,17 @@ export const getOperatingHoursInfo = (
 				operatingDaySchedules,
 			} = operatingSchedule;
 
-			const startDate = dayjs(scheduleStartDate).tz(experienceTimezone);
-			const endDate = dayjs(scheduleEndDate).tz(experienceTimezone);
+			// Add 23 hours and 59 minutes to the dates since they start at 12:00am.
+			const startDate = dayjs(scheduleStartDate).add(1439, 'minutes');
+			const endDate = dayjs(scheduleEndDate).add(1439, 'minutes');
 
 			return (
-				currentExperienceDateTime.isBetween(startDate, endDate) &&
+				currentExperienceDateTime.isBetween(
+					startDate,
+					endDate,
+					'day',
+					'[]',
+				) &&
 				Object.values(operatingDaySchedules).some(
 					daySchedule => !daySchedule.closed,
 				)
@@ -1723,7 +1729,8 @@ export const getOperatingHoursInfo = (
 		return nextAvailableOperatingHoursInfo;
 	}
 
-	const { operatingDaySchedules } = availableOperatingSchedule;
+	const { operatingDaySchedules, endDate: availableScheduleEndDate } =
+		availableOperatingSchedule;
 
 	const currentDaySchedule = operatingDaySchedules.find(
 		({ dayOfWeek }) =>
@@ -1765,6 +1772,25 @@ export const getOperatingHoursInfo = (
 		(!closingDateTime.isBefore(openingDateTime) &&
 			currentExperienceDateTime.isAfter(closingDateTime))
 	) {
+		// If it's the final day of the current operating schedule, get the next available date.
+		if (
+			currentExperienceDateTime.isSameOrAfter(
+				availableScheduleEndDate,
+				'day',
+			)
+		) {
+			// Recursively call function with updated schedule.
+			const updatedOperatingSchedules = operatingSchedules.filter(
+				({ endDate }) => endDate !== availableScheduleEndDate,
+			);
+
+			return getOperatingHoursInfo(
+				poiName,
+				updatedOperatingSchedules,
+				experienceTimezone,
+			);
+		}
+
 		let nextAvailableOperatingDay = null;
 		let daysUntilNextAvailableDay = 1;
 

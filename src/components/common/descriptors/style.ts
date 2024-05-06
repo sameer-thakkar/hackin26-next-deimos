@@ -121,6 +121,7 @@ export const InfoWrapper = styled.div`
 	@media (min-width: 768px) {
 		&.no-subtext {
 			align-self: flex-start;
+			margin-top: 0.8rem;
 		}
 
 		h3 {

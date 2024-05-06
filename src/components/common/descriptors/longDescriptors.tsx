@@ -13,7 +13,6 @@ import {
 } from 'Components/common/descriptors/interface';
 import {
 	Descriptor,
-	DescriptorAction,
 	DescriptorActionTitle,
 	DescriptorsWrapper,
 	DescriptorTitle,
@@ -26,7 +25,9 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import type {
+	TOperatingCloseDay,
 	TOperatingDaySchedule,
+	TOperatingOpenDay,
 	TPoiData,
 } from 'Components/desktop/operatingHoursTable/type';
 import PopUpSlide from 'Components/mobile/popUpSlide';
@@ -83,6 +84,15 @@ const DESCRIPTORS_RANKING: ProductDescriptors[] = [
 	ProductDescriptors.AUDIO_GUIDE,
 	ProductDescriptors.MEALS_INCLUDED,
 ];
+
+type OperatingHoursInfo = {
+	isOpen: boolean;
+	poiName: string;
+	label: string;
+	operatingDaySchedules: TOperatingDaySchedule[];
+	subtext?: string;
+	nextAvailableStartDate?: string;
+};
 
 type TLongDescriptorsProps = {
 	product: Record<string, any>;
@@ -223,15 +233,14 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 		if (hasOperatingHours) {
 			availableDescriptors.push(ProductDescriptors.OPERATING_HOURS);
 
-			const operatingHoursInfo = poiInfo
-				.map(({ name, operatingSchedules }: TPoiData) =>
+			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo.map(
+				({ name, operatingSchedules }: TPoiData) =>
 					getOperatingHoursInfo(
 						name,
 						operatingSchedules,
 						experienceTimezone,
 					),
-				)
-				.filter((info: any) => !!info.operatingDaySchedules);
+			);
 
 			if (operatingHoursInfo.length > 1) {
 				const closedOperatingHours = operatingHoursInfo
@@ -266,9 +275,62 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 
 				if (closedOperatingHours.length) {
 					const closedOperatingHoursInfo = closedOperatingHours[0];
+					let { label: closedLabel } = closedOperatingHoursInfo;
 
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label =
-						closedOperatingHoursInfo.label;
+					// Check the other POI if tomorrow is closed.
+					const currentPoiDay = dayjs().tz(experienceTimezone);
+					const tomorrowDayOfWeek = currentPoiDay
+						.add(1, 'day')
+						.locale('en')
+						.format('dddd')
+						.toUpperCase();
+
+					const hasClosedScheduleTomorrow = operatingHoursInfo.some(
+						({ operatingDaySchedules }) =>
+							operatingDaySchedules?.find(
+								({ closed, dayOfWeek }) =>
+									closed && dayOfWeek === tomorrowDayOfWeek,
+							),
+					);
+
+					if (hasClosedScheduleTomorrow) {
+						// Find the next available day schedule within the current week.
+						let daysUntilNextAvailableDay = 2; // Start 2 days from now (day after tomorrow).
+
+						while (daysUntilNextAvailableDay <= 7) {
+							const currentDayOfWeek = currentPoiDay.add(
+								daysUntilNextAvailableDay,
+								'day',
+							);
+
+							const hasClosedNextDaySchedule =
+								operatingHoursInfo.some(
+									({ operatingDaySchedules }) =>
+										operatingDaySchedules.find(
+											({ closed, dayOfWeek }) =>
+												closed &&
+												dayOfWeek ===
+													currentDayOfWeek
+														.locale('en')
+														.format('dddd')
+														.toUpperCase(),
+										),
+								);
+
+							if (!hasClosedNextDaySchedule) {
+								closedLabel = strings.formatString(
+									strings.PPD_OPENS_ON,
+									currentDayOfWeek.format('dddd'),
+								);
+
+								break;
+							}
+
+							daysUntilNextAvailableDay += 1;
+						}
+					}
+
+					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = closedLabel;
 				} else {
 					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
 						<OperatingHoursOpen />
@@ -281,15 +343,21 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 						operatingHoursInfo[0].label;
 				}
 
-				setOperatingHoursTableInfo({
-					isCombo: true,
-					daySchedules: operatingHoursInfo.map(
-						({ poiName, operatingDaySchedules }: any) => ({
-							poiName,
-							operatingDaySchedules,
-						}),
-					),
-				});
+				const hasUnavailableSchedule = operatingHoursInfo.some(
+					({ label }) => label === strings.CLOSED,
+				);
+
+				if (!hasUnavailableSchedule) {
+					setOperatingHoursTableInfo({
+						isCombo: true,
+						daySchedules: operatingHoursInfo.map(
+							({ poiName, operatingDaySchedules }: any) => ({
+								poiName,
+								operatingDaySchedules,
+							}),
+						),
+					});
+				}
 			} else {
 				const { label, subtext, isOpen, operatingDaySchedules } =
 					operatingHoursInfo[0];
@@ -362,8 +430,15 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 								})}
 							>
 								<RenderOneOf
-									positionalConditions={[action, !action]}
+									positionalConditions={[
+										!action || !operatingHoursTableInfo,
+										action,
+									]}
 								>
+									<DescriptorTitle className='descriptor-label'>
+										{label}
+									</DescriptorTitle>
+
 									<DescriptorActionTitle
 										$labelColor={labelColor}
 										aria-label={actionLabel}
@@ -377,10 +452,6 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 											stroke={labelColor}
 										/>
 									</DescriptorActionTitle>
-
-									<DescriptorTitle className='descriptor-label'>
-										{label}
-									</DescriptorTitle>
 								</RenderOneOf>
 
 								<Conditional if={subtext}>
