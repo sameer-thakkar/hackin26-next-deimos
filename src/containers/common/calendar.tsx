@@ -670,6 +670,7 @@ const Calendar = ({
 		routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked,
 		onClose,
 		highlightSelectedDate,
+		showDiscountStars: isSeatmap,
 	};
 	if (hasCustomDateChange || isSingleCalendar) {
 		return <RegularCalendarForBroadway {...propsObj} />;

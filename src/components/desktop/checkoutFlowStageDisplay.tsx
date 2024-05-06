@@ -207,7 +207,7 @@ const CheckoutFlowStageDisplay = ({
 					}
 					className='block'
 				>
-					{strings.CPCB_CONFIRM_N_PAY}
+					3. {strings.CPCB_CONFIRM_N_PAY}
 				</Text>
 			</ContainerItem>
 		</Container>

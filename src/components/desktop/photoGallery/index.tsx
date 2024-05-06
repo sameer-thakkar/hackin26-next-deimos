@@ -178,7 +178,7 @@ const PhotoGallery = ({
 								key={mediaList?.length}
 								swiperRef={ref}
 								nextPrevControls='show'
-								beforeChangeCallback={setActiveIndex}
+								onSlideChanged={e => setActiveIndex(e.index)}
 								hasRoundedCorners={true}
 							>
 								{mediaList?.map((item: any, index) => {

@@ -16,6 +16,11 @@ export const SectionsTabCarouselContainer = styled.div`
 	background: ${colors.WHITE};
 	z-index: 6;
 
+	&.show-shadow {
+		box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
+			rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+	}
+
 	.cities-card-list {
 		width: 120rem;
 		margin: 0 auto;

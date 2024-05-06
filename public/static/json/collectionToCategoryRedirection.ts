@@ -1563,12 +1563,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 389,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 1695,
-	},
-	{
-		cityId: 389,
 		targetId: 1011,
 		targetPage: 'SubCategory',
 		id: 1731,

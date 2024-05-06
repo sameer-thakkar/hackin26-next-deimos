@@ -29,9 +29,12 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 }) => {
 	const sectionObserver = useRef<IntersectionObserver | null>(null);
 	const scrollEventRef = useRef<NodeJS.Timeout | null>(null);
+	const sectionsTabCarouselContainerRef = useRef<HTMLDivElement | null>(null);
 
 	const [innerWrapperWidth, setInnerWrapperWidth] = useState(0);
 	const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+	const [isTabCarouselSticking, setIsTabCarouselSticking] =
+		useState<boolean>(false);
 
 	const handleSectionIntersection: IntersectionObserverCallback = useCallback(
 		entries => {
@@ -65,6 +68,14 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 		scrollEventRef.current = setTimeout(() => {
 			isAutoScrolled = false;
 		}, 100);
+
+		if (
+			sectionsTabCarouselContainerRef.current &&
+			sectionsTabCarouselContainerRef.current.getBoundingClientRect()
+				?.top <= 128
+		)
+			setIsTabCarouselSticking(true);
+		else setIsTabCarouselSticking(false);
 
 		if (resetAtTop && !window.scrollY) setActiveSectionId(null);
 	};
@@ -176,10 +187,14 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 		'horizontal-scroll-wrapper': true,
 		'no-arrow-button-city-search': !isCardsArrowsRequired,
 		'sections-tab-container': true,
+		'show-shadow': isTabCarouselSticking,
 	});
 
 	return (
-		<SectionsTabCarouselContainer className={containerClass}>
+		<SectionsTabCarouselContainer
+			ref={sectionsTabCarouselContainerRef}
+			className={containerClass}
+		>
 			<DynamicWidthContentCarousel {...settings}>
 				{sectionTabCards}
 			</DynamicWidthContentCarousel>

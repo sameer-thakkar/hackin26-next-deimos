@@ -87,6 +87,7 @@ const DescriptionText = styled.div<{ $alignStart?: boolean }>`
 	align-items: ${({ $alignStart }) =>
 		$alignStart ? 'flex-start' : 'center'};
 	gap: 0.6rem;
+	padding-right: 0.5rem;
 `;
 
 const DescriptionBlock = styled(DescriptionText)`

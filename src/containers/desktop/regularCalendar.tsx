@@ -308,7 +308,7 @@ const RegularCalendar = ({
 	citiesMap,
 	sendNextClickedEvent,
 	inventoryMap,
-	isLtt,
+	showDiscountStars,
 	showTimeSlots,
 	pricing,
 	booking,
@@ -427,7 +427,7 @@ const RegularCalendar = ({
 						isMinPriceDate = false;
 
 					const hasDiscount =
-						isLtt &&
+						showDiscountStars &&
 						(retailPrice > listingPrice || discountAvailable);
 					if (priceTag) {
 						const { price, currency } = priceTag;
@@ -486,7 +486,7 @@ const RegularCalendar = ({
 			Object.values(inventoryMap).some(
 				// @ts-expect-error TS(2345): Argument of type '({ discountAvailable }: { discou... Remove this comment to see the full error message
 				({ discountAvailable }) => discountAvailable,
-			) && isLtt;
+			) && showDiscountStars;
 
 		return (
 			<StyledFootNote>

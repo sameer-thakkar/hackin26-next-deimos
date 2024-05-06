@@ -345,7 +345,7 @@ const Calendar = ({
 			Object.values(inventoryMap).some(
 				// @ts-expect-error TS(2345): Argument of type '({ discountAvailable }: { discou... Remove this comment to see the full error message
 				({ discountAvailable }) => discountAvailable,
-			) && isLtt;
+			) && isSeatmap;
 
 		return (
 			<StyledFootNote>
@@ -455,7 +455,8 @@ const Calendar = ({
 				let displayPrice,
 					isMinPriceDate = false;
 				const hasDiscount =
-					isLtt && (retailPrice > listingPrice || discountAvailable);
+					isSeatmap &&
+					(retailPrice > listingPrice || discountAvailable);
 				if (priceTag) {
 					const { price, currency } = priceTag;
 					displayPrice = getPriceFormatWithTrimRule(
