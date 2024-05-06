@@ -326,6 +326,7 @@ const BottomBar = ({
 			<Conditional
 				if={
 					priceAsString &&
+					hideSelectionDetails &&
 					bookingStage === BOOKING_STAGES.PAX_SELECTION
 				}
 			>

@@ -391,6 +391,7 @@ class BookingFlowData extends React.Component<
 		}
 		if (
 			prevSelectionMap &&
+			Object?.keys(prevSelectionMap)?.length &&
 			hasValidPax({ selectionMap, groupSize }) &&
 			(selectionMap !== prevSelectionMap || groupSize !== prevGroupSize)
 		) {

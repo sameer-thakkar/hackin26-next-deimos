@@ -71,7 +71,7 @@ export const AnimatedCard = forwardRef(
 		useEffect(() => {
 			if (contentRef.current) {
 				contentRef.current.style.maxHeight = isOpen
-					? `${contentRef.current.scrollHeight + 100}px`
+					? `${contentRef.current.scrollHeight + 500}px`
 					: `${minHeightOverride}px`;
 			}
 		}, [isOpen, minHeightOverride]);
