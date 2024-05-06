@@ -559,7 +559,13 @@ const CollectionsPage = ({
 				</CarouselSectionContainer>
 			</Conditional>
 			<Conditional if={genericSection.tourGroupIds.length}>
-				<LazyComponent>
+				<LazyComponent
+					target={
+						!hasPinnedCards && !hasCarouselSections
+							? 'NONE'
+							: 'USER'
+					}
+				>
 					<ExploreSectionContainer className='explore-collections'>
 						<Conditional if={totalItems || isLoading}>
 							<>
