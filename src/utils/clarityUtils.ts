@@ -4,7 +4,6 @@ import {
 	CLARITY_PLAYER_URL,
 	CLARITY_PROJECT_ID_1,
 	CLARITY_PROJECT_ID_2,
-	CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
 	COOKIE,
 } from 'Constants/constants';
 
@@ -19,9 +18,7 @@ export const getClarityUrl = () => {
 	const userId = userIdCookie?.split('|')[0];
 	const sessionIdCookie = getCookie('_clsk');
 	const sessionId = sessionIdCookie?.split('|')[0];
-	const clarityProjectId = window.sessionStorage.getItem(
-		CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
-	);
+	const clarityProjectId = getCookie(COOKIE.CLARITY_PROJECT_ID);
 
 	return userIdCookie === null ||
 		sessionIdCookie === null ||

@@ -1596,8 +1596,6 @@ export const CLARITY_PROJECT_ID_1 = 'bkr8q7wx0t';
 
 export const CLARITY_PROJECT_ID_2 = 'bkra4tjmu8';
 
-export const CLARITY_PROJECT_ID_SESSION_STORAGE_KEY = '_clPK';
-
 export const CLARITY_PLAYER_URL = 'https://clarity.microsoft.com/player/';
 
 export const MUST_DO_THINGS_CARDS_COUNT = { MIN: 4, MAX: 8 };

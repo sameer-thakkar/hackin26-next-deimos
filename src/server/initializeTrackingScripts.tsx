@@ -114,8 +114,6 @@ const initializeClarity = key => {
 		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		y.parentNode.insertBefore(t, y);
 	})(window, document, 'clarity', 'script', key);
-	if (typeof window !== 'undefined' && window.sessionStorage)
-		window.sessionStorage.setItem('_clPK', key);
 };
 
 export {

@@ -61,7 +61,6 @@ class SmartLook extends React.Component<SmartLookProps, SmartLookState> {
 			isBot ||
 			// @ts-expect-error TS(2538): Type '{ GOOGLE_TRANSLATE: string; CURRENT_CITY_COD... Remove this comment to see the full error message
 			cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC ||
-			getClarityUrl() ||
 			!isProductionEnvironment()
 		) {
 			return;
