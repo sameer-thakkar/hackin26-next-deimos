@@ -93,6 +93,7 @@ type OwnProps = {
 	containerHideClassName?: string;
 	contentClassName?: string;
 	open?: boolean;
+	showCloseButton?: boolean;
 	onRequestClose?: (...args: any[]) => any;
 };
 
@@ -163,7 +164,6 @@ class Modal extends React.Component<Props> {
 			preserveContent,
 			// @ts-expect-error TS(2339): Property 'dimensionsStyle' does not exist on type ... Remove this comment to see the full error message
 			dimensionsStyle,
-			// @ts-expect-error TS(2339): Property 'showCloseButton' does not exist on type ... Remove this comment to see the full error message
 			showCloseButton,
 		} = this.props;
 		return preserveContent || open ? (
@@ -189,6 +189,7 @@ class Modal extends React.Component<Props> {
 				>
 					<Conditional if={showCloseButton}>
 						<CloseButton
+							className='modal-close-button'
 							onClick={() =>
 								onRequestClose?.(
 									MODAL_CLOSE_REASON.CLOSE_BUTTON,

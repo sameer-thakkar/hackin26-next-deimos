@@ -102,104 +102,99 @@ export const LanguageListItem = ({
 		);
 
 	return (
-			<LanguageSelectorListItem
-				selected={isSelected}
-				unavailable={isSoldOut || showClosestAvailable}
-				onClick={isAvailable ? () => onTourChange() : () => {}}
-				showBorder={showBorder}
-				data-qa-marker='language-list-item'
-			>
-				<div className='left-group'>
+		<LanguageSelectorListItem
+			selected={isSelected}
+			unavailable={isSoldOut || showClosestAvailable}
+			onClick={isAvailable ? () => onTourChange() : () => {}}
+			showBorder={showBorder}
+			data-qa-marker='language-list-item'
+		>
+			<div className='left-group'>
+				<div className='language-name' data-qa-marker='language-name'>
+					{tourLang}
+				</div>
+				<Conditional if={!isSoldOut && showClosestAvailable}>
 					<div
-						className='language-name'
-						data-qa-marker='language-name'
+						aria-roledescription='language item button'
+						className='closest-availability'
+						data-qa-marker='language-closest-availability-cta'
+						onClick={() => {
+							handleNonAvailableTour(
+								closestAvailableStrDate,
+								langCode,
+							);
+							onTourChange(true);
+						}}
 					>
-						{tourLang}
-					</div>
-					<Conditional if={!isSoldOut && showClosestAvailable}>
-						<div
-							aria-roledescription='language item button'
-							className='closest-availability'
-							data-qa-marker='language-closest-availability-cta'
-							onClick={() => {
-								handleNonAvailableTour(
-									closestAvailableStrDate,
-									langCode,
-								);
-								onTourChange(true);
-							}}
-						>
-							<CalendarIcon
-								width='14'
-								height='14'
-								color={COLORS.TEXT.PEACHY_ORANGE_3}
-							/>
-							<span>
-								{`${
-									closestAvailable?.isFutureDate
-										? strings.NEXT_AVAILABLE
-										: strings.PREV_AVAILABLE
-								} 
+						<CalendarIcon
+							width='14'
+							height='14'
+							color={COLORS.TEXT.PEACHY_ORANGE_3}
+						/>
+						<span>
+							{`${
+								closestAvailable?.isFutureDate
+									? strings.NEXT_AVAILABLE
+									: strings.PREV_AVAILABLE
+							} 
 											${closestAvailable?.closestAvailableDate}
 											`}
-							</span>
-							<RightArrowChevron
-								width='10'
-								height='10'
-								color={COLORS.TEXT.PEACHY_ORANGE_3}
-							/>
+						</span>
+						<RightArrowChevron
+							width='10'
+							height='10'
+							color={COLORS.TEXT.PEACHY_ORANGE_3}
+						/>
+					</div>
+				</Conditional>
+			</div>
+			<div
+				className='right-group'
+				data-qa-marker='language-price-composition'
+			>
+				<Conditional if={listingPrice}>
+					<Conditional if={hasOtherPrices || scratchPriceAvailable}>
+						<div
+							className='scratch-price'
+							data-qa-marker='language-scratch-price'
+						>
+							{hasOtherPrices && strings.FROM + ' '}
+							<Conditional if={scratchPriceAvailable}>
+								<Price
+									currencyCode={currencyCode}
+									amount={originalPrice}
+									className='scratch scratch-price'
+								/>
+							</Conditional>
 						</div>
 					</Conditional>
-				</div>
-				<div
-					className='right-group'
-					data-qa-marker='language-price-composition'
-				>
-					<Conditional if={listingPrice}>
+					<div className='price-composition'>
 						<Conditional
-							if={hasOtherPrices || scratchPriceAvailable}
+							if={savingsPercentage >= 3 || savingsString}
 						>
 							<div
-								className='scratch-price'
-								data-qa-marker='language-scratch-price'
+								className='save-booster-tag'
+								data-qa-marker='language-save-booster-tag'
 							>
-								{hasOtherPrices && strings.FROM + ' '}
-								<Conditional if={scratchPriceAvailable}>
-									<Price
-										currencyCode={currencyCode}
-										amount={originalPrice}
-										className='scratch scratch-price'
-									/>
-								</Conditional>
+								{savingsString}
 							</div>
 						</Conditional>
-						<div className='price-composition'>
-							<Conditional
-								if={savingsPercentage >= 3 || savingsString}
-							>
-								<div
-									className='save-booster-tag'
-									data-qa-marker='language-save-booster-tag'
-								>
-									{savingsString}
-								</div>
-							</Conditional>
-							<Price
-								className='price'
-								currencyCode={currencyCode}
-								amount={finalPrice}
-							/>
-						</div>
-					</Conditional>
-					<Conditional if={isSoldOut}>
-						<div
-							className='sold-out'
-							data-qa-marker='language-sold-out'
-						>
-							{strings.SOLD_OUT}
-						</div>
-					</Conditional>
-				</div>
-			</LanguageSelectorListItem>
+						<Price
+							className='price'
+							currencyCode={currencyCode}
+							amount={finalPrice}
+						/>
+					</div>
+				</Conditional>
+				<Conditional if={isSoldOut}>
+					<div
+						className='sold-out'
+						data-qa-marker='language-sold-out'
+					>
+						{strings.SOLD_OUT}
+					</div>
+				</Conditional>
+			</div>
+		</LanguageSelectorListItem>
 	);
 };
