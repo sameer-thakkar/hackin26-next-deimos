@@ -10,7 +10,6 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
 
@@ -19,10 +18,8 @@ import { changePage } from 'Actions/page';
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
@@ -155,31 +152,6 @@ const ConfirmationPage = () => {
 	}, []);
 
 	useEffect(() => {
-		if (hsid) {
-			if (hsid === PROXIMITY_BYPASS) {
-				setProximityExVariant(VARIANTS.PROXIMITY_TREATMENT);
-				return;
-			}
-
-			if (hsid !== HSID_DEFAULT_VALUE && !isProximityExTracked) {
-				setIsProximityExTracked(true);
-
-				const experimentVariant = getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PROXIMITY_CONF_PAGE_EXPERIMENT,
-					hsid,
-					true, //no tracking - this is done in aqua
-				);
-				if (
-					experimentVariant === VARIANTS.PROXIMITY_TREATMENT ||
-					experimentVariant === VARIANTS.PROXIMITY_CONTROL
-				) {
-					setProximityExVariant(experimentVariant);
-				}
-			}
-		}
-	}, [hsid, currentCityCode]);
-
-	useEffect(() => {
 		if (isMobile) return;
 		const overrideToTreatmentFlow =
 			cookies.get()[COOKIE.SANDBOX_ID] === 'nearby_city_treatment';
@@ -217,7 +189,7 @@ const ConfirmationPage = () => {
 				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
 				trackConversion={trackConversionBooleanValue}
-				confProximityExperimentVariant={proximityExVariant}
+				confProximityExperimentVariant={'CONTROL'}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
