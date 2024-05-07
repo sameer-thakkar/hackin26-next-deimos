@@ -1,12 +1,12 @@
 import ReactMarkdown from 'react-markdown';
+// @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
+import htmlParser from 'react-markdown/plugins/html-parser';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { ExternalLinkPopup } from './externalLinkPopup/externalLinkPopup';
 
 const Content = styled.div<{ $hasTopBorder: boolean }>`
 	${({ $hasTopBorder }) =>
@@ -57,41 +57,19 @@ const Content = styled.div<{ $hasTopBorder: boolean }>`
 
 export const ReactMarkdownRenderer = ({
 	hasTopBorder = false,
-	externalLinkPopupHeader,
+	escapeHtml = false,
 	markdown,
-	metadata,
-	enableExternalLinksPopup = false,
 }: {
-	markdown: string;
 	hasTopBorder?: boolean;
 	escapeHtml?: boolean;
-	externalLinkPopupHeader?: string;
-	metadata?: Record<string, any>;
-	enableExternalLinksPopup?: boolean;
+	markdown: string;
 }) => (
 	<Content $hasTopBorder={hasTopBorder}>
 		<ReactMarkdown
-			components={
-				enableExternalLinksPopup
-					? {
-							a({ href, children }) {
-								return (
-									<ExternalLinkPopup
-										href={href ?? ''}
-										externalLinkPopupHeader={
-											externalLinkPopupHeader
-										}
-										metadata={metadata}
-									>
-										{children}
-									</ExternalLinkPopup>
-								);
-							},
-					  }
-					: {}
-			}
-		>
-			{markdown}
-		</ReactMarkdown>
+			escapeHtml={escapeHtml}
+			astPlugins={[htmlParser()]}
+			source={markdown}
+			linkTarget='_blank'
+		/>
 	</Content>
 );

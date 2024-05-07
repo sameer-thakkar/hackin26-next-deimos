@@ -1,8 +1,9 @@
 import React from 'react';
-import ReactMarkdown from 'react-markdown';
+import reactMarkdown from 'react-markdown';
 import styled from 'styled-components';
 
 export const Markdown = ({ source }: any) => {
+	const ReactMarkdown: any = reactMarkdown;
 	return (
 		<div
 			css={`
@@ -38,7 +39,7 @@ export const Markdown = ({ source }: any) => {
 				}
 			`}
 		>
-			<ReactMarkdown>{source}</ReactMarkdown>
+			<ReactMarkdown source={source} />
 		</div>
 	);
 };

@@ -112,7 +112,7 @@ export const LanguageList = ({
 		isSelected,
 		defaultSelection,
 		tourObj,
-		isNextAvailable,
+		isNextAvailable
 	}: onTourSelectProps) => {
 		const lang = getGuidedTourLanguageCode(tourObj);
 		onTourClick?.(lang);

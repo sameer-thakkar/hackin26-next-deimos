@@ -44,7 +44,6 @@ module.exports = async () => ({
 		}),
 		'^@headout/fresh-aer$':
 			'<rootDir>/node_modules/@headout/fresh-aer/lib/module/index.js',
-		'react-markdown': 'react-markdown/react-markdown.min.js',
 	},
 	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
 	testEnvironment: 'jsdom',

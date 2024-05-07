@@ -1,5 +1,7 @@
 import { memo, useLayoutEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
+// @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
+import htmlParser from 'react-markdown/plugins/html-parser';
 import { useSelector } from 'react-redux';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
@@ -187,7 +189,11 @@ export const ClassCard = ({
 
 const MemoizedReactMarkdown = memo(
 	({ cleanedUpVariantInfo }: { cleanedUpVariantInfo: string }) => (
-		<ReactMarkdown>{cleanedUpVariantInfo}</ReactMarkdown>
+		<ReactMarkdown
+			astPlugins={[htmlParser()]}
+			source={cleanedUpVariantInfo ?? ''}
+			linkTarget='_blank'
+		/>
 	),
 );
 

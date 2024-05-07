@@ -452,16 +452,6 @@ const VariantCard = ({
 						<ReactMarkdownRenderer
 							markdown={finalVariantInfo}
 							hasTopBorder
-							externalLinkPopupHeader={
-								variantName ? variantName : name
-							}
-							metadata={{
-								[ANALYTICS_PROPERTIES.VARIANT_NAME]:
-									variantName ?? name,
-								[ANALYTICS_PROPERTIES.VARIANT_ID]: variantId,
-								[ANALYTICS_PROPERTIES.LABEL]: finalVariantInfo,
-							}}
-							enableExternalLinksPopup
 						/>
 					</Conditional>
 				</Body>

@@ -144,6 +144,7 @@ const BookPageBanner = ({
 	shouldClampText = false,
 	isExperimentalSelectPage = false,
 }: BookPageBannerProps) => {
+	const Markdown: any = ReactMarkdown;
 	const [clampText, setClampText] = React.useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = React.useState(false);
 	const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
@@ -178,7 +179,7 @@ const BookPageBanner = ({
 					</LSpan>
 				)}
 				<div className='markdown-wrapper'>
-					<ReactMarkdown>{markdown}</ReactMarkdown>
+					<Markdown source={markdown} />
 				</div>
 				{clampText && isTextClamped && (
 					<button className='read-more-button' onClick={unClampText}>

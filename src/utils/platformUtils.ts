@@ -124,11 +124,6 @@ class PlatformUtils {
 		return ua?.includes('safari') && !ua?.includes('chrome');
 	}
 
-	static isFirefox(useragent = '') {
-		const ua = useragent?.toLowerCase();
-		return ua?.includes('firefox');
-	}
-
 	static isIPhone() {
 		return navigator.userAgent.match(/iPhone|iPad|iPod/i);
 	}

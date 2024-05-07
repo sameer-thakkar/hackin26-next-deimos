@@ -166,7 +166,6 @@ export const ANALYTICS_PROPERTIES = {
 	CLICK_COUNT: 'Click Count',
 	CARD_TYPE: 'Card Type',
 	EXPANSION_TYPE: 'Expansion Type',
-	VARIANT_NAME: 'Variant Name',
 	DATE_RANGE_SELECTED: 'Date Range Selected',
 	DRAWER_TYPE: 'Drawer Type',
 };
@@ -341,7 +340,6 @@ export const ANALYTICS_EVENTS = {
 		CATEGORY_CTA_CLICKED: 'Category Page CTA Clicked',
 	},
 	PAGINATION_CLICKED: 'Pagination Clicked',
-	VARIANT_CARD_CTA_CLICKED: 'Variant Card CTA Clicked',
 };
 
 export const SELECT_PAGE = {

@@ -2,8 +2,6 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { COLORS } from '@headout/fresh-aer';
-
 import { BroadwayItineraryCardProps } from 'Components/common/broadwayItineraryCard/interface';
 import {
 	DashedBorder,
@@ -48,6 +46,7 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
+import { COLORS } from '@headout/fresh-aer';
 
 export const BookingItineraryCard = ({
 	id,
