@@ -1,4 +1,5 @@
 import React, { FC } from 'react';
+import { useSelector } from 'react-redux';
 
 import PageLoader from 'Components/common/pageLoader';
 import { DateStrip } from 'Components/mobile/experimentalSelectScreen/dateStrip';
@@ -7,10 +8,14 @@ import { ProductHeader } from 'Components/mobile/experimentalSelectScreen/produc
 import { VariantSection } from 'Components/mobile/experimentalSelectScreen/variants';
 
 import { useVariantCard, VariantCardProvider } from 'Contexts/variantContext';
+import { getPricing } from 'Utils/stateUtils';
 
 const MobileSelectScreen: FC = () => {
-	const { isPriceFetchInProgress } = useVariantCard();
-	if (isPriceFetchInProgress) return <PageLoader />;
+	const { isPriceFetchInProgress, tgid, isSelectPage } = useVariantCard();
+	const pricing = useSelector(state => getPricing(state, tgid));
+
+	if (isPriceFetchInProgress || !pricing || !isSelectPage)
+		return <PageLoader />;
 
 	return (
 		<>

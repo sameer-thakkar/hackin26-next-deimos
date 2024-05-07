@@ -43,7 +43,8 @@ type DateListEntry = { label: string; value: string };
 export const DateStrip = () => {
 	const [dateList, setDateList] = useState<DateListEntry[]>([]);
 
-	const { tgid, showCalendar, toggleCalendar } = useVariantCard();
+	const { tgid, showCalendar, toggleCalendar, setCardsLoading } =
+		useVariantCard();
 	const dispatch = useDispatch();
 
 	const {
@@ -123,6 +124,7 @@ export const DateStrip = () => {
 			return;
 		}
 		if (selectedDate !== dateItem.value) {
+			setCardsLoading(true);
 			removeSelection();
 
 			setTimeout(() => {
@@ -229,6 +231,7 @@ export const DateStrip = () => {
 					id={tgid}
 					onClose={() => {
 						removeSelection();
+						setCardsLoading(true);
 						toggleCalendar(false);
 						trackEvent({
 							eventName: 'Select Page Drawer Closed',

@@ -58,8 +58,7 @@ const AccordionTitle = styled.div<{ isOpen: boolean }>`
 	gap: 0.6rem;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-	transition: margin-top 300ms cubic-bezier(0, 0, 0.3, 1);
-	// margin-top: ${({ isOpen }) => (isOpen ? '-1rem' : '0')};
+	transition: margin-top 350ms cubic-bezier(0, 0, 0.3, 1);
 	.chevron {
 		margin-top: 0.3rem;
 		transform: rotate(${({ isOpen }) => (isOpen ? '180deg' : '0')});
@@ -70,7 +69,7 @@ const AccordionTitle = styled.div<{ isOpen: boolean }>`
 const AccordionContent = styled.div<{ isOpen: boolean }>`
 	background: #f8f8f880;
 	max-height: ${({ isOpen }) => (isOpen ? '40rem' : '0')};
-	transition: max-height 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	transition: max-height 350ms cubic-bezier(0.7, 0, 0.3, 1);
 	overflow: hidden;
 
 	li:last-child {

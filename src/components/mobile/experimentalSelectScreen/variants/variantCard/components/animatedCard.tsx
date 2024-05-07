@@ -107,8 +107,8 @@ export const AnimatedCard = forwardRef(
 const ToggleReadMoreButton = ({ onClick, isExpanded }: any) => (
 	<ReadMoreButton $addTopMargin={false} onClick={onClick}>
 		{isExpanded
-			? strings.SHARED_AIRPORT_TRANSFER.READ_LESS
-			: strings.READ_MORE}
+			? strings.NEW_SELECT_PAGE.READ_LESS
+			: strings.NEW_SELECT_PAGE.READ_MORE}
 	</ReadMoreButton>
 );
 

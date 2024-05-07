@@ -16,7 +16,7 @@ import {
 	getPricing,
 } from 'Utils/stateUtils';
 
-import { setBookingTourId } from 'Actions/booking';
+import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
 import { SecondaryInclusions } from './components/inclusions/secondaryInclusions';
 import { Loader } from './components/loader';
@@ -33,21 +33,19 @@ type Props = {
 	tgid: string;
 	tour: any;
 	cardIndex: number;
+	isSingleTour?: boolean;
 };
 
 export const VariantCard: React.FC<Props> = memo(
-	({ tgid, tour, cardIndex }) => {
+	({ tgid, tour, cardIndex, isSingleTour }) => {
 		const cardRef = useRef<HTMLDivElement>(null);
-		const { bookingStage } = useVariantCard();
+		const { bookingStage, cardsLoading } = useVariantCard();
 		const dispatch = useDispatch();
 
-		const { pricing, booking, isPriceFetchInProgress } = useSelector(
-			state => ({
-				pricing: getPricing(state, tgid),
-				booking: getBooking(state, tgid),
-				isPriceFetchInProgress: getPriceFetchingStatus(state, tgid),
-			}),
-		);
+		const { pricing, booking } = useSelector(state => ({
+			pricing: getPricing(state, tgid),
+			booking: getBooking(state, tgid),
+		}));
 
 		const isSelected = useMemo(
 			() => Number(tour?.tourId) === booking?.selectedTourId,
@@ -63,16 +61,7 @@ export const VariantCard: React.FC<Props> = memo(
 				),
 			[tour?.inventory, pricing?.currency, tour?.hasOtherPrices],
 		);
-
-		const [loading, setLoading] = useState<boolean>(false);
 		const [isMoreDetailsExpanded, setMoreDetailsExpanded] = useState(false);
-
-		useEffect(() => {
-			setLoading(true);
-			setTimeout(() => {
-				setLoading(false);
-			}, 300);
-		}, [booking?.selectedDate]);
 
 		useEffect(() => {
 			let timeoutClearer: () => void;
@@ -104,13 +93,27 @@ export const VariantCard: React.FC<Props> = memo(
 			}
 		}, [isSelected, listingPrice, tour?.closestAvailable, dispatch]);
 
+		useEffect(() => {
+			if (isSingleTour) {
+				dispatch(
+					setBookingTourId({
+						id: tgid,
+						tourId: Number(tour?.tourId),
+						defaultSelection: false,
+					}),
+				);
+				dispatch(
+					setBookingVariantId({
+						id: tgid,
+						variantId: Number(tour.variantId),
+						defaultSelection: false,
+					}),
+				);
+			}
+		}, [dispatch, isSingleTour, tgid, tour.tourId, tour.variantId]);
+
 		return (
-			<RenderOneOf
-				positionalConditions={[
-					!isPriceFetchInProgress && !loading,
-					isPriceFetchInProgress || loading,
-				]}
-			>
+			<RenderOneOf positionalConditions={[!cardsLoading, cardsLoading]}>
 				<>
 					<Conditional if={bookingStage && isSelected}>
 						<TimePaxBottomSheet tour={tour} tgid={tgid} />
@@ -132,15 +135,17 @@ export const VariantCard: React.FC<Props> = memo(
 							cardIndex={cardIndex}
 						/>
 
-						<SecondaryInclusions
-							element={cardRef.current as HTMLDivElement}
-							variantName={tour?.tour?.variantName}
-							setMoreDetailsExpanded={setMoreDetailsExpanded}
-						>
-							<ReactMarkdown>
-								{tour?.tour?.variantInfo}
-							</ReactMarkdown>
-						</SecondaryInclusions>
+						<Conditional if={tour?.tour?.variantInfo}>
+							<SecondaryInclusions
+								element={cardRef.current as HTMLDivElement}
+								variantName={tour?.tour?.variantName}
+								setMoreDetailsExpanded={setMoreDetailsExpanded}
+							>
+								<ReactMarkdown>
+									{tour?.tour?.variantInfo}
+								</ReactMarkdown>
+							</SecondaryInclusions>
+						</Conditional>
 					</VariantCardWrapper>
 				</>
 				<Loader />

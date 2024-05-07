@@ -9,7 +9,6 @@ import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTourDate,
-	getGuidedTourLanguageCode,
 	hasReservedSessionExpired,
 	isComboVariant,
 	isExternalSeatmapProduct,
@@ -66,11 +65,13 @@ import {
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
 	THREE_DS_REDIRECT_TYPE,
+	TOUR_PROPERTIES,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
+import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 
@@ -1896,4 +1897,13 @@ export const getTotalGuestCount = (booking: any) => {
 		(acc: number, selectionValue: number) => acc + selectionValue,
 		0,
 	);
+};
+
+export const isGuidedTourExperiment = (product: any) => {
+	const tourVariants = product?.variants?.map(({ tours }: any) => tours[0]);
+	const isGuidedTour = Object.keys(
+		generatePotentialPropertyValuesMap(tourVariants),
+	)?.includes(TOUR_PROPERTIES.LANG);
+
+	return isGuidedTour;
 };

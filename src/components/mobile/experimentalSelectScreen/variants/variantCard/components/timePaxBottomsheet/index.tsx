@@ -63,7 +63,6 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const { bookingStage, changeBookingState, isDefaultTime } =
 		useVariantCard();
 
-	const bottomSheetRef = useRef<any>(null);
 	const timeListRef = useRef<HTMLDivElement>(null);
 	const paxListRef = useRef<HTMLDivElement>(null);
 
@@ -212,7 +211,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 
 				<div
 					onClick={() => {
-						bottomSheetRef.current.closeSheet();
+						changeBookingState(null);
 					}}
 					className='close-icon'
 				>
@@ -227,7 +226,6 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	};
 
 	const closeSheet = useCallback(() => {
-		bottomSheetRef.current?.closeSheet();
 		trackEvent({
 			eventName: 'Select Page Drawer Closed',
 			drawerType:
@@ -238,7 +236,6 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 
 	return (
 		<DraggableBottomSheet
-			ref={bottomSheetRef}
 			onCloseCompletion={() => {
 				closeSheet();
 			}}

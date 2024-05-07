@@ -36,7 +36,10 @@ import {
 	setCheckoutPageInfo,
 	validateLiveInventoryFromCache,
 } from 'Utils/bookingFlowUtils';
-import { getTourSelectionState } from 'Utils/bookingUtils';
+import {
+	getTourSelectionState,
+	isGuidedTourExperiment,
+} from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -53,7 +56,6 @@ import {
 	hasComboVariants,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -118,7 +120,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
-	DISABLE_SELECT_EXPERIMENT_LIST,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	HSID_DEFAULT_VALUE,
@@ -556,7 +557,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isMobile &&
 		id &&
 		product &&
-		!DISABLE_SELECT_EXPERIMENT_LIST.includes(id) &&
+		!isGuidedTourExperiment(product) &&
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
 	) {
 		if (query?.experimentVariant) {

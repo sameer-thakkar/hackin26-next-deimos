@@ -6,7 +6,6 @@ import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 
 import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
-import { MobileSelectScreenWrapper } from 'Containers/mobile/mobileSelectScreen';
 
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
@@ -17,6 +16,7 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { isGuidedTourExperiment } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -45,7 +45,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	DISABLE_SELECT_EXPERIMENT_LIST,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -224,6 +223,16 @@ const SharedAirportTransferSelectScreenDesktop = dynamic(
 	},
 );
 
+const MobileSelectScreenWrapper = dynamic(
+	() =>
+		import('Containers/mobile/mobileSelectScreen').then(
+			({ MobileSelectScreenWrapper }) => MobileSelectScreenWrapper,
+		),
+	{
+		loading: PageLoader,
+	},
+);
+
 type BookingFlowRouteScreenProps = {
 	location?: any;
 	calculatedLocationFromQuery?: any;
@@ -344,12 +353,12 @@ const BookingFlowRouteScreen = ({
 
 	useEffect(() => {
 		if (
-			!DISABLE_SELECT_EXPERIMENT_LIST.includes(id) &&
+			!isGuidedTourExperiment(product) &&
 			hsid &&
 			!isDesktop &&
 			hsid !== HSID_DEFAULT_VALUE &&
 			product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-			stageAsPerUrl.includes('select')
+			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
 		)
 			trackEvent({
 				eventName: 'Experiment Viewed',

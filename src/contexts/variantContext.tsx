@@ -2,6 +2,7 @@ import {
 	createContext,
 	useCallback,
 	useContext,
+	useEffect,
 	useMemo,
 	useState,
 } from 'react';
@@ -49,6 +50,9 @@ type ProductContextType = {
 	isDefaultTime: boolean;
 	setDefaultTime: (state: boolean) => void;
 	isPriceFetchInProgress: boolean;
+	isSelectPage: boolean;
+	cardsLoading: boolean;
+	setCardsLoading: (state: boolean) => void;
 };
 
 const VariantCardContext = createContext({} as ProductContextType);
@@ -57,11 +61,22 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 	const router = useRouter();
 
 	const {
-		query: { id },
+		query: { id, slug },
 	} = router;
 
 	const [showCalendar, setShowCalendar] = useState(false);
 	const [isDefaultTime, setDefaultTime] = useState(false);
+	const [cardsLoading, setCardsLoading] = useState(false);
+
+	useEffect(() => {
+		if (cardsLoading) {
+			const timeout = setTimeout(() => {
+				setCardsLoading(false);
+			}, 300);
+
+			return () => timeout && clearTimeout(timeout);
+		}
+	}, [cardsLoading]);
 
 	const changeBookingState = (stage: BOOKING_STAGE_TYPE | null) => {
 		let newQuery: { [key: string]: any } = { ...router.query };
@@ -70,6 +85,7 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 			newQuery.selectionStage = stage;
 		} else {
 			delete newQuery.selectionStage;
+			return router.back();
 		}
 
 		const method =
@@ -175,6 +191,10 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 				isDefaultTime,
 				setDefaultTime,
 				isPriceFetchInProgress,
+				isSelectPage:
+					slug?.includes(BOOKING_FLOW_STAGE.SELECT) || false,
+				cardsLoading,
+				setCardsLoading,
 			}}
 		>
 			{children}

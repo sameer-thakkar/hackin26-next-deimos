@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import PageLoader from 'Components/common/pageLoader';
+
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { useVariantCard } from 'Contexts/variantContext';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -70,18 +72,24 @@ export const VariantSection: React.FC = () => {
 	}, []);
 
 	return (
-		<VariantSectionWrapper id='variantSection' ref={variantsRef}>
-			<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
-			<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
-				{sortedVariantList?.map((tour, index) => (
-					<VariantCard
-						tgid={tgid}
-						key={`${tour.tourId}${tour.variantId}${index}`}
-						tour={tour}
-						cardIndex={index}
-					/>
-				))}
-			</VariantsWrapper>
-		</VariantSectionWrapper>
+		<>
+			<VariantSectionWrapper id='variantSection' ref={variantsRef}>
+				<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
+				<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
+					{sortedVariantList?.map((tour, index) => (
+						<VariantCard
+							tgid={tgid}
+							key={`${tour.tourId}${tour.variantId}${index}`}
+							tour={tour}
+							cardIndex={index}
+							isSingleTour={sortedVariantList?.length === 1}
+						/>
+					))}
+				</VariantsWrapper>
+			</VariantSectionWrapper>
+			{(!sortedVariantList?.length || !booking?.selectedDate) && (
+				<PageLoader />
+			)}
+		</>
 	);
 };

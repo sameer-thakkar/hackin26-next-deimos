@@ -82,7 +82,7 @@ export const InfoSection = () => {
 								Action: isOpen ? 'Collapse' : 'Expand',
 							});
 						}}
-						showToggleButton
+						showToggleButton={!isSingleItem}
 					></AnimatedCard>
 				</InfoBox>
 			</Conditional>
