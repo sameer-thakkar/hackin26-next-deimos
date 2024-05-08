@@ -169,7 +169,6 @@ const TimeListWrapper = styled.div<{
       `
 			: ''};
 	&.hovered {
-		background: red;
 		border-radius: 0.4rem;
 	}
 	&:hover {
