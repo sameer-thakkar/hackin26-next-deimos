@@ -193,6 +193,10 @@ const CollectionsPage = (props: any) => {
 				'Layout Type': COLLECTION_TYPE.POI,
 				'Headout Picks': picksInfoIds.length,
 				'Experiences Shown': sectionTourGroupIds.length,
+				...(query?.clusterId !== null &&
+					query?.clusterId !== undefined && {
+						'Cluster ID': query.clusterId,
+					}),
 			});
 		}
 	}, [id]);

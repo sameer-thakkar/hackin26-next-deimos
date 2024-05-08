@@ -86,7 +86,7 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { product, lang, error, currentCityCode } = this.props;
+		const { product, lang, error, currentCityCode, query } = this.props;
 
 		if (error) return;
 
@@ -115,6 +115,10 @@ class ProductPageElements extends ProductPageBase {
 			...(isOpenDated && { 'Flow Type': flowType }),
 			[ANALYTICS_PROPERTIES.EXPERIENCE_CONTENT_TYPE]:
 				product.contentMachineTranslated ? 'MT' : 'HT',
+			...(query?.clusterId !== null &&
+				query?.clusterId !== undefined && {
+					'Cluster ID': query.clusterId,
+				}),
 		});
 
 		const recentlyViewedProductObj = {
