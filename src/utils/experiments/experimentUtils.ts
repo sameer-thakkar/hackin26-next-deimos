@@ -38,7 +38,7 @@ export const getABTestingVariant = (
 	cookies: any,
 	noTrack = false,
 ) => {
-	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
+	const experiment = (EXPERIMENTS as any)[EXPERIMENT_TYPE];
 	const variant = resolveBucket(experiment, cookies);
 	if (!noTrack)
 		trackEvent({
@@ -58,7 +58,7 @@ export const getABTestingVariantBySandboxId = (
 	noTrack = false,
 	additionalEventProps: any = {},
 ) => {
-	const experiment: any = EXPERIMENTS[EXPERIMENT_NAME];
+	const experiment: any = (EXPERIMENTS as any)[EXPERIMENT_NAME];
 	const variant: string = experiment.getBucket(new UniqueId(sandboxId));
 	if (!noTrack && sandboxId !== HSID_DEFAULT_VALUE)
 		trackEvent({
