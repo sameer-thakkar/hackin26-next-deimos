@@ -326,7 +326,7 @@ CategoryPage.getInitialProps = async ({
 	if (!categoryInfo) {
 		return renderError(res, 404);
 	}
-	const { metaTitle, metaDescription, urlSlugs } = categoryInfo;
+	const { heading, metaTitle, metaDescription, urlSlugs } = categoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(res, `${correctUrlSlug}`, 301);
@@ -364,7 +364,7 @@ CategoryPage.getInitialProps = async ({
 		serverPrismicLongFormContent,
 		productListLimit,
 		helmetFunctions: {
-			title: metaTitle,
+			title: metaTitle || `${heading} | Headout`,
 			metaDescription,
 			canonicalUrl: `${getCategoryCanonicalUrl({
 				urlSlugs,
