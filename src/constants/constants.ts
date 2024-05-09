@@ -2650,6 +2650,9 @@ export const GIF_LOADER_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/heado
 
 export const GIF_LOADER_WHITE_BG_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoaderWhiteBg.gif`;
 
+export const SIGNED_OUT_USER_IMG_SRC = `https://${CDN_IMGIX_BASE_SERVER}/assets/images/credits/SignedOutUser.png`;
+
+export const MANAGE_BOOKING_VIEW_CREDITS = 'manage_booking_view_credits';
 export const BOOKING_STAGES: {
 	PAX_SELECTION: string;
 	TIME_SELECTION: string;

@@ -2173,6 +2173,16 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Apenas um destino disponível',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Apenas um aeroporto disponível',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS:
+			'Acesse os seus créditos na carteira digital da Headout',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Seus créditos estão seguros em sua carteira da Headout. Para verificar seu saldo, faça login com: ',
+		CREDITS_SECURE:
+			'Seus créditos estão guardados de forma segura na sua carteira digital da Headout. Faça o login para visualizar o saldo disponível.',
+	},
+
 	PAYABLE_PER_PERSON: 'Preço por pessoa',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinos futuros',

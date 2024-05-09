@@ -212,14 +212,22 @@ type ProfilePageElementsProps = {
 
 class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	componentDidMount() {
-		const { onMountDispatch, currentCityCode, cookies } = this.props;
+		const { onMountDispatch, currentCityCode, cookies, user } = this.props;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onMountDispatch({ cityCode: currentCityCode, cookies });
-		if (cookies?.[COOKIE.IS_SIGNED_IN]) {
+
+		const activeTab = this.getActiveTab();
+		const isCreditsPage = activeTab === PROFILE_PAGE_TAB.CREDITS;
+		const isBookingsPage = activeTab === PROFILE_PAGE_TAB.BOOKING;
+
+		if (!(isCreditsPage || isBookingsPage)) {
 			trackPageView({
 				pageType: PAGE_TYPE.ACCOUNT,
+				isUserLoggedIn: user ? 'Yes' : 'No',
 			});
-		} else {
+		}
+
+		if (!cookies?.[COOKIE.IS_SIGNED_IN] && !isCreditsPage) {
 			Router.replace('/');
 		}
 	}
@@ -346,7 +354,12 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	render() {
 		// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 		const { helmetFunctions, user } = this.props;
-		if (!user) return <PageLoader />;
+		const activeTab = this.getActiveTab();
+
+		if (!user && activeTab !== PROFILE_PAGE_TAB.CREDITS) {
+			return <PageLoader />;
+		}
+
 		return (
 			<div className='profile-page-desktop-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />

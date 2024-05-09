@@ -2174,6 +2174,14 @@ export const IT = {
 		ONLY_ONE_DESTINATION_AVAILABLE: 'È disponibile una sola destinazione',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'È disponibile un solo aeroporto',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: 'Accedi ai tuoi crediti con il wallet Headout',
+		CREDITS_SECURE_WITH_EMAIL:
+			'I tuoi crediti sono memorizzati in modo sicuro nel tuo portafoglio Headout. Per controllare il saldo, accedi con: ',
+		CREDITS_SECURE:
+			'I tuoi crediti sono conservati in modo sicuro nel wallet Headout. Effettua il login per visualizzare il saldo.',
+	},
 	PAYABLE_PER_PERSON: 'Prezzo a persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',

@@ -2201,6 +2201,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Une seule destination est disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Un seul aéroport est disponible',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: 'Accédez à vos crédits avec le portefeuille Headout',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Vos crédits sont en sécurité dans votre portefeuille Headout. Pour vérifier votre solde, connectez-vous avec : ',
+		CREDITS_SECURE:
+			'Vos crédits sont gardés en sécurité dans votre portefeuille Headout. Connectez-vous pour consulter le solde de votre portefeuille.',
+	},
+
 	PAYABLE_PER_PERSON: 'Prix par personne',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Prochaines destinations',

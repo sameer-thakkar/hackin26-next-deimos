@@ -2221,6 +2221,15 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Only one airport is available',
 		SELECT_YOUR_TICKET: 'Select your ticket',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: 'Access your credits with Headout wallet',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Your credits are securely stored in your Headout wallet. To check your balance log in with: ',
+		CREDITS_SECURE:
+			'Your credits are securely stored in your Headout wallet. Login to view your wallet balance.',
+	},
+
 	PAYABLE_PER_PERSON: 'Payable per person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Upcoming destinations',

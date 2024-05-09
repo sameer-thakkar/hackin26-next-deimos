@@ -2171,6 +2171,15 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Es ist nur ein Ziel verfügbar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Es ist nur ein Flughafen verfügbar',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: 'Credits in Ihrer Headout Wallet',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Ihre Guthaben werden sicher in Ihrer Headout-Brieftasche gespeichert. Um Ihren Kontostand zu überprüfen, melden Sie sich mit: ',
+		CREDITS_SECURE:
+			'Ihre Credits sind sicher in Ihrer Headout Wallet gespeichert. Melden Sie sich an, um Ihr Wallet-Guthaben einzusehen.',
+	},
+
 	PAYABLE_PER_PERSON: 'Preis pro Person',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Kommende Reiseziele',

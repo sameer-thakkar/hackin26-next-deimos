@@ -1,12 +1,13 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
 
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 
+import { trackPageView } from 'Utils/analytics';
 import { convertibleFormatPrice, createSanitisedIdentifer } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -20,7 +21,7 @@ import {
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 
-import { COOKIE, SORT_TYPE } from 'Constants/constants';
+import { COOKIE, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import CoinSVG from '../../assets/svg/Coin';
@@ -33,6 +34,7 @@ import LP from './localizedTags/localizedParagraph';
 import LSpan from './localizedTags/localizedSpan';
 import CityCardList from './cityCardListV2';
 import Conditional from './conditional';
+import { NonLoggedInContent } from './nonLoggedInCreditsContent';
 import PageLoader from './pageLoader';
 import ProductCardList from './productCardList';
 
@@ -130,6 +132,8 @@ const CreditText = styled.div`
 	letter-spacing: 0.6px;
 `;
 
+const BEST_SELLING_PRODUCT_CITY_CODES = ['DUBAI', 'PARIS', 'NEW_YORK'];
+
 type CreditsSectionElementsProps = {
 	user?: any;
 	isFetchingUserInfo?: boolean;
@@ -137,11 +141,18 @@ type CreditsSectionElementsProps = {
 	cookies?: any;
 	location?: any;
 	citiesMap?: any;
-	onFetchUser?: (...args: any[]) => any;
-	fetchProducts?: (...args: any[]) => any;
+	cityCodes?: any;
+	bestSellerProductIds?: any;
+	onFetchUser: (...args: any[]) => void;
+	fetchProducts: (...args: any[]) => void;
 };
 
-type CreditsSectionElementsState = any;
+type CreditsSectionElementsState = {
+	isMobile: boolean;
+	hasUpdatedUserInfo: boolean;
+	isLoading: boolean;
+};
+
 class CreditsSectionElements extends React.Component<
 	CreditsSectionElementsProps,
 	CreditsSectionElementsState
@@ -149,32 +160,45 @@ class CreditsSectionElements extends React.Component<
 	state = {
 		isMobile: !PlatformUtils.isDesktop(),
 		hasUpdatedUserInfo: false,
+		isLoading: true,
 	};
 
 	componentDidMount() {
 		window.scrollTo(0, 0);
 		this.handleUserFlow();
 		this.fetchBestsellingProducts();
+		this.trackAccountPageViewed();
+	}
+
+	trackAccountPageViewed() {
+		const { isFetchingUserInfo, user } = this.props;
+		trackPageView({
+			pageType: PAGE_TYPE.ACCOUNT,
+			isUserLoggedIn: user && !isFetchingUserInfo ? 'Yes' : 'No',
+		});
 	}
 
 	fetchUser = () => {
-		const { cookies, onFetchUser } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		const { cookies, onFetchUser = () => {} } = this.props;
+
 		onFetchUser({
 			cookies,
-			onSuccess: () => this.setState({ hasUpdatedUserInfo: true }),
+			onSuccess: () =>
+				this.setState({ hasUpdatedUserInfo: true, isLoading: false }),
+			onRequestFinish: () => this.setState({ isLoading: false }),
 		});
 	};
 
 	handleUserFlow = () => {
 		const { cookies, user, isFetchingUserInfo } = this.props;
 		const isUserSignedIn = cookies?.[COOKIE.IS_SIGNED_IN];
+
 		if (!isUserSignedIn) {
-			Router.replace('/');
+			this.setState({ isLoading: false });
 		} else if (!user && !isFetchingUserInfo) {
 			this.fetchUser();
 		} else {
-			this.setState({ hasUpdatedUserInfo: true });
+			this.setState({ hasUpdatedUserInfo: true, isLoading: false });
 		}
 	};
 
@@ -183,147 +207,155 @@ class CreditsSectionElements extends React.Component<
 			fetchProducts,
 			params: { lang },
 		} = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		fetchProducts({
-			cityCode: 'DUBAI',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
-			lang,
-		});
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		fetchProducts({
-			cityCode: 'PARIS',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
-			lang,
-		});
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		fetchProducts({
-			cityCode: 'NEW_YORK',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
-			lang,
+
+		BEST_SELLING_PRODUCT_CITY_CODES.forEach(cityCode => {
+			fetchProducts({
+				cityCode,
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
+				lang,
+			});
 		});
 	};
 
-	retryCount = 0;
-
 	render() {
-		// @ts-expect-error TS(2339): Property 'cityCodes' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { user, params, citiesMap, cityCodes, bestSellerProductIds } =
-			this.props;
-		const { hasUpdatedUserInfo, isMobile } = this.state;
+		const {
+			user,
+			params,
+			citiesMap,
+			cityCodes,
+			bestSellerProductIds,
+			isFetchingUserInfo,
+		} = this.props;
+		const { isMobile, isLoading } = this.state;
 
-		if (!user || !hasUpdatedUserInfo) return <PageLoader />;
+		if (user) {
+			const { lang } = params;
+			const { walletCredits } = user;
 
-		const { lang } = params;
-		const { walletCredits } = user;
-
-		return (
-			<StyledCreditsSection className='credits-section'>
-				<Conditional if={!isMobile}>
-					<div
-						style={{ marginTop: '23px' }}
-						className='credits-subsection'
-					>
-						<LH1>
-							{
-								strings.PROFILE_PAGE.CREDITS_SECTION
-									.EMPTY_CREDITS.TITLE
-							}
-						</LH1>
-					</div>
-				</Conditional>
-				<div
-					style={{ marginTop: `${isMobile ? '5em' : '16px'}` }}
-					className='credits-subsection'
-				>
-					<div
-						style={{
-							backgroundColor: '#F8F6FF',
-							borderRadius: 16,
-							padding: '0px 24px',
-						}}
-						className='credits-value'
-					>
-						<CreditText>
-							{convertibleFormatPrice(user)}
-							<CoinSVG />
-						</CreditText>
-					</div>
-					{walletCredits > 0 ? (
-						<div className='total-credits-note'>
-							<LSpan style={{ color: '#444444' }}>
-								{
-									strings.PROFILE_PAGE.CREDITS_SECTION.INFO
-										.MESSAGE
-								}
-							</LSpan>
-						</div>
-					) : (
-						<div className='empty-credits-note'>
-							<LSpan style={{ color: '#6600CC' }}>
+			return (
+				<StyledCreditsSection className='credits-section'>
+					<Conditional if={!isMobile}>
+						<div
+							style={{ marginTop: '23px' }}
+							className='credits-subsection'
+						>
+							<LH1>
 								{
 									strings.PROFILE_PAGE.CREDITS_SECTION
-										.EMPTY_CREDITS.MESSAGE
+										.EMPTY_CREDITS.TITLE
 								}
-							</LSpan>
+							</LH1>
 						</div>
-					)}
-				</div>
-
-				<div className='credits-subsection'>
-					<div className='credits-info-title'>
-						<LH2>
-							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.TITLE}
-						</LH2>
+					</Conditional>
+					<div
+						style={{ marginTop: `${isMobile ? '5em' : '16px'}` }}
+						className='credits-subsection'
+					>
+						<div
+							style={{
+								backgroundColor: '#F8F6FF',
+								borderRadius: 16,
+								padding: '0px 24px',
+							}}
+							className='credits-value'
+						>
+							<CreditText>
+								{convertibleFormatPrice(user)}
+								<CoinSVG />
+							</CreditText>
+						</div>
+						{walletCredits > 0 ? (
+							<div className='total-credits-note'>
+								<LSpan style={{ color: '#444444' }}>
+									{
+										strings.PROFILE_PAGE.CREDITS_SECTION
+											.INFO.MESSAGE
+									}
+								</LSpan>
+							</div>
+						) : (
+							<div className='empty-credits-note'>
+								<LSpan style={{ color: '#6600CC' }}>
+									{
+										strings.PROFILE_PAGE.CREDITS_SECTION
+											.EMPTY_CREDITS.MESSAGE
+									}
+								</LSpan>
+							</div>
+						)}
 					</div>
-					<div className='credits-info-desc'>
-						<LP>
-							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.DESC}
-						</LP>
-					</div>
-				</div>
 
-				<div className='credits-subsection'>
-					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.EXPLORE}</LH3>
-					{isMobile ? (
-						<HorizontalCityCardList
-							paramLang={lang}
-							cityCodes={cityCodes}
-							citiesMap={citiesMap}
-							// @ts-expect-error TS(2322): Type '{ paramLang: any; cityCodes: any; citiesMap:... Remove this comment to see the full error message
-							imageInView={4}
-							isCreditsPage={true}
-						/>
-					) : (
-						<CityCardList
-							renderImagesInServer={true}
-							paramLang={lang}
-						/>
-					)}
-				</div>
-				<div className='credits-subsection credits-mobile-nav-spacing'>
-					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.BROWSE}</LH3>
-					{isMobile ? (
-						<RevampedProductCardGrid
-							productIds={bestSellerProductIds}
-							showCityName={true}
-							horizontal={true}
-							parentIdentifier={createSanitisedIdentifer(
-								'credits-subsection',
-							)}
-						/>
-					) : (
-						<ProductCardList
-							productIds={bestSellerProductIds}
-							showCityName={true}
-							parentIdentifier={createSanitisedIdentifer(
-								'credits-subsection',
-							)}
-							arrowIconTopPosition='25%'
-						/>
-					)}
-				</div>
-			</StyledCreditsSection>
-		);
+					<div className='credits-subsection'>
+						<div className='credits-info-title'>
+							<LH2>
+								{
+									strings.PROFILE_PAGE.CREDITS_SECTION.INFO
+										.TITLE
+								}
+							</LH2>
+						</div>
+						<div className='credits-info-desc'>
+							<LP>
+								{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.DESC}
+							</LP>
+						</div>
+					</div>
+
+					<div className='credits-subsection'>
+						<LH3>
+							{strings.PROFILE_PAGE.CREDITS_SECTION.EXPLORE}
+						</LH3>
+						{isMobile ? (
+							<HorizontalCityCardList
+								paramLang={lang}
+								cityCodes={cityCodes}
+								citiesMap={citiesMap}
+								imagesInView={4}
+								isCreditsPage={true}
+							/>
+						) : (
+							<CityCardList
+								renderImagesInServer={true}
+								paramLang={lang}
+							/>
+						)}
+					</div>
+					<div className='credits-subsection credits-mobile-nav-spacing'>
+						<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.BROWSE}</LH3>
+						{isMobile ? (
+							<RevampedProductCardGrid
+								productIds={bestSellerProductIds}
+								showCityName={true}
+								horizontal={true}
+								parentIdentifier={createSanitisedIdentifer(
+									'credits-subsection',
+								)}
+							/>
+						) : (
+							<ProductCardList
+								productIds={bestSellerProductIds}
+								showCityName={true}
+								parentIdentifier={createSanitisedIdentifer(
+									'credits-subsection',
+								)}
+								arrowIconTopPosition='25%'
+							/>
+						)}
+					</div>
+				</StyledCreditsSection>
+			);
+		}
+
+		if (isFetchingUserInfo || isLoading) {
+			return <PageLoader />;
+		} else {
+			return (
+				<NonLoggedInContent
+					isDesktop={!isMobile}
+					queryParams={params}
+				/>
+			);
+		}
 	}
 }
 

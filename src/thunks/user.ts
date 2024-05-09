@@ -76,11 +76,16 @@ const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
 };
 
 export const fetchUserDetails =
-	({ req, onSuccess }: any) =>
+	({ req, onSuccess, onRequestFinish }: any) =>
 	(dispatch: any, getState: any) => {
 		const allCookies = Cookies.get();
 		const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
-		if (!isSignedInCookie) return Promise.resolve();
+		if (!isSignedInCookie) {
+			if (onRequestFinish) {
+				onRequestFinish();
+			}
+			return Promise.resolve();
+		}
 		const state = getState();
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = currencyCode
@@ -124,6 +129,11 @@ export const fetchUserDetails =
 				error(err);
 				trackFailure(err);
 				notify.showNetworkError(err);
+			})
+			.finally(() => {
+				if (onRequestFinish) {
+					onRequestFinish();
+				}
 			});
 	};
 

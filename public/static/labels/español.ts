@@ -2209,6 +2209,16 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Solo hay un destino disponible',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS:
+			'Consulta tus créditos en tu monedero digital de Headout',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Tus créditos están guardados de forma segura en tu billetera de Headout. Para verificar tu saldo, inicia sesión con: ',
+		CREDITS_SECURE:
+			'Tus créditos están almacenados de forma segura en tu monedero digital de Headout. Inicia sesión para ver el saldo de tu monedero.',
+	},
+
 	PAYABLE_PER_PERSON: 'Precio por persona',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Próximos destinos',

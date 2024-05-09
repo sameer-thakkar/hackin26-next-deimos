@@ -2153,6 +2153,15 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		ONLY_ONE_DESTINATION_AVAILABLE: 'Slechts 1 bestemming beschikbaar',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Slechts 1 luchthaven beschikbaar',
 	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: 'Toegang tot je tegoeden met Headout-portemonnee',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Uw credits worden veilig opgeslagen in uw Headout-portemonnee. Log in om uw saldo te controleren met: ',
+		CREDITS_SECURE:
+			'Je tegoeden staan ​​veilig opgeslagen in je Headout-portemonnee. Log in om je portemonneesaldo te bekijken.',
+	},
+
 	PAYABLE_PER_PERSON: 'Prijs per persoon',
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',

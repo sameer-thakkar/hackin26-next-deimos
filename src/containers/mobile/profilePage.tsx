@@ -380,14 +380,21 @@ class ProfilePageElements extends React.Component<
 	};
 
 	async componentDidMount() {
-		const { onFetchUserDetails, onMountDispatch, cookies, location } =
-			this.props;
+		const {
+			onFetchUserDetails,
+			onMountDispatch,
+			cookies,
+			location,
+			user,
+			isUserInfoLoading,
+		} = this.props;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onMountDispatch({ cookies });
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchUserDetails({ cookies });
 		trackPageView({
 			pageType: PAGE_TYPE.ACCOUNT,
+			isUserLoggedIn: user && !isUserInfoLoading ? 'Yes' : 'No',
 		});
 		const modalToActivate = getSelectorModalFromUrl(location);
 		if (modalToActivate) {
