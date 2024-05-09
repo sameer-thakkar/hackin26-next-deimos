@@ -229,11 +229,11 @@ const externalRewrites = [
 	},
 	{
 		source: '/about-us/',
-		destination: 'https://headout.framer.website/about-ho',
+		destination: 'https://headout.framer.website/about-us/',
 	},
 	{
 		source: '/newsroom/',
-		destination: 'https://headout.framer.website/press-ho',
+		destination: 'https://headout.framer.website/newsroom',
 	},
 	{
 		source: '/newsroom/:path*',
