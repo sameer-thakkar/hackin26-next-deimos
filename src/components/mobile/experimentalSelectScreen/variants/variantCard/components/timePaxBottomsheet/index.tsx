@@ -5,7 +5,7 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import TimeList from 'Containers/mobile/timeList';
@@ -30,9 +30,12 @@ import {
 	getBooking,
 	getCurrentLanguageCode,
 	getGroupSize,
+	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+
+import { setBookingSlot } from 'Actions/booking';
 
 import {
 	BOOKING_FLOW_STAGE,
@@ -66,6 +69,8 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const timeListRef = useRef<HTMLDivElement>(null);
 	const paxListRef = useRef<HTMLDivElement>(null);
 
+	const dispatch = useDispatch();
+
 	useEffect(() => {
 		trackEvent({
 			eventName: 'Select Page Drawer Open',
@@ -86,11 +91,13 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 		product,
 		lang,
 		groupSize,
+		pricing,
 	} = useSelector(state => ({
 		product: getProduct(state, tgid),
 		lang: getCurrentLanguageCode(state),
 		groupSize: getGroupSize(state, tgid),
 		booking: getBooking(state, tgid),
+		pricing: getPricing(state, tgid),
 	}));
 
 	useEffect(() => {
@@ -171,6 +178,19 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 		});
 		return count < 1 ? strings.CP_VALIDATION_TEXT.SINGULAR : '';
 	}, [selectionMap, groupSize]);
+
+	useEffect(() => {
+		if (selectedTime && pricing && selectedTourId) {
+			dispatch(
+				setBookingSlot({
+					id: tgid,
+					pricing,
+					time: selectedTime,
+					tourId: selectedTourId,
+				}),
+			);
+		}
+	}, [selectedTime, pricing, dispatch, tgid, selectedTourId]);
 
 	const getBotttomSheetHeader = () => {
 		return (

@@ -47,7 +47,7 @@ const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Pax Selection On Select Screen';
 const SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER =
 	'Shared AT Autoselect Experiment';
-const SELECT_REVAMP = 'Select Page Revamp 2';
+const SELECT_REVAMP = 'Select Page Revamp 2.1';
 
 export const EXPERIMENT_NAMES = {
 	COMBO_UPSELL_SCREEN_EXPERIMENT,
@@ -118,7 +118,7 @@ export const EXPERIMENTS = {
 	[SELECT_REVAMP]: new Experiment(
 		EXPERIMENT_NAMES.SELECT_REVAMP,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
-		[50, 50],
+		[100, 0],
 	),
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
