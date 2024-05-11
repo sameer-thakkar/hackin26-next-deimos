@@ -72,12 +72,15 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		trackEvent({
-			eventName: 'Select Page Drawer Open',
-			drawerType:
-				bookingStage === BOOKING_STAGES.PAX_SELECTION ? 'Pax' : 'Time',
-		});
-	}, []);
+		if (bookingStage)
+			trackEvent({
+				eventName: 'Select Page Drawer Open',
+				'Drawer Type':
+					bookingStage === BOOKING_STAGES.PAX_SELECTION
+						? 'Pax Drawer'
+						: 'Time Drawer',
+			});
+	}, [bookingStage]);
 
 	const {
 		booking: {
