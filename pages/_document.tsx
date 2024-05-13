@@ -221,14 +221,6 @@ class MyDocument extends Document {
 							__html: JSON.stringify(getSchemaMetaData(pathname)),
 						}}
 					/>
-					{isProductionEnvironment() ? (
-						<Script
-							id='newRelicPerformanceMonitoring'
-							type='text/javascript'
-							strategy='beforeInteractive'
-							src={`${process.env.NEXT_PUBLIC_BASE_URL}/scripts/newrelic.js`}
-						/>
-					) : null}
 					<Script
 						id='gtm-data'
 						strategy='beforeInteractive'
