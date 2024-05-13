@@ -99,7 +99,6 @@
 			}
 		}
 	],
-	"parser": "@typescript-eslint/parser",
 	"parserOptions": {
 		"sourceType": "module",
 		"ecmaFeatures": {
@@ -118,6 +117,14 @@
 		"react": {
 			"version": "detect"
 		},
-		"import/ignore": ["node_modules/react-native/index\\.js$"]
+		"import/ignore": ["node_modules/react-native/index\\.js$"],
+		"import/parsers": {
+			"@typescript-eslint/parser": [".ts", ".tsx"]
+		},
+		"import/resolver": {
+			"typescript": {
+				"alwaysTryTypes": true // try to resolve types under `<root>@types` directory even if it doesn't contain any source code, like `@types/unist`
+			}
+		}
 	}
 }

@@ -140,19 +140,11 @@ import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
 import { AquaGlobalStyleObject } from 'Static/globalStyles/aqua';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
+import '../styles/globals.css';
+
 const ArabicGlobalStyle = dynamic(() =>
 	import('Static/globalStyles/arabic').then(
 		module => module.ArabicGlobalStyle,
-	),
-);
-const DesktopStyles = dynamic(() =>
-	import('Static/globalStyles/desktopStyles').then(
-		module => module.DesktopStyles,
-	),
-);
-const MobileStyles = dynamic(() =>
-	import('Static/globalStyles/mobileStyles').then(
-		module => module.MobileStyles,
 	),
 );
 const ReactSelectStyles = dynamic(() =>
@@ -790,11 +782,6 @@ class AppElements extends App<Props> {
 			>
 				<Provider store={store}>
 					{this.getLanguageBasedGlobalStyling(lang)}
-					{PlatformUtils.isDesktop() ? (
-						<DesktopStyles />
-					) : (
-						<MobileStyles />
-					)}
 					{isCheckoutPage && <ReactSelectStyles />}
 					<AccessibilityGlobalStyle />
 					<GlobalFocusStyle />

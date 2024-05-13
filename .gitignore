@@ -60,3 +60,6 @@ coverage/
 
 #tsbuildinfo files
 *.tsbuildinfo
+## Panda
+styled-system
+styled-system-studio
