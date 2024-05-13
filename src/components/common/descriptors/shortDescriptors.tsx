@@ -34,6 +34,7 @@ const DescriptorItem = styled.li`
 
 	.descriptor-label {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		line-height: 23px !important;
 	}
 
 	.dot-spacer {
