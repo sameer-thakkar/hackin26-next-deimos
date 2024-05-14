@@ -347,7 +347,6 @@ const TourDetailsSelection = ({
 					}}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
-					// @ts-expect-error TS(2769): No overload matches this call.
 					showCloseButton
 				>
 					<TimeListWrapper
@@ -374,7 +373,6 @@ const TourDetailsSelection = ({
 					}}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
-					// @ts-expect-error TS(2769): No overload matches this call.
 					showCloseButton
 				>
 					<ModalTitleText>

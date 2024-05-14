@@ -272,7 +272,6 @@ const PaymentFailureModal = ({
 			) : (
 				<Modal
 					open={isOpen}
-					// @ts-expect-error TS(2769): No overload matches this call.
 					showCloseButton={!isPending}
 					onRequestClose={closeModal}
 				>
