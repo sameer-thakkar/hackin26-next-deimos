@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
+import rehypeRaw from 'rehype-raw';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -94,7 +95,10 @@ export const ReactMarkdownRenderer = ({
 
 	return (
 		<Content $hasTopBorder={hasTopBorder}>
-			<ReactMarkdown components={markdownComponents}>
+			<ReactMarkdown
+				components={markdownComponents}
+				rehypePlugins={[rehypeRaw]}
+			>
 				{markdown}
 			</ReactMarkdown>
 		</Content>
