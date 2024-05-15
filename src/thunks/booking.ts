@@ -166,6 +166,7 @@ const getAffiliateData = () => {
 	const cookies = parseCookies();
 	const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
 	let affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
+	const partnerTraceID = cookies[COOKIE.PARTNER_TRACE_ID];
 	const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
 
 	// This cookie is used to track affiliate conversions through Impact.com.
@@ -178,6 +179,13 @@ const getAffiliateData = () => {
 			`&sub_id=${travelPayoutsSubID}`,
 		);
 	}
+
+	if (partnerTraceID) {
+		affiliateMetadata = affiliateUTMInfo.concat(
+			`&partner_trace_id=${partnerTraceID}`,
+		);
+	}
+
 	if (impactClickId) {
 		if (!affiliatePublicKey) {
 			affiliatePublicKey = IMPACT_AFFILIATE_CODE;
@@ -187,7 +195,12 @@ const getAffiliateData = () => {
 			? affiliateUTMInfo.concat(`&${impactParam}`)
 			: impactParam;
 	}
-	return { affiliateMetadata, affiliatePublicKey, impactClickId };
+	return {
+		affiliateMetadata,
+		affiliatePublicKey,
+		impactClickId,
+		partnerTraceID,
+	};
 };
 
 const createBooking =
@@ -228,8 +241,12 @@ const createBooking =
 			...(paymentToken && { token: paymentToken.token }),
 			...(paymentToken && { country: paymentToken.issuer_country }),
 		};
-		const { affiliateMetadata, affiliatePublicKey, impactClickId } =
-			getAffiliateData();
+		const {
+			affiliateMetadata,
+			affiliatePublicKey,
+			impactClickId,
+			partnerTraceID,
+		} = getAffiliateData();
 		const bookingData = getBookingData({
 			product,
 			pricing,
@@ -246,6 +263,9 @@ const createBooking =
 		const headers = {
 			...(affiliatePublicKey && {
 				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
+			}),
+			...(partnerTraceID && {
+				[CUSTOM_HEADER.PARTNER_TRACE_ID]: partnerTraceID,
 			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 		};

@@ -520,6 +520,7 @@ export const removePageQuery = (queryParam: any) => {
 export const saveAffiliateParamsToCookies = () => {
 	const queryParams = getQueryObjectFromUrl(Router.asPath);
 	const affiliatePublicKey = queryParams[QUERY_PARAM.AFFILIATE_CODE];
+	const partnerTraceId = queryParams[QUERY_PARAM.PARTNER_TRACE_ID];
 	const impactClickId = queryParams[QUERY_PARAM.IMPACT_CLICK_ID];
 	// Parse utm params from query Params
 	const affiliateUtmInfo = Object.entries(queryParams)
@@ -537,6 +538,14 @@ export const saveAffiliateParamsToCookies = () => {
 	const affiliateCookie = getCookie(COOKIE.AFFILIATE_CODE);
 	const travelPayoutsSubIDCookie = getCookie(COOKIE.TRAVELPAYOUTS_SUB_ID);
 	const impactCookie = getCookie(COOKIE.IMPACT_CLICK_ID);
+
+	// Set partner trace ID to cookie - always override even if it exists.
+	if (partnerTraceId) {
+		setCookie(null, COOKIE.PARTNER_TRACE_ID, partnerTraceId as string, {
+			maxAge: affiliateCookieExpirationTime,
+			path: '/',
+		});
+	}
 
 	// Set cookies when affiliate cookie is not present
 	if (affiliatePublicKey && !affiliateCookie) {

@@ -369,6 +369,7 @@ export const COOKIE = {
 	LIVE_INVENTORY: 'live-inventory',
 	CONSENT_POLICY_STATE: 'consent-state',
 	HEADOUT_ATTRIBUTION_TRACKER: 'h-attr',
+	PARTNER_TRACE_ID: 'partner-trace-id',
 };
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
@@ -376,6 +377,7 @@ export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
 export const CUSTOM_HEADER = {
 	ORIGIN: 'h-origin',
 	AFFILIATE_CODE: 'affiliate-code',
+	PARTNER_TRACE_ID: 'partner-trace-id',
 };
 
 export const HEADER = {
@@ -1089,6 +1091,7 @@ export const QUERY_PARAM = {
 	HOHO_MWEB_FULL_SCREEN_PAX: 'showFullScreenPax',
 	ATRIBUTION_CHANNEL_ID: 'ci',
 	ATRIBUTION_CHANNEL_META: 'cm',
+	PARTNER_TRACE_ID: 'partner_trace_id',
 };
 
 export const LSCACHE_PARAM = {
