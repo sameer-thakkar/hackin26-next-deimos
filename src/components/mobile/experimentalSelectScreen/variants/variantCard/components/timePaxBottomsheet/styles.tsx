@@ -85,7 +85,7 @@ export const TimeListWrapper = styled.div<{ $shortenHeight: boolean }>`
 	width: 100vw;
 	padding-bottom: 0;
 	height: ${({ $shortenHeight }) =>
-		$shortenHeight ? 'calc(80dvh - 12rem)' : 'calc(80dvh - 6.4rem)'};
+		$shortenHeight ? 'calc(90dvh - 12rem)' : 'calc(90dvh - 6.4rem)'};
 	overflow: auto;
 	flex-shrink: 0;
 	&::-webkit-scrollbar {
@@ -103,7 +103,7 @@ export const TimeListWrapper = styled.div<{ $shortenHeight: boolean }>`
 export const PaxListWrapper = styled.div`
 	padding: 1.6rem;
 	width: 100vw;
-	height: calc(80dvh - 14rem);
+	height: calc(90dvh - 14rem);
 	padding-bottom: 0;
 	overflow: auto;
 	flex-shrink: 0;

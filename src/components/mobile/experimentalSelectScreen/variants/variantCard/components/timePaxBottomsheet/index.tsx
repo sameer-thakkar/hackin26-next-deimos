@@ -26,8 +26,10 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount } from 'Utils/bookingUtils';
 import { formatDate, getHumanReadableTime } from 'Utils/dateUtils';
+import { getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
+	getCitiesMap,
 	getCurrentLanguageCode,
 	getGroupSize,
 	getPricing,
@@ -174,6 +176,9 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
 	const isOpenDated = isTourGroupOpenDated(product);
 
+	const citiesMap = useSelector(state => getCitiesMap(state));
+	const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+
 	const paxError = useMemo(() => {
 		const count = getCustomerCount({
 			selectionMap: selectionMap,
@@ -218,7 +223,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 						<div className='selection'>
 							<TicketIcon />
 							<p>
-								{formatDate(selectedDate) +
+								{formatDate(selectedDate, timeZone) +
 									(bookingStage ===
 									BOOKING_STAGES.PAX_SELECTION
 										? ` ${
@@ -263,6 +268,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				closeSheet();
 			}}
 			enableDrag={enableDrag}
+			sheetHeight='90%'
 			header={getBotttomSheetHeader()}
 		>
 			<ContentWrapper

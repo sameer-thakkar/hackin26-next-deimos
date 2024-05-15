@@ -18,10 +18,8 @@ import {
 	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile } from 'Utils/bookingUtils';
-import { getCurrency, getPricePayable } from 'Utils/breakupUtils';
 import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { formatPrice } from 'Utils/gen';
 import {
 	getFirstAvailableTour,
 	getOpenDatedValidity,
@@ -30,7 +28,6 @@ import {
 } from 'Utils/productUtils';
 import {
 	getBooking,
-	getBreakup,
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
 	getPricing,
@@ -51,7 +48,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { ButtonWrapper, PriceWrapper, StyledBottomBar } from './styles';
+import { ButtonWrapper, StyledBottomBar } from './styles';
 
 const BottomBar = ({
 	error,
@@ -87,7 +84,6 @@ const BottomBar = ({
 	const booking = useSelector(state => getBooking(state, id));
 	const pricing = useSelector(state => getPricing(state, id));
 	const product = useSelector(state => getProduct(state, id));
-	const breakup = useSelector(state => getBreakup(state, id));
 
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
@@ -310,10 +306,6 @@ const BottomBar = ({
 		}
 	}, [booking.selectedTime, hideSelectionDetails]);
 
-	const pricePayable = getPricePayable(breakup);
-	const currency = getCurrency(breakup);
-	const priceAsString = formatPrice(pricePayable, currency);
-
 	return (
 		<StyledBottomBar
 			className={`bottom-bar ${
@@ -323,20 +315,6 @@ const BottomBar = ({
 			$isExperimentalCard={booking?.isExperimentalFlow}
 			$showCard={showCard}
 		>
-			<Conditional
-				if={
-					priceAsString &&
-					hideSelectionDetails &&
-					bookingStage === BOOKING_STAGES.PAX_SELECTION
-				}
-			>
-				<PriceWrapper>
-					<div className='payable-title'>
-						{strings.CP_TOTAL_PAYABLE}
-					</div>
-					<div className='payable-value'>{priceAsString}</div>
-				</PriceWrapper>
-			</Conditional>
 			<Conditional if={!hideSelectionDetails}>
 				<div className='info'>
 					<Conditional if={!isOpenDated}>
@@ -359,12 +337,7 @@ const BottomBar = ({
 					color='purps'
 					variant='primary'
 					onClick={onClick}
-					text={
-						bookingStage === BOOKING_STAGES.PAX_SELECTION &&
-						hideSelectionDetails
-							? strings.COMBO_UPSELL.PROCEED_TO_CHECKOUT
-							: strings.NEXT
-					}
+					text={strings.NEXT}
 					disabled={false}
 					isLoading={isLiveInventoryCheckInProgress}
 				/>

@@ -23,9 +23,6 @@ const AccordionContainer = styled.div`
 	border-top: 0.1rem solid ${colors.GREY.F0};
 	ul {
 		li {
-			display: flex;
-			align-items: start;
-			gap: 0.4rem;
 			margin-bottom: 0.8rem;
 			padding-left: 1.2rem;
 			position: relative;

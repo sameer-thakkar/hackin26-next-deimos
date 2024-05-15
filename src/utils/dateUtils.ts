@@ -403,7 +403,10 @@ export const getDateWeekRange = (selectedDate: string) => ({
 export const countNoOfDaysFromDate = (date1: string, date2: string) =>
 	dayjs(date1, 'YYYY-MM-DD').diff(dayjs(date2).format('YYYY-MM-DD'), 'day');
 
-export function categorizeDates(availableDates: string[]): {
+export function categorizeDates(
+	availableDates: string[],
+	timeZone: string,
+): {
 	today: string | null;
 	tomorrow: string | null;
 	otherDates: string[];
@@ -418,21 +421,15 @@ export function categorizeDates(availableDates: string[]): {
 		otherDates: [],
 	};
 
-	const getDateOnly = (dateStr: string): Date => {
-		const date = new Date(dateStr);
-		return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-	};
+	const currentDate = getCurrentDateInTimezone(timeZone);
 
-	const today = getDateOnly(new Date().toISOString());
-	const tomorrow = new Date(today);
-
-	tomorrow.setDate(tomorrow.getDate() + 1);
+	const today = dayjs(currentDate).format('YYYY-MM-DD');
+	const tomorrow = dayjs(addDay(today, 1)).format('YYYY-MM-DD');
 
 	availableDates.forEach((dateStr: string) => {
-		const date = getDateOnly(dateStr);
-		if (date.getTime() === today.getTime()) {
+		if (dateStr === today) {
 			result.today = dateStr;
-		} else if (date.getTime() === tomorrow.getTime()) {
+		} else if (dateStr === tomorrow) {
 			result.tomorrow = dateStr;
 		} else {
 			result.otherDates.push(dateStr);
@@ -451,19 +448,20 @@ export const getNextTwoDates = (date: string) => {
 	return [date, tomorrow, dayAfter];
 };
 
-export function formatDate(date: string) {
+export function formatDate(date: string, timeZone: string) {
 	if (!date) return;
 
-	const inputDate = dayjs(date);
-	const today = dayjs();
-	const tomorrow = dayjs().add(1, 'day');
+	const currentDate = getCurrentDateInTimezone(timeZone);
 
-	if (inputDate.isSame(today, 'day')) {
-		return `${strings.VPDB_TODAY}, ${today.format('DD MMM, YYYY')}`;
-	} else if (inputDate.isSame(tomorrow, 'day')) {
-		return `${strings.VPDB_TOM}, ${tomorrow.format('DD MMM, YYYY')}`;
+	const today = dayjs(currentDate).format('YYYY-MM-DD');
+	const tomorrow = dayjs(addDay(today, 1)).format('YYYY-MM-DD');
+
+	if (date === today) {
+		return `${strings.VPDB_TODAY}, ${dayjs(today).format('DD MMM, YYYY')}`;
+	} else if (date === tomorrow) {
+		return `${strings.VPDB_TOM}, ${dayjs(tomorrow).format('DD MMM, YYYY')}`;
 	} else {
-		return inputDate.format('DD MMM, YYYY');
+		return dayjs(date).format('DD MMM, YYYY');
 	}
 }
 

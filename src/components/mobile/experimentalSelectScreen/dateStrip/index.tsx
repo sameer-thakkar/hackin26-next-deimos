@@ -12,11 +12,14 @@ import { trackEvent } from 'Utils/analytics';
 import { categorizeDates, getNextTwoDates } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { buildDateListEntry } from 'Utils/gen';
+import { getTourCityCode } from 'Utils/productUtils';
 import { moveContainer } from 'Utils/scrollUtils';
 import {
 	getBooking,
 	getCalendarInventories,
+	getCitiesMap,
 	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 
 import {
@@ -51,13 +54,19 @@ export const DateStrip = () => {
 		booking: { selectedDate, isDefaultDate },
 		pricing,
 		calendarInventories: { sortedInventoryDates, inventoryMap },
+		product,
+		citiesMap,
 	} = useSelector(state => {
 		return {
 			booking: getBooking(state, tgid),
 			pricing: getPricing(state, tgid),
 			calendarInventories: getCalendarInventories(state, tgid),
+			product: getProduct(state, tgid),
+			citiesMap: getCitiesMap(state),
 		};
 	});
+
+	const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 
 	const updateBookingDate = useCallback(
 		(date: string, defaultSelection?: boolean) => {
@@ -199,13 +208,16 @@ export const DateStrip = () => {
 		if (
 			!sortedInventoryDates ||
 			!selectedDate ||
-			dateList.some(item => item.value === selectedDate)
+			dateList.some(item => item.value === selectedDate) ||
+			!timeZone
 		) {
 			return;
 		}
 
-		const { today, tomorrow, otherDates } =
-			categorizeDates(sortedInventoryDates);
+		const { today, tomorrow, otherDates } = categorizeDates(
+			sortedInventoryDates,
+			timeZone,
+		);
 
 		const isSelectedDateTodayOrTomorrow =
 			selectedDate === today || selectedDate === tomorrow;
@@ -222,7 +234,7 @@ export const DateStrip = () => {
 			);
 			setDateList(updatedDates);
 		}
-	}, [sortedInventoryDates, selectedDate, isDefaultDate, dateList]);
+	}, [sortedInventoryDates, selectedDate, isDefaultDate, dateList, timeZone]);
 
 	return (
 		<>

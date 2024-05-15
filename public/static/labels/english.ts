@@ -1563,7 +1563,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CHOOSE_LANGUAGE: 'Choose language',
 	WHEN_DO_YOU_WANT_TO_GO: 'When do you want to go?',
 	SINGLE_TIME: 'Time',
-	SELECT_TIME: 'Select Time',
+	SELECT_TIME: 'Select time',
 	SELECT_TICKET_TYPE: 'Select your ticket type',
 	PROCEED_TO_PAYMENT: 'Proceed To Payment',
 	PROCEED: 'Proceed',
