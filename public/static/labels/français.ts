@@ -2150,10 +2150,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			"En modifiant votre sélection, vous libérez les sièges que vous occupiez déjà. Ces sièges seront proposés à d'autres personnes.",
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Libérer les sièges',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Garder les sièges',
-		TIMEOUT_HEADING: ' Temps écoulé ! ',
+		TIMEOUT_HEADING: 'Désolé, votre temps est écoulé !',
 		TIMEOUT_TEXT:
-			'Le délai pour garder vos sièges a expiré et ils ont été libérés. Veuillez à nouveau sélectionner une date et une section pour procéder au paiement.',
-		TIMEOUT_CTA_TEXT: 'OK',
+			"Nous n'avons pas pu conserver vos places plus longtemps. Choisissez à nouveau un créneau avant que vos sièges préférés ne soient réservés.",
+		TIMEOUT_CTA_TEXT: 'Réserver ma place',
 		SOLDOUT_HEADING: 'Complet',
 		SOLDOUT_TEXT:
 			'La section que vous avez choisie est complète, veuillez sélectionner une autre date ou une autre section et continuer. ',

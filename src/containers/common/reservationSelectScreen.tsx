@@ -51,7 +51,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { smoothScroll } from 'Utils/scrollUtils';
+import { moveContainer, smoothScroll } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import {
 	getRemValueForAllScreenSizes,
@@ -275,7 +275,6 @@ const BroadwaySelectPage = ({
 	domainConfig,
 	isDesktop,
 }: any) => {
-	const router = useRouter();
 	const {
 		selectedDate,
 		selectedTime,
@@ -301,6 +300,7 @@ const BroadwaySelectPage = ({
 	const dispatch = useDispatch();
 	const reserveAPIfetchController = useRef<AbortController | null>(null);
 	const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const seatSelectionRef = useRef<HTMLDivElement>(null);
 
 	const [activeAccordion, setActiveAccordion] = useState(
 		getStartingAccordion(),
@@ -975,7 +975,17 @@ const BroadwaySelectPage = ({
 			isBroadway
 			isDesktop={isDesktop}
 			isLast
+			ref={seatSelectionRef}
 			customIcon={<ChevronWithBoundingBox />}
+			onOpen={() => {
+				setTimeout(() => {
+					moveContainer(
+						window,
+						seatSelectionRef?.current as HTMLDivElement,
+						50,
+					);
+				}, 300);
+			}}
 		>
 			<BroadwaySeatmapSelector
 				id={id}

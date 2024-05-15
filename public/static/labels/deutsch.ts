@@ -2120,10 +2120,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Wenn Sie Ihre Bestellung ändern, geben Sie Ihre derzeitigen Plätze auf. Diese Plätze werden dann für andere Kunden verfügbar gemacht.',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Freigeben',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Behalten',
-		TIMEOUT_HEADING: 'Die Zeit ist um!',
+		TIMEOUT_HEADING: 'Die Reservierungszeit ist abgelaufen!',
 		TIMEOUT_TEXT:
-			'Die Reservierungszeit ist abgelaufen und Ihre Plätze wurden freigegeben. Bitte wählen Sie erneut ein Datum und einen Bereich, um zur Kasse zu gehen.',
-		TIMEOUT_CTA_TEXT: 'Okay',
+			'Wir konnten Ihre Plätze nicht länger freihalten. Bitte wählen Sie Ihre Tickets erneut aus, bevor die gewünschten Plätze ausverkauft sind.',
+		TIMEOUT_CTA_TEXT: 'Tickets auswählen',
 		SOLDOUT_HEADING: 'Ausverkauft',
 		SOLDOUT_TEXT:
 			'Der gewählte Bereich ist ausverkauft. Zum Fortfahren wählen Sie bitte ein anderes Datum oder einen anderen Bereich. ',

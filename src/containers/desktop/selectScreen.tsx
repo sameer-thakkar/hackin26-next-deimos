@@ -110,6 +110,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	GUIDED_TOUR_UPGRADE_MAPPING,
+	INVENTORY_STATUS,
 	NOTIFY_TOAST_TYPES,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -658,6 +659,14 @@ const SelectScreen = ({
 		);
 	}, [id, selectedLanguage, showLanguageFilters, isPriceFetchInProgress]);
 
+	const isDateAvailable = (date: string) => {
+		const inventoryDetails = inventoryMap[date];
+		return (
+			inventoryDetails?.availableTourIds?.length > 0 &&
+			inventoryDetails?.availability !== INVENTORY_STATUS.CLOSED
+		);
+	};
+
 	const getHorizontalVariantCards = useCallback(() => {
 		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
 		if (
@@ -701,28 +710,30 @@ const SelectScreen = ({
 						</Pill>
 					</Conditional>
 				</TitlePillWrapper>
-				<VariantCardList
-					id={id}
-					product={product}
-					pricing={pricing}
-					onClosestAvailableClick={onClosestAvailableClick}
-					toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
-					isOpenDated={isOpenDated}
-					params={params}
-					onVariantChange={setBookingVariant}
-					onTourClick={setBookingTour}
-					onSlotSelect={setBookingSlot}
-					setClosestAvailableDate={changeBookingDate}
-					setBookingTime={changeTimeSelection}
-					selectedDate={selectedDate}
-					selectedVariantId={selectedVariantId}
-					inventoryData={inventoryData}
-					showVariantCardForSingleVariant={showLanguageFilters}
-					languageSelected={
-						showLanguageFilters ? selectedLanguage : undefined
-					}
-					isPriceFetchInProgress={isPriceFetchInProgress}
-				/>
+				<Conditional if={selectedDate && isDateAvailable(selectedDate)}>
+					<VariantCardList
+						id={id}
+						product={product}
+						pricing={pricing}
+						onClosestAvailableClick={onClosestAvailableClick}
+						toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
+						isOpenDated={isOpenDated}
+						params={params}
+						onVariantChange={setBookingVariant}
+						onTourClick={setBookingTour}
+						onSlotSelect={setBookingSlot}
+						setClosestAvailableDate={changeBookingDate}
+						setBookingTime={changeTimeSelection}
+						selectedDate={selectedDate}
+						selectedVariantId={selectedVariantId}
+						inventoryData={inventoryData}
+						showVariantCardForSingleVariant={showLanguageFilters}
+						languageSelected={
+							showLanguageFilters ? selectedLanguage : undefined
+						}
+						isPriceFetchInProgress={isPriceFetchInProgress}
+					/>
+				</Conditional>
 			</>
 		);
 	}, [

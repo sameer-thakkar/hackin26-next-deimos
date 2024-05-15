@@ -2159,10 +2159,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Si modificas tu pedido, se liberarán los asientos que hayas reservado y se pondrán a disposición de otros clientes.',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Aceptar',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Mantener asientos',
-		TIMEOUT_HEADING: '¡Se acabó el tiempo!',
+		TIMEOUT_HEADING: '¡El plazo de reserva ha expirado!',
 		TIMEOUT_TEXT:
-			'El tiempo de reserva se ha agotado y tus asientos han sido liberados. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',
-		TIMEOUT_CTA_TEXT: 'Vale',
+			'Ya no podemos mantener tus asientos. Vuelve a seleccionar tus entradas antes de que se agoten los asientos deseados.',
+		TIMEOUT_CTA_TEXT: 'Seleccionar entradas',
 		SOLDOUT_HEADING: 'Agotado',
 		SOLDOUT_TEXT:
 			'No quedan asientos disponibles en esta sección. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',

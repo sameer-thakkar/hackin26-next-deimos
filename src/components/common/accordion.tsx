@@ -1,4 +1,4 @@
-import React, { ReactElement } from 'react';
+import React, { forwardRef, ReactElement } from 'react';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -158,105 +158,133 @@ interface IAccordionProps {
 	isLast?: boolean;
 	shouldStopEventPropogation?: boolean;
 	isHeadoutMembership?: boolean;
+	onOpen?: () => void;
 }
 
-const Accordion = ({
-	header,
-	children,
-	customIcon,
-	isAccordionPanelOpen,
-	clickEvent,
-	ignoredElementsForClickBubbling = ['a', 'button', 'input', 'iframe'],
-	clickableRegion = 'whole',
-	addHeaderPadding = true,
-	isDisabled = false,
-	isBroadway = false,
-	isDesktop = true,
-	openHandler,
-	isFirst = false,
-	isLast = false,
-	shouldStopEventPropogation = false,
-	isHeadoutMembership = false,
-}: IAccordionProps): ReactElement => {
-	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
+const Accordion = forwardRef(
+	(
+		{
+			header,
+			children,
+			customIcon,
+			isAccordionPanelOpen,
+			clickEvent,
+			ignoredElementsForClickBubbling = [
+				'a',
+				'button',
+				'input',
+				'iframe',
+			],
+			clickableRegion = 'whole',
+			addHeaderPadding = true,
+			isDisabled = false,
+			isBroadway = false,
+			isDesktop = true,
+			openHandler,
+			isFirst = false,
+			isLast = false,
+			shouldStopEventPropogation = false,
+			isHeadoutMembership = false,
+			onOpen,
+		}: IAccordionProps,
+		ref,
+	): ReactElement => {
+		const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 
-	React.useEffect(() => {
-		setOpen(isAccordionPanelOpen);
-	}, [isAccordionPanelOpen]);
+		React.useEffect(() => {
+			setOpen(isAccordionPanelOpen);
+		}, [isAccordionPanelOpen]);
 
-	const handleClick = (e: any) => {
-		if (!isDisabled) {
-			if (ignoredElementsForClickBubbling.includes(e.target.localName)) {
-				return;
+		React.useEffect(() => {
+			if (isOpen) {
+				onOpen?.();
 			}
-			setOpen(c => !c);
+		}, [isOpen, onOpen]);
 
-			if (shouldStopEventPropogation) {
-				e.stopPropagation();
-			}
+		const handleClick = (e: any) => {
+			if (!isDisabled) {
+				if (
+					ignoredElementsForClickBubbling.includes(e.target.localName)
+				) {
+					return;
+				}
+				setOpen(c => !c);
 
-			if (openHandler) {
-				openHandler.handleSelection(openHandler.currentStep, !isOpen);
+				if (shouldStopEventPropogation) {
+					e.stopPropagation();
+				}
+
+				if (openHandler) {
+					openHandler.handleSelection(
+						openHandler.currentStep,
+						!isOpen,
+					);
+				}
+				// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
+				clickEvent?.({ accordionState: isOpen });
 			}
-			// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
-			clickEvent?.({ accordionState: isOpen });
-		}
-	};
-	return (
-		// @ts-expect-error TS(2769): No overload matches this call.
-		<AccordionWrapper
-			isOpen={isOpen}
-			isWholeAccordionClickable={clickableRegion === 'whole'}
-			onClick={
-				isDisabled
-					? () => {}
-					: clickableRegion === 'whole'
-					? handleClick
-					: null
-			}
-			addHeaderPadding={addHeaderPadding}
-			isDisabled={isDisabled}
-			isDesktop={isDesktop}
-			isBroadway={isBroadway}
-			isHeadoutMembership={isHeadoutMembership}
-		>
-			{/* @ts-expect-error TS(2769): No overload matches this call. */}
-			<HeaderWrapper
-				role='button'
-				onClick={clickableRegion === 'header' ? handleClick : null}
+		};
+		return (
+			// @ts-expect-error TS(2769): No overload matches this call.
+			<AccordionWrapper
+				isOpen={isOpen}
+				isWholeAccordionClickable={clickableRegion === 'whole'}
+				onClick={
+					isDisabled
+						? () => {}
+						: clickableRegion === 'whole'
+						? handleClick
+						: null
+				}
+				addHeaderPadding={addHeaderPadding}
 				isDisabled={isDisabled}
-				isBroadway={isBroadway}
 				isDesktop={isDesktop}
-				isOpen={isOpen}
+				isBroadway={isBroadway}
 				isHeadoutMembership={isHeadoutMembership}
+				ref={ref}
 			>
-				{header}
+				{/* @ts-expect-error TS(2769): No overload matches this call. */}
+				<HeaderWrapper
+					role='button'
+					onClick={clickableRegion === 'header' ? handleClick : null}
+					isDisabled={isDisabled}
+					isBroadway={isBroadway}
+					isDesktop={isDesktop}
+					isOpen={isOpen}
+					isHeadoutMembership={isHeadoutMembership}
+				>
+					{header}
 
-				<Conditional if={(isBroadway && !isDisabled) || !isBroadway}>
-					<IconWrapper
-						// @ts-expect-error TS(2769): No overload matches this call.
-						isOpen={isOpen}
-						isBroadway={isBroadway}
-						isDesktop={isDesktop}
-						isFirst={isFirst}
+					<Conditional
+						if={(isBroadway && !isDisabled) || !isBroadway}
 					>
-						{customIcon ? customIcon : <Chevron />}
-					</IconWrapper>
-				</Conditional>
-			</HeaderWrapper>
+						<IconWrapper
+							// @ts-expect-error TS(2769): No overload matches this call.
+							isOpen={isOpen}
+							isBroadway={isBroadway}
+							isDesktop={isDesktop}
+							isFirst={isFirst}
+						>
+							{customIcon ? customIcon : <Chevron />}
+						</IconWrapper>
+					</Conditional>
+				</HeaderWrapper>
 
-			<ContentBlock
-				// @ts-expect-error TS(2769): No overload matches this call.
-				isOpen={isOpen}
-				isBroadway={isBroadway}
-				isDesktop={isDesktop}
-				isLast={isLast}
-				isFirst={isFirst}
-			>
-				{children}
-			</ContentBlock>
-		</AccordionWrapper>
-	);
-};
+				<ContentBlock
+					// @ts-expect-error TS(2769): No overload matches this call.
+					isOpen={isOpen}
+					isBroadway={isBroadway}
+					isDesktop={isDesktop}
+					isLast={isLast}
+					isFirst={isFirst}
+				>
+					{children}
+				</ContentBlock>
+			</AccordionWrapper>
+		);
+	},
+);
+
+Accordion.displayName = 'Accordion';
 
 export default Accordion;

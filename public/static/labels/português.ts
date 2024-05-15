@@ -2122,10 +2122,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Se você modificar seu pedido, os assentos que foram guardados para você serão liberados para outros clientes.',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Liberar',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Manter',
-		TIMEOUT_HEADING: 'Seu tempo acabou!',
+		TIMEOUT_HEADING: 'O tempo de reserva acabou!',
 		TIMEOUT_TEXT:
-			'O tempo máximo para guardar assentos foi atingido e seus assentos foram liberados. Selecione uma data e uma seção novamente para continuar a compra.',
-		TIMEOUT_CTA_TEXT: 'Ok',
+			'Não podemos guardar seus assentos por mais tempo. Escolha um novo horário antes que seus assentos preferidos se esgotem.',
+		TIMEOUT_CTA_TEXT: 'Escolher ingressos',
 		SOLDOUT_HEADING: 'Esgotado',
 		SOLDOUT_TEXT:
 			'A seção escolhida está esgotada, selecione outra data ou seção para continuar. ',

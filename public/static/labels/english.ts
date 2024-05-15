@@ -1721,10 +1721,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Modifying your order will release the seats you are currently holding. These seats will be made available to other customers.',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Release',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Keep',
-		TIMEOUT_HEADING: "Time's Up!",
+		TIMEOUT_HEADING: "Sorry, time's up!",
 		TIMEOUT_TEXT:
-			'The timer on your held seats has expired and your seats have been released. Please select a date and section again to continue to checkout.',
-		TIMEOUT_CTA_TEXT: 'Okay',
+			"We couldn't hold your seats any longer. Lets pick a slot again before your preferred seats get sold out.",
+		TIMEOUT_CTA_TEXT: 'Lets go',
 		SOLDOUT_HEADING: 'Sold Out',
 		SOLDOUT_TEXT:
 			'Your selected section is sold out, please select a different date or section and proceed. ',

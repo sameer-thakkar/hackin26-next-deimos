@@ -2125,10 +2125,10 @@ export const IT = {
 			"Modificando l'ordine liberi i posti attualmente in tuo possesso. Questi posti saranno messi a disposizione di altri clienti.",
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Libera',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Mantieni',
-		TIMEOUT_HEADING: 'Tempo scaduto!',
+		TIMEOUT_HEADING: 'Il periodo per la prenotazione è scaduto!',
 		TIMEOUT_TEXT:
-			'Il timer per i posti prenotati è scaduto e i tuoi posti sono stati liberati. Seleziona una data e una sezione per andare alla cassa.',
-		TIMEOUT_CTA_TEXT: 'OK',
+			'Non possiamo più bloccare i posti che hai scelto, ma seleziona nuovamente i biglietti prima che finiscano i posti che preferisci.',
+		TIMEOUT_CTA_TEXT: 'Seleziona i biglietti',
 		SOLDOUT_HEADING: 'Esaurito',
 		SOLDOUT_TEXT:
 			"I posti selezionati sono esauriti, seleziona un'altra data o sezione e procedi.",

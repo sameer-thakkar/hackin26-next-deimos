@@ -75,6 +75,7 @@ import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	INVENTORY_STATUS,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
@@ -645,6 +646,19 @@ class SelectScreen extends React.Component<
 		);
 	};
 
+	isDateAvailable = (date: string) => {
+		const {
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { inventoryMap },
+		} = this.props;
+
+		const inventoryDetails = inventoryMap[date];
+		return (
+			inventoryDetails?.availableTourIds?.length > 0 &&
+			inventoryDetails?.availability !== INVENTORY_STATUS.CLOSED
+		);
+	};
+
 	render() {
 		const {
 			isCalendarOpen,
@@ -827,7 +841,8 @@ class SelectScreen extends React.Component<
 							!(
 								this.showLanguageFilters &&
 								showLangFiltersExperiment
-							)
+							) &&
+							this.isDateAvailable(selectedDate as string)
 						}
 					>
 						<VariantCardList

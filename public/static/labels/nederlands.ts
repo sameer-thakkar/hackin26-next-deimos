@@ -2102,10 +2102,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Als je je bestelling wijzigt, geef je je huidige zitplaatsen op. Deze zitplaatsen worden dan beschikbaar gemaakt voor andere klanten',
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Vrijgeven',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Houden',
-		TIMEOUT_HEADING: 'De tijd is om!',
+		TIMEOUT_HEADING: 'De boekingsperiode is verstreken!',
 		TIMEOUT_TEXT:
-			'De reserveringstijd is verstreken en je plaatsen zijn vrijgegeven. Selecteer opnieuw een datum en gebied om door te gaan naar afrekenen',
-		TIMEOUT_CTA_TEXT: 'Oké',
+			'We konden je plaatsen niet langer vasthouden. Selecteer je tickets opnieuw voordat de gewenste plaatsen zijn uitverkocht.',
+		TIMEOUT_CTA_TEXT: 'Selecteer tickets',
 		SOLDOUT_HEADING: 'Uitverkocht',
 		SOLDOUT_TEXT:
 			'Het gekozen gebied is uitverkocht. Kies een andere datum of een ander gebied om verder te gaan. ',
