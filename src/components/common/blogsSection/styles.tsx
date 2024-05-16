@@ -8,7 +8,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const BlogsContainer = styled.div<{
 	hasGreyBackground: boolean;
 }>`
-	margin-top: 4.8rem;
+	margin-top: 2.4rem;
+	@media (min-width: 768px) {
+		margin-top: 3.6rem;
+	}
 
 	${({ hasGreyBackground }) =>
 		hasGreyBackground &&

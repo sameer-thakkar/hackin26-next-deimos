@@ -379,7 +379,12 @@ CollectionsPage.getInitialProps = async ({
 	const pagePromisesList = [
 		earlyCollectionFetchPromise,
 		store.dispatch(
-			fetchPoiInfo({ collectionId: id, operatingSchedules: true }),
+			fetchPoiInfo({
+				collectionId: id,
+				operatingSchedules: true,
+				content: true,
+				location: true,
+			}),
 		),
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),

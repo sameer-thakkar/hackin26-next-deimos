@@ -29,6 +29,7 @@ import {
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import {
+	getAboutSectionPoiInfo,
 	getBreadcrumbsForCollectionPage,
 	isValidTTDParams,
 	mapDispatchToProps,
@@ -100,6 +101,18 @@ const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
 );
 const PageLoader = dynamic(() => import('Components/common/pageLoader'));
+const AboutPoiSection = dynamic(
+	() => import('Containers/common/aboutPoiSection'),
+);
+const CollectionHighlightSection = dynamic(
+	() => import('Containers/common/lfcHighlightsSection'),
+);
+const WhyVisitSection = dynamic(
+	() => import('Containers/common/whyVisitSection'),
+);
+const FunFactsSection = dynamic(
+	() => import('Containers/common/aboutPoiSection/funFacts'),
+);
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -129,7 +142,7 @@ const CollectionWrapper = styled.div`
 
 	@media (min-width: 768px) {
 		.blogs-section-container {
-			margin: 7.2rem 0;
+			margin: 3.6rem 0;
 		}
 	}
 `;
@@ -275,6 +288,11 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 	&.carousel-sections {
 		margin: 0 auto 4.8em auto;
 	}
+	&.about-poi,
+	&.why-visit,
+	&.highlights {
+		margin-block: 3.6rem;
+	}
 
 	&.blogs-section {
 		margin: 0 auto -7.2rem;
@@ -333,9 +351,19 @@ const CollectionsPage = ({
 		ratingsInfo,
 		videos,
 	}: { videos: Videos } = collectionsInfo;
+	const { personaAffinityTags } = collectionBasicInfo;
 
-	const { operatingSchedules, name: poiName } = poiInfo ?? {};
+	const { quickInfo, aboutPoiDescription, funFacts } =
+		getAboutSectionPoiInfo(poiInfo);
 
+	const {
+		operatingSchedules,
+		name: poiName,
+		content,
+		recommendedDuration,
+	} = poiInfo ?? {};
+	const { attractionAndMustSeeFeatures, topReasonsToVisits } =
+		content?.data ?? {};
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
@@ -466,9 +494,15 @@ const CollectionsPage = ({
 								{collectionDisplayName}
 							</LH1>
 							<SpaceBlock size={1.6} />
-							<Conditional if={operatingSchedules?.length}>
+							<Conditional
+								if={
+									operatingSchedules?.length ||
+									recommendedDuration
+								}
+							>
 								<OperatingHourTag
 									operatingSchedules={operatingSchedules}
+									recommendedDuration={recommendedDuration}
 									poiName={poiName}
 									lang={lang}
 								/>
@@ -494,10 +528,16 @@ const CollectionsPage = ({
 									limit: 400,
 								})}
 							</LSpan>
-							<Conditional if={operatingSchedules?.length}>
+							<Conditional
+								if={
+									operatingSchedules?.length ||
+									recommendedDuration
+								}
+							>
 								<hr className='operating-hour-tag-content-separator' />
 								<OperatingHourTag
 									operatingSchedules={operatingSchedules}
+									recommendedDuration={recommendedDuration}
 									poiName={poiName}
 									lang={lang}
 								/>
@@ -672,6 +712,58 @@ const CollectionsPage = ({
 						attractionsCountLimit={15}
 					/>
 				</LazyComponent>
+				<Conditional if={aboutPoiDescription}>
+					<LazyComponent>
+						<SectionContainer className='about-poi'>
+							<FeedSectionHeader
+								title={
+									poiName &&
+									strings.formatString(
+										strings.ABOUT_POI_NAME,
+										poiName,
+									)
+								}
+								headingType={'h2'}
+							/>
+							<AboutPoiSection
+								description={aboutPoiDescription}
+								personaTags={personaAffinityTags}
+								quickInfoPoints={quickInfo}
+							/>
+						</SectionContainer>
+					</LazyComponent>
+				</Conditional>
+				<Conditional if={topReasonsToVisits?.length >= 2}>
+					<LazyComponent>
+						<SectionContainer className='why-visit'>
+							<WhyVisitSection
+								poiName={poiName}
+								reasonsList={topReasonsToVisits}
+							/>
+						</SectionContainer>
+					</LazyComponent>
+				</Conditional>
+				<Conditional
+					if={
+						attractionAndMustSeeFeatures &&
+						attractionAndMustSeeFeatures?.filter(
+							highlightObj => !!highlightObj.imageUrl,
+						)?.length >= 2
+					}
+				>
+					<LazyComponent>
+						<SectionContainer className='highlights'>
+							<CollectionHighlightSection
+								highlights={attractionAndMustSeeFeatures}
+							/>
+						</SectionContainer>
+					</LazyComponent>
+				</Conditional>
+				<Conditional if={funFacts}>
+					<LazyComponent>
+						<FunFactsSection funFacts={funFacts} />
+					</LazyComponent>
+				</Conditional>
 				<Conditional
 					if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
 				>
