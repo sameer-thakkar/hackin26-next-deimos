@@ -41,13 +41,51 @@ export const ModalWrapper = styled.div`
 		justify-content: end;
 		border-radius: 1.6rem;
 		overflow: hidden;
-		iframe {
-			height: 100%;
+
+		iframe,
+		.pdf-document {
+			height: calc(100% - 5.2rem);
 			width: calc(100% + 1px);
 			opacity: 0;
 			animation: fadeInAnimation 300ms cubic-bezier(0, 0, 0.3, 1) forwards;
 			animation-delay: 300ms;
 			display: block;
+		}
+
+		.pdf-document {
+			overflow-y: scroll;
+			.react-pdf__Page {
+				width: 100%;
+				canvas {
+					width: 100% !important;
+				}
+
+				.react-pdf__Page__textContent.textLayer,
+				.react-pdf__Page__annotations.annotationLayer {
+					max-width: 100vw;
+				}
+			}
+			.react-pdf__message--error {
+				height: 100%;
+				width: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.error {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				height: 100%;
+				width: 50%;
+			}
+		}
+
+		img {
+			height: calc(100% - 5.2rem);
+			width: 100%;
+			object-fit: contain;
 		}
 
 		.modal-close-button {
@@ -67,12 +105,14 @@ export const ModalWrapper = styled.div`
 
 export const DrawerWrapper = styled.div`
 	position: absolute;
+	z-index: 1000;
+
 	.slideup-popup-content-wrapper {
 		padding: 0;
 	}
 	.slideup-popup-content-wrapper .slideup-popup-slide-body {
 		padding: 0;
-		height: calc(100% + 1px);
+		height: calc(100% - 5.2rem);
 		width: 100%;
 	}
 
@@ -91,9 +131,46 @@ export const DrawerWrapper = styled.div`
 			max-width: 100%;
 		}
 	}
-	iframe {
+	iframe,
+	.pdf-document {
 		height: 100%;
 		width: 100%;
+	}
+
+	.pdf-document {
+		overflow-y: scroll;
+		.react-pdf__Page {
+			width: 100%;
+			canvas {
+				width: 100% !important;
+			}
+
+			.react-pdf__Page__textContent.textLayer,
+			.react-pdf__Page__annotations.annotationLayer {
+				max-width: 100vw;
+			}
+		}
+		.react-pdf__message--error {
+			height: 100%;
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.error {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100%;
+			width: 50%;
+		}
+	}
+
+	img {
+		height: 80%;
+		width: 100%;
+		object-fit: contain;
 	}
 `;
 

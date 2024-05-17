@@ -4,3 +4,5 @@ declare module '*.svg' {
 }
 
 declare namespace JSX {}
+
+declare module 'pdfjs-dist/build/pdf.worker.min' {}
