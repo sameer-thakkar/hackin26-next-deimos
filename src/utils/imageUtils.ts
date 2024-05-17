@@ -131,14 +131,12 @@ export const makeIMGIXUrl = ({
 	return `${url}?${query.toString()}`;
 };
 
-export const sanitiseURLProtocol = (url: string, queryString = '') => {
-	const trimmedUrl = url.trim();
-	return trimmedUrl && !trimmedUrl.startsWith('/')
-		? `https://${trimmedUrl.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
+export const sanitiseURLProtocol = (url: string, queryString = '') =>
+	url && !url.startsWith('/')
+		? `https://${url.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
 				queryString ? `?${queryString}` : ''
 		  }`
-		: trimmedUrl;
-};
+		: url;
 
 export const sanitiseImageUrl = ({ url }: { url: string }) => {
 	let updatedUrl = url;

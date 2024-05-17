@@ -1,5 +1,3 @@
-import { RootStateOrAny } from 'react-redux';
-
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 
 import {
@@ -18,9 +16,7 @@ import {
 	getCityIdByCityCode,
 	getCollectionById,
 	getCollectionCardById,
-	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
-	getCollectionCardIdsBySubcategoryId,
 	getCurrenciesMap,
 	getCurrentPage,
 	getFetchingStatus,
@@ -41,13 +37,11 @@ import {
 
 import { setLazyOverride } from 'Thunks/app';
 import { fetchCollectionsInfoById } from 'Thunks/collections';
-import { TPOIObj } from 'ReduxTypes/generics';
 
 import {
 	ALL_COLLECTIONS,
 	ALL_SUB_CATEGORIES,
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
-	COLLECTION_DESC_TYPE,
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTIONS_LIMIT,
 	FILTER_VIEW_PAGE_TYPE,
@@ -766,67 +760,4 @@ export const isValidTTDParams = (
 	utmMedium: string,
 ) => {
 	return productId && utmSource === 'google' && utmMedium === 'ttd';
-};
-
-export const getTopCollectionIds = (
-	state: RootStateOrAny,
-	{ collectionsIds, subcategoryId, categoryId, cityCode }: any,
-) => {
-	return (
-		collectionsIds ||
-		(subcategoryId &&
-			getCollectionCardIdsBySubcategoryId(state, subcategoryId)) ||
-		(categoryId && getCollectionCardIdsByCategoryId(state, categoryId)) ||
-		(cityCode && getCollectionCardIdsByCityCode(state, cityCode)) ||
-		[]
-	);
-};
-
-export const getAboutSectionPoiInfo = (poinInfo: TPOIObj) => {
-	if (!poinInfo) return {};
-	const {
-		content: { data },
-	} = poinInfo;
-	const { description: descriptionsList, nickname, facts } = data;
-	const {
-		architectedBy,
-		architecturalStyle,
-		expectedWaitTime: { standard },
-		location: { address },
-		unescoYear,
-		visitorsPerYear,
-		yearOpened,
-	} = poinInfo;
-
-	function findOrFallback(
-		array: { type: string; description: string }[] = [],
-		targetType: string,
-		fallbackType: string,
-	) {
-		const collectionDesc = array.find(obj => obj.type === targetType);
-		if (collectionDesc) {
-			return collectionDesc.description;
-		} else {
-			return array.find(obj => obj.type === fallbackType)?.description;
-		}
-	}
-
-	const aboutPoiDescription = findOrFallback(
-		descriptionsList,
-		COLLECTION_DESC_TYPE.COLLECTION_LANDING_PAGE,
-		COLLECTION_DESC_TYPE.GENERAL,
-	);
-	const funFacts: string[] = facts?.map((factObj: any) => factObj.content);
-	const quickInfo = {
-		address,
-		architectedBy,
-		architecturalStyle,
-		nickname,
-		standardWaitTime: standard,
-		unescoYear,
-		visitorsPerYear,
-		yearOpened,
-	};
-
-	return { quickInfo, aboutPoiDescription, funFacts };
 };

@@ -2,10 +2,10 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { StyledCollectionSliderCard } from 'Components/common/collectionSliderCard/styles';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-import LSpan from '../localizedTags/localizedSpan';
 
 export const PopularCollectionsCarouselWrapper = styled.div`
 	display: flex;
@@ -38,6 +38,12 @@ export const PopularCollectionsCarouselWrapper = styled.div`
 	.top-collections-carousel-wrapper {
 		transition: left 800ms cubic-bezier(0.7, 0, 0.3, 1);
 		gap: 2.4rem;
+
+		${StyledCollectionSliderCard} {
+			&:last-child {
+				margin-right: 2.4rem;
+			}
+		}
 	}
 
 	.top-collections-no-carousel-wrapper {
@@ -59,33 +65,31 @@ export const PopularCollectionsCarouselWrapper = styled.div`
 	}
 `;
 
-export const StyledPill = styled.div`
+export const PopularCollectionsMobileCarousel = styled.div`
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 1.2rem;
-	background: rgba(255, 255, 255, 0.2);
-	border: 1px solid #ffffff33;
-	backdrop-filter: blur(0.2rem);
-	padding: 0.4rem 0.8rem;
-	height: 2rem;
+	flex-direction: row;
+	overflow: scroll;
+	padding-top: 0.6rem;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
 
-	.content-text {
-		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
-		color: ${colors.WHITE};
-		white-space: nowrap;
+	&::-webkit-scrollbar {
+		display: none;
 	}
 
-	@media only screen and (min-width: 768px), print {
-		padding: 0.6rem 1.2rem;
-		height: 2.4rem;
-	}
-`;
+	${StyledCollectionSliderCard} {
+		scroll-snap-align: start;
 
-export const StyledCurrencyTag = styled(LSpan)`
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		&:last-child {
+			position: relative;
 
-	@media (min-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+			&::after {
+				position: absolute;
+				content: '';
+				width: 24rem;
+				right: -24rem;
+				height: 100%;
+			}
+		}
 	}
 `;

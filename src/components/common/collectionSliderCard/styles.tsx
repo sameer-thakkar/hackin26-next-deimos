@@ -5,16 +5,12 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const StyledSliderCard = styled.div<{
+export const StyledCollectionSliderCard = styled.div<{
 	$isExpanded?: boolean;
-	$hideDescriptionByDefault?: boolean;
-	$scaleUpEffect?: boolean;
-	$expandedContentLineClamp?: number;
-	$expandedContentHeight?: string;
-	$isOnScreen?: boolean;
-	$skipTransition?: boolean;
-	$wideCardVariant?: boolean;
-	$overflowingDescription?: boolean;
+	$isInView?: boolean;
+	$isLastInScreen?: boolean;
+	$isTwoCardVariant?: boolean;
+	$isDescriptionClamped?: boolean;
 	$hasNoDescription?: boolean;
 }>`
 	display: flex;
@@ -25,14 +21,6 @@ export const StyledSliderCard = styled.div<{
 	margin-right: 1.6rem;
 	cursor: pointer;
 	z-index: 0;
-	${({ $scaleUpEffect, $isOnScreen }) =>
-		$scaleUpEffect &&
-		`	@media (max-width: 768px) {
-		transition: transform 0.5s ease-out;
-		transform: scale(0.8) translateX(-3.6rem);
-		${$isOnScreen && `transform: scale(1) translateX(0);`}
-	}
-	`}
 
 	.card-body {
 		position: relative;
@@ -157,6 +145,9 @@ export const StyledSliderCard = styled.div<{
 		}
 
 		&-description {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+			font-size: 1.4rem;
+			line-height: 2rem;
 			white-space: pre-wrap;
 			-webkit-line-clamp: 3;
 			-webkit-box-orient: vertical;
@@ -165,15 +156,12 @@ export const StyledSliderCard = styled.div<{
 			margin-bottom: 0.8rem;
 			max-width: 35.2rem;
 			display: -webkit-box;
-			height: ${({ $hideDescriptionByDefault }) =>
-				$hideDescriptionByDefault ? '0' : '6rem'};
+			height: ${({ $isInView }) => ($isInView ? '6rem' : '0')};
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1) 100ms;
 		}
-		&-description * {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-			font-size: 1.4rem;
-			line-height: 2rem;
-			color: ${Colors.WHITE} !important;
+
+		&-pricing {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 		}
 
 		&-persona-info {
@@ -203,8 +191,8 @@ export const StyledSliderCard = styled.div<{
 		height: 34.7rem;
 		margin-right: 0;
 		animation: unset;
-		transition: ${({ $skipTransition }) =>
-			$skipTransition
+		transition: ${({ $isLastInScreen }) =>
+			$isLastInScreen
 				? 'none'
 				: 'width 400ms cubic-bezier(0.25, 1, 0.25, 1)'};
 		will-change: width;
@@ -231,6 +219,10 @@ export const StyledSliderCard = styled.div<{
 
 			&-heading {
 				margin-bottom: 1.2rem;
+			}
+
+			&-pricing {
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 			}
 
 			&-description {
@@ -283,13 +275,7 @@ export const StyledSliderCard = styled.div<{
 	}
 
 	// Expanded Card Styles
-	${({
-		$isExpanded,
-		$overflowingDescription,
-		$hasNoDescription,
-		$expandedContentLineClamp,
-		$expandedContentHeight,
-	}) =>
+	${({ $isExpanded, $isDescriptionClamped, $hasNoDescription }) =>
 		$isExpanded &&
 		css`
 			@media only screen and (min-width: 768px), print {
@@ -306,18 +292,16 @@ export const StyledSliderCard = styled.div<{
 						: 'linear-gradient(271.47deg, rgba(21, 1, 42, 0) 8.67%, #15012a 39.48%)'};
 
 					&-description {
-						-webkit-line-clamp: ${$expandedContentLineClamp ?? '5'};
-						height: ${$overflowingDescription
-							? $expandedContentHeight || '10rem'
-							: '6rem'}; // if theres overflowing content, slides up by increasing the height
+						-webkit-line-clamp: 5;
+						height: ${!$isDescriptionClamped ? '6rem' : '10rem'};
 					}
 				}
 			}
 		`};
 
 	// Two Card Variant Styles
-	${({ $wideCardVariant }) =>
-		$wideCardVariant &&
+	${({ $isTwoCardVariant }) =>
+		$isTwoCardVariant &&
 		css`
 			@media only screen and (min-width: 768px), print {
 				width: 58.8rem;
@@ -341,4 +325,27 @@ export const StyledSliderCard = styled.div<{
 				}
 			}
 		`};
+`;
+
+export const StyledPill = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 1.2rem;
+	background: rgba(255, 255, 255, 0.2);
+	border: 1px solid #ffffff33;
+	backdrop-filter: blur(0.2rem);
+	padding: 0.4rem 0.8rem;
+	height: 2rem;
+
+	.content-text {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+		color: ${Colors.WHITE};
+		white-space: nowrap;
+	}
+
+	@media only screen and (min-width: 768px), print {
+		padding: 0.6rem 1.2rem;
+		height: 2.4rem;
+	}
 `;

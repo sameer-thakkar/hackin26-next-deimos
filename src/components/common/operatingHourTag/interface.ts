@@ -5,7 +5,6 @@ import type { TOperatingSchedule } from 'Components/desktop/operatingHoursTable/
 export type TOperatingHourTagProps = {
 	operatingSchedules: TOperatingSchedule[];
 	poiName: string;
-	recommendedDuration?: string;
 	lang?: string;
 };
 

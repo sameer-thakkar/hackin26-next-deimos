@@ -97,12 +97,14 @@ type OwnProps = {
 	onRequestClose?: (...args: any[]) => any;
 };
 
+type Props = OwnProps & typeof Modal.defaultProps;
+
 /**
  * This is a core modal component
  * The show/hide animation styles can be overridden via a combination of
  * "containerClassName" and "containerHideClassName"
  */
-class Modal extends React.Component<OwnProps> {
+class Modal extends React.Component<Props> {
 	static defaultProps = {
 		containerClassName: '',
 		containerHideClassName: '',

@@ -60,31 +60,29 @@ export type TRatingsInfo = {
 };
 
 export type TPOIInfo = {
-	poi: TPOIObj;
-};
-
-export type TPOIObj = {
-	id: number;
-	name: string;
-	type?: string;
-	subType?: string;
-	parentPOIId?: number;
-	childPOIIds?: number[];
-	linkedCollectionId?: number;
-	linkedTourGroups?: number[];
-	nature: any;
-	yearOpened?: string;
-	unescoYear?: string;
-	architectedBy?: string;
-	architecturalStyle?: string;
-	visitorsPerYear?: number;
-	seatingCapacity: any;
-	expectedWaitTime: any;
-	bestTimeToVisit: any;
-	recommendedDuration: any;
-	location: any;
-	operatingSchedules: TOperatingSchedule[];
-	content: any;
+	poi: {
+		id: number;
+		name: string;
+		type?: string;
+		subType?: string;
+		parentPOIId?: number;
+		childPOIIds?: number[];
+		linkedCollectionId?: number;
+		linkedTourGroups?: number[];
+		nature: any;
+		yearOpened?: string;
+		unescoYear?: string;
+		architectedBy?: string;
+		architecturalStyle?: string;
+		visitorsPerYear?: number;
+		seatingCapacity: any;
+		expectedWaitTime: any;
+		bestTimeToVisit: any;
+		recommendedDuration: any;
+		location: any;
+		operatingSchedules: TOperatingSchedule[];
+		content: any;
+	};
 };
 
 export type TCurrency = {

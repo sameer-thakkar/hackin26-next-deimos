@@ -476,13 +476,13 @@ export const PlusIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 		<svg width={15} height={15} viewBox='0 0 24 24' fill='none' {...props}>
 			<path
 				d='M12 19L12 5'
-				stroke={props.stroke ?? '#444444'}
+				stroke='#444444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 			<path
 				d='M19 12L5 12'
-				stroke={props.stroke ?? '#444444'}
+				stroke='#444444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>

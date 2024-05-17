@@ -309,7 +309,6 @@ export const ANALYTICS_EVENTS = {
 		COLLECTION_FILTER_APPLIED: 'Collection Filter Applied',
 		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
 	},
-	COLLECTION_PAGE_SECTION_VIEWED: 'Collection Page Section Viewed',
 	IMAGE_GALLERY: {
 		OPENED: 'Image Gallery Opened',
 		CLOSED: 'Image Gallery Closed',
@@ -342,7 +341,6 @@ export const ANALYTICS_EVENTS = {
 		CATEGORY_CTA_CLICKED: 'Category Page CTA Clicked',
 	},
 	PAGINATION_CLICKED: 'Pagination Clicked',
-	HIGHILIGHTS_CARD_EXPANDED: 'Highlights Card Expanded',
 	VARIANT_CARD_CTA_CLICKED: 'Variant Card CTA Clicked',
 };
 
@@ -404,13 +402,6 @@ export const PRODUCT_PAGE = {
 	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
 	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_OPERATING_HOURS: 'Operating hours',
-};
-
-export const COLLECTION_PAGE = {
-	ABOUT_POI: 'About Poi',
-	WHY_VISIT: 'Why Visit',
-	HIGHLIGHTS: 'Highlights',
-	DID_YOU_KNOW: 'Did you know?',
 };
 
 export const TRIGGERED_BY = {

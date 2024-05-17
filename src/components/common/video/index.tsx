@@ -21,7 +21,7 @@ type ImageObj = {
 };
 
 export interface VideoTypeProps {
-	url?: string;
+	url: string;
 	fallbackImage?: ImageObj;
 	isMuted?: boolean;
 	shouldAutoPlay?: boolean;
@@ -74,7 +74,7 @@ const Video: React.FC<VideoTypeProps> = ({
 
 	useEffect(() => {
 		if (videoLoaded) return;
-		if (!videoRef.current) return;
+
 		const videoElement = videoRef.current;
 		const videoSource = videoElement.children[0] as HTMLSourceElement;
 		// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
@@ -197,26 +197,24 @@ const Video: React.FC<VideoTypeProps> = ({
 					<PlaySvg />
 				</PlayButton>
 			</Conditional>
-			<Conditional if={url}>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<StyledVideo
-					ref={videoRef}
-					autoPlay={shouldAutoPlay}
-					muted={isMuted}
-					playsInline
-					disablePictureInPicture
-					onClick={handleVideoClick}
-					loop={isLooped}
-					width={width}
-					height={height}
-					poster={useVideoPoster ? fallbackImageUrl : undefined}
-					$responsive={responsive}
-					aria-label={aria?.label}
-					aria-labelledby={aria?.labelledBy}
-				>
-					<source data-src={url} type={'video/mp4'} />
-				</StyledVideo>
-			</Conditional>
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
+			<StyledVideo
+				ref={videoRef}
+				autoPlay={shouldAutoPlay}
+				muted={isMuted}
+				playsInline
+				disablePictureInPicture
+				onClick={handleVideoClick}
+				loop={isLooped}
+				width={width}
+				height={height}
+				poster={useVideoPoster ? fallbackImageUrl : undefined}
+				$responsive={responsive}
+				aria-label={aria?.label}
+				aria-labelledby={aria?.labelledBy}
+			>
+				<source data-src={url} type={'video/mp4'} />
+			</StyledVideo>
 		</VideoContainer>
 	);
 };
