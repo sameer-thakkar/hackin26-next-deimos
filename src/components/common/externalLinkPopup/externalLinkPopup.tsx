@@ -1,11 +1,6 @@
-import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Document, Page, pdfjs } from 'react-pdf';
 import Head from 'next/head';
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min';
-
-import Button from '@headout/aer/src/atoms/Button';
-import Image from '@headout/aer/src/atoms/Image';
 
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -14,10 +9,6 @@ import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
-
-import 'react-pdf/dist/cjs/Page/TextLayer.css';
-import 'react-pdf/dist/cjs/Page/AnnotationLayer.css';
 
 import Conditional from '../conditional';
 import Modal from '../modal';
@@ -30,8 +21,6 @@ import {
 	ModalHeader,
 	ModalWrapper,
 } from './styles';
-
-pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker as string;
 
 interface ExternalLinkPopupWrapperProps {
 	href: string;
@@ -51,7 +40,7 @@ const getLinkType = (link: string) => {
 	if (link.includes('pdf')) return LINK_TYPES.PDF;
 	else if (link.includes('google.com/maps') || link.includes('goo.gl/maps'))
 		return LINK_TYPES.MAP;
-	else if (/\.(jpeg|jpg|svg|png|webp)$/i.test(link)) return LINK_TYPES.Image;
+	else if (/\.(jpeg|jpg|svg)$/i.test(link)) return LINK_TYPES.Image;
 	else return LINK_TYPES.OTHER;
 };
 
@@ -62,11 +51,9 @@ export const ExternalLinkPopup = ({
 	metadata = {},
 }: ExternalLinkPopupWrapperProps) => {
 	const [isOpen, setIsOpen] = useState(false);
-	const [canRenderPopup, setCanRenderPopup] = useState(false);
+	const [renderPopup, setRenderPopup] = useState(false);
 	const [onIframeLoad, setOnIframeLoad] = useState(false);
 	const [canClose, setCanClose] = useState(false);
-	const [pdfCorsDisabled, setPdfCorsDisabled] = useState(false);
-	const [numberOfPages, setNumberOfPages] = useState(0);
 
 	const root = useRef<HTMLDivElement>();
 	const linkType = getLinkType(href.toLowerCase());
@@ -97,103 +84,22 @@ export const ExternalLinkPopup = ({
 		</ModalHeader>
 	);
 
-	const loader = (
-		<LoaderContainer>
-			<InlineLoader />
-		</LoaderContainer>
-	);
-
 	useEffect(() => {
-		const checkIfPdfOpenPossible = async () => {
-			try {
-				await fetch(href);
-			} catch (e) {
-				setPdfCorsDisabled(true);
-			}
-		};
-		checkIfPdfOpenPossible();
-	}, []);
-
-	useEffect(() => {
+		const showMwebSwipeSheet = linkType !== LINK_TYPES.PDF;
 		const rootDiv = document.getElementById('modal-root') as HTMLDivElement;
-		if (rootDiv) {
+
+		if (rootDiv && (!isMobile || showMwebSwipeSheet)) {
 			root.current = rootDiv;
-			setCanRenderPopup(true);
+			setRenderPopup(true);
 		}
 	}, []);
-
-	const componentToRender = useMemo(() => {
-		if (linkType === LINK_TYPES.Image) {
-			return (
-				<Image src={href} alt={`${externalLinkPopupHeader} image`} />
-			);
-		} else if (linkType === LINK_TYPES.PDF && isMobile) {
-			return (
-				<>
-					<Document
-						file={href}
-						className='pdf-document'
-						onLoadSuccess={({ numPages }: { numPages: number }) =>
-							setNumberOfPages(numPages)
-						}
-						loading={loader}
-						error={
-							<div className='error'>
-								<Button
-									size='medium'
-									color='purps'
-									variant='primary'
-									text={
-										strings.ATTRACTION_TRACKER_PAGE
-											.OPEN_IN_NEW_TAB
-									}
-									onClick={() => {
-										window.open(
-											href,
-											'_blank',
-											'noopener,noreferrer',
-										);
-									}}
-								/>
-							</div>
-						}
-					>
-						{Array.from(new Array(numberOfPages), (_, index) => (
-							<Page
-								key={`page_${index + 1}`}
-								pageNumber={index + 1}
-							/>
-						))}
-					</Document>
-				</>
-			);
-		} else {
-			return (
-				<>
-					<Conditional if={!onIframeLoad}>{loader}</Conditional>
-
-					<iframe
-						onLoad={() => setOnIframeLoad(true)}
-						title='link'
-						src={href}
-						loading='eager'
-					/>
-				</>
-			);
-		}
-	}, [href, onIframeLoad, linkType, externalLinkPopupHeader, numberOfPages]);
-
-	const enablePopup =
-		linkType === LINK_TYPES.PDF
-			? !(pdfCorsDisabled && isMobile) && canRenderPopup
-			: canRenderPopup;
 
 	return (
 		<ExternalLinkPopupWrapper>
 			<a
 				className='text-content'
-				href={!enablePopup ? href : undefined}
-				onClick={enablePopup ? openModal : undefined}
+				href={!renderPopup ? href : undefined}
+				onClick={renderPopup ? openModal : undefined}
 				target='_blank'
 				rel='noreferrer'
 			>
@@ -203,7 +109,7 @@ export const ExternalLinkPopup = ({
 				<link rel='preconnect' href={href} />
 				<link rel='preload' href={href} />
 			</Head>
-			{canRenderPopup && !isMobile && root.current
+			{renderPopup && !isMobile && root.current
 				? createPortal(
 						<ModalWrapper>
 							<Modal
@@ -212,13 +118,24 @@ export const ExternalLinkPopup = ({
 								showCloseButton
 							>
 								{externalLinkPopupHeader && header}
-								{componentToRender}
+								<Conditional if={!onIframeLoad}>
+									<LoaderContainer>
+										<InlineLoader />
+									</LoaderContainer>
+								</Conditional>
+
+								<iframe
+									onLoad={() => setOnIframeLoad(true)}
+									title='link'
+									src={href}
+									loading='eager'
+								/>
 							</Modal>
 						</ModalWrapper>,
 						root.current,
 				  )
 				: null}
-			{canRenderPopup && isMobile && root.current
+			{renderPopup && isMobile && root.current
 				? createPortal(
 						<Conditional if={isOpen}>
 							<DrawerWrapper>
@@ -231,7 +148,17 @@ export const ExternalLinkPopup = ({
 									heading={externalLinkPopupHeader}
 									closeBtnDimensions={20}
 								>
-									{componentToRender}
+									<Conditional if={!onIframeLoad}>
+										<LoaderContainer>
+											<InlineLoader />
+										</LoaderContainer>
+									</Conditional>
+									<iframe
+										title='link'
+										src={href}
+										onLoad={() => setOnIframeLoad(true)}
+										loading='eager'
+									/>
 								</SlideUpPopup>
 							</DrawerWrapper>
 						</Conditional>,
