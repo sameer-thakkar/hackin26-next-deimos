@@ -9,7 +9,11 @@ import { SmallCalendar } from 'Assets/smallCalendar';
 
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
-import { categorizeDates, getNextTwoDates } from 'Utils/dateUtils';
+import {
+	categorizeDates,
+	getCurrentDateInTimezone,
+	getNextTwoDates,
+} from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { buildDateListEntry } from 'Utils/gen';
 import { getTourCityCode } from 'Utils/productUtils';
@@ -196,7 +200,10 @@ export const DateStrip = () => {
 		tomorrow: string | null;
 		otherDates: string[];
 	}) => {
-		const currentDate = today ? today : dayjs().format('YYYY-MM-DD');
+		const todaysDate = getCurrentDateInTimezone(timeZone);
+		const currentDate = today
+			? today
+			: dayjs(todaysDate).format('YYYY-MM-DD');
 		setDateList([
 			buildDateListEntry(currentDate as string, strings.VPDB_TODAY),
 			buildDateListEntry(tomorrow as string, strings.VPDB_TOM),

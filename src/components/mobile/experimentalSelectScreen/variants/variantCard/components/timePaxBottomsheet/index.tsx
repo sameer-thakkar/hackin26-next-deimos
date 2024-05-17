@@ -24,7 +24,7 @@ import {
 	getBookingFlowUrl,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { getCustomerCount } from 'Utils/bookingUtils';
+import { getCustomerCount, getTotalGuestCount } from 'Utils/bookingUtils';
 import { formatDate, getHumanReadableTime } from 'Utils/dateUtils';
 import { getTourCityCode } from 'Utils/productUtils';
 import {
@@ -92,6 +92,8 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			selectedTourId,
 			selectedVariantId,
 			instantCheckout,
+			tourSelectionMap,
+			tourGroupSize,
 		},
 		product,
 		lang,
@@ -189,16 +191,34 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 
 	useEffect(() => {
 		if (selectedTime && pricing && selectedTourId) {
-			dispatch(
-				setBookingSlot({
-					id: tgid,
-					pricing,
-					time: selectedTime,
-					tourId: selectedTourId,
-				}),
-			);
+			const guestCount = getTotalGuestCount({
+				selectionMap,
+				tourSelectionMap,
+				groupSize,
+				tourGroupSize,
+			});
+			if (!guestCount) {
+				dispatch(
+					setBookingSlot({
+						id: tgid,
+						pricing,
+						time: selectedTime,
+						tourId: selectedTourId,
+					}),
+				);
+			}
 		}
-	}, [selectedTime, pricing, dispatch, tgid, selectedTourId]);
+	}, [
+		selectedTime,
+		pricing,
+		dispatch,
+		tgid,
+		selectedTourId,
+		groupSize,
+		selectionMap,
+		tourGroupSize,
+		tourSelectionMap,
+	]);
 
 	const getBotttomSheetHeader = () => {
 		return (

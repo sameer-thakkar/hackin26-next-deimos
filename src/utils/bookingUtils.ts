@@ -1882,16 +1882,16 @@ export function getBookingReserveSessionId(booking: any, id: string) {
 }
 
 export const getTotalGuestCount = (booking: any) => {
-	if (booking.groupSize ?? booking.tourGroupSize) {
+	if (booking?.groupSize ?? booking?.tourGroupSize) {
 		return booking.groupSize ?? booking.tourGroupSize;
 	}
 
-	if (booking.seatMapInfo) {
+	if (booking?.seatMapInfo) {
 		return booking.seatMapInfo.length;
 	}
 
 	const selectionMap: Record<string, number> =
-		booking.selectionMap || booking.tourSelectionMap;
+		booking?.selectionMap || booking?.tourSelectionMap;
 
 	return Object.values(selectionMap ?? {}).reduce(
 		(acc: number, selectionValue: number) => acc + selectionValue,
