@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
@@ -217,7 +217,7 @@ export const LanguageList = ({
 		[id, onClosestAvailableClick, selectedDate, setClosestAvailableDate],
 	);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const selectedTourLanguage = getGuidedTourLanguageCode(
 			pricing?.tourMap?.[selectedTourId]?.[0],
 		);
@@ -262,6 +262,7 @@ export const LanguageList = ({
 	}, [selectedDate]);
 
 	useEffect(() => {
+		if(showLoading) return;
 		trackEvent({
 			eventName: 'Variants Viewed',
 			Values: sortedVariantList.map((variant: any) => {
@@ -273,7 +274,7 @@ export const LanguageList = ({
 				};
 			}),
 		});
-	}, [isDropdownOpen]);
+	}, [isDropdownOpen, showLoading]);
 
 	if (sortedVariantList.length === 1)
 		return (
