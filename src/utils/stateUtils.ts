@@ -912,7 +912,6 @@ export const getFetchPoiInfoBaseApiUrl = (
 	}: TPOIThunkParams & { language: string },
 ) => {
 	let baseUrl;
-
 	if (poiId) {
 		baseUrl = `${getApiCDNBaseUrl(state)}/api/v1/pois/${poiId}`;
 	} else if (tourgroupId) {

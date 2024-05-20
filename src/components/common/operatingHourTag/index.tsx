@@ -14,9 +14,11 @@ import type {
 import {
 	ModalWrapper,
 	StyledDrawerContainer,
+	StyledOhRhContainer,
 	StyledOperatingHoursTag,
 	StyledOperatingHoursTagContent,
 	StyledOperatingHoursTagIcon,
+	StyledRecommendedDurationTag,
 } from 'Components/common/operatingHourTag/styles';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -25,6 +27,7 @@ import { ChevronRightSvg } from 'Assets/svg/collections';
 import {
 	OperatingHoursClosed,
 	OperatingHoursOpen,
+	PeachClock,
 } from 'Assets/svg/descriptors/operatingHours';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -114,6 +117,46 @@ const OperatingHoursTable = ({
 };
 
 const OperatingHourTag = ({
+	operatingSchedules,
+	poiName,
+	lang,
+	recommendedDuration,
+}: TOperatingHourTagProps) => {
+	return (
+		<StyledOhRhContainer>
+			<Conditional if={operatingSchedules?.length}>
+				<OhTag
+					operatingSchedules={operatingSchedules}
+					poiName={poiName}
+					lang={lang}
+				/>
+			</Conditional>
+			<Conditional if={recommendedDuration}>
+				<StyledRecommendedDurationTag>
+					<StyledOperatingHoursTagIcon
+						$background={colors.FADED_PALE}
+					>
+						<PeachClock />
+					</StyledOperatingHoursTagIcon>
+					<StyledOperatingHoursTagContent
+						$labelColor={colors.GREY_DS.G2}
+					>
+						<div className='status'>
+							<LP className='status-text'>
+								{strings.RECOMMENDED_DURATION}
+							</LP>
+						</div>
+						<LP className='status-subtext'>
+							{recommendedDuration}
+						</LP>
+					</StyledOperatingHoursTagContent>
+				</StyledRecommendedDurationTag>
+			</Conditional>
+		</StyledOhRhContainer>
+	);
+};
+
+const OhTag = ({
 	operatingSchedules,
 	poiName,
 	lang,

@@ -42,7 +42,7 @@ export type TCollection = {
 	poiId?: number;
 	poiInfo?: TPOIInfo;
 	heroMedia: TMedia;
-	cardMedia: TMedia;
+	cardMedia: TMedia<MediaType.IMAGE>;
 	secondaryCities: any[];
 	microBrandInfo: TMicroBrandInfo;
 	useOldDesign: boolean;

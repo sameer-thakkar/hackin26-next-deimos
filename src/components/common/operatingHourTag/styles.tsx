@@ -5,6 +5,16 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+export const StyledOhRhContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+	@media (min-width: 768px) {
+		flex-direction: row;
+		gap: 2.4rem;
+	}
+`;
+
 export const StyledOperatingHoursTag = styled.div`
 	display: flex;
 	flex-direction: row;
@@ -177,4 +187,10 @@ export const ModalWrapper = styled.div`
 			}
 		}
 	}
+`;
+
+export const StyledRecommendedDurationTag = styled.div`
+	display: flex;
+	flex-direction: row;
+	gap: 0.8rem;
 `;

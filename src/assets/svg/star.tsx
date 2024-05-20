@@ -72,3 +72,32 @@ export const StarEmptySvg = () => {
 		</svg>
 	);
 };
+
+export const StarGlow = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		width='22'
+		height='25'
+		viewBox='0 0 22 25'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M11 0L12.9445 10.2903L22 12.5L12.9445 14.7097L11 25L9.05546 14.7097L0 12.5L9.05546 10.2903L11 0Z'
+			fill='url(#paint0_linear_10321_5983)'
+		/>
+		<defs>
+			<linearGradient
+				id='paint0_linear_10321_5983'
+				x1='3.57018'
+				y1='-1.19926e-07'
+				x2='10.6471'
+				y2='25.0995'
+				gradientUnits='userSpaceOnUse'
+			>
+				<stop stop-color='#8000FF' />
+				<stop offset='1' stop-color='#BE7DFF' />
+			</linearGradient>
+		</defs>
+	</svg>
+);
