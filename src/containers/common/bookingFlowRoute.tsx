@@ -45,6 +45,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	DISABLE_SELECT_PAGE_COLLECTIONS,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -353,6 +354,9 @@ const BookingFlowRouteScreen = ({
 
 	useEffect(() => {
 		if (
+			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+				Number(product?.primaryCollection?.id),
+			) &&
 			!isGuidedTourExperiment(product) &&
 			hsid &&
 			!isDesktop &&

@@ -120,6 +120,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
+	DISABLE_SELECT_PAGE_COLLECTIONS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	HSID_DEFAULT_VALUE,
@@ -554,6 +555,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	let showRevampExperiment = false;
 
 	if (
+		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+			Number(product?.primaryCollection?.id),
+		) &&
 		isMobile &&
 		id &&
 		product &&
