@@ -1759,6 +1759,7 @@ export const PL = {
 			DE: 'German',
 			PT: 'Portuguese',
 			NL: 'Dutch',
+			PL: 'Polish',
 		},
 	},
 	COMBO_UPSELL: {

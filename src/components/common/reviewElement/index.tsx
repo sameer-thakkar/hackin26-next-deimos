@@ -337,14 +337,16 @@ export default function ReviewElement({
 											strings.REVIEW_LOC.TRANSLATE,
 											strings.REVIEW_LOC.LANGUAGES[
 												currentLanguage.toUpperCase()
-											],
+											] ??
+												strings.REVIEW_LOC.LANGUAGES.EN,
 									  )
 									: isSupportedLanguage
 									? strings.formatString(
 											strings.REVIEW_LOC.VIEW_ORIGINAL,
 											strings.REVIEW_LOC.LANGUAGES[
 												sourceLanguage!.toUpperCase()
-											],
+											] ??
+												strings.REVIEW_LOC.LANGUAGES.EN,
 									  )
 									: strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG}
 							</LocalizeText>
