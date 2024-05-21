@@ -19,7 +19,7 @@ export const localizedMetaDataLabels = {
 		HOMEPAGE: {
 			TITLE: 'Headout: Things To Do, Attractions, Tours, Events & Experiences',
 			DESCRIPTION:
-				"We've curated the world's best experiences and things to do - tours, attractions, trips, events at Headout. Lowest prices, fastest booking and cashbacks. Let's go!",
+				"Explore the world's best experiences - from expert-led tours and incredible landmarks to activities and events. Book tickets at the lowest prices and best deals.",
 		},
 		GLOBAL_CITIES_PAGE: {
 			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
