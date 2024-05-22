@@ -64,6 +64,7 @@ export const ReactMarkdownRenderer = ({
 	markdown,
 	metadata,
 	enableExternalLinksPopup = false,
+	disableStyles,
 }: {
 	markdown: string;
 	hasTopBorder?: boolean;
@@ -71,6 +72,7 @@ export const ReactMarkdownRenderer = ({
 	externalLinkPopupHeader?: string;
 	metadata?: Record<string, any>;
 	enableExternalLinksPopup?: boolean;
+	disableStyles?: boolean;
 }) => {
 	const markdownComponents = useMemo(
 		() =>
@@ -93,6 +95,17 @@ export const ReactMarkdownRenderer = ({
 				: {},
 		[externalLinkPopupHeader],
 	);
+
+	if (disableStyles) {
+		return (
+			<ReactMarkdown
+				components={markdownComponents}
+				rehypePlugins={[rehypeRaw]}
+			>
+				{markdown}
+			</ReactMarkdown>
+		);
+	}
 
 	return (
 		<Content $hasTopBorder={hasTopBorder}>

@@ -1,20 +1,17 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { useVariantCard } from 'Contexts/variantContext';
+import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { isElementInViewport } from 'Utils/gen';
 import { getListingPrice } from 'Utils/pricingUtils';
 import { autoScrollToView } from 'Utils/scrollUtils';
-import {
-	getBooking,
-	getPriceFetchingStatus,
-	getPricing,
-} from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
@@ -141,9 +138,17 @@ export const VariantCard: React.FC<Props> = memo(
 								variantName={tour?.tour?.variantName}
 								setMoreDetailsExpanded={setMoreDetailsExpanded}
 							>
-								<ReactMarkdown>
-									{tour?.tour?.variantInfo}
-								</ReactMarkdown>
+								<ReactMarkdownRenderer
+									markdown={cleanupVariantInfo(
+										tour?.tour?.variantInfo,
+									)}
+									hasTopBorder
+									externalLinkPopupHeader={
+										tour?.tour?.variantName ?? ''
+									}
+									disableStyles
+									enableExternalLinksPopup
+								/>
 							</SecondaryInclusions>
 						</Conditional>
 					</VariantCardWrapper>

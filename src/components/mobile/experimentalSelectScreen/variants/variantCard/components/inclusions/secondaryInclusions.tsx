@@ -72,9 +72,9 @@ const AccordionContent = styled.div<{ isOpen: boolean }>`
 	li:last-child {
 		margin-bottom: 0 !important;
 	}
-
-	div {
-		padding: 0.75rem 0.75rem 0 0.75rem;
+  
+	.child-content {
+		padding: 1.2rem 1.2rem 0 1.2rem;
 	}
 `;
 
@@ -121,7 +121,7 @@ export function SecondaryInclusions({
 	return (
 		<AccordionContainer onClick={toggleAccordion}>
 			<AccordionContent isOpen={isOpen}>
-				<div>{children}</div>
+				<div className='child-content'>{children}</div>
 			</AccordionContent>
 			<AccordionTitle isOpen={isOpen}>
 				{!isOpen

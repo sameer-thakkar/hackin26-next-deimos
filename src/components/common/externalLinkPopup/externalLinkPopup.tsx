@@ -51,6 +51,8 @@ const getLinkType = (link: string) => {
 	else return LINK_TYPES.OTHER;
 };
 
+const ANIMATION_TIMER = 200;
+
 export const ExternalLinkPopup = ({
 	href,
 	children,
@@ -80,7 +82,7 @@ export const ExternalLinkPopup = ({
 		setTimeout(() => {
 			setCanClose(true);
 		}, 500);
-	}, 200);
+	}, ANIMATION_TIMER);
 	const closeModal = () => {
 		if (canClose) {
 			setIsOpen(false);
@@ -116,6 +118,38 @@ export const ExternalLinkPopup = ({
 			root.current = rootDiv;
 			setCanRenderPopup(true);
 		}
+	}, []);
+
+	useEffect(() => {
+		if (!(linkType === LINK_TYPES.PDF && isMobile)) return;
+		const observer = new MutationObserver(mutationsList => {
+			for (const mutation of mutationsList) {
+				if (mutation.type === 'childList') {
+					const parentDocument =
+						document.querySelector('.pdf-document');
+					if (parentDocument) {
+						const elements: NodeListOf<HTMLCanvasElement> =
+							document.querySelectorAll(
+								'.react-pdf__Page__canvas',
+							);
+
+						elements.forEach((element: HTMLCanvasElement) => {
+							element.style.height = 'auto';
+						});
+						break;
+					}
+				}
+			}
+		});
+
+		observer.observe(document.body, {
+			childList: true,
+			subtree: true,
+		});
+
+		return () => {
+			observer.disconnect();
+		};
 	}, []);
 
 	const componentToRender = useMemo(() => {
