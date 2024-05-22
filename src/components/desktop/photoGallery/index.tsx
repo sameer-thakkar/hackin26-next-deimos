@@ -89,6 +89,7 @@ const PhotoGallery = ({
 		activeElementRef,
 		mediaForReviews,
 		setActiveIndex,
+		setJumpToIndex,
 		handlePreviewClick,
 		handleTabClick,
 	} = usePhotoGallery({
@@ -172,13 +173,15 @@ const PhotoGallery = ({
 					<PhotoGalleryMediaContainer>
 						<MainMediaContainer>
 							<Pill>
-								{activeIndex + 1}/{mediaList.length}
+								{jumpToIndex + 1}/{mediaList.length}
 							</Pill>
 							<Swiper
 								key={mediaList?.length}
 								swiperRef={ref}
 								nextPrevControls='show'
-								onSlideChanged={e => setActiveIndex(e.index)}
+								beforeChangeCallback={index =>
+									setJumpToIndex(index)
+								}
 								hasRoundedCorners={true}
 							>
 								{mediaList?.map((item: any, index) => {
