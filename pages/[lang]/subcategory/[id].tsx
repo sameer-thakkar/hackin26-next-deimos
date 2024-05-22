@@ -246,7 +246,8 @@ SubCategoryPage.getInitialProps = async ({
 	if (!subCategoryInfo) {
 		return renderError(res, 404);
 	}
-	const { heading, metaTitle, categoryId, urlSlugs } = subCategoryInfo;
+	const { heading, metaTitle, metaDescription, categoryId, urlSlugs } =
+		subCategoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(res, `${correctUrlSlug}`, 301);
@@ -284,6 +285,7 @@ SubCategoryPage.getInitialProps = async ({
 		prismicLongFormUID,
 		helmetFunctions: {
 			title: metaTitle || `${heading} | Headout`,
+			metaDescription,
 			canonicalUrl: `${getSubCategoryCanonicalUrl({
 				urlSlugs,
 				lang,
