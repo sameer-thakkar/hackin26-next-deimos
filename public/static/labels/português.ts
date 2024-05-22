@@ -2160,6 +2160,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Viaje a qualquer momento dentro do horário de funcionamento',
 		ONE_WAY_TRANSFER: 'Traslado de ida',
 		ROUND_TRIP_TRANSFER: 'Traslado de ida e volta',
+		DAY_TRANSFER: 'Traslado diurno',
+		NIGHT_TRANSFER: 'Traslado noturno',
 		WHERE_FROM: 'De onde?',
 		WHERE_TO: 'Para onde?',
 		TICKET_TYPE_UNAVAILABLE: 'Indisponível',

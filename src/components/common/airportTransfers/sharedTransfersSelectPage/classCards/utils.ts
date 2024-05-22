@@ -20,10 +20,18 @@ export function getTicketLabel({
 			variantName ? `: ${variantName}` : ''
 		}`;
 
-	if (tier === 'STANDARD')
-		return strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET;
+	const TIER_LABEL_MAP = {
+		STANDARD: strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET,
+		BUSINESS_FIRST_CLASS_TICKET:
+			strings.SHARED_AIRPORT_TRANSFER.BUSINESS_FIRST_CLASS_TICKET,
+		DAY: strings.SHARED_AIRPORT_TRANSFER.DAY_TRANSFER,
+		NIGHT: strings.SHARED_AIRPORT_TRANSFER.NIGHT_TRANSFER,
+	};
 
-	return strings.SHARED_AIRPORT_TRANSFER.BUSINESS_FIRST_CLASS_TICKET;
+	return (
+		TIER_LABEL_MAP[tier as keyof typeof TIER_LABEL_MAP] ||
+		strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET
+	);
 }
 
 export const priceOf = (inventory: Record<string, any>) => {

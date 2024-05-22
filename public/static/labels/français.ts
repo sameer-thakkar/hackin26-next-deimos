@@ -2184,6 +2184,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		TO: 'Vers',
 		STANDARD_TICKET: 'Billet standard',
 		BUSINESS_FIRST_CLASS_TICKET: 'Billet 1ère classe affaires',
+		DAY_TRANSFER: 'Navette de jour',
+		NIGHT_TRANSFER: 'Navette de nuit',
 		TRAVEL_ANY_TIME:
 			'Voyagez à tout moment pendant les horaires d’ouverture',
 		ONE_WAY_TRANSFER: 'Navette aller simple',

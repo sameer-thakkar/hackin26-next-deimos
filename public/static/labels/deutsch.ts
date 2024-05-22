@@ -2153,6 +2153,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		TO: 'Nach',
 		STANDARD_TICKET: 'Standardticket',
 		BUSINESS_FIRST_CLASS_TICKET: '1. Klasse Business-Ticket',
+		DAY_TRANSFER: 'Tagestransfer',
+		NIGHT_TRANSFER: 'Nachttransfer',
 		TRAVEL_ANY_TIME:
 			'Fahrten sind jederzeit innerhalb der Betriebszeiten möglich:',
 		ONE_WAY_TRANSFER: 'Einfache Fahrt',

@@ -2136,6 +2136,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		TO: 'Naar',
 		STANDARD_TICKET: 'Standaardticket',
 		BUSINESS_FIRST_CLASS_TICKET: '1e klas business ticket',
+		DAY_TRANSFER: 'Transfer overdag',
+		NIGHT_TRANSFER: "Transfer 's nachts",
 		TRAVEL_ANY_TIME:
 			'Reizen zijn mogelijk op elk moment tijdens kantooruren',
 		ONE_WAY_TRANSFER: 'Enkele reis',

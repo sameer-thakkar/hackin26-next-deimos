@@ -2191,6 +2191,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		TO: 'Hacia',
 		STANDARD_TICKET: 'Billete estándar',
 		BUSINESS_FIRST_CLASS_TICKET: 'Billete de 1.ª clase',
+		DAY_TRANSFER: 'Traslado diurno',
+		NIGHT_TRANSFER: 'Traslado nocturno',
 		TRAVEL_ANY_TIME:
 			'Viaja en cualquier momento dentro del horario de funcionamiento',
 		ONE_WAY_TRANSFER: 'Traslado de ida',

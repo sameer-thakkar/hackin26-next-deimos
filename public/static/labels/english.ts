@@ -2206,6 +2206,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		TO: 'To',
 		STANDARD_TICKET: 'Standard ticket',
 		BUSINESS_FIRST_CLASS_TICKET: 'Business first class ticket',
+		DAY_TRANSFER: 'Day transfer',
+		NIGHT_TRANSFER: 'Night transfer',
 		TRAVEL_ANY_TIME: 'Travel anytime within operating hours',
 		ONE_WAY_TRANSFER: 'One way transfer',
 		ROUND_TRIP_TRANSFER: 'Round trip transfer',

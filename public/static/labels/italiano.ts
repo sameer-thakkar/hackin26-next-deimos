@@ -2158,6 +2158,8 @@ export const IT = {
 		TO: 'A',
 		STANDARD_TICKET: 'Biglietto standard',
 		BUSINESS_FIRST_CLASS_TICKET: 'Biglietto Business',
+		DAY_TRANSFER: 'Trasferimento diurno',
+		NIGHT_TRANSFER: 'Trasferimento notturno',
 		TRAVEL_ANY_TIME: 'Viaggia quando vuoi',
 		ONE_WAY_TRANSFER: 'Solo andata',
 		ROUND_TRIP_TRANSFER: 'Andata e ritorno',
