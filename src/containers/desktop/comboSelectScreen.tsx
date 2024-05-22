@@ -85,7 +85,7 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 const ComboSelectScreenWrapper = styled.div``;
 
 const PageWrapper = styled.div`
-	width: 120rem;
+	width: 75rem;
 	margin: 0 auto;
 	display: flex;
 `;
@@ -94,19 +94,19 @@ const TourSelections = styled.div`
 	margin: ${({
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
-	}) => (hasBookPageInstructions ? '4rem 0 2rem' : '3.2rem 0 2rem')};
+	}) => (hasBookPageInstructions ? '2.5rem 0 1.25rem' : '2rem 0 1.25rem')};
 `;
 
 const NextButtonContainer = styled.div<{ $allTourDatesSelected?: boolean }>`
 	display: ${({ $allTourDatesSelected }) =>
 		$allTourDatesSelected ? 'block' : 'none'};
-	width: 40rem;
+	width: 25rem;
 `;
 
 const SidebarWrapper = styled.div`
 	width: 100%;
-	margin-top: 3.2rem;
-	margin-left: 2.4rem;
+	margin-top: 2rem;
+	margin-left: 1.5rem;
 `;
 
 const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
@@ -114,7 +114,7 @@ const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
 		$allTourDatesSelected ? 'block' : 'none'};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	font-family: ${fonts.HALYARD.DISPLAY};
-	margin-bottom: 4.8rem;
+	margin-bottom: 3rem;
 `;
 
 type ComboSelectScreenProps = {

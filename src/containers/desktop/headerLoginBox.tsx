@@ -22,8 +22,8 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SecondaryButtonCSS = css`
-	height: 4rem;
-	padding: 1rem 1.2rem;
+	height: 2.5rem;
+	padding: 0.625rem 0.75rem;
 	border: 1px solid ${colors.GREY_DS.G2};
 	color: ${colors.GREY_DS.G2};
 	.login-text-span {
@@ -38,8 +38,8 @@ const SecondaryButtonCSS = css`
 	}
 `;
 const TertiaryButtonCSS = css`
-	height: 4rem;
-	padding: 0.8rem 1.2rem;
+	height: 2.5rem;
+	padding: 0.5rem 0.75rem;
 	color: ${colors.WHITE};
 	border: 1px solid ${colors.WHITE};
 	.login-text-span {
@@ -53,13 +53,13 @@ const TertiaryButtonCSS = css`
 
 const HeaderLoginBoxWrapper = styled.div`
 	position: relative;
-	margin-left: 1.2rem;
+	margin-left: 0.75rem;
 	display: flex;
 	align-items: center;
 
 	&:focus-visible {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-		border-radius: 0.4rem;
+		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.25rem;
 	}
 
 	.login-text {
@@ -67,7 +67,7 @@ const HeaderLoginBoxWrapper = styled.div`
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		background-color: ${colors.TRANSPARENT};
 
 		${({
@@ -76,16 +76,16 @@ const HeaderLoginBoxWrapper = styled.div`
 		}) => (tertiaryButton ? TertiaryButtonCSS : SecondaryButtonCSS)}
 
 		svg {
-			width: 1em;
-			height: 1em;
-			margin-left: 1em;
+			width: 0.625rem;
+			height: 0.625rem;
+			margin-left: 0.625rem;
 			fill: ${colors.PURPS};
 			vertical-align: middle;
-			margin-top: 0.2em;
+			margin-top: 0.125rem;
 
 			&.default-user-icon {
-				width: 2.5em;
-				height: 2.5em;
+				width: 1.5625rem;
+				height: 1.5625rem;
 				margin-left: 0;
 				margin-top: 0;
 			}
@@ -94,9 +94,9 @@ const HeaderLoginBoxWrapper = styled.div`
 
 	.login-popup {
 		position: absolute;
-		width: 30em;
-		min-height: 10em;
-		top: 3.8em;
+		width: 18.75rem;
+		min-height: 6.25rem;
+		top: 2.375rem;
 		right: 0;
 		box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.1);
 		transition: all 0.2s ease-in-out 0s;
@@ -110,53 +110,53 @@ const HeaderLoginBoxWrapper = styled.div`
 
 		&.hovered {
 			z-index: 9999;
-			top: 3.8em;
-			max-height: 50em;
+			top: 2.375rem;
+			max-height: 31.25rem;
 			opacity: 1;
 			pointer-events: auto;
 		}
 
 		.login-button {
-			padding: 1.5em 1em;
-			margin-bottom: 2em;
+			padding: 0.9375rem 0.625rem;
+			margin-bottom: 1.25rem;
 		}
 
 		.divider {
-			margin: 0 2em;
+			margin: 0 1.25rem;
 			border: 0;
 			border-bottom: 1px solid ${colors.GREY.E7};
 		}
 
 		.login-pitch {
-			margin-top: 2em;
+			margin-top: 1.25rem;
 
 			.login-pitch-header {
 				span {
 					font-weight: 900;
 					line-height: 0.71;
-					font-size: 1.4em;
+					font-size: 0.875rem;
 				}
 			}
 
 			.login-pitch-list {
 				.login-pitch-item-wrapper {
-					margin-top: 2em;
+					margin-top: 1.25rem;
 					display: flex;
 					align-items: flex-start;
 					white-space: normal;
 
 					svg {
-						width: 3em;
-						height: 3em;
-						margin-top: 0.2em;
+						width: 1.875rem;
+						height: 1.875rem;
+						margin-top: 0.125rem;
 						flex-shrink: 0;
 					}
 
 					.login-pitch-item {
-						margin-left: 2em;
+						margin-left: 1.25rem;
 
 						span {
-							font-size: 1.2em;
+							font-size: 0.75rem;
 							font-weight: 300;
 						}
 					}

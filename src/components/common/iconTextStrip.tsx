@@ -8,13 +8,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const LivePriceStripContainer = styled.div<{ $hasIcon?: boolean }>`
 	display: grid;
-	row-gap: 1.2rem;
-	column-gap: 0.8rem;
+	row-gap: 0.75rem;
+	column-gap: 0.5rem;
 	align-items: center;
-	padding: 0.8rem 1.6rem;
+	padding: 0.5rem 1rem;
 	justify-content: space-around;
 	background-color: ${colors.GREY_DS.G8};
-	grid-template-columns: 1.6rem auto;
+	grid-template-columns: 1rem auto;
 
 	@media (max-width: 768px) {
 		align-items: flex-start;

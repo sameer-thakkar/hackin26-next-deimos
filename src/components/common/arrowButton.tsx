@@ -11,9 +11,9 @@ const StyledArrowButton = styled.button`
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
-	width: 3.6em;
-	height: 3.6em;
-	border-radius: 2em;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 1.25rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -26,8 +26,8 @@ const StyledArrowButton = styled.button`
 	}
 
 	svg {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1rem;
+		height: 1rem;
 		stroke: ${colors.GREY_DS.G2};
 		transition: all 0.2s ease-in-out 0s;
 	}

@@ -9,11 +9,11 @@ import HtmlSection from './htmlSection';
 
 const SummaryWrapper = styled.div`
 	#pre-data {
-		margin-bottom: 4em;
+		margin-bottom: 2.5rem;
 	}
 
 	#pre-data-mobile {
-		margin-bottom: 3em;
+		margin-bottom: 1.875rem;
 	}
 `;
 

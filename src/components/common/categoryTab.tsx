@@ -19,19 +19,19 @@ const TabContainer = styled.div<{
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	margin: 0 1.2rem 1.2rem 0;
-	padding: 1.1rem 1.5rem;
+	margin: 0 0.75rem 0.75rem 0;
+	padding: 0.6875rem 0.9375rem;
 	border: ${({ $shouldHighlightCategory }) =>
 		`1px solid ${
 			$shouldHighlightCategory ? colors.GREY_DS.G2 : colors.GREY_DS.G6
 		}`};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	cursor: pointer;
 
 	.category-icon-wrapper {
-		width: 2rem;
-		height: 2rem;
-		margin-right: 0.8rem;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-right: 0.5rem;
 		background-color: ${colors.GREY_DS.G2};
 		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
@@ -62,12 +62,12 @@ const TabContainer = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		margin-right: 0.8rem;
-		padding: 0.7rem 1.1rem;
+		margin-right: 0.5rem;
+		padding: 0.4375rem 0.6875rem;
 
 		.category-icon-wrapper {
-			width: 1.4rem;
-			height: 1.4rem;
+			width: 0.875rem;
+			height: 0.875rem;
 		}
 
 		.category-name {

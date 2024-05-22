@@ -93,7 +93,7 @@ const CalendarWrapperContainer = styled.div<{
 		height: ${({ isSeatmap }) => (isSeatmap ? '85dvh' : '')};
 		width: 100%;
 		background: ${colors.WHITE};
-		border-radius: 2rem 2rem 0 0;
+		border-radius: 1.25rem 1.25rem 0 0;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
 	}
@@ -101,17 +101,17 @@ const CalendarWrapperContainer = styled.div<{
 	${({ isSvg }) =>
 		isSvg &&
 		`
-		top: 5.6rem;
+        top: 3.5rem;
 
-		.calendar-wrapper {
-			top: 5.6rem;
-			height: calc(100% - 5.6rem);
-			max-height: none;
-			box-shadow: none;
-			border-radius: 0;
-			border: none;
-		}
-	`}
+        .calendar-wrapper {
+            top: 3.5rem;
+            height: calc(100% - 3.5rem);
+            max-height: none;
+            box-shadow: none;
+            border-radius: 0;
+            border: none;
+        }
+    `}
 `;
 
 const CalendarContainer = styled.div`
@@ -129,16 +129,16 @@ const DayListContainer = styled.div`
 	.day-list {
 		display: flex;
 		justify-content: center;
-		padding: 1.6rem 2rem 0.8rem;
+		padding: 1rem 1.25rem 0.5rem;
 		background: ${colors.GREY_DS.G8};
-		border-radius: 2rem 2rem 0 0;
+		border-radius: 1.25rem 1.25rem 0 0;
 
 		.day-wrapper span {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 
 			display: flex;
 			justify-content: center;
-			width: 4.8rem;
+			width: 3rem;
 			display: inline-flex;
 			color: ${colors.GREY_DS.G4};
 		}
@@ -146,15 +146,15 @@ const DayListContainer = styled.div`
 `;
 
 const CalendarBody = styled.div`
-	margin-bottom: 8.8rem;
+	margin-bottom: 5.5rem;
 `;
 
 const MonthWrapper = styled.div`
-	margin: 3.2rem 2rem 0;
+	margin: 2rem 1.25rem 0;
 `;
 
 const MonthTitle = styled.div`
-	margin: 0 0 2.4rem 0.5rem;
+	margin: 0 0 1.5rem 0.3125rem;
 
 	.monthName {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -169,8 +169,8 @@ const MonthTitle = styled.div`
 		&:after {
 			content: '';
 			position: absolute;
-			bottom: 0.5rem;
-			margin-left: 1.6rem;
+			bottom: 0.3125rem;
+			margin-left: 1rem;
 			width: 100%;
 			border-bottom: 1px solid ${colors.GREY_DS.G6};
 		}
@@ -180,15 +180,15 @@ const MonthTitle = styled.div`
 const DatePicker = styled.div`
 	display: flex;
 	flex-flow: row wrap;
-	width: 33.6rem;
+	width: 21rem;
 `;
 
 const DateWrapper = styled.div`
 	.day-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G4};
-		margin-bottom: 0.8rem;
-		width: 4.8rem;
+		margin-bottom: 0.5rem;
+		width: 3rem;
 		display: flex;
 		justify-content: center;
 	}
@@ -204,25 +204,25 @@ const LimitedDatesStrip = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 		color: ${colors.PEACHY_ORANGE};
 		display: block;
-		padding: 1.2rem 0;
+		padding: 0.75rem 0;
 		text-align: center;
 		background: ${colors.PALE_YELLOW};
-		border-radius: 0.8rem 0.8rem 0 0;
+		border-radius: 0.5rem 0.5rem 0 0;
 	}
 `;
 
 const NoEarlyDatesStrip = styled.div`
 	background: ${colors.PALE_YELLOW};
-	width: 33.6rem;
-	border-radius: 0.4rem;
-	margin: 1.6rem auto 2.4rem;
+	width: 21rem;
+	border-radius: 0.25rem;
+	margin: 1rem auto 1.5rem;
 	display: flex;
-	padding: 0.8rem 0;
+	padding: 0.5rem 0;
 	justify-content: center;
 	align-items: center;
 
 	svg {
-		margin-right: 0.4rem;
+		margin-right: 0.25rem;
 	}
 
 	.no-earlier-dates {
@@ -232,7 +232,7 @@ const NoEarlyDatesStrip = styled.div`
 `;
 
 const StyledFootNote = styled.div`
-	padding: 1.9rem 2.4rem 2rem;
+	padding: 1.1875rem 1.5rem 1.25rem;
 	background: ${colors.GREY_DS.G7};
 	display: flex;
 	justify-content: start;
@@ -253,6 +253,8 @@ const StyledFootNote = styled.div`
 		flex-direction: column;
 
 		span {
+			font-size: 0.75rem;
+
 			&.promo-legend {
 				margin-bottom: 6px;
 			}

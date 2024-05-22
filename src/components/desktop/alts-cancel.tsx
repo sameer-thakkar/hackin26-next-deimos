@@ -10,12 +10,12 @@ const MessageWrapper = styled.div`
 	font-weight: 500;
 	font-style: normal;
 	line-height: 38px;
-	margin: 5.6rem auto 12rem;
+	margin: 3.5rem auto 7.5rem;
 	text-align: center;
 	font-family: halyard-display, sans-serif;
 	@media (max-width: 768px) {
 		font-size: 18px;
-		margin: 4rem 1em 12rem;
+		margin: 2.5rem 0.625rem 7.5rem;
 	}
 `;
 

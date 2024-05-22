@@ -18,7 +18,7 @@ const PageWrapper = styled.div`
 
 	h1 {
 		color: #cbcbcb;
-		font-size: 4.6em;
+		font-size: 2.875rem;
 		font-weight: 900;
 		line-height: 1;
 		font-family: Halyard-display;

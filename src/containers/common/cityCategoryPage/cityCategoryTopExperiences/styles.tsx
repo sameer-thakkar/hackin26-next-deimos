@@ -14,26 +14,26 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 		&-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			margin: ${({ $noFiltersShown }) =>
-				$noFiltersShown ? '0 0 2.4rem 2.4rem' : '0 0 1.6rem 2.4rem'};
+				$noFiltersShown ? '0 0 1.5rem 1.5rem' : '0 0 1rem 1.5rem'};
 			color: ${Colors.GREY['44']};
 		}
 
 		&-filter {
-			margin: 0 0 2.4rem 0;
+			margin: 0 0 1.5rem 0;
 		}
 	}
 
 	.mobile-list-wrapper {
 		.mobile-grid-wrapper {
 			flex-direction: column;
-			padding: 0 1.6rem;
+			padding: 0 1rem;
 			align-items: center;
 			overflow-x: hidden;
 		}
 	}
 
 	${SwiperContainer} {
-		padding: 0 0 0 2.4rem;
+		padding: 0 0 0 1.5rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
@@ -41,11 +41,11 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 			&-heading {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 				margin: ${({ $noFiltersShown }) =>
-					$noFiltersShown ? '0 0 3.2rem' : '0 0 2.4rem'};
+					$noFiltersShown ? '0 0 2rem' : '0 0 1.5rem'};
 			}
 
 			&-filter {
-				margin: 0 2.4rem 3.2rem 0;
+				margin: 0 1.5rem 2rem 0;
 			}
 		}
 
@@ -56,8 +56,8 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 `;
 
 export const StyledCategoryModalDivider = styled.div`
-	width: calc(100vw - 4.8rem);
-	height: 0.1rem;
+	width: calc(100vw - 3rem);
+	height: 0.0625rem;
 	background: ${Colors.GREY['E2']};
 	margin: auto;
 `;

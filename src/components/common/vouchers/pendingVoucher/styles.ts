@@ -7,7 +7,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const PendingVoucherContainer = styled.div`
 	width: 594px;
-	padding: 3.2rem 2.4rem 4.8rem 2.4rem;
+	padding: 2rem 1.5rem 3rem 1.5rem;
 	margin: 0 auto;
 
 	.flex-container {
@@ -17,19 +17,19 @@ export const PendingVoucherContainer = styled.div`
 	}
 
 	.status {
-		margin: 1.6rem 0;
+		margin: 1rem 0;
 		background: ${colors.FADED_PALE};
-		border-radius: 1.2rem;
-		padding: 1.6rem 2rem;
+		border-radius: 0.75rem;
+		padding: 1rem 1.25rem;
 		display: flex;
 		align-items: flex-start;
 
 		svg {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 		}
 
 		div {
-			margin-left: 1rem;
+			margin-left: 0.625rem;
 
 			p {
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
@@ -41,7 +41,7 @@ export const PendingVoucherContainer = styled.div`
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${colors.GREY_DS.G2};
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 
 	h3 {
@@ -57,7 +57,7 @@ export const PendingVoucherContainer = styled.div`
 	.voucher-pending-note {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		color: ${colors.GREY_DS.G2};
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 
 		a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};

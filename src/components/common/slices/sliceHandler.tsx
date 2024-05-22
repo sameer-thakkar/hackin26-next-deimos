@@ -73,12 +73,12 @@ const getSlice = (slice, props = {}) => {
 	}
 };
 const Wrapper = styled.div`
-	min-width: 100rem;
-	max-width: 120rem;
+	min-width: 62.5rem;
+	max-width: 75rem;
 	margin: auto;
 	width: 100%;
 	@media (max-width: 768px) {
-		min-width: calc(100vw - 4.8rem);
+		min-width: calc(100vw - 3rem);
 		padding: 0;
 	}
 `;

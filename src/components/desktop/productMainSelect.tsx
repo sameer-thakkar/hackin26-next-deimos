@@ -37,11 +37,11 @@ import SupportCard from './supportCard';
 
 const ProductBookingWrapper = styled.div`
 	.instructions-banner {
-		margin-top: 1.2rem;
-		margin-bottom: 4rem;
+		margin-top: 0.75rem;
+		margin-bottom: 2.5rem;
 
 		.markdown-container {
-			width: 70rem;
+			width: 43.75rem;
 		}
 	}
 `;

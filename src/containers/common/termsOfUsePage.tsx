@@ -16,18 +16,18 @@ export type TermsOfUseElementsProps = {
 
 const PageWrapper = styled.div`
 	p {
-		margin: 0.66666667em 0;
+		margin: 0.625rem 0;
 	}
 
 	p,
 	p:not(.block):not(sup) {
-		font-size: 1.4em;
+		font-size: 0.875rem;
 		line-height: 1.6;
 	}
 
 	@media (min-width: 768px) {
 		p:not(.block):not(sup) {
-			font-size: 1.5rem;
+			font-size: 0.9375rem;
 			line-height: 1.4;
 			text-decoration: none;
 		}
@@ -35,8 +35,8 @@ const PageWrapper = styled.div`
 `;
 
 export const StyledTermsList = styled.ol`
-	margin-left: 1rem;
-	padding-left: 1.5rem;
+	margin-left: 0.625rem;
+	padding-left: 0.9375rem;
 	list-style-type: none;
 	counter-reset: item;
 
@@ -47,14 +47,14 @@ export const StyledTermsList = styled.ol`
 	& > li {
 		display: table;
 		font-weight: bold;
-		margin-bottom: 2rem;
+		margin-bottom: 1.25rem;
 		counter-increment: item;
 	}
 
 	& > li:before {
 		content: counters(item, '.') '. ';
 		display: table-cell;
-		padding-right: 0.6em;
+		padding-right: 0.5625rem;
 	}
 
 	& > li > ol {
@@ -63,27 +63,27 @@ export const StyledTermsList = styled.ol`
 
 	& > li > ol > li {
 		font-weight: normal;
-		margin-bottom: 0.6em;
+		margin-bottom: 0.5625rem;
 		counter-increment: item;
 		display: table;
 
 		ol {
 			list-style-type: lower-roman;
-			padding-left: 1rem;
+			padding-left: 0.625rem;
 		}
 	}
 
 	& > li > ol > li:before {
 		content: counters(item, '.') ' ';
 		display: table-cell;
-		padding-right: 0.6em;
+		padding-right: 0.5625rem;
 	}
 `;
 
 export const StyledTermsSectionTitle = styled.div`
-	font-size: 1.8rem;
-	padding-top: 1em;
-	margin-bottom: 0.4em;
+	font-size: 1.125rem;
+	padding-top: 1.125rem;
+	margin-bottom: 0.45rem;
 `;
 
 const TermsOfUseElements = (props: TermsOfUseElementsProps) => {

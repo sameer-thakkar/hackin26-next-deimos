@@ -14,14 +14,14 @@ const HorizontalCardWrapper = styled.div`
 	display: inline-block;
 	font-size: 10px;
 	vertical-align: top;
-	width: 14em;
-	margin: 0 0.6em;
+	width: 8.75rem;
+	margin: 0 0.375rem;
 
 	.city-image {
-		width: 14em;
-		height: 14em;
+		width: 8.75rem;
+		height: 8.75rem;
 		object-fit: cover;
-		border-radius: 0.4em;
+		border-radius: 0.25rem;
 	}
 `;
 
@@ -31,7 +31,7 @@ const ContentDescription = styled.div`
 
 const CityName = styled.div`
 	width: 100%;
-	margin: 0.8rem 0 0.4rem 0;
+	margin: 0.5rem 0 0.25rem 0;
 
 	.city-name {
 		color: ${colors.GREY['44']};

@@ -8,9 +8,9 @@ import Conditional from './conditional';
 const LivePriceTooltipContainer = styled.div``;
 
 const ExtraHoverArea = styled.div`
-	height: 2.4rem;
+	height: 1.5rem;
 	position: absolute;
-	top: calc(100% - 2.4rem);
+	top: calc(100% - 1.5rem);
 	left: 0;
 	width: 100%;
 `;
@@ -21,12 +21,12 @@ const TooltipContainer = styled.div`
 	top: 100%;
 	z-index: 1;
 	display: grid;
-	row-gap: 0.8rem;
+	row-gap: 0.5rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
-	padding: 1.2rem;
-	width: 23.4rem;
+	padding: 0.75rem;
+	width: 14.625rem;
 `;
 
 const IconTooltip = ({

@@ -6,12 +6,12 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const entryBoxImageStyles = css`
-	border-radius: 1.2rem;
-	--height: 16rem;
-	--width: 25.8rem;
-	--padding: 1.2rem;
-	margin: 0.8rem 0;
-	--image-br: 0.8rem;
+	border-radius: 0.75rem;
+	--height: 10rem;
+	--width: 16.125rem;
+	--padding: 0.75rem;
+	margin: 0.5rem 0;
+	--image-br: 0.5rem;
 	box-shadow: 0 2px 8px 0 #0000000d;
 	border: 1px solid ${colors.GREY_DS.G7};
 	height: 100%;
@@ -23,15 +23,15 @@ const entryBoxImageStyles = css`
 	}
 
 	img {
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.25rem;
 	}
 
 	@media (max-width: 768px) {
-		--height: 8.6rem;
-		--width: 14rem;
-		--padding: 0.8rem;
-		--image-br: 0.6rem;
-		border-radius: 0.8rem;
+		--height: 5.375rem;
+		--width: 8.75rem;
+		--padding: 0.5rem;
+		--image-br: 0.375rem;
+		border-radius: 0.5rem;
 
 		svg {
 			top: calc(var(--height) - 3.2 * var(--padding));
@@ -52,30 +52,30 @@ export const PersonaTitle = styled.div`
 `;
 
 const headerImageStyles = css`
-	--height: 22.5rem;
-	--width: 36rem;
-	--padding: 1.2rem;
-	--image-br: 0.8rem;
+	--height: 14.0625rem;
+	--width: 22.5rem;
+	--padding: 0.75rem;
+	--image-br: 0.5rem;
 
 	grid-area: image;
 	justify-self: flex-end;
 	margin: 0;
 
 	transform: rotate(-4.5deg);
-	border-radius: 1.6rem;
+	border-radius: 1rem;
 	box-shadow: 0 2px 8px 0 #0000000d;
 
 	svg {
-		bottom: calc(var(--padding) - 0.2rem);
+		bottom: calc(var(--padding) - 0.125rem);
 	}
 
 	img {
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 	}
 
 	@media (max-width: 768px) {
 		position: relative;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 		--height: auto;
 		--width: 100vw;
 		--padding: 0;
@@ -105,7 +105,7 @@ export const PersonaImageContainer = styled.div<{ $isHeader?: boolean }>`
 	svg {
 		position: absolute;
 		width: calc(100% - 2 * var(--padding));
-		height: 3.5rem;
+		height: 2.1875rem;
 	}
 
 	img {

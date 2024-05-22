@@ -26,30 +26,30 @@ const CashbackModalWrapper = styled.div`
 		&-content {
 			min-width: auto;
 			min-height: auto;
-			border-radius: 0.8rem;
+			border-radius: 0.5rem;
 
 			.cashback-modal {
-				width: 42rem;
+				width: 26.25rem;
 			}
 		}
 	}
 `;
 
 const IconContainer = styled.div`
-	padding: 4rem;
+	padding: 2.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	background: ${colors.FADED_PALE};
 
 	.cashback-lottie {
-		height: 12rem;
-		width: 12rem;
+		height: 7.5rem;
+		width: 7.5rem;
 	}
 `;
 
 const InfoSection = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 
 	.cashback-header {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -57,8 +57,8 @@ const InfoSection = styled.div`
 
 	.cashback-text {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-		margin-top: 1.2rem;
-		margin-bottom: 3.2rem;
+		margin-top: 0.75rem;
+		margin-bottom: 2rem;
 	}
 `;
 

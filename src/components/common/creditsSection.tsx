@@ -44,18 +44,18 @@ const isDesktop = PlatformUtils.isDesktop();
 const StyledCreditsSection = styled.div`
 	@media (max-width: 768px) {
 		.credits-subsection {
-			margin-top: 5em;
-			padding: 0 1.5em;
+			margin-top: 3.125rem;
+			padding: 0 0.9375rem;
 		}
 
-		.credits-subsection .empty-credits-note {
-			margin-top: 1em;
+		.credits-subsection NaNrempty-credits-note {
+			margin-top: 0.625rem;
 		}
 
-		.credits-subsection .empty-credits-note span {
+		.credits-subsection NaNrempty-credits-note span {
 			color: #60c !important;
 			font-family: halyard-text;
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 			font-weight: 500;
 			letter-spacing: 0;
 			line-height: 16px;
@@ -72,16 +72,16 @@ const StyledCreditsSection = styled.div`
 			text-align: left;
 		}
 		.credits-subsection h2 {
-			font-size: 2.1rem;
+			font-size: 1.3125rem;
 		}
 
 		.credits-subsection .credits-info-desc {
-			margin-top: 1.6rem;
+			margin-top: 1rem;
 		}
 
 		.credits-subsection p {
 			font-family: halyard-text;
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 			font-weight: 300;
 			letter-spacing: 0;
 			line-height: 20px;
@@ -91,7 +91,7 @@ const StyledCreditsSection = styled.div`
 		.credits-subsection h3 {
 			color: #444;
 			font-family: halyard-display;
-			font-size: 1.8rem;
+			font-size: 1.125rem;
 			font-weight: 400;
 			letter-spacing: 0.6px;
 			line-height: 24px;
@@ -99,7 +99,7 @@ const StyledCreditsSection = styled.div`
 		}
 
 		.credits-subsection .circular-categories-container {
-			margin-top: 2em;
+			margin-top: 1.25rem;
 		}
 
 		.credits-subsection .credits-circular-categories-spacing {
@@ -107,11 +107,11 @@ const StyledCreditsSection = styled.div`
 		}
 
 		.credits-mobile-nav-spacing {
-			margin-bottom: 6rem;
+			margin-bottom: 3.75rem;
 		}
 
 		.credits-subsection .product-list-wrapper {
-			margin-top: 2em;
+			margin-top: 1.25rem;
 		}
 
 		.product-grid-wrapper {
@@ -125,7 +125,7 @@ const CreditText = styled.div`
 	align-items: center;
 	justify-content: space-between;
 	font-family: halyard-display;
-	font-size: ${isDesktop ? '7.2rem' : '4.8rem'};
+	font-size: ${isDesktop ? '4.5rem' : '3rem'};
 	font-weight: 500;
 	color: #8000ff;
 	line-height: ${isDesktop ? '99px' : '54px'};
@@ -248,7 +248,9 @@ class CreditsSectionElements extends React.Component<
 						</div>
 					</Conditional>
 					<div
-						style={{ marginTop: `${isMobile ? '5em' : '16px'}` }}
+						style={{
+							marginTop: `${isMobile ? '3.125em' : '16px'}`,
+						}}
 						className='credits-subsection'
 					>
 						<div

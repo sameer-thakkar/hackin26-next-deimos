@@ -31,25 +31,25 @@ const CityCollectionWrapper = styled.div`
 
 const SpaceBlock = styled.div`
 	width: 100vw;
-	height: 0.8em;
+	height: 0.5rem;
 `;
 
 export const CategoryBlock = styled.div`
-	width: calc(50vw - 3.2rem);
-	height: 4.4rem;
+	width: calc(50vw - 2rem);
+	height: 2.75rem;
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 0.4rem;
-	padding: 1.4rem 1.2rem;
-	margin: 1.2rem 0.8rem 0 0.8rem;
+	border-radius: 0.25rem;
+	padding: 0.875rem 0.75rem;
+	margin: 0.75rem 0.5rem 0 0.5rem;
 	background: ${colors.WHITE};
 
 	.category-icon-wrapper {
-		width: 1.4rem;
-		height: 1.4rem;
-		margin-right: 0.8rem;
+		width: 0.875rem;
+		height: 0.875rem;
+		margin-right: 0.5rem;
 		background-color: ${colors.GREY_DS.G2};
 		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
@@ -61,7 +61,7 @@ export const CategoryBlock = styled.div`
 `;
 
 export const HeadingSection = styled.div`
-	margin: 2.4em 2.4em 0 2.4em;
+	margin: 1.5rem 1.5rem 0 1.5rem;
 	.name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -71,7 +71,7 @@ export const HeadingSection = styled.div`
 export const CategoriesGridSection = styled.div`
 	display: flex;
 	flex-wrap: wrap;
-	margin: 1.2em 1.6em 2.4em 1.6em;
+	margin: 0.75rem 1rem 1.5rem 1rem;
 `;
 
 interface Props {

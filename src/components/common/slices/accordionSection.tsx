@@ -7,7 +7,7 @@ import RichTextBox from './richTextBox';
 const Wrapper = styled.div`
 	width: 100%;
 	display: grid;
-	grid-row-gap: 3.2rem;
+	grid-row-gap: 2rem;
 `;
 
 type Props = {

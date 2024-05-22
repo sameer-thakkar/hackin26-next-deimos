@@ -17,13 +17,13 @@ const DownloadAppContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	min-width: 112em;
-	max-width: 120em;
-	height: ${props => ((props as any).isMid ? '34.6rem' : '38.6rem')};
+	min-width: 70rem;
+	max-width: 75rem;
+	height: ${props => ((props as any).isMid ? '21.625rem' : '24.125rem')};
 	margin: 0 auto;
 	background: ${props =>
 		(props as any).isMid ? colors.GREY.FLOATING : 'colors.WHITE'};
-	border-radius: ${props => ((props as any).isMid ? '1.2rem' : 0)};
+	border-radius: ${props => ((props as any).isMid ? '0.75rem' : 0)};
 	overflow: hidden;
 
 	.phone-wrapper {
@@ -43,35 +43,35 @@ const AppDetailsSection = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	margin-top: ${props => ((props as any).isMid ? '0' : '1.4rem')};
-	padding: ${props => ((props as any).isMid ? '6.4rem 7.8rem 8.4rem' : 0)};
+	margin-top: ${props => ((props as any).isMid ? '0' : '0.875rem')};
+	padding: ${props => ((props as any).isMid ? '4rem 4.875rem 5.25rem' : 0)};
 
 	.title {
 		color: ${colors.GREY_DS.G2};
 		cursor: default;
-		margin-top: 1.5em;
+		margin-top: 0.9375rem;
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 	}
 
 	.subtitle {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 		color: ${colors.GREY_DS.G2};
-		width: 43.2rem;
+		width: 27rem;
 		cursor: default;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	}
 
 	.download-links {
 		display: flex;
-		margin-top: 4.8rem;
+		margin-top: 3rem;
 
 		a img {
-			height: 4rem;
+			height: 2.5rem;
 		}
 	}
 
 	.play-store {
-		margin-left: 1.6rem;
+		margin-left: 1rem;
 	}
 `;
 

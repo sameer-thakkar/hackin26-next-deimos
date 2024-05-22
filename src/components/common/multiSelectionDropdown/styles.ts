@@ -31,10 +31,10 @@ const hideCount = css`
 `;
 
 export const CountContainer = styled.div<{ $isVisible?: boolean }>`
-	height: 2rem;
-	padding: 0.3rem 0.4rem 0.4rem 0.4rem;
-	border-radius: 2.6rem;
-	min-width: 2rem;
+	height: 1.25rem;
+	padding: 0.1875rem 0.25rem 0.25rem 0.25rem;
+	border-radius: 1.625rem;
+	min-width: 1.25rem;
 
 	background-color: ${colors.BRAND_COLORS.PURPS};
 
@@ -47,30 +47,30 @@ export const CountContainer = styled.div<{ $isVisible?: boolean }>`
 
 	visibility: visible;
 	opacity: 1;
-	margin-right: 0.6rem;
+	margin-right: 0.375rem;
 	transform: scale(1);
 	transform-origin: center;
 
 	.counter-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
-		line-height: 1rem;
-		height: 1.2rem;
+		line-height: 0.625rem;
+		height: 0.75rem;
 		color: ${colors.GREY_DS.G8};
 		text-align: center;
 	}
 
 	@media (max-width: 768px) {
-		height: 1.6rem;
-		min-width: 1.6rem;
+		height: 1rem;
+		min-width: 1rem;
 
 		.counter-text {
 			font-family: halyard-display, -apple-system, BlinkMacSystemFont,
 				'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-			height: 1rem;
-			font-size: 1rem;
+			height: 0.625rem;
+			font-size: 0.625rem;
 			font-style: normal;
 			font-weight: 500;
-			line-height: 1rem;
+			line-height: 0.625rem;
 		}
 	}
 
@@ -82,12 +82,12 @@ export const CheckBoxContainer = styled.span`
 	justify-content: center;
 	align-items: center;
 
-	height: 2rem;
-	width: 2rem;
-	border-radius: 0.2rem;
+	height: 1.25rem;
+	width: 1.25rem;
+	border-radius: 0.125rem;
 
 	background-color: ${colors.WHITE};
-	border: 0.1rem solid ${colors.GREY_DS.G6};
+	border: 0.0625rem solid ${colors.GREY_DS.G6};
 
 	svg {
 		opacity: 0;
@@ -107,7 +107,7 @@ export const DropdownItem = styled.label<{ $isSelected?: boolean }>`
 	flex-direction: row;
 	justify-content: space-between;
 	width: 100%;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 	background-color: ${({ $isSelected }) =>
 		$isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	cursor: pointer;
@@ -134,7 +134,7 @@ export const DropdownItem = styled.label<{ $isSelected?: boolean }>`
 		`
         ${CheckBoxContainer} {
 			background-color: ${colors.BRAND_COLORS.PURPS};
-			border: 0.1rem solid ${colors.BRAND_COLORS.PURPS};
+            border: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
 
             svg {
                 opacity: 1;
@@ -149,7 +149,7 @@ export const Dropdown = styled.div<{
 }>`
 	visibility: ${({ $isVisible }) => ($isVisible ? 'visible' : 'hidden')};
 	opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
-	transform-origin: 4rem 0;
+	transform-origin: 2.5rem 0;
 	box-shadow: 0px 4px 8px 0px #0000001f, 0px -1px 2px 0px #00000014;
 
 	${({ $isVisible }) =>
@@ -160,12 +160,12 @@ export const Dropdown = styled.div<{
 
 	transition: all .2s ease-in-out;
 	position: absolute;
-	top: calc(100% + 1rem);
-	width: 28rem;
-	max-height: 36.8rem;
+	top: calc(100% + 0.625rem);
+	width: 17.5rem;
+	max-height: 23rem;
 	z-index: 100;
 	background-color: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	overflow-x: auto;
 
 	&::-webkit-scrollbar {
@@ -176,11 +176,11 @@ export const Dropdown = styled.div<{
 		${({ $isVisible }) => !$isVisible && disableActions}
 
 		&:first-child {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 		}
 
 		&:last-child {
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 		}
 	}
 `;
@@ -197,14 +197,14 @@ export const Container = styled.div<{
 		${({ $isSelected }) =>
 			$isSelected && `border: 1px solid ${colors.BRAND_COLORS.PURPS}`};
 		svg {
-			height: 1.4rem;
-			width: 1.4rem;
-			margin-top: 0.2rem;
-			margin-left: 0.6rem;
+			height: 0.875rem;
+			width: 0.875rem;
+			margin-top: 0.125rem;
+			margin-left: 0.375rem;
 
 			@media (max-width: 768px) {
-				height: 1.2rem;
-				width: 1.2rem;
+				height: 0.75rem;
+				width: 0.75rem;
 			}
 		}
 	}
@@ -213,8 +213,8 @@ export const Container = styled.div<{
 	&::after {
 		content: '';
 		position: absolute;
-		height: 9.6rem;
-		width: 28rem;
+		height: 6rem;
+		width: 17.5rem;
 		z-index: 101;
 		transition: all 0.3s;
 		${disableActions};
@@ -231,8 +231,8 @@ export const Container = styled.div<{
 			$showPrevShadow && $isVisible ? 'visible' : 'hidden'};
 		opacity: ${({ $showPrevShadow, $isVisible }) =>
 			$showPrevShadow && $isVisible ? 1 : 0};
-		top: calc(100% + 1rem);
-		border-radius: 0.8rem 0.8rem 0 0;
+		top: calc(100% + 0.625rem);
+		border-radius: 0.5rem 0.5rem 0 0;
 	}
 
 	&::after {
@@ -240,9 +240,9 @@ export const Container = styled.div<{
 			$showNextShadow && $isVisible ? 'visible' : 'hidden'};
 		opacity: ${({ $showNextShadow, $isVisible }) =>
 			$showNextShadow && $isVisible ? 1 : 0};
-		top: calc(100% + 1rem + 36.8rem);
+		top: calc(100% + 0.625rem + 23rem);
 		transform: translateY(-100%);
-		border-radius: 0 0 0.8rem 0.8rem;
+		border-radius: 0 0 0.5rem 0.5rem;
 		background: linear-gradient(
 			180deg,
 			rgba(255, 255, 255, 0) 0%,
@@ -255,8 +255,8 @@ export const ButtonsContainer = styled.div`
 	display: flex;
 	flex-direction: row;
 	width: 100%;
-	gap: 0.8rem;
-	padding-bottom: 4.8rem;
+	gap: 0.5rem;
+	padding-bottom: 3rem;
 `;
 
 export const BottomSheetHeader = styled.div`
@@ -265,12 +265,12 @@ export const BottomSheetHeader = styled.div`
 	width: 100%;
 	justify-content: space-between;
 	align-items: center;
-	padding: 2.4rem 2.4rem 1.6rem;
+	padding: 1.5rem 1.5rem 1rem;
 
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 
 	svg {
-		height: 1.5rem;
+		height: 0.9375rem;
 
 		rect {
 			fill: transparent;
@@ -286,30 +286,30 @@ export const BottomSheetHeaderText = styled.h2`
 `;
 
 export const BottomSheetInnerContainer = styled.div`
-	max-height: 33.8rem;
+	max-height: 21.125rem;
 	overflow-y: scroll;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
 	${DropdownItem} {
-		padding: 1.2rem 0;
+		padding: 0.75rem 0;
 		background-color: transparent;
 
 		&:not(:last-child) {
-			border-bottom: 0.1rem solid ${colors.GREY_DS.G6};
+			border-bottom: 0.0625rem solid ${colors.GREY_DS.G6};
 		}
 
 		&:first-child {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 		}
 
 		&:last-child {
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 		}
 
 		${Icon} {
-			height: 1.6rem;
-			width: 1.6rem;
-			margin-right: 1.2rem;
+			height: 1rem;
+			width: 1rem;
+			margin-right: 0.75rem;
 		}
 	}
 `;

@@ -19,8 +19,10 @@ const TopAttractionCarouselWrapper = styled.div`
 	display: flex;
 	overflow: scroll;
 	${({ isCategoriesPage }) =>
-		isCategoriesPage ? `margin-bottom: 2.4em;` : `margin-bottom: 2em;`};
-	padding: 0 1.6rem;
+		isCategoriesPage
+			? `margin-bottom: 1.5rem;`
+			: `margin-bottom: 1.25rem;`};
+	padding: 0 1rem;
 
 	&::-webkit-scrollbar {
 		display: none;

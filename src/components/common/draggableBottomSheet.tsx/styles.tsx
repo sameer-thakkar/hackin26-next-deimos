@@ -37,7 +37,7 @@ export const Sheet = styled.div<{ $sheetHeight: string; $translateY: number }>`
 	max-height: ${({ $sheetHeight }) => $sheetHeight};
 	height: ${({ $sheetHeight }) => $sheetHeight};
 	background-color: ${colors.WHITE};
-	box-shadow: 0 -0.2rem 1rem rgba(0, 0, 0, 0.1);
+	box-shadow: 0 -0.125rem 0.625rem rgba(0, 0, 0, 0.1);
 	border-radius: 16px 16px 0 0;
 	overflow: hidden;
 `;

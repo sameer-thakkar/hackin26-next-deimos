@@ -18,7 +18,7 @@ export const MasterCarousel = styled.div<{
 }>`
 	display: flex;
 	flex-direction: row;
-	gap: 2.8rem;
+	gap: 1.75rem;
 	overflow-x: visible;
 	overflow-y: hidden;
 	align-items: center;
@@ -28,8 +28,8 @@ export const MasterCarousel = styled.div<{
 
 	transform: translateX(
 		calc(
-			50% - 21.6rem - 4.4rem -
-				${({ reviewIndex }) => (((432 - 14) / 2) * reviewIndex) / 10}rem
+			50% - 13.5rem - 2.75rem -
+				${({ reviewIndex }) => (((432 - 14) / 2) * reviewIndex) / 16}rem
 		)
 	);
 
@@ -50,14 +50,14 @@ export const MasterCarousel = styled.div<{
 `;
 
 export const MobileCloseButton = styled.button`
-	--padding: 0.6rem;
+	--padding: 0.375rem;
 	position: fixed;
-	top: 2.4rem;
-	right: 2.4rem;
-	height: 4.2rem;
-	width: 4.2rem;
+	top: 1.5rem;
+	right: 1.5rem;
+	height: 2.625rem;
+	width: 2.625rem;
 	padding: var(--padding);
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 
 	svg {
 		position: absolute;
@@ -67,13 +67,13 @@ export const MobileCloseButton = styled.button`
 
 	&::after {
 		content: '';
-		height: 2.8rem;
-		width: 2.8rem;
+		height: 1.75rem;
+		width: 1.75rem;
 		position: absolute;
 		right: 0;
 		top: 0;
 		background: rgba(0, 0, 0, 0.4);
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		z-index: -1;
 	}
 `;

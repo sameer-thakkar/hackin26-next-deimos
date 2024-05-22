@@ -16,7 +16,7 @@ const ManageBookingScreen = dynamic(() =>
 
 const ManageBookingsWrapper = styled.div`
 	.aqua-html-content-section {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 		width: 90%;
 		color: #444;
 		font-weight: 300;
@@ -25,15 +25,15 @@ const ManageBookingsWrapper = styled.div`
 		h3,
 		h2 {
 			font-family: ${fonts.HALYARD.DISPLAY};
-			letter-spacing: 0.06rem;
+			letter-spacing: 0.0375rem;
 			color: #444;
-			font-size: 1.8rem;
+			font-size: 1.125rem;
 			font-weight: 500;
-			margin-bottom: 1.6rem;
-			margin-top: 2.4rem;
+			margin-bottom: 1rem;
+			margin-top: 1.5rem;
 
 			:first-child {
-				margin-top: 1.6rem;
+				margin-top: 1rem;
 			}
 		}
 
@@ -52,12 +52,12 @@ const ManageBookingsWrapper = styled.div`
 		p,
 		li,
 		a {
-			font-size: 1.7rem;
+			font-size: 1.0625rem;
 		}
 
 		li {
-			line-height: 3.2rem;
-			margin-bottom: 0.8rem;
+			line-height: 2rem;
+			margin-bottom: 0.5rem;
 
 			strong {
 				display: inline;
@@ -66,23 +66,23 @@ const ManageBookingsWrapper = styled.div`
 
 		ul {
 			list-style: initial;
-			padding: 0 2rem;
+			padding: 0 1.25rem;
 
 			:not(:last-child) {
-				margin-bottom: 1.6rem;
+				margin-bottom: 1rem;
 			}
 		}
 
 		p {
-			line-height: 2.8rem;
-			margin-bottom: 1rem;
+			line-height: 1.75rem;
+			margin-bottom: 0.625rem;
 
 			:last-child {
 				margin-bottom: 0;
 			}
 
 			:first-child > strong {
-				margin-top: 0.8rem;
+				margin-top: 0.5rem;
 			}
 
 			strong {
@@ -92,10 +92,10 @@ const ManageBookingsWrapper = styled.div`
 
 		strong {
 			font-family: ${fonts.HALYARD.DISPLAY};
-			letter-spacing: 0.06rem;
+			letter-spacing: 0.0375rem;
 			display: block;
-			margin-top: 2.4rem;
-			margin-bottom: 1rem;
+			margin-top: 1.5rem;
+			margin-bottom: 0.625rem;
 
 			+ br {
 				display: none;
@@ -107,7 +107,7 @@ const ManageBookingsWrapper = styled.div`
 		}
 
 		div {
-			max-width: 88rem;
+			max-width: 55rem;
 			align-self: stretch;
 		}
 	}
@@ -117,36 +117,36 @@ const ManageBookingsWrapper = styled.div`
 			width: 100%;
 
 			ul {
-				padding: 0 1.8rem;
+				padding: 0 1.125rem;
 			}
 
 			p,
 			li,
 			a {
-				font-size: 1.5rem;
-				line-height: 2.2rem;
+				font-size: 0.9375rem;
+				line-height: 1.375rem;
 			}
 
 			li {
-				line-height: 2.4rem;
+				line-height: 1.5rem;
 			}
 
 			p {
-				margin-bottom: 1.2rem;
+				margin-bottom: 0.75rem;
 			}
 
 			h3,
 			h2,
 			strong {
-				font-size: 1.5rem;
-				margin-bottom: 0.8rem;
+				font-size: 0.9375rem;
+				margin-bottom: 0.5rem;
 				font-weight: 500;
 			}
 
 			div {
 				flex-wrap: wrap;
 				border-right: none !important;
-				max-width: calc(100vw - 4.8rem);
+				max-width: calc(100vw - 3rem);
 			}
 		}
 	}

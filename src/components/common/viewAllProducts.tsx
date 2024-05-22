@@ -5,8 +5,8 @@ import styled from 'styled-components';
 import { strings } from 'Constants/strings';
 
 const ViewMore = styled.div`
-	border: 0.2em solid #da394b;
-	border-radius: 0.4em;
+	border: 0.125rem solid #da394b;
+	border-radius: 0.25rem;
 	width: 100%;
 	height: 100%;
 	display: grid;
@@ -18,11 +18,11 @@ const ViewMore = styled.div`
 	font-family: Graphik;
 	font-style: normal;
 	font-weight: 500;
-	line-height: 2.8em;
-	letter-spacing: 0.006em;
+	line-height: 1.75rem;
+	letter-spacing: 0.0037rem;
 	cursor: pointer;
 	.view-all-button {
-		font-size: 2em;
+		font-size: 1.25rem;
 	}
 `;
 

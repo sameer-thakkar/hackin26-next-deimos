@@ -42,7 +42,7 @@ const Layout = styled.div<{ $top: number; $elHeight: number }>`
 const Container = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 const Heading = styled.h1`

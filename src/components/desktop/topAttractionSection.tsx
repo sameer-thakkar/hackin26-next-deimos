@@ -29,7 +29,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const TopAttractionSectionWrapper = styled.div<{
 	$hasTransparentBackground: boolean;
 }>`
-	margin-top: 6rem;
+	margin-top: 3.75rem;
 	width: 100%;
 	background: ${({ $hasTransparentBackground }) =>
 		$hasTransparentBackground ? 'transparent' : `${colors.GREY['F8']}`};
@@ -41,10 +41,10 @@ export const TopAttractionSectionWrapper = styled.div<{
 `;
 
 const SectionContainer = styled.div`
-	max-width: 120em;
-	min-width: 100em;
+	max-width: 75rem;
+	min-width: 62.5rem;
 	margin: 0 auto;
-	padding: 4.2rem 0 2rem;
+	padding: 2.625rem 0 1.25rem;
 	display: flex;
 	flex-direction: column;
 	width: 100%;

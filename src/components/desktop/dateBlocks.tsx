@@ -12,11 +12,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 const DateBlockContainer = styled.div<{ $soldOut: boolean }>`
 	display: flex;
 	flex-direction: column;
-	height: 7.4em;
-	padding: 0.8rem;
+	height: 4.625rem;
+	padding: 0.5rem;
 	align-items: center;
 	justify-content: center;
-	border-radius: 0.6em;
+	border-radius: 0.375rem;
 	cursor: pointer;
 
 	&:focus-visible,
@@ -36,13 +36,13 @@ const DateBlockContainer = styled.div<{ $soldOut: boolean }>`
 `;
 
 const ElementSection = styled.div<{ $soldOut?: boolean }>`
-	width: 5.2em;
+	width: 3.25rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 
 	&.date-section {
-		margin: 0.4rem 0;
+		margin: 0.25rem 0;
 	}
 
 	.day-name {
@@ -63,7 +63,7 @@ const ElementSection = styled.div<{ $soldOut?: boolean }>`
 	.price {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		color: ${colors.GREY['66']};
-		margin-top: 0.6rem;
+		margin-top: 0.375rem;
 
 		&:hover {
 			color: ${colors.PURPS};

@@ -9,7 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 const SelectScreenTitle = styled.div`
-	margin: 0 0 1em;
+	margin: 0 0 0.625rem;
 	color: ${colors.GREY_DS.G2};
 
 	&:first-letter {

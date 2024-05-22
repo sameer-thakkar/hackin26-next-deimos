@@ -6,16 +6,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const Container = styled.div`
 	margin: auto auto 0;
-	padding: 7.2rem 0 4.2rem;
-	max-width: 120rem;
+	padding: 4.5rem 0 2.625rem;
+	max-width: 75rem;
 	width: 100%;
 
 	.arrow-button-wrapper {
-		top: 18rem;
+		top: 11.25rem;
 	}
 
 	@media (max-width: 768px) {
-		padding: 0 0 3.2rem;
+		padding: 0 0 2rem;
 	}
 `;
 
@@ -25,10 +25,10 @@ export const HeadingWrapper = styled.div`
 	width: 100%;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 3.2rem;
+	margin-bottom: 2rem;
 
 	@media (max-width: 768px) {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 `;
 
@@ -36,7 +36,7 @@ export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 
 	@media (max-width: 768px) {
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -54,15 +54,16 @@ export const GradientWrapper = styled.div<{ isCollectionPage?: boolean }>`
 	);
 
 	@media (max-width: 768px) {
-		${({ isCollectionPage }) => isCollectionPage && 'margin-bottom: 6rem'};
+		${({ isCollectionPage }) =>
+			isCollectionPage && 'margin-bottom: 3.75rem'};
 	}
 `;
 
 export const LottieContainer = styled.div`
 	display: inline-block;
-	max-width: 3.2rem;
-	margin-left: 1rem;
-	transform: translateY(0.8rem);
+	max-width: 2rem;
+	margin-left: 0.625rem;
+	transform: translateY(0.5rem);
 
 	@media (max-width: 768px) {
 		transform: none;
@@ -73,7 +74,7 @@ export const MobileCarousel = styled.div`
 	display: flex;
 	flex-direction: row;
 	overflow-x: auto;
-	padding: 0 1.2rem;
+	padding: 0 0.75rem;
 
 	&::-webkit-scrollbar {
 		display: none;

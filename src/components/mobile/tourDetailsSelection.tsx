@@ -49,9 +49,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 const TourDetailsWrapper = styled.div`
 	width: 100%;
 	position: relative;
-	padding-bottom: 4.8rem;
-	margin-bottom: 4.8rem;
-	scroll-margin-top: 8rem;
+	padding-bottom: 3rem;
+	margin-bottom: 3rem;
+	scroll-margin-top: 5rem;
 	border-bottom: 1px solid ${colors.GREY.E2};
 
 	&:last-child {
@@ -60,8 +60,8 @@ const TourDetailsWrapper = styled.div`
 	}
 
 	.date-list-wrapper {
-		margin-top: 0.8rem;
-		padding: 0 0 1.2rem 0;
+		margin-top: 0.5rem;
+		padding: 0 0 0.75rem 0;
 	}
 `;
 
@@ -73,9 +73,9 @@ const StepNumber = styled.div`
 	grid-area: step;
 	border-radius: 50%;
 	background-color: ${colors.GREY['44']};
-	margin-right: 0.8rem;
-	height: 2.8rem;
-	width: 2.8rem;
+	margin-right: 0.5rem;
+	height: 1.75rem;
+	width: 1.75rem;
 	display: flex;
 	flex-shrink: 0;
 	justify-content: center;
@@ -95,7 +95,7 @@ const TourName = styled.div`
 `;
 
 const TitleText = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
@@ -104,14 +104,14 @@ const TitleText = styled.div`
 `;
 
 const SelectionBox = styled.div`
-	height: 4.8rem;
+	height: 3rem;
 	border: 1px solid ${colors.GREY.E2};
 	width: 100%;
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 1.6rem;
+	padding: 1rem;
 
 	svg {
 		width: 16px;
@@ -129,7 +129,7 @@ const ModalWrapper = styled.div`
 	.modal-container {
 		width: 100%;
 		align-items: flex-end;
-		padding-bottom: ${props => ((props as any).hasButton ? '7.2rem' : '0')};
+		padding-bottom: ${props => ((props as any).hasButton ? '4.5rem' : '0')};
 	}
 
 	.modal-content {
@@ -137,7 +137,7 @@ const ModalWrapper = styled.div`
 		min-height: 30%;
 		max-height: 70%;
 		border-radius: 20px 20px 0 0;
-		padding: 2.4rem;
+		padding: 1.5rem;
 		overflow: scroll;
 
 		.tour-time-dropdown-wrapper {
@@ -163,19 +163,19 @@ const ButtonWrapper = styled.div`
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 `;
 
 const NextButton = styled.button`
 	width: 100%;
-	padding: 1.5rem 0;
+	padding: 0.9375rem 0;
 	font-family: ${fonts.HALYARD.DISPLAY};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	background-color: ${props =>
 		props.disabled ? colors.GREY_DS.G5 : colors.PURPS};
 	color: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	cursor: pointer;
 `;

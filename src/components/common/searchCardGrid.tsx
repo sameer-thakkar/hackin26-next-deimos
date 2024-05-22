@@ -18,11 +18,11 @@ type SearchCardGridProps = {
 
 const SearchWrapper = styled.div`
 	margin: auto;
-	max-width: 120em;
+	max-width: 75rem;
 	width: 100%;
 
 	.search-grid-wrapper {
-		grid-gap: 3.2em 2.3em;
+		grid-gap: 2rem 1.4375rem;
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		width: 100%;
@@ -36,8 +36,8 @@ const SearchWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		padding: 0 2rem;
-		margin-bottom: 4.7rem;
+		padding: 0 1.25rem;
+		margin-bottom: 2.9375rem;
 
 		.search-grid-wrapper {
 			grid-template-columns: 1fr;

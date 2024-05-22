@@ -19,7 +19,7 @@ import { TotalPayable } from './totalPayable';
 const Layout = styled.div<{ $showBorder?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	gap: 0.6rem;
+	gap: 0.375rem;
 
 	${getRemValuesForStyling({
 		'padding-top': 16,

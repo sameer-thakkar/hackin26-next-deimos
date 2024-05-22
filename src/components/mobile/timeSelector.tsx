@@ -16,11 +16,11 @@ const StyledTimeButton = styled.div<{
 	useBroadwayFlowStyling?: boolean;
 	isDesktop?: boolean;
 }>`
-	padding: 0.8rem;
-	border-radius: 0.4rem;
-	margin-right: 1rem;
+	padding: 0.5rem;
+	border-radius: 0.25rem;
+	margin-right: 0.625rem;
 	border: 1px solid ${colors.GREY_DS.G6};
-	height: 3.2rem;
+	height: 2rem;
 	display: flex;
 	align-items: center;
 	align-self: center;
@@ -28,14 +28,14 @@ const StyledTimeButton = styled.div<{
 	${({ useBroadwayFlowStyling, isDesktop }) =>
 		useBroadwayFlowStyling
 			? `
-	width:100%;
-	color:#444444;
-	border:0 none;
-	cursor:pointer;
-	padding:0;
-	height:3.4rem;
-	margin-right:0;
-	${
+    width:100%;
+    color:#444444;
+    border:0 none;
+    cursor:pointer;
+    padding:0;
+    height:2.125rem;
+    margin-right:0;
+    ${
 		isDesktop
 			? getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)
@@ -61,15 +61,15 @@ const TimeListWrapper = styled.div<{
 	${({ useBroadwayFlowStyling }) =>
 		useBroadwayFlowStyling
 			? `
-	height:auto !important;
-	flex-wrap: wrap !important;
-	border:0 none !important;
-	padding: 0 !important;
+    height:auto !important;
+    flex-wrap: wrap !important;
+    border:0 none !important;
+    padding: 0 !important;
 
-	@media (max-width: 374px) {
-		gap: 1.2rem;
-	}
-	`
+    @media (max-width: 374px) {
+        gap: 0.75rem;
+    }
+    `
 			: ``}
 `;
 
@@ -128,11 +128,11 @@ const TimeBubbleWrapper = styled.div<{
 			  )
 			: ''
 	}
-	border:1px solid #e2e2e2;
-	border-radius:0.6rem;
-	align-items:start !important;
-	cursor:pointer;
-	${selected ? 'background-color:#F3E9FF; border-color: #F3E9FF' : ''}
+    border:1px solid #e2e2e2;
+    border-radius:0.375rem;
+    align-items:start !important;
+    cursor:pointer;
+    ${selected ? 'background-color:#F3E9FF; border-color: #F3E9FF' : ''}
 	${!isDesktop && `&:nth-child(even){margin-right:0;}`}
 	`
 			: ``}

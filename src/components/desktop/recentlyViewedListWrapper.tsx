@@ -25,8 +25,8 @@ import { fetchRecentProductIdList } from 'Thunks/productList';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 const ListWrapper = styled.div`
-	width: 120rem;
-	margin-top: 2rem;
+	width: 75rem;
+	margin-top: 1.25rem;
 `;
 type Props = {
 	onScrollIntoView: any;

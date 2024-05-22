@@ -10,14 +10,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const BoosterText = styled.div`
 	position: absolute;
-	top: 0.8rem;
-	left: 0.8rem;
+	top: 0.5rem;
+	left: 0.5rem;
 	display: flex;
 	align-self: center;
 	background: ${colors.WHITE};
-	padding: 0.2rem 0.6rem 0.4rem;
+	padding: 0.125rem 0.375rem 0.25rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-	border-radius: 0.2em;
+	border-radius: 0.125rem;
 	color: ${colors.GREY['44']};
 	z-index: 10;
 `;

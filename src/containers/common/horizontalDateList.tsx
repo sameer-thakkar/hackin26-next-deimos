@@ -84,15 +84,15 @@ const MoreDatesButtonWrapper = styled.button<{
 	justify-content: center;
 	text-align: center;
 	align-items: center;
-	width: 7.8rem;
-	padding: 1rem 1rem 1.2rem;
+	width: 4.875rem;
+	padding: 0.625rem 0.625rem 0.75rem;
 	border: 1px solid ${colors.WHITE};
 	background-color: ${props =>
 		(props as any).isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	cursor: pointer;
 	border-radius: 8px;
 	position: relative;
-	height: 9.2rem;
+	height: 5.75rem;
 	pointer-events: ${props =>
 		(props as any).isCalendarOpen ? 'none' : 'auto'};
 
@@ -104,7 +104,7 @@ const MoreDatesButtonWrapper = styled.button<{
 		align-items: center;
 
 		.more-dates-button-text {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
@@ -119,7 +119,7 @@ const MoreDatesButtonWrapper = styled.button<{
 
 	@media (hover: hover) {
 		&:hover {
-			border: 0.1rem solid ${colors.GREY_DS.G4a};
+			border: 0.0625rem solid ${colors.GREY_DS.G4a};
 			border-color: ${props =>
 				(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
 			background-color: ${colors.GREY_DS.G8};
@@ -127,8 +127,8 @@ const MoreDatesButtonWrapper = styled.button<{
 	}
 
 	svg {
-		height: 2rem;
-		width: 2rem;
+		height: 1.25rem;
+		width: 1.25rem;
 
 		path {
 			stroke: ${colors.GREY['66']};
@@ -137,17 +137,17 @@ const MoreDatesButtonWrapper = styled.button<{
 
 	@media (min-width: 1024px) and (max-width: 1200px) {
 		svg {
-			height: 2.5rem;
-			width: 2.5rem;
+			height: 1.5625rem;
+			width: 1.5625rem;
 		}
 	}
 
 	${({ isTourItemWhiteWashed }) =>
 		isTourItemWhiteWashed &&
 		`
-		width: 5.6rem;
-		height: 7.2rem;
-		border-color: ${colors.GREY_DS.G2};
+        width: 3.5rem;
+        height: 4.5rem;
+        border-color: ${colors.GREY_DS.G2};
 		background: ${colors.GREY_DS.G2};
 
 		svg {
@@ -170,26 +170,26 @@ const MoreDatesButtonWrapper = styled.button<{
 	${({ isNarrow }) =>
 		isNarrow &&
 		`
-		background: transparent;
-		border:none;
-		width: 5.2rem;
-		height: 6.2rem;
-		padding: 0;
-		svg {
-			height: 1.6rem;
-			width: 1.6rem;
-			path {
-				stroke: ${colors.TEXT_BEACH};
+        background: transparent;
+        border:none;
+        width: 3.25rem;
+        height: 3.875rem;
+        padding: 0;
+        svg {
+            height: 1rem;
+            width: 1rem;
+            path {
+                stroke: ${colors.TEXT_BEACH};
 			}
 		}
 		&:hover {
 			border: none;
 			background-color: ${COLORS.GRAY.G8};
-		}
-		.more-dates-button-text {
-			margin-top: 0.4rem;
-			span {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+        }
+        .more-dates-button-text {
+            margin-top: 0.25rem;
+            span {
+                ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 				color: ${colors.TEXT_BEACH} !important;
 				text-decoration: none;
 			}
@@ -200,24 +200,24 @@ const MoreDatesButtonWrapper = styled.button<{
 		margin-right: 0;
 		right: 0;
 		z-index: 1;
-		width: 5.6rem;
-		height: 7.2rem;
+		width: 3.5rem;
+		height: 4.5rem;
 
 		${({ isNarrow }) =>
 			!isNarrow &&
 			`.more-dates-button::after {
-			content: '';
-			display: block;
-			height: 100%;
-			background: white;
-			width: 1rem;
-			position: absolute;
-			right: -1.1rem;
-		}`}
+            content: '';
+            display: block;
+            height: 100%;
+            background: white;
+            width: 0.625rem;
+            position: absolute;
+            right: -0.6875rem;
+        }`}
 
 		.more-dates-button {
 			.more-dates-button-text {
-				margin-top: 0.4rem;
+				margin-top: 0.25rem;
 
 				span {
 					color: ${colors.GREY_DS.G3};
@@ -247,7 +247,7 @@ const DateListWrapper = styled.div`
 		grid-column-gap: ${({
 			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Pick<... Remove this comment to see the full error message
 			isSeatMap,
-		}) => (isSeatMap ? 0 : '1rem')};
+		}) => (isSeatMap ? 0 : '0.625rem')};
 		grid-auto-columns: max-content;
 
 		.comparison-table {
@@ -274,12 +274,12 @@ const DateListWrapper = styled.div`
 
 		.date-list-container {
 			grid-column-gap: 0;
-			padding: 0 2rem;
+			padding: 0 1.25rem;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
-			padding-bottom: 1.6rem;
-			margin-bottom: -1.6rem;
+			padding-bottom: 1rem;
+			margin-bottom: -1rem;
 
 			::-webkit-scrollbar {
 				width: 0;

@@ -51,8 +51,8 @@ const PersonaPageWrapper = styled.div`
 `;
 
 const PersonaPageComponentsWrapper = styled.div`
-	margin: auto auto 6rem;
-	max-width: 120rem;
+	margin: auto auto 3.75rem;
+	max-width: 75rem;
 	width: 100%;
 
 	@media (max-width: 768px) {
@@ -62,11 +62,11 @@ const PersonaPageComponentsWrapper = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	max-width: 120rem;
-	margin: 2.4rem auto 0;
+	max-width: 75rem;
+	margin: 1.5rem auto 0;
 
 	@media (max-width: 768px) {
-		margin: 2.4rem 0;
+		margin: 1.5rem 0;
 	}
 `;
 

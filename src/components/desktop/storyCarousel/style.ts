@@ -10,34 +10,34 @@ export const StoryCarouselContainer = styled.div`
 	.prevButton,
 	.nextButton {
 		background: ${colors.WHITE};
-		padding: 1rem;
-		width: 3.6rem;
-		height: 3.6rem;
+		padding: 0.625rem;
+		width: 2.25rem;
+		height: 2.25rem;
 		border-radius: 50%;
-		margin-right: 1.2rem;
+		margin-right: 0.75rem;
 	}
 
 	.nextButton {
 		margin-right: 0;
-		margin-left: 1.2rem;
+		margin-left: 0.75rem;
 	}
 `;
 
 export const CloseButton = styled.button`
 	position: fixed;
-	top: 4.2rem;
-	right: 4.2rem;
+	top: 2.625rem;
+	right: 2.625rem;
 	background: rgba(255, 255, 255, 0.3);
-	padding: 0.6rem;
-	border-radius: 0.6rem;
+	padding: 0.375rem;
+	border-radius: 0.375rem;
 	cursor: pointer;
 `;
 
 const buttonStyle = css`
 	background: ${colors.WHITE};
-	padding: 1rem;
-	width: 3.6rem;
-	height: 3.6rem;
+	padding: 0.625rem;
+	width: 2.25rem;
+	height: 2.25rem;
 	border-radius: 50%;
 	position: fixed;
 	z-index: 1;
@@ -45,7 +45,7 @@ const buttonStyle = css`
 
 	@media (max-width: 768px) {
 		background: none;
-		top: 6rem;
+		top: 3.75rem;
 		bottom: 0;
 		width: 45.5%;
 		height: 80%;
@@ -57,7 +57,7 @@ const buttonStyle = css`
 
 export const PrevButton = styled.button<{ isHidden?: boolean }>`
 	${buttonStyle}
-	left: calc(50vw - 26.5rem);
+	left: calc(50vw - 16.5625rem);
 	visibility: ${({ isHidden }) => (isHidden ? 'hidden' : 'visible')};
 
 	@media (max-width: 768px) {
@@ -69,7 +69,7 @@ export const NextButton = styled.button<{ isHidden?: boolean }>`
 	${buttonStyle}
 	display: inline;
 	visibility: ${({ isHidden }) => (isHidden ? 'hidden' : 'visible')};
-	right: calc(50vw - 26.5rem);
+	right: calc(50vw - 16.5625rem);
 
 	@media (max-width: 768px) {
 		right: 0;

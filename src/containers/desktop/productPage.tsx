@@ -186,12 +186,12 @@ const ProductPageWrapper = styled.div<{
 }>`
 	position: relative;
 	margin: auto;
-	width: 120rem;
+	width: 75rem;
 	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 
 	.short-summary {
-		padding-bottom: 2.4rem;
+		padding-bottom: 1.5rem;
 		${({ $hasMachineTranslatedContent }) =>
 			!$hasMachineTranslatedContent &&
 			css`
@@ -200,20 +200,20 @@ const ProductPageWrapper = styled.div<{
 	}
 
 	#reviews-section {
-		scroll-margin-top: 13rem;
+		scroll-margin-top: 8.125rem;
 	}
 
 	.variant-section {
-		margin: 4rem 0;
-		scroll-margin-top: 14rem;
+		margin: 2.5rem 0;
+		scroll-margin-top: 8.75rem;
 
 		${({ $isMultiLayout }) =>
 			!$isMultiLayout &&
 			`
-			.variant-card {
-				width: 29rem;
-			}
-		`}
+            .variant-card {
+                width: 18.125rem;
+            }
+        `}
 	}
 `;
 
@@ -222,20 +222,20 @@ const MainContent = styled.div<{ $isMultiLayout?: boolean }>`
 	${({ $isMultiLayout }) =>
 		$isMultiLayout
 			? `
-		grid-template-columns: 79.2rem auto;
-		grid-template-areas:
-			"top top"
-			"details sidebar";
-	`
+        grid-template-columns: 49.5rem auto;
+        grid-template-areas:
+            "top top"
+            "details sidebar";
+    `
 			: `
-		grid-template-columns: 79.2rem auto;
-		grid-template-areas:
-			"top sidebar"
-			"details sidebar";
-	`}
+        grid-template-columns: 49.5rem auto;
+        grid-template-areas:
+            "top sidebar"
+            "details sidebar";
+    `}
 
 	grid-template-rows: auto 1fr;
-	margin-bottom: 4rem;
+	margin-bottom: 2.5rem;
 `;
 
 const TopWrapper = styled.div`
@@ -254,8 +254,8 @@ const SideBarWrapper = styled.div<{ $isMultiLayout?: boolean }>`
 
 	${({ $isMultiLayout }) =>
 		css`
-			margin-top: ${$isMultiLayout ? 2.4 : 1.4}rem;
-			width: 38.4rem;
+			margin-top: ${$isMultiLayout ? 1.5 : 0.875}rem;
+			width: 24rem;
 		`}
 `;
 
@@ -264,21 +264,21 @@ export const ProductTitleRatingsWrapper = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	margin-bottom: 1.2rem;
-	max-width: 99.2rem;
+	margin-bottom: 0.75rem;
+	max-width: 62rem;
 `;
 
 const StickyWrapper = styled.div<{ $isMultiLayout: boolean }>`
 	position: sticky;
-	top: 14.2rem;
+	top: 8.875rem;
 `;
 
 const SimilarProductsListWrapper = styled.div`
-	width: 120rem;
+	width: 75rem;
 `;
 
 const FeedSectionContainer = styled.div`
-	margin: 7.2rem 0;
+	margin: 4.5rem 0;
 
 	.top-attracions-section-container {
 		padding: 0;
@@ -292,13 +292,13 @@ const FeedSectionContainer = styled.div`
 const VariantListHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
-	margin: 4rem 0 3.2rem;
+	margin: 2.5rem 0 2rem;
 `;
 
 export const ProductName = styled.h1`
 	display: flex;
 	align-items: center;
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 	color: ${colors.GREY['22']};
 	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 `;

@@ -7,8 +7,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const BlogGuideCardImageContainer = styled.div`
 	width: 100%;
-	height: 15.2rem;
-	border-radius: 0.8rem;
+	height: 9.5rem;
+	border-radius: 0.5rem;
 	flex-shrink: 0;
 	overflow: hidden;
 
@@ -20,8 +20,8 @@ export const BlogGuideCardImageContainer = styled.div`
 	}
 
 	@media only screen and (min-width: 768px), print {
-		width: 26.2rem;
-		height: 37.9rem;
+		width: 16.375rem;
+		height: 23.6875rem;
 	}
 `;
 
@@ -30,9 +30,9 @@ export const BlogGuideCardContent = styled.div<{
 }>`
 	.heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		letter-spacing: 0.08rem;
+		letter-spacing: 0.05rem;
 		color: ${Colors.WHITE};
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.25rem;
 	}
 
 	.description {
@@ -49,7 +49,7 @@ export const BlogGuideCardContent = styled.div<{
 			rgba(255, 255, 255, 0) 0%,
 			rgba(255, 255, 255, 0.3) 100%
 		);
-		margin: 1.6rem 0;
+		margin: 1rem 0;
 	}
 
 	.features-list {
@@ -57,18 +57,18 @@ export const BlogGuideCardContent = styled.div<{
 		color: ${Colors.WHITE};
 		display: flex;
 		flex-direction: column;
-		gap: 1.2rem;
-		margin-bottom: 2.4rem;
+		gap: 0.75rem;
+		margin-bottom: 1.5rem;
 
 		.feature-item {
 			display: flex;
 			flex-direction: row;
 			align-items: center;
-			gap: 0.8rem;
+			gap: 0.5rem;
 
 			.info-icon {
-				height: 1.6rem;
-				width: 1.6rem;
+				height: 1rem;
+				width: 1rem;
 				object-fit: contain;
 			}
 
@@ -80,12 +80,12 @@ export const BlogGuideCardContent = styled.div<{
 
 	.get-inspired-cta {
 		background: ${Colors.WHITE};
-		padding: 0.8rem 1.2rem 1rem;
-		border-radius: 0.4rem;
+		padding: 0.5rem 0.75rem 0.625rem;
+		border-radius: 0.25rem;
 		display: flex;
 		width: fit-content;
 		margin-top: ${({ $showCityFeatures }) =>
-			$showCityFeatures ? 0 : '2.4rem'};
+			$showCityFeatures ? 0 : '1.5rem'};
 		transition: all 0.3s cubic-bezier(0.7, 0, 0.3, 1);
 
 		.cta-text {
@@ -111,10 +111,10 @@ export const BlogGuideCardContent = styled.div<{
 
 export const BlogBgMapImageContainer = styled.div`
 	position: absolute;
-	bottom: -2.4rem;
-	right: -2.4rem;
-	height: 14.6rem;
-	width: 15.5rem;
+	bottom: -1.5rem;
+	right: -1.5rem;
+	height: 9.125rem;
+	width: 9.6875rem;
 	transition: all 0.4s cubic-bezier(0.7, 0, 0.3, 1);
 
 	.map-img {
@@ -132,10 +132,10 @@ export const BlogBgMapImageContainer = styled.div`
 
 export const BlogBgBubbleImageContainer = styled.div`
 	position: absolute;
-	bottom: 1.6rem;
-	right: 11.8rem;
-	height: 1.8rem;
-	width: 1.6rem;
+	bottom: 1rem;
+	right: 7.375rem;
+	height: 1.125rem;
+	width: 1rem;
 	transition: all 0.4s cubic-bezier(0.7, 0, 0.3, 1);
 
 	.bubble {
@@ -146,32 +146,32 @@ export const BlogBgBubbleImageContainer = styled.div`
 	}
 
 	@media only screen and (min-width: 768px), print {
-		bottom: 4rem;
-		right: 14.2rem;
+		bottom: 2.5rem;
+		right: 8.875rem;
 	}
 `;
 
 export const BlogGuideCardWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	background-color: ${Colors.DARK_PURPLE};
-	padding: 1.6rem 1.6rem 2.4rem 1.6rem;
-	gap: 1.6rem;
+	padding: 1rem 1rem 1.5rem 1rem;
+	gap: 1rem;
 	width: 100%;
 	height: 100%;
 	position: relative;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 	overflow: hidden;
 	flex-shrink: 0;
 	cursor: pointer;
 
 	@media only screen and (min-width: 768px), print {
 		flex-direction: row;
-		height: 41.1rem;
-		width: 58.8rem;
-		padding: 1.6rem;
-		margin: 1.2rem 1.2rem 0 0;
+		height: 25.6875rem;
+		width: 36.75rem;
+		padding: 1rem;
+		margin: 0.75rem 0.75rem 0 0;
 
 		&:hover {
 			${BlogGuideCardImageContainer} {
@@ -181,13 +181,13 @@ export const BlogGuideCardWrapper = styled.div`
 			}
 
 			${BlogBgMapImageContainer} {
-				bottom: -3rem;
-				right: -3rem;
+				bottom: -1.875rem;
+				right: -1.875rem;
 			}
 
 			${BlogBgBubbleImageContainer} {
-				bottom: -1rem;
-				right: 11.2rem;
+				bottom: -0.625rem;
+				right: 7rem;
 			}
 		}
 

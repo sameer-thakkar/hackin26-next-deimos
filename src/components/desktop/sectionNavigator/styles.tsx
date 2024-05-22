@@ -16,8 +16,8 @@ export const SectionNavigatorWrapper = styled.nav<{
 	border-bottom: ${({ $isVisible }) => ($isVisible ? '1px' : 0)} solid
 		${Colors.GREY.E2};
 	position: sticky;
-	top: 7.9rem;
-	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : 0)};
+	top: 4.9375rem;
+	height: ${({ $isVisible }) => ($isVisible ? '3.25rem' : 0)};
 	z-index: 6;
 	background: ${Colors.WHITE};
 	transition: transform 0.3s ease-in-out, height 0.3s ease-in-out,
@@ -25,16 +25,16 @@ export const SectionNavigatorWrapper = styled.nav<{
 
 	transform: ${({ $isVisible }) =>
 		$isVisible ? 'translateY(0)' : 'translateY(-100%)'};
-	height: ${({ $isVisible }) => ($isVisible ? '5.2rem' : '0')};
+	height: ${({ $isVisible }) => ($isVisible ? '3.25rem' : '0')};
 	opacity: ${({ $isVisible }) => ($isVisible ? '1' : '0')};
 
 	.navigator-container {
 		height: 100%;
-		margin-bottom: -0.2rem;
+		margin-bottom: -0.125rem;
 
 		&:after,
 		&:before {
-			height: calc(100% - 0.1rem);
+			height: calc(100% - 0.0625rem);
 			z-index: 10;
 		}
 	}
@@ -49,7 +49,7 @@ export const SectionNavigatorWrapper = styled.nav<{
 		display: inline-flex;
 		gap: ${({ $listGap }) => `${$listGap}px`};
 		height: 100%;
-		width: 120em;
+		width: 75rem;
 		position: relative;
 	}
 
@@ -86,14 +86,14 @@ export const SectionNavigatorWrapper = styled.nav<{
 
 	.prev-button-wrapper,
 	.next-button-wrapper {
-		top: 1.8rem !important;
+		top: 1.125rem !important;
 		z-index: 20;
 
 		&::before {
 			position: absolute;
 			bottom: 0;
-			height: 3.2rem;
-			width: 18rem;
+			height: 2rem;
+			width: 11.25rem;
 			content: '';
 			z-index: 0;
 			pointer-events: none;
@@ -102,21 +102,21 @@ export const SectionNavigatorWrapper = styled.nav<{
 
 	.prev-button,
 	.next-button {
-		height: 2.4rem;
-		width: 2.4rem;
-		top: 2.75rem;
+		height: 1.5rem;
+		width: 1.5rem;
+		top: 1.7188rem;
 
 		svg {
-			height: 0.9rem;
+			height: 0.5625rem;
 		}
 	}
 
 	.prev-button {
-		left: 0.8rem;
+		left: 0.5rem;
 	}
 
 	.next-button {
-		right: 0.8rem;
+		right: 0.5rem;
 	}
 `;
 
@@ -148,10 +148,10 @@ export const SectionActiveTabMarker = styled.div<{
 	$left: string;
 }>`
 	position: absolute;
-	bottom: -0.1rem;
+	bottom: -0.0625rem;
 	left: ${({ $left }) => $left};
 	width: ${({ $width }) => $width};
-	height: 0.3rem;
+	height: 0.1875rem;
 	background: ${Colors.GREY_DS.G2};
 	transition: all 0.2s linear;
 `;

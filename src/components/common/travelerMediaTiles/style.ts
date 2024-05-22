@@ -6,17 +6,17 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledContainer = styled.div`
-	margin-top: 2.4rem;
-	max-width: 82.7rem;
+	margin-top: 1.5rem;
+	max-width: 51.6875rem;
 	width: 100%;
-	padding-bottom: 2.4rem;
+	padding-bottom: 1.5rem;
 
 	.traveler-media-carousel-container {
-		transform: translateX(-1.2rem);
+		transform: translateX(-0.75rem);
 	}
 
 	@media (max-width: 768px) {
-		max-width: 34.2rem;
+		max-width: 21.375rem;
 	}
 `;
 
@@ -28,7 +28,7 @@ export const StyledHeadingWrapper = styled.div`
 
 	@media only screen and (min-width: 768px), print {
 		.navigation-buttons-container {
-			margin-right: 1.2rem;
+			margin-right: 0.75rem;
 			z-index: 1;
 		}
 	}
@@ -36,11 +36,11 @@ export const StyledHeadingWrapper = styled.div`
 
 export const StyledHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 	color: ${colors.GREY_DS.G2};
 
 	@media (max-width: 768px) {
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 `;
 
@@ -79,12 +79,12 @@ export const StyledImage = styled.div<{
 }>`
 	border-radius: 6px;
 	width: auto;
-	height: ${({ $height }) => $height / 10}rem;
-	width: ${({ $width }) => $width / 10}rem;
+	height: ${({ $height }) => $height / 16}rem;
+	width: ${({ $width }) => $width / 16}rem;
 	cursor: pointer;
 	position: relative;
 	overflow: hidden;
-	margin: 0.2rem 1.2rem 0.2rem 0;
+	margin: 0.125rem 0.75rem 0.125rem 0;
 
 	${({ $showShimmer }) => $showShimmer && shimmerStyle}
 	img {
@@ -97,12 +97,12 @@ export const StyledImage = styled.div<{
 
 	@media (max-width: 768px) {
 		margin: 0;
-		min-height: ${({ $height }) => $height / 10}rem;
-		min-width: ${({ $width }) => $width / 10}rem;
+		min-height: ${({ $height }) => $height / 16}rem;
+		min-width: ${({ $width }) => $width / 16}rem;
 
 		img {
-			min-height: ${({ $height }) => $height / 10}rem;
-			min-width: ${({ $width }) => $width / 10}rem;
+			min-height: ${({ $height }) => $height / 16}rem;
+			min-width: ${({ $width }) => $width / 16}rem;
 		}
 	}
 `;
@@ -110,9 +110,9 @@ export const StyledImage = styled.div<{
 export const MobileCarousel = styled.div`
 	display: flex;
 	flex-direction: row;
-	gap: 1.6rem;
-	padding: 0 2.4rem;
-	margin-left: -2.4rem;
+	gap: 1rem;
+	padding: 0 1.5rem;
+	margin-left: -1.5rem;
 	overflow-x: scroll;
 	overflow-y: hidden;
 	width: 100vw;
@@ -124,8 +124,8 @@ export const MobileCarousel = styled.div`
 
 export const ModalStoryContainer = styled.div`
 	.modal-story-carousel {
-		max-width: 79.2rem;
-		margin: 2rem 0 3.2rem 0;
+		max-width: 49.5rem;
+		margin: 1.25rem 0 2rem 0;
 		width: 100%;
 		position: relative;
 
@@ -136,13 +136,13 @@ export const ModalStoryContainer = styled.div`
 
 		.prev-button-wrapper,
 		.next-button-wrapper {
-			top: 35rem;
-			right: -5rem;
-			padding: 10rem;
+			top: 21.875rem;
+			right: -3.125rem;
+			padding: 6.25rem;
 		}
 
 		.prev-button-wrapper {
-			left: -5rem;
+			left: -3.125rem;
 		}
 	}
 `;
@@ -162,7 +162,7 @@ export const ModalContainer = styled.div`
 	.core-modal-content {
 		background: none;
 		min-width: auto;
-		min-height: 70rem;
+		min-height: 43.75rem;
 		overflow: hidden;
 
 		&::-webkit-scrollbar {

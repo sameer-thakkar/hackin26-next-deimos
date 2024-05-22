@@ -19,7 +19,7 @@ const StyledSpinner = styled.div<{ $size: number; $trackColor?: string }>`
 		width: 100%;
 		height: 100%;
 		border-radius: 100%;
-		border: 0.5rem solid transparent;
+		border: 0.3125rem solid transparent;
 		border-top-color: ${colors.GREY.E2};
 	}
 
@@ -29,7 +29,7 @@ const StyledSpinner = styled.div<{ $size: number; $trackColor?: string }>`
 	}
 
 	&:after {
-		border: 0.5rem solid ${({ $trackColor }) => $trackColor};
+		border: 0.3125rem solid ${({ $trackColor }) => $trackColor};
 	}
 
 	@keyframes spin {

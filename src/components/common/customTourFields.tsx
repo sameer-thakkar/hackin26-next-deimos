@@ -30,12 +30,12 @@ const CustomTourFieldsWrapper = styled.div`
 	width: 100%;
 
 	@media (max-width: 768px) {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 `;
 
 const FieldWrapper = styled.div`
-	margin-top: 3.6rem;
+	margin-top: 2.25rem;
 	width: calc(50% - 12px);
 	display: flex;
 	flex-direction: column;
@@ -47,7 +47,7 @@ const FieldWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 		margin-right: 0;
 	}
 `;
@@ -61,7 +61,7 @@ const GuestFieldsContainer = styled.div`
 `;
 
 const GuestTitle = styled.div<{ $isMobile: boolean }>`
-	margin-top: ${({ $isMobile }) => ($isMobile ? '3.6rem' : '4.2rem')};
+	margin-top: ${({ $isMobile }) => ($isMobile ? '2.25rem' : '2.625rem')};
 	${({ $isMobile }) =>
 		getFontDetailsByLabel(
 			$isMobile ? TYPE_LABELS.HEADING_SMALL : TYPE_LABELS.HEADING_REGULAR,

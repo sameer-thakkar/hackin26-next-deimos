@@ -16,7 +16,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Row = styled.div`
 	display: flex;
 	justify-content: space-between;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 const Fees = styled.div<{ $isDesktop: boolean }>`

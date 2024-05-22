@@ -18,26 +18,26 @@ const StyledSortOrders = styled.div`
 		align-items: center;
 		display: flex;
 		justify-content: space-between;
-		margin-top: 1.2em;
+		margin-top: 0.75rem;
 	}
 
 	.sort-radio {
 		border: 1px solid #c4c4c4;
 		border-radius: 50%;
 		float: right;
-		height: 2em;
+		height: 1.25rem;
 		position: relative;
-		width: 2em;
+		width: 1.25rem;
 
 		&:after {
 			border-radius: 50%;
 			content: '';
-			height: 0.8rem;
+			height: 0.5rem;
 			left: 50%;
 			position: absolute;
 			top: 50%;
 			transform: translate(-50%, -50%);
-			width: 0.8rem;
+			width: 0.5rem;
 		}
 	}
 

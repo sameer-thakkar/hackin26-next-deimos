@@ -13,44 +13,44 @@ export const StyledCitySitemapNonDiscoverableSectionWrapper = styled.div`
 	.content-wrapper {
 		display: flex;
 		flex-direction: column;
-		padding: 2.4rem 1.2rem;
+		padding: 1.5rem 0.75rem;
 		width: 100%;
 	}
 
 	.heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${Colors.GREY['44']};
-		margin-bottom: 1.2rem;
-		padding: 0 1.2rem;
+		margin-bottom: 0.75rem;
+		padding: 0 0.75rem;
 	}
 
 	.non-discoverable-cities-grid {
 		display: grid;
 		grid-template-columns: repeat(1, minmax(0, 1fr));
-		gap: 0.4rem;
+		gap: 0.25rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
-		padding: 4.2rem 0;
+		padding: 2.625rem 0;
 		margin: 0 auto;
 		justify-content: center;
 
 		.content-wrapper {
-			max-width: 120rem;
-			width: 120rem;
+			max-width: 75rem;
+			width: 75rem;
 			padding: unset;
 		}
 
 		.heading {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-			margin-bottom: 2rem;
+			margin-bottom: 1.25rem;
 			padding: unset;
 		}
 
 		.non-discoverable-cities-grid {
-			gap: 3.2rem 1.2rem;
+			gap: 2rem 0.75rem;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			margin-left: -1.2rem;
+			margin-left: -0.75rem;
 		}
 	}
 `;
@@ -58,8 +58,8 @@ export const StyledCitySitemapNonDiscoverableSectionWrapper = styled.div`
 export const StyledNonDiscoverableCityItem = styled.a`
 	display: flex;
 	flex-direction: column;
-	gap: 0.4rem;
-	padding: 1.2rem;
+	gap: 0.25rem;
+	padding: 0.75rem;
 	border-radius: 8px;
 	width: 100%;
 
@@ -75,7 +75,7 @@ export const StyledNonDiscoverableCityItem = styled.a`
 	}
 
 	&:focus {
-		outline: 0.1rem solid ${Colors.GREY['44']};
+		outline: 0.0625rem solid ${Colors.GREY['44']};
 	}
 
 	&:hover {

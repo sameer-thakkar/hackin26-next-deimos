@@ -15,46 +15,46 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const BannerContainer = styled.div`
 	display: grid;
 	background-color: ${colors.GREY_DS.G8};
-	row-gap: 0.8rem;
-	padding: 1.6rem 2.4rem;
-	border-radius: 1.2rem;
+	row-gap: 0.5rem;
+	padding: 1rem 1.5rem;
+	border-radius: 0.75rem;
 	position: relative;
 
 	@media (max-width: 768px) {
-		padding: 1.6rem;
+		padding: 1rem;
 	}
 `;
 
 const IconTitle = styled.div`
 	display: flex;
-	column-gap: 0.8rem;
+	column-gap: 0.5rem;
 	align-items: center;
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	}
 	svg {
-		height: 2rem;
-		width: 2rem;
+		height: 1.25rem;
+		width: 1.25rem;
 	}
 
 	@media (max-width: 768px) {
-		max-width: 27.6rem;
+		max-width: 17.25rem;
 	}
 `;
 
 const CloseIconWrapper = styled.div`
 	position: absolute;
-	right: 2rem;
-	top: 1.6rem;
+	right: 1.25rem;
+	top: 1rem;
 	cursor: pointer;
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
 const Description = styled.div`
-	max-width: 52rem;
+	max-width: 32.5rem;
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 	}

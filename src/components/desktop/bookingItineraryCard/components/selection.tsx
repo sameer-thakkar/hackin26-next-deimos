@@ -64,7 +64,7 @@ const Container = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	gap: ${({ $isMobileStrip }) => ($isMobileStrip ? '0.8rem' : '1.2rem')};
+	gap: ${({ $isMobileStrip }) => ($isMobileStrip ? '0.5rem' : '0.75rem')};
 	${({ $isDesktop }) =>
 		$isDesktop &&
 		getRemValuesForStyling({
@@ -86,8 +86,8 @@ const DescriptionText = styled.div<{ $alignStart?: boolean }>`
 	display: flex;
 	align-items: ${({ $alignStart }) =>
 		$alignStart ? 'flex-start' : 'center'};
-	gap: 0.6rem;
-	padding-right: 0.5rem;
+	gap: 0.375rem;
+	padding-right: 0.3125rem;
 `;
 
 const DescriptionBlock = styled(DescriptionText)`

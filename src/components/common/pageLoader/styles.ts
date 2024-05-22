@@ -48,8 +48,8 @@ const SpinAnimation = keyframes`
 
 export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 	position: relative;
-	width: 3.6rem;
-	height: 3.6rem;
+	width: 2.25rem;
+	height: 2.25rem;
 	display: flex;
 	opacity: 1;
 	visibility: visible;
@@ -60,7 +60,7 @@ export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 		content: '';
 		position: absolute;
 		border-radius: 100%;
-		border: 0.4rem solid ${colors.GREY_DS.G8};
+		border: 0.25rem solid ${colors.GREY_DS.G8};
 		width: 100%;
 		height: 100%;
 	}
@@ -81,7 +81,7 @@ export const InlineLoader = styled.div<{ $isNotVisible?: boolean }>`
 `;
 
 export const LoadingText = styled.div`
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
@@ -94,13 +94,13 @@ export const GIFContainer = styled.div<{
 	$isLoaded?: boolean;
 }>`
 	position: relative;
-	height: 8.8rem;
-	width: 8.8rem;
+	height: 5.5rem;
+	width: 5.5rem;
 	opacity: ${({ $isLoaded }) => ($isLoaded ? 1 : 0)};
 	transition: opacity 0.3s linear;
 
 	@media only screen and (min-width: 768px) {
-		height: 12.8rem;
-		width: 12.8rem;
+		height: 8rem;
+		width: 8rem;
 	}
 `;

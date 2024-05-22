@@ -56,9 +56,9 @@ import TimeSelectorWrapper from './timeSelectorWrapper';
 
 const SvgTourScreenWrapper = styled.div`
 	.tour-wrap {
-		max-width: 120rem;
+		max-width: 75rem;
 		margin: 0 auto;
-		padding-top: 2rem;
+		padding-top: 1.25rem;
 	}
 `;
 
@@ -66,18 +66,19 @@ const DateTimeWrapper = styled.div`
 	margin: ${({
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
-	}) => (hasBookPageInstructions ? '3rem 0 3.6rem' : '5rem 0 3.6rem')};
+	}) =>
+		hasBookPageInstructions ? '1.875rem 0 2.25rem' : '3.125rem 0 2.25rem'};
 
 	.date-time-content {
 		display: flex;
 		align-content: flex-start;
-		max-width: 120em;
+		max-width: 75rem;
 		margin: 0 auto;
-		padding: 1em 1em 0 0;
+		padding: 0.625rem 0.625rem 0 0;
 
 		.date-wrap,
 		.time-wrap {
-			margin-right: 2.4rem;
+			margin-right: 1.5rem;
 			position: relative;
 		}
 	}
@@ -94,8 +95,8 @@ const DateTimeWrapper = styled.div`
 		background: ${colors.WHITE} !important;
 
 		svg {
-			width: 1.6rem !important;
-			height: 1.6rem !important;
+			width: 1rem !important;
+			height: 1rem !important;
 			fill: ${colors.WHITE} !important;
 		}
 	}
@@ -115,19 +116,19 @@ const DateTimeWrapper = styled.div`
 `;
 
 const BannerWrapper = styled.div`
-	margin: 2rem auto 0;
-	max-width: 120rem;
+	margin: 1.25rem auto 0;
+	max-width: 75rem;
 
 	img {
 		width: 100%;
-		max-width: 120rem;
+		max-width: 75rem;
 		height: 100%;
 	}
 `;
 
 const SectionWrapper = styled.div`
-	margin: 8rem auto 0;
-	max-width: 120rem;
+	margin: 5rem auto 0;
+	max-width: 75rem;
 `;
 
 type SvgTourScreenProps = {

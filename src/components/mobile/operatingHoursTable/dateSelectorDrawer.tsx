@@ -17,10 +17,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 import PopUpSlide from '../popUpSlide';
 
 const StyledDateRangeSliderContainer = styled.div`
-	padding: 2rem 2.4rem;
+	padding: 1.25rem 1.5rem;
 	display: flex;
 	flex-direction: column;
-	gap: 2.4rem;
+	gap: 1.5rem;
 
 	.selector-header {
 		display: flex;
@@ -33,10 +33,10 @@ const StyledDateRangeSliderContainer = styled.div`
 	ul.drawer-list {
 		display: flex;
 		flex-direction: column;
-		gap: 1.2rem;
-		padding-bottom: 2rem;
+		gap: 0.75rem;
+		padding-bottom: 1.25rem;
 		li.drawer-item {
-			padding: 1.6rem 1.2rem;
+			padding: 1rem 0.75rem;
 			border-radius: 6px;
 			border: 1px solid ${colors.GREY_DS.G6};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
@@ -50,9 +50,9 @@ const StyledDateRangeSliderContainer = styled.div`
 `;
 const StyledDateSelectorButton = styled.button`
 	display: flex;
-	gap: 0.6rem;
+	gap: 0.375rem;
 	align-items: center;
-	margin-top: 0.6rem;
+	margin-top: 0.375rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	text-decoration: underline;
 	svg {

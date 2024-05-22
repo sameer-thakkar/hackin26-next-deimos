@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const LogoWrapper = styled.div`
 	display: flex;
-	column-gap: 1rem;
+	column-gap: 0.625rem;
 	align-items: center;
 
 	picture {
@@ -10,23 +10,23 @@ export const LogoWrapper = styled.div`
 		width: max-content;
 	}
 	img {
-		width: 15.3rem;
+		width: 9.5625rem;
 		&.whitewash {
 			filter: brightness(0) invert(1) !important;
 		}
 	}
 
 	.whitelabel-logo:not(.with-powered-by) {
-		width: 15.3rem;
+		width: 9.5625rem;
 	}
 
 	.whitelabel-logo.with-powered-by {
-		height: 3.2rem;
+		height: 2rem;
 		width: auto;
 	}
 
 	.powered-by-headout {
-		height: 3.2rem;
+		height: 2rem;
 		width: auto;
 	}
 `;

@@ -41,7 +41,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const FilterSection = styled.div`
-	margin-top: 0.8em;
+	margin-top: 0.5rem;
 `;
 
 const FiltersWrapper = styled.div``;
@@ -49,7 +49,7 @@ const FiltersWrapper = styled.div``;
 const FiltersHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
-	padding-bottom: 1.6em;
+	padding-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY['E2']};
 
 	.text {
@@ -68,13 +68,13 @@ const CategoryFilterSection = styled.div``;
 const CategoryContainer = styled.div`
 	&.category-filters-link {
 		font-size: 10px;
-		line-height: 1em;
+		line-height: 0.625rem;
 	}
 
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 1.2em;
+	margin-bottom: 0.75rem;
 	cursor: pointer;
 
 	&:hover,

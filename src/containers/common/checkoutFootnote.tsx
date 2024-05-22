@@ -20,20 +20,22 @@ import fonts from 'Static/typography/fonts';
 
 const Separator = styled.div<{ $isBookingCard?: boolean }>`
 	border-top: 1px solid ${colors.GREY.E2};
-	margin-top: ${({ $isBookingCard }) => ($isBookingCard ? '2rem' : '3.2rem')};
+	margin-top: ${({ $isBookingCard }) =>
+		$isBookingCard ? '1.25rem' : '2rem'};
 `;
 
 const ContainerItem = styled.div`
 	display: flex;
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 `;
 
 const SubscriptionInfo = styled.div`
-	max-width: ${props => ((props as any).isBookingCard ? '100%' : '65rem')};
-	font-size: 1.3rem;
+	max-width: ${props =>
+		(props as any).isBookingCard ? '100%' : '40.625rem'};
+	font-size: 0.8125rem;
 	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
-	line-height: 2rem;
+	line-height: 1.25rem;
 `;
 
 type CheckoutFootnoteProps = {

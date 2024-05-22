@@ -15,19 +15,19 @@ export const FieldWrapper = styled.div<{
 
 	@media (max-width: 768px) {
 		.slideup-popup-content-wrapper {
-			padding-bottom: 1rem !important;
+			padding-bottom: 0.625rem !important;
 			overflow-y: hidden !important;
 			transition: all 250ms cubic-bezier(0.7, 0, 0.3, 1) !important;
 			z-index: 5;
 
 			.popup-header {
 				border-bottom: 1px solid ${COLORS.GRAY.G6};
-				padding: 1.6rem 2.4rem;
+				padding: 1rem 1.5rem;
 				align-items: center;
 
 				svg {
-					width: 1.6rem;
-					height: 1.6rem;
+					width: 1rem;
+					height: 1rem;
 
 					path {
 						stroke: ${COLORS.GRAY.G2};
@@ -35,12 +35,12 @@ export const FieldWrapper = styled.div<{
 				}
 
 				p {
-					font-size: 1.8rem;
+					font-size: 1.125rem;
 				}
 			}
 
 			.scroll {
-				height: calc(100% - 4.2rem);
+				height: calc(100% - 2.625rem);
 				overflow-y: auto;
 			}
 		}
@@ -61,18 +61,18 @@ export const FieldContainer = styled.div<{
 }>`
 	position: relative;
 	height: 100%;
-	min-height: 7.2rem;
+	min-height: 4.5rem;
 
-	padding: 1.6rem 2rem 1.6rem 2rem;
-	padding-left: ${({ $type }) => ($type === 'first' ? '2rem' : '3.6rem')};
-	padding-right: ${({ $type }) => ($type === 'second' ? '2rem' : '3.2rem')};
+	padding: 1rem 1.25rem 1rem 1.25rem;
+	padding-left: ${({ $type }) => ($type === 'first' ? '1.25rem' : '2.25rem')};
+	padding-right: ${({ $type }) => ($type === 'second' ? '1.25rem' : '2rem')};
 
 	display: grid;
 	grid-template-columns: auto 1fr auto;
 	grid-template-rows: auto auto;
 	grid-auto-flow: column;
-	grid-column-gap: 1.2rem;
-	row-gap: 0.2rem;
+	grid-column-gap: 0.75rem;
+	row-gap: 0.125rem;
 	align-items: center;
 
 	${({ $clickable }) =>
@@ -87,8 +87,8 @@ export const FieldContainer = styled.div<{
 		grid-row: span 2;
 
 		svg {
-			width: 1.8rem;
-			height: 1.8rem;
+			width: 1.125rem;
+			height: 1.125rem;
 
 			&.location-field-icon path {
 				fill: ${COLORS.GRAY.G2};
@@ -109,9 +109,9 @@ export const FieldContainer = styled.div<{
 	}
 
 	.chevron {
-		margin-top: 0.2rem;
-		width: 1.6rem;
-		height: 1.6rem;
+		margin-top: 0.125rem;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.dropdown-open {
@@ -130,45 +130,45 @@ export const FieldContainer = styled.div<{
 		overflow: hidden;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 		line-height: 1.2;
-		font-size: 1.7rem;
+		font-size: 1.0625rem;
 	}
 
 	${DropdownContainer} {
 		box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1),
 			0px 0px 1px 0px rgba(0, 0, 0, 0.1);
-		border-radius: 1rem;
-		top: calc(100% + 1.2rem);
+		border-radius: 0.625rem;
+		top: calc(100% + 0.75rem);
 		border: none;
-		padding: 1.2rem 0;
+		padding: 0.75rem 0;
 	}
 
 	@media (max-width: 768px) {
-		grid-column-gap: 0.8rem;
-		padding: 1.2rem;
-		border-radius: 0.6rem;
+		grid-column-gap: 0.5rem;
+		padding: 0.75rem;
+		border-radius: 0.375rem;
 		border: 1px solid ${COLORS.GRAY.G6};
 
-		min-height: 6.6rem;
+		min-height: 4.125rem;
 
 		${({ $showNoBorderOnMobile }) =>
 			$showNoBorderOnMobile &&
 			css`
-				min-height: 6.8rem;
+				min-height: 4.25rem;
 				border: none;
-				padding: 1.6rem;
+				padding: 1rem;
 			`};
 
 		.field-value {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			font-size: 1.5rem;
+			font-size: 0.9375rem;
 			line-height: 1.2;
 		}
 
 		.chevron {
 			rotate: -90deg;
-			width: 1.4rem;
-			height: 1.4rem;
-			margin-right: 0.8rem;
+			width: 0.875rem;
+			height: 0.875rem;
+			margin-right: 0.5rem;
 		}
 
 		.animate-chevron {
@@ -186,8 +186,8 @@ export const FieldContainer = styled.div<{
 		}
 
 		.field-icon svg {
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 `;
@@ -206,7 +206,7 @@ export const StyledLabel = styled.div<{
 			  `
 			: css`
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-					font-size: 1.7rem;
+					font-size: 1.0625rem;
 					grid-row: span 2;
 			  `};
 
@@ -219,7 +219,7 @@ export const StyledLabel = styled.div<{
 				: css`
 						color: ${COLORS.GRAY.G3};
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-						font-size: 1.5rem;
+						font-size: 0.9375rem;
 				  `};
 	} ;
 `;
@@ -227,18 +227,18 @@ export const StyledLabel = styled.div<{
 export const unavailableStyles = css`
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 
 	font-family: ${fonts.HALYARD.TEXT};
-	font-size: 1.2rem;
+	font-size: 0.75rem;
 	font-style: normal;
 	font-weight: 300;
-	line-height: 1.2rem; /* 100% */
+	line-height: 0.75rem; /* 100% */
 	color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 
 	svg {
-		width: 1.2rem;
-		height: 1.2rem;
+		width: 0.75rem;
+		height: 0.75rem;
 	}
 	svg path {
 		fill: none !important;
@@ -250,23 +250,23 @@ export const DropdownListItem = styled.div<{
 	$isUnavailable?: boolean;
 }>`
 	&:not(:last-child) {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 
 	display: grid;
 	grid-template-columns: auto 1fr;
 	grid-template-rows: auto auto;
-	grid-column-gap: 0.8rem;
-	grid-row-gap: 0.4rem;
+	grid-column-gap: 0.5rem;
+	grid-row-gap: 0.25rem;
 	align-items: center;
 
-	padding: 0.8rem 1.6rem;
+	padding: 0.5rem 1rem;
 
 	.option-icon {
 		grid-row: span 2;
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 
-		padding: 0.8rem;
+		padding: 0.5rem;
 		background-color: ${({ $isSelected, $isUnavailable }) =>
 			$isSelected && !$isUnavailable
 				? COLORS.BACKGROUND.FLOATING_PURPS
@@ -279,32 +279,32 @@ export const DropdownListItem = styled.div<{
 		path {
 			fill: ${COLORS.GRAY.G4};
 		}
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 1.5rem;
+		height: 1.5rem;
 	}
 
 	.title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-		font-size: 1.7rem;
+		font-size: 1.0625rem;
 		color: ${({ $isSelected }) =>
 			$isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
 	}
 
 	.subtext .price {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 		color: ${COLORS.GRAY.G3};
 	}
 
 	.subtext {
 		font-family: ${fonts.HALYARD.TEXT};
 		color: ${COLORS.GRAY.G4A};
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		font-weight: 400;
-		line-height: 1.2rem; /* 120% */
+		line-height: 0.75rem; /* 120% */
 		display: flex;
 		align-items: baseline;
-		gap: 0.4rem;
+		gap: 0.25rem;
 	}
 
 	&:hover {
@@ -382,18 +382,18 @@ export const DropdownListItem = styled.div<{
 
 	@media (max-width: 768px) {
 		grid-template-columns: auto 1fr auto;
-		grid-row-gap: 0.2rem;
+		grid-row-gap: 0.125rem;
 		grid-auto-flow: column;
 
 		border-bottom: 1px solid ${COLORS.GRAY.G6};
-		padding: 2rem 0;
+		padding: 1.25rem 0;
 
 		margin-bottom: 0 !important;
 
 		.radio {
 			grid-row: span 2;
-			width: 2rem;
-			height: 2rem;
+			width: 1.25rem;
+			height: 1.25rem;
 
 			&.disabled circle {
 				fill: ${COLORS.GRAY.G7};
@@ -425,8 +425,8 @@ export const DropdownListItem = styled.div<{
 
 		.option-icon {
 			svg {
-				width: 2.2rem;
-				height: 2.2rem;
+				width: 1.375rem;
+				height: 1.375rem;
 			}
 
 			${({ $isSelected, $isUnavailable }) =>

@@ -15,15 +15,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const DownloadSectionContainer = styled.div`
 	color: ${colors.GREY_DS.G2};
-	margin: 0 2.4rem 4.8rem;
+	margin: 0 1.5rem 3rem;
 	background-color: ${colors.GREY.FLOATING};
-	border-radius: 1.2rem;
-	padding: 3.2rem 1.6rem 0;
-	min-height: 43.6rem;
+	border-radius: 0.75rem;
+	padding: 2rem 1rem 0;
+	min-height: 27.25rem;
 	overflow: hidden;
 
 	.download-app-title {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 
 		h2 {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -31,7 +31,7 @@ const DownloadSectionContainer = styled.div`
 	}
 
 	.download-app-subtitle {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
@@ -42,16 +42,16 @@ const DownloadSectionContainer = styled.div`
 		display: flex;
 
 		img {
-			height: 4rem;
+			height: 2.5rem;
 		}
 
 		.playstore-link {
-			margin-left: 1.6rem;
+			margin-left: 1rem;
 		}
 	}
 
 	.download-section-iphone-wrapper {
-		margin-top: 2rem;
+		margin-top: 1.25rem;
 	}
 
 	.on-visible picture > img {

@@ -213,7 +213,7 @@ export const VoucherCallout = styled.div`
 		font-size: 14px;
 		font-weight: 300;
 		line-height: 22px;
-		letter-spacing: 0em;
+		letter-spacing: 0rem;
 		text-align: left;
 	}
 
@@ -303,20 +303,20 @@ export const MachineTranslatedContentCallout = styled.div`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	padding: 1.2rem 0.8rem;
+	padding: 0.75rem 0.5rem;
 	border-radius: 8px;
 	background: ${colors.GREY.F8};
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	.icon-container {
-		height: 2.4rem;
-		width: 2.4rem;
+		height: 1.5rem;
+		width: 1.5rem;
 	}
 
 	.text-container {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		gap: 0.125rem;
 
 		.text {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -332,13 +332,13 @@ export const MachineTranslatedContentCallout = styled.div`
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 768px), print {
-		padding: 1.2rem;
-		gap: 1.2rem;
+		padding: 0.75rem;
+		gap: 0.75rem;
 
 		.text-container {
 			flex-direction: row;
 			flex-wrap: wrap;
-			gap: 0.4rem;
+			gap: 0.25rem;
 
 			.text {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -419,14 +419,14 @@ export const PageIndicator = styled.div`
 	flex-direction: row;
 	justify-content: center;
 	align-items: center;
-	padding: 0.8rem 1.2rem;
-	gap: 0.8rem;
+	padding: 0.5rem 0.75rem;
+	gap: 0.5rem;
 	width: fit-content;
-	height: 3.6rem;
+	height: 2.25rem;
 	background: ${colors.FADED_GREEN};
-	border: 0.1rem solid ${colors.OKAY_GREEN};
-	border-radius: 0.4rem;
-	margin: 2.4rem 0 3.2rem 0;
+	border: 0.0625rem solid ${colors.OKAY_GREEN};
+	border-radius: 0.25rem;
+	margin: 1.5rem 0 2rem 0;
 
 	.page-count {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -434,7 +434,7 @@ export const PageIndicator = styled.div`
 	}
 
 	@media only screen and (max-width: 640px), print {
-		margin: 1.6rem 0 2.4rem 0;
+		margin: 1rem 0 1.5rem 0;
 
 		.page-count {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -445,13 +445,13 @@ export const PageIndicator = styled.div`
 export const VoucherHelpSection = styled.div`
 	h3 {
 		color: ${colors.GREY_DS.G2};
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 
 	.help-section-paragraph {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
-		margin-bottom: 0.2rem;
+		margin-bottom: 0.125rem;
 	}
 
 	.help-page-link a {
@@ -459,7 +459,7 @@ export const VoucherHelpSection = styled.div`
 	}
 
 	.help-page-link {
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 
 	/* for desktop & prints */
@@ -479,8 +479,8 @@ export const VoucherHelpSection = styled.div`
 
 export const PageBreakHR = styled.div`
 	width: 100vw;
-	margin: 6.4rem 0 1.6rem 0;
-	border-top: 0.1rem solid ${colors.GREY_DS.G5};
+	margin: 4rem 0 1rem 0;
+	border-top: 0.0625rem solid ${colors.GREY_DS.G5};
 
 	@media print {
 		display: none;

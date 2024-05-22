@@ -8,13 +8,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const DateStripWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
-	margin-top: 2rem;
+	gap: 1.25rem;
+	margin-top: 1.25rem;
 `;
 
 export const DateStripContainer = styled.div`
 	display: flex;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	align-items: center;
 	width: 100%;
 	overflow-x: scroll;
@@ -28,7 +28,7 @@ export const DateStripContainer = styled.div`
 export const Heading = styled.h4`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 	color: ${colors.GREY[44]};
-	padding-left: 1.6rem;
+	padding-left: 1rem;
 `;
 
 const scaleDown = keyframes`
@@ -62,27 +62,27 @@ export const DateItem = styled.span<{
 	$isLastChild?: boolean;
 	$addLeftMargin?: boolean;
 }>`
-	padding: 0.8rem 1.6rem;
-	border-radius: 10rem;
+	padding: 0.5rem 1rem;
+	border-radius: 6.25rem;
 	display: flex;
 	flex-shrink: 0;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 	svg {
 		margin-bottom: 1px;
 	}
 	${animationStyles}
-	${({ $isLastChild }) => $isLastChild && 'margin-right: 1.6rem;'}
+	${({ $isLastChild }) => $isLastChild && 'margin-right: 1rem;'}
 	${({ $isActive, $isAvailable }) =>
 		$isActive
 			? `background: ${colors.PURPS_LEVEL[10]};
 			   color: ${colors.PURPS_DARK};
-			   border: 0.1rem solid ${colors.PURPS_DARK};
+               border: 0.0625rem solid ${colors.PURPS_DARK};
 			   ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}`
 			: `
-			   border: 0.1rem solid ${colors.GREY.E2};
+               border: 0.0625rem solid ${colors.GREY.E2};
 			   color: ${$isAvailable ? colors.GREY[44] : colors.GREY_DS.G4};
 			   background: ${$isAvailable ? colors.WHITE : colors.GREY.G8};
 			   ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}`};
-	${({ $addLeftMargin }) => $addLeftMargin && 'margin-left: 1.6rem;'}
+	${({ $addLeftMargin }) => $addLeftMargin && 'margin-left: 1rem;'}
 `;

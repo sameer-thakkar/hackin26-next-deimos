@@ -12,7 +12,7 @@ const BlurEffectStyle = css`
 	top: 0;
 	bottom: 0;
 	height: 100%;
-	width: 10rem;
+	width: 6.25rem;
 	content: '';
 	background: linear-gradient(
 		270deg,

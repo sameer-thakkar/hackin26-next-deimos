@@ -15,8 +15,8 @@ export const TimePickerDropdownContainer = styled(DropdownContainer)`
 	padding: 0;
 
 	.scroll-wrap {
-		max-height: 19rem;
-		padding: 1rem 0;
+		max-height: 11.875rem;
+		padding: 0.625rem 0;
 
 		overflow-y: auto;
 
@@ -24,26 +24,26 @@ export const TimePickerDropdownContainer = styled(DropdownContainer)`
 			background-color: ${COLORS.GRAY.G6};
 		}
 		::-webkit-scrollbar {
-			width: 1.2rem;
+			width: 0.75rem;
 		}
 		::-webkit-scrollbar-thumb {
 			background-color: ${COLORS.GRAY.G5};
-			border-radius: 0.3rem;
-			width: 0.8rem;
-			box-shadow: inset 0.25rem 0 0 ${COLORS.GRAY.G6},
-				inset -0.1rem 0 0 ${COLORS.GRAY.G6}; /* This effectively centers the thumb */
+			border-radius: 0.1875rem;
+			width: 0.5rem;
+			box-shadow: inset 0.1563rem 0 0 ${COLORS.GRAY.G6},
+				inset -0.0625rem 0 0 ${COLORS.GRAY.G6}; /* This effectively centers the thumb */
 		}
 	}
 `;
 
 export const TimeListItem = styled.div`
-	padding: 1rem 1rem 1rem 1.6rem;
+	padding: 0.625rem 0.625rem 0.625rem 1rem;
 	color: ${COLORS.GRAY.G2};
 	font-family: ${fonts.HALYARD.TEXT};
-	font-size: 1.5rem;
+	font-size: 0.9375rem;
 	font-style: normal;
 	font-weight: 500;
-	line-height: 2rem;
+	line-height: 1.25rem;
 
 	cursor: pointer;
 

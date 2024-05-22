@@ -15,23 +15,23 @@ const IconContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 4rem;
+	padding: 2.5rem;
 	background: ${colors.FADED_PALE};
-	border-radius: 2rem 2rem 0 0;
+	border-radius: 1.25rem 1.25rem 0 0;
 
 	.cashback-lottie {
-		height: 12rem;
-		width: 12rem;
+		height: 7.5rem;
+		width: 7.5rem;
 	}
 `;
 
 const CashbackCopy = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 `;
 
 const StyledTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 `;
 
 const StyledText = styled.p`
@@ -39,12 +39,12 @@ const StyledText = styled.p`
 `;
 
 const CustomNotch = styled.div`
-	height: 0.4rem;
-	width: 4.2rem;
+	height: 0.25rem;
+	width: 2.625rem;
 	position: absolute;
 	left: 50%;
-	top: 0.6rem;
-	border-radius: 1.2rem;
+	top: 0.375rem;
+	border-radius: 0.75rem;
 	background: ${colors.JOY_MUSTARD_LIGHT_2};
 	transform: translateX(-50%);
 `;

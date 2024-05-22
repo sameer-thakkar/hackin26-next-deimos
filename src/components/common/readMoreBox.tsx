@@ -19,11 +19,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 const MoreInclusionsSection = styled.div`
 	display: flex;
 	align-items: center;
-	margin-left: 2em;
+	margin-left: 1.25rem;
 	.more-inclusions-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		margin-right: 0.2857142857em;
+		margin-right: 0.1786rem;
 		&:hover {
 			text-decoration: none !important;
 		}

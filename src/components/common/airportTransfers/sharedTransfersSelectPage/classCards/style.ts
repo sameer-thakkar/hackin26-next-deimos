@@ -12,7 +12,7 @@ export const ClassCardsContainer = styled.div`
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	grid-template-rows: auto auto 1fr;
-	grid-column-gap: 2.4rem;
+	grid-column-gap: 1.5rem;
 
 	& > div:only-child {
 		grid-column: 1 / -1;
@@ -22,14 +22,14 @@ export const ClassCardsContainer = styled.div`
 		overflow-x: auto;
 		overflow-y: hidden;
 
-		column-gap: 1.6rem;
-		padding: 0 1.6rem 0 1.6rem;
+		column-gap: 1rem;
+		padding: 0 1rem 0 1rem;
 
-		margin: 0 -1.6rem;
+		margin: 0 -1rem;
 
 		scroll-snap-type: x mandatory;
 		overscroll-behavior-x: auto;
-		scroll-padding-left: 1.6rem;
+		scroll-padding-left: 1rem;
 
 		-webkit-overflow-scrolling: touch;
 
@@ -57,10 +57,10 @@ export const StyledContainer = styled.div<{
 	grid-row: span 3;
 	display: grid;
 	grid-template-rows: subgrid;
-	gap: 1.6rem;
-	padding: 1.6rem;
+	gap: 1rem;
+	padding: 1rem;
 
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	border: 1px solid
 		${({ $selected }) =>
 			$selected ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G6};
@@ -80,8 +80,8 @@ export const StyledContainer = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		gap: 1.2rem;
-		border-radius: 1rem;
+		gap: 0.75rem;
+		border-radius: 0.625rem;
 
 		.separator {
 			margin-bottom: 0;
@@ -100,16 +100,16 @@ export const Header = styled.div<{
 	grid-template-columns: ${({ $isFullWidth }) =>
 		$isFullWidth ? 'auto 1fr auto' : '1fr auto'};
 
-	grid-column-gap: 1.2rem;
-	grid-row-gap: ${({ $isFullWidth }) => ($isFullWidth ? '0' : '2.4rem')};
+	grid-column-gap: 0.75rem;
+	grid-row-gap: ${({ $isFullWidth }) => ($isFullWidth ? '0' : '1.5rem')};
 
-	${({ $isFullWidth }) => $isFullWidth && 'margin-bottom: -0.4rem;'};
+	${({ $isFullWidth }) => $isFullWidth && 'margin-bottom: -0.25rem;'};
 
 	.unavailable {
 		${unavailableStyles};
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3} !important;
 		svg {
-			margin-top: 0.25rem;
+			margin-top: 0.1563rem;
 		}
 	}
 
@@ -124,36 +124,36 @@ export const Header = styled.div<{
 			color: ${({ $isUnavailable }) =>
 				$isUnavailable ? COLORS.GRAY.G4 : COLORS.GRAY.G2};
 			font-family: ${fonts.HALYARD.TEXT};
-			font-size: 1.8rem;
+			font-size: 1.125rem;
 			font-style: normal;
 			font-weight: 500;
-			line-height: 2rem; /* 111.111% */
+			line-height: 1.25rem; /* 111.111% */
 		}
 
 		.unavailable {
 			${unavailableStyles};
-			margin-top: 0.5rem;
+			margin-top: 0.3125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			color: ${COLORS.GRAY.G3};
 			display: flex;
 			align-items: center;
 			color: ${COLORS.TEXT.PEACHY_ORANGE_3} !important;
 			svg {
-				margin-top: 0.25rem;
+				margin-top: 0.1563rem;
 			}
 		}
 	}
 
 	.radio {
 		order: ${({ $isFullWidth }) => ($isFullWidth ? 0 : 1)};
-		margin-top: 0.2rem;
-		width: 1.8rem;
-		height: 1.8rem;
+		margin-top: 0.125rem;
+		width: 1.125rem;
+		height: 1.125rem;
 	}
 
 	svg {
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 
 		overflow: visible;
 
@@ -168,7 +168,7 @@ export const Header = styled.div<{
 			$isFullWidth ? 'initial' : 'flex-end'};
 		align-items: ${({ $isFullWidth }) =>
 			$isFullWidth ? 'start' : 'flex-start'};
-		gap: ${({ $isFullWidth }) => ($isFullWidth ? '0.6rem' : '0.2rem')};
+		gap: ${({ $isFullWidth }) => ($isFullWidth ? '0.375rem' : '0.125rem')};
 
 		& > div {
 			margin-right: 0;
@@ -176,7 +176,7 @@ export const Header = styled.div<{
 				$isFullWidth &&
 				css`
 					display: flex;
-					gap: 0.6rem;
+					gap: 0.375rem;
 				`};
 		}
 
@@ -184,21 +184,21 @@ export const Header = styled.div<{
 			color: ${({ $isUnavailable }) =>
 				$isUnavailable ? COLORS.GRAY.G4 : COLORS.GRAY.G2};
 			font-family: ${fonts.HALYARD.TEXT};
-			font-size: 1.7rem;
+			font-size: 1.0625rem;
 			font-weight: 500;
 		}
 
 		.tour-scratch-price {
 			color: ${COLORS.GRAY.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 		}
 	}
 
 	@media (max-width: 768px) {
 		grid-auto-flow: column;
 		grid-template-columns: 1fr auto;
-		grid-row-gap: 2rem;
+		grid-row-gap: 1.25rem;
 
 		margin-bottom: 0;
 
@@ -208,24 +208,24 @@ export const Header = styled.div<{
 
 		.radio {
 			order: 1;
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 
 		.pricing {
 			flex-direction: column;
 			justify-content: flex-end;
 			align-items: flex-start;
-			gap: 0.2rem;
+			gap: 0.125rem;
 
 			.tour-price {
-				font-size: 1.5rem;
-				line-height: 2rem;
+				font-size: 0.9375rem;
+				line-height: 1.25rem;
 			}
 		}
 
 		.ticket-description .title {
-			font-size: 1.6rem;
+			font-size: 1rem;
 		}
 	}
 `;
@@ -238,11 +238,11 @@ export const VariantInfo = styled.div<{
 	ul {
 		display: ${({ $isFullWidth }) => ($isFullWidth ? 'flex' : 'grid')};
 		flex-wrap: wrap;
-		gap: 1rem;
-		column-gap: 3rem;
+		gap: 0.625rem;
+		column-gap: 1.875rem;
 		list-style: initial;
 
-		margin-left: ${({ $isFullWidth }) => ($isFullWidth ? '2rem' : '0')};
+		margin-left: ${({ $isFullWidth }) => ($isFullWidth ? '1.25rem' : '0')};
 
 		li {
 			list-style-position: ${({ $isFullWidth }) =>
@@ -253,7 +253,7 @@ export const VariantInfo = styled.div<{
 			line-height: normal;
 
 			&::marker {
-				margin-top: 0.5rem;
+				margin-top: 0.3125rem;
 			}
 		}
 	}
@@ -261,16 +261,16 @@ export const VariantInfo = styled.div<{
 	@media (max-width: 768px) {
 		ul {
 			margin-left: ${({ $isFullWidth }) =>
-				$isFullWidth ? '1.5rem' : '0'};
-			gap: 0.8rem;
+				$isFullWidth ? '0.9375rem' : '0'};
+			gap: 0.5rem;
 			display: grid;
 			li {
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-				font-size: 1.4rem;
+				font-size: 0.875rem;
 				${({ $isFullWidth }) =>
 					!$isFullWidth &&
-					`text-indent: -1.6rem;
-				padding-left: 1.6rem;`};
+					`text-indent: -1rem;
+                padding-left: 1rem;`};
 			}
 		}
 	}

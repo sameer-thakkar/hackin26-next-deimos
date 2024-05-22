@@ -31,12 +31,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Styled Components */
 const CollectionContainerWrapper = styled.div`
 	display: flex;
-	margin: 1.2em 0.8em;
+	margin: 0.75rem 0.5rem;
 	position: relative;
 
 	&.collection-card {
 		font-size: 10px;
-		line-height: 1em;
+		line-height: 0.625rem;
 	}
 `;
 const CollectionCardContainer = styled.div`
@@ -45,24 +45,24 @@ const CollectionCardContainer = styled.div`
 `;
 
 const ImageContainer = styled.div`
-	width: 15.6em;
-	height: 20.8em;
-	border-radius: 0.4em;
+	width: 9.75rem;
+	height: 13rem;
+	border-radius: 0.25rem;
 
 	img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: 0.4em;
+		border-radius: 0.25rem;
 	}
 `;
 
 const CollectionIndex = styled.div`
 	position: absolute;
-	top: 0.8rem;
-	left: 0.8rem;
-	width: 2.4rem;
-	height: 2.4rem;
+	top: 0.5rem;
+	left: 0.5rem;
+	width: 1.5rem;
+	height: 1.5rem;
 	color: ${colors.GREY_DS.G2};
 	background: ${colors.GREY_DS.G8};
 	border: 1px solid ${colors.GREY_DS.G5};
@@ -74,8 +74,8 @@ const CollectionIndex = styled.div`
 `;
 
 const CollectionName = styled.div`
-	margin-top: 0.8em;
-	width: 15.6em;
+	margin-top: 0.5rem;
+	width: 9.75rem;
 
 	.collection-name {
 		color: ${colors.GREY['44']};
@@ -88,7 +88,7 @@ const CollectionName = styled.div`
 `;
 
 const CollectionPrice = styled.div`
-	margin: 0.4em 0;
+	margin: 0.25rem 0;
 
 	.collection-price {
 		color: ${colors.GREY['66']};

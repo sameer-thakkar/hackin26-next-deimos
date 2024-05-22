@@ -10,7 +10,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const SearchUnitContainer = styled.div<{
 	$isAnyPopupOpenOnMweb?: boolean;
 }>`
-	margin-top: -1rem;
+	margin-top: -0.625rem;
 	position: relative;
 
 	z-index: 1;
@@ -25,27 +25,27 @@ export const FlexContainer = styled.div`
 `;
 
 export const OneTripTypeText = styled.h4`
-	margin-top: 0.5rem;
-	margin-bottom: 1.2rem;
+	margin-top: 0.3125rem;
+	margin-bottom: 0.75rem;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 	color: ${COLORS.GRAY.G2};
 
 	@media (max-width: 768px) {
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 `;
 
 export const TabButton = styled.button<{ $selected: boolean }>`
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 	background: ${({ $selected }) => ($selected ? 'white' : COLORS.GRAY.G8)};
-	padding: 1.2rem 2rem 2.4rem 2rem;
+	padding: 0.75rem 1.25rem 1.5rem 1.25rem;
 	z-index: ${({ $selected }) => ($selected ? 1 : 0)};
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	font-size: 1.5rem;
+	font-size: 0.9375rem;
 	color: ${({ $selected }) =>
 		$selected ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G3};
 
@@ -69,20 +69,21 @@ export const TabButton = styled.button<{ $selected: boolean }>`
 	&:first-child {
 		${({ $selected }) =>
 			!$selected &&
-			`padding-right: 2.6rem; border-top-right-radius: 0px`};
+			`padding-right: 1.625rem; border-top-right-radius: 0px`};
 	}
 
 	&:last-child {
 		transform: translateY(10px) translateX(-10px);
 		z-index: ${({ $selected }) => ($selected ? 2 : 0)};
 		${({ $selected }) =>
-			!$selected && `padding-left: 2.6rem; border-top-left-radius: 0px`};
+			!$selected &&
+			`padding-left: 1.625rem; border-top-left-radius: 0px`};
 	}
 
 	svg {
-		width: 1.2rem;
-		height: 1.2rem;
-		margin-top: 0.2rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-top: 0.125rem;
 
 		path {
 			stroke: ${({ $selected }) =>
@@ -146,7 +147,7 @@ export const TabButton = styled.button<{ $selected: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		padding: 1.2rem 1.6rem 2rem 1.6rem;
+		padding: 0.75rem 1rem 1.25rem 1rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
 `;
@@ -155,7 +156,7 @@ export const InputsWrapper = styled.div<{
 	$areTabButtonsHidden?: boolean;
 }>`
 	position: relative;
-	padding: 2rem;
+	padding: 1.25rem;
 	background-color: white;
 	width: 100%;
 	border: 1px solid ${COLORS.GRAY.G6};
@@ -163,21 +164,21 @@ export const InputsWrapper = styled.div<{
 
 	.separator {
 		order: 1;
-		width: 0.1rem;
+		width: 0.0625rem;
 		height: 100%;
 		background-color: ${COLORS.GRAY.G6};
 
 		.one-direction-icon {
 			position: absolute;
-			top: calc(50% - 1.5rem);
-			left: calc(50% - 1.6rem);
+			top: calc(50% - 0.9375rem);
+			left: calc(50% - 1rem);
 
-			height: 3.2rem;
-			width: 3.2rem;
+			height: 2rem;
+			width: 2rem;
 		}
 
 		${SwapButton} {
-			border-radius: 2rem;
+			border-radius: 1.25rem;
 
 			&:hover {
 				box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
@@ -200,30 +201,30 @@ export const InputsWrapper = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		padding: 1.6rem;
+		padding: 1rem;
 
 		.separator {
 			position: absolute;
 			width: 0;
-			right: 1.6rem;
-			top: -0.25rem;
+			right: 1rem;
+			top: -0.1563rem;
 			z-index: 2;
 
 			svg {
-				width: 3.6rem;
-				height: 3.6rem;
+				width: 2.25rem;
+				height: 2.25rem;
 			}
 
 			.one-direction-icon {
 				transform: rotate(90deg);
-				left: -4.4rem;
+				left: -2.75rem;
 			}
 
 			${SwapButton} {
 				&:hover {
 					box-shadow: none;
 				}
-				right: 1.6rem;
+				right: 1rem;
 			}
 		}
 
@@ -234,11 +235,11 @@ export const InputsWrapper = styled.div<{
 				.separator {
 					position: static;
 					height: 1px;
-					width: calc(100% - 8rem);
-					margin: 0 1.6rem;
+					width: calc(100% - 5rem);
+					margin: 0 1rem;
 
 					button {
-						top: calc(50% - 1.8rem);
+						top: calc(50% - 1.125rem);
 					}
 				}
 
@@ -260,7 +261,7 @@ export const BorderedContainer = styled.div`
 	@media (max-width: 768px) {
 		grid-template-columns: 1fr;
 		grid-template-rows: 1fr 1fr;
-		row-gap: 1.6rem;
+		row-gap: 1rem;
 
 		border: none;
 	}

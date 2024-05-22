@@ -53,7 +53,7 @@ export function SearchSummary() {
 }
 
 export const SearchResultSummaryContainer = styled.div`
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	grid-column: span 2;
 
@@ -61,13 +61,13 @@ export const SearchResultSummaryContainer = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_BOOSTER)}
 		color: ${COLORS.GRAY.G4};
 		text-transform: uppercase;
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.375rem;
 	}
 
 	.route {
 		display: flex;
 		align-items: center;
-		gap: 1.2rem;
+		gap: 0.75rem;
 
 		span:not(.date) {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
@@ -80,6 +80,6 @@ export const SearchResultSummaryContainer = styled.div`
 	}
 
 	svg {
-		width: 2rem;
+		width: 1.25rem;
 	}
 `;

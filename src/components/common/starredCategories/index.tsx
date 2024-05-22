@@ -49,6 +49,7 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 									<CategorySubCategoryIcon
 										isActive={false}
 										isCategory={isCategory}
+										isStarred={true}
 										name={subCategoryText!}
 										svgUrl={svgUrl}
 										className='subCategoryIcon'

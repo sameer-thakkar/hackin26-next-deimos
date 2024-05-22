@@ -10,15 +10,15 @@ import ArrowButton from './arrowButton';
 
 const CardSliderWrapper = styled.div<{ isMobile: boolean; columnGap: number }>`
 	.prev-button {
-		left: -5.2rem;
+		left: -3.25rem;
 	}
 	.next-button {
-		right: -5.2rem;
+		right: -3.25rem;
 	}
 
 	.prev-button,
 	.next-button {
-		top: 7rem;
+		top: 4.375rem;
 
 		&.disabled {
 			display: flex;

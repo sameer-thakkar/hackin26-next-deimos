@@ -8,13 +8,13 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const UpsellWrapper = styled.div`
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 	min-height: 100vh;
-	margin-bottom: 9rem;
+	margin-bottom: 5.625rem;
 `;
 
 const UpsellHeadingContainer = styled.div`
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	.upsell-heading-para {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
@@ -105,7 +105,7 @@ const UpsellHeadingTop = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 0.2rem;
+	margin-bottom: 0.125rem;
 
 	.upsell-book-together-title {
 		color: ${colors.GREY[44]};
@@ -125,9 +125,9 @@ const UpsellLottieContainer = styled.div``;
 const UpsellExperienceCardList = styled.div``;
 
 const UpsellProductCardStyled = styled.div<{ $isSelected: boolean }>`
-	border: 0.1rem solid ${colors.GREY.E2};
-	border-radius: 0.8rem;
-	margin-bottom: 2.4rem;
+	border: 0.0625rem solid ${colors.GREY.E2};
+	border-radius: 0.5rem;
+	margin-bottom: 1.5rem;
 	display: flex;
 	flex-direction: column;
 	cursor: 'pointer';
@@ -137,7 +137,7 @@ const UpsellProductCardStyled = styled.div<{ $isSelected: boolean }>`
 	${({ $isSelected }) =>
 		$isSelected &&
 		`
-    border: 0.1rem solid ${colors.PURPS};
+    border: 0.0625rem solid ${colors.PURPS};
   `}
 `;
 
@@ -148,14 +148,14 @@ const UpsellExperienceCardInner = styled.div`
 
 const UpsellCardImage = styled.div<{ $isSelected: boolean }>`
 	position: relative;
-	min-height: 15.5rem;
+	min-height: 9.6875rem;
 	min-width: 34%;
 	width: 34%;
 
 	.upsell-card-image {
 		object-fit: cover;
-		border-top-left-radius: 0.8rem;
-		border-bottom-left-radius: 0.8rem;
+		border-top-left-radius: 0.5rem;
+		border-bottom-left-radius: 0.5rem;
 		width: 100%;
 		height: 100%;
 
@@ -165,7 +165,7 @@ const UpsellCardImage = styled.div<{ $isSelected: boolean }>`
 `;
 
 const UpsellCardContent = styled.div`
-	margin: 0.9rem 3.2rem 0.9rem 1.2rem;
+	margin: 0.5625rem 2rem 0.5625rem 0.75rem;
 
 	.upsell-card-exp-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
@@ -182,7 +182,7 @@ const UpsellCardContent = styled.div`
 const UpsellCardRatingContainer = styled.div<{ $isExperienceCard: boolean }>`
 	display: flex;
 	align-items: center;
-	margin-bottom: 0.2rem;
+	margin-bottom: 0.125rem;
 
 	.upsell-card-avg-rating {
 		display: flex;
@@ -191,7 +191,7 @@ const UpsellCardRatingContainer = styled.div<{ $isExperienceCard: boolean }>`
 		h4 {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-			margin-left: 0.27rem;
+			margin-left: 0.1688rem;
 
 			${({ $isExperienceCard }) =>
 				$isExperienceCard &&
@@ -203,7 +203,7 @@ const UpsellCardRatingContainer = styled.div<{ $isExperienceCard: boolean }>`
 
 	.upsell-card-rating-ct {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 		color: ${colors.GREY[88]};
 
 		${({ $isExperienceCard }) =>
@@ -233,15 +233,15 @@ const UpsellCardPriceContainer = styled.div<{
 	${({ $isExperienceCard }) =>
 		$isExperienceCard &&
 		`
-    margin-top: 0.10rem;
-		
+    margin-top: 0.0625rem;
+        
   `}
 `;
 
 const UpsellCardFinalPrice = styled.div`
 	display: flex;
 	align-items: center;
-	margin-top: 0.4rem;
+	margin-top: 0.25rem;
 
 	h4 {
 		color: ${colors.GREY[44]};
@@ -260,17 +260,17 @@ const UpsellCardFinalPrice = styled.div`
 		background-image: linear-gradient(to right, #952bff, #ca81ff);
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 		color: ${colors.WHITE};
-		padding: 0 0.4rem 0.1rem;
+		padding: 0 0.25rem 0.0625rem;
 		display: flex;
 		align-items: center;
-		border-radius: 0.2rem;
-		margin-left: 0.4rem;
+		border-radius: 0.125rem;
+		margin-left: 0.25rem;
 		text-transform: uppercase;
 	}
 `;
 
 const UpsellCardMoreDetailsContainer = styled.div`
-	margin: 0.8rem 0;
+	margin: 0.5rem 0;
 	display: flex;
 	align-items: center;
 	flex-direction: row;
@@ -282,7 +282,7 @@ const UpsellCardMoreDetailsContainer = styled.div`
 	.upsell-more-details-text {
 		display: block;
 		align-items: center;
-		margin-right: 0.2rem;
+		margin-right: 0.125rem;
 		color: ${colors.PURPS_DARK};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}
@@ -290,12 +290,12 @@ const UpsellCardMoreDetailsContainer = styled.div`
 
 const UpsellCardSelectCircle = styled.div<{ $isSelected: boolean }>`
 	position: absolute;
-	right: 0.6rem;
-	top: 0.6rem;
-	width: 2rem;
-	height: 2rem;
+	right: 0.375rem;
+	top: 0.375rem;
+	width: 1.25rem;
+	height: 1.25rem;
 	border-radius: 50%;
-	border: 0.1rem solid ${colors.GREY.E2};
+	border: 0.0625rem solid ${colors.GREY.E2};
 	background: ${colors.WHITE};
 
 	${({ $isSelected }) =>
@@ -304,8 +304,8 @@ const UpsellCardSelectCircle = styled.div<{ $isSelected: boolean }>`
 
 	.upsell-card-select-inner {
 		background: ${colors.WHITE};
-		height: 0.8rem;
-		width: 0.8rem;
+		height: 0.5rem;
+		width: 0.5rem;
 		position: absolute;
 		top: 50%;
 		left: 50%;
@@ -315,18 +315,18 @@ const UpsellCardSelectCircle = styled.div<{ $isSelected: boolean }>`
 `;
 
 const CardBottomDrawerStyled = styled.div`
-	padding: 2rem 1.2rem 1.6rem;
+	padding: 1.25rem 0.75rem 1rem;
 	background: ${colors.GREY.F8};
 `;
 
 const CardSelectionSection = styled.div<{ $isSelectionDisabled: boolean }>`
 	background: ${colors.WHITE};
-	margin-bottom: 1.2rem;
-	padding: 1.2rem 1.8rem;
+	margin-bottom: 0.75rem;
+	padding: 0.75rem 1.125rem;
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
-	border-radius: 0.6rem;
+	border-radius: 0.375rem;
 	border: 1px solid var(--purps-level-10, #f3e9ff);
 	background: var(--brand-colors-white, #fff);
 
@@ -344,7 +344,7 @@ const CardSelectionSection = styled.div<{ $isSelectionDisabled: boolean }>`
 		flex: 1;
 
 		.drawer-text {
-			margin-left: 1rem;
+			margin-left: 0.625rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}
 	}
@@ -357,9 +357,9 @@ const UpsellBottomBarStyled = styled.div`
 	width: 100%;
 	background-color: #fff;
 	z-index: 1000;
-	border-top: 0.1rem solid ${colors.GREY.E2};
-	padding: 1.6rem 2.4rem 2rem;
-	box-shadow: 0rem -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+	border-top: 0.0625rem solid ${colors.GREY.E2};
+	padding: 1rem 1.5rem 1.25rem;
+	box-shadow: 0rem -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -383,10 +383,10 @@ const UpsellProceedCTA = styled.button<{
 }>`
 	background-color: ${colors.PURPS};
 	display: flex;
-	padding: 1.1rem 1.6rem 1.3rem;
-	border-radius: 0.8rem;
+	padding: 0.6875rem 1rem 0.8125rem;
+	border-radius: 0.5rem;
 	cursor: pointer;
-	box-shadow: 0rem 0.8rem 1.5rem 0rem rgba(128, 0, 255, 0.3);
+	box-shadow: 0rem 0.5rem 0.9375rem 0rem rgba(128, 0, 255, 0.3);
 	justify-content: center;
 
 	${({ $isSelectionComplete }) =>
@@ -420,7 +420,7 @@ const UpsellProductDrawer = styled.div`
 
 const UpsellProductDrawerImage = styled.div`
 	.upsell-prd-image {
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		object-fit: cover;
 		width: 100%;
 		height: 100%;
@@ -428,7 +428,7 @@ const UpsellProductDrawerImage = styled.div`
 `;
 
 const UpsellProductDrawerInfo = styled.div`
-	margin-top: 2.4rem;
+	margin-top: 1.5rem;
 
 	.upsell-prd-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -438,33 +438,33 @@ const UpsellProductDrawerInfo = styled.div`
 const UpsellProductDrawerPriceAndRating = styled.div`
 	display: flex;
 	align-items: center;
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 `;
 
 const ReviewOverlayWrapper = styled.div`
-	padding: 0 2.4rem 2.4rem;
+	padding: 0 1.5rem 1.5rem;
 	z-index: 101;
 	background-color: white;
 `;
 
 const SkeletonWrapper = styled.div<{ $isMarginRequired?: boolean }>`
 	width: inherit;
-	${({ $isMarginRequired }) => $isMarginRequired && `margin: 0rem 2.4rem;`};
+	${({ $isMarginRequired }) => $isMarginRequired && `margin: 0rem 1.5rem;`};
 `;
 
 const SkeletonImage = styled.div<{ $gradientPresent?: boolean }>`
-	height: 20rem;
-	border-radius: 0.8rem;
+	height: 12.5rem;
+	border-radius: 0.5rem;
 	animation: skeleton-shine 1.8s linear infinite forwards;
 	background: #f9f7f7;
 	background: linear-gradient(to right, #e6e5e5 8%, #f9f7f7 38%, #e6e5e5 54%);
 
 	@keyframes skeleton-shine {
 		0% {
-			background-position: -46.8rem 0;
+			background-position: -29.25rem 0;
 		}
 		100% {
-			background-position: 46.8rem 0;
+			background-position: 29.25rem 0;
 		}
 	}
 `;
@@ -476,7 +476,7 @@ const SkeletonBox = styled.div<{
 	$margin?: string; //need to include px with the string
 	$gradientPresent?: boolean;
 }>`
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	width: ${({ $width }) => $width && `${$width}rem`};
 	height: ${({ $height }) => ($height ? `${$height}rem` : `100%`)};
 	${({ $flex }) => $flex && `flex: ${$flex};`};
@@ -487,29 +487,29 @@ const SkeletonBox = styled.div<{
 
 	@keyframes skeleton-shine {
 		0% {
-			background-position: -46.8rem 0;
+			background-position: -29.25rem 0;
 		}
 		100% {
-			background-position: 46.8rem 0;
+			background-position: 29.25rem 0;
 		}
 	}
 `;
 
 const FlexiTimeDetailsWrapper = styled.div`
 	background-color: ${colors.FADED_PALE};
-	padding: 0.8rem 1.2rem;
-	box-shadow: 0rem 0.1rem 0rem 0rem #e2e2e2;
+	padding: 0.5rem 0.75rem;
+	box-shadow: 0rem 0.0625rem 0rem 0rem #e2e2e2;
 `;
 
 const TourInfo = styled.div`
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	display: flex;
 	align-items: center;
 
 	svg {
-		width: 1.2rem;
-		height: 1.2rem;
-		margin-right: 0.8rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-right: 0.5rem;
 	}
 
 	.tour-info-text {
@@ -535,11 +535,11 @@ const BottomBarBreakupContainer = styled.div`
 	.upsell-break-scratch-price {
 		color: ${colors.GREY[88]};
 		text-decoration: line-through;
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 	}
 
 	.upsell-breakup-final-price {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		color: ${colors.GREY[44]};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		display: flex;
@@ -548,16 +548,16 @@ const BottomBarBreakupContainer = styled.div`
 		.upsell-breakup-chev-cont {
 			border-radius: 50%;
 			display: flex;
-			width: 2rem;
-			height: 2rem;
-			padding: 0.55rem;
+			width: 1.25rem;
+			height: 1.25rem;
+			padding: 0.3438rem;
 			align-items: flex-start;
 			background: ${colors.PURPS_LEVEL[10]};
 		}
 
 		h4 {
 			display: block;
-			margin-right: 0.8rem;
+			margin-right: 0.5rem;
 		}
 	}
 `;
@@ -568,14 +568,14 @@ const TimeDrawerWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-start;
-	row-gap: 1.2rem;
-	margin-bottom: 2.5rem;
+	row-gap: 0.75rem;
+	margin-bottom: 1.5625rem;
 `;
 
 const PaxDetails = styled.div`
 	display: flex;
 	justify-content: space-between;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 
 	&:last-child {
 		margin-bottom: 0;
@@ -596,12 +596,12 @@ const TourNumber = styled.div`
 	grid-area: tour-number;
 	border-radius: 50%;
 	background-color: ${colors.GREY['44']};
-	margin-right: 1.2rem;
+	margin-right: 0.75rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 2.4rem;
-	width: 2.4rem;
+	height: 1.5rem;
+	width: 1.5rem;
 
 	.tour-number-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
@@ -621,7 +621,7 @@ const TourName = styled.div`
 const TourBreakupSection = styled.div<{ $isLast: boolean }>`
 	display: flex;
 	flex-direction: column;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	${({ $isLast }) => $isLast && `margin-bottom: 0`};
 `;
@@ -629,7 +629,7 @@ const TourBreakupSection = styled.div<{ $isLast: boolean }>`
 const TourDetails = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding: 1.2rem 2rem;
+	padding: 0.75rem 1.25rem;
 	background-color: ${colors.GREY.F8};
 `;
 
@@ -638,12 +638,12 @@ const TourTitle = styled.div`
 	grid-template-areas: 'tour-number tour-name edit';
 	grid-template-columns: min-content auto min-content;
 	align-items: center;
-	padding-bottom: 0.6rem;
-	border-bottom: 0.1rem dashed ${colors.GREY.E2};
+	padding-bottom: 0.375rem;
+	border-bottom: 0.0625rem dashed ${colors.GREY.E2};
 `;
 
 const SlotDetails = styled.div`
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 
 	.slot-details {
 		color: ${colors.GREY['66']};
@@ -652,12 +652,12 @@ const SlotDetails = styled.div`
 `;
 
 const TourPaxBreakupSection = styled.div`
-	margin-top: 1.6rem;
-	padding: 0 2rem;
+	margin-top: 1rem;
+	padding: 0 1.25rem;
 `;
 
 const BookingPriceBreakupWrapper = styled.div`
-	padding: 0 2rem;
+	padding: 0 1.25rem;
 `;
 
 const BreakupLoaderWrapper = styled.div`
@@ -671,9 +671,9 @@ const SkeletonBottomBar = styled.div`
 	width: 100%;
 	background-color: #fff;
 	z-index: 1000;
-	border-top: 0.1rem solid ${colors.GREY.E2};
-	padding: 1.4rem 2.4rem;
-	box-shadow: 0rem -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+	border-top: 0.0625rem solid ${colors.GREY.E2};
+	padding: 0.875rem 1.5rem;
+	box-shadow: 0rem -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;

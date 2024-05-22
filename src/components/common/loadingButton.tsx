@@ -11,21 +11,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Styled Components */
 const LoadingButtonContainer = styled.a`
 	&.loader-button-container {
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		cursor: pointer;
 		border: 1px solid ${colors.GREY_DS.G2};
-		height: 4.8rem;
-		padding: 1.1rem 4rem 1.3rem;
-		margin: 4rem auto 0;
+		height: 3rem;
+		padding: 0.6875rem 2.5rem 0.8125rem;
+		margin: 2.5rem auto 0;
 		position: relative;
 	}
 
 	&.is-mobile-loading-button {
 		margin: 0 auto;
-		width: calc(100vw - 4.8rem);
+		width: calc(100vw - 3rem);
 	}
 
 	&.margin-adjust {
@@ -33,7 +33,7 @@ const LoadingButtonContainer = styled.a`
 	}
 
 	&.loading-state {
-		width: 11.5em;
+		width: 7.1875rem;
 	}
 
 	.button-text {
@@ -42,15 +42,15 @@ const LoadingButtonContainer = styled.a`
 	}
 
 	&.collection-grid-show-more {
-		margin-bottom: 3.2rem;
+		margin-bottom: 2rem;
 	}
 
 	.spinning-loader {
 		position: absolute;
 		left: 50%;
 		transform: translateX(-50%);
-		width: 2em;
-		height: 2em;
+		width: 1.25rem;
+		height: 1.25rem;
 		margin: auto;
 	}
 
@@ -61,7 +61,7 @@ const LoadingButtonContainer = styled.a`
 		width: 100%;
 		height: 100%;
 		border-radius: 100%;
-		border: 0.3em solid transparent;
+		border: 0.1875rem solid transparent;
 		border-top-color: ${colors.GREY['E2']};
 	}
 
@@ -71,7 +71,7 @@ const LoadingButtonContainer = styled.a`
 	}
 
 	.spinning-loader:after {
-		border: 0.3em solid ${colors.SLATE_BLACK};
+		border: 0.1875rem solid ${colors.SLATE_BLACK};
 	}
 
 	@keyframes spin {

@@ -45,7 +45,7 @@ const StyledPaymentMethodCard = styled.div<{
 	text-align: left;
 	svg {
 		height: 20px;
-		max-height: 2.5em;
+		max-height: 1.5625rem;
 		align-self: center;
 		display: inline;
 	}
@@ -54,10 +54,10 @@ const StyledPaymentMethodCard = styled.div<{
 		width: auto;
 		display: flex;
 		flex-direction: row;
-		padding-top: 4rem;
+		padding-top: 2.5rem;
 
 		.radio-button {
-			margin-right: 2rem;
+			margin-right: 1.25rem;
 			margin-top: 2px;
 		}
 		.text-content {
@@ -66,81 +66,81 @@ const StyledPaymentMethodCard = styled.div<{
 				isLastCard || isSelected
 					? ''
 					: `
-					padding-bottom: 3rem;
-					border-bottom: 1px solid ${colors.GREY_DS.G6};
+                    padding-bottom: 1.875rem;
+                    border-bottom: 1px solid ${colors.GREY_DS.G6};
 				`};
 
 			.display-name {
 				display: flex !important;
 				svg {
-					margin-left: 1rem;
+					margin-left: 0.625rem;
 				}
 			}
 			.subtext {
-				margin-top: 1rem;
+				margin-top: 0.625rem;
 			}
 		}
 	}
 
 	.custom-fields {
-		margin-left: 4rem;
+		margin-left: 2.5rem;
 		${({ isLastCard }) =>
 			isLastCard
 				? ''
 				: `
-					padding-bottom: 3rem;
-					border-bottom: 1px solid ${colors.GREY_DS.G6};
+                    padding-bottom: 1.875rem;
+                    border-bottom: 1px solid ${colors.GREY_DS.G6};
 				`};
 
 		.custom-field-wrapper {
 			width: 50%;
-			margin-top: 4rem;
+			margin-top: 2.5rem;
 		}
 	}
 
 	@media (max-width: 768px) {
-		scroll-margin: 14rem; // 5.6 (header) + 1.4 padding of floating selection detail strip + 7rem (height of floating selection detail strip)
+		scroll-margin: 8.75rem; // 5.6 (header) + 1.4 padding of floating selection detail strip + 4.375rem (height of floating selection detail strip)
 
 		.card-content {
-			padding-top: 3.2rem;
+			padding-top: 2rem;
 
 			.radio-button {
-				margin-right: 1.2rem;
+				margin-right: 0.75rem;
 			}
 			.text-content {
 				${({ isLastCard, isSelected }) =>
 					isLastCard || isSelected
 						? ''
 						: `
-					padding-bottom: 2.4rem;
-					border-bottom: 1px solid ${colors.GREY_DS.G6};
+                    padding-bottom: 1.5rem;
+                    border-bottom: 1px solid ${colors.GREY_DS.G6};
 				`};
 
 				.display-name {
 					svg {
-						margin-left: 0.8rem;
+						margin-left: 0.5rem;
 					}
 				}
 				.subtext {
-					margin-top: 0.8rem;
+					margin-top: 0.5rem;
 				}
 			}
 		}
 		.custom-fields {
-			margin-left: 3.2rem;
+			margin-left: 2rem;
 			${({ isLastCard }) =>
 				isLastCard
 					? ''
 					: `
-					padding-bottom: 2.4rem;
-					border-bottom: 1px solid ${colors.GREY_DS.G6};
+                    padding-bottom: 1.5rem;
+                    border-bottom: 1px solid ${colors.GREY_DS.G6};
 				`};
 			.custom-field-wrapper {
 				width: 100%;
-				margin-top: 2.4rem;
+				margin-top: 1.5rem;
 			}
 			.card-fields {
-				margin-top: -0.8rem;
+				margin-top: -0.5rem;
 			}
 		}
 	}
@@ -149,27 +149,27 @@ const StyledPaymentMethodCard = styled.div<{
 const StyledPaymentMethodsCardsWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: 0.375rem;
+	margin-top: 0.2344rem;
 
 	@media (max-width: 768px) {
-		margin-top: 0.3rem;
+		margin-top: 0.1875rem;
 	}
 `;
 
 const StyledPaymentMethodsWrapper = styled.div`
-	margin-top: 8rem;
+	margin-top: 5rem;
 
 	.number-of-methods {
-		margin-top: 0.5rem;
+		margin-top: 0.3125rem;
 		font-weight: 300;
-		line-height: 2rem;
+		line-height: 1.25rem;
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 3.2rem;
+		margin-top: 2rem;
 
 		.number-of-methods {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 		}
 	}
 `;

@@ -18,25 +18,25 @@ const RatingWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	width: fit-content;
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 	cursor: ${props =>
 		(props as any).hasReviewsSection ? 'pointer' : 'default'};
 
 	svg {
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 `;
 
 const RatingValue = styled.div`
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
 const ReviewLink = styled.div<{ $isShowingRatingsCount?: boolean }>`
 	margin-left: ${({ $isShowingRatingsCount }) =>
-		$isShowingRatingsCount ? '0.8rem' : '0'};
+		$isShowingRatingsCount ? '0.5rem' : '0'};
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	.rating-link {
 		color: ${({ $isShowingRatingsCount }) =>

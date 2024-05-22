@@ -322,8 +322,8 @@ const TravelerMedia = ({
 						}}
 						// @ts-expect-error TS(2769): No overload matches this call.
 						dimensionsStyle={{
-							marginTop: '10rem',
-							marginBottom: '10rem',
+							marginTop: '6.25rem',
+							marginBottom: '6.25rem',
 						}}
 					>
 						<ModalStoryContainer>

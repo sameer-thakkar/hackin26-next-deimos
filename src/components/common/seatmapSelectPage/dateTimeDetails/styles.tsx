@@ -12,7 +12,7 @@ export const DateTimeWrapper = styled.div<{
 	display: flex;
 	align-items: center;
 	svg {
-		margin-right: 0.6rem;
+		margin-right: 0.375rem;
 	}
 	${({ openDateTimeDrawerOnClick }) =>
 		getFontDetailsByLabel(
@@ -23,9 +23,9 @@ export const DateTimeWrapper = styled.div<{
 	color: ${({ openDateTimeDrawerOnClick }) =>
 		openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
 	.date-time-separator {
-		width: 0.3rem;
-		height: 0.3rem;
-		margin: 0 0.6rem;
+		width: 0.1875rem;
+		height: 0.1875rem;
+		margin: 0 0.375rem;
 		border-radius: 50%;
 		background-color: ${({ openDateTimeDrawerOnClick }) =>
 			openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
@@ -34,7 +34,7 @@ export const DateTimeWrapper = styled.div<{
 		display: flex;
 		align-items: center;
 		svg {
-			margin-left: 0.4rem;
+			margin-left: 0.25rem;
 		}
 	}
 `;

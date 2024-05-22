@@ -28,14 +28,14 @@ import CityCard from './cityCardV2';
 
 const CitiesCardListWrapper = styled.div`
 	.arrow-button-wrapper {
-		top: 10.8rem;
+		top: 6.75rem;
 	}
 `;
 
 const AllCardsContainer = styled.div`
 	display: flex;
 	flex-wrap: wrap;
-	width: 125em;
+	width: 78.125rem;
 `;
 
 type CityCardListElementsProps = {

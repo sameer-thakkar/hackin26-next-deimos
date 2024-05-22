@@ -21,7 +21,7 @@ const StyledContainer = styled.div`
 	height: 744px;
 	background-color: #130d1a;
 	overflow: hidden;
-	padding: 3.2rem 0;
+	padding: 2rem 0;
 `;
 
 const StyledReviewsGrid = styled.section`
@@ -34,7 +34,7 @@ const Slider = styled.div`
 	display: flex;
 	overflow-x: scroll;
 	flex-wrap: nowrap;
-	padding-left: 2.4rem;
+	padding-left: 1.5rem;
 
 	width: 100%;
 	height: auto;
@@ -59,15 +59,15 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 	z-index: 0;
 
 	background: ${({ $color }) => `
-		radial-gradient(
-			20rem 20rem at 27% 27%,
-			${$color} 0%,
+        radial-gradient(
+            12.5rem 12.5rem at 27% 27%,
+            ${$color} 0%,
 			${$color} 50%,
-			rgba(255, 255, 255, 0) 50%
-		),
-		radial-gradient(
-			24rem 24rem at 80% 90%,
-			${$color} 0%,
+            rgba(255, 255, 255, 0) 50%
+        ),
+        radial-gradient(
+            15rem 15rem at 80% 90%,
+            ${$color} 0%,
 			${$color} 50%,
 			rgba(255, 255, 255, 0) 50%
 		)`};
@@ -75,8 +75,8 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 const StyledHeadingContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
-	padding: 0 2.4rem;
-	margin-bottom: 3.2rem;
+	padding: 0 1.5rem;
+	margin-bottom: 2rem;
 
 	h1 {
 		color: ${colors.WHITE};
@@ -85,8 +85,8 @@ const StyledHeadingContainer = styled.div`
 `;
 const LottieContainer = styled.div`
 	display: inline-block;
-	margin-left: 1rem;
-	max-width: 3.6rem;
+	margin-left: 0.625rem;
+	max-width: 2.25rem;
 `;
 
 const ReviewsSection = ({ onScrollIntoView }: any) => {

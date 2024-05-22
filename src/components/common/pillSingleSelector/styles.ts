@@ -8,7 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const Container = styled.div<{ $isSelected?: boolean }>`
 	display: flex;
 	flex-direction: row;
-	padding: 1.2rem 1.6rem;
+	padding: 0.75rem 1rem;
 	align-items: center;
 	width: max-content;
 	cursor: pointer;
@@ -19,7 +19,7 @@ export const Container = styled.div<{ $isSelected?: boolean }>`
 	border: 1px solid
 		${({ $isSelected }) =>
 			$isSelected ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G6};
-	border-radius: 10rem;
+	border-radius: 6.25rem;
 
 	.pill-selector-text {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
@@ -34,9 +34,9 @@ export const Container = styled.div<{ $isSelected?: boolean }>`
 		visibility: ${({ $isSelected }) =>
 			$isSelected ? 'visible' : 'hidden'};
 		opacity: ${({ $isSelected }) => ($isSelected ? 1 : 0)};
-		height: 1.6rem;
-		width: ${({ $isSelected }) => ($isSelected ? '1.6rem' : 0)};
-		margin-left: ${({ $isSelected }) => ($isSelected ? '0.6rem' : 0)};
+		height: 1rem;
+		width: ${({ $isSelected }) => ($isSelected ? '1rem' : 0)};
+		margin-left: ${({ $isSelected }) => ($isSelected ? '0.375rem' : 0)};
 
 		transition: all 0.3s;
 
@@ -47,15 +47,15 @@ export const Container = styled.div<{ $isSelected?: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		padding: 1rem 1.2rem;
+		padding: 0.625rem 0.75rem;
 
 		.pill-selector-text {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)}
 		}
 
 		.pill-selector-unselect-icon {
-			height: 1.4rem;
-			width: ${({ $isSelected }) => ($isSelected ? '1.4rem' : 0)};
+			height: 0.875rem;
+			width: ${({ $isSelected }) => ($isSelected ? '0.875rem' : 0)};
 		}
 	}
 `;
@@ -68,13 +68,13 @@ export const Icon = styled.div<{
 	background-color: ${({ $isActive }) =>
 		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
 	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
-	height: 1.6rem;
-	width: 1.6rem;
-	margin-right: 0.6rem;
+	height: 1rem;
+	width: 1rem;
+	margin-right: 0.375rem;
 	transition: all 0.3s;
 
 	@media (max-width: 768px) {
-		height: 1.4rem;
-		width: 1.4rem;
+		height: 0.875rem;
+		width: 0.875rem;
 	}
 `;

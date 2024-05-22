@@ -11,7 +11,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const PricingSection = styled.div`
 	display: grid;
 	grid-auto-flow: column;
-	grid-template-columns: max-content minmax(40%, 17rem);
+	grid-template-columns: max-content minmax(40%, 10.625rem);
 	grid-template-rows: repeat(2, max-content);
 	justify-content: space-between;
 
@@ -38,11 +38,11 @@ export const StyledProductCardContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 
-	border-radius: 1rem;
+	border-radius: 0.625rem;
 	border: 1px solid ${COLORS.GRAY.G6};
 
 	.slideup-popup-content-wrapper {
-		padding-bottom: 1rem;
+		padding-bottom: 0.625rem;
 
 		overflow: hidden;
 
@@ -52,7 +52,7 @@ export const StyledProductCardContainer = styled.div`
 		}
 
 		.popup-header {
-			padding-bottom: 0.8rem;
+			padding-bottom: 0.5rem;
 		}
 
 		${PricingSection} {
@@ -61,7 +61,7 @@ export const StyledProductCardContainer = styled.div`
 			bottom: 0;
 			left: 0;
 			right: 0;
-			padding: 1.4rem 2.4rem;
+			padding: 0.875rem 1.5rem;
 
 			background: ${COLORS.BRAND_COLORS.WHITE};
 			box-shadow: 0px -2px 6px 0px rgba(0, 0, 0, 0.08);
@@ -70,12 +70,12 @@ export const StyledProductCardContainer = styled.div`
 			align-items: center;
 
 			.button {
-				width: 15.5rem;
+				width: 9.6875rem;
 				grid-row: span 2;
 				margin-left: auto;
 				div {
-					font-size: 1.4rem !important;
-					letter-spacing: 0.02rem !important;
+					font-size: 0.875rem !important;
+					letter-spacing: 0.0125rem !important;
 				}
 
 				:hover {
@@ -85,9 +85,9 @@ export const StyledProductCardContainer = styled.div`
 		}
 
 		.separator {
-			height: 0.1rem;
+			height: 0.0625rem;
 			background-color: ${COLORS.GRAY.G6};
-			margin: 1.2rem -2.4rem 0 -2.4rem;
+			margin: 0.75rem -1.5rem 0 -1.5rem;
 		}
 	}
 `;
@@ -96,21 +96,21 @@ export const StyledImageContainer = styled.div`
 	position: relative;
 	width: 100%;
 
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	aspect-ratio: 1.84;
 
 	img {
 		object-fit: cover;
-		border-radius: 1rem 1rem 0 0;
+		border-radius: 0.625rem 0.625rem 0 0;
 	}
 `;
 
 export const StyledContentContainer = styled.div`
-	padding: 0 1.6rem 1.6rem 1.6rem;
+	padding: 0 1rem 1rem 1rem;
 
 	.button {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 		width: 100%;
 	}
 `;
@@ -118,7 +118,7 @@ export const StyledContentContainer = styled.div`
 export const StyledSeparator = styled.div`
 	width: 100%;
 	height: 0;
-	margin: 1.6rem 0;
+	margin: 1rem 0;
 
 	border: 0;
 	border-bottom: 1px dashed ${COLORS.GRAY.G6};
@@ -146,7 +146,7 @@ export const StyledTitleAndRating = styled.div`
 		align-items: center;
 
 		svg {
-			margin-left: 0.8rem;
+			margin-left: 0.5rem;
 			path {
 				stroke: ${COLORS.GRAY.G4A};
 			}
@@ -165,28 +165,28 @@ export const StyledRatingSection = styled.div`
 
 	.rating-number {
 		color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 
 		font-weight: 500;
 
-		margin-right: 0.2rem;
+		margin-right: 0.125rem;
 	}
 
 	.reviews-count {
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 		color: ${COLORS.GRAY.G4};
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		font-style: normal;
 		font-weight: 300;
 	}
 `;
 
 export const PAXInfo = styled.div`
-	margin-top: 0.6rem;
+	margin-top: 0.375rem;
 
 	display: flex;
 
-	gap: 0.4rem;
+	gap: 0.25rem;
 
 	div {
 		text-align: left;
@@ -197,22 +197,22 @@ export const PAXInfo = styled.div`
 `;
 
 export const StyledFeatures = styled.div`
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	display: grid;
 	grid-template-columns: repeat(2, max-content);
 	grid-template-rows: repeat(2, auto);
 
 	justify-content: space-between;
 
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	svg {
-		width: 1.6rem;
+		width: 1rem;
 	}
 
 	.feature {
 		display: flex;
-		gap: 0.8rem;
+		gap: 0.5rem;
 		align-items: center;
 
 		svg:not(.snowflake) path {
@@ -226,12 +226,12 @@ export const StyledFeatures = styled.div`
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 			color: ${COLORS.GRAY.G3};
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 		}
 
 		@media (max-width: 372px) {
 			span {
-				font-size: 1.1rem;
+				font-size: 0.6875rem;
 			}
 		}
 	}
@@ -255,7 +255,7 @@ export const StyledCashback = styled.div`
 		z-index: -2;
 	}
 
-	padding: 1.2rem;
+	padding: 0.75rem;
 
 	grid-row: span 2;
 	font-family: ${fonts.HALYARD.TEXT};
@@ -265,23 +265,23 @@ export const StyledCashback = styled.div`
 	align-items: center;
 	justify-content: end;
 
-	gap: 0.35rem;
+	gap: 0.2188rem;
 
 	svg {
-		width: 2.1rem;
-		height: 2.1rem;
+		width: 1.3125rem;
+		height: 1.3125rem;
 	}
 
 	.top-text {
 		display: block;
-		font-size: 1.2622rem;
+		font-size: 0.7889rem;
 		font-weight: 600;
-		line-height: 1.0098rem; /* 80% */
+		line-height: 0.6311rem; /* 80% */
 	}
 
 	.bottom-text {
-		font-size: 0.8415rem;
+		font-size: 0.5259rem;
 		font-weight: 500;
-		line-height: 1.0098rem;
+		line-height: 0.6311rem;
 	}
 `;

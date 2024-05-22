@@ -12,11 +12,11 @@ export const LocationSearchWrapper = styled.div`
 
 export const IconWrapper = styled.span`
 	position: absolute;
-	top: calc(50% - 1.2rem); // 1.1rem = 2.2rem / 2 (height of svg
-	left: 1.2rem;
+	top: calc(50% - 0.75rem); // 0.6875rem = 1.375rem / 2 (height of svg
+	left: 0.75rem;
 
 	svg {
-		width: 2.2rem;
+		width: 1.375rem;
 	}
 `;
 
@@ -33,16 +33,16 @@ export const TopText = styled.div<{
 	color: ${({ $shouldDim }) =>
 		$shouldDim ? COLORS.GRAY.G3 : COLORS.GRAY.G2};
 
-	left: 4.3rem;
-	top: 1rem;
+	left: 2.6875rem;
+	top: 0.625rem;
 `;
 
 export const StyledInput = styled.input<{
 	readOnly?: boolean;
 }>`
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	border: 1px solid ${COLORS.GRAY.G6};
-	padding: 2.6rem 1.2rem 1.2rem 4.2rem;
+	padding: 1.625rem 0.75rem 0.75rem 2.625rem;
 	&:focus {
 		outline: none;
 		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};
@@ -50,11 +50,11 @@ export const StyledInput = styled.input<{
 	}
 
 	font-family: ${fonts.HALYARD.TEXT};
-	font-size: 1.5rem;
+	font-size: 0.9375rem;
 	font-weight: 400;
-	line-height: 1.6rem; /* 106.667% */
+	line-height: 1rem; /* 106.667% */
 
-	height: 5.8rem;
+	height: 3.625rem;
 
 	::placeholder {
 		color: ${COLORS.GRAY.G4};
@@ -71,16 +71,16 @@ export const StyledInput = styled.input<{
 
 export const DropdownContainer = styled.div`
 	position: absolute;
-	top: calc(100% + 0.8rem);
+	top: calc(100% + 0.5rem);
 	background: white;
 	border-radius: 8px;
 	border: 1px solid ${COLORS.GRAY.G6};
 	width: 100%;
 
-	padding: 1rem 0;
+	padding: 0.625rem 0;
 	z-index: 2;
 
-	max-height: 24rem;
+	max-height: 15rem;
 	overflow-y: auto;
 	overflow-x: hidden;
 
@@ -96,22 +96,22 @@ export const DropdownContainer = styled.div`
 	}
 
 	::-webkit-scrollbar {
-		width: 0.6rem;
+		width: 0.375rem;
 	}
 
 	::-webkit-scrollbar-thumb {
 		background-color: ${COLORS.GRAY.G5};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 	}
 
 	.core-loading-dots {
-		padding: 1rem;
+		padding: 0.625rem;
 		margin: auto;
 		justify-content: center;
 	}
 
 	.no-results-text {
-		padding: 1rem;
+		padding: 0.625rem;
 		text-align: center;
 		color: ${COLORS.GRAY.G4};
 	}
@@ -120,9 +120,9 @@ export const DropdownContainer = styled.div`
 export const Option = styled.div`
 	display: flex;
 	align-items: center;
-	padding: 1.2rem 1.6rem;
+	padding: 0.75rem 1rem;
 	cursor: pointer;
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	&:hover {
 		background: ${COLORS.GRAY.G8};
@@ -134,11 +134,11 @@ export const Option = styled.div`
 `;
 
 export const OptionTextWrapper = styled.div`
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 
 	.option-title {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
-		margin-bottom: 0.2rem;
+		margin-bottom: 0.125rem;
 	}
 
 	.option-subtitle {

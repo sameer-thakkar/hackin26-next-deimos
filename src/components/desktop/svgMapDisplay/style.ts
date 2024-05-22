@@ -42,18 +42,18 @@ export const SvgMapDisplayWrapper = styled.div`
 	#availableSeats {
 		.content-inside {
 			background: ${colors.WHITE};
-			max-width: 20em;
-			z-index: 2;
-			display: none;
-			position: fixed;
-			font-size: 1.2em;
-			font-weight: 500;
-			pointer-events: none;
-			border-radius: 2px;
-			overflow-wrap: break-word;
-			padding: 2em 3em;
-		}
-	}
+            max-width: 12.5rem;
+            z-index: 2;
+            display: none;
+            position: fixed;
+            font-size: 0.75rem;
+            font-weight: 500;
+            pointer-events: none;
+            border-radius: 2px;
+            overflow-wrap: break-word;
+            padding: 1.25rem 1.875rem;
+        }
+    }
 }
 
 `;

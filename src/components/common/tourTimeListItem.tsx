@@ -24,7 +24,7 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 	grid-template-areas: 'timeslot price' 'info price';
 	align-items: center;
 	width: 100%;
-	padding: 1.2rem 0;
+	padding: 0.75rem 0;
 	cursor: pointer;
 
 	.time-availability {
@@ -33,7 +33,7 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 		grid-area: timeslot;
 
 		.single-time-slot {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			color: ${colors.GREY['66']};
 		}
@@ -47,18 +47,18 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 
 	.slot-info {
 		grid-area: info;
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 
 	&.single-time-slot-mode {
-		padding: 1.2rem 1.6rem;
+		padding: 0.75rem 1rem;
 		border-radius: 6px;
 		cursor: default;
 		background-color: ${colors.FADED_PALE};
 
 		.time-availability {
 			.single-time-slot {
-				margin: 0 0 0.8rem;
+				margin: 0 0 0.5rem;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 				color: ${colors.GREY['44']};
 			}
@@ -72,7 +72,7 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 
 	.from-price-wrapper {
 		display: grid;
-		grid-row-gap: 0.4rem;
+		grid-row-gap: 0.25rem;
 
 		.left-right-content {
 			align-items: flex-end;
@@ -82,7 +82,7 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 			background: ${colors.SOOTHING_GREEN};
 			color: ${colors.GREEN_3};
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-			padding: 0.2rem 0.4rem;
+			padding: 0.125rem 0.25rem;
 			border-radius: 2px;
 			display: inline-block;
 		}
@@ -111,8 +111,8 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		padding: 1.2rem;
-		border: 0.1rem solid;
+		padding: 0.75rem;
+		border: 0.0625rem solid;
 
 		.time-availability {
 			.time {
@@ -122,13 +122,13 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 
 		.from-price-wrapper {
 			display: grid;
-			grid-row-gap: 0.4rem;
+			grid-row-gap: 0.25rem;
 
 			.discount {
 				background: ${colors.SOOTHING_GREEN};
 				color: ${colors.GREEN_3};
 				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-				padding: 0.2rem 0.4rem;
+				padding: 0.125rem 0.25rem;
 				border-radius: 2px;
 				display: inline-block;
 			}
@@ -145,7 +145,7 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 		}
 
 		&.single-time-slot-mode {
-			margin-top: 2rem;
+			margin-top: 1.25rem;
 		}
 
 		${({ isActive }) =>
@@ -186,12 +186,12 @@ const TourTimeList = styled.div<{ isActive?: boolean }>`
 		`};
 
 		box-sizing: border-box;
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 	}
 `;
 
 const SlotInfo = styled.div`
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	display: flex;
 	align-items: center;
 

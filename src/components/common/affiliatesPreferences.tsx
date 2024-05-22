@@ -21,12 +21,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const MarkupWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 1.6rem;
+	grid-row-gap: 1rem;
 `;
 
 const StyledAffiliatesPreferences = styled.div`
-	max-width: 120rem;
-	margin: 5em auto 0 auto;
+	max-width: 75rem;
+	margin: 3.125rem auto 0 auto;
 	color: ${COLORS.GRAY.G2};
 
 	.title-content {
@@ -36,35 +36,35 @@ const StyledAffiliatesPreferences = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 7.5em;
-		padding: 0 2.4rem;
+		margin-top: 4.6875rem;
+		padding: 0 1.5rem;
 		.title-content {
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
 		}
 	}
 
 	.markup-type-wrapper {
-		margin-bottom: 3em;
+		margin-bottom: 1.875rem;
 		display: flex;
 		flex-direction: column;
 		text-align: left;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 
 		input {
-			margin: 0 2em;
+			margin: 0 1.25rem;
 			background-color: ${COLORS.PURPS};
 		}
 
 		span {
-			font-size: 1.5em;
+			font-size: 0.9375rem;
 		}
 		.markup-type-title {
-			margin-bottom: 1em;
+			margin-bottom: 0.625rem;
 		}
 	}
 
 	.markup-details {
-		margin-bottom: 3em;
+		margin-bottom: 1.875rem;
 		text-transform: uppercase;
 		text-align: left;
 
@@ -79,7 +79,7 @@ const StyledAffiliatesPreferences = styled.div`
 
 				.currency-field {
 					width: 40%;
-					margin-right: 2em;
+					margin-right: 1.25rem;
 				}
 
 				.markup-field {

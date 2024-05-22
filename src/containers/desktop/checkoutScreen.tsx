@@ -136,13 +136,13 @@ const LivePriceModal = dynamic(
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
 		.value {
-			margin: 0 1.2rem;
+			margin: 0 0.75rem;
 		}
 	}
 
 	.instructions-banner {
-		margin-top: 2.4rem;
-		margin-bottom: -0.8rem;
+		margin-top: 1.5rem;
+		margin-bottom: -0.5rem;
 	}
 `;
 

@@ -28,11 +28,11 @@ const StripContainerStyled = styled.div`
 	display: flex;
 	flex-direction: column;
 	background: ${colors.WHITE};
-	padding: 4rem 0;
-	margin-top: 5.6rem;
-	min-width: 112rem;
-	max-width: 120rem;
-	margin: 5.6rem auto;
+	padding: 2.5rem 0;
+	margin-top: 3.5rem;
+	min-width: 70rem;
+	max-width: 75rem;
+	margin: 3.5rem auto;
 
 	.title {
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
@@ -41,19 +41,19 @@ const StripContainerStyled = styled.div`
 	.content {
 		display: flex;
 		justify-content: space-between;
-		margin: 6.4rem 0 0;
+		margin: 4rem 0 0;
 
 		.why-block {
 			display: flex;
 			flex-direction: column;
-			width: 28.2em;
+			width: 17.625rem;
 
 			.block-svg {
-				margin-bottom: 1.2rem;
+				margin-bottom: 0.75rem;
 			}
 
 			.block-title {
-				margin-bottom: 0.4rem;
+				margin-bottom: 0.25rem;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			}
 

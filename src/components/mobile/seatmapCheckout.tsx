@@ -68,15 +68,15 @@ const ButtonContainer = styled.div`
 	bottom: 0;
 	background: #fff;
 	z-index: 999;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
-	gap: 1.6rem;
+	gap: 1rem;
 
 	.checkout-confirm-button {
 		width: 100%;
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		height: initial;
-		padding: 1.1rem 0 1.3rem;
+		padding: 0.6875rem 0 0.8125rem;
 
 		.btn-text-wrapper {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
@@ -463,7 +463,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 								size='large'
 								color='purps'
 								variant='primary'
-								height='5rem'
+								height='3.125rem'
 								text={callToAction}
 								onClick={onClickCallback}
 								disabled={

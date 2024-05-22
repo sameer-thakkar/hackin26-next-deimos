@@ -62,12 +62,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const Container = styled.div`
 	${ModalWrapper} {
-		// width: 37.5rem;
-		padding: 2.4rem;
+		// width: 23.4375rem;
+		padding: 1.5rem;
 	}
 	${ModalContainer} {
 		display: grid;
-		row-gap: 2.4rem;
+		row-gap: 1.5rem;
 	}
 `;
 
@@ -75,7 +75,7 @@ const Label = styled.div``;
 
 const IconLabel = styled.div`
 	display: grid;
-	column-gap: 0.8rem;
+	column-gap: 0.5rem;
 	grid-template-columns: auto auto;
 	align-items: center;
 	${Label} {
@@ -85,7 +85,7 @@ const IconLabel = styled.div`
 
 const HeadingContainer = styled.div`
 	display: grid;
-	row-gap: 0.4rem;
+	row-gap: 0.25rem;
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
@@ -96,15 +96,15 @@ const HeadingContainer = styled.div`
 
 const IconHeadingWrapper = styled.div`
 	display: grid;
-	row-gap: 0.8rem;
+	row-gap: 0.5rem;
 	svg {
-		height: 2.8rem;
-		width: 2.8rem;
+		height: 1.75rem;
+		width: 1.75rem;
 	}
 	@media (max-width: 768px) {
 		svg {
-			height: 2.4rem;
-			width: 2.4rem;
+			height: 1.5rem;
+			width: 1.5rem;
 		}
 	}
 `;
@@ -125,27 +125,27 @@ const BreakupItem = styled.div<{ $isDiscount?: boolean; $emphasize?: boolean }>`
 `;
 
 const Line = styled.div<{ $dashed?: boolean }>`
-	border-bottom: 0.1rem ${colors.GREY_DS.G6};
+	border-bottom: 0.0625rem ${colors.GREY_DS.G6};
 	border-style: ${({ $dashed }) => ($dashed ? 'dashed' : 'solid')};
 `;
 
 const BreakupWrapper = styled.div`
 	display: grid;
-	row-gap: 1.6rem;
+	row-gap: 1rem;
 `;
 
 const BreakupGroup = styled.div<{ $marginBottom?: string }>`
 	display: grid;
-	row-gap: 1.2rem;
+	row-gap: 0.75rem;
 
 	${({ $marginBottom }) =>
 		$marginBottom && `margin-bottom: ${$marginBottom}`};
 `;
 
 const Button = styled.button`
-	padding: 1.1rem 1.6rem;
+	padding: 0.6875rem 1rem;
 	width: 100%;
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background-color: ${colors.BRAND_COLORS.PURPS};
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
@@ -161,10 +161,10 @@ const SecondaryButton = styled.button`
 
 const LivePriceModalWrapper = styled.div`
 	display: grid;
-	row-gap: 2.4rem;
+	row-gap: 1.5rem;
 
 	@media (max-width: 768px) {
-		padding: 2.4rem;
+		padding: 1.5rem;
 	}
 `;
 
@@ -174,11 +174,11 @@ const drawerContainerStyles = css`
 
 const CTAWrapper = styled.div`
 	display: grid;
-	row-gap: 1.6rem;
-	margin-top: 0.8rem;
+	row-gap: 1rem;
+	margin-top: 0.5rem;
 
 	@media (max-width: 768px) {
-		padding: 1.2rem 2.4rem 2.4rem;
+		padding: 0.75rem 1.5rem 1.5rem;
 		box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 	}
 `;

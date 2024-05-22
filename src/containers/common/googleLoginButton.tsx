@@ -33,17 +33,17 @@ const GoogleButton = styled.div`
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1.4rem 1rem;
+		padding: 0.875rem 0.625rem;
 		background: ${colors.WHITE};
 		cursor: pointer;
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 		transition: all 0.2s ease-in-out 0;
 		border: 1px solid ${colors.GREY_DS.G6};
-		column-gap: 0.8rem;
+		column-gap: 0.5rem;
 
 		svg {
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 
 		span {

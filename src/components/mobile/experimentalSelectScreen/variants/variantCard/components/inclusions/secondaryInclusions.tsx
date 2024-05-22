@@ -20,24 +20,24 @@ const AccordionContainer = styled.div`
 	cursor: pointer;
 	position: relative;
 	width: 100%;
-	border-top: 0.1rem solid ${colors.GREY.F0};
+	border-top: 0.0625rem solid ${colors.GREY.F0};
 	ul {
 		li {
-			margin-bottom: 0.8rem;
-			padding-left: 1.2rem;
+			margin-bottom: 0.5rem;
+			padding-left: 0.75rem;
 			position: relative;
 			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)}
 			&::after {
 				content: '';
 				position: absolute;
-				height: 0.4rem;
-				width: 0.4rem;
+				height: 0.25rem;
+				width: 0.25rem;
 				left: 0;
 				top: 1px;
 				background: ${colors.GREY.G3};
 				margin: 0 auto;
 				border-radius: 50%;
-				margin-top: 0.8rem;
+				margin-top: 0.5rem;
 			}
 		}
 	}
@@ -46,18 +46,18 @@ const AccordionContainer = styled.div`
 const AccordionTitle = styled.div<{ isOpen: boolean }>`
 	background: #fbfbfb;
 	width: 100%;
-	padding: 1.2rem;
+	padding: 0.75rem;
 	bottom: 100%;
 	z-index: 100;
 	position: relative;
 	display: flex;
 	align-items: center;
-	gap: 0.6rem;
+	gap: 0.375rem;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	transition: margin-top 350ms cubic-bezier(0, 0, 0.3, 1);
 	.chevron {
-		margin-top: 0.3rem;
+		margin-top: 0.1875rem;
 		transform: rotate(${({ isOpen }) => (isOpen ? '180deg' : '0')});
 		will-change: transform;
 	}
@@ -65,7 +65,7 @@ const AccordionTitle = styled.div<{ isOpen: boolean }>`
 
 const AccordionContent = styled.div<{ isOpen: boolean }>`
 	background: #f8f8f880;
-	max-height: ${({ isOpen }) => (isOpen ? '40rem' : '0')};
+	max-height: ${({ isOpen }) => (isOpen ? '25rem' : '0')};
 	transition: max-height 350ms cubic-bezier(0.7, 0, 0.3, 1);
 	overflow: hidden;
 
@@ -74,7 +74,7 @@ const AccordionContent = styled.div<{ isOpen: boolean }>`
 	}
 
 	div {
-		padding: 1.2rem 1.2rem 0 1.2rem;
+		padding: 0.75rem 0.75rem 0 0.75rem;
 	}
 `;
 

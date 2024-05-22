@@ -17,16 +17,16 @@ const StyledContainer = styled.div`
 	align-items: center;
 	justify-content: center;
 	flex-direction: column;
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	color: ${colors.GREY_DS.G2};
 
 	.dino-lottie {
-		width: 20rem;
-		height: 20rem;
+		width: 12.5rem;
+		height: 12.5rem;
 	}
 
 	.no-results-heading {
-		margin: 0.8rem 0 0.4rem;
+		margin: 0.5rem 0 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 
@@ -36,15 +36,15 @@ const StyledContainer = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 2.4rem 2.4rem 0;
+		margin: 1.5rem 1.5rem 0;
 
 		.dino-lottie {
-			width: 30rem;
-			height: 30rem;
+			width: 18.75rem;
+			height: 18.75rem;
 		}
 
 		.no-results-heading {
-			margin: 1.2rem 0 0.8rem;
+			margin: 0.75rem 0 0.5rem;
 		}
 
 		.no-results-subtext {

@@ -6,9 +6,9 @@ import fonts from 'Static/typography/fonts';
 export const SeatingChartWrapper = styled.div`
 	.seating-chart-svg {
 		svg {
-			max-height: 22rem;
+			max-height: 13.75rem;
 			margin: auto;
-			padding: 1rem 2.4rem;
+			padding: 0.625rem 1.5rem;
 			width: 100%;
 
 			circle,
@@ -41,26 +41,26 @@ export const SeatingChartWrapper = styled.div`
 
 	#availableSeats {
 		background: ${colors.WHITE};
-		max-width: 20rem;
+		max-width: 12.5rem;
 		z-index: 2;
 		display: none;
 		position: absolute;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		font-weight: 500;
-		border-radius: 0.1rem;
+		border-radius: 0.0625rem;
 		overflow-wrap: break-word;
-		line-height: 1.8rem;
+		line-height: 1.125rem;
 		pointer-events: none;
 
 		.seatmapWrapper {
-			padding: 1rem;
+			padding: 0.625rem;
 			.bestSeats {
-				margin-bottom: 0.4rem;
+				margin-bottom: 0.25rem;
 				font-weight: bold;
-				font-size: 1.1rem;
+				font-size: 0.6875rem;
 			}
 			.outerDiv {
-				margin-bottom: 0.4rem;
+				margin-bottom: 0.25rem;
 				.timeSlot {
 					font-weight: 600;
 				}

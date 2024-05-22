@@ -12,9 +12,9 @@ export const DateTimeSelectorContainer = styled(FieldsWrapper)<{
 
 	gap: 0 !important;
 
-	height: 5.8rem;
+	height: 3.625rem;
 
-	width: 29.5rem;
+	width: 18.4375rem;
 	@media (max-width: 1300px) {
 		width: 100%;
 	}
@@ -30,6 +30,6 @@ export const DateTimeSelectorContainer = styled(FieldsWrapper)<{
 		:first-of-type {
 			flex-grow: 1;
 		}
-		padding: 1.2rem;
+		padding: 0.75rem;
 	}
 `;

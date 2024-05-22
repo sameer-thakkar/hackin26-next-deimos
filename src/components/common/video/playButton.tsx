@@ -3,9 +3,9 @@ import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 
 const PlayButtonContainer = styled.div`
-	width: 3.6rem;
-	height: 3.6rem;
-	padding: 0.8rem 0.7rem 0.8rem 0.9rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0.5rem 0.4375rem 0.5rem 0.5625rem;
 	border-radius: 50%;
 	background-color: ${colors.WHITE};
 	display: flex;
@@ -19,12 +19,12 @@ const PlayButtonContainer = styled.div`
 	cursor: pointer;
 
 	@media (min-width: 768px) {
-		width: 5.2rem;
-		height: 5.2rem;
+		width: 3.25rem;
+		height: 3.25rem;
 
 		svg {
-			width: 2.4rem;
-			height: 2.4rem;
+			width: 1.5rem;
+			height: 1.5rem;
 		}
 	}
 `;

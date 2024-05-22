@@ -22,7 +22,7 @@ export const TableOutline = styled.div`
 	border: 1px solid ${colors.GREY_DS.G6};
 	border-radius: 8px;
 	width: 100%;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	@media (min-width: 768px) {
 		border-radius: 12px;
@@ -33,7 +33,7 @@ const TableHeadingContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 1.6rem 3.2rem;
+	padding: 1rem 2rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 `;
 const TableHeading = styled.h4`

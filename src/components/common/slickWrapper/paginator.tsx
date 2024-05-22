@@ -62,7 +62,7 @@ export const PaginatorDot = styled.li<PaginatorButtonProps>`
 		$hasWhiteBackground ? colors.WHITE : `${colors.WHITE}80`};
 	transition: width 0.5s ease;
 	border-radius: ${({ dotSize }) => dotSize}rem;
-	margin: 0 0.3rem;
+	margin: 0 0.1875rem;
 	cursor: pointer;
 	flex-shrink: 0;
 	${({ $shouldScaleDown }) => $shouldScaleDown && `transform: scale(0.8);`}

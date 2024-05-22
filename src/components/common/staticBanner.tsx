@@ -35,12 +35,12 @@ const StaticBannerStyled = styled.div`
 	width: 100%;
 	height: ${MWEB_HEIGHT}px;
 	background: transparent;
-	margin-top: -5.6rem;
+	margin-top: -3.5rem;
 	@media (min-width: 768px) {
 		position: relative;
 		height: ${DWEB_HEIGHT}px;
 		margin: 0;
-		margin-top: -8rem;
+		margin-top: -5rem;
 	}
 `;
 
@@ -51,17 +51,17 @@ const BannerTextContainer = styled.div`
 	align-items: flex-start;
 	width: 100%;
 	height: 100%;
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: 0 auto;
-	padding-bottom: 6.4rem;
-	gap: 4.2rem;
+	padding-bottom: 4rem;
+	gap: 2.625rem;
 
 	@media (max-width: 768px) {
 		align-items: left;
 		width: 100%;
 		max-width: 100%;
-		padding: 2.4rem;
-		gap: 2.4rem;
+		padding: 1.5rem;
+		gap: 1.5rem;
 	}
 `;
 
@@ -72,11 +72,11 @@ const BannerHeading = styled.h1`
 		Roboto, Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: 500;
-	font-size: 4.8rem;
+	font-size: 3rem;
 	line-height: 54px;
 	letter-spacing: 0.822222px;
 	text-shadow: 0px 0px 54.8148px #000000;
-	max-width: 60rem;
+	max-width: 37.5rem;
 	z-index: 1;
 
 	@media (max-width: 768px) {

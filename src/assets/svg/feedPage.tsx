@@ -297,7 +297,7 @@ export const CloseSVGIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const ChevronRightCitiesPage = () => (
+export const ChevronRightCitiesPage = ({ strokeColor = '#0F43BD' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
@@ -306,7 +306,7 @@ export const ChevronRightCitiesPage = () => (
 		viewBox='0 0 16 16'
 	>
 		<path
-			stroke='#0F43BD'
+			stroke={strokeColor}
 			strokeLinecap='round'
 			strokeLinejoin='round'
 			d='M4.667 14.667L11.333 8 4.667 1.333'

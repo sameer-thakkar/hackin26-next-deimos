@@ -16,13 +16,13 @@ import fonts from 'Static/typography/fonts';
 const CashbackMissedWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	height: 12rem;
+	height: 7.5rem;
 	width: 100%;
 	background: ${colors.PURPS};
 	box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.1);
 	border-radius: 3px;
-	margin-bottom: 4rem;
-	padding: 3rem;
+	margin-bottom: 2.5rem;
+	padding: 1.875rem;
 
 	.cashback-missed-content {
 		width: 100%;
@@ -35,25 +35,25 @@ const CashbackMissedWrapper = styled.div`
 			align-items: center;
 
 			.money-svg {
-				width: 5.5rem;
-				height: 6rem;
-				margin-right: 2rem;
+				width: 3.4375rem;
+				height: 3.75rem;
+				margin-right: 1.25rem;
 			}
 
 			.cashback-missed-text {
 				font-family: ${fonts.HALYARD.DISPLAY};
 				color: ${colors.WHITE};
-				margin-right: 1.2rem;
+				margin-right: 0.75rem;
 				float: left;
-				padding-left: 1.7rem;
+				padding-left: 1.0625rem;
 
 				.major-text {
 					font-family: ${fonts.HALYARD.DISPLAY};
 					font-weight: 600;
-					margin-bottom: 1rem;
+					margin-bottom: 0.625rem;
 
 					span {
-						font-size: 2rem;
+						font-size: 1.25rem;
 						font-weight: 600;
 						text-align: center;
 					}
@@ -63,28 +63,28 @@ const CashbackMissedWrapper = styled.div`
 					font-weight: 300;
 
 					span {
-						font-size: 1.6rem;
+						font-size: 1rem;
 					}
 				}
 			}
 		}
 
 		.cashback-missed-claim {
-			margin: 2rem 0;
+			margin: 1.25rem 0;
 			text-align: center;
 			background: ${colors.WHITE};
 			box-shadow: 0 1.4px 4px rgba(0, 0, 0, 0.15);
 			border-radius: 2px;
-			padding: 0.8rem 2.4rem;
+			padding: 0.5rem 1.5rem;
 			cursor: pointer;
 
 			span {
 				font-family: ${fonts.HALYARD.TEXT};
-				font-size: 1.4rem;
+				font-size: 0.875rem;
 				font-weight: 500;
 				text-align: center;
 				color: #3c5a99;
-				line-height: 2.4rem;
+				line-height: 1.5rem;
 			}
 		}
 	}
@@ -95,25 +95,25 @@ const CashbackMissedWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		display: block;
-		padding: 1rem;
+		padding: 0.625rem;
 		background: ${colors.GREY.EB};
 		height: 100%;
 
 		.cashback-missed-content {
 			display: block;
 			background: ${colors.WHITE};
-			padding: 2rem 1rem;
+			padding: 1.25rem 0.625rem;
 			border-radius: 2px;
 
 			.cashback-missed {
 				display: flex;
 				align-items: center;
-				margin-bottom: 2rem;
+				margin-bottom: 1.25rem;
 
 				.money-svg {
-					width: 5.5rem;
-					height: 6rem;
-					margin-right: 2rem;
+					width: 3.4375rem;
+					height: 3.75rem;
+					margin-right: 1.25rem;
 				}
 
 				.cashback-missed-text {
@@ -123,19 +123,19 @@ const CashbackMissedWrapper = styled.div`
 						font-family: ${fonts.HALYARD.DISPLAY};
 
 						span {
-							font-size: 1.6rem;
+							font-size: 1rem;
 							color: ${colors.GREY_DS.G2};
 							font-weight: normal;
 						}
 
-						margin-bottom: 1rem;
+						margin-bottom: 0.625rem;
 					}
 
 					.minor-text {
 						font-family: ${fonts.HALYARD.TEXT};
 
 						span {
-							font-size: 1.4rem;
+							font-size: 0.875rem;
 							color: ${colors.GREY_DS.G2};
 						}
 					}

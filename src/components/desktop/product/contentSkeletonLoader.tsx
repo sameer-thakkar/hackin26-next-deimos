@@ -18,12 +18,12 @@ const SkeletonShineAnimation = css`
 
 const Layout = styled.div`
 	display: grid;
-	grid-template-columns: 89.3rem auto;
+	grid-template-columns: 55.8125rem auto;
 	grid-template-rows: auto 1fr;
 	grid-template-areas:
 		'top sidebar'
 		'details sidebar';
-	margin-bottom: 4rem;
+	margin-bottom: 2.5rem;
 `;
 
 const TopWrapper = styled.div`
@@ -34,48 +34,48 @@ const Sidebar = styled.div`
 	grid-area: sidebar;
 	justify-self: flex-end;
 	background: ${colors.SKELETON_GREY};
-	width: 28.2rem;
-	height: 42rem;
-	border-radius: 0.8rem;
+	width: 17.625rem;
+	height: 26.25rem;
+	border-radius: 0.5rem;
 	${SkeletonShineAnimation};
 `;
 
 const Details = styled.div`
 	grid-area: details;
-	margin: 2.4rem 0;
+	margin: 1.5rem 0;
 	display: flex;
 	flex-direction: column;
-	gap: 2.4rem;
-	height: 380rem;
+	gap: 1.5rem;
+	height: 237.5rem;
 `;
 
 const ContentLong = styled.div`
 	background: ${colors.SKELETON_GREY};
-	height: 4.8rem;
-	border-radius: 0.8rem;
+	height: 3rem;
+	border-radius: 0.5rem;
 	${SkeletonShineAnimation};
 `;
 
 const ContentShort = styled.div`
 	background: ${colors.SKELETON_GREY};
-	height: 4.8rem;
-	border-radius: 0.8rem;
+	height: 3rem;
+	border-radius: 0.5rem;
 	width: 50%;
 	${SkeletonShineAnimation};
 `;
 
 const Header = styled.div`
 	background: ${colors.SKELETON_GREY};
-	height: 7.8rem;
-	margin-bottom: 2.4rem;
-	border-radius: 0.8rem;
+	height: 4.875rem;
+	margin-bottom: 1.5rem;
+	border-radius: 0.5rem;
 	${SkeletonShineAnimation};
 `;
 
 const Banner = styled.div`
 	background: ${colors.SKELETON_GREY};
-	height: 42rem;
-	border-radius: 0.8rem;
+	height: 26.25rem;
+	border-radius: 0.5rem;
 	${SkeletonShineAnimation};
 `;
 

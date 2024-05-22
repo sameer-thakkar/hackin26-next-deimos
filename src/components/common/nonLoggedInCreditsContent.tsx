@@ -27,16 +27,16 @@ interface INonLoggedInContent {
 
 const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 	background-color: ${colors.WHITE};
-	margin-top: 8rem;
-	margin-bottom: 8rem;
+	margin-top: 5rem;
+	margin-bottom: 5rem;
 
 	${props =>
 		props.$isDesktop
 			? ''
-			: `margin-top: 4.8rem; 
-				margin-right: 2.4rem; 
-				margin-left: 2.4rem;
-			`};
+			: `margin-top: 3rem; 
+                margin-right: 1.5rem; 
+                margin-left: 1.5rem;
+            `};
 
 	.sub-container {
 		display: flex;
@@ -69,9 +69,9 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 				${props =>
 					props.$isDesktop
 						? ''
-						: `margin-top: 4.8rem; 
-							text-align: center;
-						`};
+						: `margin-top: 3rem; 
+                            text-align: center;
+                        `};
 
 				${props =>
 					getFontDetailsByLabel(
@@ -83,8 +83,8 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 
 			.login-modal-subtitle {
 				grid-area: subtitle;
-				margin-top: 0.8rem;
-				margin-bottom: 2.4rem;
+				margin-top: 0.5rem;
+				margin-bottom: 1.5rem;
 				color: ${colors.GREY['22']};
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 
@@ -103,9 +103,7 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 				text-transform: uppercase;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 				${props =>
-					props.$isDesktop
-						? 'margin: 3.2rem 0;'
-						: `margin: 1.6rem 0;`};
+					props.$isDesktop ? 'margin: 2rem 0;' : `margin: 1rem 0;`};
 
 				&::before,
 				&::after {
@@ -116,23 +114,23 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 				}
 
 				&::before {
-					margin: 0.2rem 0.5rem 0 0;
+					margin: 0.125rem 0.3125rem 0 0;
 				}
 
 				&::after {
-					margin: 0.2rem 0 0 0.5rem;
+					margin: 0.125rem 0 0 0.3125rem;
 				}
 			}
 
 			.login-button {
-				border-radius: 0.8rem;
+				border-radius: 0.5rem;
 				cursor: pointer;
 				border: 1px solid ${colors.GREY_DS.G6};
 			}
 
-			.email-login-input-field {
+			NaNremail-login-input-field {
 				#email-login-input-field {
-					border-radius: 0.8rem;
+					border-radius: 0.5rem;
 				}
 			}
 

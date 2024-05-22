@@ -12,23 +12,23 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const AppPushPageWrapper = styled.div`
-	height: calc(100vh - 14.8rem);
+	height: calc(100vh - 9.25rem);
 	background: ${colors.DARK_PURPLE};
 
 	.inner-wrapper {
 		margin: 0 auto;
 		overflow: hidden;
 		min-width: auto;
-		max-width: 120rem;
+		max-width: 75rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding-top: 4.9rem;
+		padding-top: 3.0625rem;
 	}
 
 	.heart-eyes-icon {
 		display: inline-block;
-		margin: 0 0 0.2rem 0.8rem;
+		margin: 0 0 0.125rem 0.5rem;
 		vertical-align: middle;
 	}
 
@@ -42,7 +42,7 @@ const AppPushPageWrapper = styled.div`
 	.city-pre-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 		color: ${colors.BRAND_COLORS.WHITE};
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.375rem;
 	}
 
 	.city-highlight {
@@ -56,17 +56,17 @@ const AppPushPageWrapper = styled.div`
 	.icon-container {
 		display: flex;
 		align-items: center;
-		margin-top: 1.2rem;
+		margin-top: 0.75rem;
 
 		.icon-text {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 			color: ${colors.BRAND_COLORS.WHITE};
-			margin-left: 1rem;
+			margin-left: 0.625rem;
 		}
 	}
 
 	.first-icon-row {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 
 	.download-container {
@@ -74,13 +74,13 @@ const AppPushPageWrapper = styled.div`
 		align-items: center;
 		border-radius: 16px;
 		background: ${colors.GREY_DS.G8};
-		width: 28.8rem;
-		margin-top: 8rem;
+		width: 18rem;
+		margin-top: 5rem;
 
 		.text-section {
-			padding: 2rem;
-			min-width: 16rem;
-			max-width: 16rem;
+			padding: 1.25rem;
+			min-width: 10rem;
+			max-width: 10rem;
 		}
 
 		.qr-text {
@@ -90,11 +90,11 @@ const AppPushPageWrapper = styled.div`
 	}
 
 	.qr-container {
-		padding: 1.2rem;
+		padding: 0.75rem;
 		background: ${colors.DARK_PURPLE};
-		border-radius: 1.2rem;
-		border: 0.1rem solid ${colors.GREY_DS.G8};
-		max-width: 13.4rem;
+		border-radius: 0.75rem;
+		border: 0.0625rem solid ${colors.GREY_DS.G8};
+		max-width: 8.375rem;
 	}
 
 	.store-icon-container {
@@ -104,18 +104,18 @@ const AppPushPageWrapper = styled.div`
 		.store-icon-callout {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
 			color: ${colors.GREY_DS.G2};
-			margin-right: 0.6rem;
+			margin-right: 0.375rem;
 		}
 	}
 
 	.illustration-image {
-		margin-right: -4rem;
+		margin-right: -2.5rem;
 	}
 
 	.gradient-line {
 		width: 114px;
 		height: 1px;
-		margin: 1.2rem 0;
+		margin: 0.75rem 0;
 		background: linear-gradient(
 			90deg,
 			#c1c1c1 0%,

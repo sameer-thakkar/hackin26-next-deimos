@@ -163,7 +163,7 @@ const CitiesSitemap: React.FC<TCitiesSitemapPageProps> = ({
 								}
 								paramLang={lang}
 								showDiscoverableOnly={false}
-								imageSize={'5.2rem'}
+								imageSize={'3.25rem'}
 							/>
 						),
 					)}

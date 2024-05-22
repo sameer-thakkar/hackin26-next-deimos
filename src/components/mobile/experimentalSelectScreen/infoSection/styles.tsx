@@ -9,18 +9,18 @@ export const InfoBox = styled.div<{
 	$hasBottomBar?: boolean;
 	$isOpen: boolean;
 }>`
-	padding: 1.2rem 1.2rem 1.2rem 1.8rem;
-	margin: 1.6rem 1.6rem
-		${({ $hasBottomBar }) => ($hasBottomBar ? '10rem' : '3.6rem')} 1.6rem;
+	padding: 0.75rem 0.75rem 0.75rem 1.125rem;
+	margin: 1rem 1rem
+		${({ $hasBottomBar }) => ($hasBottomBar ? '6.25rem' : '2.25rem')} 1rem;
 	background: #f1f5ff;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	overflow: hidden;
 	position: relative;
 
 	&::after {
 		content: '';
 		height: 100%;
-		width: 0.6rem;
+		width: 0.375rem;
 		background: #447cff;
 		position: absolute;
 		left: 0;
@@ -49,13 +49,13 @@ export const InfoBox = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		}
 
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 
 	.read-more {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		text-decoration: underline;
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 
 	.openList {
@@ -68,25 +68,25 @@ export const InfoBox = styled.div<{
   overflow: hidden;
   text-overflow: ellipsis;
 		`}
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		ul {
 			li {
 				display: flex;
 				align-items: start;
-				gap: 0.4rem;
-				margin-bottom: 0.4rem;
+				gap: 0.25rem;
+				margin-bottom: 0.25rem;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 				position: relative;
-				padding-left: 1rem;
+				padding-left: 0.625rem;
 				&::after {
 					content: '';
 					position: absolute;
-					height: 0.3rem;
-					width: 0.3rem;
+					height: 0.1875rem;
+					width: 0.1875rem;
 					background: #444444;
 					margin: 0 auto;
 					left: 0;
-					margin-top: 0.8rem;
+					margin-top: 0.5rem;
 				}
 			}
 		}

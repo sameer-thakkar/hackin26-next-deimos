@@ -14,10 +14,10 @@ const HeadingContainer = styled.div`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 
 	.account-item {
-		padding: 0.6em 0;
+		padding: 0.375rem 0;
 		cursor: pointer;
 		display: flex;
 		align-items: center;
@@ -27,7 +27,7 @@ const HeadingContainer = styled.div`
 		text-align: left;
 
 		span {
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 		}
 
 		&:hover {
@@ -39,15 +39,15 @@ const HeadingContainer = styled.div`
 
 	.red-dot {
 		background-color: ${colors.WARNING_RED};
-		height: 0.6rem;
-		width: 0.6rem;
+		height: 0.375rem;
+		width: 0.375rem;
 		border-radius: 50%;
-		margin-left: 0.8rem;
+		margin-left: 0.5rem;
 	}
 `;
 
 const MembershipStatusBarWrapper = styled.div`
-	margin-bottom: 2rem;
+	margin-bottom: 1.25rem;
 `;
 
 interface IMembershipLoginItemHeading {

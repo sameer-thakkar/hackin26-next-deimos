@@ -16,14 +16,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const GoHomeButton = styled.button`
 	width: 87.5%;
-	padding: 1.2rem;
+	padding: 0.75rem;
 	border-radius: 8px;
 	background: ${colors.PURPS};
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 
 	@media (min-width: 768px) {
-		width: 30rem;
+		width: 18.75rem;
 		margin: initial;
 		transition: box-shadow 0.3s ease-in-out 0s;
 		&:hover {
@@ -38,53 +38,53 @@ const SearchListContainer = styled.div`
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 1rem;
+	gap: 0.625rem;
 	text-align: center;
-	padding-bottom: 2rem;
+	padding-bottom: 1.25rem;
 
 	@media (min-width: 768px) {
 		text-align: left;
-		width: 80rem;
-		margin: 2rem auto 0;
+		width: 50rem;
+		margin: 1.25rem auto 0;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
-		margin-top: 6.4rem;
-		gap: 2.4rem;
+		margin-top: 4rem;
+		gap: 1.5rem;
 	}
 `;
 
 const NotFoundHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 
 	@media (min-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 `;
 
 const NotFoundText = styled.p`
 	width: 100%;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-	margin-bottom: 2.4rem;
-	line-height: 2rem !important;
+	margin-bottom: 1.5rem;
+	line-height: 1.25rem !important;
 
 	@media (min-width: 768px) {
 		width: initial;
 		padding: initial;
 		line-height: initial;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
-		font-size: 1.7rem !important;
-		margin-bottom: 2rem;
+		font-size: 1.0625rem !important;
+		margin-bottom: 1.25rem;
 	}
 `;
 
 const LottieContainer = styled.div`
-	width: 30rem;
-	height: 30rem;
+	width: 18.75rem;
+	height: 18.75rem;
 `;
 
 const SearchPageWrapper = styled.div<{ $isMobile: boolean }>`

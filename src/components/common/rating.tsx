@@ -13,7 +13,7 @@ export const RatingContainer = styled.div`
 	display: flex;
 	align-items: center;
 	.star-count {
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 	}
 `;

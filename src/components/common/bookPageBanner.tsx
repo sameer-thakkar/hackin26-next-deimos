@@ -23,23 +23,23 @@ export const StyledBanner = styled.div<{
 	$isExperimentalSelectPage?: boolean;
 }>`
 	width: 100%;
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: ${({ showPromoBanner }) =>
-		!showPromoBanner ? '3.2rem auto 0' : 'unset'};
+		!showPromoBanner ? '2rem auto 0' : 'unset'};
 
 	.markdown-container {
 		background: ${colors.PALE_YELLOW};
-		padding: 1.6rem 2rem;
-		border-radius: 1.2rem;
-		width: 80rem;
+		padding: 1rem 1.25rem;
+		border-radius: 0.75rem;
+		width: 50rem;
 
 		.banner-heading {
 			display: flex;
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 
 			svg {
-				margin-right: 0.8rem;
+				margin-right: 0.5rem;
 			}
 		}
 
@@ -50,11 +50,11 @@ export const StyledBanner = styled.div<{
 				isSingleItem
 					? '0'
 					: $isExperimentalSelectPage
-					? '1rem'
-					: '2rem'};
+					? '0.625rem'
+					: '1.25rem'};
 
 			li {
-				margin-left: 0.4rem;
+				margin-left: 0.25rem;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			}
 		}
@@ -70,33 +70,33 @@ export const StyledBanner = styled.div<{
 
 		.markdown-container {
 			width: ${({ $isExperimentalSelectPage }) =>
-				$isExperimentalSelectPage ? '100%' : 'calc(100vw - 4.8rem)'};
-			padding: 1.6rem;
+				$isExperimentalSelectPage ? '100%' : 'calc(100vw - 3rem)'};
+			padding: 1rem;
 			margin: auto;
 
 			.banner-heading {
-				margin-bottom: 1.2rem;
+				margin-bottom: 0.75rem;
 			}
 
 			${({ clampText }) =>
 				clampText &&
 				`
-			.markdown-wrapper {
-				display: -webkit-box;
-				-webkit-line-clamp: 2;
-				-webkit-box-orient: vertical;
-			 	overflow: hidden;
-			}
+            .markdown-wrapper {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
 
-			.read-more-button {
-				margin: 0.4rem 0 0 2.3rem;
-				color: ${colors.JOY_MUSTARD_3};
+            .read-more-button {
+                margin: 0.25rem 0 0 1.4375rem;
+                color: ${colors.JOY_MUSTARD_3};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}`}
 
 			ul {
 				li {
-					margin-left: 0.3rem;
+					margin-left: 0.1875rem;
 					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 				}
 			}
@@ -110,7 +110,7 @@ export const StyledBanner = styled.div<{
 	${({ $isArabianGrandPrixProduct }) =>
 		$isArabianGrandPrixProduct &&
 		css`
-			margin-top: 1.2rem;
+			margin-top: 0.75rem;
 
 			.markdown-container {
 				width: 100%;
@@ -118,10 +118,10 @@ export const StyledBanner = styled.div<{
 
 			@media (max-width: 768px) {
 				margin-top: 0 !important;
-				margin-bottom: 1.2rem !important;
+				margin-bottom: 0.75rem !important;
 
 				.markdown-container {
-					padding: 1.6rem 2.6rem;
+					padding: 1rem 1.625rem;
 				}
 			}
 		`};

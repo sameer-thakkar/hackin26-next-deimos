@@ -22,7 +22,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const BreakupContainer = styled.div`
-	margin: 1.2rem -16px 0;
+	margin: 0.75rem -16px 0;
 
 	@media (max-width: 768px) {
 		margin-top: 0;
@@ -33,22 +33,22 @@ const BreakupRow = styled.div`
 	display: flex;
 	justify-content: space-between;
 	cursor: pointer;
-	padding: 0 1.6rem;
+	padding: 0 1rem;
 `;
 
 const TotalFeeBreakup = styled.div`
 	display: grid;
-	grid-template-columns: auto 1rem;
-	grid-gap: 0.8rem;
+	grid-template-columns: auto 0.625rem;
+	grid-gap: 0.5rem;
 	align-items: center;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 	svg {
-		height: 1rem;
-		width: 1rem;
-		margin-top: 0.3rem;
-		stroke-width: 0.2rem;
+		height: 0.625rem;
+		width: 0.625rem;
+		margin-top: 0.1875rem;
+		stroke-width: 0.125rem;
 		${({
 			// @ts-expect-error TS(2339): Property 'isActive' does not exist on type 'Pick<D... Remove this comment to see the full error message
 			isActive,
@@ -63,9 +63,9 @@ const BreakupValue = styled.div`
 
 const DetailedBreakupWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 1.2rem;
-	margin: 2rem 0;
-	padding: 0 1.6rem;
+	grid-row-gap: 0.75rem;
+	margin: 1.25rem 0;
+	padding: 0 1rem;
 `;
 
 const FeeBreakupWrapper = styled.div`
@@ -82,24 +82,24 @@ const FeeBreakupValue = styled.div`
 `;
 
 const Disclaimer = styled.div`
-	padding: 1.6rem;
+	padding: 1rem;
 	display: grid;
 	grid-template-columns: auto auto;
 	background: ${colors.GREY['F8']};
 	color: ${colors.GREY['88']};
-	grid-column-gap: 0.8rem;
+	grid-column-gap: 0.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
 const SeparatorLine = styled.div`
 	border-top: 1px solid ${colors.GREY['E2']};
-	margin: 2.4rem 0 1.6rem;
+	margin: 1.5rem 0 1rem;
 `;
 
 const BookingFeeSection = ({ breakup, currency, pricing }: any) => {

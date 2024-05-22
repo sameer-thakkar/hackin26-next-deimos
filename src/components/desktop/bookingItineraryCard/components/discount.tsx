@@ -20,7 +20,7 @@ const Layout = styled.div`
 	})}
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	background: linear-gradient(90deg, #f2fdeb 0%, rgba(242, 253, 235, 0) 100%);
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 	border-bottom: 1px solid ${colors.GREY_DS.G6};

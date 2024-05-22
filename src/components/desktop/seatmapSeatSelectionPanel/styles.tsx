@@ -36,53 +36,53 @@ export const PanelWrapper = styled.aside<{
 	position: fixed;
 	height: ${({ hasPromotionBanner }) =>
 		hasPromotionBanner
-			? 'calc(100% - 8.4rem - 5rem)'
-			: 'calc(100% - 8.4rem)'};
+			? 'calc(100% - 5.25rem - 3.125rem)'
+			: 'calc(100% - 5.25rem)'};
 	max-height: ${({ hasPromotionBanner }) =>
 		hasPromotionBanner
-			? 'calc(100% - 8.4rem - 5rem)'
-			: 'calc(100% - 8.4rem)'};
+			? 'calc(100% - 5.25rem - 3.125rem)'
+			: 'calc(100% - 5.25rem)'};
 	right: 0;
-	width: 35.6rem;
+	width: 22.25rem;
 	margin-left: auto;
 	display: flex;
 	flex-direction: column;
 	background-color: ${colors.WHITE};
-	box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.1),
-		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
+		0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 `;
 
 export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
-	padding: 2.4rem;
+	padding: 1.5rem;
 	display: flex;
-	gap: 1.2rem;
+	gap: 0.75rem;
 	align-items: center;
 	.content {
-		max-width: 24.586rem;
+		max-width: 15.3662rem;
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
+		gap: 0.375rem;
 		${({ $isOverflowing }) =>
 			$isOverflowing &&
 			`.date-time-subheading {
-				line-height: 2rem;
-				flex-wrap: wrap;
-				.date-time-separator {
-					display: none;
-				}
-				.time-heading {
-					margin-left: 2.2rem;
-				}
-				svg {
-					position: relative;
-					top: 8px;
-				}
-				span {
-					line-height: 2rem;
-					width: 60%;
-				}
-			}`}
+                line-height: 1.25rem;
+                flex-wrap: wrap;
+                .date-time-separator {
+                    display: none;
+                }
+                .time-heading {
+                    margin-left: 1.375rem;
+                }
+                svg {
+                    position: relative;
+                    top: 8px;
+                }
+                span {
+                    line-height: 1.25rem;
+                    width: 60%;
+                }
+            }`}
 		.tour-name {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 			white-space: nowrap;
@@ -94,7 +94,7 @@ export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
 		margin-left: auto;
 		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: 500;
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 		color: ${COLORS.TEXT.BEACH};
 		cursor: pointer;
 	}
@@ -102,12 +102,12 @@ export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
 
 export const BottomBar = styled.div<{ hasSeats: boolean; isLoading: boolean }>`
 	flex-direction: column;
-	padding: 1.6rem 2.4rem 2.4rem;
-	gap: 1.6rem;
+	padding: 1rem 1.5rem 1.5rem;
+	gap: 1rem;
 	display: ${({ hasSeats }) => (hasSeats ? 'flex' : 'none')};
 	opacity: ${({ hasSeats }) => (hasSeats ? 1 : 0)};
 	z-index: 1;
-	box-shadow: 0 -0.2rem 1.2rem 0 #5454541a;
+	box-shadow: 0 -0.125rem 0.75rem 0 #5454541a;
 
 	.price-section {
 		display: flex;
@@ -120,13 +120,13 @@ export const BottomBar = styled.div<{ hasSeats: boolean; isLoading: boolean }>`
 		.prices {
 			display: flex;
 			flex-direction: column;
-			gap: 0.4rem;
+			gap: 0.25rem;
 			align-items: flex-end;
 			.scratch-price {
 				font-family: ${fonts.HALYARD.TEXT};
 				font-style: normal;
 				font-weight: 300;
-				font-size: 1.2rem;
+				font-size: 0.75rem;
 				line-height: 16px;
 				color: ${COLORS.GRAY.G3};
 				text-decoration: line-through;

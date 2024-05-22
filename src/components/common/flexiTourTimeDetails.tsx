@@ -20,7 +20,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const FlexiTimeDetailsWrapper = styled.div`
 	background-color: ${colors.FADED_PALE};
-	padding: 1.2rem 1.6rem;
+	padding: 0.75rem 1rem;
 	border-radius: 6px;
 
 	.flexi-info {
@@ -30,23 +30,23 @@ const FlexiTimeDetailsWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		padding: 1.2rem;
+		padding: 0.75rem;
 	}
 `;
 
 const FlexiEnterInfo = styled.div`
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 `;
 
 const TourInfo = styled.div`
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	display: flex;
 	align-items: center;
 
 	svg {
-		width: 1.2rem;
-		height: 1.2rem;
-		margin-right: 0.8rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-right: 0.5rem;
 	}
 
 	.tour-info-text {

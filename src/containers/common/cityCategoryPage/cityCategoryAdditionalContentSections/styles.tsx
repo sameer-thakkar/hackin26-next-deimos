@@ -16,7 +16,7 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	width: 100%;
 
 	${ThingsToDoSectionWrapper} {
-		margin: ${({ $noBlogs }) => ($noBlogs ? '4rem 0 0' : '4.8rem 0 0')};
+		margin: ${({ $noBlogs }) => ($noBlogs ? '2.5rem 0 0' : '3rem 0 0')};
 
 		.core-text-header {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -24,31 +24,31 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	}
 
 	${LongformWrapper} {
-		padding: 4.8rem 2.4rem 0;
+		padding: 3rem 1.5rem 0;
 	}
 
 	${BlogsContainer} {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 	}
 
 	.nearby-cities-carousel {
 		&-wrapper {
-			margin: 4.8rem 0 0;
+			margin: 3rem 0 0;
 		}
 
 		&-heading {
-			margin: 0 2.4rem 2.4rem;
+			margin: 0 1.5rem 1.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
 	}
 
 	.download-app-section-wrapper {
-		margin-top: 4.5rem;
+		margin-top: 2.8125rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
 		${ThingsToDoSectionWrapper} {
-			margin-top: 6.2rem;
+			margin-top: 3.875rem;
 
 			.core-text-header {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
@@ -56,19 +56,19 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 		}
 
 		${BlogsContainer} {
-			margin: 6.2rem 0 0 0;
+			margin: 3.875rem 0 0 0;
 		}
 
 		${LongformWrapper} {
-			padding: 6.2rem 0 0;
+			padding: 3.875rem 0 0;
 		}
 
 		.nearby-cities-carousel-wrapper {
-			margin: 6.2rem 0 0;
+			margin: 3.875rem 0 0;
 		}
 
 		.download-app-section-wrapper {
-			margin-top: 5.9rem;
+			margin-top: 3.6875rem;
 		}
 	}
 `;

@@ -4,7 +4,7 @@ import styled from 'styled-components';
 const HeaderWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	height: 5em;
+	height: 3.125rem;
 `;
 
 const TextWrapper = styled.div`
@@ -14,8 +14,8 @@ const TextWrapper = styled.div`
 `;
 
 const IconWrapper = styled.div`
-	width: 5em;
-	padding: 1.6em;
+	width: 3.125rem;
+	padding: 1rem;
 
 	svg {
 		height: 100%;

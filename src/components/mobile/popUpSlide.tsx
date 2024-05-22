@@ -42,28 +42,28 @@ const CorePopupSlideStyled = styled.div<{
 
 	.core-popup-slide-body {
 		position: fixed;
-		top: ${({ $fullHeight }) => ($fullHeight ? '6.5rem' : '')};
+		top: ${({ $fullHeight }) => ($fullHeight ? '4.0625rem' : '')};
 		bottom: 0;
 		left: 0;
 		background: ${colors.WHITE};
 		height: ${({ $fullHeight }) =>
-			$fullHeight ? 'calc(100% - 6.5rem)' : 'max-content'};
+			$fullHeight ? 'calc(100% - 4.0625rem)' : 'max-content'};
 		width: 100%;
 		transform: translate3d(0, 100%, 0);
 		transition: 200ms linear;
 	}
 
 	.core-popup-slide-body {
-		border-radius: 2rem 2rem 0px 0px;
+		border-radius: 1.25rem 1.25rem 0px 0px;
 
 		.selector-modal {
 			height: 100%;
 		}
 
 		.selection-list {
-			height: calc(100% - 9rem);
+			height: calc(100% - 5.625rem);
 			overflow: auto;
-			padding: 0 2.4rem;
+			padding: 0 1.5rem;
 		}
 
 		.modal-header {
@@ -71,17 +71,17 @@ const CorePopupSlideStyled = styled.div<{
 		}
 
 		.search-bar {
-			height: 5.2rem;
-			width: calc(100vw - 4.8rem);
-			border-radius: 0.8rem;
+			height: 3.25rem;
+			width: calc(100vw - 3rem);
+			border-radius: 0.5rem;
 			border: 1px solid ${colors.GREY_DS.G6};
 			background: ${colors.WHITE};
 			margin: 0 auto;
 
 			.search-icon {
-				margin: 0 1rem 0 1.8rem;
-				width: 1.2rem;
-				height: 1.2rem;
+				margin: 0 0.625rem 0 1.125rem;
+				width: 0.75rem;
+				height: 0.75rem;
 				fill: ${colors.GREY_DS.G2};
 			}
 
@@ -97,10 +97,10 @@ const CorePopupSlideStyled = styled.div<{
 		}
 
 		.selector-modal {
-			padding: 1.5rem 0 0;
+			padding: 0.9375rem 0 0;
 
 			.selection-list-item {
-				padding: 1.6rem 0;
+				padding: 1rem 0;
 				border-bottom: 1px solid ${colors.GREY_DS.G6};
 
 				span {
@@ -108,8 +108,8 @@ const CorePopupSlideStyled = styled.div<{
 				}
 
 				.selected-check {
-					width: 2rem;
-					height: 2rem;
+					width: 1.25rem;
+					height: 1.25rem;
 				}
 			}
 		}
@@ -128,19 +128,19 @@ const CorePopupSlideHeader = styled.div`
 	position: absolute;
 	left: 0;
 	right: 0;
-	padding: 2rem 2rem 0;
+	padding: 1.25rem 1.25rem 0;
 	opacity: 0;
 	transition: 200ms linear;
 
 	.core-popup-slide-heading {
 		color: ${colors.WHITE};
-		font-size: 2rem;
-		line-height: 2.5rem;
+		font-size: 1.25rem;
+		line-height: 1.5625rem;
 	}
 
 	svg {
-		height: 2.5rem;
-		width: 2.5rem;
+		height: 1.5625rem;
+		width: 1.5625rem;
 		float: right;
 		fill: ${colors.WHITE};
 	}
@@ -158,12 +158,12 @@ const CorePopupBackground = styled.div`
 `;
 
 const TopNotch = styled.div`
-	height: 0.4rem;
-	width: 3.4rem;
+	height: 0.25rem;
+	width: 2.125rem;
 	position: absolute;
 	left: 50%;
-	top: 0.6rem;
-	border-radius: 1.2rem;
+	top: 0.375rem;
+	border-radius: 0.75rem;
 	background: ${colors.GREY_DS.G6};
 	transform: translateX(-50%);
 `;
@@ -173,7 +173,7 @@ const TopDragger = styled.div`
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 2rem;
+	height: 1.25rem;
 `;
 
 type Props = {

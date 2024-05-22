@@ -16,20 +16,20 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 		background-color: white;
 
 		.core-tooltip:before {
-			bottom: -0.6em;
+			bottom: -0.375rem;
 			left: 56% !important;
 		}
 
 		.core-tooltip {
 			position: relative;
-			padding: 1.5em 2em;
+			padding: 0.9375rem 1.25rem;
 			box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.1);
 			overflow: ${({ hideOverflow }) => hideOverflow && 'hidden'};
 
 			&:before {
 				content: '';
-				width: 1.2em;
-				height: 1.2em;
+				width: 0.75rem;
+				height: 0.75rem;
 				display: none;
 				position: absolute;
 				background: white;
@@ -38,28 +38,28 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 			.core-tooltip-text {
 				margin: 0;
-				line-height: 1.5em;
-				font-size: 1.2em;
+				line-height: 0.9375rem;
+				font-size: 0.75rem;
 				// text-align: justify;
 
 				.login-wrapper {
-					margin-top: 1em;
+					margin-top: 0.625rem;
 					display: grid;
-					grid-row-gap: 1.6rem;
+					grid-row-gap: 1rem;
 
 					.login-button {
-						padding: 1rem;
-						margin-bottom: 1em;
+						padding: 0.625rem;
+						margin-bottom: 0.625rem;
 
 						svg {
-							width: 1.5em;
-							height: 1.5em;
+							width: 0.9375rem;
+							height: 0.9375rem;
 							margin-right: 0;
 							fill: white;
 						}
 
 						span {
-							margin-left: 0.75em;
+							margin-left: 0.4688rem;
 						}
 
 						&:last-child {
@@ -70,7 +70,7 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 				p {
 					// text-align: justify;
-					font-size: 1.4rem;
+					font-size: 0.875rem;
 				}
 			}
 		}
@@ -79,12 +79,12 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 	&.core-tooltip-tl {
 		.core-tooltip-container {
 			top: 0;
-			margin-top: 0.8em;
+			margin-top: 0.5rem;
 		}
 
 		.core-tooltip:before {
-			top: -0.6em;
-			left: 3.25em;
+			top: -0.375rem;
+			left: 2.0313rem;
 		}
 	}
 
@@ -93,19 +93,19 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 		height: 0;
 		left: 50%;
 		transform: translateX(-50%);
-		margin-top: 2em;
+		margin-top: 1.25rem;
 		z-index: 99;
 
 		.core-tooltip-container {
 			position: static;
-			width: 35em;
+			width: 21.875rem;
 
 			.core-tooltip {
 				position: static;
 
 				&:before {
-					top: -0.6em;
-					right: 2em;
+					top: -0.375rem;
+					right: 1.25rem;
 				}
 			}
 		}
@@ -113,12 +113,12 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 	&.core-tooltip-tr {
 		.core-tooltip-container {
-			margin-top: 0.8em;
+			margin-top: 0.5rem;
 		}
 
 		.core-tooltip:before {
-			top: -0.6em;
-			right: 3.25em;
+			top: -0.375rem;
+			right: 2.0313rem;
 		}
 	}
 
@@ -128,12 +128,12 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 		.core-tooltip-container {
 			bottom: 0;
-			margin-bottom: 0.8em;
+			margin-bottom: 0.5rem;
 		}
 
 		.core-tooltip:before {
-			bottom: -0.6em;
-			left: 3.25em;
+			bottom: -0.375rem;
+			left: 2.0313rem;
 		}
 	}
 
@@ -142,13 +142,13 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 		.core-tooltip-container {
 			bottom: 0;
-			margin-bottom: 2.5em;
-			width: 35em;
+			margin-bottom: 1.5625rem;
+			width: 21.875rem;
 			left: 0;
 		}
 
 		.core-tooltip:before {
-			bottom: -0.6em;
+			bottom: -0.375rem;
 			left: 50%;
 		}
 	}
@@ -156,36 +156,36 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 	&.core-tooltip-br {
 		.core-tooltip-container {
 			bottom: 0;
-			margin-bottom: 2.5em;
+			margin-bottom: 1.5625rem;
 		}
 
 		.core-tooltip:before {
-			bottom: -0.6em;
-			right: 3.25em;
+			bottom: -0.375rem;
+			right: 2.0313rem;
 		}
 	}
 
 	&.core-tooltip-l {
 		.core-tooltip-container {
-			margin-left: 0.8em;
+			margin-left: 0.5rem;
 		}
 
 		.core-tooltip:before {
 			top: 50%;
-			left: -0.6em;
-			margin-top: -0.6em;
+			left: -0.375rem;
+			margin-top: -0.375rem;
 		}
 	}
 
 	&.core-tooltip-r {
 		.core-tooltip-container {
-			margin-right: 0.8em;
+			margin-right: 0.5rem;
 		}
 
 		.core-tooltip:before {
 			top: 50%;
-			right: -0.6em;
-			margin-top: -0.6em;
+			right: -0.375rem;
+			margin-top: -0.375rem;
 		}
 	}
 
@@ -195,32 +195,32 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 	.cashback-info-section {
 		text-align: left;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		font-weight: 300;
 
 		.display-flex {
 			display: flex;
 			align-items: center;
-			padding-right: 1em;
+			padding-right: 0.625rem;
 		}
 
 		svg {
-			width: 1.2em;
-			height: 1.2em;
+			width: 0.75rem;
+			height: 0.75rem;
 
 			&.tooltip-svg {
 				fill: ${colors.GREY_DS.G2};
-				margin-left: 0.5em;
+				margin-left: 0.3125rem;
 			}
 		}
 
 		#info-icon {
-			margin-left: 2em;
+			margin-left: 1.25rem;
 		}
 
 		.info-item-wrapper {
-			margin-bottom: -2em;
-			padding-bottom: 2em;
+			margin-bottom: -1.25rem;
+			padding-bottom: 1.25rem;
 			cursor: pointer;
 
 			.info-item {
@@ -237,7 +237,7 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 
 			.tooltip-icon {
 				margin-left: 4px;
-				height: 1.2em;
+				height: 0.75rem;
 			}
 		}
 	}

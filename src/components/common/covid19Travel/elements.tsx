@@ -86,7 +86,7 @@ export const H2 = styled.h2`
 	font-weight: 500;
 	font-size: 32px;
 	line-height: 35px;
-	letter-spacing: -0.0025em;
+	letter-spacing: -0.0016rem;
 	margin-bottom: 24px;
 	@media (max-width: 768px) {
 		font-size: 24px;

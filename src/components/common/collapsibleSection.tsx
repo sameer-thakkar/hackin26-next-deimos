@@ -16,15 +16,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 const CollapsibleWrapper = styled.div`
 	padding: 0;
 	.collapsible-section-header {
-		padding: 3.2em 0 2.4em 0;
+		padding: 2rem 0 1.5rem 0;
 		justify-content: space-between;
 		h3.section-name {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
 		svg.arrow-icon {
-			width: 1.6em;
-			height: 1.6em;
+			width: 1rem;
+			height: 1rem;
 			fill: none !important;
 		}
 	}

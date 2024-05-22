@@ -116,9 +116,9 @@ const TotalPayableBlock = styled.div`
 `;
 
 const TotalPayableWrapper = styled.div`
-	padding-top: 3.2rem;
-	margin: 2rem 0;
-	border-top: 0.1rem solid ${colors.GREY_DS.G6};
+	padding-top: 2rem;
+	margin: 1.25rem 0;
+	border-top: 0.0625rem solid ${colors.GREY_DS.G6};
 `;
 
 type Props = {

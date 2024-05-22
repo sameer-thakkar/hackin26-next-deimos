@@ -20,34 +20,34 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 const ReviewsPageWrapper = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 `;
 
 const ProductNav = styled.div`
 	display: flex;
 	align-items: flex-start;
-	padding-bottom: 1.2rem;
-	margin-bottom: 1.6rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY.E2};
 
 	a {
-		margin-right: 1.1rem;
-		margin-top: 0.4rem;
-		padding: 1rem;
+		margin-right: 0.6875rem;
+		margin-top: 0.25rem;
+		padding: 0.625rem;
 		border-radius: 100%;
 		border: 1px solid ${colors.GREY.C4};
 
 		svg {
-			height: 2rem;
-			width: 2rem;
+			height: 1.25rem;
+			width: 1.25rem;
 		}
 	}
 
 	h1 {
 		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		font-size: 2.1rem;
-		letter-spacing: 0.04rem;
+		font-size: 1.3125rem;
+		letter-spacing: 0.025rem;
 	}
 `;
 

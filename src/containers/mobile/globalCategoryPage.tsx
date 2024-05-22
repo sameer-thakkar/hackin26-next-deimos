@@ -126,15 +126,15 @@ const GlobalStyle = createGlobalStyle`
 
 const CategoryPageWrapper = styled.div`
 	.filters-section-container {
-		height: 3.6em;
+		height: 2.25rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		background: ${colors.WHITE};
-		box-shadow: 0 1em 2em rgba(0, 0, 0, 0.2);
-		border-radius: 0.6em;
+		box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.2);
+		border-radius: 0.375rem;
 		z-index: 1;
-		padding: 0 1.2em;
+		padding: 0 0.75rem;
 
 		.filters-text {
 			color: ${colors.GREY['44']};
@@ -142,9 +142,9 @@ const CategoryPageWrapper = styled.div`
 		}
 
 		.sort-icon {
-			margin: 0.3em 0 0 0.6em;
-			width: 1.2em;
-			height: 1.2em;
+			margin: 0.1875rem 0 0 0.375rem;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 
@@ -153,32 +153,32 @@ const CategoryPageWrapper = styled.div`
 		bottom: 0;
 		padding: 0;
 		margin-top: 0;
-		border-top-left-radius: 1em;
-		border-top-right-radius: 1em;
+		border-top-left-radius: 0.625rem;
+		border-top-right-radius: 0.625rem;
 	}
 
 	.modal-filters-selection {
-		border-top-left-radius: 1em;
-		border-top-right-radius: 1em;
+		border-top-left-radius: 0.625rem;
+		border-top-right-radius: 0.625rem;
 		height: auto;
 		position: fixed;
 		bottom: 0;
 		margin-top: 0;
-		padding: 0 0 2rem;
+		padding: 0 0 1.25rem;
 
 		.sort-orders {
-			padding: 0 2.4rem;
-			margin-top: 1.2rem;
+			padding: 0 1.5rem;
+			margin-top: 0.75rem;
 		}
 	}
 
 	.mobile-list-wrapper {
-		margin-top: 1.2em;
+		margin-top: 0.75rem;
 	}
 
 	.mobile-grid-wrapper {
 		flex-direction: column;
-		padding: 0 1.6em;
+		padding: 0 1rem;
 		align-items: center;
 		overflow-x: hidden;
 	}
@@ -188,23 +188,23 @@ const CategoryPageWrapper = styled.div`
 	}
 
 	.product-list-wrapper {
-		margin-bottom: 3.2rem;
+		margin-bottom: 2rem;
 	}
 
 	.top-experiences-heading {
-		margin-left: 2.4rem;
+		margin-left: 1.5rem;
 		color: ${colors.GREY_DS.G2};
 		margin-top: ${({
 			// @ts-expect-error TS(2339): Property 'hasCollections' does not exist on type '... Remove this comment to see the full error message
 			hasCollections,
-		}) => (hasCollections ? 0 : '3.2rem')};
+		}) => (hasCollections ? 0 : '2rem')};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
 
 const CategoryNameContainer = styled.div`
 	display: flex;
-	margin: 3.2rem 2.4rem 2.4rem;
+	margin: 2rem 1.5rem 1.5rem;
 	justify-content: flex-start;
 	align-items: center;
 	outline: none;
@@ -215,9 +215,9 @@ const CategoryNameContainer = styled.div`
 	}
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
-		margin-left: 0.8em;
+		width: 1rem;
+		height: 1rem;
+		margin-left: 0.5rem;
 
 		path {
 			stroke: ${colors.GREY['44']};
@@ -226,17 +226,17 @@ const CategoryNameContainer = styled.div`
 `;
 
 const TopAttractionsWrapper = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 
 	.top-attractions-heading {
-		margin: 0 0 2.4rem 2.4rem;
+		margin: 0 0 1.5rem 1.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
 
 const ResultsDataAndCityName = styled.div`
 	display: flex;
-	margin: 3.2rem 2.4rem 0;
+	margin: 2rem 1.5rem 0;
 	justify-content: space-between;
 	align-items: flex-end;
 
@@ -256,11 +256,11 @@ const ProductsNotFoundContainer = styled.div`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	margin: 2.4em 0;
+	margin: 1.5rem 0;
 
 	svg {
-		width: 24em;
-		height: 24em;
+		width: 15rem;
+		height: 15rem;
 	}
 
 	p.no-results-text {
@@ -272,7 +272,7 @@ const ProductsNotFoundContainer = styled.div`
 export const CategoryModalContent = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-bottom: 1.2em;
+	margin-bottom: 0.75rem;
 
 	.modal-heading-section {
 		margin: 0;
@@ -283,11 +283,11 @@ export const CategoryHeadingSection = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin: 1.6rem 2.4rem;
+	margin: 1rem 1.5rem;
 
 	svg {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1rem;
+		height: 1rem;
 
 		path {
 			stroke: ${colors.GREY['44']};
@@ -296,31 +296,31 @@ export const CategoryHeadingSection = styled.div`
 `;
 
 const Divider = styled.div`
-	width: calc(100vw - 4.8rem);
+	width: calc(100vw - 3rem);
 	height: 1px;
 	background: ${colors.GREY['E2']};
 	margin: auto;
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 0.8rem 0 0;
+	margin: 0.5rem 0 0;
 
 	.bread-crumb-wrapper {
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 	}
 `;
 
 const FeedSectionContainer = styled.div`
-	margin: 4.8rem 0;
+	margin: 3rem 0;
 	position: relative;
 
 	> .view-all .nearby-cities-see-all {
-		top: 0.4rem;
+		top: 0.25rem;
 	}
 `;
 
 const FeedSectionHeader = styled.div`
-	margin: 0 2.4rem 2.4rem;
+	margin: 0 1.5rem 1.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 

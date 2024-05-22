@@ -42,12 +42,12 @@ const TourSlotsWrapper = styled.div<{
 	$isHighlighted?: boolean;
 	isSoldOut?: boolean;
 }>`
-	border: 0.1rem solid ${colors.GREY.E2};
-	border-radius: 0.6rem;
+	border: 0.0625rem solid ${colors.GREY.E2};
+	border-radius: 0.375rem;
 	cursor: pointer;
 	width: 100%;
-	margin-bottom: 1.2rem;
-	padding: 1.6rem 2rem;
+	margin-bottom: 0.75rem;
+	padding: 1rem 1.25rem;
 	display: flex;
 	justify-content: space-between;
 	${({ $isHighlighted }) =>
@@ -76,8 +76,8 @@ const TourSlotsWrapper = styled.div<{
 		}
 	}
 	@media (max-width: 768px) {
-		padding: 1.2rem;
-		margin-bottom: 1.2rem;
+		padding: 0.75rem;
+		margin-bottom: 0.75rem;
 	}
 `;
 
@@ -121,8 +121,8 @@ const TimeSlotDiscount = styled.span<{
 					background-color: ${colors.SOOTHING_GREEN};
 					color: ${colors.GREEN_3};
 				`}
-		border-radius: 0.2rem;
-		padding: 0.2rem 0.4rem;
+		border-radius: 0.125rem;
+		padding: 0.125rem 0.25rem;
 		display: inline-block !important;
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 	}
@@ -132,7 +132,7 @@ const DiscountedPrice = styled.span<{
 	$isHighlighted?: boolean;
 }>`
 	display: inline-block !important;
-	margin-left: 0.4rem;
+	margin-left: 0.25rem;
 	color: ${({ $isHighlighted }) =>
 		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};

@@ -57,13 +57,13 @@ const MyBookingsScreen = dynamic(() =>
 );
 
 const ProfileContentWrapper = styled.div`
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: 0 auto;
 	.credits-subsection {
-		margin-top: 5em;
+		margin-top: 3.125rem;
 
 		.credits-info-desc {
-			margin-top: 1.6rem;
+			margin-top: 1rem;
 		}
 
 		h1,
@@ -75,7 +75,7 @@ const ProfileContentWrapper = styled.div`
 
 		h3 {
 			font-family: halyard-display;
-			font-size: 2.4rem;
+			font-size: 1.5rem;
 			font-weight: 400;
 			line-height: 28px;
 			letter-spacing: 0.8px;
@@ -84,7 +84,7 @@ const ProfileContentWrapper = styled.div`
 		}
 
 		h4 {
-			font-size: 1.6em;
+			font-size: 1rem;
 		}
 
 		p {
@@ -93,14 +93,14 @@ const ProfileContentWrapper = styled.div`
 		}
 
 		.total-credits-note {
-			margin-top: 1.2em;
+			margin-top: 0.75rem;
 			justify-content: flex-start;
 			display: flex;
 			align-items: flex-end;
 
 			img {
-				width: 2.4em;
-				height: 2.4em;
+				width: 1.5rem;
+				height: 1.5rem;
 			}
 
 			span {
@@ -109,8 +109,8 @@ const ProfileContentWrapper = styled.div`
 			}
 		}
 
-		.empty-credits-note {
-			margin-top: 1em;
+		NaNrempty-credits-note {
+			margin-top: 0.625rem;
 
 			span {
 				${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)}
@@ -126,14 +126,14 @@ const ProfileContentWrapper = styled.div`
 				margin-top: 0;
 
 				.circular-list-inner-wrapper {
-					transform: scale(0.92) translateX(-5.5em);
+					transform: scale(0.92) translateX(-3.4375rem);
 				}
 			}
 		}
 
 		.product-card-list-wrapper {
 			width: 100%;
-			margin-top: 2em;
+			margin-top: 1.25rem;
 		}
 	}
 
@@ -141,51 +141,51 @@ const ProfileContentWrapper = styled.div`
 		display: flex;
 		background: ${colors.SOOTHING_GREEN};
 		width: 50vw;
-		height: 20em;
+		height: 12.5rem;
 		justify-content: space-between;
 
 		.coins-image {
-			margin-right: 1.6em;
+			margin-right: 1rem;
 
 			img {
-				height: 18.6em;
+				height: 11.625rem;
 			}
 		}
 
 		.content-section {
 			display: flex;
 			flex-direction: column;
-			padding: 2.4em;
+			padding: 1.5rem;
 
 			.heading {
-				font-size: 2.2em;
+				font-size: 1.375rem;
 				font-family: 'halyard-display, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 				font-weight: 600;
 				color: #185332;
-				margin-bottom: 0.8em;
-				line-height: 1em;
+				margin-bottom: 0.5rem;
+				line-height: 0.625rem;
 			}
 
 			.sub-text {
-				font-size: 1.1em;
+				font-size: 0.6875rem;
 				font-family: 'halyard-text, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 				font-weight: normal;
 				color: #185332;
-				margin-bottom: 1.6em;
+				margin-bottom: 1rem;
 				max-width: 65%;
-				line-height: 1em;
+				line-height: 0.625rem;
 			}
 
 			.buy-now {
 				cursor: pointer;
 				text-align: center;
-				width: 12em;
-				height: 4.8em;
+				width: 7.5rem;
+				height: 3rem;
 				background: ${colors.OKAY_GREEN};
-				padding: 1.6em 0;
+				padding: 1rem 0;
 
 				span {
-					font-size: 1.6em;
+					font-size: 1rem;
 					font-weight: 800;
 					color: ${colors.WHITE};
 					font-family: 'halyard-display, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';

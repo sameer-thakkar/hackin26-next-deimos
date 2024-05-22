@@ -32,8 +32,8 @@ const NoSearchResultFound = dynamic(
 );
 
 const SearchedQueryHeading = styled.div`
-	width: 120rem;
-	margin: 2.4rem auto 0;
+	width: 75rem;
+	margin: 1.5rem auto 0;
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)}
 		color: ${colors.GREY_DS.G2};

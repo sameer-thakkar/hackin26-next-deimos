@@ -18,14 +18,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
-	width: ${({ isNarrow }) => (isNarrow ? '100%' : '40rem')};
-	padding: ${({ isNarrow }) => (isNarrow ? '1.6rem' : '1.2rem 1.6rem')};
+	width: ${({ isNarrow }) => (isNarrow ? '100%' : '25rem')};
+	padding: ${({ isNarrow }) => (isNarrow ? '1rem' : '0.75rem 1rem')};
 	border-radius: 6px;
 	cursor: default;
 	background-color: ${colors.FADED_PALE};
 
 	.availability-text {
-		margin-bottom: ${({ isNarrow }) => (isNarrow ? '0.6rem' : '0.8rem')};
+		margin-bottom: ${({ isNarrow }) => (isNarrow ? '0.375rem' : '0.5rem')};
 
 		span {
 			${({ isNarrow }) =>
@@ -36,7 +36,7 @@ const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
 				)};
 			color: ${({ isNarrow }) =>
 				isNarrow ? COLORS.TEXT.PEACHY_ORANGE_3 : colors.GREY['44']};
-			font-size: ${({ isNarrow }) => isNarrow && '1.4rem'};
+			font-size: ${({ isNarrow }) => isNarrow && '0.875rem'};
 		}
 	}
 
@@ -53,8 +53,8 @@ const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
 
 	@media (max-width: 768px) {
 		width: auto;
-		padding: 1.2rem;
-		margin: 0 2.4rem;
+		padding: 0.75rem;
+		margin: 0 1.5rem;
 	}
 `;
 

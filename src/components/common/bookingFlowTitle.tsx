@@ -16,14 +16,14 @@ const BookingFlowTitleStyled = styled.div`
 `;
 
 const Span = styled.span`
-	margin-left: 1.5rem;
+	margin-left: 0.9375rem;
 
 	a {
 		text-decoration: underline;
 	}
 
 	@media (max-width: 768px) {
-		margin: 0 0 0.75rem 0;
+		margin: 0 0 0.4688rem 0;
 		display: block;
 	}
 `;

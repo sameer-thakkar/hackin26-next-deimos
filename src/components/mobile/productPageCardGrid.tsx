@@ -12,18 +12,18 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 const ListWrapper = styled.div`
 	overflow: visible;
 	position: relative;
-	margin: 0 -2.4rem;
+	margin: 0 -1.5rem;
 `;
 
 const GridWrapper = styled.div`
 	display: flex;
 	overflow-x: auto;
 	-webkit-overflow-scrolling: touch;
-	padding: 1.2rem 0.8rem 2.4rem 2.4rem;
+	padding: 0.75rem 0.5rem 1.5rem 1.5rem;
 	transform: translateZ(0);
 
 	scroll-snap-type: x mandatory;
-	scroll-padding: 2.4rem;
+	scroll-padding: 1.5rem;
 
 	.product-card-on-visible {
 		scroll-snap-align: start;

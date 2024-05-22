@@ -11,38 +11,38 @@ const HtmlSectionWrapper = styled.div`
 	width: 90%;
 
 	.content-html p {
-		font-size: 1.7rem;
-		line-height: 1.7em;
+		font-size: 1.0625rem;
+		line-height: 1.8rem;
 	}
 
 	@media (max-width: 768px) {
 		width: 100%;
-		font-size: 1rem;
+		font-size: 0.625rem;
 
 		h2 {
-			margin-top: 1rem;
+			margin-top: 0.625rem;
 			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: 600;
-			font-size: 1.6rem;
+			font-size: 1rem;
 			color: #121212;
 		}
 
 		h3 {
-			margin-top: 1rem;
+			margin-top: 0.625rem;
 			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: 600;
-			font-size: 1.6rem;
+			font-size: 1rem;
 			color: #121212;
 		}
 
 		ul {
-			padding: 0 0 0 1.8em;
-			margin-top: 1rem;
+			padding: 0 0 0 1.125rem;
+			margin-top: 0.625rem;
 			list-style: disc;
 
 			li {
 				line-height: 1.7;
-				font-size: 1.5em;
+				font-size: 0.9375rem;
 			}
 		}
 
@@ -55,8 +55,8 @@ const HtmlSectionWrapper = styled.div`
 		a:not(.block):not(sup),
 		p:not(.block):not(sup) {
 			line-height: 1.7;
-			font-size: 1.5rem;
-			margin-top: 1em;
+			font-size: 0.9375rem;
+			margin-top: 0.9375rem;
 			margin-bottom: 0;
 		}
 

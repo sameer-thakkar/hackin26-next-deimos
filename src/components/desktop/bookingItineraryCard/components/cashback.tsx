@@ -47,7 +47,7 @@ const Container = styled.div<{ $isMobile: boolean }>`
 			  })};
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.625rem;
 `;
 
 const Amount = styled.div`

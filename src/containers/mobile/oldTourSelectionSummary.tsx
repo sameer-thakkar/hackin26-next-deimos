@@ -19,7 +19,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelectionsWrapper = styled.div`
 	width: 100%;
-	padding: 1.6rem 2.4rem;
+	padding: 1rem 1.5rem;
 	background: ${colors.GREY.F8};
 `;
 
@@ -27,16 +27,16 @@ const TourDetails = styled.div`
 	display: grid;
 	grid-template-areas: 'step name edit' '. selections .';
 	grid-template-columns: max-content auto max-content;
-	margin-bottom: ${props => ((props as any).isLastTab ? '0' : '2rem')};
+	margin-bottom: ${props => ((props as any).isLastTab ? '0' : '1.25rem')};
 	position: relative;
 
 	&:not(:last-child):after {
-		height: calc(100% + -0.7rem);
+		height: calc(100% + -0.4375rem);
 		content: '';
 		border-right: 1px dashed #888888;
 		position: absolute;
-		left: 1.35rem;
-		top: 2.65rem;
+		left: 0.8438rem;
+		top: 1.6563rem;
 		z-index: 0;
 	}
 `;
@@ -45,15 +45,15 @@ const StepNumber = styled.div`
 	grid-area: step;
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY['88']};
-	margin-right: 0.8rem;
-	height: 2.8rem;
-	width: 2.8rem;
+	margin-right: 0.5rem;
+	height: 1.75rem;
+	width: 1.75rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	color: ${colors.GREY['88']};
 	${getFontDetailsByLabel(TYPE_LABELS.TABLE_SMALL_HEAVY)};
-	line-height: 2.4rem;
+	line-height: 1.5rem;
 `;
 
 const TourName = styled.div`
@@ -82,7 +82,7 @@ const EditSection = styled.div`
 
 	.edit-text {
 		text-align: right;
-		margin-left: 2.4rem;
+		margin-left: 1.5rem;
 		color: ${colors.BEACH1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}

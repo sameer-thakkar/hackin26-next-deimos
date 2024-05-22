@@ -5,10 +5,10 @@ import colors from 'Static/typography/colors';
 export const FormWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 
 	@media (max-width: 768px) {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 	}
 `;
 
@@ -17,12 +17,12 @@ export const FormElementWrapper = styled.div<{
 	$halfWidth?: boolean;
 }>`
 	display: flex;
-	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+	margin-bottom: ${({ $errored }) => ($errored ? '1.25rem' : '0')};
 	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
 	align-items: flex-end;
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -36,19 +36,19 @@ export const FieldRowWrapper = styled.div<{
 	$errored?: boolean;
 }>`
 	display: flex;
-	margin-top: 3.2rem;
-	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+	margin-top: 2rem;
+	margin-bottom: ${({ $errored }) => ($errored ? '1.25rem' : '0')};
 
 	@media (max-width: 768px) {
 		display: block;
 		margin-top: 0;
 
 		& ${FormElementWrapper}:first-of-type {
-			margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+			margin-bottom: ${({ $errored }) => ($errored ? '1.25rem' : '0')};
 		}
 
 		& ${FormElementWrapper}:last-of-type {
-			margin-top: ${({ $errored }) => ($errored ? '4.4rem' : '2.4rem')};
+			margin-top: ${({ $errored }) => ($errored ? '2.75rem' : '1.5rem')};
 		}
 	}
 `;
@@ -57,14 +57,14 @@ export const FieldRowWrapperColumnLayout = styled(FieldRowWrapper)<{
 	$errored?: boolean;
 }>`
 	flex-direction: column;
-	gap: ${({ $errored }) => ($errored ? '5.2rem' : '3.2rem')};
+	gap: ${({ $errored }) => ($errored ? '3.25rem' : '2rem')};
 `;
 
 export const FieldWrapper = styled.div<{
 	$halfWidth?: boolean;
 }>`
 	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
-	padding-right: 2.4rem;
+	padding-right: 1.5rem;
 
 	input {
 		::placeholder {
@@ -87,7 +87,7 @@ export const FieldWrapper = styled.div<{
 		padding-right: 0;
 
 		&:nth-child(2) {
-			padding-left: 1.2rem;
+			padding-left: 0.75rem;
 		}
 	}
 `;
@@ -118,10 +118,10 @@ export const InputField = styled.div<{
 `;
 
 export const SecurityTextWrapper = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 
 	@media (max-width: 768px) {
-		margin-top: 2.8rem;
+		margin-top: 1.75rem;
 	}
 `;
 

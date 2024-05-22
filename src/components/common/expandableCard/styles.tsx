@@ -18,26 +18,26 @@ export const StyledSliderCard = styled.div<{
 	$hasNoDescription?: boolean;
 }>`
 	display: flex;
-	width: 27rem;
-	height: 32.2rem;
+	width: 16.875rem;
+	height: 20.125rem;
 	position: relative;
 	flex-shrink: 0;
-	margin-right: 1.6rem;
+	margin-right: 1rem;
 	cursor: pointer;
 	z-index: 0;
 	${({ $scaleUpEffect, $isOnScreen }) =>
 		$scaleUpEffect &&
-		`	@media (max-width: 768px) {
-		transition: transform 0.5s ease-out;
-		transform: scale(0.8) translateX(-3.6rem);
-		${$isOnScreen && `transform: scale(1) translateX(0);`}
+		`    @media (max-width: 768px) {
+        transition: transform 0.5s ease-out;
+        transform: scale(0.8) translateX(-2.25rem);
+        ${$isOnScreen && `transform: scale(1) translateX(0);`}
 	}
 	`}
 
 	.card-body {
 		position: relative;
 		overflow: hidden;
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 		clip-path: view-box;
 		height: 100%;
 		width: 100%;
@@ -68,15 +68,15 @@ export const StyledSliderCard = styled.div<{
 
 	.card-rank-tag-wrapper {
 		position: absolute;
-		top: -0.6rem;
-		left: 1.2rem;
+		top: -0.375rem;
+		left: 0.75rem;
 		display: flex;
 	}
 
 	.card-rank-tag {
 		background: ${Colors.CANDY_1};
-		height: 2rem;
-		width: 2.8rem;
+		height: 1.25rem;
+		width: 1.75rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -86,7 +86,7 @@ export const StyledSliderCard = styled.div<{
 		&-text {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 			color: ${Colors.WHITE};
-			padding-top: 0.6rem;
+			padding-top: 0.375rem;
 		}
 
 		&-shadow {
@@ -96,35 +96,35 @@ export const StyledSliderCard = styled.div<{
 		}
 
 		&--shadow-left {
-			border: 0.4rem solid transparent;
-			border-bottom: 0.4rem solid #7d003c;
-			border-right: 0.4rem solid #7d003c;
+			border: 0.25rem solid transparent;
+			border-bottom: 0.25rem solid #7d003c;
+			border-right: 0.25rem solid #7d003c;
 		}
 
 		&--shadow-right {
-			border: 0.4rem solid transparent;
-			border-bottom: 0.4rem solid #7d003c;
-			border-left: 0.4rem solid #7d003c;
+			border: 0.25rem solid transparent;
+			border-bottom: 0.25rem solid #7d003c;
+			border-left: 0.25rem solid #7d003c;
 		}
 
 		&:before {
 			content: '';
 			position: absolute;
-			top: 1.9rem;
+			top: 1.1875rem;
 			left: 0;
-			border-left: 1.4rem solid ${Colors.CANDY_1};
-			border-bottom: 0.8rem solid transparent;
-			border-top: 0.8rem solid ${Colors.CANDY_1};
+			border-left: 0.875rem solid ${Colors.CANDY_1};
+			border-bottom: 0.5rem solid transparent;
+			border-top: 0.5rem solid ${Colors.CANDY_1};
 		}
 
 		&:after {
 			content: '';
 			position: absolute;
-			top: 1.9rem;
+			top: 1.1875rem;
 			right: 0;
-			border-right: 1.4rem solid ${Colors.CANDY_1};
-			border-bottom: 0.8rem solid transparent;
-			border-top: 0.8rem solid ${Colors.CANDY_1};
+			border-right: 0.875rem solid ${Colors.CANDY_1};
+			border-bottom: 0.5rem solid transparent;
+			border-top: 0.5rem solid ${Colors.CANDY_1};
 		}
 	}
 
@@ -133,7 +133,7 @@ export const StyledSliderCard = styled.div<{
 		flex-direction: column;
 		color: ${Colors.WHITE};
 		z-index: 3;
-		padding: 1.6rem;
+		padding: 1rem;
 		background: linear-gradient(
 			188.04deg,
 			rgba(21, 1, 42, 0) 12.76%,
@@ -144,8 +144,8 @@ export const StyledSliderCard = styled.div<{
 
 		&-pills-container {
 			display: flex;
-			gap: 0.8rem;
-			margin-bottom: 1.2rem;
+			gap: 0.5rem;
+			margin-bottom: 0.75rem;
 			flex-wrap: wrap;
 			width: 100%;
 		}
@@ -153,7 +153,7 @@ export const StyledSliderCard = styled.div<{
 		&-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			color: ${Colors.WHITE};
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 		}
 
 		&-description {
@@ -162,32 +162,32 @@ export const StyledSliderCard = styled.div<{
 			-webkit-box-orient: vertical;
 			overflow: hidden;
 			text-overflow: ellipsis;
-			margin-bottom: 0.8rem;
-			max-width: 35.2rem;
+			margin-bottom: 0.5rem;
+			max-width: 22rem;
 			display: -webkit-box;
 			height: ${({ $hideDescriptionByDefault }) =>
-				$hideDescriptionByDefault ? '0' : '6rem'};
+				$hideDescriptionByDefault ? '0' : '3.75rem'};
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1) 100ms;
 		}
 		&-description * {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-			font-size: 1.4rem;
-			line-height: 2rem;
+			font-size: 0.875rem;
+			line-height: 1.25rem;
 			color: ${Colors.WHITE} !important;
 		}
 
 		&-persona-info {
 			&-container {
 				display: flex;
-				gap: 0.4rem;
+				gap: 0.25rem;
 				align-items: center;
-				margin-bottom: 0.4rem;
+				margin-bottom: 0.25rem;
 			}
 
 			&-label {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				color: ${Colors.WHITE};
-				margin-bottom: 0.2rem;
+				margin-bottom: 0.125rem;
 			}
 		}
 	}
@@ -195,12 +195,12 @@ export const StyledSliderCard = styled.div<{
 	.content-wrapper {
 		display: flex;
 		flex-direction: column;
-		padding-top: 8rem;
+		padding-top: 5rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
-		width: 38.4rem;
-		height: 34.7rem;
+		width: 24rem;
+		height: 21.6875rem;
 		margin-right: 0;
 		animation: unset;
 		transition: ${({ $skipTransition }) =>
@@ -211,13 +211,13 @@ export const StyledSliderCard = styled.div<{
 
 		.card-image-container {
 			height: ${({ $hasNoDescription }) =>
-				$hasNoDescription ? '100%' : '24rem'};
+				$hasNoDescription ? '100%' : '15rem'};
 		}
 
 		.card-video-container {
 			width: ${({ $hasNoDescription }) =>
-				$hasNoDescription ? '79.2rem' : '55.52rem'};
-			height: 34.7rem;
+				$hasNoDescription ? '49.5rem' : '34.7rem'};
+			height: 21.6875rem;
 			right: 0;
 			left: unset;
 		}
@@ -230,25 +230,25 @@ export const StyledSliderCard = styled.div<{
 			);
 
 			&-heading {
-				margin-bottom: 1.2rem;
+				margin-bottom: 0.75rem;
 			}
 
 			&-description {
-				height: 6rem;
+				height: 3.75rem;
 				transition: height 450ms cubic-bezier(0.7, 0, 0.3, 1);
-				margin-bottom: 1.2rem;
+				margin-bottom: 0.75rem;
 			}
 
 			&-pills-container {
-				width: 35.2rem;
-				max-width: 35.2rem;
-				margin-bottom: 1.6rem;
+				width: 22rem;
+				max-width: 22rem;
+				margin-bottom: 1rem;
 			}
 
 			&-persona-info {
 				&-container {
-					width: 35.2rem;
-					max-width: 35.2rem;
+					width: 22rem;
+					max-width: 22rem;
 				}
 
 				&-label {
@@ -258,26 +258,26 @@ export const StyledSliderCard = styled.div<{
 		}
 
 		.card-rank-tag {
-			height: 2.4rem;
-			width: 3.4rem;
+			height: 1.5rem;
+			width: 2.125rem;
 
 			&-text {
-				padding-top: 0.8rem;
+				padding-top: 0.5rem;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			}
 
 			&:before {
-				top: 2.4rem;
-				border-left: 1.8rem solid ${Colors.CANDY_1};
-				border-bottom: 0.9rem solid transparent;
-				border-top: 0.9rem solid ${Colors.CANDY_1};
+				top: 1.5rem;
+				border-left: 1.125rem solid ${Colors.CANDY_1};
+				border-bottom: 0.5625rem solid transparent;
+				border-top: 0.5625rem solid ${Colors.CANDY_1};
 			}
 
 			&:after {
-				top: 2.4rem;
-				border-right: 1.7rem solid ${Colors.CANDY_1};
-				border-bottom: 0.9rem solid transparent;
-				border-top: 0.9rem solid ${Colors.CANDY_1};
+				top: 1.5rem;
+				border-right: 1.0625rem solid ${Colors.CANDY_1};
+				border-bottom: 0.5625rem solid transparent;
+				border-top: 0.5625rem solid ${Colors.CANDY_1};
 			}
 		}
 	}
@@ -293,14 +293,14 @@ export const StyledSliderCard = styled.div<{
 		$isExpanded &&
 		css`
 			@media only screen and (min-width: 768px), print {
-				width: 79.2rem;
+				width: 49.5rem;
 
 				.card-content {
 					height: 100%;
-					padding-right: 15rem;
+					padding-right: 9.375rem;
 					padding-top: unset;
 					width: fit-content;
-					min-width: ${$hasNoDescription ? '45rem' : 'unset'};
+					min-width: ${$hasNoDescription ? '28.125rem' : 'unset'};
 					background: ${$hasNoDescription
 						? 'linear-gradient(266.37deg, rgba(21, 1, 42, 0) 9.39%, rgba(21, 1, 42, 0.61) 24.78%, #15012A 39.92%)'
 						: 'linear-gradient(271.47deg, rgba(21, 1, 42, 0) 8.67%, #15012a 39.48%)'};
@@ -308,8 +308,8 @@ export const StyledSliderCard = styled.div<{
 					&-description {
 						-webkit-line-clamp: ${$expandedContentLineClamp ?? '5'};
 						height: ${$overflowingDescription
-							? $expandedContentHeight || '10rem'
-							: '6rem'}; // if theres overflowing content, slides up by increasing the height
+							? $expandedContentHeight || '6.25rem'
+							: '3.75rem'}; // if theres overflowing content, slides up by increasing the height
 					}
 				}
 			}
@@ -320,7 +320,7 @@ export const StyledSliderCard = styled.div<{
 		$wideCardVariant &&
 		css`
 			@media only screen and (min-width: 768px), print {
-				width: 58.8rem;
+				width: 36.75rem;
 
 				.card-content {
 					background: linear-gradient(
@@ -334,8 +334,8 @@ export const StyledSliderCard = styled.div<{
 				}
 
 				.card-image-container {
-					width: 55.52rem;
-					height: 34.7rem;
+					width: 34.7rem;
+					height: 21.6875rem;
 					right: 0;
 					left: unset;
 				}

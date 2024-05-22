@@ -8,7 +8,7 @@ import Conditional from './conditional';
 const Button = styled.button`
 	width: 100%;
 	.paypal-button.paypal-button-color-gold {
-		min-height: 4.5rem;
+		min-height: 2.8125rem;
 		background: #ffc439;
 		color: #111;
 		position: relative;
@@ -29,7 +29,7 @@ const Button = styled.button`
 		justify-content: space-evenly;
 		align-items: center;
 		width: 40%;
-		padding: 0.5rem 1rem;
+		padding: 0.3125rem 0.625rem;
 	}
 	img {
 		height: 65%;
@@ -38,27 +38,27 @@ const Button = styled.button`
 		color: #2c2e2f;
 		display: inline-block;
 		white-space: pre;
-		font-size: 1.7rem;
-		line-height: 3rem;
+		font-size: 1.0625rem;
+		line-height: 1.875rem;
 		margin-top: -2px;
-		margin-right: 0.5rem;
+		margin-right: 0.3125rem;
 		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	}
 	.paypal-button-text.right {
-		margin-left: 0.5rem;
+		margin-left: 0.3125rem;
 	}
 	@media (max-width: 768px) {
 		.tagline {
-			font-size: 1rem;
-			line-height: 1.2rem;
+			font-size: 0.625rem;
+			line-height: 0.75rem;
 		}
 		.paypal-button.paypal-button-color-gold {
-			min-height: 5rem;
+			min-height: 3.125rem;
 		}
 	}
 	.paypal-button-text.tagline {
-		font-size: 1.4rem;
-		line-height: 2.8rem;
+		font-size: 0.875rem;
+		line-height: 1.75rem;
 	}
 `;
 

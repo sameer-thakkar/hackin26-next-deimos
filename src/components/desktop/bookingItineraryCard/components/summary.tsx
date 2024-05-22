@@ -51,7 +51,7 @@ const FlexLayout = styled.div`
 
 const ColumnLayoutWithGap = styled(FlexLayout)`
 	flex-direction: column;
-	gap: 1.6rem;
+	gap: 1rem;
 `;
 
 const Spacing = styled.div`
@@ -74,13 +74,13 @@ const BillableCurrency = styled.div`
 const LivePricingContainer = styled.div<{
 	$isLivePricingDisclaimerVisible: boolean;
 }>`
-	margin-top: 1.6rem;
-	margin-bottom: 1.6rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 
 	${({ $isLivePricingDisclaimerVisible }) =>
 		$isLivePricingDisclaimerVisible &&
-		'margin-top: 1.2rem; margin-left: -1.6rem; margin-right: -1.6rem;'}
+		'margin-top: 0.75rem; margin-left: -1rem; margin-right: -1rem;'}
 
 	${LivePriceStripContainer} {
 		background: linear-gradient(
@@ -90,7 +90,7 @@ const LivePricingContainer = styled.div<{
 		);
 
 		& > div {
-			line-height: 2rem;
+			line-height: 1.25rem;
 			color: ${colors.GREY['66']};
 		}
 	}

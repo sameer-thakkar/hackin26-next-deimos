@@ -21,7 +21,7 @@ const LoaderModalWrapper = styled.div<{ $fadeout: boolean }>`
 			opacity: 0;
 		}
 	}
-	padding: 6rem;
+	padding: 3.75rem;
 	animation: name duration timing-function delay iteration-count direction
 		fill-mode;
 	& > * {
@@ -32,21 +32,21 @@ const LoaderModalWrapper = styled.div<{ $fadeout: boolean }>`
 `;
 
 const LoaderImageWrapper = styled.div<{ isDesktop: boolean }>`
-	margin: -2.9rem auto 0;
-	width: 25.4rem;
-	height: 25.4rem;
+	margin: -1.8125rem auto 0;
+	width: 15.875rem;
+	height: 15.875rem;
 	overflow: hidden;
 	@media (max-width: 768px) {
-		width: 25.4rem;
-		height: 25.4rem;
-		margin-top: -3.1rem;
+		width: 15.875rem;
+		height: 15.875rem;
+		margin-top: -1.9375rem;
 	}
 `;
 const LoaderTextWrapper = styled.div<{ isDesktop: boolean }>`
 	text-align: center;
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: ${({ isDesktop }) => (isDesktop ? '0.4rem' : '0.8rem')};
+		margin-bottom: ${({ isDesktop }) => (isDesktop ? '0.25rem' : '0.5rem')};
 		color: ${COLORS.GRAY.G2};
 	}
 	p {
@@ -56,25 +56,25 @@ const LoaderTextWrapper = styled.div<{ isDesktop: boolean }>`
 `;
 
 const ProgressBarWrapper = styled.div`
-	width: 14.8rem;
-	height: 0.8rem;
-	border-radius: 0.8rem;
-	margin: 0 auto 2.9rem;
+	width: 9.25rem;
+	height: 0.5rem;
+	border-radius: 0.5rem;
+	margin: 0 auto 1.8125rem;
 	background-color: ${COLORS.PURPS_LEVEL[10]};
 	overflow: hidden;
 	position: relative;
 	@media (max-width: 768px) {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 `;
 
 const ShimmerAnimation = keyframes`
-	0% {
-		transform: translateX(0%) rotate(29.81deg);
-	}
-	100% {
-		transform: translateX(17.8rem) rotate(29.81deg);
-	}
+    0% {
+        transform: translateX(0%) rotate(29.81deg);
+    }
+    100% {
+        transform: translateX(11.125rem) rotate(29.81deg);
+    }
 `;
 
 const ProgressBar = styled.div<{
@@ -106,9 +106,9 @@ const ProgressBar = styled.div<{
 			transform: translateX(92%);
 		}
 	}
-	width: 14.8rem;
-	height: 0.8rem;
-	border-radius: 0.8rem;
+	width: 9.25rem;
+	height: 0.5rem;
+	border-radius: 0.5rem;
 	background-color: ${COLORS.BRAND_COLORS.PURPS};
 	overflow: hidden;
 	position: absolute;
@@ -120,10 +120,10 @@ const ProgressBar = styled.div<{
 	transition: translate 1s cubic-bezier(0.7, 0, 0.3, 1);
 	&::before {
 		content: '';
-		width: 1.073rem;
-		height: 2.218rem;
-		top: -0.8rem;
-		left: -2rem;
+		width: 0.6706rem;
+		height: 1.3862rem;
+		top: -0.5rem;
+		left: -1.25rem;
 		position: absolute;
 		filter: blur(9.5px);
 		background-color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};

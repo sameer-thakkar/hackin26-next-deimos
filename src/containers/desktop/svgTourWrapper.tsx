@@ -54,8 +54,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 const NewTourTimeSelectionWrapper = styled.div`
 	.cashback-info-section {
 		img {
-			height: 2.4rem !important;
-			width: 2.4rem !important;
+			height: 1.5rem !important;
+			width: 1.5rem !important;
 		}
 	}
 
@@ -64,7 +64,7 @@ const NewTourTimeSelectionWrapper = styled.div`
 		align-items: center;
 
 		svg {
-			margin-left: 0.4rem !important;
+			margin-left: 0.25rem !important;
 		}
 	}
 
@@ -75,18 +75,18 @@ const NewTourTimeSelectionWrapper = styled.div`
 	.general-info-section {
 		align-items: flex-start;
 		display: flex;
-		padding-bottom: 1.2rem;
+		padding-bottom: 0.75rem;
 	}
 `;
 
 const StyledSvgTourWrapper = styled.div`
 	display: flex;
 	justify-content: space-between;
-	gap: 4rem;
+	gap: 2.5rem;
 	margin-bottom: ${({
 		// @ts-expect-error TS(2339): Property '$isMB' does not exist on type 'Pick<Deta... Remove this comment to see the full error message
 		$isMB,
-	}) => $isMB && '7.8rem'};
+	}) => $isMB && '4.875rem'};
 
 	.tour-slots-scrolling-wrapper {
 		border-top: solid 1px #eeeff2;
@@ -94,7 +94,7 @@ const StyledSvgTourWrapper = styled.div`
 
 	.seat-map-wrapper {
 		width: 100%;
-		margin-top: -12em;
+		margin-top: -7.5rem;
 		padding: 0;
 		position: sticky;
 		top: 40%;
@@ -121,8 +121,8 @@ const StyledSvgTourWrapper = styled.div`
 		}
 
 		.tour-name {
-			height: 4rem;
-			margin: 1em 2em 1em 0;
+			height: 2.5rem;
+			margin: 0.625rem 1.25rem 0.625rem 0;
 			text-align: center;
 
 			span {
@@ -132,9 +132,9 @@ const StyledSvgTourWrapper = styled.div`
 	}
 
 	.times-wrapper {
-		height: calc(100vh - 14.4rem);
+		height: calc(100vh - 9rem);
 		flex: 1;
-		max-width: 120em;
+		max-width: 75rem;
 		overflow-y: auto;
 		margin: auto;
 
@@ -142,8 +142,8 @@ const StyledSvgTourWrapper = styled.div`
 			background: #f2f2f2;
 			display: inline-block;
 			border-radius: 3px;
-			padding: 0.8em 1.8em;
-			margin: 1em 3em 1em 0;
+			padding: 0.5rem 1.125rem;
+			margin: 0.625rem 1.875rem 0.625rem 0;
 		}
 
 		.scroll-indicator {
@@ -154,7 +154,7 @@ const StyledSvgTourWrapper = styled.div`
 	}
 
 	.tour-slots-outer-wrapper {
-		max-height: 1000em;
+		max-height: 625rem;
 		transition: all 0.3s ease-in-out;
 		border-bottom: 1px solid #e7e7e7;
 

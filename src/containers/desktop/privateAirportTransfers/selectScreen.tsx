@@ -184,7 +184,7 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 export default PrivateAirportTransfersSelectScreenDesktop;
 
 const PaddingWrapper = styled.div`
-	width: 120rem;
+	width: 75rem;
 	min-width: max-content;
 	margin: 0 auto;
 	height: 100%;

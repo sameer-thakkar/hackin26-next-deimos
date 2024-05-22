@@ -52,7 +52,7 @@ const CheckoutBookButton = ({
 					icon={showLock && <Icon src={lock} height={2} />}
 					isLoading={isButtonLoading || clickToActionLoadingState}
 					text={bookingButtonText}
-					height='4.8rem'
+					height='3rem'
 					onClick={onBookNowClick}
 					disabled={isButtonDisabled && deactivated}
 					data-qa-marker={bookingButtonText}

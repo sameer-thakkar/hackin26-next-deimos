@@ -42,21 +42,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	width: 100%;
 	align-items: center;
-	padding: 1.6rem 0;
+	padding: 1rem 0;
 	border-top: 1px solid ${colors.GREY_DS.G7};
 	border-bottom: 1px solid ${colors.GREY_DS.G7};
-	max-width: 79.3rem;
+	max-width: 49.5625rem;
 	${({ $marginTop }) =>
 		$marginTop &&
 		`
-		margin-top: 2rem;
-		border-top: none;
-	`}
+        margin-top: 1.25rem;
+        border-top: none;
+    `}
 	@media (min-width: 1024px) and (max-width: 1280px) {
-		max-width: 99.125rem;
+		max-width: 61.9531rem;
 	}
 	@media (min-width: 1280px) and (max-width: 1400px) {
-		max-width: 88.11rem;
+		max-width: 55.0688rem;
 	}
 `;
 
@@ -67,13 +67,13 @@ const BarContent = styled.div`
 `;
 
 const PayableSection = styled.div`
-	margin: 0.2rem 2.4rem 0.2rem 3.2rem;
+	margin: 0.125rem 1.5rem 0.125rem 2rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: end;
-	height: 4.4rem;
-	gap: 0.4rem;
+	height: 2.75rem;
+	gap: 0.25rem;
 	.info {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 	}
@@ -84,10 +84,10 @@ const PayableSection = styled.div`
 
 const SelectionDetails = styled.div`
 	display: grid;
-	grid-row-gap: 0.4rem;
+	grid-row-gap: 0.25rem;
 	justify-self: end;
 	align-self: center;
-	max-width: 40rem;
+	max-width: 25rem;
 	margin-right: auto;
 	.tour-name {
 		color: ${colors.GREY['44']};
@@ -96,7 +96,7 @@ const SelectionDetails = styled.div`
 
 const ButtonWrapper = styled.div`
 	height: fit-content;
-	min-width: 14.2rem;
+	min-width: 8.875rem;
 `;
 
 type TourSelectionBarElementsProps = {

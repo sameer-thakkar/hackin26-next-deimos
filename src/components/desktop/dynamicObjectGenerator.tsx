@@ -34,27 +34,27 @@ const RowContainer = styled.div`
 
 	&.header-row {
 		input {
-			font-size: 1.6em;
+			font-size: 1rem;
 			font-family: ${fonts.GRAPHIK};
 			font-weight: ${fonts.FONT_WEIGHT.BOLD};
 		}
 
 		span {
-			font-size: 1.6em;
+			font-size: 1rem;
 			font-family: ${fonts.GRAPHIK};
 			font-weight: ${fonts.FONT_WEIGHT.BOLD};
 			color: ${colors.GREY['44']};
-			margin: 1em;
+			margin: 0.625rem;
 		}
 	}
 
 	.inputField {
-		margin: 1em;
+		margin: 0.625rem;
 		width: 100%;
 		border: 1px solid ${colors.GREY.E2};
 		border-radius: 4px;
-		font-size: 1.4em;
-		padding: 0.4em 1em;
+		font-size: 0.875rem;
+		padding: 0.25rem 0.625rem;
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['44']};
@@ -94,12 +94,12 @@ const ValueContainer = styled.div`
 	align-items: center;
 
 	select {
-		margin: 1em;
+		margin: 0.625rem;
 		width: 100%;
 		border: 1px solid ${colors.GREY.E2};
 		border-radius: 4px;
-		font-size: 1.4em;
-		padding: 0.4em 1em;
+		font-size: 0.875rem;
+		padding: 0.25rem 0.625rem;
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['44']};

@@ -32,7 +32,7 @@ export const ModalWrapper = styled.div<{ $width: string }>`
 	left: 50%;
 	transform: translate(-50%, -50%);
 	z-index: 1001;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	overflow: hidden;
 	box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1), 0px 4px 22px rgba(0, 0, 0, 0.2);
 `;

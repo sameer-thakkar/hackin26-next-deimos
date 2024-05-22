@@ -22,7 +22,7 @@ const StyledLinkTextElement = styled.div`
 		box-shadow: none;
 		line-height: normal;
 		position: absolute;
-		top: 3.2em;
+		top: 2rem;
 		white-space: normal;
 		z-index: 200;
 	}

@@ -30,14 +30,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 const DescriptiveProductCardWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin: 0 3.2em 2.4em 0;
+	margin: 0 2rem 1.5rem 0;
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 0.8rem;
-	width: calc(100vw - 4.8rem);
+	border-radius: 0.5rem;
+	width: calc(100vw - 3rem);
 `;
 
 const NextAvailabilityDate = styled.div`
-	margin: 0.4em 1.2rem 0 1.2rem;
+	margin: 0.25rem 0.75rem 0 0.75rem;
 
 	.next-date {
 		color: ${colors.BEACH1};
@@ -46,7 +46,7 @@ const NextAvailabilityDate = styled.div`
 `;
 
 const ShortSummarySection = styled.div`
-	margin: 0 1.2rem 0 1.2rem;
+	margin: 0 0.75rem 0 0.75rem;
 
 	#short-summary-section .html-content p {
 		margin-top: 0;
@@ -56,21 +56,21 @@ const ShortSummarySection = styled.div`
 `;
 
 const Descriptors = styled.div`
-	margin: 1.6rem 1.2rem 0;
+	margin: 1rem 0.75rem 0;
 `;
 
 const BookNowButton = styled.a`
-	margin: 2.4rem 1.2rem 0 1.2rem;
+	margin: 1.5rem 0.75rem 0 0.75rem;
 
 	&.link-wrapper {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		height: 4.4rem;
-		width: calc(100% - 2.4rem);
+		height: 2.75rem;
+		width: calc(100% - 1.5rem);
 		background: ${colors.PURPS};
-		border-radius: 0.8rem;
-		padding: 1.1rem 0 1.3rem;
+		border-radius: 0.5rem;
+		padding: 0.6875rem 0 0.8125rem;
 
 		span.link-text {
 			color: ${colors.WHITE};
@@ -83,9 +83,9 @@ const MoreDetailsLinkWrapper = styled.a``;
 
 const MoreDetailsSection = styled.div`
 	display: flex;
-	margin: 0.8rem 1.2rem 1.2rem;
-	padding: 1.1rem 0 1.3rem;
-	border-radius: 0.8rem;
+	margin: 0.5rem 0.75rem 0.75rem;
+	padding: 0.6875rem 0 0.8125rem;
+	border-radius: 0.5rem;
 	background: ${colors.PURPS_LEVEL[10]};
 	justify-content: center;
 	align-items: center;

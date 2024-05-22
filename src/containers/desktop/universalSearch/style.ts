@@ -21,9 +21,9 @@ const fadeInAnimation = ($finalTopValue: any) => keyframes`
 
 export const StyledUniversalSearchStrip = styled.div<{ $leftLayout?: boolean }>`
 	position: relative;
-	top: ${({ $leftLayout }) => ($leftLayout ? '0' : '0.4rem')};
+	top: ${({ $leftLayout }) => ($leftLayout ? '0' : '0.25rem')};
 	z-index: 10;
-	margin: 0 0 0.8rem;
+	margin: 0 0 0.5rem;
 	display: flex;
 	justify-content: ${({ $leftLayout }) =>
 		$leftLayout ? 'flex-start' : 'center'};
@@ -40,9 +40,9 @@ export const StyledUniversalSearchWrapper = styled.div<{
 	align-items: center;
 	background: ${colors.GREY_DS.G8};
 	border: 1px solid ${colors.GREY_DS.G6};
-	height: ${({ $leftLayout }) => ($leftLayout ? '6.4rem' : '4.8rem')};
-	width: 40.8rem;
-	border-radius: 0.8rem;
+	height: ${({ $leftLayout }) => ($leftLayout ? '4rem' : '3rem')};
+	width: 25.5rem;
+	border-radius: 0.5rem;
 
 	${({ $leftLayout }) =>
 		$leftLayout &&
@@ -52,19 +52,19 @@ export const StyledUniversalSearchWrapper = styled.div<{
 	`}
 
 	.search-helper-icon {
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 		position: absolute;
-		right: 1.6rem;
+		right: 1rem;
 		cursor: pointer;
 
 		${({ $leftLayout }) =>
 			$leftLayout &&
 			`
-		width: 2.4rem;
-		height: 2.4rem;
-		right: 2rem;
-		`}
+        width: 1.5rem;
+        height: 1.5rem;
+        right: 1.25rem;
+        `}
 	}
 
 	input {
@@ -74,7 +74,7 @@ export const StyledUniversalSearchWrapper = styled.div<{
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		padding: ${({ $leftLayout }) =>
-			$leftLayout ? ' 0 2rem 0 1.6rem' : '0 1.6rem 0'};
+			$leftLayout ? ' 0 1.25rem 0 1rem' : '0 1rem 0'};
 
 		&::placeholder {
 			color: ${colors.GREY_DS.G4};
@@ -90,12 +90,12 @@ export const StyledUniversalSearchWrapper = styled.div<{
 		`
 			background: ${colors.WHITE};
 			border: 1px solid ${colors.WHITE};
-			box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
-				0px 2px 8px rgba(0, 0, 0, 0.1);
-			width: 50.8rem;
-			transition: width 0.2s ease-in-out;
-			z-index: 1001;
-	`}
+            box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+                0px 2px 8px rgba(0, 0, 0, 0.1);
+            width: 31.75rem;
+            transition: width 0.2s ease-in-out;
+            z-index: 1001;
+    `}
 `;
 
 export const UniversalSearchResultsDropdown = styled.div<{
@@ -104,15 +104,15 @@ export const UniversalSearchResultsDropdown = styled.div<{
 }>`
 	position: absolute;
 	top: 0;
-	width: 50.8rem;
-	border-radius: 0.8rem;
+	width: 31.75rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
 	z-index: ${({ $isSearchFocused }) => ($isSearchFocused ? 1000 : 99)};
-	padding: 1.6rem 0 1.6rem 0;
+	padding: 1rem 0 1rem 0;
 	filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
 		drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
 	animation: ${({ $leftLayout }) =>
-			fadeInAnimation($leftLayout ? '7.4rem' : '5.6rem')}
+			fadeInAnimation($leftLayout ? '4.625rem' : '3.5rem')}
 		0.4s ease-in-out forwards;
 `;
 
@@ -120,7 +120,7 @@ export const SearchResultLinks = styled.a`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0.6rem 1.6rem;
+	padding: 0.375rem 1rem;
 
 	&:hover,
 	&.hovered {
@@ -141,7 +141,7 @@ export const SearchResultLinks = styled.a`
 			-webkit-line-clamp: 1;
 			-webkit-box-orient: vertical;
 			overflow: hidden;
-			margin-left: 0.4rem;
+			margin-left: 0.25rem;
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}

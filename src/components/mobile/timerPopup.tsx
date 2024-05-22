@@ -35,7 +35,7 @@ import Modal from '../common/modal';
 const BannerWrapper = styled.div`
 	display: flex;
 	flex: 1;
-	margin: 0.8rem 2.4rem 2.4rem;
+	margin: 0.5rem 1.5rem 1.5rem;
 	height: 100%;
 `;
 
@@ -62,14 +62,14 @@ const BannerInfoContent = styled.div<{ background?: { color?: string } }>`
 
 const PopupHandle = styled.span`
 	position: relative;
-	width: 3.2rem;
-	height: 0.4rem;
+	width: 2rem;
+	height: 0.25rem;
 	background-color: ${COLORS.GRAY.G6};
 	z-index: 10000;
 	left: 50%;
 	transform: translateX(-50%);
 	border-radius: 50px;
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 `;
 
 const DescriptionSection = styled.div`
@@ -77,7 +77,7 @@ const DescriptionSection = styled.div`
 	flex-direction: column;
 
 	.description {
-		margin: 1.6rem 0 4.8rem;
+		margin: 1rem 0 3rem;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 	}
 `;
@@ -92,12 +92,12 @@ const SecondaryButton = styled.div<{ isCouponCode?: boolean }>`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1.5em 9em;
+	padding: 0.9375rem 5.625rem;
 	border: ${props =>
 		props.isCouponCode ? '1px dashed #444444' : '1px solid #444444'};
-	margin-bottom: 1.2rem;
-	border-radius: 0.8rem;
-	height: 4.4rem;
+	margin-bottom: 0.75rem;
+	border-radius: 0.5rem;
+	height: 2.75rem;
 `;
 
 const PrimaryButton = styled.div`
@@ -105,18 +105,18 @@ const PrimaryButton = styled.div`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	padding: 1.6em 9em;
+	padding: 1rem 5.625rem;
 	cursor: pointer;
 	background: ${colors.BRAND_COLORS.PURPS};
 	color: ${colors.BRAND_COLORS.WHITE};
-	border-radius: 0.8rem;
-	height: 4.4rem;
+	border-radius: 0.5rem;
+	height: 2.75rem;
 `;
 
 const Title = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	padding-bottom: 2rem;
-	width: calc(100% - 2.5rem);
+	padding-bottom: 1.25rem;
+	width: calc(100% - 1.5625rem);
 `;
 
 const Text = styled.span`
@@ -125,14 +125,14 @@ const Text = styled.span`
 `;
 
 const CloseModal = styled.div`
-	width: 3rem;
-	height: 3rem;
+	width: 1.875rem;
+	height: 1.875rem;
 	position: absolute;
-	right: 2.4rem;
-	top: 2.4rem;
+	right: 1.5rem;
+	top: 1.5rem;
 	cursor: pointer;
 	background-color: ${COLORS.GRAY.G8};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 
 	display: flex;
 	justify-content: center;
@@ -140,20 +140,20 @@ const CloseModal = styled.div`
 
 	svg {
 		position: relative;
-		height: 1rem;
-		width: 1rem;
+		height: 0.625rem;
+		width: 0.625rem;
 		stroke: #666666;
 		stroke-width: 1px;
 	}
 `;
 
 const TermsAndCondition = styled.span`
-	font-size: 1.2em;
+	font-size: 0.75rem;
 	font-family: ${fonts.HALYARD.DISPLAY};
 	color: #545454;
 	line-height: 1.3;
 	font-weight: normal;
-	margin-top: 1em;
+	margin-top: 0.625rem;
 `;
 
 const TimerSection = styled.div`
@@ -172,7 +172,7 @@ const TimerSection = styled.div`
 	}
 
 	.partition {
-		margin: -0.6em 0.8em 0;
+		margin: -0.375rem 0.5rem 0;
 	}
 `;
 
@@ -183,7 +183,7 @@ const TimerMobilePopupWrapper = styled.div`
 		z-index: 99999999 !important;
 		&.information-banner-modal {
 			align-items: center !important;
-			padding: 2.4em;
+			padding: 1.5rem;
 		}
 		.timer-mobile-modal-content {
 			border-top-left-radius: 12px;

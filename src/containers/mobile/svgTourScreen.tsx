@@ -43,27 +43,27 @@ const ScreenWrapper = styled.div`
 
 						.seat-time-selector-wrapper {
 							position: sticky;
-							top: 5.6rem;
+							top: 3.5rem;
 							height: fit-content;
 						}
 
 						.times-wrapper {
 							padding-top: 0;
-							margin-top: 3rem;
+							margin-top: 1.875rem;
 						}
 					}
 
 					.instructions-banner {
-						margin: 1.6rem 0 3.2rem;
+						margin: 1rem 0 2rem;
 					}
 			  `
 			: css`
 					.seat-time-selector-wrapper {
-						top: 5.6rem;
+						top: 3.5rem;
 					}
 
 					.times-wrapper {
-						padding-top: 33.2rem;
+						padding-top: 20.75rem;
 					}
 			  `}
 `;

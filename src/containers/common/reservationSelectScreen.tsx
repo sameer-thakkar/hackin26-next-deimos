@@ -141,7 +141,7 @@ const AccordionHeading = styled.div<{
 	.selection {
 		color: #444444;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
-		margin: 0.8rem 0 0 2.8rem;
+		margin: 0.5rem 0 0 1.75rem;
 	}
 `;
 
@@ -152,10 +152,10 @@ const PageWrapper = styled.div<{ isDesktop?: boolean }>`
 	${({ isDesktop }) =>
 		isDesktop
 			? `
-			margin: 40px auto;
-			@media screen and (max-width: 1248px) {
-				padding: 0 2.4rem;
-			}`
+            margin: 40px auto;
+            @media screen and (max-width: 1248px) {
+                padding: 0 1.5rem;
+            }`
 			: `margin: 32px auto 0;`}
 `;
 
@@ -176,7 +176,7 @@ const ButtonWrapper = styled.div<{
 	$ctaEnabled: boolean;
 	$maxWidth?: string;
 }>`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 	max-width: ${({ $maxWidth }) => $maxWidth};
 	${({ $isDesktop }) =>
 		!$isDesktop
@@ -207,7 +207,7 @@ const ModalCTASectionWrapper = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	gap: ${({ gap }) => gap ?? '1rem'};
+	gap: ${({ gap }) => gap ?? '0.625rem'};
 	justify-content: space-between;
 	${({ isDesktop, addPadding }) =>
 		addPadding && isDesktop
@@ -241,18 +241,18 @@ export const ReleaseModalWrapper = styled.div`
 	}) =>
 		!isDesktop
 			? `
-	padding:2.4rem;
-	h3{
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		padding-bottom:.8rem;
-		margin-bottom:2.4rem;
-		border-bottom:1px solid #e2e2e2;
-	}
-	p{
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin-bottom:1.6rem;
-	}
-	`
+    padding:1.5rem;
+    h3{
+        ${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+        padding-bottom:0.5rem;
+        margin-bottom:1.5rem;
+        border-bottom:1px solid #e2e2e2;
+    }
+    p{
+        ${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+        margin-bottom:1rem;
+    }
+    `
 			: `${getRemValuesForStyling(
 					{ padding: 24, 'margin-bottom': 24 },
 					isDesktop,
@@ -1078,7 +1078,7 @@ const BroadwaySelectPage = ({
 				ctaContent = (
 					<>
 						<ModalCTASectionWrapper gap='0rem'>
-							<ModalCTAButtonWrapper marginBottom='1.2rem'>
+							<ModalCTAButtonWrapper marginBottom='0.75rem'>
 								<Button
 									color='purps'
 									size='medium'
@@ -1463,13 +1463,13 @@ const BroadwaySelectPage = ({
 					<ButtonWrapper
 						$isDesktop={isDesktop}
 						$ctaEnabled={ctaEnabled}
-						$maxWidth={isDesktop ? '38.4rem' : undefined}
+						$maxWidth={isDesktop ? '24rem' : undefined}
 					>
 						<Button
 							color='purps'
 							size='medium'
 							variant='primary'
-							height='4.4rem'
+							height='2.75rem'
 							isLoading={displayModal === 'loader'}
 							text={
 								isDesktop
@@ -1499,7 +1499,7 @@ const BroadwaySelectPage = ({
 									color='purps'
 									size='medium'
 									variant='primary'
-									height='4.4rem'
+									height='2.75rem'
 									isLoading={displayModal === 'loader'}
 									text={
 										strings.BROADWAY_SELECT.BUTTON_GET_SEATS

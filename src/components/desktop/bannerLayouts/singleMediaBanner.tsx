@@ -11,13 +11,13 @@ const YoutubeVideo = dynamic(() => import('Components/common/youtubeVideo'), {
 });
 
 const MediaContainer = styled.div`
-	height: 49.5rem;
-	border-radius: 1.2rem;
+	height: 30.9375rem;
+	border-radius: 0.75rem;
 	background: ${colors.SKELETON_GREY};
 
 	.banner-image,
 	.banner-video {
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 	}
 
 	.banner-video {

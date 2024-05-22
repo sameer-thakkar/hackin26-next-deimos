@@ -38,11 +38,11 @@ const SelectContainer = styled.div`
 
 const TimeSelectorContainer = styled.div`
 	display: grid;
-	padding-bottom: 6rem;
+	padding-bottom: 3.75rem;
 `;
 
 const ButtonWrapper = styled.div`
-	padding: 1.6rem 2.4rem 2rem;
+	padding: 1rem 1.5rem 1.25rem;
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 	position: fixed;
 	bottom: 0;
@@ -54,8 +54,8 @@ const Button = styled.button`
 	background-color: ${colors.PURPS};
 	display: block;
 	width: 100%;
-	padding: 1.2rem 5rem;
-	border-radius: 0.8rem;
+	padding: 0.75rem 3.125rem;
+	border-radius: 0.5rem;
 	cursor: pointer;
 	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	&:disabled {

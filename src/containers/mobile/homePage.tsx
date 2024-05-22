@@ -77,20 +77,20 @@ const HomePageWrapper = styled.div`
 	.heading-desc-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY['66']};
-	}
+    }
 
-	.feed-elements-heading.headout-picks-title {
-		margin-top: 4.8em;
-	}
+    .feed-elements-heading.headout-picks-title {
+        margin-top: 3rem;
+    }
 
-	.image-promo-container {
-		margin 0 2.4rem;
-	}
+    .image-promo-container {
+        margin 0 1.5rem;
+    }
 `;
 
 const StyledHeading = styled.div`
-	padding: 0 2.4em;
-	margin-bottom: 2.4em;
+	padding: 0 1.5rem;
+	margin-bottom: 1.5rem;
 	max-width: 75%;
 	h2 {
 		color: ${colors.GREY['44']};

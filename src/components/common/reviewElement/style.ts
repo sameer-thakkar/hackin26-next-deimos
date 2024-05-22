@@ -12,20 +12,20 @@ type TExpandedProp = {
 };
 
 const expandedWrapperStyle = css`
-	min-width: 28.2rem;
-	padding: 1.6rem 1.2rem;
+	min-width: 17.625rem;
+	padding: 1rem 0.75rem;
 	border: 1px solid ${colors.GREY_DS.G6};
 	border-radius: 8px;
-	margin: 0 1.2rem;
+	margin: 0 0.75rem;
 	background-color: ${colors.WHITE};
 	display: flex;
 	flex-direction: column;
-	min-height: 34rem;
+	min-height: 21.25rem;
 `;
 
 export const ReviewWrapper = styled.div<TExpandedProp>`
 	position: relative;
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 
 	${({ $isExpanded }) => $isExpanded && expandedWrapperStyle};
 
@@ -43,7 +43,7 @@ export const ReviewInfo = styled.div`
 	flex-grow: 1;
 	.reviewer-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-left: 0.2rem;
+		margin-left: 0.125rem;
 	}
 `;
 
@@ -57,26 +57,26 @@ export const ReviewDateTime = styled.p`
 `;
 
 const expandedReviewerImageStyles = css`
-	margin-right: 0.6rem;
-	width: 3.6rem;
-	height: 3.6rem;
+	margin-right: 0.375rem;
+	width: 2.25rem;
+	height: 2.25rem;
 
 	img {
-		width: 3.6rem;
-		height: 3.6rem;
+		width: 2.25rem;
+		height: 2.25rem;
 	}
 `;
 
 export const ReviewerImage = styled.div<TExpandedProp>`
 	grid-area: image;
-	margin-right: 0.8rem;
-	width: 4.8rem;
-	height: 4.8rem;
+	margin-right: 0.5rem;
+	width: 3rem;
+	height: 3rem;
 	position: relative;
 
 	img {
-		width: 4.8rem;
-		height: 4.8rem;
+		width: 3rem;
+		height: 3rem;
 	}
 
 	${({ $isExpanded }) => $isExpanded && expandedReviewerImageStyles}
@@ -92,11 +92,11 @@ export const ReviewContentWrapper = styled.div`
 	flex: 1;
 	word-break: break-word;
 	hyphens: auto;
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 `;
 
 export const reviewContentExpanded = css`
-	max-height: 16rem;
+	max-height: 10rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	text-overflow: ellipsis;
 `;
@@ -112,14 +112,14 @@ export const ReviewContent = styled.div<
 	overflow: hidden;
 	${({ $isExpanded }) => $isExpanded && reviewContentExpanded};
 	@media (max-width: 768px) {
-		line-height: 2rem;
-		font-size: 1.4rem;
+		line-height: 1.25rem;
+		font-size: 0.875rem;
 	}
 `;
 
 export const ReadMoreBtn = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-	margin-top: 0.4rem;
+	margin-top: 0.25rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
@@ -127,12 +127,12 @@ export const ReadMoreBtn = styled.button`
 `;
 
 export const DesktopCarouselContainer = styled.div`
-	max-width: 79.2rem;
+	max-width: 49.5rem;
 	margin: 20px 0 32px 0;
 	width: 100%;
 
 	.review-media-carousel {
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 
 		.arrow-button-list {
 			transform: none;
@@ -140,36 +140,36 @@ export const DesktopCarouselContainer = styled.div`
 		}
 
 		.review-image-container {
-			width: 18rem;
-			height: 24rem;
-			margin-right: 2.4rem;
-			border-radius: 0.6rem;
+			width: 11.25rem;
+			height: 15rem;
+			margin-right: 1.5rem;
+			border-radius: 0.375rem;
 			cursor: pointer;
 
 			img {
-				width: 18rem;
-				height: 24rem;
-				border-radius: 0.6rem;
+				width: 11.25rem;
+				height: 15rem;
+				border-radius: 0.375rem;
 			}
 		}
 
 		.prev-button-wrapper,
 		.next-button-wrapper {
-			top: 12rem;
+			top: 7.5rem;
 		}
 	}
 `;
 
 export const MobileCarouselContainer = styled.div<TExpandedProp>`
 	display: flex;
-	margin-top: ${({ $isExpanded }) => ($isExpanded ? 0 : 1.6)}rem;
-	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 2 : 3.2)}rem;
+	margin-top: ${({ $isExpanded }) => ($isExpanded ? 0 : 1)}rem;
+	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 1.25 : 2)}rem;
 `;
 
 const mobileCarouselWrapperExpandedStyles = css`
-	width: 8rem;
-	height: 10.6rem;
-	margin-right: 0.8rem;
+	width: 5rem;
+	height: 6.625rem;
+	margin-right: 0.5rem;
 
 	img {
 		cursor: pointer;
@@ -177,11 +177,11 @@ const mobileCarouselWrapperExpandedStyles = css`
 `;
 
 export const MobileCarouselWrapper = styled.div<TExpandedProp>`
-	width: 9.8rem;
-	height: 13.2rem;
-	margin-right: 1.6rem;
+	width: 6.125rem;
+	height: 8.25rem;
+	margin-right: 1rem;
 	overflow: hidden;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 
 	${({ $isExpanded }) => $isExpanded && mobileCarouselWrapperExpandedStyles}
 
@@ -194,15 +194,15 @@ export const MobileCarouselWrapper = styled.div<TExpandedProp>`
 export const MobileCarouselLastSlide = styled.div<TExpandedProp>`
 	background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
 	cursor: pointer;
-	width: 9.8rem;
-	height: 13.2rem;
-	margin-right: 1.6rem;
+	width: 6.125rem;
+	height: 8.25rem;
+	margin-right: 1rem;
 	overflow: hidden;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	color: ${colors.WHITE};
 	position: absolute;
 	top: 0;
-	padding: 0.6rem;
+	padding: 0.375rem;
 
 	${({ $isExpanded }) => $isExpanded && mobileCarouselWrapperExpandedStyles}
 
@@ -221,15 +221,15 @@ export const MobileCarouselLastSlide = styled.div<TExpandedProp>`
 const localizeTextExpanded = css`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	color: ${colors.BEACH1};
-	margin-top: 0.6rem;
-	min-height: 1.6rem;
+	margin-top: 0.375rem;
+	min-height: 1rem;
 	text-decoration: underline;
 `;
 
 export const LocalizeText = styled.div<TExpandedProp>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 	color: ${colors.LINK_BLUE};
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 	cursor: pointer;
 
 	&:hover {
@@ -253,10 +253,10 @@ export const StyledLink = styled.a`
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 		color: ${colors.GREY_DS.G3};
 		text-decoration: underline;
-		padding-top: 0.8rem;
+		padding-top: 0.5rem;
 		border-top: 1px solid ${colors.GREY_DS.G6};
-		margin-top: 0.8rem;
-		height: 4.9rem;
+		margin-top: 0.5rem;
+		height: 3.0625rem;
 	}
 `;
 
@@ -271,11 +271,11 @@ export const ReviewHeader = styled.div<
 			? "'image name rating' 'image country-date rating'"
 			: "'image name rating'"};
 	grid-template-columns: min-content 1fr max-content;
-	margin: 1rem 0 1.2rem 0;
+	margin: 0.625rem 0 0.75rem 0;
 	${({ $isExpanded }) =>
 		$isExpanded
 			? 'margin-top: 0;'
-			: 'grid-row-gap: 0.4rem; grid-column-gap: 0.5rem;'}
+			: 'grid-row-gap: 0.25rem; grid-column-gap: 0.3125rem;'}
 	align-items: center;
 	.review-time {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -300,7 +300,7 @@ export const ReviewHeader = styled.div<
 
 	@media (max-width: 768px) {
 		.reviewer-name {
-			margin-bottom: 0.2rem;
+			margin-bottom: 0.125rem;
 		}
 	}
 `;
@@ -308,15 +308,15 @@ export const ReviewHeader = styled.div<
 export const RatingContainer = styled.div<TExpandedProp>`
 	grid-area: rating;
 	${({ $isExpanded }) =>
-		$isExpanded ? 'justify-self: end;' : 'margin-top: 0.8rem;'}
+		$isExpanded ? 'justify-self: end;' : 'margin-top: 0.5rem;'}
 	${InnerRatingContainer} {
 		.star-count {
 			color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 		}
 		svg {
-			height: 1.6rem;
-			width: 1.6rem;
+			height: 1rem;
+			width: 1rem;
 		}
 	}
 `;
@@ -340,11 +340,11 @@ export const ReviewerCountryName = styled.div<TExpandedProp>`
 					&::after {
 						content: '';
 						display: inline-block;
-						height: 0.4rem;
-						width: 0.4rem;
-						border-radius: 0.4rem;
+						height: 0.25rem;
+						width: 0.25rem;
+						border-radius: 0.25rem;
 						background: #d9d9d9;
-						margin: 0 0.6rem;
+						margin: 0 0.375rem;
 						transform: translateY(-50%);
 					}
 			  `}
@@ -355,18 +355,18 @@ export const ReviewerCountryFlag = styled.div<TExpandedProp>`
 	border-radius: 50%;
 	overflow: hidden;
 	position: absolute;
-	border: 0.05rem solid ${colors.GREY_DS.G6};
-	right: -0.2rem;
-	bottom: -0.05rem;
+	border: 0.0313rem solid ${colors.GREY_DS.G6};
+	right: -0.125rem;
+	bottom: -0.0313rem;
 	${({ $isExpanded }) =>
 		!$isExpanded
 			? css`
-					height: 2rem;
-					width: 2rem;
+					height: 1.25rem;
+					width: 1.25rem;
 			  `
 			: css`
-					height: 1.6rem;
-					width: 1.6rem;
+					height: 1rem;
+					width: 1rem;
 			  `}
 	img {
 		height: 100%;

@@ -117,13 +117,13 @@ const CityPageWrapper = styled.div`
 	}
 
 	.margin-bottom {
-		margin-bottom: 4em;
+		margin-bottom: 2.5rem;
 	}
 `;
 
 const HeadingSection = styled.div`
 	display: flex;
-	margin: 2.4em;
+	margin: 1.5rem;
 	justify-content: space-between;
 	align-items: center;
 
@@ -136,7 +136,7 @@ const HeadingSection = styled.div`
 	}
 
 	a {
-		margin-left: 2.4em;
+		margin-left: 1.5rem;
 
 		.show-more-container-mobile {
 			display: flex;
@@ -145,11 +145,11 @@ const HeadingSection = styled.div`
 		}
 
 		svg {
-			height: 1.2rem;
-			width: 1.2rem;
+			height: 0.75rem;
+			width: 0.75rem;
 			stroke: #444;
-			margin-left: 0.4rem;
-			stroke-width: 0.13rem;
+			margin-left: 0.25rem;
+			stroke-width: 0.0813rem;
 		}
 
 		.view-all-text {
@@ -165,7 +165,7 @@ const SpaceBlock = styled.div<{ spaceHeight: number }>`
 `;
 
 const BreadCrumbContainer = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 `;
 
 const sendAnalyticsEvents = (

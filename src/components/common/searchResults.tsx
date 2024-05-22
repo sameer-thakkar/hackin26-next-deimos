@@ -31,11 +31,11 @@ const ResultsItem = styled.div`
 
 export const ResultSectionHeading = styled.div`
 	color: ${colors.GREY['66']};
-	margin: 0.8rem 2.4rem 0.4rem;
+	margin: 0.5rem 1.5rem 0.25rem;
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 
 	@media (min-width: 768px) {
-		margin: 0 1.6rem 0.4rem;
+		margin: 0 1rem 0.25rem;
 	}
 `;
 

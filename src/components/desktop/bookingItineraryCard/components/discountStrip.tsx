@@ -21,7 +21,7 @@ const DiscountContainer = styled.div<{
 	position: absolute;
 	bottom: -12px;
 	right: -200px;
-	height: 2.4rem;
+	height: 1.5rem;
 	transition: right 300ms cubic-bezier(0, 0, 0.3, 1);
 	z-index: 102;
 
@@ -32,7 +32,7 @@ const DiscountDescription = styled.div`
 	background-color: ${colors.OKAY_GREEN};
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 	${getRemValuesForStyling({
 		padding: 4,
 		'padding-right': 8,

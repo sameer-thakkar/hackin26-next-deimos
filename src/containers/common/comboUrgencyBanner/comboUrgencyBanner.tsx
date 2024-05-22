@@ -14,7 +14,7 @@ import { useComboUrgencyBanner } from './useComboUrgencyBanner';
 const Container = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 `;
 
 const RemainingText = styled.div<{ $isMobile: boolean }>`

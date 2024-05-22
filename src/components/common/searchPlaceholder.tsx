@@ -10,16 +10,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const Container = styled.div`
 	position: absolute;
-	left: 1.6rem;
-	height: 2rem;
+	left: 1rem;
+	height: 1.25rem;
 	overflow: hidden;
 	pointer-events: none;
 	display: flex;
-	margin-top: 0.1rem;
+	margin-top: 0.0625rem;
 
 	@media (max-width: 768px) {
 		color: ${colors.GREY_DS.G3};
-		margin-top: 0.3rem;
+		margin-top: 0.1875rem;
 	}
 `;
 
@@ -35,7 +35,7 @@ const StyledItem = styled.span<{ $typeLabel: string }>`
 	margin-bottom: 2px;
 	transition: opacity 0.4s ease-in-out;
 	opacity: 0;
-	margin-right: 0.4rem;
+	margin-right: 0.25rem;
 
 	&:first-child {
 		opacity: 1;
@@ -46,7 +46,7 @@ const StyledItem = styled.span<{ $typeLabel: string }>`
 	}
 
 	@media (max-width: 768px) {
-		margin-right: 0.3rem;
+		margin-right: 0.1875rem;
 	}
 `;
 

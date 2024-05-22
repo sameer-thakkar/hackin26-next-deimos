@@ -8,18 +8,18 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const BreakupRow = styled.div`
 	display: flex;
 	justify-content: space-between;
-	margin-bottom: 1rem;
+	margin-bottom: 0.625rem;
 	cursor: pointer;
 
 	@media (max-width: 768px) {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 `;
 
 export const BreakupLabel = styled.div<{ hasIcon?: boolean }>`
 	display: grid;
-	grid-template-columns: auto 1rem;
-	grid-gap: 0.8rem;
+	grid-template-columns: auto 0.625rem;
+	grid-gap: 0.5rem;
 	align-items: center;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -34,12 +34,12 @@ export const BreakupLabel = styled.div<{ hasIcon?: boolean }>`
 	${({ hasIcon }) =>
 		hasIcon
 			? `
-		display: flex;
-		svg {
-			height: 1.6rem;
-			width: 1.6rem;
-		}
-	`
+        display: flex;
+        svg {
+            height: 1rem;
+            width: 1rem;
+        }
+    `
 			: ``};
 `;
 
@@ -57,7 +57,7 @@ export const TotalPayableWrapper = styled.div`
 export const Separator = styled.div<{ dashed?: boolean; noMargin: boolean }>`
 	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
 		${colors.GREY['E2']};
-	margin: ${({ noMargin }) => (noMargin ? `2.4rem 0` : `2.4rem 2rem`)};
+	margin: ${({ noMargin }) => (noMargin ? `1.5rem 0` : `1.5rem 1.25rem`)};
 `;
 
 export const BreakupValue = styled.div`
@@ -71,18 +71,18 @@ export const BreakupValue = styled.div`
 
 export const SavedBooster = styled.div`
 	display: grid;
-	grid-column-gap: 0.4rem;
-	padding: 0.4rem 0.6rem;
-	margin-top: 0.5rem;
-	border-radius: 0.2rem;
+	grid-column-gap: 0.25rem;
+	padding: 0.25rem 0.375rem;
+	margin-top: 0.3125rem;
+	border-radius: 0.125rem;
 	background: ${colors.SOOTHING_GREEN};
 	width: max-content;
 	grid-template-columns: auto auto;
 	align-items: center;
 
 	svg {
-		height: 1.3rem;
-		width: 1.3rem;
+		height: 0.8125rem;
+		width: 0.8125rem;
 	}
 
 	span {

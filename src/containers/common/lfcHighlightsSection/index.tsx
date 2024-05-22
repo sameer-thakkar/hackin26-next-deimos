@@ -108,7 +108,7 @@ const CollectionHighlightSection = ({ highlights }: TProps) => {
 												ref={ref}
 											/>
 										)}
-										expandedContentHeight={'18rem'}
+										expandedContentHeight={'11.25rem'}
 										expandedContentLineClamp={9}
 										noDescription={!description}
 										media={{

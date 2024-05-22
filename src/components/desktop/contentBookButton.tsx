@@ -31,7 +31,7 @@ import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const BookNowButtonContainer = styled.div`
-	margin-top: 1.6em;
+	margin-top: 1rem;
 	width: 100%;
 `;
 

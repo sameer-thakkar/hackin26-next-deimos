@@ -34,7 +34,7 @@ const CityCollectionWrapper = styled.div`
 `;
 
 const HeadingSection = styled.div`
-	margin: 2.4em 1.6em 0 1.6em;
+	margin: 1.5rem 1rem 0 1rem;
 	.collection-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -42,22 +42,22 @@ const HeadingSection = styled.div`
 `;
 
 const CollectionCardsSection = styled.div`
-	margin: 0 0.7em 4.8em 0.8em;
+	margin: 0 0.4375rem 3rem 0.5rem;
 	display: flex;
 	flex-wrap: wrap;
 
 	.collection-card {
-		margin: 2.4em 0.8em 0 0.8em;
-		width: calc(50vw - 2.4em);
+		margin: 1.5rem 0.5rem 0 0.5rem;
+		width: calc(50vw - 1.5rem);
 		.image-container {
-			width: calc(50vw - 2.4em);
-			height: calc((50vw - 2.4em) * 1.3292682927);
+			width: calc(50vw - 1.5rem);
+			height: calc((50vw - 1.5rem) * 1.3292682927);
 		}
 	}
 `;
 
 const BreadcrumbContainer = styled.div`
-	margin: 0 2.4rem 2.4rem;
+	margin: 0 1.5rem 1.5rem;
 `;
 
 interface Props {

@@ -20,8 +20,8 @@ export const WeekdaysWrapper = styled.div`
 	grid-template-columns: repeat(7, 1fr);
 	text-align: center;
 
-	padding: 1.2rem 2.4rem;
-	margin: 0 -2.4rem;
+	padding: 0.75rem 1.5rem;
+	margin: 0 -1.5rem;
 
 	background-color: ${COLORS.GRAY.G8};
 
@@ -36,24 +36,24 @@ export const MonthsWrapper = styled.div`
 	flex-direction: column;
 	overflow-y: auto;
 
-	height: calc(100% - 13rem);
+	height: calc(100% - 8.125rem);
 
-	margin: 1rem -2.4rem;
-	padding: 0 2.4rem;
+	margin: 0.625rem -1.5rem;
+	padding: 0 1.5rem;
 
 	h4 {
-		margin-left: 1rem;
+		margin-left: 0.625rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	}
 
 	${DatesWrapper} {
 		padding: 0;
-		margin: 2.4rem 0;
+		margin: 1.5rem 0;
 	}
 `;
 
 export const MonthWrapper = styled.div`
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
 `;

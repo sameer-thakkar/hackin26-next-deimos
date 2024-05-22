@@ -57,7 +57,7 @@ const PaginatorWrapper = styled.div`
 	display: flex;
 	width: 100%;
 	z-index: 2;
-	padding: 0.4rem 2.4rem;
+	padding: 0.25rem 1.5rem;
 `;
 
 const DOTS_LIMIT = 5;
@@ -176,8 +176,8 @@ const ProductBannerCarousel: React.FC<IProductBanner> = ({
 								containerWidthOverride={containerWidthOverride}
 								marginOverride={6}
 								activeSlideTimer={3000}
-								tabSize={2.4}
-								dotSize={0.6}
+								tabSize={1.5}
+								dotSize={0.375}
 							/>
 						</PaginatorWrapper>
 					</Conditional>

@@ -7,7 +7,7 @@ export const StoryCarouselContainer = styled.div`
 
 	.prevScreen {
 		position: fixed;
-		top: 6rem;
+		top: 3.75rem;
 		bottom: 0;
 		width: 100%;
 		z-index: 100;
@@ -16,7 +16,7 @@ export const StoryCarouselContainer = styled.div`
 	.prevButton,
 	.nextButton {
 		position: fixed;
-		top: 6rem;
+		top: 3.75rem;
 		bottom: 0;
 		width: 50%;
 		overflow: hidden;
@@ -34,17 +34,17 @@ export const StoryCarouselContainer = styled.div`
 
 export const CloseButton = styled.button`
 	background: rgba(0, 0, 0, 0.4);
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	position: absolute;
-	top: 2.4rem;
-	right: 2.4rem;
-	padding: 0.6rem;
-	margin-top: 1.6rem;
+	top: 1.5rem;
+	right: 1.5rem;
+	padding: 0.375rem;
+	margin-top: 1rem;
 `;
 
 export const PrevScreen = styled.div`
 	position: fixed;
-	top: 6rem;
+	top: 3.75rem;
 	bottom: 0;
 	width: 100%;
 	z-index: 100;

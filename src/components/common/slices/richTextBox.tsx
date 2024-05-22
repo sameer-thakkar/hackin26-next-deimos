@@ -6,9 +6,9 @@ const Content = styled.div``;
 
 const Wrapper = styled.div`
 	display: grid;
-	grid-row-gap: 3.2rem;
+	grid-row-gap: 2rem;
 	@media (max-width: 768px) {
-		grid-row-gap: 2rem;
+		grid-row-gap: 1.25rem;
 	}
 `;
 

@@ -22,15 +22,15 @@ export const StyledProductListSortAndCountContainer = styled.div`
 	}
 
 	.filters-section-container {
-		height: 3.6rem;
+		height: 2.25rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		background: ${Colors.WHITE};
-		box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
-		border-radius: 0.6rem;
+		box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.2);
+		border-radius: 0.375rem;
 		z-index: 1;
-		padding: 0 1.2rem;
+		padding: 0 0.75rem;
 	}
 
 	.filters-text {
@@ -39,8 +39,8 @@ export const StyledProductListSortAndCountContainer = styled.div`
 	}
 
 	.sort-icon {
-		margin: 0.3rem 0 0 0.6rem;
-		width: 1.2rem;
-		height: 1.2rem;
+		margin: 0.1875rem 0 0 0.375rem;
+		width: 0.75rem;
+		height: 0.75rem;
 	}
 `;

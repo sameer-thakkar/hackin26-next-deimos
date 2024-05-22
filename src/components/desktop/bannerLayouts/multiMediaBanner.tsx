@@ -36,11 +36,11 @@ const MediaContainer = styled.div<{ $isDualLayout: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: row-wrap;
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	${({ $isDualLayout }) =>
 		css`
-			height: ${$isDualLayout ? 37.2 : 37.5}rem;
+			height: ${$isDualLayout ? 23.25 : 23.4375}rem;
 		`}
 `;
 
@@ -52,13 +52,13 @@ const LeftMediaContainer = styled.div<{
 
 	${({ $isDualLayout }) =>
 		css`
-			width: ${$isDualLayout ? 59.6 : 60}rem;
+			width: ${$isDualLayout ? 37.25 : 37.5}rem;
 		`}
 
 	.banner-media {
 		transition: filter 0.3s;
 		height: 100% !important;
-		border-radius: 1.2rem 0 0 1.2rem;
+		border-radius: 0.75rem 0 0 0.75rem;
 		${({ $isVideo }) =>
 			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: cover'};
 	}
@@ -74,12 +74,12 @@ const RightColumnImages = styled.div<{
 }>`
 	${({ $isSingleImage }) =>
 		css`
-			width: ${$isSingleImage ? 59.6 : 59.2}rem;
+			width: ${$isSingleImage ? 37.25 : 37}rem;
 		`}
 
 	display: ${({ $isSingleImage }) => ($isSingleImage ? 'block' : 'grid')};
 	grid-template-columns: repeat(2, 1fr);
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	.media-item {
 		transition: filter 0.3s;
@@ -90,22 +90,22 @@ const RightColumnImages = styled.div<{
 		}
 
 		height: ${({ $isSingleImage }) =>
-			$isSingleImage ? '100%' : `calc((37.5rem / 2) - 0.45rem)`};
+			$isSingleImage ? '100%' : `calc((23.4375rem / 2) - 0.2813rem)`};
 
 		& img {
 			height: 100% !important;
 			width: 100%;
 			object-fit: cover;
 			${({ $isSingleImage }) =>
-				$isSingleImage && 'border-radius: 0 1.2rem 1.2rem 0'};
+				$isSingleImage && 'border-radius: 0 0.75rem 0.75rem 0'};
 		}
 
 		&:nth-child(2) > img {
-			border-top-right-radius: 1.2rem;
+			border-top-right-radius: 0.75rem;
 		}
 
 		&:nth-child(4) > img {
-			border-bottom-right-radius: 1.2rem;
+			border-bottom-right-radius: 0.75rem;
 		}
 	}
 `;
@@ -113,13 +113,13 @@ const RightColumnImages = styled.div<{
 const ViewAll = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	position: absolute;
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	background: ${colors.WHITE};
-	padding: 0.8rem 0.8rem;
+	padding: 0.5rem 0.5rem;
 	display: flex;
-	gap: 0.4rem;
-	border-radius: 0.4rem;
-	right: 1.35rem;
+	gap: 0.25rem;
+	border-radius: 0.25rem;
+	right: 0.8438rem;
 `;
 
 type Media = {

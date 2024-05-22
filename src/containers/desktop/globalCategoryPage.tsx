@@ -131,10 +131,10 @@ export type TGlobalCategoryPageProps = {
 /* Styled Components */
 const CategoryPageWrapper = styled.div`
 	&.tourlist-wrapper {
-		padding: 3.2rem 0 0;
+		padding: 2rem 0 0;
 		margin: auto;
-		max-width: 120em;
-		min-width: 120em;
+		max-width: 75rem;
+		min-width: 75rem;
 		overflow: visible;
 	}
 
@@ -146,7 +146,7 @@ const CategoryPageWrapper = styled.div`
 		margin: ${({
 			// @ts-expect-error TS(2339): Property 'isTourListPage' does not exist on type '... Remove this comment to see the full error message
 			isTourListPage,
-		}) => (isTourListPage ? '0 0 3.2rem' : '5.8rem 0 3.2rem')};
+		}) => (isTourListPage ? '0 0 2rem' : '3.625rem 0 2rem')};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
@@ -157,8 +157,8 @@ const CategoryPageWrapper = styled.div`
 		align-items: center;
 
 		svg {
-			height: 40em;
-			width: 40em;
+			height: 25rem;
+			width: 25rem;
 		}
 	}
 `;
@@ -178,12 +178,12 @@ const ProductCountAndSortingContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: -0.4rem;
+	margin-bottom: -0.25rem;
 `;
 
 const ProductCountContainer = styled.div`
 	&.tour-list-page {
-		margin-top: 2.4em;
+		margin-top: 1.5rem;
 	}
 
 	.product-count-text {
@@ -194,9 +194,9 @@ const ProductCountContainer = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
-	margin: 0 auto 2.4rem;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 0 auto 1.5rem;
 `;
 
 const SpaceBlock = styled.div`
@@ -208,7 +208,7 @@ const SpaceBlock = styled.div`
 `;
 
 const FeedSectionContainer = styled.div`
-	margin: 7.2rem 0 0;
+	margin: 4.5rem 0 0;
 `;
 
 const GlobalCategoryPageElements = ({

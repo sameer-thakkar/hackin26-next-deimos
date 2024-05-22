@@ -23,13 +23,13 @@ export const SeatDetailsWrapper = styled.div<{
 	}
 	position: ${({ isUndoSeat }) => (isUndoSeat ? 'absolute' : 'relative')};
 	display: flex;
-	padding: 1.2rem;
+	padding: 0.75rem;
 	align-items: center;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 	width: 100%;
 	background-color: white;
-	box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.04);
-	border-radius: 0.8rem;
+	box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.04);
+	border-radius: 0.5rem;
 	border: ${({ isInvalid }) =>
 		isInvalid && `1px solid ${COLORS.PRIMARY.WARNING_RED}`};
 	animation: ${({ isUndoSeat }) =>
@@ -41,7 +41,7 @@ export const SeatDetailsWrapper = styled.div<{
 	}
 	.delete-icon {
 		cursor: pointer;
-		margin-left: 1.2rem;
+		margin-left: 0.75rem;
 	}
 `;
 
@@ -54,19 +54,19 @@ export const SeatDescription = styled.div`
 export const SeatDetails = styled.div<{ seatColor?: string; hasDesc?: string }>`
 	display: flex;
 	justify-content: space-between;
-	margin-bottom: ${({ hasDesc }) => (hasDesc ? '0.4rem' : '')};
+	margin-bottom: ${({ hasDesc }) => (hasDesc ? '0.25rem' : '')};
 	align-items: center;
 	.seat-location {
 		display: flex;
 		flex-direction: column;
 		.seat-description {
-			margin-bottom: 0.4rem;
+			margin-bottom: 0.25rem;
 			display: flex;
 			align-items: center;
 			.seat-color {
-				margin-right: 0.8rem;
-				width: 1.6rem;
-				height: 1.6rem;
+				margin-right: 0.5rem;
+				width: 1rem;
+				height: 1rem;
 				border-radius: 50%;
 				background-color: ${({ seatColor }) => seatColor};
 				box-shadow: 0px 0px 12px ${({ seatColor }) => seatColor}4D;
@@ -87,10 +87,10 @@ export const SeatDetails = styled.div<{ seatColor?: string; hasDesc?: string }>`
 		flex-direction: column;
 		align-items: end;
 		.scratch-price {
-			margin-right: 0.2rem;
+			margin-right: 0.125rem;
 			font-family: ${fonts.HALYARD.TEXT};
 			text-decoration: line-through;
-			font-size: 1rem;
+			font-size: 0.625rem;
 			font-weight: 400;
 			color: ${COLORS.GRAY.G4A};
 		}

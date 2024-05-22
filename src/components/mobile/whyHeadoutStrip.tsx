@@ -23,15 +23,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 const WhyHeadoutContainer = styled.div<{
 	$marginTopOverride?: string;
 }>`
-	margin: 4.8rem 2.4rem;
-	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '4.8rem'};
+	margin: 3rem 1.5rem;
+	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '3rem'};
 
 	&.is-collections-page {
 		margin-top: 0;
 	}
 
 	.payment-section-wrapper + & {
-		margin: 0 2.4rem 4.8rem;
+		margin: 0 1.5rem 3rem;
 	}
 
 	.title {
@@ -42,17 +42,17 @@ const WhyHeadoutContainer = styled.div<{
 	.content {
 		display: flex;
 		flex-wrap: wrap;
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 		justify-content: space-between;
 	}
 
 	.why-headout-block {
-		width: calc(50vw - 3.2rem);
-		margin-bottom: 2.8rem;
+		width: calc(50vw - 2rem);
+		margin-bottom: 1.75rem;
 
 		.block-title {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-			margin: 1.2rem 0 0.4rem;
+			margin: 0.75rem 0 0.25rem;
 			display: block;
 			color: ${colors.GREY_DS.G2};
 		}
@@ -63,8 +63,8 @@ const WhyHeadoutContainer = styled.div<{
 		}
 
 		.block-svg {
-			margin-bottom: 1.2rem;
-			height: 6rem;
+			margin-bottom: 0.75rem;
+			height: 3.75rem;
 		}
 	}
 `;

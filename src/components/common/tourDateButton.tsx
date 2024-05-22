@@ -19,9 +19,9 @@ const shimmer = keyframes`
 `;
 
 const loadingPriceCSS = css`
-	height: 1.6rem;
-	width: 4.2rem;
-	border-radius: 0.2rem;
+	height: 1rem;
+	width: 2.625rem;
+	border-radius: 0.125rem;
 	overflow: hidden;
 	background-color: var(--loader-background);
 	&:after {
@@ -36,17 +36,17 @@ const loadingPriceCSS = css`
 		transform: rotate(12deg);
 		content: '';
 		display: block;
-		height: 3.6rem;
-		width: 2rem;
+		height: 2.25rem;
+		width: 1.25rem;
 		left: 0px;
-		top: -1rem;
+		top: -0.625rem;
 		position: absolute;
 		animation: ${shimmer} 1.5s ease-in-out infinite;
 	}
 
 	@media (max-width: 768px) {
-		width: 3.5rem;
-		height: 1.2rem;
+		width: 2.1875rem;
+		height: 0.75rem;
 	}
 `;
 
@@ -61,9 +61,9 @@ const TourDateButtonContainer = styled.div<{
 	}
 
 	.price {
-		min-height: 2rem;
+		min-height: 1.25rem;
 		@media (max-width: 768px) {
-			min-height: 1.2rem;
+			min-height: 0.75rem;
 		}
 		&.unavailable {
 			text-transform: capitalize;

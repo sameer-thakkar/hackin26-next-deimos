@@ -106,11 +106,11 @@ const PaxSelectionWrapper = styled.div<{
 	$applySharedATExperimentStyles: boolean;
 }>`
 	${CorePersonSelection} {
-		grid-row-gap: 1.6rem;
+		grid-row-gap: 1rem;
 		.person-profile {
 			margin: 0;
 			width: 100%;
-			padding-bottom: 2rem;
+			padding-bottom: 1.25rem;
 			border-bottom: 1px dashed ${colors.GREY_DS.G6};
 		}
 		.person-profile:last-child {
@@ -129,19 +129,19 @@ const PaxSelectionWrapper = styled.div<{
 		}
 	}
 	${LivePriceStripContainer} {
-		margin: 0 -2.4rem 2.4rem;
-		padding: 1.2rem 2.4rem;
+		margin: 0 -1.5rem 1.5rem;
+		padding: 0.75rem 1.5rem;
 		background-color: ${colors.GREY_DS.G8};
 	}
 	${Title} {
 		color: ${colors.PURPS_DARK};
 	}
 	.total-price-wrapper {
-		padding: 1.6rem 0;
+		padding: 1rem 0;
 	}
 
 	.instructions-banner {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 
 	${({ $applySharedATExperimentStyles }) =>
@@ -155,7 +155,7 @@ const PaxSelectionWrapper = styled.div<{
 				}
 
 				.slideup-popup-slide-body {
-					max-height: calc(100% - 8rem);
+					max-height: calc(100% - 5rem);
 				}
 			}
 		`};
@@ -166,25 +166,25 @@ const PaxSelectionHeading = styled.h3<{
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	margin-bottom: ${({ $isExperimentalSelectScreen }) =>
-		$isExperimentalSelectScreen ? '1.6rem' : '2rem'};
+		$isExperimentalSelectScreen ? '1rem' : '1.25rem'};
 `;
 
 const RemainingPaxCount = styled.div`
 	display: flex;
 	justify-content: start;
 	align-items: center;
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 	color: ${colors.GREY_DS.G2};
 	grid-column: span 2;
 	.lightning {
 		svg {
-			height: 1.2rem;
-			width: 1.2rem;
+			height: 0.75rem;
+			width: 0.75rem;
 		}
-		margin-right: 0.4rem;
-		height: 2rem;
-		width: 2rem;
+		margin-right: 0.25rem;
+		height: 1.25rem;
+		width: 1.25rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -207,46 +207,44 @@ const SelectPaxScreenWrapper = styled.div<{
 	#selection-wrapper {
 		${TourPersonSelectionWrapper} {
 			${({ $hasSharedInventory }) =>
-				$hasSharedInventory
-					? 'margin-top: 2.4rem'
-					: 'margin-top: 1.6rem'}
+				$hasSharedInventory ? 'margin-top: 1.5rem' : 'margin-top: 1rem'}
 		}
 	}
 
 	.select-pax-text {
-		margin-block: 1.6rem;
+		margin-block: 1rem;
 	}
 `;
 
 const SharedAirportTransferTimeInfo = styled.div`
-	padding: 1.6rem 2.4rem;
-	margin-inline: -2.4rem;
+	padding: 1rem 1.5rem;
+	margin-inline: -1.5rem;
 	border-bottom: 4px solid ${COLORS.GRAY.G8};
 
 	h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 		color: ${COLORS.GRAY.G2};
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 
 	span {
 		display: flex;
 		align-items: center;
-		gap: 0.8rem;
+		gap: 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 
 	span:first-of-type {
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.375rem;
 	}
 
 	svg {
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 
 	.clock-min-svg {
-		height: 1.2rem;
-		width: 1.2rem;
+		height: 0.75rem;
+		width: 0.75rem;
 
 		path {
 			stroke-width: 1px;
@@ -255,10 +253,10 @@ const SharedAirportTransferTimeInfo = styled.div`
 	}
 
 	.hourglass-svg {
-		height: 1.6rem;
-		width: 1.6rem;
-		margin-left: -0.2rem;
-		margin-right: -0.15rem;
+		height: 1rem;
+		width: 1rem;
+		margin-left: -0.125rem;
+		margin-right: -0.0938rem;
 
 		path {
 			fill: ${COLORS.GRAY.G2};
@@ -711,8 +709,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						onClose={this.onPaxSelectionClose}
 						headerPaddingBottom={
 							hasPaxSelectionInfo || isSharedAirportTransferFlow
-								? 1.6
-								: 0.8
+								? 1
+								: 0.5
 						}
 						showCloseButton={!isOpenDated}
 					>

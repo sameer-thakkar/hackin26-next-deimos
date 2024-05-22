@@ -31,8 +31,8 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 const ReviewsPageWrapper = styled.div`
-	width: 120rem;
-	margin: 3.2rem auto;
+	width: 75rem;
+	margin: 2rem auto;
 	font-family: ${fonts.HALYARD.TEXT};
 `;
 
@@ -42,46 +42,46 @@ const ReviewsWrapperTop = styled.div`
 `;
 
 const ReviewsWrapper = styled.div`
-	margin-right: 3.6rem;
+	margin-right: 2.25rem;
 	flex-grow: 1;
 `;
 
 const ProductNav = styled.div`
 	display: flex;
 	align-items: flex-start;
-	padding-bottom: 1.2rem;
-	margin-bottom: 1.6rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY.E2};
 
 	a {
-		margin-right: 1.1rem;
-		margin-top: 0.4rem;
-		padding: 1rem;
+		margin-right: 0.6875rem;
+		margin-top: 0.25rem;
+		padding: 0.625rem;
 		border-radius: 100%;
 		border: 1px solid ${colors.GREY.C4};
 
 		svg {
-			height: 2rem;
-			width: 2rem;
+			height: 1.25rem;
+			width: 1.25rem;
 		}
 	}
 
 	h1 {
 		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		font-size: 3rem;
-		letter-spacing: 0.04rem;
+		font-size: 1.875rem;
+		letter-spacing: 0.025rem;
 	}
 `;
 
 const StickyWrapper = styled.div`
 	position: sticky;
-	top: 15rem;
-	width: 28.3rem;
+	top: 9.375rem;
+	width: 17.6875rem;
 `;
 
 const BookingCardColumn = styled.div`
-	width: 28.3rem;
+	width: 17.6875rem;
 `;
 
 class ReviewsPageElements extends ReviewsPageBase {

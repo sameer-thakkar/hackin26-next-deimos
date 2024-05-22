@@ -63,8 +63,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 const TourDetailsWrapper = styled.div`
 	width: 100%;
 	position: relative;
-	padding-bottom: 2.4rem;
-	scroll-margin-top: 8rem;
+	padding-bottom: 1.5rem;
+	scroll-margin-top: 5rem;
 
 	.date-list-wrapper {
 		padding-left: 0;
@@ -82,7 +82,7 @@ const TitleText = styled.div`
 	}
 
 	&.section-spacing {
-		margin-top: 4rem;
+		margin-top: 2.5rem;
 	}
 `;
 
@@ -99,7 +99,7 @@ const ButtonWrapper = styled.div<{
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 `;
 
@@ -111,7 +111,7 @@ const TourSelectionDetails = styled.div`
 const TourName = styled.div`
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 `;
 
 const DateTime = styled.div`
@@ -122,7 +122,7 @@ const DateTime = styled.div`
 const TitleLayout = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.4rem;
+	gap: 0.25rem;
 `;
 
 type Props = {
@@ -393,7 +393,7 @@ const TourDetailsSelection = ({
 					</TitleText>
 					<TextBlock
 						className='block'
-						style={{ marginTop: '0.4rem' }}
+						style={{ marginTop: '0.25rem' }}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
 						{strings.formatString(

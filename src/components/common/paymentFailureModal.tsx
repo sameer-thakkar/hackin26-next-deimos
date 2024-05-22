@@ -35,13 +35,13 @@ const PaymentStatusModal = styled.div<{
 	hasErrored?: boolean;
 }>`
 	.core-modal-container .core-modal-content {
-		border-radius: 1.5rem;
+		border-radius: 0.9375rem;
 		min-width: 30vw;
 		width: 30vw;
 		min-height: ${({ isPending, hasErrored }) =>
 			isPending && !hasErrored ? '30%' : '0'};
 		justify-content: start;
-		padding: 1.6rem;
+		padding: 1rem;
 		text-align: center;
 	}
 
@@ -49,11 +49,12 @@ const PaymentStatusModal = styled.div<{
 		min-height: ${({ isPending }) => (isPending ? '30%' : '25%')};
 		max-height: 50%;
 		height: auto;
-		padding: 0 2rem 2rem;
+		padding: 0 1.25rem 1.25rem;
 		text-align: center;
 
 		.slideup-popup-slide-body {
-			padding: ${({ isPending }) => (isPending ? '3rem 0 3rem' : '0')};
+			padding: ${({ isPending }) =>
+				isPending ? '1.875rem 0 1.875rem' : '0'};
 		}
 	}
 
@@ -66,65 +67,65 @@ const PaymentStatusModal = styled.div<{
 	}
 
 	.alert-icon {
-		height: 5rem;
-		margin: 3rem auto 1.75rem;
+		height: 3.125rem;
+		margin: 1.875rem auto 1.0938rem;
 	}
 
 	.loader {
-		margin: 5.4rem 0 2rem;
+		margin: 3.375rem 0 1.25rem;
 	}
 
 	.modal-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G2};
 		text-align: center;
-		margin-bottom: 1rem;
+		margin-bottom: 0.625rem;
 	}
 
 	.modal-subtext {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2};
 		text-align: center;
-		margin-bottom: 2.4rem;
-		padding: 0 3rem;
+		margin-bottom: 1.5rem;
+		padding: 0 1.875rem;
 	}
 
 	.button-wrapper {
 		align-self: center;
 		margin: 0 auto;
-		width: 38.4rem;
+		width: 24rem;
 
 		& > button {
-			border-radius: 0.5rem;
+			border-radius: 0.3125rem;
 			padding: 12px !important;
 		}
 	}
 
 	.popup-header {
-		padding: 1.8rem 0 0.6rem;
+		padding: 1.125rem 0 0.375rem;
 	}
 
 	@media only screen and (max-width: 768px) {
 		.alert-icon {
-			height: 4rem;
-			margin: 0 auto 1.4rem;
+			height: 2.5rem;
+			margin: 0 auto 0.875rem;
 		}
 
 		.loader {
-			margin: 1.6rem;
+			margin: 1rem;
 		}
 
 		.modal-heading {
-			margin-bottom: 0.67rem;
+			margin-bottom: 0.4188rem;
 		}
 
 		.modal-subtext {
 			margin-bottom: 0;
-			padding: 0 2rem;
+			padding: 0 1.25rem;
 		}
 
 		.button-wrapper {
-			margin: 2rem 0;
+			margin: 1.25rem 0;
 			width: 100%;
 		}
 	}

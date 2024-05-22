@@ -14,19 +14,19 @@ const Swiper = dynamic(() =>
 	import('Components/common/customSwiper').then(module => module.Swiper),
 );
 
-const slideWidth = 34.3;
+const slideWidth = 21.4375;
 
 const SliderWrapper = styled.div<{
 	noOfSlides?: number;
 	isSingleBanner?: boolean;
 }>`
 	position: relative;
-	margin-top: 0.4rem;
-	height: 40rem;
+	margin-top: 0.25rem;
+	height: 25rem;
 
 	.banner-image {
 		width: ${slideWidth}rem !important;
-		height: 40rem;
+		height: 25rem;
 		margin: ${({ isSingleBanner }) => (isSingleBanner ? 'auto' : '0')};
 		background-size: cover;
 		background-position: center;
@@ -47,7 +47,7 @@ const SliderWrapper = styled.div<{
 			object-fit: cover;
 		}
 		img {
-			height: 50rem;
+			height: 31.25rem;
 		}
 		&::after {
 			content: '';
@@ -75,7 +75,7 @@ const SliderWrapper = styled.div<{
 const SwiperWrapper = styled.div`
 	width: ${slideWidth}rem;
 	margin: 0 auto;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	overflow: hidden;
 `;
 
@@ -132,8 +132,8 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 				</Swiper>
 			</SwiperWrapper>
 			<Paginator
-				tabSize={2.4}
-				dotSize={0.6}
+				tabSize={1.5}
+				dotSize={0.375}
 				bottom={3}
 				totalCount={banners.length}
 				activeIndex={currentPaginatorIndex}

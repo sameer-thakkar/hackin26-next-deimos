@@ -32,7 +32,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const TopAttractionSectionWrapper = styled.div<{
 	$hasTransparentBackground: boolean;
 }>`
-	margin-top: 2.4em;
+	margin-top: 1.5rem;
 	width: 100%;
 	${({ isCategoriesPage }) =>
 		!isCategoriesPage && `background: ${colors.GREY['F8']}`};
@@ -49,7 +49,7 @@ export const FeedSectionHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 0 2.4em 1.2em 2.4em;
+	padding: 0 1.5rem 0.75rem 1.5rem;
 
 	h2.heading-text {
 		color: ${colors.GREY['44']};
@@ -66,16 +66,16 @@ export const FeedSectionHeader = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		}
 		svg {
-			margin-left: 0.4em;
-			width: 1.2em;
-			height: 1.2em;
+			margin-left: 0.25rem;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 `;
 
 export const SectionContainer = styled.div`
 	${({ isCategoriesPage }) =>
-		!isCategoriesPage && `padding-top: 3.2em; padding-bottom: 1.2em`};
+		!isCategoriesPage && `padding-top: 2rem; padding-bottom: 0.75rem`};
 	display: flex;
 	flex-direction: column;
 `;

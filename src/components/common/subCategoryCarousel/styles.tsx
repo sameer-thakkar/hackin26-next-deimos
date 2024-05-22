@@ -17,10 +17,10 @@ export const SubCategoryCarouselWrapper = styled.div<{
 		$sticky &&
 		css`
 			position: sticky;
-			top: 5.6rem;
+			top: 3.5rem;
 			z-index: 99;
 			background: ${colors.WHITE};
-			padding: 1.6rem 0;
+			padding: 1rem 0;
 		`};
 
 	@media only screen and (min-width: 768px), print {
@@ -28,7 +28,7 @@ export const SubCategoryCarouselWrapper = styled.div<{
 			$sticky &&
 			css`
 				position: sticky;
-				top: 12.8rem;
+				top: 8rem;
 			`};
 	}
 `;
@@ -37,45 +37,45 @@ export const SubCategoryCarouselContainer = styled.div<{
 	$variant?: SubCategoryCarouselTabVariant;
 	$sticky?: boolean;
 }>`
-	margin: 2.4em auto 3.2em;
+	margin: 1.5rem auto 2rem;
 	position: relative;
-	max-width: 120em;
-	min-width: 100em;
+	max-width: 75rem;
+	min-width: 62.5rem;
 
 	.prev-button-wrapper {
 		left: 0;
-		top: 2.2rem;
-		height: 4em;
-		width: 3.2em;
+		top: 1.375rem;
+		height: 2.5rem;
+		width: 2rem;
 		background: ${colors.WHITE};
 	}
 
 	.next-button-wrapper {
 		right: 0;
-		top: 2.2rem;
-		height: 4em;
-		width: 3.2em;
+		top: 1.375rem;
+		height: 2.5rem;
+		width: 2rem;
 		background: ${colors.WHITE};
 	}
 
 	.arrow-button {
-		width: 3.2em;
-		height: 3.2em;
+		width: 2rem;
+		height: 2rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-top: -1.6em;
+		margin-top: -1rem;
 
 		svg {
-			width: 1.2em;
-			height: 1.2em;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 
 	.arrow-button-list {
 		width: 100%;
 		transform: none;
-		padding: 0.2rem 0;
+		padding: 0.125rem 0;
 	}
 
 	.sub-category-filters-link {
@@ -91,7 +91,7 @@ export const SubCategoryCarouselContainer = styled.div<{
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		css`
-			border-bottom: 0.1rem solid ${colors.GREY.E2};
+			border-bottom: 0.0625rem solid ${colors.GREY.E2};
 			position: relative;
 
 			.arrow-button-list {
@@ -111,7 +111,7 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 }>`
 	display: flex;
 	overflow-x: scroll;
-	padding: 0.2rem 1.8rem;
+	padding: 0.125rem 1.125rem;
 	list-style: none;
 
 	&::-webkit-scrollbar {
@@ -121,7 +121,7 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		css`
-			padding: 0.2rem 0 0 0;
+			padding: 0.125rem 0 0 0;
 			position: relative;
 
 			.arrow-button-list {
@@ -135,11 +135,11 @@ export const SubCategoryCardContainer = styled.div<{
 	$variant?: SubCategoryCarouselTabVariant;
 }>`
 	display: flex;
-	border: 0.1rem solid ${colors.GREY['E2']};
+	border: 0.0625rem solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.7rem 1.1rem;
-	border-radius: 0.4rem;
+	padding: 0.4375rem 0.6875rem;
+	border-radius: 0.25rem;
 	background: ${colors.WHITE};
 	cursor: pointer;
 
@@ -157,7 +157,7 @@ export const SubCategoryCardContainer = styled.div<{
 
 	&.selected {
 		background: ${colors.PURPS_LEVEL[10]};
-		border: 0.1rem solid ${colors.PURPS_LEVEL[10]};
+		border: 0.0625rem solid ${colors.PURPS_LEVEL[10]};
 
 		.sub-category-name {
 			color: ${colors.PURPS};
@@ -172,7 +172,7 @@ export const SubCategoryCardContainer = styled.div<{
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		css`
 			border: unset;
-			padding: 0.8rem 0 1.2rem 0;
+			padding: 0.5rem 0 0.75rem 0;
 			border-radius: unset;
 			position: relative;
 
@@ -189,16 +189,16 @@ export const SubCategoryCardContainer = styled.div<{
 				position: absolute;
 				content: '';
 				left: 0;
-				bottom: -0.1rem;
-				height: 0.2rem;
+				bottom: -0.0625rem;
+				height: 0.125rem;
 				background: ${colors.PURPS};
 				width: 100%;
 			}
 		`};
 
 	@media only screen and (min-width: 768px), print {
-		padding: 1.1rem 1.5rem;
-		max-height: 4.4rem;
+		padding: 0.6875rem 0.9375rem;
+		max-height: 2.75rem;
 
 		.sub-category-name {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
@@ -206,7 +206,7 @@ export const SubCategoryCardContainer = styled.div<{
 
 		&:hover {
 			background: ${colors.PURPS_LEVEL[10]};
-			border: 0.1rem solid ${colors.PURPS_LEVEL[10]};
+			border: 0.0625rem solid ${colors.PURPS_LEVEL[10]};
 
 			.sub-category-name {
 				color: ${colors.PURPS};
@@ -220,7 +220,7 @@ export const SubCategoryCardContainer = styled.div<{
 		${({ $variant }) =>
 			$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 			css`
-				padding: 1.2rem 0;
+				padding: 0.75rem 0;
 
 				&:hover {
 					border: unset;
@@ -237,7 +237,7 @@ export const SubCategoryCardContainer = styled.div<{
 export const LinkContainer = styled.li<{
 	$variant?: SubCategoryCarouselTabVariant;
 }>`
-	margin-right: 0.8rem;
+	margin-right: 0.5rem;
 	height: 100%;
 
 	&:last-child {
@@ -247,21 +247,21 @@ export const LinkContainer = styled.li<{
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		css`
-			border-width: 0 0 0.1rem 0;
-			border-bottom: 0.1rem solid ${colors.GREY.E2};
+			border-width: 0 0 0.0625rem 0;
+			border-bottom: 0.0625rem solid ${colors.GREY.E2};
 			margin-right: 0;
-			padding-right: 2rem;
+			padding-right: 1.25rem;
 		`};
 
 	@media only screen and (min-width: 768px), print {
-		margin-right: 1.2rem;
+		margin-right: 0.75rem;
 
 		${({ $variant }) =>
 			$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 			css`
 				border-width: 0;
 				margin-right: 0;
-				padding-right: 2.4rem;
+				padding-right: 1.5rem;
 			`};
 	}
 `;

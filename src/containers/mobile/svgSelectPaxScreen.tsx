@@ -61,11 +61,11 @@ import PersonSelection from './personSelection';
 
 const SVGSelectPaxScreenContainer = styled.div`
 	.slideup-popup-content-wrapper {
-		border-radius: 2rem 2rem 0 0;
+		border-radius: 1.25rem 1.25rem 0 0;
 	}
 
 	.select-screen-popup-header {
-		padding: 2.4rem 2.4rem 2.2rem;
+		padding: 1.5rem 1.5rem 1.375rem;
 		flex-direction: row-reverse;
 		justify-content: space-between;
 
@@ -76,33 +76,33 @@ const SVGSelectPaxScreenContainer = styled.div`
 		}
 
 		svg {
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 
 	.mobile-person-selection {
 		.person-profile {
-			margin: 1rem 0 0.6rem;
+			margin: 0.625rem 0 0.375rem;
 			width: 100%;
 		}
 
 		.total-price-wrapper {
 			margin-top: 0;
 			border-top: none;
-			padding: 1rem 0 1.6rem;
+			padding: 0.625rem 0 1rem;
 			display: flex;
 			align-items: center;
 
 			.price-label {
-				font-size: 1.8rem;
-				line-height: 2.4rem;
+				font-size: 1.125rem;
+				line-height: 1.5rem;
 			}
 		}
 	}
 
 	.instructions-banner {
-		margin: 0 0 1.4rem;
+		margin: 0 0 0.875rem;
 	}
 	.person-profile:last-child {
 		border-bottom: none;
@@ -282,7 +282,7 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
 					isFullWidthSlider={instantCheckout}
-					headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
+					headerPaddingBottom={hasPaxSelectionInfo ? 1 : 1.5}
 				>
 					<Conditional if={instantCheckout}>
 						<>

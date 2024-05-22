@@ -17,12 +17,12 @@ import fonts from 'Static/typography/fonts';
 
 const TabContainer = styled.div<{ $isSticky: boolean }>`
 	display: flex;
-	padding: 1rem 2rem 0.8rem;
+	padding: 0.625rem 1.25rem 0.5rem;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 1rem;
+	gap: 0.625rem;
 	position: sticky;
-	top: 5.6rem;
+	top: 3.5rem;
 	z-index: 2;
 	background: ${colors.WHITE};
 	box-shadow: ${({ $isSticky }) =>
@@ -30,17 +30,17 @@ const TabContainer = styled.div<{ $isSticky: boolean }>`
 `;
 
 const TabWrapper = styled.div`
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: ${colors.GREY.F0};
 	width: 100%;
 	display: flex;
-	padding: 0.2rem;
+	padding: 0.125rem;
 	justify-content: center;
 	align-items: center;
 	position: relative;
 	button {
 		display: flex;
-		padding: 0.8rem 0;
+		padding: 0.5rem 0;
 		align-items: center;
 		width: 100%;
 		align-self: stretch;
@@ -51,39 +51,39 @@ const TabWrapper = styled.div`
 		z-index: 2;
 		cursor: pointer;
 		span {
-			height: 1.8rem;
+			height: 1.125rem;
 			font-family: ${fonts.HALYARD.TEXT};
 			flex-grow: 1;
 			overflow: hidden;
 			text-align: center;
 			text-overflow: ellipsis;
 			whitespace: nowrap;
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 			font-style: normal;
 			font-weight: 500;
-			line-height: 1.6rem; /* 133.333% */
+			line-height: 1rem; /* 133.333% */
 		}
 	}
 `;
 
 const HighlightWrapper = styled.div`
 	position: absolute;
-	left: 0.2rem;
-	height: calc(calc(100%) - 0.4rem);
-	width: calc(calc(50%) - 0.2rem);
-	border-radius: 0.6rem;
+	left: 0.125rem;
+	height: calc(calc(100%) - 0.25rem);
+	width: calc(calc(50%) - 0.125rem);
+	border-radius: 0.375rem;
 	transition: all 450ms cubic-bezier(0.7, -0.2, 0.3, 1.2);
-	border-radius: 0.6rem;
-	border: 0.05rem solid ${colors.GREY.F8};
+	border-radius: 0.375rem;
+	border: 0.0313rem solid ${colors.GREY.F8};
 	background: ${colors.WHITE};
-	box-shadow: 0 0.2rem 0.8rem 0 rgba(0, 0, 0, 0.1),
-		0 0 0.1rem 0 rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0.125rem 0.5rem 0 rgba(0, 0, 0, 0.1),
+		0 0 0.0625rem 0 rgba(0, 0, 0, 0.1);
 `;
 
 const TabContentWrapper = styled.div`
 	display: flex;
 	align-items: flex-start;
-	margin-bottom: 4rem;
+	margin-bottom: 2.5rem;
 	overflow: hidden;
 	.tab-child {
 		transition: transform 450ms cubic-bezier(0.7, -0.2, 0.3, 1);

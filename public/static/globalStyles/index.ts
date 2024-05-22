@@ -12,7 +12,7 @@ export const globalStyles = defineGlobalStyles({
 		fontFamily:
 			'halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,\n      Helvetica, Arial, sans-serif',
 		fontWeight: 400,
-		lineHeight: 1.4,
+		lineHeight: 0.9375,
 		margin: '0',
 		minHeight: '100%',
 		padding: '0',
@@ -25,7 +25,7 @@ export const globalStyles = defineGlobalStyles({
 		height: '100%',
 		textRendering: 'optimizeLegibility',
 		WebkitTextSizeAdjust: '100%',
-		lineHeight: 1.5,
+		lineHeight: 0.9375,
 		MozTabSize: '4',
 		OTabSize: '4',
 		tabSize: 4,
@@ -38,7 +38,7 @@ export const globalStyles = defineGlobalStyles({
 		top: '0 !important',
 		fontFamily: 'inherit',
 		margin: '0',
-		lineHeight: 'inherit',
+		lineHeight: 0.9375,
 	},
 	img: { opacity: 1, transition: 'opacity 0.3s', borderStyle: 'solid' },
 	picture: { width: '100%' },
@@ -75,26 +75,18 @@ export const globalStyles = defineGlobalStyles({
 		WebkitPaddingAfter: '0',
 	},
 	'h1,\n  h2,\n  h3,\n  h4,\n  h5': { color: '#545454' },
-	'.h1,\n  h1': { fontSize: '2rem' },
-	'.h2,\n  h2': { fontSize: '1.8rem' },
-	'.h3,\n  h3': { fontSize: '1.6rem' },
-	'.h4,\n  h4': { fontSize: '1.4rem' },
-	'.h5,\n  h5': { fontSize: '1.3rem' },
+	'.h1,\n  h1': { fontSize: '1.25rem' },
+	'.h2,\n  h2': { fontSize: '1.125rem' },
+	'.h3,\n  h3': { fontSize: '1rem' },
+	'.h4,\n  h4': { fontSize: '0.875rem' },
+	'.h5,\n  h5': { fontSize: '0.8125rem' },
 	'a:not(.block):not(sup),\n  label:not(.block):not(sup),\n  legend:not(.block):not(sup),\n  li:not(.block):not(sup),\n  p:not(.block):not(sup),\n  span:not(.block):not(sup),\n  sup:not(.block):not(sup)':
-		{
-			fontSize: '1.5rem',
-			lineHeight: 1.4,
-			textDecoration: 'none',
-		},
+		{ fontSize: '0.9375rem', lineHeight: 1.4, textDecoration: 'none' },
 	'a a,\n  a lable,\n  a legend,\n  a li,\n  a p,\n  a:not(.block) span,\n  label a,\n  label lable,\n  label legend,\n  label li,\n  label p,\n  label:not(.block) span,\n  legend a,\n  legend lable,\n  legend legend,\n  legend li,\n  legend p,\n  legend:not(.block) span,\n  li a,\n  li lable,\n  li legend,\n  li li,\n  li p,\n  li:not(.block) span,\n  p a,\n  p lable,\n  p legend,\n  p li,\n  p p,\n  p:not(.block) span,\n  span a,\n  span lable,\n  span legend,\n  span li,\n  span p,\n  span:not(.block) span,\n  sup a,\n  sup lable,\n  sup legend,\n  sup li,\n  sup p,\n  sup:not(.block) span':
-		{
-			fontSize: '1em',
-		},
+		{ fontSize: '0.9rem' },
 	'a.block,\n  label.block,\n  legend.block,\n  li.block,\n  p.block,\n  span.block,\n  sup.block':
-		{
-			display: 'block',
-		},
-	sup: { fontSize: '0.38888889em', top: '-0.5em' },
+		{ display: 'block' },
+	sup: { fontSize: '0.2431rem', top: '-0.3125rem' },
 	'a.block': { color: '#444', display: 'block', textDecoration: 'none' },
 	a: {
 		color: 'inherit',
@@ -110,7 +102,7 @@ export const globalStyles = defineGlobalStyles({
 		transition: 'color 0.2s ease-in-out 0s',
 	},
 	'a:active': { color: '#1eb2f5' },
-	p: { margin: '0.66666667em 0' },
+	p: { margin: '0.4167rem 0' },
 	hr: { color: 'inherit', height: '0', borderTopWidth: '1px' },
 	'abbr[title]': {
 		WebkitTextDecoration: 'underline dotted',
@@ -120,7 +112,7 @@ export const globalStyles = defineGlobalStyles({
 	'code,\n  kbd,\n  pre,\n  samp': {
 		fontFamily:
 			'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,\n      Liberation Mono, Courier New, monospace',
-		fontSize: '1em',
+		fontSize: '0.625rem',
 	},
 	small: { fontSize: '80%' },
 	'sub,\n  sup': {
@@ -129,7 +121,7 @@ export const globalStyles = defineGlobalStyles({
 		position: 'relative',
 		verticalAlign: 'baseline',
 	},
-	sub: { bottom: '-0.25em' },
+	sub: { bottom: '-0.1563rem' },
 	'button,\n  input,\n  optgroup,\n  select,\n  textarea': {
 		fontFamily: 'inherit',
 		fontSize: '100%',
@@ -158,9 +150,7 @@ export const globalStyles = defineGlobalStyles({
 	},
 	summary: { display: 'list-item' },
 	'blockquote,\n  dd,\n  dl,\n  figure,\n  h1,\n  h2,\n  h3,\n  h4,\n  h5,\n  h6,\n  hr,\n  p,\n  pre':
-		{
-			margin: '0',
-		},
+		{ margin: '0' },
 	button: { backgroundColor: 'transparent', backgroundImage: 'none' },
 	'button:focus': {
 		outline: ['1px dotted', '5px auto -webkit-focus-ring-color'],
@@ -187,25 +177,19 @@ export const globalStyles = defineGlobalStyles({
 		fontWeight: 'inherit',
 	},
 	'audio,\n  canvas,\n  embed,\n  iframe,\n  img,\n  object,\n  svg,\n  video':
-		{
-			display: 'block',
-			verticalAlign: 'middle',
-		},
+		{ display: 'block', verticalAlign: 'middle' },
 	'img,\n  video': { height: 'auto', maxWidth: '100%' },
 	'button:active': { filter: 'brightness(0.9) !important' },
 	'button:active,\n  button:focus': { outline: 'none !important' },
 	'button:disabled,\n  button[disabled],\n  button[disabled]:active,\n  button[disabled]:focus':
-		{
-			filter: 'none !important',
-			pointerEvents: 'none',
-		},
+		{ filter: 'none !important', pointerEvents: 'none' },
 	'.overflow-hidden': { overflow: 'hidden !important' },
 	'.core-column-container': {
 		WebkitBoxSizing: 'border-box',
 		MozBoxSizing: 'border-box',
 		boxSizing: 'border-box',
-		margin: 'auto auto 6rem',
-		maxWidth: '120rem',
+		margin: 'auto auto 3.75rem',
+		maxWidth: '75rem',
 		width: '100%',
 	},
 	'.input-field-animated-wrapper .input-field-animated': {
@@ -221,12 +205,12 @@ export const globalStyles = defineGlobalStyles({
 		display: 'inline-block',
 		fontFamily:
 			'halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,\n      Helvetica, Arial, sans-serif',
-		fontSize: '1.6em',
+		fontSize: '1rem',
 		fontWeight: 400,
-		height: '3em',
+		height: '1.875rem',
 		lineHeight: 1,
 		outline: '0',
-		padding: '1.4em 0.5em 0.4em 0',
+		padding: '0.875rem 0.3125rem 0.25rem 0',
 		transition: 'all 0.2s ease-in-out',
 		width: '100%',
 	},
@@ -236,15 +220,15 @@ export const globalStyles = defineGlobalStyles({
 			color: '#9a9a9a',
 			fontSize: '10px !important',
 			textTransform: 'uppercase',
-			transform: 'translate3d(0, -1.4em, 0)',
+			transform: 'translate3d(0, -0.875rem, 0)',
 		},
 	'.input-field-animated-wrapper label': {
-		fontSize: '1.5em !important',
+		fontSize: '0.9375rem !important',
 		color: '#9a9a9a',
 		cursor: 'pointer',
 		left: '0',
 		position: 'absolute',
-		top: '1.6em',
+		top: '1rem',
 		transform: 'translateZ(0)',
 		transition: 'all 0.2s ease-in-out',
 	},
@@ -260,20 +244,20 @@ export const globalStyles = defineGlobalStyles({
 		justifyContent: 'flex-end',
 	},
 	'.cities-list-v2-scroll-wrapper': {
-		margin: '2rem auto 2.2rem',
-		width: '120em',
+		margin: '0.5rem auto 1.375rem',
+		width: '75rem',
 	},
 	'.cities-list-v2-scroll-wrapper .city-card-list': { height: '100%' },
 	'.cities-list-v2-scroll-wrapper .scroll-container': {
-		height: '23em',
-		width: '100em',
+		height: '14.375rem',
+		width: '62.5rem',
 	},
 	'.cities-list-v2-scroll-wrapper .city-card-v2-wrapper': {
 		WebkitBorderRadius: '4px',
 		MozBorderRadius: '4px',
 		KhtmlBorderRadius: '4px',
 		borderRadius: '4px',
-		margin: '1.2em',
+		margin: '0.75rem',
 		position: 'relative',
 		top: '0',
 		transition: 'all 0.2s ease-in-out 0s',
@@ -287,13 +271,10 @@ export const globalStyles = defineGlobalStyles({
 		width: '100%',
 	},
 	'.cities-list-v2-scroll-wrapper .city-card-v2-wrapper .city-image-wrapper':
-		{
-			height: '18em',
-			width: '18em',
-		},
+		{ height: '11.25rem', width: '11.25rem' },
 	'.cities-list-v2-scroll-wrapper\n    .city-card-v2-wrapper\n    .city-image-wrapper\n    .city-image':
 		{
-			borderRadius: '0.4em',
+			borderRadius: '0.25rem',
 			height: '100%',
 			objectFit: 'cover',
 			width: '100%',
@@ -302,21 +283,17 @@ export const globalStyles = defineGlobalStyles({
 		{
 			display: 'flex',
 			flexDirection: 'column',
-			marginTop: '0.8em',
+			marginTop: '0.5rem',
 			maxWidth: '85%',
 		},
 	'.cities-list-v2-scroll-wrapper\n    .city-card-v2-wrapper\n    .city-bottom-wrapper\n    .city-title':
-		{
-			textAlign: 'left',
-		},
+		{ textAlign: 'left' },
 	'.cities-list-v2-scroll-wrapper\n    .city-card-v2-wrapper\n    .city-bottom-wrapper\n    .city-tag-line':
-		{
-			marginTop: '0.4em',
-		},
+		{ marginTop: '0.25rem' },
 	'.cities-list-v2-scroll-wrapper .city-card-v2-wrapper:hover': {
-		top: '-0.3em',
+		top: '-0.1875rem',
 	},
-	'.product-list-wrapper': { margin: '1.6rem auto auto' },
+	'.product-list-wrapper': { margin: '1rem auto auto' },
 	'.product-list-wrapper .display-flex': {
 		display: 'flex',
 		justifyContent: 'space-around',
@@ -327,12 +304,12 @@ export const globalStyles = defineGlobalStyles({
 		justifyContent: 'unset',
 		transform: 'unset',
 		width: 'auto',
-		gridGap: '3.2em 2.3em',
-		gridTemplateColumns: 'repeat(4, minmax(22rem, 1fr))',
+		gridGap: '2rem 1.4375rem',
+		gridTemplateColumns: 'repeat(4, minmax(13.75rem, 1fr))',
 	},
 	'.product-list-wrapper .product-grid-wrapper .product-card-wrapper': {
 		display: 'inline-block',
-		marginBottom: '1.25em',
+		marginBottom: '0.7813rem',
 	},
 	'.product-list-wrapper .product-grid-wrapper .product-card-wrap': {
 		margin: '0',
@@ -394,9 +371,7 @@ export const globalStyles = defineGlobalStyles({
 	'.core-read-more-container .inclusion-text:hover': {
 		textDecoration: 'none',
 	},
-	'.core-read-more-container .expanded-read-more-text': {
-		marginTop: '1.6em',
-	},
+	'.core-read-more-container .expanded-read-more-text': { marginTop: '1rem' },
 	'.core-read-more-container .expanded-read-more-text:before': {
 		height: '0',
 	},
@@ -408,19 +383,19 @@ export const globalStyles = defineGlobalStyles({
 	},
 	'.date-selector': {
 		background: '#fff',
-		height: '4.8rem',
+		height: '3rem',
 		position: 'relative',
-		width: '28.2rem',
+		width: '17.625rem',
 	},
 	'.date-selector .date-selection-wrapper': {
 		alignItems: 'center',
 		border: '1px solid #e2e2e2',
-		borderRadius: '0.2rem',
+		borderRadius: '0.125rem',
 		cursor: 'pointer',
 		display: 'flex',
-		height: '4.8em',
+		height: '3rem',
 		justifyContent: 'space-between',
-		margin: '2.2em 0',
+		margin: '1.375rem 0',
 		paddingRight: '1px',
 		WebkitTransition: 'all 0.2s ease-in-out 0s',
 		MozTransition: 'all 0.2s ease-in-out 0s',
@@ -435,9 +410,9 @@ export const globalStyles = defineGlobalStyles({
 		cursor: 'pointer',
 		fontFamily:
 			'halyard-display, -apple-system, BlinkMacSystemFont, Segoe UI,\n      Roboto, Helvetica, Arial, sans-serif',
-		fontSize: '1.5em',
+		fontSize: '0.9375rem',
 		fontWeight: 500,
-		padding: '0 1em',
+		padding: '0 0.9375rem',
 	},
 	'.date-selector .date-selection-wrapper .dropdown-div': {
 		alignItems: 'center',
@@ -445,9 +420,9 @@ export const globalStyles = defineGlobalStyles({
 		display: 'flex',
 		height: 'calc(100% - 1px)',
 		justifyContent: 'center',
-		width: '3em',
+		width: '1.875rem',
 	},
-	'.search-page-wrapper': { paddingTop: '2rem' },
+	'.search-page-wrapper': { paddingTop: '1.25rem' },
 	'.core-dropdown-wrapper .core-dropdown': { position: 'relative' },
 	'.core-dropdown-wrapper .core-dropdown .selected-list-item': {
 		alignItems: 'center',
@@ -458,8 +433,8 @@ export const globalStyles = defineGlobalStyles({
 	},
 	'.core-dropdown-wrapper .core-dropdown .list': { left: '0' },
 	'.from-price-wrapper .original-price': {
-		fontSize: '1.3em',
-		marginRight: '0.8em',
+		fontSize: '0.8125rem',
+		marginRight: '0.5rem',
 		opacity: 0.5,
 		textDecoration: 'line-through',
 	},
@@ -470,18 +445,15 @@ export const globalStyles = defineGlobalStyles({
 		flexDirection: 'column',
 		textAlign: 'right',
 	},
-	'.core-content-container-pad': { padding: '4em 0' },
+	'.core-content-container-pad': { padding: '2.5rem 0' },
 	'.core-column-container h1, .core-column-container h2, .core-column-container h3':
-		{
-			fontSize: '2.4rem',
-			lineHeight: '3.2rem',
-		},
+		{ fontSize: '1.5rem', lineHeight: '2rem' },
 	'.compliance-page-heading-1': {
 		color: '#545454',
-		fontSize: '2rem',
+		fontSize: '1.25rem',
 		fontWeight: 600,
 		lineHeight: 1.4,
-		margin: '1rem 0',
+		margin: '0.625rem 0',
 	},
 	'.input-field::placeholder, input.card-number::placeholder, input.expiry-date::placeholder':
 		{
@@ -511,7 +483,7 @@ export const globalStyles = defineGlobalStyles({
 				'halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI,\n\t\tRoboto, Helvetica, Arial, sans-serif',
 			fontWeight: 400,
 			height: '100%',
-			lineHeight: 1.4,
+			lineHeight: '0.875rem',
 			margin: '0',
 			padding: '0',
 			position: 'relative',
@@ -560,25 +532,18 @@ export const globalStyles = defineGlobalStyles({
 			WebkitPaddingAfter: '0',
 		},
 		'h1,\nh2,\nh3,\nh4,\nh5': { color: '#545454' },
-		'.h1,\nh1': { fontSize: '2rem' },
-		'.h2,\nh2': { fontSize: '1.8rem' },
-		'.h3,\nh3': { fontSize: '1.6rem' },
-		'.h4,\nh4': { fontSize: '1.4rem' },
-		'.h5,\nh5': { fontSize: '1.3rem' },
+		'.h1,\nh1': { fontSize: '1.25rem' },
+		'.h2,\nh2': { fontSize: '1.125rem' },
+		'.h3,\nh3': { fontSize: '1rem' },
+		'.h4,\nh4': { fontSize: '0.875rem' },
+		'.h5,\nh5': { fontSize: '0.8125rem' },
 		'a:not(.block):not(sup),\nlabel:not(.block):not(sup),\nlegend:not(.block):not(sup),\nli:not(.block):not(sup),\np:not(.block):not(sup),\nspan:not(.block):not(sup),\nsup:not(.block):not(sup)':
-			{
-				fontSize: '1.4rem',
-				lineHeight: 1.4,
-			},
+			{ fontSize: '0.875rem', lineHeight: 1.4 },
 		'a a,\na lable,\na legend,\na li,\na p,\na:not(.block) span,\nlabel a,\nlabel lable,\nlabel legend,\nlabel li,\nlabel p,\nlabel:not(.block) span,\nlegend a,\nlegend lable,\nlegend legend,\nlegend li,\nlegend p,\nlegend:not(.block) span,\nli a,\nli lable,\nli legend,\nli li,\nli p,\nli:not(.block) span,\np a,\np lable,\np legend,\np li,\np p,\np:not(.block) span,\nspan a,\nspan lable,\nspan legend,\nspan li,\nspan p,\nspan:not(.block) span,\nsup a,\nsup lable,\nsup legend,\nsup li,\nsup p,\nsup:not(.block) span':
-			{
-				fontSize: '1em',
-			},
+			{ fontSize: '0.875rem' },
 		'a.block,\nlabel.block,\nlegend.block,\nli.block,\np.block,\nspan.block,\nsup.block':
-			{
-				display: 'block',
-			},
-		sup: { fontSize: '0.38888889em', top: '-0.5em' },
+			{ display: 'block' },
+		sup: { fontSize: '0.2431rem', top: '-0.3125rem' },
 		'a.block': { color: '#444', display: 'block', textDecoration: 'none' },
 		a: { color: 'inherit', cursor: 'pointer', textDecoration: 'inherit' },
 		'a:active': {
@@ -589,7 +554,7 @@ export const globalStyles = defineGlobalStyles({
 			msTransition: 'color 0.2s ease-in-out 0s',
 			transition: 'color 0.2s ease-in-out 0s',
 		},
-		p: { margin: '0.66666667em 0' },
+		p: { margin: '0.4167rem 0' },
 		hr: { color: 'inherit', height: '0', borderTopWidth: '1px' },
 		'abbr[title]': {
 			WebkitTextDecoration: 'underline dotted',
@@ -599,7 +564,7 @@ export const globalStyles = defineGlobalStyles({
 		'code,\nkbd,\npre,\nsamp': {
 			fontFamily:
 				'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,\n\t\tLiberation Mono, Courier New, monospace',
-			fontSize: '1em',
+			fontSize: '0.625rem',
 		},
 		small: { fontSize: '80%' },
 		'sub,\nsup': {
@@ -608,7 +573,7 @@ export const globalStyles = defineGlobalStyles({
 			position: 'relative',
 			verticalAlign: 'baseline',
 		},
-		sub: { bottom: '-0.25em' },
+		sub: { bottom: '-0.1563rem' },
 		'button,\ninput,\noptgroup,\nselect,\ntextarea': {
 			fontFamily: 'inherit',
 			fontSize: '100%',
@@ -640,9 +605,7 @@ export const globalStyles = defineGlobalStyles({
 		},
 		summary: { display: 'list-item' },
 		'blockquote,\ndd,\ndl,\nfigure,\nh1,\nh2,\nh3,\nh4,\nh5,\nh6,\nhr,\np,\npre':
-			{
-				margin: '0',
-			},
+			{ margin: '0' },
 		button: { backgroundColor: 'transparent', backgroundImage: 'none' },
 		'fieldset,\nol,\nul': { margin: '0', padding: '0' },
 		'ol,\nul': { listStyle: 'none' },
@@ -693,8 +656,8 @@ export const globalStyles = defineGlobalStyles({
 			alignItems: 'center',
 			display: 'flex',
 			position: 'absolute',
-			right: '2.4em',
-			top: '0.8em',
+			right: '1.5rem',
+			top: '0.5rem',
 		},
 		'.circular-categories-container.view-all .view-all-link-wrapper a': {
 			alignItems: 'center',
@@ -703,29 +666,29 @@ export const globalStyles = defineGlobalStyles({
 		},
 		'.circular-categories-container.view-all .view-all-link-wrapper a svg':
 			{
-				height: '0.85714286em',
-				marginLeft: '0.28571429em',
-				width: '0.85714286em',
+				height: '0.5357rem',
+				marginLeft: '0.1786rem',
+				width: '0.5357rem',
 			},
 		'.circular-categories-wrapper': {
 			WebkitOverflowScrolling: 'touch',
 			msOverflowStyle: 'none',
 			overflow: 'auto',
-			padding: '0 1.8em 1em',
+			padding: '0 1.125rem 0.625rem',
 			scrollbarWidth: 'none',
 			whiteSpace: 'nowrap',
 		},
 		'.circular-categories-wrapper::-webkit-scrollbar': { display: 'none' },
 		'.feed-container .feed-elements-heading': {
 			color: '#444',
-			margin: '2.4em 0',
-			padding: '0 2.4em',
+			margin: '1.5rem 0',
+			padding: '0 1.5rem',
 		},
 		'.product-list-wrapper .product-grid-wrapper': {
 			WebkitOverflowScrolling: 'touch',
 			display: 'flex',
 			overflowX: 'auto',
-			padding: '0 0.8em 2.4em 2.4em',
+			padding: '0 0.5rem 1.5rem 1.5rem',
 			transform: 'translateZ(0)',
 			flexWrap: 'nowrap',
 			width: 'unset',
@@ -749,21 +712,19 @@ export const globalStyles = defineGlobalStyles({
 				width: '75px',
 			},
 		'.product-list-wrapper .product-grid-wrapper .product-card-on-visible':
-			{
-				marginRight: '1.6rem !important',
-			},
+			{ marginRight: '1rem !important' },
 		'.selector-modal .selection-list .selection-list-item': {
 			borderBottom: '0.5px solid #ebebeb',
 			cursor: 'pointer',
 			display: 'flex',
 			justifyContent: 'space-between',
-			padding: '1em 0',
+			padding: '0.625rem 0',
 		},
 		'.selector-modal .modal-header .search-bar': {
 			display: 'flex',
 			alignItems: 'center',
 			justifyContent: 'space-between',
-			svg: { margin: '0 1rem' },
+			svg: { margin: '0 0.625rem' },
 		},
 		'.selector-modal .modal-header .search-bar input': {
 			WebkitAppearance: 'none',
@@ -775,10 +736,10 @@ export const globalStyles = defineGlobalStyles({
 			fill: '#545454',
 			flexShrink: 0,
 		},
-		'.selector-modal .selection-list p': { margin: '1.5rem 0' },
+		'.selector-modal .selection-list p': { margin: '0.9375rem 0' },
 		'.product-list-wrapper': {
 			margin: '0',
-			marginBottom: '2rem',
+			marginBottom: '1.25rem',
 			overflow: 'visible',
 			padding: '0',
 			position: 'relative',
@@ -791,10 +752,10 @@ export const globalStyles = defineGlobalStyles({
 		},
 		'.product-list-wrapper .show-more svg': {
 			stroke: '#444',
-			strokeWidth: '0.13rem',
-			height: '1rem',
-			marginLeft: '0.3em',
-			width: '1rem',
+			strokeWidth: '0.0813rem',
+			height: '0.625rem',
+			marginLeft: '0.1875rem',
+			width: '0.625rem',
 		},
 		'.product-list-wrapper .show-more': {
 			alignItems: 'center',
@@ -805,9 +766,9 @@ export const globalStyles = defineGlobalStyles({
 			margin: '0',
 			padding: '0',
 			position: 'absolute',
-			right: '2.4rem',
+			right: '1.5rem',
 			textDecoration: 'none',
-			top: '-4.5rem',
+			top: '-2.8125rem',
 			width: 'auto',
 		},
 		'.product-list-wrapper .show-more:hover': { boxShadow: 'none' },
@@ -819,19 +780,19 @@ export const globalStyles = defineGlobalStyles({
 		'.from-price-wrapper': { marginLeft: 'auto', textAlign: 'right' },
 		'.from-price-wrapper .original-price': {
 			color: '#444444',
-			marginRight: '0.8rem',
+			marginRight: '0.5rem',
 			opacity: 0.5,
 			textDecoration: 'line-through',
 		},
 		'.product-booking-wrapper': { background: '#fff', overflowX: 'hidden' },
 		'.product-booking-wrapper .after-date-wrapper': {
 			background: '#fff',
-			minHeight: 'calc(100vh - 5em)',
+			minHeight: 'calc(100vh - 3.125rem)',
 		},
 		'.tour-time-selection-wrapper.seat-list .seat-time-selector-wrapper': {
 			height: 'fit-content !important',
 		},
-		'.seat-time-selector-wrapper': { top: '5.6rem' },
+		'.seat-time-selector-wrapper': { top: '3.5rem' },
 		'.tour-time-selection-wrapper .seat-time-selector-wrapper': {
 			background: '#fff',
 			position: 'fixed',
@@ -845,14 +806,14 @@ export const globalStyles = defineGlobalStyles({
 			width: '100%',
 		},
 		'.times-wrapper .tour-slots-list-wrapper.selection': {
-			paddingBottom: 'calc(100vh - 50.4rem)',
+			paddingBottom: 'calc(100vh - 31.5rem)',
 		},
 		'.times-wrapper .tour-slots-list-wrapper .tour-slots-wrapper': {
 			alignItems: 'center',
 			display: 'flex',
-			minHeight: '6.2em',
+			minHeight: '3.875rem',
 			overflow: 'hidden',
-			padding: '1.2rem',
+			padding: '0.75rem',
 			position: 'relative',
 			transition: 'all 0.3s ease-in-out',
 		},
@@ -861,31 +822,31 @@ export const globalStyles = defineGlobalStyles({
 			maxHeight: '0',
 		},
 		'.times-wrapper .tour-slots-list-wrapper .tour-slots-wrapper.unavailable':
-			{
-				opacity: 0.5,
-			},
+			{ opacity: 0.5 },
 		'.booking-flow-entry-wrapper': { height: '100%' },
 		'.date-list-wrapper': {
 			alignItems: 'center',
 			display: 'flex',
 			flexDirection: 'row',
 			overflowX: 'scroll',
-			padding: '0 1.4rem 2rem 2.4rem',
+			padding: '0 0.875rem 1.25rem 1.5rem',
 		},
 		'.date-list-wrapper .date-list-container': {
 			alignItems: 'flex-end',
 			display: 'flex',
 			flexDirection: 'row',
 		},
-		'.payment-section-wrapper': { padding: '1.6rem 2.4rem 2rem' },
-		'.product-checkout-wrapper': { paddingBottom: '6em' },
-		'.core-container-content-pad-mobile': { padding: '2em 2em 12.8em' },
+		'.payment-section-wrapper': { padding: '1rem 1.5rem 1.25rem' },
+		'.product-checkout-wrapper': { paddingBottom: '3.75rem' },
+		'.core-container-content-pad-mobile': {
+			padding: '1.25rem 1.25rem 8rem',
+		},
 		'.compliance-page-heading-1': {
 			color: '#545454',
-			fontSize: '2rem',
+			fontSize: '1.25rem',
 			fontWeight: 600,
 			lineHeight: 1.4,
-			margin: '1rem 0',
+			margin: '0.625rem 0',
 		},
 		'.input-field::placeholder, input.card-number::placeholder, input.expiry-date::placeholder':
 			{
@@ -893,7 +854,6 @@ export const globalStyles = defineGlobalStyles({
 				fontWeight: '200 !important',
 				letterSpacing: '0.4px !important',
 			},
-
 		'.visible': { visibility: 'visible !important' },
 		'.fixed': { position: 'fixed !important' },
 		'.absolute': { position: 'absolute !important' },
@@ -931,7 +891,7 @@ export const globalStyles = defineGlobalStyles({
 		'.h-2': { height: '16px !important' },
 		'.h-3': { height: '24px !important' },
 		'.w-3': { width: '24px !important' },
-		'.rounded-ds-sm': { borderRadius: '0.4rem !important' },
+		'.rounded-ds-sm': { borderRadius: '0.25rem !important' },
 		'.leading-none': { lineHeight: '1 !important' },
 		'.relative': { position: 'relative !important' },
 		'.focus:border-gray-g2:focus': {
@@ -946,26 +906,18 @@ export const globalStyles = defineGlobalStyles({
 		'.cursor-pointer': { cursor: 'pointer !important' },
 		'.border-rhapsody': { borderColor: 'rgba(236, 25, 67, 1) !important' },
 	},
-	'@media (min-width: 1680px)': {
-		'.content-width': { width: '135rem' },
-		html: { fontSize: '10px' },
-	},
 	'@media (min-width: 1440px)': {
-		'.content-width': { width: '120rem' },
-		html: { fontSize: '10px' },
+		html: { fontSize: '100%' },
 	},
 	'@media (min-width: 1280px)': {
-		'.content-width': { width: '120rem' },
-		html: { fontSize: '9px' },
+		html: { fontSize: '90%' },
 	},
-	'@media (min-width: 1024px)': {
-		'.content-width': { width: '(100vw - 4rem)' },
-		html: { fontSize: '8px' },
+	'@media (min-width: 768px)': {
+		html: { fontSize: '80%' },
 	},
-	'@media (max-width: 1024px)': { html: { fontSize: '8px' } },
-	'@media (min-width: 768px)': { html: { fontSize: '87.5%' } },
-	'@media (max-width: 767px)': { html: { fontSize: '10px' } },
-
+	'@media (max-width: 767px)': {
+		html: { fontSize: '100%' },
+	},
 	'.flex': { display: 'flex !important' },
 	'.flex-row': { flexDirection: 'row !important' },
 	'.items-center': { alignItems: 'center !important' },
@@ -1024,7 +976,7 @@ export const globalStyles = defineGlobalStyles({
 	'.bg-white': { backgroundColor: 'rgba(255, 255, 255, 1) !important' },
 	'.border-rhapsody': { borderColor: 'rgba(236, 25, 67, 1) !important' },
 	'.capitalize': { textTransform: 'capitalize !important' },
-	'.rounded-ds-sm': { borderRadius: '0.4rem !important' },
+	'.rounded-ds-sm': { borderRadius: '0.25rem !important' },
 	'.h-3': { height: '24px !important' },
 	'.w-3': { width: '24px !important' },
 	'.focus:border-gray-g2:focus': {

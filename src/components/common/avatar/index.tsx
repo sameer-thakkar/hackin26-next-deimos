@@ -29,7 +29,7 @@ const StyledAvatarContainer = styled.div<{
 	${({ fontToken }) =>
 		getFontDetailsByLabel(fontToken || TYPE_LABELS.HEADING_LARGE)}
 	border-radius: 50%;
-	margin-right: 1rem;
+	margin-right: 0.625rem;
 	width: ${({ width }) => width}px;
 	height: ${({ height }) => height}px;
 	overflow: hidden;

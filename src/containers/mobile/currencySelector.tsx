@@ -34,13 +34,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const CurrencySelectorStyled = styled.div`
 	height: 100%;
-	padding-top: 2rem;
+	padding-top: 1.25rem;
 
 	.selector-header {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		margin: 0 2.4rem;
+		margin: 0 1.5rem;
 
 		.close-icon {
 			cursor: pointer;

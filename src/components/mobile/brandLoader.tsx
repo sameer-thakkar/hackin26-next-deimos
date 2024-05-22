@@ -55,18 +55,18 @@ const PageLoaderWrapper = styled.div`
 				display: inline-block;
 				transform: translateY(-2px);
 			}
-			margin-bottom: 1.5rem;
+			margin-bottom: 0.9375rem;
 		}
 		.logo {
-			margin-bottom: 2.5rem;
+			margin-bottom: 1.5625rem;
 			svg {
-				max-width: 18.5rem;
+				max-width: 11.5625rem;
 				margin: 0 auto;
 			}
 		}
 	}
 	.ho-arc {
-		margin: 2rem auto 1.8rem;
+		margin: 1.25rem auto 1.125rem;
 		svg {
 			max-width: 100%;
 		}
@@ -74,7 +74,7 @@ const PageLoaderWrapper = styled.div`
 	.booster-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 		color: ${colors.BLACK};
-		margin-bottom: 1rem;
+		margin-bottom: 0.625rem;
 	}
 	.ho-brand-animation {
 		animation: fadeOut forwards ease-in-out 200ms;

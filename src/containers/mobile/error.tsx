@@ -30,7 +30,7 @@ const ErrorPageWrapper = styled.div`
 		color: #cbcbcb;
 		font-family: halyard-display, -apple-system, BlinkMacSystemFont,
 			Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-		font-size: 4.6em !important;
+		font-size: 2.875rem !important;
 		font-weight: 900;
 		line-height: 1;
 	}

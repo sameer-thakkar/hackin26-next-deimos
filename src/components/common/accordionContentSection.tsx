@@ -21,27 +21,27 @@ type SectionHeadingProps = {
 const Container = styled.div<{
 	$size: string;
 }>`
-	margin-top: ${props => (props.$size === 'md' ? '0' : '2.4rem')};
+	margin-top: ${props => (props.$size === 'md' ? '0' : '1.5rem')};
 
 	details {
 		border-top: none;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
-		padding-bottom: 2.8rem;
+		padding-bottom: 1.75rem;
 
 		summary {
 			padding-top: 0;
 
 			${props => (props.$size === 'md' ? 'margin-top: 0;' : '')}
 			&:focus-visible {
-				outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-				outline-offset: 0.2rem;
-				border-radius: 0.4rem;
+				outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
+				outline-offset: 0.125rem;
+				border-radius: 0.25rem;
 			}
 		}
 
 		&[open] {
 			.heading {
-				margin-bottom: 1.6rem;
+				margin-bottom: 1rem;
 			}
 		}
 	}
@@ -53,7 +53,7 @@ const SectionHeading = styled.h2<SectionHeadingProps>`
 	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.8px;
-	font-size: 2.4rem;
+	font-size: 1.5rem;
 
 	&::first-letter {
 		text-transform: uppercase;
@@ -63,7 +63,7 @@ const SectionHeading = styled.h2<SectionHeadingProps>`
 		props.$size === 'md' && getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 
 	@media (max-width: 768px) {
-		font-size: 2.1rem;
+		font-size: 1.3125rem;
 	}
 `;
 

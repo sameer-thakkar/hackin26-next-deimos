@@ -25,13 +25,13 @@ const SearchResultLinks = styled.a`
 	flex: 1;
 
 	img {
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		max-width: fit-content;
 	}
 
 	&.result-link-desktop {
-		margin: 0.4rem 0;
-		padding: 0.8rem 1.6rem;
+		margin: 0.25rem 0;
+		padding: 0.5rem 1rem;
 
 		&:focus,
 		&:hover,
@@ -41,7 +41,7 @@ const SearchResultLinks = styled.a`
 	}
 
 	&.result-link {
-		padding: 1.2rem 2.4rem;
+		padding: 0.75rem 1.5rem;
 	}
 `;
 
@@ -49,7 +49,7 @@ const ResultDescription = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	margin-left: 1.2rem;
+	margin-left: 0.75rem;
 
 	.search-result-name {
 		color: ${colors.GREY['44']};
@@ -61,7 +61,7 @@ const ResultDescription = styled.div`
 	}
 
 	.search-result-description {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		color: ${colors.GREY['88']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
@@ -72,7 +72,7 @@ const ResultDescription = styled.div`
 		justify-content: center;
 
 		svg {
-			margin: 0.4rem 0.4rem 0;
+			margin: 0.25rem 0.25rem 0;
 		}
 	}
 `;

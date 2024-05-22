@@ -187,7 +187,7 @@ const ProductPageWrapper = styled.div<{
 	position: relative;
 	width: 100%;
 	margin: auto;
-	margin-top: -5.6rem;
+	margin-top: -3.5rem;
 	overflow-x: hidden;
 	background: white;
 
@@ -195,7 +195,7 @@ const ProductPageWrapper = styled.div<{
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 
 	#short-summary-section {
-		padding-bottom: 2.4rem;
+		padding-bottom: 1.5rem;
 		${({ $hasMachineTranslatedContent }) =>
 			!$hasMachineTranslatedContent &&
 			css`
@@ -204,7 +204,7 @@ const ProductPageWrapper = styled.div<{
 	}
 
 	.bread-crumb-container {
-		margin: 0 0 2.4rem;
+		margin: 0 0 1.5rem;
 	}
 `;
 
@@ -220,32 +220,32 @@ const BannerGradient = styled.div`
 		rgba(21, 1, 42, 0.8) 2.81%,
 		rgba(21, 1, 42, 0) 75%
 	);
-	height: 5.6rem;
+	height: 3.5rem;
 	width: 100%;
 	z-index: 1;
 	top: 0;
 `;
 
 const ProductWrapper = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 	position: relative;
 	background-color: white;
 
 	.top-attractions-carousel-wrapper,
 	.circular-categories-container {
-		margin: 0 -2.4rem;
+		margin: 0 -1.5rem;
 
 		.view-all-link-wrapper {
 			right: 0;
-			top: 0.4rem;
+			top: 0.25rem;
 		}
 	}
 
 	.circular-categories-container {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 
-	padding-top: 1.2rem;
+	padding-top: 0.75rem;
 `;
 
 const ContentOverlay = styled.div`
@@ -288,7 +288,7 @@ const OverlayFooterContainer = styled.div`
 `;
 
 const ReviewOverlayWrapper = styled.div`
-	padding: 0 2.4rem 2.4rem;
+	padding: 0 1.5rem 1.5rem;
 	z-index: 101;
 	background-color: white;
 `;
@@ -298,12 +298,12 @@ const FeedSectionContainer = styled.div`
 		// @ts-expect-error TS(2339): Property 'isInWebviewMode' does not exist on type ... Remove this comment to see the full error message
 		isInWebviewMode,
 	}) => (isInWebviewMode ? 'none' : 'block')};
-	margin-top: 4.8rem;
+	margin-top: 3rem;
 	position: relative;
 `;
 
 const FeedSectionHeader = styled.div`
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
@@ -320,9 +320,9 @@ const FeedSectionHeader = styled.div`
 		}
 
 		svg {
-			margin-left: 0.4em;
-			width: 1.2em;
-			height: 1.2em;
+			margin-left: 0.25rem;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 `;
@@ -371,16 +371,16 @@ const BookNowCTA = styled.div<{
 		z-index: 2;
 		position: relative;
 		display: flex;
-		padding: 1.2rem 2.4rem 1.2rem;
+		padding: 0.75rem 1.5rem 0.75rem;
 		justify-content: space-between;
 		align-items: center;
 		flex-wrap: wrap;
-		row-gap: 1.2rem;
+		row-gap: 0.75rem;
 		background-color: ${colors.WHITE};
 		${({ $isDiscounted }) =>
 			!$isDiscounted &&
 			css`
-				box-shadow: 0 -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+				box-shadow: 0 -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 			`}
 
 		.product-price-section,
@@ -396,15 +396,15 @@ const BookNowCTA = styled.div<{
 `;
 
 const MapOverlayWrapper = styled.div`
-	height: calc(100vh - 5em);
+	height: calc(100vh - 3.125rem);
 	width: 100%;
 	position: absolute;
 `;
 
 const MapSectionWrapper = styled.div`
 	position: absolute;
-	bottom: 2.4rem;
-	padding: 2.4rem;
+	bottom: 1.5rem;
+	padding: 1.5rem;
 
 	width: 100%;
 `;
@@ -412,15 +412,15 @@ const MapSectionWrapper = styled.div`
 const MapDetailsContent = styled.div`
 	width: 100%;
 	height: 100%;
-	padding: 2em;
+	padding: 1.25rem;
 	background-color: #ffffff;
 	position: relative;
 	z-index: 10;
-	margin-bottom: 2rem;
+	margin-bottom: 1.25rem;
 	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
 	display: flex;
 	flex-direction: column;
-	border-radius: 0.4em;
+	border-radius: 0.25rem;
 
 	p {
 		margin: 0;
@@ -428,27 +428,27 @@ const MapDetailsContent = styled.div`
 
 	.details-content-address {
 		p {
-			font-size: 1.4em;
+			font-size: 0.875rem;
 			text-align: left;
 		}
 	}
 
 	svg {
-		width: 1.5em;
+		width: 0.9375rem;
 	}
 `;
 
 const DetailsContentMarker = styled.div`
-	margin: 0.4em 1em 0;
+	margin: 0.25rem 0.625rem 0;
 	display: flex;
 	align-items: flex-start;
 
 	svg {
-		margin-top: 0.6rem;
-		margin-right: 0.8rem;
-		width: 1.5rem;
-		min-width: 1.5em;
-		height: 1.5em;
+		margin-top: 0.375rem;
+		margin-right: 0.5rem;
+		width: 0.9375rem;
+		min-width: 0.9375rem;
+		height: 0.9375rem;
 	}
 `;
 
@@ -462,9 +462,9 @@ const ViewInMapsWrapper = styled.div`
 
 const MapsIconSvgWrapper = styled.div`
 	display: inline-block;
-	height: 1.4em;
-	width: 1.4em;
-	margin-right: 1em;
+	height: 0.875rem;
+	width: 0.875rem;
+	margin-right: 0.625rem;
 
 	svg {
 		fill: ${colors.BEACH1};
@@ -475,9 +475,9 @@ const MapsIconSvgWrapper = styled.div`
 
 const VariantListHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	margin-bottom: 2.4rem;
-	margin-top: 2.8rem;
-	scroll-margin-top: 8rem;
+	margin-bottom: 1.5rem;
+	margin-top: 1.75rem;
+	scroll-margin-top: 5rem;
 `;
 
 class ProductPageElements extends ProductPageBase {

@@ -25,20 +25,20 @@ const VariantCardWrapper = styled.div<{
 	grid-template-rows: repeat(3, max-content) auto;
 	grid-template-columns: 1fr auto;
 	grid-template-areas: 'name name' 'from-price select' 'price select' 'desc desc';
-	width: ${props => props.desktopCardWidth || 26}rem;
+	width: ${props => props.desktopCardWidth || 16.25}rem;
 	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 7px;
 	cursor: ${({ selected }) => (selected ? 'initial' : 'pointer')};
 
 	@media (max-width: 768px) {
-		width: 24.8rem;
+		width: 15.5rem;
 	}
 `;
 
 const Name = styled.div`
 	grid-area: name;
-	margin: 1.6rem;
+	margin: 1rem;
 
 	.name-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
@@ -47,11 +47,11 @@ const Name = styled.div`
 
 const Price = styled.div`
 	grid-area: price;
-	margin-left: 1.6rem;
+	margin-left: 1rem;
 	align-self: start;
 
 	${StyledPriceBlock} {
-		grid-gap: 0 0.4rem;
+		grid-gap: 0 0.25rem;
 
 		.tour-scratch-price {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
@@ -69,8 +69,8 @@ const Price = styled.div`
 
 		${SavedTag} {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-			padding: 0.2rem 0.4rem;
-			border-radius: 0.2rem;
+			padding: 0.125rem 0.25rem;
+			border-radius: 0.125rem;
 			background: ${colors.SOOTHING_GREEN};
 			color: ${colors.GREEN_3};
 			text-transform: initial;
@@ -80,33 +80,33 @@ const Price = styled.div`
 
 const ButtonWrapper = styled.div`
 	grid-area: select;
-	margin: 0 1.6rem 0 0;
-	min-width: 7.5rem;
-	height: 3.35rem;
+	margin: 0 1rem 0 0;
+	min-width: 4.6875rem;
+	height: 2.0938rem;
 
 	.tick-svg {
-		width: 2rem;
-		height: 1rem;
+		width: 1.25rem;
+		height: 0.625rem;
 	}
 `;
 
 const Description = styled.div`
 	grid-area: desc;
-	margin-top: 1.6rem;
-	padding: 1.6rem;
+	margin-top: 1rem;
+	padding: 1rem;
 	border-top: 1px solid ${colors.GREY.F0};
 	border-radius: 0 0 7px 7px;
 
 	.desc-list {
 		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 		list-style: initial;
-		padding-left: 1.6rem;
+		padding-left: 1rem;
 	}
 
 	.desc-text {
 		white-space: pre-line;
 		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 		color: ${colors.GREY['44']};
 	}
 `;

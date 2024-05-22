@@ -69,7 +69,7 @@ const CardDetails = styled(Container)<{ $error: boolean }>`
 const CardDetailsColumnLayout = styled(CardDetails)<{ $error: boolean }>`
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${({ $error }) => ($error ? '6rem' : '4rem')};
+	gap: ${({ $error }) => ($error ? '3.75rem' : '2.5rem')};
 `;
 
 const CardDetailsCustomWidth = styled(Container)`

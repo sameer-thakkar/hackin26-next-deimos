@@ -116,7 +116,7 @@ const CHEVRON_RIGHT_CIRCLE = (
 
 const Heading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -148,17 +148,17 @@ const CarouselContainer = styled.div`
 	}
 
 	.swiper-pagination {
-		bottom: 0.5rem;
+		bottom: 0.3125rem;
 		display: flex;
 		justify-content: center;
-		grid-gap: 0.25rem;
+		grid-gap: 0.1563rem;
 		width: 100%;
 
 		.swiper-pagination-bullet {
 			margin: 0;
 			opacity: 0.6;
-			width: 0.375rem;
-			height: 0.375rem;
+			width: 0.2344rem;
+			height: 0.2344rem;
 			border-radius: 50%;
 			cursor: pointer;
 			z-index: 2;
@@ -189,7 +189,7 @@ const ImageGallery = styled.div`
 
 	.swiper,
 	.swiper-initialized {
-		border-radius: 0.5rem;
+		border-radius: 0.3125rem;
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -198,17 +198,17 @@ const ImageGallery = styled.div`
 	}
 
 	.swiper-pagination {
-		bottom: 1rem;
+		bottom: 0.625rem;
 		display: flex;
 		justify-content: center;
-		grid-gap: 0.25rem;
+		grid-gap: 0.1563rem;
 		width: 100%;
 
 		.swiper-pagination-bullet {
 			margin: 0;
 			opacity: 0.6;
-			width: 0.375rem;
-			height: 0.375rem;
+			width: 0.2344rem;
+			height: 0.2344rem;
 			border-radius: 50%;
 			cursor: pointer;
 			z-index: 2;
@@ -261,12 +261,12 @@ const ImageGallery = styled.div`
 		.controls .btn {
 			transform: scale(1.2);
 			top: 45%;
-			left: 1rem;
+			left: 0.625rem;
 		}
 
 		.controls .btn-right {
 			left: unset;
-			right: 1rem;
+			right: 0.625rem;
 		}
 	}
 `;
@@ -274,7 +274,7 @@ const ImageGallery = styled.div`
 const Content = styled.div`
 	position: relative;
 	width: 100%;
-	padding-top: 1rem;
+	padding-top: 0.625rem;
 
 	@media (min-width: 768px) {
 		padding-top: 0;
@@ -297,7 +297,7 @@ const ContentWrapper = styled.div`
 		}
 		.content p {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-			margin-bottom: 0.25rem;
+			margin-bottom: 0.1563rem;
 			margin-top: 0;
 		}
 		& .cta {
@@ -311,7 +311,7 @@ const ContentWrapper = styled.div`
 				position: absolute;
 				top: 30%;
 			}
-			margin-left: 2rem;
+			margin-left: 1.25rem;
 		}
 	}
 `;

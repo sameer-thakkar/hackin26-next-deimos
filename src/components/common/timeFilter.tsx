@@ -14,25 +14,25 @@ const TimeFilterStyled = styled.div`
 	.time-range {
 		cursor: pointer;
 		display: flex;
-		padding-bottom: 1.2em;
+		padding-bottom: 0.75rem;
 		width: 100%;
 		justify-content: space-between;
 		align-items: center;
 
 		.time-range-checkbox {
-			width: 2rem;
-			height: 2rem;
+			width: 1.25rem;
+			height: 1.25rem;
 			border: 1px solid ${colors.GREY_DS.G5};
 			transition: all 0.2s ease-in-out 0s;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			border-radius: 2px;
-			padding: 0.2rem;
+			padding: 0.125rem;
 
 			svg {
-				width: 1.6rem;
-				height: 1.6rem;
+				width: 1rem;
+				height: 1rem;
 			}
 
 			&.checked {
@@ -45,20 +45,20 @@ const TimeFilterStyled = styled.div`
 			.time-range-desc {
 				display: flex;
 				align-items: center;
-				margin-top: 0.4em;
+				margin-top: 0.25rem;
 			}
 		}
 
 		.time-name-span {
-			font-size: 1.5em;
+			font-size: 0.9375rem;
 			color: ${colors.GREY_DS.G2};
-			line-height: 1.3333333333em;
+			line-height: 0.8333rem;
 		}
 
 		.time-range-span {
-			font-size: 1.2em;
+			font-size: 0.75rem;
 			color: ${colors.GREY_DS.G3};
-			line-height: 1.3333333333em;
+			line-height: 0.8333rem;
 		}
 	}
 `;

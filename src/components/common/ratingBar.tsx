@@ -13,15 +13,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const RatingWrapper = styled.div`
 	display: flex;
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	align-items: center;
 `;
 
 const RatingLabel = styled.div`
-	margin-right: 2rem;
+	margin-right: 1.25rem;
 
 	@media (max-width: 768px) {
-		margin-right: 2.6rem;
+		margin-right: 1.625rem;
 	}
 `;
 
@@ -31,24 +31,24 @@ const BarWrapper = styled.div`
 
 const BarBase = styled.div`
 	flex: 1 0 auto;
-	margin-right: 2.2rem;
-	height: 0.4rem;
-	border-radius: 0.4rem;
+	margin-right: 1.375rem;
+	height: 0.25rem;
+	border-radius: 0.25rem;
 	background-color: #ebebeb;
 
 	@media (max-width: 768px) {
-		margin-right: 1.7rem;
+		margin-right: 1.0625rem;
 	}
 `;
 
 const BarFill = styled.div`
 	height: 100%;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	background-color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 `;
 
 const RatingCount = styled.div`
-	width: 2.4rem;
+	width: 1.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	text-align: right;
 `;

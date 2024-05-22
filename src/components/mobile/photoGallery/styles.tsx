@@ -9,13 +9,13 @@ export const PreviewContainer = styled.div<{ $animationState: string }>`
 	width: 100%;
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	position: fixed;
 	overflow-x: auto;
 	bottom: 0;
 	left: 0;
-	padding-left: 2.4rem;
-	padding-bottom: 2.4rem;
+	padding-left: 1.5rem;
+	padding-bottom: 1.5rem;
 	box-sizing: border-box;
 
 	z-index: 9999;
@@ -29,17 +29,17 @@ export const ImagePreview = styled.div<{
 	$isActive: boolean;
 	$isLastElement: boolean;
 }>`
-	width: 8rem;
-	height: 5rem;
+	width: 5rem;
+	height: 3.125rem;
 	flex-shrink: 0;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	position: relative;
 	overflow: hidden;
 
 	${({ $isActive }) =>
-		$isActive ? `border: 0.2rem solid ${colors.WHITE};` : ''};
+		$isActive ? `border: 0.125rem solid ${colors.WHITE};` : ''};
 
-	${({ $isLastElement }) => ($isLastElement ? 'margin-right: 2.4rem;' : '')};
+	${({ $isLastElement }) => ($isLastElement ? 'margin-right: 1.5rem;' : '')};
 
 	&:after {
 		${({ $isActive }) =>
@@ -65,7 +65,7 @@ export const ImagePreview = styled.div<{
 export const SwipeContainer = styled.div<{ $activeSection: string }>`
 	width: 100%;
 	position: relative;
-	margin-bottom: 6rem;
+	margin-bottom: 3.75rem;
 
 	> div:nth-child(2) {
 		height: auto;
@@ -89,7 +89,7 @@ export const CarouselImage = styled.div<{ $activeSection: string }>`
 
 export const CarouselVideo = styled.div`
 	width: 100%;
-	height: 23.4375rem;
+	height: 14.6484rem;
 
 	> div {
 		height: 100%;
@@ -100,11 +100,11 @@ export const CarouselContainer = styled.div<{ $activeSection: string }>`
 	z-index: -1;
 	width: 100%;
 	${({ $activeSection }) =>
-		$activeSection === 'reviews' ? 'height: 85vh;' : 'height: 23.4375rem'};
+		$activeSection === 'reviews' ? 'height: 85vh;' : 'height: 14.6484rem'};
 	margin: 0 auto;
 	overflow: hidden;
 	${({ $activeSection }) =>
-		$activeSection === 'reviews' ? 'top: 5.6rem;' : 'top: 0'};
+		$activeSection === 'reviews' ? 'top: 3.5rem;' : 'top: 0'};
 	position: absolute;
 `;
 
@@ -134,9 +134,9 @@ export const CaptionContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 	box-sizing: border-box;
-	gap: 1.2rem;
+	gap: 0.75rem;
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY.F8};
@@ -146,13 +146,13 @@ export const CaptionContainer = styled.div`
 `;
 
 export const Pill = styled.div`
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	background: ${colors.GREY[22]};
 	display: inline-flex;
-	padding: 0.4rem 0.8rem;
+	padding: 0.25rem 0.5rem;
 	justify-content: center;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.625rem;
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -161,26 +161,26 @@ export const Pill = styled.div`
 `;
 
 export const TabContainer = styled.div<{ $activeSection: string }>`
-	padding: 2.4rem 0 0 0;
+	padding: 1.5rem 0 0 0;
 	display: flex;
 	justify-content: center;
 	background: ${colors.BLACK};
 	box-sizing: border-box;
-	border-bottom: solid 0.1rem ${colors.GREY[44]};
+	border-bottom: solid 0.0625rem ${colors.GREY[44]};
 	color: ${colors.GREY_DS['G6']};
 
 	div {
 		display: inline-flex;
 		align-items: center;
 		position: relative;
-		gap: 3.2rem;
+		gap: 2rem;
 	}
 
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		padding-bottom: 0.8rem;
+		padding-bottom: 0.5rem;
 		transition: all 300ms cubic-bezier(0.7, -0.2, 0.3, 1.2);
-		border-bottom: solid transparent 0.2rem;
+		border-bottom: solid transparent 0.125rem;
 		transition: all 300ms;
 	}
 
@@ -194,22 +194,22 @@ export const UserImageWrapper = styled.div`
 	grid-area: user-image;
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	position: relative;
 `;
 
 export const UserImageContainer = styled.div`
 	&,
 	& div {
-		height: 3.6rem;
-		width: 3.6rem;
+		height: 2.25rem;
+		width: 2.25rem;
 		border-radius: 50%;
 		position: relative;
 		overflow: hidden;
 
 		img {
-			height: 3.6rem;
-			width: 3.6rem;
+			height: 2.25rem;
+			width: 2.25rem;
 		}
 	}
 `;
@@ -221,10 +221,10 @@ export const UserContainer = styled.div<{ $hasCountryDetails?: boolean }>`
 			? "'user-image user-name date' 'user-image user-country date'"
 			: "'user-image user-name date'"};
 	grid-template-columns: min-content 1fr max-content;
-	column-gap: 0.8rem;
+	column-gap: 0.5rem;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0 2.4rem 2rem 2.4rem;
+	padding: 0 1.5rem 1.25rem 1.5rem;
 
 	span {
 		grid-area: date;

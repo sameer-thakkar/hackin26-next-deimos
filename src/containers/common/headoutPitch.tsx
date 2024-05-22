@@ -17,38 +17,38 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 const Wrapper = styled.div`
-	margin-top: 2.4em;
+	margin-top: 1.5rem;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 1.6rem;
+	border-radius: 1rem;
 	background: ${colors.WHITE};
 `;
 
 const Header = styled.div`
-	padding: 1.6em 1.6em 1em 1.6em;
+	padding: 1rem 1rem 0.625rem 1rem;
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
 
 	svg {
-		height: 1.3em;
-		width: 2.4em;
+		height: 0.8125rem;
+		width: 1.5rem;
 		margin: 0;
 	}
 `;
 
 const Title = styled.div`
 	.why-headout-title {
-		font-size: 1.8em;
+		font-size: 1.125rem;
 		color: ${colors.GREY['44']};
 		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: 500;
-		line-height: 1.3em;
+		line-height: 1.4375rem;
 	}
 `;
 
 const ContentWrapper = styled.div`
 	border-top: 1px solid ${colors.GREY.E2};
-	padding: 1.6em;
+	padding: 1rem;
 `;
 
 const RowWrapper = styled.div`
@@ -56,9 +56,9 @@ const RowWrapper = styled.div`
 	align-items: flex-start;
 
 	svg {
-		margin-top: 0.5rem;
-		width: 1.4em;
-		height: 1.4em;
+		margin-top: 0.3125rem;
+		width: 0.875rem;
+		height: 0.875rem;
 	}
 
 	:last-child > div {
@@ -68,13 +68,13 @@ const RowWrapper = styled.div`
 
 const Content = styled.div`
 	flex: 1;
-	margin: 0em 1.4em 1em 1.4em;
+	margin: 0rem 0.875rem 0.625rem 0.875rem;
 
 	.pitch-content-heading {
-		font-size: 1.4em;
+		font-size: 0.875rem;
 		color: ${colors.GREY['66']};
 		font-family: ${fonts.HALYARD.TEXT};
-		line-height: 1.5em;
+		line-height: 0.9375rem;
 	}
 `;
 

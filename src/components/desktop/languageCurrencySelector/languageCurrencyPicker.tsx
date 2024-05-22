@@ -14,9 +14,9 @@ import CurrencyPicker from './currencyPickerList';
 import LanguageSelectorList from './languagePickerList';
 
 const StyledContainer = styled.div`
-	width: 92.4rem;
-	max-height: 43.2rem;
-	padding: 2rem;
+	width: 57.75rem;
+	max-height: 27rem;
+	padding: 1.25rem;
 	background-color: ${colors.WHITE};
 	display: grid;
 	grid-template-columns: 140px 1fr;
@@ -32,7 +32,7 @@ const StyledPickerContainer = styled.div`
 	max-height: 100%;
 	overflow-y: auto;
 	&.first-col {
-		padding-right: 2.4rem;
+		padding-right: 1.5rem;
 	}
 	&.first-col::after {
 		content: '';
@@ -43,7 +43,7 @@ const StyledPickerContainer = styled.div`
 		border-right: 1px solid ${colors.GREY_DS.G6};
 	}
 	&.second-col {
-		padding-left: 2.4rem;
+		padding-left: 1.5rem;
 		overflow-y: scroll;
 		&::-webkit-scrollbar {
 			width: 4px;

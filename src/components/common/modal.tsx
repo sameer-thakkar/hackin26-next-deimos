@@ -55,11 +55,11 @@ const CoreModalContainer = styled.div`
 	}
 	.core-modal-content.fixed-width {
 		min-width: auto;
-		width: 37.5em;
+		width: 23.4375rem;
 	}
 	.core-modal-content.large-fixed-width {
 		min-width: auto;
-		width: 60em;
+		width: 37.5rem;
 	}
 	.core-modal-content.full-width {
 		min-width: auto;
@@ -78,13 +78,13 @@ const CoreModalContainer = styled.div`
 `;
 
 const CloseButton = styled.div`
-	height: 2.4rem;
-	width: 2.4rem;
+	height: 1.5rem;
+	width: 1.5rem;
 	z-index: 2;
 	position: absolute;
-	top: 2.4rem;
-	right: 1.2rem;
-	margin: 0.8rem;
+	top: 1.5rem;
+	right: 0.75rem;
+	margin: 0.5rem;
 	cursor: pointer;
 `;
 

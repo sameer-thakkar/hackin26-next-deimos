@@ -75,14 +75,14 @@ const BookNowCard = styled.div`
 	flex-direction: column;
 	position: relative;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 1.6rem;
+	border-radius: 1rem;
 	background: ${colors.WHITE};
 
 	.date-selection-wrapper {
-		height: 4.8rem;
+		height: 3rem;
 		border: 1px solid ${colors.GREY.E2};
-		border-radius: 0.8rem;
-		margin-top: 2.2em;
+		border-radius: 0.5rem;
+		margin-top: 1.375rem;
 		display: flex;
 		width: 100%;
 		align-items: center;
@@ -108,15 +108,15 @@ const BookNowCard = styled.div`
 		.date-selection-button {
 			align-items: center;
 			color: ${colors.GREY['44']};
-			font-size: 1.5em;
-			line-height: 1.5em;
+			font-size: 0.9375rem;
+			line-height: 0.9375rem;
 			cursor: pointer;
-			padding: 0 1em;
+			padding: 0 0.9375rem;
 		}
 	}
 
 	.dropdown-div {
-		width: 3.4em;
+		width: 2.125rem;
 		height: 100%;
 		background: ${colors.GREY.G7};
 		display: flex;
@@ -124,15 +124,15 @@ const BookNowCard = styled.div`
 		justify-content: center;
 
 		.dropdown-svg {
-			width: 1.2em;
-			height: 1.2em;
+			width: 0.75rem;
+			height: 0.75rem;
 			fill: ${colors.GREY['66']};
 		}
 	}
 `;
 
 const BookerBottomWrapper = styled.div`
-	padding: 1.8em 2em;
+	padding: 1.125rem 1.25rem;
 `;
 
 type BookButtonCardElementsProps = {

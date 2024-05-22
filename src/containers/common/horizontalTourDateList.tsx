@@ -54,9 +54,9 @@ const MoreDatesButtonWrapper = styled.div`
 	justify-content: center;
 	text-align: center;
 	align-items: center;
-	width: 9.6rem;
-	padding: 1rem 1rem 1.2rem;
-	margin-top: 1.2rem;
+	width: 6rem;
+	padding: 0.625rem 0.625rem 0.75rem;
+	margin-top: 0.75rem;
 	border: 1px solid ${colors.WHITE};
 	background-color: ${props =>
 		(props as any).isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
@@ -74,7 +74,7 @@ const MoreDatesButtonWrapper = styled.div`
 		align-items: center;
 
 		.more-dates-button-text {
-			margin-top: 0.5rem;
+			margin-top: 0.3125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
@@ -96,8 +96,8 @@ const MoreDatesButtonWrapper = styled.div`
 	}
 
 	svg {
-		height: 2rem;
-		width: 2rem;
+		height: 1.25rem;
+		width: 1.25rem;
 
 		path {
 			stroke: ${colors.GREY['44']};
@@ -106,8 +106,8 @@ const MoreDatesButtonWrapper = styled.div`
 
 	@media (min-width: 1024px) and (max-width: 1200px) {
 		svg {
-			height: 2.5rem;
-			width: 2.5rem;
+			height: 1.5625rem;
+			width: 1.5625rem;
 		}
 	}
 
@@ -115,22 +115,22 @@ const MoreDatesButtonWrapper = styled.div`
 		margin-right: 0;
 		right: 0;
 		z-index: 1;
-		width: 5.6rem;
-		height: 7rem;
+		width: 3.5rem;
+		height: 4.375rem;
 
 		.more-dates-button::after {
 			content: '';
 			display: block;
 			height: 100%;
 			background: white;
-			width: 1rem;
+			width: 0.625rem;
 			position: absolute;
-			right: -1.1rem;
+			right: -0.6875rem;
 		}
 
 		.more-dates-button {
 			.more-dates-button-text {
-				margin-top: 0.4rem;
+				margin-top: 0.25rem;
 
 				span {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
@@ -147,12 +147,12 @@ const TourDateListWrapper = styled.div`
 		padding: 0;
 		display: grid;
 		grid-auto-flow: column;
-		grid-column-gap: 0.4rem;
+		grid-column-gap: 0.25rem;
 		grid-auto-columns: max-content;
 	}
 
 	.calendar-main-wrapper {
-		right: 6rem;
+		right: 3.75rem;
 	}
 
 	@media (max-width: 768px) {

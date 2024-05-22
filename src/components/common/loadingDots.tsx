@@ -15,7 +15,7 @@ const LoadingDotsStyled = styled.div`
 		align-items: center;
 		text-align: center;
 		width: 100%;
-		margin: 5em 0;
+		margin: 3.125rem 0;
 
 		.dot {
 			animation: ${coreLeadingDotsAnimation} 1.5s infinite ease-in-out;

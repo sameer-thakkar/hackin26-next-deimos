@@ -12,27 +12,28 @@ import { ExternalLinkPopup } from './externalLinkPopup/externalLinkPopup';
 
 const Content = styled.div<{ $hasTopBorder: boolean }>`
 	${({ $hasTopBorder }) =>
-		$hasTopBorder && `	border-top: 0.1rem dashed ${colors.GREY_DS.G6};`}
+		$hasTopBorder &&
+		`    border-top: 0.0625rem dashed ${colors.GREY_DS.G6};`}
 
-	margin-top: -0.4rem;
-	padding-top: 1.2rem;
+	margin-top: -0.25rem;
+	padding-top: 0.75rem;
 	color: ${colors.GREY_DS.G3};
 
 	ul {
 		list-style: inherit;
-		margin-left: 1.6rem;
+		margin-left: 1rem;
 
 		li {
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 
 			::marker {
-				font-size: 1.4rem;
+				font-size: 0.875rem;
 				color: ${colors.GREY_DS.G2};
 			}
 
 			li {
-				margin-top: 0.4rem;
+				margin-top: 0.25rem;
 				margin-bottom: 0;
 				list-style: '-  ';
 			}

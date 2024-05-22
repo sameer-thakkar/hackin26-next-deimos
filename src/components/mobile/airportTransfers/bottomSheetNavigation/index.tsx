@@ -43,14 +43,14 @@ const Navigation = styled.div`
 	position: absolute;
 	bottom: 0;
 	width: 100%;
-	padding: 1.6rem 2.4rem 0;
-	margin: 0 -2.4rem;
+	padding: 1rem 1.5rem 0;
+	margin: 0 -1.5rem;
 
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 
-	grid-column-gap: 0.8rem;
-	grid-row-gap: 1rem;
+	grid-column-gap: 0.5rem;
+	grid-row-gap: 0.625rem;
 
 	box-shadow: 0px -2px 12px 0px rgba(12, 9, 9, 0.1);
 
@@ -63,15 +63,15 @@ const Navigation = styled.div`
 		grid-column: span 2;
 		display: flex;
 		justify-content: center;
-		gap: 0.8rem;
+		gap: 0.5rem;
 		background-color: white;
 	}
 
 	.next,
 	.back {
 		width: 100%;
-		padding: 1.2rem 1.6rem;
-		border-radius: 0.8rem;
+		padding: 0.75rem 1rem;
+		border-radius: 0.5rem;
 
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 
@@ -96,10 +96,10 @@ const ProgressRectangle = styled.span<{
 	$filled: boolean;
 }>`
 	display: inline-block;
-	width: 3.1rem;
-	height: 0.4rem;
+	width: 1.9375rem;
+	height: 0.25rem;
 
-	border-radius: 0.2rem;
+	border-radius: 0.125rem;
 	background: ${({ $filled }) =>
 		$filled ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G6};
 `;

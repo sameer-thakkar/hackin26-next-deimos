@@ -3,8 +3,8 @@ import { HTMLProps } from 'react';
 import styled from 'styled-components';
 
 const ChevronRightStyle = styled.svg`
-	width: 0.85714286em;
-	height: 0.85714286em;
+	width: 0.8025rem;
+	height: 0.8025rem;
 `;
 export const CloseSvg = (props: Record<string, any>) => {
 	return (

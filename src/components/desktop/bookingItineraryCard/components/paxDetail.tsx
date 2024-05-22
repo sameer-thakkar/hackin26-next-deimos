@@ -28,7 +28,7 @@ const Layout = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	${({ $isDesktop }) =>
 		$isDesktop &&
 		getRemValuesForStyling({

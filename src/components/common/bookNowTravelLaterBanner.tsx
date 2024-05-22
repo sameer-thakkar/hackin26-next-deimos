@@ -16,9 +16,9 @@ interface TStyledWrapper {
 
 const Wrapper = styled.div<TStyledWrapper>`
 	display: flex;
-	padding: 1.6rem 2rem;
+	padding: 1rem 1.25rem;
 	margin: ${({ isCheckoutPage }) =>
-		isCheckoutPage ? '1.2rem 0 2.4rem' : '1.6rem -2rem 2rem'};
+		isCheckoutPage ? '0.75rem 0 1.5rem' : '1rem -1.25rem 1.25rem'};
 	background: linear-gradient(
 		90deg,
 		rgba(255, 242, 204, 0.6) 0%,
@@ -27,7 +27,7 @@ const Wrapper = styled.div<TStyledWrapper>`
 	);
 
 	.logo-wrapper {
-		margin-right: 1.2rem;
+		margin-right: 0.75rem;
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 	}
 
@@ -40,7 +40,7 @@ const Wrapper = styled.div<TStyledWrapper>`
 		}
 
 		.desc {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			color: ${colors.GREY.G3};
 
@@ -51,7 +51,7 @@ const Wrapper = styled.div<TStyledWrapper>`
 	}
 	@media (max-width: 768px) {
 		margin: ${({ isCheckoutPage }) =>
-			isCheckoutPage ? '1.2rem 0 2.4rem' : '1.6rem -24px 2rem'};
+			isCheckoutPage ? '0.75rem 0 1.5rem' : '1rem -24px 1.25rem'};
 
 		.content {
 			.desc {

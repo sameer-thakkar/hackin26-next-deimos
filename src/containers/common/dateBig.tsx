@@ -20,7 +20,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const selectedAndHoveredDate = css`
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	background-color: ${colors.PURPS_LEVEL[10]};
 
 	.date-label span,
@@ -39,15 +39,15 @@ export const DateBigWrapper = styled.div`
 	opacity: 1;
 	display: flex;
 	flex-direction: column;
-	width: 6rem;
-	height: 6rem;
+	width: 3.75rem;
+	height: 3.75rem;
 	box-shadow: none;
 	cursor: pointer;
 	transition: all 0.6 ease;
 
 	.date-label {
-		margin-top: 1.3rem;
-		margin-bottom: 0.2rem;
+		margin-top: 0.8125rem;
+		margin-bottom: 0.125rem;
 		display: flex;
 		flex-direction: row-reverse;
 		justify-content: center;
@@ -66,7 +66,7 @@ export const DateBigWrapper = styled.div`
 	${props =>
 		(props as any).isSeatMap &&
 		`justify-content: center;
-    margin-bottom: 0.5rem;`}
+    margin-bottom: 0.3125rem;`}
 
 	&.empty {
 		pointer-events: none;
@@ -100,30 +100,30 @@ export const DateBigWrapper = styled.div`
 	}) =>
 		isSvgOrSeatmap &&
 		`
-		width: 8rem;
-		height: 8rem;
-		margin: 1rem;
-		box-shadow: 0 0.5em 1.5em 0 rgb(0 0 0 / 10%);
+        width: 5rem;
+        height: 5rem;
+        margin: 0.625rem;
+        box-shadow: 0 0.3125rem 0.9375rem 0 rgb(0 0 0 / 10%);
 
-		.date-label {
-			margin-top: 0.8rem;
-		}
+        .date-label {
+            margin-top: 0.5rem;
+        }
 
-		.date-label span{
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		}
+        .date-label span{
+            ${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+        }
 
-		&.empty {
-			box-shadow: none;
-		}
+        &NaNrempty {
+            box-shadow: none;
+        }
 
-		&:hover {
-			background-color: #f2f2f2;
-    		box-shadow: 0 1px 5px 0 rgb(0 0 0 / 30%);
+        &:hover {
+            background-color: #f2f2f2;
+            box-shadow: 0 1px 5px 0 rgb(0 0 0 / 30%);
 
-			.date-label span,
-			.price {
-				color: ${colors.GREY_DS.G2};
+            .date-label span,
+            .price {
+                color: ${colors.GREY_DS.G2};
 
 				&.min-price {
 					color: ${colors.GREY_DS.G2};
@@ -133,11 +133,11 @@ export const DateBigWrapper = styled.div`
 	`};
 
 	@media (max-width: 768px) {
-		width: 4.8rem;
-		height: 5.8rem;
+		width: 3rem;
+		height: 3.625rem;
 
 		.date-label {
-			margin-top: 1.2rem;
+			margin-top: 0.75rem;
 
 			span {
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
@@ -159,7 +159,8 @@ export const DateBigWrapper = styled.div`
 
 const PriceWrapper = styled.div`
 	width: 100%;
-	margin-bottom: 1.3rem;
+	margin-top: -0.125rem;
+	margin-bottom: 0.8125rem;
 	.sold-out {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 		color: ${colors.GREY_DS.G4a};
@@ -178,23 +179,27 @@ const PriceWrapper = styled.div`
 				display: none;
 		
 			}`}
+
+	@media (max-width: 768px) {
+		line-height: 0.875rem;
+	}
 `;
 
 const Price = styled.div`
 	display: inline-block;
-	margin-top: 0.2rem;
+	margin-top: 0.125rem;
 
 	.price {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 		color: ${colors.GREY_DS.G4};
 		word-wrap: break-word;
-		padding: 0 0.1rem;
+		padding: 0 0.0625rem;
 
 		&.min-price {
 			color: ${colors.OKAY_GREEN_DARK_TONE};
 			background: ${colors.SOOTHING_GREEN};
-			border-radius: 0.2rem;
-			padding: 0.1rem;
+			border-radius: 0.125rem;
+			padding: 0.0625rem;
 		}
 	}
 
@@ -220,7 +225,7 @@ const Price = styled.div`
 		}
 
 		.faded-price {
-			font-size: 0.9rem;
+			font-size: 0.5625rem;
 		}
 	}
 `;

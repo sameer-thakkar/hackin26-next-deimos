@@ -9,7 +9,7 @@ import fonts from 'Static/typography/fonts';
 import LSpan from './localizedTags/localizedSpan';
 
 const StyledRibbon = styled.div`
-	padding: 0.3333em 0.66666em;
+	padding: 0.2083rem 0.4167rem;
 	background: ${colors.WHITE};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-family: ${fonts.GRAPHIK};
@@ -18,16 +18,16 @@ const StyledRibbon = styled.div`
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 	display: grid;
 	grid-template-columns: auto auto;
-	grid-column-gap: 0.5em;
+	grid-column-gap: 0.3125rem;
 	align-items: center;
-	border-radius: 0.2em;
-	font-size: 1.2em;
+	border-radius: 0.125rem;
+	font-size: 0.75rem;
 	font-weight: 500;
-	line-height: 1.166666em;
+	line-height: 0.7292rem;
 
 	.generic-ribbon-icon {
-		height: 1.1em;
-		width: 1.1em;
+		height: 0.6875rem;
+		width: 0.6875rem;
 	}
 `;
 

@@ -29,13 +29,13 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const MobileGroupSelection = styled.div`
-	margin-top: -0.6rem;
-	padding: 0 2.4rem 2.4rem;
+	margin-top: -0.375rem;
+	padding: 0 1.5rem 1.5rem;
 
 	.group-item-radio {
-		width: 2rem;
-		height: 2rem;
-		margin-right: 0.8rem;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-right: 0.5rem;
 		border-radius: 50%;
 		border: 1px solid ${colors.GREY_DS.G5};
 
@@ -48,9 +48,9 @@ const MobileGroupSelection = styled.div`
 		display: inline-flex;
 		align-items: center;
 		box-sizing: border-box;
-		height: 5rem;
+		height: 3.125rem;
 		min-width: 100%;
-		padding: 1.6rem 0 2rem;
+		padding: 1rem 0 1.25rem;
 		border-bottom: 1px dashed ${colors.GREY_DS.G6};
 
 		&.last-item {
@@ -64,12 +64,12 @@ const MobileGroupSelection = styled.div`
 		}
 
 		.original-price {
-			margin-top: 0.4rem;
-			margin-left: 0.4rem;
+			margin-top: 0.25rem;
+			margin-left: 0.25rem;
 			color: ${colors.GREY_DS.G4};
 			align-self: inherit;
-			font-size: 1.1em;
-			margin-right: 0.3rem;
+			font-size: 0.6875rem;
+			margin-right: 0.1875rem;
 			text-align: right;
 			text-decoration: line-through;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -89,7 +89,7 @@ const MobileGroupSelection = styled.div`
 	}
 
 	.group-selection-info {
-		margin: 1.6rem 0;
+		margin: 1rem 0;
 		color: ${colors.GREY_DS.G2};
 		text-align: right;
 		width: 100%;

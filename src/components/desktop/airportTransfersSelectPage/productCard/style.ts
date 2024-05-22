@@ -9,19 +9,19 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledProductCardContainer = styled.section`
 	display: flex;
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 
 	border: 1px solid ${COLORS.GRAY.G6};
 
-	height: 20rem;
+	height: 12.5rem;
 `;
 
 export const StyledImageContainer = styled.div`
-	width: 23rem;
+	width: 14.375rem;
 
-	height: clamp(15rem, 100%);
+	height: clamp(9.375rem, 100%);
 	img {
-		border-radius: 1.6rem 0 0 1.6rem;
+		border-radius: 1rem 0 0 1rem;
 	}
 
 	position: relative;
@@ -30,16 +30,16 @@ export const StyledImageContainer = styled.div`
 `;
 
 export const InfoContainer = styled.div`
-	padding: 4rem 3.2rem;
+	padding: 2.5rem 2rem;
 	flex: 1;
 `;
 
 export const StyledTitleAndRatingWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 export const StyledTitle = styled.h2`
@@ -52,11 +52,11 @@ export const StyledTitle = styled.h2`
 export const StyledRatingContainer = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 
 	svg {
-		width: 1.1rem;
-		height: 1.1rem;
+		width: 0.6875rem;
+		height: 0.6875rem;
 	}
 
 	svg path {
@@ -78,26 +78,26 @@ export const StyledReviewsNumber = styled.div`
 export const DescriptorsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.6rem;
+	gap: 1rem;
 `;
 
 export const Feature = styled.div`
 	display: flex;
 	align-items: center;
 
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 	color: ${COLORS.GRAY.G3};
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 `;
 
 export const StyledSeparator = styled.div`
-	width: 0.1rem;
+	width: 0.0625rem;
 	height: 100%;
 	background-color: ${COLORS.GRAY.G6};
 
@@ -105,11 +105,11 @@ export const StyledSeparator = styled.div`
 `;
 
 export const DashedSeparator = styled.div`
-	height: 14.7rem;
+	height: 9.1875rem;
 
 	margin: auto;
 
-	margin-left: clamp(1.2rem, 2rem, 3.2rem);
+	margin-left: clamp(0.75rem, 1.25rem, 2rem);
 
 	border: 0;
 	border-left: 1px dashed ${COLORS.GRAY.G6};
@@ -126,7 +126,7 @@ export const DashedSeparator = styled.div`
 `;
 
 export const PriceAndCTASection = styled.div`
-	padding: 2.4rem 3.2rem;
+	padding: 1.5rem 2rem;
 
 	display: flex;
 	flex-direction: column;
@@ -138,7 +138,7 @@ export const PriceAndCTASection = styled.div`
 				background-color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
 			}
 		}
-		width: clamp(10rem, 22rem, 22.4rem);
+		width: clamp(6.25rem, 13.75rem, 14rem);
 	}
 `;
 
@@ -146,7 +146,7 @@ export const ScratchPrice = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 	color: ${COLORS.GRAY.G4};
 
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 
 	.scratch-price {
 		text-decoration: line-through;
@@ -156,9 +156,9 @@ export const ScratchPrice = styled.div`
 export const PriceWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.5rem;
 
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 `;
 
 export const SavePercentTag = styled(SavedTag)`
@@ -168,12 +168,12 @@ export const SavePercentTag = styled(SavedTag)`
 export const StyledCashback = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	color: ${COLORS.TEXT.JOY_MUSTARD_3};
 
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 `;
 
 export const StyledProductTitle = styled.h1`
@@ -182,7 +182,7 @@ export const StyledProductTitle = styled.h1`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	color: ${COLORS.GRAY.G2};
 
-	width: 60rem;
+	width: 37.5rem;
 `;
 
 export const DrawerContentWrapper = styled.div`
@@ -191,19 +191,19 @@ export const DrawerContentWrapper = styled.div`
 `;
 
 export const ProductDrawerHeader = styled.div`
-	padding: 3.2rem 4rem;
+	padding: 2rem 2.5rem;
 	box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.08);
 
 	.close {
 		position: absolute;
-		top: 3.2rem;
-		right: 4rem;
+		top: 2rem;
+		right: 2.5rem;
 		cursor: pointer;
 	}
 
 	${StyledRatingContainer} {
-		gap: 0.9rem;
-		margin-top: 0.8rem;
+		gap: 0.5625rem;
+		margin-top: 0.5rem;
 	}
 
 	${StyledRatingNumber} {
@@ -220,7 +220,7 @@ export const ProductDrawerHeader = styled.div`
 		flex-direction: row;
 		justify-content: space-between;
 
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 		button {
 			width: 50%;
 		}
@@ -233,7 +233,7 @@ export const ProductDrawerHeader = styled.div`
 `;
 
 export const ProductDrawerContent = styled.div`
-	padding: 3.2rem 4rem;
+	padding: 2rem 2.5rem;
 
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 

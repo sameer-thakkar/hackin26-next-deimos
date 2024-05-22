@@ -77,7 +77,7 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 			color='purps'
 			variant='primary'
 			isLoading={isButtonLoading}
-			height='4.4rem'
+			height='2.75rem'
 			text={strings.CBB_BOOK_NOW}
 			onClick={() => {
 				setIsButtonLoading(true);

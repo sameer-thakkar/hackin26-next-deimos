@@ -8,44 +8,44 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const StyledOhRhContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.6rem;
+	gap: 1rem;
 	@media (min-width: 768px) {
 		flex-direction: row;
-		gap: 2.4rem;
+		gap: 1.5rem;
 	}
 `;
 
 export const StyledOperatingHoursTag = styled.div`
 	display: flex;
 	flex-direction: row;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	cursor: pointer;
 `;
 
 export const StyledOperatingHoursTagIcon = styled.div<{
 	$background: string;
 }>`
-	height: 3.2rem;
-	width: 3.2rem;
-	border-radius: 0.6rem;
-	padding: 0.8rem;
+	height: 2rem;
+	width: 2rem;
+	border-radius: 0.375rem;
+	padding: 0.5rem;
 	background-color: ${({ $background }) => $background};
 	display: flex;
 	align-items: center;
 	justify-content: center;
 
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
-		height: 3.6rem;
-		width: 3.6rem;
+		height: 2.25rem;
+		width: 2.25rem;
 
 		svg {
-			height: 2rem;
-			width: 2rem;
+			height: 1.25rem;
+			width: 1.25rem;
 		}
 	}
 `;
@@ -56,13 +56,13 @@ export const StyledOperatingHoursTagContent = styled.div<{
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	gap: 0.2rem;
+	gap: 0.125rem;
 
 	.status {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.2rem;
+		gap: 0.125rem;
 
 		&-text {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
@@ -70,9 +70,9 @@ export const StyledOperatingHoursTagContent = styled.div<{
 		}
 
 		&-icon {
-			height: 1.2rem;
-			width: 1.2rem;
-			margin-top: 0.2rem;
+			height: 0.75rem;
+			width: 0.75rem;
+			margin-top: 0.125rem;
 		}
 
 		&-subtext {
@@ -92,7 +92,7 @@ export const StyledOperatingHoursTagContent = styled.div<{
 			}
 
 			&-icon {
-				margin-top: 0.1rem;
+				margin-top: 0.0625rem;
 			}
 		}
 	}
@@ -100,10 +100,10 @@ export const StyledOperatingHoursTagContent = styled.div<{
 
 export const StyledDrawerContainer = styled.div`
 	tbody {
-		padding: 2.4rem 2.4rem 3.2rem;
+		padding: 1.5rem 1.5rem 2rem;
 
 		tr {
-			gap: 4.8rem;
+			gap: 3rem;
 
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 			&.active {
@@ -113,7 +113,7 @@ export const StyledDrawerContainer = styled.div`
 			td {
 				&:last-child {
 					.last-entry-time {
-						margin-top: 0.2rem;
+						margin-top: 0.125rem;
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 					}
 				}
@@ -125,7 +125,7 @@ export const StyledDrawerContainer = styled.div`
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: 1.6rem;
+		padding: 1rem;
 		border-bottom: 1px solid ${Colors.GREY.E2};
 		color: ${Colors.GREY_DS.G2};
 
@@ -140,7 +140,7 @@ export const StyledDrawerContainer = styled.div`
 		}
 
 		.close-btn {
-			padding: 0.5rem 0 0.5rem 0.5rem;
+			padding: 0.3125rem 0 0.3125rem 0.3125rem;
 		}
 	}
 `;
@@ -152,14 +152,14 @@ export const ModalWrapper = styled.div`
 		.core-modal-content {
 			min-width: auto;
 			min-height: auto;
-			border-radius: 0.8rem;
+			border-radius: 0.5rem;
 
 			.operating-hours-modal {
 				.modal-header {
 					display: flex;
 					justify-content: space-between;
 					align-items: center;
-					padding: 1.2rem 2.4rem;
+					padding: 0.75rem 1.5rem;
 					border-bottom: 1px solid ${Colors.GREY.E2};
 					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 					color: ${Colors.GREY_DS.G2};
@@ -168,7 +168,7 @@ export const ModalWrapper = styled.div`
 				.modal-heading-container {
 					display: flex;
 					flex-direction: column;
-					gap: 0.4rem;
+					gap: 0.25rem;
 				}
 
 				.collection-name {
@@ -182,7 +182,7 @@ export const ModalWrapper = styled.div`
 				}
 
 				tbody {
-					padding: 1.6rem 2.4rem 2.4rem;
+					padding: 1rem 1.5rem 1.5rem;
 				}
 			}
 		}
@@ -192,5 +192,5 @@ export const ModalWrapper = styled.div`
 export const StyledRecommendedDurationTag = styled.div`
 	display: flex;
 	flex-direction: row;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;

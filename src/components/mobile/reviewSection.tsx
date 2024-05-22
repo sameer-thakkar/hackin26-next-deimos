@@ -46,16 +46,16 @@ const SortOptions = dynamic(
 );
 
 const Wrapper = styled.div`
-	margin: 0.8rem 0;
+	margin: 0.5rem 0;
 	font-family: ${fonts.HALYARD.TEXT};
 `;
 
 const ShowMoreButton = styled.button`
 	border: 1px solid ${colors.GREY['44']};
 	background-color: white;
-	border-radius: 0.8rem;
-	padding: 1.1rem 4rem 1.3rem;
-	margin-top: 2.4rem;
+	border-radius: 0.5rem;
+	padding: 0.6875rem 2.5rem 0.8125rem;
+	margin-top: 1.5rem;
 	width: 100%;
 	text-align: center;
 	cursor: pointer;
@@ -66,7 +66,7 @@ const ShowMoreButton = styled.button`
 `;
 
 const RatingsGraph = styled.div`
-	padding-bottom: 1.6rem;
+	padding-bottom: 1rem;
 `;
 
 const Divider = styled.div`

@@ -10,7 +10,7 @@ export const SectionNavigatorWrapper = styled.div<{
 }>`
 	position: fixed;
 	bottom: 0;
-	right: 2.4rem;
+	right: 1.5rem;
 	display: flex;
 	align-items: flex-end;
 	flex-direction: column;
@@ -20,23 +20,23 @@ export const SectionNavigatorWrapper = styled.div<{
 	${({ $hasDiscount }) =>
 		`
 		&.is-visible {
-			transform: translateY(-${$hasDiscount ? 12 : 8}rem);
+			transform: translateY(-${$hasDiscount ? 7.5 : 5}rem);
 		}
 	`}
 `;
 
 export const NavigatorToggle = styled.button`
 	background: ${colors.GREY['22']};
-	border-radius: 0.6rem;
-	box-shadow: 0 0.2rem 1.2rem 0 rgba(0, 0, 0, 0.35);
-	padding: 1.2rem;
+	border-radius: 0.375rem;
+	box-shadow: 0 0.125rem 0.75rem 0 rgba(0, 0, 0, 0.35);
+	padding: 0.75rem;
 	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	transition: all 0.3s;
-	height: 4.1rem;
-	width: 4.1rem;
+	height: 2.5625rem;
+	width: 2.5625rem;
 
 	svg {
 		path {
@@ -46,20 +46,20 @@ export const NavigatorToggle = styled.button`
 `;
 
 export const NavigatorMenu = styled.div`
-	max-height: 32rem;
-	width: 27.2rem;
+	max-height: 20rem;
+	width: 17rem;
 	background: ${colors.GREY['22']};
-	border-radius: 1.2rem;
-	margin-bottom: 1.2rem;
-	padding: 1.2rem 1.5rem 1.5rem 1.6rem;
+	border-radius: 0.75rem;
+	margin-bottom: 0.75rem;
+	padding: 0.75rem 0.9375rem 0.9375rem 1rem;
 	display: flex;
 `;
 
 export const NavigatorLine = styled.div`
-	max-height: 32rem;
+	max-height: 20rem;
 	position: relative;
-	border-left: 0.1rem solid ${colors.GREY_DS.G3};
-	margin-right: -0.1rem;
+	border-left: 0.0625rem solid ${colors.GREY_DS.G3};
+	margin-right: -0.0625rem;
 `;
 
 export const NavigatorItems = styled.ul`
@@ -67,7 +67,7 @@ export const NavigatorItems = styled.ul`
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
+	gap: 1.25rem;
 	overflow-y: scroll;
 
 	scrollbar-width: none;
@@ -80,50 +80,50 @@ export const NavigatorItems = styled.ul`
 export const NavigatorItem = styled.li`
 	transition: all 0.3s ease-in-out;
 	position: relative;
-	margin-left: 1.2rem;
+	margin-left: 0.75rem;
 	button {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		width: 100%;
 		text-align: left;
 		color: ${colors.GREY_DS['G6']};
 		overflow: visible;
-		line-height: 2.1rem;
+		line-height: 1.3125rem;
 	}
 
 	&.is-active > button {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-		line-height: 2.1rem;
+		line-height: 1.3125rem;
 		color: ${colors.WHITE};
 	}
 `;
 
 export const NavigatorIndicator = styled.div`
 	position: absolute;
-	height: 2rem;
-	width: 0.1rem;
-	border-left: solid 0.1rem ${colors.WHITE};
-	margin-left: -1.2rem;
-	margin-top: 0.1rem;
+	height: 1.25rem;
+	width: 0.0625rem;
+	border-left: solid 0.0625rem ${colors.WHITE};
+	margin-left: -0.75rem;
+	margin-top: 0.0625rem;
 `;
 
 export const GradientOverlay = styled.div<{ $direction?: 'top' | 'bottom' }>`
 	pointer-events: none;
 	touch-events: none;
 	width: 100%;
-	height: 4.2rem;
+	height: 2.625rem;
 	position: absolute;
 	${({ $direction }) =>
 		$direction === 'top'
 			? `
-		background: linear-gradient(180deg, #222 0%, rgba(34, 34, 34, 0.00) 100%);
-		border-radius: 1.2rem 1.2rem 0 0;
-		margin-top: 1.1rem;
-	`
+        background: linear-gradient(180deg, #222 0%, rgba(34, 34, 34, 0.00) 100%);
+        border-radius: 0.75rem 0.75rem 0 0;
+        margin-top: 0.6875rem;
+    `
 			: $direction === 'bottom'
 			? `
-		background: linear-gradient(180deg, rgba(34, 34, 34, 0.00) 0%, #222 100%);
-		border-radius: 0 0 1.2rem 1.2rem;
-		bottom: 6.7rem;
-	`
+        background: linear-gradient(180deg, rgba(34, 34, 34, 0.00) 0%, #222 100%);
+        border-radius: 0 0 0.75rem 0.75rem;
+        bottom: 4.1875rem;
+    `
 			: ''}
 `;

@@ -6,14 +6,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const HorizontalTabSection = styled.div`
-	margin-top: 3.2rem;
-	margin-bottom: 1.2rem;
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
 
 	.themeTabScroller {
 		width: 100%;
 		&::after {
 			content: '';
-			height: 0.1rem;
+			height: 0.0625rem;
 			width: 100%;
 			position: absolute;
 			bottom: 0;
@@ -55,13 +55,13 @@ export const HorizontalTabSection = styled.div`
 
 	.prev-button-wrapper,
 	.next-button-wrapper {
-		top: 1.4rem !important;
+		top: 0.875rem !important;
 
 		&::before {
 			position: absolute;
 			bottom: 0;
-			height: 3.2rem;
-			width: 18rem;
+			height: 2rem;
+			width: 11.25rem;
 			content: '';
 			z-index: 0;
 			pointer-events: none;
@@ -70,25 +70,25 @@ export const HorizontalTabSection = styled.div`
 
 	.prev-button,
 	.next-button {
-		height: 2.4rem;
-		width: 2.4rem;
-		top: 1.65rem;
+		height: 1.5rem;
+		width: 1.5rem;
+		top: 1.0313rem;
 
 		svg {
-			height: 0.9rem;
+			height: 0.5625rem;
 		}
 	}
 
 	.prev-button {
-		left: 0.8rem;
+		left: 0.5rem;
 	}
 
 	.next-button {
-		right: 0.8rem;
+		right: 0.5rem;
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -98,7 +98,7 @@ export const TabSectionMobile = styled.ul`
 	overflow-x: auto;
 	display: flex;
 	flex-direction: row;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
 	&::-webkit-scrollbar {
 		display: none;
@@ -113,20 +113,24 @@ export const EntityIconActiveStyles = css`
 export const CategorySubCategoryIconContainer = styled.div<{
 	$isActive?: boolean;
 	$isCategory?: boolean;
+	$isStarred?: boolean;
 }>`
 	flex-shrink: 1;
-	height: 2rem;
-	width: 2rem;
-	margin: 0 ${({ $isCategory }) => ($isCategory ? 1.2 : 0.8)}rem 0 0.2rem;
+	height: 1.25rem;
+	width: 1.25rem;
+	margin: 0
+		${({ $isCategory, $isStarred }) =>
+			$isCategory && !$isStarred ? 0.75 : 0.5}rem
+		0 0.125rem;
 
 	img {
 		${({ $isActive }) => $isActive && EntityIconActiveStyles}
 	}
 
 	@media (max-width: 768px) {
-		height: 1.6rem;
-		width: 1.6rem;
-		margin: 2px 0.8rem 2px 2px;
+		height: 1rem;
+		width: 1rem;
+		margin: 2px 0.5rem 2px 2px;
 	}
 `;
 
@@ -135,11 +139,11 @@ export const SubCategoriesContainer = styled.div<{
 	$isExperiencePage?: boolean;
 }>`
 	margin-top: ${({ $isExperiencePage }) =>
-		$isExperiencePage ? '3.2' : '2.4'}rem;
+		$isExperiencePage ? '2' : '1.5'}rem;
 	width: 100%;
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 1.6rem 2.4rem;
+	gap: 1rem 1.5rem;
 	align-items: flex-start;
 	justify-items: flex-start;
 	grid-auto-flow: row;
@@ -147,12 +151,12 @@ export const SubCategoriesContainer = styled.div<{
 
 	@media (max-width: 768px) {
 		margin-top: ${({ $isExperiencePage }) =>
-			$isExperiencePage ? '2.4' : '1.6'}rem;
+			$isExperiencePage ? '1.5' : '1'}rem;
 		width: 100%;
 		padding: 0
-			${({ $isExperiencePage }) => ($isExperiencePage ? '0' : '2.4')}rem;
+			${({ $isExperiencePage }) => ($isExperiencePage ? '0' : '1.5')}rem;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 1.6rem 2rem;
+		gap: 1rem 1.25rem;
 	}
 `;
 
@@ -162,8 +166,7 @@ export const SubCategory = styled.a`
 	flex-wrap: nowrap;
 	align-items: center;
 	justify-content: center;
-	height: 2rem;
-	max-width: calc((120rem - 2.4rem * 3) / 4);
+	max-width: calc((75rem - 1.5rem * 3) / 4);
 	cursor: pointer;
 	text-decoration: none;
 
@@ -174,7 +177,8 @@ export const SubCategory = styled.a`
 		white-space: nowrap;
 		overflow: hidden;
 		//since the text-overflow is set to ellipsis and we want that underlined as well so using border instead of text-decoration
-		border-bottom: 0.1rem solid ${colors.GREY_DS.G2};
+		border-bottom: 0.0625rem solid ${colors.GREY_DS.G2};
+		margin-top: -2px;
 	}
 
 	&:hover {
@@ -188,8 +192,8 @@ export const SubCategory = styled.a`
 	}
 
 	@media (max-width: 768px) {
-		height: 1.6rem;
-		max-width: calc((100vw - 2rem - 4.8rem) / 2);
+		height: 1rem;
+		max-width: calc((100vw - 1.25rem - 3rem) / 2);
 
 		.subCategoryText {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -197,7 +201,7 @@ export const SubCategory = styled.a`
 
 		&:hover {
 			.subCategoryText {
-				border-bottom: 0.1rem solid ${colors.BRAND_COLORS.PURPS};
+				border-bottom: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
 			}
 		}
 	}
@@ -214,10 +218,10 @@ export const Tab = styled.li<{ $isActive: boolean }>`
 	transition: all 0.7s ease;
 	position: relative;
 	&:not(:last-child) {
-		padding-right: 2.8rem;
+		padding-right: 1.75rem;
 	}
 
-	border-bottom: 0.15rem solid ${colors.GREY_DS.G6};
+	border-bottom: 0.0938rem solid ${colors.GREY_DS.G6};
 
 	.categoryText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -228,7 +232,7 @@ export const Tab = styled.li<{ $isActive: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		border-bottom: 0.1rem solid ${colors.GREY_DS.G6};
+		border-bottom: 0.0625rem solid ${colors.GREY_DS.G6};
 
 		.categoryText {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -237,15 +241,15 @@ export const Tab = styled.li<{ $isActive: boolean }>`
 `;
 
 export const TabContentContainer = styled.button`
-	min-height: 3.35rem;
+	min-height: 2.0938rem;
 	display: flex;
 	position: relative;
 	height: 100%;
 
 	&:focus-visible {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS} !important;
-		outline-offset: -0.2rem;
-		border-radius: 0.4rem;
+		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS} !important;
+		outline-offset: -0.125rem;
+		border-radius: 0.25rem;
 		box-shadow: none;
 	}
 
@@ -257,11 +261,11 @@ export const TabContentContainer = styled.button`
 export const TabHighlight = styled.div`
 	position: absolute;
 	width: 100%;
-	border-bottom: 0.15rem solid ${colors.BRAND_COLORS.PURPS};
-	bottom: -0.15rem;
+	border-bottom: 0.0938rem solid ${colors.BRAND_COLORS.PURPS};
+	bottom: -0.0938rem;
 
 	@media (max-width: 768px) {
-		bottom: -0.1rem;
-		border-bottom: 0.1rem solid ${colors.BRAND_COLORS.PURPS};
+		bottom: -0.0625rem;
+		border-bottom: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
 	}
 `;

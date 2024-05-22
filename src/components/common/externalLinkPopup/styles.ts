@@ -34,17 +34,17 @@ export const ModalWrapper = styled.div`
 
 	.core-modal-content {
 		animation: scaleUp 300ms cubic-bezier(0, 0, 0.3, 1);
-		width: 99.6rem;
-		height: 60rem;
+		width: 62.25rem;
+		height: 37.5rem;
 		min-width: auto;
 		display: flex;
 		justify-content: end;
-		border-radius: 1.6rem;
+		border-radius: 1rem;
 		overflow: hidden;
 
 		iframe,
 		.pdf-document {
-			height: calc(100% - 5.2rem);
+			height: calc(100% - 3.25rem);
 			width: calc(100% + 1px);
 			opacity: 0;
 			animation: fadeInAnimation 300ms cubic-bezier(0, 0, 0.3, 1) forwards;
@@ -83,21 +83,21 @@ export const ModalWrapper = styled.div`
 		}
 
 		img {
-			height: calc(100% - 5.2rem);
+			height: calc(100% - 3.25rem);
 			width: 100%;
 			object-fit: contain;
 		}
 
 		.modal-close-button {
-			top: 1.6rem;
-			right: 1.6rem;
-			height: 2rem;
-			width: 2rem;
+			top: 1rem;
+			right: 1rem;
+			height: 1.25rem;
+			width: 1.25rem;
 
 			margin: 0;
 			svg {
-				height: 2rem;
-				width: 2rem;
+				height: 1.25rem;
+				width: 1.25rem;
 			}
 		}
 	}
@@ -112,13 +112,13 @@ export const DrawerWrapper = styled.div`
 	}
 	.slideup-popup-content-wrapper .slideup-popup-slide-body {
 		padding: 0;
-		height: calc(100% - 5.2rem);
+		height: calc(100% - 3.25rem);
 		width: 100%;
 	}
 
 	.popup-header {
-		padding: 0 2.4rem;
-		height: 5.2rem;
+		padding: 0 1.5rem;
+		height: 3.25rem;
 		width: 100%;
 		display: flex;
 		align-items: center;
@@ -176,11 +176,11 @@ export const DrawerWrapper = styled.div`
 `;
 
 export const ModalHeader = styled.div`
-	height: 5.2rem;
+	height: 3.25rem;
 	width: 100%;
 	display: flex;
 	align-items: center;
-	padding: 0 1.6rem;
+	padding: 0 1rem;
 
 	.modal-header {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};

@@ -27,21 +27,21 @@ const Container = styled.div<{
 }>`
 	background-color: #111111;
 	max-width: ${({ $isOnPostPurchasePage }) =>
-		!$isOnPostPurchasePage && '120rem'};
+		!$isOnPostPurchasePage && '75rem'};
 	min-width: ${({ $isOnPostPurchasePage }) =>
-		!$isOnPostPurchasePage && '100rem'};
+		!$isOnPostPurchasePage && '62.5rem'};
 	margin: 0 auto;
 	width: 100%;
-	padding: 4rem 4.8rem 4.8rem;
+	padding: 2.5rem 3rem 3rem;
 	border-radius: 12px;
 	margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
-		($isOnCityPage || $isOnPostPurchasePage) && '7.2rem'};
+		($isOnCityPage || $isOnPostPurchasePage) && '4.5rem'};
 	margin-bottom: ${({
 		$isOnCollectionPage,
 		$isNotInBetweenCarouselSections,
-	}) => $isOnCollectionPage && !$isNotInBetweenCarouselSections && '6rem'};
+	}) => $isOnCollectionPage && !$isNotInBetweenCarouselSections && '3.75rem'};
 	margin-top: ${({ $isNotInBetweenCarouselSections }) =>
-		$isNotInBetweenCarouselSections && '6.4rem'};
+		$isNotInBetweenCarouselSections && '4rem'};
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
@@ -49,18 +49,18 @@ const Container = styled.div<{
 	@media (max-width: 768px) {
 		max-width: auto;
 		min-width: auto;
-		width: calc(100% - 4.8rem);
-		margin: 2.4rem;
+		width: calc(100% - 3rem);
+		margin: 1.5rem;
 		margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
-			($isOnCityPage || $isOnPostPurchasePage) && '4.8rem'};
+			($isOnCityPage || $isOnPostPurchasePage) && '3rem'};
 		margin-bottom: ${({
 			$isOnCollectionPage,
 			$isNotInBetweenCarouselSections,
 		}) =>
 			$isOnCollectionPage &&
 			!$isNotInBetweenCarouselSections &&
-			'7.2rem'};
-		padding: 4rem 2rem 3.2rem;
+			'4.5rem'};
+		padding: 2.5rem 1.25rem 2rem;
 	}
 `;
 
@@ -84,7 +84,7 @@ const Gradient = styled.div`
 		left: 0;
 		top: 0;
 		width: 100%;
-		height: 21.7rem;
+		height: 13.5625rem;
 	}
 `;
 
@@ -92,25 +92,25 @@ const ContentContainer = styled.div`
 	flex-direction: column;
 	justify-content: start;
 	align-items: flex-start;
-	max-width: min(56.4rem, calc(100% - 9.6rem));
+	max-width: min(35.25rem, calc(100% - 6rem));
 	position: relative;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
 		color: ${colors.GREY_DS.G8};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		color: ${colors.GREY_DS.G8};
-		margin-bottom: 3.2rem;
+		margin-bottom: 2rem;
 	}
 
 	button {
 		background-color: ${colors.BRAND_COLORS.PURPS};
-		border-radius: 0.8rem;
-		padding: 1.1rem 2rem 1.3rem;
+		border-radius: 0.5rem;
+		padding: 0.6875rem 1.25rem 0.8125rem;
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
 		color: ${colors.GREY_DS.G8};
 
@@ -130,11 +130,11 @@ const ContentContainer = styled.div`
 
 		p {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-			margin-bottom: 4rem;
+			margin-bottom: 2.5rem;
 		}
 
 		button {
-			padding: 1.1rem 1.6rem 1.3rem;
+			padding: 0.6875rem 1rem 0.8125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 
 			span {

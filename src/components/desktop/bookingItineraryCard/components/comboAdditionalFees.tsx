@@ -26,7 +26,7 @@ import { PriceDetail } from './PriceDetail';
 const Row = styled.div`
 	display: flex;
 	justify-content: space-between;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 const Fees = styled.div<{ $isDesktop: boolean }>`
@@ -49,7 +49,7 @@ const FeeValue = styled(Fees)`
 const Layout = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.2rem;
+	gap: 0.75rem;
 	overflow: hidden;
 	${getRemValuesForStyling({ 'margin-bottom': 12 })}
 `;
@@ -65,7 +65,7 @@ const Message = styled.div`
 
 const ProcessingChargeWrapper = styled.div`
 	background-color: ${colors.GREY.F8};
-	margin: 0px -1.7rem -1.5rem;
+	margin: 0px -1.0625rem -0.9375rem;
 `;
 
 export const ComboAdditionalFees = ({

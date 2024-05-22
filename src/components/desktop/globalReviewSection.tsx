@@ -34,7 +34,7 @@ const StyledReviewsGrid = styled.section`
 	position: relative;
 	display: flex;
 	z-index: 1;
-	margin-left: calc(50vw - 60rem);
+	margin-left: calc(50vw - 37.5rem);
 	max-height: 100%;
 	overflow-x: visible;
 `;
@@ -43,15 +43,15 @@ const StyledReviewsSection = styled.div`
 	flex: 1;
 	overflow: hidden;
 	height: 100%;
-	padding: 6rem 0;
+	padding: 3.75rem 0;
 `;
 const StyledLeftCol = styled.div`
 	display: grid;
-	grid-template-rows: 26rem 1fr;
-	grid-template-columns: 41rem;
+	grid-template-rows: 16.25rem 1fr;
+	grid-template-columns: 25.625rem;
 	grid-template-areas: 'heading' 'controls';
 
-	padding: 6rem 0;
+	padding: 3.75rem 0;
 	height: 100%;
 `;
 const StyledBgBlob = styled.div<{ $color: String }>`
@@ -65,15 +65,15 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 	z-index: 0;
 
 	background: ${({ $color }) => `
-		radial-gradient(
-			36rem 36rem at 50% 15%,
-			${$color} 0%,
+        radial-gradient(
+            22.5rem 22.5rem at 50% 15%,
+            ${$color} 0%,
 			${$color} 50%,
-			rgba(255, 255, 255, 0) 50%
-		),
-		radial-gradient(
-			36rem 36rem at 85% 70%,
-			${$color} 0%,
+            rgba(255, 255, 255, 0) 50%
+        ),
+        radial-gradient(
+            22.5rem 22.5rem at 85% 70%,
+            ${$color} 0%,
 			${$color} 50%,
 			rgba(255, 255, 255, 0) 50%
 		)`};
@@ -95,7 +95,7 @@ const StyledGradientEdge = styled.div<{ gradientLocation: 'left' | 'right' }>`
 			: 'linear-gradient(270deg, rgba(19, 13, 26, 0) 0%, #130D1A 100%)'};
 `;
 const StyledHeadingContainer = styled.div`
-	max-width: 39rem;
+	max-width: 24.375rem;
 	grid-area: heading;
 	align-self: flex-end;
 	h2 {
@@ -104,26 +104,26 @@ const StyledHeadingContainer = styled.div`
 	}
 	svg {
 		display: inline-block;
-		max-width: 4.2rem;
-		margin-left: 1rem;
+		max-width: 2.625rem;
+		margin-left: 0.625rem;
 	}
 `;
 const StyledCarouselControls = styled.div`
 	display: flex;
-	gap: 3.4rem;
-	margin-top: 4.2rem;
+	gap: 2.125rem;
+	margin-top: 2.625rem;
 	grid-area: controls;
 
 	:first-child {
-		margin-right: 1rem;
+		margin-right: 0.625rem;
 	}
 `;
 export const StyledArrowButton = styled.button<{ disabled: boolean }>`
 	@media (max-width: 768px) {
 		display: none;
 	}
-	width: 5.6rem;
-	height: 5.6rem;
+	width: 3.5rem;
+	height: 3.5rem;
 	border-radius: 50%;
 	display: flex;
 	justify-content: center;
@@ -134,8 +134,8 @@ export const StyledArrowButton = styled.button<{ disabled: boolean }>`
 	box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.15);
 
 	svg {
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 1.5rem;
+		height: 1.5rem;
 		stroke: ${props =>
 			props.disabled ? 'rgba(248, 248, 248, 0.2)' : colors.WHITE};
 		transition: all 0.2s ease-in-out 0s;
@@ -158,8 +158,8 @@ export const StyledArrowButton = styled.button<{ disabled: boolean }>`
 `;
 const LottieContainer = styled.div`
 	display: inline-block;
-	max-width: 4.2rem;
-	margin-left: 1rem;
+	max-width: 2.625rem;
+	margin-left: 0.625rem;
 `;
 
 type Props = {

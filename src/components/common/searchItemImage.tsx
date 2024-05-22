@@ -24,10 +24,10 @@ const IconContainer = styled.div<{
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: 4.2rem;
-	min-width: 4.2rem;
-	height: 4.2rem;
-	border-radius: 0.4rem;
+	width: 2.625rem;
+	min-width: 2.625rem;
+	height: 2.625rem;
+	border-radius: 0.25rem;
 	border: 1px solid ${colors.GREY.E2};
 	background-color: ${colors.GREY.F8};
 	overflow: hidden;
@@ -37,8 +37,8 @@ const IconContainer = styled.div<{
 	}
 
 	svg {
-		width: 1.8rem;
-		height: 1.8rem;
+		width: 1.125rem;
+		height: 1.125rem;
 	}
 
 	${({ $showStackedCards }) =>
@@ -58,12 +58,12 @@ const IconContainer = styled.div<{
 
 const StackedCardContainer = styled.div`
 	position: absolute;
-	margin-left: -0.5rem;
-	margin-top: -0.7rem;
+	margin-left: -0.3125rem;
+	margin-top: -0.4375rem;
 
 	svg {
-		width: 5.2rem;
-		height: 5.2rem;
+		width: 3.25rem;
+		height: 3.25rem;
 	}
 `;
 

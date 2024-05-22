@@ -1681,11 +1681,11 @@ export const RTL_LANGUAGE_CODES = ['ar'];
 
 export const REM_VALUES = {
 	DESKTOP: {
-		1440: 10,
-		1280: 9,
-		1024: 8,
+		1440: 16,
+		1280: 14.4,
+		1024: 12.8,
 	},
-	MOBILE: 10,
+	MOBILE: 16,
 };
 
 export const ENTITY_ICONS_FOLDER_LINK =

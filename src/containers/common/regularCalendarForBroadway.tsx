@@ -36,7 +36,7 @@ const ModalWrapper = styled.div``;
 
 export const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	border: 1px solid ${colors.GREY['EB']};
 
 	${({
@@ -44,7 +44,7 @@ export const CalendarWrapper = styled.div`
 		isDesktop,
 	}) =>
 		isDesktop
-			? 'display: inline-block;width: 50.8rem;'
+			? 'display: inline-block;width: 31.75rem;'
 			: 'width:calc(100% - 13px);margin:0 auto;display:block;'}
 `;
 const CalendarContainer = styled.div`
@@ -77,7 +77,7 @@ const TopBar = styled.div`
 	padding-top: ${({
 		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 		isDesktop,
-	}) => (isDesktop ? `1.6rem` : `2.473rem`)};
+	}) => (isDesktop ? `1rem` : `1.5456rem`)};
 	${({
 		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 		isDesktop,
@@ -86,7 +86,7 @@ const TopBar = styled.div`
 		margin: ${({
 			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 			isDesktop,
-		}) => (isDesktop ? `1.2rem 4.4rem` : `1.649rem 1.2rem 1.244rem`)};
+		}) => (isDesktop ? `0.75rem 2.75rem` : `1.0306rem 0.75rem 0.7775rem`)};
 
 		.day-list {
 			display: flex;
@@ -96,7 +96,7 @@ const TopBar = styled.div`
 				width: ${({
 					// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 					isDesktop,
-				}) => (isDesktop ? `6rem` : `4.8rem`)};
+				}) => (isDesktop ? `3.75rem` : `3rem`)};
 				display: inline-flex;
 				justify-content: center;
 				color: ${colors.GREY_DS.G4};
@@ -117,7 +117,7 @@ const MonthWrapper = styled.div`
 		margin-top: ${({
 			// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 			isDesktop,
-		}) => (isDesktop ? `2.4rem` : `0.8rem`)};
+		}) => (isDesktop ? `1.5rem` : `0.5rem`)};
 	}
 `;
 
@@ -125,7 +125,8 @@ const CalendarBody = styled.div`
 	width: ${({
 		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 		isDesktop,
-	}) => (isDesktop ? `42rem` : `34rem`)}; // 7 blocks of 6rem in a row
+	}) =>
+		isDesktop ? `26.25rem` : `21.25rem`}; // 7 blocks of 3.75rem in a row
 	box-sizing: content-box;
 `;
 
@@ -134,7 +135,7 @@ const DateComponentsWrapper = styled.div`
 	flex-flow: row wrap;
 
 	> div {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 `;
 
@@ -154,14 +155,14 @@ const MonthTitle = styled.div`
 				: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
-		margin: 0 4rem 0 3.6rem;
+		margin: 0 2.5rem 0 2.25rem;
 		user-select: none;
 
 		&.first {
 			${({
 				// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 				isDesktop,
-			}) => (isDesktop ? 'margin-left: 6rem;' : 'margin: 0 auto;')}
+			}) => (isDesktop ? 'margin-left: 3.75rem;' : 'margin: 0 auto;')}
 		}
 	}
 
@@ -170,7 +171,7 @@ const MonthTitle = styled.div`
 		cursor: pointer;
 
 		&.scroll-left {
-			left: 1.6rem;
+			left: 1rem;
 			transform: rotate(180deg);
 		}
 
@@ -178,15 +179,15 @@ const MonthTitle = styled.div`
 			right: ${({
 				// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type 'Pick<... Remove this comment to see the full error message
 				isDesktop,
-			}) => (isDesktop ? `1.6rem` : `2.683rem`)};
+			}) => (isDesktop ? `1rem` : `1.6769rem`)};
 		}
 	}
 `;
 
 const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
-	padding-top: 1.2rem;
-	margin: 0 4.4rem 1.6rem;
+	padding-top: 0.75rem;
+	margin: 0 2.75rem 1rem;
 
 	.calendar-footnote {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};

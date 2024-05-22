@@ -240,7 +240,7 @@ const HighlightIcon = styled.div`
 	font-weight: 500;
 	font-size: 32px;
 	line-height: 32px;
-	letter-spacing: 0.0055em;
+	letter-spacing: 0.0034rem;
 	margin-bottom: 12px;
 `;
 
@@ -256,7 +256,7 @@ const HighlightInfo = styled.div`
 	font-weight: 500;
 	font-size: 18px;
 	line-height: 26px;
-	letter-spacing: 0.0055em;
+	letter-spacing: 0.0034rem;
 	@media screen and (max-width: 768px) {
 		font-size: 16px;
 		line-height: 24px;

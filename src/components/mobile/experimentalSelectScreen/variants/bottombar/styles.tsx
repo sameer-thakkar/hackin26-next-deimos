@@ -22,20 +22,20 @@ export const StyledBottomBar = styled.div<{
 	$showCard?: boolean;
 }>`
 	width: 100%;
-	border-radius: 0.1rem;
+	border-radius: 0.0625rem;
 	background-color: ${colors.WHITE};
-	box-shadow: 0 -0.2rem 0.6rem rgba(0, 0, 0, 0.08);
+	box-shadow: 0 -0.125rem 0.375rem rgba(0, 0, 0, 0.08);
 	position: fixed;
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	padding: ${({ $isExperimentalCard }) =>
-		$isExperimentalCard ? '1.4rem 1.6rem' : '1.4rem 2.4rem'};
+		$isExperimentalCard ? '0.875rem 1rem' : '0.875rem 1.5rem'};
 	align-items: center;
 	display: ${({ $hideSelectionDetails }) =>
 		!$hideSelectionDetails ? 'grid' : ''};
-	grid-column-gap: 1.6rem;
+	grid-column-gap: 1rem;
 	grid-template-columns: 1fr 1fr;
 	justify-content: space-between;
 	transform: translateY(${({ $showCard }) => (!$showCard ? '100%' : '0')});
@@ -47,7 +47,7 @@ export const StyledBottomBar = styled.div<{
 	.info {
 		display: flex;
 		flex-direction: column;
-		row-gap: 0.4rem;
+		row-gap: 0.25rem;
 		flex: 1;
 	}
 
@@ -74,8 +74,8 @@ export const ButtonWrapper = styled.div<{
 	$isExperimentalCard?: boolean;
 }>`
 	width: ${({ $hideSelectionDetails }) =>
-		!$hideSelectionDetails ? '16.3rem' : '100%'};
-	height: 4.4rem;
+		!$hideSelectionDetails ? '10.1875rem' : '100%'};
+	height: 2.75rem;
 	${({ $isExperimentalCard }) =>
 		$isExperimentalCard ? 'margin-left: auto;' : ''}
 `;
@@ -85,7 +85,7 @@ export const PriceWrapper = styled.div`
 	align-items: center;
 	justify-content: space-between;
 	width: 100%;
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 	.payable-value,
 	.payable-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

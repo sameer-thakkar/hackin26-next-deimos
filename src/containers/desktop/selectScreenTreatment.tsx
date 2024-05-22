@@ -96,8 +96,8 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const Section = styled.div`
 	display: grid;
-	grid-row-gap: 3.2rem;
-	max-width: 76.3rem;
+	grid-row-gap: 2rem;
+	max-width: 47.6875rem;
 
 	&.hidden-element {
 		display: none;
@@ -110,10 +110,10 @@ const Section = styled.div`
 
 const SelectScreenWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 6rem;
+	grid-row-gap: 3.75rem;
 
 	.instructions-banner {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.page-loader.overlay {
@@ -127,18 +127,18 @@ const TitlePillWrapper = styled.div`
 	align-items: center;
 	grid-template-columns: auto auto;
 	justify-content: left;
-	column-gap: 1.2rem;
+	column-gap: 0.75rem;
 `;
 
 const Pill = styled.div`
-	border-radius: 3.6rem;
+	border-radius: 2.25rem;
 	display: grid;
 	align-items: center;
 	width: max-content;
-	padding: 0.6rem 1rem 0.6rem 0.8rem;
-	grid-template-columns: 1.2rem auto;
+	padding: 0.375rem 0.625rem 0.375rem 0.5rem;
+	grid-template-columns: 0.75rem auto;
 	justify-content: left;
-	column-gap: 0.4rem;
+	column-gap: 0.25rem;
 	background: ${colors.JOY_MUSTARD_LIGHT};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 
@@ -147,8 +147,8 @@ const Pill = styled.div`
 	}
 
 	svg {
-		height: 1.2rem;
-		width: 1.2rem;
+		height: 0.75rem;
+		width: 0.75rem;
 	}
 
 	@keyframes nudge {
@@ -164,19 +164,19 @@ const Pill = styled.div`
 
 const InfoBanner = styled.div`
 	display: grid;
-	grid-template-columns: 2rem auto 1.6rem;
-	margin-bottom: -0.8rem;
-	grid-column-gap: 0.4rem;
+	grid-template-columns: 1.25rem auto 1rem;
+	margin-bottom: -0.5rem;
+	grid-column-gap: 0.25rem;
 	align-items: center;
 	background-color: ${colors.FADED_PALE};
 	color: ${colors.GREY_DS.G2};
-	padding: 1.2rem;
-	padding-right: 1.4rem;
-	border-radius: 0.4rem;
+	padding: 0.75rem;
+	padding-right: 0.875rem;
+	border-radius: 0.25rem;
 
 	svg {
-		height: 2rem;
-		width: 2rem;
+		height: 1.25rem;
+		width: 1.25rem;
 
 		path {
 			stroke: ${colors.JOY_MUSTARD_3};
@@ -185,8 +185,8 @@ const InfoBanner = styled.div`
 
 	svg.close-icon {
 		cursor: pointer;
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 
 		path {
 			stroke: ${colors.GREY_DS.G2};
@@ -204,7 +204,7 @@ const InfoBanner = styled.div`
 
 const SidebarWrapper = styled.div`
 	width: 100%;
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 	background-color: ${colors.BRAND_COLORS.WHITE};
 `;
 
@@ -212,32 +212,32 @@ const PageWrapper = styled.div<{
 	hasBookPageInstructions?: boolean;
 	showPromoBanner?: boolean;
 }>`
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: 0 auto;
 	display: grid;
-	grid-template-columns: 83.6rem 36.4rem;
+	grid-template-columns: 52.25rem 22.75rem;
 
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: ${({ hasBookPageInstructions, showPromoBanner }) =>
 		hasBookPageInstructions || showPromoBanner
-			? '0 auto 3.2rem'
-			: '3.2rem auto'};
+			? '0 auto 2rem'
+			: '2rem auto'};
 `;
 
 const CTAWrapper = styled.div`
 	display: flex;
-	padding-bottom: 2rem;
+	padding-bottom: 1.25rem;
 `;
 
 const Button = styled.button`
 	background-color: ${colors.PURPS};
 	display: flex;
-	padding: 1.2rem 5rem;
-	width: 38.3rem;
+	padding: 0.75rem 3.125rem;
+	width: 23.9375rem;
 	height: fit-content;
 	align-self: center;
 	justify-content: center;
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	cursor: pointer;
 
 	&:disabled {

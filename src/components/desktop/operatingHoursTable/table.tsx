@@ -17,19 +17,19 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTable = styled.table`
 	.oh-dweb-tbody {
-		padding: 2.4rem 3.2rem 3.2rem;
+		padding: 1.5rem 2rem 2rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1.6rem;
+		gap: 1rem;
 		color: ${colors.GREY_DS.G3};
 
 		.oh-dweb-tr {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 			display: flex;
-			gap: 2.4rem;
+			gap: 1.5rem;
 
 			td {
-				width: 22rem;
+				width: 13.75rem;
 			}
 
 			&.active {

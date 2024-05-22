@@ -16,21 +16,21 @@ const FeedPageBanner = styled.div<{
 	dotsPosition?: number;
 }>`
 	position: relative;
-	width: 120rem;
-	height: 50rem;
+	width: 75rem;
+	height: 31.25rem;
 	position: relative;
-	margin: 0.8rem auto 0 auto;
-	border-radius: 1.2rem;
+	margin: 0.5rem auto 0 auto;
+	border-radius: 0.75rem;
 	overflow: hidden;
 
 	img,
 	video {
-		height: 50rem !important;
+		height: 31.25rem !important;
 	}
 
 	.next-button-wrapper,
 	.prev-button-wrapper {
-		top: 25rem;
+		top: 15.625rem;
 	}
 
 	${SlidesWrapper} {

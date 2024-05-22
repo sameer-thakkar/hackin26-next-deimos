@@ -82,10 +82,10 @@ const SvgTourItemContent = styled.div<{
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	height: 10.4em;
-	min-width: 61.2rem;
+	height: 6.5rem;
+	min-width: 38.25rem;
 	background: ${colors.WHITE};
-	padding: 2.4rem 1.6rem 1.6rem;
+	padding: 1.5rem 1rem 1rem;
 
 	.name,
 	.price,
@@ -95,8 +95,8 @@ const SvgTourItemContent = styled.div<{
 	}
 
 	.name {
-		width: 30rem;
-		margin-right: 3.2rem;
+		width: 18.75rem;
+		margin-right: 2rem;
 
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
@@ -105,7 +105,7 @@ const SvgTourItemContent = styled.div<{
 	}
 
 	.price {
-		margin-right: 2rem;
+		margin-right: 1.25rem;
 
 		.tour-card-price-wrapper {
 			padding: 0;
@@ -122,34 +122,34 @@ const SvgTourItemContent = styled.div<{
 			}
 
 			.discount {
-				border-radius: 0.2rem;
+				border-radius: 0.125rem;
 				flex-shrink: 0; // To avoid discount text breaking
 				background: ${colors.SOOTHING_GREEN};
-				padding: 0.2rem 0.4rem;
+				padding: 0.125rem 0.25rem;
 				border: none;
-				margin-top: 0.4rem;
+				margin-top: 0.25rem;
 
 				span {
 					${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 					color: ${colors.GREEN_3};
 					display: block;
-					height: 1.2rem;
+					height: 0.75rem;
 				}
 			}
 		}
 	}
 
 	.seats-left {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
 		}
 
 		svg {
-			width: 1.2rem;
-			height: 1.2rem;
-			margin-right: 0.4rem;
+			width: 0.75rem;
+			height: 0.75rem;
+			margin-right: 0.25rem;
 			display: inline;
 		}
 	}
@@ -163,12 +163,12 @@ const SvgTourItemContent = styled.div<{
 				color: ${colors.PURPS};
 				background: ${colors.WHITE};
 				border: 1px solid ${colors.PURPS};
-				border-radius: 0.4rem;
+				border-radius: 0.25rem;
 				box-shadow: none;
-				height: 4.4rem;
-				padding: 1.1rem 2.3rem 1.3rem;
+				height: 2.75rem;
+				padding: 0.6875rem 1.4375rem 0.8125rem;
 				text-transform: capitalize;
-				min-width: 11.4rem;
+				min-width: 7.125rem;
 
 				span {
 					${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
@@ -176,9 +176,9 @@ const SvgTourItemContent = styled.div<{
 			}
 
 			.tick-svg {
-				width: 1.6rem;
-				height: 1.6rem;
-				margin-right: 0.8rem;
+				width: 1rem;
+				height: 1rem;
+				margin-right: 0.5rem;
 				display: ${({ $isSelected }) =>
 					$isSelected ? 'initial' : 'none'};
 				transform: translateY(-1.5px);
@@ -216,7 +216,7 @@ const SvgTourItemContent = styled.div<{
 		align-items: center;
 
 		.original-price {
-			margin-left: 0.8rem;
+			margin-left: 0.5rem;
 		}
 	}
 
@@ -227,7 +227,7 @@ const SvgTourItemContent = styled.div<{
 	${({ $isArabianGrandPrixProduct }) =>
 		$isArabianGrandPrixProduct &&
 		css`
-			min-width: 52rem;
+			min-width: 32.5rem;
 		`};
 `;
 

@@ -8,7 +8,7 @@ interface Props {
 }
 
 const CoreFab = styled.div`
-	bottom: 9rem;
+	bottom: 5.625rem;
 	display: flex;
 	flex-direction: row;
 	left: 50%;

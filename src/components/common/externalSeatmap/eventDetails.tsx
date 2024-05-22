@@ -57,14 +57,14 @@ export const EventDetails: React.FC<ProductCardProps> = memo(
 EventDetails.displayName = 'Event Details';
 
 const Container = styled.div<{ imageUrl: string }>`
-	border-radius: 0.6rem;
-	padding: 1.6rem;
+	border-radius: 0.375rem;
+	padding: 1rem;
 	width: 300px;
 	background: white;
 	box-shadow: none;
 	position: fixed;
-	right: 0.8rem;
-	margin-top: 2rem;
+	right: 0.5rem;
+	margin-top: 1.25rem;
 	box-sizing: border-box;
 	z-index: 100;
 	background: ${props => `linear-gradient(
@@ -84,7 +84,7 @@ const EditContainer = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-top: 0.6rem;
+	margin-top: 0.375rem;
 `;
 
 const Edit = styled.span`
@@ -104,8 +104,8 @@ const FlexContainer = styled.div`
 	display: flex;
 	width: 100%;
 	align-items: center;
-	gap: 0.6rem;
-	margin-top: 0.6rem;
+	gap: 0.375rem;
+	margin-top: 0.375rem;
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};

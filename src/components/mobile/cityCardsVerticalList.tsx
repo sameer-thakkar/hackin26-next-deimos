@@ -18,21 +18,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const CardListWrapper = styled.div`
-	margin-bottom: 4.8em;
+	margin-bottom: 3rem;
 `;
 
 const SectionHeading = styled.h2`
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
 const CityCardLink = styled.a<{ imageSize: string }>`
 	display: flex;
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	img {
-		border-radius: 0.4em;
+		border-radius: 0.25rem;
 		width: ${({ imageSize }) => imageSize};
 		height: ${({ imageSize }) => imageSize};
 		max-width: fit-content;
@@ -43,7 +43,7 @@ const CityCardLink = styled.a<{ imageSize: string }>`
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		margin-left: 1.2em;
+		margin-left: 0.75rem;
 		font-size: 10px;
 
 		.city-name {
@@ -52,7 +52,7 @@ const CityCardLink = styled.a<{ imageSize: string }>`
 		}
 
 		.country-name {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 			color: ${colors.GREY_DS.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}

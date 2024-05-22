@@ -60,10 +60,10 @@ export const StyledBottomBar = styled.div`
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 1.4rem 1.6rem;
+	padding: 0.875rem 1rem;
 	align-items: center;
 	display: flex;
-	gap: 1.6rem;
+	gap: 1rem;
 	justify-content: space-between;
 
 	&.bottom-bar-show {
@@ -73,7 +73,7 @@ export const StyledBottomBar = styled.div`
 	.info {
 		display: flex;
 		flex-direction: column;
-		row-gap: 0.4rem;
+		row-gap: 0.25rem;
 		flex: 1;
 	}
 	.tour {
@@ -94,8 +94,8 @@ export const StyledBottomBar = styled.div`
 	}
 `;
 const ButtonWrapper = styled.div`
-	width: 16.3rem;
-	height: 4.4rem;
+	width: 10.1875rem;
+	height: 2.75rem;
 `;
 
 const BottomBarElements = ({

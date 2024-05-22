@@ -113,15 +113,15 @@ const SecondaryButton = styled.div<{ isCouponCode?: boolean }>`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 2.5em 9em;
+	padding: 1.5625rem 5.625rem;
 	border: ${({ isCouponCode }) =>
 		isCouponCode ? '1px dashed #545454' : '1px solid #545454'};
-	margin-bottom: 3.3em;
+	margin-bottom: 2.0625rem;
 `;
 
 const PopupInput = styled.div`
-	font-size: 1.4em;
-	margin-bottom: 2em;
+	font-size: 0.875rem;
+	margin-bottom: 1.25rem;
 	border-bottom: 1px solid #9a9a9a;
 `;
 
@@ -131,22 +131,22 @@ const PrimaryButton = styled.div`
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;
-	height: 4.8em;
-	border-radius: 0.4em;
+	height: 3rem;
+	border-radius: 0.25rem;
 	background: ${colors.PURPS};
 `;
 
 const Title = styled.span`
-	font-size: 2.4em;
+	font-size: 1.5rem;
 	color: ${colors.GREY['44']};
 	font-family: ${fonts.GRAPHIK};
 	line-height: 1.3333333333;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	padding-bottom: 0.5em;
+	padding-bottom: 0.3125rem;
 `;
 
 const Text = styled.span`
-	font-size: 1.6em;
+	font-size: 1rem;
 	font-family: ${fonts.AVENIR};
 	color: ${colors.WHITE};
 	line-height: 1;
@@ -154,21 +154,21 @@ const Text = styled.span`
 `;
 
 const CloseModal = styled.div<{ fullWidth?: boolean }>`
-	width: ${({ fullWidth }) => (fullWidth ? '4em' : '2em')};
-	height: ${({ fullWidth }) => (fullWidth ? '4em' : '2em')};
+	width: ${({ fullWidth }) => (fullWidth ? '2.5rem' : '1.25rem')};
+	height: ${({ fullWidth }) => (fullWidth ? '2.5rem' : '1.25rem')};
 	position: absolute;
-	right: ${({ fullWidth }) => (fullWidth ? '2.65em' : '1.65em')};
-	top: ${({ fullWidth }) => (fullWidth ? '2.65em' : '1.65em')};
+	right: ${({ fullWidth }) => (fullWidth ? '1.6563rem' : '1.0313rem')};
+	top: ${({ fullWidth }) => (fullWidth ? '1.6563rem' : '1.0313rem')};
 	cursor: pointer;
 `;
 
 const TermsAndCondition = styled.span`
-	font-size: 1.2em;
+	font-size: 0.75rem;
 	font-family: ${fonts.AVENIR};
 	color: ${colors.GREY['88']};
 	line-height: 1.25;
 	font-weight: normal;
-	margin-top: 0.6666666667em;
+	margin-top: 0.4167rem;
 `;
 
 const TimerContainer = styled.div<{ fullWidth?: boolean }>`
@@ -177,7 +177,7 @@ const TimerContainer = styled.div<{ fullWidth?: boolean }>`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	font-size: ${({ fullWidth }) => (fullWidth ? '1.7em' : '1em')};
+	font-size: ${({ fullWidth }) => (fullWidth ? '1.0625rem' : '0.625rem')};
 `;
 
 const TimerDesktopModalContainerWrapper = styled.div`
@@ -186,8 +186,8 @@ const TimerDesktopModalContainerWrapper = styled.div`
 		.timer-desktop-modal-content {
 			min-width: auto;
 			min-height: auto;
-			width: 80em;
-			height: 50em;
+			width: 50rem;
+			height: 31.25rem;
 			&.full-width-banner {
 				width: 97%;
 				height: 97%;
@@ -196,8 +196,8 @@ const TimerDesktopModalContainerWrapper = styled.div`
 				svg {
 					stroke: @charcoal;
 					stroke-width: 0;
-					height: 1.6em;
-					width: 1.6em;
+					height: 1rem;
+					width: 1rem;
 				}
 			}
 
@@ -206,8 +206,8 @@ const TimerDesktopModalContainerWrapper = styled.div`
 				font-weight: 400;
 				line-height: 1.625;
 				color: @gray-44;
-				margin-bottom: 2em;
-				font-size: 1.6em;
+				margin-bottom: 1.25rem;
+				font-size: 1rem;
 			}
 
 			.time-counter {
@@ -215,18 +215,18 @@ const TimerDesktopModalContainerWrapper = styled.div`
 				align-items: center;
 				justify-content: center;
 				align-content: center;
-				margin-top: 2.4em;
+				margin-top: 1.5rem;
 				&.with-days {
 					.item {
 						.box {
 							span {
-								font-size: 3.2em;
+								font-size: 2rem;
 								line-height: 1;
 							}
 						}
 						.desc {
 							span {
-								font-size: 1.2em;
+								font-size: 0.75rem;
 								line-height: 1;
 							}
 						}
@@ -240,7 +240,7 @@ const TimerDesktopModalContainerWrapper = styled.div`
 						text-align: center;
 						color: ${COLORS.BRAND_COLORS.WHITE};
 						span {
-							font-size: 3.8em;
+							font-size: 2.375rem;
 							line-height: 1;
 						}
 					}
@@ -251,9 +251,9 @@ const TimerDesktopModalContainerWrapper = styled.div`
 						display: flex;
 						align-items: center;
 						justify-content: center;
-						margin-top: 0.2em;
+						margin-top: 0.125rem;
 						span {
-							font-size: 1.2em;
+							font-size: 0.75rem;
 							line-height: 1;
 						}
 					}
@@ -264,11 +264,11 @@ const TimerDesktopModalContainerWrapper = styled.div`
 					text-align: center;
 					color: ${COLORS.BRAND_COLORS.WHITE};
 					flex-direction: column;
-					margin: 0 0.8em;
+					margin: 0 0.5rem;
 					span {
-						font-size: 3.8em;
+						font-size: 2.375rem;
 						line-height: 1;
-						margin-top: -0.6em;
+						margin-top: -0.375rem;
 					}
 				}
 			}

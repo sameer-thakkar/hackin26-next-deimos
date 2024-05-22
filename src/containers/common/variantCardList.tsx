@@ -37,18 +37,18 @@ export const StyledWrapper = styled.div`
 	.next-button,
 	.prev-button {
 		svg {
-			height: 4rem;
-			width: 4rem;
+			height: 2.5rem;
+			width: 2.5rem;
 			fill: none;
 		}
 	}
-	max-width: 76.3rem;
+	max-width: 47.6875rem;
 
 	@media (max-width: 768px) {
 		max-width: unset;
 		${CardSlider} {
-			padding: 0 2.4rem;
-			grid-auto-columns: 24.8rem;
+			padding: 0 1.5rem;
+			grid-auto-columns: 15.5rem;
 		}
 	}
 `;
@@ -73,7 +73,7 @@ const VariantCardList = ({
 	selectedVariantId,
 	preventScroll,
 	showVariantCardForSingleVariant = false,
-	gap = '1.2rem',
+	gap = '0.75rem',
 	isInGuidedTourPopup = false,
 	fetchInventory = true,
 	variantName,

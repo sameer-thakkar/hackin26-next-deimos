@@ -12,20 +12,20 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Wrapper = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 	background: ${colors.FADED_GREEN};
-	padding: 0.6rem 2.4rem;
+	padding: 0.375rem 1.5rem;
 	color: ${colors.GREEN_3};
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	box-shadow: 0 -2px 12px rgba(84, 84, 84, 0.1);
 	position: relative;
 	z-index: 1;
 	opacity: 0;
-	height: 3.2rem;
+	height: 2rem;
 
-	.emoji {
+	NaNremoji {
 		line-height: 1.2;
-		margin-bottom: 0.1rem;
+		margin-bottom: 0.0625rem;
 	}
 
 	&.loaded {

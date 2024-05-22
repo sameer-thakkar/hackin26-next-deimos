@@ -128,22 +128,22 @@ const HeaderWrapperStyled = styled.header<{
 			: `1px solid ${colors.GREY_DS.G6}`};
 
 	.header {
-		min-width: 100rem;
-		max-width: 120rem;
+		min-width: 62.5rem;
+		max-width: 75rem;
 		margin: 0 auto;
 		justify-content: space-between;
-		padding-top: 1.6rem;
+		padding-top: 1rem;
 
 		.header-first-row {
 			display: flex;
-			height: 4.8rem;
+			height: 3rem;
 			flex: 1;
 			align-items: center;
 			justify-content: space-between;
-			margin-bottom: 1.6rem;
+			margin-bottom: 1rem;
 
 			.logo-wrapper {
-				margin-right: 1.6rem;
+				margin-right: 1rem;
 				display: flex;
 				justify-content: center;
 				flex-direction: column;
@@ -165,8 +165,8 @@ const HeaderWrapperStyled = styled.header<{
 			}
 
 			.sign-out-link {
-				line-height: 4rem;
-				margin-left: 4rem;
+				line-height: 2.5rem;
+				margin-left: 2.5rem;
 
 				&:hover {
 					color: ${colors.PURPS};
@@ -174,7 +174,7 @@ const HeaderWrapperStyled = styled.header<{
 			}
 
 			.core-loading-dots {
-				margin: 0 1.2rem;
+				margin: 0 0.75rem;
 				width: auto;
 			}
 		}
@@ -185,7 +185,7 @@ const HeaderWrapperStyled = styled.header<{
 		}
 
 		.left {
-			max-width: calc(100% - 16rem);
+			max-width: calc(100% - 10rem);
 			position: relative;
 
 			&:after {
@@ -208,11 +208,11 @@ const HeaderWrapperStyled = styled.header<{
 			&.scrollable {
 				&:after {
 					opacity: 1;
-					width: 18rem;
+					width: 11.25rem;
 				}
 
 				.left-scroll-container > .header-element-wrapper:last-of-type {
-					margin-right: 18rem;
+					margin-right: 11.25rem;
 				}
 			}
 		}
@@ -235,7 +235,7 @@ const HeaderWrapperStyled = styled.header<{
 			&:after {
 				position: absolute;
 				top: 0;
-				right: -12rem;
+				right: -7.5rem;
 				content: '';
 				width: 0;
 				height: 100%;
@@ -251,7 +251,7 @@ const HeaderWrapperStyled = styled.header<{
 
 			&.scrolled {
 				&:after {
-					width: 12rem;
+					width: 7.5rem;
 					opacity: 1;
 				}
 			}
@@ -267,14 +267,14 @@ const HeaderWrapperStyled = styled.header<{
 			display: flex;
 			justify-content: space-between;
 			align-items: start;
-			height: 4.8rem;
+			height: 3rem;
 			transition: all 0.3s linear 0s;
 			animation: ${OverflowAnimation} 0.3s 1;
-			margin-bottom: 0.1rem;
+			margin-bottom: 0.0625rem;
 
 			.categories-dropdown-header {
 				.categories-dropdown-small-text {
-					font-size: 1.2rem;
+					font-size: 0.75rem;
 				}
 
 				.categories-dropdown-large-text {
@@ -283,9 +283,9 @@ const HeaderWrapperStyled = styled.header<{
 					font-size: 10px;
 
 					svg {
-						width: 1.6rem;
-						height: 1.6rem;
-						margin-right: 0.8rem;
+						width: 1rem;
+						height: 1rem;
+						margin-right: 0.5rem;
 						transform: translateY(1.5px);
 					}
 				}
@@ -355,9 +355,9 @@ const HeaderWrapperStyled = styled.header<{
 		.header-element-wrapper {
 			position: relative;
 			font-size: 10px;
-			margin-right: 3rem;
+			margin-right: 1.875rem;
 			cursor: pointer !important;
-			padding: 1.2rem 0;
+			padding: 0.75rem 0;
 
 			&:hover {
 				span.header-element-text {
@@ -390,17 +390,17 @@ const HeaderWrapperStyled = styled.header<{
 
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 	cursor: pointer;
-	padding: 0.9rem 1.2rem 1.1rem;
+	padding: 0.5625rem 0.75rem 0.6875rem;
 	position: relative;
 	align-items: center;
 	justify-content: center;
 	user-select: none;
 
 	.descriptionIcon {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.elementText {
@@ -410,7 +410,7 @@ const HeaderElementSection = styled.div`
 			$whiteText,
 		}) => ($whiteText ? colors.WHITE : colors.GREY['44'])};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 		background-color: ${colors.TRANSPARENT};
 	}
 
@@ -424,7 +424,7 @@ const HeaderElementSection = styled.div`
 			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
 			$whiteText,
 		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 	}
 
 	&.selected {
@@ -432,8 +432,8 @@ const HeaderElementSection = styled.div`
 	}
 
 	.helpIcon {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 `;
 
@@ -448,20 +448,20 @@ const GhostViewSection = styled.div`
 	margin: 0;
 	flex: 1;
 	display: flex;
-	height: 4.8rem;
+	height: 3rem;
 `;
 
 const DropdownContainer = styled.div`
 	display: flex;
 	position: absolute;
-	top: 4.8rem;
+	top: 3rem;
 	background: ${colors.WHITE};
-	border-radius: 0.4rem;
-	padding: 1.2rem 0;
+	border-radius: 0.25rem;
+	padding: 0.75rem 0;
 	left: 0;
 	width: max-content;
 	z-index: 99999;
-	max-height: 60rem;
+	max-height: 37.5rem;
 	overflow-y: auto;
 	pointer-events: auto;
 
@@ -470,13 +470,13 @@ const DropdownContainer = styled.div`
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
 		border-radius: 8px;
-		top: 6rem;
+		top: 3.75rem;
 		transform: translateX(min(-68%, -400px));
 		max-height: initial;
 	}
 
 	&.fixed-width {
-		width: 14.8rem;
+		width: 9.25rem;
 	}
 
 	&.full-width {
@@ -486,7 +486,7 @@ const DropdownContainer = styled.div`
 	&.app-download-section {
 		display: flex;
 		flex: 1;
-		top: 12rem;
+		top: 7.5rem;
 		height: 0;
 		border: 0;
 		padding: 0;
@@ -496,7 +496,7 @@ const DropdownContainer = styled.div`
 	}
 
 	&.show-app-section {
-		height: 38.6rem;
+		height: 24.125rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 		visibility: visible;
 		overflow: hidden;
@@ -508,8 +508,8 @@ const DropdownContainer = styled.div`
 		}
 
 		&::-webkit-scrollbar {
-			width: 0.2rem;
-			height: 0.2rem;
+			width: 0.125rem;
+			height: 0.125rem;
 		}
 
 		&::-webkit-scrollbar-thumb {
@@ -526,7 +526,7 @@ const AppDownloadSection = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1.2rem 0;
+	padding: 0.75rem 0;
 
 	&:hover {
 		.elementText {
@@ -539,15 +539,15 @@ const AppDownloadSection = styled.div`
 	}
 
 	.app-icon {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 		cursor: pointer;
 	}
 
 	.elementText {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 		cursor: pointer;
 		white-space: nowrap;
 		overflow: hidden;

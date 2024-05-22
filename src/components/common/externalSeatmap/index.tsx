@@ -75,15 +75,15 @@ export const ExternalIframeWrapper: FC<ExternalIframeWrapperProps> = ({
 
 const LoadingModal = styled.div<{ $isMobile: boolean }>`
 	background: ${colors.WHITE};
-	border-radius: 1.2rem;
-	height: ${props => (props.$isMobile ? '15rem' : '20rem')};
-	width: ${props => (props.$isMobile ? '15rem' : '20rem')};
+	border-radius: 0.75rem;
+	height: ${props => (props.$isMobile ? '9.375rem' : '12.5rem')};
+	width: ${props => (props.$isMobile ? '9.375rem' : '12.5rem')};
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	flex-direction: column;
-	gap: 1.6rem;
-	padding: 1.6rem;
+	gap: 1rem;
+	padding: 1rem;
 	text-align: center;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
 `;

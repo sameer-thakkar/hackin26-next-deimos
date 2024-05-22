@@ -12,9 +12,9 @@ export const StyledHighlightMwebCard = styled.div`
 	background-color: ${colors.WHITE};
 	position: relative;
 	overflow: hidden;
-	min-width: 27rem;
-	height: 30rem;
-	margin-inline: 0.8rem;
+	min-width: 16.875rem;
+	height: 18.75rem;
+	margin-inline: 0.5rem;
 	transition: height 0.3s ease-out;
 
 	.description-container {
@@ -27,7 +27,7 @@ export const StyledHighlightMwebCard = styled.div`
 	.card-body {
 		position: relative;
 		overflow: hidden;
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 		clip-path: view-box;
 		height: 100%;
 		width: 100%;
@@ -86,11 +86,11 @@ export const StyledHighlightMwebCard = styled.div`
 		}
 
 		.card-content {
-			padding: 2rem 1.6rem 1.6rem;
+			padding: 1.25rem 1rem 1rem;
 			display: flex;
 			flex-direction: column;
 			z-index: 3;
-			padding: 1.6rem;
+			padding: 1rem;
 			justify-content: flex-end;
 
 			.card-content-heading {
@@ -99,7 +99,7 @@ export const StyledHighlightMwebCard = styled.div`
 			}
 			.description-container {
 				.description {
-					margin-top: 0.4rem;
+					margin-top: 0.25rem;
 				}
 				.description * {
 					color: ${colors.GREY_DS.G6};
@@ -109,11 +109,11 @@ export const StyledHighlightMwebCard = styled.div`
 		}
 	}
 	&.on-screen {
-		height: 35rem;
+		height: 21.875rem;
 
 		.description-container {
 			opacity: 1;
-			max-height: 20rem;
+			max-height: 12.5rem;
 		}
 		.card-image-container {
 			&::before {
@@ -130,7 +130,7 @@ export const StyledHighlightMwebCard = styled.div`
 		left: 0;
 		right: 0;
 		bottom: 0rem;
-		padding: 3rem 1.6rem 1.6rem;
+		padding: 1.875rem 1rem 1rem;
 		width: 100%;
 		background-image: linear-gradient(
 			${colors.TRANSPARENT} 0%,
@@ -138,9 +138,9 @@ export const StyledHighlightMwebCard = styled.div`
 		);
 		.content-fade {
 			position: absolute;
-			top: -7.8rem;
+			top: -4.875rem;
 			left: 0;
-			height: 8rem;
+			height: 5rem;
 			width: 100%;
 		}
 		.see-more-btn {
@@ -150,7 +150,7 @@ export const StyledHighlightMwebCard = styled.div`
 			cursor: pointer;
 			align-items: center;
 			svg {
-				margin: 0.2rem 0 0 0.4rem;
+				margin: 0.125rem 0 0 0.25rem;
 			}
 		}
 	}
@@ -161,7 +161,7 @@ export const DrawerWrapper = styled.div`
 	flex-direction: column;
 
 	.popup-header {
-		padding: 2.4rem 2.4rem 1.2rem 2.4rem;
+		padding: 1.5rem 1.5rem 0.75rem 1.5rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
@@ -174,12 +174,12 @@ export const DrawerWrapper = styled.div`
 	}
 
 	.popup-body {
-		padding: 0 2.4rem 3.2rem;
+		padding: 0 1.5rem 2rem;
 		max-height: 80vh;
 		overflow-y: auto;
 
 		p * {
-			font-size: 1.5rem !important;
+			font-size: 0.9375rem !important;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 			color: ${colors.GREY_DS.G2};
 		}

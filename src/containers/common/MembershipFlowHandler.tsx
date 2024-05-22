@@ -73,7 +73,7 @@ const MembershipActivationNudgeWrapper = styled.div<{
 	overflow: hidden;
 	animation: ${fadeOut} 500ms cubic-bezier(0.5, 0, 0.5, 1) 350ms both;
 	margin-bottom: ${({ isMarginRequired }) =>
-		isMarginRequired ? '2.4rem' : 0};
+		isMarginRequired ? '1.5rem' : 0};
 `;
 
 interface IMembershipNudges {

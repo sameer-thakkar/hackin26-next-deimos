@@ -9,7 +9,7 @@ export const TicketContainer = styled.div`
 	.grid-container {
 		display: grid;
 		justify-items: start;
-		gap: 1.6rem;
+		gap: 1rem;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 
 		.text-ticket {
@@ -19,11 +19,11 @@ export const TicketContainer = styled.div`
 
 		.ticket-name {
 			font-family: halyard-text;
-			font-size: 0.8rem;
-			line-height: 0.8rem;
+			font-size: 0.5rem;
+			line-height: 0.5rem;
 			color: ${colors.GREY_DS.G2};
 			font-weight: 400;
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 			letter-spacing: 0px;
 			text-transform: uppercase;
 			display: flex;
@@ -38,7 +38,7 @@ export const TicketContainer = styled.div`
 
 			.text-ticket {
 				word-wrap: break-word;
-				max-width: 13rem;
+				max-width: 8.125rem;
 			}
 
 			.ticket-name {
@@ -66,7 +66,7 @@ export const TicketContainer = styled.div`
 		}
 
 		.disney-font-size {
-			font-size: 0.9rem;
+			font-size: 0.5625rem;
 		}
 	}
 
@@ -75,16 +75,16 @@ export const TicketContainer = styled.div`
 	}
 
 	.dummy-blur {
-		-webkit-filter: blur(0.3rem);
-		-moz-filter: blur(0.3rem);
-		-o-filter: blur(0.3rem);
-		-ms-filter: blur(0.3rem);
-		filter: blur(0.3rem);
+		-webkit-filter: blur(0.1875rem);
+		-moz-filter: blur(0.1875rem);
+		-o-filter: blur(0.1875rem);
+		-ms-filter: blur(0.1875rem);
+		filter: blur(0.1875rem);
 	}
 
 	.grid-container.external {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.6rem;
+		gap: 1rem;
 
 		.button-container {
 			display: flex;
@@ -93,12 +93,12 @@ export const TicketContainer = styled.div`
 			align-items: center;
 
 			button {
-				min-height: 4.4rem;
-				width: 26.6rem;
-				border-radius: 0.8rem;
+				min-height: 2.75rem;
+				width: 16.625rem;
+				border-radius: 0.5rem;
 				background: ${colors.PURPS};
-				gap: 0.8rem;
-				padding: 1.1rem 1.6rem 1.3rem 1.6rem;
+				gap: 0.5rem;
+				padding: 0.6875rem 1rem 0.8125rem 1rem;
 				color: ${colors.WHITE};
 				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 			}
@@ -116,13 +116,13 @@ export const TicketContainer = styled.div`
 	}
 
 	.multi-ticket-margin {
-		margin-top: 3.2rem;
+		margin-top: 2rem;
 	}
 
 	.qr-container {
 		img {
-			height: 11rem;
-			width: 11rem;
+			height: 6.875rem;
+			width: 6.875rem;
 			margin: auto;
 		}
 	}
@@ -130,7 +130,7 @@ export const TicketContainer = styled.div`
 	.bar-img-container {
 		img {
 			height: auto;
-			width: 17.2rem;
+			width: 10.75rem;
 		}
 	}
 
@@ -158,8 +158,8 @@ export const TicketContainer = styled.div`
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 					}
 					img {
-						height: 20rem;
-						width: 20rem;
+						height: 12.5rem;
+						width: 12.5rem;
 					}
 				}
 
@@ -172,24 +172,24 @@ export const TicketContainer = styled.div`
 		.grid-container,
 		.grid-container.barcode,
 		.grid-container.external {
-			gap: 3.2rem;
+			gap: 2rem;
 			grid-template-columns: repeat(1, minmax(0, 1fr));
 		}
 
 		.grid-container.qrcode {
-			gap: 0.4rem;
+			gap: 0.25rem;
 		}
 
 		.grid-container.external {
-			gap: 1.6rem;
+			gap: 1rem;
 		}
 
 		.grid-container.external {
 			.button-container {
 				button {
-					width: 32.7rem;
+					width: 20.4375rem;
 					height: auto;
-					padding: 1.1rem 1.6rem 1.3rem 1.6rem;
+					padding: 0.6875rem 1rem 0.8125rem 1rem;
 				}
 			}
 		}
@@ -197,7 +197,7 @@ export const TicketContainer = styled.div`
 		.bar-img-container {
 			img {
 				height: auto;
-				width: 32.7rem;
+				width: 20.4375rem;
 			}
 		}
 	}

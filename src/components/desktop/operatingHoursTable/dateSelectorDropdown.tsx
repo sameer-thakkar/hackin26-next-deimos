@@ -21,9 +21,9 @@ const StyledDropdownContainer = styled.div`
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1.2rem;
+		gap: 0.75rem;
 		border-radius: 4px;
-		padding: 0.6rem 0.8rem;
+		padding: 0.375rem 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${colors.GREY_DS.G2};
 		&:hover,
@@ -40,19 +40,19 @@ const StyledDropdownContainer = styled.div`
 		position: absolute;
 		top: calc(100% + 4px);
 		right: 0;
-		width: 19.2rem;
+		width: 12rem;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		background-color: ${colors.WHITE};
 		border-radius: 4px;
-		max-height: 20rem;
+		max-height: 12.5rem;
 		overflow-y: scroll;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
 		li.dropdown-item {
 			color: ${colors.GREY_DS.G2};
-			padding: 1.2rem;
+			padding: 0.75rem;
 			cursor: pointer;
 			&:hover {
 				background-color: ${colors.GREY_DS.G8};

@@ -18,18 +18,18 @@ import sliceHandler from './slices/sliceHandler';
 export const LongformWrapper = styled.div`
 	font-size: 10px;
 	display: grid;
-	grid-row-gap: 2.4rem;
-	padding-top: 7.2rem;
+	grid-row-gap: 1.5rem;
+	padding-top: 4.5rem;
 
 	& > .accordion_row:last-child,
 	& > .accordion:last-child,
 	& > .faq_row:last-child {
-		padding-bottom: 2.4rem;
-		border-bottom: 0.1rem solid ${colors.GREY.E2};
+		padding-bottom: 1.5rem;
+		border-bottom: 0.0625rem solid ${colors.GREY.E2};
 	}
 
 	@media (max-width: 768px) {
-		padding: 0 2.4rem 4.8rem;
+		padding: 0 1.5rem 3rem;
 	}
 `;
 

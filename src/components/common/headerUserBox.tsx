@@ -73,14 +73,14 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 	}
 	.user-popup {
 		position: absolute;
-		width: 30em;
+		width: 18.75rem;
 		transform: scaleY(0);
 		transform-origin: top;
-		top: 6em;
+		top: 3.75rem;
 		right: 0;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		transition: all 0.2s ease-in-out 0s;
 		max-height: 0;
 		overflow: hidden;
@@ -91,28 +91,28 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 
 		&.hovered {
 			z-index: 9999;
-			top: 6rem;
-			max-height: 60em;
+			top: 3.75rem;
+			max-height: 37.5rem;
 			transform: scaleY(1);
 			opacity: 1;
 			pointer-events: auto;
 		}
 
 		.divider {
-			margin: 0 2em;
+			margin: 0 1.25rem;
 			border: 0;
 			border-bottom: 1px ${colors.GREY.E7} solid;
 		}
 
 		.user-details-wrapper {
-			margin: 2em;
+			margin: 1.25rem;
 			${({ isMembershipUser }) =>
-				isMembershipUser && 'margin-bottom: 1.6em;'};
+				isMembershipUser && 'margin-bottom: 1rem;'};
 			display: flex;
 
 			.user-image {
-				width: 5em;
-				height: 5em;
+				width: 3.125rem;
+				height: 3.125rem;
 				flex-shrink: 0;
 				overflow: hidden;
 				border-radius: 50%;
@@ -137,11 +137,11 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 				display: flex;
 				flex-direction: column;
 				flex: 1;
-				margin-left: 1.2em;
+				margin-left: 0.75rem;
 
 				.user-name {
 					width: 100%;
-					margin-bottom: 0.6em;
+					margin-bottom: 0.375rem;
 					span {
 						font-weight: 500;
 					}
@@ -166,10 +166,10 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 		}
 
 		.account-items {
-			margin: 1em 2em;
+			margin: 0.625rem 1.25rem;
 
 			.account-item {
-				padding: 1em 0;
+				padding: 0.625rem 0;
 				cursor: pointer;
 				display: flex;
 				align-items: center;
@@ -187,7 +187,7 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 					text-align: left;
 
 					span {
-						font-size: 1.4rem;
+						font-size: 0.875rem;
 					}
 				}
 
@@ -204,7 +204,7 @@ const HeaderUserBoxWrapper = styled.div<{ isMembershipUser?: boolean }>`
 						color: ${colors.PURPS};
 
 						span {
-							font-size: 1.4em;
+							font-size: 0.875rem;
 							font-weight: 500;
 						}
 					}

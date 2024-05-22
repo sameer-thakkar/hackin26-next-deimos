@@ -11,7 +11,7 @@ const StyledHorizontalTabsContainer = styled.div`
 	flex-direction: row;
 	align-items: center;
 	justify-items: flex-start;
-	gap: 1rem;
+	gap: 0.625rem;
 	width: max-content;
 `;
 
@@ -20,7 +20,7 @@ export const StyledTab = styled.span`
 	justify-content: center;
 	align-items: center;
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	background: ${colors.WHITE};
 	cursor: pointer;
 	&.selected,
@@ -32,7 +32,7 @@ export const StyledTab = styled.span`
 		}
 	}
 	.btn-text {
-		padding: 0.7rem 1.1rem;
+		padding: 0.4375rem 0.6875rem;
 		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		white-space: nowrap;

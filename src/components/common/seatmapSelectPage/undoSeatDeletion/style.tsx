@@ -7,19 +7,19 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const UndoWrapper = styled.div<{ isOnSeatmap?: boolean }>`
 	margin: auto auto 0;
-	margin-bottom: ${({ isOnSeatmap }) => (isOnSeatmap ? 0 : '1.6rem')};
+	margin-bottom: ${({ isOnSeatmap }) => (isOnSeatmap ? 0 : '1rem')};
 	display: flex;
 	justify-content: space-between;
 	position: absolute;
-	bottom: ${({ isOnSeatmap }) => (isOnSeatmap ? '8rem' : 0)};
-	width: calc(100% - 4.8rem);
-	transform: ${({ isOnSeatmap }) => !isOnSeatmap && 'translateX(2.4rem)'};
-	left: ${({ isOnSeatmap }) => (isOnSeatmap ? '2.4rem' : 0)};
-	padding: 1.2rem;
-	border-radius: 0.4rem;
+	bottom: ${({ isOnSeatmap }) => (isOnSeatmap ? '5rem' : 0)};
+	width: calc(100% - 3rem);
+	transform: ${({ isOnSeatmap }) => !isOnSeatmap && 'translateX(1.5rem)'};
+	left: ${({ isOnSeatmap }) => (isOnSeatmap ? '1.5rem' : 0)};
+	padding: 0.75rem;
+	border-radius: 0.25rem;
 	background-color: ${COLORS.GRAY.G2};
-	box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.1),
-		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
+		0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 	z-index: 200;
 	.undo-message {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -27,7 +27,7 @@ export const UndoWrapper = styled.div<{ isOnSeatmap?: boolean }>`
 	}
 	.undo-cta {
 		display: flex;
-		gap: 0.4rem;
+		gap: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 		color: #fff;
 		cursor: pointer;

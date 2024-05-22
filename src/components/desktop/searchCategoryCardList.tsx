@@ -16,7 +16,7 @@ type Props = {
 
 const CollectionWrapper = styled.div`
 	margin: auto;
-	max-width: 120em;
+	max-width: 75rem;
 	width: 100%;
 `;
 

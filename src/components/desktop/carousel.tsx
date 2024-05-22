@@ -11,7 +11,7 @@ const CoreCarouselWrapper = styled.div`
 	height: 100%;
 	background-color: rgba(0, 0, 0, 1);
 
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 `;
 
 const SlideWrapper = styled.div<{ isVisible?: boolean }>`
@@ -26,7 +26,7 @@ const SlideWrapper = styled.div<{ isVisible?: boolean }>`
 	overflow: hidden;
 	background: ${colors.GREY.LIGHTEST};
 	opacity: ${props => ((props as any).isVisible ? 1 : 0)};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	transition: opacity 1s ease !important;
 
 	.core-carousel-image {
@@ -39,16 +39,16 @@ const SlideWrapper = styled.div<{ isVisible?: boolean }>`
 const Indicator = styled.div`
 	position: absolute;
 	width: 100%;
-	bottom: 1.6em;
+	bottom: 1rem;
 	z-index: 2;
 	text-align: center;
 `;
 
 const Dot = styled.div<{ isActive?: boolean }>`
 	display: inline-block;
-	margin: 0.5em;
-	width: 1em;
-	height: 1em;
+	margin: 0.3125rem;
+	width: 0.625rem;
+	height: 0.625rem;
 	background: ${props =>
 		(props as any).isActive ? colors.WHITE : colors.WHITE_DOT3};
 	cursor: pointer;
@@ -57,10 +57,10 @@ const Dot = styled.div<{ isActive?: boolean }>`
 `;
 
 const modalCarouselArrow = css`
-	width: 3em;
-	height: 3em;
+	width: 1.875rem;
+	height: 1.875rem;
 	background-color: ${colors.WHITE};
-	top: 20em;
+	top: 12.5rem;
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 `;
 
@@ -76,9 +76,9 @@ export const ArrowButton = styled.button<{
 	position: absolute;
 	top: ${props => props.posY || '50%'};
 	transform: translateY(${props => (props.posY ? `-${props.posY}` : '-50%')});
-	width: ${props => props.size || '4em'};
-	height: ${props => props.size || '4em'};
-	border-radius: 3em;
+	width: ${props => props.size || '2.5rem'};
+	height: ${props => props.size || '2.5rem'};
+	border-radius: 1.875rem;
 	cursor: pointer;
 	display: flex;
 	justify-content: center;

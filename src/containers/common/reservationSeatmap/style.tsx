@@ -66,7 +66,7 @@ export const SeatmapContainer = styled.div<{
 		transform: ${({ $highlighterPosition }) =>
 			`translate(${$highlighterPosition?.x}px, ${$highlighterPosition?.y}px)`};
 		border-radius: 100%;
-		border: 0.1206rem solid ${({ $sectionColor }) => $sectionColor};
+		border: 0.0754rem solid ${({ $sectionColor }) => $sectionColor};
 		opacity: 0;
 		z-index: 5;
 	}
@@ -74,7 +74,7 @@ export const SeatmapContainer = styled.div<{
 		background: ${({ $sectionColor }) => `${$sectionColor}30`};
 		animation: highlighterFadeIn 300ms cubic-bezier(0.6, 0, 0.4, 1) 600ms
 			forwards;
-		box-shadow: 0 0 100rem 100rem ${COLORS.GRAY.G7}40;
+		box-shadow: 0 0 62.5rem 62.5rem ${COLORS.GRAY.G7}40;
 	}
 	&::after {
 		z-index: 10;
@@ -129,11 +129,11 @@ export const ZoomControlPanel = styled.div<{
 	}
 	display: flex;
 	flex-direction: column;
-	gap: 1.6rem;
+	gap: 1rem;
 	align-items: flex-end;
 	position: absolute;
-	right: 1.4rem;
-	top: 1.4rem;
+	right: 0.875rem;
+	top: 0.875rem;
 	z-index: 10;
 	transition: transform 800ms cubic-bezier(0.7, 0, 0.3, 1);
 	transform: ${({ $toggleMinimap, $showMinimap }) =>
@@ -143,11 +143,11 @@ export const ZoomControlPanel = styled.div<{
 			(!$showMinimap || !$toggleMinimap) && `translateY(-144px);`};
 	}
 	& > * {
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		background: ${COLORS.BRAND_COLORS.WHITE};
-		box-shadow: 0 0.4rem 0.8rem 0 rgba(0, 0, 0, 0.12),
-			0 -0.1rem 0.2rem 0 rgba(0, 0, 0, 0.08);
-		width: 3.6rem;
+		box-shadow: 0 0.25rem 0.5rem 0 rgba(0, 0, 0, 0.12),
+			0 -0.0625rem 0.125rem 0 rgba(0, 0, 0, 0.08);
+		width: 2.25rem;
 		overflow: hidden;
 	}
 	button {
@@ -157,17 +157,17 @@ export const ZoomControlPanel = styled.div<{
 		align-items: center;
 		background: ${COLORS.BRAND_COLORS.WHITE};
 		svg {
-			width: 2rem;
-			height: 2rem;
+			width: 1.25rem;
+			height: 1.25rem;
 		}
 	}
 	.zoom {
-		height: 7.6rem;
+		height: 4.75rem;
 		display: flex;
 		flex-direction: column;
 	}
 	.reset {
-		height: 3.6rem;
+		height: 2.25rem;
 	}
 	.minimap {
 		opacity: 0;
@@ -178,7 +178,7 @@ export const ZoomControlPanel = styled.div<{
 				: 'minimapFadeOut 800ms cubic-bezier(0.7, 0, 0.3, 1) backwards')};
 	}
 	.rzpp-preview {
-		border-radius: 0.75rem;
+		border-radius: 0.4688rem;
 		border-width: 1.5px !important;
 	}
 	${SeatmapContainer} {

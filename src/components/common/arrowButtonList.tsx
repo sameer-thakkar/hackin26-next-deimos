@@ -9,20 +9,20 @@ const ArrowButtonListWrapper = styled.div<{ $top: string }>`
 	position: relative;
 
 	.arrow-button-list {
-		width: calc(100% + 1.15em);
+		width: calc(100% + 0.7188rem);
 		height: 100%;
 		overflow: hidden;
 		margin: 0;
-		transform: translateX(-1.15em);
+		transform: translateX(-0.7188rem);
 
 		&.flat-arrows {
-			width: 'calc(100% - 10em)';
+			width: 'calc(100% - 6.25rem)';
 		}
 	}
 
 	.prev-button-wrapper,
 	.next-button-wrapper {
-		height: 3.6em;
+		height: 2.25rem;
 		position: absolute;
 		top: ${({ $top }) => $top};
 		bottom: 100%;
@@ -32,18 +32,18 @@ const ArrowButtonListWrapper = styled.div<{ $top: string }>`
 	}
 
 	.prev-button-wrapper {
-		left: -2em;
+		left: -1.25rem;
 	}
 
 	.next-button-wrapper {
-		right: -2em;
+		right: -1.25rem;
 	}
 
 	.adjust-top {
-		top: 13.8rem;
+		top: 8.625rem;
 
 		.arrow-button {
-			margin-top: -2em;
+			margin-top: -1.25rem;
 		}
 	}
 `;
@@ -51,7 +51,7 @@ const ArrowButtonListWrapper = styled.div<{ $top: string }>`
 const ArrowButtonWrapper = styled.div`
 	position: relative;
 	height: 100%;
-	width: 3.6em;
+	width: 2.25rem;
 	z-index: 10;
 `;
 

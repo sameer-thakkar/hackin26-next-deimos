@@ -37,15 +37,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
 export const StyledVariantCardWrapper = styled.div<{ hideBody: boolean }>`
-	padding: 1.6rem;
+	padding: 1rem;
 	position: relative;
 	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	${({ hideBody }) =>
 		hideBody
 			? 'display: flex; flex-direction: column'
 			: 'display: grid; grid-template-rows: subgrid; grid-row-start: span 2'};
-	grid-row-gap: 1.6rem;
+	grid-row-gap: 1rem;
 	align-content: start;
 	&.default-auto-height {
 		grid-template-rows: 1fr auto;
@@ -69,8 +69,8 @@ export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 
 const ButtonWrapper = styled.div`
 	.tick-svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 		path {
 			stroke: ${colors.PURPS};
 		}
@@ -80,22 +80,22 @@ const ButtonWrapper = styled.div`
 const SoldoutText = styled.div`
 	color: ${colors.GREY_DS.G2};
 	text-transform: capitalize;
-	margin-bottom: -0.4rem;
+	margin-bottom: -0.25rem;
 `;
 
 const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	cursor: pointer;
 	display: grid;
 	grid-template-columns: auto auto;
-	grid-column-gap: 0.4rem;
+	grid-column-gap: 0.25rem;
 	align-items: center;
 	justify-content: left;
 	color: ${colors.PEACHY_ORANGE};
-	margin: ${({ $isInTitle }) => $isInTitle && '0.8rem 0 0'};
+	margin: ${({ $isInTitle }) => $isInTitle && '0.5rem 0 0'};
 	text-decoration-line: ${({ $isInTitle }) => $isInTitle && 'underline'};
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 		path {
 			stroke: ${colors.PEACHY_ORANGE};
 		}
@@ -104,19 +104,19 @@ const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 
 export const CardHead = styled.div<{ hideBody: boolean }>`
 	display: grid;
-	grid-row-gap: 1.6rem;
+	grid-row-gap: 1rem;
 	grid-template-rows: auto auto 1fr;
 	flex-grow: ${({ hideBody }) => hideBody && 1};
 `;
 
 const PriceCTAWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 1.6rem;
+	grid-row-gap: 1rem;
 	align-self: end;
 `;
 
 const Body = styled.div`
-	grid-row-gap: 1.6rem;
+	grid-row-gap: 1rem;
 	display: grid;
 	align-items: start;
 	height: max-content;
@@ -435,7 +435,7 @@ const VariantCard = ({
 							aria-label='Select'
 							aria-disabled={!isAvailable}
 							aria-pressed={isAvailable && isSelected}
-							width={isInGuidedTourPopup ? '22rem' : undefined}
+							width={isInGuidedTourPopup ? '13.75rem' : undefined}
 						/>
 					</ButtonWrapper>
 				</PriceCTAWrapper>

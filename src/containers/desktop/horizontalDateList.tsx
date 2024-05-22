@@ -62,15 +62,15 @@ const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 const MoreDatesBlock = styled.div`
 	display: flex;
-	width: 4em;
+	width: 2.5rem;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
 	cursor: pointer;
-	border-radius: 0.6rem;
+	border-radius: 0.375rem;
 	span.more-dates-text {
-		width: 4em;
-		margin-top: 0.6666666667em;
+		width: 2.5rem;
+		margin-top: 0.4167rem;
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
 		text-decoration: underline;

@@ -75,7 +75,7 @@ const MembershipStageProgressBar = dynamic(
 );
 
 const ProfilePageWrapper = styled.div`
-	margin-bottom: 5em;
+	margin-bottom: 3.125rem;
 	background: ${colors.WHITE};
 	overflow: hidden;
 
@@ -104,9 +104,9 @@ const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
 		}
 
 		.profile-picture {
-			width: 6.4rem;
-			height: 6.4rem;
-			border-radius: 6.4rem;
+			width: 4rem;
+			height: 4rem;
+			border-radius: 4rem;
 			overflow: hidden;
 			${({ isMembershipUser }) =>
 				isMembershipUser &&
@@ -137,7 +137,7 @@ const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
 			}
 
 			.user-email {
-				margin-top: 0.4rem;
+				margin-top: 0.25rem;
 
 				span {
 					color: ${colors.GREY_DS.G3};
@@ -148,21 +148,21 @@ const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
 	}
 
 	.logged-out-content {
-		padding: 3.2rem 2.4rem;
+		padding: 2rem 1.5rem;
 		background: ${colors.GREY.FLOATING};
 
 		.banner {
 			display: flex;
 			justify-content: flex-start;
 			align-items: center;
-			margin-bottom: 3.2rem;
+			margin-bottom: 2rem;
 
 			.gift-svg {
-				margin-left: 2.8rem;
+				margin-left: 1.75rem;
 
 				svg {
-					width: 8.6rem;
-					height: 7.4rem;
+					width: 5.375rem;
+					height: 4.625rem;
 				}
 			}
 
@@ -177,22 +177,22 @@ const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
 	}
 
 	.core-loading-dots {
-		margin: 3.2rem auto 0 !important;
+		margin: 2rem auto 0 !important;
 		justify-content: center;
 	}
 `;
 
 const ProfilePageBody = styled.div`
-	padding: 3.2rem 2.4rem 6rem;
+	padding: 2rem 1.5rem 3.75rem;
 
 	.section-header {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 		display: inline-block;
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 	}
 
 	> a {
-		font-size: 1em;
+		font-size: 0.625rem;
 		text-decoration: none;
 		color: ${colors.CHARCOAL};
 	}
@@ -209,7 +209,7 @@ const ProfilePageBody = styled.div`
 
 		.left-side {
 			span {
-				margin: 1.2rem 0;
+				margin: 0.75rem 0;
 				display: inline-block;
 				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -222,17 +222,17 @@ const ProfilePageBody = styled.div`
 			align-items: center;
 
 			span {
-				margin: 1.2rem 0;
+				margin: 0.75rem 0;
 				display: inline-block;
 				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			}
 
 			.down-arrow {
-				width: 1.2rem;
-				height: 1.2rem;
+				width: 0.75rem;
+				height: 0.75rem;
 				flex-shrink: 0;
-				margin-left: 0.4rem;
+				margin-left: 0.25rem;
 			}
 		}
 
@@ -244,7 +244,7 @@ const ProfilePageBody = styled.div`
 			.right-side {
 				a {
 					color: ${colors.CHARCOAL};
-					font-size: 1em;
+					font-size: 0.625rem;
 					cursor: pointer;
 					text-decoration: none;
 				}
@@ -268,17 +268,17 @@ const ProfilePageBody = styled.div`
 			}
 
 			svg {
-				width: 1.25em;
-				height: 1.25em;
+				width: 0.7813rem;
+				height: 0.7813rem;
 				fill: ${colors.PURPS};
-				margin: 0 0.75em;
+				margin: 0 0.4688rem;
 			}
 		}
 	}
 
 	.help-section {
-		padding: 3.2rem 0 2rem;
-		margin: 2rem 0 3.2rem;
+		padding: 2rem 0 1.25rem;
+		margin: 1.25rem 0 2rem;
 		border: 1px ${colors.GREY_DS.G6};
 		border-style: solid none;
 
@@ -291,14 +291,14 @@ const ProfilePageBody = styled.div`
 				cursor: pointer;
 
 				span {
-					font-size: 1.15em;
+					font-size: 0.7188rem;
 				}
 			}
 
 			svg {
-				margin-left: 1em;
-				width: 1.25em;
-				height: 2.25em;
+				margin-left: 0.625rem;
+				width: 0.7813rem;
+				height: 1.4063rem;
 				fill: ${colors.GREY_DS.G3};
 			}
 		}
@@ -313,13 +313,13 @@ const ProfilePageBody = styled.div`
 	}
 
 	.legal-section {
-		padding-bottom: 2rem;
-		margin-bottom: 3.2rem;
+		padding-bottom: 1.25rem;
+		margin-bottom: 2rem;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
 	}
 
 	.bottom-section {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 
 	.sign-out {
@@ -339,11 +339,11 @@ const UserDetailsAndMembershipProgressWrapper = styled.div<{
 			? 'linear-gradient(to top, rgba(228, 86, 255, 0.06), rgba(228, 86, 255, 0))'
 			: 'none'};
 	margin: 0;
-	padding: 3.2rem 2.4rem;
+	padding: 2rem 1.5rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 
 	.membership-stage-progress-bar {
-		margin-top: 2rem;
+		margin-top: 1.25rem;
 	}
 `;
 

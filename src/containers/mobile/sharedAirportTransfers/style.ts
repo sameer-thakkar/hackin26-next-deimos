@@ -6,26 +6,26 @@ export const SelectScreenWrapper = styled.div<{
 	$hasBookPageInstructions: boolean;
 }>`
 	display: flex;
-	row-gap: 2.8rem;
+	row-gap: 1.75rem;
 	flex-direction: column;
 	margin: ${({ $hasBookPageInstructions }) =>
-		$hasBookPageInstructions ? '2.4rem auto 3.2rem' : '2.4rem auto'};
+		$hasBookPageInstructions ? '1.5rem auto 2rem' : '1.5rem auto'};
 
 	.page-loader {
 		z-index: 10;
 		position: fixed;
 	}
 
-	padding: 0 2rem;
+	padding: 0 1.25rem;
 
 	.date-list-wrap {
-		margin: 0 -2rem;
-		padding: 0 2rem;
-		width: calc(100% + 4rem);
+		margin: 0 -1.25rem;
+		padding: 0 1.25rem;
+		width: calc(100% + 2.5rem);
 	}
 
 	.date-list-container {
-		padding: 0 0 1.6rem 0;
+		padding: 0 0 1rem 0;
 
 		.more-dates-button::after {
 			display: none;
@@ -33,11 +33,11 @@ export const SelectScreenWrapper = styled.div<{
 	}
 
 	.time-list {
-		padding-bottom: 2.8rem;
-		margin-top: 0.8rem;
+		padding-bottom: 1.75rem;
+		margin-top: 0.5rem;
 	}
 
-	padding-bottom: 4rem;
+	padding-bottom: 2.5rem;
 
 	& .shared-at-bottom-bar {
 		position: static;
@@ -54,16 +54,16 @@ export const SelectScreenWrapper = styled.div<{
 export const Section = styled.div<{ addBottomMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	row-gap: 2rem;
+	row-gap: 1.25rem;
 
-	${({ addBottomMargin }) => addBottomMargin && '	margin-bottom: 6.2rem;'}
+	${({ addBottomMargin }) => addBottomMargin && '\tmargin-bottom: 3.875rem;'}
 
-	padding-bottom: 2.8rem;
+	padding-bottom: 1.75rem;
 
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
 
 	.date-select-text {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 
 	&.last-section {
@@ -73,8 +73,8 @@ export const Section = styled.div<{ addBottomMargin?: boolean }>`
 	.only-one-ticket-text {
 		display: flex;
 		align-items: center;
-		margin-top: 0.4rem;
-		gap: 0.4rem;
+		margin-top: 0.25rem;
+		gap: 0.25rem;
 	}
 `;
 

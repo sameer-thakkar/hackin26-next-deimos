@@ -12,18 +12,18 @@ const StyledPromoCodeStrip = styled.div<{ isComboSelectScreen?: boolean }>`
 	background-color: ${colors.FADED_GREEN};
 	padding: 16px;
 	border-radius: 12px;
-	margin: 2.67rem 0
+	margin: 1.6687rem 0
 		${({ isComboSelectScreen }) =>
-			isComboSelectScreen ? '3.75rem' : '-2.5rem'};
+			isComboSelectScreen ? '2.3438rem' : '-1.5625rem'};
 	display: grid;
 	grid-template-columns: 1fr 70fr 1fr;
 	justify-content: left;
 	align-items: center;
-	grid-column-gap: 1.08rem;
+	grid-column-gap: 0.675rem;
 
 	.smile-svg {
-		height: 2.23rem;
-		width: 2.23rem;
+		height: 1.3938rem;
+		width: 1.3938rem;
 		path {
 			stroke: ${colors.GREEN_3};
 		}
@@ -36,22 +36,22 @@ const StyledPromoCodeStrip = styled.div<{ isComboSelectScreen?: boolean }>`
 		font-family: ${fonts.HALYARD};
 		font-style: normal;
 		font-weight: 600;
-		font-size: 1.67rem;
-		line-height: 2.23rem;
+		font-size: 1.0437rem;
+		line-height: 1.3938rem;
 		color: ${colors.GREY_DS['G2']};
 	}
 
 	@media (max-width: 768px) {
 		margin: ${({ isComboSelectScreen }) =>
-			isComboSelectScreen ? '1.6rem 2.4rem' : '0 2.4rem -2rem'};
+			isComboSelectScreen ? '1rem 1.5rem' : '0 1.5rem -1.25rem'};
 		width: unset;
 		.promo-notification {
-			font-size: 1.5rem;
-			line-height: 2rem;
+			font-size: 0.9375rem;
+			line-height: 1.25rem;
 		}
 		.smile-svg {
-			height: 2rem;
-			width: 2rem;
+			height: 1.25rem;
+			width: 1.25rem;
 		}
 	}
 `;

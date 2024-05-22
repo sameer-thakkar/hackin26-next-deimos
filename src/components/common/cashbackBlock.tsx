@@ -19,16 +19,16 @@ import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 
 const CashbackInfoSection = styled.div`
 	text-align: left;
-	font-size: 1.2rem;
+	font-size: 0.75rem;
 	color: ${colors.GREY['66']};
 	display: flex;
 	align-items: center;
-	padding: 1.6em;
+	padding: 1rem;
 `;
 
 const TooltipContainer = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
-	font-size: 1.2rem;
+	font-size: 0.75rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -36,7 +36,7 @@ const TooltipContainer = styled.div`
 `;
 
 const LoginInfoContainer = styled.div`
-	margin-bottom: 1.6em;
+	margin-bottom: 1rem;
 `;
 
 // @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message

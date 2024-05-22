@@ -22,7 +22,7 @@ const PaddedLayout = styled.div`
 	${getRemValuesForStyling({ padding: 12 })}
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 export const Discount = ({ isMobile }: { isMobile: boolean }) => {

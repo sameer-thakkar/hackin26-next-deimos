@@ -82,17 +82,17 @@ const CustomFieldsWrapper = styled.div`
 
 const SectionHeading = styled.h2<{ $addBottomMargin?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 1.6rem'};
+	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 1rem'};
 `;
 
 const HeadingBlock = styled.div`
 	display: grid;
-	grid-row-gap: 0.4rem;
-	margin-top: 0.4rem;
+	grid-row-gap: 0.25rem;
+	margin-top: 0.25rem;
 `;
 
 const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
-	margin: ${({ $addBuffer }) => ($addBuffer ? '2.4rem 0' : 0)};
+	margin: ${({ $addBuffer }) => ($addBuffer ? '1.5rem 0' : 0)};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 `;

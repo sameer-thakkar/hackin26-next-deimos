@@ -12,13 +12,13 @@ import RichContent, { TitleTextCombo } from './richContent';
 const Wrapper = styled.div`
 	width: 100%;
 	display: grid;
-	grid-row-gap: 3.2rem;
+	grid-row-gap: 2rem;
 `;
 
 const FlattenedAccordionWrapper = styled.div`
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 `;
 

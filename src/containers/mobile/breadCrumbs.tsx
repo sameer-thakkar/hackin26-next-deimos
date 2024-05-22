@@ -12,10 +12,10 @@ import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
 import { getCitiesMap, getProduct } from 'Utils/stateUtils';
 
 const BreadCrumbWrapper = styled.div`
-	margin: 0.8rem 0;
+	margin: 0.5rem 0;
 
 	.bread-crumb-wrapper {
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 	}
 `;
 

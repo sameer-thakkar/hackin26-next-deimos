@@ -30,7 +30,7 @@ const FooterText = styled.p`
 	font-size: 10px !important;
 	font-weight: 300;
 	line-height: 12px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 `;
 
@@ -65,7 +65,7 @@ const BookingHeading = styled.p`
 	font-size: 12px !important;
 	font-weight: 500;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 	margin-bottom: 4px;
 `;
@@ -75,7 +75,7 @@ const BookingInfo = styled.p`
 	font-size: 12px !important;
 	font-weight: 300;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 	margin-bottom: 2px;
 `;
@@ -85,7 +85,7 @@ const BookingInfoNoMargin = styled.p`
 	font-size: 12px !important;
 	font-weight: 300;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 `;
 
@@ -122,7 +122,7 @@ const TotalAmountText = styled.h2`
 	font-size: 16px !important;
 	font-weight: 500;
 	line-height: 20px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 `;
 
@@ -131,7 +131,7 @@ const AmountText = styled.h2`
 	font-size: 12px !important;
 	font-weight: 500;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: right;
 `;
 
@@ -148,7 +148,7 @@ const ParagraphTextWithSpacing = styled.p`
 	font-size: 10px !important;
 	font-weight: 300;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 	margin-top: 4px;
 `;
@@ -158,7 +158,7 @@ const ParagraphText = styled.p`
 	font-size: 10px !important;
 	font-weight: 300;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 `;
 
@@ -188,7 +188,7 @@ const SubHeading = styled.h3`
 	font-size: 14px !important;
 	font-weight: 500;
 	line-height: 20px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 	color: #444444;
 	margin-bottom: 2px;
@@ -231,7 +231,7 @@ const SubInfo = styled.h3`
 	font-size: 12px !important;
 	font-weight: 300;
 	line-height: 16px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	text-align: left;
 	color: #444444;
 `;
@@ -241,7 +241,7 @@ const FooterPage = styled.div`
 	font-size: 10px !important;
 	font-weight: 400;
 	line-height: 12px !important;
-	letter-spacing: 0em;
+	letter-spacing: 0rem;
 	align-self: flex-end;
 	color: #444444;
 `;

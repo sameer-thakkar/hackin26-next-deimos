@@ -8,13 +8,13 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 const NavigationArrowsContainer = styled.div`
-	margin-left: 1.6rem;
+	margin-left: 1rem;
 	display: flex;
 `;
 
 const ArrowButtonContainer = styled.button<{ $size?: 'default' | 'small' }>`
-	--button-size: ${({ $size }) => ($size === 'small' ? '2.8rem' : '3.2rem')};
-	--icon-size: ${({ $size }) => ($size === 'small' ? '1.2rem' : '1.6rem')};
+	--button-size: ${({ $size }) => ($size === 'small' ? '1.75rem' : '2rem')};
+	--icon-size: ${({ $size }) => ($size === 'small' ? '0.75rem' : '1rem')};
 
 	cursor: pointer;
 	width: var(--button-size);
@@ -35,16 +35,16 @@ const ArrowButtonContainer = styled.button<{ $size?: 'default' | 'small' }>`
 	}
 
 	&:first-child {
-		margin-right: 0.8rem;
+		margin-right: 0.5rem;
 
 		svg {
-			margin-right: 0.1rem;
+			margin-right: 0.0625rem;
 		}
 	}
 
 	&:last-child {
 		svg {
-			margin-left: 0.1rem;
+			margin-left: 0.0625rem;
 		}
 	}
 

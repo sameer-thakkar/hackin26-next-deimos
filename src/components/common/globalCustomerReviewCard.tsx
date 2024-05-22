@@ -59,7 +59,7 @@ const StyledCardContainer = styled.div`
 	}
 `;
 const StyledCardImg = styled.div`
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 	width: 100%;
 	height: auto;
 `;
@@ -68,15 +68,15 @@ const StyledCardContent = styled.div`
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: stretch;
-	padding: 0rem 1.6rem;
-	margin-bottom: 1.6rem;
+	padding: 0rem 1rem;
+	margin-bottom: 1rem;
 	height: 100%;
 `;
 const StyledUserReviewRow = styled.div`
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 `;
 const StyledUser = styled.div`
 	display: grid;
@@ -141,7 +141,7 @@ const StyledExpName = styled.a`
 	font-size: 12px !important;
 	line-height: 20px !important;
 	text-decoration: underline !important;
-	height: 4rem;
+	height: 2.5rem;
 	white-space: break-spaces;
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -152,12 +152,12 @@ const StyledExpName = styled.a`
 		content: '';
 		display: block;
 		position: absolute;
-		left: 1.6rem;
-		right: 1.6rem;
+		left: 1rem;
+		right: 1rem;
 		bottom: 62px;
 		border-bottom: 1px solid ${colors.GREY_DS.G2};
 		@media (min-width: 768px) {
-			bottom: 6.8rem;
+			bottom: 4.25rem;
 		}
 	}
 `;

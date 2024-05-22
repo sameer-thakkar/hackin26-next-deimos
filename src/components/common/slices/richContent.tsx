@@ -12,18 +12,18 @@ export const Paragraph = styled.div<{ hasOnlyInlineEl: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 
 	&:not(:last-child) {
-		padding-bottom: 2.4rem;
+		padding-bottom: 1.5rem;
 	}
 
 	&& {
 		${({ hasOnlyInlineEl }) =>
 			hasOnlyInlineEl
 				? ` 
-					padding-bottom: 1.6rem;
-					a {
-						text-decoration: none;
-						:hover {
-							color: ${colors.CANDY_1};
+                    padding-bottom: 1rem;
+                    a {
+                        text-decoration: none;
+                        :hover {
+                            color: ${colors.CANDY_1};
 							text-decoration: underline;
 						}
 					}
@@ -32,26 +32,26 @@ export const Paragraph = styled.div<{ hasOnlyInlineEl: boolean }>`
 	}
 
 	:empty:not(:last-child) {
-		height: 0.8rem;
+		height: 0.5rem;
 		padding-bottom: 0;
 		display: block;
 	}
 
 	@media (max-width: 768px) {
 		:empty {
-			height: 2.34em;
+			height: 1.4625rem;
 		}
 		&& {
 			${({ hasOnlyInlineEl }) =>
-				hasOnlyInlineEl ? 'padding-bottom: 1.2rem;' : ''}
+				hasOnlyInlineEl ? 'padding-bottom: 0.75rem;' : ''}
 		}
 	}
 `;
 
 export const TitleTextCombo = styled.div<{ noMargin?: boolean }>`
 	display: grid;
-	grid-row-gap: 2.4em;
-	margin-bottom: ${({ noMargin }) => (noMargin ? '0' : '2em')};
+	grid-row-gap: 1.5rem;
+	margin-bottom: ${({ noMargin }) => (noMargin ? '0' : '1.25rem')};
 
 	&& h2 {
 		margin: 0;
@@ -68,7 +68,7 @@ export const TitleTextCombo = styled.div<{ noMargin?: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		grid-row-gap: 1.5em;
+		grid-row-gap: 0.9375rem;
 
 		&& h2 {
 			margin: 0;
@@ -84,8 +84,8 @@ export const H2 = styled.h2<{ noMargin?: boolean }>`
 		${({ noMargin }) =>
 			!noMargin
 				? `
-			margin-top: 1.5em;
-		`
+            margin-top: 0.9375rem;
+        `
 				: ``}
 	}
 
@@ -96,7 +96,7 @@ export const H2 = styled.h2<{ noMargin?: boolean }>`
 
 export const H3 = styled.h3`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
@@ -112,16 +112,16 @@ export const Hyperlink = styled.a``;
 const StyledRichContent = styled.div`
 	color: ${colors.GREY[44]};
 	font-size: 10px;
-	max-width: 79.2rem;
+	max-width: 49.5rem;
 
 	ul,
 	ol {
-		margin-left: 1.4rem;
+		margin-left: 0.875rem;
 		list-style: initial;
 
 		li {
 			::marker {
-				font-size: 0.9rem;
+				font-size: 0.5625rem;
 			}
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 		}
@@ -145,7 +145,7 @@ const StyledRichContent = styled.div`
 		ul,
 		ol {
 			li {
-				font-size: 1.4em;
+				font-size: 0.875rem;
 			}
 		}
 		max-width: unset;

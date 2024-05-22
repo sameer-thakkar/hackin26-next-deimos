@@ -21,24 +21,24 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Layout = styled.div`
 	${ModalWrapper} {
 		background-color: ${colors.WHITE};
-		padding: 2.4rem;
+		padding: 1.5rem;
 	}
 	${ModalContainer} {
 		display: flex;
 		flex-direction: column;
-		gap: 2.4rem;
+		gap: 1.5rem;
 	}
 	${ContentWrapper} {
 		display: flex;
 		flex-direction: column;
-		gap: 2.4rem;
+		gap: 1.5rem;
 	}
 `;
 
 const ContentContainer = styled.div<{ $isMobile: boolean }>`
 	display: flex;
 	flex-direction: column;
-	gap: ${({ $isMobile }) => ($isMobile ? '0.4rem' : '0.8rem')};
+	gap: ${({ $isMobile }) => ($isMobile ? '0.25rem' : '0.5rem')};
 	align-items: center;
 `;
 
@@ -59,13 +59,13 @@ const TextLayout = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 `;
 
 const drawerContainerStyles = css`
 	z-index: 1000;
-	padding: 2.4rem;
-	padding-top: 1.6rem;
+	padding: 1.5rem;
+	padding-top: 1rem;
 	background-color: ${colors.WHITE};
 	border-radius: 20px 20px 0px 0px;
 `;

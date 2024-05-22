@@ -26,10 +26,10 @@ const DropdownLabelContainer = styled.div`
 	justify-content: center;
 	align-items: center;
 	border: 1px solid ${colors.WHITE};
-	height: 4rem;
-	padding: 1.2rem 0.8rem;
+	height: 2.5rem;
+	padding: 0.75rem 0.5rem;
 	cursor: pointer;
-	border-radius: 0.4em;
+	border-radius: 0.25rem;
 
 	&:hover,
 	&.opened {
@@ -40,29 +40,29 @@ const DropdownLabelContainer = styled.div`
 	.label-text {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 	}
 `;
 
 const DropdownItemsContainer = styled.div`
 	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
-	border-radius: 0.4em;
-	top: 5rem;
+	border-radius: 0.25rem;
+	top: 3.125rem;
 	position: absolute;
 	z-index: 1000;
-	width: 25.4em;
+	width: 15.875rem;
 	border: 1px solid ${colors.GREY['E2']};
-	padding: 1.2em 0;
+	padding: 0.75rem 0;
 	right: 0;
 	background: ${colors.WHITE};
 `;
 
 const DropDownItem = styled.div`
-	height: 4.4em;
+	height: 2.75rem;
 	background: ${colors.WHITE};
 	display: flex;
 	justify-content: space-between;
-	padding: 0 1.6em;
+	padding: 0 1rem;
 	align-items: center;
 	cursor: pointer;
 

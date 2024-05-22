@@ -44,7 +44,7 @@ const TimeListWrapper = styled.div<{
 	grid-template-areas: 'timeslot price' 'info price' 'booster booster';
 	align-items: center;
 	width: 100%;
-	padding: 1.2rem 0.8rem;
+	padding: 0.75rem 0.5rem;
 	cursor: pointer;
 	border-bottom: ${({ isSelectedOption }) =>
 		isSelectedOption ? 'none' : `1px solid ${colors.GREY_DS.G7}`};
@@ -55,7 +55,7 @@ const TimeListWrapper = styled.div<{
 		grid-area: timeslot;
 
 		.single-time-slot {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 			color: ${colors.GREY['66']};
 		}
@@ -69,7 +69,7 @@ const TimeListWrapper = styled.div<{
 
 	.slot-info {
 		grid-area: info;
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		.slot-info-text {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 			color: ${colors.GREY_DS.G3};
@@ -77,20 +77,20 @@ const TimeListWrapper = styled.div<{
 	}
 
 	&.single-time-slot-mode {
-		padding: 1.6rem 2rem;
-		border-radius: 1.2rem;
+		padding: 1rem 1.25rem;
+		border-radius: 0.75rem;
 		cursor: default;
 		background-color: ${colors.FADED_PALE};
 		.boosters-list {
-			grid-row-gap: 1rem;
+			grid-row-gap: 0.625rem;
 		}
 		.slot-info {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 		}
 
 		.time-availability {
 			.single-time-slot {
-				margin: 0 0 0.6rem;
+				margin: 0 0 0.375rem;
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 				color: ${colors.PEACHY_ORANGE};
 			}
@@ -104,7 +104,7 @@ const TimeListWrapper = styled.div<{
 
 	.from-price-wrapper {
 		display: grid;
-		grid-row-gap: 0.4rem;
+		grid-row-gap: 0.25rem;
 
 		.left-right-content {
 			align-items: flex-end;
@@ -114,7 +114,7 @@ const TimeListWrapper = styled.div<{
 			background: ${colors.SOOTHING_GREEN};
 			color: ${colors.GREEN_3};
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-			padding: 0.2rem 0.4rem;
+			padding: 0.125rem 0.25rem;
 			border-radius: 2px;
 			display: inline-block;
 		}
@@ -134,9 +134,9 @@ const TimeListWrapper = styled.div<{
 		isActive && !isSelectedOption
 			? `
       background: ${colors.PURPS_LEVEL[10]};
-      border-radius: .4rem;
+      border-radius: 0.25rem;
       border-bottom-color: transparent;
-	  transition: all 200ms cubic-bezier(0.7, 0, 0.3, 1);
+      transition: all 200ms cubic-bezier(0.7, 0, 0.3, 1);
       &:not(.single-time-slot-mode) {
         .slot-info {
           .slot-info-text {
@@ -169,7 +169,7 @@ const TimeListWrapper = styled.div<{
       `
 			: ''};
 	&.hovered {
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 	}
 	&:hover {
 		&:not(.single-time-slot-mode) {
@@ -177,7 +177,7 @@ const TimeListWrapper = styled.div<{
 				!isActive && !$isExperimentalCard
 					? `
           background: ${colors.GREY_DS.G8}; 
-          border-radius: .4rem;
+          border-radius: 0.25rem;
       `
 					: `
       `}
@@ -185,8 +185,8 @@ const TimeListWrapper = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		padding: 1.2rem;
-		border: 0.1rem solid;
+		padding: 0.75rem;
+		border: 0.0625rem solid;
 
 		.time-availability {
 			.time {
@@ -196,7 +196,7 @@ const TimeListWrapper = styled.div<{
 
 		.from-price-wrapper {
 			display: grid;
-			grid-row-gap: 0.4rem;
+			grid-row-gap: 0.25rem;
 
 			.discount {
 				background: ${$isExperimentalCard =>
@@ -204,7 +204,7 @@ const TimeListWrapper = styled.div<{
 				color: ${$isExperimentalCard =>
 					$isExperimentalCard ? colors.WHITE : colors.GREEN_3};
 				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
-				padding: 0.2rem 0.4rem;
+				padding: 0.125rem 0.25rem;
 				border-radius: 2px;
 				display: inline-block;
 			}
@@ -268,7 +268,7 @@ const TimeListWrapper = styled.div<{
 		`};
 
 		box-sizing: border-box;
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 	}
 `;
 
@@ -276,9 +276,9 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 0.6rem;
-	padding: 1.6rem 2rem;
-	border-radius: 1.2rem;
+	gap: 0.375rem;
+	padding: 1rem 1.25rem;
+	border-radius: 0.75rem;
 	cursor: default;
 	background-color: ${({ $isExperimentalFlow }) =>
 		$isExperimentalFlow ? colors.PURPS_LEVEL[10] : colors.FADED_PALE};
@@ -287,8 +287,8 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 	.min-clock {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 		path {
 			stroke: ${colors.PEACHY_ORANGE};
 		}
@@ -297,7 +297,7 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 	@media (max-width: 768px) {
 		align-items: start;
 		.min-clock {
-			margin-top: 0.05rem;
+			margin-top: 0.0313rem;
 		}
 	}
 `;
@@ -309,7 +309,7 @@ const Time = styled.span`
 `;
 
 const SlotInfo = styled.div`
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	display: flex;
 	align-items: center;
 	.booster-text {
@@ -317,8 +317,8 @@ const SlotInfo = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	}
 	&& svg {
-		height: 1.2rem;
-		width: 1.2rem;
+		height: 0.75rem;
+		width: 0.75rem;
 	}
 	&& svg.min-clock path {
 		stroke: ${colors.PEACHY_ORANGE};
@@ -341,9 +341,9 @@ const PriceBlock = styled.div`
 const Booster = styled.div`
 	grid-area: booster;
 	color: ${colors.GREY_DS.G3};
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 	display: grid;
-	grid-column-gap: 0.4rem;
+	grid-column-gap: 0.25rem;
 	grid-template-columns: auto auto;
 	justify-content: left;
 	&,

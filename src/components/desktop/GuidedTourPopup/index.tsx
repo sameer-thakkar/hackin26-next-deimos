@@ -805,7 +805,7 @@ export const GuidedTourPopup = ({
 						size='large'
 						color='purps'
 						variant='secondary'
-						width='18rem'
+						width='11.25rem'
 						className='skip-button'
 						onClick={() => {
 							trackEvent({
@@ -828,7 +828,7 @@ export const GuidedTourPopup = ({
 							size='large'
 							color='purps'
 							variant='secondary'
-							width='18rem'
+							width='11.25rem'
 							className='skip-button-placeholder'
 							onClick={() => {
 								trackEvent({
@@ -850,7 +850,7 @@ export const GuidedTourPopup = ({
 							size='large'
 							color='purps'
 							variant='primary'
-							width='18rem'
+							width='11.25rem'
 							onClick={handleProceed}
 							text={strings.GUIDED_TOUR_POPUP.CTA.PROCEED}
 						/>

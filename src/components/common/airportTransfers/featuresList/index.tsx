@@ -53,11 +53,11 @@ export const AirportTransferFeaturesList = () => (
 
 const FeaturesContainer = styled.div`
 	position: sticky;
-	top: 10rem;
+	top: 6.25rem;
 
-	padding: 2.4rem 0rem;
+	padding: 1.5rem 0rem;
 
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: rgba(248, 246, 255, 0.3);
 	border: 1px solid ${COLORS.GRAY.G6};
 
@@ -69,7 +69,7 @@ const FeaturesContainer = styled.div`
 	}
 
 	svg {
-		width: 1.4rem;
+		width: 0.875rem;
 	}
 
 	.snowflake path {
@@ -83,7 +83,7 @@ const FeaturesContainer = styled.div`
 
 		padding: unset;
 
-		margin-top: 2rem;
+		margin-top: 1.25rem;
 	}
 
 	@media (max-height: 790px) {
@@ -91,18 +91,18 @@ const FeaturesContainer = styled.div`
 
 		max-height: 72%;
 
-		padding-bottom: 5rem;
+		padding-bottom: 3.125rem;
 	}
 `;
 
 const Item = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 1.2rem;
+	gap: 0.75rem;
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		font-size: 1.4rem !important;
+		font-size: 0.875rem !important;
 	}
 
 	color: ${COLORS.GRAY.G3};
@@ -114,19 +114,19 @@ const Item = styled.div`
 `;
 
 const PaddingWrapper = styled.div`
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 1.6rem;
+	gap: 1rem;
 
 	:first-child {
 		border-bottom: 1px solid ${COLORS.GRAY.G6};
-		padding-bottom: 2.4rem;
+		padding-bottom: 1.5rem;
 	}
 
 	:last-child {
-		padding-top: 2.4rem;
+		padding-top: 1.5rem;
 	}
 
 	@media (max-width: 768px) {
@@ -134,7 +134,7 @@ const PaddingWrapper = styled.div`
 
 		:first-child {
 			border: none;
-			padding-bottom: 0.8rem;
+			padding-bottom: 0.5rem;
 		}
 	}
 `;

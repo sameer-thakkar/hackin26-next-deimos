@@ -16,7 +16,7 @@ export const PopularCollectionsCarouselWrapper = styled.div`
 		&-wrapper {
 			display: flex;
 			justify-content: space-between;
-			margin-bottom: 1.6rem;
+			margin-bottom: 1rem;
 		}
 
 		&-text {
@@ -26,7 +26,7 @@ export const PopularCollectionsCarouselWrapper = styled.div`
 	}
 
 	.arrow-button-list {
-		padding-top: 0.6rem;
+		padding-top: 0.375rem;
 		width: 100%;
 		transform: unset;
 	}
@@ -37,19 +37,19 @@ export const PopularCollectionsCarouselWrapper = styled.div`
 
 	.top-collections-carousel-wrapper {
 		transition: left 800ms cubic-bezier(0.7, 0, 0.3, 1);
-		gap: 2.4rem;
+		gap: 1.5rem;
 	}
 
 	.top-collections-no-carousel-wrapper {
 		display: flex;
 		flex-direction: row;
-		gap: 2.4rem;
+		gap: 1.5rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
 		.heading {
 			&-wrapper {
-				margin-bottom: 2.6rem;
+				margin-bottom: 1.625rem;
 			}
 
 			&-text {
@@ -63,12 +63,12 @@ export const StyledPill = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	background: rgba(255, 255, 255, 0.2);
 	border: 1px solid #ffffff33;
-	backdrop-filter: blur(0.2rem);
-	padding: 0.4rem 0.8rem;
-	height: 2rem;
+	backdrop-filter: blur(0.125rem);
+	padding: 0.25rem 0.5rem;
+	height: 1.25rem;
 
 	.content-text {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
@@ -77,8 +77,8 @@ export const StyledPill = styled.div`
 	}
 
 	@media only screen and (min-width: 768px), print {
-		padding: 0.6rem 1.2rem;
-		height: 2.4rem;
+		padding: 0.375rem 0.75rem;
+		height: 1.5rem;
 	}
 `;
 

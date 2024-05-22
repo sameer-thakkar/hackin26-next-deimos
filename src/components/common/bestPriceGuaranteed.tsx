@@ -14,7 +14,7 @@ const Wrapper = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-top: 1.8rem;
+	margin-top: 1.125rem;
 
 	.best-price {
 		text-transform: uppercase;

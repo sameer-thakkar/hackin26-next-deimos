@@ -5,7 +5,7 @@ import { StarEmptySvg, StarFullSvg, StarHalfSvg } from 'Assets/svg/star';
 
 const StarContainer = styled.div`
 	display: inline-block;
-	margin-right: 0.2rem;
+	margin-right: 0.125rem;
 
 	:last-child {
 		margin-right: 0;

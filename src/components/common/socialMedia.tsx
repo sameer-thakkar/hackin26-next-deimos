@@ -19,7 +19,7 @@ const StyledSocialLinks = styled.ul<{
 }>`
 	display: flex;
 	justify-content: flex-start;
-	gap: 0.3rem;
+	gap: 0.1875rem;
 	align-items: center;
 `;
 

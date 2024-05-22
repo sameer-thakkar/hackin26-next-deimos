@@ -19,15 +19,15 @@ export const ProductCard = styled.div<{
 	display: flex;
 	width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
 		fullWidthCards && isTopPicks
-			? 'calc(100vw - 3.4rem)'
+			? 'calc(100vw - 2.125rem)'
 			: fullWidthCards
-			? 'calc(100vw - 4rem)'
+			? 'calc(100vw - 2.5rem)'
 			: isComparisonTable
-			? '38.4rem'
-			: '28.2rem'};
+			? '24rem'
+			: '17.625rem'};
 	cursor: pointer;
 	outline: none;
-	margin: ${props => ((props as any).isProductPage ? '1.15rem' : 0)};
+	margin: ${props => ((props as any).isProductPage ? '0.7188rem' : 0)};
 
 	a {
 		color: ${colors.GREY['44']};
@@ -38,23 +38,23 @@ export const ProductCard = styled.div<{
 		transform: scale(0.96);
 	}
 	@media (max-width: 768px) {
-		margin: ${props => ((props as any).isProductPage ? '0 1.6rem 0 0' : 0)};
+		margin: ${props => ((props as any).isProductPage ? '0 1rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
 			fullWidthCards || isTopPicks
-				? 'calc(100vw - 4.8rem)'
+				? 'calc(100vw - 3rem)'
 				: isComparisonTable
-				? '38.4rem'
-				: '27.2rem'};
+				? '24rem'
+				: '17rem'};
 
 		${({ verticalGapBetweenCard }) =>
-			verticalGapBetweenCard && `margin-bottom: 3.2rem;`};
+			verticalGapBetweenCard && `margin-bottom: 2rem;`};
 	}
 
 	@media (min-width: 768px) {
 		top: 0;
 
 		&:hover {
-			top: -0.3rem;
+			top: -0.1875rem;
 			transition: top 0.2s ease-in-out 0s;
 		}
 	}
@@ -63,10 +63,10 @@ export const ProductCard = styled.div<{
 		highlighted &&
 		css`
 			width: 100% !important;
-			padding: 1.2rem;
+			padding: 0.75rem;
 			background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
 			border: 1px solid ${COLORS.PURPS_LEVEL[20]};
-			border-radius: 1.2rem;
+			border-radius: 0.75rem;
 		`}
 `;
 
@@ -75,15 +75,15 @@ export const CardContainer = styled.div<{
 	fullWidthCards?: boolean;
 }>`
 	display: grid;
-	grid-row-gap: 0.8rem;
+	grid-row-gap: 0.5rem;
 	grid-template-rows: ${({ isComparisonTable }) =>
-		isComparisonTable ? `auto` : '17.6rem auto'};
+		isComparisonTable ? `auto` : '11rem auto'};
 	width: 100%;
 	align-content: start;
 	position: relative;
 	@media (max-width: 768px) {
 		grid-template-rows: ${({ fullWidthCards }) =>
-			fullWidthCards ? `auto` : '16.8rem auto'};
+			fullWidthCards ? `auto` : '10.5rem auto'};
 	}
 `;
 
@@ -96,26 +96,26 @@ export const ProductImage = styled.div<{
 }>`
 	overflow: hidden;
 	isolation: isolate;
-	border-radius: ${({ $carousel }) => ($carousel ? '0.8rem' : '0.4rem')};
+	border-radius: ${({ $carousel }) => ($carousel ? '0.5rem' : '0.25rem')};
 	${({ isTopPicks }) =>
 		isTopPicks &&
 		`
-		border-top-right-radius: 0.4rem;
-		border-top-left-radius: 0.4rem;
-		border-bottom-right-radius: 0;
-		border-bottom-left-radius: 0;
-  	`}
+        border-top-right-radius: 0.25rem;
+        border-top-left-radius: 0.25rem;
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+    `}
 
 	min-height: ${({ isComparisonTable }) =>
-		isComparisonTable ? '24rem' : '17.6rem'};
+		isComparisonTable ? '15rem' : '11rem'};
 	width: ${({ isComparisonTable, $fullWidthCards, isTopPicks }) =>
 		$fullWidthCards && isTopPicks
-			? 'calc(100vw - 3.4rem)'
+			? 'calc(100vw - 2.125rem)'
 			: $fullWidthCards
-			? 'calc(100vw - 4rem)'
+			? 'calc(100vw - 2.5rem)'
 			: isComparisonTable
-			? '38.4rem'
-			: '28.2rem'};
+			? '24rem'
+			: '17.625rem'};
 	position: relative;
 
 	img {
@@ -129,12 +129,12 @@ export const ProductImage = styled.div<{
 	@media (max-width: 768px) {
 		width: ${({ isComparisonTable, $fullWidthCards, isTopPicks }) =>
 			$fullWidthCards || isTopPicks
-				? 'calc(100vw - 4.8rem)'
+				? 'calc(100vw - 3rem)'
 				: isComparisonTable
-				? '38.4rem'
-				: '27.2rem'};
+				? '24rem'
+				: '17rem'};
 		min-height: ${({ $isPinnedCard }) =>
-			$isPinnedCard ? '20.4rem' : '16.8rem'};
+			$isPinnedCard ? '12.75rem' : '10.5rem'};
 	}
 `;
 
@@ -143,7 +143,7 @@ export const ProductContent = styled.div<{
 	isTopPicks?: boolean;
 }>`
 	display: grid;
-	grid-gap: 0.4em 0;
+	grid-gap: 0.25rem 0;
 	grid-template-columns: 1fr auto;
 	grid-template-areas:
 		'tour-l2booster tour-rating'
@@ -155,8 +155,8 @@ export const ProductContent = styled.div<{
 	${({ isTopPicks }) =>
 		isTopPicks &&
 		`
-		padding: 0 1.2rem;
-  	`}
+        padding: 0 0.75rem;
+    `}
 `;
 
 export const L2Booster = styled.div`
@@ -169,12 +169,12 @@ export const L2Booster = styled.div`
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		width: 19.5rem;
+		width: 12.1875rem;
 	}
 
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
@@ -205,9 +205,9 @@ export const ProductRatingContainer = styled.div`
 	}
 
 	svg {
-		margin: 2px 0.2rem 0 0;
-		height: 1.2rem;
-		width: 1.2rem;
+		margin: 2px 0.125rem 0 0;
+		height: 0.75rem;
+		width: 0.75rem;
 		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	}
 `;
@@ -217,7 +217,7 @@ export const Ratings = styled.div`
 	grid-template-columns: auto auto;
 
 	.product-rating {
-		letter-spacing: 0.05rem;
+		letter-spacing: 0.0313rem;
 		text-transform: uppercase;
 		display: flex;
 		justify-content: center;
@@ -229,7 +229,7 @@ export const Ratings = styled.div`
 
 export const Reviews = styled.span`
 	&.review-count {
-		margin-left: 0.2rem;
+		margin-left: 0.125rem;
 		text-transform: uppercase;
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -237,7 +237,7 @@ export const Reviews = styled.span`
 `;
 
 export const PriceContainer = styled.div<{ $isPinnedCard?: boolean }>`
-	margin-top: ${({ $isPinnedCard }) => ($isPinnedCard ? '3.2rem' : '0.8rem')};
+	margin-top: ${({ $isPinnedCard }) => ($isPinnedCard ? '2rem' : '0.5rem')};
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;
@@ -246,27 +246,27 @@ export const Descriptors = styled.div`
 	grid-area: tour-descriptors;
 	display: grid;
 	align-items: flex-start;
-	grid-row-gap: 0.6rem;
-	margin: 0.4rem 0 0.1rem 0;
+	grid-row-gap: 0.375rem;
+	margin: 0.25rem 0 0.0625rem 0;
 `;
 
 export const Descriptor = styled.div`
 	display: grid;
-	grid-template-columns: 1.6rem auto;
-	grid-column-gap: 0.4rem;
+	grid-template-columns: 1rem auto;
+	grid-column-gap: 0.25rem;
 	align-items: end;
 
 	.descriptor-text {
 		color: ${colors.GREY['66']};
-		font-size: 1.4rem;
-		line-height: 1.6rem;
+		font-size: 0.875rem;
+		line-height: 1rem;
 		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 	}
 
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
@@ -286,8 +286,8 @@ export const StyledYourPickContainer = styled.div`
 	.your-pick-badge-svg {
 		position: absolute;
 		@media (max-width: 768px) {
-			width: 12.9rem;
-			height: 2.6rem;
+			width: 8.0625rem;
+			height: 1.625rem;
 		}
 	}
 	.your-pick-text {
@@ -310,7 +310,7 @@ export const StyledYourPickContainer = styled.div`
 		letter-spacing: 0.6px;
 		text-align: center;
 		text-shadow: 0px 1px 4px #6600cc;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 
 		@media (min-width: 768px) {
 			text-transform: uppercase;
@@ -320,7 +320,7 @@ export const StyledYourPickContainer = styled.div`
 			line-height: 20px;
 			letter-spacing: 0.6px;
 			text-align: center;
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 		}
 	}
 `;

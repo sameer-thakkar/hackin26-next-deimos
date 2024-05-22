@@ -120,7 +120,7 @@ const CollectionWrapper = styled.div`
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-start;
-	margin-bottom: 7.2rem;
+	margin-bottom: 4.5rem;
 
 	.feed-section-header-title {
 		color: ${colors.GREY['44']};
@@ -128,10 +128,10 @@ const CollectionWrapper = styled.div`
 	}
 
 	.dummy-box {
-		min-width: 100em;
-		max-width: 120em;
+		min-width: 62.5rem;
+		max-width: 75rem;
 		height: 200px;
-		width: 120em;
+		width: 75rem;
 		margin: 1px auto;
 		background: #0f9c5e;
 		display: flex;
@@ -142,7 +142,7 @@ const CollectionWrapper = styled.div`
 
 	@media (min-width: 768px) {
 		.blogs-section-container {
-			margin: 3.6rem 0;
+			margin: 2.25rem 0;
 		}
 	}
 `;
@@ -156,12 +156,12 @@ const HeadingSection = styled.div`
 	display: grid;
 	grid-template-areas: 'content collection-image';
 	grid-template-rows: 1fr;
-	grid-template-columns: 1fr 58.8rem;
-	grid-column-gap: 1.5rem;
+	grid-template-columns: 1fr 36.75rem;
+	grid-column-gap: 0.9375rem;
 	width: 100%;
-	max-width: 120rem;
-	min-width: 100rem;
-	margin: 2.4rem auto 0 auto;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 1.5rem auto 0 auto;
 
 	.content-container {
 		grid-area: content;
@@ -176,19 +176,19 @@ const HeadingSection = styled.div`
 		}
 
 		.operating-hour-tag-content-separator {
-			margin: 1.6rem 2.4rem 1.6rem 0;
+			margin: 1rem 1.5rem 1rem 0;
 			width: 100%;
-			max-width: 42rem;
+			max-width: 26.25rem;
 			background: ${colors.GREY.E2};
 			border: none;
-			height: 0.1rem;
+			height: 0.0625rem;
 		}
 
 		.ratings-oh {
 			display: flex;
 			align-items: center;
-			gap: 1.6rem;
-			margin-bottom: 0.8rem;
+			gap: 1rem;
+			margin-bottom: 0.5rem;
 		}
 
 		.oh-tag {
@@ -198,9 +198,9 @@ const HeadingSection = styled.div`
 				content: ' ';
 				display: block;
 				position: absolute;
-				left: -0.8rem;
-				top: 0.4rem;
-				height: 1.2rem;
+				left: -0.5rem;
+				top: 0.25rem;
+				height: 0.75rem;
 				border-left: 1px solid ${colors.GREY_DS.G6};
 			}
 		}
@@ -214,11 +214,11 @@ const HeadingSection = styled.div`
 		.collection-ratings {
 			display: flex;
 			align-items: center;
-			column-gap: 0.4rem;
-			margin-top: 0.8rem;
+			column-gap: 0.25rem;
+			margin-top: 0.5rem;
 
 			svg {
-				margin-top: 0.26rem;
+				margin-top: 0.1625rem;
 			}
 
 			.average-rating {
@@ -235,7 +235,7 @@ const HeadingSection = styled.div`
 		.collection-desc {
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-			margin: 2.4rem 2.4rem 0 0;
+			margin: 1.5rem 1.5rem 0 0;
 			max-width: 510px;
 		}
 	}
@@ -246,27 +246,27 @@ const ImageWrapper = styled.div`
 	display: flex;
 	justify-self: end;
 	box-shadow: 0px 12px 40px 20px rgba(0, 0, 0, 0.2);
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	overflow: hidden;
-	max-height: 30rem;
+	max-height: 18.75rem;
 
 	img,
 	video {
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 		overflow: hidden;
 	}
 `;
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
-	margin: 3.2rem auto 0;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 2rem auto 0;
 `;
 
 const SectionContainer = styled.div<{ $marginTop: number }>`
-	max-width: 120em;
-	min-width: 100em;
+	max-width: 75rem;
+	min-width: 62.5rem;
 	display: flex;
 	margin: 0 auto;
 	margin-top: ${({ $marginTop }) => `${$marginTop}rem`};
@@ -274,32 +274,32 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 	width: 100%;
 
 	&.headout-picks {
-		margin: 7.2em auto 0 auto;
+		margin: 4.5rem auto 0 auto;
 	}
 
 	&.section-top-spacer {
-		margin: 1.6rem auto 0;
+		margin: 1rem auto 0;
 	}
 
 	&.pinned-cards {
-		margin: 4.8em auto 0 auto;
+		margin: 3rem auto 0 auto;
 	}
 
 	&.carousel-sections {
-		margin: 0 auto 4.8em auto;
+		margin: 0 auto 3rem auto;
 	}
 	&.about-poi,
 	&.why-visit,
 	&.highlights {
-		margin-block: 3.6rem;
+		margin-block: 2.25rem;
 	}
 
 	&.blogs-section {
-		margin: 0 auto -7.2rem;
+		margin: 0 auto -4.5rem;
 	}
 
 	&.nearby-cities-section {
-		margin: 7.2rem auto 0;
+		margin: 4.5rem auto 0;
 
 		.cities-list-v2-scroll-wrapper {
 			margin-bottom: 0;
@@ -309,12 +309,12 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 
 const BigSpaceBlock = styled.div`
 	width: 100%;
-	height: 4em;
+	height: 2.5rem;
 `;
 
 const StyledDivider = styled.div`
-	margin: 7.2rem auto;
-	max-width: 120rem;
+	margin: 4.5rem auto;
+	max-width: 75rem;
 	width: 100%;
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;

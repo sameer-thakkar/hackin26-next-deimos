@@ -18,16 +18,16 @@ import sliceHandler from './sliceHandler';
 
 const StyledTabWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 2.4rem;
+	grid-row-gap: 1.5rem;
 	line-height: 1.5;
 	max-width: 90%;
 	.tabs {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: auto;
-		margin-top: 0.8rem;
-		grid-column-gap: 2.4rem;
-		border-bottom: 0.1rem solid #ebebeb;
+		margin-top: 0.5rem;
+		grid-column-gap: 1.5rem;
+		border-bottom: 0.0625rem solid #ebebeb;
 		justify-content: left;
 	}
 	h1,
@@ -37,10 +37,10 @@ const StyledTabWrapper = styled.div`
 	h5,
 	h6 {
 		margin: 0;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 	ul {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 	.tabs {
 		h3 {
@@ -48,7 +48,7 @@ const StyledTabWrapper = styled.div`
 		}
 	}
 	${TitleTextCombo} {
-		grid-row-gap: 1.6rem;
+		grid-row-gap: 1rem;
 		h2 {
 			margin-bottom: 0;
 		}
@@ -64,13 +64,13 @@ const StyledTabWrapper = styled.div`
 		h4,
 		h5,
 		h6 {
-			margin-bottom: 0.5em;
+			margin-bottom: 0.3125rem;
 		}
 		.tabs {
-			font-size: 1.5em;
-			grid-column-gap: 2em;
+			font-size: 0.9375rem;
+			grid-column-gap: 1.25rem;
 			h3 {
-				margin: 0.2rem 0;
+				margin: 0.125rem 0;
 			}
 		}
 		.tab-content-wrap {
@@ -81,7 +81,7 @@ const StyledTabWrapper = styled.div`
 
 const StyledTab = styled.div<{ isActive?: boolean }>`
 	cursor: pointer;
-	padding-bottom: 1.4rem;
+	padding-bottom: 0.875rem;
 	display: block;
 	width: 100%;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -94,8 +94,8 @@ const StyledTab = styled.div<{ isActive?: boolean }>`
 			: ``;
 	}}
 	&:focus-visible {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-		border-radius: 0.2rem;
+		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.125rem;
 	}
 `;
 

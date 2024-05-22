@@ -38,7 +38,7 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 
 	.plyr--video.plyr--hide-controls .plyr__controls {
 		transition-delay: 2s;
-		transform: translateY(2rem);
+		transform: translateY(1.25rem);
 		opacity: 0;
 	}
 
@@ -55,9 +55,9 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 			${({ $isPlaying }) =>
 				!$isPlaying &&
 				`
-			margin-top: 2rem;
-			opacity: 0;
-			`}
+            margin-top: 1.25rem;
+            opacity: 0;
+            `}
 
 			transition: opacity .4s ease-in-out .3s, transform .4s ease-in-out, margin-top .4s ease-in-out .3s;
 		}
@@ -70,7 +70,7 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 		.plyr__controls__item.plyr__time--current.plyr__time {
 			--plyr-font-size-time: 14px;
 			line-height: 16px;
-			margin-bottom: 0.32rem;
+			margin-bottom: 0.2rem;
 		}
 
 		.plyr__menu__container {
@@ -93,7 +93,7 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 
 			&:fullscreen {
 				.plyr__controls {
-					margin-bottom: 7rem;
+					margin-bottom: 4.375rem;
 				}
 			}
 		}

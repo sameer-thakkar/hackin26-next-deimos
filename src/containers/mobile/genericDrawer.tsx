@@ -52,7 +52,7 @@ export const ContentWrapper = styled.div`
 `;
 const CTAWrapper = styled.div`
 	background-color: #ffffff;
-	padding: 1.2rem 2.4rem 2.4rem 2.4rem;
+	padding: 0.75rem 1.5rem 1.5rem 1.5rem;
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 `;
 const GenericDrawer = ({

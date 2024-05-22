@@ -5,49 +5,49 @@ import styled from 'styled-components';
 const DummyImage = styled.div`
 	position: relative;
 	width: 100%;
-	min-height: 17.6rem;
+	min-height: 11rem;
 	overflow: hidden;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	align-self: flex-start;
 `;
 
 const DummyContentWrapper = styled.div`
 	width: 100%;
 	display: grid;
-	grid-gap: 0.8rem;
+	grid-gap: 0.5rem;
 
 	* {
-		border-radius: 0.3rem;
+		border-radius: 0.1875rem;
 	}
 `;
 
 const DummyL1Booster = styled.div`
 	width: 80%;
-	height: 0.7rem;
+	height: 0.4375rem;
 `;
 
 const DummyTitle = styled.div`
 	width: 100%;
-	height: 1rem;
+	height: 0.625rem;
 `;
 
 const DummyL2Booster = styled.div`
 	width: 40%;
-	height: 1rem;
+	height: 0.625rem;
 `;
 
 const DummyPrice = styled.div`
 	width: 25%;
-	height: 1.1rem;
-	margin-top: 0.4rem;
+	height: 0.6875rem;
+	margin-top: 0.25rem;
 `;
 
 const DummyCard = styled.div`
-	min-width: 28.2rem;
-	min-height: 23rem;
-	margin-right: 1rem;
+	min-width: 17.625rem;
+	min-height: 14.375rem;
+	margin-right: 0.625rem;
 	display: grid;
-	grid-gap: 1.2rem;
+	grid-gap: 0.75rem;
 
 	${DummyImage},
 	${DummyL1Booster},

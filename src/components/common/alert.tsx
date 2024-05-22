@@ -14,15 +14,15 @@ import fonts from 'Static/typography/fonts';
 
 const Wrapper = styled.div`
 	display: grid;
-	padding: 1.6rem;
-	border-radius: 1.2em;
+	padding: 1rem;
+	border-radius: 0.75rem;
 	background: ${colors.LIGHT_BLUE};
 	color: ${colors.GREY['44']};
-	grid-row-gap: 0.8rem;
-	grid-column-gap: 1.5rem;
+	grid-row-gap: 0.5rem;
+	grid-column-gap: 0.9375rem;
 	grid-template-columns: min-content auto;
 	grid-template-areas: 'icon title' 'alert-content alert-content';
-	margin: 3.2rem 0;
+	margin: 2rem 0;
 
 	@media (max-width: 768px) {
 		.product-alert-modal-content {
@@ -36,25 +36,25 @@ const Wrapper = styled.div`
 `;
 
 const CloseButton = styled.div`
-	height: 2.4rem;
-	width: 2.4rem;
+	height: 1.5rem;
+	width: 1.5rem;
 	z-index: 2;
 	position: absolute;
 	top: 0;
 	right: 0;
-	margin: 0.8rem;
+	margin: 0.5rem;
 `;
 
 const AlertIcon = styled.div`
 	grid-area: icon;
-	width: 1.6rem;
-	height: 2rem;
+	width: 1rem;
+	height: 1.25rem;
 `;
 
 const AlertTitle = styled.div`
 	font-family: ${fonts.HALYARD.DISPLAY};
 	grid-area: title;
-	font-size: 1.5rem;
+	font-size: 0.9375rem;
 	font-weight: 500;
 	align-self: center;
 `;
@@ -62,19 +62,19 @@ const AlertTitle = styled.div`
 const AlertDescription = styled.div`
 	grid-area: alert-content;
 	width: 85%;
-	font-size: 1.4rem;
-	line-height: 2.2rem;
+	font-size: 0.875rem;
+	line-height: 1.375rem;
 
 	@media (max-width: 768px) {
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		width: auto;
 	}
 `;
 
 const AlertReadMore = styled.div`
 	display: inline-block;
-	margin-left: 0.4rem;
-	font-size: 1.2rem;
+	margin-left: 0.25rem;
+	font-size: 0.75rem;
 	text-decoration: underline;
 	cursor: pointer;
 `;
@@ -85,7 +85,7 @@ const ProductAlertModalWrapper = styled.div`
 	width: 100%;
 	grid-template-columns: 1.5fr 2fr;
 	grid-template-areas: 'images content';
-	grid-column-gap: 2rem;
+	grid-column-gap: 1.25rem;
 	color: ${colors.GREY['44']};
 
 	@media (max-width: 768px) {
@@ -94,7 +94,7 @@ const ProductAlertModalWrapper = styled.div`
 	}
 
 	.info {
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 	}
 `;
 
@@ -117,7 +117,7 @@ const ModalImages = styled.div`
 const ModalContent = styled.div`
 	grid-area: content;
 	align-self: center;
-	padding: 2.8rem 1.6rem;
+	padding: 1.75rem 1rem;
 
 	@media (max-width: 768px) {
 		width: 100vw;
@@ -127,8 +127,8 @@ const ModalContent = styled.div`
 const ContentTitle = styled.div`
 	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: 500;
-	font-size: 2.2rem;
-	margin-bottom: 1.6rem;
+	font-size: 1.375rem;
+	margin-bottom: 1rem;
 `;
 
 type Props = {

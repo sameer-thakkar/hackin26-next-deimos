@@ -62,18 +62,18 @@ export const SearchResults = ({
 dayjs.extend(advancedFormat);
 
 const SearchResultsWrapper = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 	margin: 0 auto;
 	width: 100%;
-	max-width: 125rem;
+	max-width: 78.125rem;
 
 	display: grid;
 	grid-template-columns: 3.25fr 1fr;
-	column-gap: 2.4rem;
+	column-gap: 1.5rem;
 `;
 
 const CardsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 2.4rem;
+	gap: 1.5rem;
 `;

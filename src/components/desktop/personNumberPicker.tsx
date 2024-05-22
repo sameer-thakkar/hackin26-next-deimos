@@ -32,7 +32,7 @@ const FinalPriceContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	column-gap: 0.4rem;
+	column-gap: 0.25rem;
 
 	p {
 		color: ${colors.GREY_DS.G2};
@@ -40,7 +40,7 @@ const FinalPriceContainer = styled.div`
 `;
 
 const OriginalPriceContainer = styled.div`
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 
 	p {
 		text-decoration: line-through;
@@ -55,16 +55,16 @@ const RemainingPaxCount = styled.div`
 	color: ${colors.GREY_DS.G2};
 
 	svg {
-		height: 1.2rem;
-		width: 1.2rem;
-		margin-right: 0.2rem;
+		height: 0.75rem;
+		width: 0.75rem;
+		margin-right: 0.125rem;
 	}
 	span {
-		height: 0.4rem;
-		width: 0.4rem;
+		height: 0.25rem;
+		width: 0.25rem;
 		background-color: ${colors.GREY_DS.G5};
 		border-radius: 100%;
-		margin: 0 0.6rem;
+		margin: 0 0.375rem;
 	}
 `;
 

@@ -18,12 +18,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 const ExperienceCategoryWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 1.2rem;
-	margin-top: 1.2rem;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
 
 	.product-category {
 		display: flex;
-		gap: 1.2rem;
+		gap: 0.75rem;
 		align-items: center;
 		text-transform: uppercase;
 		color: ${colors.GREY_DS['G3']};
@@ -32,10 +32,10 @@ const ExperienceCategoryWrapper = styled.div`
 
 	.dot-spacer {
 		background: ${colors.GREY_DS['G4a']};
-		height: 0.4rem;
-		width: 0.4rem;
-		border-radius: 1rem;
-		margin-top: 0.2rem;
+		height: 0.25rem;
+		width: 0.25rem;
+		border-radius: 0.625rem;
+		margin-top: 0.125rem;
 	}
 `;
 const ProductRating = styled.button<{ $hasReviews?: boolean }>`
@@ -47,7 +47,7 @@ const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
 
 		&.rating {
-			margin-left: 0.4rem;
+			margin-left: 0.25rem;
 		}
 
 		&.new {
@@ -57,7 +57,7 @@ const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 	}
 
 	.product-rating-text {
-		margin-left: 0.2rem;
+		margin-left: 0.125rem;
 		color: ${colors.CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 
@@ -72,7 +72,7 @@ const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 	}
 
 	svg {
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 `;
 

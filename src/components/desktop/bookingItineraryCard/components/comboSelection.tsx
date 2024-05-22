@@ -101,20 +101,20 @@ const DescriptionLayout = styled.div<{
 
 	display: flex;
 	cursor: ${({ $isOnSelectPage }) => !$isOnSelectPage && 'pointer'};
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 const DescriptionColumnLayout = styled(DescriptionLayout)`
 	flex-direction: column;
 	padding-top: 0;
 	padding-bottom: 0;
-	gap: 1.2rem;
+	gap: 0.75rem;
 `;
 
 const PaxLayout = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	width: 100%;
 `;
 
@@ -162,7 +162,7 @@ const TourSelection = styled.div`
 
 const TourDate = styled.div`
 	display: flex;
-	gap: 0.6rem;
+	gap: 0.375rem;
 	align-items: flex-start;
 `;
 

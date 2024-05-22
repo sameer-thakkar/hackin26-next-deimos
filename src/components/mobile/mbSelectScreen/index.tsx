@@ -48,20 +48,20 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 const PhotoGallery = dynamic(() => import('Components/mobile/photoGallery'));
 
 const InfoContainer = styled.div`
-	padding-bottom: 6rem;
+	padding-bottom: 3.75rem;
 `;
 
 const StyledBottomBar = styled.div`
 	width: 100%;
-	border-radius: 0.1rem;
+	border-radius: 0.0625rem;
 
-	box-shadow: 0 -0.2rem 0.6rem rgba(0, 0, 0, 0.08);
+	box-shadow: 0 -0.125rem 0.375rem rgba(0, 0, 0, 0.08);
 	z-index: 3;
 	position: fixed;
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	align-items: center;
 	justify-content: space-between;
 
@@ -84,27 +84,27 @@ const StyledBottomBar = styled.div`
 `;
 
 const MarkdownContainer = styled.div`
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	ul {
 		list-style: none;
 		margin-left: 0;
-		padding: 0 1.2rem;
+		padding: 0 0.75rem;
 		li {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-			margin-bottom: 0.375rem;
+			margin-bottom: 0.2344rem;
 			color: ${colors.GREY_DS.G3};
 			position: relative;
-			padding-left: 1.4rem;
+			padding-left: 0.875rem;
 		}
 		li::before {
 			content: '';
 			position: absolute;
-			top: 1.2rem;
+			top: 0.75rem;
 			left: 0;
 			display: inline-block;
 			background-color: ${colors.GREY_DS.G3};
-			height: 0.4rem;
-			width: 0.4rem;
+			height: 0.25rem;
+			width: 0.25rem;
 		}
 	}
 
@@ -129,34 +129,36 @@ const TabChildWrapper = styled.div`
 	flex-shrink: 0;
 	display: flex;
 	flex-direction: column;
-	row-gap: 4rem;
-	padding-top: 1.2rem;
+	row-gap: 2.5rem;
+	padding-top: 0.75rem;
 `;
 
 const Section = styled.div<{ addBottomMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	row-gap: 2.4rem;
+	row-gap: 1.5rem;
 	& > p {
-		margin-left: 2.4rem;
+		margin-left: 1.5rem;
 	}
 
-	${({ addBottomMargin }) => addBottomMargin && '	margin-bottom: 6.2rem;'}
+	${({ addBottomMargin }) => addBottomMargin && '\tmargin-bottom: 3.875rem;'}
 `;
 
 const Button = styled.button<{ deactivateNextButton?: boolean }>`
 	background-color: ${({ deactivateNextButton }) =>
 		deactivateNextButton ? colors.GREY_DS.G5 : colors.PURPS};
 	display: flex;
-	padding: 1.2rem 5rem;
+	padding: 0.75rem 3.125rem;
 	height: fit-content;
 	align-self: center;
 	text-align: center;
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	width: 100%;
 	cursor: pointer;
 	box-shadow: ${({ deactivateNextButton }) =>
-		deactivateNextButton ? '' : '0 0.8rem 1.5rem rgba(128, 0, 255, 0.3)'};
+		deactivateNextButton
+			? ''
+			: '0 0.5rem 0.9375rem rgba(128, 0, 255, 0.3)'};
 	justify-content: center;
 
 	.button-text {
@@ -166,12 +168,12 @@ const Button = styled.button<{ deactivateNextButton?: boolean }>`
 `;
 
 const NavWrapper = styled.div`
-	height: 5.6rem;
-	width: 3rem;
+	height: 3.5rem;
+	width: 1.875rem;
 	position: fixed;
 	z-index: 110;
 	top: 0rem;
-	left: 2rem;
+	left: 1.25rem;
 `;
 
 type SelectScreenProps = {
@@ -640,6 +642,6 @@ const SlideContainer = styled.div<{ $animationState: any }>`
 	width: 100%;
 	z-index: 1000;
 	transform: ${({ $animationState }) =>
-		$animationState === 'enter' ? 'translateY(0)' : 'translateY(20rem)'};
+		$animationState === 'enter' ? 'translateY(0)' : 'translateY(12.5rem)'};
 	transition: all 250ms cubic-bezier(0, 0, 0.3, 1);
 `;

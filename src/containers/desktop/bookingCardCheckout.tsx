@@ -148,13 +148,13 @@ const ComboBreakupSectionWrapper = styled.div`
 const TourBreakupSection = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 `;
 
 const TourDetails = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding: 1.2rem 2rem;
+	padding: 0.75rem 1.25rem;
 	background-color: ${colors.GREY.F8};
 `;
 
@@ -163,7 +163,7 @@ const TourTitle = styled.div<{ $selectionState?: boolean }>`
 	grid-template-areas: 'tour-number tour-name edit';
 	grid-template-columns: min-content auto min-content;
 	align-items: center;
-	padding-bottom: 0.6rem;
+	padding-bottom: 0.375rem;
 	border-bottom: ${({ $selectionState }) =>
 		$selectionState ? `1px dashed ${colors.GREY.E2}` : 'none'};
 `;
@@ -172,12 +172,12 @@ const TourNumber = styled.div`
 	grid-area: tour-number;
 	border-radius: 50%;
 	background-color: ${colors.GREY['44']};
-	margin-right: 1.2rem;
+	margin-right: 0.75rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 2.4rem;
-	width: 2.4rem;
+	height: 1.5rem;
+	width: 1.5rem;
 
 	.tour-number-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
@@ -207,7 +207,7 @@ const EditButton = styled.div`
 
 const SlotDetails = styled.div<{ $selectionState?: boolean }>`
 	display: ${({ $selectionState }) => ($selectionState ? 'block' : 'none')};
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 
 	.slot-details {
 		color: ${colors.GREY['66']};
@@ -216,14 +216,14 @@ const SlotDetails = styled.div<{ $selectionState?: boolean }>`
 `;
 
 const TourPaxBreakupSection = styled.div`
-	margin-top: 2rem;
-	padding: 0 2rem;
+	margin-top: 1.25rem;
+	padding: 0 1.25rem;
 `;
 
 const PaxDetails = styled.div`
 	display: flex;
 	justify-content: space-between;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 
 	&:last-child {
 		margin-bottom: 0;
@@ -242,18 +242,18 @@ const PaxPrice = styled.div`
 
 const SavedBooster = styled.div`
 	display: grid;
-	grid-column-gap: 0.4rem;
-	margin-top: 0.4rem;
-	padding: 0.4rem 0.6rem;
-	border-radius: 0.2rem;
+	grid-column-gap: 0.25rem;
+	margin-top: 0.25rem;
+	padding: 0.25rem 0.375rem;
+	border-radius: 0.125rem;
 	background: ${colors.SOOTHING_GREEN};
 	width: max-content;
 	grid-template-columns: auto auto;
 	align-items: center;
 
 	svg {
-		height: 1.3rem;
-		width: 1.3rem;
+		height: 0.8125rem;
+		width: 0.8125rem;
 	}
 `;
 
@@ -267,7 +267,7 @@ const BoosterText = styled.span`
 const EditLink = styled.a`
 	align-self: center;
 	text-align: right;
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 
 	&& {
 		color: ${colors.BEACH1};
@@ -277,12 +277,12 @@ const EditLink = styled.a`
 `;
 
 const PricingBlockWrapper = styled.div`
-	margin-top: 2rem;
-	padding-top: ${props => ((props as any).isCombo ? '0.8rem' : '0')};
+	margin-top: 1.25rem;
+	padding-top: ${props => ((props as any).isCombo ? '0.5rem' : '0')};
 
 	${LivePriceStripContainer} {
-		margin: 1.2rem -2rem;
-		padding: 1.2rem 2rem;
+		margin: 0.75rem -1.25rem;
+		padding: 0.75rem 1.25rem;
 		background-color: ${colors.GREY_DS.G8};
 	}
 `;
@@ -297,8 +297,8 @@ const Separator = styled.div`
 
 const CVRBoosterContainer = styled.div`
 	display: grid;
-	grid-row-gap: 1.2rem;
-	margin: 2rem 0;
+	grid-row-gap: 0.75rem;
+	margin: 1.25rem 0;
 `;
 
 const StyledContainer = styled.div<{ marginTop?: number }>`
@@ -342,26 +342,26 @@ const StyledContainerItem = styled.div`
 `;
 
 const SlotDescription = styled.div`
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 `;
 
 const PromocodeSubtext = styled.div`
 	color: ${colors.BEACH1};
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 `;
 
 const IconTextWrapper = styled.div`
 	display: grid;
-	gap: 0.8rem;
-	margin-top: 2rem;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
 `;
 
 const IconTextItem = styled.div`
 	display: grid;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	grid-template-columns: auto 1fr;
 	align-items: center;
 
@@ -373,9 +373,9 @@ const IconTextItem = styled.div`
 		// @ts-expect-error TS(2339): Property '$justifyItems' does not exist on type 'P... Remove this comment to see the full error message
 		$justifyItems,
 	}) => $justifyItems && `justify-items: ${$justifyItems};`}
-	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+    svg {
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
@@ -387,9 +387,9 @@ const IconLabel = styled.div`
 `;
 
 const StickyElementContainer = styled.div`
-	padding: 2rem;
-	border-width: 0.1rem;
-	border-radius: 0.5rem;
+	padding: 1.25rem;
+	border-width: 0.0625rem;
+	border-radius: 0.3125rem;
 	border-color: ${colors.GREY_DS.G6};
 
 	.mt-2 {

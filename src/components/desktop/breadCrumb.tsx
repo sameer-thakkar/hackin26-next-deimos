@@ -6,8 +6,8 @@ import { clone } from 'Utils/gen';
 import colors from 'Static/typography/colors';
 
 const BreadCrumbWrapper = styled.div`
-	margin: 3.2rem auto 2rem;
-	width: 120rem;
+	margin: 2rem auto 1.25rem;
+	width: 75rem;
 `;
 
 const LinkWrapper = styled.span`
@@ -18,14 +18,14 @@ const LinkWrapper = styled.span`
 	a,
 	span {
 		color: ${colors.GREY['88']};
-		font-size: 1.2rem !important;
+		font-size: 0.75rem !important;
 		display: block;
 	}
 
 	svg {
-		width: 0.6em;
-		height: 0.6em;
-		margin: 0 0.5em;
+		width: 0.375rem;
+		height: 0.375rem;
+		margin: 0 0.3125rem;
 	}
 `;
 

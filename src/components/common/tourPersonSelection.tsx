@@ -19,10 +19,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const TourPersonSelectionWrapper = styled.div`
 	width: 100%;
-	margin-top: 4rem;
+	margin-top: 2.5rem;
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -31,17 +31,17 @@ const CorePersonSelection = styled.div`
 	width: 100%;
 	box-sizing: border-box;
 	display: grid;
-	grid-row-gap: 2.4rem;
+	grid-row-gap: 1.5rem;
 
 	.person-profile {
 		display: grid;
-		grid-template-columns: 40rem max-content auto;
+		grid-template-columns: 25rem max-content auto;
 		width: 100%;
 		box-sizing: border-box;
 		font-family: ${fonts.HALYARD.TEXT};
 
 		.profile-description {
-			margin-right: 2.4rem;
+			margin-right: 1.5rem;
 
 			.profile-type {
 				width: 100%;
@@ -53,7 +53,7 @@ const CorePersonSelection = styled.div`
 
 			.profile-text {
 				width: 100%;
-				margin-top: 0.8rem;
+				margin-top: 0.5rem;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				color: ${colors.GREY['66']};
 			}
@@ -66,7 +66,7 @@ const CorePersonSelection = styled.div`
 
 				.final-price {
 					margin: 0;
-					font-size: 1.2em;
+					font-size: 0.75rem;
 					font-weight: 500;
 					color: ${colors.CHARCOAL};
 					text-align: right;
@@ -74,7 +74,7 @@ const CorePersonSelection = styled.div`
 
 				.original-price {
 					margin: 0;
-					font-size: 1.2em;
+					font-size: 0.75rem;
 					font-weight: 500;
 					opacity: 0.5;
 					text-decoration: line-through;
@@ -104,7 +104,7 @@ const CorePersonSelection = styled.div`
 			display: flex;
 			justify-content: flex-end;
 			align-items: center;
-			margin-right: 2rem;
+			margin-right: 1.25rem;
 
 			.list-price {
 				margin: 0;
@@ -120,12 +120,12 @@ const CorePersonSelection = styled.div`
 		border-top: 1px solid #eee;
 		width: 100%;
 		justify-content: space-between;
-		padding: 1em 0;
-		margin-top: 2em;
+		padding: 0.625rem 0;
+		margin-top: 1.25rem;
 
 		.split-left {
 			span {
-				font-size: 1.6em;
+				font-size: 1rem;
 				color: ${colors.CHARCOAL};
 				font-weight: 900;
 			}
@@ -134,7 +134,7 @@ const CorePersonSelection = styled.div`
 		.split-right {
 			span {
 				font-family: ${fonts.HALYARD.DISPLAY};
-				font-size: 1.6em;
+				font-size: 1rem;
 				font-weight: 500;
 				color: ${colors.CHARCOAL};
 			}
@@ -147,7 +147,7 @@ const CorePersonSelection = styled.div`
 		text-align: left;
 		font-family: ${fonts.HALYARD.TEXT};
 		color: ${colors.PURPS};
-		font-size: 1.4em;
+		font-size: 0.875rem;
 		margin-bottom: 0;
 
 		.tap-types {
@@ -174,7 +174,7 @@ const CorePersonSelection = styled.div`
 		.selection-container {
 			position: absolute;
 			box-sizing: border-box;
-			padding: 2em;
+			padding: 1.25rem;
 			bottom: 0;
 			width: 100%;
 			background-color: ${colors.WHITE};
@@ -183,25 +183,25 @@ const CorePersonSelection = styled.div`
 
 			.title {
 				width: 100%;
-				font-size: 1.6em;
+				font-size: 1rem;
 				color: ${colors.CHARCOAL};
 				font-weight: 900;
 				margin: 0;
 				text-transform: capitalize;
-				padding-bottom: 1em;
-				margin-bottom: 0.5em;
+				padding-bottom: 0.625rem;
+				margin-bottom: 0.3125rem;
 				border-bottom: solid 0.5px ${colors.GREY[88]};
 			}
 
 			.person-profile {
-				height: 7em;
+				height: 4.375rem;
 				position: relative;
 				align-items: flex-start;
 				margin: 0;
-				padding: 1.5em 0;
+				padding: 0.9375rem 0;
 
 				.profile-description {
-					margin-right: 2rem;
+					margin-right: 1.25rem;
 					width: auto;
 					flex: 1;
 					flex-wrap: nowrap;
@@ -213,8 +213,8 @@ const CorePersonSelection = styled.div`
 					}
 
 					.profile-text {
-						margin-top: 0.3em;
-						margin-left: 1em;
+						margin-top: 0.1875rem;
+						margin-left: 0.625rem;
 
 						&:before {
 							content: '(';
@@ -229,9 +229,9 @@ const CorePersonSelection = styled.div`
 						display: flex;
 						position: absolute;
 						left: 0;
-						bottom: 0.9em;
+						bottom: 0.5625rem;
 						width: initial;
-						font-size: 1.2rem;
+						font-size: 0.75rem;
 						font-weight: 400;
 
 						&:after {
@@ -240,15 +240,15 @@ const CorePersonSelection = styled.div`
 
 						.final-price {
 							margin: 0;
-							font-size: 1.2em;
+							font-size: 0.75rem;
 							font-weight: 400;
 							color: ${colors.CHARCOAL};
 						}
 
 						.original-price {
 							display: none;
-							margin: 0 0.5em;
-							font-size: 1.2em;
+							margin: 0 0.3125rem;
+							font-size: 0.75rem;
 							font-weight: 400;
 							opacity: 0.5;
 							text-decoration: line-through;
@@ -262,9 +262,9 @@ const CorePersonSelection = styled.div`
 					flex-direction: column;
 					position: absolute;
 					left: 0;
-					bottom: 0.9em;
-					width: 10em;
-					font-size: 1.2rem;
+					bottom: 0.5625rem;
+					width: 6.25rem;
+					font-size: 0.75rem;
 					font-weight: 400;
 
 					&:after {
@@ -274,7 +274,7 @@ const CorePersonSelection = styled.div`
 					.list-price {
 						margin: 0;
 						font-family: ${fonts.HALYARD.DISPLAY};
-						font-size: 1.2em;
+						font-size: 0.75rem;
 						font-weight: 400;
 						color: ${colors.CHARCOAL};
 						text-align: right;
@@ -283,8 +283,8 @@ const CorePersonSelection = styled.div`
 			}
 
 			.core-button {
-				width: 12.6rem;
-				margin-top: 1em;
+				width: 7.875rem;
+				margin-top: 0.625rem;
 				align-self: flex-end;
 			}
 		}
@@ -298,7 +298,7 @@ const CorePersonSelection = styled.div`
 		.person-profile {
 			align-items: center;
 			grid-template-columns: repeat(3, 1fr);
-			padding-bottom: 2rem;
+			padding-bottom: 1.25rem;
 			border-bottom: 1px dashed ${colors.GREY.E2};
 
 			&:last-child {
@@ -310,14 +310,14 @@ const CorePersonSelection = styled.div`
 
 				.profile-type {
 					font-weight: 500;
-					font-size: 1.5rem;
-					line-height: 2rem;
+					font-size: 0.9375rem;
+					line-height: 1.25rem;
 				}
 
 				.profile-text {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 					color: ${colors.GREY['88']};
-					margin-top: 0.4rem;
+					margin-top: 0.25rem;
 				}
 			}
 
@@ -327,8 +327,8 @@ const CorePersonSelection = styled.div`
 				margin-left: 0;
 
 				.action-handle {
-					height: 3.2rem;
-					width: 3.2rem;
+					height: 2rem;
+					width: 2rem;
 				}
 
 				.disabled {
@@ -364,7 +364,7 @@ const PriceWrapper = styled.div<{ selectionCount?: boolean }>`
 
 	.scratch-price {
 		color: ${colors.GREY_DS.G3};
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		text-decoration: line-through;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}

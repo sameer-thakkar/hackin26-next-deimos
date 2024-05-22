@@ -55,13 +55,13 @@ const ShowInputPromoCodeWrapper = styled.div``;
 const PromocodeContainer = styled.div`
 	display: grid;
 	grid-template-columns: auto auto auto;
-	grid-column-gap: 1.2rem;
+	grid-column-gap: 0.75rem;
 	justify-content: left;
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 	width: 100%;
 
 	input {
-		min-width: 28.2rem;
+		min-width: 17.625rem;
 	}
 
 	button {
@@ -103,11 +103,11 @@ const PromocodeContainer = styled.div`
 `;
 
 const PromoCodeContent = styled.div`
-	margin-top: 3.2rem;
-	margin-bottom: 0.8rem;
+	margin-top: 2rem;
+	margin-bottom: 0.5rem;
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -137,8 +137,8 @@ const LoaderWrapper = styled.div`
 	position: relative;
 
 	${InlineLoader} {
-		width: 4rem;
-		height: 4rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;

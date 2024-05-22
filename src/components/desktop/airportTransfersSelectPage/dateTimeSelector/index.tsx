@@ -183,6 +183,6 @@ export const DateTimeSelector = ({
 
 const Separator = styled.div`
 	width: 1px;
-	height: 2.4rem;
+	height: 1.5rem;
 	background-color: ${COLORS.GRAY.G6};
 `;

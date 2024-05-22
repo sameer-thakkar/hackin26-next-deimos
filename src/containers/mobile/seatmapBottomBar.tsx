@@ -34,7 +34,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;
-	height: 7.2em;
+	height: 4.5rem;
 	background-color: #ffffff;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	z-index: 1000;
@@ -42,7 +42,7 @@ const BottomBarWrapper = styled.div`
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 	justify-content: space-between;
 	display: none;
 
@@ -68,19 +68,19 @@ const BottomBarWrapper = styled.div`
 
 	.date-time {
 		color: ${colors.GREY_DS.G3};
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 
 	.call-to-action {
 		height: 100%;
-		border-radius: 0.8rem;
-		height: 4.4rem;
-		margin-top: 0.2rem;
+		border-radius: 0.5rem;
+		height: 2.75rem;
+		margin-top: 0.125rem;
 		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 
 		&.call-to-action-button {
-			padding: 1.1rem 6.1rem 1.3rem;
+			padding: 0.6875rem 3.8125rem 0.8125rem;
 			text-transform: capitalize;
 
 			span {

@@ -54,12 +54,12 @@ import TimeList from './timeList';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {
-		margin: 1.6rem 0 0.2rem;
+		margin: 1rem 0 0.125rem;
 	}
 `;
 
 const TimeSelectionWrapper = styled.div`
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 `;
 
 type SeatmapSelectScreenProps = {

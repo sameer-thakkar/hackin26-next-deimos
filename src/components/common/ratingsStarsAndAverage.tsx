@@ -26,7 +26,7 @@ const Wrapper = styled.div`
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 `;
 
@@ -34,17 +34,17 @@ const RatingsAverage = styled.div`
 	display: flex;
 	align-items: center;
 	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-	font-size: 3.6rem;
+	font-size: 2.25rem;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	margin-top: -1rem;
-	gap: 0.5rem;
+	margin-top: -0.625rem;
+	gap: 0.3125rem;
 
 	svg {
 		transform: translateY(5%);
 		align-self: center;
 		display: inline-block;
-		height: 2.8rem;
-		width: 2.8rem;
+		height: 1.75rem;
+		width: 1.75rem;
 	}
 
 	@media (max-width: 768px) {

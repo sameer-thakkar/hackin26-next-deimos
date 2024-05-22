@@ -82,7 +82,7 @@ export function TransfersSearchForm({
 
 const PageContainer = styled.div`
 	height: 100svh;
-	padding: 2.4rem;
+	padding: 1.5rem;
 	background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
 
 	${InputsWrapper} {
@@ -90,15 +90,15 @@ const PageContainer = styled.div`
 		grid-template-columns: 1fr;
 		grid-auto-flow: row;
 
-		grid-row-gap: 1.6rem;
+		grid-row-gap: 1rem;
 
 		// slideUpPopup.tsx
 		.slideup-popup-content-wrapper {
-			padding-bottom: 2rem;
+			padding-bottom: 1.25rem;
 		}
 
 		.slideup-popup-slide-body {
-			height: calc(100% - 7.2rem);
+			height: calc(100% - 4.5rem);
 			position: relative;
 			overflow: hidden !important;
 		}
@@ -106,6 +106,6 @@ const PageContainer = styled.div`
 
 	.search-button {
 		width: 100%;
-		padding: 1.2rem;
+		padding: 0.75rem;
 	}
 `;

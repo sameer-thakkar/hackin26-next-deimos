@@ -23,17 +23,17 @@ const Layout = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	border-top: ${({ $isDesktop }) =>
 		$isDesktop && `1px solid ${colors.GREY_DS.G6}`};
 	padding: ${({ $isDesktop }) =>
-		$isDesktop ? `1.6rem 0` : `0.4rem 0 0.8rem`};
+		$isDesktop ? `1rem 0` : `0.25rem 0 0.5rem`};
 `;
 
 const Row = styled.div`
 	display: flex;
 	justify-content: space-between;
-	gap: 0.8rem;
+	gap: 0.5rem;
 `;
 
 const Selection = styled.div<{ $color?: string; $isDesktop: boolean }>`

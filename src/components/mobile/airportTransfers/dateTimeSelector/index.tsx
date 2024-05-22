@@ -232,5 +232,5 @@ export const DateTimeSelectorMobile = () => {
 
 const DateTimeContainer = styled.div`
 	display: flex;
-	gap: 1.2rem;
+	gap: 0.75rem;
 `;

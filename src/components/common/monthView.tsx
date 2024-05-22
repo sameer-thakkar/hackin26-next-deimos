@@ -25,41 +25,41 @@ const DateText = styled.span`
 const MonthViewStyled = styled.div`
 	overflow: auto;
 	cursor: pointer;
-	width: 28.2em;
+	width: 17.625rem;
 
 	.week-container {
 		display: flex;
-		width: 28.2em;
+		width: 17.625rem;
 		background: ${colors.GREY_DS.G8};
-		border-radius: 0.4em;
+		border-radius: 0.25rem;
 	}
 
 	.week-day,
 	.month-view-day {
 		display: inline-block;
 		text-align: center;
-		width: 3.42857142857rem;
-		margin: 0 0.2rem;
-		height: 3.2em;
+		width: 2.1429rem;
+		margin: 0 0.125rem;
+		height: 2rem;
 		vertical-align: middle;
-		line-height: 3.42857142857em;
+		line-height: 2.1429rem;
 		text-transform: capitalize;
 		position: relative;
 	}
 
 	.today-date {
-		width: 0.4em;
-		height: 0.4em;
+		width: 0.25rem;
+		height: 0.25rem;
 		border-radius: 50%;
 		background: ${colors.PURPS};
 		position: absolute;
-		top: 2.4em;
-		left: 1.414285715em;
+		top: 1.5rem;
+		left: 0.8839rem;
 	}
 
 	.month-view-day {
 		cursor: pointer;
-		margin-top: 1.2em;
+		margin-top: 0.75rem;
 
 		&.prev,
 		&.next {
@@ -67,7 +67,7 @@ const MonthViewStyled = styled.div`
 		}
 
 		&.highlighted {
-			border-radius: 0.6em;
+			border-radius: 0.375rem;
 			background: ${colors.PURPS_LEVEL[10]};
 
 			span.day-text {
@@ -76,61 +76,61 @@ const MonthViewStyled = styled.div`
 		}
 
 		&:hover {
-			border-radius: 0.6em;
+			border-radius: 0.375rem;
 			background: ${colors.GREY_DS.G7};
 		}
 	}
 
 	.week-text {
-		font-size: 1.4em;
+		font-size: 0.875rem;
 		color: ${colors.GREY_DS.G4};
-		line-height: 1.1428571429em;
+		line-height: 0.7143rem;
 	}
 
 	.day-text {
-		font-size: 1.5em;
+		font-size: 0.9375rem;
 		color: ${colors.GREY_DS.G3};
-		line-height: 1.3333333333em;
+		line-height: 0.8333rem;
 	}
 
 	@media (max-width: 768px) {
 		overflow: auto;
 		cursor: pointer;
-		width: calc(100vw - 4.8em);
+		width: calc(100vw - 3rem);
 
 		.week-container {
 			display: flex;
-			width: calc(100vw - 4.8em);
+			width: calc(100vw - 3rem);
 			background: ${colors.GREY_DS.G8};
-			border-radius: 0.4em;
+			border-radius: 0.25rem;
 		}
 
 		.week-day,
 		.month-view-day {
 			display: inline-block;
 			text-align: center;
-			width: calc(14.2857142857vw - 0.6857142857142rem - 0.4rem);
-			margin: 0 0.2rem;
-			height: 3.2em;
+			width: calc(14.2857142857vw - 0.4286rem - 0.25rem);
+			margin: 0 0.125rem;
+			height: 2rem;
 			vertical-align: middle;
-			line-height: calc(14.2857142857vw - 0.6857142857142em - 0.8em);
+			line-height: calc(14.2857142857vw - 0.4286rem - 0.5rem);
 			text-transform: capitalize;
 			position: relative;
 		}
 
 		.today-date {
-			width: 0.4em;
-			height: 0.4em;
+			width: 0.25rem;
+			height: 0.25rem;
 			border-radius: 50%;
 			background: ${colors.PURPS};
 			position: absolute;
-			top: 2.75em;
-			left: calc(7.142855vw - 0.82857em);
+			top: 1.7188rem;
+			left: calc(7.142855vw - 0.5179rem);
 		}
 
 		.month-view-day {
 			cursor: pointer;
-			margin-top: 1.2em;
+			margin-top: 0.75rem;
 
 			&.prev,
 			&.next {
@@ -138,7 +138,7 @@ const MonthViewStyled = styled.div`
 			}
 
 			&.highlighted {
-				border-radius: 0.6em;
+				border-radius: 0.375rem;
 				background: ${colors.PURPS};
 
 				span.day-text {
@@ -148,15 +148,15 @@ const MonthViewStyled = styled.div`
 		}
 
 		.week-text {
-			font-size: 1.4em;
+			font-size: 0.875rem;
 			color: ${colors.GREY_DS.G4};
-			line-height: 1.1428571429em;
+			line-height: 0.7143rem;
 		}
 
 		.day-text {
-			font-size: 1.5em;
+			font-size: 0.9375rem;
 			color: ${colors.GREY_DS.G3};
-			line-height: 1.3333333333em;
+			line-height: 0.8333rem;
 		}
 	}
 `;

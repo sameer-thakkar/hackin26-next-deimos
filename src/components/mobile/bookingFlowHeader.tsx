@@ -36,13 +36,13 @@ const HeaderWrapper = styled.div<{ $showDateTime?: boolean }>`
 
 	.header-chat-button {
 		position: absolute;
-		right: 2.4rem;
+		right: 1.5rem;
 		text-decoration: none;
-		line-height: 1em;
+		line-height: 0.625rem;
 		z-index: 999;
-		height: 2rem;
-		width: 2rem;
-		top: ${({ $showDateTime }) => $showDateTime && '1.6rem'};
+		height: 1.25rem;
+		width: 1.25rem;
+		top: ${({ $showDateTime }) => $showDateTime && '1rem'};
 	}
 `;
 
@@ -50,13 +50,13 @@ const HeaderContainer = styled.div`
 	display: flex;
 	vertical-align: middle;
 	align-items: center;
-	height: 4rem;
+	height: 2.5rem;
 	margin: 0 auto;
 	position: relative;
 
 	.close-button-wrapper {
-		width: 5em;
-		padding: 1.5em;
+		width: 3.125rem;
+		padding: 0.9375rem;
 		z-index: 1;
 	}
 `;
@@ -67,7 +67,7 @@ const HeaderContent = styled.div<{ $isTransparent: boolean }>`
 	text-align: center;
 	display: flex;
 	flex-direction: column;
-	gap: 1.2rem;
+	gap: 0.75rem;
 `;
 
 type BookingFlowHeaderProps = {

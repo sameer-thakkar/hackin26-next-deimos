@@ -14,13 +14,13 @@ export const InputDisplay = styled.input<{
 	width: 100%;
 	padding: ${({ placeholder, $useNativePlaceholder }) =>
 		placeholder && !$useNativePlaceholder
-			? '2.4rem 1.2rem 1rem 3.6rem'
-			: '1.8rem 1.2rem 1.8rem 3.6rem'};
+			? '1.5rem 0.75rem 0.625rem 2.25rem'
+			: '1.125rem 0.75rem 1.125rem 2.25rem'};
 	border: 1px solid ${COLORS.GRAY.G6};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	text-overflow: ellipsis;
 
-	height: 5.6rem;
+	height: 3.5rem;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
@@ -39,16 +39,16 @@ export const InputDisplay = styled.input<{
 
 	:not(:placeholder-shown) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		line-height: 2rem;
+		line-height: 1.25rem;
 	}
 
 	${({ placeholder }) =>
 		!placeholder &&
 		`
-		svg {
-			top: 1.8rem;
-		}
-	`}
+        svg {
+            top: 1.125rem;
+        }
+    `}
 
 	::selection {
 		background: ${COLORS.PURPS.LIGHT_TONE_3};
@@ -68,8 +68,8 @@ export const FieldWrapper = styled(LocationSearchWrapper)<{
 		transition: 0.2s;
 		position: absolute;
 		display: block;
-		top: calc(50% - 0.9rem);
-		left: 3.8rem;
+		top: calc(50% - 0.5625rem);
+		left: 2.375rem;
 		pointer-events: none;
 
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -79,8 +79,8 @@ export const FieldWrapper = styled(LocationSearchWrapper)<{
 			`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 
-			top: 0.8rem;
-		 `};
+            top: 0.5rem;
+         `};
 
 		color: ${COLORS.GRAY.G4};
 
@@ -90,11 +90,11 @@ export const FieldWrapper = styled(LocationSearchWrapper)<{
 
 export const IconWrapper = styled.span`
 	position: absolute;
-	top: calc(50% - 0.8rem);
-	left: 1.3rem;
+	top: calc(50% - 0.5rem);
+	left: 0.8125rem;
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 `;

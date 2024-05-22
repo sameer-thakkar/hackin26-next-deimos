@@ -16,34 +16,34 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const CalendarWrapper = styled.div`
-	position: absolute;
-	margin-top: 0.4rem;
-	background: ${colors.WHITE};
+    position: absolute;
+    margin-top: 0.25rem;
+    background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY_DS.G6};
-	border-radius: 0.4rem;
-	max-height: 26.4rem;
-	overflow-y: auto;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-	min-width: 24rem;
-	width: max-content;
-	z-index: 1;
-	right: 1.8rem;
-	display: flex;
-	flex-direction: column;
+    border-radius: 0.25rem;
+    max-height: 16.5rem;
+    overflow-y: auto;
+    box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+    min-width: 15rem;
+    width: max-content;
+    z-index: 1;
+    right: 1.125rem;
+    display: flex;
+    flex-direction: column;
 
-	&::-webkit-overflow-scrolling: touch;
+    &::-webkit-overflow-scrolling: touch;
 
-	&::-webkit-scrollbar-track {
-		background-color: ${colors.GREY_DS.G7};
-	}
+    &::-webkit-scrollbar-track {
+        background-color: ${colors.GREY_DS.G7};
+    }
 
-	&::-webkit-scrollbar {
-		width: 0.2em;
-		height: 0.2em;
-	}
+    &::-webkit-scrollbar {
+        width: 0.125rem;
+        height: 0.125rem;
+    }
 
-	&::-webkit-scrollbar-thumb {
-		background-color: ${colors.GREY_DS.G5};
+    &::-webkit-scrollbar-thumb {
+        background-color: ${colors.GREY_DS.G5};
 	}
 `;
 
@@ -73,8 +73,8 @@ const SelectedAndHoveredState = css`
 `;
 
 const StyledDate = styled.div`
-	padding: 1.2rem 0.8rem 1.2rem 1.2rem;
-	height: 4.4rem;
+	padding: 0.75rem 0.5rem 0.75rem 0.75rem;
+	height: 2.75rem;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -87,7 +87,7 @@ const StyledDate = styled.div`
 	}
 
 	.price-wrapper {
-		margin-left: 4.8rem;
+		margin-left: 3rem;
 
 		.original-price {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
@@ -99,21 +99,21 @@ const StyledDate = styled.div`
 				content: '';
 				position: absolute;
 				width: 100%;
-				top: calc(50% - 0.05rem);
-				border-bottom: 0.1rem solid ${colors.GREY_DS.G4a};
+				top: calc(50% - 0.0313rem);
+				border-bottom: 0.0625rem solid ${colors.GREY_DS.G4a};
 			}
 		}
 
 		.display-price {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			color: ${colors.GREY_DS.G2};
-			margin-left: 0.4rem;
+			margin-left: 0.25rem;
 
 			&.min-price {
 				color: ${colors.OKAY_GREEN_DARK_TONE};
 				background: ${colors.SOOTHING_GREEN};
-				padding: 0 0.1rem;
-				border-radius: 0.2rem;
+				padding: 0 0.0625rem;
+				border-radius: 0.125rem;
 			}
 		}
 	}

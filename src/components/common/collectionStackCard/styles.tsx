@@ -10,7 +10,7 @@ export const StyledCollectionStackCard = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	width: 27rem;
+	width: 16.875rem;
 	flex-shrink: 0;
 	position: relative;
 	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
@@ -21,26 +21,26 @@ export const StyledCollectionStackCard = styled.div<{
 		width: 100%;
 		position: absolute;
 		left: 0;
-		top: -1.4rem;
+		top: -0.875rem;
 		transition: top 300ms cubic-bezier(0.7, 0, 0.3, 1);
 
 		&-card-1 {
-			height: 0.7rem;
-			margin: 0 2.6rem -0.1rem;
+			height: 0.4375rem;
+			margin: 0 1.625rem -0.0625rem;
 			background: ${Colors.GREY.G8};
 			border: 1px solid ${Colors.GREY.E2};
-			border-top-left-radius: 0.375rem;
-			border-top-right-radius: 0.375rem;
+			border-top-left-radius: 0.2344rem;
+			border-top-right-radius: 0.2344rem;
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1);
 		}
 
 		&-card-2 {
-			height: 0.9rem;
+			height: 0.5625rem;
 			background: ${Colors.WHITE};
-			margin: 0 1.5rem -0.1rem;
+			margin: 0 0.9375rem -0.0625rem;
 			border: 1px solid ${Colors.GREY.E2};
-			border-top-left-radius: 0.4rem;
-			border-top-right-radius: 0.4rem;
+			border-top-left-radius: 0.25rem;
+			border-top-right-radius: 0.25rem;
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1);
 		}
 	}
@@ -49,12 +49,12 @@ export const StyledCollectionStackCard = styled.div<{
 		display: flex;
 		flex-direction: column;
 		width: 100%;
-		border-radius: 1.2rem;
+		border-radius: 0.75rem;
 		justify-content: flex-end;
 		border: 1px solid ${Colors.GREY.E2};
 		position: relative;
 		overflow: hidden;
-		height: 32.2rem;
+		height: 20.125rem;
 		clip-path: view-box;
 		background: ${Colors.DARK_PURPLE_CARD_BG};
 
@@ -74,7 +74,7 @@ export const StyledCollectionStackCard = styled.div<{
 			justify-content: flex-end;
 			z-index: 4;
 			width: 100%;
-			padding: 8rem 1.6rem 1.6rem;
+			padding: 5rem 1rem 1rem;
 			background: linear-gradient(
 				186deg,
 				rgba(21, 1, 42, 0) 17.34%,
@@ -85,7 +85,7 @@ export const StyledCollectionStackCard = styled.div<{
 		.card-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			color: ${Colors.WHITE};
-			margin-bottom: 0.4rem;
+			margin-bottom: 0.25rem;
 		}
 
 		.card-description {
@@ -96,9 +96,9 @@ export const StyledCollectionStackCard = styled.div<{
 			-webkit-box-orient: vertical;
 			overflow: hidden;
 			text-overflow: ellipsis;
-			margin-bottom: ${({ $isInView }) => ($isInView ? '0.8rem' : '0')};
+			margin-bottom: ${({ $isInView }) => ($isInView ? '0.5rem' : '0')};
 			display: -webkit-box;
-			height: ${({ $isInView }) => ($isInView ? '6rem' : '0')};
+			height: ${({ $isInView }) => ($isInView ? '3.75rem' : '0')};
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1);
 		}
 
@@ -109,19 +109,19 @@ export const StyledCollectionStackCard = styled.div<{
 	}
 
 	@media only screen and (min-width: 768px), print {
-		width: 28.2rem;
+		width: 17.625rem;
 		flex-shrink: unset;
 
 		.main-card {
-			height: 35.6rem;
+			height: 22.25rem;
 
 			.content-container {
-				padding-top: 10.2rem;
+				padding-top: 6.375rem;
 			}
 
 			.card-heading {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-				margin-bottom: 0.8rem;
+				margin-bottom: 0.5rem;
 			}
 
 			.card-description {
@@ -137,21 +137,21 @@ export const StyledCollectionStackCard = styled.div<{
 
 		&:hover {
 			.stack {
-				top: -0.8rem;
+				top: -0.5rem;
 
 				&-card-1 {
-					height: 0.5rem;
+					height: 0.3125rem;
 				}
 
 				&-card-2 {
-					height: 0.5rem;
+					height: 0.3125rem;
 				}
 			}
 
 			.main-card {
 				.card-description {
-					height: 6rem;
-					margin-bottom: 0.8rem;
+					height: 3.75rem;
+					margin-bottom: 0.5rem;
 				}
 
 				.image-container {
@@ -167,14 +167,14 @@ export const StyledCollectionStackCard = styled.div<{
 		css`
 			@media only screen and (max-width: 767px), print {
 				.stack {
-					top: -0.8rem;
+					top: -0.5rem;
 
 					&-card-1 {
-						height: 0.5rem;
+						height: 0.3125rem;
 					}
 
 					&-card-2 {
-						height: 0.5rem;
+						height: 0.3125rem;
 					}
 				}
 

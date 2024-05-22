@@ -58,9 +58,9 @@ const DrawerContainer = styled.div<{
 		position: absolute;
 		width: 100%;
 		background: white;
-		border-top-left-radius: 2rem;
-		border-top-right-radius: 2rem;
-		padding-bottom: 6em;
+		border-top-left-radius: 1.25rem;
+		border-top-right-radius: 1.25rem;
+		padding-bottom: 3.75rem;
 		overflow-y: scroll;
 
 		transform: ${({ $animationState }) =>
@@ -78,7 +78,7 @@ const DrawerContainer = styled.div<{
 				: ''}
 
 		.slideup-popup-slide-body {
-			padding: 0 1.6rem;
+			padding: 0 1rem;
 			background: white;
 			display: flex;
 
@@ -89,7 +89,7 @@ const DrawerContainer = styled.div<{
 
 			-webkit-overflow-scrolling: touch;
 			.mobile-person-selection {
-				margin-top: 0.8rem;
+				margin-top: 0.5rem;
 			}
 		}
 		&.full-width .slideup-popup-slide-body {
@@ -109,18 +109,18 @@ const Background = styled.div`
 
 const Header = styled.div<{ headerPaddingBottom?: number }>`
 	display: grid;
-	grid-template-columns: 1fr 2rem;
-	padding: 1.6rem;
+	grid-template-columns: 1fr 1.25rem;
+	padding: 1rem;
 	position: sticky;
 	top: 0;
 	z-index: 1;
 	background: ${colors.WHITE};
-	border-top-left-radius: 2rem;
-	border-top-right-radius: 2rem;
+	border-top-left-radius: 1.25rem;
+	border-top-right-radius: 1.25rem;
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 	padding-bottom: ${({ headerPaddingBottom }) =>
-		headerPaddingBottom ? `${headerPaddingBottom}rem` : '1.6rem'};
+		headerPaddingBottom ? `${headerPaddingBottom}rem` : '1rem'};
 `;
 
 export interface ISlideUpPopupRef {

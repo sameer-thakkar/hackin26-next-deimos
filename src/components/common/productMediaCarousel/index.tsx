@@ -243,8 +243,8 @@ const ProductCardMediaCarousel = ({
 						}
 						marginOverride={isDesktop ? undefined : 6}
 						activeSlideTimer={autoPlayTimeMs}
-						tabSize={2.4}
-						dotSize={0.6}
+						tabSize={1.5}
+						dotSize={0.375}
 					/>
 				</PagintorContainer>
 			</Conditional>

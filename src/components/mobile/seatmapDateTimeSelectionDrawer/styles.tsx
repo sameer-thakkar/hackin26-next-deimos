@@ -34,7 +34,7 @@ export const SeatmapDateTimeSelectionWrapper = styled.div<{
 			height: 85dvh;
 		}
 		to {
-			height: 48.2rem;
+			height: 30.125rem;
 		}
 	}
 	@keyframes fromZero {
@@ -42,12 +42,12 @@ export const SeatmapDateTimeSelectionWrapper = styled.div<{
 			height: 0;
 		}
 		to {
-			height: 48.2rem;
+			height: 30.125rem;
 		}
 	}
 	@keyframes toCalendar {
 		0% {
-			height: 48.2rem;
+			height: 30.125rem;
 			z-index: 300000;
 		}
 		99% {
@@ -64,7 +64,7 @@ export const SeatmapDateTimeSelectionWrapper = styled.div<{
 	}
 	@keyframes toZero {
 		from {
-			height: 48.2rem;
+			height: 30.125rem;
 		}
 		to {
 			height: 0;
@@ -85,13 +85,13 @@ export const SeatmapDateTimeSelectionWrapper = styled.div<{
 	left: 0;
 	width: 100vw;
 	height: 0;
-	border-top: solid 0.1rem ${colors.GREY.E2};
+	border-top: solid 0.0625rem ${colors.GREY.E2};
 	background-color: white;
 	text-align: center;
 	display: flex;
 	flex-direction: column;
-	border-top-left-radius: 2rem;
-	border-top-right-radius: 2rem;
+	border-top-left-radius: 1.25rem;
+	border-top-right-radius: 1.25rem;
 `;
 
 export const LoaderContainer = styled.div`
@@ -103,26 +103,26 @@ export const LoaderContainer = styled.div`
 `;
 
 export const DatesContainer = styled.div`
-	height: 11.2rem;
-	border-top-left-radius: 2rem;
-	border-top-right-radius: 2rem;
-	padding: 2.4rem;
+	height: 7rem;
+	border-top-left-radius: 1.25rem;
+	border-top-right-radius: 1.25rem;
+	padding: 1.5rem;
 	background: linear-gradient(180deg, ${colors.WHITE} 0%, #f5f5f5 100%);
 	.date-list-container {
-		height: 6.4rem;
+		height: 4rem;
 		padding: 0;
 		justify-content: space-between;
 		align-items: flex-start;
 		.more-dates-button {
-			width: 5.8rem;
-			height: 6.4rem;
+			width: 3.625rem;
+			height: 4rem;
 		}
 	}
 `;
 
 export const TimeContainer = styled.div`
-	min-height: 22.5rem;
-	padding: 2.4rem;
+	min-height: 14.0625rem;
+	padding: 1.5rem;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -131,6 +131,6 @@ export const TimeContainer = styled.div`
 	.heading {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 		color: black;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 `;

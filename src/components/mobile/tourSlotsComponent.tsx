@@ -25,7 +25,7 @@ const TourDescriptionWrapper = styled.div`
 	align-items: flex-start;
 	flex: 1;
 	justify-content: center;
-	padding-right: 1em;
+	padding-right: 0.625rem;
 `;
 
 type TourSlotsComponentProps = {

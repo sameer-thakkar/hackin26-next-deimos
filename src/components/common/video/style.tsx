@@ -75,8 +75,8 @@ export const PlayButton = styled.button`
 	left: 50%;
 	transform: translate(-50%, -50%);
 	z-index: 2;
-	width: 4.8rem;
-	height: 4.8rem;
+	width: 3rem;
+	height: 3rem;
 	border-radius: 50%;
 	backdrop-filter: blur(2px);
 	background-color: rgba(0, 0, 0, 0.4);
@@ -85,8 +85,8 @@ export const PlayButton = styled.button`
 	justify-content: center;
 
 	svg {
-		width: 3.2rem;
-		height: 3.2rem;
+		width: 2rem;
+		height: 2rem;
 		fill: ${COLORS.BRAND_COLORS.WHITE};
 	}
 `;

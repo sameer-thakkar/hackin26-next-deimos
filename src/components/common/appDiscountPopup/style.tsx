@@ -9,7 +9,7 @@ const BOTTOM_BAR_HEIGHT_MWEB = 6.8;
 export const StyledCloseBtn = styled.button`
 	display: flex;
 	flex-direction: row;
-	gap: 1rem;
+	gap: 0.625rem;
 	align-items: center;
 	&.drawer-close-button {
 		position: absolute;
@@ -69,14 +69,14 @@ export const StyledPopupBar = styled.div`
 		background-color: #330066;
 		color: ${colors.WHITE};
 		cursor: pointer;
-		padding: 1rem 2.4rem ${BOTTOM_BAR_HEIGHT_MWEB + 1}rem;
+		padding: 0.625rem 1.5rem ${BOTTOM_BAR_HEIGHT_MWEB + 1}rem;
 		display: flex;
 		flex-direction: row;
-		gap: 1rem;
+		gap: 0.625rem;
 		align-items: center;
 		justify-content: space-between;
 		@media (min-width: 768px) {
-			padding: 2rem;
+			padding: 1.25rem;
 			width: 412px;
 			left: initial;
 			bottom: 0;
@@ -89,7 +89,7 @@ export const StyledPopupBar = styled.div`
 `;
 
 export const StyledPopupDrawerContainer = styled.div`
-	padding: 1.8rem 1.8rem 0rem;
+	padding: 1.125rem 1.125rem 0rem;
 	border: 1px solid ${colors.PURPS}2b;
 	background-color: ${colors.PURPS_LEVEL['25']}c0;
 	border-top-left-radius: 24px;
@@ -107,12 +107,12 @@ export const StyledPopupDrawerContainer = styled.div`
 		background: #330066;
 		box-shadow: 0px 0px 28px 0px #6200c4 inset;
 		display: flex;
-		gap: 2.4rem;
+		gap: 1.5rem;
 		align-items: flex-end;
 		justify-content: space-between;
 		@media (max-width: 768px) {
 			width: 100%;
-			padding: 1.4rem 1.4rem ${BOTTOM_BAR_HEIGHT_MWEB + 1.6}rem;
+			padding: 0.875rem 0.875rem ${BOTTOM_BAR_HEIGHT_MWEB + 1.6}rem;
 			align-items: flex-start;
 		}
 	}
@@ -123,7 +123,7 @@ export const StyledContentContainer = styled.div`
 	width: 100%;
 	@media (min-width: 768px) {
 		width: 224px;
-		gap: 1.8rem;
+		gap: 1.125rem;
 	}
 	.book-heading {
 		font-family: halyard-display;
@@ -137,9 +137,9 @@ export const StyledContentContainer = styled.div`
 		background-clip: text;
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
-		margin-bottom: 1.8rem;
+		margin-bottom: 1.125rem;
 		@media (max-width: 768px) {
-			max-width: 25.5rem;
+			max-width: 15.9375rem;
 			font-family: halyard-display;
 			font-size: 20px;
 			font-weight: 500;
@@ -151,13 +151,13 @@ export const StyledContentContainer = styled.div`
 	.coupon-field-container {
 		display: flex;
 		flex-direction: row;
-		gap: 1rem;
+		gap: 0.625rem;
 		align-items: center;
 		justify-content: flex-start;
-		margin-bottom: 1.8rem;
+		margin-bottom: 1.125rem;
 
 		@media (min-width: 768px) {
-			gap: 1.2rem;
+			gap: 0.75rem;
 			flex-direction: column;
 			align-items: flex-start;
 			margin-bottom: initial;
@@ -193,7 +193,7 @@ export const StyledCouponCodeField = styled.div`
 	align-items: center;
 	justify-content: space-between;
 	@media (max-width: 768px) {
-		gap: 1rem;
+		gap: 0.625rem;
 		padding: 6px;
 		width: initial;
 	}

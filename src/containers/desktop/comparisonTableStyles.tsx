@@ -13,12 +13,12 @@ export const TableContainer = styled.div`
 export const TableRow = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding-top: 2.4em;
+	padding-top: 1.5rem;
 
 	&.sticky-wrapper {
 		position: sticky;
-		padding-bottom: 1.2rem;
-		top: -14.4rem;
+		padding-bottom: 0.75rem;
+		top: -9rem;
 		z-index: 99;
 		background: ${colors.WHITE};
 	}
@@ -41,9 +41,9 @@ export const RowHeading = styled.span`
 
 export const TableRowElement = styled.div`
 	display: flex;
-	margin-right: 2.4em;
-	width: 38.4em;
-	margin-top: 2em;
+	margin-right: 1.5rem;
+	width: 24rem;
+	margin-top: 1.25rem;
 
 	&.inclusions {
 		align-items: flex-start;
@@ -60,13 +60,13 @@ export const TableRowElement = styled.div`
 	}
 
 	svg.cancellation-icon {
-		width: 2.4em;
-		height: 2.4em;
+		width: 1.5rem;
+		height: 1.5rem;
 	}
 
 	svg.tick-icon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	&.more-details {
@@ -74,25 +74,25 @@ export const TableRowElement = styled.div`
 	}
 
 	&.margin-adjust {
-		margin-top: 0.8em;
+		margin-top: 0.5rem;
 	}
 `;
 
 export const TableRowDivider = styled.div`
-	margin-top: 2.4em;
+	margin-top: 1.5rem;
 	width: 100%;
 	height: 0;
 	border-bottom: 1px solid ${colors.GREY['E2']};
 `;
 
 export const SvgContainer = styled.div`
-	width: 1.6em;
-	height: 1.6em;
-	margin-right: 0.8em;
+	width: 1rem;
+	height: 1rem;
+	margin-right: 0.5rem;
 
 	&.cancellation-icon {
-		width: 2.4em;
-		height: 2.4em;
+		width: 1.5rem;
+		height: 1.5rem;
 	}
 `;
 
@@ -104,12 +104,12 @@ export const TableText = styled.span`
 
 	&.more-details {
 		margin-top: -3px;
-		margin-right: 0.5714285714em;
+		margin-right: 0.3571rem;
 	}
 `;
 
 export const MoreDetailsSection = styled.div`
-	margin-top: 2.4em;
+	margin-top: 1.5rem;
 
 	a {
 		display: flex;
@@ -129,14 +129,14 @@ export const AvailabilitySection = styled.div`
 	display: flex;
 	flex: 1;
 	justify-content: space-between;
-	margin: 0 4.8rem 2.4rem 0;
+	margin: 0 3rem 1.5rem 0;
 
 	.more-dates-block {
 		position: relative;
 
 		.calendar-main-wrapper {
 			right: 0;
-			top: 7rem;
+			top: 4.375rem;
 		}
 	}
 
@@ -148,7 +148,7 @@ export const AvailabilitySection = styled.div`
 export const InclusionsContainer = styled.div`
 	display: flex;
 	width: 100%;
-	margin-bottom: 0.8em;
+	margin-bottom: 0.5rem;
 	align-items: center;
 
 	.table-text {

@@ -9,7 +9,7 @@ import { SpanTwoStyleProps } from './interface';
 
 export const VoucherGridContainer = styled.div`
 	display: grid;
-	gap: 1.6rem;
+	gap: 1rem;
 
 	h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -31,7 +31,7 @@ export const VoucherGridContainer = styled.div`
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 
 		h4 {
-			margin-bottom: 0.2rem;
+			margin-bottom: 0.125rem;
 		}
 	}
 
@@ -40,7 +40,7 @@ export const VoucherGridContainer = styled.div`
 		grid-template-columns: repeat(1, minmax(0, 1fr));
 
 		h4 {
-			margin-bottom: 0.4rem;
+			margin-bottom: 0.25rem;
 		}
 	}
 `;
@@ -98,14 +98,14 @@ export const VoucherGridLink = styled.a`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 
 	.directions {
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 
 	@media only screen and (max-width: 640px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 
 		.directions {
-			margin-top: 0.4rem;
+			margin-top: 0.25rem;
 		}
 	}
 `;

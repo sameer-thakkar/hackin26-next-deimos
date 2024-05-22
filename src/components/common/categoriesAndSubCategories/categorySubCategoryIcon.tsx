@@ -10,6 +10,7 @@ type Props = {
 	svgUrl: string;
 	name: string;
 	className?: string;
+	isStarred?: boolean;
 };
 
 const CategorySubCategoryIcon = ({
@@ -18,6 +19,7 @@ const CategorySubCategoryIcon = ({
 	svgUrl,
 	name,
 	className = '',
+	isStarred = false,
 }: Props) => {
 	const [isImageLoaded, setIsImageLoaded] = useState(false);
 
@@ -28,6 +30,7 @@ const CategorySubCategoryIcon = ({
 			className={className}
 			$isActive={isActive && isImageLoaded}
 			$isCategory={isCategory}
+			$isStarred={isStarred}
 			aria-hidden='true'
 		>
 			<Image

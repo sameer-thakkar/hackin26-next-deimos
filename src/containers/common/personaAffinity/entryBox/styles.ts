@@ -8,31 +8,31 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const Container = styled.div`
-	padding: 2.4rem 0 1.6rem;
+	padding: 1.5rem 0 1rem;
 
 	@media (max-width: 768px) {
-		padding: 4.2rem 0 1.6rem;
+		padding: 2.625rem 0 1rem;
 	}
 `;
 
 export const InnerContainer = styled.div`
 	margin: 0 auto;
-	max-width: 120em;
-	min-width: 100em;
+	max-width: 75rem;
+	min-width: 62.5rem;
 	width: 100%;
 	display: flex;
 	flex-direction: column;
-	gap: 2.4rem;
+	gap: 1.5rem;
 
 	@media (max-width: 768px) {
 		max-width: none;
 		min-width: 100%;
-		gap: 0.8rem;
+		gap: 0.5rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
 		${SlidesWrapper} {
-			margin-left: -1.2rem;
+			margin-left: -0.75rem;
 		}
 	}
 `;
@@ -49,7 +49,7 @@ export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 
 	@media (max-width: 768px) {
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 `;
@@ -76,10 +76,10 @@ export const Gallery = styled.div<{ $singleRow?: boolean }>`
 		1fr
 	);
 	grid-auto-flow: column;
-	column-gap: 1.2rem;
+	column-gap: 0.75rem;
 	overflow-x: auto;
 	width: 100%;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 	white-space: nowrap;
 
 	&::-webkit-scrollbar {
@@ -89,14 +89,14 @@ export const Gallery = styled.div<{ $singleRow?: boolean }>`
 `;
 
 export const pill = css`
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 `;
 
 export const PersonaImage = styled.div`
 	${pill};
 	overflow: hidden;
 
-	--height: 18rem;
+	--height: 11.25rem;
 	height: var(--height);
 	width: 100%;
 
@@ -108,7 +108,7 @@ export const PersonaImage = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		--height: 10rem;
+		--height: 6.25rem;
 	}
 `;
 
@@ -117,14 +117,14 @@ export const GalleryItem = styled.div`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	gap: 1.2rem;
+	gap: 0.75rem;
 	height: 100%;
 	cursor: pointer;
-	width: 15.6rem;
+	width: 9.75rem;
 
 	@media (min-width: 768px) {
-		margin: 0 1.2rem;
-		width: 28.2rem;
+		margin: 0 0.75rem;
+		width: 17.625rem;
 
 		&:hover {
 			${PersonaImage} {

@@ -28,17 +28,17 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectionContainer = styled.div`
-	max-width: 76.3rem;
+	max-width: 47.6875rem;
 `;
 
 const Section = styled.div`
-	margin-top: 1rem;
+	margin-top: 0.625rem;
 `;
 
 const TitleText = styled.div`
 	display: grid;
-	row-gap: 0.4rem;
-	margin-bottom: 2.8rem;
+	row-gap: 0.25rem;
+	margin-bottom: 1.75rem;
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['44']};

@@ -146,7 +146,7 @@ export const Swiper = ({
 	const isSlideInTransition = transition === 'slide-in' || slidesToShow > 1;
 	const isFadeInTransition = transition === 'fade-in' && slidesToShow === 1;
 	const nextPrevControlDimension =
-		nextPrevControlSize === 'medium' ? '3.6rem' : '2.4rem';
+		nextPrevControlSize === 'medium' ? '2.25rem' : '1.5rem';
 	const [isCustomScrollingInProgress, setIsCustomScrollingInProgress] =
 		useState(false);
 	const [wasLastScrollCustom, setWasLastScrollCustom] = useState<

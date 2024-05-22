@@ -15,11 +15,11 @@ import { SpaceBlock } from './spaceBlock';
 
 const SectionContainer = styled.div`
 	width: 100%;
-	margin: 7.2rem auto 0 auto;
+	margin: 4.5rem auto 0 auto;
 	.partner-image-container {
-		width: 16.8rem;
-		height: 10rem;
-		margin-right: 3.2rem;
+		width: 10.5rem;
+		height: 6.25rem;
+		margin-right: 2rem;
 
 		img {
 			width: 80%;
@@ -40,10 +40,10 @@ const SectionContainer = styled.div`
 	}
 	@media (max-width: 768px) {
 		min-width: auto;
-		margin: 4.8rem 0 0;
+		margin: 3rem 0 0;
 
 		.core-section-header-container {
-			padding: 0 2.4em 0 2.4em;
+			padding: 0 1.5rem 0 1.5rem;
 
 			.feed-section-header-title {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -51,15 +51,15 @@ const SectionContainer = styled.div`
 		}
 		.partner-image-container {
 			flex-shrink: 0;
-			width: 10rem !important;
-			height: 6rem !important;
-			margin-right: 1.2rem;
+			width: 6.25rem !important;
+			height: 3.75rem !important;
+			margin-right: 0.75rem;
 		}
 	}
 `;
 const StyledSectionHeaderContainer = styled.div`
-	max-width: 120rem;
-	margin: 0 auto 3.2rem;
+	max-width: 75rem;
+	margin: 0 auto 2rem;
 `;
 
 const TOTAL_PARTNERS = PARTNERS_IMAGES.LIST.length;

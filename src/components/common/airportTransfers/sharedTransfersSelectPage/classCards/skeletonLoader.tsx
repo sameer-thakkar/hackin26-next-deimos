@@ -80,27 +80,27 @@ interface BoxProps {
 }
 
 const Box = styled(Shimmer)<BoxProps>`
-	width: ${props => props.$width || '30.3rem'};
-	height: ${props => props.$height || '2rem'};
+	width: ${props => props.$width || '18.9375rem'};
+	height: ${props => props.$height || '1.25rem'};
 	margin: ${props => props.$margin || '0'};
-	border-radius: ${props => props.$borderRadius || '0.4rem'};
+	border-radius: ${props => props.$borderRadius || '0.25rem'};
 
 	@media (max-width: 768px) {
 		&.full-width {
-			height: 20rem;
+			height: 12.5rem;
 		}
 	}
 `;
 
 const Container = styled.div`
-	border-radius: 1.2rem;
-	border: 0.1rem solid ${COLORS.GRAY.G6};
-	padding: 1.6rem;
+	border-radius: 0.75rem;
+	border: 0.0625rem solid ${COLORS.GRAY.G6};
+	padding: 1rem;
 `;
 
 const FlexBox = styled.div`
 	width: 100%;
-	gap: 1.6rem;
+	gap: 1rem;
 	display: flex;
 	justify-content: space-between;
 `;

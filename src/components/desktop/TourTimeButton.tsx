@@ -11,11 +11,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 const StyledTimeButton = styled.div<{ $disableActiveCursor: boolean }>`
 	color: ${colors.GREY_DS.G2};
 	border: 1px solid ${colors.GREY_DS.G6};
-	padding: 1.4rem 1.7rem;
-	height: 4.8rem;
-	border-radius: 0.4rem;
-	margin-right: 1.6rem;
+	padding: 0.875rem 1.0625rem;
+	height: 3rem;
+	border-radius: 0.25rem;
+	margin-right: 1rem;
 	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
 	.tour-time {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};

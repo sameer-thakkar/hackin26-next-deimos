@@ -49,12 +49,12 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const ComboSelectScreenWrapper = styled.div`
 	.instructions-banner {
-		margin: 1.6rem 0 3.2rem;
+		margin: 1rem 0 2rem;
 	}
 `;
 
 const TourSelections = styled.div`
-	padding: 2.4rem 2.4rem 7.2rem;
+	padding: 1.5rem 1.5rem 4.5rem;
 `;
 
 type ComboSelectScreenProps = {

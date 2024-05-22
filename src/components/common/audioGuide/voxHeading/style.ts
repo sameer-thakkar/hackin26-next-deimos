@@ -13,13 +13,13 @@ export const AudioGuideHeader = styled.div`
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_LARGE)};
 		color: ${colors.GREY_DS.G2};
-		margin-top: 7.2rem;
+		margin-top: 4.5rem;
 	}
 
 	.subheading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 		color: ${colors.GREY_DS.G3};
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 
 	@media only screen and (max-width: 680px) {
@@ -27,12 +27,12 @@ export const AudioGuideHeader = styled.div`
 
 		h2 {
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-			margin-top: 3.2rem;
+			margin-top: 2rem;
 		}
 
 		.subheading {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 		}
 	}
 `;

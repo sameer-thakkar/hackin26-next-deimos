@@ -48,7 +48,7 @@ const CoreModalContainer = styled.div<{
 		min-height: auto;
 		box-shadow: none;
 		background: none;
-		margin-top: 16.8rem;
+		margin-top: 10.5rem;
 	}
 
 	@media (max-width: 768px) {
@@ -81,12 +81,12 @@ const CoreModalContent = styled.div`
 
 	&.fixed-width {
 		min-width: auto;
-		width: 37.5em;
+		width: 23.4375rem;
 	}
 
 	&.large-fixed-width {
 		min-width: auto;
-		width: 60em;
+		width: 37.5rem;
 	}
 
 	&.full-width {

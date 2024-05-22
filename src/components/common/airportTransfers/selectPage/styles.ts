@@ -16,7 +16,7 @@ export const LocationPickerContainer = styled.div<{
 
 	min-width: min-content;
 
-	grid-column-gap: 0.8rem;
+	grid-column-gap: 0.5rem;
 
 	> .field:last-child {
 		order: ${({ $reverse }) => ($reverse ? 1 : 2)};
@@ -26,14 +26,14 @@ export const LocationPickerContainer = styled.div<{
 		order: ${({ $reverse }) => ($reverse ? 2 : 1)};
 	}
 
-	width: 51rem;
+	width: 31.875rem;
 
 	@media (max-width: 768px) {
 		width: auto;
 		grid-auto-flow: row;
 		grid-template-columns: 1fr;
 		grid-auto-rows: 1fr;
-		grid-row-gap: 1.6rem;
+		grid-row-gap: 1rem;
 
 		> div:last-child {
 			margin-left: 0;
@@ -47,8 +47,8 @@ export const LocationPickerContainer = styled.div<{
 
 export const SwapButton = styled.button`
 	position: absolute;
-	left: calc(50% - 1.6rem);
-	top: calc(50% - 1.6rem);
+	left: calc(50% - 1rem);
+	top: calc(50% - 1rem);
 	z-index: 1;
 	border: none;
 	background: none;
@@ -56,8 +56,8 @@ export const SwapButton = styled.button`
 	transform: rotate(90deg);
 
 	svg {
-		width: 3.2rem;
-		height: 3.2rem;
+		width: 2rem;
+		height: 2rem;
 	}
 
 	transition: transform 0.3s cubic-bezier(0.7, 1, 0.3, 1);
@@ -72,13 +72,13 @@ export const SwapButton = styled.button`
 	}
 
 	@media (max-width: 768px) {
-		right: 1rem;
+		right: 0.625rem;
 		left: initial;
 		transform: rotate(0deg);
 
 		svg {
-			width: 3.8rem;
-			height: 3.8rem;
+			width: 2.375rem;
+			height: 2.375rem;
 		}
 
 		&.reverse {
@@ -115,7 +115,7 @@ export const MoreDetailsButton = styled.button`
 	color: #60c;
 
 	svg {
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 	}
 
 	@media (max-width: 768px) {
@@ -126,13 +126,13 @@ export const MoreDetailsButton = styled.button`
 export const InputsWrapper = styled.div`
 	display: grid;
 	grid-template-columns: 1fr max-content max-content max-content;
-	column-gap: 1.2rem;
+	column-gap: 0.75rem;
 	grid-auto-flow: column;
 
 	background-color: white;
-	padding: 2.4rem;
+	padding: 1.5rem;
 	width: 100%;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	border: 1px solid ${COLORS.GRAY.G6};
 
 	box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1),
@@ -145,13 +145,13 @@ export const InputsWrapper = styled.div`
 
 	.search-button {
 		height: 100%;
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 
 		max-width: 100%;
-		width: 11.4rem;
+		width: 7.125rem;
 
 		svg {
-			width: 3rem;
+			width: 1.875rem;
 		}
 	}
 
@@ -174,40 +174,40 @@ export const InputsWrapper = styled.div`
 			color: ${COLORS.GRAY.G2};
 		}
 
-		padding: 1.6rem;
+		padding: 1rem;
 	}
 `;
 
 export const BestValueBooster = styled.div`
 	position: absolute;
-	top: 1.8rem;
-	left: -1.2rem;
+	top: 1.125rem;
+	left: -0.75rem;
 	z-index: 1;
 	background-color: ${COLORS.BUTTON.OKAY_GREEN};
 
 	color: white;
 	font-family: ${fonts.HALYARD.TEXT};
-	font-size: 1.2rem;
+	font-size: 0.75rem;
 	font-weight: 700;
-	line-height: 2rem; /* 166.667% */
-	letter-spacing: 0.03rem;
+	line-height: 1.25rem; /* 166.667% */
+	letter-spacing: 0.0187rem;
 	text-transform: uppercase;
 
 	display: flex;
 	align-items: center;
 
-	padding: 0.2rem 1rem;
+	padding: 0.125rem 0.625rem;
 
 	transform: skew(-10deg);
 
-	border-radius: 0.2rem;
+	border-radius: 0.125rem;
 
 	svg {
-		width: 1.2rem;
+		width: 0.75rem;
 	}
 
 	svg {
-		margin-right: 0.4rem;
+		margin-right: 0.25rem;
 	}
 	svg path {
 		fill: white;

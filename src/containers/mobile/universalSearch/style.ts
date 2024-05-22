@@ -6,40 +6,40 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const UniversalSearchWrapper = styled.div`
-	padding-top: 2.4rem;
+	padding-top: 1.5rem;
 	height: 100%;
 `;
 
 export const SearchBoxWrapper = styled.div`
 	display: flex;
-	margin: 0 2.4rem;
-	height: 4.8em;
+	margin: 0 1.5rem;
+	height: 3rem;
 	justify-content: space-between;
 	align-items: center;
 	transition: width 3s linear;
 	position: relative;
 
 	svg.close-svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.cross-icon-container {
 		position: absolute;
-		right: 1.6rem;
+		right: 1rem;
 	}
 `;
 
 export const SearchInputContainer = styled.div`
 	display: flex;
-	height: 4.8rem;
+	height: 3rem;
 	justify-content: flex-start;
 	align-items: center;
-	padding: 0 1.6rem;
+	padding: 0 1rem;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
-	width: calc(100vw - 3.2rem);
+	width: calc(100vw - 2rem);
 	transition: width 3s linear;
 
 	&.focused-input {
@@ -47,9 +47,9 @@ export const SearchInputContainer = styled.div`
 	}
 
 	input {
-		width: calc(100vw - 8em);
+		width: calc(100vw - 5rem);
 		height: 100%;
-		margin-left: 0.8rem;
+		margin-left: 0.5rem;
 		color: ${colors.GREY['44']};
 		background-color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -67,10 +67,10 @@ export const SearchInputContainer = styled.div`
 export const SearchResultsWrapper = styled.div`
 	overflow-y: auto;
 	overscroll-behavior: none; // Disables rubber band effect on iOS
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	height: calc(
-		100% - 8.8rem
-	); // 2.4rem for padding-top + 4.8rem for search box + 1.6rem for margin-top
+		100% - 5.5rem
+	); // 1.5rem for padding-top + 3rem for search box + 1rem for margin-top
 `;
 
 export const SearchResultLinks = styled.a`
@@ -78,7 +78,7 @@ export const SearchResultLinks = styled.a`
 	flex: 1;
 
 	&.result-link {
-		padding: 1em 2.4em;
+		padding: 0.625rem 1.5rem;
 		font-size: 10px;
 	}
 
@@ -86,18 +86,18 @@ export const SearchResultLinks = styled.a`
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		width: 4.2rem;
-		height: 4.2rem;
+		width: 2.625rem;
+		height: 2.625rem;
 		background-color: ${colors.GREY.F8};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		svg {
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 
 	.search-item-container {
-		margin-left: 1.2rem;
+		margin-left: 0.75rem;
 
 		.query-text {
 			color: ${colors.GREY_DS.G2};
@@ -106,22 +106,22 @@ export const SearchResultLinks = styled.a`
 
 		.search-text {
 			color: ${colors.GREY_DS.G4};
-			margin-bottom: 0.4rem;
+			margin-bottom: 0.25rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
 	}
 `;
 
 export const BackIcon = styled.div`
-	width: 2.4rem;
-	height: 2.4rem;
-	margin-left: -0.8rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-left: -0.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 `;

@@ -63,14 +63,14 @@ const Lottie = dynamic(() =>
 
 const PageWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 6rem;
-	max-width: 120rem;
-	margin: 18rem auto 6rem;
+	grid-row-gap: 3.75rem;
+	max-width: 75rem;
+	margin: 11.25rem auto 3.75rem;
 
 	@media (max-width: 768px) {
-		padding: 0 3rem;
-		grid-row-gap: 2rem;
-		margin: 4rem 0 0;
+		padding: 0 1.875rem;
+		grid-row-gap: 1.25rem;
+		margin: 2.5rem 0 0;
 
 		.date-list-wrapper {
 			padding-left: 0;
@@ -88,8 +88,8 @@ const PageWrapper = styled.div`
 
 const Section = styled.div`
 	display: grid;
-	grid-row-gap: 3.2rem;
-	max-width: 79.3rem;
+	grid-row-gap: 2rem;
+	max-width: 49.5625rem;
 
 	&.hidden-element {
 		display: none;
@@ -100,11 +100,11 @@ const Section = styled.div`
 	}
 
 	@media (min-width: 1024px) and (max-width: 1280px) {
-		max-width: 99.125rem;
+		max-width: 61.9531rem;
 	}
 
 	@media (min-width: 1280px) and (max-width: 1400px) {
-		max-width: 88.11rem;
+		max-width: 55.0688rem;
 	}
 `;
 
@@ -124,14 +124,14 @@ const ButtonWrapper = styled.div`
 		bottom: 0;
 		left: 0;
 		background: ${colors.WHITE};
-		padding: 1.4rem 2.4rem;
+		padding: 0.875rem 1.5rem;
 		box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	}
 `;
 
 const NextButton = styled.button`
-	width: 40rem;
-	padding: 1.2rem 0;
+	width: 25rem;
+	padding: 0.75rem 0;
 	border-radius: 8px;
 	font-family: ${fonts.HALYARD.DISPLAY};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
@@ -142,23 +142,23 @@ const NextButton = styled.button`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		padding: 1.5rem 0;
+		padding: 0.9375rem 0;
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	}
 `;
 
 const SheetHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	padding: 2rem 2.4rem 1.6rem 2.4rem;
+	padding: 1.25rem 1.5rem 1rem 1.5rem;
 
 	@media (max-width: 768px) {
-		padding: 1.6rem 2.4rem;
+		padding: 1rem 1.5rem;
 	}
 `;
 
 const SheetParagraphText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-	margin: 1.6rem 2.4rem 2.4rem;
+	margin: 1rem 1.5rem 1.5rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
@@ -167,18 +167,18 @@ const SheetParagraphText = styled.div`
 
 const Divider = styled.div`
 	border: 1px solid #e2e2e2;
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 	height: 1px;
 `;
 
 const SheetDateWrapper = styled.div`
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 `;
 
 const SheetOldDateTime = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 	color: ${colors.GREY_DS.G4};
-	margin: 0 0.65rem;
+	margin: 0 0.4063rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -188,7 +188,7 @@ const SheetOldDateTime = styled.div`
 const SheetNewDateTime = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 	color: ${colors.GREY_DS.G2};
-	margin: 0 0.4rem;
+	margin: 0 0.25rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -199,7 +199,7 @@ const SheetDate = styled.div`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 `;
 
 const ChevronIconContainer = styled.div`
@@ -220,7 +220,7 @@ const SheetBottomBar = styled.div`
 	left: 0;
 	right: 0;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
-	padding: 1.6rem 2.4rem;
+	padding: 1rem 1.5rem;
 	background-color: white;
 `;
 
@@ -229,17 +229,17 @@ const LottieContainer = styled.div`
 	align-self: center;
 
 	@media (min-width: 768px) {
-		margin-top: -4rem;
+		margin-top: -2.5rem;
 	}
 
 	@media (min-height: 670px) and (max-height: 870px) {
-		height: 30rem;
-		width: 30rem;
+		height: 18.75rem;
+		width: 18.75rem;
 	}
 
 	@media (max-height: 670px) {
-		height: 20rem;
-		width: 20rem;
+		height: 12.5rem;
+		width: 12.5rem;
 	}
 `;
 

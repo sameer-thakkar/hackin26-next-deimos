@@ -18,7 +18,7 @@ const NavigationButtons = dynamic(
 );
 
 const TopAttractionsWrapper = styled.div`
-	margin-top: 4.8rem;
+	margin-top: 3rem;
 `;
 
 const PopularAttractionSection = ({

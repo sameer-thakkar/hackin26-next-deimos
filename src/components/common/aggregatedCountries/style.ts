@@ -9,30 +9,30 @@ const LangHeights = css`
 	&.lang-it,
 	&.lang-pt,
 	&.lang-es {
-		height: 7.2rem;
+		height: 4.5rem;
 	}
 
 	&.lang-nl {
-		height: 9.2rem;
+		height: 5.75rem;
 	}
 `;
 
 const CountryFlagsScroll = (countryFlagsLength: number) => keyframes`
-	0% {
-		transform: translateY(0);
-	}
+    0% {
+        transform: translateY(0);
+    }
 
-	100% {
-		transform: translateY(
-			calc(-2rem * ${countryFlagsLength} - 0.6rem * ${countryFlagsLength})
+    100% {
+        transform: translateY(
+            calc(-1.25rem * ${countryFlagsLength} - 0.375rem * ${countryFlagsLength})
 		);
 	}	
 `;
 
 export const TopBorder = styled.hr`
-	width: calc(100% + 4.8rem);
-	border-top: 0.1rem solid ${colors.GREY.E2};
-	margin-left: -2.4rem;
+	width: calc(100% + 3rem);
+	border-top: 0.0625rem solid ${colors.GREY.E2};
+	margin-left: -1.5rem;
 `;
 
 export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
@@ -42,15 +42,15 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 		rgba(243, 230, 255, 0.4) 92.53%
 	);
 	display: flex;
-	gap: 1.2rem;
-	width: calc(100% + 4.8rem);
-	margin-left: -2.4rem;
+	gap: 0.75rem;
+	width: calc(100% + 3rem);
+	margin-left: -1.5rem;
 	position: relative;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
 	.guest-text {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
-		padding: 0.6rem 0;
+		padding: 0.375rem 0;
 		margin: auto 0;
 		z-index: 1;
 
@@ -62,11 +62,11 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 
 	.hearts-lottie {
 		position: absolute;
-		width: 14rem;
-		height: 16rem;
+		width: 8.75rem;
+		height: 10rem;
 		transform: rotate(16.11deg);
-		right: -2.3rem;
-		margin-top: -4.6rem;
+		right: -1.4375rem;
+		margin-top: -2.875rem;
 		opacity: 10%;
 	}
 
@@ -74,7 +74,7 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 		border-top: none;
 		margin-left: 0;
 		width: 98%;
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		align-items: center;
 
 		.guest-text {
@@ -82,8 +82,8 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 		}
 
 		.hearts-lottie {
-			margin-top: 1.2rem;
-			right: -1.8rem;
+			margin-top: 0.75rem;
+			right: -1.125rem;
 		}
 	}
 
@@ -99,7 +99,7 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 			}
 
 			&.loaded {
-				height: 5.8rem;
+				height: 3.625rem;
 				opacity: 100%;
 
 				.hearts-lottie {
@@ -113,10 +113,10 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 
 export const CountryFlagsContainer = styled.div`
 	display: flex;
-	height: 5.8rem;
+	height: 3.625rem;
 	flex-direction: column;
 	overflow-y: hidden;
-	min-width: 3.25rem;
+	min-width: 2.0313rem;
 
 	${LangHeights}
 `;
@@ -128,15 +128,15 @@ export const CountryFlagList = styled.ul<{ $countryFlagsLength: number }>`
 `;
 
 export const CountryFlagItem = styled.li`
-	margin-bottom: 0.6rem;
-	width: 3.25rem;
+	margin-bottom: 0.375rem;
+	width: 2.0313rem;
 	align-items: center;
 
 	.country-flag {
-		width: 3rem;
-		height: 2rem;
+		width: 1.875rem;
+		height: 1.25rem;
 		margin: 0 auto;
-		border-radius: 0.125rem;
+		border-radius: 0.0781rem;
 		box-shadow: 0px 0.125px 2.5px 0px #1018280f,
 			0px 1.25px 3.75px 0px #1018281a;
 	}

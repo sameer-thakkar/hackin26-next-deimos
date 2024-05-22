@@ -19,11 +19,11 @@ const ProductCardComponent = dynamic(
 );
 
 const ListWrapper = styled.div`
-	width: calc(100% + 2.4rem);
+	width: calc(100% + 1.5rem);
 	height: 100%;
 	overflow: visible;
-	margin-top: 2rem;
-	transform: translateX(-1.15rem);
+	margin-top: 1.25rem;
+	transform: translateX(-0.7188rem);
 `;
 
 type OwnProps = {

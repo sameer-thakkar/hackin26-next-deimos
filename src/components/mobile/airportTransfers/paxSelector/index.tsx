@@ -100,7 +100,7 @@ export const PaxSelectorMobile = () => {
 
 const PAXItemsWrapper = styled.div`
 	.slideup-popup-slide-body {
-		padding-top: 0.8rem !important;
+		padding-top: 0.5rem !important;
 	}
 `;
 

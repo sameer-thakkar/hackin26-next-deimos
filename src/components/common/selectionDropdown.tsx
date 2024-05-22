@@ -28,8 +28,8 @@ const DropdownWrapper = styled.div`
 		cursor: pointer;
 
 		&.selection-wrapper {
-			border: 0.1rem solid ${colors.GREY.E2};
-			border-radius: 0.4rem;
+			border: 0.0625rem solid ${colors.GREY.E2};
+			border-radius: 0.25rem;
 		}
 
 		span {
@@ -44,7 +44,7 @@ const DropdownWrapper = styled.div`
 
 		svg {
 			height: 16px;
-			max-height: 2.5em;
+			max-height: 1.5625rem;
 			align-self: center;
 			flex-shrink: 0;
 		}
@@ -66,7 +66,7 @@ const DropdownWrapper = styled.div`
 	.dropdown-options-wrapper {
 		position: absolute;
 		bottom: 0;
-		transform: translateY(calc(100% + 0.8rem));
+		transform: translateY(calc(100% + 0.5rem));
 		width: 100%;
 		background: white;
 		border: 1px solid ${colors.GREY.E2};
@@ -74,7 +74,7 @@ const DropdownWrapper = styled.div`
 		z-index: 99;
 		max-height: 220px;
 		overflow: scroll;
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 
 		.dropdown-option {
 			.option-label {

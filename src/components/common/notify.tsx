@@ -38,10 +38,10 @@ const ToastNotification = styled.div<{
 	pointer-events: none;
 	transition: all 300ms ease;
 	transform: translate(-50%, 0);
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	background: ${({ isMembershipToast }) =>
 		isMembershipToast ? '#FFE5E5' : colors.BRAND_COLORS.WHITE};
-	padding: 1.6rem !important;
+	padding: 1rem !important;
 	text-align: center;
 
 	&.confirmation {
@@ -93,11 +93,11 @@ const ToastNotification = styled.div<{
 	}
 
 	.warning-icon {
-		margin-right: 0.8rem;
+		margin-right: 0.5rem;
 	}
 
 	.close-icon {
-		margin-left: 2rem;
+		margin-left: 1.25rem;
 		cursor: pointer;
 		pointer-events: all;
 	}
@@ -119,7 +119,7 @@ const ToastNotification = styled.div<{
 
 	.divider {
 		color: rgba(214, 4, 4, 0.08);
-		margin: 1.2rem 0;
+		margin: 0.75rem 0;
 	}
 
 	.info-text {
@@ -139,13 +139,13 @@ const ToastNotification = styled.div<{
 
 	.description {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin-top: 0.8rem;
-		margin-bottom: 1.2rem;
+		margin-top: 0.5rem;
+		margin-bottom: 0.75rem;
 		text-align: left;
 	}
 
 	@media (max-width: 768px) {
-		width: calc(100% - 4.8rem);
+		width: calc(100% - 3rem);
 	}
 `;
 

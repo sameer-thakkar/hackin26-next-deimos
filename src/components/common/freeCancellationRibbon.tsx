@@ -19,12 +19,12 @@ const CancellationRibbon = styled.div<{ isProductPage?: boolean }>`
 	${({ isProductPage }) =>
 		isProductPage
 			? `
-		padding: 0.6rem 0.8rem;
-	`
+        padding: 0.375rem 0.5rem;
+    `
 			: `
-		padding: 0.2rem 0.6rem 0.4rem;
-	`}
-	border-radius: 0.2em;
+        padding: 0.125rem 0.375rem 0.25rem;
+    `}
+	border-radius: 0.125rem;
 	color: ${colors.GREY['44']};
 `;
 

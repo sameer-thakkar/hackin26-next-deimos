@@ -26,31 +26,31 @@ const SearchPageWrapper = styled.div`
 		font-family: halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI,
 			Roboto, Helvetica, Arial, sans-serif;
 		margin: 0 auto;
-		padding: 4em 0 2em;
-		width: 120em;
+		padding: 2.5rem 0 1.25rem;
+		width: 75rem;
 
 		span {
-			font-size: 2rem;
+			font-size: 1.25rem;
 			font-weight: 300;
 		}
 	}
 
 	@media (max-width: 768px) {
-		padding-bottom: 5rem;
+		padding-bottom: 3.125rem;
 
 		.search-grid-wrapper {
-			grid-gap: 3.7em 1.6em;
+			grid-gap: 2.3125rem 1rem;
 			display: grid;
 			grid-template-columns: 1fr;
 		}
 
 		.search-count-display {
-			padding: 0 2.4rem 2rem;
+			padding: 0 1.5rem 1.25rem;
 			width: unset;
 			margin: unset;
 
 			span {
-				font-size: 1.4rem;
+				font-size: 0.875rem;
 				line-height: 1.6;
 			}
 		}
@@ -63,17 +63,17 @@ const ShowMoreButton = styled.button`
 	align-items: center;
 	border: 1px solid ${colors.GREY_DS.G2};
 	border-radius: 8px;
-	height: 4.8rem;
-	padding: 1.1rem 4rem 1.3rem;
-	margin: 1rem auto 0;
+	height: 3rem;
+	padding: 0.6875rem 2.5rem 0.8125rem;
+	margin: 0.625rem auto 0;
 	width: 90%;
 	max-width: 100%;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 	@media(min-width: 768px) {
 		padding: 0;
 		width: initial;
-		min-width: 15rem;
-		margin: 4rem auto 0;
+		min-width: 9.375rem;
+		margin: 2.5rem auto 0;
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
 	}
 `;
@@ -202,8 +202,8 @@ const ProductCollectionSection = ({
 
 				<Conditional if={showMore}>
 					<ShowMoreButton onClick={onShowMoreClick}>
-						{isFetching ? (
-							<ButtonSpinner size={3} />
+						{!isFetching ? (
+							<ButtonSpinner size={1.875} />
 						) : (
 							strings.SHOW_MORE
 						)}

@@ -5,11 +5,11 @@ import { StyledProductListSortAndCountContainer } from 'Containers/desktop/cityC
 export const StyledMobileProductListSortAndCountContainer = styled(
 	StyledProductListSortAndCountContainer,
 )`
-	padding: 1.6rem 2.4rem 0 2.4rem;
-	margin-bottom: 1.2rem;
+	padding: 1rem 1.5rem 0 1.5rem;
+	margin-bottom: 0.75rem;
 
 	.sort-orders {
-		padding: 0 2.4rem;
-		margin-top: 1.2rem;
+		padding: 0 1.5rem;
+		margin-top: 0.75rem;
 	}
 `;

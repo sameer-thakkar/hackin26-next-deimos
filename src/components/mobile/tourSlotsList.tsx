@@ -26,12 +26,12 @@ import TourSlotsListBase from '../common/tourSlotsList';
 import TourSlotsComponent from './tourSlotsComponent';
 
 const TourSlotsListWrapper = styled.div`
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
 	.tour-slots-wrapper {
 		border: 1px solid ${colors.GREY_DS.G6};
-		border-radius: 0.6rem;
-		margin-bottom: 1.2rem;
+		border-radius: 0.375rem;
+		margin-bottom: 0.75rem;
 
 		&.highlighted {
 			background-color: ${colors.PURPS_LEVEL[10]};
@@ -87,8 +87,8 @@ const TourSlotsListWrapper = styled.div`
 		.time-slot-original-price {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 			color: ${colors.GREY_DS.G4};
-			margin-right: 0.5rem;
-			margin-top: 0.4rem;
+			margin-right: 0.3125rem;
+			margin-top: 0.25rem;
 			text-decoration: line-through;
 		}
 	}
@@ -104,8 +104,8 @@ const TourSlotsListWrapper = styled.div`
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 			color: ${colors.GREEN_3};
-			padding: 0.2rem 0.4rem;
-			margin-top: 0.4rem;
+			padding: 0.125rem 0.25rem;
+			margin-top: 0.25rem;
 			background-color: ${colors.SOOTHING_GREEN};
 		}
 	}
@@ -117,7 +117,7 @@ const StyledNextBtnBottomBar = styled.div<{ $isVisible: boolean }>`
 	left: 0;
 	right: 0;
 	width: 100%;
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	z-index: 0;
@@ -130,7 +130,7 @@ const StyledNextBtnBottomBar = styled.div<{ $isVisible: boolean }>`
 const StyledNextBtn = styled.button`
 	width: 100%;
 	border-radius: 8px;
-	padding: 1rem 1.6rem;
+	padding: 0.625rem 1rem;
 	background-color: ${COLORS.BRAND_COLORS.PURPS};
 	color: ${COLORS.BRAND_COLORS.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}

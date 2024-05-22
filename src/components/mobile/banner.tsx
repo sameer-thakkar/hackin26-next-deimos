@@ -30,16 +30,16 @@ const BannerTextContainer = styled.div<{ isVideo: boolean }>`
 	display: flex;
 	flex-direction: column;
 	position: absolute;
-	top: 3.2rem;
-	left: 3.2em;
-	right: 3.2rem;
+	top: 2rem;
+	left: 2rem;
+	right: 2rem;
 	${({ isVideo }) =>
 		isVideo &&
 		`
-		top: 2.4rem;
-		left: 2.4em;
-		right: 2.6rem;
-	`}
+        top: 1.5rem;
+        left: 1.5rem;
+        right: 1.625rem;
+    `}
 	z-index: 2;
 	white-space: initial;
 `;

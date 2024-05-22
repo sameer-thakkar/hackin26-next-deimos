@@ -36,7 +36,7 @@ const ModalWrapper = styled.div``;
 
 const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	border: 1px solid ${colors.GREY['EB']};
 	display: flex;
@@ -56,38 +56,38 @@ const MonthWrapper = styled.div<{
 }>`
 	padding: ${({ isSingleCol, isSecondCol }) =>
 		isSingleCol
-			? '1.6rem 4.4rem'
+			? '1rem 2.75rem'
 			: !isSecondCol
-			? '1.6rem 2rem 1.6rem 4.4rem'
-			: '1.6rem 4.4rem 1.6rem 2rem'};
+			? '1rem 1.25rem 1rem 2.75rem'
+			: '1rem 2.75rem 1rem 1.25rem'};
 	border-top: ${({
 		// @ts-expect-error TS(2339): Property 'isFirst' does not exist on type 'Pick<De... Remove this comment to see the full error message
 		isFirst,
 	}) => (isFirst ? 'none' : `1px solid ${colors.GREY_DS.G6}`)};
 
 	.month-name {
-		margin-left: 1.6rem;
+		margin-left: 1rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
 `;
 
 const DateComponentsWrapper = styled.div`
 	display: flex;
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 `;
 
 const StyledDay = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	width: 6rem;
+	width: 3.75rem;
 	color: ${colors.GREY_DS.G4};
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 	text-align: center;
 `;
 
 const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
-	padding: 1.2rem 0 0 1.6rem;
-	margin: 0 4.4rem 1.6rem;
+	padding: 0.75rem 0 0 1rem;
+	margin: 0 2.75rem 1rem;
 
 	.calendar-footnote {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
@@ -96,7 +96,7 @@ const StyledFootNote = styled.div`
 `;
 
 const StyledStrip = styled.div`
-	width: 4rem;
+	width: 2.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;

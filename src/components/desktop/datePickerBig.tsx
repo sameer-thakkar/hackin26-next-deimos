@@ -45,7 +45,7 @@ const dateItemWidth = 8,
 const DatePickerBigStyled = styled.div`
 	.day-list {
 		width: ${dateListWidth}em;
-		margin: 2em 0;
+		margin: 1.25rem 0;
 
 		.day-wrapper {
 			display: inline-block;
@@ -54,7 +54,7 @@ const DatePickerBigStyled = styled.div`
 			margin-left: ${dayMargin}em;
 
 			span {
-				font-size: 1.3em;
+				font-size: 0.8125rem;
 				color: ${colors.GREY['9A']};
 			}
 		}
@@ -64,11 +64,11 @@ const DatePickerBigStyled = styled.div`
 		.month-wrapper {
 			.month-title {
 				text-align: left;
-				margin: 1em;
+				margin: 0.625rem;
 
 				span {
 					text-transform: uppercase;
-					font-size: 1.3em;
+					font-size: 0.8125rem;
 				}
 			}
 

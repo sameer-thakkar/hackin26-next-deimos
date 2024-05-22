@@ -112,7 +112,7 @@ const CollectionWrapper = styled.div`
 
 	.mobile-grid-wrapper {
 		flex-direction: column;
-		padding: 0 1.6rem 1.6rem 0;
+		padding: 0 1rem 1rem 0;
 		overflow-x: hidden;
 	}
 
@@ -126,21 +126,21 @@ const CollectionWrapper = styled.div`
 	}
 
 	.blogs-carousel-container {
-		margin-bottom: -4.8rem;
+		margin-bottom: -3rem;
 	}
 `;
 
 const ExploreSectionContainer = styled.div`
-	margin: 0 2.4em;
+	margin: 0 1.5rem;
 	display: flex;
 	flex-direction: column;
 
 	&.explore-collections {
-		margin: 3.2em 2.4em 0 2.4em;
+		margin: 2rem 1.5rem 0 1.5rem;
 	}
 	&.about-poi {
-		margin-block-start: 4.8rem;
-		margin-block-end: 2.4rem;
+		margin-block-start: 3rem;
+		margin-block-end: 1.5rem;
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			@media (min-width: 768px) {
@@ -150,8 +150,8 @@ const ExploreSectionContainer = styled.div`
 	}
 	&.why-visit,
 	&.highlights {
-		margin-block-start: 2.4rem;
-		margin-block-end: 1.4rem;
+		margin-block-start: 1.5rem;
+		margin-block-end: 0.875rem;
 		margin-inline: 0;
 	}
 
@@ -163,11 +163,11 @@ const ExploreSectionContainer = styled.div`
 const PinnedSection = styled.div<{
 	highlightedCard?: boolean;
 }>`
-	padding: 3.2rem 2.4rem 2.4rem;
+	padding: 2rem 1.5rem 1.5rem;
 	${({ highlightedCard }) =>
 		highlightedCard &&
 		css`
-			padding: 2rem 1.1rem 1rem;
+			padding: 1.25rem 0.6875rem 0.625rem;
 		`};
 
 	position: relative;
@@ -176,9 +176,9 @@ const PinnedSection = styled.div<{
 		css`
 			&::after {
 				position: absolute;
-				left: 2.4rem;
-				right: 2.4rem;
-				bottom: -1rem;
+				left: 1.5rem;
+				right: 1.5rem;
+				bottom: -0.625rem;
 				content: '';
 				display: block;
 				border-bottom: 1px solid ${COLORS.GRAY.G6};
@@ -188,8 +188,8 @@ const PinnedSection = styled.div<{
 `;
 
 const HeadingSection = styled.div`
-	margin-top: 3.2em;
-	padding: 0 2.4em;
+	margin-top: 2rem;
+	padding: 0 1.5rem;
 
 	.collection-name {
 		color: ${colors.GREY['44']};
@@ -199,15 +199,15 @@ const HeadingSection = styled.div`
 	.collection-ratings {
 		display: flex;
 		align-items: center;
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.375rem;
 
 		.rating-star {
-			margin-top: 0.1rem;
+			margin-top: 0.0625rem;
 		}
 
 		.average-rating {
 			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-			margin: 0 0.4rem 0 0.2rem;
+			margin: 0 0.25rem 0 0.125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
@@ -229,7 +229,7 @@ const HeadingSection = styled.div`
 
 	.core-read-more-container {
 		padding-bottom: 0;
-		margin-top: 1.2rem;
+		margin-top: 0.75rem;
 		overflow: hidden;
 		position: relative;
 
@@ -268,7 +268,7 @@ const HeadingSection = styled.div`
 	}
 
 	.operating-hour-tag-wrapper {
-		margin-top: 2rem;
+		margin-top: 1.25rem;
 	}
 `;
 
@@ -276,14 +276,14 @@ const CarouselSectionContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	margin-top: 3.2em;
+	margin-top: 2rem;
 
 	.carousel-sections {
 		display: flex;
 		flex-direction: column;
 
 		.core-section-text-container {
-			margin: 0 0 2.4em 2.4em;
+			margin: 0 0 1.5rem 1.5rem;
 		}
 	}
 
@@ -294,37 +294,37 @@ const CarouselSectionContainer = styled.div`
 
 const SpaceBlock = styled.div`
 	width: 100%;
-	height: 2.4em;
+	height: 1.5rem;
 
 	&.pinned-cards {
-		height: 1.6em;
+		height: 1rem;
 	}
 `;
 
 const StyledDivider = styled.div`
-	margin: 0 auto 4.8rem;
-	width: calc(100% - 4.8rem);
+	margin: 0 auto 3rem;
+	width: calc(100% - 3rem);
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 0.8rem 0 0;
+	margin: 0.5rem 0 0;
 
 	.bread-crumb-wrapper {
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 	}
 `;
 
 const FeedSectionContainer = styled.div`
-	margin: 0 0 4.8rem;
+	margin: 0 0 3rem;
 	position: relative;
 
 	.core-section-header {
-		margin: 0 2.4rem 2.4rem;
+		margin: 0 1.5rem 1.5rem;
 	}
 
 	> .view-all .nearby-cities-see-all {
-		top: 0.4rem;
+		top: 0.25rem;
 	}
 `;
 

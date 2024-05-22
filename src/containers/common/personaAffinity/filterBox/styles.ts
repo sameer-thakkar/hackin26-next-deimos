@@ -9,18 +9,18 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const SwiperContainer = styled.div`
 	display: flex;
 	flex-direction: row;
-	width: 120rem;
-	gap: 1rem;
+	width: 75rem;
+	gap: 0.625rem;
 
-	margin-bottom: 2.8rem;
+	margin-bottom: 1.75rem;
 
 	.slider {
-		width: 103.8rem;
+		width: 64.875rem;
 
 		.slick-list {
 			.slick-track {
 				.slick-slide {
-					margin: 0 0.5rem;
+					margin: 0 0.3125rem;
 
 					&:first-child {
 						margin-left: 0;
@@ -34,10 +34,10 @@ export const SwiperContainer = styled.div`
 		}
 
 		.slick-arrow {
-			width: 2.8rem;
-			height: 2.8rem;
+			width: 1.75rem;
+			height: 1.75rem;
 			background-color: white;
-			border-radius: 2rem;
+			border-radius: 1.25rem;
 
 			display: flex;
 
@@ -55,11 +55,11 @@ export const SwiperContainer = styled.div`
 			}
 
 			&.slick-prev {
-				left: -1rem;
+				left: -0.625rem;
 			}
 
 			&.next-prev {
-				right: -1rem;
+				right: -0.625rem;
 			}
 		}
 	}
@@ -68,9 +68,9 @@ export const SwiperContainer = styled.div`
 		width: 100%;
 		overflow-x: auto;
 		overflow-y: hidden;
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 
-		padding: 0 2.4rem;
+		padding: 0 1.5rem;
 
 		&::-webkit-scrollbar {
 			display: none;
@@ -83,13 +83,13 @@ export const DummyGrid = styled.div`
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
 	grid-template-rows: repeat(2, 1fr);
-	gap: 3.2rem 2.4rem;
+	gap: 2rem 1.5rem;
 
 	@media (max-width: 768px) {
 		display: flex;
 		flex-direction: column;
-		gap: 3.2rem;
-		padding: 0 2.4rem;
+		gap: 2rem;
+		padding: 0 1.5rem;
 		align-items: center;
 		overflow-x: hidden;
 
@@ -102,21 +102,21 @@ export const DummyGrid = styled.div`
 
 export const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
-	margin-bottom: 1.6rem;
+	margin-bottom: 1rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		margin: 0 2.4rem 1.6rem;
+		margin: 0 1.5rem 1rem;
 	}
 `;
 
 export const Container = styled(HeaderContainer)`
 	.mobile-list-wrapper {
-		margin-top: 1.2em;
+		margin-top: 0.75rem;
 
 		.mobile-grid-wrapper {
 			flex-direction: column;
-			padding: 0 1.6em;
+			padding: 0 1rem;
 			align-items: center;
 			overflow-x: hidden;
 		}

@@ -23,7 +23,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const GroupSelectionWrapper = styled.div`
 	width: 100%;
-	margin-top: 4rem;
+	margin-top: 2.5rem;
 
 	.group-price-info {
 		width: 100%;
@@ -31,13 +31,13 @@ const GroupSelectionWrapper = styled.div`
 		align-items: center;
 		background-color: ${colors.GREY.F8};
 		border-radius: 4px;
-		padding: 1.2rem;
-		margin-bottom: 3.2rem;
+		padding: 0.75rem;
+		margin-bottom: 2rem;
 
 		svg {
-			width: 1.2rem;
-			height: 1.2rem;
-			margin-right: 0.8rem;
+			width: 0.75rem;
+			height: 0.75rem;
+			margin-right: 0.5rem;
 		}
 
 		span {
@@ -48,7 +48,7 @@ const GroupSelectionWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -56,7 +56,7 @@ const GroupOption = styled.div`
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	&:last-child {
 		margin-bottom: 0;
@@ -67,9 +67,9 @@ const GroupOption = styled.div`
 		align-items: flex-start;
 
 		svg {
-			width: 2.4rem;
-			height: 2.4rem;
-			margin-right: 1.6rem;
+			width: 1.5rem;
+			height: 1.5rem;
+			margin-right: 1rem;
 		}
 
 		.group-number {

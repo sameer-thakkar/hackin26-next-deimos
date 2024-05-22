@@ -30,13 +30,13 @@ const CashbackText = styled.div`
 const InfoItem = styled.div`
 	display: flex;
 	justify-content: left;
-	column-gap: 0.8rem;
+	column-gap: 0.5rem;
 	align-items: center;
 
 	svg {
-		margin-top: 0.1rem;
-		height: 1.6rem;
-		width: 1.6rem;
+		margin-top: 0.0625rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 

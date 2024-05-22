@@ -12,10 +12,10 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 	flex-shrink: 0;
 	cursor: pointer;
 	display: flex;
-	gap: 1.2rem;
-	margin-bottom: 2rem;
+	gap: 0.75rem;
+	margin-bottom: 1.25rem;
 	border-bottom: 1px ${colors.GREY.F0} solid;
-	padding-bottom: 1.2rem;
+	padding-bottom: 0.75rem;
 	transition: all 0.3s cubic-bezier(0.7, 0, 0.3, 1);
 
 	&:last-child {
@@ -32,14 +32,14 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 		flex-direction: column;
 		align-items: unset;
 		top: 0;
-		margin: 1.2rem 1.2rem 0 1.2rem;
+		margin: 0.75rem 0.75rem 0 0.75rem;
 		gap: 0;
-		width: 28.2rem;
+		width: 17.625rem;
 		border: none;
 		padding: 0;
 
 		&:hover {
-			top: -0.3rem;
+			top: -0.1875rem;
 		}
 	}
 
@@ -48,9 +48,9 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 		css`
 			@media only screen and (min-width: 768px), print {
 				flex-direction: row;
-				gap: 2.4rem;
-				width: 58.8rem;
-				margin: 3.7rem 2.4rem 0 0;
+				gap: 1.5rem;
+				width: 36.75rem;
+				margin: 2.3125rem 1.5rem 0 0;
 
 				&:last-child {
 					margin-right: 0;
@@ -61,9 +61,9 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 
 export const BlogImage = styled.div<TStyledComponentsPropTypes>`
 	overflow: hidden;
-	border-radius: 0.8rem;
-	width: 14.1rem;
-	height: 8.8rem;
+	border-radius: 0.5rem;
+	width: 8.8125rem;
+	height: 5.5rem;
 	flex-shrink: 0;
 
 	img {
@@ -73,19 +73,19 @@ export const BlogImage = styled.div<TStyledComponentsPropTypes>`
 	}
 
 	@media only screen and (min-width: 768px), print {
-		border-radius: 1.2rem;
-		width: 28.2rem;
-		height: 28.4rem;
-		margin-bottom: 1.2rem;
+		border-radius: 0.75rem;
+		width: 17.625rem;
+		height: 17.75rem;
+		margin-bottom: 0.75rem;
 	}
 
 	${({ variant }) =>
 		variant === BlogCardVariant.SMALL &&
 		css`
 			@media only screen and (min-width: 768px), print {
-				width: 18rem;
-				height: 11.2rem;
-				border-radius: 0.4rem;
+				width: 11.25rem;
+				height: 7rem;
+				border-radius: 0.25rem;
 			}
 		`}
 `;
@@ -100,7 +100,7 @@ export const BlogDescription = styled.p<TStyledComponentsPropTypes>`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 
 	&:not(.block):not(sup) {
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 	}
 
 	color: ${colors.GREY['66']};
@@ -113,7 +113,7 @@ export const BlogDescription = styled.p<TStyledComponentsPropTypes>`
 	@media only screen and (min-width: 768px), print {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		&:not(.block):not(sup) {
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 		}
 
 		${({ variant }) =>
@@ -128,10 +128,10 @@ export const BlogDescription = styled.p<TStyledComponentsPropTypes>`
 export const BlogName = styled.h2<TStyledComponentsPropTypes>`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 	color: ${colors.GREY['44']};
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 
 	@media only screen and (min-width: 768px), print {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 `;

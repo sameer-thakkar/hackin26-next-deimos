@@ -57,7 +57,7 @@ const BreakupDrawer = ({
 			isFullWidthSlider
 			popupHeight='auto'
 			backgroundZIndex={1001}
-			minRemGapFromTop={2.4}
+			minRemGapFromTop={1.5}
 		>
 			{modifiedTourIdOrder?.map((tourId: number, index: number) => (
 				<BreakupDrawerWrapper

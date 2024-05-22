@@ -22,9 +22,9 @@ import { strings } from 'Constants/strings';
 const StyledLivePriceBanner = styled.div`
 	${BannerContainer} {
 		position: fixed;
-		bottom: 4.2rem;
+		bottom: 2.625rem;
 		z-index: 1001;
-		max-width: 120rem;
+		max-width: 75rem;
 		width: 100%;
 		filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
 			drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
@@ -34,8 +34,8 @@ const StyledLivePriceBanner = styled.div`
 		${BannerContainer} {
 			max-width: unset;
 			width: auto;
-			margin: 0 1.6rem;
-			bottom: calc(7.2rem + 1.6rem); // bottom bar + 1.6rem offset
+			margin: 0 1rem;
+			bottom: calc(4.5rem + 1rem); // bottom bar + 1rem offset
 			filter: unset;
 			box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
 				0px 4px 8px rgba(0, 0, 0, 0.12);

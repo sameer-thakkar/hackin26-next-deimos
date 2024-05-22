@@ -23,7 +23,7 @@ const PaxSelectorWrapper = styled.div<{ isDesktop?: boolean }>`
 `;
 
 const PaxWrapper = styled.div<{ isDesktop: boolean; addBottomMargin: boolean }>`
-	padding: 1.3rem;
+	padding: 0.8125rem;
 	${({ isDesktop, addBottomMargin }) =>
 		getRemValuesForStyling(
 			{
@@ -58,7 +58,7 @@ const PaxWrapper = styled.div<{ isDesktop: boolean; addBottomMargin: boolean }>`
 	`}
 	
 	border: ${props => ((props as any).isActive ? 'none' : '1px solid #e2e2e2')};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	cursor: pointer;
 	background-color: ${props =>
 		(props as any).isActive ? '#F3E9FF;' : '#ffffff'};

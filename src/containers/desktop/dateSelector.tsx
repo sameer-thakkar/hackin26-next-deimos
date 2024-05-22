@@ -33,7 +33,7 @@ import { strings } from 'Constants/strings';
 const DateSelectorStyled = styled.div`
 	.calendar-main-wrapper {
 		right: 0;
-		top: 5.2rem;
+		top: 3.25rem;
 	}
 `;
 

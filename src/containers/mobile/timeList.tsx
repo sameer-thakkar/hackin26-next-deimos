@@ -29,12 +29,12 @@ import {
 
 const TimeListWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 1.2rem;
+	grid-row-gap: 0.75rem;
 	width: 100%;
 `;
 
 const TimeListContainer = styled.div`
-	padding-bottom: 6.2rem;
+	padding-bottom: 3.875rem;
 `;
 
 type VerticalTimeListProps = {

@@ -39,12 +39,12 @@ const LoginModalWrapper = styled.div`
 		.core-modal-content {
 			min-width: auto;
 			min-height: auto;
-			padding: 2.4rem;
-			border-radius: 0.8rem;
+			padding: 1.5rem;
+			border-radius: 0.5rem;
 			cursor: initial;
 
 			.login-modal {
-				width: 40.8rem;
+				width: 25.5rem;
 				display: grid;
 				grid-template: 'title close' 'subtitle close' 'oauth-login oauth-login' 'divider divider' 'email-login email-login' / auto min-content;
 
@@ -53,8 +53,8 @@ const LoginModalWrapper = styled.div`
 					cursor: pointer;
 
 					svg {
-						height: 1.6rem;
-						width: 1.6rem;
+						height: 1rem;
+						width: 1rem;
 					}
 				}
 
@@ -64,34 +64,34 @@ const LoginModalWrapper = styled.div`
 					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 				}
 
-				.email-sent-svg {
-					height: 4rem;
-					width: 4rem;
-					margin-bottom: 1rem;
+				NaNremail-sent-svg {
+					height: 2.5rem;
+					width: 2.5rem;
+					margin-bottom: 0.625rem;
 				}
 
 				.login-modal-subtitle {
 					grid-area: subtitle;
-					margin-top: 0.8rem;
+					margin-top: 0.5rem;
 					color: ${colors.GREY['22']};
 					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 				}
 
 				.login-wrapper {
 					grid-area: oauth-login;
-					margin-top: 2.4rem;
+					margin-top: 1.5rem;
 					display: grid;
-					grid-row-gap: 1.6rem;
+					grid-row-gap: 1rem;
 				}
 
 				.fb-login-button,
 				.google-login-button {
-					height: 4.8rem;
+					height: 3rem;
 				}
 
 				.login-modal-divider {
 					grid-area: divider;
-					margin: 3.2rem 0;
+					margin: 2rem 0;
 					color: ${colors.GREY_DS.G3};
 					display: flex;
 					align-items: center;
@@ -107,15 +107,15 @@ const LoginModalWrapper = styled.div`
 					}
 
 					&::before {
-						margin: 0.2rem 0.5rem 0 0;
+						margin: 0.125rem 0.3125rem 0 0;
 					}
 
 					&::after {
-						margin: 0.2rem 0 0 0.5rem;
+						margin: 0.125rem 0 0 0.3125rem;
 					}
 				}
 
-				.email-login-box-wrapper {
+				NaNremail-login-box-wrapper {
 					grid-area: email-login;
 				}
 			}
@@ -140,12 +140,12 @@ const LoginModalWrapper = styled.div`
 					justify-content: flex-end;
 				}
 
-				.email-login-box-wrapper {
+				NaNremail-login-box-wrapper {
 					display: grid;
 					grid-template-areas: 'title' 'subtitle' 'field' 'cta';
 					grid-template-rows: repeat(4, min-content);
 					height: 100%;
-					padding: 0 0 2em;
+					padding: 0 0 1.25rem;
 
 					h3 {
 						grid-area: title;
@@ -155,13 +155,13 @@ const LoginModalWrapper = styled.div`
 						grid-area: field;
 
 						input {
-							padding: 1em 0.5em;
+							padding: 0.625rem 0.3125rem;
 						}
 					}
 
 					p {
 						grid-area: subtitle;
-						font-size: 1.2em;
+						font-size: 0.75rem;
 					}
 
 					.send-email-button {
@@ -169,10 +169,10 @@ const LoginModalWrapper = styled.div`
 						height: fit-content;
 						align-self: end;
 						border: none;
-						padding: 1em 0;
+						padding: 0.625rem 0;
 
 						span {
-							font-size: 1.4em;
+							font-size: 0.875rem;
 							font-weight: normal;
 						}
 
@@ -182,21 +182,21 @@ const LoginModalWrapper = styled.div`
 					}
 				}
 
-				.email-sent-wrapper {
-					margin-top: 10em;
+				NaNremail-sent-wrapper {
+					margin-top: 6.25rem;
 				}
 
 				.continue-browsing {
-					padding: 1em;
-					margin-top: 3em;
+					padding: 0.625rem;
+					margin-top: 1.875rem;
 					border: 1px solid ${colors.PURPS};
 					border-radius: 2px;
 					background: none;
 
 					span {
 						color: ${colors.PURPS};
-						font-size: 1.4em;
-						line-height: 1.4em;
+						font-size: 0.875rem;
+						line-height: 0.875rem;
 						font-weight: bold;
 					}
 				}

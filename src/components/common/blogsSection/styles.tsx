@@ -8,21 +8,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const BlogsContainer = styled.div<{
 	hasGreyBackground: boolean;
 }>`
-	margin-top: 2.4rem;
+	margin-top: 1.5rem;
 	@media (min-width: 768px) {
-		margin-top: 3.6rem;
+		margin-top: 2.25rem;
 	}
 
 	${({ hasGreyBackground }) =>
 		hasGreyBackground &&
 		css`
-			padding-top: 2.4rem;
+			padding-top: 1.5rem;
 			background: ${colors.GREY_DS.G8};
 		`};
 
 	@media (min-width: 768px) {
 		background: ${colors.WHITE};
-		margin: 7.2rem auto;
+		margin: 4.5rem auto;
 	}
 `;
 
@@ -30,15 +30,15 @@ export const SectionHeaderContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	@media only screen and (min-width: 768px), print {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 `;
 
 export const SectionHeading = styled.h2`
-	margin-left: 2.4rem;
+	margin-left: 1.5rem;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 
@@ -51,13 +51,13 @@ export const SectionHeading = styled.h2`
 export const MobileBlogsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 `;
 
 export const NoCarouselBlogsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
 	@media only screen and (min-width: 768px), print {
 		flex-direction: row;

@@ -34,7 +34,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const TimerSection = styled.div`
 	position: fixed;
 	left: 0;
-	bottom: 6em;
+	bottom: 3.75rem;
 	width: 100%;
 	display: flex;
 	align-items: center;
@@ -46,7 +46,7 @@ const TimerSection = styled.div`
 	z-index: 100;
 
 	&.booking-flow-banner {
-		top: 5rem;
+		top: 3.125rem;
 		bottom: auto;
 	}
 `;
@@ -55,7 +55,7 @@ const TimerDesciptionSection = styled.div`
 	display: flex;
 	width: 100%;
 	align-items: center;
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 
 	color: white;
 
@@ -74,7 +74,7 @@ const TimerDesciptionSection = styled.div`
 
 			span {
 				color: ${COLORS.BRAND_COLORS.WHITE};
-				font-size: 1em;
+				font-size: 0.625rem;
 				line-height: 1.31;
 			}
 		}
@@ -101,7 +101,7 @@ const TimerDesciptionSection = styled.div`
 						span {
 							font-familty: 'Halyard Text';
 							color: ${COLORS.BRAND_COLORS.WHITE};
-							font-size: 1.4em;
+							font-size: 0.875rem;
 							line-height: 1.31;
 						}
 					}
@@ -130,7 +130,7 @@ const TimerDesciptionSection = styled.div`
 					color: ${COLORS.BRAND_COLORS.WHITE};
 					align-items: center;
 					justify-content: center;
-					transform: translateY(-0.2rem);
+					transform: translateY(-0.125rem);
 
 					span {
 						color: ${COLORS.BRAND_COLORS.WHITE};
@@ -147,12 +147,12 @@ const TimerDesciptionSection = styled.div`
 				text-align: center;
 				color: #545454;
 				flex-direction: column;
-				margin: 0 0.1em;
-				transform: translateY(-0.1rem);
+				margin: 0 0.0625rem;
+				transform: translateY(-0.0625rem);
 
 				span {
 					color: ${COLORS.BRAND_COLORS.WHITE};
-					font-size: 1.5em;
+					font-size: 0.9375rem;
 					line-height: 1.31;
 				}
 			}
@@ -160,7 +160,7 @@ const TimerDesciptionSection = styled.div`
 	}
 
 	.description {
-		margin-top: 0.1em;
+		margin-top: 0.0625rem;
 		color: ${COLORS.BRAND_COLORS.WHITE};
 		letter-spacing: normal;
 
@@ -170,8 +170,8 @@ const TimerDesciptionSection = styled.div`
 			margin-top: 0;
 			width: 70%;
 			color: ${COLORS.BRAND_COLORS.WHITE};
-			font-size: 1.4rem;
-			line-height: 1.6rem;
+			font-size: 0.875rem;
+			line-height: 1rem;
 			justify-content: flex-end;
 		}
 	}
@@ -182,23 +182,23 @@ const StickyBannerDescriptionSection = styled.div`
 	flex-direction: column;
 	width: 60%;
 	justify-content: center;
-	padding: 1.6em;
+	padding: 1rem;
 
 	.description {
-		margin-top: 0.1em;
-		font-size: 1.2em;
+		margin-top: 0.0625rem;
+		font-size: 0.75rem;
 		color: #ffffff;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 
 	.title {
-		margin-top: 0.1em;
-		font-size: 1.2em;
+		margin-top: 0.0625rem;
+		font-size: 0.75rem;
 		color: #ffffff;
 		letter-spacing: normal;
 
 		span {
-			font-size: 1em;
+			font-size: 0.625rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}
 	}
@@ -209,18 +209,18 @@ const ActionSectionCouponBanner = styled.div`
 	justify-content: flex-end;
 	align-items: center;
 	width: 40%;
-	padding: 1.6em;
+	padding: 1rem;
 
 	.primary-action-button {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		padding: 1em;
+		padding: 0.625rem;
 		background-color: ${COLORS.BRAND_COLORS.WHITE};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 
 		span {
-			font-size: 1em;
+			font-size: 0.625rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			color: ${COLORS.BRAND_COLORS.PURPS};
 		}

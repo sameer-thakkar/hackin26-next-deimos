@@ -22,17 +22,17 @@ const CashbackModal = dynamic(
 
 const SliverWrapper = styled.div`
 	background: ${colors.GREY['F8']};
-	margin-top: -1.2rem;
-	padding: 2.8rem 1.2rem 1.2rem;
-	border-radius: 0 0 1.6rem 1.6rem;
+	margin-top: -0.75rem;
+	padding: 1.75rem 0.75rem 0.75rem;
+	border-radius: 0 0 1rem 1rem;
 	display: flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	cursor: pointer;
 
 	svg {
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 
 	.cashback {
@@ -51,8 +51,8 @@ const SliverWrapper = styled.div`
 	}
 
 	.info-icon {
-		height: 1.8rem;
-		width: 1.8rem;
+		height: 1.125rem;
+		width: 1.125rem;
 		margin-left: auto;
 		> path {
 			stroke: ${colors.GREY_DS['G4']};

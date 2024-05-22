@@ -10,7 +10,7 @@ const { CAL_TYPES, REGULAR_DUMMY_CAL_ROWS_COUNT, DUMMY_CAL_MONTHS_COUNT_MWEB } =
 
 const CalendarContainer = styled.div<{ isSvg?: boolean }>`
 	bottom: 0;
-	top: ${({ isSvg }) => (isSvg ? '5.6rem' : 0)};
+	top: ${({ isSvg }) => (isSvg ? '3.5rem' : 0)};
 	position: fixed;
 	background: rgb(68 68 68 / 50%);
 	z-index: 1001;
@@ -24,7 +24,7 @@ const CalendarWrapper = styled.div<{ isSvg?: boolean }>`
 	bottom: 0;
 	overflow-y: scroll;
 	background: ${colors.WHITE};
-	border-radius: 0.8rem 0.8rem 0 0;
+	border-radius: 0.5rem 0.5rem 0 0;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 
 	.calendar-content-wrapper {
@@ -35,11 +35,11 @@ const CalendarWrapper = styled.div<{ isSvg?: boolean }>`
 
 	${({ isSvg }) =>
 		isSvg &&
-		`top: 5.6rem;
-			height: calc(100% - 5.6rem);
-			box-shadow: none;
-			border-radius: 0;
-			border: none;`}
+		`top: 3.5rem;
+            height: calc(100% - 3.5rem);
+            box-shadow: none;
+            border-radius: 0;
+            border: none;`}
 `;
 
 const DayListContainer = styled.div`
@@ -47,62 +47,62 @@ const DayListContainer = styled.div`
 	position: fixed;
 	z-index: 1;
 	background: ${colors.GREY_DS.G8};
-	height: 4.8rem;
-	border-radius: 0.8rem 0.8rem 0 0;
+	height: 3rem;
+	border-radius: 0.5rem 0.5rem 0 0;
 `;
 
 const CalendarBody = styled.div`
-	margin: 4.8rem 0 8.8rem;
-	width: 33.6rem;
+	margin: 3rem 0 5.5rem;
+	width: 21rem;
 `;
 
 const MonthWrapper = styled.div`
-	margin: 3.2rem 0 0;
+	margin: 2rem 0 0;
 
 	.month-dates {
 		.date-row {
-			width: 33.6rem;
-			height: 5.8rem;
+			width: 21rem;
+			height: 3.625rem;
 			background: ${colors.GREY_DS.G8};
 
 			&.row-1,
 			&.row-5 {
-				width: 24rem;
+				width: 15rem;
 			}
 
 			&.row-1 {
-				margin-left: 9.6rem;
+				margin-left: 6rem;
 			}
 		}
 
 		.days-row {
 			width: 100%;
-			height: 9rem;
+			height: 5.625rem;
 			background: ${colors.GREY_DS.G8};
 		}
 	}
 `;
 
 const MonthTitle = styled.div`
-	margin: 0 0 2.4rem 0.5rem;
-	height: 2.4rem;
-	width: 11.2rem;
+	margin: 0 0 1.5rem 0.3125rem;
+	height: 1.5rem;
+	width: 7rem;
 	background: ${colors.GREY_DS.G8};
 	position: relative;
 
 	&:after {
 		content: '';
 		position: absolute;
-		left: 11rem;
-		bottom: 0.5rem;
-		margin-left: 1.6rem;
-		width: 20.3rem;
+		left: 6.875rem;
+		bottom: 0.3125rem;
+		margin-left: 1rem;
+		width: 12.6875rem;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
 	}
 `;
 
 const StyledFootNote = styled.div`
-	height: 4.8rem;
+	height: 3rem;
 	background: ${colors.GREY_DS.G7};
 	position: fixed;
 	bottom: 0;

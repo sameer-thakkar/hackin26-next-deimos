@@ -99,7 +99,7 @@ const SeatmapSeatSelectionPanel = ({
 					variant='primary'
 					isLoading={isLoading}
 					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
-					height='4.8rem'
+					height='3rem'
 					onClick={() => {
 						setLoading(true);
 						!nextButtonClicked && onNextClick();

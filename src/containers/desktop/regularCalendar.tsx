@@ -67,9 +67,9 @@ const CalendarWrapper = styled.div<{
 		}
 	}
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
-	box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.1),
-		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
+	border-radius: 0.5rem;
+	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
+		0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 	border: 1px solid ${colors.GREY['EB']};
 	display: flex;
 	overflow: hidden;
@@ -89,7 +89,7 @@ const TopBar = styled.div`
 	display: flex;
 	flex-direction: column;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
-	padding-top: 1.6rem;
+	padding-top: 1rem;
 
 	.day-list-container-dual-month {
 		margin: ${({
@@ -97,15 +97,15 @@ const TopBar = styled.div`
 			isSecondMonth,
 		}) =>
 			isSecondMonth
-				? '1.2rem 4.4rem 1.2rem 2rem'
-				: '1.2rem 2rem 1.2rem 4.4rem'};
+				? '0.75rem 2.75rem 0.75rem 1.25rem'
+				: '0.75rem 1.25rem 0.75rem 2.75rem'};
 
 		.day-list {
 			display: flex;
 
 			.day-wrapper span {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-				width: 6rem;
+				width: 3.75rem;
 				display: inline-flex;
 				justify-content: center;
 				color: ${colors.GREY_DS.G4};
@@ -149,14 +149,14 @@ const CalendarBody = styled.div<{
 	isSecondMonth?: boolean;
 	isSingleMonthCalendar?: boolean;
 }>`
-	width: 42rem; // 7 blocks of 6rem in a row
+	width: 26.25rem; // 7 blocks of 3.75rem in a row
 	box-sizing: content-box;
 	padding: ${({ isSecondMonth, isSingleMonthCalendar }) =>
 		isSecondMonth
-			? '2.2rem 4.4rem 2.4rem 0.2rem'
+			? '1.375rem 2.75rem 1.5rem 0.125rem'
 			: isSingleMonthCalendar
-			? '2.2rem 4.4rem 2.4rem'
-			: '2.2rem 0.2rem 2.4rem 0.8rem'};
+			? '1.375rem 2.75rem 1.5rem'
+			: '1.375rem 0.125rem 1.5rem 0.5rem'};
 `;
 
 const DateComponentsWrapper = styled.div`
@@ -164,7 +164,7 @@ const DateComponentsWrapper = styled.div`
 	flex-flow: row wrap;
 
 	> div {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 `;
 
@@ -178,34 +178,34 @@ const MonthTitle = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
-		margin: 0 6.4rem 0 3.6rem;
+		margin: 0 4rem 0 2.25rem;
 		user-select: none;
 
 		&.first {
-			margin: 0 4rem 0 5.7rem;
+			margin: 0 2.5rem 0 3.5625rem;
 		}
 	}
 
 	.chevron-icon {
 		position: absolute;
 		cursor: pointer;
-		top: 0.8rem;
+		top: 0.5rem;
 
 		&.scroll-left {
-			left: 1.6rem;
+			left: 1rem;
 			transform: rotate(180deg);
 		}
 
 		&.scroll-right {
-			right: 1.6rem;
+			right: 1rem;
 		}
 	}
 `;
 
 const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
-	padding: 1.2rem 0 0 1.6rem;
-	margin: 0 4.4rem 1.6rem;
+	padding: 0.75rem 0 0 1rem;
+	margin: 0 2.75rem 1rem;
 	svg {
 		g {
 			stroke: ${colors.GREY_DS.G3};
@@ -229,7 +229,7 @@ const StyledFootNote = styled.div`
 `;
 
 const UpcomingMonthStrip = styled.div`
-	width: 3.6rem;
+	width: 2.25rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -238,7 +238,7 @@ const UpcomingMonthStrip = styled.div`
 	margin-left: ${({
 		// @ts-expect-error TS(2339): Property 'isSecondMonth' does not exist on type 'P... Remove this comment to see the full error message
 		isSecondMonth,
-	}) => (isSecondMonth ? '-1.8rem' : 0)};
+	}) => (isSecondMonth ? '-1.125rem' : 0)};
 	background: ${({
 		// @ts-expect-error TS(2339): Property 'isUpcoming' does not exist on type 'Pick... Remove this comment to see the full error message
 		isUpcoming,
@@ -251,7 +251,7 @@ const UpcomingMonthStrip = styled.div`
 		color: ${colors.DARK_YELLOW};
 
 		svg {
-			margin-bottom: 0.6rem;
+			margin-bottom: 0.375rem;
 			transform: rotate(90deg);
 		}
 	}
@@ -274,12 +274,12 @@ const TimeSlotWrapper = styled.div<{
 	opacity: 0;
 	animation: fadeIn 300ms ease-in
 		${({ delayAnimation }) => (delayAnimation ? '300ms' : '')} forwards;
-	width: 48.4rem;
+	width: 30.25rem;
 	flex-grow: 1;
-	border-left: 0.1rem ${COLORS.GRAY.G6} solid;
-	padding: 1.6rem
-		${({ isMultiTimeSlot }) => (isMultiTimeSlot ? '5rem' : '6.8rem')} 1.6rem
-		2.4rem;
+	border-left: 0.0625rem ${COLORS.GRAY.G6} solid;
+	padding: 1rem
+		${({ isMultiTimeSlot }) => (isMultiTimeSlot ? '3.125rem' : '4.25rem')}
+		1rem 1.5rem;
 	.date {
 		color: ${COLORS.GRAY.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
@@ -287,7 +287,7 @@ const TimeSlotWrapper = styled.div<{
 	.heading {
 		color: #000;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
-		margin: 0.4rem 0 1.6rem;
+		margin: 0.25rem 0 1rem;
 	}
 `;
 

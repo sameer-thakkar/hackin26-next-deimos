@@ -24,11 +24,11 @@ const VariantCardSliderWrapper = styled.div<{
 	position: relative;
 
 	.prev-button-wrapper {
-		left: -1.8rem;
+		left: -1.125rem;
 	}
 
 	.next-button-wrapper {
-		right: -1.8rem;
+		right: -1.125rem;
 	}
 
 	.arrow-button-list {
@@ -45,8 +45,8 @@ const VariantCardSlider = styled.div<{ $sliderPos: number }>`
 	display: grid;
 	grid-auto-flow: column;
 	grid-template-columns: max-content;
-	grid-column-gap: 1.6rem;
-	margin-bottom: 2.4rem;
+	grid-column-gap: 1rem;
+	margin-bottom: 1.5rem;
 	transform: translateX(-${({ $sliderPos }) => $sliderPos}rem);
 	transition: transform 0.2s ease-in-out !important;
 
@@ -58,9 +58,9 @@ const VariantCardSlider = styled.div<{ $sliderPos: number }>`
 
 // Local constants
 const elementsToShow = 3;
-const variantCardMargin = 1.6;
-const singleLayoutAreaWidth = 89.3;
-const multiLayoutAreaWidth = 79.1;
+const variantCardMargin = 1;
+const singleLayoutAreaWidth = 55.8125;
+const multiLayoutAreaWidth = 49.4375;
 
 type Props = {
 	variants: any;

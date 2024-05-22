@@ -93,7 +93,7 @@ const PersonaAffinityEntryBox = dynamic(
 
 const CityPageContainer = styled.div`
 	.top-experiences-container {
-		margin-bottom: 3rem;
+		margin-bottom: 1.875rem;
 	}
 
 	.top-attracions-section-wrapper {
@@ -120,13 +120,13 @@ const SpaceBlock = styled.div<{ space: number }>`
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	max-width: 120rem;
-	margin: 8.4rem auto 3.2rem;
+	max-width: 75rem;
+	margin: 5.25rem auto 2rem;
 `;
 
 const SectionContainer = styled.div`
 	width: 100%;
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: 0 auto;
 `;
 

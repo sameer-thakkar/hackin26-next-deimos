@@ -14,7 +14,7 @@ export const CategoryRatingText = styled.div`
 	justify-content: space-between;
 	align-items: center;
 	flex-wrap: wrap;
-	padding: 8rem 2.4rem 0.6rem 2.4rem;
+	padding: 5rem 1.5rem 0.375rem 1.5rem;
 	background: ${colors.DARK_PURPLE_BANNER_BG};
 	background: linear-gradient(
 		0deg,
@@ -22,44 +22,44 @@ export const CategoryRatingText = styled.div`
 		rgba(0, 0, 0, 0) 100%
 	);
 	position: relative;
-	margin-top: -8rem;
+	margin-top: -5rem;
 	pointer-events: none;
 `;
 
 export const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
 	background-color: ${colors.WHITE};
-	height: 1.4rem;
-	width: 1.4rem;
-	margin-top: 0.2rem;
+	height: 0.875rem;
+	width: 0.875rem;
+	margin-top: 0.125rem;
 	mask: ${({ $svgUrl }) => `url("${$svgUrl}") no-repeat center / contain`};
 `;
 
 export const ProductName = styled.h1<{ $hasRedesignedDescriptors: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	font-size: 1.8rem;
-	line-height: 2.4rem;
+	font-size: 1.125rem;
+	line-height: 1.5rem;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
 	color: ${colors.WHITE};
-	padding: 0.2rem 2.4rem 2.4rem 2.4rem;
+	padding: 0.125rem 1.5rem 1.5rem 1.5rem;
 	padding: ${({ $hasRedesignedDescriptors }) =>
 		$hasRedesignedDescriptors
-			? '0.2rem 2.4rem 0.8rem 2.4rem'
-			: '0.2rem 2.4rem 2.4rem 2.4rem'};
+			? '0.125rem 1.5rem 0.5rem 1.5rem'
+			: '0.125rem 1.5rem 1.5rem 1.5rem'};
 `;
 
 export const ProductRating = styled.button`
 	display: flex;
 	align-items: center;
-	padding: 0.2rem 0.4rem;
-	gap: 0.4rem;
+	padding: 0.125rem 0.25rem;
+	gap: 0.25rem;
 	color: ${colors.CANDY_PINK};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	pointer-events: all;
 
 	div {
 		display: flex;
 		align-items: center;
-		gap: 0.2rem;
+		gap: 0.125rem;
 	}
 
 	.product-rating {
@@ -81,6 +81,6 @@ export const ProductRating = styled.button`
 	}
 
 	svg {
-		margin-top: 0.2rem;
+		margin-top: 0.125rem;
 	}
 `;

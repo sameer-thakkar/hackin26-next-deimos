@@ -8,39 +8,40 @@ import { changePage } from 'Actions/page';
 import { PAGE_TYPE } from 'Constants/constants';
 
 export const SectionHeading = styled.h2`
-	font-size: 1.8rem !important;
-	padding-top: 1rem;
-	margin-bottom: 0.4rem;
+	font-size: 1.125rem !important;
+	padding-top: 0.625rem;
+	margin-bottom: 0.25rem;
 `;
 const Paragraph = styled.p`
 	line-height: 1.5;
-	margin-bottom: 0.6em;
+	margin-bottom: 0.5625rem;
 	font-weight: 400;
+	font-size: 0.9375rem;
 `;
 
 const StyledPolicyList = styled.ol`
 	list-style-type: none;
 	counter-reset: item;
 	@media (min-width: 768px) {
-		margin-left: 1rem;
-		padding-left: 1.5rem;
+		margin-left: 0.625rem;
+		padding-left: 0.9375rem;
 	}
 
 	li.policy-section {
 		display: table;
 		font-weight: 700;
-		margin-bottom: 1rem;
+		margin-bottom: 0.625rem;
 		counter-increment: item;
 		@media (min-width: 768px) {
-			margin-bottom: 2rem;
+			margin-bottom: 1.25rem;
 		}
 
 		&:before {
 			content: counters(item, '.') '. ';
 			display: table-cell;
-			padding-right: 0.2em;
+			padding-right: 0.125rem;
 			@media (min-width: 768px) {
-				padding-right: 0.6em;
+				padding-right: 0.5625rem;
 			}
 		}
 	}
@@ -51,36 +52,36 @@ const StyledPolicyList = styled.ol`
 
 	li.policy-section > ol > li {
 		font-weight: normal;
-		margin-bottom: 0.6em;
+		margin-bottom: 0.5625rem;
 		counter-increment: item;
 		display: table;
 
 		&:before {
 			content: counters(item, '.') '. ';
 			display: table-cell;
-			padding-right: 0.2em;
+			padding-right: 0.125rem;
 			@media (min-width: 768px) {
-				padding-right: 0.6em;
+				padding-right: 0.5625rem;
 			}
 		}
 
 		ol {
 			list-style-type: none;
-			margin-top: 0.6em;
+			margin-top: 0.375rem;
 			counter-reset: item 0;
 			@media (min-width: 768px) {
-				padding-left: 1rem;
+				padding-left: 0.625rem;
 			}
 			& > li {
-				margin-bottom: 0.6em;
+				margin-bottom: 0.375rem;
 				counter-increment: item;
 				display: table;
 				&:before {
 					content: counters(item, '.') '. ';
 					display: table-cell;
-					padding-right: 0.2em;
+					padding-right: 0.125rem;
 					@media (min-width: 768px) {
-						padding-right: 0.6em;
+						padding-right: 0.375rem;
 					}
 				}
 			}
@@ -89,16 +90,16 @@ const StyledPolicyList = styled.ol`
 
 	ul {
 		list-style: disc;
-		margin-top: 0.6em;
+		margin-top: 0.375rem;
 		@media (min-width: 768px) {
-			padding-inline-start: 4rem;
+			padding-inline-start: 2.5rem;
 		}
 		&.unstyled-list {
 			list-style: none;
 			padding-inline-start: 0px;
 		}
 		li {
-			margin-bottom: 0.6em;
+			margin-bottom: 0.375rem;
 		}
 	}
 

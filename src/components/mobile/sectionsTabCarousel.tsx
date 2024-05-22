@@ -19,10 +19,10 @@ const SectionsTabCarouselContainer = styled.div<{
 }>`
 	display: flex;
 	overflow-x: scroll;
-	margin: 0.6rem 0;
-	padding: 1.2rem 2rem;
+	margin: 0.375rem 0;
+	padding: 0.75rem 1.25rem;
 	position: sticky;
-	top: 5.6rem;
+	top: 3.5rem;
 	z-index: 99; // if changing this to over 100 [n], ensure you increase z-index of StickyFooter to be n+1.
 	background: ${colors.WHITE};
 
@@ -37,31 +37,31 @@ const SectionsTabCarouselContainer = styled.div<{
 
 	.prev-button-wrapper {
 		left: 0;
-		top: 1.5em;
-		height: 4em;
-		width: 3.4em;
+		top: 0.9375rem;
+		height: 2.5rem;
+		width: 2.125rem;
 		background: ${colors.WHITE};
 	}
 
 	.next-button-wrapper {
 		right: 0;
-		top: 1.5em;
-		height: 4em;
-		width: 3.4em;
+		top: 0.9375rem;
+		height: 2.5rem;
+		width: 2.125rem;
 		background: ${colors.WHITE};
 	}
 
 	.arrow-button {
-		width: 3.4em;
-		height: 3.4em;
+		width: 2.125rem;
+		height: 2.125rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-top: -1.5em;
+		margin-top: -0.9375rem;
 
 		svg {
-			width: 1.2em;
-			height: 1.2em;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 
@@ -76,10 +76,10 @@ const SubCategoryCardContainer = styled.button`
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.7rem 1.1rem;
-	border-radius: 0.4em;
+	padding: 0.4375rem 0.6875rem;
+	border-radius: 0.25rem;
 	background: ${colors.WHITE};
-	margin: 0 0.4rem;
+	margin: 0 0.25rem;
 	cursor: pointer;
 
 	.sub-category-name {

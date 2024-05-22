@@ -100,10 +100,10 @@ const Container = styled.div`
 	width: 100%;
 
 	position: relative;
-	top: -1.6rem;
+	top: -1rem;
 	z-index: 0;
 	max-height: 0;
-	padding-inline: 2rem;
+	padding-inline: 1.25rem;
 	padding-top: 0;
 	padding-bottom: 0;
 	margin-bottom: 0;
@@ -112,16 +112,16 @@ const Container = styled.div`
 
 	display: flex;
 	align-items: center;
-	gap: 0.85rem;
+	gap: 0.5313rem;
 
 	font-family: ${fonts.HALYARD.TEXT};
 	font-style: normal;
 	font-weight: 300;
-	font-size: 1.4rem;
+	font-size: 0.875rem;
 	line-height: 20px;
 	color: ${COLORS.GRAY.G2};
 
-	border-radius: 0 0 1rem 1rem;
+	border-radius: 0 0 0.625rem 0.625rem;
 
 	transition-property: max-height, transform, padding, margin;
 	transition-duration: 0.3s;
@@ -135,12 +135,12 @@ const Container = styled.div`
 	&.slide-appear-done {
 		transform: translateY(0);
 		max-height: 500px;
-		padding-top: 2.4rem;
-		padding-bottom: 1.2rem;
-		margin-bottom: -1.6rem;
+		padding-top: 1.5rem;
+		padding-bottom: 0.75rem;
+		margin-bottom: -1rem;
 
 		@media (max-width: 768px) {
-			padding-top: 2.8rem;
+			padding-top: 1.75rem;
 		}
 	}
 
@@ -154,22 +154,22 @@ const Container = styled.div`
 	svg {
 		flex-shrink: 0;
 		align-self: start;
-		width: 2.2rem;
+		width: 1.375rem;
 		grid-row: span 2;
 	}
 
 	.read-more {
 		display: initial;
-		margin-left: 0.5rem;
-		font-size: 1.25rem;
+		margin-left: 0.3125rem;
+		font-size: 0.7813rem;
 		text-decoration: underline;
 	}
 
 	@media (max-width: 768px) {
-		padding-inline: 1.2rem;
+		padding-inline: 0.75rem;
 
 		svg {
-			margin-top: 0.6rem;
+			margin-top: 0.375rem;
 		}
 	}
 `;

@@ -84,7 +84,7 @@ const Wrapper = styled.div`
 `;
 
 const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
-	margin-top: ${({ $addBuffer }) => ($addBuffer ? '4rem' : 0)};
+	margin-top: ${({ $addBuffer }) => ($addBuffer ? '2.5rem' : 0)};
 	height: ${({ $addBuffer }) => ($addBuffer ? '16px' : 'auto')};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	color: ${colors.GREY['44']};
@@ -94,7 +94,7 @@ const CustomTourFieldsContainer = styled.div`
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
-	margin-bottom: 2rem;
+	margin-bottom: 1.25rem;
 `;
 
 const PhoneInputWrapper = styled.div`

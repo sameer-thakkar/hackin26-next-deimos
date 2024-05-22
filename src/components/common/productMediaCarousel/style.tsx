@@ -12,21 +12,21 @@ export const StyledArrowButton = styled.button`
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
-	width: 2.4rem;
-	height: 2.4rem;
+	width: 1.5rem;
+	height: 1.5rem;
 	border-radius: 50%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;
-	right: 1.2rem;
+	right: 0.75rem;
 
 	background: ${colors.WHITE};
 	box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.15);
 
 	svg {
-		width: 1rem;
-		height: 1rem;
+		width: 0.625rem;
+		height: 0.625rem;
 		stroke: ${colors.GREY_DS.G2};
 		transition: all 0.2s ease-in-out 0s;
 	}
@@ -37,7 +37,7 @@ export const StyledArrowButton = styled.button`
 
 	&.prev-button {
 		right: initial;
-		left: 1.2rem;
+		left: 0.75rem;
 		svg {
 			transform: translateX(-50%);
 			transform: rotate(180deg);
@@ -102,16 +102,16 @@ export const StyledContainer = styled.div<{
 			justify-content: initial;
 
 			svg {
-				width: 1.2rem;
-				height: 1.2rem;
+				width: 0.75rem;
+				height: 0.75rem;
 			}
 
 			.prev-button {
-				margin: 0 0.5rem 0 0.7rem;
+				margin: 0 0.3125rem 0 0.4375rem;
 			}
 
 			.next-button {
-				margin: 0 0.7rem 0 0.5rem;
+				margin: 0 0.4375rem 0 0.3125rem;
 			}
 		}
 	}

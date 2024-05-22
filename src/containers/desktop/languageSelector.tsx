@@ -37,7 +37,7 @@ export const UIList = styled.ul`
 `;
 
 export const ListItem = styled.li`
-	padding: 1rem 1.6rem;
+	padding: 0.625rem 1rem;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;

@@ -13,7 +13,7 @@ export const TextContainer = styled.div`
 	align-items: center;
 
 	.link-container {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 	a {
 		text-decoration: underline;
@@ -23,27 +23,27 @@ export const TextContainer = styled.div`
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-		padding-right: 1.2rem;
+		padding-right: 0.75rem;
 	}
 `;
 
 export const PopupButtonsContainer = styled.div`
 	display: grid;
-	row-gap: 1.2rem;
-	padding: 1.2rem 2.4rem 1.6rem;
+	row-gap: 0.75rem;
+	padding: 0.75rem 1.5rem 1rem;
 `;
 
 export const BaseButton = styled.button`
-	padding: 0.8rem 0;
+	padding: 0.5rem 0;
 	border: none;
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	cursor: pointer;
 	display: block;
-	min-width: 15.75rem;
+	min-width: 9.8438rem;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 
 	@media (max-width: 768px) {
-		padding: 0.8rem 0;
+		padding: 0.5rem 0;
 	}
 `;
 
@@ -73,11 +73,11 @@ export const CancelButton = styled(BaseButton)`
 
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	border: 1px solid;
-	padding: calc(0.8rem - 1px) 0;
+	padding: calc(0.5rem - 1px) 0;
 	color: ${COLORS.BRAND_COLORS.PURPS};
 
 	@media (max-width: 768px) {
-		padding: calc(0.8rem - 1px) 0;
+		padding: calc(0.5rem - 1px) 0;
 	}
 `;
 
@@ -101,15 +101,15 @@ export const ConsentFixedWrapper = styled.div<{
 `;
 
 export const ConsentContainer = styled.div`
-	padding: 1.6rem 2.4rem;
+	padding: 1rem 1.5rem;
 
-	max-width: 120rem;
+	max-width: 75rem;
 	margin: auto;
 
 	display: grid;
 	grid-template-columns: 1fr auto;
 	align-items: left;
-	column-gap: 2rem;
+	column-gap: 1.25rem;
 
 	transition: visibility 0.3s, opacity 0.3s;
 
@@ -124,18 +124,18 @@ export const ConsentContainer = styled.div`
 
 export const ActionContainer = styled.div`
 	display: grid;
-	column-gap: 1.2rem;
+	column-gap: 0.75rem;
 	justify-content: end;
 	align-items: start;
 	align-content: start;
-	row-gap: 1.2rem;
+	row-gap: 0.75rem;
 	grid-auto-flow: column;
 
 	@media (max-width: 768px) {
 		display: grid;
 		justify-content: unset;
-		row-gap: 1.2rem;
-		margin-top: 1.6rem;
+		row-gap: 0.75rem;
+		margin-top: 1rem;
 		button {
 			width: 100%;
 		}
@@ -157,7 +157,7 @@ export const LinksContainer = styled.div`
 	display: grid;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 	text-decoration: underline;
-	margin: 1.2rem 0;
+	margin: 0.75rem 0;
 	a svg path {
 		fill: ${COLORS.GRAY.G2};
 	}
@@ -172,14 +172,14 @@ export const DetailedPopupContainer = styled.div`
 	padding: 24px;
 	.consent-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 	.sub-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 	ul {
-		padding-left: 2rem;
+		padding-left: 1.25rem;
 		margin-top: 0;
 		margin-bottom: 0;
 		list-style: disc;
@@ -199,10 +199,10 @@ export const DetailedPopupContainer = styled.div`
 		color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
 	}
 	li:not(:first-child) {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 	ul ul li:first-child {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 	::-webkit-scrollbar-track {
 		background-color: transparent;
@@ -215,8 +215,8 @@ export const DetailedPopupContainer = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		max-height: calc(100dvh - 12.5rem);
-		padding: 1.6rem;
+		max-height: calc(100dvh - 7.8125rem);
+		padding: 1rem;
 	}
 `;
 
@@ -233,7 +233,7 @@ export const HeadingContainer = styled.div`
 			grid-row: 1;
 			grid-column: 1;
 			justify-self: unset;
-			margin-bottom: 1.2rem;
+			margin-bottom: 0.75rem;
 		}
 	}
 `;
@@ -246,7 +246,7 @@ export const consentDrawerStyles = css`
 	z-index: 100003;
 	animation: flyIn 0.4s ease forwards;
 	.drawer-content {
-		border-radius: 1.6rem;
+		border-radius: 1rem;
 	}
 	@keyframes flyIn {
 		from {
@@ -257,15 +257,15 @@ export const consentDrawerStyles = css`
 		}
 	}
 	@media (max-width: 768px) {
-		height: calc(100vh - (100vh - 100%) - 2rem);
+		height: calc(100vh - (100vh - 100%) - 1.25rem);
 		width: 100%;
-		padding: 0 1.6rem;
+		padding: 0 1rem;
 		.shadow {
 			height: 100%;
 		}
 		.consent-drawer {
-			margin: 1.6rem;
-			border-radius: 1.2rem;
+			margin: 1rem;
+			border-radius: 0.75rem;
 			height: auto;
 		}
 	}

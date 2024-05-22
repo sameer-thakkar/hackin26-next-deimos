@@ -37,8 +37,8 @@ const SelectionSummary = styled.div`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	justify-content: space-between;
-	padding: 1.6rem 2.4rem;
-	border-bottom: 0.01rem solid ${colors.GREY_DS.G6};
+	padding: 1rem 1.5rem;
+	border-bottom: 0.0063rem solid ${colors.GREY_DS.G6};
 `;
 
 const IconTextWrapper = styled.div<{ $threeColumn?: boolean }>`
@@ -46,7 +46,7 @@ const IconTextWrapper = styled.div<{ $threeColumn?: boolean }>`
 	grid-template-columns: auto auto ${({ $threeColumn }) =>
 			$threeColumn && '1fr'};
 	justify-content: left;
-	column-gap: 0.8rem;
+	column-gap: 0.5rem;
 	align-items: center;
 
 	span {
@@ -54,8 +54,8 @@ const IconTextWrapper = styled.div<{ $threeColumn?: boolean }>`
 	}
 
 	svg {
-		height: 2rem;
-		width: 2rem;
+		height: 1.25rem;
+		width: 1.25rem;
 	}
 `;
 
@@ -63,7 +63,7 @@ const EditLink = styled.a`
 	align-self: start;
 	text-align: right;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	line-height: 2rem; // overridden to center the element with IconTextWrapper's first line
+	line-height: 1.25rem; // overridden to center the element with IconTextWrapper's first line
 
 	&& {
 		color: ${colors.TEXT_BEACH};

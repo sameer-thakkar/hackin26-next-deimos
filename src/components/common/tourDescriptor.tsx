@@ -12,13 +12,13 @@ import fonts from 'Static/typography/fonts';
 const Descriptor = styled.div`
 	display: flex;
 	align-items: center;
-	margin-bottom: 1.6rem;
-	margin-right: 1.6rem;
+	margin-bottom: 1rem;
+	margin-right: 1rem;
 
 	.svg-image {
 		svg {
 			fill: ${colors.GREY['44']};
-			width: 1.6em;
+			width: 1rem;
 		}
 	}
 
@@ -26,15 +26,15 @@ const Descriptor = styled.div`
 		width: max-content;
 		font-family: ${fonts.HALYARD.TEXT};
 		color: ${colors.GREY['44']};
-		font-size: 1.7rem;
-		margin-left: 0.8rem;
+		font-size: 1.0625rem;
+		margin-left: 0.5rem;
 	}
 
 	@media only screen and (max-width: 768px) {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 		.label {
-			margin-left: 1.6rem;
-			font-size: 1.5rem;
+			margin-left: 1rem;
+			font-size: 0.9375rem;
 		}
 	}
 `;

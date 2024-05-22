@@ -4,11 +4,11 @@ import colors from 'Static/typography/colors';
 
 export const TourPageWrapper = styled.main`
 	flex-grow: 1;
-	max-height: calc(100% - 8.5rem);
+	max-height: calc(100% - 5.3125rem);
 	background-color: ${colors.GREY.F0};
 	width: auto;
 	display: flex;
-	width: calc(100% - 35.6rem);
+	width: calc(100% - 22.25rem);
 	& > .seatmap-iframe {
 		flex-grow: 1;
 		iframe {

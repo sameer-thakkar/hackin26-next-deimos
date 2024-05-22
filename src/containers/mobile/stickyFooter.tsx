@@ -42,7 +42,7 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	display: flex;
 	justify-content: space-around;
 	align-items: center;
-	height: 6em;
+	height: 3.75rem;
 
 	.tile {
 		align-items: center;
@@ -65,9 +65,9 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	}
 
 	.footer-element-text {
-		margin-top: 0.4em;
+		margin-top: 0.25rem;
 		font-size: 10px;
-		height: 1.6em;
+		height: 1rem;
 		.text {
 			color: ${colors.GREY['66']};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};

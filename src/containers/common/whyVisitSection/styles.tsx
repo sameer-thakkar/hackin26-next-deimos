@@ -8,7 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const StyledContainer = styled.div`
 	.container {
 		@media (max-width: 768px) {
-			padding-inline: 2.4rem;
+			padding-inline: 1.5rem;
 		}
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -18,17 +18,17 @@ export const StyledContainer = styled.div`
 		}
 	}
 	.carousel-container {
-		margin-block-start: 0.6rem;
+		margin-block-start: 0.375rem;
 		@media (min-width: 768px) {
-			margin-block-start: 2.4rem;
+			margin-block-start: 1.5rem;
 		}
 	}
 `;
 export const StyledCardGrid = styled.div`
 	display: grid;
-	grid-template-columns: repeat(3, minmax(38.4rem, 1fr));
-	gap: 2.4rem;
-	margin-inline-start: -1.2rem;
+	grid-template-columns: repeat(3, minmax(24rem, 1fr));
+	gap: 1.5rem;
+	margin-inline-start: -0.75rem;
 `;
 
 export const StyledMwebCarousel = styled.div`
@@ -38,26 +38,26 @@ export const StyledMwebCarousel = styled.div`
 	overflow: scroll;
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
-	padding: 1rem 0;
-	height: 37rem;
+	padding: 0.625rem 0;
+	height: 23.125rem;
 	&::-webkit-scrollbar {
 		display: none;
 	}
 	.dummy {
 		display: block;
-		min-width: 20rem;
-		height: 30rem;
+		min-width: 12.5rem;
+		height: 18.75rem;
 	}
 
 	.carousel-card {
 		scroll-snap-align: start;
-		scroll-margin-left: 1.2rem;
+		scroll-margin-left: 0.75rem;
 
 		@media (max-width: 768px) {
-			scroll-margin-left: 2.4rem;
+			scroll-margin-left: 1.5rem;
 		}
 		&:first-child {
-			margin-inline-start: 2.4rem;
+			margin-inline-start: 1.5rem;
 		}
 	}
 `;
@@ -69,28 +69,28 @@ export const ModalWrapper = styled.div`
 		.core-modal-content {
 			min-width: auto;
 			min-height: auto;
-			border-radius: 0.8rem;
+			border-radius: 0.5rem;
 
 			.description-modal {
-				width: 58.8rem;
-				min-height: 23.6rem;
+				width: 36.75rem;
+				min-height: 14.75rem;
 				max-height: 70vh;
 				overflow-y: auto;
 				.modal-header {
-					padding: 2.4rem 2.4rem 0rem 2.4rem;
+					padding: 1.5rem 1.5rem 0rem 1.5rem;
 
 					display: flex;
 					justify-content: space-between;
 					align-items: flex-start;
 
 					h3 {
-						margin-bottom: 1.6rem;
+						margin-bottom: 1rem;
 						${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 						color: ${colors.GREY_DS.G2};
 					}
 				}
 				.modal-body {
-					padding: 0rem 4.4rem 2.8rem 2.4rem;
+					padding: 0rem 2.75rem 1.75rem 1.5rem;
 					p.description * {
 						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 						color: ${colors.GREY_DS.G2};
@@ -107,7 +107,7 @@ export const StyledDrawerWrapper = styled.div`
 	flex-direction: column;
 
 	.popup-header {
-		padding: 2.4rem 2.4rem 1.2rem 2.4rem;
+		padding: 1.5rem 1.5rem 0.75rem 1.5rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
@@ -119,11 +119,11 @@ export const StyledDrawerWrapper = styled.div`
 	}
 
 	.popup-body {
-		padding: 0 2.4rem 3.2rem;
+		padding: 0 1.5rem 2rem;
 		max-height: 60vh;
 		overflow-y: auto;
 		p * {
-			font-size: 1.5rem !important;
+			font-size: 0.9375rem !important;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 			color: ${colors.GREY_DS.G2};
 			background-color: ${colors.WHITE} !important;

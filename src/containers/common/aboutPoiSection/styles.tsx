@@ -7,15 +7,15 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledDesc = styled.div`
 	p {
-		margin-block-start: 2.4rem;
-		font-size: 1.5rem !important;
-		line-height: 2.4rem !important;
+		margin-block-start: 1.5rem;
+		font-size: 0.9375rem !important;
+		line-height: 1.5rem !important;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 		color: ${colors.GREY_DS.G2};
 		@media (min-width: 768px) {
-			margin-block-start: 1.6rem;
-			font-size: 1.7rem !important;
-			line-height: 2.8rem !important;
+			margin-block-start: 1rem;
+			font-size: 1.0625rem !important;
+			line-height: 1.75rem !important;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 		}
 	}
@@ -24,8 +24,8 @@ export const StyledDesc = styled.div`
 export const StyledPersonaTagsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
-	margin-top: 1.6rem;
+	gap: 1.25rem;
+	margin-top: 1rem;
 	align-items: start;
 	@media (min-width: 768px) {
 		flex-direction: row;
@@ -36,11 +36,11 @@ export const StyledPersonaTagsContainer = styled.div`
 	}
 	.underline-vector {
 		position: absolute;
-		left: 1.3rem;
-		bottom: -0.9rem;
+		left: 0.8125rem;
+		bottom: -0.5625rem;
 		@media (min-width: 768px) {
-			left: 0.3rem;
-			bottom: -1rem;
+			left: 0.1875rem;
+			bottom: -0.625rem;
 		}
 	}
 	.title {
@@ -54,7 +54,7 @@ export const StyledPersonaTagsContainer = styled.div`
 	.tag-container {
 		display: flex;
 		flex-direction: row;
-		gap: 0.8rem;
+		gap: 0.5rem;
 		flex-wrap: wrap;
 	}
 `;
@@ -63,8 +63,8 @@ export const StyledPersonaTag = styled.span`
 	background-color: ${colors.GREY.FLOATING};
 	color: ${colors.PURPS_DARK};
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-	padding: 0.8rem 1.2rem 0.9rem;
-	border-radius: 2rem;
+	padding: 0.5rem 0.75rem 0.5625rem;
+	border-radius: 1.25rem;
 	white-space: nowrap;
 	@media (min-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
@@ -72,23 +72,23 @@ export const StyledPersonaTag = styled.span`
 `;
 
 export const StyledHr = styled.hr`
-	margin: 1.5rem 0;
+	margin: 0.9375rem 0;
 	color: ${colors.GREY_DS.G6};
 	@media (min-width: 768px) {
-		margin: 3.6rem 0;
+		margin: 2.25rem 0;
 	}
 `;
 
 export const StyledInfoPointsContainer = styled.div`
 	display: flex;
 	flex-wrap: wrap;
-	gap: 2.4rem;
+	gap: 1.5rem;
 `;
 
 export const StyledQuickInfo = styled.div`
 	display: flex;
 	flex-direction: row;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	flex: 0 0 100%;
 
 	@media (min-width: 768px) {
@@ -96,10 +96,10 @@ export const StyledQuickInfo = styled.div`
 		align-items: center;
 	}
 	.info-icon {
-		width: 4rem;
-		height: 4rem;
-		padding: 0.8rem;
-		border-radius: 0.6rem;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0.5rem;
+		border-radius: 0.375rem;
 		background-color: ${colors.GREY_DS.G7};
 		display: flex;
 		align-items: center;
@@ -107,14 +107,14 @@ export const StyledQuickInfo = styled.div`
 		flex-shrink: 0;
 
 		svg {
-			height: 2rem;
-			width: 2rem;
+			height: 1.25rem;
+			width: 1.25rem;
 		}
 	}
 	.info-container {
 		display: flex;
 		flex-direction: column;
-		gap: 0.4rem;
+		gap: 0.25rem;
 		flex-grow: 1;
 
 		.info-title {
@@ -131,15 +131,15 @@ export const StyledQuickInfo = styled.div`
 
 export const StyledFunFactsContainer = styled.div`
 	width: 100%;
-	padding: 2.4rem;
+	padding: 1.5rem;
 	@media (min-width: 768px) {
-		padding: 3.6rem 0;
+		padding: 2.25rem 0;
 	}
 	.content-container {
 		width: 100%;
 		@media (min-width: 768px) {
-			max-width: 120rem;
-			min-width: 100rem;
+			max-width: 75rem;
+			min-width: 62.5rem;
 			margin: 0 auto;
 		}
 	}
@@ -152,21 +152,21 @@ export const StyledFunFactsContainer = styled.div`
 		}
 	}
 	.list {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 		list-style: none;
 		@media (min-width: 768px) {
-			margin-top: 2rem;
+			margin-top: 1.25rem;
 		}
 	}
 	.list-item {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 		color: ${colors.GREY_DS.G2};
 		display: flex;
-		gap: 0.8rem;
+		gap: 0.5rem;
 		align-items: baseline;
 		svg {
-			flex: 0 0 1.2rem;
+			flex: 0 0 0.75rem;
 		}
 		@media (min-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};

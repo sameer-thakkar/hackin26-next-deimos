@@ -95,17 +95,17 @@ const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 	bottom: 0;
 	background: #fff;
 	z-index: 100;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
-	gap: 1.6rem;
+	gap: 1rem;
 
 	.checkout-confirm-button {
 		width: 100%;
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		background-color: #9e9e9e;
 		height: initial;
-		padding-top: 1.1rem;
-		padding-bottom: 1.3rem;
+		padding-top: 0.6875rem;
+		padding-bottom: 0.8125rem;
 		.btn-text-wrapper {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 		}
@@ -113,10 +113,10 @@ const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 `;
 
 const ReleaseModalWrapper = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
@@ -899,7 +899,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									size='large'
 									color='purps'
 									variant='primary'
-									height='5rem'
+									height='3.125rem'
 									text={callToAction}
 									onClick={onClickCallback}
 								/>

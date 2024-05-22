@@ -9,13 +9,13 @@ import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { strings } from 'Constants/strings';
 
 export const PageWrapper = styled.div`
-	margin-top: 9.6em;
-	padding-bottom: 5em;
+	margin-top: 6rem;
+	padding-bottom: 3.125rem;
 
 	#main-fold-wrapper {
 		align-items: center;
 		display: flex;
-		height: 40em;
+		height: 25rem;
 		justify-content: center;
 	}
 
@@ -24,29 +24,29 @@ export const PageWrapper = styled.div`
 		display: flex;
 		justify-content: center;
 		margin: 0 auto;
-		padding: 5em;
+		padding: 3.125rem;
 	}
 
 	svg {
-		height: 17.6em;
-		margin-top: 2.6em;
-		width: 30em;
+		height: 11rem;
+		margin-top: 1.625rem;
+		width: 18.75rem;
 	}
 
 	#section-error-code {
-		padding-right: 10em;
+		padding-right: 6.25rem;
 	}
 
 	h1 {
 		color: #cbcbcb;
-		font-size: 18.4rem;
+		font-size: 11.5rem;
 		font-weight: 900;
 		line-height: 1;
 	}
 
 	h2 {
 		color: #9a9a9a;
-		margin-left: 0.2em;
+		margin-left: 0.125rem;
 	}
 `;
 

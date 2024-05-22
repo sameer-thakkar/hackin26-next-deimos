@@ -6,9 +6,9 @@ import { COLORS } from '@headout/fresh-aer';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const MainContainer = styled.div`
-	gap: 9.6rem;
-	max-width: 124.8rem;
-	margin: 3.2rem auto;
+	gap: 6rem;
+	max-width: 78rem;
+	margin: 2rem auto;
 
 	align-items: start;
 
@@ -24,13 +24,13 @@ export const MainContentWrapper = styled.div<{
 	showPromoBanner?: boolean;
 }>`
 	display: grid;
-	grid-row-gap: 2.4rem;
+	grid-row-gap: 1.5rem;
 
-	max-width: 69rem;
-	margin: 0 3.2rem;
+	max-width: 43.125rem;
+	margin: 0 2rem;
 
 	.date-heading {
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.25rem;
 	}
 
 	.page-loader.overlay {
@@ -39,25 +39,25 @@ export const MainContentWrapper = styled.div<{
 	}
 
 	.tour-name {
-		line-height: 2.4rem;
+		line-height: 1.5rem;
 	}
 
 	.search-unit-wrapper {
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.25rem;
 	}
 `;
 
 export const Section = styled.div<{ $showBottomBorder?: boolean }>`
 	display: grid;
-	grid-row-gap: 2.8rem;
-	max-width: 79.3rem;
-	column-gap: 0.8rem;
+	grid-row-gap: 1.75rem;
+	max-width: 49.5625rem;
+	column-gap: 0.5rem;
 	${({ $showBottomBorder }) =>
 		$showBottomBorder !== false &&
 		css`
 			border-bottom: 1px solid ${COLORS.GRAY.G6};
 		`}
-	padding-bottom: 2.8rem;
+	padding-bottom: 1.75rem;
 
 	&.hidden-element {
 		display: none;
@@ -74,10 +74,10 @@ export const Section = styled.div<{ $showBottomBorder?: boolean }>`
 	.tour-selection-bar {
 		border: none;
 		padding: 0;
-		padding-bottom: 2.8rem;
+		padding-bottom: 1.75rem;
 
 		& > div {
-			column-gap: 7.2rem;
+			column-gap: 4.5rem;
 
 			& > div {
 				max-width: unset;
@@ -88,43 +88,43 @@ export const Section = styled.div<{ $showBottomBorder?: boolean }>`
 	.only-one-ticket-text {
 		display: flex;
 		align-items: center;
-		gap: 0.4rem;
-		margin-top: 0.4rem;
+		gap: 0.25rem;
+		margin-top: 0.25rem;
 
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${COLORS.GRAY.G2};
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 
 		svg {
-			margin-top: 0.275rem;
-			width: 1.6rem;
-			height: 1.6rem;
+			margin-top: 0.1719rem;
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 
 	@media (min-width: 1024px) and (max-width: 1280px) {
-		max-width: 99.125rem;
+		max-width: 61.9531rem;
 	}
 
 	@media (min-width: 1280px) and (max-width: 1400px) {
-		max-width: 88.11rem;
+		max-width: 55.0688rem;
 	}
 `;
 
 export const InfoBanner = styled.div`
 	display: grid;
-	grid-template-columns: 2rem auto 1.6rem;
-	margin-bottom: 0.4rem;
+	grid-template-columns: 1.25rem auto 1rem;
+	margin-bottom: 0.25rem;
 	align-items: center;
 	background-color: ${COLORS.BACKGROUND.FADED_PALE};
 	color: ${COLORS.GRAY.G2};
-	padding: 1.2rem 1.4rem 1.2rem 1.2rem;
-	gap: 0.6rem;
-	border-radius: 0.8rem;
+	padding: 0.75rem 0.875rem 0.75rem 0.75rem;
+	gap: 0.375rem;
+	border-radius: 0.5rem;
 
 	svg {
-		height: 1.8rem;
-		width: 1.8rem;
+		height: 1.125rem;
+		width: 1.125rem;
 
 		path {
 			stroke: ${COLORS.TEXT.JOY_MUSTARD_3};
@@ -133,8 +133,8 @@ export const InfoBanner = styled.div`
 
 	svg.close-icon {
 		cursor: pointer;
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 
 		path {
 			stroke: ${COLORS.GRAY.G2};

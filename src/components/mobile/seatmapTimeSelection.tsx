@@ -36,13 +36,13 @@ const SelectionPageWrapper = styled.div<{
 	flex-direction: column;
 	position: relative;
 	height: ${({ hasPromotionBanner }) =>
-		hasPromotionBanner ? 'calc(100vh - 12.2rem)' : 'calc(100vh - 8rem)'};
+		hasPromotionBanner ? 'calc(100vh - 7.625rem)' : 'calc(100vh - 5rem)'};
 	height: ${({ hasPromotionBanner }) =>
 		hasPromotionBanner
-			? 'calc(var(--1dvh, 1vh) * 100 - 12.2rem)'
-			: 'calc(var(--1dvh, 1vh) * 100 - 8rem)'};
+			? 'calc(var(--1dvh, 1vh) * 100 - 7.625rem)'
+			: 'calc(var(--1dvh, 1vh) * 100 - 5rem)'};
 	height: ${({ hasPromotionBanner }) =>
-		hasPromotionBanner ? 'calc(100dvh - 12.2rem)' : 'calc(100dvh - 8rem)'};
+		hasPromotionBanner ? 'calc(100dvh - 7.625rem)' : 'calc(100dvh - 5rem)'};
 `;
 
 const SeatmapWrapper = styled.div<{
@@ -50,7 +50,7 @@ const SeatmapWrapper = styled.div<{
 }>`
 	transition: all ${SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME}ms ease-out;
 	height: ${({ seatsSelected }) =>
-		seatsSelected ? 'calc(100% - 6.8rem)' : '100%'};
+		seatsSelected ? 'calc(100% - 4.25rem)' : '100%'};
 	iframe {
 		height: 100%;
 		width: 100%;

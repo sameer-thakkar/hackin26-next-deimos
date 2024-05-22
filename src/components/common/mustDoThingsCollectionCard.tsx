@@ -28,30 +28,30 @@ const StyledCard = styled.div`
 `;
 
 const ImageContainer = styled.div`
-	width: 18rem;
-	max-height: 24rem;
+	width: 11.25rem;
+	max-height: 15rem;
 	flex-shrink: 0;
 
 	img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 	}
 
 	@media (max-width: 768px) {
 		width: 100%;
 		overflow: hidden;
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 
 		img {
-			width: calc(100vw - 4.8rem) !important;
+			width: calc(100vw - 3rem) !important;
 		}
 	}
 `;
 
 const CollectionDetails = styled.div`
-	margin-left: 2.4rem;
+	margin-left: 1.5rem;
 
 	.collection-subtext {
 		display: -webkit-box;
@@ -62,7 +62,7 @@ const CollectionDetails = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 1.6rem 0 0;
+		margin: 1rem 0 0;
 
 		.collection-subtext {
 			-webkit-line-clamp: 3;
@@ -78,17 +78,17 @@ const CollectionDetails = styled.div`
 const CollectionHeader = styled.h3`
 	display: flex;
 	align-items: center;
-	margin-bottom: 0.8rem;
+	margin-bottom: 0.5rem;
 
 	&.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
 
 	.collection-index {
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 1.5rem;
+		height: 1.5rem;
 		border-radius: 50%;
-		margin-right: 0.8rem;
+		margin-right: 0.5rem;
 		display: flex;
 		justify-content: center;
 		flex-shrink: 0;
@@ -106,16 +106,16 @@ const CollectionHeader = styled.h3`
 
 const CollectionsLink = styled.span`
 	cursor: pointer;
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	display: flex;
 	align-items: center;
-	color: ${colors.LINK_BLUE};
+	color: ${colors.CANDY_PINK};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
-		margin-left: 0.8rem;
+		width: 1rem;
+		height: 1rem;
+		margin-left: 0.5rem;
 	}
 
 	&:hover {
@@ -175,7 +175,7 @@ const MustDoThingsCollectionCard = ({
 				<LSpan className='collection-subtext'>{subtext}</LSpan>
 				<CollectionsLink>
 					<LSpan>{strings.SEE_TICKETS}</LSpan>
-					<ChevronRightCitiesPage />
+					<ChevronRightCitiesPage strokeColor={colors.CANDY_PINK} />
 				</CollectionsLink>
 			</CollectionDetails>
 		</StyledCard>

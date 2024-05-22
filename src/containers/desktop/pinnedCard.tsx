@@ -61,7 +61,7 @@ const PinnedCardWrapper = styled.div<{ highlightedCard: boolean }>`
 		css`
 			border: 1px solid ${colors.GREY_DS.G6};
 		`};
-	border-radius: 1.6rem;
+	border-radius: 1rem;
 	width: 100%;
 	position: relative;
 	grid-template-areas:
@@ -69,15 +69,15 @@ const PinnedCardWrapper = styled.div<{ highlightedCard: boolean }>`
 		'image rating descriptors'
 		'image booster descriptors'
 		'image price descriptors';
-	grid-template-columns: 38.3em 1.8936170213fr 1fr;
+	grid-template-columns: 23.9375rem 1.8936170213fr 1fr;
 	grid-template-rows: 1fr;
-	margin-top: 2.4em;
+	margin-top: 1.5rem;
 `;
 
 const ProductImage = styled.div`
 	grid-template-areas: 'image';
-	width: 38.4em;
-	border-radius: 1.6rem 0 0 1.6rem;
+	width: 24rem;
+	border-radius: 1rem 0 0 1rem;
 	overflow: hidden;
 	isolation: isolate;
 
@@ -88,7 +88,7 @@ const ProductImage = styled.div`
 `;
 
 const ProductContentSection = styled.div`
-	padding: 2rem 2.4rem;
+	padding: 1.25rem 1.5rem;
 	display: flex;
 	flex-direction: column;
 `;
@@ -107,8 +107,8 @@ const ProductHeadingLink = styled.a`
 `;
 
 const ProductBoostersL3 = styled.div`
-	margin: 1.4rem 0 0;
-	height: 2rem;
+	margin: 0.875rem 0 0;
+	height: 1.25rem;
 
 	.l3-boosters {
 		color: ${colors.BLUE_TERTIARY};
@@ -118,36 +118,36 @@ const ProductBoostersL3 = styled.div`
 
 const ProductDescriptorsSection = styled.div`
 	grid-template-areas: 'descriptors';
-	margin-right: 2.4em;
+	margin-right: 1.5rem;
 	display: flex;
 
 	.content {
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
-		gap: 2em;
+		gap: 1.25rem;
 	}
 `;
 
 const VDivider = styled.div`
 	border-left: 1px dashed ${colors.GREY['E2']};
-	height: calc(100% - 6.4em);
-	margin-top: 3.2em;
-	width: 2.4em;
+	height: calc(100% - 4rem);
+	margin-top: 2rem;
+	width: 1.5rem;
 `;
 
 const ProductDescriptorsContent = styled.div`
 	display: flex;
 	justify-content: start;
 	flex-wrap: wrap;
-	margin-top: 2.4rem;
-	row-gap: 1.2rem;
+	margin-top: 1.5rem;
+	row-gap: 0.75rem;
 `;
 
 const Descriptor = styled.div`
 	display: grid;
-	grid-template-columns: 1.6rem auto;
-	grid-column-gap: 0.8rem;
+	grid-template-columns: 1rem auto;
+	grid-column-gap: 0.5rem;
 	width: 50%;
 
 	span.descriptor-name {
@@ -156,14 +156,14 @@ const Descriptor = styled.div`
 	}
 
 	svg {
-		height: 1.6em;
-		width: 1.6em;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 
 const PinnedCardCTAWrapper = styled.div`
-	width: 25.2rem;
-	height: 4.4rem;
+	width: 15.75rem;
+	height: 2.75rem;
 `;
 
 const StyledImageBadgeContainer = styled.div`

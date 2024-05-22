@@ -35,7 +35,7 @@ export const SeatsColumnWrapper = styled.div<{
 	}
 	@keyframes closeAnimation {
 		from {
-			height: '48.5rem';
+			height: '30.3125rem';
 		}
 		to {
 			height: 0;
@@ -45,16 +45,16 @@ export const SeatsColumnWrapper = styled.div<{
 	position: fixed;
 	bottom: 0;
 	width: 100%;
-	border-top: solid 0.1rem ${colors.GREY.E2};
+	border-top: solid 0.0625rem ${colors.GREY.E2};
 	background-color: white;
 	text-align: center;
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
-	height: ${({ collapsed }) => (collapsed ? '6.8rem' : '48.5rem')};
-	border-top-left-radius: ${({ collapsed }) => !collapsed && '2rem'};
-	border-top-right-radius: ${({ collapsed }) => !collapsed && '2rem'};
-	border-top-right-radius: ${({ collapsed }) => !collapsed && '2rem'};
+	height: ${({ collapsed }) => (collapsed ? '4.25rem' : '30.3125rem')};
+	border-top-left-radius: ${({ collapsed }) => !collapsed && '1.25rem'};
+	border-top-right-radius: ${({ collapsed }) => !collapsed && '1.25rem'};
+	border-top-right-radius: ${({ collapsed }) => !collapsed && '1.25rem'};
 	animation: ${({ close }) =>
 		close
 			? `closeAnimation ${SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME}ms ease-out`
@@ -71,20 +71,20 @@ export const SelectedSeatsDescription = styled.div`
 export const SelectionDetailsHeaderWrapper = styled.div<{
 	collapsed: boolean;
 }>`
-	padding: 1.6rem 2.4rem 2rem;
+	padding: 1rem 1.5rem 1.25rem;
 	display: ${({ collapsed }) => (collapsed ? 'none' : 'flex')};
 	flex-direction: column;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	align-items: flex-start;
 	width: 100%;
 	.container {
 		display: flex;
 		align-items: flex-start;
 		width: 100%;
-		width: 7.6rem;
-		height: 4.8rem;
+		width: 4.75rem;
+		height: 3rem;
 		img {
-			margin-right: 0.8rem;
+			margin-right: 0.5rem;
 		}
 	}
 `;
@@ -95,8 +95,8 @@ export const SelectionDetailsHeader = styled.div`
 	align-items: flex-start;
 	justify-content: center;
 	.tour-name {
-		margin-bottom: 0.6rem;
-		max-width: 21rem;
+		margin-bottom: 0.375rem;
+		max-width: 13.125rem;
 		overflow: hidden;
 		white-space: nowrap;
 		text-overflow: ellipsis;
@@ -113,12 +113,12 @@ export const CloseIconContainer = styled.div<{
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;
-	width: 2rem;
-	height: 2rem;
-	top: 1.6rem;
-	right: ${({ isTwoPart }) => (isTwoPart ? '2.667rem' : '2.733rem')};
+	width: 1.25rem;
+	height: 1.25rem;
+	top: 1rem;
+	right: ${({ isTwoPart }) => (isTwoPart ? '1.6669rem' : '1.7081rem')};
 	svg {
-		width: 1.333rem;
-		height: 1.333rem;
+		width: 0.8331rem;
+		height: 0.8331rem;
 	}
 `;

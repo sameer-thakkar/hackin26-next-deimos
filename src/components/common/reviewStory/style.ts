@@ -16,19 +16,19 @@ export const StoryContainer = styled.div<{
 	 */
 	mobileHeight?: number;
 }>`
-	width: ${({ isActive }) => (isActive ? 43.2 : 18.1)}rem;
-	height: ${({ isActive }) => (isActive ? 70 : 30)}rem;
+	width: ${({ isActive }) => (isActive ? 27 : 11.3125)}rem;
+	height: ${({ isActive }) => (isActive ? 43.75 : 18.75)}rem;
 	color: ${colors.WHITE};
 	position: relative;
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	transition: all 0.3s;
 
-	${({ isActive }) => isActive && 'margin: 0 4.4rem;'}
+	${({ isActive }) => isActive && 'margin: 0 2.75rem;'}
 
 	.img {
-		width: ${({ isActive }) => (isActive ? 43.2 : 18.1)}rem;
-		height: ${({ isActive }) => (isActive ? 70 : 30)}rem;
-		border-radius: 0.8rem;
+		width: ${({ isActive }) => (isActive ? 27 : 11.3125)}rem;
+		height: ${({ isActive }) => (isActive ? 43.75 : 18.75)}rem;
+		border-radius: 0.5rem;
 		transition: all 0.3s;
 		object-fit: cover;
 	}
@@ -37,7 +37,7 @@ export const StoryContainer = styled.div<{
 		width: 100vw;
 		min-width: 100vw;
 		height: 100vh;
-		height: ${({ mobileHeight }) => (mobileHeight ?? 0) / 10}rem;
+		height: ${({ mobileHeight }) => (mobileHeight ?? 0) / 16}rem;
 		margin: 0;
 
 		.img {
@@ -53,7 +53,7 @@ export const ReviewCaptionContainer = styled.div<{
 	readMore?: boolean;
 	isActive?: boolean;
 }>`
-	width: ${({ isActive }) => (isActive ? 43.2 : 18.1)}rem;
+	width: ${({ isActive }) => (isActive ? 27 : 11.3125)}rem;
 	background: linear-gradient(
 		180deg,
 		rgba(0, 0, 0, 0) 0%,
@@ -61,7 +61,7 @@ export const ReviewCaptionContainer = styled.div<{
 	);
 	position: absolute;
 	bottom: 0;
-	padding: ${({ isActive }) => (isActive ? 2.4 : 1.2)}rem;
+	padding: ${({ isActive }) => (isActive ? 1.5 : 0.75)}rem;
 
 	@media (max-width: 768px) {
 		width: 100%;
@@ -72,8 +72,8 @@ export const ReviewCaptionContainer = styled.div<{
 		);
 		z-index: 200;
 		padding: ${({ readMore }) =>
-			!readMore ? '0 2.4rem 2.4rem' : '2.4rem'};
-		padding-bottom: 4.8rem;
+			!readMore ? '0 1.5rem 1.5rem' : '1.5rem'};
+		padding-bottom: 3rem;
 	}
 `;
 
@@ -86,7 +86,7 @@ export const ReviewerNameTimeContainer = styled.div`
 	justify-content: start;
 	align-items: start;
 	flex-direction: column;
-	gap: 0.4rem;
+	gap: 0.25rem;
 	width: 100%;
 `;
 
@@ -103,11 +103,11 @@ export const ReviewerCountryTimeContainer = styled.div`
 		&::after {
 			content: '';
 			display: inline-block;
-			height: 0.4rem;
-			width: 0.4rem;
-			border-radius: 0.4rem;
+			height: 0.25rem;
+			width: 0.25rem;
+			border-radius: 0.25rem;
 			background: #d9d9d9;
-			margin: 0 0.6rem;
+			margin: 0 0.375rem;
 			transform: translateY(-50%);
 		}
 	}
@@ -115,11 +115,11 @@ export const ReviewerCountryTimeContainer = styled.div`
 
 export const RatingContainer = styled.div`
 	grid-area: rating;
-	margin-top: 0.4rem;
+	margin-top: 0.25rem;
 
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 
 	.star-count {
@@ -127,7 +127,7 @@ export const RatingContainer = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 	}
 `;
 
@@ -137,11 +137,11 @@ export const ReviewerCountryFlag = styled.div`
 	overflow: hidden;
 	position: absolute;
 
-	height: 2rem;
-	width: 2rem;
-	right: -0.2rem;
-	bottom: -0.05rem;
-	border: 0.05rem solid ${colors.GREY_DS.G6};
+	height: 1.25rem;
+	width: 1.25rem;
+	right: -0.125rem;
+	bottom: -0.0313rem;
+	border: 0.0313rem solid ${colors.GREY_DS.G6};
 
 	img {
 		transform: scale(1.5);
@@ -151,13 +151,13 @@ export const ReviewerCountryFlag = styled.div`
 export const ReviewerImage = styled.div`
 	grid-area: image;
 	border-radius: 50%;
-	width: 4.8rem;
-	height: 4.8rem;
+	width: 3rem;
+	height: 3rem;
 	position: relative;
 
 	img {
-		min-width: 4.8rem;
-		min-height: 4.8rem;
+		min-width: 3rem;
+		min-height: 3rem;
 		border-radius: 50%;
 	}
 `;
@@ -166,10 +166,10 @@ export const ReviewerDetails = styled.div<{ isActive?: boolean }>`
 	display: grid;
 	grid-template-areas: 'image name' 'image country-date' 'rating rating';
 	grid-template-columns: min-content max-content;
-	row-gap: 0.4rem;
-	column-gap: 1rem;
+	row-gap: 0.25rem;
+	column-gap: 0.625rem;
 	align-items: center;
-	margin-bottom: ${({ isActive }) => (isActive ? 1.2 : 0)}rem;
+	margin-bottom: ${({ isActive }) => (isActive ? 0.75 : 0)}rem;
 
 	picture {
 		width: auto;
@@ -180,8 +180,8 @@ export const ReviewerDetails = styled.div<{ isActive?: boolean }>`
 		opacity: ${({ isActive }) => (isActive ? 1 : 0)};
 		${ReviewerCountryFlag} {
 			img {
-				min-width: 2rem;
-				min-height: 2rem;
+				min-width: 1.25rem;
+				min-height: 1.25rem;
 			}
 		}
 	}
@@ -214,8 +214,8 @@ export const ReviewContent = styled.div<{
 	-webkit-line-clamp: ${({ readMore }) => (readMore ? 4 : null)};
 	-webkit-box-orient: vertical;
 	overflow: ${({ readMore }) => (!readMore ? 'scroll' : 'hidden')};
-	max-height: ${({ readMore }) => !readMore && '42rem'};
-	padding-right: ${({ readMore }) => !readMore && '1.2rem'};
+	max-height: ${({ readMore }) => !readMore && '26.25rem'};
+	padding-right: ${({ readMore }) => !readMore && '0.75rem'};
 	animation: 0.3s linear 0s ${opacityAnimation};
 	transition: all 0.3s;
 	opacity: 1;
@@ -231,7 +231,7 @@ export const ReviewContent = styled.div<{
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		max-height: ${({ readMore }) => !readMore && '60vh'};
-		padding-right: ${({ readMore }) => !readMore && '0.8rem'};
+		padding-right: ${({ readMore }) => !readMore && '0.5rem'};
 		color: ${colors.GREY.F8};
 		animation: none;
 	}
@@ -239,7 +239,7 @@ export const ReviewContent = styled.div<{
 
 export const ReadMoreBtn = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
@@ -266,8 +266,8 @@ export const OverlayContainer = styled.div<{ isActive?: boolean }>`
 
 export const StoryTimerContainer = styled.div`
 	position: absolute;
-	top: 2.4rem;
-	padding: 0 2.4rem;
+	top: 1.5rem;
+	padding: 0 1.5rem;
 	display: flex;
 	width: 100%;
 `;
@@ -277,12 +277,12 @@ export const StoryTimerBar = styled.div<{
 	isViewed?: boolean;
 }>`
 	width: 100%;
-	height: 0.3rem;
-	border-radius: 0.3rem;
+	height: 0.1875rem;
+	border-radius: 0.1875rem;
 	background: #c4c4c4dd;
 	background: ${({ isViewed }) => isViewed && colors.WHITE};
 	position: relative;
-	margin-right: 0.5rem;
+	margin-right: 0.3125rem;
 
 	&:last-child {
 		margin-right: 0;
@@ -302,7 +302,7 @@ export const timerIndicator = keyframes`
 export const StoryTimerIndicator = styled.div`
 	height: 100%;
 	width: 0;
-	border-radius: 0.3rem;
+	border-radius: 0.1875rem;
 	background: ${colors.WHITE};
 	position: absolute;
 	top: 0;

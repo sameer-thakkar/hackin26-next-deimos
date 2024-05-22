@@ -26,15 +26,15 @@ const BannerTextContainer = styled.div<{ isVideo?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	position: absolute;
-	top: 16.6rem;
-	left: 7.8rem;
+	top: 10.375rem;
+	left: 4.875rem;
 	${({ isVideo }) =>
 		isVideo &&
 		`
-		width: 53rem;
-		top: 2.2rem;
-		left: 4.2rem;
-	`}
+        width: 33.125rem;
+        top: 1.375rem;
+        left: 2.625rem;
+    `}
 	z-index: 2;
 `;
 
@@ -44,14 +44,14 @@ const BannerHeading = styled.h1<{ isVideo?: boolean }>`
 		getFontDetailsByLabel(
 			isVideo ? TYPE_LABELS.DISPLAY_LARGE : TYPE_LABELS.DISPLAY_REGULAR,
 		)};
-	max-width: 15.5em;
+	max-width: 33.125rem;
 	white-space: pre-wrap;
 `;
 
 const BannerSubHeading = styled.p`
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 	color: ${colors.WHITE};
-	width: 60rem;
+	width: 37.5rem;
 	white-space: initial;
 
 	&.subheading {
@@ -64,10 +64,10 @@ const SliderImageWrapper = styled.div`
 	position: relative;
 	height: 100%;
 	overflow: hidden;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 
 	.video-container {
-		height: 50rem;
+		height: 31.25rem;
 	}
 `;
 

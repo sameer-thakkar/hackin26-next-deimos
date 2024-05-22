@@ -42,16 +42,16 @@ const ConfirmationPageWrapper = styled.div`
 		li,
 		a {
 			@media (min-width: 600px) {
-				font-size: 1.5rem !important;
+				font-size: 0.9375rem !important;
 			}
 			@media (max-width: 600px) {
-				font-size: 1.4rem !important;
+				font-size: 0.875rem !important;
 			}
 		}
 
 		li {
-			line-height: 2rem;
-			margin-bottom: 0.8rem;
+			line-height: 1.25rem;
+			margin-bottom: 0.5rem;
 
 			strong {
 				display: inline;
@@ -60,23 +60,23 @@ const ConfirmationPageWrapper = styled.div`
 
 		ul {
 			list-style: initial;
-			padding: 0 2rem;
+			padding: 0 1.25rem;
 
 			:not(:last-child) {
-				margin-bottom: 1.6rem;
+				margin-bottom: 1rem;
 			}
 		}
 
 		p {
-			line-height: 2rem;
-			margin-bottom: 1rem;
+			line-height: 1.25rem;
+			margin-bottom: 0.625rem;
 
 			:last-child {
 				margin-bottom: 0;
 			}
 
 			:first-child > strong {
-				margin-top: 0.8rem;
+				margin-top: 0.5rem;
 			}
 
 			strong {
@@ -86,10 +86,10 @@ const ConfirmationPageWrapper = styled.div`
 
 		strong {
 			font-family: ${fonts.HALYARD.DISPLAY};
-			letter-spacing: 0.06rem;
+			letter-spacing: 0.0375rem;
 			display: block;
-			margin-top: 2.4rem;
-			margin-bottom: 1rem;
+			margin-top: 1.5rem;
+			margin-bottom: 0.625rem;
 
 			+ br {
 				display: none;
@@ -101,7 +101,7 @@ const ConfirmationPageWrapper = styled.div`
 		}
 
 		div {
-			max-width: 88rem;
+			max-width: 55rem;
 			align-self: stretch;
 		}
 	}

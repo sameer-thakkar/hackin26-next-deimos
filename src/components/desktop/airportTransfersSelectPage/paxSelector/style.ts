@@ -10,15 +10,15 @@ import { DropdownContainer } from '../locationPicker/style';
 export const PaxSelectorContainer = styled.div<{
 	$isFocused: boolean;
 }>`
-	height: 5.8rem;
-	width: 20.5rem;
+	height: 3.625rem;
+	width: 12.8125rem;
 
 	display: flex;
 	align-items: center;
 
 	border: 1px solid ${COLORS.GRAY.G6};
 
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: ${COLORS.BRAND_COLORS.WHITE};
 
 	position: relative;
@@ -32,12 +32,12 @@ export const PaxSelectorContainer = styled.div<{
 
 	.field {
 		flex-grow: 1;
-		padding: 1.1rem 1.2rem;
+		padding: 0.6875rem 0.75rem;
 	}
 
 	svg {
-		width: 2.2rem;
-		height: 2.2rem;
+		width: 1.375rem;
+		height: 1.375rem;
 	}
 `;
 
@@ -46,10 +46,10 @@ export const PaxItemContainer = styled.div`
 	align-items: center;
 	justify-content: space-between;
 
-	gap: 2.4rem;
+	gap: 1.5rem;
 
 	&:not(:last-child) {
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.5rem;
 	}
 
 	.label {
@@ -60,12 +60,12 @@ export const PaxItemContainer = styled.div`
 	.pax-description {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
 		color: ${COLORS.GRAY.G4};
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 	}
 
 	@media (max-width: 768px) {
 		.label {
-			font-size: 1.5rem;
+			font-size: 0.9375rem;
 		}
 		.pax-description {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -77,7 +77,7 @@ export const PaxSelectDropdownContainer = styled(DropdownContainer)`
 	width: max-content;
 	right: 0;
 
-	padding: 2.4rem;
+	padding: 1.5rem;
 
 	user-select: none;
 `;

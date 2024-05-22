@@ -13,24 +13,24 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledContainer = styled.section`
-	min-height: 13.2rem;
+	min-height: 8.25rem;
 	display: flex;
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: baseline;
-	gap: 2.4rem;
+	gap: 1.5rem;
 	overflow-x: auto;
 	scrollbar-width: none;
 
 	&::-webkit-scrollbar {
 		display: none;
 	}
-	padding: 3.2rem 2.4rem 4.2rem;
+	padding: 2rem 1.5rem 2.625rem;
 
 	@media (min-width: 768px) {
-		min-height: 15rem;
+		min-height: 9.375rem;
 		width: 100%;
-		max-width: 120rem;
+		max-width: 75rem;
 		margin: 0 auto;
 		overflow-x: initial;
 		padding: initial;
@@ -42,37 +42,37 @@ const StyledSectionItem = styled.div`
 	flex-direction: column;
 	justify-content: flex-start;
 	align-items: flex-start;
-	min-width: 20.8rem;
+	min-width: 13rem;
 	position: relative;
 	overflow: visible;
 
 	@media (min-width: 768px) {
-		width: 28.2rem;
+		width: 17.625rem;
 	}
 `;
 const StyledLogo = styled.div<{ $color: string }>`
-	width: 3.6rem;
-	height: 3.6rem;
-	font-size: 1.8rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	font-size: 1.125rem;
 	border-radius: 50%;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	text-align: center;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 	z-index: 1;
 
 	@media (min-width: 768px) {
-		width: 4.2rem;
-		height: 4.2rem;
-		font-size: 2.4rem;
-		margin-bottom: 1.6rem;
+		width: 2.625rem;
+		height: 2.625rem;
+		font-size: 1.5rem;
+		margin-bottom: 1rem;
 	}
 `;
 const StyledTitle = styled.p`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 	color: ${colors.GREY_DS.G2};
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 	z-index: 1;
 	@media (min-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
@@ -97,15 +97,15 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 	opacity: 0.2;
 
 	background: ${({ $color }) => `
-		radial-gradient(
-			8rem 8rem at 35% 35%,
-			${$color} 0%,
+        radial-gradient(
+            5rem 5rem at 35% 35%,
+            ${$color} 0%,
 			${$color} 50%,
-			rgba(255, 255, 255, 0) 50%
-		),
-		radial-gradient(
-			8rem 8rem at 20% 60%,
-			${$color} 0%,
+            rgba(255, 255, 255, 0) 50%
+        ),
+        radial-gradient(
+            5rem 5rem at 20% 60%,
+            ${$color} 0%,
 			${$color} 50%,
 			rgba(255, 255, 255, 0) 50%
 		)`};

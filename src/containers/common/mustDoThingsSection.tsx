@@ -21,14 +21,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SectionContainer = styled.div`
-	min-width: 100em;
-	max-width: 120em;
-	margin: 7.2rem auto 0;
+	min-width: 62.5rem;
+	max-width: 75rem;
+	margin: 4.5rem auto 0;
 
 	@media (max-width: 768px) {
 		min-width: auto;
 		max-width: auto;
-		margin: 4.8rem 2.4rem 6.4rem;
+		margin: 3rem 1.5rem 4rem;
 
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -37,31 +37,31 @@ const SectionContainer = styled.div`
 `;
 
 const CollectionsWrapper = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	grid-row-gap: 7.2rem;
-	grid-column-gap: 2.4rem;
+	grid-row-gap: 4.5rem;
+	grid-column-gap: 1.5rem;
 
 	@media (max-width: 768px) {
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 		grid-template-columns: 1fr;
-		grid-row-gap: 4.8rem;
+		grid-row-gap: 3rem;
 		grid-column-gap: 0;
 	}
 `;
 
 const ShowMoreButton = styled.button`
 	display: block;
-	margin: 4.8rem auto 0;
-	padding: 1.1rem 4rem 1.3rem;
+	margin: 3rem auto 0;
+	padding: 0.6875rem 2.5rem 0.8125rem;
 	border: 1px solid ${colors.GREY_DS.G2};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 
 	@media (max-width: 768px) {
-		margin: 3.2rem 0 0;
+		margin: 2rem 0 0;
 		width: 100%;
 	}
 `;

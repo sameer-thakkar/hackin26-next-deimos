@@ -31,7 +31,7 @@ export const SlidesWrapper = styled.div<
 		$enableSnapScrolling && 'scroll-snap-type: x mandatory;'}
 
 	${({ $hasRoundedCorners }) =>
-		$hasRoundedCorners && 'overflow-y: hidden;  border-radius: 1.2rem;'}
+		$hasRoundedCorners && 'overflow-y: hidden;  border-radius: 0.75rem;'}
 
 	&::-webkit-scrollbar {
 		display: none;
@@ -100,7 +100,7 @@ export const PaginationDotsWrapper = styled.ul<
 		left: 0;
 		right: 0;
 	`}
-	top: ${props => props.paginationDotsPosY || `calc(100% - 3.75rem)`};
+	top: ${props => props.paginationDotsPosY || `calc(100% - 2.3438rem)`};
 	display: flex;
 	justify-content: center;
 	flex-direction: ${props => (props.rtl ? 'row-reverse' : 'row')};
@@ -113,9 +113,9 @@ export const PaginationDotsWrapper = styled.ul<
 export const PaginationDot = styled.li<{ isActive: boolean }>`
 	transition: transform 0.5s;
 	opacity: 0.5;
-	width: 0.75rem;
-	height: 0.75rem;
-	margin-right: 0.75rem;
+	width: 0.4688rem;
+	height: 0.4688rem;
+	margin-right: 0.4688rem;
 	border-radius: 50%;
 	background-color: ${colors.WHITE};
 	${props => props.isActive && `opacity: 1;`}

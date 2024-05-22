@@ -19,7 +19,7 @@ const {
 
 const CalendarContainer = styled.div`
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	border: 1px solid ${colors.GREY['EB']};
 
@@ -33,34 +33,34 @@ const MonthWrapper = styled.div``;
 const TopBar = styled.div<{ isSingleMonth?: boolean; isSecondMonth?: boolean }>`
 	padding: ${({ isSingleMonth, isSecondMonth }) =>
 		isSingleMonth
-			? '1.6rem 4.4rem 1.2rem'
+			? '1rem 2.75rem 0.75rem'
 			: isSecondMonth
-			? '1.6rem 4.4rem 1.2rem 2rem'
-			: '1.6rem 2rem 1.2rem 4.4rem'};
+			? '1rem 2.75rem 0.75rem 1.25rem'
+			: '1rem 1.25rem 0.75rem 2.75rem'};
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	position: relative;
 
 	.month-name {
-		margin-left: 1.6rem;
-		height: 2.8rem;
-		width: 16rem;
+		margin-left: 1rem;
+		height: 1.75rem;
+		width: 10rem;
 		background: ${colors.GREY_DS.G8};
 	}
 
 	.week-days {
-		margin-top: 1.2rem;
+		margin-top: 0.75rem;
 		background: ${colors.GREY_DS.G8};
-		width: 42rem;
-		height: 2rem;
+		width: 26.25rem;
+		height: 1.25rem;
 	}
 
 	.arrow {
 		position: absolute;
-		top: 2.4rem;
-		right: 1.6rem;
+		top: 1.5rem;
+		right: 1rem;
 
 		&.arrow-left {
-			left: 1.6rem;
+			left: 1rem;
 			right: unset;
 			transform: rotate(180deg);
 		}
@@ -73,38 +73,38 @@ const CalendarBody = styled.div<{
 }>`
 	padding: ${({ isSingleMonth, isSecondMonth }) =>
 		isSingleMonth
-			? '2.2rem 4.4rem 2.4rem'
+			? '1.375rem 2.75rem 1.5rem'
 			: isSecondMonth
-			? '2.2rem 4.4rem 2.4rem 2rem'
-			: '2.2rem 2rem 2.4rem 4.4rem'};
+			? '1.375rem 2.75rem 1.5rem 1.25rem'
+			: '1.375rem 1.25rem 1.5rem 2.75rem'};
 
 	.date-row {
-		width: 42rem;
-		height: 6rem;
-		margin-top: 0.4rem;
-		border-radius: 0.4rem;
+		width: 26.25rem;
+		height: 3.75rem;
+		margin-top: 0.25rem;
+		border-radius: 0.25rem;
 		background: ${colors.GREY_DS.G8};
 
 		&.row-1,
 		&.row-5 {
-			width: 30rem;
+			width: 18.75rem;
 		}
 
 		&.row-1 {
-			margin-left: 12rem;
+			margin-left: 7.5rem;
 		}
 	}
 `;
 
 const FootNote = styled.div`
-	margin: 0 4.4rem;
-	padding: 1.2rem 1.6rem 1.6rem;
+	margin: 0 2.75rem;
+	padding: 0.75rem 1rem 1rem;
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 
 	.footnote-content {
 		background: ${colors.GREY_DS.G8};
-		height: 1.6rem;
-		width: 24.6rem;
+		height: 1rem;
+		width: 15.375rem;
 	}
 `;
 
@@ -117,56 +117,56 @@ const MonthRow = styled.div<{
 }>`
 	padding: ${({ hasTwoCol, isFirstCol }) =>
 		!hasTwoCol
-			? '1.6rem 4.4rem'
+			? '1rem 2.75rem'
 			: isFirstCol
-			? '1.6rem 2rem 1.6rem 4.4rem'
-			: '1.6rem 4.4rem 1.6rem 2rem'};
+			? '1rem 1.25rem 1rem 2.75rem'
+			: '1rem 2.75rem 1rem 1.25rem'};
 	border-top: ${({ isFirst }) =>
 		isFirst ? 'none' : `1px solid ${colors.GREY_DS.G6}`};
 
 	.month-name {
-		margin-left: 1.6rem;
-		width: 16rem;
-		height: 2.8rem;
+		margin-left: 1rem;
+		width: 10rem;
+		height: 1.75rem;
 		background: ${colors.GREY_DS.G8};
 	}
 
 	.month-dates {
-		margin-top: 2rem;
-		width: 42rem;
-		height: 8.8rem;
+		margin-top: 1.25rem;
+		width: 26.25rem;
+		height: 5.5rem;
 		background: ${colors.GREY_DS.G8};
 	}
 `;
 
 const CalendarWrapper = styled.div`
 	position: absolute;
-	margin-top: 0.4rem;
+	margin-top: 0.25rem;
 	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY_DS.G6};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	z-index: 1;
-	width: 24.2rem;
+	width: 15.125rem;
 `;
 
 const StyledDate = styled.div`
-	height: 4.2rem;
+	height: 2.625rem;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 1.2rem;
+	padding: 0.75rem;
 
 	.formatted-date {
-		width: 8.4rem;
-		height: 1.6rem;
+		width: 5.25rem;
+		height: 1rem;
 		background: ${colors.GREY_DS.G8};
 	}
 
 	.price {
-		margin-left: 3.2rem;
-		width: 10.2rem;
-		height: 1.8rem;
+		margin-left: 2rem;
+		width: 6.375rem;
+		height: 1.125rem;
 		background: ${colors.GREY_DS.G8};
 	}
 `;

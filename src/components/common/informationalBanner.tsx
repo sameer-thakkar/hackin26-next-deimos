@@ -17,14 +17,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 const InfoBanner = styled.div`
 	display: grid;
 	grid-template-columns: auto 1fr;
-	grid-column-gap: 0.4rem;
+	grid-column-gap: 0.25rem;
 	align-items: center;
 	background-color: ${colors.GREY_DS.G8};
 	color: ${colors.GREY_DS.G3};
-	padding: 1.2rem;
-	padding-right: 1.4rem;
-	border-radius: 0.4rem;
-	margin-bottom: 4rem;
+	padding: 0.75rem;
+	padding-right: 0.875rem;
+	border-radius: 0.25rem;
+	margin-bottom: 2.5rem;
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

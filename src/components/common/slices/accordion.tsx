@@ -6,7 +6,7 @@ import { Chevron } from 'Assets/svg/productPage';
 import colors from 'Static/typography/colors';
 
 const StyledAccordion = styled.details`
-	margin-right: 2.4em;
+	margin-right: 1.5rem;
 	border-top: 1px solid ${colors.GREY.E2};
 	width: 100%;
 	display: grid;
@@ -21,7 +21,7 @@ const StyledAccordion = styled.details`
 		}
 
 		.heading {
-			margin-bottom: 2.4rem;
+			margin-bottom: 1.5rem;
 		}
 	}
 
@@ -33,11 +33,11 @@ const StyledAccordion = styled.details`
 const Title = styled.summary`
 	display: grid;
 	grid-template-columns: 1fr auto;
-	grid-column-gap: 1.5em;
+	grid-column-gap: 0.9375rem;
 	align-items: center;
 	outline: none;
 	color: ${colors.GREY[44]};
-	margin: 3.2rem 0 0 0;
+	margin: 2rem 0 0 0;
 	position: relative;
 	margin-bottom: 0;
 	transition: margin-bottom 0.1s ease;
@@ -48,13 +48,13 @@ const Title = styled.summary`
 	}
 
 	&:focus-visible {
-		outline: 0.2rem solid ${colors.BRAND_COLORS.PURPS};
-		outline-offset: 0.2rem;
-		border-radius: 0.4rem;
+		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
+		outline-offset: 0.125rem;
+		border-radius: 0.25rem;
 	}
 
 	.heading-text:after {
-		height: 2.4rem;
+		height: 1.5rem;
 		display: block;
 		content: '';
 		position: absolute;

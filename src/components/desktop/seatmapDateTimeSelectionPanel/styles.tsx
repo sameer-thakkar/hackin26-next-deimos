@@ -9,44 +9,44 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const PanelWrapper = styled.aside<{ hasPromotionBanner?: boolean }>`
 	height: ${({ hasPromotionBanner }) =>
 		hasPromotionBanner
-			? 'calc(100% - 8.4rem - 5rem)'
-			: 'calc(100% - 8.4rem)'};
+			? 'calc(100% - 5.25rem - 3.125rem)'
+			: 'calc(100% - 5.25rem)'};
 	max-height: ${({ hasPromotionBanner }) =>
 		hasPromotionBanner
-			? 'calc(100% - 8.4rem - 5rem)'
-			: 'calc(100% - 8.4rem)'};
-	width: 35.6rem;
-	padding: 2.4rem;
+			? 'calc(100% - 5.25rem - 3.125rem)'
+			: 'calc(100% - 5.25rem)'};
+	width: 22.25rem;
+	padding: 1.5rem;
 	margin-left: auto;
 
 	display: flex;
 	flex-direction: column;
 	position: fixed;
 	right: 0;
-	height: calc(100% - 8.4rem);
+	height: calc(100% - 5.25rem);
 	background-color: ${colors.WHITE};
-	box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.1),
-		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
+		0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 `;
 
 export const TourDescriptor = styled.section`
-	height: 8.6rem;
-	width: 30.8rem;
-	border-radius: 0.8rem;
-	padding: 1.2rem;
-	border: 0.1rem solid #e2e2e2;
+	height: 5.375rem;
+	width: 19.25rem;
+	border-radius: 0.5rem;
+	padding: 0.75rem;
+	border: 0.0625rem solid #e2e2e2;
 	display: flex;
-	gap: 1.2rem;
-	margin-bottom: 2.4rem;
+	gap: 0.75rem;
+	margin-bottom: 1.5rem;
 `;
 
 export const TourDescriptorContent = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.6rem;
-	height: 6rem;
+	gap: 0.375rem;
+	height: 3.75rem;
 	.experience-name {
-		width: 17rem;
+		width: 10.625rem;
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		overflow: hidden;
@@ -63,7 +63,7 @@ export const TourDescriptorContent = styled.div`
 			align-items: center;
 
 			.star-svg {
-				margin-right: 0.2rem;
+				margin-right: 0.125rem;
 			}
 
 			.rating-count {
@@ -72,18 +72,18 @@ export const TourDescriptorContent = styled.div`
 			}
 		}
 		.review-count {
-			margin-left: 0.4rem;
+			margin-left: 0.25rem;
 			color: ${COLORS.GRAY.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		}
 	}
 	.experience-location {
-		width: 17rem;
+		width: 10.625rem;
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		overflow: hidden;
 		display: flex;
-		gap: 0.4rem;
+		gap: 0.25rem;
 		color: ${colors.GREY.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 	}
@@ -96,33 +96,33 @@ export const DateSelection = styled.section<{
 	margin-bottom: ${({ isSingleDate, isSingleTime }) => {
 		switch (true) {
 			case isSingleDate && isSingleTime:
-				return '1.2rem';
+				return '0.75rem';
 			case !isSingleDate && !isSingleTime:
 			case isSingleDate:
-				return '2.4rem';
+				return '1.5rem';
 			case isSingleTime:
-				return '2.2rem';
+				return '1.375rem';
 		}
 	}};
 	.heading {
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 	}
 	.date-list-container {
-		grid-column-gap: 0.8rem;
+		grid-column-gap: 0.5rem;
 	}
 `;
 
 export const TimeSelection = styled.section`
 	.time-slot-skeleton {
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 	.heading {
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 	}
 `;
 
 export const SelectDateTitleBlock = styled.div`
-	margin-bottom: 2rem;
+	margin-bottom: 1.25rem;
 `;

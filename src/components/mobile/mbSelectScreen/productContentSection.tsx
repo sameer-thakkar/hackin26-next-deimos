@@ -42,11 +42,11 @@ interface PoiData {
 }
 
 const ProductWrapper = styled.div`
-	border-radius: 1.2rem;
-	padding: 2.4rem;
+	border-radius: 0.75rem;
+	padding: 1.5rem;
 	display: flex;
 	flex-direction: column;
-	gap: 3.2rem;
+	gap: 2rem;
 	font-family: ${fonts.HALYARD.TEXT};
 `;
 

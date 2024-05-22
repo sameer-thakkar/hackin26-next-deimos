@@ -48,21 +48,21 @@ const SearchInputWrapper = styled.div<{
 
 	${props =>
 		props.$searchLocation === SEARCH_LOCATION.MID
-			? 'margin: 0 0.4em!important;'
+			? 'margin: 0 0.25rem!important;'
 			: ''}
 	${props =>
 		props.$isMobile
 			? `
-			margin: 0 4em!important;
-		`
+            margin: 0 2.5rem!important;
+        `
 			: ''}
 
-	&.search-input-wrapper {
+    &.search-input-wrapper {
 		position: relative;
 		z-index: 1;
-		height: 5.2em;
+		height: 3.25rem;
 		overflow: hidden;
-		top: -2em;
+		top: -1.25rem;
 		white-space: nowrap;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
@@ -72,7 +72,7 @@ const SearchInputWrapper = styled.div<{
 		input {
 			color: ${colors.GREY_DS.G4a};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-			margin: 1.2rem 0.8571428571em;
+			margin: 0.75rem 0.5357rem;
 			border: 0;
 			display: inline-block;
 			width: 100%;
@@ -81,10 +81,10 @@ const SearchInputWrapper = styled.div<{
 
 	.search-button-icon {
 		background: ${colors.PURPS};
-		padding: 1.2rem;
-		border-radius: 0.8rem;
-		width: 4.4rem;
-		height: 4.4rem;
+		padding: 0.75rem;
+		border-radius: 0.5rem;
+		width: 2.75rem;
+		height: 2.75rem;
 	}
 
 	input {
@@ -97,14 +97,14 @@ const SearchInputWrapper = styled.div<{
 	${({ $isHomePage }) =>
 		$isHomePage &&
 		`
-		margin: 2.4rem 0 0 !important;
-		width: 100%;
+        margin: 1.5rem 0 0 !important;
+        width: 100%;
 
-		.search-button-icon {
-			background: transparent;
+        .search-button-icon {
+            background: transparent;
 
-			svg path {
-				stroke: ${colors.GREY_DS.G2};
+            svg path {
+                stroke: ${colors.GREY_DS.G2};
 			}
 		}
 	`}

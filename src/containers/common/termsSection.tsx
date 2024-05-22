@@ -34,7 +34,7 @@ const StyledTermsSection = styled.div<{
 
 	@media (max-width: 768px) {
 		margin-bottom: ${({ $isWhitelabel }) =>
-			$isWhitelabel ? '2.8rem' : '4.8rem'};
+			$isWhitelabel ? '1.75rem' : '3rem'};
 
 		&& a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};

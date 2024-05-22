@@ -19,10 +19,10 @@ const StyledTable = styled.table`
 	width: 100%;
 
 	.oh-mweb-tbody {
-		padding: 1.6rem 1.6rem 0.8rem;
+		padding: 1rem 1rem 0.5rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1.2rem;
+		gap: 0.75rem;
 		width: 100%;
 		color: ${colors.GREY_DS.G3};
 
@@ -30,8 +30,8 @@ const StyledTable = styled.table`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 			display: flex;
 			justify-content: space-between;
-			gap: 1.6rem;
-			padding-bottom: 1.2rem;
+			gap: 1rem;
+			padding-bottom: 0.75rem;
 
 			&:not(:last-child) {
 				border-bottom: solid 1px ${colors.GREY_DS.G7};
@@ -45,11 +45,11 @@ const StyledTable = styled.table`
 			td {
 				&:first-child {
 					flex-shrink: 0;
-					width: 8.8rem;
+					width: 5.5rem;
 				}
 
 				&:last-child {
-					width: 19.1rem;
+					width: 11.9375rem;
 					flex-grow: 1;
 
 					.last-entry-time {

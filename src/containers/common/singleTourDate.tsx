@@ -16,14 +16,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SingleTourDateSectionWrapper = styled.div`
-	width: 40rem;
-	padding: 1.2rem 1.6rem;
+	width: 25rem;
+	padding: 0.75rem 1rem;
 	border-radius: 6px;
 	cursor: default;
 	background-color: ${colors.FADED_PALE};
 
 	.availability-text {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 
 		span {
 			&& {
@@ -40,7 +40,7 @@ const SingleTourDateSectionWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		padding: 1.2rem;
+		padding: 0.75rem;
 	}
 `;
 

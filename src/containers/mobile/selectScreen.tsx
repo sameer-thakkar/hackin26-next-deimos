@@ -96,12 +96,12 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const SelectScreenWrapper = styled.div`
 	display: flex;
-	row-gap: 4rem;
+	row-gap: 2.5rem;
 	flex-direction: column;
 	margin: ${({
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
-	}) => (hasBookPageInstructions ? '1.6rem auto 3.2rem' : '3.2rem auto')};
+	}) => (hasBookPageInstructions ? '1rem auto 2rem' : '2rem auto')};
 
 	.page-loader {
 		z-index: 10;
@@ -112,16 +112,16 @@ const SelectScreenWrapper = styled.div`
 const Section = styled.div<{ addBottomMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	row-gap: 2.4rem;
+	row-gap: 1.5rem;
 	& > p {
-		margin-left: 2.4rem;
+		margin-left: 1.5rem;
 	}
 
-	${({ addBottomMargin }) => addBottomMargin && '	margin-bottom: 6.2rem;'}
+	${({ addBottomMargin }) => addBottomMargin && '\tmargin-bottom: 3.875rem;'}
 `;
 
 const SingleTourTimeList = styled.div`
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 	.single-time-slot-mode {
 		margin: 0;
 	}
@@ -132,41 +132,41 @@ const SingleTourTimeList = styled.div`
 `;
 
 const LanguageListWrapper = styled.div`
-	margin: 0 2.4rem;
+	margin: 0 1.5rem;
 `;
 
 const DateChangeBannerAnimation = keyframes`
-	from {
-		max-height: 0;
-	} to {
-		max-height: 20rem;
-	}
+    from {
+        max-height: 0;
+    } to {
+        max-height: 12.5rem;
+    }
 `;
 
 const DateChangeBanner = styled.div<{ addMargin?: boolean }>`
-	padding: 1rem 1.2rem;
-	border-radius: 0.8rem;
+	padding: 0.625rem 0.75rem;
+	border-radius: 0.5rem;
 	display: flex;
-	gap: 1rem;
+	gap: 0.625rem;
 	align-items: start;
 	background-color: ${COLORS.BACKGROUND.FADED_PALE};
-	margin: ${({ addMargin }) => addMargin && '0 1.6rem'};
+	margin: ${({ addMargin }) => addMargin && '0 1rem'};
 	overflow: hidden;
 	animation: ${DateChangeBannerAnimation} 300ms cubic-bezier(0.7, 0, 0.3, 1);
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
-		margin-top: 0.3rem;
+		width: 1rem;
+		height: 1rem;
+		margin-top: 0.1875rem;
 		path {
 			stroke: ${COLORS.TEXT.JOY_MUSTARD_3};
 		}
 	}
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-		line-height: 2.2rem;
+		line-height: 1.375rem;
 		b {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
-			line-height: 2.2rem;
+			line-height: 1.375rem;
 		}
 	}
 `;
@@ -777,10 +777,10 @@ class SelectScreen extends React.Component<
 
 				<Conditional if={!isOpenDated}>
 					<Section>
-						<div style={{ marginLeft: '2.4rem' }}>
+						<div style={{ marginLeft: '1.5rem' }}>
 							<TextBlock
 								as='h2'
-								style={{ marginBottom: '0.4rem' }}
+								style={{ marginBottom: '0.25rem' }}
 								className='block'
 								typeSetLabel={TYPE_LABELS.HEADING_XS}
 							>
@@ -828,7 +828,7 @@ class SelectScreen extends React.Component<
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
 							as='h2'
-							style={{ marginLeft: '2.4rem' }} // need to apply margin if block isn't a p
+							style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
 							className='block'
 							typeSetLabel={TYPE_LABELS.HEADING_XS}
 						>

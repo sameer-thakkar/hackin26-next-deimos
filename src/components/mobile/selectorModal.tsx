@@ -23,9 +23,9 @@ const Separator = styled.div`
 
 const StyledHeadingContainer = styled.div<{ searchable?: boolean }>`
 	display: grid;
-	grid-template-columns: 1fr 1.6rem;
-	grid-row-gap: 1.6rem;
-	grid-column-gap: 2.4rem;
+	grid-template-columns: 1fr 1rem;
+	grid-row-gap: 1rem;
+	grid-column-gap: 1.5rem;
 	align-items: center;
 
 	${Separator} {
@@ -35,20 +35,20 @@ const StyledHeadingContainer = styled.div<{ searchable?: boolean }>`
 		${({ searchable }) =>
 			searchable
 				? `
-			height: 1.6rem;
-			width: 1.6rem;
-			color: ${colors.GREY.G3};
+            height: 1rem;
+            width: 1rem;
+            color: ${colors.GREY.G3};
 		`
 				: ``}
 		grid-column: 2 / 3;
 		grid-row: 1;
 	}
 	.modal-header {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 
 		.search-bar .clear-search {
-			height: 1.6rem;
-			width: 1.6rem;
+			height: 1rem;
+			width: 1rem;
 
 			svg path {
 				fill: ${colors.GREY_DS.G2};
@@ -93,10 +93,10 @@ const StyledListContainer = styled.ul`
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
-		row-gap: 1.2rem;
+		row-gap: 0.75rem;
 
 		.first-list-heading {
-			padding-top: 1.5rem;
+			padding-top: 0.9375rem;
 		}
 
 		li:last-child {
@@ -109,7 +109,7 @@ const StyledLangLink = styled.a`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 1.2rem;
+	gap: 0.75rem;
 `;
 const StyledLangItem = styled.span<{ $isActive?: boolean }>`
 	display: flex;
@@ -128,8 +128,8 @@ const StyledLangItem = styled.span<{ $isActive?: boolean }>`
 
 const StyledCircle = styled.span<{ selected?: boolean }>`
 	display: inline-block;
-	width: 2rem;
-	height: 2rem;
+	width: 1.25rem;
+	height: 1.25rem;
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY.C4};
 	position: relative;
@@ -142,12 +142,12 @@ const StyledCircle = styled.span<{ selected?: boolean }>`
 		selected &&
 		`
 		background: ${colors.PURPS};
-		border: none;
-		&:before {
-			content: '';
-			width: 0.8rem;
-			height: 0.8rem;
-			background: ${colors.WHITE};
+        border: none;
+        &:before {
+            content: '';
+            width: 0.5rem;
+            height: 0.5rem;
+            background: ${colors.WHITE};
 			border-radius: 50%;
 			position: absolute;
 			top: 50%;

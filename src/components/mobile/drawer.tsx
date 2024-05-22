@@ -16,12 +16,12 @@ const DrawerWrapper = styled.div`
 	left: 0;
 	z-index: 1001;
 	background: ${colors.WHITE};
-	border-radius: 2rem 2rem 0px 0px;
-	padding: 2.4rem 2.4rem 3.2rem;
-	box-shadow: 0px -0.2rem 1.2rem rgba(84, 84, 84, 0.1);
+	border-radius: 1.25rem 1.25rem 0px 0px;
+	padding: 1.5rem 1.5rem 2rem;
+	box-shadow: 0px -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 	display: grid;
 	margin-top: auto;
-	grid-row-gap: 2.4rem;
+	grid-row-gap: 1.5rem;
 `;
 
 const DrawerContainer = styled.div<{ $drawerStyles: any }>`
@@ -40,7 +40,7 @@ const DrawerContainer = styled.div<{ $drawerStyles: any }>`
 const CoreDrawerText = styled.div`
 	.content-wrapper {
 		display: grid;
-		grid-row-gap: 2.4rem;
+		grid-row-gap: 1.5rem;
 	}
 	span,
 	p {
@@ -58,8 +58,8 @@ const Separator = styled.div`
 
 const HeadingContainer = styled.div`
 	display: grid;
-	grid-template-columns: 1fr 1.6rem;
-	grid-row-gap: 1.2rem;
+	grid-template-columns: 1fr 1rem;
+	grid-row-gap: 0.75rem;
 	align-items: center;
 	${Separator} {
 		grid-column: 1 / 3;

@@ -13,7 +13,7 @@ const DescriptorsWrapper = styled.ul`
 	overflow: scroll;
 	white-space: nowrap;
 	display: flex;
-	padding: 0.4rem 2.4rem 1.2rem 2.4rem;
+	padding: 0.25rem 1.5rem 0.75rem 1.5rem;
 	background: ${colors.DARK_PURPLE_BANNER_BG};
 	color: ${colors.WHITE};
 	&::-webkit-scrollbar {
@@ -24,7 +24,7 @@ const DescriptorsWrapper = styled.ul`
 		background: none;
 		color: ${colors.GREY_DS['G3']};
 		padding: 0;
-		margin-top: 2.4rem;
+		margin-top: 1.5rem;
 	}
 `;
 
@@ -38,11 +38,11 @@ const DescriptorItem = styled.li`
 	}
 
 	.dot-spacer {
-		width: 0.4rem;
-		height: 0.4rem;
+		width: 0.25rem;
+		height: 0.25rem;
 		border-radius: 100%;
 		background: ${colors.GREY_DS['G6']};
-		margin: 0 1.2rem;
+		margin: 0 0.75rem;
 	}
 
 	@media (min-width: 768px) {

@@ -14,7 +14,7 @@ const CardGrid = styled.div`
 
 	@media (max-width: 768px) {
 		overflow: scroll;
-		padding-bottom: 4rem;
+		padding-bottom: 2.5rem;
 	}
 `;
 
@@ -35,46 +35,46 @@ const CardSectionWrapper = styled.div`
 		text-decoration: none;
 		height: 100%;
 		width: 100%;
-		margin-right: 2.4rem;
+		margin-right: 1.5rem;
 	}
 
 	.card-content-section {
-		padding: 1.6rem 1.6rem 2.4rem;
+		padding: 1rem 1rem 1.5rem;
 	}
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 
 		&.section-heading {
-			margin-bottom: 1.6rem;
+			margin-bottom: 1rem;
 		}
 
 		&.section-spacing {
-			margin-top: 2rem;
+			margin-top: 1.25rem;
 		}
 	}
 
 	h4 {
 		font-style: italic;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 
 		&.subsection-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-			margin-top: 1.2rem;
+			margin-top: 0.75rem;
 		}
 
 		&.info {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-			margin-top: 1.2rem;
+			margin-top: 0.75rem;
 		}
 	}
 
 	li {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		list-style-type: disc;
-		margin-left: 1.6rem;
-		margin-top: 0.8rem;
+		margin-left: 1rem;
+		margin-top: 0.5rem;
 	}
 
 	@media (max-width: 768px) {

@@ -141,14 +141,14 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 export default PrivateAirportTransfersSelectScreenMobile;
 
 const StyledContainer = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 	margin: 0 auto;
 `;
 
 const QuotesListContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.6rem;
+	gap: 1rem;
 `;
 
 const NoResultsContainer = styled.div`

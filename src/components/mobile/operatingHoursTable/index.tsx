@@ -21,7 +21,7 @@ import { DateSelectorDrawer } from './dateSelectorDrawer';
 import Table from './table';
 
 const TableHeadingContainer = styled.div`
-	padding: 1.2rem 1.6rem;
+	padding: 0.75rem 1rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 `;
 const TableHeading = styled.h4`

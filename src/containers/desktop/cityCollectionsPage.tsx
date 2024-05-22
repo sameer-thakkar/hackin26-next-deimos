@@ -36,9 +36,9 @@ const CityCollectionWrapper = styled.div`
 
 const HeadingSection = styled.div`
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
-	margin: 4.8em auto 0 auto;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 3rem auto 0 auto;
 	.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 		color: ${colors.GREY['44']};
@@ -47,12 +47,12 @@ const HeadingSection = styled.div`
 
 const CollectionCardsSection = styled.div`
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
-	margin: 3.2em auto 9.6em auto;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 2rem auto 6rem auto;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 3.2em 2.4em;
+	gap: 2rem 1.5rem;
 	justify-content: space-between;
 	&:after {
 		content: '';
@@ -65,8 +65,8 @@ const CollectionCardsSection = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	max-width: 120rem;
-	margin: 0 auto 3.2rem;
+	max-width: 75rem;
+	margin: 0 auto 2rem;
 `;
 
 interface Props {

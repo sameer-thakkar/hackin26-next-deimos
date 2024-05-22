@@ -11,7 +11,7 @@ import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const Wrapper = styled.div`
 	.open-dated-banner {
-		margin-top: -1rem;
+		margin-top: -0.625rem;
 	}
 `;
 

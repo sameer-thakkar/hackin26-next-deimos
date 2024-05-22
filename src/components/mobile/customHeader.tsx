@@ -29,11 +29,11 @@ const CustomHeaderContainer = styled.div<{
 	display: flex;
 	align-items: ${({ $showDateTime }) => !$showDateTime && 'center'};
 	justify-content: space-between;
-	height: ${({ $showDateTime }) => ($showDateTime ? '8rem' : '5.6rem')};
+	height: ${({ $showDateTime }) => ($showDateTime ? '5rem' : '3.5rem')};
 	padding: ${({ $showDateTime, $isExperimentalFlow }) =>
 		$showDateTime
-			? '1.6rem 2.4rem 1.2rem'
-			: `0 ${$isExperimentalFlow ? '1.6rem' : '2.4rem'}`};
+			? '1rem 1.5rem 0.75rem'
+			: `0 ${$isExperimentalFlow ? '1rem' : '1.5rem'}`};
 	background-color: ${({ $isTransparent }) =>
 		$isTransparent ? 'transparent' : 'rgb(255, 255, 255)'};
 
@@ -44,7 +44,7 @@ const CustomHeaderContainer = styled.div<{
 	.header-component-wrapper {
 		display: flex;
 		width: 100%;
-		margin-right: 2rem;
+		margin-right: 1.25rem;
 		justify-content: center;
 	}
 `;
@@ -53,7 +53,7 @@ const CloseButtonWrapper = styled.div`
 	z-index: 1;
 
 	svg {
-		width: 2rem;
+		width: 1.25rem;
 	}
 `;
 

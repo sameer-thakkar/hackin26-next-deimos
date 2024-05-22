@@ -12,7 +12,7 @@ export const TimeSlotContainer = styled.div<{ isInCalendar?: boolean }>`
 	display: flex;
 	position: relative;
 	flex-direction: column;
-	gap: ${({ isInCalendar }) => (isInCalendar ? '1.6rem' : '1.2rem')};
+	gap: ${({ isInCalendar }) => (isInCalendar ? '1rem' : '0.75rem')};
 	height: 100%;
 	overflow: scroll;
 	&::-webkit-scrollbar {
@@ -35,15 +35,15 @@ export const TimeSlot = styled.div<{
 }>`
 	cursor: pointer;
 	height: ${({ isInCalendar, isInDateTimeDrawer }) => {
-		if (isInCalendar) return '8.2rem';
-		if (isInDateTimeDrawer) return '6.2rem';
-		return '6rem';
+		if (isInCalendar) return '5.125rem';
+		if (isInDateTimeDrawer) return '3.875rem';
+		return '3.75rem';
 	}};
 	width: 100%;
 	border: ${({ isSelected }) =>
-		isSelected ? '' : `0.1rem solid ${COLORS.GRAY.G6}`};
-	border-radius: 0.4rem;
-	padding: 1.2rem ${({ isInCalendar }) => isInCalendar && '1.6rem'};
+		isSelected ? '' : `0.0625rem solid ${COLORS.GRAY.G6}`};
+	border-radius: 0.25rem;
+	padding: 0.75rem ${({ isInCalendar }) => isInCalendar && '1rem'};
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
@@ -54,13 +54,13 @@ export const TimeSlot = styled.div<{
 			isSelected ? colors.PURPS_LEVEL[10] : COLORS.GRAY.G6};
 	}
 	@media (max-width: 768px) {
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 	}
 	.right-side {
 		display: flex;
 		align-items: center;
 		gap: ${({ isInDateTimeDrawer }) =>
-			isInDateTimeDrawer ? '1.2rem' : '1.6rem'};
+			isInDateTimeDrawer ? '0.75rem' : '1rem'};
 		svg {
 			fill: ${({ isSelected }) =>
 				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
@@ -73,7 +73,7 @@ export const TimeSlot = styled.div<{
 		flex-direction: column;
 		justify-content: center;
 		align-items: flex-start;
-		gap: 0.4rem;
+		gap: 0.25rem;
 		.time {
 			color: ${({ isSelected }) =>
 				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
@@ -90,16 +90,16 @@ export const TimeSlot = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)}
 			${({ isInCalendar }) =>
 				isInCalendar &&
-				`font-size: 1.2rem;
-				line-height: 1.6rem;
-				`};
+				`font-size: 0.75rem;
+                line-height: 1rem;
+                `};
 			.fire-icon {
-				font-size: 1rem;
+				font-size: 0.625rem;
 			}
 		}
 		.price-block-time-slot {
 			display: flex;
-			gap: 0.4rem;
+			gap: 0.25rem;
 			align-items: baseline;
 			justify-content: flex-end;
 			width: 100%;
@@ -107,7 +107,7 @@ export const TimeSlot = styled.div<{
 				font-family: ${fonts.HALYARD.TEXT};
 				font-weight: 400;
 				font-size: ${({ isInCalendar }) =>
-					isInCalendar ? '1.2rem' : '1rem'};
+					isInCalendar ? '0.75rem' : '0.625rem'};
 				text-decoration: line-through;
 				color: ${({ isSelected }) =>
 					isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G4A};
@@ -116,19 +116,19 @@ export const TimeSlot = styled.div<{
 				color: ${({ isSelected }) =>
 					isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G3};
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
-				${({ isInCalendar }) => isInCalendar && `font-size: 1.6rem;`};
+				${({ isInCalendar }) => isInCalendar && `font-size: 1rem;`};
 			}
 		}
 		.save-value-time-slot {
-			padding: 0.1rem 0.2rem;
+			padding: 0.0625rem 0.125rem;
 			color: ${({ isSelected }) =>
 				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.TEXT.OKAY_GREEN_3};
 			background-color: ${({ isSelected }) =>
 				isSelected ? colors.WHITE : colors.BACKGROUND_GREEN};
 			margin-left: auto;
-			border-radius: 0.2rem;
+			border-radius: 0.125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
-			${({ isInCalendar }) => isInCalendar && `font-size: 1.2rem;`};
+			${({ isInCalendar }) => isInCalendar && `font-size: 0.75rem;`};
 		}
 	}
 `;
@@ -139,15 +139,15 @@ export const SingleTimeSlot = styled.div<{
 }>`
 	display: flex;
 	flex-direction: column;
-	padding: 1.6rem;
+	padding: 1rem;
 	background: ${COLORS.BACKGROUND.FADED_PALE};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	gap: ${({ isInDateTimeDrawer }) =>
-		isInDateTimeDrawer ? '0.8rem' : '0.4rem'};
+		isInDateTimeDrawer ? '0.5rem' : '0.25rem'};
 	align-items: flex-start;
-	margin-bottom: 1.2rem;
+	margin-bottom: 0.75rem;
 	@media (max-width: 768px) {
-		padding: 1.6rem 1.2rem;
+		padding: 1rem 0.75rem;
 	}
 	.sub-heading {
 		text-align: left;
@@ -180,25 +180,25 @@ export const TwoPartTimeSlot = styled.div<{
 	flex-direction: column;
 	text-align: left;
 	margin-bottom: ${({ isInCalendar, isInDateTimeDrawer }) =>
-		isInCalendar || isInDateTimeDrawer ? '2rem' : 0};
+		isInCalendar || isInDateTimeDrawer ? '1.25rem' : 0};
 	.time {
 		display: flex;
-		gap: 1.2rem;
+		gap: 0.75rem;
 		.time-index {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
-			width: 2.2rem;
-			height: 4rem;
+			width: 1.375rem;
+			height: 2.5rem;
 			color: ${COLORS.BRAND_COLORS.WHITE};
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			background-color: ${COLORS.TEXT.PEACHY_ORANGE_3};
-			border-radius: 0.2rem;
+			border-radius: 0.125rem;
 		}
 		.show-details {
 			display: flex;
 			flex-direction: column;
-			gap: 0.4rem;
+			gap: 0.25rem;
 			color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 			@media (max-width: 768px) {
@@ -206,7 +206,7 @@ export const TwoPartTimeSlot = styled.div<{
 			}
 			.duration {
 				display: flex;
-				gap: 0.475rem;
+				gap: 0.2969rem;
 				align-items: baseline;
 				p {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -227,13 +227,13 @@ export const TwoPartTimeSlot = styled.div<{
 	}
 	.gap {
 		display: flex;
-		gap: 1.2rem;
+		gap: 0.75rem;
 		align-items: center;
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 		.spacer {
-			width: 2.2rem;
-			height: 4.8rem;
+			width: 1.375rem;
+			height: 3rem;
 			background-color: ${COLORS.BACKGROUND.FADED_PALE};
 		}
 		@media (max-width: 768px) {
@@ -263,8 +263,8 @@ const SpinAnimation = keyframes`
 
 export const InlineLoader = styled.div`
 	position: relative;
-	width: 4.8rem;
-	height: 4.8rem;
+	width: 3rem;
+	height: 3rem;
 	display: flex;
 
 	&:after,
@@ -272,7 +272,7 @@ export const InlineLoader = styled.div`
 		content: '';
 		position: absolute;
 		border-radius: 100%;
-		border: 0.6rem solid ${colors.GREY_DS.G8};
+		border: 0.375rem solid ${colors.GREY_DS.G8};
 		width: 100%;
 		height: 100%;
 	}
@@ -284,24 +284,24 @@ export const InlineLoader = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		width: 3.6rem;
-		height: 3.6rem;
+		width: 2.25rem;
+		height: 2.25rem;
 
 		&:after,
 		&:before {
-			width: 3.6rem;
-			height: 3.6rem;
-			border-width: 0.4rem;
+			width: 2.25rem;
+			height: 2.25rem;
+			border-width: 0.25rem;
 		}
 	}
 `;
 
 export const NextButtonWrapper = styled.div`
 	width: 100%;
-	height: 4.8rem;
+	height: 3rem;
 	color: ${colors.WHITE};
 	@media (max-width: 768px) {
-		height: 4.4rem;
+		height: 2.75rem;
 		margin-top: auto;
 	}
 `;

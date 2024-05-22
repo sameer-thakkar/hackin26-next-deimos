@@ -29,10 +29,10 @@ const BarContent = styled.div`
 	display: grid;
 	grid-template-columns: max-content auto max-content;
 	grid-template-areas: 'name price cta' 'name price cta';
-	max-width: 120rem;
-	min-width: 100rem;
+	max-width: 75rem;
+	min-width: 62.5rem;
 	margin: 0 auto;
-	padding: 2.4rem 0;
+	padding: 1.5rem 0;
 
 	/* vertical line separator b/w title, price */
 	&::after {
@@ -50,8 +50,8 @@ const Name = styled.div`
 	grid-area: name;
 	justify-self: end;
 	align-self: center;
-	padding: 0 2rem 0 0;
-	max-width: 40rem;
+	padding: 0 1.25rem 0 0;
+	max-width: 25rem;
 
 	.name-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -63,7 +63,7 @@ const Price = styled.div`
 	grid-area: price;
 	display: flex;
 	flex-direction: column;
-	margin-left: 2rem;
+	margin-left: 1.25rem;
 	align-self: center;
 	justify-self: start;
 
@@ -116,7 +116,7 @@ const SelectedVariantBar = ({
 					<span className='price-text'>{price}</span>
 				</Price>
 				<Button
-					width='32rem'
+					width='20rem'
 					size='large'
 					color='purps'
 					variant='primary'

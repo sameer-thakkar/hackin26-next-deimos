@@ -17,12 +17,12 @@ import LSpan from '../common/localizedTags/localizedSpan';
 
 const Booster = styled.div`
 	display: grid;
-	grid-template-columns: 1.4rem auto;
-	grid-column-gap: 0.8rem;
+	grid-template-columns: 0.875rem auto;
+	grid-column-gap: 0.5rem;
 	align-items: center;
 	svg {
-		height: 1.4rem;
-		width: 1.4rem;
+		height: 0.875rem;
+		width: 0.875rem;
 	}
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

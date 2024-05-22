@@ -25,9 +25,9 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 const CashbackConfirmWrapper = styled.div`
-	margin-bottom: 4rem;
+	margin-bottom: 2.5rem;
 	background-color: ${colors.PURPS};
-	padding: 2.8rem;
+	padding: 1.75rem;
 
 	.cashback-confirm {
 		display: flex;
@@ -41,7 +41,7 @@ const CashbackConfirmWrapper = styled.div`
 					display: block;
 
 					h2 {
-						font-size: 2.4rem;
+						font-size: 1.5rem;
 						font-family: ${fonts.HALYARD.DISPLAY};
 						color: ${colors.WHITE};
 					}
@@ -50,23 +50,23 @@ const CashbackConfirmWrapper = styled.div`
 		}
 
 		.cashback-svg {
-			margin-right: 2rem;
+			margin-right: 1.25rem;
 			transform: translateY(3px);
 
 			svg {
-				width: 3rem;
-				height: 3rem;
+				width: 1.875rem;
+				height: 1.875rem;
 			}
 		}
 	}
 
 	@media (max-width: 768px) {
 		background-color: ${colors.GREY.EB};
-		padding: 2.4rem;
+		padding: 1.5rem;
 
 		.cashback-confirm {
 			background-color: ${colors.WHITE};
-			padding: 2rem;
+			padding: 1.25rem;
 			display: flex;
 			align-items: center;
 
@@ -74,7 +74,7 @@ const CashbackConfirmWrapper = styled.div`
 				.confirm-page-heading {
 					.heading {
 						h2 {
-							font-size: 1.6rem;
+							font-size: 1rem;
 							font-weight: normal;
 							color: ${colors.GREY_DS.G2};
 						}

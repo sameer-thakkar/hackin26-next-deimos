@@ -7,8 +7,8 @@ import colors from 'Static/typography/colors';
 const ShimmerContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	height: 7.4em;
-	width: 6.2em;
+	height: 4.625rem;
+	width: 3.875rem;
 	align-items: center;
 	justify-content: center;
 	.shim {
@@ -21,17 +21,17 @@ const ShimmerContainer = styled.div`
 `;
 
 const SmallBlock = styled.div`
-	height: 0.6em;
-	width: 2.8em;
+	height: 0.375rem;
+	width: 1.75rem;
 	background: ${colors.GREY['E2']};
 	transition: background 500ms linear !important;
 `;
 
 const BigBlock = styled.div`
-	height: 0.9em;
-	width: 4em;
+	height: 0.5625rem;
+	width: 2.5rem;
 	background: ${colors.GREY['E2']};
-	margin: 0.8em 0;
+	margin: 0.5rem 0;
 	transition: background 500ms linear !important;
 `;
 

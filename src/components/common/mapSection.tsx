@@ -11,7 +11,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const Wrapper = styled.div`
-	margin: 1rem 0;
+	margin: 0.625rem 0;
 `;
 
 const AddressWrapper = styled.div`
@@ -21,12 +21,12 @@ const AddressWrapper = styled.div`
 
 	svg {
 		display: inline-block;
-		height: 1.6rem;
-		min-width: 1.6rem;
-		margin-right: 0.75rem;
+		height: 1rem;
+		min-width: 1rem;
+		margin-right: 0.4688rem;
 
 		@media (max-width: 768px) {
-			margin-top: 0.5rem;
+			margin-top: 0.3125rem;
 			align-self: flex-start;
 		}
 	}
@@ -38,9 +38,9 @@ const AddressWrapper = styled.div`
 `;
 
 const MapSectionWrapper = styled.div`
-	margin: 2rem 0;
+	margin: 1.25rem 0;
 	div {
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 	}
 `;
 

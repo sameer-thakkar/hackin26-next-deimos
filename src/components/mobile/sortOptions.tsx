@@ -17,7 +17,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SortContainer = styled.div`
-	margin-top: 2.4rem;
+	margin-top: 1.5rem;
 	cursor: pointer;
 	position: relative;
 `;
@@ -37,19 +37,19 @@ const SortTitleContainer = styled.div`
 	}
 
 	svg {
-		width: 1.2rem;
-		margin-left: 0.9rem;
+		width: 0.75rem;
+		margin-left: 0.5625rem;
 	}
 `;
 
 const SortOptionsDrawer = styled.div`
-	padding: 2.4rem;
+	padding: 1.5rem;
 `;
 
 const SortOptionTitleContainer = styled.div`
 	display: flex;
 	align-items: center;
-	padding-bottom: 2.4rem;
+	padding-bottom: 1.5rem;
 `;
 
 const CloseButton = styled.button`
@@ -64,7 +64,7 @@ const SortOptionTitle = styled.h1`
 const SortOptionInputContainer = styled.div`
 	.sortInputField {
 		width: 100%;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 		display: flex;
 
 		:last-child {
@@ -89,8 +89,8 @@ const SortOptionInputContainer = styled.div`
 
 	.radioContainer .circle {
 		display: inline-block;
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 		border-radius: 50%;
 		border: 1px solid ${colors.GREY.C4};
 		position: absolute;
@@ -108,8 +108,8 @@ const SortOptionInputContainer = styled.div`
 
 	.radioContainer input:checked + .circle:before {
 		content: '';
-		width: 0.8rem;
-		height: 0.8rem;
+		width: 0.5rem;
+		height: 0.5rem;
 		background: ${colors.WHITE};
 		border-radius: 50%;
 		position: absolute;
@@ -124,8 +124,8 @@ const ApplyButton = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	color: ${colors.WHITE};
 	width: 100%;
-	padding: 1.1rem 0 1.3rem;
-	border-radius: 0.8rem;
+	padding: 0.6875rem 0 0.8125rem;
+	border-radius: 0.5rem;
 `;
 
 const SortOptions = ({

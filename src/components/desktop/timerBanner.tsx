@@ -45,8 +45,8 @@ const BannerWrapper = styled.div<{ lightBanner?: boolean; position?: string }>`
 	border-top: ${({ lightBanner }) =>
 		lightBanner && `2px solid ${colors.BRAND_COLORS.PURPS}`};
 
-	height: 9.6em;
-	padding: 0 12em;
+	height: 6rem;
+	padding: 0 7.5rem;
 	transition: all 0.2s ease-in-out 0s;
 `;
 
@@ -54,11 +54,11 @@ const TimerSection = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 1em;
-	width: 17.3rem;
+	font-size: 0.625rem;
+	width: 10.8125rem;
 
 	&.with-days {
-		width: 21.7rem;
+		width: 13.5625rem;
 	}
 
 	.item,
@@ -72,7 +72,7 @@ const TimerSection = styled.div`
 	}
 
 	.partition {
-		margin: -0.6em 0.8em 0;
+		margin: -0.375rem 0.5rem 0;
 	}
 `;
 
@@ -85,7 +85,7 @@ const DescriptionSection = styled.div<{
 		isSecondaryButtonAvailable ? 1 : 1.5};
 	flex-direction: column;
 	justify-content: flex-start;
-	padding: 1.5em 0;
+	padding: 0.9375rem 0;
 	.description {
 		color: ${({ lightBanner }) =>
 			lightBanner ? colors.SLATE_BLACK : colors.WHITE};
@@ -99,24 +99,24 @@ const ActionSectionContainer = styled.div`
 
 	button {
 		&:not(:first-child) {
-			margin-left: 0.8em;
+			margin-left: 0.5rem;
 		}
 	}
 `;
 
 const CloseBannerButton = styled.button`
-	width: 4.4em;
-	height: 4.4em;
+	width: 2.75rem;
+	height: 2.75rem;
 	cursor: pointer;
 	background-color: ${COLORS.PURPS_LEVEL[10]};
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border-radius: 0.8em;
+	border-radius: 0.5rem;
 
 	svg {
-		width: 1.3em;
-		height: 1.3em;
+		width: 0.8125rem;
+		height: 0.8125rem;
 		stroke: ${COLORS.BRAND_COLORS.PURPS};
 		stroke-width: 1px;
 	}
@@ -137,13 +137,13 @@ const SecondaryButton = styled.button<{
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1em 6em;
+	padding: 0.625rem 3.75rem;
 	width: ${({ isFreeTour }) => (isFreeTour ? '40%' : 'auto')};
 	border: ${({ isCouponCode }) =>
 		isCouponCode ? '1px dashed #fff' : '1px solid #fff'};
 	border-color: ${({ lightBanner }) =>
 		lightBanner ? colors.GREY_DS.G4 : '#fff'};
-	margin-right: 1em;
+	margin-right: 0.625rem;
 	span {
 		color: ${({ lightBanner }) =>
 			lightBanner ? colors.SLATE_BLACK : colors.WHITE};
@@ -154,20 +154,20 @@ const PrimaryButton = styled.button<{ isFreeTour?: boolean }>`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	height: 4.8em;
-	width: ${({ isFreeTour }) => (isFreeTour ? '40%' : '20em')};
+	height: 3rem;
+	width: ${({ isFreeTour }) => (isFreeTour ? '40%' : '12.5rem')};
 	background: ${colors.PURPS};
-	border-radius: 0.4em;
+	border-radius: 0.25rem;
 `;
 
 const CopyCodeButton = styled.button`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: 20.4em;
-	height: 4.4em;
+	width: 12.75rem;
+	height: 2.75rem;
 	cursor: pointer;
-	border-radius: 0.8em;
+	border-radius: 0.5rem;
 	background: ${colors.PURPS};
 `;
 
@@ -178,10 +178,10 @@ const ButtonText = styled.span`
 
 const Partition = styled.div<{ show?: boolean }>`
 	width: 0;
-	height: 4.8em;
+	height: 3rem;
 	border-right: ${({ show }) =>
 		show ? `1px solid ${colors.PURPS_LEVEL[50]}` : 'none'};
-	margin: ${({ show }) => (show ? '1em 2.4em' : '0')};
+	margin: ${({ show }) => (show ? '0.625rem 1.5rem' : '0')};
 `;
 
 const ActionSection = ({

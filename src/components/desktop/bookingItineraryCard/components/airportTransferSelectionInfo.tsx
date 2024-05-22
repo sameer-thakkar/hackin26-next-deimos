@@ -144,7 +144,7 @@ const StyledVehicleName = styled.h3`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	}
 
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.25rem;
 `;
 
 const InfoRow = ({
@@ -176,14 +176,14 @@ const InfoRow = ({
 const DashedLine = styled.div`
 	position: absolute;
 
-	height: 1.8rem;
+	height: 1.125rem;
 	border: 1px dashed ${COLORS.GRAY.G4};
 
 	top: 36%;
-	left: 2.4rem;
+	left: 1.5rem;
 
 	@media (max-width: 768px) {
-		height: 1.7rem;
+		height: 1.0625rem;
 		top: 55%;
 	}
 `;
@@ -191,22 +191,22 @@ const DashedLine = styled.div`
 const StyledContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.2rem;
+	gap: 0.75rem;
 
-	padding: 0 1.6rem;
-	margin-bottom: 1.6rem;
+	padding: 0 1rem;
+	margin-bottom: 1rem;
 
 	position: relative;
 
 	@media (max-width: 768px) {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 `;
 
 const StyledRowContainer = styled.div`
 	display: grid;
-	grid-template-columns: 2rem 1fr 2rem;
-	gap: 0.8rem;
+	grid-template-columns: 1.25rem 1fr 1.25rem;
+	gap: 0.5rem;
 	align-items: center;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -224,12 +224,12 @@ const StyledRowContainer = styled.div`
 	}
 
 	svg {
-		width: 1.8rem;
+		width: 1.125rem;
 	}
 
 	.location-icon {
-		width: 1.4rem;
-		margin-left: 0.2rem;
+		width: 0.875rem;
+		margin-left: 0.125rem;
 		path {
 			fill: ${COLORS.GRAY.G3};
 		}
@@ -237,7 +237,7 @@ const StyledRowContainer = styled.div`
 `;
 
 const EditLink = styled.button`
-	padding: 0.2rem;
+	padding: 0.125rem;
 
 	&:hover {
 		border-radius: 2px;

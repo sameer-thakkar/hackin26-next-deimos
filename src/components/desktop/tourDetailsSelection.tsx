@@ -24,12 +24,12 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
-	max-width: 80rem;
-	min-width: 80rem;
+	max-width: 50rem;
+	min-width: 50rem;
 	border-bottom: 1px solid ${colors.GREY['E2']};
-	padding-bottom: 6.8rem;
-	margin-bottom: 4.4rem;
-	scroll-margin-top: 8rem;
+	padding-bottom: 4.25rem;
+	margin-bottom: 2.75rem;
+	scroll-margin-top: 5rem;
 
 	&:last-child {
 		border-bottom: none;
@@ -37,28 +37,28 @@ const TourDetailsWrapper = styled.div`
 	}
 
 	.instructions-banner {
-		margin-top: 2.4rem;
-		margin-bottom: -0.8rem;
+		margin-top: 1.5rem;
+		margin-bottom: -0.5rem;
 	}
 `;
 
 const TourSectionHeading = styled.div`
 	display: flex;
 	align-items: center;
-	padding: 2rem 0;
+	padding: 1.25rem 0;
 `;
 
 const StepNumber = styled.div`
 	flex-shrink: 0;
 	border-radius: 50%;
 	background-color: ${colors.GREY['44']};
-	margin-right: 1.2rem;
-	height: 3.6rem;
-	width: 3.6rem;
+	margin-right: 0.75rem;
+	height: 2.25rem;
+	width: 2.25rem;
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	text-align: center;
-	line-height: 3.2rem;
+	line-height: 2rem;
 `;
 
 const TourName = styled.div`
@@ -70,15 +70,15 @@ const TourName = styled.div`
 
 const TourSectionContent = styled.div`
 	display: grid;
-	grid-row-gap: 6.4rem;
+	grid-row-gap: 4rem;
 	height: 100%;
-	margin-top: 4.4rem;
+	margin-top: 2.75rem;
 `;
 
 const TitleLayout = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.6rem;
+	gap: 0.375rem;
 `;
 
 const TitleText = styled.div`
@@ -99,7 +99,7 @@ const Block = styled.div<{ $tourDateNotSelected?: boolean }>`
 const ErrorBlock = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 	color: ${colors.WARNING_RED_1};
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 `;
 
 const TourDetailsSelection = ({

@@ -13,7 +13,7 @@ import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 
 const CheckboxWrapper = styled.div`
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 	display: flex;
 	user-select: none;
 	align-items: center;
@@ -25,34 +25,34 @@ const CheckboxWrapper = styled.div`
 			position: relative;
 			display: flex;
 			align-items: center;
-			margin: 0 1rem 0 0;
+			margin: 0 0.625rem 0 0;
 			svg {
 				display: none;
 				position: absolute;
 				left: 50%;
 				top: 50%;
 				transform: translate(-50%, -50%);
-				width: 1.5rem;
-				height: 1.5rem;
+				width: 0.9375rem;
+				height: 0.9375rem;
 			}
 		}
 	}
 	.checkbox {
-		width: 2em;
-		height: 2em;
+		width: 1.25rem;
+		height: 1.25rem;
 		border: 1px solid ${colors.GREY_DS.G2};
 		background-color: ${colors.WHITE};
 		flex-shrink: 0;
-		margin: 0 1em 0 0;
+		margin: 0 0.625rem 0 0;
 		cursor: pointer;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border-radius: 0.2em;
+		border-radius: 0.125rem;
 
 		svg {
-			width: 1.4em;
-			height: 1.4em;
+			width: 0.875rem;
+			height: 0.875rem;
 			fill: none;
 		}
 

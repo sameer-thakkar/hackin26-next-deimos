@@ -17,16 +17,16 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	display: grid;
 	grid-template-areas: 'scratch scratch' 'price saved';
 	justify-content: left;
-	grid-row-gap: 0.4rem;
-	grid-column-gap: 0.4rem;
+	grid-row-gap: 0.25rem;
+	grid-column-gap: 0.25rem;
 	align-items: center;
 	text-transform: uppercase;
-	margin-right: 1rem;
+	margin-right: 0.625rem;
 
 	.tour-price {
 		grid-area: price;
 		color: ${colors.GREY['66']};
-		margin-right: 0.2rem;
+		margin-right: 0.125rem;
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
 				? getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)
@@ -52,10 +52,10 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 `;
 
 export const SavedTag = styled.div`
-	padding: 0.2rem 0.4rem 0.3rem 0.4rem;
+	padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
 	color: ${colors.WHITE};
-	border-radius: 0.4rem;
-	letter-spacing: 0.02rem;
+	border-radius: 0.25rem;
+	letter-spacing: 0.0125rem;
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	background-color: ${colors.GREEN_3};
 	text-transform: none;
@@ -64,10 +64,10 @@ export const SavedTag = styled.div`
 `;
 
 const StyledUnavailableTag = styled.div`
-	padding: 0.4em 0.8em;
-	margin-top: -0.3rem;
+	padding: 0.25rem 0.5rem;
+	margin-top: -0.1875rem;
 	display: inline-block;
-	border-radius: 0.2em;
+	border-radius: 0.125rem;
 	text-transform: uppercase;
 	background: ${colors.GREY.G7};
 	color: ${colors.GREY['66']};

@@ -19,7 +19,7 @@ const AccordionWrapper = styled.section<{
 	isHeadoutMembership?: boolean;
 }>`
 	${({ addHeaderPadding }) =>
-		addHeaderPadding ? `padding-bottom: 2.8rem;` : ``}
+		addHeaderPadding ? `padding-bottom: 1.75rem;` : ``}
 	${({ isDisabled }) => (isDisabled ? `pointer-events:none;` : ``)}
 	${({ isWholeAccordionClickable }) =>
 		isWholeAccordionClickable && `cursor: pointer`};
@@ -44,7 +44,7 @@ const AccordionWrapper = styled.section<{
 		}
 	}};
 
-	${({ isHeadoutMembership }) => isHeadoutMembership && `padding: 0 1.6rem;`}
+	${({ isHeadoutMembership }) => isHeadoutMembership && `padding: 0 1rem;`}
 	${({ isHeadoutMembership, isOpen }) =>
 		isHeadoutMembership &&
 		isOpen &&
@@ -69,11 +69,11 @@ const HeaderWrapper = styled.div<{
 }>`
 	display: grid;
 	grid-template-columns: 1fr auto;
-	grid-column-gap: 1rem;
+	grid-column-gap: 0.625rem;
 	cursor: pointer;
 	${({ isBroadway, isDesktop }) => {
 		let style = '';
-		style += isBroadway && !isDesktop ? 'padding:0 2.4rem;' : '';
+		style += isBroadway && !isDesktop ? 'padding:0 1.5rem;' : '';
 		return style;
 	}}
 	${({ isHeadoutMembership }) =>

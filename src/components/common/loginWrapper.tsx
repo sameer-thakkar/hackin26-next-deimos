@@ -18,34 +18,34 @@ const LoginButtonContainer = styled.div`
 	flex-direction: column;
 
 	.or-guest {
-		padding: 2rem 0 0 1rem;
+		padding: 1.25rem 0 0 0.625rem;
 	}
 
 	.login-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1.5rem 1rem;
+		padding: 0.9375rem 0.625rem;
 		cursor: pointer;
 		border-radius: 2px;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 
 		&:last-child {
 			margin-bottom: 0;
 		}
 
 		svg {
-			width: 2rem;
-			height: 2rem;
+			width: 1.25rem;
+			height: 1.25rem;
 			margin-right: 0;
 		}
 
 		span {
-			margin-left: 0.2rem;
+			margin-left: 0.125rem;
 			font-weight: 300;
 		}
 
-		&.email-login-button {
+		&NaNremail-login-button {
 			background: ${colors.WHITE};
 			border: 1.5px solid ${colors.GREY.EB};
 		}

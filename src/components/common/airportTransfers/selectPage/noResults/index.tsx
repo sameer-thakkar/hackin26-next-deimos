@@ -40,9 +40,9 @@ const EmptyStateContainer = styled.div`
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 2.4rem;
+	gap: 1.5rem;
 
-	margin-top: 10rem;
+	margin-top: 6.25rem;
 
 	@media (max-width: 768px) {
 		margin-top: 0;
@@ -52,14 +52,14 @@ const EmptyStateContainer = styled.div`
 const EmptyStateText = styled.div`
 	text-align: center;
 
-	max-width: 28rem;
+	max-width: 17.5rem;
 
 	.title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
 
 	.description {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		color: ${COLORS.GRAY.G4};
 

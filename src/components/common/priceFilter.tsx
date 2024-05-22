@@ -16,12 +16,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Styled Components */
 const InputPriceSection = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
-	width: 13.3em;
+	width: 8.3125rem;
 	display: flex;
 	flex-direction: column;
-	padding: 1.2em 0.8em;
-	height: 6.2em;
-	border-radius: 0.4em;
+	padding: 0.75rem 0.5rem;
+	height: 3.875rem;
+	border-radius: 0.25rem;
 	cursor: default;
 	.heading {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
@@ -33,15 +33,15 @@ const InputPriceSection = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		width: calc(50vw - 3.2rem);
+		width: calc(50vw - 2rem);
 	}
 `;
 
 const PriceDisplaySection = styled.div`
 	display: flex;
 	justify-content: space-between;
-	margin-top: 3em;
-	margin-bottom: 1.2em;
+	margin-top: 1.875rem;
+	margin-bottom: 0.75rem;
 
 	@media (max-width: 768px) {
 		margin-top: 0;

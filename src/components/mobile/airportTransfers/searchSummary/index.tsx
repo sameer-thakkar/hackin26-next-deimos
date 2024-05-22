@@ -100,19 +100,19 @@ const SearchSummaryContainer = styled.div`
 	display: grid;
 	grid-template-columns: min-content minmax(0px, 1fr) max-content;
 	align-items: center;
-	row-gap: 1.6rem;
-	column-gap: 0.8rem;
-	padding: 2.4rem;
+	row-gap: 1rem;
+	column-gap: 0.5rem;
+	padding: 1.5rem;
 	background-color: ${COLORS.GRAY.G8};
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-	font-size: 1.4rem;
+	font-size: 0.875rem;
 	color: ${COLORS.GRAY.G3};
 
 	.edit {
 		display: flex;
 		align-items: center;
-		gap: 0.4rem;
+		gap: 0.25rem;
 		grid-row: span 4;
 
 		align-self: start;
@@ -121,8 +121,8 @@ const SearchSummaryContainer = styled.div`
 		color: ${COLORS.BRAND_COLORS.PURPS};
 
 		svg {
-			width: 1.2rem;
-			height: 1.2rem;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 
 		svg path {
@@ -133,10 +133,10 @@ const SearchSummaryContainer = styled.div`
 	.flex-container {
 		display: flex;
 		align-items: center;
-		gap: 0.8rem;
+		gap: 0.5rem;
 
 		span {
-			max-width: 12rem;
+			max-width: 7.5rem;
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -144,8 +144,8 @@ const SearchSummaryContainer = styled.div`
 	}
 
 	svg {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 	svg path {
 		stroke: ${COLORS.GRAY.G3};

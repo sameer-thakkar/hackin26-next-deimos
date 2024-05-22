@@ -20,18 +20,18 @@ import LSpan from '../common/localizedTags/localizedSpan';
 
 const Boosters = styled.div`
 	display: grid;
-	row-gap: 0.8rem;
+	row-gap: 0.5rem;
 `;
 
 const Booster = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
-	grid-column-gap: 0.6rem;
+	grid-column-gap: 0.375rem;
 	justify-content: left;
 	align-items: start;
 	svg {
-		height: 1.6rem;
-		width: 1.6rem;
+		height: 1rem;
+		width: 1rem;
 	}
 `;
 

@@ -31,7 +31,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const FilterWrapper = styled.div`
-	height: calc(100vh - 12.1em);
+	height: calc(100vh - 7.5625rem);
 
 	h3.section-name {
 		color: ${colors.GREY['44']};
@@ -52,7 +52,7 @@ const FilterApplyWrapper = styled.div<{
 	bottom: 65px;
 	border-top: 1px solid ${colors.GREY_DS.G6};
 	display: flex;
-	padding: 1.4rem 2.4rem;
+	padding: 0.875rem 1.5rem;
 	background: ${colors.WHITE};
 	z-index: 9999999999999;
 
@@ -61,17 +61,17 @@ const FilterApplyWrapper = styled.div<{
 		justify-content: center;
 		align-items: center;
 		background-color: ${colors.PURPS};
-		border-radius: 0.8rem;
-		height: 4.4rem;
-		width: calc(50vw - 2.4em);
+		border-radius: 0.5rem;
+		height: 2.75rem;
+		width: calc(50vw - 1.5rem);
 
 		&.with-filters {
-			width: calc(50vw - 2.4em);
+			width: calc(50vw - 1.5rem);
 		}
 
 		.text {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-			margin-top: -0.2rem;
+			margin-top: -0.125rem;
 			color: ${colors.WHITE};
 		}
 	}
@@ -82,15 +82,15 @@ const FilterApplyWrapper = styled.div<{
 		align-items: center;
 		background: ${({ filters }) =>
 			filters?.length ? colors.GREY_DS.G7 : colors.GREY_DS.G5};
-		border-radius: 0.8rem;
+		border-radius: 0.5rem;
 		text-align: center;
-		height: 4.4rem;
-		width: calc(50vw - 2.4em);
+		height: 2.75rem;
+		width: calc(50vw - 1.5rem);
 		margin-right: 16px;
 
 		.text {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-			margin-top: -0.2rem;
+			margin-top: -0.125rem;
 			color: ${({ filters }) =>
 				filters?.length ? colors.GREY_DS.G2 : colors.WHITE};
 		}

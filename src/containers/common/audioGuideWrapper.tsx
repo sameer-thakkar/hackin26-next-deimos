@@ -9,28 +9,28 @@ import { audioGuideStepType } from 'Utils/audio-guide';
 import { strings } from 'Constants/strings';
 
 const AudioGuideContainer = styled.div`
-	margin: 0 15.8rem;
+	margin: 0 9.875rem;
 
 	@media only screen and (max-width: 680px) {
-		margin: 0 2.4rem;
+		margin: 0 1.5rem;
 	}
 `;
 
 const AudioGuideStepContainer = styled.div`
 	margin: 0 auto;
-	max-width: 63.6rem;
-	margin-top: 6rem;
+	max-width: 39.75rem;
+	margin-top: 3.75rem;
 
 	.custom-right-padding {
-		padding-right: 10.4rem;
+		padding-right: 6.5rem;
 
 		img {
-			margin-left: 3.6rem;
+			margin-left: 2.25rem;
 		}
 	}
 
 	@media only screen and (max-width: 680px) {
-		margin: 4rem 0 0 0;
+		margin: 2.5rem 0 0 0;
 
 		.reverse-step2 {
 			flex-direction: column-reverse;
@@ -45,7 +45,7 @@ const AudioGuideStepContainer = styled.div`
 			}
 		}
 
-		.remove-bottom-padding {
+		NaNremove-bottom-padding {
 			padding-bottom: 0;
 		}
 	}

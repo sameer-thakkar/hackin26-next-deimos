@@ -21,32 +21,32 @@ const Wrapper = styled.div`
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 7.2rem;
+	height: 4.5rem;
 	z-index: 97;
 	background: ${colors.WHITE};
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 1.2rem 2.4rem;
+	padding: 0.75rem 1.5rem;
 `;
 
 const PricingPlaceholder = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.4rem;
+	gap: 0.25rem;
 
 	.from-text {
-		width: 9rem;
-		height: 1.6rem;
-		border-radius: 0.4rem;
+		width: 5.625rem;
+		height: 1rem;
+		border-radius: 0.25rem;
 		background: ${colors.SKELETON_GREY};
 		${SkeletonShineAnimation}
 	}
 
 	.final-price {
-		width: 13.8rem;
-		height: 2.4rem;
-		border-radius: 0.4rem;
+		width: 8.625rem;
+		height: 1.5rem;
+		border-radius: 0.25rem;
 		background: ${colors.SKELETON_GREY};
 		${SkeletonShineAnimation}
 	}
@@ -54,8 +54,8 @@ const PricingPlaceholder = styled.div`
 
 const CTAPlaceholder = styled.div`
 	height: 100%;
-	width: 15.8rem;
-	border-radius: 0.8rem;
+	width: 9.875rem;
+	border-radius: 0.5rem;
 	background: ${colors.SKELETON_GREY};
 	${SkeletonShineAnimation}
 `;

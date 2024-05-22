@@ -31,15 +31,15 @@ const EmailLoginBoxWrapper = styled.div`
 	}
 
 	.input-field-validated-wrapper {
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 
 		input {
 			outline: 0;
 			width: 100%;
-			padding: 1.6rem 1.4rem;
-			height: 4.8rem;
+			padding: 1rem 0.875rem;
+			height: 3rem;
 			border: 1px solid ${colors.GREY_DS.G6};
-			border-radius: 0.4rem;
+			border-radius: 0.25rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 			&::placeholder {
@@ -54,7 +54,7 @@ const EmailLoginBoxWrapper = styled.div`
 
 	p.notranslate {
 		color: ${colors.GREY_DS.G3};
-		margin-top: 0.8rem;
+		margin-top: 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 
@@ -62,9 +62,9 @@ const EmailLoginBoxWrapper = styled.div`
 		width: 100%;
 		text-align: center;
 		background: ${colors.PURPS};
-		margin-top: 1.6rem;
-		padding: 1.1rem 0 1.3rem;
-		border-radius: 0.8rem;
+		margin-top: 1rem;
+		padding: 0.6875rem 0 0.8125rem;
+		border-radius: 0.5rem;
 
 		span {
 			color: ${colors.WHITE};

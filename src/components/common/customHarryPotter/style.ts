@@ -6,14 +6,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const ShowTimingsContainer = styled.div`
-	padding: 1.6rem 2rem;
-	border-radius: 1.2rem;
+	padding: 1rem 1.25rem;
+	border-radius: 0.75rem;
 	border: 1px solid ${colors.GREY.E2};
 
 	@media (max-width: 768px) {
 		margin: auto;
-		width: calc(100vw - 4.8rem);
-		padding: 1.2rem;
+		width: calc(100vw - 3rem);
+		padding: 0.75rem;
 	} ;
 `;
 
@@ -28,11 +28,11 @@ export const ShowTimingsTitle = styled.div`
 
 export const ShowTimingContainer = styled.div`
 	display: flex;
-	margin-top: 1rem;
+	margin-top: 0.625rem;
 
 	@media (max-width: 768px) {
 		flex-direction: column;
-		margin-top: 1.2rem;
+		margin-top: 0.75rem;
 	} ;
 `;
 
@@ -42,7 +42,7 @@ export const ShowPartContainer = styled.div`
 	}
 
 	.durationContainer {
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		display: flex;
 		align-items: center;
 	}
@@ -53,12 +53,12 @@ export const ShowPartContainer = styled.div`
 
 	.duration {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		margin-left: 0.8rem;
+		margin-left: 0.5rem;
 	}
 `;
 
 export const ShowPartDetails = styled.div`
-	margin: 2rem 0 0 0.8rem;
+	margin: 1.25rem 0 0 0.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	display: flex;
 	flex-direction: column;
@@ -88,12 +88,12 @@ export const StyledContainerItem = styled.div`
 
 export const Separator = styled.div`
 	border-right: 1px solid ${colors.GREY.E2};
-	margin: 0 4rem;
+	margin: 0 2.5rem;
 
 	@media (max-width: 768px) {
 		border-right: 0;
 		border-bottom: 1px solid ${colors.GREY.E2};
-		margin: 1.6rem 0;
+		margin: 1rem 0;
 	} ;
 `;
 

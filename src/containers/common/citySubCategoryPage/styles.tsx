@@ -16,7 +16,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: 1.6rem 0 1.8rem;
+	padding: 1rem 0 1.125rem;
 	width: 100%;
 
 	.page-header-wrapper,
@@ -33,15 +33,15 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${Colors.GREY['44']};
 		margin: ${({ $isTicketCategory }) =>
-			$isTicketCategory ? '0 0 0.4rem 2.4rem' : '0 0 2.2rem 2.4rem'};
+			$isTicketCategory ? '0 0 0.25rem 1.5rem' : '0 0 1.375rem 1.5rem'};
 	}
 
 	.category-link-tag {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.4rem;
-		margin: 0.2rem 0 0.4rem 2.4rem;
+		gap: 0.25rem;
+		margin: 0.125rem 0 0.25rem 1.5rem;
 
 		&-text {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
@@ -51,53 +51,55 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 	}
 
 	.popular-collections-section {
-		margin: 3.2rem 0 4.8rem 2.4rem;
+		margin: 2rem 0 3rem 1.5rem;
 	}
 
 	@media only screen and (max-width: 767px), print {
 		${MobileSubCategoryCarouselContainer} {
-			padding-left: 2.4rem;
+			padding-left: 1.5rem;
 		}
 
 		.top-experiences {
 			&-wrapper {
 				margin: ${({ $isPopularCollectionsHidden }) =>
-					$isPopularCollectionsHidden ? '3.2rem 0 4rem' : '0 0 4rem'};
+					$isPopularCollectionsHidden
+						? '2rem 0 2.5rem'
+						: '0 0 2.5rem'};
 			}
 
 			&-heading {
-				margin-bottom: 0.8rem;
+				margin-bottom: 0.5rem;
 			}
 		}
 	}
 
 	@media only screen and (min-width: 768px), print {
-		padding: 3.2rem 0;
+		padding: 2rem 0;
 
 		.page-header-wrapper,
 		.page-content-wrapper {
-			max-width: 120em;
-			min-width: 100em;
+			max-width: 75rem;
+			min-width: 62.5rem;
 		}
 
 		.page-content-wrapper {
-			margin-top: 3rem;
+			margin-top: 1.875rem;
 			overflow-x: unset;
 		}
 
 		.page-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 			margin: ${({ $isTicketCategory }) =>
-				$isTicketCategory ? '0 0 0.6rem 0' : '0 0 0.2rem 0'};
+				$isTicketCategory ? '0 0 0.375rem 0' : '0 0 0.125rem 0'};
 		}
 
 		.popular-collections-section {
-			margin: 0 0 6.2rem;
+			margin: 0 0 3.875rem;
 		}
 
 		.top-experiences {
 			&-heading {
-				margin-bottom: 2rem;
+				margin-bottom: 1.25rem;
 			}
 		}
 	}
@@ -105,7 +107,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 
 export const StyledSubCategoryBreadcrumbContainer = styled.div`
 	width: 100%;
-	margin-bottom: 4.2rem;
+	margin-bottom: 2.625rem;
 	overflow: auto hidden;
 `;
 
@@ -115,9 +117,9 @@ export const StyledSubCategoryRatingsContainer = styled(
 	$isTicketCategory?: boolean;
 }>`
 	margin-bottom: ${({ $isTicketCategory }) =>
-		$isTicketCategory ? '2.2rem' : '0.4rem'};
+		$isTicketCategory ? '1.375rem' : '0.25rem'};
 
 	@media only screen and (min-width: 768px), print {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 `;

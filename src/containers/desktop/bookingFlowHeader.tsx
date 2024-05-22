@@ -39,23 +39,23 @@ import HeaderLoginBox from './headerLoginBox';
 
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 0.6rem;
+	margin-left: 0.375rem;
 	cursor: pointer;
-	padding: 0.9rem 1.2rem 1.1rem;
+	padding: 0.5625rem 0.75rem 0.6875rem;
 	position: relative;
 	background: ${colors.WHITE};
 	align-items: center;
 	justify-content: center;
 
 	.descriptionIcon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.elementText {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 	}
 
 	.no-margin {
@@ -64,12 +64,12 @@ const HeaderElementSection = styled.div`
 
 	&:hover {
 		background: ${colors.GREY['F8']};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 	}
 
 	.helpIcon {
-		width: 1.6rem;
-		height: 1.6rem;
+		width: 1rem;
+		height: 1rem;
 	}
 `;
 
@@ -92,7 +92,7 @@ const HeaderContainer = styled.div`
 	padding: 18px 24px;
 
 	@media (min-width: 768px) {
-		min-height: 8.4em;
+		min-height: 5.25rem;
 	}
 `;
 

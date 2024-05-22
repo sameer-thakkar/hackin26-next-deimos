@@ -30,14 +30,14 @@ const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 			overflow-x: hidden;
 			`
 			: `position: fixed;
-			z-index: 100001;
-			top: 0;
-			left: 0;
-			height: 100vh;
-			width: 100vw;
+            z-index: 100001;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100vw;
 
-			background-color: rgba(34, 34, 34, 0.455);
-			backdrop-filter: blur(.4rem);`};
+            background-color: rgba(34, 34, 34, 0.455);
+            backdrop-filter: blur(0.25rem);`};
 `;
 
 const ContentContainerWrapper = styled.div<{
@@ -49,17 +49,17 @@ const ContentContainerWrapper = styled.div<{
 	${({ $isPage, $isOpen }) =>
 		!$isPage &&
 		`position: fixed;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		height: calc(100vh - 12rem);
-		width: 588px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: calc(100vh - 7.5rem);
+        width: 588px;
 
-		@media (max-width: 768px) {
-			top: 0;
-			bottom: 0;
-			transform: translateX(-50%);
-			height: ${$isOpen ? '100vh' : 'calc(100vh - 9.2rem)'};
+        @media (max-width: 768px) {
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: ${$isOpen ? '100vh' : 'calc(100vh - 5.75rem)'};
 			width: 100vw;
 		}
 	`};
@@ -69,14 +69,14 @@ const ContentContainer = styled.div<{ $isOpen?: boolean; $isPage?: boolean }>`
 	position: relative;
 	border-radius: ${({ $isOpen, $isPage }) =>
 		$isOpen || $isPage ? 0 : 1.2}rem;
-	height: ${({ $isPage }) => ($isPage ? 'auto' : 'calc(100vh - 12rem)')};
+	height: ${({ $isPage }) => ($isPage ? 'auto' : 'calc(100vh - 7.5rem)')};
 	background-color: #111111;
 
 	display: flex;
 	align-items: center;
 	flex-direction: column;
 
-	padding: 2.4rem;
+	padding: 1.5rem;
 	color: ${colors.GREY_DS.G8};
 	overflow-y: scroll;
 	overflow-x: hidden;
@@ -86,19 +86,19 @@ const ContentContainer = styled.div<{ $isOpen?: boolean; $isPage?: boolean }>`
 	}
 
 	.content--size {
-		width: 39rem;
+		width: 24.375rem;
 		z-index: 1;
 	}
 
 	@media (max-width: 768px) {
 		border-radius: 0;
 		height: ${({ $isOpen, $isPage }) =>
-			$isPage ? '' : $isOpen ? '100vh' : 'calc(100vh - 9.2rem)'};
+			$isPage ? '' : $isOpen ? '100vh' : 'calc(100vh - 5.75rem)'};
 		width: ${({ $isPage }) => !$isPage && '100vw'};
 		overflow-x: hidden;
 
 		.content--size {
-			width: 32.7rem;
+			width: 20.4375rem;
 		}
 	}
 `;
@@ -116,14 +116,14 @@ const Gradient = styled.div`
 
 const CloseButton = styled.div`
 	position: absolute;
-	top: 2rem;
-	right: 2rem;
-	width: 2.8rem;
-	height: 2.8rem;
+	top: 1.25rem;
+	right: 1.25rem;
+	width: 1.75rem;
+	height: 1.75rem;
 	z-index: 1;
-	padding: 0.6rem;
+	padding: 0.375rem;
 	background-color: rgba(34, 34, 34, 0.8);
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	cursor: pointer;
 
 	svg {
@@ -138,39 +138,39 @@ const Header = styled.div`
 	align-items: center;
 	flex-direction: column;
 
-	margin: 2.4rem 0 7.2rem;
+	margin: 1.5rem 0 4.5rem;
 
 	h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		color: ${colors.GREY_DS.G8};
 		text-align: center;
-		max-width: 29.3rem;
+		max-width: 18.3125rem;
 	}
 
 	@media (max-width: 768px) {
 		h4 {
-			max-width: 23.3rem;
+			max-width: 14.5625rem;
 		}
 	}
 `;
 
 const LogoContainer = styled.div`
-	width: 12.8rem;
-	margin-bottom: 2rem;
+	width: 8rem;
+	margin-bottom: 1.25rem;
 
 	@media (max-width: 768px) {
-		width: 11.2rem;
+		width: 7rem;
 	}
 `;
 
 const Feature = styled.div`
 	display: flex;
-	margin-bottom: 2.4rem;
+	margin-bottom: 1.5rem;
 
 	.feature_image {
-		height: 4.8rem;
-		width: 4.8rem;
-		margin-right: 2.4rem;
+		height: 3rem;
+		width: 3rem;
+		margin-right: 1.5rem;
 	}
 
 	.feature_text {
@@ -179,7 +179,7 @@ const Feature = styled.div`
 		h3 {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 			color: ${colors.GREY_DS.G8};
-			margin-bottom: 0.8rem;
+			margin-bottom: 0.5rem;
 		}
 
 		p {
@@ -190,123 +190,123 @@ const Feature = styled.div`
 
 	@media (max-width: 768px) {
 		.feature_image {
-			margin-right: 1.6rem;
+			margin-right: 1rem;
 		}
 	}
 `;
 
 const TrustGenBox = styled.div`
-	margin-top: 1.6rem;
+	margin-top: 1rem;
 	background-color: black;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	border: 1px solid rgba(19, 189, 104, 0.4);
-	box-shadow: 0px 0.8rem 15px rgba(21, 214, 118, 0.3);
-	min-width: 39rem;
+	box-shadow: 0px 0.5rem 15px rgba(21, 214, 118, 0.3);
+	min-width: 24.375rem;
 
 	display: flex;
 	flex-direction: column;
 	align-content: center;
 
 	@media (max-width: 768px) {
-		min-width: 32.7rem;
+		min-width: 20.4375rem;
 	}
 `;
 
 const TrustGenBoxTextContainer = styled.div`
-	padding: 2.4rem 2.4rem 20px;
-	width: 39rem;
+	padding: 1.5rem 1.5rem 20px;
+	width: 24.375rem;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 		color: ${colors.GREY_DS.G8};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
 		color: #13BD68;
-		text-shadow: 0px 0.8rem 15px rgba(21, 214, 117, 0.364);
+		text-shadow: 0px 0.5rem 15px rgba(21, 214, 117, 0.364);
 	}
 
 	@media (max-width: 768px) {
-		width: 32.7rem;
+		width: 20.4375rem;
 	}
 `;
 
 const TrustGenBoxImageContainer = styled.div`
-	height: 6.4rem;
-	width: 39rem;
+	height: 4rem;
+	width: 24.375rem;
 	overflow: hidden;
 	position: relative;
 
 	@media (max-width: 768px) {
-		width: 32.7rem;
+		width: 20.4375rem;
 	}
 `;
 
 const TrustGenBoxImageList = styled.div`
 	display: flex;
-	gap: 0.8rem;
+	gap: 0.5rem;
 	position: absolute;
 	width: ${32 * 11 + 8 * 10}px;
 	left: 50%;
 	transform: translateX(-50%);
 
 	img {
-		height: 3.2rem;
-		width: 3.2rem;
+		height: 2rem;
+		width: 2rem;
 		border-radius: 50%;
 	}
 `;
 
 const ImageCarousel = styled.div`
-	margin-top: 6.4rem;
+	margin-top: 4rem;
 	display: flex;
 	flex-direction: row;
 	align-items: center;
 	justify-content: space-evenly;
-	gap: 0.8rem;
+	gap: 0.5rem;
 
 	img {
 		border-radius: 4px;
 
 		&:nth-child(1),
 		&:nth-child(5) {
-			min-height: 12rem;
-			min-width: 9rem;
+			min-height: 7.5rem;
+			min-width: 5.625rem;
 		}
 
 		&:nth-child(2),
 		&:nth-child(4) {
-			min-height: 12.6rem;
-			min-width: 11rem;
+			min-height: 7.875rem;
+			min-width: 6.875rem;
 		}
 
 		&:nth-child(3) {
-			min-height: 18.667rem;
-			min-width: 14rem;
+			min-height: 11.6669rem;
+			min-width: 8.75rem;
 		}
 	}
 
 	@media (max-width: 768px) {
-		gap: 0.4rem;
+		gap: 0.25rem;
 
 		img {
 			&:nth-child(1),
 			&:nth-child(5) {
-				min-height: 10.667rem;
-				min-width: 8rem;
+				min-height: 6.6669rem;
+				min-width: 5rem;
 			}
 
 			&:nth-child(2),
 			&:nth-child(4) {
-				min-height: 13.333rem;
-				min-width: 10rem;
+				min-height: 8.3331rem;
+				min-width: 6.25rem;
 			}
 
 			&:nth-child(3) {
-				min-height: 16rem;
-				min-width: 12rem;
+				min-height: 10rem;
+				min-width: 7.5rem;
 			}
 		}
 	}
@@ -316,14 +316,14 @@ const FAQContainer = styled.div<{
 	$isPage?: boolean;
 	$giveBottomMargin?: boolean;
 }>`
-	margin-top: 7.2rem;
+	margin-top: 4.5rem;
 	margin-bottom: ${({ $giveBottomMargin }) =>
 		$giveBottomMargin ? 10.4 : 5}rem;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 		color: ${colors.GREY_DS.G8};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 	}
 
 	details {
@@ -331,7 +331,7 @@ const FAQContainer = styled.div<{
 		border-bottom: 1px solid ${colors.GREY_DS.G2};
 
 		.heading {
-			padding: 1.2rem 0;
+			padding: 0.75rem 0;
 			&-text {
 				max-width: none;
 			}
@@ -360,7 +360,7 @@ const FAQContainer = styled.div<{
 		}
 
 		.content-body {
-			padding: 0 0 2rem;
+			padding: 0 0 1.25rem;
 		}
 
 		.faq_answer {
@@ -373,7 +373,7 @@ const FAQContainer = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		margin-bottom: 10.4rem;
+		margin-bottom: 6.5rem;
 	}
 `;
 
@@ -384,7 +384,7 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 	transform: translateX(-50%);
 	z-index: 1;
 
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 	width: 588px;
 	background: #111111;
 	display: flex;
@@ -392,7 +392,7 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 	align-items: center;
 
 	p {
-		margin: 1.6rem 0 0.8rem;
+		margin: 1rem 0 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)}
 		color: ${colors.GREY_DS.G8};
 
@@ -404,13 +404,13 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 
 	button {
 		background-color: ${colors.BRAND_COLORS.PURPS};
-		border-radius: 0.8rem;
-		padding: 1.1rem 2rem 1.3rem;
+		border-radius: 0.5rem;
+		padding: 0.6875rem 1.25rem 0.8125rem;
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
 		color: ${colors.GREY_DS.G8};
 		border: none;
-		margin-bottom: 1.6rem;
-		width: 39rem;
+		margin-bottom: 1rem;
+		width: 24.375rem;
 
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
@@ -426,7 +426,7 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 		width: 100vw;
 
 		button {
-			width: 32.7rem;
+			width: 20.4375rem;
 		}
 	}
 `;

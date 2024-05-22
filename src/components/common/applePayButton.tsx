@@ -5,7 +5,7 @@ import { APPLE_PAY } from 'Constants/constants';
 
 const Button = styled.button`
 	width: 100%;
-	height: 4.2rem;
+	height: 2.625rem;
 `;
 
 // @ts-expect-error TS(7031): Binding element 'onClick' implicitly has an 'any' ... Remove this comment to see the full error message

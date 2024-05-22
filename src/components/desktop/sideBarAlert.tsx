@@ -19,9 +19,9 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const Wrapper = styled.div`
-	border-radius: 1.6rem;
+	border-radius: 1rem;
 	border: 1px solid ${colors.GREY_DS.G6};
-	padding: 2.4em 2em 2em;
+	padding: 1.5rem 1.25rem 1.25rem;
 	background: ${colors.WHITE};
 `;
 
@@ -41,14 +41,14 @@ const AlertTextContainer = styled.div`
 `;
 
 const LeftContainer = styled.div`
-	.email-svg {
-		width: 5.2rem;
-		height: 5.2rem;
+	NaNremail-svg {
+		width: 3.25rem;
+		height: 3.25rem;
 	}
 `;
 
 const RightContainer = styled.div`
-	margin-left: 1rem;
+	margin-left: 0.625rem;
 `;
 
 const InfoHeader = styled.div`
@@ -59,27 +59,27 @@ const InfoHeader = styled.div`
 `;
 
 const InfoContent = styled.div`
-	margin-top: 0.8rem;
+	margin-top: 0.5rem;
 
 	span {
-		font-size: 1.4rem !important;
-		line-height: 2rem !important;
+		font-size: 0.875rem !important;
+		line-height: 1.25rem !important;
 		color: ${colors.GREY_DS.G3};
 	}
 `;
 
 const EmailContainer = styled.div`
 	text-align: center;
-	margin-top: 2rem;
+	margin-top: 1.25rem;
 	color: ${colors.WHITE};
 
 	input {
-		height: 4.4rem;
+		height: 2.75rem;
 		color: ${colors.CHARCOAL};
 		width: 100%;
-		padding: 1.2rem;
+		padding: 0.75rem;
 		border: solid 1px ${colors.GREY_DS.G6};
-		border-radius: 0.4rem;
+		border-radius: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 		&:focus {
@@ -91,16 +91,16 @@ const EmailContainer = styled.div`
 
 	@keyframes shake {
 		12.5% {
-			transform: translate(2em, 0);
+			transform: translate(1.25rem, 0);
 		}
 		37.5% {
-			transform: translate(-2em, 0);
+			transform: translate(-1.25rem, 0);
 		}
 		62.5% {
-			transform: translate(2em, 0);
+			transform: translate(1.25rem, 0);
 		}
 		87.5% {
-			transform: translate(-2em, 0);
+			transform: translate(-1.25rem, 0);
 		}
 		100% {
 			transform: translate(0, 0);
@@ -109,13 +109,13 @@ const EmailContainer = styled.div`
 `;
 
 const AlertButton = styled.div`
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	text-align: center;
-	margin-top: 1.2rem;
+	margin-top: 0.75rem;
 	color: ${colors.WHITE};
 	pointer-events: all;
 	cursor: pointer;
-	padding: 1.1rem 0 1.3rem;
+	padding: 0.6875rem 0 0.8125rem;
 	background: ${colors.PURPS};
 
 	.alert-button-text {
@@ -139,9 +139,9 @@ const SuccessContainer = styled.div`
 
 	.success-svg {
 		> svg {
-			height: 10rem;
-			width: 10rem;
-			margin: 0.4rem auto 2.8rem;
+			height: 6.25rem;
+			width: 6.25rem;
+			margin: 0.25rem auto 1.75rem;
 		}
 	}
 
@@ -152,7 +152,7 @@ const SuccessContainer = styled.div`
 
 	.success-text {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin: 0.4rem auto;
+		margin: 0.25rem auto;
 		color: ${colors.GREY_DS.G3};
 	}
 `;

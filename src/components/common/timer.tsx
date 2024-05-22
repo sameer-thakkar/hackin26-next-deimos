@@ -33,7 +33,7 @@ export const TimerWrapper = styled.div<CommonStyleProps>`
 	${({ isDesktop, isModal }) =>
 		isModal && isDesktop
 			? `justify-content:space-between;`
-			: `justify-content:center; align-items:center; gap: 0.4rem`}
+			: `justify-content:center; align-items:center; gap: 0.25rem`}
 `;
 
 const TextWrapper = styled.div<CommonStyleProps>`

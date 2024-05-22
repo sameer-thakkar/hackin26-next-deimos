@@ -18,14 +18,14 @@ export const SkeletonLoaderWrapper = styled.div<SkeletonLoaderType>`
 	width: ${({ width }) => width};
 	height: ${({ height }) => height};
 	margin: ${({ margin }) => margin};
-	border-radius: 0.4rem;
+	border-radius: 0.25rem;
 	position: relative;
 	overflow: hidden;
 
 	.shimmer-wrapper {
 		position: absolute;
-		width: 10.19rem;
-		height: 54.46rem;
+		width: 6.3687rem;
+		height: 34.0375rem;
 		left: 34.58px;
 		top: -21px;
 		background: linear-gradient(

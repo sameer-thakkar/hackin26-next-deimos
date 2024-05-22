@@ -12,7 +12,7 @@ export const BaseCalendarContainer = styled(DropdownContainer)`
 	padding: 0;
 
 	width: max-content;
-	border-radius: 1.2rem;
+	border-radius: 0.75rem;
 
 	border: none;
 
@@ -24,8 +24,8 @@ export const BaseCalendarContainer = styled(DropdownContainer)`
 
 export const HeaderContainer = styled.div`
 	background-color: ${COLORS.GRAY.G8};
-	padding: 2.4rem 1.6rem 1.2rem 1.6rem;
-	border-radius: 1.2rem 1.2rem 0 0;
+	padding: 1.5rem 1rem 0.75rem 1rem;
+	border-radius: 0.75rem 0.75rem 0 0;
 
 	text-align: center;
 `;
@@ -37,7 +37,7 @@ export const MonthSwitcher = styled.div`
 
 	svg {
 		cursor: pointer;
-		height: 1.6rem;
+		height: 1rem;
 	}
 `;
 
@@ -51,22 +51,22 @@ export const MonthTitle = styled.div`
 export const WeekdaysWrapper = styled.div`
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	grid-column-gap: 1.2rem;
-	margin-top: 1.6rem;
+	grid-column-gap: 0.75rem;
+	margin-top: 1rem;
 `;
 
 export const WeekDay = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR_HEAVY)}
 	color: ${COLORS.GRAY.G4};
-	padding: 0.6rem 0.4rem;
+	padding: 0.375rem 0.25rem;
 `;
 
 export const DatesWrapper = styled.div`
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	grid-column-gap: 1.2rem;
-	grid-row-gap: 1.2rem;
-	padding: 1.6rem 1.4rem;
+	grid-column-gap: 0.75rem;
+	grid-row-gap: 0.75rem;
+	padding: 1rem 0.875rem;
 `;
 
 export const Day = styled.div<{
@@ -76,11 +76,11 @@ export const Day = styled.div<{
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)}
 	color: ${COLORS.GRAY.G3};
-	padding: 0.6rem 0.4rem;
+	padding: 0.375rem 0.25rem;
 	text-align: center;
 	cursor: ${({ $isBeforeToday }) => ($isBeforeToday ? 'default' : 'pointer')};
 	&:hover {
-		border-radius: 0.6rem;
+		border-radius: 0.375rem;
 		background-color: ${COLORS.GRAY.G7};
 	}
 
@@ -102,18 +102,18 @@ export const Day = styled.div<{
         position: absolute;
         border-radius: 100%;
         background-color: ${COLORS.BRAND_COLORS.PURPS};
-        width: 0.4rem;
-        height: 0.4rem;
+        width: 0.25rem;
+        height: 0.25rem;
         top: 80%;
         left: 45%;
     }
-	`}
+    `}
 
 ${({ $isSelected }) =>
 		$isSelected &&
 		`
-		border-radius: 0.6rem;
-		color: ${COLORS.BRAND_COLORS.PURPS};	
+        border-radius: 0.375rem;
+        color: ${COLORS.BRAND_COLORS.PURPS};	
 		background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
 	 `}
 `;

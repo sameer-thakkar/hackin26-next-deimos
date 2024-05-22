@@ -10,14 +10,14 @@ export const TimePickerWrapper = styled.div`
 	display: flex;
 	justify-content: stretch;
 
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 
 	background-color: ${COLORS.GRAY.G8};
 
 	overflow: hidden;
-	max-height: 15rem;
+	max-height: 9.375rem;
 
 	::before,
 	::after {
@@ -25,7 +25,7 @@ export const TimePickerWrapper = styled.div`
 		position: absolute;
 		width: 100%;
 
-		height: 5rem;
+		height: 3.125rem;
 		width: 100%;
 
 		position: absolute;
@@ -54,7 +54,7 @@ export const TimePickerWrapper = styled.div`
 
 	svg {
 		position: absolute;
-		top: calc(50% - 1rem);
+		top: calc(50% - 0.625rem);
 		left: 0;
 	}
 
@@ -67,10 +67,10 @@ export const TimePickerWrapper = styled.div`
 	.picker-window {
 		position: absolute;
 
-		width: calc(100% - 4.8rem);
-		left: 2.4rem;
-		top: calc(50% - 2.25rem);
-		border-radius: 0.3rem;
+		width: calc(100% - 3rem);
+		left: 1.5rem;
+		top: calc(50% - 1.4063rem);
+		border-radius: 0.1875rem;
 
 		z-index: 0;
 
@@ -108,16 +108,16 @@ export const NumberList = styled.ul`
 		text-align: center;
 		font-variant-numeric: lining-nums tabular-nums;
 		font-family: 'halyard-display';
-		font-size: 3.2rem;
+		font-size: 2rem;
 		font-style: normal;
 		font-weight: 500;
-		letter-spacing: 0.06rem;
+		letter-spacing: 0.0375rem;
 
-		padding: 0 1rem;
+		padding: 0 0.625rem;
 
 		scroll-snap-align: center;
 
-		height: 4.5rem;
+		height: 2.8125rem;
 	}
 
 	.center {

@@ -62,19 +62,9 @@ const url = getZendeskChatURL();
 
 const FooterHeading = styled(LH2)`
 	position: relative;
-	margin-bottom: 1rem;
+	margin-bottom: 0.625rem;
 	text-transform: uppercase;
-	padding-bottom: 0.5rem;
-
-	&::after {
-		content: '';
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		height: 0.0625rem;
-		width: 7.5rem;
-		background: linear-gradient(90deg, #666 0%, rgba(255, 255, 255, 0));
-	}
+	padding-bottom: 0.1875rem;
 
 	&& > span {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)}
@@ -85,7 +75,7 @@ const FooterBlock = styled.div`
 	&& > a {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 		display: block;
 
 		&:hover {
@@ -94,7 +84,7 @@ const FooterBlock = styled.div`
 	}
 
 	@media (max-width: ${breakpoint}px) {
-		margin-bottom: 4.6rem;
+		margin-bottom: 2.875rem;
 	}
 `;
 
@@ -104,10 +94,10 @@ const FooterListItem = styled.li`
 	&& > a {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 		color: ${tokens.colors.GRAY.G3};
-		margin-bottom: 1.2rem;
+		margin-bottom: 0.75rem;
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.3125rem;
 	}
 
 	& path.helpIcon-path-fill {
@@ -138,28 +128,28 @@ const FooterBottom = styled.div<{
 }>`
 	display: flex;
 	width: 100%;
-	padding: 1.5rem;
+	padding: 0.9375rem;
 
 	@media (min-width: ${breakpoint}px) {
 		border-top: ${({ isDarkBg }) =>
 			isDarkBg ? 'none' : `1px solid ${tokens.colors.GRAY.G6}`};
 		grid-column: 1 / span all;
-		max-width: 124.8rem;
+		max-width: 78rem;
 		display: flex;
 		justify-content: space-between;
-		margin-top: 0em;
+		margin-top: 0rem;
 
 		.social-media-links {
 			svg {
 				margin-right: 0;
-				margin-left: 1.6rem;
+				margin-left: 1rem;
 			}
 		}
 	}
 
 	@media (max-width: ${breakpoint}px) {
 		grid-area: bottom;
-		padding: 0 2.4rem 6rem;
+		padding: 0 1.5rem 3.75rem;
 		display: flex;
 		flex-direction: column-reverse;
 	}
@@ -185,15 +175,15 @@ const FooterBottomLinks = styled.div<{
 	@media (min-width: ${breakpoint}px) {
 		display: flex;
 		grid-auto-flow: row;
-		column-gap: 1.6em;
+		column-gap: 1rem;
 		justify-content: space-between;
 		flex-direction: row-reverse;
 	}
 
 	@media (max-width: ${breakpoint}px) {
-		border-top: 0.063rem solid ${tokens.colors.GRAY.G6};
-		padding-top: 2rem;
-		margin-top: 2rem;
+		border-top: 0.0394rem solid ${tokens.colors.GRAY.G6};
+		padding-top: 1.25rem;
+		margin-top: 1.25rem;
 		display: flex;
 		flex-wrap: wrap;
 
@@ -203,8 +193,8 @@ const FooterBottomLinks = styled.div<{
 
 		a,
 		span {
-			margin-right: 1rem;
-			margin-bottom: 1rem;
+			margin-right: 0.625rem;
+			margin-bottom: 0.625rem;
 		}
 	}
 `;
@@ -229,7 +219,7 @@ const StoreLinks = styled.div`
 	display: flex;
 	padding: 8px 16px 8px 8px;
 	align-items: center;
-	gap: 1.4rem;
+	gap: 0.875rem;
 	border-radius: 12px;
 	border: 1px solid ${tokens.colors.GRAY.G6};
 	background: ${tokens.colors.GRAY.G8};
@@ -244,13 +234,13 @@ const FooterHeader = styled.div`
 	width: 100%;
 
 	@media (min-width: ${breakpoint}px) {
-		max-width: 124.8rem;
+		max-width: 78rem;
 		justify-items: flex-start;
-		padding: 6.4rem 2.4rem 4rem;
+		padding: 4rem 1.5rem 2.5rem;
 	}
 
 	@media (max-width: ${breakpoint}px) {
-		padding: 4.6rem 2.4rem;
+		padding: 2.875rem 1.5rem;
 		justify-items: flex-start;
 	}
 
@@ -264,7 +254,7 @@ const FooterContent = styled.div`
 	display: grid;
 	margin: auto;
 	grid-auto-rows: auto;
-	padding: 0rem 2.4rem;
+	padding: 0rem 1.5rem;
 	width: 100%;
 
 	a {
@@ -278,12 +268,12 @@ const FooterContent = styled.div`
 
 	@media (min-width: ${breakpoint}px) {
 		grid-template-columns: repeat(4, 1fr);
-		grid-template-rows: auto 4.4rem;
+		grid-template-rows: auto 2.75rem;
 		grid-template-areas:
 			'help-1 cities-2 company-3 partner-4'
 			'downloads-5 hide-6 hide-7 payments-8';
-		column-gap: 8rem;
-		max-width: 124.8rem;
+		column-gap: 5rem;
+		max-width: 78rem;
 		justify-items: flex-start;
 	}
 	@media (max-width: ${breakpoint}px) {
@@ -294,7 +284,7 @@ const FooterContent = styled.div`
 			'cities-2 company-3'
 			'partner-4 partner-4'
 			'payments-8 payments-8';
-		column-gap: 2.5rem;
+		column-gap: 1.5625rem;
 	}
 
 	.help-1 {
@@ -303,7 +293,7 @@ const FooterContent = styled.div`
 	.downloads-5 {
 		grid-area: downloads-5;
 		@media (min-width: ${breakpoint}px) {
-			transform: translateY(-11.4rem);
+			transform: translateY(-7.125rem);
 			width: 240px;
 		}
 		@media (max-width: ${breakpoint}px) {
@@ -323,7 +313,7 @@ const FooterContent = styled.div`
 	.payments-8 {
 		grid-area: payments-8;
 		@media (min-width: ${breakpoint}px) {
-			transform: translateY(-12rem);
+			transform: translateY(-7.5rem);
 		}
 		@media (max-width: ${breakpoint}px) {
 			transform: translateY(0rem);

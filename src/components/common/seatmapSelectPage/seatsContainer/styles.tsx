@@ -9,18 +9,18 @@ export const SelectedSeatsWrapper = styled.div<{ collapsed: boolean }>`
 	position: relative;
 	display: ${({ collapsed }) => (collapsed ? 'none' : 'flex')};
 	flex-direction: column;
-	padding: 0 2.4rem;
+	padding: 0 1.5rem;
 	background-color: ${COLORS.GRAY.G8};
 	flex-grow: 1;
 	overflow: hidden;
 	@media (max-width: 768px) {
-		height: 31.2rem;
+		height: 19.5rem;
 		flex-grow: 1;
 	}
 `;
 
 export const SelectedSeatsHeading = styled.div`
-	padding: 2.4rem 0 1.2rem;
+	padding: 1.5rem 0 0.75rem;
 	flex-shrink: 0;
 	position: sticky;
 	top: 0;
@@ -38,7 +38,7 @@ export const SelectedSeatsHeading = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 	}
 	@media (max-width: 768px) {
-		padding: 2rem 0 0;
+		padding: 1.25rem 0 0;
 	}
 `;
 
@@ -54,7 +54,7 @@ export const SeatsWrapper = styled.div`
 	.separator-gradient {
 		position: sticky;
 		top: 0;
-		height: 1.6rem;
+		height: 1rem;
 		z-index: 100000000;
 		background: -moz-linear-gradient(
 			180deg,

@@ -99,7 +99,7 @@ const StyledMobileHeader = styled.header<{
 		position: sticky;
 		top: 0;
 		width: 100%;
-		height: 5.6rem;
+		height: 3.5rem;
 		background-color: ${({ $transparentBg }) =>
 			!$transparentBg && colors.WHITE};
 		background: ${({ $transparentBg }) =>
@@ -109,7 +109,7 @@ const StyledMobileHeader = styled.header<{
 			currentPage === PAGE_TYPE.MANAGE_BOOKING
 				? `100`
 				: `100001`};
-		padding: 0 2.4em;
+		padding: 0 1.5rem;
 		border-bottom: ${({ currentPage, $transparentBg }) =>
 			currentPage === PAGE_TYPE.HOME ||
 			currentPage === PAGE_TYPE.CITY ||
@@ -132,7 +132,7 @@ const StyledMobileHeader = styled.header<{
 
 		.left,
 		.right {
-			height: 5.6rem;
+			height: 3.5rem;
 		}
 
 		.left {
@@ -144,12 +144,12 @@ const StyledMobileHeader = styled.header<{
 			.back-button {
 				display: flex;
 				height: 100%;
-				width: 4em;
+				width: 2.5rem;
 				align-items: center;
 
 				svg {
-					width: 1.6em;
-					height: 1.6em;
+					width: 1rem;
+					height: 1rem;
 					fill: ${colors.CHARCOAL};
 					margin: auto;
 				}
@@ -158,14 +158,14 @@ const StyledMobileHeader = styled.header<{
 			.logo-wrapper {
 				display: flex;
 				cursor: pointer;
-				font-size: 1em;
+				font-size: 0.625rem;
 
 				.main-logo-wrapper {
 					display: flex;
 					align-items: center;
-					height: 5.6rem;
-					width: 11.25em;
-					height: 1.8em;
+					height: 3.5rem;
+					width: 7.0313rem;
+					height: 1.125rem;
 
 					img {
 						&.whitewash {
@@ -183,41 +183,41 @@ const StyledMobileHeader = styled.header<{
 			justify-content: flex-end;
 
 			.help-icon-mobile {
-				line-height: 1em;
+				line-height: 0.625rem;
 
 				svg {
 					fill: ${colors.CHARCOAL};
-					width: 1.4em;
-					height: 3.6em;
+					width: 0.875rem;
+					height: 2.25rem;
 				}
 			}
 
 			.header-telephone,
 			.header-help {
-				height: 5.6rem;
+				height: 3.5rem;
 				display: flex;
 				align-items: center;
 
 				span {
 					font-family: ${fonts.HALYARD.TEXT};
-					font-size: 1.4em;
+					font-size: 0.875rem;
 					color: ${colors.CHARCOAL};
 					font-weight: 500;
 					line-height: 1.26;
 					letter-spacing: normal;
-					margin-right: 1.5em;
+					margin-right: 0.9375rem;
 				}
 			}
 
 			.currency-language-preference {
-				height: 5.6rem;
+				height: 3.5rem;
 				display: flex;
 				align-items: center;
-				margin-right: 1.5em;
+				margin-right: 0.9375rem;
 
 				span {
 					font-family: ${fonts.HALYARD.TEXT};
-					font-size: 1.4em;
+					font-size: 0.875rem;
 					color: ${colors.CHARCOAL};
 					font-weight: 500;
 					line-height: 1.26;
@@ -225,8 +225,8 @@ const StyledMobileHeader = styled.header<{
 				}
 
 				svg {
-					width: 1em;
-					height: 1em;
+					width: 0.625rem;
+					height: 0.625rem;
 					fill: ${colors.CHARCOAL};
 
 					&.right {
@@ -245,7 +245,7 @@ const HeaderFirstRow = styled.div`
 
 const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	display: flex;
-	margin-left: 0.8rem;
+	margin-left: 0.5rem;
 	position: relative;
 	justify-content: center;
 	align-items: center;
@@ -254,20 +254,20 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	padding: 0;
 
 	.descriptionIcon {
-		width: 1.2rem;
-		height: 1.2rem;
-		margin-top: 0.1rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-top: 0.0625rem;
 	}
 
 	.currency-local-symbol {
-		margin-right: -0.2rem;
+		margin-right: -0.125rem;
 	}
 
 	.elementText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${({ $whiteText }) =>
 			$whiteText ? colors.WHITE : colors.GREY['44']};
-		margin-left: 0.4rem;
+		margin-left: 0.25rem;
 	}
 
 	${({ $whiteText }) =>
@@ -282,8 +282,8 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	}
 
 	.helpIcon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.modal-content {
@@ -303,13 +303,13 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 	}
 
 	&.search-icon {
-		width: 3.2rem;
+		width: 2rem;
 		height: 100%;
-		margin-right: 0.4rem;
+		margin-right: 0.25rem;
 
 		svg {
-			width: 1.6rem;
-			height: 1.6rem;
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 `;

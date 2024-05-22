@@ -27,7 +27,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 
 const Wrapper = styled.div`
 	text-align: center;
-	padding: 8em 5em;
+	padding: 5rem 3.125rem;
 	p {
 		a {
 			cursor: pointer;

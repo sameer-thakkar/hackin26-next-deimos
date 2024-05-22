@@ -13,13 +13,13 @@ export const StyledRadioList = styled.ul`
 	flex: 1;
 
 	// compensate for scrollbar
-	padding-right: 2.4rem;
-	margin-right: -2.4rem;
+	padding-right: 1.5rem;
+	margin-right: -1.5rem;
 
 	display: flex;
 	flex-direction: column;
-	margin-top: 0.8rem;
-	padding-bottom: 10rem;
+	margin-top: 0.5rem;
+	padding-bottom: 6.25rem;
 
 	overflow-y: auto;
 `;
@@ -29,12 +29,12 @@ export const StyledListItem = styled.li<{
 }>`
 	display: flex;
 	align-items: center;
-	gap: 1.6rem;
-	padding: 1.6rem 0;
+	gap: 1rem;
+	padding: 1rem 0;
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
 
 	.radio {
-		width: 2rem;
+		width: 1.25rem;
 	}
 
 	> svg path {
@@ -59,7 +59,7 @@ export const StyledTextWrapper = styled.div<{
 	.subtitle {
 		display: block;
 
-		margin-top: 0.4rem;
+		margin-top: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 		color: ${COLORS.GRAY.G4A};
 	}
@@ -75,7 +75,7 @@ export const StyledLoadingContainer = styled.div`
 	height: 100%;
 
 	.core-loading-dots {
-		padding: 1rem;
+		padding: 0.625rem;
 		margin: auto;
 		justify-content: center;
 	}

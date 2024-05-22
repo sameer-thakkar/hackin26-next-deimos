@@ -32,7 +32,7 @@ const HeadingText = styled.h1`
 	font-family: ${fonts.GRAPHIK};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	color: ${colors.GREY['44']};
-	margin-bottom: 0.75em;
+	margin-bottom: 0.4688rem;
 `;
 
 const MainContainer = styled.div`
@@ -40,8 +40,8 @@ const MainContainer = styled.div`
 	flex: 1;
 	justify-content: center;
 	align-items: center;
-	max-width: 120em;
-	margin: 2.4em auto;
+	max-width: 75rem;
+	margin: 1.5rem auto;
 	flex-direction: column;
 	position: relative;
 `;
@@ -64,7 +64,7 @@ const SectionWrapper = styled.div`
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['44']};
-		margin-bottom: 0.5em;
+		margin-bottom: 0.3125rem;
 		text-align: center;
 	}
 
@@ -97,7 +97,7 @@ const ResultContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 0.25rem;
 	justify-content: center;
 	align-items: center;
 	height: 60vh;
@@ -110,8 +110,8 @@ const GenerateButton = styled.div`
 `;
 
 const ButtonWrapper = styled.div`
-	margin: 1.6em 2.4em;
-	height: 4.8em;
+	margin: 1rem 1.5rem;
+	height: 3rem;
 	background: ${colors.PURPS};
 	border-radius: 4px;
 	display: flex;
@@ -120,7 +120,7 @@ const ButtonWrapper = styled.div`
 	cursor: pointer;
 
 	&.copyText {
-		width: 16em;
+		width: 10rem;
 	}
 
 	span {
@@ -132,7 +132,7 @@ const ButtonWrapper = styled.div`
 `;
 
 const BiLinkResult = styled.div`
-	height: calc(60vh - 8em);
+	height: calc(60vh - 5rem);
 	width: 100%;
 
 	.biLinkText {
@@ -146,8 +146,8 @@ const BiLinkResult = styled.div`
 			border: 1px solid ${colors.GREY.E2};
 			width: 100%;
 			word-break: break-all !important;
-			margin: 1.6em;
-			padding: 1.6em;
+			margin: 1rem;
+			padding: 1rem;
 			word-wrap: normal !important;
 			font-size: 16px;
 			font-family: ${fonts.GRAPHIK};
@@ -178,7 +178,7 @@ const LoadingText = styled.span`
 
 const UseEditorSection = styled.div`
 	position: absolute;
-	bottom: -3em;
+	bottom: -1.875rem;
 	left: 0;
 	display: flex;
 	align-items: center;
@@ -190,8 +190,8 @@ const UseEditorSection = styled.div`
 	}
 
 	label.useEditor {
-		margin-left: 0.4em;
-		font-size: 1.3em;
+		margin-left: 0.25rem;
+		font-size: 0.8125rem;
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['44']};

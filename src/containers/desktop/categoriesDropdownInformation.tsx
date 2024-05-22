@@ -34,22 +34,22 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Styled Components */
 const CategoriesDropdownWrapper = styled.div`
 	width: 100vw;
-	height: 51.3em;
+	height: 32.0625rem;
 	border-bottom: 1px solid ${colors.GREY['E2']};
 	background-color: ${colors.WHITE};
 `;
 
 const CategoriesDropdownContainer = styled.div`
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
-	margin: 4.8em auto 4.8em auto;
+	max-width: 75rem;
+	min-width: 62.5rem;
+	margin: 3rem auto 3rem auto;
 	display: flex;
 `;
 
 const CategoryNamesContainer = styled.div`
-	width: 28em;
-	height: 43.3em;
+	width: 17.5rem;
+	height: 27.0625rem;
 	display: flex;
 	flex-direction: column;
 	overflow-y: scroll;
@@ -64,8 +64,8 @@ const CategoryNamesContainer = styled.div`
 	}
 
 	&::-webkit-scrollbar {
-		width: 0.1em;
-		height: 0.1em;
+		width: 0.0625rem;
+		height: 0.0625rem;
 	}
 
 	&::-webkit-scrollbar-thumb {
@@ -77,11 +77,11 @@ const CategoryContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 2.4em;
+	margin-bottom: 1.5rem;
 
 	&.category-link {
 		font-size: 10px;
-		line-height: 1em;
+		line-height: 0.625rem;
 
 		&:last-child {
 			margin-bottom: 0;
@@ -103,11 +103,11 @@ const CategoryContainer = styled.div`
 	}
 
 	&.subcategory-section {
-		margin-bottom: 1.6rem;
-		margin-right: 2.4em;
-		width: 28.2em;
+		margin-bottom: 1rem;
+		margin-right: 1.5rem;
+		width: 17.625rem;
 		font-size: 10px;
-		line-height: 1em;
+		line-height: 0.625rem;
 	}
 
 	.category-name {
@@ -116,9 +116,9 @@ const CategoryContainer = styled.div`
 	}
 
 	svg {
-		width: 1.6em;
-		height: 1.6em;
-		margin-right: 2.4em;
+		width: 1rem;
+		height: 1rem;
+		margin-right: 1.5rem;
 	}
 
 	.subCategory-name {
@@ -130,31 +130,31 @@ const CategoryContainer = styled.div`
 const SubCategoriesContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	height: 41.6em;
+	height: 26rem;
 	flex-wrap: wrap;
-	margin-left: 2.4em;
+	margin-left: 1.5rem;
 `;
 
 const CollectionCardWrapper = styled.div`
 	display: flex;
-	width: 28.2em;
-	height: 4.8em;
-	margin-right: 2.4em;
-	margin-bottom: 3.2em;
+	width: 17.625rem;
+	height: 3rem;
+	margin-right: 1.5rem;
+	margin-bottom: 2rem;
 
 	&.collection-card {
 		font-size: 10px;
-		line-height: 1em;
+		line-height: 0.625rem;
 	}
 
 	img {
-		border-radius: 0.4em;
+		border-radius: 0.25rem;
 		max-width: fit-content;
 	}
 `;
 
 const CollectionContentInfo = styled.div`
-	margin-left: 1.2em;
+	margin-left: 0.75rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -165,7 +165,7 @@ const CollectionContentInfo = styled.div`
 	}
 
 	.collection-price {
-		margin-top: 0.2857142857em;
+		margin-top: 0.1786rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['66']};
 	}

@@ -9,10 +9,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const SectionsTabCarouselContainer = styled.div`
 	width: 100%;
-	margin: 3.2rem auto 2.4rem;
-	padding: 1.6rem 0;
+	margin: 2rem auto 1.5rem;
+	padding: 1rem 0;
 	position: sticky;
-	top: 12.8em;
+	top: 8rem;
 	background: ${colors.WHITE};
 	z-index: 6;
 
@@ -22,37 +22,37 @@ export const SectionsTabCarouselContainer = styled.div`
 	}
 
 	.cities-card-list {
-		width: 120rem;
+		width: 75rem;
 		margin: 0 auto;
 	}
 
 	.prev-button-wrapper {
 		left: 0;
-		top: 2.2rem;
-		height: 4em;
-		width: 3.2em;
+		top: 1.375rem;
+		height: 2.5rem;
+		width: 2rem;
 		background: ${colors.WHITE};
 	}
 
 	.next-button-wrapper {
 		right: 0;
-		top: 2.2rem;
-		height: 4em;
-		width: 3.2em;
+		top: 1.375rem;
+		height: 2.5rem;
+		width: 2rem;
 		background: ${colors.WHITE};
 	}
 
 	.arrow-button {
-		width: 3.2em;
-		height: 3.2em;
+		width: 2rem;
+		height: 2rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-top: -1.6em;
+		margin-top: -1rem;
 
 		svg {
-			width: 1.2em;
-			height: 1.2em;
+			width: 0.75rem;
+			height: 0.75rem;
 		}
 	}
 
@@ -63,7 +63,7 @@ export const SectionsTabCarouselContainer = styled.div`
 `;
 
 export const SectionsListItem = styled.li`
-	margin-right: 1.2rem;
+	margin-right: 0.75rem;
 
 	&:last-child {
 		margin-right: 0;
@@ -77,8 +77,8 @@ export const SectionsCardCarousel = styled.button<{
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 1.1rem 1.5rem;
-	border-radius: 0.4em;
+	padding: 0.6875rem 0.9375rem;
+	border-radius: 0.25rem;
 	background: ${colors.WHITE};
 
 	.sub-category-name {

@@ -102,38 +102,38 @@ export const NoResultsErrorState = ({
 };
 
 const Container = styled.div`
-	margin-top: 3.2rem;
+	margin-top: 2rem;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 
-	padding-bottom: 1rem;
+	padding-bottom: 0.625rem;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-bottom: 0.6rem;
-		margin-top: 3.2rem;
+		margin-bottom: 0.375rem;
+		margin-top: 2rem;
 	}
 
 	p.subtext {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 		text-align: center;
-		margin-inline: 2rem;
+		margin-inline: 1.25rem;
 	}
 
 	img {
-		max-width: 25rem;
+		max-width: 15.625rem;
 		height: auto;
 	}
 
 	button {
 		min-width: max-content;
-		width: 21.3rem;
-		margin-top: 2rem;
+		width: 13.3125rem;
+		margin-top: 1.25rem;
 	}
 
 	@media (max-width: 768px) {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 		img {
 			order: 4;
 		}
@@ -143,7 +143,7 @@ const Container = styled.div`
 		}
 
 		button {
-			margin-bottom: 3.2rem;
+			margin-bottom: 2rem;
 		}
 	}
 `;

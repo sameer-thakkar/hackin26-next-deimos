@@ -40,7 +40,13 @@ const CoreNumberPicker = styled.div`
 		line-height: 20px;
 		margin: 0;
 		text-align: center;
-		width: 2em;
+		width: 1.875rem;
+	}
+
+	@media (max-width: 767px) {
+		.value {
+			width: 1.75rem;
+		}
 	}
 `;
 

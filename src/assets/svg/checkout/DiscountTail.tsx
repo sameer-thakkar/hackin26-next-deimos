@@ -3,7 +3,7 @@ import styled from 'styled-components';
 const SVG = styled.svg`
 	margin-top: -1px;
 	margin-right: -4px;
-	height: 2.6rem;
+	height: 1.625rem;
 ` as any;
 
 export const DiscountTail = (props: React.SVGProps<SVGSVGElement>) => (

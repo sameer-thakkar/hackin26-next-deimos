@@ -17,33 +17,33 @@ const SkeletonAnimation = keyframes`
 
 const Container = styled.div`
 	@media (max-width: 768px) {
-		margin-top: 3.2rem;
+		margin-top: 2rem;
 	}
 `;
 
 const StyledDummyResult = styled.div`
-	width: calc(100% - 3.2rem);
-	margin: 2.4rem auto;
-	height: 4.2rem;
+	width: calc(100% - 2rem);
+	margin: 1.5rem auto;
+	height: 2.625rem;
 	display: flex;
 
 	&:nth-child(2) {
-		margin-top: 1.6rem;
+		margin-top: 1rem;
 	}
 
 	.result-image {
-		margin-right: 1.2rem;
-		width: 4.2rem;
+		margin-right: 0.75rem;
+		width: 2.625rem;
 	}
 
 	.result {
-		width: calc(100% - 5.4rem);
+		width: calc(100% - 3.375rem);
 	}
 
 	.result-image,
 	.result {
-		border-radius: 0.4rem;
-		height: 4.2rem;
+		border-radius: 0.25rem;
+		height: 2.625rem;
 		background: linear-gradient(
 			90deg,
 			${colors.GREY_DS.G8},
@@ -59,7 +59,7 @@ const StyledDummyResult = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		width: calc(100% - 4.8rem);
+		width: calc(100% - 3rem);
 	}
 `;
 

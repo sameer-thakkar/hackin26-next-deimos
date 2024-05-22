@@ -26,7 +26,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
-	padding: 0.8rem;
+	padding: 0.5rem;
 	width: 100%;
 	max-width: 235px;
 	overflow: hidden;
@@ -41,7 +41,7 @@ const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	align-items: center;
 	gap: 4px;
 	white-space: nowrap;
-	min-height: 3.2rem;
+	min-height: 2rem;
 	&:hover {
 		background-color: ${colors.GREY_DS.G8};
 	}
@@ -52,7 +52,7 @@ const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 const StyledGridContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
+	gap: 1.25rem;
 `;
 const StyledGridRow = styled.div`
 	width: 100%;
@@ -73,7 +73,7 @@ const StyledHeadingContainer = styled.div`
 		position: relative;
 		display: inline-flex;
 		z-index: 1;
-		padding-right: 0.8rem;
+		padding-right: 0.5rem;
 		background-color: ${colors.WHITE};
 		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
@@ -81,7 +81,7 @@ const StyledHeadingContainer = styled.div`
 	span.horizontal-line {
 		display: inline-block;
 		position: absolute;
-		top: 1rem;
+		top: 0.625rem;
 		left: 0;
 		right: 0;
 		height: 1px;

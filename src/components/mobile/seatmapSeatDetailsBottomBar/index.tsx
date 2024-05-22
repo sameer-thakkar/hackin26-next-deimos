@@ -106,8 +106,8 @@ const SeatmapSeatDetailsBottomBar = ({
 					color='purps'
 					isLoading={isLoading}
 					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
-					height='4.4rem'
-					width='15.2rem'
+					height='2.75rem'
+					width='9.5rem'
 					onClick={() => {
 						setLoading(true);
 						onNextClick?.();

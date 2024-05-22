@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const MobileCarouselContainer = styled.div`
 	display: flex;
-	padding: 0 1.2rem;
+	padding: 0 0.75rem;
 	overflow-x: auto;
 
 	&::-webkit-scrollbar {

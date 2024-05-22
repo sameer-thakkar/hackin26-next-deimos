@@ -47,11 +47,11 @@ const AggregatedCountries = dynamic(
 );
 
 const Wrapper = styled.div`
-	margin-bottom: 2rem;
+	margin-bottom: 1.25rem;
 `;
 
 const Ratings = styled.div<{ $hideBottomBorder?: boolean }>`
-	padding: 2rem 0;
+	padding: 1.25rem 0;
 	display: flex;
 	justify-content: space-between;
 	${({ $hideBottomBorder }) =>
@@ -63,9 +63,9 @@ const Ratings = styled.div<{ $hideBottomBorder?: boolean }>`
 
 const RatingsGraph = styled.div`
 	font-weight: 400;
-	padding-left: 4em;
+	padding-left: 2.5rem;
 	flex: 1 1 auto;
-	max-width: 45.4rem;
+	max-width: 28.375rem;
 	margin-right: 2%;
 `;
 
@@ -76,24 +76,24 @@ const ReviewElementsWrapper = styled.div`
 const ShowMoreButton = styled.button`
 	display: flex;
 	align-items: center;
-	margin-top: 4rem;
-	padding: 1.1rem 4rem 1.3rem;
+	margin-top: 2.5rem;
+	padding: 0.6875rem 2.5rem 0.8125rem;
 	text-align: center;
 	cursor: pointer;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	border: 1px solid ${colors.GREY_DS.G2};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 
 	svg {
-		margin-left: 0.5rem;
-		margin-bottom: -0.1rem;
-		width: 1.2rem;
+		margin-left: 0.3125rem;
+		margin-bottom: -0.0625rem;
+		width: 0.75rem;
 	}
 `;
 
 const SortContainer = styled.div`
-	margin-top: 2.4rem;
+	margin-top: 1.5rem;
 	cursor: pointer;
 	position: relative;
 `;
@@ -108,11 +108,11 @@ const SortTitleContainer = styled.div`
 
 	.sort-option {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-		margin: 0 0.8rem;
+		margin: 0 0.5rem;
 	}
 
 	svg {
-		width: 1.2rem;
+		width: 0.75rem;
 	}
 `;
 
@@ -120,18 +120,18 @@ const SortInputContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	background: ${colors.WHITE};
-	width: 26.4rem;
+	width: 16.5rem;
 	position: absolute;
-	top: 4.4rem;
+	top: 2.75rem;
 	z-index: 100;
-	padding: 1.6rem;
+	padding: 1rem;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.8rem;
+	border-radius: 0.5rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 
 	.sortInputField {
 		width: 100%;
-		margin-bottom: 1.6rem;
+		margin-bottom: 1rem;
 		display: flex;
 
 		:last-child {
@@ -156,8 +156,8 @@ const SortInputContainer = styled.div`
 
 	.radioContainer .circle {
 		display: inline-block;
-		width: 2rem;
-		height: 2rem;
+		width: 1.25rem;
+		height: 1.25rem;
 		border-radius: 50%;
 		border: 1px solid ${colors.GREY.C4};
 		position: absolute;
@@ -175,8 +175,8 @@ const SortInputContainer = styled.div`
 
 	.radioContainer input:checked + .circle:before {
 		content: '';
-		width: 0.8rem;
-		height: 0.8rem;
+		width: 0.5rem;
+		height: 0.5rem;
 		background: ${colors.WHITE};
 		border-radius: 50%;
 		position: absolute;
