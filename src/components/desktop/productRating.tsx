@@ -123,8 +123,8 @@ const ProductRating = ({
 					{showRatings && numRatings
 						? `${numRatings} ${
 								numRatings > 1
-									? strings.RATINGS.plural
-									: strings.RATINGS.singular
+									? strings.REVIEWS.plural.toLowerCase()
+									: strings.REVIEWS.singular.toLowerCase()
 						  }`
 						: strings.CMN_NEW}
 				</LSpan>

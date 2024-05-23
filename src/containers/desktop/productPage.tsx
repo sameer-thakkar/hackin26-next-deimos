@@ -1099,9 +1099,7 @@ class ProductPageElements extends ProductPageBase {
 								>
 									<div id='reviews-section'>
 										<AccordionContentSection
-											heading={
-												strings.PPRS_RATINGS_AND_REVIEWS
-											}
+											heading={strings.REVIEWS.plural}
 											sectionLabel={
 												PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
 											}

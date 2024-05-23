@@ -58,6 +58,8 @@ const RatingsStarsAndAverage = ({
 	showRatings = true,
 }: any) => {
 	const kFormattedRatingsCount = truncateNumber(ratingsCount);
+	const reviewLabel =
+		ratingsCount > 1 ? strings.REVIEWS.plural : strings.REVIEWS.singular;
 
 	return (
 		<Wrapper>
@@ -68,10 +70,7 @@ const RatingsStarsAndAverage = ({
 
 			<Conditional if={ratingsCount && showRatings}>
 				<LSpan className='ratings-count'>
-					{kFormattedRatingsCount}{' '}
-					{ratingsCount > 1
-						? strings.RATINGS.plural
-						: strings.RATINGS.singular}
+					{kFormattedRatingsCount} {reviewLabel.toLowerCase()}
 				</LSpan>
 			</Conditional>
 		</Wrapper>

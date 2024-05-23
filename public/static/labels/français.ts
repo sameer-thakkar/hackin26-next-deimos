@@ -1096,7 +1096,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TOURS: 'Visites',
 	CATEGORIES: 'Catégories',
 	DEALS: 'Promos',
-	REVIEWS: 'Avis',
+	REVIEWS: { singular: 'Avis', plural: 'Avis' },
 	SIGHTSEEING: 'Visites touristiques',
 	BEST_PRICE: 'Meilleur prix',
 	CPGNP_GROUP_SIZE: 'Taille du groupe',

@@ -7,7 +7,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { truncateNumber } from 'Utils/gen';
-import { getCategoryIconUrl } from 'Utils/imageUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
@@ -110,7 +109,9 @@ const ProductBannerContent = ({
 					<Conditional if={showRatings}>
 						<div className='product-rating-text'>
 							{'('}
-							<LSpan>{truncateNumber(ratingsCount)}</LSpan>
+							<LSpan>
+								{truncateNumber(ratingsCount).toLowerCase()}
+							</LSpan>
 							{')'}
 						</div>
 					</Conditional>

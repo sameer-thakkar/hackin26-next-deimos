@@ -1110,7 +1110,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TOURS: 'Tours',
 	CATEGORIES: 'Categorías',
 	DEALS: 'Ofertas',
-	REVIEWS: 'Reseñas',
+	REVIEWS: { singular: 'Reseña', plural: 'Reseñas' },
 	SIGHTSEEING: 'Atracciones',
 	BEST_PRICE: 'Mejor Precio',
 	CPGNP_GROUP_SIZE: 'Tamaño del Grupo',

@@ -1062,7 +1062,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TOURS: 'Tours',
 	CATEGORIES: 'Categorieën',
 	DEALS: 'Aanbiedingen',
-	REVIEWS: 'Recensies',
+	REVIEWS: { singular: 'Recensie', plural: 'Recensies' },
 	SIGHTSEEING: 'Sightseeing',
 	BEST_PRICE: 'Beste Prijs',
 	CPGNP_GROUP_SIZE: 'Groepsgrootte',

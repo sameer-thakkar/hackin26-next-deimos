@@ -1084,7 +1084,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	TOURS: 'Touren',
 	CATEGORIES: 'Kategorien',
 	DEALS: 'Angebote',
-	REVIEWS: 'Bewertungen',
+	REVIEWS: { singular: 'Bewertung', plural: 'Bewertungen' },
 	SIGHTSEEING: 'Sightseeing',
 	BEST_PRICE: 'Preisvorteil',
 	CPGNP_GROUP_SIZE: 'Gruppengröße',

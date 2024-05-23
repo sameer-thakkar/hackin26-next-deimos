@@ -859,11 +859,11 @@ const CollectionRating = ({ showCollectionRating, ratingsInfo }) => {
 			</LSpan>
 			<LSpan className={'ratings-count'} aria-hidden='true'>
 				({truncateNumber(ratingsCount).toLowerCase()}{' '}
-				{strings.RATINGS.plural})
+				{strings.REVIEWS.plural.toLowerCase()})
 			</LSpan>
 			<span className={'sr-only'}>
 				Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-				{ratingsCount} {strings.RATINGS.plural}.
+				{ratingsCount} {strings.REVIEWS.plural.toLowerCase()}.
 			</span>
 		</p>
 	);

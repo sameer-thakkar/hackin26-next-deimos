@@ -703,8 +703,7 @@ class ProductPageElements extends ProductPageBase {
 			<SimpleHeader
 				className='header-title'
 				text={strings.formatString(
-					strings.PPRS_RATINGS_AND_REVIEWS +
-						` (${kFormattedRatingsCount})`,
+					strings.REVIEWS.plural + ` (${kFormattedRatingsCount})`,
 				)}
 			/>
 		);
@@ -1283,7 +1282,7 @@ class ProductPageElements extends ProductPageBase {
 							<div id='reviews-section'>
 								<AccordionContentSection
 									heading={
-										strings.PPRS_RATINGS_AND_REVIEWS +
+										strings.REVIEWS.plural +
 										` (${kFormattedRatingsCount})`
 									}
 									sectionLabel={

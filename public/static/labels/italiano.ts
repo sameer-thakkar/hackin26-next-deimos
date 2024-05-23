@@ -1079,7 +1079,7 @@ export const IT = {
 	TOURS: 'Visite',
 	CATEGORIES: 'Categorie',
 	DEALS: 'Offerte',
-	REVIEWS: 'Recensioni',
+	REVIEWS: { singular: 'Recensione', plural: 'Recensioni' },
 	SIGHTSEEING: 'Giro turistico',
 	BEST_PRICE: 'Prezzo Migliore',
 	CPGNP_GROUP_SIZE: 'Dimensione del Gruppo',

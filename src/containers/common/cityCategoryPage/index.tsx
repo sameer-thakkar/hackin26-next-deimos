@@ -314,7 +314,7 @@ const CategoryRatings = ({ ratingsInfo }: TCategoryRatingsProps) => {
 			</LSpan>
 			<LSpan className='ratings-count' aria-hidden='true'>
 				({truncateNumber(ratingsCount).toLowerCase()}{' '}
-				{strings.RATINGS.plural})
+				{strings.REVIEWS.plural.toLowerCase()})
 			</LSpan>
 		</StyledCategoryRatingsContainer>
 	);

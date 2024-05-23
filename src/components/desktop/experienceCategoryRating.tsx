@@ -150,7 +150,7 @@ const ExperienceCategoryRating = ({
 						<LSpan>
 							{strings.formatString(
 								strings.REVIEW_COUNT,
-								truncateNumber(ratingsCount) ?? 0,
+								truncateNumber(ratingsCount).toLowerCase() ?? 0,
 							)}
 						</LSpan>
 						{')'}

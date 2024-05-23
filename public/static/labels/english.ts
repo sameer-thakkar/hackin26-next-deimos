@@ -1073,7 +1073,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOURS: 'Tours',
 	CATEGORIES: 'Categories',
 	DEALS: 'Deals',
-	REVIEWS: 'Reviews',
+	REVIEWS: { singular: 'Review', plural: 'Reviews' },
 	SIGHTSEEING: 'Sightseeing',
 	BEST_PRICE: 'Best Price',
 	CPGNP_GROUP_SIZE: 'Group Size',

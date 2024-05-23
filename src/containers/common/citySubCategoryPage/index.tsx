@@ -309,7 +309,7 @@ const SubCategoryRatings = ({
 			</LSpan>
 			<LSpan className='ratings-count' aria-hidden='true'>
 				({truncateNumber(ratingsCount).toLowerCase()}{' '}
-				{strings.RATINGS.plural})
+				{strings.REVIEWS.plural.toLowerCase()})
 			</LSpan>
 		</StyledSubCategoryRatingsContainer>
 	);

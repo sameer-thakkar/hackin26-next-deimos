@@ -1075,7 +1075,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	TOURS: 'Tours',
 	CATEGORIES: 'Categorias',
 	DEALS: 'Ofertas',
-	REVIEWS: 'Comentários',
+	REVIEWS: { singular: 'Comentário', plural: 'Comentários' },
 	SIGHTSEEING: 'Passeios turísticos',
 	BEST_PRICE: 'Melhor preço',
 	CPGNP_GROUP_SIZE: 'Tamanho do grupo',
