@@ -872,7 +872,6 @@ class AppElements extends App<Props> {
 								<BiLinkPopup
 									showTimerPopUp={showTimerPopUp}
 									setShowTimerPopUp={this.setShowTimerPopUp}
-									location={location}
 								/>
 							</Conditional>
 
@@ -1089,8 +1088,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const currencyCodesList = getCurrencyCodesList(store.getState());
 		const currencyCode =
 			(currencyCodesList.includes(currencyFromUrl) && currencyFromUrl) ||
-			cookieCurrency ||
-			getCurrentCurrency(store.getState());
+			cookieCurrency;
 
 		if (currencyCodesList.includes(currencyCode)) {
 			store.dispatch(

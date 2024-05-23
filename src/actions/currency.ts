@@ -38,9 +38,7 @@ export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
 	};
 };
 
-export const changeLocationCurrency = ({ currencyCode = '', context = {} }) => {
-	setCurrencyCookie(currencyCode, context);
-
+export const changeLocationCurrency = ({ currencyCode = '' }) => {
 	return {
 		currency: currencyCode,
 		type: ActionTypes.CHANGE_LOCATION_CURRENCY,
