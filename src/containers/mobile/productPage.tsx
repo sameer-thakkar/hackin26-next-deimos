@@ -246,6 +246,40 @@ const ProductWrapper = styled.div`
 	}
 
 	padding-top: 0.75rem;
+
+	.inclusions .content-body ul {
+		list-style: none;
+		padding-left: 0;
+
+		li {
+			position: relative;
+			padding-left: 1.8rem;
+
+			&::before {
+				content: url('/static/svg/tick-mobile.svg');
+				position: absolute;
+				margin-top: 0.1rem;
+				left: 0;
+			}
+		}
+	}
+
+	.exclusions .content-body ul {
+		list-style: none;
+		padding-left: 0;
+
+		li {
+			position: relative;
+			padding-left: 1.8rem;
+
+			&::before {
+				content: url('/static/svg/close-mobile.svg');
+				margin-top: 0.1rem;
+				position: absolute;
+				left: 0;
+			}
+		}
+	}
 `;
 
 const ContentOverlay = styled.div`
@@ -1223,6 +1257,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={inclusions}>
 							<AccordionContentSection
+								containerClass='inclusions'
 								heading={strings.PP_HEADING_INCLUSIONS}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_INCLUSIONS
@@ -1237,6 +1272,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={exclusions}>
 							<AccordionContentSection
+								containerClass='exclusions'
 								heading={strings.PP_HEADING_EXCLUSIONS}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_EXCLUSIONS

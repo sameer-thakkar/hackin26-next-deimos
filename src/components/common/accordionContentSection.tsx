@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import classNames from 'classnames';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -77,6 +78,7 @@ type AccordionContentSectionProps = {
 	trackSectionViews?: (...args: any[]) => any;
 	trackSectionClick?: (...args: any[]) => any;
 	size?: string;
+	containerClass?: string;
 };
 
 const AccordionContentSection = ({
@@ -89,6 +91,7 @@ const AccordionContentSection = ({
 	trackSectionViews,
 	trackSectionClick,
 	size,
+	containerClass,
 }: AccordionContentSectionProps) => {
 	const accordionRef = useRef();
 
@@ -136,7 +139,7 @@ const AccordionContentSection = ({
 			// @ts-expect-error TS(2769): No overload matches this call.
 			ref={accordionRef}
 			$size={size as string}
-			className={'accordion-content'}
+			className={classNames('accordion-content', containerClass)}
 		>
 			<Accordion
 				heading={

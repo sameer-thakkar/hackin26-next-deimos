@@ -246,6 +246,42 @@ const TopWrapper = styled.div`
 
 const DetailsWrapper = styled.div`
 	grid-area: details;
+
+	.inclusions .content-body ul {
+		list-style: none;
+		padding-left: 0;
+
+		li {
+			position: relative;
+			padding-left: 1.8rem;
+
+			&::before {
+				content: url('/static/svg/tick.svg');
+				position: absolute;
+				margin-top: 0.2rem;
+				margin-left: -0.2rem;
+				left: 0;
+			}
+		}
+	}
+
+	.exclusions .content-body ul {
+		list-style: none;
+		padding-left: 0;
+
+		li {
+			position: relative;
+			padding-left: 1.8rem;
+
+			&::before {
+				content: url('/static/svg/close.svg');
+				position: absolute;
+				margin-top: 0.2rem;
+				margin-left: -0.2rem;
+				left: 0;
+			}
+		}
+	}
 `;
 
 const SideBarWrapper = styled.div<{ $isMultiLayout?: boolean }>`
@@ -1021,6 +1057,7 @@ class ProductPageElements extends ProductPageBase {
 
 								<Conditional if={inclusions}>
 									<AccordionContentSection
+										containerClass='inclusions'
 										heading={strings.PP_HEADING_INCLUSIONS}
 										sectionLabel={
 											PRODUCT_PAGE.PP_HEADING_INCLUSIONS
@@ -1039,6 +1076,7 @@ class ProductPageElements extends ProductPageBase {
 
 								<Conditional if={exclusions}>
 									<AccordionContentSection
+										containerClass='exclusions'
 										heading={strings.PP_HEADING_EXCLUSIONS}
 										sectionLabel={
 											PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
