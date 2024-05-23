@@ -16,6 +16,7 @@ export const StyledSliderCard = styled.div<{
 	$wideCardVariant?: boolean;
 	$overflowingDescription?: boolean;
 	$hasNoDescription?: boolean;
+	$cursor: string;
 }>`
 	display: flex;
 	width: 16.875rem;
@@ -23,7 +24,7 @@ export const StyledSliderCard = styled.div<{
 	position: relative;
 	flex-shrink: 0;
 	margin-right: 1rem;
-	cursor: pointer;
+	cursor: ${({ $cursor }) => $cursor};
 	z-index: 0;
 	${({ $scaleUpEffect, $isOnScreen }) =>
 		$scaleUpEffect &&
@@ -168,6 +169,9 @@ export const StyledSliderCard = styled.div<{
 			height: ${({ $hideDescriptionByDefault }) =>
 				$hideDescriptionByDefault ? '0' : '3.75rem'};
 			transition: height 300ms cubic-bezier(0.7, 0, 0.3, 1) 100ms;
+
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+			color: ${Colors.WHITE};
 		}
 		&-description * {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};

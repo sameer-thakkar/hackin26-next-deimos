@@ -118,6 +118,7 @@ const ExpandableCarousel = ({
 	const childrenCount = Children.count(children);
 	const isLateralCarousel = isDesktop && childrenCount >= MIN_CAROUSEL_LENGTH;
 	const isTwoCardCarousel = isDesktop && childrenCount < MIN_CAROUSEL_LENGTH;
+
 	const addPropsToChildren = (child: ReactElement, index: number) => {
 		const rank = index + 1;
 		return cloneElement(child, {
@@ -129,7 +130,7 @@ const ExpandableCarousel = ({
 			visibleIndices: visibleIndices,
 			setVisibleIndices: setVisibleIndices,
 			isExpanded: expandedCardIndex === index, //expandedCardId
-			isTwoCardCarousel,
+			isTwoCardVariant: isTwoCardCarousel,
 			expandedCardId: expandedCardIndex,
 			skipWidthTransition:
 				Math.max(...Array.from(visibleIndices ?? [])) === rank && //highest rank card among the visible ones

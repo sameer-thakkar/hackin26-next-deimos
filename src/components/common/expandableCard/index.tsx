@@ -28,7 +28,7 @@ const ExpandableSliderCard = ({
 	expandedCardId,
 	setInitialCarouselScroll,
 	carouselGap,
-	isTwoCardVariant: expandedCardVariant,
+	isTwoCardVariant,
 	index,
 	trackCardExpanded,
 	trackCardInView,
@@ -184,7 +184,7 @@ const ExpandableSliderCard = ({
 			onClick={onClick}
 			$skipTransition={skipWidthTransition} // skip animation for the last card as we are sliding the carousel to left for the same
 			$isExpanded={isExpanded} //dweb hovered card
-			$wideCardVariant={expandedCardVariant} //2 card grid variant
+			$wideCardVariant={isTwoCardVariant} //2 card grid variant
 			$hasNoDescription={noDescription}
 			$scaleUpEffect={scaleUpEffect}
 			$isOnScreen={isOnScreen}
@@ -192,6 +192,7 @@ const ExpandableSliderCard = ({
 			$overflowingDescription={isDescriptionClamped} //increase the height when expanded if theres extra content available to show
 			$expandedContentLineClamp={expandedContentLineClamp}
 			$expandedContentHeight={expandedContentHeight}
+			$cursor={urlSlug ? 'pointer' : 'auto'}
 		>
 			<Conditional if={showRankTag && rank}>
 				<div className='card-rank-tag-wrapper'>
@@ -207,12 +208,12 @@ const ExpandableSliderCard = ({
 					<div className='card-image-container'>
 						<Image
 							height={
-								expandedCardVariant
+								isTwoCardVariant
 									? EXPANDED_IMAGE_HEIGHT
 									: COLLAPSED_IMAGE_HEIGHT
 							}
 							width={
-								expandedCardVariant
+								isTwoCardVariant
 									? EXPANDED_IMAGE_WIDTH
 									: COLLAPSED_IMAGE_WIDTH
 							}

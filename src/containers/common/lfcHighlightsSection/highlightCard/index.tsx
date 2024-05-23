@@ -20,7 +20,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { StyledHighlightMwebCard } from './styles';
+import { StyledHighlightContentBody, StyledHighlightMwebCard } from './styles';
 import { THighlightContentBody, THighlightProps } from './types';
 
 const HighlightContentBodyWithRef = (
@@ -30,7 +30,7 @@ const HighlightContentBodyWithRef = (
 	const { name, description } = props;
 
 	return (
-		<div className='content-wrapper'>
+		<StyledHighlightContentBody className='content-wrapper'>
 			<LH3 className='card-content-heading'>{name}</LH3>
 			<Conditional if={description}>
 				<div ref={ref}>
@@ -39,7 +39,7 @@ const HighlightContentBodyWithRef = (
 					</LSpan>
 				</div>
 			</Conditional>
-		</div>
+		</StyledHighlightContentBody>
 	);
 };
 

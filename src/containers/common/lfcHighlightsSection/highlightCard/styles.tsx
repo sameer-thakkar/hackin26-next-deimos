@@ -5,6 +5,12 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+export const StyledHighlightContentBody = styled.div`
+	.card-content-heading {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+	}
+`;
+
 export const StyledHighlightMwebCard = styled.div`
 	color: ${colors.GREY_DS.G2};
 	border: 1px solid ${colors.GREY_DS.G7};
