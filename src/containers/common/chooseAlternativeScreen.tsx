@@ -115,6 +115,8 @@ const SingleTourTimeList = styled.div`
 `;
 
 const ButtonWrapper = styled.div`
+	background-color: ${colors.BRAND_COLORS.WHITE};
+	z-index: 1;
 	@media (max-width: 768px) {
 		width: 100%;
 		position: fixed;
