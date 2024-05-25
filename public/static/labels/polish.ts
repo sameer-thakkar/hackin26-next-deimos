@@ -928,7 +928,7 @@ export const PL = {
 	TOURS: 'Wycieczki',
 	CATEGORIES: 'Kategorie',
 	DEALS: 'Oferty',
-	REVIEWS: 'Opinie',
+	REVIEWS: { singular: 'Recenzja', plural: 'Opinie' },
 	SIGHTSEEING: 'Zwiedzanie',
 	BEST_PRICE: 'Najlepsza cena',
 	CPGNP_GROUP_SIZE: 'Rozmiar grupy',

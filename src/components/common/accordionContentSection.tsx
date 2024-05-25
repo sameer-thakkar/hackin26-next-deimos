@@ -97,8 +97,7 @@ const AccordionContentSection = ({
 
 	const extractedHeading = heading
 		? heading
-		: // @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		  htmlContent.match(/<h[1-6]>([^>]*)</)?.[1] || null;
+		: htmlContent?.match(/<h[1-6]>([^>]*)</)?.[1] || null;
 	const trackClickEvent = ({
 		accordionState,
 		target,
