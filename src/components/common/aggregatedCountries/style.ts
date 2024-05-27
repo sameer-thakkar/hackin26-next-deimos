@@ -6,11 +6,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const LangHeights = css`
-	&.lang-it,
-	&.lang-pt,
-	&.lang-es {
-		height: 4.5rem;
-	}
+	height: 4.5rem;
 
 	&.lang-nl {
 		height: 5.75rem;
