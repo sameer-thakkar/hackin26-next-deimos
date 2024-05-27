@@ -117,17 +117,18 @@ export const StyledCitySubCategorySections = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	margin: 2.875rem 0 0 1.5rem;
+	margin: 2.875rem 0 0 0;
 	gap: 2.875rem;
 
 	.skeleton-row {
 		display: flex;
 		gap: 1rem;
 		width: 100%;
-		padding-top: 0.875rem;
+		padding: 0.875rem 0 0 1.5rem;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		scroll-behavior: smooth;
+		scroll-padding-left: 1.5rem;
 
 		&::-webkit-scrollbar {
 			display: none;
@@ -150,6 +151,7 @@ export const StyledCitySubCategorySections = styled.div`
 			width: calc(100% + 0.7188rem);
 			transform: translateX(-0.7188rem);
 			gap: 1.5rem;
+			padding: 0.875rem 0 0;
 
 			${StyledSkeletonCollectionStackCard} {
 				&:last-child {
@@ -170,7 +172,7 @@ export const StyledSubCategorySection = styled.div`
 			justify-content: space-between;
 			align-items: center;
 			margin-bottom: 1.25rem;
-			padding-right: 1.5rem;
+			padding: 0 1.5rem;
 		}
 
 		&-text {
@@ -197,7 +199,7 @@ export const StyledSubCategorySection = styled.div`
 		.heading {
 			&-wrapper {
 				margin-bottom: 1.75rem;
-				padding-right: 0;
+				padding: 0;
 			}
 
 			&-text {
@@ -225,7 +227,8 @@ export const StyledMobileSubCategorySectionCarousel = styled.div`
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	gap: 1rem;
-	padding-top: 0.875rem;
+	padding: 0.875rem 0 0 1.5rem;
+	scroll-padding-left: 1.5rem;
 
 	&::-webkit-scrollbar {
 		display: none;

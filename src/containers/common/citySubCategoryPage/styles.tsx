@@ -4,6 +4,10 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { StyledCategoryRatingsContainer } from 'Containers/common/cityCategoryPage/styles';
 
+import {
+	PopularCollectionsMobileCarousel,
+	StyledExpandableCardCarousel,
+} from 'Components/common/expandableCardCarousel/styles';
 import { MobileSubCategoryCarouselContainer } from 'Components/common/subCategoryCarousel/styles';
 
 import Colors from 'Static/typography/colors';
@@ -51,7 +55,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 	}
 
 	.popular-collections-section {
-		margin: 2rem 0 3rem 1.5rem;
+		margin: 2rem 0 3rem 0;
 	}
 
 	@media only screen and (max-width: 767px), print {
@@ -69,6 +73,19 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 
 			&-heading {
 				margin-bottom: 0.5rem;
+			}
+		}
+
+		.popular-collections-section {
+			${StyledExpandableCardCarousel} {
+				.heading-wrapper {
+					margin-left: 1.5rem;
+				}
+			}
+
+			${PopularCollectionsMobileCarousel} {
+				padding-left: 1.5rem;
+				scroll-padding-left: 1.5rem;
 			}
 		}
 	}
