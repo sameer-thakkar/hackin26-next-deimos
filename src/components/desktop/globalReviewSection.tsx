@@ -163,7 +163,6 @@ const LottieContainer = styled.div`
 `;
 
 type Props = {
-	lang?: string;
 	onScrollIntoView: (ref: any) => void;
 };
 
@@ -264,6 +263,7 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 									customerCountryCode,
 									tourGroupName,
 									customerProfile,
+									directUrl,
 								} = reviewData;
 
 								return (
@@ -281,6 +281,7 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 											rating={rating}
 											content={content}
 											tourGroupId={tourGroupId}
+											directUrl={directUrl}
 										/>
 									</div>
 								);

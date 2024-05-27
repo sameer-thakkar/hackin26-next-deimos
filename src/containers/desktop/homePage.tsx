@@ -196,7 +196,6 @@ const HomePage = ({
 			/>
 			<Conditional if={!lang || lang === 'en'}>
 				<ReviewsSection
-					lang={lang}
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.REVIEWS,

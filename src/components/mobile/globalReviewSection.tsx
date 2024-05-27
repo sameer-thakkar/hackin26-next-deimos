@@ -138,6 +138,7 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 								customerCountryCode,
 								tourGroupName,
 								customerProfile,
+								directUrl,
 							} = reviewData;
 							return (
 								<div key={bookingID} style={{ width: 404 }}>
@@ -154,6 +155,7 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 										rating={rating}
 										content={content}
 										tourGroupId={tourGroupId}
+										directUrl={directUrl}
 									/>
 								</div>
 							);

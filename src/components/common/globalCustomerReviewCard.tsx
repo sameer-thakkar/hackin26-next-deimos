@@ -183,9 +183,9 @@ const ReviewCard = ({
 	content,
 	experienceName,
 	tourGroupId,
-	lang = '',
+	directUrl,
 }: any) => {
-	const tgidUrl = `${getBaseHost()}${lang}/tour/${tourGroupId}`;
+	const tgidUrl = directUrl ? `${directUrl}` : `/tour/${tourGroupId}`;
 	const flagUrl = getCountryFlagUrl(customerCountryCode);
 	return (
 		<StyledCardContainer>

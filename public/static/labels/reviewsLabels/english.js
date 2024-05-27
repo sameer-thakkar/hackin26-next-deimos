@@ -15,6 +15,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Dubai Safari Park Tickets',
 		customerCountry: 'UAE',
 		customerCountryCode: 'ae',
+		directUrl:
+			'/dubai-safari-park-tickets/entry-ticket-to-dubai-safari-park-e-8843/',
 	},
 	{
 		bookingID: 10750901,
@@ -32,6 +34,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Dubai Garden Glow Tickets',
 		customerCountry: 'UAE',
 		customerCountryCode: 'ae',
+		directUrl:
+			'/dubai-garden-glow-tickets/dubai-garden-glow-tickets-e-7210/',
 	},
 	{
 		bookingID: 11093494,
@@ -49,6 +53,7 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Taronga Zoo Entry Ticket',
 		customerCountry: 'United Kingdom',
 		customerCountryCode: 'gb',
+		directUrl: '/taronga-zoo-tickets/taronga-zoo-entry-ticket-e-10339/',
 	},
 	{
 		bookingID: 10762709,
@@ -66,6 +71,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Marina Bay Sands Skypark Observation Deck Tickets',
 		customerCountry: 'Singapore',
 		customerCountryCode: 'sg',
+		directUrl:
+			'/marina-bay-sands-skypark-tickets/singapore-marina-bay-sands-skypark-tickets-e-7371/',
 	},
 	{
 		bookingID: 10879059,
@@ -83,6 +90,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Singapore Cable Car Dining Experience',
 		customerCountry: 'Australia',
 		customerCountryCode: 'au',
+		directUrl:
+			'/cable-car-tours/singapore-cable-car-dining-experience-e-7404/',
 	},
 
 	{
@@ -101,6 +110,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Genting Awana SkyWay Tickets',
 		customerCountry: 'Malaysia',
 		customerCountryCode: 'my',
+		directUrl:
+			'/genting-highlands-tickets/genting-awana-skyway-tickets-e-15982/',
 	},
 
 	{
@@ -121,6 +132,7 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Phuket Fantasea Ticket',
 		customerCountry: 'Pakistan',
 		customerCountryCode: 'pk',
+		directUrl: '/phuket-fantasea-tickets/phuket-fantasea-ticket-e-17883/',
 	},
 	{
 		bookingID: 9914788,
@@ -138,6 +150,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Disneyland® Paris Tickets',
 		customerCountry: 'Romania',
 		customerCountryCode: 'ro',
+		directUrl:
+			'/paris-disneyland-tickets/disneyland-paris-1-day-ticket-e-10209/',
 	},
 	{
 		bookingID: 10796431,
@@ -153,6 +167,8 @@ export const REVIEWS_DATA = [
 		tourGroupId: 9990,
 		language: 'EN',
 		tourGroupName: 'Eiffel Tower 2nd Floor: Guided Tour',
+		directUrl:
+			'/eiffel-tower-tickets/eiffel-tower-second-floor-guided-tour-with-optional-seine-river-cruise-e-9990/',
 	},
 
 	{
@@ -170,6 +186,8 @@ export const REVIEWS_DATA = [
 		language: 'EN',
 		tourGroupName:
 			'Rome in a Day: Guided Tour of Vatican Museums & Colosseum with Sistine Chapel',
+		directUrl:
+			'/vatican-tickets/rome-in-a-day-guided-tour-vatican-museums-colosseum-with-sistine-chapel-e-3241/',
 	},
 
 	{
@@ -189,6 +207,8 @@ export const REVIEWS_DATA = [
 			"Reserved Entrance - Accademia Gallery and Michelangelo's David",
 		customerCountry: 'Armenia',
 		customerCountryCode: 'am',
+		directUrl:
+			'/accademia-gallery-tickets/reserved-entrance-accademia-gallery-and-michaelangelos-david-e-7600/',
 	},
 
 	{
@@ -207,6 +227,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Park Güell Guided Tour with Skip-the-Line Access',
 		customerCountry: 'United States',
 		customerCountryCode: 'us',
+		directUrl:
+			'/barcelona-park-guell-tickets/park-guell-skip-the-line-tickets-with-guided-tour-e-6705/',
 	},
 
 	{
@@ -225,6 +247,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Skip the Line Tickets to Royal Palace of Madrid',
 		customerCountry: 'Ireland',
 		customerCountryCode: 'ie',
+		directUrl:
+			'/royal-palace-of-madrid-tickets/royal-palace-of-madrid-skip-the-line-tickets-e-10403/',
 	},
 
 	{
@@ -243,6 +267,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Stonehenge Tickets with Audio Guide',
 		customerCountry: 'Australia',
 		customerCountryCode: 'au',
+		directUrl:
+			'/london-to-stonehenge-tours/stonehenge-tickets-with-audio-guide-e-6269/',
 	},
 	{
 		bookingID: 11177251,
@@ -263,6 +289,8 @@ export const REVIEWS_DATA = [
 			'Warner Bros. Studio Harry Potter Tour with Premium Transfers from London',
 		customerCountry: 'Belgium',
 		customerCountryCode: 'be',
+		directUrl:
+			'/theme-parks/warner-bros-studios-london-tour-with-premium-bus-transfers-e-8881/',
 	},
 	{
 		bookingID: 10758480,
@@ -278,6 +306,7 @@ export const REVIEWS_DATA = [
 		tourGroupId: 3027,
 		language: 'EN',
 		tourGroupName: 'Matilda The Musical',
+		directUrl: '/london-theatre-tickets/matilda-the-musical-e-3027/',
 	},
 
 	{
@@ -296,6 +325,8 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Kennedy Space Center Admission Ticket',
 		customerCountry: 'United States',
 		customerCountryCode: 'us',
+		directUrl:
+			'/kennedy-space-center-tickets-tours/kennedy-space-center-admission-skip-the-line-tickets-e-1647/',
 	},
 	{
 		bookingID: 10738008,
@@ -313,6 +344,7 @@ export const REVIEWS_DATA = [
 		tourGroupName: 'Back to the Future',
 		customerCountry: 'United Kingdom',
 		customerCountryCode: 'gb',
+		directUrl: '/london-theatre-tickets/back-to-the-future-e-13402/',
 	},
 	{
 		bookingID: 11164099,
@@ -330,5 +362,7 @@ export const REVIEWS_DATA = [
 		tourGroupName: '15 Minute Helicopter Tour - Including Heliport Fees',
 		customerCountry: 'United Kingdom',
 		customerCountryCode: 'gb',
+		directUrl:
+			'/helicopter-tours/15-minute-nyc-helicopter-tour-from-downtown-manhattan-including-heliport-fee-e-924/',
 	},
 ];
