@@ -825,7 +825,13 @@ class SelectScreen extends React.Component<
 				</Conditional>
 				{this.getDateChangeBanner({ addMargin: true })}
 				<Section addBottomMargin>
-					<Conditional if={timeSelectionTitle}>
+					<Conditional
+						if={
+							timeSelectionTitle &&
+							!isSingleTime &&
+							hasSingleVariant
+						}
+					>
 						<TextBlock
 							as='h2'
 							style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p

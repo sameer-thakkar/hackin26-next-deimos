@@ -505,16 +505,13 @@ const TimeListItem = ({
 			}
 		>
 			<div className='time-availability'>
-				<Conditional
-					if={
-						singleTimeSlotMode &&
-						inventoryType !==
-							INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
-					}
-				>
+				<Conditional if={singleTimeSlotMode}>
 					<LP className='single-time-slot'>
-						{openCloseTime
-							? strings.VPTLI_ENTER_INFO
+						{inventoryType !==
+						INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+							? openCloseTime
+								? strings.VPTLI_ENTER_INFO
+								: strings.AVAILABLE_ONLY_ON_TIME
 							: strings.AVAILABLE_ONLY_ON_TIME}
 					</LP>
 				</Conditional>
