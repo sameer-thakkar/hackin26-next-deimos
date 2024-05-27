@@ -4,7 +4,11 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
-import { getCurrency, getExtraChargesList } from 'Utils/breakupUtils';
+import {
+	getCurrency,
+	getExtraChargesList,
+	getFeeLabel,
+} from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 
 import { strings } from 'Constants/strings';
@@ -27,8 +31,9 @@ const Fees = styled.div<{ $isDesktop: boolean }>`
 	color: ${colors.GREY['44']};
 `;
 
-const FeeText = styled(Fees)`
-	text-decoration: underline;
+const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
+	text-decoration: ${({ $disableTooltip }) =>
+		$disableTooltip ? 'none' : 'underline'};
 `;
 
 const FeeValue = styled(Fees)`
@@ -52,23 +57,28 @@ export const AdditionalFees = ({ breakup, isMobile = false }: any) => {
 	return extraChargesList?.map((item: any) => {
 		const { name, value } = item;
 
-		const tooltip = (
-			<PriceBreakupItemTooltip
-				showInfoIconOnMobile={false}
-				tooltipHTML={
-					<Message>
-						{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
-					</Message>
-				}
-				position='br'
-				tooltipType='service fee'
-				trackMultiple
-			>
-				<FeeText $isDesktop={isDesktop}>
-					{strings.CP_BREAKUP_SECTION_TYPES.FEES}
+		const tooltip =
+			name.toLowerCase() === 'fees' ? (
+				<PriceBreakupItemTooltip
+					showInfoIconOnMobile={false}
+					tooltipHTML={
+						<Message>
+							{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+						</Message>
+					}
+					position='br'
+					tooltipType='service fee'
+					trackMultiple
+				>
+					<FeeText $isDesktop={isDesktop}>
+						{getFeeLabel(name)}
+					</FeeText>
+				</PriceBreakupItemTooltip>
+			) : (
+				<FeeText $disableTooltip={true} $isDesktop={isDesktop}>
+					{getFeeLabel(name)}
 				</FeeText>
-			</PriceBreakupItemTooltip>
-		);
+			);
 
 		return (
 			<Row key={name}>

@@ -1,3 +1,6 @@
+import { FEE_LABELS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 enum pricePaybleDiscountTypes {
 	WALLET = 'WALLET',
 	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
@@ -352,4 +355,30 @@ export const getPricesBreakupBySeatId = (breakup: any) => {
 	}
 
 	return null;
+};
+
+export const getFeeLabel = (feeType: string) => {
+	const feeString = feeType.toLowerCase();
+	switch (feeString) {
+		case FEE_LABELS.CANCELLATION_INSURANCE_FEE:
+			return strings.FEE_TYPES.CANCELLATION_INSURANCE_FEE;
+		case FEE_LABELS.CONVENIENCE_FEE:
+			return strings.FEE_TYPES.CONVENIENCE_FEE;
+		case FEE_LABELS.HELIPORT_FEE:
+			return strings.FEE_TYPES.HELIPORT_FEE;
+		case FEE_LABELS.PRIORITY_BOARDING:
+			return strings.FEE_TYPES.PRIORITY_BOARDING;
+		case FEE_LABELS.SERVICE_CHARGE:
+			return strings.FEE_TYPES.SERVICE_CHARGE;
+		case FEE_LABELS.SERVICE_TAX:
+			return strings.FEE_TYPES.SERVICE_TAX;
+		case FEE_LABELS.TAX:
+			return strings.FEE_TYPES.TAX;
+		case FEE_LABELS.VAT:
+			return strings.FEE_TYPES.VAT;
+		case FEE_LABELS.VENDOR_SERVICE_FEE:
+			return strings.FEE_TYPES.VENDOR_SERVICE_FEE;
+		default:
+			return strings.CP_BREAKUP_SECTION_TYPES.FEES;
+	}
 };

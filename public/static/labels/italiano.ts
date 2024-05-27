@@ -2218,4 +2218,16 @@ export const IT = {
 	WHY_VISIT_POI_NAME: '{0}: perché è da vedere?',
 	HIGHLIGHTS: 'Punti salienti',
 	SEE_MORE_DESCRIPTION: 'Scopri di più',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: "Assicurazione per l'annullamento",
+		CONVENIENCE_FEE: 'Tassa di amministrazione',
+		HELIPORT_FEE: 'Tassa per eliporto',
+		PRIORITY_BOARDING: 'Imbarco prioritario',
+		SERVICE_CHARGE: 'Tassa di servizio',
+		SERVICE_TAX: 'Imposta sui servizi',
+		TAX: 'Imposte',
+		VAT: 'IVA',
+		VENDOR_SERVICE_FEE: 'Tassa di servizio del fornitore',
+	},
 };

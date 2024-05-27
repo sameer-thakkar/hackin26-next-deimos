@@ -2255,4 +2255,16 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	WHY_VISIT_POI_NAME: '{0}: ¿por qué es una visita obligatoria?',
 	HIGHLIGHTS: 'Lo más destacado',
 	SEE_MORE_DESCRIPTION: 'Ver más',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: 'Tasa de seguro de cancelación',
+		CONVENIENCE_FEE: 'Tasa de administración',
+		HELIPORT_FEE: 'Tasa de helipuerto',
+		PRIORITY_BOARDING: 'Embarque prioritario',
+		SERVICE_CHARGE: 'Gastos de servicio',
+		SERVICE_TAX: 'Impuesto sobre servicios',
+		TAX: 'Impuesto',
+		VAT: 'IVA',
+		VENDOR_SERVICE_FEE: 'Tasa de servicio del proveedor',
+	},
 };

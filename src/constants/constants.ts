@@ -2673,3 +2673,15 @@ export const BOOKING_STAGES: {
 export const DISABLE_SELECT_PAGE_COLLECTIONS = [
 	158, 1878, 189, 243, 254, 279, 3111, 4012, 534, 1516,
 ];
+
+export const FEE_LABELS = {
+	CANCELLATION_INSURANCE_FEE: 'cancellation insurance fee',
+	CONVENIENCE_FEE: 'convenience fee',
+	HELIPORT_FEE: 'heliport fee',
+	PRIORITY_BOARDING: 'priority boarding',
+	SERVICE_CHARGE: 'service charge',
+	SERVICE_TAX: 'service tax',
+	TAX: 'tax',
+	VAT: 'value added tax (vat)',
+	VENDOR_SERVICE_FEE: 'vendor service fee',
+};

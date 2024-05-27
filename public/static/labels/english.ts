@@ -2266,4 +2266,16 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	WHY_VISIT_POI_NAME: 'Why visit {0}?',
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'See more',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: 'Cancellation insurance fee',
+		CONVENIENCE_FEE: 'Convenience fee',
+		HELIPORT_FEE: 'Heliport fee',
+		PRIORITY_BOARDING: 'Priority boarding',
+		SERVICE_CHARGE: 'Service charge',
+		SERVICE_TAX: 'Service tax',
+		TAX: 'Tax',
+		VAT: 'VAT',
+		VENDOR_SERVICE_FEE: 'Vendor service fee',
+	},
 };

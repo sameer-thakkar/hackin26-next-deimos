@@ -2219,4 +2219,16 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	WHY_VISIT_POI_NAME: '{0}: por que visitar?',
 	HIGHLIGHTS: 'Destaques',
 	SEE_MORE_DESCRIPTION: 'Ver mais',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: 'Taxa do seguro de cancelamento',
+		CONVENIENCE_FEE: 'Taxa de conveniência',
+		HELIPORT_FEE: 'Taxa do heliporto',
+		PRIORITY_BOARDING: 'Embarque prioritário',
+		SERVICE_CHARGE: 'Taxa de serviço',
+		SERVICE_TAX: 'Imposto de serviço',
+		TAX: 'Impostos',
+		VAT: 'IVA',
+		VENDOR_SERVICE_FEE: 'Taxa do prestador de serviços',
+	},
 };

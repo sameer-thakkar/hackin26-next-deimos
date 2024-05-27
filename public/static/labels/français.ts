@@ -2245,4 +2245,16 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WHY_VISIT_POI_NAME: '{0} : Pourquoi faut-il visiter ?',
 	HIGHLIGHTS: 'Points forts',
 	SEE_MORE_DESCRIPTION: 'Voir plus',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: "Frais d'assurance annulation",
+		CONVENIENCE_FEE: 'Frais de commodité',
+		HELIPORT_FEE: "Frais d'héliport",
+		PRIORITY_BOARDING: 'Embarquement prioritaire',
+		SERVICE_CHARGE: 'Frais de service',
+		SERVICE_TAX: 'Taxe sur les services',
+		TAX: 'Impôts',
+		VAT: 'TVA',
+		VENDOR_SERVICE_FEE: 'Frais de service du vendeur',
+	},
 };

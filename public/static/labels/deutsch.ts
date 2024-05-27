@@ -2216,4 +2216,16 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	WHY_VISIT_POI_NAME: '{0} – ein unvergessliches Erlebnis',
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'Mehr anzeigen',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: 'Rücktrittsversicherung',
+		CONVENIENCE_FEE: 'Verwaltungsgebühr',
+		HELIPORT_FEE: 'Hubschrauberlandegebühr',
+		PRIORITY_BOARDING: 'Priority Boarding',
+		SERVICE_CHARGE: 'Servicegebühr',
+		SERVICE_TAX: 'Servicesteuer',
+		TAX: 'Steuer',
+		VAT: 'MwSt.',
+		VENDOR_SERVICE_FEE: 'Servicegebühr des Anbieters',
+	},
 };

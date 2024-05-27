@@ -2197,4 +2197,16 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	WHY_VISIT_POI_NAME: 'Waarom {0} bezoeken?',
 	HIGHLIGHTS: 'Hoogtepunten',
 	SEE_MORE_DESCRIPTION: 'Meer',
+
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: 'Annuleringsverzekering',
+		CONVENIENCE_FEE: 'Administratiekosten',
+		HELIPORT_FEE: 'Heliportvergoeding',
+		PRIORITY_BOARDING: 'Prioritair instappen',
+		SERVICE_CHARGE: 'Servicekosten',
+		SERVICE_TAX: 'Servicebelasting',
+		TAX: 'Belasting',
+		VAT: 'BTW',
+		VENDOR_SERVICE_FEE: 'Servicekosten verkoper',
+	},
 };
