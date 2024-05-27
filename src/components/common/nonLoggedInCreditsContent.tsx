@@ -128,7 +128,7 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 				border: 1px solid ${colors.GREY_DS.G6};
 			}
 
-			NaNremail-login-input-field {
+			.email-login-input-field {
 				#email-login-input-field {
 					border-radius: 0.5rem;
 				}

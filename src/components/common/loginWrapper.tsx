@@ -45,7 +45,7 @@ const LoginButtonContainer = styled.div`
 			font-weight: 300;
 		}
 
-		&NaNremail-login-button {
+		&.email-login-button {
 			background: ${colors.WHITE};
 			border: 1.5px solid ${colors.GREY.EB};
 		}

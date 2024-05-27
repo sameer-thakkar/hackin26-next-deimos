@@ -109,7 +109,7 @@ const ProfileContentWrapper = styled.div`
 			}
 		}
 
-		NaNrempty-credits-note {
+		.empty-credits-note {
 			margin-top: 0.625rem;
 
 			span {

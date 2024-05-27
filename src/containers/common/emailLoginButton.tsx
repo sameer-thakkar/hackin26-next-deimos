@@ -19,7 +19,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const EmailButton = styled.div`
-	&NaNremail-login-button {
+	&.email-login-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;

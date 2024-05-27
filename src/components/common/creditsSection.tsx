@@ -48,11 +48,11 @@ const StyledCreditsSection = styled.div`
 			padding: 0 0.9375rem;
 		}
 
-		.credits-subsection NaNrempty-credits-note {
+		.credits-subsection .empty-credits-note {
 			margin-top: 0.625rem;
 		}
 
-		.credits-subsection NaNrempty-credits-note span {
+		.credits-subsection .empty-credits-note span {
 			color: #60c !important;
 			font-family: halyard-text;
 			font-size: 0.875rem;

@@ -64,7 +64,7 @@ const LoginModalWrapper = styled.div`
 					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 				}
 
-				NaNremail-sent-svg {
+				.email-sent-svg {
 					height: 2.5rem;
 					width: 2.5rem;
 					margin-bottom: 0.625rem;
@@ -115,7 +115,7 @@ const LoginModalWrapper = styled.div`
 					}
 				}
 
-				NaNremail-login-box-wrapper {
+				.email-login-box-wrapper {
 					grid-area: email-login;
 				}
 			}
@@ -140,7 +140,7 @@ const LoginModalWrapper = styled.div`
 					justify-content: flex-end;
 				}
 
-				NaNremail-login-box-wrapper {
+				.email-login-box-wrapper {
 					display: grid;
 					grid-template-areas: 'title' 'subtitle' 'field' 'cta';
 					grid-template-rows: repeat(4, min-content);
@@ -182,7 +182,7 @@ const LoginModalWrapper = styled.div`
 					}
 				}
 
-				NaNremail-sent-wrapper {
+				.email-sent-wrapper {
 					margin-top: 6.25rem;
 				}
 

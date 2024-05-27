@@ -45,7 +45,7 @@ const AudioGuideStepContainer = styled.div`
 			}
 		}
 
-		NaNremove-bottom-padding {
+		.remove-bottom-padding {
 			padding-bottom: 0;
 		}
 	}

@@ -113,7 +113,7 @@ export const DateBigWrapper = styled.div`
             ${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
         }
 
-        &NaNrempty {
+        &.empty {
             box-shadow: none;
         }
 

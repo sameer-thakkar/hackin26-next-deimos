@@ -23,7 +23,7 @@ const Wrapper = styled.div`
 	opacity: 0;
 	height: 2rem;
 
-	NaNremoji {
+	.emoji {
 		line-height: 1.2;
 		margin-bottom: 0.0625rem;
 	}

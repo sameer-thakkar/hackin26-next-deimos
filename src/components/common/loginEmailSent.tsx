@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { css } from '@headout/pixie/css';
+
 import { EmailSentSvg } from 'Assets/svg/alert/EmailSentSvg';
 
 import { strings } from 'Constants/strings';
@@ -11,9 +13,14 @@ type Props = {
 	email?: string;
 };
 
+const SvgStyles = css({
+	width: '[2rem]',
+	marginBottom: 'space.2',
+});
+
 const LoginEmailSent = ({ email }: Props) => (
-	<div className='email-sent-wrapper'>
-		<div className='email-sent-svg'>
+	<div>
+		<div className={SvgStyles}>
 			<EmailSentSvg />
 		</div>
 		<LH2 className='login-modal-title'>{strings.EMAIL_LOGIN.CHECK}</LH2>

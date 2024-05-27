@@ -41,7 +41,7 @@ const AlertTextContainer = styled.div`
 `;
 
 const LeftContainer = styled.div`
-	NaNremail-svg {
+	.email-svg {
 		width: 3.25rem;
 		height: 3.25rem;
 	}
