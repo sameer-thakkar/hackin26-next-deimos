@@ -59,7 +59,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 			host: getHost(state),
 		};
 	});
-	const { pathname } = useRouter();
+	const { pathname, events: routerEvents } = useRouter();
 	const isPrivacyPage = pathname.includes('privacy-policy');
 	const isMobile = !PlatformUtils.isDesktop();
 
@@ -76,6 +76,14 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		noTrack: true,
 	});
 
+	const setConsentStateCookie = (state: TConsentState) => {
+		Cookies.set({}, COOKIE.CONSENT_POLICY_STATE, state, {
+			domain: getNakedDomain(host),
+			path: '/',
+			expires: new Date(Date.now() + TIME.IN_DAYS * 31),
+		});
+	};
+
 	const onConsentUpdate = ({
 		state,
 		actor = 'User',
@@ -90,11 +98,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		setVisibility(false);
 		onHideModal();
 		if (actor === 'User') {
-			Cookies.set({}, COOKIE.CONSENT_POLICY_STATE, state, {
-				domain: getNakedDomain(host),
-				path: '/',
-				expires: new Date(Date.now() + TIME.IN_DAYS * 31),
-			});
+			setConsentStateCookie(state);
 			notify.show(
 				(strings as TStaticStringLabels).COOKIE_CONSENT
 					.PREFERNCES_SAVED,
@@ -103,6 +107,17 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 			);
 		}
 	};
+
+	useEffect(() => {
+		const onRouteChangeStart = () => {
+			setVisibility(false); // avoid showing banner on subsequent pages client side route change.
+		};
+		routerEvents.on('routeChangeStart', onRouteChangeStart);
+
+		return () => {
+			routerEvents.off('routeChangeStart', onRouteChangeStart);
+		};
+	}, [routerEvents]);
 
 	useEffect(() => {
 		if (showModal) document.body.classList.add('scroll-lock');
@@ -157,15 +172,16 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 			COOKIE.CONSENT_POLICY_STATE
 		] as TConsentState;
 
-		if (isPrivacyPage) return;
+		if (isPrivacyPage || !isGDPRApplicable) return;
 		if (typeof cookieState === 'undefined' && !isVisible) {
 			setVisibility(true);
 			trackEvent({
 				eventName: 'Consent Banner Viewed',
 				'Is Country Fallback': !countryCode,
 			});
+			setConsentStateCookie('granted'); // avoid showing banner on subsequent SSR pages (_blank)
 		}
-	}, [isPrivacyPage, countryCode, isVisible]);
+	}, [isPrivacyPage, countryCode, isVisible, isGDPRApplicable]);
 
 	const onShowModal = () => {
 		setShowModal(true);
