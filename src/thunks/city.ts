@@ -2,7 +2,6 @@ import { sendLog } from 'Server/logger';
 
 import { notify } from 'Components/common/notify';
 
-import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -37,9 +36,8 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 
 	dispatch(purgeCityUrlCache());
 	dispatch(requestCities());
-	const options = getBaseRequestOptions(getState());
 
-	return fetch(url, options)
+	return fetch(url)
 		.then(response => response.json())
 		.then(citiesList => {
 			citiesList.forEach((city: any) => {
@@ -84,9 +82,8 @@ export const fetchNearByCities =
 			})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
 			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 			dispatch(requestNearbyCities());
-			const options = getBaseRequestOptions(getState());
 
-			return fetch(url, options)
+			return fetch(url)
 				.then(response => response.json())
 				.then(json => {
 					const cityCodes = json

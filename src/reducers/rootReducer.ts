@@ -30,7 +30,6 @@ import { poiStore } from 'Reducers/poi';
 import { pricingStore } from 'Reducers/pricing';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
-import { promoStore } from 'Reducers/promo';
 import { referralStore } from 'Reducers/referral';
 import { reviewStore } from 'Reducers/review';
 import { searchResults } from 'Reducers/search';
@@ -92,7 +91,6 @@ const rootReducer = combineReducers({
 	airportTransfersBookingDataStore,
 	membershipData: membershipReducer,
 	poiStore,
-	promoStore,
 });
 
 export default rootReducer;

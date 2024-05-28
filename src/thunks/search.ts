@@ -3,7 +3,6 @@ import { notify } from 'Components/common/notify';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
-	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -52,11 +51,7 @@ export const fetchSearchResults =
 			)}&limit=${limit}${langParam}${currencyParam}`;
 		dispatch(incrementAPICount());
 
-		const requestOptions = req
-			? { headers: { cookie: req.headers.cookie } }
-			: {};
-		const options = getBaseRequestOptions(getState(), requestOptions);
-
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {

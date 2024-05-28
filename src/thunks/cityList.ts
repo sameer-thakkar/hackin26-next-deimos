@@ -1,5 +1,4 @@
 import { getCitySitemapPageListURLParams } from 'Utils/cityUtils';
-import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
@@ -26,9 +25,8 @@ export const fetchCitiesByParams =
 		dispatch(requestCityListByParams({ params: urlParams }));
 		//fetching status in cityList
 		//fetch / get city object from citiesMap
-		const options = getBaseRequestOptions(getState());
 
-		return fetch(url, options)
+		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
 				dispatch(

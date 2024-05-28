@@ -1,13 +1,4 @@
-import {
-	getEncodedTTDPromoDetails,
-	getUserCountryCode,
-} from 'Utils/stateUtils';
-
-import {
-	ACTIVE_LANGUAGE_CODES,
-	CUSTOM_HEADER,
-	HEADER,
-} from 'Constants/constants';
+import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 
 import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
 import { isServer } from './envUtils';
@@ -75,20 +66,4 @@ export const getApiCurrencyParameter = (
 		? currencyFromUrl
 		: currentCurrencyCode;
 	return currencyCode ? `&currency=${currencyCode}` : '';
-};
-
-export const getBaseRequestOptions = (
-	state: any,
-	baseOptions: RequestInit = {},
-) => {
-	const headers = new Headers(baseOptions?.headers || {});
-
-	const ttdPromoDetails = getEncodedTTDPromoDetails(state);
-	if (ttdPromoDetails?.length) {
-		const country = getUserCountryCode(state);
-		headers.set(CUSTOM_HEADER.FORWARDED_COUNTRY_CODE, country);
-		headers.set(CUSTOM_HEADER.PROMO_DETAILS, ttdPromoDetails);
-	}
-
-	return Object.assign({}, baseOptions, { headers });
 };

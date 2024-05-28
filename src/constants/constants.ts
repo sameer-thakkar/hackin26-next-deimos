@@ -369,27 +369,15 @@ export const COOKIE = {
 	LIVE_INVENTORY: 'live-inventory',
 	CONSENT_POLICY_STATE: 'consent-state',
 	HEADOUT_ATTRIBUTION_TRACKER: 'h-attr',
-	TTD_TGIDS: 'ttd-tgids',
 	PARTNER_TRACE_ID: 'partner-trace-id',
 };
-
-export const PROMOTION_TYPES = {
-	TTD: 'ttd',
-	BAC: 'bac',
-} as const;
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
 
 export const CUSTOM_HEADER = {
 	ORIGIN: 'h-origin',
 	AFFILIATE_CODE: 'affiliate-code',
-	FORWARDED_COUNTRY_CODE: 'X-Forwarded-Country-Code',
-	PROMO_DETAILS: 'X-Promo-Details',
 	PARTNER_TRACE_ID: 'partner-trace-id',
-};
-
-export const CHANNEL_NAME_ID_MAP = {
-	TTD: '6',
 };
 
 export const HEADER = {

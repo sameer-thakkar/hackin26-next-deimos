@@ -6,7 +6,6 @@ import { notify } from 'Components/common/notify';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
-	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -43,9 +42,8 @@ export const fetchCategoriesByCityCode =
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCategories(cityCode));
-		const options = getBaseRequestOptions(getState());
 
-		return fetch(url, options)
+		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
 				dispatch(receiveCategories(cityCode, json, url));
@@ -73,9 +71,7 @@ export const fetchCategoryFeed =
 		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-		const options = getBaseRequestOptions(getState());
-
-		return fetch(url, options)
+		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
 				const { sections, city } = json;
@@ -115,9 +111,8 @@ export const fetchSubcategoryFiltersByCategoryId =
 		})}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-		const options = getBaseRequestOptions(getState());
 
-		return fetch(url, options)
+		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
 				const { subCategories } = json;

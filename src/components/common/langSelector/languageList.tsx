@@ -262,7 +262,7 @@ export const LanguageList = ({
 	}, [selectedDate]);
 
 	useEffect(() => {
-		if (showLoading) return;
+		if(showLoading) return;
 		trackEvent({
 			eventName: 'Variants Viewed',
 			Values: sortedVariantList.map((variant: any) => {

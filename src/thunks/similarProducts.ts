@@ -3,7 +3,6 @@ import { notify } from 'Components/common/notify';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
-	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -33,10 +32,9 @@ const commonFetchSimilarProducts =
 			const url = `${getApiCDNBaseUrl({
 				state: getState(),
 			})}/api/v6/tour-groups/${id}/similar-products?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
-			const requestOptions = req
+			const options = req
 				? { headers: { cookie: req.headers.cookie } }
 				: {};
-			const options = getBaseRequestOptions(getState(), requestOptions);
 
 			return fetch(url, options)
 				.then(response => response.json())

@@ -1,5 +1,4 @@
 import React from 'react';
-import { get } from 'lscache';
 import { destroyCookie, parseCookies } from 'nookies';
 
 import { notify } from 'Components/common/notify';
@@ -11,7 +10,7 @@ import {
 } from 'Utils/analytics';
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
-import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
 import { error as logError } from 'Utils/logUtils';
@@ -212,7 +211,7 @@ const createBooking =
 		bookingRequest: IBookingRequest;
 		paymentToken?: IPaymentToken;
 	}) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: any) => {
 		const {
 			product,
 			pricing,
@@ -261,7 +260,7 @@ const createBooking =
 			subscriptions,
 		});
 
-		const reqHeaders = {
+		const headers = {
 			...(affiliatePublicKey && {
 				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
 			}),
@@ -270,9 +269,8 @@ const createBooking =
 			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 		};
-		const baseRequest = getPostRequest(bookingData, reqHeaders);
-		const request = getBaseRequestOptions(getState(), baseRequest);
 
+		const request = getPostRequest(bookingData, headers);
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 			.then(response => response.json())
 			.then(json => {
@@ -361,7 +359,7 @@ export const makeBooking =
 
 export const validateBookingLivePriceBreakup =
 	({ booking, pricing, product }: any) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: any) => {
 		const timestamp = new Date().getTime();
 		const { id } = product;
 		const {
@@ -378,12 +376,11 @@ export const validateBookingLivePriceBreakup =
 
 		// Disables Confirm & Pay CTA
 		dispatch(makingBooking({ id }));
-		const baseRequest = getPostRequest({
+		const request = getPostRequest({
 			variantBookingRequestList: [variantBookingRequest],
 			priceBreakup,
 			couponCode: promoCode || '',
 		});
-		const request = getBaseRequestOptions(getState(), baseRequest);
 
 		return fetch(
 			`${getApiBaseUrl()}/api/v5/booking/validate-price/`,
