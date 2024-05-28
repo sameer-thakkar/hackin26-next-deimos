@@ -15,6 +15,7 @@ promClient.collectDefaultMetrics({
 const TIME = {
 	SECONDS_IN_DAY: 60 * 60 * 24,
 	SECONDS_IN_HOUR: 60 * 60,
+	SECONDS_IN_MINUTE: 60,
 };
 
 const removeScripts = html => {
@@ -197,13 +198,19 @@ app.prepare().then(() => {
 
 		if (!isAPIRoute && !isBookingFlow) {
 			const isBot = req.headers['x-bot'] === 'true';
+			const isExperiencePage = /-e-\d+/.test(req.path);
+
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
-			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
+			let staleWhileRevalidateTTL = TIME.SECONDS_IN_MINUTE * 10; // regular user staleness ttl
 			let maxAge = null;
 
 			if (isBot) {
 				staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 7;
 				maxAge = TIME.SECONDS_IN_DAY * 4;
+			}
+
+			if (isExperiencePage && !isBot) {
+				maxAge = TIME.SECONDS_IN_HOUR * 3;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
