@@ -2246,6 +2246,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	HIGHLIGHTS: 'Points forts',
 	SEE_MORE_DESCRIPTION: 'Voir plus',
 
+	BROADWAY_FEE: 'Le prix comprend des frais de service de {0}.',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: "Frais d'assurance annulation",
 		CONVENIENCE_FEE: 'Frais de commodité',

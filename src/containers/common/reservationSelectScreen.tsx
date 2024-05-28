@@ -1,6 +1,6 @@
 import { createRef, useEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
-import { useRouter, withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -17,6 +17,7 @@ import { BroadwaySeatmapSelector } from 'Components/common/broadwaySeatmapSelect
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
+import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 import Timer from 'Components/common/timer';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -943,7 +944,17 @@ const BroadwaySelectPage = ({
 							}
 						</span>
 					</h2>
-
+					<Conditional
+						if={
+							activeAccordion.step === BROADWAY_ACCORDION.TOUR &&
+							activeAccordion.isOpen
+						}
+					>
+						<ServiceFeesSubtext
+							pricing={pricing}
+							booking={booking}
+						/>
+					</Conditional>
 					<Conditional if={!isDesktop}>
 						<Conditional
 							if={

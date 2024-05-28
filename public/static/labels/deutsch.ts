@@ -2217,6 +2217,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'Mehr anzeigen',
 
+	BROADWAY_FEE: 'Preis enthält eine Servicegebühr von {0}',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Rücktrittsversicherung',
 		CONVENIENCE_FEE: 'Verwaltungsgebühr',

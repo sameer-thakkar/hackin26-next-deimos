@@ -2219,6 +2219,8 @@ export const IT = {
 	HIGHLIGHTS: 'Punti salienti',
 	SEE_MORE_DESCRIPTION: 'Scopri di più',
 
+	BROADWAY_FEE: 'Il prezzo include una tassa di servizio di {0}.',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: "Assicurazione per l'annullamento",
 		CONVENIENCE_FEE: 'Tassa di amministrazione',

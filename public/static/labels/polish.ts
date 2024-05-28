@@ -2074,4 +2074,6 @@ export const PL = {
 		FLUFFY_LOADING: 'Fluffy się ładuje...',
 		FLUFFY_HEADING: 'Fluffy',
 	},
+
+	BROADWAY_FEE: 'Price includes a {0} service fee',
 };

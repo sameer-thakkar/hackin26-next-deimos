@@ -445,10 +445,6 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 								</span>
 							</TotalPayableRightSection>
 						</BookingTotalPayableWrapper>
-						<ServiceFeesSubtext
-							pricing={pricing}
-							booking={booking}
-						/>
 					</div>
 					<div className='button-container'>
 						<Button

@@ -23,7 +23,6 @@ import {
 	TicketTearPoint,
 } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
-import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 
 import {
 	CalendarIcon,
@@ -240,7 +239,6 @@ export const BookingItineraryCard = ({
 						<div>{strings.CP_TOTAL_PAYABLE}</div>
 						<div>{variantPrice}</div>
 					</PayableWrapper>
-					<ServiceFeesSubtext pricing={pricing} booking={booking} />
 				</PriceBreakupWrapper>
 				{ctaSection}
 			</ItineraryCardBody>

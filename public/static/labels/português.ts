@@ -2220,6 +2220,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	HIGHLIGHTS: 'Destaques',
 	SEE_MORE_DESCRIPTION: 'Ver mais',
 
+	BROADWAY_FEE: 'O preço inclui uma taxa de serviço de {0}',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Taxa do seguro de cancelamento',
 		CONVENIENCE_FEE: 'Taxa de conveniência',

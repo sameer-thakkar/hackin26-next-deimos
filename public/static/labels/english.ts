@@ -2267,6 +2267,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'See more',
 
+	BROADWAY_FEE: 'Price includes a {0} service fee',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Cancellation insurance fee',
 		CONVENIENCE_FEE: 'Convenience fee',

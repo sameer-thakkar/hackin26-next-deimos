@@ -19,7 +19,6 @@ import {
 	TicketWrapper,
 } from 'Containers/desktop/lofiReservationConfirmationModal/styles';
 
-import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import Timer from 'Components/common/timer';
 
 import { CalendarIcon, ClockIcon, UserIcon } from 'Assets/svg/bookingPage';
@@ -208,10 +207,6 @@ const ReservationModal = ({
 								{selectedVariantId ? getVariantPrice() : 0}
 							</span>
 						</BookingTotalPayableWrapper>
-						<ServiceFeesSubtext
-							pricing={pricing}
-							booking={booking}
-						/>
 					</PriceBreakupWrapper>
 					{ctaContent}
 				</BookingDetailsContainer>

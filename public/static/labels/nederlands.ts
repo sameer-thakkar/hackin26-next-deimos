@@ -2198,6 +2198,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	HIGHLIGHTS: 'Hoogtepunten',
 	SEE_MORE_DESCRIPTION: 'Meer',
 
+	BROADWAY_FEE: 'De prijs is inclusief servicekosten van {0}',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Annuleringsverzekering',
 		CONVENIENCE_FEE: 'Administratiekosten',

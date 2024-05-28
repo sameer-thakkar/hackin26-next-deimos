@@ -2256,6 +2256,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	HIGHLIGHTS: 'Lo más destacado',
 	SEE_MORE_DESCRIPTION: 'Ver más',
 
+	BROADWAY_FEE: 'El precio incluye una tasa de servicio de {0}',
+
 	FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Tasa de seguro de cancelación',
 		CONVENIENCE_FEE: 'Tasa de administración',
