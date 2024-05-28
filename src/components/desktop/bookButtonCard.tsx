@@ -79,6 +79,7 @@ const BookNowCard = styled.div`
 	background: ${colors.WHITE};
 
 	.date-selection-wrapper {
+		overflow: hidden;
 		height: 3rem;
 		border: 1px solid ${colors.GREY.E2};
 		border-radius: 0.5rem;

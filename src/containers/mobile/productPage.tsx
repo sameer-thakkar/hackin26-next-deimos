@@ -341,12 +341,13 @@ const FeedSectionHeader = styled.div`
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
-	align-items: center;
+	align-items: start;
 
 	.view-all-link-container {
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		margin-top: 0.2rem;
 
 		.view-all-link-text {
 			color: ${colors.GREY['44']};
@@ -363,6 +364,7 @@ const FeedSectionHeader = styled.div`
 
 const FeedSectionTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	max-width: calc(100vw - 8.25rem);
 `;
 
 const getBookMapCTALangMap = () => {
@@ -377,8 +379,8 @@ const getBookMapCTALangMap = () => {
 
 	return `${langMap} {
 		button {
-			font-size: 1.4rem;
-			line-height: 1.6rem;
+			font-size: 0.875rem;
+			line-height: 1rem;
 			padding: 7px 16px 9px;
 
 			&::before,

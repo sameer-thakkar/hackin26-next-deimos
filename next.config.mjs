@@ -1,13 +1,13 @@
-import withOffline from 'next-offline';
-import bundleAnalyser from '@next/bundle-analyzer';
 import withImages from 'next-images';
+import withOffline from 'next-offline';
 import moduleTranspiler from 'next-transpile-modules';
+import bundleAnalyser from '@next/bundle-analyzer';
 import { withSentryConfig } from '@sentry/nextjs';
 
 import {
 	apiRewrites,
-	internalRewrites,
 	externalRewrites,
+	internalRewrites,
 	oldURLToNewURLRedirects,
 	redirects,
 } from './rewriteRedirects.js';
@@ -220,6 +220,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

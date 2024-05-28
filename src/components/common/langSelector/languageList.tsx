@@ -24,6 +24,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
+	getBooking,
 	getCalendarInventories,
 	getCurrentLanguageCode,
 	getLanguages,
@@ -74,6 +75,7 @@ export const LanguageList = ({
 		selectedTourId,
 		lang,
 		languages,
+		booking: {language}
 	} = useSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		selectedVariantId: getSelectedVariantId(state, id),
@@ -83,6 +85,7 @@ export const LanguageList = ({
 		inventoryData: getCalendarInventories(state, id),
 		lang: getCurrentLanguageCode(state),
 		languages: getLanguages(state),
+		booking: getBooking(state, id)
 	}));
 	const { currency } = pricing ?? {};
 	const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
@@ -103,7 +106,7 @@ export const LanguageList = ({
 				.code,
 		}).filter((tour: any) => !tour.hasDuplicateProperty);
 		return { sortedVariantList };
-	}, [inventoryData, lang, languages, pricing, selectedDate]);
+	}, [inventoryData, lang, languages, pricing, selectedDate, language]);
 
 	const onTourSelect = ({
 		tourId,

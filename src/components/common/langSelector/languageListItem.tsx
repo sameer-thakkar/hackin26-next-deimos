@@ -13,7 +13,6 @@ import SkeletonLoader from 'Components/common/skeletonLoader';
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
-import { trackEvent } from 'Utils/analytics';
 import { getGuidedTourLanguageCode } from 'Utils/bookingFlowUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
@@ -21,7 +20,6 @@ import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 export const LanguageListItem = ({
@@ -136,9 +134,7 @@ export const LanguageListItem = ({
 								closestAvailable?.isFutureDate
 									? strings.NEXT_AVAILABLE
 									: strings.PREV_AVAILABLE
-							} 
-											${closestAvailable?.closestAvailableDate}
-											`}
+							} ${closestAvailable?.closestAvailableDate}`}
 						</span>
 						<RightArrowChevron
 							width='10'

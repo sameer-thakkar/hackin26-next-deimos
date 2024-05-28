@@ -92,7 +92,11 @@ const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 		{children ? (
 			children
 		) : (
-			<LSpan className={`label ${className}`} id='checkbox-label'>
+			<LSpan
+				className={`label ${className}`}
+				onClick={onToggle}
+				id='checkbox-label'
+			>
 				{text}
 			</LSpan>
 		)}

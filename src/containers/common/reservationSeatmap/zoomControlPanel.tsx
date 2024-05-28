@@ -22,7 +22,7 @@ export const ZoomControlPanelComponent = ({
 		>
 			<MiniMap
 				css={{
-					borderRadius: '0.75rem',
+					borderRadius: '0.4688rem',
 				}}
 				className='minimap'
 				height={isDesktop ? 100 : 130}

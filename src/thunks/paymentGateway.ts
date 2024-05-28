@@ -39,6 +39,12 @@ export const fetchPaymentGateway =
 		const customHeaders = new Headers();
 		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
 
+		if (!id) {
+			sendLogToSentry('payment gateway api - tgid not found', {
+				extra: { query, url, customHeaders },
+			});
+		}
+
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())
 			.then(json => {

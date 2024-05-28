@@ -25,8 +25,9 @@ import TourSlotsListBase from '../common/tourSlotsList';
 
 import TourSlotsComponent from './tourSlotsComponent';
 
-const TourSlotsListWrapper = styled.div`
+const TourSlotsListWrapper = styled.div<{ nextCTAVisible?: boolean }>`
 	padding: 0 1.5rem;
+	margin-bottom: ${({ nextCTAVisible }) => nextCTAVisible && '5rem'};
 
 	.tour-slots-wrapper {
 		border: 1px solid ${colors.GREY_DS.G6};
@@ -345,6 +346,7 @@ class TourSlotsList extends TourSlotsListBase {
 				className={`tour-slots-list-wrapper ${
 					(this.props as any).seatSelection ? 'selection' : ''
 				}`}
+				nextCTAVisible={!!this.props.highlightedTourId}
 			>
 				{this.getTourSlotsComponents()}
 				<StyledNextBtnBottomBar

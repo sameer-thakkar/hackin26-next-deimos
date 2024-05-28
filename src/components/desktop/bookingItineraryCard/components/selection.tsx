@@ -303,7 +303,11 @@ export const SelectionLayout = ({
 									? 'tour preference'
 									: 'date and time'
 							}`}
-							title='Edit date'
+							title={`Edit ${
+								isVariantEdit
+									? 'tour preference'
+									: 'date and time'
+							}`}
 							role='button'
 							data-qa-marker={qaMarker && `${qaMarker}-edit`}
 							$isMobileStrip={isMobileStrip}

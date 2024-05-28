@@ -306,7 +306,7 @@ export const ProductTitleRatingsWrapper = styled.div<{
 
 const StickyWrapper = styled.div<{ $isMultiLayout: boolean }>`
 	position: sticky;
-	top: 8.875rem;
+	top: 9.75rem;
 `;
 
 const SimilarProductsListWrapper = styled.div`
@@ -1345,7 +1345,7 @@ class ProductPageElements extends ProductPageBase {
 							<SimilarProductList
 								similarProductIds={similarProductIds}
 							/>
-						</FeedSectionContainer>
+						</FeedSectionContainer>w
 					</Conditional>
 
 					<Conditional if={showTopAttractions}>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 
@@ -123,7 +123,7 @@ type BookingFlowDataProps = {
 
 type BookingFlowDataState = any;
 
-class BookingFlowData extends React.Component<
+class BookingFlowData extends Component<
 	BookingFlowDataProps,
 	BookingFlowDataState
 > {
@@ -483,8 +483,8 @@ class BookingFlowData extends React.Component<
 			cookies,
 		} = this.props;
 		const { userCountryCode } = userGeoLocation;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onFetchPaymentGateway({
+
+		onFetchPaymentGateway?.({
 			id,
 			lang,
 			tourCity: getTourCityCode(product),

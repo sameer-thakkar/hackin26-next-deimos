@@ -193,6 +193,7 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 	return (
 		<SectionsTabCarouselContainer
 			ref={sectionsTabCarouselContainerRef}
+			isOnCollectionsPage={isOnCollectionsPage}
 			className={containerClass}
 		>
 			<DynamicWidthContentCarousel {...settings}>
