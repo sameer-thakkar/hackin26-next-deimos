@@ -1,3 +1,5 @@
+import { toBase64 } from 'Components/common/image/util';
+
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { generateFilterKey } from 'Utils/gen';
@@ -20,6 +22,7 @@ import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
+	PROMOTION_TYPES,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -898,6 +901,11 @@ export const getSubCategoryFiltersDataByCategoryId = (
 
 	return categoriesStore[reduxKey][categoryId] ?? [];
 };
+
+export const getEncodedTTDPromoDetails = (state: any): string =>
+	Object.keys(state?.promoStore ?? {}).length
+		? toBase64(JSON.stringify(state?.promoStore))
+		: '';
 
 export const getFetchPoiInfoBaseApiUrl = (
 	state: any,

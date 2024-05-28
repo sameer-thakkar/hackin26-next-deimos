@@ -9,7 +9,7 @@ import {
 	getBreakupRequest,
 	getComboBreakupRequest,
 } from 'Utils/bookingUtils';
-import { getPostRequest } from 'Utils/fetchUtils';
+import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
@@ -81,8 +81,9 @@ export const fetchBreakup =
 
 		if (!breakupRequest) return;
 
-		const request = getPostRequest(breakupRequest);
+		const baseRequest = getPostRequest(breakupRequest);
 		dispatch(incrementAPICount());
+		const request = getBaseRequestOptions(getState(), baseRequest);
 
 		return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
 			.then(response => response.json())
@@ -126,7 +127,7 @@ export const fetchSeatmapBreakup =
 
 
 		({ id, booking, pricing }) =>
-		(dispatch: any) => {
+		(dispatch: any, getState: any) => {
 			const promoCode = booking?.promoObject?.promoCode;
 			const timestamp = new Date().getTime();
 
@@ -137,7 +138,8 @@ export const fetchSeatmapBreakup =
 				pricing,
 				applyingPromo: true,
 			});
-			const request = getPostRequest(bookingDetails);
+			const baseRequest = getPostRequest(bookingDetails);
+			const request = getBaseRequestOptions(getState(), baseRequest);
 
 			dispatch(incrementAPICount());
 			const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;

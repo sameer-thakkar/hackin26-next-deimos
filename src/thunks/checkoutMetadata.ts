@@ -1,6 +1,6 @@
 import { notify } from 'Components/common/notify';
 
-import { getPostRequest } from 'Utils/fetchUtils';
+import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -39,10 +39,12 @@ export const fetchCheckoutMetadata =
 		)
 			return Promise.resolve();
 		dispatch(requestCheckoutMetadata({ id }));
-		const options = getPostRequest({
+		const baseOptions = getPostRequest({
 			language: lang.toUpperCase(),
 			checkoutBookingComponents: requestArray,
 		});
+		const options = getBaseRequestOptions(getState(), baseOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {

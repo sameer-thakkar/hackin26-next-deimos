@@ -3,7 +3,10 @@ import cookies from 'nookies';
 import { notify } from 'Components/common/notify';
 
 import { validateLiveInventoryFromCache } from 'Utils/bookingFlowUtils';
-import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import {
+	getApiCurrencyParameter,
+	getBaseRequestOptions,
+} from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
@@ -81,7 +84,10 @@ export const fetchCalendarInventories =
 
 		dispatch(requestCalendarInventories({ id, tourId }));
 
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const baseOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), baseOptions);
 
 		return fetch(url, options)
 			.then(response => response.json())

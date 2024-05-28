@@ -5,6 +5,7 @@ import { notify } from 'Components/common/notify';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
+	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -36,7 +37,11 @@ export const fetchProductCards =
 		})}/api/v6/tour-groups/?ids[]=${productIds.join(
 			',',
 		)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
@@ -104,7 +109,10 @@ export const fetchProduct =
 			dispatch(requestProduct({ id }));
 		}
 
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
 
 		return fetch(url, options)
 			.then(response => response.json())

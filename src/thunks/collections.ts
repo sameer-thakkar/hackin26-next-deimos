@@ -8,6 +8,7 @@ import { notify } from 'Components/common/notify';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
+	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -106,8 +107,9 @@ export const fetchCollectionsInfoById =
 
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
+		const options = getBaseRequestOptions(getState());
 
-		return fetch(url)
+		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
 				dispatch(decrementAPICount());
@@ -236,8 +238,9 @@ export const fetchCollections =
 		} else {
 			dispatch(requestCollectionByCityCode(cityCode));
 		}
+		const options = getBaseRequestOptions(getState());
 
-		return fetch(url)
+		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
 				const {
@@ -308,8 +311,9 @@ export const fetchCollectionBasicsByIds =
 		})}/api/v1/collection?ids[]=${collectionIdParam}${langParam}${currencyParam}`;
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+		const options = getBaseRequestOptions(getState());
 
-		return fetch(url)
+		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
 				const { collections } = json;

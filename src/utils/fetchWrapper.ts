@@ -5,8 +5,6 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 
 import { LOG_CATEGORIES } from 'Constants/constants';
 
-import 'isomorphic-fetch';
-
 import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {
