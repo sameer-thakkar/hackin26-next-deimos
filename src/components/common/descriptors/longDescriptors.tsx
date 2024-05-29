@@ -45,8 +45,15 @@ import {
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
-import { getOperatingHoursInfo } from 'Utils/productUtils';
+import {
+	formatDurationToHoursMinutes,
+	getDurationInDays,
+	getDurationInHours,
+} from 'Utils/dateUtils';
+import {
+	getCancellationPolicyString,
+	getOperatingHoursInfo,
+} from 'Utils/productUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -134,14 +141,21 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 		setShowOhTable(false);
 	};
 
+	const cancellationText =
+		cancellationPolicy?.cancellableUpTo >= 4320
+			? strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_DAYS
+			: strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS;
+
 	const LONG_DESCRIPTORS_MAP: Record<string, any> = {
 		FREE_CANCELLATION: {
 			icon: <FreeCancellationSvg />,
 			background: colors.FADED_GREEN,
 			label: strings.PPD_FREE_CANCEL,
 			subtext: strings.formatString(
-				strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS,
-				Math.floor(cancellationPolicy.cancellableUpTo / 60),
+				cancellationText,
+				cancellationPolicy?.cancellableUpTo >= 4320
+					? getDurationInDays(cancellationPolicy.cancellableUpTo)
+					: getDurationInHours(cancellationPolicy.cancellableUpTo),
 			),
 		},
 		EXTENDED_VALIDITY: {

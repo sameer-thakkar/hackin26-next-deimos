@@ -1328,6 +1328,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Cancelación gratuita hasta {0} horas antes del comienzo de tu experiencia',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Cancelación gratuita hasta {0} días antes del inicio de la experiencia.',
 		CANCELLATION_ANYTIME:
 			'Cancelación gratuita en cualquier momento antes del comienzo de tu experiencia',
 	},

@@ -1283,6 +1283,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Free cancellation up to {0} days before the start of your experience',
 		CANCELLATION_ANYTIME:
 			'Free cancellation anytime before the start of your experience',
 	},

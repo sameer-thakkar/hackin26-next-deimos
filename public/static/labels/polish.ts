@@ -1103,6 +1103,8 @@ export const PL = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Darmowe anulowanie do {0} godz. przed rozpoczęciem wycieczki',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Darmowe anulowanie do {0} dni przed rozpoczęciem wycieczki',
 		CANCELLATION_ANYTIME:
 			'Darmowe anulowanie w dowolnym momencie przed rozpoczęciem wycieczki',
 	},

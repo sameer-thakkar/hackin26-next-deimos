@@ -1294,6 +1294,8 @@ export const IT = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			"Cancellazione gratuita fino a {0} ore prima dell'inizio della tua esperienza",
+		CANCELLATION_BEFORE_X_DAYS:
+			"Puoi annullare gratuitamente fino a {0} giorni prima dell'inizio della tua esperienza",
 		CANCELLATION_ANYTIME:
 			"Cancellazione gratuita in qualsiasi momento prima dell'inizio dell'esperienza",
 	},

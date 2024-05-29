@@ -1286,6 +1286,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Cancelamento gratuito até {0} horas antes do início da sua experiência',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Cancelamento gratuito até {0} dias antes do início da experiência',
 		CANCELLATION_ANYTIME:
 			'Cancelamento gratuito a qualquer momento antes do início da sua experiência',
 	},

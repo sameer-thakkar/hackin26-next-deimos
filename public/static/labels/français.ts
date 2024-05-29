@@ -1309,6 +1309,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			"Annulation gratuite jusqu'à {0} heures avant le début de votre activité.",
+		CANCELLATION_BEFORE_X_DAYS:
+			"Annulation gratuite jusqu'à {0} jours avant le début de l'expérience.",
 		CANCELLATION_ANYTIME:
 			'Annulation gratuite à tout moment avant le début de votre activité',
 	},

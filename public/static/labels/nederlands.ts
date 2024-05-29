@@ -1269,6 +1269,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Gratis annulering tot {0} uur voor aanvang van uw ervaring',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Gratis annuleren tot {0} dagen voor aanvang van je ervaring',
 		CANCELLATION_ANYTIME:
 			'Gratis annulering op elk moment voor het begin van uw ervaring',
 	},

@@ -1295,6 +1295,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Kostenfreie Stornierung bis zu {0} Stunden vor Beginn Ihres Erlebnisses',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Kostenlose Stornierung bis zu {0} Tage vor Beginn des Erlebnisses.',
 		CANCELLATION_ANYTIME:
 			'Kostenfreie Stornierung vor Beginn Ihres Erlebnisses',
 	},
