@@ -6,6 +6,7 @@ import { checkLastVisitedInDays } from 'Utils/dateUtils';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
+	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { generateFilterKey } from 'Utils/gen';
@@ -68,7 +69,11 @@ export const fetchProductList =
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestProductList({ cityCode, params }));
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
@@ -198,7 +203,11 @@ export const fetchProductListByCategoryId =
 			});
 		}
 		dispatch(requestProductList({ cityCode, params }));
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
@@ -276,7 +285,11 @@ export const fetchProductListBySubCategoryId =
 			});
 		}
 		dispatch(requestProductList({ cityCode, params }));
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
@@ -321,7 +334,11 @@ export const fetchProductListByTag =
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
 		dispatch(requestProductList({ cityCode, params }));
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
@@ -389,7 +406,11 @@ export const fetchProductListByPersonaId =
 				params: personaParam,
 			}),
 		);
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {

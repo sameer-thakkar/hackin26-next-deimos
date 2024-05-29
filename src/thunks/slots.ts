@@ -1,6 +1,9 @@
 import { notify } from 'Components/common/notify';
 
-import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import {
+	getApiCurrencyParameter,
+	getBaseRequestOptions,
+} from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
@@ -24,8 +27,9 @@ export const fetchSlots =
 			const url = `${getApiCDNBaseUrl({
 				state: getState(),
 			})}/api/v6/tour-groups/slots/get/${productId}?for-days=${forDays}${currencyParam}`;
+			const options = getBaseRequestOptions(getState());
 
-			return fetch(url)
+			return fetch(url, options)
 				.then(response => response.json())
 				.then(slotsJson => {
 					dispatch(receiveSlots(productId, slotsJson));

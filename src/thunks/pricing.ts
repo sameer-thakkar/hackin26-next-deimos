@@ -9,6 +9,7 @@ import { validateLiveInventoryFromCache } from 'Utils/bookingFlowUtils';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
+	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -130,7 +131,10 @@ export const fetchPricingForRange =
 				  });
 
 		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(getState(), requestOptions);
 
 		return fetch(url, options)
 			.then(response => response.json())

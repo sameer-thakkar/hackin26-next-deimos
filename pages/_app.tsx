@@ -108,6 +108,7 @@ import { changeCurrency } from 'Actions/currency';
 import { setUserAgent } from 'Actions/device';
 import { changeLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
+import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
 
@@ -120,6 +121,7 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	CHANNEL_NAME_ID_MAP,
 	COOKIE,
 	EVENTS,
 	HEADER,
@@ -939,6 +941,32 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
 	}
 
+	// TTD Promo Handler
+	const ttdProductId = query?.product_id;
+	if (ttdProductId) {
+		const activeTTDTgid = pathname.includes('/tour')
+			? ttdProductId || query?.id
+			: null;
+		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
+		const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+
+		if (activeTTDTgid && !currentTgids.includes(activeTTDTgid)) {
+			currentTgids.push(activeTTDTgid);
+			setCookie(ctx, COOKIE.TTD_TGIDS, currentTgids.join(','), {
+				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
+				path: '/',
+			});
+		}
+		cookies[COOKIE.TTD_TGIDS] = currentTgids.join(',');
+	}
+	if (cookies[COOKIE.TTD_TGIDS]) {
+		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
+		const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+		store.dispatch(
+			setPromoDetails({ ttd: { tourGroupIds: currentTgids } }),
+		);
+	}
+
 	if (location.asPath.includes(`/audio-guide/deeplink`)) {
 		return redirectTo(res, `/audio-guide`, 301);
 	}
@@ -1065,7 +1093,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 
 		const currencyFromUrl = getCurrencyFromUrl(location);
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
-		const countryCode = req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE];
+		const countryCode =
+			req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE] || query.countryCode;
 
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);

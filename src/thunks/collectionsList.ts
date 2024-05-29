@@ -1,5 +1,8 @@
 import { getCollectionSitemapPageListURLParams } from 'Utils/collectionsUtils';
-import { getApiLanguageParameter } from 'Utils/fetchUtils';
+import {
+	getApiLanguageParameter,
+	getBaseRequestOptions,
+} from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
@@ -31,8 +34,9 @@ export const fetchCollectionsByParams =
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestCollectionListByParams({ params: urlParams }));
+		const options = getBaseRequestOptions(getState());
 
-		return fetch(url)
+		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
 				dispatch(
