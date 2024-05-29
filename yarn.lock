@@ -2162,16 +2162,17 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.43.9":
-  version "1.43.9"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.43.9/79fd09c41db8a60ce9dc9e967b1d76bea593f576#79fd09c41db8a60ce9dc9e967b1d76bea593f576"
-  integrity sha512-d+mhLSYjmulFzi0gq+psk/2FT+HnA5h9LFidC/9NGELnY+5W4Pi3s+udIHMTC9FTJtsxt9e58NmYfZDUFv9P9A==
+"@headout/aqua@1.44.1":
+  version "1.44.1"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.44.1/dac27920f5502b56a810fd3464687a49b007beb6#dac27920f5502b56a810fd3464687a49b007beb6"
+  integrity sha512-FLgiCD2YTzNpmPlVBOlGBserFvE1+W6MpMBGBTsH+Vl+PKBjTxad++cNIJhGG6a3q2QLVzLMJFkge9+p3wR5Yw==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
     axios "^0.26.1"
     dayjs "^1.11.0"
     fuse.js "^6.6.2"
+    jotai "^2.8.0"
     react-native-shadow-2 "^6.0.6"
 
 "@headout/brok@1.1.2":
@@ -11915,6 +11916,11 @@ jetifier@^1.6.2:
   version "1.6.8"
   resolved "https://registry.yarnpkg.com/jetifier/-/jetifier-1.6.8.tgz#e88068697875cbda98c32472902c4d3756247798"
   integrity sha512-3Zi16h6L5tXDRQJTb221cnRoVG9/9OvreLdLU2/ZjRv/GILL+2Cemt0IKvkowwkDpvouAU1DQPOJ7qaiHeIdrw==
+
+jotai@^2.8.0:
+  version "2.8.2"
+  resolved "https://registry.yarnpkg.com/jotai/-/jotai-2.8.2.tgz#daa4333716868675c95c3b0b90d587768717ff31"
+  integrity sha512-AU+EU82YqP94izfbGYQQL3oa/06gmn+Ijf/CKx0QybAURtbqh2e4N6zA2fxeIh0JEUgASF6z5IhagJ8NicR95A==
 
 jpeg-js@^0.4.1, jpeg-js@^0.4.3:
   version "0.4.4"
