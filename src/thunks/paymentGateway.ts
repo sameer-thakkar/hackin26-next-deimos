@@ -6,6 +6,7 @@ import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import {
+	embedPaypalSDKScript,
 	getApplePaySupportType,
 	getGooglePaySupportType,
 } from 'Utils/paymentUtils';
@@ -15,7 +16,12 @@ import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { CUSTOM_HEADER, GOOGLE_PAY, PAYMENT_METHOD } from 'Constants/constants';
+import {
+	CUSTOM_HEADER,
+	GOOGLE_PAY,
+	PAYMENT_METHOD,
+	PAYPAL_SDK,
+} from 'Constants/constants';
 
 export const fetchPaymentGateway =
 	({ id, lang = 'en', tourCity, userCountryCode, cookies }: any) =>
@@ -52,6 +58,21 @@ export const fetchPaymentGateway =
 					...(json?.supportedPaymentMethods || []),
 				];
 				const user = getUser(state);
+				const paypalConfig = supportedPaymentMethods.filter(
+					({ paymentMethod }) =>
+						paymentMethod === PAYMENT_METHOD.PAYPAL,
+				)?.[0];
+
+				const shouldEmbedPaypalScript =
+					typeof window !== 'undefined' &&
+					!document.getElementById(PAYPAL_SDK) &&
+					!!paypalConfig?.metadata;
+
+				if (shouldEmbedPaypalScript) {
+					embedPaypalSDKScript({
+						paypalConfig,
+					});
+				}
 
 				const googlePayPaymentMethodListingException =
 					googlePaySupport === GOOGLE_PAY.SUPPORT_TYPE.ACTIVE &&

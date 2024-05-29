@@ -1559,6 +1559,8 @@ export const AR = {
 	DO_NOT_REFRESH: 'من فضلك لا تغلق أو تحدث هذه الصفحة.',
 	TRANSACTION_FAILED: 'فشل الاجراء',
 	RETRY: 'أعد محاولة',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'فشل الدفع، يرجى إعادة المحاولة أو استخدام طريقة أخرى',
 	THREE_DS_FAILURE:

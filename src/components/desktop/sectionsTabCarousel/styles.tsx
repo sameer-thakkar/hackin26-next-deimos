@@ -17,7 +17,9 @@ export const SectionsTabCarouselContainer = styled.div<{
 	top: 8rem;
 	background: ${colors.WHITE};
 	z-index: 6;
-	${({ isOnCollectionsPage }) => isOnCollectionsPage&&`
+	${({ isOnCollectionsPage }) =>
+		isOnCollectionsPage &&
+		`
 		width: 100vw;
 		margin-left: calc((100vw - 75rem) / -2);
 	`}

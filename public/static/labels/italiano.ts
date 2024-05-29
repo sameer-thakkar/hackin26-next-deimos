@@ -1698,6 +1698,8 @@ export const IT = {
 	DO_NOT_REFRESH: 'Ti preghiamo di non chiudere o aggiornare questa pagina.',
 	TRANSACTION_FAILED: 'Transazione non riuscita',
 	RETRY: 'Riprova',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'Il pagamento non è riuscito, si prega di riprovare o di utilizzare un altro metodo.',
 	THREE_DS_FAILURE:

@@ -798,21 +798,30 @@ export const bookings = (
 			};
 		}
 		case ActionTypes.SET_BOOKING_RESPONSE_DATA: {
-			const { id, bookingResponse } = action;
-			bookingResponse.duration = bookingResponse.bookings[0].duration;
-			bookingResponse.inventoryDiscount =
-				bookingResponse.bookings[0].inventoryDiscount;
-			bookingResponse.inventoryLocalDate =
-				bookingResponse.bookings[0].inventoryLocalDate;
-			bookingResponse.inventoryLocalTime =
-				bookingResponse.bookings[0].inventoryLocalTime;
-			bookingResponse.freeTourInfo =
-				bookingResponse.bookings[0].freeTourInfo;
+			const {
+				id,
+				bookingResponse,
+				resetBookingResponse = false,
+			} = action;
+
+			if (!resetBookingResponse) {
+				bookingResponse.duration = bookingResponse.bookings[0].duration;
+				bookingResponse.inventoryDiscount =
+					bookingResponse.bookings[0].inventoryDiscount;
+				bookingResponse.inventoryLocalDate =
+					bookingResponse.bookings[0].inventoryLocalDate;
+				bookingResponse.inventoryLocalTime =
+					bookingResponse.bookings[0].inventoryLocalTime;
+				bookingResponse.freeTourInfo =
+					bookingResponse.bookings[0].freeTourInfo;
+			}
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
-					bookingResponse: bookingResponse,
+					bookingResponse: resetBookingResponse
+						? initialBookingState.bookingResponse
+						: bookingResponse,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -823,14 +832,16 @@ export const bookings = (
 			};
 		}
 		case ActionTypes.SET_BOOKING_ID: {
-			const { id, bookingResponse } = action;
+			const { id, bookingResponse, resetBookingId = false } = action;
 			let booking = state?.[id];
 			if (booking) {
 				const isCombo = bookingResponse?.bookings?.length > 1;
 				if (isCombo) {
 					bookingResponse.bookings.forEach((bookingInfo: any) => {
 						const { tourId } = bookingInfo;
-						const bookingId = getBookingId(bookingResponse, tourId);
+						const bookingId = resetBookingId
+							? null
+							: getBookingId(bookingResponse, tourId);
 						const comboSelections = {
 							[tourId]: {
 								bookingId,
@@ -839,8 +850,9 @@ export const bookings = (
 						booking = customMergeDeep(booking, { comboSelections });
 					});
 				} else {
-					// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-					const bookingId = getBookingId(bookingResponse);
+					const bookingId = resetBookingId
+						? null
+						: getBookingId(bookingResponse);
 					booking = {
 						...booking,
 						bookingId: bookingId,

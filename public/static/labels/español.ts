@@ -1731,6 +1731,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	DO_NOT_REFRESH: 'Por favor, no cierres ni actualices esta página.',
 	TRANSACTION_FAILED: 'La transacción ha fallado',
 	RETRY: 'Reintentar',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'Pago fallido, por favor reinténtelo o utilice otro método.',
 	THREE_DS_FAILURE:

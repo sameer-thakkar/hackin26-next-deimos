@@ -1468,6 +1468,8 @@ export const PL = {
 	DO_NOT_REFRESH: 'Nie zamykaj ani nie odświeżaj tej strony.',
 	TRANSACTION_FAILED: 'Transakcja nie powiodła się',
 	RETRY: 'Powtórz',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	THREE_DS_FAILURE:
 		'Nie mogliśmy uwierzytelnić tej transakcji ze względu na naruszenie bezpieczeństwa. ' +

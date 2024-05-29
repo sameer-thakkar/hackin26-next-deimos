@@ -115,6 +115,7 @@ import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
+	LIVE_PRICING,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -214,25 +215,19 @@ const CheckoutBookButtonWrapper = styled.div`
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	handleBookButtonClick = (position: string, applePaySession: any = null) => {
-		const { paymentMethod, livePricingReady } = this.state;
+	validateBookingRequest = (position = 'Checkout Form') => {
+		const { paymentMethod } = this.state;
 		const {
 			booking,
 			paymentCard,
-			user,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
-			product,
 		} = this.props;
-		const { livePricingSupported } = product;
-		const isLivePricingEnabled = checkIsLivePricingEnabled(
-			PAGE_TYPE.CHECKOUT,
-			livePricingSupported,
-		);
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
 			this.getProcessedData();
+
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -245,28 +240,49 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isCombo: this.isCombo,
 			tour,
 		});
+
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 			position,
 		});
+
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: false });
 			return;
 		}
+
+		if (!bookingDataValidity.isValid) {
+			notify.show(bookingDataValidity.error, 'error', 3000);
+			// wait for the card errors' calculation (depends on forceValidate)
+			setTimeout(() => scrollToFirstInputError({ isMobile: false }), 100);
+		}
+
+		return bookingDataValidity;
+	};
+
+	handleBookButtonClick = (position: string, applePaySession: any = null) => {
+		const { product, booking, user } = this.props;
+		const { livePricingSupported } = product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+
+		const bookingDataValidity = this.validateBookingRequest(position);
+
+		if (!bookingDataValidity) return;
+
 		if (bookingDataValidity.isValid) {
-			if (isLivePricingEnabled && !livePricingReady) {
-				return this.performLivePriceCheck(position);
+			if (isLivePricingEnabled && !this.state.livePricingReady) {
+				return this.performLivePriceCheck();
 			}
 
 			if (!user) {
 				identifyGuestUser(booking);
 			}
-			this.initiateBooking(applePaySession);
-		} else {
-			notify.show(bookingDataValidity.error, 'error', 3000);
-			// wait for the card errors' calculation (depends on forceValidate)
-			setTimeout(() => scrollToFirstInputError({ isMobile: false }), 100);
+
+			return this.initiateBooking(applePaySession);
 		}
 	};
 
@@ -279,9 +295,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		});
 	};
 
-	performLivePriceCheck = (position: string) => {
-		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
-			this.props;
+	performLivePriceCheck = async () => {
+		const {
+			onValidateBookingLivePriceBreakup,
+			booking,
+			pricing,
+			product,
+			user,
+		} = this.props;
 
 		let applePaySession: any = null;
 		if (this.state.paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
@@ -294,30 +315,34 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				livePriceCheckInProgress: true,
 			});
 		}
-		onValidateBookingLivePriceBreakup({
+
+		const { priceDelta } = await onValidateBookingLivePriceBreakup({
 			booking,
 			pricing,
 			product,
-		}).then(({ priceDelta }: { priceDelta: number }) => {
-			if (typeof priceDelta === 'number' && priceDelta !== 0) {
-				this.setState({
-					showLivePricePopup: true,
-					livePricingReady: true,
-					livePriceCheckInProgress: false,
-				});
-			} else {
-				// If Prices have not changed, proceed to make booking.
-				this.setState(
-					{
-						livePricingReady: true,
-						livePriceCheckInProgress: false,
-					},
-					() => {
-						this.onBookNowClick(position, applePaySession);
-					},
-				);
-			}
 		});
+
+		if (typeof priceDelta === 'number' && priceDelta !== 0) {
+			this.setState({
+				showLivePricePopup: true,
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			});
+
+			return LIVE_PRICING.PRICE_CHANGED;
+		} else {
+			// If Prices have not changed, proceed to make booking.
+			this.setState({
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			});
+
+			if (!user) {
+				identifyGuestUser(booking);
+			}
+
+			return this.initiateBooking(applePaySession);
+		}
 	};
 
 	onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
@@ -822,13 +847,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			booking,
-			pricing,
 			product,
 		} = this.props;
 		const { selectedTourId } = booking;
-		const inventory = getSelectedInventory(pricing, booking);
-		const { paxAvailability } = inventory;
-
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -1171,6 +1192,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						paymentMethod={this.state.paymentMethod}
 						flowType={product?.flowType}
 						deactivated={deactivated}
+						validateBookingRequest={() => {
+							this.setState({ forceValidate: true });
+							return this.validateBookingRequest();
+						}}
+						getBookingRequest={this.getBookingRequest}
+						paypalOnClick={this.handleBookButtonClick}
+						onPaymentCapture={this.props.onStageChange}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>
@@ -1234,6 +1262,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			setPaymentError,
 			location,
+			supportedPaymentMethods,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1283,6 +1312,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			);
 		};
 		const isReservationFlowType = isReservationFlow(product);
+		const shouldRenderPaypalViaSDK = supportedPaymentMethods?.filter(
+			({ paymentMethod }: any) => paymentMethod === PAYMENT_METHOD.PAYPAL,
+		)?.[0]?.metadata;
 
 		if (showLoader) {
 			return <PageLoader />;
@@ -1400,13 +1432,29 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									selectedVariantId,
 								)}
 								showPriceChangeStrip={showPriceChangeStrip}
+								validateBookingRequest={() => {
+									this.setState({ forceValidate: true });
+									return this.validateBookingRequest();
+								}}
+								getBookingRequest={this.getBookingRequest}
+								paypalOnClick={this.handleBookButtonClick}
+								onPaymentCapture={this.props.onStageChange}
 							/>
 						</BookingCardCheckoutWrapper>
 					</Container>
 					<Conditional if={showLivePricePopup}>
 						<LivePriceModal
 							id={id}
-							onCheckout={() => this.onBookNowClick()}
+							onCheckout={() => {
+								if (
+									paymentMethod === PAYMENT_METHOD.PAYPAL &&
+									shouldRenderPaypalViaSDK
+								) {
+									this.onLivePriceModalClose();
+								} else {
+									this.onBookNowClick();
+								}
+							}}
 							onClose={this.onLivePriceModalClose}
 							isDesktop
 						/>

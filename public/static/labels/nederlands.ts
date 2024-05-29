@@ -1678,6 +1678,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	DO_NOT_REFRESH: 'Sluit of ververs deze pagina a.u.b. niet.',
 	TRANSACTION_FAILED: 'Transactie mislukt',
 	RETRY: 'Opnieuw proberen',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'Betaling mislukt, probeer het opnieuw of gebruik een andere methode.',
 	THREE_DS_FAILURE:

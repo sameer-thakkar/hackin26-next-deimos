@@ -1,4 +1,5 @@
-import React from 'react';
+import { Component } from 'react';
+// eslint-disable-next-line import/no-named-as-default
 import Router from 'next/router';
 import styled from 'styled-components';
 
@@ -183,7 +184,7 @@ type Props = {
 
 type State = any;
 
-export class ProductMainCheckout extends React.Component<Props, State> {
+export class ProductMainCheckout extends Component<Props, State> {
 	state = {
 		forceValidate: false,
 		exitSurveyVisible: false,
@@ -956,24 +957,19 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		}
 	};
 
-	initiateBooking = (applePaySession: any = null) => {
+	getBookingRequest = () => {
 		const {
 			product,
 			pricing,
 			booking,
 			paymentCard,
 			user,
-			makeBooking,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 			customPaymentFieldValues,
-			onStageChange,
-			resetBookingStatus,
 		} = this.props;
 		const { paymentMethod, userSubscribed } = this.state;
-		const { id, livePricingSupported } = product;
-		const { billableCurrency, billablePrice } = this.getProcessedData();
-		const { code } = billableCurrency;
+
 		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
@@ -982,10 +978,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			paymentGatewayCredentials,
 			paymentGateway,
 		});
-		const isLivePricingEnabled = checkIsLivePricingEnabled(
-			PAGE_TYPE.CHECKOUT,
-			livePricingSupported,
-		);
 
 		const externalPaymentSourceInfo =
 			paymentMethod && customPaymentFieldValues?.[paymentMethod]
@@ -994,8 +986,9 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		const subscriptions = {
 			whatsApp: userSubscribed,
 		};
-		const bookingRequest = {
-			id,
+
+		return {
+			id: product?.id,
 			product,
 			pricing,
 			booking,
@@ -1009,6 +1002,22 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			externalPaymentSourceInfo,
 			subscriptions,
 		};
+	};
+
+	initiateBooking = (applePaySession: any = null) => {
+		const { product, makeBooking, onStageChange, resetBookingStatus } =
+			this.props;
+		const { paymentMethod } = this.state;
+		const { livePricingSupported } = product;
+		const { billableCurrency, billablePrice } = this.getProcessedData();
+		const { code } = billableCurrency;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+
+		const bookingRequest = this.getBookingRequest();
 
 		const makeCustomBooking = (
 			onSuccess: any,
@@ -1049,6 +1058,14 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 						resetBookingStatus?.(bookingRequest.id);
 					}
 				},
+			});
+		} else if (paymentMethod === PAYMENT_METHOD.PAYPAL) {
+			return new Promise((resolve, reject) => {
+				makeBooking({
+					bookingRequest,
+					successCallback: (json: any) => resolve(json),
+					failureCallback: () => reject(null),
+				});
 			});
 		} else {
 			makeBooking({ bookingRequest, successCallback: onStageChange });

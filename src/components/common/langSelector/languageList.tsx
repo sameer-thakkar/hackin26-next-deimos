@@ -75,7 +75,7 @@ export const LanguageList = ({
 		selectedTourId,
 		lang,
 		languages,
-		booking: {language}
+		booking: { language },
 	} = useSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		selectedVariantId: getSelectedVariantId(state, id),
@@ -85,7 +85,7 @@ export const LanguageList = ({
 		inventoryData: getCalendarInventories(state, id),
 		lang: getCurrentLanguageCode(state),
 		languages: getLanguages(state),
-		booking: getBooking(state, id)
+		booking: getBooking(state, id),
 	}));
 	const { currency } = pricing ?? {};
 	const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);

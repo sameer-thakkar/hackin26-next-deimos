@@ -1690,6 +1690,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
 	RETRY: 'Erneut versuchen',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'Zahlung fehlgeschlagen, bitte versuchen Sie es erneut oder verwenden Sie eine andere Methode.',
 	THREE_DS_FAILURE:

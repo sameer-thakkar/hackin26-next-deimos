@@ -20,7 +20,6 @@ import {
 	fetchPaymentToken,
 	handleChargeAction,
 } from 'Utils/paymentUtils';
-import { UNKNOWN } from 'Utils/resolveResponse';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -48,6 +47,7 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 interface IBookingRequest {
 	id: any;
@@ -95,6 +95,13 @@ const handlePostBooking =
 			});
 		const { chargeAction } = json;
 		if (chargeAction) {
+			if (
+				bookingRequest?.paymentMethod === PAYMENT_METHOD.PAYPAL &&
+				chargeAction?.actionType === 'CONTEXT'
+			) {
+				return Promise.resolve(json);
+			}
+
 			handleChargeAction({ bookingRequest, chargeAction });
 
 			return Promise.reject(`Redirect Type: ${chargeAction.actionType}`);
@@ -105,7 +112,7 @@ const handlePostBooking =
 		return Promise.resolve(json);
 	};
 
-const handleBookingError =
+export const handleBookingError =
 	({ err, bookingRequest }: { err: any; bookingRequest: IBookingRequest }) =>
 	(dispatch: React.Dispatch<any>) => {
 		const error = new Error((err && err.message) || 'Unknown error');
@@ -144,7 +151,9 @@ const handleBookingError =
 						id,
 						error: {
 							message:
-								err.localisedMessage || err.message || UNKNOWN,
+								err.localisedMessage ||
+								err.message ||
+								strings.FAILED_PAYMENT_RETRY,
 							code: err.code,
 						},
 					}),

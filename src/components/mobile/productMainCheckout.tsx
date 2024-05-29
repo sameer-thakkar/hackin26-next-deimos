@@ -1,7 +1,6 @@
-import React, { LegacyRef, MutableRefObject } from 'react';
+import { createRef, LegacyRef, MutableRefObject } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -68,6 +67,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
+	LIVE_PRICING,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -160,32 +160,6 @@ const ModalConfirmButton = styled.button<{
 `;
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
-	static propTypes = {
-		product: PropTypes.object,
-		pricing: PropTypes.object,
-		booking: PropTypes.object,
-		currentCity: PropTypes.object,
-		user: PropTypes.object,
-		paymentCard: PropTypes.object,
-		onDateChange: PropTypes.func,
-		onPeopleChange: PropTypes.func,
-		onUserDetailsChange: PropTypes.func,
-		onPromoCodeApply: PropTypes.func,
-		onPromoCodeInputChange: PropTypes.func,
-		onUserNameComplete: PropTypes.func,
-		onStageChange: PropTypes.func,
-		makeBooking: PropTypes.func,
-		availableSeatsMap: PropTypes.object,
-		onContinueToPay: PropTypes.func,
-		fetchUserDetails: PropTypes.func,
-		clearThunkError: PropTypes.func,
-		cookies: PropTypes.object,
-		host: PropTypes.string,
-		productTags: PropTypes.array,
-		supportedPaymentMethods: PropTypes.array,
-		setPaymentError: PropTypes.func,
-	};
-
 	// @ts-expect-error TS(2416): Property 'state' in type 'ProductMainCheckout' is ... Remove this comment to see the full error message
 	state = {
 		isErrorCardShown: false,
@@ -207,7 +181,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		livePriceCheckInProgress: false,
 	};
 
-	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
+	bookingContainerRef: LegacyRef<HTMLDivElement> = createRef();
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -471,7 +445,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	performLivePriceCheck = () => {
+	performLivePriceCheck = async () => {
 		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
 			this.props;
 
@@ -487,28 +461,29 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			});
 		}
 
-		onValidateBookingLivePriceBreakup({
+		const { priceDelta } = await onValidateBookingLivePriceBreakup({
 			booking,
 			pricing,
 			product,
-		}).then(({ priceDelta }: { priceDelta: number }) => {
-			if (priceDelta && priceDelta !== 0) {
-				this.setState({
-					showLivePricePopup: true,
-					livePricingReady: true,
-					livePriceCheckInProgress: false,
-				});
-			} else {
-				// If Prices have not changed, proceed to make booking.
-				this.setState(
-					{
-						livePricingReady: true,
-						livePriceCheckInProgress: false,
-					},
-					() => this.onMakeBooking(applePaySession),
-				);
-			}
 		});
+
+		if (priceDelta && priceDelta !== 0) {
+			this.setState({
+				showLivePricePopup: true,
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			});
+
+			return LIVE_PRICING.PRICE_CHANGED;
+		} else {
+			// If Prices have not changed, proceed to make booking.
+			this.setState({
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			});
+
+			return this.initiateBooking(applePaySession);
+		}
 	};
 
 	onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
@@ -523,15 +498,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		});
 	};
 
-	onMakeBooking = (applePaySession: any = null) => {
+	validateBookingRequest = () => {
 		const {
-			product,
 			booking,
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod, livePricingReady } = this.state;
+		const { paymentMethod } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -548,29 +522,42 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isCombo: (this as any).isCombo,
 			tour,
 		});
-		const { livePricingSupported } = product;
-		const isLivePricingEnabled = checkIsLivePricingEnabled(
-			PAGE_TYPE.CHECKOUT,
-			livePricingSupported,
-		);
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
+
 		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;
 		}
-		if (bookingDataValidity.isValid) {
-			if (isLivePricingEnabled && !livePricingReady) {
-				return this.performLivePriceCheck();
-			}
-			this.initiateBooking(applePaySession);
-		} else {
+
+		if (!bookingDataValidity.isValid) {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
 			notify.show(bookingDataValidity.error, 'error', 3000);
+		}
+
+		return bookingDataValidity;
+	};
+
+	onMakeBooking = (applePaySession: any = null) => {
+		const { livePricingSupported } = this.props.product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+		const bookingDataValidity = this.validateBookingRequest();
+
+		if (!bookingDataValidity) return;
+
+		if (bookingDataValidity.isValid) {
+			if (isLivePricingEnabled && !this.state.livePricingReady) {
+				return this.performLivePriceCheck();
+			}
+
+			return this.initiateBooking(applePaySession);
 		}
 	};
 
@@ -702,6 +689,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			children,
 			setPaymentError,
 			location,
+			supportedPaymentMethods,
 		} = this.props as any;
 		const { id } = product;
 		const { selectedVariantId } = booking;
@@ -743,6 +731,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			(isReservationFlow(product) || isExternalSeatmapProduct(product)) &&
 			!!savedSessions &&
 			!hasReservedSessionExpired;
+		const shouldRenderPaypalViaSDK = supportedPaymentMethods?.filter(
+			({ paymentMethod }: any) => paymentMethod === PAYMENT_METHOD.PAYPAL,
+		)?.[0]?.metadata;
 
 		return (
 			<div
@@ -889,6 +880,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								/>
 								<PayPalButton
 									onClick={onClickCallback}
+									paypalSDKOnClick={this.onMakeBooking}
+									validateRequest={() => {
+										this.setState({
+											forceValidate: true,
+											isBookNowClicked: true,
+										});
+										return this.validateBookingRequest();
+									}}
+									getBookingRequest={this.getBookingRequest}
+									onPaymentCapture={this.props.onStageChange}
 									lang={lang}
 								/>
 								<GooglePayButton
@@ -931,7 +932,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						<LivePriceModal
 							id={id}
 							onClose={this.onLivePriceModalClose}
-							onCheckout={onClickCallback}
+							onCheckout={() => {
+								if (
+									isPayPalSelected &&
+									shouldRenderPaypalViaSDK
+								) {
+									this.onLivePriceModalClose();
+								} else {
+									onClickCallback();
+								}
+							}}
 						/>
 					</Conditional>
 				</div>

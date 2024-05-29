@@ -3,6 +3,8 @@ import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
+import embedScript from 'Components/common/embedScript';
+
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -16,6 +18,7 @@ import {
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PAYMENT_METHOD_ICONS,
+	PAYPAL_SDK,
 	QUERY_PARAM,
 	SENTRY_TAGS,
 } from 'Constants/constants';
@@ -385,4 +388,35 @@ export const hasRedirectedFromPaymentFlow = (location: any) => {
 	const hasCheckoutRedirectParams = !!secureId && !!ckoSessionId;
 
 	return hasAdyenRedirectParams || hasCheckoutRedirectParams;
+};
+
+export const embedPaypalSDKScript = ({
+	paypalConfig,
+	callback = () => {},
+}: {
+	paypalConfig: {
+		metadata: {
+			scriptUrl: string;
+			parameters: string;
+		};
+	};
+	callback?: () => void;
+}) => {
+	const { scriptUrl, parameters } = paypalConfig?.metadata ?? {};
+	if (scriptUrl && parameters) {
+		const { dataPartnerAttributionId } = JSON.parse(parameters);
+		const script = embedScript({
+			id: PAYPAL_SDK,
+			scriptSrc: scriptUrl,
+			scriptAsync: true,
+			isServer: typeof window === 'undefined',
+			callback,
+		}) as HTMLScriptElement;
+		script.setAttribute(
+			'data-partner-attribution-id',
+			dataPartnerAttributionId,
+		);
+
+		return script;
+	}
 };

@@ -386,15 +386,21 @@ export const setTourUserFieldValues = ({
 	type: ActionTypes.SET_TOUR_USER_FIELD_VALUES,
 });
 
-export const setBookingResponseData = ({ id, json }: any) => ({
+export const setBookingResponseData = ({
+	id,
+	json,
+	resetBookingResponse = false,
+}: any) => ({
 	id: String(id),
 	bookingResponse: json,
+	resetBookingResponse,
 	type: ActionTypes.SET_BOOKING_RESPONSE_DATA,
 });
 
-export const setBookingId = ({ id, json }: any) => ({
+export const setBookingId = ({ id, json, resetBookingId = false }: any) => ({
 	id: String(id),
 	bookingResponse: json,
+	resetBookingId,
 	type: ActionTypes.SET_BOOKING_ID,
 });
 

@@ -42,6 +42,10 @@ type BookingItineraryCardPropsType = {
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
 	clickToActionLoadingState?: boolean;
+	validateBookingRequest?: () => any;
+	getBookingRequest?: () => any;
+	paypalOnClick?: (...arg: any) => Promise<any> | void;
+	onPaymentCapture?: () => void;
 };
 
 const Container = styled.div`
@@ -65,6 +69,10 @@ const BookingItineraryCard = ({
 	scrollToTour,
 	unchosenTourDateIndexes,
 	clickToActionLoadingState = false,
+	validateBookingRequest,
+	getBookingRequest,
+	paypalOnClick,
+	onPaymentCapture,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext();
 
@@ -134,6 +142,10 @@ const BookingItineraryCard = ({
 					isOnSelectPage={isOnSelectPage}
 					livePricingSupported={livePricingSupported}
 					clickToActionLoadingState={clickToActionLoadingState}
+					validateBookingRequest={validateBookingRequest}
+					getBookingRequest={getBookingRequest}
+					paypalOnClick={paypalOnClick}
+					onPaymentCapture={onPaymentCapture}
 				/>
 			</Container>
 			<Conditional if={!isOnSelectPage}>

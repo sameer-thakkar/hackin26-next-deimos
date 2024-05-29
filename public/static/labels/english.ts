@@ -1689,6 +1689,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
 	TRANSACTION_FAILED: 'Transaction failed',
 	RETRY: 'Retry',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	THREE_DS_FAILURE:
 		'We could not authenticate this transaction due to a security violation. ' +

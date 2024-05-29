@@ -1599,6 +1599,8 @@ export const ID = {
 	DO_NOT_REFRESH: 'Mohon jangan tutup atau refresh halaman ini.',
 	TRANSACTION_FAILED: 'Transaksi gagal',
 	RETRY: 'Coba lakukan lagi',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	THREE_DS_FAILURE:
 		'Kami tidak dapat mengautentikasi transaksi ini karena pelanggaran keamanan. ' +

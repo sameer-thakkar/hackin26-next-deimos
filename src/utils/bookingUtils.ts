@@ -180,7 +180,7 @@ export const getScheduleInfo = (booking: any, pricing: any) => {
 	return scheduleInfo;
 };
 
-export const getBookingId = (bookingResponse: any, tourId: any) =>
+export const getBookingId = (bookingResponse: any, tourId?: any) =>
 	tourId
 		? bookingResponse.bookings.find(
 				(booking: any) => booking.tourId === Number(tourId),

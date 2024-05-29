@@ -19,6 +19,10 @@ const CheckoutBookButton = ({
 	paymentMethod,
 	deactivated,
 	clickToActionLoadingState = false,
+	validateBookingRequest = () => null,
+	getBookingRequest = () => null,
+	paypalOnClick = () => null,
+	onPaymentCapture = () => null,
 }: any) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	let isButtonDisabled = false;
@@ -41,7 +45,16 @@ const CheckoutBookButton = ({
 			return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
 
 		case PAYMENT_METHOD.PAYPAL:
-			return <PayPalButton lang={lang} onClick={onBookNowClick} />;
+			return (
+				<PayPalButton
+					lang={lang}
+					onClick={onBookNowClick}
+					paypalSDKOnClick={paypalOnClick}
+					validateRequest={validateBookingRequest}
+					getBookingRequest={getBookingRequest}
+					onPaymentCapture={onPaymentCapture}
+				/>
+			);
 
 		default:
 			return (

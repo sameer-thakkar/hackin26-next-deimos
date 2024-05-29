@@ -2164,6 +2164,7 @@ export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',
 	CHECKOUT_ONLY: 'CHECKOUT_ONLY',
+	PRICE_CHANGED: 'pricing-change-success',
 };
 
 export const SORT_TYPE_RECENTLY_VIEWED = 'sort-type=RECENTLY_VIEWED';
@@ -2685,6 +2686,8 @@ export const BOOKING_STAGES: {
 export const DISABLE_SELECT_PAGE_COLLECTIONS = [
 	158, 1878, 189, 243, 254, 279, 3111, 4012, 534, 1516,
 ];
+
+export const PAYPAL_SDK = 'PAYPAL_SDK';
 
 export const FEE_LABELS = {
 	CANCELLATION_INSURANCE_FEE: 'cancellation insurance fee',

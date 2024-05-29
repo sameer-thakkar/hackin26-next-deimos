@@ -1,6 +1,5 @@
-import React, { LegacyRef, MutableRefObject } from 'react';
+import { createRef, LegacyRef, MutableRefObject } from 'react';
 import { withRouter } from 'next/router';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -85,26 +84,6 @@ const ButtonContainer = styled.div`
 `;
 
 class SeatmapCheckout extends ProductMainCheckout {
-	static propTypes = {
-		product: PropTypes.object,
-		pricing: PropTypes.object,
-		booking: PropTypes.object,
-		currentCity: PropTypes.object,
-		user: PropTypes.object,
-		paymentCard: PropTypes.object,
-		onDateChange: PropTypes.func,
-		onPeopleChange: PropTypes.func,
-		onUserDetailsChange: PropTypes.func,
-		onPromoCodeApply: PropTypes.func,
-		onPromoCodeInputChange: PropTypes.func,
-		onUserNameComplete: PropTypes.func,
-		onStageChange: PropTypes.func,
-		availableSeatsMap: PropTypes.object,
-		onContinueToPay: PropTypes.func,
-		cookies: PropTypes.object,
-		host: PropTypes.string,
-	};
-
 	state: any = {
 		isKeyBoardOpen: false,
 		initialWidth: window.innerWidth,
@@ -118,7 +97,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		userSubscribed: true,
 	};
 
-	bookingContainerRef: LegacyRef<HTMLDivElement> = React.createRef();
+	bookingContainerRef: LegacyRef<HTMLDivElement> = createRef();
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -271,7 +250,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	onMakeBooking = (paymentMethod: any) => {
+	validateBookingRequest = (paymentMethod: string) => {
 		const {
 			booking,
 			paymentCard,
@@ -303,15 +282,27 @@ class SeatmapCheckout extends ProductMainCheckout {
 			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;
 		}
+
 		if (bookingDataValidity.isValid) {
 			this.sendBookButtonClickedEvent({
 				isValid: bookingDataValidity.isValid,
 			});
-			this.initiateBooking();
 		} else {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
 			notify.show(bookingDataValidity.error, 'error', 3000);
+		}
+
+		return bookingDataValidity;
+	};
+
+	onMakeBooking = (paymentMethod: any) => {
+		const bookingDataValidity = this.validateBookingRequest(paymentMethod);
+
+		if (!bookingDataValidity) return;
+
+		if (bookingDataValidity.isValid) {
+			return this.initiateBooking();
 		}
 	};
 
@@ -453,6 +444,18 @@ class SeatmapCheckout extends ProductMainCheckout {
 							/>
 							<PayPalButton
 								onClick={onClickCallback}
+								paypalSDKOnClick={this.onMakeBooking}
+								validateRequest={() => {
+									this.setState({
+										forceValidate: true,
+										isBookNowClicked: true,
+									});
+									return this.validateBookingRequest(
+										paymentMethod,
+									);
+								}}
+								getBookingRequest={this.getBookingRequest}
+								onPaymentCapture={this.props.onStageChange}
 								lang={lang}
 							/>
 							<GooglePayButton

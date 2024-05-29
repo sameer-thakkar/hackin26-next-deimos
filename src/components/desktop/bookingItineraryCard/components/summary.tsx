@@ -116,6 +116,10 @@ export const Summary = ({
 	hidePricingBlock = false,
 	livePricingSupported,
 	clickToActionLoadingState = false,
+	validateBookingRequest,
+	getBookingRequest,
+	paypalOnClick,
+	onPaymentCapture,
 }: {
 	onBookNowClick: () => void;
 	bookButtonLockStatus: boolean;
@@ -130,6 +134,10 @@ export const Summary = ({
 	hidePricingBlock?: boolean;
 	livePricingSupported?: string;
 	clickToActionLoadingState?: boolean;
+	validateBookingRequest?: () => any;
+	getBookingRequest?: () => any;
+	paypalOnClick?: (...arg: any) => Promise<any> | void;
+	onPaymentCapture?: () => void;
 }) => {
 	const { lang, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
@@ -223,6 +231,10 @@ export const Summary = ({
 					flowType={flowType}
 					deactivated={isDeactivated() || !hasValidSelections()}
 					clickToActionLoadingState={clickToActionLoadingState}
+					validateBookingRequest={validateBookingRequest}
+					getBookingRequest={getBookingRequest}
+					paypalOnClick={paypalOnClick}
+					onPaymentCapture={onPaymentCapture}
 				/>
 				<Conditional if={showTermsSection && !isOnSelectPage}>
 					<TermsSection

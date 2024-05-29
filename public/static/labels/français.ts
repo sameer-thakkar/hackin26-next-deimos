@@ -1717,6 +1717,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DO_NOT_REFRESH: 'Veuillez ne pas fermer ou rafraîchir cette page.',
 	TRANSACTION_FAILED: 'La transaction a échoué.',
 	RETRY: 'Réessayer',
+	FAILED_PAYMENT_RETRY:
+		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY:
 		'Le paiement a échoué, veuillez réessayer ou utiliser une autre méthode.',
 	THREE_DS_FAILURE:
