@@ -1701,7 +1701,7 @@ export const IT = {
 	TRANSACTION_FAILED: 'Transazione non riuscita',
 	RETRY: 'Riprova',
 	FAILED_PAYMENT_RETRY:
-		'Please try again or choose a different payment method to complete your booking',
+		'Riprova o scegli un altro metodo di pagamento per completare la prenotazione',
 	PAYMENT_FAILED_RETRY:
 		'Il pagamento non è riuscito, si prega di riprovare o di utilizzare un altro metodo.',
 	THREE_DS_FAILURE:

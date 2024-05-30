@@ -1734,7 +1734,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TRANSACTION_FAILED: 'La transacción ha fallado',
 	RETRY: 'Reintentar',
 	FAILED_PAYMENT_RETRY:
-		'Please try again or choose a different payment method to complete your booking',
+		'Inténtalo de nuevo o elige un método de pago diferente para completar tu reserva',
 	PAYMENT_FAILED_RETRY:
 		'Pago fallido, por favor reinténtelo o utilice otro método.',
 	THREE_DS_FAILURE:

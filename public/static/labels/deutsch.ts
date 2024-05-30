@@ -1693,7 +1693,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
 	RETRY: 'Erneut versuchen',
 	FAILED_PAYMENT_RETRY:
-		'Please try again or choose a different payment method to complete your booking',
+		'Bitte versuchen Sie es erneut oder wählen Sie eine andere Zahlungsmethode, um Ihre Buchung abzuschließen.',
 	PAYMENT_FAILED_RETRY:
 		'Zahlung fehlgeschlagen, bitte versuchen Sie es erneut oder verwenden Sie eine andere Methode.',
 	THREE_DS_FAILURE:

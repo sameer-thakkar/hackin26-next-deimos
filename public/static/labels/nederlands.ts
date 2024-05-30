@@ -1681,7 +1681,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TRANSACTION_FAILED: 'Transactie mislukt',
 	RETRY: 'Opnieuw proberen',
 	FAILED_PAYMENT_RETRY:
-		'Please try again or choose a different payment method to complete your booking',
+		'Probeer het opnieuw of kies een andere betaalmethode om je boeking te voltooien.',
 	PAYMENT_FAILED_RETRY:
 		'Betaling mislukt, probeer het opnieuw of gebruik een andere methode.',
 	THREE_DS_FAILURE:
