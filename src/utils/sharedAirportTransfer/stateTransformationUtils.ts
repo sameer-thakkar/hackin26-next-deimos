@@ -1,3 +1,5 @@
+import { ParsedUrlQuery } from 'querystring';
+
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { getInventoryWithMinPrice } from 'Utils/pricingUtils';
@@ -74,6 +76,7 @@ export const getInitialSelectionState = ({
 	potentialPropertyValuesMap,
 	inventoryForDate,
 	preSelectTier,
+	query,
 }: {
 	allAvailableTourIdPropertiesMap: TTourIdPropertiesMap;
 	inventoryForDate: any;
@@ -83,6 +86,7 @@ export const getInitialSelectionState = ({
 		string[]
 	>;
 	preSelectTier: boolean;
+	query?: ParsedUrlQuery;
 }) => {
 	// If a tour is selected, return the properties of the selected tour
 	if (selectedTourId) {
@@ -96,12 +100,20 @@ export const getInitialSelectionState = ({
 		);
 	}
 
+	const {
+		direction: directionFromQuery,
+		destination: destinationFromQuery,
+		tripType: tripTypeFromQuery,
+	} = query || {};
+
 	const availableTripTypes = getAvailablePropertyValues(
 		allAvailableTourIdPropertiesMap,
 		TOUR_PROPERTY_TYPE.TRIP_TYPE,
 	);
 
-	const tripType = availableTripTypes.has('ONE_WAY')
+	const tripType = availableTripTypes.has(tripTypeFromQuery as string)
+		? (tripTypeFromQuery as string)
+		: availableTripTypes.has('ONE_WAY')
 		? 'ONE_WAY'
 		: 'ROUND_TRIP';
 
@@ -118,11 +130,12 @@ export const getInitialSelectionState = ({
 		TOUR_PROPERTY_TYPE.DIRECTION,
 	);
 
-	const direction =
-		availableDirections.has('FROM_AIRPORT') ||
-		availableDirections.has('TO_FROM_AIRPORT')
-			? 'FROM_AIRPORT'
-			: 'TO_AIRPORT';
+	const direction = availableDirections.has(directionFromQuery as string)
+		? (directionFromQuery as string)
+		: availableDirections.has('FROM_AIRPORT') ||
+		  availableDirections.has('TO_FROM_AIRPORT')
+		? 'FROM_AIRPORT'
+		: 'TO_AIRPORT';
 
 	const directionFilteredTourPropertiesMap = filterTourPropertiesMap(
 		tripTypeFilteredTourPropertiesMap,
@@ -141,7 +154,7 @@ export const getInitialSelectionState = ({
 
 	const potentialTerminals = potentialPropertyValuesMap?.TERMINAL;
 
-	const potentialDesitnations = potentialPropertyValuesMap.DESTINATION;
+	const potentialDestinations = potentialPropertyValuesMap.DESTINATION;
 
 	const initialSelectionState = {
 		TRIP_TYPE: tripType,
@@ -152,7 +165,8 @@ export const getInitialSelectionState = ({
 		TIER: potentialPropertyValuesMap.TIER?.length ? null : undefined,
 	} as TPropertiesSelectionState;
 
-	if (potentialTerminals?.length > 1 && potentialDesitnations.length > 1) {
+	// Multiple terminals and destinations
+	if (potentialTerminals?.length > 1 && potentialDestinations.length > 1) {
 		return initialSelectionState;
 	}
 
@@ -161,16 +175,20 @@ export const getInitialSelectionState = ({
 		return {
 			...initialSelectionState,
 			TERMINAL: null,
-			DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+			DESTINATION: Array.from(potentialDestinations.values())?.[0],
 		};
 	}
 	// Single terminal, multiple destinations
-	if (potentialDesitnations.length > 1) {
+	if (potentialDestinations.length > 1) {
 		return {
 			...initialSelectionState,
 			AIRPORT: airportName,
 			TERMINAL: potentialTerminals?.[0] ?? null,
-			DESTINATION: null,
+			DESTINATION: potentialDestinations.includes(
+				destinationFromQuery as string,
+			)
+				? (destinationFromQuery as string)
+				: null,
 		};
 	}
 
@@ -180,7 +198,7 @@ export const getInitialSelectionState = ({
 		return {
 			...initialSelectionState,
 			AIRPORT: airportName,
-			DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+			DESTINATION: Array.from(potentialDestinations.values())?.[0],
 		};
 	}
 
@@ -203,7 +221,7 @@ export const getInitialSelectionState = ({
 	return {
 		...initialSelectionState,
 		AIRPORT: airportName,
-		DESTINATION: Array.from(potentialDesitnations.values())?.[0],
+		DESTINATION: Array.from(potentialDestinations.values())?.[0],
 
 		TIER:
 			availableTiers.size === 1

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
@@ -34,6 +35,8 @@ export const useTourFiltering = ({
 
 	const sandboxId = useSelector(getSandboxID);
 
+	const router = useRouter();
+
 	const [selectionState, setSelectionState] = useState(() =>
 		getInitialSelectionState({
 			allAvailableTourIdPropertiesMap: availableTourIdProperitesMap,
@@ -47,6 +50,7 @@ export const useTourFiltering = ({
 					true,
 				) ===
 				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT,
+			query: router.query,
 		}),
 	);
 

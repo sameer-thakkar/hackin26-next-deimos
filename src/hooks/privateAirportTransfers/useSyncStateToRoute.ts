@@ -9,14 +9,25 @@ export const useSyncStateToRoute = (
 ) => {
 	const router = useRouter();
 
-	const { pickupDate, pickupTime, paxAndLuggage, locationData } =
-		router.query;
+	const {
+		pickupDate,
+		pickupTime,
+		paxAndLuggage,
+		locationData,
+		transferType,
+	} = router.query;
 
 	const isSearchStateComplete = isSearchFormComplete(state);
 
 	if (
 		isSearchStateComplete &&
-		!(pickupDate && pickupTime && paxAndLuggage && locationData)
+		!(
+			pickupDate &&
+			pickupTime &&
+			paxAndLuggage &&
+			locationData &&
+			transferType
+		)
 	) {
 		router.replace(
 			{
@@ -27,6 +38,7 @@ export const useSyncStateToRoute = (
 					pickupTime: state.pickupTime,
 					paxAndLuggage: JSON.stringify(state.paxAndLuggage),
 					locationData: JSON.stringify(state.locationData),
+					transferType: state.transferType,
 				},
 			},
 			undefined,
