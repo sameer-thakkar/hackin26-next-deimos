@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -27,6 +27,7 @@ import {
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
+import { isPastDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -36,6 +37,7 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
+	getCurrentCityTimeZone,
 	getItineraryProductId,
 	getPriceFetchingStatus,
 	getPricing,
@@ -269,6 +271,11 @@ const ChooseAlternativePage = ({
 	const [selectedDateForUi, setSelectedDateForUi] = React.useState('');
 	const [selectedTimeForUi, setSelectedtimeForUi] = React.useState('');
 	const dispatch = useDispatch();
+	const { timeZone } = useSelector(state => {
+		const timeZone = getCurrentCityTimeZone(state);
+
+		return { timeZone };
+	});
 
 	const sheetRef = React.useRef(null);
 
@@ -344,6 +351,10 @@ const ChooseAlternativePage = ({
 		}
 
 		if (selectedDate && !isInventoryDataAvailable) {
+			if (isPastDate(selectedDate, timeZone)) {
+				const { sortedInventoryDates } = inventoryData;
+				selectedDate = sortedInventoryDates[0];
+			}
 			const dateRange = getDateWeekRange({
 				selectedDate,
 				sortedInventoryDates,
@@ -358,7 +369,7 @@ const ChooseAlternativePage = ({
 				}),
 			);
 		}
-	}, [booking, pricing]);
+	}, [booking, pricing, timeZone]);
 
 	React.useEffect(() => {
 		if (isPageReady && bookingId && booking) {

@@ -389,6 +389,11 @@ export const getWeekdayLocaleMap = ({
 	return map;
 };
 
+export const isPastDate = (date: string, timezone: string) => {
+	const nowInTimezone = dayjs.tz(dayjs(), timezone);
+	return dayjs.tz(date, timezone).isBefore(nowInTimezone);
+};
+
 export const countNoOfDaysFromToday = (targetDate: string) => {
 	const currentDate = dayjs().format('YYYY-MM-DD');
 	//this includes the present day & excludes the targetDate
