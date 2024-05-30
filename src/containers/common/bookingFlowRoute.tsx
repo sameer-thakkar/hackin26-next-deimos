@@ -352,27 +352,28 @@ const BookingFlowRouteScreen = ({
 		}
 	}, []);
 
-	useEffect(() => {
-		if (
-			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-				Number(product?.primaryCollection?.id),
-			) &&
-			!isGuidedTourExperiment(product) &&
-			hsid &&
-			!isDesktop &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-		)
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_REVAMP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-	}, []);
+	// keeping this to for later iterations of the experiment
+	// useEffect(() => {
+	// 	if (
+	// 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+	// 			Number(product?.primaryCollection?.id),
+	// 		) &&
+	// 		!isGuidedTourExperiment(product) &&
+	// 		hsid &&
+	// 		!isDesktop &&
+	// 		hsid !== HSID_DEFAULT_VALUE &&
+	// 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+	// 		stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+	// 	)
+	// 		trackEvent({
+	// 			eventName: 'Experiment Viewed',
+	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+	// 				EXPERIMENT_NAMES.SELECT_REVAMP,
+	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
+	// 				? VARIANTS.TREATMENT
+	// 				: VARIANTS.CONTROL,
+	// 		});
+	// }, []);
 
 	React.useEffect(() => {
 		if (calculatedLocationFromQuery) {
