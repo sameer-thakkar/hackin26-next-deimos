@@ -151,7 +151,7 @@ export const NoResultsSVG = () => (
 				gradientUnits='userSpaceOnUse'
 			>
 				<stop stopColor='#A244FF' />
-				<stop offset='1' stop-color='#ECD9FF' />
+				<stop offset='1' stopColor='#ECD9FF' />
 			</linearGradient>
 			<linearGradient
 				id='paint1_linear_2639_52946'
@@ -162,7 +162,7 @@ export const NoResultsSVG = () => (
 				gradientUnits='userSpaceOnUse'
 			>
 				<stop stopColor='#8A8A8A' />
-				<stop offset='1' stop-color='#5C5C5C' stop-opacity='0' />
+				<stop offset='1' stopColor='#5C5C5C' stop-opacity='0' />
 			</linearGradient>
 			<linearGradient
 				id='paint2_linear_2639_52946'
@@ -172,8 +172,8 @@ export const NoResultsSVG = () => (
 				y2='91.6681'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#FFECE5' />
-				<stop offset='1' stop-color='#B366FF' />
+				<stop stopColor='#FFECE5' />
+				<stop offset='1' stopColor='#B366FF' />
 			</linearGradient>
 			<linearGradient
 				id='paint3_linear_2639_52946'
@@ -183,8 +183,8 @@ export const NoResultsSVG = () => (
 				y2='83.0742'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#FF9CC5' />
-				<stop offset='1' stop-color='#FFECE5' />
+				<stop stopColor='#FF9CC5' />
+				<stop offset='1' stopColor='#FFECE5' />
 			</linearGradient>
 			<linearGradient
 				id='paint4_linear_2639_52946'
@@ -195,7 +195,7 @@ export const NoResultsSVG = () => (
 				gradientUnits='userSpaceOnUse'
 			>
 				<stop stopColor='#5200A4' />
-				<stop offset='1' stop-color='#5200A4' stop-opacity='0' />
+				<stop offset='1' stopColor='#5200A4' stop-opacity='0' />
 			</linearGradient>
 		</defs>
 	</svg>
