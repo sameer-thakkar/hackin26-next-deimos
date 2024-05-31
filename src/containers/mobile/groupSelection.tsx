@@ -30,7 +30,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const MobileGroupSelection = styled.div`
 	margin-top: -0.375rem;
-	padding: 0 1.5rem 1.5rem;
 
 	.group-item-radio {
 		width: 1.25rem;
@@ -46,11 +45,10 @@ const MobileGroupSelection = styled.div`
 
 	.group-selection-item {
 		display: inline-flex;
-		align-items: center;
+		align-items: flex-start;
 		box-sizing: border-box;
-		height: 3.125rem;
 		min-width: 100%;
-		padding: 1rem 0 1.25rem;
+		padding: 1.25rem 0 1.25rem;
 		border-bottom: 1px dashed ${colors.GREY_DS.G6};
 
 		&.last-item {
@@ -64,12 +62,10 @@ const MobileGroupSelection = styled.div`
 		}
 
 		.original-price {
-			margin-top: 0.25rem;
-			margin-left: 0.25rem;
-			color: ${colors.GREY_DS.G4};
+			margin-top: 0.125rem;
+			color: ${colors.GREY_DS.G3};
 			align-self: inherit;
 			font-size: 0.6875rem;
-			margin-right: 0.1875rem;
 			text-align: right;
 			text-decoration: line-through;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -83,8 +79,8 @@ const MobileGroupSelection = styled.div`
 		.price-tag {
 			display: flex;
 			flex: 1;
-			flex-direction: row;
-			justify-content: flex-end;
+			flex-direction: column-reverse;
+			align-items: flex-end;
 		}
 	}
 

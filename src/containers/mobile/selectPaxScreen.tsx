@@ -174,7 +174,7 @@ const RemainingPaxCount = styled.div`
 	justify-content: start;
 	align-items: center;
 	margin-top: 1.25rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	color: ${colors.GREY_DS.G2};
 	grid-column: span 2;
 	.lightning {
@@ -183,8 +183,8 @@ const RemainingPaxCount = styled.div`
 			width: 0.75rem;
 		}
 		margin-right: 0.25rem;
-		height: 1.25rem;
-		width: 1.25rem;
+		height: 0.75rem;
+		width: 0.75rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -200,6 +200,15 @@ const SelectPaxScreenWrapper = styled.div<{
 }>`
 	${StyledBanner} {
 		margin: 0;
+		.markdown-container {
+			margin: 0;
+			width: 100%;
+			.markdown-wrapper {
+				ul {
+					margin-left: 0.75rem;
+				}
+			}
+		}
 	}
 	${RemainingPaxCount} {
 		${({ $paxSelectionInfo }) => !$paxSelectionInfo && 'margin-top: 0'}

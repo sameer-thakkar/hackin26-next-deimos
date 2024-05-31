@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -325,7 +326,7 @@ export const CorePersonSelection = styled.div`
 
 	@media (max-width: 768px) {
 		.person-profile {
-			grid-column-gap: unset;
+			grid-column-gap: 1rem;
 			align-items: center;
 			padding-bottom: 1.25rem;
 			border-bottom: 1px dashed ${colors.GREY_DS.G6};
@@ -337,7 +338,7 @@ export const CorePersonSelection = styled.div`
 
 				.profile-text {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-					color: ${colors.GREY_DS.G2};
+					color: ${colors.GREY_DS.G3};
 				}
 			}
 
@@ -366,10 +367,20 @@ export const CorePersonSelection = styled.div`
 
 			.profile-price {
 				margin-right: 0;
-
+				display: flex;
+				flex-direction: column;
+				width: min-content;
+				margin-left: auto;
+				align-items: flex-end;
+				gap: 0.125rem;
 				.list-price {
-					${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
-					color: ${colors.GREY['44']};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+					color: ${COLORS.GRAY.G2};
+				}
+				.retail-price {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+					color: ${COLORS.GRAY.G3};
+					text-decoration: line-through;
 				}
 			}
 		}
@@ -520,14 +531,25 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
-		const { type, retailPrice: inventoryRetailPrice } = profile;
+		const {
+			type,
+			retailPrice: inventoryRetailPrice,
+			listingPrice: inventoryListingPrice,
+		} = profile;
 		const breakupPaxObject = breakupByPaxType[type];
-		const { retailPrice: breakupRetailPrice } = breakupPaxObject ?? {};
+		const {
+			retailPrice: breakupRetailPrice,
+			listingPrice: breakupListingPrice,
+		} = breakupPaxObject ?? {};
 		const isPriceFromBreakup = isLivePricingEnabled && breakupPaxObject;
 
-		const price = isPriceFromBreakup
+		const retailPrice = isPriceFromBreakup
 			? breakupRetailPrice
 			: inventoryRetailPrice;
+
+		const listingPrice = isPriceFromBreakup
+			? breakupListingPrice
+			: inventoryListingPrice;
 
 		const { displayName, ageFrom, ageTo, description } =
 			paxValidation?.[type] || {};
@@ -550,9 +572,14 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			this.onPickerChange(type, selectionCount);
 		}
 
-		const showPrice = isPriceFromBreakup
-			? price
-			: price * (isOverlay ? 1 : Math.max(selectionCount, 1));
+		const showRetailPrice = isPriceFromBreakup
+			? retailPrice
+			: retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
+
+		const showListingPrice = isPriceFromBreakup
+			? listingPrice
+			: listingPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
+
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		const remainingText = getRemainingForPersonTypeText({
@@ -583,19 +610,26 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 				<div className='profile-price'>
 					<p className='list-price'>
 						<Text
-							typeSetLabel={TYPE_LABELS.TABLE_LARGE_HEAVY}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 							className='block'
-							color={
-								selectionCount
-									? colors.GREY_DS.G2
-									: colors.GREY_DS.G4a
-							}
+							color={COLORS.GRAY.G2}
 						>
-							{' '}
-							{formatPrice(showPrice, currency)}{' '}
-							{isOverlay ? 'each' : ''}
+							{formatPrice(showListingPrice, currency)}{' '}
+							{isOverlay ? strings.EACH : ''}
 						</Text>
 					</p>
+					<Conditional if={showListingPrice < showRetailPrice}>
+						<p className='retail-price'>
+							<Text
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+								className='block'
+								color={COLORS.GRAY.G3}
+							>
+								{formatPrice(showRetailPrice, currency)}{' '}
+								{isOverlay ? strings.EACH : ''}
+							</Text>
+						</p>
+					</Conditional>
 				</div>
 				<Conditional
 					if={
@@ -644,6 +678,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 								host={host}
 								isCombo={isCombo}
 								booking={booking}
+								showInventoryDiscount={false}
 							/>
 						</div>
 					</>

@@ -48,7 +48,7 @@ export const StyledBanner = styled.div<{
 				isSingleItem ? 'none' : 'disc'};
 			margin-left: ${({ isSingleItem, $isExperimentalSelectPage }) =>
 				isSingleItem
-					? '0'
+					? '0 !important'
 					: $isExperimentalSelectPage
 					? '0.625rem'
 					: '1.25rem'};
