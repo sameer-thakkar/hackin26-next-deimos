@@ -168,7 +168,7 @@ const TourSelectionBarElements = ({
 	priceTag,
 	lang,
 	currency,
-	callToActionText,
+	callToActionText = strings.NEXT,
 	ctaWidth,
 	showPax,
 	booking,
