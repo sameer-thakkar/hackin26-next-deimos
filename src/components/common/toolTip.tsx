@@ -21,7 +21,6 @@ const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 		}
 
 		.core-tooltip {
-			border-radius: 0.5rem;
 			position: relative;
 			padding: 0.9375rem 1.25rem;
 			box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.1);

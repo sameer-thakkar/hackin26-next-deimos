@@ -359,11 +359,7 @@ export const getPeopleDescription = (booking: any, pricing: any) => {
 export const getPeopleSelections = (booking: any, pricing: any) => {
 	const { selectionMap, groupSize, comboSelections } = booking;
 	const selections = [];
-	if (
-		selectionMap &&
-		Object.keys(selectionMap)?.length > 0 &&
-		getPriceProfile(pricing, booking)
-	) {
+	if (selectionMap && Object.keys(selectionMap)?.length > 0) {
 		const { persons } = getPriceProfile(pricing, booking);
 		persons.forEach(({ type }: any) => {
 			const number = selectionMap[type];

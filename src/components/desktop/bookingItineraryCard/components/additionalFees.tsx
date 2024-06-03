@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import Conditional from 'Components/common/conditional';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
 import {
@@ -24,7 +23,7 @@ const Row = styled.div`
 	gap: 0.5rem;
 `;
 
-const Fees = styled.div<{ $isDesktop: boolean; $isLoading?: boolean }>`
+const Fees = styled.div<{ $isDesktop: boolean }>`
 	${({ $isDesktop }) =>
 		$isDesktop
 			? getFontDetailsByLabel(TYPE_LABELS.LIST_MEDIUM)
@@ -32,36 +31,13 @@ const Fees = styled.div<{ $isDesktop: boolean; $isLoading?: boolean }>`
 	color: ${colors.GREY['44']};
 `;
 
-export const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
+const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
 	text-decoration: ${({ $disableTooltip }) =>
 		$disableTooltip ? 'none' : 'underline'};
 `;
 
-export const FeeValue = styled(Fees)`
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};w
-	position: relative;
-	${({ $isLoading }) =>
-		$isLoading
-			? `&::after {
-					content: '';
-					position: absolute;
-					right: 0;
-					top: 0;
-					width: 100%;
-					height: 100%;
-					background-color: #ffffff80;
-					animation: loaderFadeIn 100ms ease-in-out forwards;
-				}`
-			: `&::before {
-					content: '';
-					position: absolute;
-					right: 0;
-					top: 0;
-					width: 100%;
-					height: 100%;
-					background-color: #ffffff80;
-					animation: loaderFadeOut 100ms ease-in-out forwards;
-				}`};
+const FeeValue = styled(Fees)`
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 `;
 
 const Message = styled.div`
@@ -69,11 +45,7 @@ const Message = styled.div`
 	color: ${colors.GREY['66']};
 `;
 
-export const AdditionalFees = ({
-	breakup,
-	isMobile = false,
-	isLoading,
-}: any) => {
+export const AdditionalFees = ({ breakup, isMobile = false }: any) => {
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
 	const isDesktop = !isMobile;
@@ -111,7 +83,7 @@ export const AdditionalFees = ({
 		return (
 			<Row key={name}>
 				{tooltip}
-				<FeeValue $isDesktop={isDesktop} $isLoading={isLoading}>
+				<FeeValue $isDesktop={isDesktop}>
 					{formatPrice(value, currency)}
 				</FeeValue>
 			</Row>

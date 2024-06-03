@@ -133,14 +133,12 @@ export const setBookingSlot = ({
 	time,
 	pricing,
 	people = null,
-	retainSelectionMap,
 }: any) => ({
 	id: String(id),
 	tourId,
 	time,
 	pricing,
 	people,
-	retainSelectionMap,
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
 
