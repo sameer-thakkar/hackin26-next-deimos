@@ -259,7 +259,6 @@ const BookingFlowRouteScreen = ({
 	isCombo,
 	comboStep,
 	comboSubstep,
-	hsid,
 	host,
 	booking,
 	setFingerprintVisitorDetails,
@@ -333,12 +332,7 @@ const BookingFlowRouteScreen = ({
 
 	const isPaxOnSelectPage =
 		isWhitelabelHost &&
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-			hsid,
-			true,
-		) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL;
 
 	React.useEffect(() => {
 		const { fingerprintVisitorDetails } = booking;

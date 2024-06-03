@@ -744,6 +744,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product: { flowType },
 			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
+			// @ts-expect-error 
+			shouldRunPaxExperiment = true
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 
@@ -752,14 +754,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		if (isPrivateAirportTransferFlow) return true;
 
-		return (
-			isWhitelabelHost &&
-			flowType === BOOKING_FLOW_TYPE.NORMAL &&
+		const showPaxOnSelectScreen =
+			shouldRunPaxExperiment && 
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 				hsid,
 				true,
-			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
+			) === VARIANTS.TREATMENT;
+
+		return (
+			(isWhitelabelHost && flowType === BOOKING_FLOW_TYPE.NORMAL) ||
+			showPaxOnSelectScreen
 		);
 	};
 
@@ -855,17 +860,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
-		if (this.shouldSkipPaxSelection()) return null;
+		if (
+			this.shouldSkipPaxSelection() ||
+			isExternalSeatmapProduct(product) ||
+			isReservationFlow(product) ||
+			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
+			this.isCombo
+		)
+			return null;
 
 		return (
-			<Conditional
-				if={
-					!isExternalSeatmapProduct(product) &&
-					!isReservationFlow(product) &&
-					product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
-					!this.isCombo
-				}
-			>
+			<>
 				<Text
 					as='h2'
 					color={colors.GREY['44']}
@@ -878,7 +883,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					{strings.GUESTS}
 				</Text>
 
-				{<Container tailwind='mt-1'>{seatsInfoContent}</Container>}
+				<Container tailwind='mt-1'>{seatsInfoContent}</Container>
 
 				<Conditional if={!!paxSelectionInfo}>
 					<BookPageBanner
@@ -887,7 +892,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					/>
 				</Conditional>
 				{this.getPeopleSectionSection(childrenProps)}
-			</Conditional>
+			</>
 		);
 	};
 

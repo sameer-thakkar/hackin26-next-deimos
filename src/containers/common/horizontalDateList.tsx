@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
 import Router from 'next/router';
 import styled from 'styled-components';
@@ -36,7 +36,6 @@ import {
 } from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -294,11 +293,7 @@ const DateListWrapper = styled.div`
 `;
 
 const { HORIZONTAL_DATE_LIST } = CALENDAR_CONSTS;
-const {
-	SHOW_MAX_DATES_DESKTOP,
-	SHOW_MAX_DATES_MWEB,
-	PRICE_ROUND_UP_THRESHOLD,
-} = HORIZONTAL_DATE_LIST;
+const { SHOW_MAX_DATES_DESKTOP, SHOW_MAX_DATES_MWEB } = HORIZONTAL_DATE_LIST;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 type HorizontalDateListProps = {
@@ -338,7 +333,7 @@ type HorizontalDateListProps = {
 
 type HorizontalDateListState = any;
 
-class HorizontalDateList extends React.PureComponent<
+class HorizontalDateList extends PureComponent<
 	HorizontalDateListProps,
 	HorizontalDateListState
 > {
@@ -711,8 +706,7 @@ class HorizontalDateList extends React.PureComponent<
 		// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
 		const { isComparisonTable, inventoryData, isNarrow, selectedDate } =
 			this.props;
-		// @ts-expect-error TS(7034): Variable 'firstDateInView' implicitly has type 'an... Remove this comment to see the full error message
-		let firstDateInView;
+		let firstDateInView: any;
 		if (isNarrow) firstDateInView = dayjs(selectedDate);
 		else if (toStartDate) {
 			firstDateInView = dayjs(toStartDate);
@@ -729,7 +723,6 @@ class HorizontalDateList extends React.PureComponent<
 					: (this as any).SHOW_MAX_DATES,
 			),
 		].map((_, i) =>
-			// @ts-expect-error TS(7005): Variable 'firstDateInView' implicitly has an 'any'... Remove this comment to see the full error message
 			firstDateInView
 				.clone()
 				.add(isNarrow ? i - 1 : i, 'days')

@@ -2,6 +2,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import Conditional from 'Components/common/conditional';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
 import {
@@ -23,7 +24,7 @@ const Row = styled.div`
 	gap: 0.5rem;
 `;
 
-const Fees = styled.div<{ $isDesktop: boolean }>`
+const Fees = styled.div<{ $isDesktop: boolean; $isLoading?: boolean }>`
 	${({ $isDesktop }) =>
 		$isDesktop
 			? getFontDetailsByLabel(TYPE_LABELS.LIST_MEDIUM)
@@ -31,13 +32,36 @@ const Fees = styled.div<{ $isDesktop: boolean }>`
 	color: ${colors.GREY['44']};
 `;
 
-const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
+export const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
 	text-decoration: ${({ $disableTooltip }) =>
 		$disableTooltip ? 'none' : 'underline'};
 `;
 
-const FeeValue = styled(Fees)`
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+export const FeeValue = styled(Fees)`
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};w
+	position: relative;
+	${({ $isLoading }) =>
+		$isLoading
+			? `&::after {
+					content: '';
+					position: absolute;
+					right: 0;
+					top: 0;
+					width: 100%;
+					height: 100%;
+					background-color: #ffffff80;
+					animation: loaderFadeIn 100ms ease-in-out forwards;
+				}`
+			: `&::before {
+					content: '';
+					position: absolute;
+					right: 0;
+					top: 0;
+					width: 100%;
+					height: 100%;
+					background-color: #ffffff80;
+					animation: loaderFadeOut 100ms ease-in-out forwards;
+				}`};
 `;
 
 const Message = styled.div`
@@ -45,7 +69,11 @@ const Message = styled.div`
 	color: ${colors.GREY['66']};
 `;
 
-export const AdditionalFees = ({ breakup, isMobile = false }: any) => {
+export const AdditionalFees = ({
+	breakup,
+	isMobile = false,
+	isLoading,
+}: any) => {
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
 	const isDesktop = !isMobile;
@@ -83,7 +111,7 @@ export const AdditionalFees = ({ breakup, isMobile = false }: any) => {
 		return (
 			<Row key={name}>
 				{tooltip}
-				<FeeValue $isDesktop={isDesktop}>
+				<FeeValue $isDesktop={isDesktop} $isLoading={isLoading}>
 					{formatPrice(value, currency)}
 				</FeeValue>
 			</Row>

@@ -32,7 +32,7 @@ export const bookings = (
 ) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
-			const { id, pricing, people } = action;
+			const { id, pricing, people, retainSelectionMap } = action;
 			let { time, tourId } = action;
 			let booking = state?.[id];
 			if (booking) {
@@ -63,7 +63,7 @@ export const bookings = (
 					}
 
 					// retain pax selections on slot change in broadway flow
-					if (isBroadwayShow(id)) {
+					if (isBroadwayShow(id) || retainSelectionMap) {
 						selectionMap = currentSelectionMap;
 						groupSize = currentGroupSize;
 					}

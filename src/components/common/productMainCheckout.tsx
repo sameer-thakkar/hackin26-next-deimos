@@ -229,12 +229,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 		(this as any).isPaxSelectionSkipped =
 			isWhitelabelHost &&
-			productFlowType === BOOKING_FLOW_TYPE.NORMAL &&
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				hsid,
-				true,
-			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
+			productFlowType === BOOKING_FLOW_TYPE.NORMAL;
 		const analyticsFlowType = getAnalyticsFlowType(product);
 		const shouldTrackPageView = !hasRedirectedFromPaymentFlow(location);
 
