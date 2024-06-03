@@ -159,6 +159,7 @@ const Banner = ({
 						label: altText,
 					}}
 					imageDensity={1.2}
+					priortizeImage={bannerIndex === 0}
 				/>
 			) : (
 				<Image

@@ -199,6 +199,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 						label: 'Various cities and experiences showcase',
 					}}
 					imageDensity={1.2}
+					priortizeImage={true}
 				/>
 			</StyledVideoContainer>
 			<StyledOverlay />

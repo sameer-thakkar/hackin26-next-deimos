@@ -112,6 +112,7 @@ const Image: React.FC<CustomImageProps> = ({
 			style={futureImageStyle}
 			priority={priority} // disables lazy load,
 			unoptimized // We use IMGIX, which does all the optimisation required. Letting Next process images will add to TTFB.
+			fetchpriority={priority ? 'high' : 'auto'}
 			{...otherProps}
 		/>
 	);

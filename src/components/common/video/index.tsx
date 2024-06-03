@@ -39,6 +39,7 @@ export interface VideoTypeProps {
 	};
 	preventVideoClickEventPropagation?: boolean;
 	imageDensity?: number;
+	priortizeImage?: boolean;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -61,6 +62,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	useVideoPoster = false,
 	preventVideoClickEventPropagation = true,
 	imageDensity = DEFAULT_IMAGE_DENSITY,
+	priortizeImage = false,
 }) => {
 	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
 	const videoRef = useRef(null as HTMLVideoElement);
@@ -188,7 +190,7 @@ const Video: React.FC<VideoTypeProps> = ({
 					alt={imageAltText}
 					onClick={handleVideoClick}
 					layout={responsive ? undefined : 'responsive'}
-					priority={true}
+					priority={priortizeImage}
 					density={imageDensity}
 				/>
 			</Conditional>
