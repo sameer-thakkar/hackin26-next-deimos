@@ -33,7 +33,7 @@
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#8fe1527f9c3534532c7944940bc8207a274dd23e",
-		"@headout/aqua": "1.44.1",
+		"@headout/aqua": "1.46.1",
 		"@headout/brok": "1.1.2",
 		"@headout/eevee": "^1.0.5",
 		"@headout/fresh-aer": "2.5.0",
