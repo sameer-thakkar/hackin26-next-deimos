@@ -201,7 +201,7 @@ app.prepare().then(() => {
 			const isExperiencePage = /-e-\d+/.test(req.path);
 
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
-			let staleWhileRevalidateTTL = TIME.SECONDS_IN_MINUTE * 10; // regular user staleness ttl
+			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
 			let maxAge = null;
 
 			if (isBot) {
