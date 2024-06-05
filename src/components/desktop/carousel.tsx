@@ -113,7 +113,7 @@ export const ArrowButton = styled.button<{
 		fill: ${(colors.GREY as any).DARK};
 		stroke: ${(colors.GREY as any).DARK};
 		transform: translateX(
-			${props => ((props as any).left ? '-1.5px' : '1.5px')}
+			${props => ((props as any).left ? '-0.5px' : '0.5px')}
 		);
 	}
 `;

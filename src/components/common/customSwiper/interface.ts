@@ -16,9 +16,9 @@ export type SwiperSlideChangedCbProps = {
 export type SwiperProps = {
 	/** Number of slide to show. Mutually exclusive with "slideWidth" */
 	slidesToShow?: number;
-	slideWidth?: string;
+	slideWidth?: 'variable' | string;
 	slidesToScrollBy?: number;
-	slideGap?: number | string;
+	slideGap?: number;
 	transition?: 'slide-in' | 'fade-in';
 	rtl?: boolean;
 	loop?: boolean;
@@ -30,6 +30,7 @@ export type SwiperProps = {
 	onSlideChanged?: (props: SwiperSlideChangedCbProps) => void;
 	nextPrevControls?: 'show' | 'show-on-hover' | 'hide';
 	nextPrevControlSize?: 'medium' | 'small';
+	showBlurNearEdges?: boolean;
 	paginationDots?: boolean;
 	paginationDotsPosX?: string | undefined;
 	paginationDotsPosY?: string | undefined;

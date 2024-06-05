@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
@@ -11,11 +11,31 @@ export const Container = styled.div`
 	width: 100%;
 `;
 
+const BlurEffectStyle = css`
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	height: 100%;
+	width: 6.25rem;
+	content: '';
+	background: linear-gradient(
+		270deg,
+		#ffffff 25%,
+		rgba(255, 255, 255, 0) 100%
+	);
+	z-index: 2;
+	display: none;
+	pointer-events: none;
+`;
+
 export const SlidesWrapper = styled.div<
-	Pick<SwiperProps, 'rtl'> &
+	Pick<SwiperProps, 'rtl' | 'slideWidth'> &
 		CSSProperties & {
 			$enableSnapScrolling: boolean;
 			$hasRoundedCorners: boolean;
+			$showBlurNearEdges: boolean;
+			$showPrevBtn: boolean;
+			$showNextBtn: boolean;
 		}
 >`
 	height: 100%;
@@ -37,13 +57,61 @@ export const SlidesWrapper = styled.div<
 		display: none;
 		height: 0;
 	}
+	& > :last-child {
+		${props => {
+			if (props.slideWidth === 'variable') {
+				return {
+					// IO was not firing for some reason,
+					// hence adding this 1 px to allow slide to be fully visible to IO
+					marginRight: '1px',
+				};
+			}
+
+			return null;
+		}}
+	}
+
+	&:before {
+		${BlurEffectStyle};
+		left: 0;
+		background: linear-gradient(
+			90deg,
+			#ffffff 25%,
+			rgba(255, 255, 255, 0) 100%
+		);
+	}
+
+	&:after {
+		${BlurEffectStyle};
+		right: 0;
+		background: linear-gradient(
+			270deg,
+			#ffffff 25%,
+			rgba(255, 255, 255, 0) 100%
+		);
+	}
+
+	${({ $showBlurNearEdges, $showPrevBtn }) =>
+		$showBlurNearEdges &&
+		$showPrevBtn &&
+		`
+		&:before {
+			display: block;
+		}
+	`}
+
+	${({ $showBlurNearEdges, $showNextBtn }) =>
+		$showBlurNearEdges &&
+		$showNextBtn &&
+		`
+		&:after {
+			display: block;
+		}
+	`}
 `;
 
 export const Slide = styled.div<
-	Pick<
-		SwiperProps,
-		'slideGap' | 'transition' | 'slideWidth' | 'slidesToShow'
-	> & {
+	Pick<SwiperProps, 'transition' | 'slideWidth' | 'slidesToShow'> & {
 		active: boolean;
 		$enableSnapScrolling: boolean;
 	}
@@ -57,17 +125,16 @@ export const Slide = styled.div<
 			: ''}
 	${props => {
 		let width =
-			props.slideWidth ||
-			Math.floor(100 / (props.slidesToShow || 1)) + '%';
+			props.slideWidth === 'variable'
+				? 'auto'
+				: props.slideWidth ||
+				  Math.floor(100 / (props.slidesToShow || 1)) + '%';
 		return {
 			width,
 			minWidth: width,
 		};
 	}}
 	display: flex;
-	&:not(:last-child) {
-		${props => (props.slideGap ? `margin-right: ${props.slideGap};` : '')}
-	}
 	${props => {
 		if (props.transition === 'fade-in') {
 			return {

@@ -1,4 +1,9 @@
-import React, { forwardRef, MouseEventHandler, useState } from 'react';
+import React, {
+	forwardRef,
+	MouseEventHandler,
+	useEffect,
+	useState,
+} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
@@ -11,10 +16,8 @@ import {
 	Tab,
 	TabContentContainer,
 	TabHighlight,
-	TabSectionMobile,
 } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
-import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
@@ -22,10 +25,10 @@ import { getCategoryIconUrl } from 'Utils/imageUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-const DynamicWidthContentCarousel = dynamic(
+const Swiper = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'DynamicWidthContentCarousel' */ 'Components/desktop/dynamicWidthContentCarousel'
+			/* webpackChunkName: 'CustomSwiper' */ 'Components/common/customSwiper'
 		),
 );
 
@@ -37,9 +40,11 @@ const CategoriesAndSubCategories = forwardRef<
 		{ categoriesAndSubcategories, className, city, isMobile, trackClick },
 		ref,
 	) => {
-		const [activeCategory, setActiveCategory] = useState<number>(
-			Array.from(categoriesAndSubcategories.keys())[0],
-		);
+		const [activeCategory, setActiveCategory] = useState(0);
+
+		useEffect(() => {
+			setActiveCategory(Array.from(categoriesAndSubcategories.keys())[0]);
+		}, [categoriesAndSubcategories]);
 
 		const trackClickCategory = (name: string) => {
 			trackEvent({
@@ -52,74 +57,65 @@ const CategoriesAndSubCategories = forwardRef<
 			setActiveCategory(id);
 		};
 
-		const getCategoryTabs = () =>
-			categoriesAndSubcategories &&
-			Array.from(categoriesAndSubcategories.values()).map(
-				({ entityDetails }) => {
-					const { id, actualName, heading, name } = entityDetails;
-					const svgUrl = getCategoryIconUrl({
-						entityId: id,
-						isCategory: true,
-					});
-					const onClick: MouseEventHandler<HTMLLIElement> = e => {
-						trackClickCategory(actualName as string);
-						changeActiveCategory(+id);
-						e.currentTarget.scrollIntoView({
-							behavior: 'smooth',
-							block: 'nearest',
-							inline: 'center',
-						});
-					};
-					const title = city ? heading : name;
-
-					return (
-						<Tab
-							$isActive={activeCategory === id}
-							onClick={onClick}
-							role='tab'
-							aria-selected={
-								activeCategory === id ? 'true' : 'false'
-							}
-							key={id}
-						>
-							<TabContentContainer>
-								<CategorySubCategoryIcon
-									isActive={activeCategory === id}
-									svgUrl={svgUrl}
-									isCategory
-									name={title!}
-								/>
-								<span className='categoryText'>{title}</span>
-								<Conditional if={activeCategory === id}>
-									<TabHighlight />
-								</Conditional>
-							</TabContentContainer>
-						</Tab>
-					);
-				},
+		const getCategoryTabs = (): React.ReactNode[] => {
+			const catAndSubcatArray = Array.from(
+				categoriesAndSubcategories.values(),
 			);
+			const lastIndex = catAndSubcatArray.length - 1;
+			return catAndSubcatArray.map(({ entityDetails }, index) => {
+				const { id, actualName, heading, name } = entityDetails;
+				const svgUrl = getCategoryIconUrl({
+					entityId: id,
+					isCategory: true,
+				});
+				const onClick: MouseEventHandler<HTMLLIElement> = () => {
+					trackClickCategory(actualName as string);
+					changeActiveCategory(+id);
+				};
+				const title = city ? heading : name;
+
+				return (
+					<Tab
+						$isActive={activeCategory === id}
+						onClick={onClick}
+						role='tab'
+						aria-selected={activeCategory === id ? 'true' : 'false'}
+						key={id}
+						$isLast={index === lastIndex}
+						$isFirst={index === 0}
+					>
+						<TabContentContainer>
+							<CategorySubCategoryIcon
+								isActive={activeCategory === id}
+								svgUrl={svgUrl}
+								isCategory
+								name={title!}
+							/>
+							<span className='categoryText'>{title}</span>
+							<Conditional if={activeCategory === id}>
+								<TabHighlight />
+							</Conditional>
+						</TabContentContainer>
+					</Tab>
+				);
+			});
+		};
 
 		if (!categoriesAndSubcategories.size || !activeCategory) return null;
 
 		return (
 			<HorizontalTabSection className={className} ref={ref}>
-				<RenderOneOf
-					positionalConditions={[isMobile, !isMobile]}
-					noDefault
+				<Swiper
+					slideWidth='variable'
+					showBlurNearEdges
+					slideGap={30}
+					nextPrevControls={isMobile ? 'hide' : 'show'}
+					nextPrevControlPosX='-12px'
+					nextPrevControlPosY='12px'
+					nextPrevControlSize='small'
 				>
-					<TabSectionMobile role='tablist'>
-						{getCategoryTabs()}
-					</TabSectionMobile>
-					<DynamicWidthContentCarousel
-						scrollAllInView
-						trackMovement
-						innerWrapperProps={{
-							role: 'tablist',
-						}}
-					>
-						{getCategoryTabs()}
-					</DynamicWidthContentCarousel>
-				</RenderOneOf>
+					{getCategoryTabs()}
+				</Swiper>
 				{categoriesAndSubcategories.size &&
 					Array.from(categoriesAndSubcategories.values()).map(
 						({ subCategories, entityDetails }) => {

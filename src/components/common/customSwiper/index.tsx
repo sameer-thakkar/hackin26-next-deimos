@@ -111,6 +111,7 @@ export const Swiper = ({
 	onSlideChanged,
 	nextPrevControls = 'hide',
 	nextPrevControlSize = 'medium',
+	showBlurNearEdges = false,
 	paginationDots = false,
 	paginationDotsPosX,
 	paginationDotsPosY,
@@ -122,7 +123,6 @@ export const Swiper = ({
 	allowLoopOnMobile = false,
 	hasRoundedCorners = false,
 }: SwiperProps) => {
-	const [swiperWidth, setSwiperWidth] = useState(0);
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
 	const slideRefs = useRef<HTMLDivElement[]>([]);
 	const observer = useRef<IntersectionObserver | null>(null);
@@ -205,42 +205,76 @@ export const Swiper = ({
 			return;
 		}
 
-		const firstSlide = slideRefs.current[0];
-		const slideWidth = firstSlide.offsetWidth;
-		const scrollBy = slideWidth * slidesToScrollBy;
-		const maxScrollLeft =
-			slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth;
 		let scrollTo = 0;
+		const elements = slideRefs.current;
+		const wrapperWidth = slidesWrapperEl.offsetWidth;
 
-		if (direction === 'forward') {
-			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
-			scrollTo = Math.min(scrollTo, maxScrollLeft);
-		} else if (direction === 'backward') {
-			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
-			if (!loop && scrollTo < 0) {
-				scrollTo = 0;
+		if (slideWidth === 'variable') {
+			let wrapperOffset = slidesWrapperEl.scrollLeft;
+
+			if (direction === 'forward') {
+				wrapperOffset += wrapperWidth;
+			}
+
+			const elementAtTheEdgeIndex = elements.findIndex(element => {
+				return element.offsetLeft + element.offsetWidth > wrapperOffset;
+			});
+
+			const elementAtTheEdge = elements[elementAtTheEdgeIndex];
+			if (elementAtTheEdge) {
+				scrollTo = elementAtTheEdge.offsetLeft;
+
+				if (direction === 'backward') {
+					const rightOfElementAtTheEdge =
+						elementAtTheEdge.offsetLeft +
+						elementAtTheEdge.offsetWidth;
+
+					for (let i = 0; i < elementAtTheEdgeIndex; i++) {
+						const element = elements[i];
+						if (
+							rightOfElementAtTheEdge - element.offsetLeft <
+							wrapperWidth
+						) {
+							scrollTo = element.offsetLeft;
+							break;
+						}
+					}
+				}
+			} /* else {
+				console.log('Should not happen as slides are touching each other');
+			}*/
+		} else {
+			const firstSlide = elements[0];
+			const fixedSlideWidth = firstSlide.offsetWidth;
+			const scrollBy = fixedSlideWidth * slidesToScrollBy;
+			const maxScrollLeft = slidesWrapperEl.scrollWidth - wrapperWidth;
+
+			if (direction === 'forward') {
+				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
+				scrollTo = Math.min(scrollTo, maxScrollLeft);
+			} else if (direction === 'backward') {
+				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
+				if (!loop && scrollTo < 0) {
+					scrollTo = 0;
+				}
+			}
+
+			// right edge. Specially handle to ensure a non-edge slide is starts at the left and it does
+			// no affected when we put the snap scrolling back
+			if (
+				direction === 'backward' &&
+				slidesWrapperEl.scrollLeft === maxScrollLeft
+			) {
+				const fractionOfPartialSlideVisible =
+					wrapperWidth % fixedSlideWidth;
+				scrollTo =
+					slidesWrapperEl.scrollLeft -
+					(fractionOfPartialSlideVisible > 0
+						? fixedSlideWidth - fractionOfPartialSlideVisible
+						: Math.min(wrapperWidth, slidesWrapperEl.scrollLeft));
 			}
 		}
 
-		// right edge. Specially handle to ensure a non-edge slide is starts at the left and it does
-		// no affected when we put the snap scrolling back
-		if (
-			direction === 'backward' &&
-			slidesWrapperEl.scrollLeft === maxScrollLeft
-		) {
-			const fractionOfPartialSlideVisible =
-				slidesWrapperEl.offsetWidth % slideWidth;
-			scrollTo =
-				slidesWrapperEl.scrollLeft -
-				(fractionOfPartialSlideVisible > 0
-					? slideWidth - fractionOfPartialSlideVisible
-					: Math.min(
-							slidesWrapperEl.offsetWidth,
-							slidesWrapperEl.scrollLeft,
-					  ));
-		}
-
-		// set custom scrolling flag to false after scroll is complete
 		let scrollTimeout: NodeJS.Timeout;
 		slidesWrapperEl.addEventListener(
 			'scroll',
@@ -305,18 +339,6 @@ export const Swiper = ({
 			startAutoPlay();
 		}
 		updateShowNextPrevControls(false);
-	};
-
-	const computeSwiperWidth = () => {
-		const parentWidth =
-			slidesWrapperRef.current?.parentElement?.offsetWidth || 0;
-		const slideWidth = slideRefs.current[0]?.offsetWidth;
-		const numOfSlides = Math.ceil(parentWidth / slideWidth);
-		let newSwiperWidth = slideWidth * numOfSlides;
-		if (newSwiperWidth > parentWidth) {
-			newSwiperWidth = parentWidth - (parentWidth % numOfSlides);
-		}
-		setSwiperWidth(newSwiperWidth);
 	};
 
 	const onArrowClicked: (isLeft: boolean) => void = debounce(
@@ -434,7 +456,6 @@ export const Swiper = ({
 				observer.current.observe(node);
 			}
 		}
-		if (!swiperWidth) computeSwiperWidth();
 	}, [children.length, isCustomScrollingInProgress]);
 
 	useEffect(() => {
@@ -508,12 +529,14 @@ export const Swiper = ({
 
 		return isLeft
 			? slidesWrapperEl.scrollLeft > 0
-			: Math.ceil(
+			: Math.floor(
 					slideRefs.current[
 						slideRefs.current.length - 1
 					]?.getBoundingClientRect()?.right,
 			  ) -
-					Math.ceil(slidesWrapperEl?.getBoundingClientRect()?.right) >
+					Math.floor(
+						slidesWrapperEl?.getBoundingClientRect()?.right,
+					) >
 					0;
 	};
 
@@ -531,18 +554,55 @@ export const Swiper = ({
 		return pos;
 	};
 
+	const onSlideClick = (event: React.MouseEvent<HTMLDivElement>) => {
+		const slideEle = event.currentTarget;
+		if (slideWidth !== 'variable' || !slideEle) return;
+
+		const slidesWrapperEl = slidesWrapperRef?.current;
+		if (!slidesWrapperEl || !slideEle) return;
+
+		/**
+		 Usecases to scroll to center
+		 - intersecting at left edge
+		 - intersecting at right edge and we also want to center a slide that is fully
+			visible when next slide is not so that user knows there is more content
+		*/
+		if (
+			IS_MOBILE ||
+			slideEle.offsetLeft < slidesWrapperEl.scrollLeft + slideGap ||
+			slideEle.offsetLeft + slideEle.offsetWidth >
+				slidesWrapperEl.scrollLeft +
+					slidesWrapperEl.offsetWidth -
+					slideGap
+		) {
+			slideEle.scrollIntoView({
+				behavior: 'smooth',
+				block: 'nearest',
+				inline: 'center',
+			});
+		}
+	};
+
 	if (!children.length) {
 		return null;
 	}
+
+	const showPrevBtn = shouldShowNextPrevBtn(true);
+	const showNextBtn = shouldShowNextPrevBtn(false);
 
 	return (
 		<Container>
 			<SlidesWrapper
 				rtl={rtlEnabled}
 				ref={slidesWrapperRef as any}
-				$enableSnapScrolling={!isCustomScrollingInProgress}
+				$enableSnapScrolling={
+					!isCustomScrollingInProgress && slideWidth !== 'variable'
+				}
 				$hasRoundedCorners={hasRoundedCorners}
-				style={swiperWidth ? { ...{ width: swiperWidth } } : {}}
+				slideWidth={slideWidth}
+				$showPrevBtn={showPrevBtn}
+				$showNextBtn={showNextBtn}
+				$showBlurNearEdges={showBlurNearEdges}
 			>
 				{children.map((child, i) => (
 					<Slide
@@ -554,10 +614,10 @@ export const Swiper = ({
 						{...{ [DATA_INDEX_ATTRIBUTE]: i }}
 						slideWidth={slideWidth}
 						slidesToShow={slidesToShow}
-						slideGap={slideGap}
 						active={i === currIndex}
 						transition={transition}
 						$enableSnapScrolling={!isCustomScrollingInProgress}
+						onClick={onSlideClick}
 					>
 						{(!batching ||
 							i <= renderExclusionRange.lower ||
@@ -581,7 +641,7 @@ export const Swiper = ({
 					))}
 				</PaginationDotsWrapper>
 			)}
-			{shouldShowNextPrevBtn(true) ? (
+			{showPrevBtn ? (
 				<ArrowButton
 					onClick={event => {
 						event.stopPropagation();
@@ -596,7 +656,7 @@ export const Swiper = ({
 					<LeftArrowSvg className='prev-button' />
 				</ArrowButton>
 			) : null}
-			{shouldShowNextPrevBtn(false) ? (
+			{showNextBtn ? (
 				<ArrowButton
 					onClick={event => {
 						event.stopPropagation();
@@ -614,3 +674,5 @@ export const Swiper = ({
 		</Container>
 	);
 };
+
+export default Swiper;

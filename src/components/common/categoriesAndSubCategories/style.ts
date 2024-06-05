@@ -68,25 +68,6 @@ export const HorizontalTabSection = styled.div`
 		}
 	}
 
-	.prev-button,
-	.next-button {
-		height: 1.5rem;
-		width: 1.5rem;
-		top: 1.0313rem;
-
-		svg {
-			height: 0.5625rem;
-		}
-	}
-
-	.prev-button {
-		left: 0.5rem;
-	}
-
-	.next-button {
-		right: 0.5rem;
-	}
-
 	@media (max-width: 768px) {
 		margin-top: 1.5rem;
 	}
@@ -207,7 +188,11 @@ export const SubCategory = styled.a`
 	}
 `;
 
-export const Tab = styled.li<{ $isActive: boolean }>`
+export const Tab = styled.li<{
+	$isActive: boolean;
+	$isLast: boolean;
+	$isFirst: boolean;
+}>`
 	z-index: 1;
 	display: flex;
 	flex-direction: row;
@@ -217,10 +202,7 @@ export const Tab = styled.li<{ $isActive: boolean }>`
 	cursor: pointer;
 	transition: all 0.7s ease;
 	position: relative;
-	&:not(:last-child) {
-		padding-right: 1.75rem;
-	}
-
+	padding-right: ${({ $isLast }) => ($isLast ? '' : '1.75rem')};
 	border-bottom: 0.0938rem solid ${colors.GREY_DS.G6};
 
 	.categoryText {
@@ -232,6 +214,21 @@ export const Tab = styled.li<{ $isActive: boolean }>`
 	}
 
 	@media (max-width: 768px) {
+		padding: 0 0.875rem;
+		${({ $isFirst }) =>
+			$isFirst
+				? css`
+						padding-left: 0;
+						margin-left: 1.5rem;
+				  `
+				: null}
+		${({ $isLast }) =>
+			$isLast
+				? css`
+						padding-right: 0;
+						margin-right: 1.5rem;
+				  `
+				: null}
 		border-bottom: 0.0625rem solid ${colors.GREY_DS.G6};
 
 		.categoryText {
