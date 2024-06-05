@@ -6,7 +6,6 @@ import { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 export type TNoResultsErrorStateProps = {
 	setSelectionState: Dispatch<SetStateAction<TPropertiesSelectionState>>;
-	inventoryForSelectedDate: any;
 	availableTourIdPropertiesMap: TTourIdPropertiesMap;
 	potentialPropertyValuesMap: Record<
 		keyof TPropertiesSelectionState,
@@ -21,5 +20,4 @@ export type TNoResultsErrorStateProps = {
 	) => void;
 
 	sectionRef: RefObject<HTMLDivElement>;
-	abTestingVariant: string;
 };

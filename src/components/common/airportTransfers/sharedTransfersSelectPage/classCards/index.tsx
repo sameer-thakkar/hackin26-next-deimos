@@ -25,7 +25,6 @@ export const ClassCards = ({
 	selectionState,
 	setSelectionState,
 	selectedTourId,
-	shouldAutoSelectTier,
 	setShouldAutoSelectTourId,
 	isLoading,
 }: {
@@ -34,7 +33,6 @@ export const ClassCards = ({
 	selectionState: TPropertiesSelectionState;
 	setSelectionState: (state: TPropertiesSelectionState) => void;
 	selectedTourId?: number;
-	shouldAutoSelectTier: boolean;
 	setShouldAutoSelectTourId?: (disable: boolean) => void;
 	isLoading: boolean;
 }) => {
@@ -90,10 +88,10 @@ export const ClassCards = ({
 	)?.isAvailable;
 
 	useEffect(() => {
-		if (!selectedTierAvailable && !shouldAutoSelectTier) {
+		if (!selectedTierAvailable) {
 			setSelectionState({ ...selectionState, TIER: null });
 		}
-	}, [selectedTierAvailable, shouldAutoSelectTier]);
+	}, [selectedTierAvailable]);
 
 	const containerRef = useRef<HTMLDivElement>(null);
 
@@ -170,8 +168,7 @@ export const ClassCards = ({
 							tier={tier as string}
 							isSelected={
 								!possibleTiers?.length
-									? shouldAutoSelectTier ||
-									  tourId === selectedTourId
+									? tourId === selectedTourId
 									: selectionState.TIER === tier
 							}
 							isFullWidth={

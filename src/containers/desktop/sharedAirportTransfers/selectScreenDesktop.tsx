@@ -107,11 +107,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		selectedVariantId,
 	} = useSelector(state => getBooking(state, productId));
 
-	const abTestingVariant = useABTesting({
-		EXPERIMENT_TYPE:
-			EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
-	});
-
 	const [shouldAutoSelectTourId, setShouldAutoSelectTourId] = useState(
 		!!selectedTourId,
 	);
@@ -160,10 +155,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		productId: parseInt(productId as string),
 		selectedDate,
 		selectionState,
-		disable:
-			!shouldAutoSelectTourId &&
-			abTestingVariant !==
-				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT,
+		disable: !shouldAutoSelectTourId,
 	});
 
 	const isSingleTime = hasSingleTimeSlot(
@@ -309,7 +301,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 	const showTimeListSection =
 		!!selectedVariantId && !isPriceFetchInProgress && !isLoading;
 
-	if (!abTestingVariant || isPriceFetchInProgress) return <PageLoader />;
+	if (isPriceFetchInProgress) return <PageLoader />;
 
 	return (
 		<>
@@ -443,9 +435,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						<Conditional if={finalFilteredTourIds.length === 0}>
 							<NoResultsErrorState
 								setSelectionState={setSelectionState}
-								inventoryForSelectedDate={
-									pricing?.inventoryMap?.[selectedDate]
-								}
 								availableTourIdPropertiesMap={
 									availableTourIdProperitesMap
 								}
@@ -454,7 +443,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								}
 								openFirstLocationField={openFirstLocationField}
 								sectionRef={tierSelectionUnit}
-								abTestingVariant={abTestingVariant}
 							/>
 						</Conditional>
 
@@ -467,10 +455,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								selectionState={selectionState}
 								setSelectionState={setSelectionState}
 								selectedTourId={selectedTourId}
-								shouldAutoSelectTier={
-									abTestingVariant ===
-									VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT
-								}
 								setShouldAutoSelectTourId={
 									setShouldAutoSelectTourId
 								}

@@ -17,12 +17,10 @@ import { TNoResultsErrorStateProps } from './interface';
 
 export const NoResultsErrorState = ({
 	setSelectionState,
-	inventoryForSelectedDate,
 	availableTourIdPropertiesMap,
 	potentialPropertyValuesMap,
 	openFirstLocationField,
 	sectionRef,
-	abTestingVariant,
 }: TNoResultsErrorStateProps) => {
 	const ref = useRef<HTMLParagraphElement>(null);
 
@@ -45,10 +43,8 @@ export const NoResultsErrorState = ({
 	const handleClearAllFilters = () => {
 		const initialSelectionState = getInitialSelectionState({
 			allAvailableTourIdPropertiesMap: availableTourIdPropertiesMap,
-			inventoryForDate: inventoryForSelectedDate,
 			selectedTourId: null,
 			potentialPropertyValuesMap,
-			preSelectTier: abTestingVariant === 'Treatment',
 		});
 
 		setSelectionState(initialSelectionState);

@@ -78,10 +78,8 @@ export const Section = styled.div<{ addBottomMargin?: boolean }>`
 	}
 `;
 
-export const SingleTourTimeList = styled.div<{
-	$showContent: boolean;
-}>`
-	display: ${({ $showContent }) => ($showContent ? 'block' : 'none')};
+export const SingleTourTimeList = styled.div`
+	display: block;
 	.single-time-slot-mode {
 		margin: 0;
 	}

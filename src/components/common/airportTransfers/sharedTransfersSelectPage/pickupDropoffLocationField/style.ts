@@ -21,6 +21,7 @@ export const FieldWrapper = styled.div<{
 			z-index: 5;
 
 			.popup-header {
+				margin-bottom: 0;
 				border-bottom: 1px solid ${COLORS.GRAY.G6};
 				padding: 1rem 1.5rem;
 				align-items: center;

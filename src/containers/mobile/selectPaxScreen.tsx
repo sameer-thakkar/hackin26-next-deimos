@@ -1,11 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -16,7 +15,6 @@ import PersonSelection, {
 	TourPersonSelectionWrapper,
 } from 'Containers/mobile/personSelection';
 
-import { getTicketLabel } from 'Components/common/airportTransfers/sharedTransfersSelectPage/classCards/utils';
 import BookPageBanner, { StyledBanner } from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import {
@@ -30,7 +28,6 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { RightArrowSvg } from 'Assets/svg/product';
-import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
 
 import { checkIsMicroband, trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
@@ -40,7 +37,6 @@ import {
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
-	hasSingleTimeSlot,
 } from 'Utils/bookingFlowUtils';
 import {
 	getPriceProfile,
@@ -48,16 +44,8 @@ import {
 	hasCustomerCountChanged,
 } from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import {
-	formatDurationToHoursMinutes,
-	getHumanReadableTime,
-} from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import {
-	getSharedRemainingAvailabilityText,
-	getTour,
-} from 'Utils/pricingUtils';
+import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -68,7 +56,6 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getSelectedTourId,
@@ -91,11 +78,9 @@ import {
 	BOOKING_FLOW_TYPE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
-	PAX_TYPES,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -103,7 +88,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectionWrapper = styled.div<{
 	$hasPaxSelectionInfo: boolean;
-	$applySharedATExperimentStyles: boolean;
 }>`
 	${CorePersonSelection} {
 		grid-row-gap: 1rem;
@@ -144,21 +128,10 @@ const PaxSelectionWrapper = styled.div<{
 		margin-bottom: 1.5rem;
 	}
 
-	${({ $applySharedATExperimentStyles }) =>
-		$applySharedATExperimentStyles &&
-		css`
-			.slideup-popup-content-wrapper {
-				overflow: hidden;
-
-				.popup-header {
-					border-bottom: 1px solid ${COLORS.GRAY.G6};
-				}
-
-				.slideup-popup-slide-body {
-					max-height: calc(100% - 5rem);
-				}
-			}
-		`};
+	.popup-header {
+		padding-bottom: ${({ $hasPaxSelectionInfo }) =>
+			$hasPaxSelectionInfo ? '1.6rem' : '0.8rem'};
+	}
 `;
 
 const PaxSelectionHeading = styled.h3<{
@@ -196,7 +169,6 @@ const RemainingPaxCount = styled.div`
 const SelectPaxScreenWrapper = styled.div<{
 	$paxSelectionInfo?: boolean;
 	$hasSharedInventory?: boolean;
-	$applySharedATExperimentStyles?: boolean;
 }>`
 	${StyledBanner} {
 		margin: 0;
@@ -217,58 +189,6 @@ const SelectPaxScreenWrapper = styled.div<{
 		${TourPersonSelectionWrapper} {
 			${({ $hasSharedInventory }) =>
 				$hasSharedInventory ? 'margin-top: 1.5rem' : 'margin-top: 1rem'}
-		}
-	}
-
-	.select-pax-text {
-		margin-block: 1rem;
-	}
-`;
-
-const SharedAirportTransferTimeInfo = styled.div`
-	padding: 1rem 1.5rem;
-	margin-inline: -1.5rem;
-	border-bottom: 4px solid ${COLORS.GRAY.G8};
-
-	h4 {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-		color: ${COLORS.GRAY.G2};
-		margin-bottom: 0.5rem;
-	}
-
-	span {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
-
-	span:first-of-type {
-		margin-bottom: 0.375rem;
-	}
-
-	svg {
-		margin-top: 0.125rem;
-	}
-
-	.clock-min-svg {
-		height: 0.75rem;
-		width: 0.75rem;
-
-		path {
-			stroke-width: 1px;
-			stroke: ${COLORS.GRAY.G2};
-		}
-	}
-
-	.hourglass-svg {
-		height: 1rem;
-		width: 1rem;
-		margin-left: -0.125rem;
-		margin-right: -0.0938rem;
-
-		path {
-			fill: ${COLORS.GRAY.G2};
 		}
 	}
 `;
@@ -296,8 +216,6 @@ type selectPaxScreenProps = {
 	onFetchCheckoutMetadata: (...args: any[]) => any;
 	showInFullPage?: boolean;
 	disableBottomBar?: boolean;
-	sandboxId: string;
-	selectedSharedAirportTransferTier: string;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
@@ -425,10 +343,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			breakup,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
-			selectedDate,
 			location,
 			isCombo,
-			sandboxId,
 		} = this.props;
 
 		const { instantCheckout } = booking;
@@ -455,37 +371,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			getSharedRemainingAvailabilityText(paxAvailability);
 		const hasSharedInventory = paxAvailability.length <= 1;
 
-		const timeSlots = selectedDate
-			? pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)]
-			: null;
-
-		const isSharedAirportTransferFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
-
-		const abTestingVariant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
-			sandboxId,
-			true,
-		);
-
-		const isSingleTime = hasSingleTimeSlot(
-			pricing?.inventoryMap,
-			selectedDate,
-			selectedTourId,
-		);
-
-		const showSharedAirportTransferTimeInfo =
-			isSharedAirportTransferFlow &&
-			timeSlots &&
-			isSingleTime &&
-			abTestingVariant === 'Treatment';
-
-		const { startTime, endTime } = timeSlots?.[0] || {};
-
-		const duration = formatDurationToHoursMinutes(
-			getTour(pricing, selectedTourId)?.duration,
-		);
-
 		return (
 			<SelectPaxScreenWrapper
 				$hasSharedInventory={
@@ -493,31 +378,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					remainingText === strings.CVRB.SELL_OUT_SOON
 				}
 				$paxSelectionInfo={!!paxSelectionInfo}
-				$applySharedATExperimentStyles={
-					showSharedAirportTransferTimeInfo
-				}
 			>
-				<Conditional if={showSharedAirportTransferTimeInfo}>
-					<SharedAirportTransferTimeInfo>
-						<h4>
-							{strings.SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME}
-						</h4>
-						<span>
-							<ClockMin className='clock-min-svg' />
-							{strings.OPERATING_HOURS} :{' '}
-							{strings.formatString(
-								'{0} - {1}',
-								getHumanReadableTime(startTime),
-								getHumanReadableTime(endTime),
-							)}
-						</span>
-						<span>
-							<HourGlass className='hourglass-svg' />
-							{strings.formatString(strings.VPVD_FIXED, duration)}
-						</span>
-					</SharedAirportTransferTimeInfo>
-				</Conditional>
-
 				<Conditional if={instantCheckout}>
 					<>
 						<CustomHeader
@@ -549,17 +410,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							? strings.NEW_SELECT_PAGE.SELECT_PAX
 							: strings.CP_SELECT_NUMBER_OF_TIX}
 					</PaxSelectionHeading>
-				</Conditional>
-
-				<Conditional if={showSharedAirportTransferTimeInfo}>
-					<Text
-						as='h5'
-						className='select-pax-text'
-						color={colors.GREY_DS.G2}
-						typeSetLabel={TYPE_LABELS.HEADING_PRODUCT_CARD}
-					>
-						{strings.CP_SELECT_NUMBER_OF_TIX}
-					</Text>
 				</Conditional>
 
 				<Conditional if={!!paxSelectionInfo}>
@@ -624,9 +474,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			isOpenDated,
 			disableBottomBar,
 			product,
-			sandboxId,
-			pricing,
-			selectedSharedAirportTransferTier,
 		} = this.props;
 		const { instantCheckout } = booking;
 
@@ -677,44 +524,14 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const isSharedAirportTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
-		const abTestingVariant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER,
-			sandboxId,
-			true,
-		);
-
-		const isSingleTime = hasSingleTimeSlot(
-			pricing?.inventoryMap,
-			selectedDate,
-			selectedTourId,
-		);
-
-		const showSharedTransferTimeInfo =
-			isSharedAirportTransferFlow &&
-			isSingleTime &&
-			abTestingVariant ===
-				VARIANTS.SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT;
 		return (
-			<PaxSelectionWrapper
-				$hasPaxSelectionInfo={hasPaxSelectionInfo}
-				$applySharedATExperimentStyles={showSharedTransferTimeInfo}
-			>
+			<PaxSelectionWrapper $hasPaxSelectionInfo={hasPaxSelectionInfo}>
 				{this.props.showInFullPage ? (
 					this.renderContents()
 				) : (
 					<SlideUpPopup
 						visible={true}
-						heading={
-							showSharedTransferTimeInfo
-								? getTicketLabel({
-										tier: selectedSharedAirportTransferTier,
-										isFullWidth: false,
-										isAvailable: true,
-										strings: strings,
-										variantName: '',
-								  })
-								: strings.CP_SELECT_NUMBER_OF_TIX
-						}
+						heading={strings.CP_SELECT_NUMBER_OF_TIX}
 						onClose={this.onPaxSelectionClose}
 						headerPaddingBottom={
 							hasPaxSelectionInfo || isSharedAirportTransferFlow
@@ -770,12 +587,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const breakup = getBreakup(state, id);
 	const { name } = getDomainConfig(state) ?? {};
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
-	const sandboxId = getSandboxID(state);
-
-	const selectedSharedAirportTransferTier = getTour(
-		pricing,
-		selectedTourId,
-	)?.additionalProperties.find((p: any) => p.type === 'TIER')?.value;
 
 	return {
 		id,
@@ -800,8 +611,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakup,
 		mbName: name,
 		checkoutMetadata,
-		sandboxId,
-		selectedSharedAirportTransferTier,
 	};
 };
 

@@ -74,18 +74,15 @@ export const getInitialSelectionState = ({
 	allAvailableTourIdPropertiesMap,
 	selectedTourId,
 	potentialPropertyValuesMap,
-	inventoryForDate,
-	preSelectTier,
 	query,
 }: {
 	allAvailableTourIdPropertiesMap: TTourIdPropertiesMap;
-	inventoryForDate: any;
 	selectedTourId: number | null;
 	potentialPropertyValuesMap: Record<
 		keyof TPropertiesSelectionState,
 		string[]
 	>;
-	preSelectTier: boolean;
+
 	query?: ParsedUrlQuery;
 }) => {
 	// If a tour is selected, return the properties of the selected tour
@@ -194,39 +191,10 @@ export const getInitialSelectionState = ({
 
 	// Single terminal, single destination
 
-	if (!preSelectTier) {
-		return {
-			...initialSelectionState,
-			AIRPORT: airportName,
-			DESTINATION: Array.from(potentialDestinations.values())?.[0],
-		};
-	}
-
-	const availableTiers = getAvailablePropertyValues(
-		directionFilteredTourPropertiesMap,
-		TOUR_PROPERTY_TYPE.TIER,
-	);
-
-	const filteredToursIds = Object.keys(directionFilteredTourPropertiesMap);
-
-	const minPricedInventoryTourId = getInventoryWithMinPrice(
-		filteredToursIds.flatMap(tourId => inventoryForDate?.[tourId]) ?? [],
-	)?.tourId;
-
-	const minPriceTourTier =
-		directionFilteredTourPropertiesMap[minPricedInventoryTourId]?.find(
-			t => t.type === TOUR_PROPERTY_TYPE.TIER,
-		)?.value ?? null;
-
 	return {
 		...initialSelectionState,
 		AIRPORT: airportName,
 		DESTINATION: Array.from(potentialDestinations.values())?.[0],
-
-		TIER:
-			availableTiers.size === 1
-				? Array.from(availableTiers.values())?.[0] ?? null
-				: minPriceTourTier,
 	};
 };
 

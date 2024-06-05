@@ -22,6 +22,11 @@ export const SearchUnitContainer = styled.div<{
 
 export const FlexContainer = styled.div`
 	display: flex;
+
+	button:active {
+		filter: brightness(1) !important;
+		outline: none;
+	}
 `;
 
 export const OneTripTypeText = styled.h4`
@@ -104,7 +109,7 @@ export const TabButton = styled.button<{ $selected: boolean }>`
 
 	// remove press effect
 &:active {
-		filter: none !important;
+		filter: brightness(1) !important;
 	}
 	/* rounded bottom border stuff */
 
