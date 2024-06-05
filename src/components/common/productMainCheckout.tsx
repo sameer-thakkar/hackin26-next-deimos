@@ -52,9 +52,8 @@ import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, formatPrice } from 'Utils/gen';
-import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
+import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
 import {
@@ -96,7 +95,6 @@ import {
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -207,8 +205,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 			product,
 			supportedPaymentMethods,
 			booking,
-			hsid,
-			host,
 			citiesMap,
 			location,
 		} = this.props as any;
@@ -221,20 +217,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			selectedTime,
 		} = booking;
 
-		const { id, flowType: productFlowType, name: productName } = product;
+		const { id, name: productName } = product;
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
-		const isWhitelabelHost = isWhitelabel({ host });
 		const { profileType } = this.getProcessedData();
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 
-		(this as any).isPaxSelectionSkipped =
-			isWhitelabelHost &&
-			productFlowType === BOOKING_FLOW_TYPE.NORMAL &&
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				hsid,
-				true,
-			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
 		const analyticsFlowType = getAnalyticsFlowType(product);
 		const shouldTrackPageView = !hasRedirectedFromPaymentFlow(location);
 

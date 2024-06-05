@@ -16,11 +16,6 @@ export const VARIANTS = {
 	NEGLECT_USER_RECORDING_SCRIPT: 'NEGLECT',
 	PROXIMITY_CONTROL: 'CONTROL',
 	PROXIMITY_TREATMENT: 'TREATMENT',
-	SELECT_PAX_ON_CHECKOUT_SCREEN: 'Control',
-	SELECT_PAX_ON_SELECT_SCREEN: 'Treatment',
-	SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_CONTROL: 'Control',
-	SHARED_AT_AUTO_SELECT_TIER_AND_SINGLE_TIME_ON_PAX_DRAWER_TREATMENT:
-		'Treatment',
 	SHOW_AUDIO_GUIDE: 'SHOW',
 	SHOW_COMBO_UPSELL_SCREEN: 'Treatment',
 	SHOW_FULFILLED_BY_HEADOUT: 'Treatment',
@@ -44,8 +39,7 @@ const MULTI_CITIES_CONFIRMATION = 'Cross-City Recommendations Experiment';
 const PROXIMITY_CONF_PAGE_EXPERIMENT = 'Confirmation Page Proximity Experiment';
 const REVAMP_SELECT_PAGE = 'Revamped Select Page - 2';
 const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
-const SELECT_SCREEN_PAX = 'Pax Selection On Select Screen';
-
+const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.2';
 
 export const EXPERIMENT_NAMES = {
@@ -120,11 +114,8 @@ export const EXPERIMENTS = {
 	),
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
-		[
-			VARIANTS.SELECT_PAX_ON_CHECKOUT_SCREEN,
-			VARIANTS.SELECT_PAX_ON_SELECT_SCREEN,
-		],
-		[100, 0],
+		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

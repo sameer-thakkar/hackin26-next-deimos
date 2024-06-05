@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -11,20 +11,16 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
+import { getFingerprintVisitorId } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { isGuidedTourExperiment } from 'Utils/bookingUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
-	getHost,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -40,16 +36,12 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	DISABLE_SELECT_PAGE_COLLECTIONS,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
@@ -132,14 +124,6 @@ const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
 		loading: PageLoader,
-	},
-);
-
-const SelectScreenDesktopTreatment = dynamic(
-	() => import('Containers/desktop/selectScreenTreatment'),
-	{
-		loading: PageLoader,
-		ssr: false,
 	},
 );
 
@@ -259,8 +243,6 @@ const BookingFlowRouteScreen = ({
 	isCombo,
 	comboStep,
 	comboSubstep,
-	hsid,
-	host,
 	booking,
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
@@ -289,7 +271,6 @@ const BookingFlowRouteScreen = ({
 	}`;
 	const isDesktop = PlatformUtils.isDesktop();
 	const isBroadway = isReservationFlow(product);
-	const isWhitelabelHost = isWhitelabel({ host });
 
 	const isHOHOPaxSelection = useRef(
 		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
@@ -330,15 +311,6 @@ const BookingFlowRouteScreen = ({
 			subStageAsPerQuery ? subStageAsPerQuery : ''
 		}`;
 	}
-
-	const isPaxOnSelectPage =
-		isWhitelabelHost &&
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-			hsid,
-			true,
-		) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
 
 	React.useEffect(() => {
 		const { fingerprintVisitorDetails } = booking;
@@ -409,8 +381,6 @@ const BookingFlowRouteScreen = ({
 				return <ComboSelectScreenDesktop startingStep={comboStep} />;
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop />;
-			case isPaxOnSelectPage:
-				return <SelectScreenDesktopTreatment />;
 			case isSharedAirportTransfer:
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
@@ -604,14 +574,12 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { id } = params ?? {};
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const hsid = getSandboxID(state);
-	const host = getHost(state);
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
 	return {
 		location,
 		hsid,
-		host,
 		booking,
 		pricing,
 		product,

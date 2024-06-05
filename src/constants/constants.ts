@@ -2700,3 +2700,5 @@ export const FEE_LABELS = {
 	VAT: 'value added tax (vat)',
 	VENDOR_SERVICE_FEE: 'vendor service fee',
 };
+
+export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1010];

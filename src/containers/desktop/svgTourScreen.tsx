@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
 import exitIntentDetector from 'ouibounce';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -11,8 +11,6 @@ import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
-import LfcCardSection from 'Components/common/lfcCardSection';
-import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ImageModal from 'Components/desktop/imageModal';
@@ -30,7 +28,6 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
-import { isWhitelabel as isWhitelabelHost } from 'Utils/hostUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -126,11 +123,6 @@ const BannerWrapper = styled.div`
 	}
 `;
 
-const SectionWrapper = styled.div`
-	margin: 5rem auto 0;
-	max-width: 75rem;
-`;
-
 type SvgTourScreenProps = {
 	id?: string;
 	product?: any;
@@ -198,11 +190,10 @@ class SvgTourScreen extends React.Component<
 
 	render() {
 		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<S... Remove this comment to see the full error message
-		const { id, lang, isPriceFetchInProgress, product, host } = this.props;
+		const { id, isPriceFetchInProgress, product } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
-		const isWhitelabel = isWhitelabelHost({ host });
 
 		if (isPriceFetchInProgress) return <PageLoader />;
 

@@ -19,11 +19,13 @@ import {
 	isFlexiStart,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getCustomerCount, getPriceProfile } from 'Utils/bookingUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getPriceTag } from 'Utils/pricingUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
+	getBooking,
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
 	getCurrentLanguageCode,
@@ -31,8 +33,12 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
-import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
+import {
+	HARRY_POTTER_CURSED_CHILD_TGID,
+	PROFILE_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -94,9 +100,10 @@ const SelectionDetails = styled.div`
 	}
 `;
 
-const ButtonWrapper = styled.div`
+const ButtonWrapper = styled.div<{ $width?: string }>`
 	height: fit-content;
 	min-width: 8.875rem;
+	width: ${({ $width }) => $width};
 `;
 
 type TourSelectionBarElementsProps = {
@@ -128,6 +135,11 @@ type TourSelectionBarElementsProps = {
 	priceTag: any;
 	currency: any;
 	lang: string;
+	callToActionText: string;
+	ctaWidth?: string;
+	showPax?: boolean;
+	booking?: any;
+	priceProfileType?: string;
 };
 
 const TourSelectionBarElements = ({
@@ -156,9 +168,16 @@ const TourSelectionBarElements = ({
 	priceTag,
 	lang,
 	currency,
+	callToActionText = strings.NEXT,
+	ctaWidth,
+	showPax,
+	booking,
+	priceProfileType,
 }: TourSelectionBarElementsProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
+	const trackCtaLabel =
+		callToActionText === EN.NEXT ? EN.NEXT : EN.SELECT_GUESTS;
 	const scrollToCenter = useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl || disableScroll) return;
@@ -187,11 +206,27 @@ const TourSelectionBarElements = ({
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onClick();
 		trackBookingFlowCTAClick({
-			label: EN.NEXT,
+			label: trackCtaLabel,
 			tgid: id as string,
 			flowType,
 		});
 	};
+
+	const formattedPersonString =
+		showPax &&
+		booking?.selectionMap &&
+		Object.keys(booking?.selectionMap).length !== 0 &&
+		`, ${getCustomerCount({
+			selectionMap: booking?.selectionMap,
+		})}  ${strings.GUESTS}`;
+	const formattedGroupString =
+		showPax &&
+		booking.groupSize &&
+		`, ${strings.formatString(strings.GROUP_OF, booking.groupSize)}`;
+	const formattedPax =
+		priceProfileType === PROFILE_TYPE.PER_PERSON
+			? formattedPersonString
+			: formattedGroupString;
 
 	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
 	const dayJSDate = dayjs(selectedDate);
@@ -236,15 +271,14 @@ const TourSelectionBarElements = ({
 										selectedDateFormat ?? 'MMM DD',
 								  )
 								: null}
-							{dayJSTime.isValid() && !isFlexi
-								? `${dayJSTime.format(', hh:mm A')} ${
-										tgid === HARRY_POTTER_CURSED_CHILD_TGID
-											? partTwodayJSTime.format(
-													'& hh:mm A',
-											  )
-											: ''
-								  } `
-								: null}
+							{dayJSTime.isValid() &&
+								!isFlexi &&
+								`${dayJSTime.format(', hh:mm A')}${
+									tgid === HARRY_POTTER_CURSED_CHILD_TGID
+										? partTwodayJSTime.format(' & hh:mm A')
+										: ''
+								}`}
+							{showPax && formattedPax}
 						</Conditional>
 					</TextBlock>
 				</SelectionDetails>
@@ -261,12 +295,14 @@ const TourSelectionBarElements = ({
 						</div>
 					</PayableSection>
 				</Conditional>
-				<ButtonWrapper>
+				<ButtonWrapper $width={ctaWidth}>
 					<Button
 						size='large'
 						color='purps'
 						variant='primary'
-						text={strings.NEXT}
+						text={capitalizeOnlyFirstLetter(
+							callToActionText.toLowerCase(),
+						)}
 						onClick={onNextClick}
 						aria-label='Next Button'
 						isLoading={clickToActionLoadingState}
@@ -307,7 +343,12 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		selectedTime ? inventory ?? firstAvailableInventory : null,
 		currency,
 	);
-
+	const booking = getBooking(state, id);
+	const priceProfileType = getPriceProfile(
+		pricing,
+		booking,
+	)?.priceProfileType;
+	
 	return {
 		id,
 		product,
@@ -323,6 +364,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		priceTag,
 		lang,
 		currency,
+		booking,
+		priceProfileType,
 	};
 };
 

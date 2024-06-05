@@ -22,6 +22,7 @@ describe('TourSelectionBar', () => {
 				selectedDate='2023-09-25'
 				selectedDateFormat='ddd, MMM DD'
 				selectedTime='09:30:00'
+				callToActionText='Next'
 				onClick={onClick}
 			/>,
 			{
