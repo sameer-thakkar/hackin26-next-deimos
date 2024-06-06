@@ -2,6 +2,7 @@ import { captureException as sendLogToSentry } from '@sentry/nextjs';
 
 import { notify } from 'Components/common/notify';
 
+import { trackEvent } from 'Utils/analytics';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -50,6 +51,20 @@ export const fetchPaymentGateway =
 				extra: { query, url, customHeaders },
 			});
 		}
+
+		trackEvent({
+			eventName: 'Payment Gateway API - Tracking',
+			tourGroupId: id,
+			userCountry: userCountryCode,
+			applePay: applePaySupport,
+			gpay: googlePaySupport,
+			tourCity,
+			paymentGatewayURL: url,
+			browserURL:
+				typeof window !== 'undefined'
+					? window.location.href
+					: 'called from server',
+		});
 
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())
