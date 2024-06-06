@@ -386,7 +386,7 @@ const SelectScreen = ({
 	const showPaxOnSelectScreen = useMemo(() => {
 		if (
 			EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-				product.primarySubCategory.id,
+				product.primarySubCategory?.id,
 			) ||
 			!hsid ||
 			hsid === HSID_DEFAULT_VALUE ||
