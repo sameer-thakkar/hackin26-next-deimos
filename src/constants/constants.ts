@@ -2701,4 +2701,4 @@ export const FEE_LABELS = {
 	VENDOR_SERVICE_FEE: 'vendor service fee',
 };
 
-export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1010];
+export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];
