@@ -13,12 +13,6 @@ const FETCH_PARAMS = {
 };
 
 const fetchWrapper = (source?: string, options = {}) => {
-	if (source) {
-		const [path, query] = source.split('?');
-		source = path.endsWith('/') ? path : `${path}/`;
-		if (query) source += `?${query}`;
-	}
-
 	// @ts-expect-error TS(2769): No overload matches this call.
 	return fetch(source, Object.assign({}, FETCH_PARAMS, options))
 		.then(async response => {
