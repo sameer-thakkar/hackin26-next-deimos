@@ -7,7 +7,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const TextContainer = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
-	color: ${COLORS.GRAY.G2};
+	color: ${COLORS.GRAY.G3};
 	width: max-content;
 	display: flex;
 	align-items: center;
@@ -48,12 +48,12 @@ export const BaseButton = styled.button`
 `;
 
 export const ActionButton = styled(BaseButton)`
-	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	background-color: ${COLORS.BRAND_COLORS.SLATE_BLACK};
 	color: ${COLORS.BRAND_COLORS.WHITE};
 `;
 
 export const AllowButton = styled(BaseButton)`
-	background: ${COLORS.BRAND_COLORS.PURPS};
+	background: ${COLORS.BRAND_COLORS.SLATE_BLACK};
 	color: ${COLORS.BRAND_COLORS.WHITE};
 `;
 
@@ -68,13 +68,11 @@ export const CancelButton = styled(BaseButton)`
 	cursor: pointer;
 	text-align: center;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
-	background: ${COLORS.BRAND_COLORS.PURPS};
+	background-color: transparent;
 	color: ${COLORS.BRAND_COLORS.WHITE};
-
-	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	border: 1px solid;
 	padding: calc(0.5rem - 1px) 0;
-	color: ${COLORS.BRAND_COLORS.PURPS};
+	color: ${COLORS.GRAY.G2};
 
 	@media (max-width: 768px) {
 		padding: calc(0.5rem - 1px) 0;
@@ -84,15 +82,14 @@ export const CancelButton = styled(BaseButton)`
 export const ConsentFixedWrapper = styled.div<{
 	$isHidden?: boolean;
 }>`
-	background: ${COLORS.BRAND_COLORS.WHITE};
+	background: ${COLORS.GRAY.G7};
 	position: fixed;
 	left: 0;
 	bottom: 0;
 	width: 100%;
 	z-index: 100003;
 	${({ $isHidden }) => $isHidden && hidden}
-	box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
-		0px -1px 2px 0px rgba(0, 0, 0, 0.08);
+	border-top: 5px solid ${COLORS.GRAY.G6};
 	@media (max-width: 768px) {
 		max-width: 100%;
 		transform: unset;
