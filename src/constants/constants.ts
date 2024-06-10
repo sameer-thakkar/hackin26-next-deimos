@@ -2052,10 +2052,10 @@ export const MEMBERSHIP = {
 };
 
 export const HOME_PAGE_VIDEO_BANNER_DWEB =
-	'https://cdn-imgix-open.headout.com/home/video-banner/dWeb.mp4';
+	'https://cdn-imgix.headout.com/media/videos/0dd05826bef159cac942733b3a5bb4d3-Global%20Dweb%201080P.mp4';
 
 export const HOME_PAGE_VIDEO_BANNER_MWEB =
-	'https://cdn-imgix-open.headout.com/home/video-banner/mWebV2.mp4';
+	'https://cdn-imgix.headout.com/media/videos/4c250733a65c624ced3060603217e30d-Global%20Mweb%201080P_1mbps.mp4';
 
 export const HOME_PAGE_FALLBACK_BANNER =
 	'https://cdn-imgix-open.headout.com/home/video-banner/HotAirBalloon_fallback.jpg';
