@@ -70,6 +70,7 @@ const ResultDescription = styled.div`
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 
 		svg {
 			margin: 0.25rem 0.25rem 0;

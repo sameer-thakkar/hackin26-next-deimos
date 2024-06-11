@@ -221,6 +221,7 @@ const SvgTourItemContent = styled.div<{
 	}
 
 	.tour-card-price-details {
+		display: flex;
 		justify-content: end;
 	}
 

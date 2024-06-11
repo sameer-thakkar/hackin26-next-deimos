@@ -118,9 +118,9 @@ const HomePage = ({
 				}}
 			/>
 			<MembershipFlowHandler isDesktop={true} />
-			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
+			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={4} />
 			<WhyHeadoutSection />
-			<SpaceBlock space={6.4} />
+			<SpaceBlock space={4} />
 			<RecentlyViewedProductList
 				lang={lang}
 				className='home-page'
