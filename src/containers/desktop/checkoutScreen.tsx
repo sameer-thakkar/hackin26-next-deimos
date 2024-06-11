@@ -768,8 +768,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					hsid,
 					true,
 				) === VARIANTS.TREATMENT;
+			const isSvgFlow = product?.flowType === BOOKING_FLOW_TYPE.SVG;
 
-			return !isGuidedTour && !isLangFilters && isTreatment;
+			return !isGuidedTour && !isSvgFlow && !isLangFilters && isTreatment;
 		}
 
 		return false;
