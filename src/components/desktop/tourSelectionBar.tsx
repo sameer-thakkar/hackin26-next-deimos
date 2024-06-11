@@ -348,7 +348,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		booking,
 	)?.priceProfileType;
-	
+
 	return {
 		id,
 		product,

@@ -34,7 +34,7 @@ import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
 import Timer from 'Components/common/timer';
-import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import BookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -743,7 +743,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	shouldSkipPaxSelection = () => {
 		const {
 			product,
-			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
 			// @ts-expect-error
 			shouldRunPaxExperiment = true,
@@ -1427,7 +1426,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						</ContainerItem>
 
 						<BookingCardCheckoutWrapper>
-							<NewBookingItineraryCard
+							<BookingItineraryCard
 								productTags={productTags}
 								onBookNowClick={() =>
 									this.onBookNowClick('Itinerary Card')

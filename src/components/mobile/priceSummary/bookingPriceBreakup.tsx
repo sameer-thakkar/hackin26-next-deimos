@@ -62,7 +62,8 @@ const BookingPriceBreakup = (props: any) => {
 	const couponCashback = getCouponCashbackAmount(breakup);
 	const couponDiscountAsString = formatPrice(promoCodeDiscount, currency);
 	const listingPricePayable = getPricePayable(breakup);
-	const retailPricePayable = getBookingPriceBreakupList(breakup)?.[0]?.originalPrice;
+	const retailPricePayable =
+		getBookingPriceBreakupList(breakup)?.[0]?.originalPrice;
 	const formattedRetailPrice = retailPricePayable
 		? formatPrice(retailPricePayable, currency)
 		: null;

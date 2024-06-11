@@ -21,3 +21,7 @@ declare namespace paypal {
 
 	function Buttons(options: ButtonsOptions): Buttons;
 }
+
+declare module 'react-lottie' {
+	export default React.Component;
+}

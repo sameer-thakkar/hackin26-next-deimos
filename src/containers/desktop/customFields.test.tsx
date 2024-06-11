@@ -62,11 +62,11 @@ describe('desktop >> customFields', () => {
 			'[data-qa-marker="full-name-input-box"]',
 		) as Element;
 
-		expect(screen.getByText('Full Name')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
 		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
 		expect(nameInput).toHaveValue('Manas Kumar');
 
-		expect(screen.getByText('Mobile Number')).toBeInTheDocument();
+		expect(screen.getByText('Mobile number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
@@ -74,7 +74,7 @@ describe('desktop >> customFields', () => {
 		).toBeInTheDocument();
 		expect(screen.getByLabelText('Search country')).toBeInTheDocument();
 
-		expect(screen.getByText('Email')).toBeInTheDocument();
+		expect(screen.getByText('Email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`We'll send your tickets here`),
 		).toBeInTheDocument();
@@ -82,7 +82,7 @@ describe('desktop >> customFields', () => {
 			container.querySelector('[data-qa-marker="email-input-box"]'),
 		).toHaveValue('manas.kumar@headout.com');
 
-		expect(screen.getByText('Confirm Email')).toBeInTheDocument();
+		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`Just to ensure we've got this right`),
 		).toBeInTheDocument();
@@ -174,10 +174,10 @@ describe('desktop >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Full Name')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
 		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
 
-		expect(screen.getByText('Mobile Number')).toBeInTheDocument();
+		expect(screen.getByText('Mobile number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
@@ -185,12 +185,12 @@ describe('desktop >> customFields', () => {
 		).toBeInTheDocument();
 		expect(screen.getByLabelText('Search country')).toBeInTheDocument();
 
-		expect(screen.getByText('Email')).toBeInTheDocument();
+		expect(screen.getByText('Email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`We'll send your tickets here`),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Confirm Email')).toBeInTheDocument();
+		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`Just to ensure we've got this right`),
 		).toBeInTheDocument();

@@ -59,13 +59,13 @@ describe('desktop >> customFields', () => {
 
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 
-		expect(screen.getByText('Full Name')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
 		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
 		expect(container.querySelector('#full-name')).toHaveValue(
 			'Manas Kumar',
 		);
 
-		expect(screen.getByText('Mobile Number')).toBeInTheDocument();
+		expect(screen.getByText('Mobile number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
@@ -75,12 +75,12 @@ describe('desktop >> customFields', () => {
 			screen.getByLabelText('Select country dial code'),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Email')).toBeInTheDocument();
+		expect(screen.getByText('Email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`We'll send your tickets here`),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Confirm Email')).toBeInTheDocument();
+		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`Just to ensure we've got this right`),
 		).toBeInTheDocument();
@@ -170,22 +170,22 @@ describe('desktop >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Full Name')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
 		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
 
-		expect(screen.getByText('Mobile Number')).toBeInTheDocument();
+		expect(screen.getByText('Mobile number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
 			),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Email')).toBeInTheDocument();
+		expect(screen.getByText('Email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`We'll send your tickets here`),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Confirm Email')).toBeInTheDocument();
+		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
 		expect(
 			screen.getByText(`Just to ensure we've got this right`),
 		).toBeInTheDocument();
@@ -270,6 +270,14 @@ describe('desktop >> customFields', () => {
 	});
 
 	it('should force validate if the prop is passed as true', () => {
+		const primaryUserFields =
+			initialStateForSelectMultiDate.bookings[9379].userFields[0];
+
+		[primaryUserFields[1], primaryUserFields[2]] = [
+			primaryUserFields[2],
+			primaryUserFields[1],
+		];
+
 		const { container } = renderWithEnv(
 			<CustomFieldsContainer forceValidate />,
 			{

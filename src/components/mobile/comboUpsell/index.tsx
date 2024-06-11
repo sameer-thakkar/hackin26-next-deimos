@@ -1,5 +1,4 @@
 import React, { Fragment, useEffect, useState } from 'react';
-//@ts-expect-error
 import Lottie from 'react-lottie';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';

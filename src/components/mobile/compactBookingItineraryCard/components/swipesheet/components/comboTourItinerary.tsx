@@ -1,0 +1,99 @@
+import styled from 'styled-components';
+
+import Conditional from 'Components/common/conditional';
+import { ComboPaxDetails } from 'Components/desktop/bookingItineraryCard/components/comboPaxDetails';
+import { TourNumber } from 'Components/desktop/bookingItineraryCard/components/comboSelection';
+
+import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
+import { Clock } from 'Assets/svg/checkout/clock';
+
+import { getTourSlotDetails } from 'Utils/bookingFlowUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import { getTour } from 'Utils/pricingUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+
+import { CHECKOUT_DATE_TIME_DELIMITER } from 'Constants/constants';
+
+import { Heading, RowLayout, Text } from '../../style';
+
+const Layout = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+`;
+
+const HeadingLayout = styled.div`
+	padding: 0.75rem 0;
+	background: linear-gradient(90deg, #fff 0%, #f6f6f6 100%);
+	border-radius: 4px;
+`;
+
+const SelectionLayout = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+`;
+
+const TourHeadingRow = styled(RowLayout)`
+	column-gap: 8px;
+`;
+
+const TourNumberWithMargin = styled(TourNumber)`
+	& > div {
+		margin-top: -3px;
+	}
+`;
+
+export const TourItinerary = ({
+	tourId,
+	tourNumber,
+	pricing,
+	booking,
+}: {
+	tourId: string;
+	pricing: any;
+	tourNumber: number;
+	booking: any;
+}) => {
+	const tour = getTour(pricing, tourId);
+	const selectionState = getTourSelectionState(booking, tourId);
+	const tourName = getPrefixedTourName(tour);
+	const [tourSelectionDate, tourSelectionTime] = (
+		getTourSlotDetails(selectionState, CHECKOUT_DATE_TIME_DELIMITER) ?? ''
+	).split(CHECKOUT_DATE_TIME_DELIMITER);
+
+	return (
+		<Layout>
+			<HeadingLayout>
+				<TourHeadingRow>
+					<TourNumberWithMargin>
+						<div>{tourNumber}</div>
+					</TourNumberWithMargin>
+					<Heading $allowOverflow>{tourName}</Heading>
+				</TourHeadingRow>
+			</HeadingLayout>
+			<SelectionLayout>
+				<Conditional if={tourSelectionDate}>
+					<RowLayout>
+						<CalendarSmall />
+						<Text $allowOverflow>{tourSelectionDate}</Text>
+					</RowLayout>
+				</Conditional>
+				<Conditional if={tourSelectionTime}>
+					<RowLayout>
+						<Clock />
+						<Text $allowOverflow>{tourSelectionTime}</Text>
+					</RowLayout>
+				</Conditional>
+			</SelectionLayout>
+			<SelectionLayout>
+				<ComboPaxDetails
+					selectionState={selectionState}
+					tourId={tourId}
+					isMobile
+					shouldShowEachPaxPrice
+				/>
+			</SelectionLayout>
+		</Layout>
+	);
+};

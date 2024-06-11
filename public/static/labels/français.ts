@@ -709,7 +709,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PMPCMN_NO_TICKETS_ERROR:
 		'Veuillez sélectionner au moins un billet pour continuer.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Aucun billet sélectionné',
-	PMPCMN_CONFIRM_EMAIL: "Confirmer L'adresse E-mail",
+	PMPCMN_CONFIRM_EMAIL: "Confirmer l'adresse e-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oups ! Les identifiants e-mail ne correspondent pas.`,
 	PMPCMN_PHONE_NO_ERROR: 'Ajouter un numéro de téléphone valide',
 	PMPCMN_NUMBER_ERROR: 'Ajouter un chiffre valide',
@@ -730,6 +730,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Expérience bientôt épuisée"',
+	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0} et {1}.',
 	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	PMPCMN_TERMS_2: 'nos conditions générales',
 	PMPCMN_TERMS_3: 'et ',
@@ -971,7 +972,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// customFields.jsx
 	CPCF_EMAIL: {
-		displayname: 'E-mail',
+		displayname: 'Adresse e-mail',
 		prompt: 'Votre confirmation de commande sera envoyée à cette addresse',
 		confirmationPrompt: 'Veuillez confirmer votre e-mail',
 		confirmationLabel: 'Confirmez votre e-mail',
@@ -1622,6 +1623,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	GROUP_OF: 'Groupe de {0} personnes',
 	ENTER_DETAILS: 'Entrez les détails',
 	PRIMARY_GUEST: 'Visiteur principal',
+	LEAD_GUEST: 'Participant·e principal·e',
 	GUEST_NUMBER: 'Visiteur {0}',
 	NUMBER_OF_HOURS: '{0} heures',
 	SHOW_ALL: 'Show all',
@@ -2231,6 +2233,22 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SELECT_PAX: 'Sélectionner les invités',
 		GUEST: 'invité',
 		GUESTS: 'invités',
+	},
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Vérifier et payer',
+		AMOUNT_SAVED: 'Super, vous avez économisé {0} !',
+		ORDER_DETAILS: 'Détails de la réservation',
+		BILLABLE_CURRENCY_WARNING:
+			'Vous payez en {0} et le total est de {1}. Le montant total que vous payez peut varier légèrement en fonction des taux de change de votre banque.',
+		VIEW_MORE: 'Afficher plus',
+		VIEW_LESS: 'Afficher moins',
+		EMAIL_DESTINATION: 'Vos billets seront envoyés à {0}',
+		UNAVAILABLE_OPTION: 'Aucune option disponible',
+		COUPON_APPLIED_SUCCESS: '{0} appliqué correctement.',
+		YAY: 'Génial !',
+		WITH: 'avec',
+		PAY_WITH_CARD_TYPE: 'Payer avec une carte de crédit ou de débit',
+		GOT_A_PROMO_CODE: 'Vous avez un code promo ?',
 	},
 
 	RECOMMENDED_DURATION: 'Temps recommandé',

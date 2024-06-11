@@ -43,7 +43,7 @@ describe('bookingItineraryCard', () => {
 		).toHaveLength(2);
 		expect(screen.getAllByText('English Guided Tour')).toHaveLength(2);
 		expect(screen.getByText('1 Adult')).toBeInTheDocument();
-		expect(screen.getByText('Total Payable')).toBeInTheDocument();
+		expect(screen.getByText('Total payable')).toBeInTheDocument();
 		expect(screen.getAllByText('€73')).toHaveLength(2);
 
 		const promoCode = screen.getByText('Have a Promo Code?');
@@ -104,7 +104,7 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('Select a date')).toBeInTheDocument();
 		expect(screen.getByText('Fees')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
-		expect(screen.getByText('Headout Discount')).toBeInTheDocument();
+		expect(screen.getByText('Headout discount')).toBeInTheDocument();
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();
 		expect(
 			screen.getByText('Your card will be charged in EUR'),

@@ -6,6 +6,8 @@ import {
 	useRef,
 	useState,
 } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import AdyenCheckout from '@adyen/adyen-web';
 
 import Icon from '@headout/aer/src/atoms/Icon';
@@ -14,15 +16,23 @@ import Input from '@headout/aer/src/atoms/Input';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import FormElement from '@headout/aer/src/molecules/FormElement';
 
+import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
+import { UserFieldsLayout as PaymentFieldLayout } from 'Containers/mobile/customFields.style';
+
 import {
 	customAdyenStyles,
+	ExpiryAndCVVContainer,
 	FieldRowWrapperColumnLayout,
 	FieldWrapper,
+	floatingLabelStyles,
 	FormElementWrapperWithCustomWidth,
 	FormWrapper,
 	InputField,
 	SecurityTextWrapper,
+	SecurityWrapper,
 } from 'Components/common/paymentFields/styles';
+
+import { ErrorIcon } from 'Assets/svg/checkout/error';
 
 import { trackPaymentFieldAdded } from 'Utils/analytics';
 import {
@@ -31,22 +41,28 @@ import {
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { getProduct, getSandboxID } from 'Utils/stateUtils';
 
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
+	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	HEADOUT_DOMAIN,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import { FloatingPaymentField } from './floatingPaymentField';
 
 const initialErrorState = {
 	[ADYEN.FIELD_TYPE.CARD_NUMBER]: null,
@@ -78,9 +94,33 @@ const AdyenPaymentFields = ({
 	const [cardHolderNameError, setCardHolderNameError] = useState(null);
 	const [adyenFieldErrors, setAdyenFieldErrors] = useState(initialErrorState);
 	const [validityInfo, setValidityInfo] = useState(initialValidityState);
+	const [isCardNumberFieldEmpty, setCardNumberEmptyState] = useState(true);
+	const [isExpiryFieldEmpty, setExpiryEmptyState] = useState(true);
+	const [isCVVFieldEmpty, setCVVEmptyState] = useState(true);
 	const encryptedCardNumberTrackedRef = useRef(false);
 	const encryptedSecurityCodeTrackedRef = useRef(false);
 	const encryptedExpiryDateTrackedRef = useRef(false);
+	const hsid = useSelector(getSandboxID);
+	const isActiveCardNumberField =
+		activeField === ADYEN.FIELD_TYPE.CARD_NUMBER;
+	const isActiveExpiryField = activeField === ADYEN.FIELD_TYPE.EXPIRY_DATE;
+	const isActiveCVVField = activeField === ADYEN.FIELD_TYPE.CVV;
+	const customFormWrapperWidth = !isMobile ? '62%' : null;
+	const {
+		query: { id },
+	} = useRouter();
+	const product = useSelector(state => getProduct(state, id));
+
+	const isCheckoutExperiment =
+		isMobile &&
+		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
+			product.primarySubCategory?.id,
+		) &&
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 	const { cardHolderName } = paymentCard;
 
@@ -143,6 +183,30 @@ const AdyenPaymentFields = ({
 		}
 	};
 
+	const setIsFieldEmpty = (arg: any) => {
+		const {
+			encryptedCardNumber,
+			encryptedExpiryMonth,
+			encryptedExpiryYear,
+			encryptedSecurityCode,
+		} = arg.data.paymentMethod;
+		const {
+			encryptedCardNumber: encryptedCardNumberError,
+			encryptedExpiryDate,
+			encryptedSecurityCode: encryptedSecurityCodeError,
+		} = arg.errors;
+
+		setCardNumberEmptyState(
+			!encryptedCardNumber && !encryptedCardNumberError,
+		);
+		setExpiryEmptyState(
+			!encryptedExpiryMonth &&
+				!encryptedExpiryYear &&
+				!encryptedExpiryDate,
+		);
+		setCVVEmptyState(!encryptedSecurityCode && !encryptedSecurityCodeError);
+	};
+
 	const trackExpiryState = ({
 		errors,
 		valid,
@@ -176,8 +240,10 @@ const AdyenPaymentFields = ({
 		}
 	};
 
-	const handleChange = ({ errors, valid, isValid }: any) => {
+	const handleChange = (props: any) => {
+		const { errors, valid, isValid } = props;
 		const isIsValidObjectAvailable = isNonEmptyObject(valid);
+		setIsFieldEmpty(props);
 		setAdyenFieldErrors({
 			...adyenFieldErrors,
 			...getAdyenPaymentFieldErrors(errors),
@@ -261,11 +327,15 @@ const AdyenPaymentFields = ({
 					: 'test',
 			clientKey,
 			translations: {
-				[locale as any]: ADYEN.PLACEHOLDER_LABELS,
+				[locale as any]: isCheckoutExperiment
+					? ADYEN.EMPTY_PLACEHOLDERS
+					: ADYEN.PLACEHOLDER_LABELS,
 			},
 		};
 		const customCardConfiguration = {
-			styles: customAdyenStyles,
+			styles: isCheckoutExperiment
+				? floatingLabelStyles
+				: customAdyenStyles,
 			onChange: handleChange,
 			onFocus: onFieldFocus,
 			onBrand: onBrandIdentification,
@@ -314,7 +384,74 @@ const AdyenPaymentFields = ({
 		[adyenFieldErrors],
 	);
 
-	const customFormWrapperWidth = !isMobile ? '62%' : null;
+	if (isCheckoutExperiment) {
+		return (
+			<PaymentFieldLayout id='adyen-payment-fields-wrapper'>
+				<FloatingPaymentField
+					isActive={isActiveCardNumberField}
+					isEmpty={!isActiveCardNumberField && isCardNumberFieldEmpty}
+					error={adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]}
+					label={strings.PMP_CARD_NUMBER.title}
+					showBrandIcon
+					brand={brand}
+				>
+					<div data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER} />
+				</FloatingPaymentField>
+				<ExpiryAndCVVContainer>
+					<FloatingPaymentField
+						isActive={isActiveExpiryField}
+						isEmpty={!isActiveExpiryField && isExpiryFieldEmpty}
+						error={adyenFieldErrors[ADYEN.FIELD_TYPE.EXPIRY_DATE]}
+						label={`${strings.PMP_CARD_EXPIRY.title} (MM/YY)`}
+					>
+						<div data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE} />
+					</FloatingPaymentField>
+					<FloatingPaymentField
+						isActive={isActiveCVVField}
+						isEmpty={!isActiveCVVField && isCVVFieldEmpty}
+						error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
+						label={strings.PMP_CARD_CVV.title}
+						showBrandIcon
+						brand='hobrandcvv'
+					>
+						<div data-cse={ADYEN.FIELD_TYPE.CVV} />
+					</FloatingPaymentField>
+				</ExpiryAndCVVContainer>
+
+				<FloatingTextField
+					title={strings.PMP_HOLDER_NAME.title}
+					error={cardHolderNameError}
+					icon={cardHolderNameError && <ErrorIcon />}
+					value={cardHolderName}
+				>
+					<Input
+						id='credit-card-name'
+						handleChange={onCardHolderNameChange}
+						value={cardHolderName}
+						handleBlur={validateCardHolderName}
+						autoComplete='cc-name'
+						noSubtitle
+						data-clarity-mask='True'
+						unStyled
+						required
+					/>
+				</FloatingTextField>
+				<SecurityWrapper>
+					<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
+					<Image
+						fit='contain'
+						style={{ width: 250 }}
+						src={getImgixUrl({
+							url: SECURITY_COMPLIANCE_SVG,
+							height: 16,
+							quality: 70,
+						})}
+						alt={strings.PBTI_DESC_1}
+					/>
+				</SecurityWrapper>
+			</PaymentFieldLayout>
+		);
+	}
 
 	return (
 		<div id='adyen-payment-fields-wrapper'>

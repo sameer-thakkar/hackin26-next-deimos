@@ -245,7 +245,7 @@ const EditLink = styled.button`
 	}
 `;
 
-function formatData(data: {
+export function formatData(data: {
 	date: string;
 	time: string;
 	airportData: Record<string, any>;

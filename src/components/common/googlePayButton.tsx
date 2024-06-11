@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
@@ -9,7 +9,7 @@ import { disablePaymentMethod } from 'Actions/paymentGateway';
 
 import { PAYMENT_METHOD } from 'Constants/constants';
 
-const GooglePayButtonWrapper = styled.div`
+export const GooglePayButtonWrapper = styled.div`
 	width: 100%;
 	height: 3rem;
 `;

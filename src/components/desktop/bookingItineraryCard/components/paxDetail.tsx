@@ -1,4 +1,4 @@
-import { ReactElement } from 'react';
+import { MutableRefObject, ReactElement } from 'react';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -50,9 +50,17 @@ const Layout = styled.div<{
 export const PaxDetail = ({
 	seatNumbers,
 	isMobile = false,
+	showTooltipOnClick = false,
+	shouldShowEachPaxPrice = false,
+	tooltipRef,
 }: {
 	seatNumbers?: string[];
 	isMobile?: boolean;
+	showTooltipOnClick?: boolean;
+	shouldShowEachPaxPrice?: boolean;
+	tooltipRef?: MutableRefObject<{
+		closeTooltip: () => void;
+	} | null>;
 }) => {
 	const {
 		pricesWithSelections,
@@ -133,12 +141,17 @@ export const PaxDetail = ({
 					priceToShow *
 					(priceProfileType === 'PER_GROUP' ? 1 : number);
 				const priceText = formatPrice(totalPriceForSelection, currency);
+				const priceForEachPax = formatPrice(priceToShow, currency);
 				const paxSelectionText = `${number} ${displayName || type}`;
 
 				return (
 					<PriceDetail
 						key={index}
-						selection={paxSelectionText}
+						selection={
+							shouldShowEachPaxPrice
+								? `${paxSelectionText} (${priceForEachPax} ${strings.EACH})`
+								: paxSelectionText
+						}
 						price={priceText}
 						isMobile={isMobile}
 					/>
@@ -148,38 +161,49 @@ export const PaxDetail = ({
 	}
 
 	if (!paxDetailComponent && priceProfileType === PROFILE_TYPE.PER_PERSON) {
-		paxDetailComponent = persons?.map(({ type: paxType }: any) => {
-			const paxNum = booking?.selectionMap?.[paxType];
-			const name =
-				(Number(paxNum) > 1
-					? strings.CP_PERSON_TYPES[paxType]?.plural
-					: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-				paxValidation?.[paxType]?.displayName;
-			const price = getPriceBreakupByPaxType()?.[paxType]?.retailPrice;
+		paxDetailComponent = persons?.map(
+			({ type: paxType, retailPrice: priceForEachPax }: any) => {
+				const paxNum = booking?.selectionMap?.[paxType];
+				const name =
+					(Number(paxNum) > 1
+						? strings.CP_PERSON_TYPES[paxType]?.plural
+						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+					paxValidation?.[paxType]?.displayName;
+				const price =
+					getPriceBreakupByPaxType()?.[paxType]?.retailPrice;
 
-			if (typeof price !== 'number') return <></>;
+				if (typeof price !== 'number') return <></>;
 
-			const paxSelectionText =
-				isBroadwayShow(product) && seatNumbers
-					? `${paxNum} ${
-							getTour(pricing, booking?.selectedTourId)
-								?.variantName ?? seatNumbers?.join?.(', ')
-					  }`
-					: `${paxNum} ${name}`;
-			const priceText = formatPrice(price, currency);
+				const paxSelectionText =
+					isBroadwayShow(product) && seatNumbers
+						? `${paxNum} ${
+								getTour(pricing, booking?.selectedTourId)
+									?.variantName ?? seatNumbers?.join?.(', ')
+						  }`
+						: `${paxNum} ${name}`;
+				const priceText = formatPrice(price, currency);
+				const priceForEachPaxWithCurrency = formatPrice(
+					priceForEachPax,
+					currency,
+				);
 
-			return (
-				<>
-					<Conditional key={paxType} if={Number(paxNum) > 0}>
-						<PriceDetail
-							selection={paxSelectionText}
-							price={priceText}
-							isMobile={isMobile}
-						/>
-					</Conditional>
-				</>
-			);
-		});
+				return (
+					<>
+						<Conditional key={paxType} if={Number(paxNum) > 0}>
+							<PriceDetail
+								selection={
+									shouldShowEachPaxPrice
+										? `${paxSelectionText} (${priceForEachPaxWithCurrency} ${strings.EACH})`
+										: paxSelectionText
+								}
+								price={priceText}
+								isMobile={isMobile}
+							/>
+						</Conditional>
+					</>
+				);
+			},
+		);
 	}
 
 	if (!paxDetailComponent && Number(groupPrice) > 0 && groupPrice) {
@@ -198,7 +222,12 @@ export const PaxDetail = ({
 	return (
 		<Layout $isDesktop={!isMobile}>
 			{paxDetailComponent}
-			<AdditionalFees breakup={breakup} isMobile={isMobile} />
+			<AdditionalFees
+				breakup={breakup}
+				isMobile={isMobile}
+				showTooltipOnClick={showTooltipOnClick}
+				tooltipRef={tooltipRef}
+			/>
 		</Layout>
 	);
 };

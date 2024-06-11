@@ -73,6 +73,7 @@ import { strings } from 'Constants/strings';
 
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
 import { getClarityUrl } from './clarityUtils';
+import PlatformUtils from './platformUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
@@ -1474,10 +1475,14 @@ export const getFreshUserFieldsArray = ({
 
 	let userFieldsArray = [];
 
-	[primaryCustomerFields[1], primaryCustomerFields[2]] = [
-		primaryCustomerFields[2],
-		primaryCustomerFields[1],
-	];
+	if (PlatformUtils.isDesktop()) {
+		// only switch phone and email fields in desktop
+		[primaryCustomerFields[1], primaryCustomerFields[2]] = [
+			primaryCustomerFields[2],
+			primaryCustomerFields[1],
+		];
+	}
+
 	userFieldsArray.push(primaryCustomerFields);
 	if (allCustomerFields.length > 0 && customerCount > 0) {
 		userFieldsArray = userFieldsArray.concat(customerArrayWithFields);
@@ -1885,6 +1890,15 @@ export function getBookingReserveSessionId(booking: any, id: string) {
 		?.reserveSessionId;
 }
 
+export const isGuidedTourExperiment = (product: any) => {
+	const tourVariants = product?.variants?.map(({ tours }: any) => tours[0]);
+	const isGuidedTour = Object.keys(
+		generatePotentialPropertyValuesMap(tourVariants),
+	)?.includes(TOUR_PROPERTIES.LANG);
+
+	return isGuidedTour;
+};
+
 export const getTotalGuestCount = (booking: any) => {
 	if (booking?.groupSize ?? booking?.tourGroupSize) {
 		return booking.groupSize ?? booking.tourGroupSize;
@@ -1903,11 +1917,21 @@ export const getTotalGuestCount = (booking: any) => {
 	);
 };
 
-export const isGuidedTourExperiment = (product: any) => {
-	const tourVariants = product?.variants?.map(({ tours }: any) => tours[0]);
-	const isGuidedTour = Object.keys(
-		generatePotentialPropertyValuesMap(tourVariants),
-	)?.includes(TOUR_PROPERTIES.LANG);
+export const getTotalGuestTypeCount = (booking: any) => {
+	if (booking?.groupSize ?? booking?.tourGroupSize) {
+		return booking.groupSize ?? booking.tourGroupSize;
+	}
 
-	return isGuidedTour;
+	if (booking?.seatMapInfo) {
+		return booking.seatMapInfo.length;
+	}
+
+	const selectionMap: Record<string, number> =
+		booking?.selectionMap || booking?.tourSelectionMap;
+
+	return Object.values(selectionMap ?? {}).reduce(
+		(acc: number, selectionValue: number) =>
+			selectionValue > 0 ? acc + 1 : acc,
+		0,
+	);
 };

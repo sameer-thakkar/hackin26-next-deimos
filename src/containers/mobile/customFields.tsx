@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
@@ -11,12 +11,17 @@ import PhoneInput from '@headout/aer/src/atoms/PhoneInput';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import FormElement from '@headout/aer/src/molecules/FormElement';
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
+import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
+import { FloatingPhoneField } from 'Containers/common/fields/floatingPhoneField';
+import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
+
 import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
+
+import { ErrorIcon } from 'Assets/svg/checkout/error';
 
 import {
 	identifyGuestUser,
@@ -65,8 +70,19 @@ import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import {
+	CustomFieldsWrapper,
+	EmailContainer,
+	FormFieldsLayout,
+	GuestTitle,
+	HeadingBlock,
+	HeadingRegular,
+	HeadingSmall,
+	SectionHeading,
+	UserFieldsLayout,
+} from './customFields.style';
+import { StyledValidatedEmail } from './styledValidatedEmail';
 
 /*
 found this chromium issue about not respecting autocomplete="off"
@@ -75,27 +91,6 @@ https://bugs.chromium.org/p/chromium/issues/detail?id=587466
 hence putting arbitrary value in autoComplete attr of each input field, so chrome will not have any suggestions to show for that value.
 */
 const RANDOM_STR = 'disable-autocomplete';
-
-const CustomFieldsWrapper = styled.div`
-	padding-top: 0;
-`;
-
-const SectionHeading = styled.h2<{ $addBottomMargin?: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 1rem'};
-`;
-
-const HeadingBlock = styled.div`
-	display: grid;
-	grid-row-gap: 0.25rem;
-	margin-top: 0.25rem;
-`;
-
-const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
-	margin: ${({ $addBuffer }) => ($addBuffer ? '1.5rem 0' : 0)};
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	color: ${colors.GREY['44']};
-`;
 
 /*
   Raising specificity as payment methods have set it to 1 which causes dropdown to underflow placeholders
@@ -154,6 +149,7 @@ class CustomFields extends React.Component<any, any> {
 			onSetUserDetails,
 			booking: { userFields, id },
 			user: { name, email },
+			isCheckoutScreenExperiment,
 		} = this.props;
 		if (userFields) {
 			let shouldCommitToState = false;
@@ -196,11 +192,13 @@ class CustomFields extends React.Component<any, any> {
 					triggeredBy: TRIGGERED_BY.AUTOMATIC,
 				});
 
-				trackCheckoutFieldAdded({
-					fieldName: 'Confirm Email',
-					fieldValue: email,
-					triggeredBy: TRIGGERED_BY.AUTOMATIC,
-				});
+				if (!isCheckoutScreenExperiment) {
+					trackCheckoutFieldAdded({
+						fieldName: 'Confirm Email',
+						fieldValue: email,
+						triggeredBy: TRIGGERED_BY.AUTOMATIC,
+					});
+				}
 			}
 
 			if (shouldCommitToState) {
@@ -216,6 +214,7 @@ class CustomFields extends React.Component<any, any> {
 			pricing: { tourIds },
 			product: { id },
 			user: { name, email },
+			isCheckoutScreenExperiment,
 		} = this.props;
 		const userFieldsList = tourIds.map(
 			(tourId: any) =>
@@ -254,11 +253,13 @@ class CustomFields extends React.Component<any, any> {
 						triggeredBy: TRIGGERED_BY.AUTOMATIC,
 					});
 
-					trackCheckoutFieldAdded({
-						fieldName: 'Confirm Email',
-						fieldValue: email,
-						triggeredBy: TRIGGERED_BY.AUTOMATIC,
-					});
+					if (!isCheckoutScreenExperiment) {
+						trackCheckoutFieldAdded({
+							fieldName: 'Confirm Email',
+							fieldValue: email,
+							triggeredBy: TRIGGERED_BY.AUTOMATIC,
+						});
+					}
 				}
 
 				if (shouldCommitToState) {
@@ -395,8 +396,13 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	getFieldHTML = (field: any, index: any, customerIndex: any) => {
-		const { forceValidate, booking, onSetUserDetails, userGeoLocation } =
-			this.props;
+		const {
+			forceValidate,
+			booking,
+			onSetUserDetails,
+			userGeoLocation,
+			isCheckoutScreenExperiment,
+		} = this.props;
 		const { userCountryCode } = userGeoLocation;
 
 		let userFields: any;
@@ -459,7 +465,7 @@ class CustomFields extends React.Component<any, any> {
 					: null;
 			} else if (name === FIELD_NAME.PHONE) {
 				const { value, countryDialCode, unFormattedValue } =
-					userFields?.['0']?.['1'] || {};
+					userFields?.['0']?.['2'] || {};
 				const isValid = validateFunction({
 					value: unFormattedValue,
 					countryDialCode,
@@ -537,34 +543,70 @@ class CustomFields extends React.Component<any, any> {
 					  });
 
 			return (
-				<ContainerItem
-					tailwind={`w-full ${showErrorMessage ? 'mb-6' : 'mb-3'}`}
-					key={index}
-				>
-					<FormElement
-						size='full'
-						title={strings.PMPCMN_FULL_NAME}
-						subtitle={
-							subText || strings.USER_FIELDS_NAME_DESCRIPTION
-						}
-						error={errorMessage ?? null}
-						forElement='full-name'
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.FULL_NAME,
-						)}
-					>
-						<Input
-							className={errorMessage ? 'input-error' : ''}
-							tailwind={errorMessage ? 'border-rhapsody' : ''}
-							size='full'
-							handleBlur={blurHandler}
-							defaultValue={value}
-							id={'full-name'}
-							autoComplete={RANDOM_STR}
-							ariaDescribedBy='full-name-error'
-						/>
-					</FormElement>
-				</ContainerItem>
+				<>
+					{isCheckoutScreenExperiment ? (
+						<FloatingTextField
+							title={strings.PMPCMN_FULL_NAME}
+							value={value}
+							subtitle={
+								subText || strings.USER_FIELDS_NAME_DESCRIPTION
+							}
+							error={errorMessage ?? null}
+							icon={errorMessage && <ErrorIcon />}
+							key={index}
+							qaMarkers={getUserFieldQAMarkers(
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.FULL_NAME,
+							)}
+						>
+							<Input
+								handleBlur={blurHandler}
+								defaultValue={value}
+								id={'full-name'}
+								autoComplete={RANDOM_STR}
+								ariaDescribedBy='full-name-error'
+								required
+								unStyled
+							/>
+						</FloatingTextField>
+					) : (
+						<ContainerItem
+							tailwind={`w-full ${
+								showErrorMessage ? 'mb-6' : 'mb-3'
+							}`}
+							key={index}
+						>
+							<FormElement
+								size='full'
+								title={strings.PMPCMN_FULL_NAME}
+								subtitle={
+									subText ||
+									strings.USER_FIELDS_NAME_DESCRIPTION
+								}
+								error={errorMessage ?? null}
+								forElement='full-name'
+								qaMarkers={getUserFieldQAMarkers(
+									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
+										.FULL_NAME,
+								)}
+							>
+								<Input
+									className={
+										errorMessage ? 'input-error' : ''
+									}
+									tailwind={
+										errorMessage ? 'border-rhapsody' : ''
+									}
+									size='full'
+									handleBlur={blurHandler}
+									defaultValue={value}
+									id={'full-name'}
+									autoComplete={RANDOM_STR}
+									ariaDescribedBy='full-name-error'
+								/>
+							</FormElement>
+						</ContainerItem>
+					)}
+				</>
 			);
 		} else if (name === FIELD_NAME.PHONE) {
 			const { userGeoLocation, currentCountryCode = '' } = this.props;
@@ -591,27 +633,13 @@ class CustomFields extends React.Component<any, any> {
 				const phoneNoObject = { phoneNumber, countryDialCode };
 				blurHandler(phoneNoObject);
 			};
+
 			return (
-				<ContainerItem
-					tailwind={`${showErrorMessage ? 'mb-6' : 'mb-3'}`}
-					key={index}
-				>
-					<FormElement
-						size='full'
-						title={displayNameLabel}
-						subtitle={subText}
-						error={showErrorMessage}
-						forElement='phone'
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.PHONE_NUMBER,
-						)}
-					>
+				<>
+					{isCheckoutScreenExperiment ? (
 						<PhoneInput
-							className={showErrorMessage ? 'input-error' : ''}
 							key={index}
 							withDrawer={true}
-							size='full'
-							isError={showErrorMessage}
 							id={'phone'}
 							defaultCountry={defaultCountry}
 							preferredCountries={trimmedPreferredCountries}
@@ -624,13 +652,69 @@ class CustomFields extends React.Component<any, any> {
 								strings.PHONE_INPUT_FIELD.SEARCH_COUNTRY_CODE
 							}
 							ariaDescribedBy='phone-error'
+							unStyled
+							getFloatingInputField={(
+								input: (arg?: any) => ReactElement,
+								countrySelect: (arg?: any) => ReactElement,
+							) => (
+								<FloatingPhoneField
+									title={displayNameLabel}
+									inputEl={input}
+									countrySelect={countrySelect}
+									error={showErrorMessage ?? null}
+									icon={showErrorMessage && <ErrorIcon />}
+									value={value}
+								/>
+							)}
 						/>
-					</FormElement>
-				</ContainerItem>
+					) : (
+						<ContainerItem
+							tailwind={`${showErrorMessage ? 'mb-6' : 'mb-3'}`}
+							key={index}
+						>
+							<FormElement
+								size='full'
+								title={displayNameLabel}
+								subtitle={subText}
+								error={showErrorMessage}
+								forElement='phone'
+								qaMarkers={getUserFieldQAMarkers(
+									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
+										.PHONE_NUMBER,
+								)}
+							>
+								<PhoneInput
+									className={
+										showErrorMessage ? 'input-error' : ''
+									}
+									key={index}
+									withDrawer={true}
+									size='full'
+									isError={showErrorMessage}
+									id={'phone'}
+									defaultCountry={defaultCountry}
+									preferredCountries={
+										trimmedPreferredCountries
+									}
+									handleBlur={phoneBlurHandler}
+									countryCodePlaceholder={
+										strings.PHONE_INPUT_FIELD
+											.COUNTRY_CODE_PLACEHOLDER
+									}
+									countryCodeLabel={
+										strings.PHONE_INPUT_FIELD
+											.SEARCH_COUNTRY_CODE
+									}
+									ariaDescribedBy='phone-error'
+								/>
+							</FormElement>
+						</ContainerItem>
+					)}
+				</>
 			);
 		} else if (dataType === 'ENUM') {
 			const values = field?.userFieldOptions;
-			let selectedIndex = null;
+			let selectedIndex = null as any;
 
 			const formattedValues = values?.map((valueObject: any) => {
 				const rawValue = valueObject;
@@ -666,36 +750,69 @@ class CustomFields extends React.Component<any, any> {
 				});
 			};
 
+			const selectedValue =
+				selectedIndex >= 0 ? formattedValues[selectedIndex] : null;
+
 			return (
-				<ContainerItem tailwind='mb-3 w-full' key={index}>
-					<FormElement
-						size='full'
-						title={displayNameLabel}
-						subtitle={subText}
-						id={customID}
-						error={showErrorMessage}
-					>
-						<Dropdown
-							className={showErrorMessage ? 'input-error' : ''}
-							key={index}
-							size='full'
-							handleChange={dropDownChangeHandler}
-							iconSrc={ChevronDown}
-							value={
-								// @ts-expect-error TS(2531): Object is possibly 'null'.
-								selectedIndex >= 0
-									? // @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
-									  formattedValues[selectedIndex]
-									: null
-							}
-							placeholder={strings.CPUD_DROPDOWN_HELP}
-							isSearchable
-							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
-							options={formattedValues}
-							onFocus={trackDropdownClick}
-						/>
-					</FormElement>
-				</ContainerItem>
+				<>
+					{isCheckoutScreenExperiment ? (
+						<FloatingDropdown
+							title={displayNameLabel}
+							subtitle={subText}
+							error={showErrorMessage}
+							onFocusCallback={trackDropdownClick}
+							optionSelected={!!selectedValue}
+						>
+							{({ onBlur, onFocus, chevronStroke }) => (
+								<Dropdown
+									key={index}
+									handleChange={dropDownChangeHandler}
+									value={selectedValue}
+									isSearchable
+									options={formattedValues}
+									onFocus={onFocus}
+									onBlur={onBlur}
+									noOptionsText={
+										strings.MWEB_CHECKOUT_PAGE
+											.UNAVAILABLE_OPTION
+									}
+									chevronStroke={chevronStroke}
+									unStyled
+								/>
+							)}
+						</FloatingDropdown>
+					) : (
+						<ContainerItem tailwind='mb-3 w-full' key={index}>
+							<FormElement
+								size='full'
+								title={displayNameLabel}
+								subtitle={subText}
+								id={customID}
+								error={showErrorMessage}
+							>
+								<Dropdown
+									className={
+										showErrorMessage ? 'input-error' : ''
+									}
+									key={index}
+									size='full'
+									handleChange={dropDownChangeHandler}
+									iconSrc={ChevronDown}
+									value={selectedValue}
+									placeholder={strings.CPUD_DROPDOWN_HELP}
+									isSearchable
+									tailwind={
+										showErrorMessage
+											? 'border-rhapsody'
+											: ''
+									}
+									options={formattedValues}
+									onFocus={trackDropdownClick}
+								/>
+							</FormElement>
+						</ContainerItem>
+					)}
+				</>
 			);
 		} else if (name === FIELD_NAME.EMAIL) {
 			return this.getCustomEmailField({
@@ -711,26 +828,51 @@ class CustomFields extends React.Component<any, any> {
 		}
 
 		return (
-			<ContainerItem tailwind='mb-3 w-full' key={index}>
-				<FormElement
-					size='full'
-					title={displayNameLabel}
-					subtitle={subText}
-					error={showErrorMessage}
-					forElement={customID}
-				>
-					<Input
-						height={null}
-						size='full'
-						className={showErrorMessage ? 'input-error' : ''}
-						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
-						handleBlur={blurHandler}
-						id={customID}
-						autoComplete={RANDOM_STR}
-						ariaDescribedBy={`${customID}-error`}
-					/>
-				</FormElement>
-			</ContainerItem>
+			<>
+				{isCheckoutScreenExperiment ? (
+					<FloatingTextField
+						title={displayNameLabel}
+						subtitle={subText}
+						error={showErrorMessage ?? null}
+						icon={showErrorMessage && <ErrorIcon />}
+						key={index}
+						value={value}
+					>
+						<Input
+							handleBlur={blurHandler}
+							id={customID}
+							autoComplete={RANDOM_STR}
+							ariaDescribedBy={`${customID}-error`}
+							required
+							unStyled
+						/>
+					</FloatingTextField>
+				) : (
+					<ContainerItem tailwind='mb-3 w-full' key={index}>
+						<FormElement
+							size='full'
+							title={displayNameLabel}
+							subtitle={subText}
+							error={showErrorMessage}
+							forElement={customID}
+						>
+							<Input
+								height={null}
+								size='full'
+								className={
+									showErrorMessage ? 'input-error' : ''
+								}
+								tailwind={
+									showErrorMessage ? 'border-rhapsody' : ''
+								}
+								handleBlur={blurHandler}
+								id={customID}
+								autoComplete={RANDOM_STR}
+							/>
+						</FormElement>
+					</ContainerItem>
+				)}
+			</>
 		);
 	};
 
@@ -749,7 +891,8 @@ class CustomFields extends React.Component<any, any> {
 			this.setState({ email: { value }, verifyEmail: { value } });
 		}
 
-		const { forceValidate } = (this as any).props;
+		const { forceValidate, isCheckoutScreenExperiment } = (this as any)
+			.props;
 
 		const getErrorMessage = (inputValue: string) => {
 			if (!inputValue) return '';
@@ -804,6 +947,7 @@ class CustomFields extends React.Component<any, any> {
 			if (!validateFunction(inputValue)) {
 				(this as any).emailErrorMessage = getErrorMessage(inputValue);
 				if (
+					!isCheckoutScreenExperiment &&
 					this.state.verifyEmail.value &&
 					inputValue.toLowerCase() ===
 						(this.state.verifyEmail.value as any).toLowerCase()
@@ -814,6 +958,7 @@ class CustomFields extends React.Component<any, any> {
 			} else {
 				(this as any).emailErrorMessage = null;
 				if (
+					!isCheckoutScreenExperiment &&
 					this.state.verifyEmail.value &&
 					inputValue.toLowerCase() !==
 						(this.state.verifyEmail.value as any).toLowerCase()
@@ -822,9 +967,10 @@ class CustomFields extends React.Component<any, any> {
 						strings.PMPCMN_VERIFY_EMAIL_ERROR;
 					blurHandler('', false);
 				} else if (
-					this.state.verifyEmail.value &&
-					inputValue.toLowerCase() ===
-						(this.state.verifyEmail.value as any).toLowerCase()
+					isCheckoutScreenExperiment ||
+					(this.state.verifyEmail.value &&
+						inputValue.toLowerCase() ===
+							(this.state.verifyEmail.value as any).toLowerCase())
 				) {
 					(this as any).verifyEmailError = null;
 					blurHandler(inputValue, false);
@@ -844,6 +990,7 @@ class CustomFields extends React.Component<any, any> {
 					strings.CPUD_ERROR_EMAIL;
 			}
 			if (
+				!isCheckoutScreenExperiment &&
 				!(this as any).verifyEmailError &&
 				!validateFunction(this.state.verifyEmail.value)
 			) {
@@ -851,8 +998,9 @@ class CustomFields extends React.Component<any, any> {
 					getErrorMessage((this as any).state.verifyEmail.value) ||
 					strings.CPUD_ERROR_EMAIL;
 			} else if (
+				!isCheckoutScreenExperiment &&
 				(this.state.verifyEmail.value as any)?.toLowerCase() !==
-				(this.state.email.value as any)?.toLowerCase()
+					(this.state.email.value as any)?.toLowerCase()
 			) {
 				(this as any).verifyEmailError =
 					strings.PMPCMN_VERIFY_EMAIL_ERROR;
@@ -860,89 +1008,124 @@ class CustomFields extends React.Component<any, any> {
 		}
 		return (
 			<React.Fragment key='email'>
-				<ContainerItem
-					tailwind={`${
-						(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
-					}`}
-					key={index}
-				>
-					<FormElement
-						size='full'
-						title={displayNameLabel}
-						subtitle={subText}
-						error={(this as any).emailErrorMessage}
-						forElement='primary-email'
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
-						)}
-					>
-						<Input
-							className={`email-field ${
-								(this as any).emailErrorMessage
-									? 'input-error'
-									: ''
-							}`}
-							key={index}
-							size='full'
-							defaultValue={value}
-							type='email'
-							tailwind={
-								(this as any).emailErrorMessage
-									? 'border-rhapsody'
-									: ''
+				{isCheckoutScreenExperiment ? (
+					<EmailContainer>
+						<FloatingTextField
+							title={displayNameLabel}
+							error={(this as any).emailErrorMessage ?? null}
+							icon={
+								(this as any).emailErrorMessage && <ErrorIcon />
 							}
-							id={'primary-email'}
-							handleBlur={setEmail}
-							autoComplete={RANDOM_STR}
-							ariaDescribedBy='primary-email-error'
-						/>
-					</FormElement>
-				</ContainerItem>
+							key={index}
+							value={value}
+							qaMarkers={getUserFieldQAMarkers(
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
+							)}
+						>
+							<Input
+								handleBlur={setEmail}
+								autoComplete={RANDOM_STR}
+								defaultValue={value}
+								id='primary-email'
+								ariaDescribedBy='primary-email-error'
+								required
+								unStyled
+							/>
+						</FloatingTextField>
+						<Conditional
+							if={!(this as any).emailErrorMessage && value}
+						>
+							<StyledValidatedEmail emailValue={value} />
+						</Conditional>
+					</EmailContainer>
+				) : (
+					<ContainerItem
+						tailwind={`${
+							(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
+						}`}
+						key={index}
+					>
+						<FormElement
+							size='full'
+							title={displayNameLabel}
+							subtitle={subText}
+							error={(this as any).emailErrorMessage}
+							forElement='primary-email'
+							qaMarkers={getUserFieldQAMarkers(
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
+							)}
+						>
+							<Input
+								className={`email-field ${
+									(this as any).emailErrorMessage
+										? 'input-error'
+										: ''
+								}`}
+								key={index}
+								size='full'
+								defaultValue={value}
+								type='email'
+								tailwind={
+									(this as any).emailErrorMessage
+										? 'border-rhapsody'
+										: ''
+								}
+								id={'primary-email'}
+								handleBlur={setEmail}
+								autoComplete={RANDOM_STR}
+								ariaDescribedBy='primary-email-error'
+							/>
+						</FormElement>
+					</ContainerItem>
+				)}
 
-				<ContainerItem
-					tailwind={`${
-						(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
-					}`}
-					key={`verify`}
-				>
-					<FormElement
-						size='full'
-						title={strings.PMPCMN_CONFIRM_EMAIL}
-						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
-						error={(this as any).verifyEmailError}
-						forElement={`verify-${uniqueIdForLabel}`}
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.CONFIRM_EMAIL,
-						)}
+				<Conditional if={!isCheckoutScreenExperiment}>
+					<ContainerItem
+						tailwind={`${
+							(this as any).emailErrorMessage ? 'mb-6' : 'mb-3'
+						}`}
+						key={`verify`}
 					>
-						<Input
-							className={`email-field ${
-								(this as any).verifyEmailError
-									? 'input-error'
-									: ''
-							}`}
-							key={index}
+						<FormElement
 							size='full'
-							defaultValue={value}
-							type='email'
-							tailwind={
-								(this as any).verifyEmailError
-									? 'border-rhapsody'
-									: ''
-							}
-							id={`verify-${uniqueIdForLabel}`}
-							handleBlur={verifyEmail}
-							autoComplete={RANDOM_STR}
-							ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
-						/>
-					</FormElement>
-				</ContainerItem>
+							title={strings.PMPCMN_CONFIRM_EMAIL}
+							subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
+							error={(this as any).verifyEmailError}
+							forElement={`verify-${uniqueIdForLabel}`}
+							qaMarkers={getUserFieldQAMarkers(
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
+									.CONFIRM_EMAIL,
+							)}
+						>
+							<Input
+								className={`email-field ${
+									(this as any).verifyEmailError
+										? 'input-error'
+										: ''
+								}`}
+								key={index}
+								size='full'
+								defaultValue={value}
+								type='email'
+								tailwind={
+									(this as any).verifyEmailError
+										? 'border-rhapsody'
+										: ''
+								}
+								id={`verify-${uniqueIdForLabel}`}
+								handleBlur={verifyEmail}
+								autoComplete={RANDOM_STR}
+								ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
+							/>
+						</FormElement>
+					</ContainerItem>
+				</Conditional>
 			</React.Fragment>
 		);
 	};
 
 	getPrimaryCustomerFieldsForm = (showTitle: boolean) => {
-		const { booking } = this.props;
+		const { booking, isCheckoutScreenExperiment } = this.props;
 		let userFields;
 
 		if (this.isCombo) {
@@ -953,6 +1136,26 @@ class CustomFields extends React.Component<any, any> {
 		const primaryCustomerFormData = userFields?.[0].map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
+
+		if (isCheckoutScreenExperiment) {
+			return (
+				<FormFieldsLayout key='primary-user-field'>
+					<Conditional if={showTitle}>
+						<HeadingSmall>
+							{strings.CPUD_ENTER_DETAILS}
+						</HeadingSmall>
+					</Conditional>
+					<HeadingRegular>
+						{showTitle
+							? strings.LEAD_GUEST
+							: strings.LEAD_GUEST_DETAILS}
+					</HeadingRegular>
+					<UserFieldsLayout>
+						{primaryCustomerFormData}
+					</UserFieldsLayout>
+				</FormFieldsLayout>
+			);
+		}
 
 		return (
 			<CustomFieldsWrapper>
@@ -972,8 +1175,13 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const { booking, forceValidate, onSetTourUserDetails, pricing } =
-			this.props;
+		const {
+			booking,
+			forceValidate,
+			onSetTourUserDetails,
+			pricing,
+			isCheckoutScreenExperiment,
+		} = this.props;
 
 		if (this.isCombo) {
 			// Opting for a function call instead of JSX to prevent the creation of a react object during rendering when null is returned.
@@ -985,6 +1193,7 @@ class CustomFields extends React.Component<any, any> {
 					pricing,
 					setUserDetails: onSetTourUserDetails,
 					isMobile: true,
+					isCheckoutScreenExperiment,
 				}),
 			);
 
@@ -1006,29 +1215,22 @@ class CustomFields extends React.Component<any, any> {
 			selectionMap,
 			groupSize,
 		});
+
 		const allCustomerForm = userFields
 			?.slice(1)
-			?.map((customer: any, customerIndex: any) => (
-				<Container
-					key={customerIndex}
-					direction='col'
-					tailwind='w-full pt-4'
-				>
-					<ContainerItem tailwind='w-full h-2 mb-4'>
-						<GuestTitle>
+			?.map((customer: any, customerIndex: any) =>
+				isCheckoutScreenExperiment ? (
+					<FormFieldsLayout
+						key={`secondary-user-field-${customerIndex + 1}`}
+					>
+						<HeadingRegular>
 							{guestList[customerIndex + 1] ||
 								strings.formatString(
 									strings.GUEST_NUMBER,
 									customerIndex + 2,
 								)}
-						</GuestTitle>
-					</ContainerItem>
-					<ContainerItem>
-						<Container
-							tailwind='flex-wrap w-full'
-							justify='between'
-							style={{ marginBottom: '-24px' }}
-						>
+						</HeadingRegular>
+						<UserFieldsLayout>
 							{customer.map((field: any, index: any) =>
 								this.getFieldHTML(
 									field,
@@ -1036,10 +1238,41 @@ class CustomFields extends React.Component<any, any> {
 									customerIndex + 1,
 								),
 							)}
-						</Container>
-					</ContainerItem>
-				</Container>
-			));
+						</UserFieldsLayout>
+					</FormFieldsLayout>
+				) : (
+					<Container
+						key={customerIndex}
+						direction='col'
+						tailwind='w-full pt-4'
+					>
+						<ContainerItem tailwind='w-full h-2 mb-4'>
+							<GuestTitle>
+								{guestList[customerIndex + 1] ||
+									strings.formatString(
+										strings.GUEST_NUMBER,
+										customerIndex + 2,
+									)}
+							</GuestTitle>
+						</ContainerItem>
+						<ContainerItem>
+							<Container
+								tailwind='flex-wrap w-full'
+								justify='between'
+								style={{ marginBottom: '-24px' }}
+							>
+								{customer.map((field: any, index: any) =>
+									this.getFieldHTML(
+										field,
+										index,
+										customerIndex + 1,
+									),
+								)}
+							</Container>
+						</ContainerItem>
+					</Container>
+				),
+			);
 
 		if (userFields?.length > 1 && userFields?.[1].length > 0) {
 			return <CustomFieldsWrapper>{allCustomerForm}</CustomFieldsWrapper>;
@@ -1057,7 +1290,11 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	render() {
-		const { booking, addBottomSpacing = false } = this.props;
+		const {
+			booking,
+			addBottomSpacing = false,
+			isCheckoutScreenExperiment,
+		} = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -1073,6 +1310,15 @@ class CustomFields extends React.Component<any, any> {
 
 		if (!userFields) {
 			return <div>No user fields present!</div>;
+		}
+
+		if (isCheckoutScreenExperiment) {
+			return (
+				<Form autoComplete='off'>
+					{primaryCustomerFieldsForm}
+					{remainingCustomerFieldsForm}
+				</Form>
+			);
 		}
 
 		return (

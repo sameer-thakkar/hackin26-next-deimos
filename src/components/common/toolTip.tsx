@@ -6,7 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
+export const ToolTipWrapper = styled.div<{ hideOverflow: boolean }>`
 	position: relative;
 	height: 0;
 

@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import classNames from 'classnames';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -72,7 +71,6 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';

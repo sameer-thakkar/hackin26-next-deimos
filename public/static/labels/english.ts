@@ -574,7 +574,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		DESCRIPTION:
 			'The price shown here is in {0} as per the current conversion rate. Your card will be charged in {1}.',
 	},
-	CP_TOTAL_PAYABLE: 'Total Payable',
+	CP_TOTAL_PAYABLE: 'Total payable',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Encryption',
@@ -674,7 +674,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_CARD_ERROR_CVV: 'Invalid CVV',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Mobile Number',
+		displayname: 'Mobile number',
 		prompt: 'Please mention the country code',
 		COUNTRY_CODE_PLACEHOLDER: 'Type country name or country code',
 		SEARCH_COUNTRY_CODE: 'Search country code',
@@ -700,11 +700,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PMPCMN_ENTER_DETAILS: 'Enter your details',
 	PMPCMN_NO_TICKETS_ERROR: 'Please select at least one ticket to continue.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No ticket selected',
-	PMPCMN_CONFIRM_EMAIL: 'Confirm Email',
+	PMPCMN_CONFIRM_EMAIL: 'Confirm email address',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! the email IDs don't match`,
 	PMPCMN_PHONE_NO_ERROR: 'Add a valid mobile number',
 	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
-	PMPCMN_FULL_NAME: 'Full Name',
+	PMPCMN_FULL_NAME: 'Full name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Your card details are secured using 2048-bit SSL encryption.',
 	CPUD_EMAIL_HELPER_TEXT: "We'll send your tickets here",
@@ -720,6 +720,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	PMPCMN_PAYMENT_DETAILS: 'Add payment details',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Likely to sell out',
+	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
 	PMPCMN_TERMS_1: "By clicking '{0}' you agree to our ",
 	PMPCMN_TERMS_2: 'general terms',
 	PMPCMN_TERMS_3: 'and ',
@@ -951,7 +952,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// customFields.jsx
 	CPCF_EMAIL: {
-		displayname: 'Email',
+		displayname: 'Email address',
 		prompt: 'Your order details will be sent here',
 		confirmationPrompt: 'Please confirm your email',
 		confirmationLabel: 'Confirm Email',
@@ -1016,7 +1017,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_EDIT: 'EDIT',
 	CMN_MODIFY: 'Modify',
 	CMN_PROMO_CODE: 'Promo Code',
-	CMN_HEADOUT_DISCOUNT: 'Headout Discount',
+	CMN_HEADOUT_DISCOUNT: 'Headout discount',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Sign in to book faster',
 	CMN_LIVE_CHAT: 'Have a question? Live chat with our experts 24/7',
@@ -1035,7 +1036,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_SELECT: 'SELECT',
 	CMN_SOLD_OUT: 'SOLD OUT',
 	CMN_BOOK: 'BOOK',
-	CMN_DETAILS: { view: 'View Details', hide: 'Hide Details' },
+	CMN_DETAILS: { view: 'View details', hide: 'Hide details' },
 	CMN_COPY_LINK: 'Copy this link',
 	CMN_PARTNERS: 'Partners',
 	CMN_CONTACT: {
@@ -1590,6 +1591,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	GROUP_OF: 'Group of {0}',
 	ENTER_DETAILS: 'Enter the details',
 	PRIMARY_GUEST: 'Primary guest',
+	LEAD_GUEST: 'Lead guest',
 	GUEST_NUMBER: 'Guest {0}',
 	NUMBER_OF_HOURS: '{0} hours',
 	SHOW_ALL: 'Show all',
@@ -2254,6 +2256,22 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		GUESTS: 'guests',
 	},
 
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Review & pay',
+		AMOUNT_SAVED: 'Yay, you saved {0}!',
+		ORDER_DETAILS: 'Order details',
+		BILLABLE_CURRENCY_WARNING:
+			'You are paying in {0} and the total is {1}. The total you pay could differ slightly depending on your bank’s exchange rates.',
+		VIEW_MORE: 'View more',
+		VIEW_LESS: 'View less',
+		EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
+		UNAVAILABLE_OPTION: 'No option available',
+		COUPON_APPLIED_SUCCESS: '{0} applied successfully',
+		YAY: 'Yay!',
+		WITH: 'with',
+		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
+		GOT_A_PROMO_CODE: 'Got a promo code?',
+	},
 	RECOMMENDED_DURATION: 'Recommended Duration',
 	ADDRESS: 'Address',
 	ALSO_KNOWN_AS: 'Also known as',

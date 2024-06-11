@@ -4,8 +4,7 @@ import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
-import { ChevronBack } from 'Assets/commonSvgs';
-import { RightArrow } from 'Assets/svg/header/RightArrow';
+import { ArrowLeft } from 'Assets/svg/header/ArrowLeft';
 import { CancelSvg } from 'Assets/svg/product';
 
 import { isServer } from 'Utils/envUtils';
@@ -21,6 +20,7 @@ const CustomHeaderContainer = styled.div<{
 	$isTransparent: boolean;
 	$showDateTime?: boolean;
 	$isExperimentalFlow?: boolean;
+	$isCheckoutPageExperiment?: boolean;
 }>`
 	z-index: 103;
 	position: sticky;
@@ -30,16 +30,28 @@ const CustomHeaderContainer = styled.div<{
 	align-items: ${({ $showDateTime }) => !$showDateTime && 'center'};
 	justify-content: space-between;
 	height: ${({ $showDateTime }) => ($showDateTime ? '5rem' : '3.5rem')};
-	padding: ${({ $showDateTime, $isExperimentalFlow }) =>
+	padding: ${({
+		$showDateTime,
+		$isExperimentalFlow,
+		$isCheckoutPageExperiment,
+	}) =>
 		$showDateTime
 			? '1rem 1.5rem 0.75rem'
-			: `0 ${$isExperimentalFlow ? '1rem' : '1.5rem'}`};
+			: `0 ${
+					$isExperimentalFlow || $isCheckoutPageExperiment
+						? '1rem'
+						: '1.5rem'
+			  }`};
 	background-color: ${({ $isTransparent }) =>
 		$isTransparent ? 'transparent' : 'rgb(255, 255, 255)'};
 
-	border-bottom: 1px solid
-		${({ $isTransparent }) =>
-			$isTransparent ? 'rgba(226, 226, 226, 0.2)' : colors.GREY.EB};
+	border-bottom: 1px solid;
+	border-color: ${({ $isTransparent, $isCheckoutPageExperiment }) =>
+		$isCheckoutPageExperiment
+			? `${$isTransparent ? 'transparent' : colors.GREY.E2}`
+			: `${
+					$isTransparent ? 'rgba(226, 226, 226, 0.2)' : colors.GREY.EB
+			  }`};
 
 	.header-component-wrapper {
 		display: flex;
@@ -66,6 +78,7 @@ type Props = {
 	isTransparent?: boolean;
 	showDateTime?: boolean;
 	isExperimentalFlow?: boolean;
+	isCheckoutPageExperiment?: boolean;
 };
 
 type State = any;
@@ -174,6 +187,7 @@ class CustomHeader extends React.Component<Props, State> {
 			isTransparent = false,
 			showDateTime,
 			isExperimentalFlow,
+			isCheckoutPageExperiment = false,
 		} = this.props;
 		const { href, as } = experienceLink || {};
 
@@ -181,6 +195,7 @@ class CustomHeader extends React.Component<Props, State> {
 			<CustomHeaderContainer
 				$isTransparent={isTransparent}
 				$showDateTime={showDateTime}
+				$isCheckoutPageExperiment={isCheckoutPageExperiment}
 				className={`${className ? className.toString() : ''}`}
 				$isExperimentalFlow={isExperimentalFlow}
 				// @ts-expect-error TS(2769): No overload matches this call.
@@ -198,13 +213,13 @@ class CustomHeader extends React.Component<Props, State> {
 								{icon || <CancelSvg />}
 							</Link>
 						) : (
-							<>
-								{isTransparent ? (
-									<RightArrow />
-								) : (
-									<ChevronBack />
-								)}
-							</>
+							<ArrowLeft
+								stroke={
+									isTransparent
+										? colors.WHITE
+										: colors.GREY_DS.G2
+								}
+							/>
 						)}
 					</CloseButtonWrapper>
 				</Conditional>

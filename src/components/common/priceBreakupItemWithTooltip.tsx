@@ -1,4 +1,8 @@
-import React, { ReactElement } from 'react';
+import React, {
+	MutableRefObject,
+	ReactElement,
+	useImperativeHandle,
+} from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -54,6 +58,10 @@ type PriceBreakupItemTooltipPropType = {
 	trackMultiple?: boolean;
 	hideOverflow?: boolean;
 	showInfoIconOnMobile?: boolean;
+	renderDesktopToolTipOnMobile?: boolean;
+	tooltipRef?: MutableRefObject<{
+		closeTooltip: () => void;
+	} | null>;
 };
 
 const PriceBreakupItemTooltip = ({
@@ -70,6 +78,8 @@ const PriceBreakupItemTooltip = ({
 	hideOverflow = false,
 	showInfoIconOnMobile = true,
 	qaMarker,
+	renderDesktopToolTipOnMobile = false,
+	tooltipRef,
 }: PriceBreakupItemTooltipPropType) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
@@ -94,6 +104,18 @@ const PriceBreakupItemTooltip = ({
 			toggleTooltip(true);
 			toggleCursorPointer(false);
 			bottomBar?.classList.remove('bottom-bar-show');
+		}
+	};
+
+	const closeTooltip = () => {
+		if (isTooltipOpen) {
+			const bottomBar = document.querySelector(
+				'.bottom-bar',
+			) as HTMLDivElement;
+
+			toggleTooltip(false);
+			toggleCursorPointer(true);
+			bottomBar?.classList.add('bottom-bar-show');
 		}
 	};
 
@@ -148,24 +170,29 @@ const PriceBreakupItemTooltip = ({
 		}
 	};
 
-	const renderElement = isMobile ? (
-		<Drawer
-			closeHandler={onTooltipClick}
-			contents={tooltipHTML}
-			isActive={isTooltipOpen}
-			heading={heading}
-		/>
-	) : (
-		<Tooltip
-			position={position || 'bc'}
-			className='info-item-tooltip-container'
-			show={isTooltipOpen}
-			onMouseEnter={onTooltipContentHover}
-			hideOverflow={hideOverflow}
-		>
-			{tooltipHTML}
-		</Tooltip>
-	);
+	useImperativeHandle(tooltipRef, () => ({
+		closeTooltip,
+	}));
+
+	const renderElement =
+		isMobile && !renderDesktopToolTipOnMobile ? (
+			<Drawer
+				closeHandler={onTooltipClick}
+				contents={tooltipHTML}
+				isActive={isTooltipOpen}
+				heading={heading}
+			/>
+		) : (
+			<Tooltip
+				position={position || 'bc'}
+				className='info-item-tooltip-container'
+				show={isTooltipOpen}
+				onMouseEnter={onTooltipContentHover}
+				hideOverflow={hideOverflow}
+			>
+				{tooltipHTML}
+			</Tooltip>
+		);
 
 	return (
 		<div

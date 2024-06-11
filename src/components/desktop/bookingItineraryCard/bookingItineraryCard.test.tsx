@@ -124,7 +124,7 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('Select a date')).toBeInTheDocument();
 		expect(screen.getByText('Fees')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
-		expect(screen.getByText('Headout Discount')).toBeInTheDocument();
+		expect(screen.getByText('Headout discount')).toBeInTheDocument();
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();
 		expect(
 			screen.getByText('Your card will be charged in EUR'),

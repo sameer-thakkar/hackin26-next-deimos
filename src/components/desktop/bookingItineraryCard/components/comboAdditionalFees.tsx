@@ -1,16 +1,16 @@
-import { useSelector } from 'react-redux';
+import { MutableRefObject } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { ToolTipWrapper } from 'Components/common/toolTip';
 
 import { Info } from 'Assets/svg/checkout/Info';
 
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
-import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
@@ -27,6 +27,16 @@ const Row = styled.div`
 	display: flex;
 	justify-content: space-between;
 	gap: 0.5rem;
+`;
+
+const CustomStyledRow = styled(Row)`
+	position: relative;
+	${ToolTipWrapper} {
+		.core-tooltip {
+			padding: 0.5rem;
+			border-radius: 8px;
+		}
+	}
 `;
 
 const Fees = styled.div<{ $isDesktop: boolean }>`
@@ -63,9 +73,12 @@ const Message = styled.div`
 	gap: 6px;
 `;
 
-const ProcessingChargeWrapper = styled.div`
+const ProcessingChargeWrapper = styled.div<{ $showTooltipOnClick: boolean }>`
 	background-color: ${colors.GREY.F8};
-	margin: 0px -1.0625rem -0.9375rem;
+	margin: ${({ $showTooltipOnClick }) =>
+		$showTooltipOnClick
+			? '0 -0.3125rem -0.3125rem'
+			: '0px -1.0625rem -0.9375rem'};
 `;
 
 export const ComboAdditionalFees = ({
@@ -74,18 +87,23 @@ export const ComboAdditionalFees = ({
 	currency,
 	pricing,
 	isMobile = false,
+	showTooltipOnClick = false,
+	tooltipRef,
 }: {
 	totalFees: number;
 	currency: ICurrency;
 	tourFeesList: Array<Record<string, any>>;
 	pricing: any;
 	isMobile?: boolean;
+	showTooltipOnClick?: boolean;
+	tooltipRef?: MutableRefObject<{
+		closeTooltip: () => void;
+	} | null>;
 }) => {
 	const isDesktop = !isMobile;
+	const Wrapper = showTooltipOnClick ? CustomStyledRow : Row;
 
-	const currenciesMap = useSelector(state => getCurrenciesMap(state));
-
-	const tooltipHtml = (
+	const tooltipContent = (
 		<>
 			<Layout>
 				{tourFeesList.map((breakupItem: any) => {
@@ -112,7 +130,7 @@ export const ComboAdditionalFees = ({
 					);
 				})}
 			</Layout>
-			<ProcessingChargeWrapper>
+			<ProcessingChargeWrapper $showTooltipOnClick={showTooltipOnClick}>
 				<Message>
 					<Info />
 					{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_MESSAGE}
@@ -121,11 +139,19 @@ export const ComboAdditionalFees = ({
 		</>
 	);
 
+	const tooltipHtml = showTooltipOnClick ? (
+		<div onClick={e => e.stopPropagation()}>{tooltipContent}</div>
+	) : (
+		tooltipContent
+	);
+
 	return (
-		<Row>
+		<Wrapper>
 			<PriceBreakupItemTooltip
 				showInfoIconOnMobile={false}
 				tooltipHTML={tooltipHtml}
+				tooltipRef={tooltipRef}
+				renderDesktopToolTipOnMobile={showTooltipOnClick}
 				position='br'
 				tooltipType='service fee'
 				hideOverflow
@@ -138,6 +164,6 @@ export const ComboAdditionalFees = ({
 			<FeeValue $isDesktop={isDesktop}>
 				{formatPrice(totalFees, currency)}
 			</FeeValue>
-		</Row>
+		</Wrapper>
 	);
 };

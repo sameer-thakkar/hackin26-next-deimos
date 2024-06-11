@@ -1,12 +1,16 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
+import Dropdown from '@headout/aer/src/atoms/Dropdown';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 
+import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
+
 import Conditional from 'Components/common/conditional';
 import SelectionDropdown from 'Components/common/selectionDropdown';
+import { MultiPaymentMethodSelection as MobileMultiPaymentMethodSelection } from 'Components/mobile/multiPaymentMethodSelection';
 
 import {
 	RadioButtonSelected,
@@ -25,6 +29,7 @@ import {
 	getPaymentOptions,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { formatErrorMessage } from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
@@ -183,6 +188,7 @@ type Props = {
 	forceValidate?: boolean;
 	renderCardDetails?: (...args: any[]) => any;
 	trackPaymentDetailsAdded: (args: any) => void;
+	isCheckoutScreenExperiment?: boolean;
 };
 
 const MultiPaymentMethodSelection = ({
@@ -194,6 +200,7 @@ const MultiPaymentMethodSelection = ({
 	forceValidate,
 	trackPaymentDetailsAdded,
 	renderCardDetails,
+	isCheckoutScreenExperiment,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
@@ -254,6 +261,60 @@ const MultiPaymentMethodSelection = ({
 					// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 					customFieldValues?.[selectedPaymentMethod]?.[id] || '';
 
+				const onFocus = () => {
+					trackCheckoutDropdownClicked({
+						dropdownType: DROPDOWN_TYPES.PAYMENT_FIELD,
+						[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
+							supportedPaymentMethods?.length,
+						[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
+							selectedPaymentMethod,
+					});
+				};
+
+				if (isCheckoutScreenExperiment) {
+					const showError = forceValidate && !selectedFieldValue;
+					const onChange = (selectedOption: any) => {
+						onFieldValueChange(selectedOption.value);
+					};
+
+					const selectedValue =
+						options?.find(
+							({ value }: any) => selectedFieldValue === value,
+						) ?? null;
+
+					return (
+						<FloatingDropdown
+							key={id}
+							aria-label={label}
+							title={label}
+							onFocusCallback={onFocus}
+							error={
+								showError &&
+								formatErrorMessage(strings.PLEASE_SELECT)
+							}
+							optionSelected={!!selectedValue}
+							hasSmallerDropdownMenu
+						>
+							{({ onFocus, onBlur, chevronStroke }) => (
+								<Dropdown
+									key={id}
+									handleChange={onChange}
+									value={selectedValue}
+									options={options}
+									onFocus={onFocus}
+									onBlur={onBlur}
+									noOptionsText={
+										strings.MWEB_CHECKOUT_PAGE
+											.UNAVAILABLE_OPTION
+									}
+									chevronStroke={chevronStroke}
+									unStyled
+								/>
+							)}
+						</FloatingDropdown>
+					);
+				}
+
 				return (
 					<Container
 						direction='col'
@@ -281,17 +342,7 @@ const MultiPaymentMethodSelection = ({
 								onChange={onFieldValueChange}
 								options={options}
 								forceValidate={forceValidate}
-								onDropdownOpen={() => {
-									// @ts-expect-error TS(2345): Argument of type '{ [x: string]: string | number |... Remove this comment to see the full error message
-									trackCheckoutDropdownClicked({
-										dropdownType:
-											DROPDOWN_TYPES.PAYMENT_FIELD,
-										[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
-											supportedPaymentMethods?.length,
-										[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
-											selectedPaymentMethod,
-									});
-								}}
+								onDropdownOpen={onFocus}
 							/>
 						</ContainerItem>
 					</Container>
@@ -331,6 +382,19 @@ const MultiPaymentMethodSelection = ({
 			}
 		}
 	};
+
+	if (isCheckoutScreenExperiment) {
+		return (
+			<MobileMultiPaymentMethodSelection
+				availablePaymentMethods={availablePaymentMethods}
+				selectedPaymentMethod={selectedPaymentMethod}
+				onPaymentMethodSelected={onPaymentMethodSelected}
+				customFieldsSection={customFieldsSection}
+				renderCardDetails={renderCardDetails}
+				supportedPaymentMethods={supportedPaymentMethods}
+			/>
+		);
+	}
 
 	return (
 		<StyledPaymentMethodsWrapper id={PAYMENT_METHODS_CONTAINER_ID}>

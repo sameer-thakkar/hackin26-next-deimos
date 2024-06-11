@@ -118,7 +118,7 @@ const PaxLayout = styled.div`
 	width: 100%;
 `;
 
-const TourNumber = styled.div`
+export const TourNumber = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 	${getRemValuesForStyling({
 		height: 20,

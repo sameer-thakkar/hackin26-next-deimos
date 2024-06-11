@@ -7,13 +7,13 @@ import { ADYEN, CARD_BIN_LENGTH } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
+import brandCVV from 'Static/svg/desktop/brandCVV.svg';
 import creditFront from 'Static/svg/desktop/credit-front.svg';
+import creditFrontDark from 'Static/svg/desktop/credit-front-dark.svg';
 import diners from 'Static/svg/desktop/diners.svg';
 import discover from 'Static/svg/desktop/discover.svg';
 import mastercard from 'Static/svg/desktop/mastercard.svg';
 import visa from 'Static/svg/desktop/visa.svg';
-
-import { formatErrorMessage } from './validationUtils';
 
 const AMERICAN_EXPRESS = 'American Express';
 const DISCOVER = 'Discover';
@@ -245,7 +245,7 @@ export const getCardBin = (cardNumber = '') => {
 	return String(cardNumber).slice(0, CARD_BIN_LENGTH);
 };
 
-export const getBrandIcon = (brand: string) => {
+export const getBrandIcon = (brand: string, useNewIcon = false) => {
 	switch (brand?.toLowerCase()) {
 		case 'mc':
 		case 'mastercard':
@@ -259,8 +259,10 @@ export const getBrandIcon = (brand: string) => {
 			return amex;
 		case 'discover':
 			return discover;
+		case 'hobrandcvv':
+			return brandCVV;
 		default:
-			return creditFront;
+			return useNewIcon ? creditFrontDark : creditFront;
 	}
 };
 

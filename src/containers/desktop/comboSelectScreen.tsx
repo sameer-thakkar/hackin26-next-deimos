@@ -14,7 +14,7 @@ import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
-import NewBookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import BookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
@@ -481,7 +481,7 @@ const ComboSelectScreen = ({
 						</TourSelections>
 					</div>
 					<SidebarWrapper>
-						<NewBookingItineraryCard
+						<BookingItineraryCard
 							onBookNowClick={handleNextClick}
 							bookButtonText={strings.PROCEED_TO_PAYMENT}
 							isOnSelectPage

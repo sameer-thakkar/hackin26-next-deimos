@@ -1,0 +1,210 @@
+import Conditional from 'Components/common/conditional';
+import { getShowPartTimeString } from 'Components/common/customHarryPotter';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
+
+import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
+import { Clock } from 'Assets/svg/checkout/clock';
+import { DestinationSmall } from 'Assets/svg/checkout/Destination';
+import { Language } from 'Assets/svg/checkout/Language';
+import { ValidtityTimer } from 'Assets/svg/checkout/timer';
+import { Users } from 'Assets/svg/checkout/users';
+
+import { getSelectSlotDateTime, getTotalGuestCount } from 'Utils/bookingUtils';
+import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
+import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import { getFormattedValidUntilDate } from 'Utils/productUtils';
+
+import {
+	CHECKOUT_DATE_TIME_DELIMITER,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+	VALIDITY_TYPES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+
+import {
+	RowLayout,
+	SeatContainer,
+	SeatLayout,
+	Text,
+	TextWithSeat,
+} from './style';
+
+export const ItinerarySelectionDetails = ({
+	seatNumbers,
+	stackedSeatsLayout,
+	viewOnSwipesheet = false,
+}: {
+	seatNumbers?: string[];
+	stackedSeatsLayout?: boolean;
+	viewOnSwipesheet?: boolean;
+}) => {
+	const {
+		booking,
+		pricing,
+		product,
+		lang = 'en',
+		isOpenDated,
+		experienceTimeZone,
+		checkoutMetadata,
+		getTicketValidityForOpenDated,
+		getBookingCardInfo,
+	} = useBookingCardCheckoutContext({ seatNumbers });
+	const { tourLanguage, ticketDescription } = getBookingCardInfo(true);
+	const { date, time } = getSelectSlotDateTime(
+		booking,
+		pricing,
+		lang as string,
+	);
+	const isMultiPartShow =
+		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
+	const slotDescription =
+		time && !isMultiPartShow && !viewOnSwipesheet
+			? `${date} ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`
+			: date;
+	const guestCount = getTotalGuestCount(booking);
+	const isSeatNameAndNumber = Array.isArray(ticketDescription);
+
+	const ticketValidity = getTicketValidityByTourId({
+		checkoutMetadata,
+		tourId: booking?.selectedTourId,
+	});
+	const { ticketValidityType: validityType } = ticketValidity;
+	const getTicketValidityDescription = () =>
+		strings.formatString(
+			strings.VALIDITY.VALID_UNTIL,
+			getFormattedValidUntilDate({
+				ticketValidity,
+				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
+			}),
+		);
+
+	return (
+		<>
+			<Conditional if={!booking.instantCheckout}>
+				<RowLayout>
+					<CalendarSmall aria-label='date and time' />
+					<Text>
+						{isOpenDated
+							? `${
+									strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
+										.TRAVEL_BEFORE
+							  } ${getTicketValidityForOpenDated()}`
+							: slotDescription}
+					</Text>
+				</RowLayout>
+				<Conditional if={(viewOnSwipesheet && time) || isMultiPartShow}>
+					<RowLayout>
+						<Clock />
+						<Text>
+							{isMultiPartShow
+								? getShowPartTimeString(booking?.selectedTime)
+								: time}
+						</Text>
+					</RowLayout>
+				</Conditional>
+			</Conditional>
+			<Conditional if={!viewOnSwipesheet}>
+				<RowLayout>
+					<Users aria-label='user selection' />
+					<Text>
+						<RenderOneOf
+							positionalConditions={[booking?.groupSize, true]}
+						>
+							<>
+								{strings.formatString(
+									strings.GROUP_OF,
+									guestCount ?? 0,
+								)}
+							</>
+							<>
+								{`${guestCount} ${
+									guestCount > 1
+										? strings.CP_PERSON_TYPES.GENERAL.plural
+										: strings.CP_PERSON_TYPES.GENERAL
+												.singular
+								}`}
+							</>
+						</RenderOneOf>
+					</Text>
+				</RowLayout>
+			</Conditional>
+			<Conditional
+				if={
+					isSeatNameAndNumber
+						? ticketDescription.length > 0
+						: !!ticketDescription
+				}
+			>
+				<RowLayout>
+					<DestinationSmall aria-label='tour preference' />
+					{isSeatNameAndNumber ? (
+						<SeatLayout $stacked={stackedSeatsLayout}>
+							{ticketDescription.map(
+								(
+									[seatName, seatNumber]: [
+										seatName: string,
+										seatNumber: string,
+									],
+									index: number,
+								) => (
+									<SeatContainer
+										$hasMargin={
+											index !==
+											ticketDescription.length - 1
+										}
+										key={seatNumber}
+									>
+										<TextWithSeat>{seatName}</TextWithSeat>
+										<TextWithSeat $seatNumber>
+											{seatNumber}
+										</TextWithSeat>
+										<Conditional
+											if={
+												!stackedSeatsLayout &&
+												index !==
+													ticketDescription.length - 1
+											}
+										>
+											<TextWithSeat>{` ${CHECKOUT_DATE_TIME_DELIMITER}`}</TextWithSeat>
+										</Conditional>
+									</SeatContainer>
+								),
+							)}
+						</SeatLayout>
+					) : (
+						<Text $allowOverflow>{ticketDescription}</Text>
+					)}
+				</RowLayout>
+			</Conditional>
+			<Conditional if={tourLanguage}>
+				<RowLayout>
+					<Language
+						width={16}
+						height={16}
+						aria-label='language preference'
+						stroke={colors.GREY_DS.G3}
+					/>
+					<Text $allowOverflow>
+						{strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}
+					</Text>
+				</RowLayout>
+			</Conditional>
+			<Conditional
+				if={
+					!isOpenDated &&
+					(validityType === VALIDITY_TYPES.UNTIL_DATE ||
+						validityType ===
+							VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE)
+				}
+			>
+				<RowLayout>
+					<ValidtityTimer />
+					<Text $allowOverflow>{getTicketValidityDescription()}</Text>
+				</RowLayout>
+			</Conditional>
+		</>
+	);
+};

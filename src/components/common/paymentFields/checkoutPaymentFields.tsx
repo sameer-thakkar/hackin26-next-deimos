@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
 import Input from '@headout/aer/src/atoms/Input';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import FormElement from '@headout/aer/src/molecules/FormElement';
+
+import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
+import { UserFieldsLayout as PaymentFieldLayout } from 'Containers/mobile/customFields.style';
 
 import {
 	CHECKOUT_ANALYTICS_FIELD_NAME,
@@ -13,34 +18,46 @@ import {
 } from 'Components/common/paymentFields/interface';
 import {
 	customCheckoutStyles,
+	ExpiryAndCVVContainer,
 	FieldRowWrapperColumnLayout,
 	FieldWrapper,
+	floatingLabelStyles,
 	FormElementWrapperWithCustomWidth,
 	FormWrapper,
 	InputField,
 	SecurityTextWrapper,
+	SecurityWrapper,
 } from 'Components/common/paymentFields/styles';
+
+import { ErrorIcon } from 'Assets/svg/checkout/error';
 
 import { trackEvent, trackPaymentFieldAdded } from 'Utils/analytics';
 import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
+import { getProduct, getSandboxID } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	BLANK_PLACEHOLDER,
 	CARD_NUMBER_PLACEHOLDER,
+	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import { FloatingPaymentField } from './floatingPaymentField';
 
 const CheckoutPaymentFields = ({
 	paymentCard,
@@ -64,6 +81,27 @@ const CheckoutPaymentFields = ({
 	const [cardNumberFieldError, setCardNumberFieldError] = useState('');
 	const [expiryFieldError, setExpiryFieldError] = useState('');
 	const [cvvFieldError, setCVVFieldError] = useState('');
+	const hsid = useSelector(getSandboxID);
+	const isActiveCardNumberField =
+		activeField === CheckoutFieldType.CARD_NUMBER;
+	const isActiveExpiryField = activeField === CheckoutFieldType.EXPIRY_DATE;
+	const isCVVFieldActive = activeField === CheckoutFieldType.CVV;
+	const customFormWrapperWidth = !isMobile ? '62%' : null;
+	const {
+		query: { id },
+	} = useRouter();
+	const product = useSelector(state => getProduct(state, id));
+
+	const isCheckoutExperiment =
+		isMobile &&
+		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
+			product.primarySubCategory?.id,
+		) &&
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 	const { cardHolderName } = paymentCard;
 
@@ -224,12 +262,20 @@ const CheckoutPaymentFields = ({
 				publicKey,
 				debug: false,
 				localization: {
-					cardNumberPlaceholder: CARD_NUMBER_PLACEHOLDER,
-					expiryMonthPlaceholder: 'MM',
-					expiryYearPlaceholder: 'YY',
-					cvvPlaceholder: ' ',
+					cardNumberPlaceholder: isCheckoutExperiment
+						? BLANK_PLACEHOLDER
+						: CARD_NUMBER_PLACEHOLDER,
+					expiryMonthPlaceholder: isCheckoutExperiment
+						? BLANK_PLACEHOLDER
+						: 'MM',
+					expiryYearPlaceholder: isCheckoutExperiment
+						? BLANK_PLACEHOLDER
+						: 'YY',
+					cvvPlaceholder: BLANK_PLACEHOLDER,
 				},
-				style: customCheckoutStyles,
+				style: isCheckoutExperiment
+					? floatingLabelStyles
+					: customCheckoutStyles,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_ACTIVATED]: onFrameActivation,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'
@@ -269,7 +315,75 @@ const CheckoutPaymentFields = ({
 		}
 	}, [forceValidate, validateCardHolderName]);
 
-	const customFormWrapperWidth = !isMobile ? '62%' : null;
+	if (isCheckoutExperiment) {
+		return (
+			<PaymentFieldLayout>
+				<FloatingPaymentField
+					isActive={isActiveCardNumberField}
+					isEmpty={isCardNumberFieldEmpty}
+					error={cardNumberFieldError}
+					label={strings.PMP_CARD_NUMBER.title}
+					showBrandIcon
+					brand={brand}
+				>
+					<div className={`${CheckoutFieldType.CARD_NUMBER}-frame`} />
+				</FloatingPaymentField>
+				<ExpiryAndCVVContainer>
+					<FloatingPaymentField
+						isEmpty={isExpiryFieldEmpty}
+						isActive={isActiveExpiryField}
+						error={expiryFieldError}
+						label={`${strings.PMP_CARD_EXPIRY.title} (MM/YY)`}
+					>
+						<div
+							className={`${CheckoutFieldType.EXPIRY_DATE}-frame`}
+						/>
+					</FloatingPaymentField>
+					<FloatingPaymentField
+						isEmpty={isCVVFieldEmpty}
+						isActive={isCVVFieldActive}
+						error={cvvFieldError}
+						label={strings.PMP_CARD_CVV.title}
+						showBrandIcon
+						brand='hobrandcvv'
+					>
+						<div className={`${CheckoutFieldType.CVV}-frame`} />
+					</FloatingPaymentField>
+				</ExpiryAndCVVContainer>
+				<FloatingTextField
+					title={strings.PMP_HOLDER_NAME.title}
+					error={cardHolderNameError}
+					icon={cardHolderNameError && <ErrorIcon />}
+					value={cardHolderName}
+				>
+					<Input
+						id='credit-card-name'
+						handleChange={onCardHolderNameChange}
+						value={cardHolderName}
+						handleBlur={validateCardHolderName}
+						autoComplete='cc-name'
+						noSubtitle
+						data-clarity-mask='True'
+						unStyled
+						required
+					/>
+				</FloatingTextField>
+				<SecurityWrapper>
+					<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
+					<Image
+						fit='contain'
+						style={{ width: 250 }}
+						src={getImgixUrl({
+							url: SECURITY_COMPLIANCE_SVG,
+							height: 16,
+							quality: 70,
+						})}
+						alt={strings.PBTI_DESC_1}
+					/>
+				</SecurityWrapper>
+			</PaymentFieldLayout>
+		);
+	}
 
 	return (
 		<>

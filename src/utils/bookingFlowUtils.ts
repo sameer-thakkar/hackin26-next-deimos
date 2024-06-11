@@ -1739,7 +1739,7 @@ export const getPricePayableBreakup: any = (breakup: any, pricing: any) =>
 		};
 	});
 
-export const getTourSlotDetails = (selectionState: any) => {
+export const getTourSlotDetails = (selectionState: any, delimeter?: string) => {
 	let editSectionText = '';
 	if (selectionState) {
 		const { selectedTourDate, selectedTourTime } = selectionState;
@@ -1751,7 +1751,7 @@ export const getTourSlotDetails = (selectionState: any) => {
 			editSectionText = `${day}, ${formattedDate}`;
 		} else {
 			editSectionText = `${day}, ${formattedDate} ${
-				strings.AT
+				delimeter || strings.AT
 			} ${formatTime(selectedTourTime)}`;
 		}
 	}

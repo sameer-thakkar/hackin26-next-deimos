@@ -680,7 +680,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_ENTER_DETAILS: 'Voeg je gegevens toe',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecteer minstens 1 kaartje om verder te gaan.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Geen kaartje geselecteerd',
-	PMPCMN_CONFIRM_EMAIL: 'Bevestig Je Email',
+	PMPCMN_CONFIRM_EMAIL: 'Bevestig e-mailadres',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
 	PMPCMN_PHONE_NO_ERROR: 'Voeg een geldig mobiel nummer toe',
 	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
@@ -700,6 +700,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	PMPCMN_PAYMENT_DETAILS: 'Voeg betaalgegevens toe',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Waarschijnlijk snel uitverkocht',
+	TERMS_AND_CONDITION:
+		'Door verder te gaan, ga je akkoord met de {0} en de {1}.',
 	PMPCMN_TERMS_1: "Door op '{0}' te klikken stemt u in met ons ",
 	PMPCMN_TERMS_2: 'algemene voorwaarden',
 	PMPCMN_TERMS_3: 'en ',
@@ -938,7 +940,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// customFields.jsx
 	CPCF_EMAIL: {
-		displayname: 'Email',
+		displayname: 'E-mailadres',
 		prompt: 'Je bestelgegevens worden hierheen verzonden',
 		confirmationPrompt: 'Gelieve je email te bevestigen',
 		confirmationLabel: 'Bevestig Email',
@@ -1580,6 +1582,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	GROUP_OF: 'Groep van {0}',
 	ENTER_DETAILS: 'Voer de gegevens in',
 	PRIMARY_GUEST: 'Hoofdgast',
+	LEAD_GUEST: 'Hoofdgast',
 	GUEST_NUMBER: 'Gast {0}',
 	NUMBER_OF_HOURS: '{0} uren',
 	SHOW_ALL: 'Show all',
@@ -2185,6 +2188,22 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		GUESTS: 'gasten',
 	},
 
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Controleren en betalen',
+		AMOUNT_SAVED: 'Hoera, je hebt {0} bespaard!',
+		ORDER_DETAILS: 'Bestelgegevens',
+		BILLABLE_CURRENCY_WARNING:
+			'Je betaalt in {0} en het totaal is {1}. Het totaal dat je betaalt kan iets afwijken, afhankelijk van de wisselkoersen van je bank.',
+		VIEW_MORE: 'Toon meer',
+		VIEW_LESS: 'Toon minder',
+		EMAIL_DESTINATION: 'Je tickets worden verzonden naar {0}',
+		UNAVAILABLE_OPTION: 'Geen optie beschikbaar',
+		COUPON_APPLIED_SUCCESS: '{0} succesvol toegepast',
+		YAY: 'Hoera!',
+		WITH: 'met',
+		PAY_WITH_CARD_TYPE: 'Betaal met credit- of debetkaart',
+		GOT_A_PROMO_CODE: 'Heb je een promocode?',
+	},
 	RECOMMENDED_DURATION: 'Aanbevolen duur',
 	ADDRESS: 'Adres',
 	ALSO_KNOWN_AS: 'Ook bekend als',

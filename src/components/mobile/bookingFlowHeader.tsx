@@ -23,20 +23,30 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const HeaderTitle = styled.h1<{ $isTransparent: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+const HeaderTitle = styled.h1<{
+	$isTransparent: boolean;
+	$isCheckoutExperiment: boolean;
+}>`
+	${({ $isCheckoutExperiment }) =>
+		$isCheckoutExperiment
+			? getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)
+			: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${({ $isTransparent }) =>
 		$isTransparent ? colors.WHITE : colors.GREY_DS.G2};
 `;
 
-const HeaderWrapper = styled.div<{ $showDateTime?: boolean }>`
+const HeaderWrapper = styled.div<{
+	$showDateTime?: boolean;
+	$isCheckoutExperiment?: boolean;
+}>`
 	display: flex;
 	align-items: center;
 	width: 100%;
 
 	.header-chat-button {
 		position: absolute;
-		right: 1.5rem;
+		right: ${({ $isCheckoutExperiment }) =>
+			$isCheckoutExperiment ? '0.625rem' : '1.5rem'};
 		text-decoration: none;
 		line-height: 0.625rem;
 		z-index: 999;
@@ -81,6 +91,7 @@ type BookingFlowHeaderProps = {
 	isTransparent?: boolean;
 	showDateTime?: boolean;
 	isExperimentalSelectPage?: boolean;
+	useCustomTitle?: boolean;
 };
 
 const BookingFlowHeader = ({
@@ -91,19 +102,26 @@ const BookingFlowHeader = ({
 	isTransparent = false,
 	showDateTime,
 	isExperimentalSelectPage,
+	useCustomTitle = false,
 }: BookingFlowHeaderProps) => {
 	const getTitle = () =>
-		stage === BOOKING_FLOW_STAGE.CHECKOUT
+		stage === BOOKING_FLOW_STAGE.CHECKOUT && !useCustomTitle
 			? strings.CPCB_CONFIRM_N_PAY
-			: isExperimentalSelectPage
+			: isExperimentalSelectPage && !useCustomTitle
 			? strings.NEW_SELECT_PAGE.SELECT_OPTIONS
 			: truncateWithEllipsis({ text: title, limit: 25 });
 
 	return (
-		<HeaderWrapper $showDateTime={showDateTime}>
+		<HeaderWrapper
+			$showDateTime={showDateTime}
+			$isCheckoutExperiment={useCustomTitle}
+		>
 			<HeaderContainer>
 				<HeaderContent $isTransparent={isTransparent}>
-					<HeaderTitle $isTransparent={isTransparent}>
+					<HeaderTitle
+						$isTransparent={isTransparent}
+						$isCheckoutExperiment={useCustomTitle}
+					>
 						{getTitle()}
 					</HeaderTitle>
 					<Conditional if={showDateTime}>

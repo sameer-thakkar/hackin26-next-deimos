@@ -12,7 +12,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 
-const CheckboxWrapper = styled.div`
+export const CheckboxWrapper = styled.div`
 	margin-top: 1.25rem;
 	display: flex;
 	user-select: none;

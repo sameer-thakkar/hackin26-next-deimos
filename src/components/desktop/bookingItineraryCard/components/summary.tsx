@@ -242,7 +242,6 @@ export const Summary = ({
 						headoutCreditsTermsLink={
 							CREDITS_TERMS_AND_CONDITIONS_LINK
 						}
-						bookButtonText={bookButtonText}
 						decoratedLink
 						host={host}
 					/>

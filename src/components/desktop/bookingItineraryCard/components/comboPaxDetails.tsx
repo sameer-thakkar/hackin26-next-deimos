@@ -6,7 +6,6 @@ import {
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getAvailableInventory } from 'Utils/pricingUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -19,10 +18,12 @@ export const ComboPaxDetails = ({
 	tourId,
 	selectionState,
 	isMobile = false,
+	shouldShowEachPaxPrice = false,
 }: {
 	tourId: string;
 	selectionState: Record<string, any>;
 	isMobile?: boolean;
+	shouldShowEachPaxPrice?: boolean;
 }) => {
 	const { booking, pricing, product } = useBookingContext();
 	const {
@@ -58,7 +59,7 @@ export const ComboPaxDetails = ({
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		return (
 			<>
-				{persons?.map(({ type: paxType }: any) => {
+				{persons?.map(({ type: paxType, retailPrice }: any) => {
 					const paxNum = tourSelectionMap?.[paxType];
 					const name =
 						(Number(paxNum) > 1
@@ -71,12 +72,20 @@ export const ComboPaxDetails = ({
 
 					const paxSelectionText = `${paxNum} ${name}`;
 					const priceText = formatPrice(price, product?.currency);
+					const priceForSinglePax = formatPrice(
+						retailPrice,
+						product?.currency,
+					);
 
 					return (
 						<>
 							<Conditional key={paxType} if={Number(paxNum) > 0}>
 								<PriceDetail
-									selection={paxSelectionText}
+									selection={
+										shouldShowEachPaxPrice
+											? `${paxSelectionText} (${priceForSinglePax} ${strings.EACH})`
+											: paxSelectionText
+									}
 									price={priceText}
 									isMobile={isMobile}
 								/>

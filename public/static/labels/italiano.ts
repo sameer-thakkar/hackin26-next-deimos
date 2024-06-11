@@ -659,7 +659,7 @@ export const IT = {
 	PMPCMN_NO_TICKETS_ERROR:
 		'Si prega di selezionare almeno un biglietto per continuare.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
-	PMPCMN_CONFIRM_EMAIL: "Conferma L'e-mail",
+	PMPCMN_CONFIRM_EMAIL: 'Conferma l’indirizzo e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
 	PMPCMN_PHONE_NO_ERROR: 'Aggiungi un numero di cellulare valido',
 	PMPCMN_NUMBER_ERROR: 'Inserisci un numero valido',
@@ -681,6 +681,7 @@ export const IT = {
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
 	PMPCMN_TERMS_1: "Cliccando su '{0}' si accettano le nostre ",
+	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0} e l’{1}.',
 	PMPCMN_TERMS_2: 'condizioni generali',
 	PMPCMN_TERMS_3: 'e la nostra',
 	PMPCMN_TERMS_4: 'informativa sulla privacy',
@@ -953,7 +954,7 @@ export const IT = {
 
 	// customFields.jsx
 	CPCF_EMAIL: {
-		displayname: 'E-mail',
+		displayname: 'Indirizzo e-mail',
 		prompt: 'I dettagli del tuo ordine verranno inviati qui',
 		confirmationPrompt: "Si prega di confermare l'e-mail",
 		confirmationLabel: "Conferma l'E-mail",
@@ -1609,6 +1610,7 @@ export const IT = {
 	GROUP_OF: 'Gruppo di {0}',
 	ENTER_DETAILS: 'Inserisci i dati',
 	PRIMARY_GUEST: 'Ospite principale',
+	LEAD_GUEST: 'Ospite principale',
 	GUEST_NUMBER: 'Ospite n. {0}',
 	NUMBER_OF_HOURS: '{0} ore',
 	SHOW_ALL: 'Show all',
@@ -2206,6 +2208,22 @@ export const IT = {
 		GUESTS: 'ospiti',
 	},
 
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Rivedi e paga',
+		AMOUNT_SAVED: 'Hai risparmiato {0}!',
+		ORDER_DETAILS: 'Dettagli dell’ordine',
+		BILLABLE_CURRENCY_WARNING:
+			'Stai pagando in {0} e il totale è {1}. Il totale che paghi potrebbe differire leggermente a seconda dei tassi di cambio della tua banca.',
+		VIEW_MORE: 'Vedi altro',
+		VIEW_LESS: 'Vedi meno',
+		EMAIL_DESTINATION: 'Riceverai i biglietti qui: {0}',
+		UNAVAILABLE_OPTION: 'Nessuna opzione disponibile',
+		COUPON_APPLIED_SUCCESS: '{0} applicato',
+		YAY: 'Sì!',
+		WITH: 'con',
+		PAY_WITH_CARD_TYPE: 'Paga con carta di credito o di debito',
+		GOT_A_PROMO_CODE: 'Hai un codice promozionale?',
+	},
 	RECOMMENDED_DURATION: 'Durata consigliata',
 	ADDRESS: 'Località',
 	ALSO_KNOWN_AS: 'Altri nomi',

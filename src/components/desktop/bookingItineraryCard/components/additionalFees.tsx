@@ -1,9 +1,12 @@
+import { MutableRefObject } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import Conditional from 'Components/common/conditional';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { ToolTipWrapper } from 'Components/common/toolTip';
+
+import { Info } from 'Assets/svg/checkout/Info';
 
 import {
 	getCurrency,
@@ -24,6 +27,16 @@ const Row = styled.div`
 	gap: 0.5rem;
 `;
 
+const CustomStyledRow = styled(Row)`
+	position: relative;
+	${ToolTipWrapper} {
+		.core-tooltip {
+			padding: 0.5rem;
+			border-radius: 8px;
+		}
+	}
+`;
+
 const Fees = styled.div<{ $isDesktop: boolean; $isLoading?: boolean }>`
 	${({ $isDesktop }) =>
 		$isDesktop
@@ -35,6 +48,17 @@ const Fees = styled.div<{ $isDesktop: boolean; $isLoading?: boolean }>`
 export const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
 	text-decoration: ${({ $disableTooltip }) =>
 		$disableTooltip ? 'none' : 'underline'};
+`;
+
+const FeeMessageWithIcon = styled.div`
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 4px;
+	& > div {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		color: ${colors.GREY.G3};
+		margin-top: -2px;
+	}
 `;
 
 export const FeeValue = styled(Fees)`
@@ -71,12 +95,23 @@ const Message = styled.div`
 
 export const AdditionalFees = ({
 	breakup,
-	isLoading,
 	isMobile = false,
-}: any) => {
+	showTooltipOnClick = false,
+	tooltipRef,
+	isLoading,
+}: {
+	breakup: any;
+	isMobile?: boolean;
+	showTooltipOnClick?: boolean;
+	isLoading?: boolean;
+	tooltipRef?: MutableRefObject<{
+		closeTooltip: () => void;
+	} | null>;
+}) => {
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
 	const isDesktop = !isMobile;
+	const Wrapper = showTooltipOnClick ? CustomStyledRow : Row;
 
 	if (!extraChargesList?.length) {
 		return null;
@@ -89,14 +124,30 @@ export const AdditionalFees = ({
 			name.toLowerCase() === 'fees' ? (
 				<PriceBreakupItemTooltip
 					showInfoIconOnMobile={false}
+					tooltipRef={tooltipRef}
 					tooltipHTML={
-						<Message>
-							{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
-						</Message>
+						showTooltipOnClick ? (
+							<div onClick={e => e.stopPropagation()}>
+								<FeeMessageWithIcon>
+									<Info />
+									<div>
+										{
+											strings.EXTRA_CHARGES.SERVICE_FEE
+												.TOOLTIP_TEXT
+										}
+									</div>
+								</FeeMessageWithIcon>
+							</div>
+						) : (
+							<Message>
+								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+							</Message>
+						)
 					}
 					position='br'
 					tooltipType='service fee'
 					trackMultiple
+					renderDesktopToolTipOnMobile={showTooltipOnClick}
 				>
 					<FeeText $isDesktop={isDesktop}>
 						{getFeeLabel(name)}
@@ -109,12 +160,12 @@ export const AdditionalFees = ({
 			);
 
 		return (
-			<Row key={name}>
+			<Wrapper key={name}>
 				{tooltip}
 				<FeeValue $isDesktop={isDesktop} $isLoading={isLoading}>
 					{formatPrice(value, currency)}
 				</FeeValue>
-			</Row>
+			</Wrapper>
 		);
 	});
 };

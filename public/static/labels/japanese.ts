@@ -453,6 +453,7 @@ export const JA = {
 
 	PMPCMN_PAYMENT_DETAILS: 'お支払い詳細を追加する',
 	PMPCMN_LIKELY_TO_SELL_OUT: '売り切れそうです',
+	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
 	PMPCMN_TERMS_1:
 		'[{0}]をクリックすると、ツアーサービスに同意することになります',
 	PMPCMN_TERMS_2: '一般条項',
@@ -1030,5 +1031,21 @@ export const JA = {
 		SLOT_UNAVAILABLE: 'This slot is not available anymore',
 		DIFFERENT_SLOT: 'Please select a different slot.',
 		CTA: 'Book another slot',
+	},
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Review & pay',
+		AMOUNT_SAVED: 'Yay, you saved {0}!',
+		ORDER_DETAILS: 'Order details',
+		BILLABLE_CURRENCY_WARNING:
+			'You are paying in {0} and the total is {1}. The total you pay could differ slightly depending on your bank’s exchange rates.',
+		VIEW_MORE: 'View more',
+		VIEW_LESS: 'View less',
+		EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
+		UNAVAILABLE_OPTION: 'No option available',
+		COUPON_APPLIED_SUCCESS: '{0} applied successfully',
+		YAY: 'Yay!',
+		WITH: 'with',
+		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
+		GOT_A_PROMO_CODE: 'Got a promo code?',
 	},
 };

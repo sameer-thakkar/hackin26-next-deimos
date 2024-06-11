@@ -6,6 +6,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 
+import { TimerSmall } from 'Assets/svg/checkout/timer';
+
 import { calculateTimeLeft, getHumanReadableDuration } from 'Utils/dateUtils';
 import { requestInterval } from 'Utils/gen';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
@@ -106,6 +108,7 @@ const Timer = ({
 	return (
 		<Conditional if={expiryTime && text && timeLeft > 0}>
 			<TimerWrapper isDesktop={isDesktop} isModal={isModal}>
+				<TimerSmall />
 				<TextWrapper isDesktop={isDesktop} isModal={isModal}>
 					{text}
 				</TextWrapper>

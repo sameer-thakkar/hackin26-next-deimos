@@ -8,7 +8,17 @@ import Input from '@headout/aer/src/atoms/Input';
 import FormElement from '@headout/aer/src/molecules/FormElement';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
+import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
+import {
+	FormFieldsLayout,
+	HeadingRegular,
+	UserFieldsLayout,
+} from 'Containers/mobile/customFields.style';
+
 import Conditional from 'Components/common/conditional';
+
+import { ErrorIcon } from 'Assets/svg/checkout/error';
 
 import {
 	getGuestList,
@@ -76,6 +86,7 @@ const CustomTourFields = ({
 	tourId,
 	forceValidate,
 	isMobile = false,
+	isCheckoutScreenExperiment = false,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 
@@ -152,7 +163,7 @@ const CustomTourFields = ({
 
 		if (dataType === 'ENUM') {
 			const values = field?.userFieldOptions;
-			let selectedIndex = null;
+			let selectedIndex = null as any;
 
 			const formattedValues = values?.map((valueObject: any) => {
 				const rawValue = valueObject;
@@ -182,68 +193,129 @@ const CustomTourFields = ({
 				});
 			};
 
+			const selectedValue =
+				(selectedIndex >= 0 ? formattedValues[selectedIndex] : null) ??
+				value ??
+				null;
+
 			return (
-				<FieldWrapper key={customID}>
-					<FormElement
-						size='full'
-						title={displayNameLabel}
-						id={customID}
-						error={showErrorMessage}
-						subtitle={description ?? ''}
-						className={`${showErrorMessage ? 'input-error' : ''} ${
-							showErrorMessage && isMobile ? 'mb-3' : ''
-						}`}
-					>
-						<Dropdown
-							key={index}
-							size='full'
-							handleChange={dropDownChangeHandler}
-							iconSrc={ChevronDown}
-							value={
-								// @ts-expect-error TS(2531): Object is possibly 'null'.
-								(selectedIndex >= 0
-									? // @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
-									  formattedValues[selectedIndex]
-									: null) ??
-								value ??
-								null
-							}
-							placeholder={strings.CPUD_DROPDOWN_HELP}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-							isSearchable
-							isError={showErrorMessage}
-							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
-							options={formattedValues}
-						/>
-					</FormElement>
-				</FieldWrapper>
+				<>
+					{isCheckoutScreenExperiment ? (
+						<FloatingDropdown
+							title={displayNameLabel}
+							subtitle={description ?? ''}
+							error={showErrorMessage}
+							optionSelected={!!selectedValue}
+						>
+							{({ onBlur, onFocus, chevronStroke }) => (
+								<Dropdown
+									key={index}
+									handleChange={dropDownChangeHandler}
+									value={selectedValue}
+									isSearchable
+									options={formattedValues}
+									onFocus={onFocus}
+									onBlur={onBlur}
+									noOptionsText={
+										strings.MWEB_CHECKOUT_PAGE
+											.UNAVAILABLE_OPTION
+									}
+									chevronStroke={chevronStroke}
+									unStyled
+								/>
+							)}
+						</FloatingDropdown>
+					) : (
+						<FieldWrapper key={customID}>
+							<FormElement
+								size='full'
+								title={displayNameLabel}
+								id={customID}
+								error={showErrorMessage}
+								subtitle={description ?? ''}
+								className={`${
+									showErrorMessage ? 'input-error' : ''
+								} ${
+									showErrorMessage && isMobile ? 'mb-3' : ''
+								}`}
+							>
+								<Dropdown
+									key={index}
+									size='full'
+									handleChange={dropDownChangeHandler}
+									iconSrc={ChevronDown}
+									value={selectedValue}
+									placeholder={strings.CPUD_DROPDOWN_HELP}
+									typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+									isSearchable
+									isError={showErrorMessage}
+									tailwind={
+										showErrorMessage
+											? 'border-rhapsody'
+											: ''
+									}
+									options={formattedValues}
+								/>
+							</FormElement>
+						</FieldWrapper>
+					)}
+				</>
 			);
 		}
 
+		const subText =
+			!description && name === FIELD_NAME.NAME
+				? strings.USER_FIELDS_NAME_DESCRIPTION
+				: description;
+
 		return (
-			<FieldWrapper>
-				<FormElement
-					size='full'
-					title={displayNameLabel}
-					error={showErrorMessage}
-					subtitle={
-						!description && name === FIELD_NAME.NAME
-							? strings.USER_FIELDS_NAME_DESCRIPTION
-							: description
-					}
-					tailwind={showErrorMessage && isMobile ? 'mb-3 w-full' : ''}
-				>
-					<Input
-						height={null}
-						size='full'
-						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
-						handleBlur={onBlur}
-						id={customID}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						className={`${showErrorMessage ? 'input-error' : ''}`}
-					/>
-				</FormElement>
-			</FieldWrapper>
+			<>
+				{isCheckoutScreenExperiment ? (
+					<FloatingTextField
+						title={displayNameLabel}
+						subtitle={subText}
+						error={showErrorMessage ?? null}
+						icon={showErrorMessage && <ErrorIcon />}
+						key={index}
+						value={value}
+					>
+						<Input
+							handleBlur={onBlur}
+							id={customID}
+							required
+							unStyled
+						/>
+					</FloatingTextField>
+				) : (
+					<FieldWrapper>
+						<FormElement
+							size='full'
+							title={displayNameLabel}
+							error={showErrorMessage}
+							subtitle={subText}
+							tailwind={
+								showErrorMessage && isMobile
+									? 'mb-3 w-full'
+									: ''
+							}
+						>
+							<Input
+								height={null}
+								size='full'
+								tailwind={
+									showErrorMessage ? 'border-rhapsody' : ''
+								}
+								handleBlur={onBlur}
+								id={customID}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+								className={`${
+									showErrorMessage ? 'input-error' : ''
+								}`}
+							/>
+						</FormElement>
+					</FieldWrapper>
+				)}
+			</>
 		);
 	};
 
@@ -258,6 +330,17 @@ const CustomTourFields = ({
 
 		if (!hasPrimaryGuestFields) {
 			return null;
+		}
+
+		if (isCheckoutScreenExperiment) {
+			return (
+				<FormFieldsLayout>
+					<Conditional if={requiresMultipleGuestDetails}>
+						<HeadingRegular>{strings.PRIMARY_GUEST}</HeadingRegular>
+					</Conditional>
+					<UserFieldsLayout>{primaryGuestFields}</UserFieldsLayout>
+				</FormFieldsLayout>
+			);
 		}
 
 		return (
@@ -290,19 +373,39 @@ const CustomTourFields = ({
 		});
 
 		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (
-			<Conditional
-				if={!!guestList[guestIndex + 1]}
-				key={guestList[guestIndex + 1]}
-			>
-				<GuestTitle $isMobile={isMobile}>
-					{guestList[guestIndex + 1]}
-				</GuestTitle>
-				<GuestFieldsContainer>
-					{guest.map((field: any, index: any) =>
-						getField(field, index, guestIndex + 1),
-					)}
-				</GuestFieldsContainer>
-			</Conditional>
+			<>
+				{isCheckoutScreenExperiment ? (
+					<Conditional
+						if={!!guestList[guestIndex + 1]}
+						key={guestList[guestIndex + 1]}
+					>
+						<FormFieldsLayout key={guestList[guestIndex + 1]}>
+							<HeadingRegular>
+								{guestList[guestIndex + 1]}
+							</HeadingRegular>
+							<UserFieldsLayout>
+								{guest.map((field: any, index: any) =>
+									getField(field, index, guestIndex + 1),
+								)}
+							</UserFieldsLayout>
+						</FormFieldsLayout>
+					</Conditional>
+				) : (
+					<Conditional
+						if={!!guestList[guestIndex + 1]}
+						key={guestList[guestIndex + 1]}
+					>
+						<GuestTitle $isMobile={isMobile}>
+							{guestList[guestIndex + 1]}
+						</GuestTitle>
+						<GuestFieldsContainer>
+							{guest.map((field: any, index: any) =>
+								getField(field, index, guestIndex + 1),
+							)}
+						</GuestFieldsContainer>
+					</Conditional>
+				)}
+			</>
 		));
 	};
 
@@ -311,6 +414,15 @@ const CustomTourFields = ({
 
 	if (!primaryGuestFields && !remainingGuestFields) {
 		return null;
+	}
+
+	if (isCheckoutScreenExperiment) {
+		return (
+			<>
+				{primaryGuestFields}
+				{remainingGuestFields}
+			</>
+		);
 	}
 
 	return (

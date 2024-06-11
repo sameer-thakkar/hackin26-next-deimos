@@ -1,8 +1,19 @@
+import type { BaseRouter } from 'next/dist/shared/lib/router/router';
+
 import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
 
-import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
+import {
+	BANNER_TYPES,
+	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
+	TIMER_INFO_EXPERIMENT,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+
+import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
+import PlatformUtils from './platformUtils';
+import { checkRouteMatch } from './urlUtils';
 
 export const getValidBannerInfoFromLocalStore = (
 	location: any,
@@ -376,4 +387,33 @@ export const getExpandedBiLinkObject = (minifiedBiLink: any) => {
 		}
 	});
 	return expandedBiLinkObject;
+};
+
+export const shouldShowBiLinkSuccessPopup = ({
+	hsid,
+	router,
+	product,
+}: {
+	hsid: string;
+	router: BaseRouter;
+	product: Record<string, any>;
+}) => {
+	const isCheckoutScreenExperiment =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
+	const isMobile = !PlatformUtils.isDesktop();
+	const { type: urgencyBannerType } = read('@UrgencyBanner') ?? {};
+
+	return !(
+		isMobile &&
+		isCheckoutScreenExperiment &&
+		urgencyBannerType === 'PROMO_AUTO' &&
+		checkRouteMatch('/checkout', router) &&
+		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
+			product.primarySubCategory?.id,
+		)
+	);
 };

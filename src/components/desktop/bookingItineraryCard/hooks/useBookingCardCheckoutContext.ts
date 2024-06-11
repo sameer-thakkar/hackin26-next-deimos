@@ -5,6 +5,8 @@ import {
 	getGuidedTourLanguageCode,
 	getSeatMapTicketDescription,
 	isExternalSeatmapProduct,
+	mapBroadwayInboundSectionName,
+	mapBroadwayInboundSectionToDisplayName,
 } from 'Utils/bookingFlowUtils';
 import {
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
@@ -16,11 +18,16 @@ import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
+import { read } from 'Utils/sessionStoreUtil';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	RESERVATION_SESSION_STORAGE_KEY,
+} from 'Constants/constants';
 
 import { useBookingContext } from './BookingStateContext';
 
@@ -66,7 +73,7 @@ export const useBookingCardCheckoutContext = (
 		});
 	};
 
-	const getTicketDescription = () => {
+	const getTicketDescription = (isCheckoutRevampExperiment = false) => {
 		if (isExternalSeatmapProduct(product)) {
 			return getEntradasTicketDescription(booking);
 		}
@@ -76,20 +83,35 @@ export const useBookingCardCheckoutContext = (
 		}
 
 		if (seatNumbers && seatNumbers.length > 0) {
+			if (isCheckoutRevampExperiment) {
+				const savedSessions = JSON.parse(
+					read(RESERVATION_SESSION_STORAGE_KEY),
+				);
+				const seatsObject =
+					savedSessions?.[id]?.[booking?.selectedVariantId]?.seats;
+				const sectionName = mapBroadwayInboundSectionToDisplayName(
+					mapBroadwayInboundSectionName(seatsObject?.[0].section),
+				);
+
+				return [[`${sectionName}:`, seatNumbers.join(', ')]];
+			}
+
 			return seatNumbers.join(', ');
 		}
 
 		return getTicketDescriptionfromBookingUtils(booking, pricing);
 	};
 
-	const getBookingCardInfo = () => {
+	const getBookingCardInfo = (isCheckoutRevampExperiment = false) => {
 		const { name } = product;
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
 				? product?.imageUploads?.[0]?.url
 				: null;
 
-		const ticketDescription = getTicketDescription();
+		const ticketDescription = getTicketDescription(
+			isCheckoutRevampExperiment,
+		);
 		const tourLanguage = getGuidedTourLanguageCode(
 			getTour(pricing, booking.selectedTourId),
 		);

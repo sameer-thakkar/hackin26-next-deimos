@@ -16,7 +16,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledTermsSection = styled.div<{
+export const StyledTermsSection = styled.div<{
 	$decoratedLink?: boolean;
 	$isWhitelabel?: boolean;
 }>`
@@ -50,7 +50,6 @@ type TermsSectionProps = {
 	privacyPolicyLink?: string;
 	productTags?: any[];
 	headoutCreditsTermsLink?: string;
-	bookButtonText?: string;
 	decoratedLink?: boolean;
 	host: string | undefined;
 };
@@ -58,7 +57,6 @@ type TermsSectionProps = {
 const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
-	bookButtonText,
 	decoratedLink = false,
 	host,
 }: TermsSectionProps) => {
@@ -85,41 +83,38 @@ const TermsSection = ({
 				data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.TERMS}
 			>
 				{strings.formatString(
-					strings.PMPCMN_TERMS_1,
-					bookButtonText || strings.CPCB_CONFIRM_N_PAY,
+					strings.TERMS_AND_CONDITION,
+					<Link
+						prefetch={false}
+						href={
+							isWhitelabel
+								? microbrandUrl
+									? `${microbrandUrl}/terms/`
+									: 'www.headout.com'
+								: '' + termsOfUsageLink
+						}
+						target='_blank'
+					>
+						<a target='_blank'>{strings.PMPCMN_TERMS_2}</a>
+					</Link>,
+					<Link
+						href={
+							isWhitelabel
+								? microbrandUrl
+									? `${microbrandUrl}/privacy-policy/`
+									: 'www.headout.com'
+								: '' + privacyPolicyLink
+						}
+						target='_blank'
+					>
+						<a target='_blank'>{strings.PMPCMN_TERMS_4}</a>
+					</Link>,
 				)}
-				<Link
-					prefetch={false}
-					href={
-						isWhitelabel
-							? microbrandUrl
-								? `${microbrandUrl}/terms/`
-								: 'www.headout.com'
-							: '' + termsOfUsageLink
-					}
-					target='_blank'
-				>
-					<a target='_blank'>{strings.PMPCMN_TERMS_2}</a>
-				</Link>{' '}
-				{strings.PMPCMN_TERMS_3}
-				<Link
-					href={
-						isWhitelabel
-							? microbrandUrl
-								? `${microbrandUrl}/privacy-policy/`
-								: 'www.headout.com'
-							: '' + privacyPolicyLink
-					}
-					target='_blank'
-				>
-					<a target='_blank'>{strings.PMPCMN_TERMS_4}</a>
-				</Link>
-				{/* Only for DE */}
-				{strings.PMPCMN_TERMS_5}
 			</Text>
 		</StyledTermsSection>
 	);
 };
+
 const mapStateToProps = (state: any) => ({
 	termsOfUsageLink: getDomainConfig(state)?.termsOfUsage?.link,
 	privacyPolicyLink: getDomainConfig(state)?.privacyPolicy?.link,

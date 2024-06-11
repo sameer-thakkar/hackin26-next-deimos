@@ -32,6 +32,8 @@ import {
 	getSelectedInventory,
 	getSelectSlotDateTimeString,
 	getTicketDescription,
+	getTotalGuestCount,
+	getTotalGuestTypeCount,
 	getTotalPassengersFromBooking,
 } from 'Utils/bookingUtils';
 import {
@@ -52,6 +54,7 @@ import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -85,6 +88,7 @@ import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
 	COUNTRY_CODES,
+	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	GOOGLE_PAY,
 	PAGE_TYPE,
@@ -95,6 +99,7 @@ import {
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -167,6 +172,7 @@ type Props = {
 	host?: string;
 	isBot?: boolean;
 	productTags?: any[];
+	hsid: string;
 	onValidateBookingLivePriceBreakup: ({
 		booking,
 		pricing,
@@ -215,6 +221,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			id: bookingProductId,
 			selectedDate,
 			selectedTime,
+			selectedTourId,
 		} = booking;
 
 		const { id, name: productName } = product;
@@ -224,6 +231,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 		const analyticsFlowType = getAnalyticsFlowType(product);
 		const shouldTrackPageView = !hasRedirectedFromPaymentFlow(location);
+		const paxCount = getTotalGuestCount(booking);
+		const paxTypeCount = getTotalGuestTypeCount(booking);
 
 		if (shouldTrackPageView) {
 			trackPageView({
@@ -234,6 +243,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 					computeDaysTillExperience(selectedDate, timeZone),
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
 				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: productName,
+				[ANALYTICS_PROPERTIES.TOUR_ID]: selectedTourId,
+				[ANALYTICS_PROPERTIES.VARIANT_ID]: selectedVariantId,
+				[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
+				[ANALYTICS_PROPERTIES.PAX_TYPE]: paxTypeCount,
 				'Tour Group ID': bookingProductId,
 				'Experience Date Time': experienceDateTimeToUTC({
 					dateStr: selectedDate,
@@ -688,11 +701,27 @@ export class ProductMainCheckout extends Component<Props, State> {
 			supportedPaymentMethods,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
+			hsid,
+			product,
 		} = this.props;
 		const { forceValidate, paymentMethod, userSubscribed } = this.state;
+		const isCheckoutScreenExperiment =
+			isMobile &&
+			!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
+				product.primarySubCategory?.id,
+			) &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 		return (
-			<div className='payment-section-wrapper'>
+			<div
+				className={
+					isCheckoutScreenExperiment ? '' : 'payment-section-wrapper'
+				}
+			>
 				<MultiPaymentMethodSelection
 					// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 					selectedPaymentMethod={paymentMethod}
@@ -718,16 +747,19 @@ export class ProductMainCheckout extends Component<Props, State> {
 						this.debouncedTrackPaymentDetailsAdded
 					}
 					renderCardDetails={this.getPaymentCardSection}
+					isCheckoutScreenExperiment={isCheckoutScreenExperiment}
 				/>
-				{this.renderTotalPayableSection()}
-				<CheckoutFootnote
-					onCheckboxToggle={this.onCheckboxToggle}
-					host={host}
-					checkboxState={!userSubscribed}
-					productTags={productTags}
-					bookButtonText={getBookButtonText()}
-					isDesktop={!isMobile}
-				/>
+				<Conditional if={!isCheckoutScreenExperiment}>
+					{this.renderTotalPayableSection()}
+					<CheckoutFootnote
+						onCheckboxToggle={this.onCheckboxToggle}
+						host={host}
+						checkboxState={!userSubscribed}
+						productTags={productTags}
+						bookButtonText={getBookButtonText()}
+						isDesktop={!isMobile}
+					/>
+				</Conditional>
 			</div>
 		);
 	};
@@ -739,6 +771,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(getBreakupObject(booking));
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const paxCount = getTotalGuestCount(booking);
+		const paxTypeCount = getTotalGuestTypeCount(booking);
 		trackEvent({
 			eventName: 'Checkout Started',
 			'Tour Group ID': id,
@@ -752,6 +786,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 				originalTimezone: timeZone,
 				targetTimezone: 'UTC',
 			}),
+			[ANALYTICS_PROPERTIES.TOUR_ID]: booking?.selectedTourId,
+			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
+			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
+			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxTypeCount,
 		});
 	};
 

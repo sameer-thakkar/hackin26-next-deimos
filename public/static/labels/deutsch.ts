@@ -721,6 +721,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
+	TERMS_AND_CONDITION:
+		'Wenn Sie fortfahren, stimmen Sie unseren {0} und unserer {1} zu.',
 	PMPCMN_TERMS_1: 'Wenn Sie auf „ {0}” klicken, stimmen Sie unseren ',
 	PMPCMN_TERMS_2: 'AGB',
 	PMPCMN_TERMS_3: 'und unserer ',
@@ -1595,6 +1597,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	GROUP_OF: 'Gruppe mit {0} Personen',
 	ENTER_DETAILS: 'Details eingeben',
 	PRIMARY_GUEST: 'Hauptgast',
+	LEAD_GUEST: 'Hauptgast',
 	GUEST_NUMBER: 'Gast {0}',
 	NUMBER_OF_HOURS: '{0} Stunden',
 	SHOW_ALL: 'Show all',
@@ -2204,6 +2207,22 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		GUESTS: 'Gäste',
 	},
 
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Prüfen und bezahlen',
+		AMOUNT_SAVED: 'Super! Sie haben {0} gespart',
+		ORDER_DETAILS: 'Bestellinformationen',
+		BILLABLE_CURRENCY_WARNING:
+			'Sie zahlen in {0} und der Gesamtbetrag ist {1}. Der gezahlte Gesamtbetrag kann je nach Umrechnungskurs Ihrer Bank etwas abweichen.',
+		VIEW_MORE: 'Mehr anzeigen',
+		VIEW_LESS: 'Weniger anzeigen',
+		EMAIL_DESTINATION: 'Ihre Tickets werden an {0} geschickt',
+		UNAVAILABLE_OPTION: 'Keine Option verfügbar',
+		COUPON_APPLIED_SUCCESS: '{0} erfolgreich angewendet',
+		YAY: 'Juhu!',
+		WITH: 'mit',
+		PAY_WITH_CARD_TYPE: 'Mit Kredit- oder Debitkarte zahlen',
+		GOT_A_PROMO_CODE: 'Haben Sie einen Promo-Code?',
+	},
 	RECOMMENDED_DURATION: 'Empfohlene Dauer',
 	ADDRESS: 'Adresse',
 	ALSO_KNOWN_AS: 'Auch bekannt als',

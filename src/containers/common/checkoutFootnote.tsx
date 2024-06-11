@@ -53,7 +53,6 @@ const CheckoutFootnote = ({
 	checkboxState,
 	onCheckboxToggle,
 	productTags,
-	bookButtonText,
 	isBookingCard = false,
 	isDesktop,
 }: CheckoutFootnoteProps) => {
@@ -112,7 +111,6 @@ const CheckoutFootnote = ({
 						headoutCreditsTermsLink={
 							CREDITS_TERMS_AND_CONDITIONS_LINK
 						}
-						bookButtonText={bookButtonText}
 					/>
 				</ContainerItem>
 			</Conditional>

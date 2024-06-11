@@ -15,9 +15,18 @@ import {
 	UrgencyBannerPopup,
 } from '@headout/aqua';
 
-import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
-import { getProductIdFromLocation, getTgidBilink } from 'Utils/productUtils';
-import { getCurrentCity, getCurrentPage } from 'Utils/stateUtils';
+import {
+	decodeUtf8BiLink,
+	getBannerInfo,
+	shouldShowBiLinkSuccessPopup,
+} from 'Utils/biLinkHelperUtils';
+import { getTgidBilink } from 'Utils/productUtils';
+import {
+	getCurrentCity,
+	getCurrentPage,
+	getProduct,
+	getSandboxID,
+} from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 import { fetchTgidBilinkConfig } from 'Thunks/bilink';
@@ -43,6 +52,7 @@ const BiLinkPopup = ({
 	showTimerPopUp: boolean;
 	setShowTimerPopUp: Dispatch<SetStateAction<boolean>>;
 }) => {
+	const hsid = useSelector(getSandboxID);
 	const router = useRouter();
 	const { query } = router;
 
@@ -53,19 +63,21 @@ const BiLinkPopup = ({
 
 	const [biLink, setBiLink] = useState(biQuery);
 
-	const { tgidBilink, city, isBiLinkCouponApplied, currentPage } =
+	const { tgidBilink, city, isBiLinkCouponApplied, currentPage, product } =
 		useSelector((state: any) => {
 			const tgidBilink = getTgidBilink(state, router);
 			const city = getCurrentCity(state);
 			const isBiLinkCouponApplied =
 				state?.biLinkStore?.isBiLinkCouponApplied;
 			const currentPage = getCurrentPage(state);
+			const product = getProduct(state, productId);
 
 			return {
 				tgidBilink,
 				city,
 				isBiLinkCouponApplied,
 				currentPage,
+				product,
 			};
 		});
 
@@ -85,16 +97,17 @@ const BiLinkPopup = ({
 		bannerInfoFromBiLink = decodeUtf8BiLink(router);
 	}
 
-	const canCurrentPageShowPopup = !(
-		checkRouteMatch('/confirmation', router) ||
-		checkRouteMatch('/help', router) ||
-		checkRouteMatch('/voucher', router) ||
-		checkRouteMatch('/manage-booking', router) ||
-		checkRouteMatch('/profile', router) ||
-		checkRouteMatch('/search', router) ||
-		checkRouteMatch('/apps', router) ||
-		checkRouteMatch('/choose-alternative', router)
-	);
+	const canCurrentPageShowPopup =
+		!(
+			checkRouteMatch('/confirmation', router) ||
+			checkRouteMatch('/help', router) ||
+			checkRouteMatch('/voucher', router) ||
+			checkRouteMatch('/manage-booking', router) ||
+			checkRouteMatch('/profile', router) ||
+			checkRouteMatch('/search', router) ||
+			checkRouteMatch('/apps', router) ||
+			checkRouteMatch('/choose-alternative', router)
+		) && shouldShowBiLinkSuccessPopup({ hsid, router, product });
 
 	useEffect(() => {
 		onShouldRemoveUrgencyBanner(false);

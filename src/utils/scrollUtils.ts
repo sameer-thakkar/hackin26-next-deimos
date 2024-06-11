@@ -237,3 +237,10 @@ export const autoScrollToView = (
 		}
 	};
 };
+
+export const isElementBelowViewportCenter = (el: HTMLElement) => {
+	const viewportCenter = window.innerHeight / 2;
+	const { bottom: elBottom } = el.getBoundingClientRect();
+
+	return elBottom > viewportCenter;
+};

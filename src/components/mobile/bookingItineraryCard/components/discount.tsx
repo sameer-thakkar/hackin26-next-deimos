@@ -18,14 +18,20 @@ const Layout = styled.div`
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 `;
 
-const PaddedLayout = styled.div`
+export const PaddedLayout = styled.div`
 	${getRemValuesForStyling({ padding: 12 })}
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 `;
 
-export const Discount = ({ isMobile }: { isMobile: boolean }) => {
+export const Discount = ({
+	isMobile,
+	hasDefaultHeight = false,
+}: {
+	isMobile: boolean;
+	hasDefaultHeight?: boolean;
+}) => {
 	const {
 		inventoryDiscount,
 		discountLabel,
@@ -45,7 +51,7 @@ export const Discount = ({ isMobile }: { isMobile: boolean }) => {
 	return (
 		<Layout>
 			<AnimateHeight
-				height={animate ? 'auto' : 0}
+				height={hasDefaultHeight || animate ? 'auto' : 0}
 				duration={300}
 				easing='cubic-bezier(0, 0, 0.3, 1)'
 			>

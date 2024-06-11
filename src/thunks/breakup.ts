@@ -27,6 +27,7 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import {
 	BOOKING_FLOW_TYPE,
+	COUPON_ERROR,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
@@ -37,12 +38,14 @@ export const fetchBreakup =
 		booking,
 		pricing,
 		applyingPromo = true,
+		shouldShowErrorToast = true,
 	}: {
 		id: number;
 		booking: any;
 		pricing: any;
 		applyingPromo?: boolean;
 		isComboUpsell?: boolean;
+		shouldShowErrorToast?: boolean;
 	}) =>
 	(dispatch: any, getState: () => any) => {
 		const promoCode = booking?.promoObject?.promoCode;
@@ -112,12 +115,14 @@ export const fetchBreakup =
 						setPromoCodeError({
 							id,
 							variantId: selectedVariantId,
-							err: err?.title === 'Coupon Error' ? err : null,
+							err: err?.title === COUPON_ERROR.TITLE ? err : null,
 						}),
 					);
 				}
 				log(err);
-				notify.showNetworkError(err);
+				if (shouldShowErrorToast) {
+					notify.showNetworkError(err);
+				}
 				dispatch(decrementAPICount());
 			});
 	};
@@ -126,7 +131,7 @@ export const fetchSeatmapBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 
 
-		({ id, booking, pricing }) =>
+		({ id, booking, pricing, shouldShowErrorToast = true }) =>
 		(dispatch: any, getState: any) => {
 			const promoCode = booking?.promoObject?.promoCode;
 			const timestamp = new Date().getTime();
@@ -162,12 +167,14 @@ export const fetchSeatmapBreakup =
 						setPromoCodeError({
 							id,
 							variantId: selectedVariantId,
-							err: null,
+							err: err?.title === COUPON_ERROR.TITLE ? err : null,
 						}),
 					);
 					dispatch(setAPIServerAPIStatus(url, err.status));
 					log(err);
 					dispatch(decrementAPICount());
-					notify.showNetworkError(err);
+					if (shouldShowErrorToast) {
+						notify.showNetworkError(err);
+					}
 				});
 		};

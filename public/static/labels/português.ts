@@ -691,7 +691,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PMPCMN_ENTER_DETAILS: 'Insira seus detalhes',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
-	PMPCMN_CONFIRM_EMAIL: 'Confirme o e-mail',
+	PMPCMN_CONFIRM_EMAIL: 'Confirmar endereço de e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! E-mails inseridos não correspondem`,
 	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone celular válido',
 	PMPCMN_NUMBER_ERROR: 'Insira um número válido',
@@ -711,6 +711,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	PMPCMN_PAYMENT_DETAILS: 'Adicione detalhes do pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Deve esgotar em breve',
+	TERMS_AND_CONDITION: 'Ao continuar, você concorda com os {0} e com a {1}.',
 	PMPCMN_TERMS_1: "Ao clicar em '{0}' você concorda com nossos ",
 	PMPCMN_TERMS_2: 'termos gerais',
 	PMPCMN_TERMS_3: 'e ',
@@ -949,7 +950,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	// customFields.jsx
 	CPCF_EMAIL: {
-		displayname: 'E-mail',
+		displayname: 'Endereço de e-mail',
 		prompt: 'Os detalhes do pedido serão enviados por aqui',
 		confirmationPrompt: 'Por favor, confirme seu e-mail',
 		confirmationLabel: 'Confirmar e-mail',
@@ -1588,6 +1589,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	GROUP_OF: 'Grupo de {0}',
 	ENTER_DETAILS: 'Insira os detalhes',
 	PRIMARY_GUEST: 'Visitante principal',
+	LEAD_GUEST: 'Participante principal',
 	GUEST_NUMBER: 'Visitante {0}',
 	NUMBER_OF_HOURS: '{0} horas',
 	SHOW_ALL: 'Show all',
@@ -2207,6 +2209,22 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		GUESTS: 'hóspedes',
 	},
 
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Conferir e pagar',
+		AMOUNT_SAVED: 'Você economizou {0}!',
+		ORDER_DETAILS: 'Detalhes do pedido',
+		BILLABLE_CURRENCY_WARNING:
+			'O valor será pago em {0} no total de {1}. O valor total pago pode diferir um pouco dependendo das taxas de câmbio do seu banco.',
+		VIEW_MORE: 'Ver mais',
+		VIEW_LESS: 'Ver menos',
+		EMAIL_DESTINATION: 'Seus ingressos serão enviados para {0}',
+		UNAVAILABLE_OPTION: 'Nenhuma opção disponível',
+		COUPON_APPLIED_SUCCESS: '{0} aplicado com sucesso',
+		YAY: 'Oba!',
+		WITH: 'com',
+		PAY_WITH_CARD_TYPE: 'Pagar com cartão de crédito ou débito',
+		GOT_A_PROMO_CODE: 'Tem um código promocional?',
+	},
 	RECOMMENDED_DURATION: 'Duração recomendada',
 	ADDRESS: 'Endereço',
 	ALSO_KNOWN_AS: 'Também conhecido como',

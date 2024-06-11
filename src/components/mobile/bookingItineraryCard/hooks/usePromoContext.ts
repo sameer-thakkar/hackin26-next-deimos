@@ -7,17 +7,19 @@ import usePreviousProps from 'Hooks/usePreviousProps';
 import { isExternalSeatmapProduct, isSeatmap } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import {
-	getBreakupFetchingStatus,
-	getProduct,
-	getSelectedTourId,
-} from 'Utils/stateUtils';
+import { getBreakupFetchingStatus, getProduct } from 'Utils/stateUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setPromoCode } from 'Actions/booking';
 
-export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
+export const usePromoContext = ({
+	isCombo = false,
+	shouldShowErrorToast = true,
+}: {
+	isCombo?: boolean;
+	shouldShowErrorToast?: boolean;
+}) => {
 	const bookingContext = useBookingContext();
 	const previousBookingContext = usePreviousProps(bookingContext);
 	const fetchingStatus = useSelector(state =>
@@ -32,11 +34,13 @@ export const usePromoContext = ({ isCombo = false }: { isCombo?: boolean }) => {
 		dispatch(setPromoCode({ id: bookingContext.id, promoCode }));
 
 	const onFetchBreakup = ({ id, booking, pricing }: any) => {
-		dispatch(fetchBreakup({ id, booking, pricing }));
+		dispatch(fetchBreakup({ id, booking, pricing, shouldShowErrorToast }));
 	};
 
 	const onFetchSeatmapBreakup = ({ id, booking, pricing }: any) => {
-		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
+		dispatch(
+			fetchSeatmapBreakup({ id, booking, pricing, shouldShowErrorToast }),
+		);
 	};
 
 	const hasTourDateChanged = (prevProps: any) => {

@@ -40,7 +40,7 @@ describe('select screen >> Combos', () => {
 		expect(
 			screen.getByText('Select number of tickets'),
 		).toBeInTheDocument();
-		expect(screen.getByText(/Total Payable: MYR 83.1/)).toBeInTheDocument();
+		expect(screen.getByText(/Total payable: MYR 83.1/)).toBeInTheDocument();
 		const scrollToSecondTourViaCTA =
 			screen.getAllByText('Proceed To Payment');
 		await userEvent.click(scrollToSecondTourViaCTA.pop() as Element);

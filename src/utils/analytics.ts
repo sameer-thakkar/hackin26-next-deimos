@@ -138,11 +138,13 @@ export const trackCheckoutFieldAdded = ({
 };
 
 export const trackCheckoutDropdownClicked = ({
-	// @ts-expect-error TS(7031): Binding element 'fieldName' implicitly has an 'any... Remove this comment to see the full error message
 	fieldName,
-	// @ts-expect-error TS(7031): Binding element 'dropdownType' implicitly has an '... Remove this comment to see the full error message
 	dropdownType,
 	...properties
+}: {
+	fieldName?: string;
+	dropdownType?: string;
+	[x: string]: any;
 }) => {
 	trackEvent({
 		eventName: `${dropdownType} Dropdown Clicked`,

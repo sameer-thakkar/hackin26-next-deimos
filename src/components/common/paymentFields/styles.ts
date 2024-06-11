@@ -1,6 +1,10 @@
 import styled from 'styled-components';
 
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 export const FormWrapper = styled.div`
 	display: flex;
@@ -136,6 +140,7 @@ export const customAdyenStyles = {
 		letterSpacing: '0.4px',
 		fontFeatureSettings: "'SS04' 1",
 		lineHeight: '20px',
+		backgroundClip: 'text',
 		boxShadow:
 			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
 	},
@@ -157,6 +162,7 @@ export const customCheckoutStyles = {
 		lineHeight: '20px',
 		boxShadow:
 			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
+		backgroundClip: 'text',
 	},
 	placeholder: {
 		base: {
@@ -167,3 +173,48 @@ export const customCheckoutStyles = {
 		backgroundColor: 'white',
 	},
 };
+
+export const floatingLabelStyles = {
+	base: {
+		color: `${colors.GREY_DS.G2} !important`,
+		boxShadow:
+			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
+		caretColor: colors.PURPS_DARK,
+		padding: '28px 12px 8px',
+		paddingRight: '40px',
+		backgroundColor: colors.WHITE,
+		fontFamily: fonts.HALYARD.TEXT,
+		fontSize: '17px',
+		fontWeight: '400',
+		fontStyle: 'normal',
+		fontFeatureSettings: "'SS04' 1",
+		lineHeight: '20px',
+		letterSpacing: '0',
+		outline: 'none',
+		backgroundClip: 'text',
+	},
+	placeholder: {
+		base: {
+			color: 'transparent',
+		},
+	},
+	autofill: {
+		backgroundColor: 'white',
+	},
+};
+
+export const ExpiryAndCVVContainer = styled.div`
+	display: flex;
+	gap: 12px;
+`;
+
+export const SecurityWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	& > div:first-child {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY_DS.G2};
+	}
+`;

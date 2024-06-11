@@ -2088,6 +2088,8 @@ export const WHY_HEADOUT_LIST_DATA = [
 	},
 ];
 
+export const BLANK_PLACEHOLDER = ' ';
+
 export const ADYEN = {
 	SUPPORTED_LOCALES: {
 		en: 'en-US',
@@ -2113,6 +2115,12 @@ export const ADYEN = {
 		'creditCard.numberField.placeholder': CARD_NUMBER_PLACEHOLDER,
 		'creditCard.cvcField.placeholder.4digits': '',
 		'creditCard.cvcField.placeholder.3digits': '',
+	},
+	EMPTY_PLACEHOLDERS: {
+		'creditCard.numberField.placeholder': BLANK_PLACEHOLDER,
+		'creditCard.expiryDateField.placeholder': BLANK_PLACEHOLDER,
+		'creditCard.cvcField.placeholder.4digits': BLANK_PLACEHOLDER,
+		'creditCard.cvcField.placeholder.3digits': BLANK_PLACEHOLDER,
 	},
 	ANALYTICS_FIELD_NAME: {
 		encryptedCardNumber: 'Card Number',
@@ -2683,6 +2691,13 @@ export const BOOKING_STAGES: {
 	TIME_SELECTION: 'TIME_SELECTION',
 };
 
+export const CHECKOUT_DATE_TIME_DELIMITER = '•';
+
+export const COUPON_ERROR = {
+	TITLE: 'Coupon Error',
+	LOGIN_ERROR_CODE: 'CAL-0408',
+};
+
 export const DISABLE_SELECT_PAGE_COLLECTIONS = [
 	158, 1878, 189, 243, 254, 279, 3111, 4012, 534, 1516,
 ];
@@ -2701,4 +2716,5 @@ export const FEE_LABELS = {
 	VENDOR_SERVICE_FEE: 'vendor service fee',
 };
 
+// this is also getting used to control the checkout screen experiment
 export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];

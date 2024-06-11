@@ -742,6 +742,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
 		'Es probable que las entradas se agoten rápidamente',
+	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0} y la {1}.',
 	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
 	PMPCMN_TERMS_2: 'términos generales',
 	PMPCMN_TERMS_3: 'y',
@@ -1633,6 +1634,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	GROUP_OF: 'Grupo de {0}',
 	ENTER_DETAILS: 'Introduce los datos',
 	PRIMARY_GUEST: 'Visitante principal',
+	LEAD_GUEST: 'Participante principal',
 	GUEST_NUMBER: 'Visitante {0}',
 	NUMBER_OF_HOURS: '{0} horas',
 	SHOW_ALL: 'Show all',
@@ -2241,6 +2243,22 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SELECT_PAX: 'Seleccionar invitados',
 		GUEST: 'invitado',
 		GUESTS: 'invitados',
+	},
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Revisar y pagar',
+		AMOUNT_SAVED: '¡Has ahorrado {0}!',
+		ORDER_DETAILS: 'Información de la experiencia',
+		BILLABLE_CURRENCY_WARNING:
+			'El valor del pago es en {0} y el total es de {1}. El importe total podría variar ligeramente en función de los tipos de cambio de tu banco.',
+		VIEW_MORE: 'Ver más',
+		VIEW_LESS: 'Ver menos',
+		EMAIL_DESTINATION: 'Se te enviarán las entradas a {0}',
+		UNAVAILABLE_OPTION: 'No hay ninguna opción disponible',
+		COUPON_APPLIED_SUCCESS: '{0} aplicado correctamente',
+		YAY: '¡Vamos!',
+		WITH: 'con',
+		PAY_WITH_CARD_TYPE: 'Paga con tarjeta de crédito o débito',
+		GOT_A_PROMO_CODE: '¿Tienes un código de descuento?',
 	},
 
 	RECOMMENDED_DURATION: 'Duración recomendada',
