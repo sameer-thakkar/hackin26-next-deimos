@@ -87,7 +87,7 @@ const ThingsToDoSection = ({
 
 		setCategoriesAndSubCategoriesMap(catAndSubCatMap);
 
-		if (!isOnExperiencePage) {
+		if (isOnExperiencePage) {
 			const starredCatAndSubcatList: TStarredCategoriesAndSubCategoriesList =
 				[];
 
@@ -138,6 +138,9 @@ const ThingsToDoSection = ({
 			}),
 		});
 	};
+
+	if (!(showStarredCategories || categoriesAndSubCategoriesInfo.length))
+		return null;
 
 	return (
 		<ThingsToDoSectionWrapper $isOnExperiencePage={isOnExperiencePage}>

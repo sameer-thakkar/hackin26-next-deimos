@@ -1346,7 +1346,6 @@ class ProductPageElements extends ProductPageBase {
 								similarProductIds={similarProductIds}
 							/>
 						</FeedSectionContainer>
-						w
 					</Conditional>
 
 					<Conditional if={showTopAttractions}>

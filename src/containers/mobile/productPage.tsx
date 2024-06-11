@@ -341,13 +341,12 @@ const FeedSectionHeader = styled.div`
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
-	align-items: start;
+	align-items: center;
 
 	.view-all-link-container {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-top: 0.2rem;
 
 		.view-all-link-text {
 			color: ${colors.GREY['44']};
