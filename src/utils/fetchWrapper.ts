@@ -12,9 +12,33 @@ const FETCH_PARAMS = {
 	referrerPolicy: 'no-referrer-when-downgrade',
 };
 
+const TRAILING_SLASH_SOURCES = [
+	'api.headout.com',
+	'api.test-headout.com',
+	'headout.com/api',
+	'test-headout.com/api',
+];
+
+const addTrailingSlash = (url?: string) => {
+	if (url && TRAILING_SLASH_SOURCES.some(domain => url.includes(domain))) {
+		const [path, query] = url.split('?');
+		let finalUrl = path.endsWith('/') ? path : `${path}/`;
+		if (query) finalUrl += `?${query}`;
+
+		return finalUrl;
+	}
+
+	return url;
+};
+
 const fetchWrapper = (source?: string, options = {}) => {
-	// @ts-expect-error TS(2769): No overload matches this call.
-	return fetch(source, Object.assign({}, FETCH_PARAMS, options))
+	const sourceWithTrailingSlash = addTrailingSlash(source);
+
+	return fetch(
+		// @ts-expect-error TS(2769): No overload matches this call.
+		sourceWithTrailingSlash,
+		Object.assign({}, FETCH_PARAMS, options),
+	)
 		.then(async response => {
 			return resolveResponse(response);
 		})
