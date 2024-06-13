@@ -198,7 +198,9 @@ app.prepare().then(() => {
 
 		if (!isAPIRoute && !isBookingFlow) {
 			const isBot = req.headers['x-bot'] === 'true';
-			const isExperiencePage = /-e-\d+/.test(req.path);
+			const isDiscoveryPage = /(-e-|-c-|-ca-|-sc-)\d+|-city-[a-z]+/.test(
+				req.path,
+			);
 
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
 			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
@@ -209,7 +211,7 @@ app.prepare().then(() => {
 				maxAge = TIME.SECONDS_IN_DAY * 4;
 			}
 
-			if (isExperiencePage && !isBot) {
+			if (isDiscoveryPage && !isBot) {
 				maxAge = TIME.SECONDS_IN_HOUR * 3;
 			}
 
