@@ -376,6 +376,9 @@ export const HOME_PAGE = {
 	REVIEWS: 'Reviews',
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
+	PROMO_BANNER: {
+		DISNEYLAND_PARIS: 'Disneyland Promo Banner',
+	},
 };
 
 export const CITY_PAGE = {

@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Conditional from 'Components/common/conditional';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
+import ImagePromoBanner from 'Components/common/imagePromoBanner';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import PageLoader from 'Components/common/pageLoader';
 import StaticBanner from 'Components/common/staticBanner';
@@ -32,6 +33,7 @@ import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
+	DISNEYLAND_PARIS_PROMO,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
@@ -180,6 +182,44 @@ class HomePage extends React.Component<HomePageProps> {
 						/>
 					</div>
 				</TrackScrollIntoView>
+
+				<Conditional if={!lang || lang === 'en'}>
+					<TrackScrollIntoView
+						callback={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+							HOME_PAGE.PROMO_BANNER.DISNEYLAND_PARIS,
+						)}
+					>
+						<div className='image-promo-container'>
+							<ImagePromoBanner
+								onBannerClick={() =>
+									trackEvent({
+										eventName:
+											ANALYTICS_EVENTS.HOME_PAGE
+												.CTA_CLICKED,
+										'CTA Type': 'Banner',
+										Label: 'Book Now',
+										Section:
+											HOME_PAGE.PROMO_BANNER
+												.DISNEYLAND_PARIS,
+									})
+								}
+								tgid={DISNEYLAND_PARIS_PROMO.TGID}
+								lang={lang}
+								imageUrl={
+									DISNEYLAND_PARIS_PROMO.BANNER_IMAGE_URL
+										.MOBILE
+								}
+								imageAlt={
+									DISNEYLAND_PARIS_PROMO.BANNER_ALT_TEXT
+								}
+								height={400}
+								width={327}
+							/>
+						</div>
+					</TrackScrollIntoView>
+				</Conditional>
+
 				<TrackScrollIntoView
 					callback={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

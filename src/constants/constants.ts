@@ -1739,6 +1739,9 @@ export const CASHBACK_LOTTIE_URL = `https://cdn-imgix.headout.com/assets/lottie/
 export const HEARTS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/reviewCountryBannerBackgroundHearts.json';
 
+export const FIREWORKS_LOTTIE_URL =
+	'https://cdn-imgix.headout.com/assets/lottie/fireworksAnimation.json';
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',
@@ -1934,6 +1937,17 @@ export const GRAND_PRIX = {
 		'19877',
 		'6735',
 	],
+};
+
+export const DISNEYLAND_PARIS_PROMO = {
+	TGID: 10209,
+	BANNER_IMAGE_URL: {
+		DESKTOP:
+			'https://cdn-imgix.headout.com/media/images/69f9e92bf31e037e7ada68ffbbc896bf-disney%20dweb.png',
+		MOBILE: 'https://cdn-imgix.headout.com/media/images/7f71d420259869c32f4055a195019013-disney%20mweb.png',
+	},
+	BANNER_ALT_TEXT:
+		'Head out to Disneyland® Paris and become part of a magical world!',
 };
 
 export const MEMBERSHIP = {

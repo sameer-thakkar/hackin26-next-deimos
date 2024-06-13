@@ -14,9 +14,11 @@ import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+import ImagePromoBanner from 'Components/common/imagePromoBanner';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
@@ -24,7 +26,11 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
-import { getExitIntentConfiguration, trackSectionViews } from 'Utils/analytics';
+import {
+	getExitIntentConfiguration,
+	trackEvent,
+	trackSectionViews,
+} from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -36,6 +42,7 @@ import {
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE,
+	DISNEYLAND_PARIS_PROMO,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
@@ -160,6 +167,39 @@ const HomePage = ({
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
 				/>
 			</div>
+
+			<Conditional if={!lang || lang === 'en'}>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.PROMO_BANNER.DISNEYLAND_PARIS,
+					)}
+				>
+					<div className='core-column-container'>
+						<ImagePromoBanner
+							onBannerClick={() =>
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
+									'CTA Type': 'Banner',
+									Label: 'Book Now',
+									Section:
+										HOME_PAGE.PROMO_BANNER.DISNEYLAND_PARIS,
+								})
+							}
+							tgid={DISNEYLAND_PARIS_PROMO.TGID}
+							lang={lang}
+							imageUrl={
+								DISNEYLAND_PARIS_PROMO.BANNER_IMAGE_URL.DESKTOP
+							}
+							imageAlt={DISNEYLAND_PARIS_PROMO.BANNER_ALT_TEXT}
+							height={401}
+							width={1200}
+						/>
+					</div>
+				</TrackScrollIntoView>
+			</Conditional>
+
 			<div className='core-column-container'>
 				<FeedSectionHeader
 					onScrollIntoView={trackSectionViews(
