@@ -6,28 +6,17 @@ import { COLORS } from '@headout/fresh-aer';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
+export const LocationSearchWrapper = styled.div`
+	position: relative;
+`;
+
 export const IconWrapper = styled.span`
 	position: absolute;
-	top: calc(50% - 0.6875rem); // (height of svg
-	left: 0.875rem;
+	top: calc(50% - 0.75rem); // 0.6875rem = 1.375rem / 2 (height of svg
+	left: 0.75rem;
 
 	svg {
 		width: 1.375rem;
-		height: 1.375rem;
-	}
-`;
-
-export const LocationSearchWrapper = styled.div`
-	position: relative;
-
-	&:focus-within {
-		${IconWrapper} svg:not(.location-icon-svg) path {
-			stroke: ${COLORS.BRAND_COLORS.PURPS};
-		}
-
-		${IconWrapper} svg.location-icon-svg path {
-			fill: ${COLORS.BRAND_COLORS.PURPS};
-		}
 	}
 `;
 
@@ -40,14 +29,12 @@ export const TopText = styled.div<{
 		$shouldDim
 			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-
-	font-size: 0.75rem;
-	transition: font-weight 0.1s ease-in;
+	transition: font-weight, 0.1s ease-in;
 	color: ${({ $shouldDim }) =>
 		$shouldDim ? COLORS.GRAY.G3 : COLORS.GRAY.G2};
 
-	left: 2.785rem;
-	top: 0.8125rem;
+	left: 2.6875rem;
+	top: 0.625rem;
 `;
 
 export const StyledInput = styled.input<{
@@ -55,23 +42,22 @@ export const StyledInput = styled.input<{
 }>`
 	border-radius: 0.5rem;
 	border: 1px solid ${COLORS.GRAY.G6};
-	padding: 1.8125rem 0.75rem 0.8125rem 2.75rem;
+	padding: 1.625rem 0.75rem 0.75rem 2.625rem;
 	&:focus {
 		outline: none;
-		border: 1px solid ${COLORS.BRAND_COLORS.PURPS};
+		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};
 		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
 	}
 
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	line-height: 1.25rem;
+	font-family: ${fonts.HALYARD.TEXT};
 	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1rem; /* 106.667% */
 
-	height: 3.875rem;
+	height: 3.625rem;
 
 	::placeholder {
-		font-size: 0.9375rem;
-
-		color: ${COLORS.GRAY.G3};
+		color: ${COLORS.GRAY.G4};
 		font-weight: 300;
 	}
 
@@ -85,7 +71,7 @@ export const StyledInput = styled.input<{
 
 export const DropdownContainer = styled.div`
 	position: absolute;
-	top: calc(100% + 0.75rem);
+	top: calc(100% + 0.5rem);
 	background: white;
 	border-radius: 8px;
 	border: 1px solid ${COLORS.GRAY.G6};
@@ -98,8 +84,8 @@ export const DropdownContainer = styled.div`
 	overflow-y: auto;
 	overflow-x: hidden;
 
-	box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1),
-		0px 0px 1px 0px rgba(0, 0, 0, 0.1);
+	box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
+		0px -1px 2px 0px rgba(0, 0, 0, 0.08);
 
 	.scroll-container {
 		overflow-y: auto;
@@ -110,14 +96,12 @@ export const DropdownContainer = styled.div`
 	}
 
 	::-webkit-scrollbar {
-		width: 8px;
+		width: 0.375rem;
 	}
 
 	::-webkit-scrollbar-thumb {
-		background-color: rgb(196, 196, 196);
-		border-radius: 2px;
-		box-shadow: ${COLORS.GRAY.G7} 2.5px 0px 0px inset,
-			${COLORS.GRAY.G7} -1.5px 0px 0px inset;
+		background-color: ${COLORS.GRAY.G5};
+		border-radius: 0.25rem;
 	}
 
 	.core-loading-dots {
@@ -135,6 +119,7 @@ export const DropdownContainer = styled.div`
 
 export const Option = styled.div`
 	display: flex;
+	align-items: center;
 	padding: 0.75rem 1rem;
 	cursor: pointer;
 	gap: 0.5rem;
@@ -145,23 +130,19 @@ export const Option = styled.div`
 
 	svg {
 		flex-shrink: 0;
-		width: 1.375rem;
-		height: 1.375rem;
-		margin-top: 4px;
 	}
 `;
 
 export const OptionTextWrapper = styled.div`
+	margin-left: 0.5rem;
+
 	.option-title {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		font-size: 0.875rem;
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
 		margin-bottom: 0.125rem;
 	}
 
 	.option-subtitle {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		font-size: 0.875rem;
-
-		color: ${COLORS.GRAY.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+		color: ${COLORS.GRAY.G4A};
 	}
 `;

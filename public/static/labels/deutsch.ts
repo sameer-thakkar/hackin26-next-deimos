@@ -2181,35 +2181,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Es ist nur ein Flughafen verfügbar',
 	},
 
-	PRIVATE_AIRPORT_TRANSFER: {
-		SEARCH: 'Suchen',
-		SELECT_PICKUP: 'Abholort auswählen',
-		SELECT_DROPOFF: 'Zielort auswählen',
-		ENTER_DESTINATION: 'Zielort angeben',
-		PICKUP_DATE: 'Abholdatum',
-		SELECT_DATE: 'Datum wählen',
-		PICKUP_TIME: 'Abholzeit',
-		SELECT_TIME: 'Zeit wählen',
-		GUESTS: 'Gäste',
-		GUEST: 'Gast',
-
-		ADD_GUESTS: 'Anzahl Gäste',
-		ADULT_CHILD: 'Erwachsene/Kinder',
-
-		SHOWING_TRANSFERS_FOR: 'Transfers für',
-		BEST_VALUE: 'Bestes Angebot',
-
-		ALL_TRANSFERS_INCLUDE: 'Alle Transfers umfassen',
-		AIRCON_VEHICLES: 'Klimatisierte Fahrzeuge',
-		FREE_HOUR_WAITING: 'Kostenlose Wartezeit von 1 Stunde',
-		ENG_SPEAKING_DRIVER: 'Englischsprechende Fahrer',
-		HOW_THIS_WORKS: 'So funktioniert’s',
-		BOOK_ONLINE: 'Online buchen',
-		RECIEVE_CONFIRMATION: 'Bestätigung und Fahrerinfos erhalten',
-		MEET_DRIVER: 'Den Fahrer treffen',
-		ENJOY_RIDE: 'Die Fahrt genießen',
-	},
-
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Credits in Ihrer Headout Wallet',
 		CREDITS_SECURE_WITH_EMAIL:

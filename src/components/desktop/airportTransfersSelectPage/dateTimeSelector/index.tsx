@@ -5,7 +5,6 @@ import dayjs, { Dayjs } from 'dayjs';
 import { Dispatch } from 'redux';
 import styled from 'styled-components';
 
-import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
@@ -136,10 +135,9 @@ export const DateTimeSelector = ({
 					});
 				}}
 				icon={<CalendarIcon />}
-				title={strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_DATE}
-				placeholderTitle={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE}
-				value={pickupDate ? dayjs(pickupDate).format('DD/MM/YYYY') : ''}
-				isFocused={isCalendarOpen}
+				title='Pickup Date'
+				placeholderTitle='Select'
+				value={pickupDate ? getOrdinatedDate(pickupDate, false) : ''}
 			/>
 
 			<Conditional if={isCalendarOpen}>
@@ -162,8 +160,8 @@ export const DateTimeSelector = ({
 						'Field Name': 'Pickup time',
 					});
 				}}
-				title={strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME}
-				placeholderTitle={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME}
+				title='Pickup Time'
+				placeholderTitle='Select'
 				value={
 					pickupTime
 						? dayjs(pickupTime, TIME_FORMAT).format(
@@ -171,7 +169,6 @@ export const DateTimeSelector = ({
 						  )
 						: ''
 				}
-				isFocused={isTimePickerOpen}
 			/>
 
 			{isTimePickerOpen ? (

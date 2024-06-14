@@ -52,7 +52,6 @@ export const StyledProductCardContainer = styled.div`
 		}
 
 		.popup-header {
-			margin-bottom: 0;
 			padding-bottom: 0.5rem;
 		}
 
@@ -217,11 +216,11 @@ export const StyledFeatures = styled.div`
 		align-items: center;
 
 		svg:not(.snowflake) path {
-			stroke: ${COLORS.GRAY.G3};
+			stroke: ${COLORS.GRAY.G4A};
 		}
 
 		.snowflake path {
-			fill: ${COLORS.GRAY.G3};
+			fill: ${COLORS.GRAY.G4A};
 		}
 
 		span {

@@ -125,7 +125,9 @@ export function LocationSearch({
 		<LocationSearchWrapper ref={ref} className='field'>
 			<IconWrapper>{fieldIcon}</IconWrapper>
 
-			<TopText $shouldDim={!!query.trim() || !!inputValue}>
+			<TopText
+				$shouldDim={!!query.trim() || showDropdown || !!inputValue}
+			>
 				{topText}
 			</TopText>
 

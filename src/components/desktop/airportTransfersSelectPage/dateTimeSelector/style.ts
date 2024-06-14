@@ -1,48 +1,35 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
 
-export const DateTimeSelectorContainer = styled.div<{
+import { FieldsWrapper } from '../field/style';
+
+export const DateTimeSelectorContainer = styled(FieldsWrapper)<{
 	$isFocused: boolean;
 }>`
-	display: flex;
-	align-items: center;
-
-	border: 1px solid ${COLORS.GRAY.G6};
-
-	border-radius: 8px;
-	background: ${COLORS.BRAND_COLORS.WHITE};
-
-	:focus-within {
-		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};
-		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
-	}
 	position: relative;
 	padding: 0;
 
+	gap: 0 !important;
+
+	height: 3.625rem;
+
+	width: 18.4375rem;
 	@media (max-width: 1300px) {
 		width: 100%;
 	}
 
 	${({ $isFocused }) =>
 		$isFocused &&
-		css`
-			border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1} !important;
+		`
+		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1} !important;
 
-			box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
-		`};
+		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);`};
 
 	.field {
-		flex: 1;
-		padding: 0.875rem 0.75rem 0.875rem 0.875rem;
-
-		&:first-child {
-			padding-right: 0.625rem;
+		:first-of-type {
+			flex-grow: 1;
 		}
-
-		&:not(:first-child) {
-			padding-left: 0.75rem;
-		}
-		height: 100%;
+		padding: 0.75rem;
 	}
 `;

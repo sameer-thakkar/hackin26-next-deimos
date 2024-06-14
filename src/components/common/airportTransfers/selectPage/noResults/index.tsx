@@ -1,23 +1,16 @@
-import { ReactNode, useEffect } from 'react';
+import { useEffect } from 'react';
 import styled from 'styled-components';
 
-import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+
+import { NoResultsSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 
 import { trackEvent } from 'Utils/analytics';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const NoResults = ({
-	image,
-	title,
-	description,
-}: {
-	image: ReactNode;
-	title: string;
-	description: string;
-}) => {
+export const NoResults = ({ showIllustration = true }) => {
 	useEffect(() => {
 		trackEvent({
 			eventName: 'Error Viewed',
@@ -27,12 +20,14 @@ export const NoResults = ({
 
 	return (
 		<EmptyStateContainer>
-			{image}
+			{showIllustration && <NoResultsSVG />}
 
 			<EmptyStateText>
-				<p className='title'>{title}</p>
+				<p className='title'>No results found</p>
 
-				<div className='description'>{description}</div>
+				<div className='description'>
+					We couldn’t find any results for your search
+				</div>
 			</EmptyStateText>
 		</EmptyStateContainer>
 	);
@@ -45,37 +40,31 @@ const EmptyStateContainer = styled.div`
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 2rem;
+	gap: 1.5rem;
 
 	margin-top: 6.25rem;
 
 	@media (max-width: 768px) {
 		margin-top: 0;
-		gap: 0.5rem;
 	}
 `;
 
 const EmptyStateText = styled.div`
 	text-align: center;
 
+	max-width: 17.5rem;
+
 	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		color: ${COLORS.GRAY.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
 
 	.description {
-		margin-top: 0.25rem;
+		margin-top: 0.5rem;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
-		color: ${COLORS.GRAY.G3};
-	}
+		color: ${COLORS.GRAY.G4};
 
-	@media (max-width: 768px) {
-		.title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
-		}
-		.description {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			margin-top: 2px;
+		@media (max-width: 768px) {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 		}
 	}
 `;

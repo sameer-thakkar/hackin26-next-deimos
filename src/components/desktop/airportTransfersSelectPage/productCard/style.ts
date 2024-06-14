@@ -9,7 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledProductCardContainer = styled.section`
 	display: flex;
-	border-radius: 12px;
+	border-radius: 0.5rem;
 
 	border: 1px solid ${COLORS.GRAY.G6};
 

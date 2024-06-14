@@ -1,9 +1,8 @@
-import { strings } from '@headout/aqua';
-
 import {
 	LocationPickerContainer,
 	SwapButton,
 } from 'Components/common/airportTransfers/selectPage/styles';
+import LoadingDots from 'Components/common/loadingDots';
 
 import {
 	AirplaneFilledGray,
@@ -48,14 +47,10 @@ export const LocationPicker = ({
 				dropdownListIcon={<AirplaneFilledGray />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
-						? strings.SHARED_AIRPORT_TRANSFER.FROM
-						: strings.SHARED_AIRPORT_TRANSFER.TO
+						? 'Where from?'
+						: 'Where to?'
 				}
-				placeholder={
-					selectedTab === 'AIRPORT_PICKUP'
-						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP
-						: strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF
-				}
+				placeholder='Search Airports'
 				onChange={onChange}
 			/>
 
@@ -68,17 +63,17 @@ export const LocationPicker = ({
 			</SwapButton>
 
 			<LocationSearch
-				fieldIcon={<LocationIcon className='location-icon-svg' />}
+				fieldIcon={<LocationIcon />}
 				dropdownListIcon={<LocationFilledGray />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
-						? strings.SHARED_AIRPORT_TRANSFER.TO
-						: strings.SHARED_AIRPORT_TRANSFER.FROM
+						? 'Where to?'
+						: 'Where from?'
 				}
 				placeholder={
 					selectedTab === 'AIRPORT_PICKUP'
-						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF
-						: strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP
+						? 'Search Destinations'
+						: 'Search Pick-ups'
 				}
 				onChange={onChange}
 			/>

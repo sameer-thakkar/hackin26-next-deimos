@@ -1,26 +1,10 @@
-import styled, { css, keyframes } from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
-import { TopText } from 'Components/desktop/airportTransfersSelectPage/locationPicker/style';
-
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const secondFieldDesktopStyles = css`
-	@media (min-width: 769px) {
-		& > ${TopText} {
-			left: 3.16rem;
-		}
-		input {
-			padding-left: 3.125rem;
-		}
-		span {
-			left: 1.25rem;
-		}
-	}
-`;
 
 export const LocationPickerContainer = styled.div<{
 	$reverse: boolean;
@@ -34,19 +18,15 @@ export const LocationPickerContainer = styled.div<{
 
 	grid-column-gap: 0.5rem;
 
-	& > .field:last-child {
+	> .field:last-child {
 		order: ${({ $reverse }) => ($reverse ? 1 : 2)};
-
-		${({ $reverse }) => !$reverse && secondFieldDesktopStyles};
 	}
 
-	& > .field:first-child {
+	> .field:first-child {
 		order: ${({ $reverse }) => ($reverse ? 2 : 1)};
-
-		${({ $reverse }) => $reverse && secondFieldDesktopStyles};
 	}
 
-	width: clamp(100%, 36.25rem, 100%);
+	width: 31.875rem;
 
 	@media (max-width: 768px) {
 		width: auto;
@@ -61,10 +41,6 @@ export const LocationPickerContainer = styled.div<{
 
 		> div:first-child {
 			margin-left: 0;
-		}
-
-		button:active {
-			filter: brightness(1) !important;
 		}
 	}
 `;
@@ -90,32 +66,19 @@ export const SwapButton = styled.button`
 		transform: rotate(270deg);
 	}
 
-	border-radius: 2rem;
-
-	@media (hover: hover) {
-		&:hover {
-			box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
-		}
-	}
-
 	:hover circle {
-		fill: white;
+		fill: ${COLORS.GRAY.G8};
+		stroke: ${COLORS.GRAY.G6};
 	}
 
 	@media (max-width: 768px) {
 		right: 0.625rem;
 		left: initial;
 		transform: rotate(0deg);
-		top: calc(50% - 1.2rem);
-
-		&:active {
-			outline: none !important;
-			box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
-		}
 
 		svg {
-			width: 2.25rem;
-			height: 2.25rem;
+			width: 2.375rem;
+			height: 2.375rem;
 		}
 
 		&.reverse {
@@ -162,14 +125,12 @@ export const MoreDetailsButton = styled.button`
 
 export const InputsWrapper = styled.div`
 	display: grid;
-	grid-template-columns: 1.66fr minmax(19rem, 1fr) 11rem 7.625rem;
-	grid-template-rows: 3.875rem;
+	grid-template-columns: 1fr max-content max-content max-content;
 	column-gap: 0.75rem;
 	grid-auto-flow: column;
-	min-width: max-content;
 
 	background-color: white;
-	padding: 1.25rem;
+	padding: 1.5rem;
 	width: 100%;
 	border-radius: 0.75rem;
 	border: 1px solid ${COLORS.GRAY.G6};
@@ -187,6 +148,7 @@ export const InputsWrapper = styled.div`
 		border-radius: 0.5rem;
 
 		max-width: 100%;
+		width: 7.125rem;
 
 		svg {
 			width: 1.875rem;
@@ -197,9 +159,6 @@ export const InputsWrapper = styled.div`
 	z-index: 1;
 
 	@media (max-width: 768px) {
-		z-index: unset;
-		min-width: unset;
-		grid-template-rows: 1fr;
 		.search-button {
 			width: 100%;
 
@@ -216,16 +175,12 @@ export const InputsWrapper = styled.div`
 		}
 
 		padding: 1rem;
-
-		.popup-header {
-			margin-bottom: 0;
-		}
 	}
 `;
 
 export const BestValueBooster = styled.div`
 	position: absolute;
-	top: 0.75rem;
+	top: 1.125rem;
 	left: -0.75rem;
 	z-index: 1;
 	background-color: ${COLORS.BUTTON.OKAY_GREEN};

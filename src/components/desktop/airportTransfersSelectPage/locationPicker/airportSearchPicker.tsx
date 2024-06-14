@@ -113,7 +113,9 @@ export function AirportSearchPicker({
 		<LocationSearchWrapper ref={locationDropdownRef} className='field'>
 			<IconWrapper>{fieldIcon}</IconWrapper>
 
-			<TopText $shouldDim={!!inputValue}>{topText}</TopText>
+			<TopText $shouldDim={!!inputValue || showDropdown}>
+				{topText}
+			</TopText>
 
 			<StyledInput
 				aria-autocomplete='list'

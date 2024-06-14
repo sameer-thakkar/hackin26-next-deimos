@@ -3,15 +3,12 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
-import { strings } from '@headout/aqua';
-
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
 import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
 import { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
 
-import { NoResultsCarSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 import {
 	AirplaneFilledGray,
 	AirplaneOutlineIcon,
@@ -186,37 +183,19 @@ export const LocationPickerMobile = ({
 		dispatch(setCurrentFormStep(null));
 	}
 
-	const topLabelConfig = {
-		AIRPORT_PICKUP: {
-			firstInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.FROM,
-			secondInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.TO,
-		},
-		AIRPORT_DROPOFF: {
-			firstInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.TO,
-			secondInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.FROM,
-		},
-	};
-
 	const placeholderConfig = {
 		AIRPORT_PICKUP: {
-			firstInputPlaceholder:
-				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP,
-			secondInputPlaceholder:
-				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF,
+			firstInputPlaceholder: 'Pick-up location',
+			secondInputPlaceholder: 'Dropoff location',
 		},
 		AIRPORT_DROPOFF: {
-			firstInputPlaceholder:
-				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF,
-			secondInputPlaceholder:
-				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP,
+			firstInputPlaceholder: 'Dropoff location',
+			secondInputPlaceholder: 'Pick-up location',
 		},
 	};
 
 	const { firstInputPlaceholder, secondInputPlaceholder } =
 		placeholderConfig[selectedTab];
-
-	const { firstInputTopLabel, secondInputTopLabel } =
-		topLabelConfig[selectedTab];
 
 	return (
 		<StyledLocationPickerContainer
@@ -224,11 +203,7 @@ export const LocationPickerMobile = ({
 		>
 			<Field
 				icon={<AirplaneOutlineIcon />}
-				placeholder={
-					airportData.airportName
-						? firstInputTopLabel
-						: firstInputPlaceholder
-				}
+				placeholder={firstInputPlaceholder}
 				value={airportData.airportName}
 				onClick={handleAirportFieldClick}
 				readOnly
@@ -283,12 +258,8 @@ export const LocationPickerMobile = ({
 
 			<Field
 				readOnly
-				icon={<LocationIcon className='location-icon-svg' />}
-				placeholder={
-					locationData.addressText
-						? secondInputTopLabel
-						: secondInputPlaceholder
-				}
+				icon={<LocationIcon />}
+				placeholder={secondInputPlaceholder}
 				value={locationData?.addressText}
 				onClick={handleLocationFieldClick}
 			/>
@@ -395,15 +366,7 @@ const SearchAndSelectLocation = (
 				onQueryChange={setQuery}
 				onOptionSelect={handleOptionSelect}
 				{...props}
-				noResults={
-					hasNoResults ? (
-						<NoResults
-							title='No results found'
-							description='We could not find results for your search.'
-							image={<NoResultsCarSVG />}
-						/>
-					) : null
-				}
+				noResults={hasNoResults ? <NoResults /> : null}
 				loading={isLoading ? <LoadingDots /> : null}
 			/>
 		</>

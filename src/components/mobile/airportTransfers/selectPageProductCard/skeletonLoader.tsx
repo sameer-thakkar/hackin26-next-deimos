@@ -88,11 +88,13 @@ export const ProductCardSkeletonLoaderMobile = () => {
 			<ContentDiv>
 				<TextBlock>
 					<Line width='8.1rem' />
-					<Line width='300px' />
+					<Line width='30.3rem' />
+					<Line width='25.8rem' />
 				</TextBlock>
 
 				<Line width='15.6rem' />
 				<Line width='8.1rem' />
+				<Line width='29.5rem' />
 
 				<Footer>
 					<Separator>

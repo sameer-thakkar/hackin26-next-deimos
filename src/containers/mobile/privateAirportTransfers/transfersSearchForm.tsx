@@ -1,11 +1,10 @@
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
-import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
+import Button from 'Components/common/button';
 import { DateTimeSelectorMobile } from 'Components/mobile/airportTransfers/dateTimeSelector';
 import { LocationPickerMobile } from 'Components/mobile/airportTransfers/locationPicker';
 import { PaxSelectorMobile } from 'Components/mobile/airportTransfers/paxSelector';
@@ -23,7 +22,7 @@ export function TransfersSearchForm({
 	onSearch,
 }: {
 	onSearch: () => void;
-	setShowResultsScreen: (show: boolean, push?: boolean) => void;
+	setShowResultsScreen: (show: boolean) => void;
 }) {
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
@@ -41,7 +40,7 @@ export function TransfersSearchForm({
 
 	const handleSearchClick = () => {
 		onSearch();
-		setShowResultsScreen(true, true);
+		setShowResultsScreen(true);
 
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
@@ -63,25 +62,26 @@ export function TransfersSearchForm({
 					setSelectedTab={setSelectedTab}
 				/>
 
-				<DateTimeSelectorMobile />
 				<PaxSelectorMobile />
 
+				<DateTimeSelectorMobile />
+
 				<Button
-					color='purps'
-					variant='primary'
-					className='search-button'
+					primary
+					styleClassName='search-button'
+					disabledClassName='disabled-button'
 					disabled={isSearchDisabled}
-					onClick={handleSearchClick}
-					size='medium'
-					text={strings.PRIVATE_AIRPORT_TRANSFER.SEARCH}
-				/>
+					onClick={isSearchDisabled ? undefined : handleSearchClick}
+				>
+					Search
+				</Button>
 			</InputsWrapper>
 		</PageContainer>
 	);
 }
 
 const PageContainer = styled.div`
-	height: calc(100svh - 56px); // 56px is the height of the header
+	height: 100svh;
 	padding: 1.5rem;
 	background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
 
@@ -94,17 +94,13 @@ const PageContainer = styled.div`
 
 		// slideUpPopup.tsx
 		.slideup-popup-content-wrapper {
-			padding-bottom: 0.5rem;
+			padding-bottom: 1.25rem;
 		}
 
 		.slideup-popup-slide-body {
 			height: calc(100% - 4.5rem);
 			position: relative;
 			overflow: hidden !important;
-
-			.field {
-				margin-top: 1.25rem;
-			}
 		}
 	}
 

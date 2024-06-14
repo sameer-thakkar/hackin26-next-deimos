@@ -2218,35 +2218,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
 	},
 
-	PRIVATE_AIRPORT_TRANSFER: {
-		SEARCH: 'Buscar',
-		SELECT_PICKUP: 'Seleccionar lugar de recogida',
-		SELECT_DROPOFF: 'Seleccionar destino',
-		ENTER_DESTINATION: 'Introduce tu destino',
-		PICKUP_DATE: 'Fecha de recogida',
-		SELECT_DATE: 'Elegir fecha',
-		PICKUP_TIME: 'Hora de recogida',
-		SELECT_TIME: 'Elegir hora',
-		GUESTS: 'Invitado',
-		GUEST: 'Invitados',
-		ADD_GUESTS: 'Añade los pasajeros',
-		ADULT_CHILD: 'Adulto(s)/Niño(s)',
-
-		SHOWING_TRANSFERS_FOR: 'Mostrando traslados para',
-		BEST_VALUE: 'Mejor precio',
-
-		ALL_TRANSFERS_INCLUDE: 'Todos nuestros traslados incluyen',
-		AIRCON_VEHICLES: 'Vehículos climatizados',
-		FREE_HOUR_WAITING: '1 hora de espera gratis',
-		ENG_SPEAKING_DRIVER: 'Conductores de habla inglesa',
-		HOW_THIS_WORKS: 'Cómo funciona',
-		BOOK_ONLINE: 'Reserva en línea',
-		RECIEVE_CONFIRMATION:
-			'Recibe la confirmación y los datos del conductor',
-		MEET_DRIVER: 'Reúnete con el conductor',
-		ENJOY_RIDE: 'Disfruta del viaje',
-	},
-
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS:
 			'Consulta tus créditos en tu monedero digital de Headout',

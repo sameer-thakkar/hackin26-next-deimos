@@ -204,7 +204,7 @@ export const pushStateToQuery = (query: Record<string, any>) => {
 		]),
 	);
 
-	Router.replace(
+	Router.push(
 		{
 			pathname: Router.pathname,
 			query: {

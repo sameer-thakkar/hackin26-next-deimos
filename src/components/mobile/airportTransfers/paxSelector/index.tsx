@@ -2,9 +2,6 @@ import { Dispatch, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { strings } from '@headout/aqua';
-
 import Conditional from 'Components/common/conditional';
 import { PaxItem } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -27,15 +24,13 @@ import {
 
 import {
 	AIRPORT_TRANSFERS_MAX_PAX,
-	MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS,
+	MWEB_BOTTOM_SHEET_HEIGHT_PERCENT,
 } from 'Constants/airportTransfers';
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { BottomSheetNavigation } from '../bottomSheetNavigation';
 import { Field } from '../field';
@@ -80,17 +75,13 @@ export const PaxSelectorMobile = () => {
 		});
 	};
 
-	const fieldText = `${paxAndLuggage.PASSENGERS} ${
-		paxAndLuggage.PASSENGERS > 1
-			? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
-			: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
-	}`;
+	const fieldText = `${paxAndLuggage.PASSENGERS} Adult, ${paxAndLuggage.LUGGAGE} Luggage`;
 
 	return (
 		<PAXItemsWrapper>
 			<Field
 				icon={<PAXIcon />}
-				placeholder={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
+				placeholder='Passengers'
 				onClick={handleFieldClick}
 				readOnly
 				value={fieldText}
@@ -109,7 +100,7 @@ export const PaxSelectorMobile = () => {
 
 const PAXItemsWrapper = styled.div`
 	.slideup-popup-slide-body {
-		padding-top: 1.25rem !important;
+		padding-top: 0.5rem !important;
 	}
 `;
 
@@ -123,6 +114,7 @@ const PAXAndLuggageSelectBottomSheet = ({
 	setIsPaxSelectOpen: (show: boolean) => void;
 }) => {
 	const [adultPax, setAdultPax] = useState(paxAndLuggage.PASSENGERS);
+	const [luggage, setLuggage] = useState(paxAndLuggage.LUGGAGE);
 
 	const handleNextClick = () => {
 		setIsPaxSelectOpen(false);
@@ -155,19 +147,24 @@ const PAXAndLuggageSelectBottomSheet = ({
 				type: 'SET_PAX_AND_LUGGAGE',
 				payload: {
 					PASSENGERS: adultPax,
+					LUGGAGE: luggage,
 				},
 			});
 
 			pushStateToQuery({
 				paxAndLuggage: {
 					PASSENGERS: adultPax,
+					LUGGAGE: luggage,
 				},
 			});
 		};
-	}, [adultPax, dispatch]);
+	}, [adultPax, dispatch, luggage]);
 
 	const handlePassengerChange = (value: number) => {
 		setAdultPax(value);
+		if (adultPax === luggage) {
+			setLuggage(value);
+		}
 
 		// Because componentDidMount of NumberPicker calls onChange and will trigger onChange on opening of the dropdown
 		if (value === paxAndLuggage.PASSENGERS) {
@@ -187,19 +184,29 @@ const PAXAndLuggageSelectBottomSheet = ({
 		<SlideUpPopup
 			showCloseButton
 			onClose={() => setIsPaxSelectOpen(false)}
-			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS}
-			heading={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
+			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+			heading='Passengers'
 		>
 			<PaxItem
 				value={adultPax}
 				setValue={handlePassengerChange}
-				label={strings.PRIVATE_AIRPORT_TRANSFER.ADULT_CHILD}
+				label='Adult/Child'
 				description=''
 				min={1}
 				max={AIRPORT_TRANSFERS_MAX_PAX}
 			/>
+
+			<PaxItem
+				value={luggage}
+				setValue={setLuggage}
+				label='Luggage'
+				description=''
+				min={0}
+				max={AIRPORT_TRANSFERS_MAX_PAX}
+			/>
+
 			<BottomSheetNavigation
-				currentStepNumber={4}
+				currentStepNumber={2}
 				handleBackClick={handleBackClick}
 				handleNextClick={handleNextClick}
 				isNextDisabled={isNextDisabled}

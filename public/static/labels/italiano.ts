@@ -2183,36 +2183,6 @@ export const IT = {
 		ONLY_ONE_AIRPORT_AVAILABLE: 'È disponibile un solo aeroporto',
 	},
 
-	PRIVATE_AIRPORT_TRANSFER: {
-		SEARCH: 'Cerca',
-		SELECT_PICKUP: 'Partenza',
-
-		SELECT_DROPOFF: 'Arrivo',
-		ENTER_DESTINATION: 'Inserisci la destinazione',
-		PICKUP_DATE: 'Data prelievo',
-		SELECT_DATE: 'Scegli data',
-		PICKUP_TIME: 'Ora prelievo',
-		SELECT_TIME: 'Scegli ora',
-		GUESTS: 'Ospiti',
-		GUEST: 'Ospite',
-
-		ADD_GUESTS: 'Più ospiti',
-		ADULT_CHILD: 'Adulti/Bambini',
-
-		SHOWING_TRANSFERS_FOR: 'Mostra trasferimenti per',
-		BEST_VALUE: 'Maggiore convenienza',
-
-		ALL_TRANSFERS_INCLUDE: 'Tutti i nostri trasferimenti includono',
-		AIRCON_VEHICLES: 'Veicoli con aria condizionata',
-		FREE_HOUR_WAITING: 'Tempo di attesa gratuito di 1 ora',
-		ENG_SPEAKING_DRIVER: 'Autisti che parlano inglese',
-		HOW_THIS_WORKS: 'Come funziona',
-		BOOK_ONLINE: 'Prenota online',
-		RECIEVE_CONFIRMATION: "Ricevi la conferma e i dettagli dell'autista",
-		MEET_DRIVER: 'Incontra il tuo autista',
-		ENJOY_RIDE: 'Goditi il viaggio',
-	},
-
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Accedi ai tuoi crediti con il wallet Headout',
 		CREDITS_SECURE_WITH_EMAIL:

@@ -2230,36 +2230,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SELECT_YOUR_TICKET: 'Select your ticket',
 	},
 
-	PRIVATE_AIRPORT_TRANSFER: {
-		SEARCH: 'Search',
-		SELECT_PICKUP: 'Select pick-up',
-		FROM: 'From',
-		TO: 'To',
-		SELECT_DROPOFF: 'Select drop-off',
-		ENTER_DESTINATION: 'Enter your destination',
-		PICKUP_DATE: 'Pick-up date',
-		SELECT_DATE: 'Select date',
-		PICKUP_TIME: 'Pick-up time',
-		SELECT_TIME: 'Select time',
-		GUEST: 'Guest',
-		GUESTS: 'Guests',
-		ADD_GUESTS: 'Add guests',
-		ADULT_CHILD: 'Adult/Child',
-
-		SHOWING_TRANSFERS_FOR: 'Showing transfers for',
-		BEST_VALUE: 'Best value',
-
-		ALL_TRANSFERS_INCLUDE: 'All our transfers include',
-		AIRCON_VEHICLES: 'Air-conditioned vehicles',
-		FREE_HOUR_WAITING: 'Free 1-hour waiting time',
-		ENG_SPEAKING_DRIVER: 'English speaking drivers',
-		HOW_THIS_WORKS: 'How this works',
-		BOOK_ONLINE: 'Book online',
-		RECIEVE_CONFIRMATION: 'Receive confirmation and driver details',
-		MEET_DRIVER: 'Meet your driver',
-		ENJOY_RIDE: 'Enjoy your ride',
-	},
-
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Access your credits with Headout wallet',
 		CREDITS_SECURE_WITH_EMAIL:
