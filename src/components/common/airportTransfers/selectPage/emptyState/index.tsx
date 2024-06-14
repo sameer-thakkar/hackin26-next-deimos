@@ -9,8 +9,8 @@ export const EmptySearchState = () => {
 		<EmptyStateContainer>
 			<Image
 				src={emptySearchBackgroundIllustration}
-				layout='fill'
 				alt='background illustration'
+				layout='fill'
 			/>
 		</EmptyStateContainer>
 	);
@@ -18,19 +18,24 @@ export const EmptySearchState = () => {
 
 const EmptyStateContainer = styled.div`
 	display: flex;
-	margin: auto;
+	margin-top: auto;
 	flex-direction: column;
 	align-items: center;
 
-	height: 100%;
 	width: 100%;
+	height: 30.375rem;
 
 	img {
-		height: 100%;
 		width: 100%;
-		object-fit: cover;
-		object-position: left center;
+		height: auto;
 		position: absolute;
+		bottom: 0;
+	}
+
+	@media (min-width: 1440px) {
+		img {
+			object-fit: cover;
+		}
 	}
 
 	@media (max-width: 768px) {

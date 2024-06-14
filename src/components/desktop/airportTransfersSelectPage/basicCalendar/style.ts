@@ -24,7 +24,7 @@ export const BaseCalendarContainer = styled(DropdownContainer)`
 
 export const HeaderContainer = styled.div`
 	background-color: ${COLORS.GRAY.G8};
-	padding: 1.5rem 1rem 0.75rem 1rem;
+	padding: 1.25rem 0.75rem 0.75rem 0.75rem;
 	border-radius: 0.75rem 0.75rem 0 0;
 
 	text-align: center;
@@ -43,7 +43,7 @@ export const MonthSwitcher = styled.div`
 
 export const MonthTitle = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	color: ${COLORS.GRAY.G3};
+	color: ${COLORS.GRAY.G2};
 
 	margin: 0 auto;
 `;

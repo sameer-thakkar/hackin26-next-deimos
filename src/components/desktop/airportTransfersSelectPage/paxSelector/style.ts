@@ -10,8 +10,8 @@ import { DropdownContainer } from '../locationPicker/style';
 export const PaxSelectorContainer = styled.div<{
 	$isFocused: boolean;
 }>`
-	height: 3.625rem;
-	width: 12.8125rem;
+	/* height: 6.2rem; */
+	height: 100%;
 
 	display: flex;
 	align-items: center;
@@ -32,7 +32,8 @@ export const PaxSelectorContainer = styled.div<{
 
 	.field {
 		flex-grow: 1;
-		padding: 0.6875rem 0.75rem;
+		padding: 0.875rem 0.75rem 0.875rem 0.875rem;
+		height: 100%;
 	}
 
 	svg {

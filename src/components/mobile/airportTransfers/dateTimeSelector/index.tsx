@@ -5,6 +5,8 @@ import dayjs, { Dayjs } from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import styled from 'styled-components';
 
+import { strings } from '@headout/aqua';
+
 import Conditional from 'Components/common/conditional';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -27,7 +29,7 @@ import { setBookingDate, setBookingTime } from 'Actions/booking';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
-	MWEB_BOTTOM_SHEET_HEIGHT_PERCENT,
+	MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS,
 	TIME_FORMAT,
 	TIME_FORMAT_DISPLAY,
 } from 'Constants/airportTransfers';
@@ -130,7 +132,7 @@ export const DateTimeSelectorMobile = () => {
 			dispatch(searchFormNextStep());
 			return;
 		}
-		// Last step, just close the popup
+
 		handleTimeSelectClose();
 	};
 
@@ -171,17 +173,21 @@ export const DateTimeSelectorMobile = () => {
 		<DateTimeContainer>
 			<Field
 				icon={<CalendarIcon />}
-				placeholder='Pickup Date'
+				placeholder={
+					!pickupDate
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE
+						: strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_DATE
+				}
 				onClick={() => handleFieldClick('date')}
-				value={pickupDate ? getMobileOrdinatedDate(pickupDate) : ''}
+				value={pickupDate ? dayjs(pickupDate).format('DD/MM/YYYY') : ''}
 				readOnly
 			/>
 
 			<Conditional if={isDateSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+					popupHeight={'80svh'}
 					onClose={() => dispatch(setCurrentFormStep(null))}
-					heading='Pickup Date'
+					heading={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE}
 					showCloseButton
 				>
 					<BasicCalendarMobile
@@ -190,7 +196,7 @@ export const DateTimeSelectorMobile = () => {
 					/>
 
 					<BottomSheetNavigation
-						currentStepNumber={3}
+						currentStepNumber={2}
 						handleBackClick={handleBackClick}
 						handleNextClick={handleNextClick}
 						isNextDisabled={!pickupDate}
@@ -200,7 +206,11 @@ export const DateTimeSelectorMobile = () => {
 
 			<Field
 				icon={<ClockIcon />}
-				placeholder='Pickup Time'
+				placeholder={
+					!pickupTime
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME
+						: strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME
+				}
 				onClick={() => handleFieldClick('time')}
 				readOnly
 				value={displayTime}
@@ -208,9 +218,9 @@ export const DateTimeSelectorMobile = () => {
 
 			<Conditional if={isTimeSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS}
 					onClose={handleTimeSelectClose}
-					heading='Pickup Time'
+					heading={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME}
 					showCloseButton
 				>
 					<ScrollableTimePicker
@@ -219,7 +229,7 @@ export const DateTimeSelectorMobile = () => {
 					/>
 
 					<BottomSheetNavigation
-						currentStepNumber={4}
+						currentStepNumber={3}
 						handleBackClick={handleBackClick}
 						handleNextClick={handleNextClick}
 						isNextDisabled={false}

@@ -1,6 +1,8 @@
 import React, { Dispatch, forwardRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { strings } from '@headout/aqua';
+
 import NumberPicker from 'Components/common/numberPicker';
 
 import { PAXIcon } from 'Assets/svg/airportTransfers/search';
@@ -57,7 +59,11 @@ export const PaxSelector = ({
 		}
 	}, [currentFormStep, paxAndLuggage.PASSENGERS]);
 
-	const fieldString = `${paxAndLuggage.PASSENGERS} Adult, ${paxAndLuggage.LUGGAGE} Luggage`;
+	const fieldString = `${paxAndLuggage.PASSENGERS}  ${
+		paxAndLuggage.PASSENGERS > 1
+			? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
+			: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
+	}`;
 
 	const handleFieldClick = () => {
 		setIsPaxSelectOpen(true);
@@ -72,9 +78,10 @@ export const PaxSelector = ({
 			<Field
 				icon={<PAXIcon />}
 				onClick={handleFieldClick}
-				title='Passengers'
-				placeholderTitle='Select'
+				title={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
+				placeholderTitle={strings.PRIVATE_AIRPORT_TRANSFER.ADD_GUESTS}
 				value={fieldString}
+				isFocused={isPaxSelectOpen}
 			/>
 
 			{isPaxSelectOpen ? (
@@ -87,23 +94,6 @@ export const PaxSelector = ({
 		</PaxSelectorContainer>
 	);
 };
-
-const PAX_OPTIONS = [
-	{
-		label: 'Adult/Child',
-		key: 'PASSENGERS',
-		description: '',
-		min: 1,
-		max: AIRPORT_TRANSFERS_MAX_PAX,
-	},
-	{
-		label: 'Luggage',
-		key: 'LUGGAGE',
-		description: 'Medium-sized luggage',
-		min: 0,
-		max: AIRPORT_TRANSFERS_MAX_PAX,
-	},
-];
 
 const PaxSelectDropdown = forwardRef<
 	HTMLDivElement,
@@ -168,6 +158,16 @@ const PaxSelectDropdown = forwardRef<
 			},
 		});
 	};
+
+	const PAX_OPTIONS = [
+		{
+			label: strings.PRIVATE_AIRPORT_TRANSFER.ADULT_CHILD,
+			key: 'PASSENGERS',
+			description: '',
+			min: 1,
+			max: AIRPORT_TRANSFERS_MAX_PAX,
+		},
+	];
 
 	return (
 		<PaxSelectDropdownContainer

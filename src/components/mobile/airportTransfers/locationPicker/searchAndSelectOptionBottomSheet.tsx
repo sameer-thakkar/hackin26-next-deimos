@@ -1,6 +1,8 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import isEqual from 'lodash.isequal';
 
+import { strings } from '@headout/aqua';
+
 import Conditional from 'Components/common/conditional';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -9,6 +11,8 @@ import {
 	RadioButtonSelected,
 	RadioButtonUnselected,
 } from 'Assets/svg/bookingPage';
+
+import { MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS } from 'Constants/airportTransfers';
 
 import { Field } from '../field';
 
@@ -53,29 +57,10 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
-		const isAndroid = /android/i.test(navigator.userAgent);
-
-		// Android pushes up the input field when keyboard is opened, before bringing it back down to the middle
-		// This prevents that from happening
-		if (isAndroid) {
-			setTimeout(() => {
-				inputRef.current?.focus();
-			}, 100);
-
-			return;
-		}
-
-		inputRef.current?.focus();
-
 		setTimeout(() => {
-			window?.scrollTo(0, 50);
-		}, 100);
+			inputRef.current?.focus();
+		}, 310);
 	}, []);
-
-	useEffect(() => {
-		// Prevent iOS from moving the input out of the view when keyboard is opened
-		window.scrollTo(0, inputRef.current?.offsetTop ?? 0);
-	});
 
 	const handleListItemClick = (value: T) => {
 		onOptionSelect(value);
@@ -86,14 +71,21 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 	};
 
 	return (
-		<SlideUpPopup showCloseButton onClose={onCloseSheet} heading={heading}>
+		<SlideUpPopup
+			showCloseButton
+			onClose={onCloseSheet}
+			heading={heading}
+			popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS}
+		>
 			<Conditional if={onQueryChange}>
 				<Field
 					icon={<LocationPinIcon />}
 					onInputValueChange={handleInputChange}
 					ref={inputRef}
 					value={query}
-					placeholder='Search for a location'
+					placeholder={
+						strings.PRIVATE_AIRPORT_TRANSFER.ENTER_DESTINATION
+					}
 					onClick={
 						query ? () => inputRef.current?.select() : undefined
 					}

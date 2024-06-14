@@ -2163,6 +2163,36 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Slechts 1 luchthaven beschikbaar',
 	},
 
+	PRIVATE_AIRPORT_TRANSFER: {
+		SEARCH: 'Zoeken',
+		SELECT_PICKUP: 'Kies ophaalplaats',
+		SELECT_DROPOFF: 'Kies afzetplaats',
+		ENTER_DESTINATION: 'Voer je bestemming in',
+		PICKUP_DATE: 'Ophaaldatum',
+		SELECT_DATE: 'Datum kiezen',
+		PICKUP_TIME: 'Ophaaltijd',
+		SELECT_TIME: 'Tijd kiezen',
+		GUESTS: 'Gasten',
+		GUEST: 'Gast',
+
+		ADD_GUESTS: 'Gasten toevoegen',
+		ADULT_CHILD: 'Volwassenen/Kinderen',
+
+		SHOWING_TRANSFERS_FOR: 'Transfers voor',
+		BEST_VALUE: 'Beste aanbieding',
+
+		ALL_TRANSFERS_INCLUDE: 'Alle transfers zijn inclusief',
+		AIRCON_VEHICLES: 'Voertuigen met airconditioning',
+		FREE_HOUR_WAITING: 'Gratis wachttijd van 1 uur',
+		ENG_SPEAKING_DRIVER: 'Engelssprekende chauffeurs',
+		HOW_THIS_WORKS: 'Zo werkt het',
+		BOOK_ONLINE: 'Boek online',
+		RECIEVE_CONFIRMATION:
+			'Ontvang bevestiging en informatie over de chauffeur',
+		MEET_DRIVER: 'Ontmoet de chauffeur',
+		ENJOY_RIDE: 'Geniet van de rit',
+	},
+
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Toegang tot je tegoeden met Headout-portemonnee',
 		CREDITS_SECURE_WITH_EMAIL:

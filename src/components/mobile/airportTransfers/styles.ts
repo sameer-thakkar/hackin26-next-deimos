@@ -14,7 +14,7 @@ export const InputDisplay = styled.input<{
 	width: 100%;
 	padding: ${({ placeholder, $useNativePlaceholder }) =>
 		placeholder && !$useNativePlaceholder
-			? '1.5rem 0.75rem 0.625rem 2.25rem'
+			? '1.5rem 0.75rem 0.75rem 2.25rem'
 			: '1.125rem 0.75rem 1.125rem 2.25rem'};
 	border: 1px solid ${COLORS.GRAY.G6};
 	border-radius: 0.5rem;
@@ -26,7 +26,7 @@ export const InputDisplay = styled.input<{
 
 	&:focus {
 		outline: none;
-		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};
+		border: 1px solid ${COLORS.BRAND_COLORS.PURPS};
 		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
 	}
 
@@ -34,12 +34,12 @@ export const InputDisplay = styled.input<{
 		color: ${({ placeholder, $useNativePlaceholder }) =>
 			placeholder && !$useNativePlaceholder
 				? 'transparent' // custom placeholder
-				: COLORS.GRAY.G5};
+				: COLORS.GRAY.G3};
 	}
 
 	:not(:placeholder-shown) {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		line-height: 1.25rem;
+		color: ${COLORS.GRAY.G2};
 	}
 
 	${({ placeholder }) =>
@@ -60,8 +60,8 @@ export const FieldWrapper = styled(LocationSearchWrapper)<{
 }>`
 	width: 100%;
 
-	input:focus ~ .label {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	&:focus-within svg path {
+		stroke: ${COLORS.BRAND_COLORS.PURPS};
 	}
 
 	.label {
@@ -69,20 +69,21 @@ export const FieldWrapper = styled(LocationSearchWrapper)<{
 		position: absolute;
 		display: block;
 		top: calc(50% - 0.5625rem);
-		left: 2.375rem;
+		left: 2.34rem;
 		pointer-events: none;
+
+		color: ${COLORS.GRAY.G3};
 
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
 		${({ $hasValue }) =>
 			$hasValue &&
 			`
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		color: ${COLORS.GRAY.G3};
 
-            top: 0.5rem;
-         `};
-
-		color: ${COLORS.GRAY.G4};
+			top: 0.75rem;
+		 `};
 
 		z-index: 0;
 	}

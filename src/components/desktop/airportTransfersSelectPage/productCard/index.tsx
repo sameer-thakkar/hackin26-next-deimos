@@ -2,6 +2,7 @@ import { RootStateOrAny, useSelector } from 'react-redux';
 import Image from 'next/image';
 
 import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
 
 import {
 	BestValueBooster,
@@ -73,7 +74,7 @@ export const SelectPageProductCard = ({
 				<Conditional if={showBestValueBooster}>
 					<BestValueBooster>
 						<LightningSvg />
-						Best Value
+						{strings.PRIVATE_AIRPORT_TRANSFER.BEST_VALUE}
 					</BestValueBooster>
 				</Conditional>
 				{vehicle.vehicleImageUrl ? (
@@ -135,7 +136,7 @@ export const SelectPageProductCard = ({
 				<Button
 					onClick={handleSelectButtonClick}
 					size='medium'
-					text={'Select'}
+					text={strings.CMN_SELECT}
 					isLoading={false}
 					color='purps'
 					variant='primary'

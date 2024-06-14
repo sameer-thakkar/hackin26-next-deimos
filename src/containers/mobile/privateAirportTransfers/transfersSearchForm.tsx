@@ -1,10 +1,11 @@
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
+import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
-import Button from 'Components/common/button';
 import { DateTimeSelectorMobile } from 'Components/mobile/airportTransfers/dateTimeSelector';
 import { LocationPickerMobile } from 'Components/mobile/airportTransfers/locationPicker';
 import { PaxSelectorMobile } from 'Components/mobile/airportTransfers/paxSelector';
@@ -22,7 +23,7 @@ export function TransfersSearchForm({
 	onSearch,
 }: {
 	onSearch: () => void;
-	setShowResultsScreen: (show: boolean) => void;
+	setShowResultsScreen: (show: boolean, push?: boolean) => void;
 }) {
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
@@ -40,7 +41,7 @@ export function TransfersSearchForm({
 
 	const handleSearchClick = () => {
 		onSearch();
-		setShowResultsScreen(true);
+		setShowResultsScreen(true, true);
 
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
@@ -62,26 +63,25 @@ export function TransfersSearchForm({
 					setSelectedTab={setSelectedTab}
 				/>
 
+				<DateTimeSelectorMobile />
 				<PaxSelectorMobile />
 
-				<DateTimeSelectorMobile />
-
 				<Button
-					primary
-					styleClassName='search-button'
-					disabledClassName='disabled-button'
+					color='purps'
+					variant='primary'
+					className='search-button'
 					disabled={isSearchDisabled}
-					onClick={isSearchDisabled ? undefined : handleSearchClick}
-				>
-					Search
-				</Button>
+					onClick={handleSearchClick}
+					size='medium'
+					text={strings.PRIVATE_AIRPORT_TRANSFER.SEARCH}
+				/>
 			</InputsWrapper>
 		</PageContainer>
 	);
 }
 
 const PageContainer = styled.div`
-	height: 100svh;
+	height: calc(100svh - 56px); // 56px is the height of the header
 	padding: 1.5rem;
 	background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
 
@@ -94,13 +94,17 @@ const PageContainer = styled.div`
 
 		// slideUpPopup.tsx
 		.slideup-popup-content-wrapper {
-			padding-bottom: 1.25rem;
+			padding-bottom: 0.5rem;
 		}
 
 		.slideup-popup-slide-body {
 			height: calc(100% - 4.5rem);
 			position: relative;
 			overflow: hidden !important;
+
+			.field {
+				margin-top: 1.25rem;
+			}
 		}
 	}
 

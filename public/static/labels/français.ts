@@ -2210,6 +2210,39 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Un seul aéroport est disponible',
 	},
 
+	PRIVATE_AIRPORT_TRANSFER: {
+		SEARCH: 'Rechercher',
+		FROM: 'Depuis',
+		TO: 'Vers',
+		SELECT_PICKUP: 'Sélectionnez le ramassage',
+		SELECT_DROPOFF: 'Sélectionner le dépôt',
+		ENTER_DESTINATION: 'Saisissez votre destination',
+		ENTER_PICKUP: "Saisir le lieu d'enlèvement",
+		PICKUP_DATE: 'Date de départ',
+		SELECT_DATE: 'Choix de date',
+		PICKUP_TIME: 'Heure de départ',
+		SELECT_TIME: "Choix d'heure",
+		GUESTS: 'Invités',
+		GUEST: 'Invité',
+
+		ADD_GUESTS: 'Ajouter invités',
+		ADULT_CHILD: 'Adulte(s)/Enfant(s)',
+
+		SHOWING_TRANSFERS_FOR: 'Navettes affichées pour',
+		BEST_VALUE: 'Meilleure offre',
+
+		ALL_TRANSFERS_INCLUDE: 'Nos navettes incluent',
+		AIRCON_VEHICLES: 'Des véhicules climatisés',
+		FREE_HOUR_WAITING: "Un temps d'attente gratuit d'une heure",
+		ENG_SPEAKING_DRIVER: 'Des chauffeurs parlant anglais',
+		HOW_THIS_WORKS: 'Comment ça marche',
+		BOOK_ONLINE: 'Réservez en ligne',
+		RECIEVE_CONFIRMATION:
+			'Recevez la confirmation et les coordonnées du chauffeur',
+		MEET_DRIVER: 'Retrouvez votre chauffeur',
+		ENJOY_RIDE: 'Profitez de votre trajet',
+	},
+
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Accédez à vos crédits avec le portefeuille Headout',
 		CREDITS_SECURE_WITH_EMAIL:

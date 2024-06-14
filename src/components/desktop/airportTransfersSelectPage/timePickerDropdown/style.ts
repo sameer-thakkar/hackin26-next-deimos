@@ -20,18 +20,19 @@ export const TimePickerDropdownContainer = styled(DropdownContainer)`
 
 		overflow-y: auto;
 
-		&::-webkit-scrollbar-track {
-			background-color: ${COLORS.GRAY.G6};
+		::-webkit-scrollbar-track {
+			background-color: ${COLORS.GRAY.G7};
 		}
+
 		::-webkit-scrollbar {
-			width: 0.75rem;
+			width: 8px;
 		}
+
 		::-webkit-scrollbar-thumb {
-			background-color: ${COLORS.GRAY.G5};
-			border-radius: 0.1875rem;
-			width: 0.5rem;
-			box-shadow: inset 0.1563rem 0 0 ${COLORS.GRAY.G6},
-				inset -0.0625rem 0 0 ${COLORS.GRAY.G6}; /* This effectively centers the thumb */
+			background-color: rgb(196, 196, 196);
+			border-radius: 2px;
+			box-shadow: ${COLORS.GRAY.G7} 2.5px 0px 0px inset,
+				${COLORS.GRAY.G7} -1.5px 0px 0px inset;
 		}
 	}
 `;

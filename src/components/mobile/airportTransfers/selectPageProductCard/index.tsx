@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 
 import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
 
 import { AirportTransferFeaturesList } from 'Components/common/airportTransfers/featuresList';
 import {
@@ -31,7 +32,7 @@ import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
 import { getRandomNumberBetween } from 'Utils/gen';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
-import { MWEB_BOTTOM_SHEET_HEIGHT_PERCENT } from 'Constants/airportTransfers';
+import { MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS } from 'Constants/airportTransfers';
 import { SELECT_PAGE } from 'Constants/analytics';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan-mobile.svg';
@@ -48,21 +49,6 @@ import {
 	StyledSeparator,
 	StyledTitleAndRating,
 } from './styles';
-
-const DESCRIPTORS = [
-	{
-		icon: <SnowflakeIcon className='snowflake' />,
-		text: 'Air Conditioned',
-	},
-	{
-		icon: <TickMarkSvg />,
-		text: 'English Speaking Driver',
-	},
-	{
-		icon: <ClockSVGMobile />,
-		text: 'Free 1 Hr Waiting time',
-	},
-];
 
 export const SelectPageProductCardMobile = ({
 	quote,
@@ -111,13 +97,28 @@ export const SelectPageProductCardMobile = ({
 
 	const showBestValueBooster = index === 0;
 
+	const DESCRIPTORS = [
+		{
+			icon: <SnowflakeIcon className='snowflake' />,
+			text: strings.PRIVATE_AIRPORT_TRANSFER.AIRCON_VEHICLES,
+		},
+		{
+			icon: <TickMarkSvg />,
+			text: strings.PRIVATE_AIRPORT_TRANSFER.FREE_HOUR_WAITING,
+		},
+		{
+			icon: <ClockSVGMobile />,
+			text: strings.PRIVATE_AIRPORT_TRANSFER.ENG_SPEAKING_DRIVER,
+		},
+	];
+
 	return (
 		<StyledProductCardContainer>
 			<StyledImageContainer>
 				<Conditional if={showBestValueBooster}>
 					<BestValueBooster>
 						<LightningSvg />
-						Best Value
+						{strings.PRIVATE_AIRPORT_TRANSFER.BEST_VALUE}
 					</BestValueBooster>
 				</Conditional>
 
@@ -168,7 +169,7 @@ export const SelectPageProductCardMobile = ({
 						onClick={() => setIsInfoSheetOpen(true)}
 						data-qa-marker='more-details-button'
 					>
-						More Details
+						{strings.SELECT_PAGE_REVAMP.MORE_DETAILS}
 						<ArrowIcon />
 					</MoreDetailsButton>
 				</StyledFeatures>
@@ -199,16 +200,9 @@ export const SelectPageProductCardMobile = ({
 				<SlideUpPopup
 					showCloseButton
 					heading={vehicleCategoryReadableName}
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS}
 					onClose={() => setIsInfoSheetOpen(false)}
 				>
-					<StyledRatingSection>
-						<span className='rating-number'></span>
-						<span className='reviews-count'></span>
-					</StyledRatingSection>
-
-					<div className='separator'></div>
-
 					<AirportTransferFeaturesList />
 
 					<PricingSection>
@@ -221,7 +215,7 @@ export const SelectPageProductCardMobile = ({
 						<Button
 							onClick={handleSelectButtonClick}
 							size='medium'
-							text={'Proceed'}
+							text={strings.PROCEED}
 							isLoading={false}
 							color='purps'
 							variant='primary'

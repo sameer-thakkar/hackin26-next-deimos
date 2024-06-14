@@ -7,7 +7,17 @@ import { LocationPickerContainer } from 'Components/common/airportTransfers/sele
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const StyledLocationPickerContainer = styled(LocationPickerContainer)``;
+export const StyledLocationPickerContainer = styled(LocationPickerContainer)`
+	.slideup-popup-slide-body {
+		.field {
+			input {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				padding-block: 0.75rem;
+				padding-right: 1rem;
+			}
+		}
+	}
+`;
 
 export const StyledRadioList = styled.ul`
 	flex: 1;
@@ -18,7 +28,6 @@ export const StyledRadioList = styled.ul`
 
 	display: flex;
 	flex-direction: column;
-	margin-top: 0.5rem;
 	padding-bottom: 6.25rem;
 
 	overflow-y: auto;
@@ -28,18 +37,26 @@ export const StyledListItem = styled.li<{
 	$isSelected: boolean;
 }>`
 	display: flex;
-	align-items: center;
-	gap: 1rem;
+	align-items: start;
+	gap: 0.5rem;
 	padding: 1rem 0;
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
 
+	svg:not(.radio) {
+		width: 1.5rem;
+		height: 1.5rem;
+		transform: translateY(0.125rem);
+	}
+
 	.radio {
 		width: 1.25rem;
+		margin-left: 0.5rem;
+		align-self: center;
 	}
 
 	> svg path {
 		fill: ${({ $isSelected }) =>
-			$isSelected ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G4A};
+			$isSelected ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G3};
 	}
 `;
 
@@ -49,7 +66,7 @@ export const StyledTextWrapper = styled.div<{
 	flex: 1;
 
 	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 		display: block;
 
 		color: ${({ $isSelected }) =>
@@ -61,7 +78,7 @@ export const StyledTextWrapper = styled.div<{
 
 		margin-top: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-		color: ${COLORS.GRAY.G4A};
+		color: ${COLORS.GRAY.G3};
 	}
 `;
 

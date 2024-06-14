@@ -1,8 +1,10 @@
 import { RootStateOrAny, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import {
@@ -18,15 +20,15 @@ import { getMobileOrdinatedDate } from 'Utils/airportTransfers';
 
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
-import { TIME_FORMAT, TIME_FORMAT_DISPLAY } from 'Constants/airportTransfers';
+import {
+	MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM,
+	TIME_FORMAT,
+	TIME_FORMAT_DISPLAY,
+} from 'Constants/airportTransfers';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const SearchSummary = ({
-	setShowResultsScreen,
-}: {
-	setShowResultsScreen: (show: boolean) => void;
-}) => {
+export const SearchSummary = () => {
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
 	);
@@ -53,6 +55,24 @@ export const SearchSummary = ({
 
 	const { sourceAddress, destinationAddress } = addressConfig[transferType];
 
+	const router = useRouter();
+
+	const handleEditClick = () => {
+		const { [MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM]: _, ...query } =
+			router.query;
+
+		router.replace(
+			{
+				pathname: router.pathname,
+				query,
+			},
+			undefined,
+			{
+				shallow: true,
+			},
+		);
+	};
+
 	return (
 		<SearchSummaryContainer data-qa-marker='search-summary'>
 			<LocationPinIcon />
@@ -67,7 +87,7 @@ export const SearchSummary = ({
 
 			<button
 				className='edit'
-				onClick={() => setShowResultsScreen(false)}
+				onClick={handleEditClick}
 				data-qa-marker='edit-search-button'
 			>
 				<PurpleEditPenSVG />
@@ -86,12 +106,11 @@ export const SearchSummary = ({
 
 			<PAXIcon />
 
-			<div>{`${paxAndLuggage.PASSENGERS} Adult${
-				paxAndLuggage.PASSENGERS > 1 ? 's' : ''
-			}, ${paxAndLuggage.LUGGAGE} Luggage piece${
-				paxAndLuggage.LUGGAGE > 1 ? 's' : ''
-			}
-			`}</div>
+			<div>{`${paxAndLuggage.PASSENGERS} ${
+				paxAndLuggage.PASSENGERS > 1
+					? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
+					: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
+			}`}</div>
 		</SearchSummaryContainer>
 	);
 };
@@ -114,6 +133,7 @@ const SearchSummaryContainer = styled.div`
 		align-items: center;
 		gap: 0.25rem;
 		grid-row: span 4;
+		margin-top: 0.25rem;
 
 		align-self: start;
 

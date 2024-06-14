@@ -1,15 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
+import { strings } from '@headout/aqua';
+
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
+import PageLoader from 'Components/common/pageLoader';
 import { SearchSummary } from 'Components/mobile/airportTransfers/searchSummary';
 import { SelectPageProductCardMobile } from 'Components/mobile/airportTransfers/selectPageProductCard';
 import { ProductCardSkeletonLoaderMobile } from 'Components/mobile/airportTransfers/selectPageProductCard/skeletonLoader';
-
-import { NoResultsSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 
 import { useFetchTransferQuotes } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
@@ -19,14 +21,15 @@ import { getProduct } from 'Utils/stateUtils';
 
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
+import { MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM } from 'Constants/airportTransfers';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 import { TransfersSearchForm } from './transfersSearchForm';
 
-const MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM = 'showMwebSearchResultsScreen';
-
 const PrivateAirportTransfersSelectScreenMobile = () => {
 	const router = useRouter();
+
+	const [isLoading, setIsLoading] = useState(true);
 
 	const showSearchResultsScreen =
 		(router.query[MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM] as string) ===
@@ -36,13 +39,16 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 		state => state.airportTransfersBookingDataStore,
 	);
 
-	const { searchResults, onSearch: handleSearch } =
-		useFetchTransferQuotes(state);
+	const { searchResults, onSearch } = useFetchTransferQuotes(state);
 
 	useSyncStateToRoute(state);
 
-	const toggleShowSearchResultsScreen = (show: boolean) => {
-		router.push(
+	const toggleShowSearchResultsScreen = async (
+		show: boolean,
+		push = false,
+	) => {
+		const method = push ? 'push' : 'replace';
+		await router[method](
 			{
 				pathname: router.pathname,
 				query: {
@@ -64,11 +70,13 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 			!searchResults.quotes.AIRPORT_DROPOFF.length &&
 			!searchResults.quotes.AIRPORT_PICKUP.length
 		) {
-			toggleShowSearchResultsScreen(true);
+			toggleShowSearchResultsScreen(true).then(() => setIsLoading(false));
 
-			handleSearch().catch(() => {
+			onSearch().catch(() => {
 				toggleShowSearchResultsScreen(false);
 			});
+		} else {
+			setIsLoading(false);
 		}
 	}, []);
 
@@ -89,11 +97,15 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 		});
 	}, []);
 
+	if (isLoading) {
+		return <PageLoader />;
+	}
+
 	if (!showSearchResultsScreen) {
 		return (
 			<TransfersSearchForm
 				setShowResultsScreen={toggleShowSearchResultsScreen}
-				onSearch={handleSearch}
+				onSearch={onSearch}
 			/>
 		);
 	}
@@ -102,9 +114,7 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 
 	return (
 		<>
-			<SearchSummary
-				setShowResultsScreen={toggleShowSearchResultsScreen}
-			/>
+			<SearchSummary />
 
 			<Conditional
 				if={
@@ -113,7 +123,23 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 				}
 			>
 				<NoResultsContainer>
-					<NoResults />
+					<NoResults
+						title={strings.SHARED_AIRPORT_TRANSFER.NO_TRIPS_FOUND}
+						description={
+							'Try changing the time of travel or location to see results.'
+						}
+						image={
+							<Image
+								width={250}
+								height={194}
+								alt='No Results illustration'
+								sizes='100vw'
+								src={
+									'https://cdn-imgix.headout.com/assets/svg/private-airport-transfer-no-results.svg'
+								}
+							/>
+						}
+					/>
 				</NoResultsContainer>
 			</Conditional>
 
