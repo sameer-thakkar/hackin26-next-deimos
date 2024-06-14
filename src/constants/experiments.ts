@@ -124,7 +124,7 @@ export const EXPERIMENTS = {
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[50, 50],
+		[0, 100],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
