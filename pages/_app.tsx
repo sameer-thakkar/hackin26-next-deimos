@@ -1172,17 +1172,22 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				localizedStrings,
 		  })
 		: {} || {};
-	const pageStatusCode = res ? res.statusCode : null;
 
 	const url = req ? req.url : window?.location.href;
-	await store.dispatch(setServerPageStatus(url, pageStatusCode));
-	if (isErrorStatusCode(pageStatusCode)) {
-		store.dispatch(changePage(PAGE_TYPE.ERROR));
-	}
-
+	const pageStatusCode = res ? res.statusCode : null;
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+
+	await store.dispatch(setServerPageStatus(url, pageStatusCode));
+
+	if (res && serverStatusCode) {
+		res.statusCode = serverStatusCode;
+	}
+	if (serverStatusCode) {
+		store.dispatch(changePage(PAGE_TYPE.ERROR));
+	}
+
 	const isNoIndexPage =
 		pageProps?.helmetFunctions?.isNoIndex ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);
