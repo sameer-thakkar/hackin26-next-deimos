@@ -331,6 +331,7 @@ export function SearchUnit({
 							displayValue={getTerminalDisplayValue(
 								selectionState,
 								potentialPropertyValuesMap,
+								availableTourIdPropertiesMap,
 							)}
 							options={terminalOptions}
 							selectedOption={

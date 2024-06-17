@@ -2,7 +2,10 @@ import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTrans
 
 import { formatPrice } from 'Utils/gen';
 import { getInventoryWithMinPrice, getMinPriceTag } from 'Utils/pricingUtils';
-import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
+import {
+	filterTourPropertiesMap,
+	findMatchingToursBasedOnSelection,
+} from 'Utils/sharedAirportTransfer/filteringUtils';
 import { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 import {
@@ -162,9 +165,32 @@ export function getFirstLocationFieldToOpen(
 }
 
 export const getTerminalAbbreviation = (terminal: string) => {
-	const [, terminalNumber] = terminal.split('_');
+	const match = terminal.match(/TERMINAL_.*/)?.[0];
+	if (!match) return terminal;
+
+	const [, terminalNumber] = match.split('_');
 	return `(T${terminalNumber})`;
 };
+
+function getSelectedTerminalsAirport(
+	availableTourIdProperitesMap: TTourIdPropertiesMap,
+	selectionState: TPropertiesSelectionState,
+) {
+	const tourIdPropertiesMapWithSelectedTerminal = filterTourPropertiesMap(
+		availableTourIdProperitesMap,
+		{
+			type: 'TERMINAL',
+			value: selectionState.TERMINAL,
+		},
+	);
+
+	const selectedTerminalsAirport =
+		Object.values(tourIdPropertiesMapWithSelectedTerminal)?.[0]?.find(
+			({ type }) => type === 'AIRPORT',
+		)?.value ?? null;
+
+	return selectedTerminalsAirport;
+}
 
 export const getTerminalDisplayValue = (
 	selectionState: TPropertiesSelectionState,
@@ -172,6 +198,7 @@ export const getTerminalDisplayValue = (
 		keyof TPropertiesSelectionState,
 		string[]
 	>,
+	availableTourIdProperitesMap: TTourIdPropertiesMap,
 ) => {
 	if (
 		potentialPropertyValuesMap.TERMINAL?.length &&
@@ -181,8 +208,13 @@ export const getTerminalDisplayValue = (
 	}
 
 	if (selectionState.TERMINAL) {
+		const selectedTerminalsAirport = getSelectedTerminalsAirport(
+			availableTourIdProperitesMap,
+			selectionState,
+		);
+
 		return `${
-			potentialPropertyValuesMap.AIRPORT[0]
+			selectedTerminalsAirport ?? potentialPropertyValuesMap.AIRPORT[0]
 		} ${getTerminalAbbreviation(selectionState.TERMINAL)}`;
 	}
 
