@@ -46,7 +46,7 @@ const HeaderWrapper = styled.div<{
 	.header-chat-button {
 		position: absolute;
 		right: ${({ $isCheckoutExperiment }) =>
-			$isCheckoutExperiment ? '0.625rem' : '1.5rem'};
+			$isCheckoutExperiment ? '1rem' : '1.5rem'};
 		text-decoration: none;
 		line-height: 0.625rem;
 		z-index: 999;

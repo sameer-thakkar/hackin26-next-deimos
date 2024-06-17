@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { CheckMarkSvg } from 'Assets/svg/tourListPage';
+import { CheckMarkSmall, CheckMarkSvg } from 'Assets/svg/tourListPage';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -74,10 +74,18 @@ type Props = {
 	checked?: boolean;
 	className?: string;
 	children?: ReactElement;
+	renderSmallerCheckMark?: boolean;
 	onToggle?: (...args: any[]) => any;
 };
 
-const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
+const Checkbox = ({
+	text,
+	checked,
+	onToggle,
+	className,
+	children,
+	renderSmallerCheckMark = false,
+}: Props) => (
 	<CheckboxWrapper>
 		<div
 			aria-checked={checked}
@@ -86,7 +94,7 @@ const Checkbox = ({ text, checked, onToggle, className, children }: Props) => (
 			aria-labelledby='checkbox-label'
 		>
 			<Conditional if={checked}>
-				<CheckMarkSvg />
+				{renderSmallerCheckMark ? <CheckMarkSmall /> : <CheckMarkSvg />}
 			</Conditional>
 		</div>
 		{children ? (

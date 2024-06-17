@@ -6,7 +6,7 @@ import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItinera
 import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
 import { Clock } from 'Assets/svg/checkout/clock';
 import { DestinationSmall } from 'Assets/svg/checkout/Destination';
-import { Language } from 'Assets/svg/checkout/Language';
+import { LanguageIcon } from 'Assets/svg/checkout/Language';
 import { ValidtityTimer } from 'Assets/svg/checkout/timer';
 import { Users } from 'Assets/svg/checkout/users';
 
@@ -21,8 +21,6 @@ import {
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import {
 	RowLayout,
@@ -181,12 +179,7 @@ export const ItinerarySelectionDetails = ({
 			</Conditional>
 			<Conditional if={tourLanguage}>
 				<RowLayout>
-					<Language
-						width={16}
-						height={16}
-						aria-label='language preference'
-						stroke={colors.GREY_DS.G3}
-					/>
+					<LanguageIcon />
 					<Text $allowOverflow>
 						{strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}
 					</Text>

@@ -36,9 +36,9 @@ const FloatingField = styled.div<{
 	border-radius: 8px;
 	border-color: ${colors.GREY.E2};
 	background-color: ${colors.WHITE};
+	${({ $isActive }) => $isActive && `border-color: ${colors.PURPS_DARK}`};
 	${({ $hasErrored }) =>
 		$hasErrored && `border-color: ${colors.WARNING_RED}`};
-	${({ $isActive }) => $isActive && `border-color: ${colors.PURPS_DARK}`};
 
 	& > div:first-child {
 		height: inherit;
@@ -53,6 +53,7 @@ const FloatingField = styled.div<{
 		pointer-events: none;
 		transform: translate(9px, 16px);
 		transition: all 200ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+		white-space: nowrap;
 
 		${({ $isActive, $isEmpty }) =>
 			($isActive || !$isEmpty) &&
@@ -61,8 +62,11 @@ const FloatingField = styled.div<{
 				transform: translate(9px, 8px);
 			`};
 
-		${({ $hasErrored }) => $hasErrored && `color: ${colors.WARNING_RED}`};
 		${({ $isActive }) => $isActive && `color: ${colors.PURPS_DARK}`};
+		${({ $hasErrored, $isActive, $isEmpty }) =>
+			$hasErrored &&
+			($isActive || !$isEmpty) &&
+			`color: ${colors.WARNING_RED}`};
 	}
 
 	& > .payment-field-icon {
@@ -91,31 +95,27 @@ export const FloatingPaymentField = ({
 	showBrandIcon = false,
 	brand = '',
 	children,
-}: FloatingPaymentFieldPropsType) => {
-	const showError = !!error && !isActive;
-
-	return (
-		<Layout>
-			<FloatingField
-				$isEmpty={isEmpty}
-				$isActive={isActive}
-				$hasErrored={!!error}
-			>
-				{children}
-				<label className='payment-field-label'>{label}</label>
-				<div className='payment-field-icon'>
-					<RenderOneOf
-						positionalConditions={[showError, showBrandIcon]}
-						noDefault
-					>
-						<ErrorIcon />
-						<Icon height={2} src={getBrandIcon(brand, true)} />
-					</RenderOneOf>
-				</div>
-			</FloatingField>
-			<Conditional if={showError && error}>
-				<ErrorMessage error={error} />
-			</Conditional>
-		</Layout>
-	);
-};
+}: FloatingPaymentFieldPropsType) => (
+	<Layout>
+		<FloatingField
+			$isEmpty={isEmpty}
+			$isActive={isActive}
+			$hasErrored={!!error}
+		>
+			{children}
+			<label className='payment-field-label'>{label}</label>
+			<div className='payment-field-icon'>
+				<RenderOneOf
+					positionalConditions={[!!error, showBrandIcon]}
+					noDefault
+				>
+					<ErrorIcon />
+					<Icon height={2} src={getBrandIcon(brand, true)} />
+				</RenderOneOf>
+			</div>
+		</FloatingField>
+		<Conditional if={!!error}>
+			<ErrorMessage error={error} />
+		</Conditional>
+	</Layout>
+);

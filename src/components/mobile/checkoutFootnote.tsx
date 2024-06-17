@@ -121,6 +121,7 @@ export const CheckoutFootnote = ({
 					<Checkbox
 						checked={checkboxState}
 						onToggle={onCheckboxToggle}
+						renderSmallerCheckMark
 					>
 						<SubHeadingSmall>
 							{isWhatsAppUser(userCountryCode)

@@ -48,11 +48,13 @@ const SavingsContainer = styled.div`
 	& > div:first-child {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['22']};
+		text-align: center;
 	}
 
 	& > div:last-child {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY['22']};
+		text-align: center;
 	}
 `;
 

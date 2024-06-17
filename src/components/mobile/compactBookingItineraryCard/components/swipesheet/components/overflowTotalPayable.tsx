@@ -25,7 +25,7 @@ const Container = styled.div<{ $renderEl: boolean }>`
 
 const Layout = styled.div`
 	background-color: ${colors.WHITE};
-	padding: 1rem 1.75rem;
+	padding: 1rem;
 	display: flex;
 	justify-content: space-between;
 `;

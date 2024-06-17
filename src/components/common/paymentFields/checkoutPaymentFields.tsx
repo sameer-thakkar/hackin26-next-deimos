@@ -316,6 +316,34 @@ const CheckoutPaymentFields = ({
 	}, [forceValidate, validateCardHolderName]);
 
 	if (isCheckoutExperiment) {
+		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;
+		const cvvLabel = strings.PMP_CARD_CVV.title;
+		const isColumnLayoutForExpiryAndCVV =
+			expiryLabel.length > 16 || cvvLabel.length > 16;
+
+		const expiryAndCVVField = (
+			<>
+				<FloatingPaymentField
+					isEmpty={isExpiryFieldEmpty}
+					isActive={isActiveExpiryField}
+					error={expiryFieldError}
+					label={expiryLabel}
+				>
+					<div className={`${CheckoutFieldType.EXPIRY_DATE}-frame`} />
+				</FloatingPaymentField>
+				<FloatingPaymentField
+					isEmpty={isCVVFieldEmpty}
+					isActive={isCVVFieldActive}
+					error={cvvFieldError}
+					label={cvvLabel}
+					showBrandIcon
+					brand='hobrandcvv'
+				>
+					<div className={`${CheckoutFieldType.CVV}-frame`} />
+				</FloatingPaymentField>
+			</>
+		);
+
 		return (
 			<PaymentFieldLayout>
 				<FloatingPaymentField
@@ -328,28 +356,13 @@ const CheckoutPaymentFields = ({
 				>
 					<div className={`${CheckoutFieldType.CARD_NUMBER}-frame`} />
 				</FloatingPaymentField>
-				<ExpiryAndCVVContainer>
-					<FloatingPaymentField
-						isEmpty={isExpiryFieldEmpty}
-						isActive={isActiveExpiryField}
-						error={expiryFieldError}
-						label={`${strings.PMP_CARD_EXPIRY.title} (MM/YY)`}
-					>
-						<div
-							className={`${CheckoutFieldType.EXPIRY_DATE}-frame`}
-						/>
-					</FloatingPaymentField>
-					<FloatingPaymentField
-						isEmpty={isCVVFieldEmpty}
-						isActive={isCVVFieldActive}
-						error={cvvFieldError}
-						label={strings.PMP_CARD_CVV.title}
-						showBrandIcon
-						brand='hobrandcvv'
-					>
-						<div className={`${CheckoutFieldType.CVV}-frame`} />
-					</FloatingPaymentField>
-				</ExpiryAndCVVContainer>
+				{isColumnLayoutForExpiryAndCVV ? (
+					expiryAndCVVField
+				) : (
+					<ExpiryAndCVVContainer>
+						{expiryAndCVVField}
+					</ExpiryAndCVVContainer>
+				)}
 				<FloatingTextField
 					title={strings.PMP_HOLDER_NAME.title}
 					error={cardHolderNameError}

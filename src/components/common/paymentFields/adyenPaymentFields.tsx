@@ -385,6 +385,34 @@ const AdyenPaymentFields = ({
 	);
 
 	if (isCheckoutExperiment) {
+		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;
+		const cvvLabel = strings.PMP_CARD_CVV.title;
+		const isColumnLayoutForExpiryAndCVV =
+			expiryLabel.length > 16 || cvvLabel.length > 16;
+
+		const expiryAndCVVField = (
+			<>
+				<FloatingPaymentField
+					isActive={isActiveExpiryField}
+					isEmpty={!isActiveExpiryField && isExpiryFieldEmpty}
+					error={adyenFieldErrors[ADYEN.FIELD_TYPE.EXPIRY_DATE]}
+					label={expiryLabel}
+				>
+					<div data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE} />
+				</FloatingPaymentField>
+				<FloatingPaymentField
+					isActive={isActiveCVVField}
+					isEmpty={!isActiveCVVField && isCVVFieldEmpty}
+					error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
+					label={cvvLabel}
+					showBrandIcon
+					brand='hobrandcvv'
+				>
+					<div data-cse={ADYEN.FIELD_TYPE.CVV} />
+				</FloatingPaymentField>
+			</>
+		);
+
 		return (
 			<PaymentFieldLayout id='adyen-payment-fields-wrapper'>
 				<FloatingPaymentField
@@ -397,27 +425,13 @@ const AdyenPaymentFields = ({
 				>
 					<div data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER} />
 				</FloatingPaymentField>
-				<ExpiryAndCVVContainer>
-					<FloatingPaymentField
-						isActive={isActiveExpiryField}
-						isEmpty={!isActiveExpiryField && isExpiryFieldEmpty}
-						error={adyenFieldErrors[ADYEN.FIELD_TYPE.EXPIRY_DATE]}
-						label={`${strings.PMP_CARD_EXPIRY.title} (MM/YY)`}
-					>
-						<div data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE} />
-					</FloatingPaymentField>
-					<FloatingPaymentField
-						isActive={isActiveCVVField}
-						isEmpty={!isActiveCVVField && isCVVFieldEmpty}
-						error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
-						label={strings.PMP_CARD_CVV.title}
-						showBrandIcon
-						brand='hobrandcvv'
-					>
-						<div data-cse={ADYEN.FIELD_TYPE.CVV} />
-					</FloatingPaymentField>
-				</ExpiryAndCVVContainer>
-
+				{isColumnLayoutForExpiryAndCVV ? (
+					expiryAndCVVField
+				) : (
+					<ExpiryAndCVVContainer>
+						{expiryAndCVVField}
+					</ExpiryAndCVVContainer>
+				)}
 				<FloatingTextField
 					title={strings.PMP_HOLDER_NAME.title}
 					error={cardHolderNameError}

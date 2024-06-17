@@ -23,7 +23,7 @@ import { DefaultFlowSheet } from './defaultFlowSheet';
 import { TotalPayable } from './totalPayable';
 import { ViewMoreOverlay } from './viewMoreOverlay';
 
-const Header = styled.header<{ $isCombo: boolean }>`
+const Header = styled.header`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -31,14 +31,11 @@ const Header = styled.header<{ $isCombo: boolean }>`
 	padding-right: 1.5rem;
 	border-bottom: 1px solid ${colors.GREY.E2};
 	border-radius: 1.25rem 1.25rem 0 0;
-	background-color: ${({ $isCombo }) =>
-		$isCombo ? colors.GREY.G8 : 'revert'};
 `;
 
-const Heading = styled.div<{ $isCombo: boolean }>`
+const Heading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	color: ${({ $isCombo }) =>
-		$isCombo ? colors.GREY_DS.G3 : colors.GREY_DS.G2};
+	color: ${colors.GREY_DS.G2};
 `;
 
 const StyledContainer = styled.div`
@@ -139,8 +136,8 @@ export const ItinerarySwipeSheet = ({
 				fullHeight={false}
 				allowTouchEvents
 			>
-				<Header $isCombo={isCombo}>
-					<Heading $isCombo={isCombo}>
+				<Header>
+					<Heading>
 						{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
 					</Heading>
 					<button onClick={() => closeSwipeSheet('Close Button')}>

@@ -53,6 +53,24 @@ export const CheckMarkSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
+export const CheckMarkSmall = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='14'
+		height='14'
+		viewBox='0 0 14 14'
+		fill='none'
+	>
+		<path
+			d='M11.7999 3.2666L5.19995 10.1999L2.19995 7.04842'
+			stroke='white'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
 export const MORNINGSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 24 17' {...props}>
