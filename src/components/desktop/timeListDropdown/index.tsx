@@ -268,7 +268,7 @@ const TimeListDropdown = ({
 	} else return null;
 };
 
-const getTimeInvMap = (
+export const getTimeInvMap = (
 	product: any,
 	pricing: any,
 	selectedDate: any,
@@ -324,7 +324,7 @@ const getInventorySlotsMapByTourDate = (
 	return tourInventory?.[selectedDate];
 };
 
-const getTimeSlotsList = ({
+export const getTimeSlotsList = ({
 	id,
 	product,
 	pricing,
@@ -393,6 +393,7 @@ const getTimeSlotsList = ({
 			selectedTime,
 			openCloseTime: getOpenCloseTime(startTime, endTime, inventoryType),
 			inventory,
+			inventoryType,
 			tour,
 			duration: [null],
 			timeSlot: null,

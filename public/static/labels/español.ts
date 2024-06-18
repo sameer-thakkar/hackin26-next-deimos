@@ -2277,6 +2277,33 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	WHY_VISIT_POI_NAME: '{0}: ¿por qué es una visita obligatoria?',
 	HIGHLIGHTS: 'Lo más destacado',
 	SEE_MORE_DESCRIPTION: 'Ver más',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Paradas y atracciones cercanas',
+		HOP_ON_OFF_AT: 'Sube y baja en cualquiera de estas paradas {0}',
+		TIMINGS_FREQUENCY: 'Horarios y frecuencia',
+		TOUR_DURATION: 'Duración del recorrido',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'Ver ubicación',
+		TOP_ATTRACTIONS: 'Principales atracciones',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Elige tu recorrido preferido',
+		SELECT_A_TOUR: 'Elige uno de los recorridos',
+		SELECT_TOUR_TO_CONTINUE: 'Selecciona un recorrido para continuar',
+		HOP_ON_OFF_ANYTIME: 'Sube y baja en cualquier momento',
+		SELECT_PREFFERED_TIME: 'Elige tu hora de preferencia ',
+		SELECT_TIMESLOT: 'Elige una franja horaria',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Elige una franja horaria para continuar',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Incluye',
+			Routes: 'Rutas',
+			Details: 'Detalles',
+			Reviews: 'Reseñas',
+		},
+	},
 
 	BROADWAY_FEE: 'El precio incluye una tasa de servicio de {0}',
 

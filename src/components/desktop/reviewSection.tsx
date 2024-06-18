@@ -224,6 +224,8 @@ const ReviewSection = ({
 	const [sortOptionSelected, setSortOptionSelected] = useState(
 		strings.MOST_RELEVANT,
 	);
+	const [numberOfTimesShowMoreClicked, setNumberOfTimesShowMoreClicked] =
+		useState(0);
 	const [reviews, setReviews] = useState(userReviews);
 	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
 	const [experimentVariant, setExperimentVariant] = useState<string | null>(
@@ -311,11 +313,12 @@ const ReviewSection = ({
 				? userReviews.length
 				: showCount + paginationStep;
 		setShowCount(count);
-
 		trackEvent({
 			eventName: 'Show More Reviews Clicked',
 			...getExperiencePageEventCommonProperties(product),
+			'Click Count': numberOfTimesShowMoreClicked + 1,
 		});
+		setNumberOfTimesShowMoreClicked(numberOfTimesShowMoreClicked + 1);
 	};
 
 	const getProcessedReviews = (showCount = 3) => {

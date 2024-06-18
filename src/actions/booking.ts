@@ -134,6 +134,7 @@ export const setBookingSlot = ({
 	pricing,
 	people = null,
 	retainSelectionMap,
+	fallbackToBookingTime = true,
 }: any) => ({
 	id: String(id),
 	tourId,
@@ -141,6 +142,7 @@ export const setBookingSlot = ({
 	pricing,
 	people,
 	retainSelectionMap,
+	fallbackToBookingTime,
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
 

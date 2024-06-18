@@ -47,6 +47,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setBookingPeople } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
@@ -404,7 +405,7 @@ export const TourPersonSelectionWrapper = styled.div`
 	}
 `;
 
-const RemainingPaxCount = styled.div`
+export const RemainingPaxCount = styled.div`
 	display: flex;
 	justify-content: start;
 	align-items: center;
@@ -442,7 +443,11 @@ type PersonSelectionElementsProps = {
 };
 
 class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
-	onPickerChange = (type: any, value: any) => {
+	onPickerChange = (
+		type: any,
+		value: any,
+		triggeredBy?: keyof typeof TRIGGERED_BY,
+	) => {
 		const { id, onPeopleChange, selectionMap, pricing, groupSize } =
 			this.props;
 		const updatedSelectionMap = {
@@ -452,6 +457,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		this.sendAnalyticsEvent({
 			selectionMap: updatedSelectionMap,
 			personType: type,
+			triggeredBy,
 		});
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPeopleChange({
@@ -469,7 +475,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		}, 0.0);
 	};
 
-	sendAnalyticsEvent = ({ selectionMap, personType }: any) => {
+	sendAnalyticsEvent = ({ selectionMap, personType, triggeredBy }: any) => {
 		const { id, booking, pricing, product } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiVariant = hasMultipleAvailableVariants(product);
@@ -487,6 +493,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: tourFlowType,
+			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
 		});
 	};
 	greaterThanMaxSelectionAttempted = (value: number, type: string) => {
@@ -599,8 +606,8 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 					value={selectionCount}
 					minValue={minPax}
 					maxValue={maxPax}
-					onChange={value => {
-						this.onPickerChange(type, value);
+					onChange={(value, _, { triggeredBy }) => {
+						this.onPickerChange(type, value, triggeredBy);
 					}}
 					step={isBroadwayShow ? 2 : 1}
 					greaterThanMaxSelectionAttempted={value =>

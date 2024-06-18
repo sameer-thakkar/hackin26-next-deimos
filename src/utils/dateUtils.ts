@@ -471,3 +471,120 @@ export function formatDate(date: string, timeZone: string) {
 }
 
 export const getDateMonth = (date: string) => dayjs(date).format('DD MMMM');
+
+export const generateNextXDays = ({
+	numberOfDays,
+	startDate,
+	dayFormat = 'ddd',
+	dateFormat = 'YYYY-MM-DD',
+}: {
+	numberOfDays: number;
+	startDate?: string;
+	dayFormat?: string;
+	dateFormat?: string;
+}) => {
+	if (!startDate) return [];
+	const days = [];
+	for (let i = 0; i < numberOfDays; i++) {
+		const day = dayjs(startDate).add(i, 'day');
+		days.push({
+			weekday: day.format(dayFormat),
+			date: day.format(dateFormat),
+		});
+	}
+	return days;
+};
+
+const rtfUnitTypes = <const>[
+	'year',
+	'quarter',
+	'month',
+	'week',
+	'day',
+	'hour',
+	'minute',
+	'second',
+];
+const localeMatcherType = <const>['best fit', 'lookup'];
+const numericType = <const>['always', 'auto'];
+const styleType = <const>['long', 'short', 'narrow'];
+
+interface LocalisedRelativeTimeFormat {
+	locale: string;
+	value: number;
+	unit: typeof rtfUnitTypes[number];
+	localeMatcher?: typeof localeMatcherType[number];
+	numeric?: typeof numericType[number];
+	style?: typeof styleType[number];
+	formatToParts?: boolean;
+}
+
+export const localisedRelativeTimeFormat = ({
+	locale,
+	value,
+	unit,
+	formatToParts = false,
+	localeMatcher = 'lookup',
+	numeric = 'auto',
+	style = 'short',
+}: LocalisedRelativeTimeFormat) => {
+	try {
+		const rtf = new Intl.RelativeTimeFormat(locale, {
+			localeMatcher,
+			numeric,
+			style,
+		});
+		return formatToParts
+			? rtf.formatToParts(value, unit) || []
+			: rtf.format(value, unit);
+	} catch (e) {
+		return '';
+	}
+};
+
+export const formatDurationToString = ({
+	hour,
+	minute,
+	lang = 'en',
+}: {
+	hour: number | null;
+	minute: number | null;
+	lang?: string;
+}) => {
+	let res = '';
+	if (hour) {
+		const hourParts = localisedRelativeTimeFormat({
+			locale: lang,
+			unit: 'hour',
+			value: hour,
+			formatToParts: true,
+		});
+		res +=
+			typeof hourParts === 'string'
+				? hourParts
+				: formatPartsToDuration(hourParts);
+	}
+	if (minute) {
+		const minuteParts = localisedRelativeTimeFormat({
+			locale: lang,
+			unit: 'minute',
+			value: minute,
+			formatToParts: true,
+		});
+		res +=
+			typeof minuteParts === 'string'
+				? ` ${minuteParts}`
+				: ` ${formatPartsToDuration(minuteParts)}`;
+	}
+	return res;
+};
+
+const formatPartsToDuration = (arr: Array<Intl.RelativeTimeFormatPart>) => {
+	if (arr.length === 3) {
+		const [, value, unit] = arr || [];
+		return `${value?.value}${unit?.value}`;
+	} else {
+		const [value, unit] = arr || [];
+		return `${value?.value}${unit?.value}`;
+	}
+};

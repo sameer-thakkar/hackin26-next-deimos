@@ -490,7 +490,7 @@ const FooterElements = (props: FooterElementsProps) => {
 	];
 
 	return (
-		<FooterWrapper isDarkBg={isAppTicketsPage}>
+		<FooterWrapper id='Footer' isDarkBg={isAppTicketsPage}>
 			<Conditional if={hideFooterLists}>
 				<FooterHeader>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}

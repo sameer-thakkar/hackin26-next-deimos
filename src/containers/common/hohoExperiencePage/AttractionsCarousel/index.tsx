@@ -1,0 +1,106 @@
+import { useRef } from 'react';
+import { useSelector } from 'react-redux';
+
+import { strings } from '@headout/aqua';
+
+import { Gallery } from 'Containers/common/personaAffinity/entryBox/styles';
+
+import Conditional from 'Components/common/conditional';
+import { Swiper } from 'Components/common/customSwiper';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import RenderOneOf from 'Components/common/renderOneOf';
+import NavigationButtons from 'Components/desktop/navigationButtons';
+
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackEvent } from 'Utils/analytics';
+import { getDeviceType } from 'Utils/stateUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { DEVICE_TYPE } from 'Constants/constants';
+
+import AttractionCard from './attractionCard';
+import {
+	CarouselContainer,
+	CarouselSection,
+	HeadingContainer,
+	SectionHeading,
+	SwiperContainer,
+} from './styles';
+import { TAttractionsCarousel } from './types';
+import { extractAttractionsData } from './utils';
+
+const CAROUSEL_DIR = {
+	NEXT: 'Forward',
+	PREV: 'Backward',
+};
+
+const AttractionsCarousel = (props: TAttractionsCarousel) => {
+	const { routeSectionsData, index } = props;
+	const isDesktop =
+		useSelector(state => getDeviceType(state)) === DEVICE_TYPE.DESKTOP;
+	const attractionsList = extractAttractionsData({ routeSectionsData });
+
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+	const swiperRef = useRef<SwiperRefActions | null>(null);
+
+	const handleCarouselNext = () => {
+		swiperRef.current?.nextSlide();
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]: CAROUSEL_DIR.NEXT,
+			[ANALYTICS_PROPERTIES.SECTION]: 'Top attractions covered on route',
+		});
+	};
+
+	const handleCarouselPrev = () => {
+		swiperRef.current?.prevSlide();
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]: CAROUSEL_DIR.PREV,
+			[ANALYTICS_PROPERTIES.SECTION]: 'Top attractions covered on route',
+		});
+	};
+
+	const topAttractions = attractionsList?.map((attraction, index) => (
+		<AttractionCard
+			{...attraction}
+			index={index}
+			isMobile={!isDesktop}
+			key={attraction.name}
+		/>
+	));
+	return (
+		<CarouselSection key={index}>
+			<CarouselContainer>
+				<HeadingContainer>
+					<SectionHeading>
+						{strings.HOHO.TOP_ATTRACTIONS}
+					</SectionHeading>
+					<Conditional if={isDesktop && topAttractions.length > 5}>
+						<NavigationButtons
+							showLeftArrow={showLeftArrow}
+							showRightArrow={showRightArrow}
+							prevSlide={handleCarouselPrev}
+							nextSlide={handleCarouselNext}
+						/>
+					</Conditional>
+				</HeadingContainer>
+				<SwiperContainer>
+					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
+						<Swiper
+							slidesToScrollBy={5}
+							slidesToShow={5}
+							swiperRef={swiperRef}
+							onSlideChanged={onSlideChanged}
+							slideWidth={'145px'}
+						>
+							{topAttractions}
+						</Swiper>
+						<Gallery $singleRow={true}>{topAttractions}</Gallery>
+					</RenderOneOf>
+				</SwiperContainer>
+			</CarouselContainer>
+		</CarouselSection>
+	);
+};
+export default AttractionsCarousel;

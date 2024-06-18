@@ -2240,6 +2240,33 @@ export const IT = {
 	WHY_VISIT_POI_NAME: '{0}: perché è da vedere?',
 	HIGHLIGHTS: 'Punti salienti',
 	SEE_MORE_DESCRIPTION: 'Scopri di più',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Fermate e attrazioni',
+		HOP_ON_OFF_AT: 'Sali e scendi a qualsiasi di queste {0} fermate',
+		TIMINGS_FREQUENCY: 'Orari e frequenza',
+		TOUR_DURATION: 'Durata del tour',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'Guarda la posizione',
+		TOP_ATTRACTIONS: 'Attrazioni principali',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Scegli il tuo tour',
+		SELECT_A_TOUR: 'Seleziona un tour',
+		SELECT_TOUR_TO_CONTINUE: 'Scegli il tour per continuare',
+		HOP_ON_OFF_ANYTIME: 'Sali e scendi quando vuoi: ',
+		SELECT_PREFFERED_TIME: 'Scegli il tuo orario',
+		SELECT_TIMESLOT: 'Scegli una fascia oraria',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Scegli una fascia oraria per continuare',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Cosa è incluso',
+			Routes: 'Itinerari',
+			Details: 'Dettagli',
+			Reviews: 'Recensioni',
+		},
+	},
 
 	BROADWAY_FEE: 'Il prezzo include una tassa di servizio di {0}.',
 

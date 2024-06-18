@@ -89,7 +89,6 @@ const MapSection = ({
 		<Wrapper onClick={e => e.stopPropagation()}>
 			<Conditional if={latitude}>
 				<AddressWrapper onClick={handleAddressClick}>
-					{/* @ts-expect-error TS(2741): Property 'otherProps' is missing in type '{ stroke... Remove this comment to see the full error message */}
 					<MapIconSvgNew stroke={colors.GREY_DS.G2} />
 					<p
 						className={`address-detail ${

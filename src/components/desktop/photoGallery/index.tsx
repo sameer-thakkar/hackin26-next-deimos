@@ -67,6 +67,7 @@ type PhotoGalleryProps = {
 	onClose: () => void;
 	onTabClick?: (tabState: TabState) => void;
 	onImagePreviewClick?: (tabState: TabState, index: number) => void;
+	onActiveIndexChange?: (index: number) => void;
 };
 
 const PhotoGallery = ({
@@ -78,6 +79,7 @@ const PhotoGallery = ({
 	onClose,
 	onTabClick,
 	onImagePreviewClick,
+	onActiveIndexChange,
 }: PhotoGalleryProps) => {
 	const modalRef = useRef<HTMLDivElement | null>(null);
 	const {
@@ -95,19 +97,34 @@ const PhotoGallery = ({
 	} = usePhotoGallery({
 		imageUploads,
 		reviews,
+		onActiveIndexChange,
 	});
+
+	useEffect(() => {
+		setActiveIndex(0);
+	}, [activeSection]);
 
 	useEffect(() => {
 		setActiveIndex(initialIndex);
 
-		if (activeSection !== TAB_STATES.GALLERY) {
+		if (activeSection !== TAB_STATES.GALLERY && reviews.length) {
 			handleTabClick(TAB_STATES.GALLERY);
 		}
 	}, [showGallery]);
 
 	useEffect(() => {
-		setActiveIndex(0);
-	}, [activeSection]);
+		activeElementRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+		});
+	}, [activeElementRef.current]);
+
+	useEffect(() => {
+		activeElementRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+		});
+	}, [activeElementRef.current]);
 
 	const GalleryTabClassnames = classNames({
 		active: activeSection === TAB_STATES.GALLERY,

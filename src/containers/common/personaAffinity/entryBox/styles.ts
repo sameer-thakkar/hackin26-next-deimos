@@ -79,7 +79,7 @@ export const Gallery = styled.div<{ $singleRow?: boolean }>`
 	column-gap: 0.75rem;
 	overflow-x: auto;
 	width: 100%;
-	padding: 0 1.5rem;
+	padding: 0 1rem;
 	white-space: nowrap;
 
 	&::-webkit-scrollbar {

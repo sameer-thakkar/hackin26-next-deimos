@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Transition } from 'react-transition-group';
 
 const defaultAnimationDuration = 300;
+const defaultTimingFunction = 'cubic-bezier(0.3, 1, 0.7, 1)';
 
 const transitionStyles = (enterTransitionDelayString = '100ms') => ({
 	entering: {
@@ -22,6 +23,7 @@ interface SlideInAnimateProps {
 	wrapperQAMarker?: string;
 	additionalStyles?: React.CSSProperties;
 	enterTransitionDelayString?: string;
+	timingFunction?: string;
 }
 
 export function SlideInAnimate({
@@ -29,6 +31,7 @@ export function SlideInAnimate({
 	children,
 	WrapperComponent = 'div',
 	animateDurationInMS = defaultAnimationDuration,
+	timingFunction = defaultTimingFunction,
 	noAnimateOnExit = false,
 	wrapperQAMarker,
 	additionalStyles,
@@ -50,7 +53,7 @@ export function SlideInAnimate({
 						...additionalStyles,
 						transition: noAnimateOnExit
 							? ''
-							: `transform ${animateDurationInMS}ms cubic-bezier(0.3, 1, 0.7, 1)`,
+							: `transform ${animateDurationInMS}ms ${timingFunction}`,
 						...(transitionStylesWithDelay as any)[
 							state as keyof typeof transitionStyles
 						],

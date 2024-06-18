@@ -21,6 +21,7 @@ type PhotoGalleryProps = {
 	onClose?: () => void;
 	onOpen?: () => void;
 	reviews: Review[];
+	onActiveIndexChange?: (index: number) => void;
 };
 
 export const TAB_STATES = {
@@ -33,6 +34,7 @@ export const usePhotoGallery = ({
 	onClose,
 	onOpen,
 	reviews,
+	onActiveIndexChange,
 }: PhotoGalleryProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [jumpToIndex, setJumpToIndex] = useState(0);
@@ -85,6 +87,10 @@ export const usePhotoGallery = ({
 			});
 		}
 	}, [containerRef, activeSection]);
+
+	useEffect(() => {
+		onActiveIndexChange?.(jumpToIndex);
+	}, [jumpToIndex]);
 
 	useEffect(() => {
 		if (activeElementRef.current) {

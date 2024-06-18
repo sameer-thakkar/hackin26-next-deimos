@@ -2239,6 +2239,34 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	WHY_VISIT_POI_NAME: '{0} – ein unvergessliches Erlebnis',
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'Mehr anzeigen',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Haltestellen und Attraktionen',
+		HOP_ON_OFF_AT: 'Steigen Sie an diesen {0} Stationen ein/aus',
+		TIMINGS_FREQUENCY: 'Fahrzeiten und Häufigkeit',
+		TOUR_DURATION: 'Dauer der Tour',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'Standort anzeigen',
+		TOP_ATTRACTIONS: 'Top-Attraktionen',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Wählen Sie Ihre gewünschte Tour',
+		SELECT_A_TOUR: 'Tour wählen',
+		SELECT_TOUR_TO_CONTINUE: 'Wählen Sie eine Tour aus, um fortzufahren',
+		HOP_ON_OFF_ANYTIME: 'Ein- und Aussteigen jederzeit möglich zwischen',
+		SELECT_PREFFERED_TIME: 'Wählen Sie Ihre gewünschte Zeit',
+		SELECT_TIMESLOT: 'Zeitfenster wählen',
+		SELECT_TIMESLOT_TO_CONTINUE:
+			'Wählen Sie ein Zeitfenster, um fortzufahren',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Inklusive',
+			Routes: 'Routen',
+			Details: 'Details',
+			Reviews: 'Bewertungen',
+		},
+	},
 
 	BROADWAY_FEE: 'Preis enthält eine Servicegebühr von {0}',
 

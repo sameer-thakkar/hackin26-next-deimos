@@ -1,0 +1,69 @@
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+
+import Conditional from 'Components/common/conditional';
+import ReviewSectionDesktop from 'Components/desktop/reviewSection';
+import ReviewSectionMobile from 'Components/mobile/reviewSection';
+
+import PlatformUtils from 'Utils/platformUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { getProduct } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+const ReviewSectionWrapper = styled.div`
+	.title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
+
+	.review-banner {
+		z-index: 0;
+	}
+
+	@media (max-width: 768px) {
+		.title {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		}
+	}
+`;
+
+const HopOnHopOffReviewsSection = ({ tgid }: { tgid: number }) => {
+	const { query } = useRouter();
+	const product = useSelector(state => getProduct(state, tgid));
+	const { reviewsDetails, topReviews } = product;
+	const { reviewsCount, averageRating, showRatings, reviewCountries } =
+		reviewsDetails;
+
+	if (!(showRatings && topReviews && topReviews.length > 0)) return null;
+
+	const isMobile = !PlatformUtils.isDesktop();
+
+	const ReviewSection = isMobile ? ReviewSectionMobile : ReviewSectionDesktop;
+
+	return (
+		<ReviewSectionWrapper id='Ratings & Reviews'>
+			<div className='title'>{strings.PPRS_RATINGS_AND_REVIEWS}</div>
+			<Conditional
+				if={showRatings && topReviews && topReviews.length > 0}
+			>
+				<ReviewSection
+					product={product}
+					params={query}
+					userReviews={getReviewsWithImageUrls(product?.topReviews)}
+					reviewCountries={reviewCountries}
+					averageRating={averageRating}
+					showCount={5}
+					compactHeader
+					totalReviews={reviewsCount}
+				/>
+			</Conditional>
+		</ReviewSectionWrapper>
+	);
+};
+
+export default HopOnHopOffReviewsSection;

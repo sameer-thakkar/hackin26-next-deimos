@@ -1072,6 +1072,29 @@ export const productHasSpecialOffer = ({ microBrandsHighlight }: any) => {
 	return offerStillValid && specialOfferExists;
 };
 
+export const getHohoDescriptors = (microBrandsHighlight: string) => {
+	const operatingHoursRegex =
+		/operating hours DoNotTranslate\s*([\d\w\s\-:]+)\s*/;
+	const frequencyRegex = /frequency DoNotTranslate\s*([\d\w\s\-]+)\s*/;
+	const startingStop = /starting stop DoNotTranslate\s*([\d\w\s\-,\.]+)\s*/;
+
+	const operatingHoursMatch = operatingHoursRegex.exec(microBrandsHighlight);
+	const frequencyMatch = frequencyRegex.exec(microBrandsHighlight);
+	const startingStopMatch = startingStop.exec(microBrandsHighlight);
+
+	const operatingHours = operatingHoursMatch
+		? operatingHoursMatch[1]?.trim()
+		: null;
+	const frequency = frequencyMatch ? frequencyMatch[1]?.trim() : null;
+	const startStop = startingStopMatch ? startingStopMatch[1]?.trim() : null;
+
+	return {
+		frequency,
+		operatingHours,
+		startStop,
+	};
+};
+
 export const getBookPageInstructions = (product: any) =>
 	product?.selectPageInstructions;
 
@@ -1903,3 +1926,7 @@ export const getThumbnailFromYTVideoUrl = (videoUrl: string) => {
 
 export const isLttCollectionId = (product: any) =>
 	getPrimaryCollectionId(product) === LTD_COLLECTION_ID;
+
+export const isHopOnHopOffRevampEligible = (product: any) =>
+	getPrimarySubCategoryId(product) === 1011 ||
+	getPrimarySubCategoryId(product) === 1009;

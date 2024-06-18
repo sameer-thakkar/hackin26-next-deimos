@@ -12,6 +12,7 @@ module.exports = function (file, api) {
 		Link: '@headout/aer/src/atoms/Link',
 		Image: '@headout/aer/src/atoms/Image',
 		Input: '@headout/aer/src/atoms/Input',
+		RouteTimeline: '@headout/aer/src/atoms/RouteTimeline',
 		Icon: '@headout/aer/src/atoms/Icon',
 		PhoneInput: '@headout/aer/src/atoms/PhoneInput',
 		Dropdown: '@headout/aer/src/atoms/Dropdown',

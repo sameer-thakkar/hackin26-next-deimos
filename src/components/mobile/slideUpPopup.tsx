@@ -107,7 +107,7 @@ const Background = styled.div`
 	transition: 300ms cubic-bezier(0.7, 0, 0.3, 1);
 `;
 
-const Header = styled.div<{ headerPaddingBottom?: number }>`
+export const Header = styled.div<{ headerPaddingBottom?: number }>`
 	display: grid;
 	grid-template-columns: 1fr 1.25rem;
 	padding: 1rem;
@@ -274,6 +274,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 									)
 								}
 								data-qa-marker='mobile-popup-close-button'
+								className='mobile-popup-close-button'
 							>
 								<CloseMin
 									width={closeBtnDimensions}

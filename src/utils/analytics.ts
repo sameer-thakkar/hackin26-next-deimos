@@ -896,3 +896,33 @@ export const trackItineraryEditButtonClicked = (type: string) =>
 		eventName: 'Itinerary Card Edit Button Clicked',
 		[ANALYTICS_PROPERTIES.TYPE]: type,
 	});
+
+export const trackSectionViewedEvent = (
+	sectionIds: string[],
+	threshold = 0.25,
+) => {
+	const observedElements = sectionIds.map(id => document.getElementById(id));
+	const observer = new IntersectionObserver(
+		entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					const rank = sectionIds.indexOf(entry.target.id) + 1;
+					trackEvent({
+						eventName:
+							ANALYTICS_EVENTS.MICROSITE_PAGE_SECTION_VIEWED,
+						[ANALYTICS_PROPERTIES.SECTION]: entry.target.id,
+						[ANALYTICS_PROPERTIES.RANKING]: rank,
+					});
+					observer.unobserve(entry.target);
+				}
+			});
+		},
+		{ threshold },
+	);
+
+	observedElements.forEach(element => {
+		if (element) {
+			observer.observe(element);
+		}
+	});
+};

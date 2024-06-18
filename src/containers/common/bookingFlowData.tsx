@@ -38,9 +38,11 @@ import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getPrimarySubCategoryId,
 	getProductPageTitle,
 	getTourCityCode,
 	hasComboVariants,
+	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
@@ -119,6 +121,7 @@ type BookingFlowDataProps = {
 		calculatedHref: string;
 		calculatedPagesRoute: string;
 	};
+	showHopOnHopOffRevampExperiment?: boolean;
 };
 
 type BookingFlowDataState = any;
@@ -202,8 +205,13 @@ class BookingFlowData extends Component<
 	}
 
 	componentDidUpdate(prevProps: BookingFlowDataProps) {
-		const { product, pricing, citiesMap, supportedPaymentMethods } =
-			this.props;
+		const {
+			product,
+			pricing,
+			citiesMap,
+			supportedPaymentMethods,
+			showHopOnHopOffRevampExperiment,
+		} = this.props;
 		const { hasDataLoaded, initializedCheckoutLibrary } = this.state;
 		if (prevProps.pricing !== pricing) {
 			if (pricing && product && !hasDataLoaded) {
@@ -218,7 +226,12 @@ class BookingFlowData extends Component<
 				);
 			}
 		}
-		if (product && pricing && citiesMap) {
+		if (
+			product &&
+			pricing &&
+			citiesMap &&
+			!showHopOnHopOffRevampExperiment
+		) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
 		if (
@@ -434,6 +447,7 @@ class BookingFlowData extends Component<
 				'pax',
 			) ||
 				location.query?.slug?.includes('pax'));
+		const isHopOnHopOff = isHopOnHopOffRevampEligible(product);
 
 		const shouldHideHeader = [
 			...POST_CHECKOUT_STAGES,
@@ -444,7 +458,8 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			isHOHOPaxSelection
+			isHOHOPaxSelection ||
+			isHopOnHopOff
 		) {
 			return null;
 		}

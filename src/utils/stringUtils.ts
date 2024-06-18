@@ -22,7 +22,7 @@ export const getFirstLastName = (fullName: any) => {
 	};
 };
 
-export const capitalizeFirstLetter = (str: any) => {
+export const capitalizeFirstLetter = (str: any): string => {
 	if (str) {
 		return str
 			.split(' ')

@@ -19,6 +19,7 @@ import { domainConfig } from 'Reducers/domainConfig';
 import { faqStore } from 'Reducers/faq';
 import { fetchingStatus, fetchStore } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
+import { itineraryStore } from 'Reducers/itinerary';
 import { languageReducer } from 'Reducers/language';
 import { membershipReducer } from 'Reducers/membership';
 import { orderList } from 'Reducers/order';
@@ -92,6 +93,7 @@ const rootReducer = combineReducers({
 	airportTransfersBookingDataStore,
 	membershipData: membershipReducer,
 	poiStore,
+	itineraryStore,
 	promoStore,
 });
 

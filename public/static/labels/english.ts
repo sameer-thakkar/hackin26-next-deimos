@@ -2288,6 +2288,33 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	WHY_VISIT_POI_NAME: 'Why visit {0}?',
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'See more',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Stops & nearby attractions',
+		HOP_ON_OFF_AT: 'Hop on and hop off at any of these {0} stops',
+		TIMINGS_FREQUENCY: 'Timings & frequency',
+		TOUR_DURATION: 'Tour duration',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'View Location',
+		TOP_ATTRACTIONS: 'Top attractions covered',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Select your preferred tour',
+		SELECT_A_TOUR: 'Select a tour',
+		SELECT_TOUR_TO_CONTINUE: 'Select a tour to continue',
+		HOP_ON_OFF_ANYTIME: 'Hop on hop off any time between',
+		SELECT_PREFFERED_TIME: 'Select your preferred time',
+		SELECT_TIMESLOT: 'Select a time slot',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Select a time slot to continue',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Inclusions',
+			Routes: 'Routes',
+			Details: 'Details',
+			Reviews: 'Reviews',
+		},
+	},
 
 	BROADWAY_FEE: 'Price includes a {0} service fee',
 

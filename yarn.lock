@@ -2157,9 +2157,9 @@
   dependencies:
     "@hapi/hoek" "^8.3.0"
 
-"@headout/aer@headout/aer#ca8bfef89a5a0f5109ac94c5aa7a57adfebbc52c":
+"@headout/aer@headout/aer#da1f59a603327f20099c3506d7bbc2c5a112aeac":
   version "0.1.7"
-  resolved "git+ssh://git@github.com/headout/aer.git#ca8bfef89a5a0f5109ac94c5aa7a57adfebbc52c"
+  resolved "git+ssh://git@github.com/headout/aer.git#da1f59a603327f20099c3506d7bbc2c5a112aeac"
   dependencies:
     "@googlemaps/js-api-loader" "^1.16.6"
     "@googlemaps/polyline-codec" "^1.0.28"
@@ -2185,7 +2185,6 @@
     axios "^0.26.1"
     dayjs "^1.11.0"
     fuse.js "^6.6.2"
-    jotai "^2.8.0"
     react-native-shadow-2 "^6.0.6"
 
 "@headout/brok@1.1.2":
@@ -4321,10 +4320,15 @@
   dependencies:
     "@types/node" "*"
 
-"@types/google.maps@^3.54.0":
-  version "3.54.0"
-  resolved "https://registry.yarnpkg.com/@types/google.maps/-/google.maps-3.54.0.tgz#e1cd94b04edd47030644897105186e1b47a25024"
-  integrity sha512-b1MBy2eGrZoEFLnzq1RrlHbfzuWHz+Nitgqbb5N+MFA0kAUv0kYPmAXtczpb4dHlFZyu58EYzcKXtWNqSInyXg==
+"@types/geojson@*":
+  version "7946.0.14"
+  resolved "https://registry.yarnpkg.com/@types/geojson/-/geojson-7946.0.14.tgz#319b63ad6df705ee2a65a73ef042c8271e696613"
+  integrity sha512-WCfD5Ht3ZesJUsONdhvm84dmzWOiOzOAqOncN0++w0lBw1o8OuDNJF2McvvCef/yBqb/HYRahp1BYtODFQ8bRg==
+
+"@types/google.maps@^3.55.5":
+  version "3.55.9"
+  resolved "https://registry.yarnpkg.com/@types/google.maps/-/google.maps-3.55.9.tgz#3bbe1d044d9b999392a359fb37b0de2545ac53c4"
+  integrity sha512-phaOMtezbT3NaXPKiI3m0OosUS7Nly0auw3Be5s/CgMWLVoDAUP1Yb/Ld0TRoRp8ibrlT4VqM5kmzfvUA0UNLQ==
 
 "@types/googlepay@^0.6.2":
   version "0.6.4"
@@ -4419,6 +4423,13 @@
   version "0.0.29"
   resolved "https://registry.yarnpkg.com/@types/json5/-/json5-0.0.29.tgz#ee28707ae94e11d2b827bcbe5270bcea7f3e71ee"
   integrity sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==
+
+"@types/leaflet@^1.9.9":
+  version "1.9.12"
+  resolved "https://registry.yarnpkg.com/@types/leaflet/-/leaflet-1.9.12.tgz#a6626a0b3fba36fd34723d6e95b22e8024781ad6"
+  integrity sha512-BK7XS+NyRI291HIo0HCfE18Lp8oA30H1gpi1tf0mF3TgiCEzanQjOqNZ4x126SXzzi2oNSZhZ5axJp1k0iM6jg==
+  dependencies:
+    "@types/geojson" "*"
 
 "@types/lodash.isequal@^4.5.6":
   version "4.5.6"
@@ -12228,11 +12239,6 @@ jetifier@^1.6.2:
   version "1.6.8"
   resolved "https://registry.yarnpkg.com/jetifier/-/jetifier-1.6.8.tgz#e88068697875cbda98c32472902c4d3756247798"
   integrity sha512-3Zi16h6L5tXDRQJTb221cnRoVG9/9OvreLdLU2/ZjRv/GILL+2Cemt0IKvkowwkDpvouAU1DQPOJ7qaiHeIdrw==
-
-jotai@^2.8.0:
-  version "2.8.2"
-  resolved "https://registry.yarnpkg.com/jotai/-/jotai-2.8.2.tgz#daa4333716868675c95c3b0b90d587768717ff31"
-  integrity sha512-AU+EU82YqP94izfbGYQQL3oa/06gmn+Ijf/CKx0QybAURtbqh2e4N6zA2fxeIh0JEUgASF6z5IhagJ8NicR95A==
 
 jpeg-js@^0.4.1, jpeg-js@^0.4.3:
   version "0.4.4"

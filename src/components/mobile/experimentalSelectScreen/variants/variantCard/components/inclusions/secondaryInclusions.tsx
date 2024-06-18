@@ -72,7 +72,7 @@ const AccordionContent = styled.div<{ isOpen: boolean }>`
 	li:last-child {
 		margin-bottom: 0 !important;
 	}
-  
+
 	.child-content {
 		padding: 1.2rem 1.2rem 0 1.2rem;
 	}

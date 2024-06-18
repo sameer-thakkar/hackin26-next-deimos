@@ -50,6 +50,7 @@ import {
 	getURLSlugForEntity,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
+	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
@@ -151,6 +152,7 @@ export const getBookingFlowRoute = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId,
 	showFullScreenPax,
+	hohoExperimentVariant,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -179,6 +181,7 @@ export const getBookingFlowRoute = ({
 				showPaymentDetails: true,
 			}),
 			...(showFullScreenPax && { showFullScreenPax }),
+			...(hohoExperimentVariant && { hohoExperimentVariant }),
 		},
 		{ sort: false },
 	);
@@ -204,6 +207,7 @@ export const getBookingFlowUrl = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
+	hohoExperimentVariant = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
@@ -231,6 +235,7 @@ export const getBookingFlowUrl = ({
 				}),
 			...(source && { source }),
 			...(showFullScreenPax && { showFullScreenPax }),
+			...(hohoExperimentVariant && { hohoExperimentVariant }),
 		},
 		{ sort: false },
 	);
@@ -677,6 +682,7 @@ export const getAnalyticsFlowType = (product?: any) => {
 			? ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT
 			: ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT;
 	}
+	if (isHopOnHopOffRevampEligible(product)) return 'Hop-On Hop-Off';
 
 	switch (product?.flowType) {
 		case BOOKING_FLOW_TYPE.SEATMAP:

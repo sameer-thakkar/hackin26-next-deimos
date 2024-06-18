@@ -70,7 +70,7 @@ const RatingsStarsAndAverage = ({
 
 			<Conditional if={ratingsCount && showRatings}>
 				<LSpan className='ratings-count'>
-					{kFormattedRatingsCount} {reviewLabel?.toLowerCase()}
+					{kFormattedRatingsCount} {reviewLabel?.toLowerCase?.()}
 				</LSpan>
 			</Conditional>
 		</Wrapper>

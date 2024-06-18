@@ -451,7 +451,7 @@ const GhostViewSection = styled.div`
 	height: 3rem;
 `;
 
-const DropdownContainer = styled.div`
+export const DropdownContainer = styled.div`
 	display: flex;
 	position: absolute;
 	top: 3rem;

@@ -43,6 +43,7 @@ const REVAMP_SELECT_PAGE = 'Revamped Select Page - 2';
 const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.2';
+const HOHO_REVAMP = 'HOHO Select Page';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
 
 export const EXPERIMENT_NAMES = {
@@ -52,6 +53,7 @@ export const EXPERIMENT_NAMES = {
 	GOOGLE_PAY,
 	GUIDED_TOUR,
 	GUIDED_TOUR_LANG_FILTERS,
+	HOHO_REVAMP,
 	HOLIDAY_BANNER_VISIBILITY,
 	MB_FULLFILLED_BY_HEADOUT,
 	MULTI_CITIES_CONFIRMATION,

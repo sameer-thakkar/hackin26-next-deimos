@@ -809,6 +809,7 @@ class ProductPageElements extends ProductPageBase {
 			experienceVideo,
 			descriptors,
 		} = product;
+
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);

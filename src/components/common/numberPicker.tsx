@@ -3,6 +3,8 @@ import styled from 'styled-components';
 
 import { MinusIcon, PlusIcon } from 'Assets/svg/mobile/bookingPage';
 
+import { TRIGGERED_BY } from 'Constants/analytics';
+
 type OwnProps = {
 	onChange?: (...args: any[]) => any;
 	step?: number;
@@ -61,7 +63,7 @@ class NumberPicker extends React.Component<Props> {
 	componentDidMount() {
 		const { value, minValue, maxValue, onChange } = this.props;
 		if (value >= minValue && value <= maxValue) {
-			onChange?.(value, false);
+			onChange?.(value, false, { triggeredBy: TRIGGERED_BY.AUTOMATIC });
 		}
 	}
 
@@ -79,7 +81,7 @@ class NumberPicker extends React.Component<Props> {
 		}
 		const newValue = Math.min(value + step, maxValue);
 		if (onChange) {
-			onChange(newValue, true);
+			onChange(newValue, true, { triggeredBy: TRIGGERED_BY.USER });
 		}
 	};
 
@@ -90,7 +92,7 @@ class NumberPicker extends React.Component<Props> {
 		}
 		const newValue = Math.max(value - step, minValue);
 		if (onChange) {
-			onChange(newValue, true);
+			onChange(newValue, true, { triggeredBy: TRIGGERED_BY.USER });
 		}
 	};
 

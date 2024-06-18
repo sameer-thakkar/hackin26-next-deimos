@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Transition } from 'react-transition-group';
 
 const animationDurationInMS = 300;
+const defaultTimingFunction = 'cubic-bezier(0.3, 1, 0.7, 1)';
 
 const transitionStyles = {
 	entering: { opacity: 1 },
@@ -17,6 +18,7 @@ interface FadeInAnimateProps {
 	animateDuration?: number;
 	noAnimateOnExit?: boolean;
 	wrapperQAMarker?: string;
+	animateTimingFunction?: string;
 }
 
 export function FadeInAnimate({
@@ -24,6 +26,7 @@ export function FadeInAnimate({
 	children,
 	WrapperComponent = 'div',
 	animateDuration = animationDurationInMS,
+	animateTimingFunction = defaultTimingFunction,
 	noAnimateOnExit = false,
 	wrapperQAMarker,
 }: FadeInAnimateProps) {
@@ -41,10 +44,11 @@ export function FadeInAnimate({
 				<WrapperComponent
 					data-qa-marker={wrapperQAMarker}
 					ref={nodeRef}
+					className='fade-in-animate'
 					style={{
 						transition: noAnimateOnExit
 							? ''
-							: `opacity ${animateDuration}ms cubic-bezier(0.3, 1, 0.7, 1)`,
+							: `opacity ${animateDuration}ms ${animateTimingFunction}`,
 						...transitionStyles[
 							state as keyof typeof transitionStyles
 						],

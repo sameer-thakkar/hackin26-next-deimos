@@ -36,9 +36,9 @@ describe('NumberPicker', () => {
 		const buttons = container.getElementsByClassName('action-handle');
 
 		await userEvent.click(buttons[1]);
-		expect(onChange).toHaveBeenCalledWith(6, true);
+		expect(onChange).toHaveBeenCalledWith(6, true, { triggeredBy: 'User' });
 		await userEvent.click(buttons[0]);
-		expect(onChange).toHaveBeenCalledWith(4, true);
+		expect(onChange).toHaveBeenCalledWith(4, true, { triggeredBy: 'User' });
 	});
 
 	it('should not increment or decrement when it is equal to min and max value respectively', async () => {

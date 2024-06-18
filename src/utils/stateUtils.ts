@@ -207,6 +207,10 @@ export const getItineraryProductId = (state: any, piid: any) => {
 	return tourGroupId;
 };
 
+export const getItineraries = (state: any, id: any) => {
+	return state?.itineraryStore?.[id];
+};
+
 export const getBanners = ({
 	state,
 	platform,

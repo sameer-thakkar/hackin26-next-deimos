@@ -2267,6 +2267,34 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WHY_VISIT_POI_NAME: '{0} : Pourquoi faut-il visiter ?',
 	HIGHLIGHTS: 'Points forts',
 	SEE_MORE_DESCRIPTION: 'Voir plus',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Arrêts et attractions à proximité',
+		HOP_ON_OFF_AT: "Montez et descendez à l'un de ces {0} arrêts.",
+		TIMINGS_FREQUENCY: 'Horaires et fréquence',
+		TOUR_DURATION: 'Durée du tour',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'Voir le lieu',
+		TOP_ATTRACTIONS: 'Principales attractions',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Sélectionnez votre tour préféré',
+		SELECT_A_TOUR: 'Sélectionner un tour',
+		SELECT_TOUR_TO_CONTINUE: 'Sélectionnez un tour pour continuer',
+		HOP_ON_OFF_ANYTIME: 'Montez et descendez à tout moment entre',
+		SELECT_PREFFERED_TIME: `Sélecti#onnez l'heure de votre choix`,
+		SELECT_TIMESLOT: 'Sélectionner un créneau horaire',
+		SELECT_TIMESLOT_TO_CONTINUE:
+			'Sélectionnez un créneau horaire pour continuer',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Inclus',
+			Routes: 'Itinéraires',
+			Details: 'Détails',
+			Reviews: 'Avis',
+		},
+	},
 
 	BROADWAY_FEE: 'Le prix comprend des frais de service de {0}.',
 

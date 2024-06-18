@@ -1,7 +1,7 @@
 import { ILayoutValue } from 'Components/common/image/interface';
 
 export interface ILogoSection {
-	clickUrl: string;
+	clickUrl?: string;
 	linkProps?: Record<string, any>;
 	layout?: ILayoutValue;
 	whitewash?: boolean;

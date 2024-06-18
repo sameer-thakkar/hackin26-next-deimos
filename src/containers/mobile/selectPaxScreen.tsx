@@ -134,7 +134,7 @@ const PaxSelectionWrapper = styled.div<{
 	}
 `;
 
-const PaxSelectionHeading = styled.h3<{
+export const PaxSelectionHeading = styled.h3<{
 	$isExperimentalSelectScreen?: boolean;
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -142,7 +142,7 @@ const PaxSelectionHeading = styled.h3<{
 		$isExperimentalSelectScreen ? '1rem' : '1.25rem'};
 `;
 
-const RemainingPaxCount = styled.div`
+export const RemainingPaxCount = styled.div`
 	display: flex;
 	justify-content: start;
 	align-items: center;
@@ -216,6 +216,9 @@ type selectPaxScreenProps = {
 	onFetchCheckoutMetadata: (...args: any[]) => any;
 	showInFullPage?: boolean;
 	disableBottomBar?: boolean;
+	sandboxId: string;
+	selectedSharedAirportTransferTier: string;
+	shouldShowRemainingAvailabilityText?: boolean;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
@@ -345,6 +348,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			checkoutMetadata,
 			location,
 			isCombo,
+			sandboxId,
+			shouldShowRemainingAvailabilityText = true,
 		} = this.props;
 
 		const { instantCheckout } = booking;
@@ -369,7 +374,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		const remainingText =
 			getSharedRemainingAvailabilityText(paxAvailability);
-		const hasSharedInventory = paxAvailability.length <= 1;
+		const hasSharedInventory = paxAvailability?.length <= 1;
 
 		return (
 			<SelectPaxScreenWrapper
@@ -426,7 +431,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						(hasSharedInventory ||
 							(paxAvailability as PaxAvailability[]).every(
 								availability => availability.remaining > 20,
-							))
+							)) &&
+						shouldShowRemainingAvailabilityText
 					}
 				>
 					<RemainingPaxCount>

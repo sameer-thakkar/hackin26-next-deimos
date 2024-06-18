@@ -5,6 +5,7 @@ declare module '*.svg' {
 
 declare namespace JSX {}
 
+declare module '@headout/aer/src/atoms/RouteDetails';
 declare namespace paypal {
 	type ButtonsOptions = {
 		createOrder?: (data: any, actions: any) => Promise<string>;

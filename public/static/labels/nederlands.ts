@@ -2220,6 +2220,33 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	WHY_VISIT_POI_NAME: 'Waarom {0} bezoeken?',
 	HIGHLIGHTS: 'Hoogtepunten',
 	SEE_MORE_DESCRIPTION: 'Meer',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Stops en attracties in de buurt',
+		HOP_ON_OFF_AT: 'Stap in en uit bij elk elk van deze {0} stops',
+		TIMINGS_FREQUENCY: 'Vertrektijden en frequentie',
+		TOUR_DURATION: 'Duur van de tour',
+		EVERY_X_MINS: 'Every {0}',
+		VIEW_LOCATION: 'Bekijk locatie',
+		TOP_ATTRACTIONS: 'Topattracties die aan bod komen',
+		ROUTES_SCHEDULES: 'Routes & Schedule',
+
+		SELECT_PREFFERED_TOUR: 'Selecteer de tour van jouw voorkeur',
+		SELECT_A_TOUR: 'Selecteer een tour',
+		SELECT_TOUR_TO_CONTINUE: 'Selecteer een tour om verder te gaan',
+		HOP_ON_OFF_ANYTIME: 'Stap in en uit op elk gewenst moment',
+		SELECT_PREFFERED_TIME: 'Selecteer de tijd van je voorkeur',
+		SELECT_TIMESLOT: 'Selecteer een tijdslot',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Selecteer een tijdslot om verder te gaan',
+		SHOW_ALL_PHOTOS: 'Show all photos',
+		NEXT_ON: 'Next on',
+
+		CONTENT_TABS: {
+			Inclusions: 'Inclusies',
+			Routes: 'Routes',
+			Details: 'Details',
+			Reviews: 'Reviews',
+		},
+	},
 
 	BROADWAY_FEE: 'De prijs is inclusief servicekosten van {0}',
 

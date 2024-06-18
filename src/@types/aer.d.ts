@@ -55,6 +55,10 @@ declare module '@headout/aer/src/molecules/DateListItem' {
 	export default React.Component;
 }
 
+declare module '@headout/aer/src/molecules/RouteTimeline' {
+	export default React.Component;
+}
+
 declare module '@headout/aer/src/tokens/typography' {
 	export default function getFontDetailsByLabel(label: string): string;
 }

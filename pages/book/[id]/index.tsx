@@ -54,6 +54,7 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
+	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
@@ -95,6 +96,7 @@ import {
 } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
+import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
 	resetBookingStore,
@@ -156,6 +158,7 @@ const BookingFlow = (props: any) => {
 		comboSubstep,
 		showRevampExperiment,
 		showLangFiltersExperiment,
+		showHopOnHopOffRevampExperiment,
 	} = props;
 	const dispatch = useDispatch();
 	const {
@@ -297,7 +300,13 @@ const BookingFlow = (props: any) => {
 		<>
 			<HelmetUtilities {...helmetFunctions} />
 			<SmartLook cookies={cookies} />
-			<BookingFlowData {...props} variantId={variantFromUrl}>
+			<BookingFlowData
+				{...props}
+				variantId={variantFromUrl}
+				showHopOnHopOffRevampExperiment={
+					showHopOnHopOffRevampExperiment
+				}
+			>
 				<BookingFlowRoute
 					// @ts-expect-error TS(2322): Type '{ calculatedLocationFromQuery: any; isServer... Remove this comment to see the full error message
 					calculatedLocationFromQuery={calculatedLocationFromQuery}
@@ -308,6 +317,9 @@ const BookingFlow = (props: any) => {
 					comboSubstep={comboSubstep}
 					showRevampExperiment={showRevampExperiment}
 					showLangFiltersExperiment={showLangFiltersExperiment}
+					showHopOnHopOffRevampExperiment={
+						showHopOnHopOffRevampExperiment
+					}
 				/>
 			</BookingFlowData>
 		</>
@@ -405,11 +417,19 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 
 		const isCombo = isComboVariantFromProduct(product, variantId);
+		const isHOHO = isHopOnHopOffRevampEligible(product);
 
 		const airportTransferForTourCitiesPromise: any[] = [];
 		if (isPrivateAirportTransferFlow) {
 			airportTransferForTourCitiesPromise.push(
 				store.dispatch(fetchAirportsForTourCity(id)),
+			);
+		}
+
+		const hohoItineraryPromise: any[] = [];
+		if (isHOHO) {
+			hohoItineraryPromise.push(
+				store.dispatch(fetchItineraryData({ id: id, sections: true })),
 			);
 		}
 
@@ -459,6 +479,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		await Promise.all([
 			...calendarAPIFetchPromises,
 			...airportTransferForTourCitiesPromise,
+			...hohoItineraryPromise,
 			fetchAndSetCustomFieldsToPricingStore({
 				id,
 				state: store.getState(),
@@ -553,6 +574,18 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showRevampExperiment = false;
+	let showHopOnHopOffRevampExperiment = false;
+
+	if (
+		isHopOnHopOffRevampEligible(product) &&
+		(query.hohoExperimentVariant === VARIANTS.TREATMENT ||
+			cookies['hohoExperimentVariant'] === VARIANTS.TREATMENT)
+	) {
+		showHopOnHopOffRevampExperiment = true;
+		if (!cookies['hohoExperimentVariant']) {
+			cookie.set(ctx, 'hohoExperimentVariant', VARIANTS.TREATMENT);
+		}
+	}
 
 	if (
 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
@@ -562,7 +595,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		id &&
 		product &&
 		!isGuidedTourExperiment(product) &&
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+		!showHopOnHopOffRevampExperiment
 	) {
 		if (query?.experimentVariant) {
 			if (query?.experimentVariant === VARIANTS.TREATMENT) {
@@ -585,6 +619,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const experimentVariants = {
 		showRevampExperiment,
 		showLangFiltersExperiment: true,
+		showHopOnHopOffRevampExperiment,
 	};
 
 	const { livePricingSupported } = product || {};

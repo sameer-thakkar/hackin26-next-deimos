@@ -76,7 +76,7 @@ const AggregatedCountries = ({
 			<WrapperContainer
 				ref={wrapperRef}
 				$hasSlideAnimation={slideAnimation}
-				className={`lang-${lang}`}
+				className={`lang-${lang} review-banner`}
 			>
 				<CountryFlagsContainer className={`country-flags lang-${lang}`}>
 					<CountryFlagList

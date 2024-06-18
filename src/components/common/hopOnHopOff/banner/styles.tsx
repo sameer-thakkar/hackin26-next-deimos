@@ -1,0 +1,166 @@
+import styled from 'styled-components';
+
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const Banner = styled.div`
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding: 1rem 0 2.25rem;
+	background-color: #150029;
+	z-index: 1;
+	position: relative;
+	overflow: hidden;
+
+	@media (max-width: 768px) {
+		padding: 1.25rem 1rem 1.25rem;
+	}
+`;
+
+export const BannerContentWrapper = styled.div`
+	width: 75rem;
+	margin: 0 auto;
+	z-index: 2;
+	position: relative;
+
+	@media (max-width: 768px) {
+		width: 100%;
+		margin: 0;
+	}
+`;
+
+export const ReviewSection = styled.div`
+	display: flex;
+	align-items: center;
+	color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
+	cursor: pointer;
+	margin-bottom: 0.5rem;
+
+	.rating-count {
+		margin-left: 0.25rem;
+		margin-right: 0.125rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
+	}
+
+	.review-count {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+		.underline {
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+	}
+	@media (max-width: 768px) {
+		margin-bottom: 0.25rem;
+
+		svg {
+			height: 0.875rem;
+			width: 0.875rem;
+		}
+		.rating-count {
+			margin: 0 0.125rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+		.review-count {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			.underline {
+				text-decoration: none;
+			}
+		}
+	}
+`;
+
+export const ExperienceTitle = styled.h1`
+	max-width: 43.125rem;
+	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
+	color: ${COLORS.BRAND_COLORS.WHITE};
+
+	@media (max-width: 768px) {
+		max-width: 100%;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+	}
+`;
+
+export const DescriptorSection = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	margin-top: 12px;
+	gap: 0.5rem;
+
+	.descriptor {
+		display: flex;
+		justify-content: start;
+		align-items: start;
+		max-width: 43.125rem;
+		color: ${COLORS.BRAND_COLORS.WHITE}CC;
+
+		.content {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		}
+
+		svg {
+			height: 0.875rem;
+			width: 0.875rem;
+			min-width: 0.875rem;
+			margin: 1px 0.375rem 0 0;
+			path {
+				stroke: ${COLORS.BRAND_COLORS.WHITE}CC;
+			}
+		}
+
+		.details {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			font-size: 0.9375rem;
+			margin-left: 0.375rem;
+			margin-top: 0.0625rem;
+			text-decoration: underline;
+			cursor: pointer;
+			min-width: fit-content;
+			color: ${COLORS.BRAND_COLORS.WHITE}F0;
+
+			@media (max-width: 768px) {
+				font-size: 14px;
+			}
+		}
+	}
+
+	@media (max-width: 768px) {
+		.descriptor {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		}
+	}
+`;
+
+export const BackgroundElipse = styled.div<{ $position?: 'left' | 'right' }>`
+	${({ $position }) =>
+		$position === 'left'
+			? `
+        top: -0.625rem;
+        left: -13rem;
+        width: 25.1875rem;
+        height: 25.1875rem;
+    `
+			: `
+        right: -16.875rem;
+        width: 38rem;
+        height: 38rem;
+        top: 2rem;
+    `}
+	position: absolute;
+	background-color: red;
+	border-radius: 50%;
+	z-index: -1;
+	background: radial-gradient(
+		circle,
+		${({ $position }) => ($position === 'left' ? '#2C0752BF' : '#4c075266')}
+			0%,
+		#150029 100%
+	);
+	box-shadow: 0 0 20px 20px #150029;
+	filter: blur(30px);
+`;

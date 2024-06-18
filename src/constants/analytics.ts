@@ -169,6 +169,17 @@ export const ANALYTICS_PROPERTIES = {
 	VARIANT_NAME: 'Variant Name',
 	DATE_RANGE_SELECTED: 'Date Range Selected',
 	DRAWER_TYPE: 'Drawer Type',
+	ITINERARY_NAME: 'Itinerary Name',
+	CLICK_TYPE: 'Click Type',
+	STOP_NAME: 'Stop Name',
+	STOP_NUMBER: 'Stop Number',
+	SUB_STOP: 'Sub Stop',
+	PERCENTAGE_VIEWED: 'Percentage Viewed',
+	NUMBER_OF_RATINGS: 'Number Of Ratings',
+	INFORMATION_HEADING: 'Information Heading',
+	TIMESLOTS_AVAILABLE: 'Timeslots Available',
+	AVAILABLE_TOURS: 'Available Tours',
+	NUMBER_OF_TOURS: 'No of Tours',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -315,6 +326,7 @@ export const ANALYTICS_EVENTS = {
 		CLOSED: 'Image Gallery Closed',
 		TAB_SWITCHED: 'Image Gallery Tab Switched',
 		MEDIA_CLICKED: 'Image Gallery Media Clicked',
+		IMAGE_VIEWED: 'Image Viewed',
 	},
 	AIRPORT_TRANSFERS: {
 		FIELD_CLICKED: 'Field Clicked',
@@ -344,6 +356,29 @@ export const ANALYTICS_EVENTS = {
 	PAGINATION_CLICKED: 'Pagination Clicked',
 	HIGHILIGHTS_CARD_EXPANDED: 'Highlights Card Expanded',
 	VARIANT_CARD_CTA_CLICKED: 'Variant Card CTA Clicked',
+	ITINERARY: {
+		VIEW_ITINERARY_CLICKED: 'View Itinerary Clicked',
+		ITINERARY_POPUP_VIEWED: 'Itinerary Popup Viewed',
+		ITINERARY_POPUP_CLOSED: 'Itinerary Popup Closed',
+		ITINERARY_VARIANT_CLICKED: 'Itinerary Variant Clicked',
+		BACK_BUTTON_CLICKED: 'Back Button Clicked',
+		ITINERARY_CTA_CLICKED: 'Itinerary CTA Clicked',
+		MAP_VIEWED: 'Map Viewed',
+		MAP_ZOOMED: 'Map Zoomed',
+		MAP_CLICKED: 'Map Clicked',
+		STOPS_SCROLLED: 'Stops Scrolled',
+	},
+	RATINGS_WIDGET_CLICKED: 'Ratings Widget Clicked',
+	INFORMATION_TAB_CLICKED: 'Information Tab Clicked',
+	MICROSITE_PAGE_SECTION_VIEWED: 'Microsite Page Section Viewed',
+	MICROSITE_PAGE_CTA_CLICKED: 'Microsite Page CTA Clicked',
+	EXPERIENCE_TOUR_SELECTED: 'Experience Tour Selected',
+	EXPERIENCE_DATE_SELECTED: 'Experience Date Selected',
+	EXPERIENCE_TIME_SELECTED: 'Experience Time Selected',
+	CALENDAR_OPENED: 'Calendar Opened',
+	CALENDAR_CLOSED: 'Calendar Closed',
+	TIMESLOT_DROPDOWN_OPENED: 'Timeslot Dropdown Opened',
+	SHOW_MORE_REVIEWS_CLICKED: 'Show More Reviews Clicked',
 };
 
 export const SELECT_PAGE = {

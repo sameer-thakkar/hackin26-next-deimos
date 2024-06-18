@@ -1,22 +1,24 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
+import CombinedDateAndPaxSelectionDrawer from 'Containers/mobile/combinedDateAndPaxSelectionDrawer';
 import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId } from 'Utils/analytics';
+import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { isHopOnHopOffRevampEligible } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
@@ -37,11 +39,17 @@ import {
 } from 'Actions/booking';
 
 import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
+import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
@@ -208,6 +216,20 @@ const SharedAirportTransferSelectScreenDesktop = dynamic(
 	},
 );
 
+const HopOnHopOffSelectScreen = dynamic(
+	() => import('Containers/desktop/hopOnHopOff/selectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const HopOnHopOffSelectScreenMobile = dynamic(
+	() => import('Containers/mobile/hopOnHopOff/selectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+
 const MobileSelectScreenWrapper = dynamic(
 	() =>
 		import('Containers/mobile/mobileSelectScreen').then(
@@ -234,6 +256,7 @@ type BookingFlowRouteScreenProps = {
 	pricing?: any;
 	showRevampExperiment?: boolean;
 	showLangFiltersExperiment?: boolean | null;
+	showHopOnHopOffRevampExperiment?: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -247,6 +270,7 @@ const BookingFlowRouteScreen = ({
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
 	showLangFiltersExperiment,
+	showHopOnHopOffRevampExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
@@ -324,6 +348,20 @@ const BookingFlowRouteScreen = ({
 		}
 	}, []);
 
+	useEffect(() => {
+		if (isHopOnHopOffRevampEligible(product)) {
+			trackEvent({
+				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.HOHO_REVAMP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					showHopOnHopOffRevampExperiment
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+			});
+			if (showHopOnHopOffRevampExperiment) return;
+		}
+	}, []);
 	// keeping this to for later iterations of the experiment
 	// useEffect(() => {
 	// 	if (
@@ -385,6 +423,8 @@ const BookingFlowRouteScreen = ({
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
+			case showHopOnHopOffRevampExperiment:
+				return <HopOnHopOffSelectScreen />;
 			default:
 				return (
 					<SelectScreenDesktop
@@ -414,6 +454,8 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
+			case showHopOnHopOffRevampExperiment:
+				return <HopOnHopOffSelectScreenMobile />;
 			case showRevampExperiment:
 				return <MobileSelectScreenWrapper />;
 			default:
@@ -441,6 +483,12 @@ const BookingFlowRouteScreen = ({
 					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
+			);
+		if (showHopOnHopOffRevampExperiment)
+			return (
+				<HopOnHopOffSelectScreenMobile isPaxSelection>
+					<CombinedDateAndPaxSelectionDrawer />
+				</HopOnHopOffSelectScreenMobile>
 			);
 
 		if (showRevampExperiment) return <MobileSelectScreenWrapper />;
@@ -481,6 +529,13 @@ const BookingFlowRouteScreen = ({
 					>
 						<SelectTimeScreenMobile />
 					</SharedAirportTransferSelectScreenMobile>
+				);
+
+			if (showHopOnHopOffRevampExperiment)
+				return (
+					<HopOnHopOffSelectScreenMobile isPaxSelection>
+						<CombinedDateAndPaxSelectionDrawer />
+					</HopOnHopOffSelectScreenMobile>
 				);
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;

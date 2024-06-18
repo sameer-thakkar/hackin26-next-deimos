@@ -153,6 +153,7 @@ describe('booking page getInitialProps', () => {
 				search: '?date=2024-03-31&variantId=16985',
 			},
 			showRevampExperiment: false,
+			showHopOnHopOffRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});
 
@@ -215,6 +216,7 @@ describe('booking page getInitialProps', () => {
 				search: '?date=2024-03-28&pax.adult=2&pax.child=0&time=11%3A00%3A00&tourId=17001&variantId=16984',
 			},
 			showRevampExperiment: false,
+			showHopOnHopOffRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});
 	});
@@ -303,6 +305,7 @@ describe('booking page getInitialProps', () => {
 				search: '?date=2024-04-02&time=19%3A30%3A00&variantId=4700',
 			},
 			showRevampExperiment: false,
+			showHopOnHopOffRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});
 	});
@@ -363,7 +366,10 @@ describe('booking page getInitialProps', () => {
 			},
 			res: {},
 			store,
-			query: { id: '508', slug: ['select'] },
+			query: {
+				id: '508',
+				slug: ['select'],
+			},
 			asPath: '/book/508/select/',
 			pathname: '/book/[id]/[...slug]',
 		});
@@ -402,6 +408,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '',
 			},
+			showHopOnHopOffRevampExperiment: false,
 			showRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});
@@ -494,6 +501,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?variantId=34007',
 			},
+			showHopOnHopOffRevampExperiment: false,
 			showRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});
@@ -564,6 +572,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date.19468=2024-04-05&pax.adult.19468=2&pax.child.19468=0&pax.infant.19468=0&variantId=34007&date.17000=2024-04-02&time.17000=10%3A30%3A00&pax.adult.17000=1&pax.child.17000=0&pax.infant.17000=0&time.19468=07%3A30%3A00',
 			},
+			showHopOnHopOffRevampExperiment: false,
 			showRevampExperiment: false,
 			showLangFiltersExperiment: true,
 		});

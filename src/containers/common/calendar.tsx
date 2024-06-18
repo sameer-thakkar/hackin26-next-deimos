@@ -118,6 +118,7 @@ const Calendar = ({
 	isSingleCalendar,
 	closeDateChangedBanner,
 	disableTourChange,
+	shouldNotFireCalendarOpenEvents = false,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -129,7 +130,11 @@ const Calendar = ({
 	const [isCalendarOpening, setCalendarOpening] = useState(true);
 	const hasCustomDateChange = !!onDateChange;
 	const closeCalendar = ({ isDelayed = true, isOverlayClicked = false }) => {
-		if (!hasCustomDateChange && !showTimeSlots)
+		if (
+			!hasCustomDateChange &&
+			!showTimeSlots &&
+			!shouldNotFireCalendarOpenEvents
+		)
 			trackEvent({
 				eventName: 'Calendar Closed',
 				'Tour Group ID': Number(id),
@@ -177,6 +182,7 @@ const Calendar = ({
 
 	const sendCalendarOpenedEvent = useCallback(
 		(id, type) => {
+			if (shouldNotFireCalendarOpenEvents) return;
 			trackEvent({
 				eventName: 'Calendar Opened',
 				'Tour Group ID': Number(id),
@@ -547,6 +553,7 @@ const Calendar = ({
 	useCaptureClickOutside({ current: node }, handleClose);
 
 	useEffect(() => {
+		if (isDesktop) return;
 		trackEvent({
 			eventName: 'Select Page Drawer Open',
 			drawerType: 'Calendar',

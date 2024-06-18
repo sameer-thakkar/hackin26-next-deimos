@@ -32,7 +32,13 @@ export const bookings = (
 ) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
-			const { id, pricing, people, retainSelectionMap } = action;
+			const {
+				id,
+				pricing,
+				people,
+				retainSelectionMap,
+				fallbackToBookingTime = true,
+			} = action;
 			let { time, tourId } = action;
 			let booking = state?.[id];
 			if (booking) {
@@ -45,7 +51,9 @@ export const bookings = (
 					userFields: oldUserFields,
 				} = booking;
 				tourId = tourId || bookingTourId;
-				time = time || bookingTime;
+				if (fallbackToBookingTime) {
+					time = time || bookingTime;
+				}
 				const inventories = getInventoriesForTuple(
 					{ date: selectedDate, time, tourId },
 					pricing,
