@@ -42,7 +42,7 @@ export const StyledWrapper = styled.div`
 			fill: none;
 		}
 	}
-	max-width: 47.6875rem;
+	max-width: 49.5rem;
 
 	@media (max-width: 768px) {
 		max-width: unset;
@@ -73,7 +73,7 @@ const VariantCardList = ({
 	selectedVariantId,
 	preventScroll,
 	showVariantCardForSingleVariant = false,
-	gap = '0.75rem',
+	gap = '1.5rem',
 	isInGuidedTourPopup = false,
 	fetchInventory = true,
 	variantName,

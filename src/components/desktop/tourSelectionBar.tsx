@@ -51,7 +51,7 @@ const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	padding: 1rem 0;
 	border-top: 1px solid ${colors.GREY_DS.G7};
 	border-bottom: 1px solid ${colors.GREY_DS.G7};
-	max-width: 49.5625rem;
+	max-width: 49.5rem;
 	${({ $marginTop }) =>
 		$marginTop &&
 		`

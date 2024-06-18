@@ -50,7 +50,7 @@ export const MainContentWrapper = styled.div<{
 export const Section = styled.div<{ $showBottomBorder?: boolean }>`
 	display: grid;
 	grid-row-gap: 1.75rem;
-	max-width: 49.5625rem;
+	max-width: 49.5rem;
 	column-gap: 0.5rem;
 	${({ $showBottomBorder }) =>
 		$showBottomBorder !== false &&

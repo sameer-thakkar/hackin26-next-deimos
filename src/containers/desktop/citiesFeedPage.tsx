@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
@@ -12,6 +12,7 @@ import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
+import { LongformWrapper } from 'Components/common/longFormContent';
 import ProductCardList from 'Components/common/productCardList';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
@@ -98,6 +99,10 @@ const CityPageContainer = styled.div`
 
 	.top-attracions-section-wrapper {
 		margin-top: 0;
+	}
+
+	.long-form-wrapper {
+		padding-top: 0;
 	}
 `;
 

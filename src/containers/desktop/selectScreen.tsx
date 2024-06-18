@@ -135,7 +135,7 @@ const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 const Section = styled.div`
 	display: grid;
 	grid-row-gap: 2rem;
-	max-width: 49.5625rem;
+	max-width: 49.5rem;
 	column-gap: 0.5rem;
 
 	&.hidden-element {
@@ -160,7 +160,7 @@ const SelectScreenWrapper = styled.div<{
 	showPromoBanner?: boolean;
 }>`
 	display: grid;
-	grid-row-gap: 3.75rem;
+	grid-row-gap: 3.5rem;
 	max-width: 75rem;
 	margin: ${({ hasBookPageInstructions, showPromoBanner }) =>
 		hasBookPageInstructions || showPromoBanner

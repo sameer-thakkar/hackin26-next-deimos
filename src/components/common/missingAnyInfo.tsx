@@ -3,8 +3,8 @@ import styled from 'styled-components';
 
 import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 
-import { openChat } from 'Utils/chatUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getZendeskChatURL } from 'Utils/zenchatUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -104,10 +104,14 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 
 	const onYesClick = () => {
 		if (PlatformUtils.isDesktop()) {
-			openChat();
+			openChatLink();
 		}
 		setYesClick(true);
 		onMissingInfoClick?.(true);
+	};
+
+	const openChatLink = () => {
+		window.open(getZendeskChatURL(), '_blank');
 	};
 
 	const onNoClick = () => {
@@ -126,7 +130,7 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 		);
 	} else if (yesClick) {
 		const chatHtml = (
-			<HeaderChatButton onClick={openChat}>
+			<HeaderChatButton onClick={openChatLink}>
 				<LSpan>{strings.PPMI_CHAT}</LSpan>
 			</HeaderChatButton>
 		);

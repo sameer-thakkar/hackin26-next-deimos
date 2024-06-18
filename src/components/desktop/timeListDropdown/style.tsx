@@ -37,12 +37,12 @@ export const StyledTimeListDropdown = styled.div<{
 
 	.core-dropdown {
 		width: 25rem;
-		height: unset;
+		height: 3.25rem;
 		padding: 0 1rem 0 0.5rem;
 		display: flex;
 		align-items: center;
 		box-sizing: border-box;
-		border-radius: 4px;
+		border-radius: 8px;
 		border: 1px solid
 			${({ highlight }) =>
 				highlight ? colors.DS_WARNING_RED.LIGHT_TONE1 : colors.GREY.E2};

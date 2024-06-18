@@ -18,7 +18,7 @@ export const SelectorWrapper = styled.div`
 
 export const DropDown = styled.div`
 	width: 25rem;
-	height: 3.1563rem;
+	height: 3.25rem;
 	padding: 0.875rem 1rem;
 	border: 0.0625rem solid ${COLORS.GRAY.G6};
 	border-radius: 0.25rem;
@@ -28,6 +28,8 @@ export const DropDown = styled.div`
 	justify-content: space-between;
 	cursor: pointer;
 	position: relative;
+	border-radius: 8px;
+
 	&:hover {
 		box-shadow: 0 0.1875rem 0.25rem ${colors.GREY.F3};
 	}
@@ -217,6 +219,8 @@ export const SingleLanguage = styled.div`
 	padding: 1rem 1.25rem;
 	flex-direction: column;
 	background-color: ${COLORS.BACKGROUND.FADED_PALE};
+	border-radius: 12px;
+
 	@media (max-width: 768px) {
 		padding: 1rem;
 	}

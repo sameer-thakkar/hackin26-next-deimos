@@ -10,15 +10,15 @@ import ArrowButton from './arrowButton';
 
 const CardSliderWrapper = styled.div<{ isMobile: boolean; columnGap: number }>`
 	.prev-button {
-		left: -3.25rem;
+		left: -3.75rem;
 	}
 	.next-button {
-		right: -3.25rem;
+		right: -3.75rem;
 	}
 
 	.prev-button,
 	.next-button {
-		top: 4.375rem;
+		top: 7.125rem;
 
 		&.disabled {
 			display: flex;
@@ -26,7 +26,7 @@ const CardSliderWrapper = styled.div<{ isMobile: boolean; columnGap: number }>`
 
 			svg {
 				path {
-					stroke: ${colors.GREY_DS.G6};
+					stroke: ${colors.GREY_DS.G5};
 				}
 
 				circle {
@@ -95,7 +95,7 @@ export const CardSlider = styled.div<{
 `;
 
 // Local constants
-const defaultContentAreaWidth = 76.3;
+const defaultContentAreaWidth = 49.5;
 
 const ScrollableCardList = ({
 	children,
@@ -135,7 +135,7 @@ const ScrollableCardList = ({
 					// @ts-expect-error TS(2345): Argument of type 'HTMLHtmlElement | null' is not a... Remove this comment to see the full error message
 					window.getComputedStyle(document?.querySelector('html'))
 						?.fontSize,
-				) || 10;
+				) || 16;
 			setContainerWidth(
 				(containerRef?.current as any)?.clientWidth / baseFontSize,
 			); // divided by baseFontSize to convert to rem.

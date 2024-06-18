@@ -83,7 +83,7 @@ const LongFormContent = ({
 	};
 
 	return (
-		<LongformWrapper {...dynamicProps}>
+		<LongformWrapper className={'long-form-wrapper'} {...dynamicProps}>
 			{finalSlices
 				.map((slice: any, index: any) => (
 					<LazyComponent key={`${slice.slice_type}_${index}`}>

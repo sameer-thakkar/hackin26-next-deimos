@@ -91,7 +91,7 @@ const PageWrapper = styled.div`
 const Section = styled.div`
 	display: grid;
 	grid-row-gap: 2rem;
-	max-width: 49.5625rem;
+	max-width: 49.5rem;
 
 	&.hidden-element {
 		display: none;

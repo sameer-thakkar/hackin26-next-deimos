@@ -31,7 +31,7 @@ export const StyledBanner = styled.div<{
 		background: ${colors.PALE_YELLOW};
 		padding: 1rem 1.25rem;
 		border-radius: 0.75rem;
-		width: 50rem;
+		width: 49.5rem;
 
 		.banner-heading {
 			display: flex;
