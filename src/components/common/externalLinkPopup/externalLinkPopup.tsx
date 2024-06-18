@@ -102,15 +102,20 @@ export const ExternalLinkPopup = ({
 	);
 
 	useEffect(() => {
-		const checkIfPdfOpenPossible = async () => {
+		if (!href) return;
+		(async () => {
 			try {
-				await fetch(href);
+				const response = await fetch(
+					`/feapi/iframe-cors-check?url=${href}&origin=${window.location.origin}`,
+				);
+				const { canEmbed } = await response.json();
+				setCanRenderPopup(canEmbed);
 			} catch (e) {
+				setCanRenderPopup(false);
 				setPdfCorsDisabled(true);
 			}
-		};
-		checkIfPdfOpenPossible();
-	}, []);
+		})();
+	}, [href]);
 
 	useEffect(() => {
 		const rootDiv = document.getElementById('modal-root') as HTMLDivElement;

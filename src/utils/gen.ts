@@ -757,3 +757,51 @@ export function isElementInViewport(el: HTMLElement, offset = 0) {
 				document.documentElement.clientHeight - offset)
 	);
 }
+
+export const checkIframeEmbedValid = (headers: any, origin: any) => {
+	const xFrameOptions = headers.get('x-frame-options');
+	const contentSecurityPolicy = headers.get('content-security-policy');
+	const accessControlAllowOrigin = headers.get('access-control-allow-origin');
+	const accessControlAllowCredentials = headers.get(
+		'access-control-allow-credentials',
+	);
+
+	if (xFrameOptions) {
+		if (
+			xFrameOptions === 'DENY' ||
+			xFrameOptions === 'SAMEORIGIN' ||
+			xFrameOptions.startsWith('ALLOW-FROM')
+		) {
+			return false;
+		}
+	}
+
+	if (contentSecurityPolicy) {
+		const cspDirectives = contentSecurityPolicy
+			.split(';')
+			.map((d: any) => d.trim());
+		const frameAncestorsDirective = cspDirectives.find((d: any) =>
+			d.startsWith('frame-ancestors'),
+		);
+		if (frameAncestorsDirective) {
+			return false;
+		}
+	}
+
+	if (accessControlAllowCredentials === 'true') {
+		if (accessControlAllowOrigin !== origin) {
+			return false;
+		}
+	}
+
+	if (accessControlAllowOrigin) {
+		if (
+			accessControlAllowOrigin !== '*' &&
+			accessControlAllowOrigin !== origin
+		) {
+			return false;
+		}
+	}
+
+	return true;
+};
