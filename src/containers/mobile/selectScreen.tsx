@@ -406,7 +406,7 @@ class SelectScreen extends React.Component<
 		);
 	};
 
-	getTourTimeSectionTitle = () => {
+	getVariantTimeSectionTitle = () => {
 		const {
 			product,
 			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
@@ -546,9 +546,7 @@ class SelectScreen extends React.Component<
 							});
 							this.setState({ showTicketSwipeSheet: true });
 						}}
-						text={capitalizeOnlyFirstLetter(
-							strings.SELECT_TICKET.toLowerCase(),
-						)}
+						text={strings.NEXT}
 					/>
 				</StyledBottomBar>
 			);
@@ -708,7 +706,7 @@ class SelectScreen extends React.Component<
 				selectedDate ?? ''
 			];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
-		const timeSelectionTitle = this.getTourTimeSectionTitle();
+		const variantSelectionTitle = this.getVariantTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const currencyCode = product?.listingPrice?.currencyCode;
@@ -733,7 +731,7 @@ class SelectScreen extends React.Component<
 					onCalendarClose={this.onCalendarClose}
 					isNextAvailableDateClick={isNextAvailableDateClick}
 					isCalendarOpen={isCalendarOpen}
-					timeSelectionTitle={timeSelectionTitle}
+					timeSelectionTitle={variantSelectionTitle}
 					getTimeSectionHTML={this.getTimeSectionHTML}
 					isSingleTime={isSingleTime}
 					isSingleDateProduct={isSingleDateProduct}
@@ -825,20 +823,14 @@ class SelectScreen extends React.Component<
 				</Conditional>
 				{this.getDateChangeBanner({ addMargin: true })}
 				<Section addBottomMargin>
-					<Conditional
-						if={
-							timeSelectionTitle &&
-							!isSingleTime &&
-							hasSingleVariant
-						}
-					>
+					<Conditional if={variantSelectionTitle}>
 						<TextBlock
 							as='h2'
 							style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
 							className='block'
 							typeSetLabel={TYPE_LABELS.HEADING_XS}
 						>
-							{timeSelectionTitle}
+							{variantSelectionTitle}
 						</TextBlock>
 					</Conditional>
 					<Conditional
