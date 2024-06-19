@@ -888,6 +888,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							bookingStatus={bookingStatus}
 							setPaymentError={setPaymentError}
 							location={location}
+							paymentMethod={paymentMethod}
 							isMobile
 						/>
 					</Conditional>

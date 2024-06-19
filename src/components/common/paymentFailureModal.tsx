@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Lottie from 'react-lottie';
 import styled from 'styled-components';
 
@@ -136,9 +136,10 @@ const PaymentFailureModal = ({
 	setPaymentError,
 	location,
 	isMobile,
+	paymentMethod,
 }: any) => {
 	const { paymentError, userFields } = booking;
-	const [eventTriggered, setEventTriggered] = React.useState(false);
+	const [eventTriggered, setEventTriggered] = useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
 	const redirectType = getQueryFromURLByName(
 		typeof window !== 'undefined' ? window?.location : location,
@@ -146,10 +147,12 @@ const PaymentFailureModal = ({
 	);
 	const isBookingStatusPending =
 		bookingStatus === BOOKING_STATUS.PENDING ||
-		redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING;
+		redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING ||
+		(paymentMethod === PAYMENT_METHOD.PAYPAL &&
+			bookingStatus === BOOKING_STATUS.UNCAPTURED);
 
-	const [isPending, setIsPending] = React.useState(isBookingStatusPending);
-	const [isOpen, setIsOpen] = React.useState(
+	const [isPending, setIsPending] = useState(isBookingStatusPending);
+	const [isOpen, setIsOpen] = useState(
 		isBookingStatusPending || paymentError,
 	);
 

@@ -515,6 +515,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 							bookingStatus={bookingStatus}
 							setPaymentError={setPaymentError}
 							location={location}
+							paymentMethod={paymentMethod}
 							isMobile
 						/>
 					</Conditional>

@@ -1401,6 +1401,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						setPaymentError={setPaymentError}
 						bookingStatus={this.getBookingStatus()}
 						location={location}
+						paymentMethod={paymentMethod}
 					/>
 				</Conditional>
 				<ProductBookingWrapper className='product-booking-wrapper'>

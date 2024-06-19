@@ -19,6 +19,7 @@ import {
 	BOOKING_STATUS,
 	LIVE_PRICING,
 	PAYMENT_METHOD,
+	PAYMENT_POLLING_STATE,
 	PAYPAL_SDK,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -100,6 +101,11 @@ type PaypalButtonPropsType = {
 	onPaymentCapture: () => void;
 };
 
+const failureMessage = {
+	message: strings.FAILED_PAYMENT_RETRY,
+	code: 8000,
+};
+
 const PayPalButton = ({
 	lang = 'en',
 	onClick,
@@ -110,6 +116,8 @@ const PayPalButton = ({
 }: PaypalButtonPropsType) => {
 	const dispatch = useDispatch();
 	const shouldInvokeErrorFlow = useRef<boolean>(true);
+	const pollingCountRef = useRef<number>(0);
+	const pollingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 	const hostName = useSelector((state: RootStateOrAny) =>
@@ -163,6 +171,59 @@ const PayPalButton = ({
 		}
 	};
 
+	const onSuccess = (bookingRequest: any) => {
+		dispatch(
+			madeBooking({
+				id: bookingRequest.id,
+				status: BOOKING_STATUS.SUCCESSFUL,
+			}),
+		);
+		onPaymentCapture();
+	};
+
+	const clearTimer = () => {
+		if (pollingTimerRef.current) {
+			clearTimeout(pollingTimerRef.current);
+		}
+	};
+
+	const validatePaymentStatus = async () => {
+		try {
+			clearTimer();
+			if (pollingCountRef.current < 10) {
+				pollingCountRef.current++;
+				const bookingRequest = getBookingRequest();
+				const bookingResponse =
+					bookingRequest?.booking?.bookingResponse;
+				const secureId = bookingResponse?.secureId;
+
+				const response = await fetch(
+					`${hostName}/api/v1/itineraries/payment-status?secureId=${secureId}`,
+				);
+				const { pollingState, data } = await response.json();
+
+				if (pollingState === PAYMENT_POLLING_STATE.STOP) {
+					if (data.paymentSuccessful) {
+						return onSuccess(bookingRequest);
+					}
+
+					return onFail(failureMessage);
+				}
+
+				if (pollingState === PAYMENT_POLLING_STATE.CONTINUE) {
+					pollingTimerRef.current = setTimeout(
+						validatePaymentStatus,
+						3000,
+					);
+				}
+			} else {
+				onFail(failureMessage);
+			}
+		} catch (e: any) {
+			onFail(e);
+		}
+	};
+
 	const onApprove = async () => {
 		try {
 			const bookingRequest = getBookingRequest();
@@ -174,13 +235,8 @@ const PayPalButton = ({
 			await fetch(
 				`${hostName}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${paymentContextId}`,
 			);
-			dispatch(
-				madeBooking({
-					id: bookingRequest.id,
-					status: BOOKING_STATUS.SUCCESSFUL,
-				}),
-			);
-			onPaymentCapture();
+
+			validatePaymentStatus();
 		} catch (e: any) {
 			onFail(e);
 		}
@@ -199,6 +255,7 @@ const PayPalButton = ({
 					try {
 						const response = await paypalSDKOnClick();
 						const bookingRequest = getBookingRequest();
+						pollingCountRef.current = 0;
 
 						if (response === LIVE_PRICING.PRICE_CHANGED) {
 							shouldInvokeErrorFlow.current = false;
@@ -219,16 +276,8 @@ const PayPalButton = ({
 					}
 				},
 				onApprove,
-				onCancel: () =>
-					onFail({
-						message: strings.FAILED_PAYMENT_RETRY,
-						code: 8000,
-					}),
-				onError: () =>
-					onFail({
-						message: strings.FAILED_PAYMENT_RETRY,
-						code: 8000,
-					}),
+				onCancel: () => onFail(failureMessage),
+				onError: () => onFail(failureMessage),
 				onClick: (
 					_,
 					actions: { resolve: () => void; reject: () => void },
@@ -257,6 +306,8 @@ const PayPalButton = ({
 				});
 			}
 		}
+
+		return clearTimer;
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- onlyOnMount
 	}, []);
 

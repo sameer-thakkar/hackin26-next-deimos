@@ -140,6 +140,11 @@ export const ORDER_STATUS_TYPES = {
 	UNCAPTURED: 'UNCAPTURED',
 };
 
+export const PAYMENT_POLLING_STATE = {
+	CONTINUE: 'CONTINUE',
+	STOP: 'STOP',
+};
+
 export const PAGE_TYPE = {
 	HOME: 'Home Page',
 	CITY: 'City Page',
