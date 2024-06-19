@@ -43,6 +43,7 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 	margin-left: -1.5rem;
 	position: relative;
 	padding: 0 1.5rem;
+	overflow: hidden;
 
 	.guest-text {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};

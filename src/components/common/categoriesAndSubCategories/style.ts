@@ -97,12 +97,9 @@ export const CategorySubCategoryIconContainer = styled.div<{
 	$isStarred?: boolean;
 }>`
 	flex-shrink: 1;
-	height: 1.25rem;
-	width: 1.25rem;
-	margin: 0
-		${({ $isCategory, $isStarred }) =>
-			$isCategory && !$isStarred ? 0.75 : 0.5}rem
-		0 0.125rem;
+	height: 18px;
+	width: 18px;
+	margin: 0 8px 0 0.125rem;
 
 	img {
 		${({ $isActive }) => $isActive && EntityIconActiveStyles}

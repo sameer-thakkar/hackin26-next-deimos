@@ -90,7 +90,7 @@ const RightColumnImages = styled.div<{
 		}
 
 		height: ${({ $isSingleImage }) =>
-			$isSingleImage ? '100%' : `calc((23.4375rem / 2) - 0.2813rem)`};
+			$isSingleImage ? '100%' : `calc((23.4375rem / 2) - 0.25rem)`};
 
 		& img {
 			height: 100% !important;
