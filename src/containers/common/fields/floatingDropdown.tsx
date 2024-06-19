@@ -86,6 +86,13 @@ const Container = styled.div<{
 
 	.react-select__single-value {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+		white-space: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
 	}
 
 	.react-select__input > input {
