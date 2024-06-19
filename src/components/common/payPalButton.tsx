@@ -6,7 +6,7 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { embedPaypalSDKScript } from 'Utils/paymentUtils';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { handleBookingError } from 'Thunks/booking';
 import {
@@ -198,7 +198,7 @@ const PayPalButton = ({
 				const secureId = bookingResponse?.secureId;
 
 				const response = await fetch(
-					`${hostName}/api/v1/itineraries/payment-status?secureId=${secureId}`,
+					`${getApiBaseUrl()}/api/v1/itineraries/payment-status?secureId=${secureId}`,
 				);
 				const { pollingState, data } = await response.json();
 
