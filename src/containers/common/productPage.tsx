@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, ConnectedProps } from 'react-redux';
 
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 
@@ -21,6 +21,7 @@ import {
 	getLocalizedContentLanguageCode,
 	getNearByCityCodes,
 	getPoiInfo,
+	getProduct,
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
@@ -29,6 +30,7 @@ import {
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchProduct } from 'Thunks/product';
+import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import {
@@ -43,6 +45,8 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
+
+type TProductPageStoreProps = ConnectedProps<typeof connectProductPage>;
 
 type ProductPageElementsProps = {
 	citiesMap?: any;
@@ -69,6 +73,7 @@ type ProductPageElementsProps = {
 	changeCity: (...args: any[]) => any;
 	setBookingVariantId: (...args: any[]) => any;
 	changeLocalizedContentLanguage: (payload: { lang: string }) => void;
+	fetchReviews: TProductPageStoreProps['fetchReviews'];
 	host: string;
 	variantId?: number;
 	countryCode?: string;
@@ -108,7 +113,6 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		const { id, lang, product, currentCityCode, resetBookingStore } =
 			this.props;
 		const { currency, listingPrice, city: productCity } = product || {};
-
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
 			const experiencePrice = formatPrice(finalPrice, currency);
@@ -252,7 +256,8 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id, lang, query, product } = ownProps;
+	const { id, lang, query } = ownProps;
+	const product = getProduct(state, id);
 	const currentCityCode = state?.city?.currentCityCode;
 	const similarProductIds =
 		state?.similarProductStore?.[String(id)]?.productIdList || [];
@@ -320,6 +325,7 @@ const mapDispatchToProps = {
 	setBookingStage: setBookingStage,
 	setBookingVariantId: setBookingVariantId,
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
+	fetchReviews: fetchReviewsByTgid,
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);

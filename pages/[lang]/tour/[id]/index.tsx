@@ -55,6 +55,7 @@ import { fetchSlots } from 'Thunks/slots';
 import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
+import { resetSlots } from 'Actions/slots';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -264,9 +265,17 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		return renderError(res, 500);
 	}
 
+	const state = store.getState();
+	const currentCityCode = state?.city?.currentCityCode;
+	const currentCity = state?.city?.citiesMap?.[currentCityCode];
+	const {
+		latitude: cityLatitude,
+		longitude: cityLongitude,
+		noIndex: isCityNoIndex,
+	} = currentCity || {};
+
 	/* PreRender Server Functions */
 	await Promise.all([
-		store.dispatch(fetchCities()),
 		store.dispatch(changePage(PAGE_TYPE.EXPERIENCE)),
 		store.dispatch(resetBookingStore({ id })),
 		store.dispatch(
@@ -281,9 +290,26 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),
-		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
+		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 10 })),
 		store.dispatch(
 			fetchPoiInfo({ tourgroupId: id, operatingSchedules: true }),
+		),
+		store.dispatch(
+			fetchCollections({
+				cityCode: currentCityCode,
+				lang,
+				limit: 12,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
+		),
+		store.dispatch(
+			fetchNearByCities({
+				cityLatitude,
+				cityLongitude,
+				cityCode: currentCityCode,
+			}),
 		),
 	]);
 	const product = getProduct(store.getState(), id);
@@ -309,9 +335,6 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
 		});
-	const state = store.getState();
-	const currentCityCode = state?.city?.currentCityCode;
-	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 
 	const getMetaScript = ({ store, params, localizedStrings }: any) => {
 		const product = getProduct(state, params.id);
@@ -335,41 +358,20 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		});
 	};
 
-	const {
-		latitude: cityLatitude,
-		longitude: cityLongitude,
-		noIndex: isCityNoIndex,
-	} = currentCity || {};
 	const isProductNoIndex = isNoIndex({
 		product,
 		paramLang: query?.lang || 'en',
 		isCityNoIndex,
 	});
+	const scripts = [getMetaScript({ store, params: query, localizedStrings })];
 
-	await Promise.all([
-		store.dispatch(
-			fetchCollections({
-				cityCode: currentCityCode,
-				lang,
-				limit: 12,
-			}),
-		),
-		store.dispatch(
-			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
-		),
-		store.dispatch(
-			fetchNearByCities({
-				cityLatitude,
-				cityLongitude,
-				cityCode: currentCityCode,
-			}),
-		),
-	]);
+	// Slots are only used for generating Meta.
+	store.dispatch(resetSlots({ productId: id }));
+
 	return {
 		id,
 		lang: lang || 'en',
 		query,
-		product: getProduct(store.getState(), id),
 		location,
 		cookies: allCookies,
 		helmetFunctions: {
@@ -380,9 +382,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query }),
 			isNoIndex: isProductNoIndex,
-			scripts: [
-				getMetaScript({ store, params: query, localizedStrings }),
-			],
+			scripts,
 			currentUrl,
 		},
 		isBot,

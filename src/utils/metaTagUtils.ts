@@ -8,7 +8,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCategoryInfo, getProductCard } from 'Utils/stateUtils';
+import { getCategoriesInfoById, getProductCard } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -139,7 +139,9 @@ export const getListPageScriptMeta = ({
 					urlSlugs: categoryUrlSlugs,
 					// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 					heading: categoryHeading,
-				} = categoryId ? getCategoryInfo(state, categoryId) : {};
+				} = categoryId
+					? getCategoriesInfoById(state, categoryId, cityCode)
+					: {};
 				breadcrumbs = getBreadCrumbsForFilterViewPage({
 					lang,
 					pageType,

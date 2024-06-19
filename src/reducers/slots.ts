@@ -40,6 +40,16 @@ export const slotsStore = (state = initialState, action) => {
 				},
 			};
 		}
+		case slotsActions.RESET_SLOTS: {
+			const { productId } = action;
+			return {
+				...state,
+				byProductId: {
+					...state['byProductId'],
+					[String(productId)]: {},
+				},
+			};
+		}
 		default:
 			return state;
 	}

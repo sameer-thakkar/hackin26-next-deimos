@@ -73,13 +73,13 @@ import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getAPIServerError,
-	getCategoryInfo,
+	getCategoriesInfoById,
 	getCollectionById,
 	getCurrencyCodesList,
 	getCurrentCurrency,
 	getCurrentPage,
 	getProduct,
-	getSubCategoryInfo,
+	getSubCategoriesInfoById,
 	getUser,
 } from 'Utils/stateUtils';
 import {
@@ -124,6 +124,7 @@ import {
 	CHANNEL_NAME_ID_MAP,
 	COOKIE,
 	EVENTS,
+	GLOBAL_CITY_CODE,
 	HEADER,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
@@ -530,16 +531,27 @@ class AppElements extends App<Props> {
 					collectionId: id,
 					collectionName: getCollectionById(state, id)?.displayName,
 				};
-			case PAGE_TYPE.CATEGORY:
+			case PAGE_TYPE.CATEGORY: {
+				const cityCode =
+					state?.city?.currentCityCode || GLOBAL_CITY_CODE;
 				return {
 					categoryId: id,
-					categoryName: getCategoryInfo(state, id)?.name,
+					categoryName: getCategoriesInfoById(state, id, cityCode)
+						?.name,
 				};
-			case PAGE_TYPE.SUB_CATEGORY:
+			}
+			case PAGE_TYPE.SUB_CATEGORY: {
+				const cityCode =
+					state?.city?.currentCityCode || GLOBAL_CITY_CODE;
 				return {
 					subCategoryId: id,
-					subCategoryName: getSubCategoryInfo(state, id)?.name,
+					subCategoryName: getSubCategoriesInfoById(
+						state,
+						id,
+						cityCode,
+					)?.name,
 				};
+			}
 			default:
 				return null;
 		}

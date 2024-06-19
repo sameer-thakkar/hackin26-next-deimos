@@ -553,13 +553,14 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		const { location, product } = this.props;
+		const { location, product, fetchReviews, id, lang } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		fetchReviews({ tgId: id as string, lang, limit: 500 });
 
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();

@@ -6,8 +6,8 @@ import {
 
 const initialState: CategoriesStoreType = {
 	byCityCode: {},
-	categories: {},
-	subCategories: {},
+	categoriesByCityCode: {},
+	subCategoriesByCityCode: {},
 	sections: {},
 	status: {},
 	starredCategoriesAndSubCategoriesByCityCode: {},
@@ -32,8 +32,7 @@ export const categoriesStore = (state = initialState, action: any) => {
 			const { categories, starredCategoriesAndSubCategories } = data;
 			let updatedCategories = {};
 			let subCategoriesInfo = {};
-			// @ts-expect-error TS(7034): Variable 'categoryIdsByCityCode' implicitly has ty... Remove this comment to see the full error message
-			let categoryIdsByCityCode = [];
+			let categoryIdsByCityCode: Array<number> = [];
 			const starredCategoriesAndSubCategoriesForCity: Array<TStarredCategoryOrSubCategory> =
 				[];
 			categories.forEach((category: any) => {
@@ -66,22 +65,19 @@ export const categoriesStore = (state = initialState, action: any) => {
 				...state,
 				byCityCode: {
 					...state.byCityCode,
-					// @ts-expect-error TS(7005): Variable 'categoryIdsByCityCode' implicitly has an... Remove this comment to see the full error message
 					[cityCode]: categoryIdsByCityCode,
 				},
-				subCategories: {
-					...state.subCategories,
-					...subCategoriesInfo,
-					[cityCode]: { ...subCategoriesInfo },
+				subCategoriesByCityCode: {
+					...state.subCategoriesByCityCode,
+					[cityCode]: subCategoriesInfo,
 				},
-				categories: {
-					...state.categories,
-					[cityCode]: { ...updatedCategories },
-					...updatedCategories,
+				categoriesByCityCode: {
+					...state.categoriesByCityCode,
+					[cityCode]: updatedCategories,
 				},
 				starredCategoriesAndSubCategoriesByCityCode: {
 					...state.starredCategoriesAndSubCategoriesByCityCode,
-					[cityCode]: [...starredCategoriesAndSubCategoriesForCity],
+					[cityCode]: starredCategoriesAndSubCategoriesForCity,
 				},
 			};
 		}

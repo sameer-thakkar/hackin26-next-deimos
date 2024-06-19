@@ -20,8 +20,8 @@ export type CategoriesActionTypes =
 export type CategoriesStoreType = {
 	byCityCode: any;
 	status: any;
-	categories: any;
-	subCategories: any;
+	categoriesByCityCode: any;
+	subCategoriesByCityCode: any;
 	sections: any;
 	starredCategoriesAndSubCategoriesByCityCode: {
 		[key: string]: TStarredCategoryOrSubCategory;

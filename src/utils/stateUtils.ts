@@ -538,7 +538,9 @@ export const getCategoriesInfoById = (
 	id: any,
 	cityCode = GLOBAL_CITY_CODE,
 ): TCategory => {
-	return state?.categoriesStore?.categories?.[cityCode]?.[String(id)];
+	return state?.categoriesStore?.categoriesByCityCode?.[cityCode]?.[
+		String(id)
+	];
 };
 
 export const getSubCategoriesInfoById = (
@@ -546,7 +548,9 @@ export const getSubCategoriesInfoById = (
 	id: any,
 	cityCode = GLOBAL_CITY_CODE,
 ): TSubCategory => {
-	return state?.categoriesStore?.subCategories?.[cityCode]?.[String(id)];
+	return state?.categoriesStore?.subCategoriesByCityCode?.[cityCode]?.[
+		String(id)
+	];
 };
 
 export const getCategoriesInfoByCityCode = (
@@ -629,14 +633,6 @@ export const getProductListBySubCategoryId = (
 
 export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
-};
-
-export const getCategoryInfo = (state: any, categoryId: any) => {
-	return state?.categoriesStore?.categories?.[`${categoryId}`];
-};
-
-export const getSubCategoryInfo = (state: any, subCategoryId: any) => {
-	return state?.categoriesStore?.subCategories?.[`${subCategoryId}`];
 };
 
 export const getCategoryFeedSections = (state: any, cityCode: any) => {
