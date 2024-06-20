@@ -1,4 +1,4 @@
-import { withSentry } from '@sentry/nextjs';
+import { wrapApiHandlerWithSentry } from '@sentry/nextjs';
 
 import {
 	getBookingFlowUrl,
@@ -28,4 +28,7 @@ function handler(req: any, res: any) {
 	res.send(redirectToLandingPage(confirmationUrl));
 }
 
-export default withSentry(handler);
+export default wrapApiHandlerWithSentry(
+	handler,
+	'/api/verification/success/[piid]',
+);
