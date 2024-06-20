@@ -177,7 +177,7 @@ const TourSelectionBarElements = ({
 	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
 	const trackCtaLabel =
-		callToActionText === EN.NEXT ? EN.NEXT : EN.SELECT_GUESTS;
+		callToActionText === strings.NEXT ? EN.NEXT : EN.SELECT_GUESTS;
 	const scrollToCenter = useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl || disableScroll) return;
