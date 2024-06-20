@@ -59,26 +59,12 @@ const HopOnHopOffInclusionsSection = ({
 			id='Inclusions'
 		>
 			<div className='title'>{strings.PP_HEADING_INCLUSIONS}</div>
-			<ul>
-				{inclusionList?.map(inclusion => (
-					<li key={inclusion}>
-						<Inclusion />
-						<HtmlContent
-							htmlContent={inclusion}
-							disableTranslate={true}
-						/>
-					</li>
-				))}
-				{exclusionList?.map(exclusion => (
-					<li key={exclusion}>
-						<Exclusion />
-						<HtmlContent
-							htmlContent={exclusion}
-							disableTranslate={true}
-						/>
-					</li>
-				))}
-			</ul>
+
+			<HtmlContent htmlContent={inclusions} disableTranslate={true} />
+			<div className='exclusions'>
+				<HtmlContent htmlContent={exclusions} disableTranslate={true} />
+			</div>
+
 			<Conditional
 				if={
 					hideInclusions &&

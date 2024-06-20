@@ -60,7 +60,11 @@ import {
 } from 'Utils/stateUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
-import { setBookingSlot, setBookingTime } from 'Actions/booking';
+import {
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+} from 'Actions/booking';
 
 import {
 	ANALYTICS_EVENTS,
@@ -292,6 +296,7 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 				Number(selectedTourId),
 			),
 		});
+		dispatch(setBookingDate({ id: Number(id), date }));
 
 		dispatch(
 			setBookingSlot({
@@ -320,16 +325,6 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 			});
 		}
 	}, [selectionStep]);
-
-	useEffect(() => {
-		if (
-			!sortedInventoryDatesByTour?.[selectedTourId]?.includes(
-				selectedDate,
-			)
-		) {
-			Router.back();
-		}
-	}, [sortedInventoryDatesByTour, selectedDate]);
 
 	useEffect(() => {
 		if (!datePaxSelectorWrapperRef.current) return;

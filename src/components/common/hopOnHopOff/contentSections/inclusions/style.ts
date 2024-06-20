@@ -13,45 +13,75 @@ export const InclusionExclusionWrapper = styled.div<{
 		color: ${COLORS.GRAY.G2};
 		margin-bottom: 1rem;
 	}
-	ul {
-		list-style: none;
-		display: flex;
-		flex-direction: column;
-		gap: 0.375rem;
-		transition: all 0.2s ease-in-out;
-
-		li {
+	.content-html {
+		width: 100%;
+		ul {
+			list-style: none;
 			display: flex;
-			align-items: flex-start;
-
-			${({ $numberOfItemsToShow }) =>
-				$numberOfItemsToShow &&
-				` 
-                :nth-child(n + ${$numberOfItemsToShow + 1}) { 
-                    display: none;
-                }
-            `}
-
-			.content-html {
-				width: 100%;
+			flex-direction: column;
+			gap: 0.375rem;
+			transition: all 0.2s ease-in-out;
+			li {
+				display: flex;
+				align-items: flex-start;
 				margin: 0;
-				&,
-				* {
-					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
-					color: ${COLORS.GRAY.G2};
-				}
-			}
+				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
 
-			svg {
-				margin-right: 0.5rem;
-				margin-top: 0.125rem;
-				height: 1.5rem;
-				width: 1.5rem;
-				min-width: 1.5rem;
+				${({ $numberOfItemsToShow }) =>
+					$numberOfItemsToShow &&
+					` 
+					:nth-child(n + ${$numberOfItemsToShow + 1}) { 
+						display: none;
+					}
+            	`}
+				&::before {
+					content: url('/static/svg/tick.svg');
+					position: absolute;
+					margin-top: 0.2rem;
+					left: 0;
+					@media (max-width: 768px) {
+						content: url('/static/svg/tick-mobile.svg');
+						transform: scale(0.8);
+					}
+				}
+
+				padding-left: 0.5rem;
+				p {
+					width: 100%;
+					margin: 0;
+					&,
+					* {
+						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
+						color: ${COLORS.GRAY.G2};
+					}
+				}
+
+				svg {
+					margin-right: 0.5rem;
+					margin-top: 0.125rem;
+					height: 1.5rem;
+					width: 1.5rem;
+					min-width: 1.5rem;
+				}
 			}
 		}
 	}
+	.exclusions {
+		.content-html {
+			ul {
+				li {
+					&::before {
+						content: url('/static/svg/close.svg');
 
+						@media (max-width: 768px) {
+							content: url('/static/svg/close-mobile.svg');
+							transform: scale(0.8);
+						}
+					}
+				}
+			}
+		}
+	}
 	.show-more {
 		display: flex;
 		align-items: center;
@@ -78,20 +108,29 @@ export const InclusionExclusionWrapper = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 			margin-bottom: 0.75rem;
 		}
-		ul {
-			li {
-				.content-html {
-					&,
-					* {
-						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
+		.content-html {
+			ul {
+				position: relative;
+				padding: 0;
+				padding-left: 1rem;
+				li {
+					padding-left: 8px;
+					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
+					p {
+						&,
+						* {
+							${getFontDetailsByLabel(
+								TYPE_LABELS.PARAGRAPH_REGULAR,
+							)}
+						}
 					}
-				}
-				svg {
-					margin-right: 0.375rem;
-					margin-top: 0.125rem;
-					height: 1rem;
-					width: 1rem;
-					min-width: 1rem;
+					&::before {
+						position: absolute;
+						margin-top: 0rem;
+						height: 1rem;
+						width: 1rem;
+						background-size: contain;
+					}
 				}
 			}
 		}

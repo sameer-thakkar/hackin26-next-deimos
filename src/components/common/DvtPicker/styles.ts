@@ -290,6 +290,7 @@ export const Header = styled.div`
 		position: absolute;
 		bottom: -2px;
 		transition: ease-in-out 150ms;
+		left: 31px;
 	}
 `;
 

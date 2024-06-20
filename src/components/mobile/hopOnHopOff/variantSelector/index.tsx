@@ -63,10 +63,12 @@ const HopOnHopMobileVariantSelector = ({
 	} = useDvtPicker();
 
 	const variantCards = useMemo(() => {
-		if (!sortedTours) return null;
-
-		if (isLoadingInventory && sortedTours.length > 1)
-			return Array.from({ length: sortedTours.length }).map(
+		if (
+			(isLoadingInventory && sortedTours.length > 1) ||
+			!sortedTours?.length ||
+			!selectedDate
+		)
+			return Array.from({ length: sortedTours.length || 3 }).map(
 				(_, index) => (
 					<SkeletonLoader
 						width='152px'
@@ -281,6 +283,10 @@ const HopOnHopMobileVariantSelector = ({
 					<LP className='header'>
 						{strings.HOHO.SELECT_PREFFERED_TOUR}
 					</LP>
+				</Conditional>
+				<Conditional
+					if={sortedTours.length > 1 || !sortedTours?.length}
+				>
 					<div className='variants'>{variantCards}</div>
 				</Conditional>
 

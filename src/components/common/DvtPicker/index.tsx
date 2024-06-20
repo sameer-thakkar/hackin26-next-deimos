@@ -822,41 +822,56 @@ export const DatePickerHeader = ({
 			</HeaderMonthItem>,
 		);
 
-		dates.forEach(({ weekday, date }, index) => {
-			const dateOfMonth = dayjs(date).format('D');
-			const isAvailable = !!inventoryData?.inventoryMap[date];
-			const isSelected = date === selectedDate;
+		if (dates.length) {
+			dates.forEach(({ weekday, date }, index) => {
+				const dateOfMonth = dayjs(date).format('D');
+				const isAvailable = !!inventoryData?.inventoryMap[date];
+				const isSelected = date === selectedDate;
 
-			if (dateOfMonth === '1' && index !== 0) {
+				if (dateOfMonth === '1' && index !== 0) {
+					items.push(
+						<HeaderMonthItem key='month-name' $isBetween>
+							<span className='month-name'>
+								{dayjs(date).format('MMM').toLocaleUpperCase()}
+							</span>
+						</HeaderMonthItem>,
+					);
+				}
 				items.push(
-					<HeaderMonthItem key='month-name' $isBetween>
-						<span className='month-name'>
-							{dayjs(date).format('MMM').toLocaleUpperCase()}
-						</span>
-					</HeaderMonthItem>,
+					<HeaderDateItem
+						$unavailable={!isAvailable}
+						$selected={isSelected}
+						onClick={
+							isAvailable
+								? () => onDateClicked(date, index)
+								: undefined
+						}
+						id={isSelected ? 'selected-date' : undefined}
+						className='date-header-item'
+						key={date}
+					>
+						<div className='item'>
+							<span className='day'>{weekday}</span>
+							<span className='date'>{dateOfMonth}</span>
+						</div>
+					</HeaderDateItem>,
 				);
-			}
-			items.push(
-				<HeaderDateItem
-					$unavailable={!isAvailable}
-					$selected={isSelected}
-					onClick={
-						isAvailable
-							? () => onDateClicked(date, index)
-							: undefined
-					}
-					id={isSelected ? 'selected-date' : undefined}
-					className='date-header-item'
-					key={date}
-				>
-					<div className='item'>
-						<span className='day'>{weekday}</span>
-						<span className='date'>{dateOfMonth}</span>
-					</div>
-				</HeaderDateItem>,
-			);
-		});
+			});
+		}
 
+		if (!dates.length) {
+			Array.from({ length: 5 }).forEach((_, index) =>
+				items.push(
+					<SkeletonLoader
+						width='48px'
+						height='64px'
+						borderRadius='0'
+						key={index}
+						className='item'
+					/>,
+				),
+			);
+		}
 		return items;
 	}, [firstAvailableDate, selectedDate, dates]);
 

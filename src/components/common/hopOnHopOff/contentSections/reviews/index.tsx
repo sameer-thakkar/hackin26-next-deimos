@@ -59,7 +59,6 @@ const HopOnHopOffReviewsSection = ({ tgid }: { tgid: number }) => {
 					averageRating={averageRating}
 					showCount={5}
 					compactHeader
-					totalReviews={reviewsCount}
 				/>
 			</Conditional>
 		</ReviewSectionWrapper>
