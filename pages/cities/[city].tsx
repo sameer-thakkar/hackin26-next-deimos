@@ -196,10 +196,9 @@ CityPage.getInitialProps = async ({
 	}
 
 	const currentCityCode = getSanitizedCityName(city);
-	store.dispatch(changePage(PAGE_TYPE.CITY));
-	store.dispatch(changeCity({ cityCode: currentCityCode }));
-
 	const pagePromisesList = [
+		store.dispatch(changePage(PAGE_TYPE.CITY)),
+		store.dispatch(changeCity({ cityCode: currentCityCode })),
 		store.dispatch(
 			fetchCategoryFeed({
 				cityCode: currentCityCode,

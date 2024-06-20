@@ -9,7 +9,7 @@ import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
 import { calendarInvsStore } from 'Reducers/calendar';
 import { categoriesStore } from 'Reducers/categories';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
-import { city, cityReducer } from 'Reducers/city';
+import { city } from 'Reducers/city';
 import { citiesList } from 'Reducers/cityList';
 import { collectionsList } from 'Reducers/collectionList';
 import { collectionsStore } from 'Reducers/collections';
@@ -32,7 +32,6 @@ import { pricingStore } from 'Reducers/pricing';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
 import { promoStore } from 'Reducers/promo';
-import { referralStore } from 'Reducers/referral';
 import { reviewStore } from 'Reducers/review';
 import { searchResults } from 'Reducers/search';
 import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
@@ -51,7 +50,6 @@ const rootReducer = combineReducers({
 	currencies,
 	domainConfig,
 	user: userStore,
-	cityStore: cityReducer,
 	languageStore: languageReducer,
 	voucherData: voucherReducer,
 	deviceStore,
@@ -70,7 +68,6 @@ const rootReducer = combineReducers({
 	paymentGatewayStore,
 	pricingStore,
 	personaStore,
-	referralStore,
 	faqStore,
 	reviewStore,
 	travelerMediaStore,

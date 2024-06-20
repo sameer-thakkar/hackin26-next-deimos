@@ -188,15 +188,6 @@ const NotificationToast = dynamic(
 	() => import('Components/common/headoutToast'),
 	{ ssr: false },
 );
-const MembershipFlowHandler = dynamic(
-	() =>
-		import(
-			/* webchunkName: 'MembershipFlowHandler' */ 'Containers/common/MembershipFlowHandler'
-		).then(module => module.MembershipFlowHandler),
-	{
-		ssr: false,
-	},
-);
 const WhyHeadoutStrip = dynamic(
 	() => import('Components/desktop/whyHeadoutStrip'),
 );
@@ -837,12 +828,6 @@ class AppElements extends App<Props> {
 								/>
 							</Conditional>
 
-							<Conditional if={!isHomePage}>
-								<MembershipFlowHandler
-									isDesktop={PlatformUtils.isDesktop()}
-								/>
-							</Conditional>
-
 							<ZendeskChat
 								isBot={isBot}
 								location={location}
@@ -1172,11 +1157,15 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		);
 	}
 
-	if (!localizedStrings) {
-		await assignLocalizationLabels();
-	}
+	const promiseList = [];
 
-	await store.dispatch(fetchCities());
+	if (!localizedStrings) {
+		promiseList.push(assignLocalizationLabels());
+	}
+	if (!isServer) {
+		promiseList.push(store.dispatch(fetchCities()));
+	}
+	await Promise.all(promiseList);
 
 	const pageProps = Component.getInitialProps
 		? await Component.getInitialProps({

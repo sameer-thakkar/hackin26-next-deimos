@@ -18,7 +18,6 @@ import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
@@ -41,6 +40,9 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const HorizontalCityCardList = dynamic(
+	() => import('Components/mobile/horizontalCityCardList'),
+);
 
 const PersonaPageWrapper = styled.div`
 	@media (max-width: 768px) {

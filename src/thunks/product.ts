@@ -58,7 +58,6 @@ export const fetchProductCards =
 export const fetchProduct =
 	({
 		id,
-		useSeatmapPrices = false,
 		lang = 'en',
 		req,
 		clientCurrencyCode,
@@ -68,12 +67,10 @@ export const fetchProduct =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const fetchCollectionSVGParam = 'fetch-collection-svg=false';
-		const fetchAllListingPricesParam = 'fetch-all-listing-prices=1';
 		const langParam = getApiLanguageParameter(lang);
 		const currencyCode =
 			getCurrentCurrency(getState()) || clientCurrencyCode;
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const useSeatmapPricesParam = `use-seatmap-prices=${useSeatmapPrices}`;
 		const unavailableToursParam = 'include-unavailable=true';
 		const secondaryCityParam = secondaryCity
 			? `secondary-city=${secondaryCity}`
@@ -81,10 +78,8 @@ export const fetchProduct =
 
 		const queryParams = [
 			fetchCollectionSVGParam,
-			fetchAllListingPricesParam,
 			langParam,
 			currencyParam,
-			useSeatmapPricesParam,
 			unavailableToursParam,
 			secondaryCityParam,
 		];

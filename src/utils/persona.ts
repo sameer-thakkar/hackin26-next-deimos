@@ -26,7 +26,6 @@ import {
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
-import { fetchCityBanners } from 'Thunks/banner';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
@@ -39,7 +38,6 @@ import { changePage } from 'Actions/page';
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
-	BANNERS_PLATFORM,
 	DEVICE_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
@@ -193,15 +191,6 @@ export const getInitialProps = async ({
 				cityLatitude,
 				cityLongitude,
 				cityCode: currentCityCode,
-			}),
-		),
-		store.dispatch(
-			fetchCityBanners({
-				cityCode: currentCityCode,
-				bannerPlatform:
-					deviceType === DEVICE_TYPE.DESKTOP
-						? BANNERS_PLATFORM.DESKTOP
-						: BANNERS_PLATFORM.MOBILE,
 			}),
 		),
 		store.dispatch(

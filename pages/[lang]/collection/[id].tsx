@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
@@ -31,7 +32,11 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getCollectionCardById, getDeviceType } from 'Utils/stateUtils';
+import {
+	getCollectionById,
+	getCollectionCardById,
+	getDeviceType,
+} from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	getApiString,
@@ -110,14 +115,12 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = (props: any) => {
-	const {
-		collectionInfo,
-		id,
-		query = {},
-		error,
-		statusCode,
-		prismicLongFormUID,
-	} = props;
+	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
+	const { collectionInfo } = useSelector(state => {
+		return {
+			collectionInfo: getCollectionById(state, id),
+		};
+	});
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
 	const isDesktop = PlatformUtils.isDesktop();
@@ -299,7 +302,6 @@ CollectionsPage.getInitialProps = async ({
 		store.dispatch(
 			fetchCollectionBasicsByIds({
 				collectionIds: id,
-				lang,
 			}),
 		),
 	]);
@@ -318,8 +320,6 @@ CollectionsPage.getInitialProps = async ({
 		cityCode: collectionPrimaryCityCode,
 		urlSlugs: urlSlugsMutable,
 		supportedLanguages: unFormattedSupportedLanguages,
-		title,
-		metaDescription,
 		ratingsInfo,
 		secondaryCities,
 		useOldDesign,
@@ -436,7 +436,14 @@ CollectionsPage.getInitialProps = async ({
 		return renderError(res, statusCode);
 	}
 
-	const { displayName, subtext, heroImageUrl, videos } = collectionInfo;
+	const {
+		title,
+		metaDescription,
+		displayName,
+		subtext,
+		heroImageUrl,
+		videos,
+	} = collectionInfo;
 	const serverPrismicLongFormContent =
 		promiseResponsesList.find(result => !!result?.slices) ?? {};
 	const { slices } = serverPrismicLongFormContent;
@@ -487,7 +494,6 @@ CollectionsPage.getInitialProps = async ({
 		lang,
 		cityCode,
 		paginationParams,
-		collectionInfo,
 		prismicLongFormUID,
 		serverPrismicLongFormContent,
 		helmetFunctions: {

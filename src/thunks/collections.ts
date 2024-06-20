@@ -292,23 +292,20 @@ export const fetchCollections =
 			});
 	};
 
+/**
+ * Don't use this API for prices or localised content.
+ * It is only intended to check whether the collection exists or not (and/or basic info around it)
+ */
 export const fetchCollectionBasicsByIds =
-	({ lang = 'en', collectionIds }: FetchCollectionBasicArgs) =>
+	({ collectionIds }: FetchCollectionBasicArgs) =>
 	(dispatch, getState) => {
-		const langParam = getApiLanguageParameter(lang);
-		const currentCurrencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(
-			getState(),
-			currentCurrencyCode,
-		);
-
 		const collectionIdParam =
 			typeof collectionIds === 'object'
 				? collectionIds.join()
 				: collectionIds;
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v1/collection?ids[]=${collectionIdParam}${langParam}${currencyParam}`;
+		})}/api/v1/collection?ids[]=${collectionIdParam}`;
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		const options = getBaseRequestOptions(getState());

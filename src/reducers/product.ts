@@ -26,11 +26,19 @@ export const initialState: State = {
 };
 
 const addProductCardsToState = (state: State, productCards: any) => {
-	const productCardsById = productCards.reduce((acc: any, p: any) => {
-		const { id } = p;
+	const productCardsById = productCards.reduce((acc: any, product: any) => {
+		const { id } = product;
+		const {
+			topReviews: _topReviews,
+			microBrandsHighlight: _microBrandsHighlight,
+			highlights: _highlights,
+			inclusions: _inclusions,
+			exclusions: _exclusions,
+			...productData
+		} = product;
 		return {
 			...acc,
-			[id.toString()]: p,
+			[id.toString()]: productData,
 		};
 	}, {});
 	return {

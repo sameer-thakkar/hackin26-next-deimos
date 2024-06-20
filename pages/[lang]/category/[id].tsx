@@ -247,18 +247,6 @@ CategoryPage.getInitialProps = async ({
 						),
 					);
 				});
-
-			pagePromisesList.push(
-				store.dispatch(
-					fetchSubcategoryFiltersByCategoryId({
-						categoryId: id,
-						cityCode,
-						lang,
-						minProductCount: 3,
-						useCollectionFilter: true,
-					}),
-				),
-			);
 		}
 
 		if (isUser) {

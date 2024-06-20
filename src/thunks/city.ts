@@ -16,7 +16,6 @@ import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveCities,
-	receiveCitiesV2,
 	receiveNearByCities,
 	requestCities,
 	requestNearbyCities,
@@ -51,9 +50,7 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 					urlSlugsObject[lang] = urlSlug.replaceAll('/', '#');
 				});
 			});
-
 			dispatch(receiveCities(citiesList, url));
-			dispatch(receiveCitiesV2(citiesList, url));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

@@ -4,7 +4,6 @@ import CitiesSitemap from 'Containers/common/citySitemap';
 
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import {
-	generateLimitOffsetByPage,
 	getCitySitemapBasePath,
 	getCitySitemapPageListURLParams,
 } from 'Utils/cityUtils';
@@ -45,9 +44,10 @@ CitiesSitemapPage.getInitialProps = async ({
 		});
 	}
 
-	await store.dispatch(changePage(PAGE_TYPE.CITIES_SITEMAP));
-
-	await store.dispatch(fetchCitiesByParams({ params: { filter } }));
+	await Promise.all([
+		store.dispatch(changePage(PAGE_TYPE.CITIES_SITEMAP)),
+		store.dispatch(fetchCitiesByParams({ params: { filter } })),
+	]);
 
 	const urlParams = getCitySitemapPageListURLParams({
 		filter,
