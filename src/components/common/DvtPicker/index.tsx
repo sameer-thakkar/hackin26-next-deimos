@@ -716,7 +716,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 					color='purps'
 					variant='primary'
 					size='small'
-					text={strings.COMBO_UPSELL.CTA.PROCEED_TO_CHECKOUT}
+					text={strings.NEXT}
 					onClick={onProceedToCheckout}
 				/>
 			</Body>
