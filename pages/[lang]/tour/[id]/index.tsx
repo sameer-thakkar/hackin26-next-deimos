@@ -337,8 +337,8 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		});
 
 	const getMetaScript = ({ store, params, localizedStrings }: any) => {
-		const product = getProduct(state, params.id);
-		const slots = getSlots(state, params.id);
+		const product = getProduct(store.getState(), params.id);
+		const slots = getSlots(store.getState(), params.id);
 		const categoriesAndSubCategoriesInfo =
 			getCategoriesAndSubCategoriesInfo(store.getState(), {
 				cityCode: currentCityCode,
