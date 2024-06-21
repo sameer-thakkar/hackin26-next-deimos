@@ -1,3 +1,5 @@
+import { Itinerary } from 'Containers/common/Itinerary/interface';
+
 export type TItineraryLocationPoint = {
 	latitude: number;
 	longitude: number;
@@ -14,9 +16,8 @@ export type TItineraryMap = {
 };
 
 export type TRouteMap = {
-	routeSectionsData: Record<string, any>[];
 	routeMapData: TItineraryMap;
-	isMobile: boolean;
 	routeName: string;
 	sectionName: string;
+	itinerary: Itinerary;
 };

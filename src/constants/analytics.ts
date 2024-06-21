@@ -174,6 +174,7 @@ export const ANALYTICS_PROPERTIES = {
 	STOP_NAME: 'Stop Name',
 	STOP_NUMBER: 'Stop Number',
 	SUB_STOP: 'Sub Stop',
+	ZOOM_TYPE: 'Zoom Type',
 	PERCENTAGE_VIEWED: 'Percentage Viewed',
 	NUMBER_OF_RATINGS: 'Number Of Ratings',
 	INFORMATION_HEADING: 'Information Heading',

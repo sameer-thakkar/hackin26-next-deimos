@@ -1,7 +1,10 @@
-import { useEffect, useMemo } from 'react';
-import dynamic from 'next/dynamic';
+import { useEffect } from 'react';
 
-import { COLORS } from '@headout/fresh-aer';
+import RouteMap from 'Containers/common/Itinerary/Map';
+import {
+	TOnClickTrackEvent,
+	TOnZoomTrackEvent,
+} from 'Containers/common/Itinerary/Map/interface';
 
 import { trackEvent } from 'Utils/analytics';
 
@@ -9,39 +12,11 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { MapContainer } from './styles';
 import { TRouteMap } from './types';
-import { getLeafletMapMarkers } from './utils';
 
-const RouteMap = (props: TRouteMap) => {
-	const {
-		routeSectionsData,
-		routeMapData,
-		isMobile,
-		routeName,
-		sectionName,
-	} = props;
-	const LeafletMap = useMemo(
-		() =>
-			dynamic(() => import('@headout/aer/src/molecules/LeafletMap'), {
-				ssr: false,
-			}),
-		[],
-	);
-	const {
-		itineraryRoute: {
-			polyline = '',
-			polylineColor = COLORS.BRAND_COLORS.PURPS,
-		} = {},
-	} = routeMapData || {};
+const HOHORouteMap = (props: TRouteMap) => {
+	const { routeMapData, routeName, sectionName, itinerary } = props;
 
-	const markers = useMemo(
-		() =>
-			getLeafletMapMarkers({
-				itinerary: routeSectionsData,
-				sectionName: sectionName,
-				itineraryName: routeName,
-			}) ?? [],
-		[routeSectionsData],
-	);
+	const { itineraryRoute: { polyline = '' } = {} } = routeMapData || {};
 
 	useEffect(() => {
 		trackEvent({
@@ -51,29 +26,41 @@ const RouteMap = (props: TRouteMap) => {
 		});
 	}, [routeName, sectionName]);
 
+	const handleClickEvent = ({
+		type,
+		stopName,
+		stopNumber,
+	}: TOnClickTrackEvent) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.ITINERARY.MAP_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
+			[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
+			[ANALYTICS_PROPERTIES.CLICK_TYPE]: type,
+			[ANALYTICS_PROPERTIES.STOP_NAME]: stopName,
+			[ANALYTICS_PROPERTIES.STOP_NUMBER]: stopNumber,
+		});
+	};
+
+	const handleZoomEvent = ({ zoomType }: TOnZoomTrackEvent) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.ITINERARY.MAP_ZOOMED,
+			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
+			[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
+			[ANALYTICS_PROPERTIES.ZOOM_TYPE]: zoomType,
+		});
+	};
+
 	if (!polyline) return <MapContainer />;
 	return (
 		<MapContainer key={polyline}>
-			<LeafletMap
-				lines={[
-					{
-						path: polyline,
-						options: {
-							color: polylineColor,
-							lineJoin: 'round',
-						},
-					},
-				]}
-				markers={markers}
-				minZoomLevel={isMobile ? 8 : 10}
-				maxZoomLevel={18}
-				showZoomControls={true}
-				mapTiles={
-					'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
-				}
+			<RouteMap
+				itinerary={itinerary}
+				showRoutesTimeline={false}
+				onClickTrackEvent={handleClickEvent}
+				onZoomTrackEvent={handleZoomEvent}
 			/>
 		</MapContainer>
 	);
 };
 
-export default RouteMap;
+export default HOHORouteMap;

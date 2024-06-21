@@ -5,6 +5,8 @@ import classNames from 'classnames';
 
 import RouteTimeline from '@headout/aer/src/molecules/RouteTimeline';
 
+import { Itinerary } from 'Containers/common/Itinerary/interface';
+
 import Conditional from 'Components/common/conditional';
 import Modal from 'Components/common/modal';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -21,7 +23,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import RouteMap from '../routeMap';
+import HOHORouteMap from '../routeMap';
 import { TItineraryMap } from '../routeMap/types';
 
 import {
@@ -200,13 +202,12 @@ const RouteDetails = (props: TRouteDetails) => {
 					<Subtext>{finalDuration}</Subtext>
 				</div>
 			</DetailsWrapper>
-			<RouteMap
-				routeSectionsData={routeSectionsData}
+			<HOHORouteMap
 				routeMapData={routeMapData as TItineraryMap}
-				isMobile={!isDesktop}
 				key={activeRouteIndex}
 				routeName={routeName}
 				sectionName={'Itinerary Details'}
+				itinerary={routeData as Itinerary}
 			/>
 			{!isDesktop ? (
 				<Conditional if={isPopupOpen}>
@@ -257,13 +258,12 @@ const RouteDetails = (props: TRouteDetails) => {
 									linkLabel={strings.HOHO.VIEW_LOCATION}
 								/>
 							</RouteDetailsWrapper>
-							<RouteMap
-								routeSectionsData={routeSectionsData}
+							<HOHORouteMap
 								routeMapData={routeMapData as TItineraryMap}
-								isMobile={!isDesktop}
 								key={activeRouteIndex}
 								routeName={routeName}
 								sectionName={'Nearby Attractions'}
+								itinerary={routeData as Itinerary}
 							/>
 						</PopupContent>
 					</Modal>
