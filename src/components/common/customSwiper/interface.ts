@@ -18,7 +18,6 @@ export type SwiperProps = {
 	slidesToShow?: number;
 	slideWidth?: 'variable' | string;
 	slidesToScrollBy?: number;
-	slideGap?: number;
 	transition?: 'slide-in' | 'fade-in';
 	rtl?: boolean;
 	loop?: boolean;
@@ -31,6 +30,7 @@ export type SwiperProps = {
 	nextPrevControls?: 'show' | 'show-on-hover' | 'hide';
 	nextPrevControlSize?: 'medium' | 'small';
 	showBlurNearEdges?: boolean;
+	blurWidthInPx?: number;
 	paginationDots?: boolean;
 	paginationDotsPosX?: string | undefined;
 	paginationDotsPosY?: string | undefined;

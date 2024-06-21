@@ -8,6 +8,11 @@ import useRtl from 'Hooks/useRtl';
 import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
+import {
+	DATA_INDEX_ATTRIBUTE,
+	DEFAULT_BLUR_WIDTH_IN_PX,
+	LOAD_BUFFER_SIZE,
+} from './constants';
 import { SwiperDirection, SwiperIndexRange, SwiperProps } from './interface';
 import {
 	Container,
@@ -17,9 +22,7 @@ import {
 	SlidesWrapper,
 } from './styles';
 
-const LOAD_BUFFER_SIZE = 3;
 const IS_MOBILE = !PlatformUtils.isDesktop();
-const DATA_INDEX_ATTRIBUTE = 'data-index';
 const getSlideIndex = (slideElement: Element): number => {
 	return +(slideElement.getAttribute(DATA_INDEX_ATTRIBUTE) || 0);
 };
@@ -99,7 +102,6 @@ export const Swiper = ({
 	slideWidth,
 	slidesToShow = 1,
 	slidesToScrollBy = Math.max(1, slidesToShow - 1),
-	slideGap = 0,
 	transition = 'slide-in',
 	rtl,
 	loop = false,
@@ -112,6 +114,7 @@ export const Swiper = ({
 	nextPrevControls = 'hide',
 	nextPrevControlSize = 'medium',
 	showBlurNearEdges = false,
+	blurWidthInPx = DEFAULT_BLUR_WIDTH_IN_PX,
 	paginationDots = false,
 	paginationDotsPosX,
 	paginationDotsPosY,
@@ -211,10 +214,12 @@ export const Swiper = ({
 
 		if (slideWidth === 'variable') {
 			let wrapperOffset = slidesWrapperEl.scrollLeft;
+			const actualBlurWidth = showBlurNearEdges ? blurWidthInPx : 0;
 
-			if (direction === 'forward') {
-				wrapperOffset += wrapperWidth;
-			}
+			wrapperOffset +=
+				direction === 'forward'
+					? wrapperWidth - actualBlurWidth
+					: actualBlurWidth;
 
 			const elementAtTheEdgeIndex = elements.findIndex(element => {
 				return element.offsetLeft + element.offsetWidth > wrapperOffset;
@@ -222,23 +227,15 @@ export const Swiper = ({
 
 			const elementAtTheEdge = elements[elementAtTheEdgeIndex];
 			if (elementAtTheEdge) {
-				scrollTo = elementAtTheEdge.offsetLeft;
+				scrollTo = elementAtTheEdge.offsetLeft - actualBlurWidth;
 
 				if (direction === 'backward') {
 					const rightOfElementAtTheEdge =
 						elementAtTheEdge.offsetLeft +
-						elementAtTheEdge.offsetWidth;
+						elementAtTheEdge.offsetWidth +
+						actualBlurWidth;
 
-					for (let i = 0; i < elementAtTheEdgeIndex; i++) {
-						const element = elements[i];
-						if (
-							rightOfElementAtTheEdge - element.offsetLeft <
-							wrapperWidth
-						) {
-							scrollTo = element.offsetLeft;
-							break;
-						}
-					}
+					scrollTo = rightOfElementAtTheEdge - wrapperWidth;
 				}
 			} /* else {
 				console.log('Should not happen as slides are touching each other');
@@ -567,13 +564,15 @@ export const Swiper = ({
 		 - intersecting at right edge and we also want to center a slide that is fully
 			visible when next slide is not so that user knows there is more content
 		*/
+		const actualBlurWidth = showBlurNearEdges ? blurWidthInPx : 0;
 		if (
 			IS_MOBILE ||
-			slideEle.offsetLeft < slidesWrapperEl.scrollLeft + slideGap ||
+			slideEle.offsetLeft <
+				slidesWrapperEl.scrollLeft + actualBlurWidth ||
 			slideEle.offsetLeft + slideEle.offsetWidth >
 				slidesWrapperEl.scrollLeft +
 					slidesWrapperEl.offsetWidth -
-					slideGap
+					actualBlurWidth
 		) {
 			slideEle.scrollIntoView({
 				behavior: 'smooth',
@@ -603,6 +602,7 @@ export const Swiper = ({
 				$showPrevBtn={showPrevBtn}
 				$showNextBtn={showNextBtn}
 				$showBlurNearEdges={showBlurNearEdges}
+				blurWidthInPx={blurWidthInPx}
 			>
 				{children.map((child, i) => (
 					<Slide

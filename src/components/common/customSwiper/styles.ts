@@ -1,6 +1,8 @@
 import { CSSProperties } from 'react';
 import styled, { css } from 'styled-components';
 
+import { pxToRem } from 'Utils/cssUtils';
+
 import colors from 'Static/typography/colors';
 
 import { SwiperProps } from './interface';
@@ -11,12 +13,13 @@ export const Container = styled.div`
 	width: 100%;
 `;
 
-const BlurEffectStyle = css`
+const BlurEffectStyle = css<Pick<SwiperProps, 'blurWidthInPx'>>`
 	position: absolute;
 	top: 0;
 	bottom: 0;
 	height: 100%;
-	width: 6.25rem;
+	${props =>
+		props.blurWidthInPx && `width: ${pxToRem(props.blurWidthInPx)}rem;`}
 	content: '';
 	background: linear-gradient(
 		270deg,
@@ -29,7 +32,7 @@ const BlurEffectStyle = css`
 `;
 
 export const SlidesWrapper = styled.div<
-	Pick<SwiperProps, 'rtl' | 'slideWidth'> &
+	Pick<SwiperProps, 'rtl' | 'slideWidth' | 'blurWidthInPx'> &
 		CSSProperties & {
 			$enableSnapScrolling: boolean;
 			$hasRoundedCorners: boolean;

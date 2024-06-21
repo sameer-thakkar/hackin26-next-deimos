@@ -108,7 +108,6 @@ const CategoriesAndSubCategories = forwardRef<
 				<Swiper
 					slideWidth='variable'
 					showBlurNearEdges
-					slideGap={30}
 					nextPrevControls={isMobile ? 'hide' : 'show'}
 					nextPrevControlPosX='-12px'
 					nextPrevControlPosY='12px'
