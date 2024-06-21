@@ -1238,6 +1238,7 @@ class HeaderElements extends React.Component<
 											)
 										}
 										role='button'
+										tabIndex={0}
 										aria-expanded={
 											this.state.showAppDownloadDropdown
 										}

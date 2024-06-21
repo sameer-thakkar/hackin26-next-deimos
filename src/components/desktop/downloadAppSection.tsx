@@ -96,6 +96,9 @@ class DownloadAppSection extends React.Component<{ isMid?: boolean }> {
 				rel='noopener noreferrer'
 				target='_blank'
 				href='https://itunes.apple.com/us/app/tourlandish/id899327000?ls=1&mt=8'
+				onMouseDown={e => {
+					e.stopPropagation();
+				}}
 			>
 				<Image
 					alt='Download iPhone app'
@@ -109,6 +112,9 @@ class DownloadAppSection extends React.Component<{ isMid?: boolean }> {
 				target='_blank'
 				href='https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en'
 				className='play-store'
+				onMouseDown={e => {
+					e.stopPropagation();
+				}}
 			>
 				<Image
 					alt='Download Android app'
