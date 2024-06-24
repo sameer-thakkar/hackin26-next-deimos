@@ -10,7 +10,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -85,7 +85,7 @@ export const fetchProduct =
 		];
 
 		const queryString = queryParams.filter(query => !!query).join('&');
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v6/tour-groups/${id}?${queryString}`;
 
