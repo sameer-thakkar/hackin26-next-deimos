@@ -842,7 +842,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				'Más de 50,000 reseñas con una puntuación excelente del 90% de nuestros usuarios',
 		},
 		{
-			title: 'Opinión en medios',
+			title: 'Opinión en los medios',
 			description: 'Recomendado por las mejores marcas del mercado.',
 		},
 		{
@@ -1009,8 +1009,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	FT_HEADOUT_EXPERIENCE:
 		'Headout está construyendo una nueva forma de descubrir las ciudades.',
 	FT_CONTACT_EMAIL: 'No dudes en ponerte en contacto vía correo electrónico',
-	FT_PRIVACY_POLICY: 'Políticas de Privacidad',
-	FT_TERMS_USE: 'Términos de Uso',
+	FT_PRIVACY_POLICY: 'Políticas de privacidad',
+	FT_TERMS_USE: 'Términos de uso',
 	FT_HUB: 'Hub para socios proveedores',
 	FT_JOIN_HEADOUT: 'Regístrate en Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️\u00A0desde todo el 🌎',

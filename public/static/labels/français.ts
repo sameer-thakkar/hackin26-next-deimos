@@ -19,7 +19,7 @@ export const FR = {
 	BROWSE_BY_CATEGORIES: 'Rechercher par catégories',
 	CTP_CFP_TOP_TEN_EXP: '10 Meilleures Expériences',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Meilleures Expériences à {0}',
+		title: 'Meilleures expériences à {0}',
 		description: 'Des activités triées sur le volet pour vous',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Uniquement cette semaine',
@@ -1376,7 +1376,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SEARCHING: 'Recherche en cours...',
 	},
 	HOME_PAGE: {
-		CITIES_HEADING: 'Explorez les meilleures destinations du monde',
+		CITIES_HEADING: 'Destinations les plus populaires au monde',
 	},
 	HEADER: {
 		MORE_ELEMENTS_SECTION: {
@@ -1437,7 +1437,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SLUG: 'lieux-a-visiter',
 	},
 	THINGS_TO_DO: {
-		CITY: ' Parcourir par thèmes',
+		CITY: 'Parcourir par catégorie',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Réinitialiser',

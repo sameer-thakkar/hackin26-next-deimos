@@ -24,7 +24,7 @@ export const NL = {
 	CTP_CFP_THIS_WEEK_ONLY: 'Alleen deze week geldig',
 	CTP_CFP_RECENTLY_CHECKED: 'Recent bekeken',
 	CTP_CFP_HEADOUT_PICKS: {
-		title: 'Headouts Suggesties',
+		title: 'Suggesties van Headout',
 		description: 'Zorgvuldig gekozen activiteiten speciaal voor jou',
 	},
 	CTP_STAY_AT_HOME_GIFT: {
@@ -1365,7 +1365,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	ALL_CATEGORIES: 'Alle categorieën',
 	VIEW_ALL: 'Bekijk alles',
 	COLLECTIONS_PAGE: {
-		TOP_EXPERIENCES: 'Top Ervaringen',
+		TOP_EXPERIENCES: 'Topervaringen',
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Selecteer een datum',
 			DURATION: 'Duur',

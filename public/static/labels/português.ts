@@ -17,7 +17,7 @@ export const PT = {
 	},
 	CTP_CFP_TOP_TEN_EXP: 'Experiências Top 10',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Melhores Experiências em {0}',
+		title: 'Melhores experiências em {0}',
 		description: 'Atividades escolhidas a dedo só para você',
 	},
 	BROWSE_BY_CATEGORIES: 'Buscar por categorias',
@@ -811,11 +811,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'Mais de 5 mil comentários verificados e 90% consideram nosso serviço excelente',
 		},
 		{
-			title: 'Na imprensa',
+			title: 'Na mídia',
 			description: 'Destaque e recomendação nos melhores veículos',
 		},
 		{
-			title: 'Atendimento 24h',
+			title: 'Atendimento ao cliente 24 h',
 			description:
 				'Tem alguma dúvida? Chat ao vivo com nosso atendimento em qualquer lugar a qualquer hora',
 		},
@@ -832,7 +832,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'Mais de 5 mil comentários verificados e 90% consideram nosso serviço excelente',
 		},
 		{
-			title: 'Na imprensa',
+			title: 'Na mídia',
 			description: 'Destaque e recomendação nos melhores veículos',
 		},
 	],
@@ -977,8 +977,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	FT_HEADOUT_EXPERIENCE:
 		'A Headout está construindo o futuro de nossas experiências nas cidades.',
 	FT_CONTACT_EMAIL: 'Fale conosco por e-mail',
-	FT_PRIVACY_POLICY: 'Política de Privacidade',
-	FT_TERMS_USE: 'Termos de Uso',
+	FT_PRIVACY_POLICY: 'Política de privacidade',
+	FT_TERMS_USE: 'Termos de uso',
 	FT_HUB: 'Hub dos parceiros provedores',
 	FT_JOIN_HEADOUT: 'Seja parceiro da Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Feito com ❤️\u00A0para todo o 🌎',
@@ -1413,7 +1413,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SLUG: 'lugares-para-visitar',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Busque nas categorias',
+		CITY: 'Buscar por categoria',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Remover filtros',

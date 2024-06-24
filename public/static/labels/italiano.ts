@@ -19,7 +19,7 @@ export const IT = {
 	BROWSE_BY_CATEGORIES: 'Cerca per categoria',
 	CTP_CFP_TOP_TEN_EXP: 'Le 20 migliori esperienze',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Le migliori esperienze in {0}',
+		title: 'Le migliori esperienze a {0}',
 		description: 'Attività scelte apposta per te',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo per questa settimana',

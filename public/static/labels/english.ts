@@ -18,13 +18,13 @@ export const EN = {
 	},
 	CTP_CFP_TOP_TEN_EXP: 'Top 10 Experiences',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Top Experiences in {0}',
+		title: 'Top experiences in {0}',
 		description: 'Handpicked curated activities just for you',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'This Week Only',
 	CTP_CFP_RECENTLY_CHECKED: 'You recently checked out',
 	CTP_CFP_HEADOUT_PICKS: {
-		title: 'Headout’s Top Recommendations',
+		title: 'Headout’s top recommendations',
 		description: 'Handpicked curated activities just for you',
 	},
 	CTP_STAY_AT_HOME_GIFT: {
@@ -816,11 +816,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			description: '5,000+ verified reviews with 90% excellent score',
 		},
 		{
-			title: 'In the Media',
+			title: 'In the media',
 			description: 'Featured and recommended by the best brands',
 		},
 		{
-			title: '24 x 7 Help Center',
+			title: '24 x 7 help center',
 			description:
 				'Have a question? Live chat with local experts anywhere, anytime',
 		},
@@ -835,7 +835,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			description: '5,000+ verified reviews with 90% excellent score',
 		},
 		{
-			title: 'In the Media',
+			title: 'In the media',
 			description: 'Featured and recommended by the best brands',
 		},
 	],
@@ -979,7 +979,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	FT_HEADOUT_EXPERIENCE:
 		'Headout is building the future of how we experience our cities.',
 	FT_CONTACT_EMAIL: 'Feel free to get in touch via email',
-	FT_PRIVACY_POLICY: 'Privacy Policy',
+	FT_PRIVACY_POLICY: 'Privacy policy',
 	FT_TERMS_USE: 'Terms of Usage',
 	FT_HUB: 'Supply Partner Hub',
 	FT_JOIN_HEADOUT: 'Join Headout',
@@ -1346,7 +1346,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SEARCHING: 'Searching...',
 	},
 	HOME_PAGE: {
-		CITIES_HEADING: "Explore World's Top Destinations",
+		CITIES_HEADING: "Explore world's top destinations",
 	},
 	HEADER: {
 		MORE_ELEMENTS_SECTION: {
@@ -1375,7 +1375,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	/** Fallback Meta Data */
 	VIEW_ALL: 'View All',
 	COLLECTIONS_PAGE: {
-		TOP_EXPERIENCES: 'Top Experiences',
+		TOP_EXPERIENCES: 'Top experiences',
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Select a Date',
 			DURATION: 'Duration',
@@ -1407,7 +1407,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SLUG: 'places-to-visit',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Browse By Themes',
+		CITY: 'Browse by themes',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'RESET',
@@ -1555,10 +1555,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	EARLIER_DATE_UNAVAILABLE: 'The date selected earlier is not available',
 	THINGS_TO_DO_IN_CITY: 'Things to do in {0}',
 	CITY_TOURIST_ATTRACTIONS: '{0} Tourist Attractions',
-	TOP_EXPERIENCES_IN_CITY: 'Top Experiences in {0}',
+	TOP_EXPERIENCES_IN_CITY: 'Top experiences in {0}',
 	TOURIST_ATTRACTIONS: 'Tourist Attractions',
 	IMPORTANT_INFORMATION: 'Important Information',
-	POPULAR_THINGS_TO_DO: 'Popular Things to Do',
+	POPULAR_THINGS_TO_DO: 'Popular things to do',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': 'An unknown error occurred with payment gateway',
@@ -1639,7 +1639,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			"We're finding the best seats in the house for you, hold tight!",
 		LOADER_TEXT: 'Please do not close or refresh this page.',
 	},
-	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',
+	PARTNERS_SECTION_HEADING: 'We have the best partners',
 	OUR_PARTNERS_WORLDWIDE: 'Our Trusted Partners Worldwide',
 	CANCELLATION_POLICY_HEADING: 'Cancellation policy',
 	CANCELLATION_POLICY: {
@@ -1704,8 +1704,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 	BLOG: {
-		SECTION_HEADING: 'Travel Guides and Tips',
-		CITY_SECTION_HEADING: 'Get Inspired For Your {0} Visit',
+		SECTION_HEADING: 'Travel guides and tips',
+		CITY_SECTION_HEADING: 'Get inspired for your {0} visit',
 		BROADWAY_SECTION_HEADING: 'More About Broadway Shows',
 		LTD_SECTION_HEADING: 'More About West End Shows',
 		CITY_HEADING: '{0} Travel Guide',
@@ -1734,7 +1734,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			RESTAURANTS: '30 best restaurants on West End District',
 		},
 	},
-	NEARBY_CITIES_TO_EXPLORE: 'Nearby Cities to Explore',
+	NEARBY_CITIES_TO_EXPLORE: 'Nearby cities to explore',
 	PAYMENT_PROOF_LEAD_GUEST: 'Lead Guest',
 	PAYMENT_PROOF_DATE: 'Date',
 	PAYMENT_PROOF_BOOKING_ID: 'Booking ID',
