@@ -85,12 +85,6 @@ const LongDescriptors = dynamic(
 			/* webpackChunkName: 'LongDescriptors' */ 'Components/common/descriptors/longDescriptors'
 		),
 );
-const ShortDescriptors = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ShortDescriptors' */ 'Components/common/descriptors/shortDescriptors'
-		),
-);
 const HtmlSection = dynamic(
 	() =>
 		import(
@@ -950,8 +944,6 @@ class ProductPageElements extends ProductPageBase {
 						</TopWrapper>
 
 						<DetailsWrapper className='details-wrapper'>
-							<ShortDescriptors descriptors={descriptors} />
-
 							<LongDescriptors
 								product={product}
 								lang={lang}

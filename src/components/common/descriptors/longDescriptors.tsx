@@ -7,9 +7,9 @@ import dayjs from 'dayjs';
 import Conditional from 'Components/common/conditional';
 import {
 	ProductDescriptor,
-	ProductDescriptors,
 	TComboDaySchedule,
 	TOperatingHoursTableInfo,
+	TProductDescriptor,
 } from 'Components/common/descriptors/interface';
 import {
 	Descriptor,
@@ -25,9 +25,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import type {
-	TOperatingCloseDay,
 	TOperatingDaySchedule,
-	TOperatingOpenDay,
 	TPoiData,
 } from 'Components/desktop/operatingHoursTable/type';
 import PopUpSlide from 'Components/mobile/popUpSlide';
@@ -37,11 +35,15 @@ import AudioGuide from 'Assets/svg/descriptors/audioGuide';
 import Duration from 'Assets/svg/descriptors/duration';
 import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
 import FreeCancellationSvg from 'Assets/svg/descriptors/freeCancellation';
+import HotelPickup from 'Assets/svg/descriptors/hotelPickup';
+import InstantConfirmation from 'Assets/svg/descriptors/instantConfirmation';
 import MealsIncluded from 'Assets/svg/descriptors/mealsIncluded';
+import MobileTicket from 'Assets/svg/descriptors/mobileTicket';
 import {
 	OperatingHoursClosed,
 	OperatingHoursOpen,
 } from 'Assets/svg/descriptors/operatingHours';
+import Transfers from 'Assets/svg/descriptors/transfers';
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
@@ -50,10 +52,7 @@ import {
 	getDurationInDays,
 	getDurationInHours,
 } from 'Utils/dateUtils';
-import {
-	getCancellationPolicyString,
-	getOperatingHoursInfo,
-} from 'Utils/productUtils';
+import { getOperatingHoursInfo } from 'Utils/productUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -82,14 +81,18 @@ const ComboOhTableDweb = dynamic(
 	{ ssr: false },
 );
 
-const DESCRIPTORS_RANKING: ProductDescriptors[] = [
-	ProductDescriptors.OPERATING_HOURS,
-	ProductDescriptors.FREE_CANCELLATION,
-	ProductDescriptors.EXTENDED_VALIDITY,
-	ProductDescriptors.FLEXIBLE_DURATION,
-	ProductDescriptors.DURATION,
-	ProductDescriptors.AUDIO_GUIDE,
-	ProductDescriptors.MEALS_INCLUDED,
+const DESCRIPTORS_RANKING: ProductDescriptor[] = [
+	ProductDescriptor.FREE_CANCELLATION,
+	ProductDescriptor.EXTENDED_VALIDITY,
+	ProductDescriptor.OPERATING_HOURS,
+	ProductDescriptor.INSTANT_CONFIRMATION,
+	ProductDescriptor.FLEXIBLE_DURATION,
+	ProductDescriptor.DURATION,
+	ProductDescriptor.MOBILE_TICKET,
+	ProductDescriptor.AUDIO_GUIDE,
+	ProductDescriptor.TRANSFERS,
+	ProductDescriptor.HOTEL_PICKUP,
+	ProductDescriptor.MEALS_INCLUDED,
 ];
 
 type OperatingHoursInfo = {
@@ -105,9 +108,15 @@ type TLongDescriptorsProps = {
 	product: Record<string, any>;
 	lang: string;
 	poiInfo: Record<string, any>;
+	excludedDescriptors?: ProductDescriptor[];
 };
 
-const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
+const LongDescriptors = ({
+	product,
+	lang,
+	poiInfo,
+	excludedDescriptors,
+}: TLongDescriptorsProps) => {
 	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
@@ -213,29 +222,51 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 			label: strings.PPD_MEALS_INCLUDED,
 			subtext: strings.PPD_MEALS_INCLUDED_SUBTEXT,
 		},
+		INSTANT_CONFIRMATION: {
+			icon: <InstantConfirmation />,
+			background: colors.PALE_BLUE,
+			label: strings.PPD_INSTANT_CONFIRMATION,
+		},
+		MOBILE_TICKET: {
+			icon: <MobileTicket />,
+			background: colors.GREY.FLOATING,
+			label: strings.PPD_MOBILE_TICKET,
+		},
+		TRANSFERS: {
+			icon: <Transfers />,
+			background: colors.FADED_PALE,
+			label: strings.PPD_RETURN_TRANSFERS,
+		},
+		HOTEL_PICKUP: {
+			icon: <HotelPickup />,
+			background: colors.FADED_PALE,
+			label: strings.PPD_HOTEL_PICKUP,
+		},
 	};
 
 	useEffect(() => {
 		const availableDescriptors = descriptors
-			.filter((descriptor: ProductDescriptor) =>
-				DESCRIPTORS_RANKING.includes(descriptor.code),
+			.filter(
+				(descriptor: TProductDescriptor) =>
+					DESCRIPTORS_RANKING.includes(descriptor.code) &&
+					!excludedDescriptors?.includes(descriptor.code),
 			)
-			.map(({ code }: ProductDescriptor) => code);
+			.map(({ code }: TProductDescriptor) => code);
 
 		if (
 			isTourGroupOpenDated(product) &&
-			availableDescriptors.includes(ProductDescriptors.EXTENDED_VALIDITY)
+			availableDescriptors.includes(ProductDescriptor.EXTENDED_VALIDITY)
 		) {
 			const extendedValidityIndex = availableDescriptors.indexOf(
-				ProductDescriptors.EXTENDED_VALIDITY,
+				ProductDescriptor.EXTENDED_VALIDITY,
 			);
 			availableDescriptors.splice(extendedValidityIndex, 1);
 		}
 
 		if (!minDuration || !maxDuration) {
-			availableDescriptors.push(ProductDescriptors.FLEXIBLE_DURATION);
+			availableDescriptors.push(ProductDescriptor.FLEXIBLE_DURATION);
 		} else {
-			availableDescriptors.push(ProductDescriptors.DURATION);
+			availableDescriptors.push(ProductDescriptor.DURATION);
 		}
 
 		const hasOperatingHours =
@@ -245,7 +276,7 @@ const LongDescriptors = ({ product, lang, poiInfo }: TLongDescriptorsProps) => {
 			);
 
 		if (hasOperatingHours) {
-			availableDescriptors.push(ProductDescriptors.OPERATING_HOURS);
+			availableDescriptors.push(ProductDescriptor.OPERATING_HOURS);
 
 			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo.map(
 				({ name, operatingSchedules }: TPoiData) =>

@@ -9,6 +9,8 @@ import { getDescriptorObject } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { ProductDescriptor } from './interface';
+
 const DescriptorsWrapper = styled.ul`
 	overflow: scroll;
 	white-space: nowrap;
@@ -59,16 +61,16 @@ const DescriptorItem = styled.li`
 
 type TShortDescriptorsProps = {
 	descriptors: {
-		code: string;
+		code: ProductDescriptor;
 		name: string;
 	}[];
 };
 
-const SHORT_DESCRIPTORS_CODE = [
-	'MOBILE_TICKET',
-	'INSTANT_CONFIRMATION',
-	'TRANSFERS',
-	'HOTEL_PICKUP',
+const SHORT_DESCRIPTORS_CODE: ProductDescriptor[] = [
+	ProductDescriptor.MOBILE_TICKET,
+	ProductDescriptor.INSTANT_CONFIRMATION,
+	ProductDescriptor.TRANSFERS,
+	ProductDescriptor.HOTEL_PICKUP,
 ];
 
 const ShortDescriptors = ({ descriptors }: TShortDescriptorsProps) => {

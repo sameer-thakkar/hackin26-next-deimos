@@ -1,6 +1,6 @@
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
-export enum ProductDescriptors {
+export enum ProductDescriptor {
 	OPERATING_HOURS = 'OPERATING_HOURS',
 	FREE_CANCELLATION = 'FREE_CANCELLATION',
 	EXTENDED_VALIDITY = 'EXTENDED_VALIDITY',
@@ -8,6 +8,10 @@ export enum ProductDescriptors {
 	DURATION = 'DURATION',
 	AUDIO_GUIDE = 'AUDIO_GUIDE',
 	MEALS_INCLUDED = 'MEALS_INCLUDED',
+	INSTANT_CONFIRMATION = 'INSTANT_CONFIRMATION',
+	MOBILE_TICKET = 'MOBILE_TICKET',
+	TRANSFERS = 'TRANSFERS',
+	HOTEL_PICKUP = 'HOTEL_PICKUP',
 }
 
 export type TComboDaySchedule = {
@@ -20,7 +24,7 @@ export type TOperatingHoursTableInfo = {
 	daySchedules: TOperatingDaySchedule[] | TComboDaySchedule[];
 };
 
-export type ProductDescriptor = {
-	code: ProductDescriptors;
+export type TProductDescriptor = {
+	code: ProductDescriptor;
 	name: string;
 };

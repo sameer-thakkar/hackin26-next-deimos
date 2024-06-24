@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 import Conditional from 'Components/common/conditional';
+import { TProductDescriptor } from 'Components/common/descriptors/interface';
 import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -13,12 +14,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import {
-	CategoryRatingText,
-	PrimarySubCategoryIcon,
-	ProductName,
-	ProductRating,
-} from './style';
+import { CategoryRatingText, ProductName, ProductRating } from './style';
 
 type Props = {
 	productName: string;
@@ -29,10 +25,7 @@ type Props = {
 		showRatings?: boolean;
 	};
 	allTags: any;
-	descriptors?: {
-		code: string;
-		name: string;
-	}[];
+	descriptors?: TProductDescriptor[];
 	trackWidgetClick: () => void;
 };
 
