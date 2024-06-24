@@ -902,10 +902,7 @@ class AppElements extends App<Props> {
 					<div id='modal-root' />
 					<Clarity />
 					<Conditional if={!isDev}>
-						<ConsentBanner
-							hideCookieBanner={this.changeCookieBannerState}
-							shouldShowCookieBanner={shouldShowCookieBanner}
-						/>
+						<ConsentBanner isPageLoaded={pageLoaded} />
 					</Conditional>
 				</Provider>
 			</StyleSheetManager>

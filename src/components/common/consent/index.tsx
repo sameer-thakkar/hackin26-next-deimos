@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { useSelector } from 'react-redux';
-import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
 
@@ -12,20 +11,12 @@ import GenericDrawer from 'Containers/mobile/genericDrawer';
 import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
 
-import useABTesting from 'Hooks/useABTesting';
 import { trackEvent } from 'Utils/analytics';
-import { isDevelopmentEnvironment } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHost, getUserCountryCode } from 'Utils/stateUtils';
 import { getNakedDomain } from 'Utils/urlUtils';
 
-import {
-	COOKIE,
-	DEVICE_TYPE,
-	GDPR_COUNTRY_CODES,
-	TIME,
-} from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
 
 import {
 	ActionButton,
@@ -41,17 +32,9 @@ import {
 	TextContainer,
 } from './styles';
 
-const CookieBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CookieBanner' */ 'Components/common/cookieBanner'
-		),
-	{ ssr: false },
-);
-
 type TConsentState = 'granted' | 'denied';
 
-const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
+const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	const [isVisible, setVisibility] = useState(false);
 	const [showModal, setShowModal] = useState(false);
 	const { host } = useSelector(state => {
@@ -69,11 +52,6 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 			!countryCode || GDPR_COUNTRY_CODES.includes(countryCode);
 
 		return { isGDPRApplicable, countryCode };
-	});
-
-	const variant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.CONSENT_BANNER_EXPERIMENT,
-		noTrack: true,
 	});
 
 	const setConsentStateCookie = (state: TConsentState) => {
@@ -173,7 +151,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		] as TConsentState;
 
 		if (isPrivacyPage || !isGDPRApplicable) return;
-		if (typeof cookieState === 'undefined' && !isVisible) {
+		if (typeof cookieState === 'undefined' && isPageLoaded && !isVisible) {
 			setVisibility(true);
 			trackEvent({
 				eventName: 'Consent Banner Viewed',
@@ -181,7 +159,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 			});
 			setConsentStateCookie('granted'); // avoid showing banner on subsequent SSR pages (_blank)
 		}
-	}, [isPrivacyPage, countryCode, isVisible, isGDPRApplicable]);
+	}, [isPrivacyPage, isPageLoaded, countryCode, isVisible, isGDPRApplicable]);
 
 	const onShowModal = () => {
 		setShowModal(true);
@@ -191,10 +169,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 		setShowModal(false);
 	};
 
-	if (!variant || !isGDPRApplicable) return null;
-
-	if (variant === VARIANTS.CONTROL && shouldShowCookieBanner)
-		return <CookieBanner hideCookieBanner={hideCookieBanner} />;
+	if (!isGDPRApplicable) return null;
 
 	if (showModal) {
 		return (
@@ -202,6 +177,7 @@ const ConsentBanner = ({ hideCookieBanner, shouldShowCookieBanner }: any) => {
 				onClose={onHideModal}
 				asPortal
 				$containerStyles={consentDrawerStyles}
+				isOverHeader
 			>
 				<DetailedPopupContainer>
 					<HeadingContainer>

@@ -43,6 +43,7 @@ export const BaseButton = styled.button`
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 
 	@media (max-width: 768px) {
+		min-width: unset;
 		padding: 0.5rem 0;
 	}
 `;
@@ -83,13 +84,24 @@ export const ConsentFixedWrapper = styled.div<{
 	$isHidden?: boolean;
 }>`
 	background: ${COLORS.GRAY.G7};
-	position: fixed;
+	position: sticky;
 	left: 0;
-	bottom: 0;
+	bottom: -100%;
 	width: 100%;
 	z-index: 100003;
 	${({ $isHidden }) => $isHidden && hidden}
 	border-top: 5px solid ${COLORS.GRAY.G6};
+	animation: flyInBottom 0.4s ease forwards;
+
+	@keyframes flyInBottom {
+		from {
+			bottom: -100%;
+		}
+		to {
+			bottom: 0;
+		}
+	}
+
 	@media (max-width: 768px) {
 		max-width: 100%;
 		transform: unset;
@@ -126,7 +138,7 @@ export const ActionContainer = styled.div`
 	align-items: start;
 	align-content: start;
 	row-gap: 0.75rem;
-	grid-auto-flow: column;
+	grid-template-columns: 1fr 1fr;
 
 	@media (max-width: 768px) {
 		display: grid;
@@ -241,11 +253,11 @@ export const consentDrawerStyles = css`
 	transform: translate(-50%, 50%);
 	width: auto;
 	z-index: 100003;
-	animation: flyIn 0.4s ease forwards;
+	animation: flyInCenter 0.4s ease forwards;
 	.drawer-content {
 		border-radius: 1rem;
 	}
-	@keyframes flyIn {
+	@keyframes flyInCenter {
 		from {
 			bottom: -100%;
 		}

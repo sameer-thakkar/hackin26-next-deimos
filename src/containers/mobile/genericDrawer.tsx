@@ -4,7 +4,10 @@ import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
-const GenericDrawerWrapper = styled.div<{ visible: boolean }>`
+const GenericDrawerWrapper = styled.div<{
+	visible: boolean;
+	isOverHeader?: boolean;
+}>`
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -14,7 +17,7 @@ const GenericDrawerWrapper = styled.div<{ visible: boolean }>`
 	height: 100%;
 	background: rgba(34, 34, 34, 0.4);
 	// increasing zIndex w.r.t src/components/mobile/customHeader.tsx
-	z-index: 103;
+	z-index: ${({ isOverHeader }) => (isOverHeader ? 999 : 103)};
 	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
 
@@ -65,6 +68,7 @@ const GenericDrawer = ({
 	$containerStyles = null,
 	onClose = () => {},
 	onVisibilityChange,
+	isOverHeader = false,
 }: {
 	content?: React.ReactNode;
 	children?: React.ReactNode;
@@ -75,6 +79,7 @@ const GenericDrawer = ({
 	$containerStyles?: FlattenSimpleInterpolation | null;
 	onClose?: Function;
 	onVisibilityChange?: (arg: { isVisible: boolean }) => void;
+	isOverHeader?: boolean;
 }) => {
 	const [visible, setVisible] = React.useState(isVisible ?? true);
 	React.useEffect(() => {
@@ -88,6 +93,7 @@ const GenericDrawer = ({
 		<>
 			<GenericDrawerWrapper
 				visible={visible}
+				isOverHeader={isOverHeader}
 				onClick={() => {
 					if (onClose) onClose();
 					setIsVisible && setIsVisible(false);
