@@ -209,7 +209,7 @@ const BreadCrumb = ({
 									linkUrl={linkUrl}
 									chevronLimit={
 										isProductPage
-											? size
+											? size - 1
 											: Math.min(size - 1, 5)
 									}
 								/>

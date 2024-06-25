@@ -539,8 +539,6 @@ const GlobalCategoryPageElements = ({
 		categoryDisplayName,
 		cityCode,
 		name: name || nameFromEntityInfo,
-		categoryHeading,
-		heading,
 	});
 	const categoryPageWrapperClass = classNames({
 		'tourlist-wrapper': true,

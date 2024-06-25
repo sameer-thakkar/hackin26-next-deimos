@@ -2737,3 +2737,8 @@ export const FEE_LABELS = {
 
 // this is also getting used to control the checkout screen experiment
 export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];
+
+//#TODO: can be moved to the backend if we get more such requests
+export const SKIP_FLEXI_DESCRIPTOR_LIST = [
+	2895, 4851, 7312, 25078, 26765, 26612, 28318,
+];

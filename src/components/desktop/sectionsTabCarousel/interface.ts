@@ -4,6 +4,7 @@ export type SectionTabsCarouselProps = {
 	topOffset?: number;
 	isOnCollectionsPage?: boolean;
 	resetAtTop?: boolean;
+	bgColor?: string;
 };
 
 export type SectionTabInfo = {

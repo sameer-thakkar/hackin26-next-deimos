@@ -301,8 +301,6 @@ const GlobalCategoryPageElements = ({
 		categoryDisplayName,
 		cityCode,
 		name: name || nameFromEntityInfo,
-		categoryHeading,
-		heading,
 	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};

@@ -133,8 +133,6 @@ const CityCategoryPage = ({
 		categoryDisplayName,
 		cityCode,
 		name: categoryName,
-		categoryHeading,
-		heading: categoryHeading,
 	});
 
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =

@@ -56,7 +56,7 @@ import { getOperatingHoursInfo } from 'Utils/productUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DEVICE_TYPE } from 'Constants/constants';
+import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -124,6 +124,7 @@ const LongDescriptors = ({
 		maxDuration,
 		ticketValidity,
 		city,
+		id,
 	} = product;
 	const { timeZone: experienceTimezone } = city;
 	const { ticketValidityUntilDate, ticketValidityUntilDaysFromPurchase } =
@@ -264,7 +265,9 @@ const LongDescriptors = ({
 		}
 
 		if (!minDuration || !maxDuration) {
-			availableDescriptors.push(ProductDescriptor.FLEXIBLE_DURATION);
+			if (!SKIP_FLEXI_DESCRIPTOR_LIST.includes(id)) {
+				availableDescriptors.push(ProductDescriptor.FLEXIBLE_DURATION);
+			}
 		} else {
 			availableDescriptors.push(ProductDescriptor.DURATION);
 		}

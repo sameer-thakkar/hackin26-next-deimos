@@ -604,6 +604,11 @@ const CollectionsPage = ({
 							onOverrideLazyload={onOverrideLazyload}
 							topOffset={206}
 							resetAtTop
+							bgColor={
+								!hasPinnedCard
+									? colors.TRANSPARENT
+									: colors.WHITE
+							}
 						/>
 					</Conditional>
 					<Conditional

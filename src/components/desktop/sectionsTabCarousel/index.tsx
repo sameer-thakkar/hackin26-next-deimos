@@ -26,6 +26,7 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 	onOverrideLazyload,
 	isOnCollectionsPage,
 	resetAtTop,
+	bgColor,
 }) => {
 	const sectionObserver = useRef<IntersectionObserver | null>(null);
 	const scrollEventRef = useRef<NodeJS.Timeout | null>(null);
@@ -195,6 +196,7 @@ const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
 			ref={sectionsTabCarouselContainerRef}
 			isOnCollectionsPage={isOnCollectionsPage}
 			className={containerClass}
+			$bgColor={bgColor}
 		>
 			<DynamicWidthContentCarousel {...settings}>
 				{sectionTabCards}

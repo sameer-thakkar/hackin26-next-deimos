@@ -124,12 +124,13 @@ const CitySubCategoryPage = ({
 		heading: categoryHeading,
 		name: categoryName,
 	} = categoryDetails ?? {};
-	const {
+	let {
 		ratingsInfo: subCategoryRatingsInfo,
 		heading: subCategoryHeading,
 		name: subCategoryName,
+		displayName: subCategoryDisplayName,
 	} = subCategoryDetails ?? {};
-
+	subCategoryDisplayName = subCategoryDisplayName || subCategoryHeading;
 	categoryDisplayName = categoryDisplayName || categoryName;
 
 	const isNoIndex = doesUrlContainsSortingParams
@@ -148,8 +149,7 @@ const CitySubCategoryPage = ({
 		categoryDisplayName,
 		cityCode,
 		name: subCategoryName,
-		categoryHeading,
-		heading: subCategoryHeading,
+		subCategoryDisplayName,
 	});
 
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =

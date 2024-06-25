@@ -487,9 +487,8 @@ export const getBreadCrumbsForFilterViewPage = ({
 	categoryDisplayName,
 	cityCode,
 	name,
-	categoryHeading,
-	heading,
 	localizedStrings: serverStrings,
+	subCategoryDisplayName,
 }: any) => {
 	// @ts-expect-error TS(7034): Variable 'linkTexts' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkTexts;
@@ -537,7 +536,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 							strings.THINGS_TO_DO_IN_CITY,
 							cityDisplayName,
 						),
-						name,
+						categoryDisplayName,
 				  ]
 				: [strings.BREADCRUMB_HOME, name];
 			linkHrefs = cityDisplayName
@@ -555,8 +554,8 @@ export const getBreadCrumbsForFilterViewPage = ({
 							strings.THINGS_TO_DO_IN_CITY,
 							cityDisplayName,
 						),
-						categoryHeading,
-						heading,
+						categoryDisplayName,
+						subCategoryDisplayName,
 				  ]
 				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
 			linkHrefs = cityDisplayName

@@ -9,13 +9,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const SectionsTabCarouselContainer = styled.div<{
 	isOnCollectionsPage?: boolean;
+	$bgColor?: string;
 }>`
 	width: 100%;
 	margin: 2rem auto 1.5rem;
 	padding: 1rem 0;
 	position: sticky;
 	top: 8rem;
-	background: ${colors.WHITE};
+	background: ${({ $bgColor }) => $bgColor ?? colors.WHITE};
 	z-index: 6;
 	${({ isOnCollectionsPage }) =>
 		isOnCollectionsPage &&
@@ -27,6 +28,7 @@ export const SectionsTabCarouselContainer = styled.div<{
 	&.show-shadow {
 		box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
 			rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+		background: ${colors.WHITE};
 	}
 
 	.cities-card-list {
