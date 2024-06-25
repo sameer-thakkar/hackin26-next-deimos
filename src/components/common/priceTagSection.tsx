@@ -149,7 +149,7 @@ export const PriceTagSection = ({
 			<DiscountTagOpener />
 			<SavedTag>
 				{strings.formatString(
-					strings?.COMBO_UPSELL.SCREEN_TITLE_OFF_PERCENT,
+					strings?.HOHO.OFF_PERCENT,
 					Number(bestDiscount),
 				)}
 			</SavedTag>

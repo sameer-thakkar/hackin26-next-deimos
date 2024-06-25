@@ -2160,6 +2160,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SELECT_TIMESLOT_TO_CONTINUE: 'Escolha um horário para continuar',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0}% zniżki',
 
 		CONTENT_TABS: {
 			Inclusions: 'O que inclui',

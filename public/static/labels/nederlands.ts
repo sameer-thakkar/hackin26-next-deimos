@@ -2139,6 +2139,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SELECT_TIMESLOT_TO_CONTINUE: 'Selecteer een tijdslot om verder te gaan',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0}% korting',
 
 		CONTENT_TABS: {
 			Inclusions: 'Inclusies',

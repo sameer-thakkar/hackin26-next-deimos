@@ -2159,6 +2159,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Wählen Sie ein Zeitfenster, um fortzufahren',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0} % Rabatt',
 
 		CONTENT_TABS: {
 			Inclusions: 'Inklusive',

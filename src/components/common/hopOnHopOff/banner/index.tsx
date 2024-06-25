@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 
@@ -18,7 +18,7 @@ import { ClockMin } from 'Assets/svg/selectScreen';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { isObject, truncateNumber } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHohoDescriptors } from 'Utils/productUtils';
 import { getItineraries, getProduct } from 'Utils/stateUtils';
@@ -31,7 +31,6 @@ import colors from 'Static/typography/colors';
 
 const HopOnHopOffBanner = () => {
 	const { query } = useRouter();
-	const [routes, setRoutes] = useState<string[]>([]);
 
 	const product = useSelector(state => getProduct(state, query.id));
 	const { itineraries } = useSelector(
@@ -44,26 +43,22 @@ const HopOnHopOffBanner = () => {
 	const { frequency, operatingHours, startStop } =
 		getHohoDescriptors(microBrandsHighlight);
 
-	useEffect(() => {
-		const routes = Array.from(
-			new DOMParser()
-				.parseFromString(summary, 'text/html')
-				.querySelectorAll('h3'),
-		)
-			.filter(routeName =>
-				routeName.innerText.toLowerCase().includes('route'),
-			)
-			.map(routeName =>
-				capitalizeFirstLetter(
-					routeName.innerText.toLowerCase().replace('route', ''),
-				),
-			)
-			.filter(routeName => !!routeName);
-		setRoutes(routes);
-	}, [summary]);
+	const routeNames = useMemo(() => {
+		return (
+			itineraries?.map?.(
+				(itinerary: any) =>
+					itinerary?.details?.routeName
+						?.replace?.('Route', '')
+						?.trim?.() ?? '',
+			) ?? []
+		);
+	}, [itineraries]);
 
 	const scrollToReviewSection = () => {
 		const reviewSection = document.getElementById('Ratings & Reviews');
+		const reviewsTab = document.getElementById(
+			`${strings.HOHO.CONTENT_TABS.Reviews}-tab-name`,
+		);
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.RATINGS_WIDGET_CLICKED,
@@ -71,18 +66,22 @@ const HopOnHopOffBanner = () => {
 			[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
 		});
 
-		if (reviewSection) {
-			window.scroll({
-				top:
-					reviewSection.getBoundingClientRect().top +
-					(isMobile ? -80 : 133),
-				behavior: 'smooth',
-			});
+		if (isMobile) {
+			if (reviewSection) {
+				window.scroll({
+					top: reviewSection.getBoundingClientRect().top - 80,
+					behavior: 'smooth',
+				});
+			}
+		} else {
+			reviewsTab?.click?.();
 		}
 	};
 
 	const scrollToRoutesSection = () => {
-		const routesSectionTab = document.getElementById('Routes-tab-name');
+		const routesSectionTab = document.getElementById(
+			`${strings.HOHO.CONTENT_TABS.Routes}-tab-name`,
+		);
 		const routesSection = document.getElementById('Routes & Schedules');
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.MICROSITE_PAGE_CTA_CLICKED,
@@ -157,11 +156,11 @@ const HopOnHopOffBanner = () => {
 								</Conditional>
 							</span>
 						</div>
-						<Conditional if={routes.length}>
+						<Conditional if={routeNames.length}>
 							<div className='descriptor routes-info'>
 								<MapIconSvgNew />
 								<span className='content'>
-									Routes: {routes.join(', ')}
+									Routes: {routeNames.join(', ')}
 									<Conditional if={itineraries?.length}>
 										<span
 											className='details'

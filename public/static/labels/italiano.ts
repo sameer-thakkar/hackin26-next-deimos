@@ -2159,6 +2159,7 @@ export const IT = {
 		SELECT_TIMESLOT_TO_CONTINUE: 'Scegli una fascia oraria per continuare',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0}% di sconto',
 
 		CONTENT_TABS: {
 			Inclusions: 'Cosa è incluso',

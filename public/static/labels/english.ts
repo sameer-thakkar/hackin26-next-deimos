@@ -2207,6 +2207,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SELECT_TIMESLOT_TO_CONTINUE: 'Select a time slot to continue',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0}% off',
 
 		CONTENT_TABS: {
 			Inclusions: 'Inclusions',

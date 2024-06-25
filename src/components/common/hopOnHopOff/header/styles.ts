@@ -61,6 +61,13 @@ export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
 	.header-left {
 		.main-logo-wrapper {
 			height: 2rem;
+
+			img {
+				filter: invert(100%) hue-rotate(196deg) saturate(7);
+			}
+			.powered-by-headout {
+				filter: invert(50%) brightness(2);
+			}
 		}
 	}
 

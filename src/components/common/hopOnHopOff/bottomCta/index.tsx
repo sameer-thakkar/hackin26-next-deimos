@@ -16,8 +16,10 @@ import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import { EditIcon } from 'Assets/svg/edit';
 import { VariantIcon } from 'Assets/svg/variant';
 
+import { trackEvent } from 'Utils/analytics';
 import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 
+import { SELECT_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const bottomCtaAdditionalStyles: Record<string, string | number> = {
@@ -85,6 +87,11 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 	const icon = !selectedVariantId && <AnimatedArrow />;
 
 	const onSelectTourClicked = () => {
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			Label: 'Edit',
+		});
+
 		const variantSelectorElement = document.getElementById(
 			'mweb-variant-selector',
 		);

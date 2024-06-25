@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import { RatingsAverage } from 'Components/common/ratingsStarsAndAverage';
 import ReviewSectionDesktop from 'Components/desktop/reviewSection';
 import ReviewSectionMobile from 'Components/mobile/reviewSection';
 
@@ -28,6 +29,10 @@ const ReviewSectionWrapper = styled.div`
 	@media (max-width: 768px) {
 		.title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		}
+
+		${RatingsAverage} {
+			font-weight: 400 !important;
 		}
 	}
 `;

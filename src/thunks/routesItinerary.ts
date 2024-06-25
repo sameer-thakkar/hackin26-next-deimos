@@ -13,11 +13,9 @@ export const fetchItineraryData =
 	({ id, sections = true }: { id: number; sections?: boolean }) =>
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
-		const lang = getCurrentLanguageCode(state);
-		// const url = `${getApiCDNBaseUrl({
-		// 	state,
-		// })}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}&language=${lang.toUpperCase()}`;
-		const url = `https://api.headout.com/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}&language=${lang.toUpperCase()}`;
+		const url = `${getApiCDNBaseUrl({
+			state,
+		})}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}`;
 		if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
 		dispatch(requestItinerary({ id }));

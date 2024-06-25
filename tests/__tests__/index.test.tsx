@@ -2,6 +2,8 @@ import MockDate from 'mockdate';
 import { renderWithEnv } from 'Tests/helper';
 import { mockAPICall } from 'Tests/mockServer';
 
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+
 import { receiveCurrencies } from 'Actions/currency';
 
 import {
@@ -93,7 +95,9 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v6/tour-groups/9379?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v6/tour-groups/9379?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: multiVariantProductApiMock,
 		});
@@ -244,7 +248,9 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v6/tour-groups/3023?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v6/tour-groups/3023?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: hifiProductApiMock,
 		});
@@ -333,7 +339,9 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v6/tour-groups/508?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v6/tour-groups/508?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: lofiProductApiMock,
 		});
@@ -450,7 +458,9 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v6/tour-groups/17798?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v6/tour-groups/17798?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: comboProductApiMock,
 		});

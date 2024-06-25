@@ -60,7 +60,11 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_DURATION_TYPE,
@@ -656,13 +660,17 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 	});
 
 	const onProceedToCheckout = () => {
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			Label: 'Next',
+		});
+
 		if (!selectedVariantId) setTourNotSelectedError(true);
 		if (!selectedTime) setTimeNotSelectedError(true);
 
 		if (!(selectedVariantId && selectedDate && selectedTime)) {
 			return;
 		}
-
 		Router.push(nextRoute, nextUrl);
 	};
 

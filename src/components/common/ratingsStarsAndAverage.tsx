@@ -30,7 +30,7 @@ const Wrapper = styled.div`
 	}
 `;
 
-const RatingsAverage = styled.div`
+export const RatingsAverage = styled.div`
 	display: flex;
 	align-items: center;
 	color: ${COLORS.TEXT.HEADOUT_CANDY_1};

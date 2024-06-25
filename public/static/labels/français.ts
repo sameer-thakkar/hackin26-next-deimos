@@ -2186,6 +2186,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Sélectionnez un créneau horaire pour continuer',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0} % de réduction',
 
 		CONTENT_TABS: {
 			Inclusions: 'Inclus',

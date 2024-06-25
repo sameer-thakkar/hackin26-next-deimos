@@ -2196,6 +2196,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SELECT_TIMESLOT_TO_CONTINUE: 'Elige una franja horaria para continuar',
 		SHOW_ALL_PHOTOS: 'Show all photos',
 		NEXT_ON: 'Next on',
+		OFF_PERCENT: '{0} % de descuento',
 
 		CONTENT_TABS: {
 			Inclusions: 'Incluye',
