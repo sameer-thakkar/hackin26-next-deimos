@@ -8,12 +8,17 @@ import { strings } from '@headout/aqua';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
+import { getConsentFallback } from 'Components/common/consent/utils';
 import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { getHost, getUserCountryCode } from 'Utils/stateUtils';
+import {
+	getCurrentCountryCode,
+	getHost,
+	getUserCountryCode,
+} from 'Utils/stateUtils';
 import { getNakedDomain } from 'Utils/urlUtils';
 
 import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
@@ -48,10 +53,13 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 
 	const { isGDPRApplicable, countryCode } = useSelector(state => {
 		const countryCode = getUserCountryCode(state);
-		const isGDPRApplicable =
-			!countryCode || GDPR_COUNTRY_CODES.includes(countryCode);
+		const pageCountryCode = getCurrentCountryCode(state);
 
-		return { isGDPRApplicable, countryCode };
+		const isGDPRApplicable = countryCode
+			? GDPR_COUNTRY_CODES.includes(countryCode)
+			: getConsentFallback({ countryCode: pageCountryCode });
+
+		return { isGDPRApplicable, countryCode, pageCountryCode };
 	});
 
 	const setConsentStateCookie = (state: TConsentState) => {
