@@ -9,7 +9,7 @@ import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import {
 	receiveSimilarProducts,
@@ -30,7 +30,7 @@ const commonFetchSimilarProducts =
 				currencyCode,
 			);
 			const langParam = getApiLanguageParameter(lang);
-			const url = `${getApiCDNBaseUrl({
+			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v6/tour-groups/${id}/similar-products?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
 			const requestOptions = req
