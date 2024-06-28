@@ -86,8 +86,8 @@ const Container = styled.div<{
 
 	.react-select__single-value {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		white-space: nowrap;
-		overflow-x: auto;
+		white-space: nowrap !important;
+		overflow-x: auto !important;
 		scrollbar-width: none;
 
 		&::-webkit-scrollbar {
