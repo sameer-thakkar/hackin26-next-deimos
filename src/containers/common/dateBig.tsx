@@ -191,7 +191,7 @@ const Price = styled.div`
 
 	.price {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
-		color: ${colors.GREY_DS.G4};
+		color: ${colors.GREY_DS.G3};
 		word-wrap: break-word;
 		padding: 0 0.0625rem;
 
