@@ -240,6 +240,18 @@ const MultiSlideStoryCarousel = ({
 					className='button'
 					onClick={showNext}
 					aria-label='Next'
+					isHidden={
+						currentReviewIndex === reviews.length - 1 &&
+						currentStoryIndex ===
+							reviews[currentReviewIndex].reviewMedias.length - 1
+					}
+					aria-hidden={
+						currentReviewIndex === reviews.length - 1 &&
+						currentStoryIndex ===
+							reviews[currentReviewIndex].reviewMedias.length - 1
+							? 'true'
+							: 'false'
+					}
 				>
 					<Conditional if={isDesktop}>
 						<ChevronRightSvg />
