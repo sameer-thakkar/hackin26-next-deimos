@@ -354,7 +354,7 @@ const LongDescriptors = ({
 							const hasClosedNextDaySchedule =
 								operatingHoursInfo.some(
 									({ operatingDaySchedules }) =>
-										operatingDaySchedules.find(
+										operatingDaySchedules?.find(
 											({ closed, dayOfWeek }) =>
 												closed &&
 												dayOfWeek ===
