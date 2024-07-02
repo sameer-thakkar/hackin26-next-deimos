@@ -182,7 +182,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 			scheduleInfo,
 			showScheduleInfo,
 		} = this.props;
-		const { name, tourInfo } = tour;
+		const { variantName, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
 		const shouldLineClamp = tourInfo ? tourInfo.length > 100 : false;
 		return (
@@ -195,7 +195,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 			>
 				<TourDescriptionWrapper className='tour-description-wrapper'>
 					<div className='tour-name'>
-						<span>{name}</span>
+						<span>{variantName}</span>
 					</div>
 					{tourInfo ? (
 						<div className='tour-description'>

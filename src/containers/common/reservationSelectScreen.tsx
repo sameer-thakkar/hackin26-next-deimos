@@ -371,7 +371,9 @@ const BroadwaySelectPage = ({
 
 	const getTimeSlots = () => {
 		return Object.keys(
-			selectedDate ? pricing.inventoryMapByDateTime[selectedDate] : [],
+			selectedDate
+				? pricing.inventoryMapByDateTime[selectedDate] ?? []
+				: [],
 		);
 	};
 	const getVariantName = () => {
