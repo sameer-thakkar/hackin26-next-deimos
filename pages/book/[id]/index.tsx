@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { parse } from 'cookie';
 import cookie from 'nookies';
 
 import { renderError } from 'Server/errors';
@@ -366,6 +367,18 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		paxFromUrl,
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
+
+	const cookieData = req?.headers?.cookie
+		? parse(req?.headers?.cookie as any)
+		: {};
+
+	const userPreferences =
+		(Object.keys(cookieData).includes(COOKIE.USER_PREFERENCES) &&
+			JSON.parse(cookieData[COOKIE.USER_PREFERENCES])) ??
+		{};
+
+	let defaultSelectedDate = dateFromUrl ?? userPreferences?.selectedDate;
+
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
 
@@ -476,7 +489,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			product,
 			variantFromUrl,
 		);
-		const dateRange = getDateWeekRange({ selectedDate: dateFromUrl });
+		const dateRange = getDateWeekRange({
+			selectedDate: defaultSelectedDate,
+		});
+
+		pricing = getPricing(store.getState(), id);
+
+		const tourMinInventoryData = getCalendarInventories(
+			store.getState(),
+			id,
+		);
+
+		const isDefaultDateValid = hasValidDate(
+			tourMinInventoryData,
+			defaultSelectedDate,
+		);
 
 		await Promise.all([
 			...calendarAPIFetchPromises,
@@ -495,8 +522,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							variantId: variantFromUrl,
 						}),
 					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
-					...(dateFromUrl && !isOpenDated
-						? { ...dateRange, selectedDate: dateFromUrl }
+					...(defaultSelectedDate &&
+					isDefaultDateValid &&
+					!isOpenDated
+						? { ...dateRange, selectedDate: defaultSelectedDate }
 						: null),
 					lang: lang,
 					shouldFetchLiveInventory,
@@ -696,7 +725,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			setBookingVariantId({ id, variantId: Number(variantId) }, false),
 		);
 	const onDateChange = ({ id, date }: any) => {
-		store.dispatch(setBookingDate({ id, date }, false));
+		store.dispatch(
+			setBookingDate({ id, date, defaultSelection: true }, false),
+		);
 	};
 	const onTimeChange = ({ id, time }: any) =>
 		store.dispatch(setBookingTime({ id, time }, false));
@@ -724,6 +755,18 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			}),
 		);
 	};
+
+	const tourMinInventoryData = getCalendarInventories(store.getState(), id);
+
+	const isDefaultDateValid = hasValidDate(
+		tourMinInventoryData,
+		defaultSelectedDate,
+	);
+
+	if (!isOpenDated && (!defaultSelectedDate || !isDefaultDateValid)) {
+		defaultSelectedDate = pricing?.sortedInventoryDates[0];
+	}
+
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
 		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
@@ -1139,21 +1182,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.getState(),
 			id,
 		);
-		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
-			onDateChange({ id, date: dateFromUrl });
-			if (hasValidTour(pricing, dateFromUrl, tourIdFromUrl)) {
+		if (hasValidDate(tourMinInventoryData, defaultSelectedDate)) {
+			onDateChange({ id, date: defaultSelectedDate });
+			if (hasValidTour(pricing, defaultSelectedDate, tourIdFromUrl)) {
 				onTourChange({ id, tourId: tourIdFromUrl });
 				if (
 					hasValidTimeUnderTour(
 						pricing,
-						dateFromUrl,
+						defaultSelectedDate,
 						tourIdFromUrl,
 						timeFromUrl,
 					)
 				) {
 					const time = getFirstAvailableTimeInTour(
 						pricing,
-						dateFromUrl,
+						defaultSelectedDate,
 						tourIdFromUrl,
 						timeFromUrl,
 					);
@@ -1169,7 +1212,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					}
 					const people = getValidPax(
 						pricing,
-						dateFromUrl,
+						defaultSelectedDate,
 						time,
 						tourIdFromUrl,
 						paxFromUrl,
@@ -1187,7 +1230,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 									location,
 									lang,
 									variantId,
-									date: dateFromUrl,
+									date: defaultSelectedDate,
 									tourId: tourIdFromUrl,
 									time,
 									pax: getSanitizedPaxQuery(people),
@@ -1213,7 +1256,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							location,
 							lang,
 							variantId,
-							date: dateFromUrl,
+							date: defaultSelectedDate,
 							tourId: tourIdFromUrl,
 							time,
 						},
@@ -1238,7 +1281,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						location,
 						lang,
 						variantId,
-						date: dateFromUrl,
+						date: defaultSelectedDate,
 						tourId: tourIdFromUrl,
 					},
 					product,
@@ -1262,7 +1305,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					location,
 					lang,
 					variantId,
-					date: dateFromUrl,
+					date: defaultSelectedDate,
 				},
 				product,
 				deviceType,
@@ -1303,7 +1346,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		if (hasValidVariant(pricing, variantId)) {
 			onVariantChange({ id, variantId });
 		}
-		if (hasValidTour(pricing, dateFromUrl, tourIdFromUrl)) {
+		if (hasValidTour(pricing, defaultSelectedDate, tourIdFromUrl)) {
 			onTourChange({ id, tourId: tourIdFromUrl });
 		}
 
@@ -1312,17 +1355,22 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			id,
 		);
 
-		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
-			onDateChange({ id, date: dateFromUrl });
-			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
+		if (hasValidDate(tourMinInventoryData, defaultSelectedDate)) {
+			onDateChange({ id, date: defaultSelectedDate });
+			if (hasValidTime(pricing, defaultSelectedDate, timeFromUrl)) {
 				const time = getFirstAvailableTimeAcrossTours(
 					pricing,
-					dateFromUrl,
+					defaultSelectedDate,
 					timeFromUrl,
 				);
 				onTimeChange({ id, time });
 				if (
-					hasValidTourTime(pricing, dateFromUrl, time, tourIdFromUrl)
+					hasValidTourTime(
+						pricing,
+						defaultSelectedDate,
+						time,
+						tourIdFromUrl,
+					)
 				) {
 					onSetBookingSlot({
 						id,
@@ -1335,7 +1383,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					}
 					const people = getValidPax(
 						pricing,
-						dateFromUrl,
+						defaultSelectedDate,
 						time,
 						tourIdFromUrl,
 						paxFromUrl,
@@ -1353,7 +1401,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 									location,
 									lang,
 									variantId,
-									date: dateFromUrl,
+									date: defaultSelectedDate,
 									time,
 									isPaxOnSelectPage,
 									tourId: tourIdFromUrl,
@@ -1380,7 +1428,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							location,
 							lang,
 							variantId,
-							date: dateFromUrl,
+							date: defaultSelectedDate,
 							time,
 							tourId: tourIdFromUrl,
 							isPaxOnSelectPage,
@@ -1406,7 +1454,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						location,
 						lang,
 						variantId,
-						date: dateFromUrl,
+						date: defaultSelectedDate,
 						time,
 						isPaxOnSelectPage,
 					},
@@ -1432,7 +1480,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					location,
 					lang: lang,
 					variantId,
-					date: dateFromUrl,
+					date: defaultSelectedDate,
 					isPaxOnSelectPage,
 				},
 				product,

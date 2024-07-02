@@ -129,8 +129,10 @@ describe('booking page getInitialProps', () => {
 		expect(props).toEqual({
 			calculatedLocationFromQuery: {
 				calculatedHref: '/book/9379/select/',
-				calculatedPagesRoute: '/book/[id]/[...slug]?variantId=16985',
-				calculatedRoute: '/book/9379/select/?variantId=16985',
+				calculatedPagesRoute:
+					'/book/[id]/[...slug]?date=2024-03-28&variantId=16985',
+				calculatedRoute:
+					'/book/9379/select/?date=2024-03-28&variantId=16985',
 			},
 			errorMessageToShow: null,
 			helmetFunctions: {

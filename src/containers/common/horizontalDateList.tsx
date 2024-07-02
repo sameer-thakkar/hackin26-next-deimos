@@ -22,8 +22,6 @@ import {
 	getAvailableToursCount,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
-	handleCachedDateExpiry,
-	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
 import {
 	getCalendarFetchStatus,
@@ -37,7 +35,6 @@ import {
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
@@ -353,11 +350,13 @@ class HorizontalDateList extends PureComponent<
 
 	constructor(props: HorizontalDateListProps) {
 		super(props);
+
 		const { selectedDate, inventoryData, id } = this.props;
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
 			: SHOW_MAX_DATES_MWEB;
+
 		// Calculate dates that actually should be displayed in horizontal date list
 		(this as any).datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
@@ -365,15 +364,8 @@ class HorizontalDateList extends PureComponent<
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
-		const cachedDate = readDateSelection(id);
-		const validCachedDate = validateDateSelection(
-			inventoryData,
-			cachedDate,
-		);
-		if (cachedDate && !validCachedDate)
-			handleCachedDateExpiry(id, cachedDate);
-		const firstDateToDisplay =
-			validCachedDate || (this as any).datesToDisplay?.[0];
+
+		const firstDateToDisplay = (this as any).datesToDisplay?.[0];
 
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
@@ -399,6 +391,7 @@ class HorizontalDateList extends PureComponent<
 		// Compute is each date sold out or not to avoid computation
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
+
 		const { inventoryMap } = inventoryData;
 
 		const pricesToDisplay = getPricesToDisplay(
@@ -406,17 +399,10 @@ class HorizontalDateList extends PureComponent<
 			(this as any).datesToDisplay,
 			this.props.currenciesMap,
 		);
+
 		this.setState({ trimRule: getPricingTrimRule(pricesToDisplay) });
 
-		const cachedDate = readDateSelection(id);
-		const validCachedDate = validateDateSelection(
-			inventoryData,
-			cachedDate,
-		);
-		if (cachedDate && !validCachedDate)
-			handleCachedDateExpiry(id, cachedDate);
-		const firstDateToDisplay =
-			validCachedDate || (this as any).datesToDisplay?.[0];
+		const firstDateToDisplay = (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 
 		const isSharedAirportTransferFlow =
@@ -500,6 +486,7 @@ class HorizontalDateList extends PureComponent<
 			closeDateChangedBanner,
 			onDateClick,
 		} = this.props;
+
 		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
 		const inventory = inventoryMap?.[selectedDateKey];
@@ -636,7 +623,7 @@ class HorizontalDateList extends PureComponent<
 		const { inventoryMap, currency } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 
-		datesToDisplay.forEach((dateStr: any, i: any) => {
+		datesToDisplay.forEach((dateStr: any, i: number) => {
 			if (dateStr === 'Invalid Date') return;
 			const inventory = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
@@ -650,7 +637,16 @@ class HorizontalDateList extends PureComponent<
 			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
 			let priceAsString = '';
 			let isDiscounted = false;
-			if (priceTag && this.state.trimRule != null) {
+
+			const pricesToDisplay = getPricesToDisplay(
+				inventoryData,
+				(this as any).datesToDisplay,
+				this.props.currenciesMap,
+			);
+
+			const trimRule = getPricingTrimRule(pricesToDisplay);
+
+			if (priceTag && trimRule !== null) {
 				const { price, currency, discount } = priceTag;
 				if (discount) isDiscounted = true;
 				const priceTagCurrency = this.props.currenciesMap[currency];
@@ -774,6 +770,7 @@ class HorizontalDateList extends PureComponent<
 			return null;
 		}
 		// Else first date within selected date - 2 days is the start date.
+
 		const {
 			inventoryData: { sortedInventoryDates },
 		} = this.props;

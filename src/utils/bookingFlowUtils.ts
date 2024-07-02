@@ -933,6 +933,9 @@ export const getCorrectRouteToBookingFlow = (
 ) => {
 	const { variantId, date, time, tourId, pax, location } =
 		selectionInfoFromUrl;
+
+	const hasDateQuery = location?.query?.date;
+
 	const couponCode = getCouponCodeFromUrl(location);
 	const whitelistedQueryparams = QUERY_PARAM_WHITELIST.reduce(
 		(acc, queryParam) => {
@@ -962,11 +965,22 @@ export const getCorrectRouteToBookingFlow = (
 		couponCode,
 		whitelistedQueryparams,
 	});
+
 	const queryString = getQueryStringFromObject(selectionState);
+
+	const correctdPath =
+		!hasDateQuery && pathname.includes(BOOKING_FLOW_STAGE.SEATMAP_VARIANT)
+			? pathname.replace(
+					BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+					BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+			  )
+			: pathname;
+
 	const query = queryString ? `?${queryString}` : '';
+
 	return {
-		calculatedRoute: `${pathname}${query}`,
-		calculatedHref: pathname,
+		calculatedRoute: `${correctdPath}${query}`,
+		calculatedHref: correctdPath,
 		calculatedPagesRoute: `${route}${query}`,
 	};
 };

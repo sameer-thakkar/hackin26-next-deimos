@@ -376,6 +376,7 @@ export const COOKIE = {
 	HEADOUT_ATTRIBUTION_TRACKER: 'h-attr',
 	TTD_TGIDS: 'ttd-tgids',
 	PARTNER_TRACE_ID: 'partner-trace-id',
+	USER_PREFERENCES: 'user-preferences',
 };
 
 export const PROMOTION_TYPES = {

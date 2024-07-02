@@ -1,5 +1,6 @@
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import lscache from 'lscache';
+import { setCookie } from 'nookies';
 import * as store from 'store';
 
 import { trackEvent } from 'Utils/analytics';
@@ -8,9 +9,13 @@ import { isServer } from 'Utils/envUtils';
 
 import {
 	BOOKING_SELECTION_LSCACHE_EXPIRY,
+	COOKIE,
 	LSCACHE_PARAM,
 	STORE_ENTITY_TYPE,
+	TIME,
 } from 'Constants/constants';
+
+import { getNakedDomain } from './urlUtils';
 
 export const isEnabled = () => {
 	return store.enabled;
@@ -61,16 +66,27 @@ export const getAllBookingsFromStore = () => {
 };
 
 export const storeDateSelection = (id: any, date: any) => {
-	if (!lscache) return;
-
+	if (typeof window === 'undefined') return;
+	const { hostname } = location;
+	const nakedDomain = getNakedDomain(hostname);
+	setCookie(
+		null,
+		COOKIE.USER_PREFERENCES,
+		JSON.stringify({
+			selectedDate: date,
+		}),
+		{
+			domain: nakedDomain,
+			httpOnly: false,
+			maxAge: TIME.SECONDS_IN_DAY * 2,
+			path: '/book',
+		},
+	);
 	trackEvent({
 		eventName: 'LocalStorage Date Added',
 		'Tour Group ID': id,
 		Date: date,
 	});
-	lscache.setBucket(String(id));
-	lscache.flushExpired();
-	lscache.set(LSCACHE_PARAM.DATE, date, BOOKING_SELECTION_LSCACHE_EXPIRY);
 };
 
 export const readDateSelection = (id: any) => {
