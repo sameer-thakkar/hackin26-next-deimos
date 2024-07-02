@@ -22,6 +22,7 @@ import {
 	Title,
 } from 'Components/common/iconTextStrip';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
+import NewBookPageBanner from 'Components/common/newBookPageBanner';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -88,7 +89,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectionWrapper = styled.div<{
 	$hasPaxSelectionInfo: boolean;
+	$isExperimentalCard: boolean;
 }>`
+	padding: ${({ $isExperimentalCard }) =>
+		$isExperimentalCard ? '1rem' : 'auto'};
+	padding-top: ${({ $isExperimentalCard, $hasPaxSelectionInfo }) =>
+		$isExperimentalCard && ($hasPaxSelectionInfo ? '0' : '1rem')};
 	${CorePersonSelection} {
 		grid-row-gap: 1rem;
 		.person-profile {
@@ -142,11 +148,12 @@ export const PaxSelectionHeading = styled.h3<{
 		$isExperimentalSelectScreen ? '1rem' : '1.25rem'};
 `;
 
-export const RemainingPaxCount = styled.div`
+const RemainingPaxCount = styled.div<{ $isExperimentalCard?: boolean }>`
 	display: flex;
 	justify-content: start;
 	align-items: center;
-	margin-top: 1.25rem;
+	margin-top: ${({ $isExperimentalCard }) =>
+		$isExperimentalCard ? '1rem' : '1.25rem'};
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	color: ${colors.GREY_DS.G2};
 	grid-column: span 2;
@@ -169,6 +176,8 @@ export const RemainingPaxCount = styled.div`
 const SelectPaxScreenWrapper = styled.div<{
 	$paxSelectionInfo?: boolean;
 	$hasSharedInventory?: boolean;
+	$experimentalSelectScreen?: boolean;
+	$hasBooster?: any;
 }>`
 	${StyledBanner} {
 		margin: 0;
@@ -187,8 +196,16 @@ const SelectPaxScreenWrapper = styled.div<{
 	}
 	#selection-wrapper {
 		${TourPersonSelectionWrapper} {
-			${({ $hasSharedInventory }) =>
-				$hasSharedInventory ? 'margin-top: 1.5rem' : 'margin-top: 1rem'}
+			${({
+				$hasSharedInventory,
+				$experimentalSelectScreen,
+				$hasBooster,
+			}) =>
+				$experimentalSelectScreen && !$hasBooster
+					? 'margin-top: 0;'
+					: $hasSharedInventory
+					? 'margin-top: 1.5rem'
+					: 'margin-top: 1rem'}
 		}
 	}
 `;
@@ -377,56 +394,15 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const hasSharedInventory = paxAvailability?.length <= 1;
 
 		return (
-			<SelectPaxScreenWrapper
-				$hasSharedInventory={
-					hasSharedInventory ||
-					remainingText === strings.CVRB.SELL_OUT_SOON
-				}
-				$paxSelectionInfo={!!paxSelectionInfo}
-			>
-				<Conditional if={instantCheckout}>
-					<>
-						<CustomHeader
-							onSVGClick={this.onPaxSelectionClose}
-							instantCheckout={instantCheckout}
-							className='booking-flow-header'
-							// @ts-expect-error TS(2769): No overload matches this call.
-							icon={<RightArrowSvg />}
-						>
-							<BookingFlowHeader
-								title={headerTitle}
-								stage={stage}
-								pricing={pricing}
-								booking={booking}
-								host={host}
-								product={product}
-							/>
-						</CustomHeader>
-					</>
-				</Conditional>
-
-				<Conditional if={isInFullPage}>
-					<PaxSelectionHeading
-						$isExperimentalSelectScreen={
-							booking?.isExperimentalFlow
-						}
-					>
-						{booking?.isExperimentalFlow
-							? strings.NEW_SELECT_PAGE.SELECT_PAX
-							: strings.CP_SELECT_NUMBER_OF_TIX}
-					</PaxSelectionHeading>
-				</Conditional>
-
-				<Conditional if={!!paxSelectionInfo}>
-					<BookPageBanner
-						markdown={paxSelectionInfo}
-						showHeading={false}
-						isExperimentalSelectPage={booking?.isExperimentalFlow}
-					/>
-				</Conditional>
-
-				<Conditional
-					if={
+			<>
+				<SelectPaxScreenWrapper
+					$hasSharedInventory={
+						hasSharedInventory ||
+						remainingText === strings.CVRB.SELL_OUT_SOON
+					}
+					$paxSelectionInfo={!!paxSelectionInfo}
+					$experimentalSelectScreen={booking?.isExperimentalFlow}
+					$hasBooster={
 						remainingText &&
 						(hasSharedInventory ||
 							(paxAvailability as PaxAvailability[]).every(
@@ -435,31 +411,90 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						shouldShowRemainingAvailabilityText
 					}
 				>
-					<RemainingPaxCount>
-						<span className='lightning'>
-							<LightningSvg />
-						</span>
-						<Text
-							className='block'
-							color={colors.GREY_DS.G2}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_XS}
+					<Conditional if={instantCheckout}>
+						<>
+							<CustomHeader
+								onSVGClick={this.onPaxSelectionClose}
+								instantCheckout={instantCheckout}
+								className='booking-flow-header'
+								// @ts-expect-error TS(2769): No overload matches this call.
+								icon={<RightArrowSvg />}
+							>
+								<BookingFlowHeader
+									title={headerTitle}
+									stage={stage}
+									pricing={pricing}
+									booking={booking}
+									host={host}
+									product={product}
+								/>
+							</CustomHeader>
+						</>
+					</Conditional>
+
+					<Conditional
+						if={isInFullPage && !booking?.isExperimentalFlow}
+					>
+						<PaxSelectionHeading
+							$isExperimentalSelectScreen={
+								booking?.isExperimentalFlow
+							}
 						>
-							{remainingText}
-						</Text>
-					</RemainingPaxCount>
-				</Conditional>
-				<Conditional if={isLivePricingEnabled}>
-					<LivePriceDisclaimer breakup={breakup} />
-				</Conditional>
-				<div id='selection-wrapper'>
-					{profileType === PROFILE_TYPE.PER_PERSON ? (
-						// @ts-expect-error TS(2769): No overload matches this call.
-						<PersonSelection isCombo={isCombo} />
-					) : (
-						<GroupSelection />
-					)}
-				</div>
-			</SelectPaxScreenWrapper>
+							{booking?.isExperimentalFlow
+								? strings.NEW_SELECT_PAGE.SELECT_PAX
+								: strings.CP_SELECT_NUMBER_OF_TIX}
+						</PaxSelectionHeading>
+					</Conditional>
+
+					<Conditional
+						if={!!paxSelectionInfo && !booking?.isExperimentalFlow}
+					>
+						<BookPageBanner
+							markdown={paxSelectionInfo}
+							showHeading={false}
+							isExperimentalSelectPage={
+								booking?.isExperimentalFlow
+							}
+						/>
+					</Conditional>
+
+					<Conditional
+						if={
+							remainingText &&
+							(hasSharedInventory ||
+								(paxAvailability as PaxAvailability[]).every(
+									availability => availability.remaining > 20,
+								))
+						}
+					>
+						<RemainingPaxCount
+							$isExperimentalCard={booking?.isExperimentalFlow}
+						>
+							<span className='lightning'>
+								<LightningSvg />
+							</span>
+							<Text
+								className='block'
+								color={colors.GREY_DS.G2}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_XS}
+							>
+								{remainingText}
+							</Text>
+						</RemainingPaxCount>
+					</Conditional>
+					<Conditional if={isLivePricingEnabled}>
+						<LivePriceDisclaimer breakup={breakup} />
+					</Conditional>
+					<div id='selection-wrapper'>
+						{profileType === PROFILE_TYPE.PER_PERSON ? (
+							// @ts-expect-error TS(2769): No overload matches this call.
+							<PersonSelection isCombo={isCombo} />
+						) : (
+							<GroupSelection />
+						)}
+					</div>
+				</SelectPaxScreenWrapper>
+			</>
 		);
 	};
 
@@ -531,46 +566,62 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
 		return (
-			<PaxSelectionWrapper $hasPaxSelectionInfo={hasPaxSelectionInfo}>
-				{this.props.showInFullPage ? (
-					this.renderContents()
-				) : (
-					<SlideUpPopup
-						visible={true}
-						heading={strings.CP_SELECT_NUMBER_OF_TIX}
-						onClose={this.onPaxSelectionClose}
-						headerPaddingBottom={
-							hasPaxSelectionInfo || isSharedAirportTransferFlow
-								? 1
-								: 0.5
-						}
-						showCloseButton={!isOpenDated}
-					>
-						{this.renderContents()}
-					</SlideUpPopup>
-				)}
-				<Conditional if={!disableBottomBar}>
-					<BottomBar
-						id={id}
-						show={!!selectedTourId}
-						nextRoute={checkoutRoute}
-						nextUrl={checkoutUrl}
-						replaceUrl={true}
-						instantCheckout={instantCheckout}
-						error={paxError}
-						drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
-						deactivateNextButton={
-							getCustomerCount({ selectionMap, groupSize }) < 1
-						}
-						isOpenDated={isOpenDated}
-						selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
-						comboUpsellRoute={comboUpsellRoute}
-						comboUpsellUrl={comboUpsellUrl}
-						tourId={selectedTourId}
-						isPaxStage
+			<>
+				<Conditional
+					if={!!paxSelectionInfo && booking?.isExperimentalFlow}
+				>
+					<NewBookPageBanner
+						markdown={paxSelectionInfo}
+						isExperimentalSelectPage={booking?.isExperimentalFlow}
 					/>
 				</Conditional>
-			</PaxSelectionWrapper>
+
+				<PaxSelectionWrapper
+					$isExperimentalCard={booking?.isExperimentalFlow}
+					$hasPaxSelectionInfo={hasPaxSelectionInfo}
+				>
+					{this.props.showInFullPage ? (
+						this.renderContents()
+					) : (
+						<SlideUpPopup
+							visible={true}
+							heading={strings.CP_SELECT_NUMBER_OF_TIX}
+							onClose={this.onPaxSelectionClose}
+							headerPaddingBottom={
+								hasPaxSelectionInfo ||
+								isSharedAirportTransferFlow
+									? 1
+									: 0.5
+							}
+							showCloseButton={!isOpenDated}
+						>
+							{this.renderContents()}
+						</SlideUpPopup>
+					)}
+					<Conditional if={!disableBottomBar}>
+						<BottomBar
+							id={id}
+							show={!!selectedTourId}
+							nextRoute={checkoutRoute}
+							nextUrl={checkoutUrl}
+							replaceUrl={true}
+							instantCheckout={instantCheckout}
+							error={paxError}
+							drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
+							deactivateNextButton={
+								getCustomerCount({ selectionMap, groupSize }) <
+								1
+							}
+							isOpenDated={isOpenDated}
+							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
+							comboUpsellRoute={comboUpsellRoute}
+							comboUpsellUrl={comboUpsellUrl}
+							tourId={selectedTourId}
+							isPaxStage
+						/>
+					</Conditional>
+				</PaxSelectionWrapper>
+			</>
 		);
 	}
 }

@@ -63,12 +63,15 @@ export const InfoBox = styled.div<{
 			$clampText &&
 			`
 			display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  			-webkit-line-clamp: 1;
+  			-webkit-box-orient: vertical;
+  			overflow: hidden;
+  			text-overflow: ellipsis;
 		`}
 		margin-top: 0.25rem;
+		p {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+		}
 		ul {
 			li {
 				display: flex;
@@ -86,7 +89,7 @@ export const InfoBox = styled.div<{
 					background: #444444;
 					margin: 0 auto;
 					left: 0;
-					margin-top: 0.5rem;
+					margin-top: 0.55rem;
 				}
 			}
 		}

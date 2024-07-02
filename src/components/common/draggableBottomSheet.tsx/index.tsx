@@ -4,7 +4,7 @@ import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 
 import Conditional from '../conditional';
 
-import { Overlay, Sheet } from './styles';
+import { GrabBar, GrabIndicator, Overlay, Sheet } from './styles';
 import { BottomSheetProps } from './types';
 
 const BottomSheet = ({
@@ -103,6 +103,9 @@ const BottomSheet = ({
 				$sheetHeight={sheetHeight}
 				$translateY={translateY}
 			>
+				<GrabBar>
+					<GrabIndicator />
+				</GrabBar>
 				<div className='sheet-content'>
 					<Conditional if={header}>
 						<div

@@ -33,6 +33,7 @@ export const Navbar = ({
 				booking={booking}
 				host={host}
 				product={product}
+				isExperimentalSelectPage={true}
 				isTransparent={isTransparent}
 				useCustomTitle
 			/>

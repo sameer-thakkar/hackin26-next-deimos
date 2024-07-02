@@ -748,16 +748,81 @@ export const buildDateListEntry = (
 	value: date,
 });
 
-export function isElementInViewport(el: HTMLElement, offset = 0) {
+export function isElementInViewport(
+	el: HTMLElement,
+	offsetTop = 0,
+	offsetBottom = 0,
+) {
 	const rect = el.getBoundingClientRect();
+
 	return (
-		rect.top >= offset &&
+		rect.top >= offsetTop &&
 		rect.bottom <=
-			(window.innerHeight - offset ||
-				document.documentElement.clientHeight - offset)
+			(window.innerHeight - offsetBottom ||
+				document.documentElement.clientHeight - offsetBottom)
 	);
 }
 
+export function isFirstElementNested(markdown: string): boolean {
+	const lines: string[] = markdown.split('\n');
+	const nonEmptyLines: string[] = lines.filter(
+		(line: string) => line.trim() !== '',
+	);
+	if (nonEmptyLines.length === 0) return false;
+
+	const firstLineIndentation: number = nonEmptyLines[0].search(/\S|$/);
+
+	return nonEmptyLines.slice(1).some((line: string) => {
+		if (line.trim().startsWith('-') || line.trim().startsWith('*')) {
+			const currentLineIndentation: number = line.search(/\S|$/);
+			return currentLineIndentation > firstLineIndentation;
+		}
+		return false;
+	});
+}
+
+export function parseMarkdownToList(markdown: string): string[] {
+	const lines: string[] = markdown.split('\n');
+	const result: string[] = [];
+	const stack: { level: number; list: any[] }[] = [
+		{ level: 0, list: result },
+	];
+
+	lines.forEach((line: string) => {
+		const match = line.match(/^(\s*)- (.*)/);
+		if (match) {
+			const indent: number = match[1].length;
+			const text: string = match[2];
+			const level: number = indent / 4 + 1;
+
+			while (stack.length > 1 && stack[stack.length - 1].level >= level) {
+				stack.pop();
+			}
+
+			const currentList = stack[stack.length - 1].list;
+			const newItem = { text, children: [] };
+			currentList.push(newItem);
+			stack.push({ level, list: newItem.children });
+		} else if (line.trim()) {
+			const currentList = stack[stack.length - 1].list;
+			currentList.push({ text: line.trim(), children: [] });
+		}
+	});
+
+	function flattenList(items: any[]): any[] {
+		return items.map(item => {
+			if (item.children.length > 0) {
+				return {
+					text: item.text,
+					children: flattenList(item.children),
+				};
+			}
+			return item.text;
+		});
+	}
+
+	return flattenList(result);
+}
 export const checkIframeEmbedValid = (headers: any, origin: any) => {
 	const xFrameOptions = headers.get('x-frame-options');
 	const contentSecurityPolicy = headers.get('content-security-policy');

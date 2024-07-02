@@ -38,6 +38,7 @@ const HeaderTitle = styled.h1<{
 const HeaderWrapper = styled.div<{
 	$showDateTime?: boolean;
 	$isCheckoutExperiment?: boolean;
+	$isSelectPageExperiment?: boolean;
 }>`
 	display: flex;
 	align-items: center;
@@ -115,6 +116,7 @@ const BookingFlowHeader = ({
 		<HeaderWrapper
 			$showDateTime={showDateTime}
 			$isCheckoutExperiment={useCustomTitle}
+			$isSelectPageExperiment={isExperimentalSelectPage}
 		>
 			<HeaderContainer>
 				<HeaderContent $isTransparent={isTransparent}>

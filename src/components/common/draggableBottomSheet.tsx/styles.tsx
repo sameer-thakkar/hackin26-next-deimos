@@ -41,3 +41,25 @@ export const Sheet = styled.div<{ $sheetHeight: string; $translateY: number }>`
 	border-radius: 16px 16px 0 0;
 	overflow: hidden;
 `;
+
+export const GrabBar = styled.div`
+	width: 100%;
+	height: 1rem;
+	cursor: grab;
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 10001;
+	background: ${colors.WHITE};
+`;
+
+export const GrabIndicator = styled.div`
+	height: 0.25rem;
+	width: 3.375rem;
+	background-color: ${colors.GREY['E2']};
+	border-radius: 0.2rem;
+	position: absolute;
+	top: 0.5rem;
+	left: 50%;
+	transform: translateX(-50%);
+`;

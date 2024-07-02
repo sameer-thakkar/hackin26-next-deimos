@@ -3,6 +3,7 @@ import styled, { keyframes } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const SelectionList = styled.div<{ $isSelected?: boolean }>`
@@ -14,10 +15,14 @@ export const SelectionList = styled.div<{ $isSelected?: boolean }>`
 export const AvailabilityContainer = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 0.25rem;
-	color: ${colors.BEACH};
-	margin-top: 0.5rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+	gap: 4px;
+	color: #01728a;
+	margin-top: 0.5625rem;
+	font-family: ${fonts.HALYARD.TEXT};
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1rem;
+	height: 1rem;
 	span {
 		text-decoration: underline;
 		margin-top: -0.0625rem;
@@ -25,83 +30,131 @@ export const AvailabilityContainer = styled.div`
 
 	.chevron-icon {
 		margin-top: 0.125rem;
+		margin-left: -2px;
 	}
-
 	.calendar-icon {
 		margin-top: 0.0625rem;
 	}
 `;
 
+export const SelectionText = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+
+	.fieldTitle {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		color: ${colors.GREY[66]};
+	}
+
+	.fieldValue {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
+		color: ${colors.GREY[44]};
+	}
+`;
+
+const scaleAnimation = keyframes`
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+`;
+
 export const Selection = styled.div<{
 	$disabled: boolean;
 	$isNextTab?: boolean;
+	$isPaxSelection?: boolean;
+	$showItem?: boolean;
 }>`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 1rem;
 	position: relative;
+	border: 1px solid ${colors.GREY['E2']};
+	border-radius: 8px;
+	height: ${({ $showItem }) => ($showItem ? '3.5rem' : '0')};
+	border-color: ${({ $showItem }) =>
+		$showItem ? colors.GREY['E2'] : 'transparent'};
+	padding: ${({ $showItem }) => ($showItem ? '0.5rem 0.75rem' : '0')};
+	overflow: hidden;
+	transition: height 150ms ease-in-out, border-color 150ms ease-in-out 10ms,
+		padding 10ms ease-in-out;
+`;
 
-	&:not(:last-of-type)::after {
-		content: '';
-		position: absolute;
-		width: 90%;
-		height: 0.0625rem;
-		background: ${colors.GREY.E2};
-		left: 50%;
-		transform: translateX(-50%);
-		bottom: 0;
-	}
+export const ReadMoreButton = styled.div<{
+	$addTopMargin?: boolean;
+	$isExpanded?: boolean;
+	$overrideMargin?: boolean;
+	$isPaxInfo?: boolean;
+}>`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+	color: ${({ $isPaxInfo }) =>
+		$isPaxInfo ? colors.GREY[44] : colors.GREY[66]};
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	${({ $addTopMargin }) =>
+		$addTopMargin ? 'margin-top: 0.125rem;' : 'margin-top: 0.0625rem;'}
 
-	.subtext {
-		margin-left: 1.5rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-		color: ${colors.GREY[66]};
-		margin-top: 0.125rem;
-	}
+	${({ $overrideMargin }) => $overrideMargin && 'margin-top: 6px;'}
 
-	.title {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		span {
-			color: ${({ $disabled, $isNextTab }) =>
-				$disabled
-					? colors.GREY['9F']
-					: $isNextTab
-					? colors.GREY_DS.G3
-					: colors.GREY[44]};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	div {
+		padding-top: 0.25rem;
+		svg {
+			${({ $isExpanded }) =>
+				$isExpanded
+					? 'transform: rotate(180deg);'
+					: 'transform: rotate(0);'}
 		}
 	}
 `;
 
-export const ReadMoreButton = styled.div<{ $addTopMargin?: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-	color: ${colors.GREY[66]};
-	text-decoration: underline;
-	${({ $addTopMargin }) => $addTopMargin && 'margin-top: 0.125rem;'}
-`;
+export const PriceSection = styled.div<{
+	$isUnavailable?: boolean;
+	$disablePriceMargin?: boolean;
+}>`
+	margin-top: 1.25rem;
+	display: flex;
+	flex-direction: column;
 
-export const PriceSection = styled.div<{ $isUnavailable?: boolean }>`
-	margin-top: 1rem;
-	p {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+	.from-text {
+		font-family: ${fonts.HALYARD.TEXT};
+		font-size: 0.75rem;
+		font-weight: 300;
+		line-height: 1rem;
+		margin: 0;
+		padding: 0;
 		color: ${colors.GREY[66]};
-		span {
-			font-size: 0.75rem !important;
-			text-decoration: line-through;
-		}
 	}
-	h6 {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		color: ${({ $isUnavailable }) =>
-			$isUnavailable ? colors.GREY[88] : colors.GREY[44]};
+
+	.scratch-price {
+		font-family: ${fonts.HALYARD.TEXT};
+		font-size: 0.75rem;
+		font-weight: 300;
+		line-height: 1rem;
+		margin: 0;
+		padding: 0;
+		color: ${colors.GREY[66]};
+		text-decoration: line-through;
 	}
+
 	.final-price {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
+		margin-top: ${({ $disablePriceMargin }) =>
+			$disablePriceMargin ? '0' : '0.125rem'};
+		.price-value {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+			color: ${({ $isUnavailable }) =>
+				$isUnavailable ? colors.GREY[88] : colors.GREY[44]};
+		}
+		.sold-out {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+			color: ${colors.GREY[44]};
+		}
 	}
 `;
 
@@ -109,13 +162,13 @@ export const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
 	display: flex;
 	align-items: center;
 	p {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
 		background: ${({ $isUnavailable }) =>
 			$isUnavailable ? colors.GREY['9F'] : '#088943'};
 		transform: translateX(-0.0625rem);
-		padding: 0.0625rem 0.25rem 0.125rem 0.0625rem;
+		padding: 0.0625rem 0.375rem 0.1875rem 0.125rem;
 		color: white;
-		height: 22.5px;
+		height: 20px;
 		display: flex;
 		align-items: center;
 		border-radius: 0 0.25rem 0.25rem 0;
@@ -124,9 +177,11 @@ export const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
 
 export const CardHeader = styled.div<{ $isSelected?: boolean }>`
 	padding: 0.75rem;
+	padding-top: 0.5rem;
 	${({ $isSelected }) =>
-		$isSelected &&
-		'background: linear-gradient(180deg, rgba(248, 246, 255, 0.80) 0.41%, rgba(255, 255, 255, 0.00) 76%), #FFF;'}
+		$isSelected && `background: ${colors.GREY.FLOATING};`}
+	border-bottom: 1px solid ${colors.GREY['E2']};
+	${({ $isSelected }) => $isSelected && `border-color: ${colors.BG_PURPS};`}
 `;
 
 export const RadioButton = styled.div<{
@@ -162,15 +217,17 @@ export const RadioButton = styled.div<{
 export const VariantCardWrapper = styled.div<{
 	$isSelected?: boolean;
 	$isAvailable?: boolean;
+	$isClicked?: boolean;
 }>`
-	border: 0.0625rem solid ${colors.GREY.E2};
-	${({ $isAvailable }) =>
-		$isAvailable && `box-shadow: 0 0.125rem 0.375rem 0 #0000000d;`}
-
+	border-width: 1px 1px 3px 1px;
+	border-style: solid;
+	border-color: ${colors.GREY['E2']};
 	border-radius: 0.75rem;
 	overflow: hidden;
 	${({ $isSelected }) =>
-		$isSelected && `border-color: ${colors.PURPS_LEVEL[50]};`}
+		$isSelected && `border-color: ${colors.PURPS_LIGHT};`}
+	transform: ${({ $isClicked }) => ($isClicked ? `scale(0.98)` : 'scale(1)')};
+	transition: all 150ms ease-in-out;
 `;
 
 export const TitleSection = styled.div<{ $isUnavailable?: boolean }>`
@@ -178,10 +235,16 @@ export const TitleSection = styled.div<{ $isUnavailable?: boolean }>`
 	gap: 0.75rem;
 	justify-content: space-between;
 	width: 100%;
-	h4 {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	padding-top: 0.125rem;
+	.title {
+		font-size: 1.125rem;
+		line-height: 1.5rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		font-family: ${fonts.HALYARD.TEXT};
 		color: ${({ $isUnavailable }) =>
-			$isUnavailable ? colors.GREY[88] : colors.GREY_DS.G2};
+			$isUnavailable ? colors.GREY[88] : colors.GREY[44]};
+	 }
 	}
 `;
 
@@ -206,5 +269,13 @@ export const Arrow = styled.span`
 	height: 1rem;
 	margin-top: -0.125rem;
 	background-size: contain;
-	animation: ${bounceAlpha} 1.5s infinite cubic-bezier(0.6, 0, 0.4, 1.5);
+	animation: ${bounceAlpha} 1.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+`;
+
+export const SelectionDetails = styled.div<{ $showItem?: boolean }>`
+	padding: ${({ $showItem }) => ($showItem ? '0.75rem' : '0')};
+	padding-bottom: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 `;

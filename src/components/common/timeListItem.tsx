@@ -135,8 +135,11 @@ const TimeListWrapper = styled.div<{
 			? `
       background: ${colors.PURPS_LEVEL[10]};
       border-radius: 0.25rem;
-      border-bottom-color: transparent;
-      transition: all 200ms cubic-bezier(0.7, 0, 0.3, 1);
+      ${
+			$isExperimentalCard
+				? `border: 1px solid ${colors.PURPS} !important;`
+				: ''
+		}
       &:not(.single-time-slot-mode) {
         .slot-info {
           .slot-info-text {
@@ -282,6 +285,7 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 	cursor: default;
 	background-color: ${({ $isExperimentalFlow }) =>
 		$isExperimentalFlow ? colors.PURPS_LEVEL[10] : colors.FADED_PALE};
+
 	div {
 		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

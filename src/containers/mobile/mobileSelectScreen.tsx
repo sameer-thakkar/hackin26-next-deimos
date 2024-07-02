@@ -1,25 +1,16 @@
 import React, { FC } from 'react';
-import { useSelector } from 'react-redux';
 
-import PageLoader from 'Components/common/pageLoader';
 import { DateStrip } from 'Components/mobile/experimentalSelectScreen/dateStrip';
+import { SelectPageHeader } from 'Components/mobile/experimentalSelectScreen/header';
 import { InfoSection } from 'Components/mobile/experimentalSelectScreen/infoSection';
-import { ProductHeader } from 'Components/mobile/experimentalSelectScreen/productHeader';
 import { VariantSection } from 'Components/mobile/experimentalSelectScreen/variants';
 
-import { useVariantCard, VariantCardProvider } from 'Contexts/variantContext';
-import { getPricing } from 'Utils/stateUtils';
+import { VariantCardProvider } from 'Contexts/variantContext';
 
 const MobileSelectScreen: FC = () => {
-	const { isPriceFetchInProgress, tgid, isSelectPage } = useVariantCard();
-	const pricing = useSelector(state => getPricing(state, tgid));
-
-	if (isPriceFetchInProgress || !pricing || !isSelectPage)
-		return <PageLoader />;
-
 	return (
 		<>
-			<ProductHeader />
+			<SelectPageHeader />
 			<DateStrip />
 			<VariantSection />
 			<InfoSection />

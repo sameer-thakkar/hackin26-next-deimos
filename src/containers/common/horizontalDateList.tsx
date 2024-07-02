@@ -227,7 +227,7 @@ const MoreDatesButtonWrapper = styled.button<{
 	}
 `;
 
-const DateListWrapper = styled.div`
+const DateListWrapper = styled.div<{ $isSelectPageExperiment?: boolean }>`
 	position: relative;
 
 	-ms-overflow-style: none;
@@ -273,7 +273,8 @@ const DateListWrapper = styled.div`
 
 		.date-list-container {
 			grid-column-gap: 0;
-			padding: 0 1.25rem;
+			padding: ${({ $isSelectPageExperiment }) =>
+				$isSelectPageExperiment ? '0 1rem' : '0 1.5rem'};
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
@@ -329,6 +330,8 @@ type HorizontalDateListProps = {
 	currenciesMap: ICurrency[];
 	closeDateChangedBanner?: any;
 	wrapperClassName?: string;
+	onDateClick?: any;
+	isSelectPageExperiment?: boolean;
 };
 
 type HorizontalDateListState = any;
@@ -495,6 +498,7 @@ class HorizontalDateList extends PureComponent<
 			selectedDate: prevDate,
 			trackDateChangeFunc,
 			closeDateChangedBanner,
+			onDateClick,
 		} = this.props;
 		const { inventoryMap } = inventoryData;
 		const { selectedTourId } = booking ?? {};
@@ -502,6 +506,8 @@ class HorizontalDateList extends PureComponent<
 		if (!inventory || selectedDateKey === prevDate) {
 			return;
 		}
+
+		onDateClick?.();
 
 		if (onSeatMapDateChange && !isOnMount) {
 			if (pricing) {
@@ -541,7 +547,12 @@ class HorizontalDateList extends PureComponent<
 		 isAltFlow - Alternate flow doesn't allow variants to be changed
 		 @remark - Alternate flow includes Shared airport transfers
 		*/
-		if (hasMultipleAvailableVariants(product) && !isSeatMap && !isAltFlow) {
+		if (
+			hasMultipleAvailableVariants(product) &&
+			!isSeatMap &&
+			!isAltFlow &&
+			!booking?.isExperimentalFlow
+		) {
 			onTourChange({ id, defaultSelection: true });
 			onVariantChange({ id, defaultSelection: true });
 		}
@@ -805,14 +816,19 @@ class HorizontalDateList extends PureComponent<
 			wrapperClassName,
 			product,
 			closeDateChangedBanner,
+			isSelectPageExperiment,
 		} = this.props;
 
 		if (!inventoryData) return null;
 		const isLtt = isLttCollectionId(product);
 
 		return (
-			// @ts-expect-error TS(2769): No overload matches this call.
-			<DateListWrapper isSeatMap={isSeatMap} className={wrapperClassName}>
+			<DateListWrapper
+				$isSelectPageExperiment={isSelectPageExperiment}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				isSeatMap={isSeatMap}
+				className={wrapperClassName}
+			>
 				<div
 					ref={node => {
 						(this as any).dateScroll = node;

@@ -38,7 +38,6 @@ import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getPrimarySubCategoryId,
 	getProductPageTitle,
 	getTourCityCode,
 	hasComboVariants,
@@ -305,30 +304,16 @@ class BookingFlowData extends Component<
 					? getAvailableToursCount(inventoryData, date)
 					: null;
 
-			if (!booking?.isExperimentalFlow) {
-				trackDateSelected({
-					tgid: id,
-					isDefaultDate,
-					flowType,
-					leadingDays: computeDaysTillExperience(date, timeZone),
-					date,
-					tourId,
-					hasDiscount,
-					availableToursCount,
-				});
-			} else {
-				if (isDefaultDate) {
-					trackEvent({
-						eventName: 'Experience Date Auto Selected',
-						[ANALYTICS_PROPERTIES.EXPERIENCE_DATE]: date,
-						'Lead Time Days': computeDaysTillExperienceWithTime({
-							experienceDate: date,
-							experienceTime: time,
-							timeZone,
-						}),
-					});
-				}
-			}
+			trackDateSelected({
+				tgid: id,
+				isDefaultDate,
+				flowType,
+				leadingDays: computeDaysTillExperience(date, timeZone),
+				date,
+				tourId,
+				hasDiscount,
+				availableToursCount,
+			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
 			const discount = getSelectedInventoryDiscount({
@@ -459,6 +444,7 @@ class BookingFlowData extends Component<
 			!stage ||
 			shouldHideHeader.includes(stage) ||
 			isHOHOPaxSelection ||
+			booking?.isExperimentalFlow ||
 			isHopOnHopOff
 		) {
 			return null;

@@ -8,8 +8,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const DateStripWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
-	margin-top: 1.25rem;
+	gap: 1rem;
+	margin-top: 1rem;
 `;
 
 export const DateStripContainer = styled.div`
@@ -26,7 +26,7 @@ export const DateStripContainer = styled.div`
 `;
 
 export const Heading = styled.h4`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	color: ${colors.GREY[44]};
 	padding-left: 1rem;
 `;

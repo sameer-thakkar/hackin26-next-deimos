@@ -63,7 +63,7 @@ export const InfoSection = () => {
 					<AnimatedCard
 						ref={cardRef}
 						updateParentState={setIsOpen}
-						minHeightOverride={isSingleItem ? 100 : 25}
+						minHeightOverride={isSingleItem ? 100 : 24}
 						primaryContent={
 							<>
 								<h6>{strings.NEW_SELECT_PAGE.STAY_INFORMED}</h6>
@@ -82,6 +82,7 @@ export const InfoSection = () => {
 								Action: isOpen ? 'Collapse' : 'Expand',
 							});
 						}}
+						isPaxInfo={true}
 						showToggleButton={!isSingleItem}
 					></AnimatedCard>
 				</InfoBox>

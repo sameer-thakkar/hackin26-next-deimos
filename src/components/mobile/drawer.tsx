@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -10,7 +10,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DrawerWrapper = styled.div`
+const DrawerWrapper = styled.div<{ $isSelectScreenExperiment?: boolean }>`
 	position: fixed;
 	bottom: 0;
 	left: 0;
@@ -22,6 +22,9 @@ const DrawerWrapper = styled.div`
 	display: grid;
 	margin-top: auto;
 	grid-row-gap: 1.5rem;
+	${({ $isSelectScreenExperiment }) =>
+		$isSelectScreenExperiment &&
+		`width: 100vw; right: 0; left: auto; bottom: 0; margin-bottom: -2.5rem;`}
 `;
 
 const DrawerContainer = styled.div<{ $drawerStyles: any }>`
@@ -84,6 +87,7 @@ type Props = {
 	contents?: any;
 	isActive?: boolean;
 	drawerStyles?: any;
+	isSelectScreenExperiment?: boolean;
 };
 
 const Drawer = ({
@@ -94,8 +98,9 @@ const Drawer = ({
 	heading,
 	children,
 	drawerStyles,
+	isSelectScreenExperiment,
 }: Props) => {
-	const [isOpen, setIsOpen] = React.useState(isActive || false);
+	const [isOpen, setIsOpen] = useState(isActive || false);
 	const hide = isOpen ? '' : 'hide';
 	const onClose = () => {
 		if (closeHandler) closeHandler();
@@ -105,7 +110,10 @@ const Drawer = ({
 	return (
 		<DrawerContainer $drawerStyles={drawerStyles}>
 			<div className='shadow' onClick={onClose} />
-			<DrawerWrapper className={`${className || ''} ${hide}`}>
+			<DrawerWrapper
+				$isSelectScreenExperiment={isSelectScreenExperiment}
+				className={`${className || ''} ${hide}`}
+			>
 				<HeadingContainer>
 					<Conditional if={heading}>
 						<HeadingText>{heading}</HeadingText>

@@ -66,6 +66,7 @@ const BottomBar = ({
 	hideSelectionDetails,
 	isNewVariantCard,
 	isDefaultTime,
+	isInBottomsheet,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -294,17 +295,36 @@ const BottomBar = ({
 	}, [booking, instantCheckout, product, getTourFromTourId]);
 
 	useEffect(() => {
+		let timeoutId: NodeJS.Timeout;
+
 		if (!hideSelectionDetails) {
+			timeoutId = setTimeout(
+				() => {
+					setShowCard(true);
+				},
+				isInBottomsheet ? 300 : 650,
+			);
+		} else {
+			if (booking?.selectedTime) {
+				setShowCard(true);
+			}
+		}
+
+		return () => {
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+			}
+		};
+	}, [booking.selectedTime, hideSelectionDetails]);
+
+	useEffect(() => {
+		if (isInBottomsheet) {
+			setShowCard(false);
 			setTimeout(() => {
 				setShowCard(true);
-			}, 100);
-		} else {
-			if (booking?.selectedTime)
-				setTimeout(() => {
-					setShowCard(true);
-				}, 500);
+			}, 400);
 		}
-	}, [booking.selectedTime, hideSelectionDetails]);
+	}, [bookingStage]);
 
 	return (
 		<StyledBottomBar

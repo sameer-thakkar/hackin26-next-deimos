@@ -16,9 +16,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import {
 	CorePersonSelection,
+	RemainingPaxCount,
 	TourPersonSelectionWrapper,
 } from '../personSelection';
-import { PaxSelectionHeading, RemainingPaxCount } from '../selectPaxScreen';
+import { PaxSelectionHeading } from '../selectPaxScreen';
 
 export const DatePaxSelectorWrapper = styled.div<{
 	$hasScrolled?: boolean;

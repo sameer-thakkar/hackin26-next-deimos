@@ -54,6 +54,7 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
+	hasMultipleAvailableVariants,
 	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -112,6 +113,7 @@ import {
 	setTourPeople,
 	setTourSlot,
 	setTourTime,
+	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -588,12 +590,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	if (
+		product &&
 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-			Number(product?.primaryCollection?.id),
+			Number(product?.primarySubCategory?.id),
 		) &&
+		hasMultipleAvailableVariants(product) &&
 		isMobile &&
 		id &&
-		product &&
 		!isGuidedTourExperiment(product) &&
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 		!showHopOnHopOffRevampExperiment
@@ -614,6 +617,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					  ) === VARIANTS.TREATMENT
 					: false;
 		}
+	}
+
+	if (showRevampExperiment) {
+		store.dispatch(
+			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
+		);
 	}
 
 	const experimentVariants = {

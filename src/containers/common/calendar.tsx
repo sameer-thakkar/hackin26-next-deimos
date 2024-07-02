@@ -117,7 +117,6 @@ const Calendar = ({
 	comparisonTableProductInfo,
 	isSingleCalendar,
 	closeDateChangedBanner,
-	disableTourChange,
 	shouldNotFireCalendarOpenEvents = false,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
@@ -228,15 +227,7 @@ const Calendar = ({
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
 			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
-			if (!booking?.isExperimentalFlow) {
-				sendDateSelectedEvent(date, type, isMinPrice);
-			} else {
-				trackEvent({
-					eventName: 'Experience Date Selected',
-					'Experience Date': date,
-					Discount: isMinPrice,
-				});
-			}
+			sendDateSelectedEvent(date, type, isMinPrice);
 
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
@@ -249,7 +240,7 @@ const Calendar = ({
 					!isSeatmap &&
 					!isSvg &&
 					!isAltFlow &&
-					!disableTourChange
+					!booking?.isExperimentalFlow
 				) {
 					onTourChange({ id, tourId: null, defaultSelection: true });
 					onVariantChange({

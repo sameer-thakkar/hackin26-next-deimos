@@ -177,7 +177,12 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 					// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 					onDropDownItemSelect={
 						isActive
-							? null
+							? booking?.isExperimentalFlow
+								? selectedTimeKey =>
+										this.onTimeSlotClick({
+											selectedTimeKey,
+										})
+								: null
 							: selectedTimeKey =>
 									this.onTimeSlotClick({ selectedTimeKey })
 					}

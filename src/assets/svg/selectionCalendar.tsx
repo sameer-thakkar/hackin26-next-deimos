@@ -11,25 +11,25 @@ export const SelectionCalendar = () => {
 		>
 			<path
 				d='M9.5 2.5L2.5 2.5C1.94772 2.5 1.5 2.94772 1.5 3.5L1.5 10.5C1.5 11.0523 1.94772 11.5 2.5 11.5L9.5 11.5C10.0523 11.5 10.5 11.0523 10.5 10.5L10.5 3.5C10.5 2.94772 10.0523 2.5 9.5 2.5Z'
-				stroke='#03829D'
+				stroke='#01728A'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 			<path
 				d='M8 1.5V3.5'
-				stroke='#03829D'
+				stroke='#01728A'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 			<path
 				d='M4 1.5V3.5'
-				stroke='#03829D'
+				stroke='#01728A'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 			<path
 				d='M1.5 5.5L10.5 5.5'
-				stroke='#03829D'
+				stroke='#01728A'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>

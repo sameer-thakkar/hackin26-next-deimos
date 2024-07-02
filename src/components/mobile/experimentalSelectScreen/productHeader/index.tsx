@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useRef } from 'react';
+import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import { GalleryImage } from 'Components/mobile/photoGallery/GalleryImage';
@@ -9,8 +9,6 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import { useVariantCard } from 'Contexts/variantContext';
 import { truncateNumber } from 'Utils/gen';
 import { getProduct } from 'Utils/stateUtils';
-
-import { setVariantFlow } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -31,12 +29,6 @@ export const ProductHeader = () => {
 	const productDisplayRef = useRef<HTMLDivElement>(null);
 
 	const { tgid } = useVariantCard();
-
-	const dispatch = useDispatch();
-
-	useEffect(() => {
-		dispatch(setVariantFlow({ id: tgid, isExperimentalFlow: true }));
-	}, []);
 
 	const {
 		name: headerTitle,

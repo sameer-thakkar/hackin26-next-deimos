@@ -6,7 +6,7 @@ import {
 	useMemo,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
@@ -23,9 +23,12 @@ import {
 	getCurrentLanguageCode,
 	getGroupSize,
 	getPriceFetchingStatus,
+	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+
+import { setBookingPeople, setBookingTime } from 'Actions/booking';
 
 import {
 	BOOKING_FLOW_STAGE,
@@ -53,6 +56,9 @@ type ProductContextType = {
 	isSelectPage: boolean;
 	cardsLoading: boolean;
 	setCardsLoading: (state: boolean) => void;
+	clearBookingSelection: any;
+	isInfoOpen: boolean;
+	toggleInfo: (state: boolean) => void;
 };
 
 const VariantCardContext = createContext({} as ProductContextType);
@@ -67,6 +73,7 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 	const [showCalendar, setShowCalendar] = useState(false);
 	const [isDefaultTime, setDefaultTime] = useState(false);
 	const [cardsLoading, setCardsLoading] = useState(false);
+	const [isInfoOpen, toggleInfo] = useState(false);
 
 	useEffect(() => {
 		if (cardsLoading) {
@@ -105,6 +112,7 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 
 	const bookingDetails = useSelector(state => getBooking(state, id));
 	const product = useSelector(state => getProduct(state, id));
+	const pricing = useSelector(state => getPricing(state, id));
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const groupSize = useSelector(state => getGroupSize(state, id));
 	const isPriceFetchInProgress = useSelector(state =>
@@ -180,6 +188,33 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 		paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
 	}
 
+	const dispatch = useDispatch();
+
+	const clearBookingSelection = useCallback(() => {
+		dispatch(
+			setBookingTime({
+				id: id as any,
+				time: null,
+				defaultSelection: false,
+			}),
+		);
+		dispatch(
+			setBookingPeople({
+				id: id,
+				pricing: pricing,
+				people: {
+					selectionMap: null,
+					groupSize: null,
+					defaultSelection: true,
+				},
+			}),
+		);
+	}, [dispatch, id, pricing]);
+
+	useEffect(() => {
+		setCardsLoading(true);
+	}, [selectedDate]);
+
 	return (
 		<VariantCardContext.Provider
 			value={{
@@ -195,6 +230,9 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 					slug?.includes(BOOKING_FLOW_STAGE.SELECT) || false,
 				cardsLoading,
 				setCardsLoading,
+				clearBookingSelection,
+				isInfoOpen,
+				toggleInfo,
 			}}
 		>
 			{children}

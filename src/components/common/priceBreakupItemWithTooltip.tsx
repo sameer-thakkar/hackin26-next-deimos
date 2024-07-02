@@ -1,7 +1,10 @@
 import React, {
 	MutableRefObject,
 	ReactElement,
+	useEffect,
 	useImperativeHandle,
+	useMemo,
+	useState,
 } from 'react';
 import styled from 'styled-components';
 
@@ -11,6 +14,7 @@ import Drawer from 'Components/mobile/drawer';
 
 import { InfoIconSvg } from 'Assets/svg/checkout';
 
+import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -62,6 +66,7 @@ type PriceBreakupItemTooltipPropType = {
 	tooltipRef?: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
+	isSelectScreenExperiment?: boolean;
 };
 
 const PriceBreakupItemTooltip = ({
@@ -80,14 +85,20 @@ const PriceBreakupItemTooltip = ({
 	qaMarker,
 	renderDesktopToolTipOnMobile = false,
 	tooltipRef,
+	isSelectScreenExperiment,
 }: PriceBreakupItemTooltipPropType) => {
-	const [isTooltipOpen, toggleTooltip] = React.useState(false);
+	const [isTooltipOpen, toggleTooltip] = useState(false);
 
-	const [trackedTooltipEvent, markAsTracked] = React.useState(false);
+	const [trackedTooltipEvent, markAsTracked] = useState(false);
 
-	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
+	const isMobile = useMemo(() => !PlatformUtils.isDesktop(), []);
+	const { toggleInfo } = useVariantCard() ?? {};
 
 	const isClickTheTrigger = triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
+
+	useEffect(() => {
+		toggleInfo?.(isTooltipOpen);
+	}, [isTooltipOpen]);
 
 	const onTooltipClick = () => {
 		if (!isClickTheTrigger && !isMobile) return;
@@ -181,6 +192,7 @@ const PriceBreakupItemTooltip = ({
 				contents={tooltipHTML}
 				isActive={isTooltipOpen}
 				heading={heading}
+				isSelectScreenExperiment={isSelectScreenExperiment}
 			/>
 		) : (
 			<Tooltip

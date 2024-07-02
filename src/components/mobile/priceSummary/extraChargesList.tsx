@@ -11,7 +11,7 @@ import { strings } from 'Constants/strings';
 import { BreakupLabel, BreakupRow, BreakupValue } from './styles';
 
 const ExtraChargesList = (props: any) => {
-	const { breakup } = props;
+	const { breakup, isSelectScreenExperiment } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
 
@@ -27,6 +27,7 @@ const ExtraChargesList = (props: any) => {
 					<BreakupItemTooltip
 						className='service-fee-tooltip'
 						text={itemName}
+						isSelectScreenExperiment={isSelectScreenExperiment}
 						tooltipHTML={
 							<LP className='block'>
 								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}

@@ -90,7 +90,10 @@ const BookingPriceBreakup = (props: any) => {
 			{isCombo ? (
 				<BookingFeeSection />
 			) : (
-				<ExtraChargesList breakup={breakup} />
+				<ExtraChargesList
+					isSelectScreenExperiment={booking?.isExperimentalFlow}
+					breakup={breakup}
+				/>
 			)}
 
 			{/* @ts-expect-error TS(2531): Object is possibly 'null'. */}

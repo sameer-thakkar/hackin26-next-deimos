@@ -2,8 +2,6 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import PageLoader from 'Components/common/pageLoader';
-
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { useVariantCard } from 'Contexts/variantContext';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -20,8 +18,15 @@ import {
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { Heading, VariantSectionWrapper, VariantsWrapper } from './styles';
-import { VariantCard } from './variantCard';
+import { ExperimentalVariantCard } from '../variantCard';
+
+import { Loader } from './variantCard/components/loader';
+import {
+	Heading,
+	LoaderWrapper,
+	VariantSectionWrapper,
+	VariantsWrapper,
+} from './styles';
 
 export const VariantSection: React.FC = () => {
 	const { tgid } = useVariantCard();
@@ -71,25 +76,33 @@ export const VariantSection: React.FC = () => {
 		});
 	}, []);
 
+	const { cardsLoading, isPriceFetchInProgress } = useVariantCard();
+
 	return (
 		<>
 			<VariantSectionWrapper id='variantSection' ref={variantsRef}>
 				<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
 				<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
 					{sortedVariantList?.map((tour, index) => (
-						<VariantCard
-							tgid={tgid}
+						<ExperimentalVariantCard
 							key={`${tour.tourId}${tour.variantId}${index}`}
 							tour={tour}
 							cardIndex={index}
-							isSingleTour={sortedVariantList?.length === 1}
 						/>
 					))}
+					{(cardsLoading ||
+						isPriceFetchInProgress ||
+						!booking?.selectedDate) && (
+						<LoaderWrapper>
+							{sortedVariantList?.map((tour, index) => (
+								<Loader
+									key={`${tour.tourId}${tour.variantId}${index}`}
+								/>
+							))}
+						</LoaderWrapper>
+					)}
 				</VariantsWrapper>
 			</VariantSectionWrapper>
-			{(!sortedVariantList?.length || !booking?.selectedDate) && (
-				<PageLoader />
-			)}
 		</>
 	);
 };

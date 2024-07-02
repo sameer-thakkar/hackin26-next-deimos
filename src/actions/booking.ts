@@ -518,8 +518,10 @@ export const setVariantFlow = ({
 }: {
 	id: string;
 	isExperimentalFlow?: boolean;
-}) => ({
-	id: String(id),
-	isExperimentalFlow,
-	type: ActionTypes.SET_VARIANT_FLOW,
-});
+}) => {
+	return {
+		id: String(id),
+		isExperimentalFlow,
+		type: ActionTypes.SET_VARIANT_FLOW,
+	};
+};

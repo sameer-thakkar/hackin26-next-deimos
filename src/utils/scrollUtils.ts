@@ -227,7 +227,6 @@ export const autoScrollToView = (
 				behavior: 'smooth',
 				block: 'center',
 			});
-			sessionStorage.removeItem('fromCheckout');
 		}, delay);
 	}
 

@@ -14,8 +14,6 @@ import Conditional from 'Components/common/conditional';
 import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet.tsx';
 
 import { BottomsheetBack } from 'Assets/svg/bottomsheetBack';
-import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { TicketIcon } from 'Assets/svg/ticket';
 
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
@@ -25,11 +23,8 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount, getTotalGuestCount } from 'Utils/bookingUtils';
-import { formatDate, getHumanReadableTime } from 'Utils/dateUtils';
-import { getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
-	getCitiesMap,
 	getCurrentLanguageCode,
 	getGroupSize,
 	getPricing,
@@ -47,8 +42,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-
 import {
 	BottomSheetHeader,
 	ContentWrapper,
@@ -65,7 +58,7 @@ const SelectPaxScreenMobile = dynamic(
 export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const [enableDrag, toggleDrag] = useState(true);
 
-	const { bookingStage, changeBookingState, isDefaultTime } =
+	const { bookingStage, changeBookingState, isDefaultTime, isInfoOpen } =
 		useVariantCard();
 
 	const timeListRef = useRef<HTMLDivElement>(null);
@@ -84,28 +77,26 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			});
 	}, [bookingStage]);
 
+	const { booking, product, lang, groupSize, pricing } = useSelector(
+		state => ({
+			product: getProduct(state, tgid),
+			lang: getCurrentLanguageCode(state),
+			groupSize: getGroupSize(state, tgid),
+			booking: getBooking(state, tgid),
+			pricing: getPricing(state, tgid),
+		}),
+	);
+
 	const {
-		booking: {
-			selectedDate,
-			selectionMap,
-			selectedTime,
-			selectedTourId,
-			selectedVariantId,
-			instantCheckout,
-			tourSelectionMap,
-			tourGroupSize,
-		},
-		product,
-		lang,
-		groupSize,
-		pricing,
-	} = useSelector(state => ({
-		product: getProduct(state, tgid),
-		lang: getCurrentLanguageCode(state),
-		groupSize: getGroupSize(state, tgid),
-		booking: getBooking(state, tgid),
-		pricing: getPricing(state, tgid),
-	}));
+		selectedDate,
+		selectionMap,
+		selectedTime,
+		selectedTourId,
+		selectedVariantId,
+		instantCheckout,
+		tourSelectionMap,
+		tourGroupSize,
+	} = booking;
 
 	useEffect(() => {
 		toggleDrag(true);
@@ -178,9 +169,6 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
 	const isOpenDated = isTourGroupOpenDated(product);
 
-	const citiesMap = useSelector(state => getCitiesMap(state));
-	const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
-
 	const paxError = useMemo(() => {
 		const count = getCustomerCount({
 			selectionMap: selectionMap,
@@ -230,44 +218,24 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			>
 				<div className='heading-wrapper'>
 					<div
-						onClick={() =>
-							changeBookingState(BOOKING_STAGES.TIME_SELECTION)
-						}
+						onClick={() => {
+							changeBookingState(BOOKING_STAGES.TIME_SELECTION);
+							trackEvent({
+								eventName: 'Back Button On Pax Drawer Clicked',
+							});
+						}}
 						className='arrow-container'
 					>
 						<BottomsheetBack />
 					</div>
 
 					<div className='content'>
-						<h4>{tour?.tour?.variantName}</h4>
-						<div className='selection'>
-							<TicketIcon />
-							<p>
-								{formatDate(selectedDate, timeZone) +
-									(bookingStage ===
-									BOOKING_STAGES.PAX_SELECTION
-										? ` ${
-												strings.AT
-										  } ${getHumanReadableTime(
-												selectedTime,
-										  )}`
-										: '')}
-							</p>
+						<div>
+							{bookingStage === BOOKING_STAGES.PAX_SELECTION
+								? strings.NEW_SELECT_PAGE.SELECT_PAX
+								: strings.SELECT_TIME}
 						</div>
 					</div>
-				</div>
-
-				<div
-					onClick={() => {
-						changeBookingState(null);
-					}}
-					className='close-icon'
-				>
-					<CrossIconSvg
-						fill={colors.GREY[66]}
-						height={'14px'}
-						width='14px'
-					/>
 				</div>
 			</BottomSheetHeader>
 		);
@@ -288,18 +256,18 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				closeSheet();
 			}}
 			enableDrag={enableDrag}
-			sheetHeight='90%'
+			sheetHeight='85%'
 			header={getBotttomSheetHeader()}
 		>
 			<ContentWrapper
 				$isPaxSelection={bookingStage === BOOKING_STAGES.PAX_SELECTION}
+				$isInfoOpen={isInfoOpen}
 			>
 				<TimeListWrapper
 					id='time-wrapper'
 					$shortenHeight={selectedTime}
 					ref={timeListRef}
 				>
-					<p className='pax-heading'>{strings.SELECT_TIME}</p>
 					<TimeList
 						disableDefaultSelection={true}
 						id={tgid}
@@ -310,8 +278,9 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				<PaxListWrapper ref={paxListRef}>
 					<Conditional
 						if={
-							selectedTime ||
-							(selectionMap && Object?.keys(selectionMap)?.length)
+							selectedTime &&
+							selectionMap &&
+							getTotalGuestCount(booking)
 						}
 					>
 						<SelectPaxScreenMobile
@@ -335,12 +304,13 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 					deactivateNextButton={
 						getCustomerCount({ selectionMap, groupSize }) < 1
 					}
-					hideSelectionDetails={true}
+					hideSelectionDetails={false}
 					isOpenDated={isOpenDated}
 					selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
 					comboUpsellRoute={comboUpsellRoute}
 					comboUpsellUrl={comboUpsellUrl}
 					tourId={selectedTourId}
+					isInBottomsheet
 					isPaxStage
 				/>
 			</Conditional>

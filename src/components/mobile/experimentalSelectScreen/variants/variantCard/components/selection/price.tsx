@@ -39,30 +39,34 @@ export const Price = ({
 	);
 
 	return (
-		<PriceSection $isUnavailable={isUnavailable || !listingPrice}>
+		<PriceSection
+			$disablePriceMargin={!(otherPricesExist || scratchPriceAvailable)}
+			$isUnavailable={isUnavailable || !listingPrice}
+		>
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
-				<p>
+				<span className='from-text'>
 					{otherPricesExist ? strings.FROM + ' ' : ''}
-					<Conditional if={scratchPriceAvailable}>
-						<span>
-							{getLocalisedPrice(originalPrice, currency, lang)}
-						</span>
-					</Conditional>
-				</p>
+				</span>
+				<Conditional if={scratchPriceAvailable}>
+					<p className='scratch-price'>
+						{getLocalisedPrice(originalPrice, currency, lang)}
+					</p>
+				</Conditional>
 			</Conditional>
 			<div className='final-price'>
 				<Conditional if={!listingPrice}>
-					<h6>{strings.SOLD_OUT}</h6>
+					<div className='sold-out'>{strings.SOLD_OUT}</div>
 				</Conditional>
-				<h6>{getLocalisedPrice(finalPrice, currency, lang)}</h6>
-
+				<div className='price-value'>
+					{getLocalisedPrice(finalPrice, currency, lang)}
+				</div>
 				<Conditional if={savingsString}>
 					<SavingTag $isUnavailable={isUnavailable}>
 						<Tag
 							color={
 								isUnavailable ? colors.GREY_DS.G4a : '#088943'
 							}
-							height={'23.5px'}
+							height={'20px'}
 						/>
 						<p>{savingsString}</p>
 					</SavingTag>
