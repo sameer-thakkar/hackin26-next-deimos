@@ -93,7 +93,7 @@ class DownloadSection extends React.Component {
 	getMiddleContent = () => (
 		<div>
 			<div className='download-app-title'>
-				<LH2>{strings.DOWNLOAD_APPS.TITLE}!</LH2>
+				<LH2>{strings.DOWNLOAD_APPS.TITLE}</LH2>
 			</div>
 			<div className='download-app-subtitle'>
 				<LSpan>{strings.DOWNLOAD_APPS.SUB_HEADING}</LSpan>
