@@ -370,7 +370,7 @@ const BookingFlowRouteScreen = ({
 		if (
 			product &&
 			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-				Number(product?.primaryCollection?.id),
+				Number(product?.primarySubCategory?.id),
 			) &&
 			!isGuidedTourExperiment(product) &&
 			hsid &&

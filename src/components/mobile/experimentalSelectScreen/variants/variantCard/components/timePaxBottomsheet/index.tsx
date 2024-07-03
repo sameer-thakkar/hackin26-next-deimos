@@ -244,7 +244,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const closeSheet = useCallback(() => {
 		trackEvent({
 			eventName: 'Select Page Drawer Closed',
-			drawerType:
+			'Drawer Type':
 				bookingStage === BOOKING_STAGES.PAX_SELECTION ? 'Pax' : 'Time',
 		});
 		changeBookingState(null);

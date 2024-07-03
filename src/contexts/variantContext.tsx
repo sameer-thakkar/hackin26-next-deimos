@@ -72,7 +72,7 @@ export const VariantCardProvider: React.FC = ({ children }) => {
 
 	const [showCalendar, setShowCalendar] = useState(false);
 	const [isDefaultTime, setDefaultTime] = useState(false);
-	const [cardsLoading, setCardsLoading] = useState(false);
+	const [cardsLoading, setCardsLoading] = useState(true);
 	const [isInfoOpen, toggleInfo] = useState(false);
 
 	useEffect(() => {

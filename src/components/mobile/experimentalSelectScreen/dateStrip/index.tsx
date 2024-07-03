@@ -46,7 +46,7 @@ export const DateStrip: React.FC = () => {
 		if (platform === DEVICE_TYPE.MOBILE)
 			trackEvent({
 				eventName: 'Select Page Drawer Closed',
-				drawerType: 'Date',
+				'Drawer Type': 'Date',
 			});
 	}, [platform]);
 
@@ -61,22 +61,6 @@ export const DateStrip: React.FC = () => {
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
 	}, [tgid, isMultiVariant]);
-
-	useEffect(() => {
-		if (
-			!booking?.selectedDate &&
-			pricing &&
-			pricing?.sortedInventoryDates?.length
-		) {
-			dispatch(
-				setBookingDate({
-					id: tgid,
-					date: pricing?.sortedInventoryDates[0],
-					defaultSelection: true,
-				}),
-			);
-		}
-	}, [booking?.selectedDate, pricing]);
 
 	return (
 		<>
