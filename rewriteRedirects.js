@@ -225,7 +225,7 @@ const externalRewrites = [
 	},
 	{
 		source: '/careers/',
-		destination: 'https://headout.framer.website/careers-ho',
+		destination: 'https://headout.framer.website/',
 	},
 	{
 		source: '/about-us/',
@@ -233,11 +233,16 @@ const externalRewrites = [
 	},
 	{
 		source: '/newsroom/',
-		destination: 'https://headout.framer.website/newsroom',
+		destination: 'https://headout.framer.website/newsroom/',
 	},
 	{
-		source: '/newsroom/:path*',
-		destination: 'https://headout.framer.website/:path*',
+		source: '/news/:path*',
+		destination: 'https://headout.framer.website/news/:path*',
+	},
+	{
+		source: '/newsroom/headout-has-acquired-yc-backed-dabble-to-bring-ai-to-real-life-experiences/',
+		destination:
+			'https://headout.framer.website/news/headout-has-acquired-yc-backed-dabble-to-bring-ai-to-real-life-experiences',
 	},
 ];
 
