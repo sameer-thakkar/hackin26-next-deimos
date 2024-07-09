@@ -243,7 +243,7 @@ export const LanguageList = ({
 				isAvailable,
 				tour: tourObj,
 			} = filteredTourList[0];
-			if (isAvailable)
+			if (isAvailable || selectByDefault)
 				onTourSelect({
 					tourId,
 					variantId,
@@ -261,7 +261,7 @@ export const LanguageList = ({
 			(tour: any) =>
 				getGuidedTourLanguageCode(tour.tour) === languageSelected,
 		)[0];
-		if (!selectedTour.isAvailable) onTourClick?.(null);
+		if (!selectedTour.isAvailable && !selectByDefault) onTourClick?.(null);
 	}, [selectedDate]);
 
 	useEffect(() => {

@@ -78,7 +78,6 @@ export const LanguageSelectorWrapper = ({
 			id={id}
 			onClosestAvailableClick={onClosestAvailableClick}
 			languageSelected={languageSelected}
-			setSelectedLanguage={setSelectedLanguage}
 			clearBookingObjectOnLangChange
 			showLoading={showLoading}
 			isDropdownOpen={isOpen}
