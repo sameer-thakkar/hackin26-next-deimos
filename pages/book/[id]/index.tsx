@@ -161,7 +161,6 @@ const BookingFlow = (props: any) => {
 		comboSubstep,
 		showRevampExperiment,
 		showLangFiltersExperiment,
-		showHopOnHopOffRevampExperiment,
 	} = props;
 	const dispatch = useDispatch();
 	const {
@@ -303,13 +302,7 @@ const BookingFlow = (props: any) => {
 		<>
 			<HelmetUtilities {...helmetFunctions} />
 			<SmartLook cookies={cookies} />
-			<BookingFlowData
-				{...props}
-				variantId={variantFromUrl}
-				showHopOnHopOffRevampExperiment={
-					showHopOnHopOffRevampExperiment
-				}
-			>
+			<BookingFlowData {...props} variantId={variantFromUrl}>
 				<BookingFlowRoute
 					// @ts-expect-error TS(2322): Type '{ calculatedLocationFromQuery: any; isServer... Remove this comment to see the full error message
 					calculatedLocationFromQuery={calculatedLocationFromQuery}
@@ -320,9 +313,6 @@ const BookingFlow = (props: any) => {
 					comboSubstep={comboSubstep}
 					showRevampExperiment={showRevampExperiment}
 					showLangFiltersExperiment={showLangFiltersExperiment}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
 				/>
 			</BookingFlowData>
 		</>
@@ -605,18 +595,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showRevampExperiment = false;
-	let showHopOnHopOffRevampExperiment = false;
-
-	if (
-		isHopOnHopOffRevampEligible(product) &&
-		(query.hohoExperimentVariant === VARIANTS.TREATMENT ||
-			cookies['hohoExperimentVariant'] === VARIANTS.TREATMENT)
-	) {
-		showHopOnHopOffRevampExperiment = true;
-		if (!cookies['hohoExperimentVariant']) {
-			cookie.set(ctx, 'hohoExperimentVariant', VARIANTS.TREATMENT);
-		}
-	}
 
 	if (
 		product &&
@@ -627,8 +605,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isMobile &&
 		id &&
 		!isGuidedTourExperiment(product) &&
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-		!showHopOnHopOffRevampExperiment
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
 	) {
 		if (query?.experimentVariant) {
 			if (query?.experimentVariant === VARIANTS.TREATMENT) {
@@ -657,7 +634,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const experimentVariants = {
 		showRevampExperiment,
 		showLangFiltersExperiment: true,
-		showHopOnHopOffRevampExperiment,
 	};
 
 	const { livePricingSupported } = product || {};
