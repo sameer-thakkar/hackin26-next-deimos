@@ -426,14 +426,6 @@ class BookingFlowData extends Component<
 				(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
 					stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT));
 
-		const isHOHOPaxSelection =
-			isHOHOFullScreenPAXEnabled(location) &&
-			(this.props.calculatedLocationFromQuery?.calculatedHref?.includes(
-				'pax',
-			) ||
-				location.query?.slug?.includes('pax'));
-		const isHopOnHopOff = isHopOnHopOffRevampEligible(product);
-
 		const shouldHideHeader = [
 			...POST_CHECKOUT_STAGES,
 			...BOOKING_FLOW_CHECKOUT_STAGES,
@@ -443,9 +435,7 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			isHOHOPaxSelection ||
-			booking?.isExperimentalFlow ||
-			isHopOnHopOff
+			booking?.isExperimentalFlow
 		) {
 			return null;
 		}
