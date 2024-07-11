@@ -63,12 +63,13 @@ const HorizontalCityCardList = ({
 					prefetch={false}
 					href={`${paramLang ? '/[lang]' : ''}/cities`}
 					as={`${paramLang ? `/${paramLang}` : ''}/cities`}
+					className='view-all-link'
+					legacyBehavior
 				>
-					<a className='view-all-link'>
+					<a>
 						<LSpan className={'view-all-text'}>
 							{strings.CMN_SEE_ALL}
 						</LSpan>
-
 						<Conditional if={showChevron}>
 							<ChevronRight />
 						</Conditional>

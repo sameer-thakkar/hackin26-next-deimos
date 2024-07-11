@@ -55,14 +55,16 @@ const RegularButtons = styled.div`
 `;
 
 // @ts-expect-error TS(2322): Type '({ type, url, tweet, facebookHashtag, facebo... Remove this comment to see the full error message
-const ShareButtons: React.FC<{
-	type: 'side' | 'regular';
-	url: string;
-	tweet: string;
-	facebookQuote: string;
-	facebookHashtag: string;
-	bottom?: number;
-}> = ({ type, url, tweet, facebookHashtag, facebookQuote, bottom = 30 }) => {
+const ShareButtons: React.FC<
+	React.PropsWithChildren<{
+		type: 'side' | 'regular';
+		url: string;
+		tweet: string;
+		facebookQuote: string;
+		facebookHashtag: string;
+		bottom?: number;
+	}>
+> = ({ type, url, tweet, facebookHashtag, facebookQuote, bottom = 30 }) => {
 	const Buttons = (
 		<>
 			<TwitterShareButton title={tweet} url={url}>

@@ -18,13 +18,15 @@ import {
 	Wrapper,
 } from './elements';
 
-const ShareBar: React.FC<{
-	shareUrl: string;
-	embedCode: string;
-	tweet: string;
-	facebookQuote: string;
-	facebookHashtag: string;
-}> = ({ shareUrl, embedCode, tweet, facebookHashtag, facebookQuote }) => {
+const ShareBar: React.FC<
+	React.PropsWithChildren<{
+		shareUrl: string;
+		embedCode: string;
+		tweet: string;
+		facebookQuote: string;
+		facebookHashtag: string;
+	}>
+> = ({ shareUrl, embedCode, tweet, facebookHashtag, facebookQuote }) => {
 	const [copyStatus, setCopyStatus] = React.useState(false);
 	const [showEmbed, setShowEmbed] = React.useState(false);
 	const [showShare, setShowShare] = React.useState(false);

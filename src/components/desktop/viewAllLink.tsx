@@ -29,12 +29,15 @@ type Props = OwnProps & typeof ViewAllLink.defaultProps;
 
 // @ts-expect-error TS(7022): 'ViewAllLink' implicitly has type 'any' because it... Remove this comment to see the full error message
 const ViewAllLink = ({ to, target, text }: Props) => (
-	<Link prefetch={false} href={to}>
-		<a rel='noopener noreferrer' target={target ?? to}>
-			<ViewAllText className='view-all-link-text'>
-				{text || strings.CMN_SEE_ALL}
-			</ViewAllText>
-		</a>
+	<Link
+		prefetch={false}
+		href={to}
+		rel='noopener noreferrer'
+		target={target ?? to}
+	>
+		<ViewAllText className='view-all-link-text'>
+			{text || strings.CMN_SEE_ALL}
+		</ViewAllText>
 	</Link>
 );
 

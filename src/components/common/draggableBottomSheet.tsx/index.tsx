@@ -50,7 +50,7 @@ const BottomSheet = ({
 	}, [onCloseCompletion]);
 
 	const handleDragStart = useCallback(
-		e => {
+		(e: any) => {
 			if (!dragEnabled) return; // Prevent dragging if not enabled
 			setIsDragging(true);
 			lastTouchY.current = e.clientY || e.touches[0].clientY;
@@ -59,7 +59,7 @@ const BottomSheet = ({
 	);
 
 	const handleDragMove = useCallback(
-		e => {
+		(e: any) => {
 			if (!isDragging) return;
 			const currentY = e.clientY || e.touches[0].clientY;
 			setTranslateY(prevY =>

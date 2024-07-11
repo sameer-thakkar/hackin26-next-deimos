@@ -615,7 +615,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 					}
 				/>
 				<div className='profile-price'>
-					<p className='list-price'>
+					<div className='list-price'>
 						<Text
 							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 							className='block'
@@ -624,9 +624,9 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 							{formatPrice(showListingPrice, currency)}{' '}
 							{isOverlay ? strings.EACH : ''}
 						</Text>
-					</p>
+					</div>
 					<Conditional if={showListingPrice < showRetailPrice}>
-						<p className='retail-price'>
+						<div className='retail-price'>
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 								className='block'
@@ -635,7 +635,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 								{formatPrice(showRetailPrice, currency)}{' '}
 								{isOverlay ? strings.EACH : ''}
 							</Text>
-						</p>
+						</div>
 					</Conditional>
 				</div>
 				<Conditional

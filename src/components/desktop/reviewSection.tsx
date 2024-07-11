@@ -521,17 +521,14 @@ const ReviewSection = ({
 						href={`${
 							params.lang ? `/[lang]` : ''
 						}/reviews/[id][...slug]`}
+						target='_blank'
+						rel='nofollow noreferrer noopener'
+						aria-label={strings.RP_SHOW_ALL_REVIEWS}
 					>
-						<a
-							target='_blank'
-							rel='nofollow noreferrer noopener'
-							aria-label={strings.RP_SHOW_ALL_REVIEWS}
-						>
-							{/* prevent accordion collapse on click */}
-							<ShowMoreButton onClick={handleShowAllClick}>
-								<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
-							</ShowMoreButton>
-						</a>
+						{/* prevent accordion collapse on click */}
+						<ShowMoreButton onClick={handleShowAllClick}>
+							<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
+						</ShowMoreButton>
 					</Link>
 				</Conditional>
 			) : (

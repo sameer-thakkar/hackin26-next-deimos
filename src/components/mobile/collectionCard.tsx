@@ -118,6 +118,9 @@ const CollectionCard = ({
 		heroMedia,
 		name,
 	} = collectionCardInfo;
+
+	if (!urlSlugs) return null;
+
 	const isGlobalCity =
 		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
 	const cityCodeParam =
@@ -153,7 +156,7 @@ const CollectionCard = ({
 	};
 
 	return (
-		<Link href={collectionUrlAsPath} key={id} passHref>
+		<Link href={collectionUrlAsPath} key={id} passHref legacyBehavior>
 			<CollectionContainerWrapper
 				className={'collection-card'}
 				as={'a'}

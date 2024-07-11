@@ -229,6 +229,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 				/* webpackChunkName: 'MobileBookingCalendar' */ '../moreDatesPopup'
 			).then(component => {
 				setIsCalendarOpen(true);
+				// @ts-expect-error
 				setCalendarComp(component.default);
 				setShowLoader(false);
 			});

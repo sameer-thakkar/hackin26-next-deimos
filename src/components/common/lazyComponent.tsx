@@ -38,6 +38,7 @@ const LazyComponent = ({
 	const lazyElementRef = useRef<HTMLDivElement>(null);
 	const isIntersecting = useOnScreen({
 		ref: lazyElementRef,
+		disconnectAfterOneIntersection: true,
 	});
 	const { isBot, overrideLazyLoad } = useSelector(state => {
 		return {

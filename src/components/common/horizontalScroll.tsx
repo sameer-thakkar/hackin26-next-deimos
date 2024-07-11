@@ -9,6 +9,7 @@ type OwnProps = {
 	itemsInView?: number;
 	arrowProps?: any;
 	initialIndex?: number;
+	children: React.ReactNode;
 };
 
 type State = any;

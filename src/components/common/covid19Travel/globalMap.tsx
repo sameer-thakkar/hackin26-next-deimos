@@ -478,7 +478,7 @@ class GlobalMap extends Component<any, any> {
 			<StyledContainer>
 				<div className='map-container'>
 					<div
-						ref={el => (this.mapContainer = el)}
+						ref={el => (this.mapContainer = el) as any}
 						className='mapContainer'
 					/>
 

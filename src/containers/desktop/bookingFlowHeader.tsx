@@ -200,6 +200,7 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 							href={'/help/'}
 							passHref
 							target='_blank'
+							legacyBehavior
 						>
 							<a
 								onClick={() =>

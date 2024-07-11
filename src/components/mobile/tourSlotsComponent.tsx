@@ -190,7 +190,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				className={`tour-slots-wrapper ${
 					isAvailable && isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}
-				ref={node => ((this as any).wrapper = node)}
+				ref={node => ((this as any).wrapper = node) as any}
 				onClick={isAvailable ? this.onTourClick : undefined}
 			>
 				<TourDescriptionWrapper className='tour-description-wrapper'>

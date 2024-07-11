@@ -20,7 +20,9 @@ import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 let isAutoScrolled = false;
 
-const SectionsTabCarousel: React.FC<SectionTabsCarouselProps> = ({
+const SectionsTabCarousel: React.FC<
+	React.PropsWithChildren<SectionTabsCarouselProps>
+> = ({
 	sectionTabInfos,
 	topOffset = 0,
 	onOverrideLazyload,

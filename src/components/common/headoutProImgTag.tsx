@@ -24,9 +24,9 @@ interface IHeadoutProImageTag {
 	isMobileProfilePage?: boolean;
 }
 
-export const HeadoutProImageTag: React.FC<IHeadoutProImageTag> = ({
-	isMobileProfilePage = false,
-}) => {
+export const HeadoutProImageTag: React.FC<
+	React.PropsWithChildren<IHeadoutProImageTag>
+> = ({ isMobileProfilePage = false }) => {
 	const bgHeight = 25;
 	const bgWidth = isMobileProfilePage ? 65 : 50;
 

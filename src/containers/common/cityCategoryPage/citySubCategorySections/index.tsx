@@ -213,7 +213,7 @@ const SubCategorySection = ({
 				<LH2 className='heading-text'>{name}</LH2>
 				<Conditional if={!isFetching}>
 					<div className='section-action-container'>
-						<Link href={href} passHref>
+						<Link href={href} passHref legacyBehavior>
 							<StyledSubCategorySectionSeeAllButton
 								$isSafari={isSafari}
 								onClick={handleSeeAllClick}

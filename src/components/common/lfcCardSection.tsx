@@ -88,7 +88,10 @@ type CardSectionProps = {
 	lang?: string;
 };
 
-const LfcCardSection: React.FC<CardSectionProps> = ({ id, lang }) => {
+const LfcCardSection: React.FC<React.PropsWithChildren<CardSectionProps>> = ({
+	id,
+	lang,
+}) => {
 	const isSaudiGP = checkIfSaudiGrandPrixProduct(id);
 	const bahrainGPTitle =
 		lang === 'ar'

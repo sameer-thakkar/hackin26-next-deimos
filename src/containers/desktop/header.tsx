@@ -804,14 +804,13 @@ class HeaderElements extends React.Component<
 						as={collectionUrlAsPath}
 						passHref
 						key={id}
+						className={'header-element-wrapper'}
 					>
-						<a className={'header-element-wrapper'}>
-							<div className='header-element'>
-								<StyledSpan className={'header-element-text'}>
-									{displayName}
-								</StyledSpan>
-							</div>
-						</a>
+						<div className='header-element'>
+							<StyledSpan className={'header-element-text'}>
+								{displayName}
+							</StyledSpan>
+						</div>
 					</Link>
 				);
 			})
@@ -852,7 +851,7 @@ class HeaderElements extends React.Component<
 	};
 
 	getAllCategoriesTab = () => {
-		const { currentCityCode, host, currentPage, paramLang } = this.props;
+		const { currentCityCode, currentPage, paramLang } = this.props;
 		const { selectedCategoryId, isHeaderCollectionsScrolled } = this.state;
 
 		const changeCategory = (category: any) => {
@@ -873,8 +872,6 @@ class HeaderElements extends React.Component<
 		return (
 			<HoverLink
 				href={this.getCollectionsClickHref()}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				to={this.getCollectionsClickUrl()}
 				className={classNames(
 					`header-element-wrapper headout-picks-popup-div browse-by-categories-popup`,
 					currentPage === PAGE_TYPE.COLLECTION && 'selected',
@@ -1148,35 +1145,32 @@ class HeaderElements extends React.Component<
 												: ''
 										}/help/`}
 										passHref
+										onClick={() =>
+											trackEvent({
+												eventName:
+													'Help Navbar Button Clicked',
+											})
+										}
 									>
-										<a
-											onClick={() =>
-												trackEvent({
-													eventName:
-														'Help Navbar Button Clicked',
-												})
+										<HeaderElementSection
+											// @ts-expect-error TS(2769): No overload matches this call.
+											$whiteText={
+												isTransparentHeader ||
+												isDarkPurpleBg
 											}
 										>
-											<HeaderElementSection
-												// @ts-expect-error TS(2769): No overload matches this call.
-												$whiteText={
-													isTransparentHeader ||
-													isDarkPurpleBg
+											<HelpIcon
+												stroke={
+													(isTransparentHeader ||
+														isDarkPurpleBg) &&
+													'#fff'
 												}
-											>
-												<HelpIcon
-													stroke={
-														(isTransparentHeader ||
-															isDarkPurpleBg) &&
-														'#fff'
-													}
-													className='helpIcon'
-												/>
-												<span className='elementText'>
-													{strings.CMN_CONTACT.help}
-												</span>
-											</HeaderElementSection>
-										</a>
+												className='helpIcon'
+											/>
+											<span className='elementText'>
+												{strings.CMN_CONTACT.help}
+											</span>
+										</HeaderElementSection>
 									</Link>
 								)}
 								<Conditional if={!this.hideSignUpBox()}>

@@ -63,7 +63,9 @@ type ProductContextType = {
 
 const VariantCardContext = createContext({} as ProductContextType);
 
-export const VariantCardProvider: React.FC = ({ children }) => {
+export const VariantCardProvider: React.FC<
+	React.PropsWithChildren<unknown>
+> = ({ children }) => {
 	const router = useRouter();
 
 	const {

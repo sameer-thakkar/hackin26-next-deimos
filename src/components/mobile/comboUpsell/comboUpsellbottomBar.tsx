@@ -36,7 +36,7 @@ interface IUpsellBottomBar {
 	shouldShowBreakupDrawer?: boolean;
 }
 
-const UpsellBottomBar: React.FC<IUpsellBottomBar> = ({
+const UpsellBottomBar: React.FC<React.PropsWithChildren<IUpsellBottomBar>> = ({
 	bottomBarAction,
 	bottomBarText,
 	isSelectionComplete = false,

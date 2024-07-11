@@ -86,6 +86,7 @@ export const CityVerticalCard = ({
 			as={getCityUrl({ city: cityDetails, paramLang })}
 			href={getCityPageHref({ city: cityDetails, paramLang })}
 			passHref
+			legacyBehavior
 		>
 			<CityCardLink
 				imageSize={imageSize}

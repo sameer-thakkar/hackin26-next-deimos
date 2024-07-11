@@ -1,4 +1,4 @@
-import { createRef, LegacyRef, MutableRefObject } from 'react';
+import { createRef, MutableRefObject, Ref } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -187,7 +187,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		livePriceCheckInProgress: false,
 	};
 
-	bookingContainerRef: LegacyRef<HTMLDivElement> = createRef();
+	bookingContainerRef: Ref<HTMLDivElement> = createRef();
 
 	componentDidMount() {
 		super.componentDidMount();

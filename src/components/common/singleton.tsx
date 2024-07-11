@@ -2,6 +2,7 @@ import React from 'react';
 
 type Props = {
 	className?: string;
+	children: React.ReactNode;
 };
 
 class Singleton extends React.Component<Props> {

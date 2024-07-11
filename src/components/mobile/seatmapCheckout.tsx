@@ -1,4 +1,4 @@
-import { createRef, LegacyRef, MutableRefObject } from 'react';
+import { createRef, MutableRefObject, Ref } from 'react';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
@@ -103,7 +103,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		userSubscribed: true,
 	};
 
-	bookingContainerRef: LegacyRef<HTMLDivElement> = createRef();
+	bookingContainerRef: Ref<HTMLDivElement> = createRef();
 
 	componentDidMount() {
 		super.componentDidMount();

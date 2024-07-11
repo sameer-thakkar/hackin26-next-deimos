@@ -101,11 +101,13 @@ const HeaderDropdownLinks = styled.div<{ show: boolean }>`
 	}
 `;
 
-export const HeaderLink: React.FC<{
-	href: string;
-	text: string;
-	target?: string;
-}> = ({ href, text, target = '_blank' }) => {
+export const HeaderLink: React.FC<
+	React.PropsWithChildren<{
+		href: string;
+		text: string;
+		target?: string;
+	}>
+> = ({ href, text, target = '_blank' }) => {
 	if (href[0] === '#') {
 		return <JumpLink to={href.slice(1, href.length)}>{text}</JumpLink>;
 	} else {
@@ -117,15 +119,17 @@ export const HeaderLink: React.FC<{
 	}
 };
 
-export const HeaderDropdown: React.FC<{
-	name: string;
-	links: {
-		href: string;
-		text: string;
-		target?: string;
-	}[];
-	isMobile: boolean;
-}> = ({ name, links, isMobile }) => {
+export const HeaderDropdown: React.FC<
+	React.PropsWithChildren<{
+		name: string;
+		links: {
+			href: string;
+			text: string;
+			target?: string;
+		}[];
+		isMobile: boolean;
+	}>
+> = ({ name, links, isMobile }) => {
 	const [headerDropdown, setHeaderDropdown] = React.useState(false);
 	const headerDropdownRef = useRef(null);
 	const headerDropdownLinksRef = useRef(null);
@@ -185,11 +189,9 @@ export const HeaderDropdown: React.FC<{
 	);
 };
 
-const Header: React.FC<{ isMobile: boolean; isSticky?: boolean }> = ({
-	children,
-	isMobile,
-	isSticky = false,
-}) => {
+const Header: React.FC<
+	React.PropsWithChildren<{ isMobile: boolean; isSticky?: boolean }>
+> = ({ children, isMobile, isSticky = false }) => {
 	const [showMobileMenu, setShowMobileMenu] = React.useState(false);
 	const hamburgerRef = useRef(null);
 	useCaptureClickOutside(

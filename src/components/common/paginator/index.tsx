@@ -73,9 +73,7 @@ function Paginator({
 							baseHref + (currentPage - 1 !== 1 ? '[page]/' : '')
 						}
 					>
-						<a>
-							<ChevronLeftSvg />
-						</a>
+						<ChevronLeftSvg />
 					</Link>
 				) : (
 					<button
@@ -113,9 +111,7 @@ function Paginator({
 			<li className={'next-arrow ' + (disableNext ? 'disable' : '')}>
 				{basePath && currentPage !== totalPages ? (
 					<Link href={basePath + `p-${currentPage + 1}`}>
-						<a>
-							<ChevronRightSvg />
-						</a>
+						<ChevronRightSvg />
 					</Link>
 				) : (
 					<button

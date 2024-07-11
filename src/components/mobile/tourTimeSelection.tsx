@@ -229,7 +229,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 						<IconTextWrapper $threeColumn>
 							<CalendarIcon />
 							<LSpan>{getSelectedDateTime()}</LSpan>
-							<Link href={dateEditURL} passHref>
+							<Link href={dateEditURL} passHref legacyBehavior>
 								<EditLink
 									onClick={() => {
 										onDateChange(null);

@@ -145,7 +145,7 @@ export default class TourSlotsComponent extends React.Component<Props> {
 
 		return (
 			<div
-				ref={node => ((this as any).wrapper = node)}
+				ref={node => ((this as any).wrapper = node) as any}
 				className={`tour-slots-wrapper ${
 					isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}
@@ -155,7 +155,7 @@ export default class TourSlotsComponent extends React.Component<Props> {
 			>
 				<div
 					className='tour-layer'
-					ref={node => ((this as any).tourLayer = node)}
+					ref={node => ((this as any).tourLayer = node) as any}
 				>
 					<div className='tour-layer-inner'>
 						{showTour ? (

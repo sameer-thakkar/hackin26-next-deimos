@@ -44,7 +44,7 @@ interface ICardBottomDrawer {
 	upsellProductTourId: number;
 }
 
-const CardBottomDrawer: FC<ICardBottomDrawer> = ({
+const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 	comboTourGroupId,
 	defaultSelectedDate,
 	hasFlexiStartTime,

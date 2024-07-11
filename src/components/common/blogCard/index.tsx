@@ -111,7 +111,7 @@ const BlogCard = ({ post, rank, variant }: TBlogCardPropTypes): JSX.Element => {
 					alt={extractedTitle || ''}
 				/>
 			</BlogImage>
-			<Link href={url}>
+			<Link href={url} legacyBehavior>
 				<BlogContentWrapper target='_blank'>
 					<BlogName
 						variant={variant}

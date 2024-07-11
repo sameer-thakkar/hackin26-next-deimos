@@ -108,9 +108,9 @@ const Banner = ({
 	});
 
 	return (
+		// @ts-expect-error TS(2769): No overload matches this call.
 		<SliderImageWrapper
 			style={style}
-			// @ts-expect-error TS(2769): No overload matches this call.
 			as={imageRedirectUrl ? 'a' : 'div'}
 			href={
 				imageRedirectUrl ? sanitiseURLProtocol(imageRedirectUrl) : null

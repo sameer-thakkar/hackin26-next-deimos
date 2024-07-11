@@ -104,12 +104,17 @@ class ProductPageCardGrid extends React.PureComponent<Props> {
 			productCardComps = [0, 1].map(i => <DummyProductCard key={i} />);
 		}
 		const viewAllLink = showMoreLink ? (
-			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
-				<a className='show-more'>
+			<Link
+				prefetch={false}
+				as={showMoreLink}
+				// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+				href={showMoreLinkHref}
+				className='show-more'
+			>
+				<>
 					<LSpan>{showMoreText}</LSpan>
 					<ChevronRightSvg />
-				</a>
+				</>
 			</Link>
 		) : (
 			''

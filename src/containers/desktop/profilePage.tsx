@@ -308,13 +308,10 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 							}/tours/${getWebPathString(
 								this.props.currentCityCode || CITIES.NEW_YORK,
 							)}?sort-type=${SORT_TYPE.RECOMMENDED}`}
+							className='view-all-link'
+							rel='noopener noreferrer'
 						>
-							<a
-								className='view-all-link'
-								rel='noopener noreferrer'
-							>
-								<LSpan>{strings.CMN_SEE_ALL}</LSpan>
-							</a>
+							<LSpan>{strings.CMN_SEE_ALL}</LSpan>
 						</Link>
 					</div>
 				</div>

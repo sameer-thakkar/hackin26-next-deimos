@@ -13,9 +13,7 @@ class MoreLinks extends React.Component {
 					target='_blank'
 					rel='noreferrer noopener'
 				>
-					<a className='block'>
-						<span>{item.displayName}</span>
-					</a>
+					<span>{item.displayName}</span>
 				</Link>
 			</div>
 		));

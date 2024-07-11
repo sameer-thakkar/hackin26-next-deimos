@@ -38,7 +38,7 @@ const CategorySubCategoryIcon = ({
 				alt={name}
 				width={20}
 				height={20}
-				onLoadingComplete={handleImageLoaded}
+				onLoad={handleImageLoaded}
 				placeholder={'empty'} // image is small, so no need for blur
 			/>
 		</CategorySubCategoryIconContainer>

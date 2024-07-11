@@ -29,7 +29,9 @@ interface ExternalIframeWrapperProps {
 	setIframeLoaded: any;
 }
 
-export const ExternalIframeWrapper: FC<ExternalIframeWrapperProps> = ({
+export const ExternalIframeWrapper: FC<
+	React.PropsWithChildren<ExternalIframeWrapperProps>
+> = ({
 	id,
 	isMobile,
 	onEditClick,

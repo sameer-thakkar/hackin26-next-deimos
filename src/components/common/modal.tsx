@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -95,6 +95,7 @@ type OwnProps = {
 	open?: boolean;
 	showCloseButton?: boolean;
 	onRequestClose?: (...args: any[]) => any;
+	children?: ReactNode;
 };
 
 /**

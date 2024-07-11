@@ -253,7 +253,7 @@ const ExpandableSliderCard = ({
 		</StyledSliderCard>
 	);
 	return urlSlug ? (
-		<Link href={urlSlug ?? ''} passHref>
+		<Link href={urlSlug ?? ''} passHref legacyBehavior>
 			{cardComponent}
 		</Link>
 	) : (

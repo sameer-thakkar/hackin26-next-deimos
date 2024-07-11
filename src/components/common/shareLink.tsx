@@ -62,7 +62,7 @@ class ShareLink extends React.Component<Props, State> {
 					<div className='link-text-wrapper'>
 						<div
 							className='link-text'
-							ref={node => ((this as any).linkBox = node)}
+							ref={node => ((this as any).linkBox = node) as any}
 							onClick={this.onShareTextClick}
 						>
 							{this.getSharableUrl()}

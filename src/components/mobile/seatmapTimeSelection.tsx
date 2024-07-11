@@ -456,6 +456,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						scrolling='no'
 						key={`${date}-${filteredTime}-${this.refreshTime}`}
 						src={seatmapEmbeddedUrl}
+						// @ts-expect-error
 						ref={node => (this.seatmapIframe = node)}
 						onLoad={() => {
 							this.onIframeLoaded(this.deviceType);

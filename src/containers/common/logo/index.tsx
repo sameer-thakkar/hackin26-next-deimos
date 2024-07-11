@@ -26,7 +26,9 @@ const LOGO_DIMENSIONS = {
 	},
 };
 
-const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
+const LogoSection: React.FC<
+	React.PropsWithChildren<ILogoSection & IMapStateToProps>
+> = ({
 	logo,
 	host,
 	clickUrl,

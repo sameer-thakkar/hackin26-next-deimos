@@ -29,7 +29,7 @@ const NonDiscoverableCityItem = ({ city }: TNonDiscoverableCityItemProps) => {
 	const url = getCityUrl({ city, lang });
 
 	return (
-		<Link href={url} passHref>
+		<Link href={url} passHref legacyBehavior>
 			<StyledNonDiscoverableCityItem>
 				<LH3 className='heading-text'>
 					{strings.formatString(

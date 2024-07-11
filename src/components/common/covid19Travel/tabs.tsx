@@ -50,11 +50,16 @@ const Tab = styled.div<{ active: boolean }>`
 	}
 `;
 
-export const TabPane: React.FC<{ name: string }> = ({ children }) => {
+export const TabPane: React.FC<React.PropsWithChildren<{ name: string }>> = ({
+	children,
+}) => {
 	return <>{children}</>;
 };
 
-class Tabs extends React.Component<{}, { activeTab: number }> {
+class Tabs extends React.Component<
+	{ children: React.ReactNode },
+	{ activeTab: number }
+> {
 	state = {
 		activeTab: 0,
 	};

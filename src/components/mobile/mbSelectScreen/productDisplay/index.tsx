@@ -65,7 +65,7 @@ export const ProductDisplay = forwardRef<HTMLDivElement, ProductDisplayProps>(
 		const [activeSlide, setActiveSlide] = useState(0);
 
 		const onSlideChanged = useCallback(
-			e => {
+			(e: any) => {
 				setActiveSlide(e.index);
 				applyPrimaryColorFromImage(
 					carouselImages[e.index].url,

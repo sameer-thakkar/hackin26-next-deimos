@@ -24,8 +24,6 @@ const MultiSelectionDropDown = dynamic(
 		),
 );
 
-const isDesktop = PlatformUtils.isDesktop();
-
 const MultiSelectionFilter = ({
 	options,
 	selectedOptions,
@@ -36,6 +34,7 @@ const MultiSelectionFilter = ({
 	useUrlUpdates,
 	urlConfigKey,
 }: TMultiSelectionFilterProps) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const getOptionsByPosition = (position: TMultiSelectionFilterPosition) => {
 		return options.filter(option => option.positions.includes(position));
 	};

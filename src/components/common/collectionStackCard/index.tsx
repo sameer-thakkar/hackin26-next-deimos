@@ -89,7 +89,7 @@ const CollectionStackCard = ({
 	};
 
 	return (
-		<Link href={urlSlug} passHref>
+		<Link href={urlSlug} passHref legacyBehavior>
 			<StyledCollectionStackCard
 				ref={cardRef}
 				as={'a'}

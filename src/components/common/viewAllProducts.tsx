@@ -41,19 +41,23 @@ class ViewAllProducts extends React.Component<Props> {
 		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		if (remainingCardCount <= 0) return null;
 		return (
-			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-			<Link passHref={true} prefetch={false} href={href} as={viewAllLink}>
-				<a className='block'>
-					<ViewMore>
-						<div className='view-all-button'>
-							{buttonText ||
-								strings.formatString(
-									strings.PLUS_MORE,
-									remainingCardCount,
-								)}
-						</div>
-					</ViewMore>
-				</a>
+			<Link
+				// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+				href={href}
+				passHref={true}
+				prefetch={false}
+				as={viewAllLink}
+				className='block'
+			>
+				<ViewMore>
+					<div className='view-all-button'>
+						{buttonText ||
+							strings.formatString(
+								strings.PLUS_MORE,
+								remainingCardCount,
+							)}
+					</div>
+				</ViewMore>
 			</Link>
 		);
 	}

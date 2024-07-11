@@ -177,10 +177,8 @@ const BlogGuideCard = ({
 						))}
 					</ul>
 				</Conditional>
-				<Link href={url}>
-					<a className='get-inspired-cta' target='_blank'>
-						<LP className='cta-text'>{strings.GET_INSPIRED}</LP>
-					</a>
+				<Link href={url} className='get-inspired-cta' target='_blank'>
+					<LP className='cta-text'>{strings.GET_INSPIRED}</LP>
 				</Link>
 			</BlogGuideCardContent>
 			<BlogBgMapImageContainer>

@@ -90,10 +90,8 @@ const ProductsNotFoundElements = ({
 			<p>
 				<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withoutFilter}</LSpan>
 				&nbsp;
-				<Link href={cityPageUrl}>
-					<a className=''>
-						<LSpan>{strings.CMN_GO_HOME}</LSpan>
-					</a>
+				<Link href={cityPageUrl} className=''>
+					<LSpan>&nbsp;{strings.CMN_GO_HOME}</LSpan>
 				</Link>
 				.
 			</p>

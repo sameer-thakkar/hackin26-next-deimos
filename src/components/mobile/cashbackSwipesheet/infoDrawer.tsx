@@ -55,7 +55,7 @@ type InfoDrawerProps = {
 	cashback: string;
 };
 
-const InfoDrawer: React.FC<InfoDrawerProps> = ({
+const InfoDrawer: React.FC<React.PropsWithChildren<InfoDrawerProps>> = ({
 	isVisible,
 	setIsVisible,
 	cashback,

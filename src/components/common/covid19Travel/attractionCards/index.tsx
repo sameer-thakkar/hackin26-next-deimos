@@ -18,7 +18,9 @@ import {
 
 const ActiveCardContext = React.createContext(null);
 
-const CardRow: React.FC<{ data: any[] }> = ({ data }) => {
+const CardRow: React.FC<React.PropsWithChildren<{ data: any[] }>> = ({
+	data,
+}) => {
 	// @ts-expect-error TS(2339): Property 'activeCard' does not exist on type 'null... Remove this comment to see the full error message
 	const { activeCard, setActiveCard } = React.useContext(ActiveCardContext);
 	return (

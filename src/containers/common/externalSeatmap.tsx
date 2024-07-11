@@ -45,12 +45,9 @@ type ExternalSeatmapProps = {
 	isMobile?: boolean;
 };
 
-const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
-	isMobile,
-	id,
-	showCalendar,
-	hideCalendar,
-}) => {
+const BookingFlowCalendar: React.FC<
+	React.PropsWithChildren<BookingFlowCalendarProps>
+> = ({ isMobile, id, showCalendar, hideCalendar }) => {
 	const dispatch = useDispatch();
 
 	const { selectedDate, selectedTime } = useSelector(state =>
@@ -181,9 +178,9 @@ const BookingFlowCalendar: React.FC<BookingFlowCalendarProps> = ({
 	);
 };
 
-const ExternalSeatmap: React.FC<ExternalSeatmapProps> = ({
-	isMobile = false,
-}) => {
+const ExternalSeatmap: React.FC<
+	React.PropsWithChildren<ExternalSeatmapProps>
+> = ({ isMobile = false }) => {
 	const {
 		showCalendar,
 		hideCalendar,

@@ -43,7 +43,9 @@ const CitySitemapNonDiscoverableSection = dynamic(
 		),
 );
 
-const CitiesSitemap: React.FC<TCitiesSitemapPageProps> = ({
+const CitiesSitemap: React.FC<
+	React.PropsWithChildren<TCitiesSitemapPageProps>
+> = ({
 	lang,
 	helmetFunctions,
 	citiesMap,

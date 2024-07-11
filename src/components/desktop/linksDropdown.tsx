@@ -47,22 +47,19 @@ class LinksDropdown extends React.PureComponent<Props, State> {
 						category: item,
 						paramLang,
 					})}
+					className={
+						isCurrentlyHovered
+							? 'one-item current-active'
+							: 'one-item'
+					}
+					onMouseEnter={() => this.onMouseEnter(id)}
 				>
-					<a
-						className={
-							isCurrentlyHovered
-								? 'one-item current-active'
-								: 'one-item'
-						}
-						onMouseEnter={() => this.onMouseEnter(id)}
-					>
-						<span className={'header-element-text'}>
-							{truncateWithEllipsis({
-								text: item?.displayName,
-								limit: 25,
-							})}
-						</span>
-					</a>
+					<span className={'header-element-text'}>
+						{truncateWithEllipsis({
+							text: item?.displayName,
+							limit: 25,
+						})}
+					</span>
 				</Link>
 			);
 		});
@@ -79,15 +76,15 @@ class LinksDropdown extends React.PureComponent<Props, State> {
 
 						<Conditional if={to}>
 							<div className='view-all'>
-								{/* @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message */}
-								<Link prefetch={false} href={to}>
-									<a
-										className={'one-item'}
-										onMouseEnter={this.onViewAllMouseEnter}
-										onClick={onClick}
-									>
-										<LSpan>{strings.CMN_SEE_ALL}</LSpan>
-									</a>
+								<Link
+									prefetch={false}
+									/* @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message */
+									href={to}
+									className={'one-item'}
+									onMouseEnter={this.onViewAllMouseEnter}
+									onClick={onClick}
+								>
+									<LSpan>{strings.CMN_SEE_ALL}</LSpan>
 								</Link>
 							</div>
 						</Conditional>

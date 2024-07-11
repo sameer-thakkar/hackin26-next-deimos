@@ -99,13 +99,11 @@ const RevampedProductCardGrid = ({
 		productCardComps = [0, 1].map(i => <DummyProductCard key={i} />);
 	}
 	const viewAllLink = showMoreLink ? (
-		<Link prefetch={false} href={showMoreLink}>
-			<a className='show-more'>
-				<div className={'show-more-container-mobile'}>
-					<LSpan className={'view-all-text'}>{showMoreText}</LSpan>
-					<ChevronRightSvg />
-				</div>
-			</a>
+		<Link prefetch={false} href={showMoreLink} className='show-more'>
+			<div className={'show-more-container-mobile'}>
+				<LSpan className={'view-all-text'}>{showMoreText}</LSpan>
+				<ChevronRightSvg />
+			</div>
 		</Link>
 	) : (
 		''

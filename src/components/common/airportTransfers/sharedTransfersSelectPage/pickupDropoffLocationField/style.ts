@@ -222,7 +222,7 @@ export const StyledLabel = styled.div<{
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 						font-size: 0.9375rem;
 				  `};
-	} ;
+	}
 `;
 
 export const unavailableStyles = css`

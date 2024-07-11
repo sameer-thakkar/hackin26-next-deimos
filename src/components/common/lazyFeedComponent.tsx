@@ -5,6 +5,7 @@ import wrapWithOnVisible from './wrapWithOnVisible';
 
 type OwnProps = {
 	visible?: boolean;
+	children: React.ReactNode;
 };
 
 type Props = OwnProps & typeof LazyFeedComponent.defaultProps;

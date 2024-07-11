@@ -422,10 +422,8 @@ const LivePriceModal = ({
 					<Button onClick={onContinue}>{strings.CONTINUE}</Button>
 					<Conditional if={hasPriceIncreased}>
 						<SecondaryButton onClick={onPickAnotherDate}>
-							<Link href={selectPageUrl}>
-								<a className='block'>
-									{strings.PICK_ANOTHER_DATE}
-								</a>
+							<Link href={selectPageUrl} className='block'>
+								{strings.PICK_ANOTHER_DATE}
 							</Link>
 						</SecondaryButton>
 					</Conditional>

@@ -37,10 +37,14 @@ const LinkWrapper = ({
 			);
 		default:
 			return (
-				<Link prefetch={false} href={href} as={url}>
-					<a className={className} {...linkProps}>
-						{children}
-					</a>
+				<Link
+					prefetch={false}
+					href={href}
+					as={url}
+					className={className}
+					{...linkProps}
+				>
+					{children}
 				</Link>
 			);
 	}

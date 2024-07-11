@@ -121,6 +121,7 @@ type BookingFlowDataProps = {
 		calculatedPagesRoute: string;
 	};
 	showHopOnHopOffRevampExperiment?: boolean;
+	children: React.ReactNode;
 };
 
 type BookingFlowDataState = any;

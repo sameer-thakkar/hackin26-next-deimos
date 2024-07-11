@@ -26,6 +26,7 @@ export const LanguageSelectorWrapper = ({
 	toggleAutoScrollTimeEl,
 }: commonProps) => {
 	const dialogRef = useRef<HTMLDialogElement | null>(null);
+	const dropdownRef = useRef<HTMLDivElement | null>(null);
 	const [isOpen, toggleDropdown] = useState(false);
 
 	const {
@@ -45,6 +46,8 @@ export const LanguageSelectorWrapper = ({
 	}, [tours]);
 
 	const handleOutsideClick = (e: MouseEvent) => {
+		if (dropdownRef.current?.contains(e.target as Node)) return;
+
 		if (!dialogRef.current?.contains(e.target as Node))
 			toggleDropdown(false);
 	};
@@ -106,6 +109,7 @@ export const LanguageSelectorWrapper = ({
 				{strings.SELECT_PREFERRED_LANGUAGE}
 			</div>
 			<DropDown
+				ref={dropdownRef}
 				data-qa-markers='select-page-language-selection-dropdown'
 				onClick={handleDropDownToggle}
 			>

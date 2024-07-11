@@ -16,11 +16,13 @@ const Child = styled.div<{ minWidth: string; marginBottom: number }>`
 	padding-right: 10px;
 `;
 
-const OverflowScroll: React.FC<{
-	children: React.ReactNode[];
-	minWidthChild?: string;
-	marginBottom?: number;
-}> = ({ children, minWidthChild = null, marginBottom = 0 }) => {
+const OverflowScroll: React.FC<
+	React.PropsWithChildren<{
+		children: React.ReactNode[];
+		minWidthChild?: string;
+		marginBottom?: number;
+	}>
+> = ({ children, minWidthChild = null, marginBottom = 0 }) => {
 	return (
 		<Wrapper>
 			{children.map((child, index) => (

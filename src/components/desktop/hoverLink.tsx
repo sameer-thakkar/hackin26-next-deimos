@@ -12,6 +12,7 @@ type Props = {
 	isLink?: boolean;
 	isHeaderDropdown?: boolean;
 	changeCategory?: (...args: any[]) => any;
+	children: React.ReactNode;
 };
 
 type State = any;
@@ -90,7 +91,7 @@ class HoverLink extends React.Component<Props, State> {
 		}
 		return (
 			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-			<Link prefetch={false} href={href} as={to}>
+			<Link prefetch={false} href={href} as={to} legacyBehavior>
 				<StyledLinkTextElement
 					as={'a'}
 					className={className}
@@ -99,16 +100,7 @@ class HoverLink extends React.Component<Props, State> {
 					onMouseLeave={this.hidePopupBox}
 				>
 					<div className='header-element'>
-						<div className='header-element'>
-							<span>{text}</span>
-						</div>
-						<div
-							className={`popup-container ${
-								showPopup ? 'show-popup' : ''
-							}`}
-						>
-							{children}
-						</div>
+						<span>{text}</span>
 					</div>
 				</StyledLinkTextElement>
 			</Link>

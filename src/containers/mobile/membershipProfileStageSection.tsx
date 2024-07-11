@@ -11,7 +11,7 @@ interface IMembershipStageProfileStageSection {
 }
 
 export const MembershipProfileStageSection: React.FC<
-	IMembershipStageProfileStageSection
+	React.PropsWithChildren<IMembershipStageProfileStageSection>
 > = props => {
 	const { membershipDetails } = props;
 	const { stage: membershipStage, benefits: membershipBenefits } =

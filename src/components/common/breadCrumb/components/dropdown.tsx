@@ -37,7 +37,7 @@ const DropDown = ({
 						<StyledBreadCrumbDropdownItem title={linkTitle}>
 							{text}
 						</StyledBreadCrumbDropdownItem>
-						<Link href={linkUrl} passHref>
+						<Link href={linkUrl} passHref legacyBehavior>
 							<StyledBreadCrumbDropdownItem
 								as={'a'}
 								className='block'

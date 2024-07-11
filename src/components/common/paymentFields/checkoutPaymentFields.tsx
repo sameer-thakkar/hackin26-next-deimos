@@ -171,7 +171,7 @@ const CheckoutPaymentFields = ({
 	};
 
 	const trackEncryptedFieldState = (
-		element: typeof CheckoutFieldType[keyof typeof CheckoutFieldType],
+		element: (typeof CheckoutFieldType)[keyof typeof CheckoutFieldType],
 	) =>
 		trackPaymentFieldAdded({
 			fieldName: CHECKOUT_ANALYTICS_FIELD_NAME[element],

@@ -59,10 +59,12 @@ const LastUpated = styled.div`
 	margin-top: 16px;
 `;
 
-const InternationalBannerContent: React.FC<{
-	heading: string;
-	introduction: string;
-}> = ({ heading, introduction }) => {
+const InternationalBannerContent: React.FC<
+	React.PropsWithChildren<{
+		heading: string;
+		introduction: string;
+	}>
+> = ({ heading, introduction }) => {
 	return (
 		<Wrapper>
 			<Heading>{heading}</Heading>

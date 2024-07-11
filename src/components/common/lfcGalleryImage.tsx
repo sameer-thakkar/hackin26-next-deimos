@@ -166,7 +166,7 @@ const getBlurDataUrl = (width: number, height: number) => {
 	)}`;
 };
 
-const LfcGalleryImage: React.FC<IImageProps> = ({
+const LfcGalleryImage: React.FC<React.PropsWithChildren<IImageProps>> = ({
 	url,
 	width,
 	height,

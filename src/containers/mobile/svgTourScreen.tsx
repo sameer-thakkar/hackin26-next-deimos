@@ -81,6 +81,7 @@ type Props = {
 	location?: any;
 	onFetchPricing: (...args: any[]) => any;
 	params: any;
+	children: React.ReactNode;
 };
 
 class SvgTourScreen extends React.Component<Props> {

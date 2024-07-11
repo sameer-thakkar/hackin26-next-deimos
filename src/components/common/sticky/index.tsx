@@ -2,7 +2,10 @@ import React from 'react';
 
 import { CoreStickyWrapper } from './style';
 
-class Sticky extends React.Component<{ buffer: number }> {
+class Sticky extends React.Component<{
+	buffer: number;
+	children: React.ReactNode;
+}> {
 	// @ts-expect-error TS(2564): Property 'scrollY' has no initializer and is not d... Remove this comment to see the full error message
 	private scrollY: number;
 

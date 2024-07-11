@@ -18,7 +18,9 @@ interface ISwiperWrapper extends SwiperProps {
 	previousButton?: HTMLElement | React.ReactNode | JSX.Element;
 }
 
-const SwiperWrapper: React.FC<ISwiperWrapper> = props => {
+const SwiperWrapper: React.FC<
+	React.PropsWithChildren<ISwiperWrapper>
+> = props => {
 	const showPagination = props.pagination,
 		showNavigation = props.navigation,
 		enableAutoplay = props.autoplay,

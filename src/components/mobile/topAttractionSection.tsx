@@ -151,18 +151,15 @@ const TopAttractionSection = ({
 											  })
 									}
 									passHref
+									className='view-all-link'
+									rel='noopener noreferrer'
 								>
-									<a
-										className='view-all-link'
-										rel='noopener noreferrer'
-									>
-										<div className='view-all-link-container'>
-											<LSpan className='view-all-link-text'>
-												{strings.CMN_SEE_ALL}
-											</LSpan>
-											<ChevronRight />
-										</div>
-									</a>
+									<div className='view-all-link-container'>
+										<LSpan className='view-all-link-text'>
+											{strings.CMN_SEE_ALL}
+										</LSpan>
+										<ChevronRight />
+									</div>
 								</Link>
 							</Conditional>
 						</FeedSectionHeader>

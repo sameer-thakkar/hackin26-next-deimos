@@ -25,7 +25,7 @@ interface IHeadoutMembershipRedDot {
 }
 
 export const HeadoutMembershipRedDot: React.FC<
-	IHeadoutMembershipRedDot
+	React.PropsWithChildren<IHeadoutMembershipRedDot>
 > = props => {
 	const { isAccountsFooter = false } = props;
 	const { isProfileViewed } = useMembershipProfileViewed();

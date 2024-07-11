@@ -50,7 +50,7 @@ const GalleryItem = ({
 	rank,
 }: TGalleryItemProps) => {
 	return (
-		<Link href={urlSlugs[lang]} passHref>
+		<Link href={urlSlugs[lang]} passHref legacyBehavior>
 			<StyledGalleryItem
 				as={'a'}
 				onClick={() =>

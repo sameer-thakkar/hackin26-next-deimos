@@ -45,10 +45,9 @@ type CashbackSwipesheetProps = {
 	trackCashbackDrawerOpened: () => void;
 };
 
-const CashbackSwipesheet: React.FC<CashbackSwipesheetProps> = ({
-	cashback,
-	trackCashbackDrawerOpened,
-}) => {
+const CashbackSwipesheet: React.FC<
+	React.PropsWithChildren<CashbackSwipesheetProps>
+> = ({ cashback, trackCashbackDrawerOpened }) => {
 	const [showInfo, setShowInfo] = useState(false);
 	const handleCashbackClick = () => {
 		setShowInfo(true);

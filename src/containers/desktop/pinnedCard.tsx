@@ -316,7 +316,12 @@ const PinnedCardComponent = (props: Props) => {
 				</ProductImage>
 			</StyledImageBadgeContainer>
 			<ProductContentSection>
-				<Link prefetch={false} href={productUrl} passHref>
+				<Link
+					prefetch={false}
+					href={productUrl}
+					passHref
+					legacyBehavior
+				>
 					<ProductHeadingLink
 						target='_blank'
 						rel='noopener noreferrer'

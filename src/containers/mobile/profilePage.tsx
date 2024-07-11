@@ -528,18 +528,16 @@ class ProfilePageElements extends React.Component<
 					PROFILE_PAGE_TAB.CREDITS
 				}`}
 			>
-				<a>
-					<div className='profile-page-item wallet'>
-						<div className='left-side'>
-							<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
-						</div>
-						<div className='right-side'>
-							<div className='wallet-credits'>
-								<span>{convertibleFormatPrice(user)}</span>
-							</div>
+				<div className='profile-page-item wallet'>
+					<div className='left-side'>
+						<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+					</div>
+					<div className='right-side'>
+						<div className='wallet-credits'>
+							<span>{convertibleFormatPrice(user)}</span>
 						</div>
 					</div>
-				</a>
+				</div>
 			</Link>
 		);
 	}
@@ -567,9 +565,7 @@ class ProfilePageElements extends React.Component<
 						href={`${lang ? '/[lang]' : ''}/cities`}
 						as={`${lang ? `/${lang}` : ''}/cities`}
 					>
-						<a>
-							<span>{cityName}</span>
-						</a>
+						<span>{cityName}</span>
 					</Link>
 					<RightNoTailArrow className='down-arrow' />
 				</div>
@@ -587,8 +583,14 @@ class ProfilePageElements extends React.Component<
 	) {
 		return (
 			<div className={`profile-page-item ${className}`} onClick={onPress}>
-				<Link prefetch={false} href={href} as={url}>
-					<a className='simple-link' key={displayName}>
+				<Link
+					prefetch={false}
+					href={href}
+					as={url}
+					className='simple-link'
+					key={displayName}
+				>
+					<>
 						<div className={'left-side'}>
 							<span>{displayName}</span>
 						</div>
@@ -597,7 +599,7 @@ class ProfilePageElements extends React.Component<
 								<RightNoTailArrow className='down-arrow' />
 							</div>
 						)}
-					</a>
+					</>
 				</Link>
 			</div>
 		);
@@ -675,22 +677,23 @@ class ProfilePageElements extends React.Component<
 						</div>
 					</a>
 				</div>
-				<Link href='/help/' className='left-side'>
-					<a
-						className='profile-page-item'
-						onClick={() =>
-							this.trackPageEventHandler(
-								ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
-							)
-						}
-					>
+				<Link
+					href='/help/'
+					className='profile-page-item'
+					onClick={() =>
+						this.trackPageEventHandler(
+							ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
+						)
+					}
+				>
+					<>
 						<div className='left-side'>
 							<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
 						</div>
 						<div className='right-side'>
 							<RightNoTailArrow className='down-arrow' />
 						</div>
-					</a>
+					</>
 				</Link>
 			</div>
 		);

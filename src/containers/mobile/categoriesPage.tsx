@@ -100,7 +100,13 @@ const CategoriesPage = (props: Props) => {
 							categoryAndSubCategoryInfo;
 						return (
 							isCategory && (
-								<Link href={href} as={as} key={id} passHref>
+								<Link
+									href={href}
+									as={as}
+									key={id}
+									passHref
+									legacyBehavior
+								>
 									<CategoryBlock
 										className={'category-block'}
 										as={'a'}
@@ -128,7 +134,7 @@ const CategoriesPage = (props: Props) => {
 				categoryAndSubCategoryInfo;
 			return (
 				isCategory && (
-					<Link href={href} as={as} key={id} passHref>
+					<Link href={href} as={as} key={id} passHref legacyBehavior>
 						<CategoryBlock
 							className={'category-block'}
 							as={'a'}

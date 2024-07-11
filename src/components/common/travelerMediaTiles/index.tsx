@@ -253,11 +253,9 @@ const TravelerMedia = ({
 		return null;
 
 	const onImageLoad = (index: number) => {
-		const updatedIsLoaded = isLoaded.map((v, ind) => {
-			if (index === ind) return true;
-			return v;
-		});
-		setIsLoaded(updatedIsLoaded);
+		setIsLoaded(currentIsLoaded =>
+			currentIsLoaded.map((v, ind) => (ind === index ? true : v)),
+		);
 	};
 
 	const carouselItems = reviewMedias.map(

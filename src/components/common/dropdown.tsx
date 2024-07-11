@@ -14,6 +14,7 @@ type OwnProps = {
 	userFields?: boolean;
 	isSeatMap?: boolean;
 	dropdownLabel?: string;
+	children: React.ReactNode;
 };
 
 type Props = OwnProps & typeof Dropdown.defaultProps;

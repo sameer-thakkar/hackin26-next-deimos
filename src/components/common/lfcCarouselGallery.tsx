@@ -1196,7 +1196,9 @@ const { images: saudiGPImagesAR, heading: saudiGPHeadingAR } = {
 	heading: 'خطة المقاعد في سباق جائزة السعودية الكبرى',
 };
 
-const LfcCarouselGallery: React.FC<CarouselGalleryProps> = ({ id, lang }) => {
+const LfcCarouselGallery: React.FC<
+	React.PropsWithChildren<CarouselGalleryProps>
+> = ({ id, lang }) => {
 	const bahrainGPImages =
 		lang === 'ar' ? bahrainGPImagesAR : bahrainGPImagesEN;
 	const bahrainGPHeading =

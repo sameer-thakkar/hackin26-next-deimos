@@ -17,6 +17,7 @@ import RedemptionInstruction from 'Components/common/redemptionInstructions/rede
 import TicketSection from 'Components/common/ticketSection/ticketSection';
 import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
 
+import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
 	getIsDurationFixed,
@@ -60,6 +61,7 @@ const VoucherBody = ({
 	pages,
 	currentPage = 1,
 }: TVoucherData) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const [isFooterOpen, setIsFooterOpen] = useState<boolean>(true);
 
 	const {
@@ -197,8 +199,8 @@ const VoucherBody = ({
 				<Conditional if={vendorImage}>
 					<VendorImage data-testid='qaid-vendor-image'>
 						<Image
-							width='100%'
-							height='100%'
+							width={isDesktop ? 125 : 70}
+							height={isDesktop ? 75 : 40}
 							alt='tmp'
 							src={vendorImage}
 							data-testid='qaid-image'

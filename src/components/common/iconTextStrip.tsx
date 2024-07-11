@@ -34,7 +34,7 @@ const IconTextStrip = ({
 	icon: Icon,
 }: {
 	description: string | React.ReactNode;
-	icon: React.FunctionComponent;
+	icon: React.FunctionComponent<React.PropsWithChildren<unknown>>;
 }) => {
 	return (
 		<LivePriceStripContainer>

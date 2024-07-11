@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
+import Image from 'next/legacy/image';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -142,7 +142,9 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 	}
 `;
 
-export const NonLoggedInContent: React.FC<INonLoggedInContent> = props => {
+export const NonLoggedInContent: React.FC<
+	React.PropsWithChildren<INonLoggedInContent>
+> = props => {
 	const { queryParams, isDesktop } = props;
 	const { emailId = '', source = '' } = queryParams ?? {};
 	const [hideEmailButton, setHideEmailButton] = useState<boolean>(true);

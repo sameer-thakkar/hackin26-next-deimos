@@ -373,7 +373,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							frameBorder='0'
 							key={`${date}-${filteredTime}-${this.refreshTime}`}
 							src={seatmapEmbeddedUrl}
-							ref={node => (this.seatmapIframe = node)}
+							ref={node => (this.seatmapIframe = node) as any}
 							onLoad={() => {
 								this.onIframeLoaded(this.deviceType);
 							}}

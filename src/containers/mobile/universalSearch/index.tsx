@@ -370,7 +370,7 @@ const UniversalSearch = ({
 						/>
 
 						<Conditional if={combinedSearchResults.length}>
-							<Link href={searchPageUrl} passHref>
+							<Link href={searchPageUrl} passHref legacyBehavior>
 								<SearchResultLinks
 									className='result-link'
 									onClick={handleSearchPageLinkClick}

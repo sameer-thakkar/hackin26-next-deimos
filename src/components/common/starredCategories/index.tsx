@@ -40,7 +40,7 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 
 						return (
 							// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-							<Link href={href} as={as} passHref>
+							<Link href={href} as={as} passHref legacyBehavior>
 								<SubCategory
 									onClick={() =>
 										trackClick?.({ name: actualName, rank })

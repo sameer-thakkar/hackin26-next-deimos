@@ -28,7 +28,7 @@ class Tags extends React.Component<Props> {
 					key={index}
 					href={url}
 				>
-					<a className='display-tag'>{tag}</a>
+					{tag}
 				</Link>
 			);
 		});

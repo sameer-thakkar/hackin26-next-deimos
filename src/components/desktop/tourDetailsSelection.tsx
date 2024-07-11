@@ -140,6 +140,7 @@ const TourDetailsSelection = ({
 
 	return (
 		<TourDetailsWrapper
+			// @ts-expect-error
 			ref={element => (scrollRef.current[tourIndex] = element)}
 			data-qa-marker={`variant-${tourIndex + 1}`}
 		>

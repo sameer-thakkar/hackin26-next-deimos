@@ -19,6 +19,7 @@ type OwnProps = {
 	bounce?: boolean;
 	registerOnContainerMount?: (...args: any[]) => any;
 	horizontal?: boolean;
+	children: React.ReactNode;
 };
 
 type State = any;

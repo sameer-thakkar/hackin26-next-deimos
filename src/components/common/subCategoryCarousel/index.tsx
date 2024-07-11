@@ -41,7 +41,9 @@ const DynamicWidthContentCarousel = dynamic(
 );
 
 let isAutoScrolled = false;
-const SubCategoryCarousel: FC<TSubCategoryCarouselElementProps> = ({
+const SubCategoryCarousel: FC<
+	React.PropsWithChildren<TSubCategoryCarouselElementProps>
+> = ({
 	selectedCategoryId,
 	isSubCategoryPage,
 	subCategoryId,
@@ -314,21 +316,17 @@ const SubCategoryCarousel: FC<TSubCategoryCarouselElementProps> = ({
 					]}
 				>
 					<Link href={as} passHref>
-						<a>
-							<SubCategoryCarouselTab
-								subCategory={subCategory}
-								useCustomTabClickHandler={
-									useCustomTabClickHandler
-								}
-								onTabClick={onTabClick}
-								variant={variant}
-								activeTab={activeTab}
-								setActiveTab={setActiveTab}
-								getSectionId={getSectionId}
-								onAllTabClick={onAllTabClick}
-								rank={index + 1}
-							/>
-						</a>
+						<SubCategoryCarouselTab
+							subCategory={subCategory}
+							useCustomTabClickHandler={useCustomTabClickHandler}
+							onTabClick={onTabClick}
+							variant={variant}
+							activeTab={activeTab}
+							setActiveTab={setActiveTab}
+							getSectionId={getSectionId}
+							onAllTabClick={onAllTabClick}
+							rank={index + 1}
+						/>
 					</Link>
 					<SubCategoryCarouselTab
 						subCategory={subCategory}

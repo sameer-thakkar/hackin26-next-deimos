@@ -512,10 +512,10 @@ const styleType = <const>['long', 'short', 'narrow'];
 interface LocalisedRelativeTimeFormat {
 	locale: string;
 	value: number;
-	unit: typeof rtfUnitTypes[number];
-	localeMatcher?: typeof localeMatcherType[number];
-	numeric?: typeof numericType[number];
-	style?: typeof styleType[number];
+	unit: (typeof rtfUnitTypes)[number];
+	localeMatcher?: (typeof localeMatcherType)[number];
+	numeric?: (typeof numericType)[number];
+	style?: (typeof styleType)[number];
 	formatToParts?: boolean;
 }
 

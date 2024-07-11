@@ -68,13 +68,15 @@ const fontFaceList = `
 	}
 `;
 
-// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
-export const InlineFontFace: React.FC<Record<string, undefined>> = props => {
+export const InlineFontFace: React.FC<
+	React.PropsWithChildren<Record<string, undefined>>
+> = () => {
 	return <style dangerouslySetInnerHTML={{ __html: fontFaceList }} />;
 };
 
-// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
-export const PreloadFontLinks: React.FC<Record<string, undefined>> = props => {
+export const PreloadFontLinks: React.FC<
+	React.PropsWithChildren<Record<string, undefined>>
+> = () => {
 	return (
 		<React.Fragment>
 			{/* halyard-display */}

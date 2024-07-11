@@ -34,7 +34,7 @@ const IconTooltip = ({
 	children,
 }: {
 	children: React.ReactNode;
-	iconComponent: React.FunctionComponent;
+	iconComponent: React.FunctionComponent<React.PropsWithChildren<unknown>>;
 }) => {
 	const [isTooltipVisible, setTooltipVisiblity] = useState(false);
 

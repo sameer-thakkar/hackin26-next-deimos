@@ -68,7 +68,7 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 						? strings.COOKIE_BANNER.DESKTOP
 						: strings.COOKIE_BANNER.MOBILE}{' '}
 				</LSpan>
-				<Link href={'/privacy-policy/'} passHref>
+				<Link href={'/privacy-policy/'} passHref legacyBehavior>
 					<StyledLink
 						onClick={hide}
 						id='cookie-privacy-policy-link'

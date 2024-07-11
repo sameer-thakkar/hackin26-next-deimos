@@ -140,21 +140,18 @@ const BookingFlowHeader = ({
 			</HeaderContainer>
 
 			<Conditional if={showHelpLink}>
-				<Link prefetch={false} href={'/help/'} passHref>
-					<a
-						className='header-chat-button block'
-						onClick={() =>
-							trackEvent({
-								eventName: 'Help Navbar Button Clicked',
-							})
-						}
-					>
-						{isTransparent ? (
-							<HelpIconLight />
-						) : (
-							<HelpIconMobileSvg />
-						)}
-					</a>
+				<Link
+					prefetch={false}
+					href={'/help/'}
+					passHref
+					className='header-chat-button block'
+					onClick={() =>
+						trackEvent({
+							eventName: 'Help Navbar Button Clicked',
+						})
+					}
+				>
+					{isTransparent ? <HelpIconLight /> : <HelpIconMobileSvg />}
 				</Link>
 			</Conditional>
 		</HeaderWrapper>

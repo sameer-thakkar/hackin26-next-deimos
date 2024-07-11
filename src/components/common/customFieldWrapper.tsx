@@ -2,6 +2,7 @@ import React from 'react';
 
 type Props = {
 	className?: string;
+	children: React.ReactNode;
 };
 
 class CustomFieldWrapper extends React.Component<Props> {

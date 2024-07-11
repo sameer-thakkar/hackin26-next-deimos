@@ -281,15 +281,18 @@ const CitiesPageElements = ({
 								</LH2>
 							</Heading>
 						</TrackScrollIntoView>
-						<Link prefetch={false} as={toursLink} href={toursHref}>
-							<a className='show-more'>
-								<div className={'show-more-container-mobile'}>
-									<LSpan className={'view-all-text'}>
-										{strings.CMN_SEE_ALL}
-									</LSpan>
-									<ChevronRightSvg />
-								</div>
-							</a>
+						<Link
+							prefetch={false}
+							as={toursLink}
+							href={toursHref}
+							className='show-more'
+						>
+							<div className={'show-more-container-mobile'}>
+								<LSpan className={'view-all-text'}>
+									{strings.CMN_SEE_ALL}
+								</LSpan>
+								<ChevronRightSvg />
+							</div>
 						</Link>
 					</HeadingSection>
 					<RevampedProductCardGrid

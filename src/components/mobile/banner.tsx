@@ -136,10 +136,12 @@ const Banner = ({
 	};
 
 	return imageRedirectUrl ? (
-		<Link prefetch={false} href={sanitiseURLProtocol(imageRedirectUrl)}>
-			<a aria-label={`${strings.CBB_BOOK_NOW} - ${altText}`}>
-				{getBannerHtml()}
-			</a>
+		<Link
+			prefetch={false}
+			href={sanitiseURLProtocol(imageRedirectUrl)}
+			aria-label={`${strings.CBB_BOOK_NOW} - ${altText}`}
+		>
+			{getBannerHtml()}
 		</Link>
 	) : (
 		getBannerHtml()

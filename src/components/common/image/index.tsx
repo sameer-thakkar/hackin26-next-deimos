@@ -1,5 +1,5 @@
 import React from 'react';
-import NextFutureImage from 'next/future/image';
+import NextFutureImage from 'next/image';
 
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 
@@ -13,7 +13,7 @@ import {
 const FALLBACK_IMG_URL = '//cdn-imgix-open.headout.com/fallback/landscape.svg';
 const KNOWN_SOURCE_PATTERN = /imgix|images\.prismic|i\.ytimg/;
 
-const Image: React.FC<CustomImageProps> = ({
+const Image: React.FC<React.PropsWithChildren<CustomImageProps>> = ({
 	height,
 	width,
 	src,

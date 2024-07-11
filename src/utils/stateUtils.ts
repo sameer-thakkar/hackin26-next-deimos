@@ -538,9 +538,11 @@ export const getCategoriesInfoById = (
 	id: any,
 	cityCode = GLOBAL_CITY_CODE,
 ): TCategory => {
-	return state?.categoriesStore?.categoriesByCityCode?.[cityCode]?.[
-		String(id)
-	];
+	return (
+		state?.categoriesStore?.categoriesByCityCode?.[cityCode]?.[
+			String(id)
+		] ?? {}
+	);
 };
 
 export const getSubCategoriesInfoById = (

@@ -162,15 +162,13 @@ const MustDoThingsCollectionCard = ({
 			</ImageContainer>
 			<CollectionDetails>
 				<Link href={collectionUrlHref}>
-					<a>
-						<CollectionHeader
-							onClick={handleClick}
-							className='collection-name'
-						>
-							<LSpan className='collection-index'>{index}</LSpan>
-							{displayName}
-						</CollectionHeader>
-					</a>
+					<CollectionHeader
+						onClick={handleClick}
+						className='collection-name'
+					>
+						<LSpan className='collection-index'>{index}</LSpan>
+						{displayName}
+					</CollectionHeader>
 				</Link>
 				<LSpan className='collection-subtext'>{subtext}</LSpan>
 				<CollectionsLink>

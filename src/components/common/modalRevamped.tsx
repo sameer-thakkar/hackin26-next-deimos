@@ -111,6 +111,7 @@ type OwnProps = {
 	animateClosing?: boolean;
 	close?: boolean;
 	allowPageScroll?: boolean;
+	children: React.ReactNode;
 };
 
 type Props = OwnProps & typeof Modal.defaultProps;

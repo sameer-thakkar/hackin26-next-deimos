@@ -11,6 +11,7 @@ type OwnProps = {
 	prevElement?: React.ReactElement;
 	nextElement?: React.ReactElement;
 	initialIndex?: number;
+	children: React.ReactNode;
 };
 
 type State = any;

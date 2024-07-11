@@ -254,7 +254,7 @@ const GlobalCategoryPageElements = ({
 		sendPageViewEvent();
 	}, []);
 
-	const onFetchProductListCallback = useCallback(args => {
+	const onFetchProductListCallback = useCallback((args: any) => {
 		onFetchProductList(args);
 	}, []);
 
@@ -550,8 +550,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	const { lang, subCategoryId, categoryId, pageType, productListLimit } =
 		ownProps;
-	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
-	let fetchProductListFunc;
+	let fetchProductListFunc: any;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			fetchProductListFunc = fetchProductListByCategoryId;
@@ -566,7 +565,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	return {
 		onFetchProductList({ cityCode, queryParams, nextPageUrl }: any) {
 			dispatch(
-				// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 				fetchProductListFunc({
 					cityCode,
 					subCategoryId,

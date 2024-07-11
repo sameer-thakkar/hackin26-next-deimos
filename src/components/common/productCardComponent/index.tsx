@@ -366,7 +366,12 @@ const ProductCardComponent = ({
 							</LSpan>
 						</L2Booster>
 					</Conditional>
-					<Link prefetch={false} href={productUrl} passHref>
+					<Link
+						prefetch={false}
+						href={productUrl}
+						passHref
+						legacyBehavior
+					>
 						<ProductTitle
 							onClick={handleClick}
 							target='_blank'

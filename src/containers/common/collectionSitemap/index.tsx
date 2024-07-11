@@ -98,12 +98,9 @@ const getPaginatedPrevUrl = ({
 		: undefined;
 };
 
-const CollectionSitemap: React.FC<CollectionSitemapPageProps> = ({
-	helmetFunctions,
-	collectionCodes,
-	urlParams,
-	lang,
-}) => {
+const CollectionSitemap: React.FC<
+	React.PropsWithChildren<CollectionSitemapPageProps>
+> = ({ helmetFunctions, collectionCodes, urlParams, lang }) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const router = useRouter();
 	const { total } =

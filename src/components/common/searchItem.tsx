@@ -109,7 +109,7 @@ const SearchItem = ({
 		searchType === SEARCH_ENTITY_TYPE.COLLECTION && !!countExperiences;
 
 	return (
-		<Link href={pageLinkHref} passHref>
+		<Link href={pageLinkHref} passHref legacyBehavior>
 			<SearchResultLinks
 				className={resultLinkClassNames}
 				onClick={() => onSearchItemClick({ rank, searchType })}

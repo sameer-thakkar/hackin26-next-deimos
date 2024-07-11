@@ -715,6 +715,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 								as={dateEditURL}
 								href={dateEditRoute}
 								passHref
+								legacyBehavior
 							>
 								<EditLink
 									className='edit-text block'
@@ -806,6 +807,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							as={lastStageUrl}
 							href={lastStageRoute}
 							passHref
+							legacyBehavior
 						>
 							<EditLink
 								className='edit-text block'

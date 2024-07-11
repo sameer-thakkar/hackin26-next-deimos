@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -346,14 +346,14 @@ const GlobalCategoryPageElements = ({
 	citiesMap,
 	...props
 }: TGlobalCategoryPageProps) => {
-	const [filters, setFilters] = React.useState(getFilters(location) || {});
-	const [isFilterModalOpen, toggleFilterModal] = React.useState(
+	const [filters, setFilters] = useState(getFilters(location) || {});
+	const [isFilterModalOpen, toggleFilterModal] = useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
 	);
-	const [isCategoryModalOpen, toggleCategoriesModal] = React.useState(
+	const [isCategoryModalOpen, toggleCategoriesModal] = useState(
 		props?.query?.[QUERY_PARAM.OPEN_CATEGORIES_TRAY],
 	);
-	const [pageSortingParams, setPageSortingParams] = React.useState(
+	const [pageSortingParams, setPageSortingParams] = useState(
 		props.pageSortingParams,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
@@ -905,8 +905,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	const { lang, subCategoryId, categoryId, pageType, productListLimit } =
 		ownProps;
-	// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
-	let fetchProductListFunc;
+	let fetchProductListFunc: any;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			fetchProductListFunc = fetchProductListByCategoryId;
@@ -922,7 +921,6 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 		// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
 		onFetchProductList({ cityCode, queryParams, nextPageUrl }) {
 			dispatch(
-				// @ts-expect-error TS(7034): Variable 'fetchProductListFunc' implicitly has typ... Remove this comment to see the full error message
 				fetchProductListFunc({
 					cityCode,
 					subCategoryId,

@@ -95,7 +95,7 @@ const TermsSection = ({
 						}
 						target='_blank'
 					>
-						<a target='_blank'>{strings.PMPCMN_TERMS_2}</a>
+						{strings.PMPCMN_TERMS_2}
 					</Link>,
 					<Link
 						href={
@@ -107,7 +107,7 @@ const TermsSection = ({
 						}
 						target='_blank'
 					>
-						<a target='_blank'>{strings.PMPCMN_TERMS_4}</a>
+						{strings.PMPCMN_TERMS_4}
 					</Link>,
 				)}
 			</Text>

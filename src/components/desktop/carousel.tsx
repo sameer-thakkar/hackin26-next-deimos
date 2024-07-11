@@ -123,6 +123,7 @@ type OwnProps = {
 	defaultTransitionDuration?: number;
 	onChange?: (...args: any[]) => any;
 	isMobile?: boolean;
+	children: any;
 };
 
 type State = any;

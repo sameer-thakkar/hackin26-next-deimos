@@ -400,40 +400,28 @@ class HeaderUserBox extends React.Component<
 									<Link
 										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.PRICE_MARKUP}/`}
 										prefetch={false}
+										className='item-link account-item'
+										rel='nofollow'
 									>
-										<a
-											className='item-link account-item'
-											rel='nofollow'
-										>
-											<div className='label'>
-												<LSpan>
-													{
-														strings.UPP_TABS
-															.PRICE_MARKUP
-													}
-												</LSpan>
-											</div>
-										</a>
+										<div className='label'>
+											<LSpan>
+												{strings.UPP_TABS.PRICE_MARKUP}
+											</LSpan>
+										</div>
 									</Link>
 								</Conditional>
 								<Conditional if={!isWhitelabel}>
 									<Link
 										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
 										prefetch={false}
+										className='item-link account-item'
+										rel='nofollow'
 									>
-										<a
-											className='item-link account-item'
-											rel='nofollow'
-										>
-											<div className='label'>
-												<LSpan>
-													{
-														strings.UPP_TABS
-															.RESERVATIONS
-													}
-												</LSpan>
-											</div>
-										</a>
+										<div className='label'>
+											<LSpan>
+												{strings.UPP_TABS.RESERVATIONS}
+											</LSpan>
+										</div>
 									</Link>
 								</Conditional>
 
@@ -454,13 +442,9 @@ class HeaderUserBox extends React.Component<
 												href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 												url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 												className={'item-link'}
+												linkProps={{ rel: 'nofollow' }}
 											>
-												<a
-													className='item-link'
-													rel='nofollow'
-												>
-													{this.getUserCreditsSection()}
-												</a>
+												{this.getUserCreditsSection()}
 											</LinkWrapper>
 										)}
 									</CreditsWrapper>

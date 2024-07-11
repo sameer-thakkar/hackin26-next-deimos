@@ -20,15 +20,13 @@ class SidebarComponent extends React.Component<Props> {
 				// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 				href={this.props.clickUrl}
 			>
-				<a className='sidebar-component-link-wrapper block'>
-					<div
-						className={`sidebar-component ${selected} ${
-							className || ''
-						}`}
-					>
-						<LSpan>{displayText}</LSpan>
-					</div>
-				</a>
+				<div
+					className={`sidebar-component ${selected} ${
+						className || ''
+					}`}
+				>
+					<LSpan>{displayText}</LSpan>
+				</div>
 			</Link>
 		);
 	}

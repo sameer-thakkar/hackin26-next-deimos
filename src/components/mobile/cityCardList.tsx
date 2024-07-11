@@ -34,7 +34,6 @@ class CityCardListElements extends React.PureComponent<CityCardListElementsProps
 		return (
 			<div
 				className='cities-card-wrapper'
-				// @ts-expect-error TS(2322): Type '{ children: any; className: string; rel: any... Remove this comment to see the full error message
 				rel={(this as any).onContainerMount}
 			>
 				{cityCards}

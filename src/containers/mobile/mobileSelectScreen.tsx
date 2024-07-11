@@ -18,7 +18,9 @@ const MobileSelectScreen: FC = () => {
 	);
 };
 
-export const MobileSelectScreenWrapper: FC = () => (
+export const MobileSelectScreenWrapper: FC<
+	React.PropsWithChildren<unknown>
+> = () => (
 	<VariantCardProvider>
 		<MobileSelectScreen />
 	</VariantCardProvider>

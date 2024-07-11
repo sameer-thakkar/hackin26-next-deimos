@@ -79,6 +79,7 @@ type Props = {
 	showDateTime?: boolean;
 	isExperimentalFlow?: boolean;
 	isCheckoutPageExperiment?: boolean;
+	children: React.ReactNode;
 };
 
 type State = any;

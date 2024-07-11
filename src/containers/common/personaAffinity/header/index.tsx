@@ -130,7 +130,12 @@ const Header = ({ currentPersonaId }: TProps) => {
 
 	const carouselItems = personaAffinities?.map(
 		({ displayName, id, urlSlugs, name }, index) => (
-			<Link href={urlSlugs[lang.toUpperCase()]} passHref key={index}>
+			<Link
+				href={urlSlugs[lang.toUpperCase()]}
+				passHref
+				key={index}
+				legacyBehavior
+			>
 				<CarouselItem
 					$isActive={id === currentPersonaId}
 					onClick={e => {

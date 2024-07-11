@@ -325,7 +325,7 @@ const showConfirmation = (msg: any, timeout: any) => {
 /* Export notification container */
 // eslint-disable-next-line react/display-name
 export default function ToastFunc() {
-	return <Toast ref={node => (toast = node)} />;
+	return <Toast ref={node => (toast = node) as any} />;
 }
 
 /* Export notification functions */

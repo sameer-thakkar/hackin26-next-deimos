@@ -22,9 +22,9 @@ class Experiment extends React.Component {
 	}
 
 	getTourIndex(variantName: any) {
+		// @ts-expect-error
 		const { children } = this.props;
 		for (let i = 0; i < (children as any).length; i += 1) {
-			// @ts-expect-error TS(2533): Object is possibly 'null' or 'undefined'.
 			if (variantName === children[i].props.name) {
 				return i;
 			}

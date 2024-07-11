@@ -14,7 +14,7 @@ interface IZendeskChat {
 
 let timeoutId: NodeJS.Timeout;
 const isDesktop = PlatformUtils.isDesktop();
-const ZendeskChat: React.FC<IZendeskChat> = props => {
+const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	const { isBot = false, isZendeskChatEnabled = false, location } = props;
 	const pathname = location?.pathname || '';
 

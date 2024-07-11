@@ -385,7 +385,7 @@ const UniversalSearch = ({
 					</Conditional>
 
 					<Conditional if={showSearchResultsPageLink}>
-						<Link href={searchPageUrl} passHref>
+						<Link href={searchPageUrl} passHref legacyBehavior>
 							<SearchResultLinks
 								className={'result-link-desktop'}
 								onClick={handleSearchPageLinkClick}

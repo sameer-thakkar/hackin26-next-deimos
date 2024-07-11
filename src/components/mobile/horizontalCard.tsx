@@ -72,26 +72,24 @@ const HorizontalCard = ({
 	countryName,
 }: Props) => (
 	<Link prefetch={false} href={href}>
-		<a>
-			<HorizontalCardWrapper>
-				<Image
-					className='city-image'
-					src={imageURL}
-					width={130}
-					height={130}
-					alt={moreText || title}
-					priority={renderImageInServer}
-				/>
-				<ContentDescription>
-					<CityName>
-						<span className='city-name'>{title}</span>
-					</CityName>
-					<CountryName>
-						<span className='country-name'>{countryName}</span>
-					</CountryName>
-				</ContentDescription>
-			</HorizontalCardWrapper>
-		</a>
+		<HorizontalCardWrapper>
+			<Image
+				className='city-image'
+				src={imageURL}
+				width={130}
+				height={130}
+				alt={moreText || title}
+				priority={renderImageInServer}
+			/>
+			<ContentDescription>
+				<CityName>
+					<span className='city-name'>{title}</span>
+				</CityName>
+				<CountryName>
+					<span className='country-name'>{countryName}</span>
+				</CountryName>
+			</ContentDescription>
+		</HorizontalCardWrapper>
 	</Link>
 );
 

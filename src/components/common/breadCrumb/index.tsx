@@ -46,7 +46,7 @@ const InnerTextOrLink = ({
 				>
 					{text}
 				</StyledBreadCrumbText>
-				<Link href={linkUrl!} passHref>
+				<Link href={linkUrl!} passHref legacyBehavior>
 					<StyledBreadCrumbText
 						as={'a'}
 						className={`block breadcrumb-link`}

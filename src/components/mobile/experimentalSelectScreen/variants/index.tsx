@@ -28,7 +28,9 @@ import {
 	VariantsWrapper,
 } from './styles';
 
-export const VariantSection: React.FC = () => {
+export const VariantSection: React.FC<
+	React.PropsWithChildren<unknown>
+> = () => {
 	const { tgid } = useVariantCard();
 	const { sortedVariantList } = useVariantOrdering({ tgid });
 	const variantsRef = useRef<HTMLDivElement>(null);

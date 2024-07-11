@@ -56,11 +56,13 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 	}
 `;
 
-const Accordion: React.FC<{
-	heading: string;
-	isAccordionPanelOpen?: boolean;
-	clickEvent?: (isOpen?: boolean) => void | undefined;
-}> = ({ heading, children, isAccordionPanelOpen = false, clickEvent }) => {
+const Accordion: React.FC<
+	React.PropsWithChildren<{
+		heading: string;
+		isAccordionPanelOpen?: boolean;
+		clickEvent?: (isOpen?: boolean) => void | undefined;
+	}>
+> = ({ heading, children, isAccordionPanelOpen = false, clickEvent }) => {
 	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 	const AnimateHeight: any = animateHeight;
 

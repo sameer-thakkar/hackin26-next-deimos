@@ -9,6 +9,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 type OwnProps = {
 	lineClamp?: number;
 	shouldLineClamp?: boolean;
+	children: React.ReactNode;
 };
 
 type State = any;

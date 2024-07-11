@@ -221,7 +221,7 @@ const MembershipBanner = ({
 						positionalConditions={[isMobile, !isMobile]}
 						noDefault
 					>
-						<Image src={GRADIENT.url} layout='fill' />
+						<Image src={GRADIENT.url} layout='fill' alt='' />
 						<img
 							src={getImgixUrl({
 								url: GRADIENT.url,
@@ -239,6 +239,7 @@ const MembershipBanner = ({
 							src={`${MEMBERSHIP.LOGOS.HORIZONTAL.URL}?h=${MEMBERSHIP.LOGOS.HORIZONTAL.HEIGHT}&w=${MEMBERSHIP.LOGOS.HORIZONTAL.WIDTH}`}
 							height={MEMBERSHIP.LOGOS.HORIZONTAL.HEIGHT}
 							width={MEMBERSHIP.LOGOS.HORIZONTAL.WIDTH}
+							alt=''
 						/>
 					</LogoContainer>
 					<h3>

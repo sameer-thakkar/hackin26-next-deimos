@@ -95,7 +95,7 @@ const CategoryTab = ({
 	entityId,
 	isCategory,
 }: TProps) => (
-	<Link href={categoryUrl} passHref>
+	<Link href={categoryUrl} passHref legacyBehavior>
 		<TabContainer
 			as={'a'}
 			title={categoryHeading}

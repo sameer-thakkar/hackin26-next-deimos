@@ -30,7 +30,9 @@ const Circle = styled.div<{ circleColor: string }>`
 	background: ${({ circleColor }) => circleColor};
 `;
 
-const StatusText: React.FC<{ text: string }> = ({ text }) => {
+const StatusText: React.FC<React.PropsWithChildren<{ text: string }>> = ({
+	text,
+}) => {
 	let textColor = '#088943';
 	let circleColor = '#15D676';
 	let bgColor = '#15D676';

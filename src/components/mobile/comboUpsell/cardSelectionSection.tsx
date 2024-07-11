@@ -20,7 +20,9 @@ export interface ISelectionSection {
 	sectionDisplayText: string;
 }
 
-const SelectionSection: React.FC<ISelectionSection> = ({
+const SelectionSection: React.FC<
+	React.PropsWithChildren<ISelectionSection>
+> = ({
 	icon,
 	isSelectionEnabled,
 	isSelectionVisible,

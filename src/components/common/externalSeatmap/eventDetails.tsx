@@ -20,8 +20,8 @@ type ProductCardProps = {
 	onEditClick: () => void;
 };
 
-export const EventDetails: React.FC<ProductCardProps> = memo(
-	({ onEditClick }) => {
+export const EventDetails: React.FC<React.PropsWithChildren<ProductCardProps>> =
+	memo(({ onEditClick }) => {
 		const router = useRouter();
 		const { id } = router.query;
 
@@ -51,8 +51,7 @@ export const EventDetails: React.FC<ProductCardProps> = memo(
 				</EditContainer>
 			</Container>
 		);
-	},
-);
+	});
 
 EventDetails.displayName = 'Event Details';
 

@@ -129,6 +129,8 @@ const CollectionCard = ({
 		name,
 	} = collectionCardInfo;
 
+	if (!urlSlugs) return null;
+
 	const isGlobalCity =
 		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
 	const cityCodeParam =
@@ -184,7 +186,7 @@ const CollectionCard = ({
 	};
 
 	return (
-		<Link href={collectionUrlAsPath} key={id} passHref>
+		<Link href={collectionUrlAsPath} key={id} passHref legacyBehavior>
 			<CollectionContainerWrapper
 				onClick={onClick}
 				className={'collection-card'}

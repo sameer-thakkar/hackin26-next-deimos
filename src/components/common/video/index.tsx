@@ -46,7 +46,7 @@ let isDesktop = PlatformUtils.isDesktop();
 let autoPlayTracked = false;
 // @ts-expect-error TS(7034): Variable 'appMountTime' implicitly has type 'any' ... Remove this comment to see the full error message
 let appMountTime = null;
-const Video: React.FC<VideoTypeProps> = ({
+const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	url,
 	fallbackImage,
 	isLooped = true,
@@ -186,8 +186,7 @@ const Video: React.FC<VideoTypeProps> = ({
 					src={fallbackImageUrl}
 					width={width}
 					height={height}
-					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-					alt={imageAltText}
+					alt={imageAltText || ''}
 					onClick={handleVideoClick}
 					layout={responsive ? undefined : 'responsive'}
 					priority={priortizeImage}

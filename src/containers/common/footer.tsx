@@ -518,11 +518,11 @@ const FooterElements = (props: FooterElementsProps) => {
 										prefetch={false}
 										href={link.href}
 										as={link.as}
+										rel='noreferrer noopener'
+										target='_blank'
+										legacyBehavior
 									>
-										<a
-											rel='noreferrer noopener'
-											target='_blank'
-										>
+										<a>
 											{link.icon}
 											{link.label}
 										</a>
@@ -567,18 +567,14 @@ const FooterElements = (props: FooterElementsProps) => {
 
 									return (
 										<FooterListItem key={index}>
-											<Link href={pagesHref} as={url}>
-												<a
-													target={
-														isBookingFlow &&
-														'_blank'
-													}
-												>
-													{
-														citiesMap?.[item]
-															?.displayName
-													}
-												</a>
+											<Link
+												href={pagesHref}
+												as={url}
+												target={
+													isBookingFlow && '_blank'
+												}
+											>
+												{citiesMap?.[item]?.displayName}
 											</Link>
 										</FooterListItem>
 									);
@@ -591,10 +587,9 @@ const FooterElements = (props: FooterElementsProps) => {
 										href={`${
 											!isEnglish ? `/[lang]` : ''
 										}/cities`}
+										target={isBookingFlow && '_blank'}
 									>
-										<a target={isBookingFlow && '_blank'}>
-											{getShowMoreText()}
-										</a>
+										{getShowMoreText()}
 									</Link>
 								</FooterListItem>
 							</ul>
@@ -612,13 +607,10 @@ const FooterElements = (props: FooterElementsProps) => {
 										prefetch={false}
 										href={link.href}
 										as={link.as}
+										rel='noreferrer noopener'
+										target='_blank'
 									>
-										<a
-											rel='noreferrer noopener'
-											target='_blank'
-										>
-											{link.label}
-										</a>
+										{link.label}
 									</Link>
 								</FooterListItem>
 							))}
@@ -636,13 +628,10 @@ const FooterElements = (props: FooterElementsProps) => {
 										prefetch={false}
 										href={link.href}
 										as={link.as}
+										rel='noreferrer noopener'
+										target='_blank'
 									>
-										<a
-											rel='noreferrer noopener'
-											target='_blank'
-										>
-											{link.label}
-										</a>
+										{link.label}
 									</Link>
 								</FooterListItem>
 							))}
@@ -670,18 +659,21 @@ const FooterElements = (props: FooterElementsProps) => {
 						prefetch={false}
 						href={'/terms-of-use'}
 						as={'/terms-of-use'}
+						rel='noreferrer noopener'
+						target='_blank'
 					>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_TERMS_USE}
-						</a>
+						{strings.FT_TERMS_USE}
 					</Link>
 					<span className='dot-2' aria-hidden='true'>
 						•
 					</span>
-					<Link href={'/privacy-policy'} as={'/privacy-policy'}>
-						<a rel='noreferrer noopener' target='_blank'>
-							{strings.FT_PRIVACY_POLICY}
-						</a>
+					<Link
+						href={'/privacy-policy'}
+						as={'/privacy-policy'}
+						rel='noreferrer noopener'
+						target='_blank'
+					>
+						{strings.FT_PRIVACY_POLICY}
 					</Link>
 					<span className='dot-1' aria-hidden='true'>
 						•

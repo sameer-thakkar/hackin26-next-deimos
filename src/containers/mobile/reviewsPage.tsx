@@ -89,11 +89,12 @@ class ReviewsPageElements extends ReviewsPageBase {
 			<ReviewsPageWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 				<ProductNav>
-					{/* @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message */}
-					<Link className='product-link' href={productLink}>
-						<a>
-							<LeftArrowSvg />
-						</a>
+					<Link
+						className='product-link'
+						// @ts-expect-error
+						href={productLink}
+					>
+						<LeftArrowSvg />
 					</Link>
 					<LSpan>
 						<h1>{name}</h1>

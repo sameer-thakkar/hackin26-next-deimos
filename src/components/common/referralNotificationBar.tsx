@@ -140,15 +140,13 @@ class ReferralNotificationBar extends React.Component<Props, State> {
 									href={(this as any).showObj.buttonLink}
 									target={(this as any).showObj.buttonTarget}
 								>
-									<a>
-										<Button
-											styleClassName='referral-notification-button'
-											onClick={this.onClick}
-											primary={false}
-										>
-											{(this as any).showObj.buttonText}
-										</Button>
-									</a>
+									<Button
+										styleClassName='referral-notification-button'
+										onClick={this.onClick}
+										primary={false}
+									>
+										{(this as any).showObj.buttonText}
+									</Button>
 								</Link>
 							</div>
 						</div>

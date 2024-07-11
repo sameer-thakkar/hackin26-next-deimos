@@ -217,7 +217,9 @@ type SelectScreenProps = {
 	isPriceFetchInProgress: boolean;
 };
 
-export const MbSelectScreen: FC<SelectScreenProps> = props => {
+export const MbSelectScreen: FC<
+	React.PropsWithChildren<SelectScreenProps>
+> = props => {
 	const {
 		pricing,
 		product,

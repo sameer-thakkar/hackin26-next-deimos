@@ -319,11 +319,10 @@ class StickyFooterElements extends React.Component<
 				>
 					<Link
 						href={this.getClickUrl(currentCityCode ? 'city' : '')}
+						className={'tile feed-tab'}
+						onClick={this.switchActiveTab}
 					>
-						<a
-							className={'tile feed-tab'}
-							onClick={this.switchActiveTab}
-						>
+						<>
 							<div className='icon'>
 								<ExploreSvg />
 							</div>
@@ -332,7 +331,7 @@ class StickyFooterElements extends React.Component<
 									{strings.STICKY_FOOTER.HEADING.EXPLORE}
 								</LSpan>
 							</div>
-						</a>
+						</>
 					</Link>
 					<button
 						className={'tile categories-tab'}
@@ -353,26 +352,23 @@ class StickyFooterElements extends React.Component<
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
+						className={`tile account-tab`}
+						onClick={this.switchActiveTab}
 					>
-						<a
-							className={`tile account-tab`}
-							onClick={this.switchActiveTab}
-						>
-							<>
-								{isUserLoggedIn ? (
-									<>{this.getUserImage()}</>
-								) : (
-									<div className='icon'>
-										<AccountSvg />
-									</div>
-								)}
-								<div className='footer-element-text'>
-									<LSpan className={'text'}>
-										{strings.STICKY_FOOTER.HEADING.ACCOUNT}
-									</LSpan>
+						<>
+							{isUserLoggedIn ? (
+								<>{this.getUserImage()}</>
+							) : (
+								<div className='icon'>
+									<AccountSvg />
 								</div>
-							</>
-						</a>
+							)}
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
+								</LSpan>
+							</div>
+						</>
 					</Link>
 				</StickyFooterWrapper>
 			</Conditional>

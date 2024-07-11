@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -48,8 +48,6 @@ import {
 	getPageNumberFromPageSortingParams,
 	hasUrlSortingParams,
 } from 'Utils/urlUtils';
-
-import type { TCategoryRatingsInfo } from 'ReduxTypes/categories';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -212,12 +210,14 @@ const CitySubCategoryPage = ({
 					/>
 				</Conditional>
 				<Conditional if={!isDesktop && isTicketCategory}>
-					<Link href={categoryUrl!} passHref>
-						<a className='category-link-tag'>
-							<LP className='category-link-tag-text'>
-								{categoryDisplayName}
-							</LP>
-						</a>
+					<Link
+						href={categoryUrl!}
+						passHref
+						className='category-link-tag'
+					>
+						<LP className='category-link-tag-text'>
+							{categoryDisplayName}
+						</LP>
 					</Link>
 				</Conditional>
 				<LH1 className='page-heading'>{subCategoryHeading}</LH1>

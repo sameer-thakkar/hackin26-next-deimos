@@ -73,7 +73,9 @@ const TAB_MAP = {
 	reviews: 'Guest Snapshots',
 };
 
-const ProductBannerCarousel: React.FC<IProductBanner> = ({
+const ProductBannerCarousel: React.FC<
+	React.PropsWithChildren<IProductBanner>
+> = ({
 	imageUploads,
 	videoUrl,
 	reviews,

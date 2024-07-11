@@ -101,7 +101,8 @@ const SelectScreenWrapper = styled.div`
 	margin: ${({
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
 		hasBookPageInstructions,
-	}) => (hasBookPageInstructions ? '1rem auto 2rem' : '2rem auto')};
+	}) => (hasBookPageInstructions ? '1rem auto 0' : '2rem auto 0')};
+	padding-bottom: 2rem;
 
 	.page-loader {
 		z-index: 10;
@@ -197,6 +198,7 @@ type SelectScreenProps = {
 	subStage: string;
 	isPriceFetchInProgress?: boolean;
 	showLangFiltersExperiment?: boolean | null;
+	children: React.ReactNode;
 };
 
 type SelectScreenState = any;

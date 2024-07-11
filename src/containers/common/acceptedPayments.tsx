@@ -20,7 +20,7 @@ const GridItem = styled.div`
 
 const PAYMENT_METHOD_DIM = 28;
 
-const AcceptedMethods: React.FC = () => {
+const AcceptedMethods: React.FC<React.PropsWithChildren<unknown>> = () => {
 	const PAYMENT_METHODS = Object.entries(PAYMENT_CARD_ICONS);
 
 	return (

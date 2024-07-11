@@ -14,7 +14,7 @@ export const ShowTimingsContainer = styled.div`
 		margin: auto;
 		width: calc(100vw - 3rem);
 		padding: 0.75rem;
-	} ;
+	}
 `;
 
 export const ShowTimingsTitle = styled.div`
@@ -23,7 +23,7 @@ export const ShowTimingsTitle = styled.div`
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE)};
-	} ;
+	}
 `;
 
 export const ShowTimingContainer = styled.div`
@@ -33,7 +33,7 @@ export const ShowTimingContainer = styled.div`
 	@media (max-width: 768px) {
 		flex-direction: column;
 		margin-top: 0.75rem;
-	} ;
+	}
 `;
 
 export const ShowPartContainer = styled.div`
@@ -94,7 +94,7 @@ export const Separator = styled.div`
 		border-right: 0;
 		border-bottom: 1px solid ${colors.GREY.E2};
 		margin: 1rem 0;
-	} ;
+	}
 `;
 
 export const ShowPartDetailsContainer = styled.div`

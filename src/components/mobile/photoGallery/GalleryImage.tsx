@@ -22,7 +22,7 @@ export const GalleryImage = ({ item, width, height }: GalleryImageProps) => {
 				src={item.url}
 				alt={item.name}
 				draggable={false}
-				onLoadingComplete={() => setIsLoaded(true)}
+				onLoad={() => setIsLoaded(true)}
 				enhance
 			/>
 		</>

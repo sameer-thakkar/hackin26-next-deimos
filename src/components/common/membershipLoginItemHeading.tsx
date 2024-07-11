@@ -55,7 +55,7 @@ interface IMembershipLoginItemHeading {
 }
 
 const MembershipLoginItemHeading: React.FC<
-	IMembershipLoginItemHeading
+	React.PropsWithChildren<IMembershipLoginItemHeading>
 > = props => {
 	const { membershipDetails } = props;
 	const { isProfileViewed, handleProfileViewed } =

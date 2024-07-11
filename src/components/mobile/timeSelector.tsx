@@ -197,6 +197,7 @@ class TimeSelector extends React.Component<
 			<TimeBubbleWrapper
 				key={index}
 				className='time-bubble-wrapper'
+				// @ts-expect-error
 				ref={node => ((this as any).timeBubbles[time] = node)}
 				useBroadwayFlowStyling={useBroadwayFlowStyling}
 				selected={time === selectedTimeSlot}
@@ -252,5 +253,4 @@ const mapStateToProps = (_state: any, ownProps: any) => ({
 	),
 });
 
-// @ts-expect-error TS(2345): Argument of type 'typeof TimeSelector' is not assi... Remove this comment to see the full error message
 export default withRouter(connect(mapStateToProps)(TimeSelector));

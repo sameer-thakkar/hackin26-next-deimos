@@ -533,6 +533,7 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 							src={GRADIENT.url}
 							height={GRADIENT.height}
 							width={GRADIENT.width}
+							alt={GRADIENT.url}
 						/>
 					</Gradient>
 
@@ -547,6 +548,7 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 								src={`${MEMBERSHIP.LOGOS.VERTICAL.URL}?h=${MEMBERSHIP.LOGOS.VERTICAL.HEIGHT}&w=${MEMBERSHIP.LOGOS.VERTICAL.WIDTH}`}
 								height={MEMBERSHIP.LOGOS.VERTICAL.HEIGHT}
 								width={MEMBERSHIP.LOGOS.VERTICAL.WIDTH}
+								alt='Headout Pro Logo'
 							/>
 						</LogoContainer>
 						<h4>
@@ -554,21 +556,24 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 							Headout Pro
 						</h4>
 					</Header>
-					{MEMBERSHIP.FEATURES.map(({ title, description, icon }) => (
-						<Feature className='content--size'>
-							<div className='feature_image'>
-								<Image
-									src={`${icon}?h=96&w=96`}
-									width={96}
-									height={96}
-								/>
-							</div>
-							<div className='feature_text'>
-								<h3>{title}</h3>
-								<p className='block'>{description}</p>
-							</div>
-						</Feature>
-					))}
+					{MEMBERSHIP.FEATURES.map(
+						({ title, description, icon }, index) => (
+							<Feature key={index} className='content--size'>
+								<div className='feature_image'>
+									<Image
+										src={`${icon}?h=96&w=96`}
+										width={96}
+										height={96}
+										alt={title}
+									/>
+								</div>
+								<div className='feature_text'>
+									<h3>{title}</h3>
+									<p className='block'>{description}</p>
+								</div>
+							</Feature>
+						),
+					)}
 					<TrustGenBox>
 						<TrustGenBoxTextContainer>
 							<h3>
@@ -580,7 +585,12 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 						<TrustGenBoxImageContainer>
 							<TrustGenBoxImageList>
 								{getTrustBoxImages().map(url => (
-									<Image src={url} height={32} width={32} />
+									<Image
+										src={url}
+										height={32}
+										width={32}
+										alt={url}
+									/>
 								))}
 							</TrustGenBoxImageList>
 						</TrustGenBoxImageContainer>

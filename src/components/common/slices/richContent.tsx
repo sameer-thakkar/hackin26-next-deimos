@@ -163,15 +163,15 @@ const StyledParagraph = ({ children, spans, text }: any) => (
 	</Paragraph>
 );
 
-const StyledH2: React.FC<Record<string, any>> = ({ children }) => (
-	<H2>{children}</H2>
-);
-const StyledH3: React.FC<Record<string, any>> = ({ children }) => (
-	<H3>{children}</H3>
-);
-const StyledStrong: React.FC<Record<string, any>> = ({ children }) => (
-	<Strong>{children}</Strong>
-);
+const StyledH2: React.FC<React.PropsWithChildren<Record<string, any>>> = ({
+	children,
+}) => <H2>{children}</H2>;
+const StyledH3: React.FC<React.PropsWithChildren<Record<string, any>>> = ({
+	children,
+}) => <H3>{children}</H3>;
+const StyledStrong: React.FC<React.PropsWithChildren<Record<string, any>>> = ({
+	children,
+}) => <Strong>{children}</Strong>;
 const StyledHyperlink = ({ children, data }: any) => (
 	<Hyperlink
 		href={data?.url}

@@ -20,11 +20,9 @@ const StyledBanner = styled.div<{ imageUrl: string; international: boolean }>`
 	}
 `;
 
-const Banner: React.FC<{ imageUrl: string; international?: boolean }> = ({
-	imageUrl,
-	international = false,
-	children,
-}) => {
+const Banner: React.FC<
+	React.PropsWithChildren<{ imageUrl: string; international?: boolean }>
+> = ({ imageUrl, international = false, children }) => {
 	return (
 		<StyledBanner imageUrl={imageUrl} international={international}>
 			{children}

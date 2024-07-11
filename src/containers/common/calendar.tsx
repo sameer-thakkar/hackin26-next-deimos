@@ -175,12 +175,12 @@ const Calendar = ({
 		}
 	};
 
-	const getNode = useCallback(node => {
+	const getNode = useCallback((node: any) => {
 		if (node !== null) setNode(node);
 	}, []);
 
 	const sendCalendarOpenedEvent = useCallback(
-		(id, type) => {
+		(id: string, type: string) => {
 			if (shouldNotFireCalendarOpenEvents) return;
 			trackEvent({
 				eventName: 'Calendar Opened',

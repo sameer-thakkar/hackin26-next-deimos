@@ -25,7 +25,7 @@ const AttractionTrackerPage = ({
 		Object.entries(strings.ATTRACTION_TRACKER_PAGE.CONTENT).map(
 			([key, value]) => (
 				<LP key={key} className='section'>
-					{value}
+					{value as string}
 				</LP>
 			),
 		);

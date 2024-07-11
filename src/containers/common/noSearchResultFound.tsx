@@ -126,11 +126,9 @@ const NoSearchResultFound = ({ helmetFunctions }: any) => {
 							{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
 						</NotFoundText>
 						<Link prefetch={true} href={'/'}>
-							<a>
-								<GoHomeButton>
-									{strings.SEARCH_LIST_PAGE.GO_HOME}
-								</GoHomeButton>
-							</a>
+							<GoHomeButton>
+								{strings.SEARCH_LIST_PAGE.GO_HOME}
+							</GoHomeButton>
 						</Link>
 					</div>
 				</SearchListContainer>
