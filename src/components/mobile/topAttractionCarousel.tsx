@@ -38,6 +38,7 @@ const TopAttractionCarouselElement = ({
 	collectionIds,
 	showAllCards = false,
 	attractionsCountLimit,
+	parentIdentifier,
 }) => {
 	let collectionCards = collectionIds
 		.filter(collectionId => collectionId !== currentCollectionId)
@@ -48,6 +49,7 @@ const TopAttractionCarouselElement = ({
 				id={collectionId}
 				showPrice={showPrice}
 				index={index}
+				parentIdentifier={parentIdentifier}
 			/>
 		));
 
@@ -101,6 +103,7 @@ TopAttractionCarousel.propTypes = {
 	showAlphabetically: PropTypes.bool,
 	collectionIds: PropTypes.object,
 	isCategoriesPage: PropTypes.bool,
+	parentIdentifier: PropTypes.string,
 };
 
 TopAttractionCarousel.defaultProps = {

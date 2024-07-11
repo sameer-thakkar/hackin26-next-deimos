@@ -34,6 +34,7 @@ import {
 } from 'Utils/productUtils';
 import { getCity, getCurrentCityCode, getProductCard } from 'Utils/stateUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 import { strings } from 'Constants/strings';
@@ -214,7 +215,7 @@ const PinnedCardComponent = (props: Props) => {
 
 	const sendCtaEvent = (clickedCTA: boolean) => {
 		const eventInformation = {
-			eventName: 'Experience Card Clicked',
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			'Tour Group ID': id,
 			'Card Type': userPickPinnedCard
 				? PRODUCT_CARD_TYPE.GOOGLE_TTD_PINNED

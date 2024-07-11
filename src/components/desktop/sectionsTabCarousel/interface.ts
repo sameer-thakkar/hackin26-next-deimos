@@ -5,6 +5,10 @@ export type SectionTabsCarouselProps = {
 	isOnCollectionsPage?: boolean;
 	resetAtTop?: boolean;
 	bgColor?: string;
+	onSectionTabClick?: (args: {
+		sectionTabInfo: SectionTabInfo;
+		index: number;
+	}) => void;
 };
 
 export type SectionTabInfo = {

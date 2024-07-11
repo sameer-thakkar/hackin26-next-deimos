@@ -34,6 +34,7 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
+	trackEvent,
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
@@ -65,7 +66,11 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { PAGE_TYPE, SEARCH_LOCATION, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -240,6 +245,21 @@ const CitiesPageElements = ({
 		paramLang && paramLang !== 'en' ? '/[lang]' : ''
 	}/tours/[city]`;
 
+	const trackCategoryTabClick = ({
+		sectionTab,
+		index,
+	}: {
+		sectionTab: Record<string, any>;
+		index: number;
+	}) => {
+		const { title } = sectionTab;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CATEGORY_TAB_CLICKED,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: title,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+		});
+	};
+
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -255,6 +275,7 @@ const CitiesPageElements = ({
 					<SectionsTabCarousel
 						carouselSections={sectionTabInfos}
 						onOverrideLazyload={onOverrideLazyload}
+						onSectionTabClick={trackCategoryTabClick}
 					/>
 				</Conditional>
 				<RecentlyViewedProductList
@@ -323,7 +344,7 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<SpaceBlock spaceHeight={2.4} />
-				{sections.map((section: any) => (
+				{sections.map((section: any, sectionIndex: number) => (
 					<ExpandedCategoryView
 						key={section?.title}
 						cityCode={cityCode}
@@ -335,6 +356,7 @@ const CitiesPageElements = ({
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							section?.title,
 						)}
+						sectionIndex={sectionIndex}
 					/>
 				))}
 			</div>
@@ -346,6 +368,7 @@ const CitiesPageElements = ({
 					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 					CITY_PAGE.MUST_DO_THINGS,
 				)}
+				cityCategoryRank={sectionTabInfos?.length + 1}
 			/>
 
 			<Conditional

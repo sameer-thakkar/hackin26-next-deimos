@@ -78,6 +78,7 @@ export const ANALYTICS_PROPERTIES = {
 	SORT_TYPE: 'Sort Type',
 	SELECTED_DATE: 'Selected Date',
 	SECTION: 'Section',
+	CITY_CATEGORY_RANK: 'City-Category Rank',
 	ACTION: 'Action',
 	EXPANDED: 'Expanded',
 	GOOGLE_REMARKETING: {
@@ -181,6 +182,7 @@ export const ANALYTICS_PROPERTIES = {
 	TIMESLOTS_AVAILABLE: 'Timeslots Available',
 	AVAILABLE_TOURS: 'Available Tours',
 	NUMBER_OF_TOURS: 'No of Tours',
+	LINK: 'Link',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -197,6 +199,10 @@ export const ANALYTICS_EVENTS = {
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
 	EXPERIENCE_PAX_UPDATED: 'Experience Pax Updated',
 	COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
+	COLLECTION_CARD_VIEWED: 'Collection Card Viewed',
+	EXPERIENCE_CARD_VIEWED: 'Experience Card Viewed',
+	EXPERIENCE_CARD_CLICKED: 'Experience Card Clicked',
+	CATEGORY_TAB_CLICKED: 'Category Tab Clicked',
 	CHECKOUT_PAGE: {
 		PRICE_CHANGE_BANNER_CLOSED: 'Price Change Banner Closed',
 		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',

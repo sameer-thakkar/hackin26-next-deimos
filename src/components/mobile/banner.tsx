@@ -83,7 +83,9 @@ const Banner = ({
 			<div>
 				<div
 					className={`banner-image ${swipeOnly ? ' visible' : ''}`}
-					onClick={trackCityBannerClick}
+					onClick={() =>
+						trackCityBannerClick({ index: bannerIndex, link: url })
+					}
 				>
 					<Conditional if={bannerIndex === 0}>
 						<BannerTextContainer isVideo={isVideo}>

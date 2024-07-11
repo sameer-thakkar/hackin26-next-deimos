@@ -18,7 +18,7 @@ import {
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
-import { getDecodedUrlSlugs } from 'Utils/gen';
+import { createSanitisedIdentifer, getDecodedUrlSlugs } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { strings } from 'Constants/strings';
@@ -39,6 +39,7 @@ const HeadingSection = styled.div`
 	max-width: 75rem;
 	min-width: 62.5rem;
 	margin: 3rem auto 0 auto;
+
 	.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 		color: ${colors.GREY['44']};
@@ -54,10 +55,12 @@ const CollectionCardsSection = styled.div`
 	flex-wrap: wrap;
 	gap: 2rem 1.5rem;
 	justify-content: space-between;
+
 	&:after {
 		content: '';
 		flex: auto;
 	}
+
 	.collection-card {
 		margin: 0;
 	}
@@ -81,9 +84,7 @@ const CityCollectionsPage = (props: Props) => {
 	const { helmetFunctions, collectionIds, cityDisplayName, query, city } =
 		props;
 	const { lang } = query;
-	const collectionCards = collectionIds.map(collectionId => (
-		<CollectionCard key={collectionId} id={collectionId} />
-	));
+
 	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
@@ -95,17 +96,26 @@ const CityCollectionsPage = (props: Props) => {
 		getCityUrlAsPath({ urlSlugs, lang }),
 		'',
 	];
+	const pageHeading = strings.formatString(
+		strings.PLACES_TO_VISIT.TITLE,
+		cityDisplayName,
+	);
+
+	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
+	const collectionCards = collectionIds.map((collectionId, index) => (
+		<CollectionCard
+			key={collectionId}
+			id={collectionId}
+			index={index}
+			parentIdentifier={sectionIdentifier}
+		/>
+	));
 
 	return (
 		<CityCollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
 			<HeadingSection>
-				<LH1 className={'collection-name'}>
-					{strings.formatString(
-						strings.PLACES_TO_VISIT.TITLE,
-						cityDisplayName,
-					)}
-				</LH1>
+				<LH1 className={'collection-name'}>{pageHeading}</LH1>
 			</HeadingSection>
 			<CollectionCardsSection>{collectionCards}</CollectionCardsSection>
 			<BreadCrumbContainer>

@@ -28,4 +28,10 @@ export type Props = {
 		productCardUniqueIdentifier: string | null,
 	) => void;
 	highlightedCard?: boolean;
+	onCardVisible?: (args: {
+		id: string | number;
+		cardIndex: number;
+		cardData: any;
+	}) => void;
+	sectionDataPayload?: Record<string, any>;
 };

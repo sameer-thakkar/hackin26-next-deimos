@@ -36,6 +36,7 @@ type OwnProps = {
 	onSlideChanged?: (args: Omit<SwiperSlideChangedCbProps, 'index'>) => void;
 	parentIdentifier: string;
 	arrowIconTopPosition?: string;
+	sectionDataPayload?: Record<string, any>;
 };
 
 const ProductCardList = ({
@@ -47,6 +48,7 @@ const ProductCardList = ({
 	onSlideChanged,
 	parentIdentifier = 'product-card-list',
 	arrowIconTopPosition = '50%',
+	sectionDataPayload = {},
 }: OwnProps) => {
 	const cardClassName = productIds.length
 		? 'product-card-v2'
@@ -70,6 +72,7 @@ const ProductCardList = ({
 					isProductPage={true}
 					cardIndex={index}
 					parentIdentifier={parentIdentifier}
+					sectionDataPayload={sectionDataPayload}
 				/>
 			</LazyComponent>
 		);

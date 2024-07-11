@@ -29,6 +29,7 @@ const SectionsTabCarousel: React.FC<
 	isOnCollectionsPage,
 	resetAtTop,
 	bgColor,
+	onSectionTabClick: onSectionTabClickFromProps,
 }) => {
 	const sectionObserver = useRef<IntersectionObserver | null>(null);
 	const scrollEventRef = useRef<NodeJS.Timeout | null>(null);
@@ -103,7 +104,11 @@ const SectionsTabCarousel: React.FC<
 		});
 	}, [sectionTabInfos, topOffset]);
 
-	const onSectionTabClick = async ({ lazyContainerId }: SectionTabInfo) => {
+	const onSectionTabClick = async (
+		sectionTabInfo: SectionTabInfo,
+		index: number,
+	) => {
+		const { lazyContainerId } = sectionTabInfo;
 		await onOverrideLazyload?.();
 		const target = document.getElementById(lazyContainerId);
 		if (target) {
@@ -116,6 +121,8 @@ const SectionsTabCarousel: React.FC<
 			});
 			setActiveSectionId(target.id);
 		}
+
+		onSectionTabClickFromProps?.({ sectionTabInfo, index });
 	};
 
 	useEffect(() => {
@@ -144,7 +151,7 @@ const SectionsTabCarousel: React.FC<
 
 	const isCardsArrowsRequired = innerWrapperWidth > 1200;
 
-	const sectionTabCards = sectionTabInfos.map(sectionTab => {
+	const sectionTabCards = sectionTabInfos.map((sectionTab, index) => {
 		const { title, type, entityId, isCategory, lazyContainerId } =
 			sectionTab;
 		const id = getSectionContainerId({ type, title, suffix: '_tabs' });
@@ -159,7 +166,7 @@ const SectionsTabCarousel: React.FC<
 					className={subCategoryCardClass}
 					key={id}
 					id={id}
-					onClick={() => onSectionTabClick(sectionTab)}
+					onClick={() => onSectionTabClick(sectionTab, index)}
 					categoryName={title}
 				>
 					<Conditional if={!isOnCollectionsPage}>

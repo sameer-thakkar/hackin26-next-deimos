@@ -10,6 +10,7 @@ import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -19,6 +20,7 @@ const ExpandedCategoryViewElements = ({
 	gridClassName,
 	section,
 	onScrollIntoView,
+	sectionIndex,
 }: any) => {
 	const { title, urlSlugs, tourGroups, heading } = section;
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -34,6 +36,13 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
+	const sectionDataPayload =
+		sectionIndex !== undefined
+			? {
+					[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]: sectionIndex,
+			  }
+			: {};
+
 	return (
 		<div className={className || 'expanded-category'} id={constructorId}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
@@ -52,6 +61,7 @@ const ExpandedCategoryViewElements = ({
 				className={gridClassName}
 				horizontal={true}
 				parentIdentifier={createSanitisedIdentifer(heading)}
+				sectionDataPayload={sectionDataPayload}
 			/>
 		</div>
 	);

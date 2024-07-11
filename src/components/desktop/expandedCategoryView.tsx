@@ -14,6 +14,7 @@ import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 
 const HeaderLeftContainer = styled.div`
@@ -25,6 +26,7 @@ const ExpandedCategoryViewElements = ({
 	lang,
 	section,
 	onScrollIntoView,
+	sectionIndex,
 }: any) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const productCarouselRef = useRef<SwiperRefActions>(null);
@@ -43,6 +45,12 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
+	const sectionDataPayload =
+		sectionIndex !== undefined
+			? {
+					[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]: sectionIndex,
+			  }
+			: {};
 
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
@@ -69,6 +77,7 @@ const ExpandedCategoryViewElements = ({
 				productCarouselRef={productCarouselRef}
 				onSlideChanged={onSlideChanged}
 				parentIdentifier={createSanitisedIdentifer(constructorId)}
+				sectionDataPayload={sectionDataPayload}
 			/>
 		</div>
 	);

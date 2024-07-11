@@ -12,11 +12,11 @@ import Conditional from 'Components/common/conditional';
 import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
-import { LongformWrapper } from 'Components/common/longFormContent';
 import ProductCardList from 'Components/common/productCardList';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
+import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -24,6 +24,7 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	getExitIntentConfiguration,
 	getTopProductIds,
+	trackEvent,
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
@@ -55,7 +56,12 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_EVENTS, CITY_PAGE, HOME_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+	HOME_PAGE,
+} from 'Constants/analytics';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -200,6 +206,21 @@ const CitiesPageElements = ({
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
 
+	const trackCategoryTabClick = ({
+		sectionTabInfo,
+		index,
+	}: {
+		sectionTabInfo: SectionTabInfo;
+		index: number;
+	}) => {
+		const { title } = sectionTabInfo;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CATEGORY_TAB_CLICKED,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: title,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+		});
+	};
+
 	return (
 		<CityPageContainer className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
@@ -214,6 +235,7 @@ const CitiesPageElements = ({
 						<SectionsTabCarousel
 							sectionTabInfos={sectionTabInfos}
 							onOverrideLazyload={onOverrideLazyload}
+							onSectionTabClick={trackCategoryTabClick}
 							topOffset={206}
 							resetAtTop
 						/>
@@ -326,6 +348,7 @@ const CitiesPageElements = ({
 											.SECTION_VIEWED,
 										section?.title,
 									)}
+									sectionIndex={index}
 								/>
 							</div>
 						</LazyComponent>
@@ -340,6 +363,7 @@ const CitiesPageElements = ({
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							CITY_PAGE.MUST_DO_THINGS,
 						)}
+						cityCategoryRank={sectionTabInfos?.length + 1}
 					/>
 				</LazyComponent>
 

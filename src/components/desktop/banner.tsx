@@ -118,7 +118,14 @@ const Banner = ({
 			rel={imageRedirectUrl ? 'noreferrer noopener' : null}
 			target={imageRedirectUrl ? '_blank' : null}
 			className={`slider-image-wrapper ${sliderClassNames}`}
-			onClick={trackCityBannerClick}
+			onClick={() =>
+				trackCityBannerClick({
+					index: bannerIndex,
+					link: imageRedirectUrl
+						? sanitiseURLProtocol(imageRedirectUrl)
+						: undefined,
+				})
+			}
 		>
 			<Conditional if={bannerIndex === 0}>
 				<BannerTextContainer isVideo={isVideo}>

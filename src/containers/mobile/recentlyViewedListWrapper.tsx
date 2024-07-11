@@ -9,14 +9,18 @@ import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCurrentCityCode,
 	getProductCard,
 	getRecentlyViewedProductIds,
 } from 'Utils/stateUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
 import { fetchRecentProductIdList } from 'Thunks/productList';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -59,13 +63,45 @@ const RecentlyViewedListWrapper = ({
 		'vertical-list': showAsVerticalList,
 	});
 
+	const pageHeading = strings.CTP_CFP_RECENTLY_CHECKED;
+	const parentIdentifier = createSanitisedIdentifer(pageHeading);
+	const trackViewExperienceCard = ({
+		id,
+		cardIndex,
+		cardData,
+	}: {
+		id: string | number;
+		cardIndex: number;
+		cardData: any;
+	}) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: cardData.name,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+			[ANALYTICS_PROPERTIES.RANKING]: cardIndex + 1,
+			[ANALYTICS_PROPERTIES.CITY]: cardData.cityCode,
+			...(cardData.primaryCollection?.id
+				? {
+						[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+							cardData.primaryCollection.id,
+				  }
+				: {}),
+			...(cardData.primaryCategory?.id
+				? {
+						[ANALYTICS_PROPERTIES.CATEGORY_ID]:
+							cardData.primaryCategory.id,
+				  }
+				: {}),
+		});
+	};
+
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
 			<div className='feed-container no-top-padding core-section-header-container'>
 				<Heading className='feed-elements-heading '>
-					<LH2 className={'heading-text'}>
-						{strings.CTP_CFP_RECENTLY_CHECKED}
-					</LH2>
+					<LH2 className={'heading-text'}>{pageHeading}</LH2>
 				</Heading>
 				<div
 					ref={productListRef}
@@ -90,7 +126,8 @@ const RecentlyViewedListWrapper = ({
 									isParentVisible={isListOnScreen}
 									isRecentlyViewed
 									isCardInCarousel
-									parentIdentifier={'recently-viewed-list'}
+									parentIdentifier={parentIdentifier}
+									onCardVisible={trackViewExperienceCard}
 								/>
 							) : (
 								<DummyProductCard

@@ -20,6 +20,7 @@ import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
 import { StarSvg } from 'Assets/svg/feedPage';
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
@@ -37,6 +38,7 @@ import {
 	getCurrentPage,
 	getProductCard,
 } from 'Utils/stateUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
 
 import {
@@ -46,13 +48,13 @@ import {
 import { getElementFromUniqueId } from 'Reducers/productCard';
 
 import {
+	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	CATEGORY_SUBCATEGORY_PAGE,
 } from 'Constants/analytics';
 import {
 	DESCRIPTORS,
 	GLOBAL_CITY_CODE,
-	PAGE_TYPE,
 	PRODUCT_CARD_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -107,9 +109,16 @@ const ProductCardComponent = ({
 	updateActiveProductCard,
 	updateProductCardQueue,
 	highlightedCard = false,
+	onCardVisible,
+	sectionDataPayload: sectionDataPayloadFromProps,
 }: Props) => {
 	const router = useRouter();
-
+	const isOnScreen = useOnScreen({
+		ref: productCardRef!,
+		options: {
+			threshold: 0.5,
+		},
+	});
 	const { pathname, query } = router;
 	const { lang: paramLang } = query as { lang: string };
 
@@ -134,10 +143,11 @@ const ProductCardComponent = ({
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
 
-	const handleIsActiveProductCard = (isActive: boolean) =>
+	const handleIsActiveProductCard = (isActive: boolean) => {
 		updateActiveProductCard?.(
 			isActive ? productCardUniqueIdentifier : null,
 		);
+	};
 
 	useEffect(() => {
 		if (!isProductCardActive || renderAllImages) return;
@@ -189,6 +199,16 @@ const ProductCardComponent = ({
 		productCardUniqueIdentifier,
 	]);
 
+	useEffect(() => {
+		if (productCard && id && isOnScreen) {
+			onCardVisible?.({
+				id,
+				cardIndex: cardIndex!,
+				cardData: productCard,
+			});
+		}
+	}, [isOnScreen, productCard, id]);
+
 	const handleClick = (e: any) => {
 		e.stopPropagation();
 		e.preventDefault();
@@ -222,7 +242,9 @@ const ProductCardComponent = ({
 			primaryCategory,
 			primarySubCategory,
 		} = productCard;
-		const sectionDataPayload = isOnProductCardGrid
+		const sectionDataPayload = sectionDataPayloadFromProps
+			? sectionDataPayloadFromProps
+			: isOnProductCardGrid
 			? {
 					[ANALYTICS_PROPERTIES.SECTION]:
 						CATEGORY_SUBCATEGORY_PAGE.TOP_EXPERIENCES,
@@ -230,7 +252,7 @@ const ProductCardComponent = ({
 			: {};
 
 		trackEvent({
-			eventName: 'Experience Card Clicked',
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: name,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: primaryCollection?.id,
@@ -240,6 +262,10 @@ const ProductCardComponent = ({
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: primarySubCategory?.id,
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: primarySubCategory?.name,
 			[ANALYTICS_PROPERTIES.POSITION]: cardIndex,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+			[ANALYTICS_PROPERTIES.RANKING]: cardIndex! + 1,
+			[ANALYTICS_PROPERTIES.CITY]: productCity?.cityCode,
 			'Card Type': isComparisonTable
 				? PRODUCT_CARD_TYPE.COMPARISON
 				: highlightedCard

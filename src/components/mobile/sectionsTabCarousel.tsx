@@ -102,10 +102,12 @@ const SectionsTabCarousel = ({
 	carouselSections,
 	isOnCollectionsPage = false,
 	onOverrideLazyload,
+	onSectionTabClick: onSectionTabClickFromProps,
 }: {
 	isOnCollectionsPage?: boolean;
 	onOverrideLazyload: () => void;
 	carouselSections: any;
+	onSectionTabClick?: ({ constructedId, sectionTab, index }: any) => void;
 }) => {
 	const [activeSection, setActiveSection] = React.useState(0);
 	const selfRef = React.useRef(null);
@@ -198,7 +200,11 @@ const SectionsTabCarousel = ({
 		}
 	};
 
-	const onSectionTabClick = async ({ constructedId }: any) => {
+	const onSectionTabClick = async ({
+		constructedId,
+		sectionTab,
+		index,
+	}: any) => {
 		if (onOverrideLazyload) await onOverrideLazyload();
 		const selectionElement = document.getElementById(constructedId);
 		window.scrollTo({
@@ -207,6 +213,7 @@ const SectionsTabCarousel = ({
 			left: 0,
 			behavior: 'smooth',
 		});
+		onSectionTabClickFromProps?.({ constructedId, sectionTab, index });
 	};
 
 	const sectionTabCards = carouselSections.map(
@@ -223,7 +230,9 @@ const SectionsTabCarousel = ({
 					className={subCategoryCardClass}
 					key={id}
 					id={id}
-					onClick={() => onSectionTabClick({ constructedId })}
+					onClick={() =>
+						onSectionTabClick({ constructedId, sectionTab, index })
+					}
 				>
 					<Conditional if={!isOnCollectionsPage}>
 						<CategorySubCategoryIcon

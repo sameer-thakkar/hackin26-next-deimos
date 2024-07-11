@@ -85,7 +85,6 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -412,15 +411,16 @@ const BookNowCTA = styled.div<{
 		flex-wrap: wrap;
 		row-gap: 0.75rem;
 		background-color: ${colors.WHITE};
+
 		${({ $isDiscounted }) =>
 			!$isDiscounted &&
 			css`
 				box-shadow: 0 -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 			`}
-
 		.product-price-section,
 		.btn-wrapper {
 			flex-grow: 1;
+
 			&:has(span.discount-percentage) {
 				flex-basis: 100%;
 			}
@@ -1110,6 +1110,10 @@ class ProductPageElements extends ProductPageBase {
 		const isDiscounted =
 			listingPrice &&
 			listingPrice.originalPrice > listingPrice.finalPrice;
+		const topThingsToDoHeading = strings.formatString(
+			strings.TOP_ATTRACTION.CITY,
+			cityDisplayName,
+		);
 
 		return (
 			<ProductPageWrapper
@@ -1486,10 +1490,7 @@ class ProductPageElements extends ProductPageBase {
 							>
 								<FeedSectionHeader>
 									<FeedSectionTitle>
-										{strings.formatString(
-											strings.TOP_ATTRACTION.CITY,
-											cityDisplayName,
-										)}
+										{topThingsToDoHeading}
 									</FeedSectionTitle>
 									<Link
 										href={getAllPlacesToVisitURL({
@@ -1513,6 +1514,9 @@ class ProductPageElements extends ProductPageBase {
 									cityCode={cityCode}
 									currentCollectionId={primaryCollectionId}
 									showPrice={false}
+									parentIdentifier={createSanitisedIdentifer(
+										topThingsToDoHeading,
+									)}
 								/>
 							</FeedSectionContainer>
 						</Conditional>

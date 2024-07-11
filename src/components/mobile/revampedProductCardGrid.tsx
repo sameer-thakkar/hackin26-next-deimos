@@ -9,7 +9,11 @@ import ProductCardComponent from 'Components/common/productCardComponent';
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
 import { getURLSlugForEntity } from 'Utils/productUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 type Props = {
 	productIds?: any[];
@@ -25,6 +29,7 @@ type Props = {
 	showAsVerticalList?: boolean;
 	parentIdentifier?: string;
 	hasPriorityImage?: boolean;
+	sectionDataPayload?: Record<string, any>;
 };
 const RevampedProductCardGrid = ({
 	productIds = [],
@@ -38,6 +43,7 @@ const RevampedProductCardGrid = ({
 	lang,
 	parentIdentifier = 'revamped-product-card-grid',
 	hasPriorityImage = false,
+	sectionDataPayload,
 }: Props) => {
 	const productListRef = useRef<HTMLDivElement>(null);
 	const isListOnScreen = useOnScreen({
@@ -48,6 +54,39 @@ const RevampedProductCardGrid = ({
 	});
 
 	let productCardComps = [];
+
+	const trackViewExperienceCard = ({
+		id,
+		cardIndex,
+		cardData,
+	}: {
+		id: string | number;
+		cardIndex: number;
+		cardData: any;
+	}) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: cardData.name,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+			[ANALYTICS_PROPERTIES.RANKING]: cardIndex + 1,
+			[ANALYTICS_PROPERTIES.CITY]: cardData.cityCode,
+			...(cardData.primaryCollection?.id
+				? {
+						[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+							cardData.primaryCollection.id,
+				  }
+				: {}),
+			...(cardData.primaryCategory?.id
+				? {
+						[ANALYTICS_PROPERTIES.CATEGORY_ID]:
+							cardData.primaryCategory.id,
+				  }
+				: {}),
+		});
+	};
+
 	if (productDataList.length) {
 		productCardComps = productDataList.map((productData, index) => {
 			const { productId } = productData;
@@ -71,6 +110,8 @@ const RevampedProductCardGrid = ({
 					})}
 					parentIdentifier={parentIdentifier}
 					priority={hasPriorityImage ? index === 0 : false}
+					sectionDataPayload={sectionDataPayload}
+					onCardVisible={trackViewExperienceCard}
 				/>
 			);
 		});
@@ -85,12 +126,14 @@ const RevampedProductCardGrid = ({
 					fullWidthCards={fullWidthCards}
 					isCardInCarousel
 					isParentVisible={isListOnScreen}
+					cardIndex={index}
 					className={classNames({
 						'product-card-on-visible': true,
 						'full-width-mobile-card': fullWidthCards,
 					})}
 					parentIdentifier={parentIdentifier}
 					priority={hasPriorityImage ? index === 0 : false}
+					onCardVisible={trackViewExperienceCard}
 					{...props}
 				/>
 			));

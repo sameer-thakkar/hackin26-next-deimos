@@ -15,6 +15,7 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsByPersonaId,
@@ -87,6 +88,13 @@ const TopAttractionSection = ({
 	const updatedCollectionIds = (collectionIds || []).filter(
 		(collectionId: any) => collectionId !== currentCollectionId,
 	);
+	const pageHeading = isGlobalHomePage
+		? strings.TOP_ATTRACTION.GLOBAL
+		: showCityNameInHeading
+		? strings.formatString(strings.TOP_ATTRACTION.CITY, cityName)
+		: strings.TOP_ATTRACTION.NO_CITY;
+
+	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
 
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
@@ -151,6 +159,7 @@ const TopAttractionSection = ({
 						onSlideChanged={onSlideChanged}
 						attractionsCarouselRef={attractionsCarouselRef}
 						attractionsCountLimit={attractionsCountLimit}
+						parentIdentifier={sectionIdentifier}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

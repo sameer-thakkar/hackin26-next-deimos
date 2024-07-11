@@ -28,6 +28,7 @@ interface ITopAttractionCarouselElement {
 	onSlideChanged: LateralCarouselOnSlideChanged;
 	attractionsCarouselRef: LateralCarouselRef;
 	attractionsCountLimit?: number;
+	parentIdentifier?: string;
 }
 
 const TopAttractionCarouselElement = ({
@@ -39,6 +40,7 @@ const TopAttractionCarouselElement = ({
 	onSlideChanged,
 	attractionsCarouselRef,
 	attractionsCountLimit,
+	parentIdentifier,
 }: ITopAttractionCarouselElement) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	let collectionCards = collectionIds
@@ -50,6 +52,7 @@ const TopAttractionCarouselElement = ({
 				id={collectionId}
 				showPrice={showPrice}
 				index={index}
+				parentIdentifier={parentIdentifier}
 			/>
 		));
 
@@ -126,6 +129,7 @@ const TopAttractionCarousel = connect(mapStateToProps)(
 	showAllCards: PropTypes.bool,
 	noOfCards: PropTypes.number,
 	showAlphabetically: PropTypes.bool,
+	parentIdentifier: PropTypes.string,
 };
 
 (TopAttractionCarousel as any).defaultProps = {

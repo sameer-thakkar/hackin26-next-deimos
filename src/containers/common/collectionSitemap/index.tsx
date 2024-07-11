@@ -16,6 +16,7 @@ import {
 	getCollectionSitemapFilterSlug,
 	getCollectionSitemapPageSlug,
 } from 'Utils/collectionsUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCollectionsCodes } from 'Utils/stateUtils';
@@ -210,19 +211,27 @@ const CollectionSitemap: React.FC<
 							<MwebCollectionCard
 								key={collectionId}
 								id={collectionId}
+								index={index}
 								onCardClick={() =>
 									collectionCardClick(collectionId, index)
 								}
 								appendCityCode={false}
+								parentIdentifier={createSanitisedIdentifer(
+									strings.DISCOVER_TOP_THINGS_WORLDWIDE,
+								)}
 							/>
 						) : (
 							<DwebCollectionCard
 								key={collectionId}
 								id={collectionId}
+								index={index}
 								onCardClick={() =>
 									collectionCardClick(collectionId, index)
 								}
 								appendCityCode={false}
+								parentIdentifier={createSanitisedIdentifer(
+									strings.DISCOVER_TOP_THINGS_WORLDWIDE,
+								)}
 							/>
 						),
 					)}

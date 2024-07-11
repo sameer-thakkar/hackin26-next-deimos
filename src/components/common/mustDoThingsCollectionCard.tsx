@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
@@ -10,9 +11,13 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
+import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -110,8 +115,8 @@ const CollectionsLink = styled.span`
 	display: flex;
 	align-items: center;
 	color: ${colors.CANDY_PINK};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 	svg {
 		width: 1rem;
 		height: 1rem;
@@ -129,29 +134,101 @@ const MustDoThingsCollectionCard = ({
 	collectionInfo,
 	index,
 	lang,
+	parentIdentifier,
+	sectionDataPayload = {},
 }: {
 	collectionInfo: any;
 	index: number;
 	lang: string;
+	parentIdentifier?: string;
+	sectionDataPayload?: Record<string, any>;
 }) => {
+	const cardRef = useRef<HTMLDivElement | null>(null);
 	const router = useRouter();
+	const isOnScreen = useOnScreen({
+		ref: cardRef,
+		options: {
+			threshold: 1,
+		},
+	});
 	const isDesktop = PlatformUtils.isDesktop();
-	const { cardImageUrl, heroImageUrl, displayName, subtext, urlSlugs } =
-		collectionInfo;
+	const {
+		cardImageUrl,
+		heroImageUrl,
+		displayName,
+		subtext,
+		urlSlugs,
+		id,
+		cityCode,
+		name,
+	} = collectionInfo;
 	const collectionUrlHref = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
 	});
 	const imageUrl = isDesktop ? cardImageUrl : heroImageUrl || cardImageUrl;
 
+	useEffect(() => {
+		if (isOnScreen) {
+			trackCollectionCardViewed();
+		}
+	}, [isOnScreen]);
+
 	const handleClick = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		trackCollectionCardClicked();
 		router.push(collectionUrlHref);
 	};
 
+	const trackCollectionCardClicked = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'SEO Card',
+			...(index !== undefined && {
+				[ANALYTICS_PROPERTIES.RANKING]: index,
+			}),
+			...(parentIdentifier
+				? {
+						[ANALYTICS_PROPERTIES.SECTION]:
+							getHumanReadableStringFromSanitizedIdentifier(
+								parentIdentifier,
+							),
+				  }
+				: {}),
+			...sectionDataPayload,
+		});
+	};
+
+	const trackCollectionCardViewed = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_VIEWED,
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'SEO Card',
+			...(index !== undefined
+				? {
+						[ANALYTICS_PROPERTIES.RANKING]: index,
+				  }
+				: {}),
+			...(parentIdentifier
+				? {
+						[ANALYTICS_PROPERTIES.SECTION]:
+							getHumanReadableStringFromSanitizedIdentifier(
+								parentIdentifier,
+							),
+				  }
+				: {}),
+			...sectionDataPayload,
+		});
+	};
+
 	return (
-		<StyledCard onClick={handleClick}>
+		<StyledCard onClick={handleClick} ref={cardRef}>
 			<ImageContainer>
 				<Image
 					src={imageUrl}

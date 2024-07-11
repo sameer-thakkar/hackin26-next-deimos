@@ -846,9 +846,17 @@ export const getCommonUpsellAnalyticsProperties = (
 	};
 };
 
-export const trackCityBannerClick = () => {
+export const trackCityBannerClick = ({
+	index,
+	link,
+}: {
+	index: number;
+	link?: string;
+}) => {
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.CITY_PAGE_BANNER_CLICKED,
+		[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+		...(link ? { [ANALYTICS_PROPERTIES.LINK]: link } : {}),
 	});
 };
 

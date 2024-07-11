@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
@@ -20,8 +21,9 @@ import {
 	getCurrenciesMap,
 	getCurrentCityCode,
 } from 'Utils/stateUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -107,7 +109,9 @@ const CollectionCard = ({
 	showPrice = true,
 	appendCityCode = true,
 	index,
+	parentIdentifier,
 }: any) => {
+	const cardRef = useRef<HTMLAnchorElement | null>(null);
 	const {
 		displayName,
 		cardImageUrl,
@@ -145,13 +149,52 @@ const CollectionCard = ({
 		collectionStartingPrice
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
+	const isOnScreen = useOnScreen({
+		ref: cardRef,
+		options: {
+			threshold: 1,
+		},
+	});
+
+	useEffect(() => {
+		if (isOnScreen) {
+			trackCollectionCardViewed();
+		}
+	}, [isOnScreen]);
 
 	const onClick = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
-			'Collection ID': id,
-			'Collection Name': name,
-			...(index !== undefined && { Ranking: index + 1 }),
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'Standard Card',
+			...(parentIdentifier
+				? {
+						[ANALYTICS_PROPERTIES.SECTION]:
+							getHumanReadableStringFromSanitizedIdentifier(
+								parentIdentifier,
+							),
+				  }
+				: {}),
+			...(index !== undefined && {
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			}),
+		});
+	};
+
+	const trackCollectionCardViewed = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_VIEWED,
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'Standard Card',
+			...(index !== undefined && {
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			}),
 		});
 	};
 
@@ -161,6 +204,7 @@ const CollectionCard = ({
 				className={'collection-card'}
 				as={'a'}
 				onClick={onClick}
+				ref={cardRef}
 			>
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>

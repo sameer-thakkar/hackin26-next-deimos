@@ -20,8 +20,9 @@ import {
 	getCurrenciesMap,
 	getCurrentCityCode,
 } from 'Utils/stateUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -117,6 +118,7 @@ const CollectionCard = ({
 	onCardClick,
 	appendCityCode = true,
 	index,
+	parentIdentifier,
 }: any) => {
 	const {
 		displayName,
@@ -178,9 +180,20 @@ const CollectionCard = ({
 	const onClick = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
-			'Collection ID': id,
-			'Collection Name': name,
-			...(index !== undefined && { Ranking: index + 1 }),
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'Standard Card',
+			...(index !== undefined && {
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			}),
+			...(parentIdentifier
+				? {
+						[ANALYTICS_PROPERTIES.SECTION]:
+							getHumanReadableStringFromSanitizedIdentifier(
+								parentIdentifier,
+							),
+				  }
+				: {}),
 		});
 		onCardClick?.();
 	};

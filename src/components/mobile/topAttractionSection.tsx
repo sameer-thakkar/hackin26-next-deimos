@@ -15,6 +15,7 @@ import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import { ChevronRight } from 'Assets/svg/productCard';
 
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
@@ -61,10 +62,12 @@ export const FeedSectionHeader = styled.div`
 		font-size: 10px;
 		justify-content: center;
 		align-items: center;
+
 		.view-all-link-text {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		}
+
 		svg {
 			margin-left: 0.25rem;
 			width: 0.75rem;
@@ -115,6 +118,14 @@ const TopAttractionSection = ({
 				collectionId => collectionId !== currentCollectionId,
 		  )
 		: [];
+	const pageHeading =
+		!cityCode || isGlobalHomePage
+			? strings.TOP_ATTRACTION.GLOBAL
+			: showCityNameInHeading
+			? strings.formatString(strings.TOP_ATTRACTION.CITY, cityName)
+			: strings.TOP_ATTRACTION.NO_CITY;
+	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
+
 	return (
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
 			<TopAttractionSectionWrapper
@@ -124,16 +135,7 @@ const TopAttractionSection = ({
 				<SectionContainer isCategoriesPage={isCategoriesPage}>
 					<TrackScrollIntoView callback={onScrollIntoView}>
 						<FeedSectionHeader className='core-section-header-container'>
-							<LH2 className={'heading-text'}>
-								{!cityCode || isGlobalHomePage
-									? strings.TOP_ATTRACTION.GLOBAL
-									: showCityNameInHeading
-									? strings.formatString(
-											strings.TOP_ATTRACTION.CITY,
-											cityName,
-									  )
-									: strings.TOP_ATTRACTION.NO_CITY}
-							</LH2>
+							<LH2 className={'heading-text'}>{pageHeading}</LH2>
 							<Conditional
 								if={isCityBasedEntity || isGlobalHomePage}
 							>
@@ -172,6 +174,7 @@ const TopAttractionSection = ({
 						currentCollectionId={currentCollectionId}
 						showAllCards={isGlobalHomePage}
 						attractionsCountLimit={attractionsCountLimit}
+						parentIdentifier={sectionIdentifier}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

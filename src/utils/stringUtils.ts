@@ -167,3 +167,7 @@ export const extractFirstListItem = (markdown: any) => {
 export function removeAfterCharacter(str: string, char: string) {
 	return str.slice(0, str.indexOf(char) || str.length);
 }
+
+export function getHumanReadableStringFromSanitizedIdentifier(str: string) {
+	return capitalizeFirstLetter(str.replaceAll('_', ' '));
+}

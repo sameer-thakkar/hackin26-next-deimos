@@ -9,11 +9,13 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CollectionCard from 'Components/common/mustDoThingsCollectionCard';
 
+import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -76,6 +78,7 @@ interface PropTypes {
 		displayName: string;
 	}>;
 	onScrollIntoView: () => void;
+	cityCategoryRank?: number;
 }
 
 const MustDoThingsSection = ({
@@ -83,6 +86,7 @@ const MustDoThingsSection = ({
 	cityName,
 	lang,
 	onScrollIntoView,
+	cityCategoryRank,
 }: PropTypes) => {
 	const [shownCardsCount, setShownCardsCount] = React.useState<number>(
 		MUST_DO_THINGS_CARDS_COUNT.MIN,
@@ -94,16 +98,18 @@ const MustDoThingsSection = ({
 	const filteredCollections = collectionsArray.filter(
 		collection => !!collection.subtext,
 	);
+	const sectionHeading = strings.formatString(
+		strings.MUST_DO_THINGS_IN_CITY,
+		cityName,
+	);
+
 	return (
 		<Conditional
 			if={filteredCollections.length >= MUST_DO_THINGS_CARDS_COUNT.MIN}
 		>
 			<SectionContainer>
 				<FeedSectionHeader
-					title={strings.formatString(
-						strings.MUST_DO_THINGS_IN_CITY,
-						cityName,
-					)}
+					title={sectionHeading}
 					headingType='h2'
 					onScrollIntoView={onScrollIntoView}
 				/>
@@ -116,6 +122,17 @@ const MustDoThingsSection = ({
 								index={index + 1}
 								lang={lang}
 								collectionInfo={collection}
+								parentIdentifier={createSanitisedIdentifer(
+									sectionHeading,
+								)}
+								sectionDataPayload={
+									cityCategoryRank
+										? {
+												[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]:
+													cityCategoryRank,
+										  }
+										: {}
+								}
 							/>
 						))}
 				</CollectionsWrapper>

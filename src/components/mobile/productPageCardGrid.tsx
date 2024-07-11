@@ -9,6 +9,11 @@ import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
+import { trackEvent } from 'Utils/analytics';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
 const ListWrapper = styled.div`
 	overflow: visible;
 	position: relative;
@@ -74,7 +79,7 @@ class ProductPageCardGrid extends React.PureComponent<Props> {
 		horizontal: this.props.horizontal,
 	});
 
-	mapProductIdToProps = (productId: any) => {
+	mapProductIdToProps = (productId: any, index: number) => {
 		const { showCityName } = this.props;
 		const renderImageInServer = true;
 		return {
@@ -83,7 +88,44 @@ class ProductPageCardGrid extends React.PureComponent<Props> {
 			renderImageInServer,
 			isProductPage: true,
 			parentIdenfitier: this.props.parentIdenfitier,
+			cardIndex: index,
+			onCardVisible: this.trackViewExperienceCard,
 		};
+	};
+
+	trackViewExperienceCard = ({
+		id,
+		cardIndex,
+		cardData,
+	}: {
+		id: string | number;
+		cardIndex: number;
+		cardData: any;
+	}) => {
+		const { parentIdenfitier } = this.props;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: cardData.name,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				getHumanReadableStringFromSanitizedIdentifier(
+					parentIdenfitier!,
+				),
+			[ANALYTICS_PROPERTIES.RANKING]: cardIndex + 1,
+			[ANALYTICS_PROPERTIES.CITY]: cardData.cityCode,
+			...(cardData.primaryCollection?.id
+				? {
+						[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+							cardData.primaryCollection.id,
+				  }
+				: {}),
+			...(cardData.primaryCategory?.id
+				? {
+						[ANALYTICS_PROPERTIES.CATEGORY_ID]:
+							cardData.primaryCategory.id,
+				  }
+				: {}),
+		});
 	};
 
 	render() {
