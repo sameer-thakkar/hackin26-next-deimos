@@ -102,8 +102,9 @@ export const LanguageList = ({
 			pricing,
 			variantList,
 			selectedDate,
-			lang: languages.filter((language: any) => language.code === lang)[0]
-				.code,
+			lang: languages.filter(
+				(language: any) => language?.code === lang,
+			)[0]?.code,
 		}).filter((tour: any) => !tour.hasDuplicateProperty);
 		return { sortedVariantList };
 	}, [inventoryData, lang, languages, pricing, selectedDate, language]);
