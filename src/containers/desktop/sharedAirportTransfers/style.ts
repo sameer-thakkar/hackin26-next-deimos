@@ -45,6 +45,10 @@ export const MainContentWrapper = styled.div<{
 	.search-unit-wrapper {
 		margin-bottom: 0.25rem;
 	}
+
+	.instructions-banner {
+		margin: revert;
+	}
 `;
 
 export const Section = styled.div<{ $showBottomBorder?: boolean }>`

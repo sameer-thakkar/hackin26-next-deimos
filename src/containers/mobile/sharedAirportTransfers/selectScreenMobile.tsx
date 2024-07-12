@@ -24,7 +24,6 @@ import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLo
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
-import useABTesting from 'Hooks/useABTesting';
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
@@ -57,7 +56,6 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';

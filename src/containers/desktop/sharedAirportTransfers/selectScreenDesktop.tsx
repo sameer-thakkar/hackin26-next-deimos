@@ -9,6 +9,7 @@ import { COLORS } from '@headout/fresh-aer';
 import { ClassCards } from 'Components/common/airportTransfers/sharedTransfersSelectPage/classCards';
 import { NoResultsErrorState } from 'Components/common/airportTransfers/sharedTransfersSelectPage/errorState';
 import { SearchUnit } from 'Components/common/airportTransfers/sharedTransfersSelectPage/searchUnit';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
@@ -24,7 +25,6 @@ import { useSimulatedLoading } from 'Hooks/sharedAirportTransfers/useSimulatedLo
 import { useTourFiltering } from 'Hooks/sharedAirportTransfers/useTourFiltering';
 import { useUpdateBookingDateIfNotSelected } from 'Hooks/sharedAirportTransfers/useUpdateBookingDateIfNotSet';
 import { useUpdateBookingStore } from 'Hooks/sharedAirportTransfers/useUpdateBookingStore';
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	bookingFlowPush,
@@ -34,6 +34,7 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import { getNearestDateWithFromAirportTour } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
@@ -51,7 +52,6 @@ import {
 } from 'Actions/booking';
 
 import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -301,6 +301,8 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 	const showTimeListSection =
 		!!selectedVariantId && !isPriceFetchInProgress && !isLoading;
 
+	const bookPageInstructions = getBookPageInstructions(product);
+
 	if (isPriceFetchInProgress) return <PageLoader />;
 
 	return (
@@ -315,6 +317,10 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 							onClickCloseBanner={() => setShowPromoBanner(false)}
 						/>
 					</Conditional>
+
+					{!!bookPageInstructions && (
+						<BookPageBanner markdown={bookPageInstructions} />
+					)}
 
 					<Conditional
 						if={showSingleLocationOptionToastOnDesktop.show}
