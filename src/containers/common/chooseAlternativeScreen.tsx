@@ -59,8 +59,9 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const Lottie = dynamic(() =>
-	import('@headout/aqua').then(module => module.Lottie),
+const Lottie = dynamic(
+	() => import('@headout/aqua').then(module => module.Lottie),
+	{ ssr: false },
 );
 
 const PageWrapper = styled.div`
