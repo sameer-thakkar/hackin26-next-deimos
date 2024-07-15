@@ -15,6 +15,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { trackEvent } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import {
+	getCurrentLanguageCode,
 	getProductListByCategoryIdWithSubCategoryFilter,
 	getProductListBySubCategoryId,
 	getSubCategoryFiltersDataByCategoryId,
@@ -76,9 +77,13 @@ const CityCategoryTopExperiences = ({
 	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 20 : 82;
 
 	const dispatch = useDispatch();
-	const subCategoryFiltersData = useSelector(state =>
-		getSubCategoryFiltersDataByCategoryId(state, Number(categoryId)),
-	);
+	const { subCategoryFiltersData, language } = useSelector(state => ({
+		subCategoryFiltersData: getSubCategoryFiltersDataByCategoryId(
+			state,
+			Number(categoryId),
+		),
+		language: getCurrentLanguageCode(state),
+	}));
 	const sectionHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
 	const [selectedSubCategories, setSelectedSubCategories] = useState<
@@ -118,6 +123,7 @@ const CityCategoryTopExperiences = ({
 						params: pageSortingParams,
 						cityCode,
 						subCategoryId: Number(subCategoryId),
+						lang: language,
 					}),
 				);
 			} else {
@@ -133,7 +139,17 @@ const CityCategoryTopExperiences = ({
 				);
 			}
 		},
-		[selectedSubCategories, categoryId, pageSortingParams],
+		[
+			isSubCategoryPage,
+			dispatch,
+			productListLimit,
+			pageSortingParams,
+			cityCode,
+			subCategoryId,
+			language,
+			categoryId,
+			selectedSubCategoryIds,
+		],
 	);
 
 	useEffect(() => {
