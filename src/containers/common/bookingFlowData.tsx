@@ -591,14 +591,6 @@ class BookingFlowData extends Component<
 					code: 8000,
 				},
 			});
-		}
-
-		if (
-			redirectType !== PAYMENT_METHOD.FPX_ONLINE_BANKING &&
-			(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
-				ckoSessionId ||
-				redirectResult)
-		) {
 			this.removeRedirectQueryParams();
 		}
 	};
