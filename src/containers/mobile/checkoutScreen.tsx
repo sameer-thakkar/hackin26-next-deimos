@@ -52,8 +52,12 @@ function propsGetterWrapper(WrappedComponent: any) {
 		}
 
 		beforeUnloadHandler = (e: any) => {
-			(e || window.event).returnValue = strings.CP_CONFIRM_NAVIGATION;
-			return strings.CP_CONFIRM_NAVIGATION; // Gecko + Webkit, Safari, Chrome etc.
+			const { booking } = this.props as any;
+			// Skip confirmation in case of payment's redirect
+			if (!booking?.bookingResponse?.status) {
+				(e || window.event).returnValue = strings.CP_CONFIRM_NAVIGATION;
+				return strings.CP_CONFIRM_NAVIGATION; // Gecko + Webkit, Safari, Chrome etc.
+			}
 		};
 
 		getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
