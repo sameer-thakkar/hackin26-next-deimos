@@ -248,7 +248,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
-			hsid,
 		} = this.props as any;
 		const {
 			isBookingDetailsError,
@@ -332,17 +331,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
-
-					if (
-						!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-							product.primarySubCategory?.id,
-						)
-					) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-							hsid,
-						);
-					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();

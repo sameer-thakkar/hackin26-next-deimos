@@ -131,7 +131,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			product,
-			hsid,
 		} = this.props as any;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
 			this.state;
@@ -164,17 +163,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
-
-					if (
-						!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-							product.primarySubCategory?.id,
-						)
-					) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-							hsid,
-						);
-					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
