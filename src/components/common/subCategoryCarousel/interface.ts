@@ -22,7 +22,6 @@ export type TSubCategoryCarouselElementProps = {
 	showAlphabetically?: boolean;
 	variant?: SubCategoryCarouselTabVariant;
 	trackSectionIntersection?: boolean;
-	autoScrollToActiveTab?: boolean;
 	sticky?: boolean;
 	topOffset?: number;
 	sectionIdPrefix?: string;
@@ -31,7 +30,6 @@ export type TSubCategoryCarouselElementProps = {
 		tabData: TCategoriesAndSubCategoriesInfoItem,
 		tabIndex: number,
 	) => void;
-	scrollAllInView?: boolean;
 	isOnTicketedSubCategoryPage?: boolean;
 	categoryUrlSlugs?: Record<string, string>;
 };

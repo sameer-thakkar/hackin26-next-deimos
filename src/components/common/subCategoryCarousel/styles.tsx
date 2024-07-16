@@ -41,7 +41,9 @@ export const SubCategoryCarouselContainer = styled.div<{
 	position: relative;
 	max-width: 75rem;
 	min-width: 62.5rem;
-
+	li {
+		list-style: none;
+	}
 	.prev-button-wrapper {
 		left: 0;
 		top: 1.375rem;
@@ -239,10 +241,6 @@ export const LinkContainer = styled.li<{
 }>`
 	margin-right: 0.5rem;
 	height: 100%;
-
-	&:last-child {
-		margin-right: 0;
-	}
 
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&

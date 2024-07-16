@@ -241,9 +241,7 @@ const CitySubCategoryPage = ({
 				subCategoryId={Number(subCategoryId)}
 				subCategoryCarousel
 				variant={SubCategoryCarouselTabVariant.UNDERLINED}
-				scrollAllInView
 				isSubCategoryPage
-				autoScrollToActiveTab
 				isOnTicketedSubCategoryPage={isTicketCategory}
 				categoryUrlSlugs={categoryUrlSlugs}
 				onTabClick={handleSubCategoryCarouselTabClick}

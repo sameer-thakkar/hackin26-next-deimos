@@ -248,8 +248,6 @@ const CityCategoryPage = ({
 				isTicketCategoryPage={isTicketCategory}
 				categoryUrlSlugs={categoryUrlSlugs}
 				resetTopThreshold={tabResetScrollThreshold}
-				scrollAllInView
-				autoScrollToActiveTab
 			/>
 			<div className='page-content-wrapper'>
 				<Conditional if={collectionCardIds.length >= 2}>

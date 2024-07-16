@@ -26,6 +26,7 @@ import {
 	getCategoryUrlAsPath,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
+import { debounce } from 'Utils/gen';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -36,9 +37,8 @@ import {
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const DynamicWidthContentCarousel = dynamic(
-	() => import('Components/desktop/dynamicWidthContentCarousel'),
-);
+import Swiper from '../customSwiper';
+import { SwiperRefActions } from '../customSwiper/interface';
 
 let isAutoScrolled = false;
 const SubCategoryCarousel: FC<
@@ -56,16 +56,14 @@ const SubCategoryCarousel: FC<
 	sticky,
 	topOffset = 0,
 	onAllTabClick,
-	scrollAllInView,
 	isTicketCategoryPage,
 	categoryUrlSlugs,
-	autoScrollToActiveTab,
 	resetTopThreshold = 0,
 }) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
-	const mobCarouselWrapperRef = useRef<HTMLDivElement>(null);
+	const swiperRef = useRef<SwiperRefActions | null>(null);
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const ticketSubCategoryData: TCategoriesAndSubCategoriesInfoItem[] =
 		useSelector(state =>
@@ -105,40 +103,10 @@ const SubCategoryCarousel: FC<
 					categoriesAndSubCategoriesInfo!,
 					selectedCategoryId,
 			  );
-
-	const [innerWrapperWidth, setInnerWrapperWidth] = useState(0);
 	const [activeTab, setActiveTab] = useState<string | null>(null);
-	const isCardsArrowsRequired = innerWrapperWidth > 894;
 
 	const getSectionId = (id: string) => {
 		return `${sectionIdPrefix}-${id}`;
-	};
-
-	const computeActiveTab = () => {
-		subCategoriesInfo.forEach(({ id }) => {
-			if (
-				isSubCategoryPage
-					? Number(id) === Number(subCategoryId)
-					: id === ALL_SUB_CATEGORIES
-			) {
-				setActiveTab(getSectionId(id));
-			}
-		});
-	};
-
-	const handleScroll = () => {
-		if (scrollEventRef?.current) {
-			clearTimeout(scrollEventRef.current);
-		}
-
-		scrollEventRef.current = setTimeout(() => {
-			isAutoScrolled = false;
-		}, 100);
-
-		if (window.scrollY <= resetTopThreshold && trackSectionIntersection) {
-			const sectionId = getSectionId(subCategoriesInfo[0].id);
-			setActiveTab(sectionId);
-		}
 	};
 
 	const registerIntersectionObserver = useCallback(() => {
@@ -151,7 +119,7 @@ const SubCategoryCarousel: FC<
 		};
 
 		observerRef.current = new IntersectionObserver(
-			handleSectionIntersection,
+			debounce(handleSectionIntersection, 200),
 			observerOptions,
 		);
 		subCategoriesInfo.forEach(({ id }) => {
@@ -187,77 +155,18 @@ const SubCategoryCarousel: FC<
 		[activeTab, subCategoriesInfo],
 	);
 
-	const calculateLeftOffset = (listItems: Element[], activeIndex: number) => {
-		return listItems.slice(0, activeIndex).reduce((total, current) => {
-			const tabWidth = current.getBoundingClientRect().width;
-			return total + tabWidth;
-		}, 0);
-	};
-
-	const calculateGap = (sectionTabGap: number, activeIndex: number) =>
-		sectionTabGap * activeIndex;
-
-	const scrollToActiveTab = (
-		carouselRef: HTMLDivElement,
-		carouselGap: number,
-	) => {
-		const activeIndex = subCategoriesInfo.findIndex(({ id }) => {
-			return getSectionId(id.toString()) === activeTab;
-		});
-		const listItems = Array.from(
-			document.querySelectorAll('.sub-category-filters-link'),
-		);
-		const leftOffset = calculateLeftOffset(listItems, activeIndex);
-		const gap = calculateGap(carouselGap, activeIndex);
-		if (!isDesktop) {
-			carouselRef.scrollTo({
-				left: leftOffset + gap,
-				behavior: 'smooth',
-			});
-		} else {
-			if (!activeIndex) carouselRef.style.left = `0px`;
-
-			const carouselRect = carouselRef.getBoundingClientRect();
-			const activeElement = document.getElementById(
-				`subCategoryCarouselTab-subCategory-${subCategoriesInfo[activeIndex].id}`,
-			);
-			const activeElementRect = activeElement?.getBoundingClientRect();
-			if (activeElementRect) {
-				const isHorizontalInView =
-					Math.abs(activeElementRect.left) >=
-						Math.abs(carouselRect.left) &&
-					Math.abs(activeElementRect.right) <=
-						Math.abs(carouselRect.right);
-				if (!isHorizontalInView) {
-					let newLeft = -1 * (leftOffset + gap);
-					if (newLeft !== 0) {
-						newLeft += 50;
-					}
-					carouselRef.style.left = `${newLeft}px`;
-				}
-			}
+	const handleScroll = () => {
+		if (scrollEventRef?.current) {
+			clearTimeout(scrollEventRef.current);
+		}
+		scrollEventRef.current = setTimeout(() => {
+			isAutoScrolled = false;
+		}, 100);
+		if (window.scrollY <= resetTopThreshold && trackSectionIntersection) {
+			const sectionId = getSectionId(subCategoriesInfo[0].id);
+			setActiveTab(sectionId);
 		}
 	};
-
-	const getCarouselGap = () => {
-		if (variant === SubCategoryCarouselTabVariant.DEFAULT && isDesktop)
-			return 12;
-		else if (
-			variant === SubCategoryCarouselTabVariant.DEFAULT &&
-			!isDesktop
-		)
-			return 8;
-		else if (
-			variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-			isDesktop
-		)
-			return 24;
-		else return 20;
-	};
-
-	useEffect(() => {
-		computeActiveTab();
-	}, []);
 
 	useEffect(() => {
 		window.addEventListener('scroll', handleScroll);
@@ -268,37 +177,41 @@ const SubCategoryCarousel: FC<
 	}, [resetTopThreshold]);
 
 	useEffect(() => {
-		if (isDesktop) {
-			setInnerWrapperWidth(
-				(
-					document.querySelector(
-						'.sub-category-carousel-wrapper',
-					) as any
-				)?.offsetWidth,
-			);
-		}
-	}, [isDesktop]);
-
-	useEffect(() => {
 		if (trackSectionIntersection) {
 			registerIntersectionObserver();
 		}
 	}, [registerIntersectionObserver, trackSectionIntersection]);
 
-	useEffect(() => {
-		if (activeTab && autoScrollToActiveTab) {
-			const carouselRef = isDesktop
-				? (document.querySelector(
-						'.sub-category-carousel-wrapper',
-				  ) as HTMLDivElement)
-				: mobCarouselWrapperRef.current;
-			const carouselGap = getCarouselGap();
-
-			if (carouselRef) {
-				scrollToActiveTab(carouselRef, carouselGap);
+	const computeActiveTab = () => {
+		subCategoriesInfo.forEach(({ id }) => {
+			if (
+				isSubCategoryPage
+					? Number(id) === Number(subCategoryId)
+					: id === ALL_SUB_CATEGORIES
+			) {
+				setActiveTab(getSectionId(id));
 			}
-		}
-	}, [activeTab]);
+		});
+	};
+	useEffect(() => {
+		//slide to active index on mount
+		computeActiveTab();
+	}, []);
+
+	useEffect(() => {
+		//slide to active index on change of activeTab
+		const activeIndex = subCategoriesInfo.findIndex(({ id }) => {
+			return getSectionId(id.toString()) === activeTab;
+		});
+		if (activeIndex >= 0)
+			swiperRef.current?.scrollToSlide(
+				isDesktop
+					? activeIndex > 0
+						? activeIndex - 1
+						: activeIndex
+					: activeIndex,
+			);
+	}, [subCategoriesInfo, activeTab]);
 
 	const subCollectionCards = subCategoriesInfo.map((subCategory, index) => {
 		const { as, id } = subCategory;
@@ -344,16 +257,7 @@ const SubCategoryCarousel: FC<
 		);
 	});
 
-	const settings = {
-		className: 'cities-card-list',
-		innerWrapperClassName: 'sub-category-carousel-wrapper',
-		isSubCategoryCarousel: true,
-		scrollAllInView,
-	};
-
 	const containerClass = classNames({
-		'horizontal-scroll-wrapper': true,
-		'no-arrow-button-city-search': !isCardsArrowsRequired,
 		'cities-list-v2-scroll-wrapper': true,
 	});
 
@@ -365,18 +269,28 @@ const SubCategoryCarousel: FC<
 					className={containerClass}
 					$sticky={sticky}
 				>
-					<DynamicWidthContentCarousel {...settings}>
+					<Swiper
+						slideWidth='variable'
+						showBlurNearEdges
+						nextPrevControls='show'
+						nextPrevControlPosX='0px'
+						nextPrevControlSize='medium'
+						swiperRef={swiperRef}
+					>
 						{subCollectionCards}
-					</DynamicWidthContentCarousel>
+					</Swiper>
 				</SubCategoryCarouselContainer>
 			</SubCategoryCarouselWrapper>
 			<SubCategoryCarouselWrapper $sticky={sticky}>
-				<MobileSubCategoryCarouselContainer
-					$variant={variant}
-					className='sub-category-carousel-wrapper'
-					ref={mobCarouselWrapperRef}
-				>
-					{subCollectionCards}
+				<MobileSubCategoryCarouselContainer $variant={variant}>
+					<Swiper
+						slideWidth='variable'
+						showBlurNearEdges
+						nextPrevControls='hide'
+						swiperRef={swiperRef}
+					>
+						{subCollectionCards}
+					</Swiper>
 				</MobileSubCategoryCarouselContainer>
 			</SubCategoryCarouselWrapper>
 		</RenderOneOf>
