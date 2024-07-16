@@ -2,8 +2,6 @@ import cookies from 'nookies';
 
 import { COOKIE, TIME } from 'Constants/constants';
 
-import 'isomorphic-fetch';
-
 import { setCurrencyCookie } from './cookieUtils';
 import { log } from './logUtils';
 import { getQueryObjectFromUrl } from './urlUtils';

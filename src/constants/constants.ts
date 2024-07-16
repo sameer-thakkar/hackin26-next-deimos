@@ -1110,6 +1110,9 @@ export const QUERY_PARAM = {
 	ATRIBUTION_CHANNEL_ID: 'ci',
 	ATRIBUTION_CHANNEL_META: 'cm',
 	PARTNER_TRACE_ID: 'partner_trace_id',
+	UTM_SOURCE: 'utm_source',
+	UTM_CONTENT: 'utm_content',
+	UTM_TERM: 'utm_term',
 };
 
 export const LSCACHE_PARAM = {

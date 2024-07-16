@@ -16,6 +16,7 @@ type THOAttribution = {
 
 const MAX_ATTRIBUTION_LENGTH = 20;
 const BLACK_LISTED_ROUTES = ['/book/'];
+const CM_SEPARATOR = '_';
 
 const useAttribution = () => {
 	const onAttemptAttribution = useCallback(() => {
@@ -26,6 +27,10 @@ const useAttribution = () => {
 		const searchParams = new URLSearchParams(search ?? '?');
 		const ci = searchParams.get(QUERY_PARAM.ATRIBUTION_CHANNEL_ID);
 		const cm = searchParams.get(QUERY_PARAM.ATRIBUTION_CHANNEL_META);
+		const utmSource = searchParams.get(QUERY_PARAM.UTM_SOURCE);
+		const utmContent = searchParams.get(QUERY_PARAM.UTM_CONTENT);
+		const utmTerm = searchParams.get(QUERY_PARAM.UTM_TERM);
+		const affiliateCode = searchParams.get(QUERY_PARAM.AFFILIATE_CODE);
 		const currentHost = getNakedDomain(host);
 		/**
 		 * PS: is likely direct traffic, not guaranteed.
@@ -64,11 +69,32 @@ const useAttribution = () => {
 			currentAttr = [];
 		}
 		const originalAttrLen = currentAttr.length;
-		const recentMostAttr = currentAttr[
-			originalAttrLen - 1
-		] as THOAttribution;
+		const recentMostAttr = currentAttr[originalAttrLen - 1];
 
 		switch (true) {
+			// Legacy Affiliate Traffic
+			case !!affiliateCode && !ci?.length: {
+				const affiliateType = utmSource?.includes('impact')
+					? 'impact'
+					: 'internal';
+				const linkSource = utmContent || 'null'; // link/gallery/calendar | widget types
+				const keyword = utmTerm || 'null';
+				currentAttr.push({
+					ci: '4',
+					cm: [
+						affiliateCode || '',
+						affiliateType,
+						linkSource,
+						keyword,
+					]
+						.map(string => string.replace(/_/gi, '-'))
+						.join(CM_SEPARATOR), // EK3iDg _ internal _ gallery _ Eiffel-Tower _ null
+					ts: Date.now(),
+					...(referrer && { ref: referrer }),
+					lp: queryStrippedHref,
+				});
+				break;
+			}
 			// external traffic
 			case !isInlinkTraffic && !!ci?.length:
 				currentAttr.push({
@@ -109,9 +135,7 @@ const useAttribution = () => {
 		}
 
 		if (originalAttrLen !== currentAttr.length) {
-			const newAttribution = currentAttr[
-				originalAttrLen - 1
-			] as THOAttribution;
+			const newAttribution = currentAttr[currentAttr.length - 1];
 
 			// If newAttr is identical to recentMostAttr, remove old entry.
 			if (
