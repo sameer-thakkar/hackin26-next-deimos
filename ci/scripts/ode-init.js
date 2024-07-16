@@ -5,7 +5,7 @@ const JS_REPLACEMENTS = {
 	'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.test-headout.com`,
 	'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
 	'calipso.test-headout.internal': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
-	'api-ho-internal.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
+	'api-ho.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
 	'headout-calipso.headout-calipso.svc.cluster.local': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
 	'"test"': '"ondemand"',
 };

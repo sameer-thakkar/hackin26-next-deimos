@@ -69,14 +69,7 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }) => {
 		return getApiBaseUrl();
 	}
 
-	if (isServer()) {
-		return (
-			process.env.NEXT_PUBLIC_API_CDN_BASE_URL_INTERNAL ||
-			process.env.NEXT_PUBLIC_API_CDN_BASE_URL
-		);
-	}
-
-	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
+	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 };
 
 /**

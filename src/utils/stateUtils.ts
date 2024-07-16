@@ -8,6 +8,7 @@ import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
 	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
@@ -923,13 +924,13 @@ export const getFetchPoiInfoBaseApiUrl = (
 ) => {
 	let baseUrl;
 	if (poiId) {
-		baseUrl = `${getApiCDNBaseUrl(state)}/api/v1/pois/${poiId}`;
+		baseUrl = `${getApiCDNBaseUrlV2(state)}/api/v1/pois/${poiId}`;
 	} else if (tourgroupId) {
-		baseUrl = `${getApiCDNBaseUrl(
+		baseUrl = `${getApiCDNBaseUrlV2(
 			state,
 		)}/api/v6/tour-groups/${tourgroupId}/pois`;
 	} else if (collectionId) {
-		baseUrl = `${getApiCDNBaseUrl(
+		baseUrl = `${getApiCDNBaseUrlV2(
 			state,
 		)}/api/v1/collection/${collectionId}/pois`;
 	}
