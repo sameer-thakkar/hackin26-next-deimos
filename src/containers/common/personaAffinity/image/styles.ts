@@ -99,7 +99,6 @@ export const PersonaImageContainer = styled.div<{ $isHeader?: boolean }>`
 	justify-content: center;
 	align-items: center;
 	${({ $isHeader }) => ($isHeader ? headerImageStyles : entryBoxImageStyles)}
-
 	position: relative;
 
 	svg {
@@ -116,5 +115,9 @@ export const PersonaImageContainer = styled.div<{ $isHeader?: boolean }>`
 		border-radius: var(--image-br, 0);
 		transition: all 0.3s;
 		transition-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+	}
+
+	@media only screen and (min-width: 768px), print {
+		gap: 0.375rem;
 	}
 `;

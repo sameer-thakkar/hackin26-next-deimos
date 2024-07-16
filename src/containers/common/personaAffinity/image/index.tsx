@@ -5,8 +5,6 @@ import {
 
 import Image from 'Components/common/image';
 
-import PersonaPaperOverlay from 'Assets/svg/personaPaperOverlay';
-
 type Props = {
 	imageUrl?: string;
 	height?: number;
@@ -38,7 +36,6 @@ const PersonaImage = ({
 						width={width}
 						alt={alt}
 					/>
-					<PersonaPaperOverlay />
 				</>
 			)}
 			{displayName && <PersonaTitle>{displayName}</PersonaTitle>}
