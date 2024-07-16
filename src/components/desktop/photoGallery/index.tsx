@@ -99,6 +99,7 @@ const PhotoGallery = ({
 		reviews,
 		onActiveIndexChange,
 	});
+	const jumpToIndexRef = useRef<number>(jumpToIndex);
 
 	useEffect(() => {
 		setActiveIndex(0);
@@ -126,6 +127,10 @@ const PhotoGallery = ({
 		});
 	}, [activeElementRef.current]);
 
+	useEffect(() => {
+		jumpToIndexRef.current = jumpToIndex;
+	}, [jumpToIndex]);
+
 	const GalleryTabClassnames = classNames({
 		active: activeSection === TAB_STATES.GALLERY,
 	});
@@ -144,6 +149,31 @@ const PhotoGallery = ({
 		handleTabClick(TAB_STATES.GALLERY);
 		onClose();
 	};
+
+	const handleKeyDown = (event: KeyboardEvent) => {
+		switch (event.key) {
+			case 'ArrowLeft':
+				if (jumpToIndexRef.current > 0) {
+					ref.current?.prevSlide();
+				}
+				break;
+			case 'ArrowRight':
+				if (jumpToIndexRef.current < mediaList.length - 1) {
+					ref.current?.nextSlide();
+				}
+
+				break;
+			default:
+				break;
+		}
+	};
+
+	useEffect(() => {
+		window.addEventListener('keydown', handleKeyDown);
+		return () => {
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	}, []);
 
 	useCaptureClickOutside(modalRef, handleCloseGallery);
 

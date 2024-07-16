@@ -94,6 +94,10 @@ const BookNowCard = styled.div`
 			box-shadow: 0 3px 4px ${colors.GREY.LIGHTEST};
 		}
 
+		:focus {
+			outline: none;
+		}
+
 		&.is-disabled {
 			cursor: not-allowed;
 

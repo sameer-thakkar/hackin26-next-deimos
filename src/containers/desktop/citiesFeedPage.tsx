@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
@@ -37,6 +37,7 @@ import {
 	getCategoryFeedSections,
 	getCitiesMap,
 	getCurrentCountryCode,
+	getCurrentLanguageCode,
 	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
@@ -173,9 +174,10 @@ const CitiesPageElements = ({
 }: any) => {
 	const recommendedProductsCarouselRef = useRef<SwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
+	const language = useSelector(state => getCurrentLanguageCode(state));
 
 	useEffect(() => {
-		onMountDispatch({ cityCode, cookies });
+		onMountDispatch({ cityCode, cookies, lang: language });
 	}, []);
 
 	useEffect(() => {
@@ -425,7 +427,7 @@ const CitiesPageElements = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang } = query;
+	const lang = getCurrentLanguageCode(state);
 	const cityCode = getApiString(ownProps.router.query.city);
 	const sections = getCategoryFeedSections(state, cityCode) || [];
 	sections.forEach((section: any) => {
@@ -472,14 +474,14 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		dispatch(
 			fetchCategoryFeed({
 				cityCode,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.router.query.lang || ownProps.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.router.query.lang || ownProps.lang,
 			}),
 		);
 	},
@@ -489,7 +491,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				fetchProductList({
 					cityCode,
 					params: getCategoryParams(category),
-					lang: ownProps.router.query.lang,
+					lang: ownProps.router.query.lang || ownProps.lang,
 				}),
 			);
 		});
@@ -500,14 +502,14 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		dispatch(
 			fetchCategoryFeed({
 				cityCode,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.router.query.lang || ownProps.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.router.query.lang || ownProps.lang,
 			}),
 		);
 	},
