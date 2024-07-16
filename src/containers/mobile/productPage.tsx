@@ -1180,6 +1180,7 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						cookies={cookies}
 						poiInfo={poiInfo}
+						lang={isSwitchedToOriginalLang ? 'en' : lang}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

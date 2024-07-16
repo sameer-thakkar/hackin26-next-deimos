@@ -942,11 +942,10 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</RenderOneOf>
 						</TopWrapper>
-
 						<DetailsWrapper className='details-wrapper'>
 							<LongDescriptors
 								product={product}
-								lang={lang}
+								lang={isSwitchedToOriginalLang ? 'en' : lang}
 								poiInfo={poiInfo}
 							/>
 							<Conditional if={isContentTranslating}>

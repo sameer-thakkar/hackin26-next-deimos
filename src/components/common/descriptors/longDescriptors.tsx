@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -245,7 +245,7 @@ const LongDescriptors = ({
 		},
 	};
 
-	useEffect(() => {
+	const getDescriptorsData = useCallback(() => {
 		const availableDescriptors = descriptors
 			.filter(
 				(descriptor: TProductDescriptor) =>
@@ -435,8 +435,13 @@ const LongDescriptors = ({
 			(code: string) => availableDescriptors.includes(code),
 		).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
 
+		return mappedDescriptorsList;
+	}, [lang]);
+
+	useEffect(() => {
+		const mappedDescriptorsList = getDescriptorsData();
 		setExperienceDescriptors(mappedDescriptorsList);
-	}, []);
+	}, [getDescriptorsData]);
 
 	return (
 		<LongDescriptorsWrapper>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
@@ -23,13 +23,7 @@ type Props = {
 	poiInfo?: any;
 };
 
-const ProductOverview = ({
-	product,
-	// @ts-expect-error TS(6133): 'cookies' is declared but its value is never read.
-	cookies,
-	lang,
-	poiInfo,
-}: Props) => {
+const ProductOverview: FC<Props> = ({ product, lang, poiInfo }) => {
 	return (
 		<Wrapper>
 			<Conditional if={isTourGroupOpenDated(product)}>
