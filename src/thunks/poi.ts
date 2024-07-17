@@ -6,7 +6,8 @@ import {
 	getFetchPoiInfoBaseApiUrl,
 	shouldFetch,
 } from 'Utils/stateUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import fetch from 'Utils/fetchWrapper';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -143,7 +144,7 @@ export const batchFetchPOIInfo =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
-		const urlBase = `${getApiCDNBaseUrl({
+		const urlBase = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v1/pois`;
 		const url = addQueryParamsToUrl(urlBase, {

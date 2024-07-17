@@ -7,7 +7,6 @@ import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
-	getApiCDNBaseUrl,
 	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 

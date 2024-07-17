@@ -14,7 +14,7 @@ import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
@@ -99,7 +99,7 @@ export const fetchCollectionsInfoById =
 
 		const queryString = queryParams.filter(query => !!query).join('&');
 
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/${id}/sections?${queryString}`;
 
@@ -224,7 +224,7 @@ export const fetchCollections =
 		const personaParam = personaAffinityId
 			? `&personaAffinityId=${personaAffinityId}`
 			: '';
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}${personaParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
@@ -303,7 +303,7 @@ export const fetchCollectionBasicsByIds =
 			typeof collectionIds === 'object'
 				? collectionIds.join()
 				: collectionIds;
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection?ids[]=${collectionIdParam}`;
 
