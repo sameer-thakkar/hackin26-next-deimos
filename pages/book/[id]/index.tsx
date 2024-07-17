@@ -485,18 +485,18 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 		pricing = getPricing(store.getState(), id);
 
+		await Promise.all(calendarAPIFetchPromises);
+
 		const tourMinInventoryData = getCalendarInventories(
 			store.getState(),
 			id,
 		);
-
 		const isDefaultDateValid = hasValidDate(
 			tourMinInventoryData,
 			defaultSelectedDate,
 		);
 
 		await Promise.all([
-			...calendarAPIFetchPromises,
 			...airportTransferForTourCitiesPromise,
 			...hohoItineraryPromise,
 			fetchAndSetCustomFieldsToPricingStore({
@@ -504,6 +504,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				state: store.getState(),
 				dispatch: store.dispatch,
 			}),
+
 			store.dispatch(
 				fetchPricingForRange({
 					productId: id,
