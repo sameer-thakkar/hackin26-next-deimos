@@ -206,13 +206,15 @@ CategoryPage.getInitialProps = async ({
 			})
 			?.filter((id: number) => id);
 
-		pagePromisesList.push(
-			store.dispatch(
-				batchFetchPOIInfo({
-					poiIds: topCollectionPOIIds,
-				}),
-			),
-		);
+		if (topCollectionPOIIds?.length) {
+			pagePromisesList.push(
+				store.dispatch(
+					batchFetchPOIInfo({
+						poiIds: topCollectionPOIIds,
+					}),
+				),
+			);
+		}
 
 		if (isTicketCategory) {
 			await store.dispatch(
