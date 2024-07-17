@@ -51,6 +51,7 @@ export const LanguageVariantSwipeSheet = ({
 			}),
 			languageSelected: langSelected,
 		});
+
 		const sortedVariantList = getVariantOrdering({
 			pricing,
 			variantList,

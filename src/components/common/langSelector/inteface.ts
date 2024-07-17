@@ -1,7 +1,7 @@
 export type commonProps = {
 	id: string;
 	onClosestAvailableClick: (val?: any) => void;
-	onTourClick?: (lang: string | null) => void;
+	onTourClick?: (lang: string | null, isDefaultSelection?: boolean) => void;
 	onDefaultTourNotAvailable?: () => void;
 	selectByDefault?: boolean;
 	languageSelected: string | null;
@@ -10,6 +10,9 @@ export type commonProps = {
 	clearBookingObjectOnLangChange?: boolean;
 	isDropdownOpen?: boolean;
 	toggleAutoScrollTimeEl?: Function;
+	subStage?: any;
+	showTimeStep?: boolean;
+	couponCode?: any;
 };
 
 export type onTourSelectProps = {
@@ -20,6 +23,7 @@ export type onTourSelectProps = {
 	defaultSelection?: boolean;
 	tourObj: any;
 	isNextAvailable?: boolean;
+	userTriggered?: boolean;
 };
 
 export type LanguageListItemProps = {
@@ -35,4 +39,7 @@ export type LanguageListItemProps = {
 	isSelected: boolean;
 	onTourSelect: (props: onTourSelectProps) => void;
 	id: string;
+	subStage?: any;
+	showTimeStep?: boolean;
+	couponCode?: any;
 };

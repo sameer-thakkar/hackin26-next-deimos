@@ -34,7 +34,9 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
+	getFilteredVariantList,
 	getGuidedTourLanguageCode,
+	getLanguageToursFiltered,
 	getLanguageVsTourIdMapping,
 	isSingleDateProduct,
 	isUnavailableProduct,
@@ -471,6 +473,8 @@ class SelectScreen extends React.Component<
 		const selectedTour = pricing.tourMap[selectedTourId ?? '']?.[0];
 		const selectedTourLanguage = getGuidedTourLanguageCode(selectedTour);
 
+		if (!languageSelected && !selectedTourId) return <></>;
+
 		const nextRoute = getBookingFlowRoute({
 			lang,
 			stage,
@@ -601,8 +605,21 @@ class SelectScreen extends React.Component<
 			isPriceFetchInProgress,
 			subStage,
 			showLangFiltersExperiment,
-		} = this.props;
+			pricing,
+			selectedDate,
+			inventoryData,
+			selectedTourId,
+		} = this.props as any;
+
 		const { languageSelected } = this.state;
+
+		const langVariantList = getFilteredVariantList({
+			pricing,
+			selectedDate,
+			inventoryData,
+			filterAdditionalProperty: TOUR_PROPERTIES.LANG,
+		}) as any;
+
 		if ((!this.showLanguageFilters && showLangFiltersExperiment) || !id)
 			return null;
 		return (
@@ -611,11 +628,36 @@ class SelectScreen extends React.Component<
 					id={id}
 					onClosestAvailableClick={this.onClickClosestAvailableDate}
 					clearBookingObjectOnLangChange={subStage === ''}
-					selectByDefault
+					selectByDefault={Boolean(selectedTourId)}
 					languageSelected={languageSelected}
 					showLoading={isPriceFetchInProgress}
-					onTourClick={(lang?: string | null) => {
-						this.setState({ languageSelected: lang });
+					onTourClick={(
+						lang?: string | null,
+						userTriggered?: boolean,
+					) => {
+						this.setState({
+							languageSelected: lang,
+						});
+
+						if (!userTriggered) return;
+
+						const variantList = getLanguageToursFiltered({
+							tourList: getFilteredVariantList({
+								pricing,
+								selectedDate,
+								inventoryData,
+							}),
+							languageSelected: lang as any,
+						});
+
+						if (
+							variantList?.length > 1 &&
+							langVariantList?.length > 1
+						) {
+							this.setState({
+								showTicketSwipeSheet: true,
+							});
+						}
 					}}
 				/>
 			</LanguageListWrapper>

@@ -22,6 +22,7 @@ import {
 	isSingleDateProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getListingPrice } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -117,9 +118,11 @@ export const LanguageList = ({
 		defaultSelection,
 		tourObj,
 		isNextAvailable,
+		userTriggered,
 	}: onTourSelectProps) => {
 		const lang = getGuidedTourLanguageCode(tourObj);
-		onTourClick?.(lang);
+
+		onTourClick?.(lang, userTriggered);
 		if (isSelected) return;
 		const { startTime, startDate } = scheduleInventory || {};
 		const { inventoryMap } = pricing;
@@ -225,6 +228,7 @@ export const LanguageList = ({
 		const selectedTourLanguage = getGuidedTourLanguageCode(
 			pricing?.tourMap?.[selectedTourId]?.[0],
 		);
+
 		if (
 			sortedVariantList &&
 			selectedTourLanguage !== languageSelected &&
@@ -233,6 +237,7 @@ export const LanguageList = ({
 			const defaultLanguage =
 				(selectedTourLanguage || languageSelected) ??
 				getGuidedTourLanguageCode(sortedVariantList[0].tour);
+
 			const filteredTourList = sortedVariantList.filter(
 				(tour: any) =>
 					getGuidedTourLanguageCode(tour.tour) === defaultLanguage,
@@ -257,15 +262,6 @@ export const LanguageList = ({
 	}, [sortedVariantList]);
 
 	useEffect(() => {
-		if (!languageSelected) return;
-		const selectedTour = sortedVariantList.filter(
-			(tour: any) =>
-				getGuidedTourLanguageCode(tour.tour) === languageSelected,
-		)[0];
-		if (!selectedTour.isAvailable && !selectByDefault) onTourClick?.(null);
-	}, [selectedDate]);
-
-	useEffect(() => {
 		if (showLoading) return;
 		trackEvent({
 			eventName: 'Variants Viewed',
@@ -279,6 +275,15 @@ export const LanguageList = ({
 			}),
 		});
 	}, [isDropdownOpen, showLoading]);
+
+	useEffect(() => {
+		if (!languageSelected) return;
+		const selectedTour = sortedVariantList.filter(
+			(tour: any) =>
+				getGuidedTourLanguageCode(tour.tour) === languageSelected,
+		)[0];
+		if (!selectedTour.isAvailable && !selectByDefault) onTourClick?.(null);
+	}, [selectedDate]);
 
 	if (sortedVariantList.length === 1)
 		return (

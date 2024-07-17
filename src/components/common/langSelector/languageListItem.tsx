@@ -13,13 +13,29 @@ import SkeletonLoader from 'Components/common/skeletonLoader';
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
-import { getGuidedTourLanguageCode } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getGuidedTourLanguageCode,
+} from 'Utils/bookingFlowUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
-import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import {
+	getFirstAvailableTour,
+	getSavingsPercent,
+	getSavingsString,
+	isSingleVariantProduct,
+} from 'Utils/productUtils';
+import {
+	getBooking,
+	getCurrentLanguageCode,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const LanguageListItem = ({
@@ -34,7 +50,16 @@ export const LanguageListItem = ({
 	showLoading,
 }: LanguageListItemProps) => {
 	const dispatch = useDispatch();
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+
+	const { lang, booking, product, pricing } = useSelector(state => {
+		return {
+			lang: getCurrentLanguageCode(state),
+			booking: getBooking(state, id),
+			product: getProduct(state, id),
+			pricing: getPricing(state, id),
+		};
+	});
+
 	const {
 		tour,
 		inventory,
@@ -71,6 +96,7 @@ export const LanguageListItem = ({
 			defaultSelection: false,
 			tourObj: tour,
 			isNextAvailable,
+			userTriggered: true,
 		});
 	};
 
