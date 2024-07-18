@@ -764,7 +764,8 @@ export const getDesktopFlowStage = (
 			!isPrivateAirportTransfer &&
 			!isSharedAirportTransfer &&
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
-			flowType !== BOOKING_FLOW_TYPE.RESERVATION
+			flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
+			flowType !== BOOKING_FLOW_TYPE.COMBO
 		) {
 			flowStage = isExternalSeatmapProduct(product)
 				? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
