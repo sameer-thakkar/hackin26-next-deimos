@@ -14,6 +14,7 @@ export const cityActions = {
 	REQUEST_CITIES: 'REQUEST_CITIES',
 	RECEIVE_CITIES: 'RECEIVE_CITIES',
 	REQUEST_CITIES_V2: 'REQUEST_CITIES_V2',
+	TRIM_CITIES: 'TRIM_CITIES',
 };
 
 // @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
@@ -54,9 +55,9 @@ export const receiveCities = (json: any, url: any) => ({
 	receivedAt: Date.now(),
 });
 
-export const receiveCloseByCities = (codes: any) => ({
-	type: ActionTypes.RECEIVE_NEARBY_CITY_CODES,
-	codes,
+export const receiveCloseByCities = (cities: any) => ({
+	type: ActionTypes.RECEIVE_CLOSEBY_CITY_CODES,
+	cities,
 });
 
 export const receiveNearByCities = (codes: any, url: any) => ({
@@ -77,4 +78,13 @@ export const receiveCityListByParams = (payload: {
 }) => ({
 	type: ActionTypes.RECEIVE_CITIES_LIST,
 	payload,
+});
+
+export const trimCities = ({
+	retainCityCount,
+}: {
+	retainCityCount: number;
+}) => ({
+	type: cityActions.TRIM_CITIES,
+	retainCityCount,
 });

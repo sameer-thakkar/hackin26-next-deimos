@@ -18,6 +18,7 @@ import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
 	handleSearchBarDropdownEvent,
@@ -25,7 +26,6 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getDetailedCollectionData } from 'Utils/categoryUtils';
-import { getDetailedCityData } from 'Utils/cityUtils';
 import { getCollectionLimit } from 'Utils/collectionsUtils';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
@@ -33,7 +33,6 @@ import {
 	getActiveModal,
 	getAllCollectionIds,
 	getCitiesMap,
-	getCloseByCityCodes,
 	getCollectionsMap,
 	getCurrentCity,
 	getCurrentLanguageCode,
@@ -71,14 +70,9 @@ const NoSearchResults = dynamic(
 
 const UNIVERSAL_SEARCH_RESULTS_WRAPPER = 'universal-search-results-wrapper';
 
-const UniversalSearch = ({
-	visible,
-	onClose,
-	setFetchNearbyCities,
-}: TProps) => {
+const UniversalSearch = ({ visible, onClose }: TProps) => {
 	const {
 		citiesMap,
-		closeByCityCodes,
 		currentCity,
 		lang,
 		collectionsMap,
@@ -87,7 +81,6 @@ const UniversalSearch = ({
 		currentPage,
 	}: TReduxStateProps = useSelector(state => ({
 		citiesMap: getCitiesMap(state),
-		closeByCityCodes: getCloseByCityCodes(state),
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
 		collectionsMap: getCollectionsMap(state),
@@ -103,12 +96,18 @@ const UniversalSearch = ({
 	const [universalInputValue, setUniversalInputValue] = useState('');
 	const [isUniversalSearchInputFocused, setIsUniversalSearchInputFocused] =
 		useState(false);
+	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
+		useState(false);
 	const {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 	} = useSearchResults(universalInputValue);
+
+	const { closeByCities } = useFetchCloseByCities({
+		shouldFetchClosebyCities,
+	});
 
 	const recentCitySearches = getRecentEntitiesFromLocalStore(
 		RECENTLY_VIEWED_ENTITIES,
@@ -119,7 +118,7 @@ const UniversalSearch = ({
 		currentCity,
 	});
 	const showCloseByCities =
-		closeByCityCodes?.length > 0 &&
+		closeByCities?.length > 0 &&
 		!universalInputValue &&
 		!(recentCitySearches?.length > 0);
 	const showRecentSearches =
@@ -161,7 +160,7 @@ const UniversalSearch = ({
 		handleSearchBarDropdownEvent({
 			initialState,
 		});
-		setFetchNearbyCities?.();
+		setShouldFetchClosebyCities(true);
 		setIsUniversalSearchInputFocused(true);
 	};
 
@@ -268,7 +267,6 @@ const UniversalSearch = ({
 		universalInputValue &&
 		!isFetchingResults &&
 		!combinedSearchResults.length;
-	const detailedCityData = getDetailedCityData(closeByCityCodes, citiesMap);
 	const detailedCollectionData = getDetailedCollectionData(
 		collectionIds,
 		collectionsMap,
@@ -328,7 +326,7 @@ const UniversalSearch = ({
 						<Conditional if={showCloseByCities}>
 							<SearchResults
 								title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
-								results={detailedCityData}
+								results={closeByCities}
 								numberOfResults={3}
 								isNearBy
 								handleResultsClick={handleResultsClick}

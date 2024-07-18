@@ -7,8 +7,10 @@ import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getCityCodes,
 	getCurrentLanguageCode,
 	getCurrentPage,
+	getTotalCitiesCount,
 	shouldFetch,
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -23,20 +25,27 @@ import {
 import { purgeCityUrlCache } from 'Actions/fetch';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+const shouldFetchCities = (state: any) => {
+	const currentCitiesCount = getCityCodes(state)?.length;
+	const totalCities = getTotalCitiesCount(state);
+	return !currentCitiesCount || currentCitiesCount < totalCities;
+};
+
 export const fetchCities = () => (dispatch: any, getState: any) => {
+	const state = getState();
 	const isDesktop = PlatformUtils.isDesktop();
 	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
 	const currentLanguageCode = getCurrentLanguageCode(getState());
 
 	const url = `${getApiCDNBaseUrl({
-		state: getState(),
+		state,
 	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
-
-	if (!shouldFetch(getState(), url, 180)) return Promise.resolve();
 
 	dispatch(purgeCityUrlCache());
 	dispatch(requestCities());
 	const options = getBaseRequestOptions(getState());
+
+	if (!shouldFetchCities(state)) return Promise.resolve();
 
 	return fetch(url, options)
 		.then(response => response.json())

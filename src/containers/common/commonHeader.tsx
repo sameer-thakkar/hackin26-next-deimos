@@ -52,7 +52,6 @@ const CommonHeader = (props: any) => {
 	const {
 		router: { query, pathname, asPath },
 		currentPage,
-		setFetchNearbyCities,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
@@ -98,7 +97,6 @@ const CommonHeader = (props: any) => {
 		<DesktopHeader
 			key='desktop-header'
 			location={location}
-			setFetchNearbyCities={setFetchNearbyCities}
 			paramLang={lang}
 			transparentBar={transparentBar}
 		/>
@@ -110,7 +108,6 @@ const CommonHeader = (props: any) => {
 			show={shouldShowStickyHeaderFooter(location)}
 			// @ts-expect-error TS(2322): Type '{ key: string; show: boolean; location: { qu... Remove this comment to see the full error message
 			location={location}
-			setFetchNearbyCities={setFetchNearbyCities}
 			transparentBar={transparentBar}
 		/>
 	);

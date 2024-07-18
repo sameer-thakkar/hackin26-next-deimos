@@ -990,8 +990,6 @@ class HeaderElements extends React.Component<
 			currencyCode,
 			languageMap,
 			languageCode,
-			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
-			setFetchNearbyCities,
 			currentPage,
 			transparentBar,
 		} = this.props;
@@ -1053,7 +1051,6 @@ class HeaderElements extends React.Component<
 							<UniversalSearch
 								searchLocation={SEARCH_LOCATION.TOP}
 								location={location}
-								setFetchNearbyCities={setFetchNearbyCities}
 							/>
 						</Conditional>
 						<div className='header-element-section-wrapper'>

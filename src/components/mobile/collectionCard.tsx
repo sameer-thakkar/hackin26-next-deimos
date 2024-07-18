@@ -12,11 +12,9 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
 import {
-	getCitiesMap,
 	getCollectionCardById,
 	getCurrenciesMap,
 	getCurrentCityCode,
@@ -102,7 +100,6 @@ const CollectionCard = ({
 	collectionCardInfo,
 	lang,
 	id,
-	citiesMap,
 	currentCityCode,
 	currenciesMap,
 	collectionNamePrefix,
@@ -121,6 +118,7 @@ const CollectionCard = ({
 		heroImageUrl,
 		heroMedia,
 		name,
+		cityDisplayName,
 	} = collectionCardInfo;
 
 	if (!urlSlugs) return null;
@@ -136,7 +134,6 @@ const CollectionCard = ({
 		lang,
 		city: cityCodeParam,
 	});
-	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;
 	if (startingPrice) {
 		const { listingPrice, currency } = startingPrice;
@@ -248,7 +245,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 	return {
 		collectionCardInfo: getCollectionCardById(state, id),
-		citiesMap: getCitiesMap(state),
 		currentCityCode: getCurrentCityCode(state),
 		currenciesMap: getCurrenciesMap(state),
 		lang,

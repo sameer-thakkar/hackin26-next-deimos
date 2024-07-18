@@ -1,10 +1,5 @@
-import React, {
-	MutableRefObject,
-	useCallback,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { MutableRefObject } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -19,18 +14,17 @@ import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import { Arrow } from 'Assets/svg/homePage';
 
+import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
 	handleSearchBarDropdownEvent,
 	handleSearchResultsClick,
 } from 'Utils/analytics';
-import { getDetailedCityData } from 'Utils/cityUtils';
 import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getCitiesMap,
-	getCloseByCityCodes,
 	getCurrentCity,
 	getCurrentLanguageCode,
 	getDomainConfig,
@@ -74,21 +68,14 @@ const UniversalSearch = ({
 	searchLocation,
 	autoScrollOnFocus,
 	location,
-	setFetchNearbyCities,
 }: TProps) => {
-	const {
-		citiesMap,
-		closeByCityCodes,
-		currentCity,
-		showCitiesList,
-		lang,
-	}: TReduxStateProps = useSelector(state => ({
-		citiesMap: getCitiesMap(state),
-		closeByCityCodes: getCloseByCityCodes(state),
-		currentCity: getCurrentCity(state),
-		lang: getCurrentLanguageCode(state),
-		showCitiesList: getDomainConfig(state)?.['showCitiesList'],
-	}));
+	const { citiesMap, currentCity, showCitiesList, lang }: TReduxStateProps =
+		useSelector(state => ({
+			citiesMap: getCitiesMap(state),
+			currentCity: getCurrentCity(state),
+			lang: getCurrentLanguageCode(state),
+			showCitiesList: getDomainConfig(state)?.['showCitiesList'],
+		}));
 
 	const containerRef = useRef() as MutableRefObject<HTMLDivElement>;
 	const inputRef = useRef() as MutableRefObject<HTMLInputElement>;
@@ -97,12 +84,18 @@ const UniversalSearch = ({
 	const [isUniversalSearchInputFocused, setIsUniversalSearchInputFocused] =
 		useState(false);
 	const [hoveredItem, setHoveredItem] = useState(0);
+	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
+		useState(false);
 	const {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 	} = useSearchResults(universalInputValue);
+
+	const { closeByCities } = useFetchCloseByCities({
+		shouldFetchClosebyCities,
+	});
 
 	const recentCitySearches = getRecentEntitiesFromLocalStore(
 		RECENTLY_VIEWED_ENTITIES,
@@ -113,7 +106,7 @@ const UniversalSearch = ({
 		currentCity,
 	});
 	const showCloseByCities =
-		closeByCityCodes?.length > 0 &&
+		closeByCities?.length > 0 &&
 		!universalInputValue &&
 		!(recentCitySearches?.length > 0);
 	const showRecentSearches =
@@ -180,11 +173,11 @@ const UniversalSearch = ({
 			placement: searchLocation,
 		});
 		setIsUniversalSearchInputFocused(true);
-		setFetchNearbyCities?.();
+		setShouldFetchClosebyCities(true);
 		onSearchFocus();
 	};
 
-	const handleCloseByCities = () => setFetchNearbyCities?.();
+	const handleCloseByCities = () => setShouldFetchClosebyCities(true);
 
 	const handleSearchButton = (searchPageUrl: string, isKeyboard = false) => {
 		handleResultsClick({
@@ -354,10 +347,7 @@ const UniversalSearch = ({
 					<Conditional if={showCloseByCities}>
 						<SearchResults
 							title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
-							results={getDetailedCityData(
-								closeByCityCodes,
-								citiesMap,
-							)}
+							results={closeByCities}
 							numberOfResults={3}
 							isNearBy
 							handleResultsClick={handleResultsClick}

@@ -8,22 +8,12 @@ import StickyFooter from './stickyFooter';
 type Props = {
 	show?: boolean;
 	cookies?: any;
-	setFetchNearbyCities?: any;
 	transparentBar?: any;
 };
 
-const StickyHeaderFooter = ({
-	show,
-	cookies,
-	setFetchNearbyCities,
-	transparentBar,
-}: Props) => (
+const StickyHeaderFooter = ({ show, cookies, transparentBar }: Props) => (
 	<Conditional if={show}>
-		<Header
-			setFetchNearbyCities={setFetchNearbyCities}
-			transparentBar={transparentBar}
-			cookies={cookies}
-		/>
+		<Header transparentBar={transparentBar} cookies={cookies} />
 		<StickyFooter />
 	</Conditional>
 );

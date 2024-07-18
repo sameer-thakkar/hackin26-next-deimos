@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
@@ -13,7 +13,6 @@ import { StyleSheetManager } from 'styled-components';
 import { ErrorCode, renderError } from 'Server/errors';
 import { initializeClarity } from 'Server/initializeTrackingScripts';
 
-import CloseByCities from 'Containers/common/closeByIndices';
 import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 import StickyBanner from 'Containers/common/stickyBanners';
@@ -26,9 +25,7 @@ import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
+import AlgoliaSearchContextProvider from 'Contexts/algoliaSearchContext';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -57,7 +54,6 @@ import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
-	isErrorStatusCode,
 } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import initCookies from 'Utils/initialiseCookies';
@@ -103,7 +99,7 @@ import { getDomainConfig } from 'Thunks/domain';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { changeCity } from 'Actions/city';
+import { changeCity, trimCities } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 import { setUserAgent } from 'Actions/device';
 import { changeLanguage } from 'Actions/language';
@@ -121,7 +117,6 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	CHANNEL_NAME_ID_MAP,
 	COOKIE,
 	EVENTS,
 	GLOBAL_CITY_CODE,
@@ -193,7 +188,7 @@ const WhyHeadoutStrip = dynamic(
 );
 
 const Clarity = () => {
-	React.useEffect(() => {
+	useEffect(() => {
 		let clarityProjectId = Cookies.get(COOKIE.CLARITY_PROJECT_ID);
 		if (!clarityProjectId?.length) {
 			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
@@ -280,7 +275,6 @@ class AppElements extends App<Props> {
 	state = {
 		showTimerPopUp: false,
 		pageLoaded: true,
-		fetchNearbyCities: false,
 		hsidReady: false,
 		showCookieBanner: false,
 	};
@@ -612,17 +606,11 @@ class AppElements extends App<Props> {
 		});
 	};
 
-	selfRef = React.createRef();
+	selfRef = createRef();
 
 	setShowTimerPopUp = (value: any) => {
 		this.setState({
 			showTimerPopUp: value,
-		});
-	};
-
-	setFetchNearbyCities = () => {
-		this.setState({
-			fetchNearbyCities: true,
 		});
 	};
 
@@ -682,13 +670,8 @@ class AppElements extends App<Props> {
 			err,
 		} = this.props;
 		const showComponent = !serverStatusCode;
-		const {
-			showTimerPopUp,
-			pageLoaded,
-			fetchNearbyCities,
-			hsidReady,
-			showCookieBanner,
-		} = this.state;
+		const { showTimerPopUp, pageLoaded, hsidReady, showCookieBanner } =
+			this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
@@ -820,12 +803,7 @@ class AppElements extends App<Props> {
 								/>
 							</Conditional>
 							<Conditional if={pageLoaded && !hideCommonHeader}>
-								<CommonHeader
-									currentPage={currentPage}
-									setFetchNearbyCities={() =>
-										this.setFetchNearbyCities()
-									}
-								/>
+								<CommonHeader currentPage={currentPage} />
 							</Conditional>
 
 							<ZendeskChat
@@ -850,9 +828,6 @@ class AppElements extends App<Props> {
 									<Component
 										{...pageProps}
 										deviceType={deviceType}
-										setFetchNearbyCities={() =>
-											this.setFetchNearbyCities()
-										}
 									/>
 								</main>
 							</Conditional>
@@ -883,17 +858,6 @@ class AppElements extends App<Props> {
 							</Conditional>
 							<ServiceWorker key='service-worker' />
 							<LoginModal location={location} />
-							<AlgoliaSearchContext.Consumer>
-								{algoliaSearchIndexes => (
-									<CloseByCities
-										{...algoliaSearchIndexes}
-										fetchNearbyCities={
-											fetchNearbyCities ||
-											currentPage === PAGE_TYPE.HOME
-										}
-									/>
-								)}
-							</AlgoliaSearchContext.Consumer>
 						</ProductCardProvider>
 					</AlgoliaSearchContextProvider>
 					<Conditional if={typeof window !== 'undefined'}>
@@ -1172,9 +1136,26 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		  })
 		: {} || {};
 
+	const state = store.getState();
+	const currentPage = getCurrentPage(state);
+
+	// Trimming cities on server for all pages except cities sitemap
+	if (isServer && currentPage !== PAGE_TYPE.CITIES_SITEMAP) {
+		const retainCities = [
+			PAGE_TYPE.HOME,
+			PAGE_TYPE.ACCOUNT,
+			PAGE_TYPE.ERROR,
+		].some(page => page === currentPage);
+		store.dispatch(
+			trimCities({
+				retainCityCount: retainCities ? 30 : 0,
+			}),
+		);
+	}
+
 	const url = req ? req.url : window?.location.href;
 	const pageStatusCode = res ? res.statusCode : null;
-	const APIServerStatus = getAPIServerError(store.getState());
+	const APIServerStatus = getAPIServerError(state);
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
 
@@ -1206,8 +1187,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	initGlobalLocale({ lang, cookies });
 
 	//Redirects for evanevans.headout.com and other affiliate specific sub-domains
-	const state = store.getState();
-	const currentPage = getCurrentPage(state);
 	const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
 	if (whitelistedCategoryUrl) {
 		switch (currentPage) {

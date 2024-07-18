@@ -326,7 +326,6 @@ type HeaderElementsProps = {
 	activeModal: string | null;
 	transparentBar?: boolean;
 	setActiveModal: (activeModal: string | null) => void;
-	setFetchNearbyCities?: (...args: any[]) => any;
 };
 
 type HeaderElementsState = any;
@@ -550,7 +549,6 @@ class HeaderElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router,
 			transparentBar,
-			setFetchNearbyCities,
 		} = this.props;
 		const { activeModal } = this.props;
 		if (!languageMap) return;
@@ -672,7 +670,6 @@ class HeaderElements extends React.Component<
 					<UniversalSearch
 						visible={activeModal === PROFILE_PAGE_MODAL.SEARCH}
 						onClose={this.deactivateModal}
-						setFetchNearbyCities={setFetchNearbyCities}
 					/>
 				</HeaderFirstRow>
 			</StyledMobileHeader>

@@ -79,7 +79,6 @@ type HomePageProps = {
 	headoutPicksProductIds: number[];
 	location?: any;
 	helmetFunctions?: any;
-	setFetchNearbyCities?: any;
 };
 
 const HomePage = ({
@@ -87,7 +86,6 @@ const HomePage = ({
 	headoutPicksProductIds,
 	location,
 	helmetFunctions,
-	setFetchNearbyCities,
 }: HomePageProps) => {
 	const headoutPicksCarouselRef = useRef<SwiperRefActions>(null);
 	const citiesCarouselRef = useRef<SwiperRefActions>(null);
@@ -113,7 +111,6 @@ const HomePage = ({
 				searchBarProps={{
 					searchLocation: SEARCH_LOCATION.LEFT,
 					location,
-					setFetchNearbyCities,
 					autoScrollOnFocus: true,
 				}}
 			/>

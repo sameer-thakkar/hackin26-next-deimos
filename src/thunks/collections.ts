@@ -245,11 +245,24 @@ export const fetchCollections =
 			.then(json => {
 				const {
 					pageData: { items: collections },
+					cities,
 				} = json;
+				const cityCodeToCityMapping = cities.reduce((acc, city) => {
+					acc[city.cityCode] = city;
+					return acc;
+				}, {});
 				const collectionIds = collections.map(({ id }) => id);
 				collections.forEach(collection => {
-					const { id } = collection;
-					dispatch(receiveCollectionCardById(id, collection));
+					const { id, cityCode } = collection;
+					const city = cityCodeToCityMapping[cityCode];
+					const { displayName: cityDisplayName } = city;
+
+					dispatch(
+						receiveCollectionCardById(id, {
+							...collection,
+							cityDisplayName,
+						}),
+					);
 				});
 				if (categoryId) {
 					dispatch(

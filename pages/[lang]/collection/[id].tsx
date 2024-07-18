@@ -20,6 +20,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import {
 	getBannerImage,
@@ -35,6 +36,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCollectionById,
 	getCollectionCardById,
+	getCurrentCity,
 	getDeviceType,
 } from 'Utils/stateUtils';
 import {
@@ -116,9 +118,10 @@ const CollectionsMobilePage = dynamic(
 
 const CollectionsPage = (props: any) => {
 	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
-	const { collectionInfo } = useSelector(state => {
+	const { collectionInfo, currentCity } = useSelector(state => {
 		return {
 			collectionInfo: getCollectionById(state, id),
+			currentCity: getCurrentCity(state),
 		};
 	});
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
@@ -138,13 +141,18 @@ const CollectionsPage = (props: any) => {
 		if (id && collectionInfo) {
 			const {
 				id,
-				cityCode,
 				displayName,
 				urlSlugs,
 				collectionSectionProductMap,
 				cardImageUrl,
 				heroImageUrl,
 			} = collectionInfo;
+			const {
+				cityCode,
+				displayName: cityDisplayName,
+				country,
+				urlSlugs: cityUrlSlugs,
+			} = currentCity;
 			const recentlyViewedCollectionObj = {
 				id,
 				pageAsPath: urlSlugs[getApiString(lang) || 'EN'],
@@ -153,6 +161,12 @@ const CollectionsPage = (props: any) => {
 				searchType: SEARCH_ENTITY_TYPE.COLLECTION,
 				entityType: SEARCH_ENTITY_TYPE.COLLECTION,
 				imageUrl: heroImageUrl || cardImageUrl,
+				cityDisplayName,
+				countryDisplayName: country?.displayName,
+				cityPagePath:
+					getDecodedUrlSlugs(cityUrlSlugs)?.[
+						lang ? lang.toUpperCase() : 'EN'
+					],
 			};
 			if (
 				recentlyViewedCollectionObj &&

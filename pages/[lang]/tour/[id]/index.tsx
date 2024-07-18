@@ -21,7 +21,9 @@ import {
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -45,7 +47,7 @@ import {
 } from 'Utils/urlUtils';
 
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchCities, fetchNearByCities } from 'Thunks/city';
+import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProduct } from 'Thunks/product';
@@ -87,7 +89,8 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { product, lang, error, currentCityCode, query } = this.props;
+		const { product, lang, error, currentCityCode, query, currentCity } =
+			this.props;
 
 		if (error) return;
 
@@ -122,15 +125,28 @@ class ProductPageElements extends ProductPageBase {
 				}),
 		});
 
+		const {
+			cityCode,
+			displayName: cityDisplayName,
+			country,
+			urlSlugs: cityUrlSlugs,
+		} = currentCity;
+
 		const recentlyViewedProductObj = {
 			id,
 			pageAsPath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 			displayName: name,
-			cityCode: currentCityCode,
+			cityCode,
 			searchType: SEARCH_ENTITY_TYPE.PRODUCT,
 			entityType: SEARCH_ENTITY_TYPE.PRODUCT,
 			imageUrl:
 				imageUploads && imageUploads?.[0] && imageUploads?.[0]?.url,
+			cityDisplayName,
+			countryDisplayName: country?.displayName,
+			cityPagePath:
+				getDecodedUrlSlugs(cityUrlSlugs)?.[
+					lang ? lang.toUpperCase() : 'EN'
+				],
 		};
 
 		saveEntitiesToLocalStorage({
@@ -366,7 +382,9 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const scripts = [getMetaScript({ store, params: query, localizedStrings })];
 
 	// Slots are only used for generating Meta.
-	store.dispatch(resetSlots({ productId: id }));
+	if (isServer()) {
+		store.dispatch(resetSlots({ productId: id }));
+	}
 
 	return {
 		id,

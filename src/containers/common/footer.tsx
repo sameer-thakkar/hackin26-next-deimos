@@ -27,6 +27,7 @@ import {
 	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
+	getDiscoverableCitiesCount,
 	getDiscoverableCityCodes,
 	getDomainConfig,
 	getDomainLogoConfig,
@@ -331,6 +332,7 @@ type FooterElementsProps = {
 	logo?: any;
 	showFooter?: boolean;
 	showCitiesList?: boolean;
+	discoverableCitiesCount?: number;
 };
 
 type FooterLink = {
@@ -350,6 +352,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		host,
 		languageCode,
 		showCitiesList,
+		discoverableCitiesCount,
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -359,8 +362,10 @@ const FooterElements = (props: FooterElementsProps) => {
 	const hideFooterLists = !isAppTicketsPage;
 
 	const getShowMoreText = () => {
-		const citiesCount = (props as any).cityCodes.length - 7;
-		return strings.formatString(strings.PLUS_MORE, citiesCount);
+		return strings.formatString(
+			strings.PLUS_MORE,
+			discoverableCitiesCount! - 7,
+		);
 	};
 
 	const shouldHideFooter = () => {
@@ -702,6 +707,7 @@ const mapStateToProps = (state: any) => ({
 	logo: getDomainLogoConfig(state),
 	showCitiesList: getDomainConfig(state)?.['showCitiesList'],
 	showFooter: getDomainConfig(state)?.['showFooter'],
+	discoverableCitiesCount: getDiscoverableCitiesCount(state),
 });
 
 const Footer = connect(mapStateToProps, null)(FooterElements);

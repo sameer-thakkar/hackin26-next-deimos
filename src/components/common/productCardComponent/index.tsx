@@ -123,23 +123,29 @@ const ProductCardComponent = ({
 	const { lang: paramLang } = query as { lang: string };
 
 	const [renderAllImages, setRenderAllImages] = useState(false);
-	const { productCard, productCity, pageType, currentCityCode, currentPage } =
-		useSelector(state => {
-			const productCard = cardData ? cardData : getProductCard(state, id);
-			const cityCode = productCard?.cityCode;
-			const productCity = getCity(state, cityCode);
-			const pageType = getCurrentPage(state);
-			const currentCityCode = getCurrentCityCode(state);
-			const currentPage = getCurrentPage(state);
+	const {
+		productCard,
+		productCityCode,
+		productCity,
+		pageType,
+		currentCityCode,
+	} = useSelector(state => {
+		const productCard = cardData ? cardData : getProductCard(state, id);
+		const productCityCode = productCard?.cityCode;
+		const productCity = getCity(state, productCityCode);
+		const pageType = getCurrentPage(state);
+		const currentCityCode = getCurrentCityCode(state);
+		const currentPage = getCurrentPage(state);
 
-			return {
-				productCity,
-				pageType,
-				productCard,
-				currentCityCode,
-				currentPage,
-			};
-		});
+		return {
+			productCityCode,
+			productCity,
+			pageType,
+			productCard,
+			currentCityCode,
+			currentPage,
+		};
+	});
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
 
@@ -214,7 +220,6 @@ const ProductCardComponent = ({
 		e.preventDefault();
 
 		const { productURL, clickEvent } = productCard;
-		const { cityCode: productCityCode } = productCity;
 
 		clickEvent?.();
 		sendAnalyticsEvent();
@@ -290,10 +295,11 @@ const ProductCardComponent = ({
 		media: { productImages },
 		microBrandsHighlight,
 		showRatings = true,
+		cityDisplayName,
 	} = productCard;
 	const { l1Booster, l2Booster } = getProductBoosters({
 		productCard,
-		city: productCity,
+		productCityDisplayName: cityDisplayName,
 		pageType,
 	});
 

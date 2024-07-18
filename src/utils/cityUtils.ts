@@ -68,11 +68,6 @@ export const getCitiesList = () => {
 		});
 };
 
-export const getDetailedCityData = (cityCodes: any, citiesMap: any) => {
-	if (!citiesMap) return;
-	return cityCodes.map((code: any) => citiesMap?.[code]);
-};
-
 export const saveCityToLocalStorage = ({ key, value }: any) => {
 	if (isServer()) return;
 	const recentlyViewedCities = read(key);

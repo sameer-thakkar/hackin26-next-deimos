@@ -1466,11 +1466,14 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 
 export const getProductBoosters = ({
 	productCard,
-	city,
+	productCityDisplayName,
 	pageType,
 }: {
 	productCard: any;
-	city: { displayName: string };
+	/**
+	 * Might be undefined in cases where the product's city is not avaialbe in citiesMap.
+	 */
+	productCityDisplayName: string;
 	pageType: string;
 }): { l1Booster: string; l2Booster: string } => {
 	const {
@@ -1482,7 +1485,6 @@ export const getProductBoosters = ({
 		listingAvailability,
 	} = productCard;
 
-	const cityName = city?.['displayName'] || '';
 	const primaryCollectionDisplayName =
 		primaryCollection?.['displayName'] || '';
 	const primarySubCategoryDisplayName =
@@ -1508,7 +1510,7 @@ export const getProductBoosters = ({
 	switch (pageType) {
 		case PAGE_TYPE.HOME:
 		case PAGE_TYPE.SEARCH_LIST:
-			l2Booster = cityName;
+			l2Booster = productCityDisplayName;
 			break;
 		case PAGE_TYPE.CITY:
 			l2Booster = primaryCollectionDisplayName;

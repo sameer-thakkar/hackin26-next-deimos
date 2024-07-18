@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
 
@@ -20,7 +21,12 @@ import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getCitiesMap, getDeviceType } from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getCurrentCity,
+	getCurrentLanguageCode,
+	getDeviceType,
+} from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -66,9 +72,13 @@ const CitiesFeedPageMobile = dynamic(
 );
 
 const CityPage = (props: any) => {
-	const { cityCode, error, statusCode } = props;
+	const { error, statusCode } = props;
 	const { prismicLongFormUID } = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+	const { currentCity, lang } = useSelector(state => ({
+		currentCity: getCurrentCity(state),
+		lang: getCurrentLanguageCode(state),
+	}));
 
 	const prismicLongFormContent = useCSRLongform(
 		prismicLongFormUID,
@@ -79,11 +89,11 @@ const CityPage = (props: any) => {
 		prismicLongFormContent,
 	};
 
-	React.useEffect(() => {
-		if (cityCode) {
-			const imageUrl =
-				props?.helmetFunctions?.openGraphImageParamters?.imageData
-					?.imageUrl;
+	useEffect(() => {
+		if (currentCity) {
+			const { cityCode, imageUrl, displayName, country, urlSlugs } =
+				currentCity;
+			const countryDisplayName = country?.displayName;
 
 			saveEntitiesToLocalStorage({
 				key: RECENTLY_VIEWED_ENTITIES,
@@ -92,10 +102,17 @@ const CityPage = (props: any) => {
 					imageUrl,
 					searchType: SEARCH_ENTITY_TYPE.CITY,
 					entityType: SEARCH_ENTITY_TYPE.CITY,
+					displayName,
+					cityDisplayName: displayName,
+					countryDisplayName,
+					cityPagePath:
+						getDecodedUrlSlugs(urlSlugs)?.[
+							lang ? lang.toUpperCase() : 'EN'
+						],
 				},
 			});
 		}
-	}, [cityCode]);
+	}, [currentCity, lang]);
 
 	if (error) return <Error statusCode={statusCode} />;
 

@@ -11,11 +11,9 @@ import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
-	getCitiesMap,
 	getCollectionCardById,
 	getCurrenciesMap,
 	getCurrentCityCode,
@@ -109,7 +107,6 @@ const CollectionCard = ({
 	collectionCardInfo,
 	lang,
 	id,
-	citiesMap,
 	currentCityCode,
 	currenciesMap,
 	collectionNamePrefix,
@@ -128,6 +125,7 @@ const CollectionCard = ({
 		startingPrice,
 		urlSlugs,
 		cityCode: collectionPrimaryCityCode,
+		cityDisplayName,
 		name,
 	} = collectionCardInfo;
 
@@ -147,11 +145,6 @@ const CollectionCard = ({
 		lang,
 		city: cityCodeParam,
 	});
-
-	const cityDisplayName = getCityDisplayName(
-		citiesMap,
-		collectionPrimaryCityCode,
-	);
 
 	let collectionStartingPrice;
 
@@ -248,7 +241,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 	return {
 		collectionCardInfo: getCollectionCardById(state, id),
-		citiesMap: getCitiesMap(state),
 		currentCityCode: getCurrentCityCode(state),
 		currenciesMap: getCurrenciesMap(state),
 		lang,
@@ -263,7 +255,6 @@ const mapSearchStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 
 	return {
-		citiesMap: getCitiesMap(state),
 		currentCityCode: getCurrentCityCode(state),
 		currenciesMap: getCurrenciesMap(state),
 		lang,

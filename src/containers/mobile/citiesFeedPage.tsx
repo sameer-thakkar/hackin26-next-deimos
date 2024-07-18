@@ -474,7 +474,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			recommendedProductIds,
 		),
 		host: getHost(state),
-		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
 		sections,
 		pageType,

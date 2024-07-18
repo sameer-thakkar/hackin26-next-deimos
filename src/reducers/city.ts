@@ -1,14 +1,32 @@
 import { ActionTypes } from 'Actions/actions';
 import { cityActions } from 'Actions/city';
 
-const initialState = {
+import { TOP_PERFORMING_CITIES } from 'Constants/constants';
+
+type InitialState = {
+	currentCityCode: string | null;
+	citiesMap: { [key: string]: any };
+	cityCodes: string[];
+	closeByCities: string[];
+	nearByCityCodes: string[];
+	isFetching: boolean;
+	isFetchingNearBy: boolean;
+	discoverableCityCodes: string[];
+	totalCitiesCount: number;
+	discoverableCitiesCount: number;
+};
+
+const initialState: InitialState = {
 	currentCityCode: null,
 	citiesMap: {},
 	cityCodes: [],
-	closeByCityCodes: [],
+	closeByCities: [],
 	nearByCityCodes: [],
 	isFetching: false,
 	isFetchingNearBy: false,
+	discoverableCityCodes: [],
+	totalCitiesCount: 0,
+	discoverableCitiesCount: 0,
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -49,13 +67,15 @@ export const city = (state = initialState, action) => {
 				discoverableCityCodes: discoverableCityCodes,
 				citiesMap: citiesMap,
 				lastUpdated: receivedAt,
+				totalCitiesCount: json.length,
+				discoverableCitiesCount: discoverableCityCodes.length,
 			};
 		}
-		case ActionTypes.RECEIVE_NEARBY_CITY_CODES: {
-			const { codes } = action;
+		case ActionTypes.RECEIVE_CLOSEBY_CITY_CODES: {
+			const { cities } = action;
 			return {
 				...state,
-				closeByCityCodes: codes,
+				closeByCities: cities,
 			};
 		}
 		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG: {
@@ -66,6 +86,53 @@ export const city = (state = initialState, action) => {
 				isFetchingNearBy: false,
 			};
 		}
+
+		case cityActions.TRIM_CITIES: {
+			const {
+				currentCityCode,
+				citiesMap,
+				cityCodes,
+				nearByCityCodes,
+				discoverableCityCodes,
+			} = state;
+			const { retainCityCount } = action;
+			let trimmedCitiesMap: typeof initialState['citiesMap'] = new Set();
+
+			if (retainCityCount) {
+				Object.keys(citiesMap)
+					.slice(0, retainCityCount)
+					.forEach(
+						cityCode =>
+							(trimmedCitiesMap[cityCode] = citiesMap[cityCode]),
+					);
+			} else {
+				Object.keys(citiesMap).forEach(cityCode => {
+					if (
+						cityCode === currentCityCode ||
+						nearByCityCodes.includes(cityCode)
+					)
+						trimmedCitiesMap[cityCode] = citiesMap[cityCode];
+				});
+			}
+
+			TOP_PERFORMING_CITIES.forEach(cityCode => {
+				if (cityCode in citiesMap) {
+					trimmedCitiesMap[cityCode] = citiesMap[cityCode];
+				}
+			});
+
+			return {
+				...state,
+				citiesMap: trimmedCitiesMap,
+				cityCodes: cityCodes.filter(c =>
+					Object.keys(trimmedCitiesMap).includes(c),
+				),
+				discoverableCityCodes: discoverableCityCodes.filter(c =>
+					Object.keys(trimmedCitiesMap).includes(c),
+				),
+			};
+		}
+
 		default:
 			return state;
 	}

@@ -96,6 +96,14 @@ export const getCitiesMap = (state: any): Record<string, TCity> => {
 	return state?.city?.citiesMap;
 };
 
+export const getDiscoverableCitiesCount = (state: any) => {
+	return state?.city?.discoverableCitiesCount;
+};
+
+export const getTotalCitiesCount = (state: any) => {
+	return state?.city?.totalCitiesCount;
+};
+
 export const getCollectionsCodes = (state: any, urlParams: string) => {
 	return state?.collectionsList?.[urlParams]?.collectionIdList;
 };
@@ -478,8 +486,8 @@ export const getAvailableProductIds = (state: any, productIds: any) => {
 	);
 };
 
-export const getCloseByCityCodes = (state: any) => {
-	return state?.city?.closeByCityCodes;
+export const getCloseByCities = (state: any) => {
+	return state?.city?.closeByCities;
 };
 
 export const getNearByCityCodes = (state: any) => {

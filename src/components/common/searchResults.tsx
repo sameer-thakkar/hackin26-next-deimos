@@ -6,12 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 
-import { getDecodedUrlSlugs } from 'Utils/gen';
-import {
-	getCitiesMap,
-	getCurrentLanguageCode,
-	getDiscoverableCityCodes,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -49,7 +44,6 @@ const SearchResultsElements = ({
 	isTopCollections,
 	handleResultsClick,
 	lang,
-	citiesMap,
 }: {
 	title: string;
 	results: any;
@@ -60,7 +54,6 @@ const SearchResultsElements = ({
 	isTopCollections?: boolean;
 	handleResultsClick: any;
 	lang?: string;
-	citiesMap?: any;
 }) => {
 	const onSearchItemClick = ({ rank, searchType }: any) => {
 		handleResultsClick({
@@ -109,18 +102,15 @@ const SearchResultsElements = ({
 							recentSearchCityAndCountryName,
 							recentSearchCityAs;
 
-						if (
-							isRecentSearches &&
-							citiesMap &&
-							Object.keys(citiesMap).length > 0
-						) {
-							recentSearchDisplayName =
-								citiesMap?.[cityCode]?.displayName;
-							recentSearchCountryName =
-								citiesMap?.[cityCode]?.country?.displayName;
-							recentSearchCityAs = getDecodedUrlSlugs(
-								citiesMap?.[cityCode]?.urlSlugs,
-							)?.[lang ? lang.toUpperCase() : 'EN'];
+						if (isRecentSearches) {
+							const {
+								cityDisplayName,
+								countryDisplayName,
+								cityPagePath,
+							} = result;
+							recentSearchDisplayName = cityDisplayName;
+							recentSearchCountryName = countryDisplayName;
+							recentSearchCityAs = cityPagePath;
 							if (searchType === 'city') {
 								recentSearchCityAndCountryName =
 									recentSearchCountryName;
@@ -159,9 +149,8 @@ const SearchResultsElements = ({
 						}
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
-							pageLinkHref = getDecodedUrlSlugs(
-								citiesMap?.[cityCode]?.urlSlugs,
-							)?.[lang?.toUpperCase() || 'EN'];
+							pageLinkHref =
+								urlSlugs?.[lang?.toUpperCase() || 'EN'];
 						}
 						if (isTopCollections) {
 							pageLinkHref =
@@ -203,8 +192,6 @@ const SearchResultsElements = ({
 
 const mapStateToProps = (state: any) => ({
 	lang: getCurrentLanguageCode(state),
-	citiesMap: getCitiesMap(state),
-	cityCodes: getDiscoverableCityCodes(state),
 });
 
 const SearchResults = connect(mapStateToProps, null)(SearchResultsElements);
