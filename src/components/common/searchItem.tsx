@@ -108,6 +108,7 @@ const SearchItem = ({
 	const shouldShowExperienceCount =
 		searchType === SEARCH_ENTITY_TYPE.COLLECTION && !!countExperiences;
 
+	if (!pageLinkHref) return null;
 	return (
 		<Link href={pageLinkHref} passHref legacyBehavior>
 			<SearchResultLinks
