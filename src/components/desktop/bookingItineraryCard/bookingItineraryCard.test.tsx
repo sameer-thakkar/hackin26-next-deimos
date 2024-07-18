@@ -72,7 +72,7 @@ describe('bookingItineraryCard', () => {
 
 		expect(onBookNowClick).toBeCalledTimes(1);
 
-		await userEvent.hover(screen.getByText('Fees'));
+		await userEvent.hover(screen.getByText('Fee'));
 		expect(
 			screen.getByText(
 				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',

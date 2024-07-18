@@ -2218,5 +2218,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		TAX: 'Impuesto',
 		VAT: 'IVA',
 		VENDOR_SERVICE_FEE: 'Tasa de servicio del proveedor',
+		INTREPID_MEUSEUM: 'Museo Intrepid',
+		SEAT_RESERVATION_FEE: 'Tasa de reserva de asiento',
+		FEE: 'Tasa',
 	},
 };

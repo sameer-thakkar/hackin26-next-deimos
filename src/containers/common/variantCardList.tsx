@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
@@ -8,6 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ScrollableCardList, {
 	CardSlider,
 } from 'Components/common/scrollableCardList';
+import SkeletonLoader from 'Components/common/skeletonLoader';
 import VariantCard from 'Components/common/variantCard';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
@@ -43,6 +44,10 @@ export const StyledWrapper = styled.div`
 		}
 	}
 	max-width: 49.5rem;
+
+	.skeleton-loader {
+		box-shadow: 0px 2px 8px 0px #0000001a, 0px 0px 1px 0px #0000001a;
+	}
 
 	@media (max-width: 768px) {
 		max-width: unset;
@@ -111,6 +116,13 @@ const VariantCardList = ({
 	const selectedDate = useSelector(state => getSelectedDate(state, id));
 
 	const [scrollToPos, setScrollPos] = useState(null);
+
+	const isLoadingInventory = useMemo(() => {
+		const { inventoryMap } = pricing ?? {};
+		const inventoryByDate = inventoryMap?.[selectedDate];
+
+		return !inventoryByDate;
+	}, [pricing, selectedDate]);
 
 	const onVariantCardClick = (
 		tourId: any,
@@ -206,7 +218,7 @@ const VariantCardList = ({
 		}
 
 		// For multi variant
-		const { currency } = pricing;
+		const { currency, tourMap } = pricing;
 
 		const sortedTourList = getVariantOrdering({
 			pricing,
@@ -219,6 +231,19 @@ const VariantCardList = ({
 			tourList: sortedTourList,
 			languageSelected,
 		});
+
+		if (isLoadingInventory) {
+			return Object.keys(tourMap).map((tourId: any) => {
+				return (
+					<SkeletonLoader
+						key={tourId}
+						height='26.375rem'
+						width='100%'
+						className='skeleton-loader'
+					/>
+				);
+			});
+		}
 
 		return filteredTourList.map(
 			(

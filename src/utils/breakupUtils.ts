@@ -378,7 +378,11 @@ export const getFeeLabel = (feeType: string) => {
 			return strings.FEE_TYPES.VAT;
 		case FEE_LABELS.VENDOR_SERVICE_FEE:
 			return strings.FEE_TYPES.VENDOR_SERVICE_FEE;
+		case FEE_LABELS.INTREPID_MEUSEUM:
+			return strings.FEE_TYPES.INTREPID_MEUSEUM;
+		case FEE_LABELS.SEAT_RESERVATION_FEE:
+			return strings.FEE_TYPES.SEAT_RESERVATION_FEE;
 		default:
-			return strings.CP_BREAKUP_SECTION_TYPES.FEES;
+			return strings.FEE_TYPES.FEE;
 	}
 };

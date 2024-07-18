@@ -2161,5 +2161,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		TAX: 'Belasting',
 		VAT: 'BTW',
 		VENDOR_SERVICE_FEE: 'Servicekosten verkoper',
+		INTREPID_MEUSEUM: 'Intrepid Museum',
+		SEAT_RESERVATION_FEE: 'Stoelreservering',
+		FEE: 'Kosten',
 	},
 };

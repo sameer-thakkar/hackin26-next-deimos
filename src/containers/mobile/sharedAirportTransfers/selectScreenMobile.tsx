@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import { useRouter } from 'next/router';
+import Router, { useRouter } from 'next/router';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { COLORS } from '@headout/fresh-aer';
@@ -430,23 +430,15 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						setSelectionState={state => {
 							setSkipSingleTimeScrollAnimation(false);
 							setSelectionState(state);
+							if (!shouldAutoSelectTourId) {
+								Router.push(nextRoute, nextUrl);
+							}
 						}}
 						isLoading={isLoading}
 						setShouldAutoSelectTourId={setShouldAutoSelectTourId}
 						selectedTourId={selectedTourId}
 					/>
 				</FadeInAnimate>
-
-				<Conditional if={!!selectedTourId}>
-					<SingleTourTimeList>
-						<TimeList
-							id={productId}
-							tourId={selectedTourId}
-							shouldAutoScroll={isSingleTime}
-							scrollIntoView={skipSingleTimeScrollAnimation}
-						/>
-					</SingleTourTimeList>
-				</Conditional>
 			</Section>
 
 			{children}

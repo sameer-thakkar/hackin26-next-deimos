@@ -2724,6 +2724,9 @@ export const FEE_LABELS = {
 	TAX: 'tax',
 	VAT: 'value added tax (vat)',
 	VENDOR_SERVICE_FEE: 'vendor service fee',
+	INTREPID_MEUSEUM: 'intrepid museum',
+	SEAT_RESERVATION_FEE: 'seat reservation fee',
+	FEE: 'fee',
 };
 
 // this is also getting used to control the checkout screen experiment

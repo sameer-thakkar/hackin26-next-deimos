@@ -2181,5 +2181,8 @@ export const IT = {
 		TAX: 'Imposte',
 		VAT: 'IVA',
 		VENDOR_SERVICE_FEE: 'Tassa di servizio del fornitore',
+		INTREPID_MEUSEUM: 'Intrepid Museum',
+		SEAT_RESERVATION_FEE: 'Costo di prenotazione dei posti',
+		FEE: 'Costo',
 	},
 };

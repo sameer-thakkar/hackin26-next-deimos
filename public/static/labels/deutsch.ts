@@ -2181,5 +2181,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		TAX: 'Steuer',
 		VAT: 'MwSt.',
 		VENDOR_SERVICE_FEE: 'Servicegebühr des Anbieters',
+		INTREPID_MEUSEUM: 'Intrepid Museum',
+		SEAT_RESERVATION_FEE: 'Sitzplatzreservierung',
+		FEE: 'Gebühr',
 	},
 };

@@ -1998,4 +1998,9 @@ export const PL = {
 	},
 
 	BROADWAY_FEE: 'Price includes a {0} service fee',
+	FEE_TYPES: {
+		INTREPID_MEUSEUM: 'Muzeum Intrepid',
+		SEAT_RESERVATION_FEE: 'Opłata za rezerwację miejsca',
+		FEE: 'Opłata',
+	},
 };

@@ -174,7 +174,9 @@ export const ClassCards = ({
 							isFullWidth={
 								possibleTiers?.length === 1 || !possibleTiers
 							}
-							onSelect={() => onSelect(tier as string)}
+							onSelect={() => {
+								onSelect(tier as string);
+							}}
 						/>
 					),
 			)}

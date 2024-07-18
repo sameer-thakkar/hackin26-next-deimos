@@ -2182,5 +2182,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		TAX: 'Impostos',
 		VAT: 'IVA',
 		VENDOR_SERVICE_FEE: 'Taxa do prestador de serviços',
+		INTREPID_MEUSEUM: 'Museu Intrepid',
+		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
+		FEE: 'Taxa',
 	},
 };
