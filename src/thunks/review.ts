@@ -3,7 +3,7 @@ import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -35,7 +35,7 @@ export const fetchReviewsByTgid =
 	}: TReviewThunkTGIDParam) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}&filter-type=${filterType}`;
 		if (!shouldFetch(state, url, 10)) return Promise.resolve();
@@ -68,7 +68,7 @@ export const fetchReviewsByCollection =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrl({
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
 		const urlBase = `${apiCDNBaseUrl}/api/v1/collection/${collectionId}/reviews`;
@@ -117,7 +117,7 @@ export const fetchReviewsByCity =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrl({
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
 		const urlBase = `${apiCDNBaseUrl}/api/v2/city/${city}/reviews`;
@@ -164,7 +164,7 @@ export const fetchReviewsByPersona =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrl({
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
 		const urlBase = `${apiCDNBaseUrl}/api/v1/persona-affinities/${personaAffinityId}/reviews`;

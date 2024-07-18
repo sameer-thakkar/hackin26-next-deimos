@@ -6,7 +6,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -27,7 +27,7 @@ export const fetchCollectionsByParams =
 		});
 		const langParam = getApiLanguageParameter(lang);
 
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/visual-sitemap/?${urlParams}${langParam}&fallback-to-english=true`;
 

@@ -77,7 +77,7 @@ describe('booking page getInitialProps', () => {
 
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v2/review/tour-group/id/9379`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v2/review/tour-group/id/9379`,
 			status: 200,
 			response: {},
 		});
@@ -230,7 +230,7 @@ describe('booking page getInitialProps', () => {
 		const store = setupStore();
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v2/review/tour-group/id/3023`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v2/review/tour-group/id/3023`,
 			status: 200,
 			response: {},
 		});
@@ -320,7 +320,7 @@ describe('booking page getInitialProps', () => {
 		const store = setupStore();
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v2/review/tour-group/id/508`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v2/review/tour-group/id/508`,
 			status: 200,
 			response: {},
 		});
@@ -426,7 +426,7 @@ describe('booking page getInitialProps', () => {
 
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v2/review/tour-group/id/17798`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v2/review/tour-group/id/17798`,
 			status: 200,
 			response: {},
 		});

@@ -11,7 +11,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import {
 	receiveCategories,
@@ -37,7 +37,7 @@ export const fetchCategoriesByCityCode =
 		let queryString = queryParams.filter(query => !!query).join('&');
 		queryString += langParam;
 
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/category?${queryString}`;
 
@@ -68,7 +68,7 @@ export const fetchCategoryFeed =
 		const langParam = getApiLanguageParameter(lang);
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
 
@@ -110,7 +110,7 @@ export const fetchSubcategoryFiltersByCategoryId =
 	(dispatch, getState) => {
 		const langParam = getApiLanguageParameter(lang);
 
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
 
