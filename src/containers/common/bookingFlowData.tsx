@@ -390,7 +390,6 @@ class BookingFlowData extends Component<
 		}
 		if (
 			prevSelectionMap &&
-			Object?.keys(prevSelectionMap)?.length &&
 			hasValidPax({ selectionMap, groupSize }) &&
 			(selectionMap !== prevSelectionMap || groupSize !== prevGroupSize)
 		) {
@@ -398,6 +397,7 @@ class BookingFlowData extends Component<
 				selectionMap,
 				prevSelectionMap,
 			);
+
 			if (!updatePaxCount) return;
 			trackEvent({
 				eventName: 'Experience Pax Updated',
