@@ -121,6 +121,7 @@ const CollectionCard = ({
 		displayName,
 		heroImageUrl,
 		heroMedia,
+		cardMedia,
 		cardImageUrl,
 		startingPrice,
 		urlSlugs,
@@ -202,7 +203,12 @@ const CollectionCard = ({
 				<CollectionCardContainer>
 					<ImageContainer>
 						<Image
-							src={cardImageUrl || heroImageUrl || heroMedia?.url}
+							src={
+								cardImageUrl ||
+								cardMedia?.url ||
+								heroImageUrl ||
+								heroMedia?.url
+							}
 							width={180}
 							height={240}
 							alt={displayName}

@@ -849,7 +849,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		{
 			title: '',
 			description:
-				"+ de 5 000 d'avis vérifiés, dont 90 % d'avis « excellents ».",
+				"+ de 28 000 d'avis vérifiés, dont 90 % d'avis « excellents ».",
 		},
 		{
 			title: 'Dans les médias',

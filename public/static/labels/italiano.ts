@@ -799,7 +799,7 @@ export const IT = {
 		{
 			title: '',
 			description:
-				'Più di 5.000 recensioni verificate e il 90% di queste valuta il nostro servizio come eccellente',
+				'Più di 28.000 recensioni verificate e il 90% di queste valuta il nostro servizio come eccellente',
 		},
 		{
 			title: 'Nei media',

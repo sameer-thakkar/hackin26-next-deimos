@@ -581,7 +581,7 @@ export const KO = {
 		},
 		{
 			title: '',
-			description: '5,000개 이상의 검증된 후기와 90% 이상의 높은 평점',
+			description: '28,000개 이상의 검증된 후기와 90% 이상의 높은 평점',
 		},
 		{
 			title: '미디어',

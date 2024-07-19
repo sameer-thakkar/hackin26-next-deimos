@@ -829,7 +829,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		{
 			title: '',
 			description:
-				'Mais de 5 mil comentários verificados e 90% consideram nosso serviço excelente',
+				'Mais de 28 mil comentários verificados e 90% consideram nosso serviço excelente',
 		},
 		{
 			title: 'Na mídia',

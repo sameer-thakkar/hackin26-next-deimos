@@ -819,7 +819,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		{
 			title: '',
 			description:
-				'5.000+ geverifieerde beoordelingen met een uitstekende score van 90%',
+				'28.000+ geverifieerde beoordelingen met een uitstekende score van 90%',
 		},
 		{
 			title: 'In de media',

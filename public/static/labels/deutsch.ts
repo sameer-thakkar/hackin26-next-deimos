@@ -839,7 +839,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		{
 			title: '',
 			description:
-				'5.000 geprüfte Rezensionen mit 90 % ausgezeichneten Bewertungen',
+				'28.000 geprüfte Rezensionen mit 90 % ausgezeichneten Bewertungen',
 		},
 		{
 			title: 'In den Medien',

@@ -343,6 +343,18 @@ const productBookNowSection = ({ picksInfoIds, picksTourInfo, lang }: any) =>
 		);
 	});
 
+const shouldShowSection = ({
+	picksInfoIds,
+	key,
+	pickTourInfo,
+}: {
+	picksInfoIds: string[];
+	key: string;
+	pickTourInfo: Record<string, any>;
+}) => {
+	return picksInfoIds.every(id => pickTourInfo[id]?.[key]);
+};
+
 const ComparisonTable = ({
 	onFetchCalendarInvs,
 	picksInfoIds,
@@ -394,30 +406,46 @@ const ComparisonTable = ({
 				</TableRowSection>
 			</TableRow>
 			<TableRowDivider />
-			<TableRow>
-				<RowHeading className={'row-heading'}>
-					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.INCLUSIONS}
-				</RowHeading>
-				<TableRowSection>
-					{productInclusionsSection({
-						picksInfoIds,
-						picksTourInfo,
-					})}
-				</TableRowSection>
-			</TableRow>
-			<TableRowDivider />
-			<TableRow>
-				<RowHeading className={'row-heading'}>
-					{strings.CANCELLATION_POLICY_HEADING}
-				</RowHeading>
-				<TableRowSection>
-					{productCancellationSection({
-						picksInfoIds,
-						picksTourInfo,
-					})}
-				</TableRowSection>
-			</TableRow>
-			<TableRowDivider />
+			<Conditional
+				if={shouldShowSection({
+					picksInfoIds,
+					key: 'inclusions',
+					pickTourInfo: picksTourInfo,
+				})}
+			>
+				<TableRow>
+					<RowHeading className={'row-heading'}>
+						{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.INCLUSIONS}
+					</RowHeading>
+					<TableRowSection>
+						{productInclusionsSection({
+							picksInfoIds,
+							picksTourInfo,
+						})}
+					</TableRowSection>
+				</TableRow>
+				<TableRowDivider />
+			</Conditional>
+			<Conditional
+				if={shouldShowSection({
+					picksInfoIds,
+					key: 'cancellationPolicy',
+					pickTourInfo: picksTourInfo,
+				})}
+			>
+				<TableRow>
+					<RowHeading className={'row-heading'}>
+						{strings.CANCELLATION_POLICY_HEADING}
+					</RowHeading>
+					<TableRowSection>
+						{productCancellationSection({
+							picksInfoIds,
+							picksTourInfo,
+						})}
+					</TableRowSection>
+				</TableRow>
+				<TableRowDivider />
+			</Conditional>
 			<TableRow>
 				<TableRowSection>
 					{productBookNowSection({

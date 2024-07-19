@@ -709,7 +709,7 @@ export const ID = {
 		{
 			title: '',
 			description:
-				'5.000+ ulasan terverifikasi, 90% di antaranya memberikan skor sangat baik',
+				'28.000+ ulasan terverifikasi, 90% di antaranya memberikan skor sangat baik',
 		},
 		{
 			title: 'In the Media',
@@ -1570,7 +1570,7 @@ export const ID = {
 			'Anda dapat membatalkan tiket secara gratis hingga {1} pukul {0} waktu setempat.',
 	},
 	VALIDITY: {
-		HEADING: 'Masa Berlaku Tiket',
+		HEADING: 'Masa berlaku tiket',
 		UNTIL_DATE: 'Tiket ini berlaku hingga {0}.',
 		UNTIL_DAYS_FROM_PURCHASE:
 			'Tiket ini berlaku selama {0} hari sejak tanggal pembelian.',

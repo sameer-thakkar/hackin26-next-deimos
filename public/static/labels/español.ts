@@ -860,7 +860,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		{
 			title: '',
 			description:
-				'Más de 50,000 reseñas con una puntuación excelente del 90% de nuestros usuarios',
+				'Más de 28,000 reseñas con una puntuación excelente del 90% de nuestros usuarios',
 		},
 		{
 			title: 'En los medios',

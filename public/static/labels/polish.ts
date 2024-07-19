@@ -735,7 +735,7 @@ export const PL = {
 		{
 			title: '',
 			description:
-				'5000+ zweryfikowanych opinii z doskonałym wynikiem 90%',
+				'28000+ zweryfikowanych opinii z doskonałym wynikiem 90%',
 		},
 		{
 			title: 'W mediach',

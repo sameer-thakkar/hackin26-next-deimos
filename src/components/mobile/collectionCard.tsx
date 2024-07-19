@@ -117,11 +117,10 @@ const CollectionCard = ({
 		cityCode,
 		heroImageUrl,
 		heroMedia,
+		cardMedia,
 		name,
 		cityDisplayName,
 	} = collectionCardInfo;
-
-	if (!urlSlugs) return null;
 
 	const isGlobalCity =
 		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
@@ -195,6 +194,8 @@ const CollectionCard = ({
 		});
 	};
 
+	if (!urlSlugs) return null;
+
 	return (
 		<Link href={collectionUrlAsPath} key={id} passHref legacyBehavior>
 			<CollectionContainerWrapper
@@ -206,7 +207,12 @@ const CollectionCard = ({
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>
 						<Image
-							src={cardImageUrl || heroImageUrl || heroMedia?.url}
+							src={
+								cardImageUrl ||
+								cardMedia?.url ||
+								heroImageUrl ||
+								heroMedia?.url
+							}
 							width={150}
 							height={200}
 							alt={displayName}

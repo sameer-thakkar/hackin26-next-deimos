@@ -813,7 +813,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		{
 			title: '',
-			description: '5,000+ verified reviews with 90% excellent score',
+			description: '28,000+ verified reviews with 90% excellent score',
 		},
 		{
 			title: 'In the media',
@@ -832,7 +832,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		{
 			title: '',
-			description: '5,000+ verified reviews with 90% excellent score',
+			description: '28,000+ verified reviews with 90% excellent score',
 		},
 		{
 			title: 'In the media',
@@ -1668,7 +1668,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'You can cancel for free until {0} local time on {1}.',
 	},
 	VALIDITY: {
-		HEADING: 'Ticket Validity',
+		HEADING: 'Ticket validity',
 		UNTIL_DATE: 'These tickets are valid until {0}.',
 		UNTIL_DAYS_FROM_PURCHASE:
 			'These tickets are valid for {0} days from the date of purchase.',
