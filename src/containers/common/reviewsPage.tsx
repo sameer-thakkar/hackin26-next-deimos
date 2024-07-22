@@ -22,7 +22,7 @@ import {
 	getTravelerMedia,
 	getUser,
 } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCities } from 'Thunks/city';
@@ -176,7 +176,7 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 	const { id, lang } = params;
 	const url = `${location.pathname}${location.search}`;
 	return fetch(
-		`${getApiCDNBaseUrl({
+		`${getApiCDNBaseUrlV2({
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)

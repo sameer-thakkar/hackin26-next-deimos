@@ -3,7 +3,7 @@ import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -28,7 +28,7 @@ export const fetchCurrencies =
 	(dispatch: any, getState: any) => {
 		dispatch(requestCurrencies());
 		const fetchCurrencyMap = () => {
-			const url = `${getApiCDNBaseUrl({
+			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v1/currency/list`;
 			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
@@ -48,7 +48,7 @@ export const fetchCurrencies =
 
 		const fetchUserLocationCurrency = () => {
 			// do we want to support this for non Headout.com white labeled sites?
-			const url = `${getApiCDNBaseUrl({
+			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v1/currency?country=${countryCode}`;
 

@@ -4,7 +4,7 @@ import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -30,7 +30,7 @@ export const fetchPersonasByCity =
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrl({
+		const urlBase = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v1/persona-affinities`;
 		const url = addQueryParamsToUrl(urlBase, {
@@ -76,7 +76,7 @@ export const fetchCategoriesByPersona =
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrl({
+		const urlBase = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v1/persona-affinities/${personaAffinityId}/category`;
 		const url = addQueryParamsToUrl(urlBase, {

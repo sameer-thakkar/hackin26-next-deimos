@@ -4,7 +4,7 @@ import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import {
 	receiveCheckoutMetadata,
@@ -27,9 +27,7 @@ export const fetchCheckoutMetadata =
 	({ id, requestArray }: TfetchCheckoutMetadataParams) =>
 	(dispatch: any, getState: any) => {
 		const lang: string = getCurrentLanguageCode(getState());
-		const url = `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v1/checkout-page-info`;
+		const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
 		// Prevent any "Malformed request" i.e. request without any of - tourId, date or time.
 		if (
 			!requestArray.length ||

@@ -37,7 +37,7 @@ import {
 import { redirectTo } from 'Utils/redirectUtils';
 import { getProduct, getSlots } from 'Utils/stateUtils';
 import {
-	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
 	getApiString,
 	getBaseUrl,
 	getBookingLandingStageUrl,
@@ -236,7 +236,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	/* PrePush Server Functions */
 	try {
 		await fetch(
-			`${getApiCDNBaseUrl({
+			`${getApiCDNBaseUrlV2({
 				state: store.getState(),
 			})}/api/v2/tour-group/basic-info/get/id/${id}`,
 		)

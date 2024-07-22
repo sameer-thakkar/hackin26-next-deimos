@@ -3,7 +3,7 @@ import { notify } from 'Components/common/notify';
 import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { setDomainConfig } from 'Actions/domainConfig';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -12,7 +12,7 @@ import { CUSTOM_HEADER } from 'Constants/constants';
 
 export const getDomainConfig =
 	(domain: any) => (dispatch: any, getState: any) => {
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/domain/`;
 		const customHeaders = new Headers();

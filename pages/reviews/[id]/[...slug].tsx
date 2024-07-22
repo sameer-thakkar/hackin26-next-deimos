@@ -11,7 +11,7 @@ import { log } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
-	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
@@ -63,7 +63,7 @@ ReviewsPageElements.getInitialProps = async ({
 	const url = `${location.href}${location.search}`;
 
 	const checkForRedirect = await fetch(
-		`${getApiCDNBaseUrl({
+		`${getApiCDNBaseUrlV2({
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)

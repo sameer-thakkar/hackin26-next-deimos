@@ -4,7 +4,7 @@ import cookie from 'nookies';
 
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
-import { getApiCDNBaseUrl, getNakedDomain } from 'Utils/urlUtils';
+import { getApiBaseUrl, getNakedDomain } from 'Utils/urlUtils';
 
 import { COOKIE } from 'Constants/constants';
 
@@ -51,7 +51,7 @@ function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	const request = getPostRequest({ token });
 
-	fetchWrapper(`${getApiCDNBaseUrl({})}/api/v3/account/token/login`, request)
+	fetchWrapper(`${getApiBaseUrl()}/api/v3/account/token/login`, request)
 		.then(response => response.json())
 		.then(jsonResponse => setUserCookieAndRedirect(jsonResponse))
 		.catch(e => renderTokenError(e));

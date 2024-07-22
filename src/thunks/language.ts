@@ -3,13 +3,13 @@ import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { receiveLanguages, requestLanguages } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchLanguages = () => (dispatch: any, getState: any) => {
-	const url = `${getApiCDNBaseUrl({
+	const url = `${getApiCDNBaseUrlV2({
 		state: getState(),
 	})}/api/v1/language/list`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();

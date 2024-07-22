@@ -3,7 +3,7 @@ import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveBanners, requestBanners } from 'Actions/banner';
@@ -22,7 +22,7 @@ export const fetchCityBanners =
 		const resourceParam = `resource-type=HO_CITY_BANNER`;
 		const platformParam = `platform=${bannerPlatform}`;
 		const params = `${cityParam}&${resourceParam}&${platformParam}`;
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/banners/?${params}`;
 
