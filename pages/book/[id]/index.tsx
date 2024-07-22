@@ -744,6 +744,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = pricing?.sortedInventoryDates[0];
 	}
 
+	if (product?.flowType === BOOKING_FLOW_TYPE.SVG) {
+		defaultSelectedDate = dateFromUrl;
+	}
+
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
 		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
