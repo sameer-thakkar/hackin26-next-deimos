@@ -4,7 +4,7 @@ import fetch from 'Utils/fetchWrapper';
 import { isBlogSupportedLang } from 'Utils/gen';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { receiveBlogPosts, requestBlogPosts } from 'Actions/blogs';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -44,7 +44,7 @@ export const fetchBlogPosts =
 			...(collectionId && { collectionId }),
 		};
 		const url = addQueryParamsToUrl(
-			`${getApiCDNBaseUrl({
+			`${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v1/blog/posts`,
 			params,

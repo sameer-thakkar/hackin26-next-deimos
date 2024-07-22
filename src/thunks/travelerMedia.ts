@@ -4,7 +4,7 @@ import { ITEM_BUFFER } from 'Components/common/travelerMediaTiles';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -27,7 +27,7 @@ export const fetchTravelerMediaByTgid =
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}`;
 		if (!shouldFetch(state, url, 10)) return Promise.resolve();

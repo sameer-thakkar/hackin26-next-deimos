@@ -13,7 +13,7 @@ import {
 	getTotalCitiesCount,
 	shouldFetch,
 } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -37,7 +37,7 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
 	const currentLanguageCode = getCurrentLanguageCode(getState());
 
-	const url = `${getApiCDNBaseUrl({
+	const url = `${getApiCDNBaseUrlV2({
 		state,
 	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
 
@@ -85,7 +85,7 @@ export const fetchNearByCities =
 				return;
 			}
 
-			const url = `${getApiCDNBaseUrl({
+			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
 			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();

@@ -7,7 +7,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveSlots, requestSlots } from 'Actions/slots';
@@ -24,7 +24,7 @@ export const fetchSlots =
 				getState(),
 				currencyCode,
 			);
-			const url = `${getApiCDNBaseUrl({
+			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v6/tour-groups/slots/get/${productId}?for-days=${forDays}${currencyParam}`;
 			const options = getBaseRequestOptions(getState());

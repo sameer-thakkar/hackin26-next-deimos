@@ -3,7 +3,7 @@ import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import { receiveCityListByParams, requestCityListByParams } from 'Actions/city';
@@ -17,7 +17,7 @@ export const fetchCitiesByParams =
 		const urlParams = getCitySitemapPageListURLParams({
 			filter,
 		});
-		const url = `${getApiCDNBaseUrl({
+		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/city/?${urlParams}`;
 

@@ -62,7 +62,7 @@ describe('booking page getInitialProps', () => {
 		MockDate.set('2024-03-28');
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v2/city/list/?platform=DESKTOP&language=en`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v2/city/list/?platform=DESKTOP&language=en`,
 			status: 200,
 			response: cityListApi,
 		});

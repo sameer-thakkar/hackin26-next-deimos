@@ -4,7 +4,7 @@ import { isServer } from 'Utils/envUtils';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
-import { getApiCDNBaseUrl, getApiString } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2, getApiString } from 'Utils/urlUtils';
 
 import type { BannerData } from 'ReduxTypes/banner';
 import { CategoryType } from 'ReduxTypes/categories';
@@ -56,7 +56,7 @@ export const getCityCountryName = (citiesMap: any, cityCode: any) =>
 	cityCode ? citiesMap?.[cityCode]?.country?.displayName : null;
 
 export const getCitiesList = () => {
-	const url = `${getApiCDNBaseUrl({})}/api/v2/city/list`;
+	const url = `${getApiCDNBaseUrlV2({})}/api/v2/city/list`;
 
 	return fetch(url)
 		.then(response => response.json())

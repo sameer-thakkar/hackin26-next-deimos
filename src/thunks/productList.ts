@@ -20,7 +20,7 @@ import {
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
-	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 import { isNumber } from 'Utils/validationUtils';
 
@@ -62,8 +62,8 @@ export const fetchProductList =
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrl({
+			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
@@ -186,8 +186,8 @@ export const fetchProductListByCategoryId =
 			queryParser.stringify(parsedQueryParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrl({
+			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${subCategoryFilterParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
@@ -272,8 +272,8 @@ export const fetchProductListBySubCategoryId =
 			queryParser.stringify(parsedQueryParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrl({
+			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
@@ -329,8 +329,8 @@ export const fetchProductListByTag =
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrl({
+			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
 		dispatch(requestProductList({ cityCode, params }));
@@ -378,7 +378,7 @@ export const fetchProductListByPersonaId =
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const urlBase = `${getApiCDNBaseUrl({
+		const urlBase = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v6/tour-groups/list-by/persona-affinity/${personaAffinityId}`;
 
