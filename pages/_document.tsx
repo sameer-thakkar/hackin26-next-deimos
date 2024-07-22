@@ -135,6 +135,10 @@ class MyDocument extends Document {
 						href='//api.headout.com'
 					/>
 					<link
+						rel='preconnect dns-prefetch'
+						href='//api-ho.headout.com'
+					/>
+					<link
 						rel='apple-touch-icon'
 						type='image/png'
 						href={favicon}
