@@ -1795,12 +1795,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Nous espérons que vous apprécierez votre expérience avec nous. Nous sommes impatients de vous revoir !',
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: 'La flexibilité, ça nous connaît',
 		DESCRIPTION: {
-			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
-			TRAVEL_BEFORE: 'Travel before',
+			WITHOUT_VALIDITY: 'Réservez sans devoir choisir une date',
+			WITH_VALIDITY: 'Partez à tout moment avant ou à cette date',
+			TRAVEL_BEFORE: 'Voyagez avant le',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

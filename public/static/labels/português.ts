@@ -1770,12 +1770,13 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	HAPPY_HEADOUTING: `Tenha uma ótima visita com a Headout!💜`,
 	WE_HOPE_YOU_ENJOY_EXPERIENCE: `Esperamos que você aproveite a experiência. Não vemos a hora de te ter aqui de novo!`,
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: 'Nós adoramos flexibilidade',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
-			TRAVEL_BEFORE: 'Viaje antes de:',
+				'Sinta-se livre para reservar sem precisar escolher uma data',
+			WITH_VALIDITY:
+				'Sinta-se livre para visitar a qualquer momento nesta data ou antes',
+			TRAVEL_BEFORE: 'Riscattabile entro:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

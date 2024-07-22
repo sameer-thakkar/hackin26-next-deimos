@@ -1754,12 +1754,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: 'Wij houden van flexibiliteit',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
-			TRAVEL_BEFORE: 'Reis voor:',
+				'Boek in alle vrijheid zonder een datum te hoeven kiezen',
+			WITH_VALIDITY:
+				'De ervaring kan op elk moment op of voor deze datum worden gedaan',
+			TRAVEL_BEFORE: 'Te gebruiken tot:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',

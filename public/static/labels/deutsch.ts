@@ -1773,12 +1773,13 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Wir hoffen, Ihnen gefällt Ihr Erlebnis mit uns. Wir freuen uns,  Sie bald wiederzusehen!',
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: 'Wir lieben Flexibilität',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
-			TRAVEL_BEFORE: 'Reisen vor:',
+				'Für diese Buchung muss kein Datum festgelegt werden',
+			WITH_VALIDITY:
+				'Das Erlebnis kann jederzeit an oder vor diesem Datum unternommen werden',
+			TRAVEL_BEFORE: 'Einlösbar bis:',
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
