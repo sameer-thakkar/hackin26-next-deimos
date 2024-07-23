@@ -430,8 +430,8 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						setSelectionState={state => {
 							setSkipSingleTimeScrollAnimation(false);
 							setSelectionState(state);
-							if (!shouldAutoSelectTourId) {
-								Router.push(nextRoute, nextUrl);
+							if (selectedTourId && !shouldAutoSelectTourId) {
+								router.push(nextRoute, nextUrl);
 							}
 						}}
 						isLoading={isLoading}
@@ -439,6 +439,16 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						selectedTourId={selectedTourId}
 					/>
 				</FadeInAnimate>
+				<Conditional if={!!selectedTourId && isSingleTime}>
+					<SingleTourTimeList>
+						<TimeList
+							id={productId}
+							tourId={selectedTourId}
+							shouldAutoScroll={isSingleTime}
+							scrollIntoView={skipSingleTimeScrollAnimation}
+						/>
+					</SingleTourTimeList>
+				</Conditional>
 			</Section>
 
 			{children}
