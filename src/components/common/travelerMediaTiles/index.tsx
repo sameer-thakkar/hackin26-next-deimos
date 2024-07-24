@@ -44,8 +44,8 @@ const MultiSlideStoryCarousel = dynamic(
 		),
 );
 
-const REVIEW_BUFFER = 3;
-export const ITEM_BUFFER = 5;
+const REVIEW_BUFFER = 5;
+export const ITEM_BUFFER = 8;
 
 const CarouselItem = ({
 	isLoaded,
@@ -174,7 +174,7 @@ const TravelerMedia = ({
 		}
 	}, [reviews]);
 
-	useEffect(() => {
+	const attachObserver = useCallback(() => {
 		if (
 			!reviewMedias.length ||
 			nextOffset === total ||
@@ -189,20 +189,27 @@ const TravelerMedia = ({
 		}
 
 		const { mediaIndex, reviewIndex } = reviewMedias[watchIndex];
+
 		const watchElement = document.querySelector(
 			`.traveler-media[data-index='${reviewIndex}'][data-media-index='${mediaIndex}']`,
 		);
+
 		if (watchElement) {
 			const currentObserver =
 				observer.current ??
 				new IntersectionObserver(([entry]) => {
 					if (entry.isIntersecting) toggleFetchTrigger(!shouldFetch);
 				});
+			currentObserver?.disconnect();
 			currentObserver?.observe(watchElement);
 			observer.current ??= currentObserver;
 			setLastObserved(watchIndex);
 		}
 	}, [reviewMedias, lastObserved]);
+
+	useEffect(() => {
+		attachObserver();
+	}, [attachObserver]);
 
 	useEffect(() => {
 		return () => {
@@ -226,7 +233,10 @@ const TravelerMedia = ({
 		setMediaIndex(mediaIndex);
 		setReviewIndex(reviewIndex);
 		setShowStoryCarousel(true);
-		if (netIndex >= reviewMedias.length - REVIEW_BUFFER)
+		if (
+			reviewMedias.length > REVIEW_BUFFER &&
+			netIndex >= reviewMedias.length - REVIEW_BUFFER
+		)
 			fetchReviewsIfPossible();
 		trackEvent({
 			eventName: 'Guest Snapshot Clicked',
@@ -299,7 +309,10 @@ const TravelerMedia = ({
 					slidesToScrollBy={4}
 					slidesToShow={4}
 					swiperRef={mediaCarouselRef}
-					onSlideChanged={onSlideChanged}
+					onSlideChanged={params => {
+						onSlideChanged(params);
+						attachObserver();
+					}}
 				>
 					{carouselItems}
 				</Swiper>
