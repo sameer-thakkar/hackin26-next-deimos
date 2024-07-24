@@ -27,7 +27,7 @@ export const ProductCard = styled.div<{
 			: '17.625rem'};
 	cursor: pointer;
 	outline: none;
-	margin: ${props => ((props as any).isProductPage ? '0.7188rem' : 0)};
+	margin: ${props => ((props as any).isProductPage ? '0.75rem' : 0)};
 
 	a {
 		color: ${colors.GREY['44']};

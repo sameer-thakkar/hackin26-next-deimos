@@ -23,7 +23,7 @@ const ListWrapper = styled.div`
 	height: 100%;
 	overflow: visible;
 	margin-top: 1.25rem;
-	transform: translateX(-0.7188rem);
+	transform: translateX(-0.75rem);
 `;
 
 type OwnProps = {

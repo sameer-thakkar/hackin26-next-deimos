@@ -9,11 +9,11 @@ const ArrowButtonListWrapper = styled.div<{ $top: string }>`
 	position: relative;
 
 	.arrow-button-list {
-		width: calc(100% + 0.7188rem);
+		width: calc(100% + 0.75rem);
 		height: 100%;
 		overflow: hidden;
 		margin: 0;
-		transform: translateX(-0.7188rem);
+		transform: translateX(-0.75rem);
 
 		&.flat-arrows {
 			width: 'calc(100% - 6.25rem)';
