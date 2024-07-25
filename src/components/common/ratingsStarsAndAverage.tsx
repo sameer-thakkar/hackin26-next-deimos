@@ -59,7 +59,7 @@ const RatingsStarsAndAverage = ({
 }: any) => {
 	const kFormattedRatingsCount = truncateNumber(ratingsCount);
 	const reviewLabel =
-		ratingsCount > 1 ? strings.REVIEWS.plural : strings.REVIEWS.singular;
+		ratingsCount > 1 ? strings.RATINGS.plural : strings.RATINGS.singular;
 
 	return (
 		<Wrapper>
