@@ -37,10 +37,17 @@ import {
 export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType, paymentCard } = bookingRequest;
 	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
-			return Frames?.submitCard();
+		case PAYMENT_GATEWAY_TYPE.CHECKOUT: {
+			//@ts-ignore
+			if (Frames) {
+				//@ts-ignore
+				Frames.cardholder.name = paymentCard.cardHolderName;
+				//@ts-ignore
+				return Frames.submitCard();
+			}
 
+			return Promise.reject();
+		}
 		default:
 			return Promise.resolve();
 	}
