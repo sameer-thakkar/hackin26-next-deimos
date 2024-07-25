@@ -132,6 +132,7 @@ const PhotoGallery = ({
 				color: colors.WHITE,
 				padding: '1.6rem 2.4rem',
 				borderRadius: '1.2rem 1.2rem 0 0',
+				marginBottom: '0',
 			}}
 			bodyStyles={{
 				padding: 0,
