@@ -1,18 +1,21 @@
 import styled, { keyframes } from 'styled-components';
 
-import { RadioButton } from '../../styles';
-
 export const Loader = () => {
 	return (
 		<LoadingCard>
 			<LoadingContent>
 				<LoadingTitle>
 					<LoadingHead />
-					<RadioButton />
 				</LoadingTitle>
 
-				<LoadingLine $height='16px' $width='20%' />
-				<LoadingLine $height='24px' $width='30%' />
+				<div className='flex'>
+					<div>
+						<LoadingLine $height='16px' $width='40%' />
+						<LoadingLine $height='24px' $width='50%' />
+					</div>
+
+					<LoadingLine $height='38px' $width='40%' />
+				</div>
 			</LoadingContent>
 			<LoadingAccordion>
 				<LoadingLine $showGradient $height='16px' $width='100%' />
@@ -39,10 +42,19 @@ const LoadingCard = styled.div`
 	width: 100%;
 	max-width: 800px; /* Adjust width as needed */
 	background-color: #fff;
-	border-radius: 8px;
+	border-radius: 12px;
 	overflow: hidden;
 	position: relative;
 	border: 1px solid #e2e2e2;
+	border-width: 1px 1px 3px 1px;
+
+	.flex {
+		justify-content: space-between;
+		align-items: flex-end;
+		& > div:first-child {
+			width: 100%;
+		}
+	}
 `;
 
 // Styled content

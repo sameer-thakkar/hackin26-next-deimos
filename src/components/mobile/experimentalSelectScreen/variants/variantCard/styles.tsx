@@ -1,4 +1,4 @@
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -16,15 +16,14 @@ export const AvailabilityContainer = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	color: #01728a;
-	margin-top: 0.5625rem;
+	color: #02819c;
+	margin-top: 0.25rem;
 	font-family: ${fonts.HALYARD.TEXT};
 	font-size: 0.75rem;
-	font-weight: 400;
+	font-weight: 500;
 	line-height: 1rem;
 	height: 1rem;
 	span {
-		text-decoration: underline;
 		margin-top: -0.0625rem;
 	}
 
@@ -67,6 +66,7 @@ export const Selection = styled.div<{
 	$isNextTab?: boolean;
 	$isPaxSelection?: boolean;
 	$showItem?: boolean;
+	$isNotClickable: boolean;
 }>`
 	display: flex;
 	align-items: center;
@@ -81,6 +81,26 @@ export const Selection = styled.div<{
 	overflow: hidden;
 	transition: height 150ms ease-in-out, border-color 150ms ease-in-out 10ms,
 		padding 10ms ease-in-out;
+
+	${({ $isNotClickable: $isFlexiOrSingleTimeSlot, $showItem }) =>
+		$isFlexiOrSingleTimeSlot &&
+		$showItem &&
+		css`
+			border: none;
+			border-radius: 0;
+			padding-block: 0;
+			padding-inline: 0.625rem;
+			height: 2.5rem;
+			&::before {
+				content: '';
+				position: absolute;
+				border-radius: 20px;
+				height: 100%;
+				width: 2px;
+				background: ${colors.GREY.C4};
+				left: 0;
+			}
+		`}
 `;
 
 export const ReadMoreButton = styled.div<{
@@ -89,20 +109,30 @@ export const ReadMoreButton = styled.div<{
 	$overrideMargin?: boolean;
 	$isPaxInfo?: boolean;
 }>`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+	${({ $isPaxInfo }) =>
+		$isPaxInfo
+			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+
 	color: ${({ $isPaxInfo }) =>
 		$isPaxInfo ? colors.GREY[44] : colors.GREY[66]};
 	display: flex;
 	align-items: center;
 	gap: 4px;
+
 	${({ $addTopMargin }) =>
 		$addTopMargin ? 'margin-top: 0.125rem;' : 'margin-top: 0.0625rem;'}
+
+	${({ $isPaxInfo, $isExpanded }) =>
+		!$isPaxInfo && $isExpanded ? 'margin-top: 0.25rem;' : 'margin-top: 0;'};
 
 	${({ $overrideMargin }) => $overrideMargin && 'margin-top: 6px;'}
 
 	div {
-		padding-top: 0.25rem;
+		padding-top: 0.15rem;
 		svg {
+			width: 14px;
+			height: 14px;
 			${({ $isExpanded }) =>
 				$isExpanded
 					? 'transform: rotate(180deg);'
@@ -111,11 +141,40 @@ export const ReadMoreButton = styled.div<{
 	}
 `;
 
+export const PricingAndCTASection = styled.div`
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+
+	margin-top: 1.25rem;
+
+	align-items: flex-end;
+
+	button {
+		min-width: max-content;
+		border-radius: 8px;
+		height: 2.25rem;
+
+		&:hover:not(.selected) {
+			background-color: white;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				background-color: #f3e9ff;
+			}
+		}
+
+		&:active {
+			background-color: #e6ccff; // fixes hoverc
+		}
+	}
+`;
+
 export const PriceSection = styled.div<{
 	$isUnavailable?: boolean;
 	$disablePriceMargin?: boolean;
 }>`
-	margin-top: 1.25rem;
 	display: flex;
 	flex-direction: column;
 
@@ -147,12 +206,13 @@ export const PriceSection = styled.div<{
 		margin-top: ${({ $disablePriceMargin }) =>
 			$disablePriceMargin ? '0' : '0.125rem'};
 		.price-value {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
 			color: ${({ $isUnavailable }) =>
-				$isUnavailable ? colors.GREY[88] : colors.GREY[44]};
+				$isUnavailable ? colors.GREY[88] : colors.GREY[22]};
 		}
 		.sold-out {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+			font-size: 1.125rem;
 			color: ${colors.GREY[44]};
 		}
 	}
@@ -175,43 +235,9 @@ export const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
 	}
 `;
 
-export const CardHeader = styled.div<{ $isSelected?: boolean }>`
+export const CardHeader = styled.div`
 	padding: 0.75rem;
 	padding-top: 0.5rem;
-	${({ $isSelected }) =>
-		$isSelected && `background: ${colors.GREY.FLOATING};`}
-	border-bottom: 1px solid ${colors.GREY['E2']};
-	${({ $isSelected }) => $isSelected && `border-color: ${colors.BG_PURPS};`}
-`;
-
-export const RadioButton = styled.div<{
-	$isSelected?: boolean;
-	$isUnavailable?: boolean;
-}>`
-	height: 1.25rem;
-	width: 1.25rem;
-	margin-top: 0.125rem;
-	border: 0.0625rem solid ${colors.GREY_DS.G6};
-	background: ${({ $isUnavailable }) =>
-		$isUnavailable ? colors.GREY.G8 : colors.WHITE};
-	border-radius: 50%;
-	flex-shrink: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-	&.selected {
-		background: ${colors.PURPS};
-		position: relative;
-		border: none;
-
-		div {
-			height: 0.5rem;
-			width: 0.5rem;
-			background: ${colors.WHITE};
-			border-radius: 50%;
-		}
-	}
 `;
 
 export const VariantCardWrapper = styled.div<{
@@ -226,7 +252,6 @@ export const VariantCardWrapper = styled.div<{
 	overflow: hidden;
 	${({ $isSelected }) =>
 		$isSelected && `border-color: ${colors.PURPS_LIGHT};`}
-	transform: ${({ $isClicked }) => ($isClicked ? `scale(0.98)` : 'scale(1)')};
 	transition: all 150ms ease-in-out;
 `;
 
@@ -243,8 +268,7 @@ export const TitleSection = styled.div<{ $isUnavailable?: boolean }>`
 		letter-spacing: 0;
 		font-family: ${fonts.HALYARD.TEXT};
 		color: ${({ $isUnavailable }) =>
-			$isUnavailable ? colors.GREY[88] : colors.GREY[44]};
-	 }
+			$isUnavailable ? colors.GREY['9F'] : colors.GREY[22]};
 	}
 `;
 
@@ -273,9 +297,26 @@ export const Arrow = styled.span`
 `;
 
 export const SelectionDetails = styled.div<{ $showItem?: boolean }>`
-	padding: ${({ $showItem }) => ($showItem ? '0.75rem' : '0')};
-	padding-bottom: 0;
+	padding: ${({ $showItem }) => ($showItem ? '1rem 0.75rem' : '0')};
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 0.75rem;
+`;
+
+export const DashedSeparatorHorizontal = styled.div`
+	height: 1px;
+	width: 92%;
+
+	margin: 0 auto;
+	border: 0;
+	border-top: 1px dashed ${colors.GREY.E2};
+
+	border-image: repeating-linear-gradient(
+		to right,
+		${colors.GREY.E2},
+		${colors.GREY.E2} 4px,
+		transparent 4px,
+		transparent 10px
+	);
+	border-image-slice: 1;
 `;

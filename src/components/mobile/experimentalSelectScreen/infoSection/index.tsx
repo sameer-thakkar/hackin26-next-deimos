@@ -56,9 +56,10 @@ export const InfoSection = () => {
 			<Conditional if={bookPageInstructions}>
 				<InfoBox
 					$isOpen={isOpen}
-					$hasBottomBar={selectedTourId}
+					$hasBottomBar={!!selectedTourId}
 					$clampText={clampText && !isSingleItem}
 					ref={infoBoxRef}
+					className='select-page-info-box'
 				>
 					<AnimatedCard
 						ref={cardRef}

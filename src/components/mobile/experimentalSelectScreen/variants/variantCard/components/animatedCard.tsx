@@ -5,6 +5,7 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -12,12 +13,13 @@ import Conditional from 'Components/common/conditional';
 import { Contract } from 'Assets/svg/contract';
 import { Expand } from 'Assets/svg/expand';
 
+import { BOOKING_STAGES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { ReadMoreButton } from '../styles';
 
 const ListWrapper = styled.div`
-	overflow: hidden;
+	/* overflow: hidden; */
 `;
 
 const PrimaryContent = styled.div`
@@ -40,6 +42,11 @@ type AnimatedCardProps = {
 	overrideMargin?: boolean;
 	fullComponentButton?: boolean;
 	isPaxInfo?: boolean;
+	defaultOpen?: boolean;
+	actionButtonText?: {
+		expand: string;
+		collapse: string;
+	};
 };
 
 export const AnimatedCard = forwardRef(
@@ -55,16 +62,30 @@ export const AnimatedCard = forwardRef(
 			overrideMargin = false,
 			fullComponentButton,
 			isPaxInfo,
+			defaultOpen = false,
+			actionButtonText,
 		}: AnimatedCardProps,
 
 		ref,
 	) => {
-		const [isOpen, setIsOpen] = useState(false);
+		const [isOpen, setIsOpen] = useState(defaultOpen);
 		const contentRef = useRef<HTMLDivElement>(null);
 
 		useEffect(() => {
 			updateParentState?.(isOpen);
 		}, [isOpen]);
+
+		const router = useRouter();
+
+		const isPaxStage = router.asPath.includes(BOOKING_STAGES.PAX_SELECTION);
+
+		// Close the card when the user is in the pax stage
+		useEffect(() => {
+			if (isPaxStage) {
+				setIsOpen(false);
+				updateParentState?.(false);
+			}
+		}, [isPaxStage]);
 
 		useImperativeHandle(
 			ref,
@@ -121,6 +142,8 @@ export const AnimatedCard = forwardRef(
 								);
 							}
 						}}
+						expandedText={actionButtonText?.collapse}
+						collapsedText={actionButtonText?.expand}
 					/>
 				</Conditional>
 			</ListWrapper>
@@ -133,6 +156,8 @@ const ToggleReadMoreButton = ({
 	isExpanded,
 	overrideMargin,
 	isPaxInfo,
+	expandedText,
+	collapsedText,
 }: any) => {
 	return (
 		<ReadMoreButton
@@ -142,8 +167,8 @@ const ToggleReadMoreButton = ({
 			onClick={onClick}
 		>
 			{isExpanded
-				? strings.NEW_SELECT_PAGE.READ_LESS
-				: strings.NEW_SELECT_PAGE.READ_MORE}
+				? expandedText ?? strings.NEW_SELECT_PAGE.READ_LESS
+				: collapsedText ?? strings.NEW_SELECT_PAGE.READ_MORE}
 			<div>{!isExpanded ? <Expand /> : <Contract />}</div>
 		</ReadMoreButton>
 	);

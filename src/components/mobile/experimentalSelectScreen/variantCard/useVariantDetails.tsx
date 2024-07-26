@@ -25,6 +25,7 @@ import {
 	getCurrentLanguageCode,
 	getPricing,
 } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import {
@@ -157,7 +158,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		return () => {
 			timeoutClearer?.();
 		};
-	}, [isSelected, cardRef]);
+	}, [isSelected, cardRef, selectedDate, selectedTourId]);
 
 	const handleNextAvailableClick = () => {
 		notify.show(
@@ -245,7 +246,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 
 			cardRef.current && !isElementInViewport(cardRef.current, 56, 72)
 				? 1000
-				: 350,
+				: 200,
 		);
 
 		trackEvent({
@@ -431,7 +432,9 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 				<Conditional if={getTotalGuestCount(booking) > 0}>
 					<SelectionItem
 						icon={() => <PaxIcon disabled={!selectedTime} />}
-						title={strings.NEW_SELECT_PAGE.GUESTS}
+						title={capitalizeFirstLetter(
+							strings.NEW_SELECT_PAGE.GUESTS,
+						)}
 						disabled={!selectedTime}
 						showItem={showItem}
 						onClick={(e: React.MouseEvent) => {
@@ -485,6 +488,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		selectedTime,
 		setMoreDetailsExpanded,
 		cardRef,
+		isSingleTime: skipTimeSelection,
 	};
 };
 

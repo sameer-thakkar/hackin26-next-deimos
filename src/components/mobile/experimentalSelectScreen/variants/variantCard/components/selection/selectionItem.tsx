@@ -15,9 +15,11 @@ export const SelectionItem: React.FC<SelectionItemProps> = ({
 	onClick,
 	isNextTab,
 	showItem,
+	isNotClickable = false,
 }) => {
 	return (
 		<Selection
+			$isNotClickable={isNotClickable}
 			onClick={onClick}
 			$disabled={disabled}
 			$isNextTab={isNextTab}

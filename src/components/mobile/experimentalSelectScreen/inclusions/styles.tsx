@@ -5,13 +5,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const InfoBox = styled.div<{
-	$clampText?: boolean;
-	$hasBottomBar?: boolean;
-	$isOpen: boolean;
-}>`
+export const InfoBox = styled.div`
 	border-radius: 0.25rem;
-	overflow: hidden;
 	position: relative;
 
 	.openList {
@@ -23,13 +18,18 @@ export const InfoBox = styled.div<{
 		}
 		ul {
 			li {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 				position: relative;
 				padding: 0;
 				margin: 0;
 				padding-left: 0.625rem;
-				margin-bottom: 0.375rem;
+				margin-bottom: 0.5rem;
 				color: ${colors.GREY[66]};
+
+				&:last-child {
+					margin-bottom: 0.75rem;
+				}
+
 				&::after {
 					content: '';
 					position: absolute;
@@ -45,6 +45,7 @@ export const InfoBox = styled.div<{
 					&:first-child {
 						margin-top: 0.375rem;
 					}
+
 					&::after {
 						content: '';
 						position: absolute;
@@ -63,10 +64,12 @@ export const InfoBox = styled.div<{
 
 export const InclusionSectionWrapper = styled.div`
 	padding: 0.75rem;
-	background: ${colors.WHITE};
+	background: ${colors.GREY.FA};
 	max-height: 31.25rem;
 	overflow: hidden;
 	transition: max-height 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	border-top: 1px solid ${colors.GREY['F0']};
+
 	ul {
 		li {
 			margin-bottom: 0.375rem;

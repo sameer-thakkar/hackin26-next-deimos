@@ -1,4 +1,5 @@
 import React, { FC } from 'react';
+import styled from 'styled-components';
 
 import { DateStrip } from 'Components/mobile/experimentalSelectScreen/dateStrip';
 import { SelectPageHeader } from 'Components/mobile/experimentalSelectScreen/header';
@@ -9,12 +10,12 @@ import { VariantCardProvider } from 'Contexts/variantContext';
 
 const MobileSelectScreen: FC = () => {
 	return (
-		<>
+		<MobileSelectScreenContainer>
 			<SelectPageHeader />
 			<DateStrip />
 			<VariantSection />
 			<InfoSection />
-		</>
+		</MobileSelectScreenContainer>
 	);
 };
 
@@ -25,3 +26,9 @@ export const MobileSelectScreenWrapper: FC<
 		<MobileSelectScreen />
 	</VariantCardProvider>
 );
+
+const MobileSelectScreenContainer = styled.div`
+	&:has(.select-page-info-box) {
+		padding-bottom: 2rem;
+	}
+`;

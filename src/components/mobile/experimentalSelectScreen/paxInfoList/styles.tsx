@@ -15,6 +15,7 @@ export const InfoBox = styled.div<{
 	position: relative;
 	padding: 0.75rem 1rem;
 	border-bottom: 1px solid ${colors.GREY['E2']};
+	margin-bottom: 1rem;
 	.markdown {
 		background: #f1f5ff;
 		z-index: 100;
@@ -41,6 +42,9 @@ export const InfoBox = styled.div<{
 		}
 		ul {
 			li {
+				a {
+					display: inline;
+				}
 				display: flex;
 				align-items: start;
 				gap: 4px;

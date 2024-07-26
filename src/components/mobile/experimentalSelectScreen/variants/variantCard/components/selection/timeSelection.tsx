@@ -21,6 +21,7 @@ export const TimeSelection = ({
 }: any) => {
 	return (
 		<SelectionItem
+			isNotClickable={!!subtext}
 			icon={SelectClock}
 			title={subtext ?? strings.VP_TITLE_SELECT_TIME_SLOT}
 			disabled={Boolean(subtext)}

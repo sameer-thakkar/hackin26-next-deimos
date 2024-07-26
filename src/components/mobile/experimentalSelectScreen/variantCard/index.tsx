@@ -1,15 +1,24 @@
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
+
+import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
 
 import { useVariantCard } from 'Contexts/variantContext';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { Inclusions } from '../inclusions';
 import { InclusionSectionWrapper } from '../inclusions/styles';
 import { Price } from '../variants/variantCard/components/selection/price';
-import { Title } from '../variants/variantCard/components/selection/title';
 import { TimePaxBottomSheet } from '../variants/variantCard/components/timePaxBottomsheet';
-import { CardHeader, VariantCardWrapper } from '../variants/variantCard/styles';
+import {
+	CardHeader,
+	DashedSeparatorHorizontal,
+	PricingAndCTASection,
+	TitleSection,
+	VariantCardWrapper,
+} from '../variants/variantCard/styles';
 
 import useVariantDetails from './useVariantDetails';
 
@@ -35,7 +44,9 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 		listingPrice,
 		getSelectionDetails,
 		cardRef,
+		selectedTime,
 		setMoreDetailsExpanded,
+		isSingleTime,
 	} = useVariantDetails({ tour, index: cardIndex });
 
 	useEffect(() => {
@@ -44,7 +55,7 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 		if (isSelected) {
 			timeoutId = setTimeout(() => {
 				toggleCardColor(true);
-			}, 150);
+			}, 50);
 		} else {
 			toggleCardColor(false);
 		}
@@ -56,37 +67,69 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 		};
 	}, [isSelected]);
 
+	const isUnavailable = tour?.closestAvailable || !listingPrice;
+
+	const ctaText = !isUnavailable
+		? isSelected
+			? strings.SELECTED
+			: strings.CMN_SELECT?.toLowerCase()
+		: strings.NOT_AVAILABLE;
+
 	return (
 		<>
 			<Conditional if={bookingStage && isSelected}>
 				<TimePaxBottomSheet tour={tour} tgid={tgid} />
 			</Conditional>
+
 			<VariantCardWrapper
 				ref={cardRef}
 				$isSelected={isSelected && isCardColor}
 				$isAvailable={!(tour?.closestAvailable || !listingPrice)}
 				$isClicked={cardClicked}
 			>
-				<CardHeader
-					onClick={onCardSelection}
-					$isSelected={isSelected && isCardColor}
-				>
-					<Title
-						isUnavailable={tour?.closestAvailable || !listingPrice}
-						isSelected={isSelected && isCardColor}
-					>
-						{tour?.tour?.variantName}
-					</Title>
+				<CardHeader onClick={onCardSelection}>
+					<TitleSection $isUnavailable={isUnavailable}>
+						<div className='title'>{tour?.tour?.variantName}</div>
+					</TitleSection>
+
 					<Conditional if={tour?.closestAvailable}>
 						{nextAvailableContainer()}
 					</Conditional>
-					<Price
-						currenciesMap={currenciesMap}
-						listingPrice={listingPrice}
-						lang={language}
-						isUnavailable={tour?.closestAvailable}
-					/>
+
+					<PricingAndCTASection>
+						<Price
+							currenciesMap={currenciesMap}
+							listingPrice={listingPrice}
+							lang={language}
+							isUnavailable={tour?.closestAvailable}
+						/>
+						<Conditional if={listingPrice}>
+							<Button
+								size='small'
+								color='purps'
+								className={isSelected ? 'selected' : ''}
+								variant={
+									!isUnavailable && isSelected
+										? 'tertiary'
+										: 'secondary'
+								}
+								disabled={isUnavailable}
+								text={capitalizeFirstLetter(ctaText)}
+								onClick={
+									isUnavailable ? undefined : onCardSelection
+								}
+								aria-label='Select'
+								aria-disabled={isUnavailable}
+								aria-pressed={!isUnavailable && isSelected}
+								width={'6.875rem'}
+							/>
+						</Conditional>
+					</PricingAndCTASection>
 				</CardHeader>
+
+				<Conditional if={isSelected && (selectedTime || isSingleTime)}>
+					<DashedSeparatorHorizontal />
+				</Conditional>
 
 				<Conditional if={isSelected}>
 					{getSelectionDetails()}
@@ -94,8 +137,14 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 
 				<InclusionSectionWrapper>
 					<Inclusions
+						defaultExpanded={cardIndex === 0}
 						setMoreDetailsExpanded={setMoreDetailsExpanded}
 						markdown={tour?.tour?.variantInfo}
+						actionButtonText={{
+							// TODO: localise these strings
+							expand: 'View Inclusions',
+							collapse: 'Collapse Inclusions',
+						}}
 					></Inclusions>
 				</InclusionSectionWrapper>
 			</VariantCardWrapper>

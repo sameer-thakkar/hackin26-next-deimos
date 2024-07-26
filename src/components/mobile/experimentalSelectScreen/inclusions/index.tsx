@@ -1,11 +1,8 @@
-import React, { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { useSelector } from 'react-redux';
 
-import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
 import { parseMarkdownToList } from 'Utils/gen';
-import { getBooking } from 'Utils/stateUtils';
 
 import { AnimatedCard } from '../variants/variantCard/components/animatedCard';
 
@@ -14,20 +11,21 @@ import { InfoBox } from './styles';
 interface InclusionsProps {
 	markdown: string;
 	setMoreDetailsExpanded: (state: boolean) => void;
+	defaultExpanded?: boolean;
+	actionButtonText?: {
+		expand: string;
+		collapse: string;
+	};
 }
 
 export const Inclusions: FC<InclusionsProps> = ({
 	markdown,
 	setMoreDetailsExpanded,
+	defaultExpanded = false,
+	actionButtonText,
 }) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isOpen, setIsOpen] = useState(defaultExpanded);
 
-	const { tgid } = useVariantCard();
-	const { selectedTourId } = useSelector((state: any) =>
-		getBooking(state, tgid),
-	);
-
-	const isSingleItem = parseMarkdownToList(markdown)?.length <= 2;
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const infoBoxRef = useRef<HTMLDivElement | null>(null);
 
@@ -36,18 +34,11 @@ export const Inclusions: FC<InclusionsProps> = ({
 	}, [isOpen]);
 
 	return (
-		<InfoBox
-			$isOpen={isOpen}
-			$hasBottomBar={!!selectedTourId}
-			$clampText={false}
-			ref={infoBoxRef}
-		>
+		<InfoBox ref={infoBoxRef}>
 			<AnimatedCard
 				ref={cardRef}
-				fullComponentButton={!isSingleItem}
+				fullComponentButton={true}
 				updateParentState={setIsOpen}
-				overrideMargin={true}
-				minHeightOverride={37}
 				secondaryContent={
 					<div className='openList'>
 						<ReactMarkdown>{markdown}</ReactMarkdown>
@@ -59,7 +50,9 @@ export const Inclusions: FC<InclusionsProps> = ({
 						Action: isOpen ? 'Collapse' : 'Expand',
 					});
 				}}
-				showToggleButton={!isSingleItem}
+				showToggleButton={true}
+				defaultOpen={defaultExpanded}
+				actionButtonText={actionButtonText}
 			/>
 		</InfoBox>
 	);

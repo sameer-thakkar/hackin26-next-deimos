@@ -20,6 +20,7 @@ export type SelectionItemProps = {
 	subtext?: string | null;
 	isNextTab?: boolean;
 	showItem?: boolean;
+	isNotClickable?: boolean;
 };
 
 export type SelectionSectionProps = {
