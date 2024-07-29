@@ -525,12 +525,9 @@ const FooterElements = (props: FooterElementsProps) => {
 										as={link.as}
 										rel='noreferrer noopener'
 										target='_blank'
-										legacyBehavior
 									>
-										<a>
-											{link.icon}
-											{link.label}
-										</a>
+										{link.icon}
+										{link.label}
 									</Link>
 								</FooterListItem>
 							))}
@@ -575,9 +572,7 @@ const FooterElements = (props: FooterElementsProps) => {
 											<Link
 												href={pagesHref}
 												as={url}
-												target={
-													isBookingFlow && '_blank'
-												}
+												target={'_blank'}
 											>
 												{citiesMap?.[item]?.displayName}
 											</Link>
@@ -592,7 +587,7 @@ const FooterElements = (props: FooterElementsProps) => {
 										href={`${
 											!isEnglish ? `/[lang]` : ''
 										}/cities`}
-										target={isBookingFlow && '_blank'}
+										target={'_blank'}
 									>
 										{getShowMoreText()}
 									</Link>

@@ -742,7 +742,7 @@ const CollectionsPage = ({
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
-			<Conditional if={funFacts}>
+			<Conditional if={funFacts?.length}>
 				<LazyComponent>
 					<FunFactsSection funFacts={funFacts} />
 				</LazyComponent>
