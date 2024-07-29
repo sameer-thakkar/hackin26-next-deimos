@@ -80,6 +80,7 @@ export const fetchReviewsByCollection =
 			...(secondaryCity && {
 				'secondary-city': secondaryCity,
 			}),
+			domain: 'HEADOUT',
 		})!;
 
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
