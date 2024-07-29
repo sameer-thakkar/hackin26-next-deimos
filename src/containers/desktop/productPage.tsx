@@ -831,10 +831,11 @@ class ProductPageElements extends ProductPageBase {
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
-		const suffixProductName = getSuffixNameFromTag(
+		const suffixProductName = getSuffixNameFromTag({
 			allTags,
-			shouldUseSuffixWithHypen(primaryCollectionId),
-		);
+			useSuffixWithHypen: shouldUseSuffixWithHypen(primaryCollectionId),
+			currentLang: lang,
+		});
 		const showTopAttractions = collectionIds?.filter(
 			(id: number) => id !== primaryCollectionId,
 		).length;

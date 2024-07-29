@@ -27,6 +27,7 @@ type Props = {
 	allTags: any;
 	descriptors?: TProductDescriptor[];
 	trackWidgetClick: () => void;
+	lang?: string;
 };
 
 const ProductBannerContent = ({
@@ -36,9 +37,13 @@ const ProductBannerContent = ({
 	allTags,
 	descriptors,
 	trackWidgetClick,
+	lang,
 }: Props) => {
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
-	const suffixProductName = getSuffixNameFromTag(allTags);
+	const suffixProductName = getSuffixNameFromTag({
+		allTags,
+		currentLang: lang,
+	});
 	const productRatingRef = useRef<HTMLButtonElement | null>(null);
 
 	const onRatingClick = useCallback(() => {

@@ -1156,6 +1156,7 @@ class ProductPageElements extends ProductPageBase {
 							allTags={allTags}
 							reviewsDetails={reviewsDetails}
 							descriptors={descriptors}
+							lang={lang}
 							trackWidgetClick={
 								this.trackExperienceRatingsClicked
 							}

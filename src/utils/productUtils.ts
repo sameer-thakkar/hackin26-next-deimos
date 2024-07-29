@@ -1006,10 +1006,17 @@ export const checkIfMultiVariantComboProduct = (product: any) =>
 
 export const getProductIdFromLocation = (location: any) => location?.query?.id;
 
-export const getSuffixNameFromTag = (
+export const getSuffixNameFromTag = ({
 	allTags = [],
 	useSuffixWithHypen = true,
-) => {
+	currentLang = 'en',
+}) => {
+	const supportedLanguages = ['EN'];
+	const isLanguageSupported = supportedLanguages.includes(
+		currentLang.toUpperCase(),
+	);
+	if (!isLanguageSupported) return '';
+
 	const suffixProductTagObj = allTags.filter(tag =>
 		(tag as any).includes(SUFFIX_PRODUCT_NAME),
 	);
