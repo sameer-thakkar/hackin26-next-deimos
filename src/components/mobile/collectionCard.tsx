@@ -185,8 +185,14 @@ const CollectionCard = ({
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
 			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: name,
 			[ANALYTICS_PROPERTIES.CITY]: cityCode,
-			[ANALYTICS_PROPERTIES.SECTION]:
-				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+			...(parentIdentifier
+				? {
+						[ANALYTICS_PROPERTIES.SECTION]:
+							getHumanReadableStringFromSanitizedIdentifier(
+								parentIdentifier,
+							),
+				  }
+				: {}),
 			[ANALYTICS_PROPERTIES.CARD_TYPE]: 'Standard Card',
 			...(index !== undefined && {
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
