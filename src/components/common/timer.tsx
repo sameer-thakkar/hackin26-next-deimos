@@ -28,6 +28,7 @@ export const TimerWrapper = styled.div<CommonStyleProps>`
 			isDesktop,
 		)}
 	display: flex;
+	align-items: center;
 	${({ isDesktop, isModal }) =>
 		!isDesktop &&
 		!isModal &&
