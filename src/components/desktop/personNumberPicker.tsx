@@ -140,6 +140,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			paxAvailability,
 			personType,
 			greaterThanMaxSelectionAttempted,
+			cardIndex,
 		} = this.props;
 
 		const totalPrice = isPriceFromBreakup
@@ -156,7 +157,11 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
-					<Container direction='col' justify='center'>
+					<Container
+						data-qa-marker={`pax-details-${cardIndex + 1}`}
+						direction='col'
+						justify='center'
+					>
 						<ContainerItem>
 							<Text
 								className='block'

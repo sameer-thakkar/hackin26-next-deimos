@@ -124,6 +124,7 @@ export default class PersonSelection extends PersonSelectionBase {
 							this.handleSelectionChange(personType, val);
 						}}
 						key={index}
+						cardIndex={index}
 						id={tourGroupId}
 						paxAvailability={paxAvailability}
 						greaterThanMaxSelectionAttempted={

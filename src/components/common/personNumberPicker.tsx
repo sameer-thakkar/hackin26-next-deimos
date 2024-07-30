@@ -20,6 +20,7 @@ type Props = {
 		value: number;
 		personType: string;
 	}) => void;
+	cardIndex: number;
 };
 
 export default class PersonNumberPicker extends React.Component<Props> {
