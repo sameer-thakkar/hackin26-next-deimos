@@ -9,7 +9,6 @@ import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveSlots, requestSlots } from 'Actions/slots';
 
 export const fetchSlots =
@@ -35,7 +34,6 @@ export const fetchSlots =
 					dispatch(receiveSlots(productId, slotsJson));
 				})
 				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
 					notify.showNetworkError(err);
 					error(err);
 				});

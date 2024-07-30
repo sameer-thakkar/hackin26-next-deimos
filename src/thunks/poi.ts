@@ -1,5 +1,6 @@
 import { notify } from 'Components/common/notify';
 
+import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import {
 	getCurrentLanguageCode,
@@ -7,7 +8,6 @@ import {
 	shouldFetch,
 } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {

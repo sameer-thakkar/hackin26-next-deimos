@@ -31,6 +31,7 @@ const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
 		};
 	});
 
+	if (!nearByCityCodes?.length) return null;
 	return (
 		<>
 			<FeedSectionHeader

@@ -15,7 +15,6 @@ import {
 	receiveSimilarProducts,
 	requestSimilarProducts,
 } from 'Actions/product';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const commonFetchSimilarProducts =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -45,7 +44,6 @@ const commonFetchSimilarProducts =
 					dispatch(receiveSimilarProducts({ id, items }));
 				})
 				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
 					error(err);
 					notify.showNetworkError(err);
 				});

@@ -13,7 +13,6 @@ import {
 	requestCategoriesByPersona,
 	requestPersonasByCity,
 } from 'Actions/persona';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type {
 	TPersonaCategoryThunkParam,
 	TPersonaThunkParam,
@@ -57,7 +56,6 @@ export const fetchPersonasByCity =
 				),
 			)
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
@@ -104,7 +102,6 @@ export const fetchCategoriesByPersona =
 				),
 			)
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());

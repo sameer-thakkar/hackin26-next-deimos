@@ -51,7 +51,6 @@ export const fetchCategoriesByCityCode =
 				dispatch(receiveCategories(cityCode, json, url));
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 			});
@@ -131,7 +130,6 @@ export const fetchSubcategoryFiltersByCategoryId =
 				);
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 			});

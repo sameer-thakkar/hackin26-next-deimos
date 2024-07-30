@@ -7,7 +7,6 @@ import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveBanners, requestBanners } from 'Actions/banner';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type { BannersData } from 'ReduxTypes/banner';
 
 type Params = {
@@ -45,7 +44,6 @@ export const fetchCityBanners =
 			})
 			.catch(err => {
 				error(err);
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
 			});

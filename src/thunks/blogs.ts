@@ -7,7 +7,6 @@ import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { receiveBlogPosts, requestBlogPosts } from 'Actions/blogs';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 interface TFetchBlogPostsTypes {
 	categoryId?: string;
@@ -68,7 +67,6 @@ export const fetchBlogPosts =
 				),
 			)
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 			});

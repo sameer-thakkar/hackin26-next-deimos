@@ -104,7 +104,6 @@ export const fetchNearByCities =
 					dispatch(receiveNearByCities(cityCodes, url));
 				})
 				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
 					error(err);
 					dispatch(decrementAPICount());
 					notify.showNetworkError(err);

@@ -299,7 +299,6 @@ export const fetchCollections =
 				}
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 			});

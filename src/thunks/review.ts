@@ -101,7 +101,6 @@ export const fetchReviewsByCollection =
 				);
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
@@ -147,7 +146,6 @@ export const fetchReviewsByCity =
 				);
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
@@ -196,7 +194,6 @@ export const fetchReviewsByPersona =
 				);
 			})
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());

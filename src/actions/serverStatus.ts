@@ -8,8 +8,15 @@ export const setServerPageStatus = (pageUrl, statusCode, info = '') => ({
 	info,
 });
 
-// @ts-expect-error TS(7006): Parameter 'APIUrl' implicitly has an 'any' type.
-export const setAPIServerAPIStatus = (APIUrl, statusCode, info = '') => ({
+/**
+ * Important: Only to be used when the API is critical to the page/flow.
+ * Don't use it for non-critical APIs (eg: collection top list, etc)
+ */
+export const setAPIServerAPIStatus = (
+	APIUrl: string,
+	statusCode: any,
+	info = '',
+) => ({
 	type: ActionTypes.SET_SERVER_API_STATUS,
 	APIUrl,
 	statusCode,

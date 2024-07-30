@@ -7,7 +7,6 @@ import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	appendTravelerMediaByTgid,
 	receiveTravelerMediaByTgid,
@@ -48,7 +47,6 @@ export const fetchTravelerMediaByTgid =
 				),
 			)
 			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
