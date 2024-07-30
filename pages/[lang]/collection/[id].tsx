@@ -248,7 +248,6 @@ CollectionsPage.getInitialProps = async ({
 	req,
 	res,
 	localizedStrings,
-	isBot,
 }: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
@@ -433,7 +432,7 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	let prismicLongFormUID = `c-${id}`;
-	if (isServer && isBot) {
+	if (isServer) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,

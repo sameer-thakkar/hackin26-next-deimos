@@ -1132,7 +1132,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		? await Component.getInitialProps({
 				...ctx,
 				localizedStrings,
-				isBot: isUABot,
 		  })
 		: {} || {};
 

@@ -296,7 +296,7 @@ CategoryPage.getInitialProps = async ({
 	);
 	const prismicLongFormUID =
 		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
-	if (isServer && !isUser) {
+	if (isServer) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,
