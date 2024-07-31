@@ -18,6 +18,9 @@ Please use `yarn` and **NOT** `npm`.
 ```
 $ yarn
 ```
+> **Helpful Tip (hopefully)**
+> 
+> If you are getting any errors related to permission issues with aer ( or any other modules ) during this step, see [this slack thread](https://headout.slack.com/archives/C2D26M866/p1721379884040949)
 
 ### Environment Variables
 
