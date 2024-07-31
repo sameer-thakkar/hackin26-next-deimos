@@ -124,7 +124,7 @@ export const PT = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver melhores comentários',
-	RATINGS: { singular: 'Avaliação', plural: 'Avaliações' },
+	RATINGS: { singular: 'avaliação', plural: 'avaliações' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Ingressos eletrônicos',

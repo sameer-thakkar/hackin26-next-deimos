@@ -131,7 +131,7 @@ export const ES = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver las mejores reseñas',
-	RATINGS: { singular: 'Reseña', plural: 'Valoraciones' },
+	RATINGS: { singular: 'reseña', plural: 'reseñas' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Entrada para el móvil',
@@ -1880,7 +1880,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SELECT_A_TIME: 'Seleccionar horario',
 		SELECT_PAX: 'Seleccionar número de personas',
 		OFF_WITH_PERCENT: '{0} % de descuento',
-		RATINGS_TEXT: '{0} valoraciones',
+		RATINGS_TEXT: '{0} reseñas',
 		UPGRADE: 'Complementa tu experiencia',
 		CTA: {
 			PROCEED_TO_CHECKOUT: 'Continuar al pago',

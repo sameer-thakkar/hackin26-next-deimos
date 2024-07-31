@@ -1825,7 +1825,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SELECT_A_TIME: 'Kies een tijdstip',
 		SELECT_PAX: 'Kies het aantal personen',
 		OFF_WITH_PERCENT: '{0}% KORTING',
-		RATINGS_TEXT: '{0} beoordelingen',
+		RATINGS_TEXT: '{0} Waarderingen',
 		UPGRADE: 'Upgrade je ervaring',
 		CTA: {
 			PROCEED_TO_CHECKOUT: 'Bevestigen en betalen',

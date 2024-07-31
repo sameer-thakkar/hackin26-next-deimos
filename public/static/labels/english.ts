@@ -125,7 +125,7 @@ export const EN = {
 
 	// productRating.jsx, PPPR
 	PPPR_SEE_TOP: 'See top reviews',
-	RATINGS: { singular: 'Rating', plural: 'Ratings' },
+	RATINGS: { singular: 'rating', plural: 'ratings' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Mobile ticket',

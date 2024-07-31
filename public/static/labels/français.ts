@@ -132,7 +132,7 @@ export const FR = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Voir les meilleurs commentaires',
-	RATINGS: { singular: 'Note', plural: 'Notes' },
+	RATINGS: { singular: 'évaluation', plural: 'évaluations' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Billet mobiles',

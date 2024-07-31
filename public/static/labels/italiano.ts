@@ -1844,7 +1844,7 @@ export const IT = {
 		SELECT_A_TIME: 'Seleziona un orario',
 		SELECT_PAX: 'Seleziona il numero di ospiti',
 		OFF_WITH_PERCENT: '{0}% DI SCONTO',
-		RATINGS_TEXT: '{0} valutazioni',
+		RATINGS_TEXT: '{0} Valutazioni',
 		UPGRADE: "Aggiorna l'esperienza",
 		CTA: {
 			PROCEED_TO_CHECKOUT: 'Vai al checkout',
