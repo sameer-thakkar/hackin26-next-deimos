@@ -1625,8 +1625,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PAYMENT_FAILED_RETRY:
 		'Le paiement a échoué, veuillez réessayer ou utiliser une autre méthode.',
 	THREE_DS_FAILURE:
-		"Nous n'avons pas pu authentifier cette transaction en raison d'une violation de la sécurité. " +
-		'Veuillez  avec une autre carte ou choisir un autre mode de paiement.',
+		'Veuillez réessayer ou choisir un autre mode de paiement pour compléter votre réservation.',
 
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',

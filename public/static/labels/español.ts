@@ -1640,8 +1640,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PAYMENT_FAILED_RETRY:
 		'Pago fallido, por favor reinténtelo o utilice otro método.',
 	THREE_DS_FAILURE:
-		'No hemos podido autentificar esta transacción debido a una violación de seguridad. ' +
-		'Por favor, inténtalo de nuevo con otra tarjeta o elige otro modo de pago.',
+		'Inténtalo de nuevo o elige un método de pago diferente para completar tu reserva',
 
 	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
 	SEE_TICKETS: 'Ver entradas',

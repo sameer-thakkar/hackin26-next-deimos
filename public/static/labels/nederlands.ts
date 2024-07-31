@@ -1588,8 +1588,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PAYMENT_FAILED_RETRY:
 		'Betaling mislukt, probeer het opnieuw of gebruik een andere methode.',
 	THREE_DS_FAILURE:
-		'We konden deze transactie niet verifiëren vanwege een veiligheidsovertreding. ' +
-		'Probeer het opnieuw met een andere pas of kies een andere betaalwijze.',
+		'Probeer het opnieuw of kies een andere betaalmethode om je boeking te voltooien.',
 
 	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
 	SEE_TICKETS: 'Zie tickets',

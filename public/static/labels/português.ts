@@ -1603,8 +1603,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PAYMENT_FAILED_RETRY:
 		'O pagamento falhou, por favor tente novamente ou utilize outro método.',
 	THREE_DS_FAILURE:
-		'Não foi possível autenticar essa transação devido a uma violação de segurança. ' +
-		'Tente novamente com um cartão diferente ou escolha outra forma de pagamento.',
+		'Tente novamente ou escolha uma outra forma de pagamento para concluir a reserva',
 
 	MUST_DO_THINGS_IN_CITY: 'Atrações imperdíveis em {0}',
 	SEE_TICKETS: 'Ver ingressos',

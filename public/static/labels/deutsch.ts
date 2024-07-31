@@ -1600,8 +1600,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PAYMENT_FAILED_RETRY:
 		'Zahlung fehlgeschlagen, bitte versuchen Sie es erneut oder verwenden Sie eine andere Methode.',
 	THREE_DS_FAILURE:
-		'Wir konnten diese Transaktion wegen einer Sicherheitsverletzung nicht verifizieren. ' +
-		'Bitte versuchen Sie es erneut mit einer anderen Karte oder wählen Sie eine andere Zahlungsart.',
+		'Bitte versuchen Sie es erneut oder wählen Sie eine andere Zahlungsmethode, um Ihre Buchung abzuschließen.',
 
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',

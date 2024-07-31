@@ -1597,8 +1597,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Please try again or choose a different payment method to complete your booking',
 	PAYMENT_FAILED_RETRY: 'Payment failed, please retry or use another method.',
 	THREE_DS_FAILURE:
-		'We could not authenticate this transaction due to a security violation. ' +
-		'Please try again with a different card or choose a different mode of payment.',
+		'Please try again or choose a different payment method to complete your booking',
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
