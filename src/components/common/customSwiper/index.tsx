@@ -264,11 +264,11 @@ export const Swiper = ({
 			) {
 				const fractionOfPartialSlideVisible =
 					wrapperWidth % fixedSlideWidth;
-				scrollTo =
-					slidesWrapperEl.scrollLeft -
-					(fractionOfPartialSlideVisible > 0
-						? fixedSlideWidth - fractionOfPartialSlideVisible
-						: Math.min(wrapperWidth, slidesWrapperEl.scrollLeft));
+				if (fractionOfPartialSlideVisible > 0) {
+					scrollTo =
+						slidesWrapperEl.scrollLeft -
+						(fixedSlideWidth - fractionOfPartialSlideVisible);
+				}
 			}
 		}
 
