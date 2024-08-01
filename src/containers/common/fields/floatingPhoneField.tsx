@@ -5,6 +5,10 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 
+import { getUserFieldQAMarkers } from 'Utils/bookingFlowUtils';
+
+import { QA_MARKERS } from 'Constants/qaMarkers';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -94,6 +98,11 @@ export const FloatingPhoneField = ({
 		setIsFocused(false);
 	};
 
+	const { error: errorQAMarker } =
+		getUserFieldQAMarkers(
+			QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.PHONE_NUMBER,
+		) ?? {};
+
 	useTrackErrorEvent({
 		error,
 		title,
@@ -122,7 +131,7 @@ export const FloatingPhoneField = ({
 				</FloatingTextField>
 			</PhoneField>
 			<Conditional if={!!error}>
-				<ErrorMessage error={error} />
+				<ErrorMessage error={error} errorQAMarker={errorQAMarker} />
 			</Conditional>
 		</Layout>
 	);
