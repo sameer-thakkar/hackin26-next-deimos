@@ -31,7 +31,6 @@ export enum TicketUIType {
 	IMAGE = 'IMAGE',
 	TICKET_NUMBER = 'TICKET_NUMBER',
 	PDF = 'PDF',
-	WALLET_PASS = 'WALLET_PASS',
 	NONE = 'NONE',
 }
 
@@ -136,7 +135,6 @@ export interface IAdditionalVoucherField {
 export interface TVoucherData {
 	bookingDetails: {
 		extraInformationHtml: string;
-		calloutInstructionsHtml: string;
 		bookingID: string;
 		comboProduct?: boolean;
 		bookingCreationDate: string;

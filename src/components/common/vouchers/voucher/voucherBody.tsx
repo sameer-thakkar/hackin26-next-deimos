@@ -20,7 +20,6 @@ import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
-	checkIfWalletTypeTickets,
 	getIsDurationFixed,
 	getPaxDetailString,
 	getSeatmapDetailString,
@@ -66,14 +65,21 @@ const VoucherBody = ({
 	const [isFooterOpen, setIsFooterOpen] = useState<boolean>(true);
 
 	const {
-		calloutInstructionsHtml,
 		extraInformationHtml,
 		bookingID,
 		bookingCreationDate,
 		customerName,
 		paxDetails,
 		comboProduct,
-		tour,
+		tour: {
+			parentTourGroupName,
+			tourGroupName,
+			tourName,
+			meetingPointAddress,
+			meetingPointLongitude,
+			meetingPointLatitude,
+			tourProperties,
+		},
 		tourDuration,
 		tourStartTime,
 		tourEndTime,
@@ -83,7 +89,7 @@ const VoucherBody = ({
 		validity,
 		tourDate,
 		seatmapDetails,
-		vendor,
+		vendor: { name: vendorName, imageUrl: vendorImage, vendorContactInfo },
 		tickets,
 		calloutVisibilityOverride,
 		ticketRedemptionMethod,
@@ -102,28 +108,13 @@ const VoucherBody = ({
 		language,
 		pickupLocation,
 	} = bookingDetails;
-	const {
-		parentTourGroupName,
-		tourGroupName,
-		tourName,
-		meetingPointAddress,
-		meetingPointLongitude,
-		meetingPointLatitude,
-		tourProperties,
-	} = tour || {};
-	const {
-		name: vendorName,
-		imageUrl: vendorImage,
-		vendorContactInfo,
-	} = vendor || {};
+
 	const escortedEntry =
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
 	const exchangeForTicket =
 		ticketRedemptionMethod === TicketRedemptionMethods.EXCHANGE_FOR_TICKET;
 	const { ticketType, multipleTickets } = getTicket(tickets);
-	const isWalletTypeTickets = checkIfWalletTypeTickets(tickets);
 	const hideAttachments: boolean =
-		isWalletTypeTickets ||
 		calloutVisibilityOverride === TicketVisibilityOverride.HIDE ||
 		slotSubmissionLink?.length > 0 ||
 		!tickets ||
@@ -225,13 +216,6 @@ const VoucherBody = ({
 					}
 				>
 					<hr />
-				</Conditional>
-				<Conditional if={!!calloutInstructionsHtml}>
-					<CalloutBanner
-						type={CalloutBannerTypes.isHTMLBasedContent}
-						htmlContent={calloutInstructionsHtml}
-						data-testid='qaid-callout-banner'
-					/>
 				</Conditional>
 
 				<Conditional if={!hideAttachments}>

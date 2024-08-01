@@ -239,58 +239,6 @@ export const VoucherCallout = styled.div`
 		}
 	}
 `;
-export const CalloutContainer = styled.div`
-	max-width: 547px;
-	left: 0px;
-	top: 0px;
-	border-radius: 12px;
-	padding: 16px 20px 16px 20px;
-	background: ${colors.FADED_PALE};
-	margin-bottom: 24px;
-
-	.icon-container {
-		margin-bottom: 8px;
-		display: flex;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.callout-heading {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		color: ${colors.GREY_DS.G2};
-	}
-
-	.callout-message {
-		font-family: halyard-text;
-		font-size: 14px;
-		font-weight: 300;
-		line-height: 22px;
-		letter-spacing: 0em;
-		text-align: left;
-	}
-
-	.highlight {
-		font-weight: 400;
-	}
-
-	/* for desktop & prints */
-	@media only screen and (min-width: 641px), print {
-		.callout-heading {
-			padding-bottom: 2px;
-		}
-
-		.callout-message {
-			margin-top: 2px;
-		}
-	}
-
-	/* for mobile screen */
-	@media only screen and (max-width: 640px) {
-		.callout-message {
-			margin-top: 12px;
-		}
-	}
-`;
 
 export const VoucherPaxDetails = styled.div`
 	h2 {

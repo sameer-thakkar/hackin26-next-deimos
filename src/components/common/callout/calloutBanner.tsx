@@ -5,9 +5,7 @@ import {
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
 import {
-	CalloutContainer,
 	DummyCallout,
 	MachineTranslatedContentCallout,
 	VoucherCallout,
@@ -21,7 +19,6 @@ import { strings } from 'Constants/strings';
 
 const CalloutBanner = ({
 	type,
-	htmlContent = '',
 	availableSlotsLink = '',
 	bookingAdvanceHour = '',
 	slotSubmissionLink = '',
@@ -178,19 +175,6 @@ const CalloutBanner = ({
 					</div>
 				</MachineTranslatedContentCallout>
 			);
-		case CalloutBannerTypes.isHTMLBasedContent: {
-			return (
-				<CalloutContainer>
-					<div className='icon-container'>
-						<InfoIcon />
-						<LH3 className='callout-heading'>
-							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
-						</LH3>
-					</div>
-					<RedemptionInstruction data={htmlContent} />
-				</CalloutContainer>
-			);
-		}
 		default:
 			return <></>;
 	}
