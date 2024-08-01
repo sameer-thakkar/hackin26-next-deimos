@@ -3,6 +3,7 @@ import {
 	InventoryType,
 	MVoucher,
 	TicketType,
+	TicketUIType,
 	TLanguage,
 } from 'Components/common/vouchers/voucher/interface';
 
@@ -19,7 +20,7 @@ const getGrammarCorrectedPaxString = (paxDetail: MVoucher.IPaxDetail) => {
 export const getPaxDetailString = (paxDetails: Array<MVoucher.IPaxDetail>) => {
 	let paxDetailString = '';
 
-	paxDetails.map((item, index) => {
+	paxDetails?.map((item, index) => {
 		if (index === 0) {
 			paxDetailString = `${getGrammarCorrectedPaxString(item)}`;
 		} else
@@ -100,6 +101,9 @@ export const getTicket = (tickets: any) => {
 	};
 	return { ticketType, multipleTickets };
 };
+
+export const checkIfWalletTypeTickets = (tickets: MVoucher.ITicket[]) =>
+	tickets?.some(ticket => ticket?.ticketUIType === TicketUIType.WALLET_PASS);
 
 export const getQueryString = (query: Record<string, any>): string => {
 	const {

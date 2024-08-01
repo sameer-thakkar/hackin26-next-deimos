@@ -4,6 +4,7 @@ export enum CalloutBannerTypes {
 	isTicketExchange = 'isTicketExchange',
 	isPseudoOpenDated = 'isPseudoOpenDated',
 	isMachineTranslatedContent = 'isMachineTranslatedContent',
+	isHTMLBasedContent = 'isHTMLBasedContent',
 }
 
 export type CalloutBannerProps = {
@@ -14,4 +15,5 @@ export type CalloutBannerProps = {
 	isSwitchedToOriginalLang?: boolean;
 	currentLangDisplayName?: string;
 	onPrimaryCtaClick?: () => void;
+	htmlContent?: string;
 };
