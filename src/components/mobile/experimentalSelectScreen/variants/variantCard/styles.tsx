@@ -17,7 +17,7 @@ export const AvailabilityContainer = styled.div`
 	align-items: center;
 	gap: 4px;
 	color: #02819c;
-	margin-top: 0.25rem;
+	margin-top: 0.3975rem;
 	font-family: ${fonts.HALYARD.TEXT};
 	font-size: 0.75rem;
 	font-weight: 500;
@@ -28,7 +28,7 @@ export const AvailabilityContainer = styled.div`
 	}
 
 	.chevron-icon {
-		margin-top: 0.125rem;
+		margin-top: 0.0625rem;
 		margin-left: -2px;
 	}
 	.calendar-icon {
@@ -296,8 +296,12 @@ export const Arrow = styled.span`
 	animation: ${bounceAlpha} 1.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 `;
 
-export const SelectionDetails = styled.div<{ $showItem?: boolean }>`
+export const SelectionDetails = styled.div<{
+	$showItem?: boolean;
+	$isMultiTime: boolean;
+}>`
 	padding: ${({ $showItem }) => ($showItem ? '1rem 0.75rem' : '0')};
+	${({ $isMultiTime }) => $isMultiTime && `padding-top: 0.25rem;`};
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;

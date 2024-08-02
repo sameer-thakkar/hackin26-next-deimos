@@ -1,8 +1,8 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { trackEvent } from 'Utils/analytics';
-import { parseMarkdownToList } from 'Utils/gen';
 
 import { AnimatedCard } from '../variants/variantCard/components/animatedCard';
 
@@ -29,7 +29,7 @@ export const Inclusions: FC<InclusionsProps> = ({
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const infoBoxRef = useRef<HTMLDivElement | null>(null);
 
-	useEffect(() => {
+	useDidUpdateEffect(() => {
 		setMoreDetailsExpanded(isOpen);
 	}, [isOpen]);
 

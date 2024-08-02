@@ -41,7 +41,7 @@ const PROXIMITY_CONF_PAGE_EXPERIMENT = 'Confirmation Page Proximity Experiment';
 const REVAMP_SELECT_PAGE = 'Revamped Select Page - 2';
 const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
-const SELECT_REVAMP = 'Select Page Revamp 2.4';
+const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
 

@@ -103,7 +103,7 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 							lang={language}
 							isUnavailable={tour?.closestAvailable}
 						/>
-						<Conditional if={listingPrice}>
+						<Conditional if={listingPrice && !isUnavailable}>
 							<Button
 								size='small'
 								color='purps'
@@ -127,7 +127,7 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 					</PricingAndCTASection>
 				</CardHeader>
 
-				<Conditional if={isSelected && (selectedTime || isSingleTime)}>
+				<Conditional if={isSingleTime && selectedTime && isSelected}>
 					<DashedSeparatorHorizontal />
 				</Conditional>
 

@@ -143,10 +143,11 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 
 	useEffect(() => {
 		let timeoutClearer: (() => void) | undefined;
+
 		if (
 			isSelected &&
 			cardRef.current &&
-			!isElementInViewport(cardRef.current, 56, 72)
+			!isElementInViewport(cardRef.current, 56, 92)
 		) {
 			timeoutClearer = autoScrollToView(
 				cardRef?.current as HTMLDivElement,
@@ -160,12 +161,27 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		};
 	}, [isSelected, cardRef, selectedDate, selectedTourId]);
 
+	const handleMoreDetailsClick = (expand: boolean) => {
+		setMoreDetailsExpanded(expand);
+
+		setTimeout(() => {
+			if (
+				cardRef.current &&
+				!isElementInViewport(cardRef.current, 56, 72)
+			) {
+				autoScrollToView(cardRef.current, expand === true, 0);
+			}
+		}, 300);
+	};
+
 	const handleNextAvailableClick = () => {
-		notify.show(
-			`${strings.VP_DATE_CHANGED} ${tour?.closestAvailable?.closestAvailableDate}`,
-			'warning',
-			3000,
-		);
+		setTimeout(() => {
+			notify.show(
+				`${strings.VP_DATE_CHANGED} ${tour?.closestAvailable?.closestAvailableDate}`,
+				'warning',
+				3000,
+			);
+		}, 1000);
 
 		dispatch(
 			setBookingDate({
@@ -233,6 +249,10 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 				defaultSelection: false,
 			}),
 		);
+
+		if (cardRef.current && !isElementInViewport(cardRef.current, 56, 72)) {
+			autoScrollToView(cardRef.current, true, 500);
+		}
 
 		setTimeout(
 			() => {
@@ -385,32 +405,12 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		return () => timer && clearTimeout(timer);
 	}, [isSelected]);
 
-	useEffect(() => {
-		let timeoutClearer: (() => void) | undefined;
-		let timer: ReturnType<typeof setTimeout>;
-		if (isMoreDetailsExpanded && cardRef.current) {
-			timer = setTimeout(() => {
-				if (
-					cardRef.current &&
-					!isElementInViewport(cardRef.current, 56, 72)
-				) {
-					timeoutClearer = autoScrollToView(
-						cardRef.current,
-						isMoreDetailsExpanded,
-						300,
-					);
-				}
-			}, 300);
-		}
-		return () => {
-			timeoutClearer?.();
-			timer && clearTimeout(timer);
-		};
-	}, [isMoreDetailsExpanded]);
-
 	const getSelectionDetails = () => (
 		<Conditional if={isSelected && (skipTimeSelection || selectedTime)}>
-			<SelectionDetails $showItem={showItem}>
+			<SelectionDetails
+				$showItem={showItem}
+				$isMultiTime={!skipTimeSelection}
+			>
 				<Conditional if={selectedTime || skipTimeSelection}>
 					<TimeSelection
 						selectedDate={selectedDate}
@@ -486,7 +486,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		listingPrice,
 		getSelectionDetails,
 		selectedTime,
-		setMoreDetailsExpanded,
+		setMoreDetailsExpanded: handleMoreDetailsClick,
 		cardRef,
 		isSingleTime: skipTimeSelection,
 	};

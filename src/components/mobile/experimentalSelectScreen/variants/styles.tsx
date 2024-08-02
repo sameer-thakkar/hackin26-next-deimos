@@ -21,14 +21,12 @@ export const VariantSectionWrapper = styled.div`
 
 export const LoaderWrapper = styled.div`
 	width: 100%;
-	height: 100vh;
+	min-height: 100vh;
+	height: 100%;
 	background: white;
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	position: absolute;
-	top: 0;
-	left: 0;
 `;
 
 export const Heading = styled.h4`
