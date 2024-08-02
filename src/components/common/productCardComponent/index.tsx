@@ -450,7 +450,7 @@ const ProductCardComponent = ({
 
 								<span className='sr-only'>
 									Rated {averageRating} out of 5.0 from{' '}
-									{ratingCount} reviews.
+									{ratingCount} {strings.RATINGS.plural}.
 								</span>
 							</Conditional>
 						</Ratings>

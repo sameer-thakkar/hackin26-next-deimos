@@ -134,7 +134,7 @@ const ProductRating = ({
 			{/* NOTE: For screen readers only. */}
 			<span className={'sr-only'}>
 				Rated {avgRating?.toFixed(1)} out of 5.0 from {numRatings}{' '}
-				reviews.
+				{strings.RATINGS.plural}.
 			</span>
 		</RatingWrapper>
 	);

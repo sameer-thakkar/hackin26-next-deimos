@@ -867,7 +867,7 @@ const CollectionRating = ({ showCollectionRating, ratingsInfo }) => {
 			</LSpan>
 			<span className={'sr-only'}>
 				Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-				{ratingsCount} {strings.RATINGS.plural.toLowerCase()}.
+				{ratingsCount} {strings.RATINGS.plural}.
 			</span>
 		</p>
 	);

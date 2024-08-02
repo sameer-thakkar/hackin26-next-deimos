@@ -309,8 +309,7 @@ const CategoryRatings = ({ ratingsInfo }: TCategoryRatingsProps) => {
 				{averageRating.toPrecision(2)}
 			</LSpan>
 			<LSpan className='ratings-count' aria-hidden='true'>
-				({truncateNumber(ratingsCount).toLowerCase()}{' '}
-				{strings.REVIEWS.plural.toLowerCase()})
+				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
 			</LSpan>
 		</StyledCategoryRatingsContainer>
 	);
