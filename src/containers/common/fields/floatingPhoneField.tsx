@@ -123,10 +123,15 @@ export const FloatingPhoneField = ({
 					error={error}
 					icon={icon}
 					showErrorMessage={false}
+					qaMarkers={{
+						title: 'phone-label',
+						error: 'phone-error',
+					}}
 				>
 					{inputEl({
 						onFocus,
 						onBlur,
+						'data-qa-marker': 'phone-input',
 					})}
 				</FloatingTextField>
 			</PhoneField>

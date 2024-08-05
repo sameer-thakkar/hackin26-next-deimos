@@ -140,7 +140,10 @@ export const ItinerarySwipeSheet = ({
 					<Heading>
 						{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
 					</Heading>
-					<button onClick={() => closeSwipeSheet('Close Button')}>
+					<button
+						onClick={() => closeSwipeSheet('Close Button')}
+						data-qa-marker='ot-close'
+					>
 						<CloseIconWithoutBackground />
 					</button>
 				</Header>

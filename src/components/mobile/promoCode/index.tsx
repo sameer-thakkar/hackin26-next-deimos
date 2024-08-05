@@ -178,7 +178,7 @@ const PromoCodeWithContext = ({
 	return (
 		<>
 			<FormFieldsLayout>
-				<HeadingRegular>
+				<HeadingRegular data-qa-marker='promo-code-header'>
 					{strings.MWEB_CHECKOUT_PAGE.GOT_A_PROMO_CODE}
 				</HeadingRegular>
 				<Conditional if={!isApplied}>
@@ -187,6 +187,10 @@ const PromoCodeWithContext = ({
 						icon={getFieldIcon()}
 						error={getErrorEl()}
 						value={promoCode}
+						qaMarkers={{
+							title: 'promo-code',
+							error: 'promo-code-error',
+						}}
 					>
 						<Input
 							value={promoCode}
@@ -196,6 +200,7 @@ const PromoCodeWithContext = ({
 							id='promo-code-input'
 							unStyled
 							required
+							data-qa-marker='promo-code-input'
 						/>
 					</FloatingTextField>
 				</Conditional>

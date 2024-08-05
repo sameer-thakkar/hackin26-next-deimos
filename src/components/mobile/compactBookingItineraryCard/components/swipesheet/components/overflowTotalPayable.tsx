@@ -71,7 +71,9 @@ export const OverflowTotalPayable = ({
 		<Container $renderEl={animate}>
 			<BlendedBackground />
 			<Layout>
-				<Heading>{strings.CP_TOTAL_PAYABLE}</Heading>
+				<Heading data-qa-marker='ot-total-payable-text'>
+					{strings.CP_TOTAL_PAYABLE}
+				</Heading>
 				<PriceBlock>
 					<Heading>{priceAsString}</Heading>
 					<Conditional if={billableCurrency?.code !== currency?.code}>

@@ -566,6 +566,7 @@ class CustomFields extends React.Component<any, any> {
 								ariaDescribedBy='full-name-error'
 								required
 								unStyled
+								data-qa-marker='name-input'
 							/>
 						</FloatingTextField>
 					) : (
@@ -1030,6 +1031,7 @@ class CustomFields extends React.Component<any, any> {
 								ariaDescribedBy='primary-email-error'
 								required
 								unStyled
+								data-qa-marker='email-input'
 							/>
 						</FloatingTextField>
 						<Conditional
@@ -1145,7 +1147,7 @@ class CustomFields extends React.Component<any, any> {
 							{strings.CPUD_ENTER_DETAILS}
 						</HeadingSmall>
 					</Conditional>
-					<HeadingRegular>
+					<HeadingRegular data-qa-markers='guest-details-header'>
 						{showTitle
 							? strings.LEAD_GUEST
 							: strings.LEAD_GUEST_DETAILS}

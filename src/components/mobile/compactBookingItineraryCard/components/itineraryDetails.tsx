@@ -77,7 +77,7 @@ const Itinerary = ({
 
 	return (
 		<Section>
-			<Heading>{tourName}</Heading>
+			<Heading data-qa-marker='it-product-name'>{tourName}</Heading>
 			<RenderOneOf positionalConditions={[isAirportTransfersFlow, true]}>
 				<AirportTransferItinerary />
 				<ItinerarySelectionDetails seatNumbers={seatNumbers} />
@@ -123,7 +123,9 @@ export const ItineraryDetails = ({
 				<PricePayable>
 					<PayableAs>{strings.CP_TOTAL_PAYABLE}</PayableAs>
 					<PayableAs>
-						<div>{priceAsString}</div>
+						<div data-qa-marker='it-total-payable-price'>
+							{priceAsString}
+						</div>
 						<Chevron
 							style={{
 								transform: `${

@@ -691,6 +691,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		callToAction,
 		onClickCallback,
 		height,
+		dataQaMarker,
 	}: {
 		isApplePaySelected: boolean;
 		isGooglePaySelected: boolean;
@@ -698,6 +699,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		callToAction: string;
 		onClickCallback: () => void;
 		height?: string;
+		dataQaMarker?: string;
 	}) => {
 		const lang = this.props.lang;
 
@@ -733,6 +735,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					height={height ?? '3.125rem'}
 					text={callToAction}
 					onClick={onClickCallback}
+					data-qa-marker={dataQaMarker}
 				/>
 			</RenderOneOf>
 		);
@@ -904,6 +907,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 											callToAction,
 											onClickCallback,
 											height: '2.75rem',
+											dataQaMarker: 'Confirm & pay',
 									  })
 									: null
 							}

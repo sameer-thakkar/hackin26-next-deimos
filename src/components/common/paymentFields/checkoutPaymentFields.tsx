@@ -354,7 +354,10 @@ const CheckoutPaymentFields = ({
 					showBrandIcon
 					brand={brand}
 				>
-					<div className={`${CheckoutFieldType.CARD_NUMBER}-frame`} />
+					<div
+						className={`${CheckoutFieldType.CARD_NUMBER}-frame`}
+						data-qa-marker='card-number'
+					/>
 				</FloatingPaymentField>
 				{isColumnLayoutForExpiryAndCVV ? (
 					expiryAndCVVField

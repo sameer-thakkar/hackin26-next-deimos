@@ -128,7 +128,7 @@ export const MultiPaymentMethodSelection = ({
 	return (
 		<PaymentLayout id={PAYMENT_METHODS_CONTAINER_ID} ref={containerRef}>
 			<Heading>
-				<h3>
+				<h3 data-qa-marker='card-deatils-header'>
 					{hasOnlySinglePaymentMethod
 						? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
 						: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}

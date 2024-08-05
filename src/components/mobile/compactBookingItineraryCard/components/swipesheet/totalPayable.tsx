@@ -68,14 +68,19 @@ export const TotalPayable = ({
 		<>
 			<Container ref={totalPayableRef}>
 				<Layout>
-					<Text>{strings.CP_TOTAL_PAYABLE}</Text>
+					<Text data-qa-marker='ot-total-payable-text'>
+						{strings.CP_TOTAL_PAYABLE}
+					</Text>
 					<Text>{priceAsString}</Text>
 				</Layout>
 				<Conditional if={billableCurrency?.code !== currency?.code}>
 					<Conversion>
 						<CoversionLayout>
 							<Info />
-							<TextG3 $allowOverflow>
+							<TextG3
+								data-qa-marker='ot-currency-charged-banner'
+								$allowOverflow
+							>
 								{billableCurrency
 									? strings.formatString(
 											strings.MWEB_CHECKOUT_PAGE

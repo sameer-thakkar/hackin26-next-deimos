@@ -43,7 +43,9 @@ export const TourNameWithCover = ({
 					alt='Tour cover Image'
 				/>
 			</ImageContainer>
-			<TourHeading $allowOverflow>{tourName}</TourHeading>
+			<TourHeading data-qa-marker='od-product-name' $allowOverflow>
+				{tourName}
+			</TourHeading>
 		</ImageRowLayout>
 	);
 };

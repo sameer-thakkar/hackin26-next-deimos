@@ -58,10 +58,15 @@ export const ItinerarySelectionDetails = ({
 	);
 	const isMultiPartShow =
 		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
-	const slotDescription =
-		time && !isMultiPartShow && !viewOnSwipesheet
-			? `${date} ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`
-			: date;
+	const slotDescription = (
+		<>
+			<span data-qa-marker='it-tour-date'>{date}</span>
+			<Conditional if={time && !isMultiPartShow && !viewOnSwipesheet}>
+				<span data-qa-marker='it-tour-time'>{` ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`}</span>
+			</Conditional>
+		</>
+	);
+
 	const guestCount = getTotalGuestCount(booking);
 	const isSeatNameAndNumber = Array.isArray(ticketDescription);
 
@@ -96,7 +101,7 @@ export const ItinerarySelectionDetails = ({
 				<Conditional if={(viewOnSwipesheet && time) || isMultiPartShow}>
 					<RowLayout>
 						<Clock />
-						<Text>
+						<Text data-qa-marker='ot-tour-date'>
 							{isMultiPartShow
 								? getShowPartTimeString(booking?.selectedTime)
 								: time}
@@ -107,7 +112,7 @@ export const ItinerarySelectionDetails = ({
 			<Conditional if={!viewOnSwipesheet}>
 				<RowLayout>
 					<Users aria-label='user selection' />
-					<Text>
+					<Text data-qa-marker='it-tour-guest'>
 						<RenderOneOf
 							positionalConditions={[booking?.groupSize, true]}
 						>
@@ -173,7 +178,9 @@ export const ItinerarySelectionDetails = ({
 							)}
 						</SeatLayout>
 					) : (
-						<Text $allowOverflow>{ticketDescription}</Text>
+						<Text $allowOverflow data-qa-marker='it-tour-name'>
+							{ticketDescription}
+						</Text>
 					)}
 				</RowLayout>
 			</Conditional>

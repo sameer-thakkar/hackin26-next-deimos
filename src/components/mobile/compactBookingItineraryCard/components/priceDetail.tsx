@@ -52,7 +52,9 @@ export const PriceDetailWithTransition = ({
 		<PriceBlock $renderEl={animate}>
 			<div>{priceAsString}</div>
 			<button onClick={() => onClick('Bottom CTA')}>
-				<div>{strings.CMN_DETAILS.view}</div>
+				<div data-qa-marker='view-details'>
+					{strings.CMN_DETAILS.view}
+				</div>
 				<ChevronUp />
 			</button>
 		</PriceBlock>

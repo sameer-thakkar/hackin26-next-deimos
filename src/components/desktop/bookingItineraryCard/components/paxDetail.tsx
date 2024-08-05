@@ -162,7 +162,10 @@ export const PaxDetail = ({
 
 	if (!paxDetailComponent && priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		paxDetailComponent = persons?.map(
-			({ type: paxType, retailPrice: priceForEachPax }: any) => {
+			(
+				{ type: paxType, retailPrice: priceForEachPax }: any,
+				index: number,
+			) => {
 				const paxNum = booking?.selectionMap?.[paxType];
 				const name =
 					(Number(paxNum) > 1
@@ -198,6 +201,7 @@ export const PaxDetail = ({
 								}
 								price={priceText}
 								isMobile={isMobile}
+								dataQaMarker={`ot-pax-details-${index + 1}`}
 							/>
 						</Conditional>
 					</>

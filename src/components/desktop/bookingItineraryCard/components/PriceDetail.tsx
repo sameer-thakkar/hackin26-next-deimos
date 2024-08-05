@@ -32,13 +32,15 @@ export const PriceDetail = ({
 	price,
 	customTextColor,
 	isMobile = false,
+	dataQaMarker,
 }: {
 	selection: string;
 	price: string;
 	customTextColor?: string;
 	isMobile?: boolean;
+	dataQaMarker?: string;
 }) => (
-	<Row>
+	<Row data-qa-marker={dataQaMarker}>
 		<Selection $color={customTextColor} $isMobile={isMobile}>
 			{selection}
 		</Selection>

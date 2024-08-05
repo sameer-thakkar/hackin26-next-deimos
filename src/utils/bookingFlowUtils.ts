@@ -1969,6 +1969,7 @@ export const getUserFieldQAMarkers = (identifier: string) => ({
 	subtext: `${identifier}-subtext`,
 	error: `${identifier}-error`,
 	inputBox: `${identifier}-input-box`,
+	label: `${identifier}-label`,
 });
 
 export const saveBroadwaySoldOutSectionSession = ({
