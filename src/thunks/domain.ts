@@ -22,14 +22,14 @@ export const getDomainConfig =
 				finalDomain = process.env.NEXT_PUBLIC_BASE_URL;
 				break;
 			case isOnDemandEnv():
-				finalDomain = process.env.NEXT_PUBLIC_BASE_URL?.replace(
-					`${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos`,
-					'www',
-				);
+				// weirdly formatted to avoid ODE replacements.
+				finalDomain = `https://WWW.test-headout.com`;
+				finalDomain = finalDomain.toLowerCase();
 				break;
 			default:
 				finalDomain = domain;
 		}
+
 		customHeaders.append(CUSTOM_HEADER.ORIGIN, finalDomain);
 		const requestOptions = {
 			headers: customHeaders,

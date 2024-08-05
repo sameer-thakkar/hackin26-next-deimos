@@ -1,14 +1,20 @@
 const fs = require('fs');
 const path = require('path');
 
-const JS_REPLACEMENTS = {
-	'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.test-headout.com`,
-	'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
-	'calipso.test-headout.internal': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
-	'api-ho.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
-	'headout-calipso.headout-calipso.svc.cluster.local': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.test-headout.com`,
-	'"test"': '"ondemand"',
-};
+function JS_REPLACEMENTS() {
+	let endpoint = 'test-headout.com';
+	if (process.env["NEXT_PUBLIC_ODE_DOMAIN"]) {
+		endpoint = process.env["NEXT_PUBLIC_ODE_DOMAIN"];
+	}
+	return {
+		'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.${endpoint}`,
+		'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'calipso.test-headout.internal': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'api-ho.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'headout-calipso.headout-calipso.svc.cluster.local': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'"test"': '"ondemand"',
+	};
+}
 
 const targetDirectory = path.join(__dirname, '../../.next/');
 
@@ -36,7 +42,7 @@ function performFindAndReplace(dirPath) {
 
 		if (entry.isFile()) {
 			if (!fullPath.includes('.js')) return;
-			performReplaceOnFile(fullPath, JS_REPLACEMENTS);
+			performReplaceOnFile(fullPath, JS_REPLACEMENTS());
 		} else if (entry.isDirectory()) {
 			performFindAndReplace(fullPath); // Recursive call for subdirectories
 		}
@@ -46,7 +52,7 @@ function performFindAndReplace(dirPath) {
 performFindAndReplace(targetDirectory);
 // Update .env.local File
 performReplaceOnFile(path.join(__dirname, '../../.env.local'), {
-	...JS_REPLACEMENTS,
+	...JS_REPLACEMENTS(),
 	"'test'": "'ondemand'",
 });
 // eslint-disable-next-line no-console
