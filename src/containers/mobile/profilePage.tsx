@@ -657,7 +657,7 @@ class ProfilePageElements extends React.Component<
 						</div>
 					</a>
 				</div>
-				<div className='profile-page-item'>
+				{/* <div className='profile-page-item'>
 					<a
 						href='https://wa.me/18592512464?text='
 						target='_blank'
@@ -676,7 +676,7 @@ class ProfilePageElements extends React.Component<
 							<RightNoTailArrow className='down-arrow' />
 						</div>
 					</a>
-				</div>
+				</div> */}
 				<Link
 					href='/help/'
 					className='profile-page-item'
