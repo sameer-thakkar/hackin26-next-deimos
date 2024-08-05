@@ -320,7 +320,6 @@ const StyledDivider = styled.div`
 `;
 
 const CollectionsPage = ({
-	collectionBasicInfo,
 	collectionsInfo,
 	lang,
 	location,
@@ -350,8 +349,9 @@ const CollectionsPage = ({
 		heroImageUrl,
 		ratingsInfo,
 		videos,
+		personaAffinityTags,
+		useOldDesign,
 	}: { videos: Videos } = collectionsInfo;
-	const { personaAffinityTags } = collectionBasicInfo;
 
 	const { quickInfo, aboutPoiDescription, funFacts } =
 		getAboutSectionPoiInfo(poiInfo);
@@ -386,7 +386,6 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		const query = location?.query;
-		const { useOldDesign } = collectionBasicInfo;
 		onMountDispatch({
 			id,
 			lang,

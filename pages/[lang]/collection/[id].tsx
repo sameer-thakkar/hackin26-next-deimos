@@ -20,6 +20,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import fetchWrapper from 'Utils/fetchWrapper';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import {
@@ -41,6 +42,7 @@ import {
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
+	getApiCDNBaseUrlV2,
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
@@ -51,17 +53,14 @@ import {
 import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
-import {
-	fetchCollectionBasicsByIds,
-	fetchCollections,
-	fetchCollectionsInfoById,
-} from 'Thunks/collections';
+import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProductCards } from 'Thunks/product';
 import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import type { Video } from 'ReduxTypes/collection';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type { TCollectionBasics, Video } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -311,30 +310,27 @@ CollectionsPage.getInitialProps = async ({
 	});
 	const paramCityCode = location.query?.city;
 
-	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
-		store.dispatch(
-			fetchCollectionBasicsByIds({
-				collectionIds: id,
-			}),
-		),
-	]);
+	let collectionBasicInfo: TCollectionBasics | null = null;
 
-	const collectionBasicInfo = getCollectionCardById(store.getState(), id);
-	if (collectionBasicInfo && collectionBasicInfo.apiError) {
-		const {
-			apiError: { statusCode },
-			// @ts-ignore
-		} = collectionInfo;
-		return renderError(res, statusCode);
+	const url = `${getApiCDNBaseUrlV2({
+		state: store.getState(),
+	})}/api/v1/collection/${id}/basic-info/`;
+
+	try {
+		const res = await fetchWrapper(url);
+		const json = await res.json();
+		collectionBasicInfo = json as TCollectionBasics;
+		await store.dispatch(changePage(PAGE_TYPE.COLLECTION));
+	} catch (err) {
+		const status = (err as any).status;
+		setAPIServerAPIStatus(url, status);
+		return renderError(res, status);
 	}
 
 	const {
-		noIndex: collectionNoIndexTag,
-		cityCode: collectionPrimaryCityCode,
+		primaryCityCode: collectionPrimaryCityCode,
 		urlSlugs: urlSlugsMutable,
 		supportedLanguages: unFormattedSupportedLanguages,
-		ratingsInfo,
 		secondaryCities,
 		useOldDesign,
 	} = collectionBasicInfo;
@@ -457,6 +453,8 @@ CollectionsPage.getInitialProps = async ({
 		subtext,
 		heroImageUrl,
 		videos,
+		noIndex: collectionNoIndexTag,
+		ratingsInfo,
 	} = collectionInfo;
 	const serverPrismicLongFormContent =
 		promiseResponsesList.find(result => !!result?.slices) ?? {};

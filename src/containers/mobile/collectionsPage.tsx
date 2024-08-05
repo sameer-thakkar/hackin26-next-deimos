@@ -335,7 +335,6 @@ export type CollectionVideo = {
 
 const CollectionsPage = ({
 	collectionsInfo,
-	collectionBasicInfo,
 	lang,
 	prismicLongFormContent,
 	citiesMap,
@@ -362,6 +361,7 @@ const CollectionsPage = ({
 		ratingsInfo,
 		heroImageUrl,
 		videos,
+		personaAffinityTags,
 	}: { videos: Videos } = collectionsInfo;
 
 	const {
@@ -372,7 +372,6 @@ const CollectionsPage = ({
 	} = poiInfo ?? {};
 	const { attractionAndMustSeeFeatures, topReasonsToVisits } =
 		content?.data ?? {};
-	const { personaAffinityTags } = collectionBasicInfo;
 	const { quickInfo, aboutPoiDescription, funFacts } =
 		getAboutSectionPoiInfo(poiInfo);
 

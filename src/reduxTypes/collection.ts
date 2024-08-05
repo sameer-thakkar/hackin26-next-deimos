@@ -57,3 +57,13 @@ export type TCategoryStartingPrice = {
 	currency: string;
 	tourGroupId: number;
 };
+
+export type TCollectionBasics = Pick<
+	TCollection,
+	| 'apiError'
+	| 'id'
+	| 'urlSlugs'
+	| 'secondaryCities'
+	| 'supportedLanguages'
+	| 'useOldDesign'
+> & { primaryCityCode: string };

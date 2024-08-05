@@ -79,7 +79,6 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 	nearByCityCodes: getNearByCityCodes(state),
 	hsid: getSandboxID(state),
-	collectionBasicInfo: getCollectionCardById(state, ownProps.id),
 	poiInfo: getPoiInfo(state, { collectionID: Number(ownProps.id) })?.[0],
 });
 
