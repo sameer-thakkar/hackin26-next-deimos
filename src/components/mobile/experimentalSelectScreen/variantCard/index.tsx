@@ -141,9 +141,8 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 						setMoreDetailsExpanded={setMoreDetailsExpanded}
 						markdown={tour?.tour?.variantInfo}
 						actionButtonText={{
-							// TODO: localise these strings
-							expand: 'View Inclusions',
-							collapse: 'Collapse Inclusions',
+							expand: strings.NEW_SELECT_PAGE.VIEW_INCLUSIONS,
+							collapse: strings.NEW_SELECT_PAGE.HIDE_INCLUSIONS,
 						}}
 					></Inclusions>
 				</InclusionSectionWrapper>

@@ -78,6 +78,7 @@ export const DateStrip: React.FC = () => {
 					isLtt={false}
 					disableTourChange={true}
 					highlightSelectedDate
+					showLoader={false}
 				/>
 			</Conditional>
 			<DateStripWrapper>

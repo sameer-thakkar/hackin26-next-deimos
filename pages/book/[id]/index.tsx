@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { parse } from 'cookie';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
+import Cookies from 'js-cookie';
 import cookie from 'nookies';
 
 import { renderError } from 'Server/errors';
@@ -372,7 +374,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
 
-	const hsid = cookies[COOKIE.SANDBOX_ID];
+	let hsid = HSID_DEFAULT_VALUE;
+	if (cookies[COOKIE.SANDBOX_ID]) {
+		// server
+		hsid = cookies[COOKIE.SANDBOX_ID];
+	} else {
+		// client
+		hsid = Cookies.get(COOKIE.SANDBOX_ID) ?? HSID_DEFAULT_VALUE;
+	}
 
 	const shouldFetchLiveInventory = validateLiveInventoryFromCache(
 		cookies,

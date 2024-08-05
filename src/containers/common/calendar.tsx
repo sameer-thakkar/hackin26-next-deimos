@@ -118,6 +118,7 @@ const Calendar = ({
 	isSingleCalendar,
 	closeDateChangedBanner,
 	shouldNotFireCalendarOpenEvents = false,
+	showLoader = true,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -621,7 +622,7 @@ const Calendar = ({
 	}, [minInventoryMap]);
 
 	if (!minInventoryMap)
-		return isSeatmap ? null : (
+		return isSeatmap || !showLoader ? null : (
 			<CalendarLoader
 				selfRef={getNode}
 				wrapperClass={'calendar-main-wrapper'}

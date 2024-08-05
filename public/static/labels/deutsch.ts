@@ -2099,12 +2099,14 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		READ_MORE: 'Mehr anzeigen',
 		READ_LESS: 'Weniger anzeigen',
 		STAY_INFORMED: 'Gut zu wissen',
-		SINGLE_TIME: 'Nur ein Zeitfenster verfügbar',
-		VISIT_ANYTIME: 'Besuch jederzeit möglich',
+		SINGLE_TIME: 'Verfügbares Zeitfenster',
+		VISIT_ANYTIME: 'Eintritt jederzeit möglich',
 		UNAVAILABLE_DATE: 'Dieser Termin ist nicht verfügbar',
 		SELECT_PAX: 'Wählen Sie Gäste',
 		GUEST: 'Gast',
 		GUESTS: 'Gäste',
+		HIDE_INCLUSIONS: 'Inklusivleistungen anzeigen',
+		VIEW_INCLUSIONS: 'Inklusivleistungen ausblenden',
 	},
 
 	MWEB_CHECKOUT_PAGE: {

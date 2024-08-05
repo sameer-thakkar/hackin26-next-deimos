@@ -2147,12 +2147,14 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		READ_MORE: 'Read more',
 		READ_LESS: 'Read less',
 		STAY_INFORMED: 'Good to know',
-		SINGLE_TIME: 'Only one timeslot available',
-		VISIT_ANYTIME: 'Visit anytime',
+		SINGLE_TIME: 'Available time slot',
+		VISIT_ANYTIME: 'Enter anytime',
 		UNAVAILABLE_DATE: 'This date is unavailable',
 		SELECT_PAX: 'Select guests',
 		GUEST: 'guest',
 		GUESTS: 'guests',
+		HIDE_INCLUSIONS: 'Hide inclusions',
+		VIEW_INCLUSIONS: 'View inclusions',
 	},
 
 	MWEB_CHECKOUT_PAGE: {

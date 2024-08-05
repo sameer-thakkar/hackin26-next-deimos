@@ -857,6 +857,7 @@ class HorizontalDateList extends PureComponent<
 						afterDateChange={afterDateChange}
 						highlightSelectedDate={highlightSelectedDateInCalendar}
 						closeDateChangedBanner={closeDateChangedBanner}
+						showLoader={isSelectPageExperiment}
 					/>
 				</Conditional>
 			</DateListWrapper>

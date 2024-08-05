@@ -2080,12 +2080,14 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		READ_MORE: 'Meer tonen',
 		READ_LESS: 'Minder tonen',
 		STAY_INFORMED: 'Goed om te weten',
-		SINGLE_TIME: 'Slechts één tijdslot beschikbaar',
-		VISIT_ANYTIME: 'Bezoek mogelijk op elk moment',
+		SINGLE_TIME: 'Beschikbaar tijdslot',
+		VISIT_ANYTIME: 'Toegang mogelijk op elk moment',
 		UNAVAILABLE_DATE: 'Deze datum is onbeschikbaar',
 		SELECT_PAX: 'Selecteer gasten',
 		GUEST: 'gast',
 		GUESTS: 'gasten',
+		HIDE_INCLUSIONS: 'Inbegrepen diensten weergeven',
+		VIEW_INCLUSIONS: 'Inbegrepen diensten verbergen',
 	},
 
 	MWEB_CHECKOUT_PAGE: {

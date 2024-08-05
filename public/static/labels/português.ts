@@ -2101,12 +2101,14 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		READ_MORE: 'Mais detalhes',
 		READ_LESS: 'Menos detalhes',
 		STAY_INFORMED: 'É bom saber',
-		SINGLE_TIME: 'Apenas um horário disponível',
-		VISIT_ANYTIME: 'Visite a qualquer momento',
+		SINGLE_TIME: 'Horário disponível',
+		VISIT_ANYTIME: 'Entrada possível a qualquer momento',
 		UNAVAILABLE_DATE: 'Esta data não está disponível',
 		SELECT_PAX: 'Selecionar hóspedes',
 		GUEST: 'hóspede',
 		GUESTS: 'hóspedes',
+		HIDE_INCLUSIONS: 'Ocultar o que inclui',
+		VIEW_INCLUSIONS: 'Ver o que inclui',
 	},
 
 	MWEB_CHECKOUT_PAGE: {

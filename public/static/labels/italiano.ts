@@ -2099,12 +2099,14 @@ export const IT = {
 		READ_MORE: 'Più dettagli',
 		READ_LESS: 'Meno dettagli',
 		STAY_INFORMED: 'Da sapere',
-		SINGLE_TIME: 'Una sola fascia oraria disponibile',
-		VISIT_ANYTIME: 'Visita quando vuoi',
+		SINGLE_TIME: 'Orario disponibile',
+		VISIT_ANYTIME: 'Entra quando vuoi',
 		UNAVAILABLE_DATE: 'Questa data non è disponibile',
 		SELECT_PAX: 'Selezionare gli ospiti',
 		GUEST: 'ospite',
 		GUESTS: 'ospiti',
+		HIDE_INCLUSIONS: 'Nascondi inclusioni',
+		VIEW_INCLUSIONS: 'Vedi inclusioni',
 	},
 
 	MWEB_CHECKOUT_PAGE: {
