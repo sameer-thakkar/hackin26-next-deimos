@@ -134,7 +134,6 @@ export const fetchRecentProductIdList =
 		dispatch(
 			fetchProductCards({
 				productIds: productIdList,
-				useSeatmapPrices: true,
 				lang,
 			}),
 		);

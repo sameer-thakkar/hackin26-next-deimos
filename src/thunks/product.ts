@@ -24,7 +24,7 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchProductCards =
-	({ productIds, useSeatmapPrices = false, lang = 'en', req }: any) =>
+	({ productIds, lang = 'en', req }: any) =>
 	(dispatch: any, getState: any) => {
 		if (!productIds || !productIds.length) return Promise.resolve();
 		dispatch(requestProducts({ productIds }));
@@ -36,7 +36,7 @@ export const fetchProductCards =
 			state: getState(),
 		})}/api/v6/tour-groups/?ids[]=${productIds.join(
 			',',
-		)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+		)}${langParam}${currencyParam}${unavailableTours}`;
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
 			: {};
@@ -66,23 +66,15 @@ export const fetchProduct =
 		message,
 	}: any) =>
 	(dispatch: any, getState: any) => {
-		const fetchCollectionSVGParam = 'fetch-collection-svg=false';
 		const langParam = getApiLanguageParameter(lang);
 		const currencyCode =
 			getCurrentCurrency(getState()) || clientCurrencyCode;
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const unavailableToursParam = 'include-unavailable=true';
 		const secondaryCityParam = secondaryCity
 			? `secondary-city=${secondaryCity}`
 			: '';
 
-		const queryParams = [
-			fetchCollectionSVGParam,
-			langParam,
-			currencyParam,
-			unavailableToursParam,
-			secondaryCityParam,
-		];
+		const queryParams = [langParam, currencyParam, secondaryCityParam];
 
 		const queryString = queryParams.filter(query => !!query).join('&');
 		const url = `${getApiCDNBaseUrlV2({

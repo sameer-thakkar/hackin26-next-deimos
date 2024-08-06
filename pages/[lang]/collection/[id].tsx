@@ -338,6 +338,7 @@ CollectionsPage.getInitialProps = async ({
 	const earlyCollectionFetchPromise = store.dispatch(
 		fetchCollectionsInfoById({
 			id,
+			offset: query?.offset ? Number(query?.offset) : 0,
 			params: paginationParams,
 			cityCode: paramCityCode,
 			lang,
@@ -420,7 +421,6 @@ CollectionsPage.getInitialProps = async ({
 			store.dispatch(
 				fetchProductCards({
 					productIds: [product_id],
-					useSeatmapPrices: true,
 					lang,
 				}),
 			),

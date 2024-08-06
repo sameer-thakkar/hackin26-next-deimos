@@ -221,7 +221,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			fetchCollections({
 				lang,
 				cityCode: currentCityCode,
-				includeChildCollection: true,
 				limit: getCollectionLimit(currentPage),
 			}),
 		);

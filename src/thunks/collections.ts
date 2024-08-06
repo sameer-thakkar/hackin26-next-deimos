@@ -13,7 +13,11 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import {
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	shouldFetch,
+} from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -45,6 +49,7 @@ type FetchCollectionInfoByIdArgs = {
 	cityCode?: string;
 	lang?: string;
 	limit?: number;
+	offset?: number;
 	includeUnavailable?: boolean;
 	includeCarouselSections?: boolean;
 };
@@ -63,6 +68,7 @@ export const fetchCollectionsInfoById =
 		limit = PRODUCTS_GRID_DEFAULT_COUNT,
 		includeUnavailable = false,
 		includeCarouselSections = false,
+		offset = 0,
 	}: FetchCollectionInfoByIdArgs): ThunkAction<
 		void,
 		any,
@@ -72,7 +78,10 @@ export const fetchCollectionsInfoById =
 	(dispatch, getState) => {
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const langParam = getApiLanguageParameter(lang);
+		const currentLanguageCode = getCurrentLanguageCode(getState());
+		const languageParam = currentLanguageCode
+			? `language=${currentLanguageCode.toUpperCase()}`
+			: '';
 		const limitParam = `limit=${limit}`;
 		const unavailableTours = includeUnavailable
 			? 'include-unavailable=true'
@@ -80,21 +89,20 @@ export const fetchCollectionsInfoById =
 		const sectionCarousel = includeCarouselSections
 			? `include-carousel-sections=1`
 			: '';
-		const useSeatMap = `use-seatmap-prices=1`;
 		const isDesktop = PlatformUtils.isDesktop();
 		const platform = `platform=${isDesktop ? 'DESKTOP' : 'WEB'}`;
 		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
+		const offsetParam = offset ? `offset=${offset}` : '';
 
 		const queryParams = [
-			params,
 			secondaryCityParam,
 			currencyParam,
-			langParam,
+			languageParam,
 			limitParam,
 			unavailableTours,
 			sectionCarousel,
-			useSeatMap,
 			platform,
+			offsetParam,
 		];
 
 		const queryString = queryParams.filter(query => !!query).join('&');
@@ -191,7 +199,6 @@ export const fetchCollections =
 		cityCode = GLOBAL_CITY_CODE,
 		lang = 'en',
 		limit = 20,
-		includeChildCollection = false,
 		categoryId,
 		subCategoryId,
 		personaAffinityId,
@@ -199,7 +206,6 @@ export const fetchCollections =
 		cityCode?: string;
 		lang?: string;
 		limit?: number;
-		includeChildCollection?: boolean;
 		categoryId?: string;
 		subCategoryId?: string;
 		personaAffinityId?: number;
@@ -218,15 +224,12 @@ export const fetchCollections =
 		const subCategoryParam = subCategoryId
 			? `&subCategoryId=${subCategoryId}`
 			: '';
-		const childCollectionParam = includeChildCollection
-			? `&include-child-collections=1`
-			: '';
 		const personaParam = personaAffinityId
 			? `&personaAffinityId=${personaAffinityId}`
 			: '';
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
-		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}${personaParam}`;
+		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${personaParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (categoryId) {
