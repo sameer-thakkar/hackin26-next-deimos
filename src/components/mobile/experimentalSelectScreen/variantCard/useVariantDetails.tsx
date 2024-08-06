@@ -208,7 +208,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		);
 	};
 
-	const onCardSelection = () => {
+	const onCardSelection = (e: any) => {
 		clickRef.current = clickRef.current + 1;
 
 		const skipTimeSelection =
@@ -271,6 +271,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 
 		trackEvent({
 			eventName: 'Variant Card Clicked',
+			'Component Clicked': getHeaderClickTarget(e),
 			'Are Inclusions Expanded': isMoreDetailsExpanded,
 			'Lead Time Days': dayjs(selectedDate).diff(dayjs(), 'day'),
 			'Variant ID': variantId,
@@ -493,3 +494,18 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 };
 
 export default useVariantDetails;
+
+const getHeaderClickTarget = (e: React.MouseEvent) => {
+	const target = e.target as HTMLElement;
+	if (target.tagName === 'BUTTON') {
+		return 'CTA';
+	}
+	if (target.classList.contains('price-value')) {
+		return 'Price';
+	}
+	if (target.classList.contains('title')) {
+		return 'Title';
+	}
+
+	return 'Whitespace';
+};
