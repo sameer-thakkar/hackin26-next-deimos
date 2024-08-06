@@ -2096,6 +2096,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		FROM: 'Desde',
 		TO: 'Hacia',
 		STANDARD_TICKET: 'Billete estándar',
+		FIRST_CLASS: 'Primera clase',
+		SECOND_CLASS: 'Segunda clase',
 		BUSINESS_FIRST_CLASS_TICKET: 'Billete de 1.ª clase',
 		DAY_TRANSFER: 'Traslado diurno',
 		NIGHT_TRANSFER: 'Traslado nocturno',

@@ -2059,6 +2059,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		FROM: 'Von',
 		TO: 'Nach',
 		STANDARD_TICKET: 'Standardticket',
+		FIRST_CLASS: 'Erste Klasse',
+		SECOND_CLASS: 'Zweite Klasse',
 		BUSINESS_FIRST_CLASS_TICKET: '1. Klasse Business-Ticket',
 		DAY_TRANSFER: 'Tagestransfer',
 		NIGHT_TRANSFER: 'Nachttransfer',

@@ -2062,6 +2062,8 @@ export const IT = {
 		FROM: 'Da',
 		TO: 'A',
 		STANDARD_TICKET: 'Biglietto standard',
+		FIRST_CLASS: 'Prima classe',
+		SECOND_CLASS: 'Seconda classe',
 		BUSINESS_FIRST_CLASS_TICKET: 'Biglietto Business',
 		DAY_TRANSFER: 'Trasferimento diurno',
 		NIGHT_TRANSFER: 'Trasferimento notturno',

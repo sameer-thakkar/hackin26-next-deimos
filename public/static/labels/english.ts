@@ -2110,6 +2110,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		FROM: 'From',
 		TO: 'To',
 		STANDARD_TICKET: 'Standard ticket',
+		FIRST_CLASS: 'First class',
+		SECOND_CLASS: 'Second class',
 		BUSINESS_FIRST_CLASS_TICKET: 'Business first class ticket',
 		DAY_TRANSFER: 'Day transfer',
 		NIGHT_TRANSFER: 'Night transfer',

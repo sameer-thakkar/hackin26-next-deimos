@@ -2061,6 +2061,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		FROM: 'Partida',
 		TO: 'Chegada',
 		STANDARD_TICKET: 'Bilhete padrão',
+		FIRST_CLASS: 'Primeira classe',
+		SECOND_CLASS: 'Segunda classe',
 		BUSINESS_FIRST_CLASS_TICKET: 'Bilhete de 1ª classe executiva',
 		TRAVEL_ANY_TIME:
 			'Viaje a qualquer momento dentro do horário de funcionamento',
