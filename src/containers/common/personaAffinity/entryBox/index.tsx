@@ -32,6 +32,7 @@ import {
 	getDeviceType,
 	getPersonas,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE } from 'Constants/constants';
@@ -94,6 +95,30 @@ const PersonaAffinityEntryBox = ({
 		return { isDesktop, personas, lang, cityName };
 	}, shallowEqual);
 
+	const sectionHeading = strings.formatString(
+		strings.PERSONA_AFFINITY.SECTION_HEADING,
+		cityName,
+	);
+
+	const handlePrev = () => {
+		swiperRef.current?.prevSlide();
+		trackSwiperArrowClick('backward');
+	};
+
+	const handleNext = () => {
+		swiperRef.current?.nextSlide();
+		trackSwiperArrowClick('forward');
+	};
+
+	const trackSwiperArrowClick = (direction: 'forward' | 'backward') => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			[ANALYTICS_PROPERTIES.SECTION]: sectionHeading,
+		});
+	};
+
 	if (isFetching || !personaAffinities || personaAffinities.length <= 2)
 		return null;
 
@@ -106,18 +131,13 @@ const PersonaAffinityEntryBox = ({
 			<InnerContainer>
 				<TrackScrollIntoView callback={onScrollIntoView}>
 					<HeadingContainer className='core-section-header-container'>
-						<Heading>
-							{strings.formatString(
-								strings.PERSONA_AFFINITY.SECTION_HEADING,
-								cityName,
-							)}
-						</Heading>
+						<Heading>{sectionHeading}</Heading>
 						<Conditional if={isDesktop && galleryItems.length > 4}>
 							<NavigationButtons
 								showLeftArrow={showLeftArrow}
 								showRightArrow={showRightArrow}
-								prevSlide={swiperRef.current?.prevSlide}
-								nextSlide={swiperRef.current?.nextSlide}
+								prevSlide={handlePrev}
+								nextSlide={handleNext}
 							/>
 						</Conditional>
 					</HeadingContainer>

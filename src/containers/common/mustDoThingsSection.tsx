@@ -9,13 +9,14 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CollectionCard from 'Components/common/mustDoThingsCollectionCard';
 
+import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -92,8 +93,10 @@ const MustDoThingsSection = ({
 		MUST_DO_THINGS_CARDS_COUNT.MIN,
 	);
 
-	const showMaxCards = () =>
+	const showMaxCards = () => {
 		setShownCardsCount(MUST_DO_THINGS_CARDS_COUNT.MAX);
+		trackShowMoreClick();
+	};
 
 	const filteredCollections = collectionsArray.filter(
 		collection => !!collection.subtext,
@@ -102,6 +105,14 @@ const MustDoThingsSection = ({
 		strings.MUST_DO_THINGS_IN_CITY,
 		cityName,
 	);
+
+	const trackShowMoreClick = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Expand',
+			[ANALYTICS_PROPERTIES.SECTION]: sectionHeading,
+		});
+	};
 
 	return (
 		<Conditional

@@ -9,7 +9,11 @@ import {
 } from 'Components/common/customSwiper/interface';
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const DummyProductCard = dynamic(
 	() => import('Components/common/dummyProductCard'),
@@ -84,6 +88,15 @@ const ProductCardList = ({
 		));
 	}
 
+	const handleSwiperArrowClick = (direction: 'forward' | 'backward') => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			...sectionDataPayload,
+		});
+	};
+
 	return (
 		<ListWrapper>
 			<Swiper
@@ -96,6 +109,7 @@ const ProductCardList = ({
 				onSlideChanged={onSlideChanged}
 				nextPrevControlPosX={'-0.8rem'}
 				nextPrevControlPosY={arrowIconTopPosition}
+				onChevronClick={handleSwiperArrowClick}
 			>
 				{productCardComponents}
 			</Swiper>

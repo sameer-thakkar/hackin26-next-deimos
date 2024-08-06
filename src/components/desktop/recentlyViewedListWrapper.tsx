@@ -13,15 +13,18 @@ import ProductCardComponent from 'Components/common/productCardComponent';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCurrentCityCode,
 	getProductCard,
 	getRecentlyViewedProductIds,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { fetchRecentProductIdList } from 'Thunks/productList';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 const ListWrapper = styled.div`
@@ -65,6 +68,25 @@ const RecentlyViewedListWrapper = ({
 		hidePrevNextArrows: true,
 	};
 
+	const handlePrev = () => {
+		recentlyViewedCarouselRef.current?.prevSlide();
+		trackSwiperArrowClick('backward');
+	};
+
+	const handleNext = () => {
+		recentlyViewedCarouselRef.current?.nextSlide();
+		trackSwiperArrowClick('forward');
+	};
+
+	const trackSwiperArrowClick = (direction: 'forward' | 'backward') => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			[ANALYTICS_PROPERTIES.SECTION]: title,
+		});
+	};
+
 	return (
 		<section className='core-column-container'>
 			<FeedSectionHeader
@@ -75,8 +97,8 @@ const RecentlyViewedListWrapper = ({
 					<NavigationButtons
 						showLeftArrow={showLeftArrow}
 						showRightArrow={showRightArrow}
-						prevSlide={recentlyViewedCarouselRef.current?.prevSlide}
-						nextSlide={recentlyViewedCarouselRef.current?.nextSlide}
+						prevSlide={handlePrev}
+						nextSlide={handleNext}
 					/>
 				</Conditional>
 			</FeedSectionHeader>

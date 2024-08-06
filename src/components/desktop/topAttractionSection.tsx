@@ -14,13 +14,16 @@ import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackEvent } from 'Utils/analytics';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsByPersonaId,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -96,6 +99,25 @@ const TopAttractionSection = ({
 
 	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
 
+	const handlePrev = () => {
+		attractionsCarouselRef.current?.prevSlide();
+		trackSwiperArrowClick('backward');
+	};
+
+	const handleNext = () => {
+		attractionsCarouselRef.current?.nextSlide();
+		trackSwiperArrowClick('forward');
+	};
+
+	const trackSwiperArrowClick = (direction: 'forward' | 'backward') => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			[ANALYTICS_PROPERTIES.SECTION]: pageHeading,
+		});
+	};
+
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
 			<TopAttractionSectionWrapper
@@ -138,14 +160,8 @@ const TopAttractionSection = ({
 								<NavigationButtons
 									showLeftArrow={showLeftArrow}
 									showRightArrow={showRightArrow}
-									prevSlide={
-										attractionsCarouselRef.current
-											?.prevSlide
-									}
-									nextSlide={
-										attractionsCarouselRef.current
-											?.nextSlide
-									}
+									prevSlide={handlePrev}
+									nextSlide={handleNext}
 								/>
 							</SectionHeaderRightContainer>
 						</Conditional>

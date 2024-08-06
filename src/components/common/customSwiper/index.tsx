@@ -125,6 +125,7 @@ export const Swiper = ({
 	beforeChangeCallback,
 	allowLoopOnMobile = false,
 	hasRoundedCorners = false,
+	onChevronClick,
 }: SwiperProps) => {
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
 	const slideRefs = useRef<HTMLDivElement[]>([]);
@@ -350,8 +351,10 @@ export const Swiper = ({
 			}
 			if (rtlEnabled) {
 				(isLeft ? moveForward : moveBackward)();
+				onChevronClick?.(isLeft ? 'forward' : 'backward');
 			} else {
 				(isLeft ? moveBackward : moveForward)();
+				onChevronClick?.(isLeft ? 'backward' : 'forward');
 			}
 			if (shouldStopStartAutoPlay) {
 				startAutoPlay();
@@ -563,7 +566,7 @@ export const Swiper = ({
 		 - intersecting at left edge
 		 - intersecting at right edge and we also want to center a slide that is fully
 			visible when next slide is not so that user knows there is more content
-		*/
+		 */
 		const actualBlurWidth = showBlurNearEdges ? blurWidthInPx : 0;
 		if (
 			IS_MOBILE ||

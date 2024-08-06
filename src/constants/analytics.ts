@@ -222,6 +222,7 @@ export const ANALYTICS_EVENTS = {
 	CITY_PAGE: {
 		SECTION_VIEWED: 'City Page Section Viewed',
 		BANNER_CLICKED: 'City Page ProductBanner Clicked',
+		CTA_CLICKED: 'City Page CTA Clicked',
 	},
 	SEARCH: {
 		STARTED: 'Search Started',

@@ -48,6 +48,7 @@ type Props = {
 	isCardActive: boolean;
 	priority?: boolean;
 	shouldDisablePointerEvents: boolean;
+	sectionDataPayload?: Record<string, any>;
 };
 
 const dotsLimit = 5;
@@ -67,6 +68,7 @@ const ProductCardMediaCarousel = ({
 	isCardActive,
 	priority = false,
 	shouldDisablePointerEvents = false,
+	sectionDataPayload = {},
 }: Props) => {
 	const { isBot } = useSelector(state => ({
 		isBot: isBotfromStateUtils(state),
@@ -113,6 +115,7 @@ const ProductCardMediaCarousel = ({
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isScrollCustom
 					? 'Automatic'
 					: 'User',
+				...sectionDataPayload,
 			});
 		},
 		[id],

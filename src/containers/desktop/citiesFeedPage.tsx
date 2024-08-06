@@ -43,6 +43,7 @@ import {
 	getNearByCityCodes,
 	getPersonas,
 } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import {
 	getApiString,
 	getCategoryParams,
@@ -208,6 +209,35 @@ const CitiesPageElements = ({
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
 
+	const topExperiencesHeading = strings.formatString(
+		strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+		cityDisplayName,
+	);
+
+	const handleTopExperienceCarouselPrev = () => {
+		recommendedProductsCarouselRef.current?.prevSlide();
+		trackSwiperArrowClick('backward', topExperiencesHeading);
+	};
+
+	const handleTopExperienceCarouselNext = () => {
+		recommendedProductsCarouselRef.current?.nextSlide();
+		trackSwiperArrowClick('forward', topExperiencesHeading);
+	};
+
+	const trackSwiperArrowClick = (
+		direction: 'forward' | 'backward',
+		sectionTitle: string,
+	) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			...(sectionTitle
+				? { [ANALYTICS_PROPERTIES.SECTION]: sectionTitle }
+				: {}),
+		});
+	};
+
 	const trackCategoryTabClick = ({
 		sectionTabInfo,
 		index,
@@ -255,10 +285,7 @@ const CitiesPageElements = ({
 						<div className='core-column-container top-experiences-container'>
 							<FeedSectionHeader
 								headingType={'h2'}
-								title={strings.formatString(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									cityDisplayName,
-								)}
+								title={topExperiencesHeading}
 								onScrollIntoView={trackSectionViews(
 									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 									CITY_PAGE.TOP_EXPERIENCES,
@@ -283,12 +310,10 @@ const CitiesPageElements = ({
 												recommendedSwiperProps.showRightArrow
 											}
 											prevSlide={
-												recommendedProductsCarouselRef
-													.current?.prevSlide
+												handleTopExperienceCarouselPrev
 											}
 											nextSlide={
-												recommendedProductsCarouselRef
-													.current?.nextSlide
+												handleTopExperienceCarouselNext
 											}
 										/>
 									</SectionHeaderRightContainer>

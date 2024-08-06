@@ -10,11 +10,13 @@ import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackEvent } from 'Utils/analytics';
 import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 
 const HeaderLeftContainer = styled.div`
@@ -52,6 +54,26 @@ const ExpandedCategoryViewElements = ({
 			  }
 			: {};
 
+	const handlePrev = () => {
+		productCarouselRef.current?.prevSlide();
+		trackSwiperArrowClick('backward');
+	};
+
+	const handleNext = () => {
+		productCarouselRef.current?.nextSlide();
+		trackSwiperArrowClick('forward');
+	};
+
+	const trackSwiperArrowClick = (direction: 'forward' | 'backward') => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+			[ANALYTICS_PROPERTIES.DIRECTION]:
+				capitalizeOnlyFirstLetter(direction),
+			[ANALYTICS_PROPERTIES.SECTION]: title,
+			...sectionDataPayload,
+		});
+	};
+
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
 			<FeedSectionHeader
@@ -64,8 +86,8 @@ const ExpandedCategoryViewElements = ({
 						<NavigationButtons
 							showLeftArrow={showLeftArrow}
 							showRightArrow={showRightArrow}
-							prevSlide={productCarouselRef.current?.prevSlide}
-							nextSlide={productCarouselRef.current?.nextSlide}
+							prevSlide={handlePrev}
+							nextSlide={handleNext}
 						/>
 					</HeaderLeftContainer>
 				</Conditional>

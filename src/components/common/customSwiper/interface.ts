@@ -41,6 +41,7 @@ export type SwiperProps = {
 	beforeChangeCallback?: (index: number) => void;
 	allowLoopOnMobile?: boolean;
 	hasRoundedCorners?: boolean;
+	onChevronClick?: (direction: 'forward' | 'backward') => void;
 };
 
 export type SwiperIndexRange = {
