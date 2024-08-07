@@ -709,7 +709,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	getMinNumberOfTickets() {
 		const { tour } = this.getProcessedData();
-		return tour.minPax;
+		return tour?.minPax ?? 0;
 	}
 
 	getBookingStatus() {
