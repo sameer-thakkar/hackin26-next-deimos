@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 import noop from 'lodash/noop';
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -13,7 +13,6 @@ import {
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
-	isUnavailableProduct,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -160,21 +159,22 @@ const ContentBookButton = ({
 		}
 	};
 
+	const isLoading = isButtonLoading || isButtonWaitingForInventory;
+	const isDisabled =
+		!isProductAvailable || isButtonLoading || isButtonWaitingForInventory;
+
 	return (
 		<BookNowButtonContainer>
 			<Button
 				size='medium'
-				text={getCTAText()}
-				isLoading={isButtonLoading || isButtonWaitingForInventory}
-				disabled={
-					!isProductAvailable ||
-					isButtonLoading ||
-					isButtonWaitingForInventory
-				}
-				color='purps'
+				type='primary'
 				variant='primary'
-				onClick={isProductAvailable ? onClick : noop}
+				primaryText={getCTAText()}
 				data-qa-marker='tour-CTA-button'
+				onClick={isProductAvailable ? onClick : noop}
+				state={
+					isLoading ? 'loading' : isDisabled ? 'disabled' : 'default'
+				}
 			/>
 		</BookNowButtonContainer>
 	);
