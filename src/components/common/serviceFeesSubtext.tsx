@@ -72,6 +72,8 @@ const getExtraChargePercentageString = (
 	extraCharges: number,
 	listingPrice: number,
 ) => {
-	const roundedPercent = Math.round((extraCharges / listingPrice) * 100);
+	const roundedPercent = Math.round(
+		(extraCharges / (listingPrice - extraCharges)) * 100,
+	);
 	return `${Math.round(roundedPercent)}%`;
 };
