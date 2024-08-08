@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { onCLS, onFCP, onFID, onINP, onLCP, onTTFB } from 'web-vitals';
 
 import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
 
 type TVitalsPayload = {
 	worstInp: number;
@@ -29,6 +30,8 @@ const useReportVitals = () => {
 	const trackerRef = useRef<TVitalsPayload>(initialValues);
 
 	useEffect(() => {
+		if (PlatformUtils.isIPhone()) return;
+
 		onTTFB(metric => {
 			trackerRef.current.ttfb = metric.value;
 		});
@@ -86,6 +89,8 @@ const useReportVitals = () => {
 	}, []);
 
 	useEffect(() => {
+		if (PlatformUtils.isIPhone()) return;
+
 		const timer = setTimeout(() => {
 			const { cls, fcp, fid, lcp, ttfb, worstInp, worstInpMeta } =
 				trackerRef.current;

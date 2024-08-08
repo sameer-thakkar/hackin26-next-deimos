@@ -2,6 +2,7 @@ import { DEVICE_TYPE } from 'Constants/constants';
 
 class PlatformUtils {
 	static ua: string | null = null;
+
 	static canUseDOM = () =>
 		!!(
 			typeof window !== 'undefined' &&
@@ -130,7 +131,9 @@ class PlatformUtils {
 	}
 
 	static isIPhone() {
-		return navigator.userAgent.match(/iPhone|iPad|iPod/i);
+		const ua = navigator?.userAgent || PlatformUtils.ua;
+
+		return ua && new RegExp(/iPhone|iPad|iPod/i).test(ua);
 	}
 
 	static isWebview() {
