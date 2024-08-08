@@ -28,28 +28,50 @@ const SubtextSection = styled.div<{ $isMobile?: boolean }>`
 	`}
 `;
 
+const SHOW_PERCENTAGE_FEE_BROADWAY_TGIDS = ['512'];
+
 export const ServiceFeesSubtext = ({
 	pricing,
 	booking,
+	id,
 }: {
 	pricing: any;
 	booking: any;
+	id: string;
 }) => {
 	const { currency } = pricing;
-	const { extraCharges } =
+
+	const priceProfileData =
 		getDefaultPriceProfileData({ pricing, booking }) ||
 		pricing?.variants[0]?.listingPrice ||
 		{};
 
+	const { extraCharges, listingPrice } = priceProfileData;
+
+	const percentageString = getExtraChargePercentageString(
+		extraCharges,
+		listingPrice,
+	);
+
+	const priceString = SHOW_PERCENTAGE_FEE_BROADWAY_TGIDS.includes(id)
+		? percentageString
+		: formatPrice(extraCharges, currency);
+
 	const deviceType = useSelector(state => getDeviceType(state));
+
 	if (!extraCharges) return <></>;
 
 	return (
 		<SubtextSection $isMobile={deviceType === DEVICE_TYPE.MOBILE}>
-			{strings.formatString(
-				strings.BROADWAY_FEE,
-				formatPrice(extraCharges, currency),
-			)}
+			{strings.formatString(strings.BROADWAY_FEE, priceString)}
 		</SubtextSection>
 	);
+};
+
+const getExtraChargePercentageString = (
+	extraCharges: number,
+	listingPrice: number,
+) => {
+	const roundedPercent = Math.round((extraCharges / listingPrice) * 100);
+	return `${Math.round(roundedPercent)}%`;
 };

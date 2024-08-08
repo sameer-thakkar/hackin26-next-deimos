@@ -955,6 +955,7 @@ const BroadwaySelectPage = ({
 						<ServiceFeesSubtext
 							pricing={pricing}
 							booking={booking}
+							id={id}
 						/>
 					</Conditional>
 					<Conditional if={!isDesktop}>
