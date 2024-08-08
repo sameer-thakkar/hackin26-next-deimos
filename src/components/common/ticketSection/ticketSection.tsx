@@ -33,6 +33,9 @@ export default function TicketSection({
 	tourType,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
+	const isQRSectionVisible = qr?.length >= 1;
+	const isBarcodeSectionVisible = barcode?.length >= 1;
+
 	return (
 		<TicketContainer>
 			<div>
@@ -81,7 +84,12 @@ export default function TicketSection({
 					</div>
 				</Conditional>
 
-				<Conditional if={multipleTickets}>
+				<Conditional
+					if={
+						multipleTickets &&
+						(isQRSectionVisible || isBarcodeSectionVisible)
+					}
+				>
 					<div>
 						<LineDivider />
 						<LP className='ticket-subheading'>
@@ -91,7 +99,7 @@ export default function TicketSection({
 				</Conditional>
 			</div>
 
-			<Conditional if={qr?.length >= 1}>
+			<Conditional if={isQRSectionVisible}>
 				<div
 					className={classNames({
 						'grid-container': true,
@@ -131,7 +139,7 @@ export default function TicketSection({
 				</div>
 			</Conditional>
 
-			<Conditional if={barcode?.length >= 1}>
+			<Conditional if={isBarcodeSectionVisible}>
 				<div
 					className={classNames({
 						'grid-container': true,
