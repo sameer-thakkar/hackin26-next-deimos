@@ -1316,11 +1316,18 @@ export const getBookingData = ({
 
 	let fingerPrintDetails = null;
 	if (fingerprintVisitorDetails) {
-		const { incognito, ip, visitorId, requestId, browserName } =
-			fingerprintVisitorDetails;
+		const {
+			incognito,
+			ip,
+			visitorId,
+			requestId,
+			browserName,
+			sealedResult,
+		} = fingerprintVisitorDetails;
 		fingerPrintDetails = {
-			visitorId: visitorId,
-			requestId: requestId,
+			visitorId,
+			requestId,
+			sealedResult,
 			browser: browserName,
 			isIncognito: incognito,
 			ipAddress: ip,

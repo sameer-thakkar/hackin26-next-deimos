@@ -297,7 +297,23 @@ export const AMPLITUDE_KEY = {
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
 };
 
-export const FINGERPRINT_PUBLIC_API_KEY = 'FKrnFQBPaWEB22nmjlmq';
+const FINGERPRINT_PUBLIC_API_KEY = {
+	LIVE: 'FKrnFQBPaWEB22nmjlmq',
+	TEST: 'BFaaW5eyryIPB37yAwdm',
+} as const;
+
+export const FINGERPRINT_CONFIG = {
+	LIVE: {
+		PUBLIC_KEY: FINGERPRINT_PUBLIC_API_KEY.LIVE,
+		SCRIPT_PATTERN: `https://metrics.headout.com/web/v3/${FINGERPRINT_PUBLIC_API_KEY.LIVE}/loader_v3.8.1.js`,
+		ENDPOINT: 'https://metrics.headout.com',
+	},
+	TEST: {
+		PUBLIC_KEY: FINGERPRINT_PUBLIC_API_KEY.TEST,
+		SCRIPT_PATTERN: `https://fpjscdn.net/v3/${FINGERPRINT_PUBLIC_API_KEY.TEST}/loader_v3.8.1.js`,
+		ENDPOINT: 'https://fpjscdn.net',
+	},
+} as const;
 
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 

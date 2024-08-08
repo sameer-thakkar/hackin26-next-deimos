@@ -19,7 +19,7 @@ import {
 import { getCookie } from 'Utils/cookieUtils';
 import { countNoOfDaysFromDate } from 'Utils/dateUtils';
 import defer from 'Utils/deferUtils';
-import { isServer } from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { jsonEquals } from 'Utils/gen';
 import { read, remove, write } from 'Utils/localStorageUtils';
 import {
@@ -42,11 +42,11 @@ import {
 	TRIGGERED_BY,
 } from 'Constants/analytics';
 import {
-	FINGERPRINT_PUBLIC_API_KEY,
+	FINGERPRINT_CONFIG,
+	HEADOUT_DOMAIN,
 	HSID_COOKIE_NAME,
 	PROFILE_TYPE,
 	SEARCH_ENTITY_TYPE,
-	SENTRY_TAGS,
 } from 'Constants/constants';
 
 // This function is the single source of truth to send events to DataLayer
@@ -862,17 +862,26 @@ export const trackCityBannerClick = ({
 
 export const getFingerprintVisitorId = async (extendedResult = true) => {
 	try {
+		const isProductionEnv =
+			isProductionEnvironment() ||
+			process.env.NEXT_PUBLIC_BASE_URL?.includes(HEADOUT_DOMAIN);
+
+		const fingerPrintConfig = isProductionEnv
+			? FINGERPRINT_CONFIG.LIVE
+			: FINGERPRINT_CONFIG.TEST;
+
 		const fingerprint = await FingerprintJS.load({
-			apiKey: FINGERPRINT_PUBLIC_API_KEY,
+			apiKey: fingerPrintConfig.PUBLIC_KEY,
 			scriptUrlPattern: [
-				`https://metrics.headout.com/web/v3/${FINGERPRINT_PUBLIC_API_KEY}/loader_v3.8.1.js`,
+				fingerPrintConfig.SCRIPT_PATTERN,
 				FingerprintJS.defaultScriptUrlPattern,
 			],
 			endpoint: [
-				'https://metrics.headout.com',
+				fingerPrintConfig.ENDPOINT,
 				FingerprintJS.defaultEndpoint,
 			],
 		});
+
 		const result = await fingerprint.get({
 			extendedResult,
 			timeout: 30000,
@@ -880,11 +889,6 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 
 		return result;
 	} catch (error) {
-		// sendLogToSentry(error, {
-		// 	tags: {
-		// 		exceptionLabel: SENTRY_TAGS.FINGERPRINT_ERROR,
-		// 	},
-		// });
 		sendLogToSentry('Fingerprint Error', {
 			extra: {
 				error,
