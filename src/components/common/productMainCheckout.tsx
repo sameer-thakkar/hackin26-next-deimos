@@ -88,7 +88,6 @@ import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
 	COUNTRY_CODES,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	GOOGLE_PAY,
 	PAGE_TYPE,
@@ -702,14 +701,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 			hsid,
-			product,
 		} = this.props;
 		const { forceValidate, paymentMethod, userSubscribed } = this.state;
 		const isCheckoutScreenExperiment =
 			isMobile &&
-			!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-				product.primarySubCategory?.id,
-			) &&
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 				hsid,

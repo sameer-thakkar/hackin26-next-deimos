@@ -7,7 +7,6 @@ import {
 	useState,
 } from 'react';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 import AdyenCheckout from '@adyen/adyen-web';
 
 import Icon from '@headout/aer/src/atoms/Icon';
@@ -49,7 +48,6 @@ import { getProduct, getSandboxID } from 'Utils/stateUtils';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	HEADOUT_DOMAIN,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -106,16 +104,9 @@ const AdyenPaymentFields = ({
 	const isActiveExpiryField = activeField === ADYEN.FIELD_TYPE.EXPIRY_DATE;
 	const isActiveCVVField = activeField === ADYEN.FIELD_TYPE.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
-	const {
-		query: { id },
-	} = useRouter();
-	const product = useSelector(state => getProduct(state, id));
 
 	const isCheckoutExperiment =
 		isMobile &&
-		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-			product.primarySubCategory?.id,
-		) &&
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 			hsid,

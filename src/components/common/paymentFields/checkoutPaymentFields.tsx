@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -45,7 +44,6 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BLANK_PLACEHOLDER,
 	CARD_NUMBER_PLACEHOLDER,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
@@ -87,16 +85,9 @@ const CheckoutPaymentFields = ({
 	const isActiveExpiryField = activeField === CheckoutFieldType.EXPIRY_DATE;
 	const isCVVFieldActive = activeField === CheckoutFieldType.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
-	const {
-		query: { id },
-	} = useRouter();
-	const product = useSelector(state => getProduct(state, id));
 
 	const isCheckoutExperiment =
 		isMobile &&
-		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-			product.primarySubCategory?.id,
-		) &&
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 			hsid,

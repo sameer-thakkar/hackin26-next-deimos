@@ -67,7 +67,6 @@ import {
 	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	LIVE_PRICING,
 	PAGE_TYPE,
@@ -795,9 +794,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			!!savedSessions &&
 			!hasReservedSessionExpired;
 		const checkoutScreenRedesignExperiment =
-			!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-				product.primarySubCategory?.id,
-			) &&
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 				hsid,

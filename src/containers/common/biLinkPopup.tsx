@@ -21,12 +21,7 @@ import {
 	shouldShowBiLinkSuccessPopup,
 } from 'Utils/biLinkHelperUtils';
 import { getTgidBilink } from 'Utils/productUtils';
-import {
-	getCurrentCity,
-	getCurrentPage,
-	getProduct,
-	getSandboxID,
-} from 'Utils/stateUtils';
+import { getCurrentCity, getCurrentPage, getSandboxID } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 import { fetchTgidBilinkConfig } from 'Thunks/bilink';
@@ -63,21 +58,19 @@ const BiLinkPopup = ({
 
 	const [biLink, setBiLink] = useState(biQuery);
 
-	const { tgidBilink, city, isBiLinkCouponApplied, currentPage, product } =
+	const { tgidBilink, city, isBiLinkCouponApplied, currentPage } =
 		useSelector((state: any) => {
 			const tgidBilink = getTgidBilink(state, router);
 			const city = getCurrentCity(state);
 			const isBiLinkCouponApplied =
 				state?.biLinkStore?.isBiLinkCouponApplied;
 			const currentPage = getCurrentPage(state);
-			const product = getProduct(state, productId);
 
 			return {
 				tgidBilink,
 				city,
 				isBiLinkCouponApplied,
 				currentPage,
-				product,
 			};
 		});
 
@@ -107,7 +100,7 @@ const BiLinkPopup = ({
 			checkRouteMatch('/search', router) ||
 			checkRouteMatch('/apps', router) ||
 			checkRouteMatch('/choose-alternative', router)
-		) && shouldShowBiLinkSuccessPopup({ hsid, router, product });
+		) && shouldShowBiLinkSuccessPopup({ hsid, router });
 
 	useEffect(() => {
 		onShouldRemoveUrgencyBanner(false);

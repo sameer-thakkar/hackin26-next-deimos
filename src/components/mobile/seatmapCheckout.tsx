@@ -46,7 +46,6 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	BOOKING_STATUS,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
@@ -436,9 +435,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 		});
 
 		const checkoutScreenRedesignExperiment =
-			!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-				product.primarySubCategory?.id,
-			) &&
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 				hsid,

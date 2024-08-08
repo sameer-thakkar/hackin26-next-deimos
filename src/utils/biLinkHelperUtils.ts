@@ -4,11 +4,7 @@ import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
 
-import {
-	BANNER_TYPES,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
-	TIMER_INFO_EXPERIMENT,
-} from 'Constants/constants';
+import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
@@ -392,11 +388,9 @@ export const getExpandedBiLinkObject = (minifiedBiLink: any) => {
 export const shouldShowBiLinkSuccessPopup = ({
 	hsid,
 	router,
-	product,
 }: {
 	hsid: string;
 	router: BaseRouter;
-	product: Record<string, any>;
 }) => {
 	const isCheckoutScreenExperiment =
 		getABTestingVariantBySandboxId(
@@ -411,9 +405,6 @@ export const shouldShowBiLinkSuccessPopup = ({
 		isMobile &&
 		isCheckoutScreenExperiment &&
 		urgencyBannerType === 'PROMO_AUTO' &&
-		checkRouteMatch('/checkout', router) &&
-		!EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-			product.primarySubCategory?.id,
-		)
+		checkRouteMatch('/checkout', router)
 	);
 };
