@@ -2142,6 +2142,7 @@ export const IT = {
 	WHY_VISIT_POI_NAME: '{0}: perché è da vedere?',
 	HIGHLIGHTS: 'Punti salienti',
 	SEE_MORE_DESCRIPTION: 'Scopri di più',
+	FUN_FACTS_ABOUT_POI: '{0} : curiosità interessanti',
 	PRO_TIPS_TO_PICK: 'Consigli per fare la scelta giusta',
 	PLAN_YOUR_VISIT: 'Pianifica la tua visita',
 	GETTING_THERE: 'Come arrivare',

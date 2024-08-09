@@ -2003,6 +2003,7 @@ export const PL = {
 		SEAT_RESERVATION_FEE: 'Opłata za rezerwację miejsca',
 		FEE: 'Opłata',
 	},
+	FUN_FACTS_ABOUT_POI: '{0}: ciekawostki',
 	PRO_TIPS_TO_PICK: 'Wskazówki, które pomogą Ci w wyborze',
 	PLAN_YOUR_VISIT: 'Zaplanuj swoją wizytę',
 	GETTING_THERE: 'Dojazd',

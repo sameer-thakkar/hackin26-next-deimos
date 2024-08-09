@@ -91,6 +91,7 @@ export const ModalWrapper = styled.div`
 				}
 				.modal-body {
 					padding: 0rem 2.75rem 1.75rem 1.5rem;
+					p,
 					p.description * {
 						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 						color: ${colors.GREY_DS.G2};
@@ -122,6 +123,7 @@ export const StyledDrawerWrapper = styled.div`
 		padding: 0 1.5rem 2rem;
 		max-height: 60vh;
 		overflow-y: auto;
+		p,
 		p * {
 			font-size: 0.9375rem !important;
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};

@@ -2187,6 +2187,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PEAK_OFF_PEAK_WAIT_TIME: '{0} (Peak), {1} (Off Peak)',
 	GREAT_FOR: 'Great for',
 	DID_YOU_KNOW: 'Did you know?',
+	FUN_FACTS_ABOUT_POI: 'Fun and interesting facts about {0}',
 	ABOUT_POI_NAME: 'About {0}',
 	WHY_VISIT_POI_NAME: 'Why visit {0}?',
 	HIGHLIGHTS: 'Highlights',

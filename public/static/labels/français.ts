@@ -2167,6 +2167,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WHY_VISIT_POI_NAME: '{0} : Pourquoi faut-il visiter ?',
 	HIGHLIGHTS: 'Points forts',
 	SEE_MORE_DESCRIPTION: 'Voir plus',
+	FUN_FACTS_ABOUT_POI: '{0} : Faits à savoir',
 	PRO_TIPS_TO_PICK: 'Conseils pour vous aider à choisir',
 	PLAN_YOUR_VISIT: 'Planifier votre visite',
 	GETTING_THERE: "Comment s'y rendre",

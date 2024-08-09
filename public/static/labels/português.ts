@@ -2144,6 +2144,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	WHY_VISIT_POI_NAME: '{0}: por que visitar?',
 	HIGHLIGHTS: 'Destaques',
 	SEE_MORE_DESCRIPTION: 'Ver mais',
+	FUN_FACTS_ABOUT_POI: '{0}: curiosidades',
 	PRO_TIPS_TO_PICK: 'Dicas para fazer a melhor escolha',
 	PLAN_YOUR_VISIT: 'Planeje a sua visita',
 	GETTING_THERE: 'Como chegar',

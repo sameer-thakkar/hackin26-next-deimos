@@ -101,7 +101,7 @@ const WhyVisitSection = dynamic(
 	() => import('Containers/common/whyVisitSection'),
 );
 const FunFactsSection = dynamic(
-	() => import('Containers/common/aboutPoiSection/funFacts'),
+	() => import('Containers/common/funFactsSection'),
 );
 const ProTipsSection = dynamic(
 	() => import('Components/common/proTipsSection'),
@@ -742,6 +742,11 @@ const CollectionsPage = ({
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
+			<Conditional if={funFacts?.length}>
+				<LazyComponent>
+					<FunFactsSection poiName={poiName} funFacts={funFacts} />
+				</LazyComponent>
+			</Conditional>
 			<Conditional if={topReasonsToVisits?.length >= 2}>
 				<LazyComponent>
 					<ExploreSectionContainer className='why-visit'>
@@ -766,11 +771,6 @@ const CollectionsPage = ({
 							highlights={attractionAndMustSeeFeatures}
 						/>
 					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-			<Conditional if={funFacts?.length}>
-				<LazyComponent>
-					<FunFactsSection funFacts={funFacts} />
 				</LazyComponent>
 			</Conditional>
 			<Conditional if={transportationOptions}>

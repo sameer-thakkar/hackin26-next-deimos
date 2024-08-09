@@ -2180,6 +2180,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	WHY_VISIT_POI_NAME: '{0}: ¿por qué es una visita obligatoria?',
 	HIGHLIGHTS: 'Lo más destacado',
 	SEE_MORE_DESCRIPTION: 'Ver más',
+	FUN_FACTS_ABOUT_POI: '{0}: curiosidades',
 	PRO_TIPS_TO_PICK: 'Consejos para ayudarte a elegir',
 	PLAN_YOUR_VISIT: 'Planifica tu visita',
 	GETTING_THERE: 'Cómo llegar',

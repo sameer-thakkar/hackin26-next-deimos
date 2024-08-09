@@ -2123,6 +2123,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	WHY_VISIT_POI_NAME: 'Waarom {0} bezoeken?',
 	HIGHLIGHTS: 'Hoogtepunten',
 	SEE_MORE_DESCRIPTION: 'Meer',
+	FUN_FACTS_ABOUT_POI: '{0}: leuke weetjes',
 	PRO_TIPS_TO_PICK: 'Tips om een keuze te maken',
 	PLAN_YOUR_VISIT: 'Plan je bezoek',
 	GETTING_THERE: 'Bereikbaarheid',

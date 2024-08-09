@@ -2142,6 +2142,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	WHY_VISIT_POI_NAME: '{0} – ein unvergessliches Erlebnis',
 	HIGHLIGHTS: 'Highlights',
 	SEE_MORE_DESCRIPTION: 'Mehr anzeigen',
+	FUN_FACTS_ABOUT_POI: '{0} – interessante Fakten',
 	PRO_TIPS_TO_PICK: 'Tipps für Ihre Auswahl',
 	PLAN_YOUR_VISIT: 'Infos zu Ihrem Besuch',
 	GETTING_THERE: 'Anfahrt',
