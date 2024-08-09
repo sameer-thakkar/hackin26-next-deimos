@@ -16,7 +16,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -28,6 +27,7 @@ export type TTopReasonsProps = TTopReasonsObj & {
 	isIntersecting?: boolean;
 	onClickSeeMore?: (index: number) => void;
 	scrolledPast: boolean;
+	shortVariant?: boolean;
 };
 
 const TopReasonCard = ({
@@ -37,6 +37,7 @@ const TopReasonCard = ({
 	isIntersecting = false,
 	scrolledPast = false,
 	onClickSeeMore,
+	shortVariant = false,
 }: TTopReasonsProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const [isOverflowing, setIsOverflowing] = useState(false);
@@ -91,7 +92,10 @@ const TopReasonCard = ({
 		scrolled: scrolledPast,
 	});
 	return (
-		<StyledWhyVisitCard className={cardClasses}>
+		<StyledWhyVisitCard
+			$shortVariant={shortVariant}
+			className={cardClasses}
+		>
 			<div className='stars-container'>
 				<StyledStarsContainer className='star-container'>
 					<div className='star'>
@@ -118,23 +122,10 @@ const TopReasonCard = ({
 									onClick={() => onClickSeeMore?.(index)}
 								>
 									{strings.SEE_MORE}
-									{isMobile ? (
-										<PlusIconSvg
-											className='plus-icon'
-											stroke={colors.PURPS}
-										/>
-									) : (
-										<div className='chevron-container'>
-											<ChevronRightSvgNew
-												className='left'
-												stroke={colors.PURPS}
-											/>
-											<ChevronRightSvgNew
-												className='right'
-												stroke={colors.PURPS}
-											/>
-										</div>
-									)}
+									<PlusIconSvg
+										className='plus-icon'
+										stroke={colors.GREY_DS.G2}
+									/>
 								</button>
 							</div>
 						)}

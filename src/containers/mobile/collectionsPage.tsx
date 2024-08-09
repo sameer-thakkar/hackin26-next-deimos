@@ -14,6 +14,7 @@ import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -102,6 +103,12 @@ const WhyVisitSection = dynamic(
 const FunFactsSection = dynamic(
 	() => import('Containers/common/aboutPoiSection/funFacts'),
 );
+const ProTipsSection = dynamic(
+	() => import('Components/common/proTipsSection'),
+);
+const PlanYourVisitSection = dynamic(
+	() => import('Containers/common/planYourVisitSection'),
+);
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -127,6 +134,9 @@ const CollectionWrapper = styled.div`
 
 	.blogs-carousel-container {
 		margin-bottom: -3rem;
+	}
+	${TopAttractionSectionWrapper} {
+		margin-top: 0;
 	}
 `;
 
@@ -370,10 +380,23 @@ const CollectionsPage = ({
 		content,
 		recommendedDuration,
 	} = poiInfo ?? {};
-	const { attractionAndMustSeeFeatures, topReasonsToVisits } =
+	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
-	const { quickInfo, aboutPoiDescription, funFacts } =
-		getAboutSectionPoiInfo(poiInfo);
+	const {
+		quickInfo,
+		aboutPoiDescription,
+		funFacts,
+		transportationOptions,
+		amenities,
+		accessibility,
+		itemRestrictions,
+		clothingRestrictions,
+		guestRestrictions,
+		entrances,
+		timingNotes,
+		poiOpSchedules,
+		location: poiLocation,
+	} = getAboutSectionPoiInfo(poiInfo);
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -644,6 +667,11 @@ const CollectionsPage = ({
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
+			<Conditional if={visitingTips?.length >= 1}>
+				<LazyComponent>
+					<ProTipsSection tipsList={visitingTips} />
+				</LazyComponent>
+			</Conditional>
 			<Conditional
 				if={
 					picksInfoIds?.length >= 1 &&
@@ -743,6 +771,29 @@ const CollectionsPage = ({
 			<Conditional if={funFacts?.length}>
 				<LazyComponent>
 					<FunFactsSection funFacts={funFacts} />
+				</LazyComponent>
+			</Conditional>
+			<Conditional if={transportationOptions}>
+				<LazyComponent>
+					<ExploreSectionContainer className='about-poi'>
+						<FeedSectionHeader
+							title={strings.PLAN_YOUR_VISIT}
+							headingType={'h2'}
+						/>
+						<PlanYourVisitSection
+							poiName={poiName}
+							location={poiLocation}
+							transportationOptions={transportationOptions}
+							amenities={amenities}
+							accessibility={accessibility}
+							itemRestrictions={itemRestrictions}
+							clothingRestrictions={clothingRestrictions}
+							guestRestrictions={guestRestrictions}
+							entrances={entrances}
+							timingNotes={timingNotes}
+							poiOpSchedules={poiOpSchedules}
+						/>
+					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
 			<Conditional

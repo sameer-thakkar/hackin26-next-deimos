@@ -870,3 +870,10 @@ export const checkIframeEmbedValid = (headers: any, origin: any) => {
 
 	return true;
 };
+export const generateUniqueClassName = (str: string) => {
+	const className = str
+		.replace(/[^a-zA-Z0-9-_ ]/g, '') // Remove special characters except for _ and -
+		.replace(/\s+/g, '-') // Replace spaces with hyphens
+		.trim();
+	return `class-${className}`;
+};

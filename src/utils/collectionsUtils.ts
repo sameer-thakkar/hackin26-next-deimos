@@ -1,5 +1,7 @@
 import { RootStateOrAny } from 'react-redux';
 
+import { type TPersonaTag } from 'Containers/common/aboutPoiSection/types';
+
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 
 import {
@@ -783,9 +785,21 @@ export const getTopCollectionIds = (
 export const getAboutSectionPoiInfo = (poiInfo: TPOIObj) => {
 	if (!poiInfo) return {};
 
-	const { content } = poiInfo;
+	const { content, operatingSchedules: poiOpSchedules } = poiInfo;
 	const { data } = content || {};
-	const { description: descriptionsList, nickname, facts } = data || {};
+	const {
+		description: descriptionsList,
+		nickname,
+		facts,
+		transportationOptions,
+		entrances,
+		timingNotes,
+		amenities,
+		accessibility,
+		itemRestrictions,
+		clothingRestrictions,
+		guestRestrictions,
+	} = data || {};
 	const {
 		architectedBy,
 		architecturalStyle,
@@ -829,5 +843,63 @@ export const getAboutSectionPoiInfo = (poiInfo: TPOIObj) => {
 		yearOpened,
 	};
 
-	return { quickInfo, aboutPoiDescription, funFacts };
+	return {
+		quickInfo,
+		aboutPoiDescription,
+		funFacts,
+		transportationOptions,
+		amenities,
+		accessibility,
+		itemRestrictions,
+		clothingRestrictions,
+		guestRestrictions,
+		entrances,
+		timingNotes,
+		poiOpSchedules,
+		location,
+	};
+};
+
+type Coordinates = {
+	latitude: number;
+	longitude: number;
+};
+
+export const getGMapUrl = ({ latitude, longitude }: Coordinates): string => {
+	return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+};
+
+export const getGMapDirectionsUrl = (
+	start: Coordinates,
+	end: Coordinates,
+): string => {
+	return `https://www.google.com/maps/dir/?api=1&origin=${start.latitude},${start.longitude}&destination=${end.latitude},${end.longitude}`;
+};
+
+export const sortPersonaTags = (personaTags: TPersonaTag[]) => {
+	let groupCount = 0;
+	let interestCount = 0;
+	const MAX_TAGS_COUNT = 2;
+
+	const filteredPersonaTags = personaTags.filter(tag => {
+		if (tag.type === 'GROUP' && groupCount < MAX_TAGS_COUNT) {
+			groupCount++;
+			return true;
+		}
+		if (tag.type === 'INTEREST' && interestCount < MAX_TAGS_COUNT) {
+			interestCount++;
+			return true;
+		}
+		return false;
+	});
+	filteredPersonaTags.sort((a, b) => {
+		if (a.type === 'GROUP' && b.type !== 'GROUP') {
+			return -1;
+		}
+		if (a.type !== 'GROUP' && b.type === 'GROUP') {
+			return 1;
+		}
+		return 0;
+	});
+	return filteredPersonaTags;
 };

@@ -12,6 +12,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import PlatformUtils from 'Utils/platformUtils';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -55,6 +56,8 @@ type TWhyVisitSection = {
 	reasonsList: TTopReasonsObj[];
 };
 
+const SHORT_CARD_DESC_LIMIT = 242;
+
 const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const carouselRef = useRef<CarouselRefActions | null>(null);
@@ -79,7 +82,15 @@ const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 		onSlideChanged,
 	};
 
-	const cardsList = reasonsList.map(
+	const parsedReasonsList = reasonsList.map(({ heading, description }) => ({
+		heading,
+		description: extractInnerTextFromHTMLString(description),
+	}));
+	const shortCardsCarousel = parsedReasonsList.every(
+		item => item?.description.length <= SHORT_CARD_DESC_LIMIT,
+	);
+
+	const cardsList = parsedReasonsList.map(
 		({ heading, description }: TTopReasonsObj, index) => (
 			<TopReasonCard
 				key={heading}
@@ -88,6 +99,7 @@ const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 				description={description}
 				onClickSeeMore={handleOpen}
 				scrolledPast={false}
+				shortVariant={shortCardsCarousel}
 			/>
 		),
 	);

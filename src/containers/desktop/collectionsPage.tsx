@@ -113,6 +113,12 @@ const WhyVisitSection = dynamic(
 const FunFactsSection = dynamic(
 	() => import('Containers/common/aboutPoiSection/funFacts'),
 );
+const ProTipsSection = dynamic(
+	() => import('Components/common/proTipsSection'),
+);
+const PlanYourVisitSection = dynamic(
+	() => import('Containers/common/planYourVisitSection'),
+);
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -353,8 +359,21 @@ const CollectionsPage = ({
 		useOldDesign,
 	}: { videos: Videos } = collectionsInfo;
 
-	const { quickInfo, aboutPoiDescription, funFacts } =
-		getAboutSectionPoiInfo(poiInfo);
+	const {
+		quickInfo,
+		aboutPoiDescription,
+		funFacts,
+		transportationOptions,
+		amenities,
+		accessibility,
+		itemRestrictions,
+		clothingRestrictions,
+		guestRestrictions,
+		entrances,
+		timingNotes,
+		poiOpSchedules,
+		location: poiLocation,
+	} = getAboutSectionPoiInfo(poiInfo);
 
 	const {
 		operatingSchedules,
@@ -362,8 +381,9 @@ const CollectionsPage = ({
 		content,
 		recommendedDuration,
 	} = poiInfo ?? {};
-	const { attractionAndMustSeeFeatures, topReasonsToVisits } =
+	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
+
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
@@ -681,6 +701,11 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
+				<Conditional if={visitingTips?.length >= 1}>
+					<LazyComponent>
+						<ProTipsSection tipsList={visitingTips} />
+					</LazyComponent>
+				</Conditional>
 				<Conditional
 					if={picksInfoIds?.length >= 1 && picksInfoIds.length <= 3}
 				>
@@ -766,6 +791,29 @@ const CollectionsPage = ({
 				<Conditional if={funFacts?.length}>
 					<LazyComponent>
 						<FunFactsSection funFacts={funFacts} />
+					</LazyComponent>
+				</Conditional>
+				<Conditional if={transportationOptions}>
+					<LazyComponent>
+						<SectionContainer className='about-poi'>
+							<FeedSectionHeader
+								title={strings.PLAN_YOUR_VISIT}
+								headingType={'h2'}
+							/>
+							<PlanYourVisitSection
+								poiName={poiName}
+								location={poiLocation}
+								transportationOptions={transportationOptions}
+								amenities={amenities}
+								accessibility={accessibility}
+								itemRestrictions={itemRestrictions}
+								clothingRestrictions={clothingRestrictions}
+								guestRestrictions={guestRestrictions}
+								entrances={entrances}
+								timingNotes={timingNotes}
+								poiOpSchedules={poiOpSchedules}
+							/>
+						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
 				<Conditional

@@ -1,0 +1,187 @@
+import React, { useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+import { LightningIcon } from 'Assets/svg/tipsNotch';
+
+import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import PlatformUtils from 'Utils/platformUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+
+import Conditional from '../conditional';
+import { SwiperRefActions } from '../customSwiper/interface';
+import FeedSectionHeader from '../feedSectionHeader';
+import LH3 from '../localizedTags/localizedHeading3';
+import RenderOneOf from '../renderOneOf';
+
+import {
+	ModalWrapper,
+	StyledCardGrid,
+	StyledContainer,
+	StyledDrawerWrapper,
+	StyledMwebCarousel,
+} from './styles';
+import TipsCard from './tipsCard';
+
+const Swiper = dynamic(() => import('../customSwiper'));
+const Modal = dynamic(() => import('../modal'), { ssr: false });
+const NavigationButtons = dynamic(
+	() => import('Components/desktop/navigationButtons'),
+);
+const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
+
+type TProps = {
+	tipsList: { content: string }[];
+};
+
+const ProTipsSection = ({ tipsList }: TProps) => {
+	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+
+	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
+	const [modalOpen, setModalOpen] = useState<boolean>(false);
+	const handleClose = () => {
+		setModalOpen(false);
+		setModalOpenIndex(null);
+	};
+	const handleOpen = (index: number) => {
+		setModalOpen(true);
+		setModalOpenIndex(index);
+	};
+
+	const isMobile = !PlatformUtils.isDesktop();
+
+	const cardsList = tipsList.map(({ content }, index) => (
+		<TipsCard
+			key={index}
+			index={index}
+			rank={index + 1}
+			content={content}
+			onClickSeeMore={handleOpen}
+		/>
+	));
+
+	return (
+		<StyledContainer>
+			<div className='section-container'>
+				<div className='section-header-container'>
+					<FeedSectionHeader
+						title={strings.PRO_TIPS_TO_PICK}
+						headingType={'h2'}
+					>
+						<Conditional if={!isMobile && cardsList.length > 3}>
+							<NavigationButtons
+								showLeftArrow={showLeftArrow}
+								showRightArrow={showRightArrow}
+								prevSlide={swiperRef.current?.prevSlide}
+								nextSlide={swiperRef.current?.nextSlide}
+							/>
+						</Conditional>
+					</FeedSectionHeader>
+				</div>
+				<div className='carousel-container'>
+					<RenderOneOf
+						positionalConditions={[
+							!isMobile && cardsList.length > 3,
+							!isMobile,
+							isMobile,
+						]}
+					>
+						<Swiper
+							key='swiper'
+							slidesToScrollBy={1}
+							slidesToShow={3}
+							swiperRef={swiperRef}
+							onSlideChanged={onSlideChanged}
+							nextPrevControlPosX={'-0.8rem'}
+							slideWidth='25.5rem' // cardWidth+spacing
+						>
+							{cardsList}
+						</Swiper>
+
+						<StyledCardGrid key='grid'>{cardsList}</StyledCardGrid>
+
+						<StyledMwebCarousel key='mweb'>
+							{cardsList}
+						</StyledMwebCarousel>
+					</RenderOneOf>
+				</div>
+				<div>
+					<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
+						<PopUpSlide
+							visible={modalOpen}
+							allowTouchEvents
+							isSelectorModal
+							fullHeight={false}
+							onClose={handleClose}
+						>
+							{modalOpenIndex !== null && (
+								<StyledDrawerWrapper>
+									<div className='popup-header'>
+										<div className='rank-container'>
+											<LightningIcon
+												fill={colors.PURPS}
+											/>
+											<LH3>
+												{modalOpenIndex < 9 ? '0' : ''}
+												{modalOpenIndex + 1}
+											</LH3>
+										</div>
+										<button onClick={handleClose}>
+											<CloseIcon className='close-icon' />
+										</button>
+									</div>
+									<div className='popup-body'>
+										<p className='popup-description'>
+											{tipsList[modalOpenIndex].content}
+										</p>
+									</div>
+								</StyledDrawerWrapper>
+							)}
+						</PopUpSlide>
+						<ModalWrapper onClick={handleClose}>
+							<Modal
+								onRequestClose={handleClose}
+								open={modalOpen}
+							>
+								{modalOpenIndex !== null && (
+									<div className='description-modal'>
+										<div className='modal-header'>
+											<div className='rank-container'>
+												<LightningIcon
+													fill={colors.PURPS}
+												/>
+												<LH3>
+													{modalOpenIndex < 9
+														? '0'
+														: ''}
+													{modalOpenIndex + 1}
+												</LH3>
+											</div>
+											<button onClick={handleClose}>
+												<CloseIcon className='close-icon' />
+											</button>
+										</div>
+										<div className='modal-body'>
+											<p className='modal-description description'>
+												{
+													tipsList[modalOpenIndex]
+														.content
+												}
+											</p>
+										</div>
+									</div>
+								)}
+							</Modal>
+						</ModalWrapper>
+					</RenderOneOf>
+				</div>
+			</div>
+		</StyledContainer>
+	);
+};
+
+export default ProTipsSection;

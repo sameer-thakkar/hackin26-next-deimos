@@ -96,7 +96,8 @@ export const city = (state = initialState, action) => {
 				discoverableCityCodes,
 			} = state;
 			const { retainCityCount } = action;
-			let trimmedCitiesMap: typeof initialState['citiesMap'] = new Set();
+			let trimmedCitiesMap: (typeof initialState)['citiesMap'] =
+				new Set();
 
 			if (retainCityCount) {
 				Object.keys(citiesMap)

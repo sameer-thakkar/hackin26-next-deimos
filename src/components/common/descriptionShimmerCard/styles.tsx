@@ -5,9 +5,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const StyledWhyVisitCard = styled.div`
+export const StyledWhyVisitCard = styled.div<{ $shortVariant?: boolean }>`
 	width: 24rem;
-	height: 27.25rem;
+	height: ${({ $shortVariant }) => ($shortVariant ? '18.5rem' : '27.25rem')};
 	margin-inline: 0.75rem;
 	color: ${colors.GREY_DS.G2};
 	border: 1px solid ${colors.GREY_DS.G7};
@@ -125,6 +125,7 @@ export const StyledWhyVisitCard = styled.div`
 	}
 
 	.description-container {
+		p.description,
 		p.description * {
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
@@ -160,40 +161,21 @@ export const StyledWhyVisitCard = styled.div`
 			}
 			.see-more-btn {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-				color: ${colors.PURPS};
+				color: ${colors.GREY_DS.G2};
 				display: flex;
 				cursor: pointer;
 				align-items: center;
 				svg.plus-icon {
 					margin: 0.125rem 0 0 0.25rem;
-				}
-				.chevron-container {
-					margin: 0.125rem 0 0 0.25rem;
-					width: 0.875rem;
-					position: relative;
-					height: 1rem;
-					overflow: hidden;
-					svg {
-						position: absolute;
-						top: 53%;
-						left: 50%;
-						transform: translate(-50%, -50%);
-						transition: transform 250ms ease-in;
-					}
-					svg.left {
-						transform: translate(-150%, -50%);
-					}
-					svg.right {
-						transform: translate(-50%, -50%);
-					}
+					transition: transform 300ms ease-out;
 				}
 				&:hover {
-					.chevron-container {
-						svg.left {
-							transform: translate(-50%, -50%);
-						}
-						svg.right {
-							transform: translate(150%, -50%);
+					text-decoration: underline;
+					color: ${colors.PURPS};
+					svg.plus-icon {
+						transform: rotate(180deg);
+						path {
+							stroke: ${colors.PURPS};
 						}
 					}
 				}

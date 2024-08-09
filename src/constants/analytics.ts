@@ -183,6 +183,7 @@ export const ANALYTICS_PROPERTIES = {
 	AVAILABLE_TOURS: 'Available Tours',
 	NUMBER_OF_TOURS: 'No of Tours',
 	LINK: 'Link',
+	PIN_TYPE: 'Pin Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -387,6 +388,9 @@ export const ANALYTICS_EVENTS = {
 	CALENDAR_CLOSED: 'Calendar Closed',
 	TIMESLOT_DROPDOWN_OPENED: 'Timeslot Dropdown Opened',
 	SHOW_MORE_REVIEWS_CLICKED: 'Show More Reviews Clicked',
+	PLAN_YOUR_VISIT_TAB_VIEWED: 'Plan Your Visit Tab Viewed',
+	MAP_PIN_HIGHLIGHTED: 'Map Pin Highlighted',
+	MAP_LINK_CLICKED: 'Map Link Clicked',
 };
 
 export const SELECT_PAGE = {
@@ -454,6 +458,21 @@ export const COLLECTION_PAGE = {
 	WHY_VISIT: 'Why Visit',
 	HIGHLIGHTS: 'Highlights',
 	DID_YOU_KNOW: 'Did you know?',
+	PLAN_YOUR_VISIT: 'Plan Your Visit',
+	GETTING_THERE_TAB: 'Getting there',
+	ENTRANCES_TAB: 'Entrances',
+	TIMINGS_TAB: 'Timings',
+	AMENITIES_TAB: 'Amenities',
+	ACCESSIBILITY_TAB: 'Accessibility',
+	RESCTRICTED_ITEMS_TAB: 'Restricted Items',
+	DRESS_CODE_TAB: 'Dress code',
+	GUEST_GUIDELINES_TAB: 'Guest guidelines',
+	BUS_STOP: 'Bus stop',
+	METRO_STATION: 'Metro station',
+	TRAIN_STATION: 'Train station',
+	PARKING: 'Parking',
+	TRAM_STATION: 'Tram station',
+	ADDRESS: 'Address',
 };
 
 export const TRIGGERED_BY = {

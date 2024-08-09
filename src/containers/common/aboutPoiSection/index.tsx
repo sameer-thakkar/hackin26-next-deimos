@@ -16,6 +16,7 @@ import {
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+import { sortPersonaTags } from 'Utils/collectionsUtils';
 
 import {
 	ANALYTICS_EVENTS,
@@ -32,14 +33,8 @@ import {
 	StyledPersonaTagsContainer,
 	StyledQuickInfo,
 } from './styles';
+import { type TAboutPoi } from './types';
 
-type TAboutPoi = {
-	description: string;
-	personaTags?: { id: string; name: string }[];
-	quickInfoPoints?: {
-		[k: string]: any;
-	};
-};
 const AboutPoiSection = ({
 	description,
 	personaTags = [],
@@ -139,11 +134,17 @@ const AboutPoiSection = ({
 					</div>
 
 					<div className='tag-container block'>
-						{personaTags?.map(({ name, id }) => (
-							<StyledPersonaTag className='block' key={id}>
-								{name}
-							</StyledPersonaTag>
-						))}
+						{personaTags?.length &&
+							sortPersonaTags(personaTags)?.map(
+								({ name, id }) => (
+									<StyledPersonaTag
+										className='block'
+										key={id}
+									>
+										{name}
+									</StyledPersonaTag>
+								),
+							)}
 					</div>
 				</StyledPersonaTagsContainer>
 			</Conditional>
