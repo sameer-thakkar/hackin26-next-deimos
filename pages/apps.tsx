@@ -52,9 +52,10 @@ AppTickets.getInitialProps = async ({ query, store, asPath, req, res }) => {
 	const isMobile = !PlatformUtils.isDesktop();
 
 	if (isMobile) {
+		const decodedTicketLink = decodeURIComponent(ticketLink);
 		return redirectTo(
 			res,
-			ticketLink ?? APP_PUSH_PAGE.FALLBACK_DEEPLINK,
+			decodedTicketLink ?? APP_PUSH_PAGE.FALLBACK_DEEPLINK,
 			301,
 		);
 	}
