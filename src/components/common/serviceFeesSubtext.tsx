@@ -28,7 +28,7 @@ const SubtextSection = styled.div<{ $isMobile?: boolean }>`
 	`}
 `;
 
-const SHOW_PERCENTAGE_FEE_BROADWAY_TGIDS = ['512'];
+const SHOW_PERCENTAGE_FEE_BROADWAY_TGIDS = ['512', '508', '11845', '1293'];
 
 export const ServiceFeesSubtext = ({
 	pricing,
