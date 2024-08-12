@@ -182,6 +182,7 @@ const VariantCard = ({
 	fetchInventory = true,
 	toggleAutoScrollTimeEl,
 	isPriceFetchInProgress,
+	isSingleTime,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
@@ -281,6 +282,17 @@ const VariantCard = ({
 				date: startDate,
 			});
 
+			const getEntryTimeType = () => {
+				const inventoryType = tour.inventoryType;
+				if (inventoryType.startsWith('FLEXIBLE_START')) {
+					return 'Flexible Time';
+				}
+				if (isSingleTime) {
+					return 'Single Time';
+				}
+				return 'Fixed Time';
+			};
+
 			trackEvent({
 				eventName: isInGuidedTourPopup
 					? 'Select Page Popup Variant Selected'
@@ -289,6 +301,7 @@ const VariantCard = ({
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				'Tour Entry Time': getEntryTimeType(),
 			});
 		}
 	};

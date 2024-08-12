@@ -286,6 +286,11 @@ const VariantCardList = ({
 					fetchInventory={fetchInventory}
 					toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 					isPriceFetchInProgress={isPriceFetchInProgress}
+					isSingleTime={hasSingleTimeSlot(
+						pricing.inventoryMap,
+						selectedDate,
+						tourId,
+					)}
 				/>
 			),
 		);
