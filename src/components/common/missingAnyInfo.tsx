@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 
 import PlatformUtils from 'Utils/platformUtils';
-import { getZendeskChatURL } from 'Utils/zenchatUtils';
+import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -111,7 +111,7 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 	};
 
 	const openChatLink = () => {
-		window.open(getZendeskChatURL(), '_blank');
+		openZendeskChatWidget();
 	};
 
 	const onNoClick = () => {

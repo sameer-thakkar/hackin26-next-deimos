@@ -39,7 +39,7 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
-import { getZendeskChatURL } from 'Utils/zenchatUtils';
+import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
 import {
 	AFFILIATES_PORTAL_LINK,
@@ -59,7 +59,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 750;
-const url = getZendeskChatURL();
 
 const FooterHeading = styled(LH2)`
 	position: relative;
@@ -342,6 +341,7 @@ type FooterLink = {
 	rel?: string;
 	as?: string;
 	icon?: JSX.Element;
+	onClick?: (...args: any) => void;
 };
 
 const FooterElements = (props: FooterElementsProps) => {
@@ -430,9 +430,10 @@ const FooterElements = (props: FooterElementsProps) => {
 		},
 		{
 			label: strings.FT_CHAT,
-			href: url,
+			href: '',
 			rel: 'noreferrer noopener',
 			icon: <MessageIcon />,
+			onClick: openZendeskChatWidget,
 		},
 		{
 			label: strings.FT_CALL,
@@ -517,20 +518,29 @@ const FooterElements = (props: FooterElementsProps) => {
 							</LSpan>
 						</FooterHeading>
 						<ul>
-							{contactLinks.map((link, index) => (
-								<FooterListItem key={index}>
-									<Link
-										prefetch={false}
-										href={link.href}
-										as={link.as}
-										rel='noreferrer noopener'
-										target='_blank'
-									>
-										{link.icon}
-										{link.label}
-									</Link>
-								</FooterListItem>
-							))}
+							{contactLinks.map((link, index) => {
+								return (
+									<FooterListItem key={index}>
+										{link?.onClick ? (
+											<a onClick={link.onClick}>
+												{link.icon}
+												{link.label}
+											</a>
+										) : (
+											<Link
+												prefetch={false}
+												href={link?.href}
+												as={link?.as}
+												rel='noreferrer noopener'
+												target='_blank'
+											>
+												{link.icon}
+												{link.label}
+											</Link>
+										)}
+									</FooterListItem>
+								);
+							})}
 						</ul>
 					</FooterBlock>
 					<FooterBlock className='downloads-5'>

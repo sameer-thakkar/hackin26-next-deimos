@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -23,7 +22,7 @@ import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
 import { trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
-import { convertibleFormatPrice } from 'Utils/gen';
+import { convertibleFormatPrice, debounce } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
@@ -41,7 +40,7 @@ import {
 	getSelectorModalFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { getZendeskChatURL } from 'Utils/zenchatUtils';
+import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
@@ -63,16 +62,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import CurrencySelector from './currencySelector';
 import LanguageSelector from './languageSelector';
 import { MembershipProfileStageSection } from './membershipProfileStageSection';
-
-const MembershipStageProgressBar = dynamic(
-	() =>
-		import('@headout/aqua').then(
-			module => module.MembershipStageProgressBar,
-		),
-	{
-		ssr: false,
-	},
-);
 
 const ProfilePageWrapper = styled.div`
 	margin-bottom: 3.125rem;
@@ -629,7 +618,6 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getHelpSection = () => {
-		const chatURL = getZendeskChatURL();
 		return (
 			<div className='help-section'>
 				<LSpan className='section-header'>
@@ -644,8 +632,7 @@ class ProfilePageElements extends React.Component<
 					}
 				>
 					<a
-						href={chatURL}
-						target='_blank'
+						onClick={debounce(openZendeskChatWidget, 150)}
 						rel='noopener noreferrer'
 						className='left-side'
 					>

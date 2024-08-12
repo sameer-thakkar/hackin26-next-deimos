@@ -32,7 +32,7 @@ import {
 	isComboDataFetching,
 } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
-import { getZendeskChatURL } from 'Utils/zenchatUtils';
+import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
 import { fetchComboUpsellData } from 'Thunks/comboUpsell';
 
@@ -243,8 +243,7 @@ const ComboUpsellScreenComponent = () => {
 						[ANALYTICS_PROPERTIES.COMBO_UPSELL.CTA_TYPE]:
 							'Chat With Us',
 					});
-					const url = getZendeskChatURL();
-					window.open(url, '_blank', 'noopener,noreferrer');
+					openZendeskChatWidget();
 				}}
 				runOnMount={() => {
 					trackEvent({

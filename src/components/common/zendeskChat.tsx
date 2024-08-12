@@ -1,10 +1,12 @@
-import React from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import { initializeZenchat, ZendeskApi } from '@headout/aqua';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { isConfirmationPageUrl, isHelpPageUrl } from 'Utils/urlUtils';
-import { initializeZenchat, ZendeskApi } from 'Utils/zenchatUtils';
 
 interface IZendeskChat {
 	isBot?: boolean;
@@ -12,76 +14,65 @@ interface IZendeskChat {
 	isZendeskChatEnabled?: boolean;
 }
 
-let timeoutId: NodeJS.Timeout;
 const isDesktop = PlatformUtils.isDesktop();
 const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
-	const { isBot = false, isZendeskChatEnabled = false, location } = props;
-	const pathname = location?.pathname || '';
-
+	const { isBot = false, isZendeskChatEnabled = false } = props;
+	const router = useRouter();
+	const { pathname, query } = router;
 	const isHelpPage = isHelpPageUrl(pathname);
 	const isConfirmationPage = isConfirmationPageUrl(pathname);
 
-	const isChatInitializedRef = React.useRef(false);
+	const { zendeskChatDisableStatusFromStore } = useSelector(state => ({
+		zendeskChatDisableStatusFromStore:
+			getDomainConfig(state)?.disableLiveChat,
+	}));
 
-	const { zendeskChatDisableStatusFromStore } = useSelector(state => {
-		return {
-			zendeskChatDisableStatusFromStore:
-				getDomainConfig(state)?.disableLiveChat,
-		};
-	});
-
-	const shouldHideZenchatWidget = React.useMemo(() => {
-		return (
+	const shouldHideZenchatWidget = useMemo(
+		() =>
 			isHelpPage ||
 			isConfirmationPage ||
 			zendeskChatDisableStatusFromStore ||
 			!isDesktop ||
-			!isZendeskChatEnabled
-		);
-	}, [
-		isConfirmationPage,
-		isHelpPage,
-		isZendeskChatEnabled,
-		zendeskChatDisableStatusFromStore,
-	]);
+			!isZendeskChatEnabled,
+		[
+			isConfirmationPage,
+			isHelpPage,
+			isZendeskChatEnabled,
+			zendeskChatDisableStatusFromStore,
+		],
+	);
 
-	/**
-	 * Shows the chat widget
-	 */
-	const showWidget = React.useCallback(() => {
+	const showWidget = () => {
 		ZendeskApi('messenger', 'show');
-	}, []);
+	};
 
-	/**
-	 * Hides the chat widget
-	 */
-	const hideWidget = React.useCallback(() => {
+	const hideWidget = () => {
 		ZendeskApi('messenger', 'hide');
-	}, []);
+	};
 
-	React.useEffect(() => {
-		if (isBot || shouldHideZenchatWidget) return;
-
-		if (!isChatInitializedRef.current) {
-			timeoutId = setTimeout(initializeZenchat, 5000);
-			isChatInitializedRef.current = true;
+	const onZenchatSilentLoad = () => {
+		if (query?.chatWithUs) {
+			ZendeskApi('messenger', 'show');
+			ZendeskApi('messenger', 'open');
+			return;
 		}
 
-		return () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-				isChatInitializedRef.current = false;
-			}
-		};
-	}, [isBot, shouldHideZenchatWidget]);
+		ZendeskApi('messenger', shouldHideZenchatWidget ? 'hide' : 'show');
+		ZendeskApi('messenger', 'close');
+	};
 
-	React.useEffect(() => {
+	useEffect(() => {
+		if (isBot) return;
+		initializeZenchat(onZenchatSilentLoad);
+	}, [isBot]);
+
+	useEffect(() => {
 		if (shouldHideZenchatWidget) {
 			hideWidget();
 		} else {
 			showWidget();
 		}
-	}, [hideWidget, shouldHideZenchatWidget, showWidget]);
+	}, [shouldHideZenchatWidget]);
 
 	return null;
 };

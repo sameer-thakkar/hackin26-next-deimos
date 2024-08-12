@@ -5,8 +5,6 @@ const HelpScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.HelpScreen),
 );
 
-const Help: React.FC<React.PropsWithChildren<Record<string, any>>> = () => {
-	return <HelpScreen />;
-};
+const Help: React.FC = () => <HelpScreen />;
 
 export default Help;

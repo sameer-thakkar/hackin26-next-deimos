@@ -770,6 +770,9 @@ export const isManageBookingPageUrl = (pathname: string) =>
 export const isHelpPageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/help'));
 
+export const isProfilePageUrl = (pathname: string): boolean =>
+	Boolean(pathname?.includes('/profile'));
+
 export const isConfirmationPageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/confirmation'));
 
