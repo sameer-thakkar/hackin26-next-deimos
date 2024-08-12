@@ -1,14 +1,23 @@
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
-import LazyGMap from 'Components/common/lazyGMap';
 
 import { MapIconSvgNew } from 'Assets/svg/product';
 
+import { LANDMARK_MAP_MARKER_URL } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const LeafletMap = dynamic(
+	() => import('@headout/aer/src/molecules/LeafletMap'),
+	{
+		ssr: false,
+	},
+);
 
 const Wrapper = styled.div`
 	margin: 0.625rem 0;
@@ -39,8 +48,18 @@ const AddressWrapper = styled.div`
 
 const MapSectionWrapper = styled.div`
 	margin: 1.25rem 0;
-	div {
-		border-radius: 0.5rem;
+	width: 100%;
+	height: 25rem;
+	overflow: hidden;
+	border-radius: 0.5rem;
+	position: relative;
+	z-index: 0;
+	.leaflet-tooltip {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+		color: ${colors.BLACK};
+	}
+	.leaflet-control-attribution {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	}
 `;
 
@@ -63,18 +82,6 @@ const MapSection = ({
 	onAddressClick,
 	showMap = true,
 }: MapSectionProps) => {
-	const lazyGMapOptions = isMobile
-		? {
-				scrollwheel: false,
-				mapTypeControl: false,
-				fullscreenControlOptions: false,
-				zoomControlOptions: false,
-				fullscreenControl: false,
-				zoomControl: false,
-				disableDefaultUI: true,
-		  }
-		: { scrollwheel: false };
-
 	const handleAddressClick = () => {
 		if (!isMobile) {
 			window.open(
@@ -102,15 +109,30 @@ const MapSection = ({
 
 			<Conditional if={latitude && showMap}>
 				<MapSectionWrapper>
-					<LazyGMap
-						// @ts-expect-error TS(2322): Type '{ lat: any; lng: any; width: string; height:... Remove this comment to see the full error message
-						lat={latitude}
-						lng={longitude}
-						width='100%'
-						height={isMobile ? '20em' : '25em'}
-						zoom={14}
-						loadingMessage={'Loading map ...'}
-						options={lazyGMapOptions}
+					<LeafletMap
+						showZoomControls={'bottomright'}
+						maxZoomLevel={18}
+						minZoomLevel={12}
+						center={{
+							lat: latitude,
+							lng: longitude,
+						}}
+						markers={[
+							{
+								title: address,
+								position: {
+									lat: latitude,
+									lng: longitude,
+								},
+								icon: {
+									iconUrl: LANDMARK_MAP_MARKER_URL,
+									iconSize: [45, 50],
+									iconAnchor: [22, 38],
+									tooltipAnchor: [0, 10],
+								},
+								stickyTitleVisibilityLevel: 16,
+							},
+						]}
 					/>
 				</MapSectionWrapper>
 			</Conditional>

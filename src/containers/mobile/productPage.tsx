@@ -18,7 +18,6 @@ import AccordionContentSection from 'Components/common/accordionContentSection';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import { GMap } from 'Components/common/lazyGMap';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
@@ -85,6 +84,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
+	LANDMARK_MAP_MARKER_URL,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -178,6 +178,17 @@ const SectionNavigator = dynamic(
 	import(
 		/* webpackChunkName: 'SectionNavigator' */ 'Components/mobile/sectionNavigator'
 	),
+);
+
+const LeafletMap = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LeafletMap' */
+			'@headout/aer/src/molecules/LeafletMap'
+		),
+	{
+		ssr: false,
+	},
 );
 
 const ProductPageWrapper = styled.div<{
@@ -434,14 +445,21 @@ const MapOverlayWrapper = styled.div`
 	height: calc(100vh - 3.125rem);
 	width: 100%;
 	position: absolute;
+	.leaflet-tooltip {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
+		color: ${colors.BLACK};
+	}
+	.leaflet-control-attribution {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+	}
 `;
 
 const MapSectionWrapper = styled.div`
 	position: absolute;
-	bottom: 1.5rem;
+	bottom: 6rem;
 	padding: 1.5rem;
-
 	width: 100%;
+	z-index: 400;
 `;
 
 const MapDetailsContent = styled.div`
@@ -451,7 +469,6 @@ const MapDetailsContent = styled.div`
 	background-color: #ffffff;
 	position: relative;
 	z-index: 10;
-	margin-bottom: 1.25rem;
 	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
 	display: flex;
 	flex-direction: column;
@@ -669,23 +686,25 @@ class ProductPageElements extends ProductPageBase {
 		const address = getAddressAsString(product);
 		const body = (
 			<MapOverlayWrapper>
-				<GMap
-					lat={latitude}
-					lng={longitude}
-					height={'100%'}
-					zoom={14}
-					loadingMessage={''}
-					visible={true}
-					options={{
-						scrollwheel: false,
-						mapTypeControl: false,
-						fullscreenControlOptions: false,
-						zoomControlOptions: false,
-						fullscreenControl: false,
-						zoomControl: false,
-						disableDefaultUI: true,
-						gestureHandling: 'greedy', // Allow single finger scroll
-					}}
+				<LeafletMap
+					showZoomControls={'bottomright'}
+					maxZoomLevel={18}
+					minZoomLevel={10}
+					markers={[
+						{
+							title: address,
+							position: {
+								lat: latitude,
+								lng: longitude,
+							},
+							icon: {
+								iconUrl: LANDMARK_MAP_MARKER_URL,
+								iconSize: [45, 50],
+								iconAnchor: [22, 38],
+								tooltipAnchor: [0, 8],
+							},
+						},
+					]}
 				/>
 				<MapSectionWrapper>
 					<MapDetailsContent onClick={this.showMapOverlay}>

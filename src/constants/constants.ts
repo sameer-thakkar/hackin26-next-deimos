@@ -2753,6 +2753,9 @@ export const SKIP_FLEXI_DESCRIPTOR_LIST = [
 	2895, 4851, 7312, 25078, 26765, 26612, 28318,
 ];
 
+export const LANDMARK_MAP_MARKER_URL =
+	'https://cdn-imgix-open.headout.com/itinerary/map/pass-by-landmark.svg';
+
 export const POI_ICON_MAP: { [key: string]: string } = {
 	24: 'https://cdn-imgix.headout.com/assets/svg/poi/toilets.svg',
 	25: 'https://cdn-imgix.headout.com/assets/svg/wifi.svg',
