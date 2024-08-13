@@ -9,9 +9,8 @@ function JS_REPLACEMENTS() {
 	return {
 		'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.${endpoint}`,
 		'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
-		'calipso.test-headout.internal': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
 		'api-ho.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
-		'headout-calipso.headout-calipso.svc.cluster.local': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'headout-calipso.headout-calipso.svc.cluster.local': `calipso.${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.svc.cluster.local`,
 		'"test"': '"ondemand"',
 	};
 }
