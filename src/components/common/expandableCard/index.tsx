@@ -13,6 +13,8 @@ import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { smoothScrollToWithLinearEasing } from 'Utils/scrollUtils';
 
+import { BASE_ROOT_FONT_SIZE } from 'Constants/constants';
+
 const CARD_ACTION_TIMEOUT_TIMER = 150;
 
 const ExpandableSliderCard = ({
@@ -116,22 +118,27 @@ const ExpandableSliderCard = ({
 	};
 
 	const handleAdaptiveScroll = () => {
-		if (cardRef?.current) {
-			const carouselElement = arrowButtonListRef?.current;
+		if (!cardRef.current) return;
 
-			if (
-				carouselElement && // Lateral carousel in use
-				Math.max(...Array.from(visibleIndices ?? [])) === rank && // if the current slide is the last one
-				!expandedCardId // currently theres no card in expanded state
-			) {
-				debouncedStoreInitialCarouselScroll();
-				const carouselOffset = carouselGap ?? 0;
-				const left =
-					carouselElement.scrollLeft +
-					cardRef.current?.clientWidth +
-					carouselOffset;
-				smoothScrollToWithLinearEasing(carouselElement, left, 230);
-			}
+		const carouselElement = arrowButtonListRef?.current;
+		if (
+			carouselElement && // Lateral carousel in use
+			Math.max(...Array.from(visibleIndices ?? [])) === rank && // if the current slide is the last one
+			!expandedCardId // currently theres no card in expanded state
+		) {
+			debouncedStoreInitialCarouselScroll();
+			const carouselOffset = carouselGap ?? 0;
+			const derivedCarouselOffset =
+				(carouselOffset *
+					parseFloat(
+						getComputedStyle(document.documentElement).fontSize,
+					)) /
+				BASE_ROOT_FONT_SIZE;
+			const cardWidth = cardRef.current.getBoundingClientRect().width;
+			const left = Math.ceil(
+				carouselElement.scrollLeft + cardWidth + derivedCarouselOffset,
+			);
+			smoothScrollToWithLinearEasing(carouselElement, left, 230);
 		}
 	};
 

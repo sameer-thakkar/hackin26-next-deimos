@@ -2868,3 +2868,6 @@ export const LANG_ICON_ID_MAP: {
 		Videoguias: 90,
 	},
 };
+
+// base root font at 100%
+export const BASE_ROOT_FONT_SIZE = 16;
