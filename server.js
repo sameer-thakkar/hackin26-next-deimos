@@ -217,7 +217,6 @@ app.prepare().then(() => {
 
 				if (isCollectionPage) {
 					maxAge = TIME.SECONDS_IN_HOUR * 5;
-					staleWhileRevalidateTTL = TIME.SECONDS_IN_HOUR * 4;
 				}
 			}
 
