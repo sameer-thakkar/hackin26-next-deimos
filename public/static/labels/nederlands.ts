@@ -633,7 +633,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_NAME_HELPER_TEXT: 'Hetzelfde als op je ID',
 	USER_FIELDS_NAME_DESCRIPTION: 'Zoals vermeld op de identiteitskaart',
 	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voeg volledige naam toe',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer zowel je voor- als achternaam in',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
 	CPUD_ERROR_MAX_PAX: 'Er zijn maximaal {0} mensen toegestaan bij deze tour',
 	CARD_HOLDER_NAME_ERROR: 'Voeg de naam toe zoals geprint op de kaart',
@@ -642,7 +642,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_EXPIRED_CARD_ERROR: 'Deze kaart is verlopen, probeert u een andere',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Mobiele nummer',
+		displayname: 'Telefoonnummer',
 		prompt: 'Gelieve de landcode te vermelden',
 		COUNTRY_CODE_PLACEHOLDER: 'Voer land of landcode in',
 		SEARCH_COUNTRY_CODE: 'Landcode zoeken',
@@ -682,9 +682,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_NO_TICKETS_MESSAGE: 'Geen kaartje geselecteerd',
 	PMPCMN_CONFIRM_EMAIL: 'Bevestig e-mailadres',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
-	PMPCMN_PHONE_NO_ERROR: 'Voeg een geldig mobiel nummer toe',
+	PMPCMN_PHONE_NO_ERROR: 'Voer een geldig mobiel nummer in',
 	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
-	PMPCMN_FULL_NAME: 'Volledige naam',
+	PMPCMN_FULL_NAME: 'Naam',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
@@ -1026,7 +1026,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_SELECT: 'SELECTEER',
 	CMN_SOLD_OUT: 'UITVERKOCHT',
 	CMN_BOOK: 'RESERVEER',
-	CMN_DETAILS: { view: 'Bekijk Gegevens', hide: 'Verberg gegevens' },
+	CMN_DETAILS: { view: 'Details weergeven', hide: 'Verberg gegevens' },
 	CMN_COPY_LINK: 'Kopieer deze link',
 	CMN_PARTNERS: 'Onze partners',
 	CMN_CONTACT: {
@@ -1284,7 +1284,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Emailadres',
-		INPUT_ERROR: 'Voer een geldig emailadres in',
+		INPUT_ERROR: 'Voer een geldig e-mailadres in',
 		INVALID: 'Ongeldig emailadres',
 		FIELD_DESC: 'We sturen je een link per mail die je direct aanmeldt',
 		SEND_LINK: 'Verstuur Link',
@@ -2107,6 +2107,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		WITH: 'met',
 		PAY_WITH_CARD_TYPE: 'Betaal met credit- of debetkaart',
 		GOT_A_PROMO_CODE: 'Heb je een promocode?',
+		ENTER_PROMO_CODE: 'Kortingscode invoeren',
+		PROMO_CODE: 'Kortingscode',
 	},
 	RECOMMENDED_DURATION: 'Aanbevolen duur',
 	ADDRESS: 'Adres',

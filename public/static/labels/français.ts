@@ -651,13 +651,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		"L'adresse e-mail contient des caractères invalides",
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
-	CPUD_NAME_HELPER_TEXT:
-		"Veillez à entrer la même information que sur votre carte d'identité.",
+	CPUD_NAME_HELPER_TEXT: "identique à la carte d'identité",
 	USER_FIELDS_NAME_DESCRIPTION:
 		"Identique à celui qui figure sur la carte d'identité.",
 	USER_FIELDS_UNQIUE_NAME:
 		'Les noms des participant·e·s ne peuvent pas être identiques.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Ajoutez le nom complet.',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Veuillez saisir votre prénom et nom de famille.',
 	CPUD_ERROR_WEIGHT: 'Veuillez entrer le poids.',
 	CPUD_ERROR_MAX_PAX:
 		'Maximum {0} personnes sont autorisées pour cette visite.',
@@ -711,9 +711,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PMPCMN_NO_TICKETS_MESSAGE: 'Aucun billet sélectionné',
 	PMPCMN_CONFIRM_EMAIL: "Confirmer l'adresse e-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oups ! Les identifiants e-mail ne correspondent pas.`,
-	PMPCMN_PHONE_NO_ERROR: 'Ajouter un numéro de téléphone valide',
+	PMPCMN_PHONE_NO_ERROR: 'Veuillez saisir un numéro de téléphone valide.',
 	PMPCMN_NUMBER_ERROR: 'Ajouter un chiffre valide',
-	PMPCMN_FULL_NAME: 'Nom complet',
+	PMPCMN_FULL_NAME: 'Nom',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Les détails de votre carte sont sécurisés grâce à un cryptage SSL 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Nous vous enverrons vos billets ici.',
@@ -1323,7 +1323,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Adresse e-mail',
-		INPUT_ERROR: 'Veuillez entrer une adresse e-mail valide',
+		INPUT_ERROR: 'Veuillez saisir une adresse e-mail valide.',
 		INVALID: 'Adresse e-mail invalide',
 		FIELD_DESC:
 			'Nous vous enverrons un lien par e-mail qui vous permettra de vous connecter immédiatement',
@@ -2149,6 +2149,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		YAY: 'Génial !',
 		WITH: 'avec',
 		PAY_WITH_CARD_TYPE: 'Payer avec une carte de crédit ou de débit',
+		ENTER_PROMO_CODE: 'Saisir le code promo',
+		PROMO_CODE: 'Code promo',
 		GOT_A_PROMO_CODE: 'Vous avez un code promo ?',
 	},
 

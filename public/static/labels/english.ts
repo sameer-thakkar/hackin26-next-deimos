@@ -648,11 +648,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_ERROR_EMAIL: 'Add a valid email ID',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
-	CPUD_NAME_HELPER_TEXT: 'Same as on your ID',
+	CPUD_NAME_HELPER_TEXT: 'Same as your ID',
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please add the full name',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please enter both your first and last names',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
 	CPUD_ERROR_MAX_PAX: 'Maximum {0} people are allowed for this tour',
 	CARD_HOLDER_NAME_ERROR: 'Add name as printed on the card',
@@ -674,7 +674,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_CARD_ERROR_CVV: 'Invalid CVV',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Mobile number',
+		displayname: 'Phone number',
 		prompt: 'Please mention the country code',
 		COUNTRY_CODE_PLACEHOLDER: 'Type country name or country code',
 		SEARCH_COUNTRY_CODE: 'Search country code',
@@ -702,9 +702,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PMPCMN_NO_TICKETS_MESSAGE: 'No ticket selected',
 	PMPCMN_CONFIRM_EMAIL: 'Confirm email address',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! the email IDs don't match`,
-	PMPCMN_PHONE_NO_ERROR: 'Add a valid mobile number',
+	PMPCMN_PHONE_NO_ERROR: 'Please enter a valid mobile number',
 	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
-	PMPCMN_FULL_NAME: 'Full name',
+	PMPCMN_FULL_NAME: 'Name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Your card details are secured using 2048-bit SSL encryption.',
 	CPUD_EMAIL_HELPER_TEXT: "We'll send your tickets here",
@@ -2174,6 +2174,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 		GOT_A_PROMO_CODE: 'Got a promo code?',
+		ENTER_PROMO_CODE: 'Enter promo code',
+		PROMO_CODE: 'Promo code',
 	},
 	RECOMMENDED_DURATION: 'Recommended Duration',
 	ADDRESS: 'Address',

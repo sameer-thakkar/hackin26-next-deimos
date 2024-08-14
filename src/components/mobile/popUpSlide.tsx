@@ -1,4 +1,5 @@
-import React, { MutableRefObject, useRef, useState } from 'react';
+import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -188,6 +189,8 @@ type Props = {
 	scrollContainerId?: string;
 	allowTouchEvents?: boolean;
 	fullHeight?: boolean;
+	makeBackButtonAddressable?: boolean;
+	sheetName?: string;
 };
 
 const PopUpSlide = ({

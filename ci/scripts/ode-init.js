@@ -3,8 +3,8 @@ const path = require('path');
 
 function JS_REPLACEMENTS() {
 	let endpoint = 'test-headout.com';
-	if (process.env["NEXT_PUBLIC_ODE_DOMAIN"]) {
-		endpoint = process.env["NEXT_PUBLIC_ODE_DOMAIN"];
+	if (process.env['NEXT_PUBLIC_ODE_DOMAIN']) {
+		endpoint = process.env['NEXT_PUBLIC_ODE_DOMAIN'];
 	}
 	return {
 		'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.${endpoint}`,

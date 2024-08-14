@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
@@ -15,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import { ScalingSpinner } from 'Components/common/scalingSpinner';
 import { BookingStateContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 
+import { Chevron } from 'Assets/commonSvgs';
 import { CloseIconWithBackground } from 'Assets/svg/checkout/CloseIcon';
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 import { PromoDiscount } from 'Assets/svg/checkout/promoDiscount';
@@ -87,9 +88,59 @@ const AppliedCouponValue = styled.div`
 	color: ${colors.GREY_DS.G3};
 `;
 
-const ApplyButton = styled.button`
+const ApplyButton = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	color: ${colors.PURPS_DARK};
+`;
+
+const ApplyPromoCodeTrigger = styled.div<{
+	$hasPromoCodeTriggerOpened: boolean;
+}>`
+	display: flex;
+	align-items: center;
+
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.TEXT_BEACH};
+	padding: 8px;
+	margin-left: -0.5rem;
+	margin-bottom: 0.5rem;
+	width: max-content;
+	transition: all 0.3s ease-in-out;
+	svg {
+		margin-top: 2px;
+		margin-left: 0.25rem;
+		transition: all 0.3s ease-in-out;
+	}
+`;
+
+const PromoCodeWrapper = styled.div<{
+	$hasPromoCodeTriggerOpened: boolean;
+	$isApplied: boolean;
+}>`
+	padding: 0;
+	background-color: #ffffff;
+	display: flex;
+	flex-direction: column;
+
+	.input-wrapper {
+		transition: all 0.3s ease-in-out;
+		overflow: hidden;
+
+		${({ $isApplied, $hasPromoCodeTriggerOpened }) =>
+			$isApplied && $hasPromoCodeTriggerOpened
+				? `overflow: visible;`
+				: ''}
+
+		${({ $hasPromoCodeTriggerOpened }) =>
+			$hasPromoCodeTriggerOpened
+				? `
+			max-height: 76px;
+			margin-bottom: 1rem;
+			`
+				: `
+				max-height: 0;
+			`}
+	}
 `;
 
 const PromoCodeWithContext = ({
@@ -101,14 +152,24 @@ const PromoCodeWithContext = ({
 		booking,
 		promoCode,
 		isApplied,
+		hasShownPromoSuccessModal,
 		couponError,
 		isBreakupFetchingInProgress,
 		appliedPromoCode,
 		getSuccessMessage,
 		clearPromoCode,
+		setShowPromoSuccessModal,
 	} = usePromoCode({ isCombo, onPromoCodeApply, onPromoCodeInputChange });
+	const [hasPromocodeTriggerOpened, setHasPromocodeTriggerOpened] =
+		useState(false);
 	const [hasPromoValueChanged, setPromoValueChanged] = useState(false);
 	const [hasClearedPromoCode, setHasClearedPromoCode] = useState(false);
+	const inputRef = useRef<HTMLInputElement>(null);
+	const inputWrapperRef = useRef<HTMLDivElement>(null);
+
+	const togglePromoCodeTrigger = () => {
+		setHasPromocodeTriggerOpened(!hasPromocodeTriggerOpened);
+	};
 
 	const onApply = () => {
 		if (!isBreakupFetchingInProgress) {
@@ -133,7 +194,27 @@ const PromoCodeWithContext = ({
 		});
 		setHasClearedPromoCode(true);
 		clearPromoCode();
+		setShowPromoSuccessModal(false);
+		setTimeout(() => {
+			const promoInput = document.getElementById('promo-code-input');
+			promoInput?.focus?.();
+		}, 500);
 	};
+
+	useEffect(() => {
+		if (isApplied) {
+			setHasPromocodeTriggerOpened(true);
+		}
+	}, [isApplied]);
+
+	useEffect(() => {
+		setTimeout(() => {
+			if (inputWrapperRef.current) {
+				inputWrapperRef.current.style.visibility =
+					hasPromocodeTriggerOpened ? 'visible' : 'hidden';
+			}
+		}, 100);
+	}, [hasPromocodeTriggerOpened]);
 
 	const getFieldIcon = () => {
 		if (
@@ -141,7 +222,11 @@ const PromoCodeWithContext = ({
 			!hasPromoValueChanged &&
 			!isBreakupFetchingInProgress
 		) {
-			return <ErrorIcon />;
+			return (
+				<div onClick={onClear}>
+					<CloseIconWithBackground />
+				</div>
+			);
 		}
 
 		if (promoCode) {
@@ -177,62 +262,79 @@ const PromoCodeWithContext = ({
 
 	return (
 		<>
-			<FormFieldsLayout>
-				<HeadingRegular data-qa-marker='promo-code-header'>
-					{strings.MWEB_CHECKOUT_PAGE.GOT_A_PROMO_CODE}
-				</HeadingRegular>
-				<Conditional if={!isApplied}>
-					<FloatingTextField
-						title={strings.CPPC_ENTER_PROMO}
-						icon={getFieldIcon()}
-						error={getErrorEl()}
-						value={promoCode}
-						qaMarkers={{
-							title: 'promo-code',
-							error: 'promo-code-error',
-						}}
-					>
-						<Input
+			<PromoCodeWrapper
+				$hasPromoCodeTriggerOpened={hasPromocodeTriggerOpened}
+				$isApplied={isApplied}
+			>
+				<ApplyPromoCodeTrigger
+					$hasPromoCodeTriggerOpened={hasPromocodeTriggerOpened}
+					onClick={togglePromoCodeTrigger}
+					data-qa-marker='promo-code-header'
+				>
+					{strings.MWEB_CHECKOUT_PAGE.ENTER_PROMO_CODE}
+					<Chevron
+						height='14px'
+						width='14px'
+						strokeColor={colors.TEXT_BEACH}
+						orientation={hasPromocodeTriggerOpened ? 'up' : 'down'}
+					/>
+				</ApplyPromoCodeTrigger>
+
+				<div ref={inputWrapperRef} className='input-wrapper'>
+					<Conditional if={!isApplied}>
+						<FloatingTextField
+							title={strings.MWEB_CHECKOUT_PAGE.PROMO_CODE}
+							icon={getFieldIcon()}
+							error={getErrorEl()}
 							value={promoCode}
-							handleChange={onChange}
-							maxLength='15'
-							handleReturnFun={onApply}
-							id='promo-code-input'
-							unStyled
-							required
-							data-qa-marker='promo-code-input'
-						/>
-					</FloatingTextField>
-				</Conditional>
-				<Conditional if={isApplied}>
-					<AppliedContainer>
-						<PromoDiscount />
-						<AppliedCoupon>
-							<AppliedDetails>
-								<AppliedHeading>
-									{getSuccessMessage()}
-								</AppliedHeading>
-								<AppliedCouponText>
-									{strings.formatString(
-										strings.MWEB_CHECKOUT_PAGE
-											.COUPON_APPLIED_SUCCESS,
-										<AppliedCouponValue>
-											{`“${appliedPromoCode}”`}
-										</AppliedCouponValue>,
-									)}
-								</AppliedCouponText>
-							</AppliedDetails>
-							<button onClick={onClear}>
-								<CloseIconWithBackground />
-							</button>
-						</AppliedCoupon>
-					</AppliedContainer>
-				</Conditional>
-			</FormFieldsLayout>
-			<Conditional if={isApplied}>
+							qaMarkers={{
+								title: 'promo-code',
+								error: 'promo-code-error',
+							}}
+						>
+							<Input
+								value={promoCode}
+								handleChange={onChange}
+								maxLength='15'
+								handleReturnFun={onApply}
+								id='promo-code-input'
+								unStyled
+								required
+								data-qa-marker='promo-code-input'
+							/>
+						</FloatingTextField>
+					</Conditional>
+					<Conditional if={isApplied}>
+						<AppliedContainer>
+							<PromoDiscount />
+							<AppliedCoupon>
+								<AppliedDetails>
+									<AppliedHeading>
+										{getSuccessMessage()}
+									</AppliedHeading>
+									<AppliedCouponText>
+										{strings.formatString(
+											strings.MWEB_CHECKOUT_PAGE
+												.COUPON_APPLIED_SUCCESS,
+											<AppliedCouponValue>
+												{`“${appliedPromoCode}”`}
+											</AppliedCouponValue>,
+										)}
+									</AppliedCouponText>
+								</AppliedDetails>
+								<div onClick={onClear}>
+									<CloseIconWithBackground />
+								</div>
+							</AppliedCoupon>
+						</AppliedContainer>
+					</Conditional>
+				</div>
+			</PromoCodeWrapper>
+			<Conditional if={isApplied && !hasShownPromoSuccessModal}>
 				<PromoSuccessModal
 					savedString={getSuccessMessage()}
 					appliedPromoCode={appliedPromoCode}
+					id={booking?.id}
 				/>
 			</Conditional>
 		</>

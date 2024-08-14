@@ -260,6 +260,12 @@ export const applyPromoCode = ({ id }: any) => ({
 	type: ActionTypes.APPLY_PROMO_CODE,
 });
 
+export const setHasShownPromoSuccessModal = ({ id, hasShown }: any) => ({
+	id: String(id),
+	type: ActionTypes.SET_HAS_SHOWN_PROMO_SUCCESS_MODAL,
+	hasShown,
+});
+
 export const setAutoAppliedCoupon = ({ id, couponCode }: any) => ({
 	id: String(id),
 	couponCode,

@@ -662,12 +662,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'El correo electrónico contiene caracteres no válidos',
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
-	CPUD_NAME_HELPER_TEXT:
-		'Introduce el nombre tal y como aparece en tu identificación',
+	CPUD_NAME_HELPER_TEXT: 'tal como figura en el DNI',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
 	USER_FIELDS_UNQIUE_NAME:
 		'Los nombres de los participantes no pueden ser idénticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Por favor introduce el nombre completo',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Introduce tu nombre y apellidos',
 	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:
 		'Solo se permite hasta un máximo de {0} personas en este tour',
@@ -679,7 +678,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Teléfono',
+		displayname: 'Número de teléfono',
 		prompt: 'Por favor introduce el código de tu país',
 		COUNTRY_CODE_PLACEHOLDER: 'Introduce el nombre o el código de país',
 		SEARCH_COUNTRY_CODE: `Buscar código de país`,
@@ -723,9 +722,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_CONFIRM_EMAIL: 'Confirmar correo electrónico',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'¡Lo sentimos! la dirección de correo electrónico no coincide',
-	PMPCMN_PHONE_NO_ERROR: 'Por favor introduce un número de teléfono válido',
+	PMPCMN_PHONE_NO_ERROR: 'Introduce un número de teléfono válido',
 	PMPCMN_NUMBER_ERROR: 'Introduce un valor numérico válido',
-	PMPCMN_FULL_NAME: 'Nombre completo',
+	PMPCMN_FULL_NAME: 'Nombre',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos tus entradas a este correo',
@@ -1073,7 +1072,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CMN_SELECT: 'SELECCIONAR',
 	CMN_SOLD_OUT: 'AGOTADO',
 	CMN_BOOK: 'RESERVAR AHORA',
-	CMN_DETAILS: { view: 'Ver Detalles', hide: 'Ocultar Detalles' },
+	CMN_DETAILS: { view: 'Ver detalles', hide: 'Ocultar Detalles' },
 	CMN_COPY_LINK: 'Copia este enlace',
 	CMN_PARTNERS: 'Socios',
 	CMN_CONTACT: {
@@ -1342,7 +1341,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Correo electrónico',
-		INPUT_ERROR: 'Por favor, introduce un correo electrónico válido',
+		INPUT_ERROR: 'Introduce un correo electrónico válido',
 		INVALID: 'Correo electrónico inválido',
 		FIELD_DESC:
 			'Te enviaremos un enlace a tu correo electrónico para que te conectes al instante',
@@ -2163,6 +2162,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		WITH: 'con',
 		PAY_WITH_CARD_TYPE: 'Paga con tarjeta de crédito o débito',
 		GOT_A_PROMO_CODE: '¿Tienes un código de descuento?',
+		ENTER_PROMO_CODE: 'Introduce el código promocional',
+		PROMO_CODE: 'Código promocional',
 	},
 
 	RECOMMENDED_DURATION: 'Duración recomendada',

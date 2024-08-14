@@ -555,11 +555,11 @@ export const PL = {
 	CPUD_ERROR_NAME: 'Wprowadź pełne imię i nazwisko',
 	CPUD_ERROR_EMAIL: 'Wprowadź ważny adres e-mail',
 	CPUD_DROPDOWN_HELP: 'Szukaj lub wybierz swoją opcję',
-	CPUD_NAME_HELPER_TEXT: 'Takie same jak w Twoim dowodzie osobistym',
+	CPUD_NAME_HELPER_TEXT: 'takie jak w dowodzie',
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Wprowadź pełne imię i nazwisko',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Wprowadź zarówno imiona, jak i nazwiska',
 	CPUD_ERROR_WEIGHT: 'Wprowadź prawidłową wagę',
 	CPUD_ERROR_MAX_PAX: 'Na tę wycieczkę może udać się maksymalnie {0} ludzi',
 	CARD_HOLDER_NAME_ERROR: 'Wprowadź imię i nazwisko z karty',
@@ -579,7 +579,7 @@ export const PL = {
 	CPUD_CARD_ERROR_YEAR: 'Nieprawidłowy rok',
 	CPUD_CARD_ERROR_CVV: 'Nieprawidłowy kod CCV',
 	PHONE_INPUT_FIELD: {
-		displayname: 'Numer telefonu komórkowego',
+		displayname: 'Numer telefonu',
 		prompt: 'Podaj kod kraju',
 	},
 	CPCF_FIRST_NAME: {
@@ -608,8 +608,8 @@ export const PL = {
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nie wybrano żadnego biletu',
 	PMPCMN_CONFIRM_EMAIL: 'Potwierdź adres e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: 'Ups! Adresy e-mail się różnią',
-	PMPCMN_PHONE_NO_ERROR: 'Wprowadź prawidłowy numer telefonu komórkowego',
-	PMPCMN_FULL_NAME: 'Pełne imię i nazwisko',
+	PMPCMN_PHONE_NO_ERROR: 'Wprowadź poprawny numer telefonu komórkowego',
+	PMPCMN_FULL_NAME: 'Imię i nazwisko',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Dane karty są zabezpieczane przy użyciu 2048-bitowego protokołu SSL.',
 	CPUD_EMAIL_HELPER_TEXT: 'Tu wyślemy Twoje bilety',
@@ -901,7 +901,7 @@ export const PL = {
 	CMN_SOLD_OUT: 'WYPRZEDANE',
 	CMN_BOOK: 'ZAMÓW',
 	CMN_DETAILS: {
-		view: 'ZOBACZ SZCZEGÓŁY',
+		view: 'Wyświetl szczegóły',
 		hide: 'UKRYJ SZCZEGÓŁY',
 	},
 	CMN_COPY_LINK: 'Skopiuj ten link',
@@ -1995,6 +1995,8 @@ export const PL = {
 		WITH: 'dzięki',
 		PAY_WITH_CARD_TYPE: 'Zapłać kartą kredytową lub debetową',
 		GOT_A_PROMO_CODE: 'Masz kod promocyjny??',
+		ENTER_PROMO_CODE: 'Wprowadź kod promocyjny',
+		PROMO_CODE: 'Kod promocyjny',
 	},
 
 	BROADWAY_FEE: 'Price includes a {0} service fee',

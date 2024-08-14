@@ -647,10 +647,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Die E-Mail-Adresse enthält ungültige Zeichen',
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
-	CPUD_NAME_HELPER_TEXT: 'Wie auf Ihrem Ausweis angegeben',
+	CPUD_NAME_HELPER_TEXT: 'wie auf dem Ausweis angegeben',
 	USER_FIELDS_NAME_DESCRIPTION: 'Wie auf dem Ausweis angegeben',
 	USER_FIELDS_UNQIUE_NAME: 'Gästenamen können nicht identisch sein',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte einen vollständigen Namen eingeben',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte Vor- und Nachnamen angeben',
 	CPUD_ERROR_WEIGHT: 'Bitte ein gültiges Gewicht eingeben',
 	CPUD_ERROR_MAX_PAX: 'Maximal {0} Personen können an dieser Tour teilnehmen',
 	CARD_HOLDER_NAME_ERROR: 'Den Namen wie auf der Karte eingeben',
@@ -660,7 +660,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'Karte abgelaufen. Bitte gültige Kartendaten eingeben',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Handynummer',
+		displayname: 'Telefonnummer',
 		prompt: 'Bitte mit Landesvorwahl angeben',
 		COUNTRY_CODE_PLACEHOLDER: 'Land oder Landesvorwahl eingeben',
 		SEARCH_COUNTRY_CODE: 'Landesvorwahl suchen',
@@ -703,9 +703,9 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
-	PMPCMN_PHONE_NO_ERROR: 'Geben Sie eine gültige Handynummer an',
+	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Handynummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
-	PMPCMN_FULL_NAME: 'Vollständiger Name',
+	PMPCMN_FULL_NAME: 'Name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Ihre Kartendaten werden mit 2048-bit SSL-Verschlüsselung gesichert.',
 	CPUD_EMAIL_HELPER_TEXT: 'Ihre Tickets werden an diese Adresse geschickt',
@@ -1310,7 +1310,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-Mail-Adresse',
-		INPUT_ERROR: 'Geben Sie bitte eine gültige E-Mail-Adresse ein',
+		INPUT_ERROR: 'Bitte eine gültige E-Mail-Adresse angeben',
 		INVALID: 'Ungültige E-Mail-Adresse',
 		FIELD_DESC:
 			'Wir senden Ihnen einen Link per E-Mail, mit dem Sie sich sofort anmelden können.',
@@ -2126,6 +2126,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		WITH: 'mit',
 		PAY_WITH_CARD_TYPE: 'Mit Kredit- oder Debitkarte zahlen',
 		GOT_A_PROMO_CODE: 'Haben Sie einen Promo-Code?',
+		ENTER_PROMO_CODE: 'Promo-Code eingeben',
+		PROMO_CODE: 'Promo-Code',
 	},
 	RECOMMENDED_DURATION: 'Empfohlene Dauer',
 	ADDRESS: 'Adresse',

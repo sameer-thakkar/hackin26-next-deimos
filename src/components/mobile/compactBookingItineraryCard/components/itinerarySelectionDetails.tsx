@@ -171,7 +171,11 @@ export const ItinerarySelectionDetails = ({
 													ticketDescription.length - 1
 											}
 										>
-											<TextWithSeat>{` ${CHECKOUT_DATE_TIME_DELIMITER}`}</TextWithSeat>
+											<TextWithSeat>
+												<span className='delimiter'>
+													{` ${CHECKOUT_DATE_TIME_DELIMITER}`}
+												</span>
+											</TextWithSeat>
 										</Conditional>
 									</SeatContainer>
 								),

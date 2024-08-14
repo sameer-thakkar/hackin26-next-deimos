@@ -34,9 +34,19 @@ export const TextSmall = styled(Text)`
 `;
 
 export const TextWithSeat = styled.span<{ $seatNumber?: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-	color: ${({ $seatNumber }) =>
-		$seatNumber ? colors.GREY_DS.G4 : colors.GREY_DS.G2};
+	${({ $seatNumber }) =>
+		$seatNumber
+			? `
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+		`
+			: `
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+		color: ${colors.GREY_DS.G2};
+		`};
+
+	.delimiter {
+		color: ${colors.GREY.C4};
+	}
 `;
 
 export const RowLayout = styled.div`

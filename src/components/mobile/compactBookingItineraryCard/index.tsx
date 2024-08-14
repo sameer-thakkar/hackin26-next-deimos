@@ -1,4 +1,5 @@
-import { ReactElement, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -10,6 +11,7 @@ import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItinera
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 import { Navbar } from 'Components/mobile/bookingItineraryCard/components/navbar';
 
+import { useBackButtonSwipeSheet } from 'Hooks/useBackButtonAddressableSwipesheet';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
@@ -146,9 +148,7 @@ const BookingItineraryCard = ({
 	const { getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext({ seatNumbers });
 	const { priceAsString } = useBreakupContext();
-	const [isCardOutOfView, setCardOutOfView] = useState(false);
-	const [isOpen, setIsOpen] = useState(false);
-
+	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const hasScrolled = useHasScrolled(wrapperRef.current as HTMLElement);
 	const rootMargin = `-${NAVBAR_HEIGHT + 16}px 0px 0px`;
@@ -162,12 +162,6 @@ const BookingItineraryCard = ({
 	const { imageUrl, name } = getBookingCardInfo();
 	const Wrapper = imageUrl ? ImageCover : BackgroundCover;
 	const paymentButton = renderPaymentButton();
-
-	useDidUpdateEffect(() => {
-		if (!isCardOutOfView && !isOutOfView) {
-			setCardOutOfView(true);
-		}
-	}, [isCardOutOfView, isOutOfView]);
 
 	const closeSwipeSheet = (position: string) => {
 		trackEvent({
@@ -225,12 +219,10 @@ const BookingItineraryCard = ({
 						/>
 					</Conditional>
 					<ButtonContainer className='checkout-confirm-container'>
-						<Conditional if={isCardOutOfView}>
-							<PriceDetailWithTransition
-								onClick={openSwipeSheet}
-								priceAsString={priceAsString}
-							/>
-						</Conditional>
+						<PriceDetailWithTransition
+							onClick={openSwipeSheet}
+							priceAsString={priceAsString}
+						/>
 						{paymentButton}
 					</ButtonContainer>
 				</FixedContainer>

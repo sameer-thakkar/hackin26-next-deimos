@@ -251,6 +251,7 @@ export const bookings = (
 				if (!booking?.comboSelections) {
 					booking = {
 						...booking,
+						promoObject: {},
 						comboSelections: {},
 					};
 				}
@@ -276,6 +277,7 @@ export const bookings = (
 			if (booking) {
 				booking = {
 					...booking,
+					promoObject: {},
 					comboSelections: {
 						...booking['comboSelections'],
 						[tourId]: {
@@ -650,6 +652,8 @@ export const bookings = (
 					promoCode,
 					appliedPromoCode: promoCode,
 					couponType: booking.promoObject?.couponType,
+					hasShownPromoSuccessModal:
+						booking?.promoObject?.hasShownPromoSuccessModal,
 				};
 				booking = {
 					...booking,
@@ -685,6 +689,8 @@ export const bookings = (
 					isApplied: usingCoupon,
 					shallApplyPromoCode: false,
 					couponType: appliedCoupon?.discountType,
+					hasShownPromoSuccessModal:
+						booking?.promoObject?.hasShownPromoSuccessModal,
 				};
 				const breakupObject = breakup;
 				const finalBreakupObject = {
@@ -746,6 +752,28 @@ export const bookings = (
 				[id]: booking,
 			};
 		}
+
+		case ActionTypes.SET_HAS_SHOWN_PROMO_SUCCESS_MODAL: {
+			const { id, hasShown } = action;
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+
+					promoObject: {
+						...booking['promoObject'],
+						hasShownPromoSuccessModal: hasShown,
+					},
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.SET_BOOKING_STAGE: {
 			const { id, stage } = action;
 			let booking = state?.[id];

@@ -37,6 +37,7 @@ import {
 	getPhoneNumberFromUserFields,
 	getPriceProfile,
 	getTourSelectionState,
+	getTourUserFields,
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
 } from 'Utils/bookingUtils';
@@ -1126,8 +1127,8 @@ class CustomFields extends React.Component<any, any> {
 		);
 	};
 
-	getPrimaryCustomerFieldsForm = (showTitle: boolean) => {
-		const { booking, isCheckoutScreenExperiment } = this.props;
+	getPrimaryCustomerFieldsForm = (hasRemainingUserFields: boolean) => {
+		const { booking, isCheckoutScreenExperiment, children } = this.props;
 		let userFields;
 
 		if (this.isCombo) {
@@ -1138,30 +1139,37 @@ class CustomFields extends React.Component<any, any> {
 		const primaryCustomerFormData = userFields?.[0].map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
+		const hasSingleUserFields = !hasRemainingUserFields;
 
 		if (isCheckoutScreenExperiment) {
 			return (
-				<FormFieldsLayout key='primary-user-field'>
-					<Conditional if={showTitle}>
+				<FormFieldsLayout
+					key='primary-user-field'
+					className={hasSingleUserFields ? 'with-promo-code' : ''}
+				>
+					<Conditional if={hasRemainingUserFields}>
 						<HeadingSmall>
 							{strings.CPUD_ENTER_DETAILS}
 						</HeadingSmall>
 					</Conditional>
 					<HeadingRegular data-qa-markers='guest-details-header'>
-						{showTitle
+						{hasRemainingUserFields
 							? strings.LEAD_GUEST
 							: strings.LEAD_GUEST_DETAILS}
 					</HeadingRegular>
 					<UserFieldsLayout>
 						{primaryCustomerFormData}
 					</UserFieldsLayout>
+					<Conditional if={hasSingleUserFields}>
+						{children}
+					</Conditional>
 				</FormFieldsLayout>
 			);
 		}
 
 		return (
 			<CustomFieldsWrapper>
-				<Conditional if={showTitle}>
+				<Conditional if={hasRemainingUserFields}>
 					<GuestTitle $addBuffer>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
 				<ContainerItem tailwind='w-full mt-1.5'>
@@ -1183,12 +1191,64 @@ class CustomFields extends React.Component<any, any> {
 			onSetTourUserDetails,
 			pricing,
 			isCheckoutScreenExperiment,
+			children,
 		} = this.props;
 
 		if (this.isCombo) {
 			// Opting for a function call instead of JSX to prevent the creation of a react object during rendering when null is returned.
-			const comboTourUserFields = pricing?.tourIds.map((tourId: any) =>
-				CustomTourFields({
+
+			const findLastRelevantTourId = (
+				pricing: any,
+				booking: any,
+			): string | null => {
+				if (!pricing?.tourIds || !Array.isArray(pricing.tourIds)) {
+					return null;
+				}
+
+				const tourIds = pricing.tourIds;
+				let lastRelevantTourId: string | null = null;
+
+				for (let i = tourIds.length - 1; i >= 0; i--) {
+					const tourId = tourIds[i];
+
+					const result = getTourUserFields(booking, tourId);
+					if (result) {
+						const hasPrimiaryGuestFields =
+							Array.isArray(result) &&
+							result?.[0].some?.(
+								(item: any) => item.name === FIELD_NAME.CUSTOM,
+							);
+						const hasSecondaryGuestFields =
+							result?.length > 1 || result?.[1]?.length > 0;
+						if (hasPrimiaryGuestFields) {
+							return tourId;
+						}
+						if (hasSecondaryGuestFields) {
+							return tourId;
+						}
+
+						if (lastRelevantTourId === null) {
+							lastRelevantTourId = tourId;
+						}
+					}
+
+					if (i === 0) {
+						if (lastRelevantTourId !== null) {
+							return lastRelevantTourId;
+						}
+						return tourIds[tourIds.length - 1];
+					}
+				}
+
+				return null;
+			};
+			const tourIdToShowPromocodeIn = findLastRelevantTourId(
+				pricing,
+				booking,
+			);
+
+			const comboTourUserFields = pricing?.tourIds.map((tourId: any) => {
+				return CustomTourFields({
 					tourId,
 					forceValidate,
 					booking,
@@ -1196,8 +1256,10 @@ class CustomFields extends React.Component<any, any> {
 					setUserDetails: onSetTourUserDetails,
 					isMobile: true,
 					isCheckoutScreenExperiment,
-				}),
-			);
+					children:
+						tourId === tourIdToShowPromocodeIn ? children : null,
+				});
+			});
 
 			const hasComboTourUserFields = comboTourUserFields?.some(
 				(field: any) => !!field,
@@ -1224,6 +1286,11 @@ class CustomFields extends React.Component<any, any> {
 				isCheckoutScreenExperiment ? (
 					<FormFieldsLayout
 						key={`secondary-user-field-${customerIndex + 1}`}
+						className={
+							customerIndex === userFields.length - 2
+								? 'with-promo-code'
+								: ''
+						}
 					>
 						<HeadingRegular>
 							{guestList[customerIndex + 1] ||
@@ -1241,6 +1308,11 @@ class CustomFields extends React.Component<any, any> {
 								),
 							)}
 						</UserFieldsLayout>
+						<Conditional
+							if={customerIndex === userFields.length - 2}
+						>
+							{children}
+						</Conditional>
 					</FormFieldsLayout>
 				) : (
 					<Container

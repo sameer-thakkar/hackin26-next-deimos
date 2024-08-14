@@ -18,7 +18,8 @@ export const PaxInfoSection = ({ markdown }: any) => {
 	const infoBoxRef = useRef<HTMLDivElement | null>(null);
 
 	const isSingleItem = parseMarkdownToList(markdown)?.length <= 1;
-	const { selectedTourId } = useSelector(state => getBooking(state, tgid));
+	const { selectedTourId } =
+		useSelector(state => getBooking(state, tgid)) ?? {};
 
 	return (
 		<InfoBox

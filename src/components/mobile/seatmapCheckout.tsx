@@ -511,15 +511,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 						isCheckoutScreenExperiment={
 							checkoutScreenRedesignExperiment
 						}
-					/>
-
-					<Conditional if={checkoutScreenRedesignExperiment}>
-						<PromoCode
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-							isCombo={(this as any).isCombo}
-						/>
-					</Conditional>
+					>
+						<Conditional if={checkoutScreenRedesignExperiment}>
+							<PromoCode
+								onPromoCodeApply={this.handlePromoCodeApply}
+								onPromoCodeInputChange={onPromoCodeInputChange}
+								isCombo={(this as any).isCombo}
+							/>
+						</Conditional>
+					</BookingUserDetails>
 
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection(true)}

@@ -42,6 +42,10 @@ export const FormFieldsLayout = styled(ColumnLayout)`
 	border-bottom: 6px solid ${colors.GREY.G8};
 	background-color: ${colors.WHITE};
 	gap: 12px;
+
+	&.with-promo-code {
+		padding-bottom: 0.25rem;
+	}
 `;
 
 export const UserFieldsLayout = styled(ColumnLayout)`

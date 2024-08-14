@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Lottie from 'react-lottie';
+import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -8,6 +9,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import CouponLottie from 'Assets/lottie/coupon.json';
 
 import { useDelay } from 'Hooks/useDelay';
+
+import { setHasShownPromoSuccessModal } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -31,7 +34,10 @@ const LottieContainer = styled.div`
 	padding-top: 0.75rem;
 `;
 
-const CloseButton = styled.button`
+const CloseButton = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	color: ${colors.GREEN_3};
 	border-top: 1px solid ${colors.GREY.E2};
@@ -61,19 +67,25 @@ const SavingsContainer = styled.div`
 type PromoSuccessModalPropsType = {
 	savedString: string;
 	appliedPromoCode: string;
+	id: number;
 };
 
 const SlideUpPromoSuccessModal = ({
 	savedString,
 	appliedPromoCode,
 	isApplied,
+	id,
 }: PromoSuccessModalPropsType & { isApplied: boolean }) => {
 	const [isVisible, setIsVisible] = useState(isApplied);
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const dispatch = useDispatch();
 
 	const onClose = () => {
 		if (timeoutRef.current) {
 			clearTimeout(timeoutRef.current);
+			setTimeout(() => {
+				dispatch(setHasShownPromoSuccessModal({ hasShown: true, id }));
+			}, 600);
 		}
 
 		setIsVisible(false);
@@ -116,7 +128,7 @@ const SlideUpPromoSuccessModal = ({
 					/>
 					<SavingsContainer>
 						<div>{savedString}</div>
-						<div>{`${strings.MWEB_CHECKOUT_PAGE.WITH} ${appliedPromoCode}`}</div>
+						<div>{`${strings.MWEB_CHECKOUT_PAGE.WITH} "${appliedPromoCode}"`}</div>
 					</SavingsContainer>
 				</LottieContainer>
 				<CloseButton onClick={onClose}>

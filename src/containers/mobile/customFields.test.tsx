@@ -59,13 +59,13 @@ describe('desktop >> customFields', () => {
 
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 
-		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
+		expect(screen.getByText('Name')).toBeInTheDocument();
+		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
 		expect(container.querySelector('#full-name')).toHaveValue(
 			'Manas Kumar',
 		);
 
-		expect(screen.getByText('Mobile number')).toBeInTheDocument();
+		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
@@ -170,10 +170,10 @@ describe('desktop >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('Same as on your ID')).toBeInTheDocument();
+		expect(screen.getByText('Name')).toBeInTheDocument();
+		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
 
-		expect(screen.getByText('Mobile number')).toBeInTheDocument();
+		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'We may reach out for booking updates here over SMS/Whatsapp',
@@ -296,7 +296,7 @@ describe('desktop >> customFields', () => {
 			'Manas Kumar',
 		);
 		expect(
-			screen.getByText('Add a valid mobile number'),
+			screen.getByText('Please enter a valid mobile number'),
 		).toBeInTheDocument();
 		expect(screen.queryAllByText('Add a valid email ID')).not.toBeNull();
 		expect(screen.getByText('This field is required')).toBeInTheDocument();

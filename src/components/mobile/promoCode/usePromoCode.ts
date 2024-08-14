@@ -16,6 +16,7 @@ import { formatPrice } from 'Utils/gen';
 import { read } from 'Utils/localStorageUtils';
 import {
 	getAppliedPromoCode,
+	getHasShownPromoSuccessModal,
 	getIsApplied,
 	getPromoCode,
 } from 'Utils/promoUtils';
@@ -24,6 +25,7 @@ import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
+import { setHasShownPromoSuccessModal } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -45,6 +47,7 @@ export const usePromoCode = ({
 
 	const promoCode = getPromoCode(booking);
 	const isApplied = getIsApplied(booking);
+	const hasShownPromoSuccessModal = getHasShownPromoSuccessModal(booking);
 	const breakup = getBreakupObject(booking);
 	const couponError = getCouponError(breakup);
 	const isBreakupFetchingInProgress = booking?.fetchingBreakup;
@@ -116,6 +119,14 @@ export const usePromoCode = ({
 		}
 	};
 
+	const setShowPromoSuccessModal = (hasShown: boolean) => {
+		setTimeout(() => {
+			dispatch(
+				setHasShownPromoSuccessModal({ id: booking?.id, hasShown }),
+			);
+		}, 6000);
+	};
+
 	usePromoContext({
 		isCombo,
 		shouldShowErrorToast:
@@ -135,10 +146,12 @@ export const usePromoCode = ({
 		booking,
 		promoCode,
 		isApplied,
+		hasShownPromoSuccessModal,
 		couponError,
 		isBreakupFetchingInProgress,
 		appliedPromoCode,
 		clearPromoCode,
 		getSuccessMessage,
+		setShowPromoSuccessModal,
 	};
 };

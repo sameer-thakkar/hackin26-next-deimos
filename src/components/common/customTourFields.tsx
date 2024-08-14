@@ -87,6 +87,7 @@ const CustomTourFields = ({
 	forceValidate,
 	isMobile = false,
 	isCheckoutScreenExperiment = false,
+	children,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 
@@ -319,7 +320,7 @@ const CustomTourFields = ({
 		);
 	};
 
-	const getPrimaryGuestFields = () => {
+	const getPrimaryGuestFields = (hasRemainingUserFields: boolean) => {
 		const requiresMultipleGuestDetails = userFields.length > 1;
 		const primaryGuestFields = userFields?.[0]?.map(
 			(field: any, index: any) => getField(field, index, 0),
@@ -334,11 +335,20 @@ const CustomTourFields = ({
 
 		if (isCheckoutScreenExperiment) {
 			return (
-				<FormFieldsLayout>
+				<FormFieldsLayout
+					className={
+						children && !hasRemainingUserFields
+							? 'with-promo-code'
+							: ''
+					}
+				>
 					<Conditional if={requiresMultipleGuestDetails}>
 						<HeadingRegular>{strings.PRIMARY_GUEST}</HeadingRegular>
 					</Conditional>
 					<UserFieldsLayout>{primaryGuestFields}</UserFieldsLayout>
+					<Conditional if={!hasRemainingUserFields}>
+						{children}
+					</Conditional>
 				</FormFieldsLayout>
 			);
 		}
@@ -379,7 +389,14 @@ const CustomTourFields = ({
 						if={!!guestList[guestIndex + 1]}
 						key={guestList[guestIndex + 1]}
 					>
-						<FormFieldsLayout key={guestList[guestIndex + 1]}>
+						<FormFieldsLayout
+							key={guestList[guestIndex + 1]}
+							className={
+								guestIndex === userFields.length - 2
+									? 'with-promo-code'
+									: ''
+							}
+						>
 							<HeadingRegular>
 								{guestList[guestIndex + 1]}
 							</HeadingRegular>
@@ -388,6 +405,11 @@ const CustomTourFields = ({
 									getField(field, index, guestIndex + 1),
 								)}
 							</UserFieldsLayout>
+							<Conditional
+								if={guestIndex === userFields.length - 2}
+							>
+								{children}
+							</Conditional>
 						</FormFieldsLayout>
 					</Conditional>
 				) : (
@@ -409,8 +431,10 @@ const CustomTourFields = ({
 		));
 	};
 
-	const primaryGuestFields = getPrimaryGuestFields();
 	const remainingGuestFields = getRemainingGuestFields();
+	const primaryGuestFields = getPrimaryGuestFields(
+		!!remainingGuestFields?.length,
+	);
 
 	if (!primaryGuestFields && !remainingGuestFields) {
 		return null;

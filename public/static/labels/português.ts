@@ -638,10 +638,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'O endereço de e-mail contém caracteres inválidos',
 	CPUD_DROPDOWN_HELP: 'Procure ou selecione sua opção',
-	CPUD_NAME_HELPER_TEXT: 'Como em seu documento de identidade',
+	CPUD_NAME_HELPER_TEXT: 'como no documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como no documento de identidade',
 	USER_FIELDS_UNQIUE_NAME: 'Os nomes dos visitantes não podem ser idênticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira o nome completo',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira seu nome e sobrenome completo',
 	CPUD_ERROR_WEIGHT: 'Insira um peso válido',
 	CPUD_ERROR_MAX_PAX: 'Máximo de {0} pessoas permitidas nesta experiência',
 	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
@@ -651,7 +651,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'Este cartão está expirado, por favor, tente outro',
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Número do celular',
+		displayname: 'Número de telefone',
 		prompt: 'Insira o código do país',
 		COUNTRY_CODE_PLACEHOLDER: 'Digite o nome ou o código do país',
 		SEARCH_COUNTRY_CODE: `Buscar código do país`,
@@ -693,9 +693,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
 	PMPCMN_CONFIRM_EMAIL: 'Confirmar endereço de e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! E-mails inseridos não correspondem`,
-	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone celular válido',
+	PMPCMN_PHONE_NO_ERROR: 'Insira um número de celular válido',
 	PMPCMN_NUMBER_ERROR: 'Insira um número válido',
-	PMPCMN_FULL_NAME: 'Nome Completo',
+	PMPCMN_FULL_NAME: 'Nome completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Os detalhes do seu cartão estão protegidos com criptografia SSL de 2048 bits.',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Só para garantir que está correto',
@@ -1300,7 +1300,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Endereço de e-mail',
-		INPUT_ERROR: 'Por favor, insira um endereço de e-mail válido',
+		INPUT_ERROR: 'Insira um endereço de e-mail válido',
 		INVALID: 'Endereço de e-mail inválido',
 		FIELD_DESC:
 			'Enviaremos um link ao seu e-mail para inscrevê-lo(a) imediatamente',
@@ -2128,6 +2128,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		WITH: 'com',
 		PAY_WITH_CARD_TYPE: 'Pagar com cartão de crédito ou débito',
 		GOT_A_PROMO_CODE: 'Tem um código promocional?',
+		ENTER_PROMO_CODE: 'Inserir código promocional',
+		PROMO_CODE: 'Código promocional',
 	},
 	RECOMMENDED_DURATION: 'Duração recomendada',
 	ADDRESS: 'Endereço',

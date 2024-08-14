@@ -5,6 +5,11 @@ export const getIsApplied = (booking: any) => {
 	return booking?.promoObject?.isApplied;
 };
 
+export const getHasShownPromoSuccessModal = (booking: any) => {
+	if (!booking) return null;
+	return booking?.promoObject?.hasShownPromoSuccessModal;
+};
+
 export const getPromoCode = (booking: any) => {
 	if (!booking) return null;
 	return booking?.promoObject?.promoCode;

@@ -602,8 +602,7 @@ export const IT = {
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Questa e-mail contiene caratteri non validi',
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
-	CPUD_NAME_HELPER_TEXT:
-		"Usa gli stessi dati presenti sul tuo documento d'identità",
+	CPUD_NAME_HELPER_TEXT: 'come sul documento di identità',
 	USER_FIELDS_NAME_DESCRIPTION: 'Come sul documento di identità',
 	USER_FIELDS_UNQIUE_NAME: 'I nomi degli ospiti non possono essere identici.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
@@ -618,7 +617,7 @@ export const IT = {
 		"Questa carta non è più valida, si prega di provare un'altra carta",
 
 	PHONE_INPUT_FIELD: {
-		displayname: 'Numero di cellulare',
+		displayname: 'Numero di telefono',
 		prompt: 'Si prega di indicare il codice nazionale',
 		COUNTRY_CODE_PLACEHOLDER: 'Inserisci il nome o il codice del Paese',
 		SEARCH_COUNTRY_CODE: 'Cerca codice Paese',
@@ -661,9 +660,9 @@ export const IT = {
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
 	PMPCMN_CONFIRM_EMAIL: 'Conferma l’indirizzo e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
-	PMPCMN_PHONE_NO_ERROR: 'Aggiungi un numero di cellulare valido',
+	PMPCMN_PHONE_NO_ERROR: 'Inserisci un numero di telefono valido',
 	PMPCMN_NUMBER_ERROR: 'Inserisci un numero valido',
-	PMPCMN_FULL_NAME: 'Nome e cognome',
+	PMPCMN_FULL_NAME: 'Nome',
 	PMPCMN_CARD_SECURE_TEXT:
 		'I dati della tua carta verranno protetti con la crittografia SSL a 2048 bit.',
 	CPUD_EMAIL_HELPER_TEXT:
@@ -1040,7 +1039,7 @@ export const IT = {
 	CMN_SELECT: 'SELEZIONA',
 	CMN_SOLD_OUT: 'ESAURITO',
 	CMN_BOOK: 'PRENOTA',
-	CMN_DETAILS: { view: 'Visualizza i Dettagli', hide: 'Nascondi i Dettagli' },
+	CMN_DETAILS: { view: 'Vedi i dettagli', hide: 'Nascondi i Dettagli' },
 	CMN_COPY_LINK: 'Copia questo link',
 	CMN_PARTNERS: 'I nostri partner',
 	CMN_CONTACT: {
@@ -2126,6 +2125,8 @@ export const IT = {
 		WITH: 'con',
 		PAY_WITH_CARD_TYPE: 'Paga con carta di credito o di debito',
 		GOT_A_PROMO_CODE: 'Hai un codice promozionale?',
+		ENTER_PROMO_CODE: 'Inserisci il codice promozionale',
+		PROMO_CODE: 'Codice promozionale',
 	},
 	RECOMMENDED_DURATION: 'Durata consigliata',
 	ADDRESS: 'Località',

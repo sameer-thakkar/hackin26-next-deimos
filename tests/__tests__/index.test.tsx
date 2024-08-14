@@ -89,7 +89,7 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v7/tour-groups/9379/inventories/?use-seatmap-prices=true&language=en&from-date=2024-03-29&to-date=2024-04-07`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v7/tour-groups/9379/inventories/?use-seatmap-prices=true&language=en&from-date=2024-03-29z&to-date=2024-04-07`,
 			status: 200,
 			response: multiVariantInventoriesApiMock,
 		});
