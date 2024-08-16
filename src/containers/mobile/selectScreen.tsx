@@ -484,6 +484,7 @@ class SelectScreen extends React.Component<
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			couponCode,
+			showCustomCheckoutCTA: router.query?.showCustomCheckoutCTA,
 		});
 		const nextUrl = getBookingFlowUrl({
 			id,
@@ -495,6 +496,7 @@ class SelectScreen extends React.Component<
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			couponCode,
+			showCustomCheckoutCTA: router.query?.showCustomCheckoutCTA,
 		});
 
 		if (
