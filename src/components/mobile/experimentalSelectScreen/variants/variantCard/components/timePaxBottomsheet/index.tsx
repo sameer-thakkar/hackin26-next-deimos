@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Router from 'next/router';
 
 import TimeList from 'Containers/mobile/timeList';
 
@@ -126,6 +127,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
+				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 			}),
 		[
 			lang,
@@ -150,6 +152,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
+				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 			}),
 		[
 			tgid,

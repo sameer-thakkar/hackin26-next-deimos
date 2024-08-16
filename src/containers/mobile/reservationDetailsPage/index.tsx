@@ -302,6 +302,7 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery(people),
+			showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 		});
 	};
 

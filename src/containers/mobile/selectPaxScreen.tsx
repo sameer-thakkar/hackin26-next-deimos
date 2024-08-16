@@ -528,6 +528,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
+				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 			});
 
 		const getNextUrl = (nextStage: string) =>

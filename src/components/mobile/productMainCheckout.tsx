@@ -585,7 +585,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
-			? strings.CPCB_CONFIRM_N_PAY
+			? // @ts-expect-error TS(2339): Property 'showCustomCheckoutCTA' does not exist on type '{... Remove this comment to see the full error message
+			  this.props.showCustomCheckoutCTA === 'true'
+				? strings.CUSTOM_CTA_EXPERIMENT_TEXT
+				: strings.CPCB_CONFIRM_N_PAY
 			: this.getButtonText(),
 		onClickCallback: this.onClickBook,
 	});
@@ -752,7 +755,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			location,
 			hsid,
 			supportedPaymentMethods,
+			showCustomCheckoutCTA,
 		} = this.props as any;
+
 		const { id } = product;
 		const { selectedVariantId } = booking;
 		const {

@@ -2212,4 +2212,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		SEAT_RESERVATION_FEE: 'Sitzplatzreservierung',
 		FEE: 'Gebühr',
 	},
+
+	CUSTOM_CTA_EXPERIMENT_TEXT: 'Jetzt bezahlen',
 };

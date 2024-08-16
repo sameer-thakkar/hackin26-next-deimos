@@ -2258,4 +2258,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
 		FEE: 'Fee',
 	},
+	CUSTOM_CTA_EXPERIMENT_TEXT: 'Confirm & pay',
 };

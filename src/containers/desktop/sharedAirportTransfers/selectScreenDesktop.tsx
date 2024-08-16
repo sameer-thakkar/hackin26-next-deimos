@@ -288,6 +288,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 			tourId,
 			variantId,
 			couponCode,
+			showCustomCheckoutCTA: router.query?.showCustomCheckoutCTA,
 		});
 	};
 

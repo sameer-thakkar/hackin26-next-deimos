@@ -1200,7 +1200,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						className='product-checkout-button'
 						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonLockStatus={this.getBookButtonLockStatus()}
-						bookButtonText={getBookButtonText()}
+						bookButtonText={
+							// @ts-expect-error TS(2339): Property 'showCustomCheckoutCTA' does not exist on type 'Readonly<... Remove this comment to see the full error message
+							this.props.showCustomCheckoutCTA === 'true'
+								? strings.CUSTOM_CTA_EXPERIMENT_TEXT
+								: getBookButtonText()
+						}
 						showLock
 						paymentMethod={this.state.paymentMethod}
 						flowType={product?.flowType}
@@ -1296,7 +1301,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tourId: selectedTourId,
 		});
 		const childrenProps = this.getChildrenProps();
-		const bookButtonText = getBookButtonText();
+		const bookButtonText = // @ts-expect-error TS(2339): Property 'showCustomCheckoutCTA' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			this.props.showCustomCheckoutCTA === 'true'
+				? strings.CUSTOM_CTA_EXPERIMENT_TEXT
+				: getBookButtonText();
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const dismissTimeoutModal = () => {

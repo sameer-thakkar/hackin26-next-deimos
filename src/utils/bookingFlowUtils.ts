@@ -153,12 +153,14 @@ export const getBookingFlowRoute = ({
 	airportTransferQuoteId,
 	showFullScreenPax,
 	hohoExperimentVariant,
+	showCustomCheckoutCTA,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
 	const flowStage = isPostCheckoutStage ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
+
 	const queryString = getStringifiedQueryFromObject(
 		{
 			...getSelectionStateQuery({
@@ -182,6 +184,7 @@ export const getBookingFlowRoute = ({
 			}),
 			...(showFullScreenPax && { showFullScreenPax }),
 			...(hohoExperimentVariant && { hohoExperimentVariant }),
+			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
 	);
@@ -208,6 +211,7 @@ export const getBookingFlowUrl = ({
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
 	hohoExperimentVariant = null,
+	showCustomCheckoutCTA = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
@@ -236,6 +240,7 @@ export const getBookingFlowUrl = ({
 			...(source && { source }),
 			...(showFullScreenPax && { showFullScreenPax }),
 			...(hohoExperimentVariant && { hohoExperimentVariant }),
+			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
 	);
@@ -265,6 +270,7 @@ export const bookingFlowPush = ({
 	couponCode,
 	airportTransferQuoteId,
 	shallow = false,
+	showCustomCheckoutCTA,
 }: any) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -280,6 +286,7 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 		airportTransferQuoteId,
+		showCustomCheckoutCTA,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -297,6 +304,7 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 		airportTransferQuoteId,
+		showCustomCheckoutCTA,
 	});
 
 	Router.push(nextRoute, nextUrl, { shallow });

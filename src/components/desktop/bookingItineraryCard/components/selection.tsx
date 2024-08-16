@@ -383,6 +383,7 @@ export const Selection = ({
 			variantId: selectedVariantId,
 		}),
 		hohoExperimentVariant,
+		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const slotEditUrl = getBookingFlowUrl({
 		id: product?.id,
@@ -413,6 +414,7 @@ export const Selection = ({
 			variantId: selectedVariantId,
 		}),
 		hohoExperimentVariant,
+		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const lastStageUrl = getBookingFlowUrl({
 		id: product?.id,
@@ -427,6 +429,7 @@ export const Selection = ({
 			variantId: selectedVariantId,
 		}),
 		hohoExperimentVariant,
+		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 

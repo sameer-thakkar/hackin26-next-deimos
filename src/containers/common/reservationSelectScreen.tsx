@@ -1,6 +1,6 @@
 import { createRef, useEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -495,6 +495,7 @@ const BroadwaySelectPage = ({
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery(people),
+			showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 		};
 		bookingFlowPush(flowParams);
 	};
@@ -1405,6 +1406,7 @@ const BroadwaySelectPage = ({
 				tourId: selectedTourId,
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery(people),
+				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 			});
 			return;
 		}

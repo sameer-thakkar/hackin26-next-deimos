@@ -2210,4 +2210,6 @@ export const IT = {
 		SEAT_RESERVATION_FEE: 'Costo di prenotazione dei posti',
 		FEE: 'Costo',
 	},
+
+	CUSTOM_CTA_EXPERIMENT_TEXT: 'Paga ora',
 };

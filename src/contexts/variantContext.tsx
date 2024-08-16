@@ -141,6 +141,7 @@ export const VariantCardProvider: React.FC<
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
+				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			lang,
