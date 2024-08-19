@@ -198,11 +198,16 @@ const OhTag = ({
 	}
 
 	const { icon, background, label, subtext, labelColor } = tagInfoMap;
-	const { operatingDaySchedules }: any = operatingHoursInfo;
+	const { operatingDaySchedules, isOpen }: any = operatingHoursInfo;
+
+	const onClick = () => {
+		if (!isOpen) return;
+		setShowOhTable(true);
+	};
 
 	return (
 		<>
-			<StyledOperatingHoursTag onClick={() => setShowOhTable(true)}>
+			<StyledOperatingHoursTag onClick={onClick}>
 				<StyledOperatingHoursTagIcon $background={background}>
 					{icon}
 				</StyledOperatingHoursTagIcon>
