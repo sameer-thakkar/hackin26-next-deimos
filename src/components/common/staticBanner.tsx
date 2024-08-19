@@ -9,7 +9,8 @@ import Video from 'Components/common/video';
 import PlatformUtils from 'Utils/platformUtils';
 
 import {
-	HOME_PAGE_FALLBACK_BANNER,
+	HOME_PAGE_FALLBACK_BANNER_DWEB,
+	HOME_PAGE_FALLBACK_BANNER_MWEB,
 	HOME_PAGE_VIDEO_BANNER_DWEB,
 	HOME_PAGE_VIDEO_BANNER_MWEB,
 	SEARCH_LOCATION,
@@ -190,7 +191,9 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 					width={isMobile ? MWEB_WIDTH : DWEB_WIDTH}
 					height={isMobile ? MWEB_HEIGHT : DWEB_HEIGHT}
 					fallbackImage={{
-						url: HOME_PAGE_FALLBACK_BANNER,
+						url: isMobile
+							? HOME_PAGE_FALLBACK_BANNER_MWEB
+							: HOME_PAGE_FALLBACK_BANNER_DWEB,
 						altText:
 							"The world's best experiences curated just for you.",
 					}}

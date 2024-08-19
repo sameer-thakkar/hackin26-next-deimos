@@ -2081,13 +2081,16 @@ export const MEMBERSHIP = {
 };
 
 export const HOME_PAGE_VIDEO_BANNER_DWEB =
-	'https://cdn-imgix.headout.com/media/videos/0dd05826bef159cac942733b3a5bb4d3-Global%20Dweb%201080P.mp4';
+	'https://cdn-imgix.headout.com/media/videos/42bc24e61f0e32e3fbbefb0cbedbc961-Global%20Banner%20Video%20Desktop%20Version.mp4';
 
 export const HOME_PAGE_VIDEO_BANNER_MWEB =
-	'https://cdn-imgix.headout.com/media/videos/4c250733a65c624ced3060603217e30d-Global%20Mweb%201080P_1mbps.mp4';
+	'https://cdn-imgix.headout.com/media/videos/6303cabfd424e79083f458a3fddb367f-Global%20Banner%20Video%20Mobile%20Version.mp4';
 
-export const HOME_PAGE_FALLBACK_BANNER =
-	'https://cdn-imgix-open.headout.com/home/video-banner/HotAirBalloon_fallback.jpg';
+export const HOME_PAGE_FALLBACK_BANNER_DWEB =
+	'https://cdn-imgix.headout.com/media/images/214bb484bb33d864250442817c7a14e8-default_1.1.1.jpg';
+
+export const HOME_PAGE_FALLBACK_BANNER_MWEB =
+	'https://cdn-imgix.headout.com/media/images/102cf59506488691a790d5f65b6ac093-default_1.1.1.jpg';
 
 export const HEART_URL =
 	'https://cdn-imgix-open.headout.com/home/lottie-json/heart.json';
