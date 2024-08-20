@@ -501,7 +501,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	render() {
 		const {
 			id,
-			params: { lang, couponCode },
+			params: { lang, couponCode, showCustomCheckoutCTA },
 			selectedDate,
 			selectedTourId,
 			selectedVariantId,
@@ -528,7 +528,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
-				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
+				showCustomCheckoutCTA,
 			});
 
 		const getNextUrl = (nextStage: string) =>
@@ -542,6 +542,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
+				showCustomCheckoutCTA,
 			});
 
 		const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);

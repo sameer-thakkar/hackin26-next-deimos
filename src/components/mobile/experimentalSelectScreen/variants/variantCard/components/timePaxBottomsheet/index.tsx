@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Router from 'next/router';
+import { useRouter } from 'next/router';
 
 import TimeList from 'Containers/mobile/timeList';
 
@@ -58,6 +58,8 @@ const SelectPaxScreenMobile = dynamic(
 
 export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 	const [enableDrag, toggleDrag] = useState(true);
+
+	const router = useRouter();
 
 	const { bookingStage, changeBookingState, isDefaultTime, isInfoOpen } =
 		useVariantCard();
@@ -127,7 +129,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
-				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
+				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			lang,
@@ -152,7 +154,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
-				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
+				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			tgid,
