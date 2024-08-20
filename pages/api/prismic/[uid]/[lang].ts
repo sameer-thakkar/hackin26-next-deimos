@@ -19,6 +19,7 @@ const getPrismicSlices = async (req: NextApiRequest, res: NextApiResponse) => {
 		return res.status(404).json({ ...slicesData });
 	}
 
+	res.setHeader('Cache-Control', `stale-while-revalidate=14400`);
 	res.status(200).json({ ...slicesData });
 };
 
