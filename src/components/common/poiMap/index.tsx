@@ -126,7 +126,7 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 				tooltipAnchor: [0, 8],
 				className:
 					'marker-icon ' +
-					generateUniqueClassName(option.nearestStop),
+					generateUniqueClassName(option.nearestStop ?? ''),
 			},
 		}),
 	);
