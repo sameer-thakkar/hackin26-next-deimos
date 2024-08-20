@@ -730,7 +730,9 @@ const SelectScreen = ({
 						params={params}
 						onVariantChange={setBookingVariant}
 						onTourClick={setBookingTour}
-						onSlotSelect={setBookingSlot}
+						onSlotSelect={(args: any) =>
+							dispatch(setBookingSlot(args))
+						}
 						setClosestAvailableDate={changeBookingDate}
 						setBookingTime={changeTimeSelection}
 						selectedDate={selectedDate}
