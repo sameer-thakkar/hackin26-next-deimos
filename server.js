@@ -213,11 +213,7 @@ app.prepare().then(() => {
 			}
 
 			if (isDiscoveryPage && !isBot) {
-				maxAge = TIME.SECONDS_IN_HOUR * 3;
-
-				if (isCollectionPage) {
-					maxAge = TIME.SECONDS_IN_HOUR * 5;
-				}
+				maxAge = TIME.SECONDS_IN_HOUR * 5;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
