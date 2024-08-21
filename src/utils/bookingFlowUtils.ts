@@ -50,7 +50,6 @@ import {
 	getURLSlugForEntity,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
@@ -152,7 +151,6 @@ export const getBookingFlowRoute = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId,
 	showFullScreenPax,
-	hohoExperimentVariant,
 	showCustomCheckoutCTA,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
@@ -183,7 +181,6 @@ export const getBookingFlowRoute = ({
 				showPaymentDetails: true,
 			}),
 			...(showFullScreenPax && { showFullScreenPax }),
-			...(hohoExperimentVariant && { hohoExperimentVariant }),
 			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
@@ -210,7 +207,6 @@ export const getBookingFlowUrl = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
-	hohoExperimentVariant = null,
 	showCustomCheckoutCTA = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
@@ -239,7 +235,6 @@ export const getBookingFlowUrl = ({
 				}),
 			...(source && { source }),
 			...(showFullScreenPax && { showFullScreenPax }),
-			...(hohoExperimentVariant && { hohoExperimentVariant }),
 			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
@@ -690,7 +685,6 @@ export const getAnalyticsFlowType = (product?: any) => {
 			? ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT
 			: ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT;
 	}
-	if (isHopOnHopOffRevampEligible(product)) return 'Hop-On Hop-Off';
 
 	switch (product?.flowType) {
 		case BOOKING_FLOW_TYPE.SEATMAP:
@@ -702,6 +696,8 @@ export const getAnalyticsFlowType = (product?: any) => {
 			return ANALYTICS_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFERS;
 		case BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER:
 			return ANALYTICS_FLOW_TYPE.SHARED_AIRPORT_TRANSFERS;
+		case BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF:
+			return ANALYTICS_FLOW_TYPE.HOP_ON_HOP_OFF;
 		default:
 			return isMultiVariant
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
@@ -753,6 +749,8 @@ export const getDesktopFlowStage = (
 	const isSharedAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	const isHopOnHopOff = flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
+
 	let flowStage;
 	if (
 		(date &&
@@ -773,7 +771,8 @@ export const getDesktopFlowStage = (
 			!isSharedAirportTransfer &&
 			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
-			flowType !== BOOKING_FLOW_TYPE.COMBO
+			flowType !== BOOKING_FLOW_TYPE.COMBO &&
+			!isHopOnHopOff
 		) {
 			flowStage = isExternalSeatmapProduct(product)
 				? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
@@ -804,6 +803,8 @@ export const getMobileFlowStage = (
 	const isSharedAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	const isHopOnHopOff = flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
+
 	let flowStage;
 
 	if (date && time && tourId && pax) {
@@ -822,7 +823,8 @@ export const getMobileFlowStage = (
 		flowType !== BOOKING_FLOW_TYPE.COMBO &&
 		!isOpenDatedProduct &&
 		!isPrivateAirportTransfer &&
-		!isSharedAirportTransfer
+		!isSharedAirportTransfer &&
+		!isHopOnHopOff
 	) {
 		flowStage = isExternalSeatmapProduct(product)
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT

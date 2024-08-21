@@ -41,7 +41,6 @@ import {
 	getProductPageTitle,
 	getTourCityCode,
 	hasComboVariants,
-	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
@@ -79,6 +78,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
+	HOHO_ALLOWED_CITIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PLATFORM,
@@ -120,7 +120,6 @@ type BookingFlowDataProps = {
 		calculatedHref: string;
 		calculatedPagesRoute: string;
 	};
-	showHopOnHopOffRevampExperiment?: boolean;
 	children: React.ReactNode;
 };
 
@@ -205,13 +204,8 @@ class BookingFlowData extends Component<
 	}
 
 	componentDidUpdate(prevProps: BookingFlowDataProps) {
-		const {
-			product,
-			pricing,
-			citiesMap,
-			supportedPaymentMethods,
-			showHopOnHopOffRevampExperiment,
-		} = this.props;
+		const { product, pricing, citiesMap, supportedPaymentMethods } =
+			this.props;
 		const { hasDataLoaded, initializedCheckoutLibrary } = this.state;
 		if (prevProps.pricing !== pricing) {
 			if (pricing && product && !hasDataLoaded) {
@@ -226,12 +220,7 @@ class BookingFlowData extends Component<
 				);
 			}
 		}
-		if (
-			product &&
-			pricing &&
-			citiesMap &&
-			!showHopOnHopOffRevampExperiment
-		) {
+		if (product && pricing && citiesMap) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
 		if (
@@ -419,8 +408,12 @@ class BookingFlowData extends Component<
 	getMobileBookingFlowHeader = () => {
 		// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 		const { product, pricing, booking, host, location } = this.props;
+		const { city } = product;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
+		const isHopOnHopOff =
+			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
+			HOHO_ALLOWED_CITIES.includes(city?.code);
 
 		const showDateTime =
 			isExternalSeatmapProduct(product) ||
@@ -437,7 +430,8 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			booking?.isExperimentalFlow
+			booking?.isExperimentalFlow ||
+			isHopOnHopOff
 		) {
 			return null;
 		}

@@ -102,7 +102,6 @@ const HopOnHopOffSelectScreenMobile = ({
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
-			hohoExperimentVariant: VARIANTS.TREATMENT,
 		});
 		const nextUrl = getBookingFlowUrl({
 			id,
@@ -113,7 +112,6 @@ const HopOnHopOffSelectScreenMobile = ({
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
-			hohoExperimentVariant: VARIANTS.TREATMENT,
 		});
 
 		Router.push(nextRoute, nextUrl);

@@ -262,7 +262,6 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		hohoExperimentVariant: VARIANTS.TREATMENT,
 		pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 	});
 	const nextUrl = getBookingFlowUrl({
@@ -273,7 +272,6 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		hohoExperimentVariant: VARIANTS.TREATMENT,
 		pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 	});
 

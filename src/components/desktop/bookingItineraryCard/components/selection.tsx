@@ -331,8 +331,6 @@ export const Selection = ({
 	isMobile?: boolean;
 }) => {
 	const { query } = useRouter();
-	const { hohoExperimentVariant } = query;
-
 	const hsid = useSelector(state => getSandboxID(state));
 	const showLanguageSelection = getABTestingVariantBySandboxId(
 		EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
@@ -378,11 +376,10 @@ export const Selection = ({
 		stage: isExternalSeatmap
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
 			: editStage,
-		...((isExperimentalFlow || hohoExperimentVariant) && {
+		...(isExperimentalFlow && {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		}),
-		hohoExperimentVariant,
 		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const slotEditUrl = getBookingFlowUrl({
@@ -391,11 +388,10 @@ export const Selection = ({
 		stage: isExternalSeatmap
 			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
 			: editStage,
-		...((isExperimentalFlow || hohoExperimentVariant) && {
+		...(isExperimentalFlow && {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		}),
-		hohoExperimentVariant,
 	});
 
 	const lastStage = getStage({
@@ -409,11 +405,10 @@ export const Selection = ({
 			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
-		...((isExperimentalFlow || hohoExperimentVariant) && {
+		...(isExperimentalFlow && {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		}),
-		hohoExperimentVariant,
 		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const lastStageUrl = getBookingFlowUrl({
@@ -424,11 +419,10 @@ export const Selection = ({
 			: lastStage,
 		date: selectedDate,
 		time: selectedTime,
-		...((isExperimentalFlow || hohoExperimentVariant) && {
+		...(isExperimentalFlow && {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		}),
-		hohoExperimentVariant,
 		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);

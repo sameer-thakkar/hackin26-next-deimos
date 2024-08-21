@@ -103,7 +103,12 @@ export const productStore = (state = initialState, action: any) => {
 			const productMap = state?.byId;
 			return {
 				...state,
-				byId: { ...productMap, [String(id)]: productJson },
+				byId: {
+					...productMap,
+					[String(id)]: {
+						...productJson,
+					},
+				},
 				status: {
 					...state.status,
 					isFetching: {

@@ -646,7 +646,6 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		hohoExperimentVariant: VARIANTS.TREATMENT,
 		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const nextUrl = getBookingFlowUrl({
@@ -657,7 +656,6 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		hohoExperimentVariant: VARIANTS.TREATMENT,
 		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 

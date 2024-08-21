@@ -91,6 +91,7 @@ export const BOOKING_FLOW_TYPE = {
 	OPEN_DATED: 'OPEN_DATED',
 	PRIVATE_AIRPORT_TRANSFER: 'PRIVATE_AIRPORT_TRANSFER',
 	SHARED_AIRPORT_TRANSFER: 'SHARED_AIRPORT_TRANSFER',
+	HOP_ON_HOP_OFF: 'HOP_ON_HOP_OFF',
 };
 
 export const BOOKING_FLOW_STAGE = {
@@ -1236,6 +1237,7 @@ export const ANALYTICS_FLOW_TYPE = {
 	OPEN_DATED_MULTI_VARIANT: 'Open Dated Multi Variant',
 	PRIVATE_AIRPORT_TRANSFERS: 'Private Airport Transfers',
 	SHARED_AIRPORT_TRANSFERS: 'Shared Airport Transfers',
+	HOP_ON_HOP_OFF: 'Hop-On Hop-Off',
 };
 
 export const CREDITS_TERMS_AND_CONDITIONS_LINK = '/credits-policy';
@@ -2872,6 +2874,8 @@ export const LANG_ICON_ID_MAP: {
 		Videoguias: 90,
 	},
 };
+
+export const HOHO_ALLOWED_CITIES = ['BARCELONA', 'PARIS'];
 
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
