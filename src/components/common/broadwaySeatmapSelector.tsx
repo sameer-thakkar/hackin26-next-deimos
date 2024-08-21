@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer/src/constants/colors';
 
 import Conditional from 'Components/common/conditional';
 
@@ -13,6 +12,7 @@ import {
 	isTourAvailableAtFilteredTime,
 } from 'Utils/bookingFlowUtils';
 import { isFixedStart } from 'Utils/bookingUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { filterInventoriesByDate } from 'Utils/pricingUtils';
 import { getBooking, getPricing, getSeatSvg } from 'Utils/stateUtils';
 import {
@@ -29,69 +29,26 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
+import { BROADWAY_ACCORDION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const SlotsWrapper = styled.div`
+import BroadwaySvg from './broadway/broadwaySvg';
+import TourItem from './broadway/tourItem';
+
+const SlotsWrapper = styled.div<{
+	$isExperiment?: boolean;
+	$isDesktop?: boolean;
+}>`
 	width: 100%;
+	${({ $isExperiment, $isDesktop }) =>
+		$isExperiment && $isDesktop && 'min-height: 30rem;'}
+	${({ $isExperiment, $isDesktop }) =>
+		$isExperiment && !$isDesktop && 'padding: 1rem 1.5rem 1.5rem 1.5rem;'}
 `;
 
-const TourSlotsWrapper = styled.div<{
-	$isHighlighted?: boolean;
-	isSoldOut?: boolean;
-}>`
-	border: 0.0625rem solid ${colors.GREY.E2};
-	border-radius: 0.375rem;
-	cursor: pointer;
-	width: 100%;
-	margin-bottom: 0.75rem;
-	padding: 1rem 1.25rem;
-	display: flex;
-	justify-content: space-between;
-	${({ $isHighlighted }) =>
-		$isHighlighted &&
-		`
-		border-color:${colors.PURPS_LEVEL[10]};
-		background-color:${colors.PURPS_LEVEL[10]}
-		`}
-	${({ isSoldOut }) =>
-		isSoldOut &&
-		`
-			cursor: default;
-			pointer-events:none;
-			background-color: ${COLORS.GRAY.G7}
-		`};
-	.tour-description-wrapper {
-		max-width: 50%;
-		user-select: none;
-	}
-	.tour-timeslots-wrapper {
-		color: ${COLORS.GRAY.G3};
-		user-select: none;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-		@media (max-width: 768px) {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
-		}
-	}
-	@media (max-width: 768px) {
-		padding: 0.75rem;
-		margin-bottom: 0.75rem;
-	}
-`;
-
-const MainContentStyling = styled.span<{
-	$isHighlighted?: boolean;
-}>`
-	color: ${({ $isHighlighted }) =>
-		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
-	display: inline-block !important;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
-	}
-`;
 const OriginalPriceTag = styled.span<{
 	$isHighlighted?: boolean;
 }>`
@@ -186,6 +143,13 @@ export const BroadwaySeatmapSelector = ({
 	availableSeatsMap,
 	variantSelected,
 	hideUnavailableVariants,
+	isExperiment,
+	highlightedTourId,
+	setHighlightedTourId,
+	hoveredTour,
+	setHoveredTour,
+	svgData,
+	activeAccordion,
 }: any) => {
 	const dispatch = useDispatch();
 	const { booking, pricing, seatSVG } = useSelector(state => ({
@@ -249,14 +213,12 @@ export const BroadwaySeatmapSelector = ({
 		selectedTime,
 	} = booking;
 	const { seatingChartUpload } = pricing;
-	const [highlightedTourId, setHighlightedTourId] = useState(
-		selectedTourId ?? 0,
-	);
+
 	const svgContainer = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		selectedTourId ? variantSelected(true) : variantSelected(false);
-	}, [selectedTourId]);
+	}, [selectedTourId, variantSelected]);
 
 	const sortedSlotsProps = getSortedTourSlotsProps({
 		pricing,
@@ -312,10 +274,35 @@ export const BroadwaySeatmapSelector = ({
 	};
 	useEffect(() => {
 		setHighlightedTourId(selectedTourId);
-	}, [selectedTourId]);
+	}, [selectedTourId, setHighlightedTourId]);
+
 	return (
 		<>
-			<SlotsWrapper>
+			<Conditional
+				if={
+					seatingChartUpload &&
+					seatSVG &&
+					isExperiment &&
+					!PlatformUtils.isDesktop() &&
+					activeAccordion.isOpen &&
+					activeAccordion.step === BROADWAY_ACCORDION.TOUR
+				}
+			>
+				<BroadwaySvg
+					selectedTourDate={selectedDate}
+					pricing={pricing}
+					setHoveredTour={setHoveredTour}
+					selectedTourId={selectedTourId}
+					slotClickHandler={slotClickHandler}
+					allTours={sortedSlotsProps}
+					tgid={id}
+					svgData={svgData}
+				/>
+			</Conditional>
+			<SlotsWrapper
+				$isExperiment={isExperiment}
+				$isDesktop={PlatformUtils.isDesktop()}
+			>
 				{sortedSlotsProps.map((tourSlotsProps: any, index: any) => {
 					const {
 						tour,
@@ -342,42 +329,27 @@ export const BroadwaySeatmapSelector = ({
 
 					if (isAvailable)
 						return (
-							<TourSlotsWrapper
-								isSoldOut={isSoldOut}
-								$isHighlighted={isHighlighted && !isSoldOut}
+							<TourItem
 								key={index}
-								onClick={() => slotClickHandler(tour)}
-							>
-								<div className='tour-description-wrapper'>
-									<div className='tour-name'>
-										<MainContentStyling
-											className='block'
-											$isHighlighted={
-												isHighlighted && !isSoldOut
-											}
-										>
-											{variantName}
-										</MainContentStyling>
-									</div>
-								</div>
-								<div className='tour-timeslots-wrapper'>
-									{isSoldOut
-										? strings.BROADWAY_SELECT
-												.SLOT_UNAVAILABLE
-										: getTimeSlotList(
-												timeSlots,
-												filteredTime,
-												showTour,
-												tour,
-												isHighlighted,
-										  )}
-								</div>
-							</TourSlotsWrapper>
+								hoveredTour={hoveredTour}
+								isHighlighted={isHighlighted}
+								setHoveredTour={setHoveredTour}
+								tour={tour}
+								isExperiment={isExperiment}
+								slotClickHandler={slotClickHandler}
+								variantName={variantName}
+								getTimeSlotList={getTimeSlotList}
+								timeSlots={timeSlots}
+								filteredTime={filteredTime}
+								showTour={showTour}
+								selectedTourId={selectedTourId}
+								isSoldOut={isSoldOut}
+							/>
 						);
 				})}
 			</SlotsWrapper>
 
-			<Conditional if={seatingChartUpload && seatSVG}>
+			<Conditional if={seatingChartUpload && seatSVG && !isExperiment}>
 				<SeatingChartWrapper
 					dangerouslySetInnerHTML={{
 						__html: seatSVG,

@@ -148,6 +148,7 @@ type TimeSelectorProps = {
 	id?: string;
 	broadwayClick?: any;
 	lang?: string;
+	isBroadway?: boolean;
 };
 
 type TimeSelectorState = any;
@@ -171,9 +172,13 @@ class TimeSelector extends React.Component<
 	}
 
 	componentDidUpdate(prevProps: TimeSelectorProps) {
-		const { filteredTime } = this.props;
+		const { filteredTime, isBroadway } = this.props;
 		if (prevProps.filteredTime !== filteredTime) {
-			if (filteredTime && (this as any).timeBubbles[filteredTime]) {
+			if (
+				filteredTime &&
+				(this as any).timeBubbles[filteredTime] &&
+				!isBroadway
+			) {
 				(this as any).timeBubbles[filteredTime].scrollIntoView();
 			}
 		}

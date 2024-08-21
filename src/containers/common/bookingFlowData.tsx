@@ -368,6 +368,7 @@ class BookingFlowData extends Component<
 			const { listingPrice: price } = priceProfile?.persons?.filter(
 				(person: any) => person.type === 'GENERAL',
 			)[0] ?? { listingPrice: null };
+
 			trackEvent({
 				eventName: isBroadway
 					? 'Seatmap Section Selected'

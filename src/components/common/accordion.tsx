@@ -1,4 +1,4 @@
-import React, { forwardRef, ReactElement } from 'react';
+import React, { forwardRef, ReactElement, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -17,19 +17,21 @@ const AccordionWrapper = styled.section<{
 	isBroadway: boolean;
 	isDesktop: boolean;
 	isHeadoutMembership?: boolean;
+	isExperiment?: boolean;
 }>`
 	${({ addHeaderPadding }) =>
 		addHeaderPadding ? `padding-bottom: 1.75rem;` : ``}
 	${({ isDisabled }) => (isDisabled ? `pointer-events:none;` : ``)}
 	${({ isWholeAccordionClickable }) =>
 		isWholeAccordionClickable && `cursor: pointer`};
-	${({ isBroadway, isDesktop }) =>
+	${({ isBroadway, isDesktop, isExperiment }) =>
 		isBroadway &&
 		isDesktop &&
+		!isExperiment &&
 		`border-bottom: 1px solid ${colors.GREY.E2};`}
-	${({ isBroadway, isDesktop }) => {
+	${({ isBroadway, isDesktop, isExperiment }) => {
 		let style = '';
-		if (isBroadway && !isDesktop) {
+		if (isBroadway && !isDesktop && !isExperiment) {
 			style += `position:relative;&:after{content:"";position:absolute;bottom:0;width:calc(100% - 48px);background-color:#e2e2e2;height:1px;left:24px;}`;
 		}
 		return style;
@@ -112,10 +114,12 @@ const ContentBlock = styled.div<{
 	isDesktop: boolean;
 	isFirst: boolean;
 	isLast: boolean;
+	skipPadding?: boolean;
 }>`
 	display: ${({ isOpen }) => (isOpen ? 'block' : 'none')};
-	${({ isBroadway, isDesktop, isFirst, isLast }) =>
+	${({ isBroadway, isDesktop, isFirst, isLast, skipPadding }) =>
 		isBroadway &&
+		!skipPadding &&
 		getRemValuesForStyling(
 			{
 				'padding-left': isDesktop ? 32 : isFirst ? 0 : isLast ? 24 : 52,
@@ -159,6 +163,8 @@ interface IAccordionProps {
 	shouldStopEventPropogation?: boolean;
 	isHeadoutMembership?: boolean;
 	onOpen?: () => void;
+	isExperiment?: boolean;
+	skipPadding?: boolean;
 }
 
 const Accordion = forwardRef(
@@ -186,20 +192,19 @@ const Accordion = forwardRef(
 			shouldStopEventPropogation = false,
 			isHeadoutMembership = false,
 			onOpen,
+			isExperiment,
+			skipPadding,
 		}: IAccordionProps,
 		ref,
 	): ReactElement => {
-		const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
+		const [isOpen, setOpen] = useState(false || isAccordionPanelOpen);
 
-		React.useEffect(() => {
-			setOpen(isAccordionPanelOpen);
-		}, [isAccordionPanelOpen]);
-
-		React.useEffect(() => {
-			if (isOpen) {
+		useEffect(() => {
+			if (isAccordionPanelOpen) {
 				onOpen?.();
 			}
-		}, [isOpen, onOpen]);
+			setOpen(isAccordionPanelOpen);
+		}, [isAccordionPanelOpen]);
 
 		const handleClick = (e: any) => {
 			if (!isDisabled) {
@@ -242,6 +247,7 @@ const Accordion = forwardRef(
 				isBroadway={isBroadway}
 				isHeadoutMembership={isHeadoutMembership}
 				ref={ref}
+				isExperiment={isExperiment}
 			>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<HeaderWrapper
@@ -277,6 +283,7 @@ const Accordion = forwardRef(
 					isDesktop={isDesktop}
 					isLast={isLast}
 					isFirst={isFirst}
+					skipPadding={skipPadding}
 				>
 					{children}
 				</ContentBlock>

@@ -1,10 +1,11 @@
-import { createRef, useEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import cookie from 'nookies';
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
@@ -12,10 +13,13 @@ import ReservationModal from 'Containers/desktop/lofiReservationConfirmationModa
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import Accordion from 'Components/common/accordion';
+import BroadwayBottombar from 'Components/common/broadway/bottombar';
+import BroadwaySvg from 'Components/common/broadway/broadwaySvg';
 import { BookingItineraryCard } from 'Components/common/broadwayItineraryCard';
 import { BroadwaySeatmapSelector } from 'Components/common/broadwaySeatmapSelector';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
 import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
 import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
@@ -43,7 +47,9 @@ import {
 	areAllBroadwaySectionsSoldOut,
 	bookingFlowPush,
 	getDefaultPaxType,
+	getSortedTourSlotsProps,
 	getValidBroadwayPax,
+	isTourAvailableAtFilteredTime,
 	saveBroadwaySoldOutSectionSession,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -51,19 +57,24 @@ import {
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import PlatformUtils from 'Utils/platformUtils';
+import { filterInventoriesByDate } from 'Utils/pricingUtils';
 import { moveContainer, smoothScroll } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import {
 	getRemValueForAllScreenSizes,
 	getRemValuesForStyling,
 } from 'Utils/stylingUtils';
+import { filterAndRemovePolygons } from 'Utils/svgUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
 import { fetchReserveSessionKey } from 'Thunks/reserve';
 import { cancelReservation } from 'Actions/reserve';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BROADWAY_SVG_INCLUDED_TGIDS } from 'Constants/broadwayInclusion';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -73,11 +84,14 @@ import {
 	BROADWAY_SEAT_SELECTION_VISUALIZATION,
 	BROADWAY_TIMER_DEFAULT,
 	CALENDAR_CONSTS,
+	COOKIE,
 	ERROR_MESSAGES,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
 	RIV_CHAIR_ANIMATION,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -146,9 +160,10 @@ const AccordionHeading = styled.div<{
 	}
 `;
 
-const PageWrapper = styled.div<{ isDesktop?: boolean }>`
+const PageWrapper = styled.div<{ isDesktop?: boolean; isExperiment?: boolean }>`
 	display: flex;
 	max-width: 1200px;
+	gap: ${({ isExperiment }) => (isExperiment ? '1.5rem' : '0')};
 	justify-content: space-between;
 	${({ isDesktop }) =>
 		isDesktop
@@ -164,8 +179,14 @@ const BookingBoxWrapper = styled.div`
 	width: 32%;
 `;
 
-const BookingWrapper = styled.div<{ isDesktop: boolean; ctaEnabled: boolean }>`
-	width: ${({ isDesktop }) => (isDesktop ? `66%` : `100%`)};
+const BookingWrapper = styled.div<{
+	isDesktop: boolean;
+	ctaEnabled: boolean;
+	isExperiment?: boolean;
+}>`
+	width: ${({ isDesktop, isExperiment }) =>
+		isDesktop ? (isExperiment ? `50%` : `66%`) : `100%`};
+	flex-shrink: 0;
 	${({ isDesktop, ctaEnabled }) =>
 		!isDesktop &&
 		ctaEnabled &&
@@ -283,6 +304,62 @@ const BroadwaySelectPage = ({
 		selectedTourId,
 		selectedVariantId,
 	} = booking;
+
+	const [isExperiment, toggleExperiment] = useState<boolean | null>(null);
+	const [experimentalSeatSvg, setExperimentalSeatSvg] = useState<
+		string | null
+	>(null);
+
+	useLayoutEffect(() => {
+		if (BROADWAY_SVG_INCLUDED_TGIDS.includes(Number(id))) {
+			const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
+			const hsid = sandboxCookie['h-sid'];
+			if (!hsid || hsid === HSID_DEFAULT_VALUE) {
+				toggleExperiment(false);
+				return;
+			}
+
+			const showExperiment =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
+					hsid,
+				) === VARIANTS.TREATMENT;
+
+			toggleExperiment(showExperiment);
+		} else {
+			toggleExperiment(false);
+		}
+	}, []);
+
+	const [highlightedTourId, setHighlightedTourId] = useState(
+		selectedTourId ?? 0,
+	);
+
+	const sortedSlotsProps = getSortedTourSlotsProps({
+		pricing,
+		date: selectedDate,
+		filteredTime: selectedTime,
+		highlightedTourId: highlightedTourId,
+		availableSeatsMap,
+	});
+
+	useEffect(() => {
+		(async () => {
+			if (id && isExperiment && sortedSlotsProps) {
+				try {
+					const svgData = await fetch(
+						`https://tourlandish.s3.amazonaws.com/lofi-seatmaps/generated/${id}.svg`,
+					);
+					const svgString = await svgData.text();
+					const filteredSvg = filterSvg(svgString);
+					setExperimentalSeatSvg(filteredSvg);
+				} catch (err) {
+					setExperimentalSeatSvg(null);
+				}
+			}
+		})();
+	}, [id, isExperiment, sortedSlotsProps]);
+
 	const getStartingAccordion = () => {
 		switch (true) {
 			case !!selectedTourId:
@@ -296,6 +373,17 @@ const BroadwaySelectPage = ({
 			default:
 				return { step: BROADWAY_ACCORDION.DATE, isOpen: true };
 		}
+	};
+
+	const filterSvg = (svgData: string) => {
+		const filteredTourIds: string[] = [];
+		sortedSlotsProps.forEach((tourItem: any) => {
+			const { showTour } = tourItem;
+			const isAvailable = isTourAvailableAtFilteredTime(tourItem);
+			if (isAvailable && showTour)
+				filteredTourIds.push(String(tourItem.tour.id));
+		});
+		return filterAndRemovePolygons(svgData, filteredTourIds) as string;
 	};
 
 	const dispatch = useDispatch();
@@ -314,6 +402,8 @@ const BroadwaySelectPage = ({
 	const [displayModal, setDisplayModal] = useState<
 		boolean | 'loader' | 'confirmation' | 'soldout' | 'release' | 'timeout'
 	>(false);
+	const [hoveredTour, setHoveredTour] = useState(null) as any;
+
 	const bookingHeaderRef = createRef();
 	const calendarRef = createRef();
 	const timeSelectorRef = createRef();
@@ -332,6 +422,7 @@ const BroadwaySelectPage = ({
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 		});
 	}
+
 	useEffect(() => {
 		if (!pricing || !product) return;
 		setPageLoaded(true);
@@ -345,13 +436,27 @@ const BroadwaySelectPage = ({
 			});
 		}
 	}, [pageLoaded, pricing, product]);
+
 	useEffect(() => {
+		const savedSessions = JSON.parse(read('reservationSessions'));
+		const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
+
+		const additionalProperties = {
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			reservedSeat: seatsObject,
+		};
+
 		displayModal !== false &&
 			trackEvent({
 				eventName: 'Select Page Drawer Opened',
 				'Drawer Type': displayModal,
+				...(displayModal === 'confirmation'
+					? { ...additionalProperties }
+					: {}),
 			});
-	}, [displayModal]);
+	}, [displayModal, selectedTourId, selectedVariantId, id]);
+
 	useEffect(() => {
 		const linkTagFound = Boolean(
 			document.querySelector('link#reserve-chair-animation'),
@@ -365,9 +470,38 @@ const BroadwaySelectPage = ({
 		linkElement.id = 'reserve-chair-animation';
 		document.head.appendChild(linkElement);
 	}, []);
+
 	useBodyScrollLock(Boolean(displayModal));
 
-	if (!booking || !pricing || isPriceFetchInProgress) return <PageLoader />;
+	if (!booking || !pricing || isPriceFetchInProgress || isExperiment === null)
+		return <PageLoader />;
+
+	const slotClickHandler = (tour: any) => {
+		const { id: tourId, variantId } = tour;
+		const { tours, availabilities } = pricing;
+		const { groupSize } = booking;
+
+		const inventoriesForDate = filterInventoriesByDate(
+			availabilities,
+			selectedDate,
+		).filter(
+			(inventory: any) =>
+				inventory.startTime === selectedTime &&
+				inventory.tourId === tourId,
+		);
+		if (tours.length < 1 || inventoriesForDate.length < 1) {
+			return;
+		}
+		setHighlightedTourId(tourId);
+		onTourChange({ id, tourId, defaultSelection: false });
+		onVariantChange({ id, variantId, defaultSelection: false });
+		onPeopleChange({
+			id,
+			pricing,
+			people: { selectionMap, groupSize },
+		});
+		setCtaEnabled(true);
+	};
 
 	const getTimeSlots = () => {
 		return Object.keys(
@@ -650,9 +784,7 @@ const BroadwaySelectPage = ({
 			}
 		if (scroll && isDesktop) {
 			const domRef = getDOMRefFromStage(nextStage);
-			setTimeout(() => {
-				smoothScroll(domRef, 200, () => {}, null, false, 80);
-			}, 200);
+			smoothScroll(domRef, 200, () => {}, null, false, 80);
 		}
 	};
 
@@ -834,6 +966,7 @@ const BroadwaySelectPage = ({
 				filteredTime={selectedTime}
 				useBroadwayFlowStyling={true}
 				isDesktop={isDesktop}
+				isBroadway={true}
 				broadwayClick={{
 					handleDateSelection: stageChangeHandler,
 					nextStep: { step: BROADWAY_ACCORDION.PAX, isOpen: true },
@@ -923,6 +1056,7 @@ const BroadwaySelectPage = ({
 	);
 	const getSeatmapSelectionMarkup = () => (
 		<Accordion
+			skipPadding={isExperiment && !PlatformUtils.isDesktop()}
 			header={
 				<AccordionHeading
 					isDisabled={isTourAccordionDisabled}
@@ -993,20 +1127,40 @@ const BroadwaySelectPage = ({
 			ref={seatSelectionRef}
 			customIcon={<ChevronWithBoundingBox />}
 			onOpen={() => {
-				setTimeout(() => {
-					moveContainer(
-						window,
-						seatSelectionRef?.current as HTMLDivElement,
-						50,
-					);
-				}, 300);
+				if (isExperiment) {
+					if (!isDesktop) {
+						setTimeout(() => {
+							moveContainer(
+								window,
+								seatSelectionRef?.current as HTMLDivElement,
+								50,
+							);
+						}, 300);
+					}
+				} else {
+					setTimeout(() => {
+						moveContainer(
+							window,
+							seatSelectionRef?.current as HTMLDivElement,
+							50,
+						);
+					}, 300);
+				}
 			}}
+			isExperiment={isExperiment}
 		>
 			<BroadwaySeatmapSelector
 				id={id}
 				availableSeatsMap={availableSeatsMap}
 				variantSelected={setCtaEnabled}
 				isDesktop={isDesktop}
+				isExperiment={isExperiment}
+				highlightedTourId={highlightedTourId}
+				setHighlightedTourId={setHighlightedTourId}
+				hoveredTour={hoveredTour}
+				setHoveredTour={setHoveredTour}
+				svgData={experimentalSeatSvg}
+				activeAccordion={activeAccordion}
 			/>
 		</Accordion>
 	);
@@ -1095,13 +1249,6 @@ const BroadwaySelectPage = ({
 						<ModalCTASectionWrapper gap='0rem'>
 							<ModalCTAButtonWrapper marginBottom='0.75rem'>
 								<Button
-									color='purps'
-									size='medium'
-									variant='primary'
-									text={
-										strings.BROADWAY_SELECT
-											.BUTTON_PROCEED_TO_PAYMENT
-									}
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -1111,14 +1258,25 @@ const BroadwaySelectPage = ({
 										});
 										navigateToCheckout();
 									}}
+									primaryText={
+										strings.BROADWAY_SELECT
+											.BUTTON_PROCEED_TO_PAYMENT
+									}
+									size='medium'
+									state='default'
+									type='primary'
+									variant='primary'
 								/>
 							</ModalCTAButtonWrapper>
 							<ModalCTAButtonWrapper>
 								<Button
-									color='purps'
+									primaryText={
+										strings.BROADWAY_SELECT.BUTTON_CANCEL
+									}
 									size='medium'
+									state='default'
+									type='primary'
 									variant='tertiary'
-									text={strings.BROADWAY_SELECT.BUTTON_CANCEL}
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -1182,10 +1340,13 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
-								color='purps'
+								primaryText={
+									strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT
+								}
 								size='medium'
+								state='default'
+								type='primary'
 								variant='primary'
-								text={strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT}
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
@@ -1226,13 +1387,14 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
-								color='purps'
-								size='medium'
-								variant='tertiary'
-								text={
+								primaryText={
 									strings.BROADWAY_SELECT
 										.RELEASE_SEATS_DENY_CTA_TEXT
 								}
+								size='medium'
+								state='default'
+								type='primary'
+								variant='tertiary'
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
@@ -1253,13 +1415,15 @@ const BroadwaySelectPage = ({
 						</ModalCTAWrapper>
 						<ModalCTAWrapper>
 							<Button
-								color='purps'
-								size='medium'
-								variant='primary'
-								text={
+								primaryText={
 									strings.BROADWAY_SELECT
 										.RELEASE_SEATS_CONFIRM_CTA_TEXT
 								}
+								secondaryText=''
+								size='medium'
+								state='default'
+								type='primary'
+								variant='primary'
 								onClick={() => {
 									trackEvent({
 										eventName: 'Select Page CTA Clicked',
@@ -1322,10 +1486,13 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
-								color='purps'
+								primaryText={
+									strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT
+								}
 								size='medium'
+								state='default'
+								type='primary'
 								variant='primary'
-								text={strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT}
 								onClick={() => {
 									areAllBroadwaySectionsSoldOut({
 										pricing,
@@ -1470,65 +1637,120 @@ const BroadwaySelectPage = ({
 			<Conditional if={isDesktop}>
 				<BookingFlowHeader headerRef={bookingHeaderRef} />
 			</Conditional>
-			<PageWrapper isDesktop={isDesktop}>
-				<BookingWrapper isDesktop={isDesktop} ctaEnabled={ctaEnabled}>
+			<PageWrapper isExperiment={isExperiment} isDesktop={isDesktop}>
+				<BookingWrapper
+					isExperiment={isExperiment}
+					isDesktop={isDesktop}
+					ctaEnabled={ctaEnabled}
+				>
 					{getCalendarMarkup()}
 					{getTimeSelectorMarkup()}
 					{getPaxSelectionMarkup()}
 					{getSeatmapSelectionMarkup()}
-					<ButtonWrapper
-						$isDesktop={isDesktop}
-						$ctaEnabled={ctaEnabled}
-						$maxWidth={isDesktop ? '24rem' : undefined}
+					<Conditional
+						if={!PlatformUtils.isDesktop() && selectedTourId}
 					>
-						<Button
-							color='purps'
-							size='medium'
-							variant='primary'
-							height='2.75rem'
-							isLoading={displayModal === 'loader'}
-							text={
-								isDesktop
-									? strings.BROADWAY_SELECT.BUTTON_GET_SEATS
-									: strings.NEXT
-							}
-							onClick={ctaClickHandler}
-							disabled={!ctaEnabled}
-						/>
-					</ButtonWrapper>
+						<ButtonWrapper
+							$isDesktop={isDesktop}
+							$ctaEnabled={ctaEnabled}
+							$maxWidth={isDesktop ? '24rem' : undefined}
+						>
+							<Button
+								onClick={ctaClickHandler}
+								primaryText={
+									isDesktop
+										? strings.BROADWAY_SELECT
+												.BUTTON_GET_SEATS
+										: strings.NEXT
+								}
+								size='medium'
+								state={
+									displayModal === 'loader'
+										? 'loading'
+										: 'default'
+								}
+								type='primary'
+								variant='primary'
+							/>
+						</ButtonWrapper>
+					</Conditional>
 				</BookingWrapper>
 
 				<Conditional if={isDesktop}>
-					<BookingBoxWrapper>
-						<BookingItineraryCard
-							displayBorder
-							disclaimerText={
-								strings.BROADWAY_SELECT.BEST_SEAT_DISCLAIMER
+					<RenderOneOf
+						positionalConditions={[isExperiment, !isExperiment]}
+					>
+						<Conditional
+							if={
+								!isTourAccordionDisabled &&
+								activeAccordion.step ===
+									BROADWAY_ACCORDION.TOUR &&
+								activeAccordion.isOpen
 							}
-							disclaimerHeading={
-								strings.BROADWAY_SELECT.BEST_AVAILABLE
-							}
-							id={id}
-							ctaSection={
-								<Button
-									disabled={!ctaEnabled}
-									color='purps'
-									size='medium'
-									variant='primary'
-									height='2.75rem'
-									isLoading={displayModal === 'loader'}
-									text={
-										strings.BROADWAY_SELECT.BUTTON_GET_SEATS
-									}
-									onClick={ctaClickHandler}
-								/>
-							}
-							editClickHandler={itineraryEditHandlers}
-							isDesktop={isDesktop}
-						/>
-					</BookingBoxWrapper>
+						>
+							<BroadwaySvg
+								selectedTourId={selectedTourId}
+								selectedTourDate={selectedDate}
+								pricing={pricing}
+								slotClickHandler={slotClickHandler}
+								hoveredTour={hoveredTour}
+								setHoveredTour={setHoveredTour}
+								allTours={sortedSlotsProps}
+								tgid={id}
+								svgData={experimentalSeatSvg as string}
+							/>
+						</Conditional>
+
+						<BookingBoxWrapper>
+							<BookingItineraryCard
+								displayBorder
+								disclaimerText={
+									strings.BROADWAY_SELECT.BEST_SEAT_DISCLAIMER
+								}
+								disclaimerHeading={
+									strings.BROADWAY_SELECT.BEST_AVAILABLE
+								}
+								id={id}
+								ctaSection={
+									<Button
+										onClick={ctaClickHandler}
+										primaryText={
+											strings.BROADWAY_SELECT
+												.BUTTON_GET_SEATS
+										}
+										size='medium'
+										state={
+											!ctaEnabled
+												? 'disabled'
+												: displayModal === 'loader'
+												? 'loading'
+												: 'default'
+										}
+										type='primary'
+										variant='primary'
+									/>
+								}
+								editClickHandler={itineraryEditHandlers}
+								isDesktop={isDesktop}
+							/>
+						</BookingBoxWrapper>
+					</RenderOneOf>
 				</Conditional>
 				{displayModal && getModalMarkup()}
+				<Conditional
+					if={
+						selectedTourId &&
+						isExperiment &&
+						PlatformUtils.isDesktop()
+					}
+				>
+					<BroadwayBottombar
+						booking={booking}
+						pricing={pricing}
+						lang={lang}
+						ctaClickHandler={ctaClickHandler}
+					/>
+				</Conditional>
 			</PageWrapper>
 		</>
 	);
