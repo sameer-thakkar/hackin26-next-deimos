@@ -201,7 +201,6 @@ app.prepare().then(() => {
 			const isDiscoveryPage = /(-e-|-c-|-ca-|-sc-)\d+|-city-[a-z]+/.test(
 				req.path,
 			);
-			const isCollectionPage = /(-c-)\d+/.test(req.path);
 
 			const staleIfErrorTTL = TIME.SECONDS_IN_DAY * 1;
 			let staleWhileRevalidateTTL = TIME.SECONDS_IN_DAY * 1; // regular user staleness ttl
@@ -213,7 +212,7 @@ app.prepare().then(() => {
 			}
 
 			if (isDiscoveryPage && !isBot) {
-				maxAge = TIME.SECONDS_IN_HOUR * 5;
+				maxAge = TIME.SECONDS_IN_HOUR * 4;
 			}
 
 			const swrCacheCtrl = `stale-while-revalidate=${staleWhileRevalidateTTL}`;
