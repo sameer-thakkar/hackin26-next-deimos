@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const DummyImage = styled.div`
@@ -76,7 +75,7 @@ const DummyCard = styled.div`
 `;
 
 const DummyProductCard = ({ className = '' }: { className?: string }) => (
-	<DummyCard className={className}>
+	<DummyCard data-qa-marker='dummy-product-card' className={className}>
 		<DummyImage />
 		<DummyContentWrapper>
 			<DummyL1Booster />

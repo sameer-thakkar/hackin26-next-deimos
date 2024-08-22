@@ -43,7 +43,7 @@ module.exports = async () => ({
 	collectCoverageFrom: [
 		'src/**/*.{js,jsx,ts,tsx}',
 		'!<rootDir>/node_modules/',
-		'pages/book/**/*.{js,jsx,ts,tsx}',
+		'pages/**/*.{js,jsx,ts,tsx}',
 	],
 	verbose: true,
 	moduleDirectories: ['node_modules', 'src', 'public'],

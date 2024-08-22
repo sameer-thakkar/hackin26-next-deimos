@@ -56,12 +56,6 @@ const PartnersSection = dynamic(
 	},
 );
 
-const MembershipFlowHandler = dynamic(() =>
-	import('Containers/common/MembershipFlowHandler').then(
-		module => module.MembershipFlowHandler,
-	),
-);
-
 /* Styled Components */
 export const SpaceBlock = styled.div<{ space: number }>`
 	height: ${props => props.space}rem;
@@ -114,7 +108,6 @@ const HomePage = ({
 					autoScrollOnFocus: true,
 				}}
 			/>
-			<MembershipFlowHandler isDesktop={true} />
 			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={4} />
 			<WhyHeadoutSection />
 			<SpaceBlock space={4} />

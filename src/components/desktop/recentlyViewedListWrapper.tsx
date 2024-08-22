@@ -63,7 +63,7 @@ const RecentlyViewedListWrapper = ({
 	if (!productIds.length) return null;
 
 	const settings = {
-		elementsToSlide: elementsToSlide ? elementsToSlide : elementsToShow - 1,
+		elementsToSlide,
 		elementsToShow,
 		hidePrevNextArrows: true,
 	};
@@ -161,7 +161,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE, lang = 'en') {
 		dispatch(
 			fetchRecentProductIdList({
-				cityCode: cityCode,
+				cityCode,
 				lang,
 			}),
 		);

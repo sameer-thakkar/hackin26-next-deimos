@@ -56,3 +56,13 @@ Object.defineProperty(window, 'CSS', {
 	value: { supports: jest.fn(() => true) },
 	writable: true,
 });
+
+window.matchMedia =
+	window.matchMedia ||
+	function () {
+		return {
+			matches: false,
+			addListener: function () {},
+			removeListener: function () {},
+		};
+	};

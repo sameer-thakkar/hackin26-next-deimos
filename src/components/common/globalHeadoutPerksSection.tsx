@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { AnimationItem } from 'lottie-web';
+import React, { memo, useEffect, useRef } from 'react';
+import type { AnimationItem } from 'lottie-web';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -193,4 +193,4 @@ const WhyHeadoutSection = () => {
 	);
 };
 
-export default React.memo(WhyHeadoutSection);
+export default memo(WhyHeadoutSection);
