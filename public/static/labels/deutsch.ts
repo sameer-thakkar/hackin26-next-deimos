@@ -2214,4 +2214,9 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	},
 
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Jetzt bezahlen',
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Gesamtbetrag für {0} Ticket',
+		PLURAL: 'Gesamtbetrag für {0} Tickets',
+	},
 };

@@ -160,7 +160,11 @@ const AccordionHeading = styled.div<{
 	}
 `;
 
-const PageWrapper = styled.div<{ isDesktop?: boolean; isExperiment?: boolean }>`
+const PageWrapper = styled.div<{
+	isDesktop?: boolean;
+	isExperiment?: boolean;
+	isMb?: boolean;
+}>`
 	display: flex;
 	max-width: 1200px;
 	gap: ${({ isExperiment }) => (isExperiment ? '1.5rem' : '0')};
@@ -173,6 +177,8 @@ const PageWrapper = styled.div<{ isDesktop?: boolean; isExperiment?: boolean }>`
                 padding: 0 1.5rem;
             }`
 			: `margin: 32px auto 0;`}
+	${({ isDesktop, isExperiment, isMb }) =>
+		isDesktop && isExperiment && isMb && 'padding-bottom: 5rem !important;'}
 `;
 
 const BookingBoxWrapper = styled.div`
@@ -1128,15 +1134,13 @@ const BroadwaySelectPage = ({
 			customIcon={<ChevronWithBoundingBox />}
 			onOpen={() => {
 				if (isExperiment) {
-					if (!isDesktop) {
-						setTimeout(() => {
-							moveContainer(
-								window,
-								seatSelectionRef?.current as HTMLDivElement,
-								50,
-							);
-						}, 300);
-					}
+					setTimeout(() => {
+						moveContainer(
+							window,
+							seatSelectionRef?.current as HTMLDivElement,
+							50,
+						);
+					}, 300);
 				} else {
 					setTimeout(() => {
 						moveContainer(
@@ -1637,7 +1641,11 @@ const BroadwaySelectPage = ({
 			<Conditional if={isDesktop}>
 				<BookingFlowHeader headerRef={bookingHeaderRef} />
 			</Conditional>
-			<PageWrapper isExperiment={isExperiment} isDesktop={isDesktop}>
+			<PageWrapper
+				isMb={mbName}
+				isExperiment={isExperiment}
+				isDesktop={isDesktop}
+			>
 				<BookingWrapper
 					isExperiment={isExperiment}
 					isDesktop={isDesktop}

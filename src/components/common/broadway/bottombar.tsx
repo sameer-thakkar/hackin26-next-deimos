@@ -118,7 +118,12 @@ const BroadwayBottombar = ({
 				<SelectionContainer>
 					<div className='pricing'>
 						<span className='price-label'>
-							Total for {pax} tickets
+							{strings.formatString(
+								pax > 1
+									? strings.TOTAL_PAX_BROADWAY.PLURAL
+									: strings.TOTAL_PAX_BROADWAY.SINGULAR,
+								pax,
+							)}
 						</span>
 						<div className='pricing-value'>{variantPrice}</div>
 					</div>

@@ -2192,4 +2192,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SEAT_RESERVATION_FEE: 'Stoelreservering',
 		FEE: 'Kosten',
 	},
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Totaal voor {0} ticket',
+		PLURAL: 'Totaal voor {0} ticketss',
+	},
 };

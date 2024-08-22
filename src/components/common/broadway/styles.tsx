@@ -17,7 +17,7 @@ export const SeatingChartWrapper = styled.div<{
 	$showSvg: boolean;
 }>`
 	width: 100%;
-	height: ${({ $isDesktop }) => ($isDesktop ? '30rem' : '16.5rem')};
+	height: ${({ $isDesktop }) => ($isDesktop ? '30rem' : '20rem')};
 	display: flex;
 	align-items: center;
 	justify-content: center;

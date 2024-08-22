@@ -2212,4 +2212,9 @@ export const IT = {
 	},
 
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Paga ora',
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Totale per {0} biglietto',
+		PLURAL: 'Totale per {0} biglietti',
+	},
 };

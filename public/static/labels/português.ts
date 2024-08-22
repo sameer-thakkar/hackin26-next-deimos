@@ -2213,4 +2213,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
 		FEE: 'Taxa',
 	},
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Total para {0} ingresso',
+		PLURAL: 'Total para {0} ingressos',
+	},
 };

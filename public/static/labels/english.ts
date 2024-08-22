@@ -2259,4 +2259,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		FEE: 'Fee',
 	},
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Confirm & pay',
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Total for {0} tickets',
+		PLURAL: 'Total for {0} tickets',
+	},
 };
