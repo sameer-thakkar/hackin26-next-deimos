@@ -395,7 +395,7 @@ const validateBookingDataOnCheckoutPage = ({
 	const customPaymentFieldError = () => {
 		if (finalPrice === 0) return '';
 
-		const customFields = supportedPaymentMethods.find(
+		const customFields = supportedPaymentMethods?.find(
 			(paymentMethodInfo: any) =>
 				paymentMethodInfo.paymentMethod === paymentMethod,
 		)?.customFields;

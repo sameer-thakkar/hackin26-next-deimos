@@ -207,7 +207,7 @@ export const moveContainer = (
 	childElement: HTMLElement,
 	offset = 0,
 ) => {
-	const childPositionRelativeToParent = childElement.offsetTop - offset;
+	const childPositionRelativeToParent = childElement?.offsetTop - offset;
 	parentContainer.scrollTo({
 		top: childPositionRelativeToParent,
 		behavior: 'smooth',
