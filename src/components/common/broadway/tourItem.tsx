@@ -102,7 +102,7 @@ const TourItem = ({
 			tour?.id === selectedTourId &&
 			!isElementInViewport(
 				tourItemRef.current,
-				340,
+				376,
 				selectedTourId ? 76 : 0,
 			)
 		) {
