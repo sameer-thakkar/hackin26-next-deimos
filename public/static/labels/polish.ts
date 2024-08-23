@@ -1268,6 +1268,7 @@ export const PL = {
 	WELCOME_TOAST: 'Witaj, {0}',
 	PLUS_MORE: '+{0} więcej',
 	SELECT_TICKET: 'Wybierz bilet',
+	SELECT_PREFERRED_LANGUAGE: 'Wybierz swój język',
 	SELECT_PREFERRED_DATE: 'Wybierz preferowaną datę',
 	SELECT_PREFERRED_TIME: 'Wybierz preferowaną godzinę',
 	WHEN_DO_YOU_WANT_TO_GO: 'Kiedy chcesz się wybrać?',
