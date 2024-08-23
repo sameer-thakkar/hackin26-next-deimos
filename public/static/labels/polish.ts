@@ -2028,4 +2028,9 @@ export const PL = {
 	DID_YOU_KNOW: 'Wiesz to?',
 	GUEST_GUIDELINES: 'Wskazówki dla gości',
 	NEAREST_TRAM_STATION: 'Nearest Tram station',
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Łączna cena za {0} bilet',
+		PLURAL: 'Łączna cena (bilety: {0})',
+	},
 };

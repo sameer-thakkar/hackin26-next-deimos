@@ -2237,4 +2237,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SEAT_RESERVATION_FEE: 'Frais de réservation de siège',
 		FEE: 'Frais',
 	},
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Total pour {0} billet',
+		PLURAL: 'Total pour {0} billets',
+	},
 };

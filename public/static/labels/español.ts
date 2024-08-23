@@ -2248,4 +2248,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SEAT_RESERVATION_FEE: 'Tasa de reserva de asiento',
 		FEE: 'Tasa',
 	},
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Total por {0} entrada',
+		PLURAL: 'Total por {0} entradas',
+	},
 };
