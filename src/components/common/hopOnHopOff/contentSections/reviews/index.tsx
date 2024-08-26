@@ -27,6 +27,7 @@ const ReviewSectionWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
+		padding-bottom: 172px;
 		.title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		}
@@ -41,8 +42,13 @@ const HopOnHopOffReviewsSection = ({ tgid }: { tgid: number }) => {
 	const { query } = useRouter();
 	const product = useSelector(state => getProduct(state, tgid));
 	const { reviewsDetails, topReviews } = product;
-	const { reviewsCount, averageRating, showRatings, reviewCountries } =
-		reviewsDetails;
+	const {
+		reviewsCount,
+		averageRating,
+		showRatings,
+		reviewCountries,
+		ratingsSplit,
+	} = reviewsDetails;
 
 	if (!(showRatings && topReviews && topReviews.length > 0)) return null;
 
@@ -64,6 +70,7 @@ const HopOnHopOffReviewsSection = ({ tgid }: { tgid: number }) => {
 					averageRating={averageRating}
 					showCount={5}
 					compactHeader
+					ratingsSplit={ratingsSplit ?? {}}
 				/>
 			</Conditional>
 		</ReviewSectionWrapper>
