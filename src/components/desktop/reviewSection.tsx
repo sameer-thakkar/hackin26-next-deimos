@@ -525,36 +525,37 @@ const ReviewSection = ({
 					<ReviewElementsWrapper>
 						{reviewSectionComps}
 					</ReviewElementsWrapper>
-					{collapsed ? (
-						<Conditional
-							if={
-								showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
-								showCount < totalReviews
-							}
-						>
-							<Link
-								// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message
-								as={reviewsPageUrl}
-								href={`${
-									params.lang ? `/[lang]` : ''
-								}/reviews/[id][...slug]`}
-								target='_blank'
-								rel='nofollow noreferrer noopener'
-								aria-label={strings.RP_SHOW_ALL_REVIEWS}
-							>
-								{/* prevent accordion collapse on click */}
-								<ShowMoreButton onClick={handleShowAllClick}>
-									<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
+					<Conditional if={showCount >= DEFAULT_TOP_REVIEWS_COUNT}>
+						{collapsed ? (
+							<Conditional if={showCount < totalReviews}>
+								<Link
+									// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message
+									as={reviewsPageUrl}
+									href={`${
+										params.lang ? `/[lang]` : ''
+									}/reviews/[id][...slug]`}
+									target='_blank'
+									rel='nofollow noreferrer noopener'
+									aria-label={strings.RP_SHOW_ALL_REVIEWS}
+								>
+									{/* prevent accordion collapse on click */}
+									<ShowMoreButton
+										onClick={handleShowAllClick}
+									>
+										<LSpan>
+											{strings.RP_SHOW_ALL_REVIEWS}
+										</LSpan>
+									</ShowMoreButton>
+								</Link>
+							</Conditional>
+						) : (
+							<Conditional if={showCount < totalReviews}>
+								<ShowMoreButton onClick={onShowMoreClick}>
+									<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
 								</ShowMoreButton>
-							</Link>
-						</Conditional>
-					) : (
-						<Conditional if={showCount < totalReviews}>
-							<ShowMoreButton onClick={onShowMoreClick}>
-								<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
-							</ShowMoreButton>
-						</Conditional>
-					)}
+							</Conditional>
+						)}
+					</Conditional>
 				</>
 			</Conditional>
 		</Wrapper>
