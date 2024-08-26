@@ -70,7 +70,6 @@ export const fetchCartRecommendations = async (
 	const options = {
 		method: 'GET',
 		headers: {
-			'Content-Type': 'application/json',
 			...(req ? { cookie: req?.header?.cookie } : {}),
 		},
 	};
