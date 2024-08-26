@@ -24,7 +24,10 @@ import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
-import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+import {
+	DEFAULT_TOP_REVIEWS_COUNT,
+	HSID_DEFAULT_VALUE,
+} from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -129,6 +132,9 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		if (this.props.showSortOption) {
 			return this.state.allReviews.slice(0, showCount);
 		}
+
+		if (!this.props.userReviews || this.props.userReviews.length === 0)
+			return [];
 
 		return this.props.userReviews.slice(0, showCount);
 	};
@@ -319,15 +325,17 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					/>
 				</Conditional>
 
-				<Conditional if={travelerMediaData}>
-					<TravelerMedia
-						{...travelerMediaData!}
-						fetchReviews={fetchTravelerMedia}
-						lang={currentLanguage}
-						tgid={id}
-					/>
+				<Conditional if={travelerMediaData && travelerMediaData.total}>
+					<>
+						<TravelerMedia
+							{...travelerMediaData!}
+							fetchReviews={fetchTravelerMedia}
+							lang={currentLanguage}
+							tgid={id}
+						/>
 
-					<Divider />
+						<Divider />
+					</>
 				</Conditional>
 
 				<Conditional if={showSortOption}>
@@ -341,25 +349,36 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					/>
 				</Conditional>
 
-				{reviewSectionComps}
+				<Conditional if={userReviews && userReviews.length > 0}>
+					<>
+						{reviewSectionComps}
 
-				<Conditional if={showCount < this.getShowAllReviewsCount()}>
-					{collapsed ? (
-						<ShowMoreButton onClick={this.onCollapsedShowMoreClick}>
-							<LSpan className='show-more-text'>
-								{strings.RP_SHOW_ALL_REVIEWS}
-							</LSpan>
-						</ShowMoreButton>
-					) : (
-						<ShowMoreButton
-							className='show-more-button'
-							onClick={this.onShowMoreClick}
+						<Conditional
+							if={
+								showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
+								showCount < this.getShowAllReviewsCount()
+							}
 						>
-							<LSpan className='show-more-text'>
-								{strings.PPPR_SHOW_MORE_CTA}
-							</LSpan>
-						</ShowMoreButton>
-					)}
+							{collapsed ? (
+								<ShowMoreButton
+									onClick={this.onCollapsedShowMoreClick}
+								>
+									<LSpan className='show-more-text'>
+										{strings.RP_SHOW_ALL_REVIEWS}
+									</LSpan>
+								</ShowMoreButton>
+							) : (
+								<ShowMoreButton
+									className='show-more-button'
+									onClick={this.onShowMoreClick}
+								>
+									<LSpan className='show-more-text'>
+										{strings.PPPR_SHOW_MORE_CTA}
+									</LSpan>
+								</ShowMoreButton>
+							)}
+						</Conditional>
+					</>
 				</Conditional>
 			</Wrapper>
 		);

@@ -23,7 +23,11 @@ import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 import type { TReviewMedia } from 'ReduxTypes/review';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
+import {
+	DEFAULT_REVIEWER_NAME,
+	LANGUAGE_SORT_ORDER,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -88,7 +92,11 @@ export default function ReviewElement({
 		LANGUAGE_SORT_ORDER.includes(sourceLanguage.toLowerCase());
 
 	const getCapitalizedFirstName = () => {
-		return capitalizeFirstLetter(getFirstName(nonCustomerName));
+		return capitalizeFirstLetter(
+			nonCustomerName.toLowerCase().trim() === DEFAULT_REVIEWER_NAME
+				? nonCustomerName
+				: getFirstName(nonCustomerName),
+		);
 	};
 
 	const toggleReviewContent = () => {

@@ -2879,3 +2879,7 @@ export const HOHO_ALLOWED_CITIES = ['BARCELONA', 'PARIS'];
 
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
+
+export const DEFAULT_REVIEWER_NAME = 'headout guest';
+
+export const DEFAULT_TOP_REVIEWS_COUNT = 5;

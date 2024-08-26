@@ -32,7 +32,10 @@ import { getTravelerMedia } from 'Utils/stateUtils';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+import {
+	DEFAULT_TOP_REVIEWS_COUNT,
+	HSID_DEFAULT_VALUE,
+} from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -323,13 +326,15 @@ const ReviewSection = ({
 
 	const getProcessedReviews = (showCount = 3) => {
 		if (!showSortOption) {
+			if (!userReviews) return [];
+
 			return userReviews.slice(0, showCount);
 		}
 
 		return reviews.slice(0, showCount);
 	};
 
-	if (!product || !userReviews) {
+	if (!product) {
 		return null;
 	}
 	const { reviewsDetails } = product;
@@ -399,7 +404,11 @@ const ReviewSection = ({
 
 	return (
 		<Wrapper>
-			<Ratings $hideBottomBorder={!!reviewCountries?.countries?.length}>
+			<Ratings
+				$hideBottomBorder={
+					!userReviews || !!reviewCountries?.countries?.length
+				}
+			>
 				<RatingsStarsAndAverage
 					ratingsCount={ratingsCount}
 					averageRating={averageRating}
@@ -511,33 +520,43 @@ const ReviewSection = ({
 					</Conditional>
 				</SortContainer>
 			</Conditional>
-
-			<ReviewElementsWrapper>{reviewSectionComps}</ReviewElementsWrapper>
-			{collapsed ? (
-				<Conditional if={showCount < totalReviews}>
-					<Link
-						// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message
-						as={reviewsPageUrl}
-						href={`${
-							params.lang ? `/[lang]` : ''
-						}/reviews/[id][...slug]`}
-						target='_blank'
-						rel='nofollow noreferrer noopener'
-						aria-label={strings.RP_SHOW_ALL_REVIEWS}
-					>
-						{/* prevent accordion collapse on click */}
-						<ShowMoreButton onClick={handleShowAllClick}>
-							<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
-						</ShowMoreButton>
-					</Link>
-				</Conditional>
-			) : (
-				<Conditional if={showCount < totalReviews}>
-					<ShowMoreButton onClick={onShowMoreClick}>
-						<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
-					</ShowMoreButton>
-				</Conditional>
-			)}
+			<Conditional if={reviews && reviews.length > 0}>
+				<>
+					<ReviewElementsWrapper>
+						{reviewSectionComps}
+					</ReviewElementsWrapper>
+					{collapsed ? (
+						<Conditional
+							if={
+								showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
+								showCount < totalReviews
+							}
+						>
+							<Link
+								// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message
+								as={reviewsPageUrl}
+								href={`${
+									params.lang ? `/[lang]` : ''
+								}/reviews/[id][...slug]`}
+								target='_blank'
+								rel='nofollow noreferrer noopener'
+								aria-label={strings.RP_SHOW_ALL_REVIEWS}
+							>
+								{/* prevent accordion collapse on click */}
+								<ShowMoreButton onClick={handleShowAllClick}>
+									<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
+								</ShowMoreButton>
+							</Link>
+						</Conditional>
+					) : (
+						<Conditional if={showCount < totalReviews}>
+							<ShowMoreButton onClick={onShowMoreClick}>
+								<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
+							</ShowMoreButton>
+						</Conditional>
+					)}
+				</>
+			</Conditional>
 		</Wrapper>
 	);
 };

@@ -1119,13 +1119,7 @@ class ProductPageElements extends ProductPageBase {
 									/>
 								</Conditional>
 
-								<Conditional
-									if={
-										showRatings &&
-										topReviews &&
-										topReviews.length > 0
-									}
-								>
+								<Conditional if={showRatings}>
 									<div id='reviews-section'>
 										<AccordionContentSection
 											heading={strings.REVIEWS.plural}
