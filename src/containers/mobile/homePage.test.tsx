@@ -7,6 +7,7 @@ import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
 import { mockAPICall, renderWithEnv } from 'Tests/helper';
 
+import * as dateUtils from 'Utils/dateUtils';
 import * as genUtils from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -31,6 +32,12 @@ jest.mock('Utils/platformUtils', () => ({
 	isDesktop: () => false,
 }));
 
+jest.mock('utils/dateUtils', () => ({
+	__esModule: true,
+	...jest.requireActual('utils/dateUtils'),
+	checkLastVisitedInDays: jest.fn(),
+}));
+
 beforeAll(async () => {
 	await preloadAll();
 });
@@ -39,6 +46,12 @@ beforeEach(() => {
 	jest.restoreAllMocks();
 
 	jest.spyOn(PlatformUtils, 'isDesktop').mockImplementation(() => false);
+
+	(store as any).get.mockReturnValue(recentlyViewedEntities);
+	(genUtils.generateRandomArray as jest.Mock).mockImplementation(range => {
+		return Array.from({ length: range }, (_, i) => i);
+	});
+	(dateUtils.checkLastVisitedInDays as jest.Mock).mockReturnValue(true);
 });
 
 describe('Mobile >> Home Page', () => {
@@ -77,12 +90,6 @@ describe('Mobile >> Home Page', () => {
 	 */
 	it('should render the HOME Page successfully', async () => {
 		const initialState = cloneDeep(initialStateHomePage);
-		(store as any).get.mockReturnValue(recentlyViewedEntities);
-		(genUtils.generateRandomArray as jest.Mock).mockImplementation(
-			range => {
-				return Array.from({ length: range }, (_, i) => i);
-			},
-		);
 
 		const { container, asFragment } = renderWithEnv(
 			<HomePageMobile

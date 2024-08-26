@@ -7,11 +7,12 @@ import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
 import { renderWithEnv } from 'Tests/helper';
 
+import * as dateUtils from 'Utils/dateUtils';
+
 import {
 	initialStateHomePage,
 	recentlyViewedEntities,
 } from 'Constants/mocks/homePage';
-import { strings } from 'Constants/strings';
 
 import RecentlyViewedListWrapper from './recentlyViewedListWrapper';
 
@@ -23,8 +24,18 @@ jest.mock('Hooks/useSwiperArrows', () => ({
 	}),
 }));
 
+jest.mock('utils/dateUtils', () => ({
+	__esModule: true,
+	...jest.requireActual('utils/dateUtils'),
+	checkLastVisitedInDays: jest.fn(),
+}));
+
 beforeAll(async () => {
 	await preloadAll();
+});
+
+beforeEach(() => {
+	(dateUtils.checkLastVisitedInDays as jest.Mock).mockReturnValue(true);
 });
 
 afterEach(() => {
