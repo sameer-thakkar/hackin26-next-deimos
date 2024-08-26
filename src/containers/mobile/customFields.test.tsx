@@ -44,7 +44,7 @@ const remainingUserField = [
 	},
 ];
 
-describe('desktop >> customFields', () => {
+describe('mobile >> customFields', () => {
 	it('should render the component successfully with only primary guest details', () => {
 		const { container } = renderWithEnv(<CustomFieldsContainer />, {
 			initialState: initialStateForSelectMultiDate,

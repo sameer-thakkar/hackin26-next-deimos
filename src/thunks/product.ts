@@ -69,6 +69,7 @@ export const fetchProduct =
 		const langParam = getApiLanguageParameter(lang);
 		const currencyCode =
 			getCurrentCurrency(getState()) || clientCurrencyCode;
+
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const secondaryCityParam = secondaryCity
 			? `secondary-city=${secondaryCity}`

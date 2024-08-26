@@ -1,3 +1,5 @@
+import { BreakupResponse } from 'src/types/breakup';
+
 import { FEE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -6,10 +8,11 @@ enum pricePaybleDiscountTypes {
 	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
 	HEADOUT_DISCOUNT = 'HEADOUT_DISCOUNT',
 	MEMBERSHIP_DISCOUNT = 'MEMBERSHIP_DISCOUNT',
+	CART_CHECKOUT_DISCOUNT = 'CART_CHECKOUT_DISCOUNT',
 }
 
-export const getBreakupObject = (booking: any) =>
-	booking?.breakup?.[String(booking?.selectedVariantId)];
+export const getBreakupObject = (state: any): BreakupResponse =>
+	state?.breakupStore?.breakupResponse;
 
 export const getPriceBreakup = (breakup: any) => {
 	if (!breakup) return undefined;
@@ -28,16 +31,19 @@ export const getBookingPriceBreakupList = (breakup: any) =>
 export const getFirstBookingPricePayableBreakup = (breakup: any) =>
 	getBookingPriceBreakupList(breakup)?.[0]?.pricePayableBreakup;
 
-export const getBookingPricePayableBreakup = (breakup: any, tourIndex: any) =>
-	getBookingPriceBreakupList(breakup)?.[tourIndex]?.pricePayableBreakup;
-
-export const getBookingPriceBreakup = (breakup: any, tourId: string) =>
-	getBookingPriceBreakupList(breakup)?.find(
-		(paxBreakup: any) => paxBreakup?.tourId === Number(tourId),
-	);
+export const getBookingPriceBreakup = (breakup: any, tourId: string) => {
+	const tourBreakupObject =
+		getPriceBreakup(breakup)?.variantBookingPriceBreakupByTourId?.[tourId];
+	return tourBreakupObject;
+};
 
 export const getBookingPriceBreakupByPaxType = (breakup: any, tourId: string) =>
 	getBookingPriceBreakup(breakup, tourId)?.priceBreakupByPaxType;
+
+export const getBookingPricePayableBreakup = (
+	breakup: BreakupResponse,
+	tourId: string,
+) => getBookingPriceBreakup(breakup, tourId)?.pricePayableBreakup;
 
 export const getPricePayableUsd = (booking: any) => {
 	if (!booking) return null;
@@ -54,9 +60,14 @@ export const getAdditionalInfoBreakup = (breakup: any) => {
 };
 
 // Wallet credits that will be used for current booking.
-export const getWalletCreditsUsedForBooking = (breakup: any) => {
+export const getWalletCreditsUsedForBooking = (
+	breakup: any,
+	tourId?: string,
+) => {
 	if (!breakup) return null;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
 	const walletObj = pricePayableBreakup
 		? pricePayableBreakup.find(
 				(item: any) => item?.type === pricePaybleDiscountTypes.WALLET,
@@ -104,9 +115,11 @@ export const getCouponCashbackAmount = (breakup: any) => {
 	return couponCashback ? couponCashback?.value : undefined;
 };
 
-export const getDiscount = (breakup: any) => {
+export const getDiscount = (breakup: any, tourId?: string) => {
 	if (!breakup) return null;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
 	const discountObj = pricePayableBreakup
 		? pricePayableBreakup?.find(
 				(item: any) =>
@@ -116,9 +129,26 @@ export const getDiscount = (breakup: any) => {
 	return discountObj ? discountObj?.value * -1 : null;
 };
 
-export const getInventoryDiscount = (breakup: any) => {
+export const getCartCheckoutDiscount = (breakup: any, tourId?: string) => {
 	if (!breakup) return null;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
+	const discountObj = pricePayableBreakup
+		? pricePayableBreakup?.find(
+				(item: any) =>
+					item?.type ===
+					pricePaybleDiscountTypes.CART_CHECKOUT_DISCOUNT,
+		  )
+		: null;
+	return discountObj ? discountObj?.value * -1 : null;
+};
+
+export const getInventoryDiscount = (breakup: any, tourId?: string) => {
+	if (!breakup) return null;
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
 	const discountObj = pricePayableBreakup
 		? pricePayableBreakup.find(
 				(item: any) =>
@@ -128,9 +158,11 @@ export const getInventoryDiscount = (breakup: any) => {
 	return discountObj ? discountObj?.value * -1 : null;
 };
 
-export const getExtraChargesList = (breakup: any) => {
+export const getExtraChargesList = (breakup: any, tourId?: string | null) => {
 	if (!breakup) return undefined;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
 	let extraCharges = pricePayableBreakup?.find(
 		(item: any) => item?.type === 'EXTRA_CHARGES',
 	);
@@ -240,9 +272,16 @@ export const getRetailPriceInUSD = (breakup: any) => {
 };
 
 /* Saved price =  inventory discount + coupon discount */
-export const getPriceSaved = (
-	breakup: any, // @ts-expect-error TS(2531): Object is possibly 'null'.
-) => getInventoryDiscount(breakup) + getDiscount(breakup);
+export const getPriceSaved = (breakup: any) => {
+	const invDiscount = getInventoryDiscount(breakup);
+	const promoDiscount = getDiscount(breakup);
+	const cartCheckoutDiscount = getCartCheckoutDiscount(breakup);
+	let totalDiscount = 0;
+	if (invDiscount) totalDiscount += invDiscount;
+	if (promoDiscount) totalDiscount += promoDiscount;
+	if (cartCheckoutDiscount) totalDiscount += cartCheckoutDiscount;
+	return totalDiscount;
+};
 
 export const getTotalPriceOfSeats = (seats: any, currency: any) => {
 	if (Array.isArray(seats) && seats.length) {
@@ -255,10 +294,9 @@ export const getTotalPriceOfSeats = (seats: any, currency: any) => {
 	return '';
 };
 
-export const getHeadoutDiscountPercentage = (booking: any) => {
-	if (!booking) return 0;
+export const getHeadoutDiscountPercentage = (breakup: BreakupResponse) => {
+	if (!breakup) return 0;
 
-	const breakup = getBreakupObject(booking);
 	const pricePayable = getPricePayable(breakup);
 	const inventoryDiscount = getInventoryDiscount(breakup);
 
@@ -296,9 +334,11 @@ export const hasUnitPricePerPaxChanged = (breakup: any, prevBreakup: any) => {
 	);
 };
 
-export const getHeadoutMembershipDiscount = (breakup: any) => {
+export const getHeadoutMembershipDiscount = (breakup: any, tourId?: string) => {
 	if (!breakup) return null;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
+	const pricePayableBreakup = tourId
+		? getBookingPricePayableBreakup(breakup, tourId)
+		: getPricePayableBreakup(breakup);
 	const membershipDiscountObj = pricePayableBreakup
 		? pricePayableBreakup?.find(
 				(item: any) =>
@@ -385,4 +425,17 @@ export const getFeeLabel = (feeType: string) => {
 		default:
 			return strings.FEE_TYPES.FEE;
 	}
+};
+
+export const getModifiedBreakupObject = (breakup: BreakupResponse) => {
+	breakup.priceBreakup.variantBookingPriceBreakupByTourId =
+		breakup?.priceBreakup?.variantBookingPriceBreakupList
+			?.flatMap(e => e.bookingPriceBreakupList)
+			.reduce((acc, curr) => {
+				return {
+					...(acc ?? {}),
+					[String(curr.tourId)]: curr,
+				};
+			}, {});
+	return { ...breakup };
 };

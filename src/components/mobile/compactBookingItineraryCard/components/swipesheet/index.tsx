@@ -55,11 +55,13 @@ export const ItinerarySwipeSheet = ({
 	isCombo,
 	closeSwipeSheet,
 	isOpen,
+	id,
 }: {
 	isOpen: boolean;
 	isCombo: boolean;
 	imageUrl: string;
 	tourName: string;
+	id: string;
 	seatNumbers?: string[];
 	closeSwipeSheet: (position: string) => void;
 }) => {
@@ -160,17 +162,20 @@ export const ItinerarySwipeSheet = ({
 					<RenderOneOf positionalConditions={[isCombo, true]}>
 						<ComboItinerarySheet
 							tourName={tourName}
+							id={id}
 							imageUrl={imageUrl}
 							tooltipRef={tooltipRef}
 						/>
 						<DefaultFlowSheet
 							seatNumbers={seatNumbers}
+							id={id}
 							tourName={tourName}
 							imageUrl={imageUrl}
 							tooltipRef={tooltipRef}
 						/>
 					</RenderOneOf>
 					<TotalPayable
+						id={id}
 						isOverflowing={isOverflowing}
 						isInView={isDefaultTotalPayableSectionInView}
 						totalPayableRef={totalPayableRef}

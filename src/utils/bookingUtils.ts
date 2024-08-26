@@ -4,6 +4,9 @@ import {
 	customUserFieldModelType,
 	customUserFieldType,
 } from 'Models/customField';
+import { Booking, BookingDetailsPayload } from 'src/types/booking';
+import { BreakupResponse } from 'src/types/breakup';
+import { Pricing } from 'src/types/pricing';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
@@ -17,7 +20,6 @@ import {
 import {
 	getBillableCurrencyCode,
 	getBillablePrice,
-	getBreakupObject,
 	getPricePayable,
 } from 'Utils/breakupUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
@@ -297,14 +299,17 @@ export const getConstructedDateTimeData = (booking: any, pricing: any) => {
 };
 
 export const getTicketDescription = (booking: any, pricing: any) => {
-	const { selectedTourId: tourId } = booking;
+	const { selectedTourId: tourId } = booking ?? {};
 	if (!tourId) return null;
-	const tourCount = pricing?.tours.length;
-	const { variantName } = getTour(pricing, tourId);
+	if (!pricing) return '';
+
+	const tourCount = pricing.tours?.length;
+	const { variantName } = getTour(pricing, parseInt(tourId));
 	return tourCount > 1 ? variantName : '';
 };
 
 export const getPeopleDisplayDescription = (booking: any, pricing: any) => {
+	if (!booking) return '';
 	const { selectionMap, groupSize } = booking;
 	const selections = getPeopleSelections(booking, pricing);
 
@@ -494,8 +499,8 @@ export const getPriceProfile = (pricing: any, booking: any) => {
 		return inventory.priceProfile;
 	}
 
-	const { seatmapEmbeddedUrl } = pricing;
-	const { seatMapInfo } = booking;
+	const { seatmapEmbeddedUrl } = pricing ?? {};
+	const { seatMapInfo } = booking ?? {};
 
 	if (seatmapEmbeddedUrl && seatMapInfo) {
 		return seatMapInfo.map((info: any) => ({
@@ -752,15 +757,19 @@ export const updateBookingDateTimezone = (bookingDetails: any) => {
 };
 
 export const getBookingDetails = ({
-	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
 	pricing,
-	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
-	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
 	comment,
-	// @ts-expect-error TS(7031): Binding element 'reserveSessionId' implicitly has ... Remove this comment to see the full error message
 	reserveSessionId,
+	breakup,
 	isExternalSeatmap = false,
+}: {
+	pricing: Pricing;
+	booking: Booking;
+	comment?: string;
+	reserveSessionId?: string;
+	breakup: BreakupResponse;
+	isExternalSeatmap?: boolean;
 }) => {
 	const {
 		id,
@@ -785,7 +794,6 @@ export const getBookingDetails = ({
 		selectedDate,
 		selectedTime,
 	);
-	const breakup = getBreakupObject(booking);
 	const pricePayable = Number(getPricePayable(breakup));
 	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
@@ -825,173 +833,124 @@ export const getBookingDetails = ({
 };
 
 export const getBreakupRequest = ({
-	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
-	pricing,
-	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
-	booking,
+	productIdPricingMap,
+	bookings,
 	applyingPromo = true,
-	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
 	comment,
 	isExternalSeatmap = false,
-}) => {
-	const {
-		id,
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectionMap,
-		groupSize,
-		promoObject,
-		seatMapInfo,
-		itineraryComment,
-		language: clientLanguage,
-		selectedVariantId,
-	} = booking;
-	const priceProfile = getPriceProfile(pricing, booking);
-	const appliedPromoCode =
-		applyingPromo && promoObject && promoObject?.isApplied
-			? promoObject?.appliedPromoCode
-			: null;
-	const couponCode =
-		applyingPromo && promoObject
-			? promoObject?.promoCode
-			: appliedPromoCode;
-	const peopleProfile = getPeopleProfile({
-		selectionMap,
-		groupSize,
-		priceProfile,
-	});
-	const time = getFirstAvailableTimeInTourDate(
-		pricing,
-		selectedTourId,
-		selectedDate,
-		selectedTime,
-	);
-
-	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
-	const clientTimezone = getLocalTimezone();
-	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
-
-	const isAirportTransfersFlow = !!booking.airportTransfers?.quoteId;
-	const reserveSessionId = getBookingReserveSessionId(booking, id);
-
-	const bookingDetails = {
-		comment: `${getSmartLookUrl() || ''} | ${
-			getClarityUrl() ?? ''
-		} ${comment}`,
-		inventoryDate: selectedDate,
-		inventoryTime: time,
-		tourGroupId: id,
-		tourId: selectedTourId,
-		peopleProfile,
-		pricePayable,
-		seatInfos: isExternalSeatmap ? null : seatMapInfo,
-		clientLanguage,
-		billableValue,
-		itineraryComment,
-		clientTimezone,
-		...(reserveSessionId
-			? {
-					reserveSessionId,
-			  }
-			: {}),
-		...(isAirportTransfersFlow
-			? {
-					airportTransferQuoteId: booking.airportTransfers.quoteId,
-			  }
-			: {}),
-	};
-
-	const variantBookingBreakupDetails = {
-		bookingDetailsList: [bookingDetails],
-		productId: Number(id),
-		variantId: Number(selectedVariantId),
-	};
-
-	return {
-		variantBookingBreakupRequestList: [variantBookingBreakupDetails],
-		clientCurrency,
-		couponCode,
-	};
-};
-
-export const getAirportTransfersBreakupPayload = ({
-	booking,
-	pricing,
-	applyingPromo = true,
-	comment,
+	breakup,
+	id,
+	fetchBreakupForAllBookings,
 }: {
-	booking: any;
-	pricing: any;
-	applyingPromo: boolean;
+	productIdPricingMap: {
+		[productId: number]: Pricing;
+	};
+	bookings: {
+		[tgid: number]: Booking;
+	};
+	applyingPromo?: boolean;
 	comment?: string;
+	isExternalSeatmap?: boolean;
+	fetchBreakupForAllBookings?: boolean;
+	breakup: BreakupResponse;
+	id: number;
 }) => {
-	const {
-		id,
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectionMap,
-		groupSize,
-		promoObject,
-		seatMapInfo,
-		itineraryComment,
-		language: clientLanguage,
-		selectedVariantId,
-	} = booking;
-	const priceProfile = getPriceProfile(pricing, booking);
+	const allBookings = fetchBreakupForAllBookings
+		? Object.values(bookings)
+		: [bookings[id]];
+
+	const variantBookingBreakupRequestList = allBookings.map(booking => {
+		const {
+			id,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectionMap,
+			groupSize,
+			seatMapInfo,
+			itineraryComment,
+			language: clientLanguage,
+			selectedVariantId,
+			airportTransfers,
+		} = booking;
+
+		const pricing = productIdPricingMap[id];
+
+		const priceProfile = getPriceProfile(pricing, booking);
+
+		const pricePayable = Number(getPricePayable(breakup));
+
+		const peopleProfile = getPeopleProfile({
+			selectionMap,
+			groupSize,
+			priceProfile,
+		});
+		const time = getFirstAvailableTimeInTourDate(
+			pricing,
+			selectedTourId,
+			selectedDate,
+			selectedTime,
+		);
+		const clientTimezone = getLocalTimezone();
+
+		const billableValue = breakup?.billablePrice?.value;
+
+		const bookingDetails = {
+			comment: `${getSmartLookUrl() || ''} | ${
+				getClarityUrl() ?? ''
+			} ${comment}`,
+			inventoryDate: selectedDate,
+			inventoryTime: time,
+			tourGroupId: String(id),
+			tourId: String(selectedTourId),
+			peopleProfile,
+			pricePayable,
+			seatInfos: isExternalSeatmap ? null : seatMapInfo,
+			clientLanguage,
+			billableValue,
+			itineraryComment,
+			clientTimezone,
+		} as BookingDetailsPayload;
+
+		const reserveSessionId = getBookingReserveSessionId(
+			booking,
+			booking.id,
+		);
+
+		if (reserveSessionId) {
+			bookingDetails.reserveSessionId = reserveSessionId;
+		}
+
+		const isAirportTransfersFlow = !!airportTransfers?.quoteId;
+
+		if (isAirportTransfersFlow && airportTransfers?.quoteId) {
+			bookingDetails.pricePayable = 0;
+
+			bookingDetails.airportTransferQuoteId = airportTransfers.quoteId;
+		}
+
+		return {
+			bookingDetailsList: [bookingDetails],
+			productId: Number(booking.id),
+			variantId: Number(selectedVariantId),
+		};
+	});
+
+	const promoObject = bookings[id]?.promoObject;
+
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
 			? promoObject?.appliedPromoCode
 			: null;
+
 	const couponCode =
 		applyingPromo && promoObject
 			? promoObject?.promoCode
 			: appliedPromoCode;
-	const peopleProfile = getPeopleProfile({
-		selectionMap,
-		groupSize,
-		priceProfile,
-	});
-	const time = getFirstAvailableTimeInTourDate(
-		pricing,
-		selectedTourId,
-		selectedDate,
-		selectedTime,
-	);
-	const clientTimezone = getLocalTimezone();
-	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
-	const quoteId = booking.airportTransfers.quoteId;
-
-	const bookingDetails = {
-		airportTransferQuoteId: quoteId,
-		comment: `${getSmartLookUrl() || ''} | ${
-			getClarityUrl() ?? ''
-		} ${comment}`,
-		inventoryDate: selectedDate,
-		inventoryTime: time,
-		tourGroupId: id,
-		tourId: selectedTourId,
-		peopleProfile,
-		pricePayable: 0,
-		seatInfos: seatMapInfo,
-		clientLanguage,
-		billableValue,
-		itineraryComment,
-		clientTimezone,
-	};
-
-	const variantBookingBreakupDetails = {
-		bookingDetailsList: [bookingDetails],
-		productId: Number(id),
-		variantId: Number(selectedVariantId),
-	};
 
 	return {
-		variantBookingBreakupRequestList: [variantBookingBreakupDetails],
-		clientCurrency,
+		variantBookingBreakupRequestList,
+		clientCurrency: getClientCurrency(productIdPricingMap[id]),
 		couponCode,
 	};
 };
@@ -1002,8 +961,8 @@ export const getComboBreakupRequest = ({
 	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
 	applyingPromo = true,
-	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
-	comment,
+	// @ts-expect-error TS(7031): Binding element 'breakup' implicitly has an 'any' ... Remove this comment to see the full error message
+	breakup,
 }) => {
 	const {
 		id,
@@ -1096,14 +1055,13 @@ export const getComboBreakupRequest = ({
 			selectedTourDate,
 			selectedTourTime,
 		);
-		const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
+
+		const pricePayable = Number(getPricePayable(breakup));
 		const clientTimezone = getLocalTimezone();
-		const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+		const billableValue = breakup?.billablePrice?.value;
 
 		return {
-			comment: `${getSmartLookUrl() || ''} | ${
-				getClarityUrl() ?? ''
-			} ${comment}`,
+			comment: `${getSmartLookUrl() || ''} | ${getClarityUrl() ?? ''}`,
 			inventoryDate: selectedTourDate,
 			inventoryTime: time,
 			tourGroupId: id,
@@ -1138,146 +1096,168 @@ export const getComboBreakupRequest = ({
 export const getVariantBookingRequest = ({
 	comment,
 	product,
-	booking,
-	pricing,
+	bookings,
+	pricingMap,
+	breakup,
 }: any) => {
-	const {
-		itineraryComment,
-		seatMapInfo,
-		language,
-		comboSelections,
-		selectedVariantId,
-	} = booking;
-	const { tourIds } = pricing;
-	const { id } = product;
-	const clientCurrency = getClientCurrency(pricing);
-	const isExternalSeatmap = isExternalSeatmapProduct(product);
-	let bookingRequestList;
-	if (isComboVariant(pricing, selectedVariantId)) {
-		bookingRequestList = tourIds.map((tourId: any) => {
-			const tourSelections = comboSelections?.[String(tourId)];
-			if (!tourSelections) return {};
+	const allBookings = Object.values(bookings) as Booking[];
 
+	const variantBookingRequests = allBookings
+		.map((booking: Booking) => {
 			const {
-				selectedTourDate,
-				selectedTourTime,
-				tourSelectionMap,
-				tourGroupSize,
-			} = tourSelections;
-			const tourPriceProfile = getTourPriceProfile(
-				pricing,
-				booking,
-				tourId,
-			);
-			const peopleProfile = getPeopleProfile({
-				selectionMap: tourSelectionMap,
-				groupSize: tourGroupSize,
-				priceProfile: tourPriceProfile,
-			});
-			const time = getFirstAvailableTimeInTourDate(
-				pricing,
-				tourId,
-				selectedTourDate,
-				selectedTourTime,
-			);
-
-			const breakup = getBreakupObject(booking);
-			const clientTimezone = getLocalTimezone();
-			const pricePayable = Number(getPricePayable(breakup));
-			const billableValue = getBillablePrice(breakup);
-			const billableCurrency = getBillableCurrencyCode(breakup);
-
-			const listBookingUserFields = getTourUserDetails({
-				booking,
-				tourId,
-			});
-
-			const reserveSessionId = getBookingReserveSessionId(booking, id);
-
-			const bookingDetails = {
-				comment: `${getSmartLookUrl() || ''} | ${
-					getClarityUrl() ?? ''
-				} ${comment}`,
-				inventoryDate: selectedTourDate,
-				inventoryTime: time,
-				tourGroupId: id,
-				tourId,
-				peopleProfile,
-				pricePayable,
-				seatInfos: isExternalSeatmap ? null : seatMapInfo,
-				clientCurrency,
-				clientLanguage: language,
-				billableValue,
-				billableCurrency,
 				itineraryComment,
-				clientTimezone,
-				...(reserveSessionId
-					? {
-							reserveSessionId,
-					  }
-					: {}),
-			};
+				seatMapInfo,
+				language,
+				comboSelections,
+				selectedVariantId,
+			} = booking;
 
-			return {
-				bookingDetails,
-				listBookingUserFields,
-			};
-		});
-	} else {
-		const getDetails = isSeatmap(pricing)
-			? getSeatmapBookingDetails
-			: getBookingDetails;
-		const bookingDetailsArgument = {
-			pricing,
-			booking,
-			comment,
-			applyingPromo: true,
-			isExternalSeatmap,
-		};
-		if (isReservationFlow(product)) {
-			const { selectedVariantId } = booking;
-			const savedSessions = JSON.parse(
-				read(RESERVATION_SESSION_STORAGE_KEY),
-			);
-			const isBroadwaySessionExpired = hasReservedSessionExpired({
-				product,
-				booking,
-			});
-			if (
-				!!savedSessions &&
-				!!savedSessions[id] &&
-				!!savedSessions[id][selectedVariantId] &&
-				!isBroadwaySessionExpired
-			) {
-				(bookingDetailsArgument as any).reserveSessionId =
-					savedSessions[id][selectedVariantId].reserveSessionId;
+			const pricing = pricingMap[booking.id];
+
+			if (!pricing) return null;
+
+			const { tourIds } = pricing;
+			const { id } = product;
+			const clientCurrency = getClientCurrency(pricing);
+			const isExternalSeatmap = isExternalSeatmapProduct(product);
+			let bookingRequestList;
+
+			if (isComboVariant(pricing, selectedVariantId)) {
+				bookingRequestList = tourIds.map((tourId: any) => {
+					const tourSelections = comboSelections?.[String(tourId)];
+					if (!tourSelections) return {};
+
+					const {
+						selectedTourDate,
+						selectedTourTime,
+						tourSelectionMap,
+						tourGroupSize,
+					} = tourSelections;
+					const tourPriceProfile = getTourPriceProfile(
+						pricing,
+						booking,
+						tourId,
+					);
+					const peopleProfile = getPeopleProfile({
+						selectionMap: tourSelectionMap,
+						groupSize: tourGroupSize,
+						priceProfile: tourPriceProfile,
+					});
+					const time = getFirstAvailableTimeInTourDate(
+						pricing,
+						tourId,
+						selectedTourDate,
+						selectedTourTime,
+					);
+
+					const clientTimezone = getLocalTimezone();
+					const pricePayable = Number(getPricePayable(breakup));
+					const billableValue = getBillablePrice(breakup);
+					const billableCurrency = getBillableCurrencyCode(breakup);
+
+					const listBookingUserFields = getTourUserDetails({
+						booking,
+						tourId,
+					});
+
+					const reserveSessionId = getBookingReserveSessionId(
+						booking,
+						id,
+					);
+
+					const bookingDetails = {
+						comment: `${getSmartLookUrl() || ''} | ${
+							getClarityUrl() ?? ''
+						} ${comment}`,
+						inventoryDate: selectedTourDate,
+						inventoryTime: time,
+						tourGroupId: id,
+						tourId,
+						peopleProfile,
+						pricePayable,
+						seatInfos: isExternalSeatmap ? null : seatMapInfo,
+						clientCurrency,
+						clientLanguage: language,
+						billableValue,
+						billableCurrency,
+						itineraryComment,
+						clientTimezone,
+						...(reserveSessionId
+							? {
+									reserveSessionId,
+							  }
+							: {}),
+					};
+
+					return {
+						bookingDetails,
+						listBookingUserFields,
+					};
+				});
+			} else {
+				const getDetails = isSeatmap(pricing)
+					? getSeatmapBookingDetails
+					: getBookingDetails;
+				const bookingDetailsArgument = {
+					pricing,
+					booking,
+					breakup,
+					comment,
+					applyingPromo: true,
+					isExternalSeatmap,
+				};
+				if (isReservationFlow(product)) {
+					const { selectedVariantId } = booking;
+					const savedSessions = JSON.parse(
+						read(RESERVATION_SESSION_STORAGE_KEY),
+					);
+					const isBroadwaySessionExpired = hasReservedSessionExpired({
+						product,
+						booking,
+					});
+					if (
+						!!savedSessions &&
+						!!savedSessions[id] &&
+						!!savedSessions[id][selectedVariantId] &&
+						!isBroadwaySessionExpired
+					) {
+						(bookingDetailsArgument as any).reserveSessionId =
+							savedSessions[id][
+								selectedVariantId
+							].reserveSessionId;
+					}
+				}
+				const bookingDetails = getDetails(
+					bookingDetailsArgument as any,
+				);
+				const listBookingUserFields = getAMCustomerUser({
+					booking,
+				});
+				const bookingRequest = {
+					bookingDetails,
+					listBookingUserFields,
+				};
+				bookingRequestList = [bookingRequest];
 			}
-		}
-		// @ts-expect-error TS(2345): Argument of type '{ pricing: any; booking: any; co... Remove this comment to see the full error message
-		const bookingDetails = getDetails(bookingDetailsArgument);
-		const listBookingUserFields = getAMCustomerUser({
-			booking,
-		});
-		const bookingRequest = {
-			bookingDetails,
-			listBookingUserFields,
-		};
-		bookingRequestList = [bookingRequest];
-	}
-	const variantBookingRequest = {
-		bookingRequestList,
-		productId: Number(id),
-		variantId: Number(selectedVariantId),
-	};
+			const variantBookingRequest = {
+				bookingRequestList,
+				productId: Number(id),
+				variantId: Number(selectedVariantId),
+			};
 
-	return variantBookingRequest;
+			return variantBookingRequest;
+		})
+		.filter(request => request !== null);
+
+	return variantBookingRequests;
 };
 
 export const getBookingData = ({
-	pricing,
-	booking,
+	pricingMap,
+	bookings,
 	paymentInfo,
 	comment,
+	breakup,
 	affiliateMetadata,
 	paymentGateway,
 	paymentMethod,
@@ -1285,16 +1265,18 @@ export const getBookingData = ({
 	subscriptions,
 	product,
 }: any) => {
+	const booking = bookings[product?.id];
+	const pricing = pricingMap[product?.id];
 	const { language, fingerprintVisitorDetails } = booking;
 	const clientCurrency = getClientCurrency(pricing);
 	const couponCode = getAppliedPromoCode(booking);
-	const breakup = getBreakupObject(booking);
 	const finalPrice = getPricePayable(breakup);
-	const variantBookingRequest = getVariantBookingRequest({
-		booking,
+	const variantBookingRequestList = getVariantBookingRequest({
+		bookings,
 		comment,
-		pricing,
+		pricingMap,
 		product,
+		breakup,
 	});
 	const redirectType =
 		paymentMethod === PAYMENT_METHOD.CARD
@@ -1335,7 +1317,7 @@ export const getBookingData = ({
 	}
 
 	return {
-		variantBookingRequestList: [variantBookingRequest],
+		variantBookingRequestList,
 		paymentDetails,
 		affiliateMetadata,
 		clientCurrency,
@@ -1762,9 +1744,7 @@ export const initialBookingState = {
 		transactionAmount: 0,
 		uiOrderId: null,
 	},
-	breakup: null,
 	comboSelections: {},
-	fetchingBreakup: null,
 	groupSize: 0,
 	id: null,
 	instantCheckout: false,
@@ -1892,7 +1872,7 @@ export function findVariantId(pricing: any, tourId: string) {
 	return foundTour ? foundTour.variantId : null;
 }
 
-export function getBookingReserveSessionId(booking: any, id: string) {
+export function getBookingReserveSessionId(booking: any, id: number) {
 	return booking?.reserveSessions?.sessions?.[id][booking?.selectedVariantId]
 		?.reserveSessionId;
 }

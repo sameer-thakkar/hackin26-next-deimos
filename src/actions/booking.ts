@@ -1,6 +1,10 @@
+import { CartItem } from 'src/types/cart';
+import { Pricing } from 'src/types/pricing';
+
 import { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
 
 import { hasValidPax } from 'Utils/bookingFlowUtils';
+import { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import {
 	storeDateSelection,
 	storeTimeSelection,
@@ -22,6 +26,37 @@ import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
 export const resetBookingStore = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.RESET_BOOKING,
+});
+
+export const removeBookingStore = ({ id }: any) => ({
+	id: String(id),
+	type: ActionTypes.REMOVE_BOOKING,
+});
+
+export const removeAllRecommendationBookingStore = (baseTgid: string) => ({
+	id: String(baseTgid),
+	type: ActionTypes.REMOVE_ALL_RECOMMENDATIONS_BOOKINGS,
+});
+
+export const bulkResetBookingStore = ({
+	tgids,
+}: {
+	tgids: (string | number)[];
+}) => ({
+	ids: tgids,
+	type: ActionTypes.RESET_BULK_BOOKING,
+});
+
+export const setCartBookingObjects = ({
+	bookingObjects,
+	lang,
+}: {
+	bookingObjects: Record<string | number, CartItem>;
+	lang: string;
+}) => ({
+	bookingObjects,
+	lang,
+	type: ActionTypes.ADD_CART_SELECTIONS,
 });
 
 export const setBookingLang = ({ id, lang }: any) => ({
@@ -518,6 +553,17 @@ export const setBookingUserFields = ({
 	type: ActionTypes.SET_BOOKING_USER_FIELDS,
 });
 
+export const setBulkBookingUserFields = (
+	productIds: (number | string)[],
+	pricingStore: {
+		[productId: string]: Pricing;
+	} | null,
+) => ({
+	productIds,
+	pricingStore,
+	type: ActionTypes.SET_BULK_BOOKING_USER_FIELDS,
+});
+
 export const setVariantFlow = ({
 	id,
 	isExperimentalFlow = false,
@@ -529,5 +575,19 @@ export const setVariantFlow = ({
 		id: String(id),
 		isExperimentalFlow,
 		type: ActionTypes.SET_VARIANT_FLOW,
+	};
+};
+
+export const transferCartSelections = (
+	bookingDetails: ICartSelectionItemDetails,
+	language: string,
+) => {
+	const { id } = bookingDetails;
+
+	return {
+		...bookingDetails,
+		id: String(id),
+		language,
+		type: ActionTypes.TRANSFER_CART_SELECTION_TO_BOOKINGS,
 	};
 };

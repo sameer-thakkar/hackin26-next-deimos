@@ -17,6 +17,12 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
+	getBooking,
+	setBookingDate,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Utils/crossSell/stateSelectors';
+import {
 	addDay,
 	format,
 	formatInMonthTitleFormat,
@@ -32,7 +38,6 @@ import {
 } from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
-	getBooking,
 	getCalendarInventories,
 	getCurrentPage,
 	getDomainConfig,
@@ -40,13 +45,6 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-
-import {
-	setBookingDate,
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-} from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { CALENDAR_CONSTS } from 'Constants/constants';
@@ -118,6 +116,8 @@ const Calendar = ({
 	isSingleCalendar,
 	closeDateChangedBanner,
 	shouldNotFireCalendarOpenEvents = false,
+	changeQueryOnSelection,
+	isCrossSell = false,
 	showLoader = true,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
@@ -233,22 +233,35 @@ const Calendar = ({
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
 			} else {
-				if (onTempDateChange) onTempDateChange(date);
-				else changeBookingDate({ id, date });
+				if (onTempDateChange) {
+					onTempDateChange(date);
+				} else {
+					if (!isCrossSell) {
+						changeBookingDate({ id, date }, changeQueryOnSelection);
+					}
+				}
+
 				// clears the tour selection on date change
 				if (
 					hasMultipleAvailableVariants(product) &&
 					!isSeatmap &&
 					!isSvg &&
 					!isAltFlow &&
-					!booking?.isExperimentalFlow
+					!booking?.isExperimentalFlow &&
+					!isCrossSell
 				) {
-					onTourChange({ id, tourId: null, defaultSelection: true });
-					onVariantChange({
-						id,
-						variantId: null,
-						defaultSelection: true,
-					});
+					onTourChange(
+						{ id, tourId: null, defaultSelection: true },
+						true,
+					);
+					onVariantChange(
+						{
+							id,
+							variantId: null,
+							defaultSelection: true,
+						},
+						true,
+					);
 				}
 			}
 			if (!showTimeSlots) closeCalendar({ isDelayed: !isSeatmap });
@@ -545,7 +558,7 @@ const Calendar = ({
 	useCaptureClickOutside({ current: node }, handleClose);
 
 	useEffect(() => {
-		if (isDesktop) return;
+		if (isDesktop || isCrossSell) return;
 		trackEvent({
 			eventName: 'Select Page Drawer Open',
 			drawerType: 'Calendar',
@@ -682,9 +695,9 @@ const Calendar = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id, tourId } = ownProps;
+	const { id, tourId, isCrossSell } = ownProps;
 	const inventoryData = getCalendarInventories(state, id, tourId);
-	const booking = getBooking(state, id);
+	const booking = getBooking(state, id, isCrossSell);
 	const selectedDate = ownProps?.selectedDate ?? getSelectedDate(state, id);
 	const currentPage = getCurrentPage(state);
 	const product = getProduct(state, id);
@@ -704,7 +717,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = {
 	changeBookingDate: setBookingDate,
-	changeBookingTime: setBookingTime,
 	onTourChange: setBookingTourId,
 	onVariantChange: setBookingVariantId,
 };

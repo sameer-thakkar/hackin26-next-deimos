@@ -1,9 +1,10 @@
-import React, { createRef, useEffect } from 'react';
+import { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import withRedux from 'next-redux-wrapper';
+import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
 import Cookies from 'js-cookie';
@@ -66,6 +67,7 @@ import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { initializeDynamicViewPorts } from 'Utils/polyfills/dynamicViewPort';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
+import { queryClient } from 'Utils/queryClient';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getAPIServerError,
@@ -728,18 +730,25 @@ class AppElements extends App<Props> {
 			'checkout',
 			location,
 		);
+		const isRecommendationsPage = doesCurrentRouteIncludeString(
+			'/recommendations',
+			location,
+		);
 
 		// to hide footer
 		const hideCommonFooter =
 			isPaymentProofPage ||
 			isVoucherPage ||
 			isSeatmapSelectPage ||
-			isExternalSeatmap;
+			isExternalSeatmap ||
+			isCheckoutPage ||
+			isRecommendationsPage;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
 
 		// to hide Header
-		const hideCommonHeader = isVoucherPage;
+		const hideCommonHeader =
+			isVoucherPage || isRecommendationsPage || isCheckoutPage;
 
 		const isDev = isDevelopmentEnvironment();
 
@@ -768,107 +777,117 @@ class AppElements extends App<Props> {
 			<StyleSheetManager
 				stylisPlugins={this.rtlPlugin ? [this.rtlPlugin] : []}
 			>
-				<Provider store={store}>
-					{this.getLanguageBasedGlobalStyling(lang)}
-					{isCheckoutPage && <ReactSelectStyles />}
-					<AccessibilityGlobalStyle />
-					<GlobalFocusStyle />
-					<AquaGlobalStyleObject />
-					<Analytics host={host} />
-					<AlgoliaSearchContextProvider
-						isBookingPage={isBookingPage}
-						searchIndexes={ALGOLIA_SEARCH_INDEXES}
-						lang={lang}
-					>
-						<ProductCardProvider>
-							<Conditional if={hsidReady}>
-								<SiftAnalytics cookies={cookies} />
-							</Conditional>
-							<Conditional
-								if={!isSignedIn(cookies) && !isBookingPage}
-							>
-								<GoogleOneTapSignin />
-							</Conditional>
-							{!pageLoaded && <PageLoader />}
-							<Notifications key='notifications' />
-							<NotificationToast />
-							<Conditional
-								if={!isBiLinkGeneratorPage && pageLoaded}
-							>
-								<BiLinkBanner
-									// @ts-expect-error
-									setShowTimerPopUp={this.setShowTimerPopUp}
-									location={location}
-									isDesktop={PlatformUtils.isDesktop()}
-								/>
-							</Conditional>
-							<Conditional if={pageLoaded && !hideCommonHeader}>
-								<CommonHeader currentPage={currentPage} />
-							</Conditional>
-
-							<ZendeskChat
-								isBot={isBot}
-								location={location}
-								isZendeskChatEnabled={isZendeskChatEnabled}
-							/>
-							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
-							<StickyBanner location={location} />
-
-							<Conditional if={showComponent && pageLoaded}>
-								<main
-									key='content-main'
-									className={
-										PlatformUtils.isDesktop()
-											? headerClassDesktop
-											: headerClassMobile
-									}
-									// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-									ref={this.selfRef}
-								>
-									<Component
-										{...pageProps}
-										deviceType={deviceType}
-									/>
-								</main>
-							</Conditional>
-
-							<Conditional
-								if={!showComponent && serverStatusCode}
-							>
-								<Error
-									statusCode={serverStatusCode}
-									location={location}
-									query={location.query}
-									err={err}
-								/>
-							</Conditional>
-							<Conditional if={!isBiLinkGeneratorPage}>
-								<BiLinkPopup
-									showTimerPopUp={showTimerPopUp}
-									setShowTimerPopUp={this.setShowTimerPopUp}
-								/>
-							</Conditional>
-
-							<HasOffers key='has-offers' />
-							<Conditional if={pageLoaded && !hideCommonFooter}>
-								<Conditional if={!hideWhyHeadoutStrip}>
-									<WhyHeadoutStrip key='whyHeadoutStrip' />
+				<QueryClientProvider client={queryClient}>
+					<Provider store={store}>
+						{this.getLanguageBasedGlobalStyling(lang)}
+						{isCheckoutPage && <ReactSelectStyles />}
+						<AccessibilityGlobalStyle />
+						<GlobalFocusStyle />
+						<AquaGlobalStyleObject />
+						<Analytics host={host} />
+						<AlgoliaSearchContextProvider
+							isBookingPage={isBookingPage}
+							searchIndexes={ALGOLIA_SEARCH_INDEXES}
+							lang={lang}
+						>
+							<ProductCardProvider>
+								<Conditional if={hsidReady}>
+									<SiftAnalytics cookies={cookies} />
 								</Conditional>
-								<Footer />
-							</Conditional>
-							<ServiceWorker key='service-worker' />
-							<LoginModal location={location} />
-						</ProductCardProvider>
-					</AlgoliaSearchContextProvider>
-					<Conditional if={typeof window !== 'undefined'}>
-						<HeadoutSessionIdSetterComponent />
-					</Conditional>
-					<div id='modal-root' />
-					<Clarity />
-					<Conditional if={!isDev}>
-						<ConsentBanner isPageLoaded={pageLoaded} />
-					</Conditional>
-				</Provider>
+								<Conditional
+									if={!isSignedIn(cookies) && !isBookingPage}
+								>
+									<GoogleOneTapSignin />
+								</Conditional>
+								{!pageLoaded && <PageLoader />}
+								<Notifications key='notifications' />
+								<NotificationToast />
+								<Conditional
+									if={!isBiLinkGeneratorPage && pageLoaded}
+								>
+									<BiLinkBanner
+										// @ts-expect-error
+										setShowTimerPopUp={
+											this.setShowTimerPopUp
+										}
+										location={location}
+										isDesktop={PlatformUtils.isDesktop()}
+									/>
+								</Conditional>
+								<Conditional
+									if={pageLoaded && !hideCommonHeader}
+								>
+									<CommonHeader currentPage={currentPage} />
+								</Conditional>
+
+								<ZendeskChat
+									isBot={isBot}
+									location={location}
+									isZendeskChatEnabled={isZendeskChatEnabled}
+								/>
+								{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
+								<StickyBanner location={location} />
+
+								<Conditional if={showComponent && pageLoaded}>
+									<main
+										key='content-main'
+										className={
+											PlatformUtils.isDesktop()
+												? headerClassDesktop
+												: headerClassMobile
+										}
+										// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+										ref={this.selfRef}
+									>
+										<Component
+											{...pageProps}
+											deviceType={deviceType}
+										/>
+									</main>
+								</Conditional>
+
+								<Conditional
+									if={!showComponent && serverStatusCode}
+								>
+									<Error
+										statusCode={serverStatusCode}
+										location={location}
+										query={location.query}
+										err={err}
+									/>
+								</Conditional>
+								<Conditional if={!isBiLinkGeneratorPage}>
+									<BiLinkPopup
+										showTimerPopUp={showTimerPopUp}
+										setShowTimerPopUp={
+											this.setShowTimerPopUp
+										}
+									/>
+								</Conditional>
+
+								<HasOffers key='has-offers' />
+								<Conditional
+									if={pageLoaded && !hideCommonFooter}
+								>
+									<Conditional if={!hideWhyHeadoutStrip}>
+										<WhyHeadoutStrip key='whyHeadoutStrip' />
+									</Conditional>
+									<Footer />
+								</Conditional>
+								<ServiceWorker key='service-worker' />
+								<LoginModal location={location} />
+							</ProductCardProvider>
+						</AlgoliaSearchContextProvider>
+						<Conditional if={typeof window !== 'undefined'}>
+							<HeadoutSessionIdSetterComponent />
+						</Conditional>
+						<div id='modal-root' />
+						<Clarity />
+						<Conditional if={!isDev}>
+							<ConsentBanner isPageLoaded={pageLoaded} />
+						</Conditional>
+					</Provider>
+				</QueryClientProvider>
 			</StyleSheetManager>
 		);
 	}

@@ -1,31 +1,33 @@
-import Conditional from 'Components/common/conditional';
+import { useSelector } from 'react-redux';
 
-import {
-	getBookingPriceBreakupByPaxType,
-	getBreakupObject,
-} from 'Utils/breakupUtils';
+import Conditional from 'Components/common/conditional';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+
+import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getAvailableInventory } from 'Utils/pricingUtils';
+import { getBreakup } from 'Utils/stateUtils';
 
 import { PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { useBookingContext } from '../hooks/BookingStateContext';
-
 import { PriceDetail } from './PriceDetail';
 
 export const ComboPaxDetails = ({
+	id,
 	tourId,
 	selectionState,
 	isMobile = false,
 	shouldShowEachPaxPrice = false,
 }: {
 	tourId: string;
+	id: string;
 	selectionState: Record<string, any>;
 	isMobile?: boolean;
 	shouldShowEachPaxPrice?: boolean;
 }) => {
-	const { booking, pricing, product } = useBookingContext();
+	const { pricing, product } = useBookingState({ id });
+	const breakup = useSelector(getBreakup);
 	const {
 		selectedTourDate,
 		selectedTourTime,
@@ -33,7 +35,6 @@ export const ComboPaxDetails = ({
 		tourGroupSize,
 	} = selectionState;
 
-	const breakup = getBreakupObject(booking);
 	const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
 		breakup,
 		tourId,

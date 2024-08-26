@@ -4,16 +4,12 @@ import {
 	isComboVariant,
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
-import {
-	getAirportTransfersBreakupPayload,
-	getBreakupRequest,
-	getComboBreakupRequest,
-} from 'Utils/bookingUtils';
+import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
-import { getProduct } from 'Utils/stateUtils';
+import { getBreakup, getProduct } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -26,7 +22,6 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import {
-	BOOKING_FLOW_TYPE,
 	COUPON_ERROR,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
@@ -39,6 +34,7 @@ export const fetchBreakup =
 		pricing,
 		applyingPromo = true,
 		shouldShowErrorToast = true,
+		fetchBreakupForAllBookings = false,
 	}: {
 		id: number;
 		booking: any;
@@ -46,6 +42,7 @@ export const fetchBreakup =
 		applyingPromo?: boolean;
 		isComboUpsell?: boolean;
 		shouldShowErrorToast?: boolean;
+		fetchBreakupForAllBookings?: boolean;
 	}) =>
 	(dispatch: any, getState: () => any) => {
 		const promoCode = booking?.promoObject?.promoCode;
@@ -56,37 +53,34 @@ export const fetchBreakup =
 		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
 		const product = getProduct(getState(), id);
-
-		const isPrivateAirportTransferFlow =
-			product.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
+		const breakup = getBreakup(getState());
 
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
-		const getRequestObj = isCombo
-			? getComboBreakupRequest
-			: getBreakupRequest;
+		const state = getState();
 
-		const breakupRequest = isPrivateAirportTransferFlow
-			? // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
-			  getAirportTransfersBreakupPayload({
-					booking,
-					pricing,
-					// airportTransferData:
-					// 	getState().airportTransfersBookingDataStore,
-			  })
-			: // @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
-			  getRequestObj({
+		const breakupRequest = isCombo
+			? getComboBreakupRequest({
 					booking,
 					pricing,
 					applyingPromo,
+					breakup,
+			  })
+			: getBreakupRequest({
+					id,
+					bookings: state.bookings,
+					productIdPricingMap: state.pricingStore.byProductId,
+					applyingPromo,
 					isExternalSeatmap,
+					breakup,
+					fetchBreakupForAllBookings,
 			  });
 
 		if (!breakupRequest) return;
 
 		const baseRequest = getPostRequest(breakupRequest);
 		dispatch(incrementAPICount());
-		const request = getBaseRequestOptions(getState(), baseRequest);
+		const request = getBaseRequestOptions(state, baseRequest);
 
 		return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
 			.then(response => response.json())
@@ -138,13 +132,16 @@ export const fetchSeatmapBreakup =
 
 			dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 			const { selectedVariantId } = booking;
+
+			const state = getState();
 			const bookingDetails = getSeatmapBookingDetails({
 				booking,
+				breakup: state?.breakupStore?.breakupResponse,
 				pricing,
 				applyingPromo: true,
 			});
 			const baseRequest = getPostRequest(bookingDetails);
-			const request = getBaseRequestOptions(getState(), baseRequest);
+			const request = getBaseRequestOptions(state, baseRequest);
 
 			dispatch(incrementAPICount());
 			const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;

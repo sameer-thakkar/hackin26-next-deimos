@@ -9,14 +9,14 @@ import { initialStateForSelect } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 import { seatmapBookingInitialState } from 'Constants/mocks/seatmapBooking';
 
-import BookingItineraryCard from './bookingItineraryCard';
+import { BookingItineraryCard } from './bookingItineraryCard';
 
 describe('bookingItineraryCard', () => {
 	it('should render the itinerary card', async () => {
 		const initialState = cloneDeep(initialStateForSelect);
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
-		initialState.bookings[9379].breakup[17170].priceBreakup.variantBookingPriceBreakupList[0].bookingPriceBreakupList[0].pricePayableBreakup[2] =
+		initialState.breakupStore.breakupResponse.priceBreakup.variantBookingPriceBreakupList[0].bookingPriceBreakupList[0].pricePayableBreakup[2] =
 			{
 				type: 'EXTRA_CHARGES',
 				value: 17.6,
@@ -33,6 +33,7 @@ describe('bookingItineraryCard', () => {
 
 		renderWithEnv(
 			<BookingItineraryCard
+				id='9379'
 				onBookNowClick={onBookNowClick}
 				bookingStatus=''
 				bookButtonLockStatus={false}
@@ -85,6 +86,7 @@ describe('bookingItineraryCard', () => {
 
 		renderWithEnv(
 			<BookingItineraryCard
+				id='18020'
 				onBookNowClick={onBookNowClick}
 				bookingStatus=''
 				bookButtonLockStatus={false}
@@ -154,6 +156,7 @@ describe('bookingItineraryCard', () => {
 
 		renderWithEnv(
 			<BookingItineraryCard
+				id='3023'
 				onBookNowClick={onBookNowClick}
 				bookingStatus=''
 				bookButtonLockStatus={false}
@@ -185,6 +188,7 @@ describe('bookingItineraryCard', () => {
 
 		renderWithEnv(
 			<BookingItineraryCard
+				id='25033'
 				onBookNowClick={onBookNowClick}
 				bookingStatus=''
 				bookButtonLockStatus={false}

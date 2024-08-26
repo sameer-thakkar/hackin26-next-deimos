@@ -7,7 +7,6 @@ import PageLoader from 'Components/common/pageLoader';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
-import { getBreakupObject } from 'Utils/breakupUtils';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 import { read } from 'Utils/localStorageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
@@ -84,6 +83,8 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const {
 				// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 				booking,
+				// @ts-expect-error TS(2339): Property 'breakup' does not exist on type 'Readonl... Remove this comment to see the full error message
+				breakup,
 				// @ts-expect-error TS(2339): Property 'instantCheckout' does not exist on type ... Remove this comment to see the full error message
 				instantCheckout,
 				// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
@@ -131,7 +132,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			// @ts-expect-error TS(2339): Property 'onSetPromoCode' does not exist on type '... Remove this comment to see the full error message
 			const { onSetPromoCode, onPromoCodeApply } = this.props;
 			const { id } = booking;
-			const breakup = getBreakupObject(booking);
 			const isApplied = getIsApplied(booking);
 
 			if (
@@ -184,7 +184,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const { id } = product;
 			onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
 		};
-
 		getWrappedComponent = () => (
 			<WrappedComponent
 				{...this.props}

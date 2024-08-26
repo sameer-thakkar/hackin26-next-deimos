@@ -183,6 +183,7 @@ export const ANALYTICS_PROPERTIES = {
 	AVAILABLE_TOURS: 'Available Tours',
 	NUMBER_OF_TOURS: 'No of Tours',
 	LINK: 'Link',
+	NUMBER_OF_TGID_IN_CART: 'Number of TGIDs in cart',
 	PIN_TYPE: 'Pin Type',
 };
 

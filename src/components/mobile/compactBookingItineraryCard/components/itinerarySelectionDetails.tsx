@@ -34,10 +34,12 @@ export const ItinerarySelectionDetails = ({
 	seatNumbers,
 	stackedSeatsLayout,
 	viewOnSwipesheet = false,
+	id,
 }: {
 	seatNumbers?: string[];
 	stackedSeatsLayout?: boolean;
 	viewOnSwipesheet?: boolean;
+	id: string;
 }) => {
 	const {
 		booking,
@@ -49,7 +51,7 @@ export const ItinerarySelectionDetails = ({
 		checkoutMetadata,
 		getTicketValidityForOpenDated,
 		getBookingCardInfo,
-	} = useBookingCardCheckoutContext({ seatNumbers });
+	} = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { tourLanguage, ticketDescription } = getBookingCardInfo(true);
 	const { date, time } = getSelectSlotDateTime(
 		booking,

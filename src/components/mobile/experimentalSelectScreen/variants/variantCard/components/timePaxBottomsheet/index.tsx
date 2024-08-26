@@ -24,8 +24,11 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount, getTotalGuestCount } from 'Utils/bookingUtils';
+import { getCurrency } from 'Utils/breakupUtils';
+import { ITour } from 'Utils/crossSell/types';
 import {
 	getBooking,
+	getBreakup,
 	getCurrentLanguageCode,
 	getGroupSize,
 	getPricing,
@@ -35,12 +38,14 @@ import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
 import { setBookingSlot } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_STAGES,
 	MWEB_DRAWER_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
@@ -56,7 +61,17 @@ const SelectPaxScreenMobile = dynamic(
 	() => import('Containers/mobile/selectPaxScreen'),
 );
 
-export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
+type TTimePaxBottomSheetProps = {
+	tour: any;
+	tgid: string | number;
+	isRouteToRecommendationsPage?: boolean;
+};
+
+export const TimePaxBottomSheet = ({
+	tour,
+	tgid,
+	isRouteToRecommendationsPage,
+}: TTimePaxBottomSheetProps) => {
 	const [enableDrag, toggleDrag] = useState(true);
 
 	const router = useRouter();
@@ -80,15 +95,15 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			});
 	}, [bookingStage]);
 
-	const { booking, product, lang, groupSize, pricing } = useSelector(
-		state => ({
+	const { booking, product, lang, groupSize, pricing, currencyCode } =
+		useSelector(state => ({
 			product: getProduct(state, tgid),
 			lang: getCurrentLanguageCode(state),
 			groupSize: getGroupSize(state, tgid),
 			booking: getBooking(state, tgid),
 			pricing: getPricing(state, tgid),
-		}),
-	);
+			currencyCode: getCurrency(getBreakup(state))?.code,
+		}));
 
 	const {
 		selectedDate,
@@ -129,6 +144,8 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
+				...(isRouteToRecommendationsPage ? { id: tgid } : {}),
+				currencyCode,
 				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
@@ -139,6 +156,8 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			selectedVariantId,
 			selectionMap,
 			groupSize,
+			isRouteToRecommendationsPage,
+			currencyCode,
 		],
 	);
 
@@ -154,6 +173,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
+				currencyCode,
 				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
@@ -165,11 +185,20 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 			selectedVariantId,
 			selectionMap,
 			groupSize,
+			currencyCode,
 		],
 	);
 
-	const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);
-	const checkoutUrl = getNextUrl(BOOKING_FLOW_STAGE.CHECKOUT);
+	const nextRoute = getNextRoute(
+		isRouteToRecommendationsPage
+			? BOOKING_FLOW_STAGE.RECOMMENDATIONS
+			: BOOKING_FLOW_STAGE.CHECKOUT,
+	);
+	const nextUrl = getNextUrl(
+		isRouteToRecommendationsPage
+			? BOOKING_FLOW_STAGE.RECOMMENDATIONS
+			: BOOKING_FLOW_STAGE.CHECKOUT,
+	);
 	const comboUpsellRoute = getNextRoute(BOOKING_FLOW_STAGE.COMBO_UPSELL);
 	const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
 	const isOpenDated = isTourGroupOpenDated(product);
@@ -246,6 +275,19 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 		);
 	};
 
+	const trackCrossSellExperiment = () => {
+		if (!product.crossSellEnabled) return;
+		trackEvent({
+			eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
+			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+				EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+				isRouteToRecommendationsPage
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+		});
+	};
+
 	const closeSheet = useCallback(() => {
 		trackEvent({
 			eventName: 'Select Page Drawer Closed',
@@ -300,8 +342,8 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 				<BottomBar
 					id={tgid}
 					show={!!selectedTourId}
-					nextRoute={checkoutRoute}
-					nextUrl={checkoutUrl}
+					nextRoute={nextRoute}
+					nextUrl={nextUrl}
 					replaceUrl={true}
 					instantCheckout={instantCheckout}
 					error={paxError}
@@ -317,6 +359,7 @@ export const TimePaxBottomSheet = ({ tour, tgid }: any) => {
 					tourId={selectedTourId}
 					isInBottomsheet
 					isPaxStage
+					onTrackNextClicked={trackCrossSellExperiment}
 				/>
 			</Conditional>
 		</DraggableBottomSheet>

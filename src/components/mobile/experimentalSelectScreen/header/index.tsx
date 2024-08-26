@@ -2,7 +2,6 @@ import React, { memo, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { BookingStateContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 import { Navbar } from 'Components/mobile/bookingItineraryCard/components/navbar';
 
 import { HeaderCheveron } from 'Assets/svg/headerCheveron';
@@ -39,24 +38,22 @@ export const SelectPageHeader: React.FC = memo(() => {
 	}, []);
 
 	return (
-		<BookingStateContext>
-			<>
-				<WhiteHeader $showHeader={showHeader}>
-					<Navbar title={name} isTransparent={false} />
-				</WhiteHeader>
+		<>
+			<WhiteHeader $showHeader={showHeader}>
+				<Navbar title={name} isTransparent={false} id={tgid} />
+			</WhiteHeader>
 
-				<HeaderWrapper ref={headerWrapperRef} $imageUrl={imageUrl}>
-					{!showHeader && (
-						<>
-							<button onClick={() => router.back()}>
-								<HeaderCheveron />
-							</button>
-							<div className='page-title'>{name}</div>
-						</>
-					)}
-				</HeaderWrapper>
-			</>
-		</BookingStateContext>
+			<HeaderWrapper ref={headerWrapperRef} $imageUrl={imageUrl}>
+				{!showHeader && (
+					<>
+						<button onClick={() => router.back()}>
+							<HeaderCheveron />
+						</button>
+						<div className='page-title'>{name}</div>
+					</>
+				)}
+			</HeaderWrapper>
+		</>
 	);
 });
 

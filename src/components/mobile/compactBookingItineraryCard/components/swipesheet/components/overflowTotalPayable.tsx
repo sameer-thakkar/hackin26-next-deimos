@@ -56,14 +56,16 @@ const BlendedBackground = styled.div`
 `;
 
 export const OverflowTotalPayable = ({
-	elRefToHightlight,
+	elRefToHighlight,
 	onPriceDetailsCallback,
+	id,
 }: {
-	elRefToHightlight: MutableRefObject<HTMLDivElement | null>;
+	elRefToHighlight: MutableRefObject<HTMLDivElement | null>;
 	onPriceDetailsCallback: () => void;
+	id: string;
 }) => {
 	const { priceAsString, billableCurrency, currency, billablePriceAsString } =
-		useBreakupContext();
+		useBreakupContext({ id });
 
 	const animate = useDelay(50);
 
@@ -80,7 +82,7 @@ export const OverflowTotalPayable = ({
 						<TooltipText
 							onClick={() => {
 								onPriceDetailsCallback();
-								elRefToHightlight.current?.scrollIntoView({
+								elRefToHighlight.current?.scrollIntoView({
 									behavior: 'smooth',
 								});
 							}}

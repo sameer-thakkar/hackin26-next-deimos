@@ -14,7 +14,7 @@ import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
-import BookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
@@ -36,7 +36,6 @@ import {
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
 import {
-	getBreakupObject,
 	getCurrency,
 	getPricePayable,
 	validateComboPaxRatio,
@@ -47,6 +46,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
+	getBreakup,
 	getCheckoutMetadataById,
 	getDomainConfig,
 	getHost,
@@ -121,6 +121,7 @@ type ComboSelectScreenProps = {
 	product?: any;
 	pricing?: any;
 	booking?: any;
+	breakup?: any;
 	setTime: (...args: any[]) => any;
 	host: string;
 	router?: any;
@@ -135,6 +136,7 @@ const ComboSelectScreen = ({
 	pricing,
 	product,
 	booking,
+	breakup,
 	router,
 	domainConfig,
 	checkoutMetadata,
@@ -247,7 +249,6 @@ const ComboSelectScreen = ({
 	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
 		return <PageLoader />;
 
-	const breakup = getBreakupObject(booking);
 	let totalPayable;
 	if (breakup) {
 		totalPayable = formatPrice(
@@ -482,6 +483,7 @@ const ComboSelectScreen = ({
 					</div>
 					<SidebarWrapper>
 						<BookingItineraryCard
+							id={id}
 							onBookNowClick={handleNextClick}
 							bookButtonText={strings.PROCEED_TO_PAYMENT}
 							isOnSelectPage
@@ -519,6 +521,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
+		breakup: getBreakup(state),
 		host: getHost(state),
 		hsid: getSandboxID(state),
 		domainConfig: getDomainConfig(state),

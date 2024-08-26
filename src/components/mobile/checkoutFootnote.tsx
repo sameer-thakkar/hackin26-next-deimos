@@ -91,13 +91,12 @@ export const CheckoutFootnote = ({
 	checkboxState,
 	onCheckboxToggle,
 	host,
-	tourGroupId,
 }: CheckoutFootnoteProps) => {
 	const { domainConfig, userCountryCode, breakup } = useSelector(
 		(state: RootStateOrAny) => ({
 			domainConfig: getDomainConfig(state),
 			userCountryCode: getUserGeoLocation(state)?.userCountryCode,
-			breakup: getBreakup(state, tourGroupId),
+			breakup: getBreakup(state),
 		}),
 	);
 

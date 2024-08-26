@@ -154,6 +154,29 @@ const createPricingFromJson = (
 	};
 };
 
+const getPricingObject = (pricingData: any, state: any) => {
+	const {
+		productId,
+		variantId,
+		pricingJSON,
+		variants,
+		currenciesMap,
+		flushExistingInventories = false,
+	} = pricingData;
+	const currentAvailabilities = !flushExistingInventories
+		? state?.byProductId?.[String(productId)]?.availabilities ?? []
+		: [];
+	const userFields = state?.byProductId?.[String(productId)]?.userFields;
+	return createPricingFromJson(
+		pricingJSON,
+		variantId,
+		variants,
+		currenciesMap[pricingJSON?.currencyCode],
+		currentAvailabilities,
+		userFields,
+	);
+};
+
 export const pricingStore = (state: any = {}, action: any) => {
 	switch (action.type) {
 		case pricingActions.REQUEST_PRICING_FOR_RANGE: {
@@ -177,31 +200,12 @@ export const pricingStore = (state: any = {}, action: any) => {
 		}
 		case pricingActions.RECEIVE_PRICING_FOR_RANGE: {
 			const {
-				payload: {
-					productId,
-					variantId,
-					pricingJSON,
-					variants,
-					currenciesMap,
-					flushExistingInventories = false,
-				},
-			} = action;
-			const { fromDate, toDate } = pricingJSON;
-			const currentAvailabilities = !flushExistingInventories
-				? (state as any)?.byProductId?.[String(productId)]
-						?.availabilities ?? []
-				: [];
-			const userFields =
-				state?.byProductId?.[String(productId)]?.userFields;
+				productId,
+				pricingJSON: { fromDate, toDate },
+				flushExistingInventories = false,
+			} = action.payload;
 
-			const pricing = createPricingFromJson(
-				pricingJSON,
-				variantId,
-				variants,
-				currenciesMap[pricingJSON?.currencyCode],
-				currentAvailabilities,
-				userFields,
-			);
+			const pricing = getPricingObject(action.payload, state);
 
 			return {
 				...state,
@@ -240,6 +244,55 @@ export const pricingStore = (state: any = {}, action: any) => {
 						...productPricingState,
 						userFields,
 					},
+				},
+			};
+		}
+
+		case ActionTypes.RECIEVE_BULK_USER_FIELDS: {
+			const {
+				payload: { productIdUserFieldsMap },
+			} = action;
+
+			const updatedByProductId = Object.entries(
+				productIdUserFieldsMap,
+			).reduce(
+				(acc, [productId, userFields]) => ({
+					...acc,
+					[productId]: {
+						...state.byProductId[productId],
+						userFields,
+					},
+				}),
+				{ ...state.byProductId },
+			);
+
+			return {
+				...state,
+				byProductId: updatedByProductId,
+			};
+		}
+
+		case pricingActions.RECEIVE_BULK_PRICING_FOR_RANGE: {
+			const {
+				payload: { pricingData },
+			} = action;
+
+			const pricingObjects = pricingData.reduce(
+				(acc: any, pricingPayload: any) => ({
+					...(acc ?? {}),
+					[pricingPayload.productId]: getPricingObject(
+						pricingPayload,
+						state,
+					),
+				}),
+				{},
+			);
+
+			return {
+				...state,
+				byProductId: {
+					...state['byProductId'],
+					...pricingObjects,
 				},
 			};
 		}

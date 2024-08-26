@@ -1,4 +1,3 @@
-import { createContext, ReactElement, useContext } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -16,6 +15,8 @@ import {
 	getProduct,
 	getSelectedDate,
 	getSelectedTime,
+	getSelectedTourId,
+	getSelectedVariantId,
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
@@ -35,8 +36,10 @@ const mappedProps = ({
 	const user = getUser(state);
 	const selectedDate = getSelectedDate(state, id);
 	const selectedTime = getSelectedTime(state, id);
-	const breakup = getBreakup(state, id);
-	const fetchingStatus = getBreakupFetchingStatus(state, id);
+	const selectedVariantId = getSelectedVariantId(state, id);
+	const selectedTourId = getSelectedTourId(state, id);
+	const breakup = getBreakup(state);
+	const fetchingStatus = getBreakupFetchingStatus(state);
 	const host = getHost(state);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimeZone = getCurrentCityTimeZone(state);
@@ -64,31 +67,17 @@ const mappedProps = ({
 		id,
 		domain,
 		userCountryCode,
+		selectedVariantId,
+		selectedTourId,
 	};
 };
 
-const BookingState = createContext<ReturnType<typeof mappedProps> | null>(null);
-
-export const BookingStateContext = ({
-	children,
-}: {
-	children: ReactElement;
-}) => {
+export const useBookingState = ({ id }: { id: string }) => {
 	const {
-		query: { id, lang = 'en' },
+		query: { id: idFromQuery, lang = 'en' },
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };
 
-	const state = useSelector(state => state);
-
-	const extractedState = mappedProps({ state, id, lang });
-
-	return (
-		<BookingState.Provider value={extractedState}>
-			{children}
-		</BookingState.Provider>
+	return useSelector(state =>
+		mappedProps({ state, id: id ?? idFromQuery, lang }),
 	);
-};
-
-export const useBookingContext = () => {
-	return useContext<any>(BookingState);
 };

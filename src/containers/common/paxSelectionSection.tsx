@@ -16,7 +16,6 @@ import {
 	FeeText,
 	FeeValue,
 } from 'Components/desktop/bookingItineraryCard/components/additionalFees';
-import { BookingStateContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hooks/useDiscountContext';
 import PersonSelection from 'Components/desktop/personSelection';
@@ -326,7 +325,7 @@ interface IEventsTrackerRef {
 	componentLoadedTracked?: boolean;
 }
 
-const PaxSelectionSection = () => {
+export const PaxSelectionSection = () => {
 	const { query } = useRouter();
 	const eventsTrackerRef = useRef<IEventsTrackerRef>({});
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -376,7 +375,7 @@ const PaxSelectionSection = () => {
 			tour,
 		};
 
-		const breakup = getBreakup(state, id);
+		const breakup = getBreakup(state);
 		const checkoutMetadata = getCheckoutMetadataById({ state, id });
 		return {
 			booking,
@@ -405,9 +404,9 @@ const PaxSelectionSection = () => {
 		membershipDiscount,
 		membershipDiscountAsString,
 		membershipDiscountLabel,
-	} = useDiscountContext();
+	} = useDiscountContext({ id: id as string });
 
-	const { priceAsString } = useBreakupContext();
+	const { priceAsString } = useBreakupContext({ id: id as string });
 
 	const onPeopleChange = ({ id, pricing, people }: any) => {
 		dispatch(setBookingPeople({ id, pricing, people }));
@@ -619,13 +618,3 @@ const PaxSelectionSection = () => {
 		</>
 	);
 };
-
-const BookingPaxSelectionSectionContextWrapper = () => {
-	return (
-		<BookingStateContext>
-			<PaxSelectionSection />
-		</BookingStateContext>
-	);
-};
-
-export default BookingPaxSelectionSectionContextWrapper;

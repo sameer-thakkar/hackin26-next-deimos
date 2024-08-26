@@ -39,119 +39,7 @@ export const comboBookingStore = {
 				transactionAmount: 0,
 				uiOrderId: null,
 			},
-			breakup: {
-				'34449': {
-					priceBreakup: {
-						currency: {
-							code: 'MYR',
-							currencyName: 'Malaysian Ringgit',
-							symbol: 'MYR',
-							localSymbol: 'MYR',
-							precision: 1,
-							currency: 'MYR',
-						},
-						variantBookingPriceBreakupList: [
-							{
-								bookingPriceBreakupList: [
-									{
-										originalPrice: 72.8,
-										finalPrice: 65.5,
-										pricePayableBreakup: [
-											{
-												type: 'HEADOUT_DISCOUNT',
-												value: -7.3,
-												breakupDetails: [],
-												name: 'Headout Discount',
-											},
-											{
-												type: 'COUPON_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Coupon Discount',
-											},
-											{
-												type: 'EXTRA_CHARGES',
-												value: 17.6,
-												breakupDetails: [
-													{
-														name: 'Fees',
-														value: 17.6,
-													},
-												],
-												name: 'Fees',
-											},
-										],
-										priceBreakupByPaxType: {
-											ADULT: {
-												count: 1,
-												retailPrice: 72.8,
-												listingPrice: 65.5,
-											},
-										},
-										tourId: 17458,
-									},
-								],
-							},
-						],
-						pricePayableBreakup: [
-							{
-								type: 'HEADOUT_DISCOUNT',
-								value: -7.3,
-								breakupDetails: [],
-								name: 'Headout Discount',
-							},
-							{
-								type: 'COUPON_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Coupon Discount',
-							},
-							{
-								type: 'WALLET',
-								value: 0,
-								breakupDetails: [],
-								name: 'Wallet Credits',
-							},
-						],
-						pricePayable: 83.1,
-						additionalInfo: [
-							{
-								type: 'CASHBACK',
-								value: 0,
-								breakupDetails: [
-									{
-										name: 'Product Cashback',
-										value: 0,
-									},
-									{
-										name: 'Coupon Cashback',
-										value: 0,
-									},
-								],
-								name: 'Cashback',
-							},
-						],
-					},
-					billablePrice: {
-						currency: {
-							code: 'EUR',
-							currencyName: 'Euro',
-							symbol: 'EUR',
-							localSymbol: '€',
-							precision: 2,
-							currency: 'EUR',
-						},
-						value: 16.55,
-					},
-					usingCoupon: false,
-					appliedCoupon: null,
-					couponError: null,
-					breakupMetaData: {
-						totalRetailPriceInUSD: 17.59,
-						couponDiscountInUSD: 0,
-					},
-				},
-			},
+
 			comboSelections: {
 				'17458': {
 					selectedTourDate: '2023-10-16',
@@ -302,7 +190,7 @@ export const comboBookingStore = {
 					],
 				},
 			},
-			fetchingBreakup: false,
+
 			groupSize: 0,
 			id: 18020,
 			instantCheckout: false,
@@ -332,6 +220,146 @@ export const comboBookingStore = {
 				},
 			},
 			breakupFetchTimestamp: 1697091363523,
+		},
+	},
+	breakupStore: {
+		breakupFetchTimestamp: null,
+		fetchingBreakup: false,
+		breakupResponse: {
+			priceBreakup: {
+				currency: {
+					code: 'MYR',
+					currencyName: 'Malaysian Ringgit',
+					symbol: 'MYR',
+					localSymbol: 'MYR',
+					precision: 1,
+					currency: 'MYR',
+				},
+				variantBookingPriceBreakupList: [
+					{
+						bookingPriceBreakupList: [
+							{
+								originalPrice: 72.8,
+								finalPrice: 65.5,
+								pricePayableBreakup: [
+									{
+										type: 'HEADOUT_DISCOUNT',
+										value: -7.3,
+										breakupDetails: [],
+										name: 'Headout Discount',
+									},
+									{
+										type: 'COUPON_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Coupon Discount',
+									},
+									{
+										type: 'EXTRA_CHARGES',
+										value: 17.6,
+										breakupDetails: [
+											{ name: 'Fees', value: 17.6 },
+										],
+										name: 'Fees',
+									},
+								],
+								priceBreakupByPaxType: {
+									ADULT: {
+										count: 1,
+										retailPrice: 72.8,
+										listingPrice: 65.5,
+									},
+								},
+								tourId: 17458,
+							},
+						],
+					},
+				],
+				pricePayableBreakup: [
+					{
+						type: 'HEADOUT_DISCOUNT',
+						value: -7.3,
+						breakupDetails: [],
+						name: 'Headout Discount',
+					},
+					{
+						type: 'COUPON_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Coupon Discount',
+					},
+					{
+						type: 'WALLET',
+						value: 0,
+						breakupDetails: [],
+						name: 'Wallet Credits',
+					},
+				],
+				pricePayable: 83.1,
+				additionalInfo: [
+					{
+						type: 'CASHBACK',
+						value: 0,
+						breakupDetails: [
+							{ name: 'Product Cashback', value: 0 },
+							{ name: 'Coupon Cashback', value: 0 },
+						],
+						name: 'Cashback',
+					},
+				],
+				variantBookingPriceBreakupByTourId: {
+					'17458': {
+						originalPrice: 72.8,
+						finalPrice: 65.5,
+						pricePayableBreakup: [
+							{
+								type: 'HEADOUT_DISCOUNT',
+								value: -7.3,
+								breakupDetails: [],
+								name: 'Headout Discount',
+							},
+							{
+								type: 'COUPON_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Coupon Discount',
+							},
+							{
+								type: 'EXTRA_CHARGES',
+								value: 17.6,
+								breakupDetails: [{ name: 'Fees', value: 17.6 }],
+								name: 'Fees',
+							},
+						],
+						priceBreakupByPaxType: {
+							ADULT: {
+								count: 1,
+								retailPrice: 72.8,
+								listingPrice: 65.5,
+							},
+						},
+						tourId: 17458,
+					},
+				},
+			},
+			billablePrice: {
+				currency: {
+					code: 'EUR',
+					currencyName: 'Euro',
+					symbol: 'EUR',
+					localSymbol: '€',
+					precision: 2,
+					currency: 'EUR',
+				},
+				value: 16.55,
+			},
+			usingCoupon: false,
+			appliedCoupon: null,
+			couponError: null,
+			breakupMetaData: {
+				totalRetailPriceInUSD: 17.59,
+				couponDiscountInUSD: 0,
+			},
 		},
 	},
 	productStore: {

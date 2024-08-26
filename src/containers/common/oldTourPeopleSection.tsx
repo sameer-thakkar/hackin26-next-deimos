@@ -49,8 +49,7 @@ const TourPeopleSection = ({
 	// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'String... Remove this comment to see the full error message
 	const { currency } = product;
 	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
-	// @ts-expect-error TS(7034): Variable 'inventory' implicitly has type 'any' in ... Remove this comment to see the full error message
-	let inventory;
+	let inventory: any;
 	if (selectedTourTime === FLEXIBLE_START_TIME) {
 		inventory = inventorySlots?.[0];
 	} else {
@@ -60,7 +59,6 @@ const TourPeopleSection = ({
 	}
 
 	React.useEffect(() => {
-		// @ts-expect-error TS(7005): Variable 'inventory' implicitly has an 'any' type.
 		if (!inventory || tourSelectionMap || tourGroupSize) return;
 		const people = getPeopleSelectionsFromProduct(inventory, pricing);
 		changeTourPeople({ id, tourId, pricing, people }, false);

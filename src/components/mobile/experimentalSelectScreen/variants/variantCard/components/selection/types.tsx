@@ -9,6 +9,8 @@ export type PriceProps = {
 	listingPrice: any;
 	lang: string;
 	isUnavailable: boolean;
+	hideDiscountEntities: boolean;
+	isCrossSell: boolean;
 };
 
 export type SelectionItemProps = {

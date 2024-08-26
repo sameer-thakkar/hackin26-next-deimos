@@ -256,6 +256,7 @@ type BookingFlowRouteScreenProps = {
 	pricing?: any;
 	showRevampExperiment?: boolean;
 	showLangFiltersExperiment?: boolean | null;
+	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
 	showCustomCheckoutCTA?: string;
 };
@@ -271,6 +272,7 @@ const BookingFlowRouteScreen = ({
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
 	showLangFiltersExperiment,
+	showCartPage,
 	hsid,
 	showHopOnHopOffRevampExperiment,
 	showCustomCheckoutCTA,
@@ -472,7 +474,11 @@ const BookingFlowRouteScreen = ({
 			case isHopOnHopOff:
 				return <HopOnHopOffSelectScreenMobile />;
 			case showRevampExperiment:
-				return <MobileSelectScreenWrapper />;
+				return (
+					<MobileSelectScreenWrapper
+						isRouteToRecommendationsPage={showCartPage}
+					/>
+				);
 			default:
 				return (
 					<SelectScreenMobile
@@ -506,7 +512,12 @@ const BookingFlowRouteScreen = ({
 				</HopOnHopOffSelectScreenMobile>
 			);
 
-		if (showRevampExperiment) return <MobileSelectScreenWrapper />;
+		if (showRevampExperiment)
+			return (
+				<MobileSelectScreenWrapper
+					isRouteToRecommendationsPage={showCartPage}
+				/>
+			);
 
 		return (
 			<SelectScreenMobile
@@ -515,8 +526,11 @@ const BookingFlowRouteScreen = ({
 				showRevampExperiment={showRevampExperiment}
 				showLangFiltersExperiment={showLangFiltersExperiment}
 			>
-				{/* @ts-expect-error */}
-				<SelectPaxScreenMobile isCombo={isCombo} />
+				<SelectPaxScreenMobile
+					// @ts-expect-error
+					isRouteToRecommendationsPage={showCartPage}
+					isCombo={isCombo}
+				/>
 			</SelectScreenMobile>
 		);
 	};

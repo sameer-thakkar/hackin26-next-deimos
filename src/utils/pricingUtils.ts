@@ -1,7 +1,12 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
+import { ENDPOINTS } from 'Utils/apiEndpoints';
 import dayjs from 'Utils/dayjsUtil';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
 
 import {
 	AVAILABILITY_TYPE,
@@ -15,6 +20,7 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 
+import { IPriceProfile, ISelectionMap } from './crossSell/types';
 import {
 	checkIfDateInBetweenDateRange,
 	localDateTimetoJSDate,
@@ -22,7 +28,7 @@ import {
 import fetchWrapper from './fetchWrapper';
 import { formatPrice } from './gen';
 import { log } from './logUtils';
-import { getBaseUrl } from './urlUtils';
+import { getApiCDNBaseUrl, getBaseUrl } from './urlUtils';
 
 export const getAvailableDates = (pricing: any) => {
 	const availabilities = pricing?.availabilities;
@@ -148,7 +154,7 @@ export const getDateWeekRange = ({
 };
 
 export const getTour = (pricing: any, tourId: any) =>
-	pricing?.tours.find((tour: any) => tour?.id === tourId);
+	pricing?.tours?.find((tour: any) => tour?.id === tourId);
 
 export const isTourFixedStart = (pricing: any, tourId: any) => {
 	const inventoryType = getTour(pricing, tourId)?.inventoryType;
@@ -174,11 +180,15 @@ export const filterInventoriesByTime = (
 };
 
 export const filterInventoriesByTourId = (inventories: any, tourId: any) => {
-	return inventories.filter((x: any) => x?.tourId === tourId);
+	return inventories?.filter((x: any) => x?.tourId == tourId);
 };
 
 export const getInventoriesForTuple = (
-	{ date = null, time = null, tourId = null },
+	{
+		date = null,
+		time = null,
+		tourId = null,
+	}: { date?: string | null; time?: string | null; tourId?: number | null },
 	pricing: any,
 ) => {
 	let inventories = pricing?.availabilities;
@@ -241,7 +251,6 @@ export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 
 		return finalAvailableInventory;
 	}
-
 	return null;
 };
 
@@ -454,22 +463,27 @@ export const getPaxPriceDetails = (
 	selectionMap: any,
 	finalPriceProfile: any,
 ) => {
-	// @ts-expect-error TS(7034): Variable 'paxPriceDetails' implicitly has type 'an... Remove this comment to see the full error message
-	const paxPriceDetails = [];
-	Object.keys(selectionMap).forEach(pax => {
+	const paxPriceDetails: Array<{
+		type: string;
+		price: number | null;
+		count: number;
+	}> = [];
+
+	Object.keys(selectionMap ?? {}).forEach(pax => {
 		let pricePerPax = null;
 		finalPriceProfile?.persons.forEach((paxDetails: any) => {
 			if (paxDetails?.type === pax) {
 				pricePerPax = paxDetails?.listingPrice;
 			}
 		});
+
 		paxPriceDetails.push({
 			type: pax,
 			price: pricePerPax,
 			count: selectionMap?.[pax],
 		});
 	});
-	// @ts-expect-error TS(7005): Variable 'paxPriceDetails' implicitly has an 'any[... Remove this comment to see the full error message
+
 	return paxPriceDetails;
 };
 
@@ -550,7 +564,7 @@ export const getMinMaxPaxForPaxType = ({
 	paxType: currentPaxType,
 	tour,
 }: any) => {
-	const { minPax: tourMinPax, maxPax: tourMaxPax } = tour;
+	const { minPax: tourMinPax, maxPax: tourMaxPax } = tour ?? {};
 	const paxAvailabilityGroup = paxAvailability?.find((paxGroup: any) =>
 		paxGroup.paxTypes.includes(currentPaxType),
 	);
@@ -727,4 +741,129 @@ export const getRemainingForPersonTypeText = ({
 	} else if (remaining === 1) {
 		return strings.VPVI_TICKET_LEFT;
 	}
+};
+
+export const fetchBulkInventories = async ({
+	tgids,
+	fromDate,
+	toDate,
+	lang,
+	currencyCode,
+	state,
+}: {
+	tgids: (number | string)[];
+	fromDate: string | null;
+	toDate: string | null;
+	lang: string;
+	currencyCode: string;
+	state: any;
+}) => {
+	const hostName = getApiCDNBaseUrl({ state });
+	const toDateParam =
+		toDate && dayjs(toDate).add(1, 'day').format('YYYY-MM-DD');
+	const url = `${hostName}${
+		ENDPOINTS.BULK_INVENTORY
+	}?from-date=${fromDate}&to-date=${toDateParam}&tour-group-ids=${tgids
+		?.sort()
+		?.join(',')}${getApiLanguageParameter(
+		lang,
+		true,
+	)}${getApiCurrencyParameter(state, currencyCode)}`;
+	const response = await fetchWrapper(url);
+	const pricingData = await response.json();
+	return pricingData;
+};
+
+/**
+ * Creates a map of listing prices based on the price profile.
+ * The map is keyed by type (e.g., person type or group type) and values are the corresponding listing prices.
+ *
+ * @param {IPriceProfile} priceProfile - The price profile containing person and/or group pricing details.
+ * @returns {Map<string, number>} A map where keys are type strings (e.g., "ADULT", "GROUP_1") and values are the listing prices.
+ */
+const createFinalPriceMap = (
+	priceProfile: IPriceProfile,
+): Map<string, number> => {
+	const priceMap = new Map<string, number>();
+	const { priceProfileType, persons = [], groups = [] } = priceProfile;
+
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		persons.forEach(person => {
+			priceMap.set(person.type, person.listingPrice);
+		});
+
+		return priceMap;
+	}
+
+	groups.forEach(group => {
+		priceMap.set(group.type, group?.listingPrice);
+	});
+
+	return priceMap;
+};
+
+/**
+ * Calculates the total listing price based on the selection map and price profile.
+ * The function multiplies the number of selected items by their respective listing prices and sums up the total.
+ *
+ * @param {ISelectionMap | null} selectionMap - A map where keys are type strings (e.g., "ADULT", "GROUP_1") and values are the counts of selected items. Can be null.
+ * @param {IPriceProfile | null} priceProfile - The price profile containing person and/or group pricing details. Can be null.
+ * @returns {number | null} The total listing price based on the selection map and price profile, or null if either input is null.
+ */
+export const getFinalPriceFromSelectionMap = (
+	selectionMap: ISelectionMap | null,
+	priceProfile: IPriceProfile | null,
+): number | null => {
+	if (!(selectionMap && priceProfile)) {
+		return null;
+	}
+
+	const finalPriceMap = createFinalPriceMap(priceProfile);
+	const cumulativeFinalPrice = Object.entries(selectionMap).reduce(
+		(total, [type, count]) => {
+			const price = finalPriceMap.get(type);
+			if (price !== undefined) {
+				return total + price * count;
+			}
+			return total;
+		},
+		0,
+	);
+
+	return parseFloat(cumulativeFinalPrice?.toFixed(2));
+};
+
+export const getFinalPriceFromGroupSelection = (
+	groupSize: number,
+	priceProfile: IPriceProfile | null,
+): number | null => {
+	if (groupSize <= 0 || !priceProfile) return null;
+	const price =
+		priceProfile?.groups?.find(group => group?.people === groupSize)
+			?.listingPrice ?? null;
+
+	return price;
+};
+
+export const getCumulativeOriginalPrice = (
+	priceProfile: IPriceProfile | null,
+	selectionMap: ISelectionMap | null,
+	groupSize: number,
+):
+	| ReturnType<typeof getFinalPriceFromGroupSelection>
+	| ReturnType<typeof getFinalPriceFromSelectionMap> => {
+	const isPerGroupProfile =
+		priceProfile?.priceProfileType === PROFILE_TYPE.PER_GROUP;
+	const isPerPersonProfile =
+		priceProfile?.priceProfileType === PROFILE_TYPE.PER_PERSON;
+
+	if (isPerGroupProfile && groupSize > 0) {
+		return getFinalPriceFromGroupSelection(groupSize, priceProfile);
+	}
+
+	if (isPerPersonProfile && selectionMap) {
+		return getFinalPriceFromSelectionMap(selectionMap, priceProfile);
+	}
+
+	return null;
 };

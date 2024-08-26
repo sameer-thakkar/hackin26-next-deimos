@@ -19,9 +19,11 @@ const fireOnIntersectionOnly = true;
 export const TrackScrollIntoView = ({
 	callback,
 	children,
+	debounceDelay = 300,
 }: {
 	callback?: (ref: any) => void;
 	children: React.ReactElement;
+	debounceDelay?: number;
 }) => {
 	const ref = useScrollIntoView(
 		debounce(([entry]: any) => {
@@ -30,7 +32,7 @@ export const TrackScrollIntoView = ({
 			} else if (!fireOnIntersectionOnly) {
 				callback && callback(ref);
 			}
-		}, 300),
+		}, debounceDelay),
 		{
 			rootMargin,
 		},

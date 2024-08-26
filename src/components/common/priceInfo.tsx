@@ -8,32 +8,42 @@ import { strings } from 'Constants/strings';
 import LeftRightContent from '../mobile/leftRightContent';
 
 import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
 
 type Props = {
 	priceTag: any;
 	hasSingleVariant?: boolean;
 	showFrom?: boolean;
+	isCrossSell?: boolean;
 };
 
-const PriceInfo = ({ hasSingleVariant, priceTag, showFrom }: Props) => {
-	if (!priceTag) return null;
+const PriceInfo = ({
+	hasSingleVariant,
+	priceTag,
+	showFrom,
+	isCrossSell = false,
+}: Props) => {
+	if (!priceTag) {
+		return null;
+	}
 
 	const { price, originalPrice, discountInPercent, currency } = priceTag;
+	const showScratchPrice = originalPrice > price && !isCrossSell;
 
 	return (
 		<div className='from-price-wrapper'>
-			{!hasSingleVariant && showFrom ? (
+			<Conditional if={!hasSingleVariant && showFrom}>
 				<div className='from-text'>
 					<LSpan>{strings.FROM}</LSpan>
 				</div>
-			) : null}
+			</Conditional>
 			<LeftRightContent
 				className='left-right-section'
 				left={
 					<span className='original-price'>
-						{originalPrice > price
-							? formatPrice(originalPrice, currency)
-							: null}
+						<Conditional if={showScratchPrice}>
+							{formatPrice(originalPrice, currency)}
+						</Conditional>
 					</span>
 				}
 				right={
@@ -42,7 +52,9 @@ const PriceInfo = ({ hasSingleVariant, priceTag, showFrom }: Props) => {
 					</span>
 				}
 			/>
-			{discountInPercent && discountInPercent >= 3 ? (
+			<Conditional
+				if={discountInPercent && discountInPercent >= 3 && !isCrossSell}
+			>
 				<div>
 					<LSpan className='discount'>
 						{PlatformUtils.isDesktop()
@@ -56,7 +68,7 @@ const PriceInfo = ({ hasSingleVariant, priceTag, showFrom }: Props) => {
 							  )}
 					</LSpan>
 				</div>
-			) : null}
+			</Conditional>
 		</div>
 	);
 };

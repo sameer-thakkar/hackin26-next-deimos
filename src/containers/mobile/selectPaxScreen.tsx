@@ -44,6 +44,7 @@ import {
 	getSelectedInventory,
 	hasCustomerCountChanged,
 } from 'Utils/bookingUtils';
+import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
@@ -72,7 +73,7 @@ import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -82,6 +83,7 @@ import {
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -233,8 +235,10 @@ type selectPaxScreenProps = {
 	onFetchCheckoutMetadata: (...args: any[]) => any;
 	showInFullPage?: boolean;
 	disableBottomBar?: boolean;
+	isRouteToRecommendationsPage: boolean;
 	sandboxId: string;
 	selectedSharedAirportTransferTier: string;
+	currencyCode?: string;
 	shouldShowRemainingAvailabilityText?: boolean;
 };
 
@@ -250,7 +254,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			onFetchBreakup,
 			onFetchCheckoutMetadata,
 			params: { lang },
-			profileType,
 		} = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
@@ -515,6 +518,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			isOpenDated,
 			disableBottomBar,
 			product,
+			isRouteToRecommendationsPage,
+			currencyCode,
 		} = this.props;
 		const { instantCheckout } = booking;
 
@@ -528,6 +533,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
+				...(isRouteToRecommendationsPage ? { id, currencyCode } : {}),
 				showCustomCheckoutCTA,
 			});
 
@@ -542,13 +548,20 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
+				currencyCode,
 				showCustomCheckoutCTA,
 			});
 
-		const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);
-		const checkoutUrl = getNextUrl(BOOKING_FLOW_STAGE.CHECKOUT);
-		const comboUpsellRoute = getNextRoute(BOOKING_FLOW_STAGE.COMBO_UPSELL);
-		const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
+		const nextRoute = getNextRoute(
+			isRouteToRecommendationsPage
+				? BOOKING_FLOW_STAGE.RECOMMENDATIONS
+				: BOOKING_FLOW_STAGE.CHECKOUT,
+		);
+		const nextUrl = getNextUrl(
+			isRouteToRecommendationsPage
+				? BOOKING_FLOW_STAGE.RECOMMENDATIONS
+				: BOOKING_FLOW_STAGE.CHECKOUT,
+		);
 
 		if (!selectedDate || !selectedTime) {
 			return null;
@@ -566,6 +579,19 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		const isSharedAirportTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
+		const trackCrossSellExperiment = () => {
+			if (!product.crossSellEnabled) return;
+			trackEvent({
+				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					isRouteToRecommendationsPage
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+			});
+		};
 
 		return (
 			<>
@@ -604,8 +630,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						<BottomBar
 							id={id}
 							show={!!selectedTourId}
-							nextRoute={checkoutRoute}
-							nextUrl={checkoutUrl}
+							nextRoute={nextRoute}
+							nextUrl={nextUrl}
 							replaceUrl={true}
 							instantCheckout={instantCheckout}
 							error={paxError}
@@ -616,10 +642,9 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							}
 							isOpenDated={isOpenDated}
 							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
-							comboUpsellRoute={comboUpsellRoute}
-							comboUpsellUrl={comboUpsellUrl}
 							tourId={selectedTourId}
 							isPaxStage
+							onTrackNextClicked={trackCrossSellExperiment}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>
@@ -643,7 +668,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
 	const host = getHost(state);
-	const breakup = getBreakup(state, id);
+	const breakup = getBreakup(state);
+	const currencyCode = getCurrency(breakup)?.code;
 	const { name } = getDomainConfig(state) ?? {};
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 
@@ -670,6 +696,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakup,
 		mbName: name,
 		checkoutMetadata,
+		currencyCode,
 	};
 };
 

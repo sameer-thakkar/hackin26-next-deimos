@@ -25,7 +25,19 @@ import {
 } from 'Constants/constants';
 
 export const fetchPaymentGateway =
-	({ id, lang = 'en', tourCity, userCountryCode, cookies }: any) =>
+	({
+		ids,
+		lang = 'en',
+		tourCity,
+		userCountryCode,
+		cookies,
+	}: {
+		ids: (string | number)[];
+		lang?: string;
+		tourCity: string;
+		userCountryCode: string;
+		cookies: any;
+	}) =>
 	async (dispatch: any, getState: any) => {
 		const state = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
@@ -33,7 +45,7 @@ export const fetchPaymentGateway =
 		const applePaySupport = await getApplePaySupportType(state);
 		const googlePaySupport = await getGooglePaySupportType(cookies);
 		const query = {
-			tourGroupId: id,
+			tourGroupId: ids,
 			tourCity,
 			...(userCountryCode && { userCountry: userCountryCode }),
 			...(applePaySupport && { applePaySupport }),
@@ -41,12 +53,13 @@ export const fetchPaymentGateway =
 		};
 		const url = `${baseUrl}?${getStringifiedQueryFromObject(query, {
 			sort: false,
+			arrayFormat: 'comma',
 		})}${langParam}`;
 
 		const customHeaders = new Headers();
 		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
 
-		if (!id) {
+		if (ids.length === 0) {
 			sendLogToSentry('payment gateway api - tgid not found', {
 				extra: { query, url, customHeaders },
 			});
@@ -54,7 +67,7 @@ export const fetchPaymentGateway =
 
 		trackEvent({
 			eventName: 'Payment Gateway API - Tracking',
-			tourGroupId: id,
+			tourGroupId: ids.join(','),
 			userCountry: userCountryCode,
 			applePay: applePaySupport,
 			gpay: googlePaySupport,

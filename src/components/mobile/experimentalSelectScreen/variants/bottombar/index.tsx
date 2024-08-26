@@ -67,6 +67,7 @@ const BottomBar = ({
 	isNewVariantCard,
 	isDefaultTime,
 	isInBottomsheet,
+	onTrackNextClicked,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -106,6 +107,10 @@ const BottomBar = ({
 
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
+
+		if (isPaxStage && onTrackNextClicked) {
+			onTrackNextClicked();
+		}
 
 		const label =
 			bookingStage === BOOKING_STAGES.PAX_SELECTION &&

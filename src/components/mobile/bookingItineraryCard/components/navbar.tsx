@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 
-import { useBookingContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 
@@ -12,12 +12,14 @@ import { strings } from 'Constants/strings';
 export const Navbar = ({
 	isTransparent,
 	title,
+	id,
 }: {
 	isTransparent: boolean;
 	title?: string;
+	id: string;
 }) => {
 	const { back, query, pathname, asPath } = useRouter();
-	const { booking, host, product } = useBookingContext();
+	const { booking, host, product } = useBookingState({ id });
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const stage = getCurrentBookingStage(location);
 

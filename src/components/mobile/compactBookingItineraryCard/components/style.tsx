@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { PaddedLayout as DiscountPaddedLayout } from 'Components/mobile/bookingItineraryCard/components/discount';
+import { PaddedDiscountLayout } from 'Components/mobile/bookingItineraryCard/components/discount';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -85,7 +85,7 @@ export const DiscountContainer = styled.div<{
 			$isAirportTransferFlow && 'border-top: revert'}
 	}
 
-	${DiscountPaddedLayout} {
+	${PaddedDiscountLayout} {
 		padding: 0.75rem 0;
 	}
 `;

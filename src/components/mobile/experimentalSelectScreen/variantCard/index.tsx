@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 
 import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';
@@ -25,11 +25,21 @@ import useVariantDetails from './useVariantDetails';
 type ExperimentalVariantCardProps = {
 	tour: any;
 	cardIndex: number;
+	isCrossSell?: boolean;
+	isRouteToRecommendationsPage?: boolean;
+	disableAutoScroll?: boolean;
+	hideDiscountEntities?: boolean;
+	onCardClicked?: (_variantId: number, _tourId: number) => void;
 };
 
 export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 	tour,
 	cardIndex,
+	isCrossSell = false,
+	hideDiscountEntities = false,
+	disableAutoScroll = false,
+	isRouteToRecommendationsPage,
+	onCardClicked,
 }) => {
 	const { bookingStage, tgid } = useVariantCard();
 	const [isCardColor, toggleCardColor] = useState(false);
@@ -46,8 +56,17 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 		cardRef,
 		selectedTime,
 		setMoreDetailsExpanded,
+		variantId,
+		tourId,
 		isSingleTime,
-	} = useVariantDetails({ tour, index: cardIndex });
+	} = useVariantDetails({
+		tour,
+		index: cardIndex,
+		isCrossSell,
+		disableAutoScroll,
+	});
+
+	const isVariantUnavailable = tour?.closestAvailable || !listingPrice;
 
 	useEffect(() => {
 		let timeoutId: NodeJS.Timeout | undefined;
@@ -67,6 +86,18 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 		};
 	}, [isSelected]);
 
+	const onCardHeaderClicked = useCallback(() => {
+		onCardSelection();
+
+		if (onCardClicked) {
+			onCardClicked(variantId, tourId);
+		}
+	}, [onCardClicked, onCardSelection, tourId, variantId]);
+
+	const onCardWrapperClicked = useCallback(() => {
+		if (!isCrossSell || isVariantUnavailable) return;
+		onCardHeaderClicked();
+	}, [isCrossSell, isVariantUnavailable, onCardHeaderClicked]);
 	const isUnavailable = tour?.closestAvailable || !listingPrice;
 
 	const ctaText = !isUnavailable
@@ -77,17 +108,24 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 
 	return (
 		<>
-			<Conditional if={bookingStage && isSelected}>
-				<TimePaxBottomSheet tour={tour} tgid={tgid} />
+			<Conditional if={bookingStage && isSelected && !isCrossSell}>
+				<TimePaxBottomSheet
+					tour={tour}
+					tgid={tgid}
+					isRouteToRecommendationsPage={isRouteToRecommendationsPage}
+				/>
 			</Conditional>
 
 			<VariantCardWrapper
 				ref={cardRef}
 				$isSelected={isSelected && isCardColor}
-				$isAvailable={!(tour?.closestAvailable || !listingPrice)}
+				$isAvailable={!isVariantUnavailable}
 				$isClicked={cardClicked}
+				onClick={onCardWrapperClicked}
 			>
-				<CardHeader onClick={onCardSelection}>
+				<CardHeader
+					onClick={isCrossSell ? () => {} : onCardHeaderClicked}
+				>
 					<TitleSection $isUnavailable={isUnavailable}>
 						<div className='title'>{tour?.tour?.variantName}</div>
 					</TitleSection>
@@ -102,6 +140,8 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 							listingPrice={listingPrice}
 							lang={language}
 							isUnavailable={tour?.closestAvailable}
+							hideDiscountEntities={hideDiscountEntities}
+							isCrossSell={isCrossSell}
 						/>
 						<Conditional if={listingPrice && !isUnavailable}>
 							<Button
@@ -131,20 +171,26 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 					<DashedSeparatorHorizontal />
 				</Conditional>
 
-				<Conditional if={isSelected}>
+				<Conditional if={isSelected && !isCrossSell}>
 					{getSelectionDetails()}
 				</Conditional>
 
-				<InclusionSectionWrapper>
+				<InclusionSectionWrapper
+					$showPurpsBackground={
+						isSelected && isCardColor && isCrossSell
+					}
+				>
 					<Inclusions
 						defaultExpanded={cardIndex === 0}
 						setMoreDetailsExpanded={setMoreDetailsExpanded}
 						markdown={tour?.tour?.variantInfo}
+						showFullContent={isCrossSell}
+						isCrossSell={isCrossSell}
 						actionButtonText={{
 							expand: strings.NEW_SELECT_PAGE.VIEW_INCLUSIONS,
 							collapse: strings.NEW_SELECT_PAGE.HIDE_INCLUSIONS,
 						}}
-					></Inclusions>
+					/>
 				</InclusionSectionWrapper>
 			</VariantCardWrapper>
 		</>

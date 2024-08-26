@@ -3,6 +3,7 @@ import Conditional from 'Components/common/conditional';
 import { Tag } from 'Assets/svg/tag';
 
 import { getLocalisedPrice } from 'Utils/currencyUtils';
+import { convertPixelToRem } from 'Utils/gen';
 import { getSavingsString } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
@@ -18,6 +19,8 @@ export const Price = ({
 	listingPrice,
 	lang,
 	isUnavailable,
+	isCrossSell,
+	hideDiscountEntities,
 }: PriceProps) => {
 	const {
 		originalPrice,
@@ -25,25 +28,25 @@ export const Price = ({
 		currencyCode,
 		otherPricesExist,
 		discountInPercent,
-	} = listingPrice || {};
-
+	} = listingPrice ?? {};
 	const currency = currenciesMap?.[currencyCode];
-
-	const scratchPriceAvailable = originalPrice > finalPrice;
-
 	const savings = discountInPercent;
 	const savingsString = getSavingsString(
 		savings,
 		null,
 		strings.COMBO_UPSELL.SCREEN_TITLE_OFF_PERCENT,
 	);
+	const scratchPriceAvailable = originalPrice > finalPrice;
+	const showScratchPrice =
+		(otherPricesExist || scratchPriceAvailable) && !hideDiscountEntities;
 
 	return (
 		<PriceSection
-			$disablePriceMargin={!(otherPricesExist || scratchPriceAvailable)}
+			$disablePriceMargin={!showScratchPrice}
 			$isUnavailable={isUnavailable || !listingPrice}
+			$marginTop={isCrossSell ? convertPixelToRem(8) : null}
 		>
-			<Conditional if={otherPricesExist || scratchPriceAvailable}>
+			<Conditional if={showScratchPrice}>
 				<span className='from-text'>
 					{otherPricesExist ? strings.FROM + ' ' : ''}
 				</span>
@@ -60,7 +63,7 @@ export const Price = ({
 				<div className='price-value'>
 					{getLocalisedPrice(finalPrice, currency, lang)}
 				</div>
-				<Conditional if={savingsString}>
+				<Conditional if={savingsString && !hideDiscountEntities}>
 					<SavingTag $isUnavailable={isUnavailable}>
 						<Tag
 							color={

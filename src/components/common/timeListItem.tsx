@@ -372,6 +372,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	tour?: any;
 	inventory?: any;
 	isExperimentalCard?: boolean;
+	isCrossSell?: boolean;
 };
 
 const TimeListItem = ({
@@ -390,6 +391,7 @@ const TimeListItem = ({
 	tour,
 	inventory,
 	isExperimentalCard,
+	isCrossSell = false,
 }: Props) => {
 	const timeItemRef = useRef(null) as any;
 
@@ -559,6 +561,7 @@ const TimeListItem = ({
 					<PriceInfo
 						priceTag={priceTag}
 						hasSingleVariant={hasSingleVariant}
+						isCrossSell={isCrossSell}
 					/>
 				</PriceBlock>
 			</Conditional>

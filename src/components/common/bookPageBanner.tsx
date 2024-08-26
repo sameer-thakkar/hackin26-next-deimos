@@ -21,6 +21,7 @@ export const StyledBanner = styled.div<{
 	isSingleItem: boolean;
 	$isArabianGrandPrixProduct: boolean;
 	$isExperimentalSelectPage?: boolean;
+	containerStyles?: React.CSSProperties;
 }>`
 	width: 100%;
 	max-width: 75rem;
@@ -73,6 +74,18 @@ export const StyledBanner = styled.div<{
 				$isExperimentalSelectPage ? '100%' : 'calc(100vw - 3rem)'};
 			padding: 1rem;
 			margin: auto;
+
+			${({ containerStyles, $isExperimentalSelectPage }) =>
+				containerStyles &&
+				`
+					${`margin: ${containerStyles.margin ?? 'auto'};`}
+					${`width: ${
+						containerStyles.width ?? $isExperimentalSelectPage
+							? '100%'
+							: 'calc(100vw - 3rem)'
+					};`}
+        			${`border-radius: ${containerStyles.borderRadius ?? '0px'};`}
+				`}
 
 			.banner-heading {
 				margin-bottom: 0.75rem;
@@ -134,6 +147,7 @@ type BookPageBannerProps = {
 	showPromoBanner?: boolean;
 	shouldClampText?: boolean;
 	isExperimentalSelectPage?: boolean;
+	containerStyles?: React.CSSProperties;
 };
 
 const BookPageBanner = ({
@@ -143,6 +157,7 @@ const BookPageBanner = ({
 	showPromoBanner = false,
 	shouldClampText = false,
 	isExperimentalSelectPage = false,
+	containerStyles = {},
 }: BookPageBannerProps) => {
 	const [clampText, setClampText] = React.useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = React.useState(false);
@@ -170,6 +185,7 @@ const BookPageBanner = ({
 			isSingleItem={isSingleItem}
 			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			$isExperimentalSelectPage={isExperimentalSelectPage}
+			containerStyles={containerStyles}
 		>
 			<div className='markdown-container'>
 				{showHeading && !isArabianGrandPrixProduct && (

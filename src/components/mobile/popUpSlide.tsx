@@ -1,5 +1,4 @@
-import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
+import React, { MutableRefObject, useRef, useState } from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -18,6 +17,7 @@ const CorePopupSlideStyled = styled.div<{
 	isSelectorModal?: boolean;
 	$allowTouchEvents?: boolean;
 	$fullHeight?: boolean;
+	$zIndex?: number;
 }>`
 	position: fixed;
 	top: 0;
@@ -25,6 +25,7 @@ const CorePopupSlideStyled = styled.div<{
 	right: 0;
 	bottom: 0;
 	z-index: 999;
+	z-index: ${props => props.$zIndex ?? 999};
 	visibility: hidden;
 	transition: visibility 0.2s;
 
@@ -188,6 +189,7 @@ type Props = {
 	children?: React.ReactNode;
 	scrollContainerId?: string;
 	allowTouchEvents?: boolean;
+	zIndex?: number;
 	fullHeight?: boolean;
 	makeBackButtonAddressable?: boolean;
 	sheetName?: string;
@@ -205,6 +207,7 @@ const PopUpSlide = ({
 	scrollContainerId = '',
 	allowTouchEvents,
 	fullHeight = true,
+	zIndex,
 }: Props) => {
 	const [startY, setStartY] = useState(0);
 	const [startTime, setStartTime] = useState<number | null>(null);
@@ -274,6 +277,7 @@ const PopUpSlide = ({
 			isSelectorModal
 			$allowTouchEvents={allowTouchEvents}
 			$fullHeight={fullHeight}
+			$zIndex={zIndex}
 			className={`core-popup-container ${ContainerClassName} ${
 				visible ? 'core-popup-show' : ''
 			}`}

@@ -1,4 +1,5 @@
 import { MutableRefObject } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -7,6 +8,10 @@ import Conditional from 'Components/common/conditional';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import { Info } from 'Assets/svg/checkout/Info';
+
+import { getBookingPriceBreakup } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/gen';
+import { getSelectedTourId } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -35,7 +40,7 @@ const Layout = styled.div`
 	justify-content: space-between;
 `;
 
-const CoversionLayout = styled(RowLayout)`
+export const CoversionLayout = styled(RowLayout)`
 	padding: 0.75rem;
 	border-radius: 8px;
 	background-color: ${colors.GREY.G8};
@@ -50,53 +55,80 @@ const TextG3 = styled(TextSmall)`
 	color: ${colors.GREY_DS.G3};
 `;
 
+export const BillableCurrencyBanner = ({ id }: { id: string }) => {
+	const { billableCurrency, currency, billablePriceAsString } =
+		useBreakupContext({ id });
+	return (
+		<Conditional if={billableCurrency?.code !== currency?.code}>
+			<Conversion>
+				<CoversionLayout>
+					<Info />
+					<TextG3 $allowOverflow data-qa-marker='ot-currency-charged-banner'>
+						{billableCurrency
+							? strings.formatString(
+									strings.MWEB_CHECKOUT_PAGE
+										.BILLABLE_CURRENCY_WARNING,
+									billableCurrency?.code,
+									billablePriceAsString,
+							  )
+							: null}
+					</TextG3>
+				</CoversionLayout>
+			</Conversion>
+		</Conditional>
+	);
+};
+
 export const TotalPayable = ({
 	isInView,
 	isOverflowing,
 	totalPayableRef,
 	onPriceDetailsCallback,
+	id,
+	isTourTotalPayableVisible,
+	isBillableCurrencyBannerVisible = true,
 }: {
+	id: string;
+	isTourTotalPayableVisible?: boolean;
+	isBillableCurrencyBannerVisible?: boolean;
 	isInView: boolean;
 	isOverflowing: boolean;
 	totalPayableRef: MutableRefObject<HTMLDivElement | null>;
 	onPriceDetailsCallback: () => void;
 }) => {
-	const { priceAsString, billableCurrency, currency, billablePriceAsString } =
-		useBreakupContext();
+	const { priceAsString, currency, breakup } = useBreakupContext({ id });
+	const { selectedTourId } = useSelector(state => ({
+		selectedTourId: getSelectedTourId(state, id),
+	}));
+
+	const pricePayable =
+		isTourTotalPayableVisible &&
+		selectedTourId &&
+		getBookingPriceBreakup(breakup, selectedTourId);
+	const tourPriceAsString =
+		isTourTotalPayableVisible &&
+		pricePayable &&
+		formatPrice(pricePayable.finalPrice, currency);
 
 	return (
 		<>
 			<Container ref={totalPayableRef}>
 				<Layout>
-					<Text data-qa-marker='ot-total-payable-text'>
-						{strings.CP_TOTAL_PAYABLE}
+					<Text data-qa-marker='ot-total-payable-text'>{strings.CP_TOTAL_PAYABLE}</Text>
+					<Text>
+						{isTourTotalPayableVisible && selectedTourId
+							? tourPriceAsString
+							: priceAsString}
 					</Text>
-					<Text>{priceAsString}</Text>
 				</Layout>
-				<Conditional if={billableCurrency?.code !== currency?.code}>
-					<Conversion>
-						<CoversionLayout>
-							<Info />
-							<TextG3
-								data-qa-marker='ot-currency-charged-banner'
-								$allowOverflow
-							>
-								{billableCurrency
-									? strings.formatString(
-											strings.MWEB_CHECKOUT_PAGE
-												.BILLABLE_CURRENCY_WARNING,
-											billableCurrency?.code,
-											billablePriceAsString,
-									  )
-									: null}
-							</TextG3>
-						</CoversionLayout>
-					</Conversion>
+				<Conditional if={isBillableCurrencyBannerVisible}>
+					<BillableCurrencyBanner id={id} />
 				</Conditional>
 			</Container>
 			<Conditional if={isOverflowing && !isInView}>
 				<OverflowTotalPayable
-					elRefToHightlight={totalPayableRef}
+					id={id}
+					elRefToHighlight={totalPayableRef}
 					onPriceDetailsCallback={onPriceDetailsCallback}
 				/>
 			</Conditional>

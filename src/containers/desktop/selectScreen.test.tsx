@@ -60,7 +60,7 @@ describe('Desktop >> SelectScreen', () => {
 		expect(screen.getByText(/Confirm & pay/)).toBeInTheDocument();
 		expect(helpLink).toHaveAttribute('href', '/help');
 
-		expect(screen.getByText('More Dates')).toBeInTheDocument();
+		expect(screen.getByText('More dates')).toBeInTheDocument();
 		expect(screen.getByText('Select your preference')).toBeInTheDocument();
 	});
 

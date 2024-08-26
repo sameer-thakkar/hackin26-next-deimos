@@ -1020,6 +1020,7 @@ export const IT = {
 	CMN_MODIFY: 'Modifica',
 	CMN_PROMO_CODE: 'Codice promozionale',
 	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
+	CART_DISCOUNT: '10% di sconto sul carrello',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Accedi al tuo account per prenotare più velocemente',
 	CMN_LIVE_CHAT:
@@ -2211,6 +2212,36 @@ export const IT = {
 		FEE: 'Costo',
 	},
 
+	RECOMMENDATIONS_PAGE: {
+		REMOVE_FROM_ORDER: 'Remove item from order?',
+		ORDER: 'ORDER',
+		DISCOUNT_REMOVAL_WARNING: 'Davvero? Stai perdendo uno sconto del {0}%.',
+		MISS_OUT_WARNING: 'Non perdere le attrazioni di questa città!',
+		SKIP_TO_PAYMENT: 'Vai al pagamento',
+		UNLOCK_DISCOUNT:
+			"Aggiungi un'esperienza e ottieni uno sconto extra del {0}%.",
+		DISCOUNT_UNLOCKED_SUCCESSFULLY:
+			'Evviva! Hai risparmiato un altro {0}%!',
+		SAVED_BANNER: 'Risparmia {0} su tutto il tuo ordine',
+		ADD_BESTSELLER: 'Aggiungi un bestseller e risparmia sul tuo ordine.',
+		POWERED_BY: 'con tecnologia',
+		ADD_MORE_EXPERIENCES: 'Add more experiences',
+		SELECT_PREFERENCE: 'Scegli la tua esperienza',
+		EXPERIENCE_ADDED: 'Esperienza aggiunta',
+		ADD: "Aggiungi un'esperienza",
+		ADD_GUESTS: 'Aggiungi ospiti',
+		ADD_TO_ORDER: 'Aggiungi',
+		COULD_NOT_ADD_EXP: 'Ops, riprova.',
+		REMOVE_EXPERIENCE: "Rimuovi l'esperienza",
+		EXPERIENCE_REMOVED: 'Esperienza rimossa',
+		REVIEW_PAY: 'Ora devi solo controllare tutto e pagare.',
+		YOU_ARE_SAVING_X: 'Hai risparmiato {0} con Headout',
+		ALL_DONE: 'Tutto fatto! Andiamo a {0}.',
+		VIEW_DETAILS: 'Mostra dettagli',
+		HIDE_DETAILS: 'Nascondi dettagli',
+		SELECT: 'Seleziona',
+		ORDER_DETAILS: 'Dettagli ordine',
+	},
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Paga ora',
 
 	TOTAL_PAX_BROADWAY: {

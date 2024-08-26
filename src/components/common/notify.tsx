@@ -12,22 +12,19 @@ import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
 
-import { HEADOUT_PRO_DARK_LOGO } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import LP from './localizedTags/localizedParagraph';
 import LSpan from './localizedTags/localizedSpan';
-import Image from './image';
 
 const defaultTimeout = 8000; // ms
 
 let toast: any = null;
 
 const ToastNotification = styled.div<{
-	isMembershipToast: boolean;
+	topPosition: string | null;
 }>`
 	display: flex;
 	align-items: center;
@@ -39,8 +36,7 @@ const ToastNotification = styled.div<{
 	transition: all 300ms ease;
 	transform: translate(-50%, 0);
 	border-radius: 0.75rem;
-	background: ${({ isMembershipToast }) =>
-		isMembershipToast ? '#FFE5E5' : colors.BRAND_COLORS.WHITE};
+	background: ${colors.BRAND_COLORS.WHITE};
 	padding: 1rem !important;
 	text-align: center;
 
@@ -66,7 +62,10 @@ const ToastNotification = styled.div<{
 	}
 
 	&.show {
-		transform: translate(-50%, 110px);
+		transform: translate(
+			-50%,
+			${({ topPosition }) => topPosition ?? '110px'}
+		);
 	}
 
 	&.hide {
@@ -162,17 +161,18 @@ class Toast extends React.Component<ToastProps, ToastState> {
 		className: '',
 		text: '',
 		type: '',
-		isMembershipToast: false,
 		showErrorIcon: false,
+		topPosition: null,
 	};
+
 	displayToast = (
 		text: string,
 		type: 'error' | 'warning' | 'info',
 		timeout = defaultTimeout,
-		isMembershipToast = false,
 		showErrorIcon = false,
+		topPosition: string | null,
 	) => {
-		this.setState({ text, type, isMembershipToast, showErrorIcon });
+		this.setState({ text, type, showErrorIcon, topPosition });
 		setTimeout(this.show, 100); // wait 100ms after the component is called to animate toast.
 		setTimeout(this.hide, timeout);
 	};
@@ -186,62 +186,24 @@ class Toast extends React.Component<ToastProps, ToastState> {
 	};
 
 	render() {
-		const { text, type, className, isMembershipToast, showErrorIcon } =
+		const { text, type, className, showErrorIcon, topPosition } =
 			this.state;
 		return (
 			<ToastNotification
-				isMembershipToast
 				className={`toast-notification ${type} ${className}`}
 				id='toast'
+				topPosition={topPosition}
 			>
-				{isMembershipToast ? (
-					<>
-						<div>
-							<div className='header'>
-								<Image
-									src={HEADOUT_PRO_DARK_LOGO}
-									width={96.2}
-									height={17.4}
-									alt='headout-pro-logo'
-								/>
-								<CloseIcon
-									className='close-icon'
-									onClick={this.hide}
-								/>
-							</div>
-							<hr className='divider' />
-							<div className='msg-container'>
-								<WarningSvg className='warning-icon' />
-								<LP className='info-text'>{text}</LP>
-							</div>
-							<LP className='description'>
-								{type === 'login'
-									? strings.MEMBERSHIP_FAILURE_NUDGE
-											.OOPS_TRY_AGAIN
-									: strings.MEMBERSHIP_FAILURE_NUDGE
-											.ERROR_IN_ENROLLING}
-							</LP>
-						</div>
-					</>
-				) : (
-					<>
-						{type === 'error' &&
-							(PlatformUtils.isDesktop() || showErrorIcon) && (
-								<WarningSvg className='warning-icon' />
-							)}
-						{type === 'warning' && (
-							<InfoIcon className='warning-icon' />
-						)}
-						<LSpan>{text}</LSpan>
-						{(type === 'error' || type === 'warning') &&
-							PlatformUtils.isDesktop() && (
-								<CloseIcon
-									className='close-icon'
-									onClick={this.hide}
-								/>
-							)}
-					</>
-				)}
+				{type === 'error' &&
+					(PlatformUtils.isDesktop() || showErrorIcon) && (
+						<WarningSvg className='warning-icon' />
+					)}
+				{type === 'warning' && <InfoIcon className='warning-icon' />}
+				<LSpan>{text}</LSpan>
+				{(type === 'error' || type === 'warning') &&
+					PlatformUtils.isDesktop() && (
+						<CloseIcon className='close-icon' onClick={this.hide} />
+					)}
 			</ToastNotification>
 		);
 	}
@@ -264,8 +226,9 @@ const show = (
 	type: string,
 	timeout = defaultTimeout,
 	trackProps = {},
-	isMembershipToast = false,
+	_isMembershipToast = false,
 	showErrorIcon = false,
+	topPosition: string | null = null,
 ) => {
 	if (isServer()) return;
 	// Render Component with Props.
@@ -283,13 +246,7 @@ const show = (
 				...trackProps,
 			});
 		}
-		toast.displayToast(
-			text,
-			type,
-			timeout,
-			isMembershipToast,
-			showErrorIcon,
-		);
+		toast.displayToast(text, type, timeout, showErrorIcon, topPosition);
 	}
 };
 

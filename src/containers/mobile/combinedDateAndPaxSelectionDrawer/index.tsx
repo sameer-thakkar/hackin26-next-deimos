@@ -18,7 +18,7 @@ import {
 import SelectPaxScreenMobile from 'Containers/mobile/selectPaxScreen';
 
 import Conditional from 'Components/common/conditional';
-import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker';
+import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker/SingleTimeSlotAvailable';
 import { SingleTimeSlotContainer } from 'Components/common/DvtPicker/styles';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -123,7 +123,7 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 			selectedTime: getSelectedTime(state, id),
 			selectedTourId: getSelectedTourId(state, id),
 			product: getProduct(state, id),
-			breakup: getBreakup(state, id),
+			breakup: getBreakup(state),
 			pricing: getPricing(state, id),
 			booking: getBooking(state, id),
 			timezone: getCurrentCityTimeZone(state),

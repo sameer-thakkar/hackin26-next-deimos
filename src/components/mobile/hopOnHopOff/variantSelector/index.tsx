@@ -3,17 +3,14 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
-import {
-	DatePickerHeader,
-	SingleTimeSlotAvailable,
-	useDvtPicker,
-} from 'Components/common/DvtPicker';
+import { useDvtPicker } from 'Components/common/DvtPicker';
+import { DatePickerHeader } from 'Components/common/DvtPicker/DatePickerHeader';
+import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker/SingleTimeSlotAvailable';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { PriceTagSection } from 'Components/common/priceTagSection';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import TimeListItem from 'Components/common/timeListItem';
 import {
-	OperatingHoursCard,
 	TimeListItemWrapper,
 	TimeSelectorWrapper,
 	VariantDetailsCard,

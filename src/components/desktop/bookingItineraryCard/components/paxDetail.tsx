@@ -53,11 +53,15 @@ export const PaxDetail = ({
 	showTooltipOnClick = false,
 	shouldShowEachPaxPrice = false,
 	tooltipRef,
+	id,
+	showTourIdBasedBreakup = true,
 }: {
 	seatNumbers?: string[];
 	isMobile?: boolean;
 	showTooltipOnClick?: boolean;
+	showTourIdBasedBreakup?: boolean;
 	shouldShowEachPaxPrice?: boolean;
+	id: string;
 	tooltipRef?: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
@@ -73,6 +77,7 @@ export const PaxDetail = ({
 		pricing,
 	} = usePaxDetailContext({
 		seatNumbers,
+		id,
 	});
 	const inventory = getInventory();
 
@@ -174,8 +179,7 @@ export const PaxDetail = ({
 					paxValidation?.[paxType]?.displayName;
 				const price =
 					getPriceBreakupByPaxType()?.[paxType]?.retailPrice;
-
-				if (typeof price !== 'number') return <></>;
+				if (typeof price !== 'number') return null;
 
 				const paxSelectionText =
 					isBroadwayShow(product) && seatNumbers
@@ -191,20 +195,18 @@ export const PaxDetail = ({
 				);
 
 				return (
-					<>
-						<Conditional key={paxType} if={Number(paxNum) > 0}>
-							<PriceDetail
-								selection={
-									shouldShowEachPaxPrice
-										? `${paxSelectionText} (${priceForEachPaxWithCurrency} ${strings.EACH})`
-										: paxSelectionText
-								}
-								price={priceText}
-								isMobile={isMobile}
-								dataQaMarker={`ot-pax-details-${index + 1}`}
-							/>
-						</Conditional>
-					</>
+					<Conditional key={paxType} if={Number(paxNum) > 0}>
+						<PriceDetail
+							selection={
+								shouldShowEachPaxPrice
+									? `${paxSelectionText} (${priceForEachPaxWithCurrency} ${strings.EACH})`
+									: paxSelectionText
+							}
+							price={priceText}
+							isMobile={isMobile}
+							dataQaMarker={`ot-pax-details-${index + 1}`}
+						/>
+					</Conditional>
 				);
 			},
 		);
@@ -231,6 +233,7 @@ export const PaxDetail = ({
 				isMobile={isMobile}
 				showTooltipOnClick={showTooltipOnClick}
 				tooltipRef={tooltipRef}
+				tourId={showTourIdBasedBreakup ? booking.selectedTourId : null}
 			/>
 		</Layout>
 	);

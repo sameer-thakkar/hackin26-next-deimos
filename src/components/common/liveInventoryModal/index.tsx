@@ -77,7 +77,7 @@ export const LiveInventoryModal = ({
 }: {
 	isMobile?: boolean;
 	onClick: () => void;
-	onClose: () => void;
+	onClose?: () => void;
 }) => {
 	const Modal = isMobile ? GenericDrawer : SlimModal;
 

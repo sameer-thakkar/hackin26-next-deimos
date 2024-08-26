@@ -47,7 +47,10 @@ export const getDeleteRequest = () => ({
 	body: null,
 });
 
-export const getApiLanguageParameter = (currentLanguageCode: string) => {
+export const getApiLanguageParameter = (
+	currentLanguageCode: string,
+	langUpperCase?: boolean,
+) => {
 	const languageFromUrl = !isServer() && getLanguageFromUrl(window.location);
 	const languageCode = hasValidLanguageCode(
 		languageFromUrl,
@@ -55,10 +58,12 @@ export const getApiLanguageParameter = (currentLanguageCode: string) => {
 	)
 		? languageFromUrl
 		: currentLanguageCode;
-	const validatedLanguageCode =
+	let validatedLanguageCode =
 		ACTIVE_LANGUAGE_CODES.includes(languageCode) && languageCode !== 'ar'
 			? languageCode
 			: '';
+	if (langUpperCase)
+		validatedLanguageCode = validatedLanguageCode.toUpperCase();
 	return validatedLanguageCode ? `&language=${validatedLanguageCode}` : '';
 };
 

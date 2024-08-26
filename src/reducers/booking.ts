@@ -1,5 +1,7 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
+import { Booking } from 'src/types/booking';
+import { CartItem } from 'src/types/cart';
 
 import {
 	getBookingId,
@@ -9,6 +11,7 @@ import {
 	initialBookingState,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
+import { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
@@ -23,6 +26,7 @@ import {
 	BOOKING_STATUS,
 	DATA_SOURCE_TYPE,
 	FIELD_NAME,
+	PROFILE_TYPE,
 	THUNK_ERROR_CODES,
 } from 'Constants/constants';
 
@@ -151,6 +155,61 @@ export const bookings = (
 				[id]: booking,
 			};
 		}
+
+		case ActionTypes.SET_BULK_BOOKING_USER_FIELDS: {
+			const { productIds, pricingStore } = action;
+			const newState = productIds.reduce(
+				(accState: Record<string, Booking>, id: string) => {
+					const booking = accState[id];
+
+					if (!booking) {
+						error('Booking object not set', id);
+						return accState;
+					}
+
+					const pricing = pricingStore[id];
+					const {
+						selectedDate,
+						selectedTime: bookingTime,
+						selectedTourId: bookingTourId,
+						userFields: oldUserFields,
+					} = booking;
+
+					const inventories = getInventoriesForTuple(
+						{
+							date: selectedDate,
+							time: bookingTime,
+							tourId: bookingTourId,
+						},
+						pricing,
+					);
+
+					if (!inventories) {
+						error(THUNK_ERROR_CODES.INVENTORY_EXPIRED, id);
+						return accState;
+					}
+
+					const { selectionMap, groupSize } = booking;
+
+					const userFields = getUserFieldsArray({
+						pricing,
+						booking,
+						tourId: bookingTourId,
+						oldUserFields,
+						selectionMap,
+						groupSize,
+					});
+
+					const updatedBooking = { ...booking, userFields };
+
+					return { ...accState, [id]: updatedBooking };
+				},
+				{ ...state },
+			);
+
+			return newState;
+		}
+
 		case ActionTypes.SET_BOOKING_SEATMAP: {
 			const { id, seatMapInfo } = action;
 			let booking = state?.[id];
@@ -175,7 +234,6 @@ export const bookings = (
 					...booking,
 					selectedDate: date,
 					isDefaultDate: defaultSelection,
-					breakup: null,
 				};
 				if (!date) {
 					booking = {
@@ -200,7 +258,6 @@ export const bookings = (
 					...booking,
 					selectedTime: time,
 					isDefaultTime: defaultSelection,
-					breakup: null,
 				};
 			}
 			return {
@@ -216,7 +273,6 @@ export const bookings = (
 					...booking,
 					selectedTourId: tourId,
 					isDefaultTour: defaultSelection,
-					breakup: null,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -232,7 +288,6 @@ export const bookings = (
 			if (booking) {
 				booking = {
 					...booking,
-					breakup: null,
 					selectedVariantId: variantId,
 					isDefaultVariant: defaultSelection,
 				};
@@ -644,7 +699,7 @@ export const bookings = (
 			};
 		}
 		case ActionTypes.FETCHING_BREAKUP: {
-			const { id, promoCode, timestamp } = action;
+			const { id, promoCode } = action;
 			let booking = state?.[id];
 			if (booking) {
 				const promoObject = {
@@ -659,11 +714,6 @@ export const bookings = (
 					...booking,
 					promoObject: promoObject,
 				};
-				booking = {
-					...booking,
-					fetchingBreakup: true,
-					breakupFetchTimestamp: timestamp,
-				};
 			} else {
 				throw new Error('Booking object not set');
 			}
@@ -673,16 +723,10 @@ export const bookings = (
 			};
 		}
 		case ActionTypes.FETCHED_BREAKUP: {
-			const { id, couponCode, breakup, selectedVariantId } = action;
+			const { id, couponCode, breakup } = action;
 			const { usingCoupon, appliedCoupon } = breakup;
 			let booking = state?.[id];
-			const isLatestFetchData =
-				action.timestamp >= booking?.breakupFetchTimestamp;
 			if (booking) {
-				if (!isLatestFetchData) {
-					return state;
-				}
-				const { breakup: previousBreakup } = booking;
 				const promoObject = {
 					promoCode: couponCode || appliedCoupon?.code,
 					appliedPromoCode: couponCode || appliedCoupon?.code,
@@ -692,16 +736,10 @@ export const bookings = (
 					hasShownPromoSuccessModal:
 						booking?.promoObject?.hasShownPromoSuccessModal,
 				};
-				const breakupObject = breakup;
-				const finalBreakupObject = {
-					...(previousBreakup && { ...previousBreakup }),
-					[String(selectedVariantId)]: breakupObject,
-				};
+
 				booking = {
 					...booking,
-					breakup: finalBreakupObject,
 					promoObject: promoObject,
-					fetchingBreakup: false,
 				};
 			} else {
 				throw new Error(`Booking object not set`);
@@ -800,6 +838,27 @@ export const bookings = (
 			return {
 				...state,
 				[String(id)]: booking,
+			};
+		}
+		case ActionTypes.REMOVE_BOOKING: {
+			const { id } = action;
+			delete state[String(id)];
+			return state;
+		}
+		case ActionTypes.REMOVE_ALL_RECOMMENDATIONS_BOOKINGS: {
+			const { id } = action;
+			return { [id]: state[id] };
+		}
+		case ActionTypes.RESET_BULK_BOOKING: {
+			const { ids } = action;
+			const bookingObject: Record<string, any> = {};
+			ids?.forEach((id: string) => {
+				if (state[id]) return;
+				bookingObject[id] = { ...initialBookingState, id: Number(id) };
+			});
+			return {
+				...bookingObject,
+				...state,
 			};
 		}
 		case ActionTypes.SET_BOOKING_PEOPLE: {
@@ -982,29 +1041,7 @@ export const bookings = (
 				[id]: booking,
 			};
 		}
-		case ActionTypes.SET_PROMO_CODE_ERROR: {
-			const {
-				payload: { id, variantBreakup, variantId },
-			} = action;
-			let booking = state?.[id];
-			if (!booking) {
-				throw new Error('Booking object not set-');
-			}
-			return {
-				...state,
-				[id]: {
-					...booking,
-					breakup: {
-						...booking.breakup,
-						[variantId]: {
-							...booking.breakup?.[variantId],
-							...variantBreakup,
-						},
-					},
-					fetchingBreakup: false,
-				},
-			};
-		}
+
 		case ActionTypes.REQUEST_RESERVE_SESSION_KEY:
 			const { id, selectedVariantId } = action;
 			let booking = state?.[id];
@@ -1192,6 +1229,92 @@ export const bookings = (
 			return {
 				...state,
 				[id]: booking,
+			};
+		}
+
+		case ActionTypes.ADD_CART_SELECTIONS: {
+			const {
+				bookingObjects,
+				lang,
+			}: { bookingObjects: Record<number, CartItem>; lang: string } =
+				action;
+			const booking = state;
+			Object.entries(bookingObjects ?? {}).forEach(([tgid, cartObj]) => {
+				if (!booking[tgid] || cartObj.tourIds.length > 1) return;
+				const {
+					inventoryDate: cartDate,
+					inventoryTime: cartTime,
+					paxInformation,
+					priceProfileType,
+				} = cartObj.tourInformation[cartObj.tourIds[0]];
+				const cartSelectionMap =
+					priceProfileType === PROFILE_TYPE.PER_PERSON
+						? paxInformation
+						: null;
+				const cartGroupSize =
+					priceProfileType === PROFILE_TYPE.PER_GROUP
+						? paxInformation.GROUP
+						: 0;
+				const {
+					selectedDate: bookingDate,
+					selectedTime: bookingTime,
+					selectedTourId: bookingTourId,
+					selectedVariantId: bookingVariantId,
+					selectionMap: bookingSelectionMap,
+					groupSize: bookingGroupSize,
+				} = booking[tgid];
+				booking[tgid] = {
+					...booking[tgid],
+					selectedDate: bookingDate || cartDate,
+					selectedTime: bookingTime || cartTime,
+					selectedTourId: bookingTourId || cartObj.tourIds[0],
+					selectedVariantId: bookingVariantId || cartObj.variantId,
+					selectionMap: bookingSelectionMap || cartSelectionMap,
+					groupSize: bookingGroupSize || cartGroupSize,
+					language: lang,
+				};
+			});
+			return booking;
+		}
+
+		case ActionTypes.TRANSFER_CART_SELECTION_TO_BOOKINGS: {
+			const {
+				id,
+				selectedDate,
+				selectedTime,
+				selectedTourId,
+				selectedVariantId,
+				selectionMap,
+				groupSize,
+				isDefaultDate,
+				isDefaultTime,
+				isDefaultVariant,
+				language,
+			} = action as ICartSelectionItemDetails & {
+				type: typeof ActionTypes.TRANSFER_CART_SELECTION_TO_BOOKINGS;
+			};
+			let booking = state?.[String(id)];
+
+			if (booking) {
+				booking = {
+					...booking,
+					selectedDate,
+					selectedTime,
+					selectedTourId,
+					selectedVariantId,
+					selectionMap,
+					groupSize,
+					language,
+					id: String(id),
+					isDefaultDate,
+					isDefaultTime,
+					isDefaultVariant,
+				};
+			}
+
+			return {
+				...state,
+				[String(id)]: booking,
 			};
 		}
 

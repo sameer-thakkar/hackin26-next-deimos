@@ -48,18 +48,20 @@ export const ComboItinerarySheet = ({
 	imageUrl,
 	tourName,
 	tooltipRef,
+	id,
 }: {
 	imageUrl: string;
 	tourName: string;
+	id: string;
 	tooltipRef: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
 }) => {
 	const { pricing, booking, breakup, product } =
-		useBookingCardCheckoutContext();
+		useBookingCardCheckoutContext({ id });
 	const { tourIds } = pricing;
 	const breakUpList = getBookingPriceBreakupList(breakup);
-	const { hasFeeDiscountSection } = useDiscountContext();
+	const { hasFeeDiscountSection } = useDiscountContext({ id });
 	const tourFeesList = getPricePayableBreakup(breakUpList, pricing) ?? [];
 	const totalFees = tourFeesList?.reduce(
 		(acc: any, breakupItem: any) => acc + breakupItem.extraCharges?.value,
@@ -77,6 +79,7 @@ export const ComboItinerarySheet = ({
 			>
 				{tourIds?.map((tourId: string, idx: number) => (
 					<TourItinerary
+						id={id}
 						key={tourId}
 						tourNumber={idx + 1}
 						tourId={tourId}
@@ -100,7 +103,7 @@ export const ComboItinerarySheet = ({
 			</Conditional>
 			<Conditional if={hasFeeDiscountSection}>
 				<DiscountContainer>
-					<Discount isMobile hasDefaultHeight />
+					<Discount isMobile hasDefaultHeight id={id} />
 				</DiscountContainer>
 			</Conditional>
 		</>

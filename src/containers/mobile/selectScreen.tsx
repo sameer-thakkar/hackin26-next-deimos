@@ -43,6 +43,8 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import fetchWrapper from 'Utils/fetchWrapper';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
@@ -66,6 +68,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
+	removeAllRecommendationBookingStore,
 	setBookingDate,
 	setBookingSlot,
 	setBookingTime,
@@ -77,6 +80,7 @@ import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	HSID_DEFAULT_VALUE,
 	INVENTORY_STATUS,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
@@ -84,12 +88,14 @@ import {
 	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
 import SingleDateBlock from '../common/singleDate';
 
+import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
 import BottomBar, { StyledBottomBar } from './bottomBar';
 import TimeList from './timeList';
 
@@ -191,6 +197,7 @@ type SelectScreenProps = {
 	setBookingDate: (...args: any[]) => any;
 	setBookingTime: (...args: any[]) => any;
 	setBookingSlot: (...args: any[]) => any;
+	onDeleteCart: (baseTgid: string) => void;
 	reviews?: any;
 	showRevampExperiment?: boolean;
 	currenciesMap: ICurrency[];
@@ -270,6 +277,8 @@ class SelectScreen extends React.Component<
 			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 			onFetchCheckoutMetadata,
 			product,
+			hsid,
+			onDeleteCart,
 		} = this.props;
 		const {
 			selectedDate: prevSelectedDate,
@@ -281,6 +290,20 @@ class SelectScreen extends React.Component<
 		}
 		if (prevSelectedDate !== selectedDate) {
 			clearBookingTime(id);
+			if (
+				id &&
+				prevSelectedDate &&
+				hsid &&
+				hsid !== HSID_DEFAULT_VALUE &&
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+					hsid,
+					true,
+				) === VARIANTS.TREATMENT
+			) {
+				deleteCart(id, hsid);
+				onDeleteCart(id);
+			}
 		}
 		if (isOpenDated && prevSelectedTourId !== selectedTourId) {
 			const checkoutMetadataRequestObject =
@@ -1082,6 +1105,9 @@ const mapDispatchToProps = (dispatch: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onFetchCheckoutMetadata({ id, requestArray }) {
 		dispatch(fetchCheckoutMetadata({ id, requestArray }));
+	},
+	onDeleteCart(baseTgid: string) {
+		dispatch(removeAllRecommendationBookingStore(baseTgid));
 	},
 });
 

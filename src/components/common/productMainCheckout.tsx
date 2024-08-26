@@ -39,7 +39,6 @@ import {
 import {
 	getBillableCurrency,
 	getBillablePrice,
-	getBreakupObject,
 	getCashbackAmount,
 	getCurrency,
 	getDiscount,
@@ -128,6 +127,8 @@ type Props = {
 	lang?: string;
 	product?: any;
 	pricing?: any;
+	breakup?: any;
+	isFetchingBreakup?: boolean;
 	booking?: any;
 	location?: any;
 	currentCity?: any;
@@ -172,6 +173,7 @@ type Props = {
 	isBot?: boolean;
 	productTags?: any[];
 	hsid: string;
+	shouldFetchBreakup?: boolean;
 	onValidateBookingLivePriceBreakup: ({
 		booking,
 		pricing,
@@ -183,6 +185,7 @@ type Props = {
 	}) => Promise<{ priceDelta: number }>;
 	livePricingReady?: boolean;
 	flowType: string;
+	numberOfBookingTGIDs: number;
 };
 
 type State = any;
@@ -360,7 +363,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 		isValid: boolean;
 		position?: string;
 	}) => {
-		const { product, supportedPaymentMethods } = this.props;
+		const {
+			product,
+			supportedPaymentMethods,
+			numberOfBookingTGIDs = 0,
+		} = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
 		const flowType = getAnalyticsFlowType(product);
@@ -378,6 +385,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
 		});
 	};
 
@@ -418,9 +426,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	getProcessedData = () => {
-		const { product, pricing, booking, productTags, availableSeatsMap } =
-			this.props;
-		const breakup = getBreakupObject(booking);
+		const {
+			product,
+			pricing,
+			booking,
+			productTags,
+			availableSeatsMap,
+			breakup,
+		} = this.props;
 		const {
 			name,
 			averageRating: avgRating,
@@ -529,9 +542,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	getBreakupInfo() {
-		const { booking } = this.props;
+		const { booking, breakup } = this.props;
 		if (!booking) return;
-		const breakup = getBreakupObject(booking);
 		const currency = getCurrency(breakup);
 		if (!currency || !breakup) return;
 
@@ -596,9 +608,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 	debouncedTrackPaymentDetailsAdded = debounce(
 		({ paymentMethod, paymentCard }: any) => {
-			const { product, booking } = this.props;
+			const { product, booking, breakup } = this.props;
 			const { id } = booking;
-			const breakup = getBreakupObject(booking);
 			const cartValue = getRetailPriceInUSD(breakup);
 			const isCardPaymentMethod = paymentMethod === PAYMENT_METHOD.CARD;
 			const isIdealPaymentMethod = paymentMethod === PAYMENT_METHOD.IDEAL;
@@ -761,10 +772,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 	sendCheckoutStartedEvent = () => {
 		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { booking, citiesMap, product } = this.props;
+		const { booking, citiesMap, product, breakup } = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
-		const cartValue = getRetailPriceInUSD(getBreakupObject(booking));
+		const cartValue = getRetailPriceInUSD(breakup);
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		const paxCount = getTotalGuestCount(booking);
 		const paxTypeCount = getTotalGuestTypeCount(booking);

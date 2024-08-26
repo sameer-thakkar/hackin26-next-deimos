@@ -52,14 +52,16 @@ const TextBlock = styled.h2`
 `;
 
 export const Banner = ({
-	iternaryCardContainerRef,
+	itineraryCardContainerRef,
 	hideDiscountSection = false,
+	id,
 }: {
-	iternaryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
+	itineraryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
 	hideDiscountSection?: boolean;
+	id: string;
 }) => {
 	const { getBookingCardInfo, priceSavedAsString } =
-		useBookingCardCheckoutContext();
+		useBookingCardCheckoutContext({ id });
 	const { name, imageUrl } = getBookingCardInfo();
 
 	const Banner = ({ children }: { children: ReactElement }) =>
@@ -83,7 +85,7 @@ export const Banner = ({
 			{priceSavedAsString && !hideDiscountSection && (
 				<DiscountStrip
 					priceSavedAsString={priceSavedAsString}
-					iternaryCardContainerRef={iternaryCardContainerRef}
+					itineraryCardContainerRef={itineraryCardContainerRef}
 				/>
 			)}
 		</BannerContainer>

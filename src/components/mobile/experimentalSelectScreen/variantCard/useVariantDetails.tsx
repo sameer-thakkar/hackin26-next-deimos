@@ -12,6 +12,7 @@ import { SelectionCalendar } from 'Assets/svg/selectionCalendar';
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
 import { getPriceProfile, getTotalGuestCount } from 'Utils/bookingUtils';
+import { getBooking } from 'Utils/crossSell/stateSelectors';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { isElementInViewport } from 'Utils/gen';
 import {
@@ -20,7 +21,6 @@ import {
 } from 'Utils/pricingUtils';
 import { autoScrollToView } from 'Utils/scrollUtils';
 import {
-	getBooking,
 	getCurrenciesMap,
 	getCurrentLanguageCode,
 	getPricing,
@@ -65,9 +65,16 @@ type TourType = {
 interface VariantDetailsProps {
 	tour: TourType;
 	index: number;
+	isCrossSell: boolean;
+	disableAutoScroll: boolean;
 }
 
-const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
+const useVariantDetails = ({
+	tour,
+	index,
+	isCrossSell,
+	disableAutoScroll = false,
+}: VariantDetailsProps) => {
 	const dispatch = useDispatch();
 
 	const [cardClicked, setCardClicked] = useState<boolean>(false);
@@ -89,7 +96,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 			currenciesMap: getCurrenciesMap(state),
 			language: getCurrentLanguageCode(state),
 			pricing: getPricing(state, tgid),
-			booking: getBooking(state, tgid),
+			booking: getBooking(state, tgid, isCrossSell),
 		}),
 	);
 
@@ -147,7 +154,8 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		if (
 			isSelected &&
 			cardRef.current &&
-			!isElementInViewport(cardRef.current, 56, 92)
+			!isElementInViewport(cardRef.current, 56, 92) &&
+			!disableAutoScroll
 		) {
 			timeoutClearer = autoScrollToView(
 				cardRef?.current as HTMLDivElement,
@@ -208,7 +216,7 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		);
 	};
 
-	const onCardSelection = (e: any) => {
+	const onCardSelection = (e?: any) => {
 		clickRef.current = clickRef.current + 1;
 
 		const skipTimeSelection =
@@ -222,7 +230,12 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		)
 			return;
 
-		if (skipTimeSelection && isSelected && clickRef.current >= 1) {
+		if (
+			skipTimeSelection &&
+			isSelected &&
+			clickRef.current >= 1 &&
+			!isCrossSell
+		) {
 			setTimeout(() => {
 				changeBookingState(BOOKING_STAGES.PAX_SELECTION);
 			}, 350);
@@ -231,6 +244,8 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 
 		setCardClicked(true);
 		setTimeout(() => setCardClicked(false), 150);
+
+		if (isCrossSell) return;
 
 		clearBookingSelection();
 
@@ -303,7 +318,8 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 	};
 
 	useEffect(() => {
-		if (!isSelected || !selectedDate || !tour.inventory) return;
+		if (!isSelected || !selectedDate || !tour.inventory || isCrossSell)
+			return;
 		setSubtext(null);
 
 		const updateTextAndSubtext = () => {
@@ -461,21 +477,28 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		</Conditional>
 	);
 
-	const nextAvailableContainer = () => (
-		<AvailabilityContainer onClick={handleNextAvailableClick}>
-			<div className='calendar-icon'>
-				<SelectionCalendar />
-			</div>
-			<span>{`${
-				tour?.closestAvailable?.isFutureDate
-					? strings.NEXT_AVAILABLE
-					: strings.PREV_AVAILABLE
-			} ${tour?.closestAvailable?.closestAvailableDate}`}</span>
-			<div className='chevron-icon'>
-				<AvailabilityArrow />
-			</div>
-		</AvailabilityContainer>
-	);
+	const nextAvailableContainer = () =>
+		isCrossSell ? (
+			<AvailabilityContainer $disableUnderline>
+				<span>{`${'Closest available date:'} ${
+					tour?.closestAvailable?.closestAvailableDate
+				}`}</span>
+			</AvailabilityContainer>
+		) : (
+			<AvailabilityContainer onClick={handleNextAvailableClick}>
+				<div className='calendar-icon'>
+					<SelectionCalendar />
+				</div>
+				<span>{`${
+					tour?.closestAvailable?.isFutureDate
+						? strings.NEXT_AVAILABLE
+						: strings.PREV_AVAILABLE
+				} ${tour?.closestAvailable?.closestAvailableDate}`}</span>
+				<div className='chevron-icon'>
+					<AvailabilityArrow />
+				</div>
+			</AvailabilityContainer>
+		);
 
 	return {
 		onCardSelection,
@@ -489,6 +512,8 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 		selectedTime,
 		setMoreDetailsExpanded: handleMoreDetailsClick,
 		cardRef,
+		variantId,
+		tourId,
 		isSingleTime: skipTimeSelection,
 	};
 };
@@ -496,14 +521,14 @@ const useVariantDetails = ({ tour, index }: VariantDetailsProps) => {
 export default useVariantDetails;
 
 const getHeaderClickTarget = (e: React.MouseEvent) => {
-	const target = e.target as HTMLElement;
-	if (target.tagName === 'BUTTON') {
+	const target = e?.target as HTMLElement;
+	if (target?.tagName === 'BUTTON') {
 		return 'CTA';
 	}
-	if (target.classList.contains('price-value')) {
+	if (target?.classList?.contains('price-value')) {
 		return 'Price';
 	}
-	if (target.classList.contains('title')) {
+	if (target?.classList?.contains('title')) {
 		return 'Title';
 	}
 

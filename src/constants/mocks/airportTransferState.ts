@@ -37,129 +37,8 @@ export const airportTransferState = {
 				transactionAmount: 0,
 				uiOrderId: null,
 			},
-			breakup: {
-				'50859': {
-					priceBreakup: {
-						currency: {
-							code: 'KRW',
-							currencyName: 'South Korean Won',
-							symbol: 'KRW',
-							localSymbol: '₩',
-							precision: 0,
-							currency: 'KRW',
-						},
-						variantBookingPriceBreakupList: [
-							{
-								bookingPriceBreakupList: [
-									{
-										originalPrice: 116849,
-										finalPrice: 116849,
-										pricePayableBreakup: [
-											{
-												type: 'HEADOUT_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Headout Discount',
-											},
-											{
-												type: 'COUPON_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Coupon Discount',
-											},
-											{
-												type: 'EXTRA_CHARGES',
-												value: 0,
-												breakupDetails: [],
-												name: 'Fees',
-											},
-											{
-												type: 'MEMBERSHIP_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Membership Discount',
-											},
-										],
-										priceBreakupByPaxType: {
-											GENERAL: {
-												count: 1,
-												retailPrice: 116849,
-												listingPrice: 116849,
-											},
-										},
-										tourId: 50502,
-										priceBreakupBySeatId: {},
-									},
-								],
-							},
-						],
-						pricePayableBreakup: [
-							{
-								type: 'HEADOUT_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Headout Discount',
-							},
-							{
-								type: 'COUPON_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Coupon Discount',
-							},
-							{
-								type: 'WALLET',
-								value: -10648,
-								breakupDetails: [],
-								name: 'Wallet Credits',
-							},
-							{
-								type: 'MEMBERSHIP_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Membership Discount',
-							},
-						],
-						pricePayable: 106201,
-						additionalInfo: [
-							{
-								type: 'CASHBACK',
-								value: 0,
-								breakupDetails: [
-									{
-										name: 'Product Cashback',
-										value: 0,
-									},
-									{
-										name: 'Coupon Cashback',
-										value: 0,
-									},
-								],
-								name: 'Cashback',
-							},
-						],
-					},
-					billablePrice: {
-						currency: {
-							code: 'JPY',
-							currencyName: 'Japanese Yen',
-							symbol: 'JPY',
-							localSymbol: '¥',
-							precision: 0,
-							currency: 'JPY',
-						},
-						value: 11899,
-					},
-					usingCoupon: false,
-					appliedCoupon: null,
-					couponError: null,
-					breakupMetaData: {
-						totalRetailPriceInUSD: 88,
-						couponDiscountInUSD: 0,
-					},
-				},
-			},
+
 			comboSelections: {},
-			fetchingBreakup: false,
 			groupSize: 0,
 			id: 25033,
 			instantCheckout: false,
@@ -314,6 +193,164 @@ export const airportTransferState = {
 			},
 			breakupFetchTimestamp: 1710427786358,
 		},
+	},
+	breakupStore: {
+		fetchingBreakup: false,
+		breakupResponse: {
+			priceBreakup: {
+				currency: {
+					code: 'KRW',
+					currencyName: 'South Korean Won',
+					symbol: 'KRW',
+					localSymbol: '₩',
+					precision: 0,
+					currency: 'KRW',
+				},
+				variantBookingPriceBreakupList: [
+					{
+						bookingPriceBreakupList: [
+							{
+								originalPrice: 116849,
+								finalPrice: 116849,
+								pricePayableBreakup: [
+									{
+										type: 'HEADOUT_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Headout Discount',
+									},
+									{
+										type: 'COUPON_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Coupon Discount',
+									},
+									{
+										type: 'EXTRA_CHARGES',
+										value: 0,
+										breakupDetails: [],
+										name: 'Fees',
+									},
+									{
+										type: 'MEMBERSHIP_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Membership Discount',
+									},
+								],
+								priceBreakupByPaxType: {
+									GENERAL: {
+										count: 1,
+										retailPrice: 116849,
+										listingPrice: 116849,
+									},
+								},
+								tourId: 50502,
+								priceBreakupBySeatId: {},
+							},
+						],
+					},
+				],
+				pricePayableBreakup: [
+					{
+						type: 'HEADOUT_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Headout Discount',
+					},
+					{
+						type: 'COUPON_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Coupon Discount',
+					},
+					{
+						type: 'WALLET',
+						value: -10648,
+						breakupDetails: [],
+						name: 'Wallet Credits',
+					},
+					{
+						type: 'MEMBERSHIP_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Membership Discount',
+					},
+				],
+				pricePayable: 106201,
+				additionalInfo: [
+					{
+						type: 'CASHBACK',
+						value: 0,
+						breakupDetails: [
+							{ name: 'Product Cashback', value: 0 },
+							{ name: 'Coupon Cashback', value: 0 },
+						],
+						name: 'Cashback',
+					},
+				],
+				variantBookingPriceBreakupByTourId: {
+					'50502': {
+						originalPrice: 116849,
+						finalPrice: 116849,
+						pricePayableBreakup: [
+							{
+								type: 'HEADOUT_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Headout Discount',
+							},
+							{
+								type: 'COUPON_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Coupon Discount',
+							},
+							{
+								type: 'EXTRA_CHARGES',
+								value: 0,
+								breakupDetails: [],
+								name: 'Fees',
+							},
+							{
+								type: 'MEMBERSHIP_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Membership Discount',
+							},
+						],
+						priceBreakupByPaxType: {
+							GENERAL: {
+								count: 1,
+								retailPrice: 116849,
+								listingPrice: 116849,
+							},
+						},
+						tourId: 50502,
+						priceBreakupBySeatId: {},
+					},
+				},
+			},
+			billablePrice: {
+				currency: {
+					code: 'JPY',
+					currencyName: 'Japanese Yen',
+					symbol: 'JPY',
+					localSymbol: '¥',
+					precision: 0,
+					currency: 'JPY',
+				},
+				value: 11899,
+			},
+			usingCoupon: false,
+			appliedCoupon: null,
+			couponError: null,
+			breakupMetaData: {
+				totalRetailPriceInUSD: 88,
+				couponDiscountInUSD: 0,
+			},
+		},
+		breakupFetchTimestamp: null,
 	},
 	pricingStore: {
 		status: {

@@ -48,19 +48,27 @@ export const DefaultFlowSheet = ({
 	tourName,
 	seatNumbers,
 	tooltipRef,
+	id,
+	showTourIdBasedBreakup,
 }: {
+	id: string;
 	imageUrl: string;
 	tourName: string;
 	seatNumbers?: string[];
+	showTourIdBasedBreakup?: boolean;
 	tooltipRef: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
 }) => {
 	const { product } = useBookingCardCheckoutContext({
 		seatNumbers,
+		id,
 	});
 
-	const { hasFeeDiscountSection } = useDiscountContext();
+	const { hasFeeDiscountSection } = useDiscountContext({
+		id,
+		showTourIdBasedBreakup,
+	});
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
@@ -79,6 +87,7 @@ export const DefaultFlowSheet = ({
 							seatNumbers={seatNumbers}
 							stackedSeatsLayout
 							viewOnSwipesheet
+							id={id}
 						/>
 					</RenderOneOf>
 				</ItinerarySelection>
@@ -87,6 +96,7 @@ export const DefaultFlowSheet = ({
 				<SelectionContainer $hasDiscountSection={hasFeeDiscountSection}>
 					<PaxDetail
 						seatNumbers={seatNumbers}
+						id={id}
 						isMobile
 						showTooltipOnClick
 						shouldShowEachPaxPrice
@@ -98,7 +108,12 @@ export const DefaultFlowSheet = ({
 				<DiscountContainer
 					$isAirportTransferFlow={isAirportTransfersFlow}
 				>
-					<Discount isMobile hasDefaultHeight />
+					<Discount
+						isMobile
+						hasDefaultHeight
+						showTourIdBasedBreakup={showTourIdBasedBreakup}
+						id={id}
+					/>
 				</DiscountContainer>
 			</Conditional>
 		</>

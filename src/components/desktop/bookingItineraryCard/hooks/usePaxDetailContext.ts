@@ -6,10 +6,12 @@ import { useBookingCardCheckoutContext } from './useBookingCardCheckoutContext';
 
 export const usePaxDetailContext = ({
 	seatNumbers,
+	id,
 }: {
 	seatNumbers?: string[];
+	id: string;
 }) => {
-	const bookingDetails = useBookingCardCheckoutContext({ seatNumbers });
+	const bookingDetails = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { selectedDate, selectedTime, selectedTourId } =
 		bookingDetails.booking;
 

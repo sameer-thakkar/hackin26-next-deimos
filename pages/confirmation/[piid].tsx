@@ -10,6 +10,7 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
 
@@ -18,8 +19,10 @@ import { changePage } from 'Actions/page';
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
@@ -125,19 +128,14 @@ const ConfirmationPageWrapper = styled.div`
 	}
 `;
 
-type TProximityExperimentBucketVariants = 'TREATMENT' | 'CONTROL' | undefined;
-
-const PROXIMITY_BYPASS = 'proximity_treatment';
 const isMobile = !PlatformUtils.isDesktop();
 
 const ConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails, trackConversion } = router.query;
 	const [multiCityVariant, setMultiCityVariant] = useState('');
-	const [proximityExVariant, setProximityExVariant] =
-		useState<TProximityExperimentBucketVariants>();
-	const [isProximityExTracked, setIsProximityExTracked] =
-		useState<boolean>(false);
+	const [crossSellExperimentVariant, setCrossSellExperimentVariant] =
+		useState<'Control' | 'Treatment' | undefined>(undefined);
 	const { currentCityCode, hsid } = useSelector(state => ({
 		currentCityCode: getCurrentCityCode(state),
 		hsid: getSandboxID(state),
@@ -150,6 +148,23 @@ const ConfirmationPage = () => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
+			const experimentVariant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+				hsid,
+				true,
+			);
+
+			if (
+				experimentVariant === 'Control' ||
+				experimentVariant === 'Treatment'
+			) {
+				setCrossSellExperimentVariant(experimentVariant);
+			}
+		}
+	}, [hsid]);
 
 	useEffect(() => {
 		if (isMobile) return;
@@ -190,15 +205,13 @@ const ConfirmationPage = () => {
 				multiCityVariant={multiCityVariant}
 				trackConversion={trackConversionBooleanValue}
 				confProximityExperimentVariant={'CONTROL'}
+				crossSellExperimentVariant={crossSellExperimentVariant}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
 	);
 };
 
-/**
- * Setting the page type to be order confirmation
- */
 ConfirmationPage.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.ORDER_CONFIRMATION));
 	return {};

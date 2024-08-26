@@ -47,16 +47,16 @@ const DiscountText = styled.div`
 
 export const DiscountStrip = ({
 	priceSavedAsString,
-	iternaryCardContainerRef,
+	itineraryCardContainerRef,
 }: {
 	priceSavedAsString: string;
-	iternaryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
+	itineraryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
 }) => {
 	const showAnimation = useDelay(400);
 
 	useEffect(() => {
-		if (iternaryCardContainerRef?.current) {
-			iternaryCardContainerRef.current.style.overflow = 'hidden';
+		if (itineraryCardContainerRef?.current) {
+			itineraryCardContainerRef.current.style.overflow = 'hidden';
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- Not required
 	}, []);
@@ -65,8 +65,9 @@ export const DiscountStrip = ({
 		<DiscountContainer
 			$showElement={showAnimation}
 			onTransitionEnd={() => {
-				if (iternaryCardContainerRef?.current) {
-					iternaryCardContainerRef.current.style.overflow = 'initial';
+				if (itineraryCardContainerRef?.current) {
+					itineraryCardContainerRef.current.style.overflow =
+						'initial';
 				}
 			}}
 		>

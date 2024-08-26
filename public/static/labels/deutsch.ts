@@ -1027,6 +1027,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CMN_MODIFY: 'Bearbeiten',
 	CMN_PROMO_CODE: 'Promo-Code',
 	CMN_HEADOUT_DISCOUNT: 'Headout-Rabatt',
+	CART_DISCOUNT: '10 % Rabatt auf den Warenkorb',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Anmelden und schneller buchen',
 	CMN_LIVE_CHAT: 'Haben Sie Fragen? Nutzen Sie unseren 24-Stunden Live-Chat',
@@ -2213,6 +2214,37 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		FEE: 'Gebühr',
 	},
 
+	RECOMMENDATIONS_PAGE: {
+		REMOVE_FROM_ORDER: 'Remove item from order?',
+		ORDER: 'ORDER',
+		DISCOUNT_REMOVAL_WARNING:
+			'Sicher? Dadurch entgeht Ihnen ein Rabatt von {0} %.',
+		MISS_OUT_WARNING: 'Verpassen Sie nicht das Highlight dieser Stadt!',
+		VIEW_DETAILS: 'View details',
+		HIDE_DETAILS: 'Hide details',
+		SKIP_TO_PAYMENT: 'Direkt zur Bezahlung',
+		UNLOCK_DISCOUNT: 'Erlebnis für extra 10 % Rabatt hinzufügen',
+		DISCOUNT_UNLOCKED_SUCCESSFULLY:
+			'Juhu! Sie haben zusätzlich {0} % gespart!',
+		SAVED_BANNER: '{0} saved with this booking',
+		ADD_BESTSELLER:
+			'Bestseller hinzufügen und Rabatt auf die gesamte Bestellung erhalten.',
+		POWERED_BY: 'powered by',
+		ORDER_DETAILS: 'Order details',
+		ADD_MORE_EXPERIENCES: 'Mehr Erlebnisse hinzufügen',
+		SELECT_PREFERENCE: 'Wunscherlebnis auswählen',
+		EXPERIENCE_ADDED: 'Erlebnis hinzugefügt',
+		ADD: 'Hinzufügen',
+		SELECT: 'Select',
+		ADD_GUESTS: 'Gäste hinzufügen',
+		ADD_TO_ORDER: 'Hinzufügen',
+		COULD_NOT_ADD_EXP: 'Hoppla! Versuchen Sie es erneut.',
+		REMOVE_EXPERIENCE: 'Erlebnis entfernen',
+		EXPERIENCE_REMOVED: 'Erlebnis entfernt',
+		REVIEW_PAY: 'Jetzt nur noch prüfen und bezahlen.',
+		YOU_ARE_SAVING_X: 'Sie sparen {0} mit Headout',
+		ALL_DONE: 'Alles erledigt! Auf gehts nach {0}.',
+	},
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Jetzt bezahlen',
 
 	TOTAL_PAX_BROADWAY: {

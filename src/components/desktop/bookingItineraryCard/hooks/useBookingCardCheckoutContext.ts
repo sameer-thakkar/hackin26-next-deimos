@@ -1,5 +1,7 @@
 import { useDispatch } from 'react-redux';
 
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+
 import {
 	getEntradasTicketDescription,
 	getGuidedTourLanguageCode,
@@ -12,7 +14,11 @@ import {
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
-import { getDiscount, getInventoryDiscount } from 'Utils/breakupUtils';
+import {
+	getCartCheckoutDiscount,
+	getDiscount,
+	getInventoryDiscount,
+} from 'Utils/breakupUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
@@ -29,11 +35,10 @@ import {
 	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 
-import { useBookingContext } from './BookingStateContext';
-
-export const useBookingCardCheckoutContext = (
-	props: { seatNumbers?: string[] } = {},
-) => {
+export const useBookingCardCheckoutContext = (props: {
+	seatNumbers?: string[];
+	id: string;
+}) => {
 	const {
 		id,
 		lang,
@@ -51,9 +56,9 @@ export const useBookingCardCheckoutContext = (
 		experienceTimeZone,
 		isOpenDated,
 		currency,
-	}: any = useBookingContext();
+	}: any = useBookingState({ id: props.id });
 	const { seatNumbers } = props;
-	const { flowType } = product;
+	const { flowType } = product ?? {};
 	const dispatch = useDispatch();
 
 	const onFetchBreakup = dispatch(fetchBreakup);
@@ -103,7 +108,7 @@ export const useBookingCardCheckoutContext = (
 	};
 
 	const getBookingCardInfo = (isCheckoutRevampExperiment = false) => {
-		const { name } = product;
+		const { name } = product ?? {};
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
 				? product?.imageUploads?.[0]?.url
@@ -113,7 +118,7 @@ export const useBookingCardCheckoutContext = (
 			isCheckoutRevampExperiment,
 		);
 		const tourLanguage = getGuidedTourLanguageCode(
-			getTour(pricing, booking.selectedTourId),
+			getTour(pricing, booking?.selectedTourId),
 		);
 		return { name, imageUrl, ticketDescription, tourLanguage };
 	};
@@ -121,8 +126,9 @@ export const useBookingCardCheckoutContext = (
 	const getPriceSaved = () => {
 		const inventoryDiscount = getInventoryDiscount(breakup) ?? 0;
 		const discount = getDiscount(breakup) ?? 0;
+		const cartDiscount = getCartCheckoutDiscount(breakup) ?? 0;
 
-		return inventoryDiscount + discount;
+		return inventoryDiscount + discount + cartDiscount;
 	};
 
 	const getStage = ({

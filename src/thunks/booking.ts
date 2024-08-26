@@ -20,6 +20,7 @@ import {
 	fetchPaymentToken,
 	handleChargeAction,
 } from 'Utils/paymentUtils';
+import { getBreakup } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -114,9 +115,12 @@ const handlePostBooking =
 
 export const handleBookingError =
 	({ err, bookingRequest }: { err: any; bookingRequest: IBookingRequest }) =>
-	(dispatch: React.Dispatch<any>) => {
+	(dispatch: React.Dispatch<any>, getState: () => any) => {
 		const error = new Error((err && err.message) || 'Unknown error');
 		const { id, paymentMethod } = bookingRequest;
+
+		const state = getState();
+
 		enableCheckoutTokenization(bookingRequest);
 		Object.assign(error, err);
 		if ((error as any).code === 'CAL-0216') {
@@ -141,7 +145,7 @@ export const handleBookingError =
 		dispatch(decrementAPICount());
 		dispatch(setBookButtonLock({ id, status: false }));
 		dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
-		trackOrderFailure(bookingRequest, err);
+		trackOrderFailure(bookingRequest, getBreakup(state), err);
 		if (err) {
 			logError(err);
 
@@ -224,8 +228,6 @@ const createBooking =
 	(dispatch: any, getState: any) => {
 		const {
 			product,
-			pricing,
-			booking,
 			comment,
 			paymentGateway,
 			paymentCard,
@@ -257,10 +259,14 @@ const createBooking =
 			impactClickId,
 			partnerTraceID,
 		} = getAffiliateData();
+
+		const state = getState();
+
 		const bookingData = getBookingData({
 			product,
-			pricing,
-			booking,
+			pricingMap: state.pricingStore.byProductId,
+			bookings: state.bookings,
+			breakup: getBreakupObject(state),
 			paymentInfo,
 			comment,
 			affiliateMetadata,
@@ -303,34 +309,41 @@ const createBooking =
  * Sends the booking request to the server
  * @param bookingRequest
  */
-const sendBookingRequest = (bookingRequest: any) => (dispatch: any) => {
-	const { booking, paymentMethod } = bookingRequest;
-	const breakup = getBreakupObject(booking);
-	const finalPrice = getPricePayable(breakup);
+const sendBookingRequest =
+	(bookingRequest: any) => (dispatch: any, getState: () => any) => {
+		const { booking, paymentMethod } = bookingRequest;
+		const breakup = getState().breakupStore.breakupResponse;
+		const finalPrice = getPricePayable(breakup);
 
-	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
-		return dispatch(createBooking({ bookingRequest }));
-	}
+		if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
+			return dispatch(createBooking({ bookingRequest }));
+		}
 
-	return fetchPaymentToken(bookingRequest)
-		.then((paymentToken: any) =>
-			dispatch(createBooking({ bookingRequest, paymentToken })),
-		)
-		.catch((error: { localisedMessage: any; message: any; code: any }) => {
-			dispatch(
-				madeBooking({ id: booking.id, status: BOOKING_STATUS.ERROR }),
+		return fetchPaymentToken(bookingRequest)
+			.then((paymentToken: any) =>
+				dispatch(createBooking({ bookingRequest, paymentToken })),
+			)
+			.catch(
+				(error: { localisedMessage: any; message: any; code: any }) => {
+					dispatch(
+						madeBooking({
+							id: booking.id,
+							status: BOOKING_STATUS.ERROR,
+						}),
+					);
+					dispatch(
+						setPaymentError({
+							id: booking.id,
+							error: {
+								message:
+									error.localisedMessage || error.message,
+								code: error.code,
+							},
+						}),
+					);
+				},
 			);
-			dispatch(
-				setPaymentError({
-					id: booking.id,
-					error: {
-						message: error.localisedMessage || error.message,
-						code: error.code,
-					},
-				}),
-			);
-		});
-};
+	};
 
 export const makeBooking =
 	({
@@ -369,7 +382,7 @@ export const makeBooking =
 	};
 
 export const validateBookingLivePriceBreakup =
-	({ booking, pricing, product }: any) =>
+	({ booking, product }: any) =>
 	(dispatch: any, getState: any) => {
 		const timestamp = new Date().getTime();
 		const { id } = product;
@@ -377,12 +390,16 @@ export const validateBookingLivePriceBreakup =
 			promoObject: { promoCode },
 			selectedVariantId,
 		} = booking;
-		const { priceBreakup } = getBreakupObject(booking);
+		const state = getState();
+		const breakup = getBreakupObject(state);
+		const { priceBreakup } = breakup;
+
 		const variantBookingRequest = getVariantBookingRequest({
-			booking,
+			bookings: state.bookings,
 			comment: null,
-			pricing,
+			pricingMap: state.pricingStore.byProductId,
 			product,
+			breakup,
 		});
 
 		// Disables Confirm & Pay CTA
@@ -392,7 +409,7 @@ export const validateBookingLivePriceBreakup =
 			priceBreakup,
 			couponCode: promoCode || '',
 		});
-		const request = getBaseRequestOptions(getState(), baseRequest);
+		const request = getBaseRequestOptions(state, baseRequest);
 
 		return fetch(
 			`${getApiBaseUrl()}/api/v5/booking/validate-price/`,

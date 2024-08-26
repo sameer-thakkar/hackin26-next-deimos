@@ -3,11 +3,17 @@ import { isCouponTypeBOGO } from 'Utils/promoUtils';
 
 import { strings } from 'Constants/strings';
 
-import { useBookingContext } from './BookingStateContext';
+import { useBookingState } from './useBookingState';
 import { useBreakupContext } from './useBreakupContext';
 
-export const useDiscountContext = () => {
-	const { host, booking } = useBookingContext();
+export const useDiscountContext = ({
+	id,
+	showTourIdBasedBreakup,
+}: {
+	id: string;
+	showTourIdBasedBreakup?: boolean;
+}) => {
+	const { host, booking } = useBookingState({ id });
 	const {
 		promoCodeDiscount,
 		discountAsString,
@@ -17,7 +23,9 @@ export const useDiscountContext = () => {
 		walletCreditsAsString,
 		membershipDiscount,
 		membershipDiscountAsString,
-	} = useBreakupContext();
+		cartDiscount,
+		cartDiscountAsString,
+	} = useBreakupContext({ id, showTourIdBasedBreakup });
 
 	const hasFeeDiscountSection = !!(
 		Number(inventoryDiscount) > 0 ||
@@ -51,5 +59,7 @@ export const useDiscountContext = () => {
 		membershipDiscount: Number(membershipDiscount),
 		membershipDiscountAsString,
 		membershipDiscountLabel,
+		cartDiscount: Number(cartDiscount),
+		cartDiscountAsString,
 	};
 };

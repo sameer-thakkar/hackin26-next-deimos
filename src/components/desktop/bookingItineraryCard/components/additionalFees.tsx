@@ -65,8 +65,8 @@ export const FeeValue = styled(Fees)`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	position: relative;
 	${({ $isLoading }) =>
-		$isLoading
-			? `&::after {
+		$isLoading &&
+		`&::after {
 					content: '';
 					position: absolute;
 					right: 0;
@@ -75,16 +75,6 @@ export const FeeValue = styled(Fees)`
 					height: 100%;
 					background-color: #ffffff80;
 					animation: loaderFadeIn 100ms ease-in-out forwards;
-				}`
-			: `&::before {
-					content: '';
-					position: absolute;
-					right: 0;
-					top: 0;
-					width: 100%;
-					height: 100%;
-					background-color: #ffffff80;
-					animation: loaderFadeOut 100ms ease-in-out forwards;
 				}`};
 `;
 
@@ -99,17 +89,19 @@ export const AdditionalFees = ({
 	showTooltipOnClick = false,
 	tooltipRef,
 	isLoading,
+	tourId,
 }: {
 	breakup: any;
 	isMobile?: boolean;
 	showTooltipOnClick?: boolean;
 	isLoading?: boolean;
+	tourId?: string | null;
 	tooltipRef?: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
 }) => {
 	const currency = getCurrency(breakup);
-	const extraChargesList = getExtraChargesList(breakup);
+	const extraChargesList = getExtraChargesList(breakup, tourId);
 	const isDesktop = !isMobile;
 	const Wrapper = showTooltipOnClick ? CustomStyledRow : Row;
 

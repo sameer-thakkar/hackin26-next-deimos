@@ -71,3 +71,16 @@ export const getUniqueListBy = (arr: any, key: any) => {
 	// @ts-expect-error
 	return [...new Map(arr.map(item => [item[key], item])).values()];
 };
+
+/**
+ * Concatenates a list of numbers into a comma-separated string.
+ *
+ * @param {Array<string | number>} items - Array of numbers to concatenate.
+ * @returns {string} - Comma-separated string of numbers.
+ */
+export const concatenateWith = (
+	items: Array<string | number>,
+	concatWith = ',',
+): string => {
+	return items.join(concatWith);
+};

@@ -7,7 +7,7 @@ import { renderWithEnv } from 'Tests/helper';
 import { initialStateForSelect } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
-import BookingItineraryCard from './bookingItineraryCard';
+import { BookingItineraryCard } from './bookingItineraryCard';
 
 describe('bookingItineraryCard', () => {
 	it('should render the itinerary card', async () => {
@@ -20,6 +20,7 @@ describe('bookingItineraryCard', () => {
 		const { container } = renderWithEnv(
 			<BookingItineraryCard
 				isCombo={false}
+				id='9379'
 				containerRef={null as any}
 				onPromoCodeApply={onPromoCodeApply}
 				onPromoCodeInputChange={onPromoCodeInputChange}
@@ -75,6 +76,7 @@ describe('bookingItineraryCard', () => {
 		renderWithEnv(
 			<BookingItineraryCard
 				isCombo={true}
+				id='18020'
 				containerRef={null as any}
 				onPromoCodeApply={onPromoCodeApply}
 				onPromoCodeInputChange={onPromoCodeInputChange}

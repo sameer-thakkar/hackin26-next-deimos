@@ -6,16 +6,18 @@ import {
 
 import { PROFILE_TYPE } from 'Constants/constants';
 
-import { useBookingContext } from './BookingStateContext';
+import { useBookingState } from './useBookingState';
 
 export const useSummaryCheckoutContext = ({
 	isCombo,
 	minNumberofPax,
+	id,
 }: {
 	isCombo: boolean;
 	minNumberofPax: number;
+	id: string;
 }) => {
-	const { lang, pricing, booking } = useBookingContext();
+	const { lang, pricing, booking } = useBookingState({ id });
 
 	const hasInvalidSelections = () => {
 		return pricing?.tourIds.some((tourId: any) => {

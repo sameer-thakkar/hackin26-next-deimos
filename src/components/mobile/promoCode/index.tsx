@@ -13,7 +13,6 @@ import {
 
 import Conditional from 'Components/common/conditional';
 import { ScalingSpinner } from 'Components/common/scalingSpinner';
-import { BookingStateContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 
 import { Chevron } from 'Assets/commonSvgs';
 import { CloseIconWithBackground } from 'Assets/svg/checkout/CloseIcon';
@@ -41,6 +40,7 @@ type PromoCodePropsType = {
 	isCombo: boolean;
 	onPromoCodeApply: (arg: any) => void;
 	onPromoCodeInputChange: (...arg: any[]) => void;
+	id: string;
 };
 
 const AppliedContainer = styled.div`
@@ -143,10 +143,11 @@ const PromoCodeWrapper = styled.div<{
 	}
 `;
 
-const PromoCodeWithContext = ({
+export const PromoCode = ({
 	isCombo,
 	onPromoCodeApply,
 	onPromoCodeInputChange,
+	id,
 }: PromoCodePropsType) => {
 	const {
 		booking,
@@ -159,12 +160,11 @@ const PromoCodeWithContext = ({
 		getSuccessMessage,
 		clearPromoCode,
 		setShowPromoSuccessModal,
-	} = usePromoCode({ isCombo, onPromoCodeApply, onPromoCodeInputChange });
+	} = usePromoCode({ isCombo, onPromoCodeApply, onPromoCodeInputChange, id });
 	const [hasPromocodeTriggerOpened, setHasPromocodeTriggerOpened] =
 		useState(false);
 	const [hasPromoValueChanged, setPromoValueChanged] = useState(false);
 	const [hasClearedPromoCode, setHasClearedPromoCode] = useState(false);
-	const inputRef = useRef<HTMLInputElement>(null);
 	const inputWrapperRef = useRef<HTMLDivElement>(null);
 
 	const togglePromoCodeTrigger = () => {
@@ -176,14 +176,6 @@ const PromoCodeWithContext = ({
 			setHasClearedPromoCode(false);
 			setPromoValueChanged(false);
 			onPromoCodeApply({ id: booking?.id, booking });
-		}
-	};
-
-	const onChange = (e: any) => {
-		if (!isBreakupFetchingInProgress) {
-			setHasClearedPromoCode(false);
-			setPromoValueChanged(true);
-			onPromoCodeInputChange(e);
 		}
 	};
 
@@ -199,6 +191,15 @@ const PromoCodeWithContext = ({
 			const promoInput = document.getElementById('promo-code-input');
 			promoInput?.focus?.();
 		}, 500);
+	};
+
+	const onChange = (e: any) => {
+		if (!isBreakupFetchingInProgress) {
+			setHasClearedPromoCode(false);
+			setPromoValueChanged(true);
+			onPromoCodeInputChange(e);
+		}
+		if (e === '') onClear();
 	};
 
 	useEffect(() => {
@@ -338,13 +339,5 @@ const PromoCodeWithContext = ({
 				/>
 			</Conditional>
 		</>
-	);
-};
-
-export const PromoCode = (props: PromoCodePropsType) => {
-	return (
-		<BookingStateContext>
-			<PromoCodeWithContext {...props} />
-		</BookingStateContext>
 	);
 };

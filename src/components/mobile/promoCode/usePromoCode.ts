@@ -1,13 +1,12 @@
 import { useCallback, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { useBookingContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {
-	getBreakupObject,
 	getCouponCashbackAmount,
 	getCouponError,
 	getDiscount,
@@ -20,6 +19,7 @@ import {
 	getIsApplied,
 	getPromoCode,
 } from 'Utils/promoUtils';
+import { getBreakup } from 'Utils/stateUtils';
 
 import {
 	setShouldRemoveUrgencyBanner,
@@ -35,20 +35,22 @@ export const usePromoCode = ({
 	isCombo,
 	onPromoCodeApply,
 	onPromoCodeInputChange,
+	id,
 }: {
 	isCombo: boolean;
 	onPromoCodeApply: (arg: any) => void;
 	onPromoCodeInputChange: (...arg: any[]) => void;
+	id: string;
 }) => {
-	const { product, booking } = useBookingContext();
-	const previousBooking = usePreviousProps(booking);
+	const { product, booking } = useBookingState({ id });
+	const breakup = useSelector(getBreakup);
+	const previousBreakup = usePreviousProps(breakup);
 	const urgencyBannerInfoFromStore = read('@UrgencyBanner') ?? {};
 	const dispatch = useDispatch();
 
 	const promoCode = getPromoCode(booking);
 	const isApplied = getIsApplied(booking);
 	const hasShownPromoSuccessModal = getHasShownPromoSuccessModal(booking);
-	const breakup = getBreakupObject(booking);
 	const couponError = getCouponError(breakup);
 	const isBreakupFetchingInProgress = booking?.fetchingBreakup;
 	const appliedPromoCode = getAppliedPromoCode(booking);
@@ -109,11 +111,7 @@ export const usePromoCode = ({
 		onPromoCodeInputChange('');
 		onPromoCodeApply({ id: booking?.id, booking });
 
-		if (
-			urgencyBannerInfoFromStore?.c &&
-			booking.promoObject.appliedPromoCode ===
-				urgencyBannerInfoFromStore?.c
-		) {
+		if (urgencyBannerInfoFromStore?.c) {
 			dispatch(setShouldRemoveUrgencyBanner(true));
 			dispatch(setUrgencyBannerCouponApplied(false));
 		}
@@ -129,18 +127,17 @@ export const usePromoCode = ({
 
 	usePromoContext({
 		isCombo,
+		id,
 		shouldShowErrorToast:
 			urgencyBannerInfoFromStore?.type === 'PROMO_AUTO' &&
 			appliedPromoCode === urgencyBannerInfoFromStore?.c,
 	});
 
 	useEffect(() => {
-		const breakup = getBreakupObject(booking);
-
-		if (breakup !== getBreakupObject(previousBooking)) {
+		if (breakup !== previousBreakup) {
 			sendAnalyticsEvent();
 		}
-	}, [booking, previousBooking, product, sendAnalyticsEvent]);
+	}, [booking, breakup, previousBreakup, product, sendAnalyticsEvent]);
 
 	return {
 		booking,

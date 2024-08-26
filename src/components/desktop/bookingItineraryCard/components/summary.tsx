@@ -120,6 +120,7 @@ export const Summary = ({
 	getBookingRequest,
 	paypalOnClick,
 	onPaymentCapture,
+	id,
 }: {
 	onBookNowClick: () => void;
 	bookButtonLockStatus: boolean;
@@ -138,20 +139,22 @@ export const Summary = ({
 	getBookingRequest?: () => any;
 	paypalOnClick?: (...arg: any) => Promise<any> | void;
 	onPaymentCapture?: () => void;
+	id: string;
 }) => {
 	const { lang, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
 			isCombo,
 			minNumberofPax,
+			id,
 		});
 	const { host } = useSelector(state => ({
 		host: getHost(state),
 	}));
 
 	const { priceAsString, billableCurrency, currency, breakup } =
-		useBreakupContext();
+		useBreakupContext({ id });
 
-	const { showTermsSection } = useTermsAndConditionContext();
+	const { showTermsSection } = useTermsAndConditionContext({ id });
 
 	const [isLivePricingDisclaimerVisible, toggleLivePricingDisclaimer] =
 		useState(false);

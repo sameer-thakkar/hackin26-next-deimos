@@ -1,5 +1,8 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+import { Booking } from 'src/types/booking';
+import { BreakupResponse } from 'src/types/breakup';
+import { Pricing } from 'src/types/pricing';
 
 import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
 
@@ -11,7 +14,6 @@ import { getAMGroupProfile } from './bookingUtils';
 import {
 	getBillableCurrencyCode,
 	getBillablePrice,
-	getBreakupObject,
 	getDiscount,
 	getPricePayable,
 } from './breakupUtils';
@@ -57,7 +59,14 @@ export const getSeatmapBookingDetails = ({
 	booking,
 	applyingPromo = false,
 	comment,
-}: any) => {
+	breakup,
+}: {
+	pricing: Pricing;
+	booking: Booking;
+	breakup: BreakupResponse;
+	applyingPromo?: boolean;
+	comment?: string;
+}) => {
 	const {
 		id,
 		selectedDate,
@@ -85,7 +94,6 @@ export const getSeatmapBookingDetails = ({
 		selectedDate,
 		selectedTime,
 	);
-	const breakup = getBreakupObject(booking);
 	const pricePayable = Number(getPricePayable(breakup));
 	const bookables = getBookables(seatMapInfo);
 	const clientLanguage = booking?.language;

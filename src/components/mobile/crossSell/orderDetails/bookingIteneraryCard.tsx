@@ -1,0 +1,242 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import styled from 'styled-components';
+
+import { strings } from '@headout/aqua';
+import { COLORS } from '@headout/fresh-aer';
+
+import { CROSS_SELL_EVENT_PROPERTIES } from 'Containers/mobile/crossSell/providers/Analytics';
+import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
+import { useUpsertCart } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useUpsertCart';
+
+import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
+import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
+import {
+	ClickableArea,
+	ItineraryDetails,
+	Layout,
+	PricePayable,
+	Section,
+} from 'Components/mobile/compactBookingItineraryCard/components/itineraryDetails';
+import { ImageRowLayout } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/components/tourNameWithCover';
+import { CoversionLayout } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/totalPayable';
+import { DeleteConfirmationState } from 'Components/mobile/crossSell/orderDetails/deleteStateCard';
+
+import { getBookingPriceBreakup, getCurrency } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/gen';
+import { getBreakup, getSelectedTourId } from 'Utils/stateUtils';
+
+import { removeBookingStore } from 'Actions/booking';
+
+const CardWrapper = styled.div<{
+	$showDeleteCard: boolean;
+	$collapse: boolean;
+	$addTopMargin: boolean;
+}>`
+	@keyframes collapse {
+		from {
+			max-height: 500px;
+			margin-top: 1.5rem;
+		}
+		to {
+			max-height: 0;
+			margin-top: 0;
+			display: none;
+		}
+	}
+	${({ $collapse }) =>
+		$collapse && `animation: collapse 300ms ease-in-out forwards;`}
+	${({ $addTopMargin }) => $addTopMargin && `margin-top: 1rem;`}
+	display: flex;
+	overflow: hidden;
+	position: relative;
+	flex-shrink: 0;
+	border-radius: 0.75rem;
+	border: 1px solid ${COLORS.GRAY.G6};
+	height: fit-content;
+	${Layout} {
+		min-height: 180px;
+	}
+	${PricePayable} {
+		padding-top: 0.75rem;
+		margin-top: auto;
+	}
+	${CoversionLayout} {
+		border-radius: 0.75rem;
+	}
+	${({ $showDeleteCard }) =>
+		!$showDeleteCard &&
+		`&[tabindex]:active:focus {
+			transform: scale(0.98);
+		}`}
+	.sliding-div {
+		width: 100%;
+		${({ $showDeleteCard }) =>
+			$showDeleteCard && `transform: translateX(-100%);`}
+		transition: transform 300ms ease-in-out;
+		${ClickableArea} {
+			&:active {
+				transform: none;
+			}
+			${Section} {
+				padding-bottom: 0.75rem;
+				${ImageRowLayout} {
+					margin-bottom: 6px;
+					column-gap: 8px;
+					flex: 1;
+				}
+			}
+			.price-chevron {
+				transform: rotate(270deg) !important;
+			}
+		}
+	}
+`;
+
+export const BookingItineraryCard = ({
+	onClick,
+	showDeleteIcon,
+	idx,
+	showDiscountRemovalWarning,
+	onCloseSwipeSheet,
+	tgid,
+	isSwipeSheetOpen,
+}: {
+	onClick: () => void;
+	showDiscountRemovalWarning: boolean;
+	isSwipeSheetOpen: boolean;
+	showDeleteIcon: boolean;
+	idx: number;
+	onCloseSwipeSheet: (position: string) => void;
+	tgid: string;
+}) => {
+	const { updateCartItems } = useUpsertCart();
+	const { getBookingCardInfo } = useBookingCardCheckoutContext({ id: tgid });
+	const { imageUrl, name } = getBookingCardInfo();
+	const { selectedTourId, breakup, currency } = useSelector(state => {
+		const breakup = getBreakup(state);
+		return {
+			breakup,
+			selectedTourId: getSelectedTourId(state, tgid),
+			currency: getCurrency(breakup),
+		};
+	});
+	const priceAsString = useMemo(() => {
+		const pricePayable = getBookingPriceBreakup(breakup, selectedTourId);
+		if (!pricePayable) return null;
+		return formatPrice(pricePayable.finalPrice, currency);
+	}, [selectedTourId, currency, breakup]);
+
+	const [isDeleteState, toggleDeleteState] = useState(false);
+	const [isCollapsing, toggleCollapsing] = useState(false);
+
+	const dispatch = useDispatch();
+	const {
+		trackOrderDetailsCTAClicked,
+		trackKeepExperienceCTAClicked,
+		trackConfirmDeletionCTAClicked,
+	} = useCrossSellAnalytics();
+
+	const commonAnalyticsProperties = useMemo(
+		() => ({
+			[CROSS_SELL_EVENT_PROPERTIES.TGID]: tgid,
+			[CROSS_SELL_EVENT_PROPERTIES.PRICE]: priceAsString ?? '',
+		}),
+		[priceAsString, tgid],
+	);
+
+	const onDeleteButtonClick = () => {
+		toggleDeleteState(true);
+		trackOrderDetailsCTAClicked('Delete', commonAnalyticsProperties);
+	};
+
+	const onKeepClick = () => {
+		toggleDeleteState(false);
+		trackKeepExperienceCTAClicked(commonAnalyticsProperties);
+	};
+
+	const onCartDeleteSuccess = () => {
+		dispatch(removeBookingStore({ id: tgid }));
+	};
+
+	const removeProduct = () => {
+		notify.show(
+			strings.RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED,
+			'warning',
+			5000,
+			{},
+			false,
+			false,
+			'68px',
+		);
+
+		updateCartItems({
+			action: 'delete',
+			tgid,
+			onSuccess: onCartDeleteSuccess,
+		});
+
+		trackConfirmDeletionCTAClicked(commonAnalyticsProperties);
+	};
+
+	const onRemoveClick = () => {
+		if (showDiscountRemovalWarning) {
+			setTimeout(
+				() => onCloseSwipeSheet('Remove last Recommended product'),
+				100,
+			);
+			removeProduct();
+		} else {
+			toggleCollapsing(true);
+			setTimeout(removeProduct, 300);
+		}
+	};
+
+	const cartDiscount = 10;
+	const removeSubContent = showDiscountRemovalWarning
+		? strings.formatString(
+				strings.RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING,
+				cartDiscount,
+		  )
+		: strings.RECOMMENDATIONS_PAGE.MISS_OUT_WARNING;
+
+	useEffect(() => {
+		if (isSwipeSheetOpen || !toggleDeleteState) return;
+		toggleDeleteState(false);
+	}, [isSwipeSheetOpen]);
+
+	return (
+		<CardWrapper
+			$showDeleteCard={isDeleteState}
+			$collapse={isCollapsing}
+			$addTopMargin={idx !== 0}
+			tabIndex={-1}
+		>
+			<div className='sliding-div'>
+				<ItineraryDetails
+					id={tgid}
+					showDeleteIcon={showDeleteIcon}
+					imageUrl={imageUrl}
+					tourName={name}
+					isCombo={false}
+					priceAsString={priceAsString}
+					isSwipeSheetOpen={false}
+					openDetailsSwipeSheet={onClick}
+					onDeleteClick={onDeleteButtonClick}
+					allowTitleOverflowTillLine={2}
+					showDiscountStrip={false}
+					showPriceLabel
+				/>
+				<Conditional if={showDeleteIcon}>
+					<DeleteConfirmationState
+						imgUrl={imageUrl}
+						onKeepClick={onKeepClick}
+						onRemoveClick={onRemoveClick}
+						removeSubContent={removeSubContent}
+					/>
+				</Conditional>
+			</div>
+		</CardWrapper>
+	);
+};

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { useBookingContext } from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { isExternalSeatmapProduct, isSeatmap } from 'Utils/bookingFlowUtils';
@@ -16,14 +16,16 @@ import { setPromoCode } from 'Actions/booking';
 export const usePromoContext = ({
 	isCombo = false,
 	shouldShowErrorToast = true,
+	id,
 }: {
 	isCombo?: boolean;
 	shouldShowErrorToast?: boolean;
+	id: string;
 }) => {
-	const bookingContext = useBookingContext();
+	const bookingContext = useBookingState({ id });
 	const previousBookingContext = usePreviousProps(bookingContext);
 	const fetchingStatus = useSelector(state =>
-		getBreakupFetchingStatus(state, bookingContext.id),
+		getBreakupFetchingStatus(state),
 	);
 
 	const product = useSelector(state => getProduct(state, bookingContext.id));
@@ -34,7 +36,15 @@ export const usePromoContext = ({
 		dispatch(setPromoCode({ id: bookingContext.id, promoCode }));
 
 	const onFetchBreakup = ({ id, booking, pricing }: any) => {
-		dispatch(fetchBreakup({ id, booking, pricing, shouldShowErrorToast }));
+		dispatch(
+			fetchBreakup({
+				id,
+				booking,
+				pricing,
+				shouldShowErrorToast,
+				fetchBreakupForAllBookings: true,
+			}),
+		);
 	};
 
 	const onFetchSeatmapBreakup = ({ id, booking, pricing }: any) => {

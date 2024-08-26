@@ -32,7 +32,6 @@ import {
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
-import { isHOHOFullScreenPAXEnabled } from 'Utils/hohoSelectPaxPageUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
@@ -472,7 +471,7 @@ class BookingFlowData extends Component<
 		const { userCountryCode } = userGeoLocation;
 
 		onFetchPaymentGateway?.({
-			id,
+			ids: [id],
 			lang,
 			tourCity: getTourCityCode(product),
 			userCountryCode,

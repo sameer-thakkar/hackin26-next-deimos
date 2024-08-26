@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
+import { Booking } from 'src/types/booking';
 import styled from 'styled-components';
 
 import Dropdown from '@headout/aer/src/atoms/Dropdown';
@@ -28,6 +29,7 @@ import {
 	identifyUser,
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
+	trackEvent,
 } from 'Utils/analytics';
 import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
@@ -52,6 +54,7 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { mergeUserFields } from 'Utils/userFieldsUtils';
 import {
 	checkEmail,
 	formatErrorMessage,
@@ -107,7 +110,13 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	componentDidMount() {
-		const { user } = this.props;
+		const { user, bookings } = this.props;
+		const userFields = mergeUserFields(bookings);
+		if (userFields)
+			trackEvent({
+				eventName: 'Custom Fields Rendered',
+				'Number Of Custom Fields': userFields.flat().length,
+			});
 		if (user) {
 			this.autofillFields();
 		}
@@ -147,48 +156,60 @@ class CustomFields extends React.Component<any, any> {
 
 	autofillFieldsForNonComboFlow = () => {
 		const {
-			onSetUserDetails,
-			booking: { userFields, id },
+			bookings,
 			user: { name, email },
 			isCheckoutScreenExperiment,
 		} = this.props;
-		if (userFields) {
-			let shouldCommitToState = false;
-			const nameIndex = userFields?.[0].findIndex(
-				(item: any) => item?.name === FIELD_NAME.NAME,
-			);
-			const isStoreNameEdited = userFields?.[0]?.[nameIndex]?.edited;
-			const nameInStore = userFields?.[0]?.[nameIndex]?.value;
-			const emailIndex = userFields?.[0].findIndex(
-				(item: any) => item?.name === FIELD_NAME.EMAIL,
-			);
-			const isMailInStoreEdited = userFields?.[0]?.[emailIndex]?.edited;
-			const emailInStore = userFields?.[0]?.[emailIndex]?.value;
-			const clonedUserFields = cloneDeep(userFields);
 
+		const mergedFields = mergeUserFields(bookings);
+
+		if (mergedFields && mergedFields[0]) {
+			const nameField = mergedFields[0].find(
+				(field: any) => field.name === FIELD_NAME.NAME,
+			);
+			const emailField = mergedFields[0].find(
+				(field: any) => field.name === FIELD_NAME.EMAIL,
+			);
+
+			// Autofill name if it's empty and not edited
 			if (
+				nameField &&
 				name &&
-				(nameInStore === '' || nameInStore === undefined) &&
-				!isStoreNameEdited
+				(nameField.value === '' || nameField.value === undefined) &&
+				!nameField.edited
 			) {
-				shouldCommitToState = true;
-				clonedUserFields[0][nameIndex].value = name;
+				const nameFieldIndex = mergedFields[0].findIndex(
+					(field: any) => field.name === FIELD_NAME.NAME,
+				);
+				this.updateMergedUserFields({
+					customerIndex: 0,
+					index: nameFieldIndex,
+					value: name,
+				});
 				trackCheckoutFieldAdded({
-					fieldName: clonedUserFields[0][nameIndex]?.displayName,
+					fieldName: nameField.displayName,
 					fieldValue: name,
 					triggeredBy: TRIGGERED_BY.AUTOMATIC,
 				});
 			}
 
+			// Autofill email if it's empty and not edited
 			if (
+				emailField &&
 				email &&
-				(emailInStore === '' || emailInStore === undefined) &&
-				!isMailInStoreEdited
+				(emailField.value === '' || emailField.value === undefined) &&
+				!emailField.edited
 			) {
-				shouldCommitToState = true;
-				clonedUserFields[0][emailIndex].value = email;
+				const emailFieldIndex = mergedFields[0].findIndex(
+					(field: any) => field.name === FIELD_NAME.EMAIL,
+				);
+				this.updateMergedUserFields({
+					customerIndex: 0,
+					index: emailFieldIndex,
+					value: email,
+				});
 				trackCheckoutFieldAdded({
-					fieldName: clonedUserFields[0][emailIndex]?.displayName,
+					fieldName: emailField.displayName,
 					fieldValue: email,
 					triggeredBy: TRIGGERED_BY.AUTOMATIC,
 				});
@@ -200,10 +221,6 @@ class CustomFields extends React.Component<any, any> {
 						triggeredBy: TRIGGERED_BY.AUTOMATIC,
 					});
 				}
-			}
-
-			if (shouldCommitToState) {
-				onSetUserDetails(id, clonedUserFields);
 			}
 		}
 	};
@@ -277,6 +294,60 @@ class CustomFields extends React.Component<any, any> {
 		(this.props as any).booking?.selectedVariantId,
 	);
 
+	updateMergedUserFields = ({
+		customerIndex,
+		index,
+		value,
+		countryCode = null,
+	}: {
+		customerIndex: number;
+		index: number;
+		value: any;
+		countryCode?: string | null;
+	}) => {
+		const { bookings, onSetUserDetails } = this.props;
+		const bookingsArray = Object.values(
+			bookings as Record<number, Booking>,
+		);
+
+		const mergedFields = mergeUserFields(bookings);
+		if (!mergedFields?.[customerIndex]?.[index]) return;
+
+		const targetMergedField = mergedFields[customerIndex][index];
+		const { type, name, dataType, displayName } = targetMergedField;
+		const isPhoneField = name === FIELD_NAME.PHONE;
+
+		bookingsArray.forEach(booking => {
+			let newUserFields = cloneDeep(
+				booking.userFields,
+			) as Booking['userFields'];
+
+			if (!newUserFields[customerIndex]) return;
+
+			const matchingField = newUserFields[customerIndex].find(
+				field =>
+					field.type === type &&
+					field.name === name &&
+					field.dataType === dataType &&
+					field.displayName === displayName &&
+					field.description === targetMergedField.description,
+			);
+
+			if (!matchingField) return;
+
+			if (isPhoneField) {
+				matchingField.value = `+${value.replace(/\D+/g, '')}`;
+				matchingField.unFormattedValue = value;
+				matchingField.countryDialCode = countryCode;
+			} else {
+				matchingField.value = value;
+				matchingField.edited = true;
+			}
+
+			onSetUserDetails(booking.id, newUserFields);
+		});
+	};
+
 	handleBlurForNonComboFlow = ({
 		index,
 		customerIndex,
@@ -288,25 +359,14 @@ class CustomFields extends React.Component<any, any> {
 		value: any;
 		countryCode: string;
 	}) => {
-		const {
-			booking: { id, userFields },
-			user,
-			onSetUserDetails,
-		} = this.props;
+		const { user, bookings } = this.props;
 
-		let newUserFields = cloneDeep(userFields);
-		if (this.isPhoneField(customerIndex, index)) {
-			newUserFields[customerIndex][index].value = `+${value.replace(
-				/\D+/g,
-				'',
-			)}`;
-			newUserFields[customerIndex][index].unFormattedValue = value;
-			newUserFields[customerIndex][index].countryDialCode = countryCode;
-		} else {
-			newUserFields[customerIndex][index].value = value;
-			newUserFields[customerIndex][index].edited = true;
-		}
-		onSetUserDetails(id, newUserFields);
+		this.updateMergedUserFields({
+			customerIndex,
+			index,
+			value,
+			countryCode,
+		});
 
 		// Identify user
 		if (!user && this.isEmailField(customerIndex, index)) {
@@ -400,6 +460,7 @@ class CustomFields extends React.Component<any, any> {
 		const {
 			forceValidate,
 			booking,
+			bookings,
 			onSetUserDetails,
 			userGeoLocation,
 			isCheckoutScreenExperiment,
@@ -411,7 +472,7 @@ class CustomFields extends React.Component<any, any> {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking?.userFields;
+			userFields = mergeUserFields(bookings);
 		}
 
 		const { id } = booking;
@@ -1128,15 +1189,16 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	getPrimaryCustomerFieldsForm = (hasRemainingUserFields: boolean) => {
-		const { booking, isCheckoutScreenExperiment, children } = this.props;
+		const { booking, bookings, isCheckoutScreenExperiment, children } =
+			this.props;
 		let userFields;
 
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking?.userFields;
+			userFields = mergeUserFields(bookings);
 		}
-		const primaryCustomerFormData = userFields?.[0].map(
+		const primaryCustomerFormData = userFields?.[0]?.map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
 		const hasSingleUserFields = !hasRemainingUserFields;
@@ -1272,7 +1334,7 @@ class CustomFields extends React.Component<any, any> {
 			return comboTourUserFields;
 		}
 
-		const { selectionMap, groupSize, userFields } = booking;
+		const { selectionMap, groupSize } = booking;
 		const priceProfile = getPriceProfile(pricing, booking);
 		const guestList = getGuestList({
 			priceProfile,
@@ -1280,14 +1342,16 @@ class CustomFields extends React.Component<any, any> {
 			groupSize,
 		});
 
-		const allCustomerForm = userFields
+		const mergedUserFields = mergeUserFields(this.props.bookings);
+
+		const allCustomerForm = mergedUserFields
 			?.slice(1)
 			?.map((customer: any, customerIndex: any) =>
 				isCheckoutScreenExperiment ? (
 					<FormFieldsLayout
 						key={`secondary-user-field-${customerIndex + 1}`}
 						className={
-							customerIndex === userFields.length - 2
+							customerIndex === mergedUserFields.length - 2
 								? 'with-promo-code'
 								: ''
 						}
@@ -1309,7 +1373,7 @@ class CustomFields extends React.Component<any, any> {
 							)}
 						</UserFieldsLayout>
 						<Conditional
-							if={customerIndex === userFields.length - 2}
+							if={customerIndex === mergedUserFields.length - 2}
 						>
 							{children}
 						</Conditional>
@@ -1348,7 +1412,7 @@ class CustomFields extends React.Component<any, any> {
 				),
 			);
 
-		if (userFields?.length > 1 && userFields?.[1].length > 0) {
+		if (mergedUserFields?.length > 1 && mergedUserFields?.[1].length > 0) {
 			return <CustomFieldsWrapper>{allCustomerForm}</CustomFieldsWrapper>;
 		}
 
@@ -1437,6 +1501,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		product,
 		booking,
+		bookings: state.bookings,
 		user,
 		pricing,
 		userGeoLocation,

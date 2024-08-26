@@ -25,6 +25,7 @@ type Props = {
 	id?: string;
 	location?: any;
 	booking?: any;
+	breakup?: any;
 	paymentCard?: any;
 	seatSVG?: string;
 	seatMap?: any;
@@ -71,6 +72,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		this.triggerStageChange();
 		const {
 			booking,
+			breakup,
 			onSetPromoCode,
 			onPromoCodeApply,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
@@ -78,7 +80,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 			onUrgencyBannerCouponApplied,
 		} = this.props;
 		const { id } = booking;
-		const breakup = getBreakupObject(booking);
 		const { couponCode } = router.query;
 		const isApplied = getIsApplied(booking);
 		const urgencyBannerInfoFromStore = read('@UrgencyBanner');

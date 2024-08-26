@@ -1,7 +1,7 @@
-import { useBookingContext } from './BookingStateContext';
+import { useBookingState } from './useBookingState';
 
-export const useTermsAndConditionContext = () => {
-	const { domain, userCountryCode } = useBookingContext();
+export const useTermsAndConditionContext = ({ id }: { id: string }) => {
+	const { domain, userCountryCode } = useBookingState({ id });
 
 	return {
 		showUserSubscriptionCheckbox: domain?.userSubscriptionBox?.show,

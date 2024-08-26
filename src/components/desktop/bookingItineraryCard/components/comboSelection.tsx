@@ -286,8 +286,10 @@ const TourSelectionAndPax = ({
 	isLastTour,
 	isOnSelectPage,
 	scrollToTour,
+	id,
 }: {
 	tourId: string;
+	id: string;
 	tourNumber: number;
 	pricing: any;
 	booking: any;
@@ -350,6 +352,7 @@ const TourSelectionAndPax = ({
 					>
 						<PaxLayout>
 							<ComboPaxDetails
+								id={id}
 								selectionState={selectionState}
 								tourId={tourId}
 								isMobile={isMobile}
@@ -372,13 +375,15 @@ export const ComboSelection = ({
 	isMobile = false,
 	isOnSelectPage = false,
 	scrollToTour,
+	id,
 }: {
 	isMobile?: boolean;
 	isOnSelectPage?: boolean;
+	id: string;
 	scrollToTour?: (index: number) => void;
 }) => {
 	const { pricing, booking, product, breakup } =
-		useBookingCardCheckoutContext();
+		useBookingCardCheckoutContext({ id });
 
 	const breakUpList = getBookingPriceBreakupList(breakup);
 
@@ -397,6 +402,7 @@ export const ComboSelection = ({
 				<>
 					{tourIds?.map((tourId: string, idx: number) => (
 						<TourSelectionAndPax
+							id={id}
 							key={tourId}
 							tourId={tourId}
 							tourNumber={idx + 1}

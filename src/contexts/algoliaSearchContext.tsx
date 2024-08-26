@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 import algoliasearch, { SearchClient, SearchIndex } from 'algoliasearch/lite';
 
 import { getAlgoliaConfig } from 'Utils/keyUtils';
@@ -11,7 +11,7 @@ const AlgoliaSearchContextProvider = ({
 	children,
 	searchIndexes,
 	lang,
-	isBookingPage,
+	getAgClient,
 }: any) => {
 	const [algoliaClient, setAlgoliaClient] = useState<SearchClient | null>(
 		null,
@@ -19,11 +19,11 @@ const AlgoliaSearchContextProvider = ({
 
 	useEffect(() => {
 		const { APPLICATION_ID, SEARCH_API } = getAlgoliaConfig();
-		const agClient = isBookingPage
+		const agClient = getAgClient
 			? null
 			: algoliasearch(APPLICATION_ID, SEARCH_API);
 		setAlgoliaClient(agClient);
-	}, [isBookingPage]);
+	}, [getAgClient]);
 
 	const getAllAlgoliaIndexes = ({
 		searchIndexes,

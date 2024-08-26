@@ -3,8 +3,13 @@ import groupBy from 'lodash.groupby';
 
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
+import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import dayjs from 'Utils/dayjsUtil';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
 import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -57,6 +62,8 @@ import {
 import { formatPrice, getDecodedUrlSlugs } from './gen';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import {
+	getApiBaseUrl,
+	getApiCDNBaseUrlV2,
 	getApiString,
 	getBaseUrl,
 	getHostName,
@@ -565,6 +572,7 @@ export const getPaxDetails = ({ booking, pricing }: any) => {
 	} else {
 		paxDetails = getGroupedSelectedSeats(seatMapInfo);
 	}
+
 	return paxDetails;
 };
 
@@ -1939,3 +1947,33 @@ export const isLttCollectionId = (product: any) =>
 export const isHopOnHopOffRevampEligible = (product: any) =>
 	getPrimarySubCategoryId(product) === 1011 ||
 	getPrimarySubCategoryId(product) === 1009;
+
+export const fetchBulkProducts = async ({
+	tgids,
+	lang,
+	currencyCode,
+	state,
+}: {
+	tgids: (number | string)[];
+	lang: string;
+	currencyCode: string;
+	state: any;
+}) => {
+	if (tgids.length < 1) return {};
+	const hostName = getApiCDNBaseUrlV2({ state });
+	const currencyParam = getApiCurrencyParameter(state, currencyCode);
+	const langParam = getApiLanguageParameter(lang, true);
+	const fetchPromises = tgids.map(tgid =>
+		fetch(
+			`${hostName}${ENDPOINTS.PRODUCT}${tgid}/?${langParam}${currencyParam}`,
+		),
+	);
+	const productResponses = await Promise.all(fetchPromises);
+	const productsData = await Promise.all(
+		productResponses.map(response => response.json()),
+	);
+	const productsObject = productsData.reduce((acc, curr) => {
+		return { ...acc, [curr.id]: curr };
+	}, {});
+	return productsObject;
+};

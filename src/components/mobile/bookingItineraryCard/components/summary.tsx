@@ -39,10 +39,14 @@ const BillableCurrency = styled.div`
 
 export const Summary = ({
 	hasFeeDiscountSection,
+	id,
 }: {
 	hasFeeDiscountSection: boolean;
+	id: string;
 }) => {
-	const { priceAsString, billableCurrency, currency } = useBreakupContext();
+	const { priceAsString, billableCurrency, currency } = useBreakupContext({
+		id,
+	});
 
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>

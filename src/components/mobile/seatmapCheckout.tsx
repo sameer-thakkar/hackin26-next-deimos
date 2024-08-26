@@ -26,11 +26,7 @@ import {
 	validateBookingData,
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
-import {
-	getBreakupObject,
-	getPricePayable,
-	getRetailPriceInUSD,
-} from 'Utils/breakupUtils';
+import { getPricePayable, getRetailPriceInUSD } from 'Utils/breakupUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
@@ -58,10 +54,10 @@ import CheckoutInformationalBanner from '../common/informationalBanner';
 import { notify } from '../common/notify';
 import { ProductMainCheckout } from '../common/productMainCheckout';
 
-import BookingItineraryCard from './bookingItineraryCard/bookingItineraryCard';
+import { BookingItineraryCard } from './bookingItineraryCard/bookingItineraryCard';
 import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
 import { CheckoutFootnote } from './checkoutFootnote';
-import NewBookingItineraryCard from './compactBookingItineraryCard';
+import { BookingItineraryCard as NewBookingItineraryCard } from './compactBookingItineraryCard';
 import { PromoCode } from './promoCode';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 
@@ -126,6 +122,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 	componentDidUpdate(prevProps: any, prevState: any) {
 		const {
 			booking,
+			breakup,
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
@@ -149,10 +146,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
 			});
 		}
-		const breakup = getBreakupObject(booking);
 
 		if (breakup) {
-			if (breakup !== getBreakupObject(prevBooking)) {
+			if (breakup !== prevProps.breakup) {
 				sendVariableToDataLayer({
 					name: ANALYTICS_PROPERTIES.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
@@ -258,12 +254,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 	validateBookingRequest = (paymentMethod: string) => {
 		const {
 			booking,
+			breakup,
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
 
-		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 
 		const { paxAvailability, paxValidation, tour } =
@@ -466,6 +462,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 						]}
 					>
 						<NewBookingItineraryCard
+							id={product?.id}
 							isCombo={false}
 							showTimerStrip={false}
 							renderPaymentButton={() =>
@@ -482,6 +479,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 							isKeyBoardOpen={isKeyBoardOpen}
 						/>
 						<BookingItineraryCard
+							id={product?.id}
 							onPromoCodeApply={this.handlePromoCodeApply}
 							onPromoCodeInputChange={onPromoCodeInputChange}
 							isCombo={false}
@@ -514,6 +512,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					>
 						<Conditional if={checkoutScreenRedesignExperiment}>
 							<PromoCode
+								id={product?.id}
 								onPromoCodeApply={this.handlePromoCodeApply}
 								onPromoCodeInputChange={onPromoCodeInputChange}
 								isCombo={(this as any).isCombo}

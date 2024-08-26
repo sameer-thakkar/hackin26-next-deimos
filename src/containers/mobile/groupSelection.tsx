@@ -7,16 +7,17 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
+
 import { trackEvent } from 'Utils/analytics';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
+import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
 import { formatPrice } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
-import { setBookingPeople } from 'Actions/booking';
 
 import {
 	BOOKING_FLOW_TYPE,
@@ -103,6 +104,9 @@ type GroupSelectionElementsProps = {
 	currency: any;
 	onPeopleChange: (...args: any[]) => any;
 	cookies: any;
+	isCrossSell?: boolean;
+	hideDiscountEntities?: boolean;
+	trackOnPeopleChange?: (count?: any, type?: any) => void;
 };
 
 type GroupSelectionElementsState = any;
@@ -112,7 +116,13 @@ class GroupSelectionElements extends React.Component<
 	GroupSelectionElementsState
 > {
 	componentDidMount() {
-		this.selectDefaultGroupSize();
+		const {
+			booking: { groupSize },
+		} = this.props;
+
+		if (groupSize < 1) {
+			this.selectDefaultGroupSize();
+		}
 	}
 
 	onGroupSelection = (i: any) => {
@@ -121,22 +131,33 @@ class GroupSelectionElements extends React.Component<
 			onPeopleChange,
 			pricing,
 			booking: { selectionMap },
+			trackOnPeopleChange,
+			isCrossSell,
 		} = this.props;
+
 		this.setState({ selectedIndex: i });
+
 		const finalProfileGroups = this.getValidProfileGroups();
 		const { people } = finalProfileGroups?.[i] ?? {};
+
 		this.sendAnalyticsEvent(people);
-		onPeopleChange({
-			id,
-			pricing,
-			people: { selectionMap, groupSize: people },
-		});
+
+		onPeopleChange(
+			{
+				id,
+				pricing,
+				people: { selectionMap, groupSize: people },
+			},
+			isCrossSell,
+		);
+
+		trackOnPeopleChange?.(people, 'Group');
 	};
 
 	getValidProfileGroups = () => {
 		// @ts-expect-error TS(2339): Property 'finalProfileGroups' does not exist on ty... Remove this comment to see the full error message
 		const { inventory, finalProfileGroups, pricing } = this.props;
-		const { paxAvailability, tourId, paxValidation } = inventory;
+		const { paxAvailability, tourId, paxValidation } = inventory ?? {};
 		const tour = getTour(pricing, tourId);
 		const { minPax, maxPax } = getMinMaxPaxForPaxType({
 			paxValidation,
@@ -145,7 +166,7 @@ class GroupSelectionElements extends React.Component<
 			tour,
 		});
 
-		return finalProfileGroups.filter(
+		return finalProfileGroups?.filter(
 			(group: any) => group?.people >= minPax && group?.people <= maxPax,
 		);
 	};
@@ -179,7 +200,7 @@ class GroupSelectionElements extends React.Component<
 	};
 
 	render() {
-		const { currency, booking } = this.props;
+		const { currency, booking, hideDiscountEntities = false } = this.props;
 		const { groupSize } = booking;
 		const validProfileGroups = this.getValidProfileGroups();
 
@@ -190,8 +211,10 @@ class GroupSelectionElements extends React.Component<
 						people,
 						listingPrice: price,
 						retailPrice: originalPrice,
-					} = profile;
+					} = profile ?? {};
 					const formattedPrice = formatPrice(price, currency);
+					const showOriginalPrice =
+						originalPrice > price && !hideDiscountEntities;
 
 					return (
 						<div
@@ -210,11 +233,11 @@ class GroupSelectionElements extends React.Component<
 							></div>
 							<p className='label'>Group of {people}</p>
 							<div className='price-tag'>
-								<p className='original-price'>
-									{originalPrice > price
-										? formatPrice(originalPrice, currency)
-										: null}
-								</p>
+								<Conditional if={showOriginalPrice}>
+									<p className='original-price'>
+										{formatPrice(originalPrice, currency)}
+									</p>
+								</Conditional>
 								<p className='listing-price'>
 									{formattedPrice}
 								</p>
@@ -231,7 +254,8 @@ class GroupSelectionElements extends React.Component<
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const id = ownProps?.id ?? ownProps?.router?.query?.id;
+	const { isCrossSell } = ownProps ?? {};
 	const location = getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,
@@ -239,7 +263,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	);
 	const currentCityCode = state?.city?.currentCityCode;
 	const product = getProduct(state, String(id));
-	const booking = getBooking(state, String(id));
+	const booking = getBooking(state, String(id), isCrossSell);
 	const pricing = getPricing(state, String(id));
 	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking?.selectionMap || {};

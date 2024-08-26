@@ -1,5 +1,6 @@
 import type { RootStateOrAny } from 'react-redux';
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
+import { customUserFieldType } from 'Models/customField';
 import cookies from 'nookies';
 import type { Dispatch } from 'redux';
 
@@ -92,6 +93,7 @@ export const fetchPricingForRange =
 		);
 		const langParam = getApiLanguageParameter(lang);
 		const variants = getProductVariants({ productId, state: getState() });
+
 		const currenciesMap = getCurrenciesMap(getState());
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
@@ -199,4 +201,42 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 			},
 		});
 	}
+};
+
+export type TUserFieldsAPIResponse = Record<
+	string,
+	Record<
+		string,
+		Record<
+			string,
+			{
+				defaultUserFields: customUserFieldType[];
+				vendorLevelUserFields: customUserFieldType[];
+			}
+		>
+	>
+>;
+
+// TODO: move this function to somewhere more appropriate since this is not a thunk or (directly) related to pricing
+export const fetchBulkUserFields = async (
+	productIds: (number | string)[],
+	state: RootStateOrAny,
+) => {
+	const hostName = getApiCDNBaseUrl({
+		state,
+	});
+
+	const language = getCurrentLanguageCode(state) || 'en';
+
+	const languageParam = getApiLanguageParameter(language);
+
+	const url = `${hostName}/api/v1/user-field/?tourGroupIds[]=${productIds.join(
+		',',
+	)}&${languageParam}`;
+
+	const response = await fetch(url);
+
+	const userFieldsResponse: TUserFieldsAPIResponse = await response.json();
+
+	return userFieldsResponse;
 };

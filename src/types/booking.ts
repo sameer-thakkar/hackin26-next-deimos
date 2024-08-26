@@ -1,0 +1,123 @@
+export type BookingDetailsPayload = {
+	comment: string;
+	inventoryDate: string;
+	inventoryTime: string;
+	tourGroupId: string;
+	tourId: string;
+	peopleProfile: any;
+	pricePayable: number;
+	seatInfos: any;
+	clientLanguage?: string | null;
+	billableValue: any;
+	itineraryComment?: string | null;
+	clientTimezone: string;
+	reserveSessionId?: string;
+	airportTransferQuoteId?: string;
+};
+
+export type Booking = {
+	bookingId: null;
+	bookingResponse: BookingResponse;
+	breakup: null;
+	comboSelections: any;
+	fetchingBreakup: null;
+	groupSize: number;
+	id: number;
+	instantCheckout: boolean;
+	isBookButtonLocked: boolean;
+	itineraryComment: null;
+	itineraryDetails: null;
+	language: null;
+	paymentError: null;
+	paymentCard: null;
+	promoObject: {
+		isApplied: boolean;
+		shallApplyPromoCode: boolean;
+		appliedPromoCode?: string;
+		promoCode?: string;
+	};
+	seatMapInfo: null;
+	selectedDate: string;
+	selectedTime: string;
+	selectedTourId: number;
+	selectedVariantId: number;
+	selectionMap: SelectionMap;
+	stage: null;
+	userFields: Array<UserField[]>;
+	fingerprintVisitorDetails: null;
+	comboUpsell: ComboUpsell;
+	airportTransfers?: {
+		quoteId: string;
+	};
+};
+
+export type BookingResponse = {
+	bookedStatus: null;
+	duration: number;
+	freeTourInfo: FreeTourInfo;
+	id: number;
+	inventoryDiscount: number;
+	inventoryLocalDate: string;
+	inventoryLocalTime: string;
+	paymentTransactionId: null;
+	priceCouponDiscount: number;
+	pricePayable: number;
+	pricePayableClientCurrencyAmount: number;
+	pricePayableClientCurrencyCode: string;
+	pricePayableClientCurrencySymbol: string;
+	pricePayableCurrencyCode: string;
+	pricePayableUsd: number;
+	seatmapInfo: any[];
+	secureId: string;
+	securePaymentVerificationInfo: SecurePaymentVerificationInfo;
+	status: string;
+	totalCashback: number;
+	totalExtraCharges: number;
+	transactionAmount: number;
+	uiOrderId: null;
+};
+
+export type FreeTourInfo = {
+	id: null;
+	name: string;
+	biLink: string;
+	discount: null;
+	code: null;
+};
+
+export type SecurePaymentVerificationInfo = {
+	performRedirect: null;
+	redirectUrl: null;
+	redirectType: null;
+};
+
+export type ComboUpsell = {
+	data: null;
+	status: {
+		isFetching: null | boolean;
+	};
+};
+
+export type SelectionMap = {
+	[type: string]: number;
+};
+
+export type UserField = {
+	id: number;
+	required: boolean;
+	tourId: number;
+	vendorId: number;
+	value: string;
+	level: string;
+	name: string;
+	userFieldOptions: null;
+	dataType: string;
+	displayName: string;
+	description: string;
+	type: string;
+	fieldID: number;
+	edited: boolean;
+	customFieldType?: string;
+	unFormattedValue?: string | null;
+	countryDialCode?: string | null;
+};

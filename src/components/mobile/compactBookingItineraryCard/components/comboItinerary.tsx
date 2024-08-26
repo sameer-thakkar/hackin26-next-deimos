@@ -120,8 +120,14 @@ const TourDetails = ({
 	);
 };
 
-export const ComboItinerary = ({ tourName }: { tourName: string }) => {
-	const { pricing, booking } = useBookingCardCheckoutContext();
+export const ComboItinerary = ({
+	tourName,
+	id,
+}: {
+	tourName: string;
+	id: string;
+}) => {
+	const { pricing, booking } = useBookingCardCheckoutContext({ id });
 	const { tourIds } = pricing;
 
 	return (

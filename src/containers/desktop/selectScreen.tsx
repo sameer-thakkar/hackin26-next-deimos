@@ -10,7 +10,7 @@ import styled from 'styled-components';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import PaxSelectionSection from 'Containers/common/paxSelectionSection';
+import { PaxSelectionSection } from 'Containers/common/paxSelectionSection';
 import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
@@ -377,7 +377,7 @@ const SelectScreen = ({
 			isGuidedTourDetailsFetching,
 			guidedTourInventoryData,
 			hsid: getSandboxID(state),
-			breakup: getBreakup(state, id),
+			breakup: getBreakup(state),
 		};
 	});
 

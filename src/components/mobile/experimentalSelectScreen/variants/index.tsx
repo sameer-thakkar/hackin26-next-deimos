@@ -30,9 +30,11 @@ import {
 	VariantsWrapper,
 } from './styles';
 
-export const VariantSection: React.FC<
-	React.PropsWithChildren<unknown>
-> = () => {
+export const VariantSection = ({
+	isRouteToRecommendationsPage,
+}: {
+	isRouteToRecommendationsPage?: boolean;
+}) => {
 	const { tgid } = useVariantCard();
 	const { sortedVariantList } = useVariantOrdering({ tgid });
 	const variantsRef = useRef<HTMLDivElement>(null);
@@ -85,30 +87,32 @@ export const VariantSection: React.FC<
 	const isLoading = cardsLoading || isPriceFetchInProgress;
 
 	return (
-		<>
-			<VariantSectionWrapper id='variantSection' ref={variantsRef}>
-				<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
-				<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
-					<Conditional if={!isLoading}>
+		<VariantSectionWrapper id='variantSection' ref={variantsRef}>
+			<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
+			<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
+				<Conditional if={!isLoading}>
+					{sortedVariantList?.map((tour, index) => (
+						<ExperimentalVariantCard
+							key={`${tour.tourId}${tour.variantId}${index}`}
+							tour={tour}
+							cardIndex={index}
+							isCrossSell={false}
+							isRouteToRecommendationsPage={
+								isRouteToRecommendationsPage
+							}
+						/>
+					))}
+				</Conditional>
+				{(isLoading || !booking?.selectedDate) && (
+					<LoaderWrapper>
 						{sortedVariantList?.map((tour, index) => (
-							<ExperimentalVariantCard
+							<Loader
 								key={`${tour.tourId}${tour.variantId}${index}`}
-								tour={tour}
-								cardIndex={index}
 							/>
 						))}
-					</Conditional>
-					{(isLoading || !booking?.selectedDate) && (
-						<LoaderWrapper>
-							{sortedVariantList?.map((tour, index) => (
-								<Loader
-									key={`${tour.tourId}${tour.variantId}${index}`}
-								/>
-							))}
-						</LoaderWrapper>
-					)}
-				</VariantsWrapper>
-			</VariantSectionWrapper>
-		</>
+					</LoaderWrapper>
+				)}
+			</VariantsWrapper>
+		</VariantSectionWrapper>
 	);
 };

@@ -6,7 +6,11 @@ import { initializeZenchat, ZendeskApi } from '@headout/aqua';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { isConfirmationPageUrl, isHelpPageUrl } from 'Utils/urlUtils';
+import {
+	isCartRecommendationsPageUrl,
+	isConfirmationPageUrl,
+	isHelpPageUrl,
+} from 'Utils/urlUtils';
 
 interface IZendeskChat {
 	isBot?: boolean;
@@ -21,6 +25,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	const { pathname, query } = router;
 	const isHelpPage = isHelpPageUrl(pathname);
 	const isConfirmationPage = isConfirmationPageUrl(pathname);
+	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
 
 	const { zendeskChatDisableStatusFromStore } = useSelector(state => ({
 		zendeskChatDisableStatusFromStore:
@@ -32,6 +37,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 			isHelpPage ||
 			isConfirmationPage ||
 			zendeskChatDisableStatusFromStore ||
+			isCartRecommendationsPage ||
 			!isDesktop ||
 			!isZendeskChatEnabled,
 		[
@@ -39,6 +45,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 			isHelpPage,
 			isZendeskChatEnabled,
 			zendeskChatDisableStatusFromStore,
+			isCartRecommendationsPage,
 		],
 	);
 

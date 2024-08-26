@@ -1,5 +1,6 @@
 import type { customUserFieldType } from 'Models/customField';
 
+import { TUserFieldsAPIResponse } from 'Thunks/pricing';
 import { ActionTypes } from 'Actions/actions';
 
 export const pricingActions = {
@@ -7,6 +8,7 @@ export const pricingActions = {
 	RECEIVE_PRICING: 'RECEIVE_PRICING',
 	REQUEST_PRICING_FOR_RANGE: 'REQUEST_PRICING_FOR_RANGE',
 	RECEIVE_PRICING_FOR_RANGE: 'RECEIVE_PRICING_FOR_RANGE',
+	RECEIVE_BULK_PRICING_FOR_RANGE: 'RECEIVE_BULK_PRICING_FOR_RANGE',
 	FORMAT_PRICING: 'FORMAT_PRICING',
 };
 
@@ -44,6 +46,13 @@ export const receivePricingForRange = ({
 	},
 });
 
+export const receiveBulkPricing = ({ pricingData }: any) => ({
+	type: pricingActions.RECEIVE_BULK_PRICING_FOR_RANGE,
+	payload: {
+		pricingData,
+	},
+});
+
 export const recieveUserFields = ({
 	productId,
 	userFields,
@@ -55,5 +64,16 @@ export const recieveUserFields = ({
 	payload: {
 		productId,
 		userFields,
+	},
+});
+
+export const receiveBulkUserFields = ({
+	productIdUserFieldsMap,
+}: {
+	productIdUserFieldsMap: TUserFieldsAPIResponse;
+}) => ({
+	type: ActionTypes.RECIEVE_BULK_USER_FIELDS,
+	payload: {
+		productIdUserFieldsMap,
 	},
 });

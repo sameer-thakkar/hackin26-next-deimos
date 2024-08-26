@@ -1,5 +1,8 @@
+import CitySitemapNonDiscoverableSection from 'Containers/common/citySitemap/citySitemapNonDiscoverableSection';
+
 import {
 	getBooking,
+	getBookingTgids,
 	getBreakup,
 	getCheckoutMetadataById,
 	getCitiesMap,
@@ -227,8 +230,10 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	setPaymentError({ id, error }: any) {
 		dispatch(setPaymentError({ id, error }));
 	},
-	onFetchBreakup({ id, booking, pricing }: any) {
-		dispatch(fetchBreakup({ id, booking, pricing }));
+	onFetchBreakup({ id, booking, pricing, fetchBreakupForAllBookings }: any) {
+		dispatch(
+			fetchBreakup({ id, booking, pricing, fetchBreakupForAllBookings }),
+		);
 	},
 	onValidateBookingLivePriceBreakup({ booking, pricing, product }: any) {
 		return dispatch(
@@ -336,8 +341,10 @@ export type mappedStateTypes = {
 	checkoutMetadata?: any;
 	hsid?: any;
 	breakup?: any;
+	isFetchingBreakup?: boolean;
 	supportedPaymentMethods?: any;
 	paymentGatewayCredentials?: any;
+	numberOfBookingTGIDs?: number;
 };
 
 export const mapStateToProps = (
@@ -361,7 +368,7 @@ export const mapStateToProps = (
 	const product = getProduct(state, id);
 	const citiesMap = getCitiesMap(state);
 	const pricing = getPricing(state, id);
-	const breakup = getBreakup(state, id);
+	const breakup = getBreakup(state);
 	const seatMap = state?.seatMap?.[Number(id)]
 		? state?.seatMap?.[Number(id)]
 		: null;
@@ -395,6 +402,8 @@ export const mapStateToProps = (
 	);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+	const isFetchingBreakup = state.breakupStore.fetchingBreakup;
+	const numberOfBookingTGIDs = (getBookingTgids(state) ?? []).length;
 
 	return {
 		id,
@@ -430,5 +439,7 @@ export const mapStateToProps = (
 		checkoutMetadata,
 		hsid,
 		breakup,
+		isFetchingBreakup,
+		numberOfBookingTGIDs,
 	};
 };

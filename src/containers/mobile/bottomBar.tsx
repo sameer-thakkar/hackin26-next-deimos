@@ -119,6 +119,7 @@ const BottomBarElements = ({
 	isRevampExp = false,
 	isPaxStage = false,
 	onNextClickHandler = () => {},
+	onTrackNextClicked = () => {},
 	subtitleTextOverride = null,
 	containerClassName = '',
 	defaultName,
@@ -135,8 +136,6 @@ const BottomBarElements = ({
 	const dispatch = useDispatch();
 
 	const onClick = async () => {
-		let updatedNextRoute = nextRoute;
-		let updatedNextUrl = nextUrl;
 		const { liveInventoryCheck } = product;
 		const { selectedDate, selectedTime, selectionMap, selectedVariantId } =
 			booking;
@@ -146,6 +145,10 @@ const BottomBarElements = ({
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
+
+		if (isPaxStage && onTrackNextClicked) {
+			onTrackNextClicked();
+		}
 
 		if (isPaxStage && liveInventoryCheck) {
 			const inventoryLocalTime = getValidatedTourTime({
@@ -244,8 +247,8 @@ const BottomBarElements = ({
 
 		if (error) {
 			notify.show(error, 'error', 3000);
-		} else if (updatedNextUrl) {
-			Router.push(updatedNextRoute, updatedNextUrl);
+		} else if (nextUrl) {
+			Router.push(nextRoute, nextUrl);
 		} else {
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message

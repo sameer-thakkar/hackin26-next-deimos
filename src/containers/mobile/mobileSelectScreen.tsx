@@ -8,22 +8,30 @@ import { VariantSection } from 'Components/mobile/experimentalSelectScreen/varia
 
 import { VariantCardProvider } from 'Contexts/variantContext';
 
-const MobileSelectScreen: FC = () => {
+type TProps = {
+	isRouteToRecommendationsPage?: boolean;
+};
+
+const MobileSelectScreen = ({ isRouteToRecommendationsPage }: TProps) => {
 	return (
 		<MobileSelectScreenContainer>
 			<SelectPageHeader />
 			<DateStrip />
-			<VariantSection />
+			<VariantSection
+				isRouteToRecommendationsPage={isRouteToRecommendationsPage}
+			/>
 			<InfoSection />
 		</MobileSelectScreenContainer>
 	);
 };
 
-export const MobileSelectScreenWrapper: FC<
-	React.PropsWithChildren<unknown>
-> = () => (
-	<VariantCardProvider>
-		<MobileSelectScreen />
+export const MobileSelectScreenWrapper = ({
+	isRouteToRecommendationsPage,
+}: TProps) => (
+	<VariantCardProvider isCrossSell={false}>
+		<MobileSelectScreen
+			isRouteToRecommendationsPage={isRouteToRecommendationsPage}
+		/>
 	</VariantCardProvider>
 );
 

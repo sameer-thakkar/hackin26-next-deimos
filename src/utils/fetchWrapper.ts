@@ -12,6 +12,8 @@ const FETCH_PARAMS = {
 	referrerPolicy: 'no-referrer-when-downgrade',
 };
 
+const HSID_HEADER = 'X-H-SID';
+
 const TRAILING_SLASH_SOURCES = [
 	'api.headout.com',
 	'api.test-headout.com',
@@ -31,8 +33,20 @@ const addTrailingSlash = (url?: string) => {
 	return url;
 };
 
-const fetchWrapper = (source?: string, options = {}) => {
+const fetchWrapper = (
+	source?: string,
+	{ hsid, ...options }: Record<string, any> = {},
+) => {
 	const sourceWithTrailingSlash = addTrailingSlash(source);
+
+	const reqHeaders = {
+		...(typeof options?.headers === 'object' ? options.headers : {}),
+		...(hsid && {
+			[HSID_HEADER]: hsid,
+		}),
+	};
+
+	if (Object.keys(reqHeaders).length) options.headers = reqHeaders;
 
 	return fetch(
 		// @ts-expect-error TS(2769): No overload matches this call.

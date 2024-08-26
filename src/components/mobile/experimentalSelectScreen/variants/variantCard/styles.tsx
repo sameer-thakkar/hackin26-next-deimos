@@ -12,7 +12,9 @@ export const SelectionList = styled.div<{ $isSelected?: boolean }>`
 	margin-top: 1rem;
 `;
 
-export const AvailabilityContainer = styled.div`
+export const AvailabilityContainer = styled.div<{
+	$disableUnderline?: boolean;
+}>`
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -23,7 +25,10 @@ export const AvailabilityContainer = styled.div`
 	font-weight: 500;
 	line-height: 1rem;
 	height: 1rem;
+
 	span {
+		text-decoration: ${props =>
+			props.$disableUnderline ? 'none' : 'underline'};
 		margin-top: -0.0625rem;
 	}
 
@@ -174,9 +179,11 @@ export const PricingAndCTASection = styled.div`
 export const PriceSection = styled.div<{
 	$isUnavailable?: boolean;
 	$disablePriceMargin?: boolean;
+	$marginTop?: string | number | null;
 }>`
 	display: flex;
 	flex-direction: column;
+	${({ $marginTop }) => $marginTop && `margin-top: ${$marginTop}rem`};
 
 	.from-text {
 		font-family: ${fonts.HALYARD.TEXT};
@@ -244,6 +251,7 @@ export const VariantCardWrapper = styled.div<{
 	$isSelected?: boolean;
 	$isAvailable?: boolean;
 	$isClicked?: boolean;
+	$shouldScaleDown?: boolean;
 }>`
 	border-width: 1px 1px 3px 1px;
 	border-style: solid;

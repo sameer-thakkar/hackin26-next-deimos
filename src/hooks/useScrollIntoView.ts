@@ -19,7 +19,7 @@ export const useScrollIntoView = (
 		observer.observe(elRef.current);
 
 		return () => observer.disconnect();
-	}, []);
+	}, [callback]);
 
 	return elRef;
 };

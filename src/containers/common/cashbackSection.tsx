@@ -97,6 +97,7 @@ type CashbackSectionProps = {
 	cookies?: any;
 	showCashbackInfo?: boolean;
 	openLoginModal: (...args: any[]) => any;
+	breakup?: any;
 };
 
 const CashbackSection = ({
@@ -106,12 +107,12 @@ const CashbackSection = ({
 	cookies,
 	showCashbackInfo,
 	openLoginModal,
+	breakup,
 }: CashbackSectionProps) => {
 	const { bookingResponse } = booking;
 	const { currency } = product;
 	const { pricePayableClientCurrencySymbol, totalCashback, bookedStatus } =
 		bookingResponse;
-	const breakup = getBreakupObject(booking);
 	const { localSymbol } = currency;
 	const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
 	const cashbackAmount = totalCashback || getCashbackAmount(breakup);
@@ -160,6 +161,7 @@ const CashbackSection = ({
 
 const mapStateToProps = (state: any) => ({
 	showCashbackInfo: getDomainConfig(state)?.['showCashbackInfo'],
+	breakup: getBreakupObject(state),
 });
 
 const mapDispatchToProps = {

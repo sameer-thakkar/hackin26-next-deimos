@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
 import noop from 'lodash/noop';
 
@@ -21,6 +21,8 @@ import {
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
+
+import { removeAllRecommendationBookingStore } from 'Actions/booking';
 
 import {
 	ANALYTICS_FLOW_TYPE,
@@ -51,6 +53,7 @@ const ContentBookButtonElements = ({
 	setLoaderView,
 	inventoryData,
 }: ContentBookButtonElementsProps) => {
+	const dispatch = useDispatch();
 	const [isLoading, setLoading] = useState(false);
 
 	const isProductAvailable = () => {
@@ -78,6 +81,7 @@ const ContentBookButtonElements = ({
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
 		const productAvailable = isProductAvailable();
+		dispatch(removeAllRecommendationBookingStore(product?.id));
 		switch (true) {
 			case !!handleNextStepModalClick:
 				handleNextStepModalClick?.();

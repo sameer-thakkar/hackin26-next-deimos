@@ -1,7 +1,10 @@
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
+	getCartCheckoutDiscount,
 	getCashbackAmount,
 	getConversionString,
 	getCurrency,
@@ -15,10 +18,17 @@ import {
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 
-import { useBookingContext } from './BookingStateContext';
-
-export const useBreakupContext = () => {
-	const { booking, breakup, pricing } = useBookingContext();
+export const useBreakupContext = ({
+	id,
+	showTourIdBasedBreakup,
+}: {
+	id: string;
+	showTourIdBasedBreakup?: boolean;
+}) => {
+	const { booking, breakup, pricing } = useBookingState({ id });
+	const selectedTourId = showTourIdBasedBreakup
+		? booking.selectedTourId
+		: null;
 	const currency = getCurrency(breakup);
 	const pricePayable = getPricePayable(breakup);
 	const priceAsString = formatPrice(pricePayable, currency);
@@ -26,16 +36,22 @@ export const useBreakupContext = () => {
 	const billablePrice = getBillablePrice(breakup);
 	const billablePriceAsString = formatPrice(billablePrice, billableCurrency);
 	const conversionString = getConversionString(breakup);
-	const promoCodeDiscount = getDiscount(breakup);
-	const inventoryDiscount = getInventoryDiscount(breakup);
+	const promoCodeDiscount = getDiscount(breakup, selectedTourId);
+	const cartDiscount = getCartCheckoutDiscount(breakup, selectedTourId);
+	const inventoryDiscount =
+		getInventoryDiscount(breakup, selectedTourId) || 0;
 	const priceSaved = getPriceSaved(breakup);
 	const discountAsString = formatPrice(promoCodeDiscount, currency);
 	const priceSavedAsString = formatPrice(priceSaved, currency);
 	const inventoryDiscountAsString = formatPrice(inventoryDiscount, currency);
+	const cartDiscountAsString = formatPrice(cartDiscount, currency);
 	const { localSymbol } = billableCurrency ?? {};
 	const cashbackAmount = getCashbackAmount(breakup);
 	const cashbackAsString = formatPrice(cashbackAmount, currency);
-	const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
+	const walletCreditsUsed = getWalletCreditsUsedForBooking(
+		breakup,
+		selectedTourId,
+	);
 	const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
 	const peopleDisplayDesc = getPeopleDisplayDescription(booking, pricing);
 	const originalPrice = getOriginalPrice(breakup);
@@ -44,7 +60,10 @@ export const useBreakupContext = () => {
 		cashbackAmount - pricePayable,
 		currency,
 	);
-	const membershipDiscount = getHeadoutMembershipDiscount(breakup);
+	const membershipDiscount = getHeadoutMembershipDiscount(
+		breakup,
+		selectedTourId,
+	);
 	const membershipDiscountAsString = formatPrice(
 		membershipDiscount,
 		currency,
@@ -73,5 +92,7 @@ export const useBreakupContext = () => {
 		creditAndPurchaseDiscount,
 		membershipDiscount,
 		membershipDiscountAsString,
+		cartDiscount,
+		cartDiscountAsString
 	};
 };

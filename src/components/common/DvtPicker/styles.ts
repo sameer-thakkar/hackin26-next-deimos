@@ -243,7 +243,7 @@ export const DropdownWrapper = styled.div<{ $open: boolean; $error: boolean }>`
 	}
 `;
 
-export const Header = styled.div`
+export const Header = styled.div<{ $borderRadius?: string }>`
 	position: relative;
 	height: 63px;
 	min-width: 100%;
@@ -292,6 +292,15 @@ export const Header = styled.div`
 		transition: ease-in-out 150ms;
 		left: 31px;
 	}
+
+	${({ $borderRadius }) =>
+		$borderRadius &&
+		`
+			border-radius: ${$borderRadius};
+			.more-dates {
+				border-radius: ${$borderRadius};
+			}
+		`}
 `;
 
 export const HeaderDateItem = styled.div<{

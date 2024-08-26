@@ -191,7 +191,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id } = ownProps.router.query;
 	const product = getProduct(state, id);
-	const breakup = getBreakup(state, id);
+	const breakup = getBreakup(state);
 	const pricing = getPricing(state, id);
 	const currency = product?.currency;
 	return {

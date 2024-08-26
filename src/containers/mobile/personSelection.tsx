@@ -25,6 +25,7 @@ import {
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
+import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
@@ -36,7 +37,6 @@ import {
 } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
-	getBooking,
 	getBreakup,
 	getHost,
 	getPricing,
@@ -44,8 +44,6 @@ import {
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
-import { setBookingPeople } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
@@ -420,7 +418,7 @@ export const RemainingPaxCount = styled.div`
 	}
 `;
 
-type PersonSelectionElementsProps = {
+interface IPersonSelectionElementsProp {
 	id?: string;
 	product?: any;
 	pricing?: any;
@@ -440,16 +438,26 @@ type PersonSelectionElementsProps = {
 	isLivePricingEnabled?: boolean;
 	paxAvailability: PaxAvailability[];
 	tour: Record<string, any>;
-};
+	isCrossSell?: boolean;
+	hideDiscountEntities?: boolean;
+	paxValidation?: any;
+	trackOnPeopleChange?: (count?: any, type?: any) => void;
+}
 
-class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
+class PersonSelectionElements extends React.Component<IPersonSelectionElementsProp> {
 	onPickerChange = (
 		type: any,
 		value: any,
 		triggeredBy?: keyof typeof TRIGGERED_BY,
 	) => {
-		const { id, onPeopleChange, selectionMap, pricing, groupSize } =
-			this.props;
+		const {
+			id,
+			onPeopleChange,
+			selectionMap,
+			pricing,
+			groupSize,
+			trackOnPeopleChange,
+		} = this.props;
 		const updatedSelectionMap = {
 			...selectionMap,
 			[type.toUpperCase()]: value,
@@ -465,6 +473,9 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			pricing,
 			people: { selectionMap: updatedSelectionMap, groupSize },
 		});
+
+		const paxCount = updatedSelectionMap?.[type] ?? null;
+		trackOnPeopleChange?.(paxCount, type);
 	};
 
 	calcTotal = () => {
@@ -477,7 +488,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 
 	sendAnalyticsEvent = ({ selectionMap, personType, triggeredBy }: any) => {
 		const { id, booking, pricing, product } = this.props;
-		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const { selectedDate, selectedTime, selectedTourId } = booking ?? {};
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const tourFlowType = isMultiVariant
 			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
@@ -527,23 +538,23 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			currency,
 			selectionMap,
 			id,
-			// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
 			paxValidation,
 			paxAvailability,
 			tour,
 			breakupByPaxType,
 			isLivePricingEnabled,
+			hideDiscountEntities = false,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
-		const bookingId = parseInt(id, 0);
+		const bookingId = parseInt(id ?? 0, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 		const {
 			type,
 			retailPrice: inventoryRetailPrice,
 			listingPrice: inventoryListingPrice,
 		} = profile;
-		const breakupPaxObject = breakupByPaxType[type];
+		const breakupPaxObject = breakupByPaxType?.[type];
 		const {
 			retailPrice: breakupRetailPrice,
 			listingPrice: breakupListingPrice,
@@ -625,7 +636,12 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 							{isOverlay ? strings.EACH : ''}
 						</Text>
 					</div>
-					<Conditional if={showListingPrice < showRetailPrice}>
+					<Conditional
+						if={
+							showListingPrice < showRetailPrice &&
+							!hideDiscountEntities
+						}
+					>
 						<div className='retail-price'>
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
@@ -669,34 +685,34 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			host,
 			booking,
+			isCrossSell,
 		} = this.props;
 		return (
 			<TourPersonSelectionWrapper className='mobile-person-selection'>
 				<CorePersonSelection>
 					{finalProfilePersons.map(this.renderProfile)}
 				</CorePersonSelection>
-				{breakup && (
-					<>
-						<div css={{ width: '100%' }}>
-							<BookingPriceBreakup
-								breakup={breakup}
-								pricing={pricing}
-								isStickyVariant={true}
-								host={host}
-								isCombo={isCombo}
-								booking={booking}
-								showInventoryDiscount={false}
-							/>
-						</div>
-					</>
-				)}
+				<Conditional if={Boolean(breakup) && !isCrossSell}>
+					<div css={{ width: '100%' }}>
+						<BookingPriceBreakup
+							breakup={breakup}
+							pricing={pricing}
+							isStickyVariant={true}
+							host={host}
+							isCombo={isCombo}
+							booking={booking}
+							showInventoryDiscount={false}
+						/>
+					</div>
+				</Conditional>
 			</TourPersonSelectionWrapper>
 		);
 	}
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const id = ownProps?.id ?? ownProps.router.query?.id;
+	const { isCrossSell } = ownProps ?? {};
 	const location = getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,
@@ -704,15 +720,15 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	);
 	const currentCityCode = state?.city?.currentCityCode;
 	const product = getProduct(state, String(id));
-	const booking = getBooking(state, String(id));
+	const booking = getBooking(state, String(id), Boolean(isCrossSell));
 	const pricing = getPricing(state, String(id));
-	const breakup = getBreakup(state, String(id));
+	const breakup = getBreakup(state);
 	const inventory = getSelectedInventory(pricing, booking);
-	const selectionMap = booking?.selectionMap || {};
-	const groupSize = booking?.groupSize || 0;
+	const selectionMap = booking?.selectionMap ?? {};
+	const groupSize = booking?.groupSize ?? 0;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfilePersons = priceProfile?.persons;
-	const { paxValidation, paxAvailability, tourId } = inventory || {};
+	const { paxValidation, paxAvailability, tourId } = inventory ?? {};
 	const tour = getTour(pricing, tourId);
 	const { livePricingSupported } = product;
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -749,10 +765,18 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onPeopleChange({ id, pricing, people }) {
-		dispatch(setBookingPeople({ id, pricing, people }));
+const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+	onPeopleChange({
+		id,
+		pricing,
+		people,
+	}: {
+		id: string;
+		pricing: any;
+		people: any;
+	}) {
+		const { isCrossSell } = ownProps ?? {};
+		dispatch(setBookingPeople({ id, pricing, people }, isCrossSell));
 	},
 });
 

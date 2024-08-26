@@ -109,6 +109,8 @@ export const BOOKING_FLOW_STAGE = {
 	SEATMAP_CHECKOUT: 'seatmap-checkout',
 	/* POST-CHECKOUT */
 	CONFIRMATION: 'confirmation',
+	/* SEPARATED-ROUTES */
+	RECOMMENDATIONS: 'recommendations',
 };
 
 export const POST_CHECKOUT_STAGES = [BOOKING_FLOW_STAGE.CONFIRMATION];
@@ -186,6 +188,7 @@ export const PAGE_TYPE = {
 	MANAGE_BOOKING: 'Manage Booking',
 	COMBO_UPSELL: 'Combo Upsell',
 	APP_PUSH_PAGE: 'App Download Nudge Page',
+	RECOMMENDATIONS: 'Recommendations Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -200,7 +203,7 @@ export const CATEGORY_TYPE = {
 export const PROFILE_TYPE = {
 	PER_PERSON: 'PER_PERSON',
 	PER_GROUP: 'PER_GROUP',
-};
+} as const;
 
 export const NODE_ENV = {
 	DEV: 'development',
@@ -2758,6 +2761,8 @@ export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];
 export const SKIP_FLEXI_DESCRIPTOR_LIST = [
 	2895, 4851, 7312, 25078, 26765, 26612, 28318,
 ];
+
+export const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
 
 export const LANDMARK_MAP_MARKER_URL =
 	'https://cdn-imgix-open.headout.com/itinerary/map/pass-by-landmark.svg';

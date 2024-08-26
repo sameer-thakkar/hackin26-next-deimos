@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import LH4 from 'Components/common/localizedTags/localizedHeading4';
@@ -14,6 +15,7 @@ import {
 	getPricePayableBreakup,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
+import { getBreakup } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -55,7 +57,7 @@ const UpsellBottomBar: React.FC<React.PropsWithChildren<IUpsellBottomBar>> = ({
 		if (!isSelectionComplete) return;
 	}, [isSelectionComplete]);
 
-	const breakup = getBreakupObject(booking);
+	const breakup = useSelector(getBreakup);
 	const currency = getCurrency(breakup);
 	const pricePayable = getPricePayable(breakup);
 	const priceAsString = formatPrice(pricePayable, currency);

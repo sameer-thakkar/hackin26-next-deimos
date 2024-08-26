@@ -1,17 +1,27 @@
+import { MouseEventHandler } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
+import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
+import { TourNameWithCover } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/components/tourNameWithCover';
 
+import { BinIcon } from 'Assets/svg/binIcon';
 import { Chevron } from 'Assets/svg/checkout/chevron';
+
+import { getImgixUrl } from 'Utils/imageUtils';
+import { getBookingTgids, getProduct } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { AirportTransferItinerary } from './airportTransferItinerary';
@@ -20,7 +30,7 @@ import { DiscountBlockWithShimmer } from './discountBlock';
 import { ItinerarySelectionDetails } from './itinerarySelectionDetails';
 import { Heading } from './style';
 
-const ClickableArea = styled.div`
+export const ClickableArea = styled.div`
 	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
 	border: none;
 	position: relative;
@@ -31,7 +41,7 @@ const ClickableArea = styled.div`
 	}
 `;
 
-const Layout = styled.div`
+export const Layout = styled.div`
 	background-color: ${colors.WHITE};
 	border: 1px solid rgba(255, 255, 255, 0.2);
 	width: 100%;
@@ -43,18 +53,91 @@ const Layout = styled.div`
 	z-index: 2;
 `;
 
-const Section = styled.section`
+export const Section = styled.section`
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	padding-bottom: 0.5rem;
-	border-bottom: 1px dashed ${colors.GREY_DS.G6};
 `;
 
-const PricePayable = styled.div`
+const MultipleTGIDItinerarySection = styled.section`
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-bottom: 0.75rem;
+
+	.experience-count {
+		font-family: ${fonts.HALYARD.DISPLAY};
+		font-size: 11px;
+		font-weight: 400;
+		line-height: 20px;
+		letter-spacing: 0.6px;
+		text-transform: uppercase;
+		color: ${colors.GREY_DS.G3};
+	}
+
+	.product-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		div {
+			display: inline-grid;
+			grid-template-columns: 29px auto;
+			gap: 0.375rem;
+			align-items: center;
+
+			img {
+				width: 29px;
+				height: 21px;
+				border-radius: 4px;
+			}
+
+			.product-name {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+				color: ${COLORS.GRAY.G2};
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				line-height: 20px;
+			}
+		}
+	}
+
+	.extra-count {
+		font-family: ${fonts.HALYARD.TEXT};
+		font-size: 14px;
+		font-weight: 300;
+		line-height: 16px;
+		text-decoration: underline;
+	}
+`;
+
+export const HeadingContainer = styled.div`
+	display: flex;
+
+	.delete-icon {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		min-width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.25rem;
+		margin-left: 0.75rem;
+		background-color: ${COLORS.GRAY.G8};
+
+		&:active,
+		&:hover {
+			background-color: ${COLORS.GRAY.G7};
+		}
+	}
+`;
+
+export const PricePayable = styled.div`
 	display: flex;
 	justify-content: space-between;
 	padding-top: 0.5rem;
+	border-top: 1px dashed ${colors.GREY_DS.G6};
 `;
 
 const PayableAs = styled.div`
@@ -63,47 +146,165 @@ const PayableAs = styled.div`
 	color: ${colors.GREY_DS.G2};
 `;
 
-const Itinerary = ({
-	tourName,
-	seatNumbers,
-	product,
-}: {
+interface IItinerary {
+	id: string;
 	tourName: string;
 	seatNumbers?: string[];
 	product: any;
-}) => {
+	imageUrl?: string;
+	showDeleteIcon?: boolean;
+	allowTitleOverflowTillLine?: number;
+	onDeleteClick?: () => void;
+}
+
+const Itinerary = (props: IItinerary) => {
+	const {
+		tourName,
+		seatNumbers,
+		product,
+		imageUrl,
+		showDeleteIcon,
+		onDeleteClick,
+		allowTitleOverflowTillLine,
+		id,
+	} = props;
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
+	const onDeleteClickHandler: MouseEventHandler<HTMLButtonElement> = e => {
+		e.stopPropagation();
+		onDeleteClick?.();
+	};
+
 	return (
 		<Section>
-			<Heading data-qa-marker='it-product-name'>{tourName}</Heading>
+			<HeadingContainer>
+				<RenderOneOf positionalConditions={[imageUrl, !imageUrl]}>
+					<TourNameWithCover
+						tourName={tourName}
+						imageUrl={imageUrl ?? ''}
+						allowTitleOverflowTillLine={allowTitleOverflowTillLine}
+					/>
+					<Heading data-qa-marker='it-product-name'>
+						{tourName}
+					</Heading>
+				</RenderOneOf>
+				<Conditional if={showDeleteIcon}>
+					<button
+						className='delete-icon'
+						onClick={onDeleteClickHandler}
+					>
+						<BinIcon />
+					</button>
+				</Conditional>
+			</HeadingContainer>
 			<RenderOneOf positionalConditions={[isAirportTransfersFlow, true]}>
 				<AirportTransferItinerary />
-				<ItinerarySelectionDetails seatNumbers={seatNumbers} />
+				<ItinerarySelectionDetails seatNumbers={seatNumbers} id={id} />
 			</RenderOneOf>
 		</Section>
 	);
 };
 
-export const ItineraryDetails = ({
-	tourName,
-	seatNumbers,
-	isCombo,
-	priceAsString,
-	openDetailsSwipeSheet,
-	isSwipeSheetOpen,
-}: {
+interface IMultipleTGIDItinerary {
+	bookingTgids: string[];
+}
+
+const MultipleTGIDItinerary = (props: IMultipleTGIDItinerary) => {
+	const { bookingTgids } = props;
+	const products = useSelector(state =>
+		bookingTgids.map(tgid => getProduct(state, tgid)),
+	);
+
+	return (
+		<MultipleTGIDItinerarySection>
+			<div className='experience-count'>
+				{strings.formatString(
+					strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
+					bookingTgids.length,
+				)}
+			</div>
+			<div className='product-list'>
+				{products?.slice(0, 3)?.map((product, idx) => {
+					const imageUrl =
+						product &&
+						product?.imageUploads &&
+						product?.imageUploads?.[0]
+							? product?.imageUploads?.[0]?.url
+							: null;
+					const imageImgixUrl =
+						getImgixUrl({
+							url: imageUrl,
+							height: 105,
+							quality: 125,
+						}) ?? '';
+
+					return (
+						<div key={`${product.name}-${idx}`}>
+							<Image
+								src={imageImgixUrl}
+								fit='cover'
+								alt='Tour cover Image'
+							/>
+							<span className='product-name'>{product.name}</span>
+						</div>
+					);
+				})}
+			</div>
+			<Conditional if={bookingTgids?.length > 3}>
+				<div className='extra-count'>
+					{strings.formatString(
+						strings.PLUS_MORE,
+						bookingTgids.length - 3,
+					)}
+				</div>
+			</Conditional>
+		</MultipleTGIDItinerarySection>
+	);
+};
+
+interface IItineraryDetails {
+	id: string;
 	tourName: string;
+	imageUrl?: string;
 	seatNumbers?: string[];
 	isCombo: boolean;
-	priceAsString: string;
+	priceAsString: string | null;
 	isSwipeSheetOpen: boolean;
+	showDeleteIcon?: boolean;
+	showClubbedItinerary?: boolean;
+	allowTitleOverflowTillLine?: number;
 	openDetailsSwipeSheet: (position: string) => void;
-}) => {
+	onDeleteClick?: () => void;
+	showDiscountStrip?: boolean;
+	showPriceLabel?: boolean;
+}
+
+export const ItineraryDetails = (props: IItineraryDetails) => {
+	const {
+		id,
+		tourName,
+		seatNumbers,
+		isCombo,
+		priceAsString,
+		openDetailsSwipeSheet,
+		isSwipeSheetOpen,
+		imageUrl,
+		showDeleteIcon,
+		onDeleteClick,
+		allowTitleOverflowTillLine,
+		showClubbedItinerary,
+		showDiscountStrip = true,
+		showPriceLabel = false,
+	} = props;
+
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
 		seatNumbers,
+		id,
 	});
+	const { bookingTgids } = useSelector(state => ({
+		bookingTgids: getBookingTgids(state),
+	}));
 
 	return (
 		<ClickableArea
@@ -112,34 +313,49 @@ export const ItineraryDetails = ({
 			role='button'
 		>
 			<Layout>
-				<RenderOneOf positionalConditions={[isCombo, true]}>
-					<ComboItinerary tourName={tourName} />
+				<RenderOneOf
+					positionalConditions={[
+						isCombo,
+						showClubbedItinerary && bookingTgids.length > 1,
+						true,
+					]}
+				>
+					<ComboItinerary tourName={tourName} id={id} />
+					<MultipleTGIDItinerary bookingTgids={bookingTgids} />
 					<Itinerary
+						id={id}
+						showDeleteIcon={showDeleteIcon}
+						allowTitleOverflowTillLine={allowTitleOverflowTillLine}
 						tourName={tourName}
 						seatNumbers={seatNumbers}
 						product={product}
+						imageUrl={imageUrl}
+						onDeleteClick={onDeleteClick}
 					/>
 				</RenderOneOf>
 				<PricePayable>
-					<PayableAs>{strings.CP_TOTAL_PAYABLE}</PayableAs>
+					<PayableAs>
+						{showPriceLabel
+							? strings.VOUCHER.PRICE
+							: strings.CP_TOTAL_PAYABLE}
+					</PayableAs>
 					<PayableAs>
 						<div data-qa-marker='it-total-payable-price'>
 							{priceAsString}
 						</div>
 						<Chevron
+							className='price-chevron'
 							style={{
-								transform: `${
-									isSwipeSheetOpen
-										? 'rotate(180deg)'
-										: 'revert'
-								}`,
+								transform: isSwipeSheetOpen
+									? 'rotate(180deg)'
+									: 'revert',
 								transition: 'all 300ms ease-in-out',
 							}}
 						/>
 					</PayableAs>
 				</PricePayable>
 			</Layout>
-			<Conditional if={!!priceSavedAsString}>
+			<Conditional if={!!priceSavedAsString && showDiscountStrip}>
 				<DiscountBlockWithShimmer
 					priceSavedAsString={priceSavedAsString}
 				/>

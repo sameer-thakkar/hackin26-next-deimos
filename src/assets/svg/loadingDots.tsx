@@ -1,22 +1,22 @@
 import * as React from 'react';
+import styled, { keyframes } from 'styled-components';
 
-const LoadingDots = (props: React.SVGProps<SVGSVGElement>) => (
+export const LoadingDotsWithSVGAnimation = (
+	props: React.SVGProps<SVGSVGElement>,
+) => (
 	<svg
 		id='L5'
 		xmlns='http://www.w3.org/2000/svg'
 		xmlnsXlink='http://www.w3.org/1999/xlink'
-		x='0px'
-		y='0px'
 		viewBox='0 0 100 100'
-		xmlSpace='preserve'
 		{...props}
 	>
 		<circle
 			fill={props?.fill || '#fff'}
 			stroke={props?.stroke || '#fff'}
-			cx={6}
+			cx={20}
 			cy={50}
-			r={6}
+			r={8}
 		>
 			<animateTransform
 				attributeName='transform'
@@ -30,9 +30,9 @@ const LoadingDots = (props: React.SVGProps<SVGSVGElement>) => (
 		<circle
 			fill={props?.fill || '#fff'}
 			stroke={props?.stroke || '#fff'}
-			cx={30}
+			cx={50}
 			cy={50}
-			r={6}
+			r={8}
 		>
 			<animateTransform
 				attributeName='transform'
@@ -46,9 +46,9 @@ const LoadingDots = (props: React.SVGProps<SVGSVGElement>) => (
 		<circle
 			fill={props?.fill || '#fff'}
 			stroke={props?.stroke || '#fff'}
-			cx={54}
+			cx={80}
 			cy={50}
-			r={6}
+			r={8}
 		>
 			<animateTransform
 				attributeName='transform'
@@ -59,6 +59,56 @@ const LoadingDots = (props: React.SVGProps<SVGSVGElement>) => (
 				begin={0.4}
 			/>
 		</circle>
+	</svg>
+);
+
+const bounce = keyframes`
+  0%, 100% {
+    transform: translateY(6px) translateZ(0);
+  }
+  50% {
+    transform: translateY(-6px) translateZ(0);
+  }
+`;
+
+const Dot = styled.circle`
+	animation: ${bounce} 0.7s infinite;
+	will-change: transform;
+	shape-rendering: auto;
+`;
+
+const LoadingDots = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		id='L5'
+		xmlns='http://www.w3.org/2000/svg'
+		xmlnsXlink='http://www.w3.org/1999/xlink'
+		viewBox='0 0 100 100'
+		{...props}
+	>
+		<Dot
+			fill={props?.fill || '#fff'}
+			stroke={props?.stroke || '#fff'}
+			cx={20}
+			cy={50}
+			r={8}
+			style={{ animationDelay: '0.1s' }}
+		/>
+		<Dot
+			fill={props?.fill || '#fff'}
+			stroke={props?.stroke || '#fff'}
+			cx={50}
+			cy={50}
+			r={8}
+			style={{ animationDelay: '0.25s' }}
+		/>
+		<Dot
+			fill={props?.fill || '#fff'}
+			stroke={props?.stroke || '#fff'}
+			cx={80}
+			cy={50}
+			r={8}
+			style={{ animationDelay: '0.4s' }}
+		/>
 	</svg>
 );
 

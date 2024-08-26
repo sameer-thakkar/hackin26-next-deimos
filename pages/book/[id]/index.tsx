@@ -163,6 +163,7 @@ const BookingFlow = (props: any) => {
 		comboSubstep,
 		showRevampExperiment,
 		showLangFiltersExperiment,
+		showCartPage,
 		showCustomCheckoutCTA,
 	} = props;
 	const dispatch = useDispatch();
@@ -316,6 +317,7 @@ const BookingFlow = (props: any) => {
 					comboSubstep={comboSubstep}
 					showRevampExperiment={showRevampExperiment}
 					showLangFiltersExperiment={showLangFiltersExperiment}
+					showCartPage={showCartPage}
 					showCustomCheckoutCTA={showCustomCheckoutCTA}
 				/>
 			</BookingFlowData>
@@ -642,6 +644,16 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 	}
 
+	const showCartPage =
+		product?.crossSellEnabled && hsid && hsid !== HSID_DEFAULT_VALUE
+			? (query?.experimentOverride ??
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+						hsid,
+						true,
+					)) === VARIANTS.TREATMENT
+			: false;
+
 	if (showRevampExperiment) {
 		store.dispatch(
 			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
@@ -651,6 +663,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const experimentVariants = {
 		showRevampExperiment,
 		showLangFiltersExperiment: true,
+		showCartPage,
 		showCustomCheckoutCTA,
 	};
 
@@ -758,7 +771,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	);
 
 	if (!isOpenDated && (!defaultSelectedDate || !isDefaultDateValid)) {
-		defaultSelectedDate = pricing?.sortedInventoryDates[0];
+		defaultSelectedDate = pricing?.sortedInventoryDates?.[0];
 	}
 
 	if (product?.flowType === BOOKING_FLOW_TYPE.SVG) {

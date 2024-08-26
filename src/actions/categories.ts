@@ -30,7 +30,7 @@ export const receiveSubcategoryFiltersByCategoryId = (payload: {
 	subCategories: Array<object>;
 	categoryId: number;
 	useCollectionFilter?: boolean;
-}): CategoryFeedActionTypes => ({
+}) => ({
 	type: ActionTypes.RECEIVE_SUBCATEGORY_FILTERS_BY_CATEGORY,
 	payload,
 });

@@ -61,7 +61,7 @@ describe('should render the horizontal date list', () => {
 		await userEvent.click(tourDateButtonEl);
 		expect(tourDateButtonEl).toHaveClass('date-number selected');
 
-		const moreDates = screen.getByText('More Dates');
+		const moreDates = screen.getByText('More dates');
 		expect(moreDates).toBeInTheDocument();
 		await userEvent.click(moreDates);
 
@@ -117,7 +117,7 @@ describe('should render the horizontal date list', () => {
 		renderWithEnv(<Wrapper onClose={onClose} />, {
 			initialState: initialStateForSelectMultiDate,
 		});
-		const moreDates = screen.getByText('More Dates');
+		const moreDates = screen.getByText('More dates');
 		expect(moreDates).toBeInTheDocument();
 		await userEvent.click(moreDates);
 

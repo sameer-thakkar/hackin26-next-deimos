@@ -266,7 +266,7 @@ const VariantCard = ({
 				onVariantCardClick(null, null, startDate, null, null, true);
 			} else {
 				onVariantCardClick(
-					tourId,
+					Number(tourId),
 					variantId,
 					startDate,
 					startTime,

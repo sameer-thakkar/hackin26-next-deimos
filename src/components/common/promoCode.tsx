@@ -19,7 +19,6 @@ import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {
-	getBreakupObject,
 	getCouponCashbackAmount,
 	getCouponError,
 	getDiscount,
@@ -154,6 +153,8 @@ type PromoCodeProps = {
 	product?: any;
 	pricing?: any;
 	booking?: any;
+	breakup?: any;
+	breakupFetchingStatus?: boolean;
 	onPromoCodeApply?: (...args: any[]) => any;
 	onPromoCodeInputChange?: (...args: any[]) => any;
 	onSetPromoCode?: (...args: any[]) => any;
@@ -170,12 +171,13 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	state = { showPromoInput: false, autoApplyAttempted: false };
 
 	componentDidUpdate(prevProps: PromoCodeProps) {
-		const { booking, onSetPromoCode, onPromoCodeApply } = this.props;
+		const { booking, onSetPromoCode, onPromoCodeApply, breakup } =
+			this.props;
+
 		const { id, autoAppliedCoupon } = booking;
 		const { autoApplyAttempted } = this.state;
-		const breakup = getBreakupObject(booking);
 
-		if (breakup !== getBreakupObject(prevProps.booking)) {
+		if (breakup !== prevProps.breakup) {
 			this.sendAnalyticsEvent();
 		}
 		if (
@@ -205,9 +207,8 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	getPromoMessageArea() {
-		const { booking, product } = this.props;
+		const { booking, product, breakup } = this.props;
 		const isApplied = getIsApplied(booking);
-		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 		const discount = getDiscount(breakup);
 		const couponCashback = getCouponCashbackAmount(breakup);
@@ -301,9 +302,8 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { booking, product } = this.props;
+		const { booking, product, breakup } = this.props;
 		const { id } = booking;
-		const breakup = getBreakupObject(booking);
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
@@ -331,12 +331,12 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	shouldShowLogin = () => {
-		const { booking, cookies } = this.props;
+		const { cookies, breakup } = this.props;
 		// Show login if coupon he is applying is login related, is not concierge, and user not logged in.
 		if (isAffiliate(cookies)) {
 			return false;
 		}
-		const error = getCouponError(getBreakupObject(booking));
+		const error = getCouponError(breakup);
 		if (!error) {
 			return false;
 		}
@@ -347,12 +347,14 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	showPromoInputBox = () => {
-		// @ts-expect-error TS(2339): Property 'breakupFetchingStatus' does not exist on... Remove this comment to see the full error message
-		const { booking, onPromoCodeInputChange, breakupFetchingStatus } =
-			this.props;
+		const {
+			booking,
+			breakup,
+			onPromoCodeInputChange,
+			breakupFetchingStatus,
+		} = this.props;
 		const promoCode = getPromoCode(booking);
 		const isApplied = getIsApplied(booking);
-		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 
 		return (
@@ -490,8 +492,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	showErrorWithLogin = () => {
-		const { booking } = this.props;
-		const breakup = getBreakupObject(booking);
+		const { breakup } = this.props;
 		const couponError = getCouponError(breakup);
 		const { user } = this.props;
 
@@ -518,9 +519,8 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	};
 
 	render() {
-		const { booking } = this.props;
+		const { booking, breakup } = this.props;
 		const promoCode = getPromoCode(booking);
-		const breakup = getBreakupObject(booking);
 		const discount = getDiscount(breakup);
 		const showPromoInputBox =
 			discount || this.state.showPromoInput || promoCode;
@@ -541,11 +541,9 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	}
 }
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { booking } = ownProps;
-	const { id } = booking;
+const mapStateToProps = (state: any) => {
 	return {
-		breakupFetchingStatus: getBreakupFetchingStatus(state, id),
+		breakupFetchingStatus: getBreakupFetchingStatus(state),
 	};
 };
 

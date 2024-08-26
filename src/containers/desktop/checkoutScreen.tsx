@@ -34,7 +34,7 @@ import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
 import Timer from 'Components/common/timer';
-import BookingItineraryCard from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -69,7 +69,6 @@ import {
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
 import {
-	getBreakupObject,
 	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
@@ -224,8 +223,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
+			breakup,
 		} = this.props;
-		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
 			this.getProcessedData();
@@ -370,12 +369,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
 			product,
+			breakup,
+			isFetchingBreakup,
 		} = this.props;
-		const { id, breakup, fetchingBreakup } = booking;
+		const { id } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
-		if (!fetchingBreakup && !breakup) {
+		if (!isFetchingBreakup && !breakup) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
@@ -390,7 +391,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const isPrivateAirportTranferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
-		if (isPrivateAirportTranferFlow && !fetchingBreakup) {
+		if (isPrivateAirportTranferFlow && !isFetchingBreakup) {
 			onFetchBreakup({ id, booking, pricing });
 		}
 
@@ -409,6 +410,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	componentDidUpdate(prevProps: any, prevState: any) {
 		const {
 			booking,
+			breakup,
 			onFetchBreakup,
 			pricing,
 			supportedPaymentMethods,
@@ -416,6 +418,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
+			isFetchingBreakup,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -435,7 +438,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectedDate,
 			selectedTime,
 			selectedVariantId,
-			fetchingBreakup,
 		} = booking;
 		const defaultPaxType = getDefaultPaxType(pricing);
 		const selectedPax = selectionMap?.[defaultPaxType];
@@ -453,7 +455,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			supportedPaymentMethods: prevSupportedPaymentMethods,
 		} = prevProps;
 		const { paymentMethod: prevPaymentMethod } = prevState;
-		const breakup = getBreakupObject(booking);
 		const isReservationFlowType = isReservationFlow(product);
 
 		if (
@@ -490,7 +491,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		if (
-			!fetchingBreakup &&
+			!isFetchingBreakup &&
 			!breakup &&
 			isBroadwaySessionExpired === undefined
 		) {
@@ -530,14 +531,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		this.handlePostRedirectionLoadingState(window?.location || location);
 
 		if (breakup) {
-			if (breakup !== getBreakupObject(prevBooking)) {
+			if (breakup !== prevProps.breakup) {
 				sendVariableToDataLayer({
 					name: ANALYTICS_PROPERTIES.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
 				});
 
 				const headoutDiscountPercentage =
-					getHeadoutDiscountPercentage(booking);
+					getHeadoutDiscountPercentage(breakup);
 
 				sendVariableToDataLayer({
 					name: 'headoutDiscountPercentage',
@@ -547,10 +548,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 			if (
 				isLivePricingEnabled &&
-				hasUnitPricePerPaxChanged(
-					breakup,
-					getBreakupObject(prevBooking),
-				)
+				hasUnitPricePerPaxChanged(breakup, prevProps.breakup)
 			) {
 				this.setState({
 					showPriceChangeStrip: true,
@@ -1140,6 +1138,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderPromoCodeSection = () => {
 		const {
 			booking,
+			breakup,
 			product,
 			pricing,
 			onPromoCodeInputChange,
@@ -1149,6 +1148,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return (
 			<PromoCode
+				breakup={breakup}
 				booking={booking}
 				product={product}
 				pricing={pricing}
@@ -1292,6 +1292,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			showLoader,
 			livePriceCheckInProgress,
 		} = this.state;
+
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
 			tourId: selectedTourId,
@@ -1437,6 +1438,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 						<BookingCardCheckoutWrapper>
 							<BookingItineraryCard
+								id={id}
 								productTags={productTags}
 								onBookNowClick={() =>
 									this.onBookNowClick('Itinerary Card')

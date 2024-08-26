@@ -26,7 +26,7 @@ const Layout = styled.div`
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 `;
 
-export const Discount = () => {
+export const Discount = ({ id }: { id: string }) => {
 	const {
 		inventoryDiscount,
 		discountLabel,
@@ -39,7 +39,7 @@ export const Discount = () => {
 		membershipDiscount,
 		membershipDiscountAsString,
 		membershipDiscountLabel,
-	} = useDiscountContext();
+	} = useDiscountContext({ id });
 
 	const animate = useDelay(50);
 

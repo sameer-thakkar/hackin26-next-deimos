@@ -46,9 +46,9 @@ const StyledLivePriceBanner = styled.div`
 const LivePriceBanner = () => {
 	const isMobile = PlatformUtils.isDesktop();
 	const { query } = useRouter();
-	const { id, [QUERY_PARAM.LIVE_PRICE_DISMISS]: livePriceDismiss } = query;
+	const { [QUERY_PARAM.LIVE_PRICE_DISMISS]: livePriceDismiss } = query;
 	const { priceDelta, currency } = useSelector(state => {
-		const breakup = getBreakup(state, id);
+		const breakup = getBreakup(state);
 		const priceDelta = getPriceDelta(breakup);
 		const currency = getCurrency(breakup);
 

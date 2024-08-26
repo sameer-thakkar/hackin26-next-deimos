@@ -5,6 +5,7 @@ import {
 	useRef,
 	useState,
 } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -18,15 +19,13 @@ import { ComboSelection } from 'Components/desktop/bookingItineraryCard/componen
 import { DiscountStrip } from 'Components/desktop/bookingItineraryCard/components/discountStrip';
 import { PaxDetail } from 'Components/desktop/bookingItineraryCard/components/paxDetail';
 import { Selection } from 'Components/desktop/bookingItineraryCard/components/selection';
-import {
-	BookingStateContext,
-	useBookingContext,
-} from 'Components/desktop/bookingItineraryCard/hooks/BookingStateContext';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hooks/useDiscountContext';
 
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
+import { getBreakup } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
@@ -138,9 +137,10 @@ type BookingItineraryCardPropsType = {
 	showTimerStrip?: boolean;
 	renderCheckoutTimeRemaining?: () => ReactElement;
 	containerRef: MutableRefObject<HTMLDivElement | null>;
+	id: string;
 };
 
-const BookingItineraryCard = ({
+export const BookingItineraryCard = ({
 	showTimerStrip,
 	renderCheckoutTimeRemaining,
 	seatNumbers,
@@ -148,13 +148,15 @@ const BookingItineraryCard = ({
 	onPromoCodeApply,
 	onPromoCodeInputChange,
 	containerRef,
+	id,
 }: BookingItineraryCardPropsType) => {
-	const { pricing, product, user, booking } = useBookingContext();
+	const { pricing, product, user, booking } = useBookingState({ id });
+	const breakup = useSelector(getBreakup);
 	const { getBookingCardInfo, priceSavedAsString } =
-		useBookingCardCheckoutContext();
-	const { onSetPromoCode } = usePromoContext({ isCombo });
+		useBookingCardCheckoutContext({ id });
+	const { onSetPromoCode } = usePromoContext({ isCombo, id });
 	const selectionRef = useRef<HTMLDivElement | null>(null);
-	const { hasFeeDiscountSection } = useDiscountContext();
+	const { hasFeeDiscountSection } = useDiscountContext({ id });
 	const bannerRef = useRef<HTMLDivElement | null>(null);
 	const timerRef = useRef<HTMLDivElement | null>(null);
 	const [bannerHeight, setBannerHeight] = useState(NAVBAR_HEIGHT);
@@ -187,7 +189,7 @@ const BookingItineraryCard = ({
 
 	return (
 		<>
-			<Navbar isTransparent={!hasScrolled} />
+			<Navbar id={id} isTransparent={!hasScrolled} />
 			<BannerComponent
 				$imageUrl={imageUrl}
 				style={{
@@ -198,7 +200,7 @@ const BookingItineraryCard = ({
 				{priceSavedAsString && (
 					<DiscountStrip
 						priceSavedAsString={priceSavedAsString}
-						iternaryCardContainerRef={containerRef}
+						itineraryCardContainerRef={containerRef}
 					/>
 				)}
 			</BannerComponent>
@@ -220,10 +222,11 @@ const BookingItineraryCard = ({
 			</Conditional>
 			<Conditional if={!isCombo && !isAirportTransfersFlow}>
 				<Container ref={selectionRef}>
-					<Selection seatNumbers={seatNumbers} isMobile />
+					<Selection id={id} seatNumbers={seatNumbers} isMobile />
 				</Container>
 				<Conditional if={!isInView}>
 					<SelectionDetailStrip
+						id={id}
 						heading={name}
 						seatNumbers={seatNumbers}
 						top={calculateTopForSelectionStrip()}
@@ -238,19 +241,23 @@ const BookingItineraryCard = ({
 					]}
 					noDefault
 				>
-					<ComboSelection isMobile />
-					<PaxDetail seatNumbers={seatNumbers} isMobile />
+					<ComboSelection isMobile id={id} />
+					<PaxDetail id={id} seatNumbers={seatNumbers} isMobile />
 				</RenderOneOf>
 				<Conditional if={hasFeeDiscountSection}>
-					<Discount isMobile />
+					<Discount isMobile id={id} />
 				</Conditional>
-				<Summary hasFeeDiscountSection={hasFeeDiscountSection} />
+				<Summary
+					id={id}
+					hasFeeDiscountSection={hasFeeDiscountSection}
+				/>
 			</SelectionDetail>
 			<CashbackLayout>
-				<Cashback seatNumbers={seatNumbers} isMobile />
+				<Cashback id={id} seatNumbers={seatNumbers} isMobile />
 			</CashbackLayout>
 			<PromoCodeLayout>
 				<PromoCode
+					breakup={breakup}
 					booking={booking}
 					product={product}
 					pricing={pricing}
@@ -268,13 +275,3 @@ const BookingItineraryCard = ({
 		</>
 	);
 };
-
-const BookingItineraryCardContextWrapper = (
-	props: BookingItineraryCardPropsType,
-) => (
-	<BookingStateContext>
-		<BookingItineraryCard {...props} />
-	</BookingStateContext>
-);
-
-export default BookingItineraryCardContextWrapper;

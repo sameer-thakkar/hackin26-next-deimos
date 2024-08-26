@@ -1,5 +1,6 @@
 import {
 	createContext,
+	ReactElement,
 	useCallback,
 	useContext,
 	useEffect,
@@ -18,8 +19,8 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount } from 'Utils/bookingUtils';
+import { getBooking } from 'Utils/crossSell/stateSelectors';
 import {
-	getBooking,
 	getCurrentLanguageCode,
 	getGroupSize,
 	getPriceFetchingStatus,
@@ -63,13 +64,21 @@ type ProductContextType = {
 
 const VariantCardContext = createContext({} as ProductContextType);
 
-export const VariantCardProvider: React.FC<
-	React.PropsWithChildren<unknown>
-> = ({ children }) => {
-	const router = useRouter();
+interface IVariantCardProvider {
+	children: ReactElement;
+	tourGroupId?: number | null;
+	isCrossSell?: boolean;
+}
 
+export const VariantCardProvider: React.FC<IVariantCardProvider> = ({
+	children,
+	tourGroupId = null,
+	isCrossSell = false,
+}) => {
+	const router = useRouter();
+	const id = tourGroupId ?? router?.query?.id;
 	const {
-		query: { id, slug },
+		query: { slug },
 	} = router;
 
 	const [showCalendar, setShowCalendar] = useState(false);
@@ -112,7 +121,9 @@ export const VariantCardProvider: React.FC<
 
 	const toggleCalendar = (state: boolean) => setShowCalendar(state);
 
-	const bookingDetails = useSelector(state => getBooking(state, id));
+	const bookingDetails = useSelector(state =>
+		getBooking(state, id as string, isCrossSell),
+	);
 	const product = useSelector(state => getProduct(state, id));
 	const pricing = useSelector(state => getPricing(state, id));
 	const lang = useSelector(state => getCurrentLanguageCode(state));
@@ -239,7 +250,7 @@ export const VariantCardProvider: React.FC<
 			}}
 		>
 			{children}
-			<Conditional if={selectedTourId}>
+			<Conditional if={selectedTourId && !isCrossSell}>
 				<BottomBar
 					id={id}
 					show={!!selectedTourId}

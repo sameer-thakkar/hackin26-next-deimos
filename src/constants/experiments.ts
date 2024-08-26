@@ -33,7 +33,6 @@ export const VARIANTS = {
 const COMBO_UPSELL_SCREEN_EXPERIMENT = 'Combo Upgrade Screen Experiment 2';
 const GOOGLE_PAY = 'Google Pay';
 const GUIDED_TOUR = 'DWEB Guided Tours Booking Flow Upgrade Experiment';
-const GUIDED_TOUR_LANG_FILTERS = 'Guided Tour Lang Filters Experiment';
 const HOLIDAY_BANNER_VISIBILITY = 'Holiday ProductBanner Visibility';
 const MB_FULLFILLED_BY_HEADOUT = 'Fulfilled By Headout Banner Experiment';
 const MULTI_CITIES_CONFIRMATION = 'Cross-City Recommendations Experiment';
@@ -44,15 +43,16 @@ const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
+const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
 const BROADWAY_SVG_EXPERIMENT = 'Broadway SVG Section Selection';
 
 export const EXPERIMENT_NAMES = {
 	BROADWAY_SVG_EXPERIMENT,
 	CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
 	COMBO_UPSELL_SCREEN_EXPERIMENT,
+	CROSS_SELL_EXPERIMENT,
 	GOOGLE_PAY,
 	GUIDED_TOUR,
-	GUIDED_TOUR_LANG_FILTERS,
 	HOHO_REVAMP,
 	HOLIDAY_BANNER_VISIBILITY,
 	MB_FULLFILLED_BY_HEADOUT,
@@ -80,15 +80,15 @@ export const EXPERIMENTS = {
 		[VARIANTS.HIDE_COMBO_UPSELL_SCREEN, VARIANTS.SHOW_COMBO_UPSELL_SCREEN],
 		[100, 0],
 	),
+	[CROSS_SELL_EXPERIMENT]: new Experiment(
+		CROSS_SELL_EXPERIMENT,
+		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
+	),
 	[GOOGLE_PAY]: new Experiment(
 		GOOGLE_PAY,
 		[VARIANTS.ENABLE_GOOGLE_PAY, VARIANTS.DISABLE_GOOGLE_PAY],
 		[100, 0],
-	),
-	[GUIDED_TOUR_LANG_FILTERS]: new Experiment(
-		GUIDED_TOUR_LANG_FILTERS,
-		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[10, 90],
 	),
 	[MB_FULLFILLED_BY_HEADOUT]: new Experiment(
 		MB_FULLFILLED_BY_HEADOUT,

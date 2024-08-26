@@ -22,6 +22,19 @@ export const fetchedBreakup = ({
 	timestamp,
 });
 
+export const receiveCartBreakup = ({
+	couponCode,
+	breakup,
+	selectedVariantId,
+	timestamp,
+}: any) => ({
+	couponCode,
+	breakup,
+	selectedVariantId,
+	type: ActionTypes.FETCHED_CART_BREAKUP,
+	timestamp,
+});
+
 export const setPromoCodeError = ({ err, id, variantId }: any) => ({
 	type: ActionTypes.SET_PROMO_CODE_ERROR,
 	payload: {

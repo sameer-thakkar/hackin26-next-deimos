@@ -62,7 +62,9 @@ export const InfoBox = styled.div`
 	}
 `;
 
-export const InclusionSectionWrapper = styled.div`
+export const InclusionSectionWrapper = styled.div<{
+	$showPurpsBackground: boolean;
+}>`
 	padding: 0.75rem;
 	background: ${colors.GREY.FA};
 	max-height: 31.25rem;
@@ -87,6 +89,7 @@ export const InclusionSectionWrapper = styled.div`
 				margin: 0 auto;
 				border-radius: 50%;
 				margin-top: 0.375rem;
+			}
 		}
 	}
 `;

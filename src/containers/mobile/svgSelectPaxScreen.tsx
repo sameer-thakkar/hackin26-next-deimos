@@ -354,7 +354,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
 	const host = getHost(state);
-	const breakup = getBreakup(state, id);
+	const breakup = getBreakup(state);
 	const { name } = getDomainConfig(state);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 

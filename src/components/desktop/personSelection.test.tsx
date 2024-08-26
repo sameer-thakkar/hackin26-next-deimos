@@ -6,9 +6,14 @@ import cloneDeep from 'lodash.clonedeep';
 import { renderWithEnv } from 'Tests/helper';
 
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
-import { getBreakupObject, getCurrency } from 'Utils/breakupUtils';
+import { getCurrency } from 'Utils/breakupUtils';
 import { getTour } from 'Utils/pricingUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getBreakup,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { initialStateForSelect } from 'Constants/mocks/booking';
 
@@ -18,7 +23,7 @@ const getPropsFromState = (state: RootStateOrAny) => {
 	const product = getProduct(state, '9379');
 	const pricing = getPricing(state, '9379');
 	const booking = getBooking(state, '9379');
-	const breakup = getBreakupObject(booking);
+	const breakup = getBreakup(state);
 	const { selectionMap = {} } = booking;
 
 	const priceProfile = getPriceProfile(pricing, booking);

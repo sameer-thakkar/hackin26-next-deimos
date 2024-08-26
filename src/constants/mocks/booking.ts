@@ -23910,7 +23910,6 @@ export const initialStateForSelectMultiDate = {
 				transactionAmount: 0,
 				uiOrderId: null,
 			},
-			breakup: null,
 			comboSelections: null,
 			fetchingBreakup: null,
 			groupSize: 0,
@@ -24011,6 +24010,11 @@ export const initialStateForSelectMultiDate = {
 			isDefaultVariant: null,
 			isDefaultTime: true,
 		},
+	},
+	breakupStore: {
+		breakupResponse: null,
+		breakupFetchTimestamp: null,
+		fetchingBreakup: null,
 	},
 	productStore: {
 		byId: {
@@ -52512,129 +52516,9 @@ export const initialStateForSelect = {
 				transactionAmount: 0,
 				uiOrderId: null,
 			},
-			breakup: {
-				17170: {
-					priceBreakup: {
-						currency: {
-							code: 'EUR',
-							currencyName: 'Euro',
-							symbol: 'EUR',
-							localSymbol: '€',
-							precision: 2,
-							currency: 'EUR',
-						},
-						variantBookingPriceBreakupList: [
-							{
-								bookingPriceBreakupList: [
-									{
-										originalPrice: 73,
-										finalPrice: 73,
-										pricePayableBreakup: [
-											{
-												type: 'HEADOUT_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Headout Discount',
-											},
-											{
-												type: 'COUPON_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Coupon Discount',
-											},
-											{
-												type: 'EXTRA_CHARGES',
-												value: 0,
-												breakupDetails: [],
-												name: 'Fees',
-											},
-											{
-												type: 'MEMBERSHIP_DISCOUNT',
-												value: 0,
-												breakupDetails: [],
-												name: 'Membership Discount',
-											},
-										],
-										priceBreakupByPaxType: {
-											ADULT: {
-												count: 1,
-												retailPrice: 73,
-												listingPrice: 73,
-											},
-										},
-										tourId: 17000,
-										priceBreakupBySeatId: {},
-									},
-								],
-							},
-						],
-						pricePayableBreakup: [
-							{
-								type: 'HEADOUT_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Headout Discount',
-							},
-							{
-								type: 'COUPON_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Coupon Discount',
-							},
-							{
-								type: 'WALLET',
-								value: 0,
-								breakupDetails: [],
-								name: 'Wallet Credits',
-							},
-							{
-								type: 'MEMBERSHIP_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Membership Discount',
-							},
-						],
-						pricePayable: 73,
-						additionalInfo: [
-							{
-								type: 'CASHBACK',
-								value: 0,
-								breakupDetails: [
-									{
-										name: 'Product Cashback',
-										value: 0,
-									},
-									{
-										name: 'Coupon Cashback',
-										value: 0,
-									},
-								],
-								name: 'Cashback',
-							},
-						],
-					},
-					billablePrice: {
-						currency: {
-							code: 'EUR',
-							currencyName: 'Euro',
-							symbol: 'EUR',
-							localSymbol: '€',
-							precision: 2,
-							currency: 'EUR',
-						},
-						value: 73,
-					},
-					usingCoupon: false,
-					appliedCoupon: null,
-					couponError: null,
-					breakupMetaData: {
-						totalRetailPriceInUSD: 79.08,
-						couponDiscountInUSD: 0,
-					},
-				},
-			},
+
 			comboSelections: null,
-			fetchingBreakup: null,
+
 			groupSize: 0,
 			id: 9379,
 			instantCheckout: false,
@@ -52723,6 +52607,164 @@ export const initialStateForSelect = {
 			isDefaultTour: null,
 			isDefaultVariant: null,
 			isDefaultTime: true,
+		},
+	},
+	breakupStore: {
+		fetchingBreakup: null,
+		breakupFetchTimestamp: 0,
+		breakupResponse: {
+			priceBreakup: {
+				currency: {
+					code: 'EUR',
+					currencyName: 'Euro',
+					symbol: 'EUR',
+					localSymbol: '€',
+					precision: 2,
+					currency: 'EUR',
+				},
+				variantBookingPriceBreakupList: [
+					{
+						bookingPriceBreakupList: [
+							{
+								originalPrice: 73,
+								finalPrice: 73,
+								pricePayableBreakup: [
+									{
+										type: 'HEADOUT_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Headout Discount',
+									},
+									{
+										type: 'COUPON_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Coupon Discount',
+									},
+									{
+										type: 'EXTRA_CHARGES',
+										value: 0,
+										breakupDetails: [],
+										name: 'Fees',
+									},
+									{
+										type: 'MEMBERSHIP_DISCOUNT',
+										value: 0,
+										breakupDetails: [],
+										name: 'Membership Discount',
+									},
+								],
+								priceBreakupByPaxType: {
+									ADULT: {
+										count: 1,
+										retailPrice: 73,
+										listingPrice: 73,
+									},
+								},
+								tourId: 17000,
+								priceBreakupBySeatId: {},
+							},
+						],
+					},
+				],
+				pricePayableBreakup: [
+					{
+						type: 'HEADOUT_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Headout Discount',
+					},
+					{
+						type: 'COUPON_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Coupon Discount',
+					},
+					{
+						type: 'WALLET',
+						value: 0,
+						breakupDetails: [],
+						name: 'Wallet Credits',
+					},
+					{
+						type: 'MEMBERSHIP_DISCOUNT',
+						value: 0,
+						breakupDetails: [],
+						name: 'Membership Discount',
+					},
+				],
+				pricePayable: 73,
+				additionalInfo: [
+					{
+						type: 'CASHBACK',
+						value: 0,
+						breakupDetails: [
+							{ name: 'Product Cashback', value: 0 },
+							{ name: 'Coupon Cashback', value: 0 },
+						],
+						name: 'Cashback',
+					},
+				],
+				variantBookingPriceBreakupByTourId: {
+					'17000': {
+						originalPrice: 73,
+						finalPrice: 73,
+						pricePayableBreakup: [
+							{
+								type: 'HEADOUT_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Headout Discount',
+							},
+							{
+								type: 'COUPON_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Coupon Discount',
+							},
+							{
+								type: 'EXTRA_CHARGES',
+								value: 0,
+								breakupDetails: [],
+								name: 'Fees',
+							},
+							{
+								type: 'MEMBERSHIP_DISCOUNT',
+								value: 0,
+								breakupDetails: [],
+								name: 'Membership Discount',
+							},
+						],
+						priceBreakupByPaxType: {
+							ADULT: {
+								count: 1,
+								retailPrice: 73,
+								listingPrice: 73,
+							},
+						},
+						tourId: 17000,
+						priceBreakupBySeatId: {},
+					},
+				},
+			},
+			billablePrice: {
+				currency: {
+					code: 'EUR',
+					currencyName: 'Euro',
+					symbol: 'EUR',
+					localSymbol: '€',
+					precision: 2,
+					currency: 'EUR',
+				},
+				value: 73,
+			},
+			usingCoupon: false,
+			appliedCoupon: null,
+			couponError: null,
+			breakupMetaData: {
+				totalRetailPriceInUSD: 79.08,
+				couponDiscountInUSD: 0,
+			},
 		},
 	},
 	productStore: {

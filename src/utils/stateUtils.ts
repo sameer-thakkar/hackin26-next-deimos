@@ -1,3 +1,5 @@
+import { Pricing } from 'src/types/pricing';
+
 import { toBase64 } from 'Components/common/image/util';
 
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -10,6 +12,7 @@ import {
 	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 
+import { reducers } from 'Reducers/rootReducer';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCity } from 'ReduxTypes/city';
@@ -22,10 +25,11 @@ import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
-	PROMOTION_TYPES,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
 } from 'Constants/constants';
+
+import { MCartStore, MCrossSellRecommendations } from './crossSell/types';
 
 export const getHost = (state: any) => {
 	const host = state?.deviceStore?.host;
@@ -200,6 +204,11 @@ export const getBooking = (state: any, id: any) => {
 	return state?.bookings?.[String(id)];
 };
 
+export const getBookingTgids = (state: any) => {
+	if (!state?.bookings) return [];
+	return Object.keys(state.bookings);
+};
+
 export const getItineraryProductId = (state: any, piid: any) => {
 	const bookingObj = state?.bookings;
 	const tourGroupIDs = Object.keys(bookingObj);
@@ -302,16 +311,12 @@ export const getPromoObject = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.promoObject;
 };
 
-export const getBreakup = (state: any, id: any) => {
-	if (state?.bookings?.[String(id)]) {
-		const variantId = state?.bookings?.[String(id)]?.selectedVariantId;
-		return state?.bookings?.[String(id)]?.breakup?.[String(variantId)];
-	}
-	return undefined;
+export const getBreakup = (state: any) => {
+	return state?.breakupStore?.breakupResponse;
 };
 
-export const getBreakupFetchingStatus = (state: any, id: any) => {
-	return state?.bookings?.[String(id)]?.fetchingBreakup;
+export const getBreakupFetchingStatus = (state: any) => {
+	return state?.breakupStore?.fetchingBreakup;
 };
 
 export const getErrorInfo = (state: any) =>
@@ -948,4 +953,217 @@ export const getFetchPoiInfoBaseApiUrl = (
 		operatingSchedules,
 		language,
 	})!;
+};
+
+/**
+ * Cart
+ */
+/**
+ *
+ * @param state global state
+ * @returns cartRecommendation, if available from the cartStore
+ */
+export const getCartRecommendations = (state: {
+	[key: keyof typeof reducers]: any;
+}) => {
+	const cartRecommendations: MCrossSellRecommendations.ICrossSellRecommendations | null =
+		state?.cartStore?.cartRecommendations;
+
+	if (cartRecommendations) {
+		return cartRecommendations;
+	}
+
+	return null;
+};
+
+/**
+ * Retrieves relevant cart recommendations from the state based on the tour group ID.
+ *
+ * @param {Object} state - The application state containing cart recommendations.
+ * @param {number} tourGroupId - The tour group ID to match against the stored recommendations.
+ * @returns {MCrossSellRecommendations.ICrossSellRecommendations | null} - The relevant cart recommendations or null if they need to be refetched.
+ */
+export const getRelevantCartRecommendations = (
+	state: { [key: keyof typeof reducers]: any },
+	tourGroupId: string | number,
+) => {
+	const cartRecommendations: MCrossSellRecommendations.ICrossSellRecommendations | null =
+		state?.cartStore?.cartRecommendations;
+	const { tourGroupId: storeTourGroupId } = cartRecommendations ?? {};
+
+	/* if the tgid is different, we need to refetch the recommendations */
+	if (String(tourGroupId) === String(storeTourGroupId)) {
+		return cartRecommendations;
+	}
+
+	return null;
+};
+
+/**
+ * Retrieves bulk calendar inventories for the specified product IDs from the state.
+ *
+ * @param {any} state - The application state containing calendar inventories.
+ * @param {Array<string | number>} productIds - The array of product IDs for which to retrieve calendar inventories.
+ * @returns {Array<any>} - An array of calendar inventories corresponding to the provided product IDs.
+ */
+export const getBulkCalendarInventoriesByProductIds = (
+	state: any,
+	productIds: Array<string | number>,
+) => {
+	if (!productIds) {
+		return [];
+	}
+
+	const inventories = productIds?.map(id => {
+		return getCalendarInventories(state, id);
+	});
+
+	return inventories;
+};
+
+/**
+ * Retrieves the calendar inventories store data from the state.
+ *
+ * @param {Object} state - The application state containing calendar inventories data.
+ * @returns {Object} - The calendar inventories store data, or an empty object if not available.
+ */
+export const getCalendarInventoriesStoreData = (state: {
+	[key: keyof typeof reducers]: any;
+}) => {
+	return state?.calendarInvsStore?.byProductId ?? {};
+};
+
+/**
+ * Gets the selected date for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {string | null} The selected date or null if not found.
+ */
+export const getCartItemSelectedDate = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return state?.cartStore?.cartSelections?.[String(id)]?.selectedDate ?? null;
+};
+
+/**
+ * Gets the selected variant ID for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {string | null} The selected variant ID or null if not found.
+ */
+export const getCartItemSelectedVariant = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return (
+		state?.cartStore?.cartSelections?.[String(id)]?.selectedVariantId ??
+		null
+	);
+};
+
+/**
+ * Gets the selected time for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {string | null} The selected time or null if not found.
+ */
+export const getCartItemSelectedTime = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return state?.cartStore?.cartSelections?.[String(id)]?.selectedTime ?? null;
+};
+
+/**
+ * Gets the selected tour ID for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {string | null} The selected tour ID or null if not found.
+ */
+export const getCartItemSelectedTourId = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return (
+		state?.cartStore?.cartSelections?.[String(id)]?.selectedTourId ?? null
+	);
+};
+
+/**
+ * Gets the booking equivalent for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {MCartStore.ISingularCartSelection | undefined} The cart item selection or undefined if not found.
+ */
+export const getCartItemBookingEquivalent = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	const cartItemSelection: MCartStore.ISingularCartSelection =
+		state?.cartStore?.cartSelections?.[String(id)];
+	return cartItemSelection;
+};
+
+/**
+ * Gets the selection map for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {object | null} The selection map or null if not found.
+ */
+export const getCartItemSelectionMap = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return state?.cartStore?.cartSelections?.[String(id)]?.selectionMap ?? null;
+};
+
+/**
+ * Gets the group size for a cart item.
+ *
+ * @param {object} state - The state object containing the reducers.
+ * @param {string | number} id - The ID of the cart item.
+ * @returns {number} The group size or 0 if not found.
+ */
+export const getCartItemGroupSize = (
+	state: {
+		[key: keyof typeof reducers]: any;
+	},
+	id: string | number,
+) => {
+	return state?.cartStore?.cartSelections?.[String(id)]?.groupSize ?? 0;
+};
+
+export const getBookingStore = (state: {
+	[key: keyof typeof reducers]: any;
+}): object | null => {
+	return state?.bookings ?? null;
+};
+
+export const getPricingStore = (state: {
+	[key: keyof typeof reducers]: any;
+}): Record<string, Pricing> | null => {
+	return state?.pricingStore?.byProductId ?? null;
+};
+
+export const getProductStore = (state: Record<keyof typeof reducers, any>) => {
+	return state?.productStore?.byId ?? null;
 };

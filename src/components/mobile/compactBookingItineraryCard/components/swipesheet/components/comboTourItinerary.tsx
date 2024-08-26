@@ -49,11 +49,13 @@ export const TourItinerary = ({
 	tourNumber,
 	pricing,
 	booking,
+	id,
 }: {
 	tourId: string;
 	pricing: any;
 	tourNumber: number;
 	booking: any;
+	id: string;
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
@@ -88,6 +90,7 @@ export const TourItinerary = ({
 			</SelectionLayout>
 			<SelectionLayout>
 				<ComboPaxDetails
+					id={id}
 					selectionState={selectionState}
 					tourId={tourId}
 					isMobile

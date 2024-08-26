@@ -782,13 +782,13 @@ export function isFirstElementNested(markdown: string): boolean {
 }
 
 export function parseMarkdownToList(markdown: string): string[] {
-	const lines: string[] = markdown.split('\n');
+	const lines: string[] = markdown?.split('\n');
 	const result: string[] = [];
 	const stack: { level: number; list: any[] }[] = [
 		{ level: 0, list: result },
 	];
 
-	lines.forEach((line: string) => {
+	lines?.forEach((line: string) => {
 		const match = line.match(/^(\s*)- (.*)/);
 		if (match) {
 			const indent: number = match[1].length;
@@ -810,14 +810,14 @@ export function parseMarkdownToList(markdown: string): string[] {
 	});
 
 	function flattenList(items: any[]): any[] {
-		return items.map(item => {
-			if (item.children.length > 0) {
+		return items?.map(item => {
+			if (item?.children?.length > 0) {
 				return {
-					text: item.text,
-					children: flattenList(item.children),
+					text: item?.text,
+					children: flattenList(item?.children),
 				};
 			}
-			return item.text;
+			return item?.text;
 		});
 	}
 
@@ -870,6 +870,18 @@ export const checkIframeEmbedValid = (headers: any, origin: any) => {
 
 	return true;
 };
+
+/**
+ * Converts a pixel value to rem units based on a base font size of 16.
+ *
+ * @param {number} pixelValue - The value in pixels to be converted.
+ * @returns {number} - The value in rem units.
+ */
+export const convertPixelToRem = (pixelValue: number) => {
+	const baseFontSize = 16;
+	return pixelValue / baseFontSize;
+};
+
 export const generateUniqueClassName = (str: string) => {
 	const className = str
 		.replace(/[^a-zA-Z0-9-_ ]/g, '') // Remove special characters except for _ and -

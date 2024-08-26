@@ -325,18 +325,15 @@ export const Selection = ({
 	seatNumbers,
 	isMobileStrip = false,
 	isMobile = false,
+	id,
 }: {
 	seatNumbers?: string[];
 	isMobileStrip?: boolean;
 	isMobile?: boolean;
+	id: string;
 }) => {
 	const { query } = useRouter();
 	const hsid = useSelector(state => getSandboxID(state));
-	const showLanguageSelection = getABTestingVariantBySandboxId(
-		EXPERIMENT_NAMES.GUIDED_TOUR_LANG_FILTERS,
-		hsid,
-		true,
-	);
 	const {
 		booking,
 		pricing,
@@ -350,7 +347,7 @@ export const Selection = ({
 		getBookingCardInfo,
 		getStage,
 		getTicketValidityForOpenDated,
-	} = useBookingCardCheckoutContext({ seatNumbers });
+	} = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { date, time } = getSelectSlotDateTime(
 		booking,
 		pricing,
@@ -507,7 +504,7 @@ export const Selection = ({
 					)}
 				</SelectionLayout>
 			</Conditional>
-			<Conditional if={tourLanguage && showLanguageSelection}>
+			<Conditional if={tourLanguage}>
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
 					description={strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}

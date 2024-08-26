@@ -588,3 +588,51 @@ const formatPartsToDuration = (arr: Array<Intl.RelativeTimeFormatPart>) => {
 		return `${value?.value}${unit?.value}`;
 	}
 };
+
+export const getOperatingHoursString = ({
+	startTime,
+	endTime,
+}: {
+	startTime: string;
+	endTime: string;
+}) => {
+	return strings.formatString(
+		'{0} - {1}',
+		getHumanReadableTime(startTime),
+		getHumanReadableTime(endTime),
+	);
+};
+/**
+ * Gets the current date formatted as 'YYYY-MM-DD'.
+ *
+ * @returns {string} - Current date in 'YYYY-MM-DD' format.
+ */
+export const getCurrentDate = () => {
+	const today = dayjs();
+	const formattedToday = today.format('YYYY-MM-DD');
+	return formattedToday;
+};
+
+/**
+ * Adds a specified duration to a given date and returns the resulting date.
+ *
+ * @param {string | Date | dayjs.Dayjs} date - The initial date to start with.
+ * @param {number} duration - The duration to add.
+ * @param {'day' | 'week' | 'month' | 'year'} unit - The unit of the duration ('day', 'week', 'month', 'year').
+ * @returns {string} - The resulting date after adding the specified duration.
+ */
+export const addDurationToDate = (
+	date: string | Date | dayjs.Dayjs,
+	duration: number,
+	unit: 'day' | 'week' | 'month' | 'year',
+): string => {
+	return dayjs(date).add(duration, unit).format('YYYY-MM-DD');
+};
+
+export const subtractDurationFromDate = (
+	date: string | Date | dayjs.Dayjs,
+	duration: number,
+	unit: 'day' | 'week' | 'month' | 'year',
+) => {
+	return dayjs(date).subtract(duration, unit).format('YYYY-MM-DD');
+};

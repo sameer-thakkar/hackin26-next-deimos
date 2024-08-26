@@ -22,6 +22,7 @@ const BiLinkBanner = ({
 		checkRouteMatch('/profile', location) ||
 		checkRouteMatch('/search', location) ||
 		checkRouteMatch('/apps', location) ||
+		checkRouteMatch('/recommendations', location) ||
 		checkRouteMatch('/choose-alternative', location)
 	);
 

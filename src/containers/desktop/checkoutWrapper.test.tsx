@@ -19,7 +19,10 @@ jest.mock('Containers/desktop/customFields', () => () => (
 ));
 jest.mock(
 	'Components/desktop/bookingItineraryCard/bookingItineraryCard',
-	() => () => <div>Itinerary Card Mocked</div>,
+	() => {
+		const BookingItineraryCard = () => <div>Itinerary Card Mocked</div>;
+		return { BookingItineraryCard };
+	},
 );
 
 describe('Desktop >> Checkout Screen', () => {
@@ -187,15 +190,15 @@ describe('Desktop >> Checkout Screen', () => {
 		await userEvent.click(
 			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
 		);
-		expect(store.getState().bookings[9379].bookingResponse.status).toEqual(
-			'',
-		);
+		expect(
+			(store.getState().bookings as any)[9379].bookingResponse.status,
+		).toEqual('');
 
 		await userEvent.click(screen.getByLabelText('paypal'));
 
-		expect(store.getState().bookings[9379].bookingResponse.status).toEqual(
-			BOOKING_STATUS.PENDING,
-		);
+		expect(
+			(store.getState().bookings as any)[9379].bookingResponse.status,
+		).toEqual(BOOKING_STATUS.PENDING);
 		expect(
 			screen.getByText('We are processing your transaction!'),
 		).toBeInTheDocument();

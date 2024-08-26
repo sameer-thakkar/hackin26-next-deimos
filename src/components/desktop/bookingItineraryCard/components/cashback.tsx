@@ -68,13 +68,15 @@ const PromoSubHeading = styled.div`
 export const Cashback = ({
 	seatNumbers,
 	isMobile = false,
+	id,
 }: {
 	seatNumbers?: string[];
 	isMobile?: boolean;
+	id: string;
 }) => {
 	const cookies = useCookies();
-	const { cashbackAmount, cashbackAsString } = useBreakupContext();
-	const { pricesWithSelections } = usePaxDetailContext({ seatNumbers });
+	const { cashbackAmount, cashbackAsString } = useBreakupContext({ id });
+	const { pricesWithSelections } = usePaxDetailContext({ seatNumbers, id });
 	const renderCashbackBlock =
 		isNormalUser(cookies) &&
 		cashbackAmount > 0 &&

@@ -1,9 +1,8 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-import { getBreakupObject } from 'Utils/breakupUtils';
 import { getModifiedTourIdOrder } from 'Utils/comboUpsell';
-import { getHost } from 'Utils/stateUtils';
+import { getBreakup, getHost } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -29,8 +28,9 @@ const BreakupDrawer = ({
 	upsellProductTourId,
 	onBreakupDrawerClose,
 }: IBreakupDrawer) => {
-	const { host } = useSelector(state => ({
+	const { host, breakup } = useSelector(state => ({
 		host: getHost(state),
+		breakup: getBreakup(state),
 	}));
 
 	if (!pricing || !booking || !product) {
@@ -47,7 +47,6 @@ const BreakupDrawer = ({
 		upsellProductTourId,
 	);
 	const { currency } = product;
-	const breakup = getBreakupObject(booking);
 
 	return (
 		<SlideUpPopup

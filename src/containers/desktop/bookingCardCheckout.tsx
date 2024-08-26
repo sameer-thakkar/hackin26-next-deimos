@@ -63,7 +63,6 @@ import {
 	getBillablePrice,
 	getBookingPriceBreakup,
 	getBookingPriceBreakupByPaxType,
-	getBreakupObject,
 	getCashbackAmount,
 	getConversionString,
 	getCurrency,
@@ -1500,9 +1499,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		if (!selectionState) return;
 
 		const {
-			booking,
 			pricing,
 			product: { currency },
+			breakup,
 		} = this.props;
 		const {
 			selectedTourDate,
@@ -1510,7 +1509,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			tourSelectionMap,
 			tourGroupSize,
 		} = selectionState;
-		const breakup = getBreakupObject(booking);
 		const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
 			breakup,
 			tourId,
@@ -2072,11 +2070,11 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
+	const breakup = getBreakup(state);
 	const user = getUser(state);
 	const selectedDate = getSelectedDate(state, id);
 	const selectedTime = getSelectedTime(state, id);
-	const breakup = getBreakup(state, id);
-	const fetchingStatus = getBreakupFetchingStatus(state, id);
+	const fetchingStatus = getBreakupFetchingStatus(state);
 	const host = getHost(state);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimeZone = getCurrentCityTimeZone(state);

@@ -352,7 +352,9 @@ class HorizontalDateList extends PureComponent<
 		super(props);
 
 		const { selectedDate, inventoryData, id } = this.props;
+
 		const toStartDate = this.getFirstDateToShow(selectedDate);
+
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
 			: SHOW_MAX_DATES_MWEB;
@@ -605,6 +607,7 @@ class HorizontalDateList extends PureComponent<
 			isTourItemWhiteWashed = false,
 			isNarrow = false,
 		} = this.props;
+
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.BOOKING,
@@ -714,8 +717,9 @@ class HorizontalDateList extends PureComponent<
 		const { isComparisonTable, inventoryData, isNarrow, selectedDate } =
 			this.props;
 		let firstDateInView: any;
-		if (isNarrow) firstDateInView = dayjs(selectedDate);
-		else if (toStartDate) {
+		if (isNarrow) {
+			firstDateInView = dayjs(selectedDate);
+		} else if (toStartDate) {
 			firstDateInView = dayjs(toStartDate);
 		} else {
 			const { sortedInventoryDates } = inventoryData;
@@ -723,6 +727,7 @@ class HorizontalDateList extends PureComponent<
 			// If no date available, let firstAvail Date be today.
 			firstDateInView = firstAvailDate ? dayjs(firstAvailDate) : dayjs();
 		}
+
 		const datesToDisplay = [
 			...Array(
 				isComparisonTable || isNarrow

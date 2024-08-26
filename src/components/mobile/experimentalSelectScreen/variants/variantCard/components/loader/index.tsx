@@ -28,7 +28,7 @@ export const Loader = () => {
 	);
 };
 
-const shimmerAnimation = keyframes`
+export const shimmerAnimation = keyframes`
   0% {
     transform: translateX(-100%);
   }
@@ -38,7 +38,7 @@ const shimmerAnimation = keyframes`
 `;
 
 // Styled card container
-const LoadingCard = styled.div`
+export const LoadingCard = styled.div`
 	width: 100%;
 	max-width: 800px; /* Adjust width as needed */
 	background-color: #fff;
@@ -58,17 +58,17 @@ const LoadingCard = styled.div`
 `;
 
 // Styled content
-const LoadingContent = styled.div`
+export const LoadingContent = styled.div`
 	padding: 12px;
 `;
 
-const LoadingAccordion = styled.div`
+export const LoadingAccordion = styled.div`
 	padding: 12px;
 	background: #f8f8f880;
 	border-top: 1px solid #f0f0f0;
 `;
 
-const LoadingTitle = styled.div`
+export const LoadingTitle = styled.div`
 	display: flex;
 	gap: 12px;
 	width: 100%;
@@ -76,7 +76,7 @@ const LoadingTitle = styled.div`
 `;
 
 // Styled lines within the content
-const LoadingLine = styled.div<{
+export const LoadingLine = styled.div<{
 	$width: string;
 	$height: string;
 	$showGradient?: boolean;
@@ -91,7 +91,7 @@ const LoadingLine = styled.div<{
 	width: ${props => props.$width};
 `;
 
-const LoadingHead = styled.div`
+export const LoadingHead = styled.div`
 	height: 40px;
 	background-color: #eee;
 	border-radius: 8px;
@@ -99,7 +99,7 @@ const LoadingHead = styled.div`
 `;
 
 // Styled shimmer wrapper
-const ShimmerWrapper = styled.div`
+export const ShimmerWrapper = styled.div`
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -109,7 +109,7 @@ const ShimmerWrapper = styled.div`
 `;
 
 // Styled shimmer animation
-const Shimmer = styled.div`
+export const Shimmer = styled.div`
 	width: 100%;
 	height: 100%;
 	animation: ${shimmerAnimation} 2s infinite;

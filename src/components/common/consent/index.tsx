@@ -19,7 +19,7 @@ import {
 	getHost,
 	getUserCountryCode,
 } from 'Utils/stateUtils';
-import { getNakedDomain } from 'Utils/urlUtils';
+import { getNakedDomain, isCartRecommendationsPageUrl } from 'Utils/urlUtils';
 
 import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
 
@@ -49,6 +49,7 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	});
 	const { pathname, events: routerEvents } = useRouter();
 	const isPrivacyPage = pathname.includes('privacy-policy');
+	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
 	const isMobile = !PlatformUtils.isDesktop();
 
 	const { isGDPRApplicable, countryCode } = useSelector(state => {
@@ -158,7 +159,8 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 			COOKIE.CONSENT_POLICY_STATE
 		] as TConsentState;
 
-		if (isPrivacyPage || !isGDPRApplicable) return;
+		if (isPrivacyPage || !isGDPRApplicable || isCartRecommendationsPage)
+			return;
 		if (typeof cookieState === 'undefined' && isPageLoaded && !isVisible) {
 			setVisibility(true);
 			trackEvent({
@@ -167,7 +169,14 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 			});
 			setConsentStateCookie('granted'); // avoid showing banner on subsequent SSR pages (_blank)
 		}
-	}, [isPrivacyPage, isPageLoaded, countryCode, isVisible, isGDPRApplicable]);
+	}, [
+		isPrivacyPage,
+		isPageLoaded,
+		countryCode,
+		isVisible,
+		isGDPRApplicable,
+		isCartRecommendationsPage,
+	]);
 
 	const onShowModal = () => {
 		setShowModal(true);
@@ -177,7 +186,7 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 		setShowModal(false);
 	};
 
-	if (!isGDPRApplicable) return null;
+	if (!isGDPRApplicable || isCartRecommendationsPage) return null;
 
 	if (showModal) {
 		return (

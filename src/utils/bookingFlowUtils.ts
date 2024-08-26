@@ -137,6 +137,7 @@ export const getSelectionStateQuery = ({
 });
 
 export const getBookingFlowRoute = ({
+	id,
 	lang,
 	stage,
 	date,
@@ -151,36 +152,44 @@ export const getBookingFlowRoute = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId,
 	showFullScreenPax,
+	currencyCode,
 	showCustomCheckoutCTA,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
-	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
-	const flowStage = isPostCheckoutStage ? `/${stage}` : '/[...slug]';
+	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
+	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
+	const isRouteDynamic = !isPostCheckoutStage && !isRecommendationsStage;
+	const includeStageInRoute = isPostCheckoutStage || isRecommendationsStage;
+
+	const routeWithId = isRouteDynamic ? `/book/[id]` : '';
+	const flowStage = includeStageInRoute ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 
 	const queryString = getStringifiedQueryFromObject(
 		{
-			...getSelectionStateQuery({
-				date,
-				time,
-				tourId,
-				variantId,
-				pax,
-				instantCheckout,
-				couponCode,
-				whitelistedQueryparams,
-				airportTransferQuoteId,
-			}),
+			...(!isRecommendationsStage &&
+				getSelectionStateQuery({
+					date,
+					time,
+					tourId,
+					variantId,
+					pax,
+					instantCheckout,
+					couponCode,
+					whitelistedQueryparams,
+					airportTransferQuoteId,
+				})),
 			...(trackConversion &&
-				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+				isConfirmationStage && {
 					trackConversion,
 				}),
 			...(source && { source }),
-			...(stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+			...(isConfirmationStage && {
 				showPaymentDetails: true,
 			}),
 			...(showFullScreenPax && { showFullScreenPax }),
+			...(id && { id, date, currencyCode }),
 			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
@@ -207,34 +216,38 @@ export const getBookingFlowUrl = ({
 	whitelistedQueryparams = {},
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
+	currencyCode = null,
 	showCustomCheckoutCTA = null,
 }: any) => {
+	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
+	const isRouteDynamic =
+		!POST_CHECKOUT_STAGES.includes(stage) && !isRecommendationsStage;
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
-	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
-		? `/book/${id}`
-		: '';
+	const routeWithId = isRouteDynamic ? `/book/${id}` : '';
 	const flowSubStage = subStage ? `/${subStage}` : '';
 	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
 	const keySuffix = key ? `/${key}` : '';
 	const queryString = getStringifiedQueryFromObject(
 		{
-			...getSelectionStateQuery({
-				date,
-				time,
-				tourId,
-				variantId,
-				pax,
-				instantCheckout,
-				couponCode,
-				whitelistedQueryparams,
-				...(airportTransferQuoteId && { airportTransferQuoteId }),
-			}),
+			...(!isRecommendationsStage &&
+				getSelectionStateQuery({
+					date,
+					time,
+					tourId,
+					variantId,
+					pax,
+					instantCheckout,
+					couponCode,
+					whitelistedQueryparams,
+					...(airportTransferQuoteId && { airportTransferQuoteId }),
+				})),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
 					trackConversion,
 				}),
 			...(source && { source }),
 			...(showFullScreenPax && { showFullScreenPax }),
+			...(isRecommendationsStage && { id, date, currencyCode }),
 			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
@@ -738,9 +751,9 @@ export const getDesktopFlowStage = (
 	booking: any,
 ) => {
 	const { date, time, tourId, isPaxOnSelectPage, airportTransferQuoteId } =
-		validSelectionInfo;
-	const { selectedDate } = booking;
-	const { flowType } = product;
+		validSelectionInfo ?? {};
+	const { selectedDate } = booking ?? {};
+	const { flowType } = product ?? {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
 
 	const isPrivateAirportTransfer =
@@ -794,7 +807,7 @@ export const getMobileFlowStage = (
 	booking: any,
 ) => {
 	const { date, time, tourId, pax } = validSelectionInfo;
-	const { selectedDate, selectedTime } = booking;
+	const { selectedDate, selectedTime } = booking ?? {};
 	const { flowType } = product || {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
 	const isPrivateAirportTransfer =

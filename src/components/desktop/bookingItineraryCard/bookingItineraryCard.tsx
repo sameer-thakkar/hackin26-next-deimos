@@ -24,7 +24,6 @@ import { Discount } from './components/discount';
 import { PaxDetail } from './components/paxDetail';
 import { Selection } from './components/selection';
 import { Summary } from './components/summary';
-import { BookingStateContext } from './hooks/BookingStateContext';
 import { useBookingCardCheckoutContext } from './hooks/useBookingCardCheckoutContext';
 import { useDiscountContext } from './hooks/useDiscountContext';
 
@@ -46,6 +45,7 @@ type BookingItineraryCardPropsType = {
 	getBookingRequest?: () => any;
 	paypalOnClick?: (...arg: any) => Promise<any> | void;
 	onPaymentCapture?: () => void;
+	id: string;
 };
 
 const Container = styled.div`
@@ -57,7 +57,8 @@ const Container = styled.div`
 	flex-direction: column;
 `;
 
-const BookingItineraryCard = ({
+export const BookingItineraryCard = ({
+	id,
 	seatNumbers,
 	onBookNowClick,
 	bookButtonLockStatus,
@@ -74,18 +75,18 @@ const BookingItineraryCard = ({
 	paypalOnClick,
 	onPaymentCapture,
 }: BookingItineraryCardPropsType) => {
-	const { booking, pricing, product } = useBookingCardCheckoutContext();
+	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
 	const { flowType, livePricingSupported } = product;
 
 	const isCombo = isComboVariant(pricing, booking.selectedVariantId);
-	const { hasFeeDiscountSection } = useDiscountContext();
+	const { hasFeeDiscountSection } = useDiscountContext({ id });
 	const areSelectionValidated = validateAllSelections({ booking, pricing });
 
 	const hidePricingBlock =
 		isCombo && isOnSelectPage && unchosenTourDateIndexes?.length !== 0;
 
-	usePromoContext({ isCombo });
+	usePromoContext({ isCombo, id });
 
 	const iternaryCardContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -96,7 +97,8 @@ const BookingItineraryCard = ({
 		<Sticky buffer={isOnSelectPage ? -24 : -32}>
 			<Container ref={iternaryCardContainerRef}>
 				<Banner
-					iternaryCardContainerRef={iternaryCardContainerRef}
+					id={id}
+					itineraryCardContainerRef={iternaryCardContainerRef}
 					hideDiscountSection={hidePricingBlock}
 				/>
 				<RenderOneOf
@@ -110,25 +112,31 @@ const BookingItineraryCard = ({
 					<ComboSelection
 						isOnSelectPage={isOnSelectPage}
 						scrollToTour={scrollToTour}
+						id={id}
 					/>
 					<>
-						<Selection seatNumbers={seatNumbers} />
+						<Selection id={id} seatNumbers={seatNumbers} />
 						<Conditional
 							if={
 								areSelectionValidated ||
 								isExternalSeatmapProduct(product)
 							}
 						>
-							<PaxDetail seatNumbers={seatNumbers} />
+							<PaxDetail
+								id={id}
+								seatNumbers={seatNumbers}
+								showTourIdBasedBreakup={false}
+							/>
 						</Conditional>
 					</>
 
 					<AirportTransferSelectionInfo />
 				</RenderOneOf>
 				<Conditional if={hasFeeDiscountSection && !hidePricingBlock}>
-					<Discount />
+					<Discount id={id} />
 				</Conditional>
 				<Summary
+					id={id}
 					hidePricingBlock={hidePricingBlock}
 					hasFeeDiscountSection={hasFeeDiscountSection}
 					onBookNowClick={onBookNowClick}
@@ -149,18 +157,8 @@ const BookingItineraryCard = ({
 				/>
 			</Container>
 			<Conditional if={!isOnSelectPage}>
-				<Cashback seatNumbers={seatNumbers} />
+				<Cashback seatNumbers={seatNumbers} id={id} />
 			</Conditional>
 		</Sticky>
 	);
 };
-
-const BookingItineraryCardContextWrapper = (
-	props: BookingItineraryCardPropsType,
-) => (
-	<BookingStateContext>
-		<BookingItineraryCard {...props} />
-	</BookingStateContext>
-);
-
-export default BookingItineraryCardContextWrapper;

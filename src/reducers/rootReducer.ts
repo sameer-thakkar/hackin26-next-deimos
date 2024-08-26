@@ -6,7 +6,9 @@ import { banners } from 'Reducers/banner';
 import { biLinkStore } from 'Reducers/biLink';
 import { blogPostsStore } from 'Reducers/blogs';
 import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
+import { breakup as breakupStore } from 'Reducers/breakup';
 import { calendarInvsStore } from 'Reducers/calendar';
+import { cartReducer } from 'Reducers/cart';
 import { categoriesStore } from 'Reducers/categories';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
 import { city } from 'Reducers/city';
@@ -44,7 +46,9 @@ import { userStore } from 'Reducers/user';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { voucherReducer } from 'Reducers/voucher';
 
-const rootReducer = combineReducers({
+export type TReducers = { [key: string]: any };
+
+export const reducers: TReducers = {
 	city,
 	page,
 	currencies,
@@ -92,6 +96,10 @@ const rootReducer = combineReducers({
 	poiStore,
 	itineraryStore,
 	promoStore,
-});
+	cartStore: cartReducer,
+	breakupStore,
+};
+
+const rootReducer = combineReducers(reducers);
 
 export default rootReducer;

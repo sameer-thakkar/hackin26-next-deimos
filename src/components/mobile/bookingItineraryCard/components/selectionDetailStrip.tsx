@@ -54,8 +54,10 @@ export const SelectionDetailStrip = ({
 	heading,
 	seatNumbers,
 	top,
+	id,
 }: {
 	heading: string;
+	id: string;
 	seatNumbers?: string[];
 	top: number;
 }) => {
@@ -73,7 +75,7 @@ export const SelectionDetailStrip = ({
 		<Layout ref={containerRef} $top={top} $elHeight={elHeight}>
 			<Container>
 				<Heading>{truncatedHeading}</Heading>
-				<Selection seatNumbers={seatNumbers} isMobileStrip />
+				<Selection id={id} seatNumbers={seatNumbers} isMobileStrip />
 			</Container>
 		</Layout>
 	);

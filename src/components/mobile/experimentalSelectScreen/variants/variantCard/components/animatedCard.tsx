@@ -42,6 +42,7 @@ type AnimatedCardProps = {
 	overrideMargin?: boolean;
 	fullComponentButton?: boolean;
 	isPaxInfo?: boolean;
+	showFullContent?: boolean;
 	defaultOpen?: boolean;
 	actionButtonText?: {
 		expand: string;
@@ -62,6 +63,7 @@ export const AnimatedCard = forwardRef(
 			overrideMargin = false,
 			fullComponentButton,
 			isPaxInfo,
+			showFullContent = false,
 			defaultOpen = false,
 			actionButtonText,
 		}: AnimatedCardProps,
@@ -100,11 +102,12 @@ export const AnimatedCard = forwardRef(
 
 		useEffect(() => {
 			if (contentRef.current) {
-				contentRef.current.style.maxHeight = isOpen
-					? `1000px`
-					: `${minHeightOverride}px`;
+				contentRef.current.style.maxHeight =
+					isOpen || showFullContent
+						? `1000px`
+						: `${minHeightOverride}px`;
 			}
-		}, [isOpen, minHeightOverride]);
+		}, [showFullContent, isOpen, minHeightOverride]);
 
 		return (
 			<ListWrapper
@@ -129,7 +132,7 @@ export const AnimatedCard = forwardRef(
 				<SecondaryContent ref={contentRef}>
 					{secondaryContent}
 				</SecondaryContent>
-				<Conditional if={showToggleButton}>
+				<Conditional if={showToggleButton && !showFullContent}>
 					<ToggleReadMoreButton
 						isPaxInfo={isPaxInfo}
 						isExpanded={isOpen}

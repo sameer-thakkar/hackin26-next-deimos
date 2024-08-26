@@ -125,6 +125,7 @@ export const Header = styled.div<{ headerPaddingBottom?: number }>`
 
 export interface ISlideUpPopupRef {
 	closePopup: () => void;
+	animationState: string;
 }
 
 export interface ISlideUpPoupup {
@@ -229,6 +230,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 			closePopup: () => {
 				closeClickEvent(MODAL_CLOSE_REASON.AUTOMATIC);
 			},
+			animationState,
 		};
 	});
 
