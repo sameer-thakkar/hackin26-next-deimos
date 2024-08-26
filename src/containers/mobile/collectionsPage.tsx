@@ -744,7 +744,7 @@ const CollectionsPage = ({
 			</Conditional>
 			<Conditional if={funFacts?.length}>
 				<LazyComponent>
-					<FunFactsSection poiName={poiName} funFacts={funFacts} />
+					<FunFactsSection funFacts={funFacts} />
 				</LazyComponent>
 			</Conditional>
 			<Conditional if={topReasonsToVisits?.length >= 2}>

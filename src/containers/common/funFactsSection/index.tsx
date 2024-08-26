@@ -33,13 +33,7 @@ import {
 	StyledMwebCarousel,
 } from './styles';
 
-const FunFactsSection = ({
-	funFacts,
-	poiName = '',
-}: {
-	funFacts: string[];
-	poiName: string;
-}) => {
+const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const swiperRef = useRef<SwiperRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -84,12 +78,6 @@ const FunFactsSection = ({
 				<div className='section-header'>
 					<div className='header-container'>
 						<div className='title'>{strings.DID_YOU_KNOW}</div>
-						<div className='subtitle'>
-							{strings.formatString(
-								strings.FUN_FACTS_ABOUT_POI,
-								poiName,
-							)}
-						</div>
 					</div>
 
 					<Conditional if={!isMobile && cardsList.length > 3}>
