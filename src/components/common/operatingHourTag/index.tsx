@@ -201,7 +201,7 @@ const OhTag = ({
 	const { operatingDaySchedules, isOpen }: any = operatingHoursInfo;
 
 	const onClick = () => {
-		if (!isOpen) return;
+		if (!isOpen && label === strings.CLOSED) return;
 		setShowOhTable(true);
 	};
 
