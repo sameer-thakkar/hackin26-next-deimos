@@ -209,7 +209,6 @@ const moduleExports = withTM(
 						}),
 					);
 
-
 					return config;
 				},
 				assetPrefix: ['ondemand', 'development'].includes(
@@ -230,6 +229,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

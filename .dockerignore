@@ -8,3 +8,6 @@ tests/
 !.next
 !.env.local
 !.env.test
+
+.next/cache
+node_modules_all
