@@ -229,6 +229,7 @@ const createBooking =
 		const {
 			product,
 			comment,
+			booking,
 			paymentGateway,
 			paymentCard,
 			paymentMethod,
@@ -284,6 +285,8 @@ const createBooking =
 				[CUSTOM_HEADER.PARTNER_TRACE_ID]: partnerTraceID,
 			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
+			[CUSTOM_HEADER.FINGERPRINT]:
+				booking?.fingerprintVisitorDetails?.sealedResult ?? '',
 		};
 		const baseRequest = getPostRequest(bookingData, reqHeaders);
 		const request = getBaseRequestOptions(getState(), baseRequest);

@@ -412,6 +412,7 @@ export const CUSTOM_HEADER = {
 	FORWARDED_COUNTRY_CODE: 'X-Forwarded-Country-Code',
 	PROMO_DETAILS: 'X-Promo-Details',
 	PARTNER_TRACE_ID: 'partner-trace-id',
+	FINGERPRINT: 'x-headout-fingerprint',
 };
 
 export const CHANNEL_NAME_ID_MAP = {
