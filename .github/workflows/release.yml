@@ -16,7 +16,7 @@ jobs:
               with:
                   node-version: '18.17.1'
             - name: Restore Node Modules
-              uses: actions/cache@v4
+              uses: actions/cache/restore@v4
               with:
                   path: ./node_modules_all
                   key: ${{ runner.os }}-nodejs-production-${{ hashFiles('yarn.lock') }}
