@@ -69,8 +69,19 @@ jobs:
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
                   echo 'Installing All Dependencies'
                   yarn
-            - name: Restore NEXT Build Cache
+            - name: Restore NEXT Build Cache for Production Environment
               uses: actions/cache@v4
+              if: matrix.env == 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
+                  restore-keys: |
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-
+                      ${{ runner.os }}-nextjs-
+            - name: Restore NEXT Build Cache for Other Environments
+              uses: actions/cache@v4
+              if: matrix.env != 'production'
               with:
                   path: |
                       ./.next/cache
