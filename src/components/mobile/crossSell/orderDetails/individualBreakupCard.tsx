@@ -5,6 +5,7 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -14,6 +15,7 @@ import { TotalPayable } from 'Components/mobile/compactBookingItineraryCard/comp
 import { ViewMoreOverlay } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/viewMoreOverlay';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { getBookingTgids } from 'Utils/stateUtils';
 
 const StyledContainer = styled.div`
 	height: 100%;
@@ -33,6 +35,9 @@ export const IndividualBreakupCard = ({
 	elRef: MutableRefObject<null | HTMLDivElement>;
 	tgid: string;
 }) => {
+	const { bookingTgids } = useSelector(state => ({
+		bookingTgids: getBookingTgids(state),
+	}));
 	const { getBookingCardInfo } = useBookingCardCheckoutContext({ id: tgid });
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
@@ -94,7 +99,7 @@ export const IndividualBreakupCard = ({
 				imageUrl={imageUrl}
 				tooltipRef={tooltipRef}
 				id={tgid}
-				showTourIdBasedBreakup
+				showTourIdBasedBreakup={bookingTgids?.length > 0}
 			/>
 			<TotalPayable
 				id={tgid}
