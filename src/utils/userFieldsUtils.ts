@@ -2,7 +2,7 @@ import { Booking } from 'src/types/booking';
 
 /**
  * Merges the userFields arrays from the given `bookings` object into a single array of userFields (booking.userFields),
- * removing any duplicate fields. Uniqueness is determined by the combination of field name, data type, and type.
+ * removing any duplicate fields. Uniqueness is determined by the combination of field name, data type, type, displayName and description.
  * Used for cart/cross-sell flow.
  * For single product flow, it just returns `userFields` array as is.
  *
@@ -23,21 +23,23 @@ export function mergeUserFields(bookings: { [id: number]: Booking }) {
 	);
 
 	for (let i = 0; i < maxLength; i++) {
-		const uniqueFields = new Map();
+		const orderedFields: any[] = [];
+		const seenFields = new Set<string>();
 
 		productIds.forEach(key => {
 			const userFields = bookings[key].userFields[i];
 			if (userFields) {
 				userFields.forEach(field => {
 					const fieldKey = `${field.name}_${field.dataType}_${field.type}_${field.displayName}_${field.description}`;
-					if (!uniqueFields.has(fieldKey)) {
-						uniqueFields.set(fieldKey, field);
+					if (!seenFields.has(fieldKey)) {
+						orderedFields.push(field);
+						seenFields.add(fieldKey);
 					}
 				});
 			}
 		});
 
-		mergedUserFields.push(Array.from(uniqueFields.values()));
+		mergedUserFields.push(orderedFields);
 	}
 
 	return mergedUserFields;

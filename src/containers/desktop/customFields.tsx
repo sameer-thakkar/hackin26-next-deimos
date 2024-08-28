@@ -116,7 +116,38 @@ class CustomFields extends React.Component<any, any> {
 		if (user) {
 			this.autofillFields();
 		}
+
+		this.ensureMergedUserFieldsDataParity();
 	}
+
+	ensureMergedUserFieldsDataParity = () => {
+		const { bookings } = this.props;
+
+		if (Object.keys(bookings).length <= 1) {
+			return;
+		}
+
+		const userFields = mergeUserFields(bookings);
+
+		userFields?.forEach((userField: any, customerIndex: any) => {
+			const fieldUpdates = userField
+				.map((field: any, index: any) => {
+					const { value } = field;
+					if (value !== '' && value !== undefined) {
+						return { index, value };
+					}
+					return null;
+				})
+				.filter(Boolean);
+
+			if (fieldUpdates.length > 0) {
+				this.updateMergedUserFields({
+					customerIndex,
+					fieldUpdates,
+				});
+			}
+		});
+	};
 
 	componentDidUpdate(prevProps: any = {}) {
 		const { user, booking } = this.props;
@@ -179,8 +210,12 @@ class CustomFields extends React.Component<any, any> {
 				);
 				this.updateMergedUserFields({
 					customerIndex: 0,
-					index: nameFieldIndex,
-					value: name,
+					fieldUpdates: [
+						{
+							index: nameFieldIndex,
+							value: name,
+						},
+					],
 				});
 				trackCheckoutFieldAdded({
 					fieldName: nameField.displayName,
@@ -201,8 +236,12 @@ class CustomFields extends React.Component<any, any> {
 				);
 				this.updateMergedUserFields({
 					customerIndex: 0,
-					index: emailFieldIndex,
-					value: email,
+					fieldUpdates: [
+						{
+							index: emailFieldIndex,
+							value: email,
+						},
+					],
 				});
 				trackCheckoutFieldAdded({
 					fieldName: emailField.displayName,
@@ -288,26 +327,23 @@ class CustomFields extends React.Component<any, any> {
 
 	updateMergedUserFields = ({
 		customerIndex,
-		index,
-		value,
-		countryCode = null,
+		fieldUpdates,
 	}: {
 		customerIndex: number;
-		index: number;
-		value: any;
-		countryCode?: string | null;
+		fieldUpdates: Array<{
+			index: number;
+			value: any;
+			countryCode?: string | null;
+		}>;
 	}) => {
 		const { bookings, onSetUserDetails } = this.props;
+
 		const bookingsArray = Object.values(
 			bookings as Record<number, Booking>,
 		);
 
 		const mergedFields = mergeUserFields(bookings);
-		if (!mergedFields?.[customerIndex]?.[index]) return;
-
-		const targetMergedField = mergedFields[customerIndex][index];
-		const { type, name, dataType, displayName } = targetMergedField;
-		const isPhoneField = name === FIELD_NAME.PHONE;
+		if (!mergedFields?.[customerIndex]) return;
 
 		bookingsArray.forEach(booking => {
 			let newUserFields = cloneDeep(
@@ -316,27 +352,41 @@ class CustomFields extends React.Component<any, any> {
 
 			if (!newUserFields[customerIndex]) return;
 
-			const matchingField = newUserFields[customerIndex].find(
-				field =>
-					field.type === type &&
-					field.name === name &&
-					field.dataType === dataType &&
-					field.displayName === displayName &&
-					field.description === targetMergedField.description,
-			);
+			let hasUpdates = false;
 
-			if (!matchingField) return;
+			fieldUpdates.forEach(({ index, value, countryCode }) => {
+				if (!mergedFields[customerIndex][index]) return;
 
-			if (isPhoneField) {
-				matchingField.value = `+${value.replace(/\D+/g, '')}`;
-				matchingField.unFormattedValue = value;
-				matchingField.countryDialCode = countryCode;
-			} else {
-				matchingField.value = value;
-				matchingField.edited = true;
+				const targetMergedField = mergedFields[customerIndex][index];
+				const { type, name, dataType, displayName } = targetMergedField;
+				const isPhoneField = name === FIELD_NAME.PHONE;
+
+				const matchingField = newUserFields[customerIndex].find(
+					field =>
+						field.type === type &&
+						field.name === name &&
+						field.dataType === dataType &&
+						field.displayName === displayName &&
+						field.description === targetMergedField.description,
+				);
+
+				if (!matchingField) return;
+
+				if (isPhoneField) {
+					matchingField.value = `+${value.replace(/\D+/g, '')}`;
+					matchingField.unFormattedValue = value;
+					matchingField.countryDialCode = countryCode || null;
+				} else {
+					matchingField.value = value;
+					matchingField.edited = true;
+				}
+
+				hasUpdates = true;
+			});
+
+			if (hasUpdates) {
+				onSetUserDetails(booking.id, newUserFields);
 			}
-
-			onSetUserDetails(booking.id, newUserFields);
 		});
 	};
 
@@ -355,9 +405,7 @@ class CustomFields extends React.Component<any, any> {
 
 		this.updateMergedUserFields({
 			customerIndex,
-			index,
-			value,
-			countryCode,
+			fieldUpdates: [{ index, value, countryCode }],
 		});
 
 		// Identify user

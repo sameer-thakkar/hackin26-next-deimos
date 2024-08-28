@@ -83,7 +83,7 @@ export const EXPERIMENTS = {
 	[CROSS_SELL_EXPERIMENT]: new Experiment(
 		CROSS_SELL_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[0, 100],
+		[10, 90],
 	),
 	[GOOGLE_PAY]: new Experiment(
 		GOOGLE_PAY,
