@@ -1946,6 +1946,11 @@
   dependencies:
     "@headout/pixie" "workspace:*"
 
+"@headout/espeon@^1.1.0":
+  version "1.1.0"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.1.0/4f08fe352d9c1dec9ecffb719758523504f92ec6#4f08fe352d9c1dec9ecffb719758523504f92ec6"
+  integrity sha512-mfjtzXBuLsZuTQuGqXAvBTaL1G6/AOBj3KDVS5OhM0OPRw1FPGD8scoaboie+CXjrue1lUZPecI7ML68OSfsIA==
+
 "@headout/fresh-aer@2.5.0":
   version "2.5.0"
   resolved "https://npm.pkg.github.com/download/@headout/fresh-aer/2.5.0/5af66a2d2f340b537853f7faa3f13e4aef4e5aa6#5af66a2d2f340b537853f7faa3f13e4aef4e5aa6"
