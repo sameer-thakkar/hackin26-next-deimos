@@ -63,7 +63,7 @@ export const TourNameWithCover = ({
 			<TourHeading
 				$allowOverflow
 				$allowOverflowTillLine={allowTitleOverflowTillLine}
-        data-qa-marker='od-product-name'
+				data-qa-marker='od-product-name'
 			>
 				{tourName}
 			</TourHeading>

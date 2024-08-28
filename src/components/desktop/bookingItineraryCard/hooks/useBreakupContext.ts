@@ -93,6 +93,6 @@ export const useBreakupContext = ({
 		membershipDiscount,
 		membershipDiscountAsString,
 		cartDiscount,
-		cartDiscountAsString
+		cartDiscountAsString,
 	};
 };

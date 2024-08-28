@@ -11,6 +11,7 @@ import {
 } from 'Utils/analytics';
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
@@ -20,7 +21,7 @@ import {
 	fetchPaymentToken,
 	handleChargeAction,
 } from 'Utils/paymentUtils';
-import { getBreakup } from 'Utils/stateUtils';
+import { getBreakup, getSandboxID } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -39,6 +40,7 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
@@ -47,7 +49,9 @@ import {
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
+	TOURID_WITH_FEES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 interface IBookingRequest {
@@ -238,6 +242,15 @@ const createBooking =
 		} = bookingRequest;
 		const { cardHolderName, cardLast4, cardFirst6, encryptedCardDetails } =
 			paymentCard;
+
+		const hsid = getSandboxID(getState());
+		const shouldRemoveBookingFeesExperimentResolution =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
+				hsid,
+				true,
+			)?.toUpperCase();
+
 		if (paymentToken) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
@@ -284,10 +297,15 @@ const createBooking =
 			...(partnerTraceID && {
 				[CUSTOM_HEADER.PARTNER_TRACE_ID]: partnerTraceID,
 			}),
+			...(TOURID_WITH_FEES.includes(Number(booking?.selectedTourId)) && {
+				[CUSTOM_HEADER.HEADOUT_FEES]:
+					shouldRemoveBookingFeesExperimentResolution,
+			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 			[CUSTOM_HEADER.FINGERPRINT]:
 				booking?.fingerprintVisitorDetails?.sealedResult ?? '',
 		};
+
 		const baseRequest = getPostRequest(bookingData, reqHeaders);
 		const request = getBaseRequestOptions(getState(), baseRequest);
 

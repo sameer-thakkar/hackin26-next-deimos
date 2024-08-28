@@ -122,6 +122,7 @@ import {
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
 	TOUR_PROPERTIES,
+	TOURID_WITH_FEES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
@@ -418,6 +419,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
+			hsid,
 			isFetchingBreakup,
 		} = this.props as any;
 		const { livePricingSupported } = product;
@@ -438,6 +440,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectedDate,
 			selectedTime,
 			selectedVariantId,
+			fetchingBreakup,
+			selectedTourId,
 		} = booking;
 		const defaultPaxType = getDefaultPaxType(pricing);
 		const selectedPax = selectionMap?.[defaultPaxType];
@@ -559,6 +563,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
+
+					const shouldTrackFeesExperiment = TOURID_WITH_FEES.includes(
+						Number(selectedTourId),
+					);
+
+					if (shouldTrackFeesExperiment) {
+						getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
+							hsid,
+						);
+					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();

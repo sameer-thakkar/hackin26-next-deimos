@@ -46,6 +46,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -58,6 +59,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getSelectedTourId,
@@ -82,6 +84,7 @@ import {
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
+	TOURID_WITH_FEES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -214,6 +217,7 @@ const SelectPaxScreenWrapper = styled.div<{
 
 type selectPaxScreenProps = {
 	id: string;
+	hsid: string;
 	params: any;
 	location: any;
 	product: any;
@@ -328,7 +332,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, product } = this.props;
+		const { id, booking, product, hsid } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const flowType = isMultiVariant
@@ -353,6 +357,17 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			tourId: selectedTourId,
 			'Flow Type': flowType,
 		});
+
+		const shouldTrackFeesExperiment = TOURID_WITH_FEES.includes(
+			Number(selectedTourId),
+		);
+
+		if (shouldTrackFeesExperiment) {
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
+				hsid,
+			);
+		}
 	};
 
 	renderContents = () => {
@@ -672,6 +687,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currencyCode = getCurrency(breakup)?.code;
 	const { name } = getDomainConfig(state) ?? {};
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+	const hsid = getSandboxID(state);
 
 	return {
 		id,
@@ -696,6 +712,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakup,
 		mbName: name,
 		checkoutMetadata,
+		hsid,
 		currencyCode,
 	};
 };

@@ -412,6 +412,7 @@ export const CUSTOM_HEADER = {
 	FORWARDED_COUNTRY_CODE: 'X-Forwarded-Country-Code',
 	PROMO_DETAILS: 'X-Promo-Details',
 	PARTNER_TRACE_ID: 'partner-trace-id',
+	HEADOUT_FEES: 'X-Headout-Fee-Experiment-Bucket',
 	FINGERPRINT: 'x-headout-fingerprint',
 };
 
@@ -2885,6 +2886,12 @@ export const HOHO_ALLOWED_CITIES = ['BARCELONA', 'PARIS'];
 
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
+
+export const TOURID_WITH_FEES = [
+	15975, 39382, 27607, 31586, 15364, 27784, 729, 19316, 13876, 17458, 25224,
+	13827, 26842, 22195, 4649, 19857, 49479, 11362, 15976, 56360, 679, 7391,
+	14631, 25376, 55426, 21528, 19793, 14619, 39035, 17802, 54456,
+];
 
 export const DEFAULT_REVIEWER_NAME = 'headout guest';
 

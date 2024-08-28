@@ -63,7 +63,10 @@ export const BillableCurrencyBanner = ({ id }: { id: string }) => {
 			<Conversion>
 				<CoversionLayout>
 					<Info />
-					<TextG3 $allowOverflow data-qa-marker='ot-currency-charged-banner'>
+					<TextG3
+						$allowOverflow
+						data-qa-marker='ot-currency-charged-banner'
+					>
 						{billableCurrency
 							? strings.formatString(
 									strings.MWEB_CHECKOUT_PAGE
@@ -114,7 +117,9 @@ export const TotalPayable = ({
 		<>
 			<Container ref={totalPayableRef}>
 				<Layout>
-					<Text data-qa-marker='ot-total-payable-text'>{strings.CP_TOTAL_PAYABLE}</Text>
+					<Text data-qa-marker='ot-total-payable-text'>
+						{strings.CP_TOTAL_PAYABLE}
+					</Text>
 					<Text>
 						{isTourTotalPayableVisible && selectedTourId
 							? tourPriceAsString
