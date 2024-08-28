@@ -12,7 +12,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const AppPushPageWrapper = styled.div`
-	height: calc(100vh - 9.25rem);
+	height: 100vh;
 	background: ${colors.DARK_PURPLE};
 
 	.inner-wrapper {

@@ -56,7 +56,6 @@ AppTickets.getInitialProps = async ({ query, store, asPath, req, res }) => {
 		return redirectTo(
 			res,
 			decodedTicketLink ?? APP_PUSH_PAGE.FALLBACK_DEEPLINK,
-			301,
 		);
 	}
 
