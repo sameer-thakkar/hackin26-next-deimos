@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { ProductPage } from '@headout/aqua';
@@ -643,7 +643,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 		]);
 
 		return (
-			<Fragment>
+			<>
 				<ProductCard
 					addItemToCartSelections={addItemToCartSelections}
 					cumulativeFinalPrice={cumulativeRetailPrice}
@@ -741,7 +741,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 					listingPrice={restProps?.listingPrice}
 					totalPayable={cumulativeRetailPrice}
 				/>
-			</Fragment>
+			</>
 		);
 	},
 );

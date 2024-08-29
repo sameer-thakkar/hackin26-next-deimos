@@ -15,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import { HeroBanner } from 'Components/common/crossSell/heroBanner/HeroBanner';
 import { RecommendationsLoader } from 'Components/common/crossSell/PageSkeleton';
 import { RecommendationCardViewTemplate } from 'Components/common/crossSell/recommendationViewTemplate';
+import { ErrorBoundary } from 'Components/common/errorBoundary';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { BottomBar } from 'Components/mobile/crossSell/bottomBar';
 import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDetails';
@@ -153,14 +154,9 @@ const RecommendationsPage = memo(
 			enabled: false,
 		});
 
-		const { id } = getQueryObjectFromUrl(router.asPath) as Record<
-			string,
-			string
-		>;
-
 		const { isCartLoading, isBaseProductUnavailable, isCartNotFound } =
 			useSynchronizedCartFetch({
-				tourGroupId: parseInt(id),
+				tourGroupId: parseInt(baseTourGroupId),
 				populateBreakup: true,
 				disableUserFieldsFetching: true,
 			});
@@ -217,9 +213,9 @@ const RecommendationsPage = memo(
 		]);
 
 		const onCartNotFoundCTAClicked = useCallback(() => {
-			deleteCart(id, hsid);
-			window.open(`/book/${id}/select/`, '_self');
-		}, [id]);
+			deleteCart(baseTourGroupId, hsid);
+			window.open(`/book/${baseTourGroupId}/select/`, '_self');
+		}, [baseTourGroupId]);
 
 		if (isOverallLoading || isCartLoading) {
 			return <RecommendationsLoader />;
@@ -234,47 +230,53 @@ const RecommendationsPage = memo(
 			!baseSelectedExperienceDate;
 
 		return (
-			<PageWrapper>
-				<Conditional if={isHeroBannerVisible}>
-					<HeroBanner />
-				</Conditional>
-				<Conditional if={!hideRecommendationProducts}>
-					<RecommendationCardViewTemplate
-						baseTourGroupId={baseTourGroupId}
-						currentCity={
-							cartRecommendationsData?.cities[0]?.displayName ??
-							''
+			<ErrorBoundary label='Recommendation List'>
+				<PageWrapper>
+					<Conditional if={isHeroBannerVisible}>
+						<HeroBanner />
+					</Conditional>
+					<Conditional if={!hideRecommendationProducts}>
+						<RecommendationCardViewTemplate
+							baseTourGroupId={baseTourGroupId}
+							currentCity={
+								cartRecommendationsData?.cities[0]
+									?.displayName ?? ''
+							}
+							productCardsData={
+								availableCartRecommendationProducts
+							}
+							selectedCardTourGroupId={selectedTourGroupId}
+							toggleHeroBanner={toggleHeroBanner}
+							updateSelectedTourGroupId={
+								updateSelectedTourGroupId
+							}
+						/>
+					</Conditional>
+					<Conditional if={bookingTgidsLength > 0}>
+						<CartOrderDetailsSwipeSheet
+							baseTgid={baseTourGroupId}
+							isOpen={isOrderDetailsSheetOpen}
+							closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
+						/>
+						<BottomBar
+							isSwipeSheetOpen={isOrderDetailsSheetOpen}
+							onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
+							onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
+						/>
+					</Conditional>
+					<Conditional
+						if={
+							isBaseProductUnavailable ||
+							(isCartNotFound && bookingTgidsLength === 0)
 						}
-						productCardsData={availableCartRecommendationProducts}
-						selectedCardTourGroupId={selectedTourGroupId}
-						toggleHeroBanner={toggleHeroBanner}
-						updateSelectedTourGroupId={updateSelectedTourGroupId}
-					/>
-				</Conditional>
-				<Conditional if={bookingTgidsLength > 0}>
-					<CartOrderDetailsSwipeSheet
-						baseTgid={baseTourGroupId}
-						isOpen={isOrderDetailsSheetOpen}
-						closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
-					/>
-					<BottomBar
-						isSwipeSheetOpen={isOrderDetailsSheetOpen}
-						onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
-						onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
-					/>
-				</Conditional>
-				<Conditional
-					if={
-						isBaseProductUnavailable ||
-						(isCartNotFound && bookingTgidsLength === 0)
-					}
-				>
-					<LiveInventoryModal
-						isMobile
-						onClick={onCartNotFoundCTAClicked}
-					/>
-				</Conditional>
-			</PageWrapper>
+					>
+						<LiveInventoryModal
+							isMobile
+							onClick={onCartNotFoundCTAClicked}
+						/>
+					</Conditional>
+				</PageWrapper>
+			</ErrorBoundary>
 		);
 	},
 	(_prevProps, _nextProps) => true,

@@ -1,4 +1,4 @@
-import { createRef, useEffect } from 'react';
+import { createRef, ErrorInfo, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
@@ -457,6 +457,11 @@ class AppElements extends App<Props> {
 		this.setCustomDimension();
 	}
 
+	componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+		// eslint-disable-next-line
+		console.log({ error, errorInfo, message: 'Error in app tsx' });
+	}
+
 	componentWillUnmount() {
 		Router.events.off(
 			'routeChangeStart',
@@ -852,7 +857,7 @@ class AppElements extends App<Props> {
 									<Error
 										statusCode={serverStatusCode}
 										location={location}
-										query={location.query}
+										query={location?.query}
 										err={err}
 									/>
 								</Conditional>
