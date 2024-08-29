@@ -99,7 +99,7 @@ export const IndividualBreakupCard = ({
 				imageUrl={imageUrl}
 				tooltipRef={tooltipRef}
 				id={tgid}
-				showTourIdBasedBreakup={bookingTgids?.length > 0}
+				showTourIdBasedBreakup={bookingTgids?.length > 1}
 			/>
 			<TotalPayable
 				id={tgid}

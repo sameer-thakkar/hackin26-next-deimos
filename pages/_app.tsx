@@ -131,6 +131,7 @@ import {
 	RTL_LANGUAGE_CODES,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	TGID_INDEPENDENT_BOOKING_FLOW_STAGES,
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -1042,6 +1043,9 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		if (
 			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
 				pathname?.includes(`/${route}/`),
+			) &&
+			!TGID_INDEPENDENT_BOOKING_FLOW_STAGES.some(route =>
+				pathname?.includes(`/${route}`),
 			)
 		) {
 			if (host.startsWith('book.')) {
