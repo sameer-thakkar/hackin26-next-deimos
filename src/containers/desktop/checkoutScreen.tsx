@@ -572,6 +572,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						getABTestingVariantBySandboxId(
 							EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
 							hsid,
+							false,
+							{
+								'Tour ID': selectedTourId,
+							},
 						);
 					}
 
