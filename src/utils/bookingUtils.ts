@@ -1267,7 +1267,7 @@ export const getBookingData = ({
 }: any) => {
 	const booking = bookings[product?.id];
 	const pricing = pricingMap[product?.id];
-	const { language, fingerprintVisitorDetails } = booking;
+	const { language, fingerprintVisitorDetails, browserInfo } = booking;
 	const clientCurrency = getClientCurrency(pricing);
 	const couponCode = getAppliedPromoCode(booking);
 	const finalPrice = getPricePayable(breakup);
@@ -1294,6 +1294,7 @@ export const getBookingData = ({
 		couponCode,
 		externalPaymentSourceInfo,
 		threeDSFailureRedirectUrl,
+		browserInfo: browserInfo ?? null,
 	};
 
 	let fingerPrintDetails = null;

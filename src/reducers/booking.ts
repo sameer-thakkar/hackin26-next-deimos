@@ -1318,6 +1318,21 @@ export const bookings = (
 			};
 		}
 
+		case ActionTypes.SET_ADYEN_BROWSER_INFO: {
+			const { id, browserInfo } = action;
+			let booking = state?.[id];
+
+			booking = {
+				...booking,
+				browserInfo,
+			};
+
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		default:
 			return state;
 	}

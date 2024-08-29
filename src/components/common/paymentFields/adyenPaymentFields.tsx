@@ -6,7 +6,8 @@ import {
 	useRef,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
+import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import AdyenCheckout from '@adyen/adyen-web';
 
 import Icon from '@headout/aer/src/atoms/Icon';
@@ -43,7 +44,9 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getProduct, getSandboxID } from 'Utils/stateUtils';
+import { getBooking, getSandboxID } from 'Utils/stateUtils';
+
+import { setBookingBrowserInfo } from 'Actions/booking';
 
 import {
 	ADYEN,
@@ -104,6 +107,13 @@ const AdyenPaymentFields = ({
 	const isActiveExpiryField = activeField === ADYEN.FIELD_TYPE.EXPIRY_DATE;
 	const isActiveCVVField = activeField === ADYEN.FIELD_TYPE.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
+	const dispatch = useDispatch();
+	const {
+		query: { id },
+	} = useRouter();
+	const booking = useSelector((state: RootStateOrAny) =>
+		getBooking(state, id),
+	);
 
 	const isCheckoutExperiment =
 		isMobile &&
@@ -232,7 +242,15 @@ const AdyenPaymentFields = ({
 	};
 
 	const handleChange = (props: any) => {
-		const { errors, valid, isValid } = props;
+		const { errors, valid, isValid, data } = props;
+		if (!booking?.browserInfo) {
+			dispatch(
+				setBookingBrowserInfo({
+					id: id as string,
+					browserInfo: data?.browserInfo,
+				}),
+			);
+		}
 		const isIsValidObjectAvailable = isNonEmptyObject(valid);
 		setIsFieldEmpty(props);
 		setAdyenFieldErrors({
