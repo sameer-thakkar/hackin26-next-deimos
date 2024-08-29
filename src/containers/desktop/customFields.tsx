@@ -1077,7 +1077,7 @@ class CustomFields extends React.Component<any, any> {
 			userFields = mergeUserFields(this.props.bookings);
 		}
 
-		const primaryCustomerFormData = userFields?.[0].map(
+		const primaryCustomerFormData = userFields?.[0]?.map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
 
