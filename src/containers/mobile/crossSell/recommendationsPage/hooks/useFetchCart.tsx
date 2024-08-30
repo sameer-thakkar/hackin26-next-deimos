@@ -12,14 +12,13 @@ import {
 } from 'Utils/fetchUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { QUERY_KEYS, queryClient } from 'Utils/queryClient';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { bulkResetBookingStore, setCartBookingObjects } from 'Actions/booking';
 import { receiveCartBreakup } from 'Actions/breakup';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 import { CROSS_SELL_EVENT_PROPERTIES } from '../../providers/Analytics';
 
@@ -43,7 +42,7 @@ const fetchCart = async ({
 }) => {
 	if (!tourGroupId) return;
 
-	const hostName = getApiCDNBaseUrlV2({ state });
+	const hostName = getApiBaseUrl();
 
 	const tgidVsCartSelections: Record<string | number, CartItem> = {};
 	const currencyParam = getApiCurrencyParameter(state, currencyCode);
