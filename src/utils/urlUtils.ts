@@ -72,6 +72,14 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 };
 
+export const getApiCDNSearchUrl = ({ state = {} }) => {
+	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
+		return getApiBaseUrl();
+	}
+
+	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH;
+};
+
 /**
  *
  * @returns string - The base URL of the server

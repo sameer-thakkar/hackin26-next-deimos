@@ -8,7 +8,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNSearchUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
@@ -47,7 +47,9 @@ export const fetchSearchResults =
 		const langParam = getApiLanguageParameter(lang);
 		const url =
 			nextPageUrl ||
-			`${getApiBaseUrl()}/api/v2/search/${type}?q=${query}${getCityNameQuery(
+			`${getApiCDNSearchUrl({
+				state: getState(),
+			})}/api/v2/search/${type}?q=${query}${getCityNameQuery(
 				cityCode,
 			)}&limit=${limit}${langParam}${currencyParam}`;
 		dispatch(incrementAPICount());

@@ -10,6 +10,7 @@ function JS_REPLACEMENTS() {
 		'www.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.deimos.${endpoint}`,
 		'api.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
 		'api-ho.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
+		'search.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
 		'headout-calipso.headout-calipso.svc.cluster.local': `calipso.${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.svc.cluster.local`,
 		'"test"': '"ondemand"',
 	};

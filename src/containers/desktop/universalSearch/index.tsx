@@ -14,7 +14,9 @@ import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import { Arrow } from 'Assets/svg/homePage';
 
+import useABTesting from 'Hooks/useABTesting';
 import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
+import useNativeSearch from 'Hooks/useNativeSearch';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
 	handleSearchBarDropdownEvent,
@@ -40,6 +42,7 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -86,15 +89,40 @@ const UniversalSearch = ({
 	const [hoveredItem, setHoveredItem] = useState(0);
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
-	const {
+
+	const searchExperimentVariant = useABTesting({
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.SEARCH_EXPERIMENT,
+		noTrack: false,
+	});
+	const isNativeSearch = searchExperimentVariant === VARIANTS.TREATMENT;
+
+	let {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-	} = useSearchResults(universalInputValue);
+	} = useSearchResults(isNativeSearch ? '' : universalInputValue);
+
+	const {
+		isFetchingResults: isNativeSearchFetchingResults,
+		topCitySearchCodeResults: nativeSearchTopCitySearchCodeResults,
+		topProductSearchCodeResults: nativeSearchTopProductSearchCodeResults,
+		topCollectionsSearchCodeResults:
+			nativeSearchTopCollectionsSearchCodeResults,
+	} = useNativeSearch(isNativeSearch ? universalInputValue : '', lang);
+
+	if (isNativeSearch) {
+		isFetchingResults = isNativeSearchFetchingResults;
+		topCitySearchCodeResults = nativeSearchTopCitySearchCodeResults;
+		topProductSearchCodeResults = nativeSearchTopProductSearchCodeResults;
+		topCollectionsSearchCodeResults =
+			nativeSearchTopCollectionsSearchCodeResults;
+	}
 
 	const { closeByCities } = useFetchCloseByCities({
 		shouldFetchClosebyCities,
+		isNativeSearch,
+		language: lang,
 	});
 
 	const recentCitySearches = getRecentEntitiesFromLocalStore(
@@ -280,6 +308,7 @@ const UniversalSearch = ({
 		universalInputValue,
 		citiesMap,
 		lang,
+		isNativeSearch,
 	});
 	const showSearchResultsPageLink =
 		universalInputValue && combinedSearchResults.length;

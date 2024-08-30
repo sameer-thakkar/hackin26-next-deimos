@@ -18,8 +18,9 @@ Please use `yarn` and **NOT** `npm`.
 ```
 $ yarn
 ```
+
 > **Helpful Tip (hopefully)**
-> 
+>
 > If you are getting any errors related to permission issues with aer ( or any other modules ) during this step, see [this slack thread](https://headout.slack.com/archives/C2D26M866/p1721379884040949)
 
 ### Environment Variables
@@ -32,6 +33,7 @@ NEXT_PUBLIC_BASE_HOST = 'www.headout.com'
 NEXT_PUBLIC_API_BASE_URL = 'https://www.headout.com'
 NEXT_PUBLIC_API_CDN_BASE_URL = 'https://api.headout.com'
 NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS = 'https://api-ho.headout.com'
+NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH = 'https://search.headout.com'
 NEXT_PUBLIC_API_BASE_URL_INTERNAL = 'https://www.headout.com'
 NEXT_PUBLIC_CDN_BASE_URL = 'https://assets-web.headout.com'
 NEXT_PUBLIC_NODE_ENV = 'development'

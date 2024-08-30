@@ -70,6 +70,7 @@ const SearchResultsElements = ({
 		'search-result-section': isSearchResults,
 		'top-collection-section': isTopCollections,
 	});
+
 	return (
 		<ResultSection className={resultSectionClassName}>
 			<Conditional if={title}>
@@ -129,10 +130,11 @@ const SearchResultsElements = ({
 								if (!imageUrl) imageUrl = result?.imageURL;
 								pageLinkHref = isRecentSearches
 									? recentSearchCityAs
-									: urlSlugs &&
-									  urlSlugs[
-											lang ? lang.toUpperCase() : 'EN'
-									  ];
+									: urlSlug ??
+									  (urlSlugs &&
+											urlSlugs[
+												lang ? lang.toUpperCase() : 'EN'
+											]);
 								break;
 							case 'collections':
 								pageLinkHref = isRecentSearches
@@ -150,6 +152,7 @@ const SearchResultsElements = ({
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
 							pageLinkHref =
+								urlSlug ??
 								urlSlugs?.[lang?.toUpperCase() || 'EN'];
 						}
 						if (isTopCollections) {

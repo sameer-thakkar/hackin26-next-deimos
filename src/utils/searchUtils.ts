@@ -59,6 +59,7 @@ export const getCombinedSearchResults = ({
 	universalInputValue,
 	citiesMap,
 	lang,
+	isNativeSearch = false,
 }: {
 	topCitySearchCodeResults: Array<Object>;
 	topProductSearchCodeResults: Array<Object>;
@@ -66,6 +67,7 @@ export const getCombinedSearchResults = ({
 	universalInputValue: string;
 	citiesMap: any;
 	lang: string;
+	isNativeSearch?: boolean;
 }) => {
 	const collectionResults = labelResults({
 		arr: topCollectionsSearchCodeResults,
@@ -91,25 +93,47 @@ export const getCombinedSearchResults = ({
 
 	combinedResults.forEach(results => {
 		let pageHref, countryAndCityDescription;
-		const { cityCode, urlSlugs, id, cityName, searchType } = results;
-		const countryName = getCityCountryName(citiesMap, cityCode);
+		const {
+			cityCode,
+			urlSlugs,
+			id,
+			cityName,
+			searchType,
+			urlSlug,
+			city,
+			code: nativeCityCode,
+			country,
+		} = results;
+		const countryName =
+			isNativeSearch && country
+				? country.displayName
+				: getCityCountryName(
+						citiesMap,
+						isNativeSearch ? city.code : cityCode,
+				  );
 
 		switch (searchType) {
 			case SEARCH_ENTITY_TYPE.CITY:
-				pageHref = urlSlugs[lang?.toUpperCase() || 'EN'];
+				pageHref = isNativeSearch
+					? urlSlug
+					: urlSlugs[lang?.toUpperCase() || 'EN'];
 				countryAndCityDescription = countryName;
 				break;
 			case SEARCH_ENTITY_TYPE.COLLECTION:
-				pageHref = `${lang ? `/${lang}` : ''}/collection/${id}`;
+				pageHref = isNativeSearch
+					? urlSlug
+					: `${lang ? `/${lang}` : ''}/collection/${id}`;
 				countryAndCityDescription = getCityCountryDescription({
-					cityName,
+					cityName: isNativeSearch ? city.displayName : cityName,
 					countryName,
 				});
 				break;
 			case SEARCH_ENTITY_TYPE.PRODUCT:
-				pageHref = `${lang ? `/${lang}` : ''}/tour/${id}`;
+				pageHref = isNativeSearch
+					? urlSlug
+					: `${lang ? `/${lang}` : ''}/tour/${id}`;
 				countryAndCityDescription = getCityCountryDescription({
-					cityName,
+					cityName: isNativeSearch ? city.displayName : cityName,
 					countryName,
 				});
 				break;
