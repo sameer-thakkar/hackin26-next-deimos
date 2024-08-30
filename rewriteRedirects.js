@@ -225,7 +225,7 @@ const externalRewrites = [
 	},
 	{
 		source: '/careers/',
-		destination: 'https://headout.framer.website/',
+		destination: 'https://headout.framer.website/careers/',
 	},
 	{
 		source: '/about-us/',
