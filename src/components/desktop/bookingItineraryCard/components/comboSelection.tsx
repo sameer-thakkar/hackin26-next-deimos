@@ -362,7 +362,7 @@ const TourSelectionAndPax = ({
 							onClick={() => scrollToTour?.(tourNumber - 1)}
 							data-qa-marker={`select-it-date-${tourNumber}`}
 						>
-							{strings.SELECT_A_DATE}
+							{strings.SELECT_DATE}
 						</SelectDateLabel>
 					</RenderOneOf>
 				</DescriptionLayout>

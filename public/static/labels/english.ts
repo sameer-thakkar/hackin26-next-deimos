@@ -1544,7 +1544,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 	SELECT_DATE_TO_PROCEED: 'Please select a date to proceed',
-	SELECT_A_DATE: 'Select a date',
+	SELECT_DATE: 'Select a date',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

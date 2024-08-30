@@ -1641,6 +1641,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	SIMILAR_EXPERIENCES: 'Soortgelijke ervaringen die je leuk zou vinden',
 	NUMBER_OF_PAYMENT_METHODS: '{0} opties beschikbaar',
+	SELECT_PAYMENT_METHOD: 'Selecteer een betaalmethode om verder te gaan.',
 
 	RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: 'Wijziging in uitvoering',

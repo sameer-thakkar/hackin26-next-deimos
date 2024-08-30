@@ -514,7 +514,7 @@ const RegularCalendar = ({
 			firstMonth = null,
 			secondMonth = null;
 		const monthsList = dayjs.months().map(x => x.toLowerCase());
-		const monthsShortList = dayjs.monthsShort();
+		const monthsShortList = dayjs.months();
 		let prevIndex,
 			nextIndex,
 			rangeStr = '',

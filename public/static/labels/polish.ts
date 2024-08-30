@@ -1936,7 +1936,7 @@ export const PL = {
 		PLAY_INFO: 'Ta sztuka jest dwuczęściowym spektaklem.',
 	},
 	SELECT_DATE_TO_PROCEED: 'Wybierz datę, aby kontynuować',
-	SELECT_A_DATE: 'Wybierz datę',
+	SELECT_DATE: 'Wybierz datę',
 	OUR_PARTNERS_WORLDWIDE: 'Nasi zaufani partnerzy na całym świecie',
 	CONTINUE: 'Kontynuuj',
 	PICK_ANOTHER_DATE: 'Wybierz inną datę',

@@ -1645,7 +1645,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 								scrollToTour?.(index);
 							}}
 						>
-							{strings.SELECT_A_DATE}
+							{strings.SELECT_DATE}
 						</SelectDate>
 					</TourPaxBreakupSection>
 					<TourPaxBreakupSection>
