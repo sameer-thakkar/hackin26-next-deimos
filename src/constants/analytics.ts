@@ -362,6 +362,8 @@ export const ANALYTICS_EVENTS = {
 		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
 		CATEGORY_FILTER_CLICKED: 'Category Filter Clicked',
 		CATEGORY_CTA_CLICKED: 'Category Page CTA Clicked',
+		COLLECTION_CARD_DESCRIPTORS_HOVERED: 'Descriptors Hover',
+		COLLECTION_CARD_IMAGE_VIEWED: 'Card Image Viewed',
 	},
 	PAGINATION_CLICKED: 'Pagination Clicked',
 	HIGHILIGHTS_CARD_EXPANDED: 'Highlights Card Expanded',

@@ -20,6 +20,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
@@ -39,6 +40,7 @@ import {
 	getCollectionCardById,
 	getCurrentCity,
 	getDeviceType,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -53,7 +55,12 @@ import {
 import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
-import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
+import {
+	fetchCollections,
+	fetchCollectionsInfoById,
+	fetchCollectionsInfoByIdSections,
+	fetchListByCollectionsById,
+} from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProductCards } from 'Thunks/product';
 import { fetchReviewsByCollection } from 'Thunks/review';
@@ -67,6 +74,7 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
 	DEVICE_TYPE,
+	HSID_DEFAULT_VALUE,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
@@ -74,6 +82,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -102,12 +111,14 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 const Error = dynamic(() => import('pages/_error'), {
 	loading: PageLoader,
 });
+
 const CollectionsDesktopPage = dynamic(
 	() => import('Containers/desktop/collectionsPage'),
 	{
 		loading: PageLoader,
 	},
 );
+
 const CollectionsMobilePage = dynamic(
 	() => import('Containers/mobile/collectionsPage'),
 	{
@@ -116,16 +127,25 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = (props: any) => {
-	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
+	const {
+		id,
+		query = {},
+		error,
+		statusCode,
+		prismicLongFormUID,
+	} = props;
 	const { collectionInfo, currentCity } = useSelector(state => {
 		return {
 			collectionInfo: getCollectionById(state, id),
 			currentCity: getCurrentCity(state),
 		};
 	});
+
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
-	const isDesktop = PlatformUtils.isDesktop();
+	const isDesktop = useSelector(
+		state => getDeviceType(state) === DEVICE_TYPE.DESKTOP,
+	);
 
 	const prismicLongFormContent = useCSRLongform(
 		prismicLongFormUID,
@@ -179,41 +199,50 @@ const CollectionsPage = (props: any) => {
 				value: recentlyViewedCollectionObj,
 			});
 
-			const comparisonTableInfo =
-				collectionSectionProductMap[
-					COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS
-				];
-			const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
-			const sectionsInfo =
-				collectionSectionProductMap[
-					COLLECTION_PAGE_SECTIONS.COLLECTION
-				];
-			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
-			const carouselSections =
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
-			// #REVERT: add IS_PINNED_CARD_PRESENT back here
-			sendVariableToDataLayer({
-				name: ANALYTICS_PROPERTIES.IS_COMPARISON_CARD_PRESENT,
-				value: isDesktop
-					? !!(picksInfoIds?.length >= 1 && picksInfoIds.length <= 3)
-					: !!(
-							picksInfoIds?.length >= 1 &&
-							picksInfoIds?.length <= 3 &&
-							!sectionTourGroupIds.length &&
-							!carouselSections.length
-					  ),
-			});
+			if (collectionSectionProductMap) {
+				const comparisonTableInfo =
+					collectionSectionProductMap[
+						COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS
+					];
+				const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+				const sectionsInfo =
+					collectionSectionProductMap[
+						COLLECTION_PAGE_SECTIONS.COLLECTION
+					];
+				const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
+				const carouselSections =
+					collectionSectionProductMap[
+						COLLECTION_PAGE_SECTIONS.CAROUSEL
+					];
 
-			trackPageView({
-				pageType: PAGE_TYPE.COLLECTION,
-				'Layout Type': COLLECTION_TYPE.POI,
-				'Headout Picks': picksInfoIds.length,
-				'Experiences Shown': sectionTourGroupIds.length,
-				...(query?.clusterId !== null &&
-					query?.clusterId !== undefined && {
-						'Cluster ID': query.clusterId,
-					}),
-			});
+				// #REVERT: add IS_PINNED_CARD_PRESENT back here
+
+				sendVariableToDataLayer({
+					name: ANALYTICS_PROPERTIES.IS_COMPARISON_CARD_PRESENT,
+					value: isDesktop
+						? !!(
+								picksInfoIds?.length >= 1 &&
+								picksInfoIds.length <= 3
+						  )
+						: !!(
+								picksInfoIds?.length >= 1 &&
+								picksInfoIds?.length <= 3 &&
+								!sectionTourGroupIds.length &&
+								!carouselSections.length
+						  ),
+				});
+
+				trackPageView({
+					pageType: PAGE_TYPE.COLLECTION,
+					'Layout Type': COLLECTION_TYPE.POI,
+					'Headout Picks': picksInfoIds.length,
+					'Experiences Shown': sectionTourGroupIds.length,
+					...(query?.clusterId !== null &&
+						query?.clusterId !== undefined && {
+							'Cluster ID': query.clusterId,
+						}),
+				});
+			}
 		}
 	}, [id]);
 
@@ -335,10 +364,9 @@ CollectionsPage.getInitialProps = async ({
 		useOldDesign,
 	} = collectionBasicInfo;
 
-	const earlyCollectionFetchPromise = store.dispatch(
-		fetchCollectionsInfoById({
+	const earlyCollectionSectionsFetchPromise = store.dispatch(
+		fetchCollectionsInfoByIdSections({
 			id,
-			offset: query?.offset ? Number(query?.offset) : 0,
 			params: paginationParams,
 			cityCode: paramCityCode,
 			lang,
@@ -388,7 +416,9 @@ CollectionsPage.getInitialProps = async ({
 
 	const urlSlugs = urlSlugsMutable;
 	const pagePromisesList = [
-		earlyCollectionFetchPromise,
+		earlyCollectionSectionsFetchPromise,
+		// earlyCollectionFetchPromise,
+		// earlyListByCollectionFetchPromise,
 		store.dispatch(
 			fetchPoiInfo({
 				collectionId: id,

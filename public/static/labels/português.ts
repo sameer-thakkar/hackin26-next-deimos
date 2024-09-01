@@ -1467,6 +1467,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	WELCOME_TOAST: 'Bem-vindo(a) {0}',
 	//collection page/footer
 	PLUS_MORE: '+{0} mais',
+	MORE: 'mais',
 
 	AVAILABLE_ONLY_ON_DATE: 'A experiência está disponível apenas nesta data.',
 	AVAILABLE_ONLY_ON_TIME:

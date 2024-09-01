@@ -1502,6 +1502,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	WELCOME_TOAST: 'Bienvenido(a) {0}',
 	//collection page/footer
 	PLUS_MORE: 'Ver +{0}',
+	MORE: 'más',
 
 	AVAILABLE_ONLY_ON_DATE:
 		'Esta experiencia solo está disponible en esta fecha',

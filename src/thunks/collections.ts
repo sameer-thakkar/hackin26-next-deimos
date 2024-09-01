@@ -59,7 +59,7 @@ type FetchCollectionBasicArgs = {
 	collectionIds: number | Array<number>;
 };
 
-export const fetchCollectionsInfoById =
+export const fetchCollectionsInfoByIdSections =
 	({
 		id,
 		params,
@@ -183,6 +183,131 @@ export const fetchCollectionsInfoById =
 						url,
 					),
 				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchCollectionsInfoById =
+	({
+		id,
+		cityCode,
+		lang,
+	}: FetchCollectionInfoByIdArgs): ThunkAction<
+		void,
+		any,
+		unknown,
+		Action<string>
+	> =>
+	(dispatch, getState) => {
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
+
+		const queryParams = [secondaryCityParam, currencyParam, langParam];
+
+		const queryString = queryParams.filter(query => !!query).join('&');
+
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v1/collection/?ids[]=${id}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		dispatch(requestCollectionById(Number(id)));
+		dispatch(incrementAPICount());
+
+		const options = getBaseRequestOptions(getState());
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(incrementAPICount());
+				const { collections } = json;
+				const collection = collections[0];
+				dispatch(
+					receiveCollectionById(
+						Number(collection.id),
+						collection,
+						url,
+					),
+				);
+			})
+			.catch(err => {
+				dispatch(incrementAPICount());
+				dispatch(
+					receiveCollectionById(
+						Number(id),
+						{
+							apiError: {
+								statusCode: err.status,
+							},
+						},
+						url,
+					),
+				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchListByCollectionsById =
+	({
+		id,
+		lang,
+		params,
+		limit = PRODUCTS_GRID_DEFAULT_COUNT,
+	}: FetchCollectionInfoByIdArgs): ThunkAction<
+		void,
+		any,
+		unknown,
+		Action<string>
+	> =>
+	(dispatch, getState) => {
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const limitParam = `limit=${limit}`;
+		const queryParams = [currencyParam, langParam, limitParam];
+		const queryString = queryParams.filter(query => !!query).join('&');
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v6/tour-groups/list-by/collection/${id}?${queryString}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		const options = getBaseRequestOptions(getState());
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				const {
+					collection,
+					city: { cityCode },
+					pageData,
+				} = json;
+
+				const { id } = collection;
+				const { items, nextUrl } = pageData;
+
+				dispatch(
+					receiveProductList({
+						cityCode,
+						params,
+						response: {
+							pageData,
+						},
+						nextPage: nextUrl !== null,
+						url,
+					}),
+				);
+
+				dispatch(receiveProducts({ productCards: items }));
+			})
+			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);

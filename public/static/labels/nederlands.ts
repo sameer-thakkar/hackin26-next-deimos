@@ -1451,6 +1451,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	WELCOME_TOAST: 'Welkom {0}', // {0} -> user's name
 	//collection page/footer
 	PLUS_MORE: '+{0} meer',
+	MORE: 'meer',
 
 	AVAILABLE_ONLY_ON_DATE: 'Deze ervaring is alleen beschikbaar op deze datum',
 	AVAILABLE_ONLY_ON_TIME:

@@ -1490,6 +1490,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WELCOME_TOAST: 'Bonjour {0}', // {0} -> user's name
 	//collection page/footer
 	PLUS_MORE: '+ {0}',
+	MORE: 'plus',
 
 	AVAILABLE_ONLY_ON_DATE:
 		"Cette expérience n'est disponible qu'à cette date.",

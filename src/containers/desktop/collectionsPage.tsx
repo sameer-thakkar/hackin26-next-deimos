@@ -36,6 +36,7 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
@@ -43,7 +44,7 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -52,12 +53,14 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -69,6 +72,12 @@ const SectionsTabCarousel = dynamic(
 );
 const ProductCardList = dynamic(
 	() => import('Components/common/productCardList'),
+);
+const FullWidthProductCard = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'FullWidthProductCard' */ 'Containers/desktop/fullWidthProductCard'
+		),
 );
 const ProductCardGrid = dynamic(
 	() => import('Components/common/productCardGrid'),
@@ -291,6 +300,11 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 		margin: 3rem auto 0 auto;
 	}
 
+	&.product-cards {
+		margin: 6rem auto 0 auto;
+		gap: 2.875rem;
+	}
+
 	&.carousel-sections {
 		margin: 0 auto 3rem auto;
 	}
@@ -345,6 +359,8 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
+	const [isRevampedCollectionCards, setIsRevampedCollectionCards] =
+		useState(false);
 
 	const {
 		id,
@@ -381,23 +397,42 @@ const CollectionsPage = ({
 		content,
 		recommendedDuration,
 	} = poiInfo ?? {};
+
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
+
+	const hsid = useSelector(getSandboxID);
+
+	useEffect(() => {
+		const useRevampedCollectionCards =
+			hsid &&
+			hsid !== HSID_DEFAULT_VALUE &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP,
+				hsid,
+			) === VARIANTS.SHOW_NEW_COLLECTION_CARDS;
+
+		setIsRevampedCollectionCards(useRevampedCollectionCards);
+	}, [hsid, HSID_DEFAULT_VALUE]);
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
 		comparisonTableInfo;
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
+
 	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
+
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
+
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
@@ -439,6 +474,7 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
+
 	const showCollectionRating = shouldShowCollectionRating(ratingsInfo);
 	const ratingsOHClassNames = classNames('ratings-oh', {
 		'ratings-hidden': !showCollectionRating,
@@ -454,10 +490,12 @@ const CollectionsPage = ({
 			title: section.title,
 		}),
 	}));
-	const hasCarouselSections = !!carouselSections?.length;
 
+	const hasCarouselSections = !!carouselSections?.length;
 	let highlightTGID;
+
 	const { product_id, utm_source, utm_medium } = query;
+
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
 		highlightTGID = Number(product_id);
 	}
@@ -467,28 +505,54 @@ const CollectionsPage = ({
 	);
 
 	if (hasValidHighlightedTGID) {
-		if (!hasCarouselSections) {
-			filteredProductIdList = productIds.filter(
-				id => id !== highlightTGID,
-			);
-			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
-				filteredProductIdList.unshift(pinnedCardsId[0]);
-			filteredProductIdList = filteredProductIdList.slice(0, 8);
+		if (!isRevampedCollectionCards) {
+			if (!hasCarouselSections) {
+				filteredProductIdList = productIds.filter(
+					id => id !== highlightTGID,
+				);
+
+				if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
+					filteredProductIdList.unshift(pinnedCardsId[0]);
+
+				filteredProductIdList = filteredProductIdList.slice(0, 8);
+			} else {
+				carouselSections = carouselSections
+					.map(({ tourGroupIds, ...section }) => ({
+						...section,
+						tourGroupIds: tourGroupIds?.filter(
+							id => id !== highlightTGID,
+						),
+					}))
+					.filter(section => section.tourGroupIds?.length); //filters out empty arrays
+			}
+
+			pinnedCardsId = [highlightTGID];
+			pinnedCardSectionTitle = '';
 		} else {
-			carouselSections = carouselSections
-				.map(({ tourGroupIds, ...section }) => ({
-					...section,
-					tourGroupIds: tourGroupIds?.filter(
-						id => id !== highlightTGID,
-					),
-				}))
-				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
+			const idIndex = filteredProductIdList.indexOf(highlightTGID);
+
+			if (idIndex > -1) {
+				const highlightedTGID = filteredProductIdList.splice(
+					idIndex,
+					1,
+				)[0];
+
+				filteredProductIdList.unshift(highlightTGID);
+			}
 		}
-		pinnedCardsId = [highlightTGID];
-		pinnedCardSectionTitle = '';
 	}
 
 	const hasPinnedCard = pinnedCardsId?.length;
+
+	if (
+		hasPinnedCard &&
+		filteredProductIdList.includes(pinnedCardsId[0]) &&
+		!isRevampedCollectionCards
+	) {
+		filteredProductIdList = filteredProductIdList.filter(
+			id => id !== pinnedCardsId[0],
+		);
+	}
 
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
@@ -594,7 +658,27 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
-				<Conditional if={hasPinnedCard}>
+
+				<Conditional if={isRevampedCollectionCards && !useOldDesign}>
+					<SectionContainer className={'product-cards'}>
+						{filteredProductIdList.map(productId => (
+							<FullWidthProductCard
+								id={productId}
+								userPickPinnedCard={
+									hasValidHighlightedTGID &&
+									productId === highlightTGID
+								}
+							/>
+						))}
+					</SectionContainer>
+				</Conditional>
+
+				<Conditional
+					if={
+						hasPinnedCard &&
+						(useOldDesign || !isRevampedCollectionCards)
+					}
+				>
 					<SectionContainer className={'pinned-cards'}>
 						<Conditional if={pinnedCardSectionTitle}>
 							<FeedSectionHeader
@@ -610,66 +694,81 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
-				<SectionContainer
-					className={
-						pinnedCardsId.length === 0 ? 'section-top-spacer' : ''
-					}
-					$marginTop={2.4}
-				>
-					<Conditional if={carouselSections?.length >= 4}>
-						<SectionsTabCarousel
-							isOnCollectionsPage
-							sectionTabInfos={carouselSections}
-							onOverrideLazyload={onOverrideLazyload}
-							topOffset={206}
-							resetAtTop
-							bgColor={
-								!hasPinnedCard
-									? colors.TRANSPARENT
-									: colors.WHITE
-							}
-						/>
-					</Conditional>
-					<Conditional
-						if={
-							carouselSections?.length < 4 &&
-							pinnedCardsId?.length === 1
-						}
-					>
-						<BigSpaceBlock />
-					</Conditional>
-					{carouselSections.map((section, index) => {
-						const { title, tourGroupIds, type, lazyContainerId } =
-							section;
-						const id = getSectionContainerId({ type, title });
-						if (tourGroupIds && tourGroupIds.length > 0) {
-							return (
-								<LazyComponent
-									key={lazyContainerId}
-									id={lazyContainerId}
-									target={
-										!hasPinnedCard && index === 0
-											? 'NONE'
-											: 'USER'
-									}
-								>
-									<SectionContainer
-										id={id}
-										className={'carousel-sections'}
-									>
-										<CarouselSectionList
-											title={title}
-											tourGroupIds={tourGroupIds}
-										/>
-									</SectionContainer>
-								</LazyComponent>
-							);
-						}
 
-						return null;
-					})}
-				</SectionContainer>
-				<Conditional if={genericSection.tourGroupIds.length}>
+				<Conditional if={useOldDesign || !isRevampedCollectionCards}>
+					<SectionContainer
+						className={
+							pinnedCardsId.length === 0
+								? 'section-top-spacer'
+								: ''
+						}
+						$marginTop={2.4}
+					>
+						<Conditional if={carouselSections?.length >= 4}>
+							<SectionsTabCarousel
+								isOnCollectionsPage
+								sectionTabInfos={carouselSections}
+								onOverrideLazyload={onOverrideLazyload}
+								topOffset={206}
+								resetAtTop
+								bgColor={
+									!hasPinnedCard
+										? colors.TRANSPARENT
+										: colors.WHITE
+								}
+							/>
+						</Conditional>
+						<Conditional
+							if={
+								carouselSections?.length < 4 &&
+								pinnedCardsId?.length === 1
+							}
+						>
+							<BigSpaceBlock />
+						</Conditional>
+						{carouselSections.map((section, index) => {
+							const {
+								title,
+								tourGroupIds,
+								type,
+								lazyContainerId,
+							} = section;
+							const id = getSectionContainerId({ type, title });
+							if (tourGroupIds && tourGroupIds.length > 0) {
+								return (
+									<LazyComponent
+										key={lazyContainerId}
+										id={lazyContainerId}
+										target={
+											!hasPinnedCard && index === 0
+												? 'NONE'
+												: 'USER'
+										}
+									>
+										<SectionContainer
+											id={id}
+											className={'carousel-sections'}
+										>
+											<CarouselSectionList
+												title={title}
+												tourGroupIds={tourGroupIds}
+											/>
+										</SectionContainer>
+									</LazyComponent>
+								);
+							}
+
+							return null;
+						})}
+					</SectionContainer>
+				</Conditional>
+
+				<Conditional
+					if={
+						(useOldDesign || !isRevampedCollectionCards) &&
+						genericSection.tourGroupIds.length
+					}
+				>
 					<LazyComponent>
 						<SectionContainer className='section-top-spacer'>
 							<FeedSectionHeader
@@ -701,13 +800,19 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
+
 				<Conditional if={visitingTips?.length >= 1}>
 					<LazyComponent>
 						<ProTipsSection tipsList={visitingTips} />
 					</LazyComponent>
 				</Conditional>
+
 				<Conditional
-					if={picksInfoIds?.length >= 1 && picksInfoIds.length <= 3}
+					if={
+						(useOldDesign || !isRevampedCollectionCards) &&
+						picksInfoIds?.length >= 1 &&
+						picksInfoIds.length <= 3
+					}
 				>
 					<LazyComponent>
 						<Conditional
@@ -732,6 +837,7 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
+
 				<LazyComponent>
 					<TopAttractionSection
 						cityName={displayName}
@@ -741,6 +847,7 @@ const CollectionsPage = ({
 						attractionsCountLimit={15}
 					/>
 				</LazyComponent>
+
 				<Conditional if={aboutPoiDescription}>
 					<LazyComponent>
 						<SectionContainer className='about-poi'>
@@ -762,11 +869,16 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
+
 				<Conditional if={funFacts?.length}>
 					<LazyComponent>
-						<FunFactsSection funFacts={funFacts} />
+						<FunFactsSection
+							poiName={poiName}
+							funFacts={funFacts}
+						/>
 					</LazyComponent>
 				</Conditional>
+
 				<Conditional if={topReasonsToVisits?.length >= 2}>
 					<LazyComponent>
 						<SectionContainer className='why-visit'>
@@ -777,6 +889,7 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
+
 				<Conditional
 					if={
 						attractionAndMustSeeFeatures &&
@@ -800,6 +913,7 @@ const CollectionsPage = ({
 								title={strings.PLAN_YOUR_VISIT}
 								headingType={'h2'}
 							/>
+
 							<PlanYourVisitSection
 								poiName={poiName}
 								location={poiLocation}

@@ -801,7 +801,6 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			experienceVideo,
-			descriptors,
 		} = product;
 
 		const { cityCode, displayName: cityDisplayName } = currentCity;

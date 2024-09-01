@@ -1476,6 +1476,7 @@ export const IT = {
 	WELCOME_TOAST: 'Ciao {0}',
 	//collection page/footer
 	PLUS_MORE: '+{0} da vedere',
+	MORE: 'di più',
 
 	//Combos
 	AVAILABLE_ONLY_ON_DATE:

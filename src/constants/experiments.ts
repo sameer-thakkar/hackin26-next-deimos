@@ -25,6 +25,8 @@ export const VARIANTS = {
 	SHOW_OLD_CHECKOUT_SCREEN: 'Control',
 	SHOW_REVAMP_SELECT_PAGE: 'Treatment',
 	SHOW_REVIEW_MEDIA: 'Treatment',
+	SHOW_OLD_COLLECTION_CARDS: 'Control',
+	SHOW_NEW_COLLECTION_CARDS: 'Treatment',
 	TREATMENT: 'Treatment',
 	TREATMENT_A: 'Treatment_A',
 	TREATMENT_B: 'Treatment_B',
@@ -43,6 +45,7 @@ const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
+const COLLECTION_CARDS_REVAMP = 'Collection Cards Revamp';
 const REMOVE_BOOKING_FEES_EXPERIMENT = 'Remove Booking Fees';
 const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
 const BROADWAY_SVG_EXPERIMENT = 'Broadway SVG Section Selection';
@@ -51,6 +54,7 @@ const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 export const EXPERIMENT_NAMES = {
 	BROADWAY_SVG_EXPERIMENT,
 	CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
+  COLLECTION_CARDS_REVAMP,
 	COMBO_UPSELL_SCREEN_EXPERIMENT,
 	CROSS_SELL_EXPERIMENT,
 	GOOGLE_PAY,
@@ -141,6 +145,14 @@ export const EXPERIMENTS = {
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
+	),
+	[COLLECTION_CARDS_REVAMP]: new Experiment(
+		EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP,
+		[
+			VARIANTS.SHOW_OLD_COLLECTION_CARDS,
+			VARIANTS.SHOW_NEW_COLLECTION_CARDS,
+		],
+		[100, 0],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

@@ -1465,6 +1465,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	WELCOME_TOAST: 'Willkommen {0}',
 	//collection page/footer
 	PLUS_MORE: 'über {0} mehr',
+	MORE: 'mehr',
 
 	AVAILABLE_ONLY_ON_DATE:
 		'Dieses Erlebnis ist nur an diesem Datum verfügbar.',

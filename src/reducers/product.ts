@@ -29,9 +29,8 @@ const addProductCardsToState = (state: State, productCards: any) => {
 	const productCardsById = productCards.reduce((acc: any, product: any) => {
 		const { id } = product;
 		const {
-			topReviews: _topReviews,
 			microBrandsHighlight: _microBrandsHighlight,
-			highlights: _highlights,
+			topReviews: _topReviews,
 			inclusions: _inclusions,
 			exclusions: _exclusions,
 			...productData

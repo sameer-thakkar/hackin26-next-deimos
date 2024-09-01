@@ -1459,6 +1459,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	WELCOME_TOAST: 'Welcome {0}',
 	//collection page/footer
 	PLUS_MORE: '+{0} more',
+	MORE: 'more',
 
 	SELECT_TICKET: 'Select ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
