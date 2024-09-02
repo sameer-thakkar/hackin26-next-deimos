@@ -265,10 +265,7 @@ const RecommendationsPage = memo(
 						/>
 					</Conditional>
 					<Conditional
-						if={
-							isBaseProductUnavailable ||
-							(isCartNotFound && bookingTgidsLength === 0)
-						}
+						if={isBaseProductUnavailable || isCartNotFound}
 					>
 						<LiveInventoryModal
 							isMobile

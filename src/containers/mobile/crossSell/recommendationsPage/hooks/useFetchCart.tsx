@@ -82,7 +82,7 @@ export const useFetchCart = ({
 	populateBreakup: boolean;
 }) => {
 	const dispatch = useDispatch();
-	const { state, hsid, lang, currencyCode } = useCartState();
+	const { state, hsid, lang, currencyCode, bookingTgids } = useCartState();
 	const [isCartNotFound, toggleCartNotFound] = useState<boolean>(false);
 	const [isBaseProductUnavailable, toggleBaseProductNotAvailable] =
 		useState<boolean>(false);
@@ -95,7 +95,10 @@ export const useFetchCart = ({
 			tgidVsCartSelections: Record<string | number, CartItem>;
 			breakup: Record<string, any>;
 		}) => {
-			if (Object.keys(tgidVsCartSelections ?? {}).length === 0) {
+			if (
+				Object.keys(tgidVsCartSelections ?? {}).length === 0 &&
+				bookingTgids.length === 0
+			) {
 				toggleCartNotFound(true);
 				trackEvent({
 					eventName: 'Error Viewed',

@@ -128,7 +128,7 @@ const BottomBar = memo(
 			? strings.RECOMMENDATIONS_PAGE.HIDE_DETAILS
 			: strings.RECOMMENDATIONS_PAGE.VIEW_DETAILS;
 		const primaryCTA = showSkipCTA
-			? strings.RECOMMENDATIONS_PAGE.SKIP_TO_PAYMENT
+			? strings.COMBO_UPSELL.CTA.SKIP
 			: strings.NEXT;
 		const billableCurrency = getCurrency(breakup);
 		const billablePrice = getPricePayable(breakup);
