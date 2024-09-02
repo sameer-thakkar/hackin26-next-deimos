@@ -47,6 +47,7 @@ export type TCitySubCategorySectionsProps = {
 
 export type TSubCategorySectionProps = {
 	name: string;
+	displayName: string;
 	id: string;
 	urlSlugs: Record<string, string>;
 	isDesktop: boolean;

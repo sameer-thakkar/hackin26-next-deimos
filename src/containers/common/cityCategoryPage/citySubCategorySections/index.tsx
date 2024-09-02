@@ -41,6 +41,7 @@ import type { TCollection } from 'ReduxTypes/collection';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const LateralCarousel = dynamic(
 	() =>
@@ -74,42 +75,47 @@ const CitySubCategorySections = ({
 
 	return (
 		<StyledCitySubCategorySections>
-			{subCategoriesSectionsData.map(({ id, name, urlSlugs }, index) => (
-				<RenderOneOf
-					key={id}
-					positionalConditions={[
-						index + 1 > initialSectionRenderCount,
-						index + 1 < initialSectionRenderCount,
-					]}
-				>
-					<LazyComponent id={`subCategory-${id}`}>
-						<SubCategorySection
-							name={name}
-							urlSlugs={urlSlugs}
-							id={id.toString()}
-							isDesktop={isDesktop}
-							cityCode={cityCode}
-							lang={lang}
-						/>
-					</LazyComponent>
-					<div id={`subCategory-${id}`}>
-						<SubCategorySection
-							name={name}
-							urlSlugs={urlSlugs}
-							id={id.toString()}
-							isDesktop={isDesktop}
-							cityCode={cityCode}
-							lang={lang}
-						/>
-					</div>
-				</RenderOneOf>
-			))}
+			{subCategoriesSectionsData.map(
+				({ id, name, displayName, urlSlugs }, index) => (
+					<RenderOneOf
+						key={id}
+						positionalConditions={[
+							index + 1 > initialSectionRenderCount,
+							index + 1 < initialSectionRenderCount,
+						]}
+					>
+						<LazyComponent id={`subCategory-${id}`}>
+							<SubCategorySection
+								name={name}
+								displayName={displayName}
+								urlSlugs={urlSlugs}
+								id={id.toString()}
+								isDesktop={isDesktop}
+								cityCode={cityCode}
+								lang={lang}
+							/>
+						</LazyComponent>
+						<div id={`subCategory-${id}`}>
+							<SubCategorySection
+								name={name}
+								displayName={displayName}
+								urlSlugs={urlSlugs}
+								id={id.toString()}
+								isDesktop={isDesktop}
+								cityCode={cityCode}
+								lang={lang}
+							/>
+						</div>
+					</RenderOneOf>
+				),
+			)}
 		</StyledCitySubCategorySections>
 	);
 };
 
 const SubCategorySection = ({
 	name,
+	displayName,
 	id,
 	urlSlugs,
 	isDesktop,
@@ -210,7 +216,7 @@ const SubCategorySection = ({
 	return (
 		<StyledSubCategorySection ref={sectionRef}>
 			<div className='heading-wrapper'>
-				<LH2 className='heading-text'>{name}</LH2>
+				<LH2 className='heading-text'>{displayName}</LH2>
 				<Conditional if={!isFetching}>
 					<div className='section-action-container'>
 						<Link href={href} passHref legacyBehavior>
@@ -218,7 +224,7 @@ const SubCategorySection = ({
 								$isSafari={isSafari}
 								onClick={handleSeeAllClick}
 							>
-								<LP className='text'>See all</LP>
+								<LP className='text'>{strings.CMN_SEE_ALL}</LP>
 								<Conditional if={!isDesktop}>
 									<ChevronRightSvg className='icon' />
 								</Conditional>
