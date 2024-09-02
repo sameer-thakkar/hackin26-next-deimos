@@ -167,7 +167,7 @@ const ContentBookButton = ({
 		<BookNowButtonContainer>
 			<Button
 				size='medium'
-				type='primary'
+				btnType='primary'
 				variant='primary'
 				primaryText={getCTAText()}
 				data-qa-marker='tour-CTA-button'

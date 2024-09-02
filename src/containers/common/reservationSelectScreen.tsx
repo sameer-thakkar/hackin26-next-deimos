@@ -1268,7 +1268,7 @@ const BroadwaySelectPage = ({
 									}
 									size='medium'
 									state='default'
-									type='primary'
+									btnType='primary'
 									variant='primary'
 								/>
 							</ModalCTAButtonWrapper>
@@ -1279,7 +1279,7 @@ const BroadwaySelectPage = ({
 									}
 									size='medium'
 									state='default'
-									type='primary'
+									btnType='primary'
 									variant='tertiary'
 									onClick={() => {
 										trackEvent({
@@ -1349,7 +1349,7 @@ const BroadwaySelectPage = ({
 								}
 								size='medium'
 								state='default'
-								type='primary'
+								btnType='primary'
 								variant='primary'
 								onClick={() => {
 									trackEvent({
@@ -1397,7 +1397,7 @@ const BroadwaySelectPage = ({
 								}
 								size='medium'
 								state='default'
-								type='primary'
+								btnType='primary'
 								variant='tertiary'
 								onClick={() => {
 									trackEvent({
@@ -1426,7 +1426,7 @@ const BroadwaySelectPage = ({
 								secondaryText=''
 								size='medium'
 								state='default'
-								type='primary'
+								btnType='primary'
 								variant='primary'
 								onClick={() => {
 									trackEvent({
@@ -1495,7 +1495,7 @@ const BroadwaySelectPage = ({
 								}
 								size='medium'
 								state='default'
-								type='primary'
+								btnType='primary'
 								variant='primary'
 								onClick={() => {
 									areAllBroadwaySectionsSoldOut({
@@ -1677,7 +1677,7 @@ const BroadwaySelectPage = ({
 										? 'loading'
 										: 'default'
 								}
-								type='primary'
+								btnType='primary'
 								variant='primary'
 							/>
 						</ButtonWrapper>
@@ -1734,7 +1734,7 @@ const BroadwaySelectPage = ({
 												? 'loading'
 												: 'default'
 										}
-										type='primary'
+										btnType='primary'
 										variant='primary'
 									/>
 								}

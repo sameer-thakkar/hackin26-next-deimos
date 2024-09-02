@@ -135,7 +135,7 @@ const BroadwayBottombar = ({
 							}
 							size='medium'
 							state='default'
-							type='primary'
+							btnType='primary'
 							variant='primary'
 						/>
 					</div>
