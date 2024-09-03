@@ -15,8 +15,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
-
 export const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
 	clampText: boolean;
@@ -196,10 +194,7 @@ const BookPageBanner = ({
 					</LSpan>
 				)}
 				<div className='markdown-wrapper'>
-					<ReactMarkdownRenderer
-						markdown={markdown}
-						enableExternalLinksPopup
-					/>
+					<ReactMarkdown>{markdown}</ReactMarkdown>
 				</div>
 				{clampText && isTextClamped && (
 					<button className='read-more-button' onClick={unClampText}>
