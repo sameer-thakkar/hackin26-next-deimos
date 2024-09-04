@@ -447,18 +447,18 @@ const BroadwaySelectPage = ({
 		const savedSessions = JSON.parse(read('reservationSessions'));
 		const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
 
-		const additionalProperties = {
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			reservedSeat: seatsObject,
-		};
-
 		displayModal !== false &&
 			trackEvent({
 				eventName: 'Select Page Drawer Opened',
 				'Drawer Type': displayModal,
-				...(displayModal === 'confirmation'
-					? { ...additionalProperties }
+				...(displayModal === 'confirmation' && seatsObject?.length
+					? {
+							tourId: selectedTourId,
+							variantId: selectedVariantId,
+							'Seat Row': seatsObject[0]?.row,
+							'Seat Number': seatsObject[0]?.seatNumbers[0],
+							'Seat Section Code': seatsObject[0]?.section,
+					  }
 					: {}),
 			});
 	}, [displayModal, selectedTourId, selectedVariantId, id]);
