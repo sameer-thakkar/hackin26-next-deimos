@@ -129,6 +129,7 @@ const BroadwayBottombar = ({
 					</div>
 					<div className='button-wrapper'>
 						<Button
+							as='button'
 							onClick={ctaClickHandler}
 							primaryText={
 								strings.BROADWAY_SELECT.BUTTON_GET_SEATS

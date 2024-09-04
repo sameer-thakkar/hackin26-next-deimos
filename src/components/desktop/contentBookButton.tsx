@@ -166,6 +166,7 @@ const ContentBookButton = ({
 	return (
 		<BookNowButtonContainer>
 			<Button
+				as='button'
 				size='medium'
 				btnType='primary'
 				variant='primary'

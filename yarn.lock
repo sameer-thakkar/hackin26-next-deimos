@@ -1939,10 +1939,10 @@
   dependencies:
     axios "^1.4.0"
 
-"@headout/eevee@1.4.2":
-  version "1.4.2"
-  resolved "https://npm.pkg.github.com/download/@headout/eevee/1.4.2/b5469531cb57b6e958386b03a9b28a3142a3daac#b5469531cb57b6e958386b03a9b28a3142a3daac"
-  integrity sha512-HTxMiarE/Vo/lY92p+7XBbAOV8UT2FviAFGfVgq4as7Euhb3POLLPwmK5Vk9Rj64YzgSeITpn/caD2ae6Ni4yw==
+"@headout/eevee@^1.5.0":
+  version "1.5.0"
+  resolved "https://npm.pkg.github.com/download/@headout/eevee/1.5.0/0d7fc9bc6220502f27722481df750a497cd81a2f#0d7fc9bc6220502f27722481df750a497cd81a2f"
+  integrity sha512-rSzFgbvrPY19yYGYsy9sjNER23yuZ2HyTJFBguu6YUiO81q2Zqp7vWAbTuzYRTvRLAJH0BGt/r8zwd0uQ/VQvA==
   dependencies:
     "@headout/pixie" "workspace:*"
 

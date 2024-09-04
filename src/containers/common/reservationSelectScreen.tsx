@@ -1253,6 +1253,7 @@ const BroadwaySelectPage = ({
 						<ModalCTASectionWrapper gap='0rem'>
 							<ModalCTAButtonWrapper marginBottom='0.75rem'>
 								<Button
+									as='button'
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -1274,6 +1275,7 @@ const BroadwaySelectPage = ({
 							</ModalCTAButtonWrapper>
 							<ModalCTAButtonWrapper>
 								<Button
+									as='button'
 									primaryText={
 										strings.BROADWAY_SELECT.BUTTON_CANCEL
 									}
@@ -1344,6 +1346,7 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								as='button'
 								primaryText={
 									strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT
 								}
@@ -1391,6 +1394,7 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								as='button'
 								primaryText={
 									strings.BROADWAY_SELECT
 										.RELEASE_SEATS_DENY_CTA_TEXT
@@ -1419,6 +1423,7 @@ const BroadwaySelectPage = ({
 						</ModalCTAWrapper>
 						<ModalCTAWrapper>
 							<Button
+								as='button'
 								primaryText={
 									strings.BROADWAY_SELECT
 										.RELEASE_SEATS_CONFIRM_CTA_TEXT
@@ -1490,6 +1495,7 @@ const BroadwaySelectPage = ({
 					<ModalCTASectionWrapper isDesktop={isDesktop} addPadding>
 						<ModalCTAWrapper>
 							<Button
+								as='button'
 								primaryText={
 									strings.BROADWAY_SELECT.SOLDOUT_CTA_TEXT
 								}
@@ -1664,6 +1670,7 @@ const BroadwaySelectPage = ({
 							$maxWidth={isDesktop ? '24rem' : undefined}
 						>
 							<Button
+								as='button'
 								onClick={ctaClickHandler}
 								primaryText={
 									isDesktop
@@ -1721,6 +1728,7 @@ const BroadwaySelectPage = ({
 								id={id}
 								ctaSection={
 									<Button
+										as='button'
 										onClick={ctaClickHandler}
 										primaryText={
 											strings.BROADWAY_SELECT
