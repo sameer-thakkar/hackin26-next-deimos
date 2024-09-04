@@ -661,8 +661,19 @@ const CollectionsPage = ({
 
 				<Conditional if={isRevampedCollectionCards && !useOldDesign}>
 					<SectionContainer className={'product-cards'}>
+						<Conditional if={hasPinnedCard}>
+							<FullWidthProductCard
+								id={pinnedCardsId[0]}
+								userPickPinnedCard={
+									hasValidHighlightedTGID &&
+									pinnedCardsId[0] === highlightTGID
+								}
+							/>
+						</Conditional>
+
 						{filteredProductIdList.map(productId => (
 							<FullWidthProductCard
+								key={productId}
 								id={productId}
 								userPickPinnedCard={
 									hasValidHighlightedTGID &&
