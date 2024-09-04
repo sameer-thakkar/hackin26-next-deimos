@@ -426,7 +426,7 @@ export const validateBookingLivePriceBreakup =
 		// Disables Confirm & Pay CTA
 		dispatch(makingBooking({ id }));
 		const baseRequest = getPostRequest({
-			variantBookingRequestList: [variantBookingRequest],
+			variantBookingRequestList: variantBookingRequest,
 			priceBreakup,
 			couponCode: promoCode || '',
 		});
