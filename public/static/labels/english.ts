@@ -1450,7 +1450,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Added to wishlist',
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Removed from wishlist',
 	ADD_TO_WISHLIST: 'Add to Wishlist',
-	WISHLIST_BTN_SAVED: 'Saved',
+	WISHLIST_BTN_SAVED: 'saved',
 	WISHLIST_BTN_SAVE: 'Save',
 
 	// Loading spinner

@@ -112,7 +112,7 @@ describe('bookingItineraryCard', () => {
 				'Combo (Save 10%): Alcázar of Seville + Seville Cathedral and Giralda Skip-the-Line Tickets',
 			),
 		).toBeInTheDocument();
-		expect(screen.getByText(/MYR 7.3 Saved/)).toBeInTheDocument();
+		expect(screen.getByText(/MYR 7.3 saved/)).toBeInTheDocument();
 		expect(screen.getByText('1')).toBeInTheDocument();
 		expect(
 			screen.getByText('Skip-the-Line Tickets to Alcázar of Sevi...'),

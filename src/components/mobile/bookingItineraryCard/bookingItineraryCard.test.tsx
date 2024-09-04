@@ -98,7 +98,7 @@ describe('bookingItineraryCard', () => {
 				'Combo (Save 10%): Alcázar of Seville + Seville Cathedral and Giralda Skip-the-Line Tickets',
 			),
 		).toBeInTheDocument();
-		expect(screen.getByText(/MYR 7.3 Saved/)).toBeInTheDocument();
+		expect(screen.getByText(/MYR 7.3 saved/)).toBeInTheDocument();
 		expect(screen.getByText('1')).toBeInTheDocument();
 		expect(
 			screen.getByText('Mon, 16 October, 2023 at 11:30 AM'),

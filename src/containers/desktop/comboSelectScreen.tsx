@@ -485,7 +485,7 @@ const ComboSelectScreen = ({
 						<BookingItineraryCard
 							id={id}
 							onBookNowClick={handleNextClick}
-							bookButtonText={strings.PROCEED_TO_PAYMENT}
+							bookButtonText={strings.NEXT}
 							isOnSelectPage
 							bookingStatus={''}
 							bookButtonLockStatus={false}
