@@ -453,8 +453,8 @@ const BroadwaySelectPage = ({
 				'Drawer Type': displayModal,
 				...(displayModal === 'confirmation' && seatsObject?.length
 					? {
-							tourId: selectedTourId,
-							variantId: selectedVariantId,
+							'Tour Id': selectedTourId,
+							'Variant Id': selectedVariantId,
 							'Seat Row': seatsObject[0]?.row,
 							'Seat Number': seatsObject[0]?.seatNumbers[0],
 							'Seat Section Code': seatsObject[0]?.section,

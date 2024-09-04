@@ -320,11 +320,17 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 	}, [seatmapOpen]);
 
 	useEffect(() => {
-		trackEvent({
-			eventName: 'Select Page Drawer Opened',
-			'Drawer Type': 'confirmation',
-		});
-	}, []);
+		if (seatsObject?.length && selectedTourId && selectedVariantId)
+			trackEvent({
+				eventName: 'Select Page Drawer Opened',
+				'Drawer Type': 'confirmation',
+				'Tour Id': selectedTourId,
+				'Variant Id': selectedVariantId,
+				'Seat Row': seatsObject[0]?.row,
+				'Seat Number': seatsObject[0]?.seatNumbers[0],
+				'Seat Section Code': seatsObject[0]?.section,
+			});
+	}, [seatsObject, selectedTourId, selectedVariantId]);
 
 	return (
 		<>
