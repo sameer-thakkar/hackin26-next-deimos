@@ -174,6 +174,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			searchLocation: SEARCH_LOCATION.TOP,
 			query: universalInputValue,
 		});
+		onClose();
 	};
 
 	const handleSearchFocus = () => {
@@ -188,7 +189,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		handleSearchBarDropdownEvent({
 			initialState,
 		});
-		setShouldFetchClosebyCities(true);
+		if (!isNativeSearch || !recentCitySearches?.length)
+			setShouldFetchClosebyCities(true);
 		setIsUniversalSearchInputFocused(true);
 	};
 

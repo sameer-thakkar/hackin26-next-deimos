@@ -102,15 +102,14 @@ export const getCombinedSearchResults = ({
 			urlSlug,
 			city,
 			code: nativeCityCode,
-			country,
 		} = results;
-		const countryName =
-			isNativeSearch && country
-				? country.displayName
-				: getCityCountryName(
-						citiesMap,
-						isNativeSearch ? city.code : cityCode,
-				  );
+
+		const nativeSearchCityCode = city?.code ?? nativeCityCode;
+
+		const countryName = getCityCountryName(
+			citiesMap,
+			isNativeSearch ? nativeSearchCityCode : cityCode,
+		);
 
 		switch (searchType) {
 			case SEARCH_ENTITY_TYPE.CITY:

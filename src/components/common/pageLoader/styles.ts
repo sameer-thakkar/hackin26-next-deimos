@@ -10,7 +10,7 @@ export const PageLoaderContainer = styled.div`
 	height: 100vh;
 	text-align: center;
 	position: fixed;
-	z-index: 100; // Header is 99
+	z-index: 101; // Header is 100
 	top: 0;
 	left: 0;
 	background-color: #fff;

@@ -820,9 +820,7 @@ class AppElements extends App<Props> {
 										isDesktop={PlatformUtils.isDesktop()}
 									/>
 								</Conditional>
-								<Conditional
-									if={pageLoaded && !hideCommonHeader}
-								>
+								<Conditional if={!hideCommonHeader}>
 									<CommonHeader currentPage={currentPage} />
 								</Conditional>
 

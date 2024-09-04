@@ -84,6 +84,7 @@ const LanguageCurrencyPicker = ({
 					location={location}
 					paramLang={paramLang}
 					languageCode={languageCode}
+					onAfterLanguageSelect={onCloseModal}
 				/>
 			</StyledPickerContainer>
 			<StyledPickerContainer className='second-col'>

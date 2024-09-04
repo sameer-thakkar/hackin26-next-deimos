@@ -201,11 +201,15 @@ const UniversalSearch = ({
 			placement: searchLocation,
 		});
 		setIsUniversalSearchInputFocused(true);
-		setShouldFetchClosebyCities(true);
+		if (!isNativeSearch || !recentCitySearches?.length)
+			setShouldFetchClosebyCities(true);
 		onSearchFocus();
 	};
 
-	const handleCloseByCities = () => setShouldFetchClosebyCities(true);
+	const handleCloseByCities = () => {
+		if (!isNativeSearch || !recentCitySearches?.length)
+			setShouldFetchClosebyCities(true);
+	};
 
 	const handleSearchButton = (searchPageUrl: string, isKeyboard = false) => {
 		handleResultsClick({
@@ -232,6 +236,7 @@ const UniversalSearch = ({
 			searchLocation,
 			query: universalInputValue,
 		});
+		onSearchFocusOut();
 	};
 
 	const handleSearchPageLinkClick = () =>

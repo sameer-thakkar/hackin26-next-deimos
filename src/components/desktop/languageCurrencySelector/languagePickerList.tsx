@@ -55,6 +55,7 @@ const LanguageList = (props: any) => {
 		onChangeLanguage,
 		languageCode,
 		location,
+		onAfterLanguageSelect,
 	} = props;
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
@@ -76,6 +77,8 @@ const LanguageList = (props: any) => {
 		strings.setContent({
 			default: localizedStrings,
 		});
+
+		onAfterLanguageSelect?.();
 
 		if (isFallback) router.push(url);
 	};

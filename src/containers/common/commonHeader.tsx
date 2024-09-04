@@ -70,7 +70,9 @@ const CommonHeader = (props: any) => {
 			} else {
 				const eleY = entry.boundingClientRect.y;
 				const windowHeight = window.innerHeight;
-				setTransparentBar(eleY > windowHeight);
+				setTransparentBar(
+					(isHomePage && eleY === 0) || eleY > windowHeight,
+				);
 			}
 		}, getOptions(PlatformUtils.isDesktop()));
 
