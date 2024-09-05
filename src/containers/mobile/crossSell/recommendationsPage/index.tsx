@@ -15,7 +15,6 @@ import Conditional from 'Components/common/conditional';
 import { HeroBanner } from 'Components/common/crossSell/heroBanner/HeroBanner';
 import { RecommendationsLoader } from 'Components/common/crossSell/PageSkeleton';
 import { RecommendationCardViewTemplate } from 'Components/common/crossSell/recommendationViewTemplate';
-import { ErrorBoundary } from 'Components/common/errorBoundary';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { BottomBar } from 'Components/mobile/crossSell/bottomBar';
 import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDetails';
@@ -230,50 +229,42 @@ const RecommendationsPage = memo(
 			!baseSelectedExperienceDate;
 
 		return (
-			<ErrorBoundary label='Recommendation List'>
-				<PageWrapper>
-					<Conditional if={isHeroBannerVisible}>
-						<HeroBanner />
-					</Conditional>
-					<Conditional if={!hideRecommendationProducts}>
-						<RecommendationCardViewTemplate
-							baseTourGroupId={baseTourGroupId}
-							currentCity={
-								cartRecommendationsData?.cities[0]
-									?.displayName ?? ''
-							}
-							productCardsData={
-								availableCartRecommendationProducts
-							}
-							selectedCardTourGroupId={selectedTourGroupId}
-							toggleHeroBanner={toggleHeroBanner}
-							updateSelectedTourGroupId={
-								updateSelectedTourGroupId
-							}
-						/>
-					</Conditional>
-					<Conditional if={bookingTgidsLength > 0}>
-						<CartOrderDetailsSwipeSheet
-							baseTgid={baseTourGroupId}
-							isOpen={isOrderDetailsSheetOpen}
-							closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
-						/>
-						<BottomBar
-							isSwipeSheetOpen={isOrderDetailsSheetOpen}
-							onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
-							onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
-						/>
-					</Conditional>
-					<Conditional
-						if={isBaseProductUnavailable || isCartNotFound}
-					>
-						<LiveInventoryModal
-							isMobile
-							onClick={onCartNotFoundCTAClicked}
-						/>
-					</Conditional>
-				</PageWrapper>
-			</ErrorBoundary>
+			<PageWrapper>
+				<Conditional if={isHeroBannerVisible}>
+					<HeroBanner />
+				</Conditional>
+				<Conditional if={!hideRecommendationProducts}>
+					<RecommendationCardViewTemplate
+						baseTourGroupId={baseTourGroupId}
+						currentCity={
+							cartRecommendationsData?.cities[0]?.displayName ??
+							''
+						}
+						productCardsData={availableCartRecommendationProducts}
+						selectedCardTourGroupId={selectedTourGroupId}
+						toggleHeroBanner={toggleHeroBanner}
+						updateSelectedTourGroupId={updateSelectedTourGroupId}
+					/>
+				</Conditional>
+				<Conditional if={bookingTgidsLength > 0}>
+					<CartOrderDetailsSwipeSheet
+						baseTgid={baseTourGroupId}
+						isOpen={isOrderDetailsSheetOpen}
+						closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
+					/>
+					<BottomBar
+						isSwipeSheetOpen={isOrderDetailsSheetOpen}
+						onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
+						onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
+					/>
+				</Conditional>
+				<Conditional if={isBaseProductUnavailable || isCartNotFound}>
+					<LiveInventoryModal
+						isMobile
+						onClick={onCartNotFoundCTAClicked}
+					/>
+				</Conditional>
+			</PageWrapper>
 		);
 	},
 	(_prevProps, _nextProps) => true,

@@ -458,11 +458,6 @@ class AppElements extends App<Props> {
 		this.setCustomDimension();
 	}
 
-	componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-		// eslint-disable-next-line
-		console.log({ error, errorInfo, message: 'Error in app tsx' });
-	}
-
 	componentWillUnmount() {
 		Router.events.off(
 			'routeChangeStart',

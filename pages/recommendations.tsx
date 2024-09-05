@@ -2,7 +2,6 @@ import CrossSellAnalyticsProvider from 'Containers/mobile/crossSell/providers/An
 import { RecommendationsPage } from 'Containers/mobile/crossSell/recommendationsPage';
 
 import { CrossSellHeader } from 'Components/common/crossSell/pageHeader/CrossSellHeader';
-import { ErrorBoundary } from 'Components/common/errorBoundary';
 
 import { changePage } from 'Actions/page';
 
@@ -10,12 +9,10 @@ import { PAGE_TYPE } from 'Constants/constants';
 
 const Recommendations = () => {
 	return (
-		<ErrorBoundary label='Cross Sell Page'>
-			<CrossSellAnalyticsProvider>
-				<CrossSellHeader />
-				<RecommendationsPage />
-			</CrossSellAnalyticsProvider>
-		</ErrorBoundary>
+		<CrossSellAnalyticsProvider>
+			<CrossSellHeader />
+			<RecommendationsPage />
+		</CrossSellAnalyticsProvider>
 	);
 };
 

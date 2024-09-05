@@ -129,6 +129,7 @@ export const HeadingContainer = styled.div`
 		&:active,
 		&:hover {
 			background-color: ${COLORS.GRAY.G7};
+			transform: scale(0.98);
 		}
 	}
 `;
