@@ -5,29 +5,29 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const BottomBarWrapper = styled.div`
-	position: fixed;
-	bottom: 0;
-	height: 72px;
-	width: 100vw;
-	left: 0;
-	padding: 0.75rem 1rem 1rem;
-	display: flex;
-	gap: 1.5rem;
-	border-top: 1px solid ${COLORS.GRAY.G6};
-	background-color: ${COLORS.BRAND_COLORS.WHITE};
-	z-index: 1000;
-	justify-content: space-between;
-	button {
-		max-width: 14.375rem;
+export const LeftContainer = styled.div<{
+	$isSwipeSheetOpen?: boolean;
+	$preventAnimation: boolean;
+	$showSkipCTA: boolean;
+}>`
+	@keyframes slideInLeftContainer {
+		from {
+			margin-left: -100%;
+		}
+		to {
+			margin-left: 0;
+		}
 	}
-`;
-
-export const LeftContainer = styled.div<{ $isSwipeSheetOpen?: boolean }>`
 	display: flex;
 	gap: 4px;
 	flex-direction: column;
 	width: min-content;
+	margin-left: -100%;
+	${({ $showSkipCTA, $preventAnimation }) =>
+		!$showSkipCTA &&
+		!$preventAnimation &&
+		`animation: slideInLeftContainer 300ms ease-in-out forwards;`}
+	${({ $preventAnimation }) => $preventAnimation && `margin-left: 0;`}
 	.price {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${COLORS.GRAY.G2};
@@ -44,6 +44,41 @@ export const LeftContainer = styled.div<{ $isSwipeSheetOpen?: boolean }>`
 			${({ $isSwipeSheetOpen }) =>
 				$isSwipeSheetOpen && `transform: rotate(180deg)`}
 		}
+	}
+`;
+
+export const BottomBarWrapper = styled.div<{
+	$showSkipCTA: boolean;
+	$preventAnimation: boolean;
+}>`
+	@keyframes reduceButtonWidth {
+		from {
+			max-width: 100vw;
+		}
+		to {
+			max-width: 14.375rem;
+		}
+	}
+	position: fixed;
+	bottom: 0;
+	height: 72px;
+	width: 100vw;
+	left: 0;
+	padding: 0.75rem 1rem 1rem;
+	display: flex;
+	gap: 1.5rem;
+	border-top: 1px solid ${COLORS.GRAY.G6};
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	z-index: 1000;
+	justify-content: space-between;
+	button {
+		width: 100%;
+		${({ $showSkipCTA, $preventAnimation }) =>
+			!$showSkipCTA &&
+			!$preventAnimation &&
+			`animation: reduceButtonWidth 300ms ease-in-out forwards;`}
+		${({ $preventAnimation }) =>
+			$preventAnimation && `max-width: 14.375rem;`}
 	}
 `;
 

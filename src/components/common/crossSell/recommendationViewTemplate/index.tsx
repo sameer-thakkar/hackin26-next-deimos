@@ -12,8 +12,6 @@ import isEqual from 'lodash.isequal';
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 import { useUpsertCart } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useUpsertCart';
 
-import { ErrorBoundary } from 'Components/common/errorBoundary';
-
 import { getCurrency, getPriceSaved } from 'Utils/breakupUtils';
 import { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import { formatPrice } from 'Utils/gen';
@@ -120,55 +118,53 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 			}
 
 			return (
-				<ErrorBoundary label='Recommendation View Template'>
-					<RecommendationCardViewTemplateContainer>
-						{filteredProductCards?.map((cardData, index) => {
-							const {
-								id: tourGroupId,
-								name,
-								listingPrice,
-								ratingCount,
-								reviewsDetails,
-								imageUrl,
-								primaryCategory,
-								primarySubCategory,
-								cityCode,
-							} = cardData;
-							const currentCardPosition = index + 1;
-							const isLastCard =
-								currentCardPosition ===
-								filteredProductCards?.length;
-							const isCardExpanded =
-								selectedCardTourGroupId === tourGroupId;
+				<RecommendationCardViewTemplateContainer>
+					{filteredProductCards?.map((cardData, index) => {
+						const {
+							id: tourGroupId,
+							name,
+							listingPrice,
+							ratingCount,
+							reviewsDetails,
+							imageUrl,
+							primaryCategory,
+							primarySubCategory,
+							cityCode,
+						} = cardData;
+						const currentCardPosition = index + 1;
+						const isLastCard =
+							currentCardPosition ===
+							filteredProductCards?.length;
+						const isCardExpanded =
+							selectedCardTourGroupId === tourGroupId;
 
-							return (
-								<ProductCardWrapper
-									key={`${tourGroupId}-recommended`}
-									currentCardPosition={currentCardPosition}
-									isLastCard={isLastCard}
-									selectedCardTourGroupId={
-										selectedCardTourGroupId
-									}
-									tourGroupId={tourGroupId}
-									name={name}
-									listingPrice={listingPrice}
-									ratingCount={ratingCount}
-									reviewsDetails={reviewsDetails}
-									imageUrl={imageUrl}
-									baseTourGroupId={baseTourGroupId}
-									updateSelectedTourGroupId={
-										updateSelectedTourGroupId
-									}
-									isCardExpanded={isCardExpanded}
-									productRank={currentCardPosition}
-									primaryCategory={primaryCategory}
-									subCategory={primarySubCategory}
-									cityDisplayName={cityCode}
-								/>
-							);
-						})}
-					</RecommendationCardViewTemplateContainer>
-				</ErrorBoundary>
+						return (
+							<ProductCardWrapper
+								key={`${tourGroupId}-recommended`}
+								currentCardPosition={currentCardPosition}
+								isLastCard={isLastCard}
+								selectedCardTourGroupId={
+									selectedCardTourGroupId
+								}
+								tourGroupId={tourGroupId}
+								name={name}
+								listingPrice={listingPrice}
+								ratingCount={ratingCount}
+								reviewsDetails={reviewsDetails}
+								imageUrl={imageUrl}
+								baseTourGroupId={baseTourGroupId}
+								updateSelectedTourGroupId={
+									updateSelectedTourGroupId
+								}
+								isCardExpanded={isCardExpanded}
+								productRank={currentCardPosition}
+								primaryCategory={primaryCategory}
+								subCategory={primarySubCategory}
+								cityDisplayName={cityCode}
+							/>
+						);
+					})}
+				</RecommendationCardViewTemplateContainer>
 			);
 		},
 		(prevProps, nextProps) => {

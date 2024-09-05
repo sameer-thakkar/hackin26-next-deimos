@@ -19,6 +19,7 @@ import {
 
 import { Chevron } from 'Assets/svg/recommendations';
 
+import usePreviousProps from 'Hooks/usePreviousProps';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
@@ -240,11 +241,25 @@ const BottomBar = memo(
 			trackNextCTAClicked,
 		]);
 
+		const prevBookingTgidsLength = usePreviousProps(bookingTgids.length);
+
 		return (
 			<>
 				<ItemsSavingsStrip isSwipeSheetOpen={isSwipeSheetOpen} />
-				<BottomBarWrapper>
-					<LeftContainer $isSwipeSheetOpen={isSwipeSheetOpen}>
+				<BottomBarWrapper
+					$showSkipCTA={bookingTgids.length === 1}
+					$preventAnimation={
+						bookingTgids.length > 1 && prevBookingTgidsLength !== 1
+					}
+				>
+					<LeftContainer
+						$isSwipeSheetOpen={isSwipeSheetOpen}
+						$showSkipCTA={bookingTgids.length === 1}
+						$preventAnimation={
+							bookingTgids.length > 1 &&
+							prevBookingTgidsLength !== 1
+						}
+					>
 						<div className='price'>{billablePriceAsString}</div>
 						<button
 							className='details-toggle-cta'
