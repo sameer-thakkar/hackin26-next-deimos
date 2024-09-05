@@ -6,6 +6,7 @@ import { CROSS_SELL_EVENT_PROPERTIES } from 'Containers/mobile/crossSell/provide
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 
 import Conditional from 'Components/common/conditional';
+import { ErrorBoundary } from 'Components/common/errorBoundary';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 import { Discount } from 'Components/mobile/bookingItineraryCard/components/discount';
 import { BillableCurrencyBanner } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/totalPayable';
@@ -154,120 +155,130 @@ const CartOrderDetailsSwipeSheet = memo(
 		}, [bookingTgids]);
 
 		return (
-			<StyledContainer
-				onClick={closeTooltip}
-				$showIndividualBreakup={isIndividualBreakup}
-				$isTotalPayableSticky={isTotalPayableSticky}
-			>
-				<PopUpSlide
-					visible={isOpen}
-					onClose={() => closeSwipeSheet('Overlay')}
-					isSelectorModal
-					fullHeight={false}
-					allowTouchEvents
+			<ErrorBoundary label='Order details swipesheet'>
+				<StyledContainer
+					onClick={closeTooltip}
+					$showIndividualBreakup={isIndividualBreakup}
+					$isTotalPayableSticky={isTotalPayableSticky}
 				>
-					<Header
-						$showBackButton={
-							isIndividualBreakup && bookingTgids.length > 1
-						}
+					<PopUpSlide
+						visible={isOpen}
+						onClose={() => closeSwipeSheet('Overlay')}
+						isSelectorModal
+						fullHeight={false}
+						allowTouchEvents
 					>
-						<button
-							id='order-details-back-btn'
-							onClick={handleBackButtonClick}
+						<Header
+							$showBackButton={
+								isIndividualBreakup && bookingTgids.length > 1
+							}
 						>
-							<ArrowLeft />
-						</button>
-						<Heading>
-							{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
-						</Heading>
-						<button
-							id='close-order-details-btn'
-							onClick={() => closeSwipeSheet('Close Button')}
-						>
-							<CloseIconWithoutBackground />
-						</button>
-					</Header>
-					<div className='overflow-container'>
-						<Conditional if={bookingTgids.length > 1}>
-							<div
-								className='cards-list'
-								ref={overflowContainerRef}
-								onTouchStart={touchEventsClickHandler}
-								onTouchMove={touchEventsClickHandler}
-								onTouchEnd={touchEventsClickHandler}
+							<button
+								id='order-details-back-btn'
+								onClick={handleBackButtonClick}
 							>
-								{bookingTgids.map((tgid: any, idx: number) => (
-									<BookingItineraryCard
-										isSwipeSheetOpen={isOpen}
-										tgid={tgid}
-										idx={idx}
-										key={`${tgid}-booking-itinerary-card`}
-										showDeleteIcon={
-											!disableDelete && idx !== 0
-										}
-										showDiscountRemovalWarning={
-											bookingTgids.length < 3
-										}
-										onCloseSwipeSheet={closeSwipeSheet}
-										onClick={() => {
-											toggleSelectedTgid(tgid);
-											toggleIndividualBreakup(true);
+								<ArrowLeft />
+							</button>
+							<Heading>
+								{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
+							</Heading>
+							<button
+								id='close-order-details-btn'
+								onClick={() => closeSwipeSheet('Close Button')}
+							>
+								<CloseIconWithoutBackground />
+							</button>
+						</Header>
+						<div className='overflow-container'>
+							<Conditional if={bookingTgids.length > 1}>
+								<div
+									className='cards-list'
+									ref={overflowContainerRef}
+									onTouchStart={touchEventsClickHandler}
+									onTouchMove={touchEventsClickHandler}
+									onTouchEnd={touchEventsClickHandler}
+								>
+									{bookingTgids.map(
+										(tgid: any, idx: number) => (
+											<BookingItineraryCard
+												isSwipeSheetOpen={isOpen}
+												tgid={tgid}
+												idx={idx}
+												key={`${tgid}-booking-itinerary-card`}
+												showDeleteIcon={
+													!disableDelete && idx !== 0
+												}
+												showDiscountRemovalWarning={
+													bookingTgids.length < 3
+												}
+												onCloseSwipeSheet={
+													closeSwipeSheet
+												}
+												onClick={() => {
+													toggleSelectedTgid(tgid);
+													toggleIndividualBreakup(
+														true,
+													);
 
-											trackOrderDetailsCTAClicked(
-												'Expand Order Summary',
-												{
-													[CROSS_SELL_EVENT_PROPERTIES.TGID]:
-														tgid,
-												},
-											);
-										}}
-									/>
-								))}
-								<DiscountWrapper>
-									<Discount
-										isMobile
-										id={bookingTgids[0]}
-										showCartDiscount
-										showInventoryDiscount={false}
-									/>
-								</DiscountWrapper>
-								<Conditional
-									if={isBillableCurrencyBannerVisible}
-								>
-									<BillableCurrencyBanner
-										id={bookingTgids[0]}
-									/>
-								</Conditional>
-								<Conditional
-									if={
-										!isTotalPayableSticky ||
-										!isIndividualBreakup
-									}
-								>
-									<TotalPayableWrapper
-										$isTotalPayableSticky={
-											isTotalPayableSticky
+													trackOrderDetailsCTAClicked(
+														'Expand Order Summary',
+														{
+															[CROSS_SELL_EVENT_PROPERTIES.TGID]:
+																tgid,
+														},
+													);
+												}}
+											/>
+										),
+									)}
+									<DiscountWrapper>
+										<Discount
+											isMobile
+											id={bookingTgids[0]}
+											showCartDiscount
+											showInventoryDiscount={false}
+										/>
+									</DiscountWrapper>
+									<Conditional
+										if={isBillableCurrencyBannerVisible}
+									>
+										<BillableCurrencyBanner
+											id={bookingTgids[0]}
+										/>
+									</Conditional>
+									<Conditional
+										if={
+											!isTotalPayableSticky ||
+											!isIndividualBreakup
 										}
 									>
-										<div>{strings.CP_TOTAL_PAYABLE}</div>
-										<div>{priceAsString}</div>
-									</TotalPayableWrapper>
-								</Conditional>
+										<TotalPayableWrapper
+											$isTotalPayableSticky={
+												isTotalPayableSticky
+											}
+										>
+											<div>
+												{strings.CP_TOTAL_PAYABLE}
+											</div>
+											<div>{priceAsString}</div>
+										</TotalPayableWrapper>
+									</Conditional>
+								</div>
+							</Conditional>
+							<div className='individual-breakup'>
+								{selectedTgid && (
+									<IndividualBreakupCard
+										tgid={selectedTgid as string}
+										elRef={elRef}
+										tooltipRef={tooltipRef}
+										isOverflowing={isOverflowing}
+									/>
+								)}
 							</div>
-						</Conditional>
-						<div className='individual-breakup'>
-							{selectedTgid && (
-								<IndividualBreakupCard
-									tgid={selectedTgid as string}
-									elRef={elRef}
-									tooltipRef={tooltipRef}
-									isOverflowing={isOverflowing}
-								/>
-							)}
 						</div>
-					</div>
-				</PopUpSlide>
-			</StyledContainer>
+					</PopUpSlide>
+				</StyledContainer>
+			</ErrorBoundary>
 		);
 	},
 );

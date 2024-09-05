@@ -15,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import { HeroBanner } from 'Components/common/crossSell/heroBanner/HeroBanner';
 import { RecommendationsLoader } from 'Components/common/crossSell/PageSkeleton';
 import { RecommendationCardViewTemplate } from 'Components/common/crossSell/recommendationViewTemplate';
+import { ErrorBoundary } from 'Components/common/errorBoundary';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { BottomBar } from 'Components/mobile/crossSell/bottomBar';
 import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDetails';
@@ -229,6 +230,7 @@ const RecommendationsPage = memo(
 			!baseSelectedExperienceDate;
 
 		return (
+			<ErrorBoundary label='Recommendation List'>
 				<PageWrapper>
 					<Conditional if={isHeroBannerVisible}>
 						<HeroBanner />
@@ -271,6 +273,7 @@ const RecommendationsPage = memo(
 						/>
 					</Conditional>
 				</PageWrapper>
+			</ErrorBoundary>
 		);
 	},
 	(_prevProps, _nextProps) => true,

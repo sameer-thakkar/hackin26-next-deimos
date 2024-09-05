@@ -2219,7 +2219,8 @@ export const IT = {
 		DISCOUNT_REMOVAL_WARNING: 'Davvero? Stai perdendo uno sconto del {0}%.',
 		MISS_OUT_WARNING: 'Non perdere le attrazioni di questa città!',
 		SKIP_TO_PAYMENT: 'Vai al pagamento',
-		UNLOCK_DISCOUNT: 'Aggiungi 1 esperienza per avere {0}% di sconto',
+		UNLOCK_DISCOUNT:
+			"Aggiungi un'esperienza e ottieni uno sconto extra del {0}%.",
 		DISCOUNT_UNLOCKED_SUCCESSFULLY:
 			'Evviva! Hai risparmiato un altro {0}%!',
 		SAVED_BANNER: 'Risparmia {0} su tutto il tuo ordine',
