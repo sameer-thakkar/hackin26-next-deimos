@@ -231,6 +231,7 @@ const createBooking =
 	}) =>
 	(dispatch: any, getState: any) => {
 		const {
+			id: tgid,
 			product,
 			comment,
 			booking,
@@ -304,6 +305,7 @@ const createBooking =
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 			[CUSTOM_HEADER.FINGERPRINT]:
 				booking?.fingerprintVisitorDetails?.sealedResult ?? '',
+			[CUSTOM_HEADER.TGID]: tgid ?? '',
 		};
 
 		const baseRequest = getPostRequest(bookingData, reqHeaders);
