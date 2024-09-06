@@ -217,6 +217,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 								greaterThanMaxSelectionAttempted?.({
 									value,
 									personType: personType ?? '',
+									maxPax: max as number,
 								})
 							}
 						/>

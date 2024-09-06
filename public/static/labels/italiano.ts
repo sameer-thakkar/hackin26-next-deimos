@@ -2213,6 +2213,11 @@ export const IT = {
 		FEE: 'Costo',
 	},
 
+	COMMON_PAX_AVAILABILITY:
+		'Puoi prenotare un massimo di X biglietti per questa esperienza.',
+	PAX_AVAILABILITY:
+		'Puoi prenotare un massimo di {0} biglietti {1} per questa esperienza.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',
@@ -2243,6 +2248,7 @@ export const IT = {
 		SELECT: 'Seleziona',
 		ORDER_DETAILS: 'Dettagli ordine',
 	},
+  
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Paga ora',
 
 	TOTAL_PAX_BROADWAY: {

@@ -2215,6 +2215,12 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
 		FEE: 'Taxa',
 	},
+
+	COMMON_PAX_AVAILABILITY:
+		'Desculpe, você só pode reservar até {0} ingressos para esta experiência.',
+	PAX_AVAILABILITY:
+		'Desculpe, você só pode reservar até {0} {1} ingressos para esta experiência.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',

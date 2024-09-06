@@ -16,7 +16,7 @@ import {
 	getSharedRemainingAvailability,
 } from 'Utils/pricingUtils';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import { AVAILABILITY_TYPE, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import Conditional from '../common/conditional';
@@ -139,19 +139,62 @@ export default class PersonSelection extends PersonSelectionBase {
 	greaterThanMaxSelectionAttempted = ({
 		value,
 		personType,
+		maxPax,
 	}: {
 		value: number;
 		personType: string;
+		maxPax: number;
 	}) => {
-		const { paxAvailability, selectionMap } = this.props;
+		// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
+		const { paxAvailability, selectionMap, paxValidation, tour } =
+			this.props;
+
+		const { maxPax: tourMaxPax } = tour;
+
 		const availableTickets = getRemainingAvailabilityForPersonType({
 			paxAvailability,
 			personType: personType!,
 		});
+
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: personType!,
 		});
+
+		const selectedPax = 0;
+		const totalPaxSum = Object.values(selectionMap).reduce(
+			(accumulator: number, currentValue: any) =>
+				accumulator + currentValue,
+			selectedPax,
+		);
+
+		if (maxPax && availableTickets > maxPax) {
+			if (totalPaxSum === maxPax && maxPax === tourMaxPax) {
+				const errorMessage = strings.formatString(
+					strings.COMMON_PAX_AVAILABILITY,
+					maxPax,
+				);
+				notify.show(errorMessage, 'error', 2000);
+			} else {
+				if (maxPax === paxValidation[personType].maxPax) {
+					const errorMessage = strings.formatString(
+						strings.PAX_AVAILABILITY,
+						maxPax,
+						strings.CP_PERSON_TYPES[personType]?.singular ??
+							paxValidation[personType]?.displayName,
+					);
+					notify.show(errorMessage, 'error', 2000);
+				} else {
+					const errorMessage = strings.formatString(
+						strings.COMMON_PAX_AVAILABILITY,
+						totalPaxSum,
+					);
+					notify.show(errorMessage, 'error', 2000);
+				}
+			}
+
+			return;
+		}
 
 		if (paxAvailability.length <= 1) {
 			const remaining = getSharedRemainingAvailability(paxAvailability);

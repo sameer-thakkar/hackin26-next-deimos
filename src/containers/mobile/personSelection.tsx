@@ -47,6 +47,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
+	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
@@ -507,20 +508,67 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
 		});
 	};
-	greaterThanMaxSelectionAttempted = (value: number, type: string) => {
-		const { paxAvailability, selectionMap } = this.props;
+	greaterThanMaxSelectionAttempted = ({
+		value,
+		personType,
+		maxPax,
+	}: {
+		value: number;
+		personType: string;
+		maxPax: number;
+	}) => {
+		const { paxAvailability, selectionMap, paxValidation, tour } =
+			this.props;
+
+		const { maxPax: tourMaxPax } = tour;
+
 		const availableTickets = getRemainingAvailabilityForPersonType({
 			paxAvailability,
-			personType: type!,
+			personType: personType!,
 		});
+
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
-			personType: type!,
+			personType: personType!,
 		});
+
+		const selectedPax = 0;
+		const totalPaxSum = Object.values(selectionMap).reduce(
+			(accumulator: number, currentValue: any) =>
+				accumulator + currentValue,
+			selectedPax,
+		);
+
+		if (maxPax && availableTickets > maxPax) {
+			if (totalPaxSum === maxPax && maxPax === tourMaxPax) {
+				const errorMessage = strings.formatString(
+					strings.COMMON_PAX_AVAILABILITY,
+					maxPax,
+				);
+				notify.show(errorMessage, 'error', 2000);
+			} else {
+				if (maxPax === paxValidation[personType].maxPax) {
+					const errorMessage = strings.formatString(
+						strings.PAX_AVAILABILITY,
+						maxPax,
+						strings.CP_PERSON_TYPES[personType]?.singular ??
+							paxValidation[personType]?.displayName,
+					);
+					notify.show(errorMessage, 'error', 2000);
+				} else {
+					const errorMessage = strings.formatString(
+						strings.COMMON_PAX_AVAILABILITY,
+						totalPaxSum,
+					);
+					notify.show(errorMessage, 'error', 2000);
+				}
+			}
+
+			return;
+		}
 
 		if (paxAvailability.length <= 1) {
 			const remaining = getSharedRemainingAvailability(paxAvailability);
-
 			const total = Object.values(
 				selectionMap as Record<string, number>,
 			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
@@ -622,7 +670,11 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 					}}
 					step={isBroadwayShow ? 2 : 1}
 					greaterThanMaxSelectionAttempted={value =>
-						this.greaterThanMaxSelectionAttempted(value, type)
+						this.greaterThanMaxSelectionAttempted({
+							value,
+							personType: type,
+							maxPax,
+						})
 					}
 				/>
 				<div className='profile-price'>

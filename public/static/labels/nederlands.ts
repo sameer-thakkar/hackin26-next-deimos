@@ -2195,6 +2195,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SEAT_RESERVATION_FEE: 'Stoelreservering',
 		FEE: 'Kosten',
 	},
+
+	COMMON_PAX_AVAILABILITY:
+		'Shared inventory across pax-types: Je kunt maximaal {0} tickets voor deze ervaring boeken.',
+	PAX_AVAILABILITY:
+		'Je kunt maximaal {0} tickets van {1} boeken voor deze ervaring.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',

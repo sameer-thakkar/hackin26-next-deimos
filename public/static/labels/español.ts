@@ -2251,6 +2251,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		FEE: 'Tasa',
 	},
 
+	COMMON_PAX_AVAILABILITY:
+		'Solo puedes reservar hasta {0} entradas para esta experiencia.',
+	PAX_AVAILABILITY:
+		'Solo puedes reservar hasta {0} entradas de {1} para esta experiencia.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',

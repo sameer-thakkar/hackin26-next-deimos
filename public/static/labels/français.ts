@@ -2240,6 +2240,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		FEE: 'Frais',
 	},
 
+	COMMON_PAX_AVAILABILITY:
+		'Désolé, vous ne pouvez réserver que {0} billets pour cette expérience.',
+	PAX_AVAILABILITY:
+		'Désolé, vous ne pouvez réserver que {0} billets {1} pour cette expérience.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',

@@ -2260,6 +2260,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
 		FEE: 'Fee',
 	},
+
+	COMMON_PAX_AVAILABILITY:
+		'Sorry, you can only book up to {0} tickets for this experience.',
+	PAX_AVAILABILITY:
+		'Sorry, you can only book up to {0} {1} tickets for this experience.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',
@@ -2289,6 +2295,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		YOU_ARE_SAVING_X: 'You are saving {0} with Headout',
 		ALL_DONE: 'All done! {0} awaits.',
 	},
+
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Confirm & pay',
 
 	TOTAL_PAX_BROADWAY: {

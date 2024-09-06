@@ -2215,6 +2215,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		FEE: 'Gebühr',
 	},
 
+	COMMON_PAX_AVAILABILITY: 'Maximal {0} Tickets pro Buchung',
+	PAX_AVAILABILITY:
+		'Für dieses Erlebnis können leider nur bis zu {0} Tickets für die Ticketart {1} gebucht werden.',
+
 	RECOMMENDATIONS_PAGE: {
 		REMOVE_FROM_ORDER: 'Remove item from order?',
 		ORDER: 'ORDER',
@@ -2246,6 +2250,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		YOU_ARE_SAVING_X: 'Sie sparen {0} mit Headout',
 		ALL_DONE: 'Alles erledigt! Auf gehts nach {0}.',
 	},
+  
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Jetzt bezahlen',
 
 	TOTAL_PAX_BROADWAY: {

@@ -16,9 +16,11 @@ type Props = {
 	greaterThanMaxSelectionAttempted?: ({
 		value,
 		personType,
+		maxPax,
 	}: {
 		value: number;
 		personType: string;
+		maxPax: number;
 	}) => void;
 	cardIndex: number;
 };
