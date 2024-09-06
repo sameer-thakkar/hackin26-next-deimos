@@ -13,7 +13,7 @@ export function mergeUserFields(bookings: { [id: number]: Booking }) {
 	const mergedUserFields = [];
 	const productIds = Object.keys(bookings)
 		.map(Number)
-		.filter(id => !isNaN(id)); // temp fix, ideally we should never have an 'undefined' key in bookings object @ShivamBhasin2002 to investigate further
+		.filter(id => !isNaN(id));
 
 	if (productIds.length === 1) {
 		return bookings[productIds[0]].userFields;

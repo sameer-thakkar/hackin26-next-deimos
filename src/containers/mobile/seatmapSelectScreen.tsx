@@ -3,8 +3,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import TextBlock from '@headout/aer/src/atoms/TextBlock';
-
 import DateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
 import SeatmapBottomBar from 'Containers/mobile/seatmapBottomBar';

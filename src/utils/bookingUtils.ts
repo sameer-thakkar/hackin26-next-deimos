@@ -1103,6 +1103,7 @@ export const getVariantBookingRequest = ({
 	const allBookings = Object.values(bookings) as Booking[];
 
 	const variantBookingRequests = allBookings
+		.filter(bookingObject => bookingObject)
 		.map((booking: Booking) => {
 			const {
 				itineraryComment,

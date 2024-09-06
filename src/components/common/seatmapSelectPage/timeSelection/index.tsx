@@ -115,16 +115,19 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 			autoSelect,
 			date,
 			onTimeChange,
+			product: { id },
 		} = this.props;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 		const timeFromUrl = getTimeFromUrl(location);
 
 		if (!filteredTime) {
-			if (timeFromUrl) {
-				if (allTimes && allTimes.includes(timeFromUrl)) {
-					onTimeChange?.(timeFromUrl);
-				}
+			if (timeFromUrl && allTimes && allTimes.includes(timeFromUrl)) {
+				onTimeChange?.({
+					id,
+					time: timeFromUrl,
+					defaultSelection: true,
+				});
 			} else if (autoSelect) {
 				this.autoSelectFirstTime(this.props);
 			}
