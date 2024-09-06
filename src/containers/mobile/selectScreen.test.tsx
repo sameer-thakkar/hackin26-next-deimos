@@ -6,11 +6,6 @@ import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 
 import SelectPage from './selectScreen';
 
-jest.mock('Components/mobile/mbSelectScreen', () => ({
-	__esModule: true, // this property makes it work
-	namedExport: jest.fn(),
-}));
-
 describe('mWeb >> Select', () => {
 	it('should render the component successfully with live inventory modal', async () => {
 		renderWithEnv(<SelectPage showLangFiltersExperiment={false} />, {

@@ -20,7 +20,6 @@ import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
-import { MbSelectScreen } from 'Components/mobile/mbSelectScreen';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { Info } from 'Assets/commonSvgs';
@@ -778,52 +777,6 @@ class SelectScreen extends React.Component<
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const currencyCode = product?.listingPrice?.currencyCode;
-		if (showRevampExperiment)
-			return (
-				<MbSelectScreen
-					id={id as string}
-					product={product}
-					pricing={pricing}
-					state={this.state}
-					closePromoBanner={this.closePromoBanner}
-					isOpenDated={isOpenDated}
-					inventoryStructure={inventoryStructure}
-					onMoreDatesClick={this.onMoreDatesClick}
-					overlayed={this.state.overlayed}
-					onClickClosestAvailableDate={
-						this.onClickClosestAvailableDate
-					}
-					selectedTime={this.props.selectedTime}
-					hasSingleVariant={hasSingleVariant}
-					location={location}
-					onCalendarClose={this.onCalendarClose}
-					isNextAvailableDateClick={isNextAvailableDateClick}
-					isCalendarOpen={isCalendarOpen}
-					timeSelectionTitle={variantSelectionTitle}
-					getTimeSectionHTML={this.getTimeSectionHTML}
-					isSingleTime={isSingleTime}
-					isSingleDateProduct={isSingleDateProduct}
-					isSingleTour={hasSingleVariant}
-					selectedDate={selectedDate}
-					selectedTourId={selectedTourId}
-					reviews={reviews}
-					subStage={subStage}
-					showBottomBar={this.showBottomBar}
-					showLoader={showLoader}
-					inventory={inventory}
-					params={params}
-					onVariantChange={setBookingVariant}
-					onTourClick={setBookingTour}
-					onSlotSelect={setBookingSlot}
-					setClosestAvailableDate={setBookingDate}
-					setBookingTime={setBookingTime}
-					selectedVariantId={selectedVariantId}
-					inventoryData={inventoryData}
-					isPriceFetchInProgress={Boolean(isPriceFetchInProgress)}
-				>
-					{children}
-				</MbSelectScreen>
-			);
 
 		return (
 			<SelectScreenWrapper
