@@ -31,14 +31,25 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
 
 const RedirectToLandingPage = (tgid: number) => {
-	if ([3436, 7677].includes(tgid)) {
-		Router.push(
-			'https://www.hop-on-hop-off-tickets.com/barcelona-bus-tours/',
-		);
-	} else if ([2895, 9774, 26765, 10883, 25082, 26767, 26369].includes(tgid)) {
-		Router.push('https://www.hop-on-hop-off-tickets.com/paris-bus-tours/');
+	if (
+		typeof window !== 'undefined' &&
+		window.location.href.includes('hop-on-hop-off')
+	) {
+		if ([3436, 7677].includes(tgid)) {
+			Router.push(
+				'https://www.hop-on-hop-off-tickets.com/barcelona-bus-tours/',
+			);
+		} else if (
+			[2895, 9774, 26765, 10883, 25082, 26767, 26369].includes(tgid)
+		) {
+			Router.push(
+				'https://www.hop-on-hop-off-tickets.com/paris-bus-tours/',
+			);
+		} else {
+			Router.push('https://www.hop-on-hop-off-tickets.com/');
+		}
 	} else {
-		Router.push('https://www.hop-on-hop-off-tickets.com/');
+		Router.back();
 	}
 };
 
