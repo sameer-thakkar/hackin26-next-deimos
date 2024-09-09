@@ -284,7 +284,7 @@ const BottomBarElements = ({
 				selectedDate,
 				selectedTime || '',
 			);
-			const formatString = hasSingleVariant ? 'LT' : 'ddd, MMM D, LT';
+			const formatString = 'ddd, MMM D, LT';
 			return localDateTime.format(formatString);
 		}
 
@@ -301,15 +301,15 @@ const BottomBarElements = ({
 	 * 2. Date in St case
 	 */
 	const getTitleText = () => {
-		const { selectedDate, selectedTourId } = booking;
+		const { selectedTourId } = booking;
 		if (defaultName) return defaultName;
 		if (!selectedTourId) {
 			return null;
 		}
-		if (!hasMultipleAvailableVariants(product)) {
-			return selectedDate && !instantCheckout
-				? dayjs(selectedDate).format('ddd, MMM D, YYYY')
-				: null;
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
+
+		if (hasSingleVariant) {
+			return !instantCheckout ? product?.name : null;
 		}
 		return getTourFromTourId(selectedTourId)?.variantName;
 	};
