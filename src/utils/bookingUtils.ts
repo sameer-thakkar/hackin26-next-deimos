@@ -1242,7 +1242,7 @@ export const getVariantBookingRequest = ({
 			}
 			const variantBookingRequest = {
 				bookingRequestList,
-				productId: Number(id),
+				productId: Number(booking.id),
 				variantId: Number(selectedVariantId),
 			};
 

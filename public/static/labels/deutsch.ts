@@ -2250,7 +2250,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		YOU_ARE_SAVING_X: 'Sie sparen {0} mit Headout',
 		ALL_DONE: 'Alles erledigt! Auf gehts nach {0}.',
 	},
-  
+
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Jetzt bezahlen',
 
 	TOTAL_PAX_BROADWAY: {

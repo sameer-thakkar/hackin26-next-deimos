@@ -40,7 +40,6 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
@@ -51,7 +50,7 @@ import {
 	THUNK_ERROR_TYPES,
 	TOURID_WITH_FEES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 interface IBookingRequest {

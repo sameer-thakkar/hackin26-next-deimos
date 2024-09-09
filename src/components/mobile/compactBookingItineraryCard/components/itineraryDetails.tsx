@@ -125,11 +125,11 @@ export const HeadingContainer = styled.div`
 		height: 1.75rem;
 		border-radius: 0.25rem;
 		margin-left: 0.75rem;
-		background-color: ${COLORS.GRAY.G8};
+		background-color: ${COLORS.WARNING_RED.EXTRA};
 
 		&:active,
 		&:hover {
-			background-color: ${COLORS.GRAY.G7};
+			background-color: ${COLORS.WARNING_RED.LIGHT_TONE_3};
 			transform: scale(0.98);
 		}
 	}
