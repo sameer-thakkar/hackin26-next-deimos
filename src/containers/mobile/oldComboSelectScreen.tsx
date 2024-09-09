@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';

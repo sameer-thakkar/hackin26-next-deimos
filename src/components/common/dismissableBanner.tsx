@@ -1,6 +1,7 @@
 /* Node Dependencies */
 import React, { useState } from 'react';
 import { ReactNodeLike } from 'prop-types';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

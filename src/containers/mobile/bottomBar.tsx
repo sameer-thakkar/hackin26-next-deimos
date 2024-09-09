@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Router from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';

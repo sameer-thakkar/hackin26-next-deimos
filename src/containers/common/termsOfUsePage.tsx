@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { connect } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';

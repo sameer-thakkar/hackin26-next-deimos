@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';

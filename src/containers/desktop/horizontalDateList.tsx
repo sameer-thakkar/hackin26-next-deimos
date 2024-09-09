@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import { number } from 'card-validator';
 import classNames from 'classnames';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

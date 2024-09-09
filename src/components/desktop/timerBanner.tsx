@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Router from 'next/router';
 import type { Duration } from 'dayjs/plugin/duration';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

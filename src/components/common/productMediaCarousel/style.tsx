@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css, keyframes } from 'styled-components';
 
 import { SlidesWrapper } from 'Components/common/customSwiper/styles';

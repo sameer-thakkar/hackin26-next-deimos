@@ -1,6 +1,7 @@
 import React from 'react';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Dropdown from '@headout/aer/src/atoms/Dropdown';

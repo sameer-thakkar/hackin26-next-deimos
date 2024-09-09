@@ -1,5 +1,6 @@
 import React from 'react';
 import { withRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import fonts from 'Static/typography/fonts';

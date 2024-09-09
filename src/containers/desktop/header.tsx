@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
 import classNames from 'classnames';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

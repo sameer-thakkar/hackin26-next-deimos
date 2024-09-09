@@ -6,6 +6,7 @@ import {
 	useImperativeHandle,
 	useState,
 } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';

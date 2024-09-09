@@ -1,4 +1,5 @@
 import { RootStateOrAny, useSelector } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { formatData } from 'Components/desktop/bookingItineraryCard/components/airportTransferSelectionInfo';

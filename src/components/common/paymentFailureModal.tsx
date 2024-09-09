@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lottie from 'react-lottie';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import OldButton from '@headout/aer/src/atoms/OldButton';

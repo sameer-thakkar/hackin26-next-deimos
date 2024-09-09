@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import { ResultSectionHeading } from 'Components/common/searchResults';

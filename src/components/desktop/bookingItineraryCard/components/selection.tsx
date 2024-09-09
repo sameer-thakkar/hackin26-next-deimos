@@ -1,6 +1,7 @@
 import { ReactElement } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

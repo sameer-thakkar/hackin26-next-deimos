@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
 import exitIntentDetector from 'ouibounce';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Icon from '@headout/aer/src/atoms/Icon';

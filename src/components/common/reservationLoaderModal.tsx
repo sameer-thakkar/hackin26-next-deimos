@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useRive } from '@rive-app/react-canvas';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import Image from '@headout/aer/src/atoms/Image';

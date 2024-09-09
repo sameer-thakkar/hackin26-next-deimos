@@ -1,5 +1,6 @@
 import React from 'react';
 import Carousel from 'nuka-carousel';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import HtmlSection from 'Components/common/htmlSection';

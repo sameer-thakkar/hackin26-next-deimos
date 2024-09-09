@@ -1,6 +1,7 @@
 import { Component } from 'react';
 // eslint-disable-next-line import/no-named-as-default
 import Router from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

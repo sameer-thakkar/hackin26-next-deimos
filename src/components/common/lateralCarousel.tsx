@@ -1,4 +1,5 @@
 import React, { MutableRefObject, useCallback, useEffect, useRef } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import ArrowButtonList from 'Components/common/arrowButtonList';

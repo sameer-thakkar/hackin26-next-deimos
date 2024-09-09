@@ -1,5 +1,6 @@
 import { MouseEventHandler } from 'react';
 import { useSelector } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Image from '@headout/aer/src/atoms/Image';

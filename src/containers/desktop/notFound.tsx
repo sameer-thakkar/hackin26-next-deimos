@@ -1,4 +1,5 @@
 import React from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import CityCardList from 'Components/common/cityCardListV2';

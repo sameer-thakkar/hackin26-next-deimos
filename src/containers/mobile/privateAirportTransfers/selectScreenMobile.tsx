@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';

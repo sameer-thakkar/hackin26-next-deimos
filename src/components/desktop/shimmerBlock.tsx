@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';

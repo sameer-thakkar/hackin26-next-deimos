@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';

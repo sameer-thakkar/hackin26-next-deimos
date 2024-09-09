@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { ConfirmationScreen } from '@headout/aqua';

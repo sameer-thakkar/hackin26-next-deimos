@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Lottie from 'react-lottie';
 import { useDispatch } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

@@ -3,6 +3,7 @@ import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
+/* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 
 import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';

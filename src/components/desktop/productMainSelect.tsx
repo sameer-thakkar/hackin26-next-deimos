@@ -1,5 +1,6 @@
 import React from 'react';
 import Router from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';

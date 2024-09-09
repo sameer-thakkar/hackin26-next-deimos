@@ -89,7 +89,13 @@
 		"jsx-a11y/no-autofocus": "off",
 		"jsx-a11y/no-onchange": "off",
 		"jsx-a11y/no-noninteractive-element-interactions": "off",
-		"jsx-a11y/alt-text": "warn"
+		"jsx-a11y/alt-text": "warn",
+		"no-restricted-imports": [
+			"error",
+			{
+				"patterns": ["styled-components"]
+			}
+		]
 	},
 	"overrides": [
 		{

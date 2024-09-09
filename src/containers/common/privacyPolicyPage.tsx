@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import Link from 'next/link';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { changePage } from 'Actions/page';

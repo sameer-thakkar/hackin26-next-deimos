@@ -4,6 +4,7 @@
 	-> Child components will have space in between, both left and right aligned.
 */
 import React from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 type Props = {

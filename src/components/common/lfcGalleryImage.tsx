@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React from 'react';
 import FutureImage, { ImageProps } from 'next/image';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 interface IImageProps extends Omit<ImageProps, 'src' | 'width' | 'height'> {

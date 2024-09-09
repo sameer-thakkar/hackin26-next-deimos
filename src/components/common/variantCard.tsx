@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import noop from 'lodash/noop';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';

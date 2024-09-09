@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import { SkeletonLoaderType } from 'Components/common/skeletonLoader/inteface';

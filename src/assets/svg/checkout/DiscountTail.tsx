@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 const SVG = styled.svg`

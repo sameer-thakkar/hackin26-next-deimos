@@ -1,4 +1,5 @@
 import Script from 'next/script';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import HelmetUtilities from 'Utils/helmetUtils';

@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

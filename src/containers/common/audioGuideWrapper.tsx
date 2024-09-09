@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import VoxBanner from 'Components/common/audioGuide/banner/VoxBanner';

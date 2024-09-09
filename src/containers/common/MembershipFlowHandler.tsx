@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import {

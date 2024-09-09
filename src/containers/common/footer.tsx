@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 // eslint-disable-next-line import/no-unresolved

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';

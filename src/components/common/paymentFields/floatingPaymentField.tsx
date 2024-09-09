@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import Icon from '@headout/aer/src/atoms/Icon';

@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
 import Conditional from 'Components/common/conditional';

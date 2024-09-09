@@ -1,6 +1,7 @@
 // Node Modules
 import React from 'react';
 import dynamic from 'next/dynamic';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { LFC_SLICE_TYPES } from 'Constants/constants';

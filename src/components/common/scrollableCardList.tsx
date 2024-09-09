@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import useWindowSize from 'Hooks/useWindowSize';

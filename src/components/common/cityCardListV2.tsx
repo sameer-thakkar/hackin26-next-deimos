@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import LateralCarousel, {

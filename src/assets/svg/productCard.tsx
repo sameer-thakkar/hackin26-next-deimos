@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { HTMLProps } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 const ChevronRightStyle = styled.svg`

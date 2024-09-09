@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TabularDropdown from '@headout/aer/src/atoms/DropdownList';

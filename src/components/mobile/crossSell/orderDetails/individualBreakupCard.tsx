@@ -6,6 +6,7 @@ import React, {
 	useState,
 } from 'react';
 import { useSelector } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';

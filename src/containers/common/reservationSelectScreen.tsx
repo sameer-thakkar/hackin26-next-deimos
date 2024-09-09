@@ -2,6 +2,7 @@ import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import cookie from 'nookies';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

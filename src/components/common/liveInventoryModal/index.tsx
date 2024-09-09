@@ -1,4 +1,5 @@
 import Image from 'next/image';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';

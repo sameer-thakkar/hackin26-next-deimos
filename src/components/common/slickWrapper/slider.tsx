@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import Slider from 'react-slick';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 const StyledSlider = styled.div`

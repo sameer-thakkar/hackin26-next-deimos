@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { RootStateOrAny, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

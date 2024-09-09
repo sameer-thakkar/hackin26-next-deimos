@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';

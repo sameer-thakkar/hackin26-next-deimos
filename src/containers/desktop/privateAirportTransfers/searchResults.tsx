@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { AirportTransferFeaturesList } from 'Components/common/airportTransfers/featuresList';

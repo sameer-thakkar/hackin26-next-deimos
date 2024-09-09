@@ -3,6 +3,7 @@
  * This file is divided into 2 parts - wrapper styles, card styles
  */
 
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css, keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

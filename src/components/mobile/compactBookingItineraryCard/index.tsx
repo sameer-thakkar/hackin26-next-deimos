@@ -1,6 +1,7 @@
 import { ReactElement, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import cookie from 'nookies';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

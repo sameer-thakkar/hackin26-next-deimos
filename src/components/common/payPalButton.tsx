@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { getPostRequest } from 'Utils/fetchUtils';

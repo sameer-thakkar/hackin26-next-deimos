@@ -3,6 +3,7 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
 import dayjs, { Dayjs } from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';

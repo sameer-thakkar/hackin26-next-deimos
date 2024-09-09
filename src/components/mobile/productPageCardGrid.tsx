@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import DummyProductCard from 'Components/common/dummyProductCard';

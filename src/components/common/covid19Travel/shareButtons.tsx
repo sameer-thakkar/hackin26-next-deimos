@@ -4,6 +4,7 @@ import {
 	LinkedinShareButton,
 	TwitterShareButton,
 } from 'react-share';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { FACEBOOK, LINKEDIN, TWITTER } from 'Assets/commonSvgs';

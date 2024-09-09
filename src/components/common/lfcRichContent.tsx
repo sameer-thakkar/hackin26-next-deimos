@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { RichText } from 'prismic-reactjs';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';

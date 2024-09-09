@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';

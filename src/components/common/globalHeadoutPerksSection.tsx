@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';

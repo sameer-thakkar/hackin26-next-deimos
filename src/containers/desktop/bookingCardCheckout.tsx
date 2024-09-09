@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Image from '@headout/aer/src/atoms/Image';

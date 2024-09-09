@@ -2,6 +2,7 @@ import { forwardRef, MouseEvent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import FocusTrap from 'focus-trap-react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
 
 import { isServer } from 'Utils/envUtils';

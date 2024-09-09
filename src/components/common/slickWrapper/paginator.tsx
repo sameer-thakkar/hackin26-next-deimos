@@ -1,4 +1,5 @@
 import React, { ComponentPropsWithoutRef } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
 import colors from 'Static/typography/colors';

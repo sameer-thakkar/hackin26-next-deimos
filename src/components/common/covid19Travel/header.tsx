@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Logo from 'Containers/common/logo';

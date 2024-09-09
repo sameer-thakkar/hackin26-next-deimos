@@ -1,3 +1,4 @@
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import colors from 'Static/typography/colors';

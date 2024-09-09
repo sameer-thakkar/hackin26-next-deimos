@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'mapb... Remove this comment to see the full error message
 import mapboxgl from 'mapbox-gl';
+/* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import { Chevron, CLOSE } from 'Assets/commonSvgs';
