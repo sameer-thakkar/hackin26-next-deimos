@@ -49,7 +49,6 @@ type Props = {
 	onAddressChange: (...args: any[]) => any;
 	onUrgencyBannerRemove: (...args: any[]) => any;
 	onUrgencyBannerCouponApplied: (...args: any[]) => any;
-	showCustomCheckoutCTA?: boolean;
 };
 
 type State = any;

@@ -164,7 +164,6 @@ const BookingFlow = (props: any) => {
 		showRevampExperiment,
 		showLangFiltersExperiment,
 		showCartPage,
-		showCustomCheckoutCTA,
 	} = props;
 	const dispatch = useDispatch();
 	const {
@@ -318,7 +317,6 @@ const BookingFlow = (props: any) => {
 					showRevampExperiment={showRevampExperiment}
 					showLangFiltersExperiment={showLangFiltersExperiment}
 					showCartPage={showCartPage}
-					showCustomCheckoutCTA={showCustomCheckoutCTA}
 				/>
 			</BookingFlowData>
 		</>
@@ -327,12 +325,7 @@ const BookingFlow = (props: any) => {
 
 BookingFlow.getInitialProps = async (ctx: any) => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
-	const {
-		id,
-		lang,
-		[QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId,
-		showCustomCheckoutCTA,
-	} = query;
+	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const isServer = !!req;
 	const isMobile = !PlatformUtils.isDesktop();
 	const isCheckoutPage = asPath.includes('checkout');
@@ -664,7 +657,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showRevampExperiment,
 		showLangFiltersExperiment: true,
 		showCartPage,
-		showCustomCheckoutCTA,
 	};
 
 	const { livePricingSupported } = product || {};

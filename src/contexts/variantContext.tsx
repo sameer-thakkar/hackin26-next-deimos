@@ -152,7 +152,6 @@ export const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
-				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			lang,

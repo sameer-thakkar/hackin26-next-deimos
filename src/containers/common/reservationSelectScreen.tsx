@@ -636,7 +636,6 @@ const BroadwaySelectPage = ({
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery(people),
-			showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 		};
 		bookingFlowPush(flowParams);
 	};
@@ -1584,7 +1583,6 @@ const BroadwaySelectPage = ({
 				tourId: selectedTourId,
 				variantId: selectedVariantId,
 				pax: getSanitizedPaxQuery(people),
-				showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 			});
 			return;
 		}

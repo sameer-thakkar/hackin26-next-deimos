@@ -216,7 +216,6 @@ const BottomBar = ({
 					lang: Router.query.lang,
 					date: selectedDate,
 					whitelistedQueryparams: { showInventoryPopup: true },
-					showCustomCheckoutCTA: Router.query.showCustomCheckoutCTA,
 				});
 
 				const selectStageUrl = getBookingFlowUrl({

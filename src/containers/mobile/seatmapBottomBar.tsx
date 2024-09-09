@@ -129,7 +129,6 @@ const SeatmapBottomBarElements = ({
 			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
 			date: selectedDate,
 			time: selectedTime,
-			showCustomCheckoutCTA: params.showCustomCheckoutCTA,
 		});
 	};
 

@@ -258,7 +258,6 @@ type BookingFlowRouteScreenProps = {
 	showLangFiltersExperiment?: boolean | null;
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
-	showCustomCheckoutCTA?: string;
 };
 
 const BookingFlowRouteScreen = ({
@@ -275,7 +274,6 @@ const BookingFlowRouteScreen = ({
 	showCartPage,
 	hsid,
 	showHopOnHopOffRevampExperiment,
-	showCustomCheckoutCTA,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
@@ -410,25 +408,6 @@ const BookingFlowRouteScreen = ({
 			}
 		}
 	}, [calculatedLocationFromQuery]);
-
-	useEffect(() => {
-		if (
-			!showCustomCheckoutCTA ||
-			stageAsPerUrl !== BOOKING_FLOW_STAGE.CHECKOUT ||
-			!(lang === 'de' || lang === 'it')
-		) {
-			return;
-		}
-
-		trackEvent({
-			eventName: 'Experiment Viewed',
-			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]: 'DE IT CTA Copy',
-			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-				showCustomCheckoutCTA === 'true'
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-		});
-	}, [stageAsPerUrl]);
 
 	const getDesktopSelectStage = () => {
 		switch (true) {
@@ -585,13 +564,9 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
 			return isDesktop ? (
-				<CheckoutScreenDesktop
-					showCustomCheckoutCTA={showCustomCheckoutCTA}
-				/>
+				<CheckoutScreenDesktop />
 			) : (
-				<CheckoutScreenMobile
-					showCustomCheckoutCTA={showCustomCheckoutCTA}
-				/>
+				<CheckoutScreenMobile />
 			);
 
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:

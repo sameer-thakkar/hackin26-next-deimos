@@ -70,7 +70,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 				// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 				booking: { selectedDate, selectedTime },
 				// @ts-expect-error TS(2339): Property 'params' does not exist on type 'Readonly... Remove this comment to see the full error message
-				params: { lang, showCustomCheckoutCTA },
+				params: { lang },
 			} = this.props;
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			bookingFlowPush({
@@ -79,7 +79,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 				stage,
 				date: selectedDate,
 				time: selectedTime,
-				showCustomCheckoutCTA,
 			});
 		};
 

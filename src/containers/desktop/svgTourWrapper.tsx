@@ -317,8 +317,6 @@ class SvgTourWrapperElement extends React.Component<
 			time: selectedTime,
 			tourId,
 			variantId,
-			showCustomCheckoutCTA:
-				this.props.router?.query?.showCustomCheckoutCTA,
 		};
 		// If only one tour auto selecting, at that time we will replace
 		if (auto) {

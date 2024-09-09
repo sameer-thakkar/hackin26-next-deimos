@@ -630,7 +630,6 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -640,7 +639,6 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
-		showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 	});
 
 	const onProceedToCheckout = () => {

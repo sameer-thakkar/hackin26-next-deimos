@@ -957,7 +957,6 @@ const SelectScreen = ({
 			tourId,
 			variantId,
 			couponCode,
-			showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 		});
 	};
 

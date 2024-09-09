@@ -290,8 +290,6 @@ const TourDetailsSelection = ({
 							whitelistedQueryparams: {
 								showInventoryPopup: true,
 							},
-							showCustomCheckoutCTA:
-								Router.query.showCustomCheckoutCTA,
 						});
 
 						const selectStageUrl = getBookingFlowUrl({

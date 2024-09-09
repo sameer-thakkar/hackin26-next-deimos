@@ -153,7 +153,6 @@ export const getBookingFlowRoute = ({
 	airportTransferQuoteId,
 	showFullScreenPax,
 	currencyCode,
-	showCustomCheckoutCTA,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -190,7 +189,6 @@ export const getBookingFlowRoute = ({
 			}),
 			...(showFullScreenPax && { showFullScreenPax }),
 			...(id && { id, date, currencyCode }),
-			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
 	);
@@ -217,7 +215,6 @@ export const getBookingFlowUrl = ({
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
 	currencyCode = null,
-	showCustomCheckoutCTA = null,
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isRouteDynamic =
@@ -248,7 +245,6 @@ export const getBookingFlowUrl = ({
 			...(source && { source }),
 			...(showFullScreenPax && { showFullScreenPax }),
 			...(isRecommendationsStage && { id, date, currencyCode }),
-			...(showCustomCheckoutCTA && { showCustomCheckoutCTA }),
 		},
 		{ sort: false },
 	);
@@ -278,7 +274,6 @@ export const bookingFlowPush = ({
 	couponCode,
 	airportTransferQuoteId,
 	shallow = false,
-	showCustomCheckoutCTA,
 }: any) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -294,7 +289,6 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 		airportTransferQuoteId,
-		showCustomCheckoutCTA,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -312,7 +306,6 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 		airportTransferQuoteId,
-		showCustomCheckoutCTA,
 	});
 
 	Router.push(nextRoute, nextUrl, { shallow });

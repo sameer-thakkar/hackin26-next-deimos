@@ -63,6 +63,7 @@ import {
 	getPrimaryUserTraitsFromBooking,
 	getSelectedInventory,
 	isOnRequest,
+	showCustomCheckoutCTACopy,
 } from 'Utils/bookingUtils';
 import {
 	getUpdatedUserFieldCount,
@@ -91,7 +92,7 @@ import {
 	getPaymentMethodInfo,
 	hasRedirectedFromPaymentFlow,
 } from 'Utils/paymentUtils';
-import { hasComboVariants } from 'Utils/productUtils';
+import { getPrimaryCollectionId, hasComboVariants } from 'Utils/productUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import {
 	scrollToFirstInputError,
@@ -113,6 +114,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
+	C1_COLLECTION_SKIPPED_CTA_EXPT,
 	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
@@ -122,6 +124,7 @@ import {
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
+	TGID_SKIPPED_FOR_CTA_EXP,
 	TOUR_PROPERTIES,
 	TOURID_WITH_FEES,
 } from 'Constants/constants';
@@ -422,6 +425,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			location,
 			hsid,
 			isFetchingBreakup,
+			lang,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -441,7 +445,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectedDate,
 			selectedTime,
 			selectedVariantId,
-			fetchingBreakup,
 			selectedTourId,
 		} = booking;
 		const defaultPaxType = getDefaultPaxType(pricing);
@@ -568,6 +571,21 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					const shouldTrackFeesExperiment = TOURID_WITH_FEES.includes(
 						Number(selectedTourId),
 					);
+
+					if (
+						(lang === 'de' || lang === 'it') &&
+						!TGID_SKIPPED_FOR_CTA_EXP.includes(
+							Number(product?.id),
+						) &&
+						!C1_COLLECTION_SKIPPED_CTA_EXPT.includes(
+							Number(getPrimaryCollectionId(product)),
+						)
+					) {
+						getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.DE_IT_CTA_COPY,
+							hsid,
+						);
+					}
 
 					if (shouldTrackFeesExperiment) {
 						getABTestingVariantBySandboxId(
@@ -1195,9 +1213,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => {
-		const { lang } = this.props;
+		const { lang, hsid } = this.props;
 		const { selectionMap, profileType, groupSize, product } =
 			this.getProcessedData();
+		const showCustomCheckoutCTA = showCustomCheckoutCTACopy({
+			lang,
+			hsid,
+			tgid: product?.id,
+			collectionId: getPrimaryCollectionId(product),
+		});
 
 		let deactivated = false;
 		if (!this.isCombo) {
@@ -1221,8 +1245,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonLockStatus={this.getBookButtonLockStatus()}
 						bookButtonText={
-							// @ts-expect-error TS(2339): Property 'showCustomCheckoutCTA' does not exist on type 'Readonly<... Remove this comment to see the full error message
-							this.props.showCustomCheckoutCTA === 'true'
+							showCustomCheckoutCTA
 								? strings.CUSTOM_CTA_EXPERIMENT_TEXT
 								: getBookButtonText()
 						}
@@ -1301,6 +1324,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
+			lang,
+			hsid,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1322,10 +1347,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tourId: selectedTourId,
 		});
 		const childrenProps = this.getChildrenProps();
-		const bookButtonText = // @ts-expect-error TS(2339): Property 'showCustomCheckoutCTA' does not exist on type 'Readonly<... Remove this comment to see the full error message
-			this.props.showCustomCheckoutCTA === 'true'
-				? strings.CUSTOM_CTA_EXPERIMENT_TEXT
-				: getBookButtonText();
+		const bookButtonText = showCustomCheckoutCTACopy({
+			lang,
+			hsid,
+			tgid: product?.id,
+			collectionId: getPrimaryCollectionId(product),
+		})
+			? strings.CUSTOM_CTA_EXPERIMENT_TEXT
+			: getBookButtonText();
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const dismissTimeoutModal = () => {

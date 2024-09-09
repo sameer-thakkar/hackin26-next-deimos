@@ -318,7 +318,6 @@ const TourSelectionAndPax = ({
 			id: productId,
 			query: modifiedQuery,
 			stage: BOOKING_FLOW_STAGE.SELECT,
-			showCustomCheckoutCTA: query.showCustomCheckoutCTA,
 		} as any);
 
 		push(calculatedPagesRoute, calculatedRoute);

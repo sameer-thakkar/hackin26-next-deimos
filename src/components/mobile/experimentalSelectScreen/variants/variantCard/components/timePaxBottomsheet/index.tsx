@@ -146,7 +146,6 @@ export const TimePaxBottomSheet = ({
 				couponCode: null,
 				...(isRouteToRecommendationsPage ? { id: tgid } : {}),
 				currencyCode,
-				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			lang,
@@ -174,7 +173,6 @@ export const TimePaxBottomSheet = ({
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
 				currencyCode,
-				showCustomCheckoutCTA: router.query.showCustomCheckoutCTA,
 			}),
 		[
 			tgid,
