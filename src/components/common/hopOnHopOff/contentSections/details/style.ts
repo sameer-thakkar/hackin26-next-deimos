@@ -54,12 +54,19 @@ export const Section = styled.div`
 	}
 `;
 
-export const SectionHeader = styled.div`
+export const SectionHeader = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	margin-bottom: 0.5rem;
 
 	@media (max-width: 768px) {
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? `
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		`
+				: `
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		`}
 		margin-bottom: 0.25rem;
 	}
 `;

@@ -13,9 +13,20 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const VariantDetailsCard = styled.div<{
 	$selected: boolean;
 	$isUnavailable: boolean;
+	$showHoHoExperimentV2?: boolean;
 }>`
-	width: 9.5rem;
-	min-width: 9.5rem;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? `
+		width: 13.935rem;
+		min-width: 13.935rem;
+		position: relative;
+	`
+			: `
+		width: 9.5rem;
+		min-width: 9.5rem;
+	`}
+
 	border-radius: 0.75rem;
 
 	display: flex;
@@ -35,14 +46,24 @@ export const VariantDetailsCard = styled.div<{
 		flex-grow: 1;
 		justify-content: start;
 		.name {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-			color: ${COLORS.GRAY.G2};
+			${({ $showHoHoExperimentV2 }) =>
+				$showHoHoExperimentV2
+					? `
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				color: ${COLORS.GRAY.G1};
+				max-width: 167px;
+				`
+					: `
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+				color: ${COLORS.GRAY.G2};
+			`}
 		}
 
 		.next-on {
 			margin-top: 0.125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 			color: ${COLORS.TEXT.BEACH};
+			text-decoration: underline;
 		}
 
 		.description {
@@ -51,20 +72,61 @@ export const VariantDetailsCard = styled.div<{
 			color: ${COLORS.GRAY.G2};
 		}
 	}
+	.description {
+		${({ $showHoHoExperimentV2, $selected }) =>
+			$showHoHoExperimentV2 &&
+			`
+			border-top: 1px solid ${$selected ? COLORS.PURPS_LEVEL[15] : COLORS.GRAY.G6};
+			padding: 12px 0 5px;
+			margin-top: 12px;
+			margin-left: -12px;
+			width: calc(100% + 24px);
+			padding: 0 12px;
+			ul {
+				li {
+
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+					color: ${COLORS.GRAY.G3};
+					margin-bottom: 6px !important;
+					::marker {
+						color: ${COLORS.GRAY.G3};
+					  }
+					  position: relative;
+					  a {
+							font-size: 12px;
+							position: absolute;
+							margin-left: 0.2rem;	
+							top: -1.5px;
+					  }
+				}
+			}
+		`}
+	}
 
 	${PricingSection} {
-		margin-top: 1rem;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 ? 'margin-top: 0.5rem;' : 'margin-top: 1rem;'}
 		.price {
 			.scratch-price {
 				.from,
 				.original {
 					${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+					font-weight: 300;
 					color: ${COLORS.GRAY.G3};
 				}
 			}
 			.final {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-				color: ${COLORS.GRAY.G2};
+				${({ $showHoHoExperimentV2 }) =>
+					$showHoHoExperimentV2
+						? `
+					${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+					color: ${COLORS.GRAY.G1};
+				`
+						: `
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+					color: ${COLORS.GRAY.G2};
+				`}
+
 				line-height: 1.125rem;
 			}
 		}
@@ -79,7 +141,11 @@ export const VariantDetailsCard = styled.div<{
 
 	transition: all 150ms ease-in-out;
 	:active {
-		transform: scale(0.97);
+		${({ $isUnavailable }) =>
+			!$isUnavailable &&
+			`
+			transform: scale(0.97);
+		`}
 	}
 
 	${({ $selected }) =>
@@ -89,24 +155,79 @@ export const VariantDetailsCard = styled.div<{
         border-color: ${COLORS.BRAND_COLORS.PURPS};
     `};
 
-	${({ $isUnavailable }) =>
+	${({ $isUnavailable, $showHoHoExperimentV2 }) =>
 		$isUnavailable &&
 		`
-        background-color: ${COLORS.GRAY.G8};
+        
+		${
+			$showHoHoExperimentV2
+				? `
+		.description {
+			ul {
+				li {
+					color: ${COLORS.GRAY.G4};
+				}
+			}
+		}
+		`
+				: `
+			background-color: ${COLORS.GRAY.G8};
+		`
+		}
+
         border-color: ${COLORS.GRAY.G6};
         .details-section {
-            .name, .description {
-                color: ${COLORS.GRAY.G4};
+            .name, .description {                
+				color: ${COLORS.GRAY.G4};
             }
         }
+
+		.radio {
+			background-color: ${COLORS.GRAY.G7};
+			border-color: #e2e2e2 !important;
+		}
     `};
+
+	.radio {
+		height: 20px;
+		width: 20px;
+		border: 1px solid ${COLORS.GRAY.G5};
+		&.selected {
+			background-color: ${COLORS.BRAND_COLORS.PURPS};
+			border: none;
+		}
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		right: 12px;
+		top: 12px;
+		.inner {
+			height: 8px;
+			width: 8px;
+			background-color: ${COLORS.BRAND_COLORS.WHITE};
+			border-radius: 50%;
+		}
+	}
+
+	.sold-out-label {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
+		color: ${COLORS.GRAY.G4};
+		margin-top: 1rem;
+	}
 `;
 
-export const TimeSelectorWrapper = styled.div`
+export const TimeSelectorWrapper = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+}>`
 	margin: 0 1rem 0.5rem;
 
 	.time-header {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${COLORS.GRAY.G2};
 		margin-bottom: 0.75rem;
 	}
@@ -129,7 +250,9 @@ export const TimeSelectorWrapper = styled.div`
 	}
 `;
 
-export const VariantSelectorWrapper = styled.div`
+export const VariantSelectorWrapper = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	padding: 1.5rem 0 1.5rem;
@@ -140,7 +263,10 @@ export const VariantSelectorWrapper = styled.div`
 	}
 	.header {
 		margin: 0 1rem 0.75rem;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${COLORS.GRAY.G2};
 	}
 
@@ -187,6 +313,9 @@ export const VariantSelectorWrapper = styled.div`
 
 	${TimeSelectorWrapper} {
 		margin-top: 1.25rem;
+		&.single-variant {
+			margin-top: 0;
+		}
 	}
 
 	.shimmer {

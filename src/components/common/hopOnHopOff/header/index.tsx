@@ -15,6 +15,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
 
 import { ChevronBack } from 'Assets/commonSvgs';
+import { Arrow } from 'Assets/svg/homePage';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import PlatformUtils from 'Utils/platformUtils';
@@ -45,6 +46,23 @@ const RedirectToLandingPage = (tgid: number) => {
 			Router.push(
 				'https://www.hop-on-hop-off-tickets.com/paris-bus-tours/',
 			);
+		} else if (
+			[25706, 27327, 9649, 27397, 15898, 10321, 10297, 9646].includes(
+				tgid,
+			)
+		) {
+			Router.push(
+				'https://www.hop-on-hop-off-tickets.com/rome-bus-tours/',
+			);
+		} else if (
+			[
+				27299, 27439, 24018, 26623, 9907, 4851, 7312, 28235, 19791,
+				9883,
+			].includes(tgid)
+		) {
+			Router.push(
+				'https://www.hop-on-hop-off-tickets.com/london-bus-tours/',
+			);
 		} else {
 			Router.push('https://www.hop-on-hop-off-tickets.com/');
 		}
@@ -53,7 +71,11 @@ const RedirectToLandingPage = (tgid: number) => {
 	}
 };
 
-const HopOnHopOffHeader = () => {
+const HopOnHopOffHeader = ({
+	showHoHoExperimentV2,
+}: {
+	showHoHoExperimentV2?: boolean;
+}) => {
 	const { query, pathname, asPath } = useRouter();
 	const { lang: paramLang, id } = query;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -112,7 +134,10 @@ const HopOnHopOffHeader = () => {
 	useCaptureClickOutside(pickerRef, () => setShowLanguageDropdown(false));
 
 	return (
-		<HeaderWrapper $isDarkHeader={!hasScrolled}>
+		<HeaderWrapper
+			$isDarkHeader={!hasScrolled}
+			$showHoHoExperimentV2={showHoHoExperimentV2}
+		>
 			<Conditional if={!isMobile}>
 				<HeaderContent $isDarkHeader={!hasScrolled}>
 					<div className='header-left'>
@@ -144,8 +169,9 @@ const HopOnHopOffHeader = () => {
 			<Conditional if={isMobile}>
 				<ChevronContainer
 					onClick={() => RedirectToLandingPage(Number(id))}
+					$showHoHoExperimentV2={showHoHoExperimentV2}
 				>
-					<ChevronBack />
+					{showHoHoExperimentV2 ? <Arrow /> : <ChevronBack />}
 				</ChevronContainer>
 				<Conditional if={hasScrolled}>
 					<LP className='experience-name'>{name}</LP>

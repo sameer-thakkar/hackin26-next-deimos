@@ -133,7 +133,7 @@ const HopOnHopOffSelectScreen = () => {
 	return (
 		<>
 			<HopOnHopOffHeader />
-			<HopOnHopOffBanner />
+			<HopOnHopOffBanner showHoHoExperimentV2={false} />
 
 			<SelectPageWrapper>
 				<DvtPickerContainer>

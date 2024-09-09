@@ -8,6 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const InclusionExclusionWrapper = styled.div<{
 	$numberOfItemsToShow?: number;
+	$showHoHoExperimentV2?: boolean;
 }>`
 	.title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
@@ -55,6 +56,11 @@ export const InclusionExclusionWrapper = styled.div<{
 						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
 						color: ${COLORS.GRAY.G2};
 					}
+				}
+				a {
+					margin-left: 0.2rem;
+					font-size: 14px;
+					transform: translateY(-1.5px);
 				}
 
 				svg {
@@ -106,7 +112,14 @@ export const InclusionExclusionWrapper = styled.div<{
 
 	@media (max-width: 768px) {
 		.title {
+			${({ $showHoHoExperimentV2 }) =>
+				$showHoHoExperimentV2
+					? `
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+		`
+					: `
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+		`}
 			margin-bottom: 0.75rem;
 		}
 		.content-html {

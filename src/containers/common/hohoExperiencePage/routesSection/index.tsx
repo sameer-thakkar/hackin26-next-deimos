@@ -14,7 +14,11 @@ import Conditional from 'Components/common/conditional';
 
 import { getItineraries } from 'Utils/stateUtils';
 
-const RoutesSection = () => {
+const RoutesSection = ({
+	showHoHoExperimentV2,
+}: {
+	showHoHoExperimentV2?: boolean;
+}) => {
 	const { query } = useRouter();
 	const { id } = query;
 	const [activeRouteIndex, setActiveRouteIndex] = useState(0);
@@ -30,6 +34,7 @@ const RoutesSection = () => {
 				<RouteDetails
 					routeData={route as TItinerary}
 					activeRouteIndex={activeRouteIndex}
+					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
 			),
 			header: routeName,
@@ -43,17 +48,24 @@ const RoutesSection = () => {
 				<AttractionsCarousel
 					routeSectionsData={routes?.[activeRouteIndex]?.sections}
 					index={activeRouteIndex}
+					showHoHoExperimentV2={showHoHoExperimentV2}
+					tgid={Number(id)}
 				/>
-				<SectionHeading>
-					{strings.HOHO.ROUTES_SCHEDULES}
+				<Conditional if={!showHoHoExperimentV2}>
+					<SectionHeading
+						$showHoHoExperimentV2={showHoHoExperimentV2}
+					>
+						{strings.HOHO.ROUTES_SCHEDULES}
 
-					<Conditional if={routesTabsArray?.length === 1}>
-						{': '} {routesTabsArray?.[0]?.header}
-					</Conditional>
-				</SectionHeading>
+						<Conditional if={routesTabsArray?.length === 1}>
+							{': '} {routesTabsArray?.[0]?.header}
+						</Conditional>
+					</SectionHeading>
+				</Conditional>
 				<RouteTabs
 					tabs={routesTabsArray}
 					setActiveIndex={setActiveRouteIndex}
+					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
 			</div>
 		</Conditional>

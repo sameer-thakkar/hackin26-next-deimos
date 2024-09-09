@@ -19,12 +19,27 @@ export const extractAttractionsData = ({
 				acc.push(parentAttraction);
 
 				if (currentObject?.childSections?.length) {
-					const nestedAttractions = currentObject.childSections.map(
-						(section: Record<string, any>) => ({
-							name: section?.details?.name,
-							imageUrl: section?.details?.mediaUrls?.[0] || '',
-							stopName: currentObject?.details?.name,
-						}),
+					const nestedAttractions: (typeof parentAttraction)[] = [];
+					currentObject.childSections.forEach(
+						(section: Record<string, any>) => {
+							if (
+								acc.find(
+									attraction =>
+										attraction.name ===
+										section?.details?.name
+											?.trim?.()
+											?.replace?.('\t', ''),
+								)
+							)
+								return;
+
+							nestedAttractions.push({
+								name: section?.details?.name,
+								imageUrl:
+									section?.details?.mediaUrls?.[0] || '',
+								stopName: currentObject?.details?.name,
+							});
+						},
 					);
 					acc = acc.concat(nestedAttractions);
 				}

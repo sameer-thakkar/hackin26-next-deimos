@@ -125,6 +125,8 @@ const BottomBarElements = ({
 	containerClassName = '',
 	defaultName,
 	showDateOnly,
+	onProceedToCheckout,
+	showHoHoExperimentV2,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -146,7 +148,6 @@ const BottomBarElements = ({
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
-
 		if (isPaxStage && onTrackNextClicked) {
 			onTrackNextClicked();
 		}
@@ -227,6 +228,11 @@ const BottomBarElements = ({
 			}
 		}
 
+		if (showHoHoExperimentV2) {
+			onProceedToCheckout?.();
+			return;
+		}
+
 		isRevampExp
 			? trackBookingFlowCTAClick({
 					label: EN.NEXT,
@@ -258,6 +264,8 @@ const BottomBarElements = ({
 
 	const getSubtitleText = () => {
 		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const hasSingleVariant = !hasMultipleAvailableVariants(product);
+
 		if (isOpenDated) {
 			return getOpenDatedValidity({
 				checkoutMetadata,
@@ -272,11 +280,22 @@ const BottomBarElements = ({
 			);
 			return localDateTime.format('ddd, MMM D');
 		}
+
+		if (
+			showHoHoExperimentV2 &&
+			selectedTourId &&
+			selectedDate &&
+			!selectedTime
+		) {
+			return hasSingleVariant
+				? null
+				: dayjs(selectedDate).format('ddd, MMM D');
+		}
+
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 		if (!isFlexStart) {
 			const localDateTime = localDateTimeToDayJSDate(

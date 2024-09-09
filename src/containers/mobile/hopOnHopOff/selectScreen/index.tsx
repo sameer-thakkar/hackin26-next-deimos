@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 import Calendar from 'Containers/common/calendar';
 import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
+import BottomBar from 'Containers/mobile/bottomBar';
 
 import Conditional from 'Components/common/conditional';
 import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
@@ -14,6 +15,7 @@ import HopOnHopOffDetailsSection from 'Components/common/hopOnHopOff/contentSect
 import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
+import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import HopOnHopMobileVariantSelector from 'Components/mobile/hopOnHopOff/variantSelector';
 
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
@@ -36,7 +38,11 @@ import {
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+} from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 
 const CalendarContainer = styled.div`
@@ -45,24 +51,40 @@ const CalendarContainer = styled.div`
 	}
 `;
 
-const ContentSectionWrapper = styled.div`
+const ContentSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	gap: 2.25rem;
 
-	margin-top: 0.5rem;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? `
+		margin-top: 0.75rem;
+	`
+			: `
+		margin-top: 0.5rem;
+	`}
 	padding: 0 1rem;
 	margin-bottom: 11rem;
 	overflow-x: hidden;
 `;
 
+const HohoBottomBarWrapper = styled.div`
+	.bottom-bar-hoho {
+		position: static;
+	}
+`;
+
 const HopOnHopOffSelectScreenMobile = ({
 	children,
+	showHoHoExperimentV2,
 	isPaxSelection = false,
 }: {
 	children?: ReactNode;
 	isPaxSelection?: boolean;
+	showHoHoExperimentV2: boolean;
 }) => {
+
 	const { query } = useRouter();
 	const { id, lang } = query;
 	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -89,31 +111,31 @@ const HopOnHopOffSelectScreenMobile = ({
 
 	const { name } = product ?? {};
 
+	const nextRoute = getBookingFlowRoute({
+		lang,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+		subStage: BOOKING_FLOW_SUBSTAGE.PAX,
+		date: selectedDate,
+		time: selectedTime,
+		tourId: selectedTourId,
+		variantId: selectedVariantId,
+	});
+	const nextUrl = getBookingFlowUrl({
+		id,
+		lang,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+		subStage: BOOKING_FLOW_SUBSTAGE.PAX,
+		date: selectedDate,
+		time: selectedTime,
+		tourId: selectedTourId,
+		variantId: selectedVariantId,
+	});
+
 	const onProceedToCheckout = (startTime?: string) => {
 		if (!selectedTime && !startTime) {
 			setIsTimeSelectorOpen(true);
 			return;
 		}
-
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage: BOOKING_FLOW_STAGE.SELECT,
-			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage: BOOKING_FLOW_STAGE.SELECT,
-			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		});
 
 		Router.push(nextRoute, nextUrl);
 	};
@@ -158,15 +180,6 @@ const HopOnHopOffSelectScreenMobile = ({
 		tourId: number;
 		id: number;
 	}) => {
-		dispatch(
-			setBookingSlot({
-				id,
-				pricing,
-				time: null,
-				fallbackToBookingTime: false,
-				tourId: Number(selectedTourId),
-			}),
-		);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_DATE_SELECTED,
 			[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]: computeDaysTillExperience(
@@ -176,12 +189,17 @@ const HopOnHopOffSelectScreenMobile = ({
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: 'User',
 			[ANALYTICS_PROPERTIES.PLACEMENT]: 'Calendar',
 		});
+		const banner = document.getElementById('hoho-banner');
+		window.scrollTo({
+			top: banner?.getBoundingClientRect().height,
+			behavior: 'smooth',
+		});
 	};
 
 	return (
 		<>
-			<HopOnHopOffHeader />
-			<HopOnHopOffBanner />
+			<HopOnHopOffHeader showHoHoExperimentV2={showHoHoExperimentV2} />
+			<HopOnHopOffBanner showHoHoExperimentV2={showHoHoExperimentV2} />
 			<HopOnHopMobileVariantSelector
 				onMoreDatesClick={openCalendar}
 				openTimeSelector={isTimeSelectorOpen}
@@ -189,15 +207,43 @@ const HopOnHopOffSelectScreenMobile = ({
 					setIsTimeSelectorOpen(false);
 					onProceedToCheckout(selectedTime);
 				}}
+				showHoHoExperimentV2={showHoHoExperimentV2}
 			/>
-			<ContentSectionWrapper id='content-section-wrapper'>
-				<HopOnHopOffInclusionsSection
+			<ContentSectionWrapper
+				id='content-section-wrapper'
+				$showHoHoExperimentV2={showHoHoExperimentV2}
+			>
+				{showHoHoExperimentV2 ? (
+					<>
+						<RoutesSection
+							showHoHoExperimentV2={showHoHoExperimentV2}
+						/>
+						<HopOnHopOffInclusionsSection
+							tgid={Number(id)}
+							hideInclusions
+							showHoHoExperimentV2={showHoHoExperimentV2}
+						/>
+					</>
+				) : (
+					<>
+						<HopOnHopOffInclusionsSection
+							tgid={Number(id)}
+							hideInclusions
+							showHoHoExperimentV2={showHoHoExperimentV2}
+						/>
+						<RoutesSection
+							showHoHoExperimentV2={showHoHoExperimentV2}
+						/>
+					</>
+				)}
+				<HopOnHopOffDetailsSection
 					tgid={Number(id)}
-					hideInclusions
+					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
-				<RoutesSection />
-				<HopOnHopOffDetailsSection tgid={Number(id)} />
-				<HopOnHopOffReviewsSection tgid={Number(id)} />
+				<HopOnHopOffReviewsSection
+					tgid={Number(id)}
+					showHoHoExperimentV2={showHoHoExperimentV2}
+				/>
 			</ContentSectionWrapper>
 
 			<Conditional if={isCalendarOpen}>
@@ -211,8 +257,38 @@ const HopOnHopOffSelectScreenMobile = ({
 					/>
 				</CalendarContainer>
 			</Conditional>
-			<Conditional if={!isPaxSelection}>
+			<Conditional if={!isPaxSelection && !showHoHoExperimentV2}>
 				<BottomCta onProceedClicked={onProceedToCheckout} />
+			</Conditional>
+			<Conditional if={showHoHoExperimentV2}>
+				<SlideInAnimate
+					in={!!selectedTourId}
+					animateDurationInMS={300}
+					timingFunction='ease-in-out'
+					additionalStyles={{
+						position: 'fixed',
+						bottom: 0,
+						left: 0,
+						right: 0,
+						zIndex: 5,
+					}}
+				>
+					<HohoBottomBarWrapper>
+						<BottomBar
+							id={id}
+							show={true}
+							nextRoute={nextRoute}
+							nextUrl={nextUrl}
+							drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+							isOpenDated={false}
+							isRevampExp={false}
+							tourId={selectedTourId}
+							containerClassName='bottom-bar-hoho'
+							onProceedToCheckout={onProceedToCheckout}
+							showHoHoExperimentV2={showHoHoExperimentV2}
+						/>
+					</HohoBottomBarWrapper>
+				</SlideInAnimate>
 			</Conditional>
 
 			{children}

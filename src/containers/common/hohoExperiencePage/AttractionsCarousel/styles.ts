@@ -47,12 +47,19 @@ export const HeadingContainer = styled.div`
 	}
 `;
 
-export const SectionHeading = styled.h2`
+export const SectionHeading = styled.h2<{ $showHoHoExperimentV2?: boolean }>`
 	margin: unset;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	color: ${COLORS.GRAY.G2};
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? `
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		`
+				: `
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		`}
 	}
 `;
 

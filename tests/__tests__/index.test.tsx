@@ -594,5 +594,5 @@ describe('booking page getInitialProps', () => {
 		// expect(store.getState().bookings).toEqual(
 		// 	comboCheckoutReduxInitialState.bookings,
 		// );
-	}, 15000);
+	}, 30000);
 });

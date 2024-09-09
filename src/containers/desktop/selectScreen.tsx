@@ -808,7 +808,7 @@ const SelectScreen = ({
 	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
-	const { inventoryMap } = inventoryData;
+	const { inventoryMap } = inventoryData ?? {};
 	const isSingleTime = hasSingleTimeSlot(
 		inventoryMap,
 		selectedDate,

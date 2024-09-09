@@ -23,15 +23,30 @@ export const SectionWrapper = styled.div`
 		${SectionHeading} {
 			padding-bottom: 0.75rem;
 		}
-	}
-`;
 
-export const ExpandableSectionWrapper = styled.div`
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	cursor: pointer;
-	gap: 0.75rem;
+		.legend {
+			display: flex;
+			flex-direction: row;
+			padding: 0.5rem;
+			border-radius: 0 0 12px 12px;
+			border: 1px solid ${COLORS.GRAY.G7};
+			border-top: none;
+			gap: 10px;
+			margin-top: -8px;
+			padding-top: 1rem;
+			background-color: ${COLORS.GRAY.G8};
+			.legend-item {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				.legend-text {
+					${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+					font-weight: 400;
+					color: ${COLORS.GRAY.G2};
+				}
+			}
+		}
+	}
 `;
 
 export const Button = styled.button`
@@ -41,16 +56,76 @@ export const Button = styled.button`
 	border: 1px solid ${COLORS.GRAY.G7};
 `;
 
-export const Title = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
-`;
-export const Subtext = styled.div`
-	margin-top: 0.375rem;
-	margin-bottom: 0.75rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+export const Title = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+	$elipsis?: boolean;
+}>`
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)
+			: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	${({ $elipsis }) =>
+		$elipsis &&
+		`
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		`}
 `;
 
-export const DetailsWrapper = styled.div`
+export const Description = styled.p<{
+	$showHoHoExperimentV2?: boolean;
+	$elipsis?: boolean;
+}>`
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)
+			: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+	${({ $elipsis }) =>
+		$elipsis &&
+		`
+			max-width: 60vw;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		`}
+`;
+
+export const Subtext = styled.div<{ $showHoHoExperimentV2?: boolean }>`
+	margin-top: 0.375rem;
+	margin-bottom: 0.75rem;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+`;
+
+export const ExpandableSectionWrapper = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+}>`
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	gap: 0.75rem;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2 &&
+		`
+			margin-top: 1.25rem;
+			padding-bottom: 1rem;
+		`}
+
+	.boarding-points-container {
+		display: flex;
+		gap: 0.5rem;
+
+		${Subtext} {
+			margin: 0 0 6px 0;
+		}
+	}
+`;
+
+export const DetailsWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
@@ -58,13 +133,15 @@ export const DetailsWrapper = styled.div`
 	& > :not(:last-child) {
 		border-bottom: 1px dashed ${COLORS.GRAY.G6};
 	}
-	& > :last-child {
-		${Subtext} {
-			margin: 0;
-		}
-	}
+
 	@media (max-width: 768px) {
 		padding-bottom: 1rem;
+
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+				padding-bottom: 0;
+			`}
 	}
 `;
 

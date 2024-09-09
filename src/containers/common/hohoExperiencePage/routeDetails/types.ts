@@ -13,4 +13,5 @@ export type TItinerary = {
 export type TRouteDetails = {
 	routeData: TItinerary;
 	activeRouteIndex: number;
+	showHoHoExperimentV2?: boolean;
 };

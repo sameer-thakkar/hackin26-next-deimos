@@ -6,7 +6,10 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const HeaderWrapper = styled.div<{ $isDarkHeader?: boolean }>`
+export const HeaderWrapper = styled.div<{
+	$isDarkHeader?: boolean;
+	$showHoHoExperimentV2?: boolean;
+}>`
 	position: sticky;
 	top: 0;
 	display: flex;
@@ -29,14 +32,14 @@ export const HeaderWrapper = styled.div<{ $isDarkHeader?: boolean }>`
 		.experience-name {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 			color: ${COLORS.GRAY.G2};
-			width: 14.6875rem;
+			width: 100%;
 			white-space: nowrap;
 			overflow-x: hidden;
 			text-overflow: ellipsis;
 			vertical-align: middle;
 		}
 
-		${({ $isDarkHeader }) =>
+		${({ $isDarkHeader, $showHoHoExperimentV2 }) =>
 			!$isDarkHeader &&
 			`
             padding: 0.75rem 1rem;
@@ -50,6 +53,13 @@ export const HeaderWrapper = styled.div<{ $isDarkHeader?: boolean }>`
 					}
 				}
 			}
+			${
+				$showHoHoExperimentV2 &&
+				`
+					border-bottom: 1px solid ${COLORS.GRAY.G6};
+			`
+			}
+
 		`}
 	}
 `;
@@ -102,7 +112,7 @@ export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
 	}
 `;
 
-export const ChevronContainer = styled.div`
+export const ChevronContainer = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	height: 2rem;
 	width: 2rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
@@ -114,6 +124,11 @@ export const ChevronContainer = styled.div`
 	svg {
 		height: 1rem;
 		width: 1rem;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+			transform: rotate(180deg);
+		`}
 		path {
 			stroke: ${COLORS.BRAND_COLORS.WHITE};
 		}

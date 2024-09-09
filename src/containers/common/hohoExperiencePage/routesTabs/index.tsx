@@ -13,6 +13,7 @@ interface TabProps {
 	tabs: Array<{ header: any; body: any; id: string | number }>;
 	setActiveIndex: Dispatch<SetStateAction<number>>;
 	defaultActiveIndex?: number;
+	showHoHoExperimentV2?: boolean;
 }
 
 const SWIPE_THRESHOLD = 50;
@@ -21,6 +22,7 @@ const RouteTabs = ({
 	tabs,
 	defaultActiveIndex = 0,
 	setActiveIndex,
+	showHoHoExperimentV2,
 }: TabProps) => {
 	const swipeRef = useRef({
 		touchStartX: 0,
@@ -87,7 +89,7 @@ const RouteTabs = ({
 		};
 	}, []);
 	return (
-		<TabsWrapper>
+		<TabsWrapper $showHoHoExperimentV2={showHoHoExperimentV2}>
 			<Conditional if={tabs.length > 1}>
 				<TabControl ref={containerRef}>
 					{tabs.map((tab, index) => {
@@ -124,7 +126,11 @@ const RouteTabs = ({
 			</Conditional>
 			<div>
 				{tabs.map((tab, index) => (
-					<Panel active={index === activeTab} key={tab.header}>
+					<Panel
+						active={index === activeTab}
+						$showHoHoExperimentV2={showHoHoExperimentV2}
+						key={tab.header}
+					>
 						{tab.body}
 					</Panel>
 				))}

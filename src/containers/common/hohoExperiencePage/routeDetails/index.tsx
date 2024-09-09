@@ -11,8 +11,11 @@ import Conditional from 'Components/common/conditional';
 import Modal from 'Components/common/modal';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
+import { BoardingPoints } from 'Assets/svg/BoardingPoints';
 import { CrossSvg } from 'Assets/svg/crossIcon';
+import { BoardingPointsSvg } from 'Assets/svg/desktop/boardingPoints';
 import { ChevronRightSvg } from 'Assets/svg/desktop/chevronRight';
+import { Landmarks } from 'Assets/svg/landmarks';
 
 import { trackEvent } from 'Utils/analytics';
 import { formatDurationToString, getHumanReadableTime } from 'Utils/dateUtils';
@@ -28,6 +31,7 @@ import { TItineraryMap } from '../routeMap/types';
 
 import {
 	Button,
+	Description,
 	DetailsWrapper,
 	ExpandableSectionWrapper,
 	ModalContainer,
@@ -43,7 +47,7 @@ import { TRouteDetails } from './types';
 import { extractStopsList, getScrollPercentage } from './utils';
 
 const RouteDetails = (props: TRouteDetails) => {
-	const { routeData, activeRouteIndex } = props;
+	const { routeData, activeRouteIndex, showHoHoExperimentV2 } = props;
 	const { query } = useRouter();
 	const { lang } = query;
 	const totalStops = routeData?.sections?.filter(
@@ -74,7 +78,6 @@ const RouteDetails = (props: TRouteDetails) => {
 		lang: lang as string,
 	});
 	const stopsList = extractStopsList({ routeSectionsData });
-
 	const [isPopupOpen, setPopupOpen] = useState(false);
 	const [slideOut, setSlideOut] = useState(false);
 	const [isHeaderSticky, setIsHeaderSticky] = useState(false);
@@ -151,64 +154,130 @@ const RouteDetails = (props: TRouteDetails) => {
 			isDesktop ? 500 : 0,
 		);
 	};
-	return (
-		<SectionWrapper>
-			<DetailsWrapper>
-				<ExpandableSectionWrapper
-					onClick={() => {
-						setSlideOut(false);
-						setPopupOpen(true);
-						trackEvent({
-							eventName:
-								ANALYTICS_EVENTS.ITINERARY
-									.ITINERARY_CTA_CLICKED,
-							[ANALYTICS_PROPERTIES.CTA_TYPE]: 'View More',
-							[ANALYTICS_PROPERTIES.LABEL]:
-								'Stops and nearby attractions',
-							[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
-						});
-						trackEvent({
-							eventName:
-								ANALYTICS_EVENTS.ITINERARY
-									.ITINERARY_POPUP_VIEWED,
-							[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
-						});
-					}}
-				>
-					<div>
-						<Title>{strings.HOHO.STOPS_AND_ATTRACTIONS}</Title>
-						<Subtext>
-							{strings.formatString(
-								strings.HOHO.HOP_ON_OFF_AT,
-								totalStops,
-							)}
-						</Subtext>
-					</div>
-					<Button>
-						<ChevronRightSvg />
-					</Button>
-				</ExpandableSectionWrapper>
+	const sections = [
+		<DetailsWrapper
+			key='details-wrapper'
+			$showHoHoExperimentV2={showHoHoExperimentV2}
+		>
+			<ExpandableSectionWrapper
+				onClick={() => {
+					setSlideOut(false);
+					setPopupOpen(true);
+					trackEvent({
+						eventName:
+							ANALYTICS_EVENTS.ITINERARY.ITINERARY_CTA_CLICKED,
+						[ANALYTICS_PROPERTIES.CTA_TYPE]: 'View More',
+						[ANALYTICS_PROPERTIES.LABEL]:
+							'Stops and nearby attractions',
+						[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
+					});
+					trackEvent({
+						eventName:
+							ANALYTICS_EVENTS.ITINERARY.ITINERARY_POPUP_VIEWED,
+						[ANALYTICS_PROPERTIES.ITINERARY_NAME]: routeName,
+					});
+				}}
+				$showHoHoExperimentV2={showHoHoExperimentV2}
+			>
 				<div>
-					<Title>{strings.HOHO.TIMINGS_FREQUENCY}</Title>
-					<Subtext>
-						{`${timing} ${stringConnector} ${strings.formatString(
-							strings.HOHO.EVERY_X_MINS,
-							frequency,
-						)}`}
+					{showHoHoExperimentV2 ? (
+						<>
+							<div className='boarding-points-container'>
+								<BoardingPointsSvg />
+								<div>
+									<Subtext
+										$showHoHoExperimentV2={
+											showHoHoExperimentV2
+										}
+									>
+										{strings.formatString(
+											strings.HOHO.BOARDING_POINTS,
+											stopsList.length,
+										)}
+									</Subtext>
+									<Description
+										$showHoHoExperimentV2={
+											showHoHoExperimentV2
+										}
+										$elipsis
+									>
+										{stopsList
+											.map(({ stopName }) => stopName)
+											.join(' , ')}
+									</Description>
+								</div>
+							</div>
+						</>
+					) : (
+						<>
+							<Title $showHoHoExperimentV2={showHoHoExperimentV2}>
+								{strings.HOHO.STOPS_AND_ATTRACTIONS}
+							</Title>
+
+							<Subtext
+								$showHoHoExperimentV2={showHoHoExperimentV2}
+							>
+								{strings.formatString(
+									strings.HOHO.HOP_ON_OFF_AT,
+									totalStops,
+								)}
+							</Subtext>
+						</>
+					)}
+				</div>
+				<Button>
+					<ChevronRightSvg />
+				</Button>
+			</ExpandableSectionWrapper>
+			<div>
+				<Title $showHoHoExperimentV2={showHoHoExperimentV2}>
+					{showHoHoExperimentV2
+						? strings.HOHO.TIMMINGS
+						: strings.HOHO.TIMINGS_FREQUENCY}
+				</Title>
+				<Subtext $showHoHoExperimentV2={showHoHoExperimentV2}>
+					{`${timing} ${stringConnector} ${strings.formatString(
+						strings.HOHO.EVERY_X_MINS,
+						frequency,
+					)}`}
+				</Subtext>
+			</div>
+			<Conditional if={finalDuration}>
+				<div>
+					<Title $showHoHoExperimentV2={showHoHoExperimentV2}>
+						{strings.HOHO.TOUR_DURATION}
+					</Title>
+					<Subtext $showHoHoExperimentV2={showHoHoExperimentV2}>
+						{finalDuration}
 					</Subtext>
 				</div>
-				<div>
-					<Title>{strings.HOHO.TOUR_DURATION}</Title>
-					<Subtext>{finalDuration}</Subtext>
+			</Conditional>
+		</DetailsWrapper>,
+		showHoHoExperimentV2 && (
+			<div className='legend'>
+				<div className='legend-item'>
+					<BoardingPoints />
+					<div className='legend-text'>Boarding points</div>
 				</div>
-			</DetailsWrapper>
-			<HOHORouteMap
-				routeMapData={routeMapData as TItineraryMap}
-				key={activeRouteIndex}
-				routeName={routeName}
-				sectionName={'Itinerary Details'}
-				itinerary={routeData as Itinerary}
-			/>
+				<div className='legend-item'>
+					<Landmarks />
+					<div className='legend-text'>Landmarks</div>
+				</div>
+			</div>
+		),
+		<HOHORouteMap
+			routeMapData={routeMapData as TItineraryMap}
+			key={activeRouteIndex}
+			routeName={routeName}
+			sectionName={'Itinerary Details'}
+			itinerary={routeData as Itinerary}
+			showHoHoExperimentV2={showHoHoExperimentV2}
+		/>,
+	];
+	return (
+		<SectionWrapper>
+			{showHoHoExperimentV2 ? sections.reverse() : sections}
+
 			{!isDesktop ? (
 				<Conditional if={isPopupOpen}>
 					<PopupContainer $isHeaderSticky={isHeaderSticky}>

@@ -6,7 +6,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const Banner = styled.div`
+export const Banner = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -18,6 +18,10 @@ export const Banner = styled.div`
 
 	@media (max-width: 768px) {
 		padding: 1.25rem 1rem 1.25rem;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? 'padding: 18px 1rem 1.25rem;'
+				: 'padding: 1.25rem 1rem 1.25rem;'}
 	}
 `;
 
@@ -33,7 +37,7 @@ export const BannerContentWrapper = styled.div`
 	}
 `;
 
-export const ReviewSection = styled.div`
+export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	align-items: center;
 	color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
@@ -54,7 +58,10 @@ export const ReviewSection = styled.div`
 		}
 	}
 	@media (max-width: 768px) {
-		margin-bottom: 0.25rem;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? 'margin-bottom: 6px;'
+				: 'margin-bottom: 0.25rem;'}
 
 		svg {
 			height: 0.875rem;
@@ -75,14 +82,17 @@ export const ReviewSection = styled.div`
 	}
 `;
 
-export const ExperienceTitle = styled.h1`
+export const ExperienceTitle = styled.h1<{ $showHoHoExperimentV2: boolean }>`
 	max-width: 43.125rem;
 	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
 	color: ${COLORS.BRAND_COLORS.WHITE};
 
 	@media (max-width: 768px) {
 		max-width: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
 `;
 

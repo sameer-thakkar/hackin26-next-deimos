@@ -18,7 +18,13 @@ import { strings } from 'Constants/strings';
 
 import ImageGallery from '../../imageGallery';
 
-const HopOnHopOffDetailsSection = ({ tgid }: { tgid: number }) => {
+const HopOnHopOffDetailsSection = ({
+	tgid,
+	showHoHoExperimentV2,
+}: {
+	tgid: number;
+	showHoHoExperimentV2?: boolean;
+}) => {
 	const product = useSelector(state => getProduct(state, tgid));
 	const {
 		faq,
@@ -47,14 +53,18 @@ const HopOnHopOffDetailsSection = ({ tgid }: { tgid: number }) => {
 		<DetailsWrapper id='details-section-wrapper'>
 			<Conditional if={faq}>
 				<Section id='Need to Know'>
-					<SectionHeader>Need to know</SectionHeader>
+					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
+						Need to know
+					</SectionHeader>
 					<HtmlContent htmlContent={faq} disableTranslate />
 				</Section>
 			</Conditional>
 
 			<Conditional if={imageUploads && imageUploads.length}>
 				<Section id='Gallery'>
-					<SectionHeader>Gallery</SectionHeader>
+					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
+						Gallery
+					</SectionHeader>
 
 					<ImageGallery tgid={tgid} />
 				</Section>
@@ -62,7 +72,9 @@ const HopOnHopOffDetailsSection = ({ tgid }: { tgid: number }) => {
 
 			<Conditional if={ticketDeliveryInfo}>
 				<Section id='Tickets'>
-					<SectionHeader>{strings.TICKETS}</SectionHeader>
+					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
+						{strings.TICKETS}
+					</SectionHeader>
 					<HtmlContent
 						htmlContent={ticketDeliveryInfo}
 						disableTranslate
@@ -72,7 +84,7 @@ const HopOnHopOffDetailsSection = ({ tgid }: { tgid: number }) => {
 
 			<Conditional if={cancellationPolicyContent}>
 				<Section id='Cancellation Policy'>
-					<SectionHeader>
+					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
 						{strings.CANCELLATION_POLICY_HEADING}
 					</SectionHeader>
 					<HtmlContent

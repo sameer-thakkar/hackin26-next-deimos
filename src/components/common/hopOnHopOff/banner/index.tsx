@@ -29,7 +29,11 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-const HopOnHopOffBanner = () => {
+const HopOnHopOffBanner = ({
+	showHoHoExperimentV2,
+}: {
+	showHoHoExperimentV2: boolean;
+}) => {
 	const { query } = useRouter();
 
 	const product = useSelector(state => getProduct(state, query.id));
@@ -69,7 +73,7 @@ const HopOnHopOffBanner = () => {
 		if (isMobile) {
 			if (reviewSection) {
 				window.scroll({
-					top: reviewSection.getBoundingClientRect().top - 80,
+					top: reviewSection.getBoundingClientRect().top - 150,
 					behavior: 'smooth',
 				});
 			}
@@ -103,14 +107,17 @@ const HopOnHopOffBanner = () => {
 	};
 
 	return (
-		<Banner id='hoho-banner'>
+		<Banner $showHoHoExperimentV2={showHoHoExperimentV2} id='hoho-banner'>
 			<BannerContentWrapper>
 				<Conditional if={!isMobile}>
 					<BackgroundElipse $position='left' />
 				</Conditional>
 
 				<Conditional if={averageRating && averageRating > 0}>
-					<ReviewSection onClick={scrollToReviewSection}>
+					<ReviewSection
+						$showHoHoExperimentV2={showHoHoExperimentV2}
+						onClick={scrollToReviewSection}
+					>
 						<Conditional if={showRatings}>
 							<StarFullSvg
 								width={16}
@@ -141,45 +148,49 @@ const HopOnHopOffBanner = () => {
 					</ReviewSection>
 				</Conditional>
 
-				<ExperienceTitle>{name}</ExperienceTitle>
+				<ExperienceTitle $showHoHoExperimentV2={showHoHoExperimentV2}>
+					{name}
+				</ExperienceTitle>
 
-				<DescriptorSection>
-					<Conditional if={operatingHours || frequency}>
-						<div className='descriptor time-info'>
-							<ClockMin />
-							<span className='content'>
-								<Conditional if={operatingHours}>
-									{operatingHours}{' '}
-								</Conditional>
-								<Conditional if={frequency}>
-									| {frequency}
-								</Conditional>
-							</span>
-						</div>
-						<Conditional if={routeNames.length}>
-							<div className='descriptor routes-info'>
-								<MapIconSvgNew />
+				<Conditional if={!showHoHoExperimentV2}>
+					<DescriptorSection>
+						<Conditional if={operatingHours || frequency}>
+							<div className='descriptor time-info'>
+								<ClockMin />
 								<span className='content'>
-									Routes: {routeNames.join(', ')}
-									<Conditional if={itineraries?.length}>
-										<span
-											className='details'
-											onClick={scrollToRoutesSection}
-										>
-											View details
-										</span>
+									<Conditional if={operatingHours}>
+										{operatingHours}{' '}
+									</Conditional>
+									<Conditional if={frequency}>
+										| {frequency}
 									</Conditional>
 								</span>
 							</div>
+							<Conditional if={routeNames.length}>
+								<div className='descriptor routes-info'>
+									<MapIconSvgNew />
+									<span className='content'>
+										Routes: {routeNames.join(', ')}
+										<Conditional if={itineraries?.length}>
+											<span
+												className='details'
+												onClick={scrollToRoutesSection}
+											>
+												View details
+											</span>
+										</Conditional>
+									</span>
+								</div>
+							</Conditional>
 						</Conditional>
-					</Conditional>
-					<Conditional if={startStop}>
-						<div className='descriptor time-info'>
-							<MapSvg />
-							<span className='content'>{startStop}</span>
-						</div>
-					</Conditional>
-				</DescriptorSection>
+						<Conditional if={startStop}>
+							<div className='descriptor time-info'>
+								<MapSvg />
+								<span className='content'>{startStop}</span>
+							</div>
+						</Conditional>
+					</DescriptorSection>
+				</Conditional>
 
 				<BackgroundElipse $position='right' />
 			</BannerContentWrapper>

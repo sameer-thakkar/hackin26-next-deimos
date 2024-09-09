@@ -5,7 +5,6 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import CombinedDateAndPaxSelectionDrawer from 'Containers/mobile/combinedDateAndPaxSelectionDrawer';
 import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 
 import { notify } from 'Components/common/notify';
@@ -18,6 +17,7 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { isGuidedTourExperiment } from 'Utils/bookingUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -46,6 +46,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	DISABLE_SELECT_PAGE_COLLECTIONS,
 	HOHO_ALLOWED_CITIES,
+	HOHO_V2_ALLOWED_CITIES,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -292,9 +293,23 @@ const BookingFlowRouteScreen = ({
 	const isSharedAirportTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	let showHoHoExperimentV2 = false;
+
+	if (
+		HOHO_V2_ALLOWED_CITIES.includes(city?.code) &&
+		typeof window !== 'undefined' &&
+		window.location.href.includes('hop-on-hop-off')
+	) {
+		showHoHoExperimentV2 =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
+				hsid,
+			) === VARIANTS.TREATMENT;
+	}
+
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-		HOHO_ALLOWED_CITIES.includes(city?.code);
+		(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
@@ -451,7 +466,11 @@ const BookingFlowRouteScreen = ({
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
 			case isHopOnHopOff:
-				return <HopOnHopOffSelectScreenMobile />;
+				return (
+					<HopOnHopOffSelectScreenMobile
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+				);
 			case showRevampExperiment:
 				return (
 					<MobileSelectScreenWrapper
@@ -486,8 +505,12 @@ const BookingFlowRouteScreen = ({
 			);
 		if (isHopOnHopOff)
 			return (
-				<HopOnHopOffSelectScreenMobile isPaxSelection>
-					<CombinedDateAndPaxSelectionDrawer />
+				<HopOnHopOffSelectScreenMobile
+					isPaxSelection
+					showHoHoExperimentV2={showHoHoExperimentV2}
+				>
+					{/* <CombinedDateAndPaxSelectionDrawer /> */}
+					<SelectPaxScreenMobile />
 				</HopOnHopOffSelectScreenMobile>
 			);
 
@@ -541,8 +564,12 @@ const BookingFlowRouteScreen = ({
 
 			if (isHopOnHopOff)
 				return (
-					<HopOnHopOffSelectScreenMobile isPaxSelection>
-						<CombinedDateAndPaxSelectionDrawer />
+					<HopOnHopOffSelectScreenMobile
+						isPaxSelection
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					>
+						{/* <CombinedDateAndPaxSelectionDrawer /> */}
+						<SelectTimeScreenMobile />
 					</HopOnHopOffSelectScreenMobile>
 				);
 

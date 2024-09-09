@@ -26,7 +26,12 @@ import {
 	getFilteredVariantList,
 	getVariantOrdering,
 } from 'Utils/bookingFlowUtils';
-import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
+import {
+	computeDaysTillExperience,
+	generateNextXDays,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBooking,
@@ -56,6 +61,7 @@ import {
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
+import Price from '../price';
 import SkeletonLoader from '../skeletonLoader';
 
 import { DatePickerHeader } from './DatePickerHeader';
@@ -294,7 +300,7 @@ export const useDvtPicker = () => {
 					? timeSlots?.[0]?.inventory?.startTime
 					: null,
 		});
-	}, [selectedTourId]);
+	}, [selectedTourId, selectedDate]);
 
 	useEffect(() => {
 		const isMobile = !PlatformUtils.isDesktop();
@@ -673,6 +679,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				numberOfAvailableTours={
 					sortedTours?.filter?.((tour: any) => tour.inventory).length
 				}
+				showHoHoExperimentV2={false}
 			/>
 			<Body>
 				<Conditional if={variants.length > 1}>

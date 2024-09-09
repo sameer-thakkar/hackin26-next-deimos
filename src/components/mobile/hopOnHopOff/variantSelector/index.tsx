@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
@@ -8,6 +8,7 @@ import { DatePickerHeader } from 'Components/common/DvtPicker/DatePickerHeader';
 import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker/SingleTimeSlotAvailable';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { PriceTagSection } from 'Components/common/priceTagSection';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import TimeListItem from 'Components/common/timeListItem';
 import {
@@ -23,26 +24,30 @@ import { ChevronDown } from 'Assets/svg/tourListPage';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getProduct } from 'Utils/stateUtils';
 
+import { setBookingDate } from 'Actions/booking';
+
 import { strings } from 'Constants/strings';
 
 const HopOnHopMobileVariantSelector = ({
 	onMoreDatesClick,
 	onTimeSelectorClose,
 	openTimeSelector,
+	showHoHoExperimentV2,
 }: {
 	onMoreDatesClick: () => void;
 	onTimeSelectorClose: (selectedTime?: string) => void;
+	showHoHoExperimentV2: boolean;
 	openTimeSelector?: boolean;
 }) => {
 	const { query } = useRouter();
 	const { id } = query;
-
 	const [timeDrawerOpen, setTimeDrawerOpen] = useState(false);
 
 	const { product } = useSelector(state => ({
 		product: getProduct(state, id),
 	}));
 	const { variants = [] } = product ?? {};
+	const dispatch = useDispatch();
 
 	const {
 		selectedVariantId,
@@ -59,6 +64,19 @@ const HopOnHopMobileVariantSelector = ({
 		resetVariant,
 	} = useDvtPicker();
 
+	const onNextAvailableClicked = (date: string) => {
+		dispatch(
+			setBookingDate(
+				{
+					id: String(id),
+					date: date,
+					defaultSelection: false,
+				},
+				true,
+			),
+		);
+	};
+
 	const variantCards = useMemo(() => {
 		if (
 			(isLoadingInventory && sortedTours.length > 1) ||
@@ -68,8 +86,8 @@ const HopOnHopMobileVariantSelector = ({
 			return Array.from({ length: sortedTours.length || 3 }).map(
 				(_, index) => (
 					<SkeletonLoader
-						width='152px'
-						height='159px'
+						width='223px'
+						height='248px'
 						borderRadius='12px'
 						key={index}
 						className='skeleton-card'
@@ -79,7 +97,13 @@ const HopOnHopMobileVariantSelector = ({
 
 		return sortedTours.map(
 			(
-				{ tourId, variantId, isAvailable, closestAvailable }: any,
+				{
+					tourId,
+					variantId,
+					isAvailable,
+					closestAvailable,
+					inventory,
+				}: any,
 				index: number,
 			) => {
 				const variant = variants.find(
@@ -95,7 +119,7 @@ const HopOnHopMobileVariantSelector = ({
 					finalPrice,
 					bestDiscount,
 					currencyCode,
-				} = listingPrice;
+				} = listingPrice ?? {};
 				const { closestAvailableDate, isFutureDate } =
 					closestAvailable ?? {};
 
@@ -104,6 +128,7 @@ const HopOnHopMobileVariantSelector = ({
 						key={id}
 						$selected={id === selectedVariantId}
 						$isUnavailable={!isAvailable}
+						$showHoHoExperimentV2={showHoHoExperimentV2}
 						onClick={event =>
 							onVariantSelected({
 								event,
@@ -116,34 +141,94 @@ const HopOnHopMobileVariantSelector = ({
 							})
 						}
 					>
+						<Conditional if={showHoHoExperimentV2}>
+							<div
+								className={`radio ${
+									id === selectedVariantId ? 'selected' : ''
+								}`}
+							>
+								<Conditional if={isAvailable}>
+									<div className='inner'></div>
+								</Conditional>
+							</div>
+						</Conditional>
 						<div className='details-section'>
 							<span className='name'>{name}</span>
-							<Conditional
-								if={closestAvailableDate && !isAvailable}
-							>
-								<span className='next-on'>
-									{`${
-										isFutureDate
-											? `${strings.HOHO.NEXT_ON}:`
-											: strings.PREV_AVAILABLE
-									} ${closestAvailableDate}`}
-								</span>
+							<Conditional if={showHoHoExperimentV2}>
+								<Conditional
+									if={closestAvailableDate && !isAvailable}
+								>
+									<span
+										className='next-on'
+										onClick={() =>
+											onNextAvailableClicked(
+												closestAvailable?.closestAvailableStrDate,
+											)
+										}
+									>
+										{`${
+											isFutureDate
+												? `${strings.HOHO.NEXT_ON}:`
+												: strings.PREV_AVAILABLE
+										} ${closestAvailableDate}`}
+									</span>
+								</Conditional>
+								<Conditional if={!inventory}>
+									<span className='sold-out-label'>
+										{strings.SOLD_OUT}
+									</span>
+								</Conditional>
+								<Conditional if={listingPrice && inventory}>
+									<PriceTagSection
+										currencyCode={currencyCode}
+										originalPrice={originalPrice}
+										finalPrice={finalPrice}
+										bestDiscount={bestDiscount}
+										isUnavailable={!isAvailable}
+										showFrom
+										showVerticalVersion
+									/>
+								</Conditional>
 							</Conditional>
-							<Conditional if={description}>
-								<span className='description'>
-									{description}
-								</span>
+							<Conditional if={!showHoHoExperimentV2}>
+								<Conditional
+									if={closestAvailableDate && !isAvailable}
+								>
+									<span className='next-on'>
+										{`${
+											isFutureDate
+												? `${strings.HOHO.NEXT_ON}:`
+												: strings.PREV_AVAILABLE
+										} ${closestAvailableDate}`}
+									</span>
+								</Conditional>
+								<Conditional if={description}>
+									<span className='description'>
+										{description}
+									</span>
+								</Conditional>
 							</Conditional>
 						</div>
-						<PriceTagSection
-							currencyCode={currencyCode}
-							originalPrice={originalPrice}
-							finalPrice={finalPrice}
-							bestDiscount={bestDiscount}
-							isUnavailable={!isAvailable}
-							showFrom={false}
-							showVerticalVersion
-						/>
+						<Conditional if={showHoHoExperimentV2}>
+							<Conditional if={variantInfo}>
+								<div className='variant-card-description description'>
+									<ReactMarkdownRenderer
+										markdown={variantInfo}
+									/>
+								</div>
+							</Conditional>
+						</Conditional>
+						<Conditional if={!showHoHoExperimentV2}>
+							<PriceTagSection
+								currencyCode={currencyCode}
+								originalPrice={originalPrice}
+								finalPrice={finalPrice}
+								bestDiscount={bestDiscount}
+								isUnavailable={!isAvailable}
+								showFrom
+								showVerticalVersion
+							/>
+						</Conditional>
 					</VariantDetailsCard>
 				);
 			},
@@ -230,7 +315,11 @@ const HopOnHopMobileVariantSelector = ({
 			(selectedTourId || sortedTours.length === 1)
 		) {
 			return (
-				<TimeSelectorWrapper onClick={openTimeDrawer}>
+				<TimeSelectorWrapper
+					onClick={openTimeDrawer}
+					className={sortedTours.length === 1 ? 'single-variant' : ''}
+					$showHoHoExperimentV2={showHoHoExperimentV2}
+				>
 					<LP className='time-header'>
 						{strings.HOHO.SELECT_PREFFERED_TIME}
 					</LP>
@@ -249,6 +338,18 @@ const HopOnHopMobileVariantSelector = ({
 		setTimeDrawerOpen(Boolean(openTimeSelector));
 	}, [openTimeSelector]);
 
+	useEffect(() => {
+		if (selectedVariantId) return;
+		onVariantSelected({
+			variantId: sortedTours?.[0]?.variantId,
+			tourId: sortedTours?.[0]?.tourId,
+			isAvailable: true,
+			index: 0,
+			trackSelectEvent: true,
+			triggeredBy: 'Automatic',
+		});
+	}, []);
+
 	const onDateChange = (selectedDate: string) => {
 		resetTime(Number(selectedTourId));
 		if (sortedTours?.length > 1) {
@@ -261,6 +362,21 @@ const HopOnHopMobileVariantSelector = ({
 			}
 		}
 	};
+	useLayoutEffect(() => {
+		const variantDescriptions = document.querySelectorAll(
+			'.variant-card-description',
+		);
+
+		const maxHeight = Math.max(
+			...Array.from(variantDescriptions).map(
+				description => description.getBoundingClientRect().height,
+			),
+		);
+
+		Array.from(variantDescriptions).forEach(description => {
+			(description as HTMLElement).style.height = `${maxHeight}px`;
+		});
+	}, []);
 
 	return (
 		<>
@@ -274,8 +390,12 @@ const HopOnHopMobileVariantSelector = ({
 				numberOfAvailableTours={
 					sortedTours?.filter?.((tour: any) => tour.inventory).length
 				}
+				showHoHoExperimentV2={showHoHoExperimentV2}
 			/>
-			<VariantSelectorWrapper id='mweb-variant-selector'>
+			<VariantSelectorWrapper
+				id='mweb-variant-selector'
+				$showHoHoExperimentV2={showHoHoExperimentV2}
+			>
 				<Conditional if={sortedTours.length > 1}>
 					<LP className='header'>
 						{strings.HOHO.SELECT_PREFFERED_TOUR}

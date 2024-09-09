@@ -16,7 +16,7 @@ import { trackEvent } from 'Utils/analytics';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DEVICE_TYPE } from 'Constants/constants';
+import { DEVICE_TYPE, HOHO_ORDERED_ATTRACTIONS } from 'Constants/constants';
 
 import AttractionCard from './attractionCard';
 import {
@@ -26,7 +26,7 @@ import {
 	SectionHeading,
 	SwiperContainer,
 } from './styles';
-import { TAttractionsCarousel } from './types';
+import { TAttractionsCarousel, TAttractionsList } from './types';
 import { extractAttractionsData } from './utils';
 
 const CAROUSEL_DIR = {
@@ -34,11 +34,31 @@ const CAROUSEL_DIR = {
 	PREV: 'Backward',
 };
 
+const sortAttractions = (
+	attractions: TAttractionsList[],
+	orderedList: string[],
+) => {
+	return attractions.sort((a, b) => {
+		const indexA = orderedList.findIndex(item => a.name.includes(item));
+		const indexB = orderedList.findIndex(item => b.name.includes(item));
+
+		if (indexA === -1 && indexB === -1) return 0;
+		if (indexA === -1) return 1;
+		if (indexB === -1) return -1;
+
+		return indexA - indexB;
+	});
+};
+
 const AttractionsCarousel = (props: TAttractionsCarousel) => {
-	const { routeSectionsData, index } = props;
+	const { routeSectionsData, index, showHoHoExperimentV2, tgid } = props;
 	const isDesktop =
 		useSelector(state => getDeviceType(state)) === DEVICE_TYPE.DESKTOP;
-	const attractionsList = extractAttractionsData({ routeSectionsData });
+
+	const attractionsList = sortAttractions(
+		extractAttractionsData({ routeSectionsData }),
+		HOHO_ORDERED_ATTRACTIONS[tgid] ?? [],
+	);
 
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const swiperRef = useRef<SwiperRefActions | null>(null);
@@ -73,7 +93,9 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 		<CarouselSection key={index}>
 			<CarouselContainer>
 				<HeadingContainer>
-					<SectionHeading>
+					<SectionHeading
+						$showHoHoExperimentV2={showHoHoExperimentV2}
+					>
 						{strings.HOHO.TOP_ATTRACTIONS}
 					</SectionHeading>
 					<Conditional if={isDesktop && topAttractions.length > 5}>

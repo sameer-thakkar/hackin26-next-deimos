@@ -8,6 +8,7 @@ export const VARIANTS = {
 	HIDE_AUDIO_GUIDE: 'HIDE',
 	HIDE_COMBO_UPSELL_SCREEN: 'Control',
 	HIDE_FULFILLED_BY_HEADOUT: 'Control',
+	HIDE_HOHO_V2: 'Control',
 	HIDE_MULTI_CITIES: 'Control',
 	HIDE_NEW_EXPERIENCE_PAGE_DESCRIPTORS: 'Control',
 	HIDE_REVAMP_SELECT_PAGE: 'Control',
@@ -19,6 +20,7 @@ export const VARIANTS = {
 	SHOW_AUDIO_GUIDE: 'SHOW',
 	SHOW_COMBO_UPSELL_SCREEN: 'Treatment',
 	SHOW_FULFILLED_BY_HEADOUT: 'Treatment',
+	SHOW_HOHO_V2: 'Treatment',
 	SHOW_MULTI_CITIES: 'Treatment',
 	SHOW_NEW_CHECKOUT_SCREEN: 'Treatment',
 	SHOW_NEW_COLLECTION_CARDS: 'Treatment',
@@ -44,6 +46,7 @@ const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
+const HOP_ON_HOP_OFF_V2 = 'HoHo V2';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
 const COLLECTION_CARDS_REVAMP = 'Collection Cards Revamp';
 const REMOVE_BOOKING_FEES_EXPERIMENT = 'Remove Booking Fees';
@@ -72,6 +75,7 @@ export const EXPERIMENT_NAMES = {
 	SEARCH_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
+	HOP_ON_HOP_OFF_V2,
 };
 
 export const EXPERIMENTS = {
@@ -112,6 +116,11 @@ export const EXPERIMENTS = {
 		GOOGLE_PAY,
 		[VARIANTS.ENABLE_GOOGLE_PAY, VARIANTS.DISABLE_GOOGLE_PAY],
 		[100, 0],
+	),
+	[HOP_ON_HOP_OFF_V2]: new Experiment(
+		BROADWAY_SVG_EXPERIMENT,
+		[VARIANTS.SHOW_HOHO_V2, VARIANTS.HIDE_HOHO_V2],
+		[0, 100],
 	),
 	[MB_FULLFILLED_BY_HEADOUT]: new Experiment(
 		MB_FULLFILLED_BY_HEADOUT,

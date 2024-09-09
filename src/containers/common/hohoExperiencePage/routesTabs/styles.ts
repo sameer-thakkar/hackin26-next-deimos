@@ -6,7 +6,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const TabsWrapper = styled.div`
+export const TabsWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	display: grid;
 	width: auto;
 	row-gap: 1.25rem;
@@ -17,6 +17,8 @@ export const TabsWrapper = styled.div`
 		overflow: hidden;
 		width: unset;
 		margin: 0.75rem -1rem 0;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 && 'margin-top: 0;'}
 	}
 `;
 
@@ -65,10 +67,18 @@ export const Tab = styled.div<{
 	}
 `;
 
-export const Panel = styled.div<{ active?: boolean }>`
+export const Panel = styled.div<{
+	active?: boolean;
+	$showHoHoExperimentV2?: boolean;
+}>`
 	display: ${({ active }) => (active ? 'block' : 'none')};
 	@media (max-width: 768px) {
 		padding: 0 1rem;
 		padding-bottom: 10px;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+				padding-bottom: 0;
+			`}
 	}
 `;

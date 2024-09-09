@@ -31,6 +31,7 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
@@ -78,6 +79,7 @@ import {
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
 	HOHO_ALLOWED_CITIES,
+	HOHO_V2_ALLOWED_CITIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PLATFORM,
@@ -85,6 +87,7 @@ import {
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
@@ -406,13 +409,28 @@ class BookingFlowData extends Component<
 
 	getMobileBookingFlowHeader = () => {
 		// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
-		const { product, pricing, booking, host, location } = this.props;
+		const { product, pricing, booking, host, location, hsid } = this.props;
 		const { city } = product;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
+
+		let showHoHoExperimentV2 = false;
+
+		if (
+			HOHO_V2_ALLOWED_CITIES.includes(city?.code) &&
+			typeof window !== 'undefined' &&
+			window.location.href.includes('hop-on-hop-off')
+		) {
+			showHoHoExperimentV2 =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
+					hsid,
+				) === VARIANTS.TREATMENT;
+		}
+
 		const isHopOnHopOff =
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-			HOHO_ALLOWED_CITIES.includes(city?.code);
+			(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
 		const showDateTime =
 			isExternalSeatmapProduct(product) ||

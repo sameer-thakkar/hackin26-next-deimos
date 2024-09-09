@@ -244,17 +244,37 @@ export const DropdownWrapper = styled.div<{ $open: boolean; $error: boolean }>`
 	}
 `;
 
-export const Header = styled.div<{ $borderRadius?: string }>`
+export const Header = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+	$hasScrolled: boolean;
+	$borderRadius?: string;
+}>`
 	position: relative;
-	height: 63px;
+	border-radius: 0.625rem 0.625rem 0 0;
+
+	${({ $showHoHoExperimentV2, $hasScrolled }) =>
+		$showHoHoExperimentV2
+			? `
+		height: 76px;
+		background: ${COLORS.BRAND_COLORS.WHITE};
+		${
+			$hasScrolled &&
+			`
+			box-shadow: 0px 4px 8px 0px #0000001A;
+			border-radius: 0;
+		`
+		}
+	`
+			: `
+		height: 63px;
+		background: #f8f8f8;
+	`}
 	min-width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 
-	background: #f8f8f8;
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
-	border-radius: 0.625rem 0.625rem 0 0;
 
 	.more-dates {
 		display: flex;
@@ -283,6 +303,16 @@ export const Header = styled.div<{ $borderRadius?: string }>`
 		}
 	}
 
+	@media (max-width: 768px) {
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+		position: sticky;
+		top: 56px;
+		background: ${COLORS.BRAND_COLORS.WHITE};
+		z-index: 2;
+	`}
+	}
 	#selected-underline {
 		width: 3rem;
 		height: 0.1875rem;
@@ -307,6 +337,7 @@ export const Header = styled.div<{ $borderRadius?: string }>`
 export const HeaderDateItem = styled.div<{
 	$selected?: boolean;
 	$unavailable?: boolean;
+	$showHoHoExperimentV2?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
@@ -315,13 +346,27 @@ export const HeaderDateItem = styled.div<{
 	width: 3rem;
 	height: 100%;
 	cursor: pointer;
-	height: 4rem;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? `
+			height: 4.75rem;
+			justify-content: flex-start;
+			padding-top: 6px;
+
+		`
+			: 'height: 4rem;'}
 
 	.item {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		padding: 2px 8px 8px 8px;
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+			padding-bottom: 6px;
+		`}
+
 		border-radius: 0.25rem;
 
 		.day {
@@ -336,10 +381,18 @@ export const HeaderDateItem = styled.div<{
 			margin-top: 0.25rem;
 		}
 
-		${({ $unavailable }) =>
+		.price {
+			margin-top: 0.5rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+			color: ${COLORS.GRAY.G2};
+		}
+
+		${({ $unavailable, $showHoHoExperimentV2 }) =>
 			$unavailable
 				? `
 			cursor: default;
+			color: ${COLORS.GRAY.G4};
+
 			.day {
 				color: ${COLORS.GRAY.G4};
 			}
@@ -349,7 +402,12 @@ export const HeaderDateItem = styled.div<{
 		`
 				: `
 			:active {
-				background: ${COLORS.GRAY.G7};
+				${
+					$showHoHoExperimentV2
+						? `background: ${COLORS.GRAY.G8};`
+						: `background: ${COLORS.GRAY.G7};`
+				}
+				
 			}
 			@media (min-width: 768px) { 
 				:hover {
@@ -367,17 +425,27 @@ export const HeaderDateItem = styled.div<{
 			.date {
 				color: ${COLORS.BRAND_COLORS.PURPS};
 			}
+			.price {
+					color: ${COLORS.BRAND_COLORS.PURPS};
+			}
 		`}
 	}
 `;
 
-export const HeaderMonthItem = styled.div<{ $isBetween?: boolean }>`
+export const HeaderMonthItem = styled.div<{
+	$isBetween?: boolean;
+	$showHoHoExperimentV2?: boolean;
+}>`
 	width: 1.25rem;
 	height: 2.8125rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background: #ebebeb;
+	${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2
+			? `background: ${COLORS.GRAY.G7};`
+			: 'background: #ebebeb;'}
+
 	border-radius: ${({ $isBetween }) =>
 		$isBetween ? '0.25rem' : '0 0.25rem 0.25rem 0'};
 	.month-name {

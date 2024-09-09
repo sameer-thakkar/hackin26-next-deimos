@@ -2242,6 +2242,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			Details: 'Details',
 			Reviews: 'Reviews',
 		},
+
+		TIMMINGS: 'Timings',
+		BOARDING_POINTS: '{0} boarding points',
 	},
 
 	BROADWAY_FEE: 'Price includes a {0} service fee',

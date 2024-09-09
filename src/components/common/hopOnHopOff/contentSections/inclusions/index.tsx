@@ -17,8 +17,10 @@ const HopOnHopOffInclusionsSection = ({
 	tgid,
 	hideInclusions = false,
 	numberOfInclusionsToShowUpfront = 5,
+	showHoHoExperimentV2,
 }: {
 	tgid: number;
+	showHoHoExperimentV2?: boolean;
 	hideInclusions?: boolean;
 	numberOfInclusionsToShowUpfront?: number;
 }) => {
@@ -56,6 +58,7 @@ const HopOnHopOffInclusionsSection = ({
 					? numberOfInclusionsToShowUpfront
 					: undefined
 			}
+			$showHoHoExperimentV2={showHoHoExperimentV2}
 			id='Inclusions'
 		>
 			<div className='title'>{strings.PP_HEADING_INCLUSIONS}</div>

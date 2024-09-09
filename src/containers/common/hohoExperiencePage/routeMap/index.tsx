@@ -6,6 +6,9 @@ import {
 	TOnZoomTrackEvent,
 } from 'Containers/common/Itinerary/Map/interface';
 
+import { BoardingPoints } from 'Assets/svg/BoardingPoints';
+import { Landmarks } from 'Assets/svg/landmarks';
+
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -14,7 +17,13 @@ import { MapContainer } from './styles';
 import { TRouteMap } from './types';
 
 const HOHORouteMap = (props: TRouteMap) => {
-	const { routeMapData, routeName, sectionName, itinerary } = props;
+	const {
+		routeMapData,
+		routeName,
+		sectionName,
+		itinerary,
+		showHoHoExperimentV2,
+	} = props;
 
 	const { itineraryRoute: { polyline = '' } = {} } = routeMapData || {};
 
