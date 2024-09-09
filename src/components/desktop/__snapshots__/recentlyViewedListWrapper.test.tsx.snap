@@ -2,7 +2,691 @@
 
 exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedListWrapper successfully 1`] = `
 <DocumentFragment>
-  <section
+  .c0.feed-section-header-title {
+  color: #444;
+  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 28px;
+  -webkit-letter-spacing: 0.8px;
+  -moz-letter-spacing: 0.8px;
+  -ms-letter-spacing: 0.8px;
+  letter-spacing: 0.8px;
+}
+
+.c5 {
+  position: relative;
+}
+
+.c5 .arrow-button-list {
+  width: calc(100% + 0.75rem);
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  -webkit-transform: translateX(-0.75rem);
+  -ms-transform: translateX(-0.75rem);
+  transform: translateX(-0.75rem);
+}
+
+.c5 .arrow-button-list.flat-arrows {
+  width: 'calc(100% - 6.25rem)';
+}
+
+.c5 .prev-button-wrapper,
+.c5 .next-button-wrapper {
+  height: 2.25rem;
+  position: absolute;
+  top: 10rem;
+  bottom: 100%;
+  cursor: pointer;
+  z-index: 5;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.c5 .prev-button-wrapper {
+  left: -1.25rem;
+}
+
+.c5 .next-button-wrapper {
+  right: -1.25rem;
+}
+
+.c5 .adjust-top {
+  top: 8.625rem;
+}
+
+.c5 .adjust-top .arrow-button {
+  margin-top: -1.25rem;
+}
+
+.c4 {
+  position: relative;
+}
+
+.c4 .product-card-wrap {
+  margin: 0.75rem;
+}
+
+.c6 {
+  display: -webkit-inline-box !important;
+  display: -webkit-inline-flex !important;
+  display: -ms-inline-flexbox !important;
+  display: inline-flex !important;
+  position: relative;
+  -webkit-transition: left 500ms ease-in-out;
+  transition: left 500ms ease-in-out;
+}
+
+.c25 {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-self: center;
+  -ms-flex-item-align: center;
+  align-self: center;
+  background: #ffffff;
+  padding: 0.125rem 0.375rem 0.25rem;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  border-radius: 0.125rem;
+  color: #444;
+  z-index: 10;
+}
+
+.c24 {
+  display: grid;
+  grid-template-areas: 'scratch scratch' 'price saved';
+  -webkit-box-pack: left;
+  -webkit-justify-content: left;
+  -ms-flex-pack: left;
+  justify-content: left;
+  grid-row-gap: 0.25rem;
+  grid-column-gap: 0.25rem;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  text-transform: uppercase;
+  margin-right: 0.625rem;
+}
+
+.c24 .tour-price {
+  grid-area: price;
+  color: #666666;
+  margin-right: 0.125rem;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: 'SS04' 1;
+  line-height: 20px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+}
+
+.c24 .tour-scratch-price {
+  grid-area: scratch;
+  color: #666666;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  text-transform: lowercase;
+}
+
+.c24 .tour-scratch-price > span {
+  color: #666666;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  text-transform: uppercase;
+  -webkit-text-decoration: line-through;
+  text-decoration: line-through;
+}
+
+.c29 {
+  padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
+  color: #ffffff;
+  border-radius: 0.25rem;
+  -webkit-letter-spacing: 0.0125rem;
+  -moz-letter-spacing: 0.0125rem;
+  -ms-letter-spacing: 0.0125rem;
+  letter-spacing: 0.0125rem;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 12px;
+  -webkit-letter-spacing: 0.2px;
+  -moz-letter-spacing: 0.2px;
+  -ms-letter-spacing: 0.2px;
+  letter-spacing: 0.2px;
+  background-color: #088229;
+  text-transform: none;
+  text-align: center;
+  grid-area: saved;
+}
+
+.c23 {
+  padding: 0.25rem 0.5rem;
+  margin-top: -0.1875rem;
+  display: inline-block;
+  border-radius: 0.125rem;
+  text-transform: uppercase;
+  background: #f0f0f0;
+  color: #666666;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 12px;
+  -webkit-letter-spacing: 0.8px;
+  -moz-letter-spacing: 0.8px;
+  -ms-letter-spacing: 0.8px;
+  letter-spacing: 0.8px;
+}
+
+.c11 {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.c13 {
+  height: 100%;
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  overflow-x: scroll;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  -webkit-scrollbar-width: none;
+  -moz-scrollbar-width: none;
+  -ms-scrollbar-width: none;
+  scrollbar-width: none;
+  -webkit-scroll-snap-type: x mandatory;
+  -moz-scroll-snap-type: x mandatory;
+  -ms-scroll-snap-type: x mandatory;
+  scroll-snap-type: x mandatory;
+}
+
+.c13::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+.c13:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 6.25rem;
+  content: '';
+  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+  left: 0;
+  background: linear-gradient( 90deg,#ffffff 25%,rgba(255,255,255,0) 100% );
+}
+
+.c13:after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 6.25rem;
+  content: '';
+  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+  right: 0;
+  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
+}
+
+.c14 {
+  -webkit-scroll-snap-align: start;
+  -moz-scroll-snap-align: start;
+  -ms-scroll-snap-align: start;
+  scroll-snap-align: start;
+  -webkit-scroll-snap-stop: always;
+  -moz-scroll-snap-stop: always;
+  -ms-scroll-snap-stop: always;
+  scroll-snap-stop: always;
+  width: 100%;
+  min-width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  opacity: 1;
+}
+
+.c14 > :first-child {
+  width: 100%;
+}
+
+.c15 {
+  -webkit-filter: unset !important;
+  filter: unset !important;
+}
+
+.c10 {
+  position: relative;
+  height: 100%;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.c10 .slider-container {
+  height: 100%;
+}
+
+.c10 .slider-frame {
+  height: 100% !important;
+}
+
+.c10 .slider-list {
+  height: 100%;
+}
+
+.c10 .slider-list img {
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.c10 ul {
+  list-style: none;
+}
+
+.c7 {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  width: 17.625rem;
+  cursor: pointer;
+  outline: none;
+  margin: 0;
+}
+
+.c7 a {
+  color: #444;
+}
+
+.c7:active:not(:focus-within) {
+  -webkit-transition: -webkit-transform 0.35s ease-in-out 0s;
+  -webkit-transition: transform 0.35s ease-in-out 0s;
+  transition: transform 0.35s ease-in-out 0s;
+  -webkit-transform: scale(0.96);
+  -ms-transform: scale(0.96);
+  transform: scale(0.96);
+}
+
+.c8 {
+  display: grid;
+  grid-row-gap: 0.5rem;
+  grid-template-rows: 11rem auto;
+  width: 100%;
+  -webkit-align-content: start;
+  -ms-flex-line-pack: start;
+  align-content: start;
+  position: relative;
+}
+
+.c9 {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.25rem;
+  min-height: 11rem;
+  width: 17.625rem;
+  position: relative;
+}
+
+.c9 img {
+  background: linear-gradient( 249.08deg,#e6e5e5 25.57%,rgba(249,247,247,0.55) 97.08% );
+}
+
+.c16 {
+  display: grid;
+  grid-gap: 0.25rem 0;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'next-available-date next-available-date' 'tour-price tour-price';
+}
+
+.c26 {
+  display: grid;
+  grid-gap: 0.25rem 0;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
+}
+
+.c17 {
+  grid-area: tour-l2booster;
+  -webkit-align-self: center;
+  -ms-flex-item-align: center;
+  align-self: center;
+}
+
+.c17 .l2-booster-label {
+  color: #666666;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 12.1875rem;
+}
+
+.c17 svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.c18.product-title {
+  grid-area: tour-name;
+  color: #444;
+  white-space: break-spaces;
+  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 20px;
+  -webkit-letter-spacing: 0.6px;
+  -moz-letter-spacing: 0.6px;
+  -ms-letter-spacing: 0.6px;
+  letter-spacing: 0.6px;
+  width: 100%;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  padding-bottom: 1px;
+}
+
+.c19 {
+  grid-area: tour-rating;
+  justify-self: right;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.c19 span.rating-count {
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+}
+
+.c19 svg {
+  margin: 2px 0.125rem 0 0;
+  height: 0.75rem;
+  width: 0.75rem;
+  fill: #e5006e;
+}
+
+.c20 {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+
+.c20 .product-rating {
+  -webkit-letter-spacing: 0.0313rem;
+  -moz-letter-spacing: 0.0313rem;
+  -ms-letter-spacing: 0.0313rem;
+  letter-spacing: 0.0313rem;
+  text-transform: uppercase;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  color: #e5006e;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+}
+
+.c21.review-count {
+  margin-left: 0.125rem;
+  text-transform: uppercase;
+  color: #666666;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  font-style: normal;
+  font-feature-settings: normal;
+  line-height: 16px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+}
+
+.c22 {
+  margin-top: 0.5rem;
+  grid-area: tour-price;
+  color: #666666;
+}
+
+.c27 {
+  grid-area: tour-descriptors;
+  display: grid;
+  -webkit-align-items: flex-start;
+  -webkit-box-align: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  grid-row-gap: 0.375rem;
+  margin: 0.25rem 0 0.0625rem 0;
+}
+
+.c28 {
+  display: grid;
+  grid-template-columns: 1rem auto;
+  grid-column-gap: 0.25rem;
+  -webkit-align-items: end;
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+}
+
+.c28 .descriptor-text {
+  color: #666666;
+  font-size: 0.875rem;
+  line-height: 1rem;
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
+}
+
+.c28 svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.c1 {
+  margin-left: 1rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.c2 {
+  --button-size: 2rem;
+  --icon-size: 1rem;
+  cursor: pointer;
+  width: var(--button-size);
+  height: var(--button-size);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  border: 1px solid #e2e2e2;
+  border-radius: 50%;
+}
+
+.c2 svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.c2 svg path {
+  stroke: #666666;
+}
+
+.c2:first-child {
+  margin-right: 0.5rem;
+}
+
+.c2:first-child svg {
+  margin-right: 0.0625rem;
+}
+
+.c2:last-child svg {
+  margin-left: 0.0625rem;
+}
+
+.c2:hover {
+  border-color: #C4C4C4;
+}
+
+.c2:disabled svg > path {
+  stroke: #e2e2e2;
+}
+
+.c3 {
+  width: 75rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width:768px) {
+
+}
+
+@media (max-width:768px) {
+  .c10 .c12 {
+    pointer-events: none;
+  }
+}
+
+@media (max-width:768px) {
+  .c7 {
+    margin: 0;
+    width: 17rem;
+  }
+}
+
+@media (min-width:768px) {
+  .c7 {
+    top: 0;
+  }
+
+  .c7:hover {
+    top: -0.1875rem;
+    -webkit-transition: top 0.2s ease-in-out 0s;
+    transition: top 0.2s ease-in-out 0s;
+  }
+}
+
+@media (max-width:768px) {
+  .c8 {
+    grid-template-rows: 10.5rem auto;
+  }
+}
+
+@media (max-width:768px) {
+  .c9 {
+    width: 17rem;
+    min-height: 10.5rem;
+  }
+}
+
+<section
     class="core-column-container"
   >
     <div
@@ -15,7 +699,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
           class="core-section-text-container"
         >
           <h2
-            class="sc-bfce463c-0 bNXsw block core-text-header core-section-header feed-section-header-title"
+            class="c0 block core-text-header core-section-header feed-section-header-title"
           >
             You recently checked out
           </h2>
@@ -24,12 +708,12 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
           class="core-section-cta"
         >
           <div
-            class="sc-bae74111-0 hEFxT"
+            class="c1"
           >
             <button
               aria-disabled="false"
               aria-label="Previous"
-              class="sc-bae74111-1 cmpBYo"
+              class="c2"
             >
               <svg
                 fill="none"
@@ -50,7 +734,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
             <button
               aria-disabled="false"
               aria-label="Next"
-              class="sc-bae74111-1 cmpBYo"
+              class="c2"
             >
               <svg
                 fill="none"
@@ -73,47 +757,47 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
       </div>
     </div>
     <div
-      class="sc-1a9cc95a-0 iMSLBN"
+      class="c3"
     >
       <div
-        class="sc-54d169d7-0 iqUbvz"
+        class="c4"
       >
         <div
-          class="sc-224a23d0-0 oZVRu arrow-button-list-wrapper"
+          class="c5 arrow-button-list-wrapper"
         >
           <div
             class="arrow-button-list "
           >
             <div
-              class="sc-54d169d7-1 hSXpFi"
+              class="c6"
               style="left: 0px;"
             >
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-28984"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="combo: royal palace of madrid skip-the-line tickets + torres bermejas flamenco show tickets-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -128,10 +812,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 eNTSoG"
+                    class="c16"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -140,7 +824,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/royal-palace-of-madrid-tickets/royal-palace-of-madrid-skip-the-line-tickets-torres-bermejas-flamenco-show-tickets-e-28984"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -148,10 +832,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets
                     </a>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -182,7 +866,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (6.2K)
                         </span>
@@ -194,10 +878,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-2 eJUIBz"
+                        class="c23"
                       >
                         Unavailable
                       </div>
@@ -206,31 +890,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-6732"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="vatican museums & sistine chapel tickets-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -245,10 +929,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 eNTSoG"
+                    class="c16"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -257,7 +941,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/vatican-tickets/priority-tickets-to-vatican-museums-sistine-chapel-e-6732"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -265,10 +949,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Vatican Museums & Sistine Chapel Tickets
                     </a>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -299,7 +983,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (27.4K)
                         </span>
@@ -311,10 +995,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -327,36 +1011,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17700"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="classic whale-watching helicopter tour from kaikoura-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -371,10 +1055,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -383,7 +1067,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/kaikoura-whale-watching-tours/30-minute-classic-whale-watch-flight-from-kaikoura-e-17700"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -391,10 +1075,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Classic Whale-Watching Helicopter Tour from Kaikoura
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -420,10 +1104,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -437,10 +1121,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -453,36 +1137,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-16683"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="luxury daytime or sunset santorini catamaran cruise with meal & open bar-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -497,10 +1181,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -509,7 +1193,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/sightseeing-cruises/santorini-gems-cruise-tickets-e-16683"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -517,10 +1201,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -546,10 +1230,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -580,7 +1264,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (853)
                         </span>
@@ -592,10 +1276,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -603,7 +1287,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           from 
                         </div>
                         <div
-                          class="sc-97c4c92e-1 flxAvy"
+                          class="c29"
                         >
                           Save up to 10%
                         </div>
@@ -613,36 +1297,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-27320"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="full-day tour of naples and pompeii with optional guide-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -657,10 +1341,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -669,7 +1353,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/day-trips/full-day-tour-of-naples-and-pompeii-with-optional-guide-e-27320"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -677,10 +1361,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Full-Day Tour of Naples and Pompeii with Optional Guide
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -706,10 +1390,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -723,10 +1407,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -739,36 +1423,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-25938"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="by speedboat: phiphi, khai island, pi leh lagoon & viking cave tour with park fees-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -783,10 +1467,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -795,7 +1479,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/phi-phi-islands-tickets/from-phuket-phi-phi-maya-pileh-monkey-beach-and-khai-island-speedboat-tour-e-25938"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -803,10 +1487,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -832,10 +1516,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -866,7 +1550,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (553)
                         </span>
@@ -878,16 +1562,16 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
                         />
                         <div
-                          class="sc-97c4c92e-1 flxAvy"
+                          class="c29"
                         >
                           Save up to 49%
                         </div>
@@ -897,31 +1581,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-2903"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="moulin rouge show with dinner & optional return transfer-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -936,10 +1620,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -948,7 +1632,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/moulin-rouge-paris-tickets/moulin-rouge-show-with-dinner-e-2903"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -956,10 +1640,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Moulin Rouge Show with Dinner & Optional Return Transfer
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -985,10 +1669,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1019,7 +1703,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (84)
                         </span>
@@ -1031,10 +1715,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1047,31 +1731,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17854"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="montserrat experience tickets with audio guide-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1086,10 +1770,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1098,7 +1782,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/montserrat-monastery/tickets-to-montserrat-monastery-experience-with-audio-guide-e-17854"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1106,10 +1790,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Montserrat Experience Tickets with Audio Guide
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1135,10 +1819,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1169,7 +1853,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (340)
                         </span>
@@ -1181,10 +1865,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1197,31 +1881,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-13402"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="back to the future-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1236,10 +1920,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1248,7 +1932,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/london-theatre-tickets/back-to-the-future-e-13402"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1256,10 +1940,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Back to the Future
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1285,10 +1969,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1319,7 +2003,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (1.2K)
                         </span>
@@ -1331,10 +2015,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1347,31 +2031,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17447"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="2-park hopper: singapore zoo + river wonders tickets-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1386,10 +2070,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1398,7 +2082,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/singapore-zoo-tickets/playtime-at-toybox-singapore-zoo-river-wonders-tickets-singapore-residents-e-17447"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1406,10 +2090,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       2-Park Hopper: Singapore Zoo + River Wonders Tickets
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1435,10 +2119,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1469,7 +2153,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (37)
                         </span>
@@ -1481,10 +2165,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1492,7 +2176,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           from 
                         </div>
                         <div
-                          class="sc-97c4c92e-1 flxAvy"
+                          class="c29"
                         >
                           Save up to 3%
                         </div>
@@ -1502,36 +2186,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-1866"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="burj khalifa at the top tickets: level 124 & 125-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1546,10 +2230,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1558,7 +2242,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/burj-khalifa-tickets/burj-khalifa-at-the-top-tickets-level-124-125-e-1866"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1566,10 +2250,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Burj Khalifa At the Top Tickets: Level 124 & 125
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1595,10 +2279,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1629,7 +2313,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (21.2K)
                         </span>
@@ -1641,10 +2325,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1657,36 +2341,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-6028"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="tickets to burj khalifa at the top: level 124 & 125 with meal at rooftop at the burj club-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1701,10 +2385,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1713,7 +2397,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/burj-khalifa-tickets/rooftop-brunch-at-the-burj-club-e-6028"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1721,10 +2405,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1750,10 +2434,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1767,10 +2451,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1783,31 +2467,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3241"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="rome in a day: vatican museums & colosseum guided tour-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1822,10 +2506,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1834,7 +2518,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/vatican-tickets/rome-in-a-day-guided-tour-vatican-museums-colosseum-with-sistine-chapel-e-3241"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1842,10 +2526,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Rome in a Day: Vatican Museums & Colosseum Guided Tour
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -1871,10 +2555,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -1905,7 +2589,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (1.8K)
                         </span>
@@ -1917,10 +2601,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1933,31 +2617,31 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-27940"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="mont-saint-michel abbey immersive night show tickets-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -1972,10 +2656,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1984,7 +2668,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/mont-st-michel-tickets-and-tours/mont-saint-michel-abbey-immersive-night-show-tickets-e-27940"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -1992,10 +2676,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Mont-Saint-Michel Abbey Immersive Night Show Tickets
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -2021,10 +2705,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -2038,46 +2722,46 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       />
                     </div>
                   </div>
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3022"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="tickets to burj khalifa at the top: level 124 & 125 with exclusive offers-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -2092,10 +2776,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2104,7 +2788,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/burj-khalifa-tickets/burj-khalifa-a-the-top-ticket-level-124-and-125-e-3022"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -2112,10 +2796,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -2141,10 +2825,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -2175,7 +2859,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (7.7K)
                         </span>
@@ -2187,10 +2871,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2198,7 +2882,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           from 
                         </div>
                         <div
-                          class="sc-97c4c92e-1 flxAvy"
+                          class="c29"
                         >
                           Save up to 14%
                         </div>
@@ -2208,36 +2892,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                 </div>
               </div>
               <div
-                class="sc-b98b7a8e-0 bjJEyB product-card-wrap product-card-v2 product-card-on-visible"
+                class="c7 product-card-wrap product-card-v2 product-card-on-visible"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3336"
               >
                 <div
-                  class="sc-b98b7a8e-1 ehZMIP product-card"
+                  class="c8 product-card"
                 >
                   <div
-                    class="sc-b795e4e3-0 sc-b795e4e3-1 eKvOyZ"
+                    class="c25"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="sc-b98b7a8e-2 gPeFxb"
+                    class="c9"
                   >
                     <div
-                      class="sc-dec83fd3-1 dJlgIX"
+                      class="c10"
                     >
                       <div
-                        class="sc-f4ac369e-0 lmJZjl"
+                        class="c11"
                       >
                         <div
-                          class="sc-f4ac369e-1 kgnKVk"
+                          class="c12 c13"
                         >
                           <div
-                            class="sc-f4ac369e-2 gKfCWh"
+                            class="c14"
                             data-index="0"
                           >
                             <img
                               alt="london eye admission tickets-1"
-                              class="sc-fd13f059-0 Ytlvc core-carousel-image"
+                              class="c15 core-carousel-image"
                               data-nimg="1"
                               decoding="async"
                               height="204"
@@ -2252,10 +2936,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="sc-b98b7a8e-3 jFWNDK"
+                    class="c26"
                   >
                     <div
-                      class="sc-b98b7a8e-4 couyIk"
+                      class="c17"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2264,7 +2948,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <a
-                      class="sc-b98b7a8e-5 kVUrSs product-title block"
+                      class="c18 product-title block"
                       href="/london-eye-tickets/standard-experience-tickets-to-the-london-eye-e-3336"
                       rel="noopener noreferrer"
                       target="_blank"
@@ -2272,10 +2956,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       London Eye Admission Tickets
                     </a>
                     <div
-                      class="sc-b98b7a8e-10 kyTMjz"
+                      class="0 c27"
                     >
                       <div
-                        class="sc-b98b7a8e-11 fgZuPd"
+                        class="1 c28"
                       >
                         <svg
                           aria-hidden="true"
@@ -2301,10 +2985,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-6 joqKhN product-review-wrapper"
+                      class="c19 product-review-wrapper"
                     >
                       <div
-                        class="sc-b98b7a8e-7 dMTILt"
+                        class="c20"
                       >
                         <div
                           class="product-rating"
@@ -2335,7 +3019,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                         </div>
                         <span
                           aria-hidden="true"
-                          class="sc-b98b7a8e-8 eUwUxE review-count"
+                          class="c21 review-count"
                         >
                           (9.3K)
                         </span>
@@ -2347,10 +3031,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="sc-b98b7a8e-9 cjnjOS"
+                      class="c22"
                     >
                       <div
-                        class="sc-97c4c92e-0 eSvjjp"
+                        class="c24"
                       >
                         <div
                           class="tour-scratch-price"
