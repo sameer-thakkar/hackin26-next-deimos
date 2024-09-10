@@ -264,7 +264,11 @@ export function SearchUnit({
 						<TabButton
 							$selected={tripType === TRIP_TYPE_OPTIONS.ONE_WAY}
 							onClick={handleOneWayTabClick}
-							data-qa-marker='one-way-tab'
+							data-qa-marker={`one-way-tab${
+								tripType === TRIP_TYPE_OPTIONS.ONE_WAY
+									? '-selected'
+									: ''
+							}`}
 							ref={oneWayTabButtonRef}
 						>
 							<Arrow />
@@ -276,7 +280,11 @@ export function SearchUnit({
 								tripType === TRIP_TYPE_OPTIONS.ROUND_TRIP
 							}
 							onClick={handleRoundTripTabClick}
-							data-qa-marker='round-trip-tab'
+							data-qa-marker={
+								tripType === TRIP_TYPE_OPTIONS.ROUND_TRIP
+									? 'round-trip-tab-selected'
+									:'round-trip-tab'
+							}
 							ref={roundTripTabButtonRef}
 						>
 							<ReturnSVG className='return-svg' />

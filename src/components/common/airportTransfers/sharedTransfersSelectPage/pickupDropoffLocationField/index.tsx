@@ -195,7 +195,12 @@ export const PickupDropoffLocationField = ({
 					{fieldIcon}
 				</span>
 
-				<StyledLabel $hasValue={!!hasValue}>
+				<StyledLabel
+					$hasValue={!!hasValue}
+					data-qa-marker={
+						hasValue ? label.withValue : label.withoutValue
+					}
+				>
 					{hasValue ? label.withValue : label.withoutValue}
 				</StyledLabel>
 
