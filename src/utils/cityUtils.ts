@@ -191,7 +191,7 @@ export const getSectionContainerId = ({
 	title: string;
 	suffix?: string;
 }) => {
-	return `${type}_${title.replace(/ /g, '_')}${suffix}`;
+	return `${type}_${title?.replace(/ /g, '_')}${suffix}`;
 };
 
 export const getSectionTabInfos = (sections: any[]): SectionTabInfo[] => {
