@@ -102,34 +102,14 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
 
-	const searchExperimentVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.SEARCH_EXPERIMENT,
-		noTrack: false,
-	});
-	const isNativeSearch = searchExperimentVariant === VARIANTS.TREATMENT;
+	const isNativeSearch = true;
 
-	let {
+	const {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-	} = useSearchResults(isNativeSearch ? '' : universalInputValue);
-
-	const {
-		isFetchingResults: isNativeSearchFetchingResults,
-		topCitySearchCodeResults: nativeSearchTopCitySearchCodeResults,
-		topProductSearchCodeResults: nativeSearchTopProductSearchCodeResults,
-		topCollectionsSearchCodeResults:
-			nativeSearchTopCollectionsSearchCodeResults,
-	} = useNativeSearch(isNativeSearch ? universalInputValue : '', lang);
-
-	if (isNativeSearch) {
-		isFetchingResults = isNativeSearchFetchingResults;
-		topCitySearchCodeResults = nativeSearchTopCitySearchCodeResults;
-		topProductSearchCodeResults = nativeSearchTopProductSearchCodeResults;
-		topCollectionsSearchCodeResults =
-			nativeSearchTopCollectionsSearchCodeResults;
-	}
+	} = useNativeSearch(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
 		shouldFetchClosebyCities,
