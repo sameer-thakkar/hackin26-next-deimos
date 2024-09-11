@@ -84,7 +84,6 @@ const HopOnHopOffSelectScreenMobile = ({
 	isPaxSelection?: boolean;
 	showHoHoExperimentV2: boolean;
 }) => {
-
 	const { query } = useRouter();
 	const { id, lang } = query;
 	const [isCalendarOpen, setIsCalendarOpen] = useState(false);

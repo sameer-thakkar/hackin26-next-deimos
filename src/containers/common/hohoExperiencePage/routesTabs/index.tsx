@@ -8,6 +8,7 @@ import { debounce } from 'Utils/gen';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { Panel, Tab, TabControl, TabsWrapper } from './styles';
+import { css } from '@headout/pixie/css';
 
 interface TabProps {
 	tabs: Array<{ header: any; body: any; id: string | number }>;
@@ -123,6 +124,24 @@ const RouteTabs = ({
 						);
 					})}
 				</TabControl>
+			</Conditional>
+			<Conditional if={tabs.length == 1}>
+				{tabs.map(tab => {
+					return (
+						<>
+							<div
+								className={css({
+									textStyle: 'Semantics/Heading/Regular',
+									color: 'semantic.text.grey.2',
+									marginLeft: 'space.16',
+									fontWeight: 'font.weight.500',
+								})}
+							>
+								{tab.header}
+							</div>
+						</>
+					);
+				})}
 			</Conditional>
 			<div>
 				{tabs.map((tab, index) => (

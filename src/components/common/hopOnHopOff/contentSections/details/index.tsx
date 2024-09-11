@@ -70,7 +70,7 @@ const HopOnHopOffDetailsSection = ({
 				</Section>
 			</Conditional>
 
-			<Conditional if={ticketDeliveryInfo}>
+			<Conditional if={ticketDeliveryInfo && !showHoHoExperimentV2}>
 				<Section id='Tickets'>
 					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
 						{strings.TICKETS}

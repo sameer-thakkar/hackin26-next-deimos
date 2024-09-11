@@ -130,6 +130,7 @@ import {
 	DISABLE_SELECT_PAGE_COLLECTIONS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
+	HOHO_V2_ALLOWED_CITIES,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
@@ -164,8 +165,10 @@ const BookingFlow = (props: any) => {
 		showRevampExperiment,
 		showLangFiltersExperiment,
 		showCartPage,
+		showHoHoExperimentV2,
 	} = props;
 	const dispatch = useDispatch();
+
 	const {
 		query: { id, time, date, lang },
 	} = location;
@@ -317,6 +320,7 @@ const BookingFlow = (props: any) => {
 					showRevampExperiment={showRevampExperiment}
 					showLangFiltersExperiment={showLangFiltersExperiment}
 					showCartPage={showCartPage}
+					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
 			</BookingFlowData>
 		</>
@@ -647,6 +651,15 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					)) === VARIANTS.TREATMENT
 			: false;
 
+	const showHoHoExperimentV2 = HOHO_V2_ALLOWED_CITIES.includes(
+		product?.city?.code,
+	)
+		? getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
+				hsid,
+		  ) === VARIANTS.TREATMENT
+		: false;
+
 	if (showRevampExperiment) {
 		store.dispatch(
 			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
@@ -657,6 +670,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showRevampExperiment,
 		showLangFiltersExperiment: true,
 		showCartPage,
+		showHoHoExperimentV2,
 	};
 
 	const { livePricingSupported } = product || {};

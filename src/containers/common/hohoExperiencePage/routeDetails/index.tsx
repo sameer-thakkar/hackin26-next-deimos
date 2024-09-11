@@ -236,10 +236,10 @@ const RouteDetails = (props: TRouteDetails) => {
 						: strings.HOHO.TIMINGS_FREQUENCY}
 				</Title>
 				<Subtext $showHoHoExperimentV2={showHoHoExperimentV2}>
-					{`${timing} ${stringConnector} ${strings.formatString(
+					{`${timing} ${stringConnector} ${frequency ?  strings.formatString(
 						strings.HOHO.EVERY_X_MINS,
 						frequency,
-					)}`}
+					): ''}`}
 				</Subtext>
 			</div>
 			<Conditional if={finalDuration}>

@@ -259,6 +259,7 @@ type BookingFlowRouteScreenProps = {
 	showLangFiltersExperiment?: boolean | null;
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
+	showHoHoExperimentV2: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -275,6 +276,7 @@ const BookingFlowRouteScreen = ({
 	showCartPage,
 	hsid,
 	showHopOnHopOffRevampExperiment,
+	showHoHoExperimentV2,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
@@ -293,22 +295,10 @@ const BookingFlowRouteScreen = ({
 	const isSharedAirportTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
-	let showHoHoExperimentV2 = false;
-
-	if (
-		HOHO_V2_ALLOWED_CITIES.includes(city?.code) &&
-		typeof window !== 'undefined' &&
-		window.location.href.includes('hop-on-hop-off')
-	) {
-		showHoHoExperimentV2 =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
-				hsid,
-			) === VARIANTS.TREATMENT;
-	}
-
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
+		typeof window !== 'undefined' &&
+		window.location.href.includes('hop-on-hop-off') &&
 		(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
