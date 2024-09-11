@@ -59,8 +59,8 @@ describe('mobile >> customFields', () => {
 
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 
-		expect(screen.getByText('Name')).toBeInTheDocument();
-		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
+		expect(screen.getByText('as on ID')).toBeInTheDocument();
 		expect(container.querySelector('#full-name')).toHaveValue(
 			'Manas Kumar',
 		);
@@ -170,8 +170,8 @@ describe('mobile >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Name')).toBeInTheDocument();
-		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
+		expect(screen.getByText('as on ID')).toBeInTheDocument();
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(

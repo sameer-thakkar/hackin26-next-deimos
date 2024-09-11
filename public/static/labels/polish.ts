@@ -2062,4 +2062,8 @@ export const PL = {
 		SINGULAR: 'Łączna cena za {0} bilet',
 		PLURAL: 'Łączna cena (bilety: {0})',
 	},
+	DISCOUNT: {
+		CREDITS: 'Punkty Headout',
+		PROMO: 'Zniżka za kod promocyjny',
+	},
 };

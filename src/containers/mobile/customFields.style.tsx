@@ -62,3 +62,8 @@ export const HeadingSmall = styled.h4`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY_DS.G2};
 `;
+
+export const HeadingXS = styled.h5`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	color: ${colors.GREY_DS.G2};
+`;

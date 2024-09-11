@@ -62,8 +62,8 @@ describe('desktop >> customFields', () => {
 			'[data-qa-marker="full-name-input-box"]',
 		) as Element;
 
-		expect(screen.getByText('Name')).toBeInTheDocument();
-		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
+		expect(screen.getByText('as on ID')).toBeInTheDocument();
 		expect(nameInput).toHaveValue('Manas Kumar');
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
@@ -174,8 +174,8 @@ describe('desktop >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Name')).toBeInTheDocument();
-		expect(screen.getByText('Same as your ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name')).toBeInTheDocument();
+		expect(screen.getByText('as on ID')).toBeInTheDocument();
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(

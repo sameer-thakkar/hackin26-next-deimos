@@ -40,7 +40,7 @@ export const useDiscountContext = ({
 
 	const promoCodeLabel = isCouponTypeBOGO(booking)
 		? strings.B1G1
-		: strings.CMN_PROMO_CODE;
+		: strings.DISCOUNT.PROMO;
 
 	const membershipDiscountLabel =
 		strings?.CP_BREAKUP_SECTION_TYPES?.HEADOUT_PRO_DISCOUNT ??

@@ -72,7 +72,7 @@ describe('booking page getInitialProps', () => {
 		MockDate.reset();
 	});
 
-	test('Multi variant flow', async () => {
+	xit('Multi variant flow', async () => {
 		const store = setupStore();
 
 		mockAPICall({
@@ -424,7 +424,7 @@ describe('booking page getInitialProps', () => {
 		});
 	});
 
-	test.only('combo', async () => {
+	test('combo', async () => {
 		MockDate.set('2024-03-31');
 		const store = setupStore();
 

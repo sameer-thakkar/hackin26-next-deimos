@@ -602,7 +602,7 @@ export const IT = {
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Questa e-mail contiene caratteri non validi',
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
-	CPUD_NAME_HELPER_TEXT: 'come sul documento di identità',
+	CPUD_NAME_HELPER_TEXT: 'come sul documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Come sul documento di identità',
 	USER_FIELDS_UNQIUE_NAME: 'I nomi degli ospiti non possono essere identici.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
@@ -662,7 +662,7 @@ export const IT = {
 	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
 	PMPCMN_PHONE_NO_ERROR: 'Inserisci un numero di telefono valido',
 	PMPCMN_NUMBER_ERROR: 'Inserisci un numero valido',
-	PMPCMN_FULL_NAME: 'Nome',
+	PMPCMN_FULL_NAME: 'Nome completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'I dati della tua carta verranno protetti con la crittografia SSL a 2048 bit.',
 	CPUD_EMAIL_HELPER_TEXT:
@@ -2253,5 +2253,10 @@ export const IT = {
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Totale per {0} biglietto',
 		PLURAL: 'Totale per {0} biglietti',
+	},
+
+	DISCOUNT: {
+		CREDITS: 'Crediti Headout',
+		PROMO: 'Codice sconto',
 	},
 };

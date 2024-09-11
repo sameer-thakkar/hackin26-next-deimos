@@ -588,8 +588,8 @@ export const PaxSelectionSection = () => {
 						/>
 						<DiscountDetail
 							isLoading={fetchingBreakup}
-							discountLabel={strings.PMPCMN_WALLET_USED}
-							key={strings.PMPCMN_WALLET_USED}
+							discountLabel={strings.DISCOUNT.CREDITS}
+							key={strings.DISCOUNT.CREDITS}
 							discountAmtString={`- ${walletCreditsAsString}`}
 							discountAmt={walletCreditsUsed}
 						/>

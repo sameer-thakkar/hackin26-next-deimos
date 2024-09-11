@@ -215,7 +215,7 @@ describe('bookingItineraryCard', () => {
 		expect(
 			screen.getByText('2 Adults, 2 luggage pieces'),
 		).toBeInTheDocument();
-		expect(screen.getByText('Wallet Amount Used')).toBeInTheDocument();
+		expect(screen.getByText('Headout credits')).toBeInTheDocument();
 		expect(screen.getByText('- ₩10,648')).toBeInTheDocument();
 		expect(
 			screen.getByText('Your card will be charged in JPY'),

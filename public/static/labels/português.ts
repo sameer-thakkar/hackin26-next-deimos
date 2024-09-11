@@ -2255,4 +2255,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SINGULAR: 'Total para {0} ingresso',
 		PLURAL: 'Total para {0} ingressos',
 	},
+	DISCOUNT: {
+		CREDITS: 'Créditos da Headout',
+		PROMO: 'Código de desconto',
+	},
 };

@@ -1330,7 +1330,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			: strings.CMN_HEADOUT_DISCOUNT;
 		const promoCodeLabel = isCouponTypeBOGO(booking)
 			? strings.B1G1
-			: strings.CMN_PROMO_CODE;
+			: strings.DISCOUNT.PROMO;
 		const hasFeeDiscountSection =
 			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			inventoryDiscount > 0 || walletCreditsUsed > 0 || promoCodeDiscount;
@@ -1368,7 +1368,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				{/* @ts-expect-error TS(2533): Object is possibly 'null' or 'undefined'. */}
 				<Conditional if={walletCreditsUsed > 0}>
 					{this.renderPricingInfo({
-						label: strings.PMPCMN_WALLET_USED,
+						label: strings.DISCOUNT.CREDITS,
 						price: `- ${walletCreditsAsString}`,
 						textColor: colors.GREEN_3,
 						textMargin: 1.5,

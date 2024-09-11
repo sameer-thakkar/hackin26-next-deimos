@@ -651,7 +651,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		"L'adresse e-mail contient des caractères invalides",
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
-	CPUD_NAME_HELPER_TEXT: "identique à la carte d'identité",
+	CPUD_NAME_HELPER_TEXT: "comme sur la pièce d'identité",
 	USER_FIELDS_NAME_DESCRIPTION:
 		"Identique à celui qui figure sur la carte d'identité.",
 	USER_FIELDS_UNQIUE_NAME:
@@ -2279,5 +2279,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total pour {0} billet',
 		PLURAL: 'Total pour {0} billets',
+	},
+	DISCOUNT: {
+		CREDITS: 'Crédits Headout',
+		PROMO: 'Code promo',
 	},
 };

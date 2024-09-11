@@ -630,7 +630,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_ERROR_EMAIL: 'Voeg een geldige email ID toe',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'De e-mail bevat ongeldige tekens',
 	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
-	CPUD_NAME_HELPER_TEXT: 'Hetzelfde als op je ID',
+	CPUD_NAME_HELPER_TEXT: 'als op document',
 	USER_FIELDS_NAME_DESCRIPTION: 'Zoals vermeld op de identiteitskaart',
 	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer zowel je voor- als achternaam in',
@@ -684,7 +684,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
 	PMPCMN_PHONE_NO_ERROR: 'Voer een geldig mobiel nummer in',
 	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
-	PMPCMN_FULL_NAME: 'Naam',
+	PMPCMN_FULL_NAME: 'Volledige naam',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
@@ -2233,5 +2233,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Totaal voor {0} ticket',
 		PLURAL: 'Totaal voor {0} ticketss',
+	},
+
+	DISCOUNT: {
+		CREDITS: 'Headout-credits',
+		PROMO: 'Kortingscode',
 	},
 };

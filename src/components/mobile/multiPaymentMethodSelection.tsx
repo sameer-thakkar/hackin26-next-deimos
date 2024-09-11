@@ -6,8 +6,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import {
 	FormFieldsLayout,
-	HeadingRegular,
 	HeadingSmall,
+	HeadingXS,
 } from 'Containers/mobile/customFields.style';
 
 import Conditional from 'Components/common/conditional';
@@ -42,7 +42,7 @@ const PaymentMethodContainer = styled.div`
 	flex-direction: column;
 `;
 
-const Heading = styled(HeadingRegular)`
+const Heading = styled(HeadingSmall)`
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -54,7 +54,7 @@ const Heading = styled(HeadingRegular)`
 
 const RadioButtonWrapper = styled.div`
 	display: flex;
-	gap: 12px;
+	gap: 8px;
 
 	svg {
 		height: 1.25rem;
@@ -67,7 +67,7 @@ const RadioButtonWrapper = styled.div`
 		gap: 6px;
 		align-items: center;
 
-		${HeadingSmall} {
+		${HeadingXS} {
 			margin-top: -2px;
 		}
 	}
@@ -201,16 +201,14 @@ export const MultiPaymentMethodSelection = ({
 											/>
 										)}
 										<div className='label-container'>
-											<HeadingSmall>
+											<HeadingXS>
 												{getPaymentMethodDisplayName(
 													supportedPaymentMethods,
 													paymentMethod,
 												)}
-											</HeadingSmall>
+											</HeadingXS>
 											<Conditional if={subtext}>
-												<HeadingSmall>
-													{subtext}
-												</HeadingSmall>
+												<HeadingXS>{subtext}</HeadingXS>
 											</Conditional>
 											<Icon />
 										</div>

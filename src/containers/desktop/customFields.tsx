@@ -643,9 +643,7 @@ class CustomFields extends React.Component<any, any> {
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_FULL_NAME}
-						subtitle={
-							subText || strings.USER_FIELDS_NAME_DESCRIPTION
-						}
+						subtitle={subText || strings.CPUD_NAME_HELPER_TEXT}
 						error={errorMessage ?? null}
 						forElement='full-name'
 						qaMarkers={getUserFieldQAMarkers(

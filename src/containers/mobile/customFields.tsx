@@ -660,9 +660,7 @@ class CustomFields extends React.Component<any, any> {
 						<FloatingTextField
 							title={strings.PMPCMN_FULL_NAME}
 							value={value}
-							subtitle={
-								subText || strings.USER_FIELDS_NAME_DESCRIPTION
-							}
+							subtitle={subText || strings.CPUD_NAME_HELPER_TEXT}
 							error={errorMessage ?? null}
 							icon={errorMessage && <ErrorIcon />}
 							key={index}
@@ -692,8 +690,7 @@ class CustomFields extends React.Component<any, any> {
 								size='full'
 								title={strings.PMPCMN_FULL_NAME}
 								subtitle={
-									subText ||
-									strings.USER_FIELDS_NAME_DESCRIPTION
+									subText || strings.CPUD_NAME_HELPER_TEXT
 								}
 								error={errorMessage ?? null}
 								forElement='full-name'
@@ -1259,16 +1256,11 @@ class CustomFields extends React.Component<any, any> {
 					key='primary-user-field'
 					className={hasSingleUserFields ? 'with-promo-code' : ''}
 				>
-					<Conditional if={hasRemainingUserFields}>
-						<HeadingSmall>
-							{strings.CPUD_ENTER_DETAILS}
-						</HeadingSmall>
-					</Conditional>
-					<HeadingRegular data-qa-markers='guest-details-header'>
+					<HeadingSmall data-qa-markers='guest-details-header'>
 						{hasRemainingUserFields
 							? strings.LEAD_GUEST
 							: strings.LEAD_GUEST_DETAILS}
-					</HeadingRegular>
+					</HeadingSmall>
 					<UserFieldsLayout>
 						{primaryCustomerFormData}
 					</UserFieldsLayout>
@@ -1406,13 +1398,13 @@ class CustomFields extends React.Component<any, any> {
 								: ''
 						}
 					>
-						<HeadingRegular>
+						<HeadingSmall>
 							{guestList[customerIndex + 1] ||
 								strings.formatString(
 									strings.GUEST_NUMBER,
 									customerIndex + 2,
 								)}
-						</HeadingRegular>
+						</HeadingSmall>
 						<UserFieldsLayout>
 							{customer.map((field: any, index: any) =>
 								this.getFieldHTML(

@@ -647,7 +647,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Die E-Mail-Adresse enthält ungültige Zeichen',
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
-	CPUD_NAME_HELPER_TEXT: 'wie auf dem Ausweis angegeben',
+	CPUD_NAME_HELPER_TEXT: 'wie auf dem Ausweis',
 	USER_FIELDS_NAME_DESCRIPTION: 'Wie auf dem Ausweis angegeben',
 	USER_FIELDS_UNQIUE_NAME: 'Gästenamen können nicht identisch sein',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte Vor- und Nachnamen angeben',
@@ -705,7 +705,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
 	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Handynummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
-	PMPCMN_FULL_NAME: 'Name',
+	PMPCMN_FULL_NAME: 'Voller Name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Ihre Kartendaten werden mit 2048-bit SSL-Verschlüsselung gesichert.',
 	CPUD_EMAIL_HELPER_TEXT: 'Ihre Tickets werden an diese Adresse geschickt',
@@ -2256,5 +2256,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Gesamtbetrag für {0} Ticket',
 		PLURAL: 'Gesamtbetrag für {0} Tickets',
+	},
+
+	DISCOUNT: {
+		CREDITS: 'Headout Credits',
+		PROMO: 'Promo-Code',
 	},
 };

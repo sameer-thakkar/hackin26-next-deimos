@@ -61,6 +61,7 @@ export const Container = styled.div<{
 			overflow: hidden;
 			transition: all 200ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
 			width: 85%;
+			max-width: 330px;
 			transform: ${({ $multiLineLabel }) =>
 				`translate(0.75rem, ${$multiLineLabel ? '1rem' : '1.125rem'})`};
 		}
@@ -81,6 +82,7 @@ export const Container = styled.div<{
 		&:valid + label,
 		&:focus + label {
 			width: 70%;
+			max-width: 270px;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			transform: translate(0.75rem, 0.5rem);
 			color: ${({ $errored }) =>

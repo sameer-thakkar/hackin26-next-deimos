@@ -60,7 +60,7 @@ export const Discount = ({ id }: { id: string }) => {
 				</Conditional>
 				<Conditional if={walletCreditsUsed > 0}>
 					<PriceDetail
-						selection={strings.PMPCMN_WALLET_USED}
+						selection={strings.DISCOUNT.CREDITS}
 						price={`- ${walletCreditsAsString}`}
 						customTextColor={colors.GREEN_3}
 					/>

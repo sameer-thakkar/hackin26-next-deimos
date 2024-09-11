@@ -13,7 +13,7 @@ import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
 import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
 import {
 	FormFieldsLayout,
-	HeadingRegular,
+	HeadingSmall,
 	UserFieldsLayout,
 } from 'Containers/mobile/customFields.style';
 
@@ -267,7 +267,7 @@ const CustomTourFields = ({
 
 		const subText =
 			!description && name === FIELD_NAME.NAME
-				? strings.USER_FIELDS_NAME_DESCRIPTION
+				? strings.CPUD_NAME_HELPER_TEXT
 				: description;
 
 		return (
@@ -344,7 +344,7 @@ const CustomTourFields = ({
 					}
 				>
 					<Conditional if={requiresMultipleGuestDetails}>
-						<HeadingRegular>{strings.PRIMARY_GUEST}</HeadingRegular>
+						<HeadingSmall>{strings.PRIMARY_GUEST}</HeadingSmall>
 					</Conditional>
 					<UserFieldsLayout>{primaryGuestFields}</UserFieldsLayout>
 					<Conditional if={!hasRemainingUserFields}>
@@ -398,9 +398,9 @@ const CustomTourFields = ({
 									: ''
 							}
 						>
-							<HeadingRegular>
+							<HeadingSmall>
 								{guestList[guestIndex + 1]}
-							</HeadingRegular>
+							</HeadingSmall>
 							<UserFieldsLayout>
 								{guest.map((field: any, index: any) =>
 									getField(field, index, guestIndex + 1),

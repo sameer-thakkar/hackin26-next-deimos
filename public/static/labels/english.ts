@@ -648,7 +648,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_ERROR_EMAIL: 'Add a valid email ID',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
-	CPUD_NAME_HELPER_TEXT: 'Same as your ID',
+	CPUD_NAME_HELPER_TEXT: 'as on ID',
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
@@ -704,7 +704,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! the email IDs don't match`,
 	PMPCMN_PHONE_NO_ERROR: 'Please enter a valid mobile number',
 	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
-	PMPCMN_FULL_NAME: 'Name',
+	PMPCMN_FULL_NAME: 'Full name',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Your card details are secured using 2048-bit SSL encryption.',
 	CPUD_EMAIL_HELPER_TEXT: "We'll send your tickets here",
@@ -2304,5 +2304,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total for {0} tickets',
 		PLURAL: 'Total for {0} tickets',
+	},
+	DISCOUNT: {
+		CREDITS: 'Headout credits',
+		PROMO: 'Promo code discount',
 	},
 };

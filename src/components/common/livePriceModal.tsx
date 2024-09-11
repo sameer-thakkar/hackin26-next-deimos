@@ -399,14 +399,14 @@ const LivePriceModal = ({
 
 						<Conditional if={walletCreditsUsed > 0}>
 							<BreakupItem $isDiscount>
-								<Label>{strings.PMPCMN_WALLET_USED}</Label>
+								<Label>{strings.DISCOUNT.CREDITS}</Label>
 								<Label>-{formatPrice(walletCreditsUsed)}</Label>
 							</BreakupItem>
 						</Conditional>
 
 						<Conditional if={breakup?.usingCoupon}>
 							<BreakupItem $isDiscount>
-								<Label>{strings.CMN_PROMO_CODE}</Label>
+								<Label>{strings.DISCOUNT.PROMO}</Label>
 								<Label>-{formatPrice(promoCodeDiscount)}</Label>
 							</BreakupItem>
 						</Conditional>

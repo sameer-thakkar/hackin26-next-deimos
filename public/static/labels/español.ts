@@ -662,7 +662,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'El correo electrónico contiene caracteres no válidos',
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
-	CPUD_NAME_HELPER_TEXT: 'tal como figura en el DNI',
+	CPUD_NAME_HELPER_TEXT: 'como en el DNI',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
 	USER_FIELDS_UNQIUE_NAME:
 		'Los nombres de los participantes no pueden ser idénticos.',
@@ -724,7 +724,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'¡Lo sentimos! la dirección de correo electrónico no coincide',
 	PMPCMN_PHONE_NO_ERROR: 'Introduce un número de teléfono válido',
 	PMPCMN_NUMBER_ERROR: 'Introduce un valor numérico válido',
-	PMPCMN_FULL_NAME: 'Nombre',
+	PMPCMN_FULL_NAME: 'Nombre completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos tus entradas a este correo',
@@ -2289,5 +2289,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total por {0} entrada',
 		PLURAL: 'Total por {0} entradas',
+	},
+	DISCOUNT: {
+		CREDITS: 'Créditos de Headout',
+		PROMO: 'Código de descuento',
 	},
 };
