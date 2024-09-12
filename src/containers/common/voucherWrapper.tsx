@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
@@ -10,12 +10,19 @@ import PendingVoucher from 'Components/common/vouchers/pendingVoucher/pendingVou
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getVoucherData } from 'Utils/stateUtils';
 import { getVoucherBookingList } from 'Utils/voucherUtils';
 
-import { changeLanguage } from 'Actions/language';
+import { changeLocalizedContentLanguage } from 'Actions/language';
 
-function VoucherWrapper({ voucherData, isDummy = false }: any) {
+import { strings } from 'Constants/strings';
+
+function VoucherWrapper({
+	voucherData,
+	isDummy = false,
+	changeVoucherLanguage,
+}: any) {
 	const isMultiPage = voucherData.multiplePage;
 	const isCancelled =
 		voucherData.status === BOOKING_STATUS.CANCELLED ||
@@ -23,22 +30,32 @@ function VoucherWrapper({ voucherData, isDummy = false }: any) {
 		voucherData.status === BOOKING_STATUS.UNCAPTURED;
 	const isPending = voucherData.status === BOOKING_STATUS.PENDING;
 
-	const voucherLanguage = voucherData.language?.toLowerCase();
+	const [voucherLanguageData, setVoucherLanguageData] = useState('en');
 
 	useEffect(() => {
-		changeLanguage({
-			code: voucherLanguage,
-		});
+		if (!voucherData) return;
+		const setVoucherLanguage = async () => {
+			const language = voucherData.language?.toLowerCase();
+			const localizedStrings = await getLocalizationLabels({
+				lang: language,
+			});
+			if (localizedStrings) {
+				strings.setContent({ default: localizedStrings });
+				changeVoucherLanguage({ lang: language });
+				setVoucherLanguageData(language);
+			}
+		};
+		setVoucherLanguage();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [voucherData]);
 
-	if (isCancelled) return <CancelledVoucher language={voucherLanguage} />;
+	if (isCancelled) return <CancelledVoucher language={voucherLanguageData} />;
 
 	if (isPending)
 		return (
 			<PendingVoucher
 				bookingDetails={voucherData}
-				language={voucherLanguage}
+				language={voucherLanguageData}
 			/>
 		);
 
@@ -68,10 +85,16 @@ function VoucherWrapper({ voucherData, isDummy = false }: any) {
 	return <VoucherBody bookingDetails={voucherData} isDummy={isDummy} />;
 }
 
+const mapDispatchToProps = {
+	changeVoucherLanguage: changeLocalizedContentLanguage,
+};
+
 export const mapStateToProps = (state: any) => {
 	return {
 		voucherData: getVoucherData(state),
 	};
 };
 
-export default withRouter(connect(mapStateToProps)(VoucherWrapper));
+export default withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(VoucherWrapper),
+);

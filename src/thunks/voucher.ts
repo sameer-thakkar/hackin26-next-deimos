@@ -5,7 +5,6 @@ import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
-import { changeLanguage } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { setVoucherData } from 'Actions/voucher';
 
@@ -19,11 +18,6 @@ export const fetchVoucherData =
 			.then(response => response.json())
 			.then(voucherData => {
 				dispatch(setVoucherData({ voucherData }));
-				dispatch(
-					changeLanguage({
-						code: voucherData.language?.toLowerCase() ?? 'en',
-					}),
-				);
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
@@ -41,11 +35,6 @@ export const fetchDummyVoucherData =
 			.then(response => response.json())
 			.then(voucherData => {
 				dispatch(setVoucherData({ voucherData }));
-				dispatch(
-					changeLanguage({
-						code: voucherData.language?.toLowerCase() ?? 'en',
-					}),
-				);
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
