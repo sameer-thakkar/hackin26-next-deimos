@@ -460,32 +460,32 @@ export const PaxSelectionSection = () => {
 		reactScroll.scrollTo(scrollPosition);
 	};
 
-	useEffect(() => {
-		const { componentLoadedTracked } = eventsTrackerRef.current;
-		const isPaxSelectionReady =
-			selectedDate &&
-			selectedTime &&
-			selectedTourId &&
-			selectedVariantId &&
-			Object.keys(selectionMap ?? {}).length;
-		if (!isPaxSelectionReady) return;
-		if (!componentLoadedTracked) {
-			(eventsTrackerRef.current as any).componentLoadedTracked = true;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
-					'Pax Selection Component',
-			});
-		}
-	}, [
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectedVariantId,
-		selectionMap,
-	]);
+	// useEffect(() => {
+	// 	const { componentLoadedTracked } = eventsTrackerRef.current;
+	// 	const isPaxSelectionReady =
+	// 		selectedDate &&
+	// 		selectedTime &&
+	// 		selectedTourId &&
+	// 		selectedVariantId &&
+	// 		Object.keys(selectionMap ?? {}).length;
+	// 	if (!isPaxSelectionReady) return;
+	// 	if (!componentLoadedTracked) {
+	// 		(eventsTrackerRef.current as any).componentLoadedTracked = true;
+	// 		trackEvent({
+	// 			eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
+	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+	// 				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+	// 			[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
+	// 				'Pax Selection Component',
+	// 		});
+	// 	}
+	// }, [
+	// 	selectedDate,
+	// 	selectedTime,
+	// 	selectedTourId,
+	// 	selectedVariantId,
+	// 	selectionMap,
+	// ]);
 
 	useEffect(() => {
 		scrollToCenter();

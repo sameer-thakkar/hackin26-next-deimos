@@ -398,6 +398,7 @@ const SelectScreen = ({
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 				hsid,
+				true,
 			) === VARIANTS.TREATMENT
 		);
 	}, [hsid, showLanguageFilters]);

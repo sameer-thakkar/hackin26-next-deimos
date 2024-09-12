@@ -19,7 +19,6 @@ import {
 import { isGuidedTourExperiment } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
@@ -39,18 +38,17 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	DISABLE_SELECT_PAGE_COLLECTIONS,
 	HOHO_ALLOWED_CITIES,
 	HOHO_V2_ALLOWED_CITIES,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
@@ -274,7 +272,6 @@ const BookingFlowRouteScreen = ({
 	showRevampExperiment,
 	showLangFiltersExperiment,
 	showCartPage,
-	hsid,
 	showHopOnHopOffRevampExperiment,
 	showHoHoExperimentV2,
 }: BookingFlowRouteScreenProps) => {
@@ -362,29 +359,29 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	// keeping this to for later iterations of the experiment
-	useEffect(() => {
-		if (
-			product &&
-			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-				Number(product?.primarySubCategory?.id),
-			) &&
-			!isGuidedTourExperiment(product) &&
-			hsid &&
-			hasMultipleAvailableVariants(product) &&
-			!isDesktop &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-		)
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_REVAMP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-	}, []);
+	// useEffect(() => {
+	// 	if (
+	// 		product &&
+	// 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+	// 			Number(product?.primarySubCategory?.id),
+	// 		) &&
+	// 		!isGuidedTourExperiment(product) &&
+	// 		hsid &&
+	// 		hasMultipleAvailableVariants(product) &&
+	// 		!isDesktop &&
+	// 		hsid !== HSID_DEFAULT_VALUE &&
+	// 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+	// 		stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+	// 	)
+	// 		trackEvent({
+	// 			eventName: 'Experiment Viewed',
+	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+	// 				EXPERIMENT_NAMES.SELECT_REVAMP,
+	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
+	// 				? VARIANTS.TREATMENT
+	// 				: VARIANTS.CONTROL,
+	// 		});
+	// }, []);
 
 	useEffect(() => {
 		if (calculatedLocationFromQuery) {
