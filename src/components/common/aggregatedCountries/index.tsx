@@ -13,6 +13,7 @@ import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
 
+import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
@@ -38,18 +39,10 @@ const AggregatedCountries = ({
 		.map(({ displayName }) => displayName)
 		.join(', ');
 
-	useEffect(() => {
-		if (lottieContainerRef.current) {
-			import('lottie-web').then(lottieWebInstance => {
-				lottieWebInstance.default.loadAnimation({
-					autoplay: true,
-					loop: true,
-					path: HEARTS_LOTTIE_URL,
-					container: lottieContainerRef.current!,
-				});
-			});
-		}
-	}, []);
+	useAutoPlayingLottieAnimation({
+		ref: lottieContainerRef,
+		animationProperties: { loop: true, path: HEARTS_LOTTIE_URL },
+	});
 
 	useEffect(() => {
 		if (!!slideAnimation && wrapperRef.current) {

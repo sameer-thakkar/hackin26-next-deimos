@@ -12,6 +12,7 @@ import {
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
+import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { generateRandomArray } from 'Utils/gen';
 
 import { HEART_URL } from 'Constants/constants';
@@ -170,7 +171,7 @@ type Props = {
 const ReviewsSection = ({ onScrollIntoView }: Props) => {
 	const slider = useRef<SwiperRefActions>(null);
 	const sliderContainer = useRef(null);
-	const lottieContainerRef = useRef(null);
+	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 	const [showLeftArrow, setShowLeftArrow] = useState(false);
 	const [showRightArrow, setShowRightArrow] = useState(false);
 	const shuffledReviews = useMemo(
@@ -181,20 +182,10 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 		[],
 	);
 
-	useEffect(() => {
-		if (!lottieContainerRef.current) return;
-		import('lottie-web').then(lottieWebInstance => {
-			// @ts-expect-error
-			if (lottieContainerRef?.current?.children.length) return;
-			lottieWebInstance.default.loadAnimation({
-				autoplay: true,
-				loop: true,
-				path: HEART_URL,
-				// @ts-expect-error
-				container: lottieContainerRef.current,
-			});
-		});
-	}, []);
+	useAutoPlayingLottieAnimation({
+		ref: lottieContainerRef,
+		animationProperties: { loop: true, path: HEART_URL },
+	});
 
 	const onSlideChanged = ({
 		isLeftArrowEnabled,
