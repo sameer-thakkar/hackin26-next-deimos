@@ -63,6 +63,8 @@ export const getExternalGTMKey = (host: any) => {
 	switch (host) {
 		case 'book.tickets.co.uk':
 			return GTM_KEY_EXT.LTD;
+		case 'britishtheatre.headout.com':
+			return GTM_KEY_EXT.BRITISH_THEATRE;
 		default:
 			return null;
 	}

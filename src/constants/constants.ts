@@ -291,6 +291,7 @@ export const GTM_PREVIEW_PROD = 'env-1';
 
 export const GTM_KEY_EXT = {
 	LTD: 'GTM-KRXWM4G',
+	BRITISH_THEATRE: 'GTM-MVRNRPH4',
 };
 
 export const SMARTLOOK_KEY = '17ca818c8a439f21ae5591ffe88899bdd1b690e3';
