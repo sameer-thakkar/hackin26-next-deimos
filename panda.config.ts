@@ -19,5 +19,6 @@ export default defineConfig({
 	},
 	outdir: 'styled-system',
 	importMap: ['@headout/pixie'],
+	jsxFramework: 'react',
 	globalCss: globalStyles,
 });
