@@ -46,7 +46,7 @@ const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
-const HOP_ON_HOP_OFF_V2 = 'HoHo V2';
+const HOP_ON_HOP_OFF_V2 = 'HOHO Mweb Select Page v2';
 const CHECKOUT_SCREEN_REDESIGN_EXPERIMENT = 'Checkout Page Revamp';
 const COLLECTION_CARDS_REVAMP = 'Collection Cards Revamp';
 const REMOVE_BOOKING_FEES_EXPERIMENT = 'Remove Booking Fees';
@@ -120,7 +120,7 @@ export const EXPERIMENTS = {
 	[HOP_ON_HOP_OFF_V2]: new Experiment(
 		BROADWAY_SVG_EXPERIMENT,
 		[VARIANTS.SHOW_HOHO_V2, VARIANTS.HIDE_HOHO_V2],
-		[0, 100],
+		[10, 90],
 	),
 	[MB_FULLFILLED_BY_HEADOUT]: new Experiment(
 		MB_FULLFILLED_BY_HEADOUT,
