@@ -38,6 +38,7 @@ import {
 } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
+	getDecodedUrlSlugs,
 	isBlogSupportedLang,
 	onEnterKeyPress,
 } from 'Utils/gen';
@@ -480,7 +481,7 @@ const GlobalCategoryPageElements = ({
 		regionName = displayName;
 		cityDisplayName = displayName;
 		cityCode = currentCityCode;
-		cityUrlSlugs = city.urlSlugs;
+		cityUrlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =

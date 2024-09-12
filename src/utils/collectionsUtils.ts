@@ -10,6 +10,7 @@ import {
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import {
 	getBlogsByCollectionId,
@@ -432,7 +433,7 @@ export const isNoIndex = ({
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang }: any) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
-		urlSlugs,
+		urlSlugs: getDecodedUrlSlugs(urlSlugs),
 		lang,
 	})}`;
 
@@ -510,7 +511,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 	const cityUrlAsPath = cityDisplayName
 		? getCityUrlAsPath({
 				lang,
-				urlSlugs: cityUrlSlugs,
+				urlSlugs: getDecodedUrlSlugs(cityUrlSlugs),
 		  })
 		: '';
 	const categoryUrlHref = categoryId
@@ -619,7 +620,7 @@ export const getBreadcrumbsForCollectionPage = ({
 	localizedStrings: serverStrings,
 }: any) => {
 	const { displayName } = city;
-	const urlSlugs = city.urlSlugs;
+	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const {
 		displayName: collectionDisplayName,
 		cityCode,

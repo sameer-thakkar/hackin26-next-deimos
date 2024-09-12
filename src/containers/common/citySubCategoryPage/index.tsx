@@ -34,7 +34,7 @@ import {
 } from 'Utils/analytics';
 import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { truncateNumber } from 'Utils/gen';
+import { getDecodedUrlSlugs, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -111,7 +111,7 @@ const CitySubCategoryPage = ({
 
 	const doesUrlContainsSortingParams = hasUrlSortingParams(pageSortingParams);
 
-	const cityUrlSlugs = urlSlugs;
+	const cityUrlSlugs = getDecodedUrlSlugs(urlSlugs);
 	const categoryUrl = getCategoryUrl({
 		category: categoryDetails,
 		paramLang: lang,

@@ -15,8 +15,9 @@ import SelectorModal from 'Components/mobile/selectorModal';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
-import { filterPredicateFactory } from 'Utils/gen';
+import { filterPredicateFactory, getDecodedUrlSlugs } from 'Utils/gen';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getLocationObjectFromRouter,
@@ -25,6 +26,7 @@ import {
 
 import { changeLanguage } from 'Actions/language';
 
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -186,7 +188,12 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const params = location.query;
 	const pageData = getPageDataFromLocation(state, location);
+	const currentPage = getCurrentPage(state);
 	let urlSlugsLanguageMap = pageData && pageData?.urlSlugs;
+
+	if (currentPage === PAGE_TYPE.CITY) {
+		urlSlugsLanguageMap = getDecodedUrlSlugs(urlSlugsLanguageMap);
+	}
 
 	return {
 		urlSlugsLanguageMap,

@@ -22,6 +22,7 @@ import { MailIcon, MessageIcon, PhoneIcon } from 'Assets/svg/contact';
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -569,10 +570,9 @@ const FooterElements = (props: FooterElementsProps) => {
 												?.toUpperCase()
 												?.replace(/-/g, '_')
 										: 'EN';
-									const url =
-										citiesMap?.[item]?.urlSlugs?.[
-											currentLang
-										];
+									const url = getDecodedUrlSlugs(
+										citiesMap?.[item]?.urlSlugs,
+									)?.[currentLang];
 
 									const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
 										item

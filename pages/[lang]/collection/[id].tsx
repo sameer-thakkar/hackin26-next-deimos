@@ -20,7 +20,9 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import {
 	getBannerImage,
@@ -125,7 +127,13 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = (props: any) => {
-	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
+	const {
+		id,
+		query = {},
+		error,
+		statusCode,
+		prismicLongFormUID,
+	} = props;
 	const { collectionInfo, currentCity } = useSelector(state => {
 		return {
 			collectionInfo: getCollectionById(state, id),
@@ -174,7 +182,10 @@ const CollectionsPage = (props: any) => {
 				imageUrl: heroImageUrl || cardImageUrl,
 				cityDisplayName,
 				countryDisplayName: country?.displayName,
-				cityPagePath: cityUrlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
+				cityPagePath:
+					getDecodedUrlSlugs(cityUrlSlugs)?.[
+						lang ? lang.toUpperCase() : 'EN'
+					],
 			};
 			if (
 				recentlyViewedCollectionObj &&
