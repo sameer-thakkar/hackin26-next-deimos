@@ -4,7 +4,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { generateRandomArray } from 'Utils/gen';
 
 import { HEART_URL } from 'Constants/constants';
@@ -101,11 +100,20 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 				.map(reviewIndex => REVIEWS_DATA[reviewIndex]),
 		[],
 	);
-
-	useAutoPlayingLottieAnimation({
-		ref: lottieContainerRef,
-		animationProperties: { loop: true, path: HEART_URL },
-	});
+	useEffect(() => {
+		if (!lottieContainerRef.current) return;
+		import('lottie-web').then(lottieWebInstance => {
+			// @ts-expect-error
+			if (lottieContainerRef?.current?.children?.length) return;
+			lottieWebInstance.default.loadAnimation({
+				autoplay: true,
+				loop: true,
+				path: HEART_URL,
+				// @ts-expect-error
+				container: lottieContainerRef.current,
+			});
+		});
+	}, []);
 
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
