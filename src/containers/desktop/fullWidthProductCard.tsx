@@ -1,8 +1,9 @@
 // @ts-nocheck
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
+import { TLanguageCode } from '@headout/aqua';
 import { HorizontalProductCardDweb } from '@headout/espeon/components';
 
 import { trackEvent } from 'Utils/analytics';
@@ -15,11 +16,25 @@ import {
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const DATA_SECTION_MAP = {
+	details: 'More Details',
+	media: 'Card Image',
+	'pricing-cta': 'CTA',
+};
 
 interface Props {
 	productCardInfo: any;
-	cityInfo: object;
+	cityInfo: {
+		cityCode: string;
+		country: {
+			displayName: string;
+		};
+		displayName: string;
+		timeZone: string;
+	};
 	lang: string;
 	hsid: any;
 	currenciesMap: object;
@@ -30,6 +45,9 @@ interface Props {
 }
 
 const FullWidthProductCardComponent = (props: Props) => {
+	const [isTrackerInitialized, setIsTrackerInitialized] = useState(false);
+	const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
+
 	const {
 		productCardInfo,
 		lang,
@@ -40,17 +58,31 @@ const FullWidthProductCardComponent = (props: Props) => {
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
+	const {
+		cityCode: productCityCode,
+		displayName: cityDisplayName,
+		country,
+	} = cityInfo;
 
-	const trackCardContentClicked = () => {
+	const trackCardContentClicked = (section?: string) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
+			...(section && {
+				'Card Area Clicked': section,
+			}),
 		});
 	};
 
-	const trackMediaNavClicked = () => {
+	const trackMediaNavClicked = (index: number) => {
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.VIDEO.PRODUCT_CARD_IMAGE_VIEWED,
+			eventName: 'Product Card Image Carousel Clicked',
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
+			[ANALYTICS_PROPERTIES.CITY]: cityDisplayName,
+			[ANALYTICS_PROPERTIES.COUNTRY]: country.displayName,
+			[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
 		});
 	};
 
@@ -63,12 +95,22 @@ const FullWidthProductCardComponent = (props: Props) => {
 		});
 	};
 
-	const handleClick = (event: Event) => {
+	const handleClick: React.MouseEventHandler<HTMLDivElement> = event => {
 		event.stopPropagation();
 		event.preventDefault();
-		trackCardContentClicked();
 
-		const { cityCode: productCityCode } = cityInfo;
+		const sectionElement = event.target.closest('[data-section]');
+
+		if (sectionElement) {
+			const dataSectionValue =
+				sectionElement.getAttribute('data-section');
+			const section = DATA_SECTION_MAP[dataSectionValue];
+
+			trackCardContentClicked(section);
+		} else {
+			trackCardContentClicked();
+		}
+
 		const clickUrl =
 			productURL ||
 			getProductCardClickUrl({
@@ -81,9 +123,13 @@ const FullWidthProductCardComponent = (props: Props) => {
 		window.open(clickUrl, '_blank');
 	};
 
+	useEffect(() => {
+		if (!isTrackerInitialized) setIsTrackerInitialized(true);
+	}, []);
+
 	return (
 		<HorizontalProductCardDweb
-			lang={lang}
+			lang={lang as TLanguageCode}
 			tour={productCardInfo}
 			city={cityInfo}
 			currenciesMap={currenciesMap}
@@ -126,9 +172,13 @@ const FullWidthProductCardComponent = (props: Props) => {
 				},
 			}}
 			onCardClick={handleClick}
-			onCtaClick={handleClick}
 			onDescriptorsHover={trackDescriptorsHover}
-			onMediaNavClick={trackMediaNavClicked}
+			onSwiperChange={index => {
+				if (currentMediaIndex !== index) {
+					setCurrentMediaIndex(index);
+					trackMediaNavClicked(index);
+				}
+			}}
 		/>
 	);
 };

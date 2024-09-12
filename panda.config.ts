@@ -21,4 +21,13 @@ export default defineConfig({
 	importMap: ['@headout/pixie'],
 	jsxFramework: 'react',
 	globalCss: globalStyles,
+	staticCss: {
+		css: [
+			{
+				properties: {
+					WebkitLineClamp: ['1', '2', '3', '4', '5', '6'], // Add more values as needed
+				},
+			},
+		],
+	},
 });

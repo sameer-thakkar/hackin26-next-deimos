@@ -19,9 +19,11 @@ import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
+import useABTesting from 'Hooks/useABTesting';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
@@ -110,7 +112,6 @@ const NearByCitiesCarousel = dynamic(
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
 );
-const PageLoader = dynamic(() => import('Components/common/pageLoader'));
 const AboutPoiSection = dynamic(
 	() => import('Containers/common/aboutPoiSection'),
 );
@@ -361,7 +362,7 @@ const CollectionsPage = ({
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 	const [isRevampedCollectionCards, setIsRevampedCollectionCards] =
-		useState(false);
+		useState(null);
 
 	const {
 		id,
@@ -402,19 +403,21 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const hsid = useSelector(getSandboxID);
+	const revampedCardsVariant = useABTesting({
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_DWEB,
+	});
 
 	useEffect(() => {
-		const useRevampedCollectionCards =
-			hsid &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP,
-				hsid,
-			) === VARIANTS.SHOW_NEW_COLLECTION_CARDS;
+		if (revampedCardsVariant !== null) {
+			const timer = setTimeout(() => {
+				setIsRevampedCollectionCards(
+					revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
+				);
+			}, 150);
 
-		setIsRevampedCollectionCards(useRevampedCollectionCards);
-	}, [hsid, HSID_DEFAULT_VALUE]);
+			return () => clearTimeout(timer);
+		}
+	}, [revampedCardsVariant]);
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -505,42 +508,29 @@ const CollectionsPage = ({
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	if (hasValidHighlightedTGID) {
-		if (!isRevampedCollectionCards) {
-			if (!hasCarouselSections) {
-				filteredProductIdList = productIds.filter(
-					id => id !== highlightTGID,
-				);
+	if (hasValidHighlightedTGID && !isRevampedCollectionCards) {
+		if (!hasCarouselSections) {
+			filteredProductIdList = productIds.filter(
+				id => id !== highlightTGID,
+			);
 
-				if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
-					filteredProductIdList.unshift(pinnedCardsId[0]);
+			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
+				filteredProductIdList.unshift(pinnedCardsId[0]);
 
-				filteredProductIdList = filteredProductIdList.slice(0, 8);
-			} else {
-				carouselSections = carouselSections
-					.map(({ tourGroupIds, ...section }) => ({
-						...section,
-						tourGroupIds: tourGroupIds?.filter(
-							id => id !== highlightTGID,
-						),
-					}))
-					.filter(section => section.tourGroupIds?.length); //filters out empty arrays
-			}
-
-			pinnedCardsId = [highlightTGID];
-			pinnedCardSectionTitle = '';
+			filteredProductIdList = filteredProductIdList.slice(0, 8);
 		} else {
-			const idIndex = filteredProductIdList.indexOf(highlightTGID);
-
-			if (idIndex > -1) {
-				const highlightedTGID = filteredProductIdList.splice(
-					idIndex,
-					1,
-				)[0];
-
-				filteredProductIdList.unshift(highlightTGID);
-			}
+			carouselSections = carouselSections
+				.map(({ tourGroupIds, ...section }) => ({
+					...section,
+					tourGroupIds: tourGroupIds?.filter(
+						id => id !== highlightTGID,
+					),
+				}))
+				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
 		}
+
+		pinnedCardsId = [highlightTGID];
+		pinnedCardSectionTitle = '';
 	}
 
 	const hasPinnedCard = pinnedCardsId?.length;
@@ -555,9 +545,29 @@ const CollectionsPage = ({
 		);
 	}
 
-	if (isDistributionPartner && isFetching) {
+	if (hasPinnedCard && isRevampedCollectionCards) {
+		const pinnedCardId = pinnedCardsId[0];
+
+		if (!filteredProductIdList.includes(pinnedCardId)) {
+			filteredProductIdList.unshift(pinnedCardId);
+		}
+
+		const idIndex = filteredProductIdList.indexOf(highlightTGID);
+
+		if (idIndex > -1) {
+			const highlightedTGID = filteredProductIdList.splice(idIndex, 1)[0];
+
+			filteredProductIdList.unshift(highlightTGID);
+		}
+	}
+
+	if (
+		(isDistributionPartner && isFetching) ||
+		isRevampedCollectionCards === null
+	) {
 		return <PageLoader />;
 	}
+
 	return (
 		<>
 			<CollectionWrapper>
@@ -660,18 +670,12 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 
+				<Conditional if={isRevampedCollectionCards === null}>
+					<SpaceBlock height={58.375} />
+				</Conditional>
+
 				<Conditional if={isRevampedCollectionCards && !useOldDesign}>
 					<SectionContainer className={'product-cards'}>
-						<Conditional if={hasPinnedCard}>
-							<FullWidthProductCard
-								id={pinnedCardsId[0]}
-								userPickPinnedCard={
-									hasValidHighlightedTGID &&
-									pinnedCardsId[0] === highlightTGID
-								}
-							/>
-						</Conditional>
-
 						{filteredProductIdList.map(productId => (
 							<FullWidthProductCard
 								key={productId}

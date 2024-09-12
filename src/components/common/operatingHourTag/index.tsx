@@ -90,7 +90,7 @@ const OperatingHoursTable = ({
 				</StyledDrawerContainer>
 			</PopUpSlide>
 			<ModalWrapper onClick={handleClose}>
-				<Modal open={showOhTable}>
+				<Modal open={showOhTable} onRequestClose={handleClose}>
 					<div className='operating-hours-modal'>
 						<div className='modal-header'>
 							<div className='modal-heading-container'>
