@@ -27,7 +27,7 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { checkIfTicketCategory } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { getDecodedUrlSlugs, truncateNumber } from 'Utils/gen';
+import { truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -100,7 +100,7 @@ const CityCategoryPage = ({
 		urlSlugs,
 	} = useSelector(state => getCity(state, cityCode));
 
-	const cityUrlSlugs = getDecodedUrlSlugs(urlSlugs);
+	const cityUrlSlugs = urlSlugs;
 
 	let {
 		urlSlugs: categoryUrlSlugs,

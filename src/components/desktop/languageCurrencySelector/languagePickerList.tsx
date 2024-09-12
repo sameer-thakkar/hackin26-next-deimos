@@ -6,11 +6,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
-import {
-	checkIfSitemapPage,
-	checkIfStudentDiscountPage,
-	getDecodedUrlSlugs,
-} from 'Utils/gen';
+import { checkIfSitemapPage, checkIfStudentDiscountPage } from 'Utils/gen';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getApiString } from 'Utils/urlUtils';
 
@@ -146,7 +142,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 	// check only valid for the POC, once we get clarity it'll be used for all the pages.
 	if (currentPage === PAGE_TYPE.CITY) {
-		urlSlugsLanguageMap = getDecodedUrlSlugs(pageData?.urlSlugs);
+		urlSlugsLanguageMap = pageData?.urlSlugs;
 	}
 
 	return {

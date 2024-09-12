@@ -1,4 +1,3 @@
-import { getDecodedUrlSlugs } from 'Utils/gen';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getBannerImage } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -31,9 +30,9 @@ const getMetaDescription = ({ store, lang }: any) =>
 const getCanonicalUrl = ({ store, lang }: any) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
 	const apiLang = getApiString(lang);
-	return getDecodedUrlSlugs(
-		store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs,
-	)?.[apiLang];
+	return store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[
+		apiLang
+	];
 };
 
 const getMetaTags = ({ store }: any) => {

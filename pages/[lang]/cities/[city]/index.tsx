@@ -15,7 +15,7 @@ import {
 	getOGImageParams,
 	getTitle,
 } from 'Utils/citiesFeedPage';
-import { getDecodedUrlSlugs, getSanitizedCityName } from 'Utils/gen';
+import { getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -105,10 +105,7 @@ const CityPage = (props: any) => {
 					displayName,
 					cityDisplayName: displayName,
 					countryDisplayName,
-					cityPagePath:
-						getDecodedUrlSlugs(urlSlugs)?.[
-							lang ? lang.toUpperCase() : 'EN'
-						],
+					cityPagePath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 				},
 			});
 		}
@@ -145,9 +142,7 @@ CityPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
-	const correctLangUrl = getDecodedUrlSlugs(
-		citiesMap?.[cityCode]?.urlSlugs,
-	)?.[apiLang];
+	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const {
 		latitude: cityLatitude,
 		longitude: cityLongitude,

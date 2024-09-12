@@ -23,7 +23,6 @@ import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
-import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -143,10 +142,7 @@ class ProductPageElements extends ProductPageBase {
 				imageUploads && imageUploads?.[0] && imageUploads?.[0]?.url,
 			cityDisplayName,
 			countryDisplayName: country?.displayName,
-			cityPagePath:
-				getDecodedUrlSlugs(cityUrlSlugs)?.[
-					lang ? lang.toUpperCase() : 'EN'
-				],
+			cityPagePath: cityUrlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 		};
 
 		saveEntitiesToLocalStorage({

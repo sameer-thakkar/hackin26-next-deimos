@@ -13,13 +13,8 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import CollectionCard from 'Components/desktop/collectionCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
-import {
-	getCityUrlAsPath,
-	getCityUrlHref,
-	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
-} from 'Utils/cityUtils';
-import { createSanitisedIdentifer, getDecodedUrlSlugs } from 'Utils/gen';
+import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
+import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { strings } from 'Constants/strings';
@@ -85,8 +80,7 @@ const CityCollectionsPage = (props: Props) => {
 	const { helmetFunctions, collectionIds, cityDisplayName, query, city } =
 		props;
 	const { lang } = query;
-
-	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
+	const urlSlugs = city.urlSlugs;
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),

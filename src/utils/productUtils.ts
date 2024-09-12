@@ -59,7 +59,7 @@ import {
 	getHumanReadableTime,
 	isDateValid,
 } from './dateUtils';
-import { formatPrice, getDecodedUrlSlugs } from './gen';
+import { formatPrice } from './gen';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import {
 	getApiBaseUrl,
@@ -1134,7 +1134,7 @@ export const getBreadcrumbsForProductPage = ({
 		});
 	const apiLang = getApiString(lang);
 	const { displayName: cityDisplayName, cityCode } = city;
-	const cityUrlSlugs = getDecodedUrlSlugs(city?.urlSlugs);
+	const cityUrlSlugs = city?.urlSlugs;
 	const { primaryCategory, primarySubCategory, collectionsFromRoot } =
 		product;
 	const linkUrl = (collection: any) =>
