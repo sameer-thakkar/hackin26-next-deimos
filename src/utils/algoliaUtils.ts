@@ -1,5 +1,6 @@
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import type { SearchIndex } from 'algoliasearch/lite';
+
+import { sendException } from './coralogix/log';
 
 const getAlgoliaIndexSetting = (
 	searchableAttribute: string[],
@@ -53,7 +54,11 @@ export const getSearchResultsForIndex = async ({
 		const { hits } = await searchIndex.search(query, algoliaRequestOptions);
 		return hits;
 	} catch (error) {
-		sendLogToSentry(error);
+		sendException({
+			exception: error,
+			title: 'search for index failed',
+			methodName: 'getSearchResultsForIndex',
+		});
 		return [];
 	}
 };

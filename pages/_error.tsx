@@ -1,14 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { captureException } from '@sentry/nextjs';
-
-import { sendLog } from 'Server/logger';
+import { Metadata } from 'libphonenumber-js/mobile';
 
 import DesktopError from 'Containers/desktop/error';
 import DesktopNotFound from 'Containers/desktop/notFound';
 import MobileError from 'Containers/mobile/error';
 import MobileNotFound from 'Containers/mobile/notFound';
 
+import { sendCoralogixLog, sendException } from 'Utils/coralogix/log';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -18,6 +17,7 @@ import { changePage } from 'Actions/page';
 
 import {
 	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAGE_TYPE,
 	SENTRY_TAGS,
 	UNKNOWN_ERROR,
@@ -27,14 +27,21 @@ const ErrorPage = (props: any) => {
 	const { statusCode, err } = props;
 	const dispatch = useDispatch();
 
-	React.useEffect(() => {
+	useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));
-		if (statusCode !== 404)
-			captureException(err?.stack ? err : new Error(UNKNOWN_ERROR), {
-				tags: {
-					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+		if (statusCode !== 404) {
+			sendException({
+				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
+				hint: {
+					tags: {
+						exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+					},
 				},
+				title: 'ERROR_PAGE_VIEWED',
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'ErrorPage',
 			});
+		}
 	}, [err, statusCode]);
 
 	const desktopError =
@@ -63,23 +70,17 @@ ErrorPage.getInitialProps = async ({
 }: any) => {
 	if (req && res && isProductionEnvironment()) {
 		if (res.statusCode !== 404) {
-			captureException(err?.stack ? err : new Error(UNKNOWN_ERROR), {
-				tags: {
-					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+			sendException({
+				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
+				hint: {
+					tags: {
+						exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+					},
 				},
-			});
-		} else {
-			// err is null for 404 case.
-			sendLog({
-				err: new Error(
-					`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
-						Object.keys(query).length !== 0
-							? JSON.stringify(query)
-							: ''
-					}`,
-				),
+				title: `[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath}`,
+				severity: LOG_LEVELS.WARNING as any,
+				methodName: 'ErrorPage.getInitialProps',
 				category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
-				level: 'WARNING',
 			});
 		}
 	}

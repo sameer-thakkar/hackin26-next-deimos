@@ -127,13 +127,7 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = (props: any) => {
-	const {
-		id,
-		query = {},
-		error,
-		statusCode,
-		prismicLongFormUID,
-	} = props;
+	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
 	const { collectionInfo, currentCity } = useSelector(state => {
 		return {
 			collectionInfo: getCollectionById(state, id),
@@ -464,6 +458,8 @@ CollectionsPage.getInitialProps = async ({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
+				state: store.getState(),
+				currentUrl,
 			}),
 		);
 	}

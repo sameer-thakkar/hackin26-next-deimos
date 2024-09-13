@@ -1,10 +1,11 @@
-import { sendLog } from 'Server/logger';
+import { v4 as uuidv4 } from 'uuid';
 
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
 
-import { LOG_CATEGORIES } from 'Constants/constants';
+import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
+import { sendCoralogixLog } from './coralogix/log';
 import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {
@@ -13,6 +14,7 @@ const FETCH_PARAMS = {
 };
 
 const HSID_HEADER = 'X-H-SID';
+const TRACE_TOKEN_HEADER = 'x-client-trace-id';
 
 const TRAILING_SLASH_SOURCES = [
 	'api.headout.com',
@@ -38,6 +40,7 @@ const fetchWrapper = (
 	{ hsid, ...options }: Record<string, any> = {},
 ) => {
 	const sourceWithTrailingSlash = addTrailingSlash(source);
+	const traceToken = uuidv4();
 
 	const reqHeaders = {
 		...(typeof options?.headers === 'object' ? options.headers : {}),
@@ -46,7 +49,9 @@ const fetchWrapper = (
 		}),
 	};
 
-	if (Object.keys(reqHeaders).length) options.headers = reqHeaders;
+	if (Object.keys(reqHeaders).length) {
+		options.headers = { ...reqHeaders, [TRACE_TOKEN_HEADER]: traceToken };
+	}
 
 	return fetch(
 		// @ts-expect-error TS(2769): No overload matches this call.
@@ -54,27 +59,25 @@ const fetchWrapper = (
 		Object.assign({}, FETCH_PARAMS, options),
 	)
 		.then(async response => {
+			sendCoralogixLog({
+				title: `Error fetching data`,
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'fetchWrapper',
+				category: LOG_CATEGORIES.API_ERROR,
+				traceToken: traceToken,
+			});
 			return resolveResponse(response);
 		})
 		.catch(async errJSON => {
-			if (
-				errJSON.status >= 400 &&
-				typeof process !== 'undefined' &&
-				!process.browser &&
-				isProductionEnvironment()
-			) {
-				sendLog({
-					err: errJSON,
+			if (errJSON.status >= 400 && isProductionEnvironment()) {
+				sendCoralogixLog({
+					title: `Error fetching data`,
+					severity: LOG_LEVELS.ERROR as any,
+					methodName: 'fetchWrapper',
+					metaData: errJSON,
 					category: LOG_CATEGORIES.API_ERROR,
+					traceToken: traceToken,
 				});
-			} else if (errJSON.status >= 400 && isProductionEnvironment()) {
-				// logClientMessages(
-				// 	`[API REQUEST FAILED] [${
-				// 		errJSON.status
-				// 	}] - [client error] -${JSON.stringify(
-				// 		errJSON.message,
-				// 	)} - Request - ${source} - ${JSON.stringify(options)}`,
-				// );
 			}
 			return Promise.reject(errJSON);
 		});

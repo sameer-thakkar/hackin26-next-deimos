@@ -44,7 +44,6 @@ import {
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import fetchWrapper from 'Utils/fetchWrapper';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,

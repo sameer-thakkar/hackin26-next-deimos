@@ -46,6 +46,12 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
+	initializeCoralogixRum,
+	sendCoralogixLog,
+	sendException,
+	setCoralogixClientContext,
+} from 'Utils/coralogix/log';
+import {
 	isDevelopmentEnvironment,
 	isProductionEnvironment,
 	isServer as isServerfromEnvUtils,
@@ -124,6 +130,8 @@ import {
 	EVENTS,
 	GLOBAL_CITY_CODE,
 	HEADER,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 	LTD_COLLECTION_ID,
@@ -239,9 +247,9 @@ class AppElements extends App<Props> {
 	constructor(props: any) {
 		super(props);
 
-		const { host, location, lang } = props;
+		const { lang, host, asPath } = props;
+
 		if (!isServerfromEnvUtils()) {
-			const { asPath } = location;
 			window.addEventListener('error', err => {
 				trackEvent({
 					event: 'Javascript Error',
@@ -251,9 +259,19 @@ class AppElements extends App<Props> {
 					'File Name': err.filename,
 					'Error Stack': err.error?.stack + '',
 				});
+
+				sendException({
+					exception: 'JavaScript Error',
+					severity: LOG_LEVELS.ERROR as any,
+					methodName: 'App_constructor',
+					metaData: err,
+					category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+				});
+
 				return false;
 			});
 		}
+
 		strings.setContent({
 			default: props.localizedStrings,
 		});
@@ -331,6 +349,7 @@ class AppElements extends App<Props> {
 		const { store, lang, isCookieBannerShown, experiments } = this.props;
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
+		initializeCoralogixRum();
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
 		const state = store.getState();
@@ -348,6 +367,7 @@ class AppElements extends App<Props> {
 		const nakedDomain = getNakedDomain(hostname);
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
+			setCoralogixClientContext({ hsid: cookieHSID });
 			this.onHSIDReady({ hsid: cookieHSID });
 			// experiments getting resolved on server so tagging them here for sentry
 			(experiments || []).forEach((experiment: string) => {

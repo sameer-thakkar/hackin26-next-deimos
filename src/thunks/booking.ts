@@ -1,5 +1,4 @@
 import React from 'react';
-import { get } from 'lscache';
 import { destroyCookie, parseCookies } from 'nookies';
 
 import { notify } from 'Components/common/notify';
@@ -11,6 +10,7 @@ import {
 } from 'Utils/analytics';
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -40,10 +40,14 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
+	ERROR_MESSAGES,
 	IMPACT_AFFILIATE_CODE,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAYMENT_METHOD,
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
@@ -394,12 +398,13 @@ export const makeBooking =
 			.then(successCallback)
 			.catch(() => {
 				if (failureCallback) failureCallback();
-				// logClientMessages(BOOKING_API_FLOW_EVENTS.FAILURE, {
-				// 	tgid: id,
-				// 	hsid: getSandboxID(getState()),
-				// 	user: getUser(getState()),
-				// 	exception: JSON.stringify(e),
-				// });
+				sendCoralogixLog({
+					title: BOOKING_API_FLOW_EVENTS.FAILURE,
+					severity: LOG_LEVELS.ERROR as any,
+					id,
+					methodName: 'makeBooking',
+					category: LOG_CATEGORIES.API_ERROR,
+				});
 			});
 	};
 
@@ -456,13 +461,15 @@ export const validateBookingLivePriceBreakup =
 
 				return livePriceResponse;
 			})
-			.catch(() => {
-				// logClientMessages(ERROR_MESSAGES.LIVE_PRICE_CHECK_FAILED, {
-				// 	tgid: id,
-				// 	hsid: getSandboxID(getState()),
-				// 	user: getUser(getState()),
-				// 	exception: JSON.stringify(e),
-				// });
+			.catch((err: any) => {
+				sendCoralogixLog({
+					title: ERROR_MESSAGES.LIVE_PRICE_CHECK_FAILED,
+					severity: LOG_LEVELS.ERROR as any,
+					id,
+					metaData: err,
+					methodName: 'validateBookingLivePriceBreakup',
+					category: LOG_CATEGORIES.API_ERROR,
+				});
 				return {};
 			});
 	};

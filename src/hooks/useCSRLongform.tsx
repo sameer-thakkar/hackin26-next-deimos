@@ -11,6 +11,7 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	const { query } = useRouter();
 	const [lfcContent, setLfcContent] = useState<PrismicResponse>(serverLFC);
 	const { lang, bypassCache = '' } = query;
+
 	useEffect(() => {
 		if (serverLFC.id === currentLFCUID) return;
 
@@ -18,6 +19,7 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 			uid: currentLFCUID,
 			lang: lang as string,
 			bypassCache: bypassCache as string,
+			currentUrl: window?.location?.href,
 		}).then(setLfcContent);
 	}, []);
 

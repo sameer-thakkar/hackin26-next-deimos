@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import { setCookie } from 'nookies';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendException } from 'Utils/coralogix/log';
 import dayjs from 'Utils/dayjsUtil';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -13,7 +13,13 @@ import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchPricingForRange } from 'Thunks/pricing';
 
-import { COOKIE, COOKIE_DELIMITER, TIME } from 'Constants/constants';
+import {
+	COOKIE,
+	COOKIE_DELIMITER,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
+	TIME,
+} from 'Constants/constants';
 
 import { useCookies } from './useCookies';
 
@@ -86,12 +92,18 @@ export const useLiveInventorySupport = ({
 
 				return shouldFetchInventoryFromDb;
 			} catch (e) {
-				sendLogToSentry('live-inventory api exception', {
-					extra: {
-						url,
-						request,
-						error: e,
+				sendException({
+					exception: 'live-inventory api exception',
+					hint: {
+						extra: {
+							url,
+							request,
+							error: e,
+						},
 					},
+					title: 'LIVE_INVENTORY_API_EXCEPTION',
+					categoty: LOG_CATEGORIES.API_ERROR,
+					methodName: 'useLiveInventorySupport',
 				});
 			} finally {
 				updateLiveInventoryProgress(false);

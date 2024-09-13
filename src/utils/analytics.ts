@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
+import { Metadata } from 'libphonenumber-js/mobile';
 
 import SmartLook from 'Components/common/smartLook';
 
@@ -35,6 +35,8 @@ import {
 	HSID_COOKIE_NAME,
 	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
+
+import { sendException } from './coralogix/log';
 
 // This function is the single source of truth to send events to DataLayer
 
@@ -760,10 +762,14 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 
 		return result;
 	} catch (error) {
-		sendLogToSentry('Fingerprint Error', {
-			extra: {
-				error,
+		sendException({
+			exception: 'Fingerprint Error',
+			hint: {
+				extra: {
+					error,
+				},
 			},
+			methodName: 'getFingerprintVisitorId',
 		});
 		trackEvent({
 			eventName: 'Fingerprint Error Occurred',

@@ -2904,6 +2904,17 @@ export const DEFAULT_REVIEWER_NAME = 'headout guest';
 
 export const DEFAULT_TOP_REVIEWS_COUNT = 5;
 
+
+export const CoralogixLogSeverity: any = {
+	DEBUG: 1,
+	VERBOSE: 2,
+	INFO: 3,
+	WARNING: 4,
+	ERROR: 5,
+	CRITICAL: 6,
+};
+
+
 export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 	3436: [
 		'Sagrada Familia',
@@ -3042,6 +3053,7 @@ export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 		'Via Condotti',
 	],
 };
+
 export const TGID_SKIPPED_FOR_CTA_EXP = [
 	549, 598, 2998, 3586, 4588, 6269, 7563, 7600, 8004, 8007, 8586, 8869, 9796,
 	10429, 10617, 11353, 12173, 14126, 16722, 26957, 27401, 10988, 7148, 3075,

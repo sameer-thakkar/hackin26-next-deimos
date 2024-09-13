@@ -1,7 +1,6 @@
-import { sendLog } from 'Server/logger';
-
 import { notify } from 'Components/common/notify';
 
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -24,6 +23,8 @@ import {
 } from 'Actions/city';
 import { purgeCityUrlCache } from 'Actions/fetch';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 const shouldFetchCities = (state: any) => {
 	const currentCitiesCount = getCityCodes(state)?.length;
@@ -75,13 +76,13 @@ export const fetchNearByCities =
 
 		({ cityLatitude, cityLongitude, cityCode }) =>
 		(dispatch: any, getState: any) => {
-			const currentPage = getCurrentPage(getState());
 			if (!cityLatitude || !cityLongitude) {
-				if (typeof window === 'undefined')
-					sendLog({
-						level: 'ERROR',
-						message: `cityLatitude or/and cityLongitude not defined on ${currentPage}`,
-					});
+				sendCoralogixLog({
+					title: `cityLatitude or/and cityLongitude not defined`,
+					severity: LOG_LEVELS.WARNING as any,
+					methodName: 'fetchNearByCities',
+					category: LOG_CATEGORIES.API_ERROR,
+				});
 				return;
 			}
 

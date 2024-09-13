@@ -3,6 +3,7 @@ import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
+import { Severity } from 'coralogix-logger';
 /* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 
@@ -13,7 +14,7 @@ import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import Conditional from 'Components/common/conditional';
 import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
 
-import { isProductionEnvironment } from 'Utils/envUtils';
+import { sendException } from 'Utils/coralogix/log';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	getFBAppId,
@@ -37,18 +38,28 @@ import {
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console
 	console.log({ unhandledRejection });
-	sendLogToSentry(unhandledRejection);
+	sendException({
+		exception: unhandledRejection,
+		title: 'UNHANDLED_REJECTION_SERVER',
+		metaData: unhandledRejection,
+		methodName: '_document',
+	});
 });
 
 process.on('uncaughtException', uncaughtException => {
 	// eslint-disable-next-line no-console
 	console.log({ uncaughtException });
-	sendLogToSentry(uncaughtException);
+	sendException({
+		exception: uncaughtException,
+		title: 'UNCAUGHT_EXCEPTION_SERVER',
+		metaData: uncaughtException,
+		methodName: '_document',
+	});
 });
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx: any) {
-		const { store, req, res, query, pathname } = ctx;
+		const { store, req, query, pathname } = ctx;
 		const { lang } = query;
 		const sheet = new ServerStyleSheet();
 		const originalRenderPage = ctx.renderPage;

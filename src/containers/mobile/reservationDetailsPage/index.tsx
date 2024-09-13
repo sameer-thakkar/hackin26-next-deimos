@@ -27,7 +27,6 @@ import {
 } from 'Containers/mobile/reservationDetailsPage/styles';
 
 import Conditional from 'Components/common/conditional';
-import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
 import Timer from 'Components/common/timer';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 

@@ -1,9 +1,10 @@
 /**
  * Created by shivam on 9/13/17.
  */
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'sess... Remove this comment to see the full error message
 import sessionStore from 'sessionstorage';
+
+import { sendException } from './coralogix/log';
 
 /* Note:
  * Session storage gives at max 5mb, and is supported in mordern browsers only.
@@ -23,7 +24,9 @@ export const write = (key: any, value: any) => {
 		sessionStore.setItem(key, value);
 	} catch (e) {
 		clear();
-		sendLogToSentry(new Error('Session Store overflowed and cleared'));
+		sendException({
+			exception: 'Session Store overflowed and cleared',
+		});
 	}
 };
 

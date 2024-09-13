@@ -7,7 +7,7 @@ interface ILogData {
 	category?: string;
 }
 
-export const sendLog = async ({
+export const sendServerLog = async ({
 	level,
 	message,
 	err,

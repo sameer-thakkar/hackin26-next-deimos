@@ -1,8 +1,7 @@
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
-
 import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -20,6 +19,7 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	CUSTOM_HEADER,
 	GOOGLE_PAY,
+	LOG_CATEGORIES,
 	PAYMENT_METHOD,
 	PAYPAL_SDK,
 } from 'Constants/constants';
@@ -60,8 +60,14 @@ export const fetchPaymentGateway =
 		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
 
 		if (ids.length === 0) {
-			sendLogToSentry('payment gateway api - tgid not found', {
-				extra: { query, url, customHeaders },
+			sendException({
+				exception: 'payment gateway api - tgid not found',
+				hint: {
+					extra: { query, url, customHeaders },
+				},
+				title: 'payment gateway api - tgid not found',
+				categoty: LOG_CATEGORIES.API_ERROR,
+				methodName: 'fetchPaymentGateway',
 			});
 		}
 
@@ -109,12 +115,14 @@ export const fetchPaymentGateway =
 						PAYMENT_METHOD.GOOGLE_PAY;
 
 				if (googlePayPaymentMethodListingException) {
-					sendLogToSentry(
-						'supportedPaymentMethods exception - GOOGLE_PAY.SUPPORT_TYPE.ACTIVE',
-						{
+					sendException({
+						exception:
+							'supportedPaymentMethods exception - GOOGLE_PAY.SUPPORT_TYPE.ACTIVE',
+						hint: {
 							extra: { request: query, response: json, user },
 						},
-					);
+						methodName: 'fetchPaymentGateway',
+					});
 				}
 
 				dispatch(setPaymentGatewayDetails(json));

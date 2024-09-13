@@ -4,10 +4,15 @@ import NextRouter from 'next/router';
 
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { seatMapListenerType } from 'Constants/constants';
+import {
+	LOG_CATEGORIES,
+	LOG_LEVELS,
+	seatMapListenerType,
+} from 'Constants/constants';
 
 type Props = {
 	seatSVG?: string;
@@ -458,7 +463,13 @@ class TourTimeSelection extends React.Component<Props, State> {
 						break;
 				}
 			} catch (e) {
-				// logClientMessages(`parsing message from iframe failed: ${e}`);
+				sendCoralogixLog({
+					title: 'parsing message from iframe failed',
+					severity: LOG_LEVELS.WARNING as any,
+					metaData: e,
+					methodName: 'TourTimeSelection',
+					category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+				});
 			}
 		}
 	};

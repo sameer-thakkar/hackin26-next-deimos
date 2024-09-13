@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
@@ -302,6 +303,8 @@ CategoryPage.getInitialProps = async ({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
+				currentUrl,
+				state,
 			}),
 		);
 	}

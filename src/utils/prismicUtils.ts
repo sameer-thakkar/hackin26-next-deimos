@@ -1,14 +1,16 @@
-import { sendLog } from 'Server/logger';
-
 import { isDevelopmentEnvironment } from 'Utils/envUtils';
 
 import {
 	LOCALHOST,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PRISMIC_CUSTOM_TYPES,
 	PRISMIC_LOCALE_MAP,
 } from 'Constants/constants';
 
 import { PrismicClient } from '../../config/prismic-config';
+
+import { sendCoralogixLog } from './coralogix/log';
 
 class Stack extends Array {
 	peek() {
@@ -278,6 +280,8 @@ export const getPrismicSlicesFromApi = async ({
 	uid: string;
 	lang: string;
 	bypassCache?: string;
+	currentUrl?: string;
+	state?: any;
 }): Promise<SlicesData> => {
 	try {
 		const domain = isDevelopmentEnvironment()
@@ -291,9 +295,12 @@ export const getPrismicSlicesFromApi = async ({
 
 		return slices;
 	} catch (error) {
-		sendLog({
-			err: error,
-			message: 'Error fetching Prismic Slices',
+		sendCoralogixLog({
+			title: `Error fetching Prismic Slices`,
+			severity: LOG_LEVELS.ERROR as any,
+			methodName: 'ErrorPage.getInitialProps',
+			metaData: error,
+			category: LOG_CATEGORIES.API_ERROR,
 		});
 		return {};
 	}

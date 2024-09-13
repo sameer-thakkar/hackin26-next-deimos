@@ -1,5 +1,4 @@
 import type { RootStateOrAny } from 'react-redux';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import { customUserFieldType } from 'Models/customField';
 import cookies from 'nookies';
 import type { Dispatch } from 'redux';
@@ -7,6 +6,7 @@ import type { Dispatch } from 'redux';
 import { notify } from 'Components/common/notify';
 
 import { validateLiveInventoryFromCache } from 'Utils/bookingFlowUtils';
+import { sendException } from 'Utils/coralogix/log';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -194,11 +194,15 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 			}),
 		);
 	} catch (e) {
-		sendLogToSentry('user-field-tour-group api exception', {
-			extra: {
-				id,
-				error: e,
+		sendException({
+			exception: 'user-field-tour-group api exception',
+			hint: {
+				extra: {
+					id,
+					error: e,
+				},
 			},
+			methodName: 'fetchAndSetCustomFieldsToPricingStore',
 		});
 	}
 };

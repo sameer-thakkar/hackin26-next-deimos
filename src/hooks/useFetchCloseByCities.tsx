@@ -1,13 +1,15 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
-import { sendLog } from 'Server/logger';
+import { useRouter } from 'next/router';
 
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { getCloseByCities } from 'Utils/stateUtils';
 
 import { receiveCloseByCities } from 'Actions/city';
+
+import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 type Props = {
 	language?: string;
@@ -34,6 +36,8 @@ const useFetchCloseByCities = ({
 		closeByCities: getCloseByCities(state) || [],
 	}));
 
+	const router = useRouter();
+
 	const fetchCloseByCities = useCallback(async () => {
 		try {
 			const { hits }: { hits: any } = await citySearchIndex.search('', {
@@ -44,7 +48,13 @@ const useFetchCloseByCities = ({
 			setHasFetchedResults(true);
 			dispatch(receiveCloseByCities(hits));
 		} catch (error) {
-			sendLog({ err: error });
+			sendCoralogixLog({
+				title: `Error fetching closeby cities`,
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'fetchCloseByCities',
+				metaData: error,
+				category: LOG_CATEGORIES.API_ERROR,
+			});
 		}
 	}, [citySearchIndex, dispatch]);
 
@@ -64,7 +74,13 @@ const useFetchCloseByCities = ({
 					setHasFetchedResults(true);
 				});
 		} catch (error) {
-			sendLog({ err: error });
+			sendCoralogixLog({
+				title: 'CLOSEBY_CITIES_FETCH_FAILED',
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'nativelyFetchCloseByCities',
+				metaData: error,
+				category: LOG_CATEGORIES.API_ERROR,
+			});
 		}
 	}, []);
 

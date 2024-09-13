@@ -1,7 +1,6 @@
-import { sendLog } from 'Server/logger';
-
 import { notify } from 'Components/common/notify';
 
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -22,6 +21,8 @@ import {
 	requestTranslatedProductContent,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 export const fetchProductCards =
 	({ productIds, lang = 'en', req }: any) =>
@@ -83,9 +84,12 @@ export const fetchProduct =
 		})}/api/v6/tour-groups/${id}?${queryString}`;
 
 		if (!id) {
-			sendLog({
-				level: 'ERROR',
-				message: `fetchProduct called without id - ${message}`,
+			sendCoralogixLog({
+				title: `fetchProduct called without id`,
+				severity: LOG_LEVELS.WARNING as any,
+				methodName: 'fetchProducts',
+				metaData: message,
+				category: LOG_CATEGORIES.API_ERROR,
 			});
 		}
 

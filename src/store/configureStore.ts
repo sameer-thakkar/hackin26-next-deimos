@@ -5,13 +5,17 @@ import { isServer } from 'Utils/envUtils';
 
 import rootReducer from 'Reducers/rootReducer';
 
+export let store: any = {};
+
 export const configureStore = (preloadedState: any) => {
 	if (isServer()) {
-		return createStore(
+		store = createStore(
 			rootReducer,
 			preloadedState,
 			applyMiddleware(thunkMiddleware),
 		);
+
+		return store;
 	}
 	/*
  Instead of window.devToolsExtension (which was planned to be deprecated in
@@ -26,9 +30,11 @@ export const configureStore = (preloadedState: any) => {
 			? (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
 			: compose;
 
-	return createStore(
+	store = createStore(
 		rootReducer,
 		preloadedState,
 		composeEnhancers(applyMiddleware(thunkMiddleware)),
 	);
+
+	return store;
 };

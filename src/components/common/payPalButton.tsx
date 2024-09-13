@@ -152,7 +152,7 @@ const PayPalButton = ({
 				const requestData = getPostRequest();
 				const failItineraryEndpoint = `${hostName}/api/v1/itineraries/${secureId}/fail-itinerary`;
 
-				await fetch(failItineraryEndpoint, requestData);
+				await fetch(failItineraryEndpoint, { ...requestData });
 			} finally {
 				dispatch(
 					setBookingId({

@@ -223,6 +223,8 @@ CityPage.getInitialProps = async ({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
+				currentUrl,
+				state: store.getState(),
 			}),
 		);
 	}

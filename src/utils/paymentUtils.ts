@@ -1,5 +1,4 @@
 import AdyenCheckout from '@adyen/adyen-web';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
@@ -15,6 +14,7 @@ import {
 	ADYEN,
 	APPLE_PAY,
 	GOOGLE_PAY,
+	LOG_CATEGORIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PAYMENT_METHOD_ICONS,
@@ -24,6 +24,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { sendException } from './coralogix/log';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
@@ -304,10 +305,16 @@ export const getGooglePaySupportType = async (cookies: any) => {
 		}
 		return NOT_SUPPORTED;
 	} catch (error) {
-		sendLogToSentry(error, {
-			tags: {
-				exceptionLabel: SENTRY_TAGS.GOOGLE_PAY_API_FAILED,
+		sendException({
+			exception: error,
+			hint: {
+				tags: {
+					exceptionLabel: SENTRY_TAGS.GOOGLE_PAY_API_FAILED,
+				},
 			},
+			title: 'google pay api failed',
+			methodName: 'getGooglePaySupportType',
+			category: LOG_CATEGORIES.API_ERROR,
 		});
 		return false;
 	}

@@ -22,6 +22,14 @@ jest.mock('@headout/aqua/src/constants/labels/english', () => ({
 	default: () => {},
 }));
 
+jest.mock('@coralogix/browser', () => Promise.resolve({}));
+jest.mock('../src/utils/coralogix/log', () => ({
+	sendException: jest.fn(),
+	setCoralogixClientContext: jest.fn(),
+	sendCoralogixLog: jest.fn(),
+	initializeCoralogixRum: jest.fn(),
+}));
+
 const MockedObserver = class {
 	readonly root: Element | null;
 
