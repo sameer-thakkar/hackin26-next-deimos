@@ -114,25 +114,7 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 const rootMargin = '0px 0px -50% 0px';
 const WhyHeadoutSection = () => {
 	const lottieWebAnimations = useRef([] as AnimationItem[]);
-	const toggleAllAnimations = (stop = false) => {
-		lottieWebAnimations.current?.forEach(anim => {
-			if (stop) anim.stop();
-			else anim.play();
-		});
-	};
-	const lottieContainerRef = useScrollIntoView(
-		([entry]) => {
-			if (entry.isIntersecting) {
-				toggleAllAnimations();
-			} else {
-				toggleAllAnimations(true);
-			}
-		},
-		{
-			threshold: 1,
-			rootMargin,
-		},
-	);
+	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
@@ -149,10 +131,13 @@ const WhyHeadoutSection = () => {
 			}
 		});
 	}, []);
+
 	const playAnimation = (index: any) => () =>
 		(lottieWebAnimations.current[index] as any)?.play();
+
 	const stopAnimation = (index: any) => () =>
 		(lottieWebAnimations.current[index] as any)?.stop();
+
 	const globalPerks: { title: string; text: string }[] = [
 		{
 			title: strings.LESS_IS_MORE_TITLE,

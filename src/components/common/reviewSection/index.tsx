@@ -12,6 +12,7 @@ import {
 	ModalStoryContainer,
 } from 'Components/common/travelerMediaTiles/style';
 
+import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import useOnScreen from 'Hooks/useOnScreen';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
@@ -123,18 +124,13 @@ const ReviewSection = ({
 		}
 	}, [dataRecorded, isOnScreen]);
 
-	useEffect(() => {
-		if (!lottieContainerRef.current) return;
-		import('lottie-web').then(lottieWebInstance => {
-			if (lottieContainerRef.current?.children.length) return;
-			lottieWebInstance.default.loadAnimation({
-				autoplay: true,
-				loop: true,
-				path: HEART_URL,
-				container: lottieContainerRef.current!,
-			});
-		});
-	}, []);
+	useAutoPlayingLottieAnimation({
+		ref: lottieContainerRef,
+		animationProperties: {
+			loop: true,
+			path: HEART_URL,
+		},
+	});
 
 	if (!reviewData || reviewData.total < 4) return null;
 
