@@ -657,6 +657,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		? getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
 				hsid,
+				true,
 		  ) === VARIANTS.TREATMENT
 		: false;
 
