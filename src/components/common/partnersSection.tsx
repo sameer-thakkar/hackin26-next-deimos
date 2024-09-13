@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import type Slider from 'react-slick';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -5,6 +7,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
+
+import useOnScreen from 'Hooks/useOnScreen';
 
 import { PARTNERS_IMAGES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -74,7 +78,7 @@ const sliderSettings = {
 	slidesToShow: 1,
 	slidesToScroll: TOTAL_PARTNERS,
 	variableWidth: true,
-	autoplay: true,
+	autoplay: false,
 	speed: TOTAL_PARTNERS * 3500,
 	autoplaySpeed: 100,
 	pauseOnHover: false,
@@ -84,9 +88,29 @@ const sliderSettings = {
 const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 	const imageWidth = !isMobile ? 160 : 100;
 	const imageHeight = !isMobile ? 100 : 60;
+	const containerRef = useRef(null);
+	const firstSliderRef = useRef<Slider>(null);
+	const secondSliderRef = useRef<Slider>(null);
+
+	const isOnScreen = useOnScreen({
+		ref: containerRef,
+		options: { threshold: 1 },
+	});
+
+	useEffect(() => {
+		if (!firstSliderRef?.current || !secondSliderRef?.current) return;
+
+		if (isOnScreen) {
+			firstSliderRef.current?.slickPlay();
+			secondSliderRef.current?.slickPlay();
+		} else {
+			firstSliderRef.current?.slickPause();
+			secondSliderRef.current?.slickPause();
+		}
+	}, [isOnScreen]);
 
 	return (
-		<SectionContainer>
+		<SectionContainer ref={containerRef}>
 			<StyledSectionHeaderContainer>
 				<FeedSectionHeader
 					title={strings.PARTNERS_SECTION_HEADING}
@@ -94,7 +118,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 					onScrollIntoView={onScrollIntoView}
 				/>
 			</StyledSectionHeaderContainer>
-			<SliderWrapper {...sliderSettings}>
+			<SliderWrapper {...sliderSettings} sliderRef={firstSliderRef}>
 				{PARTNERS_IMAGES.LIST.map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
@@ -112,6 +136,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 			</SliderWrapper>
 			<SpaceBlock space={2.4} />
 			<SliderWrapper
+				sliderRef={secondSliderRef}
 				{...{
 					...sliderSettings,
 					rtl: true,

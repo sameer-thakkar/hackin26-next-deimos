@@ -104,7 +104,6 @@ const ProductCardComponent = ({
 	productCardRef,
 	isProductCardActive = false,
 	isCardInCarousel = false,
-	isParentVisible = false,
 	parentIdentifier = 'UNIQUE_ID',
 	updateActiveProductCard,
 	updateProductCardQueue,
@@ -165,7 +164,7 @@ const ProductCardComponent = ({
 
 		let observer: IntersectionObserver;
 		let debouneTimeoutId: NodeJS.Timeout;
-		const shouldAttachObserver = isCardInCarousel ? isParentVisible : true;
+		const shouldAttachObserver = isCardInCarousel ? isOnScreen : true;
 
 		if (shouldAttachObserver) {
 			observer = new IntersectionObserver(
@@ -196,7 +195,7 @@ const ProductCardComponent = ({
 			observer?.disconnect();
 		};
 	}, [
-		isParentVisible,
+		isOnScreen,
 		isCardInCarousel,
 		isProductCardActive,
 		productCardRef,

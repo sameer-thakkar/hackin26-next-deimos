@@ -8,7 +8,6 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
-import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
@@ -45,12 +44,6 @@ const RecentlyViewedListWrapper = ({
 	lang = 'en',
 }: Props) => {
 	const productListRef = useRef(null);
-	const isListOnScreen = useOnScreen({
-		ref: productListRef,
-		options: {
-			threshold: 0.25,
-		},
-	});
 
 	useEffect(() => {
 		fetchProductIdListFromLocal(currentCityCode, lang);
@@ -123,7 +116,6 @@ const RecentlyViewedListWrapper = ({
 									id={id}
 									className={cardClassNames}
 									fullWidthCards={fullWidthCards}
-									isParentVisible={isListOnScreen}
 									isRecentlyViewed
 									isCardInCarousel
 									parentIdentifier={parentIdentifier}

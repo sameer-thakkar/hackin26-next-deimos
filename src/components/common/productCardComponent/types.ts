@@ -20,7 +20,6 @@ export type Props = {
 	productCardRef?: RefObject<HTMLDivElement>;
 	isProductCardActive?: boolean;
 	isCardInCarousel?: boolean;
-	isParentVisible?: boolean;
 	isOnProductCardGrid?: boolean;
 	parentIdentifier?: string;
 	updateActiveProductCard?: (activeCardIdentifier: string | null) => void;

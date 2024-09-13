@@ -8,7 +8,6 @@ import ProductCardComponent from 'Components/common/productCardComponent';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
-import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getURLSlugForEntity } from 'Utils/productUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
@@ -46,13 +45,6 @@ const RevampedProductCardGrid = ({
 	sectionDataPayload,
 }: Props) => {
 	const productListRef = useRef<HTMLDivElement>(null);
-	const isListOnScreen = useOnScreen({
-		ref: productListRef,
-		options: {
-			threshold: 0.25,
-		},
-	});
-
 	let productCardComps = [];
 
 	const trackViewExperienceCard = ({
@@ -103,7 +95,6 @@ const RevampedProductCardGrid = ({
 					fullWidthCards={fullWidthCards}
 					cardData={{ ...productData, productURL }}
 					isCardInCarousel
-					isParentVisible={isListOnScreen}
 					className={classNames({
 						'product-card-on-visible': true,
 						'full-width-mobile-card': fullWidthCards,
@@ -125,7 +116,6 @@ const RevampedProductCardGrid = ({
 					key={props.id}
 					fullWidthCards={fullWidthCards}
 					isCardInCarousel
-					isParentVisible={isListOnScreen}
 					cardIndex={index}
 					className={classNames({
 						'product-card-on-visible': true,

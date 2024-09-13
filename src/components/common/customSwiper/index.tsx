@@ -23,6 +23,9 @@ import {
 } from './styles';
 
 const IS_MOBILE = !PlatformUtils.isDesktop();
+const startEvent = IS_MOBILE ? 'touchstart' : 'mouseenter';
+const endEvent = IS_MOBILE ? 'touchend' : 'mouseleave';
+
 const getSlideIndex = (slideElement: Element): number => {
 	return +(slideElement.getAttribute(DATA_INDEX_ATTRIBUTE) || 0);
 };
@@ -387,8 +390,6 @@ export const Swiper = ({
 		const slidesWrapperEl = slidesWrapperRef?.current;
 
 		if (slidesWrapperEl) {
-			const startEvent = IS_MOBILE ? 'touchstart' : 'mouseenter';
-			const endEvent = IS_MOBILE ? 'touchend' : 'mouseleave';
 			slidesWrapperEl.parentElement?.addEventListener(
 				startEvent,
 				onMouseEnter,
@@ -402,6 +403,19 @@ export const Swiper = ({
 		}
 
 		return () => {
+			if (swiperRef) {
+				swiperRef.current = null;
+			}
+			if (slidesWrapperEl) {
+				slidesWrapperEl.parentElement?.removeEventListener(
+					startEvent,
+					onMouseEnter,
+				);
+				slidesWrapperEl.parentElement?.removeEventListener(
+					endEvent,
+					onMouseLeave,
+				);
+			}
 			observer.current?.disconnect();
 			stopAutoPlay();
 		};

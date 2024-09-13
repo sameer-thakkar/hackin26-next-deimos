@@ -4,6 +4,7 @@ import Image from 'Components/common/image';
 
 import { PlaySvg } from 'Assets/commonSvgs';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -69,6 +70,10 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
 	const [videoLoaded, setVideoLoaded] = useState(false);
+	const isOnScreen = useOnScreen({
+		ref: videoRef,
+		options: { threshold: 0.5 },
+	});
 
 	useEffect(() => {
 		appMountTime = new Date().getTime();
@@ -143,6 +148,16 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 		videoRef.current.pause();
 		setIsPaused(true);
 	}, [currentlyPlaying, videoLoaded]);
+
+	useEffect(() => {
+		if (!videoRef.current) return;
+
+		if (isOnScreen) {
+			videoRef.current.play();
+		} else {
+			videoRef.current.pause();
+		}
+	}, [isOnScreen]);
 
 	const handleVideoClick = (e: any) => {
 		if (preventVideoClickEventPropagation) {
