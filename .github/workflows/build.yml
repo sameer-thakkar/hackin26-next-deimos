@@ -130,7 +130,7 @@ jobs:
                   yarn run coralogix-rum-cli upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
                      -a "headout-next-deimos" \
                      -e "EU1" \
-                     -v ${{ steps.docker_meta.outputs.tags || 'v-default-1.0' }} \
+                     -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
                      -f "./.next/static/chunks"
             - name: Prepare Node Modules required during Runtime
               run: |
@@ -146,7 +146,7 @@ jobs:
                   tags: ${{ steps.docker_meta.outputs.tags }}
                   build-args: |
                       APP_ENV=${{ env.APP_ENV }}
-                      NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.tags }}
+                      NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.version }}
                       ALT_CANCEL_SLACK_BOT_TOKEN=${{ secrets.ALT_CANCEL_SLACK_BOT_TOKEN }}
                       ZENDESK_API_TOKEN=${{ secrets.ZENDESK_API_TOKEN }}
                   cache-from: type=local,src=/tmp/.buildx-cache
