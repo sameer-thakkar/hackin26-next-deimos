@@ -25,10 +25,6 @@ import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
-import {
-	GuidedTourPopup,
-	GuidedTourPopupLoader,
-} from 'Components/desktop/GuidedTourPopup';
 import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
@@ -115,7 +111,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	FLEXIBLE_START_TIME,
-	GUIDED_TOUR_UPGRADE_MAPPING,
 	HSID_DEFAULT_VALUE,
 	INVENTORY_STATUS,
 	NOTIFY_TOAST_TYPES,
@@ -319,7 +314,7 @@ const SelectScreen = ({
 		selectedVariantId,
 		fetchingBreakup,
 	} = booking;
-	const { couponCode, wasGuidedTourPopupOpen } = router.query;
+	const { couponCode } = router.query;
 	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
 	const [showDateChangedBanner, toggleDateChangedBanner] = useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
@@ -330,10 +325,6 @@ const SelectScreen = ({
 		useState(false);
 	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const [dateUpdated, setDateUpdated] = useState(false);
-	const [showGuidedTourPopup, setShowGuidedTourPopup] = useState(
-		wasGuidedTourPopupOpen,
-	);
-	const [guidedTourExpVariant] = useState<any>(VARIANTS.CONTROL);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
 	const isLtt = isLttShow(host);
@@ -350,37 +341,11 @@ const SelectScreen = ({
 	} = useLiveInventorySupport({
 		tourGroupId: Number(router.query.id),
 	});
-	const {
-		isGuidedTourDetailsFetching,
-		guidedTourInventoryData,
-		hsid,
-		breakup,
-	} = useSelector(state => {
-		const isGuidedTourDetailsFetching =
-			id &&
-			GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''] &&
-			(getIsProductFetching(
-				state,
-				GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''].guided_tour_id,
-			) ||
-				!isCalendarDataAvailable({
-					state,
-					id: GUIDED_TOUR_UPGRADE_MAPPING[id ?? ''].guided_tour_id,
-				}));
-		const guidedTourInventoryData =
-			!isGuidedTourDetailsFetching &&
-			id &&
-			getCalendarInventories(
-				state,
-				GUIDED_TOUR_UPGRADE_MAPPING[id]?.guided_tour_id,
-			);
-		return {
-			isGuidedTourDetailsFetching,
-			guidedTourInventoryData,
-			hsid: getSandboxID(state),
-			breakup: getBreakup(state),
-		};
-	});
+
+	const { hsid, breakup } = useSelector(state => ({
+		hsid: getSandboxID(state),
+		breakup: getBreakup(state),
+	}));
 
 	const currencyCode = product.listingPrice?.currencyCode;
 
@@ -430,50 +395,6 @@ const SelectScreen = ({
 		if (breakup) return;
 		toggleShowPaxSelect(false);
 	}, [selectedDate, selectedTime, selectedTourId, selectedVariantId]);
-
-	useEffect(() => {
-		if (!showGuidedTourPopup || isGuidedTourDetailsFetching || !id) return;
-		const sameDateAvailableForGuidedTour =
-			guidedTourInventoryData?.sortedInventoryDates?.includes(
-				selectedDate,
-			);
-		const guideTourFirstAvailableDate =
-			guidedTourInventoryData.sortedInventoryDates?.[0];
-		const guidedTourDate = sameDateAvailableForGuidedTour
-			? selectedDate
-			: guideTourFirstAvailableDate;
-		trackDateSelected({
-			eventName: 'Select Page Popup Date Selected',
-			tgid: id,
-			date: guidedTourDate,
-			isDefaultDate: true,
-		});
-		if (!wasGuidedTourPopupOpen)
-			dispatch(
-				setBookingDate({
-					id: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
-					date: guidedTourDate,
-				}),
-			);
-		const dateRange = getDateWeekRange(guidedTourDate);
-		dispatch(
-			fetchPricingForRange({
-				productId: GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
-				lang: languageCode,
-				selectedDate,
-				...dateRange,
-			}),
-		);
-		if (!sameDateAvailableForGuidedTour)
-			notify.show(
-				strings.formatString(
-					strings.GUIDED_TOUR_POPUP.ERROR.DATE_CHANGED_AUTOMATICALLY,
-					dayjs(guideTourFirstAvailableDate).format('MMM D, YYYY'),
-				),
-				NOTIFY_TOAST_TYPES.WARN,
-				3000,
-			);
-	}, [showGuidedTourPopup, isGuidedTourDetailsFetching]);
 
 	const setDefaultTour = () => {
 		const { availabilities, tourMap } = pricing;
@@ -970,56 +891,14 @@ const SelectScreen = ({
 		toggleDateChangedBanner(false);
 	};
 
-	const onSkipGuidedTourPopup = () => {
-		setCookie(null, 'wasGuidedTourPopupSkipped', 'true', {
-			path: '/',
-			httpOnly: false,
-			maxAge: TIME.IN_HOURS,
-		});
-		removePageQuery('wasGuidedTourPopupOpen');
-		handleNextClick(true);
-	};
-
-	const handleGuidedTourPopupClose = () => {
-		if (!id) return;
-		setShowGuidedTourPopup(false);
-		dispatch(
-			resetBookingStore({
-				id: GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.guided_tour_id,
-			}),
-		);
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SELECT_PAGE_POPUP_CLOSED,
-			[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Upgrade Popup',
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Close Button',
-			'Experiment TGID': id,
-			'Experiment Variant ID': selectedVariantId,
-			'Guided Tour TGID': GUIDED_TOUR_UPGRADE_MAPPING[id].guided_tour_id,
-		});
-		onSkipGuidedTourPopup();
-	};
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 
-	const handleNextClick = (skippedGuidedTour?: boolean) => {
+	const handleNextClick = () => {
 		const tourId = hasSingleVariant ? firstTour?.id : selectedTourId;
 		const variantId = hasSingleVariant
 			? firstTour?.variantId
 			: selectedVariantId;
-		if (
-			!skippedGuidedTour &&
-			id &&
-			GUIDED_TOUR_UPGRADE_MAPPING[id] &&
-			(GUIDED_TOUR_UPGRADE_MAPPING[id].ticket_tid.includes(tourId) ||
-				GUIDED_TOUR_UPGRADE_MAPPING[id].ticket_variant_id.includes(
-					variantId,
-				))
-		) {
-			if (guidedTourExpVariant === VARIANTS.TREATMENT) {
-				setShowGuidedTourPopup(true);
-				return;
-			}
-		}
 
 		if (
 			showPaxOnSelectScreen &&
@@ -1045,48 +924,6 @@ const SelectScreen = ({
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
-			<Conditional
-				if={showGuidedTourPopup && isGuidedTourDetailsFetching}
-			>
-				<GuidedTourPopupLoader
-					onClose={handleGuidedTourPopupClose}
-					globalTrackingProperties={{
-						'Experiment TGID': id,
-						'Experiment Variant ID': selectedVariantId,
-						'Guided Tour TGID':
-							GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']
-								?.guided_tour_id,
-					}}
-				/>
-			</Conditional>
-			<Conditional
-				if={showGuidedTourPopup && !isGuidedTourDetailsFetching}
-			>
-				<GuidedTourPopup
-					id={GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.guided_tour_id}
-					imgUrl={GUIDED_TOUR_UPGRADE_MAPPING[id ?? '']?.image_url}
-					lang={languageCode}
-					onClose={handleGuidedTourPopupClose}
-					onSkip={onSkipGuidedTourPopup}
-					onCheckoutClick={onCheckoutClick}
-					ticketTgid={id}
-					ticketVariantId={selectedVariantId}
-					selectedTicketPrice={
-						getPriceOfSelectedTour({
-							pricing,
-							selectedDate,
-							selectedTime,
-							selectedTour: selectedTourId,
-						})?.price
-					}
-					params={params}
-					onVariantChange={setBookingVariant}
-					onTourClick={setBookingTour}
-					onSlotSelect={setSlot}
-					setClosestAvailableDate={changeBookingDate}
-					setBookingTime={setTime}
-				/>
-			</Conditional>
 			<SelectScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
 				showPromoBanner={showPromoBanner}

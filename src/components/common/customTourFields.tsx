@@ -87,7 +87,6 @@ const CustomTourFields = ({
 	tourId,
 	forceValidate,
 	isMobile = false,
-	isCheckoutScreenExperiment = false,
 	children,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
@@ -202,7 +201,7 @@ const CustomTourFields = ({
 
 			return (
 				<>
-					{isCheckoutScreenExperiment ? (
+					{isMobile ? (
 						<FloatingDropdown
 							title={displayNameLabel}
 							subtitle={description ?? ''}
@@ -272,7 +271,7 @@ const CustomTourFields = ({
 
 		return (
 			<>
-				{isCheckoutScreenExperiment ? (
+				{isMobile ? (
 					<FloatingTextField
 						title={displayNameLabel}
 						subtitle={subText}
@@ -334,7 +333,7 @@ const CustomTourFields = ({
 			return null;
 		}
 
-		if (isCheckoutScreenExperiment) {
+		if (isMobile) {
 			return (
 				<FormFieldsLayout
 					className={
@@ -385,7 +384,7 @@ const CustomTourFields = ({
 
 		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (
 			<>
-				{isCheckoutScreenExperiment ? (
+				{isMobile ? (
 					<Conditional
 						if={!!guestList[guestIndex + 1]}
 						key={guestList[guestIndex + 1]}
@@ -441,7 +440,7 @@ const CustomTourFields = ({
 		return null;
 	}
 
-	if (isCheckoutScreenExperiment) {
+	if (isMobile) {
 		return (
 			<>
 				{primaryGuestFields}

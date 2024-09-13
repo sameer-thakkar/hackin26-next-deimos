@@ -41,10 +41,9 @@ import {
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getBooking, getSandboxID } from 'Utils/stateUtils';
+import { getBooking } from 'Utils/stateUtils';
 
 import { setBookingBrowserInfo } from 'Actions/booking';
 
@@ -56,7 +55,6 @@ import {
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
@@ -101,7 +99,6 @@ const AdyenPaymentFields = ({
 	const encryptedCardNumberTrackedRef = useRef(false);
 	const encryptedSecurityCodeTrackedRef = useRef(false);
 	const encryptedExpiryDateTrackedRef = useRef(false);
-	const hsid = useSelector(getSandboxID);
 	const isActiveCardNumberField =
 		activeField === ADYEN.FIELD_TYPE.CARD_NUMBER;
 	const isActiveExpiryField = activeField === ADYEN.FIELD_TYPE.EXPIRY_DATE;
@@ -114,14 +111,6 @@ const AdyenPaymentFields = ({
 	const booking = useSelector((state: RootStateOrAny) =>
 		getBooking(state, id),
 	);
-
-	const isCheckoutExperiment =
-		isMobile &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 	const { cardHolderName } = paymentCard;
 
@@ -336,15 +325,13 @@ const AdyenPaymentFields = ({
 					: 'test',
 			clientKey,
 			translations: {
-				[locale as any]: isCheckoutExperiment
+				[locale as any]: isMobile
 					? ADYEN.EMPTY_PLACEHOLDERS
 					: ADYEN.PLACEHOLDER_LABELS,
 			},
 		};
 		const customCardConfiguration = {
-			styles: isCheckoutExperiment
-				? floatingLabelStyles
-				: customAdyenStyles,
+			styles: isMobile ? floatingLabelStyles : customAdyenStyles,
 			onChange: handleChange,
 			onFocus: onFieldFocus,
 			onBrand: onBrandIdentification,
@@ -393,7 +380,7 @@ const AdyenPaymentFields = ({
 		[adyenFieldErrors],
 	);
 
-	if (isCheckoutExperiment) {
+	if (isMobile) {
 		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;
 		const cvvLabel = strings.PMP_CARD_CVV.title;
 		const isColumnLayoutForExpiryAndCVV =

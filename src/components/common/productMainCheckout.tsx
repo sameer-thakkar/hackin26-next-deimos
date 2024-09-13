@@ -1,15 +1,7 @@
 import { Component } from 'react';
 // eslint-disable-next-line import/no-named-as-default
 import Router from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import CheckoutFootnote from 'Containers/common/checkoutFootnote';
-
-import Conditional from 'Components/common/conditional';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
 import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
@@ -20,11 +12,7 @@ import {
 	trackEvent,
 	trackPageView,
 } from 'Utils/analytics';
-import {
-	getAnalyticsFlowType,
-	getBookButtonText,
-	isComboVariant,
-} from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCustomerEmail,
 	getPriceProfile,
@@ -54,7 +42,6 @@ import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -68,7 +55,6 @@ import {
 	identifyCardProvider,
 	validateApplePayMerchant,
 } from 'Utils/paymentUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import { getTour } from 'Utils/pricingUtils';
 import {
 	getAddressAsString,
@@ -98,31 +84,6 @@ import {
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { QA_MARKERS } from 'Constants/qaMarkers';
-import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-import BreakupItemTooltip from './priceBreakupItemWithTooltip';
-
-const TotalPayableBlock = styled.div`
-	display: grid;
-	grid-template-columns: auto auto;
-	justify-content: space-between;
-
-	.payable-value,
-	.payable-title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	}
-`;
-
-const TotalPayableWrapper = styled.div`
-	padding-top: 2rem;
-	margin: 1.25rem 0;
-	border-top: 0.0625rem solid ${colors.GREY_DS.G6};
-`;
 
 type Props = {
 	lang?: string;
@@ -559,52 +520,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 		};
 	}
 
-	renderTotalPayableSection = () => {
-		const { priceAsString, billableCurrency, currency } =
-			this.getBreakupInfo() ?? {};
-		const isDesktop = PlatformUtils.isDesktop();
-		if (!billableCurrency || isDesktop) return null;
-
-		return (
-			<TotalPayableWrapper>
-				<TotalPayableBlock>
-					<div className='payable-title'>
-						{strings.CP_TOTAL_PAYABLE}
-					</div>
-					<div className='payable-value'>{priceAsString}</div>
-				</TotalPayableBlock>
-				<Conditional if={billableCurrency?.code !== currency?.code}>
-					<BreakupItemTooltip
-						qaMarker={
-							QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
-								.BILLABLE_CURRENCY_TOOLTIP
-						}
-						text={
-							billableCurrency
-								? strings.formatString(
-										strings.CP_BILLABLE.CURRENCY,
-										billableCurrency?.code,
-								  )
-								: null
-						}
-						tooltipHTML={
-							<LP className='block'>
-								{billableCurrency
-									? strings.formatString(
-											strings.CP_BILLABLE.DESCRIPTION,
-											<b>{currency?.code}</b>,
-											<b>{billableCurrency?.code}</b>,
-									  )
-									: null}
-							</LP>
-						}
-						tooltipType='billable currency'
-					/>
-				</Conditional>{' '}
-			</TotalPayableWrapper>
-		);
-	};
-
 	getBookButtonLockStatus = () => this.props.booking?.isBookButtonLocked;
 
 	debouncedTrackPaymentDetailsAdded = debounce(
@@ -705,30 +620,16 @@ export class ProductMainCheckout extends Component<Props, State> {
 		);
 	};
 
-	getPaymentSection = (isMobile = false) => {
+	getPaymentSection = () => {
 		const {
-			host,
-			productTags,
 			supportedPaymentMethods,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
-			hsid,
 		} = this.props;
-		const { forceValidate, paymentMethod, userSubscribed } = this.state;
-		const isCheckoutScreenExperiment =
-			isMobile &&
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-				hsid,
-				true,
-			) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
+		const { forceValidate, paymentMethod } = this.state;
 
 		return (
-			<div
-				className={
-					isCheckoutScreenExperiment ? '' : 'payment-section-wrapper'
-				}
-			>
+			<div>
 				<MultiPaymentMethodSelection
 					// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 					selectedPaymentMethod={paymentMethod}
@@ -754,19 +655,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 						this.debouncedTrackPaymentDetailsAdded
 					}
 					renderCardDetails={this.getPaymentCardSection}
-					isCheckoutScreenExperiment={isCheckoutScreenExperiment}
+					isMobile
 				/>
-				<Conditional if={!isCheckoutScreenExperiment}>
-					{this.renderTotalPayableSection()}
-					<CheckoutFootnote
-						onCheckboxToggle={this.onCheckboxToggle}
-						host={host}
-						checkboxState={!userSubscribed}
-						productTags={productTags}
-						bookButtonText={getBookButtonText()}
-						isDesktop={!isMobile}
-					/>
-				</Conditional>
 			</div>
 		);
 	};

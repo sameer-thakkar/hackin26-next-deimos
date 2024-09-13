@@ -186,7 +186,6 @@ class CustomFields extends React.Component<any, any> {
 		const {
 			bookings,
 			user: { name, email },
-			isCheckoutScreenExperiment,
 		} = this.props;
 
 		const mergedFields = mergeUserFields(bookings);
@@ -250,13 +249,11 @@ class CustomFields extends React.Component<any, any> {
 					triggeredBy: TRIGGERED_BY.AUTOMATIC,
 				});
 
-				if (!isCheckoutScreenExperiment) {
-					trackCheckoutFieldAdded({
-						fieldName: 'Confirm Email',
-						fieldValue: email,
-						triggeredBy: TRIGGERED_BY.AUTOMATIC,
-					});
-				}
+				trackCheckoutFieldAdded({
+					fieldName: 'Confirm Email',
+					fieldValue: email,
+					triggeredBy: TRIGGERED_BY.AUTOMATIC,
+				});
 			}
 		}
 	};

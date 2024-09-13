@@ -335,6 +335,7 @@ export const Selection = ({
 }) => {
 	const { query } = useRouter();
 	const hsid = useSelector(state => getSandboxID(state));
+
 	const {
 		booking,
 		pricing,

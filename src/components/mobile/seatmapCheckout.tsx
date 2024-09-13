@@ -1,10 +1,7 @@
-import { createRef, MutableRefObject, Ref } from 'react';
+import { createRef, Ref } from 'react';
 import { withRouter } from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
@@ -50,44 +47,16 @@ import {
 	PAYMENT_METHOD,
 	TGID_SKIPPED_FOR_CTA_EXP,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { notify } from '../common/notify';
 import { ProductMainCheckout } from '../common/productMainCheckout';
 
-import { BookingItineraryCard } from './bookingItineraryCard/bookingItineraryCard';
-import { TotalPayable } from './bookingItineraryCard/components/totalPayable';
 import { CheckoutFootnote } from './checkoutFootnote';
 import { BookingItineraryCard as NewBookingItineraryCard } from './compactBookingItineraryCard';
 import { PromoCode } from './promoCode';
-import WhyHeadoutStrip from './whyHeadoutStrip';
-
-const ButtonContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	bottom: 0;
-	background: #fff;
-	z-index: 999;
-	padding: 0.75rem 1.5rem;
-	box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
-	gap: 1rem;
-
-	.checkout-confirm-button {
-		width: 100%;
-		border-radius: 0.5rem;
-		height: initial;
-		padding: 0.6875rem 0 0.8125rem;
-
-		.btn-text-wrapper {
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
-		}
-	}
-`;
 
 class SeatmapCheckout extends ProductMainCheckout {
 	state: any = {
@@ -439,8 +408,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			hsid,
 			product,
 		} = this.props as any;
-		const { pricePayable, profileType, pricePayableAsString } =
-			this.getProcessedData();
+		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const { selectedTourId } = booking;
@@ -456,13 +424,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
-
-		const checkoutScreenRedesignExperiment =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-				hsid,
-				true,
-			) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 		if (showLoader) {
 			return <PageLoader />;
@@ -482,41 +443,23 @@ class SeatmapCheckout extends ProductMainCheckout {
 						ticketValidity={ticketValidity}
 						booking={booking}
 					/>
-					<RenderOneOf
-						positionalConditions={[
-							checkoutScreenRedesignExperiment,
-							!checkoutScreenRedesignExperiment,
-						]}
-					>
-						<NewBookingItineraryCard
-							id={product?.id}
-							isCombo={false}
-							showTimerStrip={false}
-							renderPaymentButton={() =>
-								this.renderPaymentButton({
-									isApplePaySelected,
-									isGooglePaySelected,
-									isPayPalSelected,
-									callToAction,
-									onClickCallback,
-									bookingStatus,
-									height: '2.75rem',
-								})
-							}
-							isKeyBoardOpen={isKeyBoardOpen}
-						/>
-						<BookingItineraryCard
-							id={product?.id}
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
-							isCombo={false}
-							showTimerStrip={false}
-							containerRef={
-								this
-									.bookingContainerRef as MutableRefObject<HTMLDivElement | null>
-							}
-						/>
-					</RenderOneOf>
+					<NewBookingItineraryCard
+						id={product?.id}
+						isCombo={false}
+						showTimerStrip={false}
+						renderPaymentButton={() =>
+							this.renderPaymentButton({
+								isApplePaySelected,
+								isGooglePaySelected,
+								isPayPalSelected,
+								callToAction,
+								onClickCallback,
+								bookingStatus,
+								height: '2.75rem',
+							})
+						}
+						isKeyBoardOpen={isKeyBoardOpen}
+					/>
 
 					<Conditional if={!isApplePaySelected}>
 						<PaymentFailureModal
@@ -532,58 +475,23 @@ class SeatmapCheckout extends ProductMainCheckout {
 					<BookingUserDetails
 						profileType={profileType}
 						forceValidate={forceValidate}
-						addBottomSpacing={!pricePayable}
-						isCheckoutScreenExperiment={
-							checkoutScreenRedesignExperiment
-						}
 					>
-						<Conditional if={checkoutScreenRedesignExperiment}>
-							<PromoCode
-								id={product?.id}
-								onPromoCodeApply={this.handlePromoCodeApply}
-								onPromoCodeInputChange={onPromoCodeInputChange}
-								isCombo={(this as any).isCombo}
-							/>
-						</Conditional>
+						<PromoCode
+							id={product?.id}
+							onPromoCodeApply={this.handlePromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+							isCombo={(this as any).isCombo}
+						/>
 					</BookingUserDetails>
 
 					<Conditional if={pricePayable}>
-						{this.getPaymentSection(true)}
+						{this.getPaymentSection()}
 					</Conditional>
-					<Conditional if={checkoutScreenRedesignExperiment}>
-						<CheckoutFootnote
-							onCheckboxToggle={this.onCheckboxToggle}
-							host={host}
-							checkboxState={!this.state.userSubscribed}
-							tourGroupId={product?.id}
-						/>
-					</Conditional>
-
-					<Conditional if={!checkoutScreenRedesignExperiment}>
-						<WhyHeadoutStrip
-							// @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message
-							placement='bookingFlow'
-							host={host}
-							marginTopOverride={!pricePayable ? '-3rem' : ''}
-						/>
-						<ButtonContainer
-							className={`checkout-confirm-container ${
-								isKeyBoardOpen ? '' : 'fixed'
-							}`}
-						>
-							<TotalPayable
-								priceAsString={pricePayableAsString}
-							/>
-							{this.renderPaymentButton({
-								isApplePaySelected,
-								isGooglePaySelected,
-								isPayPalSelected,
-								callToAction,
-								onClickCallback,
-								bookingStatus,
-							})}
-						</ButtonContainer>
-					</Conditional>
+					<CheckoutFootnote
+						onCheckboxToggle={this.onCheckboxToggle}
+						host={host}
+						checkboxState={!this.state.userSubscribed}
+					/>
 				</div>
 			</div>
 		);

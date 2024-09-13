@@ -59,31 +59,21 @@ describe('mobile >> customFields', () => {
 
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 
-		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('as on ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name (as on ID)')).toBeInTheDocument();
 		expect(container.querySelector('#full-name')).toHaveValue(
 			'Manas Kumar',
 		);
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(
-			screen.getByText(
-				'We may reach out for booking updates here over SMS/Whatsapp',
-			),
-		).toBeInTheDocument();
-		expect(
 			screen.getByLabelText('Select country dial code'),
 		).toBeInTheDocument();
 
 		expect(screen.getByText('Email address')).toBeInTheDocument();
 		expect(
-			screen.getByText(`We'll send your tickets here`),
+			screen.getByText(/Your tickets will be sent to/),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
-		expect(
-			screen.getByText(`Just to ensure we've got this right`),
-		).toBeInTheDocument();
 		expect(container.querySelector('#primary-email')).toHaveValue(
 			'manas.kumar@headout.com',
 		);
@@ -118,8 +108,7 @@ describe('mobile >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Enter guest details')).toBeInTheDocument();
-		expect(screen.getByText('Primary guest')).toBeInTheDocument();
+		expect(screen.getByText('Lead guest')).toBeInTheDocument();
 		expect(screen.getByText('Guest 2')).toBeInTheDocument();
 
 		const secondaryGuestFullNameField =
@@ -132,7 +121,6 @@ describe('mobile >> customFields', () => {
 			await userEvent.click(secondaryGuestFullNameField);
 			await userEvent.type(secondaryGuestFullNameField, 'Manas Kumar');
 			await userEvent.type(DOBField, '26 Feb');
-			await userEvent.click(screen.getByText('Enter guest details'));
 		});
 
 		expect(
@@ -170,25 +158,11 @@ describe('mobile >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('as on ID')).toBeInTheDocument();
+		expect(screen.getByText('Full name (as on ID)')).toBeInTheDocument();
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
-		expect(
-			screen.getByText(
-				'We may reach out for booking updates here over SMS/Whatsapp',
-			),
-		).toBeInTheDocument();
 
 		expect(screen.getByText('Email address')).toBeInTheDocument();
-		expect(
-			screen.getByText(`We'll send your tickets here`),
-		).toBeInTheDocument();
-
-		expect(screen.getByText('Confirm email address')).toBeInTheDocument();
-		expect(
-			screen.getByText(`Just to ensure we've got this right`),
-		).toBeInTheDocument();
 
 		const passportInputTag = container.querySelector(
 			'#passport-id-0',
@@ -200,13 +174,6 @@ describe('mobile >> customFields', () => {
 		expect(passportInputTag).toBeInTheDocument();
 		expect(passportInputTag).toHaveValue('');
 		expect(screen.getByText('Person Type')).toBeInTheDocument();
-		expect(
-			screen.getByText('Search or pick your option'),
-		).toBeInTheDocument();
-		expect(personTypeDropdown).toBeInTheDocument();
-		expect(
-			screen.queryByText('Adult (14-64 Years)'),
-		).not.toBeInTheDocument();
 	});
 
 	it('should handle the userInput and validations', async () => {
@@ -318,9 +285,6 @@ describe('mobile >> customFields', () => {
 			'Manas Kumar',
 		);
 		expect(container.querySelector('#primary-email')).toHaveValue(
-			'manas.kumar@headout.com',
-		);
-		expect(container.querySelector('#verify-3_0')).toHaveValue(
 			'manas.kumar@headout.com',
 		);
 	});

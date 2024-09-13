@@ -386,24 +386,15 @@ export const getExpandedBiLinkObject = (minifiedBiLink: any) => {
 };
 
 export const shouldShowBiLinkSuccessPopup = ({
-	hsid,
 	router,
 }: {
-	hsid: string;
 	router: BaseRouter;
 }) => {
-	const isCheckoutScreenExperiment =
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 	const isMobile = !PlatformUtils.isDesktop();
 	const { type: urgencyBannerType } = read('@UrgencyBanner') ?? {};
 
 	return !(
 		isMobile &&
-		isCheckoutScreenExperiment &&
 		urgencyBannerType === 'PROMO_AUTO' &&
 		checkRouteMatch('/checkout', router)
 	);

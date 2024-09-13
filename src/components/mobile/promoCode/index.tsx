@@ -7,17 +7,12 @@ import Input from '@headout/aer/src/atoms/Input';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
-import {
-	FormFieldsLayout,
-	HeadingRegular,
-} from 'Containers/mobile/customFields.style';
 
 import Conditional from 'Components/common/conditional';
 import { ScalingSpinner } from 'Components/common/scalingSpinner';
 
 import { Chevron } from 'Assets/commonSvgs';
 import { CloseIconWithBackground } from 'Assets/svg/checkout/CloseIcon';
-import { ErrorIcon } from 'Assets/svg/checkout/error';
 import { PromoDiscount } from 'Assets/svg/checkout/promoDiscount';
 
 import { trackEvent } from 'Utils/analytics';
@@ -271,9 +266,10 @@ export const PromoCode = ({
 				<ApplyPromoCodeTrigger
 					$hasPromoCodeTriggerOpened={hasPromocodeTriggerOpened}
 					onClick={togglePromoCodeTrigger}
-					data-qa-marker='promo-code-header'
 				>
-					{strings.MWEB_CHECKOUT_PAGE.ENTER_PROMO_CODE}
+					<div data-qa-marker='promo-code-header'>
+						{strings.MWEB_CHECKOUT_PAGE.ENTER_PROMO_CODE}
+					</div>
 					<Chevron
 						height='14px'
 						width='14px'

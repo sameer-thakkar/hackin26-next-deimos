@@ -1,8 +1,6 @@
-import { act, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { debug } from 'jest-preview';
+import { screen } from '@testing-library/react';
 import * as store from 'store';
-import { mockAPICall, renderWithEnv } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import { COOKIE } from 'Constants/constants';
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
@@ -13,10 +11,6 @@ let liveInventoryMockedCookie = '6732';
 
 jest.mock('store');
 jest.mock('Components/common/bookPageBanner', () => () => 'PAGE BANNER');
-jest.mock('Components/desktop/GuidedTourPopup/index.tsx', () => ({
-	GuidedTourPopup: () => 'Guided Tour Popup',
-	GuidedTourPopupLoader: () => 'Guided Tour Popup Loader',
-}));
 jest.mock('nookies', () => ({
 	get: () => ({
 		[COOKIE.LIVE_INVENTORY]: liveInventoryMockedCookie,

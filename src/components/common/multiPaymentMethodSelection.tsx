@@ -189,7 +189,7 @@ type Props = {
 	forceValidate?: boolean;
 	renderCardDetails?: (...args: any[]) => any;
 	trackPaymentDetailsAdded: (args: any) => void;
-	isCheckoutScreenExperiment?: boolean;
+	isMobile?: boolean;
 };
 
 const MultiPaymentMethodSelection = ({
@@ -201,7 +201,7 @@ const MultiPaymentMethodSelection = ({
 	forceValidate,
 	trackPaymentDetailsAdded,
 	renderCardDetails,
-	isCheckoutScreenExperiment,
+	isMobile,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
@@ -272,7 +272,7 @@ const MultiPaymentMethodSelection = ({
 					});
 				};
 
-				if (isCheckoutScreenExperiment) {
+				if (isMobile) {
 					const showError = forceValidate && !selectedFieldValue;
 					const onChange = (selectedOption: any) => {
 						onFieldValueChange(selectedOption.value);
@@ -384,7 +384,7 @@ const MultiPaymentMethodSelection = ({
 		}
 	};
 
-	if (isCheckoutScreenExperiment) {
+	if (isMobile) {
 		return (
 			<MobileMultiPaymentMethodSelection
 				availablePaymentMethods={availablePaymentMethods}

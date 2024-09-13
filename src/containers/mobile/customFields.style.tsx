@@ -15,23 +15,6 @@ export const CustomFieldsWrapper = styled.div`
 	padding-top: 0;
 `;
 
-export const SectionHeading = styled.h2<{ $addBottomMargin?: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 1rem'};
-`;
-
-export const HeadingBlock = styled.div`
-	display: grid;
-	grid-row-gap: 0.25rem;
-	margin-top: 0.25rem;
-`;
-
-export const GuestTitle = styled.div<{ $addBuffer?: boolean }>`
-	margin: ${({ $addBuffer }) => ($addBuffer ? '1.5rem 0' : 0)};
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	color: ${colors.GREY['44']};
-`;
-
 export const EmailContainer = styled.div`
 	display: flex;
 	flex-direction: column;

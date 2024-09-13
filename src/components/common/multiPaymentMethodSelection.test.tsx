@@ -8,7 +8,13 @@ import MultiPaymentMethodSelection from './multiPaymentMethodSelection';
 
 const renderCardDetails = () => <div>Card Input fields</div>;
 
-const Wrapper = ({ setFieldValue }: { setFieldValue: () => void }) => {
+const Wrapper = ({
+	setFieldValue,
+	isMobile = false,
+}: {
+	setFieldValue: () => void;
+	isMobile?: boolean;
+}) => {
 	const [selectedPaymentMethod, setSelectedPaymentMethod] =
 		useState('GOOGLEPAY_CHECKOUT');
 
@@ -23,6 +29,7 @@ const Wrapper = ({ setFieldValue }: { setFieldValue: () => void }) => {
 			trackPaymentDetailsAdded={jest.fn()}
 			renderCardDetails={renderCardDetails}
 			setFieldValue={setFieldValue}
+			isMobile={isMobile}
 		/>
 	);
 };
@@ -153,5 +160,36 @@ describe('MultiPaymentMethodSelection', () => {
 		expect(gpay.compareDocumentPosition(ideal)).toBe(2);
 		expect(gpay.compareDocumentPosition(creditCard)).toBe(2);
 		expect(gpay.compareDocumentPosition(paypal)).toBe(2);
+	});
+
+	it('should render the mobile layout', async () => {
+		const setFieldValue = jest.fn();
+
+		render(<Wrapper setFieldValue={setFieldValue} isMobile />);
+
+		expect(
+			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
+		).toBeInTheDocument();
+
+		expect(
+			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
+		).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText('unselected - CARD')).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - IDEAL_CHECKOUT'),
+		).toBeInTheDocument();
+
+		await userEvent.click(screen.getByText('PayPal'));
+
+		await userEvent.click(screen.getByText('Credit or Debit Card'));
+
+		expect(screen.getByLabelText('selected - CARD')).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(screen.getByText('Card Input fields')).toBeInTheDocument();
 	});
 });

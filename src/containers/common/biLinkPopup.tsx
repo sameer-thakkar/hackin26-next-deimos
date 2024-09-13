@@ -47,7 +47,6 @@ const BiLinkPopup = ({
 	showTimerPopUp: boolean;
 	setShowTimerPopUp: Dispatch<SetStateAction<boolean>>;
 }) => {
-	const hsid = useSelector(getSandboxID);
 	const router = useRouter();
 	const { query } = router;
 
@@ -101,7 +100,7 @@ const BiLinkPopup = ({
 			checkRouteMatch('/apps', router) ||
 			checkRouteMatch('/choose-alternative', router) ||
 			checkRouteMatch('/recommendations', router)
-		) && shouldShowBiLinkSuccessPopup({ hsid, router });
+		) && shouldShowBiLinkSuccessPopup({ router });
 
 	useEffect(() => {
 		onShouldRemoveUrgencyBanner(false);

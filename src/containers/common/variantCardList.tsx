@@ -80,7 +80,6 @@ const VariantCardList = ({
 	preventScroll,
 	showVariantCardForSingleVariant = false,
 	gap = '1.5rem',
-	isInGuidedTourPopup = false,
 	fetchInventory = true,
 	variantName,
 	languageSelected,
@@ -282,7 +281,6 @@ const VariantCardList = ({
 					hideVariantDetails={hideVariantDetails}
 					selectedVariantId={selectedVariantId}
 					preventScroll={preventScroll}
-					isInGuidedTourPopup={isInGuidedTourPopup}
 					variantName={variantName}
 					fetchInventory={fetchInventory}
 					toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}

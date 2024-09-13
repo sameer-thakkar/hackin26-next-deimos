@@ -85,7 +85,6 @@ type CheckoutFootnoteProps = {
 	host?: string;
 	checkboxState?: boolean;
 	onCheckboxToggle?: (...args: any[]) => any;
-	tourGroupId: string;
 };
 
 export const CheckoutFootnote = ({

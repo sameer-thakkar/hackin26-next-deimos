@@ -178,7 +178,6 @@ const VariantCard = ({
 	lang,
 	hideVariantDetails = false,
 	preventScroll = true,
-	isInGuidedTourPopup = false,
 	variantName,
 	fetchInventory = true,
 	toggleAutoScrollTimeEl,
@@ -247,9 +246,7 @@ const VariantCard = ({
 	useEffect(() => {
 		if (!isVisibilityTracked && isOnScreen) {
 			trackEvent({
-				eventName: isInGuidedTourPopup
-					? 'Select Page Popup Variant Card Visible'
-					: 'Tour Card Visible',
+				eventName: 'Tour Card Visible',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
@@ -295,9 +292,7 @@ const VariantCard = ({
 			};
 
 			trackEvent({
-				eventName: isInGuidedTourPopup
-					? 'Select Page Popup Variant Selected'
-					: 'Variant Card Clicked',
+				eventName: 'Variant Card Clicked',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
@@ -395,14 +390,6 @@ const VariantCard = ({
 						/>
 					</Conditional>
 				</TextBlock>
-				<Conditional if={!isInGuidedTourPopup}>
-					<div className='descriptors'>
-						<TourSchedule
-							tour={tour}
-							inventory={scheduleInventory}
-						/>
-					</div>
-				</Conditional>
 
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>
@@ -449,7 +436,6 @@ const VariantCard = ({
 							aria-label='Select'
 							aria-disabled={!isAvailable}
 							aria-pressed={isAvailable && isSelected}
-							width={isInGuidedTourPopup ? '13.75rem' : undefined}
 						/>
 					</ButtonWrapper>
 				</PriceCTAWrapper>

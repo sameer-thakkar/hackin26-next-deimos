@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -35,10 +34,8 @@ import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
-import { getProduct, getSandboxID } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -48,7 +45,6 @@ import {
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
@@ -79,20 +75,11 @@ const CheckoutPaymentFields = ({
 	const [cardNumberFieldError, setCardNumberFieldError] = useState('');
 	const [expiryFieldError, setExpiryFieldError] = useState('');
 	const [cvvFieldError, setCVVFieldError] = useState('');
-	const hsid = useSelector(getSandboxID);
 	const isActiveCardNumberField =
 		activeField === CheckoutFieldType.CARD_NUMBER;
 	const isActiveExpiryField = activeField === CheckoutFieldType.EXPIRY_DATE;
 	const isCVVFieldActive = activeField === CheckoutFieldType.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
-
-	const isCheckoutExperiment =
-		isMobile &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.CHECKOUT_SCREEN_REDESIGN_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_NEW_CHECKOUT_SCREEN;
 
 	const { cardHolderName } = paymentCard;
 
@@ -253,20 +240,14 @@ const CheckoutPaymentFields = ({
 				publicKey,
 				debug: false,
 				localization: {
-					cardNumberPlaceholder: isCheckoutExperiment
+					cardNumberPlaceholder: isMobile
 						? BLANK_PLACEHOLDER
 						: CARD_NUMBER_PLACEHOLDER,
-					expiryMonthPlaceholder: isCheckoutExperiment
-						? BLANK_PLACEHOLDER
-						: 'MM',
-					expiryYearPlaceholder: isCheckoutExperiment
-						? BLANK_PLACEHOLDER
-						: 'YY',
+					expiryMonthPlaceholder: isMobile ? BLANK_PLACEHOLDER : 'MM',
+					expiryYearPlaceholder: isMobile ? BLANK_PLACEHOLDER : 'YY',
 					cvvPlaceholder: BLANK_PLACEHOLDER,
 				},
-				style: isCheckoutExperiment
-					? floatingLabelStyles
-					: customCheckoutStyles,
+				style: isMobile ? floatingLabelStyles : customCheckoutStyles,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_ACTIVATED]: onFrameActivation,
 				// @ts-expect-error TS(2304): Cannot find name 'Frames'
@@ -306,7 +287,7 @@ const CheckoutPaymentFields = ({
 		}
 	}, [forceValidate, validateCardHolderName]);
 
-	if (isCheckoutExperiment) {
+	if (isMobile) {
 		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;
 		const cvvLabel = strings.PMP_CARD_CVV.title;
 		const isColumnLayoutForExpiryAndCVV =
