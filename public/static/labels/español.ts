@@ -1790,21 +1790,28 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: '¿Cómo acceder a la audioguía?',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: 'Te lo explicamos paso a paso',
+	FOLLOW_INSTRUCTIONS:
+		'Sigue estas instrucciones para acceder a las audioguías',
 	STEP: 'Paso',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'Descarga la app de Headout en tu móvil',
-	DOWNLOAD_HEADOUT: 'Descarga la aplicación Headout',
+	INSTALL_OUR_APP: 'Instala nuestra app',
+	INSTALL_OUR_APP_DESC:
+		'Descarga e instala la aplicación de Headout en tu smartphone.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: 'Toca el icono de la cuenta en la barra de navegación',
+	GO_TO_ACCOUNT_PAGE: 'Pulsa el icono de «Cuenta»',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Pulsa el icono de «Cuenta» situado en la barra de navegación de la app.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'Inicia sesión con la dirección de correo electrónico que utilizaste en tu reserva',
+	LOGIN_TO_ACCOUNT: 'Inicia sesión',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Utiliza la dirección de correo electrónico asociada a tu reserva para iniciar sesión.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: 'En la lista, pulsa sobre Mis reservas',
+	GO_TO_AUDIO_GUIDE: 'Selecciona «Audioguías»',
+	GO_TO_AUDIO_GUIDE_DESC: `Pulsa el icono de «Cuenta» y selecciona «Audioguías» en el menú.`,
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'Busca tu experiencia y pulsa en reproducir audioguía',
+	START_THE_GUIDE: 'Reproduce la audioguía',
+	START_THE_GUIDE_DESC:
+		'Encuentra la experiencia reservada y selecciona «reproducir audioguía».',
 	HAPPY_HEADOUTING: '¡Disfruta de tu experiencia con Headout!💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Gracias por elegirnos. ¡Esperamos que lo pases muy bien y verte pronto!',

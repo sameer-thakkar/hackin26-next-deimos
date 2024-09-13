@@ -1737,21 +1737,28 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Hoe krijg je toegang tot de audiogids?',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'We hebben het voor je op een rijtje gezet: stap voor stap',
+	FOLLOW_INSTRUCTIONS:
+		'Volg deze instructies om toegang te krijgen tot de audiogidsen',
 	STAP: 'Stap',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'Download de Headout app op je mobiel',
-	DOWNLOAD_HEADOUT: 'Download de Headout app',
+	INSTALL_OUR_APP: 'De app installeren',
+	INSTALL_OUR_APP_DESC:
+		'Download en installeer de Headout-app op je smartphone.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: 'Tik op het accountpictogram in de navigatiebalk',
+	GO_TO_ACCOUNT_PAGE: 'Toegang tot je account',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Klik op het accounticoontje in de navigatiebalk van de app.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'Meld je aan met het e-mailadres dat je hebt gebruikt voor je boeking',
+	LOGIN_TO_ACCOUNT: 'Inloggen op je account',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Gebruik het e-mailadres dat aan je boeking is gekoppeld om in te loggen.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: "Klik in de lijst op 'Mijn boekingen' ",
+	GO_TO_AUDIO_GUIDE: 'Toegang tot audiogidsen',
+	GO_TO_AUDIO_GUIDE_DESC: `Ga in het accountscherm en kies 'Audiogidsen' in het menu.`,
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Zoek je ervaring en tik op 'afspelen audiogids'`,
+	START_THE_GUIDE: 'Gids starten',
+	START_THE_GUIDE_DESC:
+		'Zoek je geboekte ervaring en druk op de knop `audiogids afspelen`',
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',

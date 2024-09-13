@@ -1753,23 +1753,27 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Wie ruft man den Audioguide ab?',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'Hier ist eine Schritt-für-Schritt Anleitung',
+	FOLLOW_INSTRUCTIONS: 'So rufen Sie den Audioguide ab',
 	STEP: 'Schritt',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'Die Headout App aufs Smartphone herunterladen',
-	DOWNLOAD_HEADOUT: 'Laden Sie die Headout-App herunter',
+	INSTALL_OUR_APP: 'Unsere App installieren',
+	INSTALL_OUR_APP_DESC:
+		'Laden Sie die Headout App auf Ihr Smartphone herunter.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON:
-		'In der Navigationsleiste auf das Account-Symbol tippen',
+	GO_TO_ACCOUNT_PAGE: 'Zur Kontoseite gehen',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Klicken Sie auf „Konto” unten rechts in der Menüleiste der App.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'Mit der E-Mail-Adresse anmelden, die für die Buchung verwendet wurde',
+	LOGIN_TO_ACCOUNT: 'Mit Ihrem Headout Konto anmelden',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Loggen Sie sich mit der E-Mail-Adresse ein, mit der Sie die Buchung aufgegeben haben.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: 'In der Liste „Meine Buchungen" auswählen',
+	GO_TO_AUDIO_GUIDE: 'Den Menüpunkt Audioguide öffnen',
+	GO_TO_AUDIO_GUIDE_DESC: `Auf der Kontoseite wählen Sie den Menüpunkt „Audioguides” aus.`,
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'Erlebnis finden und auf „Audioguide abspielen" tippen ',
+	START_THE_GUIDE: 'Den Audioguide beginnen',
+	START_THE_GUIDE_DESC:
+		'Gehen Sie zum gebuchten Erlebnis und klicken Sie auf „Audioguide abspielen”.',
 	HAPPY_HEADOUTING: 'Viel Freude bei Ihrem Headout Erlebnis💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Wir hoffen, Ihnen gefällt Ihr Erlebnis mit uns. Wir freuen uns,  Sie bald wiederzusehen!',

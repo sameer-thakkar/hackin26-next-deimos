@@ -1665,20 +1665,27 @@ export const AR = {
 		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'عرض الكل {0} في {1}',
 	},
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'كيفية الوصول إلى الدليل الصوتي؟',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: 'لقد أدرجناها لك - خطوة بخطوة',
+	FOLLOW_INSTRUCTIONS: 'اتبع هذه التعليمات للوصول إلى الأدلة الصوتية',
 	STEP: 'خطوة',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'قم بتنزيل تطبيق Headout على هاتفك المحمول',
+	INSTALL_OUR_APP: 'قم بتثبيت تطبيقنا',
+	INSTALL_OUR_APP_DESC: 'قم بتنزيل وتثبيت تطبيق Headout على هاتفك الذكي.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: 'اضغط على رمز الحساب في شريط البحث',
+	GO_TO_ACCOUNT_PAGE: 'انتقل إلى صفحة الحساب',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'اضغط على أيقونة الحساب الموجودة في شريط التنقل بالتطبيق.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'سجّل الدخول باستخدام عنوان البريد الإلكتروني الذي استخدمته لحجزك',
+	LOGIN_TO_ACCOUNT: 'قم بتسجيل الدخول إلى حسابك',
+	LOGIN_TO_ACCOUNT_DESC:
+		'استخدم عنوان البريد الإلكتروني المرتبط بحجزك لتسجيل الدخول.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: 'من القائمة، انقر على حجوزاتي',
+	GO_TO_AUDIO_GUIDE: 'انتقل إلى صفحة الأدلة الصوتية',
+	GO_TO_AUDIO_GUIDE_DESC:
+		'في شاشة الحساب، انتقل إلى القائمة وحدد "الأدلة الصوتية".',
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'اكتشف تجربتك واضغط على تشغيل الدليل الصوتي',
+	START_THE_GUIDE: 'ابدأ الدليل',
+	START_THE_GUIDE_DESC:
+		'ابحث عن تجربتك المحجوزة واضغط على زر "تشغيل الدليل الصوتي".',
 	HAPPY_HEADOUTING: 'سعيد Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'نأمل أن تستمتع بتجربتك معنا. متشوقون لرؤيتك مرة أخرى!',

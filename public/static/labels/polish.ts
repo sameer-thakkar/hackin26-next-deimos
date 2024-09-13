@@ -1605,22 +1605,29 @@ export const PL = {
 		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Zobacz wszystko: {0} w mieście {0}',
 	},
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Jak uzyskać dostęp do audioprzewodnika?',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'Mamy dla Ciebie instrukcje krok po kroku',
+	FOLLOW_INSTRUCTIONS:
+		'Postępuj zgodnie z tymi instrukcjami, aby uzyskać dostęp do przewodników audio',
 	STEP: 'Krok',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'Pobierz aplikację Headout na swój telefon komórkowy',
-	DOWNLOAD_HEADOUT: 'Pobierz aplikację Headout',
+	INSTALL_OUR_APP: 'Zainstaluj naszą aplikację',
+	INSTALL_OUR_APP_DESC:
+		'Pobierz i zainstaluj aplikację Headout na swoim smartfonie.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: 'Stuknij ikonę konta na pasku nawigacyjnym',
+	GO_TO_ACCOUNT_PAGE: 'Przejdź do strony konta',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Kliknij ikonę konta znajdującą się w pasku nawigacyjnym aplikacji.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'Zaloguj się z adresem e-mail użytym podczas rezerwacji',
+	LOGIN_TO_ACCOUNT: 'Zaloguj się na swoje konto',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Użyj adresu e-mail powiązanego z Twoją rezerwacją, aby się zalogować.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: 'Wybierz „Moje zamówienia” z listy',
+	GO_TO_AUDIO_GUIDE: 'Przejdź do strony przewodników audio',
+	GO_TO_AUDIO_GUIDE_DESC:
+		'Na ekranie konta przejdź do menu i wybierz "Przewodniki audio".',
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'Znajdź swoją wycieczkę i stuknij, aby odtwarzać audioprzewodnik',
+	START_THE_GUIDE: 'Rozpocznij przewodnik',
+	START_THE_GUIDE_DESC:
+		'Znajdź zarezerwowaną atrakcję i naciśnij przycisk "odtwórz przewodnik audio".',
 	HAPPY_HEADOUTING: 'Wesołego wycieczkowania z Headout💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Mamy nadzieję, że spodoba Ci się Twoja wycieczka z nami. Do następnego spotkania!',

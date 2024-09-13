@@ -4,6 +4,7 @@ import classNames from 'classnames';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 
@@ -14,32 +15,32 @@ import { APP_VENDOR_ICONS } from 'Constants/constants';
 
 import { DownloadAppIcons, StepContainer, StepContainerDetails } from './style';
 
-const StepCard = ({ step, description }: audioGuideStepType) => {
+const StepCard = ({
+	step,
+	webImage,
+	title,
+	description,
+}: audioGuideStepType) => {
 	const isDesktop = useMediaQuery('(min-width: 680px)');
 	const IMAGE_WIDTH = isDesktop ? 271 : 350;
-	const IMAGE_HEIGHT = isDesktop ? 241 : 281;
+	const IMAGE_HEIGHT = isDesktop ? 278 : 281;
 
 	return (
 		<StepContainer
 			className={classNames({
-				'reverse-step2': step.includes('2'),
 				'custom-right-padding': step.includes('1'),
 				'remove-bottom-padding': !step.includes('1'),
 			})}
 		>
 			<StepContainerDetails>
 				<LP className='step-count'>{step}</LP>
+				<LH2>{title}</LH2>
 				<LH3>{description}</LH3>
 			</StepContainerDetails>
 
 			<Conditional if={step.includes('1')}>
 				{isDesktop ? (
-					<Image
-						src='https://cdn-imgix-open.headout.com/audio-guide/step-1.png'
-						width={200}
-						height={200}
-						alt={step}
-					/>
+					<Image src={webImage} width={200} height={200} alt={step} />
 				) : (
 					<DownloadAppIcons>
 						<a
@@ -71,40 +72,9 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 				)}
 			</Conditional>
 
-			<Conditional if={step.includes('2')}>
+			<Conditional if={!step.includes('1')}>
 				<Image
-					src={
-						isDesktop
-							? 'https://cdn-imgix-open.headout.com/audio-guide/step-2.png'
-							: 'https://cdn-imgix-open.headout.com/audio-guide/m-step-2.png'
-					}
-					alt={step}
-					height={isDesktop ? 241 : 281}
-					width={isDesktop ? 271 : 330}
-				/>
-			</Conditional>
-
-			<Conditional if={step.includes('3')}>
-				<Image
-					src='https://cdn-imgix-open.headout.com/audio-guide/step-3.png'
-					alt={step}
-					height={IMAGE_HEIGHT}
-					width={IMAGE_WIDTH}
-				/>
-			</Conditional>
-
-			<Conditional if={step.includes('4')}>
-				<Image
-					src='https://cdn-imgix-open.headout.com/audio-guide/step-4.png'
-					alt={step}
-					height={IMAGE_HEIGHT}
-					width={IMAGE_WIDTH}
-				/>
-			</Conditional>
-
-			<Conditional if={step.includes('5')}>
-				<Image
-					src='https://cdn-imgix-open.headout.com/audio-guide/step-5.png'
+					src={webImage}
 					alt={step}
 					height={IMAGE_HEIGHT}
 					width={IMAGE_WIDTH}

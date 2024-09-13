@@ -1858,22 +1858,27 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'How to access the audio guide?',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'We’ve listed it down for you- step by step',
+	FOLLOW_INSTRUCTIONS: 'Follow these instructions to access the audio guides',
 	STEP: 'Step',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: 'Download the Headout app on your mobile',
-	DOWNLOAD_HEADOUT: 'Download the Headout app',
+	INSTALL_OUR_APP: 'Install our app',
+	INSTALL_OUR_APP_DESC:
+		'Download and install the Headout app on your smartphone.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: 'Tap on the account icon in the navigation bar',
+	GO_TO_ACCOUNT_PAGE: 'Go to the account page',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Click on the account icon located in the app’s navigation bar.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		'Sign in with the email address you used for your booking',
+	LOGIN_TO_ACCOUNT: 'Log in to your account',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Use the email address associated with your booking to log in.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: 'From the list tap on My bookings',
+	GO_TO_AUDIO_GUIDE: 'Go to audioguides page',
+	GO_TO_AUDIO_GUIDE_DESC: `On the account screen, navigate to and select ‘Audioguides’ from the menu.`,
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'Find your experience and tap on play audio guide',
+	START_THE_GUIDE: 'Start the guide',
+	START_THE_GUIDE_DESC:
+		'Locate your booked experience and press the ‘play audio guide’ button.',
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"We hope you enjoy your experience with us. Can't wait to see you again!",

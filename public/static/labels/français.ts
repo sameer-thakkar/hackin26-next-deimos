@@ -1777,21 +1777,24 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: "Comment accéder à l'audioguide ?",
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'Nous avons établi une liste pour vous, étape par étape',
+	FOLLOW_INSTRUCTIONS:
+		'Suivez les instructions suivantes pour accéder aux audioguides',
 	STEP: 'Étape',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: `Téléchargez l'application Headout sur votre téléphone portable.`,
-	DOWNLOAD_HEADOUT: `Téléchargez l'application Headout`,
+	INSTALL_OUR_APP: 'Installez notre application',
+	INSTALL_OUR_APP_DESC: `Téléchargez et installez l'application Headout sur votre téléphone portable.`,
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: `Tapez sur l'icône du compte dans la barre de navigation.`,
+	GO_TO_ACCOUNT_PAGE: 'Rendez-vous sur la page du compte',
+	GO_TO_ACCOUNT_PAGE_DESC: `Tapez sur l'icône du compte dans la barre de navigation.`,
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL: `Connectez-vous avec l'adresse e-mail que vous avez utilisée pour votre réservation.`,
+	LOGIN_TO_ACCOUNT: 'Connectez-vous à votre compte',
+	LOGIN_TO_ACCOUNT_DESC: `Connectez-vous avec l'adresse e-mail que vous avez utilisée pour votre réservation.`,
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING:
-		'Dans le menu, cliquez sur « Mes réservations ».',
+	GO_TO_AUDIO_GUIDE: 'Rendez-vous sur la page des audioguides',
+	GO_TO_AUDIO_GUIDE_DESC: `Sur l'écran du compte, cherchez et sélectionnez « Audioguides » dans le menu.`,
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Trouvez votre expérience et tapez sur « lancer l'audioguide ».`,
+	START_THE_GUIDE: `Démarrez l'audioguide`,
+	START_THE_GUIDE_DESC: `Trouvez votre expérience et tapez sur « lancer l'audioguide ».`,
 	HAPPY_HEADOUTING: 'Profitez bien de votre expérience Headout.💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Nous espérons que vous apprécierez votre expérience avec nous. Nous sommes impatients de vous revoir !',

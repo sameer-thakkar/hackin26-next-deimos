@@ -19,11 +19,11 @@ const AudioGuideContainer = styled.div`
 
 const AudioGuideStepContainer = styled.div`
 	margin: 0 auto;
-	max-width: 39.75rem;
-	margin-top: 3.75rem;
+	max-width: 48rem;
+	margin-top: 4.5rem;
 
 	.custom-right-padding {
-		padding-right: 6.5rem;
+		padding-right: 4rem;
 
 		img {
 			margin-left: 2.25rem;
@@ -55,31 +55,47 @@ const AudioGuideStepContainer = styled.div`
 export const AudioGuideWrapper = () => {
 	const AudioGuideSteps: Array<audioGuideStepType> = [
 		{
-			step: `${strings.STEP} 1:`,
-			description: strings.DOWNLOAD_HEADOUT_APP,
+			step: `${strings.STEP} 1`,
+			title: strings.INSTALL_OUR_APP,
+			webImage:
+				'https://cdn-imgix-open.headout.com/audio-guide/step-1.png',
+			description: strings.INSTALL_OUR_APP_DESC,
 		},
 		{
-			step: `${strings.STEP} 2:`,
-			description: strings.TAP_ON_ACCOUNT_ICON,
+			step: `${strings.STEP} 2`,
+			title: strings.GO_TO_ACCOUNT_PAGE,
+			webImage:
+				'https://cdn-imgix.headout.com/assets/images/audio-guide/step2.png',
+			mwebImage:
+				'https://cdn-imgix.headout.com/assets/images/audio-guide/step2-mweb.png',
+			description: strings.GO_TO_ACCOUNT_PAGE_DESC,
 		},
 		{
-			step: `${strings.STEP} 3:`,
-			description: strings.SING_IN_WITH_EMAIL,
+			step: `${strings.STEP} 3`,
+			title: strings.LOGIN_TO_ACCOUNT,
+			webImage:
+				'https://cdn-imgix.headout.com/assets/images/audio-guide/step3.png',
+			description: strings.LOGIN_TO_ACCOUNT_DESC,
 		},
 		{
-			step: `${strings.STEP} 4:`,
-			description: strings.FROM_THE_LIST_TAP_MY_BOOKING,
+			step: `${strings.STEP} 4`,
+			title: strings.GO_TO_AUDIO_GUIDE,
+			webImage:
+				'https://cdn-imgix.headout.com/assets/images/audio-guide/step4.png',
+			description: strings.GO_TO_AUDIO_GUIDE_DESC,
 		},
 		{
-			step: `${strings.STEP} 5:`,
-			description: strings.FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE,
+			step: `${strings.STEP} 5`,
+			title: strings.START_THE_GUIDE,
+			webImage:
+				'https://cdn-imgix.headout.com/assets/images/audio-guide/step5.png',
+			description: strings.START_THE_GUIDE_DESC,
 		},
 	];
-
 	return (
 		<>
+			<VoxHeader />
 			<AudioGuideContainer>
-				<VoxHeader />
 				<AudioGuideStepContainer>
 					{AudioGuideSteps.map(
 						(stepElement: audioGuideStepType, idx: number) => (

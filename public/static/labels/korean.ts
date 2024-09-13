@@ -1259,20 +1259,26 @@ export const KO = {
 		VIEW_ALL_CATEGORY_SUB_IN_CITY: '{1} 지역의 {0} 전체 보기',
 	},
 	HOW_TO_ACCESS_AUDIO_GUIDE: '음성 가이드 이용 방법',
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'음성 가이드는 다음 단계에 따라 이용하실 수 있습니다.',
+	FOLLOW_INSTRUCTIONS: '오디오 가이드를 이용하려면 지침을 따르세요',
 	STEP: '단계',
 	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP: '모바일 기기에서 Headout 앱을 다운로드합니다.',
+	INSTALL_OUR_APP: '앱을 설치하세요',
+	INSTALL_OUR_APP_DESC: '스마트폰에 Headout 앱을 다운로드하고 설치하세요.',
 	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON: '내비게이션 바에서 계정 아이콘을 탭합니다.',
+	GO_TO_ACCOUNT_PAGE: '계정 페이지로 이동하세요',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'앱 내비게이션 바에 있는 계정 아이콘을 클릭하세요.',
 	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL: '예약 시 사용한 이메일 주소로 로그인합니다.',
+	LOGIN_TO_ACCOUNT: '계정에 로그인하세요',
+	LOGIN_TO_ACCOUNT_DESC: '예약에 사용된 이메일 주소로 로그인하세요.',
 	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING: '목록에서 내 예약을 탭합니다.',
+	GO_TO_AUDIO_GUIDE: '오디오 가이드 페이지로 이동하세요',
+	GO_TO_AUDIO_GUIDE_DESC:
+		'계정 화면에서 메뉴에서 "오디오 가이드"를 선택하세요.',
 	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		'여행지를 확인한 뒤 음성 가이드를 선택합니다.',
+	START_THE_GUIDE: '가이드를 시작하세요',
+	START_THE_GUIDE_DESC:
+		'예약한 경험을 찾아 "오디오 가이드 재생" 버튼을 누르세요.',
 	HAPPY_HEADOUTING: 'Headout과 함께 즐거운 여행 되세요💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'즐거운 여행이 되시기를 바랍니다. 다시 만날 날을 기다리겠습니다!',
