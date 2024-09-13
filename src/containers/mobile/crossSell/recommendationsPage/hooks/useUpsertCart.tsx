@@ -52,12 +52,12 @@ import { useCrossSellAnalytics } from './useCrossSellAnalytics';
  */
 const postCartSelectionsData = async (
 	requestObject: ICartUpsertRequestObject,
-	hostName: string,
 	hsid: string,
 ) => {
 	if (!requestObject || !hsid) return null;
 
-	const fetchUrl = `${hostName}${ENDPOINTS.UPSERT_CART}`;
+	const hostname = getApiBaseUrl();
+	const fetchUrl = `${hostname}${ENDPOINTS.UPSERT_CART}`;
 
 	const apiResponse = await fetchWrapper(fetchUrl, {
 		method: 'POST',
@@ -289,21 +289,14 @@ export const useUpsertCart = () => {
 	const { id: baseTgid, currencyCode } = getQueryObjectFromUrl(
 		router.asPath,
 	) as Record<string, string>;
-	const {
-		bookingStore,
-		pricingStore,
-		stateCurrencyCode,
-		language,
-		hostName,
-		hsid,
-	} = useSelector(state => ({
-		bookingStore: getBookingStore(state) as Record<string, Booking>,
-		pricingStore: getPricingStore(state) as Record<string, any>,
-		language: getCurrentLanguageCode(state).toUpperCase(),
-		stateCurrencyCode: getCurrentCurrency(state),
-		hostName: getApiCDNBaseUrl(state),
-		hsid: getSandboxID(state),
-	}));
+	const { bookingStore, pricingStore, stateCurrencyCode, language, hsid } =
+		useSelector(state => ({
+			bookingStore: getBookingStore(state) as Record<string, Booking>,
+			pricingStore: getPricingStore(state) as Record<string, any>,
+			language: getCurrentLanguageCode(state).toUpperCase(),
+			stateCurrencyCode: getCurrentCurrency(state),
+			hsid: getSandboxID(state),
+		}));
 
 	const dispatch = useDispatch();
 
@@ -343,20 +336,12 @@ export const useUpsertCart = () => {
 
 			const apiResponse = await postCartSelectionsData(
 				requestObject,
-				hostName ?? '',
 				hsid,
 			);
 			const data = await apiResponse.json();
 			return data;
 		},
-		[
-			bookingStore,
-			currentCurrencyCode,
-			hostName,
-			hsid,
-			language,
-			pricingStore,
-		],
+		[bookingStore, currentCurrencyCode, hsid, language, pricingStore],
 	);
 
 	const onCartUpdateSuccessful = useCallback(
