@@ -50,7 +50,7 @@ const fetchWrapper = (
 	};
 
 	if (Object.keys(reqHeaders).length) {
-		options.headers = { ...reqHeaders, [TRACE_TOKEN_HEADER]: traceToken };
+		options.headers = reqHeaders;
 	}
 
 	return fetch(
