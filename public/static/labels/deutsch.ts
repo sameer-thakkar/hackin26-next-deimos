@@ -813,11 +813,11 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Ihre Vorteile mit Headout',
 	GWHS_TITLE_DESKTOP:
-		'Über 25 Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
+		'Über 30 Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
 	GWHS_TITLE_MOBILE: 'Was macht Headout so vertrauenswürdig?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Über 25 Millionen',
+			title: 'Über 30 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -837,7 +837,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Über 25 Millionen',
+			title: 'Über 30 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -1391,7 +1391,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			DURATION: 'Dauer',
 			FLEXIBLE_DURATION: 'Flexibel',
 			INCLUSIONS: 'Inklusive',
-			MORE_DETAILS: 'Weitere infos',
+			MORE_DETAILS: 'Weitere Infos',
 			FREE_CANCELLATION: {
 				HEADING: 'Kostenlose Stornierung',
 				NO_CANCELLATION:

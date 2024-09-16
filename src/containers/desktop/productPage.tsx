@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { createRef, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -334,8 +334,6 @@ export const ProductName = styled.h1`
 
 class ProductPageElements extends ProductPageBase {
 	stickySectionNavigationObserver: IntersectionObserver | null = null;
-	lastScrollY = 0;
-	isScrollingDown = true;
 	state = {
 		isCalendarOpen: false,
 		showAppOnlyPopup: false,
@@ -385,12 +383,10 @@ class ProductPageElements extends ProductPageBase {
 			this.handleStickySectionNavigationTrigger,
 			{
 				root: null,
-				rootMargin: '0px',
-				threshold: 0.4,
+				rootMargin: '-81px 0px 0px 0px',
+				threshold: 0,
 			},
 		);
-
-		window.addEventListener('scroll', this.handleScroll);
 
 		this.sendAnalyticsEvents();
 	}
@@ -419,7 +415,6 @@ class ProductPageElements extends ProductPageBase {
 
 	componentWillUnmount() {
 		this.stickySectionNavigationObserver?.disconnect();
-		window.removeEventListener('scroll', this.handleScroll);
 	}
 
 	initialiseSectionNavigator = (prevIsSwitchedToOriginalLang: boolean) => {
@@ -434,9 +429,7 @@ class ProductPageElements extends ProductPageBase {
 			prevIsSwitchedToOriginalLang !== currentIsSwitchedToOriginalLang
 		) {
 			const navigatorSections = this.generateNavigationSections();
-			const element = document.getElementById(
-				navigatorSections?.[0].sectionId,
-			);
+			const element = document.querySelector('.media-container') as HTMLDivElement;
 
 			if (element) {
 				this.stickySectionNavigationObserver?.observe(element);
@@ -454,14 +447,14 @@ class ProductPageElements extends ProductPageBase {
 	handleStickySectionNavigationTrigger: IntersectionObserverCallback =
 		entries => {
 			entries.forEach(entry => {
-				if (entry.isIntersecting) {
+				if (!entry.isIntersecting) {
 					this.setState((prevState: any) => {
 						return {
 							...prevState,
 							showStickySectionNavigation: true,
 						};
 					});
-				} else if (!entry.isIntersecting && !this.isScrollingDown) {
+				} else {
 					this.setState((prevState: any) => {
 						return {
 							...prevState,
@@ -471,12 +464,6 @@ class ProductPageElements extends ProductPageBase {
 				}
 			});
 		};
-
-	handleScroll = () => {
-		this.isScrollingDown =
-			this.lastScrollY < window.scrollY || window.scrollY === 0;
-		this.lastScrollY = window.scrollY;
-	};
 
 	preCalculate = () => {
 		const { product } = this.props;
@@ -520,7 +507,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	variantSection = React.createRef<HTMLDivElement>();
+	variantSection = createRef<HTMLDivElement>();
 
 	scrollToVariantSection = () => {
 		const { product, inventoryData } = this.props;
@@ -764,8 +751,6 @@ class ProductPageElements extends ProductPageBase {
 			query,
 			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 			helmetFunctions,
-			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
-			cookies,
 			setBookingVariantId,
 			variantId,
 			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
@@ -796,7 +781,6 @@ class ProductPageElements extends ProductPageBase {
 			name,
 			allTags,
 			variants,
-			topReviews,
 			imageUploads = [],
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,

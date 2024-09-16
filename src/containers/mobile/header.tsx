@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -575,7 +576,7 @@ class HeaderElements extends React.Component<
 		return (
 			<StyledMobileHeader
 				currentPage={currentPage}
-				className={'mobile-header ' + className}
+				className={classNames('mobile-header', className)}
 				$transparentBg={transparentBar}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}

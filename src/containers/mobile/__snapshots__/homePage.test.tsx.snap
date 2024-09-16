@@ -21575,7 +21575,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       <h2
         class="title"
       >
-        We've served 25 million+ guests and we are here for you
+        We've served 30 million+ guests and we are here for you
       </h2>
       <div
         class="content"
@@ -21654,7 +21654,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <p
             class="block-title"
           >
-            25 million +
+            30 million+
           </p>
           <span
             class="block-description"
