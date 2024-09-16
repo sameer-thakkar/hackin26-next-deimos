@@ -8,7 +8,11 @@ import {
 } from 'Utils/collectionsUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCategoriesInfoById, getProductCard } from 'Utils/stateUtils';
+import {
+	getCategoriesInfoById,
+	getProductCard,
+	getProductCardV2,
+} from 'Utils/stateUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -106,7 +110,9 @@ export const getListPageScriptMeta = ({
 				itemList.itemListElement.push({
 					'@type': 'ListItem',
 					position: index + 1,
-					url: getProductCard(state, productId).urlSlugs[apiLang],
+					url: listSelectorId.includes('pf-')
+						? getProductCardV2(state, productId).urlSlug
+						: getProductCard(state, productId).urlSlugs[apiLang],
 				});
 			});
 		});
