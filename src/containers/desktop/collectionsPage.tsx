@@ -405,6 +405,7 @@ const CollectionsPage = ({
 
 	const revampedCardsVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_DWEB,
+		noTrack: useOldDesign,
 	});
 
 	useEffect(() => {
