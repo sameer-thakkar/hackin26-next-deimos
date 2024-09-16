@@ -1034,6 +1034,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_DETAILS: { view: 'Details weergeven', hide: 'Verberg gegevens' },
 	CMN_COPY_LINK: 'Kopieer deze link',
 	CMN_PARTNERS: 'Onze partners',
+	CMN_DOWNLOAD_HEADOUT: 'Download de Headout app',
 	CMN_CONTACT: {
 		help: 'Help',
 		text: 'Contact',

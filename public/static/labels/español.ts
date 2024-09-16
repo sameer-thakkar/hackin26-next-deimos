@@ -1080,6 +1080,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CMN_DETAILS: { view: 'Ver detalles', hide: 'Ocultar Detalles' },
 	CMN_COPY_LINK: 'Copia este enlace',
 	CMN_PARTNERS: 'Socios',
+	CMN_DOWNLOAD_HEADOUT: 'Descarga la aplicación Headout',
 	CMN_CONTACT: {
 		help: 'Ayuda',
 		text: 'Contacto',

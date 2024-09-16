@@ -1047,6 +1047,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_DETAILS: { view: 'View details', hide: 'Hide details' },
 	CMN_COPY_LINK: 'Copy this link',
 	CMN_PARTNERS: 'Partners',
+	CMN_DOWNLOAD_HEADOUT: 'Download the Headout app',
 	CMN_CONTACT: {
 		help: 'Help',
 		text: 'Contact',

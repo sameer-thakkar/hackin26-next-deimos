@@ -1065,6 +1065,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CMN_DETAILS: { view: 'Voir les détails', hide: 'Masquer les détails' },
 	CMN_COPY_LINK: 'Copier ce lien',
 	CMN_PARTNERS: 'Partenaires',
+	CMN_DOWNLOAD_HEADOUT: `Téléchargez l'application Headout`,
 	CMN_CONTACT: {
 		help: 'Aide',
 		text: 'Contact',

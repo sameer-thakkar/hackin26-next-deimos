@@ -1053,6 +1053,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CMN_DETAILS: { view: 'Details anzeigen', hide: 'Details ausblenden' },
 	CMN_COPY_LINK: 'Diesen Link kopieren',
 	CMN_PARTNERS: 'Partner',
+	CMN_DOWNLOAD_HEADOUT: 'Laden Sie die Headout-App herunter',
 	CMN_CONTACT: {
 		help: 'Hilfe',
 		text: 'Kontakt',

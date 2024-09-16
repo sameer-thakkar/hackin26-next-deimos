@@ -164,6 +164,18 @@ class MyDocument extends Document {
 						rel='icon'
 						type='image/png'
 						href={favicon}
+						sizes='192x192'
+					/>
+					<link
+						rel='icon'
+						type='image/png'
+						href={favicon}
+						sizes='96x96'
+					/>
+					<link
+						rel='icon'
+						type='image/png'
+						href={favicon}
 						sizes='48x48'
 					/>
 					<link

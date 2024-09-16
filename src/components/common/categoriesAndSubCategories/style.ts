@@ -238,6 +238,7 @@ export const Tab = styled.li<{
 export const TabContentContainer = styled.button`
 	min-height: 2.0938rem;
 	display: flex;
+	align-items: center;
 	position: relative;
 	height: 100%;
 

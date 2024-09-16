@@ -907,6 +907,7 @@ export const PL = {
 	},
 	CMN_COPY_LINK: 'Skopiuj ten link',
 	CMN_PARTNERS: 'Partnerzy',
+	CMN_DOWNLOAD_HEADOUT: 'Pobierz aplikację Headout',
 	CMN_CONTACT: {
 		help: 'Pomoc',
 		text: 'Kontakt',

@@ -552,7 +552,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								height={DOWNLOAD_APP_QR_DIM}
 								alt={strings.SCAN_CODES}
 							/>{' '}
-							<LSpan>{strings.DOWNLOAD_HEADOUT}</LSpan>
+							<LSpan>{strings.CMN_DOWNLOAD_HEADOUT}</LSpan>
 						</StoreLinks>
 					</FooterBlock>
 

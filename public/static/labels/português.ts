@@ -1044,6 +1044,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CMN_DETAILS: { view: 'Ver detalhes', hide: 'Ocultar detalhes' },
 	CMN_COPY_LINK: 'Copie este link',
 	CMN_PARTNERS: 'Parceiros',
+	CMN_DOWNLOAD_HEADOUT: 'Baixe o aplicativo da Headout',
 	CMN_CONTACT: {
 		help: 'Ajuda',
 		text: 'Contato',

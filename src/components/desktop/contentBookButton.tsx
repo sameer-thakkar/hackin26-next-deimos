@@ -131,32 +131,35 @@ const ContentBookButton = ({
 	};
 
 	const goToNextStage = () => {
-		if (inventoryData) {
-			const isRouteToBookingFlow =
-				(selectedDate ||
-					(isMultiVariantComboProduct && selectedVariantId) ||
-					(!isMultiVariantComboProduct &&
-						hasComboVariants(product)) ||
-					isOpenDated ||
-					isPrivateAirportTransferFlow) &&
-				product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
-				!isExternalSeatmapProduct(product);
-			if (isRouteToBookingFlow) {
-				setIsButtonLoading(true);
-				routeToBookingFlow(
-					id,
-					booking,
-					{
-						lang,
-						variantId: selectedVariantId,
-					},
-					true,
-					product,
-				);
-				setIsButtonLoading(false);
-			} else {
-				openDateCalendar();
+		try {
+			if (inventoryData) {
+				const isRouteToBookingFlow =
+					(selectedDate ||
+						(isMultiVariantComboProduct && selectedVariantId) ||
+						(!isMultiVariantComboProduct &&
+							hasComboVariants(product)) ||
+						isOpenDated ||
+						isPrivateAirportTransferFlow) &&
+					product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+					!isExternalSeatmapProduct(product);
+				if (isRouteToBookingFlow) {
+					setIsButtonLoading(true);
+					routeToBookingFlow(
+						id,
+						booking,
+						{
+							lang,
+							variantId: selectedVariantId,
+						},
+						true,
+						product,
+					);
+				} else {
+					openDateCalendar();
+				}
 			}
+		} catch (_err) {
+			setIsButtonLoading(false);
 		}
 	};
 

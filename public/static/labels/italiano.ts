@@ -1047,6 +1047,7 @@ export const IT = {
 	CMN_DETAILS: { view: 'Vedi i dettagli', hide: 'Nascondi i Dettagli' },
 	CMN_COPY_LINK: 'Copia questo link',
 	CMN_PARTNERS: 'I nostri partner',
+	CMN_DOWNLOAD_HEADOUT: `Scarica l'app Headout`,
 	CMN_CONTACT: {
 		help: 'Aiuto',
 		text: 'Contatti',
