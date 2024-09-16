@@ -94,7 +94,7 @@ export const EXPERIMENTS = {
 	[DE_IT_CTA_COPY]: new Experiment(
 		DE_IT_CTA_COPY,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[10, 90],
+		[50, 50],
 	),
 	[HOP_ON_HOP_OFF_V2]: new Experiment(
 		BROADWAY_SVG_EXPERIMENT,
