@@ -1089,6 +1089,11 @@ export const IT = {
 	SIGHTSEEING: 'Giro turistico',
 	BEST_PRICE: 'Prezzo Migliore',
 	CPGNP_GROUP_SIZE: 'Dimensione del Gruppo',
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'C’è un piccolo problema',
+		MESSAGE: `Oh, no! Tutte le esperienze disponibili per questa data sono esaurite o non disponibili. Ma ci sono tante altre date tra cui scegliere: basta che tu sia flessibile.`,
+		CTA: 'Guarda tutte le date',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'Questa esperienza non è disponibile',
 		ALERT_CONTENT:
@@ -1482,6 +1487,10 @@ export const IT = {
 	//collection page/footer
 	PLUS_MORE: '+{0} da vedere',
 	MORE: 'di più',
+
+	ALL_DATES: 'Tutte le date',
+	TODAY: 'Oggi',
+	TOMORROW: 'Domani',
 
 	//Combos
 	AVAILABLE_ONLY_ON_DATE:

@@ -20,7 +20,6 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
@@ -32,7 +31,6 @@ import {
 	getVideoScriptMeta,
 	VideoMetaInfo,
 } from 'Utils/metaTagUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -57,9 +55,7 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import {
 	fetchCollections,
-	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
-	fetchListByCollectionsById,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProductCards } from 'Thunks/product';
@@ -74,7 +70,6 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
 	DEVICE_TYPE,
-	HSID_DEFAULT_VALUE,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
@@ -82,7 +77,6 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -137,6 +131,7 @@ const CollectionsPage = (props: any) => {
 
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
+
 	const isDesktop = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.DESKTOP,
 	);

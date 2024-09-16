@@ -1971,13 +1971,12 @@
   dependencies:
     "@headout/pixie" "workspace:*"
 
-"@headout/espeon@1.4.3":
-  version "1.4.3"
-  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.4.3/bf59f4885c2a11df76070e7522c53a7b0da7ab3a#bf59f4885c2a11df76070e7522c53a7b0da7ab3a"
-  integrity sha512-35mhgahXjzS6f08AyeaAfncjrIkTTlJzABrJSb/0uZ9liJaj6ZgiD46ArcxKahfrYsNz7XmrwXFCmeFoRRHDzw==
+"@headout/espeon@1.5.0":
+  version "1.5.0"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.5.0/2b073929653c659117293b85c6db58741049bc7b#2b073929653c659117293b85c6db58741049bc7b"
+  integrity sha512-HD/Jhym0OVmOfECr8sC5fnqnEP8y41/aObNK+yB09y/EZmQpCAZki4UlhZ3Do3ngeymjRfSPeTyZwaKb//1AOQ==
   dependencies:
     dayjs "^1.11.13"
-    next "^14.1.3"
     qs "^6.13.0"
     react-dom "^18.3.1"
     react-loading-skeleton "^3.4.0"

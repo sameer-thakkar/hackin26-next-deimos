@@ -1120,6 +1120,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SIGHTSEEING: 'Atracciones',
 	BEST_PRICE: 'Mejor Precio',
 	CPGNP_GROUP_SIZE: 'Tamaño del Grupo',
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Vaya, parece que tenemos un problema',
+		MESSAGE: `Todas las experiencias están agotadas o no están disponibles en esta fecha. Pero si tus planes son flexibles, tenemos muchas otras fechas entre las que puedes elegir.`,
+		CTA: 'Ver todas las fechas',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'Esta experiencia no está disponible',
 		ALERT_CONTENT:
@@ -1508,6 +1513,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	//collection page/footer
 	PLUS_MORE: 'Ver +{0}',
 	MORE: 'más',
+
+	ALL_DATES: 'Todas las fechas',
+	TODAY: 'Hoy',
+	TOMORROW: 'Mañana',
 
 	AVAILABLE_ONLY_ON_DATE:
 		'Esta experiencia solo está disponible en esta fecha',

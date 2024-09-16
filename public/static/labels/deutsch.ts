@@ -1472,6 +1472,10 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PLUS_MORE: 'über {0} mehr',
 	MORE: 'mehr',
 
+	ALL_DATES: 'Alle Daten',
+	TODAY: 'Heute',
+	TOMORROW: 'Morgen',
+
 	AVAILABLE_ONLY_ON_DATE:
 		'Dieses Erlebnis ist nur an diesem Datum verfügbar.',
 	AVAILABLE_ONLY_ON_TIME: 'Dieses Erlebnis ist nur zu dieser Zeit verfügbar.',

@@ -1,11 +1,13 @@
 // @ts-nocheck
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-/* eslint-disable-next-line no-restricted-imports */
+import dayjs from 'dayjs';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { Pill } from '@headout/espeon/components';
 import { COLORS } from '@headout/fresh-aer';
 
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -14,14 +16,23 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import SkeletonLoader from 'Components/common/skeletonLoader';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
 import { StarSvg } from 'Assets/svg/feedPage';
+import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
 
+import useABTesting from 'Hooks/useABTesting';
+import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
 import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
+	trackEvent,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import {
@@ -48,6 +59,7 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -56,6 +68,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
 const ProductCard = dynamic(
 	() => import('Components/common/productCardComponent'),
+);
+const CollectionProductCard = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CollectionProductCard' */ 'Containers/mobile/collectionProductCard'
+		),
+	{ ssr: false },
 );
 const SectionsTabCarousel = dynamic(
 	() => import('Components/mobile/sectionsTabCarousel'),
@@ -168,6 +187,36 @@ const ExploreSectionContainer = styled.div`
 
 	.product-list-wrapper .product-grid-wrapper {
 		padding: 0;
+	}
+`;
+
+const RevampedFilterSection = styled.div`
+	display: flex;
+	flex-direction: row;
+	column-gap: 8px;
+`;
+
+const RevampedCardSection = styled.div`
+	padding: 2rem 1.5rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+`;
+
+const RevampedEmptySection = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	align-items: center;
+	text-align: center;
+
+	div {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	}
+
+	p {
+		margin-top: 4px;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 `;
 
@@ -312,12 +361,6 @@ const SpaceBlock = styled.div`
 	}
 `;
 
-const StyledDivider = styled.div`
-	margin: 0 auto 3rem;
-	width: calc(100% - 3rem);
-	border-top: 1px solid ${colors.GREY_DS.G6};
-`;
-
 const BreadCrumbContainer = styled.div`
 	margin: 0.5rem 0 0;
 
@@ -344,6 +387,8 @@ export type CollectionVideo = {
 	fallbackImage: { url: string; altText: string };
 };
 
+type TCollectionCardFilter = 'all' | 'today' | 'tomorrow';
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -362,6 +407,20 @@ const CollectionsPage = ({
 }: any) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
+	const [isRevampedCollectionCards, setIsRevampedCollectionCards] = useState<
+		null | boolean
+	>(null);
+
+	const { isLoading, nextPageUrl, productIds, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
+
+	const [filteredProductIdList, setFilteredProductIdList] = useState([
+		...productIds,
+	]);
+	const [carouselSections, setCarouselSections] = useState([]);
+	const [isLoadingCards, setIsLoadingCards] = useState(true);
+	const [revampedProductFilter, setRevampedProductFilter] =
+		useState<TCollectionCardFilter>('all');
 
 	const {
 		id,
@@ -373,6 +432,7 @@ const CollectionsPage = ({
 		heroImageUrl,
 		videos,
 		personaAffinityTags,
+		useOldDesign,
 	}: { videos: Videos } = collectionsInfo;
 
 	const {
@@ -381,8 +441,27 @@ const CollectionsPage = ({
 		content,
 		recommendedDuration,
 	} = poiInfo ?? {};
+
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
+
+	const revampedCardsVariant = useABTesting({
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_MWEB,
+		noTrack: useOldDesign,
+	});
+
+	useEffect(() => {
+		if (revampedCardsVariant !== null) {
+			const timer = setTimeout(() => {
+				setIsRevampedCollectionCards(
+					revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
+				);
+			}, 150);
+
+			return () => clearTimeout(timer);
+		}
+	}, [revampedCardsVariant]);
+
 	const {
 		quickInfo,
 		aboutPoiDescription,
@@ -403,18 +482,20 @@ const CollectionsPage = ({
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
-	const comparisonTableInfo =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
-	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
-		comparisonTableInfo;
-	const { isLoading, nextPageUrl, productIds, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+
+	const [pinnedCardId, setPinnedCardId] = useState(
+		pinnedCardsId[0] ?? null
+	);
+	const [pinnedCardTitle, setPinnedCardTitle] = useState(
+		pinnedCardSectionTitle,
+	);
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
@@ -470,44 +551,166 @@ const CollectionsPage = ({
 		});
 	}, []);
 
-	let filteredProductIdList = [...productIds];
-
-	let carouselSections =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
-	const hasCarouselSections = !!carouselSections.length;
+	useEffect(() => {
+		if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
+			setCarouselSections(
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL],
+			);
+		}
+	}, [collectionSectionProductMap]);
 
 	let highlightTGID;
+
+	const hasCarouselSections = !!carouselSections.length;
 	const { product_id, utm_source, utm_medium } = query;
+
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
 		highlightTGID = Number(product_id);
 	}
+
 	const hasValidHighlightedTGID = useSelector(
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	if (hasValidHighlightedTGID) {
-		if (!hasCarouselSections) {
-			filteredProductIdList = productIds.filter(
-				id => id !== highlightTGID,
-			);
-			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
-				filteredProductIdList.unshift(pinnedCardsId[0]);
-			filteredProductIdList = filteredProductIdList.slice(0, 8);
-		} else {
-			carouselSections = carouselSections
-				.map(({ tourGroupIds, ...section }) => ({
-					...section,
-					tourGroupIds: tourGroupIds?.filter(
-						id => id !== highlightTGID,
-					),
-				}))
-				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
-		}
-		pinnedCardsId = [highlightTGID];
-		pinnedCardSectionTitle = '';
-	}
-
 	const hasPinnedCards = !!pinnedCardsId?.length;
+
+	useEffect(() => {
+		if (hasValidHighlightedTGID && !isRevampedCollectionCards) {
+			if (!hasCarouselSections) {
+				let updatedProductIdList = productIds.filter(
+					id => id !== highlightTGID,
+				);
+
+				if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0]) {
+					updatedProductIdList.unshift(pinnedCardsId[0]);
+				}
+
+				setFilteredProductIdList(updatedProductIdList);
+			} else {
+				const updatedCarouselSections = carouselSections
+					.map(({ tourGroupIds, ...section }) => ({
+						...section,
+						tourGroupIds: tourGroupIds?.filter(
+							id => id !== highlightTGID,
+						),
+					}))
+					.filter(section => section.tourGroupIds?.length); // Filters out empty arrays
+
+				setCarouselSections(updatedCarouselSections);
+			}
+
+			setPinnedCardId(highlightTGID);
+			setPinnedCardTitle('');
+		}
+
+		if (
+			hasPinnedCards &&
+			filteredProductIdList.includes(pinnedCardId) &&
+			!isRevampedCollectionCards
+		) {
+			setFilteredProductIdList(currentList =>
+				currentList.filter(id => id !== pinnedCardId),
+			);
+		}
+	}, [
+		hasValidHighlightedTGID,
+		isRevampedCollectionCards,
+		hasCarouselSections,
+		highlightTGID,
+		productIds,
+		carouselSections,
+		pinnedCardId,
+		pinnedCardsId,
+	]);
+
+	const dateFilters = [
+		{
+			text: strings.ALL_DATES,
+			value: 'all',
+			showIcon: true,
+			icon: 'CALENDAR',
+		},
+		{
+			text: strings.TODAY,
+			value: 'today',
+		},
+		{
+			text: strings.TOMORROW,
+			value: 'tomorrow',
+		},
+	];
+
+	const finalProductIdList = useMemo(() => {
+		let list = [...filteredProductIdList];
+
+		if (hasPinnedCards) {
+			list = [pinnedCardId, ...list];
+		}
+
+		const idIndex = list.indexOf(highlightTGID);
+
+		if (idIndex > -1) {
+			const highlightedTGID = list.splice(idIndex, 1)[0];
+			list.unshift(highlightedTGID);
+		}
+
+		return list;
+	}, [
+		hasPinnedCards,
+		pinnedCardId,
+		pinnedCardsId,
+		filteredProductIdList,
+		highlightTGID,
+	]);
+
+	const dateFilterValues = {
+		today: dayjs().format('YYYY-MM-DD'),
+		tomorrow: dayjs().add(1, 'day').format('YYYY-MM-DD'),
+	};
+
+	const { availableProductIds, availableFilters, fetchingData } =
+		useAvailabilityFilter(
+			finalProductIdList,
+			dateFilterValues.today,
+			dateFilterValues.tomorrow,
+			revampedProductFilter,
+		);
+
+	const trackDateFilterApplied = (filter: TCollectionCardFilter) => {
+		const selectedDate =
+			filter !== 'all'
+				? dateFilterValues[filter]
+				: `${dateFilterValues.today}:${dateFilterValues.tomorrow}`;
+
+		trackEvent({
+			eventName: 'Date Filter Applied',
+			'Date Selected': selectedDate,
+		});
+	};
+
+	useEffect(() => {
+		setIsLoadingCards(true);
+		trackDateFilterApplied(revampedProductFilter);
+
+		const timer = setTimeout(() => {
+			if (!fetchingData) setIsLoadingCards(false);
+		}, 500);
+
+		return () => clearTimeout(timer);
+	}, [fetchingData, revampedProductFilter]);
+
+	useEffect(() => {
+		if (availableFilters.length) {
+			trackEvent({
+				eventName: 'Date Filter Pill Shown',
+				'Filter Type': availableFilters
+					.map(filter => filter.toLocaleUpperCase())
+					.join(', '),
+			});
+		}
+	}, [availableFilters]);
+
+	if (isRevampedCollectionCards === null) return <PageLoader />;
 
 	return (
 		<CollectionWrapper>
@@ -540,19 +743,25 @@ const CollectionsPage = ({
 					</div>
 				</Conditional>
 			</HeadingSection>
-			<Conditional if={hasPinnedCards}>
+
+			<Conditional
+				if={
+					hasPinnedCards &&
+					(!isRevampedCollectionCards || useOldDesign)
+				}
+			>
 				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
-					<Conditional if={pinnedCardSectionTitle}>
+					<Conditional if={pinnedCardTitle}>
 						<FeedSectionHeader
-							title={pinnedCardSectionTitle}
+							title={pinnedCardTitle}
 							headingType={'h2'}
 							newDesignSystem
 						/>
 					</Conditional>
 					<SpaceBlock className={'pinned-cards'} />
 					<ProductCard
-						id={pinnedCardsId[0]}
-						key={pinnedCardsId[0]}
+						id={pinnedCardId}
+						key={pinnedCardId}
 						video={
 							!hasValidHighlightedTGID
 								? collectionVideoInfo
@@ -570,7 +779,110 @@ const CollectionsPage = ({
 					/>
 				</PinnedSection>
 			</Conditional>
-			<Conditional if={hasCarouselSections}>
+
+			<Conditional if={isRevampedCollectionCards && !useOldDesign}>
+				<RevampedCardSection>
+					<Conditional if={availableFilters.length}>
+						<RevampedFilterSection>
+							{dateFilters.map(filter => {
+								const { text, value, showIcon, icon } = filter;
+								return (
+									<Pill
+										text={text}
+										isActive={
+											revampedProductFilter === value
+										}
+										icon={icon ?? ''}
+										showIcon={showIcon ?? false}
+										handleClick={() =>
+											revampedProductFilter !== value &&
+											setRevampedProductFilter(value)
+										}
+									/>
+								);
+							})}
+						</RevampedFilterSection>
+					</Conditional>
+
+					<Conditional if={fetchingData && !availableFilters.length}>
+						<SkeletonLoader
+							height='34px'
+							width='240px'
+							borderRadius='1000px'
+						/>
+					</Conditional>
+
+					<Conditional if={isLoadingCards}>
+						{Array.from(
+							{ length: finalProductIdList.length },
+							(_, i) => (
+								<SkeletonLoader
+									key={i}
+									height='400px'
+									width='100%'
+									borderRadius='16px'
+								/>
+							),
+						)}
+					</Conditional>
+
+					<Conditional if={!isLoadingCards}>
+						<RenderOneOf
+							positionalConditions={[
+								availableProductIds.length,
+								!availableProductIds.length,
+							]}
+						>
+							<>
+								{availableProductIds.map(productId => (
+									<CollectionProductCard
+										key={productId}
+										id={productId}
+										userPickPinnedCard={
+											hasValidHighlightedTGID &&
+											productId === highlightTGID
+										}
+									/>
+								))}
+							</>
+
+							<RevampedEmptySection>
+								<HOGuestBusStop />
+								<div>
+									<LH3>
+										{strings.INVENTORY_UNAVAILABLE.HEADING}
+									</LH3>
+									<LP>
+										{strings.INVENTORY_UNAVAILABLE.MESSAGE}
+									</LP>
+								</div>
+
+								<Conditional if={availableFilters.length}>
+									<Button
+										as='button'
+										type='primary'
+										btnType='primary'
+										variant='primary'
+										primaryText={
+											strings.INVENTORY_UNAVAILABLE.CTA
+										}
+										onClick={() =>
+											setRevampedProductFilter('all')
+										}
+									/>
+								</Conditional>
+							</RevampedEmptySection>
+						</RenderOneOf>
+					</Conditional>
+				</RevampedCardSection>
+			</Conditional>
+
+			<Conditional
+				if={
+					hasCarouselSections &&
+					(!isRevampedCollectionCards || useOldDesign)
+				}
+			>
 				<CarouselSectionContainer>
 					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel
@@ -624,7 +936,13 @@ const CollectionsPage = ({
 					})}
 				</CarouselSectionContainer>
 			</Conditional>
-			<Conditional if={genericSection.tourGroupIds.length}>
+
+			<Conditional
+				if={
+					genericSection.tourGroupIds.length &&
+					(!isRevampedCollectionCards || useOldDesign)
+				}
+			>
 				<LazyComponent
 					target={
 						!hasPinnedCards && !hasCarouselSections
@@ -668,51 +986,13 @@ const CollectionsPage = ({
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
+
 			<Conditional if={visitingTips?.length >= 1}>
 				<LazyComponent>
 					<ProTipsSection tipsList={visitingTips} />
 				</LazyComponent>
 			</Conditional>
-			<Conditional
-				if={
-					picksInfoIds?.length >= 1 &&
-					picksInfoIds?.length <= 3 &&
-					!productIds.length &&
-					!carouselSections.length
-				}
-			>
-				<Conditional
-					if={
-						(carouselSections.length >= 1 &&
-							productIds.length >= 1) ||
-						isLoading
-					}
-				>
-					<StyledDivider />
-				</Conditional>
-				<LazyComponent>
-					<ExploreSectionContainer>
-						<FeedSectionHeader
-							title={headoutPicksSectionTitle}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-						<SpaceBlock />
-						{picksInfoIds.map(id => (
-							<DescriptiveProductCards
-								id={id}
-								key={id}
-								fullWidthCards
-								lang={lang}
-								comparisonTableInfo={comparisonTableInfo}
-								parentIdentifier={createSanitisedIdentifer(
-									`${headoutPicksSectionTitle}-${id}`,
-								)}
-							/>
-						))}
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
+
 			<LazyComponent>
 				<TopAttractionSection
 					cityName={displayName}

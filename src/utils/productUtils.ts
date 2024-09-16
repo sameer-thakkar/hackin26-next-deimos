@@ -152,7 +152,7 @@ export const getProductCardClickUrl = ({
 	// @ts-expect-error TS(7031): Binding element 'productCard' implicitly has an 'a... Remove this comment to see the full error message
 	productCard,
 	paramLang = 'en',
-	paramCity = null,
+	paramCity = '',
 	withBase = false,
 }) => {
 	const { tourGroupUrl } = productCard;

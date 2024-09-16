@@ -1087,6 +1087,13 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SIGHTSEEING: 'Sightseeing',
 	BEST_PRICE: 'Best Price',
 	CPGNP_GROUP_SIZE: 'Group Size',
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Uh oh, we’ve a problem',
+		MESSAGE: `Sorry! All experiences for this date are either sold out or
+		unavailable. But we’ve loads of them available on other dates. All
+		you gotta do is be flexible.`,
+		CTA: 'View all dates',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'This experience is unavailable',
 		ALERT_CONTENT:
@@ -1468,6 +1475,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	//collection page/footer
 	PLUS_MORE: '+{0} more',
 	MORE: 'more',
+
+	ALL_DATES: 'All dates',
+	TODAY: 'Today',
+	TOMORROW: 'Tomorrow',
 
 	SELECT_TICKET: 'Select ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',

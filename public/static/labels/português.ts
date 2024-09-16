@@ -1086,6 +1086,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SIGHTSEEING: 'Passeios turísticos',
 	BEST_PRICE: 'Melhor preço',
 	CPGNP_GROUP_SIZE: 'Tamanho do grupo',
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Opa! Parece que temos um problema',
+		MESSAGE: `Que pena! Todas as experiências estão esgotadas ou indisponíveis nesta data. Mas há muitas outras datas para escolher, confira!`,
+		CTA: 'Ver datas disponíveis',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'Esta experiência está indisponível',
 		ALERT_CONTENT:
@@ -1473,6 +1478,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	//collection page/footer
 	PLUS_MORE: '+{0} mais',
 	MORE: 'mais',
+
+	ALL_DATES: 'Todas as datas',
+	TODAY: 'Hoje',
+	TOMORROW: 'Amanhã',
 
 	AVAILABLE_ONLY_ON_DATE: 'A experiência está disponível apenas nesta data.',
 	AVAILABLE_ONLY_ON_TIME:

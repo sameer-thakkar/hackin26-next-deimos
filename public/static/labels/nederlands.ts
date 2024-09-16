@@ -1074,6 +1074,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SIGHTSEEING: 'Sightseeing',
 	BEST_PRICE: 'Beste Prijs',
 	CPGNP_GROUP_SIZE: 'Groepsgrootte',
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Oh oh! We hebben een probleem',
+		MESSAGE: `Sorry! Alle ervaringen op deze datum zijn uitverkocht of niet beschikbaar. Maar we hebben er wel heel veel beschikbaar op andere datums. We vragen je wel om flexibel te zijn.`,
+		CTA: 'Bekijk alle datums',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'Deze ervaring is niet beschikbaar',
 		ALERT_CONTENT:
@@ -1457,6 +1462,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	//collection page/footer
 	PLUS_MORE: '+{0} meer',
 	MORE: 'meer',
+
+	ALL_DATES: 'Alle datums',
+	TODAY: 'Vandaag',
+	TOMORROW: 'Morgen',
 
 	AVAILABLE_ONLY_ON_DATE: 'Deze ervaring is alleen beschikbaar op deze datum',
 	AVAILABLE_ONLY_ON_TIME:
