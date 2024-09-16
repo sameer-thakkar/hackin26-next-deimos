@@ -503,8 +503,9 @@ export const fetchProductCardsByCityCode =
 						url,
 					}),
 				);
-				const { data } = json;
-				const { total } = data;
+				const { result } = json;
+				const { productCards } = result;
+				const { total } = productCards;
 				if (sortType === SORT_TYPE.DISCOUNT && pageNumber) {
 					trackEvent({
 						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,
