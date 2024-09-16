@@ -15,7 +15,6 @@ import { HelpIconLight } from 'Assets/svg/header/HelpIconLight';
 
 import { trackEvent } from 'Utils/analytics';
 import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
-import { truncateWithEllipsis } from 'Utils/gen';
 import { getDomainConfig } from 'Utils/stateUtils';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -28,12 +27,16 @@ const HeaderTitle = styled.h1<{
 	$isTransparent: boolean;
 	$isCheckoutExperiment: boolean;
 }>`
-	${({ $isCheckoutExperiment }) =>
-		$isCheckoutExperiment
-			? getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)
-			: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	color: ${({ $isTransparent }) =>
 		$isTransparent ? colors.WHITE : colors.GREY_DS.G2};
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: inline-block;
+	vertical-align: top;
+	box-sizing: border-box;
 `;
 
 const HeaderWrapper = styled.div<{
@@ -44,7 +47,6 @@ const HeaderWrapper = styled.div<{
 	display: flex;
 	align-items: center;
 	width: 100%;
-
 	.header-chat-button {
 		position: absolute;
 		right: ${({ $isCheckoutExperiment }) =>
@@ -65,6 +67,8 @@ const HeaderContainer = styled.div`
 	height: 2.5rem;
 	margin: 0 auto;
 	position: relative;
+	width: 100%;
+	max-width: calc(100vw - 10rem);
 
 	.close-button-wrapper {
 		width: 3.125rem;
@@ -80,6 +84,7 @@ const HeaderContent = styled.div<{ $isTransparent: boolean }>`
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
+	width: 100%;
 `;
 
 type BookingFlowHeaderProps = {
@@ -111,7 +116,7 @@ const BookingFlowHeader = ({
 			? strings.CPCB_CONFIRM_N_PAY
 			: isExperimentalSelectPage && !useCustomTitle
 			? strings.NEW_SELECT_PAGE.SELECT_OPTIONS
-			: truncateWithEllipsis({ text: title, limit: 25 });
+			: title;
 
 	return (
 		<HeaderWrapper
