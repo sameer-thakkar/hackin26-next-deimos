@@ -610,7 +610,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	],
 
 	// promoCode.jsx
-	CPPC_HAVE_COUPON: 'Have a Promo Code?',
+	CPPC_HAVE_COUPON: 'Have a promo code?',
 	CPPC_ENTER_PROMO: 'Enter promo code',
 	CPPC_COUPON_CODE_COPIES: 'Coupon code copied!',
 	CPPC_COPY_CODE: 'COPY CODE',
