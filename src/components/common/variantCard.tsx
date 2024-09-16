@@ -105,9 +105,10 @@ const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 
 export const CardHead = styled.div<{ hideBody: boolean }>`
 	display: grid;
+	grid-template-rows: auto 1fr auto;
 	grid-row-gap: 1rem;
-	grid-template-rows: auto auto 1fr;
 	flex-grow: ${({ hideBody }) => hideBody && 1};
+	height: 100%;
 `;
 
 const PriceCTAWrapper = styled.div`
