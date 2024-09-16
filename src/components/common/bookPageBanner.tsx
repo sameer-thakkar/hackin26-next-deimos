@@ -79,13 +79,13 @@ export const StyledBanner = styled.div<{
 			${({ containerStyles, $isExperimentalSelectPage }) =>
 				containerStyles &&
 				`
-					${`margin: ${containerStyles.margin ?? 'auto'};`}
-					${`width: ${
+					margin: ${containerStyles.margin ?? 'auto'};
+					width: ${
 						containerStyles.width ?? $isExperimentalSelectPage
 							? '100%'
 							: 'calc(100vw - 3rem)'
-					};`}
-        			${`border-radius: ${containerStyles.borderRadius ?? '0px'};`}
+					};
+        			border-radius: ${containerStyles.borderRadius ?? '0.75rem'};
 				`}
 
 			.banner-heading {

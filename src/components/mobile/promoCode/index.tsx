@@ -130,7 +130,7 @@ const PromoCodeWrapper = styled.div<{
 		${({ $hasPromoCodeTriggerOpened }) =>
 			$hasPromoCodeTriggerOpened
 				? `
-			max-height: 76px;
+			max-height: 90px;
 			margin-bottom: 1rem;
 			`
 				: `

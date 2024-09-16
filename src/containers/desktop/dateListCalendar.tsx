@@ -9,7 +9,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
-import { floorPrice, formatPrice } from 'Utils/gen';
+import { floorPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
 /* Colors, Typography */
@@ -27,7 +27,7 @@ const CalendarWrapper = styled.div`
     box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
     min-width: 15rem;
     width: max-content;
-    z-index: 1;
+    z-index: 100;
     right: 1.125rem;
     display: flex;
     flex-direction: column;
