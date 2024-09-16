@@ -21,6 +21,10 @@ export const ES = {
 		title: 'Las mejores experiencias en {0}',
 		description: 'Actividades elegidas especialmente para ti',
 	},
+	CITY_PAGE_TOP_EXP: 'Las mejores experiencias',
+	CITY_PAGE_TOP_ATTR: 'Las mejores atracciones',
+	ONE_EXP_TO_EXPLORE: '{0} experiencia por explorar',
+	TOTAL_EXPS_TO_EXPLORE: '{0} experiencias por explorar',
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
 	CTP_CFP_RECENTLY_CHECKED: 'Vistos recientemente',
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2257,7 +2261,15 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SEAT_RESERVATION_FEE: 'Tasa de reserva de asiento',
 		FEE: 'Tasa',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'pasea por sus calles, prueba macarons junto al Sena y visita la Torre Eiffel.',
+		DUBAI: 'sube al Burj Khalifa, atraviesa el desierto, compra en los zocos y relájate en las playas.',
+		ROME: 'tira una moneda en la Fontana di Trevi, visita el Coliseo y toma un helado en Plaza de España.',
+		SINGAPORE:
+			'visita Marina Bay, prueba comida en los hawker centers y pasea por los jardines futuristas.',
+		BARCELONA:
+			'conoce Las Ramblas, la Sagrada Familia y las tapas; bajo el sol del mediterráneo.',
+	},
 	COMMON_PAX_AVAILABILITY:
 		'Solo puedes reservar hasta {0} entradas para esta experiencia.',
 	PAX_AVAILABILITY:

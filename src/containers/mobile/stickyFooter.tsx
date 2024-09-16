@@ -70,8 +70,8 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 		font-size: 10px;
 		height: 1rem;
 		.text {
-			color: ${colors.GREY['66']};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		}
 	}
 

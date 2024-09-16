@@ -21,6 +21,10 @@ export const DE = {
 		title: 'Die besten Erlebnisse in {0}',
 		description: 'Speziell für Sie kuratierte Aktivitäten',
 	},
+	CITY_PAGE_TOP_EXP: 'Top-Erlebnisse',
+	CITY_PAGE_TOP_ATTR: 'Top-Attraktionen',
+	ONE_EXP_TO_EXPLORE: '{0} Erlebnis zu entdecken',
+	TOTAL_EXPS_TO_EXPLORE: '{0} Erlebnisse zu entdecken',
 	CTP_CFP_THIS_WEEK_ONLY: 'Nur diese Woche',
 	CTP_CFP_RECENTLY_CHECKED: 'Kürzlich angesehen',
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2218,7 +2222,15 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		SEAT_RESERVATION_FEE: 'Sitzplatzreservierung',
 		FEE: 'Gebühr',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Mit dem funkelnden Eiffelturm im Rücken genießen Sie köstliche Macarons am Ufer der Seine.',
+		DUBAI: 'Neben den Höhen des Burj Khalifa erleben Sie endlos weite goldene Wüsten und belebte Suqs.',
+		ROME: 'Mit einem Gelato schlendern Sie von der Spanischen Treppe vorbei am Trevi-Brunnen zum Kolosseum.',
+		SINGAPORE:
+			'Von der Marina Bay spazieren Sie an futuristischen Gärten vorbei zu den Hawker Centern.',
+		BARCELONA:
+			'Von Las Ramblas bis zur Sagrada Familia – genießen Sie Kultur, Modernisme und leckere Tapas.',
+  },
 	COMMON_PAX_AVAILABILITY: 'Maximal {0} Tickets pro Buchung',
 	PAX_AVAILABILITY:
 		'Für dieses Erlebnis können leider nur bis zu {0} Tickets für die Ticketart {1} gebucht werden.',

@@ -185,6 +185,9 @@ export const ANALYTICS_PROPERTIES = {
 	LINK: 'Link',
 	NUMBER_OF_TGID_IN_CART: 'Number of TGIDs in cart',
 	PIN_TYPE: 'Pin Type',
+	PAGE_NUMBER: 'Page Number',
+	LIMIT: 'Limit',
+	TOTAL_CARDS: 'Total Cards',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -394,6 +397,11 @@ export const ANALYTICS_EVENTS = {
 	PLAN_YOUR_VISIT_TAB_VIEWED: 'Plan Your Visit Tab Viewed',
 	MAP_PIN_HIGHLIGHTED: 'Map Pin Highlighted',
 	MAP_LINK_CLICKED: 'Map Link Clicked',
+	CATEGORY_FILTER_LIST_SHOWN: 'Category Filter List Shown',
+	FILTER_APPLY_CTA_CLICKED: 'Filter Apply CTA Clicked',
+	FILTER_CLEAR_CTA_CLICKED: 'Filter Clear CTA Clicked',
+	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
+	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
 };
 
 export const SELECT_PAGE = {

@@ -23,7 +23,7 @@ const PillSingleSelector = ({
 			data-selector={dataSelector}
 			key={dataSelector}
 		>
-			<Conditional if={icon}>
+			<Conditional if={icon?.url}>
 				<Icon $svgUrl={icon!.url} $isActive={isSelected} />
 			</Conditional>
 			<LSpan className='pill-selector-text'>{text}</LSpan>

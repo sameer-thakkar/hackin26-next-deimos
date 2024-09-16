@@ -33,4 +33,5 @@ export type Props = {
 		cardData: any;
 	}) => void;
 	sectionDataPayload?: Record<string, any>;
+	showUpdatedProductCard?: boolean;
 };

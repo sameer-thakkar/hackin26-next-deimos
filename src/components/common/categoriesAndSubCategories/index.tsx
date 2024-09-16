@@ -6,6 +6,7 @@ import React, {
 } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import classNames from 'classnames';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
@@ -83,6 +84,9 @@ const CategoriesAndSubCategories = forwardRef<
 						key={id}
 						$isLast={index === lastIndex}
 						$isFirst={index === 0}
+						className={classNames({
+							'first-cat-tab': index === 0,
+						})}
 					>
 						<TabContentContainer>
 							<CategorySubCategoryIcon

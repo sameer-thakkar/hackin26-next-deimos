@@ -1,11 +1,13 @@
 import { generateFilterKey } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
+import { TCollectionCardV2 } from 'ReduxTypes/collection';
 import { CollectionByIdStoreType } from 'ReduxTypes/collections';
 
 const initialState: CollectionByIdStoreType = {
 	byId: {},
 	byCardIds: {},
+	byCardIdsV2: {},
 	byCityCode: {},
 	byCategoryId: {},
 	bySubcategoryId: {},
@@ -54,6 +56,25 @@ export const collectionsStore = (state = initialState, action) => {
 				...state,
 				byCardIds: {
 					...state.byCardIds,
+					...mapObject,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_LIST_BY_CITY: {
+			const { response } = action.payload;
+			const { result } = response;
+			const { collectionCards } = result;
+			const { items } = collectionCards;
+			const mapObject = {} as { [id: number]: TCollectionCardV2 };
+			for (const obj of items) {
+				mapObject[obj.id] = obj;
+			}
+
+			//collections needs to be an object of id and data
+			return {
+				...state,
+				byCardIdsV2: {
+					...state.byCardIdsV2,
 					...mapObject,
 				},
 			};

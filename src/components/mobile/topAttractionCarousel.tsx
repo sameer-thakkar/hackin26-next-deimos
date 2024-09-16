@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,11 +11,23 @@ import CollectionCard from 'Components/mobile/collectionCard';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsByCityCodeV2,
 	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
-import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
+import { SORT_TYPE, TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
+
+const CollectionCardV2 = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "CollectionCardV2" */
+			'Components/mobile/collectionCard'
+		).then(module => module.CollectionCardV2),
+	{
+		ssr: false,
+	},
+);
 
 const TopAttractionCarouselWrapper = styled.div`
 	display: flex;
@@ -36,23 +49,35 @@ const TopAttractionCarouselElement = ({
 	currentCollectionId,
 	isCategoryPage,
 	showPrice = true,
-	collectionIds,
+	collectionIds = [],
 	showAllCards = false,
 	attractionsCountLimit,
 	parentIdentifier,
+	showNewCollectionCard = false,
 }) => {
 	let collectionCards = collectionIds
-		.filter(collectionId => collectionId !== currentCollectionId)
-		.map((collectionId, index) => (
-			<CollectionCard
-				collectionNamePrefix={isCategoryPage && index + 1}
-				key={collectionId}
-				id={collectionId}
-				showPrice={showPrice}
-				index={index}
-				parentIdentifier={parentIdentifier}
-			/>
-		));
+		?.filter(collectionId => collectionId !== currentCollectionId)
+		.map((collectionId, index) =>
+			showNewCollectionCard ? (
+				<CollectionCardV2
+					id={collectionId}
+					index={index}
+					parentIdentifier={parentIdentifier}
+					key={collectionId}
+					showPrice={showPrice}
+				/>
+			) : (
+				<CollectionCard
+					collectionNamePrefix={isCategoryPage && index + 1}
+					key={collectionId}
+					id={collectionId}
+					showPrice={showPrice}
+					index={index}
+					parentIdentifier={parentIdentifier}
+					showNewCollectionCard={showNewCollectionCard}
+				/>
+			),
+		);
 
 	if (!showAllCards) {
 		collectionCards = collectionCards.slice(
@@ -72,7 +97,13 @@ const TopAttractionCarouselElement = ({
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { categoryId, subCategoryId, cityCode, personaId } = ownProps;
+	const {
+		categoryId,
+		subCategoryId,
+		cityCode,
+		personaId,
+		showNewCollectionCard,
+	} = ownProps;
 	let collectionIds;
 
 	if (subCategoryId)
@@ -88,8 +119,15 @@ const mapStateToProps = (state, ownProps) => {
 			cityCode,
 			personaId,
 		);
-	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
-
+	else {
+		collectionIds = showNewCollectionCard
+			? getCollectionCardIdsByCityCodeV2(
+					state,
+					cityCode,
+					SORT_TYPE.POPULARITY,
+			  )
+			: getCollectionCardIdsByCityCode(state, cityCode);
+	}
 	return { collectionIds };
 };
 

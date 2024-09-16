@@ -16,9 +16,10 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCurrency,
 	getCurrentLanguageCode,
+	getGeolocationCurrency,
 	shouldFetch,
 } from 'Utils/stateUtils';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
@@ -38,6 +39,7 @@ import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import {
+	CITY_COLLECTION_SORT_TYPES,
 	COLLECTION_PAGE_SECTIONS,
 	GLOBAL_CITY_CODE,
 	PRODUCTS_GRID_DEFAULT_COUNT,

@@ -97,8 +97,8 @@ const CitySubCategorySections = ({
 						</LazyComponent>
 						<div id={`subCategory-${id}`}>
 							<SubCategorySection
-								name={name}
 								displayName={displayName}
+								name={name}
 								urlSlugs={urlSlugs}
 								id={id.toString()}
 								isDesktop={isDesktop}

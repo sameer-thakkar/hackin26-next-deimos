@@ -3594,7 +3594,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -3711,7 +3711,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -3837,7 +3837,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -3963,7 +3963,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4123,7 +4123,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4249,7 +4249,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4402,7 +4402,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4552,7 +4552,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4702,7 +4702,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -4852,7 +4852,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5012,7 +5012,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5167,7 +5167,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5288,7 +5288,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5438,7 +5438,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5558,7 +5558,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -5718,7 +5718,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -7569,7 +7569,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -7707,7 +7707,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -7864,7 +7864,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8021,7 +8021,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8159,7 +8159,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8316,7 +8316,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8478,7 +8478,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8635,7 +8635,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8797,7 +8797,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Selling out fast
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -8948,7 +8948,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9081,7 +9081,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9237,7 +9237,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Selling out fast
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9388,7 +9388,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9550,7 +9550,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Selling out fast
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9701,7 +9701,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -9863,7 +9863,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       Free cancellation
                     </div>
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -10020,7 +10020,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="c31 product-card"
                   >
                     <div
-                      class="c32"
+                      class="c32 product-card-image"
                     >
                       <div
                         class="c33"
@@ -18410,7 +18410,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <li
                 aria-selected="true"
-                class="c109"
+                class="c109 first-cat-tab"
                 role="tab"
               >
                 <button

@@ -903,3 +903,7 @@ export const sortPersonaTags = (personaTags: TPersonaTag[]) => {
 	});
 	return filteredPersonaTags;
 };
+
+export const getCollectionListSortKey = (sortType: string) => {
+	return `sort-type=${sortType}`;
+};

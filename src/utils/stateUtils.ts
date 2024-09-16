@@ -1,6 +1,7 @@
 import { Pricing } from 'src/types/pricing';
 
 import { toBase64 } from 'Components/common/image/util';
+import { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
@@ -16,7 +17,7 @@ import { reducers } from 'Reducers/rootReducer';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCity } from 'ReduxTypes/city';
-import type { TCollection } from 'ReduxTypes/collection';
+import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
 import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
@@ -29,6 +30,7 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 
+import { getCollectionListSortKey } from './collectionsUtils';
 import { MCartStore, MCrossSellRecommendations } from './crossSell/types';
 
 export const getHost = (state: any) => {
@@ -163,6 +165,9 @@ export const getProduct = (state: any, id: any) => {
 
 export const getProductCard = (state: any, id: any) => {
 	return state?.productStore?.byCardId?.[String(id)];
+};
+export const getProductCardV2 = (state: any, id: any): TProductCardDataV2 => {
+	return state?.productStore?.byCardIdV2?.[String(id)];
 };
 
 export const getProductTags = (state: any, id: any, booking: any) => {
@@ -369,6 +374,21 @@ export const getProductIdListFromTag = (state: any, tag: any) => {
 		?.productIdList;
 };
 
+export const getProductIdListByCityCode = (
+	state: any,
+	cityCode: string,
+	sortingParam: string,
+) => {
+	return state?.productList?.[cityCode]?.[sortingParam]?.productIdList;
+};
+export const getProductListDataByCityCode = (
+	state: any,
+	cityCode: string,
+	sortingParam: string,
+) => {
+	return state?.productList?.[cityCode]?.[sortingParam];
+};
+
 export const getSelectedDate = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.selectedDate;
 };
@@ -518,6 +538,15 @@ export const getCollectionById = (state: any, id: any) => {
 export const getCollectionCardIdsByCityCode = (state: any, cityCode: any) => {
 	return state?.collectionsStore?.byCityCode?.[cityCode];
 };
+export const getCollectionCardIdsByCityCodeV2 = (
+	state: any,
+	cityCode: any,
+	sortType: string,
+) => {
+	return state?.collectionsList?.byCityCode?.[cityCode]?.[
+		getCollectionListSortKey(sortType)
+	]?.collectionIdList;
+};
 
 export const getCollectionCardIdsByCategoryId = (
 	state: any,
@@ -544,6 +573,12 @@ export const getCollectionCardIdsByPersonaId = (
 
 export const getCollectionCardById = (state: any, id: any): TCollection => {
 	return state?.collectionsStore?.byCardIds?.[String(id)];
+};
+export const getCollectionCardByIdV2 = (
+	state: any,
+	id: any,
+): TCollectionCardV2 => {
+	return state?.collectionsStore?.byCardIdsV2?.[String(id)];
 };
 
 export const getCategoriesInfoById = (
@@ -573,6 +608,12 @@ export const getCategoriesInfoByCityCode = (
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
+};
+export const getSubCategoriesListByCityCode = (
+	state: any,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	return state?.categoriesStore?.subCategoriesByCityCode?.[cityCode];
 };
 
 export const getStarredCategoriesInfoByCityCode = ({ state, cityCode }: any) =>

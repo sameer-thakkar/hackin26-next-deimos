@@ -15,7 +15,7 @@ const ButtonLoader = () => {
 				height: ' 100%',
 			}}
 		>
-			<circle fill='#fff' stroke='none' cx='6' cy='50' r='6'>
+			<circle fill='currentcolor' stroke='none' cx='6' cy='50' r='6'>
 				<animateTransform
 					attributeName='transform'
 					dur='.7s'
@@ -25,7 +25,7 @@ const ButtonLoader = () => {
 					begin='0.1'
 				/>
 			</circle>
-			<circle fill='#fff' stroke='none' cx='30' cy='50' r='6'>
+			<circle fill='currentcolor' stroke='none' cx='30' cy='50' r='6'>
 				<animateTransform
 					attributeName='transform'
 					dur='.7s'
@@ -35,7 +35,7 @@ const ButtonLoader = () => {
 					begin='0.25'
 				/>
 			</circle>
-			<circle fill='#fff' stroke='none' cx='54' cy='50' r='6'>
+			<circle fill='currentcolor' stroke='none' cx='54' cy='50' r='6'>
 				<animateTransform
 					attributeName='transform'
 					dur='.7s'

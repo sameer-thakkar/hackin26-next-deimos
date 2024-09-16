@@ -126,3 +126,29 @@ export const receiveCollectionListByParams = (payload: {
 	type: ActionTypes.RECEIVE_COLLECTIONS_LIST,
 	payload,
 });
+
+export const requestCollectionListByCity = ({
+	cityCode,
+	params,
+}: {
+	cityCode: string;
+	params: string;
+}) => ({
+	payload: { cityCode, params },
+	type: ActionTypes.REQUEST_COLLECTIONS_LIST_BY_CITY,
+});
+export const receiveCollectionListByCity = ({
+	payload,
+}: {
+	payload: {
+		cityCode: string;
+		params: string;
+		nextPage: boolean;
+		receivedAt: number;
+		isFetching: boolean;
+		response: object;
+	};
+}) => ({
+	payload,
+	type: ActionTypes.RECEIVE_COLLECTIONS_LIST_BY_CITY,
+});

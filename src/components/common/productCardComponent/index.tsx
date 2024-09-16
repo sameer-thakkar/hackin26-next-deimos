@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import classNames from 'classnames';
 import isEqual from 'lodash.isequal';
 
 import Conditional from 'Components/common/conditional';
@@ -37,6 +38,7 @@ import {
 	getCurrentCityCode,
 	getCurrentPage,
 	getProductCard,
+	getProductCardV2,
 } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
@@ -58,6 +60,8 @@ import {
 	PRODUCT_CARD_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import RenderOneOf from '../renderOneOf';
 
 import {
 	CardContainer,
@@ -110,6 +114,7 @@ const ProductCardComponent = ({
 	highlightedCard = false,
 	onCardVisible,
 	sectionDataPayload: sectionDataPayloadFromProps,
+	showUpdatedProductCard = false,
 }: Props) => {
 	const router = useRouter();
 	const isOnScreen = useOnScreen({
@@ -313,6 +318,14 @@ const ProductCardComponent = ({
 			descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
 			descriptors,
 		}) || false;
+	const hasFreeCancellationBooster =
+		(showUpdatedProductCard &&
+			getDescriptorByType({
+				descriptorType: DESCRIPTORS.FREE_CANCELLATION,
+				descriptors,
+			})) ||
+		false;
+
 	const cashback = getProductCashback(productCard);
 	const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 	const ratingsPresent = averageRating > 0 && ratingCount > 0 && showRatings;
@@ -326,7 +339,7 @@ const ProductCardComponent = ({
 	return (
 		<ProductCard
 			ref={productCardRef}
-			className={`product-card-wrap ${className}`}
+			className={classNames('product-card-wrap', className)}
 			highlighted={highlightedCard}
 			onClick={handleClick}
 			isComparisonTable={isComparisonTable}
@@ -358,9 +371,16 @@ const ProductCardComponent = ({
 				fullWidthCards={fullWidthCards}
 				isComparisonTable={isComparisonTable}
 			>
-				<Conditional if={l1Booster}>
+				<RenderOneOf
+					positionalConditions={[
+						l1Booster,
+						hasFreeCancellationBooster,
+					]}
+					noDefault
+				>
 					<L1Booster boosterText={l1Booster} />
-				</Conditional>
+					<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
+				</RenderOneOf>
 				<Conditional if={hasSpecialOffer && isLttProduct}>
 					<L1Booster boosterText={'🤑 ' + strings.SPECIAL_OFFER} />
 				</Conditional>
@@ -370,6 +390,7 @@ const ProductCardComponent = ({
 					$isPinnedCard={isPinnedCard}
 					isTopPicks={isTopPicks}
 					isComparisonTable={isComparisonTable}
+					className={'product-card-image'}
 				>
 					<ProductCardMediaCarousel
 						isCardActive={isProductCardActive}
@@ -464,6 +485,7 @@ const ProductCardComponent = ({
 							addOfferMetaData={
 								!(isListPageUrl(pathname) || isCityPageUrl)
 							}
+							newDiscountTag={showUpdatedProductCard}
 						/>
 					</PriceContainer>
 				</ProductContent>
@@ -512,5 +534,48 @@ const ProductCardWithRef = forwardRef<JSX.Element, Props>(function Product(
 		/>
 	);
 });
+
+export const ProductCardComponentV2 = forwardRef<JSX.Element, Props>(
+	function ProductV2(props, ref) {
+		const productData = useSelector(state =>
+			getProductCardV2(state, props.id),
+		);
+		const {
+			primaryCollection,
+			primarySubCategory,
+			primaryCategory,
+			listingPrice,
+			descriptors,
+			displayName,
+			ratings,
+			urlSlug,
+			primaryCity,
+		} = productData;
+		const productImages = productData?.medias.filter((mediaObj: any) => {
+			const {
+				type,
+				url,
+				metadata: { altText },
+			} = mediaObj;
+			return type === 'IMAGE' && { url, altText };
+		});
+
+		const cardData = {
+			productURL: urlSlug,
+			primaryCollection,
+			primarySubCategory,
+			primaryCategory,
+			media: { productImages },
+			listingPrice,
+			name: displayName,
+			descriptors,
+			primaryCity,
+			ratingCount: ratings?.count,
+			averageRating: ratings?.value,
+			showRatings: ratings?.count > 10,
+		};
+		return <ProductCardWithRef {...props} cardData={cardData} ref={ref} />;
+	},
+);
 
 export default ProductCardWithRef;

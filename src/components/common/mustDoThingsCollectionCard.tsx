@@ -51,7 +51,8 @@ const ImageContainer = styled.div`
 		border-radius: 0.25rem;
 
 		img {
-			width: calc(100vw - 3rem) !important;
+			width: 100%;
+			min-width: 100%;
 		}
 	}
 `;

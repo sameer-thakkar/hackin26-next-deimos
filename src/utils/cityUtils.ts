@@ -167,6 +167,19 @@ export const generateLimitOffsetByPage = (
 		  };
 };
 
+export const generateLimitOffsetByPageNumber = ({
+	pageNumber,
+	limit = 20,
+}: {
+	pageNumber: number;
+	limit?: number;
+}) => {
+	return {
+		limit: `${limit}`,
+		offset: `${limit * (pageNumber - 1)}`,
+	};
+};
+
 export const getCitySitemapBasePath = ({
 	lang,
 	filter,

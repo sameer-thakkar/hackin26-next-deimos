@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import classNames from 'classnames';
 
@@ -13,6 +14,16 @@ import { getURLSlugForEntity } from 'Utils/productUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+const ProductCardComponentV2 = dynamic(
+	() =>
+		import('Components/common/productCardComponent').then(
+			module => module.ProductCardComponentV2,
+		),
+	{
+		ssr: false,
+	},
+);
 
 type Props = {
 	productIds?: any[];
@@ -29,6 +40,8 @@ type Props = {
 	parentIdentifier?: string;
 	hasPriorityImage?: boolean;
 	sectionDataPayload?: Record<string, any>;
+	productCardClassname?: string;
+	showUpdatedProductCard?: boolean;
 };
 const RevampedProductCardGrid = ({
 	productIds = [],
@@ -43,6 +56,8 @@ const RevampedProductCardGrid = ({
 	parentIdentifier = 'revamped-product-card-grid',
 	hasPriorityImage = false,
 	sectionDataPayload,
+	productCardClassname = '',
+	showUpdatedProductCard = false,
 }: Props) => {
 	const productListRef = useRef<HTMLDivElement>(null);
 	let productCardComps = [];
@@ -78,7 +93,13 @@ const RevampedProductCardGrid = ({
 				: {}),
 		});
 	};
-
+	const productCardClassList = classNames({
+		'product-card-on-visible': true,
+		'full-width-mobile-card': fullWidthCards,
+		...(productCardClassname && {
+			[productCardClassname]: true,
+		}),
+	});
 	if (productDataList.length) {
 		productCardComps = productDataList.map((productData, index) => {
 			const { productId } = productData;
@@ -95,10 +116,8 @@ const RevampedProductCardGrid = ({
 					fullWidthCards={fullWidthCards}
 					cardData={{ ...productData, productURL }}
 					isCardInCarousel
-					className={classNames({
-						'product-card-on-visible': true,
-						'full-width-mobile-card': fullWidthCards,
-					})}
+					className={productCardClassList}
+					showUpdatedProductCard={showUpdatedProductCard}
 					parentIdentifier={parentIdentifier}
 					priority={hasPriorityImage ? index === 0 : false}
 					sectionDataPayload={sectionDataPayload}
@@ -106,6 +125,32 @@ const RevampedProductCardGrid = ({
 				/>
 			);
 		});
+	} else if (showUpdatedProductCard) {
+		productCardComps = productIds
+			.map(productId => ({
+				id: productId,
+			}))
+			.map((props, index) => (
+				<ProductCardComponentV2
+					key={props.id}
+					fullWidthCards={fullWidthCards}
+					isCardInCarousel
+					cardIndex={index}
+					className={
+						productCardClassname +
+						' ' +
+						classNames({
+							'product-card-on-visible': true,
+							'full-width-mobile-card': fullWidthCards,
+						})
+					}
+					showUpdatedProductCard={showUpdatedProductCard}
+					parentIdentifier={parentIdentifier}
+					priority={hasPriorityImage ? index === 0 : false}
+					onCardVisible={trackViewExperienceCard}
+					{...props}
+				/>
+			));
 	} else {
 		productCardComps = productIds
 			.map(productId => ({
@@ -117,10 +162,8 @@ const RevampedProductCardGrid = ({
 					fullWidthCards={fullWidthCards}
 					isCardInCarousel
 					cardIndex={index}
-					className={classNames({
-						'product-card-on-visible': true,
-						'full-width-mobile-card': fullWidthCards,
-					})}
+					className={productCardClassList}
+					showUpdatedProductCard={showUpdatedProductCard}
 					parentIdentifier={parentIdentifier}
 					priority={hasPriorityImage ? index === 0 : false}
 					onCardVisible={trackViewExperienceCard}

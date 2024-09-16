@@ -41,6 +41,8 @@ const SearchInputWrapper = styled.div<{
 	$searchLocation: any;
 	$isMobile?: boolean;
 	$isHomePage?: boolean;
+	$transparentSearchIcon?: boolean;
+	$fullWidth?: boolean;
 }>`
 	border-radius: 8px;
 	background: ${colors.WHITE};
@@ -100,8 +102,17 @@ const SearchInputWrapper = styled.div<{
 		`
         margin: 1.5rem 0 0 !important;
         width: 100%;
+	`}
+	${({ $fullWidth }) =>
+		$fullWidth &&
+		`
+        margin: 0 1.5rem !important;
+	`}
 
-        .search-button-icon {
+	${({ $transparentSearchIcon }) =>
+		$transparentSearchIcon &&
+		`
+		.search-button-icon {
             background: transparent;
 
             svg path {
@@ -128,6 +139,8 @@ type SearchBoxElementsProps = {
 	query?: any;
 	searchLocation?: string;
 	lang?: string;
+	transparentSearchButton?: boolean;
+	fullWidth?: boolean;
 };
 
 const SearchBoxElements = ({
@@ -138,6 +151,8 @@ const SearchBoxElements = ({
 	placeholder,
 	hideSearchSvg,
 	cityCode,
+	transparentSearchButton = false,
+	fullWidth = false,
 }: SearchBoxElementsProps) => {
 	const dispatch = useDispatch();
 	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
@@ -236,6 +251,8 @@ const SearchBoxElements = ({
 			$isMobile={!PlatformUtils.isDesktop()}
 			$searchLocation={searchLocation}
 			$isHomePage={currentPage === PAGE_TYPE.HOME}
+			$transparentSearchIcon={transparentSearchButton}
+			$fullWidth={fullWidth}
 			onClick={!isSearchPage ? handleFocus : undefined}
 		>
 			<input

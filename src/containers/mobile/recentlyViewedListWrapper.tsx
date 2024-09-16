@@ -32,6 +32,7 @@ type Props = {
 	productIds: any[];
 	fullWidthCards?: boolean;
 	lang?: string;
+	showUpdatedProductCard?: boolean;
 };
 const RecentlyViewedListWrapper = ({
 	onScrollIntoView,
@@ -42,7 +43,12 @@ const RecentlyViewedListWrapper = ({
 	productIds,
 	fullWidthCards,
 	lang = 'en',
+	showUpdatedProductCard = false,
 }: Props) => {
+	const productCardClassname = showUpdatedProductCard
+		? 'product-card-v3'
+		: '';
+
 	const productListRef = useRef(null);
 
 	useEffect(() => {
@@ -107,6 +113,7 @@ const RecentlyViewedListWrapper = ({
 								'dummy-product-card': !id,
 								'full-width-mobile-card': fullWidthCards,
 								'product-card-on-visible': true,
+								productCardClassname,
 							});
 
 							return id ? (
@@ -120,6 +127,9 @@ const RecentlyViewedListWrapper = ({
 									isCardInCarousel
 									parentIdentifier={parentIdentifier}
 									onCardVisible={trackViewExperienceCard}
+									showUpdatedProductCard={
+										showUpdatedProductCard
+									}
 								/>
 							) : (
 								<DummyProductCard

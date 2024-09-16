@@ -1,10 +1,15 @@
 import { combineUnique } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
+import { ProductsListStoreType } from 'ReduxTypes/collections';
 
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
-export const productList = (state = {}, action: any) => {
+const initialState = {};
+export const productList = (
+	state: ProductsListStoreType = initialState,
+	action: any,
+) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCT_LIST: {
 			const { cityCode, params } = action;
@@ -12,10 +17,8 @@ export const productList = (state = {}, action: any) => {
 			return {
 				...state,
 				[cityCode]: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state[cityCode],
 					[params]: {
-						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.[cityCode]?.[params],
 						...map,
 					},
@@ -35,7 +38,6 @@ export const productList = (state = {}, action: any) => {
 			} = action;
 			const finalProductIdList = nextPage
 				? combineUnique(
-						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						state?.[cityCode]?.[params]?.productIdList || [],
 						productIdList,
 				  )
@@ -51,7 +53,48 @@ export const productList = (state = {}, action: any) => {
 			return {
 				...state,
 				[cityCode]: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					...state[cityCode],
+					[params]: partialMap,
+				},
+			};
+		}
+		case ActionTypes.REQUEST_PRODUCT_LIST_BY_CITY: {
+			const { cityCode, params } = action;
+			const map = { isFetching: true };
+			return {
+				...state,
+				[cityCode]: {
+					...state[cityCode],
+					[params]: {
+						...state?.[cityCode]?.[params],
+						...map,
+					},
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY: {
+			const {
+				cityCode,
+				params,
+				nextPage,
+				productIdList,
+				receivedAt,
+				...rest
+			} = action;
+			const finalProductIdList = nextPage
+				? combineUnique(
+						state?.[cityCode]?.[params]?.productIdList || [],
+						productIdList,
+				  )
+				: productIdList;
+			const partialMap = {
+				productIdList: finalProductIdList,
+				receivedAt,
+				...rest,
+			};
+			return {
+				...state,
+				[cityCode]: {
 					...state[cityCode],
 					[params]: partialMap,
 				},
@@ -69,7 +112,6 @@ export const productList = (state = {}, action: any) => {
 			return {
 				...state,
 				[cityCode]: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state[cityCode],
 					[params]: partialMap,
 				},

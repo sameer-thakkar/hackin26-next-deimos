@@ -10,7 +10,10 @@ export type TProps = {
 		identifier: string | number,
 	) => void;
 	onReset: () => void;
+	onApply?: () => void;
 	optionsStates: Array<boolean>;
 	className?: string;
 	isDesktop?: boolean;
+	drawerAsPortal?: boolean;
+	onDropdownClick?: () => void;
 };

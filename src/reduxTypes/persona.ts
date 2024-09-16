@@ -89,3 +89,12 @@ export type TReduxState = {
 		isFetching: boolean;
 	};
 };
+
+export type TCityProductListThunkParam = {
+	cityCode: string;
+	sortType?: string;
+	limit?: string | number;
+	offset?: string | number;
+	subCategories?: number[];
+	pageNumber?: number;
+};

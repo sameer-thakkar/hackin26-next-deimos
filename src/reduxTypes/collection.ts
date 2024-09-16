@@ -51,6 +51,36 @@ export type TCollection = {
 		statusCode: number;
 	};
 };
+export type TCollectionCardV2 = {
+	id: number;
+	displayName: string;
+	primaryCity: {
+		code: string;
+		displayName: string;
+	};
+	language: string;
+	medias: [
+		{
+			url: string;
+			type: 'IMAGE';
+			metadata: {
+				altText: null | string;
+				videoDuration: null;
+				uploadDate: string;
+			};
+		},
+	];
+	listingPrice: {
+		listingPrice: number;
+		currency: string;
+		tourGroupId: number;
+	};
+	ratings: {
+		count: number;
+		value: number;
+	};
+	urlSlug: string;
+};
 
 export type TCategoryStartingPrice = {
 	listingPrice: number;

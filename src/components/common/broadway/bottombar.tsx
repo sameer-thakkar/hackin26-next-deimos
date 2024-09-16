@@ -16,14 +16,14 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const BottomBarContainer = styled.div`
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
-    background ${colors.WHITE};
-    width: 100vw;
-    box-shadow: 0 -2px 12px 0 #5454541A;
-    padding: 1.25rem;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	z-index: 100;
+	background: ${colors.WHITE};
+	width: 100vw;
+	box-shadow: 0 -2px 12px 0 #5454541a;
+	padding: 1.25rem;
 `;
 
 const TitleContainer = styled.div`

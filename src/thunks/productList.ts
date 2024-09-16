@@ -2,6 +2,7 @@ import queryParser from 'query-string';
 
 import { notify } from 'Components/common/notify';
 
+import { trackEvent } from 'Utils/analytics';
 import { checkLastVisitedInDays } from 'Utils/dateUtils';
 import {
 	getApiCurrencyParameter,
@@ -12,6 +13,7 @@ import fetch from 'Utils/fetchWrapper';
 import { generateFilterKey } from 'Utils/gen';
 import { deDupeRecentProductIdList, read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
+import { getProductFeedSortKey } from 'Utils/productUtils';
 import {
 	getCurrentCurrency,
 	getCurrentLanguageCode,
@@ -27,18 +29,26 @@ import { isNumber } from 'Utils/validationUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveProductList,
+	receiveProductListByCity,
 	receiveRecentProductIdList,
 	requestProductList,
+	requestProductListByCity,
 	requestRecentProductIdList,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { TPersonaProductListThunkParam } from 'ReduxTypes/persona';
+import {
+	TCityProductListThunkParam,
+	TPersonaProductListThunkParam,
+} from 'ReduxTypes/persona';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	QUERY_PARAM,
 	RECENTLY_VIEWED_ENTITIES,
+	SORT_MODE_KEY,
+	SORT_TYPE,
 	SORT_TYPE_RECENTLY_VIEWED,
 } from 'Constants/constants';
 
@@ -434,6 +444,75 @@ export const fetchProductListByPersonaId =
 						url,
 					}),
 				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchProductCardsByCityCode =
+	({
+		cityCode = '',
+		limit,
+		offset,
+		sortType = SORT_MODE_KEY.POPULARITY,
+		subCategories = [],
+		pageNumber,
+	}: TCityProductListThunkParam) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state).toUpperCase();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+
+		const urlBase = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v3/cities/${cityCode}/product-cards/`;
+
+		const url = `${addQueryParamsToUrl(urlBase, {
+			language: lang,
+			offset,
+			limit,
+			subcategories: subCategories?.join(',') || '',
+			'sort-type': sortType,
+		})!}${currencyParam}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		const params = getProductFeedSortKey(sortType, subCategories);
+
+		dispatch(
+			requestProductListByCity({
+				cityCode: cityCode.toUpperCase(),
+				params,
+			}),
+		);
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveProductListByCity({
+						cityCode: cityCode.toUpperCase(),
+						params,
+						response: json,
+						nextPage: true,
+						url,
+					}),
+				);
+				const { data } = json;
+				const { total } = data;
+				if (sortType === SORT_TYPE.DISCOUNT && pageNumber) {
+					trackEvent({
+						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,
+						[ANALYTICS_PROPERTIES.PAGE_NUMBER]: pageNumber,
+						[ANALYTICS_PROPERTIES.LIMIT]: limit,
+						[ANALYTICS_PROPERTIES.TOTAL_CARDS]: total,
+					});
+				}
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

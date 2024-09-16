@@ -122,7 +122,7 @@ class DownloadSection extends React.Component {
 
 	render() {
 		return (
-			<DownloadSectionContainer>
+			<DownloadSectionContainer className='download-section-container'>
 				{this.getMiddleContent()}
 			</DownloadSectionContainer>
 		);

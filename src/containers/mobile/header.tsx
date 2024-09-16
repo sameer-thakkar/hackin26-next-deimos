@@ -117,7 +117,7 @@ const StyledMobileHeader = styled.header<{
 			(currentPage === PAGE_TYPE.EXPERIENCE && $transparentBg)
 				? 'none'
 				: `1px solid ${colors.GREY.EB}`};
-
+		box-shadow: ${({ $transparentBg }) => $transparentBg && 'none'};
 		&.with-box-shadow {
 			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 			border-bottom: none;
@@ -327,6 +327,8 @@ type HeaderElementsProps = {
 	activeModal: string | null;
 	transparentBar?: boolean;
 	setActiveModal: (activeModal: string | null) => void;
+	className?: string;
+	isCityPageRevamped?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -550,6 +552,8 @@ class HeaderElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router,
 			transparentBar,
+			className = '',
+			isCityPageRevamped,
 		} = this.props;
 		const { activeModal } = this.props;
 		if (!languageMap) return;
@@ -571,7 +575,7 @@ class HeaderElements extends React.Component<
 		return (
 			<StyledMobileHeader
 				currentPage={currentPage}
-				className='mobile-header'
+				className={'mobile-header ' + className}
 				$transparentBg={transparentBar}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}

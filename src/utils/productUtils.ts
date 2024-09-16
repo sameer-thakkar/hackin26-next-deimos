@@ -59,7 +59,7 @@ import {
 	getHumanReadableTime,
 	isDateValid,
 } from './dateUtils';
-import { formatPrice, getDecodedUrlSlugs } from './gen';
+import { formatPrice, generateFilterKey, getDecodedUrlSlugs } from './gen';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import {
 	getApiBaseUrl,
@@ -156,6 +156,7 @@ export const getProductCardClickUrl = ({
 	withBase = false,
 }) => {
 	const { tourGroupUrl } = productCard;
+	if (!tourGroupUrl) return '';
 	const bookingPageUrl = tourGroupUrl.replace(/\/tour\//, '/book/');
 	if (isOneTimeEvent(productCard)) {
 		return bookingPageUrl;
@@ -165,6 +166,10 @@ export const getProductCardClickUrl = ({
 	const cityParam = paramCity ? `?city=${paramCity}` : '';
 
 	return `${withBase ? getBaseUrl() : ''}${entitySlug}${cityParam}`;
+};
+
+export const getProductCardClickUrlV2 = ({ urlSlug }: { urlSlug: string }) => {
+	return `${getBaseUrl()}${urlSlug}`;
 };
 
 // @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
@@ -964,10 +969,9 @@ export const getSavingsString = (
 	cashback?: any,
 	saveStringOverride?: any,
 ) => {
+	if (isNaN(savings) || savings < 3) return '';
+
 	let savingsString = '';
-
-	if (isNaN(savings) || savings < 3) return savingsString;
-
 	if (cashback && !isNaN(cashback)) {
 		const saveString = strings.formatString(
 			strings.PRODUCT_CARD.SAVE,
@@ -990,6 +994,12 @@ export const getSavingsString = (
 	return savingsString;
 };
 
+export const getProductDiscountString = (savings: any) => {
+	let savingsString = '';
+
+	if (isNaN(savings) || savings < 3) return savingsString;
+	else return strings.formatString(strings.HOHO.OFF_PERCENT, savings);
+};
 export const getAvailableVariants = (product: any) =>
 	product?.variants?.filter((variant: any) => !!variant?.listingPrice);
 
@@ -1947,6 +1957,10 @@ export const isLttCollectionId = (product: any) =>
 export const isHopOnHopOffRevampEligible = (product: any) =>
 	getPrimarySubCategoryId(product) === 1011 ||
 	getPrimarySubCategoryId(product) === 1009;
+
+export const getProductFeedSortKey = (sortType: string, ids: number[] = []) => {
+	return `pf-${sortType}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
+};
 
 export const fetchBulkProducts = async ({
 	tgids,

@@ -185,7 +185,7 @@ const ReviewSection = ({
 					</ModalStoryContainer>
 				</Modal>
 			</ModalContainer>
-			<Container ref={containerRef}>
+			<Container className='review-section-container' ref={containerRef}>
 				<HeadingWrapper>
 					<Heading>
 						{strings.REVIEW_SECTION.HEADING}{' '}

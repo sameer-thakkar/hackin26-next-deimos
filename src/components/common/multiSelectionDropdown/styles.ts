@@ -164,7 +164,7 @@ export const Dropdown = styled.div<{
 	top: calc(100% + 0.625rem);
 	width: 17.5rem;
 	max-height: 23rem;
-	z-index: 100;
+	z-index: 98; //header is 100
 	background-color: ${colors.WHITE};
 	border-radius: 0.5rem;
 	overflow-x: auto;
@@ -209,46 +209,47 @@ export const Container = styled.div<{
 			}
 		}
 	}
+	@media (min-width: 768px) {
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			height: 6rem;
+			width: 17.5rem;
+			z-index: 99;
+			transition: all 0.3s;
+			${disableActions};
 
-	&::before,
-	&::after {
-		content: '';
-		position: absolute;
-		height: 6rem;
-		width: 17.5rem;
-		z-index: 101;
-		transition: all 0.3s;
-		${disableActions};
+			background: linear-gradient(
+				0deg,
+				rgba(255, 255, 255, 0) 0%,
+				#ffffff 100%
+			);
+		}
 
-		background: linear-gradient(
-			0deg,
-			rgba(255, 255, 255, 0) 0%,
-			#ffffff 100%
-		);
-	}
+		&::before {
+			visibility: ${({ $showPrevShadow, $isVisible }) =>
+				$showPrevShadow && $isVisible ? 'visible' : 'hidden'};
+			opacity: ${({ $showPrevShadow, $isVisible }) =>
+				$showPrevShadow && $isVisible ? 1 : 0};
+			top: calc(100% + 0.625rem);
+			border-radius: 0.5rem 0.5rem 0 0;
+		}
 
-	&::before {
-		visibility: ${({ $showPrevShadow, $isVisible }) =>
-			$showPrevShadow && $isVisible ? 'visible' : 'hidden'};
-		opacity: ${({ $showPrevShadow, $isVisible }) =>
-			$showPrevShadow && $isVisible ? 1 : 0};
-		top: calc(100% + 0.625rem);
-		border-radius: 0.5rem 0.5rem 0 0;
-	}
-
-	&::after {
-		visibility: ${({ $showNextShadow, $isVisible }) =>
-			$showNextShadow && $isVisible ? 'visible' : 'hidden'};
-		opacity: ${({ $showNextShadow, $isVisible }) =>
-			$showNextShadow && $isVisible ? 1 : 0};
-		top: calc(100% + 0.625rem + 23rem);
-		transform: translateY(-100%);
-		border-radius: 0 0 0.5rem 0.5rem;
-		background: linear-gradient(
-			180deg,
-			rgba(255, 255, 255, 0) 0%,
-			#ffffff 100%
-		);
+		&::after {
+			visibility: ${({ $showNextShadow, $isVisible }) =>
+				$showNextShadow && $isVisible ? 'visible' : 'hidden'};
+			opacity: ${({ $showNextShadow, $isVisible }) =>
+				$showNextShadow && $isVisible ? 1 : 0};
+			top: calc(100% + 23.625rem);
+			transform: translateY(-100%);
+			border-radius: 0 0 0.5rem 0.5rem;
+			background: linear-gradient(
+				180deg,
+				rgba(255, 255, 255, 0) 0%,
+				#ffffff 100%
+			);
+		}
 	}
 `;
 

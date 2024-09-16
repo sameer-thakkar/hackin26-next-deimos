@@ -7,13 +7,26 @@ import StickyFooter from './stickyFooter';
 
 type Props = {
 	show?: boolean;
+	isCityPageRevamped?: boolean;
 	cookies?: any;
 	transparentBar?: any;
+	headerClassName?: string;
 };
 
-const StickyHeaderFooter = ({ show, cookies, transparentBar }: Props) => (
+const StickyHeaderFooter = ({
+	show,
+	cookies,
+	transparentBar,
+	headerClassName = '',
+	isCityPageRevamped,
+}: Props) => (
 	<Conditional if={show}>
-		<Header transparentBar={transparentBar} cookies={cookies} />
+		<Header
+			className={headerClassName}
+			transparentBar={transparentBar}
+			cookies={cookies}
+			isCityPageRevamped={isCityPageRevamped}
+		/>
 		<StickyFooter />
 	</Conditional>
 );

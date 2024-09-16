@@ -1377,9 +1377,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   width: 9.75rem;
   height: 13rem;
   border-radius: 0.25rem;
+  position: relative;
 }
 
-.c56 img {
+.c56 > img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -3333,7 +3334,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -3450,7 +3451,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -3576,7 +3577,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -3702,7 +3703,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -3862,7 +3863,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -3988,7 +3989,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4141,7 +4142,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4291,7 +4292,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4441,7 +4442,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4591,7 +4592,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4751,7 +4752,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -4906,7 +4907,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -5027,7 +5028,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -5177,7 +5178,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -5297,7 +5298,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -5457,7 +5458,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -6909,7 +6910,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7040,7 +7041,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7190,7 +7191,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7340,7 +7341,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7471,7 +7472,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7621,7 +7622,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7776,7 +7777,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -7926,7 +7927,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8081,7 +8082,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Selling out fast
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8225,7 +8226,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8351,7 +8352,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8500,7 +8501,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Selling out fast
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8644,7 +8645,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8799,7 +8800,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Selling out fast
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -8943,7 +8944,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -9098,7 +9099,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 Free cancellation
               </div>
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -9248,7 +9249,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="c23 product-card"
             >
               <div
-                class="c24"
+                class="c24 product-card-image"
               >
                 <div
                   class="c25"
@@ -17461,7 +17462,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             >
               <li
                 aria-selected="true"
-                class="c94"
+                class="c94 first-cat-tab"
                 role="tab"
               >
                 <button
@@ -21487,7 +21488,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c103"
+      class="c103 download-section-container"
     >
       <div>
         <div

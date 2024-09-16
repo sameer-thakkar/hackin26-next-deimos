@@ -573,7 +573,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -690,7 +690,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -816,7 +816,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -942,7 +942,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1102,7 +1102,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1228,7 +1228,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1381,7 +1381,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1531,7 +1531,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1681,7 +1681,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1831,7 +1831,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -1991,7 +1991,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -2146,7 +2146,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -2267,7 +2267,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -2417,7 +2417,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -2537,7 +2537,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"
@@ -2697,7 +2697,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               Free cancellation
             </div>
             <div
-              class="c2"
+              class="c2 product-card-image"
             >
               <div
                 class="c3"

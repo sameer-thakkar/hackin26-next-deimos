@@ -19,6 +19,13 @@ export const globalStyles = defineGlobalStyles({
 		position: 'relative',
 		width: '100%',
 	},
+	'.revamped-header-container': {
+		padding: '0 1rem !important',
+		borderBottom: '1px solid #e2e2e2 !important',
+	},
+	'.revamped-header-container.header--transparent': {
+		borderBottom: 'none !important',
+	},
 	html: {
 		WebkitFontSmoothing: 'antialiased',
 		MozOsxFontSmoothing: 'grayscale',
@@ -696,6 +703,9 @@ export const globalStyles = defineGlobalStyles({
 			flexWrap: 'nowrap',
 			width: 'unset',
 			gridGap: 'unset',
+		},
+		'.product-card-v3 .product-card-image': {
+			borderRadius: '0.5rem !important',
 		},
 		'.product-list-wrapper .product-grid-wrapper::-webkit-scrollbar-track':
 			{

@@ -36,3 +36,18 @@ export const ChevronRight = (props: any) => {
 		</ChevronRightStyle>
 	);
 };
+
+export const BadgeSvg = () => (
+	<svg
+		width='8'
+		height='16'
+		viewBox='0 0 8 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<path
+			d='M6.14972 0.849168C6.61333 0.310087 7.28898 0 8 0V16C7.28898 16 6.61333 15.6899 6.14972 15.1508L1.68226 9.95612C0.715002 8.8314 0.715002 7.1686 1.68226 6.04388L6.14972 0.849168Z'
+			fill='#078842'
+		/>
+	</svg>
+);

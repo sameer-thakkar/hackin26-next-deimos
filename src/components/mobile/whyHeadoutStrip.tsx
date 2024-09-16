@@ -21,7 +21,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const WhyHeadoutContainer = styled.div<{
+export const WhyHeadoutContainer = styled.div<{
 	$marginTopOverride?: string;
 }>`
 	margin: 3rem 1.5rem;

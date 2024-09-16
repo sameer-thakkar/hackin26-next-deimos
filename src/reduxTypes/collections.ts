@@ -1,5 +1,7 @@
 import { ActionTypes } from 'Actions/actions';
 
+import { TCollectionCardV2 } from './collection';
+
 interface requestCollectionByIdAction {
 	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_ID;
 	collectionId: number;
@@ -44,12 +46,19 @@ export type CollectionByIdStoreType = {
 	byId: any;
 	byCityCode: any;
 	byCardIds: any;
+	byCardIdsV2: { [id: number]: TCollectionCardV2 };
 	byCategoryId: object;
 	bySubcategoryId: object;
 	byCityCodeAndPersonaId: object;
 	status: any;
 };
 
+export type CollectionListStoreType = {
+	byCityCode: any;
+};
+export type ProductsListStoreType = {
+	[cityCode: string]: any;
+};
 interface requestCollectionByCategoryId {
 	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CATEGORY_ID;
 	cityCode: string;

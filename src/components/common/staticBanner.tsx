@@ -172,7 +172,10 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 					{strings.HOME_PAGE_BANNER_HEADING}
 				</BannerHeading>
 				{isMobile ? (
-					<Searchbox searchLocation={SEARCH_LOCATION.MID} />
+					<Searchbox
+						searchLocation={SEARCH_LOCATION.MID}
+						transparentSearchButton={true}
+					/>
 				) : (
 					<UniversalSearch {...searchBarProps} />
 				)}

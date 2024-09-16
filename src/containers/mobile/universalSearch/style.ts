@@ -40,7 +40,7 @@ export const SearchInputContainer = styled.div`
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 0.5rem;
 	background: ${colors.WHITE};
-	width: calc(100vw - 2rem);
+	width: 100%;
 	transition: width 3s linear;
 
 	&.focused-input {

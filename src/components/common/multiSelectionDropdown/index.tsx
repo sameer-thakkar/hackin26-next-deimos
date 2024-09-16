@@ -41,6 +41,9 @@ const MultiSelectionDropDown = ({
 	className,
 	isDesktop,
 	onReset,
+	onApply,
+	drawerAsPortal = false,
+	onDropdownClick,
 }: TProps) => {
 	const [isVisible, setIsVisible] = useState(false);
 	const [showPrevShadow, setShowPrevShadow] = useState(false);
@@ -52,6 +55,10 @@ const MultiSelectionDropDown = ({
 	useCaptureClickOutside(containerRef, () => setIsVisible(false), [
 		buttonRef,
 	]);
+	const handleApply = () => {
+		onApply?.();
+		setIsVisible(false);
+	};
 
 	useEffect(() => {
 		if (options.length === 0) return;
@@ -128,7 +135,10 @@ const MultiSelectionDropDown = ({
 			$isSelected={numberOfSelectedItems > 0}
 		>
 			<StyledButton
-				onClick={() => setIsVisible(!isVisible)}
+				onClick={() => {
+					setIsVisible(!isVisible);
+					onDropdownClick?.();
+				}}
 				ref={buttonRef}
 			>
 				<CountContainer $isVisible={numberOfSelectedItems > 0}>
@@ -162,10 +172,11 @@ const MultiSelectionDropDown = ({
 								size='medium'
 								color='purps'
 								variant='primary'
-								onClick={() => setIsVisible(false)}
+								onClick={handleApply}
 							/>
 						</ButtonsContainer>
 					}
+					asPortal={drawerAsPortal}
 				>
 					<BottomSheetHeader>
 						<BottomSheetHeaderText>

@@ -20,6 +20,10 @@ export const PT = {
 		title: 'Melhores experiências em {0}',
 		description: 'Atividades escolhidas a dedo só para você',
 	},
+	CITY_PAGE_TOP_EXP: 'As melhores experiências',
+	CITY_PAGE_TOP_ATTR: 'As melhores atrações',
+	ONE_EXP_TO_EXPLORE: '{0} experiência para explorar',
+	TOTAL_EXPS_TO_EXPLORE: '{0} experiências para explorar',
 	BROWSE_BY_CATEGORIES: 'Buscar por categorias',
 	CTP_CFP_THIS_WEEK_ONLY: 'Apenas Esta Semana',
 	CTP_CFP_RECENTLY_CHECKED: 'Vistos recentemente',
@@ -2223,7 +2227,15 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
 		FEE: 'Taxa',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Caminhe por ruas charmosas, saboreie macarons à beira do Sena e maravilhe-se com a Torre Eiffel.',
+		DUBAI: 'Suba nas alturas do Burj Khalifa, atravesse desertos, compre nos souks e relaxe nas praias.',
+		ROME: 'Jogue uma moeda na Fonte de Trevi, explore o Coliseu e delicie-se com um gelato.',
+		SINGAPORE:
+			'Passeie pela Marina Bay, saboreie a comida dos hawker centers e visite os jardins futuristas.',
+		BARCELONA:
+			'Passeie pelas Ramblas, maravilhe-se com a Sagrada Família e experimente deliciosas tapas.',
+  },
 	COMMON_PAX_AVAILABILITY:
 		'Desculpe, você só pode reservar até {0} ingressos para esta experiência.',
 	PAX_AVAILABILITY:

@@ -7,7 +7,7 @@ import { Container as HeaderContainer } from 'Containers/common/personaAffinity/
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const SwiperContainer = styled.div`
+export const SwiperContainer = styled.div<{ $stickyTop?: string }>`
 	display: flex;
 	flex-direction: row;
 	width: 75rem;
@@ -76,6 +76,14 @@ export const SwiperContainer = styled.div`
 		&::-webkit-scrollbar {
 			display: none;
 		}
+		${({ $stickyTop }) =>
+			$stickyTop &&
+			`
+			position: sticky;
+			top: ${$stickyTop};
+			background: white;
+			padding-block: 0.75rem; 
+		`}
 	}
 `;
 

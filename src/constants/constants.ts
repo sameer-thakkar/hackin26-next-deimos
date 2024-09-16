@@ -643,6 +643,7 @@ export const SORT_TYPE = {
 	TRENDING: 'TRENDING',
 	CHRONOLOGICAL: 'CHRONOLOGICAL',
 	RECOMMENDED: 'RECOMMENDED',
+	DISCOUNT: 'DISCOUNT',
 };
 
 export const SORT_ORDER = {
@@ -1044,6 +1045,7 @@ export const getDescriptorsMap = () => ({
 
 export const DESCRIPTORS = {
 	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',
+	FREE_CANCELLATION: 'FREE_CANCELLATION',
 };
 
 export const PROFILE_PAGE_TAB = {
@@ -1447,6 +1449,7 @@ export const PRODUCTS_GRID_DEFAULT_COUNT = 8;
 export const HEADOUT_PICKS_EXPERIENCES = 20;
 export const TOP_DESTINATIONS_COUNT = 30;
 export const TOP_ATTRACTIONS_COUNT = 10;
+export const TOP_EXPERIENCES_COUNT = 10;
 export const NEAR_BY_CITIES_COUNT = 10;
 
 export const INVENTORY_STATUS = {
@@ -2213,6 +2216,7 @@ export const DESKTOP_HEADER_Z_INDEX = 100;
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
 
 export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
+export const CITY_PAGE_CONTENT_START_ID = 'city-page-content-start';
 
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',
@@ -2682,6 +2686,34 @@ export const HOHO_V2_ALLOWED_CITIES = ['BARCELONA', 'PARIS', 'ROME', 'LONDON'];
 
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
+
+export const COLLECTION_CARD_RANK_FONTS = [
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/1.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/2.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/3.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/4.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/5.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/6.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/7.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/8.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/9.svg',
+	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/10.svg',
+];
+
+export const CITY_COLLECTION_SORT_TYPES = {
+	POPULAR: 'POPULAR',
+};
+
+export const TOFU_CITY_PAGE_EXP_CITY_CODES = [
+	'PARIS',
+	'DUBAI',
+	'ROME',
+	'SINGAPORE',
+	'BARCELONA',
+];
+
+export const CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT = 20;
+export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
 
 export const TOURID_WITH_FEES = [
 	15975, 39382, 27607, 31586, 15364, 27784, 729, 13876, 13827, 26842, 4649,

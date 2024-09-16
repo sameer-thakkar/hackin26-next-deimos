@@ -13,9 +13,20 @@ export type TMultiSelectionFilterProps = {
 		options: TMultiSelectionFilterOptionItem[],
 		selectionConfig: boolean[],
 	) => void;
+	onApply?: (
+		options: TMultiSelectionFilterOptionItem[],
+		selectionConfig: boolean[],
+	) => void;
+	onMultiSelectDropdownClick?: () => void;
+	onMultiOptionClick?: (
+		categoryId: number | string,
+		categoryName: string,
+		isSelected: boolean,
+	) => void;
 	showDropdown?: boolean;
 	useUrlUpdates?: boolean;
 	urlConfigKey?: string;
+	stickyTop?: string;
 };
 
 export type TMultiSelectionFilterOptionItem = {

@@ -60,6 +60,7 @@ export const requestProductList = ({ cityCode, params }: any) => ({
 	params,
 	type: ActionTypes.REQUEST_PRODUCT_LIST,
 });
+
 export const requestRecentProductIdList = (payload: {
 	cityCode: string;
 	params: string;
@@ -67,6 +68,49 @@ export const requestRecentProductIdList = (payload: {
 	...payload,
 	type: ActionTypes.REQUEST_PRODUCT_LIST,
 });
+
+export const requestProductListByCity = ({
+	cityCode,
+	params,
+}: {
+	cityCode: string;
+	params: string;
+}) => ({
+	cityCode,
+	params,
+	type: ActionTypes.REQUEST_PRODUCT_LIST_BY_CITY,
+});
+export const receiveProductListByCity = ({
+	cityCode,
+	params,
+	response,
+	nextPage = false,
+	url,
+}: {
+	cityCode: string;
+	params: string;
+	response: any;
+	nextPage: boolean;
+	url: string;
+}) => {
+	const { result } = response;
+	const { productCards } = result;
+	const { items, ...rest } = productCards;
+	const productIdList = items.map((item: any) => item.id);
+
+	return {
+		cityCode,
+		params,
+		productCards: items,
+		nextPage,
+		productIdList,
+		type: ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY,
+		receivedAt: Date.now(),
+		isFetching: false,
+		url,
+		...rest,
+	};
+};
 
 export const receiveProductList = ({
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message

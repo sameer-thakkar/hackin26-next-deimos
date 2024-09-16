@@ -1,6 +1,13 @@
 import { ActionTypes } from 'Actions/actions';
+import { CollectionListStoreType } from 'ReduxTypes/collections';
 
-export const collectionsList = (state = {}, action: any) => {
+const initialState = {
+	byCityCode: {},
+};
+export const collectionsList = (
+	state: CollectionListStoreType = initialState,
+	action: any,
+) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_COLLECTIONS_LIST: {
 			const { params } = action.payload;
@@ -44,6 +51,67 @@ export const collectionsList = (state = {}, action: any) => {
 			return {
 				...state,
 				[params]: partialMap,
+			};
+		}
+		case ActionTypes.REQUEST_COLLECTIONS_LIST_BY_CITY: {
+			const { params, cityCode } = action.payload;
+			const map = { isFetching: true };
+			return {
+				...state,
+				byCityCode: {
+					...state.byCityCode,
+					[cityCode]: {
+						...state.byCityCode?.[cityCode],
+						[params]: {
+							...state.byCityCode?.[cityCode]?.[params],
+							...map,
+						},
+					},
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_LIST_BY_CITY: {
+			const {
+				params,
+				metaData,
+				pageData: lastUpdatedPageInfo,
+				response,
+				receivedAt,
+				cityCode,
+				...rest
+			} = action.payload;
+			const { result } = response;
+			const { collectionCards } = result;
+			const { items, nextOffset, prevOffset, total, prevUrl, nextUrl } =
+				collectionCards;
+
+			const collectionIdList = items?.map(({ id }: { id: string }) => id);
+			const partialMap = {
+				metaData,
+				lastUpdatedPageInfo,
+				collectionIdList,
+				receivedAt,
+				nextOffset,
+				prevOffset,
+				total,
+				prevUrl,
+				nextUrl,
+				isFetching: false,
+				...rest,
+			};
+
+			return {
+				...state,
+				byCityCode: {
+					...state.byCityCode,
+					[cityCode]: {
+						...state.byCityCode?.[cityCode],
+						[params]: {
+							...state.byCityCode?.[cityCode]?.[params],
+							...partialMap,
+						},
+					},
+				},
 			};
 		}
 

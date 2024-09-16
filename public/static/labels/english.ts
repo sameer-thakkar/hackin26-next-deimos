@@ -21,6 +21,13 @@ export const EN = {
 		title: 'Top experiences in {0}',
 		description: 'Handpicked curated activities just for you',
 	},
+	CITY_PAGE_TOP_EXP: 'Top experiences',
+	CITY_PAGE_TOP_ATTR: 'Top attractions',
+	ONE_EXP_TO_EXPLORE: '{0} experience to explore',
+	TOTAL_EXPS_TO_EXPLORE: '{0} experiences to explore',
+	FILTER_POPUP: 'Filter',
+	CLEAR_ALL: 'Clear all',
+
 	CTP_CFP_THIS_WEEK_ONLY: 'This Week Only',
 	CTP_CFP_RECENTLY_CHECKED: 'You recently checked out',
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2268,7 +2275,15 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
 		FEE: 'Fee',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Stroll charming streets, savor macarons by the Seine and marvel at the sparkling Eiffel Tower.',
+		DUBAI: 'Ascend Burj Khalifa, dash across golden deserts, shop in souks and unwind on Jumeirah beaches.',
+		ROME: 'Toss a coin in Trevi Fountain, explore the Colosseum and indulge in gelato by the Spanish Steps.',
+		SINGAPORE:
+			'Wander through Marina Bay, savor street food at hawker centers and marvel at futuristic gardens.',
+		BARCELONA:
+			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
+  },
 	COMMON_PAX_AVAILABILITY:
 		'Sorry, you can only book up to {0} tickets for this experience.',
 	PAX_AVAILABILITY:

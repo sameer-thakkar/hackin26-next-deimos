@@ -240,6 +240,7 @@ export const hifiReduxInitialState = {
 			'3023': hifiProductApiMock,
 		},
 		byCardId: {},
+		byCardIdV2: {},
 		byIdInEnglish: {},
 		status: {
 			isFetching: {
@@ -327,6 +328,7 @@ export const lofiReduxInitialState = {
 			'508': lofiProductApiMock,
 		},
 		byCardId: {},
+		byCardIdV2: {},
 		byIdInEnglish: {},
 		status: {
 			isFetching: {
@@ -2114,6 +2116,7 @@ export const comboReduxInitialState = {
 			},
 		},
 		byCardId: {},
+		byCardIdV2: {},
 		byIdInEnglish: {},
 		status: {
 			isFetching: {

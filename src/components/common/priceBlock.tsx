@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,12 +8,24 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
 
-import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
+import {
+	getProductDiscountString,
+	getSavingsPercent,
+	getSavingsString,
+} from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const DiscountTag = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DiscountTag' */
+			'Components/common/discountTag'
+		),
+);
 
 export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	display: grid;
@@ -90,6 +103,7 @@ type PriceBlockProps = {
 	addOfferMetaData?: boolean;
 	isPinnedCard?: boolean;
 	showBestDiscount?: boolean;
+	newDiscountTag?: boolean;
 };
 
 const PriceBlock = ({
@@ -103,6 +117,7 @@ const PriceBlock = ({
 	addOfferMetaData = false,
 	isPinnedCard = false,
 	showBestDiscount = false,
+	newDiscountTag = false,
 }: PriceBlockProps) => {
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
@@ -120,11 +135,9 @@ const PriceBlock = ({
 		: getSavingsPercent({ originalPrice, finalPrice });
 
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
-	const savingsString = getSavingsString(
-		savings,
-		cashback,
-		saveStringOverride,
-	);
+	const savingsString = newDiscountTag
+		? getProductDiscountString(savings)
+		: getSavingsString(savings, cashback, saveStringOverride);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
@@ -153,7 +166,11 @@ const PriceBlock = ({
 					showScratchPrice
 				}
 			>
-				<SavedTag>{savingsString}</SavedTag>
+				{newDiscountTag ? (
+					<DiscountTag discount={savingsString} />
+				) : (
+					<SavedTag>{savingsString}</SavedTag>
+				)}
 			</Conditional>
 		</>
 	);

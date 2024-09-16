@@ -119,7 +119,7 @@ const MustDoThingsSection = ({
 		<Conditional
 			if={filteredCollections.length >= MUST_DO_THINGS_CARDS_COUNT.MIN}
 		>
-			<SectionContainer>
+			<SectionContainer className='must-do-section-container'>
 				<FeedSectionHeader
 					title={sectionHeading}
 					headingType='h2'

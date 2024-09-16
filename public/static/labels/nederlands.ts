@@ -20,6 +20,10 @@ export const NL = {
 		title: 'De beste ervaringen in {0}',
 		description: 'Zorgvuldig gekozen activiteiten speciaal voor jou',
 	},
+	CITY_PAGE_TOP_EXP: 'Topervaringen',
+	CITY_PAGE_TOP_ATTR: 'Topbezienswaardigheden',
+	ONE_EXP_TO_EXPLORE: '{0} ervaring om te ontdekken',
+	TOTAL_EXPS_TO_EXPLORE: '{0} ervaringen om te ontdekken',
 	BROWSE_BY_CATEGORIES: 'Zoeken per categorie',
 	CTP_CFP_THIS_WEEK_ONLY: 'Alleen deze week geldig',
 	CTP_CFP_RECENTLY_CHECKED: 'Recent bekeken',
@@ -2202,7 +2206,15 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SEAT_RESERVATION_FEE: 'Stoelreservering',
 		FEE: 'Kosten',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Wandel door charmante straatjes, proef macarons aan de Seine en bewonder de fonkelende Eiffeltoren.',
+		DUBAI: 'Beklim Burj Khalifa, scheur door woestijnen, shop in souks en relax op de stranden van Jumeirah.',
+		ROME: 'Verken de Trevifontein en het Colosseum of smul van een gelato bij de Spaanse Trappen.',
+		SINGAPORE:
+			'Dwaal door Marina Bay, geniet van streetfood in hawkercenters en bewonder futuristische tuinen.',
+		BARCELONA:
+			'Wandel langs Las Ramblas, bewonder de Sagrada Familia, eet tapas en geniet van de zon.',
+	},
 	COMMON_PAX_AVAILABILITY:
 		'Shared inventory across pax-types: Je kunt maximaal {0} tickets voor deze ervaring boeken.',
 	PAX_AVAILABILITY:

@@ -22,6 +22,10 @@ export const FR = {
 		title: 'Meilleures expériences à {0}',
 		description: 'Des activités triées sur le volet pour vous',
 	},
+	CITY_PAGE_TOP_EXP: 'Meilleures expériences',
+	CITY_PAGE_TOP_ATTR: 'Meilleures attractions',
+	ONE_EXP_TO_EXPLORE: '{0} expérience à explorer',
+	TOTAL_EXPS_TO_EXPLORE: '{0} expériences à explorer',
 	CTP_CFP_THIS_WEEK_ONLY: 'Uniquement cette semaine',
 	CTP_CFP_RECENTLY_CHECKED: 'Vous avez récemment consulté',
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2242,7 +2246,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SEAT_RESERVATION_FEE: 'Frais de réservation de siège',
 		FEE: 'Frais',
 	},
-
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Flânez dans les rues, dégustez des macarons le long de la Seine et admirez la tour Eiffel.',
+		DUBAI: 'Gravissez le Burj Khalifa, arpentez les déserts et les souks et prélassez-vous à Jumeirah.',
+		ROME: " Avec une glace, flânez de la place d'Espagne au Colisée en passant par la fontaine de Trevi.",
+		SINGAPORE:
+			'Promenez-vous dans Marina Bay, savourez la cuisine de rue et admirez les jardins futuristes.',
+		BARCELONA:
+			'Flânez sur Las Ramblas, admirez la Sagrada Familia, mangez des tapas et profitez du soleil.',
+  },
 	COMMON_PAX_AVAILABILITY:
 		'Désolé, vous ne pouvez réserver que {0} billets pour cette expérience.',
 	PAX_AVAILABILITY:

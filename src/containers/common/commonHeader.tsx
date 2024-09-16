@@ -1,22 +1,31 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import classNames from 'classnames';
 
+import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { getCurrentCityCode } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isCityPageUrl,
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
 import {
+	CITY_PAGE_CONTENT_START_ID,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
+	PAGE_TYPE,
+	TOFU_CITY_PAGE_EXP_CITY_CODES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -53,16 +62,28 @@ const CommonHeader = (props: any) => {
 		router: { query, pathname, asPath },
 		currentPage,
 	} = props;
+	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
+	const showRevampedCityPage =
+		useABTesting({
+			shouldResolveVariant:
+				currentPage === PAGE_TYPE.CITY &&
+				TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
+			EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+			noTrack: true,
+		}) === VARIANTS.CITY_PAGE_REVAMPED;
+
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
+	const isCityPageRevamped =
+		isCityPageUrl(location.pathname) && showRevampedCityPage;
 	const [transparentBar, setTransparentBar] = useState(
-		isHomePage || isExperiencePage,
+		isHomePage || isExperiencePage || isCityPageRevamped,
 	);
 
 	useEffect(() => {
-		if (!isHomePage && !isExperiencePage) return;
+		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
@@ -78,7 +99,9 @@ const CommonHeader = (props: any) => {
 
 		const contentID = isHomePage
 			? HOME_PAGE_CONTENT_START_ID
-			: EXPERIENCE_PAGE_CONTENT_START_ID;
+			: isExperiencePage
+			? EXPERIENCE_PAGE_CONTENT_START_ID
+			: CITY_PAGE_CONTENT_START_ID;
 
 		deseparatelyGetDomEl('#' + contentID, 5, 500)
 			.then(domEl => {
@@ -90,7 +113,7 @@ const CommonHeader = (props: any) => {
 		return () => {
 			observer.disconnect();
 		};
-	}, [isHomePage, isExperiencePage]);
+	}, [isHomePage, isExperiencePage, isCityPageRevamped]);
 
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
@@ -111,6 +134,11 @@ const CommonHeader = (props: any) => {
 			// @ts-expect-error TS(2322): Type '{ key: string; show: boolean; location: { qu... Remove this comment to see the full error message
 			location={location}
 			transparentBar={transparentBar}
+			headerClassName={classNames({
+				'header--transparent': transparentBar,
+				'revamped-header-container': isCityPageRevamped,
+			})}
+			isCityPageRevamped={isCityPageRevamped}
 		/>
 	);
 

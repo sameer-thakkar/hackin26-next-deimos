@@ -2,6 +2,8 @@
 import Experiment from 'Utils/experiments/experiment';
 
 export const VARIANTS = {
+	CITY_PAGE_OLD: 'Control',
+	CITY_PAGE_REVAMPED: 'Treatment',
 	CONTROL: 'Control',
 	DISABLE_GOOGLE_PAY: 'Control',
 	ENABLE_GOOGLE_PAY: 'Treatment',
@@ -48,6 +50,7 @@ const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
 const BROADWAY_SVG_EXPERIMENT = 'Broadway SVG Section Selection';
 const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 const DE_IT_CTA_COPY = 'DE IT CTA Copy v2';
+const TOFU_CITY_PAGE = 'Tofu City Page Revamp';
 
 export const EXPERIMENT_NAMES = {
 	BROADWAY_SVG_EXPERIMENT,
@@ -66,6 +69,7 @@ export const EXPERIMENT_NAMES = {
 	SEARCH_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
+	TOFU_CITY_PAGE,
 };
 
 export const EXPERIMENTS = {
@@ -143,6 +147,11 @@ export const EXPERIMENTS = {
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
+	),
+	[TOFU_CITY_PAGE]: new Experiment(
+		TOFU_CITY_PAGE,
+		[VARIANTS.CITY_PAGE_REVAMPED, VARIANTS.CITY_PAGE_OLD],
 		[0, 100],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(

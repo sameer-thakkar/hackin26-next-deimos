@@ -1,5 +1,7 @@
 import { DefaultRootState } from 'react-redux';
 
+import { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
+
 import { combineUnique, customMergeDeep } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
@@ -7,6 +9,7 @@ import { ActionTypes } from 'Actions/actions';
 export interface State extends DefaultRootState {
 	byId: object;
 	byCardId: object;
+	byCardIdV2: { [id: number]: TProductCardDataV2 };
 	byIdInEnglish: object;
 	status: {
 		isFetching: {
@@ -20,6 +23,7 @@ export interface State extends DefaultRootState {
 export const initialState: State = {
 	byId: {},
 	byCardId: {},
+	byCardIdV2: {},
 	byIdInEnglish: {},
 	status: { isFetching: { byId: {}, byIds: {} } },
 	productPageExperimentVariant: null,
@@ -56,6 +60,33 @@ const addProductCardsToState = (state: State, productCards: any) => {
 	};
 };
 
+const addProductCardsToStateV2 = (
+	state: State,
+	productCards: TProductCardDataV2[],
+) => {
+	const productCardsById = productCards.reduce((acc: any, product: any) => {
+		const { id } = product;
+		return {
+			...acc,
+			[id.toString()]: product,
+		};
+	}, {});
+	return {
+		...state,
+		byCardIdV2: {
+			...state.byCardIdV2,
+			...productCardsById,
+		},
+		status: {
+			...state['status'],
+			isFetching: {
+				...state['status']['isFetching'],
+				byCardIdV2: false,
+			},
+		},
+	};
+};
+
 export const productStore = (state = initialState, action: any) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCTS:
@@ -77,9 +108,12 @@ export const productStore = (state = initialState, action: any) => {
 			return addProductCardsToState(state, productCards);
 		}
 		case ActionTypes.RECEIVE_SIMILAR_PRODUCTS:
-		case ActionTypes.RECEIVE_PRODUCT_LIST: {
+		case ActionTypes.RECEIVE_PRODUCT_LIST:
 			const { productCards } = action;
 			return addProductCardsToState(state, productCards);
+		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY: {
+			const { productCards } = action;
+			return addProductCardsToStateV2(state, productCards);
 		}
 		case ActionTypes.REQUEST_PRODUCT: {
 			return {
