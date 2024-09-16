@@ -136,6 +136,11 @@ const HopOnHopOffSelectScreenMobile = ({
 			return;
 		}
 
+		trackEvent({
+			eventName: 'Select Page CTA Clicked',
+			Label: 'Next',
+			'Drawer Type': 'Main Drawer',
+		});
 		Router.push(nextRoute, nextUrl);
 	};
 

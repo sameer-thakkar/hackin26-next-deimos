@@ -249,6 +249,7 @@ class BookingFlowData extends Component<
 			domainConfig,
 			// @ts-expect-error TS(2339): Property 'getInventoryData' does not exist on type... Remove this comment to see the full error message
 			getInventoryData,
+			showHoHoExperimentV2,
 		} = this.props;
 		const {
 			id,
@@ -274,7 +275,7 @@ class BookingFlowData extends Component<
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
-		const { variants } = product;
+		const { variants, city } = product;
 		const variant = variants.filter(
 			(variant: any) => String(variant.id) === String(variantId),
 		)?.[0];
@@ -361,25 +362,36 @@ class BookingFlowData extends Component<
 				(person: any) => person.type === 'GENERAL',
 			)[0] ?? { listingPrice: null };
 
-			trackEvent({
-				eventName: isBroadway
-					? 'Seatmap Section Selected'
-					: 'Experience Tour Selected',
-				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
-				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
-				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
-				'Seat Section': isBroadway ? variant?.name : undefined,
-				'Section Price': isBroadway ? price : undefined,
-				'Seats Left': isBroadway
-					? selectedInventory.paxAvailability[0].remaining
-					: undefined,
-				'Other Info': isBroadway ? null : undefined,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
-					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
-				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-			});
+			const isHopOnHopOff =
+				product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
+				typeof window !== 'undefined' &&
+				window.location.href.includes('hop-on-hop-off') &&
+				(HOHO_ALLOWED_CITIES.includes(city?.code) ||
+					showHoHoExperimentV2);
+
+			if (!isHopOnHopOff) {
+				trackEvent({
+					eventName: isBroadway
+						? 'Seatmap Section Selected'
+						: 'Experience Tour Selected',
+					[ANALYTICS_PROPERTIES.TGID]: Number(id),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+					[ANALYTICS_PROPERTIES.TID]: Number(tourId),
+					[ANALYTICS_PROPERTIES.VID]: Number(variantId),
+					'Seat Section': isBroadway ? variant?.name : undefined,
+					'Section Price': isBroadway ? price : undefined,
+					'Seats Left': isBroadway
+						? selectedInventory.paxAvailability[0].remaining
+						: undefined,
+					'Other Info': isBroadway ? null : undefined,
+					[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
+						isDefaultTour || isDefaultVariant
+							? 'Automatic'
+							: 'User',
+					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+					[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+				});
+			}
 		}
 		if (
 			prevSelectionMap &&

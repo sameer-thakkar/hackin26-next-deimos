@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
@@ -52,6 +52,10 @@ const sortAttractions = (
 
 const AttractionsCarousel = (props: TAttractionsCarousel) => {
 	const { routeSectionsData, index, showHoHoExperimentV2, tgid } = props;
+
+	const galleryRef = useRef<HTMLDivElement>(null);
+	const hasScrolled = useRef(false);
+
 	const isDesktop =
 		useSelector(state => getDeviceType(state)) === DEVICE_TYPE.DESKTOP;
 
@@ -89,6 +93,28 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 			key={attraction.name}
 		/>
 	));
+
+	useEffect(() => {
+		const handleScroll = () => {
+			if (!hasScrolled.current) {
+				trackEvent({
+					eventName: 'Top Attractions Carousel Scrolled',
+				});
+				hasScrolled.current = true;
+			}
+		};
+
+		if (galleryRef.current) {
+			galleryRef.current.addEventListener('scroll', handleScroll);
+		}
+
+		return () => {
+			if (galleryRef.current) {
+				galleryRef.current.removeEventListener('scroll', handleScroll);
+			}
+		};
+	}, []);
+
 	return (
 		<CarouselSection key={index}>
 			<CarouselContainer>
@@ -118,7 +144,9 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 						>
 							{topAttractions}
 						</Swiper>
-						<Gallery $singleRow={true}>{topAttractions}</Gallery>
+						<Gallery $singleRow={true} ref={galleryRef}>
+							{topAttractions}
+						</Gallery>
 					</RenderOneOf>
 				</SwiperContainer>
 			</CarouselContainer>

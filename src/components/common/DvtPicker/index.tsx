@@ -208,6 +208,27 @@ export const useDvtPicker = () => {
 			const { name, listingPrice } = selectedVariant ?? {};
 			const { bestDiscount } = listingPrice ?? {};
 
+			const getEntryTimeType = () => {
+				const isSingleTime = timeSlots.length === 1;
+				if (selectedInventoryType?.startsWith?.('FLEXIBLE_START')) {
+					return 'Flexible Time';
+				}
+				if (isSingleTime) {
+					return 'Single Time';
+				}
+				return 'Fixed Time';
+			};
+
+			if(triggeredBy === 'User') {
+				trackEvent({
+					eventName: 'Variant Card Clicked',
+					[ANALYTICS_PROPERTIES.TID]: tourId,
+					[ANALYTICS_PROPERTIES.VID]: variantId,
+					[ANALYTICS_PROPERTIES.DISCOUNT]: bestDiscount > 0,
+					[ANALYTICS_PROPERTIES.RANKING]: index! + 1,
+					'Tour Entry Time': getEntryTimeType(),
+				});
+			}
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.EXPERIENCE_TOUR_SELECTED,
 				[ANALYTICS_PROPERTIES.VARIANT_ID]: variantId,
