@@ -52,7 +52,7 @@ export const ReactSelectStyles = createGlobalStyle`
         width: 97%;
     }
     .react-select__input input {
-        left: 1.6rem;
+        left: 14px;
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
