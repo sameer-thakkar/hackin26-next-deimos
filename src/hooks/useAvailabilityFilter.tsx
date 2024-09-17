@@ -1,4 +1,4 @@
-import { useEffect, useMemo,useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 
 import fetch from 'Utils/fetchWrapper';
@@ -71,12 +71,12 @@ const useAvailabilityFilter = (
 
 		let availableToday = false;
 		let availableTomorrow = false;
-		let availableOnAnyDate = false;
 
 		const filteredIds: number[] = [];
 
 		productIds.forEach(productId => {
 			const productData = apiData.data[productId];
+
 			if (productData) {
 				const { dates } = productData;
 
@@ -92,18 +92,6 @@ const useAvailabilityFilter = (
 					isAvailableTomorrow &&
 					dates[tomorrow].availableTourIds.length > 0;
 
-				const availableOnAnyOtherDate = Object.keys(dates).some(
-					date => {
-						const dateData = dates[date];
-						const hasAvailableTours =
-							dateData && dateData.availableTourIds;
-						return (
-							hasAvailableTours &&
-							dateData.availableTourIds.length > 0
-						);
-					},
-				);
-
 				if (hasToursToday) {
 					availableToday = true;
 				}
@@ -112,24 +100,20 @@ const useAvailabilityFilter = (
 					availableTomorrow = true;
 				}
 
-				if (availableOnAnyOtherDate) {
-					availableOnAnyDate = true;
-				}
-
-				if (filter === 'all' && availableOnAnyOtherDate) {
-					filteredIds.push(productId);
-				} else if (filter === 'today' && hasToursToday) {
+				// Only push IDs for the currently selected filter
+				if (filter === 'today' && hasToursToday) {
 					filteredIds.push(productId);
 				} else if (filter === 'tomorrow' && hasToursTomorrow) {
+					filteredIds.push(productId);
+				} else if (filter === 'all') {
 					filteredIds.push(productId);
 				}
 			}
 		});
 
 		// Determine available filters based on availability
-		const filters: AvailabilityFilters[] = [];
+		const filters: AvailabilityFilters[] = ['all'];
 
-		if (availableOnAnyDate) filters.push('all');
 		if (availableToday) filters.push('today');
 		if (availableTomorrow) filters.push('tomorrow');
 
