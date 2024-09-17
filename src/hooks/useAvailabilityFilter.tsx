@@ -7,7 +7,10 @@ import { getApiBaseUrl } from 'Utils/urlUtils';
 type AvailabilityFilters = 'all' | 'today' | 'tomorrow';
 
 interface ApiResponse {
-	data: Record<number, { dates: Record<string, any> }>;
+	data: Record<
+		number,
+		{ dates: Record<string, { availableTourIds: number[] }> }
+	>;
 }
 
 /**
@@ -18,14 +21,16 @@ interface ApiResponse {
  * @param {string} fromDate - The start date for availability filter in 'YYYY-MM-DD' format.
  * @param {string} toDate - The end date for availability filter in 'YYYY-MM-DD' format.
  * @param {AvailabilityFilters} [filter='all'] - The type of filter to apply (e.g., 'all', 'today', 'tomorrow').
+ * @param {boolean} isBot - Whether the request is from a bot. If true, it returns productIds directly.
  *
- * @returns {number[]} An array of filtered availability objects.
+ * @returns {object} - { availableProductIds, availableFilters, fetchingData }
  */
 const useAvailabilityFilter = (
 	productIds: number[],
 	fromDate: string,
 	toDate: string,
 	filter: AvailabilityFilters = 'all',
+	isBot: boolean = false,
 ) => {
 	const [fetchingData, setFetchingData] = useState(true);
 	const [apiData, setApiData] = useState<ApiResponse | null>(null);
@@ -34,11 +39,17 @@ const useAvailabilityFilter = (
 	);
 	const [availableFilters, setAvailableFilters] = useState<
 		AvailabilityFilters[]
-	>([]);
+	>(['all']);
 
-	// Fetch the API data only once on mount
+	// Fetch the API data only once on mount, unless it's a bot
 	useEffect(() => {
 		const fetchAvailability = async () => {
+			if (isBot) {
+				setAvailableProductIds(productIds);
+				setFetchingData(false);
+				return;
+			}
+
 			try {
 				const params = new URLSearchParams({
 					'tour-group-ids': productIds.join(','),
@@ -60,11 +71,11 @@ const useAvailabilityFilter = (
 		};
 
 		fetchAvailability();
-	}, []); // Empty dependency array ensures this effect runs only once
+	}, [isBot, productIds, fromDate, toDate]);
 
 	// Memoize the filtered product IDs based on the current filter
 	const filteredProductIds = useMemo(() => {
-		if (!apiData) return [];
+		if (!apiData || isBot) return productIds;
 
 		const today = dayjs().format('YYYY-MM-DD');
 		const tomorrow = dayjs().add(1, 'day').format('YYYY-MM-DD');
@@ -76,31 +87,18 @@ const useAvailabilityFilter = (
 
 		productIds.forEach(productId => {
 			const productData = apiData.data[productId];
-
 			if (productData) {
 				const { dates } = productData;
 
-				const isAvailableToday =
-					dates[today] && dates[today].availableTourIds;
 				const hasToursToday =
-					isAvailableToday &&
-					dates[today].availableTourIds.length > 0;
-
-				const isAvailableTomorrow =
-					dates[tomorrow] && dates[tomorrow].availableTourIds;
+					dates[today] && dates[today].availableTourIds.length > 0;
 				const hasToursTomorrow =
-					isAvailableTomorrow &&
+					dates[tomorrow] &&
 					dates[tomorrow].availableTourIds.length > 0;
 
-				if (hasToursToday) {
-					availableToday = true;
-				}
+				if (hasToursToday) availableToday = true;
+				if (hasToursTomorrow) availableTomorrow = true;
 
-				if (hasToursTomorrow) {
-					availableTomorrow = true;
-				}
-
-				// Only push IDs for the currently selected filter
 				if (filter === 'today' && hasToursToday) {
 					filteredIds.push(productId);
 				} else if (filter === 'tomorrow' && hasToursTomorrow) {
@@ -111,16 +109,15 @@ const useAvailabilityFilter = (
 			}
 		});
 
-		// Determine available filters based on availability
+		// Determine available filters based on the availability
 		const filters: AvailabilityFilters[] = ['all'];
-
 		if (availableToday) filters.push('today');
 		if (availableTomorrow) filters.push('tomorrow');
 
 		setAvailableFilters(filters);
 
 		return filteredIds;
-	}, [apiData, filter, productIds]);
+	}, [apiData, filter, productIds, isBot]);
 
 	// Update availableProductIds when filteredProductIds changes
 	useEffect(() => {

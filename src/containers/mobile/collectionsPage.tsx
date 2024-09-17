@@ -20,7 +20,6 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
@@ -62,7 +61,6 @@ import {
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -77,7 +75,6 @@ const CollectionProductCard = dynamic(
 		import(
 			/* webpackChunkName: 'CollectionProductCard' */ 'Containers/mobile/collectionProductCard'
 		),
-	{ ssr: false },
 );
 const SectionsTabCarousel = dynamic(
 	() => import('Components/mobile/sectionsTabCarousel'),
@@ -408,12 +405,9 @@ const CollectionsPage = ({
 	poiInfo,
 	query,
 }: any) => {
+	const isUser = useSelector(state => !isBot(state));
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
-	const [isRevampedCollectionCards, setIsRevampedCollectionCards] = useState<
-		null | boolean
-	>(null);
-
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 
@@ -421,10 +415,9 @@ const CollectionsPage = ({
 		...productIds,
 	]);
 	const [carouselSections, setCarouselSections] = useState([]);
-	const [isLoadingCards, setIsLoadingCards] = useState(true);
-	const [revampedProductFilter, setRevampedProductFilter] =
+	const [productFilter, setProductFilter] =
 		useState<TCollectionCardFilter>('all');
-	const isUser = useSelector(state => !isBot(state));
+	const [isLoadingCards, setIsLoadingCards] = useState(!isUser);
 
 	const {
 		id,
@@ -448,24 +441,6 @@ const CollectionsPage = ({
 
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
-
-	const revampedCardsVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_MWEB,
-		noTrack: useOldDesign,
-		shouldResolveVariant: isUser,
-	});
-
-	useEffect(() => {
-		if (revampedCardsVariant !== null) {
-			const timer = setTimeout(() => {
-				setIsRevampedCollectionCards(
-					revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
-				);
-			}, 150);
-
-			return () => clearTimeout(timer);
-		}
-	}, [revampedCardsVariant]);
 
 	const {
 		quickInfo,
@@ -585,7 +560,7 @@ const CollectionsPage = ({
 	const hasPinnedCards = !!pinnedCardsId?.length;
 
 	useEffect(() => {
-		if (hasValidHighlightedTGID && !isRevampedCollectionCards) {
+		if (hasValidHighlightedTGID) {
 			if (!hasCarouselSections) {
 				let updatedProductIdList = productIds.filter(
 					id => id !== highlightTGID,
@@ -612,19 +587,8 @@ const CollectionsPage = ({
 			setPinnedCardId(highlightTGID);
 			setPinnedCardTitle('');
 		}
-
-		if (
-			hasPinnedCards &&
-			filteredProductIdList.includes(pinnedCardId) &&
-			!isRevampedCollectionCards
-		) {
-			setFilteredProductIdList(currentList =>
-				currentList.filter(id => id !== pinnedCardId),
-			);
-		}
 	}, [
 		hasValidHighlightedTGID,
-		isRevampedCollectionCards,
 		hasCarouselSections,
 		highlightTGID,
 		productIds,
@@ -683,14 +647,12 @@ const CollectionsPage = ({
 			finalProductIdList,
 			dateFilterValues.today,
 			dateFilterValues.tomorrow,
-			revampedProductFilter,
+			productFilter,
+			!isUser,
 		);
 
 	const trackDateFilterApplied = (filter: TCollectionCardFilter) => {
-		const selectedDate =
-			filter !== 'all'
-				? dateFilterValues[filter]
-				: `${dateFilterValues.today}:${dateFilterValues.tomorrow}`;
+		const selectedDate = dateFilterValues[filter];
 
 		trackEvent({
 			eventName: 'Date Filter Applied',
@@ -700,27 +662,29 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		setIsLoadingCards(true);
-		trackDateFilterApplied(revampedProductFilter);
+		trackDateFilterApplied(productFilter);
 
 		const timer = setTimeout(() => {
 			if (!fetchingData) setIsLoadingCards(false);
 		}, 500);
 
 		return () => clearTimeout(timer);
-	}, [fetchingData, revampedProductFilter]);
+	}, [fetchingData, productFilter]);
 
 	useEffect(() => {
-		if (availableFilters.length) {
+		const filters = availableFilters.filter(
+			dateFilter => dateFilter !== 'all',
+		);
+
+		if (filters.length) {
 			trackEvent({
 				eventName: 'Date Filter Pill Shown',
-				'Filter Type': availableFilters
-					.map(filter => filter.toLocaleUpperCase())
+				'Filter Type': filters
+					.map(dateFilter => dateFilter.toLocaleUpperCase())
 					.join(', '),
 			});
 		}
 	}, [availableFilters]);
-
-	if (isRevampedCollectionCards === null && isUser) return <PageLoader />;
 
 	return (
 		<CollectionWrapper>
@@ -754,12 +718,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 
-			<Conditional
-				if={
-					hasPinnedCards &&
-					(!isRevampedCollectionCards || useOldDesign)
-				}
-			>
+			<Conditional if={hasPinnedCards && useOldDesign}>
 				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
 					<Conditional if={pinnedCardTitle}>
 						<FeedSectionHeader
@@ -790,23 +749,21 @@ const CollectionsPage = ({
 				</PinnedSection>
 			</Conditional>
 
-			<Conditional if={isRevampedCollectionCards && !useOldDesign}>
+			<Conditional if={!useOldDesign}>
 				<RevampedCardSection>
-					<Conditional if={availableFilters.length}>
+					<Conditional if={isUser && availableFilters.length}>
 						<RevampedFilterSection>
 							{dateFilters.map(filter => {
 								const { text, value, showIcon, icon } = filter;
 								return (
 									<Pill
 										text={text}
-										isActive={
-											revampedProductFilter === value
-										}
+										isActive={productFilter === value}
 										icon={icon ?? ''}
 										showIcon={showIcon ?? false}
 										handleClick={() =>
-											revampedProductFilter !== value &&
-											setRevampedProductFilter(value)
+											productFilter !== value &&
+											setProductFilter(value)
 										}
 									/>
 								);
@@ -814,7 +771,9 @@ const CollectionsPage = ({
 						</RevampedFilterSection>
 					</Conditional>
 
-					<Conditional if={fetchingData && !availableFilters.length}>
+					<Conditional
+						if={isUser && fetchingData && !availableFilters.length}
+					>
 						<SkeletonLoader
 							height='34px'
 							width='240px'
@@ -822,7 +781,7 @@ const CollectionsPage = ({
 						/>
 					</Conditional>
 
-					<Conditional if={isLoadingCards}>
+					<Conditional if={isUser && isLoadingCards}>
 						{Array.from(
 							{ length: finalProductIdList.length },
 							(_, i) => (
@@ -836,7 +795,7 @@ const CollectionsPage = ({
 						)}
 					</Conditional>
 
-					<Conditional if={!isLoadingCards}>
+					<Conditional if={isUser && !isLoadingCards}>
 						<RenderOneOf
 							positionalConditions={[
 								availableProductIds.length,
@@ -870,15 +829,12 @@ const CollectionsPage = ({
 								<Conditional if={availableFilters.length}>
 									<Button
 										as='button'
-										type='primary'
 										btnType='primary'
 										variant='primary'
 										primaryText={
 											strings.INVENTORY_UNAVAILABLE.CTA
 										}
-										onClick={() =>
-											setRevampedProductFilter('all')
-										}
+										onClick={() => setProductFilter('all')}
 									/>
 								</Conditional>
 							</RevampedEmptySection>
@@ -887,12 +843,20 @@ const CollectionsPage = ({
 				</RevampedCardSection>
 			</Conditional>
 
-			<Conditional
-				if={
-					hasCarouselSections &&
-					(!isRevampedCollectionCards || useOldDesign)
-				}
-			>
+			<Conditional if={!isUser}>
+				{finalProductIdList.map(productId => (
+					<CollectionProductCard
+						key={productId}
+						id={productId}
+						userPickPinnedCard={
+							hasValidHighlightedTGID &&
+							productId === highlightTGID
+						}
+					/>
+				))}
+			</Conditional>
+
+			<Conditional if={hasCarouselSections && useOldDesign}>
 				<CarouselSectionContainer>
 					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel
@@ -952,10 +916,7 @@ const CollectionsPage = ({
 			</Conditional>
 
 			<Conditional
-				if={
-					genericSection.tourGroupIds.length &&
-					(!isRevampedCollectionCards || useOldDesign)
-				}
+				if={genericSection.tourGroupIds.length && useOldDesign}
 			>
 				<LazyComponent
 					target={
