@@ -113,6 +113,7 @@ const ContentBookButton = ({
 		) {
 			scrollToVariantSection();
 		} else {
+			setIsButtonLoading(true);
 			goToNextStage();
 		}
 	};
@@ -156,6 +157,7 @@ const ContentBookButton = ({
 					);
 				} else {
 					openDateCalendar();
+					setIsButtonLoading(false);
 				}
 			}
 		} catch (_err) {
