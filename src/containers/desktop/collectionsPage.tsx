@@ -47,7 +47,12 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
+import {
+	getCurrentCity,
+	getProductCard,
+	getSandboxID,
+	isBot,
+} from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -363,6 +368,7 @@ const CollectionsPage = ({
 		useState(paginationParams);
 	const [isRevampedCollectionCards, setIsRevampedCollectionCards] =
 		useState(null);
+	const isUser = useSelector(state => !isBot(state));
 
 	const {
 		id,
@@ -406,6 +412,7 @@ const CollectionsPage = ({
 	const revampedCardsVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_DWEB,
 		noTrack: useOldDesign,
+		shouldResolveVariant: isUser,
 	});
 
 	useEffect(() => {
@@ -564,7 +571,7 @@ const CollectionsPage = ({
 
 	if (
 		(isDistributionPartner && isFetching) ||
-		isRevampedCollectionCards === null
+		(isUser && isRevampedCollectionCards === null)
 	) {
 		return <PageLoader />;
 	}

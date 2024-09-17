@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -18,15 +17,11 @@ import {
 
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
-import {
-	SubCategoriesContainer,
-	Tab,
-} from 'Components/common/categoriesAndSubCategories/style';
+import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
-import Loader from 'Components/common/loader';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/common/reviewSection';
 import {
@@ -37,12 +32,12 @@ import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import { StyledCollectionCardRating } from 'Components/mobile/collectionCard';
 import DownloadSection from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import TopAttractionSection, {
 	FeedSectionHeader,
 } from 'Components/mobile/topAttractionSection';
@@ -51,8 +46,6 @@ import { CitiesPageHeadingSection } from 'Components/mobile/topExperiencesSectio
 import WhyHeadoutStrip, {
 	WhyHeadoutContainer,
 } from 'Components/mobile/whyHeadoutStrip';
-
-import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -67,7 +60,7 @@ import {
 	getGlobalPageUrlAsPath,
 	getSectionTabInfos,
 } from 'Utils/cityUtils';
-import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
+import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
@@ -76,7 +69,6 @@ import {
 	getCategoryIdsByCityCode,
 	getCitiesMap,
 	getCurrentPage,
-	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
@@ -132,6 +124,12 @@ const CityPageProductFeed = dynamic(
 			/* webpackChunkName: 'CityPageProductFeed' */ 'Containers/mobile/cityPageProductFeed'
 		),
 	{ ssr: false },
+);
+const SectionsTabCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SectionTabsCarousel' */ 'Components/mobile/sectionsTabCarousel'
+		),
 );
 
 const BreadCrumbContainer = styled.div`
@@ -393,13 +391,13 @@ const CitiesPageElements = ({
 	}/tours/[city]`;
 
 	const trackCategoryTabClick = ({
-		sectionTab,
+		sectionTabInfo,
 		index,
 	}: {
-		sectionTab: Record<string, any>;
+		sectionTabInfo: SectionTabInfo;
 		index: number;
 	}) => {
-		const { title } = sectionTab;
+		const { title } = sectionTabInfo;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CATEGORY_TAB_CLICKED,
 			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: title,
@@ -445,7 +443,9 @@ const CitiesPageElements = ({
 					if={!showRevampedCityPage && sectionTabInfos?.length >= 4}
 				>
 					<SectionsTabCarousel
-						carouselSections={sectionTabInfos}
+						sectionTabsInfo={sectionTabInfos}
+						resetAtTop
+						topOffset={136}
 						onOverrideLazyload={onOverrideLazyload}
 						onSectionTabClick={trackCategoryTabClick}
 					/>
@@ -492,19 +492,24 @@ const CitiesPageElements = ({
 				<Conditional if={!showRevampedCityPage}>
 					<SpaceBlock spaceHeight={2.4} />
 					{sections.map((section: any, sectionIndex: number) => (
-						<ExpandedCategoryView
+						<LazyComponent
 							key={section?.title}
-							cityCode={cityCode}
-							location={location}
-							className='feed-container no-padding-top'
-							gridClassName={componentName}
-							section={section}
-							onScrollIntoView={trackSectionViews(
-								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-								section?.title,
-							)}
-							sectionIndex={sectionIndex}
-						/>
+							id={sectionTabInfos[sectionIndex]?.lazyContainerId}
+						>
+							<ExpandedCategoryView
+								key={section?.title}
+								cityCode={cityCode}
+								location={location}
+								className='feed-container no-padding-top'
+								gridClassName={componentName}
+								section={section}
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+									section?.title,
+								)}
+								sectionIndex={sectionIndex}
+							/>
+						</LazyComponent>
 					))}
 				</Conditional>
 				<Conditional if={showRevampedCityPage}>

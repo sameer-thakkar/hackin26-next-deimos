@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
+// eslint-disable-next-line no-restricted-imports
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -35,6 +36,7 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
+import { getSectionContainerId } from 'Utils/cityUtils';
 import {
 	getAboutSectionPoiInfo,
 	getBreadcrumbsForCollectionPage,
@@ -49,7 +51,7 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard, isBot } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -57,6 +59,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
+	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -421,6 +424,7 @@ const CollectionsPage = ({
 	const [isLoadingCards, setIsLoadingCards] = useState(true);
 	const [revampedProductFilter, setRevampedProductFilter] =
 		useState<TCollectionCardFilter>('all');
+	const isUser = useSelector(state => !isBot(state));
 
 	const {
 		id,
@@ -448,6 +452,7 @@ const CollectionsPage = ({
 	const revampedCardsVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_MWEB,
 		noTrack: useOldDesign,
+		shouldResolveVariant: isUser,
 	});
 
 	useEffect(() => {
@@ -490,9 +495,7 @@ const CollectionsPage = ({
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 
-	const [pinnedCardId, setPinnedCardId] = useState(
-		pinnedCardsId[0] ?? null
-	);
+	const [pinnedCardId, setPinnedCardId] = useState(pinnedCardsId[0] ?? null);
 	const [pinnedCardTitle, setPinnedCardTitle] = useState(
 		pinnedCardSectionTitle,
 	);
@@ -553,9 +556,16 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
-			setCarouselSections(
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL],
-			);
+			const carouselSections = collectionSectionProductMap[
+				COLLECTION_PAGE_SECTIONS.CAROUSEL
+			].map(section => ({
+				...section,
+				lazyContainerId: getSectionContainerId({
+					type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+					title: section.title,
+				}),
+			}));
+			setCarouselSections(carouselSections);
 		}
 	}, [collectionSectionProductMap]);
 
@@ -710,7 +720,7 @@ const CollectionsPage = ({
 		}
 	}, [availableFilters]);
 
-	if (isRevampedCollectionCards === null) return <PageLoader />;
+	if (isRevampedCollectionCards === null && isUser) return <PageLoader />;
 
 	return (
 		<CollectionWrapper>
@@ -887,12 +897,15 @@ const CollectionsPage = ({
 					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel
 							isOnCollectionsPage
-							carouselSections={carouselSections}
+							sectionTabsInfo={carouselSections}
+							topOffset={136}
 							onOverrideLazyload={onOverrideLazyload}
+							resetAtTop
 						/>
 					</Conditional>
 					{carouselSections.map((section, index) => {
-						const { title, tourGroupIds, type } = section;
+						const { title, tourGroupIds, type, lazyContainerId } =
+							section;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							const elementId = `${type}_${title.replace(
 								/ /g,
@@ -908,6 +921,7 @@ const CollectionsPage = ({
 											? 'NONE'
 											: 'USER'
 									}
+									id={lazyContainerId}
 								>
 									<div
 										id={elementId}
