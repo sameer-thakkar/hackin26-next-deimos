@@ -329,7 +329,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 									<BookingHeading>{`Booking ID ${id}`}</BookingHeading>
 									<BookingInfo>{`Experience: ${tourGroupName}`}</BookingInfo>
 									<BookingInfo>{`Option: ${tourName}`}</BookingInfo>
-									<BookingInfo>{`Experinece Date: ${dayjs(
+									<BookingInfo>{`Experience Date: ${dayjs(
 										inventoryLocalDate,
 									).format('MMM Do, YYYY')}`}</BookingInfo>
 									<BookingInfoNoMargin>{`Participants: ${getParticipantsInfo(
