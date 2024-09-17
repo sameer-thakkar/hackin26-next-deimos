@@ -98,7 +98,9 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 	const filteredTransportationOptions = transportationOptions
 		.filter(
 			(option: any) =>
-				option.nearestStopLatitude && option.nearestStopLongitude,
+				option.nearestStopLatitude &&
+				option.nearestStopLongitude &&
+				TRANSPORTATION_OPTIONS[option?.modeOfTransport],
 		)
 		.sort((a: any, b: any) => {
 			const aIndex = Object.values(TRANSPORTATION_OPTIONS).findIndex(
@@ -126,7 +128,10 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 				tooltipAnchor: [0, 8],
 				className:
 					'marker-icon ' +
-					generateUniqueClassName(option.nearestStop ?? ''),
+					generateUniqueClassName(
+						`${option.nearestStopLatitude}${option.nearestStopLongitude}` ??
+							'',
+					),
 			},
 		}),
 	);
@@ -142,7 +147,9 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 			iconSize: [45, 50],
 			iconAnchor: [22, 38],
 			tooltipAnchor: [0, 8],
-			className: generateUniqueClassName(poiName),
+			className: generateUniqueClassName(
+				`${location.latitude}${location.longitude}`,
+			),
 		},
 	});
 
@@ -181,12 +188,11 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 	const handleFlyToCoord = (
 		lat: number,
 		lng: number,
-		nearestStop: string,
 		eventObj: { index: number; pinType: string },
 	) => {
 		if (!mapContainerRef.current) return;
 
-		const className = generateUniqueClassName(nearestStop);
+		const className = generateUniqueClassName(`${lat}${lng}`);
 		const markerEl = mapContainerRef.current.querySelector(
 			`.${className}`,
 		) as HTMLElement;
@@ -269,6 +275,10 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 					) =>
 						TRANSPORTATION_OPTIONS[modeOfTransport] && (
 							<StyledInfoItem
+								key={
+									TRANSPORTATION_OPTIONS[modeOfTransport]
+										.enHeading
+								}
 								href={generateGmapDirUrl({
 									startLat: nearestStopLatitude,
 									startLng: nearestStopLongitude,
@@ -288,7 +298,6 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 									handleFlyToCoord(
 										nearestStopLatitude,
 										nearestStopLongitude,
-										nearestStop,
 										{
 											index,
 											pinType:

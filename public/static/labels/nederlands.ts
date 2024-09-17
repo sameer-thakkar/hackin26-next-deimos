@@ -1093,7 +1093,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Download onze mobiele app om gemakkelijker en sneller af te rekenen. We kunnen je de downloadlink sturen om meteen aan de slag te gaan!',
 	},
 
-	LANGUAGE: 'Taal',
+	LANGUAGE: 'Talen',
 	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Populaire valuta',
 	MORE_CURRENCIES: 'Meer valuta',

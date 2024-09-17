@@ -5631,7 +5631,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             <span
               class="notranslate view-all-text"
             >
-              See All
+              See all
             </span>
             <svg
               class="c45"
@@ -9423,7 +9423,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <span
                 class="notranslate view-all-link-text"
               >
-                See All
+                See all
               </span>
               <svg
                 class="c45"

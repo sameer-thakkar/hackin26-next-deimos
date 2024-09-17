@@ -1109,7 +1109,7 @@ export const IT = {
 			'Scarica la nostra applicazione mobile per effettuare prenotazioni in modo semplice e veloce.\nTi possiamo inviare il link per il download subito, così potrai cominciare a navigare le offerte in pochi minuti!',
 	},
 
-	LANGUAGE: 'Lingua',
+	LANGUAGE: 'Lingue',
 	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Valute popolari',
 	MORE_CURRENCIES: 'Altre valute',

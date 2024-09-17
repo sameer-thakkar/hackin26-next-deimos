@@ -1773,7 +1773,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c62 {
-  margin-top: 3.75rem;
   width: 100%;
   background: #f8f8f8;
 }
@@ -5902,7 +5901,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 <span
                   class="c53 view-all-link-text"
                 >
-                  See All
+                  See all
                 </span>
               </a>
               <div
@@ -10207,7 +10206,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   <span
                     class="c53 view-all-link-text"
                   >
-                    See All
+                    See all
                   </span>
                 </a>
                 <div
@@ -22462,7 +22461,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
           class="download-links"
         >
           <a
-            href="https://itunes.apple.com/us/app/tourlandish/id899327000?ls=1&mt=8"
+            href="https://itunes.apple.com/en/app/tourlandish/id899327000?ls=1&mt=8"
             rel="noopener noreferrer"
             target="_blank"
           >

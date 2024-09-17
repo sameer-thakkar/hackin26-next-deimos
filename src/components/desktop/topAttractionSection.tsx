@@ -34,7 +34,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const TopAttractionSectionWrapper = styled.div<{
 	$hasTransparentBackground: boolean;
 }>`
-	margin-top: 3.75rem;
 	width: 100%;
 	background: ${({ $hasTransparentBackground }) =>
 		$hasTransparentBackground ? 'transparent' : `${colors.GREY['F8']}`};

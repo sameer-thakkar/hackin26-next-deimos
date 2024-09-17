@@ -1106,7 +1106,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Baixe nosso app e finalize suas compras de um jeito mais rápido e fácil.\nPodemos enviar um link de download para começar agora mesmo!',
 	},
 
-	LANGUAGE: 'Idioma',
+	LANGUAGE: 'Idiomas',
 	CURRENCY: 'Moeda',
 	POPULAR_CURRENCIES: 'Moedas populares',
 	MORE_CURRENCIES: 'Outras moedas',

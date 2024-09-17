@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,6 +8,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -76,75 +79,65 @@ const AppDetailsSection = styled.div`
 	}
 `;
 
-class DownloadAppSection extends React.Component<{ isMid?: boolean }> {
-	getIPhoneSection = () => (
-		<div className='phone-wrapper'>
-			<div className='iphone-wrapper'>
-				<Image
-					alt='iphone'
-					className='image'
-					src={IPHONE_MOCKUP_IMAGE_URL}
-					height={400}
-					width={640}
-				/>
+const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
+	const languageCode = useSelector(state => getCurrentLanguageCode(state));
+
+	return (
+		// @ts-expect-error TS(2769): No overload matches this call.
+		<DownloadAppContainer isMid={isMid}>
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
+			<AppDetailsSection isMid={isMid}>
+				<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}</LH2>
+				<LSpan className='subtitle'>
+					{strings.DOWNLOAD_APPS.SUB_HEADING}
+				</LSpan>
+				<div className='download-links'>
+					<a
+						rel='noopener noreferrer'
+						target='_blank'
+						href={`https://itunes.apple.com/${languageCode.toLowerCase()}/app/tourlandish/id899327000?ls=1&mt=8`}
+						onMouseDown={e => {
+							e.stopPropagation();
+						}}
+					>
+						<Image
+							alt='Download iPhone app'
+							src={APP_VENDOR_ICONS.APPSTORE}
+							height={64}
+							width={120}
+						/>
+					</a>
+					<a
+						rel='noopener noreferrer'
+						target='_blank'
+						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode.toLowerCase()}`}
+						className='play-store'
+						onMouseDown={e => {
+							e.stopPropagation();
+						}}
+					>
+						<Image
+							alt='Download Android app'
+							src={APP_VENDOR_ICONS.PLAYSTORE}
+							width={136}
+							height={64}
+						/>
+					</a>
+				</div>
+			</AppDetailsSection>
+			<div className='phone-wrapper'>
+				<div className='iphone-wrapper'>
+					<Image
+						alt='iphone'
+						className='image'
+						src={IPHONE_MOCKUP_IMAGE_URL}
+						height={400}
+						width={640}
+					/>
+				</div>
 			</div>
-		</div>
+		</DownloadAppContainer>
 	);
-
-	getDownloadLinks = () => (
-		<div className='download-links'>
-			<a
-				rel='noopener noreferrer'
-				target='_blank'
-				href='https://itunes.apple.com/us/app/tourlandish/id899327000?ls=1&mt=8'
-				onMouseDown={e => {
-					e.stopPropagation();
-				}}
-			>
-				<Image
-					alt='Download iPhone app'
-					src={APP_VENDOR_ICONS.APPSTORE}
-					height={64}
-					width={120}
-				/>
-			</a>
-			<a
-				rel='noopener noreferrer'
-				target='_blank'
-				href='https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en'
-				className='play-store'
-				onMouseDown={e => {
-					e.stopPropagation();
-				}}
-			>
-				<Image
-					alt='Download Android app'
-					src={APP_VENDOR_ICONS.PLAYSTORE}
-					width={136}
-					height={64}
-				/>
-			</a>
-		</div>
-	);
-
-	render() {
-		const { isMid } = this.props;
-
-		return (
-			// @ts-expect-error TS(2769): No overload matches this call.
-			<DownloadAppContainer isMid={isMid}>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<AppDetailsSection isMid={isMid}>
-					<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}</LH2>
-					<LSpan className='subtitle'>
-						{strings.DOWNLOAD_APPS.SUB_HEADING}
-					</LSpan>
-					{this.getDownloadLinks()}
-				</AppDetailsSection>
-				{this.getIPhoneSection()}
-			</DownloadAppContainer>
-		);
-	}
-}
+};
 
 export default DownloadAppSection;

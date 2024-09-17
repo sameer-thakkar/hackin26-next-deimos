@@ -291,7 +291,7 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 	width: 100%;
 
 	&.headout-picks {
-		margin: 4.5rem auto 0 auto;
+		margin: 4.5rem auto 3.75rem;
 	}
 
 	&.section-top-spacer {

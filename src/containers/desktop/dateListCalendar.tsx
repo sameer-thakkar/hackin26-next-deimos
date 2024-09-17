@@ -8,7 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
-import { format } from 'Utils/dateUtils';
+import { format, getHumanReadableDate } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
@@ -17,34 +17,34 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const CalendarWrapper = styled.div`
-    position: absolute;
-    margin-top: 0.25rem;
-    background: ${colors.WHITE};
+	position: absolute;
+	margin-top: 0.25rem;
+	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY_DS.G6};
-    border-radius: 0.25rem;
-    max-height: 16.5rem;
-    overflow-y: auto;
-    box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-    min-width: 15rem;
-    width: max-content;
-    z-index: 100;
-    right: 1.125rem;
-    display: flex;
-    flex-direction: column;
+	border-radius: 0.25rem;
+	max-height: 16.5rem;
+	overflow-y: auto;
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+	min-width: 15rem;
+	width: max-content;
+	z-index: 1;
+	right: 1.125rem;
+	display: flex;
+	flex-direction: column;
 
-    &::-webkit-overflow-scrolling: touch;
+	-webkit-overflow-scrolling: touch;
 
-    &::-webkit-scrollbar-track {
-        background-color: ${colors.GREY_DS.G7};
-    }
+	&::-webkit-scrollbar-track {
+		background-color: ${colors.GREY_DS.G7};
+	}
 
-    &::-webkit-scrollbar {
-        width: 0.125rem;
-        height: 0.125rem;
-    }
+	&::-webkit-scrollbar {
+		width: 0.125rem;
+		height: 0.125rem;
+	}
 
-    &::-webkit-scrollbar-thumb {
-        background-color: ${colors.GREY_DS.G5};
+	&::-webkit-scrollbar-thumb {
+		background-color: ${colors.GREY_DS.G5};
 	}
 `;
 
@@ -137,6 +137,7 @@ const DateListCalendar = ({
 	type,
 	sendCalendarOpenedEvent,
 	currenciesMap,
+	lang = 'en',
 }: any) => {
 	const inventoryMonths = inventoryListsMap.keys();
 	const pricingTrimRule = usePricingTrimingRule(
@@ -154,7 +155,12 @@ const DateListCalendar = ({
 				const { originalPrice, price, currency } = priceTag;
 				const currencyObj = currenciesMap[currency];
 				const fullDateAsString = format(date, 'yyyy-mm-dd', true);
-				const formattedDate = format(date, 'ddd, mmm d, yyyy', true);
+				const localeDate = getHumanReadableDate(
+					date,
+					lang,
+					'ddd[,] MMM DD[,] YYYY',
+				);
+
 				const isMinPriceDate = price <= medianPrice;
 				const isSelected = fullDateAsString === selectedDate;
 				const cutPrice =
@@ -178,7 +184,7 @@ const DateListCalendar = ({
 							)
 						}
 					>
-						<span className='formatted-date'>{formattedDate}</span>
+						<span className='formatted-date'>{localeDate}</span>
 						<div className='price-wrapper'>
 							{cutPrice && (
 								<span className='original-price'>

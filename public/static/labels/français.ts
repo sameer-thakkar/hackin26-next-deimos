@@ -1127,7 +1127,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Téléchargez notre application mobile pour payer plus facilement et rapidement.\nNous pouvons vous envoyer le lien de téléchargement pour commencer tout de suite !',
 	},
 
-	LANGUAGE: 'Langue',
+	LANGUAGE: 'Langues',
 	CURRENCY: 'Devise',
 	POPULAR_CURRENCIES: 'Devises fréquentes',
 	MORE_CURRENCIES: 'Autres devises',

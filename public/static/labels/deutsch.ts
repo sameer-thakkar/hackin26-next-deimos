@@ -1111,7 +1111,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Laden Sie unsere mobile App für bequemere und schnellere Buchungen herunter. \nMit unserem Download-Link können Sie sofort loslegen!',
 	},
 
-	LANGUAGE: 'Sprache',
+	LANGUAGE: 'Sprachen',
 	CURRENCY: 'Währung',
 	POPULAR_CURRENCIES: 'Beliebte Währungen',
 	MORE_CURRENCIES: 'Weitere Währungen',

@@ -1020,7 +1020,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_BACK: 'BACK',
 	CMN_AWESOME: 'Awesome!',
 	CMN_NOTIFY_YOU: 'We will notify you.',
-	CMN_SEE_ALL: 'See All',
+	CMN_SEE_ALL: 'See all',
 	CMN_EDIT: 'EDIT',
 	CMN_MODIFY: 'Modify',
 	CMN_PROMO_CODE: 'Promo code',
@@ -1098,7 +1098,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		ALERT_HEADER: 'This experience is unavailable',
 		ALERT_CONTENT:
 			"You'll be the first to know when these tickets are back online.",
-		BUTTON_TEXT: 'Notify Me',
+		BUTTON_TEXT: 'Notify me',
 		INPUT_PLACEHOLDER: 'Your email',
 	},
 
@@ -1109,7 +1109,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Download our mobile app for easier & faster checkout.\nWe can send you the download link to get started right away!',
 	},
 
-	LANGUAGE: 'Language',
+	LANGUAGE: 'Languages',
 	CURRENCY: 'Currency',
 	POPULAR_CURRENCIES: 'Popular currencies',
 	MORE_CURRENCIES: 'More currencies',

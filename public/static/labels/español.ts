@@ -1143,7 +1143,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Descárgate nuestra aplicación móvil para que tu compra sea más fácil y rápida.N¡Podemos enviarte el enlace de descarga para que empieces de inmediato!',
 	},
 
-	LANGUAGE: 'Idioma',
+	LANGUAGE: 'Idiomas',
 	CURRENCY: 'Monedas',
 	POPULAR_CURRENCIES: 'Monedas populares',
 	MORE_CURRENCIES: 'Otras monedas',
