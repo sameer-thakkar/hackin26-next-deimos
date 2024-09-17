@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -72,6 +72,7 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
+	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -347,8 +348,10 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
+	const isUser = useSelector(state => !isBot(state));
 	const cityPageVariant = useABTesting({
-		shouldResolveVariant: TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
+		shouldResolveVariant:
+			isUser && TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
 	});
 
@@ -411,6 +414,7 @@ const CitiesPageElements = ({
 	if (!citiesMap) return null;
 	if (
 		TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode) &&
+		isUser &&
 		cityPageVariant === null
 	)
 		return <PageLoader />;

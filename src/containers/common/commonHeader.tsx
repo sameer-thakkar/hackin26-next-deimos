@@ -8,7 +8,7 @@ import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, isBot } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -65,9 +65,12 @@ const CommonHeader = (props: any) => {
 	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
+	const isUser = useSelector(state => !isBot(state));
+
 	const showRevampedCityPage =
 		useABTesting({
 			shouldResolveVariant:
+				isUser &&
 				currentPage === PAGE_TYPE.CITY &&
 				TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
 			EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
