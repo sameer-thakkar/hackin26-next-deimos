@@ -319,20 +319,24 @@ const BroadwaySelectPage = ({
 
 	useLayoutEffect(() => {
 		if (BROADWAY_SVG_INCLUDED_TGIDS.includes(Number(id))) {
-			const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
-			const hsid = sandboxCookie['h-sid'];
-			if (!hsid || hsid === HSID_DEFAULT_VALUE) {
-				toggleExperiment(false);
-				return;
+			if (isDesktop) {
+				toggleExperiment(true);
+			} else {
+				const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
+				const hsid = sandboxCookie['h-sid'];
+				if (!hsid || hsid === HSID_DEFAULT_VALUE) {
+					toggleExperiment(false);
+					return;
+				}
+
+				const showExperiment =
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
+						hsid,
+					) === VARIANTS.TREATMENT;
+
+				toggleExperiment(showExperiment);
 			}
-
-			const showExperiment =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
-					hsid,
-				) === VARIANTS.TREATMENT;
-
-			toggleExperiment(showExperiment);
 		} else {
 			toggleExperiment(false);
 		}

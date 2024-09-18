@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import { ExperimentalTourItem } from 'Components/mobile/broadway/experimentalTourItem';
 
 import {
 	getSortedTourSlotsProps,
@@ -30,28 +31,35 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-import { BROADWAY_ACCORDION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import BroadwaySvg from './broadway/broadwaySvg';
 import TourItem from './broadway/tourItem';
 
 const SlotsWrapper = styled.div<{
 	$isExperiment?: boolean;
 	$isDesktop?: boolean;
+	$isMobileExperiment?: boolean;
 }>`
 	width: 100%;
+	${({ $isMobileExperiment }) =>
+		$isMobileExperiment &&
+		`
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	`}
 	${({ $isExperiment, $isDesktop }) =>
 		$isExperiment && $isDesktop && 'min-height: 30rem;'}
 	${({ $isExperiment, $isDesktop }) =>
-		$isExperiment && !$isDesktop && 'padding: 1rem 1.5rem 1.5rem 1.5rem;'}
+		$isExperiment && !$isDesktop && 'padding: 0 1.5rem 1.5rem 1.5rem;'}
 `;
 
 const OriginalPriceTag = styled.span<{
 	$isHighlighted?: boolean;
+	$isMobileExperiment?: boolean;
 }>`
 	display: inline-block !important;
 	text-decoration: line-through !important;
@@ -59,7 +67,14 @@ const OriginalPriceTag = styled.span<{
 		$isHighlighted ? colors.PURPS : colors.GREY_DS.G4};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+		${({ $isMobileExperiment }) =>
+			$isMobileExperiment
+				? `
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			
+		`
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}}	
 	}
 `;
 
@@ -88,15 +103,26 @@ const TimeSlotDiscount = styled.span<{
 
 const DiscountedPrice = styled.span<{
 	$isHighlighted?: boolean;
+	$isMobileExperiment?: boolean;
 }>`
 	display: inline-block !important;
 	margin-left: 0.25rem;
+	margin-left: ${({ $isMobileExperiment }) =>
+		$isMobileExperiment ? '0' : '0.25rem'};
+
 	color: ${({ $isHighlighted }) =>
 		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
-	}
+	${({ $isMobileExperiment }) =>
+		$isMobileExperiment
+			? `
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			
+		`
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 `;
 
 const SeatingChartWrapper = styled.div`
@@ -104,7 +130,11 @@ const SeatingChartWrapper = styled.div`
 	margin: 0 auto;
 `;
 
-const getTimeSlotPriceTag = (timeSlot: any, isHighlighted: any) => {
+const getTimeSlotPriceTag = (
+	timeSlot: any,
+	isHighlighted: any,
+	isMobileExperiment: boolean,
+) => {
 	const discountString =
 		strings.formatString(strings.SAVE_PERCENT, 16) +
 		getDiscountText(timeSlot);
@@ -115,6 +145,7 @@ const getTimeSlotPriceTag = (timeSlot: any, isHighlighted: any) => {
 					<OriginalPriceTag
 						className='block'
 						$isHighlighted={isHighlighted}
+						$isMobileExperiment={isMobileExperiment}
 					>
 						{formatOriginalPrice(timeSlot)}
 					</OriginalPriceTag>
@@ -122,6 +153,7 @@ const getTimeSlotPriceTag = (timeSlot: any, isHighlighted: any) => {
 				<DiscountedPrice
 					className='block'
 					$isHighlighted={isHighlighted}
+					$isMobileExperiment={isMobileExperiment}
 				>
 					{formatTimeSlotPrice(timeSlot)}
 				</DiscountedPrice>
@@ -150,7 +182,6 @@ export const BroadwaySeatmapSelector = ({
 	hoveredTour,
 	setHoveredTour,
 	svgData,
-	activeAccordion,
 }: any) => {
 	const dispatch = useDispatch();
 	const { booking, pricing, seatSVG } = useSelector(state => ({
@@ -158,6 +189,8 @@ export const BroadwaySeatmapSelector = ({
 		pricing: getPricing(state, id),
 		seatSVG: getSeatSvg(state, id),
 	}));
+
+	const isMobile = !PlatformUtils.isDesktop();
 
 	const onSlotChange = ({
 		id,
@@ -241,9 +274,17 @@ export const BroadwaySeatmapSelector = ({
 			(slot: any) => slot?.time === filteredTime,
 		);
 		if (!isFixedStart(tour)) {
-			return getTimeSlotPriceTag(timeSlots?.[0], isHighlighted);
+			return getTimeSlotPriceTag(
+				timeSlots?.[0],
+				isHighlighted,
+				isMobile && isExperiment,
+			);
 		} else if (filteredTimeSlots.length > 0 || !showTour) {
-			return getTimeSlotPriceTag(filteredTimeSlots?.[0], isHighlighted);
+			return getTimeSlotPriceTag(
+				filteredTimeSlots?.[0],
+				isHighlighted,
+				isMobile && isExperiment,
+			);
 		}
 		return null;
 	};
@@ -279,30 +320,10 @@ export const BroadwaySeatmapSelector = ({
 
 	return (
 		<>
-			<Conditional
-				if={
-					seatingChartUpload &&
-					seatSVG &&
-					isExperiment &&
-					!PlatformUtils.isDesktop() &&
-					activeAccordion.isOpen &&
-					activeAccordion.step === BROADWAY_ACCORDION.TOUR
-				}
-			>
-				<BroadwaySvg
-					selectedTourDate={selectedDate}
-					pricing={pricing}
-					setHoveredTour={setHoveredTour}
-					selectedTourId={selectedTourId}
-					slotClickHandler={slotClickHandler}
-					allTours={sortedSlotsProps}
-					tgid={id}
-					svgData={svgData}
-				/>
-			</Conditional>
 			<SlotsWrapper
 				$isExperiment={isExperiment}
-				$isDesktop={PlatformUtils.isDesktop()}
+				$isDesktop={!isMobile}
+				$isMobileExperiment={isMobile && isExperiment}
 			>
 				{sortedSlotsProps.map((tourSlotsProps: any, index: any) => {
 					const {
@@ -328,8 +349,47 @@ export const BroadwaySeatmapSelector = ({
 						isTourAvailableAtFilteredTime(tourSlotsProps);
 					if (hideUnavailableVariants && !isAvailable) return null;
 
-					if (isAvailable)
+					if (isAvailable && isExperiment && isMobile)
 						return (
+							<ExperimentalTourItem
+								key={index}
+								hoveredTour={hoveredTour}
+								isHighlighted={isHighlighted}
+								setHoveredTour={setHoveredTour}
+								tour={tour}
+								isExperiment={isExperiment}
+								slotClickHandler={slotClickHandler}
+								variantName={variantName}
+								getTimeSlotList={getTimeSlotList}
+								timeSlots={timeSlots}
+								filteredTime={filteredTime}
+								showTour={showTour}
+								selectedTourId={selectedTourId}
+								isSoldOut={isSoldOut}
+								svgData={svgData}
+							/>
+						);
+
+					if (isAvailable)
+						return isExperiment && isMobile ? (
+							<ExperimentalTourItem
+								key={index}
+								hoveredTour={hoveredTour}
+								isHighlighted={isHighlighted}
+								setHoveredTour={setHoveredTour}
+								tour={tour}
+								isExperiment={isExperiment}
+								slotClickHandler={slotClickHandler}
+								variantName={variantName}
+								getTimeSlotList={getTimeSlotList}
+								timeSlots={timeSlots}
+								filteredTime={filteredTime}
+								showTour={showTour}
+								selectedTourId={selectedTourId}
+								isSoldOut={isSoldOut}
+								svgData={svgData}
+							/>
+						) : (
 							<TourItem
 								key={index}
 								hoveredTour={hoveredTour}
