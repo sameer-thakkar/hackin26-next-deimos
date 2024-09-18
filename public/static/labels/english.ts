@@ -1413,7 +1413,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		PINNED_CARD_READ_MORE: 'Read more about the experience',
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Top things to do Worldwide',
+		GLOBAL: 'Top things to do worldwide',
 		CITY: 'Top things to do in {0}',
 		NO_CITY: 'Top things to do',
 	},
@@ -1926,7 +1926,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
 	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
-	SEARCH_RESULTS: 'Search Results',
+	SEARCH_RESULTS: 'Search results',
 	SEE_MORE_RESULTS_FOR: 'See more results for',
 	COUNT_EXPERIENCES: '{0} experiences',
 	SPECIAL_OFFER: 'Special Offer',
@@ -2295,7 +2295,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Wander through Marina Bay, savor street food at hawker centers and marvel at futuristic gardens.',
 		BARCELONA:
 			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
-  },
+	},
 	COMMON_PAX_AVAILABILITY:
 		'Sorry, you can only book up to {0} tickets for this experience.',
 	PAX_AVAILABILITY:

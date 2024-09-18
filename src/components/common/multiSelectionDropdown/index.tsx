@@ -177,6 +177,7 @@ const MultiSelectionDropDown = ({
 						</ButtonsContainer>
 					}
 					asPortal={drawerAsPortal}
+					isOverHeader
 				>
 					<BottomSheetHeader>
 						<BottomSheetHeaderText>

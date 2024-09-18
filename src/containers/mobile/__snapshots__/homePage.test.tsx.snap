@@ -9410,7 +9410,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <h2
             class="notranslate heading-text"
           >
-            Top things to do Worldwide
+            Top things to do worldwide
           </h2>
           <a
             class="view-all-link"

@@ -1,5 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
@@ -18,12 +18,13 @@ const GenericDrawerWrapper = styled.div<{
 	height: 100%;
 	background: rgba(34, 34, 34, 0.4);
 	// increasing zIndex w.r.t src/components/mobile/customHeader.tsx
-	z-index: ${({ isOverHeader }) => (isOverHeader ? 999 : 103)};
+	z-index: ${({ isOverHeader }) => (isOverHeader ? 100002 : 103)};
 	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
 
 export const GenericDrawerContainer = styled.div<{
 	$containerStyles?: FlattenSimpleInterpolation | null;
+	$isOverHeader?: boolean;
 }>`
 	position: fixed;
 	width: 100%;
@@ -34,7 +35,8 @@ export const GenericDrawerContainer = styled.div<{
 	flex-direction: column;
 	justify-content: flex-end;
 	background-color: transparent;
-	z-index: 103;
+	z-index: ${({ $isOverHeader }) => ($isOverHeader ? 100002 : 103)};
+
 	&.active {
 		bottom: 0%;
 	}
@@ -82,8 +84,9 @@ const GenericDrawer = ({
 	onVisibilityChange?: (arg: { isVisible: boolean }) => void;
 	isOverHeader?: boolean;
 }) => {
-	const [visible, setVisible] = React.useState(isVisible ?? true);
-	React.useEffect(() => {
+	const [visible, setVisible] = useState(isVisible ?? true);
+
+	useEffect(() => {
 		setVisible(isVisible ?? visible);
 		if (onVisibilityChange) onVisibilityChange({ isVisible: visible });
 	}, [isVisible]);
@@ -103,6 +106,7 @@ const GenericDrawer = ({
 			<GenericDrawerContainer
 				$containerStyles={$containerStyles}
 				className={visible ? 'active' : ''}
+				$isOverHeader={isOverHeader}
 			>
 				<ContentWrapper className='drawer-content'>
 					{content || children}
@@ -115,7 +119,7 @@ const GenericDrawer = ({
 	);
 
 	if (asPortal) {
-		return ReactDOM.createPortal(
+		return createPortal(
 			drawerContents,
 			document.getElementById('modal-root') as HTMLElement,
 		);

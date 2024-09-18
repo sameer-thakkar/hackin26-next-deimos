@@ -258,7 +258,6 @@ export const ButtonsContainer = styled.div`
 	flex-direction: row;
 	width: 100%;
 	gap: 0.5rem;
-	padding-bottom: 3rem;
 `;
 
 export const BottomSheetHeader = styled.div`

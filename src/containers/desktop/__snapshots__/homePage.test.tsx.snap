@@ -10189,7 +10189,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <h2
                 class="c23 block core-text-header core-section-header feed-section-header-title"
               >
-                Top things to do Worldwide
+                Top things to do worldwide
               </h2>
             </div>
             <div

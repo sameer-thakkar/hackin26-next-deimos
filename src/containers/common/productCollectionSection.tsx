@@ -203,7 +203,7 @@ const ProductCollectionSection = ({
 
 				<Conditional if={showMore}>
 					<ShowMoreButton onClick={onShowMoreClick}>
-						{!isFetching ? (
+						{isFetching ? (
 							<ButtonSpinner size={1.875} />
 						) : (
 							strings.SHOW_MORE
