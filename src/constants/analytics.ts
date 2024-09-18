@@ -434,6 +434,9 @@ export const HOME_PAGE = {
 	REVIEWS: 'Reviews',
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
+	PROMO_BANNER: {
+		MANDAI_WILDLIFE: 'Mandai Wildlife Reserve Promo Banner',
+	},
 };
 
 export const CITY_PAGE = {

@@ -18,6 +18,7 @@ import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
@@ -25,7 +26,11 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
-import { getExitIntentConfiguration, trackSectionViews } from 'Utils/analytics';
+import {
+	getExitIntentConfiguration,
+	trackEvent,
+	trackSectionViews,
+} from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -43,6 +48,13 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+const ImagePromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ImagePromoBanner' */ 'Components/common/imagePromoBanner'
+		),
+	{ ssr: false },
+);
 const ReviewsSection = dynamic(
 	() => import('Components/desktop/globalReviewSection'),
 	{
@@ -151,6 +163,30 @@ const HomePage = ({
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
 				/>
 			</div>
+
+			<Conditional if={!lang || lang === 'en'}>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+					)}
+				>
+					<div className='core-column-container'>
+						<ImagePromoBanner
+							onBannerClick={_event => {
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
+									'CTA Type': 'Banner',
+									Label: 'Book now',
+									Section:
+										HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+								});
+							}}
+						/>
+					</div>
+				</TrackScrollIntoView>
+			</Conditional>
 
 			<div className='core-column-container'>
 				<FeedSectionHeader

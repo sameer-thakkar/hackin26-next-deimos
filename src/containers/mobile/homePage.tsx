@@ -43,6 +43,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
+const ImagePromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ImagePromoBanner' */ 'Components/common/imagePromoBanner'
+		),
+	{ ssr: false },
+);
 const ReviewsSection = dynamic(
 	() => import('Components/mobile/globalReviewSection'),
 	{
@@ -72,15 +79,15 @@ const HomePageWrapper = styled.div`
 	.heading-desc-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY['66']};
-    }
+	}
 
-    .feed-elements-heading.headout-picks-title {
-        margin-top: 3rem;
-    }
+	.feed-elements-heading.headout-picks-title {
+		margin-top: 3rem;
+	}
 
-    .image-promo-container {
-        margin 0 1.5rem;
-    }
+	.image-promo-container {
+		margin: 1.5rem;
+	}
 `;
 
 const StyledHeading = styled.div`
@@ -174,6 +181,32 @@ class HomePage extends React.Component<HomePageProps> {
 						/>
 					</div>
 				</TrackScrollIntoView>
+
+				<Conditional if={!lang || lang === 'en'}>
+					<TrackScrollIntoView
+						callback={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+							HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+						)}
+					>
+						<div className='image-promo-container'>
+							<ImagePromoBanner
+								onBannerClick={_event => {
+									trackEvent({
+										eventName:
+											ANALYTICS_EVENTS.HOME_PAGE
+												.CTA_CLICKED,
+										'CTA Type': 'Banner',
+										Label: 'Book now',
+										Section:
+											HOME_PAGE.PROMO_BANNER
+												.MANDAI_WILDLIFE,
+									});
+								}}
+							/>
+						</div>
+					</TrackScrollIntoView>
+				</Conditional>
 
 				<TrackScrollIntoView
 					callback={trackSectionViews(

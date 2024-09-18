@@ -4,6 +4,8 @@ const esModules = [
 	'dateformat',
 	'@headout/fresh-aer',
 	'@headout/brok',
+	'@headout/eevee',
+	'@headout/pixie',
 	'preact',
 	'rehype-raw',
 	'hast-util-raw',
