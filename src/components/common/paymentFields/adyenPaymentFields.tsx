@@ -40,9 +40,10 @@ import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
+import { subscribeEvent, unSubscribeEvent } from 'Utils/eventUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { getAdyenEnv } from 'Utils/paymentUtils';
 import { getBooking } from 'Utils/stateUtils';
 
 import { setBookingBrowserInfo } from 'Actions/booking';
@@ -50,7 +51,7 @@ import { setBookingBrowserInfo } from 'Actions/booking';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
-	HEADOUT_DOMAIN,
+	customEvents,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
@@ -61,6 +62,9 @@ import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import Conditional from '../conditional';
+
+import { ChallengeModal } from './challengeModal';
 import { FloatingPaymentField } from './floatingPaymentField';
 
 const initialErrorState = {
@@ -87,6 +91,8 @@ const AdyenPaymentFields = ({
 	forceValidate,
 	clientKey,
 	isMobile,
+	getBookingRequest,
+	onPaymentCapture,
 }: any) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
@@ -99,15 +105,19 @@ const AdyenPaymentFields = ({
 	const encryptedCardNumberTrackedRef = useRef(false);
 	const encryptedSecurityCodeTrackedRef = useRef(false);
 	const encryptedExpiryDateTrackedRef = useRef(false);
+	const [isChallengeModalOpen, setIsChallengeModalOpen] = useState(false);
+	const {
+		query: { id },
+	} = useRouter() as unknown as {
+		query: { id: string };
+	};
+
 	const isActiveCardNumberField =
 		activeField === ADYEN.FIELD_TYPE.CARD_NUMBER;
 	const isActiveExpiryField = activeField === ADYEN.FIELD_TYPE.EXPIRY_DATE;
 	const isActiveCVVField = activeField === ADYEN.FIELD_TYPE.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
 	const dispatch = useDispatch();
-	const {
-		query: { id },
-	} = useRouter();
 	const booking = useSelector((state: RootStateOrAny) =>
 		getBooking(state, id),
 	);
@@ -235,7 +245,7 @@ const AdyenPaymentFields = ({
 		if (!booking?.browserInfo) {
 			dispatch(
 				setBookingBrowserInfo({
-					id: id as string,
+					id,
 					browserInfo: data?.browserInfo,
 				}),
 			);
@@ -313,16 +323,22 @@ const AdyenPaymentFields = ({
 	};
 
 	useEffect(() => {
+		const callback = () => {
+			setIsChallengeModalOpen(true);
+		};
+		subscribeEvent(customEvents.ADTEN_CHALLENGE_MODAL_OPEN, callback);
+
+		return () =>
+			unSubscribeEvent(customEvents.ADTEN_CHALLENGE_MODAL_OPEN, callback);
+	}, []);
+
+	useEffect(() => {
 		const locale = (ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
 			ADYEN.SUPPORTED_LOCALES['en']) as unknown as string;
 
 		const configuration = {
 			locale,
-			environment:
-				isProductionEnvironment() ||
-				process.env.NEXT_PUBLIC_BASE_URL?.includes(HEADOUT_DOMAIN)
-					? 'live'
-					: 'test',
+			environment: getAdyenEnv(),
 			clientKey,
 			translations: {
 				[locale as any]: isMobile
@@ -410,56 +426,71 @@ const AdyenPaymentFields = ({
 		);
 
 		return (
-			<PaymentFieldLayout id='adyen-payment-fields-wrapper'>
-				<FloatingPaymentField
-					isActive={isActiveCardNumberField}
-					isEmpty={!isActiveCardNumberField && isCardNumberFieldEmpty}
-					error={adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]}
-					label={strings.PMP_CARD_NUMBER.title}
-					showBrandIcon
-					brand={brand}
-				>
-					<div data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER} />
-				</FloatingPaymentField>
-				{isColumnLayoutForExpiryAndCVV ? (
-					expiryAndCVVField
-				) : (
-					<ExpiryAndCVVContainer>
-						{expiryAndCVVField}
-					</ExpiryAndCVVContainer>
-				)}
-				<FloatingTextField
-					title={strings.PMP_HOLDER_NAME.title}
-					error={cardHolderNameError}
-					icon={cardHolderNameError && <ErrorIcon />}
-					value={cardHolderName}
-				>
-					<Input
-						id='credit-card-name'
-						handleChange={onCardHolderNameChange}
+			<>
+				<PaymentFieldLayout id='adyen-payment-fields-wrapper'>
+					<FloatingPaymentField
+						isActive={isActiveCardNumberField}
+						isEmpty={
+							!isActiveCardNumberField && isCardNumberFieldEmpty
+						}
+						error={adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]}
+						label={strings.PMP_CARD_NUMBER.title}
+						showBrandIcon
+						brand={brand}
+					>
+						<div data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER} />
+					</FloatingPaymentField>
+					{isColumnLayoutForExpiryAndCVV ? (
+						expiryAndCVVField
+					) : (
+						<ExpiryAndCVVContainer>
+							{expiryAndCVVField}
+						</ExpiryAndCVVContainer>
+					)}
+					<FloatingTextField
+						title={strings.PMP_HOLDER_NAME.title}
+						error={cardHolderNameError}
+						icon={cardHolderNameError && <ErrorIcon />}
 						value={cardHolderName}
-						handleBlur={validateCardHolderName}
-						autoComplete='cc-name'
-						noSubtitle
-						data-clarity-mask='True'
-						unStyled
-						required
+					>
+						<Input
+							id='credit-card-name'
+							handleChange={onCardHolderNameChange}
+							value={cardHolderName}
+							handleBlur={validateCardHolderName}
+							autoComplete='cc-name'
+							noSubtitle
+							data-clarity-mask='True'
+							unStyled
+							required
+						/>
+					</FloatingTextField>
+					<SecurityWrapper>
+						<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
+						<Image
+							fit='contain'
+							style={{ width: 250 }}
+							src={getImgixUrl({
+								url: SECURITY_COMPLIANCE_SVG,
+								height: 16,
+								quality: 70,
+							})}
+							alt={strings.PBTI_DESC_1}
+						/>
+					</SecurityWrapper>
+				</PaymentFieldLayout>
+				<Conditional if={isChallengeModalOpen}>
+					<ChallengeModal
+						onClose={() => setIsChallengeModalOpen(false)}
+						id={id}
+						publicKey={clientKey}
+						lang={lang}
+						getBookingRequest={getBookingRequest}
+						onPaymentCapture={onPaymentCapture}
+						isMobile
 					/>
-				</FloatingTextField>
-				<SecurityWrapper>
-					<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
-					<Image
-						fit='contain'
-						style={{ width: 250 }}
-						src={getImgixUrl({
-							url: SECURITY_COMPLIANCE_SVG,
-							height: 16,
-							quality: 70,
-						})}
-						alt={strings.PBTI_DESC_1}
-					/>
-				</SecurityWrapper>
-			</PaymentFieldLayout>
+				</Conditional>
+			</>
 		);
 	}
 
@@ -639,6 +670,16 @@ const AdyenPaymentFields = ({
 					alt={strings.PBTI_DESC_1}
 				/>
 			</div>
+			<Conditional if={isChallengeModalOpen}>
+				<ChallengeModal
+					onClose={() => setIsChallengeModalOpen(false)}
+					id={id}
+					publicKey={clientKey}
+					lang={lang}
+					getBookingRequest={getBookingRequest}
+					onPaymentCapture={onPaymentCapture}
+				/>
+			</Conditional>
 		</div>
 	);
 };

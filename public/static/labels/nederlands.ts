@@ -2263,6 +2263,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SINGULAR: 'Totaal voor {0} ticket',
 		PLURAL: 'Totaal voor {0} ticketss',
 	},
+	CHALLENGE_MODAL_HEADER: 'Betalingscontrole',
 
 	DISCOUNT: {
 		CREDITS: 'Headout-credits',

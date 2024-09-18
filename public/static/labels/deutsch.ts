@@ -2278,6 +2278,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		SINGULAR: 'Gesamtbetrag für {0} Ticket',
 		PLURAL: 'Gesamtbetrag für {0} Tickets',
 	},
+	CHALLENGE_MODAL_HEADER: 'Zahlungsüberprüfung',
 
 	DISCOUNT: {
 		CREDITS: 'Headout Credits',

@@ -2280,6 +2280,7 @@ export const IT = {
 		SINGULAR: 'Totale per {0} biglietto',
 		PLURAL: 'Totale per {0} biglietti',
 	},
+	CHALLENGE_MODAL_HEADER: 'Verifica del pagamento',
 
 	DISCOUNT: {
 		CREDITS: 'Crediti Headout',

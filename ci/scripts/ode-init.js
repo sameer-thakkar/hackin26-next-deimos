@@ -13,6 +13,7 @@ function JS_REPLACEMENTS() {
 		'search.test-headout.com': `${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.api.${endpoint}`,
 		'headout-calipso.headout-calipso.svc.cluster.local': `calipso.${process.env.NEXT_PUBLIC_ODE_NAMESPACE}.svc.cluster.local`,
 		'"test"': '"ondemand"',
+		'"odeadyen"': '"test"',
 	};
 }
 

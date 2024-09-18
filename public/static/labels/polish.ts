@@ -2070,6 +2070,7 @@ export const PL = {
 		SINGULAR: 'Łączna cena za {0} bilet',
 		PLURAL: 'Łączna cena (bilety: {0})',
 	},
+	CHALLENGE_MODAL_HEADER: 'Weryfikacja płatności',
 	DISCOUNT: {
 		CREDITS: 'Punkty Headout',
 		PROMO: 'Zniżka za kod promocyjny',

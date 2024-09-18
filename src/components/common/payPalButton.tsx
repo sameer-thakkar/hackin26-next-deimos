@@ -3,18 +3,15 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import { embedPaypalSDKScript } from 'Utils/paymentUtils';
+import {
+	embedPaypalSDKScript,
+	handleBookingErrorState,
+} from 'Utils/paymentUtils';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
 import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
-import { handleBookingError } from 'Thunks/booking';
-import {
-	madeBooking,
-	setBookingId,
-	setBookingResponseData,
-} from 'Actions/booking';
+import { madeBooking } from 'Actions/booking';
 
 import {
 	BOOKING_STATUS,
@@ -102,7 +99,7 @@ type PaypalButtonPropsType = {
 	onPaymentCapture: () => void;
 };
 
-const failureMessage = {
+export const failureMessage = {
 	message: strings.FAILED_PAYMENT_RETRY,
 	code: 8000,
 };
@@ -140,35 +137,20 @@ const PayPalButton = ({
 
 	const shouldRenderPaypalViaSDK = !!paypalConfig?.metadata;
 
-	const onFail = async (err: Record<string, string | number>) => {
+	const onFail = (err: Record<string, string | number>) => {
 		const bookingRequest = getBookingRequest();
 		const bookingResponse = bookingRequest?.booking?.bookingResponse;
 		const hasErrorBeenHandled =
 			bookingResponse?.status === BOOKING_STATUS.ERROR;
 
 		if (!hasErrorBeenHandled && shouldInvokeErrorFlow.current) {
-			try {
-				const secureId = bookingResponse?.secureId;
-				const requestData = getPostRequest();
-				const failItineraryEndpoint = `${hostName}/api/v1/itineraries/${secureId}/fail-itinerary`;
-
-				await fetch(failItineraryEndpoint, { ...requestData });
-			} finally {
-				dispatch(
-					setBookingId({
-						id: bookingRequest.id,
-						json: bookingResponse,
-						resetBookingId: true,
-					}),
-				);
-				dispatch(
-					setBookingResponseData({
-						id: bookingRequest.id,
-						resetBookingResponse: true,
-					}),
-				);
-				dispatch(handleBookingError({ err, bookingRequest }));
-			}
+			handleBookingErrorState({
+				bookingResponse,
+				bookingRequest,
+				hostName,
+				dispatch,
+				err,
+			});
 		}
 	};
 

@@ -283,7 +283,7 @@ export function SearchUnit({
 							data-qa-marker={
 								tripType === TRIP_TYPE_OPTIONS.ROUND_TRIP
 									? 'round-trip-tab-selected'
-									:'round-trip-tab'
+									: 'round-trip-tab'
 							}
 							ref={roundTripTabButtonRef}
 						>

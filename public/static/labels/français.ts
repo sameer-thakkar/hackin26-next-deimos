@@ -2305,6 +2305,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SINGULAR: 'Total pour {0} billet',
 		PLURAL: 'Total pour {0} billets',
 	},
+	CHALLENGE_MODAL_HEADER: 'Vérification de paiement',
 	DISCOUNT: {
 		CREDITS: 'Crédits Headout',
 		PROMO: 'Code promo',

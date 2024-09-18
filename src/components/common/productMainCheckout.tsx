@@ -562,6 +562,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			changeEncryptedCardDetails,
 			setCardValidity,
 			setCheckoutPaymentFieldValidities,
+			onStageChange,
 			paymentCard,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
@@ -589,6 +590,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 					onCardLast4Change={onCardLast4Change}
 					forceValidate={forceValidate}
 					clientKey={publicKey}
+					getBookingRequest={this.getBookingRequest}
+					onPaymentCapture={onStageChange}
 					isMobile
 				/>
 			);

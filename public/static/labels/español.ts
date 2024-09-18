@@ -2319,6 +2319,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SINGULAR: 'Total por {0} entrada',
 		PLURAL: 'Total por {0} entradas',
 	},
+	CHALLENGE_MODAL_HEADER: 'Verificación del pago',
 	DISCOUNT: {
 		CREDITS: 'Créditos de Headout',
 		PROMO: 'Código de descuento',

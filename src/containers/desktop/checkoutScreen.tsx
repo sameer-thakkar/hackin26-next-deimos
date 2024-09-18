@@ -955,6 +955,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			setCardValidity,
 			setCheckoutPaymentFieldValidities,
 			onAddressChange,
+			onStageChange,
 			paymentCard,
 			pricing,
 			supportedPaymentMethods,
@@ -984,6 +985,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					onCardLast4Change={onCardLast4Change}
 					forceValidate={forceValidate}
 					clientKey={publicKey}
+					getBookingRequest={this.getBookingRequest}
+					onPaymentCapture={onStageChange}
 				/>
 			);
 		}

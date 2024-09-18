@@ -36,10 +36,12 @@ const PaymentStatusModal = styled.div<{
 }>`
 	.core-modal-container .core-modal-content {
 		border-radius: 0.9375rem;
-		min-width: 30vw;
-		width: 30vw;
+		min-width: ${({ isPending, hasErrored }) =>
+			isPending && !hasErrored ? '24rem' : '30vw'};
+		width: ${({ isPending, hasErrored }) =>
+			isPending && !hasErrored ? '24rem' : '30vw'};
 		min-height: ${({ isPending, hasErrored }) =>
-			isPending && !hasErrored ? '30%' : '0'};
+			isPending && !hasErrored ? '13.625rem' : '0'};
 		justify-content: start;
 		padding: 1rem;
 		text-align: center;

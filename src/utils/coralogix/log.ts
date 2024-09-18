@@ -28,6 +28,8 @@ interface LogOptions {
 // dynamically loading coralogix-rum
 const loadCoralogixRum = async (): Promise<any> => {
 	if (!CoralogixRum) {
+		//@ts-ignore
+		// eslint-disable-next-line import/no-unresolved
 		({ CoralogixRum } = await import('@coralogix/browser'));
 	}
 	return CoralogixRum;

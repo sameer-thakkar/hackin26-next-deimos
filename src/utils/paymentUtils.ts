@@ -1,19 +1,31 @@
+import type { Dispatch } from 'react';
 import AdyenCheckout from '@adyen/adyen-web';
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
 import embedScript from 'Components/common/embedScript';
 
-import { sendVariableToDataLayer } from 'Utils/analytics';
-import { isProductionEnvironment, isServer } from 'Utils/envUtils';
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
+import {
+	isOnDemandEnv,
+	isProductionEnvironment,
+	isServer,
+} from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
+import { handleBookingError } from 'Thunks/booking';
+import { setBookingId, setBookingResponseData } from 'Actions/booking';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ADYEN,
 	APPLE_PAY,
+	customEvents,
 	GOOGLE_PAY,
+	HEADOUT_DOMAIN,
 	LOG_CATEGORIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -25,6 +37,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
+import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
@@ -334,9 +347,29 @@ export const getGooglePayTokenizationSpecifications = (publicKey: any) => {
 	};
 };
 
+const trackRedirection = ({
+	paymentGateway,
+	paymentGatewayType,
+}: {
+	paymentGateway: string;
+	paymentGatewayType: string;
+}) =>
+	trackEvent({
+		eventName: '3DS Redirection Initiated',
+		'Is 3DS Flow Native': false,
+		'Directory Response': 'Challenge',
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
+	});
+
 export const handleChargeAction = ({ bookingRequest, chargeAction }: any) => {
-	const { lang, publicKey, paymentGatewayType, paymentMethod } =
-		bookingRequest;
+	const {
+		lang,
+		publicKey,
+		paymentGatewayType,
+		paymentMethod,
+		paymentGateway,
+	} = bookingRequest;
 	const { actionData, actionHttpMethod, actionUrl } = chargeAction;
 	if (
 		paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN &&
@@ -352,6 +385,7 @@ export const handleChargeAction = ({ bookingRequest, chargeAction }: any) => {
 					environment: isProductionEnvironment() ? 'live' : 'test',
 					clientKey: publicKey,
 				};
+				trackRedirection({ paymentGateway, paymentGatewayType });
 				// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
 				const checkout = await AdyenCheckout(configuration);
 				// @ts-ignore
@@ -374,8 +408,18 @@ export const handleChargeAction = ({ bookingRequest, chargeAction }: any) => {
 				//
 			}
 		};
-		fetchWebpage();
+
+		const { type } = actionData;
+		if (type === ADYEN.NATIVE_3DS) {
+			dispatchEvent(customEvents.ADTEN_CHALLENGE_MODAL_OPEN);
+		} else {
+			fetchWebpage();
+		}
 	} else {
+		if (paymentMethod === PAYMENT_METHOD.CARD) {
+			trackRedirection({ paymentGateway, paymentGatewayType });
+		}
+
 		window.location.replace(actionUrl);
 	}
 };
@@ -434,4 +478,70 @@ export const embedPaypalSDKScript = ({
 
 		return script;
 	}
+};
+
+export const handleBookingErrorState = async ({
+	bookingResponse,
+	bookingRequest,
+	hostName,
+	dispatch,
+	err,
+	customAction,
+	shouldInvokeFailItinerary = true,
+}: {
+	bookingResponse: Record<string, any>;
+	bookingRequest: any;
+	hostName?: string;
+	dispatch: Dispatch<any>;
+	err: any;
+	customAction?: () => void;
+	shouldInvokeFailItinerary?: boolean;
+}) => {
+	try {
+		const secureId = bookingResponse?.secureId;
+		const requestData = getPostRequest();
+		const failItineraryEndpoint = `${hostName}/api/v1/itineraries/${secureId}/fail-itinerary`;
+
+		if (shouldInvokeFailItinerary) {
+			await fetch(failItineraryEndpoint, requestData);
+		}
+	} catch (e) {
+		sendLogToSentry('Fail-Itinerary-API-exception', {
+			extra: {
+				error: e,
+				id: bookingRequest.id,
+			},
+		});
+	} finally {
+		dispatch(
+			setBookingId({
+				id: bookingRequest.id,
+				json: bookingResponse,
+				resetBookingId: true,
+			}),
+		);
+		dispatch(
+			setBookingResponseData({
+				id: bookingRequest.id,
+				resetBookingResponse: true,
+			}),
+		);
+		dispatch(handleBookingError({ err, bookingRequest }));
+		customAction?.();
+	}
+};
+
+export const getAdyenEnv = () => {
+	if (
+		isProductionEnvironment() ||
+		process.env.NEXT_PUBLIC_BASE_URL?.includes(HEADOUT_DOMAIN)
+	) {
+		return ADYEN.ENV.LIVE;
+	}
+
+	if (isOnDemandEnv()) {
+		return ADYEN.ENV.ODE;
+	}
+
+	return ADYEN.ENV.TEST;
 };

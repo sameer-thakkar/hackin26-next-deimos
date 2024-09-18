@@ -10,8 +10,8 @@ declare namespace paypal {
 	type ButtonsOptions = {
 		createOrder?: (data: any, actions: any) => Promise<string>;
 		onApprove?: (data: any, actions: any) => Promise<void>;
-		onError?: (err: any) => Promise<void>;
-		onCancel?: (err: any) => Promise<void>;
+		onError?: (err: any) => void;
+		onCancel?: (err: any) => void;
 		onClick: (data: any, actions: any) => void;
 		style?: Record<string, number | string | boolean>;
 	};

@@ -1,5 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 
+import { css } from '@headout/pixie/css';
+
 import Conditional from 'Components/common/conditional';
 
 import { trackEvent } from 'Utils/analytics';
@@ -8,7 +10,6 @@ import { debounce } from 'Utils/gen';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { Panel, Tab, TabControl, TabsWrapper } from './styles';
-import { css } from '@headout/pixie/css';
 
 interface TabProps {
 	tabs: Array<{ header: any; body: any; id: string | number }>;

@@ -2159,6 +2159,7 @@ export const ADYEN = {
 		CVV: 'encryptedSecurityCode',
 	},
 	THREE_DS_SANDBOX_URL: 'https://test.adyen.com/hpp/3d/validate.shtml',
+	NATIVE_3DS: 'threeDS2',
 	PLACEHOLDER_LABELS: {
 		'creditCard.numberField.placeholder': CARD_NUMBER_PLACEHOLDER,
 		'creditCard.cvcField.placeholder.4digits': '',
@@ -2174,6 +2175,11 @@ export const ADYEN = {
 		encryptedCardNumber: 'Card Number',
 		encryptedExpiryDate: 'Expiry',
 		encryptedSecurityCode: 'CVV',
+	},
+	ENV: {
+		LIVE: 'live',
+		TEST: 'test',
+		ODE: 'odeadyen',
 	},
 };
 
@@ -2563,6 +2569,10 @@ export const SKIP_FLEXI_DESCRIPTOR_LIST = [
 	2895, 4851, 7312, 25078, 26765, 26612, 28318,
 ];
 
+export const customEvents = {
+	ADTEN_CHALLENGE_MODAL_OPEN: 'adyen::challengeModal:open',
+} as const;
+
 export const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
 
 export const LANDMARK_MAP_MARKER_URL =
@@ -2725,7 +2735,6 @@ export const DEFAULT_REVIEWER_NAME = 'headout guest';
 
 export const DEFAULT_TOP_REVIEWS_COUNT = 5;
 
-
 export const CoralogixLogSeverity: any = {
 	DEBUG: 1,
 	VERBOSE: 2,
@@ -2734,7 +2743,6 @@ export const CoralogixLogSeverity: any = {
 	ERROR: 5,
 	CRITICAL: 6,
 };
-
 
 export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 	3436: [

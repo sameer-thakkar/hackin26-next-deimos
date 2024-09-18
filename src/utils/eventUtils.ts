@@ -59,3 +59,16 @@ export const waitForElement = (
 		});
 	});
 };
+
+export const subscribeEvent = (eventName: string, cb: () => void) => {
+	document.addEventListener(eventName, cb);
+};
+
+export const unSubscribeEvent = (eventName: string, cb: () => void) => {
+	document.removeEventListener(eventName, cb);
+};
+
+export const dispatchEvent = (eventName: string, data?: any) => {
+	const event = new CustomEvent(eventName, { detail: data });
+	document.dispatchEvent(event);
+};

@@ -2337,6 +2337,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SINGULAR: 'Total for {0} tickets',
 		PLURAL: 'Total for {0} tickets',
 	},
+	CHALLENGE_MODAL_HEADER: 'Payment verification',
 	DISCOUNT: {
 		CREDITS: 'Headout credits',
 		PROMO: 'Promo code discount',

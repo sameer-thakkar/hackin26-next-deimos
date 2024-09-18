@@ -78,7 +78,7 @@ const CoreModalContainer = styled.div`
 	}
 `;
 
-const CloseButton = styled.div`
+export const CloseButton = styled.div`
 	height: 1.5rem;
 	width: 1.5rem;
 	z-index: 2;
