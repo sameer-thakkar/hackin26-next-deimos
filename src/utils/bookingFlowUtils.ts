@@ -325,6 +325,7 @@ export const bookingFlowReplace = ({
 	trackConversion,
 	source,
 	couponCode,
+	airportTransferQuoteId,
 }: any) => {
 	const newRoute = getBookingFlowRoute({
 		lang,
@@ -338,6 +339,7 @@ export const bookingFlowReplace = ({
 		trackConversion,
 		source,
 		couponCode,
+		airportTransferQuoteId,
 	});
 	const newUrl = getBookingFlowUrl({
 		id,
@@ -353,6 +355,7 @@ export const bookingFlowReplace = ({
 		trackConversion,
 		source,
 		couponCode,
+		airportTransferQuoteId,
 	});
 	Router.replace(newRoute, newUrl);
 };
