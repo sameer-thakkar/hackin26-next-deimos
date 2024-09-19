@@ -12,21 +12,28 @@ import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { hashCode } from '../gen';
 
 class Experiment {
-	checkAssertion(condition: any, error: any) {
+	experimentName: string;
+	bucketName: Array<string>;
+	bucketWeight: Array<number>;
+
+	checkAssertion(condition: boolean, error: string) {
 		if (!condition) {
 			throw new Error(error);
 		}
 	}
 
-	// @ts-expect-error TS(7006): Parameter 'experimentName' implicitly has an 'any'... Remove this comment to see the full error message
-	constructor(experimentName, bucketName, bucketWeight) {
+	constructor(
+		experimentName: string,
+		bucketName: Array<string>,
+		bucketWeight: Array<number>,
+	) {
 		this.checkAssertion(
 			bucketName.length === bucketWeight.length,
 			'buckets size should match',
 		);
-		(this as any).experimentName = experimentName;
-		(this as any).bucketName = bucketName;
-		(this as any).bucketWeight = bucketWeight;
+		this.experimentName = experimentName;
+		this.bucketName = bucketName;
+		this.bucketWeight = bucketWeight;
 	}
 
 	getCookieHashValueForExperiment(cookieHash: any, experimentName: any) {

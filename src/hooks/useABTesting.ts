@@ -5,6 +5,7 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import { getSandboxID } from 'Utils/stateUtils';
 
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, EXPERIMENTS } from 'Constants/experiments';
 
 /**
  * Hook to get A/B Testing variant for `EXPERIMENT_TYPE` _(see - src/constants/experiments.js)_
@@ -13,7 +14,7 @@ type Props = {
 	shouldResolveVariant?: boolean;
 	EXPERIMENT_TYPE: string;
 	noTrack?: boolean;
-	additionalEventProps?: any;
+	additionalEventProps?: Record<string, any>;
 };
 const useABTesting = ({
 	shouldResolveVariant = true,
@@ -21,7 +22,20 @@ const useABTesting = ({
 	noTrack = false,
 	additionalEventProps,
 }: Props) => {
-	const [variant, setVariant] = React.useState<string | null>(null);
+	const experimentObject =
+		EXPERIMENTS[EXPERIMENT_TYPE as keyof typeof EXPERIMENTS];
+	/**
+	 * identifies and avoids experiment resolution flow for full rollout, [100, 0]/[0, 100] cases.
+	 */
+	const fullRolloutIndex = experimentObject?.bucketWeight.indexOf(100);
+	const fullRolloutVariant =
+		fullRolloutIndex !== -1 && shouldResolveVariant
+			? experimentObject?.bucketName[fullRolloutIndex]
+			: '';
+	const [variant, setVariant] = React.useState<string | null>(
+		fullRolloutVariant || null,
+	);
+
 	const { sandboxId } = useSelector(state => {
 		return {
 			sandboxId: getSandboxID(state),
@@ -36,7 +50,7 @@ const useABTesting = ({
 			return;
 
 		const abTestingVariant = getABTestingVariantBySandboxId(
-			EXPERIMENT_TYPE,
+			EXPERIMENT_TYPE as keyof typeof EXPERIMENTS,
 			sandboxId,
 			noTrack,
 			additionalEventProps,

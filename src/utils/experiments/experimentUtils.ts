@@ -53,13 +53,18 @@ export const getABTestingVariant = (
 };
 
 export const getABTestingVariantBySandboxId = (
-	EXPERIMENT_NAME: any,
+	EXPERIMENT_NAME: string,
 	sandboxId: any,
 	noTrack = false,
 	additionalEventProps: any = {},
 ) => {
-	const experiment: any = (EXPERIMENTS as any)[EXPERIMENT_NAME];
-	const variant: string = experiment.getBucket(new UniqueId(sandboxId));
+	const experiment = EXPERIMENTS[EXPERIMENT_NAME as keyof typeof EXPERIMENTS];
+
+	const fullRolloutIndex = experiment?.bucketWeight.indexOf(100);
+	const fullRolloutVariant = experiment?.bucketName[fullRolloutIndex] || '';
+
+	const variant: string =
+		fullRolloutVariant || experiment.getBucket(new UniqueId(sandboxId));
 	if (!noTrack && sandboxId !== HSID_DEFAULT_VALUE)
 		trackEvent({
 			eventName: 'Experiment Viewed',
