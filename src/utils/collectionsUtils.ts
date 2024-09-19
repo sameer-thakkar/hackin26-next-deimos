@@ -56,6 +56,7 @@ import {
 	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -457,15 +458,20 @@ export const getLangAlternateTags = ({
 
 	// Show alt-lang, only if there's atleast one non english supported language.
 	if (supportedLanguages.includes(lang) && supportedLanguages?.length > 1) {
-		supportedLanguages.forEach((lang: any) => {
-			tags.push({
-				rel: 'alternate',
-				hreflang: getSEOLanguageLabel(lang),
-				href: `${getBaseUrl()}${
-					urlSlugs?.[getApiString(lang) || 'EN']
-				}${queryParamsString ? '?' + queryParamsString : ''}`,
+		supportedLanguages
+			.filter(
+				(lang: string) =>
+					!SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang),
+			)
+			.forEach((lang: any) => {
+				tags.push({
+					rel: 'alternate',
+					hreflang: getSEOLanguageLabel(lang),
+					href: `${getBaseUrl()}${
+						urlSlugs?.[getApiString(lang) || 'EN']
+					}${queryParamsString ? '?' + queryParamsString : ''}`,
+				});
 			});
-		});
 		tags.push({
 			rel: 'alternate',
 			hreflang: 'x-default',
