@@ -68,7 +68,7 @@ jobs:
                   fi
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
                   echo 'Installing All Dependencies'
-                  yarn
+                  yarn --frozen-lockfile
             - name: Restore NEXT Build Cache for Production Environment
               uses: actions/cache@v4
               if: matrix.env == 'production'
@@ -135,7 +135,7 @@ jobs:
             - name: Prepare Node Modules required during Runtime
               run: |
                   cp -r ./node_modules ./node_modules_all
-                  yarn --production
+                  yarn --production --frozen-lockfile
             - name: Build and Push Docker Image
               id: docker_build
               uses: docker/build-push-action@v3
