@@ -1144,6 +1144,7 @@ export const QUERY_PARAM = {
 	UTM_SOURCE: 'utm_source',
 	UTM_CONTENT: 'utm_content',
 	UTM_TERM: 'utm_term',
+	UTM_CAMPAIGN: 'utm_campaign',
 };
 
 export const LSCACHE_PARAM = {

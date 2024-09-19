@@ -29,6 +29,7 @@ const useAttribution = () => {
 		const cm = searchParams.get(QUERY_PARAM.ATRIBUTION_CHANNEL_META);
 		const utmSource = searchParams.get(QUERY_PARAM.UTM_SOURCE);
 		const utmContent = searchParams.get(QUERY_PARAM.UTM_CONTENT);
+		const utmCampaign = searchParams.get(QUERY_PARAM.UTM_CAMPAIGN);
 		const utmTerm = searchParams.get(QUERY_PARAM.UTM_TERM);
 		const affiliateCode = searchParams.get(QUERY_PARAM.AFFILIATE_CODE);
 		const currentHost = getNakedDomain(host);
@@ -78,6 +79,7 @@ const useAttribution = () => {
 					? 'impact'
 					: 'internal';
 				const linkSource = utmContent || 'null'; // link/gallery/calendar | widget types
+				const campaign = utmCampaign || 'null';
 				const keyword = utmTerm || 'null';
 				currentAttr.push({
 					ci: '4',
@@ -85,6 +87,7 @@ const useAttribution = () => {
 						affiliateCode || '',
 						affiliateType,
 						linkSource,
+						campaign,
 						keyword,
 					]
 						.map(string => string.replace(/_/gi, '-'))
