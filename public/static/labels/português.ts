@@ -2045,7 +2045,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SLOT_UNAVAILABLE: 'Indisponível',
 		BEST_SEAT_DISCLAIMER:
 			'Você receberá os melhores assentos disponíveis para a seção e o preço selecionados nesta etapa. Ingressos comprados juntos serão acomodados juntos.',
-		COUNTDOWN_TIMER_TEXT: 'Estamos guardando seus assentos para',
+		COUNTDOWN_TIMER_TEXT: 'Estamos guardando seus assentos por',
 		YOUR_SEATS: 'Seus assentos',
 		RELEASE_SEATS_CONFIRMATION_HEADING: 'Liberar assentos?',
 		RELEASE_SEATS_CONFIRMATION_TEXT:
@@ -2245,7 +2245,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Passeie pela Marina Bay, saboreie a comida dos hawker centers e visite os jardins futuristas.',
 		BARCELONA:
 			'Passeie pelas Ramblas, maravilhe-se com a Sagrada Família e experimente deliciosas tapas.',
-  },
+	},
 	COMMON_PAX_AVAILABILITY:
 		'Desculpe, você só pode reservar até {0} ingressos para esta experiência.',
 	PAX_AVAILABILITY:
