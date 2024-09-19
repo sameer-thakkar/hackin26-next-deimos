@@ -1655,6 +1655,19 @@ export const loadCheckoutLibrary = () => {
 	}
 };
 
+export const loadRecaptchaSdk = () => {
+	const RECATCHA_SCRIPT_ID = 'recaptcha_script';
+	if (!document.getElementById(RECATCHA_SCRIPT_ID)) {
+		embedScript({
+			id: RECATCHA_SCRIPT_ID,
+			type: 'text/javascript',
+			scriptAsync: true,
+			scriptSrc: `https://www.google.com/recaptcha/enterprise.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`,
+			isServer: typeof window === 'undefined',
+		});
+	}
+};
+
 export const getEntradasTicketDescription = (booking: any) => {
 	const { seatMapInfo } = booking;
 	const seatsList: Array<string[]> = [];

@@ -995,4 +995,7 @@ export const globalStyles = defineGlobalStyles({
 	'.focus:border-gray-g2:focus': {
 		borderColor: 'rgba(68, 68, 68, 1) !important',
 	},
+	'.grecaptcha-badge': {
+		visibility: 'hidden !important',
+	},
 });

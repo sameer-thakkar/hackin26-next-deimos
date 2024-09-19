@@ -1,0 +1,39 @@
+import { sendVariableToDataLayer } from 'Utils/analytics';
+
+type RecaptchaResponse = {
+	riskAnalysis: {
+		reasons: Array<string>;
+		score: number;
+	};
+	tokenProperties: {
+		invalidReason: '(ENUM)';
+		valid: boolean;
+	};
+};
+
+export const recaptchaValidateUser = () => {
+	return new Promise<RecaptchaResponse['riskAnalysis']>((resolve, reject) => {
+		(window as any).grecaptcha?.enterprise.ready(async () => {
+			const timeoutId = setTimeout(
+				() => reject('Recaptcha Timeout'),
+				15000,
+			);
+			const token = await (window as any).grecaptcha?.enterprise.execute(
+				process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
+				{ action: 'checkout' },
+			);
+			const response = await fetch(
+				`/feapi/recaptcha-verify/?token=${token}`,
+			);
+			clearTimeout(timeoutId);
+			const data: RecaptchaResponse = await response.json();
+			sendVariableToDataLayer({
+				'reCAPTCHA Risk Score': data?.riskAnalysis?.score,
+			});
+			resolve(data?.riskAnalysis);
+		});
+	});
+};
+
+export const isRecaptchaEnabledTGID = (tgid: number) =>
+	[10592, 12422].includes(+tgid);

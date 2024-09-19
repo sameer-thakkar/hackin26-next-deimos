@@ -58,6 +58,7 @@ import {
 	hasReservedSessionExpired,
 	isComboVariant,
 	isExternalSeatmapProduct,
+	loadRecaptchaSdk,
 } from 'Utils/bookingFlowUtils';
 import {
 	getPrimaryUserTraitsFromBooking,
@@ -81,6 +82,7 @@ import {
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
@@ -93,6 +95,10 @@ import {
 	hasRedirectedFromPaymentFlow,
 } from 'Utils/paymentUtils';
 import { getPrimaryCollectionId, hasComboVariants } from 'Utils/productUtils';
+import {
+	isRecaptchaEnabledTGID,
+	recaptchaValidateUser,
+} from 'Utils/recaptchaUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import {
 	scrollToFirstInputError,
@@ -119,6 +125,7 @@ import {
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
 	LIVE_PRICING,
+	LOG_CATEGORIES,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -267,9 +274,30 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return bookingDataValidity;
 	};
 
+	performRecaptchaValidation = async () => {
+		try {
+			const recaptchaResponse = await recaptchaValidateUser();
+			if (recaptchaResponse.score < 0.6) {
+				// is a bot user
+				notify.show('Validation Failed', 'error', 3000);
+				return;
+			}
+		} catch (e) {
+			sendCoralogixLog({
+				title: `Error validating Captcha`,
+				severity: 'WARNING',
+				methodName: 'performRecaptchaValidation',
+				category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+				metaData: e,
+			});
+		}
+
+		return this.initiateBooking();
+	};
+
 	handleBookButtonClick = (position: string, applePaySession: any = null) => {
 		const { product, booking, user } = this.props;
-		const { livePricingSupported } = product;
+		const { livePricingSupported, id } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
 			livePricingSupported,
@@ -282,6 +310,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (bookingDataValidity.isValid) {
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
+			}
+
+			if (
+				isRecaptchaEnabledTGID(id) &&
+				this.state.paymentMethod !== PAYMENT_METHOD.APPLE_PAY
+			) {
+				return this.performRecaptchaValidation();
 			}
 
 			if (!user) {
@@ -410,6 +445,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
+
+		if (isRecaptchaEnabledTGID(id)) loadRecaptchaSdk();
 	}
 
 	componentDidUpdate(prevProps: any, prevState: any) {

@@ -149,6 +149,7 @@ jobs:
                       NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.version }}
                       ALT_CANCEL_SLACK_BOT_TOKEN=${{ secrets.ALT_CANCEL_SLACK_BOT_TOKEN }}
                       ZENDESK_API_TOKEN=${{ secrets.ZENDESK_API_TOKEN }}
+                      RECAPTCHA_SECRET_KEY=${{ secrets.RECAPTCHA_SECRET_KEY }}
                   cache-from: type=local,src=/tmp/.buildx-cache
                   cache-to: type=local,dest=/tmp/.buildx-cache-new
                   labels: ${{ steps.docker_meta.outputs.labels }}
