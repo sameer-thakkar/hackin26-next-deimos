@@ -128,6 +128,7 @@ export const ClassCards = ({
 			setBookingTime({
 				id: productId,
 				time: inventoryForDate?.[tourId]?.[0]?.startTime,
+				defaultSelection: true,
 			}),
 		);
 
