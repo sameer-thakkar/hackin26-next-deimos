@@ -27,7 +27,6 @@ import Notifications from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import AlgoliaSearchContextProvider from 'Contexts/algoliaSearchContext';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -120,7 +119,6 @@ import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ACTIVE_LANGUAGE_CODES,
-	ALGOLIA_SEARCH_INDEXES,
 	ANALYTICS_FLOW_TYPE,
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
@@ -807,97 +805,85 @@ class AppElements extends App<Props> {
 						<GlobalFocusStyle />
 						<AquaGlobalStyleObject />
 						<Analytics host={host} />
-						<AlgoliaSearchContextProvider
-							isBookingPage={isBookingPage}
-							searchIndexes={ALGOLIA_SEARCH_INDEXES}
-							lang={lang}
-						>
-							<ProductCardProvider>
-								<Conditional if={hsidReady}>
-									<SiftAnalytics cookies={cookies} />
-								</Conditional>
-								<Conditional
-									if={!isSignedIn(cookies) && !isBookingPage}
-								>
-									<GoogleOneTapSignin />
-								</Conditional>
-								{!pageLoaded && <PageLoader />}
-								<Notifications key='notifications' />
-								<NotificationToast />
-								<Conditional
-									if={!isBiLinkGeneratorPage && pageLoaded}
-								>
-									<BiLinkBanner
-										// @ts-expect-error
-										setShowTimerPopUp={
-											this.setShowTimerPopUp
-										}
-										location={location}
-										isDesktop={PlatformUtils.isDesktop()}
-									/>
-								</Conditional>
-								<Conditional if={!hideCommonHeader}>
-									<CommonHeader currentPage={currentPage} />
-								</Conditional>
-
-								<ZendeskChat
-									isBot={isBot}
+						<ProductCardProvider>
+							<Conditional if={hsidReady}>
+								<SiftAnalytics cookies={cookies} />
+							</Conditional>
+							<Conditional
+								if={!isSignedIn(cookies) && !isBookingPage}
+							>
+								<GoogleOneTapSignin />
+							</Conditional>
+							{!pageLoaded && <PageLoader />}
+							<Notifications key='notifications' />
+							<NotificationToast />
+							<Conditional
+								if={!isBiLinkGeneratorPage && pageLoaded}
+							>
+								<BiLinkBanner
+									// @ts-expect-error
+									setShowTimerPopUp={this.setShowTimerPopUp}
 									location={location}
-									isZendeskChatEnabled={isZendeskChatEnabled}
+									isDesktop={PlatformUtils.isDesktop()}
 								/>
-								{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
-								<StickyBanner location={location} />
+							</Conditional>
+							<Conditional if={pageLoaded && !hideCommonHeader}>
+								<CommonHeader currentPage={currentPage} />
+							</Conditional>
 
-								<Conditional if={showComponent && pageLoaded}>
-									<main
-										key='content-main'
-										className={
-											PlatformUtils.isDesktop()
-												? headerClassDesktop
-												: headerClassMobile
-										}
-										// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-										ref={this.selfRef}
-									>
-										<Component
-											{...pageProps}
-											deviceType={deviceType}
-										/>
-									</main>
-								</Conditional>
+							<ZendeskChat
+								isBot={isBot}
+								location={location}
+								isZendeskChatEnabled={isZendeskChatEnabled}
+							/>
+							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
+							<StickyBanner location={location} />
 
-								<Conditional
-									if={!showComponent && serverStatusCode}
+							<Conditional if={showComponent && pageLoaded}>
+								<main
+									key='content-main'
+									className={
+										PlatformUtils.isDesktop()
+											? headerClassDesktop
+											: headerClassMobile
+									}
+									// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+									ref={this.selfRef}
 								>
-									<Error
-										statusCode={serverStatusCode}
-										location={location}
-										query={location?.query}
-										err={err}
+									<Component
+										{...pageProps}
+										deviceType={deviceType}
 									/>
-								</Conditional>
-								<Conditional if={!isBiLinkGeneratorPage}>
-									<BiLinkPopup
-										showTimerPopUp={showTimerPopUp}
-										setShowTimerPopUp={
-											this.setShowTimerPopUp
-										}
-									/>
-								</Conditional>
+								</main>
+							</Conditional>
 
-								<HasOffers key='has-offers' />
-								<Conditional
-									if={pageLoaded && !hideCommonFooter}
-								>
-									<Conditional if={!hideWhyHeadoutStrip}>
-										<WhyHeadoutStrip key='whyHeadoutStrip' />
-									</Conditional>
-									<Footer />
+							<Conditional
+								if={!showComponent && serverStatusCode}
+							>
+								<Error
+									statusCode={serverStatusCode}
+									location={location}
+									query={location?.query}
+									err={err}
+								/>
+							</Conditional>
+							<Conditional if={!isBiLinkGeneratorPage}>
+								<BiLinkPopup
+									showTimerPopUp={showTimerPopUp}
+									setShowTimerPopUp={this.setShowTimerPopUp}
+								/>
+							</Conditional>
+
+							<HasOffers key='has-offers' />
+							<Conditional if={pageLoaded && !hideCommonFooter}>
+								<Conditional if={!hideWhyHeadoutStrip}>
+									<WhyHeadoutStrip key='whyHeadoutStrip' />
 								</Conditional>
-								<ServiceWorker key='service-worker' />
-								<LoginModal location={location} />
-							</ProductCardProvider>
-						</AlgoliaSearchContextProvider>
+								<Footer />
+							</Conditional>
+							<ServiceWorker key='service-worker' />
+							<LoginModal location={location} />
+						</ProductCardProvider>
 						<Conditional if={typeof window !== 'undefined'}>
 							<HeadoutSessionIdSetterComponent />
 						</Conditional>

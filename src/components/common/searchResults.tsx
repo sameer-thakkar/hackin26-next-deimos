@@ -95,7 +95,6 @@ const SearchResultsElements = ({
 							id,
 							urlSlugs,
 							urlSlug,
-							countExperiences, // only valid for collections
 							experiencesCount, // only valid for collections
 						} = result;
 						let { imageUrl } = result;
@@ -185,9 +184,7 @@ const SearchResultsElements = ({
 								name={name}
 								rank={index + 1}
 								onSearchItemClick={onSearchItemClick}
-								countExperiences={
-									countExperiences ?? experiencesCount
-								}
+								countExperiences={experiencesCount}
 							/>
 						);
 					})}

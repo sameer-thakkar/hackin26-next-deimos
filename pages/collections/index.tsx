@@ -4,7 +4,6 @@ import { renderError } from 'Server/errors';
 
 import CollectionsSitemap from 'Containers/common/collectionSitemap';
 
-import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import { generateLimitOffsetByPage } from 'Utils/cityUtils';
 import {
 	getCollectionSitemapBasePath,
@@ -24,11 +23,7 @@ import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const CollectionsSitemapPage = (props: any) => (
-	<AlgoliaSearchContext.Consumer>
-		{algoliaSearchIndexes => (
-			<CollectionsSitemap {...algoliaSearchIndexes} {...props} />
-		)}
-	</AlgoliaSearchContext.Consumer>
+	<CollectionsSitemap {...props} />
 );
 
 CollectionsSitemapPage.getInitialProps = async ({

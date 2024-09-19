@@ -2,7 +2,6 @@ import React from 'react';
 
 import CitiesSitemap from 'Containers/common/citySitemap';
 
-import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import {
 	getCitySitemapBasePath,
 	getCitySitemapPageListURLParams,
@@ -17,13 +16,7 @@ import { changePage } from 'Actions/page';
 import { CITIES_SITEMAP_FILTERS, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const CitiesSitemapPage = (props: any) => (
-	<AlgoliaSearchContext.Consumer>
-		{algoliaSearchIndexes => (
-			<CitiesSitemap {...algoliaSearchIndexes} {...props} />
-		)}
-	</AlgoliaSearchContext.Consumer>
-);
+const CitiesSitemapPage = (props: any) => <CitiesSitemap {...props} />;
 
 CitiesSitemapPage.getInitialProps = async ({
 	store,

@@ -1360,17 +1360,6 @@ export const PRODUCT_CARD_TYPES = {
 	REGULAR: 'regular',
 };
 
-export const ALGOLIA_API_KEYS = {
-	APPLICATION_KEY: '6POGGBHH6E',
-	SEARCH_API_KEY: 'baed63596d3837ce66bf12f28b89e9de',
-};
-
-export const ALGOLIA_SEARCH_INDEXES = {
-	citySearchIndex: 'headout-cities',
-	productSearchIndex: 'headout-products',
-	collectionSearchIndex: 'headout-collections',
-};
-
 export const RECENTLY_VIEWED_ENTITIES = 'recentlyViewedEntities';
 
 export const INSTANT_CHECKOUT_TOUR_IDS = 'instantCheckoutTourIds';

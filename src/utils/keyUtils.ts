@@ -1,5 +1,4 @@
 import {
-	ALGOLIA_API_KEYS,
 	DEVICE_TYPE,
 	GCLOUD_KEY,
 	GOOGLE_AUTH_CLIENT_ID,
@@ -80,10 +79,5 @@ export const getGCloudApiKey = () => {
 };
 
 export const getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;
-
-export const getAlgoliaConfig = () => ({
-	SEARCH_API: ALGOLIA_API_KEYS.SEARCH_API_KEY,
-	APPLICATION_ID: ALGOLIA_API_KEYS.APPLICATION_KEY,
-});
 
 export const getSiftAPIKey = () => SIFT_JS_KEY;

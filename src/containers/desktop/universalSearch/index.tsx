@@ -14,9 +14,7 @@ import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import { Arrow } from 'Assets/svg/homePage';
 
-import useABTesting from 'Hooks/useABTesting';
 import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
-import useNativeSearch from 'Hooks/useNativeSearch';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
 	handleSearchBarDropdownEvent,
@@ -90,18 +88,15 @@ const UniversalSearch = ({
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
 
-	const isNativeSearch = true;
-
 	const {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-	} = useNativeSearch(universalInputValue, lang);
+	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
 		shouldFetchClosebyCities,
-		isNativeSearch,
 		language: lang,
 	});
 
@@ -181,14 +176,12 @@ const UniversalSearch = ({
 			placement: searchLocation,
 		});
 		setIsUniversalSearchInputFocused(true);
-		if (!isNativeSearch || !recentCitySearches?.length)
-			setShouldFetchClosebyCities(true);
+		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 		onSearchFocus();
 	};
 
 	const handleCloseByCities = () => {
-		if (!isNativeSearch || !recentCitySearches?.length)
-			setShouldFetchClosebyCities(true);
+		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 	};
 
 	const handleSearchButton = (searchPageUrl: string, isKeyboard = false) => {
@@ -292,8 +285,6 @@ const UniversalSearch = ({
 		topCollectionsSearchCodeResults,
 		universalInputValue,
 		citiesMap,
-		lang,
-		isNativeSearch,
 	});
 	const showSearchResultsPageLink =
 		universalInputValue && combinedSearchResults.length;

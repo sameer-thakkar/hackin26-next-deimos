@@ -14,7 +14,9 @@ Page URL: [headout.com](http://headout.com/)
     1. Request: https://api.headout.com/api/v1/currency/list
 3. The language list uses the language list API:
     1. Request: https://api.headout.com/api/v1/language/list
-4. Algolia SDK powers the search.
+4. We use search api for searching:
+    1. Request for universal search: https://search.headout.com/api/v3/search/
+    2. Request for nearby cities: https:///api/v3/search/nearby-cities/
 5. The city carousel is rendered using the city list API - we show only the cities which are marked as `discoverable` in the data.
     1. Request: https://api.headout.com/api/v2/city/list
 
@@ -246,7 +248,6 @@ Page URL: https://www.headout.com/empire-state-building-tickets/empire-state-bui
 
 ![image](https://github.com/user-attachments/assets/fc8be858-8211-4ac2-b370-fad10e25a28f)
 
-
 3. The similar products section is rendered using the similar-products API.
     1. Request: https://api.headout.com/api/v6/tour-groups/598/similar-products?itemCounts=6&language=en&use-seatmap-prices=true
 4. `Browse By Themes` section uses the [same API as the city homepage.](https://www.notion.so/API-Index-Headout-com-2c3f482ce3b94427b877e4d78e50bc0a?pvs=21)
@@ -265,7 +266,6 @@ Login page
 ![image](https://github.com/user-attachments/assets/4e7ddf24-4753-4755-8b87-d86961838023)
 
 ![image](https://github.com/user-attachments/assets/f5bee9d1-d6b9-4cde-8a47-78f58319d9a0)
-
 
 Page URL - https://www.headout.com/profile/booking/
 

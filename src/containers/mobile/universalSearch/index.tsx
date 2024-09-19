@@ -17,10 +17,8 @@ import { ChevronBack } from 'Assets/commonSvgs';
 import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
-import useNativeSearch from 'Hooks/useNativeSearch';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
 	handleSearchBarDropdownEvent,
@@ -102,18 +100,15 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
 
-	const isNativeSearch = true;
-
 	const {
 		isFetchingResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-	} = useNativeSearch(universalInputValue, lang);
+	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
 		shouldFetchClosebyCities,
-		isNativeSearch,
 		language: lang,
 	});
 
@@ -169,8 +164,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		handleSearchBarDropdownEvent({
 			initialState,
 		});
-		if (!isNativeSearch || !recentCitySearches?.length)
-			setShouldFetchClosebyCities(true);
+		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 		setIsUniversalSearchInputFocused(true);
 	};
 
@@ -265,8 +259,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topCollectionsSearchCodeResults,
 		universalInputValue,
 		citiesMap,
-		lang,
-		isNativeSearch,
 	});
 	const doesUniversalSearchResultExists = !!(
 		topCitySearchCodeResults?.length > 0 ||

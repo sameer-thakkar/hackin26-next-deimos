@@ -73,8 +73,7 @@ export const fetchSearchResults =
 				const currenciesMap = {};
 				let results;
 				if (productOnly) {
-					// @ts-expect-error TS(7034): Variable 'currency' implicitly has type 'any' in s... Remove this comment to see the full error message
-					let currency = null;
+					let currency = '';
 					if (json.currencies && json.currencies.length > 0) {
 						currency = json.currencies[0].code;
 					} else {

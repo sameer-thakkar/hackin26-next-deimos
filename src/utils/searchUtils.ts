@@ -58,16 +58,12 @@ export const getCombinedSearchResults = ({
 	topCollectionsSearchCodeResults,
 	universalInputValue,
 	citiesMap,
-	lang,
-	isNativeSearch = false,
 }: {
 	topCitySearchCodeResults: Array<Object>;
 	topProductSearchCodeResults: Array<Object>;
 	topCollectionsSearchCodeResults: Array<Object>;
 	universalInputValue: string;
 	citiesMap: any;
-	lang: string;
-	isNativeSearch?: boolean;
 }) => {
 	const collectionResults = labelResults({
 		arr: topCollectionsSearchCodeResults,
@@ -93,46 +89,28 @@ export const getCombinedSearchResults = ({
 
 	combinedResults.forEach(results => {
 		let pageHref, countryAndCityDescription;
-		const {
-			cityCode,
-			urlSlugs,
-			id,
-			cityName,
-			searchType,
-			urlSlug,
-			city,
-			code: nativeCityCode,
-		} = results;
+		const { searchType, urlSlug, city, code: cityCode } = results;
 
-		const nativeSearchCityCode = city?.code ?? nativeCityCode;
+		const finalCityCode = city?.code ?? cityCode;
 
-		const countryName = getCityCountryName(
-			citiesMap,
-			isNativeSearch ? nativeSearchCityCode : cityCode,
-		);
+		const countryName = getCityCountryName(citiesMap, finalCityCode);
 
 		switch (searchType) {
 			case SEARCH_ENTITY_TYPE.CITY:
-				pageHref = isNativeSearch
-					? urlSlug
-					: urlSlugs[lang?.toUpperCase() || 'EN'];
+				pageHref = urlSlug;
 				countryAndCityDescription = countryName;
 				break;
 			case SEARCH_ENTITY_TYPE.COLLECTION:
-				pageHref = isNativeSearch
-					? urlSlug
-					: `${lang ? `/${lang}` : ''}/collection/${id}`;
+				pageHref = urlSlug;
 				countryAndCityDescription = getCityCountryDescription({
-					cityName: isNativeSearch ? city.displayName : cityName,
+					cityName: city.displayName,
 					countryName,
 				});
 				break;
 			case SEARCH_ENTITY_TYPE.PRODUCT:
-				pageHref = isNativeSearch
-					? urlSlug
-					: `${lang ? `/${lang}` : ''}/tour/${id}`;
+				pageHref = urlSlug;
 				countryAndCityDescription = getCityCountryDescription({
-					cityName: isNativeSearch ? city.displayName : cityName,
+					cityName: city.displayName,
 					countryName,
 				});
 				break;
