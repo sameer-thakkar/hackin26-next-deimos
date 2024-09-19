@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -8,7 +9,12 @@ import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+
+import {
+	APP_VENDOR_ICONS,
+	IPHONE_MOCKUP_IMAGE_URLS,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -60,73 +66,58 @@ const DownloadSectionContainer = styled.div`
 	}
 `;
 
-class DownloadSection extends React.Component {
-	getDownloadLinks = () => (
-		<div className='download-links'>
-			<a
-				rel='noopener noreferrer'
-				target='_blank'
-				href='https://itunes.apple.com/us/app/tourlandish/id899327000?ls=1&mt=8'
-			>
-				<Image
-					alt='Download iPhone app'
-					src={APP_VENDOR_ICONS.APPSTORE}
-					height={40}
-					width={120}
-				/>
-			</a>
-			<a
-				rel='noopener noreferrer'
-				target='_blank'
-				href='https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en'
-				className='playstore-link'
-			>
-				<Image
-					alt='Download Android app'
-					src={APP_VENDOR_ICONS.PLAYSTORE}
-					height={40}
-					width={136}
-				/>
-			</a>
-		</div>
+export const DownloadSection = () => {
+	const lang = useSelector(state => getCurrentLanguageCode(state));
+	return (
+		<DownloadSectionContainer className='download-section-container'>
+			<div>
+				<div className='download-app-title'>
+					<LH2>{strings.DOWNLOAD_APPS.TITLE}</LH2>
+				</div>
+				<div className='download-app-subtitle'>
+					<LSpan>{strings.DOWNLOAD_APPS.SUB_HEADING}</LSpan>
+				</div>
+				<div className='download-links'>
+					<a
+						rel='noopener noreferrer'
+						target='_blank'
+						href='https://itunes.apple.com/us/app/tourlandish/id899327000?ls=1&mt=8'
+					>
+						<Image
+							alt='Download iPhone app'
+							src={APP_VENDOR_ICONS.APPSTORE}
+							height={40}
+							width={120}
+						/>
+					</a>
+					<a
+						rel='noopener noreferrer'
+						target='_blank'
+						href='https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en'
+						className='playstore-link'
+					>
+						<Image
+							alt='Download Android app'
+							src={APP_VENDOR_ICONS.PLAYSTORE}
+							height={40}
+							width={136}
+						/>
+					</a>
+				</div>
+				<div className='download-section-iphone-wrapper'>
+					<Image
+						alt='iphone'
+						className='image'
+						src={IPHONE_MOCKUP_IMAGE_URLS[lang.toLowerCase()]}
+						density={1.5}
+						height={244}
+						width={286}
+						layout='responsive'
+					/>
+				</div>
+			</div>
+		</DownloadSectionContainer>
 	);
-
-	getMiddleContent = () => (
-		<div>
-			<div className='download-app-title'>
-				<LH2>{strings.DOWNLOAD_APPS.TITLE}</LH2>
-			</div>
-			<div className='download-app-subtitle'>
-				<LSpan>{strings.DOWNLOAD_APPS.SUB_HEADING}</LSpan>
-			</div>
-			{this.getDownloadLinks()}
-			{this.getIPhoneSection()}
-		</div>
-	);
-
-	getIPhoneSection = () => {
-		return (
-			<div className='download-section-iphone-wrapper'>
-				<Image
-					alt='iphone'
-					className='image'
-					src={IPHONE_MOCKUP_IMAGE_URL}
-					density={1.5}
-					height={244}
-					width={286}
-					layout='responsive'
-				/>
-			</div>
-		);
-	};
-
-	render() {
-		return (
-			<DownloadSectionContainer className='download-section-container'>
-				{this.getMiddleContent()}
-			</DownloadSectionContainer>
-		);
-	}
-}
+};
 
 export default DownloadSection;

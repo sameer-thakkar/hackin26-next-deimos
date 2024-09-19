@@ -22523,7 +22523,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             decoding="async"
             height="400"
             loading="lazy"
-            src="https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?w=960&h=600&crop=faces&auto=compress%2Cformat&fit=min"
+            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=960&h=600&crop=faces&auto=compress%2Cformat&fit=min"
             style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
             width="640"
           />

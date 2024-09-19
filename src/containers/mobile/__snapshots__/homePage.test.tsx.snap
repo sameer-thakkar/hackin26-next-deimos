@@ -21575,7 +21575,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             decoding="async"
             height="244"
             loading="lazy"
-            src="https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?w=429&h=366&crop=faces&auto=compress%2Cformat&fit=min"
+            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=429&h=366&crop=faces&auto=compress%2Cformat&fit=min"
             style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
             width="286"
           />

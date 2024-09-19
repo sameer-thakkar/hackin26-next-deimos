@@ -1174,6 +1174,16 @@ export const HEADOUT_FROM_HOME = {
 export const IPHONE_MOCKUP_IMAGE_URL =
 	'https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png';
 
+export const IPHONE_MOCKUP_IMAGE_URLS: { [k: string]: string } = {
+	en: 'https://cdn-imgix.headout.com/assets/images/app/English.png',
+	es: 'https://cdn-imgix.headout.com/assets/images/app/Spanish.png',
+	fr: 'https://cdn-imgix.headout.com/assets/images/app/French.png',
+	de: 'https://cdn-imgix.headout.com/assets/images/app/German.png',
+	it: 'https://cdn-imgix.headout.com/assets/images/app/Italian.png',
+	nl: 'https://cdn-imgix.headout.com/assets/images/app/Netherlands.png',
+	pt: 'https://cdn-imgix.headout.com/assets/images/app/Portugal.png',
+};
+
 export const APP_VENDOR_ICONS = {
 	PLAYSTORE:
 		'https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg',
