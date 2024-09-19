@@ -10,7 +10,11 @@ import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/f
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import { getInventoryMap, getPricing } from 'Utils/stateUtils';
 
-import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
@@ -104,6 +108,8 @@ export const ClassCards = ({
 
 		const variantId = getVariantId(pricing, tourId);
 
+		if (!tourId) return;
+
 		dispatch(
 			setBookingTourId({
 				id: productId,
@@ -115,6 +121,13 @@ export const ClassCards = ({
 			setBookingVariantId({
 				id: productId,
 				variantId,
+			}),
+		);
+
+		dispatch(
+			setBookingTime({
+				id: productId,
+				time: inventoryForDate?.[tourId]?.[0]?.startTime,
 			}),
 		);
 
