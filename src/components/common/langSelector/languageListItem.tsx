@@ -18,7 +18,6 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
-
 import { getListingPrice } from 'Utils/pricingUtils';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';

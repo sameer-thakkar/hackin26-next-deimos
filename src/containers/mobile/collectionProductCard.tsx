@@ -14,9 +14,11 @@ import {
 	getProductCard,
 } from 'Utils/stateUtils';
 
+import { TCurrency } from 'ReduxTypes/generics';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 interface Props {
 	productCardInfo: any;
@@ -30,11 +32,11 @@ interface Props {
 	};
 	lang: TLanguageCode;
 	hsid: any;
-	productData?: any;
 	currentCityCode: string;
+	currenciesMap: Record<string, TCurrency>;
+	productCardPosition: number;
 	// TTD pinned card
 	userPickPinnedCard?: boolean;
-	currenciesMap: object;
 }
 
 const DATA_SECTION_MAP = {
@@ -55,18 +57,16 @@ const CollectionProductCardComponent = (props: Props) => {
 		currentCityCode,
 		userPickPinnedCard = false,
 		currenciesMap,
+		productCardPosition,
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
-	const {
-		cityCode: productCityCode,
-		displayName: cityDisplayName,
-		country,
-	} = cityInfo;
+	const { displayName: cityDisplayName, country } = cityInfo;
 
 	const trackCardContentClicked = (section?: string) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
 			...(section && {
 				'Card Area Clicked': section,
@@ -122,6 +122,8 @@ const CollectionProductCardComponent = (props: Props) => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
 
+	if (!cityInfo) return null;
+
 	return (
 		<HorizontalProductCardMweb
 			lang={lang as TLanguageCode}
@@ -165,6 +167,7 @@ const CollectionProductCardComponent = (props: Props) => {
 					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
 				},
 			}}
+			productCardPosition={productCardPosition}
 			onCardClick={handleClick}
 			onSwiperChange={index => {
 				if (currentMediaIndex !== index) {

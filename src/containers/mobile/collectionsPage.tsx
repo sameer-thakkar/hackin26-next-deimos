@@ -387,7 +387,11 @@ export type CollectionVideo = {
 	fallbackImage: { url: string; altText: string };
 };
 
-type TCollectionCardFilter = 'all' | 'today' | 'tomorrow';
+enum ECollectionCardFilter {
+	ALL = 'all',
+	TODAY = 'today',
+	TOMORROW = 'tomorrow',
+}
 
 const CollectionsPage = ({
 	collectionsInfo,
@@ -406,6 +410,7 @@ const CollectionsPage = ({
 	query,
 }: any) => {
 	const isUser = useSelector(state => !isBot(state));
+
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 	const { isLoading, nextPageUrl, productIds, totalItems } =
@@ -415,9 +420,10 @@ const CollectionsPage = ({
 		...productIds,
 	]);
 	const [carouselSections, setCarouselSections] = useState([]);
-	const [productFilter, setProductFilter] =
-		useState<TCollectionCardFilter>('all');
-	const [isLoadingCards, setIsLoadingCards] = useState(!isUser);
+	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
+		ECollectionCardFilter.ALL,
+	);
+	const [isLoadingCards, setIsLoadingCards] = useState(false);
 
 	const {
 		id,
@@ -477,7 +483,7 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
-	}, []);
+	}, [collectionsInfo]);
 
 	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
 		collection: collectionsInfo,
@@ -600,17 +606,17 @@ const CollectionsPage = ({
 	const dateFilters = [
 		{
 			text: strings.ALL_DATES,
-			value: 'all',
+			value: ECollectionCardFilter.ALL,
 			showIcon: true,
 			icon: 'CALENDAR',
 		},
 		{
 			text: strings.TODAY,
-			value: 'today',
+			value: ECollectionCardFilter.TODAY,
 		},
 		{
 			text: strings.TOMORROW,
-			value: 'tomorrow',
+			value: ECollectionCardFilter.TOMORROW,
 		},
 	];
 
@@ -629,13 +635,7 @@ const CollectionsPage = ({
 		}
 
 		return list;
-	}, [
-		hasPinnedCards,
-		pinnedCardId,
-		pinnedCardsId,
-		filteredProductIdList,
-		highlightTGID,
-	]);
+	}, [hasPinnedCards, pinnedCardId, filteredProductIdList, highlightTGID]);
 
 	const dateFilterValues = {
 		today: dayjs().format('YYYY-MM-DD'),
@@ -651,7 +651,7 @@ const CollectionsPage = ({
 			!isUser,
 		);
 
-	const trackDateFilterApplied = (filter: TCollectionCardFilter) => {
+	const trackDateFilterApplied = (filter: ECollectionCardFilter) => {
 		const selectedDate = dateFilterValues[filter];
 
 		trackEvent({
@@ -661,11 +661,13 @@ const CollectionsPage = ({
 	};
 
 	useEffect(() => {
-		setIsLoadingCards(true);
+		if (fetchingData && productFilter === ECollectionCardFilter.ALL) return;
+
 		trackDateFilterApplied(productFilter);
+		setIsLoadingCards(true);
 
 		const timer = setTimeout(() => {
-			if (!fetchingData) setIsLoadingCards(false);
+			setIsLoadingCards(false);
 		}, 500);
 
 		return () => clearTimeout(timer);
@@ -673,7 +675,7 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		const filters = availableFilters.filter(
-			dateFilter => dateFilter !== 'all',
+			dateFilter => dateFilter !== ECollectionCardFilter.ALL,
 		);
 
 		if (filters.length) {
@@ -751,12 +753,13 @@ const CollectionsPage = ({
 
 			<Conditional if={!useOldDesign}>
 				<RevampedCardSection>
-					<Conditional if={isUser && availableFilters.length}>
+					<Conditional if={availableFilters.length}>
 						<RevampedFilterSection>
 							{dateFilters.map(filter => {
 								const { text, value, showIcon, icon } = filter;
 								return (
 									<Pill
+										key={value}
 										text={text}
 										isActive={productFilter === value}
 										icon={icon ?? ''}
@@ -771,9 +774,7 @@ const CollectionsPage = ({
 						</RevampedFilterSection>
 					</Conditional>
 
-					<Conditional
-						if={isUser && fetchingData && !availableFilters.length}
-					>
+					<Conditional if={fetchingData && !availableFilters.length}>
 						<SkeletonLoader
 							height='34px'
 							width='240px'
@@ -781,7 +782,28 @@ const CollectionsPage = ({
 						/>
 					</Conditional>
 
-					<Conditional if={isUser && isLoadingCards}>
+					<Conditional
+						if={productFilter === ECollectionCardFilter.ALL}
+					>
+						{finalProductIdList.map((productId, index) => (
+							<CollectionProductCard
+								key={productId}
+								id={productId}
+								userPickPinnedCard={
+									hasValidHighlightedTGID &&
+									productId === highlightTGID
+								}
+								productCardPosition={index + 1}
+							/>
+						))}
+					</Conditional>
+
+					<Conditional
+						if={
+							isLoadingCards &&
+							productFilter !== ECollectionCardFilter.ALL
+						}
+					>
 						{Array.from(
 							{ length: finalProductIdList.length },
 							(_, i) => (
@@ -795,7 +817,12 @@ const CollectionsPage = ({
 						)}
 					</Conditional>
 
-					<Conditional if={isUser && !isLoadingCards}>
+					<Conditional
+						if={
+							!isLoadingCards &&
+							productFilter !== ECollectionCardFilter.ALL
+						}
+					>
 						<RenderOneOf
 							positionalConditions={[
 								availableProductIds.length,
@@ -803,7 +830,7 @@ const CollectionsPage = ({
 							]}
 						>
 							<>
-								{availableProductIds.map(productId => (
+								{availableProductIds.map((productId, index) => (
 									<CollectionProductCard
 										key={productId}
 										id={productId}
@@ -811,6 +838,7 @@ const CollectionsPage = ({
 											hasValidHighlightedTGID &&
 											productId === highlightTGID
 										}
+										productCardPosition={index + 1}
 									/>
 								))}
 							</>
@@ -834,26 +862,17 @@ const CollectionsPage = ({
 										primaryText={
 											strings.INVENTORY_UNAVAILABLE.CTA
 										}
-										onClick={() => setProductFilter('all')}
+										onClick={() =>
+											setProductFilter(
+												ECollectionCardFilter.ALL,
+											)
+										}
 									/>
 								</Conditional>
 							</RevampedEmptySection>
 						</RenderOneOf>
 					</Conditional>
 				</RevampedCardSection>
-			</Conditional>
-
-			<Conditional if={!isUser}>
-				{finalProductIdList.map(productId => (
-					<CollectionProductCard
-						key={productId}
-						id={productId}
-						userPickPinnedCard={
-							hasValidHighlightedTGID &&
-							productId === highlightTGID
-						}
-					/>
-				))}
 			</Conditional>
 
 			<Conditional if={hasCarouselSections && useOldDesign}>

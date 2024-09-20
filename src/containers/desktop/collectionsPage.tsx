@@ -684,7 +684,7 @@ const CollectionsPage = ({
 
 				<Conditional if={isRevampedCollectionCards && !useOldDesign}>
 					<SectionContainer className={'product-cards'}>
-						{filteredProductIdList.map(productId => (
+						{filteredProductIdList.map((productId, index) => (
 							<FullWidthProductCard
 								key={productId}
 								id={productId}
@@ -692,6 +692,7 @@ const CollectionsPage = ({
 									hasValidHighlightedTGID &&
 									productId === highlightTGID
 								}
+								productCardPosition={index + 1}
 							/>
 						))}
 					</SectionContainer>

@@ -15,6 +15,8 @@ import {
 	getProductCard,
 } from 'Utils/stateUtils';
 
+import { TCurrency } from 'ReduxTypes/generics';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -37,9 +39,9 @@ interface Props {
 	};
 	lang: string;
 	hsid: any;
-	currenciesMap: object;
-	productData?: any;
+	currenciesMap: Record<string, TCurrency>;
 	currentCityCode: string;
+	productCardPosition: number;
 	//ttd pinned card
 	userPickPinnedCard?: boolean;
 }
@@ -55,6 +57,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		currentCityCode,
 		userPickPinnedCard = false,
 		currenciesMap,
+		productCardPosition,
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
@@ -68,6 +71,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
+			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
 			...(section && {
 				'Card Area Clicked': section,
 			}),
@@ -181,6 +185,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 					trackMediaNavClicked(index);
 				}
 			}}
+			productCardPosition={productCardPosition}
 		/>
 	);
 };

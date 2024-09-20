@@ -38,7 +38,7 @@
 		"@headout/aqua": "1.54.2",
 		"@headout/brok": "1.1.2",
 		"@headout/eevee": "1.6.3",
-		"@headout/espeon": "^1.5.1",
+		"@headout/espeon": "1.5.2",
 		"@headout/fresh-aer": "2.5.0",
 		"@headout/pixie": "^1.3.0",
 		"@newrelic/next": "^0.4.0",
