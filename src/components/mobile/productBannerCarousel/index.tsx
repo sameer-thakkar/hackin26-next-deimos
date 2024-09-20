@@ -171,7 +171,7 @@ const ProductBannerCarousel: React.FC<
 					<Conditional if={imageUploads?.length}>
 						<PaginatorWrapper>
 							<SwiperIndicator
-								activeIndex={activeSlide}
+								activeIndex={currentPaginationIndex}
 								total={galleryMedias.length}
 								limit={DOTS_LIMIT}
 								size={1.2}

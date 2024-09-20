@@ -159,6 +159,8 @@ export const Swiper = ({
 	const [wasLastScrollCustom, setWasLastScrollCustom] = useState<
 		boolean | null
 	>(null); // null means no scroll has happened yet
+	const [showPrevBtn, setShowPrevBtn] = useState(false);
+	const [showNextBtn, setShowNextBtn] = useState(false);
 
 	const isLoop = () => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
@@ -473,6 +475,9 @@ export const Swiper = ({
 	}, [children.length, isCustomScrollingInProgress]);
 
 	useEffect(() => {
+		setShowPrevBtn(shouldShowNextPrevBtn(true));
+		setShowNextBtn(shouldShowNextPrevBtn(false));
+
 		if (onSlideChanged) {
 			onSlideChanged({
 				index: currIndex,
@@ -602,9 +607,6 @@ export const Swiper = ({
 	if (!children.length) {
 		return null;
 	}
-
-	const showPrevBtn = shouldShowNextPrevBtn(true);
-	const showNextBtn = shouldShowNextPrevBtn(false);
 
 	return (
 		<Container>
