@@ -18,6 +18,8 @@ import {
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
+import { TOP_THRESHOLD } from './constants';
+
 let isAutoScrolled = false;
 
 const SectionsTabCarousel: React.FC<
@@ -39,6 +41,7 @@ const SectionsTabCarousel: React.FC<
 	const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 	const [isTabCarouselSticking, setIsTabCarouselSticking] =
 		useState<boolean>(false);
+	const [hasBoxShadow, setHasBoxShadow] = useState(false);
 
 	const handleSectionIntersection: IntersectionObserverCallback = useCallback(
 		entries => {
@@ -82,6 +85,17 @@ const SectionsTabCarousel: React.FC<
 		else setIsTabCarouselSticking(false);
 
 		if (resetAtTop && !window.scrollY) setActiveSectionId(null);
+
+		const elem = sectionsTabCarouselContainerRef.current;
+		if (elem) {
+			const { top } = elem.getBoundingClientRect();
+
+			if (top <= TOP_THRESHOLD) {
+				setHasBoxShadow(true);
+			} else {
+				setHasBoxShadow(false);
+			}
+		}
 	};
 
 	const registerScrollObserver = useCallback(() => {

@@ -62,7 +62,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		cityCode: productCityCode,
 		displayName: cityDisplayName,
 		country,
-	} = cityInfo;
+	} = cityInfo ?? {};
 
 	const trackCardContentClicked = (section?: string) => {
 		trackEvent({
@@ -126,6 +126,8 @@ const FullWidthProductCardComponent = (props: Props) => {
 	useEffect(() => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
+
+	if (!cityInfo) return null;
 
 	return (
 		<HorizontalProductCardDweb

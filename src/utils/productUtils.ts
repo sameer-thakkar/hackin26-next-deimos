@@ -921,10 +921,7 @@ export const getDescriptorList = (product: any) => {
 		};
 		descriptorList.push(ValidityDescriptor);
 	}
-	if (
-		descriptorList.filter((x: any) => x).length > 0 &&
-		!hasComboVariants(product)
-	) {
+	if (!hasComboVariants(product)) {
 		const DurationDescriptor = { icon: 'clock', label: durationText };
 		descriptorList.push(DurationDescriptor);
 	}

@@ -11,6 +11,7 @@ type Props = {
 	cookies?: any;
 	transparentBar?: any;
 	headerClassName?: string;
+	isAtTop?: boolean;
 };
 
 const StickyHeaderFooter = ({
@@ -19,6 +20,7 @@ const StickyHeaderFooter = ({
 	transparentBar,
 	headerClassName = '',
 	isCityPageRevamped,
+	isAtTop,
 }: Props) => (
 	<Conditional if={show}>
 		<Header
@@ -26,6 +28,7 @@ const StickyHeaderFooter = ({
 			transparentBar={transparentBar}
 			cookies={cookies}
 			isCityPageRevamped={isCityPageRevamped}
+			isAtTop={isAtTop}
 		/>
 		<StickyFooter />
 	</Conditional>

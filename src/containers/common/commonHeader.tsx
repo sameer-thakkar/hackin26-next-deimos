@@ -79,11 +79,12 @@ const CommonHeader = (props: any) => {
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
-	const isCityPageRevamped =
-		isCityPageUrl(location.pathname) && showRevampedCityPage;
+	const isCityPage = isCityPageUrl(location.pathname);
+	const isCityPageRevamped = isCityPage && showRevampedCityPage;
 	const [transparentBar, setTransparentBar] = useState(
 		isHomePage || isExperiencePage || isCityPageRevamped,
 	);
+	const [isAtTop, setIsAtTop] = useState(true);
 
 	useEffect(() => {
 		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) return;
@@ -118,6 +119,19 @@ const CommonHeader = (props: any) => {
 		};
 	}, [isHomePage, isExperiencePage, isCityPageRevamped]);
 
+	useEffect(() => {
+		const checkIfAtTop = () => {
+			if (window.scrollY <= 0) {
+				setIsAtTop(true);
+			} else if (window.scrollY > 0 && isAtTop) {
+				setIsAtTop(false);
+			}
+		};
+		window.addEventListener('scroll', checkIfAtTop);
+
+		return () => window.removeEventListener('scroll', checkIfAtTop);
+	}, []);
+
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
 		location,
@@ -127,6 +141,7 @@ const CommonHeader = (props: any) => {
 			location={location}
 			paramLang={lang}
 			transparentBar={transparentBar}
+			isAtTop={isAtTop}
 		/>
 	);
 
@@ -142,6 +157,7 @@ const CommonHeader = (props: any) => {
 				'revamped-header-container': isCityPageRevamped,
 			})}
 			isCityPageRevamped={isCityPageRevamped}
+			isAtTop={isAtTop}
 		/>
 	);
 

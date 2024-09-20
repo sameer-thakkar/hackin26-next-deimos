@@ -1850,10 +1850,10 @@
   dependencies:
     "@headout/pixie" "workspace:*"
 
-"@headout/espeon@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.5.0/2b073929653c659117293b85c6db58741049bc7b#2b073929653c659117293b85c6db58741049bc7b"
-  integrity sha512-HD/Jhym0OVmOfECr8sC5fnqnEP8y41/aObNK+yB09y/EZmQpCAZki4UlhZ3Do3ngeymjRfSPeTyZwaKb//1AOQ==
+"@headout/espeon@^1.5.1":
+  version "1.5.1"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.5.1/6bc8c6638a23cd1b273f1416d5b13b2411d1f6d4#6bc8c6638a23cd1b273f1416d5b13b2411d1f6d4"
+  integrity sha512-V8u7xLCBt1xXQocrGWK4upuvEz9Gg2Gk1mB0YiSasvKg7S8pkAkgBnH/TVT6rD50PLUqJwlDFEE1P5jZuV81uw==
   dependencies:
     dayjs "^1.11.13"
     qs "^6.13.0"

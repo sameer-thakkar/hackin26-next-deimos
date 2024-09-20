@@ -102,6 +102,7 @@ const PopularCollectionsSection = ({
 						cardMedia,
 						subtext,
 						videos,
+						urlSlugs,
 						urlSlug,
 						id,
 						name,
@@ -130,7 +131,7 @@ const PopularCollectionsSection = ({
 								/>
 							)}
 							noDescription={!subtext}
-							urlSlug={urlSlug}
+							urlSlug={urlSlugs[language] || urlSlug}
 							onClick={() => trackCardClick(id, name)}
 							media={{
 								image: cardMedia,

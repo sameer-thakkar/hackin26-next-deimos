@@ -11,6 +11,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const SubCategoryCarouselWrapper = styled.div<{
 	$sticky?: boolean;
+	$hasBoxShadow?: boolean;
 }>`
 	width: 100%;
 
@@ -22,6 +23,14 @@ export const SubCategoryCarouselWrapper = styled.div<{
 			z-index: 99;
 			background: ${colors.WHITE};
 			padding: 1rem 0;
+		`};
+
+	${({ $sticky, $hasBoxShadow }) =>
+		$sticky &&
+		$hasBoxShadow &&
+		css`
+			box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
+				rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
 		`};
 
 	@media only screen and (min-width: 768px), print {

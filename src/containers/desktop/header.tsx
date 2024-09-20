@@ -1,3 +1,4 @@
+/* eslint-disable react/no-is-mounted */
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -109,6 +110,8 @@ const transparentBgGradient = `
 const HeaderWrapperStyled = styled.header<{
 	$transparentBg?: boolean;
 	$darkPurpleBg?: boolean;
+	$currentPage?: string;
+	$isAtTop?: boolean;
 }>`
 	position: sticky;
 	padding-bottom: 0.1px;
@@ -121,12 +124,12 @@ const HeaderWrapperStyled = styled.header<{
 	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
 	z-index: ${DESKTOP_HEADER_Z_INDEX};
 	transform: translateZ(0);
-	border-bottom: ${props =>
-		(props as any).currentPage === PAGE_TYPE.HOME ||
-		(props as any).currentPage === PAGE_TYPE.CITY ||
-		(props as any).currentPage === PAGE_TYPE.APP_PUSH_PAGE
-			? 'none'
-			: `1px solid ${colors.GREY_DS.G6}`};
+	outline-color: ${({ $isAtTop, $transparentBg }) =>
+		$isAtTop || $transparentBg ? 'transparent' : colors.GREY_DS.G6};
+	outline-width: ${({ $isAtTop, $transparentBg }) =>
+		$isAtTop || $transparentBg ? 0 : '1px'};
+	outline-style: solid;
+	transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1);
 
 	.header {
 		min-width: 62.5rem;
@@ -579,6 +582,7 @@ type HeaderElementsProps = {
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
 	transparentBar?: boolean;
+	isAtTop?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -993,6 +997,7 @@ class HeaderElements extends React.Component<
 			languageCode,
 			currentPage,
 			transparentBar,
+			isAtTop,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -1031,8 +1036,9 @@ class HeaderElements extends React.Component<
 
 		return (
 			<HeaderWrapperStyled
-				currentPage={currentPage}
 				className={DESKTOP_HEADER_CLASSNAME}
+				$currentPage={currentPage}
+				$isAtTop={isAtTop}
 				$transparentBg={isTransparentHeader}
 				$darkPurpleBg={isDarkPurpleBg}
 				// @ts-expect-error TS(2769): No overload matches this call.

@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -8,6 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const SectionsTabCarouselContainer = styled.div<{
 	$carouselTop?: number | string;
+	$hasBoxShadow?: boolean;
 }>`
 	display: flex;
 	overflow-x: scroll;
@@ -17,6 +18,13 @@ export const SectionsTabCarouselContainer = styled.div<{
 	top: 3.5rem;
 	z-index: 99; // if changing this to over 100 [n], ensure you increase z-index of StickyFooter to be n+1.
 	background: ${colors.WHITE};
+
+	${({ $hasBoxShadow }) =>
+		$hasBoxShadow &&
+		css`
+			box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
+				rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+		`};
 
 	&.shadowed-box {
 		border-bottom: 1px solid ${colors.GREY_DS.G6};

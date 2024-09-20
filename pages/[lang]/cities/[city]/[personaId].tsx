@@ -60,6 +60,10 @@ const PersonaPageComponentsWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		margin: 0;
+
+		.feed-section-header-title {
+			margin: 0 1.5rem 1.5rem;
+		}
 	}
 `;
 

@@ -40,6 +40,8 @@ import { strings } from 'Constants/strings';
 import Swiper from '../customSwiper';
 import { SwiperRefActions } from '../customSwiper/interface';
 
+import { DWEB_TOP_THRESHOLD, MWEB_TOP_THRESHOLD } from './constants';
+
 let isAutoScrolled = false;
 const SubCategoryCarousel: FC<
 	React.PropsWithChildren<TSubCategoryCarouselElementProps>
@@ -64,6 +66,7 @@ const SubCategoryCarousel: FC<
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
 	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const containerRef = useRef<HTMLDivElement | null>(null);
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const ticketSubCategoryData: TCategoriesAndSubCategoriesInfoItem[] =
 		useSelector(state =>
@@ -104,6 +107,7 @@ const SubCategoryCarousel: FC<
 					selectedCategoryId,
 			  );
 	const [activeTab, setActiveTab] = useState<string | null>(null);
+	const [hasBoxShadow, setHasBoxShadow] = useState(false);
 
 	const getSectionId = (id: string) => {
 		return `${sectionIdPrefix}-${id}`;
@@ -165,6 +169,19 @@ const SubCategoryCarousel: FC<
 		if (window.scrollY <= resetTopThreshold && trackSectionIntersection) {
 			const sectionId = getSectionId(subCategoriesInfo[0].id);
 			setActiveTab(sectionId);
+		}
+		const elem = containerRef.current;
+		if (elem) {
+			const { top } = elem.getBoundingClientRect();
+			const threshold = isDesktop
+				? DWEB_TOP_THRESHOLD
+				: MWEB_TOP_THRESHOLD;
+
+			if (top <= threshold) {
+				setHasBoxShadow(true);
+			} else {
+				setHasBoxShadow(false);
+			}
 		}
 	};
 
@@ -263,7 +280,11 @@ const SubCategoryCarousel: FC<
 
 	return (
 		<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-			<SubCategoryCarouselWrapper $sticky={sticky}>
+			<SubCategoryCarouselWrapper
+				$sticky={sticky}
+				ref={containerRef}
+				$hasBoxShadow={hasBoxShadow}
+			>
 				<SubCategoryCarouselContainer
 					$variant={variant}
 					className={containerClass}
@@ -281,7 +302,11 @@ const SubCategoryCarousel: FC<
 					</Swiper>
 				</SubCategoryCarouselContainer>
 			</SubCategoryCarouselWrapper>
-			<SubCategoryCarouselWrapper $sticky={sticky}>
+			<SubCategoryCarouselWrapper
+				$sticky={sticky}
+				$hasBoxShadow={hasBoxShadow}
+				ref={containerRef}
+			>
 				<MobileSubCategoryCarouselContainer $variant={variant}>
 					<Swiper
 						slideWidth='variable'

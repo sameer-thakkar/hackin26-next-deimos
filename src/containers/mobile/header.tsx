@@ -1,3 +1,4 @@
+/* eslint-disable react/no-is-mounted */
 import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -95,7 +96,8 @@ const UniversalSearch = dynamic(
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.header<{
 	$transparentBg?: boolean;
-	currentPage?: any;
+	$currentPage?: string;
+	$isAtTop?: boolean;
 }>`
 	&.mobile-header {
 		position: sticky;
@@ -106,19 +108,20 @@ const StyledMobileHeader = styled.header<{
 			!$transparentBg && colors.WHITE};
 		background: ${({ $transparentBg }) =>
 			$transparentBg && transparentBgGradient};
-		z-index: ${({ currentPage }) =>
-			currentPage === PAGE_TYPE.SEARCH_LIST ||
-			currentPage === PAGE_TYPE.MANAGE_BOOKING
+		z-index: ${({ $currentPage }) =>
+			$currentPage === PAGE_TYPE.SEARCH_LIST ||
+			$currentPage === PAGE_TYPE.MANAGE_BOOKING
 				? `100`
 				: `100001`};
 		padding: 0 1.5rem;
-		border-bottom: ${({ currentPage, $transparentBg }) =>
-			currentPage === PAGE_TYPE.HOME ||
-			currentPage === PAGE_TYPE.CITY ||
-			(currentPage === PAGE_TYPE.EXPERIENCE && $transparentBg)
-				? 'none'
-				: `1px solid ${colors.GREY.EB}`};
+		outline-color: ${({ $isAtTop, $transparentBg }) =>
+			$isAtTop || $transparentBg ? 'transparent' : colors.GREY.EB};
+		outline-width: ${({ $isAtTop, $transparentBg }) =>
+			$isAtTop || $transparentBg ? '0' : '1px'};
+		outline-style: solid;
+		transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1);
 		box-shadow: ${({ $transparentBg }) => $transparentBg && 'none'};
+
 		&.with-box-shadow {
 			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 			border-bottom: none;
@@ -330,6 +333,7 @@ type HeaderElementsProps = {
 	setActiveModal: (activeModal: string | null) => void;
 	className?: string;
 	isCityPageRevamped?: boolean;
+	isAtTop?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -555,6 +559,7 @@ class HeaderElements extends React.Component<
 			transparentBar,
 			className = '',
 			isCityPageRevamped,
+			isAtTop,
 		} = this.props;
 		const { activeModal } = this.props;
 		if (!languageMap) return;
@@ -575,9 +580,10 @@ class HeaderElements extends React.Component<
 
 		return (
 			<StyledMobileHeader
-				currentPage={currentPage}
 				className={classNames('mobile-header', className)}
+				$currentPage={currentPage}
 				$transparentBg={transparentBar}
+				$isAtTop={isAtTop}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

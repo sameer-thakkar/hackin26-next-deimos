@@ -9,6 +9,7 @@ import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
+import { TOP_THRESHOLD } from './constants';
 import {
 	SectionsTabCarouselContainer,
 	SubCategoryCardContainer,
@@ -28,6 +29,7 @@ const SectionsTabCarousel = ({
 	const isAutoScrolled = useRef(false);
 	const scrollEventRef = useRef<NodeJS.Timeout | null>(null);
 	const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+	const [hasBoxShadow, setHasBoxShadow] = useState(false);
 
 	const handleScroll = () => {
 		if (scrollEventRef.current) {
@@ -39,6 +41,17 @@ const SectionsTabCarousel = ({
 		}, 100);
 
 		if (resetAtTop && !window.scrollY) setActiveSectionId(null);
+
+		const elem = selfRef.current;
+		if (elem) {
+			const { top } = elem.getBoundingClientRect();
+
+			if (top <= TOP_THRESHOLD) {
+				setHasBoxShadow(true);
+			} else {
+				setHasBoxShadow(false);
+			}
+		}
 	};
 
 	const handleSectionIntersection: IntersectionObserverCallback = useCallback(
@@ -186,7 +199,10 @@ const SectionsTabCarousel = ({
 	});
 
 	return (
-		<SectionsTabCarouselContainer ref={selfRef}>
+		<SectionsTabCarouselContainer
+			ref={selfRef}
+			$hasBoxShadow={hasBoxShadow}
+		>
 			{sectionTabCards}
 		</SectionsTabCarouselContainer>
 	);
