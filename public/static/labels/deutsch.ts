@@ -2235,7 +2235,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Von der Marina Bay spazieren Sie an futuristischen Gärten vorbei zu den Hawker Centern.',
 		BARCELONA:
 			'Von Las Ramblas bis zur Sagrada Familia – genießen Sie Kultur, Modernisme und leckere Tapas.',
-  },
+	},
 	COMMON_PAX_AVAILABILITY: 'Maximal {0} Tickets pro Buchung',
 	PAX_AVAILABILITY:
 		'Für dieses Erlebnis können leider nur bis zu {0} Tickets für die Ticketart {1} gebucht werden.',
@@ -2283,5 +2283,13 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	DISCOUNT: {
 		CREDITS: 'Headout Credits',
 		PROMO: 'Promo-Code',
+	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Anmeldung abgebrochen. Das Anmeldefenster wurde geschlossen. Bitte versuchen Sie es erneut.',
+		ACCOUNT_DISABLED:
+			'Ihr Google-Konto ist deaktiviert oder eingeschränkt. Bitte prüfen Sie Ihren Kontostatus oder versuchen Sie, sich mit einem anderen Konto anzumelden.',
+		PERMISSION_DENIED:
+			'Sie haben die Berechtigungen abgelehnt. Bitte lassen Sie die Berechtigungen zur Anmeldung zu, um fortzufahren.',
 	},
 };

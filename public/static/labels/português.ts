@@ -2290,4 +2290,12 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		CREDITS: 'Créditos da Headout',
 		PROMO: 'Código de desconto',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Acesso cancelado. A janela de login foi fechada. Tente novamente.',
+		ACCOUNT_DISABLED:
+			'Sua conta do Google está desativada ou restrita. Verifique o status da sua conta ou tente acessar novamente com uma conta diferente.',
+		PERMISSION_DENIED:
+			'Você recusou as permissões solicitadas. Aceite as permissões ao fazer login para continuar.',
+	},
 };

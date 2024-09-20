@@ -2342,4 +2342,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CREDITS: 'Headout credits',
 		PROMO: 'Promo code discount',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Sign-in cancelled. The login window was closed. Please try again.',
+		ACCOUNT_DISABLED:
+			'Your Google account is disabled or restricted. Please check your account status or try logging in with another account.',
+		PERMISSION_DENIED:
+			'You’ve denied the requested permissions. Please grant permissions at the time of sign-in to continue.',
+	},
 };

@@ -2286,4 +2286,11 @@ export const IT = {
 		CREDITS: 'Crediti Headout',
 		PROMO: 'Codice sconto',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Errore di accesso. La finestra di accesso è stata chiusa. Prova di nuovo.',
+		ACCOUNT_DISABLED:
+			'Il tuo account Google è disattivato o bloccato. Controlla lo stato del tuo account o prova ad accedere con un altro account.',
+		PERMISSION_DENIED: `Ti sono state negate le autorizzazioni necessarie. Per continuare, devi concedere le autorizzazioni al momento dell'accesso.`,
+	},
 };

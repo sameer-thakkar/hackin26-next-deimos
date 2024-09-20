@@ -2269,4 +2269,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		CREDITS: 'Headout-credits',
 		PROMO: 'Kortingscode',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Inloggen mislukt. Het inlogvenster is gesloten. Probeer het opnieuw.',
+		ACCOUNT_DISABLED:
+			'Je Google-account is gedeactiveerd of niet toegankelijk. Controleer je accountstatus of probeer in te loggen met een andere account.',
+		PERMISSION_DENIED:
+			'Je hebt de vereiste toestemmingen geweigerd. Verleen toestemming bij het inloggen om door te gaan.',
+	},
 };

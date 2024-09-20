@@ -2264,7 +2264,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Promenez-vous dans Marina Bay, savourez la cuisine de rue et admirez les jardins futuristes.',
 		BARCELONA:
 			'Flânez sur Las Ramblas, admirez la Sagrada Familia, mangez des tapas et profitez du soleil.',
-  },
+	},
 	COMMON_PAX_AVAILABILITY:
 		'Désolé, vous ne pouvez réserver que {0} billets pour cette expérience.',
 	PAX_AVAILABILITY:
@@ -2309,5 +2309,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DISCOUNT: {
 		CREDITS: 'Crédits Headout',
 		PROMO: 'Code promo',
+	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Connexion annulée. La fenêtre de connexion a été fermée. Veuillez réessayer.',
+		ACCOUNT_DISABLED: `Votre compte Google est désactivé ou restreint. Vérifiez l'état de votre compte ou essayez de vous connecter avec un autre compte.`,
+		PERMISSION_DENIED:
+			'Les autorisations demandées vous ont été refusées. Veuillez accorder les autorisations au moment de la connexion pour continuer.',
 	},
 };

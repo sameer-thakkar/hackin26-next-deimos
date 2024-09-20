@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -20,6 +20,10 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { error as logError } from 'Utils/logUtils';
 import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
+import {
+	capitalizeOnlyFirstLetter,
+	getHumanReadableStringFromSanitizedIdentifier,
+} from 'Utils/stringUtils';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
@@ -72,7 +76,17 @@ type GoogleLoginButtonElementsProps = {
 
 type GoogleLoginButtonElementsState = any;
 
-class GoogleLoginButtonElements extends React.Component<
+enum EGoogleAuthErrors {
+	POPUP_CLOSED_BY_USER = 'popup_closed_by_user',
+	USER_CANCELLED = 'user_cancelled',
+	CONSENT_REQUIRED = 'consent_required',
+	CONSENT_DECLINED = 'consent_declined',
+	ACCOUNT_DISABLED = 'account_disabled',
+	ACCOUNT_RESTRICTED = 'account_restricted',
+	ACCESS_DENIED = 'access_denied',
+}
+
+class GoogleLoginButtonElements extends Component<
 	GoogleLoginButtonElementsProps,
 	GoogleLoginButtonElementsState
 > {
@@ -99,6 +113,7 @@ class GoogleLoginButtonElements extends React.Component<
 				callback: this.googleScriptLoadObserver,
 			});
 		} else {
+			// eslint-disable-next-line react/no-is-mounted
 			this.setState({ loading: false });
 		}
 	}
@@ -141,6 +156,39 @@ class GoogleLoginButtonElements extends React.Component<
 		});
 	};
 
+	formatAuthError = (error: { error: string }) => {
+		const { error: authError } = error;
+
+		const baseError = {
+			status: 400,
+			message: '',
+		};
+
+		switch (authError) {
+			case EGoogleAuthErrors.POPUP_CLOSED_BY_USER:
+			case EGoogleAuthErrors.USER_CANCELLED:
+				return {
+					...baseError,
+					message: strings.GOOGLE_AUTH_ERRORS.SIGNIN_CANCELLED,
+				};
+			case EGoogleAuthErrors.CONSENT_REQUIRED:
+			case EGoogleAuthErrors.CONSENT_DECLINED:
+				return {
+					...baseError,
+					message: strings.GOOGLE_AUTH_ERRORS.PERMISSION_DENIED,
+				};
+			case EGoogleAuthErrors.ACCOUNT_DISABLED:
+			case EGoogleAuthErrors.ACCOUNT_RESTRICTED:
+			case EGoogleAuthErrors.ACCESS_DENIED:
+				return {
+					...baseError,
+					message: strings.GOOGLE_AUTH_ERRORS.ACCOUNT_DISABLED,
+				};
+			default:
+				return error;
+		}
+	};
+
 	hasGoogleAuthLoaded = () => {
 		if (!window || !(window as any).gapi) {
 			return;
@@ -180,7 +228,8 @@ class GoogleLoginButtonElements extends React.Component<
 		this.setState({ isProcessing: false });
 		if (error) {
 			logError(error);
-			notify.showNetworkError(error);
+			const formattedAuthError = this.formatAuthError(error);
+			notify.showNetworkError(formattedAuthError);
 		}
 		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,

@@ -2324,4 +2324,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		CREDITS: 'Créditos de Headout',
 		PROMO: 'Código de descuento',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Error al iniciar sesión. La pestaña de inicio de sesión se ha cerrado. Inténtalo de nuevo.',
+		ACCOUNT_DISABLED:
+			'Tu cuenta de Google está desactivada o bloqueada. Comprueba el estado de tu cuenta o intenta acceder con otra cuenta.',
+		PERMISSION_DENIED:
+			'Has denegado los permisos necesarios. Debes conceder los permisos al iniciar sesión para poder continuar.',
+	},
 };
