@@ -87,6 +87,8 @@ const HomePageWrapper = styled.div`
 
 	.image-promo-container {
 		margin: 1.5rem;
+		display: flex;
+		justify-content: center;
 	}
 `;
 

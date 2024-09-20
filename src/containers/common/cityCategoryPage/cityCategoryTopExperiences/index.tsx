@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -91,9 +91,15 @@ const CityCategoryTopExperiences = ({
 	>(() => subCategoryFiltersData.map(() => false));
 	const [isRefetch, setIsRefetch] = useState(false);
 
-	const selectedSubCategoryIds = subCategoryFiltersData
-		?.filter((_: any, index: number) => selectedSubCategories[index])
-		.map((item: any) => item.id);
+	const selectedSubCategoryIds = useMemo(
+		() =>
+			subCategoryFiltersData
+				?.filter(
+					(_: any, index: number) => selectedSubCategories[index],
+				)
+				.map((item: any) => item.id),
+		[subCategoryFiltersData, selectedSubCategories],
+	);
 
 	const { isLoading, productIds, nextOffset, totalItems } = useSelector(
 		state =>

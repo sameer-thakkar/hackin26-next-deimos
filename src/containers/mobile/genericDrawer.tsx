@@ -88,7 +88,14 @@ const GenericDrawer = ({
 
 	useEffect(() => {
 		setVisible(isVisible ?? visible);
+
 		if (onVisibilityChange) onVisibilityChange({ isVisible: visible });
+
+		document.body.style.overflow = isVisible ? 'hidden' : '';
+
+		return () => {
+			if (!isVisible) document.body.style.overflow = '';
+		};
 	}, [isVisible]);
 
 	if (!visible) return null;

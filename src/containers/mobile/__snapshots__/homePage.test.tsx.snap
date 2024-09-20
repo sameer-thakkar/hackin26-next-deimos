@@ -1675,6 +1675,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
 .c0 .image-promo-container {
   margin: 1.5rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 .c44 {
@@ -6888,7 +6896,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       class="image-promo-container"
     >
       <a
-        href="/en/e-7616"
+        href="/mandai-wildlife-reserve-c-3715"
       >
         <div
           class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:h_25rem [@media_only_screen_and_(max-width:_768px)]:w_20.4375rem [@media_only_screen_and_(min-width:_768px)]:h_18.75rem [@media_only_screen_and_(min-width:_768px)]:w_75rem"

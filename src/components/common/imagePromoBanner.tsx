@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { css } from '@headout/pixie/css';
 
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
-import { getExperiencePageUrl } from 'Utils/productUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { DEVICE_TYPE, MANDAI_PROMO_LOTTIE } from 'Constants/constants';
@@ -31,11 +30,6 @@ interface ImagePromoBannerProps {
 	onBannerClick: React.MouseEventHandler<HTMLDivElement>;
 }
 
-const EXPERIENCE_URL = getExperiencePageUrl({
-	id: 7616,
-	lang: 'en',
-});
-
 const ImagePromoBanner = ({ onBannerClick }: ImagePromoBannerProps) => {
 	const isMobile = useSelector(state => {
 		const device = getDeviceType(state);
@@ -55,7 +49,7 @@ const ImagePromoBanner = ({ onBannerClick }: ImagePromoBannerProps) => {
 	});
 
 	return (
-		<Link href={EXPERIENCE_URL} passHref>
+		<Link href={'/mandai-wildlife-reserve-c-3715/'} passHref>
 			<div className={promoWrapperStyles} onClick={onBannerClick}>
 				<div ref={lottieContainerRef}></div>
 			</div>
