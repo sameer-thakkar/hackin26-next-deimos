@@ -2314,7 +2314,7 @@ export const PRODUCT_LIST_LIMIT = {
 };
 
 export const APP_PUSH_PAGE = {
-	FALLBACK_DEEPLINK: 'https://applink.headout.com/emailAppPushFallback',
+	FALLBACK_DEEPLINK: 'https://headout.app.link/appPushFallback',
 	COUPON_ICON_URL:
 		'https://cdn-imgix.headout.com/assets/images/app-push-page/coupon.svg',
 	FLASH_ICON_URL:
