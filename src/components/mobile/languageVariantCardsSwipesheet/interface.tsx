@@ -72,7 +72,7 @@ interface Tour {
 	variantInfo: string;
 	language: string;
 	boosterTags: any[];
-	additionalProperties: AdditionalProperty[];
+	additionalPropertiesV2: AdditionalProperty[];
 }
 
 interface Inventory {

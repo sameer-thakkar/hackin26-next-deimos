@@ -423,7 +423,13 @@ export const Selection = ({
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 
-	const { ticketDescription, tourLanguage } = getBookingCardInfo();
+	const { ticketDescription, tourLanguages } = getBookingCardInfo();
+
+	const getTourLanguageList = () => {
+		return tourLanguages
+			?.map((lang: string) => strings.GUIDED_TOUR_LANGUAGES?.[lang])
+			?.join(', ');
+	};
 
 	const ticketValidity = getTicketValidityByTourId({
 		checkoutMetadata,
@@ -503,10 +509,10 @@ export const Selection = ({
 					)}
 				</SelectionLayout>
 			</Conditional>
-			<Conditional if={tourLanguage}>
+			<Conditional if={tourLanguages?.length}>
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
-					description={strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}
+					description={getTourLanguageList()}
 					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}

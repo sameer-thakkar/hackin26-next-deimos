@@ -52,7 +52,9 @@ export const ItinerarySelectionDetails = ({
 		getTicketValidityForOpenDated,
 		getBookingCardInfo,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
-	const { tourLanguage, ticketDescription } = getBookingCardInfo(true);
+
+	const { tourLanguages, ticketDescription } = getBookingCardInfo(true);
+
 	const { date, time } = getSelectSlotDateTime(
 		booking,
 		pricing,
@@ -190,11 +192,16 @@ export const ItinerarySelectionDetails = ({
 					)}
 				</RowLayout>
 			</Conditional>
-			<Conditional if={tourLanguage}>
+			<Conditional if={tourLanguages && tourLanguages?.length}>
 				<RowLayout>
 					<LanguageIcon />
 					<Text $allowOverflow>
-						{strings.GUIDED_TOUR_LANGUAGES?.[tourLanguage]}
+						{tourLanguages
+							?.map(
+								(lang: string) =>
+									strings.GUIDED_TOUR_LANGUAGES?.[lang],
+							)
+							.join(', ')}
 					</Text>
 				</RowLayout>
 			</Conditional>

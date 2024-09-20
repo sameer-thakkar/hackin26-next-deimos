@@ -2,8 +2,6 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
-import { getInventoryWithMinPrice } from 'Utils/pricingUtils';
-
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { filterTourPropertiesMap } from './filteringUtils';
@@ -12,8 +10,8 @@ import { ITour, TTourIdPropertiesMap } from './types';
 export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 	const tourIdPropertiesMap: TTourIdPropertiesMap = {};
 	tours.forEach((tour: any) => {
-		if (tour.additionalProperties?.length) {
-			tourIdPropertiesMap[tour.id] = tour.additionalProperties;
+		if (tour.additionalPropertiesV2?.length) {
+			tourIdPropertiesMap[tour.id] = tour.additionalPropertiesV2;
 		}
 	});
 	return tourIdPropertiesMap;
@@ -22,7 +20,7 @@ export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 export const generatePotentialPropertyValuesMap = (
 	tours: ITour[],
 ): Record<string, string[]> => {
-	const allProperties = tours.flatMap(tour => tour.additionalProperties);
+	const allProperties = tours.flatMap(tour => tour.additionalPropertiesV2);
 
 	const typeValuesMap = {} as Record<string, Set<string> | string[]>;
 

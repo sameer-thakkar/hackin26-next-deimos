@@ -1,7 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
+	AdditionalProperty,
 	commonProps,
 	onTourSelectProps,
 } from 'Components/common/langSelector/inteface';
@@ -15,14 +22,13 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	checkNonLanguageToursExist,
 	getFilteredVariantList,
-	getGuidedTourLanguageCode,
+	getGuidedTourLanguageCodes,
 	getLanguageVsTourIdMapping,
 	getVariantOrdering,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { getListingPrice } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -38,6 +44,7 @@ import {
 
 import {
 	setBookingDate,
+	setBookingGuideLanguage,
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
@@ -59,6 +66,9 @@ export const LanguageList = ({
 	clearBookingObjectOnLangChange,
 	isDropdownOpen,
 }: commonProps) => {
+	const [languageFilters, setLanguageFilters] = useState<Map<string, object>>(
+		new Map(),
+	);
 	const dispatch = useDispatch();
 
 	const setClosestAvailableDate = useCallback(
@@ -73,10 +83,9 @@ export const LanguageList = ({
 		inventoryData,
 		pricing,
 		product,
-		selectedTourId,
 		lang,
 		languages,
-		booking: { language },
+		booking: { guideLanguage },
 	} = useSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		selectedVariantId: getSelectedVariantId(state, id),
@@ -107,8 +116,26 @@ export const LanguageList = ({
 				(language: any) => language?.code === lang,
 			)[0]?.code,
 		}).filter((tour: any) => !tour.hasDuplicateProperty);
+
+		const additionalPropertyMap = sortedVariantList?.reduce(
+			(map: any, tour: any) => {
+				tour?.tour?.additionalPropertiesV2
+					.filter(
+						(item: AdditionalProperty) =>
+							item.type === TOUR_PROPERTIES.LANG,
+					)
+					.forEach((item: AdditionalProperty) => {
+						if (!map.has(item.value)) {
+							map.set(item.value, tour);
+						}
+					});
+				return map;
+			},
+			new Map(),
+		);
+		setLanguageFilters(additionalPropertyMap);
 		return { sortedVariantList };
-	}, [inventoryData, lang, languages, pricing, selectedDate, language]);
+	}, [inventoryData, lang, languages, pricing, selectedDate]);
 
 	const onTourSelect = ({
 		tourId,
@@ -116,13 +143,12 @@ export const LanguageList = ({
 		scheduleInventory,
 		isSelected,
 		defaultSelection,
-		tourObj,
 		isNextAvailable,
 		userTriggered,
+		lang,
 	}: onTourSelectProps) => {
-		const lang = getGuidedTourLanguageCode(tourObj);
-
 		onTourClick?.(lang, userTriggered);
+
 		if (isSelected) return;
 		const { startTime, startDate } = scheduleInventory || {};
 		const { inventoryMap } = pricing;
@@ -131,9 +157,11 @@ export const LanguageList = ({
 			startDate,
 			tourId,
 		);
+
 		const isSingleLanguageVariant =
 			languageVsTourIdMapping[lang].length === 1 &&
 			!checkNonLanguageToursExist(pricing);
+
 		trackEvent({
 			eventName: 'Variant Filter Applied',
 			[ANALYTICS_PROPERTIES.FILTER_NAME]: 'Language',
@@ -145,6 +173,7 @@ export const LanguageList = ({
 				? 'Availability CTA'
 				: 'Default',
 		});
+
 		if (isSingleLanguageVariant) {
 			dispatch(
 				setBookingTourId({
@@ -225,22 +254,30 @@ export const LanguageList = ({
 	);
 
 	useLayoutEffect(() => {
-		const selectedTourLanguage = getGuidedTourLanguageCode(
-			pricing?.tourMap?.[selectedTourId]?.[0],
-		);
+		if (!Array.from(languageFilters?.keys()).length) return;
+
+		let selectedTourLanguage;
+
+		if (guideLanguage) {
+			selectedTourLanguage = guideLanguage;
+		} else if (
+			Array.from(languageFilters.keys()).includes(lang.toUpperCase())
+		) {
+			selectedTourLanguage = lang.toUpperCase();
+		} else {
+			selectedTourLanguage = Array.from(languageFilters?.keys())[0];
+		}
 
 		if (
 			sortedVariantList &&
+			selectedTourLanguage &&
 			selectedTourLanguage !== languageSelected &&
 			(selectByDefault || sortedVariantList.length === 1)
 		) {
-			const defaultLanguage =
-				(selectedTourLanguage || languageSelected) ??
-				getGuidedTourLanguageCode(sortedVariantList[0].tour);
+			const defaultLanguage = selectedTourLanguage || languageSelected;
 
-			const filteredTourList = sortedVariantList.filter(
-				(tour: any) =>
-					getGuidedTourLanguageCode(tour.tour) === defaultLanguage,
+			const filteredTourList = sortedVariantList.filter((tour: any) =>
+				getGuidedTourLanguageCodes(tour.tour).includes(defaultLanguage),
 			);
 			const {
 				tourId,
@@ -256,17 +293,18 @@ export const LanguageList = ({
 					scheduleInventory,
 					defaultSelection: true,
 					tourObj,
+					lang: selectedTourLanguage,
 				});
 			else onDefaultTourNotAvailable?.();
 		}
-	}, [sortedVariantList]);
+	}, [sortedVariantList, guideLanguage, languageFilters, lang]);
 
 	useEffect(() => {
 		if (showLoading) return;
 		trackEvent({
 			eventName: 'Variants Viewed',
 			Values: sortedVariantList.map((variant: any) => {
-				const tourLang = getGuidedTourLanguageCode(variant.tour);
+				const tourLang = guideLanguage;
 				const isAvailable = variant.isAvailable;
 				return {
 					'Variant Name': tourLang,
@@ -274,18 +312,28 @@ export const LanguageList = ({
 				};
 			}),
 		});
-	}, [isDropdownOpen, showLoading]);
+	}, [isDropdownOpen, showLoading, guideLanguage]);
 
 	useEffect(() => {
 		if (!languageSelected) return;
-		const selectedTour = sortedVariantList.filter(
-			(tour: any) =>
-				getGuidedTourLanguageCode(tour.tour) === languageSelected,
+		const selectedTour = sortedVariantList.filter((tour: any) =>
+			getGuidedTourLanguageCodes(tour.tour).includes(languageSelected),
 		)[0];
 		if (!selectedTour.isAvailable && !selectByDefault) onTourClick?.(null);
 	}, [selectedDate]);
 
-	if (sortedVariantList.length === 1)
+	useEffect(() => {
+		if (!id || Array.from(languageFilters?.keys())?.length !== 1) return;
+
+		dispatch(
+			setBookingGuideLanguage({
+				id,
+				guideLanguage: Array.from(languageFilters?.keys())[0],
+			}),
+		);
+	}, [languageFilters, id, dispatch]);
+
+	if (Array.from(languageFilters?.keys())?.length === 1)
 		return (
 			<SingleLanguage data-qa-marker='single-language-banner'>
 				<div
@@ -300,7 +348,7 @@ export const LanguageList = ({
 				>
 					{
 						strings.GUIDED_TOUR_LANGUAGES[
-							getGuidedTourLanguageCode(sortedVariantList[0].tour)
+							Array.from(languageFilters?.keys())[0] as any
 						]
 					}
 				</div>
@@ -309,30 +357,33 @@ export const LanguageList = ({
 
 	return (
 		<LanguageSelectorList data-qa-marker='guided-tour-language-selection-list'>
-			{sortedVariantList.map((variant: any, idx: any) => {
-				const tourLang = getGuidedTourLanguageCode(variant.tour);
-				return (
-					<LanguageListItem
-						isOpenDated={isTourGroupOpenDated(product)}
-						currency={currency}
-						tourObj={variant}
-						showLoading={showLoading}
-						showBorder={
-							idx < sortedVariantList.length &&
-							idx > 0 &&
-							tourLang !== languageSelected &&
-							getGuidedTourLanguageCode(
-								sortedVariantList[idx - 1].tour,
-							) !== languageSelected
-						}
-						handleNonAvailableTour={handleNonAvailableTour}
-						key={`${variant.name}-${variant.variantId}-${variant.tourId}`}
-						onTourSelect={onTourSelect}
-						id={id}
-						isSelected={tourLang === languageSelected}
-					/>
-				);
-			})}
+			{Array.from(languageFilters?.keys())?.map(
+				(lang: string, idx: number) => {
+					const variant = languageFilters.get(lang) as any;
+					return (
+						<LanguageListItem
+							isOpenDated={isTourGroupOpenDated(product)}
+							currency={currency}
+							tourObj={variant}
+							showLoading={showLoading}
+							filterLanguage={lang}
+							showBorder={
+								idx < sortedVariantList.length &&
+								idx > 0 &&
+								lang !== guideLanguage &&
+								getGuidedTourLanguageCodes(
+									sortedVariantList[idx - 1].tour,
+								).includes(lang)
+							}
+							handleNonAvailableTour={handleNonAvailableTour}
+							key={`${variant?.tour?.variantName}-${variant?.variantId}-${variant?.tourId}-${idx}`}
+							onTourSelect={onTourSelect}
+							id={id}
+							isSelected={lang === languageSelected}
+						/>
+					);
+				},
+			)}
 		</LanguageSelectorList>
 	);
 };

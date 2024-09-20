@@ -147,6 +147,23 @@ export const setBookingTourId = (
 	};
 };
 
+export const setBookingGuideLanguage = ({
+	id,
+	guideLanguage,
+	defaultSelection,
+}: {
+	id: string;
+	guideLanguage: string;
+	defaultSelection?: boolean;
+}) => {
+	return {
+		id: String(id),
+		guideLanguage,
+		type: ActionTypes.SET_BOOKING_GUIDE_LANGUAGE,
+		defaultSelection,
+	};
+};
+
 export const setBookingPeople = (
 	{ id, pricing, people }: any,
 	changeQuery = true,

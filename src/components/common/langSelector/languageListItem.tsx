@@ -13,7 +13,12 @@ import SkeletonLoader from 'Components/common/skeletonLoader';
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
-import { getGuidedTourLanguageCode } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
+
 import { getListingPrice } from 'Utils/pricingUtils';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -32,6 +37,7 @@ export const LanguageListItem = ({
 	isSelected,
 	onTourSelect,
 	showLoading,
+	filterLanguage,
 }: LanguageListItemProps) => {
 	const dispatch = useDispatch();
 
@@ -52,7 +58,7 @@ export const LanguageListItem = ({
 		hasOtherPrices,
 	} = tourObj;
 
-	const langCode = getGuidedTourLanguageCode(tour);
+	const langCode = filterLanguage;
 	const tourLang = strings.GUIDED_TOUR_LANGUAGES[langCode];
 
 	const listingPrice = getListingPrice(inventory, currency, hasOtherPrices);
@@ -78,6 +84,7 @@ export const LanguageListItem = ({
 			tourObj: tour,
 			isNextAvailable,
 			userTriggered: true,
+			lang: filterLanguage,
 		});
 	};
 

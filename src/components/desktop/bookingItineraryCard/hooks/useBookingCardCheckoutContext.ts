@@ -4,7 +4,7 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 
 import {
 	getEntradasTicketDescription,
-	getGuidedTourLanguageCode,
+	getGuidedTourLanguageCodes,
 	getSeatMapTicketDescription,
 	isExternalSeatmapProduct,
 	mapBroadwayInboundSectionName,
@@ -117,10 +117,12 @@ export const useBookingCardCheckoutContext = (props: {
 		const ticketDescription = getTicketDescription(
 			isCheckoutRevampExperiment,
 		);
-		const tourLanguage = getGuidedTourLanguageCode(
-			getTour(pricing, booking?.selectedTourId),
+
+		const tourLanguages = getGuidedTourLanguageCodes(
+			getTour(pricing, booking.selectedTourId),
 		);
-		return { name, imageUrl, ticketDescription, tourLanguage };
+
+		return { name, imageUrl, ticketDescription, tourLanguages };
 	};
 
 	const getPriceSaved = () => {

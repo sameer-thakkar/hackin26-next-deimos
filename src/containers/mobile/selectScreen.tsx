@@ -35,7 +35,6 @@ import {
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
 	getFilteredVariantList,
-	getGuidedTourLanguageCode,
 	getLanguageToursFiltered,
 	getLanguageVsTourIdMapping,
 	isSingleDateProduct,
@@ -69,6 +68,7 @@ import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	removeAllRecommendationBookingStore,
 	setBookingDate,
+	setBookingGuideLanguage,
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
@@ -221,7 +221,6 @@ class SelectScreen extends React.Component<
 		isNextAvailableDateClick: false,
 		showPromoBanner: false,
 		overlayed: false,
-		languageSelected: null,
 		showTicketSwipeSheet: false,
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
@@ -400,8 +399,9 @@ class SelectScreen extends React.Component<
 			selectedDate,
 			subStage,
 			showLangFiltersExperiment,
+			booking: { guideLanguage },
 		} = this.props;
-		const { showTicketSwipeSheet, languageSelected } = this.state;
+		const { showTicketSwipeSheet } = this.state;
 		const { inventoryMapByTourDate } = pricing;
 		const inventoryTimeSlots =
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
@@ -411,9 +411,9 @@ class SelectScreen extends React.Component<
 		if (
 			this.showLanguageFilters &&
 			showLangFiltersExperiment &&
-			(!languageSelected ||
+			(!guideLanguage ||
 				checkNonLanguageToursExist(pricing) ||
-				languageVsTourIdMapping[languageSelected].length !== 1 ||
+				languageVsTourIdMapping[guideLanguage].length !== 1 ||
 				!isSingleTime ||
 				(subStage !== '' && !isSingleTime))
 		)
@@ -467,9 +467,10 @@ class SelectScreen extends React.Component<
 			router,
 			pricing,
 			showLangFiltersExperiment,
+			booking,
 		} = this.props;
-		const { languageSelected } = this.state;
 		const { inventoryMapByTourDate } = pricing;
+		const { guideLanguage } = booking;
 		const stage = isOpenDated
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
@@ -492,9 +493,9 @@ class SelectScreen extends React.Component<
 		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
 
 		const selectedTour = pricing.tourMap[selectedTourId ?? '']?.[0];
-		const selectedTourLanguage = getGuidedTourLanguageCode(selectedTour);
+		const selectedTourLanguage = booking?.guideLanguage;
 
-		if (!languageSelected && !selectedTourId) return <></>;
+		if (!guideLanguage && !selectedTourId) return <></>;
 
 		const nextRoute = getBookingFlowRoute({
 			lang,
@@ -521,7 +522,7 @@ class SelectScreen extends React.Component<
 		if (
 			this.showLanguageFilters &&
 			showLangFiltersExperiment &&
-			!languageSelected &&
+			!guideLanguage &&
 			subStage === ''
 		)
 			return;
@@ -545,9 +546,7 @@ class SelectScreen extends React.Component<
 					defaultName={
 						selectedTourId && !selectedTourLanguage
 							? selectedTour.variantName ?? selectedTour.name
-							: strings.GUIDED_TOUR_LANGUAGES[
-									languageSelected ?? ''
-							  ]
+							: strings.GUIDED_TOUR_LANGUAGES[guideLanguage ?? '']
 					}
 				/>
 			);
@@ -555,10 +554,10 @@ class SelectScreen extends React.Component<
 		if (
 			this.showLanguageFilters &&
 			showLangFiltersExperiment &&
-			languageSelected &&
+			guideLanguage &&
 			subStage === '' &&
 			(checkNonLanguageToursExist(pricing) ||
-				languageVsTourIdMapping[languageSelected].length !== 1)
+				languageVsTourIdMapping[guideLanguage].length !== 1)
 		)
 			return (
 				<StyledBottomBar>
@@ -630,9 +629,9 @@ class SelectScreen extends React.Component<
 			selectedDate,
 			inventoryData,
 			selectedTourId,
+			booking: { guideLanguage },
+			changeBookingGuideLanguage,
 		} = this.props as any;
-
-		const { languageSelected } = this.state;
 
 		const langVariantList = getFilteredVariantList({
 			pricing,
@@ -650,18 +649,18 @@ class SelectScreen extends React.Component<
 					onClosestAvailableClick={this.onClickClosestAvailableDate}
 					clearBookingObjectOnLangChange={subStage === ''}
 					selectByDefault={Boolean(selectedTourId)}
-					languageSelected={languageSelected}
+					languageSelected={guideLanguage}
 					showLoading={isPriceFetchInProgress}
-					onTourClick={(
+					onTourClick={async (
 						lang?: string | null,
 						userTriggered?: boolean,
 					) => {
-						this.setState({
-							languageSelected: lang,
+						await changeBookingGuideLanguage({
+							id,
+							guideLanguage: lang,
 						});
 
 						if (!userTriggered) return;
-
 						const variantList = getLanguageToursFiltered({
 							tourList: getFilteredVariantList({
 								pricing,
@@ -727,7 +726,6 @@ class SelectScreen extends React.Component<
 			isCalendarOpen,
 			showLoader,
 			isNextAvailableDateClick,
-			languageSelected,
 			showTicketSwipeSheet,
 		} = this.state;
 
@@ -754,6 +752,7 @@ class SelectScreen extends React.Component<
 			setBookingSlot,
 			selectedVariantId,
 			showLangFiltersExperiment,
+			booking: { guideLanguage },
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -902,7 +901,7 @@ class SelectScreen extends React.Component<
 						if={
 							this.showLanguageFilters &&
 							showLangFiltersExperiment &&
-							!languageSelected
+							!guideLanguage
 								? false
 								: hasSingleVariant ||
 								  (isSingleTime &&
@@ -933,7 +932,7 @@ class SelectScreen extends React.Component<
 						}}
 					>
 						<LanguageVariantSwipeSheet
-							langSelected={languageSelected ?? ''}
+							langSelected={guideLanguage}
 							dateChangeBanner={this.getDateChangeBanner({
 								addMargin: false,
 							})}
@@ -950,7 +949,7 @@ class SelectScreen extends React.Component<
 					if={
 						(subStage === '' ||
 							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
-						(selectedTourId || languageSelected)
+						(selectedTourId || guideLanguage)
 					}
 				>
 					{this.showBottomBar(
@@ -1040,6 +1039,9 @@ const mapDispatchToProps = (dispatch: any) => ({
 				defaultSelection,
 			}),
 		);
+	},
+	changeBookingGuideLanguage({ id, guideLanguage }: any) {
+		dispatch(setBookingGuideLanguage({ id, guideLanguage }));
 	},
 	setBookingDate({ id, date }: any) {
 		dispatch(setBookingDate({ id, date }, false));

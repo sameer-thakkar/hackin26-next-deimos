@@ -20,11 +20,11 @@ export interface ITour {
 	variantInfo: string;
 	language: string;
 	boosterTags: any[];
-	additionalProperties: AdditionalProperty[];
+	additionalPropertiesV2: AdditionalProperty[];
 }
 
 type AdditionalProperty = {
-	type: typeof TOUR_PROPERTY_TYPE[keyof typeof TOUR_PROPERTY_TYPE];
+	type: (typeof TOUR_PROPERTY_TYPE)[keyof typeof TOUR_PROPERTY_TYPE];
 	value: string;
 };
 

@@ -1,5 +1,5 @@
 import { MouseEventHandler, useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { commonProps } from 'Components/common/langSelector/inteface';
 import { LanguageList } from 'Components/common/langSelector/languageList';
@@ -12,8 +12,10 @@ import {
 import { Chevron } from 'Assets/commonSvgs';
 
 import { trackEvent } from 'Utils/analytics';
-import { getGuidedTourLanguageCode } from 'Utils/bookingFlowUtils';
+import { getGuidedTourLanguageCodes } from 'Utils/bookingFlowUtils';
 import { getPricing } from 'Utils/stateUtils';
+
+import { setBookingGuideLanguage } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -21,7 +23,6 @@ export const LanguageSelectorWrapper = ({
 	id,
 	onClosestAvailableClick,
 	languageSelected,
-	setSelectedLanguage,
 	showLoading,
 	toggleAutoScrollTimeEl,
 }: commonProps) => {
@@ -35,14 +36,19 @@ export const LanguageSelectorWrapper = ({
 		pricing: getPricing(state, id),
 	}));
 
+	const dispatch = useDispatch();
+
 	const isSingleLanguage = useMemo(() => {
-		return (
-			new Set(
-				tours
-					.map((tour: any) => getGuidedTourLanguageCode(tour))
-					.filter((langCode: string) => langCode),
-			).size === 1
-		);
+		let langSet = new Set();
+
+		tours.forEach((tour: any) => {
+			const languageList = getGuidedTourLanguageCodes(tour);
+			languageList.forEach((lang: string) => {
+				langSet.add(lang);
+			});
+		});
+
+		return langSet.size === 1;
 	}, [tours]);
 
 	const handleOutsideClick = (e: MouseEvent) => {
@@ -85,7 +91,12 @@ export const LanguageSelectorWrapper = ({
 			showLoading={showLoading}
 			isDropdownOpen={isOpen}
 			onTourClick={lang => {
-				if (setSelectedLanguage) setSelectedLanguage(lang);
+				dispatch(
+					setBookingGuideLanguage({
+						id,
+						guideLanguage: lang as string,
+					}),
+				);
 				toggleDropdown(false);
 				toggleAutoScrollTimeEl?.(true);
 			}}

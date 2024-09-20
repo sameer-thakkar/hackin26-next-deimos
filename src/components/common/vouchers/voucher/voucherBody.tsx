@@ -17,6 +17,7 @@ import RedemptionInstruction from 'Components/common/redemptionInstructions/rede
 import TicketSection from 'Components/common/ticketSection/ticketSection';
 import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
 
+import { getGuidedTourLanguageCodes } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
@@ -110,6 +111,7 @@ const VoucherBody = ({
 		meetingPointLongitude,
 		meetingPointLatitude,
 		tourProperties,
+		tourPropertiesV2,
 	} = tour || {};
 	const {
 		name: vendorName,
@@ -313,7 +315,11 @@ const VoucherBody = ({
 					meetingPointAddress={meetingPointAddress}
 					meetingPointLongitude={meetingPointLongitude}
 					meetingPointLatitude={meetingPointLatitude}
-					guidedTourLanguageCode={tourProperties?.LANGUAGE_CODE}
+					guidedTourLanguageCode={
+						tourPropertiesV2?.LANGUAGE_CODE?.length
+							? tourPropertiesV2?.LANGUAGE_CODE
+							: tourProperties?.LANGUAGE_CODE
+					}
 					inventoryType={tourInventoryType}
 					tourDuration={
 						tourDuration && isDurationFixed

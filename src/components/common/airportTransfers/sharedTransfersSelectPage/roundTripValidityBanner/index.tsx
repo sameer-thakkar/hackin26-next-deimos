@@ -43,7 +43,7 @@ export const RoundTripValidityBanner = ({
 	const roundTripTourVariantInfo =
 		tours
 			?.filter(t =>
-				t.additionalProperties.find(
+				t.additionalPropertiesV2.find(
 					p => p.value === TRIP_TYPE_OPTIONS.ROUND_TRIP,
 				),
 			)

@@ -47,9 +47,20 @@ export default function VoucherGridDetails({
 		?.replace(/, /g, ' ')
 		?.split(',');
 	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
-	const guidedTourLanguage =
-		guidedTourLanguageCode &&
-		strings.GUIDED_TOUR_LANGUAGES[guidedTourLanguageCode];
+
+	let guidedTourLanguage;
+
+	if (guidedTourLanguageCode) {
+		if (typeof guidedTourLanguage === 'string') {
+			guidedTourLanguage =
+				strings.GUIDED_TOUR_LANGUAGES[guidedTourLanguageCode as string];
+		} else {
+			guidedTourLanguage =
+				(guidedTourLanguageCode as string[])
+					?.map((lang: string) => strings.GUIDED_TOUR_LANGUAGES[lang])
+					.join(', ') ?? '';
+		}
+	}
 
 	const startTimeHeading = (inventoryType: InventoryType) => {
 		switch (inventoryType) {

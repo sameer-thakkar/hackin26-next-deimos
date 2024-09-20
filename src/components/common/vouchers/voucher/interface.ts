@@ -74,6 +74,7 @@ export module MVoucher {
 		meetingPointLatitude?: any;
 		meetingPointLongitude?: any;
 		tourProperties: Record<string, string>;
+		tourPropertiesV2: Record<string, string[]>;
 	}
 
 	export interface IVendor {
@@ -191,7 +192,7 @@ export interface TVoucherGridDetailProps {
 	tourDuration?: string;
 	tourStartTime?: string;
 	tourEndTime?: string;
-	guidedTourLanguageCode?: string;
+	guidedTourLanguageCode?: string[] | string;
 	partnerReferenceNumber: string;
 	validity: string;
 	pickupLocation?: string;

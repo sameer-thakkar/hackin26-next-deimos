@@ -15,6 +15,11 @@ export type commonProps = {
 	couponCode?: any;
 };
 
+export type AdditionalProperty = {
+	type: string;
+	value: string;
+};
+
 export type onTourSelectProps = {
 	tourId: string;
 	scheduleInventory: any;
@@ -22,6 +27,7 @@ export type onTourSelectProps = {
 	isSelected?: boolean;
 	defaultSelection?: boolean;
 	tourObj: any;
+	lang: string;
 	isNextAvailable?: boolean;
 	userTriggered?: boolean;
 };
@@ -31,6 +37,7 @@ export type LanguageListItemProps = {
 	tourObj: any;
 	currency: any;
 	isOpenDated: boolean;
+	filterLanguage: string;
 	handleNonAvailableTour: (
 		closestAvailableStrDate: string,
 		lang: string,

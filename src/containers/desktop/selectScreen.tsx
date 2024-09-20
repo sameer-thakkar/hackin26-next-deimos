@@ -44,9 +44,12 @@ import {
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	getDefaultPaxTypeMap,
+	getFilteredVariantList,
 	getFirstSlotForSelectedTour,
+	getLanguageToursFiltered,
 	getLanguageVsTourIdMapping,
 	getValidatedTourTime,
+	getVariantOrdering,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 	validateTimeSelection,
@@ -313,6 +316,7 @@ const SelectScreen = ({
 		selectedTourId,
 		selectedVariantId,
 		fetchingBreakup,
+		guideLanguage,
 	} = booking;
 	const { couponCode } = router.query;
 	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
@@ -328,9 +332,6 @@ const SelectScreen = ({
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
 	const isLtt = isLttShow(host);
-	const [selectedLanguage, setSelectedLanguage] = useState<string | null>(
-		null,
-	);
 
 	const [isBreakupFetching, toggleBreakupFetching] = useState(false);
 	const {
@@ -583,13 +584,12 @@ const SelectScreen = ({
 			<LanguageSelectorWrapper
 				id={id}
 				onClosestAvailableClick={onClosestAvailableClick}
-				languageSelected={selectedLanguage ?? null}
-				setSelectedLanguage={setSelectedLanguage}
+				languageSelected={guideLanguage ?? null}
 				showLoading={isPriceFetchInProgress}
 				toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 			/>
 		);
-	}, [id, selectedLanguage, showLanguageFilters, isPriceFetchInProgress]);
+	}, [id, guideLanguage, showLanguageFilters, isPriceFetchInProgress]);
 
 	const isDateAvailable = (date: string) => {
 		const inventoryDetails = inventoryMap[date];
@@ -599,21 +599,50 @@ const SelectScreen = ({
 		);
 	};
 
+	useEffect(() => {
+		if (guideLanguage && id && pricing && selectedDate) {
+			const variantList = getFilteredVariantList({
+				pricing,
+				selectedDate,
+				inventoryData,
+			});
+
+			const sortedTourList = getVariantOrdering({
+				pricing,
+				variantList,
+				selectedDate,
+				sortByLanguage: false,
+			});
+
+			const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+			const filteredTourList = getLanguageToursFiltered({
+				tourList: sortedTourList,
+				languageSelected: guideLanguage,
+			});
+
+			if (filteredTourList.length === 1)
+				dispatch(
+					setBookingTourId({
+						id,
+						tourId: languageVsTourIdMapping[guideLanguage][0],
+						defaultSelection: null,
+					}),
+				);
+		}
+	}, [guideLanguage, pricing, id, selectedDate, inventoryData, dispatch]);
+
 	const getHorizontalVariantCards = useCallback(() => {
 		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+
 		if (
 			showLanguageFilters &&
 			!checkNonLanguageToursExist(pricing) &&
-			!selectedLanguage
-		)
+			guideLanguage &&
+			languageVsTourIdMapping[guideLanguage].length === 1
+		) {
 			return null;
-		if (
-			showLanguageFilters &&
-			!checkNonLanguageToursExist(pricing) &&
-			selectedLanguage &&
-			languageVsTourIdMapping[selectedLanguage].length === 1
-		)
-			return null;
+		}
+
 		return (
 			<>
 				<TitlePillWrapper addTopMargin={Boolean(showLanguageFilters)}>
@@ -663,7 +692,7 @@ const SelectScreen = ({
 						inventoryData={inventoryData}
 						showVariantCardForSingleVariant={showLanguageFilters}
 						languageSelected={
-							showLanguageFilters ? selectedLanguage : undefined
+							showLanguageFilters ? guideLanguage : undefined
 						}
 						isPriceFetchInProgress={isPriceFetchInProgress}
 					/>
@@ -680,7 +709,7 @@ const SelectScreen = ({
 		pricing,
 		product,
 		selectedDate,
-		selectedLanguage,
+		guideLanguage,
 		selectedVariantId,
 		setBookingTour,
 		setBookingVariant,
@@ -974,7 +1003,6 @@ const SelectScreen = ({
 						/>
 					</Conditional>
 				</Section>
-
 				<Conditional
 					if={
 						(!hasSingleVariant &&
@@ -1002,7 +1030,6 @@ const SelectScreen = ({
 						{getHorizontalVariantCards()}
 					</Section>
 				</Conditional>
-
 				<Conditional if={!pricing && isPriceFetchInProgress}>
 					<PageLoader />
 				</Conditional>
@@ -1011,6 +1038,10 @@ const SelectScreen = ({
 					if={
 						(isSingleDate ||
 							hasSingleVariant ||
+							(guideLanguage &&
+								getLanguageVsTourIdMapping(pricing)[
+									guideLanguage
+								].length === 1) ||
 							!!selectedVariantId) &&
 						!(isSingleTime && isSingleDate) &&
 						!isOpenDated

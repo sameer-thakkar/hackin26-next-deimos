@@ -2259,30 +2259,40 @@ const getClosestAvailableInfo = ({
 const getAdditionalProperty = (tour: any, type: string) => {
 	switch (type) {
 		case TOUR_PROPERTIES.LANG:
-			return getGuidedTourLanguageCode(tour);
+			return getGuidedTourLanguageCodes(tour);
 	}
 	return null;
 };
 
-export const getGuidedTourLanguageCode = (tour: any) => {
-	return tour?.additionalProperties?.find(
-		(property: Record<string, string>) =>
-			property.type === TOUR_PROPERTIES.LANG,
-	)?.value;
+export const getGuidedTourLanguageCodes = (tour: any) => {
+	return tour?.additionalPropertiesV2
+		?.map((item: any) => {
+			if (item.type === TOUR_PROPERTIES.LANG) {
+				return item.value;
+			}
+			return null;
+		})
+		.filter((code: string | null) => code !== null);
 };
 
 export const getLanguageVsTourIdMapping = (pricing: any) => {
 	const langVsTourIdMapping: Record<string, number[]> = {};
 	Object.entries(generateTourIdPropertiesMap(pricing?.tours)).forEach(
 		([tourId, obj]: any) => {
-			const lang = getGuidedTourLanguageCode({
-				additionalProperties: obj,
+			const languageList = obj.map((item: any) => {
+				if (item.type === TOUR_PROPERTIES.LANG) {
+					return item.value;
+				}
 			});
-			if (langVsTourIdMapping[lang])
-				langVsTourIdMapping[lang].push(tourId);
-			else langVsTourIdMapping[lang] = [tourId];
+
+			languageList.forEach((item: any) => {
+				if (langVsTourIdMapping[item])
+					langVsTourIdMapping[item].push(tourId);
+				else langVsTourIdMapping[item] = [tourId];
+			});
 		},
 	);
+
 	return langVsTourIdMapping;
 };
 
@@ -2330,9 +2340,9 @@ export const getFilteredVariantList = ({
 				tour,
 				TOUR_PROPERTIES.LANG,
 			);
-			if (filterAdditionalProperty && !additionalProperty) return;
+			if (filterAdditionalProperty && !additionalProperty?.length) return;
 			const inv = filterAdditionalProperty
-				? propertyVsTourIdMapping[additionalProperty].flatMap(
+				? propertyVsTourIdMapping[additionalProperty[0]].flatMap(
 						(tourId: number) => inventoryByDate[tourId],
 				  )
 				: inventoryByDate[tourId];
@@ -2358,14 +2368,24 @@ export const getFilteredVariantList = ({
 				inventory: minPriceInv,
 				scheduleInventory: firstSlot,
 				hasOtherPrices,
-				hasDuplicateProperty:
-					additionalProperties.includes(additionalProperty),
+				hasDuplicateProperty: additionalProperties
+					.map(langProperty => {
+						return additionalProperties.includes(langProperty);
+					})
+					.includes(true),
 			});
 			if (
 				filterAdditionalProperty &&
-				!additionalProperties.includes(additionalProperty)
+				!additionalProperties
+					.map(langProperty => {
+						return additionalProperties.includes(langProperty);
+					})
+					.includes(true)
 			) {
-				additionalProperties.push(additionalProperty);
+				additionalProperties.forEach(langProperty => {
+					!additionalProperties.includes(langProperty) &&
+						additionalProperties.push(langProperty);
+				});
 			}
 		});
 
@@ -2376,16 +2396,22 @@ export const getFilteredVariantList = ({
 			.filter(x => {
 				let isTourValid = !availableTourKeys.includes(x);
 				if (isTourValid && filterAdditionalProperty) {
-					const tourLang = getAdditionalProperty(
+					const tourLangList = getAdditionalProperty(
 						tourMap[x][0],
 						TOUR_PROPERTIES.LANG,
 					);
 					isTourValid =
 						isTourValid &&
-						tourLang &&
-						!additionalProperties.includes(tourLang);
-					if (!additionalProperties.includes(tourLang))
-						additionalProperties.push(tourLang);
+						tourLangList &&
+						!tourLangList.some((lang: string) =>
+							additionalProperties.includes(lang),
+						);
+
+					tourLangList?.forEach((lang: string) => {
+						if (!additionalProperties.includes(lang)) {
+							additionalProperties.push(lang);
+						}
+					});
 				}
 				return isTourValid;
 			})
@@ -2468,20 +2494,27 @@ export const getVariantOrdering = ({
 		};
 
 		const sortByTourLanguage = () => {
-			const tourALang = getAdditionalProperty(
+			const tourALangList = getAdditionalProperty(
 				a.tour,
 				TOUR_PROPERTIES.LANG,
-			)?.toLowerCase();
-			const tourBLang = getAdditionalProperty(
+			);
+			const tourBLangList = getAdditionalProperty(
 				b.tour,
 				TOUR_PROPERTIES.LANG,
-			)?.toLowerCase();
+			);
+
 			const currLang = lang?.toLowerCase();
 
-			if (lang && tourALang && tourBLang) {
-				if (tourALang === currLang && tourBLang !== currLang) {
+			if (lang && tourALangList && tourBLangList) {
+				if (
+					tourALangList.includes(currLang) &&
+					!tourBLangList.includes(currLang)
+				) {
 					return -1;
-				} else if (tourBLang === currLang && tourALang !== currLang) {
+				} else if (
+					tourBLangList.includes(currLang) &&
+					!tourALangList.includes(currLang)
+				) {
 					return 1;
 				}
 			}
@@ -2555,10 +2588,18 @@ export const getLanguageToursFiltered = ({
 	languageSelected?: string;
 }) => {
 	return tourList.filter((tour: any) => {
-		const tourLanguage = getGuidedTourLanguageCode(tour.tour);
-		if (!tourLanguage) return true;
+		const languageList = tour?.tour?.additionalPropertiesV2?.map(
+			(item: any) => {
+				if (item.type === TOUR_PROPERTIES.LANG) {
+					return item.value;
+				}
+			},
+		);
+
+		if (!languageList?.length) return true;
 		if (languageSelected === undefined) return true;
-		return tourLanguage === languageSelected;
+
+		return languageList.includes(languageSelected);
 	});
 };
 
@@ -2568,7 +2609,8 @@ export const checkNonLanguageToursExist = (pricing: any) => {
 	const tourIdsWithLanguage = Object.values(languageVsTourIdMapping).flatMap(
 		(tourIds: number[]) => tourIds,
 	);
-	return tourIds?.length !== tourIdsWithLanguage.length;
+
+	return new Set(tourIds)?.size !== new Set(tourIdsWithLanguage)?.size;
 };
 
 /**

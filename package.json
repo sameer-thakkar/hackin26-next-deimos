@@ -35,7 +35,7 @@
 		"@coralogix/browser": "^1.2.10",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#807bdd9fa9131d98b17ae5565a2149bc9826a750",
-		"@headout/aqua": "1.53.0",
+		"@headout/aqua": "1.54.2",
 		"@headout/brok": "1.1.2",
 		"@headout/eevee": "1.6.3",
 		"@headout/espeon": "1.5.0",
