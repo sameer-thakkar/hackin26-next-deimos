@@ -16,8 +16,6 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { isGuidedTourExperiment } from 'Utils/bookingUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';

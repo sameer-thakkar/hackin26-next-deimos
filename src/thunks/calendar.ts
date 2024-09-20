@@ -33,6 +33,7 @@ export const fetchCalendarInventories =
 		currency,
 		req,
 		tourId,
+		variantId,
 		shouldFetchLivePrice,
 		shouldFetchLiveInventory,
 	}: any) =>
@@ -67,6 +68,7 @@ export const fetchCalendarInventories =
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
 		const tourIdParam = tourId ? `&tourId=${tourId}` : '';
+		const variantIdParam = variantId ? `&variantId=${variantId}` : '';
 		const livePriceParam =
 			isBookingPage && isLivePricingEnabled && shouldFetchLivePrice // shouldFetchLivePrice flag is only on for Fn calls from Next server functions (isServer isn't sufficient since we'd want this to work on CSR)
 				? '&livePricingSupported=true'
@@ -80,7 +82,7 @@ export const fetchCalendarInventories =
 						state: getState(),
 				  });
 
-		const url = `${hostName}/api/v7/tour-groups/${id}/calendar/?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}${livePriceParam}`;
+		const url = `${hostName}/api/v7/tour-groups/${id}/calendar/?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}${variantIdParam}${livePriceParam}`;
 
 		dispatch(requestCalendarInventories({ id, tourId }));
 

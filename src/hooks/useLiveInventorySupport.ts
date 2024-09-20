@@ -128,6 +128,7 @@ export const useLiveInventorySupport = ({
 						id: tourGroupId,
 						tourId,
 						shouldFetchLiveInventory: true,
+						variantId,
 					}),
 				),
 			);
@@ -136,6 +137,7 @@ export const useLiveInventorySupport = ({
 					fetchCalendarInventories({
 						id: tourGroupId,
 						shouldFetchLiveInventory: true,
+						variantId,
 					}),
 				),
 			);

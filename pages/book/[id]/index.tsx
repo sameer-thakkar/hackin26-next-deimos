@@ -472,6 +472,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 							id,
 							tourId,
 							shouldFetchLiveInventory,
+							variantId: Number(variantId),
 						}),
 					),
 				);
