@@ -1621,7 +1621,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Please try again or choose a different payment method to complete your booking',
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
-	SEE_TICKETS: 'See Tickets',
+	SEE_TICKETS: 'See tickets',
 	/* Broadway Booking Flow Select Page */
 	BROADWAY_SELECT: {
 		HEADERS: {

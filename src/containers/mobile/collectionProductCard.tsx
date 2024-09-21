@@ -61,7 +61,7 @@ const CollectionProductCardComponent = (props: Props) => {
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
-	const { displayName: cityDisplayName, country } = cityInfo;
+	const { displayName: cityDisplayName, country } = cityInfo ?? {};
 
 	const trackCardContentClicked = (section?: string) => {
 		trackEvent({

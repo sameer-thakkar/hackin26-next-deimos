@@ -2075,4 +2075,12 @@ export const PL = {
 		CREDITS: 'Punkty Headout',
 		PROMO: 'Zniżka za kod promocyjny',
 	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Logowanie anulowane. Okno logowania zostało zamknięte. Spróbuj ponownie.',
+		ACCOUNT_DISABLED:
+			'Twoje konto Google ma wyłączony lub ograniczony dostęp. Sprawdź status konta lub spróbuj zalogować się przy pomocy innego konta.',
+		PERMISSION_DENIED:
+			'Nie udzieliłeś(-aś) wymaganych uprawnień. Przyznaj uprawnienia w momencie logowania, aby kontynuować.',
+	},
 };

@@ -120,9 +120,9 @@ const CollectionsLink = styled.span`
 
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 	svg {
-		width: 1rem;
-		height: 1rem;
-		margin-left: 0.5rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-left: 0.25rem;
 	}
 
 	&:hover {
@@ -252,7 +252,11 @@ const MustDoThingsCollectionCard = ({
 				<LSpan className='collection-subtext'>{subtext}</LSpan>
 				<CollectionsLink>
 					<LSpan>{strings.SEE_TICKETS}</LSpan>
-					<ChevronRightCitiesPage strokeColor={colors.CANDY_PINK} />
+					<ChevronRightCitiesPage
+						strokeColor={colors.CANDY_PINK}
+						height={12}
+						width={12}
+					/>
 				</CollectionsLink>
 			</CollectionDetails>
 		</StyledCard>
