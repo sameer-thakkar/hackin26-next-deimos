@@ -916,9 +916,6 @@ export const GOOGLE_ONE_TAP = {
 	SCRIPT_ID: 'google-one-tap-script',
 };
 
-export const GOOGLE_AUTH_CLIENT_ID =
-	'519261007287-b6lj2ppf2r8gk8cnd7bt23d8t1jkro11.apps.googleusercontent.com';
-
 export const LOGIN_EVENT = {
 	ATTEMPTED: 'Sign In Attempted',
 	SUCCESSFUL: 'Sign In Successful',

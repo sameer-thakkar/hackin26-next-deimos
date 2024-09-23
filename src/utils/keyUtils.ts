@@ -1,7 +1,6 @@
 import {
 	DEVICE_TYPE,
 	GCLOUD_KEY,
-	GOOGLE_AUTH_CLIENT_ID,
 	GTM_AUTH_PROD,
 	GTM_KEY_EXT,
 	GTM_KEY_PROD,
@@ -32,7 +31,8 @@ export const getFBPageId = () => {
 	return '212512279281275';
 };
 
-export const getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
+export const getGoogleAppClientId = () =>
+	process.env.NEXT_PUBLIC_GOOGLE_AUTH_CLIENT_ID;
 
 export const getSmartLookKey = () => SMARTLOOK_KEY;
 
