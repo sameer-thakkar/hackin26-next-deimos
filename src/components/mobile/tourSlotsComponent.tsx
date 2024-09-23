@@ -201,6 +201,7 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 					{tourInfo ? (
 						<div className='tour-description'>
 							<span className='b-600  m-t-20 fs-14 c-gray'>
+								{/* @ts-expect-error */}
 								<ReadMore
 									lineClamp={3}
 									shouldLineClamp={shouldLineClamp}

@@ -99,7 +99,7 @@ export const Cashback = ({
 			<LSpan className='block'>
 				{strings.formatString(
 					strings.BBC_CASHBACK_INFO,
-					<b>{cashbackAsString}</b> || '',
+					<b>{cashbackAsString || ''}</b>,
 				)}
 			</LSpan>
 		</div>

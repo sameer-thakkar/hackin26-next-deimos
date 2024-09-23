@@ -1,4 +1,4 @@
-import { createRef, ErrorInfo, useEffect } from 'react';
+import { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
@@ -1161,7 +1161,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				...ctx,
 				localizedStrings,
 		  })
-		: {} || {};
+		: {};
 
 	const state = store.getState();
 	const currentPage = getCurrentPage(state);

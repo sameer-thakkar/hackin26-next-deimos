@@ -40,7 +40,7 @@ const CashbackLineComponent = ({
 		<div>
 			{strings.formatString(
 				strings.BBC_CASHBACK_INFO,
-				<b>{cashbackValue}</b> || '',
+				<b>{cashbackValue || ''}</b>,
 			)}
 		</div>
 	);

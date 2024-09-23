@@ -428,7 +428,6 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 		// Or with the date selected in booking
 		// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
 		const { isComparisonTable, inventoryData } = this.props;
-		// @ts-expect-error TS(7034): Variable 'startHorizontalListWithDate' implicitly ... Remove this comment to see the full error message
 		let startHorizontalListWithDate;
 		if (toStartDate) {
 			startHorizontalListWithDate = dayjs(toStartDate);
@@ -449,7 +448,6 @@ class HorizontalDateList extends React.PureComponent<HorizontalDateListProps> {
 					: SHOW_MAX_DATES,
 			),
 		].forEach((_, i) => {
-			// @ts-expect-error TS(7005): Variable 'startHorizontalListWithDate' implicitly ... Remove this comment to see the full error message
 			const key = startHorizontalListWithDate
 				.clone()
 				.add(i, 'days')

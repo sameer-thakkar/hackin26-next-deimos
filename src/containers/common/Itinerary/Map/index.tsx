@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import type L from 'leaflet';
 
 import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 import { COLORS } from '@headout/fresh-aer';

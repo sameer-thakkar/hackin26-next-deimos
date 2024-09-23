@@ -129,12 +129,13 @@ type OwnProps = {
 
 type State = any;
 
-type Props = OwnProps & typeof Carousel.defaultProps;
+type Props = OwnProps;
 
 class Carousel extends React.PureComponent<Props, State> {
-	static defaultProps = {
+	static defaultProps: OwnProps = {
 		defaultIndex: 0,
 		defaultTransitionDuration: 5000,
+		children: [],
 	};
 
 	state = {

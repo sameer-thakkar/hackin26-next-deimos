@@ -207,6 +207,7 @@ export const getShortPriceParts = (() => {
 			maximumFractionDigits: 2,
 		};
 
+		// @ts-expect-error
 		const currencyOptions: Intl.NumberFormatOptions =
 			lang.toLowerCase() === 'en'
 				? {

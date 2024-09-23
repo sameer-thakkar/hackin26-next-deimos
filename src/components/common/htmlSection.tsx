@@ -105,7 +105,6 @@ const HtmlSectionFragment = (props: Props) => {
 	);
 };
 
-// @ts-expect-error TS(2345): Argument of type '(props: Props) => JSX.Element' i... Remove this comment to see the full error message
 const HtmlSection = withRouter(HtmlSectionFragment);
 
 export default HtmlSection;

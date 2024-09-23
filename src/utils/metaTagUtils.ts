@@ -139,11 +139,8 @@ export const getListPageScriptMeta = ({
 			case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE: {
 				const { categoryId, name, heading } = listPageInfo ?? {};
 				const {
-					// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 					displayName: categoryDisplayName,
-					// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 					urlSlugs: categoryUrlSlugs,
-					// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 					heading: categoryHeading,
 				} = categoryId
 					? getCategoriesInfoById(state, categoryId, cityCode)

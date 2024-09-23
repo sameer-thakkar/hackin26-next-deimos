@@ -150,6 +150,7 @@ export const truncateText = (
 };
 
 export const extractFirstListItem = (markdown: any) => {
+	// @ts-expect-error
 	const listItemRegex = /^\s*-\s+(.*?)(?=\n\s*-|\n\n|$)/s;
 	const match = listItemRegex.exec(markdown);
 

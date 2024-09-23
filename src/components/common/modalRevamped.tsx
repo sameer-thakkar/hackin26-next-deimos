@@ -115,7 +115,7 @@ type OwnProps = {
 	children: React.ReactNode;
 };
 
-type Props = OwnProps & typeof Modal.defaultProps;
+type Props = OwnProps;
 
 /**
  * This is a core modal component
@@ -123,13 +123,14 @@ type Props = OwnProps & typeof Modal.defaultProps;
  * "containerClassName" and "containerHideClassName"
  */
 class Modal extends React.Component<Props> {
-	static defaultProps = {
+	static defaultProps: OwnProps = {
 		containerClassName: '',
 		containerHideClassName: '',
 		contentClassName: '',
 		animateOpening: false,
 		animateClosing: false,
 		close: false,
+		children: null,
 	};
 
 	componentDidMount() {

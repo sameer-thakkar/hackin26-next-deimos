@@ -178,5 +178,4 @@ const mapStateToProps = (state: any) => ({
 	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
-// @ts-expect-error TS(2345): Argument of type 'ConnectedComponent<(props: WhyHe... Remove this comment to see the full error message
 export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));

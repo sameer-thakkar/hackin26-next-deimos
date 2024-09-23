@@ -1,4 +1,5 @@
 import { renderToString } from 'react-dom/server';
+import type L from 'leaflet';
 
 import { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 

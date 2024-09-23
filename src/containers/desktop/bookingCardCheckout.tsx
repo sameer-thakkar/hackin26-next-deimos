@@ -1107,11 +1107,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					{user
 						? strings.formatString(
 								strings.BBC_CASHBACK_INFO,
-								<b>{cashbackAsString}</b> || '',
+								<b>{cashbackAsString} || ''</b>,
 						  )
 						: strings.formatString(
 								strings.BBC_LOGIN_INFO,
-								<b>{cashbackAsString}</b> || '',
+								<b>{cashbackAsString} || ''</b>,
 						  )}
 				</LSpan>
 				<LoginWrapper className='mt-1.5' user={user} />

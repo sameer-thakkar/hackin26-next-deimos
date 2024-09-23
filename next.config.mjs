@@ -74,6 +74,7 @@ const withTM = moduleTranspiler([
 	'@headout/aqua',
 	'@headout/fresh-aer',
 	'@headout/brok',
+	'@headout/eevee',
 	'react-native-shadow-2',
 	'react-native-mask-input',
 ]); // pass the custom modules you would like to see transpiled;
@@ -229,6 +230,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

@@ -129,8 +129,7 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 				className:
 					'marker-icon ' +
 					generateUniqueClassName(
-						`${option.nearestStopLatitude}${option.nearestStopLongitude}` ??
-							'',
+						`${option.nearestStopLatitude}${option.nearestStopLongitude}`,
 					),
 			},
 		}),

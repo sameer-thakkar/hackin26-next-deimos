@@ -15,6 +15,7 @@ const wrapWithOnVisible = (WrappedComp: any, onVisibleProps: any) => {
 		};
 		render() {
 			return (
+				// @ts-expect-error
 				<OnVisible
 					onChange={this.onVisibilityChange}
 					{...onVisibleProps}

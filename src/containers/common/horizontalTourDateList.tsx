@@ -404,7 +404,6 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 	};
 
 	getDatesToDisplay = ({ toStartDate }: any) => {
-		// @ts-expect-error TS(7034): Variable 'startHorizontalListWithDate' implicitly ... Remove this comment to see the full error message
 		let startHorizontalListWithDate;
 		if (toStartDate) {
 			startHorizontalListWithDate = dayjs(toStartDate);
@@ -421,7 +420,6 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		// @ts-expect-error TS(7034): Variable 'datesToDisplay' implicitly has type 'any... Remove this comment to see the full error message
 		const datesToDisplay = [];
 		[...Array((this as any).SHOW_MAX_DATES)].forEach((_, i) => {
-			// @ts-expect-error TS(7005): Variable 'startHorizontalListWithDate' implicitly ... Remove this comment to see the full error message
 			const key = startHorizontalListWithDate
 				.clone()
 				.add(i, 'days')

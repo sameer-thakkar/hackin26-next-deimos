@@ -66,5 +66,4 @@ const InformationalBanner = ({
 	);
 };
 
-// @ts-expect-error TS(2345): Argument of type '({ cancellationPolicy, type, tic... Remove this comment to see the full error message
 export default withRouter(InformationalBanner);

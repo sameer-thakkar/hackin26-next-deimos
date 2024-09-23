@@ -55,7 +55,6 @@ const RegularButtons = styled.div`
 	grid-gap: 16px;
 `;
 
-// @ts-expect-error TS(2322): Type '({ type, url, tweet, facebookHashtag, facebo... Remove this comment to see the full error message
 const ShareButtons: React.FC<
 	React.PropsWithChildren<{
 		type: 'side' | 'regular';

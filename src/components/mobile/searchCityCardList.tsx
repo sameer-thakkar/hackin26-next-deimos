@@ -9,14 +9,14 @@ type OwnProps = {
 	query?: string;
 };
 
-type Props = OwnProps & typeof SearchCityCardList.defaultProps;
+type Props = OwnProps;
 
 /*
  * city cards shown in a list
  */
 
 class SearchCityCardList extends React.Component<Props> {
-	static defaultProps = {
+	static defaultProps: OwnProps = {
 		query: '',
 	};
 
