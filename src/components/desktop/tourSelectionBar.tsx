@@ -299,7 +299,6 @@ const TourSelectionBarElements = ({
 				<ButtonWrapper $width={ctaWidth}>
 					<Button
 						as={'anchor'}
-						color='purps'
 						variant='primary'
 						state={
 							clickToActionLoadingState ? 'loading' : 'default'

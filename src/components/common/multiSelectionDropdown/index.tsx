@@ -173,7 +173,6 @@ const MultiSelectionDropDown = ({
 							<Button
 								as='button'
 								size='medium'
-								color='purps'
 								variant='primary'
 								primaryText={strings.APPLY}
 								onClick={handleApply}

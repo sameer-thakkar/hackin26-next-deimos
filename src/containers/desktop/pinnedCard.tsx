@@ -419,7 +419,6 @@ const PinnedCardComponent = (props: Props) => {
 							as={'button'}
 							size='medium'
 							variant='primary'
-							color='primary'
 							state={'default'}
 							primaryText={strings.CBB_CHECK_AVAIL}
 							data-qa-marker='pinned-card-cta'
