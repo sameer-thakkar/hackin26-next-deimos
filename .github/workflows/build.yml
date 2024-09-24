@@ -60,7 +60,7 @@ jobs:
               uses: actions/cache@v4
               with:
                   path: ./node_modules_all
-                  key: ${{ runner.os }}-nodejs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
+                  key: ${{ runner.os }}-nodejs-${{ hashFiles('yarn.lock') }}
             - name: Install Packages
               run: |
                   if [ -d "./node_modules_all" ]; then

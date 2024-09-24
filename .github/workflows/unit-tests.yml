@@ -23,10 +23,21 @@ jobs:
               uses: actions/setup-node@v3
               with:
                   node-version: '18.17.1'
-            - name: Install Packages
+
+            - name: Cache node modules
+              id: cache-node-modules
+              uses: actions/cache@v4
+              with:
+                  path: node_modules
+                  key: ${{ runner.os }}-node-${{ hashFiles('yarn.lock') }}
+
+            - name: Install Dependencies
               run: |
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-                  yarn
+                  echo 'Installing All Dependencies'
+                  yarn --frozen-lockfile
+              if: steps.cache-node-modules.outputs.cache-hit != 'true'
+
             - name: Run test suites
               run: yarn test
             - name: SonarCloud Scan
