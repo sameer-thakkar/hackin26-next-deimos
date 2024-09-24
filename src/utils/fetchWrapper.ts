@@ -57,23 +57,30 @@ const fetchWrapper = (
 		// @ts-expect-error TS(2769): No overload matches this call.
 		sourceWithTrailingSlash,
 		Object.assign({}, FETCH_PARAMS, options),
-	)
-		.then(async response => {
+	).then(async response => {
 			return resolveResponse(response);
-		})
-		.catch(async errJSON => {
-			if (errJSON.status >= 400 && isProductionEnvironment()) {
-				sendCoralogixLog({
-					title: `Error fetching data`,
-					severity: LOG_LEVELS.ERROR as any,
-					methodName: 'fetchWrapper',
-					metaData: errJSON,
-					category: LOG_CATEGORIES.API_ERROR,
-					traceToken: traceToken,
-				});
-			}
-			return Promise.reject(errJSON);
-		});
+		}).catch(error => {
+		const errorDetails = {
+			url: sourceWithTrailingSlash,
+			traceToken,
+			...(error instanceof TypeError
+				? { type: 'Network error', message: error?.message }
+				: error),
+		};
+
+		if (error.status >= 400 && isProductionEnvironment()) {
+			sendCoralogixLog({
+				title: `Error fetching data`,
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'fetchWrapper',
+				metaData: errorDetails,
+				category: LOG_CATEGORIES.API_ERROR,
+				traceToken: traceToken,
+			});
+		}
+		return Promise.reject(error);
+	});
+
 };
 
 export default fetchWrapper;
