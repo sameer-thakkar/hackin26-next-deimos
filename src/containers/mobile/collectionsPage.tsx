@@ -648,7 +648,7 @@ const CollectionsPage = ({
 			dateFilterValues.today,
 			dateFilterValues.tomorrow,
 			productFilter,
-			!isUser,
+			!isUser || useOldDesign,
 		);
 
 	const trackDateFilterApplied = (filter: ECollectionCardFilter) => {
@@ -888,6 +888,7 @@ const CollectionsPage = ({
 							resetAtTop
 						/>
 					</Conditional>
+
 					{carouselSections.map((section, index) => {
 						const { title, tourGroupIds, type, lazyContainerId } =
 							section;
@@ -939,13 +940,7 @@ const CollectionsPage = ({
 			<Conditional
 				if={genericSection.tourGroupIds.length && useOldDesign}
 			>
-				<LazyComponent
-					target={
-						!hasPinnedCards && !hasCarouselSections
-							? 'NONE'
-							: 'USER'
-					}
-				>
+				<LazyComponent target={'NONE'}>
 					<ExploreSectionContainer className='explore-collections'>
 						<Conditional if={totalItems || isLoading}>
 							<>
