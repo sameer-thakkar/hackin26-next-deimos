@@ -2,8 +2,8 @@ import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import { TickSvg } from 'Assets/svg/productPage';
 
@@ -85,9 +85,8 @@ const ButtonWrapper = styled.div`
 	min-width: 4.6875rem;
 	height: 2.0938rem;
 
-	.tick-svg {
-		width: 1.25rem;
-		height: 0.625rem;
+	button {
+		width: 100%;
 	}
 `;
 
@@ -160,17 +159,25 @@ export const ComboVariantCard = ({
 		</Price>
 		<ButtonWrapper>
 			<Button
-				color='purps'
+				as={'button'}
 				variant={!selected ? 'secondary' : 'tertiary'}
 				size='small'
-				text={
+				primaryText={
 					!selected
 						? capitalizeFirstLetter(
 								strings.CMN_SELECT.toLowerCase(),
 						  )
 						: ''
 				}
-				icon={selected ? <TickSvg className='tick-svg' /> : null}
+				icon={
+					selected ? (
+						<TickSvg
+							className='tick-svg'
+							width={'0.75rem'}
+							height={'0.75rem'}
+						/>
+					) : null
+				}
 				data-qa-marker={`tour-CTA-select-${index + 1}`}
 				aria-disabled={selected}
 			/>

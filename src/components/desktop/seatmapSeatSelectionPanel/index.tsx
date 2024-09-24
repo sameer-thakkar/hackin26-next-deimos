@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
@@ -94,16 +94,17 @@ const SeatmapSeatSelectionPanel = ({
 					</div>
 				</div>
 				<Button
-					size='large'
-					color='purps'
-					variant='primary'
-					isLoading={isLoading}
-					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
-					height='3rem'
+					as={'button'}
+					state={isLoading ? 'loading' : 'default'}
+					primaryText={capitalizeFirstLetter(
+						strings.CMN_NEXT.toLowerCase(),
+					)}
 					onClick={() => {
 						setLoading(true);
 						!nextButtonClicked && onNextClick();
 					}}
+					data-qa-marker={'seatmap-selection-panel-next-button'}
+					data-qa-id={'seatmap-selection-panel-next-button'}
 				/>
 			</BottomBar>
 		</PanelWrapper>

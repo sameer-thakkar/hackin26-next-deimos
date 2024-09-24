@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import Colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -79,26 +80,6 @@ export const BlogGuideCardContent = styled.div<{
 		}
 	}
 
-	.get-inspired-cta {
-		background: ${Colors.WHITE};
-		padding: 0.5rem 0.75rem 0.625rem;
-		border-radius: 0.25rem;
-		display: flex;
-		width: fit-content;
-		margin-top: ${({ $showCityFeatures }) =>
-			$showCityFeatures ? 0 : '1.5rem'};
-		transition: all 0.3s cubic-bezier(0.7, 0, 0.3, 1);
-
-		.cta-text {
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-			color: ${Colors.GREY['44']};
-		}
-
-		&:active {
-			transform: scale(0.95);
-		}
-	}
-
 	@media only screen and (min-width: 768px), print {
 		.description {
 			display: -webkit-box;
@@ -157,7 +138,7 @@ export const BlogGuideCardWrapper = styled.div`
 	flex-direction: column;
 	border-radius: 0.75rem;
 	background-color: ${Colors.DARK_PURPLE};
-	padding: 1rem 1rem 1.5rem 1rem;
+	padding: 1rem;
 	gap: 1rem;
 	width: 100%;
 	height: 100%;
@@ -171,7 +152,6 @@ export const BlogGuideCardWrapper = styled.div`
 		flex-direction: row;
 		height: 25.6875rem;
 		width: 36.75rem;
-		padding: 1rem;
 		margin: 0.75rem 0.75rem 0 0;
 
 		&:hover {
@@ -201,3 +181,11 @@ export const BlogGuideCardWrapper = styled.div`
 		}
 	}
 `;
+
+export const getInspiredButtonStyles = css.raw({
+	width: 'fit-content',
+});
+
+export const buttonWrapper = css({
+	marginTop: 'space.24',
+});

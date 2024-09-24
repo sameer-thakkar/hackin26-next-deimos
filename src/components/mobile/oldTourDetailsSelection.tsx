@@ -4,9 +4,9 @@ import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
@@ -447,15 +447,15 @@ const TourDetailsSelection = ({
 					</TourSelectionDetails>
 				</Conditional>
 				<Button
-					size='medium'
-					color='purps'
-					variant='primary'
-					text={capitalizeFirstLetter(
+					as={'button'}
+					primaryText={capitalizeFirstLetter(
 						strings.CMN_NEXT?.toLowerCase(),
 					)}
 					data-qa-marker='next-buttom'
 					onClick={handleNextClick}
-					isLoading={isLiveInventoryCheckInProgress}
+					state={
+						isLiveInventoryCheckInProgress ? 'loading' : 'default'
+					}
 				/>
 			</ButtonWrapper>
 		</TourDetailsWrapper>

@@ -2,6 +2,9 @@ import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
 import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -45,37 +48,6 @@ const Title = styled.div`
 	}
 `;
 
-const ActionItems = styled.div`
-	display: flex;
-	align-items: center;
-	button {
-		padding: 0.5rem 0.75rem;
-		margin-right: 0.75rem;
-		text-align: center;
-		cursor: pointer;
-		background-color: ${colors.GREY.G7};
-		border-radius: 0.25rem;
-		span {
-			margin: auto;
-			font-size: 0.875rem;
-			font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-			vertical-align: middle;
-			text-align: center;
-
-			color: ${colors.GREY['44']};
-		}
-
-		@media (max-width: 768px) {
-			:last-of-type {
-				margin-right: 0;
-			}
-			span {
-				font-size: 0.75rem;
-			}
-		}
-	}
-`;
-
 const HeaderChatButton = styled.a`
 	border-radius: 0.25rem;
 	background-color: ${colors.GREY.G7};
@@ -98,6 +70,16 @@ const HeaderChatButton = styled.a`
 		color: ${colors.GREY['44']};
 	}
 `;
+
+const chatButtonStyles = css.raw({
+	width: 'fit-content',
+	marginTop: 'space.10',
+});
+
+const buttonsContainerStyles = css({
+	display: 'flex',
+	gap: 'space.12',
+});
 
 const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 	const [yesClick, setYesClick] = React.useState(false);
@@ -131,9 +113,17 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 		);
 	} else if (yesClick) {
 		const chatHtml = (
-			<HeaderChatButton onClick={openChatLink}>
-				<LSpan>{strings.PPMI_CHAT}</LSpan>
-			</HeaderChatButton>
+			<Button
+				as={'anchor'}
+				size={'small'}
+				btnType={'black'}
+				variant={'tertiary'}
+				primaryText={strings.PPMI_CHAT.toUpperCase()}
+				onClick={openChatLink}
+				overrideStyles={{ root: chatButtonStyles }}
+				data-qa-marker={'chat-button'}
+				data-qa-id={'chat-button'}
+			/>
 		);
 		return (
 			<Wrapper>
@@ -155,14 +145,28 @@ const MissingAnyInfo = ({ onMissingInfoClick }: any) => {
 			<Title>
 				<LSpan>{strings.PPMI_MISSING_ANY_INFO}</LSpan>
 			</Title>
-			<ActionItems>
-				<button onClick={onYesClick}>
-					<LSpan>{strings.YES}</LSpan>
-				</button>
-				<button onClick={onNoClick}>
-					<LSpan>{strings.NO}</LSpan>
-				</button>
-			</ActionItems>
+			<div className={buttonsContainerStyles}>
+				<Button
+					as={'button'}
+					size={'small'}
+					btnType={'black'}
+					variant={'tertiary'}
+					primaryText={strings.YES}
+					onClick={onYesClick}
+					data-qa-marker={'missing-info-yes-button'}
+					data-qa-id={'missing-info-yes-button'}
+				/>
+				<Button
+					as={'button'}
+					size={'small'}
+					btnType={'black'}
+					variant={'tertiary'}
+					primaryText={strings.NO}
+					onClick={onNoClick}
+					data-qa-marker={'missing-info-no-button'}
+					data-qa-id={'missing-info-no-button'}
+				/>
+			</div>
 		</Wrapper>
 	);
 };

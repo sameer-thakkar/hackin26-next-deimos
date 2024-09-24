@@ -14,10 +14,8 @@ import {
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { CrossSvg } from 'Assets/svg/crossIcon';
-import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 import {
 	getFilters,
@@ -109,15 +107,7 @@ const ProductListSortAndCount = ({
 	return (
 		<StyledMobileProductListSortAndCountContainer>
 			<Conditional if={totalItems > 1}>
-				<FloatingButton
-					clickCallback={onFilterFabClick}
-					className='filters-section-container'
-				>
-					<LSpan className='filters-text'>
-						{strings.CPF_SORT_BY}
-					</LSpan>
-					<SortIconSvg className='sort-icon' />
-				</FloatingButton>
+				<FloatingButton clickCallback={onFilterFabClick} />
 			</Conditional>
 			<Conditional if={isFilterModalOpen}>
 				<PopUpSlide

@@ -5,7 +5,8 @@ import {
 	useRef,
 	useState,
 } from 'react';
-import Link from 'next/link';
+
+import { Button } from '@headout/eevee';
 
 import { BlogGuideCardProps } from 'Components/common/blogGuideCard/interface';
 import {
@@ -14,10 +15,11 @@ import {
 	BlogGuideCardContent,
 	BlogGuideCardImageContainer,
 	BlogGuideCardWrapper,
+	buttonWrapper,
+	getInspiredButtonStyles,
 } from 'Components/common/blogGuideCard/styles';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
@@ -177,9 +179,23 @@ const BlogGuideCard = ({
 						))}
 					</ul>
 				</Conditional>
-				<Link href={url} className='get-inspired-cta' target='_blank'>
-					<LP className='cta-text'>{strings.GET_INSPIRED}</LP>
-				</Link>
+				<div className={buttonWrapper}>
+					<Button
+						as='anchor'
+						href={url}
+						target='_blank'
+						size={'small'}
+						variant={'primary'}
+						btnType={'white'}
+						state={'default'}
+						overrideStyles={{
+							root: getInspiredButtonStyles,
+						}}
+						primaryText={strings.GET_INSPIRED}
+						data-qa-marker={'get-inspired-button'}
+						data-qa-id={'get-inspired-button'}
+					/>
+				</div>
 			</BlogGuideCardContent>
 			<BlogBgMapImageContainer>
 				<Image

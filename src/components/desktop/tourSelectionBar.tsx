@@ -7,9 +7,9 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
@@ -298,15 +298,19 @@ const TourSelectionBarElements = ({
 				</Conditional>
 				<ButtonWrapper $width={ctaWidth}>
 					<Button
-						size='large'
+						as={'anchor'}
 						color='purps'
 						variant='primary'
-						text={capitalizeOnlyFirstLetter(
+						state={
+							clickToActionLoadingState ? 'loading' : 'default'
+						}
+						primaryText={capitalizeOnlyFirstLetter(
 							callToActionText.toLowerCase(),
 						)}
 						onClick={onNextClick}
 						aria-label='Next Button'
-						isLoading={clickToActionLoadingState}
+						data-qa-marker={'tour-selection-bar-cta-button'}
+						data-qa-id={'tour-selection-bar-cta-button'}
 					/>
 				</ButtonWrapper>
 			</BarContent>

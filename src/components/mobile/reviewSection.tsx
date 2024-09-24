@@ -6,10 +6,11 @@ import cookies from 'nookies';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
 import ReviewElement from 'Components/common/reviewElement';
@@ -54,21 +55,6 @@ const Wrapper = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
 `;
 
-const ShowMoreButton = styled.button`
-	border: 1px solid ${colors.GREY['44']};
-	background-color: white;
-	border-radius: 0.5rem;
-	padding: 0.6875rem 2.5rem 0.8125rem;
-	margin-top: 1.5rem;
-	width: 100%;
-	text-align: center;
-	cursor: pointer;
-	.show-more-text {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-		color: ${colors.GREY['44']};
-	}
-`;
-
 const RatingsGraph = styled.div`
 	padding-bottom: 1rem;
 `;
@@ -76,6 +62,12 @@ const RatingsGraph = styled.div`
 const Divider = styled.div`
 	border-bottom: 1px dashed ${colors.GREY_DS['G6']};
 `;
+
+const buttonWrapper = pixieCss({
+	marginTop: 'space.24',
+	width: 'fill',
+	color: 'semantic.text.grey.1 !important',
+});
 
 type Props = {
 	userReviews?: any;
@@ -361,22 +353,29 @@ class ReviewSection extends React.PureComponent<Props, State> {
 							}
 						>
 							{collapsed ? (
-								<ShowMoreButton
-									onClick={this.onCollapsedShowMoreClick}
-								>
-									<LSpan className='show-more-text'>
-										{strings.RP_SHOW_ALL_REVIEWS}
-									</LSpan>
-								</ShowMoreButton>
+								<div className={buttonWrapper}>
+									<Button
+										as='button'
+										variant='secondary'
+										btnType='black'
+										primaryText={
+											strings.RP_SHOW_ALL_REVIEWS
+										}
+										onClick={this.onCollapsedShowMoreClick}
+										data-qa-marker='show-all-reviews-button'
+										data-qa-id='show-all-reviews-button'
+									/>
+								</div>
 							) : (
-								<ShowMoreButton
-									className='show-more-button'
-									onClick={this.onShowMoreClick}
-								>
-									<LSpan className='show-more-text'>
-										{strings.PPPR_SHOW_MORE_CTA}
-									</LSpan>
-								</ShowMoreButton>
+								<div className={buttonWrapper}>
+									<Button
+										as='button'
+										variant='secondary'
+										btnType='black'
+										primaryText={strings.PPPR_SHOW_MORE_CTA}
+										onClick={this.onShowMoreClick}
+									/>
+								</div>
 							)}
 						</Conditional>
 					</>

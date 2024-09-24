@@ -3,7 +3,8 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css as pixiecss } from '@headout/pixie/css';
 
 import Image from 'Components/common/image';
 import { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
@@ -15,7 +16,6 @@ import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const PlayButton = dynamic(
 	() =>
@@ -59,7 +59,7 @@ const LeftMediaContainer = styled.div<{
 	.banner-media {
 		transition: filter 0.3s;
 		height: 100% !important;
-		border-radius: 0.75rem 0 0 0.75rem;
+		border-radius: 1rem 0 0 1rem;
 		${({ $isVideo }) =>
 			$isVideo ? `background: ${colors.BLACK}` : 'object-fit: cover'};
 	}
@@ -98,30 +98,24 @@ const RightColumnImages = styled.div<{
 			width: 100%;
 			object-fit: cover;
 			${({ $isSingleImage }) =>
-				$isSingleImage && 'border-radius: 0 0.75rem 0.75rem 0'};
+				$isSingleImage && 'border-radius: 0 1rem 1rem 0'};
 		}
 
 		&:nth-child(2) > img {
-			border-top-right-radius: 0.75rem;
+			border-top-right-radius: 1rem;
 		}
 
 		&:nth-child(4) > img {
-			border-bottom-right-radius: 0.75rem;
+			border-bottom-right-radius: 1rem;
 		}
 	}
 `;
 
-const ViewAll = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-	position: absolute;
-	margin-top: 1rem;
-	background: ${colors.WHITE};
-	padding: 0.5rem 0.5rem;
-	display: flex;
-	gap: 0.25rem;
-	border-radius: 0.25rem;
-	right: 0.8438rem;
-`;
+const viewAllStyles = pixiecss({
+	position: 'absolute',
+	marginTop: 'space.12',
+	right: 'space.12',
+});
 
 type Media = {
 	url: string;
@@ -251,10 +245,20 @@ const MultiMediaBanner = ({
 					{renderRightImages()}
 				</RightColumnImages>
 
-				<ViewAll onClick={() => handleShowGallery(0)}>
-					<ImageSvg height='18' width='18' />
-					{strings.VIEW_ALL_IMAGES}
-				</ViewAll>
+				<div className={viewAllStyles}>
+					<Button
+						as={'button'}
+						size={'small'}
+						state={'default'}
+						btnType={'white'}
+						variant={'primary'}
+						icon={<ImageSvg width={'16'} height={'16'} />}
+						primaryText={strings.VIEW_ALL_IMAGES}
+						onClick={() => handleShowGallery(0)}
+						data-qa-marker={'view-all-images-button'}
+						data-qa-id={'view-all-images-button'}
+					/>
+				</div>
 			</MediaContainer>
 
 			<PhotoGallery

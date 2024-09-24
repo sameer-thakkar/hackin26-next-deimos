@@ -5,8 +5,8 @@ import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
@@ -472,12 +472,16 @@ const ComboSelectScreen = ({
 								data-qa-marker='next-button'
 							>
 								<Button
-									size='large'
-									color='purps'
-									variant='primary'
+									as={'button'}
 									onClick={handleNextClick}
-									text={strings.PROCEED_TO_PAYMENT}
-									isLoading={isLiveInventoryCheckInProgress}
+									primaryText={strings.PROCEED_TO_PAYMENT}
+									state={
+										isLiveInventoryCheckInProgress
+											? 'loading'
+											: 'default'
+									}
+									data-qa-marker='proceed-to-payment'
+									data-qa-id='proceed-to-payment'
 								/>
 							</NextButtonContainer>
 						</TourSelections>

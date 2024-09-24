@@ -389,9 +389,12 @@ const getBookMapCTALangMap = () => {
 
 	return `${langMap} {
 		button {
-			font-size: 0.875rem;
-			line-height: 1rem;
-			padding: 7px 16px 9px;
+			padding: 6px 16px 6px;
+
+			span {
+				font-size: 0.875rem;
+				line-height: 1rem;
+			}
 
 			&::before,
 			&::after {

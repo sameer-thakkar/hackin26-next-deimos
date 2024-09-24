@@ -168,6 +168,11 @@ const ContentBookButton = ({
 	const isLoading = isButtonLoading || isButtonWaitingForInventory;
 	const isDisabled =
 		!isProductAvailable || isButtonLoading || isButtonWaitingForInventory;
+	const buttonState = isLoading
+		? 'loading'
+		: isDisabled
+		? 'disabled'
+		: 'default';
 
 	return (
 		<BookNowButtonContainer>
@@ -179,9 +184,7 @@ const ContentBookButton = ({
 				primaryText={getCTAText()}
 				data-qa-marker='tour-CTA-button'
 				onClick={isProductAvailable ? onClick : noop}
-				state={
-					isLoading ? 'loading' : isDisabled ? 'disabled' : 'default'
-				}
+				state={buttonState}
 			/>
 		</BookNowButtonContainer>
 	);

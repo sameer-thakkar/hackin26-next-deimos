@@ -299,10 +299,8 @@ export const InlineLoader = styled.div`
 
 export const NextButtonWrapper = styled.div`
 	width: 100%;
-	height: 3rem;
-	color: ${colors.WHITE};
+
 	@media (max-width: 768px) {
-		height: 2.75rem;
 		margin-top: auto;
 	}
 `;

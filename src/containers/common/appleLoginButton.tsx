@@ -1,16 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
@@ -29,32 +26,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const AppleButton = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 0.875rem 0.625rem;
-	background: ${colors.WHITE};
-	cursor: pointer;
-	border-radius: 0.375rem;
-	transition: all 0.2s ease-in-out 0;
-	border: 1px solid ${colors.GREY_DS.G6};
-	column-gap: 0.5rem;
-
-	svg {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	span {
-		color: ${colors.GREY_DS.G2} !important;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	}
-`;
-
 const AppleLoginButtonElements = ({
 	params,
 	cookies,
@@ -63,8 +34,9 @@ const AppleLoginButtonElements = ({
 	onSuccess,
 }: any) => {
 	const { lang = 'en' } = params;
+	const [isProcessing, setIsProcessing] = useState(false);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!showAppleLogin) return;
 		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 		const locale = LOCALE_MAP[lang.toLowerCase()] || LOCALE_MAP['en'];
@@ -103,6 +75,7 @@ const AppleLoginButtonElements = ({
 	};
 
 	const handleClick = () => {
+		setIsProcessing(true);
 		(window as any)?.AppleID.auth
 			.signIn()
 			.then((res: any) => {
@@ -117,8 +90,12 @@ const AppleLoginButtonElements = ({
 					onSuccess: successCallback,
 					onFailure: failureCallback,
 				});
+				setIsProcessing(false);
 			})
-			.catch((err: any) => error(err));
+			.catch((err: any) => {
+				setIsProcessing(false);
+				error(err);
+			});
 
 		trackEvent({
 			eventName: 'Sign In Clicked Step2',
@@ -128,15 +105,24 @@ const AppleLoginButtonElements = ({
 
 	return (
 		<Conditional if={showAppleLogin}>
-			<AppleButton
-				className='login-button'
+			<Button
+				as={'button'}
+				btnType='white'
+				primaryText={strings.CNF_CONTINUE.TITLE.APPLE}
 				onClick={handleClick}
-				aria-label={strings.CNF_CONTINUE.TITLE.APPLE}
 				role='button'
-			>
-				<AppleLogoSvg alt='Apple Logo' />
-				<LSpan>{strings.CNF_CONTINUE.TITLE.APPLE}</LSpan>
-			</AppleButton>
+				aria-label={strings.CNF_CONTINUE.TITLE.APPLE}
+				state={isProcessing ? 'loading' : 'default'}
+				icon={
+					<AppleLogoSvg
+						alt='Apple Logo'
+						width={'1rem'}
+						height={'1rem'}
+					/>
+				}
+				data-qa-marker='apple-login-button'
+				data-qa-id='apple-login-button'
+			/>
 		</Conditional>
 	);
 };

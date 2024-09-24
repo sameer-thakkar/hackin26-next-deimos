@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
@@ -161,18 +161,24 @@ const MultiSelectionDropDown = ({
 					cta={
 						<ButtonsContainer>
 							<Button
-								text={strings.RESET}
+								as='button'
 								size='medium'
-								color='slate'
 								variant='tertiary'
+								btnType='black'
+								primaryText={strings.RESET}
 								onClick={onReset}
+								data-qa-marker={'reset-button'}
+								data-qa-id={'reset-button'}
 							/>
 							<Button
-								text={strings.APPLY}
+								as='button'
 								size='medium'
 								color='purps'
 								variant='primary'
+								primaryText={strings.APPLY}
 								onClick={handleApply}
+								data-qa-marker={'apply-button'}
+								data-qa-id={'apply-button'}
 							/>
 						</ButtonsContainer>
 					}

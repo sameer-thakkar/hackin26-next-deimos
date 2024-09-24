@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
@@ -24,7 +24,6 @@ import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { format, getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
-import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getBooking,
@@ -48,7 +47,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-class FilterTimeComponent extends React.Component<FilterTimeProps> {
+class FilterTimeComponent extends Component<FilterTimeProps> {
 	state = {
 		isHovered: false,
 		showLoader: false,
@@ -228,15 +227,17 @@ class FilterTimeComponent extends React.Component<FilterTimeProps> {
 		return (
 			<NextButtonWrapper>
 				<Button
-					color='purps'
-					variant='primary'
-					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
-					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
-					isLoading={this.state.isLoading}
+					as={'button'}
+					state={this.state.isLoading ? 'loading' : 'default'}
+					primaryText={capitalizeFirstLetter(
+						strings.CMN_NEXT.toLowerCase(),
+					)}
 					onClick={() => {
 						this.setState({ isLoading: true });
 						this.onConfirm(time);
 					}}
+					data-qa-marker={'seatmap-select-next-button'}
+					data-qa-id={'seatmap-select-next-button'}
 				/>
 			</NextButtonWrapper>
 		);

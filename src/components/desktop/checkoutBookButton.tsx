@@ -1,5 +1,5 @@
-import Button from '@headout/aer/src/atoms/Button';
 import Icon from '@headout/aer/src/atoms/Icon';
+import { Button } from '@headout/eevee';
 
 import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
@@ -59,16 +59,18 @@ const CheckoutBookButton = ({
 		default:
 			return (
 				<Button
-					size='large'
-					color='purps'
-					variant='primary'
+					as={'button'}
 					icon={showLock && <Icon src={lock} height={2} />}
-					isLoading={isButtonLoading || clickToActionLoadingState}
-					text={bookingButtonText}
-					height='3rem'
+					primaryText={bookingButtonText}
 					onClick={onBookNowClick}
-					disabled={isButtonDisabled && deactivated}
 					data-qa-marker={bookingButtonText}
+					state={
+						isButtonLoading || clickToActionLoadingState
+							? 'loading'
+							: isButtonDisabled && deactivated
+							? 'disabled'
+							: 'default'
+					}
 				/>
 			);
 	}

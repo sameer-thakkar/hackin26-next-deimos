@@ -4,8 +4,8 @@ import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import withCookies from 'HOC/withCookies';
@@ -738,7 +738,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		isGooglePaySelected,
 		callToAction,
 		onClickCallback,
-		height,
 		dataQaMarker,
 	}: {
 		isApplePaySelected: boolean;
@@ -746,7 +745,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		isPayPalSelected: boolean;
 		callToAction: string;
 		onClickCallback: () => void;
-		height?: string;
 		dataQaMarker?: string;
 	}) => {
 		const lang = this.props.lang;
@@ -777,11 +775,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				/>
 				<GooglePayButton onClick={onClickCallback} lang={lang} />
 				<Button
-					size='large'
-					color='purps'
-					variant='primary'
-					height={height ?? '3.125rem'}
-					text={callToAction}
+					as={'button'}
+					primaryText={callToAction}
 					onClick={onClickCallback}
 					data-qa-marker={dataQaMarker}
 				/>
@@ -939,7 +934,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 										isGooglePaySelected,
 										callToAction,
 										onClickCallback,
-										height: '2.75rem',
 										dataQaMarker: 'Confirm & pay',
 								  })
 								: null

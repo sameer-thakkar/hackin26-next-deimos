@@ -3,6 +3,8 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css as pixieCss, cx } from '@headout/pixie/css';
 
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import { TickSvg } from 'Assets/svg/selectScreen';
@@ -27,7 +29,6 @@ import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import Button from '../common/button';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 const SvgToursSlotWrapper = styled.div`
@@ -42,7 +43,7 @@ const SvgToursSlotWrapper = styled.div`
 
 			.select-cta {
 				.button-wrapper {
-					.core-button {
+					> button:not(:disabled) {
 						color: ${colors.PURPS};
 						background: ${colors.PURPS_LEVEL[10]};
 						border-color: ${colors.PURPS_LEVEL[10]};
@@ -157,25 +158,6 @@ const SvgTourItemContent = styled.div<{
 
 	.select-cta {
 		.button-wrapper {
-			display: flex;
-			align-items: center;
-
-			.core-button {
-				color: ${colors.PURPS};
-				background: ${colors.WHITE};
-				border: 1px solid ${colors.PURPS};
-				border-radius: 0.25rem;
-				box-shadow: none;
-				height: 2.75rem;
-				padding: 0.6875rem 1.4375rem 0.8125rem;
-				text-transform: capitalize;
-				min-width: 7.125rem;
-
-				span {
-					${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-				}
-			}
-
 			.tick-svg {
 				width: 1rem;
 				height: 1rem;
@@ -186,17 +168,6 @@ const SvgTourItemContent = styled.div<{
 
 				path {
 					stroke: ${colors.PURPS};
-				}
-			}
-		}
-
-		&.sold-out {
-			.button-wrapper {
-				.core-button,
-				.core-button:hover {
-					color: ${colors.GREY_DS.G4a};
-					border-color: ${colors.GREY['9F']};
-					background: ${colors.WHITE};
 				}
 			}
 		}
@@ -232,6 +203,10 @@ const SvgTourItemContent = styled.div<{
 			min-width: 32.5rem;
 		`};
 `;
+
+const buttonContainerStyles = pixieCss({
+	minWidth: '7.125rem',
+});
 
 type Props = {
 	tourGroupId?: string;
@@ -408,27 +383,38 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 						<div className='price'>
 							{inventory ? this.getTourPriceWrapper() : null}
 						</div>
-						<div
-							className={`select-cta ${
-								!isAvailable ? 'sold-out' : ''
-							}`}
-						>
-							<div className='button-wrapper'>
+						<div className={`select-cta`}>
+							<div
+								className={cx(
+									'button-wrapper',
+									buttonContainerStyles,
+								)}
+							>
 								<Button
-									styleClassName='tour-select-button'
+									as={'button'}
+									state={isAvailable ? 'default' : 'disabled'}
+									variant={
+										isSelected ? 'tertiary' : 'secondary'
+									}
+									primaryText={
+										isSelected
+											? strings.SELECTED
+											: isAvailable
+											? strings.SELECT_PAGE_REVAMP
+													.SELECT_DATE
+											: strings.SOLD_OUT
+									}
+									icon={
+										isSelected ? (
+											<TickSvg className='tick-svg' />
+										) : null
+									}
 									data-qa-maker={`select-button-${name}-${
 										isAvailable
 											? 'available'
 											: 'unavailable'
 									}`}
-								>
-									<TickSvg className='tick-svg' />
-									{isSelected
-										? strings.SELECTED
-										: isAvailable
-										? strings.CMN_SELECT.toLowerCase()
-										: strings.SOLD_OUT}
-								</Button>
+								/>
 							</div>
 						</div>
 					</div>

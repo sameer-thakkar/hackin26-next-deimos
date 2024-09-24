@@ -1,9 +1,9 @@
 import React from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
@@ -20,37 +20,6 @@ import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const SecondaryButtonCSS = css`
-	height: 2.5rem;
-	padding: 0.625rem 0.75rem;
-	border: 1px solid ${colors.GREY_DS.G2};
-	color: ${colors.GREY_DS.G2};
-	.login-text-span {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-	}
-	&:hover {
-		background: ${colors.PURPS};
-		border: 1px solid ${colors.PURPS};
-		span {
-			color: ${colors.WHITE};
-		}
-	}
-`;
-const TertiaryButtonCSS = css`
-	height: 2.5rem;
-	padding: 0.5rem 0.75rem;
-	color: ${colors.WHITE};
-	border: 1px solid ${colors.WHITE};
-	.login-text-span {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-	}
-	&:hover {
-		background: ${colors.PURPS};
-		border-color: ${colors.PURPS};
-	}
-`;
 
 const HeaderLoginBoxWrapper = styled.div`
 	position: relative;
@@ -61,36 +30,6 @@ const HeaderLoginBoxWrapper = styled.div`
 	&:focus-visible {
 		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
 		border-radius: 0.25rem;
-	}
-
-	.login-text {
-		cursor: pointer;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		border-radius: 0.25rem;
-		background-color: ${colors.TRANSPARENT};
-
-		${({
-			// @ts-expect-error TS(2339): Property 'tertiaryButton' does not exist on type '... Remove this comment to see the full error message
-			tertiaryButton,
-		}) => (tertiaryButton ? TertiaryButtonCSS : SecondaryButtonCSS)}
-
-		svg {
-			width: 0.625rem;
-			height: 0.625rem;
-			margin-left: 0.625rem;
-			fill: ${colors.PURPS};
-			vertical-align: middle;
-			margin-top: 0.125rem;
-
-			&.default-user-icon {
-				width: 1.5625rem;
-				height: 1.5625rem;
-				margin-left: 0;
-				margin-top: 0;
-			}
-		}
 	}
 
 	.login-popup {
@@ -177,7 +116,7 @@ type HeaderLoginProps = {
 	cookies?: any;
 	openModal?: (...args: any[]) => any;
 	isUserInfoLoading?: boolean;
-	tertiaryButton?: any;
+	secondaryButton?: any;
 };
 
 const HeaderLogin = ({
@@ -189,7 +128,7 @@ const HeaderLogin = ({
 	isUserInfoLoading,
 	openModal,
 	checkoutFlow,
-	tertiaryButton,
+	secondaryButton,
 }: HeaderLoginProps) => {
 	React.useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -217,18 +156,18 @@ const HeaderLogin = ({
 	}
 
 	return !isUserInfoLoading ? (
-		<HeaderLoginBoxWrapper
-			// @ts-expect-error TS(2769): No overload matches this call.
-			tertiaryButton={tertiaryButton}
-			className='header-login-box-wrapper'
-		>
-			<button
-				aria-label={strings.CMN_SIGN_IN}
-				className='login-text'
+		<HeaderLoginBoxWrapper className='header-login-box-wrapper'>
+			<Button
+				as={'button'}
+				size={'small'}
+				variant={secondaryButton ? 'secondary' : 'primary'}
+				btnType={'white'}
+				state={'default'}
+				primaryText={strings.CMN_SIGN_IN}
 				onClick={handleSignInButtonClick}
-			>
-				<span className='login-text-span'>{strings.CMN_SIGN_IN}</span>
-			</button>
+				data-qa-marker='header-login-button'
+				data-qa-id='header-login-button'
+			/>
 		</HeaderLoginBoxWrapper>
 	) : (
 		<LoadingDots />

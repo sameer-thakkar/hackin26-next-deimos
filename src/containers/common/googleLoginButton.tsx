@@ -1,16 +1,13 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
 import GoogleAuth from 'Components/common/googleAuth';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
 import { GoogleIconSvg } from 'Assets/svg/signIn';
@@ -20,48 +17,11 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { error as logError } from 'Utils/logUtils';
 import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
-import {
-	capitalizeOnlyFirstLetter,
-	getHumanReadableStringFromSanitizedIdentifier,
-} from 'Utils/stringUtils';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
 import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const GoogleButton = styled.div`
-	&.google-login-button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.875rem 0.625rem;
-		background: ${colors.WHITE};
-		cursor: pointer;
-		border-radius: 0.375rem;
-		transition: all 0.2s ease-in-out 0;
-		border: 1px solid ${colors.GREY_DS.G6};
-		column-gap: 0.5rem;
-
-		svg {
-			width: 1rem;
-			height: 1rem;
-		}
-
-		span {
-			color: ${colors.GREY_DS.G2} !important;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		}
-	}
-
-	&.google-login-button-disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
-	}
-`;
 
 type GoogleLoginButtonElementsProps = {
 	host?: string;
@@ -92,7 +52,7 @@ class GoogleLoginButtonElements extends Component<
 > {
 	state = {
 		isProcessing: false,
-		loading: true,
+		disabled: true,
 	};
 
 	componentDidMount() {
@@ -114,7 +74,7 @@ class GoogleLoginButtonElements extends Component<
 			});
 		} else {
 			// eslint-disable-next-line react/no-is-mounted
-			this.setState({ loading: false });
+			this.setState({ disabled: false });
 		}
 	}
 
@@ -150,6 +110,7 @@ class GoogleLoginButtonElements extends Component<
 		if (onSuccess) {
 			onSuccess();
 		}
+		this.setState({ isProcessing: false });
 		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.GOOGLE,
@@ -198,7 +159,7 @@ class GoogleLoginButtonElements extends Component<
 			(window as any).gapi.auth2.init({
 				client_id: getGoogleAppClientId(),
 			});
-			this.setState({ loading: false });
+			this.setState({ disabled: false });
 			clearInterval((this as any).timer);
 		});
 	};
@@ -238,23 +199,30 @@ class GoogleLoginButtonElements extends Component<
 	};
 
 	render = () => {
-		const { loading } = this.state;
+		const { disabled, isProcessing } = this.state;
 		const { host, showGoogleLogin } = this.props;
 		return (
 			<Conditional if={showGoogleLogin}>
 				{/* @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'. */}
 				<GoogleAuth key='google-auth' host={host} />
-				<GoogleButton
+				<Button
+					as={'button'}
+					btnType={'white'}
+					primaryText={strings.CNF_CONTINUE.TITLE.GOOGLE}
+					icon={<GoogleIconSvg />}
 					onClick={() => this.handleClick()}
-					className={`login-button google-login-button ${
-						loading ? 'google-login-button-disabled' : ''
-					}`}
+					state={
+						disabled
+							? 'disabled'
+							: isProcessing
+							? 'loading'
+							: 'default'
+					}
 					aria-label={strings.CNF_CONTINUE.TITLE.GOOGLE}
 					role='button'
-				>
-					<GoogleIconSvg />
-					<LSpan>{strings.CNF_CONTINUE.TITLE.GOOGLE}</LSpan>
-				</GoogleButton>
+					data-qa-marker='google-login-button'
+					data-qa-id='google-login-button'
+				></Button>
 			</Conditional>
 		);
 	};

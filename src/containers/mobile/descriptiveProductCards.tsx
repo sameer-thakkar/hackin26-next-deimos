@@ -5,6 +5,8 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import htmlSection from 'Components/common/htmlSection';
@@ -60,73 +62,54 @@ const Descriptors = styled.div`
 	margin: 1rem 0.75rem 0;
 `;
 
-const BookNowButton = styled.a`
-	margin: 1.5rem 0.75rem 0 0.75rem;
+const buttonWrapperBookNow = pixieCss({
+	marginTop: 'space.24',
+	marginX: 'space.12',
+});
 
-	&.link-wrapper {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		height: 2.75rem;
-		width: calc(100% - 1.5rem);
-		background: ${colors.PURPS};
-		border-radius: 0.5rem;
-		padding: 0.6875rem 0 0.8125rem;
-
-		span.link-text {
-			color: ${colors.WHITE};
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-		}
-	}
-`;
-
-const MoreDetailsLinkWrapper = styled.a``;
-
-const MoreDetailsSection = styled.div`
-	display: flex;
-	margin: 0.5rem 0.75rem 0.75rem;
-	padding: 0.6875rem 0 0.8125rem;
-	border-radius: 0.5rem;
-	background: ${colors.PURPS_LEVEL[10]};
-	justify-content: center;
-	align-items: center;
-	cursor: pointer;
-
-	span {
-		color: ${colors.PURPS};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	}
-`;
+const buttonWrapperMoreDetails = pixieCss({
+	marginTop: 'space.8',
+	marginX: 'space.12',
+	marginBottom: 'space.12',
+});
 
 const BookNowLink = ({ lang, id }: any) => {
 	const booingFlowUrl = `/${
 		lang && lang !== 'en' ? `${lang}/` : ''
 	}book/${id}/select`;
 	return (
-		<BookNowButton
-			className={'link-wrapper'}
-			href={booingFlowUrl}
-			onClick={() =>
-				trackButtonClick({
-					buttonText: EN.CBB_BOOK_NOW,
-					intent: 'Book',
-				})
-			}
-		>
-			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
-		</BookNowButton>
+		<div className={buttonWrapperBookNow}>
+			<Button
+				as='anchor'
+				href={booingFlowUrl}
+				size={'medium'}
+				primaryText={strings.CBB_BOOK_NOW}
+				onClick={() =>
+					trackButtonClick({
+						buttonText: EN.CBB_BOOK_NOW,
+						intent: 'Book',
+					})
+				}
+				data-qa-marker={'descriptive-product-card-book-now'}
+				data-qa-id={'descriptive-product-card-book-now'}
+			/>
+		</div>
 	);
 };
 
 const MoreDetailsLink = ({ urlSlug }: any) => {
 	return (
-		<MoreDetailsLinkWrapper href={urlSlug}>
-			<MoreDetailsSection>
-				<LSpan>
-					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
-				</LSpan>
-			</MoreDetailsSection>
-		</MoreDetailsLinkWrapper>
+		<div className={buttonWrapperMoreDetails}>
+			<Button
+				as='anchor'
+				href={urlSlug}
+				size={'medium'}
+				variant='tertiary'
+				primaryText={
+					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS
+				}
+			/>
+		</div>
 	);
 };
 

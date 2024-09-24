@@ -139,6 +139,8 @@ const BroadwayBottombar = ({
 							state='default'
 							btnType='primary'
 							variant='primary'
+							data-qa-marker='broadway-get-seats-button'
+							data-qa-id='broadway-get-seats-button'
 						/>
 					</div>
 				</SelectionContainer>

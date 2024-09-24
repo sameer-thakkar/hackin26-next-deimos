@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 /* Containers, Components */
@@ -21,7 +23,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SectionContainer = styled.div`
@@ -55,20 +56,15 @@ const CollectionsWrapper = styled.div`
 	}
 `;
 
-const ShowMoreButton = styled.button`
-	display: block;
-	margin: 3rem auto 0;
-	padding: 0.6875rem 2.5rem 0.8125rem;
-	border: 1px solid ${colors.GREY_DS.G2};
-	border-radius: 0.5rem;
-	background: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+const buttonContainerStyles = css({
+	marginTop: 'space.24',
 
-	@media (max-width: 768px) {
-		margin: 2rem 0 0;
-		width: 100%;
-	}
-`;
+	'@media (min-width: 768px)': {
+		margin: 'token(spacing.space.32) auto 0',
+		width: 'fit-content',
+		minWidth: '11.25rem',
+	},
+});
 
 interface PropTypes {
 	cityName: string;
@@ -150,9 +146,18 @@ const MustDoThingsSection = ({
 				</CollectionsWrapper>
 				{filteredCollections.length >= MUST_DO_THINGS_CARDS_COUNT.MAX &&
 					shownCardsCount === MUST_DO_THINGS_CARDS_COUNT.MIN && (
-						<ShowMoreButton onClick={showMaxCards}>
-							{strings.SHOW_MORE}
-						</ShowMoreButton>
+						<div className={buttonContainerStyles}>
+							<Button
+								as={'button'}
+								state={'default'}
+								btnType={'black'}
+								variant={'secondary'}
+								primaryText={strings.SHOW_MORE}
+								onClick={showMaxCards}
+								data-qa-marker={'show-more-must-do-things'}
+								data-qa-id={'show-more-must-do-things'}
+							/>
+						</div>
 					)}
 			</SectionContainer>
 		</Conditional>

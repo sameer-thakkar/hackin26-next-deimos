@@ -1,9 +1,9 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
-import ButtonSpinner from 'Components/common/buttonSpinner';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import SearchCardGrid from 'Components/common/searchCardGrid';
@@ -18,9 +18,6 @@ import {
 
 import { SEARCH_RESULT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchPageWrapper = styled.div`
 	.search-count-display {
@@ -58,26 +55,17 @@ const SearchPageWrapper = styled.div`
 	}
 `;
 
-const ShowMoreButton = styled.button`
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border: 1px solid ${colors.GREY_DS.G2};
-	border-radius: 8px;
-	height: 3rem;
-	padding: 0.6875rem 2.5rem 0.8125rem;
-	margin: 0.625rem auto 0;
-	width: 90%;
-	max-width: 100%;
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
-	@media(min-width: 768px) {
-		padding: 0;
-		width: initial;
-		min-width: 9.375rem;
-		margin: 2.5rem auto 0;
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
-	}
-`;
+const showMoreContainerStyles = css({
+	margin: 'auto',
+	marginTop: 'space.40',
+	minWidth: '12rem',
+	width: 'fit-content',
+
+	'@media (max-width: 768px)': {
+		minWidth: 'calc(100% - 2.5rem)',
+	},
+});
+
 type ShowMoreProps = {
 	query: string;
 	cityCode?: string;
@@ -202,13 +190,18 @@ const ProductCollectionSection = ({
 				/>
 
 				<Conditional if={showMore}>
-					<ShowMoreButton onClick={onShowMoreClick}>
-						{isFetching ? (
-							<ButtonSpinner size={1.875} />
-						) : (
-							strings.SHOW_MORE
-						)}
-					</ShowMoreButton>
+					<div className={showMoreContainerStyles}>
+						<Button
+							as='button'
+							btnType='black'
+							variant='secondary'
+							state={isFetching ? 'loading' : 'default'}
+							primaryText={strings.SHOW_MORE}
+							onClick={onShowMoreClick}
+							data-qa-marker='product-collection-show-more'
+							data-qa-id='product-collection-show-more'
+						/>
+					</div>
 				</Conditional>
 			</Conditional>
 		</SearchPageWrapper>

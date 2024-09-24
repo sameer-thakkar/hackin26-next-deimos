@@ -4,13 +4,12 @@ import noop from 'lodash/noop';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
-import TourSchedule from 'Components/desktop/tourSchedule';
 
 import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 
@@ -69,6 +68,8 @@ export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 `;
 
 const ButtonWrapper = styled.div`
+	width: auto;
+
 	.tick-svg {
 		width: 1rem;
 		height: 1rem;
@@ -415,28 +416,28 @@ const VariantCard = ({
 					</PriceWrapper>
 					<ButtonWrapper>
 						<Button
-							data-qa-marker={`select-cta-${
-								isAvailable ? 'available' : 'soldout'
-							}-${index + 1}`}
+							as='button'
 							size='small'
-							color='purps'
 							icon={
 								isAvailable && isSelected ? (
 									<TickSvg className='tick-svg' />
 								) : null
 							}
-							iconPosition='front'
+							iconPosition='leading'
 							variant={
 								isAvailable && isSelected
 									? 'tertiary'
 									: 'secondary'
 							}
-							disabled={!isAvailable}
-							text={capitalizeFirstLetter(CTA_TEXT)}
+							state={!isAvailable ? 'disabled' : 'default'}
+							primaryText={capitalizeFirstLetter(CTA_TEXT)}
 							onClick={isAvailable ? onTourSelect : noop}
 							aria-label='Select'
 							aria-disabled={!isAvailable}
 							aria-pressed={isAvailable && isSelected}
+							data-qa-marker={`select-cta-${
+								isAvailable ? 'available' : 'soldout'
+							}-${index + 1}`}
 						/>
 					</ButtonWrapper>
 				</PriceCTAWrapper>

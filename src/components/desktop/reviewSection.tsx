@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import cookies from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
 import ReviewElement from 'Components/common/reviewElement';
@@ -75,25 +75,6 @@ const RatingsGraph = styled.div`
 
 const ReviewElementsWrapper = styled.div`
 	width: 98%;
-`;
-
-const ShowMoreButton = styled.button`
-	display: flex;
-	align-items: center;
-	margin-top: 2.5rem;
-	padding: 0.6875rem 2.5rem 0.8125rem;
-	text-align: center;
-	cursor: pointer;
-	color: ${colors.GREY_DS.G2};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	border: 1px solid ${colors.GREY_DS.G2};
-	border-radius: 0.5rem;
-
-	svg {
-		margin-left: 0.3125rem;
-		margin-bottom: -0.0625rem;
-		width: 0.75rem;
-	}
 `;
 
 const SortContainer = styled.div`
@@ -189,6 +170,14 @@ const SortInputContainer = styled.div`
 		transform: translate(-50%, -50%);
 	}
 `;
+
+const buttonWrapper = pixieCss({
+	marginTop: 'space.40',
+	width: 'fit-content',
+	'& a': {
+		color: 'semantic.text.grey.1 !important',
+	},
+});
 
 type Props = {
 	product?: any;
@@ -529,31 +518,36 @@ const ReviewSection = ({
 					<Conditional if={showCount >= DEFAULT_TOP_REVIEWS_COUNT}>
 						{collapsed ? (
 							<Conditional if={showCount < totalReviews}>
-								<Link
-									// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'Ur... Remove this comment to see the full error message
-									as={reviewsPageUrl}
-									href={`${
-										params.lang ? `/[lang]` : ''
-									}/reviews/[id][...slug]`}
-									target='_blank'
-									rel='nofollow noreferrer noopener'
-									aria-label={strings.RP_SHOW_ALL_REVIEWS}
-								>
-									{/* prevent accordion collapse on click */}
-									<ShowMoreButton
+								<div className={buttonWrapper}>
+									<Button
+										as='anchor'
+										variant='secondary'
+										btnType='black'
+										href={reviewsPageUrl as string}
+										target='_blank'
+										rel='nofollow noreferrer noopener'
+										primaryText={
+											strings.RP_SHOW_ALL_REVIEWS
+										}
 										onClick={handleShowAllClick}
-									>
-										<LSpan>
-											{strings.RP_SHOW_ALL_REVIEWS}
-										</LSpan>
-									</ShowMoreButton>
-								</Link>
+										data-qa-marker='show-all-reviews-button'
+										data-qa-id='show-all-reviews-button'
+									/>
+								</div>
 							</Conditional>
 						) : (
 							<Conditional if={showCount < totalReviews}>
-								<ShowMoreButton onClick={onShowMoreClick}>
-									<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
-								</ShowMoreButton>
+								<div className={buttonWrapper}>
+									<Button
+										as='button'
+										variant='secondary'
+										btnType='black'
+										primaryText={strings.PPPR_SHOW_MORE_CTA}
+										onClick={onShowMoreClick}
+										data-qa-marker='show-more-reviews-button'
+										data-qa-id='show-more-reviews-button'
+									/>
+								</div>
 							</Conditional>
 						)}
 					</Conditional>

@@ -8,8 +8,8 @@ import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
@@ -416,10 +416,14 @@ const PinnedCardComponent = (props: Props) => {
 					</PriceContainer>
 					<PinnedCardCTAWrapper ref={ctaRef}>
 						<Button
+							as={'button'}
 							size='medium'
 							variant='primary'
-							color='purps'
-							text={strings.CBB_CHECK_AVAIL}
+							color='primary'
+							state={'default'}
+							primaryText={strings.CBB_CHECK_AVAIL}
+							data-qa-marker='pinned-card-cta'
+							data-qa-id='pinned-card-cta'
 						/>
 					</PinnedCardCTAWrapper>
 				</div>

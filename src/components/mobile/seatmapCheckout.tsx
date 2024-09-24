@@ -1,7 +1,7 @@
 import { createRef, Ref } from 'react';
 import { withRouter } from 'next/router';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
@@ -343,7 +343,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 		callToAction,
 		onClickCallback,
 		bookingStatus,
-		height,
 	}: {
 		isApplePaySelected: boolean;
 		isGooglePaySelected: boolean;
@@ -351,7 +350,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 		callToAction: string;
 		onClickCallback: () => void;
 		bookingStatus: string;
-		height?: string;
 	}) => {
 		const language = this.props.lang;
 
@@ -383,13 +381,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 				/>
 				<GooglePayButton onClick={onClickCallback} lang={language} />
 				<Button
-					size='large'
-					color='purps'
-					variant='primary'
-					height={height ?? '3.125rem'}
-					text={callToAction}
+					as={'button'}
+					primaryText={callToAction}
 					onClick={onClickCallback}
-					disabled={bookingStatus === BOOKING_STATUS.PENDING}
+					state={
+						bookingStatus === BOOKING_STATUS.PENDING
+							? 'disabled'
+							: 'default'
+					}
+					data-qa-marker={'seatmap-checkout-cta-button'}
+					data-qa-id={'seatmap-checkout-cta-button'}
 				/>
 			</RenderOneOf>
 		);
@@ -455,7 +456,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 								callToAction,
 								onClickCallback,
 								bookingStatus,
-								height: '2.75rem',
 							})
 						}
 						isKeyBoardOpen={isKeyBoardOpen}

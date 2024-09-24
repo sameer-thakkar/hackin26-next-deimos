@@ -83,7 +83,7 @@ const BookNowCard = styled.div`
 		overflow: hidden;
 		height: 3rem;
 		border: 1px solid ${colors.GREY.E2};
-		border-radius: 0.5rem;
+		border-radius: 0.75rem;
 		margin-top: 1.375rem;
 		display: flex;
 		width: 100%;

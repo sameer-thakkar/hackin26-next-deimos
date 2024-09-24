@@ -126,29 +126,6 @@ const GlobalStyle = createGlobalStyle`
 `;
 
 const CategoryPageWrapper = styled.div`
-	.filters-section-container {
-		height: 2.25rem;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background: ${colors.WHITE};
-		box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.2);
-		border-radius: 0.375rem;
-		z-index: 1;
-		padding: 0 0.75rem;
-
-		.filters-text {
-			color: ${colors.GREY['44']};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-		}
-
-		.sort-icon {
-			margin: 0.1875rem 0 0 0.375rem;
-			width: 0.75rem;
-			height: 0.75rem;
-		}
-	}
-
 	.modal-categories-selection {
 		position: absolute;
 		bottom: 0;
@@ -780,15 +757,7 @@ const GlobalCategoryPageElements = ({
 				</Conditional>
 
 				<Conditional if={totalItems > 1}>
-					<FloatingButton
-						clickCallback={onFilterFabClick}
-						className={'filters-section-container'}
-					>
-						<LSpan className={'filters-text'}>
-							{strings.CPF_SORT_BY}
-						</LSpan>
-						<SortIconSvg className='sort-icon' />
-					</FloatingButton>
+					<FloatingButton clickCallback={onFilterFabClick} />
 				</Conditional>
 				<Conditional if={isFilterModalOpen}>
 					<PopUpSlide

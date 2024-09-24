@@ -867,6 +867,8 @@ const CollectionsPage = ({
 												ECollectionCardFilter.ALL,
 											)
 										}
+										data-qa-marker='inventory-unavailable-cta'
+										data-qa-id='inventory-unavailable-cta'
 									/>
 								</Conditional>
 							</RevampedEmptySection>

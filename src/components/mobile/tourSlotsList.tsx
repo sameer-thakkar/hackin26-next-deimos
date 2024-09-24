@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
 import {
@@ -127,15 +128,6 @@ const StyledNextBtnBottomBar = styled.div<{ $isVisible: boolean }>`
 	transition: bottom 0.3s cubic-bezier(0.7, 0, 0.3, 1);
 
 	${({ $isVisible }) => $isVisible && 'bottom: 0; opacity: 1; z-index: 99'}
-`;
-
-const StyledNextBtn = styled.button`
-	width: 100%;
-	border-radius: 8px;
-	padding: 0.625rem 1rem;
-	background-color: ${COLORS.BRAND_COLORS.PURPS};
-	color: ${COLORS.BRAND_COLORS.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 `;
 
 class TourSlotsList extends TourSlotsListBase {
@@ -353,12 +345,14 @@ class TourSlotsList extends TourSlotsListBase {
 				<StyledNextBtnBottomBar
 					$isVisible={!!this.props.highlightedTourId}
 				>
-					<StyledNextBtn
-						onClick={this.onNextBtnClick}
+					<Button
+						as={'button'}
 						aria-label={strings.NEXT}
-					>
-						{strings.NEXT}
-					</StyledNextBtn>
+						primaryText={strings.NEXT}
+						onClick={this.onNextBtnClick}
+						data-qa-marker='tour-slots-list-next-button'
+						data-qa-id='tour-slots-list-next-button'
+					/>
 				</StyledNextBtnBottomBar>
 			</TourSlotsListWrapper>
 		);

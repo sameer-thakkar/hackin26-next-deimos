@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -101,17 +101,17 @@ const SeatmapSeatDetailsBottomBar = ({
 			</BottomBarDetails>
 			<NextButtonWrapper>
 				<Button
-					size='medium'
-					variant='primary'
-					color='purps'
-					isLoading={isLoading}
-					text={capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
-					height='2.75rem'
-					width='9.5rem'
+					as={'button'}
+					state={isLoading ? 'loading' : 'default'}
+					primaryText={capitalizeFirstLetter(
+						strings.CMN_NEXT.toLowerCase(),
+					)}
 					onClick={() => {
 						setLoading(true);
 						onNextClick?.();
 					}}
+					data-qa-marker='seatmap-bottombar-next-button'
+					data-qa-id='seatmap-bottombar-next-button'
 				/>
 			</NextButtonWrapper>
 		</SelectionPageBottomBar>

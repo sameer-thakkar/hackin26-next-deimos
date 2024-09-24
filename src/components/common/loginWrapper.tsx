@@ -11,8 +11,6 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-
 const LoginButtonContainer = styled.div`
 	width: 100%;
 	display: flex;
@@ -22,33 +20,11 @@ const LoginButtonContainer = styled.div`
 		padding: 1.25rem 0 0 0.625rem;
 	}
 
-	.login-button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.9375rem 0.625rem;
-		cursor: pointer;
-		border-radius: 2px;
+	button {
 		margin-bottom: 1rem;
 
 		&:last-child {
 			margin-bottom: 0;
-		}
-
-		svg {
-			width: 1.25rem;
-			height: 1.25rem;
-			margin-right: 0;
-		}
-
-		span {
-			margin-left: 0.125rem;
-			font-weight: 300;
-		}
-
-		&.email-login-button {
-			background: ${colors.WHITE};
-			border: 1.5px solid ${colors.GREY.EB};
 		}
 	}
 `;

@@ -365,6 +365,8 @@ const BottomBar = ({
 					text={strings.NEXT}
 					disabled={false}
 					isLoading={isLiveInventoryCheckInProgress}
+					data-qa-marker='bottombar-next-button'
+					data-qa-id='bottombar-next-button'
 				/>
 			</ButtonWrapper>
 		</StyledBottomBar>

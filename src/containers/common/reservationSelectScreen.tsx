@@ -1275,6 +1275,8 @@ const BroadwaySelectPage = ({
 									state='default'
 									btnType='primary'
 									variant='primary'
+									data-qa-marker={'cta-proceed-to-payment'}
+									data-qa-id={'cta-proceed-to-payment'}
 								/>
 							</ModalCTAButtonWrapper>
 							<ModalCTAButtonWrapper>
@@ -1304,6 +1306,8 @@ const BroadwaySelectPage = ({
 											return 'release';
 										});
 									}}
+									data-qa-marker={'cta-cancel'}
+									data-qa-id={'cta-cancel'}
 								/>
 							</ModalCTAButtonWrapper>
 						</ModalCTASectionWrapper>
@@ -1374,6 +1378,8 @@ const BroadwaySelectPage = ({
 										return false;
 									});
 								}}
+								data-qa-marker={'broadway-timeout-cta'}
+								data-qa-id={'broadway-timeout-cta'}
 							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
@@ -1423,6 +1429,8 @@ const BroadwaySelectPage = ({
 										return 'confirmation';
 									});
 								}}
+								data-qa-marker={'release-seats-deny-cta'}
+								data-qa-id={'release-seats-deny-cta'}
 							/>
 						</ModalCTAWrapper>
 						<ModalCTAWrapper>
@@ -1454,6 +1462,8 @@ const BroadwaySelectPage = ({
 									});
 									resetUserSelection();
 								}}
+								data-qa-marker={'release-seats-confirm-cta'}
+								data-qa-id={'release-seats-confirm-cta'}
 							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
@@ -1532,6 +1542,8 @@ const BroadwaySelectPage = ({
 										return false;
 									});
 								}}
+								data-qa-marker={'soldout-cta'}
+								data-qa-id={'soldout-cta'}
 							/>
 						</ModalCTAWrapper>
 					</ModalCTASectionWrapper>
@@ -1689,6 +1701,8 @@ const BroadwaySelectPage = ({
 								}
 								btnType='primary'
 								variant='primary'
+								data-qa-marker={'cta-get-seats'}
+								data-qa-id={'cta-get-seats'}
 							/>
 						</ButtonWrapper>
 					</Conditional>
@@ -1747,6 +1761,8 @@ const BroadwaySelectPage = ({
 										}
 										btnType='primary'
 										variant='primary'
+										data-qa-marker={'cta-get-seats'}
+										data-qa-id={'cta-get-seats'}
 									/>
 								}
 								editClickHandler={itineraryEditHandlers}

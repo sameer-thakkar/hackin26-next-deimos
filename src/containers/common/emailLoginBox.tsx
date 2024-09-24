@@ -5,11 +5,11 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import InputFieldValidated from 'Components/common/inputFieldValidated';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
@@ -40,7 +40,7 @@ const EmailLoginBoxWrapper = styled.div`
 			padding: 1rem 0.875rem;
 			height: 3rem;
 			border: 1px solid ${colors.GREY_DS.G6};
-			border-radius: 0.25rem;
+			border-radius: 0.75rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 			&::placeholder {
@@ -59,28 +59,8 @@ const EmailLoginBoxWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 
-	.send-email-button {
-		width: 100%;
-		text-align: center;
-		background: ${colors.PURPS};
+	button {
 		margin-top: 1rem;
-		padding: 0.6875rem 0 0.8125rem;
-		border-radius: 0.5rem;
-
-		span {
-			color: ${colors.WHITE};
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-		}
-
-		&.disabled {
-			cursor: default;
-			background: ${colors.GREY.F0};
-			pointer-events: none;
-
-			span {
-				color: ${colors.GREY_DS.G5};
-			}
-		}
 	}
 `;
 
@@ -174,15 +154,15 @@ class EmailLoginBoxSection extends React.Component<
 					clarityMask
 					handleKeyDown={this.onClickingSend}
 				/>
-				<button
-					className={`send-email-button ${
-						isSending ? 'disabled' : ''
-					}`}
-					onClick={this.onClickingSend}
+				<Button
+					as={'button'}
+					state={isSending ? 'disabled' : 'default'}
 					aria-label={strings.EMAIL_LOGIN.SEND_LINK}
-				>
-					<LSpan>{strings.EMAIL_LOGIN.SEND_LINK}</LSpan>
-				</button>
+					primaryText={strings.EMAIL_LOGIN.SEND_LINK}
+					onClick={this.onClickingSend}
+					data-qa-marker='email-login-send-button'
+					data-qa-id='email-login-send-button'
+				/>
 			</EmailLoginBoxWrapper>
 		);
 	}

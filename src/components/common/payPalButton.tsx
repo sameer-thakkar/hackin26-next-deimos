@@ -230,7 +230,7 @@ const PayPalButton = ({
 			?.Buttons({
 				style: {
 					label: 'pay',
-					borderRadius: 8,
+					borderRadius: 12,
 					disableMaxWidth: true,
 					height: 48,
 				},

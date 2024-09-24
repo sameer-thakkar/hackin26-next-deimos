@@ -413,7 +413,7 @@ const HeaderElementSection = styled.div`
 			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
 			$whiteText,
 		}) => ($whiteText ? colors.WHITE : colors.GREY['44'])};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		margin-left: 0.25rem;
 		background-color: ${colors.TRANSPARENT};
 	}
@@ -428,7 +428,7 @@ const HeaderElementSection = styled.div`
 			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
 			$whiteText,
 		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
-		border-radius: 0.25rem;
+		border-radius: 0.75rem;
 	}
 
 	&.selected {
@@ -1180,7 +1180,7 @@ class HeaderElements extends React.Component<
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
 										// @ts-expect-error TS(2769): No overload matches this call.
-										tertiaryButton={
+										secondaryButton={
 											isTransparentHeader ||
 											isDarkPurpleBg
 										}

@@ -2,13 +2,12 @@ import React, { useCallback, useEffect } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Calendar from 'Containers/common/calendar';
 import DynamicTimeList from 'Containers/mobile/dynamicTimeList';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
@@ -23,9 +22,6 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const SelectContainer = styled.div`
 	.calendar-main-wrapper {
@@ -49,25 +45,6 @@ const ButtonWrapper = styled.div`
 	bottom: 0;
 	left: 0;
 	width: 100%;
-`;
-
-const Button = styled.button`
-	background-color: ${colors.PURPS};
-	display: block;
-	width: 100%;
-	padding: 0.75rem 3.125rem;
-	border-radius: 0.5rem;
-	cursor: pointer;
-	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
-	&:disabled {
-		box-shadow: none;
-		background-color: ${colors.GREY_DS.G5};
-	}
-
-	.button-text {
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	}
 `;
 
 const ProductMainSelect = (props: any) => {
@@ -192,13 +169,13 @@ const ProductMainSelect = (props: any) => {
 						/>
 						<ButtonWrapper>
 							<Button
+								as={'button'}
+								state={!selectedTime ? 'disabled' : 'default'}
+								primaryText={strings.NEXT}
 								onClick={goToNextStage}
-								disabled={!selectedTime}
-							>
-								<LSpan className='block button-text'>
-									{strings.NEXT}
-								</LSpan>
-							</Button>
+								data-qa-marker='product-main-select-next-button'
+								data-qa-id='product-main-select-next-button'
+							/>
 						</ButtonWrapper>
 					</TimeSelectorContainer>
 				</SlideUpPopup>

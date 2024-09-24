@@ -4,8 +4,8 @@ import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -352,13 +352,18 @@ const BottomBarElements = ({
 			</div>
 			<ButtonWrapper>
 				<Button
-					size='medium'
-					color='purps'
-					variant='primary'
+					as={'button'}
 					onClick={onClick}
-					text={strings.NEXT}
-					disabled={deactivateNextButton}
-					isLoading={isLiveInventoryCheckInProgress}
+					primaryText={strings.NEXT}
+					state={
+						isLiveInventoryCheckInProgress
+							? 'loading'
+							: deactivateNextButton
+							? 'disabled'
+							: 'default'
+					}
+					data-qa-marker={'bottom-bar-next-button'}
+					data-qa-id={'bottom-bar-next-button'}
 				/>
 			</ButtonWrapper>
 		</StyledBottomBar>

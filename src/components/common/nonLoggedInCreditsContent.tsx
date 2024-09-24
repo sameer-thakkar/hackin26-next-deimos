@@ -131,7 +131,7 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 
 			.email-login-input-field {
 				#email-login-input-field {
-					border-radius: 0.5rem;
+					border-radius: 0.75rem;
 				}
 			}
 

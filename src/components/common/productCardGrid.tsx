@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 
+import { css } from '@headout/pixie/css';
+
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 import LoadingButton from 'Components/common/loadingButton';
@@ -68,6 +70,18 @@ let INITIAL_LIMIT_PAGINATION = NEXT_NEW_PRODUCTS_PAGINATION;
 let LAST_PRODUCT_CARD_ID: number;
 let USE_EXPAND_AUTO_SCROLL_FLAG = false;
 
+const buttonWrapperStyles = css({
+	width: 'fit-content',
+	margin: '2.5rem auto',
+	minWidth: '14.25rem',
+
+	'@media (max-width: 767px)': {
+		width: '100%',
+		minWidth: '100%',
+		margin: 'initial',
+	},
+});
+
 const ProductCardGrid = (props: ProductCardGridProps) => {
 	const {
 		cityCode,
@@ -82,9 +96,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		showMoreClickCallback,
 		isMobile,
 		setPageSortingParams,
-		isCollectionGrid,
 		totalItems,
-		isFilterPage,
 		eagerLoadFirstImage = false,
 		parentIdentifier = 'product-card-grid',
 		personaAffinityId,
@@ -334,43 +346,38 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 		'product-grid-wrapper': true,
 		'mobile-grid-wrapper': isMobile,
 	});
-	const loadingButtonClass = classNames({
-		'margin-adjust': isFilterPage,
-		'loading-state': isLoading && !isMobile,
-		'loader-button-container': true,
-		'is-mobile-loading-button': isMobile,
-		'collection-grid-show-more': isMobile && isCollectionGrid,
-	});
 	return (
 		<div className={productListWrapperClass}>
 			<div className={productGridWrapperClass}>{getProductCards()}</div>
-			{!showMoreItem && (
-				<div className='display-flex'>
-					{(!!nextOffset && nextOffset > 0) ||
-					isLoading ||
-					hasCollapsed ? (
-						<LoadingButton
-							text={strings.SHOW_MORE}
-							isLoading={isLoading}
-							nextPageUrl={nextPageUrlForBot}
-							onClick={onShowMoreClick}
-							classNames={loadingButtonClass}
-							// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
-							isMobile={isMobile}
-						/>
-					) : (
-						<Conditional if={hasUsedShowMore && showCollapseAllBtn}>
+			<div className={buttonWrapperStyles}>
+				{!showMoreItem && (
+					<>
+						{(!!nextOffset && nextOffset > 0) ||
+						isLoading ||
+						hasCollapsed ? (
 							<LoadingButton
-								text={strings.COLLAPSE_ALL}
-								onClick={onCollapseAllClick}
-								classNames={loadingButtonClass}
+								text={strings.SHOW_MORE}
+								isLoading={isLoading}
+								nextPageUrl={nextPageUrlForBot}
+								onClick={onShowMoreClick}
 								// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
 								isMobile={isMobile}
 							/>
-						</Conditional>
-					)}
-				</div>
-			)}
+						) : (
+							<Conditional
+								if={hasUsedShowMore && showCollapseAllBtn}
+							>
+								<LoadingButton
+									text={strings.COLLAPSE_ALL}
+									onClick={onCollapseAllClick}
+									// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
+									isMobile={isMobile}
+								/>
+							</Conditional>
+						)}
+					</>
+				)}
+			</div>
 		</div>
 	);
 };

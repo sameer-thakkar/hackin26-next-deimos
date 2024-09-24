@@ -82,7 +82,6 @@ const LoginModalWrapper = styled.div`
 					grid-area: oauth-login;
 					margin-top: 1.5rem;
 					display: grid;
-					grid-row-gap: 1rem;
 				}
 
 				.fb-login-button,

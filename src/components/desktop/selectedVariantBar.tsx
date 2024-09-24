@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -79,6 +80,10 @@ const Price = styled.div`
 	}
 `;
 
+const buttonContainerStyles = css({
+	width: '20rem',
+});
+
 type Props = {
 	selectedVariantId?: number;
 	product: any;
@@ -116,22 +121,21 @@ const SelectedVariantBar = ({
 					</Conditional>
 					<span className='price-text'>{price}</span>
 				</Price>
-				<Button
-					width='20rem'
-					size='large'
-					color='purps'
-					variant='primary'
-					isLoading={isButtonLoading}
-					data-qa-marker='tour-CTA-button'
-					onClick={() => {
-						setIsButtonLoading(true);
-						setTimeout(() => {
-							setIsButtonLoading(false);
-						}, BUTTON_LOADING_THRESHOLD_TIME);
-						onClick();
-					}}
-					text={strings.CBB_CHECK_AVAIL}
-				/>
+				<div className={buttonContainerStyles}>
+					<Button
+						as={'button'}
+						state={isButtonLoading ? 'loading' : 'default'}
+						data-qa-marker='tour-CTA-button'
+						onClick={() => {
+							setIsButtonLoading(true);
+							setTimeout(() => {
+								setIsButtonLoading(false);
+							}, BUTTON_LOADING_THRESHOLD_TIME);
+							onClick();
+						}}
+						primaryText={strings.CBB_CHECK_AVAIL}
+					/>
+				</div>
 			</BarContent>
 		</BarWrapper>
 	);

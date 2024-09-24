@@ -1,12 +1,13 @@
 import colors from 'Static/typography/colors';
 
-export const PointerUp = () => (
+export const PointerUp = (props: React.ComponentProps<'svg'>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='10'
 		height='10'
 		viewBox='0 0 10 10'
 		fill='none'
+		{...props}
 	>
 		<path
 			d='M5 8.75L5 1.25'
@@ -23,13 +24,14 @@ export const PointerUp = () => (
 	</svg>
 );
 
-export const PointerDown = () => (
+export const PointerDown = (props: React.ComponentProps<'svg'>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='9'
 		height='10'
 		viewBox='0 0 9 10'
 		fill='none'
+		{...props}
 	>
 		<path
 			d='M4.5 1.25V8.75'

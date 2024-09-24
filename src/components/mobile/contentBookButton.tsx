@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
 import noop from 'lodash/noop';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -179,16 +179,20 @@ const ContentBookButtonElements = ({
 		};
 	}, [setLoaderView]);
 
+	const buttonState = isLoading
+		? 'loading'
+		: !isProductAvailable()
+		? 'disabled'
+		: 'default';
 	return (
 		<div className='btn-wrapper'>
 			<Button
-				size='medium'
-				text={getCtaText()}
-				isLoading={isLoading}
-				disabled={!isProductAvailable()}
-				color='purps'
-				variant='primary'
+				as={'button'}
+				primaryText={getCtaText()}
+				state={buttonState}
 				onClick={isProductAvailable() ? handleCTAClick : noop}
+				data-qa-marker='content-book-button'
+				data-qa-id='content-book-button'
 			/>
 		</div>
 	);

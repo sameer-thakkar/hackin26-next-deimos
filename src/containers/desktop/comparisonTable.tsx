@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { Button } from '@headout/eevee';
 
 import {
 	AvailabilityContainer,
@@ -73,12 +73,12 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 	}book/${id}/${substageRoute}`;
 	return (
 		<Button
+			as={'button'}
 			size='medium'
-			color='purps'
+			btnType='primary'
 			variant='primary'
-			isLoading={isButtonLoading}
-			height='2.75rem'
-			text={strings.CBB_BOOK_NOW}
+			state={isButtonLoading ? 'loading' : 'default'}
+			primaryText={strings.CBB_BOOK_NOW}
 			onClick={() => {
 				setIsButtonLoading(true);
 				setTimeout(
@@ -91,6 +91,8 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 					intent: 'Book',
 				});
 			}}
+			data-qa-marker='comparison-table-book-now-button'
+			data-qa-id='comparison-table-book-now-button'
 		/>
 	);
 };
