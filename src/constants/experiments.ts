@@ -89,7 +89,7 @@ export const EXPERIMENTS = {
 	[CROSS_SELL_EXPERIMENT]: new Experiment(
 		CROSS_SELL_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[50, 50],
+		[0, 100],
 	),
 	[DE_IT_CTA_COPY]: new Experiment(
 		DE_IT_CTA_COPY,
