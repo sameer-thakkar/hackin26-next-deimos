@@ -59,13 +59,6 @@ const fetchWrapper = (
 		Object.assign({}, FETCH_PARAMS, options),
 	)
 		.then(async response => {
-			sendCoralogixLog({
-				title: `Error fetching data`,
-				severity: LOG_LEVELS.ERROR as any,
-				methodName: 'fetchWrapper',
-				category: LOG_CATEGORIES.API_ERROR,
-				traceToken: traceToken,
-			});
 			return resolveResponse(response);
 		})
 		.catch(async errJSON => {
