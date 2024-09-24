@@ -151,7 +151,7 @@ export const sendException = (uncaughtException: any) => {
 		return;
 	}
 
-	const { hint, exception, title, category, methodName } =
+	const { hint, exception, title, category, methodName, metaData } =
 		uncaughtException ?? {};
 
 	const getErrorMessage = () => {
@@ -170,15 +170,15 @@ export const sendException = (uncaughtException: any) => {
 		Domain: '',
 		Path: '',
 		'Error Message': getErrorMessage(),
-		'File Name': uncaughtException?.filename ?? null,
-		'Error Stack': uncaughtException?.error?.stack ?? null,
+		'File Name': metaData?.filename ?? null,
+		'Error Stack': metaData?.error?.stack ?? null,
 	});
 
 	// send exception log to coralogix
 	sendCoralogixLog({
 		title: getErrorMessage(),
 		severity: LOG_LEVELS.ERROR as any,
-		metaData: hint ?? uncaughtException,
+		metaData: metaData ?? hint ?? uncaughtException,
 		category: category ?? null,
 		methodName: methodName ?? null,
 	});
