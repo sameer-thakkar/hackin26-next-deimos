@@ -986,7 +986,7 @@ const CollectionsPage = ({
 						}
 					/>
 				</LazyComponent>
-				<Conditional if={slices}>
+				<Conditional if={slices && !poiInfo}>
 					<LongFormContent
 						slices={slices}
 						lfcSuffixOverride={lfcSuffixOverride}

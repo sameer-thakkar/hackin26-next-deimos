@@ -1099,7 +1099,7 @@ const CollectionsPage = ({
 					city={cityCode !== currentCityCode ? currentCityCode : null}
 				/>
 			</LazyComponent>
-			<Conditional if={slices}>
+			<Conditional if={slices && !poiInfo}>
 				<LongFormContent
 					slices={slices}
 					lfcSuffixOverride={lfcSuffixOverride}
