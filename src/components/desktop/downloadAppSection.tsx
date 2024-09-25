@@ -83,8 +83,10 @@ const AppDetailsSection = styled.div`
 `;
 
 const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
-	const languageCode = useSelector(state => getCurrentLanguageCode(state));
-
+	const languageCode = useSelector(state =>
+		getCurrentLanguageCode(state),
+	)?.toLowerCase();
+	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
 	return (
 		// @ts-expect-error TS(2769): No overload matches this call.
 		<DownloadAppContainer isMid={isMid}>
@@ -98,7 +100,7 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://apps.apple.com/us/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
+						href={`https://apps.apple.com${langSlug}/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
 						onMouseDown={e => {
 							e.stopPropagation();
 						}}
@@ -113,7 +115,7 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode.toLowerCase()}`}
+						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode}`}
 						className='play-store'
 						onMouseDown={e => {
 							e.stopPropagation();
@@ -133,9 +135,7 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					<Image
 						alt='iphone'
 						className='image'
-						src={
-							IPHONE_MOCKUP_IMAGE_URLS[languageCode.toLowerCase()]
-						}
+						src={IPHONE_MOCKUP_IMAGE_URLS[languageCode]}
 						height={400}
 						width={640}
 					/>

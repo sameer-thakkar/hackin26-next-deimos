@@ -67,7 +67,10 @@ const DownloadSectionContainer = styled.div`
 `;
 
 export const DownloadSection = () => {
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const languageCode = useSelector(state =>
+		getCurrentLanguageCode(state),
+	)?.toLowerCase();
+	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
 	return (
 		<DownloadSectionContainer className='download-section-container'>
 			<div>
@@ -81,7 +84,7 @@ export const DownloadSection = () => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href='https://apps.apple.com/us/app/headout-travel-experiences/id899327000?ls=1&mt=8'
+						href={`https://apps.apple.com${langSlug}/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
 					>
 						<Image
 							alt='Download iPhone app'
@@ -93,7 +96,7 @@ export const DownloadSection = () => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href='https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en'
+						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode}`}
 						className='playstore-link'
 					>
 						<Image
@@ -108,7 +111,7 @@ export const DownloadSection = () => {
 					<Image
 						alt='iphone'
 						className='image'
-						src={IPHONE_MOCKUP_IMAGE_URLS[lang.toLowerCase()]}
+						src={IPHONE_MOCKUP_IMAGE_URLS[languageCode]}
 						density={1.5}
 						height={244}
 						width={286}
