@@ -43,7 +43,6 @@ import { fetchSeatingSVG } from './seatingSVG';
 export const fetchPricingForRange =
 	({
 		productId,
-		useSeatmapPrices = true,
 		lang = 'en',
 		req,
 		variantId,
@@ -56,7 +55,6 @@ export const fetchPricingForRange =
 		shouldFetchLiveInventory = false,
 	}: {
 		productId: string | number;
-		useSeatmapPrices?: boolean;
 		lang?: string;
 		req?: any;
 		variantId?: string | number;
@@ -132,7 +130,7 @@ export const fetchPricingForRange =
 						state: getState(),
 				  });
 
-		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
+		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
 			: {};

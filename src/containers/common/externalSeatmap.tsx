@@ -74,7 +74,6 @@ const BookingFlowCalendar: React.FC<
 			fetchPricingForRange({
 				productId: id,
 				lang: lang,
-				useSeatmapPrices: true,
 				selectedDate,
 				flushExistingInventories: true,
 				...dateRange,

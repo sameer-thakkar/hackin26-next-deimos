@@ -62,7 +62,6 @@ export const fetchProductList =
 		params,
 		nextPageUrl = null,
 		limit = NEXT_NEW_PRODUCTS_PAGINATION,
-		useSeatmapPrices = false,
 		lang = 'en',
 		req,
 	}: any) =>
@@ -80,7 +79,7 @@ export const fetchProductList =
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}${unavailableTours}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestProductList({ cityCode, params }));
@@ -161,7 +160,6 @@ export const fetchProductListByCategoryId =
 		params,
 		nextPageUrl = null,
 		limit = NEXT_NEW_PRODUCTS_PAGINATION,
-		useSeatmapPrices = false,
 		lang = 'en',
 		req,
 		subCategoryIds = [],
@@ -205,7 +203,7 @@ export const fetchProductListByCategoryId =
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${subCategoryFilterParam}`;
+			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${subCategoryFilterParam}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
@@ -336,7 +334,6 @@ export const fetchProductListByTag =
 		params,
 		nextPageUrl = null,
 		limit = 24,
-		useSeatmapPrices = false,
 		lang = 'en',
 		req,
 	}: any) =>
@@ -350,7 +347,7 @@ export const fetchProductListByTag =
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
+			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}`;
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }

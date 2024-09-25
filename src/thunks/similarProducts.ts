@@ -20,7 +20,7 @@ const commonFetchSimilarProducts =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 
 
-		({ id, count = 6, useSeatmapPrices = false, lang = 'en', req }) =>
+		({ id, count = 6, lang = 'en', req }) =>
 		(dispatch: any, getState: any) => {
 			dispatch(requestSimilarProducts({ id }));
 			const currencyCode = getCurrentCurrency(getState());
@@ -55,6 +55,5 @@ export const fetchSimilarProducts = ({ id, count, lang, req }) =>
 		id,
 		count,
 		lang,
-		useSeatmapPrices: PlatformUtils.isDesktop(),
 		req,
 	});
