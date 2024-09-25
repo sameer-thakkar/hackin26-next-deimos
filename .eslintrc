@@ -81,6 +81,7 @@
 		"no-console": "error",
 		"prettier/prettier": "off",
 		"react/no-deprecated": "warn",
+		"react/no-is-mounted": "warn",
 		"react-hooks/rules-of-hooks": "error",
 		"react-hooks/exhaustive-deps": "warn",
 		"no-useless-escape": "off",

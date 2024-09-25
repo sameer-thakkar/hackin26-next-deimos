@@ -7,11 +7,15 @@ import {
 	ADYEN,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAYMENT_FIELD_NAME,
 	ZENDESK_VALIDITY_REGEX,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { strings } from 'Constants/strings';
+
+import { sendCoralogixLog } from './coralogix/log';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';
@@ -118,6 +122,19 @@ export const checkEmail = (
 		isLengthValid;
 	const isEmailZendeskValid =
 		!checkZendeskValidity || ZENDESK_VALIDITY_REGEX.test(email);
+	if (!isEmailZendeskValid)
+		sendCoralogixLog({
+			title: 'Email zendesk validity check failed',
+			severity: LOG_LEVELS.WARNING as any,
+			methodName: 'checkEmail',
+			category: LOG_CATEGORIES.EMAIL_CHECK_FAILED,
+			metaData: {
+				email,
+				invalidCharacters: email
+					.split('')
+					.filter(char => !ZENDESK_VALIDITY_REGEX.test(char)),
+			},
+		});
 	return isEmailStructureValid && isEmailZendeskValid;
 };
 
