@@ -34,7 +34,7 @@ import {
 } from 'Utils/analytics';
 import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { getDecodedUrlSlugs, truncateNumber } from 'Utils/gen';
+import { truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -101,7 +101,7 @@ const CitySubCategoryPage = ({
 		cityCode: currentCityCode,
 		displayName: cityDisplayName,
 		id: cityId,
-		urlSlugs,
+		urlSlugs: cityUrlSlugs,
 	} = useSelector(state => getCity(state, cityCode));
 
 	const inferredPageNo = getPageNumberFromPageSortingParams(
@@ -110,8 +110,6 @@ const CitySubCategoryPage = ({
 	);
 
 	const doesUrlContainsSortingParams = hasUrlSortingParams(pageSortingParams);
-
-	const cityUrlSlugs = getDecodedUrlSlugs(urlSlugs);
 	const categoryUrl = getCategoryUrl({
 		category: categoryDetails,
 		paramLang: lang,

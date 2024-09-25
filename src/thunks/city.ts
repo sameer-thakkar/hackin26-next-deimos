@@ -8,7 +8,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCityCodes,
 	getCurrentLanguageCode,
-	getCurrentPage,
 	getTotalCitiesCount,
 	shouldFetch,
 } from 'Utils/stateUtils';
@@ -50,18 +49,7 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 
 	return fetch(url, options)
 		.then(response => response.json())
-		.then(citiesList => {
-			citiesList.forEach((city: any) => {
-				const urlSlugsObject = city.urlSlugs;
-
-				// Replacing '/' with '#' in urlSlugs to prevent crawlers from crawling the url
-				Object.keys(urlSlugsObject).forEach(lang => {
-					const urlSlug = urlSlugsObject[lang];
-					urlSlugsObject[lang] = urlSlug.replaceAll('/', '#');
-				});
-			});
-			dispatch(receiveCities(citiesList, url));
-		})
+		.then(citiesList => dispatch(receiveCities(citiesList, url)))
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			error(err);

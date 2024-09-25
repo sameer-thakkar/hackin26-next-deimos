@@ -23,7 +23,7 @@ import {
 import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
-import { fromEntries, getDecodedUrlSlugs } from './gen';
+import { fromEntries } from './gen';
 import { getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
@@ -662,9 +662,7 @@ export const constructCityURL = ({
 	const apiLang = getApiString(lang);
 
 	if (currentCityCode) {
-		return getDecodedUrlSlugs(citiesMap?.[currentCityCode]?.urlSlugs)?.[
-			apiLang
-		];
+		return citiesMap?.[currentCityCode]?.urlSlugs?.[apiLang];
 	}
 	return '/';
 };

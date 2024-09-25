@@ -15,7 +15,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
 
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
-import { getDecodedUrlSlugs } from 'Utils/gen';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getCitiesMap,
@@ -203,9 +202,7 @@ class StickyFooterElements extends React.Component<
 	getClickUrl = (pageType: any) => {
 		const { currentCityCode, paramLang, citiesMap } = this.props;
 		if (currentCityCode && pageType === 'city') {
-			const urlSlugs = getDecodedUrlSlugs(
-				citiesMap?.[currentCityCode]?.urlSlugs,
-			);
+			const urlSlugs = citiesMap?.[currentCityCode]?.urlSlugs;
 			return urlSlugs?.[paramLang] || urlSlugs?.['EN'];
 		}
 		if (pageType === 'categories') {

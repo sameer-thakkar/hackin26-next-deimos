@@ -21,7 +21,6 @@ import {
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
-import { getDecodedUrlSlugs } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import {
 	getBannerImage,
@@ -171,10 +170,7 @@ const CollectionsPage = (props: any) => {
 				imageUrl: heroImageUrl || cardImageUrl,
 				cityDisplayName,
 				countryDisplayName: country?.displayName,
-				cityPagePath:
-					getDecodedUrlSlugs(cityUrlSlugs)?.[
-						lang ? lang.toUpperCase() : 'EN'
-					],
+				cityPagePath: cityUrlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 			};
 			if (
 				recentlyViewedCollectionObj &&

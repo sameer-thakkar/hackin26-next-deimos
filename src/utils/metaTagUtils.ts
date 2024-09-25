@@ -28,8 +28,6 @@ import {
 } from 'Constants/constants';
 import { ORGANIZATION, WEBSITE } from 'Constants/schema';
 
-import { getDecodedUrlSlugs } from './gen';
-
 export const getHrefLangTags = (path: string) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
@@ -130,8 +128,8 @@ export const getListPageScriptMeta = ({
 			id: cityId,
 			displayName: cityDisplayName,
 			cityCode,
+			urlSlugs: cityUrlSlugs,
 		} = currentCity;
-		const cityUrlSlugs = getDecodedUrlSlugs(currentCity.urlSlugs);
 		switch (pageType) {
 			case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:

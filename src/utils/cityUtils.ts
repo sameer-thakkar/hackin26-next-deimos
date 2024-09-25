@@ -1,7 +1,6 @@
 import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 import { isServer } from 'Utils/envUtils';
-import { getDecodedUrlSlugs } from 'Utils/gen';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 import { getApiCDNBaseUrlV2, getApiString } from 'Utils/urlUtils';
@@ -26,7 +25,7 @@ import {
 export const getCity = (citiesMap: any, cityCode: any) => citiesMap?.[cityCode];
 
 export const getCityUrl = ({ city, paramLang }: any) => {
-	const urlSlugs = getDecodedUrlSlugs(city?.urlSlugs);
+	const urlSlugs = city?.urlSlugs;
 	const currentLang: string = paramLang
 		? paramLang?.toUpperCase()?.replace(/-/g, '_')
 		: 'EN';
@@ -99,7 +98,7 @@ export const getCityUrlHref = ({ lang, cityCode }: any) =>
 	)}&lang=${lang}`;
 
 export const getCityUrlAsPath = ({ lang, urlSlugs }: any) =>
-	`${getDecodedUrlSlugs(urlSlugs)?.[getApiString(lang) || 'EN']}`;
+	`${urlSlugs?.[getApiString(lang) || 'EN']}`;
 
 export const getGlobalPageUrlHref = ({ lang }: any) =>
 	`${lang && lang !== 'en' ? '/[lang]/' : '/'}`;

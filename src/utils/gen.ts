@@ -607,21 +607,6 @@ export const deferByMs = (ms = 0) =>
 		setTimeout(resolve, ms || 0);
 	});
 
-export const getDecodedUrlSlugs = (urlSlugs: Record<string, any> = {}) => {
-	const decodedUrlSlugs: Record<string, any> = {};
-	const isObjectEncoded = Object.values(urlSlugs || {}).some(urlSlug =>
-		urlSlug.includes('#'),
-	);
-
-	if (!urlSlugs || !isObjectEncoded) return urlSlugs;
-
-	Object.keys(urlSlugs).forEach(lang => {
-		decodedUrlSlugs[lang] = urlSlugs[lang].replaceAll('#', '/');
-	});
-
-	return decodedUrlSlugs;
-};
-
 let allAccordions: NodeListOf<Element> | null;
 export const getAccordionIndex = ({
 	target,

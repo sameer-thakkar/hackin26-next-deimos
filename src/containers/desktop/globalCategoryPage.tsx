@@ -23,11 +23,7 @@ import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
 } from 'Utils/collectionsUtils';
-import {
-	createSanitisedIdentifer,
-	getDecodedUrlSlugs,
-	isBlogSupportedLang,
-} from 'Utils/gen';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBlogsByCategoryId,
@@ -280,7 +276,7 @@ const GlobalCategoryPageElements = ({
 		const { cityCode: currentCityCode, displayName, id } = city;
 		cityCode = currentCityCode;
 		cityDisplayName = displayName;
-		cityUrlSlugs = getDecodedUrlSlugs(city.urlSlugs);
+		cityUrlSlugs = city.urlSlugs;
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
