@@ -454,6 +454,7 @@ const CitiesPageElements = ({
 						onSectionTabClick={trackCategoryTabClick}
 					/>
 				</Conditional>
+				<div id={CITY_PAGE_CONTENT_START_ID} />
 				<RecentlyViewedProductList
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -462,7 +463,6 @@ const CitiesPageElements = ({
 					lang={paramLang}
 					showUpdatedProductCard={showRevampedCityPage}
 				/>
-				<div id={CITY_PAGE_CONTENT_START_ID} />
 				<TopExperiencesSection
 					cityDisplayName={cityDisplayName}
 					toursHref={toursHref}

@@ -83,6 +83,7 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 				alt={altText || displayName}
 				width={164}
 				height={120}
+				density={2.5}
 			/>
 			<Content>
 				<div className='ratings-title-container'>

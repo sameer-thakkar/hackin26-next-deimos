@@ -86,9 +86,11 @@ const CommonHeader = (props: any) => {
 	);
 	const [isAtTop, setIsAtTop] = useState(true);
 
+	const isDesktop = PlatformUtils.isDesktop();
+
 	useEffect(() => {
 		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) return;
-
+		setTransparentBar(true);
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
 				setTransparentBar(true);
@@ -99,7 +101,7 @@ const CommonHeader = (props: any) => {
 					(isHomePage && eleY === 0) || eleY > windowHeight,
 				);
 			}
-		}, getOptions(PlatformUtils.isDesktop()));
+		}, getOptions(isDesktop));
 
 		const contentID = isHomePage
 			? HOME_PAGE_CONTENT_START_ID
@@ -107,7 +109,7 @@ const CommonHeader = (props: any) => {
 			? EXPERIENCE_PAGE_CONTENT_START_ID
 			: CITY_PAGE_CONTENT_START_ID;
 
-		deseparatelyGetDomEl('#' + contentID, 5, 500)
+		deseparatelyGetDomEl('#' + contentID, 6, 300)
 			.then(domEl => {
 				observer.observe(domEl as Element);
 			})
@@ -160,8 +162,6 @@ const CommonHeader = (props: any) => {
 			isAtTop={isAtTop}
 		/>
 	);
-
-	const isDesktop = PlatformUtils.isDesktop();
 
 	return <>{isDesktop ? desktopHeader : mobileHeader}</>;
 };
