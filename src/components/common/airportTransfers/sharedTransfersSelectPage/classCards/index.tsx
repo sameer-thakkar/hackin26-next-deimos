@@ -11,6 +11,7 @@ import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTr
 import { getInventoryMap, getPricing } from 'Utils/stateUtils';
 
 import {
+	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
@@ -129,6 +130,15 @@ export const ClassCards = ({
 				id: productId,
 				time: inventoryForDate?.[tourId]?.[0]?.startTime,
 				defaultSelection: true,
+			}),
+		);
+
+		dispatch(
+			setBookingSlot({
+				id: productId,
+				pricing,
+				time: inventoryForDate?.[tourId]?.[0]?.startTime,
+				tourId: Number(tourId),
 			}),
 		);
 
