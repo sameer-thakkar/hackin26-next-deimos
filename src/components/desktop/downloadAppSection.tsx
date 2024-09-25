@@ -98,7 +98,7 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://itunes.apple.com/${languageCode.toLowerCase()}/app/tourlandish/id899327000?ls=1&mt=8`}
+						href={`https://apps.apple.com/us/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
 						onMouseDown={e => {
 							e.stopPropagation();
 						}}
