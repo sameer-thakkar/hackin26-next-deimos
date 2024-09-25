@@ -71,8 +71,9 @@ const ButtonWrapper = styled.div`
 	width: auto;
 
 	.tick-svg {
-		width: 1rem;
-		height: 1rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		transform: translateY(1px);
 		path {
 			stroke: ${colors.PURPS};
 		}
