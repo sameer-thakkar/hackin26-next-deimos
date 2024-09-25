@@ -9,7 +9,11 @@ import {
 	isSelectionComplete,
 } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 
-import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import {
+	setBookingSlot,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 export const useUpdateBookingStore = ({
 	finalFilteredTourIds,
@@ -65,6 +69,19 @@ export const useUpdateBookingStore = ({
 				variantId: variantIdToSet,
 			}),
 		);
+
+		if (variantIdToSet && tourIdToSet && selectedDate) {
+			dispatch(
+				setBookingSlot({
+					id: productId,
+					pricing,
+					time: pricing?.inventoryMap?.[selectedDate]?.[
+						tourIdToSet
+					]?.[0]?.startTime,
+					tourId: tourIdToSet,
+				}),
+			);
+		}
 	}, [
 		dispatch,
 		finalFilteredTourIds.length,
