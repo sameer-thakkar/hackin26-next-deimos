@@ -1,6 +1,5 @@
 import fetchWrapper from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { shouldFetch } from 'Utils/stateUtils';
 
 import {
 	receiveTgidBilinkConfig,
@@ -9,10 +8,8 @@ import {
 
 import { BI_LINK_URL } from 'Constants/constants';
 
-export const fetchTgidBilinkConfig = () => (dispatch: any, getState: any) => {
+export const fetchTgidBilinkConfig = () => (dispatch: any) => {
 	const url = BI_LINK_URL;
-
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 	dispatch(requestTgidBilinkConfig());
 

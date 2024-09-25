@@ -2,7 +2,6 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -31,7 +30,6 @@ export const fetchCurrencies =
 			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v1/currency/list`;
-			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 			return fetch(url)
 				.then(response => response.json())

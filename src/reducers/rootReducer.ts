@@ -19,7 +19,7 @@ import { currencies } from 'Reducers/currency';
 import { deviceStore } from 'Reducers/device';
 import { domainConfig } from 'Reducers/domainConfig';
 import { faqStore } from 'Reducers/faq';
-import { fetchingStatus, fetchStore } from 'Reducers/fetch';
+import { fetchingStatus } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
 import { itineraryStore } from 'Reducers/itinerary';
 import { languageReducer } from 'Reducers/language';
@@ -58,7 +58,6 @@ export const reducers: TReducers = {
 	voucherData: voucherReducer,
 	deviceStore,
 	serverStatus,
-	fetchStore,
 	productStore,
 	productList,
 	banners,

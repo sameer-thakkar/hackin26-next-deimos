@@ -9,7 +9,6 @@ import {
 	getCityCodes,
 	getCurrentLanguageCode,
 	getTotalCitiesCount,
-	shouldFetch,
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
@@ -20,7 +19,6 @@ import {
 	requestCities,
 	requestNearbyCities,
 } from 'Actions/city';
-import { purgeCityUrlCache } from 'Actions/fetch';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
@@ -41,7 +39,6 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 		state,
 	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
 
-	dispatch(purgeCityUrlCache());
 	dispatch(requestCities());
 	const options = getBaseRequestOptions(getState());
 
@@ -77,7 +74,6 @@ export const fetchNearByCities =
 			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
-			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 			dispatch(requestNearbyCities());
 			const options = getBaseRequestOptions(getState());
 

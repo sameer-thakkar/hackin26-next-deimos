@@ -10,7 +10,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import {
@@ -41,7 +41,6 @@ export const fetchCategoriesByCityCode =
 			state: getState(),
 		})}/api/v2/category?${queryString}`;
 
-		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCategories(cityCode));
 		const options = getBaseRequestOptions(getState());
 
@@ -71,7 +70,6 @@ export const fetchCategoryFeed =
 			state: getState(),
 		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
 
-		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		const options = getBaseRequestOptions(getState());
 
 		return fetch(url, options)
@@ -113,7 +111,6 @@ export const fetchSubcategoryFiltersByCategoryId =
 			state: getState(),
 		})}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
 
-		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		const options = getBaseRequestOptions(getState());
 
 		return fetch(url, options)
