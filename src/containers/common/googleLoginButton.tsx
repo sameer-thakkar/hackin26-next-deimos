@@ -158,6 +158,7 @@ class GoogleLoginButtonElements extends Component<
 		(window as any).gapi.load('auth2', () => {
 			(window as any).gapi.auth2.init({
 				client_id: getGoogleAppClientId(),
+				plugin_name: 'Headout',
 			});
 			this.setState({ disabled: false });
 			clearInterval((this as any).timer);
