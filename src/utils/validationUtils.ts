@@ -8,7 +8,7 @@ import {
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	PAYMENT_FIELD_NAME,
-	ZENDESK_VALIDITY_STRING,
+	ZENDESK_VALIDITY_REGEX,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { strings } from 'Constants/strings';
@@ -107,7 +107,6 @@ export const checkEmail = (
 ) => {
 	const structureRegex =
 		/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-	const zendeskValidityRegex = new RegExp(ZENDESK_VALIDITY_STRING);
 	const isLengthValid =
 		email?.split?.('@')?.[0]?.length <= 64 &&
 		email?.split?.('@')?.[1]?.length <= 255;
@@ -118,16 +117,15 @@ export const checkEmail = (
 		email.split('@')[0] &&
 		isLengthValid;
 	const isEmailZendeskValid =
-		!checkZendeskValidity || zendeskValidityRegex.test(email);
+		!checkZendeskValidity || ZENDESK_VALIDITY_REGEX.test(email);
 	return isEmailStructureValid && isEmailZendeskValid;
 };
 
 export const getZendeskInvalidCharacters = (email: string) => {
 	if (!email) return '';
-	const zendeskValidityRegex = new RegExp(ZENDESK_VALIDITY_STRING);
 	const invalidCharacters = email
 		.split('')
-		.filter(char => !zendeskValidityRegex.test(char));
+		.filter(char => !ZENDESK_VALIDITY_REGEX.test(char));
 	// Removing duplicates and converting them to a string by separating them by `, `
 	return `${invalidCharacters
 		.filter((item, index) => invalidCharacters.indexOf(item) === index)
