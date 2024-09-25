@@ -203,6 +203,10 @@ export const Swiper = ({
 	useEffect(() => {
 		setShowNextPrevControls(nextPrevControls === 'show');
 	}, [nextPrevControls]);
+	useEffect(() => {
+		setShowPrevBtn(shouldShowNextPrevBtn(true));
+		setShowNextBtn(shouldShowNextPrevBtn(false));
+	}, [showNextPrevControls]);
 
 	useEffect(() => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
