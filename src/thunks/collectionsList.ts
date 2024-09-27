@@ -11,11 +11,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import {
-	getCurrentCurrency,
-	getCurrentLanguageCode,
-	shouldFetch,
-} from 'Utils/stateUtils';
+import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -42,8 +38,6 @@ export const fetchCollectionsByParams =
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/visual-sitemap/?${urlParams}${langParam}&fallback-to-english=true`;
-
-		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestCollectionListByParams({ params: urlParams }));
 		const options = getBaseRequestOptions(getState());
@@ -92,8 +86,6 @@ export const fetchCollectionsByCityCode =
 		})}${currencyParam}`;
 
 		const params = getCollectionListSortKey(sortType);
-
-		if (!shouldFetch(getState(), finalUrl, 120)) return Promise.resolve();
 
 		dispatch(requestCollectionListByCity({ cityCode, params }));
 		const options = getBaseRequestOptions(getState());

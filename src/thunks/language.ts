@@ -2,7 +2,6 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { receiveLanguages, requestLanguages } from 'Actions/language';
@@ -12,7 +11,6 @@ export const fetchLanguages = () => (dispatch: any, getState: any) => {
 	const url = `${getApiCDNBaseUrlV2({
 		state: getState(),
 	})}/api/v1/language/list`;
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 	dispatch(requestLanguages());
 

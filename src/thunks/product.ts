@@ -8,7 +8,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -92,8 +92,6 @@ export const fetchProduct =
 				category: LOG_CATEGORIES.API_ERROR,
 			});
 		}
-
-		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 		if (isTranslationRequest) {
 			dispatch(requestTranslatedProductContent({ productId: id }));

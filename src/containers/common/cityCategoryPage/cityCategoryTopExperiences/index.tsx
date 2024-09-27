@@ -98,7 +98,8 @@ const CityCategoryTopExperiences = ({
 					(_: any, index: number) => selectedSubCategories[index],
 				)
 				.map((item: any) => item.id),
-		[subCategoryFiltersData, selectedSubCategories],
+		// TODO: Check if there is a better way to handle this.
+		[subCategoryFiltersData.toString(), selectedSubCategories.toString()],
 	);
 
 	const { isLoading, productIds, nextOffset, totalItems } = useSelector(

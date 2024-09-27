@@ -3,7 +3,7 @@ import { notify } from 'Components/common/notify';
 import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -39,8 +39,6 @@ export const fetchPersonasByCity =
 			'include-unavailable': includeUnavailable,
 			language: lang,
 		})!;
-
-		if (!shouldFetch(state, url, 120)) return Promise.resolve();
 
 		dispatch(requestPersonasByCity({ city }));
 		const options = getBaseRequestOptions(getState());
@@ -84,8 +82,6 @@ export const fetchCategoriesByPersona =
 			'include-unavailable': includeUnavailable,
 			language: lang,
 		})!;
-
-		if (!shouldFetch(state, url, 120)) return Promise.resolve();
 
 		dispatch(requestCategoriesByPersona({ city, personaAffinityId }));
 		const options = getBaseRequestOptions(getState());
