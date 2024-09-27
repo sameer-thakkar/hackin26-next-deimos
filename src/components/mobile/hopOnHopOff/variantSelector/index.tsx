@@ -339,15 +339,16 @@ const HopOnHopMobileVariantSelector = ({
 	}, [openTimeSelector]);
 
 	useEffect(() => {
-		if (selectedVariantId) return;
-		onVariantSelected({
-			variantId: sortedTours?.[0]?.variantId,
-			tourId: sortedTours?.[0]?.tourId,
-			isAvailable: true,
-			index: 0,
-			trackSelectEvent: true,
-			triggeredBy: 'Automatic',
-		});
+		if (!selectedVariantId && showHoHoExperimentV2) {
+			onVariantSelected({
+				variantId: sortedTours?.[0]?.variantId,
+				tourId: sortedTours?.[0]?.tourId,
+				isAvailable: true,
+				index: 0,
+				trackSelectEvent: true,
+				triggeredBy: 'Automatic',
+			});
+		}
 	}, []);
 
 	const onDateChange = (selectedDate: string) => {

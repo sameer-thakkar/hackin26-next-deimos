@@ -292,7 +292,6 @@ const BookingFlowRouteScreen = ({
 
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-		typeof window !== 'undefined' &&
 		window.location.href.includes('hop-on-hop-off') &&
 		(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
