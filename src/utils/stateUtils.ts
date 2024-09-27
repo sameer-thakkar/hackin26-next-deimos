@@ -30,8 +30,8 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 
-import { getCollectionListSortKey } from './collectionsUtils';
 import { MCartStore, MCrossSellRecommendations } from './crossSell/types';
+import { getCollectionListSortKey } from './collectionsUtils';
 
 export const getHost = (state: any) => {
 	const host = state?.deviceStore?.host;

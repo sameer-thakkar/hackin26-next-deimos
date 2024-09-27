@@ -11,10 +11,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import {
-	getCurrentCurrency,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
+import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';

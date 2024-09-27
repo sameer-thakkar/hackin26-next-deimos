@@ -429,7 +429,9 @@ class ProductPageElements extends ProductPageBase {
 			prevIsSwitchedToOriginalLang !== currentIsSwitchedToOriginalLang
 		) {
 			const navigatorSections = this.generateNavigationSections();
-			const element = document.querySelector('.media-container') as HTMLDivElement;
+			const element = document.querySelector(
+				'.media-container',
+			) as HTMLDivElement;
 
 			if (element) {
 				this.stickySectionNavigationObserver?.observe(element);

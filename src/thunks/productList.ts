@@ -14,10 +14,7 @@ import { generateFilterKey } from 'Utils/gen';
 import { deDupeRecentProductIdList, read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import { getProductFeedSortKey } from 'Utils/productUtils';
-import {
-	getCurrentCurrency,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
+import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
