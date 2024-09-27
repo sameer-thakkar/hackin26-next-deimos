@@ -2,6 +2,7 @@ import { getCitySitemapPageListURLParams } from 'Utils/cityUtils';
 import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -19,6 +20,8 @@ export const fetchCitiesByParams =
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v2/city/?${urlParams}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestCityListByParams({ params: urlParams }));
 		//fetching status in cityList

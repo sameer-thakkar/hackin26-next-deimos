@@ -14,7 +14,11 @@ import { generateFilterKey } from 'Utils/gen';
 import { deDupeRecentProductIdList, read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import { getProductFeedSortKey } from 'Utils/productUtils';
-import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
+import {
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	shouldFetch,
+} from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
@@ -76,6 +80,7 @@ export const fetchProductList =
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}${unavailableTours}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
@@ -199,6 +204,7 @@ export const fetchProductListByCategoryId =
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${subCategoryFilterParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
 			params = addQueryParamToString(params, { categoryId });
@@ -286,6 +292,7 @@ export const fetchProductListBySubCategoryId =
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
 			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (!params.includes('subCategoryId')) {
 			//adding subCateogryId here to be used as redux key
@@ -405,6 +412,7 @@ export const fetchProductListByPersonaId =
 			categoryIds: categories.join(','),
 			subCategoryIds: subCategories.join(','),
 		})!}${currencyParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		const personaParam = `pa-${personaAffinityId}-${
 			generateFilterKey(...[...categories, ...subCategories].sort()) ||
@@ -468,6 +476,8 @@ export const fetchProductCardsByCityCode =
 			subcategories: subCategories?.join(',') || '',
 			'sort-type': sortType,
 		})!}${currencyParam}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		const params = getProductFeedSortKey(sortType, subCategories);
 

@@ -2,6 +2,7 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -24,6 +25,7 @@ export const fetchCityBanners =
 			state: getState(),
 		})}/api/v2/banners/?${params}`;
 
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(incrementAPICount());
 		dispatch(requestBanners({ cityCode, params: platformParam }));
 

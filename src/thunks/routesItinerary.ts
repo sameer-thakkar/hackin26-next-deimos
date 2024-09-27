@@ -2,6 +2,7 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -15,6 +16,7 @@ export const fetchItineraryData =
 		const url = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}`;
+		if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
 		dispatch(requestItinerary({ id }));
 

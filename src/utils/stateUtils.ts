@@ -428,6 +428,14 @@ export const getTourSelectionMap = (state: any, id: any, tourId: any) =>
 export const getTourGroupSize = (state: any, id: any, tourId: any) =>
 	getComboSelections(state, id)?.[String(tourId)]?.tourGroupSize;
 
+export const shouldFetch = (state: any, url: any, cacheTimeInSeconds: any) => {
+	const fetches = state?.fetchStore;
+	if (!fetches?.[url]) return true;
+	const lastFetched = fetches?.[url];
+	const now = new Date().getTime();
+	return now > lastFetched + cacheTimeInSeconds * 1000;
+};
+
 export const getSupportedPaymentMethods = (state: any) =>
 	state?.paymentGatewayStore?.supportedPaymentMethods;
 

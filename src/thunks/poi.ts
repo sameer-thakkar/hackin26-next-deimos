@@ -5,6 +5,7 @@ import { error } from 'Utils/logUtils';
 import {
 	getCurrentLanguageCode,
 	getFetchPoiInfoBaseApiUrl,
+	shouldFetch,
 } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
@@ -44,6 +45,8 @@ export const fetchPoiInfo =
 			operatingSchedules,
 			language: lang,
 		});
+
+		if (!shouldFetch(state, url, 120)) return Promise.resolve();
 
 		switch (true) {
 			case !!tourgroupId:
@@ -151,6 +154,8 @@ export const batchFetchPOIInfo =
 			operatingSchedules,
 			language: lang,
 		})!;
+
+		if (!shouldFetch(state, url, 120)) return Promise.resolve();
 
 		dispatch(
 			requestBatchPOIInfoById({

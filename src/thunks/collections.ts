@@ -13,8 +13,13 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import {
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	getGeolocationCurrency,
+	shouldFetch,
+} from 'Utils/stateUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
@@ -34,6 +39,7 @@ import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import {
+	CITY_COLLECTION_SORT_TYPES,
 	COLLECTION_PAGE_SECTIONS,
 	GLOBAL_CITY_CODE,
 	PRODUCTS_GRID_DEFAULT_COUNT,
@@ -106,6 +112,8 @@ export const fetchCollectionsInfoByIdSections =
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/${id}/sections?${queryString}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
@@ -208,6 +216,8 @@ export const fetchCollectionsInfoById =
 			state: getState(),
 		})}/api/v1/collection/?ids[]=${id}`;
 
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
 
@@ -268,6 +278,8 @@ export const fetchListByCollectionsById =
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v6/tour-groups/list-by/collection/${id}?${queryString}`;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		const options = getBaseRequestOptions(getState());
 
@@ -345,6 +357,7 @@ export const fetchCollections =
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${personaParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		if (categoryId) {
 			dispatch(requestCollectionByCategoryId(cityCode, categoryId));
@@ -436,6 +449,7 @@ export const fetchCollectionBasicsByIds =
 			state: getState(),
 		})}/api/v1/collection?ids[]=${collectionIdParam}`;
 
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		const options = getBaseRequestOptions(getState());
 
 		return fetch(url, options)

@@ -2,7 +2,7 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -38,6 +38,7 @@ export const fetchReviewsByTgid =
 		const url = `${getApiCDNBaseUrlV2({
 			state,
 		})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
+		if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
 		dispatch(requestReviewsByTgid({ tgId, filterType }));
 
@@ -82,6 +83,8 @@ export const fetchReviewsByCollection =
 			domain: 'HEADOUT',
 		})!;
 
+		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+
 		dispatch(requestReviewsByCollection({ collectionId, sortOrder }));
 
 		return fetch(url)
@@ -124,6 +127,8 @@ export const fetchReviewsByCity =
 			sortOrder,
 			language: lang.toUpperCase(),
 		})!;
+
+		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 		dispatch(requestReviewsByCity({ city, sortOrder }));
 
@@ -169,6 +174,8 @@ export const fetchReviewsByPersona =
 			sortOrder,
 			language: lang.toUpperCase(),
 		})!;
+
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(
 			requestReviewsByPersona({ city, sortOrder, personaAffinityId }),
