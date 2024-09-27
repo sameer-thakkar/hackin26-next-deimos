@@ -21,6 +21,7 @@ import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
+	getHost,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -272,6 +273,7 @@ const BookingFlowRouteScreen = ({
 	showCartPage,
 	showHopOnHopOffRevampExperiment,
 	showHoHoExperimentV2,
+	host,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
@@ -292,8 +294,7 @@ const BookingFlowRouteScreen = ({
 
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-		typeof window !== 'undefined' &&
-		window.location.href.includes('hop-on-hop-off') &&
+		host.includes('hop-on-hop-off') &&
 		(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
@@ -671,12 +672,14 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
+	const host = getHost(state);
 	return {
 		location,
 		hsid,
 		booking,
 		pricing,
 		product,
+		host,
 	};
 };
 
