@@ -2011,14 +2011,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	OCEANIA: 'Ozeanien',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Alle Städte weltweit entdecken',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Die besten Erlebnisse weltweit entdecken',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'Hoppla! Bei der Anmeldung zu unserem Treueprogramm ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
-		SIGN_IN_UNSUCCESSFUL: 'Anmeldung fehlgeschlagen',
-		REGISTRATION_FAILED: 'Registrierung fehlgeschlagen',
-		ERROR_IN_ENROLLING:
-			'Hoppla! Bei der Anmeldung zu unserem Treueprogramm ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Vorstellungstermin wählen',

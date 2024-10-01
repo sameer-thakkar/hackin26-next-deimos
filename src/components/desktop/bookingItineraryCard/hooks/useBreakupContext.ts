@@ -9,7 +9,6 @@ import {
 	getConversionString,
 	getCurrency,
 	getDiscount,
-	getHeadoutMembershipDiscount,
 	getInventoryDiscount,
 	getOriginalPrice,
 	getPricePayable,
@@ -60,14 +59,6 @@ export const useBreakupContext = ({
 		cashbackAmount - pricePayable,
 		currency,
 	);
-	const membershipDiscount = getHeadoutMembershipDiscount(
-		breakup,
-		selectedTourId,
-	);
-	const membershipDiscountAsString = formatPrice(
-		membershipDiscount,
-		currency,
-	);
 
 	return {
 		breakup,
@@ -90,8 +81,6 @@ export const useBreakupContext = ({
 		priceSaved,
 		priceSavedAsString,
 		creditAndPurchaseDiscount,
-		membershipDiscount,
-		membershipDiscountAsString,
 		cartDiscount,
 		cartDiscountAsString,
 	};

@@ -2002,14 +2002,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Ontdek alle steden wereldwijd ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Ontdek de leukste dingen om te doen wereldwijd',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'Oeps! Er trad een fout op bij het inschrijven voor ons beloningsprogramma. Probeer het opnieuw.',
-		SIGN_IN_UNSUCCESSFUL: 'Aanmelding niet gelukt',
-		REGISTRATION_FAILED: 'Registratie mislukt',
-		ERROR_IN_ENROLLING:
-			'Oeps! Er trad een fout op bij het inschrijven voor ons beloningsprogramma. Probeer het opnieuw.',
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATUM_SELECTIE_HEADER: 'Kies voorstellingsdatum',

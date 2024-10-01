@@ -8,8 +8,6 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
-import { HeadoutMembershipRedDot } from 'Components/common/headoutMembershipRedDot';
-import { HeadoutProImageTag } from 'Components/common/headoutProImgTag';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
@@ -21,7 +19,6 @@ import {
 	getCurrentCityCode,
 	getCurrentPage,
 	getHost,
-	getMembershipDetailsFromReduxStore,
 	getUser,
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
@@ -157,7 +154,6 @@ type StickyFooterElementsProps = {
 	setGTMData?: (...args: any[]) => any;
 	gtm?: any;
 	paramLang: string;
-	membershipDetails: any;
 	user: any;
 };
 
@@ -216,27 +212,13 @@ class StickyFooterElements extends React.Component<
 	getUserImage = () => {
 		const {
 			user: { name, imageUrl },
-			membershipDetails,
 		} = this.props;
-
-		const isMembershipUser =
-			membershipDetails && membershipDetails?.isActivated;
 
 		return (
 			<div className='image-container'>
-				<div
-					className={`user-image ${
-						isMembershipUser ? 'headout-pro-border' : ''
-					}`}
-				>
+				<div className={'user-image'}>
 					<img alt={name} src={imageUrl ?? getRandomImage(name)} />
-					<Conditional if={isMembershipUser}>
-						<HeadoutProImageTag />
-					</Conditional>
 				</div>
-				<Conditional if={isMembershipUser}>
-					<HeadoutMembershipRedDot isAccountsFooter={true} />
-				</Conditional>
 			</div>
 		);
 	};
@@ -380,7 +362,6 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	citiesMap: getCitiesMap(state),
 	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
-	membershipDetails: getMembershipDetailsFromReduxStore(state) || null,
 	user: getUser(state) || null,
 });
 

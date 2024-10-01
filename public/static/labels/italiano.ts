@@ -2018,14 +2018,6 @@ export const IT = {
 	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Scopri tutte le città in tutto il mondo',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Scopri le migliori cose da fare nel mondo',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'Ops! Si è verificato un errore durante la registrazione al nostro programma di ricompense. Si prega di riprovare.',
-		SIGN_IN_UNSUCCESSFUL: 'Accesso non riuscito',
-		REGISTRATION_FAILED: 'Registrazione fallita',
-		ERROR_IN_ENROLLING:
-			"Ops! Si è verificato un errore durante l'iscrizione al nostro programma di ricompense. Si prega di riprovare.",
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quando vuoi andare?',

@@ -16,7 +16,6 @@ import {
 	GLOBAL_CITY_CODE,
 	LANDING_PAGE_BANNER_TYPES,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SITEMAP_PAGE_LIMIT,
@@ -111,14 +110,6 @@ export const getCitiesUrl = (lang: any) =>
 
 export const getCitiesHref = (lang: any) =>
 	`${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
-
-export const shouldShowMembershipBanner = ({ cityCode, tgid }: any) => {
-	const isUaeCity = MEMBERSHIP.TARGET_CITIES.includes(cityCode);
-	if (cityCode) {
-		return isUaeCity;
-	}
-	return tgid ? tgid !== MEMBERSHIP.PRODUCT_TGID && isUaeCity : false;
-};
 
 export const isCityCodeNotGlobal = (cityCode: any) =>
 	cityCode && cityCode !== GLOBAL_CITY_CODE;

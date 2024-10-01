@@ -21,8 +21,6 @@ export const useDiscountContext = ({
 		inventoryDiscountAsString,
 		walletCreditsUsed,
 		walletCreditsAsString,
-		membershipDiscount,
-		membershipDiscountAsString,
 		cartDiscount,
 		cartDiscountAsString,
 	} = useBreakupContext({ id, showTourIdBasedBreakup });
@@ -30,7 +28,6 @@ export const useDiscountContext = ({
 	const hasFeeDiscountSection = !!(
 		Number(inventoryDiscount) > 0 ||
 		Number(walletCreditsUsed) > 0 ||
-		Number(membershipDiscount) > 0 ||
 		promoCodeDiscount
 	);
 
@@ -42,10 +39,6 @@ export const useDiscountContext = ({
 		? strings.B1G1
 		: strings.DISCOUNT.PROMO;
 
-	const membershipDiscountLabel =
-		strings?.CP_BREAKUP_SECTION_TYPES?.HEADOUT_PRO_DISCOUNT ??
-		'Headout Pro Discount';
-
 	return {
 		hasFeeDiscountSection,
 		inventoryDiscount: Number(inventoryDiscount),
@@ -56,9 +49,6 @@ export const useDiscountContext = ({
 		promoCodeDiscount,
 		promoCodeLabel,
 		discountAsString,
-		membershipDiscount: Number(membershipDiscount),
-		membershipDiscountAsString,
-		membershipDiscountLabel,
 		cartDiscount: Number(cartDiscount),
 		cartDiscountAsString,
 	};

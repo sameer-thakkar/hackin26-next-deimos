@@ -227,7 +227,6 @@ const show = (
 	type: string,
 	timeout = defaultTimeout,
 	trackProps = {},
-	_isMembershipToast = false,
 	showErrorIcon = false,
 	topPosition: string | null = null,
 ) => {
@@ -260,21 +259,6 @@ const showNetworkError = (err: any) => {
 	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
 };
 
-const showMembershipLoginError = (err: any, errorType: 'login' | 'join') => {
-	if (isServer() || !err) return;
-	// Send Analytics Events in case of API Failure
-	sendAnalyticsEvent(err);
-	show(
-		errorType === 'login'
-			? strings.MEMBERSHIP_FAILURE_NUDGE.SIGN_IN_UNSUCCESSFUL
-			: strings.MEMBERSHIP_FAILURE_NUDGE.REGISTRATION_FAILED,
-		errorType,
-		5000,
-		{},
-		true,
-	);
-};
-
 const showConfirmation = (msg: any, timeout: any) => {
 	if (isServer() || !msg) return;
 	show(msg, 'confirmation', timeout);
@@ -291,6 +275,5 @@ export const notify = {
 	show,
 	showNetworkError,
 	showConfirmation,
-	showMembershipLoginError,
 };
 /* eslint-enable react/no-multi-comp */

@@ -62,7 +62,6 @@ describe('Mobile >> Home Page', () => {
 	 * - Banner Image
 	 * - Banner Video
 	 *
-	 * - MembershipFlowHandler
 	 *
 	 * - globalHeadoutPerksSection
 	 * - 4 perks with correct data available

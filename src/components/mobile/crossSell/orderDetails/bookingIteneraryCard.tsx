@@ -168,7 +168,6 @@ export const BookingItineraryCard = ({
 			5000,
 			{},
 			false,
-			false,
 			'68px',
 		);
 

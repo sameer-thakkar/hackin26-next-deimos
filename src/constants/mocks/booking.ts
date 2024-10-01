@@ -27553,7 +27553,6 @@ export const initialStateForSelect = {
 			walletToBaseCurrencyConversionRate: 1338.234126,
 			loginCredsSuccessMessage: '',
 			landingUrl: null,
-			membershipDetails: null,
 			isTravelAssistantEnabled: true,
 		},
 	},
@@ -52647,12 +52646,6 @@ export const initialStateForSelect = {
 										breakupDetails: [],
 										name: 'Fees',
 									},
-									{
-										type: 'MEMBERSHIP_DISCOUNT',
-										value: 0,
-										breakupDetails: [],
-										name: 'Membership Discount',
-									},
 								],
 								priceBreakupByPaxType: {
 									ADULT: {
@@ -52685,12 +52678,6 @@ export const initialStateForSelect = {
 						value: 0,
 						breakupDetails: [],
 						name: 'Wallet Credits',
-					},
-					{
-						type: 'MEMBERSHIP_DISCOUNT',
-						value: 0,
-						breakupDetails: [],
-						name: 'Membership Discount',
 					},
 				],
 				pricePayable: 73,
@@ -52727,12 +52714,6 @@ export const initialStateForSelect = {
 								value: 0,
 								breakupDetails: [],
 								name: 'Fees',
-							},
-							{
-								type: 'MEMBERSHIP_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Membership Discount',
 							},
 						],
 						priceBreakupByPaxType: {

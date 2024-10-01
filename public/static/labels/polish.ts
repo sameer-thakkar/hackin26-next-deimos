@@ -1840,14 +1840,6 @@ export const PL = {
 	SELECTION_LABEL_SINGULAR: 'The best seat available in this section',
 	CLICK_ON_SEATMAP: 'Tap below to view your seats',
 	TICKET: 'Ticket',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'Oops! There was an error while signing you in for our rewards program. Please try again.',
-		SIGN_IN_UNSUCCESSFUL: 'Sign in unsuccessful',
-		REGISTRATION_FAILED: 'Registration Failed',
-		ERROR_IN_ENROLLING:
-			'Oops! There was an error while enrolling you for our rewards program. Please try again.',
-	},
 	SELECT_GUESTS: 'Select Guests', // HOHO full screen pax selection
 	ROW: 'Row',
 	EXTERNAL_SEATMAP: {

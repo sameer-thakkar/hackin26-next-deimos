@@ -289,17 +289,6 @@ export const ANALYTICS_EVENTS = {
 		THEME_TAB: 'Theme Tab Clicked',
 		THEME_SELECTED: 'Theme Selected',
 	},
-	MEMBERSHIP: {
-		BANNER: {
-			VIEWED: 'Membership Banner Viewed',
-			CLICKED: 'Membership Banner CTA Clicked',
-		},
-		BENEFITS: {
-			VIEWED: 'Membership Benefits Viewed',
-			CLOSED: 'Membership Benefits Closed',
-			CLICKED: 'Membership Benefits CTA Clicked',
-		},
-	},
 	REVIEW_LOC: 'Translate Review Link Clicked',
 	COMBO_UPSELL: {
 		PAGE_VIEWED: 'Upsell Page Viewed',

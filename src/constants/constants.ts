@@ -1132,8 +1132,6 @@ export const QUERY_PARAM = {
 	LIVE_PRICE_DISMISS: 'lp-dismiss',
 	BY_HO: 'byHO',
 	AIRPORT_TRANSFER_QUOTE_ID: 'airportTransferQuoteId',
-	MEMBERSHIP_DATA: 'membership_data',
-	MEMBERSHIP_META: 'membership_meta',
 	HOHO_MWEB_FULL_SCREEN_PAX: 'showFullScreenPax',
 	ATRIBUTION_CHANNEL_ID: 'ci',
 	ATRIBUTION_CHANNEL_META: 'cm',
@@ -1985,121 +1983,6 @@ export const GRAND_PRIX = {
 	],
 };
 
-export const MEMBERSHIP = {
-	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],
-	PRODUCT_TGID: 21252,
-	LOGOS: {
-		HORIZONTAL: {
-			URL: 'https://cdn-imgix-open.headout.com/membership/icons/logo-horizontal.png',
-			WIDTH: 358,
-			HEIGHT: 64,
-		},
-		VERTICAL: {
-			URL: 'https://cdn-imgix-open.headout.com/membership/icons/logo-vertical.png',
-			WIDTH: 224,
-			HEIGHT: 112,
-		},
-	},
-	FEATURES: [
-		{
-			icon: 'https://cdn-imgix-open.headout.com/membership/icons/explore.png',
-			title: 'Explore more, save more',
-			description:
-				'Book any experience worldwide and get an additional 10% discount.',
-		},
-		{
-			icon: 'https://cdn-imgix-open.headout.com/membership/icons/stress.png',
-			title: 'Book stress-free',
-			description:
-				'Need to cancel or reschedule? Just give us 24 hours notice.',
-		},
-		{
-			icon: 'https://cdn-imgix-open.headout.com/membership/icons/birthday.png',
-			title: 'Birthday rewards',
-			description:
-				'We’ll celebrate your birthday with special deals and reward you with other surprises.',
-		},
-		{
-			icon: 'https://cdn-imgix-open.headout.com/membership/icons/cashback.png',
-			title: '2x cashback',
-			description:
-				'Get double the cashback on every third booking with Headout.',
-		},
-		{
-			icon: 'https://cdn-imgix-open.headout.com/membership/icons/moneyback.png',
-			title: 'No questions asked refund',
-			description:
-				'Savings under AED 99 after 12 months? Get your membership fee back.',
-		},
-	],
-	FAQS: [
-		{
-			question: 'Can I cancel or transfer my membership?',
-			answer: 'Sorry, your membership cannot be cancelled or transferred. ',
-		},
-		{
-			question: 'What’s the maximum discount I can get?',
-			answer: 'Get 10% discount on any experience of your choice, the total discount you can avail can be a maximum of AED 500 in a year.',
-		},
-		{
-			question: 'How soon can I avail my membership benefits?',
-			answer: 'Your membership will be activated within 7 working days, and we’ll send you an email once it’s ready.',
-		},
-	],
-	TRUST_BOX_IMAGES_PREFIX:
-		'https://cdn-imgix-open.headout.com/membership/people/',
-	GALLERY_IMAGES_PREFIX:
-		'https://cdn-imgix-open.headout.com/membership/gallery/',
-	GALLERY_IMAGES: [
-		{
-			height: 240,
-			width: 180,
-		},
-		{
-			height: 294,
-			width: 220,
-		},
-		{
-			height: 374,
-			width: 280,
-		},
-		{
-			height: 294,
-			width: 220,
-		},
-		{
-			height: 240,
-			width: 180,
-		},
-	],
-	GRADIENTS: {
-		BANNER: {
-			DESKTOP: {
-				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-desktop-2.png',
-				width: 835.5,
-				height: 510,
-			},
-			MOBILE: {
-				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-mobile.png',
-				width: 327,
-				height: 217,
-			},
-		},
-		BENEFITS: {
-			DESKTOP: {
-				url: 'https://cdn-imgix-open.headout.com/membership/gradient/benefits-desktop.png',
-				width: 588,
-				height: 338,
-			},
-			MOBILE: {
-				url: 'https://cdn-imgix-open.headout.com/membership/gradient/benefits-mobile.png',
-				width: 375,
-				height: 260,
-			},
-		},
-	},
-};
-
 export const HOME_PAGE_VIDEO_BANNER_DWEB =
 	'https://cdn-imgix.headout.com/media/videos/42bc24e61f0e32e3fbbefb0cbedbc961-Global%20Banner%20Video%20Desktop%20Version.mp4';
 
@@ -2438,9 +2321,6 @@ export const PLACES_TO_VISIT_SLUGS: Record<string, string> = {
 	PT: 'lugares-para-visitar',
 	IT: 'luoghi-da-visitare',
 };
-
-export const HEADOUT_PRO_DARK_LOGO =
-	'https://cdn-imgix.headout.com/assets/images/memberships/headout-pro-logo-black.png';
 
 export const ERROR_MESSAGES = Object.freeze({
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',

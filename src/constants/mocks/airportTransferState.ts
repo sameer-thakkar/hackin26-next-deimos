@@ -231,12 +231,6 @@ export const airportTransferState = {
 										breakupDetails: [],
 										name: 'Fees',
 									},
-									{
-										type: 'MEMBERSHIP_DISCOUNT',
-										value: 0,
-										breakupDetails: [],
-										name: 'Membership Discount',
-									},
 								],
 								priceBreakupByPaxType: {
 									GENERAL: {
@@ -269,12 +263,6 @@ export const airportTransferState = {
 						value: -10648,
 						breakupDetails: [],
 						name: 'Wallet Credits',
-					},
-					{
-						type: 'MEMBERSHIP_DISCOUNT',
-						value: 0,
-						breakupDetails: [],
-						name: 'Membership Discount',
 					},
 				],
 				pricePayable: 106201,
@@ -311,12 +299,6 @@ export const airportTransferState = {
 								value: 0,
 								breakupDetails: [],
 								name: 'Fees',
-							},
-							{
-								type: 'MEMBERSHIP_DISCOUNT',
-								value: 0,
-								breakupDetails: [],
-								name: 'Membership Discount',
 							},
 						],
 						priceBreakupByPaxType: {

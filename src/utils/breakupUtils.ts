@@ -7,7 +7,6 @@ enum pricePaybleDiscountTypes {
 	WALLET = 'WALLET',
 	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
 	HEADOUT_DISCOUNT = 'HEADOUT_DISCOUNT',
-	MEMBERSHIP_DISCOUNT = 'MEMBERSHIP_DISCOUNT',
 	CART_CHECKOUT_DISCOUNT = 'CART_CHECKOUT_DISCOUNT',
 }
 
@@ -332,20 +331,6 @@ export const hasUnitPricePerPaxChanged = (breakup: any, prevBreakup: any) => {
 			);
 		},
 	);
-};
-
-export const getHeadoutMembershipDiscount = (breakup: any, tourId?: string) => {
-	if (!breakup) return null;
-	const pricePayableBreakup = tourId
-		? getBookingPricePayableBreakup(breakup, tourId)
-		: getPricePayableBreakup(breakup);
-	const membershipDiscountObj = pricePayableBreakup
-		? pricePayableBreakup?.find(
-				(item: any) =>
-					item?.type === pricePaybleDiscountTypes.MEMBERSHIP_DISCOUNT,
-		  )
-		: null;
-	return membershipDiscountObj ? membershipDiscountObj?.value * -1 : null;
 };
 
 export const validateComboPaxRatio = (

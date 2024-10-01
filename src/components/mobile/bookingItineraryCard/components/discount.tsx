@@ -50,9 +50,6 @@ export const Discount = ({
 		promoCodeDiscount,
 		promoCodeLabel,
 		discountAsString,
-		membershipDiscount,
-		membershipDiscountAsString,
-		membershipDiscountLabel,
 		cartDiscount,
 		cartDiscountAsString,
 	} = useDiscountContext({ id, showTourIdBasedBreakup });
@@ -97,14 +94,6 @@ export const Discount = ({
 						<PriceDetail
 							selection={promoCodeLabel}
 							price={`- ${discountAsString}`}
-							customTextColor={colors.GREEN_3}
-							isMobile={isMobile}
-						/>
-					</Conditional>
-					<Conditional if={membershipDiscount > 0}>
-						<PriceDetail
-							selection={membershipDiscountLabel}
-							price={`- ${membershipDiscountAsString}`}
 							customTextColor={colors.GREEN_3}
 							isMobile={isMobile}
 						/>

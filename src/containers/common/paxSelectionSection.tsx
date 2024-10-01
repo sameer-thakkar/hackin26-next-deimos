@@ -402,9 +402,6 @@ export const PaxSelectionSection = () => {
 		promoCodeDiscount,
 		promoCodeLabel,
 		discountAsString,
-		membershipDiscount,
-		membershipDiscountAsString,
-		membershipDiscountLabel,
 	} = useDiscountContext({ id: id as string });
 
 	const { priceAsString } = useBreakupContext({ id: id as string });
@@ -599,13 +596,6 @@ export const PaxSelectionSection = () => {
 							key={promoCodeLabel}
 							discountAmtString={`- ${discountAsString}`}
 							discountAmt={promoCodeDiscount}
-						/>
-						<DiscountDetail
-							isLoading={fetchingBreakup}
-							discountLabel={membershipDiscountLabel}
-							key={membershipDiscountLabel}
-							discountAmtString={`- ${membershipDiscountAsString}`}
-							discountAmt={membershipDiscount}
 						/>
 					</DiscountWrapper>
 				</Conditional>

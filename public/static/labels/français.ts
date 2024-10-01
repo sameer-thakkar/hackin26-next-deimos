@@ -2041,14 +2041,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Découvrez toutes les villes du monde ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Découvrez les meilleures choses à faire à travers le monde',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
-		SIGN_IN_UNSUCCESSFUL: 'Échec de la connexion',
-		REGISTRATION_FAILED: 'Inscription échouée',
-		ERROR_IN_ENROLLING:
-			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quand voulez-vous y aller ?',

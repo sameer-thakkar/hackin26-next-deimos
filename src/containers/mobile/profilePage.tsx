@@ -10,7 +10,6 @@ import withCookies from 'HOC/withCookies';
 
 import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import Conditional from 'Components/common/conditional';
-import { HeadoutProImageTag } from 'Components/common/headoutProImgTag';
 import LoadingDots from 'Components/common/loadingDots';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
@@ -32,7 +31,6 @@ import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
-	getMembershipDetailsFromReduxStore,
 	getUser,
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
@@ -62,7 +60,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import CurrencySelector from './currencySelector';
 import LanguageSelector from './languageSelector';
-import { MembershipProfileStageSection } from './membershipProfileStageSection';
 
 const ProfilePageWrapper = styled.div`
 	margin-bottom: 3.125rem;
@@ -85,7 +82,7 @@ const ProfileHeader = styled.div`
 	position: relative;
 `;
 
-const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
+const ProfileHeaderContent = styled.div`
 	.logged-in-content {
 		.logged-in-user {
 			display: flex;
@@ -98,12 +95,6 @@ const ProfileHeaderContent = styled.div<{ isMembershipUser?: boolean }>`
 			height: 4rem;
 			border-radius: 4rem;
 			overflow: hidden;
-			${({ isMembershipUser }) =>
-				isMembershipUser &&
-				`	border-width: 2px; 
-						border-style: solid;
-					 	border-color: rgba(241, 76, 255, 1);}
-					`};
 
 			.user-image {
 				width: 100%;
@@ -321,20 +312,11 @@ const ProfilePageBody = styled.div`
 	}
 `;
 
-const UserDetailsAndMembershipProgressWrapper = styled.div<{
-	gradient?: boolean;
-}>`
-	background: ${({ gradient }) =>
-		gradient
-			? 'linear-gradient(to top, rgba(228, 86, 255, 0.06), rgba(228, 86, 255, 0))'
-			: 'none'};
+const UserDetailsWrapper = styled.div`
+	background: 'none';
 	margin: 0;
 	padding: 2rem 1.5rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
-
-	.membership-stage-progress-bar {
-		margin-top: 1.25rem;
-	}
 `;
 
 type ProfilePageElementsProps = {
@@ -353,7 +335,6 @@ type ProfilePageElementsProps = {
 	onFetchUserDetails?: (...args: any[]) => any;
 	cookies?: any;
 	location?: any;
-	membershipDetails?: any;
 	isUserInfoLoading?: boolean;
 };
 
@@ -433,19 +414,11 @@ class ProfilePageElements extends React.Component<
 	getUserImage() {
 		const {
 			user: { name, imageUrl },
-			membershipDetails,
 		} = this.props;
-
-		const isMembershipUser = Boolean(
-			membershipDetails && membershipDetails?.isActivated,
-		);
 
 		return (
 			<div className='user-image'>
 				<img alt={name} src={imageUrl ?? getRandomImage(name)} />
-				<Conditional if={isMembershipUser}>
-					<HeadoutProImageTag isMobileProfilePage />
-				</Conditional>
 			</div>
 		);
 	}
@@ -467,22 +440,16 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getLoggedInContent() {
-		const { membershipDetails } = this.props;
-		const isGradientBackground =
-			membershipDetails && membershipDetails?.isActivated;
 		return (
 			<div className='logged-in-content'>
-				<UserDetailsAndMembershipProgressWrapper
-					gradient={isGradientBackground}
-				>
+				<UserDetailsWrapper>
 					<div className='logged-in-user'>
 						{this.getUserInfo()}
 						<div className='profile-picture'>
 							{this.getUserImage()}
 						</div>
 					</div>
-					{this.getMembershipStageSection()}
-				</UserDetailsAndMembershipProgressWrapper>
+				</UserDetailsWrapper>
 			</div>
 		);
 	}
@@ -869,15 +836,6 @@ class ProfilePageElements extends React.Component<
 		);
 	};
 
-	getMembershipStageSection = () => {
-		const { membershipDetails } = this.props;
-		return (
-			<MembershipProfileStageSection
-				membershipDetails={membershipDetails}
-			/>
-		);
-	};
-
 	changeCurrencyOnClick = () => {
 		this.trackPageEventHandler(ANALYTICS_EVENTS.PROFILE_PAGE.CURRENCY);
 		changePageQuery(
@@ -929,28 +887,15 @@ class ProfilePageElements extends React.Component<
 	};
 
 	render() {
-		const {
-			user,
-			cookies,
-			helmetFunctions,
-			params,
-			membershipDetails,
-			isUserInfoLoading,
-		} = this.props;
+		const { user, cookies, helmetFunctions, params, isUserInfoLoading } =
+			this.props;
 		const { lang } = params;
-
-		const isMembershipUser = Boolean(
-			membershipDetails && membershipDetails?.isActivated,
-		);
 
 		return (
 			<ProfilePageWrapper className='profile-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<ProfileHeader className='profile-header'>
-					<ProfileHeaderContent
-						className='profile-header-content'
-						isMembershipUser={isMembershipUser}
-					>
+					<ProfileHeaderContent className='profile-header-content'>
 						{this.getLoginSection(user, Boolean(isUserInfoLoading))}
 					</ProfileHeaderContent>
 				</ProfileHeader>
@@ -1010,7 +955,6 @@ const mapStateToProps = (state: any) => ({
 	user: getUser(state),
 	languages: state?.languageStore?.languages || {},
 	currenciesMap: getCurrenciesMap(state) || {},
-	membershipDetails: getMembershipDetailsFromReduxStore(state) || null,
 	isUserInfoLoading: getUserFetchStatus(state),
 });
 

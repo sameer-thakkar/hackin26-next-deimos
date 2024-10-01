@@ -17,7 +17,6 @@ const AccordionWrapper = styled.section<{
 	isDisabled: boolean;
 	isBroadway: boolean;
 	isDesktop: boolean;
-	isHeadoutMembership?: boolean;
 	isExperiment?: boolean;
 }>`
 	${({ addHeaderPadding }) =>
@@ -47,16 +46,6 @@ const AccordionWrapper = styled.section<{
 		}
 	}};
 
-	${({ isHeadoutMembership }) => isHeadoutMembership && `padding: 0 1rem;`}
-	${({ isHeadoutMembership, isOpen }) =>
-		isHeadoutMembership &&
-		isOpen &&
-		`background: linear-gradient(
-			to top,
-		  rgba(228, 86, 255, 0.06),
-			rgba(228, 86, 255, 0)
-		);`}
-
 	transition: grid-row-gap 0.05s ease !important;
 	:focus {
 		outline: none;
@@ -68,7 +57,6 @@ const HeaderWrapper = styled.div<{
 	isBroadway: boolean;
 	isDesktop: boolean;
 	isOpen: boolean;
-	isHeadoutMembership: boolean;
 }>`
 	display: grid;
 	grid-template-columns: 1fr auto;
@@ -79,8 +67,6 @@ const HeaderWrapper = styled.div<{
 		style += isBroadway && !isDesktop ? 'padding:0 1.5rem;' : '';
 		return style;
 	}}
-	${({ isHeadoutMembership }) =>
-		isHeadoutMembership && `border-top: 1px solid ${colors.GREY.E2};`}
 	${({ isDisabled }) =>
 		isDisabled ? `svg{path{stroke:#9F9F9F;}}h2{color:#9F9F9F}` : ``}
 	:focus {
@@ -162,7 +148,6 @@ interface IAccordionProps {
 	isFirst?: boolean;
 	isLast?: boolean;
 	shouldStopEventPropogation?: boolean;
-	isHeadoutMembership?: boolean;
 	onOpen?: () => void;
 	isExperiment?: boolean;
 	skipPadding?: boolean;
@@ -191,7 +176,6 @@ const Accordion = forwardRef(
 			isFirst = false,
 			isLast = false,
 			shouldStopEventPropogation = false,
-			isHeadoutMembership = false,
 			onOpen,
 			isExperiment,
 			skipPadding,
@@ -246,7 +230,6 @@ const Accordion = forwardRef(
 				isDisabled={isDisabled}
 				isDesktop={isDesktop}
 				isBroadway={isBroadway}
-				isHeadoutMembership={isHeadoutMembership}
 				ref={ref}
 				isExperiment={isExperiment}
 			>
@@ -258,7 +241,6 @@ const Accordion = forwardRef(
 					isBroadway={isBroadway}
 					isDesktop={isDesktop}
 					isOpen={isOpen}
-					isHeadoutMembership={isHeadoutMembership}
 				>
 					{header}
 

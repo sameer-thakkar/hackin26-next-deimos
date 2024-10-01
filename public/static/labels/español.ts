@@ -2056,14 +2056,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubre las mejores cosas que hacer en el mundo',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'¡Ups! Hubo un error al inscribirte en nuestro programa de recompensas. Por favor, inténtalo de nuevo.',
-		SIGN_IN_UNSUCCESSFUL: 'Inicio de sesión sin éxito',
-		REGISTRATION_FAILED: 'Registro fallido',
-		ERROR_IN_ENROLLING:
-			'¡Ups! Hubo un error al inscribirte en nuestro programa de recompensas. Por favor, inténtalo de nuevo.',
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Seleccionar fecha',

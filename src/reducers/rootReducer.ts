@@ -23,7 +23,6 @@ import { fetchingStatus } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
 import { itineraryStore } from 'Reducers/itinerary';
 import { languageReducer } from 'Reducers/language';
-import { membershipReducer } from 'Reducers/membership';
 import { orderList } from 'Reducers/order';
 import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
@@ -91,7 +90,6 @@ export const reducers: TReducers = {
 	citiesList,
 	collectionsList,
 	airportTransfersBookingDataStore,
-	membershipData: membershipReducer,
 	poiStore,
 	itineraryStore,
 	promoStore,

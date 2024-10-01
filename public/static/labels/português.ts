@@ -2020,14 +2020,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubra todas as cidades do mundo ',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubra as melhores coisas para fazer no mundo',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			'Ops! Houve um erro ao inscrevê-lo em nosso programa de recompensas. Por favor, tente novamente.',
-		SIGN_IN_UNSUCCESSFUL: 'Login sem sucesso',
-		REGISTRATION_FAILED: 'Cadastro falhou',
-		ERROR_IN_ENROLLING:
-			'Ops! Houve um erro ao inscrevê-lo em nosso programa de recompensas. Por favor, tente novamente.',
-	},
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'Quando você deseja ir?',

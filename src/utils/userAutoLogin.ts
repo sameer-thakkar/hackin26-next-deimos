@@ -1,8 +1,6 @@
 import { Dispatch } from 'react';
 import { destroyCookie, setCookie } from 'nookies';
 
-import { notify } from 'Components/common/notify';
-
 import { receiveUserDetails } from 'Actions/user';
 
 import { COOKIE, TIME } from 'Constants/constants';
@@ -46,7 +44,6 @@ export const autoLoginUserWithTokenUrl = async (
 			throw new Error('login failed!');
 		}
 	} catch (err) {
-		notify.showMembershipLoginError(err, 'login');
 		onFailure();
 		error(err);
 		return false;
