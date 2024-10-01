@@ -75,6 +75,7 @@ const withTM = moduleTranspiler([
 	'@headout/fresh-aer',
 	'@headout/brok',
 	'@headout/eevee',
+	'@headout/espeon',
 	'react-native-shadow-2',
 	'react-native-mask-input',
 ]); // pass the custom modules you would like to see transpiled;
