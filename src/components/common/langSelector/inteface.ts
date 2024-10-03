@@ -36,7 +36,7 @@ export type LanguageListItemProps = {
 	showLoading?: boolean;
 	tourObj: any;
 	currency: any;
-	isOpenDated: boolean;
+	isOpenDated?: boolean;
 	filterLanguage: string;
 	handleNonAvailableTour: (
 		closestAvailableStrDate: string,

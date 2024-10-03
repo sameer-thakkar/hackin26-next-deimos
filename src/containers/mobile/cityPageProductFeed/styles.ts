@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports
 import styled, { css, keyframes } from 'styled-components';
 
 export const StyledSkeletonFeedContainer = styled.div`

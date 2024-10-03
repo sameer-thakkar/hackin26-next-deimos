@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import Button from '@headout/aer/src/atoms/Button';
-import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
@@ -47,6 +46,7 @@ import {
 
 import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import { CTA_TYPE, MWEB_DRAWER_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 export const VariantCard = ({
 	tour,
@@ -276,6 +276,7 @@ export const VariantCard = ({
 						className='closest-availability'
 						data-qa-marker='swipe-sheet-variant-closest-availability-cta'
 						onClick={() => {
+							if (!closestAvailableStrDate) return;
 							handleNonAvailableTour(closestAvailableStrDate);
 							onTourSelect();
 						}}

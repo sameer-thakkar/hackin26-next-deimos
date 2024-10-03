@@ -52,7 +52,7 @@ interface AdditionalProperty {
 	value: string;
 }
 
-interface Tour {
+export interface Tour {
 	userFields: UserField[];
 	id: number;
 	name: string;
@@ -97,11 +97,11 @@ export type VariantCardProps = {
 	tourId: string;
 	tgid: string;
 	variantId: number;
-	closestAvailable: ClosestAvailable;
+	closestAvailable: ClosestAvailable | null;
 	tour: Tour;
 	inventory: Inventory;
 	scheduleInventory: Inventory;
-	offer: boolean;
+	offer?: boolean;
 	currency: any;
 	hasOtherPrices: boolean;
 	isAvailable: boolean;

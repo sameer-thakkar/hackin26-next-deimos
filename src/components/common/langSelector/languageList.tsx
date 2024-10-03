@@ -319,7 +319,7 @@ export const LanguageList = ({
 		const selectedTour = sortedVariantList.filter((tour: any) =>
 			getGuidedTourLanguageCodes(tour.tour).includes(languageSelected),
 		)[0];
-		if (!selectedTour.isAvailable && !selectByDefault) onTourClick?.(null);
+		if (!selectedTour?.isAvailable && !selectByDefault) onTourClick?.(null);
 	}, [selectedDate]);
 
 	useEffect(() => {
@@ -333,7 +333,7 @@ export const LanguageList = ({
 		);
 	}, [languageFilters, id, dispatch]);
 
-	if (Array.from(languageFilters?.keys())?.length === 1)
+	if (Array.from(languageFilters?.keys())?.length === 1) {
 		return (
 			<SingleLanguage data-qa-marker='single-language-banner'>
 				<div
@@ -354,7 +354,7 @@ export const LanguageList = ({
 				</div>
 			</SingleLanguage>
 		);
-
+	}
 	return (
 		<LanguageSelectorList data-qa-marker='guided-tour-language-selection-list'>
 			{Array.from(languageFilters?.keys())?.map(
