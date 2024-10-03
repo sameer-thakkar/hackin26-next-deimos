@@ -27,6 +27,7 @@ import 'dayjs/locale/zh-tw';
 import 'dayjs/locale/ar';
 import 'dayjs/locale/pl';
 import 'dayjs/locale/id';
+import 'dayjs/locale/ru';
 
 export const initGlobalLocale = ({
 	lang,
@@ -64,6 +65,7 @@ const langExportNameMap = {
 	ar: 'AR',
 	pl: 'PL',
 	id: 'ID',
+	ru: 'RU',
 };
 
 const langStrings = {
@@ -81,6 +83,7 @@ const langStrings = {
 	ar: () => import(`Static/labels/arabic`),
 	pl: () => import(`Static/labels/polish`),
 	id: () => import(`Static/labels/indonesian`),
+	ru: () => import('Static/labels/russian'),
 };
 
 export const getLocalizationLabels = async ({ lang }: { lang: string }) => {
