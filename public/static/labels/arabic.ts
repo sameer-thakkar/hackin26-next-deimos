@@ -708,11 +708,11 @@ export const AR = {
 	/* ********** Generic ******************* */
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'لماذا Headout?',
-	GWHS_TITLE_DESKTOP: 'لقد قمنا بخدمة أكثر من 30 ملايين ضيف ونحن هنا من أجلك',
+	GWHS_TITLE_DESKTOP: 'لقد قمنا بخدمة أكثر من 31 ملايين ضيف ونحن هنا من أجلك',
 	GWHS_TITLE_MOBILE: 'لماذا تثق في Headout؟',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '30 مليون+',
+			title: '31 مليون+',
 			description: 'عملاء سعداء عبر أكثر من 10000 تجربة',
 		},
 		{
@@ -732,7 +732,7 @@ export const AR = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '30 مليون+',
+			title: '31 مليون+',
 			description: 'عملاء سعداء عبر أكثر من 10000 تجرب',
 		},
 		{

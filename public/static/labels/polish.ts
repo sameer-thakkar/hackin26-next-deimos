@@ -705,11 +705,11 @@ export const PL = {
 	CNF_CASHBACK_ELIGIBLE: 'Przysługuje Ci rabat {0}',
 	GMHS_WHY_HEADOUT: 'Czemu Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Obsłużyliśmy ponad 30 milionów gości i jesteśmy do Twojej dyspozycji',
+		'Obsłużyliśmy ponad 31 milionów gości i jesteśmy do Twojej dyspozycji',
 	GWHS_TITLE_MOBILE: 'Czemu warto zaufać Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '30 milionów+',
+			title: '31 milionów+',
 			description: 'klientów zadowolonych z 10 000+ wycieczek',
 		},
 		{
@@ -729,7 +729,7 @@ export const PL = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '30 milionów+',
+			title: '31 milionów+',
 			description: 'klientów zadowolonych z 10 000+ wycieczek',
 		},
 		{
