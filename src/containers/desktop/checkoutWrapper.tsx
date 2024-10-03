@@ -64,6 +64,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 			booking,
 			pricing,
 		});
+
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 	}
 

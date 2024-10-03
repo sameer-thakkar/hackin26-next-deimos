@@ -9,6 +9,7 @@ import { Location } from 'Assets/svg/airportTransfers/search';
 import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
 import { Users } from 'Assets/svg/checkout/users';
 
+import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { formatUsingDayJS, localDateTimetoJSDate } from 'Utils/dateUtils';
 
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
@@ -58,6 +59,8 @@ export const AirportTransferItinerary = () => {
 	const date = formatUsingDayJS(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
 	const time = formatUsingDayJS(dateTime, 'LT');
 	const slotDescription = `${date} ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`;
+
+	useSyncStateToRoute(airportTransferState);
 
 	return (
 		<>

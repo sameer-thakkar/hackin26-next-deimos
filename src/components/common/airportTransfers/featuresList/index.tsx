@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import { SnowflakeIcon } from 'Assets/svg/airportTransfers/productCard';
@@ -12,41 +13,49 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const AirportTransferFeaturesList = () => (
 	<FeaturesContainer>
 		<PaddingWrapper>
-			<h4>All our transfers include</h4>
+			<h4>{strings.PRIVATE_AIRPORT_TRANSFER.ALL_TRANSFERS_INCLUDE}</h4>
 			<Item>
 				<SnowflakeIcon className='snowflake' />{' '}
-				<span>Air-Conditioned vehicles</span>
+				<span>{strings.PRIVATE_AIRPORT_TRANSFER.AIRCON_VEHICLES}</span>
 			</Item>
 
 			<Item>
-				<ClockIcon /> <span> Free 1 hr waiting time </span>
+				<ClockIcon className='clock-icon' />{' '}
+				<span>
+					{strings.PRIVATE_AIRPORT_TRANSFER.FREE_HOUR_WAITING}{' '}
+				</span>
 			</Item>
 			<Item>
-				<CarPlaneIcon /> <span> English speaking drivers</span>
+				<CarPlaneIcon />{' '}
+				<span>
+					{strings.PRIVATE_AIRPORT_TRANSFER.ENG_SPEAKING_DRIVER}
+				</span>
 			</Item>
 		</PaddingWrapper>
 
 		<PaddingWrapper>
-			<h4>How this works</h4>
+			<h4> {strings.PRIVATE_AIRPORT_TRANSFER.HOW_THIS_WORKS}</h4>
 
 			<Item>
 				<span className='number'>1 </span>
-				<span>Book Online</span>
+				<span>{strings.PRIVATE_AIRPORT_TRANSFER.BOOK_ONLINE}</span>
 			</Item>
 
 			<Item>
 				<span className='number'>2 </span>
-				<span>Receive confirmation</span>
+				<span>
+					{strings.PRIVATE_AIRPORT_TRANSFER.RECIEVE_CONFIRMATION}
+				</span>
 			</Item>
 
 			<Item>
 				<span className='number'>3 </span>
-				<span>Meet your driver</span>
+				<span>{strings.PRIVATE_AIRPORT_TRANSFER.MEET_DRIVER}</span>
 			</Item>
 
 			<Item>
 				<span className='number'>4 </span>
-				<span>Enjoy your ride</span>
+				<span>{strings.PRIVATE_AIRPORT_TRANSFER.ENJOY_RIDE}</span>
 			</Item>
 		</PaddingWrapper>
 	</FeaturesContainer>
@@ -58,7 +67,7 @@ const FeaturesContainer = styled.div`
 
 	padding: 1.5rem 0rem;
 
-	border-radius: 0.5rem;
+	border-radius: 12px;
 	background: rgba(248, 246, 255, 0.3);
 	border: 1px solid ${COLORS.GRAY.G6};
 
@@ -75,6 +84,10 @@ const FeaturesContainer = styled.div`
 
 	.snowflake path {
 		fill: ${COLORS.BRAND_COLORS.PURPS};
+	}
+
+	.clock-icon path {
+		stroke: ${COLORS.BRAND_COLORS.PURPS};
 	}
 
 	@media (max-width: 768px) {

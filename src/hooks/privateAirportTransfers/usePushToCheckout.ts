@@ -2,7 +2,7 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { trackEvent } from 'Utils/analytics';
-import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import {
 	getCurrentLanguageCode,
 	getPricing,
@@ -64,7 +64,14 @@ export const usePushToCheckout = ({
 			}),
 		);
 
-		bookingFlowReplace({
+		trackEvent({
+			eventName: 'Variant Card Clicked',
+			'Tour ID': tourId,
+			'Variant ID': variantId,
+			Ranking: index + 1,
+		});
+
+		bookingFlowPush({
 			id: productId,
 			lang: languageCode,
 			stage: BOOKING_FLOW_STAGE.CHECKOUT,
@@ -74,13 +81,6 @@ export const usePushToCheckout = ({
 			variantId,
 			couponCode,
 			airportTransferQuoteId: quoteId,
-		});
-
-		trackEvent({
-			eventName: 'Variant Card Clicked',
-			'Tour ID': tourId,
-			'Variant ID': variantId,
-			Ranking: index + 1,
 		});
 	};
 

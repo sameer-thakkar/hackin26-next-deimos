@@ -5,8 +5,10 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
+import PageLoader from 'Components/common/pageLoader';
 import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/dateTimeSelector';
 import { LocationPicker } from 'Components/desktop/airportTransfersSelectPage/locationPicker';
 import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
@@ -15,7 +17,6 @@ import {
 	TAirportTransfersSearchFormStatePartialUpdate,
 	useFetchTransferQuotes,
 } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
-import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
@@ -37,6 +38,8 @@ import { SearchResults } from './searchResults';
 import { MainContainer, SearchContainer } from './styles';
 
 const PrivateAirportTransfersSelectScreenDesktop = () => {
+	const [isLoading, setIsLoading] = useState(true);
+
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
 	);
@@ -56,8 +59,6 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 
 	const [hasSearchedOnce, setHasSearchedOnce] = useState(false);
 
-	useSyncStateToRoute(state);
-
 	// Search on mount if the form is complete
 	useEffect(() => {
 		if (
@@ -68,6 +69,7 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 			onSearch();
 			setHasSearchedOnce(true);
 		}
+		setIsLoading(false);
 	}, []);
 
 	const router = useRouter();
@@ -113,7 +115,7 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 	const searchWithUpdate = useCallback(
 		(update?: TAirportTransfersSearchFormStatePartialUpdate) => {
 			const shouldAutoSearchOnInputsChange =
-				hasSearchedOnce && !isSearchButtonDisabled;
+				hasSearchedOnce && isSearchFormComplete(state);
 
 			if (shouldAutoSearchOnInputsChange) {
 				onSearch(update);
@@ -144,6 +146,8 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 		<MainContainer>
 			<BookingFlowHeader />
 
+			{isLoading && <PageLoader />}
+
 			<SearchContainer $showLower={!hasResults}>
 				<PaddingWrapper>
 					<InputsWrapper>
@@ -167,8 +171,8 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 							className='search-button'
 							disabled={isSearchButtonDisabled}
 							onClick={handleSearch}
-							size='medium'
-							text={'Search'}
+							size='large'
+							text={strings.PRIVATE_AIRPORT_TRANSFER.SEARCH}
 						/>
 					</InputsWrapper>
 				</PaddingWrapper>
@@ -189,5 +193,4 @@ const PaddingWrapper = styled.div`
 	min-width: max-content;
 	margin: 0 auto;
 	height: 100%;
-	flex: 1;
 `;

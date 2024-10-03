@@ -3,6 +3,7 @@ import { RootStateOrAny, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
 
 import { LongRightArrowSVG } from 'Assets/svg/airportTransfers/productCard';
@@ -37,7 +38,9 @@ export function SearchSummary() {
 
 	return (
 		<SearchResultSummaryContainer>
-			<p className='title'>Showing TRANSFERS FOR</p>
+			<p className='title'>
+				{strings.PRIVATE_AIRPORT_TRANSFER.SHOWING_TRANSFERS_FOR}
+			</p>
 
 			<div className='route'>
 				<span data-qa-marker='source-address'>{sourceAddress}</span>{' '}
@@ -54,7 +57,7 @@ export function SearchSummary() {
 }
 
 export const SearchResultSummaryContainer = styled.div`
-	margin-bottom: 1.5rem;
+	margin-bottom: 2rem;
 
 	grid-column: span 2;
 

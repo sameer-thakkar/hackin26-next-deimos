@@ -416,6 +416,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
+
 		if (!isFetchingBreakup && !breakup) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })

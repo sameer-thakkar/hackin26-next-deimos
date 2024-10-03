@@ -2273,7 +2273,6 @@ export const airportTransferState = {
 		},
 		paxAndLuggage: {
 			PASSENGERS: 2,
-			LUGGAGE: 2,
 		},
 		pickupDate: '2024-03-16',
 		pickupTime: '00:30:00',

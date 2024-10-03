@@ -798,19 +798,28 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 	const isCombo = isComboVariant(pricing, variantId);
 
-	let airportTransferQuoteId: string | null = null;
+	let airportTransferQuoteIdFromQuery: string | null = null;
 	// Airport transfer Checkout flow
 	if (isPrivateAirportTransferFlow) {
-		airportTransferQuoteId = query[
+		airportTransferQuoteIdFromQuery = query[
 			QUERY_PARAM.AIRPORT_TRANSFER_QUOTE_ID
 		] as string;
 
-		await store.dispatch(
-			setAirportTransfersBookingQuoteId({
+		if (airportTransferQuoteIdFromQuery) {
+			await store.dispatch(
+				setAirportTransfersBookingQuoteId({
+					id,
+					quoteId: airportTransferQuoteIdFromQuery,
+				}),
+			);
+			onDateChange({ id, date: dateFromUrl });
+			onSetBookingSlot({
 				id,
-				quoteId: airportTransferQuoteId,
-			}),
-		);
+				tourId: tourIdFromUrl,
+				pricing,
+				time: timeFromUrl,
+			});
+		}
 	}
 
 	if (isPrivateAirportTransferFlow) {
@@ -1523,7 +1532,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				lang: lang,
 				variantId,
 				isPaxOnSelectPage,
-				airportTransferQuoteId,
+				airportTransferQuoteId: airportTransferQuoteIdFromQuery,
 			},
 			product,
 			deviceType,

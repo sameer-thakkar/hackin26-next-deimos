@@ -3,8 +3,6 @@ import styled from 'styled-components';
 
 import { Shimmer } from 'Components/common/airportTransfers/selectPage/styles';
 
-import { DashedSeparator } from './style';
-
 const Line = styled(Shimmer)<{ $width?: string }>`
 	height: 1rem;
 	width: ${props => props.$width || '18.9375rem'};
@@ -72,8 +70,6 @@ export const ProductCardSkeleton = () => {
 					<Line $width='17rem' />
 				</StyledDiv>
 			</MainContent>
-
-			<DashedSeparator />
 
 			<RightContent>
 				<Line $width='14.7rem' />

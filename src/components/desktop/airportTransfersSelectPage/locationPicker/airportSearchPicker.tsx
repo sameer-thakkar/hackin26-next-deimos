@@ -29,6 +29,7 @@ export type TLocationSearchProps = {
 	dropdownListIcon: ReactNode;
 	topText: string;
 	placeholder: string;
+	selectedTab: 'AIRPORT_DROPOFF' | 'AIRPORT_PICKUP';
 	onChange: (update: TAirportTransfersSearchFormStatePartialUpdate) => void;
 };
 
@@ -37,6 +38,7 @@ export function AirportSearchPicker({
 	dropdownListIcon,
 	topText,
 	placeholder,
+	selectedTab,
 	onChange,
 }: TLocationSearchProps) {
 	const airportData = useSelector<
@@ -70,11 +72,14 @@ export function AirportSearchPicker({
 	};
 
 	const handleFieldClick = () => {
-		setShowDropdown(true);
+		setShowDropdown(!showDropdown);
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-			'Field Name': 'Airport Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Pickup location'
+					: 'Dropoff location',
 		});
 	};
 
@@ -98,7 +103,10 @@ export function AirportSearchPicker({
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
-			'Field Name': 'Airport Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Pickup location'
+					: 'Dropoff location',
 			'Field Value': value.airportName,
 		});
 	};
@@ -113,9 +121,7 @@ export function AirportSearchPicker({
 		<LocationSearchWrapper ref={locationDropdownRef} className='field'>
 			<IconWrapper>{fieldIcon}</IconWrapper>
 
-			<TopText $shouldDim={!!inputValue || showDropdown}>
-				{topText}
-			</TopText>
+			<TopText $shouldDim={!!inputValue}>{topText}</TopText>
 
 			<StyledInput
 				aria-autocomplete='list'

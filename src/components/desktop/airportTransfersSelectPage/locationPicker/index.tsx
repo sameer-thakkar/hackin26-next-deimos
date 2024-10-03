@@ -1,8 +1,9 @@
+import { strings } from '@headout/aqua';
+
 import {
 	LocationPickerContainer,
 	SwapButton,
 } from 'Components/common/airportTransfers/selectPage/styles';
-import LoadingDots from 'Components/common/loadingDots';
 
 import {
 	AirplaneFilledGray,
@@ -13,6 +14,9 @@ import {
 } from 'Assets/svg/airportTransfers/search';
 
 import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 import { AirportSearchPicker } from './airportSearchPicker';
 import { TLocationPickerProps } from './interface';
@@ -38,20 +42,30 @@ export const LocationPicker = ({
 					? 'AIRPORT_DROPOFF'
 					: 'AIRPORT_PICKUP',
 		});
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+			'Field Name': 'Reverse Locations',
+		});
 	};
 
 	return (
 		<LocationPickerContainer $reverse={selectedTab === 'AIRPORT_DROPOFF'}>
 			<AirportSearchPicker
 				fieldIcon={<AirplaneOutlineIcon />}
-				dropdownListIcon={<AirplaneFilledGray />}
+				dropdownListIcon={<AirplaneOutlineIcon />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
-						? 'Where from?'
-						: 'Where to?'
+						? strings.PRIVATE_AIRPORT_TRANSFER.FROM
+						: strings.PRIVATE_AIRPORT_TRANSFER.TO
 				}
-				placeholder='Search Airports'
+				placeholder={
+					selectedTab === 'AIRPORT_PICKUP'
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP
+						: strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF
+				}
 				onChange={onChange}
+				selectedTab={selectedTab}
 			/>
 
 			<SwapButton
@@ -63,19 +77,20 @@ export const LocationPicker = ({
 			</SwapButton>
 
 			<LocationSearch
-				fieldIcon={<LocationIcon />}
+				fieldIcon={<LocationIcon className='location-icon-svg' />}
 				dropdownListIcon={<LocationFilledGray />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
-						? 'Where to?'
-						: 'Where from?'
+						? strings.PRIVATE_AIRPORT_TRANSFER.TO
+						: strings.PRIVATE_AIRPORT_TRANSFER.FROM
 				}
 				placeholder={
 					selectedTab === 'AIRPORT_PICKUP'
-						? 'Search Destinations'
-						: 'Search Pick-ups'
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF
+						: strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP
 				}
 				onChange={onChange}
+				selectedTab={selectedTab}
 			/>
 		</LocationPickerContainer>
 	);

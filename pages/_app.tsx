@@ -124,6 +124,7 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	BOOKING_FLOW_TYPE,
 	COOKIE,
 	EVENTS,
 	GLOBAL_CITY_CODE,
@@ -341,7 +342,19 @@ class AppElements extends App<Props> {
 	componentMountedRouteStopHandler = () => {
 		this.setState({ pageLoaded: true });
 	};
+	routeChangeErrorHandler = (error: any) => {
+		const flowType = getProduct(
+			this.props.store.getState(),
+			Router.query.id,
+		)?.flowType;
 
+		if (
+			error?.cancelled &&
+			flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER
+		) {
+			this.setState({ pageLoaded: true });
+		}
+	};
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown, experiments } = this.props;
@@ -401,6 +414,7 @@ class AppElements extends App<Props> {
 			'routeChangeComplete',
 			this.componentMountedRouteStopHandler,
 		);
+		Router.events.on('routeChangeError', this.routeChangeErrorHandler);
 		saveAffiliateParamsToCookies();
 		removeMultiplePageQueries([
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
@@ -486,6 +500,7 @@ class AppElements extends App<Props> {
 			'routeChangeComplete',
 			this.componentMountedRouteStopHandler,
 		);
+		Router.events.off('routeChangeError', this.routeChangeErrorHandler);
 	}
 
 	getPageSpecificProperties = (state: any) => {

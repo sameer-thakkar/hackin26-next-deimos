@@ -212,9 +212,7 @@ describe('bookingItineraryCard', () => {
 		expect(
 			screen.getByText('Private Transfers from/to Haneda Airport'),
 		).toBeInTheDocument();
-		expect(
-			screen.getByText('2 Adults, 2 luggage pieces'),
-		).toBeInTheDocument();
+		expect(screen.getByText('2 Adults')).toBeInTheDocument();
 		expect(screen.getByText('Headout credits')).toBeInTheDocument();
 		expect(screen.getByText('- ₩10,648')).toBeInTheDocument();
 		expect(

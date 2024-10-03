@@ -63,18 +63,12 @@ type TPaxTypeMap = {
 	[key: string]: number;
 };
 
-type TLuggage = {
-	count: number;
-	luggageType: string;
-};
-
 type TTripInfo = {
 	tripType: 'FROM_AIRPORT' | 'TO_AIRPORT';
 	sourceAddress: TAddress;
 	destinationAddress: TAddress;
 	pickupDateTime: string;
 	paxTypeMap: TPaxTypeMap;
-	luggage: TLuggage[];
 };
 
 export type TAirportTransfersFetchQuotesPayload = {
@@ -135,9 +129,6 @@ export const getFetchQuotesPayload = (
 			},
 			pickupDateTime,
 			paxTypeMap: { ADULT: state.paxAndLuggage.PASSENGERS },
-			luggage: [
-				{ count: state.paxAndLuggage.LUGGAGE, luggageType: 'CHECKED' },
-			],
 		},
 		currencyCode,
 	};
@@ -191,7 +182,7 @@ export const parseQueryParams = (search: string) => {
 	return params;
 };
 
-export const pushStateToQuery = (query: Record<string, any>) => {
+export const pushStateToQuery = async (query: Record<string, any>) => {
 	const existingQuery = Router.query;
 
 	// Stringify object values within the query
@@ -204,7 +195,7 @@ export const pushStateToQuery = (query: Record<string, any>) => {
 		]),
 	);
 
-	Router.push(
+	Router.replace(
 		{
 			pathname: Router.pathname,
 			query: {

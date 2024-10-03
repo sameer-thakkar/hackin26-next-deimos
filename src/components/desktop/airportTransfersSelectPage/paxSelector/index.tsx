@@ -1,5 +1,7 @@
-import React, { Dispatch, forwardRef, useEffect } from 'react';
+import React, { Dispatch, forwardRef, useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { strings } from '@headout/aqua';
 
 import NumberPicker from 'Components/common/numberPicker';
 
@@ -9,6 +11,7 @@ import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirp
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
+import { debounce } from 'Utils/gen';
 
 import {
 	setPaxAndLuggage,
@@ -57,10 +60,14 @@ export const PaxSelector = ({
 		}
 	}, [currentFormStep, paxAndLuggage.PASSENGERS]);
 
-	const fieldString = `${paxAndLuggage.PASSENGERS} Adult, ${paxAndLuggage.LUGGAGE} Luggage`;
+	const fieldString = `${paxAndLuggage.PASSENGERS}  ${
+		paxAndLuggage.PASSENGERS > 1
+			? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
+			: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
+	}`;
 
 	const handleFieldClick = () => {
-		setIsPaxSelectOpen(true);
+		setIsPaxSelectOpen(!isPaxSelectOpen);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Passengers',
@@ -68,18 +75,22 @@ export const PaxSelector = ({
 	};
 
 	return (
-		<PaxSelectorContainer $isFocused={isPaxSelectOpen}>
+		<PaxSelectorContainer
+			$isFocused={isPaxSelectOpen}
+			ref={paxSelectDropdownRef}
+		>
 			<Field
 				icon={<PAXIcon />}
 				onClick={handleFieldClick}
-				title='Passengers'
-				placeholderTitle='Select'
+				title={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
+				placeholderTitle={strings.PRIVATE_AIRPORT_TRANSFER.ADD_GUESTS}
 				value={fieldString}
+				isFocused={isPaxSelectOpen}
+				qaMarker='Passengers-field'
 			/>
 
 			{isPaxSelectOpen ? (
 				<PaxSelectDropdown
-					ref={paxSelectDropdownRef}
 					paxAndLuggage={paxAndLuggage}
 					onChange={onChange}
 				/>
@@ -87,23 +98,6 @@ export const PaxSelector = ({
 		</PaxSelectorContainer>
 	);
 };
-
-const PAX_OPTIONS = [
-	{
-		label: 'Adult/Child',
-		key: 'PASSENGERS',
-		description: '',
-		min: 1,
-		max: AIRPORT_TRANSFERS_MAX_PAX,
-	},
-	{
-		label: 'Luggage',
-		key: 'LUGGAGE',
-		description: 'Medium-sized luggage',
-		min: 0,
-		max: AIRPORT_TRANSFERS_MAX_PAX,
-	},
-];
 
 const PaxSelectDropdown = forwardRef<
 	HTMLDivElement,
@@ -115,14 +109,14 @@ const PaxSelectDropdown = forwardRef<
 	}
 >(function PaxSelectDropdownWithoutRef({ paxAndLuggage, onChange }, ref) {
 	const dispatch = useDispatch<Dispatch<TAirportTransfersSearchActions>>();
+	const onChangeD = useCallback(
+		debounce(onChange, 150) as typeof onChange,
+		[],
+	);
 
 	const handlePassengerChange = (value: number) => {
 		const update = {
 			PASSENGERS: value,
-			LUGGAGE:
-				paxAndLuggage.LUGGAGE === paxAndLuggage.PASSENGERS
-					? value
-					: paxAndLuggage.LUGGAGE,
 		};
 
 		dispatch(setPaxAndLuggage(update));
@@ -136,7 +130,7 @@ const PaxSelectDropdown = forwardRef<
 			return;
 		}
 
-		onChange({
+		onChangeD({
 			paxAndLuggage: update,
 		});
 
@@ -147,27 +141,15 @@ const PaxSelectDropdown = forwardRef<
 		});
 	};
 
-	const handleLuggageChange = (value: number) => {
-		if (value === paxAndLuggage.LUGGAGE) {
-			return;
-		}
-
-		dispatch(setPaxAndLuggage({ LUGGAGE: value }));
-
-		pushStateToQuery({
-			paxAndLuggage: {
-				...paxAndLuggage,
-				LUGGAGE: value,
-			},
-		});
-
-		onChange({
-			paxAndLuggage: {
-				...paxAndLuggage,
-				LUGGAGE: value,
-			},
-		});
-	};
+	const PAX_OPTIONS = [
+		{
+			label: strings.PRIVATE_AIRPORT_TRANSFER.GUESTS,
+			key: 'PASSENGERS',
+			description: '',
+			min: 1,
+			max: AIRPORT_TRANSFERS_MAX_PAX,
+		},
+	];
 
 	return (
 		<PaxSelectDropdownContainer
@@ -182,11 +164,7 @@ const PaxSelectDropdown = forwardRef<
 					min={min}
 					max={max}
 					value={paxAndLuggage[key as keyof typeof paxAndLuggage]}
-					setValue={
-						key === 'PASSENGERS'
-							? handlePassengerChange
-							: handleLuggageChange
-					}
+					setValue={handlePassengerChange}
 				/>
 			))}
 		</PaxSelectDropdownContainer>

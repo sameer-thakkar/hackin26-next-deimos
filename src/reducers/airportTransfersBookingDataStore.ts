@@ -37,7 +37,6 @@ export type TAirportTransfersSearchFormState = {
 	};
 	paxAndLuggage: {
 		PASSENGERS: number;
-		LUGGAGE: number;
 	};
 	pickupDate: string;
 	pickupTime: string;
@@ -64,7 +63,6 @@ const initialState: TAirportTransfersSearchFormState = {
 	},
 	paxAndLuggage: {
 		PASSENGERS: 1,
-		LUGGAGE: 1,
 	},
 	pickupDate: '',
 	pickupTime: '',
@@ -74,9 +72,9 @@ const initialState: TAirportTransfersSearchFormState = {
 const formStepsOrder: TSearchFormStep[] = [
 	'sourceAddress',
 	'destinationAddress',
-	'paxAndLuggage',
 	'pickupDate',
 	'pickupTime',
+	'paxAndLuggage',
 ];
 
 export const airportTransfersBookingDataStore = (

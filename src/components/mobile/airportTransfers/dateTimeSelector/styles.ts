@@ -3,8 +3,8 @@ import styled from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
 
-const LIST_ITEM_HEIGHT = 5;
-const PADDING_LIST_ITEM_HEIGHT = 6.25;
+const LIST_ITEM_HEIGHT = 3.125;
+const PADDING_LIST_ITEM_HEIGHT = 3.90625;
 
 export const TimePickerWrapper = styled.div`
 	position: relative;
@@ -70,7 +70,7 @@ export const TimePickerWrapper = styled.div`
 
 		width: calc(100% - 3rem);
 		left: 1.5rem;
-		top: calc(50% - 1.4063rem);
+		top: calc(50% - 1.55rem);
 		border-radius: 0.1875rem;
 
 		z-index: 0;

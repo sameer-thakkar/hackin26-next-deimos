@@ -2,7 +2,10 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { strings } from '@headout/aqua';
 import { COLORS } from '@headout/fresh-aer';
+
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -27,14 +30,14 @@ export const BottomSheetNavigation = ({
 			))}
 		</div>
 		<button className='back' onClick={handleBackClick}>
-			Back
+			{capitalizeFirstLetter(strings.CMN_BACK.toLowerCase())}
 		</button>
 		<button
 			className='next'
 			onClick={handleNextClick}
 			disabled={isNextDisabled}
 		>
-			Next
+			{capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
 		</button>
 	</Navigation>
 );
@@ -43,7 +46,7 @@ const Navigation = styled.div`
 	background: white;
 	position: absolute;
 	bottom: 0;
-	width: 100%;
+	width: calc(100% + 1rem);
 	padding: 1rem 1.5rem 0;
 	margin: 0 -1.5rem;
 
@@ -53,7 +56,7 @@ const Navigation = styled.div`
 	grid-column-gap: 0.5rem;
 	grid-row-gap: 0.625rem;
 
-	box-shadow: 0px -2px 12px 0px rgba(12, 9, 9, 0.1);
+	box-shadow: 0px -2px 12px 0px rgba(84, 84, 84, 0.1);
 
 	z-index: 99;
 

@@ -259,7 +259,7 @@ export function formatData(data: {
 		time,
 		airportData,
 		locationData,
-		paxAndLuggage: { PASSENGERS, LUGGAGE },
+		paxAndLuggage: { PASSENGERS },
 		transferType,
 	} = data;
 
@@ -274,8 +274,6 @@ export function formatData(data: {
 		dateTimeString: formattedDate,
 		from: transferType === 'AIRPORT_DROPOFF' ? addressText : airportName,
 		to: transferType === 'AIRPORT_DROPOFF' ? airportName : addressText,
-		paxSelectionText: `${PASSENGERS} Adult${
-			PASSENGERS > 1 ? 's' : ''
-		}, ${LUGGAGE} luggage piece${LUGGAGE > 1 ? 's' : ''}`,
+		paxSelectionText: `${PASSENGERS} Adult${PASSENGERS > 1 ? 's' : ''}`,
 	};
 }

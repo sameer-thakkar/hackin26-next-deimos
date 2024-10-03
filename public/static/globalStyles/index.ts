@@ -58,7 +58,7 @@ export const globalStyles = defineGlobalStyles({
 		borderCollapse: 'collapse',
 	},
 	'.content-main': {
-		minHeight: '100vh',
+		minHeight: '100svh',
 	},
 	'table td,\n  table th': { padding: '0', verticalAlign: 'top' },
 	'.clearfix:after': {

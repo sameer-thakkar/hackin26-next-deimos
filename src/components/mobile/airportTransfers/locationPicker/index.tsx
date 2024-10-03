@@ -3,12 +3,15 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
+import { strings } from '@headout/aqua';
+
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
 import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
 import { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
 
+import { NoResultsCarSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 import {
 	AirplaneFilledGray,
 	AirplaneOutlineIcon,
@@ -16,6 +19,7 @@ import {
 	LocationIcon,
 	SwapIcon,
 } from 'Assets/svg/airportTransfers/search';
+import { LocationPinIcon } from 'Assets/svg/bookingPage';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
 import { useGooglePlacesSearch } from 'Hooks/privateAirportTransfers/useGooglePlacesSearch';
@@ -76,7 +80,10 @@ export const LocationPickerMobile = ({
 		if (isAirportSearchOpen) {
 			trackEvent({
 				eventName: 'Select Page Drawer Open',
-				'Drawer Type': 'Airport selection',
+				'Drawer Type':
+					selectedTab === 'AIRPORT_PICKUP'
+						? 'Pickup location'
+						: 'Dropoff location',
 			});
 		}
 	}, [isAirportSearchOpen]);
@@ -85,7 +92,10 @@ export const LocationPickerMobile = ({
 		if (isLocationSearchOpen) {
 			trackEvent({
 				eventName: 'Select Page Drawer Open',
-				'Drawer Type': 'Location selection',
+				'Drawer Type':
+					selectedTab === 'AIRPORT_PICKUP'
+						? 'Dropoff location'
+						: 'Pickup location',
 			});
 		}
 	}, [isLocationSearchOpen]);
@@ -99,7 +109,10 @@ export const LocationPickerMobile = ({
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-			'Field Name': 'Airport Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Pickup location'
+					: 'Dropoff location',
 		});
 	}
 
@@ -112,7 +125,10 @@ export const LocationPickerMobile = ({
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-			'Field Name': 'Location Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Dropoff location'
+					: 'Pickup location',
 		});
 	}
 
@@ -122,9 +138,14 @@ export const LocationPickerMobile = ({
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			[ANALYTICS_PROPERTIES.LABEL]: 'Back',
-			'Drawer Type': `${
-				isAirportSearchOpen ? 'Airport' : 'Location'
-			} selection`,
+			'Drawer Type':
+				selectedTab === 'AIRPORT_PICKUP'
+					? isAirportSearchOpen
+						? 'Pickup location'
+						: 'Dropoff location'
+					: isAirportSearchOpen
+					? 'Dropoff location'
+					: 'Pickup location',
 		});
 	}
 
@@ -134,9 +155,14 @@ export const LocationPickerMobile = ({
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			[ANALYTICS_PROPERTIES.LABEL]: 'Next',
-			'Drawer Type': `${
-				isAirportSearchOpen ? 'Airport' : 'Location'
-			} selection`,
+			'Drawer Type':
+				selectedTab === 'AIRPORT_PICKUP'
+					? isAirportSearchOpen
+						? 'Pickup location'
+						: 'Dropoff location'
+					: isAirportSearchOpen
+					? 'Dropoff location'
+					: 'Pickup location',
 		});
 	}
 
@@ -158,6 +184,11 @@ export const LocationPickerMobile = ({
 				? 'AIRPORT_DROPOFF'
 				: 'AIRPORT_PICKUP',
 		);
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
+			'Field Name': 'Reverse Locations',
+		});
 	}
 
 	async function onSelectAirport(
@@ -174,7 +205,10 @@ export const LocationPickerMobile = ({
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
-			'Field Name': 'Airport Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Pickup location'
+					: 'Dropoff location',
 			'Field Value': value.airportName,
 		});
 	}
@@ -183,19 +217,37 @@ export const LocationPickerMobile = ({
 		dispatch(setCurrentFormStep(null));
 	}
 
-	const placeholderConfig = {
+	const topLabelConfig = {
 		AIRPORT_PICKUP: {
-			firstInputPlaceholder: 'Pick-up location',
-			secondInputPlaceholder: 'Dropoff location',
+			firstInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.FROM,
+			secondInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.TO,
 		},
 		AIRPORT_DROPOFF: {
-			firstInputPlaceholder: 'Dropoff location',
-			secondInputPlaceholder: 'Pick-up location',
+			firstInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.TO,
+			secondInputTopLabel: strings.SHARED_AIRPORT_TRANSFER.FROM,
+		},
+	};
+
+	const placeholderConfig = {
+		AIRPORT_PICKUP: {
+			firstInputPlaceholder:
+				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP,
+			secondInputPlaceholder:
+				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF,
+		},
+		AIRPORT_DROPOFF: {
+			firstInputPlaceholder:
+				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF,
+			secondInputPlaceholder:
+				strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP,
 		},
 	};
 
 	const { firstInputPlaceholder, secondInputPlaceholder } =
 		placeholderConfig[selectedTab];
+
+	const { firstInputTopLabel, secondInputTopLabel } =
+		topLabelConfig[selectedTab];
 
 	return (
 		<StyledLocationPickerContainer
@@ -203,9 +255,14 @@ export const LocationPickerMobile = ({
 		>
 			<Field
 				icon={<AirplaneOutlineIcon />}
-				placeholder={firstInputPlaceholder}
+				placeholder={
+					airportData.airportName
+						? firstInputTopLabel
+						: firstInputPlaceholder
+				}
 				value={airportData.airportName}
 				onClick={handleAirportFieldClick}
+				qaMarker='input-Pick-up location'
 				readOnly
 			/>
 
@@ -215,7 +272,7 @@ export const LocationPickerMobile = ({
 					onCloseSheet={onBottomSheetClose}
 					selectedOption={airportData}
 					onOptionSelect={onSelectAirport}
-					listIcon={<AirplaneFilledGray />}
+					listIcon={<AirplaneOutlineIcon />}
 					navigation={
 						<BottomSheetNavigation
 							handleBackClick={handleBackClick}
@@ -240,9 +297,10 @@ export const LocationPickerMobile = ({
 			<Conditional if={isLocationSearchOpen}>
 				<SearchAndSelectLocation
 					heading={secondInputPlaceholder}
-					listIcon={<LocationFilledGray />}
+					listIcon={<LocationPinIcon />}
 					onCloseSheet={onBottomSheetClose}
 					selectedOption={locationData.addressText}
+					selectedTab={selectedTab}
 					navigation={
 						<BottomSheetNavigation
 							handleBackClick={handleBackClick}
@@ -258,10 +316,15 @@ export const LocationPickerMobile = ({
 
 			<Field
 				readOnly
-				icon={<LocationIcon />}
-				placeholder={secondInputPlaceholder}
+				icon={<LocationIcon className='location-icon-svg' />}
+				placeholder={
+					locationData.addressText
+						? secondInputTopLabel
+						: secondInputPlaceholder
+				}
 				value={locationData?.addressText}
 				onClick={handleLocationFieldClick}
+				qaMarker='input-Dropoff location'
 			/>
 		</StyledLocationPickerContainer>
 	);
@@ -351,7 +414,10 @@ const SearchAndSelectLocation = (
 
 				trackEvent({
 					eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
-					'Field Name': 'Location Field',
+					'Field Name':
+						props.selectedTab === 'AIRPORT_PICKUP'
+							? 'Dropoff location'
+							: 'Pickup location',
 					'Field Value': addressText,
 				});
 			})
@@ -366,7 +432,15 @@ const SearchAndSelectLocation = (
 				onQueryChange={setQuery}
 				onOptionSelect={handleOptionSelect}
 				{...props}
-				noResults={hasNoResults ? <NoResults /> : null}
+				noResults={
+					hasNoResults ? (
+						<NoResults
+							title='No results found'
+							description='We could not find results for your search.'
+							image={<NoResultsCarSVG />}
+						/>
+					) : null
+				}
 				loading={isLoading ? <LoadingDots /> : null}
 			/>
 		</>

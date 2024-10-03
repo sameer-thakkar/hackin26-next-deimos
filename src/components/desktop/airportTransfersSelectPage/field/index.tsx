@@ -10,18 +10,23 @@ export const Field = ({
 	placeholderTitle,
 	onClick,
 	value,
+	isFocused,
+	qaMarker,
 }: {
 	icon: ReactNode;
 	title: string;
 	placeholderTitle: string;
 	value?: string;
 	onClick?: () => void;
+	isFocused?: boolean;
+	qaMarker?: string;
 }) => (
 	<FieldContainer
 		onClick={onClick}
 		className='field'
-		data-qa-marker={title + '-field'}
+		data-qa-marker={qaMarker ? qaMarker : title + '-field'}
 		date-qa-marker-value={value}
+		$isFocused={isFocused}
 	>
 		{icon}
 		<Title $shouldDim={!!value}>{title}</Title>

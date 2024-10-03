@@ -6,6 +6,8 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { strings } from '@headout/aqua';
+
 import Conditional from 'Components/common/conditional';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -28,7 +30,7 @@ import { setBookingDate, setBookingTime } from 'Actions/booking';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
-	MWEB_BOTTOM_SHEET_HEIGHT_PERCENT,
+	MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS,
 	TIME_FORMAT,
 	TIME_FORMAT_DISPLAY,
 } from 'Constants/airportTransfers';
@@ -65,7 +67,7 @@ export const DateTimeSelectorMobile = () => {
 		if (isDateSelectOpen) {
 			trackEvent({
 				eventName: 'Select Page Drawer Open',
-				'Drawer Type': 'Date selection',
+				'Drawer Type': 'Pickup date',
 			});
 		}
 	}, [isDateSelectOpen]);
@@ -74,7 +76,7 @@ export const DateTimeSelectorMobile = () => {
 		if (isTimeSelectOpen) {
 			trackEvent({
 				eventName: 'Select Page Drawer Open',
-				'Drawer Type': 'Time selection',
+				'Drawer Type': 'Pickup time"',
 			});
 		}
 	}, [isTimeSelectOpen]);
@@ -86,7 +88,7 @@ export const DateTimeSelectorMobile = () => {
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-			'Field Name': type === 'date' ? 'Pickup Date' : 'Pickup Time',
+			'Field Name': type === 'date' ? 'Pickup date' : 'Pickup time',
 		});
 	};
 
@@ -96,7 +98,7 @@ export const DateTimeSelectorMobile = () => {
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			[ANALYTICS_PROPERTIES.LABEL]: 'Back',
-			'Drawer Type': `${isDateSelectOpen ? 'Date' : 'Time'} selection`,
+			'Drawer Type': isDateSelectOpen ? 'Pickup date' : 'Pickup time',
 		});
 	};
 
@@ -117,21 +119,21 @@ export const DateTimeSelectorMobile = () => {
 			),
 		);
 
-		dispatch(setCurrentFormStep(null));
+		dispatch(searchFormNextStep());
 	};
 
 	const handleNextClick = () => {
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			[ANALYTICS_PROPERTIES.LABEL]: 'Next',
-			'Drawer Type': `${isDateSelectOpen ? 'Date' : 'Time'} selection`,
+			'Drawer Type': isDateSelectOpen ? 'Pickup date' : 'Pickup time',
 		});
 
 		if (isDateSelectOpen) {
 			dispatch(searchFormNextStep());
 			return;
 		}
-		// Last step, just close the popup
+
 		handleTimeSelectClose();
 	};
 
@@ -172,17 +174,24 @@ export const DateTimeSelectorMobile = () => {
 		<DateTimeContainer>
 			<Field
 				icon={<CalendarIcon />}
-				placeholder='Pickup Date'
+				placeholder={
+					!pickupDate
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE
+						: strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_DATE
+				}
+				qaMarker='input-Pickup Date'
 				onClick={() => handleFieldClick('date')}
-				value={pickupDate ? getMobileOrdinatedDate(pickupDate) : ''}
+				value={
+					pickupDate ? dayjs(pickupDate).format('MMM D, YYYY') : ''
+				}
 				readOnly
 			/>
 
 			<Conditional if={isDateSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+					popupHeight={'80svh'}
 					onClose={() => dispatch(setCurrentFormStep(null))}
-					heading='Pickup Date'
+					heading={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE}
 					showCloseButton
 				>
 					<BasicCalendarMobile
@@ -191,7 +200,7 @@ export const DateTimeSelectorMobile = () => {
 					/>
 
 					<BottomSheetNavigation
-						currentStepNumber={3}
+						currentStepNumber={2}
 						handleBackClick={handleBackClick}
 						handleNextClick={handleNextClick}
 						isNextDisabled={!pickupDate}
@@ -201,17 +210,22 @@ export const DateTimeSelectorMobile = () => {
 
 			<Field
 				icon={<ClockIcon />}
-				placeholder='Pickup Time'
+				placeholder={
+					!pickupTime
+						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME
+						: strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME
+				}
 				onClick={() => handleFieldClick('time')}
 				readOnly
 				value={displayTime}
+				qaMarker='input-Pickup Time'
 			/>
 
 			<Conditional if={isTimeSelectOpen}>
 				<SlideUpPopup
-					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_PERCENT}
+					popupHeight={MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS}
 					onClose={handleTimeSelectClose}
-					heading='Pickup Time'
+					heading={strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME}
 					showCloseButton
 				>
 					<ScrollableTimePicker
@@ -220,7 +234,7 @@ export const DateTimeSelectorMobile = () => {
 					/>
 
 					<BottomSheetNavigation
-						currentStepNumber={4}
+						currentStepNumber={3}
 						handleBackClick={handleBackClick}
 						handleNextClick={handleNextClick}
 						isNextDisabled={false}

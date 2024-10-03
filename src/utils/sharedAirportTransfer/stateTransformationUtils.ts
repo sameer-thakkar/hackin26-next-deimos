@@ -2,6 +2,10 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
+import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { log } from 'Utils/logUtils';
+
+import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { filterTourPropertiesMap } from './filteringUtils';
@@ -60,13 +64,28 @@ export const getAvailableTourIdPropertiesMap = (
 export const getAvailablePropertyValues = (
 	tourIdPropertiesMap: TTourIdPropertiesMap,
 	propertyType: string,
-) =>
-	new Set(
-		Object.values(tourIdPropertiesMap)
-			.flat()
-			.filter(v => v.type === propertyType)
-			.map(v => v.value),
-	);
+) => {
+	try {
+		return new Set(
+			Object.values(tourIdPropertiesMap)
+				.flat()
+				.filter(v => v.type === propertyType)
+				.map(v => v.value),
+		);
+	} catch (error) {
+		sendCoralogixLog({
+			title: 'Additional Tour properties not configured correctly for shared airport transfers',
+			severity: LOG_LEVELS.ERROR as any,
+			methodName: 'getAvailablePropertyValues',
+			metaData: { tourIdPropertiesMap, propertyType },
+			category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+		});
+
+		throw new Error(
+			'Additional Tour properties not configured correctly for shared airport transfers',
+		);
+	}
+};
 
 export const getInitialSelectionState = ({
 	allAvailableTourIdPropertiesMap,

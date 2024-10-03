@@ -2,6 +2,8 @@ import { forwardRef, ReactNode } from 'react';
 
 import Conditional from 'Components/common/conditional';
 
+import { CloseMin } from 'Assets/svg/selectScreen';
+
 import { FieldWrapper, IconWrapper, InputDisplay } from '../styles';
 
 export const Field = forwardRef<
@@ -14,6 +16,9 @@ export const Field = forwardRef<
 		value?: string;
 		readOnly?: boolean;
 		onFocus?: () => void;
+		showClearButton?: boolean;
+		onClear?: () => void;
+		qaMarker?: string;
 	}
 >(
 	(
@@ -25,6 +30,9 @@ export const Field = forwardRef<
 			value,
 			readOnly,
 			onFocus,
+			onClear,
+			qaMarker,
+			showClearButton = false,
 		},
 		ref,
 	) => {
@@ -45,9 +53,18 @@ export const Field = forwardRef<
 					$useNativePlaceholder={!!placeholder && !readOnly}
 					type='text'
 					autoComplete='off'
-					data-qa-marker={`input-${placeholder}`}
+					data-qa-marker={
+						qaMarker ? qaMarker : `input-${placeholder}`
+					}
 					onFocus={onFocus}
+					$showClearButton={showClearButton}
 				/>
+
+				<Conditional if={showClearButton && value}>
+					<span className='clear-button' onClick={onClear}>
+						<CloseMin className='clear' width={16} height={16} />
+					</span>
+				</Conditional>
 
 				<Conditional if={placeholder && readOnly}>
 					<label className='label'>{placeholder}</label>

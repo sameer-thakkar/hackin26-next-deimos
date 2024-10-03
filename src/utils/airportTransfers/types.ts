@@ -50,10 +50,10 @@ type AddonType =
 	| 'SPECIAL_LUGGAGE';
 
 type Price = {
-	listingPrice: null;
-	netPrice: null;
+	listingPrice: number;
+	netPrice: number;
 	retailPrice: number;
-	sellingPrice: null;
+	sellingPrice: number;
 };
 
 type Vehicle = {

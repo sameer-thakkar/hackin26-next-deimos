@@ -36,6 +36,7 @@ export function LocationSearch({
 	dropdownListIcon,
 	topText,
 	placeholder,
+	selectedTab,
 	onChange,
 }: TLocationSearchProps) {
 	const [showDropdown, setShowDropdown] = useState(false);
@@ -89,7 +90,10 @@ export function LocationSearch({
 
 				trackEvent({
 					eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
-					'Field Name': 'Location Field',
+					'Field Name':
+						selectedTab === 'AIRPORT_PICKUP'
+							? 'Dropoff location'
+							: 'Pickup location',
 					'Field Value': addressText,
 				});
 
@@ -107,7 +111,10 @@ export function LocationSearch({
 		setShowDropdown(true);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
-			'Field Name': 'Location Field',
+			'Field Name':
+				selectedTab === 'AIRPORT_PICKUP'
+					? 'Dropoff location'
+					: 'Pickup location',
 		});
 	};
 
@@ -125,9 +132,7 @@ export function LocationSearch({
 		<LocationSearchWrapper ref={ref} className='field'>
 			<IconWrapper>{fieldIcon}</IconWrapper>
 
-			<TopText
-				$shouldDim={!!query.trim() || showDropdown || !!inputValue}
-			>
+			<TopText $shouldDim={!!query.trim() || !!inputValue}>
 				{topText}
 			</TopText>
 
@@ -140,6 +145,7 @@ export function LocationSearch({
 				value={query || inputValue}
 				data-qa-marker='location-search-input'
 				onBlur={handleBlur}
+				$isSpacedOut
 			/>
 
 			{showDropdown && isLoading && (
@@ -156,6 +162,7 @@ export function LocationSearch({
 								key={label}
 								onClick={() => handleSelect(value.addressText)}
 								data-qa-marker='location-search-option'
+								$isSpacedOut
 							>
 								{dropdownListIcon}
 

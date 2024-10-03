@@ -1,62 +1,46 @@
-import { RootStateOrAny, useSelector } from 'react-redux';
 import Image from 'next/image';
 
-import Button from '@headout/aer/src/atoms/Button';
+import { strings } from '@headout/aqua';
+import { css } from '@headout/pixie/css';
+
+import Conditional from 'Components/common/conditional';
+import Price from 'Components/common/price';
 
 import {
-	BestValueBooster,
-	StyledPrice,
-} from 'Components/common/airportTransfers/selectPage/styles';
-import Conditional from 'Components/common/conditional';
-
-import { LuggageIcon, PAXIcon } from 'Assets/svg/airportTransfers/productCard';
-import { LightningSvg } from 'Assets/svg/desktop/lightning';
-import { StarFullSvg } from 'Assets/svg/star';
+	CarTypeIcon,
+	LuggageIcon,
+	PAXIcon,
+} from 'Assets/svg/airportTransfers/productCard';
 
 import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
-import { getCurrencyLocalSymbolByCode } from 'Utils/currencyUtils';
-import { getRandomNumberBetween } from 'Utils/gen';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan.svg';
 
 import {
-	DashedSeparator,
-	DescriptorsContainer,
-	Feature,
-	InfoContainer,
-	PriceAndCTASection,
-	PriceWrapper,
+	descriptorIconStyles,
+	descriptorRowStyles,
+	IncludesFees,
 	StyledImageContainer,
 	StyledProductCardContainer,
-	StyledRatingContainer,
-	StyledRatingNumber,
-	StyledReviewsNumber,
-	StyledTitle,
-	StyledTitleAndRatingWrapper,
 } from './style';
 
 export const SelectPageProductCard = ({
 	quote,
 	index,
+	isMobile,
 }: {
 	quote: TAirportTransfersFetchQuotesResponse['quotes'][0];
 	index: number;
+	isMobile?: boolean;
 }) => {
 	const { price, vehicle, priceCurrency, quoteId } = quote;
-
-	const currencySymbol =
-		useSelector<RootStateOrAny, string>(state =>
-			getCurrencyLocalSymbolByCode(state, priceCurrency),
-		) ?? priceCurrency;
 
 	const vehicleCategoryReadableName = vehicle.vehicleCategory
 		.split('_')
 		.map(word => capitalizeFirstLetter(word))
 		.join(' ');
-
-	const showBestValueBooster = index === 0;
 
 	const pushToCheckout = usePushToCheckout({
 		quoteId,
@@ -67,15 +51,20 @@ export const SelectPageProductCard = ({
 		pushToCheckout();
 	};
 
+	const descriptorTextStyles = css({
+		marginLeft: 'space.2',
+		color: 'semantic.text.grey.2',
+		textStyle: isMobile
+			? 'Semantics/UI Label/Regular'
+			: 'Semantics/UI Label/Medium',
+	});
+
 	return (
-		<StyledProductCardContainer>
+		<StyledProductCardContainer
+			onClick={handleSelectButtonClick}
+			data-qa-marker={`product-card-${index + 1}`}
+		>
 			<StyledImageContainer>
-				<Conditional if={showBestValueBooster}>
-					<BestValueBooster>
-						<LightningSvg />
-						Best Value
-					</BestValueBooster>
-				</Conditional>
 				{vehicle.vehicleImageUrl ? (
 					<Image
 						src={vehicle.vehicleImageUrl}
@@ -88,60 +77,167 @@ export const SelectPageProductCard = ({
 						src={SedanSvg}
 						alt='sedan'
 						layout='fill'
-						objectFit='cover'
+						objectFit='contain'
 					/>
 				)}
 			</StyledImageContainer>
 
-			<InfoContainer>
-				<StyledTitleAndRatingWrapper>
-					<StyledTitle>{vehicleCategoryReadableName}</StyledTitle>
+			<h2
+				className={css({
+					textStyle: 'Semantics/Heading/Regular',
+					marginBottom: 'space.4',
+					color: 'semantic.text.grey.1',
+				})}
+			>
+				{vehicleCategoryReadableName}
+			</h2>
 
-					<StyledRatingContainer>
-						<StyledRatingNumber></StyledRatingNumber>
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'row',
+					alignItems: 'center',
+				})}
+			>
+				{['Free cancellation', 'Free waiting time', 'Meet & greet'].map(
+					(booster, index) => (
+						<>
+							<span
+								className={css({
+									textStyle: isMobile
+										? 'Semantics/UI Label/Small'
+										: 'Semantics/UI Label/Regular',
+									color: 'semantic.text.grey.3',
+									marginRight: 'space.6',
+								})}
+								key={booster}
+							>
+								{booster}
+							</span>
+							<Conditional if={index !== 2}>
+								<span
+									className={css({
+										marginRight: 'space.6',
+										marginTop: 'space.2',
+										backgroundColor:
+											'semantic.icon.grey.disabled.2',
+										textStyle: isMobile
+											? 'Semantics/UI Label/Small'
+											: 'Semantics/UI Label/Regular',
+										content: '""',
+										height: '4px',
+										width: '4px',
+										borderRadius: '50%',
+									})}
+								></span>
+							</Conditional>
+						</>
+					),
+				)}
+			</div>
 
-						<StyledReviewsNumber></StyledReviewsNumber>
-					</StyledRatingContainer>
-				</StyledTitleAndRatingWrapper>
-
-				<DescriptorsContainer>
-					<Feature>
-						<PAXIcon />
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'column',
+					alignItems: 'start',
+					marginTop: 'space.12',
+					gap: 'space.8',
+				})}
+			>
+				<div className={descriptorRowStyles}>
+					<PAXIcon className={descriptorIconStyles} />
+					<span className={descriptorTextStyles}>
 						{vehicle.paxCapacity.GENERAL}{' '}
-						{`Adult${vehicle.paxCapacity.GENERAL > 1 ? 's' : ''}`}
-					</Feature>
+						{`guest${vehicle.paxCapacity.GENERAL > 1 ? 's' : ''}`}
+					</span>
+				</div>
+				<div className={descriptorRowStyles}>
+					<LuggageIcon className={descriptorIconStyles} />
+					<span className={descriptorTextStyles}>
+						{vehicle.luggageCapacity} medium sized luggage
+					</span>
+				</div>
+			</div>
 
-					<Feature>
-						<LuggageIcon /> {vehicle.luggageCapacity} Luggage
-						{` piece${vehicle.luggageCapacity > 1 ? 's' : ''}`}
-					</Feature>
-				</DescriptorsContainer>
-			</InfoContainer>
+			<div
+				className={css({
+					marginTop: 'space.16',
+					display: 'flex',
+					flexDirection: 'row',
+					justifyContent: 'space-between',
+					gap: 'space.12',
+				})}
+			>
+				<div
+					className={css({
+						display: 'flex',
+						flexDirection: 'column',
+						marginBottom: 'space.2',
+						justifyContent: 'end',
+					})}
+				>
+					<div
+						className={css({
+							display: 'flex',
+							flexDirection: 'row',
+							alignItems: 'center',
+							textStyle: 'Semantics/UI Label/Small',
+							color: 'semantic.text.grey.3',
+							gap: 'space.4',
+						})}
+					>
+						<Conditional if={price.listingPrice}>
+							for{' '}
+							<Price
+								className={css({
+									textStyle:
+										'Semantics/UI Label/Strike/Small',
+									color: 'semantic.text.grey.3',
+								})}
+								currencyCode={priceCurrency}
+								amount={price.listingPrice}
+							/>
+						</Conditional>
+					</div>
+					<div
+						className={css({
+							display: 'flex',
+							flexDirection: 'row',
+							alignItems: 'center',
+							gap: 'space.4',
+						})}
+					>
+						<Price
+							className={css({
+								textStyle: 'Semantics/UI Label/Large (Heavy)',
+								color: 'semantic.text.grey.1',
+							})}
+							currencyCode={priceCurrency}
+							amount={price.retailPrice}
+						/>
+					</div>
+				</div>
 
-			<DashedSeparator />
-
-			<PriceAndCTASection>
-				{/* <ScratchPrice>
-					from <span className='scratch-price'>$ 50</span>
-				</ScratchPrice> */}
-
-				<PriceWrapper>
-					<StyledPrice>
-						{currencySymbol} {price.retailPrice}
-					</StyledPrice>
-					{/* <SavePercentTag> Save 5%</SavePercentTag> */}
-				</PriceWrapper>
-
-				<Button
-					onClick={handleSelectButtonClick}
-					size='medium'
-					text={'Select'}
-					isLoading={false}
-					color='purps'
-					variant='primary'
-					data-qa-marker='select-button'
-				/>
-			</PriceAndCTASection>
+				<IncludesFees>
+					<span
+						className={css({
+							color: 'semantic.text.grey.3',
+							textStyle: 'Semantics/UI Label/Small',
+						})}
+					>
+						Final price
+					</span>
+					<span
+						className={css({
+							color: 'semantic.text.grey.2',
+							textStyle: 'Semantics/Subheading/Regular',
+						})}
+					>
+						No extra charges
+					</span>
+				</IncludesFees>
+			</div>
 		</StyledProductCardContainer>
 	);
 };

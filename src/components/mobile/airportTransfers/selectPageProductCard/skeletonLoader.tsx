@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { COLORS } from '@headout/fresh-aer';
 
 import { Shimmer } from 'Components/common/airportTransfers/selectPage/styles';
+import SkeletonLoader from 'Components/common/skeletonLoader';
 
 const FlexColumn = styled.div`
 	flex-direction: column;
@@ -23,10 +24,10 @@ const FlexRow = styled.div`
 const Container = styled(FlexColumn)`
 	width: 100%;
 	height: 100%;
-	padding-bottom: 1rem;
 	background: white;
 	border-radius: 1rem;
 	border: 0.0313rem ${COLORS.GRAY.G6} solid;
+	z-index: 0;
 `;
 
 const ImageDiv = styled.div`
@@ -63,14 +64,9 @@ const Line = styled(Shimmer)<{
 `;
 
 const Footer = styled(FlexColumn)`
-	align-self: stretch;
+	justify-content: end;
 	height: 5.75rem;
-`;
-
-const Button = styled(Shimmer)`
-	align-self: stretch;
-	height: 2.75rem;
-	border-radius: 0.5rem;
+	display: flex;
 `;
 
 const Separator = styled.div`
@@ -83,30 +79,7 @@ const Separator = styled.div`
 export const ProductCardSkeletonLoaderMobile = () => {
 	return (
 		<Container>
-			<ImageDiv>
-				<ImageElement />
-			</ImageDiv>
-			<ContentDiv>
-				<TextBlock>
-					<Line width='8.1rem' />
-					<Line width='30.3rem' />
-					<Line width='25.8rem' />
-				</TextBlock>
-
-				<Line width='15.6rem' />
-				<Line width='8.1rem' />
-				<Line width='29.5rem' />
-
-				<Footer>
-					<Separator>
-						<FlexRow>
-							<Line width='3.6rem' />
-							<Line width='8.1rem' />
-						</FlexRow>
-					</Separator>
-					<Button />
-				</Footer>
-			</ContentDiv>
+			<SkeletonLoader height='442px' width='100%' borderRadius='1rem' />
 		</Container>
 	);
 };

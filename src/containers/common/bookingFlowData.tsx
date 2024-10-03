@@ -665,6 +665,7 @@ class BookingFlowData extends Component<
 		const { hasDataLoaded } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 
+
 		if (!hasDataLoaded && !(showByHO && !isDesktop)) return <PageLoader />;
 
 		return isDesktop ? (

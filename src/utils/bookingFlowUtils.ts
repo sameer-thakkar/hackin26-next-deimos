@@ -802,7 +802,8 @@ export const getMobileFlowStage = (
 	validSelectionInfo: any,
 	booking: any,
 ) => {
-	const { date, time, tourId, pax } = validSelectionInfo;
+	const { date, time, tourId, pax, airportTransferQuoteId } =
+		validSelectionInfo;
 	const { selectedDate, selectedTime } = booking ?? {};
 	const { flowType } = product || {};
 	const isOpenDatedProduct = isTourGroupOpenDated(product);
@@ -815,8 +816,10 @@ export const getMobileFlowStage = (
 	const isHopOnHopOff = flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 	let flowStage;
-
-	if (date && time && tourId && pax) {
+	if (
+		(date && time && tourId && pax) ||
+		(isPrivateAirportTransfer && airportTransferQuoteId)
+	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
