@@ -1,6 +1,6 @@
 import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import lscache from 'lscache';
-import { setCookie } from 'nookies';
+import { parseCookies, setCookie } from 'nookies';
 import * as store from 'store';
 
 import { trackEvent } from 'Utils/analytics';
@@ -15,6 +15,7 @@ import {
 	TIME,
 } from 'Constants/constants';
 
+import { getCookie } from './cookieUtils';
 import { getNakedDomain } from './urlUtils';
 
 export const isEnabled = () => {
@@ -142,35 +143,27 @@ export const readTimeSelection = (id: any) => {
 	return time;
 };
 
-export const storeTourDateSelection = (id: any, tourId: any, date: any) => {
-	if (!lscache) return;
-
-	trackEvent({
-		eventName: 'LocalStorage Date Added',
-		'Tour Group ID': id,
-		'Tour ID': tourId,
-		Date: date,
-	});
-	lscache.setBucket(`${id}-${tourId}`);
-	lscache.flushExpired();
-	lscache.set(LSCACHE_PARAM.DATE, date, BOOKING_SELECTION_LSCACHE_EXPIRY);
-};
-
 export const readTourDateSelection = (id: any, tourId: any) => {
-	if (!lscache) return null;
+	if (typeof window === 'undefined') return null;
 
-	lscache.setBucket(`${id}-${tourId}`);
-	lscache.flushExpired();
-	const date = lscache.get(LSCACHE_PARAM.DATE);
-	if (date) {
+	const cookies = parseCookies();
+	const userPreferences = cookies[COOKIE.USER_PREFERENCES];
+
+	let selectedDate;
+
+	if (userPreferences) {
+		selectedDate = JSON.parse(userPreferences)?.selectedDate;
+	}
+
+	if (selectedDate)
 		trackEvent({
 			eventName: 'LocalStorage Date Loaded',
 			'Tour Group ID': id,
 			'Tour ID': tourId,
-			Date: date,
+			Date: selectedDate,
 		});
-	}
-	return date;
+
+	return selectedDate;
 };
 
 export const storeTourTimeSelection = (id: any, tourId: any, time: any) => {

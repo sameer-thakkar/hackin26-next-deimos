@@ -9,7 +9,6 @@ import { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import {
 	storeDateSelection,
 	storeTimeSelection,
-	storeTourDateSelection,
 	storeTourTimeSelection,
 	write,
 } from 'Utils/localStorageUtils';
@@ -90,10 +89,11 @@ export const setBookingDate = (
 		isComparisonTable,
 		defaultSelection,
 		isNonBookingFlow = true,
+		skipDateStorage,
 	}: any,
 	changeQuery = true,
 ) => {
-	if (!defaultSelection) storeDateSelection(id, date);
+	if (!defaultSelection && !skipDateStorage) storeDateSelection(id, date);
 	if (changeQuery && date && !isComparisonTable) {
 		write('dateQuery', date);
 		changePageQuery({ [QUERY_PARAM.DATE]: date }, false, isNonBookingFlow);
@@ -208,10 +208,10 @@ export const setTourSlot = ({ id, tourId, time, pricing }: any) => ({
 });
 
 export const setTourDate = (
-	{ id, date, tourId, defaultSelection }: any,
+	{ id, date, tourId, defaultSelection, skipDateStorage }: any,
 	changeQuery = true,
 ) => {
-	if (!defaultSelection) storeTourDateSelection(id, tourId, date);
+	if (!defaultSelection && !skipDateStorage) storeDateSelection(id, date);
 	if (changeQuery && date) {
 		const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
 		changePageQuery({ [dateQueryParam]: date }, false, false);

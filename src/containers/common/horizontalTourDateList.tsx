@@ -17,7 +17,11 @@ import TourDateButton from 'Components/common/tourDateButton';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { trackDateSelected } from 'Utils/analytics';
-import { validateTourDateSelection } from 'Utils/bookingFlowUtils';
+import {
+	isComboVariant,
+	isComboVariantFromProduct,
+	validateTourDateSelection,
+} from 'Utils/bookingFlowUtils';
 import {
 	getPricesToDisplay,
 	getPriceTagFromCalendarInv,
@@ -38,6 +42,7 @@ import {
 	getCurrentCityCode,
 	getPricing,
 	getSelectedTourDate,
+	getSelectedVariantId,
 } from 'Utils/stateUtils';
 
 import { setTourDate } from 'Actions/booking';
@@ -184,6 +189,7 @@ type HorizontalTourDateListProps = {
 	tourIndex: number;
 	scrollToSelectionBlock?: () => void;
 	currenciesMap: ICurrency[];
+	selectedVariantId: string;
 };
 
 class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps> {
@@ -200,8 +206,15 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 
 	constructor(props: HorizontalTourDateListProps) {
 		super(props);
-		const { selectedTourDate, inventoryData, id, tourId, tourIndex } =
-			this.props;
+		const {
+			selectedTourDate,
+			inventoryData,
+			id,
+			tourId,
+			tourIndex,
+			pricing,
+			selectedVariantId,
+		} = this.props;
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
 			: SHOW_MAX_DATES_MWEB;
@@ -214,10 +227,12 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
-		const cachedDate = validateTourDateSelection(
-			inventoryData,
-			readTourDateSelection(id, tourId),
-		);
+		const cachedDate = isComboVariant(pricing, selectedVariantId)
+			? null
+			: validateTourDateSelection(
+					inventoryData,
+					readTourDateSelection(id, tourId),
+			  );
 		const firstDateToDisplay =
 			cachedDate || (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
@@ -241,6 +256,8 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 			tourId,
 			tourIndex,
 			currenciesMap,
+			pricing,
+			selectedVariantId,
 		} = this.props;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			this.props.selectedTourDate,
@@ -259,10 +276,12 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
-		const cachedDate = validateTourDateSelection(
-			inventoryData,
-			readTourDateSelection(id, tourId),
-		);
+		const cachedDate = isComboVariant(pricing, selectedVariantId)
+			? null
+			: validateTourDateSelection(
+					inventoryData,
+					readTourDateSelection(id, tourId),
+			  );
 		const firstDateToDisplay =
 			cachedDate || (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
@@ -320,15 +339,30 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 	};
 
 	onDateBlockClick = (date: any, defaultSelection: any, changeQuery: any) => {
-		const { id, pricing, changeTourDate, tourId, inventoryData } =
-			this.props;
+		const {
+			id,
+			pricing,
+			changeTourDate,
+			tourId,
+			inventoryData,
+			selectedVariantId,
+		} = this.props;
 		const { inventoryMap } = inventoryData;
 		const { tourIds } = pricing;
 		if (inventoryMap?.[date]) {
 			this.props.scrollToSelectionBlock?.();
 			if (changeQuery) this.trackDateSelected({ id, date, tourId });
+			const skipDateStorage = isComboVariant(pricing, selectedVariantId);
 			changeTourDate(
-				{ id, date, tourId, tourIds, defaultSelection },
+				{
+					id,
+					date,
+					tourId,
+					tourIds,
+					defaultSelection,
+					skipDateStorage,
+					changeQuery: true,
+				},
 				changeQuery,
 			);
 		}
@@ -549,6 +583,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	citiesMap: getCitiesMap(state),
 	currentCityCode: getCurrentCityCode(state),
 	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
+	selectedVariantId: getSelectedVariantId(state, ownProps.id),
 });
 
 const mapDispatchToProps = {

@@ -439,6 +439,7 @@ class TourTimeList extends React.Component<
 		const { tourMap } = pricing;
 		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
 		if (!selectedTourTime || hasFlexiStartTime) {
+			// eslint-disable-next-line react/no-is-mounted
 			this.selectFirstAvailableTimeSlot();
 		}
 	}
@@ -449,6 +450,7 @@ class TourTimeList extends React.Component<
 			!!this.props.selectedTourDate &&
 			this.props.selectedTourDate !== prevProps.selectedTourDate
 		) {
+			// eslint-disable-next-line react/no-is-mounted
 			this.selectFirstAvailableTimeSlot();
 		}
 	}
@@ -697,6 +699,7 @@ class TourTimeList extends React.Component<
 
 		return (
 			<TourTimeDropdownWrapper className='tour-time-dropdown-wrapper'>
+				{/* eslint-disable-next-line react/no-is-mounted */}
 				{this.getTimeListDropDown()}
 			</TourTimeDropdownWrapper>
 		);

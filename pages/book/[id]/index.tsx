@@ -531,8 +531,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
 					...(defaultSelectedDate &&
 					isDefaultDateValid &&
+					!isCombo &&
 					!isOpenDated
-						? { ...dateRange, selectedDate: defaultSelectedDate }
+						? {
+								...dateRange,
+								selectedDate: defaultSelectedDate,
+						  }
 						: null),
 					lang: lang,
 					shouldFetchLiveInventory,
