@@ -6,7 +6,6 @@ import {
 } from 'Components/common/airportTransfers/selectPage/styles';
 
 import {
-	AirplaneFilledGray,
 	AirplaneOutlineIcon,
 	LocationFilledGray,
 	LocationIcon,
@@ -64,7 +63,6 @@ export const LocationPicker = ({
 						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_PICKUP
 						: strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DROPOFF
 				}
-				onChange={onChange}
 				selectedTab={selectedTab}
 			/>
 

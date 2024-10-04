@@ -113,9 +113,6 @@ export const DateTimeSelector = ({
 		await pushStateToQuery({
 			pickupTime: time,
 		});
-		dispatch(
-			setBookingTime({ id: router.query.id as string, time }, false),
-		);
 
 		onChange({
 			pickupTime: time,

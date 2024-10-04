@@ -1,16 +1,11 @@
 import Image from 'next/image';
 
-import { strings } from '@headout/aqua';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
 
-import {
-	CarTypeIcon,
-	LuggageIcon,
-	PAXIcon,
-} from 'Assets/svg/airportTransfers/productCard';
+import { LuggageIcon, PAXIcon } from 'Assets/svg/airportTransfers/productCard';
 
 import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
 import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
@@ -39,7 +34,11 @@ export const SelectPageProductCard = ({
 
 	const vehicleCategoryReadableName = vehicle.vehicleCategory
 		.split('_')
-		.map(word => capitalizeFirstLetter(word))
+		.map(word =>
+			['SUV', 'MPV'].includes(word)
+				? { SUV: 'SUV', MPV: 'MPV' }[word]
+				: capitalizeFirstLetter(word),
+		)
 		.join(' ');
 
 	const pushToCheckout = usePushToCheckout({
@@ -68,14 +67,14 @@ export const SelectPageProductCard = ({
 				{vehicle.vehicleImageUrl ? (
 					<Image
 						src={vehicle.vehicleImageUrl}
-						alt='sedan'
+						alt='vehicle image'
 						layout='fill'
 						objectFit='contain'
 					/>
 				) : (
 					<Image
 						src={SedanSvg}
-						alt='sedan'
+						alt='vehicle image'
 						layout='fill'
 						objectFit='contain'
 					/>

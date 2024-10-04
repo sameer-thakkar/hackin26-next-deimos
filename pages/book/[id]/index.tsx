@@ -774,6 +774,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
+	if (product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER) {
+		defaultSelectedDate = dateFromUrl;
+	}
+
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
 		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
@@ -801,6 +805,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				}),
 			);
 			onDateChange({ id, date: dateFromUrl });
+			onTimeChange({ id, time: timeFromUrl });
 			onSetBookingSlot({
 				id,
 				tourId: tourIdFromUrl,
@@ -827,12 +832,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			parsedStateFromQuery.pickupTime
 		) {
 			onDateChange({ id, date: parsedStateFromQuery.pickupDate });
-			onTimeChange({ id, time: parsedStateFromQuery.pickupTime });
+			onTimeChange({ id, time: timeFromUrl });
 			onSetBookingSlot({
 				id,
 				tourId: tourId,
 				pricing,
-				time: parsedStateFromQuery.pickupTime,
+				time: timeFromUrl,
 			});
 		}
 	}

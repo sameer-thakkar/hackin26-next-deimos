@@ -1,4 +1,3 @@
-import React from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
@@ -416,8 +415,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
+		const isPrivateAirportTranferFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
-		if (!isFetchingBreakup && !breakup) {
+		if (!isFetchingBreakup && !breakup && !isPrivateAirportTranferFlow) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
@@ -428,9 +429,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				}),
 			});
 		}
-
-		const isPrivateAirportTranferFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 		if (isPrivateAirportTranferFlow && !isFetchingBreakup) {
 			onFetchBreakup({ id, booking, pricing });
@@ -643,6 +641,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		) {
 			onFetchBreakup({ id, booking, pricing });
 		}
+
 		const userFieldsValidity = validateUserFieldsInBookingData(
 			booking,
 			this.isCombo,

@@ -2,7 +2,7 @@ import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { trackEvent } from 'Utils/analytics';
-import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import {
 	getCurrentLanguageCode,
 	getPricing,
@@ -12,6 +12,7 @@ import {
 import {
 	setAirportTransfersBookingQuoteId,
 	setBookingSlot,
+	setBookingTime,
 } from 'Actions/booking';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -48,11 +49,24 @@ export const usePushToCheckout = ({
 	const dispatch = useDispatch();
 
 	const pushToCheckout = () => {
+		const pickupDate = router.query.pickupDate as string;
+		const inventoryTime =
+			pricing.inventoryMapByTourDate?.[tourId]?.[pickupDate]?.[0]
+				?.startTime;
+
+		dispatch(
+			setBookingTime({
+				id: productId as string,
+				time: inventoryTime,
+				defaultSelection: true,
+			}),
+		);
+
 		dispatch(
 			setBookingSlot({
 				id: productId,
 				tourId: tourId,
-				time: router.query.pickupTime,
+				time: inventoryTime,
 				pricing,
 			}),
 		);
@@ -75,9 +89,9 @@ export const usePushToCheckout = ({
 			id: productId,
 			lang: languageCode,
 			stage: BOOKING_FLOW_STAGE.CHECKOUT,
-			date: router.query.pickupDate,
-			time: router.query.pickupTime,
+			date: pickupDate,
 			tourId,
+			time: inventoryTime,
 			variantId,
 			couponCode,
 			airportTransferQuoteId: quoteId,

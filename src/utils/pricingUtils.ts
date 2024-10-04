@@ -895,7 +895,7 @@ export const formPricingRequest = ({
 			isComboVariantFromProduct(product, variantFromUrl) && {
 				variantId: variantFromUrl,
 			}),
-		dateRange,
+		...dateRange,
 		selectedDate: defaultSelectedDate,
 		lang: lang,
 		shouldFetchLiveInventory,

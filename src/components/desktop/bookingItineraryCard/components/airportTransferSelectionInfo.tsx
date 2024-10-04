@@ -60,10 +60,15 @@ export const AirportTransferSelectionInfo = () => {
 	const quoteId = router.query.airportTransferQuoteId;
 
 	const handleEdit = () => {
-		bookingFlowPush({
-			id: productId,
-			lang,
-			stage: BOOKING_FLOW_STAGE.SELECT,
+		router.replace({
+			pathname: `/${lang}/book/${productId}/select`,
+			query: {
+				locationData: router.query.locationData,
+				transferType: router.query.transferType,
+				pickupDate: router.query.pickupDate,
+				pickupTime: router.query.pickupTime,
+				paxAndLuggage: router.query.paxAndLuggage,
+			},
 		});
 	};
 
@@ -274,6 +279,10 @@ export function formatData(data: {
 		dateTimeString: formattedDate,
 		from: transferType === 'AIRPORT_DROPOFF' ? addressText : airportName,
 		to: transferType === 'AIRPORT_DROPOFF' ? airportName : addressText,
-		paxSelectionText: `${PASSENGERS} Adult${PASSENGERS > 1 ? 's' : ''}`,
+		paxSelectionText: `${PASSENGERS} ${
+			PASSENGERS > 1
+				? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
+				: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
+		} `,
 	};
 }

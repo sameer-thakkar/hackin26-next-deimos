@@ -6,7 +6,6 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
-import { COLORS } from '@headout/fresh-aer';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import Conditional from 'Components/common/conditional';

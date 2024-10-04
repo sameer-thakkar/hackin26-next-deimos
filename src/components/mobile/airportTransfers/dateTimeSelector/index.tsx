@@ -109,16 +109,6 @@ export const DateTimeSelectorMobile = () => {
 			pickupTime: localTimeState,
 		});
 
-		dispatch(
-			setBookingTime(
-				{
-					id: Router.query.id as string,
-					time: localTimeState,
-				},
-				false,
-			),
-		);
-
 		dispatch(searchFormNextStep());
 	};
 

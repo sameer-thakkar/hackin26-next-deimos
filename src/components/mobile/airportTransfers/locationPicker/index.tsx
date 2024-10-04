@@ -1,6 +1,5 @@
-import { Dispatch, useEffect } from 'react';
+import { Dispatch, useEffect, useState } from 'react';
 import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
 import { strings } from '@headout/aqua';
@@ -13,9 +12,7 @@ import { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectP
 
 import { NoResultsCarSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 import {
-	AirplaneFilledGray,
 	AirplaneOutlineIcon,
-	LocationFilledGray,
 	LocationIcon,
 	SwapIcon,
 } from 'Assets/svg/airportTransfers/search';
@@ -194,15 +191,6 @@ export const LocationPickerMobile = ({
 	async function onSelectAirport(
 		value: TAirportTransfersSearchFormState['airportData'],
 	) {
-		if (value.tourGroupId !== airportData.tourGroupId) {
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type '(string |... Remove this comment to see the full error message
-
-			window.location =
-				window.origin + `/book/${value.tourGroupId}/select`;
-		}
-
-		dispatch(setAirportData(value));
-
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
 			'Field Name':
@@ -211,6 +199,17 @@ export const LocationPickerMobile = ({
 					: 'Dropoff location',
 			'Field Value': value.airportName,
 		});
+
+		if (value.tourGroupId !== airportData.tourGroupId) {
+			const queryParams = new URLSearchParams(window.location.search);
+
+			window.location.assign(
+				window.origin +
+					`/book/${value.tourGroupId}/select?` +
+					queryParams.toString(),
+			);
+		}
+		dispatch(setAirportData(value));
 	}
 
 	function onBottomSheetClose() {

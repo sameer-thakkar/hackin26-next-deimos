@@ -1,15 +1,15 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import { RootStateOrAny, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import LoadingDots from 'Components/common/loadingDots';
+import PageLoader from 'Components/common/pageLoader';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
 import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
 
-import { setAirportData } from 'Actions/airportTransferSearch';
 import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
@@ -30,7 +30,7 @@ export type TLocationSearchProps = {
 	topText: string;
 	placeholder: string;
 	selectedTab: 'AIRPORT_DROPOFF' | 'AIRPORT_PICKUP';
-	onChange: (update: TAirportTransfersSearchFormStatePartialUpdate) => void;
+	onChange?: (update: TAirportTransfersSearchFormStatePartialUpdate) => void;
 };
 
 export function AirportSearchPicker({
@@ -39,7 +39,6 @@ export function AirportSearchPicker({
 	topText,
 	placeholder,
 	selectedTab,
-	onChange,
 }: TLocationSearchProps) {
 	const airportData = useSelector<
 		RootStateOrAny,
@@ -48,9 +47,9 @@ export function AirportSearchPicker({
 
 	const [showDropdown, setShowDropdown] = useState(false);
 
-	const { cityName, country, isLoading, airports } = useAirportsList();
+	const [isRefreshing, setIsRefreshing] = useState(false);
 
-	const dispatch = useDispatch();
+	const { cityName, country, isLoading, airports } = useAirportsList();
 
 	const [inputValue, setInputValue] = useState(airportData.airportName ?? '');
 
@@ -86,21 +85,6 @@ export function AirportSearchPicker({
 	const handleOptionClick = async (
 		value: TAirportTransfersSearchFormState['airportData'],
 	) => {
-		if (parseInt(tourGroupId) !== value.tourGroupId) {
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type '(string |... Remove this comment to see the full error message
-			window.location =
-				window.origin + `/book/${value.tourGroupId}/select`;
-		}
-
-		setInputValue(value.airportName);
-		setShowDropdown(false);
-
-		dispatch(setAirportData(value));
-
-		onChange({
-			airportData: value,
-		});
-
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_ADDED,
 			'Field Name':
@@ -109,6 +93,21 @@ export function AirportSearchPicker({
 					: 'Dropoff location',
 			'Field Value': value.airportName,
 		});
+
+		// TGID is changed, redirect to the new TGID
+		if (parseInt(tourGroupId) !== value.tourGroupId) {
+			setIsRefreshing(true);
+			const queryParams = new URLSearchParams(window.location.search);
+
+			window.location.assign(
+				window.origin +
+					`/book/${value.tourGroupId}/select?` +
+					queryParams.toString(),
+			);
+		}
+
+		setInputValue(value.airportName);
+		setShowDropdown(false);
 	};
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -116,6 +115,8 @@ export function AirportSearchPicker({
 			setInputValue(airportData.airportName);
 		}
 	};
+
+	if (isRefreshing) return <PageLoader />;
 
 	return (
 		<LocationSearchWrapper ref={locationDropdownRef} className='field'>

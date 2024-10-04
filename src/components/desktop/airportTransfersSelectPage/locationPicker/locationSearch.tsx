@@ -84,7 +84,7 @@ export function LocationSearch({
 				});
 
 				// Triggers search
-				onChange({
+				onChange?.({
 					locationData,
 				});
 

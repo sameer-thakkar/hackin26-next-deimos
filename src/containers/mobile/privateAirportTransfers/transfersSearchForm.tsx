@@ -4,7 +4,6 @@ import styled from 'styled-components';
 
 import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';
-import { COLORS } from '@headout/fresh-aer';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
 import Image from 'Components/common/image';
