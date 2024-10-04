@@ -166,6 +166,8 @@ export const ServiceFeesSubtext = ({
 }) => {
 	const { currency } = pricing;
 
+	const { selectedVariantId } = booking || {};
+
 	const priceProfileData =
 		getDefaultPriceProfileData({ pricing, booking }) ||
 		pricing?.variants[0]?.listingPrice ||
@@ -186,7 +188,7 @@ export const ServiceFeesSubtext = ({
 
 	const deviceType = useSelector(state => getDeviceType(state));
 
-	if (!extraCharges) return <></>;
+	if (!extraCharges || !selectedVariantId) return <></>;
 
 	return (
 		<SubtextSection $isMobile={deviceType === DEVICE_TYPE.MOBILE}>
