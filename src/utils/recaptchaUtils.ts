@@ -36,4 +36,4 @@ export const recaptchaValidateUser = () => {
 };
 
 export const isRecaptchaEnabledTGID = (tgid: number) =>
-	[10592, 12422].includes(+tgid);
+	[10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
