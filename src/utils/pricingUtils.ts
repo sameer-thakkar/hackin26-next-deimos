@@ -22,6 +22,10 @@ import { EN } from 'Static/labels/english';
 
 import { IPriceProfile, ISelectionMap } from './crossSell/types';
 import {
+	checkVariantIdValidity,
+	isComboVariantFromProduct,
+} from './bookingFlowUtils';
+import {
 	checkIfDateInBetweenDateRange,
 	localDateTimetoJSDate,
 } from './dateUtils';
@@ -866,4 +870,34 @@ export const getCumulativeOriginalPrice = (
 	}
 
 	return null;
+};
+
+export const formPricingRequest = ({
+	id,
+	product,
+	defaultSelectedDate,
+	lang,
+	shouldFetchLiveInventory,
+	variantFromUrl,
+}: any) => {
+	const isVariantFromUrlValid = checkVariantIdValidity(
+		product,
+		variantFromUrl,
+	);
+
+	const dateRange = getDateWeekRange({
+		selectedDate: defaultSelectedDate,
+	});
+
+	return {
+		productId: id,
+		...(isVariantFromUrlValid &&
+			isComboVariantFromProduct(product, variantFromUrl) && {
+				variantId: variantFromUrl,
+			}),
+		dateRange,
+		selectedDate: defaultSelectedDate,
+		lang: lang,
+		shouldFetchLiveInventory,
+	};
 };

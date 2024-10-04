@@ -49,7 +49,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getDateWeekRange } from 'Utils/pricingUtils';
+import { formPricingRequest, getDateWeekRange } from 'Utils/pricingUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAvailableVariants,
@@ -491,56 +491,40 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(setInstantCheckoutType({ id }));
 		}
 
-		const isVariantFromUrlValid = checkVariantIdValidity(
-			product,
-			variantFromUrl,
-		);
-		const dateRange = getDateWeekRange({
-			selectedDate: defaultSelectedDate,
-		});
-
 		pricing = getPricing(store.getState(), id);
 
-		await Promise.all(calendarAPIFetchPromises);
-
-		const tourMinInventoryData = getCalendarInventories(
-			store.getState(),
+		const pricingRequestWithDateSelection = formPricingRequest({
 			id,
-		);
-		const isDefaultDateValid = hasValidDate(
-			tourMinInventoryData,
+			product,
 			defaultSelectedDate,
-		);
+			lang,
+			shouldFetchLiveInventory,
+			variantFromUrl,
+		});
+
+		const pricingRequestWithoutDateSelection = formPricingRequest({
+			id,
+			product,
+			defaultSelectedDate: null,
+			lang,
+			shouldFetchLiveInventory,
+			variantFromUrl,
+		});
 
 		await Promise.all([
 			...airportTransferForTourCitiesPromise,
 			...hohoItineraryPromise,
+			...calendarAPIFetchPromises,
 			fetchAndSetCustomFieldsToPricingStore({
 				id,
 				state: store.getState(),
 				dispatch: store.dispatch,
 			}),
-
 			store.dispatch(
-				fetchPricingForRange({
-					productId: id,
-					...(isVariantFromUrlValid &&
-						isComboVariantFromProduct(product, variantFromUrl) && {
-							variantId: variantFromUrl,
-						}),
-					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
-					...(defaultSelectedDate &&
-					isDefaultDateValid &&
-					!isCombo &&
-					!isOpenDated
-						? {
-								...dateRange,
-								selectedDate: defaultSelectedDate,
-						  }
-						: null),
-					lang: lang,
-					shouldFetchLiveInventory,
-				}),
+				fetchPricingForRange(pricingRequestWithDateSelection),
+			),
+			store.dispatch(
+				fetchPricingForRange(pricingRequestWithoutDateSelection),
 			),
 		]);
 
