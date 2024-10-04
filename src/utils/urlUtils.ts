@@ -823,3 +823,9 @@ export const getSanitizedQueryParams = (
 
 	return newQueryObj;
 };
+
+export const getFaviconUrl = (
+	size: '192x192' | '144x144' | '96x96' | '48x48' | '32x32' | '16x16',
+) => {
+	return `https://www.headout.com/static/favicons/favicon-${size}.png`;
+};

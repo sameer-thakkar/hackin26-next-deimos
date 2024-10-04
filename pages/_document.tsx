@@ -27,7 +27,7 @@ import {
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
-import { getSEOLanguageLabel } from 'Utils/urlUtils';
+import { getFaviconUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 
 import {
 	APP_DEEP_LINKS,
@@ -157,37 +157,37 @@ class MyDocument extends Document {
 					<link
 						rel='apple-touch-icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('192x192')}
 						sizes='180x180'
 					/>
 					<link
 						rel='icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('192x192')}
 						sizes='192x192'
 					/>
 					<link
 						rel='icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('96x96')}
 						sizes='96x96'
 					/>
 					<link
 						rel='icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('48x48')}
 						sizes='48x48'
 					/>
 					<link
 						rel='icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('32x32')}
 						sizes='32x32'
 					/>
 					<link
 						rel='icon'
 						type='image/png'
-						href={favicon}
+						href={getFaviconUrl('16x16')}
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
