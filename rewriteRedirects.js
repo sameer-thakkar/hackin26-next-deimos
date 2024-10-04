@@ -223,6 +223,7 @@ const externalRewrites = [
 		source: '/wanderfest-uae/:path*',
 		destination: 'https://wanderfest.framer.website/:path*',
 	},
+	// brand pages
 	{
 		source: '/careers/',
 		destination: 'https://headout.framer.website/careers/',
@@ -243,6 +244,11 @@ const externalRewrites = [
 		source: '/newsroom/headout-has-acquired-yc-backed-dabble-to-bring-ai-to-real-life-experiences/',
 		destination:
 			'https://headout.framer.website/news/headout-has-acquired-yc-backed-dabble-to-bring-ai-to-real-life-experiences',
+	},
+	//mastercard
+	{
+		source: '/priceless/:path*',
+		destination: 'https://priceless.headout.com/:path*',
 	},
 ];
 
