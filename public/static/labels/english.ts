@@ -153,7 +153,7 @@ export const EN = {
 	PPD_MEALS_INCLUDED: 'Meals included',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Indulge in a sumptuous meal as a part of your experience',
-	PPD_VALIDITY: 'Extended Validity',
+	PPD_VALIDITY: 'Extended validity',
 	PPD_GROUP_SIZE: 'Group size {0}',
 	PPD_VIEW_TIMINGS: 'View timings',
 	PPD_OPEN_TODAY: 'Open today',

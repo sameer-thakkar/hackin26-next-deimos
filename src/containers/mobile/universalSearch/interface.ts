@@ -6,7 +6,6 @@ export type TProps = {
 };
 
 export type TReduxStateProps = {
-	citiesMap: Record<string, TCity>;
 	currentCity?: { displayName: string; cityCode: string; name: string };
 	lang: string;
 	collectionsMap: Array<Object>;

@@ -32,7 +32,6 @@ import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getActiveModal,
 	getAllCollectionIds,
-	getCitiesMap,
 	getCollectionsMap,
 	getCurrentCity,
 	getCurrentLanguageCode,
@@ -49,7 +48,6 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -73,7 +71,6 @@ const UNIVERSAL_SEARCH_RESULTS_WRAPPER = 'universal-search-results-wrapper';
 
 const UniversalSearch = ({ visible, onClose }: TProps) => {
 	const {
-		citiesMap,
 		currentCity,
 		lang,
 		collectionsMap,
@@ -81,7 +78,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		activeModal,
 		currentPage,
 	}: TReduxStateProps = useSelector(state => ({
-		citiesMap: getCitiesMap(state),
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
 		collectionsMap: getCollectionsMap(state),
@@ -258,7 +254,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 		universalInputValue,
-		citiesMap,
 	});
 	const doesUniversalSearchResultExists = !!(
 		topCitySearchCodeResults?.length > 0 ||

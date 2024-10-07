@@ -57,13 +57,11 @@ export const getCombinedSearchResults = ({
 	topProductSearchCodeResults,
 	topCollectionsSearchCodeResults,
 	universalInputValue,
-	citiesMap,
 }: {
 	topCitySearchCodeResults: Array<Object>;
 	topProductSearchCodeResults: Array<Object>;
 	topCollectionsSearchCodeResults: Array<Object>;
 	universalInputValue: string;
-	citiesMap: any;
 }) => {
 	const collectionResults = labelResults({
 		arr: topCollectionsSearchCodeResults,
@@ -89,11 +87,9 @@ export const getCombinedSearchResults = ({
 
 	combinedResults.forEach(results => {
 		let pageHref, countryAndCityDescription;
-		const { searchType, urlSlug, city, code: cityCode } = results;
+		const { searchType, urlSlug, city, country } = results;
 
-		const finalCityCode = city?.code ?? cityCode;
-
-		const countryName = getCityCountryName(citiesMap, finalCityCode);
+		const countryName = country?.displayName;
 
 		switch (searchType) {
 			case SEARCH_ENTITY_TYPE.CITY:

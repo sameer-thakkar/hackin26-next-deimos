@@ -24,7 +24,6 @@ import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
-	getCitiesMap,
 	getCurrentCity,
 	getCurrentLanguageCode,
 	getDomainConfig,
@@ -70,13 +69,13 @@ const UniversalSearch = ({
 	autoScrollOnFocus,
 	location,
 }: TProps) => {
-	const { citiesMap, currentCity, showCitiesList, lang }: TReduxStateProps =
-		useSelector(state => ({
-			citiesMap: getCitiesMap(state),
+	const { currentCity, showCitiesList, lang }: TReduxStateProps = useSelector(
+		state => ({
 			currentCity: getCurrentCity(state),
 			lang: getCurrentLanguageCode(state),
 			showCitiesList: getDomainConfig(state)?.['showCitiesList'],
-		}));
+		}),
+	);
 
 	const containerRef = useRef() as MutableRefObject<HTMLDivElement>;
 	const inputRef = useRef() as MutableRefObject<HTMLInputElement>;
@@ -284,7 +283,6 @@ const UniversalSearch = ({
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 		universalInputValue,
-		citiesMap,
 	});
 	const showSearchResultsPageLink =
 		universalInputValue && combinedSearchResults.length;
