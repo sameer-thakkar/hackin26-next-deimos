@@ -346,6 +346,7 @@ class ProductPageElements extends ProductPageBase {
 		isSectionNavigatorInitialized: false,
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
+		hasScrolled: false,
 	};
 
 	constructor(props: any) {
@@ -362,6 +363,7 @@ class ProductPageElements extends ProductPageBase {
 			isSectionNavigatorInitialized: false,
 			navigatorSections: [],
 			isStickySectionNavigationObservableInitialized: false,
+			hasScrolled: false,
 		};
 	}
 
@@ -371,6 +373,7 @@ class ProductPageElements extends ProductPageBase {
 		if (product) {
 			this.preCalculate();
 		}
+
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
@@ -410,6 +413,33 @@ class ProductPageElements extends ProductPageBase {
 		if (product) {
 			this.preCalculate();
 			this.initialiseSectionNavigator(isSwitchedToOriginalLang);
+		}
+
+		const { hasScrolled } = this.state;
+		const { search } = location;
+
+		if (!hasScrolled && search.includes('scrollTo')) {
+			const searchParams = new URLSearchParams(search);
+			const sectionId = searchParams.get('scrollTo');
+
+			if (!sectionId) return;
+
+			const scrollElement = document.getElementById(sectionId);
+
+			if (scrollElement) {
+				const headerOffset = 132;
+				const elementPosition =
+					scrollElement.getBoundingClientRect().top;
+				const offsetPosition =
+					elementPosition + window.scrollY - headerOffset;
+
+				window.scrollTo({
+					top: offsetPosition,
+					behavior: 'smooth',
+				});
+
+				this.setState({ hasScrolled: true });
+			}
 		}
 	}
 

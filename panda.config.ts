@@ -25,7 +25,7 @@ export default defineConfig({
 		css: [
 			{
 				properties: {
-					WebkitLineClamp: ['1', '2', '3', '4', '5', '6'], // Add more values as needed
+					WebkitLineClamp: ['1', '2', '3', '4', '5', '6', '7'],
 				},
 			},
 		],

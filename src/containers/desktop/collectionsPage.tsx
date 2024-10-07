@@ -20,6 +20,7 @@ import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -826,11 +827,18 @@ const CollectionsPage = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={visitingTips?.length >= 1}>
+				<RenderOneOf
+					positionalConditions={[
+						visitingTips?.length >= 1,
+						!visitingTips?.length,
+					]}
+				>
 					<LazyComponent>
 						<ProTipsSection tipsList={visitingTips} />
 					</LazyComponent>
-				</Conditional>
+
+					<SpaceBlock size={4} />
+				</RenderOneOf>
 
 				<Conditional
 					if={

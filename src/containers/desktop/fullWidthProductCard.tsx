@@ -124,7 +124,12 @@ const FullWidthProductCardComponent = (props: Props) => {
 					productCityCode !== currentCityCode ? currentCityCode : '',
 			});
 
-		window.open(clickUrl, '_blank');
+		const finalUrl =
+			sectionElement?.getAttribute('data-section') === 'details'
+				? `${clickUrl}?scrollTo=${strings.PP_HEADING_HIGHLIGHTS}`
+				: clickUrl;
+
+		window.open(finalUrl, '_blank');
 	};
 
 	useEffect(() => {
@@ -177,7 +182,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
 				},
 			}}
-			onCardClick={handleClick}
+			onCtaClick={handleClick}
 			onDescriptorsHover={trackDescriptorsHover}
 			onSwiperChange={index => {
 				if (currentMediaIndex !== index) {
