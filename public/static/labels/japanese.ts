@@ -957,7 +957,7 @@ export const JA = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
-	SELECT_OPTION: 'Select an Option',
+	SELECT_OPTION: 'Select an option',
 	PLEASE_SELECT: 'Please make a selection',
 	DOWNLOAD_APPS: {
 		TITLE: 'World at your tap.',

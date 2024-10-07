@@ -125,9 +125,11 @@ const ContentBookButton = ({
 			case !isProductAvailable:
 				return strings.CMN_UNAVAILABLE;
 			case isMultiVariantComboProduct && !selectedVariantId:
-				return strings.SELECT_TICKET;
-			default:
 				return strings.CBB_CHECK_AVAIL;
+			default:
+				return isMultiVariantComboProduct
+					? strings.NEXT
+					: strings.CBB_CHECK_AVAIL;
 		}
 	};
 

@@ -132,6 +132,10 @@ export const TourNumber = styled.div`
 	justify-content: center;
 	color: ${colors.WHITE};
 	line-height: inherit;
+
+	& > div {
+		margin-bottom: 2px;
+	}
 `;
 const TourDescription = styled.div<{ $isMobile?: boolean }>`
 	display: flex;
@@ -159,6 +163,7 @@ const TourSelection = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
+	gap: 8px;
 `;
 
 const TourDate = styled.div`
@@ -187,7 +192,7 @@ const EditTour = styled.button<{ $isMobile?: boolean }>`
 	letter-spacing: 0.6px;
 	text-transform: uppercase;
 	color: ${colors.BEACH};
-	margin-top: 1px;
+	margin-top: 3px;
 `;
 
 const Seperator = styled.div`
@@ -247,7 +252,7 @@ const TourSelectionDetail = ({
 			onClick={() => !isOnSelectPage && onTourEdit()}
 		>
 			<TourNumber data-qa-marker={`variant-it-number-${tourNumber}`}>
-				{tourNumber}
+				<div>{tourNumber}</div>
 			</TourNumber>
 			<TourDescription $isMobile={isMobile}>
 				<TourText

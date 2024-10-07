@@ -1373,7 +1373,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			DOWNLOAD_APP: 'Download App',
 		},
 	},
-	SELECT_OPTION: 'Select an Option',
+	SELECT_OPTION: 'Select an option',
 	PLEASE_SELECT: 'Please make a selection',
 
 	TOP_COLLECTIONS: 'Top Collections',

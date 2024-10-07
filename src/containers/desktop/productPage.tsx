@@ -958,7 +958,7 @@ class ProductPageElements extends ProductPageBase {
 										className='variant-section'
 									>
 										<VariantListHeading>
-											{strings.SELECT_TICKET_TYPE}
+											{strings.VP_TITLE_SELECT_PREFERENCE}
 										</VariantListHeading>
 
 										<ComboVariantCardList

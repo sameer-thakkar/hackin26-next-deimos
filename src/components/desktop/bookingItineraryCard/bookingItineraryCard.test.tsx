@@ -22,11 +22,11 @@ describe('bookingItineraryCard', () => {
 				value: 17.6,
 				breakupDetails: [
 					{
-						name: 'Fees',
+						name: 'Fee',
 						value: 17.6,
 					},
 				],
-				name: 'Fees',
+				name: 'Fee',
 			};
 
 		const onBookNowClick = jest.fn();

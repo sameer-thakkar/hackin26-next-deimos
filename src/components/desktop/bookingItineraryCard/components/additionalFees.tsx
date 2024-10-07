@@ -114,7 +114,7 @@ export const AdditionalFees = ({
 		const { name, value } = item;
 
 		const tooltip =
-			name.toLowerCase() === 'fees' ? (
+			name.toLowerCase() === 'fee' ? (
 				<PriceBreakupItemTooltip
 					showInfoIconOnMobile={false}
 					tooltipRef={tooltipRef}

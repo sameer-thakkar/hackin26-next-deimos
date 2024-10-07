@@ -103,7 +103,7 @@ describe('MultiPaymentMethodSelection', () => {
 
 		expect(screen.queryByText('Card Input fields')).not.toBeInTheDocument();
 		expect(screen.getByText('Issuer Name')).toBeInTheDocument();
-		const selectText = screen.getByText('Select an Option');
+		const selectText = screen.getByText('Select an option');
 
 		await userEvent.click(selectText);
 

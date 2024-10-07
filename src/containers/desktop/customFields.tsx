@@ -52,7 +52,6 @@ import { mergeUserFields } from 'Utils/userFieldsUtils';
 import {
 	checkEmail,
 	formatErrorMessage,
-	getZendeskInvalidCharacters,
 	validateUniqueFullName,
 } from 'Utils/validationUtils';
 
@@ -70,6 +69,8 @@ import { strings } from 'Constants/strings';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import { EmailField } from './emailField';
 
 /*
 found this chromium issue about not respecting autocomplete="off"
@@ -107,8 +108,6 @@ const PhoneInputWrapper = styled.div`
 
 class CustomFields extends React.Component<any, any> {
 	state = {
-		email: { value: null },
-		verifyEmail: { value: null },
 		showSameEmailValueError: false,
 	};
 
@@ -855,211 +854,17 @@ class CustomFields extends React.Component<any, any> {
 			value,
 		} = params;
 
-		if (value && this.state.email.value === null) {
-			this.setState({ email: { value }, verifyEmail: { value } });
-		}
-
-		const { forceValidate } = (this as any).props;
-
-		const getErrorMessage = (inputValue: string) => {
-			if (!inputValue) return '';
-			const zendeskInvalidCharacters =
-				getZendeskInvalidCharacters(inputValue);
-			if (inputValue.length > 0 && zendeskInvalidCharacters)
-				return `${strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS}- ${zendeskInvalidCharacters}`;
-			else if (inputValue.length > 0) return strings.CPUD_ERROR_EMAIL;
-			return null;
-		};
-
-		const verifyEmail = (inputValue: any) => {
-			trackCheckoutFieldAdded({
-				fieldName: 'Confirm Email',
-				fieldValue: inputValue,
-			});
-
-			if (!validateFunction(inputValue)) {
-				(this as any).verifyEmailError = getErrorMessage(inputValue);
-				blurHandler('', false);
-			}
-			if (
-				this.state.email.value &&
-				inputValue &&
-				inputValue.toLowerCase() !==
-					(this.state.email.value as any).toLowerCase()
-			) {
-				(this as any).verifyEmailError =
-					strings.PMPCMN_VERIFY_EMAIL_ERROR;
-				blurHandler('', false);
-			}
-			if (
-				validateFunction(this.state.email.value) &&
-				inputValue.toLowerCase() ===
-					// @ts-expect-error TS(2531): Object is possibly 'null'.
-					this.state.email.value.toLowerCase() &&
-				validateFunction(inputValue)
-			) {
-				blurHandler(inputValue, false);
-				(this as any).verifyEmailError = null;
-				(this as any).emailErrorMessage = null;
-			}
-			this.setState({ verifyEmail: { value: inputValue } });
-		};
-
-		const setEmail = (inputValue: any) => {
-			trackCheckoutFieldAdded({
-				fieldName: displayNameLabel,
-				fieldValue: inputValue,
-			});
-
-			if (!validateFunction(inputValue)) {
-				(this as any).emailErrorMessage = getErrorMessage(inputValue);
-				if (
-					this.state.verifyEmail.value &&
-					inputValue.toLowerCase() ===
-						(this.state.verifyEmail.value as any).toLowerCase()
-				)
-					(this as any).verifyEmailError =
-						getErrorMessage(inputValue);
-				blurHandler('', false);
-			} else {
-				(this as any).emailErrorMessage = null;
-				if (
-					this.state.verifyEmail.value &&
-					inputValue.toLowerCase() !==
-						(this.state.verifyEmail.value as any).toLowerCase()
-				) {
-					(this as any).verifyEmailError =
-						strings.PMPCMN_VERIFY_EMAIL_ERROR;
-					blurHandler('', false);
-				} else if (
-					this.state.verifyEmail.value &&
-					inputValue.toLowerCase() ===
-						(this.state.verifyEmail.value as any).toLowerCase()
-				) {
-					(this as any).verifyEmailError = null;
-					blurHandler(inputValue, false);
-				}
-			}
-
-			this.setState({ email: { value: inputValue } });
-		};
-
-		if (forceValidate) {
-			if (
-				!(this as any).emailErrorMessage &&
-				!validateFunction(this.state.email.value)
-			) {
-				(this as any).emailErrorMessage =
-					getErrorMessage((this as any).state.email.value) ||
-					strings.CPUD_ERROR_EMAIL;
-			}
-			if (
-				!(this as any).verifyEmailError &&
-				!validateFunction(this.state.verifyEmail.value)
-			) {
-				(this as any).verifyEmailError =
-					getErrorMessage((this as any).state.verifyEmail.value) ||
-					strings.CPUD_ERROR_EMAIL;
-			} else if (
-				(this.state.verifyEmail.value as any)?.toLowerCase() !==
-				(this.state.email.value as any)?.toLowerCase()
-			) {
-				(this as any).verifyEmailError =
-					strings.PMPCMN_VERIFY_EMAIL_ERROR;
-			}
-		}
-
 		return (
-			<React.Fragment key='email'>
-				<ContainerItem
-					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-5`}
-					key={index}
-				>
-					<FormElement
-						size='full'
-						title={displayNameLabel}
-						subtitle={subText}
-						error={(this as any).emailErrorMessage}
-						forElement='primary-email'
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
-						)}
-					>
-						<Input
-							key={index}
-							className={`email-field ${
-								(this as any).emailErrorMessage
-									? 'input-error'
-									: ''
-							}`}
-							size='full'
-							defaultValue={value}
-							type='email'
-							tailwind={
-								(this as any).emailErrorMessage
-									? 'border-rhapsody'
-									: ''
-							}
-							autoComplete={RANDOM_STR}
-							id={'primary-email'}
-							handleBlur={setEmail}
-							data-clarity-mask='True'
-							ariaDescribedBy='primary-email-error'
-							data-qa-marker={
-								getUserFieldQAMarkers(
-									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
-								).inputBox
-							}
-						/>
-					</FormElement>
-				</ContainerItem>
-
-				<ContainerItem
-					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-5`}
-					key={`verify`}
-				>
-					<FormElement
-						size='full'
-						title={strings.PMPCMN_CONFIRM_EMAIL}
-						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
-						error={(this as any).verifyEmailError}
-						forElement={`verify-${uniqueIdForLabel}`}
-						qaMarkers={getUserFieldQAMarkers(
-							QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.CONFIRM_EMAIL,
-						)}
-					>
-						<Input
-							key={index}
-							className={`email-field ${
-								(this as any).verifyEmailError
-									? 'input-error'
-									: ''
-							}`}
-							size='full'
-							defaultValue={value}
-							type='email'
-							tailwind={
-								(this as any).verifyEmailError
-									? 'border-rhapsody'
-									: ''
-							}
-							id={`verify-${uniqueIdForLabel}`}
-							handleBlur={verifyEmail}
-							data-clarity-mask='True'
-							autoComplete={RANDOM_STR}
-							ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
-							data-qa-marker={
-								getUserFieldQAMarkers(
-									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
-										.CONFIRM_EMAIL,
-								).inputBox
-							}
-						/>
-					</FormElement>
-				</ContainerItem>
-			</React.Fragment>
+			<EmailField
+				index={index}
+				displayNameLabel={displayNameLabel}
+				subText={subText}
+				value={value}
+				uniqueIdForLabel={uniqueIdForLabel}
+				forceValidate={this.props.forceValidate}
+				validateFunction={validateFunction}
+				blurHandler={blurHandler}
+			/>
 		);
 	};
 

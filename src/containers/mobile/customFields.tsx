@@ -56,7 +56,6 @@ import { mergeUserFields } from 'Utils/userFieldsUtils';
 import {
 	checkEmail,
 	formatErrorMessage,
-	getZendeskInvalidCharacters,
 	validateUniqueFullName,
 } from 'Utils/validationUtils';
 
@@ -73,12 +72,11 @@ import { strings } from 'Constants/strings';
 
 import {
 	CustomFieldsWrapper,
-	EmailContainer,
 	FormFieldsLayout,
 	HeadingSmall,
 	UserFieldsLayout,
 } from './customFields.style';
-import { StyledValidatedEmail } from './styledValidatedEmail';
+import { EmailField } from './emailField';
 
 /*
 found this chromium issue about not respecting autocomplete="off"
@@ -96,10 +94,6 @@ const Form = styled.form`
 `;
 
 class CustomFields extends React.Component<any, any> {
-	state = {
-		email: { value: null },
-	};
-
 	componentDidMount() {
 		const { user, bookings } = this.props;
 		const userFields = mergeUserFields(bookings);
@@ -817,76 +811,15 @@ class CustomFields extends React.Component<any, any> {
 			value,
 		} = params;
 
-		if (value && this.state.email.value === null) {
-			this.setState({ email: { value } });
-		}
-
-		const { forceValidate } = (this as any).props;
-
-		const getErrorMessage = (inputValue: string) => {
-			if (!inputValue) return '';
-			const zendeskInvalidCharacters =
-				getZendeskInvalidCharacters(inputValue);
-			if (inputValue.length > 0 && zendeskInvalidCharacters)
-				return `${strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS}- ${zendeskInvalidCharacters}`;
-			else if (inputValue.length > 0) return strings.CPUD_ERROR_EMAIL;
-			return null;
-		};
-
-		const setEmail = (inputValue: any) => {
-			trackCheckoutFieldAdded({
-				fieldName: displayNameLabel,
-				fieldValue: inputValue,
-			});
-
-			if (!validateFunction(inputValue)) {
-				(this as any).emailErrorMessage = getErrorMessage(inputValue);
-				blurHandler('', false);
-			} else {
-				(this as any).emailErrorMessage = null;
-				blurHandler(inputValue, false);
-			}
-
-			this.setState({ email: { value: inputValue } });
-		};
-
-		if (forceValidate) {
-			if (
-				!(this as any).emailErrorMessage &&
-				!validateFunction(this.state.email.value)
-			) {
-				(this as any).emailErrorMessage =
-					getErrorMessage((this as any).state.email.value) ||
-					strings.CPUD_ERROR_EMAIL;
-			}
-		}
 		return (
-			<EmailContainer>
-				<FloatingTextField
-					title={displayNameLabel}
-					error={(this as any).emailErrorMessage ?? null}
-					icon={(this as any).emailErrorMessage && <ErrorIcon />}
-					key={index}
-					value={value}
-					qaMarkers={getUserFieldQAMarkers(
-						QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.EMAIL,
-					)}
-				>
-					<Input
-						handleBlur={setEmail}
-						autoComplete={RANDOM_STR}
-						defaultValue={value}
-						id='primary-email'
-						ariaDescribedBy='primary-email-error'
-						required
-						unStyled
-						data-qa-marker='email-input'
-					/>
-				</FloatingTextField>
-				<Conditional if={!(this as any).emailErrorMessage && value}>
-					<StyledValidatedEmail emailValue={value} />
-				</Conditional>
-			</EmailContainer>
+			<EmailField
+				displayNameLabel={displayNameLabel}
+				index={index}
+				value={value}
+				forceValidate={this.props.forceValidate}
+				validateFunction={validateFunction}
+				blurHandler={blurHandler}
+			/>
 		);
 	};
 

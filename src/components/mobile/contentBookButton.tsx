@@ -146,9 +146,11 @@ const ContentBookButtonElements = ({
 			case isOpenDated && !hasComboVariants(product):
 				return strings.CBB_BOOK_NOW;
 			case isMultiVariantCombo && !selectedVariantId:
-				return strings.SELECT_TICKET;
-			default:
 				return strings.CBB_CHECK_AVAIL;
+			default:
+				return isMultiVariantCombo
+					? strings.NEXT
+					: strings.CBB_CHECK_AVAIL;
 		}
 	};
 

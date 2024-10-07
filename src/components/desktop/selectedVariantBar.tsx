@@ -133,7 +133,7 @@ const SelectedVariantBar = ({
 							}, BUTTON_LOADING_THRESHOLD_TIME);
 							onClick();
 						}}
-						primaryText={strings.CBB_CHECK_AVAIL}
+						primaryText={strings.NEXT}
 					/>
 				</div>
 			</BarContent>
