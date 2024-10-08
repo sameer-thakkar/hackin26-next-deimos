@@ -158,7 +158,7 @@ const DateListCalendar = ({
 				const localeDate = getHumanReadableDate(
 					date,
 					lang,
-					'ddd[,] MMM DD[,] YYYY',
+					'ddd[,] D MMM YYYY',
 				);
 
 				const isMinPriceDate = price <= medianPrice;
