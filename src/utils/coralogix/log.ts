@@ -105,7 +105,20 @@ export const sendCoralogixLog = async ({
 		};
 
 		const logData = {
-			metaData: JSON.stringify({ ...errorDetails, metaData }),
+			metaData: JSON.stringify({
+				...errorDetails,
+				metaData: (() => {
+					if (metaData instanceof ErrorEvent) {
+						return {
+							message: metaData?.message,
+							name: metaData.error?.name,
+							stack: metaData.error?.stack,
+						};
+					} else {
+						return metaData;
+					}
+				})(),
+			}),
 		};
 
 		if (isClient) {
