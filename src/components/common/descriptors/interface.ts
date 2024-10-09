@@ -1,6 +1,7 @@
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 export enum ProductDescriptor {
+	GUIDED_TOUR = 'GUIDED_TOUR',
 	OPERATING_HOURS = 'OPERATING_HOURS',
 	FREE_CANCELLATION = 'FREE_CANCELLATION',
 	EXTENDED_VALIDITY = 'EXTENDED_VALIDITY',

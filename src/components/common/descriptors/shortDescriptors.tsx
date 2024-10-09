@@ -68,8 +68,8 @@ type TShortDescriptorsProps = {
 };
 
 const SHORT_DESCRIPTORS_CODE: ProductDescriptor[] = [
-	ProductDescriptor.MOBILE_TICKET,
 	ProductDescriptor.INSTANT_CONFIRMATION,
+	ProductDescriptor.MOBILE_TICKET,
 	ProductDescriptor.TRANSFERS,
 	ProductDescriptor.HOTEL_PICKUP,
 ];

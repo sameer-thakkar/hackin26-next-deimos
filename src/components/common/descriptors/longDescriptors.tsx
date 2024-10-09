@@ -35,6 +35,7 @@ import AudioGuide from 'Assets/svg/descriptors/audioGuide';
 import Duration from 'Assets/svg/descriptors/duration';
 import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
 import FreeCancellationSvg from 'Assets/svg/descriptors/freeCancellation';
+import GuidedTour from 'Assets/svg/descriptors/guidedTour';
 import HotelPickup from 'Assets/svg/descriptors/hotelPickup';
 import InstantConfirmation from 'Assets/svg/descriptors/instantConfirmation';
 import MealsIncluded from 'Assets/svg/descriptors/mealsIncluded';
@@ -81,18 +82,19 @@ const ComboOhTableDweb = dynamic(
 	{ ssr: false },
 );
 
-const DESCRIPTORS_RANKING: ProductDescriptor[] = [
+const DESCRIPTORS_RANKING = [
+	ProductDescriptor.DURATION,
+	ProductDescriptor.OPERATING_HOURS,
+	ProductDescriptor.FLEXIBLE_DURATION,
 	ProductDescriptor.FREE_CANCELLATION,
 	ProductDescriptor.EXTENDED_VALIDITY,
-	ProductDescriptor.OPERATING_HOURS,
-	ProductDescriptor.INSTANT_CONFIRMATION,
-	ProductDescriptor.FLEXIBLE_DURATION,
-	ProductDescriptor.DURATION,
-	ProductDescriptor.MOBILE_TICKET,
 	ProductDescriptor.AUDIO_GUIDE,
+	ProductDescriptor.GUIDED_TOUR,
 	ProductDescriptor.TRANSFERS,
 	ProductDescriptor.HOTEL_PICKUP,
 	ProductDescriptor.MEALS_INCLUDED,
+	ProductDescriptor.INSTANT_CONFIRMATION,
+	ProductDescriptor.MOBILE_TICKET,
 ];
 
 type OperatingHoursInfo = {
@@ -242,6 +244,11 @@ const LongDescriptors = ({
 			icon: <HotelPickup />,
 			background: colors.FADED_PALE,
 			label: strings.PPD_HOTEL_PICKUP,
+		},
+		GUIDED_TOUR: {
+			icon: <GuidedTour />,
+			background: colors.PALE_CYAN,
+			label: strings.PPD_GUIDED_TOUR,
 		},
 	};
 
