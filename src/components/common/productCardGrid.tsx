@@ -189,7 +189,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 			return (
 				<LazyComponent
 					target={isLazyLoadApplicable ? 'USER' : 'NONE'}
-					key={productId}
+					key={productId + i}
 					id={`product-card-container-${productId}`}
 				>
 					<ProductCard
