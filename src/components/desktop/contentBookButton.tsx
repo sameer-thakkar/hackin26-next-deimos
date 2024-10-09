@@ -60,6 +60,18 @@ const ContentBookButton = ({
 		useState(!!inventoryData);
 
 	useEffect(() => {
+		const reloadPersistedPage = (event: PageTransitionEvent) => {
+			if (event.persisted) {
+				setIsButtonLoading(false);
+			}
+		};
+		window.addEventListener('pageshow', reloadPersistedPage);
+		return () => {
+			window.removeEventListener('pageshow', reloadPersistedPage);
+		};
+	}, [setIsButtonLoading]);
+
+	useEffect(() => {
 		if (isButtonWaitingForInventory && inventoryData) {
 			setIsButtonLoading(false);
 			setIsButtonWaitingForInventory(false);
