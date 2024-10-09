@@ -1,6 +1,7 @@
 import React, { ForwardedRef, forwardRef } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -21,13 +22,14 @@ const ThumbsUpIcon = dynamic(
 type TPopularCollectionContentBody = {
 	collection: TCollection;
 	showPoiInfo: boolean;
+	urlSlug: string;
 };
 
 const PopularCollectionContentBodyWithRef = (
 	props: TPopularCollectionContentBody,
 	ref: ForwardedRef<HTMLDivElement>,
 ) => {
-	const { collection, showPoiInfo } = props;
+	const { collection, showPoiInfo, urlSlug } = props;
 
 	const isDesktop = PlatformUtils.isDesktop();
 	const { displayName, subtext, poiId, personaAffinityTags } = collection;
@@ -50,7 +52,9 @@ const PopularCollectionContentBodyWithRef = (
 					</LSpan>
 				</div>
 			</Conditional>
-			<LH3 className='card-content-heading'>{displayName}</LH3>
+			<Link href={urlSlug} aria-label={displayName}>
+				<LH3 className='card-content-heading'>{displayName}</LH3>
+			</Link>
 			<Conditional
 				if={showPoiInfo && (poiInfo?.type || poiInfo?.subType)}
 			>

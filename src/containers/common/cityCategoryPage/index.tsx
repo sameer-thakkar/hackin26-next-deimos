@@ -234,7 +234,7 @@ const CityCategoryPage = ({
 				subCategoryCarousel
 				onTabClick={handleSubCategoryCarouselTabClick}
 				onAllTabClick={handleSubCategoryCarouselAllTabClick}
-				useCustomTabClickHandler={isTicketCategory}
+				useAsLink={!isTicketCategory}
 				variant={
 					isTicketCategory
 						? SubCategoryCarouselTabVariant.DEFAULT

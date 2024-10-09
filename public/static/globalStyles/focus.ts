@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports
 import { createGlobalStyle } from 'styled-components';
 
 import colors from 'Static/typography/colors';
@@ -19,7 +20,7 @@ export const GlobalFocusStyle = createGlobalStyle`
     }
 
     a.collection-card:focus-visible,
-    a.city-card-link-wrapper:focus-visible {
+    a.city-card-wrapper:focus-visible {
         box-shadow: none;
 
         .collection-name,

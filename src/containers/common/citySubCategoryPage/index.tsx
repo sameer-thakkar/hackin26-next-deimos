@@ -243,6 +243,7 @@ const CitySubCategoryPage = ({
 				isOnTicketedSubCategoryPage={isTicketCategory}
 				categoryUrlSlugs={categoryUrlSlugs}
 				onTabClick={handleSubCategoryCarouselTabClick}
+				useAsLink
 			/>
 			<div className='page-content-wrapper'>
 				<Conditional if={collectionCardIds.length >= 2}>

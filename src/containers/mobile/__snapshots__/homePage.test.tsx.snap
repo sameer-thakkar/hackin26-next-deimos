@@ -5659,1236 +5659,1266 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         <div
           class="circular-categories-wrapper clearfix"
         >
-          <a
-            href="/things-to-do-city-new-york"
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in New York"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/ee075882083344be170ed38c8c76b4a1-new-york-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in New York"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/ee075882083344be170ed38c8c76b4a1-new-york-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in New York"
+                  href="/things-to-do-city-new-york"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in New York
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    United States
-                  </span>
-                </div>
+                  United States
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-london"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in London"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/216f669b473d05d53f723407d894d886-london-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in London"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/216f669b473d05d53f723407d894d886-london-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in London"
+                  href="/things-to-do-city-london"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in London
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    United Kingdom
-                  </span>
-                </div>
+                  United Kingdom
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-dubai"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Dubai"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/7ceacca12e93245d25c59e5743b6c5d9-dubai-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Dubai"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/7ceacca12e93245d25c59e5743b6c5d9-dubai-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Dubai"
+                  href="/things-to-do-city-dubai"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Dubai
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    United Arab Emirates
-                  </span>
-                </div>
+                  United Arab Emirates
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-rome"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Rome"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/ab5da216cafc19ededc74c982286819d-rome-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Rome"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/ab5da216cafc19ededc74c982286819d-rome-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Rome"
+                  href="/things-to-do-city-rome"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Rome
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Italy
-                  </span>
-                </div>
+                  Italy
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-paris"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Paris"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/f7b072bc94b9463b8569722257845789-Paris-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Paris"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/f7b072bc94b9463b8569722257845789-Paris-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Paris"
+                  href="/things-to-do-city-paris"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Paris
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    France
-                  </span>
-                </div>
+                  France
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-singapore"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Singapore"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/4e36c59eb78d7e6a11486bc94c5fea17-singapore-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Singapore"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/4e36c59eb78d7e6a11486bc94c5fea17-singapore-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Singapore"
+                  href="/things-to-do-city-singapore"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Singapore
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Singapore
-                  </span>
-                </div>
+                  Singapore
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-barcelona"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Barcelona"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/db554dd0adf4544af1d08e5577142e14-barcelona-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Barcelona"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/db554dd0adf4544af1d08e5577142e14-barcelona-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Barcelona"
+                  href="/things-to-do-city-barcelona"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Barcelona
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Spain
-                  </span>
-                </div>
+                  Spain
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-orlando"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Orlando"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/5bbc5245324d4160d7ab5b05888224ef-orlando.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Orlando"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/5bbc5245324d4160d7ab5b05888224ef-orlando.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Orlando"
+                  href="/things-to-do-city-orlando"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Orlando
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    United States
-                  </span>
-                </div>
+                  United States
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-amsterdam"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Amsterdam"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/1076a4b0895cbc04f6a6821fe868f732-amsterdam-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Amsterdam"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/1076a4b0895cbc04f6a6821fe868f732-amsterdam-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Amsterdam"
+                  href="/things-to-do-city-amsterdam"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Amsterdam
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Netherlands
-                  </span>
-                </div>
+                  Netherlands
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-florence"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Florence"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/92205407fb893517d219364d7886c196-florence-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Florence"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/92205407fb893517d219364d7886c196-florence-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Florence"
+                  href="/things-to-do-city-florence"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Florence
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Italy
-                  </span>
-                </div>
+                  Italy
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-lisbon"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Lisbon"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/f359eff1cb4d49d718f930f2e11d39cf-lisbon-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Lisbon"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/f359eff1cb4d49d718f930f2e11d39cf-lisbon-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Lisbon"
+                  href="/things-to-do-city-lisbon"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Lisbon
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Portugal
-                  </span>
-                </div>
+                  Portugal
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-bangkok"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Bangkok"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/b30b2af9a9788892a6b20b570464dbec-bangkok-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Bangkok"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/b30b2af9a9788892a6b20b570464dbec-bangkok-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Bangkok"
+                  href="/things-to-do-city-bangkok"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Bangkok
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Thailand
-                  </span>
-                </div>
+                  Thailand
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-madrid"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Madrid"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/961fd68ebe4749580813d1f744f9dd7d-madrid-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Madrid"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/961fd68ebe4749580813d1f744f9dd7d-madrid-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Madrid"
+                  href="/things-to-do-city-madrid"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Madrid
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Spain
-                  </span>
-                </div>
+                  Spain
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-sydney"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Sydney"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/a272e92827234e4e656764fce70c9b3b-sydney-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Sydney"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/a272e92827234e4e656764fce70c9b3b-sydney-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Sydney"
+                  href="/things-to-do-city-sydney"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Sydney
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Australia
-                  </span>
-                </div>
+                  Australia
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-valencia"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Valencia"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/2e409a33be32787877dff3c8c539e666-valencia-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Valencia"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/2e409a33be32787877dff3c8c539e666-valencia-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Valencia"
+                  href="/things-to-do-city-valencia"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Valencia
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Spain
-                  </span>
-                </div>
+                  Spain
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-naples"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Naples"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/0673052a5ddfa6d6c0495e8daac2af58-naples-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Naples"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/0673052a5ddfa6d6c0495e8daac2af58-naples-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Naples"
+                  href="/things-to-do-city-naples"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Naples
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Italy
-                  </span>
-                </div>
+                  Italy
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-osaka"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Osaka"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/eebd20c46e566331ed05ddaa59639900-osaka-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Osaka"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/eebd20c46e566331ed05ddaa59639900-osaka-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Osaka"
+                  href="/things-to-do-city-osaka"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Osaka
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Japan
-                  </span>
-                </div>
+                  Japan
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-budapest"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Budapest"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/b01b186094f396d3e0d5d907413a76fe-Budapest.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Budapest"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/b01b186094f396d3e0d5d907413a76fe-Budapest.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Budapest"
+                  href="/things-to-do-city-budapest"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Budapest
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Hungary
-                  </span>
-                </div>
+                  Hungary
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-seville"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Seville"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/24792db40b4433e98c21e9fc3e6a73ce-seville-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Seville"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/24792db40b4433e98c21e9fc3e6a73ce-seville-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Seville"
+                  href="/things-to-do-city-seville"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Seville
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Spain
-                  </span>
-                </div>
+                  Spain
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-istanbul"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Istanbul"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/20c6dd8310a72db0b0db098cd4d7f9f3-istanbul-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Istanbul"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/20c6dd8310a72db0b0db098cd4d7f9f3-istanbul-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Istanbul"
+                  href="/things-to-do-city-istanbul"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Istanbul
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Turkey
-                  </span>
-                </div>
+                  Turkey
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-melbourne"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Melbourne"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/d47a3cb87735c282e0f0267b6f701746-melbourne-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Melbourne"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/d47a3cb87735c282e0f0267b6f701746-melbourne-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Melbourne"
+                  href="/things-to-do-city-melbourne"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Melbourne
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Australia
-                  </span>
-                </div>
+                  Australia
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-venice"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Venice"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/6c3fbda5cde022c776ad272db729809d-venice-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Venice"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/6c3fbda5cde022c776ad272db729809d-venice-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Venice"
+                  href="/things-to-do-city-venice"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Venice
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Italy
-                  </span>
-                </div>
+                  Italy
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-krakow"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Krakow"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/d495c0568276b7104559590fdfc5a556-krakow-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Krakow"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/d495c0568276b7104559590fdfc5a556-krakow-city-01.jpeg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Krakow"
+                  href="/things-to-do-city-krakow"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Krakow
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Poland
-                  </span>
-                </div>
+                  Poland
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-abu-dhabi"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Abu Dhabi"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/1204f3aba01a5d19a963e9bcf2efd1f3-abu-dhabi-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Abu Dhabi"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/1204f3aba01a5d19a963e9bcf2efd1f3-abu-dhabi-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Abu Dhabi"
+                  href="/things-to-do-city-abu-dhabi"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Abu Dhabi
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    United Arab Emirates
-                  </span>
-                </div>
+                  United Arab Emirates
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-prague"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Prague"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/e4f99720d403156dcd0f89ae2e810d6e-Prague.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Prague"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/e4f99720d403156dcd0f89ae2e810d6e-Prague.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Prague"
+                  href="/things-to-do-city-prague"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Prague
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Czech Republic
-                  </span>
-                </div>
+                  Czech Republic
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-tokyo"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Tokyo"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/5b84b12541ff2fc1a0d9f41ef130a119-tokyo-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Tokyo"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/5b84b12541ff2fc1a0d9f41ef130a119-tokyo-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Tokyo"
+                  href="/things-to-do-city-tokyo"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Tokyo
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Japan
-                  </span>
-                </div>
+                  Japan
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-vienna"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Vienna"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/af4b1392ce2d1bd57a16b68483e8f4d4-VIENNA-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Vienna"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/af4b1392ce2d1bd57a16b68483e8f4d4-VIENNA-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Vienna"
+                  href="/things-to-do-city-vienna"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Vienna
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Austria
-                  </span>
-                </div>
+                  Austria
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-milan"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Milan"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/dfb75b2cb92a1bdc2c145a3e113c66a8-milan-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Milan"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/dfb75b2cb92a1bdc2c145a3e113c66a8-milan-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Milan"
+                  href="/things-to-do-city-milan"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Milan
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Italy
-                  </span>
-                </div>
+                  Italy
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-kuala-lumpur"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Kuala Lumpur"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/0b2051f1e191be6ae004645abe0be9e2-kuala-lumpur-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Kuala Lumpur"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/0b2051f1e191be6ae004645abe0be9e2-kuala-lumpur-city-01.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Kuala Lumpur"
+                  href="/things-to-do-city-kuala-lumpur"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Kuala Lumpur
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Malaysia
-                  </span>
-                </div>
+                  Malaysia
+                </span>
               </div>
             </div>
-          </a>
-          <a
-            href="/things-to-do-city-athens"
+          </div>
+          <div
+            class="c46"
           >
+            <img
+              alt="Things to do in Athens"
+              class="c10 city-image"
+              data-nimg="1"
+              decoding="async"
+              height="130"
+              loading="lazy"
+              src="//cdn-imgix.headout.com/media/images/84cd6b9aebe499fbab6e5c98a2447094-Athens.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
+              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+              width="130"
+            />
             <div
-              class="c46"
+              class="c47"
             >
-              <img
-                alt="Things to do in Athens"
-                class="c10 city-image"
-                data-nimg="1"
-                decoding="async"
-                height="130"
-                loading="lazy"
-                src="//cdn-imgix.headout.com/media/images/84cd6b9aebe499fbab6e5c98a2447094-Athens.jpg?w=195&h=195&crop=faces&auto=compress%2Cformat&fit=min"
-                style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                width="130"
-              />
               <div
-                class="c47"
+                class="c48"
               >
-                <div
-                  class="c48"
+                <a
+                  aria-label="Things to do in Athens"
+                  href="/things-to-do-city-athens"
                 >
                   <span
                     class="city-name"
                   >
                     Things to do in Athens
                   </span>
-                </div>
-                <div
-                  class="c49"
+                </a>
+              </div>
+              <div
+                class="c49"
+              >
+                <span
+                  class="country-name"
                 >
-                  <span
-                    class="country-name"
-                  >
-                    Greece
-                  </span>
-                </div>
+                  Greece
+                </span>
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
@@ -9465,9 +9495,8 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         <div
           class="c53 top-attractions-carousel-wrapper"
         >
-          <a
+          <div
             class="c54 collection-card"
-            href="/london-theatre-tickets-c-167"
           >
             <div
               class="c55"
@@ -9490,11 +9519,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="London Theatre Tickets"
+                  href="/london-theatre-tickets-c-167"
                 >
-                  London Theatre Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    London Theatre Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9506,10 +9540,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/dubai-desert-safari-c-262"
           >
             <div
               class="c55"
@@ -9532,11 +9565,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Dubai Desert Safari Tours"
+                  href="/dubai-desert-safari-c-262"
                 >
-                  Dubai Desert Safari Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Dubai Desert Safari Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9548,10 +9586,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/vatican-tickets-c-189"
           >
             <div
               class="c55"
@@ -9574,11 +9611,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Vatican Museums"
+                  href="/vatican-tickets-c-189"
                 >
-                  Vatican Museums
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Vatican Museums
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9590,10 +9632,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/paris-disneyland-tickets-c-254"
           >
             <div
               class="c55"
@@ -9616,11 +9657,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Disneyland® Paris Tickets"
+                  href="/paris-disneyland-tickets-c-254"
                 >
-                  Disneyland® Paris Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Disneyland® Paris Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9632,10 +9678,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/sydney-opera-house-tours-c-1591"
           >
             <div
               class="c55"
@@ -9658,11 +9703,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Sydney Opera House Tours"
+                  href="/sydney-opera-house-tours-c-1591"
                 >
-                  Sydney Opera House Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Sydney Opera House Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9674,10 +9724,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/eiffel-tower-tickets-c-243"
           >
             <div
               class="c55"
@@ -9700,11 +9749,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Eiffel Tower Tickets"
+                  href="/eiffel-tower-tickets-c-243"
                 >
-                  Eiffel Tower Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Eiffel Tower Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9716,10 +9770,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/madrid-prado-museum-tickets-c-576"
           >
             <div
               class="c55"
@@ -9742,11 +9795,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Madrid Prado Museum"
+                  href="/madrid-prado-museum-tickets-c-576"
                 >
-                  Madrid Prado Museum
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Madrid Prado Museum
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9758,10 +9816,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/burj-khalifa-tickets-c-158"
           >
             <div
               class="c55"
@@ -9784,11 +9841,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Burj Khalifa Tickets"
+                  href="/burj-khalifa-tickets-c-158"
                 >
-                  Burj Khalifa Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Burj Khalifa Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9800,10 +9862,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/kennedy-space-center-tickets-tours-c-3111"
           >
             <div
               class="c55"
@@ -9826,11 +9887,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Kennedy Space Center"
+                  href="/kennedy-space-center-tickets-tours-c-3111"
                 >
-                  Kennedy Space Center
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Kennedy Space Center
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9842,10 +9908,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/versailles-palace-tickets-c-269"
           >
             <div
               class="c55"
@@ -9868,11 +9933,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Versailles Tickets"
+                  href="/versailles-palace-tickets-c-269"
                 >
-                  Versailles Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Versailles Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9884,10 +9954,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/barcelona-park-guell-tickets-c-325"
           >
             <div
               class="c55"
@@ -9910,11 +9979,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Park Güell"
+                  href="/barcelona-park-guell-tickets-c-325"
                 >
-                  Park Güell
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Park Güell
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9926,10 +10000,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/alhambra-tickets-c-1449"
           >
             <div
               class="c55"
@@ -9952,11 +10025,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Alhambra Tickets"
+                  href="/alhambra-tickets-c-1449"
                 >
-                  Alhambra Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Alhambra Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -9968,10 +10046,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/louvre-museum-tickets-c-252"
           >
             <div
               class="c55"
@@ -9994,11 +10071,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Louvre Museum Tickets"
+                  href="/louvre-museum-tickets-c-252"
                 >
-                  Louvre Museum Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Louvre Museum Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10010,10 +10092,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/harry-potter-london-tours-tickets-c-229"
           >
             <div
               class="c55"
@@ -10036,11 +10117,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Harry Potter London Tours"
+                  href="/harry-potter-london-tours-tickets-c-229"
                 >
-                  Harry Potter London Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Harry Potter London Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10052,10 +10138,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/colosseum-tickets-c-220"
           >
             <div
               class="c55"
@@ -10078,11 +10163,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Colosseum"
+                  href="/colosseum-tickets-c-220"
                 >
-                  Colosseum
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Colosseum
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10094,10 +10184,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/wieliczka-salt-mine-tickets-c-2197"
           >
             <div
               class="c55"
@@ -10120,11 +10209,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Wieliczka Salt Mine"
+                  href="/wieliczka-salt-mine-tickets-c-2197"
                 >
-                  Wieliczka Salt Mine
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Wieliczka Salt Mine
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10136,10 +10230,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/edge-observation-deck-tickets-c-4012"
           >
             <div
               class="c55"
@@ -10162,11 +10255,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Edge NYC"
+                  href="/edge-observation-deck-tickets-c-4012"
                 >
-                  Edge NYC
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Edge NYC
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10178,10 +10276,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/sagrada-familia-tickets-c-327"
           >
             <div
               class="c55"
@@ -10204,11 +10301,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Sagrada Familia"
+                  href="/sagrada-familia-tickets-c-327"
                 >
-                  Sagrada Familia
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Sagrada Familia
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10220,10 +10322,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/pompeii-tickets-tours-c-1223"
           >
             <div
               class="c55"
@@ -10246,11 +10347,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Pompeii Tickets & Tours"
+                  href="/pompeii-tickets-tours-c-1223"
                 >
-                  Pompeii Tickets & Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Pompeii Tickets & Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10262,10 +10368,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/dubai-miracle-garden-tickets-c-2862"
           >
             <div
               class="c55"
@@ -10288,11 +10393,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Dubai Miracle Garden"
+                  href="/dubai-miracle-garden-tickets-c-2862"
                 >
-                  Dubai Miracle Garden
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Dubai Miracle Garden
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10304,10 +10414,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/duomo-florence-tickets-c-535"
           >
             <div
               class="c55"
@@ -10330,11 +10439,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Duomo Florence "
+                  href="/duomo-florence-tickets-c-535"
                 >
-                  Duomo Florence 
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Duomo Florence 
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10346,10 +10460,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/singapore-zoo-tickets-c-521"
           >
             <div
               class="c55"
@@ -10372,11 +10485,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Singapore Zoo"
+                  href="/singapore-zoo-tickets-c-521"
                 >
-                  Singapore Zoo
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Singapore Zoo
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10388,10 +10506,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/seville-alcazar-tickets-c-1455"
           >
             <div
               class="c55"
@@ -10414,11 +10531,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Alcazar Seville"
+                  href="/seville-alcazar-tickets-c-1455"
                 >
-                  Alcazar Seville
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Alcazar Seville
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10430,10 +10552,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/empire-state-building-tickets-c-234"
           >
             <div
               class="c55"
@@ -10456,11 +10577,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Empire State Building"
+                  href="/empire-state-building-tickets-c-234"
                 >
-                  Empire State Building
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Empire State Building
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10472,10 +10598,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/broadway-tickets-c-24"
           >
             <div
               class="c55"
@@ -10498,11 +10623,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Broadway"
+                  href="/broadway-tickets-c-24"
                 >
-                  Broadway
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Broadway
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10514,10 +10644,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/auschwitz-birkenau-tours-c-2660"
           >
             <div
               class="c55"
@@ -10540,11 +10669,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Krakow to Auschwitz Birkenau Tours"
+                  href="/auschwitz-birkenau-tours-c-2660"
                 >
-                  Krakow to Auschwitz Birkenau Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Krakow to Auschwitz Birkenau Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10556,10 +10690,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/athens-acropolis-tickets-c-1878"
           >
             <div
               class="c55"
@@ -10582,11 +10715,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Acropolis Tickets"
+                  href="/athens-acropolis-tickets-c-1878"
                 >
-                  Acropolis Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Acropolis Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10598,10 +10736,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/jungfraujoch-tickets-c-2846"
           >
             <div
               class="c55"
@@ -10624,11 +10761,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Jungfraujoch Tickets"
+                  href="/jungfraujoch-tickets-c-2846"
                 >
-                  Jungfraujoch Tickets
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Jungfraujoch Tickets
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10640,10 +10782,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/oceanografic-valencia-tickets-c-2700"
           >
             <div
               class="c55"
@@ -10666,11 +10807,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Oceanografic Valencia"
+                  href="/oceanografic-valencia-tickets-c-2700"
                 >
-                  Oceanografic Valencia
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Oceanografic Valencia
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10682,10 +10828,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
-          <a
+          </div>
+          <div
             class="c54 collection-card"
-            href="/camp-nou-tour-c-283"
           >
             <div
               class="c55"
@@ -10708,11 +10853,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 class="c57"
               >
-                <span
-                  class="notranslate collection-name"
+                <a
+                  aria-label="Camp Nou Tours"
+                  href="/camp-nou-tour-c-283"
                 >
-                  Camp Nou Tours
-                </span>
+                  <span
+                    class="notranslate collection-name"
+                  >
+                    Camp Nou Tours
+                  </span>
+                </a>
               </div>
               <div
                 class="c58"
@@ -10724,7 +10874,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </span>
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>

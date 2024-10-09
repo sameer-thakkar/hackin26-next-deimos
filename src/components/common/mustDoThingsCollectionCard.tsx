@@ -240,7 +240,7 @@ const MustDoThingsCollectionCard = ({
 				/>
 			</ImageContainer>
 			<CollectionDetails>
-				<Link href={collectionUrlHref}>
+				<Link href={collectionUrlHref} aria-label={displayName}>
 					<CollectionHeader
 						onClick={handleClick}
 						className='collection-name'

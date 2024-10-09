@@ -65,8 +65,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	imageDensity = DEFAULT_IMAGE_DENSITY,
 	priortizeImage = false,
 }) => {
-	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
-	const videoRef = useRef(null as HTMLVideoElement);
+	const videoRef = useRef<HTMLVideoElement | null>(null);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
 	const [videoLoaded, setVideoLoaded] = useState(false);
@@ -130,7 +129,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	}, [currentlyPlaying, eventTracking, isAutoplayDisabled, videoLoaded]);
 
 	useEffect(() => {
-		if (!videoLoaded) return;
+		if (!videoLoaded || !videoRef.current) return;
 
 		if (currentlyPlaying) {
 			videoRef.current
@@ -163,7 +162,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 		if (preventVideoClickEventPropagation) {
 			e.stopPropagation();
 		}
-		videoRef.current.play();
+		videoRef.current?.play();
 
 		if (isPaused) {
 			setIsPaused(false);

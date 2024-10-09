@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -71,9 +72,15 @@ const HorizontalCard = ({
 	imageURL,
 	renderImageInServer,
 	countryName,
-}: Props) => (
-	<Link prefetch={false} href={href}>
-		<HorizontalCardWrapper>
+}: Props) => {
+	const router = useRouter();
+
+	const handleClick = () => {
+		router.push(href);
+	};
+
+	return (
+		<HorizontalCardWrapper onClick={handleClick}>
 			<Image
 				className='city-image'
 				src={imageURL}
@@ -84,15 +91,17 @@ const HorizontalCard = ({
 			/>
 			<ContentDescription>
 				<CityName>
-					<span className='city-name'>{title}</span>
+					<Link prefetch={false} href={href} aria-label={title}>
+						<span className='city-name'>{title}</span>
+					</Link>
 				</CityName>
 				<CountryName>
 					<span className='country-name'>{countryName}</span>
 				</CountryName>
 			</ContentDescription>
 		</HorizontalCardWrapper>
-	</Link>
-);
+	);
+};
 
 HorizontalCard.defaultProps = {
 	showCityName: true,

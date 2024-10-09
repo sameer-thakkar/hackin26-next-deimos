@@ -1,7 +1,7 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import classNames from 'classnames';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
@@ -51,7 +51,7 @@ const SubCategoryCarousel: FC<
 	subCategoryId,
 	categoriesAndSubCategoriesInfo,
 	onTabClick,
-	useCustomTabClickHandler,
+	useAsLink = false,
 	variant = SubCategoryCarouselTabVariant.DEFAULT,
 	trackSectionIntersection,
 	sectionIdPrefix = 'subCategory',
@@ -239,37 +239,18 @@ const SubCategoryCarousel: FC<
 				$variant={variant}
 				id={`subCategoryCarouselTab-${getSectionId(id)}`}
 			>
-				<RenderOneOf
-					positionalConditions={[
-						!useCustomTabClickHandler,
-						useCustomTabClickHandler,
-					]}
-				>
-					<Link href={as} passHref>
-						<SubCategoryCarouselTab
-							subCategory={subCategory}
-							useCustomTabClickHandler={useCustomTabClickHandler}
-							onTabClick={onTabClick}
-							variant={variant}
-							activeTab={activeTab}
-							setActiveTab={setActiveTab}
-							getSectionId={getSectionId}
-							onAllTabClick={onAllTabClick}
-							rank={index + 1}
-						/>
-					</Link>
-					<SubCategoryCarouselTab
-						subCategory={subCategory}
-						useCustomTabClickHandler={useCustomTabClickHandler}
-						onTabClick={onTabClick}
-						variant={variant}
-						activeTab={activeTab}
-						setActiveTab={setActiveTab}
-						getSectionId={getSectionId}
-						onAllTabClick={onAllTabClick}
-						rank={index + 1}
-					/>
-				</RenderOneOf>
+				<SubCategoryCarouselTab
+					subCategory={subCategory}
+					useAsLink={useAsLink}
+					onTabClick={onTabClick}
+					variant={variant}
+					activeTab={activeTab}
+					setActiveTab={setActiveTab}
+					getSectionId={getSectionId}
+					onAllTabClick={onAllTabClick}
+					rank={index + 1}
+					url={as}
+				/>
 			</LinkContainer>
 		);
 	});
@@ -323,7 +304,7 @@ const SubCategoryCarousel: FC<
 };
 
 const SubCategoryCarouselTab = ({
-	useCustomTabClickHandler,
+	useAsLink = false,
 	onTabClick,
 	subCategory,
 	variant,
@@ -332,7 +313,9 @@ const SubCategoryCarouselTab = ({
 	getSectionId,
 	onAllTabClick,
 	rank,
+	url,
 }: TSubCategoryCarouselTabProps) => {
+	const router = useRouter();
 	const { name, id } = subCategory;
 
 	const isSelected = getSectionId(id) === activeTab;
@@ -346,7 +329,7 @@ const SubCategoryCarouselTab = ({
 		e: React.MouseEvent<HTMLDivElement, MouseEvent>,
 		subCategory: TCategoriesAndSubCategoriesInfoItem,
 	) => {
-		if (useCustomTabClickHandler) {
+		if (!useAsLink) {
 			setActiveTab(getSectionId(id));
 			isAutoScrolled = true;
 			e.preventDefault();
@@ -356,6 +339,9 @@ const SubCategoryCarouselTab = ({
 				onTabClick?.(subCategory, rank);
 			}
 		} else {
+			if (url) {
+				router.push(url);
+			}
 			if (id === ALL_SUB_CATEGORIES && onAllTabClick) {
 				onAllTabClick(subCategory, rank);
 			} else {
@@ -367,7 +353,7 @@ const SubCategoryCarouselTab = ({
 	return (
 		<SubCategoryCardContainer
 			className={subCategoryCardClass}
-			as={useCustomTabClickHandler ? 'tab' : 'div'}
+			as={useAsLink ? 'div' : 'tab'}
 			$svgUrl={getCategoryIconUrl({ entityId: id })}
 			onClick={e => handleTabClick(e, subCategory)}
 			$variant={variant}
@@ -383,7 +369,12 @@ const SubCategoryCarouselTab = ({
 					className='sub-category-icon'
 				/>
 			)}
-			<LSpan className={'sub-category-name'}>{name}</LSpan>
+			<RenderOneOf positionalConditions={[!useAsLink, useAsLink]}>
+				<LSpan className={'sub-category-name'}>{name}</LSpan>
+				<Link href={url!} aria-label={name}>
+					<LSpan className={'sub-category-name'}>{name}</LSpan>
+				</Link>
+			</RenderOneOf>
 		</SubCategoryCardContainer>
 	);
 };

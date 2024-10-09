@@ -1,9 +1,13 @@
+import Link from 'next/link';
+
 import {
 	PersonaImageContainer,
 	PersonaTitle,
 } from 'Containers/common/personaAffinity/image/styles';
 
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 type Props = {
 	imageUrl?: string;
@@ -14,6 +18,8 @@ type Props = {
 	isHeader?: boolean;
 	as?: any;
 	onClick?: () => void;
+	useAsLink?: boolean;
+	url?: string;
 };
 
 const PersonaImage = ({
@@ -25,6 +31,8 @@ const PersonaImage = ({
 	isHeader = false,
 	as,
 	onClick,
+	useAsLink = false,
+	url,
 }: Props) => {
 	return (
 		<PersonaImageContainer $isHeader={isHeader} as={as} onClick={onClick}>
@@ -38,7 +46,14 @@ const PersonaImage = ({
 					/>
 				</>
 			)}
-			{displayName && <PersonaTitle>{displayName}</PersonaTitle>}
+			<Conditional if={displayName}>
+				<RenderOneOf positionalConditions={[useAsLink, !useAsLink]}>
+					<Link href={url!} aria-label={displayName} target='_blank'>
+						<PersonaTitle>{displayName}</PersonaTitle>
+					</Link>
+					<PersonaTitle>{displayName}</PersonaTitle>
+				</RenderOneOf>
+			</Conditional>
 		</PersonaImageContainer>
 	);
 };

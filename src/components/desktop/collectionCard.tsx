@@ -173,6 +173,7 @@ const CollectionCard = ({
 			: cityDisplayName;
 
 	const onClick = () => {
+		window.open(collectionUrlAsPath, '_blank');
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
@@ -194,48 +195,48 @@ const CollectionCard = ({
 	};
 
 	return (
-		<Link href={collectionUrlAsPath} key={id} passHref legacyBehavior>
-			<CollectionContainerWrapper
-				onClick={onClick}
-				className={'collection-card'}
-				as={'a'}
-				target={'_blank'}
-			>
-				<CollectionCardContainer>
-					<ImageContainer>
-						<Image
-							src={
-								cardImageUrl ||
-								cardMedia?.url ||
-								heroImageUrl ||
-								heroMedia?.url
-							}
-							width={180}
-							height={240}
-							alt={displayName}
-							priority={false}
-						/>
-					</ImageContainer>
+		<CollectionContainerWrapper
+			onClick={onClick}
+			className={'collection-card'}
+		>
+			<CollectionCardContainer>
+				<ImageContainer>
+					<Image
+						src={
+							cardImageUrl ||
+							cardMedia?.url ||
+							heroImageUrl ||
+							heroMedia?.url
+						}
+						width={180}
+						height={240}
+						alt={displayName}
+						priority={false}
+					/>
+				</ImageContainer>
 
-					<Conditional if={collectionNamePrefix}>
-						<CollectionIndex>
-							<span>{collectionNamePrefix}</span>
-						</CollectionIndex>
-					</Conditional>
-					<CollectionName>
+				<Conditional if={collectionNamePrefix}>
+					<CollectionIndex>
+						<span>{collectionNamePrefix}</span>
+					</CollectionIndex>
+				</Conditional>
+				<CollectionName>
+					<Link
+						href={collectionUrlAsPath}
+						aria-label={displayName}
+						target='_blank'
+					>
 						<LSpan className='collection-name'>{displayName}</LSpan>
-					</CollectionName>
+					</Link>
+				</CollectionName>
 
-					<Conditional if={showPrice}>
-						<CollectionPrice>
-							<LSpan className='collection-price'>
-								{subHeading}
-							</LSpan>
-						</CollectionPrice>
-					</Conditional>
-				</CollectionCardContainer>
-			</CollectionContainerWrapper>
-		</Link>
+				<Conditional if={showPrice}>
+					<CollectionPrice>
+						<LSpan className='collection-price'>{subHeading}</LSpan>
+					</CollectionPrice>
+				</Conditional>
+			</CollectionCardContainer>
+		</CollectionContainerWrapper>
 	);
 };
 

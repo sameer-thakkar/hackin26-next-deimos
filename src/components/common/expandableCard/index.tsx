@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
 import type { TSliderCardProps } from 'Components/common/expandableCard/interface';
@@ -56,11 +57,13 @@ const ExpandableSliderCard = ({
 	const collapseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
 	const descriptionContainerRef = useRef<HTMLDivElement>(null);
-	const cardRef = useRef<HTMLAnchorElement | null>(null);
+	const cardRef = useRef<HTMLDivElement | null>(null);
 	const arrowButtonListRef = useRef<HTMLElement | null>(null);
 
 	const [isDescriptionClamped, setIsDescriptionClamped] = useState(true);
 	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
+
+	const router = useRouter();
 
 	const isOnScreen = useOnScreen({
 		ref: cardRef,
@@ -175,20 +178,26 @@ const ExpandableSliderCard = ({
 		}, CARD_ACTION_TIMEOUT_TIMER);
 	};
 
+	const handleCardClick = (e: MouseEvent<HTMLDivElement>) => {
+		if (urlSlug) {
+			router.push(urlSlug);
+		}
+		onClick?.(e);
+	};
+
 	const debouncedHandleCardMouseEnter = debounce(handleCardMouseEnter, 100);
 	const debouncedHandleCardMouseLeave = debounce(handleCardMouseLeave, 100);
 
 	const { image, video } = media;
 	const shouldPlayVideo = isDesktop ? isExpanded : isOnScreen;
 
-	const cardComponent = (
+	return (
 		<StyledSliderCard
 			className={isExpanded ? 'expanded' : ''}
 			ref={cardRef}
-			as={urlSlug ? 'a' : 'div'}
 			onMouseEnter={debouncedHandleCardMouseEnter}
 			onMouseLeave={debouncedHandleCardMouseLeave}
-			onClick={onClick}
+			onClick={handleCardClick}
 			$skipTransition={skipWidthTransition} // skip animation for the last card as we are sliding the carousel to left for the same
 			$isExpanded={isExpanded} //dweb hovered card
 			$wideCardVariant={isTwoCardVariant} //2 card grid variant
@@ -258,13 +267,6 @@ const ExpandableSliderCard = ({
 				</div>
 			</div>
 		</StyledSliderCard>
-	);
-	return urlSlug ? (
-		<Link href={urlSlug ?? ''} passHref legacyBehavior>
-			{cardComponent}
-		</Link>
-	) : (
-		cardComponent
 	);
 };
 

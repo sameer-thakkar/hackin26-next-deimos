@@ -50,28 +50,27 @@ const GalleryItem = ({
 	lang,
 	rank,
 }: TGalleryItemProps) => {
+	const handleClick = () => {
+		window.open(urlSlugs[lang], '_blank');
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.PERSONA.SELECTED,
+			[ANALYTICS_PROPERTIES.RANKING]: rank,
+			[ANALYTICS_PROPERTIES.PERSONA_TYPE]: name,
+		});
+	};
+
 	return (
-		<Link href={urlSlugs[lang]} passHref legacyBehavior>
-			<StyledGalleryItem
-				as={'a'}
-				onClick={() =>
-					trackEvent({
-						eventName: ANALYTICS_EVENTS.PERSONA.SELECTED,
-						[ANALYTICS_PROPERTIES.RANKING]: rank,
-						[ANALYTICS_PROPERTIES.PERSONA_TYPE]: name,
-					})
-				}
-				target='_blank'
-			>
-				<PersonaImage
-					displayName={displayName}
-					imageUrl={image?.url}
-					height={IMAGE_HEIGHT}
-					width={IMAGE_WIDTH}
-					alt={image?.metadata?.altText ?? heading}
-				/>
-			</StyledGalleryItem>
-		</Link>
+		<StyledGalleryItem onClick={handleClick}>
+			<PersonaImage
+				displayName={displayName}
+				imageUrl={image?.url}
+				height={IMAGE_HEIGHT}
+				width={IMAGE_WIDTH}
+				alt={image?.metadata?.altText ?? heading}
+				url={urlSlugs[lang]}
+				useAsLink
+			/>
+		</StyledGalleryItem>
 	);
 };
 

@@ -15,7 +15,7 @@ export type TSubCategoryCarouselElementProps = {
 		tabData: TCategoriesAndSubCategoriesInfoItem,
 		tabIndex: number,
 	) => void;
-	useCustomTabClickHandler?: boolean;
+	useAsLink?: boolean;
 	renderImagesInServer?: boolean;
 	showAllCards?: boolean;
 	noOfCards?: number;
@@ -36,7 +36,7 @@ export type TSubCategoryCarouselElementProps = {
 
 export type TSubCategoryCarouselTabProps = {
 	subCategory: TCategoriesAndSubCategoriesInfoItem;
-	useCustomTabClickHandler?: boolean;
+	useAsLink?: boolean;
 	onTabClick?: (
 		tabData: TCategoriesAndSubCategoriesInfoItem,
 		tabIndex: number,
@@ -50,6 +50,7 @@ export type TSubCategoryCarouselTabProps = {
 		tabIndex: number,
 	) => void;
 	rank: number;
+	url?: string;
 };
 
 export enum SubCategoryCarouselTabVariant {

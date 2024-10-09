@@ -120,6 +120,7 @@ const PopularCollectionsSection = ({
 								<PopularCollectionCardContent
 									collection={collectionItem}
 									showPoiInfo={!subcategoryId}
+									urlSlug={urlSlugs[language] || urlSlug}
 									ref={ref}
 								/>
 							)}

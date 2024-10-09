@@ -33,7 +33,6 @@ import {
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
@@ -151,8 +150,9 @@ const CollectionCard = ({
 	parentIdentifier,
 	showNewCollectionCard = false,
 	collectionUrl,
+	router,
 }: any) => {
-	const cardRef = useRef<HTMLAnchorElement | null>(null);
+	const cardRef = useRef<HTMLDivElement | null>(null);
 	const {
 		displayName,
 		cardImageUrl,
@@ -206,6 +206,7 @@ const CollectionCard = ({
 	}, [isOnScreen]);
 
 	const onClick = () => {
+		router.push(collectionUrlAsPath);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
@@ -250,86 +251,79 @@ const CollectionCard = ({
 	if (!(urlSlugs || collectionUrl)) return null;
 
 	return (
-		<Link href={collectionUrlAsPath} key={id} passHref legacyBehavior>
-			<CollectionContainerWrapper
-				className={'collection-card'}
-				as={'a'}
-				onClick={onClick}
-				ref={cardRef}
-			>
-				<CollectionCardContainer>
-					<ImageContainer
-						className={'image-container'}
-						$showNewCollectionCard={showNewCollectionCard}
-					>
-						<Image
-							src={
-								cardImageUrl ||
-								cardMedia?.url ||
-								heroImageUrl ||
-								heroMedia?.url
-							}
-							width={150}
-							height={200}
-							alt={displayName}
-							layout={'responsive'}
-						/>
-						<Conditional if={showNewCollectionCard && index + 1}>
-							<StyledCollectionRankContainer>
-								<Image
-									src={COLLECTION_CARD_RANK_FONTS[index]}
-									width={26}
-									height={30}
-									alt={'rank-' + (index + 1)}
-								/>
-							</StyledCollectionRankContainer>
-						</Conditional>
-					</ImageContainer>
-
-					<Conditional if={collectionNamePrefix}>
-						<CollectionIndex>
-							<span>{collectionNamePrefix}</span>
-						</CollectionIndex>
-					</Conditional>
-					<Conditional if={ratings?.count}>
-						<StyledCollectionCardRating>
-							<StarSvg
-								className={'rating-star'}
-								role='img'
-								aria-hidden='true'
-							/>
-							<LSpan
-								className={'average-rating'}
-								aria-hidden='true'
-							>
-								{ratings?.value?.toPrecision(2)}
-							</LSpan>
-							<LSpan
-								className={'ratings-count'}
-								aria-hidden='true'
-							>
-								({truncateNumber(ratings?.count)})
-							</LSpan>
-						</StyledCollectionCardRating>
-					</Conditional>
-					<CollectionName
-						$marginTop={
-							showNewCollectionCard ? '0.125rem' : '0.5rem'
+		<CollectionContainerWrapper
+			className={'collection-card'}
+			onClick={onClick}
+			ref={cardRef}
+		>
+			<CollectionCardContainer>
+				<ImageContainer
+					className={'image-container'}
+					$showNewCollectionCard={showNewCollectionCard}
+				>
+					<Image
+						src={
+							cardImageUrl ||
+							cardMedia?.url ||
+							heroImageUrl ||
+							heroMedia?.url
 						}
+						width={150}
+						height={200}
+						alt={displayName}
+						layout={'responsive'}
+					/>
+					<Conditional if={showNewCollectionCard && index + 1}>
+						<StyledCollectionRankContainer>
+							<Image
+								src={COLLECTION_CARD_RANK_FONTS[index]}
+								width={26}
+								height={30}
+								alt={'rank-' + (index + 1)}
+							/>
+						</StyledCollectionRankContainer>
+					</Conditional>
+				</ImageContainer>
+
+				<Conditional if={collectionNamePrefix}>
+					<CollectionIndex>
+						<span>{collectionNamePrefix}</span>
+					</CollectionIndex>
+				</Conditional>
+				<Conditional if={ratings?.count}>
+					<StyledCollectionCardRating>
+						<StarSvg
+							className={'rating-star'}
+							role='img'
+							aria-hidden='true'
+						/>
+						<LSpan className={'average-rating'} aria-hidden='true'>
+							{ratings?.value?.toPrecision(2)}
+						</LSpan>
+						<LSpan className={'ratings-count'} aria-hidden='true'>
+							({truncateNumber(ratings?.count)})
+						</LSpan>
+					</StyledCollectionCardRating>
+				</Conditional>
+				<CollectionName
+					$marginTop={showNewCollectionCard ? '0.125rem' : '0.5rem'}
+				>
+					<Link
+						href={collectionUrlAsPath}
+						key={id}
+						aria-label={displayName}
 					>
 						<LSpan className='collection-name'>{displayName}</LSpan>
-					</CollectionName>
+					</Link>
+				</CollectionName>
 
-					<Conditional if={showPrice}>
-						<CollectionPrice>
-							<LSpan className='collection-price'>
-								{subHeading}
-							</LSpan>
-						</CollectionPrice>
-					</Conditional>
-				</CollectionCardContainer>
-			</CollectionContainerWrapper>
-		</Link>
+				<Conditional if={showPrice}>
+					<CollectionPrice>
+						<LSpan className='collection-price'>{subHeading}</LSpan>
+					</CollectionPrice>
+				</Conditional>
+			</CollectionCardContainer>
+		</CollectionContainerWrapper>
 	);
 };
 
@@ -403,4 +397,5 @@ const mapStateToProps = (state: any, ownProps: any) => {
 const CollectionCardWithData = withRouter(
 	connect(mapStateToProps)(CollectionCard),
 );
+
 export default CollectionCardWithData;

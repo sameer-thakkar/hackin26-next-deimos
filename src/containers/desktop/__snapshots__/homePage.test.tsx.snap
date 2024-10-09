@@ -869,7 +869,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0px;
 }
 
-.c56.city-card-link-wrapper {
+.c56 {
+  cursor: pointer;
+}
+
+.c56.city-card-wrapper {
   width: 11.25rem;
   min-height: 16.25rem;
   margin: 0.625rem 1.5rem 1.5rem 0;
@@ -5972,9 +5976,8 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 class="c29"
                 style="left: 0px;"
               >
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-new-york"
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6003,11 +6006,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in New York"
+                            href="/things-to-do-city-new-york"
                           >
-                            Things to do in New York
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in New York
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6021,10 +6029,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-london"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6053,11 +6060,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in London"
+                            href="/things-to-do-city-london"
                           >
-                            Things to do in London
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in London
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6071,10 +6083,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-dubai"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6103,11 +6114,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Dubai"
+                            href="/things-to-do-city-dubai"
                           >
-                            Things to do in Dubai
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Dubai
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6121,10 +6137,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-rome"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6153,11 +6168,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Rome"
+                            href="/things-to-do-city-rome"
                           >
-                            Things to do in Rome
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Rome
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6171,10 +6191,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-paris"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6203,11 +6222,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Paris"
+                            href="/things-to-do-city-paris"
                           >
-                            Things to do in Paris
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Paris
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6221,10 +6245,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-singapore"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6253,11 +6276,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Singapore"
+                            href="/things-to-do-city-singapore"
                           >
-                            Things to do in Singapore
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Singapore
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6271,10 +6299,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-barcelona"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6303,11 +6330,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Barcelona"
+                            href="/things-to-do-city-barcelona"
                           >
-                            Things to do in Barcelona
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Barcelona
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6321,10 +6353,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-orlando"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6353,11 +6384,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Orlando"
+                            href="/things-to-do-city-orlando"
                           >
-                            Things to do in Orlando
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Orlando
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6371,10 +6407,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-amsterdam"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6403,11 +6438,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Amsterdam"
+                            href="/things-to-do-city-amsterdam"
                           >
-                            Things to do in Amsterdam
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Amsterdam
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6421,10 +6461,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-florence"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6453,11 +6492,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Florence"
+                            href="/things-to-do-city-florence"
                           >
-                            Things to do in Florence
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Florence
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6471,10 +6515,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-lisbon"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6503,11 +6546,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Lisbon"
+                            href="/things-to-do-city-lisbon"
                           >
-                            Things to do in Lisbon
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Lisbon
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6521,10 +6569,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-bangkok"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6553,11 +6600,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Bangkok"
+                            href="/things-to-do-city-bangkok"
                           >
-                            Things to do in Bangkok
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Bangkok
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6571,10 +6623,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-madrid"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6603,11 +6654,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Madrid"
+                            href="/things-to-do-city-madrid"
                           >
-                            Things to do in Madrid
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Madrid
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6621,10 +6677,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-sydney"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6653,11 +6708,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Sydney"
+                            href="/things-to-do-city-sydney"
                           >
-                            Things to do in Sydney
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Sydney
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6671,10 +6731,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-valencia"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6703,11 +6762,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Valencia"
+                            href="/things-to-do-city-valencia"
                           >
-                            Things to do in Valencia
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Valencia
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6721,10 +6785,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-naples"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6753,11 +6816,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Naples"
+                            href="/things-to-do-city-naples"
                           >
-                            Things to do in Naples
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Naples
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6771,10 +6839,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-osaka"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6803,11 +6870,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Osaka"
+                            href="/things-to-do-city-osaka"
                           >
-                            Things to do in Osaka
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Osaka
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6821,10 +6893,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-budapest"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6853,11 +6924,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Budapest"
+                            href="/things-to-do-city-budapest"
                           >
-                            Things to do in Budapest
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Budapest
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6871,10 +6947,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-seville"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6903,11 +6978,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Seville"
+                            href="/things-to-do-city-seville"
                           >
-                            Things to do in Seville
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Seville
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6921,10 +7001,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-istanbul"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -6953,11 +7032,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Istanbul"
+                            href="/things-to-do-city-istanbul"
                           >
-                            Things to do in Istanbul
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Istanbul
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -6971,10 +7055,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-melbourne"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7003,11 +7086,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Melbourne"
+                            href="/things-to-do-city-melbourne"
                           >
-                            Things to do in Melbourne
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Melbourne
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7021,10 +7109,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-venice"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7053,11 +7140,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Venice"
+                            href="/things-to-do-city-venice"
                           >
-                            Things to do in Venice
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Venice
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7071,10 +7163,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-krakow"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7103,11 +7194,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Krakow"
+                            href="/things-to-do-city-krakow"
                           >
-                            Things to do in Krakow
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Krakow
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7121,10 +7217,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-abu-dhabi"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7153,11 +7248,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Abu Dhabi"
+                            href="/things-to-do-city-abu-dhabi"
                           >
-                            Things to do in Abu Dhabi
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Abu Dhabi
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7171,10 +7271,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-prague"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7203,11 +7302,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Prague"
+                            href="/things-to-do-city-prague"
                           >
-                            Things to do in Prague
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Prague
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7221,10 +7325,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-tokyo"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7253,11 +7356,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Tokyo"
+                            href="/things-to-do-city-tokyo"
                           >
-                            Things to do in Tokyo
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Tokyo
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7271,10 +7379,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-vienna"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7303,11 +7410,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Vienna"
+                            href="/things-to-do-city-vienna"
                           >
-                            Things to do in Vienna
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Vienna
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7321,10 +7433,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-milan"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7353,11 +7464,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Milan"
+                            href="/things-to-do-city-milan"
                           >
-                            Things to do in Milan
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Milan
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7371,10 +7487,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-kuala-lumpur"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7403,11 +7518,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Kuala Lumpur"
+                            href="/things-to-do-city-kuala-lumpur"
                           >
-                            Things to do in Kuala Lumpur
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Kuala Lumpur
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7421,10 +7541,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
-                <a
-                  class="c56 city-card-link-wrapper block"
-                  href="/things-to-do-city-athens"
+                </div>
+                <div
+                  class="c56 city-card-wrapper block"
                 >
                   <div
                     class="city-card-v2-wrapper "
@@ -7453,11 +7572,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         <div
                           class="city-title"
                         >
-                          <div
-                            class="c57 city-display-name"
+                          <a
+                            aria-label="Things to do in Athens"
+                            href="/things-to-do-city-athens"
                           >
-                            Things to do in Athens
-                          </div>
+                            <div
+                              class="c57 city-display-name"
+                            >
+                              Things to do in Athens
+                            </div>
+                          </a>
                         </div>
                         <div
                           class="city-tag-line"
@@ -7471,7 +7595,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                   </div>
-                </a>
+                </div>
               </div>
             </div>
           </div>
@@ -10290,10 +10414,8 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   class="c29"
                   style="left: 0px;"
                 >
-                  <a
+                  <div
                     class="c65 collection-card"
-                    href="/london-theatre-tickets-c-167"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10316,11 +10438,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="London Theatre Tickets"
+                          href="/london-theatre-tickets-c-167"
+                          target="_blank"
                         >
-                          London Theatre Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            London Theatre Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10332,11 +10460,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/dubai-desert-safari-c-262"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10359,11 +10485,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Dubai Desert Safari Tours"
+                          href="/dubai-desert-safari-c-262"
+                          target="_blank"
                         >
-                          Dubai Desert Safari Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Dubai Desert Safari Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10375,11 +10507,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/vatican-tickets-c-189"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10402,11 +10532,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Vatican Museums"
+                          href="/vatican-tickets-c-189"
+                          target="_blank"
                         >
-                          Vatican Museums
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Vatican Museums
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10418,11 +10554,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/paris-disneyland-tickets-c-254"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10445,11 +10579,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Disneyland® Paris Tickets"
+                          href="/paris-disneyland-tickets-c-254"
+                          target="_blank"
                         >
-                          Disneyland® Paris Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Disneyland® Paris Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10461,11 +10601,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/sydney-opera-house-tours-c-1591"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10488,11 +10626,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Sydney Opera House Tours"
+                          href="/sydney-opera-house-tours-c-1591"
+                          target="_blank"
                         >
-                          Sydney Opera House Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Sydney Opera House Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10504,11 +10648,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/eiffel-tower-tickets-c-243"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10531,11 +10673,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Eiffel Tower Tickets"
+                          href="/eiffel-tower-tickets-c-243"
+                          target="_blank"
                         >
-                          Eiffel Tower Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Eiffel Tower Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10547,11 +10695,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/madrid-prado-museum-tickets-c-576"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10574,11 +10720,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Madrid Prado Museum"
+                          href="/madrid-prado-museum-tickets-c-576"
+                          target="_blank"
                         >
-                          Madrid Prado Museum
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Madrid Prado Museum
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10590,11 +10742,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/burj-khalifa-tickets-c-158"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10617,11 +10767,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Burj Khalifa Tickets"
+                          href="/burj-khalifa-tickets-c-158"
+                          target="_blank"
                         >
-                          Burj Khalifa Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Burj Khalifa Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10633,11 +10789,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/kennedy-space-center-tickets-tours-c-3111"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10660,11 +10814,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Kennedy Space Center"
+                          href="/kennedy-space-center-tickets-tours-c-3111"
+                          target="_blank"
                         >
-                          Kennedy Space Center
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Kennedy Space Center
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10676,11 +10836,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/versailles-palace-tickets-c-269"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10703,11 +10861,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Versailles Tickets"
+                          href="/versailles-palace-tickets-c-269"
+                          target="_blank"
                         >
-                          Versailles Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Versailles Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10719,11 +10883,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/barcelona-park-guell-tickets-c-325"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10746,11 +10908,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Park Güell"
+                          href="/barcelona-park-guell-tickets-c-325"
+                          target="_blank"
                         >
-                          Park Güell
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Park Güell
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10762,11 +10930,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/alhambra-tickets-c-1449"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10789,11 +10955,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Alhambra Tickets"
+                          href="/alhambra-tickets-c-1449"
+                          target="_blank"
                         >
-                          Alhambra Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Alhambra Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10805,11 +10977,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/louvre-museum-tickets-c-252"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10832,11 +11002,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Louvre Museum Tickets"
+                          href="/louvre-museum-tickets-c-252"
+                          target="_blank"
                         >
-                          Louvre Museum Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Louvre Museum Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10848,11 +11024,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/harry-potter-london-tours-tickets-c-229"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10875,11 +11049,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Harry Potter London Tours"
+                          href="/harry-potter-london-tours-tickets-c-229"
+                          target="_blank"
                         >
-                          Harry Potter London Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Harry Potter London Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10891,11 +11071,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/colosseum-tickets-c-220"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10918,11 +11096,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Colosseum"
+                          href="/colosseum-tickets-c-220"
+                          target="_blank"
                         >
-                          Colosseum
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Colosseum
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10934,11 +11118,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/wieliczka-salt-mine-tickets-c-2197"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -10961,11 +11143,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Wieliczka Salt Mine"
+                          href="/wieliczka-salt-mine-tickets-c-2197"
+                          target="_blank"
                         >
-                          Wieliczka Salt Mine
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Wieliczka Salt Mine
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -10977,11 +11165,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/edge-observation-deck-tickets-c-4012"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11004,11 +11190,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Edge NYC"
+                          href="/edge-observation-deck-tickets-c-4012"
+                          target="_blank"
                         >
-                          Edge NYC
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Edge NYC
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11020,11 +11212,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/sagrada-familia-tickets-c-327"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11047,11 +11237,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Sagrada Familia"
+                          href="/sagrada-familia-tickets-c-327"
+                          target="_blank"
                         >
-                          Sagrada Familia
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Sagrada Familia
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11063,11 +11259,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/pompeii-tickets-tours-c-1223"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11090,11 +11284,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Pompeii Tickets & Tours"
+                          href="/pompeii-tickets-tours-c-1223"
+                          target="_blank"
                         >
-                          Pompeii Tickets & Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Pompeii Tickets & Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11106,11 +11306,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/dubai-miracle-garden-tickets-c-2862"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11133,11 +11331,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Dubai Miracle Garden"
+                          href="/dubai-miracle-garden-tickets-c-2862"
+                          target="_blank"
                         >
-                          Dubai Miracle Garden
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Dubai Miracle Garden
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11149,11 +11353,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/duomo-florence-tickets-c-535"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11176,11 +11378,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Duomo Florence "
+                          href="/duomo-florence-tickets-c-535"
+                          target="_blank"
                         >
-                          Duomo Florence 
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Duomo Florence 
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11192,11 +11400,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/singapore-zoo-tickets-c-521"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11219,11 +11425,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Singapore Zoo"
+                          href="/singapore-zoo-tickets-c-521"
+                          target="_blank"
                         >
-                          Singapore Zoo
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Singapore Zoo
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11235,11 +11447,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/seville-alcazar-tickets-c-1455"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11262,11 +11472,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Alcazar Seville"
+                          href="/seville-alcazar-tickets-c-1455"
+                          target="_blank"
                         >
-                          Alcazar Seville
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Alcazar Seville
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11278,11 +11494,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/empire-state-building-tickets-c-234"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11305,11 +11519,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Empire State Building"
+                          href="/empire-state-building-tickets-c-234"
+                          target="_blank"
                         >
-                          Empire State Building
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Empire State Building
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11321,11 +11541,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/broadway-tickets-c-24"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11348,11 +11566,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Broadway"
+                          href="/broadway-tickets-c-24"
+                          target="_blank"
                         >
-                          Broadway
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Broadway
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11364,11 +11588,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/auschwitz-birkenau-tours-c-2660"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11391,11 +11613,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Krakow to Auschwitz Birkenau Tours"
+                          href="/auschwitz-birkenau-tours-c-2660"
+                          target="_blank"
                         >
-                          Krakow to Auschwitz Birkenau Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Krakow to Auschwitz Birkenau Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11407,11 +11635,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/athens-acropolis-tickets-c-1878"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11434,11 +11660,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Acropolis Tickets"
+                          href="/athens-acropolis-tickets-c-1878"
+                          target="_blank"
                         >
-                          Acropolis Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Acropolis Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11450,11 +11682,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/jungfraujoch-tickets-c-2846"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11477,11 +11707,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Jungfraujoch Tickets"
+                          href="/jungfraujoch-tickets-c-2846"
+                          target="_blank"
                         >
-                          Jungfraujoch Tickets
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Jungfraujoch Tickets
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11493,11 +11729,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/oceanografic-valencia-tickets-c-2700"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11520,11 +11754,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Oceanografic Valencia"
+                          href="/oceanografic-valencia-tickets-c-2700"
+                          target="_blank"
                         >
-                          Oceanografic Valencia
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Oceanografic Valencia
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11536,11 +11776,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
-                  <a
+                  </div>
+                  <div
                     class="c65 collection-card"
-                    href="/camp-nou-tour-c-283"
-                    target="_blank"
                   >
                     <div
                       class="c66"
@@ -11563,11 +11801,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       <div
                         class="c68"
                       >
-                        <span
-                          class="notranslate collection-name"
+                        <a
+                          aria-label="Camp Nou Tours"
+                          href="/camp-nou-tour-c-283"
+                          target="_blank"
                         >
-                          Camp Nou Tours
-                        </span>
+                          <span
+                            class="notranslate collection-name"
+                          >
+                            Camp Nou Tours
+                          </span>
+                        </a>
                       </div>
                       <div
                         class="c69"
@@ -11579,7 +11823,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
-                  </a>
+                  </div>
                 </div>
               </div>
             </div>
