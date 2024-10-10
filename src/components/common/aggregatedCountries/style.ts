@@ -119,12 +119,6 @@ export const CountryFlagsContainer = styled.div`
 	${LangHeights}
 `;
 
-export const CountryFlagList = styled.ul<{ $countryFlagsLength: number }>`
-	animation: ${({ $countryFlagsLength }) =>
-			CountryFlagsScroll($countryFlagsLength)}
-		15s linear infinite;
-`;
-
 export const CountryFlagItem = styled.li`
 	margin-bottom: 0.375rem;
 	width: 2.0313rem;

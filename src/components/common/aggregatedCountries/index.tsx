@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
+import Marquee from 'react-light-marquee';
 import { useSelector } from 'react-redux';
 
 import type { TAggregatedCountriesProps } from 'Components/common/aggregatedCountries/interface';
 import {
 	CountryFlagItem,
-	CountryFlagList,
 	CountryFlagsContainer,
 	TopBorder,
 	WrapperContainer,
@@ -14,6 +14,7 @@ import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
 
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
+import useOnScreen from 'Hooks/useOnScreen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
@@ -44,6 +45,11 @@ const AggregatedCountries = ({
 		animationProperties: { loop: true, path: HEARTS_LOTTIE_URL },
 	});
 
+	const isOnScreen = useOnScreen({
+		ref: wrapperRef,
+		options: { threshold: 1 },
+	});
+
 	useEffect(() => {
 		if (!!slideAnimation && wrapperRef.current) {
 			const observer = new IntersectionObserver(([entry]) => {
@@ -72,24 +78,12 @@ const AggregatedCountries = ({
 				className={`lang-${lang} review-banner`}
 			>
 				<CountryFlagsContainer className={`country-flags lang-${lang}`}>
-					<CountryFlagList
-						$countryFlagsLength={countryFlagUrls.length}
+					<Marquee
+						id='countries'
+						direction='up'
+						speed={20}
+						play={isOnScreen}
 					>
-						{countryFlagUrls.map((url, index) => (
-							<CountryFlagItem key={index}>
-								<Image
-									className='country-flag'
-									src={url}
-									alt={
-										countries[index].displayName ??
-										'country flag'
-									}
-									height={20}
-									width={30}
-								/>
-							</CountryFlagItem>
-						))}
-
 						{countryFlagUrls.map((url, index) => (
 							<CountryFlagItem
 								key={countryFlagUrls.length + index}
@@ -101,12 +95,12 @@ const AggregatedCountries = ({
 										countries[index].displayName ??
 										'country flag'
 									}
-									height={20}
+									height={22.5}
 									width={30}
 								/>
 							</CountryFlagItem>
 						))}
-					</CountryFlagList>
+					</Marquee>
 				</CountryFlagsContainer>
 
 				<DangerousHTML

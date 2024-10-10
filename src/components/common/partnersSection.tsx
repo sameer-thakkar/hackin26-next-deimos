@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import type Slider from 'react-slick';
+import { useRef } from 'react';
+import Marquee from 'react-light-marquee';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -15,7 +15,6 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import SliderWrapper from './slickWrapper/slider';
 import { SpaceBlock } from './spaceBlock';
 
 const SectionContainer = styled.div`
@@ -67,47 +66,15 @@ const StyledSectionHeaderContainer = styled.div`
 	margin: 0 auto 2rem;
 `;
 
-const TOTAL_PARTNERS = PARTNERS_IMAGES.LIST.length;
-
-const sliderSettings = {
-	className: 'slider variable-width',
-	dots: false,
-	arrows: false,
-	infinite: true,
-	centerMode: false,
-	slidesToShow: 1,
-	slidesToScroll: TOTAL_PARTNERS,
-	variableWidth: true,
-	autoplay: false,
-	speed: TOTAL_PARTNERS * 3500,
-	autoplaySpeed: 100,
-	pauseOnHover: false,
-	cssEase: 'linear',
-};
-
 const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 	const imageWidth = !isMobile ? 160 : 100;
 	const imageHeight = !isMobile ? 100 : 60;
 	const containerRef = useRef(null);
-	const firstSliderRef = useRef<Slider>(null);
-	const secondSliderRef = useRef<Slider>(null);
 
 	const isOnScreen = useOnScreen({
 		ref: containerRef,
 		options: { threshold: 1 },
 	});
-
-	useEffect(() => {
-		if (!firstSliderRef?.current || !secondSliderRef?.current) return;
-
-		if (isOnScreen) {
-			firstSliderRef.current?.slickPlay();
-			secondSliderRef.current?.slickPlay();
-		} else {
-			firstSliderRef.current?.slickPause();
-			secondSliderRef.current?.slickPause();
-		}
-	}, [isOnScreen]);
 
 	return (
 		<SectionContainer ref={containerRef}>
@@ -118,7 +85,12 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 					onScrollIntoView={onScrollIntoView}
 				/>
 			</StyledSectionHeaderContainer>
-			<SliderWrapper {...sliderSettings} sliderRef={firstSliderRef}>
+			<Marquee
+				id='partners1'
+				direction='left'
+				play={isOnScreen}
+				pauseOnHover
+			>
 				{PARTNERS_IMAGES.LIST.map((image, index) => (
 					<div
 						style={{ width: imageWidth }}
@@ -133,15 +105,14 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 						/>
 					</div>
 				))}
-			</SliderWrapper>
+			</Marquee>
 			<SpaceBlock space={2.4} />
-			<SliderWrapper
-				sliderRef={secondSliderRef}
-				{...{
-					...sliderSettings,
-					rtl: true,
-					initialSlide: Math.floor(TOTAL_PARTNERS / 2) + 10,
-				}}
+			<Marquee
+				id='partners2'
+				direction='right'
+				play={isOnScreen}
+				pauseOnHover
+				initialSlideIndex={PARTNERS_IMAGES.LIST.length / 2}
 			>
 				{PARTNERS_IMAGES.LIST.map((image, index) => (
 					<div
@@ -157,7 +128,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 						/>
 					</div>
 				))}
-			</SliderWrapper>
+			</Marquee>
 		</SectionContainer>
 	);
 };
