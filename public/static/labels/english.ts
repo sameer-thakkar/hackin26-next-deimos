@@ -642,7 +642,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Applied {0}. You will receive {1} additional cashback',
 
 	CPUD_YOUR_DETAILS: 'Enter Guest Details',
-	CPUD_ENTER_DETAILS: 'Enter guest details',
+	CPUD_ENTER_DETAILS: 'Guest details',
 	LEAD_GUEST_DETAILS: 'Lead guest details',
 	CPUD_EMAIL: {
 		description: 'Your order details will be sent here',
@@ -655,7 +655,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_ERROR_EMAIL: 'Add a valid email ID',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
-	CPUD_NAME_HELPER_TEXT: 'as on ID',
+	CPUD_NAME_HELPER_TEXT: 'Must match ID',
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
@@ -2372,5 +2372,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Your Google account is disabled or restricted. Please check your account status or try logging in with another account.',
 		PERMISSION_DENIED:
 			'You’ve denied the requested permissions. Please grant permissions at the time of sign-in to continue.',
+	},
+
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'Booking on behalf of a friend? Enter their details.',
+		SUB_HEADING_REMAINING:
+			'Add the names of each guest for seamless access.',
 	},
 };

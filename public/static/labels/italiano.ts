@@ -591,7 +591,7 @@ export const IT = {
 		'{0} è stato applicato. Riceverai un Cashback aggiuntivo di {1}',
 
 	CPUD_YOUR_DETAILS: 'Inserisci i dettagli del partecipante',
-	CPUD_ENTER_DETAILS: 'Inserisci i dettagli del partecipante',
+	CPUD_ENTER_DETAILS: "Dettagli dell'ospite",
 	LEAD_GUEST_DETAILS: "Dettagli dell'ospite principale",
 	CPUD_EMAIL: {
 		description: 'I dettagli del tuo ordine verranno inviati qui',
@@ -2314,5 +2314,11 @@ export const IT = {
 		ACCOUNT_DISABLED:
 			'Il tuo account Google è disattivato o bloccato. Controlla lo stato del tuo account o prova ad accedere con un altro account.',
 		PERMISSION_DENIED: `Ti sono state negate le autorizzazioni necessarie. Per continuare, devi concedere le autorizzazioni al momento dell'accesso.`,
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			"Stai prenotando per un'altra persona? Inserisci qui i dettagli.",
+		SUB_HEADING_REMAINING:
+			"Ogni ospite deve aggiungere il proprio nome per evitare problemi all'ingresso.",
 	},
 };

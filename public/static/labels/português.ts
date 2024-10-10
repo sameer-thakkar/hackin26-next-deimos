@@ -627,7 +627,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPPC_CASHBACK_APPLIED: '{0} Adicionado. Você vai receber {1} em cashback',
 
 	CPUD_YOUR_DETAILS: 'Insira informações do participante',
-	CPUD_ENTER_DETAILS: 'Insira informações do participante',
+	CPUD_ENTER_DETAILS: 'Dados do visitante',
 	LEAD_GUEST_DETAILS: 'Dados do visitante principal',
 	CPUD_EMAIL: {
 		description: 'Os detalhes da compra serão enviados por aqui',
@@ -642,7 +642,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'O endereço de e-mail contém caracteres inválidos',
 	CPUD_DROPDOWN_HELP: 'Procure ou selecione sua opção',
-	CPUD_NAME_HELPER_TEXT: 'como no documento',
+	CPUD_NAME_HELPER_TEXT: 'Igual ao do documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como no documento de identidade',
 	USER_FIELDS_UNQIUE_NAME: 'Os nomes dos visitantes não podem ser idênticos.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira seu nome e sobrenome completo',
@@ -2321,5 +2321,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Sua conta do Google está desativada ou restrita. Verifique o status da sua conta ou tente acessar novamente com uma conta diferente.',
 		PERMISSION_DENIED:
 			'Você recusou as permissões solicitadas. Aceite as permissões ao fazer login para continuar.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'A reserva é para um amigo? Insira os dados do visitante.',
+		SUB_HEADING_REMAINING:
+			'Adicione o nome de cada visitante para facilitar o acesso.',
 	},
 };

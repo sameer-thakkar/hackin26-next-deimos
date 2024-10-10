@@ -635,7 +635,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'{0} angewendet. Sie erhalten zusätzlich {1} Cashback',
 
 	CPUD_YOUR_DETAILS: 'Geben Sie die Gästeangaben ein',
-	CPUD_ENTER_DETAILS: 'Geben Sie die Gästeangaben ein',
+	CPUD_ENTER_DETAILS: 'Angaben zum Gast',
 	LEAD_GUEST_DETAILS: 'Angaben zum Hauptgast',
 	CPUD_EMAIL: {
 		description:
@@ -2312,5 +2312,11 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Ihr Google-Konto ist deaktiviert oder eingeschränkt. Bitte prüfen Sie Ihren Kontostatus oder versuchen Sie, sich mit einem anderen Konto anzumelden.',
 		PERMISSION_DENIED:
 			'Sie haben die Berechtigungen abgelehnt. Bitte lassen Sie die Berechtigungen zur Anmeldung zu, um fortzufahren.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'Die Buchung ist für einen Freund oder eine Freundin? Dann geben Sie seine/ihre Daten an.',
+		SUB_HEADING_REMAINING:
+			'Geben Sie die Namen aller Gäste an, um einen reibungslosen Zugang zu gewährleisten.',
 	},
 };

@@ -611,7 +611,7 @@ export const RU = {
 	CPPC_CASHBACK_APPLIED:
 		'Применена скидка {0}. Вы получите дополнительный кешбэк в размере {1}',
 	CPUD_YOUR_DETAILS: 'Введите данные гостя',
-	CPUD_ENTER_DETAILS: 'Введите данные гостя',
+	CPUD_ENTER_DETAILS: 'Данные гостя',
 	LEAD_GUEST_DETAILS: 'Данные об основном госте',
 	CPUD_EMAIL: {
 		description: 'Детали вашего заказа будут отправлены сюда',
@@ -625,7 +625,7 @@ export const RU = {
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Адрес электронной почты содержит недопустимый символ',
 	CPUD_DROPDOWN_HELP: 'Поиск или выбор варианта',
-	CPUD_NAME_HELPER_TEXT: 'То же, что и в вашем удостоверении личности',
+	CPUD_NAME_HELPER_TEXT: 'Данные должны совпадать с документами',
 	USER_FIELDS_NAME_DESCRIPTION: 'То же, что и в удостоверении гостя',
 	USER_FIELDS_UNQIUE_NAME:
 		'Имена гостей не могут совпадать для более чем одного гостя.',
@@ -2204,5 +2204,10 @@ export const RU = {
 	DISCOUNT: {
 		CREDITS: 'Баллы Headout',
 		PROMO: 'Скидка с промокодом',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY: 'Бронируете для друга? Введите его/её данные.',
+		SUB_HEADING_REMAINING:
+			'Введите имена каждого гостя для  беспрепятственного входа.',
 	},
 };

@@ -63,7 +63,7 @@ describe('desktop >> customFields', () => {
 		) as Element;
 
 		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('as on ID')).toBeInTheDocument();
+		expect(screen.getByText('Must match ID')).toBeInTheDocument();
 		expect(nameInput).toHaveValue('Manas Kumar');
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
@@ -122,7 +122,7 @@ describe('desktop >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Enter guest details')).toBeInTheDocument();
+		expect(screen.getByText('Guest details')).toBeInTheDocument();
 		expect(screen.getByText('Primary guest')).toBeInTheDocument();
 		expect(screen.getByText('Guest 2')).toBeInTheDocument();
 
@@ -136,7 +136,7 @@ describe('desktop >> customFields', () => {
 			await userEvent.click(secondaryGuestFullNameField);
 			await userEvent.type(secondaryGuestFullNameField, 'Manas Kumar');
 			await userEvent.type(DOBField, '26 Feb');
-			await userEvent.click(screen.getByText('Enter guest details'));
+			await userEvent.click(screen.getByText('Guest details'));
 		});
 
 		expect(
@@ -175,7 +175,7 @@ describe('desktop >> customFields', () => {
 		});
 
 		expect(screen.getByText('Full name')).toBeInTheDocument();
-		expect(screen.getByText('as on ID')).toBeInTheDocument();
+		expect(screen.getByText('Must match ID')).toBeInTheDocument();
 
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(

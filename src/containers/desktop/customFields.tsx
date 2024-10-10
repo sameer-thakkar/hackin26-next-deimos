@@ -20,6 +20,7 @@ import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import {
 	identifyGuestUser,
@@ -104,6 +105,17 @@ const CustomTourFieldsContainer = styled.div`
 const PhoneInputWrapper = styled.div`
 	width: calc(50% - 12px);
 	margin-top: 40px;
+`;
+
+const HeadingBlock = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+`;
+
+const SubHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	color: ${colors.GREY_DS.G2};
 `;
 
 class CustomFields extends React.Component<any, any> {
@@ -521,16 +533,16 @@ class CustomFields extends React.Component<any, any> {
 			value,
 			description,
 		} = field || {};
+		const primaryGuestField = customerIndex === 0;
 
 		// Do not render custom fields on checkout page for combo flow
 		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
 
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
-		let subText =
-			customerIndex === 0
-				? getUserFieldSubText({ name, userCountryCode, description })
-				: description ?? '';
+		let subText = primaryGuestField
+			? getUserFieldSubText({ name, userCountryCode, description })
+			: description ?? '';
 
 		if (displayNameLabel) {
 			customID = `${displayNameLabel
@@ -633,7 +645,7 @@ class CustomFields extends React.Component<any, any> {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-5`}
+					tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 					key={index}
 				>
 					<FormElement
@@ -771,7 +783,7 @@ class CustomFields extends React.Component<any, any> {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind='mt-5'
+					tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 					key={index}
 				>
 					<FormElement
@@ -812,13 +824,14 @@ class CustomFields extends React.Component<any, any> {
 				blurHandler,
 				validateFunction,
 				value,
+				primaryGuestField,
 			});
 		}
 
 		return (
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind='mt-5'
+				tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 				key={index}
 			>
 				<FormElement
@@ -852,6 +865,7 @@ class CustomFields extends React.Component<any, any> {
 			blurHandler,
 			validateFunction,
 			value,
+			primaryGuestField,
 		} = params;
 
 		return (
@@ -864,6 +878,7 @@ class CustomFields extends React.Component<any, any> {
 				forceValidate={this.props.forceValidate}
 				validateFunction={validateFunction}
 				blurHandler={blurHandler}
+				primaryGuestField={primaryGuestField}
 			/>
 		);
 	};
@@ -1005,18 +1020,44 @@ class CustomFields extends React.Component<any, any> {
 
 		return (
 			<>
-				<TextBlock
-					as='h2'
-					tailwind={addExtraMargin ? 'mt-3' : ''}
-					className='block'
-					color={colors.GREY['44']}
-					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
-					data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.TITLE}
+				<RenderOneOf
+					positionalConditions={[remainingCustomerFieldsForm]}
 				>
-					{remainingCustomerFieldsForm
-						? strings.CPUD_ENTER_DETAILS
-						: strings.LEAD_GUEST_DETAILS}
-				</TextBlock>
+					<HeadingBlock>
+						<TextBlock
+							as='h2'
+							tailwind={addExtraMargin ? 'mt-3' : ''}
+							className='block'
+							color={colors.GREY['44']}
+							typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+							data-qa-marker={
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.TITLE
+							}
+						>
+							{strings.CPUD_ENTER_DETAILS}
+						</TextBlock>
+						<SubHeading>
+							{strings.USER_FIELDS.SUB_HEADING_REMAINING}
+						</SubHeading>
+					</HeadingBlock>
+					<HeadingBlock>
+						<TextBlock
+							as='h2'
+							tailwind={addExtraMargin ? 'mt-3' : ''}
+							className='block'
+							color={colors.GREY['44']}
+							typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+							data-qa-marker={
+								QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.TITLE
+							}
+						>
+							{strings.LEAD_GUEST_DETAILS}
+						</TextBlock>
+						<SubHeading>
+							{strings.USER_FIELDS.SUB_HEADING_PRIMARY}
+						</SubHeading>
+					</HeadingBlock>
+				</RenderOneOf>
 				<Wrapper>
 					<form autoComplete={'off'}>
 						<div className='user-details-wrapper'>

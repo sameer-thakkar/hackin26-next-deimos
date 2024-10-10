@@ -542,7 +542,7 @@ export const PL = {
 	CPPC_DISCOUNT_APPLIED: 'Zastosowano {0}. Zaoszczędziłeś(-aś) {1}',
 	CPPC_CASHBACK_APPLIED: 'Zastosowano {0}. Otrzymasz {1} dodatkowego rabatu',
 	CPUD_YOUR_DETAILS: 'Wprowadź dane gości',
-	CPUD_ENTER_DETAILS: 'Wprowadź dane gości',
+	CPUD_ENTER_DETAILS: 'Dane odwiedzającego',
 	LEAD_GUEST_DETAILS: 'Dane głównego gościa',
 	CPUD_EMAIL: {
 		description: 'Tu zostaną wysłane szczegóły Twojego zamówienia',
@@ -555,7 +555,7 @@ export const PL = {
 	CPUD_ERROR_NAME: 'Wprowadź pełne imię i nazwisko',
 	CPUD_ERROR_EMAIL: 'Wprowadź ważny adres e-mail',
 	CPUD_DROPDOWN_HELP: 'Szukaj lub wybierz swoją opcję',
-	CPUD_NAME_HELPER_TEXT: 'takie jak w dowodzie',
+	CPUD_NAME_HELPER_TEXT: 'Tak jak w dowodzie tożsamości',
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
@@ -2074,5 +2074,10 @@ export const PL = {
 			'Twoje konto Google ma wyłączony lub ograniczony dostęp. Sprawdź status konta lub spróbuj zalogować się przy pomocy innego konta.',
 		PERMISSION_DENIED:
 			'Nie udzieliłeś(-aś) wymaganych uprawnień. Przyznaj uprawnienia w momencie logowania, aby kontynuować.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY: 'Rezerwujesz dla znajomego? Wprowadź jego dane.',
+		SUB_HEADING_REMAINING:
+			'Dodaj imiona i nazwiska wszystkich odwiedzających dla bezproblemowego dostępu',
 	},
 };

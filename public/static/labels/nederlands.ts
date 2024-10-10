@@ -620,7 +620,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPPC_CASHBACK_APPLIED: 'Toegepast {0}. U ontvangt {1} aanvullende cashback',
 
 	CPUD_YOUR_DETAILS: 'Voeg gastgegevens toe',
-	CPUD_ENTER_DETAILS: 'Voeg gastgegevens toe',
+	CPUD_ENTER_DETAILS: 'Gegevens van de gast',
 	LEAD_GUEST_DETAILS: 'Gegevens hoofdgast',
 	CPUD_EMAIL: {
 		description: 'Je bestelgegevens worden hier naartoe verzonden',
@@ -634,7 +634,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_ERROR_EMAIL: 'Voeg een geldige email ID toe',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'De e-mail bevat ongeldige tekens',
 	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
-	CPUD_NAME_HELPER_TEXT: 'als op document',
+	CPUD_NAME_HELPER_TEXT: 'Zoals op identiteitsbewijs',
 	USER_FIELDS_NAME_DESCRIPTION: 'Zoals vermeld op de identiteitskaart',
 	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer zowel je voor- als achternaam in',
@@ -2298,5 +2298,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Je Google-account is gedeactiveerd of niet toegankelijk. Controleer je accountstatus of probeer in te loggen met een andere account.',
 		PERMISSION_DENIED:
 			'Je hebt de vereiste toestemmingen geweigerd. Verleen toestemming bij het inloggen om door te gaan.',
+	},
+
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY: 'Boek je voor een vriend? Vul hun gegevens in.',
+		SUB_HEADING_REMAINING:
+			'Voeg de namen van alle gasten toe voor een vlotte toegang.',
 	},
 };

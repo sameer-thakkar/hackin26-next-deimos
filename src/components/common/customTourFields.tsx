@@ -46,7 +46,7 @@ const CustomTourFieldsWrapper = styled.div`
 `;
 
 const FieldWrapper = styled.div`
-	margin-top: 2.25rem;
+	margin-top: 32px;
 	width: calc(50% - 12px);
 	display: flex;
 	flex-direction: column;

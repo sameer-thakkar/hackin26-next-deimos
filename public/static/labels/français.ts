@@ -640,7 +640,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'{0} utilisé.  Vous recevrez {1} de crédits additionels.',
 
 	CPUD_YOUR_DETAILS: "Entrez les coordonnées de l'invité",
-	CPUD_ENTER_DETAILS: "Entrez les coordonnées de l'invité",
+	CPUD_ENTER_DETAILS: 'Coordonnées de la personne',
 	LEAD_GUEST_DETAILS: 'Coordonnées personnelles',
 	CPUD_EMAIL: {
 		description: 'Les détails de votre commande vous seront envoyés ici.',
@@ -655,7 +655,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		"L'adresse e-mail contient des caractères invalides",
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
-	CPUD_NAME_HELPER_TEXT: "comme sur la pièce d'identité",
+	CPUD_NAME_HELPER_TEXT: 'Identique à la CNI',
 	USER_FIELDS_NAME_DESCRIPTION:
 		"Identique à celui qui figure sur la carte d'identité.",
 	USER_FIELDS_UNQIUE_NAME:
@@ -2341,5 +2341,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ACCOUNT_DISABLED: `Votre compte Google est désactivé ou restreint. Vérifiez l'état de votre compte ou essayez de vous connecter avec un autre compte.`,
 		PERMISSION_DENIED:
 			'Les autorisations demandées vous ont été refusées. Veuillez accorder les autorisations au moment de la connexion pour continuer.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			"Vous réservez pour quelqu'un ? Entrez ses coordonnées.",
+		SUB_HEADING_REMAINING:
+			'Ajoutez le nom de chaque personne pour un accès facile.',
 	},
 };

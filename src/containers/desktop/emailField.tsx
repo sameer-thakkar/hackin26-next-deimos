@@ -22,6 +22,7 @@ export const EmailField = ({
 	forceValidate,
 	validateFunction,
 	blurHandler,
+	primaryGuestField,
 }: {
 	index: number;
 	displayNameLabel: string;
@@ -31,6 +32,7 @@ export const EmailField = ({
 	forceValidate: boolean;
 	validateFunction: any;
 	blurHandler: any;
+	primaryGuestField: boolean;
 }) => {
 	const [emailState, setEmailState] = useState<string | null>(value);
 	const [verifyEmailState, setVerifyEmailState] = useState<string | null>(
@@ -141,7 +143,7 @@ export const EmailField = ({
 		<React.Fragment key='email'>
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind={`mt-5`}
+				tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 				key={index}
 			>
 				<FormElement
@@ -179,7 +181,7 @@ export const EmailField = ({
 
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind={`mt-5`}
+				tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 				key={`verify`}
 			>
 				<FormElement

@@ -651,7 +651,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Ingresa los datos del participante',
-	CPUD_ENTER_DETAILS: 'Introduce tus datos de contacto',
+	CPUD_ENTER_DETAILS: 'Datos del participante',
 	LEAD_GUEST_DETAILS: 'Datos del visitante principal',
 	CPUD_EMAIL: {
 		description: 'Los detalles de tu reserva serán enviados aquí',
@@ -666,7 +666,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'El correo electrónico contiene caracteres no válidos',
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
-	CPUD_NAME_HELPER_TEXT: 'como en el DNI',
+	CPUD_NAME_HELPER_TEXT: 'Tal y como aparece en el DNI',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
 	USER_FIELDS_UNQIUE_NAME:
 		'Los nombres de los participantes no pueden ser idénticos.',
@@ -2352,5 +2352,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Tu cuenta de Google está desactivada o bloqueada. Comprueba el estado de tu cuenta o intenta acceder con otra cuenta.',
 		PERMISSION_DENIED:
 			'Has denegado los permisos necesarios. Debes conceder los permisos al iniciar sesión para poder continuar.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'¿Vas a reservar en nombre de otra persona? Introduce sus datos',
+		SUB_HEADING_REMAINING:
+			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
 	},
 };

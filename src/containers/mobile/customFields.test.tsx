@@ -59,7 +59,9 @@ describe('mobile >> customFields', () => {
 
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 
-		expect(screen.getByText('Full name (as on ID)')).toBeInTheDocument();
+		expect(
+			screen.getByText('Full name (Must match ID)'),
+		).toBeInTheDocument();
 		expect(container.querySelector('#full-name')).toHaveValue(
 			'Manas Kumar',
 		);
@@ -158,17 +160,15 @@ describe('mobile >> customFields', () => {
 			},
 		});
 
-		expect(screen.getByText('Full name (as on ID)')).toBeInTheDocument();
-
+		expect(
+			screen.getByText('Full name (Must match ID)'),
+		).toBeInTheDocument();
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 
 		expect(screen.getByText('Email address')).toBeInTheDocument();
 
 		const passportInputTag = container.querySelector(
 			'#passport-id-0',
-		) as Element;
-		const personTypeDropdown = container.querySelector(
-			'#react-select-2-input',
 		) as Element;
 		expect(screen.getByText('Passport Id')).toBeInTheDocument();
 		expect(passportInputTag).toBeInTheDocument();
