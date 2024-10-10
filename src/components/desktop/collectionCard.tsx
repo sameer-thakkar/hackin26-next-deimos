@@ -131,6 +131,9 @@ const CollectionCard = ({
 		name,
 	} = collectionCardInfo;
 
+	const imageURL =
+		cardImageUrl || cardMedia?.url || heroImageUrl || heroMedia?.url;
+
 	if (!urlSlugs) return null;
 
 	const isGlobalCity =
@@ -203,10 +206,7 @@ const CollectionCard = ({
 				<ImageContainer>
 					<Image
 						src={
-							cardImageUrl ||
-							cardMedia?.url ||
-							heroImageUrl ||
-							heroMedia?.url
+							imageURL
 						}
 						width={180}
 						height={240}

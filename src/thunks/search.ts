@@ -13,6 +13,8 @@ import { getApiCDNSearchUrl } from 'Utils/urlUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import mapNewToOldProductCard from 'Utils/converters/productCard';
+import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
 
 export const fetchSearchResults =
 	({
@@ -41,17 +43,18 @@ export const fetchSearchResults =
 		const getCityNameQuery = (code: any) =>
 			code ? `&city=${code.toLowerCase()}` : '';
 		const limit = 24;
-		const type = productOnly ? 'products' : 'collections';
+		const type = productOnly ? 'product-cards' : 'collection-cards';
 		const currencyCode = getCurrentCurrency(getState()) || 'USD';
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const url =
+		const url = `${getApiCDNSearchUrl({
+			state: getState(),
+		})}${
 			nextPageUrl ||
-			`${getApiCDNSearchUrl({
-				state: getState(),
-			})}/api/v2/search/${type}?q=${query}${getCityNameQuery(
+			`/api/v3/search/${type}/?query=${query}${getCityNameQuery(
 				cityCode,
-			)}&limit=${limit}${langParam}${currencyParam}`;
+			)}&limit=${limit}${langParam}${currencyParam}`
+		}`;
 		dispatch(incrementAPICount());
 
 		const requestOptions = req
@@ -63,33 +66,25 @@ export const fetchSearchResults =
 			.then(response => response.json())
 			.then(json => {
 				dispatch(decrementAPICount());
-				const nHits = json.pageData.items.length;
-				const tHits = json.pageData.total;
-				const nextUrl = json.pageData.nextUrl;
+				const key = productOnly ? 'productCards' : 'collectionCards';
+				const nHits = json.result[key].items.length;
+				const tHits = json.result[key].total;
+				const nextUrl = json.result[key].nextUrl;
 				let showMore = false;
 				if (nextPageUrl) {
 					showMore = true;
 				}
-				const currenciesMap = {};
 				let results;
 				if (productOnly) {
-					let currency = '';
-					if (json.currencies && json.currencies.length > 0) {
-						currency = json.currencies[0].code;
-					} else {
-						json.cities.forEach((x: any) => {
-							// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-							currenciesMap[x.cityCode] = x.country.currency.code;
-						});
-					}
-					results = json.pageData.items.map((x: any) => {
-						// @ts-expect-error TS(7005): Variable 'currency' implicitly has an 'any' type.
-						x.currencyCode = currency || currenciesMap[x.cityCode]; // eslint-disable-line no-param-reassign
-						return x;
-					});
+					results = json.result[key].items.map((x: any) =>
+						mapNewToOldProductCard(x, lang.toUpperCase()),
+					);
 				} else {
-					results = json.pageData.items.map((x: any) => x);
+					results = json.result[key].items.map((x: any) =>
+						mapNewToOldCollectionCard(x, lang.toUpperCase()),
+					);
 				}
+
 				dispatch(
 					receiveSearchResults({
 						query,
