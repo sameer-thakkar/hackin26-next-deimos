@@ -2352,6 +2352,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEW_PAY: 'One step left! Review and pay.',
 		YOU_ARE_SAVING_X: 'You are saving {0} with Headout',
 		ALL_DONE: 'All done! {0} awaits.',
+		ADD_NOW_SAVE_BIG:
+			'You are bound to see and do more in {0}. Add now and save big.',
+		LIMITED_OFFER: 'Limited time offer, only for today',
+		OFFER_DISCOUNT: 'Offer discount',
 	},
 
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Confirm & pay',

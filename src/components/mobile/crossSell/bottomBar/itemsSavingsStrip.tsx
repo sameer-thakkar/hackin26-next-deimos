@@ -177,14 +177,11 @@ const ItemsSavingsStrip = ({
 					$showDiscountUnlocked={showDiscountUnlocked}
 					$currSlide={currSlide}
 				>
-					<div className='unlock-discount-banner'>
+					<div className='unlock-discount-banner notranslate'>
 						<DiscountIcon />
-						{strings.formatString(
-							strings.RECOMMENDATIONS_PAGE.UNLOCK_DISCOUNT,
-							cartDiscount,
-						)}
+						{strings.RECOMMENDATIONS_PAGE.LIMITED_OFFER}
 					</div>
-					<div className='discount-unlocked-banner'>
+					<div className='discount-unlocked-banner notranslate'>
 						<DiscountIcon />
 						{strings.formatString(
 							strings.RECOMMENDATIONS_PAGE

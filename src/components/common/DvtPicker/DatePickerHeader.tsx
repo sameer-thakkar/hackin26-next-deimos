@@ -277,7 +277,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			$showHoHoExperimentV2={showHoHoExperimentV2}
 		>
 			{headerElements}
-			<div className='more-dates' onClick={onMoreDatesClick}>
+			<div className='more-dates notranslate' onClick={onMoreDatesClick}>
 				<CalendarIcon />
 				{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
 			</div>

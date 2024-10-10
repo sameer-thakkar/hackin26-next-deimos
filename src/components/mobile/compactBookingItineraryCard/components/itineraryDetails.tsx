@@ -209,14 +209,20 @@ const Itinerary = (props: IItinerary) => {
 };
 
 interface IMultipleTGIDItinerary {
-	bookingTgids: string[];
+	baseTgid: string;
 }
 
-const MultipleTGIDItinerary = (props: IMultipleTGIDItinerary) => {
-	const { bookingTgids } = props;
-	const products = useSelector(state =>
-		bookingTgids.map(tgid => getProduct(state, tgid)),
-	);
+const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
+	const { products, bookingTgids } = useSelector(state => {
+		const bookingTgids = [
+			baseTgid,
+			...getBookingTgids(state).filter(tgid => tgid != baseTgid),
+		];
+		return {
+			bookingTgids,
+			products: bookingTgids.map(tgid => getProduct(state, tgid)),
+		};
+	});
 
 	return (
 		<MultipleTGIDItinerarySection>
@@ -323,7 +329,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 					]}
 				>
 					<ComboItinerary tourName={tourName} id={id} />
-					<MultipleTGIDItinerary bookingTgids={bookingTgids} />
+					<MultipleTGIDItinerary baseTgid={id} />
 					<Itinerary
 						id={id}
 						showDeleteIcon={showDeleteIcon}

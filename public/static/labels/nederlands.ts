@@ -2280,6 +2280,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		HIDE_DETAILS: 'Details verbergen',
 		SELECT: 'Selecteer',
 		ORDER_DETAILS: 'Overzicht',
+		ADD_NOW_SAVE_BIG:
+			'Je zult nog meer zien en beleven in {0}. Boek nu en bespaar.',
+		LIMITED_OFFER: 'Aanbieding alleen vandaag geldig',
+		OFFER_DISCOUNT: 'Kortingsaanbod',
 	},
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Totaal voor {0} ticket',

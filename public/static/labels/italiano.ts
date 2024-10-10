@@ -2294,6 +2294,9 @@ export const IT = {
 		HIDE_DETAILS: 'Nascondi dettagli',
 		SELECT: 'Seleziona',
 		ORDER_DETAILS: 'Dettagli ordine',
+		ADD_NOW_SAVE_BIG: 'Scopri di più a {0}. Prenota e risparmia!',
+		LIMITED_OFFER: 'Offerta limitata, solo oggi',
+		OFFER_DISCOUNT: 'Sconto',
 	},
 
 	CUSTOM_CTA_EXPERIMENT_TEXT: 'Paga ora',

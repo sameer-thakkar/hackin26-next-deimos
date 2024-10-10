@@ -2335,6 +2335,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		HIDE_DETAILS: 'Ocultar detalles',
 		SELECT: 'Seleccionar',
 		ORDER_DETAILS: 'Detalles del pedido',
+		ADD_NOW_SAVE_BIG:
+			'Reserva ya si quieres hacer más cosas en {0} y ahorrar a lo grande.',
+		LIMITED_OFFER: 'Esta oferta es solo válida para hoy',
+		OFFER_DISCOUNT: 'Descuento',
 	},
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total por {0} entrada',

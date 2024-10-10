@@ -16,7 +16,6 @@ import {
 	ICartUpsertBookingItem,
 	ICartUpsertRequestObject,
 	IPriceProfile,
-	ISelectionMap,
 	TUpdateCartRequestVariables,
 } from 'Utils/crossSell/types';
 import fetchWrapper from 'Utils/fetchWrapper';
@@ -27,11 +26,7 @@ import {
 	getPricingStore,
 	getSandboxID,
 } from 'Utils/stateUtils';
-import {
-	getApiBaseUrl,
-	getApiCDNBaseUrl,
-	getQueryObjectFromUrl,
-} from 'Utils/urlUtils';
+import { getApiBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { receiveCartBreakup } from 'Actions/breakup';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';

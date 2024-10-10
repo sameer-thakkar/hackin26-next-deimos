@@ -274,6 +274,7 @@ const BottomBar = memo(
 						size='medium'
 						variant='primary'
 						text={primaryCTA}
+						className='notranslate'
 						onClick={
 							showSkipCTA ? handleSkipClick : handleNextClick
 						}

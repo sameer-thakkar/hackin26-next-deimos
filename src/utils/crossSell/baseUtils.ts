@@ -344,7 +344,7 @@ export const getFormattedPaxString = ({
 };
 
 const BANNER_IMAGE_BASE_URL =
-	'https://cdn-imgix.headout.com/assets/svg/cross-sell-booking-flow/';
+	'https://cdn-imgix.headout.com/assets/svg/cross-sell-cart-recomm';
 
 export const getHeroBannerSVGUrl = (languageCode: string) => {
 	if (!languageCode) {

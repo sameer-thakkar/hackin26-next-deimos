@@ -2304,6 +2304,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		HIDE_DETAILS: 'Ocultar detalhes',
 		SELECT: 'Selecionar',
 		ORDER_DETAILS: 'Detalhes do pedido',
+		ADD_NOW_SAVE_BIG:
+			'Aproveite muito mais em {0}. Adicione agora para economizar.',
+		LIMITED_OFFER: 'Oferta válida somente hoje',
+		OFFER_DISCOUNT: 'Desconto da oferta',
 	},
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total para {0} ingresso',

@@ -23,7 +23,11 @@ import {
 const LOGO_URL =
 	'https://cdn-imgix.headout.com/assets/images/cross-sell/headout.png';
 
-const HeroBanner: React.FC = () => {
+interface IHeroBanner {
+	cityName: string;
+}
+
+const HeroBanner: React.FC<IHeroBanner> = ({ cityName }) => {
 	const { languageCode, host } = useSelector(state => ({
 		languageCode: getCurrentLanguageCode(state),
 		host: getHost(state),
@@ -61,7 +65,10 @@ const HeroBanner: React.FC = () => {
 			</SaveBanner>
 			<AddAnother>
 				<LP className='text'>
-					{strings.RECOMMENDATIONS_PAGE.ADD_BESTSELLER}
+					{strings.formatString(
+						strings.RECOMMENDATIONS_PAGE.ADD_NOW_SAVE_BIG,
+						cityName,
+					)}
 				</LP>
 			</AddAnother>
 		</BannerContainer>

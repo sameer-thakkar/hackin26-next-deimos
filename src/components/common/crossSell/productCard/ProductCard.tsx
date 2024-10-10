@@ -9,6 +9,7 @@ import { COLORS } from '@headout/fresh-aer';
 import Conditional from 'Components/common/conditional';
 import LH4 from 'Components/common/localizedTags/localizedHeading4';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Price from 'Components/common/price';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -62,7 +63,6 @@ import {
 	RatingsAndReviewContainer,
 } from './styles';
 
-const MORE_DETAILS_CHEVRON_DIMENSION = '10';
 const STAR_SVG_ICON_DIMENSIONS = 12;
 const LOADING_DOTS_SVG_DIMENSIONS = {
 	WIDTH: 39,
@@ -388,7 +388,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 				>
 					<ProductPriceContainer>
 						<Conditional if={!shouldShowCardExpandedState}>
-							<div className='from-text'>{strings.FROM}</div>
+							<LP className='from-text'>{strings.FROM}</LP>
 						</Conditional>
 						<Price
 							className={`price-text ${
@@ -414,9 +414,9 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 							isLoading={isCartUpdateLoading}
 							onClick={addItemToCartSelections}
 						>
-							<span className='add-cta'>
+							<LSpan className='add-cta'>
 								{strings.RECOMMENDATIONS_PAGE.ADD}
-							</span>
+							</LSpan>
 							<LoadingDots
 								fill={COLORS.BRAND_COLORS.WHITE}
 								width={LOADING_DOTS_SVG_DIMENSIONS.WIDTH}
@@ -429,9 +429,9 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 							onClick={onProductCardSelected}
 							tabIndex={-1}
 						>
-							<span className='select-cta'>
+							<LSpan className='select-cta'>
 								{strings.SELECT_PAGE_REVAMP.SELECT_DATE}
-							</span>
+							</LSpan>
 							<LoadingDots
 								fill={COLORS.BRAND_COLORS.PURPS}
 								width={LOADING_DOTS_SVG_DIMENSIONS.WIDTH}

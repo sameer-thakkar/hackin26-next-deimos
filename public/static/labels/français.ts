@@ -2325,6 +2325,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		HIDE_DETAILS: 'Masquer les détails',
 		SELECT: 'Sélectionner',
 		ORDER_DETAILS: 'Aperçu',
+		ADD_NOW_SAVE_BIG:
+			'Vous verrez et vivrez plus de choses à {0}. Réservez et économisez.',
+		LIMITED_OFFER: "Offre limitée valable aujourd'hui",
+		OFFER_DISCOUNT: 'Réduction',
 	},
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Total pour {0} billet',

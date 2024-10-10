@@ -836,6 +836,23 @@ export const getBookingDetails = ({
 	};
 };
 
+const sortCartBookingsArray = ({
+	bookings,
+	baseProductId,
+}: {
+	bookings: any[];
+	baseProductId: number;
+}) => {
+	const baseProductBookingObjectIdx = bookings.findIndex(
+		bookingObj => bookingObj.id == baseProductId,
+	);
+	if (baseProductBookingObjectIdx === 0) return bookings;
+	const temp = bookings[baseProductBookingObjectIdx];
+	bookings[baseProductBookingObjectIdx] = bookings[0];
+	bookings[0] = temp;
+	return bookings;
+};
+
 export const getBreakupRequest = ({
 	productIdPricingMap,
 	bookings,
@@ -843,7 +860,7 @@ export const getBreakupRequest = ({
 	comment,
 	isExternalSeatmap = false,
 	breakup,
-	id,
+	id: baseProductId,
 	fetchBreakupForAllBookings,
 }: {
 	productIdPricingMap: {
@@ -860,8 +877,11 @@ export const getBreakupRequest = ({
 	id: number;
 }) => {
 	const allBookings = fetchBreakupForAllBookings
-		? Object.values(bookings)
-		: [bookings[id]];
+		? sortCartBookingsArray({
+				bookings: Object.values(bookings),
+				baseProductId,
+		  })
+		: [bookings[baseProductId]];
 
 	const variantBookingBreakupRequestList = allBookings.map(booking => {
 		const {
@@ -940,7 +960,7 @@ export const getBreakupRequest = ({
 		};
 	});
 
-	const promoObject = bookings[id]?.promoObject;
+	const promoObject = bookings[baseProductId]?.promoObject;
 
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
@@ -954,7 +974,7 @@ export const getBreakupRequest = ({
 
 	return {
 		variantBookingBreakupRequestList,
-		clientCurrency: getClientCurrency(productIdPricingMap[id]),
+		clientCurrency: getClientCurrency(productIdPricingMap[baseProductId]),
 		couponCode,
 	};
 };
@@ -1106,7 +1126,10 @@ export const getVariantBookingRequest = ({
 }: any) => {
 	const allBookings = Object.values(bookings) as Booking[];
 
-	const variantBookingRequests = allBookings
+	const variantBookingRequests = sortCartBookingsArray({
+		bookings: allBookings,
+		baseProductId: product?.id,
+	})
 		.filter(bookingObject => bookingObject)
 		.map((booking: Booking) => {
 			const {

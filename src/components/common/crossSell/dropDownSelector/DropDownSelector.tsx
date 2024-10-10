@@ -1,5 +1,7 @@
 import { memo } from 'react';
 
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import { Chevron } from 'Assets/commonSvgs';
 
 import { DropdownSelectorWrapper } from './styles';
@@ -18,8 +20,8 @@ const DropdownSelector: React.FC<IDropdownSelector> = memo(
 		return (
 			<DropdownSelectorWrapper onClick={onDropdownClick}>
 				<div className='left-section'>
-					<div className='selector-heading'>{selectorHeading}</div>
-					<div className='selector-data'>{fieldValue}</div>
+					<LP className='selector-heading'>{selectorHeading}</LP>
+					<LP className='selector-data'>{fieldValue}</LP>
 				</div>
 				<div className='right-section'>
 					<div className='chevron-icon-container'>

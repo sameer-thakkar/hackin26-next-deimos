@@ -76,7 +76,9 @@ export const Discount = ({
 					</Conditional>
 					<Conditional if={showCartDiscount && cartDiscount > 0}>
 						<PriceDetail
-							selection={strings.CART_DISCOUNT}
+							selection={
+								strings.RECOMMENDATIONS_PAGE.OFFER_DISCOUNT
+							}
 							price={`- ${cartDiscountAsString}`}
 							customTextColor={colors.GREEN_3}
 							isMobile={isMobile}

@@ -17,9 +17,6 @@ export const DropdownSelectorWrapper = styled.div`
 	padding: 9px 12px;
 	margin-top: 16px;
 
-	.right-section {
-	}
-
 	.left-section {
 		flex: 1;
 		margin-right: 8px;

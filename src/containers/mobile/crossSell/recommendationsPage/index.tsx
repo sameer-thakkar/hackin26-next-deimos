@@ -231,7 +231,12 @@ const RecommendationsPage = memo(
 		return (
 			<PageWrapper>
 				<Conditional if={isHeroBannerVisible}>
-					<HeroBanner />
+					<HeroBanner
+						cityName={
+							cartRecommendationsData?.cities?.[0]?.displayName ??
+							''
+						}
+					/>
 				</Conditional>
 				<Conditional if={!hideRecommendationProducts}>
 					<RecommendationCardViewTemplate
