@@ -37,7 +37,6 @@ import {
 	getCollectionCardById,
 	getCurrentCity,
 	getDeviceType,
-	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -53,7 +52,9 @@ import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import {
+	fetchCollectionById,
 	fetchCollections,
+	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
@@ -154,12 +155,14 @@ const CollectionsPage = (props: any) => {
 				cardImageUrl,
 				heroImageUrl,
 			} = collectionInfo;
+
 			const {
 				cityCode,
 				displayName: cityDisplayName,
 				country,
 				urlSlugs: cityUrlSlugs,
 			} = currentCity;
+
 			const recentlyViewedCollectionObj = {
 				id,
 				pageAsPath: urlSlugs[getApiString(lang) || 'EN'],
@@ -349,20 +352,21 @@ CollectionsPage.getInitialProps = async ({
 		useOldDesign,
 	} = collectionBasicInfo;
 
-	const earlyCollectionSectionsFetchPromise = store.dispatch(
-		fetchCollectionsInfoByIdSections({
-			id,
-			params: paginationParams,
-			cityCode: paramCityCode,
-			lang,
-			limit: useOldDesign
-				? NEXT_NEW_PRODUCTS_PAGINATION
-				: PRODUCTS_GRID_DEFAULT_COUNT,
-			...(useOldDesign && {
-				includeCarouselSections: true,
+	const earlyCollectionSectionsFetchPromise = () =>
+		store.dispatch(
+			fetchCollectionsInfoByIdSections({
+				id,
+				params: paginationParams,
+				cityCode: paramCityCode,
+				lang,
+				limit: useOldDesign
+					? NEXT_NEW_PRODUCTS_PAGINATION
+					: PRODUCTS_GRID_DEFAULT_COUNT,
+				...(useOldDesign && {
+					includeCarouselSections: true,
+				}),
 			}),
-		}),
-	);
+		);
 
 	const isSecondaryCity =
 		secondaryCities &&
@@ -400,10 +404,9 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	const urlSlugs = urlSlugsMutable;
+
 	const pagePromisesList = [
-		earlyCollectionSectionsFetchPromise,
-		// earlyCollectionFetchPromise,
-		// earlyListByCollectionFetchPromise,
+		earlyCollectionSectionsFetchPromise(),
 		store.dispatch(
 			fetchPoiInfo({
 				collectionId: id,
@@ -430,7 +433,9 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		),
 	];
+
 	const { product_id, utm_source, utm_medium } = query;
+
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
 		pagePromisesList.push(
 			store.dispatch(

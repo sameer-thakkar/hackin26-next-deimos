@@ -40,7 +40,6 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
@@ -48,12 +47,7 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getCurrentCity,
-	getProductCard,
-	getSandboxID,
-	isBot,
-} from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard, isBot } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -62,7 +56,6 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
-	HSID_DEFAULT_VALUE,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
@@ -356,6 +349,7 @@ const CollectionsPage = ({
 	productListInfo,
 	helmetFunctions,
 	onMountDispatch,
+	fetchNewCollectionsApi,
 	cookies,
 	isFetching,
 	blogPosts,
@@ -418,6 +412,16 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		if (revampedCardsVariant !== null) {
+			if (revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS) {
+				fetchNewCollectionsApi({
+					id,
+					params: paginationParams,
+					cityCode,
+					lang,
+					limit: PRODUCTS_GRID_DEFAULT_COUNT,
+				});
+			}
+
 			const timer = setTimeout(() => {
 				setIsRevampedCollectionCards(
 					revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
@@ -426,7 +430,7 @@ const CollectionsPage = ({
 
 			return () => clearTimeout(timer);
 		}
-	}, [revampedCardsVariant]);
+	}, [revampedCardsVariant, id, paginationParams, cityCode, lang]);
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -565,8 +569,7 @@ const CollectionsPage = ({
 
 		if (idIndex > -1) {
 			const highlightedTGID = filteredProductIdList.splice(idIndex, 1)[0];
-
-			filteredProductIdList.unshift(highlightTGID);
+			filteredProductIdList.unshift(highlightedTGID);
 		}
 	}
 

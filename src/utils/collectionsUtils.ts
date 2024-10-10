@@ -1,5 +1,7 @@
 import { RootStateOrAny } from 'react-redux';
 
+import { TLanguageCode } from '@headout/aqua';
+
 import { type TPersonaTag } from 'Containers/common/aboutPoiSection/types';
 
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
@@ -41,7 +43,10 @@ import {
 } from 'Utils/urlUtils';
 
 import { setLazyOverride } from 'Thunks/app';
-import { fetchCollectionsInfoById } from 'Thunks/collections';
+import {
+	fetchCollectionById,
+	fetchCollectionsInfoById,
+} from 'Thunks/collections';
 import { TPOIObj } from 'ReduxTypes/generics';
 
 import {
@@ -128,8 +133,33 @@ export const mapDispatchToProps = (dispatch: any) => {
 					}),
 				);
 		},
+
 		onOverrideLazyload() {
 			return dispatch(setLazyOverride());
+		},
+
+		fetchNewCollectionsApi({
+			id,
+			params,
+			cityCode,
+			lang,
+			limit,
+		}: {
+			id: number;
+			params: string;
+			cityCode: string;
+			lang: TLanguageCode;
+			limit: number;
+		}) {
+			return dispatch(
+				fetchCollectionById({
+					id,
+					params,
+					cityCode,
+					lang,
+					limit,
+				}),
+			);
 		},
 	};
 };

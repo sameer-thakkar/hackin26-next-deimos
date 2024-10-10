@@ -201,12 +201,11 @@ export const fetchCollectionsInfoById =
 		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
 
 		const queryParams = [secondaryCityParam, currencyParam, langParam];
-
 		const queryString = queryParams.filter(query => !!query).join('&');
 
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
-		})}/api/v1/collection/?ids[]=${id}`;
+		})}/api/v1/collection/?ids[]=${id}&${queryString}`;
 
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
@@ -246,7 +245,7 @@ export const fetchCollectionsInfoById =
 			});
 	};
 
-export const fetchListByCollectionsById =
+export const fetchCollectionById =
 	({
 		id,
 		lang,
@@ -267,35 +266,29 @@ export const fetchListByCollectionsById =
 		const queryString = queryParams.filter(query => !!query).join('&');
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
-		})}/api/v6/tour-groups/list-by/collection/${id}?${queryString}`;
+		})}/api/v1/collection/${id}/tour-groups?${queryString}`;
 
 		const options = getBaseRequestOptions(getState());
 
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
-				const {
-					collection,
-					city: { cityCode },
-					pageData,
-				} = json;
+				const { city, tourGroups } = json;
 
-				const { id } = collection;
-				const { items, nextUrl } = pageData;
+				const pageData = { items: tourGroups };
 
 				dispatch(
 					receiveProductList({
-						cityCode,
+						cityCode: city,
 						params,
 						response: {
 							pageData,
 						},
-						nextPage: nextUrl !== null,
 						url,
 					}),
 				);
 
-				dispatch(receiveProducts({ productCards: items }));
+				dispatch(receiveProducts({ productCards: tourGroups }));
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

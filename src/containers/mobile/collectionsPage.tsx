@@ -410,7 +410,6 @@ const CollectionsPage = ({
 	query,
 }: any) => {
 	const isUser = useSelector(state => !isBot(state));
-
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 	const { isLoading, nextPageUrl, productIds, totalItems } =
@@ -469,17 +468,24 @@ const CollectionsPage = ({
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
-	const pinnedCardsInfo =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
-		pinnedCardsInfo;
-	const genericSection =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
+	const [pinnedCardId, setPinnedCardId] = useState();
+	const [genericSection, setGenericSection] = useState({});
+	const [pinnedCardTitle, setPinnedCardTitle] = useState('');
 
-	const [pinnedCardId, setPinnedCardId] = useState(pinnedCardsId[0] ?? null);
-	const [pinnedCardTitle, setPinnedCardTitle] = useState(
-		pinnedCardSectionTitle,
-	);
+	useEffect(() => {
+		if (!collectionSectionProductMap) return;
+
+		const pinnedCardsInfo =
+			collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
+		const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+			pinnedCardsInfo;
+
+		setPinnedCardId(pinnedCardsId[0]);
+		setPinnedCardTitle(pinnedCardSectionTitle ?? '');
+		setGenericSection(
+			collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION],
+		);
+	}, [collectionSectionProductMap]);
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
@@ -527,7 +533,7 @@ const CollectionsPage = ({
 	useEffect(() => {
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
-			value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
+			value: !!pinnedCardId,
 		});
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -537,7 +543,7 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
-			const carouselSections = collectionSectionProductMap[
+			const productMapCarouselSections = collectionSectionProductMap[
 				COLLECTION_PAGE_SECTIONS.CAROUSEL
 			].map(section => ({
 				...section,
@@ -546,7 +552,8 @@ const CollectionsPage = ({
 					title: section.title,
 				}),
 			}));
-			setCarouselSections(carouselSections);
+
+			setCarouselSections(productMapCarouselSections);
 		}
 	}, [collectionSectionProductMap]);
 
@@ -563,8 +570,6 @@ const CollectionsPage = ({
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	const hasPinnedCards = !!pinnedCardsId?.length;
-
 	useEffect(() => {
 		if (hasValidHighlightedTGID) {
 			if (!hasCarouselSections) {
@@ -572,8 +577,8 @@ const CollectionsPage = ({
 					id => id !== highlightTGID,
 				);
 
-				if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0]) {
-					updatedProductIdList.unshift(pinnedCardsId[0]);
+				if (pinnedCardId && highlightTGID !== pinnedCardId) {
+					updatedProductIdList.unshift(pinnedCardId);
 				}
 
 				setFilteredProductIdList(updatedProductIdList);
@@ -600,7 +605,6 @@ const CollectionsPage = ({
 		productIds,
 		carouselSections,
 		pinnedCardId,
-		pinnedCardsId,
 	]);
 
 	const dateFilters = [
@@ -623,7 +627,7 @@ const CollectionsPage = ({
 	const finalProductIdList = useMemo(() => {
 		let list = [...filteredProductIdList];
 
-		if (hasPinnedCards) {
+		if (pinnedCardId) {
 			list = [pinnedCardId, ...list];
 		}
 
@@ -635,7 +639,7 @@ const CollectionsPage = ({
 		}
 
 		return list;
-	}, [hasPinnedCards, pinnedCardId, filteredProductIdList, highlightTGID]);
+	}, [pinnedCardId, filteredProductIdList, highlightTGID]);
 
 	const dateFilterValues = {
 		today: dayjs().format('YYYY-MM-DD'),
@@ -720,7 +724,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 
-			<Conditional if={hasPinnedCards && useOldDesign}>
+			<Conditional if={pinnedCardId && useOldDesign}>
 				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
 					<Conditional if={pinnedCardTitle}>
 						<FeedSectionHeader
@@ -739,7 +743,7 @@ const CollectionsPage = ({
 								: undefined
 						}
 						parentIdentifier={createSanitisedIdentifer(
-							pinnedCardSectionTitle,
+							pinnedCardTitle,
 						)}
 						carousel
 						fullWidthCards
@@ -898,7 +902,7 @@ const CollectionsPage = ({
 								'_',
 							)}`;
 							const shouldRenderWithPriority =
-								!hasPinnedCards && index === 0;
+								!pinnedCardId && index === 0;
 							return (
 								<LazyComponent
 									key={elementId}
@@ -938,7 +942,7 @@ const CollectionsPage = ({
 			</Conditional>
 
 			<Conditional
-				if={genericSection.tourGroupIds.length && useOldDesign}
+				if={genericSection.tourGroupIds?.length && useOldDesign}
 			>
 				<LazyComponent target={'NONE'}>
 					<ExploreSectionContainer className='explore-collections'>
@@ -969,7 +973,7 @@ const CollectionsPage = ({
 							setPageSortingParams={setPageSortingParams}
 							totalItems={totalItems}
 							isMobile
-							eagerLoadFirstImage={!hasPinnedCards}
+							eagerLoadFirstImage={!pinnedCardId}
 							parentIdentifier={createSanitisedIdentifer(
 								`${genericSection.title}-${id}`,
 							)}
