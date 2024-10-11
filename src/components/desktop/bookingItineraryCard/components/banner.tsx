@@ -1,4 +1,5 @@
 import { MutableRefObject, ReactElement } from 'react';
+import Image from 'next/image';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -17,27 +18,27 @@ import { DiscountStrip } from './discountStrip';
 
 const BannerContainer = styled.div`
 	position: relative;
-	${getRemValuesForStyling({
-		'margin-bottom': 20,
-	})}
-`;
-
-const BaseBanner = styled.div`
 	width: 100%;
 	border-top-left-radius: 12px;
 	border-top-right-radius: 12px;
+	overflow: hidden;
+	margin-bottom: 1.25rem;
 `;
 
-const BannerImage = styled(BaseBanner)<{ $imageUrl: string }>`
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-		url(${({ $imageUrl }) => $imageUrl});
+const GradientOverlay = styled.div`
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+	z-index: 1;
 `;
 
-const BannerBackground = styled(BaseBanner)`
-	background-color: ${colors.BRAND_COLORS.SLATE_BLACK};
+const StyledImage = styled(Image)`
+	object-fit: cover;
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
 `;
 
 const TextBlock = styled.h2`
@@ -50,6 +51,17 @@ const TextBlock = styled.h2`
 	})};
 	color: #fff;
 	line-height: 24px;
+	position: relative;
+	z-index: 2;
+`;
+
+const FallbackBackground = styled.div`
+	width: 100%;
+	height: 100%;
+	background-color: ${colors.BRAND_COLORS.SLATE_BLACK};
+	position: absolute;
+	inset: 0 auto auto 0;
+	z-index: 0;
 `;
 
 export const Banner = ({
@@ -65,24 +77,26 @@ export const Banner = ({
 		useBookingCardCheckoutContext({ id });
 	const { name, imageUrl } = getBookingCardInfo();
 
-	const Banner = ({ children }: { children: ReactElement }) =>
+	const Banner = () =>
 		imageUrl ? (
-			<BannerImage $imageUrl={imageUrl}>{children}</BannerImage>
+			<StyledImage src={imageUrl} alt={`${name} banner`} layout='fill' />
 		) : (
-			<BannerBackground>{children}</BannerBackground>
+			<FallbackBackground />
 		);
 
 	return (
 		<BannerContainer>
-			<Banner>
-				<TextBlock
-					data-qa-marker={
-						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
-					}
-				>
-					{name}
-				</TextBlock>
-			</Banner>
+			<Banner />
+			<GradientOverlay />
+
+			<TextBlock
+				data-qa-marker={
+					QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
+				}
+			>
+				{name}
+			</TextBlock>
+
 			{priceSavedAsString && !hideDiscountSection && (
 				<DiscountStrip
 					priceSavedAsString={priceSavedAsString}

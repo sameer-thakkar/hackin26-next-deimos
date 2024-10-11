@@ -1,10 +1,9 @@
-import { ReactElement, useMemo, useRef } from 'react';
+import { ReactElement, ReactNode, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import Image from 'next/image';
 import cookie from 'nookies';
-/* eslint-disable-next-line no-restricted-imports */
+// eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
-
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import { GooglePayButtonWrapper } from 'Components/common/googlePayButton';
@@ -26,7 +25,6 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { DiscountBlockWithTransition } from './components/discountBlock';
 import { ItineraryDetails } from './components/itineraryDetails';
@@ -35,7 +33,7 @@ import { ItinerarySwipeSheet } from './components/swipesheet';
 
 const NAVBAR_HEIGHT = 56;
 
-const Cover = styled.div<{ $imageUrl: string }>`
+const Cover = styled.div`
 	width: 100%;
 	position: relative;
 	top: -${NAVBAR_HEIGHT}px;
@@ -44,37 +42,32 @@ const Cover = styled.div<{ $imageUrl: string }>`
 	padding-top: ${NAVBAR_HEIGHT}px;
 `;
 
-const ImageCover = styled(Cover)<{ $imageUrl: string }>`
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	background-image: linear-gradient(
-			180deg,
-			rgba(17, 17, 17, 0.75) 0%,
-			rgba(0, 0, 0, 0) 25%,
-			rgba(0, 0, 0, 0) 50%,
-			rgba(0, 0, 0, 0) 75%,
-			rgba(17, 17, 17, 1) 100%
-		),
-		url(${({ $imageUrl }) => $imageUrl});
-
-	&::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: linear-gradient(
-			0deg,
-			rgba(0, 0, 0, 0.3) 0%,
-			rgba(0, 0, 0, 0.3) 100%
-		);
-	}
+const StyledImage = styled(Image)`
+	object-fit: cover;
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
 `;
 
-const BackgroundCover = styled(Cover)`
+const GradientOverlay = styled.div`
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(17, 17, 17, 0.75) 0%,
+		rgba(0, 0, 0, 0) 25%,
+		rgba(0, 0, 0, 0) 50%,
+		rgba(0, 0, 0, 0) 75%,
+		rgba(17, 17, 17, 1) 100%
+	);
+	z-index: 1;
+`;
+
+const FallbackBackground = styled(Cover)`
 	background-color: ${colors.BRAND_COLORS.SLATE_BLACK};
+	position: relative;
 `;
 
 const ButtonContainer = styled.div`
@@ -87,33 +80,6 @@ const ButtonContainer = styled.div`
 
 	${GooglePayButtonWrapper} {
 		height: 2.5rem;
-	}
-
-	.gpay-card-info-container {
-		min-width: revert;
-		border-radius: 8px;
-	}
-	.paypal-button-label-container {
-		width: revert;
-	}
-
-	.paypal-button.paypal-button-color-gold {
-		min-height: 2.5rem;
-		border-radius: 8px;
-	}
-
-	.paypal-button-text {
-		color: #253b80;
-		font-size: 14px;
-		font-style: normal;
-		font-weight: 400;
-		line-height: 16px;
-		letter-spacing: -0.24px;
-		margin-top: 0px;
-	}
-
-	& > button {
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
 	}
 `;
 
@@ -168,7 +134,6 @@ export const BookingItineraryCard = ({
 		},
 	});
 	const { imageUrl, name } = getBookingCardInfo();
-	const Wrapper = imageUrl ? ImageCover : BackgroundCover;
 	const paymentButton = renderPaymentButton();
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
@@ -220,6 +185,18 @@ export const BookingItineraryCard = ({
 		setIsOpen(true);
 	};
 
+	const ImageCover = ({ children }: { children: ReactNode }) => (
+		<Cover ref={wrapperRef}>
+			<StyledImage src={imageUrl} alt={`${name} banner`} layout='fill' />
+			<GradientOverlay />
+			{children}
+		</Cover>
+	);
+	const BackgroundImage = ({ children }: { children: ReactNode }) => (
+		<FallbackBackground ref={wrapperRef}>{children}</FallbackBackground>
+	);
+	const Wrapper = imageUrl ? ImageCover : BackgroundImage;
+
 	return (
 		<>
 			<Navbar
@@ -227,7 +204,7 @@ export const BookingItineraryCard = ({
 				isTransparent={!hasScrolled}
 				title={strings.MWEB_CHECKOUT_PAGE.REVIEW_AND_PAY}
 			/>
-			<Wrapper $imageUrl={imageUrl} ref={wrapperRef}>
+			<Wrapper>
 				<ItineraryDetails
 					tourName={name}
 					id={id}
