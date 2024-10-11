@@ -16,6 +16,7 @@ import Image from 'Components/common/image';
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import useOnScreen from 'Hooks/useOnScreen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getDeviceType } from 'Utils/stateUtils';
 
 import { DEVICE_TYPE, HEARTS_LOTTIE_URL } from 'Constants/constants';
@@ -47,7 +48,7 @@ const AggregatedCountries = ({
 
 	const isOnScreen = useOnScreen({
 		ref: wrapperRef,
-		options: { threshold: 1 },
+		options: { threshold: PlatformUtils.isDesktop() ? 0.9 : 0.6 },
 	});
 
 	useEffect(() => {
