@@ -46,6 +46,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const StyledPaymentMethodCard = styled.div<{
 	isLastCard?: boolean;
 	isSelected?: boolean;
+	$hasOnlySinglePaymentMethod?: boolean;
 }>`
 	cursor: pointer;
 	text-align: left;
@@ -89,7 +90,8 @@ const StyledPaymentMethodCard = styled.div<{
 	}
 
 	.custom-fields {
-		margin-left: 2.5rem;
+		${({ $hasOnlySinglePaymentMethod }) =>
+			$hasOnlySinglePaymentMethod ? '' : 'margin-left: 2.5rem;'};
 		${({ isLastCard }) =>
 			isLastCard
 				? ''
@@ -133,7 +135,8 @@ const StyledPaymentMethodCard = styled.div<{
 			}
 		}
 		.custom-fields {
-			margin-left: 2rem;
+			${({ $hasOnlySinglePaymentMethod }) =>
+				$hasOnlySinglePaymentMethod ? '' : 'margin-left: 2.5rem;'};
 			${({ isLastCard }) =>
 				isLastCard
 					? ''
@@ -406,7 +409,7 @@ const MultiPaymentMethodSelection = ({
 				className='block'
 			>
 				{hasOnlySinglePaymentMethod
-					? strings.CHECKOUT_PAGE.PAY_WITH_CARD
+					? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
 					: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 
@@ -438,6 +441,9 @@ const MultiPaymentMethodSelection = ({
 									availablePaymentMethods?.length ===
 									index + 1
 								}
+								$hasOnlySinglePaymentMethod={
+									hasOnlySinglePaymentMethod
+								}
 								isSelected={isSelected}
 								onClick={(
 									e: React.MouseEvent<
@@ -461,51 +467,52 @@ const MultiPaymentMethodSelection = ({
 									)
 								}
 							>
-								<div
-									className='card-content radio-button'
-									role='radio'
-									aria-checked={isSelected}
-									id={`radio-button-${paymentMethod}`}
-								>
-									<div className='radio-button'>
-										{isSelected ? (
-											<RadioButtonSelected
-												aria-label={`selected - ${paymentMethod}`}
-											/>
-										) : (
-											<RadioButtonUnselected
-												aria-label={`unselected - ${paymentMethod}`}
-											/>
-										)}
-									</div>
-									<div className='text-content'>
-										<Text
-											as='label'
-											for={`radio-button-${paymentMethod}`}
-											color={colors.GREY_DS.G2}
-											typeSetLabel={
-												TYPE_LABELS.HEADING_SMALL
-											}
-											className='block display-name'
-										>
-											{getPaymentMethodDisplayName(
-												supportedPaymentMethods,
-												paymentMethod,
+								<Conditional if={!hasOnlySinglePaymentMethod}>
+									<div
+										className='card-content radio-button'
+										role='radio'
+										aria-checked={isSelected}
+										id={`radio-button-${paymentMethod}`}
+									>
+										<div className='radio-button'>
+											{isSelected ? (
+												<RadioButtonSelected
+													aria-label={`selected - ${paymentMethod}`}
+												/>
+											) : (
+												<RadioButtonUnselected
+													aria-label={`unselected - ${paymentMethod}`}
+												/>
 											)}
-											<Icon className='icon' />
-										</Text>
-										<Text
-											color={colors.GREY_DS.G2}
-											typeSetLabel={
-												TYPE_LABELS.UI_LABEL_REGULAR
-											}
-											className='block subtext'
-										>
-											{subtext}
-										</Text>
+										</div>
+										<div className='text-content'>
+											<Text
+												as='label'
+												for={`radio-button-${paymentMethod}`}
+												color={colors.GREY_DS.G2}
+												typeSetLabel={
+													TYPE_LABELS.HEADING_SMALL
+												}
+												className='block display-name'
+											>
+												{getPaymentMethodDisplayName(
+													supportedPaymentMethods,
+													paymentMethod,
+												)}
+												<Icon className='icon' />
+											</Text>
+											<Text
+												color={colors.GREY_DS.G2}
+												typeSetLabel={
+													TYPE_LABELS.UI_LABEL_REGULAR
+												}
+												className='block subtext'
+											>
+												{subtext}
+											</Text>
+										</div>
 									</div>
-								</div>
-
+								</Conditional>
 								<Conditional if={isSelected}>
 									<div className='custom-fields'>
 										<Conditional
