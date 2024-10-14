@@ -10,17 +10,30 @@ export default async function handler(
 	if (!url) {
 		return res.status(400).json({ error: 'URL parameter is required' });
 	}
-
 	try {
 		const response = await fetch(url as string, {
 			method: 'HEAD',
 		});
+
+		if (!response.ok) {
+			return res.status(404).json({ error: 'URL not found' });
+		}
+
 		const headers = response.headers;
 		const canEmbed = checkIframeEmbedValid(headers, origin);
 		return res.status(200).json({ canEmbed });
 	} catch (error) {
+		if (
+			error instanceof TypeError &&
+			error.message.toLowerCase().includes('failed to parse url')
+		) {
+			return res.status(400).json({
+				error: `Invalid URL: ${url}`,
+				details: error,
+			});
+		}
 		return res.status(500).json({
-			error: 'Failed to fetch URL',
+			error: `Failed to fetch URL: ${url}`,
 			details: error,
 		});
 	}
