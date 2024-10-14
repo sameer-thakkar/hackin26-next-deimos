@@ -1851,10 +1851,10 @@
   dependencies:
     axios "^1.4.0"
 
-"@headout/eevee@2.1.0":
-  version "2.1.0"
-  resolved "https://npm.pkg.github.com/download/@headout/eevee/2.1.0/dacd5b7af66bc0d18aad7ece0bf16f19e939d318#dacd5b7af66bc0d18aad7ece0bf16f19e939d318"
-  integrity sha512-w0B2EwVRqAXYZj8KhLr92PyDEOKrKowzzUw0eLCxYOk/83436stfPISI8T/D9rNd0JNd7n0y31tlhWHC+h0xdw==
+"@headout/eevee@2.1.4":
+  version "2.1.4"
+  resolved "https://npm.pkg.github.com/download/@headout/eevee/2.1.4/f986bc5d815548cf6d91822fa859c4d8d8e8bdff#f986bc5d815548cf6d91822fa859c4d8d8e8bdff"
+  integrity sha512-BFVpXxm8Wb5EKREBa7nltw6bO8b8QzfIi3A6qBxZk67HTvNgJ86AccpN+NQCpj7HbTDSB+f1VAPEXkh3t96tRw==
   dependencies:
     "@headout/pixie" "workspace:*"
 
