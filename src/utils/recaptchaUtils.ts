@@ -47,5 +47,5 @@ export const recaptchaValidateUser = () => {
 	});
 };
 
-export const isRecaptchaEnabledTGID = (tgid: number) =>
-	[10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
+export const isRecaptchaEnabledTGID = (_tgid: number) => false;
+// [10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
