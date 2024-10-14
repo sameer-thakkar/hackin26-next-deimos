@@ -9,28 +9,30 @@ import {
 	requestUserCountry,
 } from 'Actions/userGeoLocation';
 
-export const fetchUserGeoLocation = () => (dispatch: any, getState: any) => {
-	const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
-	dispatch(requestUserCountry());
-	const currentCountryCode = getCurrentCountryCode(getState());
-	return fetch(url)
-		.then(response => response?.json())
-		.then(json => {
-			const country = json.currentCountry.code || currentCountryCode;
-			const currencyCode = json.currentCountry.currency.code;
+export const fetchUserGeoLocation =
+	() => async (dispatch: any, getState: any) => {
+		const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
+
+		dispatch(requestUserCountry());
+		const currentCountryCode = getCurrentCountryCode(getState());
+
+		try {
+			const response = await fetch(url);
+
+			const json = await response.json();
+
+			const country = json.currentCountry?.code || currentCountryCode;
+			const currencyCode = json.currentCountry?.currency?.code;
+
 			dispatch(receivedUserCountry(country, currentCountryCode));
+
 			if (getCurrencyCodesList(getState()).includes(currencyCode)) {
-				dispatch(
-					setGeoLocationCurrency({
-						currencyCode,
-					}),
-				);
+				dispatch(setGeoLocationCurrency({ currencyCode }));
 			}
-		})
-		.catch(err => {
+		} catch (err) {
 			error(err);
 			dispatch(
 				receivedUserCountry(currentCountryCode, currentCountryCode),
 			);
-		});
-};
+		}
+	};
