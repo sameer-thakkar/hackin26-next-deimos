@@ -1,9 +1,10 @@
-import { sendVariableToDataLayer } from 'Utils/analytics';
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 
 type RecaptchaResponse = {
 	riskAnalysis: {
 		reasons: Array<string>;
 		score: number;
+		extendedVerdictReasons: Array<string>;
 	};
 	tokenProperties: {
 		invalidReason: '(ENUM)';
@@ -27,13 +28,24 @@ export const recaptchaValidateUser = () => {
 			);
 			clearTimeout(timeoutId);
 			const data: RecaptchaResponse = await response.json();
+			const { riskAnalysis } = data ?? {};
+			const { score, reasons, extendedVerdictReasons } =
+				riskAnalysis ?? {};
 			sendVariableToDataLayer({
-				'reCAPTCHA Risk Score': data?.riskAnalysis?.score,
+				'reCAPTCHA Risk Score': score,
 			});
-			resolve(data?.riskAnalysis);
+			trackEvent({
+				event: 'reCaptcha Verification Attempted',
+				'reCaptcha Score': score,
+				'reCaptcha Reasons': (reasons || []).join(','),
+				'reCaptcha Extended Reasons': (
+					extendedVerdictReasons || []
+				).join(','),
+			});
+			resolve(riskAnalysis);
 		});
 	});
 };
 
-export const isRecaptchaEnabledTGID = (_tgid: number) => false;
-// [10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
+export const isRecaptchaEnabledTGID = (tgid: number) =>
+	[10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
