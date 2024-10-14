@@ -1134,7 +1134,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CITIES_SITEMAP_META_DESCRIPTION:
 		'Check out our list of awesome cities to visit - from iconic landmarks to unforgettable experiences, these destinations are perfect for your next adventure.',
 	TICKETS: 'Tickets',
-	SEAT_SELECTION: 'Seat Selection',
+	SEAT_SELECTION: 'Select seats',
 	TOURS: 'Tours',
 	CATEGORIES: 'Categories',
 	DEALS: 'Deals',
