@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
+import { Text } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -257,7 +259,7 @@ const SectionNavigator = ({
 						</NavigatorItem>
 
 						{sections.map((section, index) => {
-							const { sectionId, label } = section;
+							const { sectionId, label, isNew } = section;
 							return (
 								<NavigatorItem
 									key={index}
@@ -280,6 +282,17 @@ const SectionNavigator = ({
 											text: label,
 											limit: 30,
 										})}
+										{isNew && (
+											<div className='new-tag'>
+												<Text
+													className='new-tag-text'
+													textStyle='Semantics/UI Label/Extra Small'
+													color='core.primary.white'
+												>
+													{strings.CMN_NEW}
+												</Text>
+											</div>
+										)}
 									</button>
 								</NavigatorItem>
 							);

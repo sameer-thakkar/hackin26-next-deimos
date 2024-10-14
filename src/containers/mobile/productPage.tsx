@@ -46,6 +46,7 @@ import {
 	getAnalyticsFlowType,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -53,14 +54,18 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isHOHOItinerary as checkIfHOHOItinerary } from 'Utils/itineraryUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
 	getCancellationPolicyContent,
 	getCashbackAmount,
 	getPrimaryCategoryId,
+	getPrimaryCategoryName,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getPrimarySubCategoryId,
+	getPrimarySubCategoryName,
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
@@ -187,6 +192,15 @@ const LeafletMap = dynamic(
 			/* webpackChunkName: 'LeafletMap' */
 			'@headout/aer/src/molecules/LeafletMap'
 		),
+	{
+		ssr: false,
+	},
+);
+const Itinerary = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components'
+		).then(m => m.Itinerary),
 	{
 		ssr: false,
 	},
@@ -449,10 +463,12 @@ const MapOverlayWrapper = styled.div`
 	height: calc(100vh - 3.125rem);
 	width: 100%;
 	position: absolute;
+
 	.leaflet-tooltip {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
 		color: ${colors.BLACK};
 	}
+
 	.leaflet-control-attribution {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	}
@@ -571,6 +587,7 @@ class ProductPageElements extends ProductPageBase {
 		isSectionNavigatorInitialized: false,
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
+		isItinerarySwipeSheetOpen: false,
 	};
 
 	componentDidMount() {
@@ -636,6 +653,17 @@ class ProductPageElements extends ProductPageBase {
 		this.setState({
 			overlayVisible: false,
 		});
+	};
+
+	onToggleItinerarySwipeSheet = (open: boolean) => {
+		this.setState({
+			...this.state,
+			isItinerarySwipeSheetOpen: open,
+		});
+		const nav = document.querySelector('.mobile-header') as HTMLElement;
+		if (nav) {
+			nav.style.display = open ? 'none' : 'block';
+		}
 	};
 
 	handleNextStepModalClick = (val: boolean) => {
@@ -1048,6 +1076,8 @@ class ProductPageElements extends ProductPageBase {
 			inventoryData,
 			langDisplayName,
 			poiInfo,
+			itineraryData,
+			isBot,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -1060,6 +1090,7 @@ class ProductPageElements extends ProductPageBase {
 			isSwitchedToOriginalLang,
 			showMachineTranslatedCalloutBanner,
 			navigatorSections,
+			isItinerarySwipeSheetOpen,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1115,6 +1146,11 @@ class ProductPageElements extends ProductPageBase {
 		});
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
+		const primarySubCategoryId = getPrimarySubCategoryId(product);
+		const primaryCollectionName = getPrimaryCollectionName(product);
+		const primaryCategoryName = getPrimaryCategoryName(product);
+		const primarySubCategoryName = getPrimarySubCategoryName(product);
+		const country = getCityCountryName(citiesMap, currentCity?.cityCode);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const showTopAttractions = collectionIds?.filter(
 			(id: number) => id !== primaryCollectionId,
@@ -1137,6 +1173,9 @@ class ProductPageElements extends ProductPageBase {
 			strings.TOP_ATTRACTION.CITY,
 			cityDisplayName,
 		);
+
+		const showItinerarySection = this.shouldShowItinerarySection();
+		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
 
 		return (
 			<ProductPageWrapper
@@ -1337,6 +1376,51 @@ class ProductPageElements extends ProductPageBase {
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
 							/>
+						</Conditional>
+
+						<Conditional if={showItinerarySection}>
+							<AccordionContentSection
+								heading={strings.ITINERARY.TAB}
+								sectionLabel={strings.ITINERARY.TAB}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
+							>
+								<Itinerary
+									itineraryData={itineraryData as any}
+									strings={{
+										ITINERARY: strings.ITINERARY,
+										formatString: strings.formatString,
+										PREVIOUS: strings.PREVIOUS,
+										NEXT: strings.NEXT,
+									}}
+									lang={lang!}
+									trackEventFn={trackEvent}
+									isMobile={true}
+									isBot={isBot}
+									isHohoItinerary={isHOHOItinerary}
+									onToggleItinerarySwipeSheet={
+										this.onToggleItinerarySwipeSheet
+									}
+									showTitle={false}
+									additionalTrackingProperties={{
+										city: currentCity.cityCode,
+										categoryId: primaryCategoryId,
+										subCategoryId: primarySubCategoryId,
+										categoryName: primaryCategoryName,
+										subCategoryName: primarySubCategoryName,
+										collectionId: primaryCollectionId,
+										collectionName: primaryCollectionName,
+										country,
+										currency: currency.currency,
+										experienceName: product.name,
+										tgid: product.id,
+										pageType: isHOHOItinerary
+											? 'Hop-On Hop-Off'
+											: 'Day-Trips',
+									}}
+								/>
+							</AccordionContentSection>
 						</Conditional>
 
 						<Conditional if={shouldShowRatings}>
@@ -1588,8 +1672,9 @@ class ProductPageElements extends ProductPageBase {
 
 				<Conditional
 					if={
-						!nextStepCTAClicked ||
-						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP
+						(!nextStepCTAClicked ||
+							product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) &&
+						!isItinerarySwipeSheetOpen
 					}
 				>
 					<BookNowCTA

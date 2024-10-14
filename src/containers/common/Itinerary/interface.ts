@@ -66,6 +66,12 @@ export enum ModeOfTravelOptions {
 	TRAIN = 'Train',
 }
 
+export enum EItineraryType {
+	Cruise = 'CRUISE',
+	Hoho = 'HOHO',
+	Generic = 'GENERIC',
+}
+
 export interface APIResponse {
 	itinerary: Itinerary;
 }
@@ -75,6 +81,7 @@ export interface Itinerary {
 	name: string;
 	subCategoryId: number;
 	active: boolean;
+	type: EItineraryType;
 	map: Map;
 	details: ItineraryDetails;
 	sections: Section[];

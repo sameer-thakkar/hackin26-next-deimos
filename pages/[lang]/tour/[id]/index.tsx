@@ -51,6 +51,7 @@ import { fetchCollections } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
+import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchSlots } from 'Thunks/slots';
 import { resetBookingStore } from 'Actions/booking';
@@ -321,6 +322,13 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				cityLatitude,
 				cityLongitude,
 				cityCode: currentCityCode,
+			}),
+		),
+		store.dispatch(
+			fetchItineraryData({
+				id,
+				sections: true,
+				lang,
 			}),
 		),
 	]);

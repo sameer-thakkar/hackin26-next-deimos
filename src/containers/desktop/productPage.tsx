@@ -40,16 +40,21 @@ import {
 	isTourGroupOpenDated,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
+import { getCityCountryName } from 'Utils/cityUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isHOHOItinerary as checkIfHOHOItinerary } from 'Utils/itineraryUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
 	getCancellationPolicyContent,
 	getPrimaryCategoryId,
+	getPrimaryCategoryName,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getPrimarySubCategoryId,
+	getPrimarySubCategoryName,
 	getSuffixNameFromTag,
 	getTicketValidityContent,
 	hasComboVariants,
@@ -171,6 +176,15 @@ const BookButtonCard = dynamic(
 		import(
 			/* webpackChunkName: 'BookButtonCard' */ 'Components/desktop/bookButtonCard'
 		),
+);
+const Itinerary = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components'
+		).then(m => m.Itinerary),
+	{
+		ssr: false,
+	},
 );
 
 const ProductPageWrapper = styled.div<{
@@ -791,6 +805,9 @@ class ProductPageElements extends ProductPageBase {
 			categoriesAndSubCategoriesInfo,
 			langDisplayName,
 			poiInfo,
+			itineraryData,
+			isBot,
+			citiesMap,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -818,11 +835,18 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			experienceVideo,
+			currency,
 		} = product;
 
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
+		const primarySubCategoryId = getPrimarySubCategoryId(product);
+		const primaryCollectionName = getPrimaryCollectionName(product);
+		const primaryCategoryName = getPrimaryCategoryName(product);
+		const primarySubCategoryName = getPrimarySubCategoryName(product);
+		const country = getCityCountryName(citiesMap, currentCity?.cityCode);
+
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating, showRatings, reviewCountries } =
 			reviewsDetails;
@@ -881,6 +905,8 @@ class ProductPageElements extends ProductPageBase {
 				...getExperiencePageEventCommonProperties(product),
 			},
 		};
+		const showItinerarySection = this.shouldShowItinerarySection();
+		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
 
 		return (
 			<div>
@@ -1133,6 +1159,58 @@ class ProductPageElements extends ProductPageBase {
 										}
 										isAccordionPanelOpen
 									/>
+								</Conditional>
+
+								<Conditional if={showItinerarySection}>
+									<AccordionContentSection
+										heading={strings.ITINERARY.TAB}
+										sectionLabel={strings.ITINERARY.TAB}
+										isAccordionPanelOpen
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									>
+										<Itinerary
+											itineraryData={itineraryData as any}
+											strings={{
+												ITINERARY: strings.ITINERARY,
+												formatString:
+													strings.formatString,
+												PREVIOUS: strings.PREVIOUS,
+												NEXT: strings.NEXT,
+											}}
+											lang={lang}
+											trackEventFn={trackEvent}
+											isMobile={false}
+											isBot={isBot}
+											isHohoItinerary={isHOHOItinerary}
+											showTitle={false}
+											additionalTrackingProperties={{
+												city: currentCity.cityCode,
+												categoryId: primaryCategoryId,
+												subCategoryId:
+													primarySubCategoryId,
+												categoryName:
+													primaryCategoryName,
+												subCategoryName:
+													primarySubCategoryName,
+												collectionId:
+													primaryCollectionId,
+												collectionName:
+													primaryCollectionName,
+												country,
+												currency: currency.currency,
+												experienceName: product.name,
+												tgid: product.id,
+												pageType: isHOHOItinerary
+													? 'Hop-On Hop-Off'
+													: 'Day-Trips',
+											}}
+										/>
+									</AccordionContentSection>
 								</Conditional>
 
 								<Conditional if={showRatings}>

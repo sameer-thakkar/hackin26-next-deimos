@@ -9,12 +9,20 @@ import { receiveItineraryData, requestItinerary } from 'Actions/itinerary';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchItineraryData =
-	({ id, sections = true }: { id: number; sections?: boolean }) =>
+	({
+		id,
+		sections = true,
+		lang = 'en',
+	}: {
+		id: number;
+		sections?: boolean;
+		lang?: string;
+	}) =>
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
 		const url = `${getApiCDNBaseUrlV2({
 			state,
-		})}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}`;
+		})}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}&language=${lang}`;
 
 		dispatch(requestItinerary({ id }));
 

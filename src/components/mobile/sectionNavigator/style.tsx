@@ -73,6 +73,7 @@ export const NavigatorItems = styled.ul`
 
 	scrollbar-width: none;
 	-ms-overflow-style: none;
+
 	&::-webkit-scrollbar {
 		display: none;
 	}
@@ -82,6 +83,7 @@ export const NavigatorItem = styled.li`
 	transition: all 0.3s ease-in-out;
 	position: relative;
 	margin-left: 0.75rem;
+
 	button {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		width: 100%;
@@ -89,6 +91,31 @@ export const NavigatorItem = styled.li`
 		color: ${colors.GREY_DS['G6']};
 		overflow: visible;
 		line-height: 1.3125rem;
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.new-tag {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 4px;
+		padding: 0.125rem 0.375rem 0.1875rem;
+		color: ${colors.WHITE};
+		margin-top: 2px;
+		background: linear-gradient(
+			180deg,
+			${colors.CANDY_PINK} 0%,
+			#d8096d 100%
+		);
+	}
+
+	.new-tag-text {
+		padding: 0;
+		margin: 0;
+		letter-spacing: 0.8px;
+		text-transform: uppercase;
 	}
 
 	&.is-active > button {

@@ -127,11 +127,30 @@ export const SectionNavigatorListItem = styled.li<{
 	display: flex;
 	align-items: center;
 	cursor: pointer;
+	gap: 0.25rem;
 
 	.list-item-text {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 		color: ${Colors.GREY['66']};
 		white-space: nowrap;
+	}
+
+	.new-tag {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 4px;
+		padding: 0.125rem 0.375rem 0.1875rem;
+		color: ${Colors.WHITE};
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE)};
+		letter-spacing: 0.8px;
+		margin-top: 1px;
+		background: linear-gradient(
+			180deg,
+			${Colors.CANDY_PINK} 0%,
+			#d8096d 100%
+		);
+		text-transform: uppercase;
 	}
 
 	${({ $active }) =>

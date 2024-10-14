@@ -368,6 +368,62 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	// bottomBar.jsx
 	NEXT: 'Prochaine étape',
 	PREVIOUS: 'Précédent',
+
+	ITINERARY: {
+		TAB: 'Itinéraire',
+		HEADING: "Itinéraire de l'expérience",
+		VIEW_ITINERARY: "Voir l'itinéraire",
+		VIEW_DETAILS: 'Voir les détails',
+		PASSES_BY_SECTION_HEADING: 'À voir en cours de route',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'Points forts',
+			NEARBY_THINGS_TO_DO: 'Choses à faire à proximité',
+			THINGS_TO_DO: 'Choses à faire',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'Point de départ',
+				END: "Point d'arrivée",
+				STARTING_POINT: 'POINT DE DÉPART',
+				STOP: 'ARRÊT',
+				ENDING_POINT: "POINT D'ARRIVÉE",
+				PASSING_BY: 'PASSE PAR',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} points de départ disponibles',
+				END: "{0} points d'arrivée disponibles",
+			},
+		},
+		GET_DIRECTION: "Comment s'y rendre",
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} h {1} min',
+				WITHOUT_HOURS: '{0} min',
+				WITHOUT_MINS: '{0} h',
+			},
+			ATTRACTIONS_COUNT: '{0} attractions',
+			ACTIVITIES_COUNT: '{0} activités',
+			TOTAL_DURATION: 'Durée totale',
+			FREQUENCY: 'Fréquence',
+			FIRST_DEPARTURE: 'Premier départ',
+			LAST_DEPARTURE: 'Dernier départ',
+			FIRST_DEPARTURE_TIME: 'Première heure de départ',
+			LAST_DEPARTURE_TIME: 'Dernière heure de départ',
+			MODE_OF_TRANSPORT: 'Mode de transport',
+			FOOD_AND_DRINKS: 'Nouriture et boissons',
+		},
+		WALK_DURATION: '{0} à pied',
+		MORE: '{0} de plus',
+		TIMELINE_VIEW: 'Itinéraire',
+		MAP_VIEW: 'Carte',
+		MAP_OVERLAY: "Déplacez la carte à l'aide de CTRL/⌘ + votre souris",
+		VIEW_EXPERIENCE_MAPPED_OUT: 'Regardez votre expérience sur la carte.',
+		OPEN_MAP_VIEW: 'Ouvrir la carte',
+		START_POINT_SAME_AS_END_POINT:
+			"Votre point d'arrivée sera le même que votre point de départ.",
+		ROUTES: 'Routes',
+	},
+
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {

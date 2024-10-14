@@ -356,6 +356,61 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	// bottomBar.jsx
 	NEXT: 'Continuar',
 	PREVIOUS: 'Anterior',
+
+	ITINERARY: {
+		TAB: 'Itinerário',
+		HEADING: 'Itinerário da experiência',
+		VIEW_ITINERARY: 'Ver itinerário',
+		VIEW_DETAILS: 'Ver detalhes',
+		PASSES_BY_SECTION_HEADING: 'Passa por',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'Destaques',
+			NEARBY_THINGS_TO_DO: 'O que fazer nas proximidades',
+			THINGS_TO_DO: 'O que fazer',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'PONTO DE PARTIDA',
+				END: 'PONTO FINAL',
+				STARTING_POINT: 'PONTO DE PARTIDA',
+				STOP: 'PARADA',
+				ENDING_POINT: 'PONTO FINAL',
+				PASSING_BY: 'PASSA POR',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} pontos de partida disponíveis',
+				END: '{0} pontos finais disponíveis',
+			},
+		},
+		GET_DIRECTION: 'Como chegar',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} horas e {1} minutos',
+				WITHOUT_HOURS: '{0} minutos',
+				WITHOUT_MINS: '{0} horas',
+			},
+			ATTRACTIONS_COUNT: '{0} atrações',
+			ACTIVITIES_COUNT: '{0} atividades',
+			TOTAL_DURATION: 'Duração total',
+			FREQUENCY: 'Frequência',
+			FIRST_DEPARTURE: 'Primeira partida',
+			LAST_DEPARTURE: 'Última partida',
+			FIRST_DEPARTURE_TIME: 'Hora da primeira partida',
+			LAST_DEPARTURE_TIME: 'Hora da última partida',
+			MODE_OF_TRANSPORT: 'Meio de transporte',
+			FOOD_AND_DRINKS: 'Alimentos e bebidas',
+		},
+		WALK_DURATION: '{0} a pé',
+		MORE: 'mais {0}',
+		TIMELINE_VIEW: 'Cronograma',
+		MAP_VIEW: 'Mapa',
+		MAP_OVERLAY: 'Use CTRL/⌘ + cursor para mover o mapa',
+		VIEW_EXPERIENCE_MAPPED_OUT: 'Confira sua experiência mapeada.',
+		OPEN_MAP_VIEW: 'Abrir o mapa',
+		START_POINT_SAME_AS_END_POINT: 'O ponto final será o ponto de partida',
+		ROUTES: 'Rotas',
+	},
+
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {

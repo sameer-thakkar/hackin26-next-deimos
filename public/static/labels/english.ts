@@ -324,6 +324,61 @@ export const EN = {
 	// bottomBar.jsx
 	NEXT: 'Next',
 	PREVIOUS: 'Previous',
+
+	ITINERARY: {
+		TAB: 'Itinerary',
+		HEADING: 'Experience itinerary',
+		VIEW_ITINERARY: 'View Itinerary',
+		VIEW_DETAILS: 'View details',
+		PASSES_BY_SECTION_HEADING: 'Passes By',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'Highlights',
+			NEARBY_THINGS_TO_DO: 'Nearby things to do',
+			THINGS_TO_DO: 'Things to do',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'START POINT',
+				END: 'END POINT',
+				STARTING_POINT: 'STARTING POINT',
+				STOP: 'STOP',
+				ENDING_POINT: 'ENDING POINT',
+				PASSING_BY: 'PASSING BY',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} starting points available',
+				END: '{0} ending points available',
+			},
+		},
+		GET_DIRECTION: 'Get direction',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} hours {1} mins',
+				WITHOUT_HOURS: '{0} mins',
+				WITHOUT_MINS: '{0} hours',
+			},
+			ATTRACTIONS_COUNT: '{0} attractions',
+			ACTIVITIES_COUNT: '{0} activities',
+			TOTAL_DURATION: 'TOTAL DURATION',
+			FREQUENCY: 'FREQUENCY',
+			FIRST_DEPARTURE: 'FIRST DEPARTURE',
+			LAST_DEPARTURE: 'LAST DEPARTURE',
+			FIRST_DEPARTURE_TIME: 'FIRST DEPARTURE TIME',
+			LAST_DEPARTURE_TIME: 'LAST DEPARTURE TIME',
+			MODE_OF_TRANSPORT: 'MODE OF TRANSFER',
+			FOOD_AND_DRINKS: 'FOOD & DRINKS',
+		},
+		WALK_DURATION: '{0} walk',
+		MORE: '{0} more',
+		TIMELINE_VIEW: 'Timeline',
+		MAP_VIEW: 'Map',
+		MAP_OVERLAY: 'Use CTRL/⌘ + scroll to move the map',
+		VIEW_EXPERIENCE_MAPPED_OUT: 'View your experience all mapped out.',
+		OPEN_MAP_VIEW: 'Open map',
+		START_POINT_SAME_AS_END_POINT:
+			'Your ending point would be same as your start point',
+		ROUTES: 'Routes',
+	},
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {

@@ -1,12 +1,15 @@
 import React from 'react';
 import { connect, ConnectedProps } from 'react-redux';
 
+import { Itinerary } from 'Containers/common/Itinerary/interface';
+
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
+import { isCruisesItinerary, isItineraryValid } from 'Utils/itineraryUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
@@ -17,6 +20,7 @@ import {
 	getCollectionCardIdsByCityCode,
 	getCurrentPage,
 	getHost,
+	getItineraries,
 	getLanguages,
 	getLocalizedContentLanguageCode,
 	getNearByCityCodes,
@@ -82,6 +86,7 @@ type ProductPageElementsProps = {
 	isSeatmap?: boolean;
 	isBot?: boolean;
 	poiInfo?: any;
+	itineraryData?: Itinerary[];
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -219,11 +224,11 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	generateNavigationSections(): SectionNavigatorItem[] {
 		const nodes = document.querySelectorAll('details');
 		const headings: string[] = [];
-
+		const newSections: string[] = [strings.ITINERARY.TAB];
 		nodes.forEach(elem => {
 			const heading = this.getAccordionHeading(elem);
 			if (heading) {
-				headings.push(heading);
+				headings.push(heading.trim());
 			}
 		});
 
@@ -232,11 +237,30 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		});
 
 		return Array.from(nodes).map(({ id }) => {
+			if (newSections.includes(id)) {
+				return {
+					sectionId: id,
+					label: id,
+					isNew: true,
+				};
+			}
 			return {
 				sectionId: id,
 				label: id,
 			};
 		});
+	}
+
+	shouldShowItinerarySection() {
+		const { itineraryData } = this.props;
+		return (
+			itineraryData?.length &&
+			itineraryData.every(
+				itinerary =>
+					isItineraryValid(itinerary) &&
+					!isCruisesItinerary(itinerary),
+			)
+		);
 	}
 
 	trackContentTranslationToggle = (isSwitchedToOriginalLang: boolean) => {
@@ -312,6 +336,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		categoriesAndSubCategoriesInfo,
 		isBot,
 		poiInfo,
+		itineraryData: getItineraries(state, id)?.itineraries,
 	};
 };
 

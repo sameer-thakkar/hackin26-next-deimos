@@ -6,6 +6,8 @@ import React, {
 	useState,
 } from 'react';
 
+import { Text } from '@headout/eevee';
+
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 import {
@@ -21,6 +23,7 @@ import {
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
 
 let isAutoScrolled = false;
 const SectionNavigator = ({
@@ -200,7 +203,7 @@ const SectionNavigator = ({
 					$left={activeTabMarkerMeta.left}
 					$width={activeTabMarkerMeta.width}
 				/>
-				{sections.map(({ sectionId, label }) => (
+				{sections.map(({ sectionId, label, isNew }) => (
 					<SectionNavigatorListItem
 						key={sectionId}
 						id={`list-item-${sectionId}`}
@@ -209,6 +212,17 @@ const SectionNavigator = ({
 						role='tabpanel'
 					>
 						<LP className='list-item-text'>{label}</LP>
+						{isNew && (
+							<div className='new-tag'>
+								<Text
+									className='new-tag-text'
+									textStyle='Semantics/UI Label/Extra Small'
+									color='core.primary.white'
+								>
+									{strings.CMN_NEW}
+								</Text>
+							</div>
+						)}
 					</SectionNavigatorListItem>
 				))}
 			</DynamicWidthContentCarousel>

@@ -12,6 +12,7 @@ export type SectionNavigatorProps = {
 export type SectionNavigatorItem = {
 	label: string;
 	sectionId: string;
+	isNew?: boolean;
 };
 
 export type SectionActiveHighlightMeta = {

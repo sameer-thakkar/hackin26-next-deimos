@@ -345,6 +345,62 @@ export const IT = {
 	// bottomBar.jsx
 	NEXT: 'Continua',
 	PREVIOUS: 'Precedente',
+
+	ITINERARY: {
+		TAB: 'Itinerario',
+		HEADING: 'Il tuo itinerario',
+		VIEW_ITINERARY: "Vedi l'itinerario",
+		VIEW_DETAILS: 'Dettagli',
+		PASSES_BY_SECTION_HEADING: 'Passa per',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'In primo piano',
+			NEARBY_THINGS_TO_DO: 'Cosa fare nelle vicinanze',
+			THINGS_TO_DO: 'Cosa fare',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'INIZIO',
+				END: 'FINE',
+				STARTING_POINT: 'INIZIO',
+				STOP: 'FERMATA',
+				ENDING_POINT: 'FINE',
+				PASSING_BY: 'PERCORSO',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} punti di partenza disponibili',
+				END: '{0} punti di arrivo disponibili',
+			},
+		},
+		GET_DIRECTION: 'Come arrivare',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} ore {1} minuti',
+				WITHOUT_HOURS: '{0} minuti',
+				WITHOUT_MINS: '{0} ore',
+			},
+			ATTRACTIONS_COUNT: '{0} attrazioni',
+			ACTIVITIES_COUNT: '{0} attività',
+			TOTAL_DURATION: 'Durata',
+			FREQUENCY: 'Frequenza',
+			FIRST_DEPARTURE: 'Prima partenza',
+			LAST_DEPARTURE: 'Ultima partenza',
+			FIRST_DEPARTURE_TIME: 'Orario prima partenza',
+			LAST_DEPARTURE_TIME: 'Orario ultima partenza',
+			MODE_OF_TRANSPORT: 'Mezzo di trasporto',
+			FOOD_AND_DRINKS: 'Cibo e bevande',
+		},
+		WALK_DURATION: '{0} a piedi',
+		MORE: 'e {0} ancora',
+		TIMELINE_VIEW: 'Orari',
+		MAP_VIEW: 'Mappa',
+		MAP_OVERLAY: 'Usa CTRL/⌘ + il cursore per spostarti',
+		VIEW_EXPERIENCE_MAPPED_OUT: 'Guarda la tua esperienza sulla mappa.',
+		OPEN_MAP_VIEW: 'Apri la mappa',
+		START_POINT_SAME_AS_END_POINT:
+			'Il punto di arrivo sarà lo stesso del punto di partenza',
+		ROUTES: 'Itinerari',
+	},
+
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
