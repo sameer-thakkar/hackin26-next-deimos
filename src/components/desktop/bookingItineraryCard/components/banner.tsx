@@ -21,7 +21,6 @@ const BannerContainer = styled.div`
 	width: 100%;
 	border-top-left-radius: 12px;
 	border-top-right-radius: 12px;
-	overflow: hidden;
 	margin-bottom: 1.25rem;
 `;
 
@@ -30,6 +29,8 @@ const GradientOverlay = styled.div`
 	inset: 0;
 	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
 	z-index: 1;
+	border-top-left-radius: 12px;
+	border-top-right-radius: 12px;
 `;
 
 const StyledImage = styled(Image)`
@@ -39,6 +40,8 @@ const StyledImage = styled(Image)`
 	width: 100%;
 	height: 100%;
 	z-index: 0;
+	border-top-left-radius: 12px;
+	border-top-right-radius: 12px;
 `;
 
 const TextBlock = styled.h2`
