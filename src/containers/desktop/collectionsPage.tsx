@@ -521,7 +521,10 @@ const CollectionsPage = ({
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	if (hasValidHighlightedTGID && !isRevampedCollectionCards) {
+	if (
+		hasValidHighlightedTGID &&
+		(useOldDesign || !isRevampedCollectionCards)
+	) {
 		if (!hasCarouselSections) {
 			filteredProductIdList = productIds.filter(
 				id => id !== highlightTGID,
@@ -546,7 +549,7 @@ const CollectionsPage = ({
 		pinnedCardSectionTitle = '';
 	}
 
-	const hasPinnedCard = pinnedCardsId?.length;
+	const hasPinnedCard = pinnedCardsId?.length > 0;
 
 	if (
 		hasPinnedCard &&

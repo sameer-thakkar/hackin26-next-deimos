@@ -351,6 +351,7 @@ const GlobalCategoryPageElements = ({
 								subCategoryCarousel
 								isSubCategoryPage={isSubCategoryPage}
 								subCategoryId={Number(subCategoryId)}
+								useAsLink={true}
 							/>
 						</Conditional>
 

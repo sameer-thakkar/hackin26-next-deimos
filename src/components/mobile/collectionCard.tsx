@@ -313,7 +313,12 @@ const CollectionCard = ({
 						key={id}
 						aria-label={displayName}
 					>
-						<LSpan className='collection-name'>{displayName}</LSpan>
+						<LSpan
+							className='collection-name'
+							onClick={e => e.stopPropagation()}
+						>
+							{displayName}
+						</LSpan>
 					</Link>
 				</CollectionName>
 

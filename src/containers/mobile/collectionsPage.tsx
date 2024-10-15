@@ -571,7 +571,7 @@ const CollectionsPage = ({
 	);
 
 	useEffect(() => {
-		if (hasValidHighlightedTGID) {
+		if (hasValidHighlightedTGID && useOldDesign) {
 			if (!hasCarouselSections) {
 				let updatedProductIdList = productIds.filter(
 					id => id !== highlightTGID,
@@ -605,6 +605,7 @@ const CollectionsPage = ({
 		productIds,
 		carouselSections,
 		pinnedCardId,
+		useOldDesign,
 	]);
 
 	const dateFilters = [

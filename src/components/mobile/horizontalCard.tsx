@@ -92,7 +92,12 @@ const HorizontalCard = ({
 			<ContentDescription>
 				<CityName>
 					<Link prefetch={false} href={href} aria-label={title}>
-						<span className='city-name'>{title}</span>
+						<span
+							className='city-name'
+							onClick={e => e.stopPropagation()}
+						>
+							{title}
+						</span>
 					</Link>
 				</CityName>
 				<CountryName>

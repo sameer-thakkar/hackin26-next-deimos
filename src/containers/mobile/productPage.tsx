@@ -1552,15 +1552,6 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						<Conditional if={!this.isInWebviewMode()}>
-							<MissingAnyInfo
-								product={product}
-								onMissingInfoClick={
-									this.trackMissingInformation
-								}
-							/>
-						</Conditional>
-
 						<Conditional if={similarProductIds?.length > 0}>
 							<FeedSectionContainer
 								// @ts-expect-error TS(2769): No overload matches this call.

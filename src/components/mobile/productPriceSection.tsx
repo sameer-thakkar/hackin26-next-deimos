@@ -60,17 +60,19 @@ type Props = {
 const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	if (!listingPrice) return null;
 
-	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
+	const { finalPrice, originalPrice, otherPricesExist } = listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
 
 	return (
 		<div className='product-price-section'>
 			<OriginalPriceText>
-				{`${strings.FROM} `}
-				<Conditional if={isDiscounted}>
-					<span className='original-price'>
-						{formatPrice(originalPrice, currency)}
-					</span>
+				<Conditional if={otherPricesExist || isDiscounted}>
+					{`${strings.FROM} `}
+					<Conditional if={isDiscounted}>
+						<span className='original-price'>
+							{formatPrice(originalPrice, currency)}
+						</span>
+					</Conditional>
 				</Conditional>
 			</OriginalPriceText>
 

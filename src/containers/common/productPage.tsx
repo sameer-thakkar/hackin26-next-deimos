@@ -7,7 +7,6 @@ import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/i
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import { isCruisesItinerary, isItineraryValid } from 'Utils/itineraryUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
@@ -46,8 +45,7 @@ import { changeLocalizedContentLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 type TProductPageStoreProps = ConnectedProps<typeof connectProductPage>;

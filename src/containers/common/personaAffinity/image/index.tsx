@@ -49,7 +49,9 @@ const PersonaImage = ({
 			<Conditional if={displayName}>
 				<RenderOneOf positionalConditions={[useAsLink, !useAsLink]}>
 					<Link href={url!} aria-label={displayName} target='_blank'>
-						<PersonaTitle>{displayName}</PersonaTitle>
+						<PersonaTitle onClick={e => e.stopPropagation()}>
+							{displayName}
+						</PersonaTitle>
 					</Link>
 					<PersonaTitle>{displayName}</PersonaTitle>
 				</RenderOneOf>

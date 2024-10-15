@@ -1402,12 +1402,6 @@ class ProductPageElements extends ProductPageBase {
 										}
 									/>
 								</Conditional>
-								<MissingAnyInfo
-									product={product}
-									onMissingInfoClick={
-										this.trackMissingInformation
-									}
-								/>
 							</Conditional>
 						</DetailsWrapper>
 

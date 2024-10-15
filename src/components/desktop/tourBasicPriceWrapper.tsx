@@ -119,7 +119,6 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 					</LSpan>
 				</FromText>
 			)}
-
 			<PriceDiscountWrapper className={finalPriceClass}>
 				<ListingPrice>
 					<FinalPriceText className={finalPriceClass}>

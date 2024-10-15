@@ -205,9 +205,7 @@ const CollectionCard = ({
 			<CollectionCardContainer>
 				<ImageContainer>
 					<Image
-						src={
-							imageURL
-						}
+						src={imageURL}
 						width={180}
 						height={240}
 						alt={displayName}
@@ -226,7 +224,12 @@ const CollectionCard = ({
 						aria-label={displayName}
 						target='_blank'
 					>
-						<LSpan className='collection-name'>{displayName}</LSpan>
+						<LSpan
+							className='collection-name'
+							onClick={e => e.stopPropagation()}
+						>
+							{displayName}
+						</LSpan>
 					</Link>
 				</CollectionName>
 

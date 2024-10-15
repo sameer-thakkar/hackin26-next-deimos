@@ -249,6 +249,7 @@ export const fetchCollectionById =
 	({
 		id,
 		lang,
+		cityCode,
 		params,
 		limit = PRODUCTS_GRID_DEFAULT_COUNT,
 	}: FetchCollectionInfoByIdArgs): ThunkAction<
@@ -262,8 +263,16 @@ export const fetchCollectionById =
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `limit=${limit}`;
-		const queryParams = [currencyParam, langParam, limitParam];
+		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
+
+		const queryParams = [
+			currencyParam,
+			langParam,
+			limitParam,
+			secondaryCityParam,
+		];
 		const queryString = queryParams.filter(query => !!query).join('&');
+
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/${id}/tour-groups?${queryString}`;
@@ -273,13 +282,13 @@ export const fetchCollectionById =
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
-				const { city, tourGroups } = json;
+				const { tourGroups } = json;
 
 				const pageData = { items: tourGroups };
 
 				dispatch(
 					receiveProductList({
-						cityCode: city,
+						cityCode,
 						params,
 						response: {
 							pageData,

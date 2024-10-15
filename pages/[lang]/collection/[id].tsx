@@ -357,7 +357,7 @@ CollectionsPage.getInitialProps = async ({
 			fetchCollectionsInfoByIdSections({
 				id,
 				params: paginationParams,
-				cityCode: paramCityCode,
+				cityCode: paramCityCode ?? cityCode,
 				lang,
 				limit: useOldDesign
 					? NEXT_NEW_PRODUCTS_PAGINATION
@@ -368,6 +368,18 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		);
 
+	const earlyCollectionFetchPromise = (cityCode: string) =>
+		store.dispatch(
+			fetchCollectionById({
+				id,
+				params: paginationParams,
+				cityCode,
+				lang,
+				limit: PRODUCTS_GRID_DEFAULT_COUNT,
+			}),
+		);
+
+	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
 	const isSecondaryCity =
 		secondaryCities &&
 		secondaryCities.length &&
@@ -404,9 +416,15 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	const urlSlugs = urlSlugsMutable;
-
 	const pagePromisesList = [
-		earlyCollectionSectionsFetchPromise(),
+		...(useOldDesign || isDesktop
+			? [earlyCollectionSectionsFetchPromise()]
+			: [
+					earlyCollectionFetchPromise(cityCode),
+					store.dispatch(
+						fetchCollectionsInfoById({ id, cityCode, lang }),
+					),
+			  ]),
 		store.dispatch(
 			fetchPoiInfo({
 				collectionId: id,

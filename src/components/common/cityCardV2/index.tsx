@@ -64,7 +64,10 @@ const CityCard: React.FC<TCityCardV2Props> = ({
 					<div className='city-bottom-wrapper'>
 						<div className='city-title'>
 							<Link href={pageHref} aria-label={displayText}>
-								<CityDisplayName className='city-display-name'>
+								<CityDisplayName
+									className='city-display-name'
+									onClick={e => e.stopPropagation()}
+								>
 									{displayText}
 								</CityDisplayName>
 							</Link>
