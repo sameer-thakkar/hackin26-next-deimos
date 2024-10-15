@@ -482,7 +482,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const partnerLinks: FooterLink[] = [
 		{
-			label: strings.FT_EXP_PARTNERS,
+			label: strings.FT_EXP_PROVIDERS,
 			href: JOIN_HEADOUT_LINK,
 		},
 		{
@@ -490,7 +490,7 @@ const FooterElements = (props: FooterElementsProps) => {
 			href: AFFILIATES_PORTAL_LINK,
 		},
 		{
-			label: strings.CREATOR_PARTNERSHIPS,
+			label: strings.CREATORS_AND_INFLUENCERS,
 			href: INFLUENCER_PROGRAM_LINK,
 		},
 	];

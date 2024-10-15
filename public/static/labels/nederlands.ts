@@ -1051,7 +1051,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
 	FT_EXP_PARTNERS: 'Ervaringspartners',
+	FT_EXP_PROVIDERS: 'Aanbieders van ervaringen',
 	FT_AFFILIATES_PORTAL: 'Aangesloten ondernemingen',
+	CREATORS_AND_INFLUENCERS: 'Ontwerpers en influencers',
 	CREATOR_PARTNERSHIPS: 'Samenwerkingen met influencers',
 
 	//* ---------Common (Header/footer/extras)--------- *//

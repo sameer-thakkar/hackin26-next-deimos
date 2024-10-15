@@ -1060,7 +1060,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Parceiro de vendas',
 	FT_EXP_PARTNERS: 'Nossos parceiros',
+	FT_EXP_PROVIDERS: 'Provedores de experiências',
 	CREATOR_PARTNERSHIPS: 'Parcerias com influenciadores',
+	CREATORS_AND_INFLUENCERS: 'Criadores de conteúdo e influenciadores',
 	FT_AFFILIATES_PORTAL: 'Portal dos afiliados',
 
 	//* ---------Common (Header/footer/extras)--------- *//

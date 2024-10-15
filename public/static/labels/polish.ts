@@ -1960,6 +1960,8 @@ export const PL = {
 	FT_TRAVEL_BLOG: 'Blog podróżniczy',
 	FT_HUB_SUPPLY: 'Hub | Dostawcy',
 	FT_EXP_PARTNERS: 'Doświadczeni partnerzy',
+	FT_EXP_PROVIDERS: 'Operatorzy wycieczek',
+	CREATORS_AND_INFLUENCERS: 'Twórcy i influencerzy',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Popularne atrakcje na Headout',
 	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
 		'Popularne atrakcje na Headout | {0} | str {1}',

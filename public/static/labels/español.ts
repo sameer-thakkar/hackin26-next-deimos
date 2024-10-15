@@ -1094,7 +1094,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Socio proveedor',
 	FT_EXP_PARTNERS: 'Nuestros socios',
+	FT_EXP_PROVIDERS: 'Proveedores de experiencias',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
+	CREATORS_AND_INFLUENCERS: 'Creadores de contenido e influencers',
 	CREATOR_PARTNERSHIPS: 'Colaboraciones con influencers',
 
 	//* ---------Common--------- *//

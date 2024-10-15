@@ -1083,7 +1083,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	/* Section-4 */
 	FT_HUB_SUPPLY: "Hub | Partenaire d'approvisionnement",
 	FT_EXP_PARTNERS: 'Nos partenaires',
+	FT_EXP_PROVIDERS: "Fournisseurs d'expérience",
 	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
+	CREATORS_AND_INFLUENCERS: 'Créateurs et influenceurs',
 	FT_AFFILIATES_PORTAL: 'Espace affiliés',
 
 	//* ---------Common (Header/footer/extras)--------- *//

@@ -1064,7 +1064,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply partner',
 	FT_EXP_PARTNERS: 'Experience partners',
+	FT_EXP_PROVIDERS: 'Experience providers',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
+	CREATORS_AND_INFLUENCERS: 'Creators & influencers',
 	CREATOR_PARTNERSHIPS: 'Creator partnerships',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Go Home',

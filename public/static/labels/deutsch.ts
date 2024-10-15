@@ -1071,7 +1071,9 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub/Partner',
 	FT_EXP_PARTNERS: 'Erlebnispartner',
+	FT_EXP_PROVIDERS: 'Erlebnisanbieter',
 	CREATOR_PARTNERSHIPS: 'Influencer kooperation',
+	CREATORS_AND_INFLUENCERS: 'Content Creator und Influencer',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 
 	//* ---------Common (Header/footer/extras)--------- *//

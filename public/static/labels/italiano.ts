@@ -1064,7 +1064,9 @@ export const IT = {
 	/* Section-4 */
 	FT_HUB_SUPPLY: 'Hub | Supply Partner',
 	FT_EXP_PARTNERS: 'I nostri partner',
+	FT_EXP_PROVIDERS: 'Fornitori di esperienze',
 	CREATOR_PARTNERSHIPS: 'Collaborazioni con influencers',
+	CREATORS_AND_INFLUENCERS: 'Creatori di contenuti e influencer',
 	FT_AFFILIATES_PORTAL: 'Portale per affiliati',
 
 	//* ---------Common (Header/footer/extras)--------- *//
