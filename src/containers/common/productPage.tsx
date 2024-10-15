@@ -8,7 +8,11 @@ import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/i
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
-import { isCruisesItinerary, isItineraryValid } from 'Utils/itineraryUtils';
+import {
+	isCruisesItinerary,
+	isHOHOItinerary as checkIfHOHOItinerary,
+	isItineraryValid,
+} from 'Utils/itineraryUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
@@ -222,7 +226,8 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	generateNavigationSections(): SectionNavigatorItem[] {
 		const nodes = document.querySelectorAll('details');
 		const headings: string[] = [];
-		const newSections: string[] = [strings.ITINERARY.TAB];
+		const itinerarySectionHeading = this.getItinerarySectionHeading();
+		const newSections: string[] = [itinerarySectionHeading];
 		nodes.forEach(elem => {
 			const heading = this.getAccordionHeading(elem);
 			if (heading) {
@@ -249,6 +254,20 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		});
 	}
 
+	getItinerarySectionHeading() {
+		const { itineraryData } = this.props;
+		const showItinerary = this.shouldShowItinerarySection();
+		const isHOHOItinerary = showItinerary
+			? checkIfHOHOItinerary(itineraryData?.[0]!)
+			: false;
+
+		if (isHOHOItinerary) {
+			return strings.HOHO.ROUTES_SCHEDULES;
+		} else {
+			return strings.ITINERARY.TAB;
+		}
+	}
+
 	shouldShowItinerarySection() {
 		const { itineraryData } = this.props;
 		return (
@@ -259,6 +278,20 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 					!isCruisesItinerary(itinerary),
 			)
 		);
+	}
+
+	shouldShowSummarySection(summaryData: any) {
+		const { itineraryData } = this.props;
+		const showItinerary = this.shouldShowItinerarySection();
+		const isHOHOItinerary = showItinerary
+			? checkIfHOHOItinerary(itineraryData?.[0]!)
+			: false;
+
+		if (isHOHOItinerary) {
+			return false;
+		} else {
+			return summaryData;
+		}
 	}
 
 	trackContentTranslationToggle = (isSwitchedToOriginalLang: boolean) => {

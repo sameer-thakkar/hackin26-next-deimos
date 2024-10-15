@@ -1176,6 +1176,8 @@ class ProductPageElements extends ProductPageBase {
 
 		const showItinerarySection = this.shouldShowItinerarySection();
 		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
+		const showSummarySection = this.shouldShowSummarySection(summary);
+		const itinerarySectionHeading = this.getItinerarySectionHeading();
 
 		return (
 			<ProductPageWrapper
@@ -1354,7 +1356,7 @@ class ProductPageElements extends ProductPageBase {
 								isAccordionPanelOpen
 							/>
 						</Conditional>
-						<Conditional if={!highlights && summary}>
+						<Conditional if={!highlights && showSummarySection}>
 							<Summary
 								content={summary}
 								sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
@@ -1366,22 +1368,10 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						<Conditional if={cancellationPolicyContent}>
-							<AccordionContentSection
-								sectionLabel={
-									PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
-								}
-								htmlContent={cancellationPolicyContent}
-								disableTranslate={disableTranslate}
-								trackSectionViews={this.trackSectionViews}
-								trackSectionClick={this.trackSectionInteraction}
-							/>
-						</Conditional>
-
 						<Conditional if={showItinerarySection}>
 							<AccordionContentSection
-								heading={strings.ITINERARY.TAB}
-								sectionLabel={strings.ITINERARY.TAB}
+								heading={itinerarySectionHeading}
+								sectionLabel={itinerarySectionHeading}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
 								isAccordionPanelOpen
@@ -1421,6 +1411,18 @@ class ProductPageElements extends ProductPageBase {
 									}}
 								/>
 							</AccordionContentSection>
+						</Conditional>
+
+						<Conditional if={cancellationPolicyContent}>
+							<AccordionContentSection
+								sectionLabel={
+									PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
+								}
+								htmlContent={cancellationPolicyContent}
+								disableTranslate={disableTranslate}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+							/>
 						</Conditional>
 
 						<Conditional if={shouldShowRatings}>
@@ -1474,7 +1476,7 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						<Conditional if={highlights && summary}>
+						<Conditional if={highlights && showSummarySection}>
 							<Summary
 								sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
 								content={summary}
