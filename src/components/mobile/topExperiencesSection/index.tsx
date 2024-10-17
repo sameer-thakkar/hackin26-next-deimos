@@ -36,14 +36,14 @@ type TProps = {
 	toursLink?: string;
 	toursHref?: string;
 	availableRecommendedProductIds?: number[];
-	showRevampedCityPage: boolean;
+	showRevampedCityPage?: boolean;
 };
 const TopExperiencesSection = ({
 	cityDisplayName,
 	cityCode = '',
 	toursHref,
 	availableRecommendedProductIds,
-	showRevampedCityPage,
+	showRevampedCityPage = false,
 }: TProps) => {
 	const paramKey = getProductFeedSortKey(SORT_TYPE.POPULARITY);
 	const productCardIds = useSelector(

@@ -97,7 +97,6 @@ import {
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
-	TOFU_CITY_PAGE_EXP_CITY_CODES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -169,146 +168,6 @@ const CityPageWrapper = styled.div`
 	.margin-bottom {
 		margin-bottom: 2.5rem;
 	}
-
-	&.revamped-city-page {
-		.search-input-wrapper {
-			margin-inline: 1rem !important;
-		}
-		.search-feed-container + div {
-			margin-block-start: -10px;
-		}
-		.feed-elements-heading {
-			padding-inline: 1rem;
-			margin: 0 0 1rem;
-		}
-		${CitiesPageHeadingSection} {
-			margin-inline: 1rem;
-			margin-block-start: -10px;
-			margin-block-end: 1rem;
-		}
-		.product-list-wrapper
-			.product-grid-wrapper
-			.product-card-on-visible:last-child {
-			margin: 0 !important;
-		}
-		.product-grid-wrapper {
-			padding: 0 1rem 1.5rem 1rem;
-			&::-webkit-scrollbar {
-				display: none;
-			}
-		}
-		${FeedSectionHeader} {
-			padding-inline: 1rem;
-			padding-bottom: 0.25rem;
-		}
-		.top-attractions-carousel-wrapper {
-			.collection-card:last-child {
-				margin-right: 0;
-			}
-			padding-inline-start: 0.5rem;
-			padding-inline-end: 1rem;
-		}
-		.search-input-wrapper {
-			top: -30px;
-		}
-		${StyledCollectionCardRating} {
-			.average-rating {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-			}
-		}
-		.filter-container {
-			z-index: 99; //header and footer is 100
-			padding-inline: 1rem;
-			margin-bottom: 8px;
-			&.sticky {
-				box-shadow: 0px 2px 8px 0px #0000001a, 0px 0px 1px 0px #0000001a;
-			}
-		}
-		.city-page-revamped-filter-header {
-			margin: 0 0 2px !important;
-		}
-		.product-feed-heading {
-			max-width: initial;
-		}
-		.must-do-section-container {
-			margin: 3rem 1rem 4rem;
-		}
-		.section-heading {
-			margin-left: 1rem;
-		}
-		${MobileBlogsContainer} {
-			padding: 0 1rem;
-		}
-		${ThingsToDoSectionWrapper} {
-			.feed-section-header-title {
-				margin: 0 1rem;
-			}
-		}
-		.first-cat-tab {
-			margin-left: 1rem !important;
-		}
-		${SubCategoriesContainer} {
-			padding: 0 1rem;
-		}
-		${ReviewHeading} {
-			padding: 0 1rem;
-		}
-		${MobileCarousel} {
-			padding: 0 0.25rem;
-		}
-		.long-form-wrapper {
-			padding: 0 1rem 3rem !important;
-		}
-		${BreadCrumbContainer} {
-			padding: 1.5rem 1rem;
-		}
-		.download-section-container {
-			margin: 0 1rem 3rem;
-		}
-		${WhyHeadoutContainer} {
-			margin: 3rem 1rem;
-		}
-		.circular-categories-wrapper {
-			padding: 0 0.625rem 0.625rem;
-		}
-		${PersonaAffinityHeading} {
-			padding: 0 1rem;
-		}
-		.search-input-wrapper {
-			top: -30px;
-		}
-		${StyledCollectionCardRating} {
-			.average-rating {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-				margin-right: 2px;
-			}
-			.ratings-count {
-				color: ${colors.CANDY_1};
-			}
-		}
-		.must-do-section-container {
-			margin-bottom: 6px;
-		}
-		${Container} {
-			padding-bottom: 3rem;
-		}
-		${BreadCrumbContainer} {
-			padding-top: 0;
-			padding-inline: 0;
-			ol {
-				padding-inline: 1rem;
-			}
-		}
-		.product-card-v3 .review-count {
-			color: ${colors.CANDY_1};
-		}
-		.blogs-section-container {
-			margin-top: 3rem;
-		}
-		.review-section-container {
-			margin-bottom: 3rem;
-		}
-	}
 `;
 
 const SpaceBlock = styled.div<{ spaceHeight: number }>`
@@ -349,11 +208,6 @@ const CitiesPageElements = ({
 	onOverrideLazyload,
 }: any) => {
 	const isUser = useSelector(state => !isBot(state));
-	const cityPageVariant = useABTesting({
-		shouldResolveVariant:
-			isUser && TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
-	});
 
 	useEffect(() => {
 		onMountDispatch({ cityCode });
@@ -408,44 +262,20 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const showRevampedCityPage =
-		cityPageVariant === VARIANTS.CITY_PAGE_REVAMPED;
-
 	if (!citiesMap) return null;
-	if (
-		TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode) &&
-		isUser &&
-		cityPageVariant === null
-	)
-		return <PageLoader />;
 
 	return (
-		<CityPageWrapper
-			className={showRevampedCityPage ? 'revamped-city-page' : ''}
-		>
+		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
-			<Conditional if={!showRevampedCityPage}>
-				<BannerCarousel cityDisplayName={cityDisplayName} />
-			</Conditional>
-			<Conditional if={showRevampedCityPage}>
-				<CityBanner
-					bannerUrl={getCityImage(citiesMap, cityCode)}
-					bannerSubtext={strings.CITY_BANNER_SUBTEXT[cityCode] || ''}
-					cityName={cityDisplayName}
-				/>
-			</Conditional>
+			<BannerCarousel cityDisplayName={cityDisplayName} />
 			<div className='feed-container search-feed-container'>
 				<SearchBox
 					currentPage={PAGE_TYPE.CITY}
 					searchLocation={SEARCH_LOCATION.MID}
-					transparentSearchButton={showRevampedCityPage}
-					fullWidth={showRevampedCityPage}
 				/>
 			</div>
 			<div>
-				<Conditional
-					if={!showRevampedCityPage && sectionTabInfos?.length >= 4}
-				>
+				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						sectionTabsInfo={sectionTabInfos}
 						resetAtTop
@@ -461,7 +291,6 @@ const CitiesPageElements = ({
 						CITY_PAGE.RECENTLY_VIEWED,
 					)}
 					lang={paramLang}
-					showUpdatedProductCard={showRevampedCityPage}
 				/>
 				<TopExperiencesSection
 					cityDisplayName={cityDisplayName}
@@ -470,7 +299,6 @@ const CitiesPageElements = ({
 						availableRecommendedProductIds
 					}
 					cityCode={cityCode}
-					showRevampedCityPage={showRevampedCityPage}
 				/>
 				<TopAttractionSection
 					lang={paramLang}
@@ -481,11 +309,8 @@ const CitiesPageElements = ({
 						CITY_PAGE.TOP_THINGS_TO_DO,
 					)}
 					attractionsCountLimit={15}
-					showRevampedCityPage={showRevampedCityPage}
 				/>
-				<Conditional
-					if={!showRevampedCityPage && shouldShowPersonaSection}
-				>
+				<Conditional if={shouldShowPersonaSection}>
 					<PersonaAffinityEntryBox
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -493,32 +318,27 @@ const CitiesPageElements = ({
 						)}
 					/>
 				</Conditional>
-				<Conditional if={!showRevampedCityPage}>
-					<SpaceBlock spaceHeight={2.4} />
-					{sections.map((section: any, sectionIndex: number) => (
-						<LazyComponent
+				<SpaceBlock spaceHeight={2.4} />
+				{sections.map((section: any, sectionIndex: number) => (
+					<LazyComponent
+						key={section?.title}
+						id={sectionTabInfos[sectionIndex]?.lazyContainerId}
+					>
+						<ExpandedCategoryView
 							key={section?.title}
-							id={sectionTabInfos[sectionIndex]?.lazyContainerId}
-						>
-							<ExpandedCategoryView
-								key={section?.title}
-								cityCode={cityCode}
-								location={location}
-								className='feed-container no-padding-top'
-								gridClassName={componentName}
-								section={section}
-								onScrollIntoView={trackSectionViews(
-									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-									section?.title,
-								)}
-								sectionIndex={sectionIndex}
-							/>
-						</LazyComponent>
-					))}
-				</Conditional>
-				<Conditional if={showRevampedCityPage}>
-					<CityPageProductFeed cityCode={cityCode} />
-				</Conditional>
+							cityCode={cityCode}
+							location={location}
+							className='feed-container no-padding-top'
+							gridClassName={componentName}
+							section={section}
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								section?.title,
+							)}
+							sectionIndex={sectionIndex}
+						/>
+					</LazyComponent>
+				))}
 			</div>
 			<MustDoThingsSection
 				cityName={cityDisplayName}
@@ -540,31 +360,19 @@ const CitiesPageElements = ({
 						pageType={pageType}
 						posts={blogPosts}
 					/>
-					<Conditional if={!showRevampedCityPage}>
-						<SpaceBlock spaceHeight={4.8} />
-					</Conditional>
+					<SpaceBlock spaceHeight={4.8} />
 				</>
 			</Conditional>
-			<Conditional if={showRevampedCityPage && shouldShowPersonaSection}>
-				<PersonaAffinityEntryBox
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.PERSONA_AFFINITY,
-					)}
-				/>
-			</Conditional>
-			<Conditional if={!showRevampedCityPage}>
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={paramLang}
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.BROWSE_BY_THEMES,
-					)}
-					isMobile
-				/>
-			</Conditional>
+			<ThingsToDoSection
+				cityDisplayName={cityDisplayName}
+				cityCode={cityCode}
+				lang={paramLang}
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+					CITY_PAGE.BROWSE_BY_THEMES,
+				)}
+				isMobile
+			/>
 			<ReviewSection city={cityCode} />
 			<div
 				className={'feed-container margin-bottom nearby-cities-section'}
@@ -592,18 +400,6 @@ const CitiesPageElements = ({
 					isNearbyCities
 				/>
 			</div>
-			<Conditional if={showRevampedCityPage}>
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={paramLang}
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.BROWSE_BY_THEMES,
-					)}
-					isMobile
-				/>
-			</Conditional>
 			<Conditional if={slices}>
 				<LongFormContent
 					slices={slices}

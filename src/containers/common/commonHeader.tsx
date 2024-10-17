@@ -22,8 +22,6 @@ import {
 	CITY_PAGE_CONTENT_START_ID,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
-	PAGE_TYPE,
-	TOFU_CITY_PAGE_EXP_CITY_CODES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -67,15 +65,7 @@ const CommonHeader = (props: any) => {
 	const { lang = 'en' } = query;
 	const isUser = useSelector(state => !isBot(state));
 
-	const showRevampedCityPage =
-		useABTesting({
-			shouldResolveVariant:
-				isUser &&
-				currentPage === PAGE_TYPE.CITY &&
-				TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode),
-			EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
-			noTrack: true,
-		}) === VARIANTS.CITY_PAGE_REVAMPED;
+	const showRevampedCityPage = false;
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
