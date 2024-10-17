@@ -35,6 +35,7 @@ export const collectionsStore = (state = initialState, action) => {
 				byId: {
 					...state.byId,
 					[collectionId]: {
+						...(state.byId[collectionId] ?? {}),
 						...data,
 					},
 				},

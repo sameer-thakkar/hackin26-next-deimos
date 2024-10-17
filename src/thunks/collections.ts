@@ -150,19 +150,31 @@ export const fetchCollectionsInfoByIdSections =
 							title,
 						});
 					} else {
-						collectionSectionProductMap[type] = {
-							name,
-							type,
-							tourGroupIds,
-							title,
+						collectionSectionProductMap = {
+							...collectionSectionProductMap,
+							[type]: {
+								name,
+								type,
+								tourGroupIds,
+								title,
+							},
 						};
 					}
 				});
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL] =
-					carouselSection;
-				json.collection.collectionSectionProductMap =
-					collectionSectionProductMap;
-				dispatch(receiveCollectionById(Number(id), collection, url));
+				collectionSectionProductMap = {
+					...collectionSectionProductMap,
+					[COLLECTION_PAGE_SECTIONS.CAROUSEL]: carouselSection,
+				};
+				json = {
+					...json,
+					collection: {
+						...json.collection,
+						collectionSectionProductMap,
+					},
+				};
+				dispatch(
+					receiveCollectionById(Number(id), json.collection, url),
+				);
 			})
 			.catch(err => {
 				dispatch(decrementAPICount());
@@ -215,7 +227,7 @@ export const fetchCollectionsInfoById =
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
-				dispatch(incrementAPICount());
+				dispatch(decrementAPICount());
 				const { collections } = json;
 				const collection = collections[0];
 				dispatch(
@@ -227,7 +239,7 @@ export const fetchCollectionsInfoById =
 				);
 			})
 			.catch(err => {
-				dispatch(incrementAPICount());
+				dispatch(decrementAPICount());
 				dispatch(
 					receiveCollectionById(
 						Number(id),

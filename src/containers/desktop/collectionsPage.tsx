@@ -436,7 +436,6 @@ const CollectionsPage = ({
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
@@ -578,7 +577,9 @@ const CollectionsPage = ({
 
 	if (
 		(isDistributionPartner && isFetching) ||
-		(isUser && isRevampedCollectionCards === null)
+		(isUser &&
+			isRevampedCollectionCards === null &&
+			revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS)
 	) {
 		return <PageLoader />;
 	}
