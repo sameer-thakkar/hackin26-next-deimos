@@ -383,25 +383,6 @@ const BookingFlowRouteScreen = ({
 	// }, []);
 
 	useEffect(() => {
-		if (
-			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-			typeof window !== 'undefined' &&
-			window.location.href.includes('hop-on-hop-off') &&
-			HOHO_V2_ALLOWED_CITIES.includes(city?.code) &&
-			!isDesktop
-		) {
-			trackEvent({
-				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_V2,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showHoHoExperimentV2
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-		}
-	}, []);
-
-	useEffect(() => {
 		if (calculatedLocationFromQuery) {
 			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
 				calculatedLocationFromQuery;

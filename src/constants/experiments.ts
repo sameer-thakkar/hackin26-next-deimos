@@ -43,7 +43,6 @@ const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
-const HOP_ON_HOP_OFF_V2 = 'HOHO Mweb Select Page v2';
 const COLLECTION_CARDS_REVAMP_DWEB = 'Collection Cards Revamp';
 const REMOVE_BOOKING_FEES_EXPERIMENT = 'Remove Booking Fees';
 const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
@@ -58,7 +57,6 @@ export const EXPERIMENT_NAMES = {
 	DE_IT_CTA_COPY,
 	HOHO_REVAMP,
 	HOLIDAY_BANNER_VISIBILITY,
-	HOP_ON_HOP_OFF_V2,
 	MB_FULLFILLED_BY_HEADOUT,
 	MULTI_CITIES_CONFIRMATION,
 	PROXIMITY_CONF_PAGE_EXPERIMENT,
@@ -92,11 +90,6 @@ export const EXPERIMENTS = {
 	[DE_IT_CTA_COPY]: new Experiment(
 		DE_IT_CTA_COPY,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[50, 50],
-	),
-	[HOP_ON_HOP_OFF_V2]: new Experiment(
-		HOP_ON_HOP_OFF_V2,
-		[VARIANTS.SHOW_HOHO_V2, VARIANTS.HIDE_HOHO_V2],
 		[50, 50],
 	),
 	[MB_FULLFILLED_BY_HEADOUT]: new Experiment(

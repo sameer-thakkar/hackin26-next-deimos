@@ -315,7 +315,7 @@ describe('booking page getInitialProps', () => {
 			showRevampExperiment: false,
 			showCartPage: false,
 			showLangFiltersExperiment: true,
-			showHoHoExperimentV2: false,
+			showHoHoExperimentV2: true,
 		});
 	});
 
@@ -518,7 +518,7 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showHoHoExperimentV2: false,
+			showHoHoExperimentV2: true,
 			showLangFiltersExperiment: true,
 		});
 		const checkoutProps = await BookingFlow.getInitialProps({
@@ -590,7 +590,7 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showHoHoExperimentV2: false,
+			showHoHoExperimentV2: true,
 			showLangFiltersExperiment: true,
 		});
 
