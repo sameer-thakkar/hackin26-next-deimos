@@ -1683,6 +1683,7 @@ export const RU = {
 		BOOKING_ID: 'КОД БРОНИРОВАНИЯ',
 		DOWNLOAD_AND_SHOW: 'Скачать и показать билет',
 		YOUR_TICKET: 'Ваш билет',
+		CLAIM_TICKETS: 'Claim Tickets',
 		CONFIRMATION_NUMBER: 'Показать номер подтверждения',
 		SCAN_TICKETS: 'Отсканировать билеты',
 		DOWNLOAD_TICKETS: 'Скачать билет',

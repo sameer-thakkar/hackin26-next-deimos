@@ -23,6 +23,7 @@ interface ITicketSection {
 	isDummy: boolean;
 	isDisneyVoucher: boolean;
 	tourType?: ETourType;
+	isChristmasRockettesVoucher?: boolean;
 }
 
 export default function TicketSection({
@@ -31,6 +32,7 @@ export default function TicketSection({
 	isDummy,
 	isDisneyVoucher,
 	tourType,
+	isChristmasRockettesVoucher,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	const isQRSectionVisible = qr?.length >= 1;
@@ -64,6 +66,8 @@ export default function TicketSection({
 											ETourType.AIRPORT_TRANSFER
 												? strings.VOUCHER
 														.ACCESS_TRACKING_LINK
+												: isChristmasRockettesVoucher
+												? strings.VOUCHER.CLAIM_TICKETS
 												: `${
 														strings.VOUCHER
 															.DOWNLOAD_TICKETS

@@ -1751,6 +1751,7 @@ export const IT = {
 		CONFIRMATION_NUMBER: 'Mostra il numero di conferma',
 		SCAN_TICKETS: 'Codice da scannerizzare',
 		DOWNLOAD_TICKETS: 'Scarica il biglietto',
+		CLAIM_TICKETS: 'Ottieni i biglietti',
 		ACCESS_TRACKING_LINK: 'Accedi al link di tracciamento',
 		TRACKING_LINK: 'Collegamento di Tracciamento',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:

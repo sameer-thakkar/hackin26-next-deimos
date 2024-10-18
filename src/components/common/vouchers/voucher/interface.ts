@@ -168,6 +168,7 @@ export interface TVoucherData {
 		metaData: {
 			isDisneyVoucher: boolean;
 			disneyBookingId?: string;
+			isChristmasRockettesVoucher?: boolean;
 		};
 		multiplePage: boolean;
 		showPaxPriceForMultiPageVoucher: boolean;

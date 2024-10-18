@@ -1854,6 +1854,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		YOUR_TICKET: 'Your ticket',
 		CONFIRMATION_NUMBER: 'Show confirmation number',
 		SCAN_TICKETS: 'Scan tickets',
+		CLAIM_TICKETS: 'Claim Tickets',
 		DOWNLOAD_TICKETS: 'Download Ticket',
 		ACCESS_TRACKING_LINK: 'Access Tracking Link',
 		TRACKING_LINK: 'Tracking Link',

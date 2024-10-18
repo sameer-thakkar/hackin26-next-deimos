@@ -1743,6 +1743,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		DOWNLOAD_TICKETS: 'Tickets herunterladen',
 		ACCESS_TRACKING_LINK: 'Zugriff auf Tracking-Link',
 		TRACKING_LINK: 'Tracking-Link',
+		CLAIM_TICKETS: 'Tickets abrufen',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
 			'Hier erhalten Sie Zugriff auf die Fahrerdetails und Informationen zum Treffpunkt.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:

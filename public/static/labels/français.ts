@@ -1769,6 +1769,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		YOUR_TICKET: 'Votre billet',
 		CONFIRMATION_NUMBER: 'Montrez le numéro de confirmation',
 		SCAN_TICKETS: 'Scannez les billets',
+		CLAIM_TICKETS: 'Récupérer les billets',
 		DOWNLOAD_TICKETS: 'Télécharger le billet',
 		ACCESS_TRACKING_LINK: 'Accéder au lien de suivi',
 		TRACKING_LINK: 'Lien de Suivi',

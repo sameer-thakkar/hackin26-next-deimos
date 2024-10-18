@@ -135,6 +135,8 @@ const VoucherBody = ({
 	const cancellationPolicy: string = cancellation;
 	const isDurationFixed = getIsDurationFixed(tourInventoryType);
 	const isDisneyVoucher = metaData?.isDisneyVoucher ?? false;
+	const isChristmasRockettesVoucher =
+		metaData?.isChristmasRockettesVoucher ?? false;
 	const shouldShowPaxPrice =
 		isDisneyVoucher || (multiplePage && showPaxPriceForMultiPageVoucher);
 	const paxSellingPrice =
@@ -254,7 +256,11 @@ const VoucherBody = ({
 						</Conditional>
 
 						<Conditional
-							if={ticketType.pdf?.length >= 1 && !multipleTickets}
+							if={
+								ticketType.pdf?.length >= 1 &&
+								!multipleTickets &&
+								!isChristmasRockettesVoucher
+							}
 						>
 							<LP
 								className='ticket-subheading'
@@ -301,6 +307,9 @@ const VoucherBody = ({
 						isDummy={isDummy}
 						isDisneyVoucher={isDisneyVoucher}
 						tourType={tourType}
+						isChristmasRockettesVoucher={
+							isChristmasRockettesVoucher
+						}
 					/>
 					<hr />
 				</Conditional>

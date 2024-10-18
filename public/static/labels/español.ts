@@ -1779,6 +1779,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		BOOKING_ID: 'No. de reserva',
 		DOWNLOAD_AND_SHOW: 'descargar y presentar la entrada',
 		YOUR_TICKET: 'Tu entrada',
+		CLAIM_TICKETS: 'Obtén tus entradas',
 		CONFIRMATION_NUMBER: 'Ver número de confirmación',
 		SCAN_TICKETS: 'escanear el código',
 		DOWNLOAD_TICKETS: 'Descargar la entrada',

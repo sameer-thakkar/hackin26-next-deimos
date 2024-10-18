@@ -1586,6 +1586,7 @@ export const PL = {
 		BOOKING_ID: 'ID ZAMÓWIENIA',
 		DOWNLOAD_AND_SHOW: 'Pobierz i zobacz bilet',
 		YOUR_TICKET: 'Twój bilet',
+		CLAIM_TICKETS: 'Claim Tickets',
 		CONFIRMATION_NUMBER: 'Pokaż numer potwierdzenia',
 		SCAN_TICKETS: 'Skanuj bilety',
 		DOWNLOAD_TICKETS: 'Pobierz bilet',

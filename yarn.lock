@@ -1831,10 +1831,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.56.1":
-  version "1.56.1"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.56.1/44b318b6713c63c65c1fd6d82f45f451f1019c7d#44b318b6713c63c65c1fd6d82f45f451f1019c7d"
-  integrity sha512-YiJ+L7pr0V41HcSZMm/bCkHWcVOYfw1M2Pt9PUtItYorUYH4epS4mBsGoy5JXvYixoRMe4NuYBNIOzhvYa0RHw==
+"@headout/aqua@1.57.0":
+  version "1.57.0"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.57.0/1415c3c07d801fa589a24fd76ce70c595bfd4468#1415c3c07d801fa589a24fd76ce70c595bfd4468"
+  integrity sha512-2dPEY0j0165wg6JJkJ23cqAJresXgWW5huH/Buxs8RfysxSIFJWyHb2QASkF5dpwJdvb028W39Ailzu89Y/hMg==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"

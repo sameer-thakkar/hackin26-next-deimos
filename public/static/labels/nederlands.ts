@@ -1731,6 +1731,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
 		SCAN_TICKETS: 'Scan Tickets',
 		DOWNLOAD_TICKETS: 'Download ticket',
+		CLAIM_TICKETS: 'Tickets ontvangen',
 		ACCESS_TRACKING_LINK: 'Toegang tot trackinglink',
 		TRACKING_LINK: 'Volglink',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
