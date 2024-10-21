@@ -57,12 +57,11 @@ const HopOnHopOffReviewsSection = ({
 	const product = useSelector(state => getProduct(state, tgid));
 	const { reviewsDetails, topReviews } = product;
 	const {
-		reviewsCount,
 		averageRating,
 		showRatings,
 		reviewCountries,
 		ratingsSplit,
-		ratingCount,
+		ratingsCount,
 	} = reviewsDetails;
 
 	if (!(showRatings && topReviews && topReviews.length > 0)) return null;
@@ -89,7 +88,7 @@ const HopOnHopOffReviewsSection = ({
 					showCount={5}
 					compactHeader
 					ratingsSplit={ratingsSplit ?? {}}
-					ratingsCount={ratingCount}
+					ratingsCount={ratingsCount}
 				/>
 			</Conditional>
 		</ReviewSectionWrapper>

@@ -48,6 +48,7 @@ import {
 	getCitiesMap,
 	getCurrentCurrency,
 	getDomainConfig,
+	getHost,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -246,10 +247,10 @@ class BookingFlowData extends Component<
 			pricing,
 			booking,
 			domainConfig,
-			// @ts-expect-error TS(2339): Property 'getInventoryData' does not exist on type... Remove this comment to see the full error message
 			getInventoryData,
 			showHoHoExperimentV2,
-		} = this.props;
+			host,
+		} = this.props as any;
 		const {
 			id,
 			selectedDate: date,
@@ -363,8 +364,7 @@ class BookingFlowData extends Component<
 
 			const isHopOnHopOff =
 				product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-				typeof window !== 'undefined' &&
-				window.location.href.includes('hop-on-hop-off') &&
+				host?.includes('hop-on-hop-off') &&
 				(HOHO_ALLOWED_CITIES.includes(city?.code) ||
 					showHoHoExperimentV2);
 
@@ -426,17 +426,15 @@ class BookingFlowData extends Component<
 			booking,
 			location,
 			showHoHoExperimentV2,
-			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 			host,
-		} = this.props;
+		} = this.props as any;
 		const { city } = product;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 
 		const isHopOnHopOff =
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-			typeof window !== 'undefined' &&
-			window.location.href.includes('hop-on-hop-off') &&
+			host?.includes('hop-on-hop-off') &&
 			(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
 
 		const showDateTime =
@@ -664,7 +662,6 @@ class BookingFlowData extends Component<
 		const { hasDataLoaded } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 
-
 		if (!hasDataLoaded && !(showByHO && !isDesktop)) return <PageLoader />;
 
 		return isDesktop ? (
@@ -698,6 +695,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const domainConfig = getDomainConfig(state);
 	const flowType = getAnalyticsFlowType(product);
 	const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
+	const host = getHost(state);
 
 	let hasCalendarData = false;
 	if (pricing) {
@@ -731,6 +729,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		hsid,
 		getInventoryData,
 		showByHO: !!byHO,
+		host,
 	};
 };
 
