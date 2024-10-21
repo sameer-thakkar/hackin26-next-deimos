@@ -292,7 +292,7 @@ export const TimePaxBottomSheet = ({
 	};
 
 	const trackCartPageExperiment = () => {
-		if (!crossSellEnabled || !addOnEnabled) return;
+		if (!crossSellEnabled && !addOnEnabled) return;
 
 		const experimentName = getCartExperimentName(
 			crossSellEnabled,
