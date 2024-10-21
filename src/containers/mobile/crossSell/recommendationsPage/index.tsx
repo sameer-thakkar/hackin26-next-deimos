@@ -13,6 +13,7 @@ import { useSynchronizedCartFetch } from 'Containers/mobile/crossSell/recommenda
 
 import Conditional from 'Components/common/conditional';
 import { HeroBanner } from 'Components/common/crossSell/heroBanner/HeroBanner';
+import { RecommendationsPageHeader } from 'Components/common/crossSell/pageHeader/CrossSellHeader';
 import { RecommendationsLoader } from 'Components/common/crossSell/PageSkeleton';
 import { RecommendationCardViewTemplate } from 'Components/common/crossSell/recommendationViewTemplate';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
@@ -45,8 +46,11 @@ import { PageWrapper } from './styles';
 const RecommendationsPage = memo(
 	() => {
 		const router = useRouter();
-		const { id: baseTourGroupId, date: baseExperienceFallbackDate } =
-			getQueryObjectFromUrl(router.asPath) as Record<string, string>;
+		const {
+			id: baseTourGroupId,
+			date: baseExperienceFallbackDate,
+			isAddOnFlow,
+		} = getQueryObjectFromUrl(router.asPath) as Record<string, string>;
 
 		const [selectedTourGroupId, setSelectedTourGroupId] = useState<
 			number | null
@@ -133,7 +137,7 @@ const RecommendationsPage = memo(
 			isCartRecommendationsFetching,
 			isCartRecommendationsError,
 			refetchCartRecommendationsData,
-		} = useCartRecommendations(baseTourGroupId);
+		} = useCartRecommendations(baseTourGroupId, Boolean(isAddOnFlow));
 
 		const recommendationsTGIDMap = useMemo(() => {
 			return getTGIDsFromRawRecommendations(
@@ -217,7 +221,7 @@ const RecommendationsPage = memo(
 		}, [baseTourGroupId]);
 
 		if (isOverallLoading || isCartLoading) {
-			return <RecommendationsLoader />;
+			return <RecommendationsLoader isAddOnFlow={Boolean(isAddOnFlow)} />;
 		}
 
 		const hideRecommendationProducts =
@@ -229,47 +233,62 @@ const RecommendationsPage = memo(
 			!baseSelectedExperienceDate;
 
 		return (
-			<PageWrapper>
-				<Conditional if={isHeroBannerVisible}>
-					<HeroBanner
-						cityName={
-							cartRecommendationsData?.cities?.[0]?.displayName ??
-							''
-						}
-					/>
-				</Conditional>
-				<Conditional if={!hideRecommendationProducts}>
-					<RecommendationCardViewTemplate
-						baseTourGroupId={baseTourGroupId}
-						currentCity={
-							cartRecommendationsData?.cities[0]?.displayName ??
-							''
-						}
-						productCardsData={availableCartRecommendationProducts}
-						selectedCardTourGroupId={selectedTourGroupId}
-						toggleHeroBanner={toggleHeroBanner}
-						updateSelectedTourGroupId={updateSelectedTourGroupId}
-					/>
-				</Conditional>
-				<Conditional if={bookingTgidsLength > 0}>
-					<CartOrderDetailsSwipeSheet
-						baseTgid={baseTourGroupId}
-						isOpen={isOrderDetailsSheetOpen}
-						closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
-					/>
-					<BottomBar
-						isSwipeSheetOpen={isOrderDetailsSheetOpen}
-						onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
-						onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
-					/>
-				</Conditional>
-				<Conditional if={isBaseProductUnavailable || isCartNotFound}>
-					<LiveInventoryModal
-						isMobile
-						onClick={onCartNotFoundCTAClicked}
-					/>
-				</Conditional>
-			</PageWrapper>
+			<>
+				<RecommendationsPageHeader
+					showAddOnHeader={Boolean(isAddOnFlow)}
+				/>
+				<PageWrapper>
+					<Conditional if={isHeroBannerVisible || isAddOnFlow}>
+						<HeroBanner
+							showAddOnBanner={Boolean(isAddOnFlow)}
+							cityName={
+								cartRecommendationsData?.cities?.[0]
+									?.displayName ?? ''
+							}
+						/>
+					</Conditional>
+					<Conditional if={!hideRecommendationProducts}>
+						<RecommendationCardViewTemplate
+							isAddOnFlow={Boolean(isAddOnFlow)}
+							baseTourGroupId={baseTourGroupId}
+							currentCity={
+								cartRecommendationsData?.cities[0]
+									?.displayName ?? ''
+							}
+							productCardsData={
+								availableCartRecommendationProducts
+							}
+							selectedCardTourGroupId={selectedTourGroupId}
+							toggleHeroBanner={toggleHeroBanner}
+							updateSelectedTourGroupId={
+								updateSelectedTourGroupId
+							}
+						/>
+					</Conditional>
+					<Conditional if={bookingTgidsLength > 0}>
+						<CartOrderDetailsSwipeSheet
+							isAddOnFlow={Boolean(isAddOnFlow)}
+							baseTgid={baseTourGroupId}
+							isOpen={isOrderDetailsSheetOpen}
+							closeSwipeSheet={onCloseOrderDetailsSwipeSheet}
+						/>
+						<BottomBar
+							isAddOnFlow={Boolean(isAddOnFlow)}
+							isSwipeSheetOpen={isOrderDetailsSheetOpen}
+							onOpenSwipeSheet={onOpenOrderDetailsSwipeSheet}
+							onCloseSwipeSheet={onCloseOrderDetailsSwipeSheet}
+						/>
+					</Conditional>
+					<Conditional
+						if={isBaseProductUnavailable || isCartNotFound}
+					>
+						<LiveInventoryModal
+							isMobile
+							onClick={onCartNotFoundCTAClicked}
+						/>
+					</Conditional>
+				</PageWrapper>
+			</>
 		);
 	},
 	(_prevProps, _nextProps) => true,

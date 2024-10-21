@@ -11,6 +11,7 @@ import {
 } from 'Containers/mobile/crossSell/providers/Analytics';
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 
+import Conditional from 'Components/common/conditional';
 import ItemsSavingsStrip from 'Components/mobile/crossSell/bottomBar/itemsSavingsStrip';
 import {
 	BottomBarWrapper,
@@ -35,6 +36,7 @@ import {
 	getCurrency,
 	getPricePayable,
 } from 'Utils/breakupUtils';
+import { generateCrossSellCheckoutRoute } from 'Utils/crossSell/baseUtils';
 import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
@@ -60,6 +62,7 @@ import { BOOKING_FLOW_STAGE, PROFILE_TYPE } from 'Constants/constants';
 
 type TBottomBarProps = {
 	isSwipeSheetOpen: boolean;
+	isAddOnFlow?: boolean;
 	onOpenSwipeSheet: (position: string) => void;
 	onCloseSwipeSheet: (position: string) => void;
 };
@@ -67,6 +70,7 @@ type TBottomBarProps = {
 const BottomBar = memo(
 	({
 		isSwipeSheetOpen,
+		isAddOnFlow = false,
 		onOpenSwipeSheet,
 		onCloseSwipeSheet,
 	}: TBottomBarProps) => {
@@ -118,6 +122,7 @@ const BottomBar = memo(
 		});
 
 		const {
+			trackAddOnCTAClicked,
 			trackSkipToPaymentClicked,
 			trackNextCTAClicked,
 			trackCheckoutStarted,
@@ -142,48 +147,18 @@ const BottomBar = memo(
 		}
 
 		const onToggleClick = () => {
+			if (isAddOnFlow) {
+				trackAddOnCTAClicked(CROSS_SELL_CTA_TYPES.ORDER_DETAILS);
+			} else {
+				trackCrossSellCTAClicked(CROSS_SELL_CTA_TYPES.ORDER_DETAILS);
+			}
+
 			if (isSwipeSheetOpen) {
 				onCloseSwipeSheet(toggleButtonCTA);
 			} else {
 				onOpenSwipeSheet(toggleButtonCTA);
 			}
-
-			trackCrossSellCTAClicked(CROSS_SELL_CTA_TYPES.ORDER_DETAILS);
 		};
-
-		const handleSkipClick = useCallback(() => {
-			trackSkipToPaymentClicked();
-
-			const {
-				lang,
-				couponCode,
-				id: baseTgid,
-			} = getQueryObjectFromUrl(router.asPath);
-			const commonRouteProps = {
-				id: baseTgid,
-				lang,
-				stage: BOOKING_FLOW_STAGE.CHECKOUT,
-				date: selectedDate,
-				time: selectedTime,
-				tourId: selectedTourId,
-				variantId: selectedVariantId,
-				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
-				couponCode,
-			};
-
-			const nextRoute = getBookingFlowRoute(commonRouteProps);
-			const nextUrl = getBookingFlowUrl(commonRouteProps);
-			router.replace(nextRoute, nextUrl);
-		}, [
-			groupSize,
-			router,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectedVariantId,
-			selectionMap,
-			trackSkipToPaymentClicked,
-		]);
 
 		const analyticsProperties = useMemo(() => {
 			const { id: baseTgid } = getQueryObjectFromUrl(router.asPath);
@@ -222,19 +197,59 @@ const BottomBar = memo(
 			timeZone,
 		]);
 
+		const handleSkipClick = useCallback(() => {
+			trackSkipToPaymentClicked(isAddOnFlow, analyticsProperties);
+
+			const {
+				lang,
+				couponCode,
+				id: baseTgid,
+			} = getQueryObjectFromUrl(router.asPath);
+			const commonRouteProps = {
+				id: baseTgid,
+				lang,
+				stage: BOOKING_FLOW_STAGE.CHECKOUT,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				couponCode,
+			};
+
+			const nextRoute = getBookingFlowRoute(commonRouteProps);
+			const nextUrl = getBookingFlowUrl(commonRouteProps);
+			router.replace(nextRoute, nextUrl);
+		}, [
+			analyticsProperties,
+			groupSize,
+			isAddOnFlow,
+			router,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			selectionMap,
+			trackSkipToPaymentClicked,
+		]);
+
 		const handleNextClick = useCallback(() => {
 			const { id: baseTgid, currencyCode } = getQueryObjectFromUrl(
 				router.asPath,
 			);
 
-			trackNextCTAClicked();
+			trackNextCTAClicked(isAddOnFlow, analyticsProperties);
 			trackCheckoutStarted(analyticsProperties);
 
-			router.push(
-				`/checkout?id=${baseTgid}&currencyCode=${currencyCode}`,
-				`/checkout?id=${baseTgid}&currencyCode=${currencyCode}`,
-			);
+			const checkoutRoute = generateCrossSellCheckoutRoute({
+				tourGroupId: baseTgid as string,
+				currencyCode: currencyCode as string,
+				isAddOnFlow,
+			});
+
+			router.push(checkoutRoute, checkoutRoute);
 		}, [
+			isAddOnFlow,
 			analyticsProperties,
 			router,
 			trackCheckoutStarted,
@@ -245,7 +260,9 @@ const BottomBar = memo(
 
 		return (
 			<>
-				<ItemsSavingsStrip isSwipeSheetOpen={isSwipeSheetOpen} />
+				<Conditional if={!isAddOnFlow}>
+					<ItemsSavingsStrip isSwipeSheetOpen={isSwipeSheetOpen} />
+				</Conditional>
 				<BottomBarWrapper
 					$showSkipCTA={bookingTgids.length === 1}
 					$preventAnimation={

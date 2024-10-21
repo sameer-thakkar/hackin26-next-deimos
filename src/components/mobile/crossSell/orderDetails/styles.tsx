@@ -98,11 +98,12 @@ export const StyledContainer = styled.div<{ $showIndividualBreakup?: boolean }>`
 `;
 
 export const DiscountWrapper = styled.div`
-	${DiscountLayout} {
+	.discount-layout {
 		margin-top: 1rem;
 		background-color: #f2fdebbf;
 		border: 1px solid ${COLORS.BACKGROUND.SOOTHING_GREEN};
 		border-radius: 0.75rem;
+
 		${PaddedDiscountLayout} {
 			padding: 0.75rem;
 		}

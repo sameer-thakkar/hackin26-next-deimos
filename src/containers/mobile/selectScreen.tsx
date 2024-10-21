@@ -41,8 +41,8 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getCartExperimentVariant } from 'Utils/crossSell/baseUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
@@ -59,6 +59,7 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getProductFeatureFlags,
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
@@ -179,33 +180,38 @@ const DateChangeBanner = styled.div<{ addMargin?: boolean }>`
 `;
 
 type SelectScreenProps = {
-	id?: string;
-	params?: any;
-	location?: any;
-	product?: any;
-	pricing?: any;
 	booking?: any;
+	children: React.ReactNode;
+	clearBookingTime: (...args: any[]) => any;
+	currenciesMap: ICurrency[];
+	hsid?: string;
+	id?: string;
+	inventoryData?: any;
+	isOpenDated?: boolean;
+	isPriceFetchInProgress?: boolean;
+	location?: any;
+	onDeleteCart: (baseTgid: string) => void;
+	onFetchCheckoutMetadata: (...args: any[]) => void;
 	onMountDispatch?: (...args: any[]) => any;
+	onTimeListClose: (...args: any[]) => any;
+	params?: any;
+	pricing?: any;
+	product?: any;
+	reviews?: any;
+	router: any;
 	selectedDate?: string;
+	selectedTime?: string;
 	selectedTourId?: number;
 	selectedVariantId?: number;
-	selectedTime?: string;
-	setBookingVariant: (...args: any[]) => any;
-	onTimeListClose: (...args: any[]) => any;
-	setBookingTour: (...args: any[]) => any;
 	setBookingDate: (...args: any[]) => any;
-	setBookingTime: (...args: any[]) => any;
 	setBookingSlot: (...args: any[]) => any;
-	onDeleteCart: (baseTgid: string) => void;
-	reviews?: any;
-	showRevampExperiment?: boolean;
-	currenciesMap: ICurrency[];
-	router: any;
-	hsid?: string;
-	subStage: string;
-	isPriceFetchInProgress?: boolean;
+	setBookingTime: (...args: any[]) => any;
+	setBookingTour: (...args: any[]) => any;
+	setBookingVariant: (...args: any[]) => any;
 	showLangFiltersExperiment?: boolean | null;
-	children: React.ReactNode;
+	showRevampExperiment?: boolean;
+	subStage: string;
+	productFeatureFlags?: Record<string, boolean>;
 };
 
 type SelectScreenState = any;
@@ -262,47 +268,54 @@ class SelectScreen extends React.Component<
 
 	componentDidUpdate(prevProps: SelectScreenProps) {
 		const {
-			id,
-			selectedTourId,
-			selectedDate,
-			pricing,
-			isPriceFetchInProgress,
-			// @ts-expect-error TS(2339): Property 'clearBookingTime' does not exist on type... Remove this comment to see the full error message
-			clearBookingTime,
-			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
-			isOpenDated,
 			booking,
-			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
-			onFetchCheckoutMetadata,
-			product,
+			clearBookingTime,
 			hsid,
+			id,
+			isOpenDated,
+			isPriceFetchInProgress,
 			onDeleteCart,
+			onFetchCheckoutMetadata,
+			pricing,
+			product,
+			productFeatureFlags,
+			selectedDate,
+			selectedTourId,
 		} = this.props;
+
 		const {
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
 		} = prevProps;
+
+		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
+
 		if (!pricing || isPriceFetchInProgress) return;
+
 		if (!selectedTourId && !hasMultipleAvailableVariants(product)) {
 			this.setDefaultTour();
 		}
+
 		if (prevSelectedDate !== selectedDate) {
 			clearBookingTime(id);
-			if (
+
+			const isHsidValid = hsid && hsid !== HSID_DEFAULT_VALUE;
+			const shouldDeleteUserCart =
 				id &&
 				prevSelectedDate &&
-				hsid &&
-				hsid !== HSID_DEFAULT_VALUE &&
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+				isHsidValid &&
+				getCartExperimentVariant(
 					hsid,
-					true,
-				) === VARIANTS.TREATMENT
-			) {
+					crossSellEnabled,
+					addOnEnabled,
+				) === VARIANTS.TREATMENT;
+
+			if (shouldDeleteUserCart) {
 				deleteCart(id, hsid);
 				onDeleteCart(id);
 			}
 		}
+
 		if (isOpenDated && prevSelectedTourId !== selectedTourId) {
 			const checkoutMetadataRequestObject =
 				getCheckoutMetadataRequestObject({
@@ -434,7 +447,6 @@ class SelectScreen extends React.Component<
 	getVariantTimeSectionTitle = () => {
 		const {
 			product,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData: { inventoryMap },
 		} = this.props;
 
@@ -462,7 +474,6 @@ class SelectScreen extends React.Component<
 			selectedVariantId,
 			subStage,
 			params: { lang, couponCode },
-			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
 			router,
 			pricing,
@@ -710,7 +721,6 @@ class SelectScreen extends React.Component<
 
 	isDateAvailable = (date: string) => {
 		const {
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData: { inventoryMap },
 		} = this.props;
 
@@ -735,14 +745,9 @@ class SelectScreen extends React.Component<
 			pricing,
 			product,
 			isPriceFetchInProgress,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData,
 			subStage,
-			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
-			reviews,
-			showRevampExperiment,
-			location,
 			currenciesMap,
 			params,
 			setBookingVariant,
@@ -983,28 +988,30 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const inventoryData = getCalendarInventories(state, id);
 	const reviews = getReviewsFromStore(state?.reviewStore, id);
 	const currenciesMap = getCurrenciesMap(state);
+	const productFeatureFlags = getProductFeatureFlags(state, String(id));
 
 	return {
+		booking,
+		currenciesMap,
+		domainConfig: getDomainConfig(state),
+		hsid,
 		id,
-		params: ownProps.router.query,
+		inventoryData,
+		isPriceFetchInProgress,
 		location: getLocationObjectFromRouter(
 			ownProps.router.query,
 			ownProps.router.pathname,
 			ownProps.router.asPath,
 		),
-		product,
+		params: ownProps.router.query,
 		pricing,
-		booking,
+		product,
+		productFeatureFlags,
+		reviews,
 		selectedDate,
+		selectedTime,
 		selectedTourId,
 		selectedVariantId,
-		selectedTime,
-		isPriceFetchInProgress,
-		domainConfig: getDomainConfig(state),
-		inventoryData,
-		reviews,
-		currenciesMap,
-		hsid,
 	};
 };
 

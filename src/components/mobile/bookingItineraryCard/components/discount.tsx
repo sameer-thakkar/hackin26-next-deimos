@@ -13,17 +13,22 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-export const DiscountLayout = styled.div`
+export const DiscountLayout = styled.div<{ $hideBorder?: boolean }>`
 	background: linear-gradient(90deg, #f2fdeb 0%, rgba(242, 253, 235, 0) 100%);
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
+
+	${props => props.$hideBorder && `border: 0`};
 `;
 
-export const PaddedDiscountLayout = styled.div`
+export const PaddedDiscountLayout = styled.div<{ $hidePadding?: boolean }>`
 	${getRemValuesForStyling({ padding: 12 })}
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
+
+	${({ $hidePadding }) =>
+		$hidePadding && `${getRemValuesForStyling({ padding: 0 })}`};
 `;
 
 export const Discount = ({
@@ -33,6 +38,7 @@ export const Discount = ({
 	showCartDiscount = false,
 	showInventoryDiscount = true,
 	showTourIdBasedBreakup = false,
+	discountAvailableClassName = '',
 }: {
 	isMobile: boolean;
 	hasDefaultHeight?: boolean;
@@ -40,6 +46,7 @@ export const Discount = ({
 	showInventoryDiscount?: boolean;
 	showTourIdBasedBreakup?: boolean;
 	id: string;
+	discountAvailableClassName?: string;
 }) => {
 	const {
 		inventoryDiscount,
@@ -55,15 +62,23 @@ export const Discount = ({
 	} = useDiscountContext({ id, showTourIdBasedBreakup });
 
 	const animate = useDelay(50);
+	const isDiscountAvailable =
+		(showInventoryDiscount && inventoryDiscount > 0) ||
+		(showCartDiscount && cartDiscount > 0) ||
+		Boolean(walletCreditsUsed > 0) ||
+		Boolean(promoCodeDiscount);
 
 	return (
-		<DiscountLayout>
+		<DiscountLayout
+			$hideBorder={!isDiscountAvailable}
+			className={isDiscountAvailable ? discountAvailableClassName : ''}
+		>
 			<AnimateHeight
 				height={hasDefaultHeight || animate ? 'auto' : 0}
 				duration={300}
 				easing='cubic-bezier(0, 0, 0.3, 1)'
 			>
-				<PaddedDiscountLayout>
+				<PaddedDiscountLayout $hidePadding={!isDiscountAvailable}>
 					<Conditional
 						if={showInventoryDiscount && inventoryDiscount > 0}
 					>

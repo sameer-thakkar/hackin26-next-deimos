@@ -96,20 +96,24 @@ const CardWrapper = styled.div<{
 `;
 
 export const BookingItineraryCard = ({
-	onClick,
-	showDeleteIcon,
 	idx,
-	showDiscountRemovalWarning,
-	onCloseSwipeSheet,
-	tgid,
+	isAddOnProduct,
 	isSwipeSheetOpen,
+	onClick,
+	onCloseSwipeSheet,
+	showDeleteIcon,
+	showDiscountRemovalWarning,
+	showTimeSection,
+	tgid,
 }: {
-	onClick: () => void;
-	showDiscountRemovalWarning: boolean;
-	isSwipeSheetOpen: boolean;
-	showDeleteIcon: boolean;
 	idx: number;
+	isAddOnProduct?: boolean;
+	isSwipeSheetOpen: boolean;
+	onClick: () => void;
 	onCloseSwipeSheet: (position: string) => void;
+	showDeleteIcon: boolean;
+	showDiscountRemovalWarning: boolean;
+	showTimeSection: boolean;
 	tgid: string;
 }) => {
 	const { updateCartItems } = useUpsertCart();
@@ -162,8 +166,12 @@ export const BookingItineraryCard = ({
 	};
 
 	const removeProduct = () => {
+		const notificationMessage = isAddOnProduct
+			? strings.RECOMMENDATIONS_PAGE.ADD_ON_PRODUCT_REMOVED
+			: strings.RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED;
+
 		notify.show(
-			strings.RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED,
+			notificationMessage,
 			'warning',
 			5000,
 			{},
@@ -193,13 +201,26 @@ export const BookingItineraryCard = ({
 		}
 	};
 
-	const cartDiscount = 10;
-	const removeSubContent = showDiscountRemovalWarning
-		? strings.formatString(
+	const getRemoveSubContent = () => {
+		if (isAddOnProduct) {
+			return strings.RECOMMENDATIONS_PAGE.NO_LONGER_A_PART;
+		}
+
+		if (showDiscountRemovalWarning) {
+			return strings.formatString(
 				strings.RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING,
 				cartDiscount,
-		  )
-		: strings.RECOMMENDATIONS_PAGE.MISS_OUT_WARNING;
+			);
+		}
+
+		return strings.RECOMMENDATIONS_PAGE.MISS_OUT_WARNING;
+	};
+
+	const cartDiscount = 10;
+	const removeTitle = isAddOnProduct
+		? strings.RECOMMENDATIONS_PAGE.REMOVE_ADD_ON
+		: strings.RECOMMENDATIONS_PAGE.REMOVE_EXPERIENCE;
+	const removeSubContent = getRemoveSubContent();
 
 	useEffect(() => {
 		if (isSwipeSheetOpen || !toggleDeleteState) return;
@@ -215,24 +236,26 @@ export const BookingItineraryCard = ({
 		>
 			<div className='sliding-div'>
 				<ItineraryDetails
-					id={tgid}
-					showDeleteIcon={showDeleteIcon}
-					imageUrl={imageUrl}
-					tourName={name}
-					isCombo={false}
-					priceAsString={priceAsString}
-					isSwipeSheetOpen={false}
-					openDetailsSwipeSheet={onClick}
-					onDeleteClick={onDeleteButtonClick}
 					allowTitleOverflowTillLine={2}
+					id={tgid}
+					imageUrl={imageUrl}
+					isCombo={false}
+					isSwipeSheetOpen={false}
+					onDeleteClick={onDeleteButtonClick}
+					openDetailsSwipeSheet={onClick}
+					priceAsString={priceAsString}
+					showDeleteIcon={showDeleteIcon}
 					showDiscountStrip={false}
 					showPriceLabel
+					showTimeSection={showTimeSection}
+					tourName={name}
 				/>
 				<Conditional if={showDeleteIcon}>
 					<DeleteConfirmationState
 						imgUrl={imageUrl}
 						onKeepClick={onKeepClick}
 						onRemoveClick={onRemoveClick}
+						removeTitle={removeTitle}
 						removeSubContent={removeSubContent}
 					/>
 				</Conditional>

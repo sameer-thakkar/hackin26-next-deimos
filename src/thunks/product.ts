@@ -1,5 +1,8 @@
+import { Dispatch } from 'redux';
+
 import { notify } from 'Components/common/notify';
 
+import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	getApiCurrencyParameter,
@@ -9,11 +12,16 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
+} from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveProduct,
+	receiveProductFeatureFlags,
 	receiveProducts,
 	receiveTranslatedProductContent,
 	requestProduct,
@@ -128,5 +136,29 @@ export const fetchProduct =
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
+			});
+	};
+
+export const fetchProductFeatureFlags =
+	({ id }: { id: string | number }) =>
+	(dispatch: Dispatch, getState: any) => {
+		const hostName = getApiCDNBaseUrl({ state: getState() });
+		const featureFlagsAPIEndpoint = `${hostName}${ENDPOINTS.FEATURE_FLAGS}${id}`;
+
+		return fetch(featureFlagsAPIEndpoint)
+			.then(response => response.json())
+			.then(featureFlags => {
+				dispatch(receiveProductFeatureFlags({ id, featureFlags }));
+			})
+			.catch(err => {
+				//no-op
+				sendCoralogixLog({
+					title: 'failed to fetch product feature flags',
+					severity: LOG_LEVELS.ERROR as any,
+					metaData: err,
+					methodName: 'fetchProductFeatureFlags',
+					category: LOG_CATEGORIES.API_ERROR,
+				});
+				return Promise.resolve();
 			});
 	};

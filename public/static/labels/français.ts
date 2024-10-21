@@ -2384,6 +2384,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		HIDE_DETAILS: 'Masquer les détails',
 		SELECT: 'Sélectionner',
 		ORDER_DETAILS: 'Aperçu',
+		REMOVE_ADD_ON: 'Supprimer le complément ?',
+		NO_LONGER_A_PART:
+			'Le complément ne fera plus partie de votre commande.',
+		ELEVATE_YOUR_EXP_WITH: 'Améliorez votre expérience avec',
+		ADD_ONS: 'des compléments',
+		ADD_ONS_HEADING: 'Des compléments',
+		ORDER_SUMMARY: 'RÉCAPITULATIF',
 		ADD_NOW_SAVE_BIG:
 			'Vous verrez et vivrez plus de choses à {0}. Réservez et économisez.',
 		LIMITED_OFFER: "Offre limitée valable aujourd'hui",

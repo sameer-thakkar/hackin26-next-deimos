@@ -148,9 +148,6 @@ const BottomBarElements = ({
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
-		if (isPaxStage && onTrackNextClicked) {
-			onTrackNextClicked();
-		}
 
 		if (isPaxStage && liveInventoryCheck) {
 			const inventoryLocalTime = getValidatedTourTime({
@@ -250,6 +247,10 @@ const BottomBarElements = ({
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 					drawerType,
 			  });
+
+		if (isPaxStage && onTrackNextClicked) {
+			onTrackNextClicked();
+		}
 
 		if (error) {
 			notify.show(error, 'error', 3000);

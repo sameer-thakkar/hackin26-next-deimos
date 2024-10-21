@@ -48,7 +48,7 @@ const TourPeopleSection = ({
 	// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'String... Remove this comment to see the full error message
 	const { currency } = product;
 	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
-	let inventory;
+	let inventory: any;
 	if (selectedTourTime === FLEXIBLE_START_TIME) {
 		inventory = inventorySlots?.[0];
 	} else {

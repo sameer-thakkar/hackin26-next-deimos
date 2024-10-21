@@ -1,5 +1,6 @@
 import { MouseEventHandler } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -17,6 +18,7 @@ import { Chevron } from 'Assets/svg/checkout/chevron';
 
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getBookingTgids, getProduct } from 'Utils/stateUtils';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -149,26 +151,28 @@ const PayableAs = styled.div`
 `;
 
 interface IItinerary {
-	id: string;
-	tourName: string;
-	seatNumbers?: string[];
-	product: any;
-	imageUrl?: string;
-	showDeleteIcon?: boolean;
 	allowTitleOverflowTillLine?: number;
+	id: string;
+	imageUrl?: string;
 	onDeleteClick?: () => void;
+	product: any;
+	seatNumbers?: string[];
+	showDeleteIcon?: boolean;
+	showTimeSection: boolean;
+	tourName: string;
 }
 
 const Itinerary = (props: IItinerary) => {
 	const {
-		tourName,
-		seatNumbers,
-		product,
-		imageUrl,
-		showDeleteIcon,
-		onDeleteClick,
 		allowTitleOverflowTillLine,
 		id,
+		imageUrl,
+		onDeleteClick,
+		product,
+		seatNumbers,
+		showDeleteIcon,
+		showTimeSection,
+		tourName,
 	} = props;
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
@@ -202,7 +206,11 @@ const Itinerary = (props: IItinerary) => {
 			</HeadingContainer>
 			<RenderOneOf positionalConditions={[isAirportTransfersFlow, true]}>
 				<AirportTransferItinerary />
-				<ItinerarySelectionDetails seatNumbers={seatNumbers} id={id} />
+				<ItinerarySelectionDetails
+					seatNumbers={seatNumbers}
+					id={id}
+					showTimeSection={showTimeSection}
+				/>
 			</RenderOneOf>
 		</Section>
 	);
@@ -224,14 +232,22 @@ const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
 		};
 	});
 
+	const router = useRouter();
+	const { isAddOnFlow } = getQueryObjectFromUrl(router.asPath) as Record<
+		string,
+		string
+	>;
+
+	const titleString = isAddOnFlow
+		? strings.RECOMMENDATIONS_PAGE.ORDER_SUMMARY
+		: strings.formatString(
+				strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
+				bookingTgids.length,
+		  );
+
 	return (
 		<MultipleTGIDItinerarySection>
-			<div className='experience-count'>
-				{strings.formatString(
-					strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
-					bookingTgids.length,
-				)}
-			</div>
+			<div className='experience-count'>{titleString}</div>
 			<div className='product-list'>
 				{products?.slice(0, 3)?.map((product, idx) => {
 					const imageUrl =
@@ -286,6 +302,7 @@ interface IItineraryDetails {
 	onDeleteClick?: () => void;
 	showDiscountStrip?: boolean;
 	showPriceLabel?: boolean;
+	showTimeSection?: boolean;
 }
 
 export const ItineraryDetails = (props: IItineraryDetails) => {
@@ -304,12 +321,14 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		showClubbedItinerary,
 		showDiscountStrip = true,
 		showPriceLabel = false,
+		showTimeSection = true,
 	} = props;
 
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
 		seatNumbers,
 		id,
 	});
+
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
@@ -331,14 +350,15 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 					<ComboItinerary tourName={tourName} id={id} />
 					<MultipleTGIDItinerary baseTgid={id} />
 					<Itinerary
-						id={id}
-						showDeleteIcon={showDeleteIcon}
 						allowTitleOverflowTillLine={allowTitleOverflowTillLine}
-						tourName={tourName}
-						seatNumbers={seatNumbers}
-						product={product}
+						id={id}
 						imageUrl={imageUrl}
 						onDeleteClick={onDeleteClick}
+						product={product}
+						seatNumbers={seatNumbers}
+						showDeleteIcon={showDeleteIcon}
+						showTimeSection={showTimeSection}
+						tourName={tourName}
 					/>
 				</RenderOneOf>
 				<PricePayable>

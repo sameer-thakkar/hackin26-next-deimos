@@ -19,7 +19,9 @@ import { getPaxValidation, getPriceProfile } from 'Utils/bookingUtils';
 import {
 	calculateClosestAvailableDate,
 	checkIsEmptyObject,
+	getCumulativeNumberOfGuests,
 	getCurrentCurrencyCode,
+	getFirstAvailablePaxType,
 } from 'Utils/crossSell/baseUtils';
 import { IPriceProfile, TPaxValidation } from 'Utils/crossSell/types';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
@@ -46,13 +48,18 @@ import {
 	setCartSelectionItemVariantId,
 } from 'Actions/cart';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 interface IUseCartSelectionHandlers {
+	analyticsProps: Record<string, number | string>;
+	baseExperiencePriceProfile: IPriceProfile | null;
 	baseExperienceSelectedDate: string;
+	baseExperienceBooking: any;
 	checkoutMetadata: any;
-	isCardExpanded: boolean;
+	closeTimeSelectionDrawer?: () => void;
+	closeVariantSelectionDrawer?: () => void;
+	isAddOnProduct?: boolean;
+	isCardSelected: boolean;
 	language: string;
 	pricingDetails: any;
 	productCalendarInventoryData: any;
@@ -62,15 +69,22 @@ interface IUseCartSelectionHandlers {
 	selectedTourId: number;
 	selectedVariantId: number;
 	tourGroupId: number;
-	analyticsProps: Record<string, number | string>;
-	closeVariantSelectionDrawer: () => void;
-	closeTimeSelectionDrawer: () => void;
+	bookingSelectionMap?: any;
 }
 
+const DEBOUNCE_DURATION = 250;
+const DRAWER_CLOSE_TIMEOUT_DURATION = 150;
+
 export const useProductSelectionManager = ({
+	analyticsProps,
+	baseExperiencePriceProfile,
+	baseExperienceBooking,
 	baseExperienceSelectedDate,
 	checkoutMetadata,
-	isCardExpanded,
+	closeTimeSelectionDrawer,
+	closeVariantSelectionDrawer,
+	isAddOnProduct = false,
+	isCardSelected,
 	language,
 	pricingDetails,
 	productCalendarInventoryData,
@@ -80,9 +94,7 @@ export const useProductSelectionManager = ({
 	selectedTourId,
 	selectedVariantId,
 	tourGroupId,
-	analyticsProps,
-	closeTimeSelectionDrawer,
-	closeVariantSelectionDrawer,
+	bookingSelectionMap,
 }: IUseCartSelectionHandlers) => {
 	const [priceProfile, setPriceProfile] = useState<IPriceProfile | null>(
 		null,
@@ -165,7 +177,7 @@ export const useProductSelectionManager = ({
 		const calendarInventoryMap = productCalendarInventoryData?.inventoryMap;
 
 		if (
-			isCardExpanded &&
+			isCardSelected &&
 			sortedCalendarInventoryDates &&
 			sortedCalendarInventoryDates?.length > 0 &&
 			calendarInventoryMap
@@ -210,7 +222,7 @@ export const useProductSelectionManager = ({
 	}, [
 		baseExperienceSelectedDate,
 		dispatch,
-		isCardExpanded,
+		isCardSelected,
 		productCalendarInventoryData?.inventoryMap,
 		productCalendarInventoryData?.sortedInventoryDates,
 		selectedDate,
@@ -219,7 +231,7 @@ export const useProductSelectionManager = ({
 
 	useEffect(() => {
 		if (
-			isCardExpanded &&
+			isCardSelected &&
 			(!productDetails || checkIsEmptyObject(productDetails))
 		) {
 			dispatch(
@@ -232,11 +244,11 @@ export const useProductSelectionManager = ({
 				}),
 			);
 		}
-	}, [dispatch, isCardExpanded, language, productDetails, tourGroupId]);
+	}, [dispatch, isCardSelected, language, productDetails, tourGroupId]);
 
 	useEffect(() => {
 		if (
-			isCardExpanded &&
+			isCardSelected &&
 			selectedDate &&
 			productDetails &&
 			!checkIsEmptyObject(productDetails)
@@ -264,7 +276,7 @@ export const useProductSelectionManager = ({
 		}
 	}, [
 		dispatch,
-		isCardExpanded,
+		isCardSelected,
 		language,
 		pricingDetails,
 		productDetails,
@@ -273,7 +285,7 @@ export const useProductSelectionManager = ({
 	]);
 
 	useEffect(() => {
-		if (isCardExpanded && sortedTours?.length > 0) {
+		if (isCardSelected && sortedTours?.length > 0) {
 			const firstAvailableTour = sortedTours[0];
 			const firstAvailableVariantId = firstAvailableTour?.variantId;
 
@@ -285,10 +297,10 @@ export const useProductSelectionManager = ({
 				}),
 			);
 		}
-	}, [dispatch, isCardExpanded, sortedTours, tourGroupId]);
+	}, [dispatch, isCardSelected, sortedTours, tourGroupId]);
 
 	useEffect(() => {
-		if (isCardExpanded && selectedVariantId) {
+		if (isCardSelected && selectedVariantId) {
 			const tourId = sortedTours?.find?.(
 				({ variantId }: any) => variantId === selectedVariantId,
 			)?.tourId;
@@ -302,10 +314,10 @@ export const useProductSelectionManager = ({
 				);
 			}
 		}
-	}, [dispatch, isCardExpanded, selectedVariantId]);
+	}, [dispatch, isCardSelected, selectedVariantId]);
 
 	useEffect(() => {
-		if (isCardExpanded && sortedTimeSlots?.length > 0) {
+		if (isCardSelected && sortedTimeSlots?.length > 0) {
 			const firstAvailableTimeSlot =
 				sortedTimeSlots[0]?.inventory?.startTime;
 
@@ -319,50 +331,56 @@ export const useProductSelectionManager = ({
 				);
 			}
 		}
-	}, [dispatch, isCardExpanded, sortedTimeSlots]);
+	}, [dispatch, isCardSelected, sortedTimeSlots]);
 
 	useEffect(() => {
-		if (isCardExpanded && selectedTourId && pricingDetails) {
-			const inventories = getInventoriesForTuple(
-				{
-					date: selectedDate,
-					time: selectedTime,
-					tourId: Number(selectedTourId),
-				},
+		if (
+			!isCardSelected ||
+			!selectedTourId ||
+			!pricingDetails ||
+			isAddOnProduct
+		)
+			return;
+
+		const inventories = getInventoriesForTuple(
+			{
+				date: selectedDate,
+				time: selectedTime,
+				tourId: Number(selectedTourId),
+			},
+			pricingDetails,
+		);
+
+		if (inventories) {
+			const { selectionMap, groupSize } = getPeopleSelectionsFromProduct(
+				inventories?.[0],
 				pricingDetails,
 			);
 
-			if (inventories) {
-				const { selectionMap, groupSize } =
-					getPeopleSelectionsFromProduct(
-						inventories?.[0],
-						pricingDetails,
-					);
-
-				if (!checkIsEmptyObject(selectionMap) || groupSize > 0) {
-					dispatch(
-						setCartSelectionItemPax({
-							selectionMap,
-							groupSize,
-							id: String(tourGroupId),
-							pricing: pricingDetails,
-						}),
-					);
-				}
+			if (!checkIsEmptyObject(selectionMap) || groupSize > 0) {
+				dispatch(
+					setCartSelectionItemPax({
+						selectionMap,
+						groupSize,
+						id: String(tourGroupId),
+						pricing: pricingDetails,
+					}),
+				);
 			}
 		}
 	}, [
 		dispatch,
-		isCardExpanded,
+		isCardSelected,
 		pricingDetails,
 		selectedDate,
 		selectedTime,
 		selectedTourId,
+		isAddOnProduct,
 	]);
 
 	useEffect(() => {
 		if (
-			isCardExpanded &&
+			isCardSelected &&
 			selectedDate &&
 			selectedTime &&
 			selectedTourId &&
@@ -389,13 +407,64 @@ export const useProductSelectionManager = ({
 			}
 		}
 	}, [
-		isCardExpanded,
+		isCardSelected,
 		paxValidation,
 		priceProfile,
 		pricingDetails,
 		selectedDate,
 		selectedTime,
 		selectedTourId,
+	]);
+
+	useEffect(() => {
+		if (
+			!(
+				isAddOnProduct &&
+				isCardSelected &&
+				selectedTourId &&
+				pricingDetails &&
+				baseExperienceBooking &&
+				baseExperiencePriceProfile &&
+				priceProfile
+			)
+		)
+			return;
+
+		/* pax selection for the add-ons only */
+		/* logic is that we fill in the first-available pax type by default */
+		const cumulativeNumberOfGuests = getCumulativeNumberOfGuests({
+			groupSize: baseExperienceBooking?.groupSize,
+			selectionMap: baseExperienceBooking?.selectionMap,
+			priceProfile: baseExperiencePriceProfile,
+		});
+
+		const firstAvailablePriceProfileType =
+			getFirstAvailablePaxType(priceProfile);
+		const selectionMap = {
+			[firstAvailablePriceProfileType]: cumulativeNumberOfGuests,
+		};
+
+		if (
+			!checkIsEmptyObject(selectionMap) &&
+			(!bookingSelectionMap || checkIsEmptyObject(bookingSelectionMap))
+		) {
+			dispatch(
+				setCartSelectionItemPax({
+					selectionMap,
+					groupSize: 0,
+					id: String(tourGroupId),
+					pricing: pricingDetails,
+				}),
+			);
+		}
+	}, [
+		isAddOnProduct,
+		isCardSelected,
+		selectedTourId,
+		pricingDetails,
+		baseExperienceBooking,
+		baseExperiencePriceProfile,
+		priceProfile,
 	]);
 
 	useEffect(() => {
@@ -410,7 +479,7 @@ export const useProductSelectionManager = ({
 
 	useEffect(() => {
 		if (
-			isCardExpanded &&
+			isCardSelected &&
 			pricingDetails &&
 			selectedVariantId &&
 			selectedTourId &&
@@ -434,14 +503,15 @@ export const useProductSelectionManager = ({
 				dispatch(
 					fetchCheckoutMetadata({ ...checkoutMetadataRequestObject }),
 				);
-			}, 200);
+			}, DEBOUNCE_DURATION);
+
 			debouncedDispatch();
 
 			return () => {
 				debouncedDispatch.cancel();
 			};
 		}
-	}, [checkoutMetadata, isCardExpanded, pricingDetails, selectedTime]);
+	}, [checkoutMetadata, isCardSelected, pricingDetails, selectedTime]);
 
 	const onTimeChange = useCallback(
 		(time: string) => {
@@ -452,7 +522,7 @@ export const useProductSelectionManager = ({
 				}),
 			);
 
-			closeTimeSelectionDrawer();
+			closeTimeSelectionDrawer?.();
 		},
 		[dispatch, tourGroupId],
 	);
@@ -497,8 +567,8 @@ export const useProductSelectionManager = ({
 			}
 
 			timeout = setTimeout(() => {
-				closeVariantSelectionDrawer();
-			}, 150);
+				closeVariantSelectionDrawer?.();
+			}, DRAWER_CLOSE_TIMEOUT_DURATION);
 
 			trackExperienceVariantSelected(analyticsProps);
 		},

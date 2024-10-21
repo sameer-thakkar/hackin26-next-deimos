@@ -3,21 +3,26 @@ import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const BannerContainer = styled.div<{ $marginBottom?: string }>`
-	background: linear-gradient(
-		180deg,
-		rgba(217, 255, 217, 0.7) 3.5%,
-		#ffffff 72.66%
-	);
+export const BannerContainer = styled.div<{
+	$marginBottom?: string;
+	$paddingTop?: string;
+	$useWhiteBackground?: boolean;
+}>`
+	background: ${props =>
+		props.$useWhiteBackground
+			? COLORS.BRAND_COLORS.WHITE
+			: 'linear-gradient(180deg,rgba(217, 255, 217, 0.7) 3.5%, #ffffff 72.66%)'};
+
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	position: relative;
-	padding-top: 36px;
 	margin-bottom: ${props => props.$marginBottom ?? '20px'};
+	padding-top: ${props => props.$paddingTop ?? '36px'};
 `;
 
 export const PoweredByHeadout = styled.div`
@@ -82,3 +87,23 @@ export const Shimmer = styled.div`
 	bottom: 0;
 	transform-origin: bottom left;
 `;
+
+export const elevateExperience = css({
+	marginTop: 'space.40',
+	marginLeft: 'space.16',
+	marginRight: 'space.16',
+
+	'& > .elevate-text': {
+		'& > .regular-text': {
+			display: 'inline',
+			textStyle: 'Semantics/Display/XS',
+			color: 'semantic.text.black.translucent',
+		},
+
+		'& > .pink-text': {
+			display: 'inline',
+			textStyle: 'Semantics/Display/XS',
+			color: 'semantic.text.candy',
+		},
+	},
+});

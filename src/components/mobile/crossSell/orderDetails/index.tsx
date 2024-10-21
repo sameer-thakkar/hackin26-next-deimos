@@ -79,6 +79,7 @@ type TSwipeSheetProps = {
 	isBillableCurrencyBannerVisible?: boolean;
 	closeSwipeSheet: (position: string) => void;
 	baseTgid: string;
+	isAddOnFlow?: boolean;
 };
 
 const CartOrderDetailsSwipeSheet = memo(
@@ -89,6 +90,7 @@ const CartOrderDetailsSwipeSheet = memo(
 		isBillableCurrencyBannerVisible,
 		baseTgid,
 		isTotalPayableSticky = false,
+		isAddOnFlow = false,
 	}: TSwipeSheetProps) => {
 		const { bookingTgids } = useSelector(state => ({
 			bookingTgids: [
@@ -202,7 +204,11 @@ const CartOrderDetailsSwipeSheet = memo(
 										isSwipeSheetOpen={isOpen}
 										tgid={tgid}
 										idx={idx}
+										isAddOnProduct={isAddOnFlow}
 										key={`${tgid}-booking-itinerary-card`}
+										showTimeSection={
+											!isAddOnFlow || idx === 0
+										}
 										showDeleteIcon={
 											!disableDelete && idx !== 0
 										}
@@ -228,8 +234,9 @@ const CartOrderDetailsSwipeSheet = memo(
 									<Discount
 										isMobile
 										id={bookingTgids[0]}
-										showCartDiscount
+										showCartDiscount={!isAddOnFlow}
 										showInventoryDiscount={false}
+										discountAvailableClassName='discount-layout'
 									/>
 								</DiscountWrapper>
 								<Conditional
@@ -263,6 +270,11 @@ const CartOrderDetailsSwipeSheet = memo(
 									elRef={elRef}
 									tooltipRef={tooltipRef}
 									isOverflowing={isOverflowing}
+									showTimeSection={
+										!isAddOnFlow ||
+										String(bookingTgids?.[0]) ===
+											String(selectedTgid)
+									}
 								/>
 							)}
 						</div>

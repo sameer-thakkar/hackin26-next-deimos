@@ -47,6 +47,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
@@ -60,6 +61,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getProductFeatureFlags,
 	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
@@ -231,6 +233,7 @@ type selectPaxScreenProps = {
 	selectedDate?: string;
 	selectedTourId?: number;
 	selectedVariantId?: number;
+	mbName?: any;
 	selectedTime?: string;
 	selectionMap?: any;
 	groupSize?: number;
@@ -244,7 +247,10 @@ type selectPaxScreenProps = {
 	sandboxId: string;
 	selectedSharedAirportTransferTier: string;
 	currencyCode?: string;
+	isOpenDated?: boolean;
+	checkoutMetadata?: any;
 	shouldShowRemainingAvailabilityText?: boolean;
+	productFeatureFlags?: Record<string, boolean>;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
@@ -304,9 +310,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			selectedDate,
 			booking: { instantCheckout },
 			product,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
-			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
 		} = this.props;
 		if (instantCheckout) {
@@ -384,11 +388,9 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			booking,
 			host,
 			breakup,
-			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			location,
 			isCombo,
-			sandboxId,
 			shouldShowRemainingAvailabilityText = true,
 		} = this.props;
 
@@ -532,16 +534,16 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			selectionMap,
 			groupSize,
 			booking,
-			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
-			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
 			disableBottomBar,
 			product,
 			isRouteToRecommendationsPage,
 			currencyCode,
+			productFeatureFlags,
 		} = this.props;
 		const { instantCheckout } = booking;
+		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
 
 		const getNextRoute = (nextStage: string) =>
 			getBookingFlowRoute({
@@ -554,6 +556,9 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
 				...(isRouteToRecommendationsPage ? { id, currencyCode } : {}),
+				...(isRouteToRecommendationsPage && addOnEnabled
+					? { isAddOnFlow: true }
+					: {}),
 			});
 
 		const getNextUrl = (nextStage: string) =>
@@ -568,6 +573,9 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode,
 				currencyCode,
+				...(isRouteToRecommendationsPage && addOnEnabled
+					? { isAddOnFlow: true }
+					: {}),
 			});
 
 		const nextRoute = getNextRoute(
@@ -598,12 +606,17 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const isSharedAirportTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
-		const trackCrossSellExperiment = () => {
-			if (!product.crossSellEnabled) return;
+		const trackCartPageExperiment = () => {
+			if (!crossSellEnabled || !addOnEnabled) return;
+
+			const experimentName = getCartExperimentName(
+				crossSellEnabled,
+				addOnEnabled,
+			);
+
 			trackEvent({
 				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]: experimentName,
 				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
 					isRouteToRecommendationsPage
 						? VARIANTS.TREATMENT
@@ -662,7 +675,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
 							tourId={selectedTourId}
 							isPaxStage
-							onTrackNextClicked={trackCrossSellExperiment}
+							onTrackNextClicked={trackCartPageExperiment}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>
@@ -691,6 +704,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { name } = getDomainConfig(state) ?? {};
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const hsid = getSandboxID(state);
+	const productFeatureFlags = getProductFeatureFlags(state, id);
 
 	return {
 		id,
@@ -717,6 +731,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		checkoutMetadata,
 		hsid,
 		currencyCode,
+		productFeatureFlags,
 	};
 };
 

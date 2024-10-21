@@ -54,6 +54,7 @@ const fetchCart = async ({
 		const response = await fetchWrapper(cartUrl, {
 			hsid,
 		});
+
 		const cartData: CartResponse = await response.json();
 
 		cartData.cartItems.forEach(item => {

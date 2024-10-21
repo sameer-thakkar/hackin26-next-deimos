@@ -2410,6 +2410,13 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEW_PAY: 'One step left! Review and pay.',
 		YOU_ARE_SAVING_X: 'You are saving {0} with Headout',
 		ALL_DONE: 'All done! {0} awaits.',
+		ADD_ON_PRODUCT_REMOVED: 'Add-on has been removed',
+		REMOVE_ADD_ON: 'Remove add-on?',
+		NO_LONGER_A_PART: 'The add-on will no longer be a part of your order',
+		ELEVATE_YOUR_EXP_WITH: 'Elevate your experience with',
+		ADD_ONS: 'add-ons',
+		ADD_ONS_HEADING: 'Add-ons',
+		ORDER_SUMMARY: 'ORDER SUMMARY',
 		ADD_NOW_SAVE_BIG:
 			'You are bound to see and do more in {0}. Add now and save big.',
 		LIMITED_OFFER: 'Limited time offer, only for today',

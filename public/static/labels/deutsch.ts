@@ -2350,6 +2350,12 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		REVIEW_PAY: 'Jetzt nur noch prüfen und bezahlen.',
 		YOU_ARE_SAVING_X: 'Sie sparen {0} mit Headout',
 		ALL_DONE: 'Alles erledigt! Auf gehts nach {0}.',
+		REMOVE_ADD_ON: 'Add-On entfernen?',
+		NO_LONGER_A_PART: 'Das Add-On wird von der Buchung entfernt.',
+		ELEVATE_YOUR_EXP_WITH: 'Erweitern Sie Ihr Erlebnis mit',
+		ADD_ONS: 'Add-Ons',
+		ADD_ONS_HEADING: 'Add-Ons',
+		ORDER_SUMMARY: 'BUCHUNGSÜBERSICHT',
 		ADD_NOW_SAVE_BIG:
 			'In {0} werden Sie noch mehr sehen und erleben. Wenn Sie jetzt buchen, sparen Sie.',
 		LIMITED_OFFER: 'Das Angebot gilt nur für heute',

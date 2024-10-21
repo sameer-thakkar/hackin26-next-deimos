@@ -18,6 +18,7 @@ export const multiVariantReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
+		productFeatureFlags: {},
 	},
 	bookings: {
 		'9379': {
@@ -251,6 +252,7 @@ export const hifiReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
+		productFeatureFlags: {},
 	},
 	bookings: {
 		'3023': {
@@ -339,6 +341,7 @@ export const lofiReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
+		productFeatureFlags: {},
 	},
 	bookings: {
 		'508': {
@@ -2127,6 +2130,7 @@ export const comboReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
+		productFeatureFlags: {},
 	},
 	bookings: {
 		'17798': {

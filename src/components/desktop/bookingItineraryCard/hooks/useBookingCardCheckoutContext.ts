@@ -1,4 +1,5 @@
 import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
@@ -25,6 +26,7 @@ import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
 import { read } from 'Utils/sessionStoreUtil';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
@@ -65,6 +67,12 @@ export const useBookingCardCheckoutContext = (props: {
 	const onFetchSeatmapBreakup = dispatch(fetchSeatmapBreakup);
 	const changeTourId = dispatch(setBookingTourId);
 	const changeVariantId = dispatch(setBookingVariantId);
+
+	const router = useRouter();
+	const { isAddOnFlow } = getQueryObjectFromUrl(router.asPath) as Record<
+		string,
+		string
+	>;
 
 	const getTicketValidityForOpenDated = () => {
 		const ticketValidity = getTicketValidityByTourId({
@@ -181,6 +189,7 @@ export const useBookingCardCheckoutContext = (props: {
 		currency,
 		priceSaved,
 		priceSavedAsString,
+		isAddOnFlow: Boolean(isAddOnFlow),
 		onFetchBreakup,
 		onFetchSeatmapBreakup,
 		changeTourId,

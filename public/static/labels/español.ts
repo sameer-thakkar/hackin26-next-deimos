@@ -2393,6 +2393,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		HIDE_DETAILS: 'Ocultar detalles',
 		SELECT: 'Seleccionar',
 		ORDER_DETAILS: 'Detalles del pedido',
+		REMOVE_ADD_ON: '¿Quieres eliminar el complemento?',
+		NO_LONGER_A_PART: 'Se eliminará el complemento de tu pedido.',
+		ELEVATE_YOUR_EXP_WITH: 'Mejora tu experiencia añadiendo',
+		ADD_ONS: 'un complemento',
+		ADD_ONS_HEADING: 'Un complemento',
+		ORDER_SUMMARY: 'RESUMEN DEL PEDIDO',
 		ADD_NOW_SAVE_BIG:
 			'Reserva ya si quieres hacer más cosas en {0} y ahorrar a lo grande.',
 		LIMITED_OFFER: 'Esta oferta es solo válida para hoy',

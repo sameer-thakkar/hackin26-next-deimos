@@ -45,18 +45,20 @@ const SelectionContainer = styled.div<{ $hasDiscountSection?: boolean }>`
 `;
 
 export const DefaultFlowSheet = ({
-	imageUrl,
-	tourName,
-	seatNumbers,
-	tooltipRef,
 	id,
+	imageUrl,
+	seatNumbers,
+	showTimeSection = true,
 	showTourIdBasedBreakup,
+	tourName,
+	tooltipRef,
 }: {
 	id: string;
 	imageUrl: string;
-	tourName: string;
 	seatNumbers?: string[];
+	showTimeSection?: boolean;
 	showTourIdBasedBreakup?: boolean;
+	tourName: string;
 	tooltipRef: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
@@ -85,10 +87,11 @@ export const DefaultFlowSheet = ({
 					>
 						<AirportTransferItinerary />
 						<ItinerarySelectionDetails
+							id={id}
 							seatNumbers={seatNumbers}
+							showTimeSection={showTimeSection}
 							stackedSeatsLayout
 							viewOnSwipesheet
-							id={id}
 						/>
 					</RenderOneOf>
 				</ItinerarySelection>

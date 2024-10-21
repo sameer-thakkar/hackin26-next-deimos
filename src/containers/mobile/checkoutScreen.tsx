@@ -110,6 +110,9 @@ function propsGetterWrapper(WrappedComponent: any) {
 
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
+
+				// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
+				const { id } = this.props;
 				if (
 					urgencyBannerInfoFromStore?.c &&
 					booking.promoObject.appliedPromoCode ===
@@ -121,11 +124,13 @@ function propsGetterWrapper(WrappedComponent: any) {
 				}
 				this.disableRouteChangeConfirmation();
 				bookingFlowPush({
+					id,
 					stage,
 					key: secureId,
 					trackConversion: true,
 					instantCheckout,
 					couponCode,
+					includeIdInRoute: true,
 				});
 			}
 

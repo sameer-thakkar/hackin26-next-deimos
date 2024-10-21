@@ -11,19 +11,23 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { useCartExperimentParamValues } from 'Hooks/useCartExperimentParamValues';
+import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
+import {
+	getCurrentCityCode,
+	getProductFeatureFlags,
+	getSandboxID,
+} from 'Utils/stateUtils';
 
+import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
 	COOKIE,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
@@ -133,39 +137,19 @@ const isMobile = !PlatformUtils.isDesktop();
 
 const ConfirmationPage = () => {
 	const router = useRouter();
-	const { piid, showPaymentDetails, trackConversion } = router.query;
+	const { piid, showPaymentDetails, trackConversion, id } = router.query;
 	const [multiCityVariant, setMultiCityVariant] = useState('');
-	const [crossSellExperimentVariant, setCrossSellExperimentVariant] =
-		useState<'Control' | 'Treatment' | undefined>(undefined);
-	const { currentCityCode, hsid } = useSelector(state => ({
-		currentCityCode: getCurrentCityCode(state),
-		hsid: getSandboxID(state),
-	}));
+	const cartExperimentParamValues = useCartExperimentParamValues({
+		id: String(id),
+	});
+	const currentCityCode = useSelector(state => getCurrentCityCode(state));
 
 	useEffect(() => {
 		router.beforePopState(() => {
 			router.replace('/');
 			return false;
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
-	useEffect(() => {
-		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
-			const experimentVariant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
-				hsid,
-				true,
-			);
-
-			if (
-				experimentVariant === 'Control' ||
-				experimentVariant === 'Treatment'
-			) {
-				setCrossSellExperimentVariant(experimentVariant);
-			}
-		}
-	}, [hsid]);
 
 	useEffect(() => {
 		if (isMobile) return;
@@ -181,8 +165,6 @@ const ConfirmationPage = () => {
 		) {
 			setMultiCityVariant('Treatment');
 		}
-
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [currentCityCode]);
 
 	const showPaymentSuccessfulScreen =
@@ -200,21 +182,31 @@ const ConfirmationPage = () => {
 				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
 			</Head>
 			<ConfirmationScreen
-				// @ts-ignore
-				piid={piid}
+				piid={piid as string}
 				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
 				trackConversion={trackConversionBooleanValue}
 				confProximityExperimentVariant={'CONTROL'}
-				crossSellExperimentVariant={crossSellExperimentVariant}
+				cartBookingExperimentParams={cartExperimentParamValues}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
 	);
 };
 
-ConfirmationPage.getInitialProps = async ({ store }: any) => {
+ConfirmationPage.getInitialProps = async ({ store, query }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.ORDER_CONFIRMATION));
+
+	const { id } = query ?? {};
+	const productFeatureFlags = getProductFeatureFlags(
+		store.getState(),
+		String(id),
+	);
+
+	if (checkIsEmptyObject(productFeatureFlags)) {
+		await store.dispatch(fetchProductFeatureFlags({ id: String(id) }));
+	}
+
 	return {};
 };
 

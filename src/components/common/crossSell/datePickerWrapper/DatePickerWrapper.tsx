@@ -21,9 +21,7 @@ export const DatePickerWrapper: React.FC<IDatePickerWrapper> = (
 	)?.length;
 
 	const onMoreDetailsClick = useCallback(() => {
-		if (openCalendar) {
-			openCalendar();
-		}
+		openCalendar?.();
 	}, [openCalendar]);
 
 	if (!sortedTours || !timeSlots) {

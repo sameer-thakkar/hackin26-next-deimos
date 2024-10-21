@@ -31,26 +31,29 @@ import {
 } from './style';
 
 export const ItinerarySelectionDetails = ({
+	id,
 	seatNumbers,
+	showTimeSection = true,
 	stackedSeatsLayout,
 	viewOnSwipesheet = false,
-	id,
 }: {
+	id: string;
 	seatNumbers?: string[];
+	showTimeSection?: boolean;
 	stackedSeatsLayout?: boolean;
 	viewOnSwipesheet?: boolean;
-	id: string;
 }) => {
 	const {
 		booking,
+		checkoutMetadata,
+		experienceTimeZone,
+		getBookingCardInfo,
+		getTicketValidityForOpenDated,
+		isOpenDated,
+		lang = 'en',
 		pricing,
 		product,
-		lang = 'en',
-		isOpenDated,
-		experienceTimeZone,
-		checkoutMetadata,
-		getTicketValidityForOpenDated,
-		getBookingCardInfo,
+		isAddOnFlow,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
 
 	const { tourLanguages, ticketDescription } = getBookingCardInfo(true);
@@ -62,10 +65,16 @@ export const ItinerarySelectionDetails = ({
 	);
 	const isMultiPartShow =
 		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
+
+	const showSlotDescriptionTime =
+		time && !isMultiPartShow && !viewOnSwipesheet && showTimeSection;
+	const showExpandedTime =
+		((viewOnSwipesheet && time) || isMultiPartShow) && showTimeSection;
+
 	const slotDescription = (
 		<>
 			<span data-qa-marker='it-tour-date'>{date}</span>
-			<Conditional if={time && !isMultiPartShow && !viewOnSwipesheet}>
+			<Conditional if={showSlotDescriptionTime}>
 				<span data-qa-marker='it-tour-time'>{` ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`}</span>
 			</Conditional>
 		</>
@@ -94,7 +103,7 @@ export const ItinerarySelectionDetails = ({
 				<RowLayout>
 					<CalendarSmall aria-label='date and time' />
 					<Text>
-						{isOpenDated
+						{isOpenDated && !isAddOnFlow
 							? `${
 									strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
 										.TRAVEL_BEFORE
@@ -102,7 +111,7 @@ export const ItinerarySelectionDetails = ({
 							: slotDescription}
 					</Text>
 				</RowLayout>
-				<Conditional if={(viewOnSwipesheet && time) || isMultiPartShow}>
+				<Conditional if={showExpandedTime}>
 					<RowLayout>
 						<Clock />
 						<Text data-qa-marker='ot-tour-date'>

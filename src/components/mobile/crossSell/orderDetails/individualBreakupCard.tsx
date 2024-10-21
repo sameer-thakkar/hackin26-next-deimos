@@ -30,11 +30,13 @@ export const IndividualBreakupCard = ({
 	tooltipRef,
 	elRef,
 	tgid,
+	showTimeSection = true,
 }: {
 	tooltipRef: MutableRefObject<null | { closeTooltip: () => void }>;
 	isOverflowing: boolean;
 	elRef: MutableRefObject<null | HTMLDivElement>;
 	tgid: string;
+	showTimeSection: boolean;
 }) => {
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
@@ -101,6 +103,7 @@ export const IndividualBreakupCard = ({
 				tooltipRef={tooltipRef}
 				id={tgid}
 				showTourIdBasedBreakup={bookingTgids?.length > 1}
+				showTimeSection={showTimeSection}
 			/>
 			<TotalPayable
 				id={tgid}

@@ -257,7 +257,6 @@ export module MCrossSellRecommendations {
 
 export module MCartStore {
 	export type TUserFieldName_Type = 'NAME' | 'CUSTOM' | 'EMAIL' | 'PHONE';
-
 	export interface IUserField {
 		id: number;
 		required: boolean;
@@ -274,9 +273,7 @@ export module MCartStore {
 		fieldID: number;
 		edited: false;
 	}
-
 	export type TSelectionMapKey = string;
-
 	export type TSelectionMap = Record<TSelectionMapKey, number>;
 
 	export interface ICartGlobalState {
@@ -338,6 +335,12 @@ export interface ISetCartSelectionItemTourIdPayload {
 	id: string;
 	tourId: number;
 	defaultSelection?: boolean;
+}
+
+export interface ISetCartFeatureFlags {
+	id: string | number;
+	crossSellEnabled: boolean;
+	addOnEnabled: boolean;
 }
 
 export interface ISelectionMap {
@@ -452,7 +455,7 @@ export interface IProductCardBase {
 	reviewsDetails: MCrossSellRecommendations.IReviewsDetails;
 	imageUrl: string;
 	listingPrice: MCrossSellRecommendations.IListingPrice;
-	isCardExpanded: boolean;
+	isCardSelected: boolean;
 	productRank: number;
 	cityDisplayName: MCrossSellRecommendations.ICity['displayName'];
 	primaryCategory: MCrossSellRecommendations.IPrimaryCategory;
@@ -495,6 +498,7 @@ export interface ICartUpsertRequestObject {
 
 interface IUpdateCartBase {
 	onSuccess?: () => void;
+	onError?: () => void;
 }
 
 interface IUpdateCartAdd extends IUpdateCartBase {

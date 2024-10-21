@@ -1,11 +1,17 @@
 import React, { createContext, useCallback, useMemo, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import cookie from 'nookies';
 
 import { trackEvent } from 'Utils/analytics';
+import {
+	getCartExperimentName,
+	getCartExperimentVariant,
+} from 'Utils/crossSell/baseUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce } from 'Utils/gen';
 import { getBookingTgids } from 'Utils/stateUtils';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { COOKIE } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -34,6 +40,10 @@ enum EVENT_NAMES {
 	CONFIRM_DELETION_CTA_CLICKED = 'Confirm Deletion CTA Clicked',
 	KEEP_EXPERIENCE_CTA_CLICKED = 'Keep Experience CTA Clicked',
 	RECOMMENDATION_CARD_VIEWED = 'Recommendation Card Viewed',
+	ADD_ON_PAGE_VIEWED = 'Add On Page Viewed',
+	ADD_ON_ADDED = 'Add On Added',
+	ADD_ON_PAX_UPDATED = 'Add On Pax Updated',
+	ADD_ON_CTA_CLICKED = 'Add On CTA Clicked',
 }
 
 export enum CROSS_SELL_EVENT_PROPERTIES {
@@ -80,6 +90,7 @@ export enum CROSS_SELL_EVENT_PROPERTIES {
 }
 
 export enum CROSS_SELL_CTA_TYPES {
+	NEXT = 'Next',
 	SKIP_TO_PAYMENT = 'Skip to Payment',
 	MORE_DETAILS = 'More Details',
 	ORDER_DETAILS = 'Order Details',
@@ -96,13 +107,20 @@ export enum CROSS_SELL_SWIPESHEET_TYPES {
 export interface ICrossSellAnalyticsContext {
 	trackRecommendationsPageViewed: (
 		recommendations: number,
-		cartItems: number,
+		isAddOnFlow: boolean,
+	) => void;
+	trackAddOnCTAClicked: (
+		ctaType: CROSS_SELL_CTA_TYPES,
+		customProps?: Record<string, string | number>,
 	) => void;
 	trackCrossSellCTAClicked: (
 		ctaType: CROSS_SELL_CTA_TYPES,
 		customProps?: Record<string, string | number>,
 	) => void;
-	trackSkipToPaymentClicked: () => void;
+	trackSkipToPaymentClicked: (
+		isAddOnFlow: boolean,
+		customProperties: Record<string, string | number | boolean>,
+	) => void;
 	trackExperienceCardClicked: (
 		customProps?: Record<string, string | number>,
 	) => void;
@@ -148,7 +166,10 @@ export interface ICrossSellAnalyticsContext {
 	trackKeepExperienceCTAClicked: (
 		customProperties?: Record<string, string | number>,
 	) => void;
-	trackNextCTAClicked: () => void;
+	trackNextCTAClicked: (
+		isAddOnFlow: boolean,
+		customProperties: Record<string, string | number | boolean>,
+	) => void;
 	trackCheckoutStarted: (
 		customProperties?: Record<string, string | number | boolean>,
 	) => void;
@@ -160,10 +181,14 @@ export interface ICrossSellAnalyticsContext {
 		customProperties?: Record<string, string | number | boolean>,
 	) => void;
 	trackScrollIntoView: (tourGroupId: number) => void;
+	trackAddOnProductAdded: (
+		customProperties: Record<string, string | number | boolean>,
+	) => void;
 }
 
 const ANALYTICS_CONTEXT_DEFAULT_VALUE: ICrossSellAnalyticsContext = {
 	trackRecommendationsPageViewed: () => {},
+	trackAddOnCTAClicked: () => {},
 	trackCrossSellCTAClicked: () => {},
 	trackSkipToPaymentClicked: () => {},
 	trackExperienceCardClicked: () => {},
@@ -185,6 +210,7 @@ const ANALYTICS_CONTEXT_DEFAULT_VALUE: ICrossSellAnalyticsContext = {
 	trackScrollIntoView: () => {},
 	trackCalendarOpened: () => {},
 	trackCalendarClosed: () => {},
+	trackAddOnProductAdded: () => {},
 };
 
 const AnalyticsContext = createContext<ICrossSellAnalyticsContext>(
@@ -205,34 +231,45 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 		}),
 		shallowEqual,
 	);
+	const router = useRouter();
+	const { isAddOnFlow } = getQueryObjectFromUrl(router.asPath) as Record<
+		string,
+		string
+	>;
 
 	const commonEventProperties = useMemo(() => {
-		const experimentVariant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+		const experimentName = getCartExperimentName(
+			true,
+			Boolean(isAddOnFlow),
+		);
+		const experimentVariant = getCartExperimentVariant(
 			hsid,
 			true,
+			Boolean(isAddOnFlow),
 		);
 
 		return {
-			[CROSS_SELL_EVENT_PROPERTIES.EXPERIMENT_NAME]:
-				EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+			[CROSS_SELL_EVENT_PROPERTIES.EXPERIMENT_NAME]: experimentName,
 			[CROSS_SELL_EVENT_PROPERTIES.EXPERIMENT_VARIANT]: experimentVariant,
 		};
 	}, [hsid]);
 
 	const trackRecommendationsPageViewed = useCallback(
-		(recommendationsPresent: number, cartItems: number) => {
+		(recommendationsPresent: number, isAddOnFlow: boolean = false) => {
 			setRecommendationsPresent(recommendationsPresent);
+			const eventName = isAddOnFlow
+				? EVENT_NAMES.ADD_ON_PAGE_VIEWED
+				: EVENT_NAMES.CROSS_SELL_PAGE_VIEWED;
 
 			trackEvent({
-				eventName: EVENT_NAMES.CROSS_SELL_PAGE_VIEWED,
+				eventName,
 				[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
 					recommendationsPresent,
-				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: cartItems,
+				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 				...commonEventProperties,
 			});
 		},
-		[commonEventProperties],
+		[numberOfCartItems, commonEventProperties],
 	);
 
 	const trackCrossSellCTAClicked = useCallback(
@@ -251,17 +288,48 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 		[commonEventProperties, numberOfCartItems],
 	);
 
-	const trackSkipToPaymentClicked = useCallback(() => {
-		trackCrossSellCTAClicked(CROSS_SELL_CTA_TYPES.SKIP_TO_PAYMENT, {
-			[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
-				numberOfRecommendationsPresent,
-			[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-		});
-	}, [
-		numberOfCartItems,
-		numberOfRecommendationsPresent,
-		trackCrossSellCTAClicked,
-	]);
+	const trackAddOnCTAClicked = useCallback(
+		(
+			ctaType: CROSS_SELL_CTA_TYPES,
+			customProperties: Record<string, number | string> = {},
+		) => {
+			trackEvent({
+				eventName: EVENT_NAMES.ADD_ON_CTA_CLICKED,
+				[CROSS_SELL_EVENT_PROPERTIES.CTA_TYPES]: ctaType,
+				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+				...commonEventProperties,
+				...customProperties,
+			});
+		},
+		[numberOfCartItems, commonEventProperties],
+	);
+
+	const trackSkipToPaymentClicked = useCallback(
+		(
+			isAddOnFlow: boolean,
+			customProperties: Record<string, string | number | boolean>,
+		) => {
+			if (isAddOnFlow) {
+				trackAddOnCTAClicked(CROSS_SELL_CTA_TYPES.SKIP_TO_PAYMENT, {
+					[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
+						numberOfRecommendationsPresent,
+					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+					...customProperties,
+				});
+			} else {
+				trackCrossSellCTAClicked(CROSS_SELL_CTA_TYPES.SKIP_TO_PAYMENT, {
+					[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
+						numberOfRecommendationsPresent,
+					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+				});
+			}
+		},
+		[
+			numberOfCartItems,
+			numberOfRecommendationsPresent,
+			trackCrossSellCTAClicked,
+		],
+	);
 
 	const trackExperienceCardClicked = useCallback(
 		(customProperties: Record<string, string | number> = {}) => {
@@ -473,15 +541,29 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 		[commonEventProperties, numberOfCartItems],
 	);
 
-	const trackNextCTAClicked = useCallback(() => {
-		trackEvent({
-			eventName: EVENT_NAMES.NEXT_CTA_CLICKED,
-			[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-			...commonEventProperties,
-		});
-	}, [commonEventProperties, numberOfCartItems]);
+	const trackNextCTAClicked = useCallback(
+		(
+			isAddOnFlow: boolean,
+			customProperties: Record<string, string | number | boolean>,
+		) => {
+			if (isAddOnFlow) {
+				trackAddOnCTAClicked(CROSS_SELL_CTA_TYPES.NEXT, {
+					[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
+						numberOfRecommendationsPresent,
+					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+					...customProperties,
+				});
+			} else {
+				trackEvent({
+					eventName: EVENT_NAMES.NEXT_CTA_CLICKED,
+					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+					...commonEventProperties,
+				});
+			}
+		},
+		[commonEventProperties, numberOfCartItems],
+	);
 
-	/* properties are of base tgid */
 	const trackCheckoutStarted = useCallback(
 		(customProperties: Record<string, string | number | boolean> = {}) => {
 			trackEvent({
@@ -518,6 +600,18 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 		[commonEventProperties, numberOfCartItems],
 	);
 
+	const trackAddOnProductAdded = useCallback(
+		(customProperties: Record<string, string | number | boolean>) => {
+			trackEvent({
+				eventName: EVENT_NAMES.ADD_ON_ADDED,
+				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
+				...commonEventProperties,
+				...customProperties,
+			});
+		},
+		[numberOfCartItems, commonEventProperties],
+	);
+
 	return (
 		<AnalyticsContext.Provider
 			value={{
@@ -543,6 +637,8 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				trackScrollIntoView,
 				trackCalendarOpened,
 				trackCalendarClosed,
+				trackAddOnCTAClicked,
+				trackAddOnProductAdded,
 			}}
 		>
 			{children}

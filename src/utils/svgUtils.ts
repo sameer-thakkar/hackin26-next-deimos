@@ -27,7 +27,6 @@ export const filterAndRemovePolygons = (
 	if (!selectedGroup) return;
 
 	const allPolygons = selectedGroup.querySelectorAll('polygon');
-
 	allPolygons.forEach(polygon => {
 		const polygonClass = polygon.getAttribute('class') as string;
 		if (!selectedClasses.includes(polygonClass)) {

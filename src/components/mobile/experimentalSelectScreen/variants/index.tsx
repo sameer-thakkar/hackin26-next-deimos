@@ -96,7 +96,6 @@ export const VariantSection = ({
 							key={`${tour.tourId}${tour.variantId}${index}`}
 							tour={tour}
 							cardIndex={index}
-							isCrossSell={false}
 							isRouteToRecommendationsPage={
 								isRouteToRecommendationsPage
 							}

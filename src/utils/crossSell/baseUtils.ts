@@ -11,15 +11,18 @@ import { notify } from 'Components/common/notify';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { concatenateWith } from 'Utils/arrayUtils';
 import { addDurationToDate } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { COOKIE, PROFILE_TYPE, TIME } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
 	IPersons,
 	IPriceProfile,
+	ISelectionMap,
 	MCartStore,
 	MCrossSellRecommendations,
 } from './types';
@@ -429,3 +432,96 @@ export const filterMissingTGIDsFromStore = (
 	store: Record<string, any> | null = {},
 ): Array<string | number> =>
 	tgids.filter(tgid => !store?.[String(tgid)] || !(String(tgid) in store));
+
+export const getCumulativeGroupSize = (groupSize: number) => {
+	return groupSize ?? 1;
+};
+
+export const getCumulativeSelectionMap = (
+	selectionMap: Record<string, number> = {},
+): number => {
+	return Object.values(selectionMap).reduce(
+		(total, count) => total + count,
+		0,
+	);
+};
+
+export const getCumulativeNumberOfGuests = ({
+	groupSize = 0,
+	priceProfile,
+	selectionMap,
+}: {
+	groupSize: MCartStore.ISingularCartSelection['groupSize'];
+	priceProfile: IPriceProfile;
+	selectionMap: { [key: string]: any };
+}) => {
+	const isPerGroupProfile =
+		priceProfile?.priceProfileType === PROFILE_TYPE.PER_GROUP;
+
+	return isPerGroupProfile
+		? getCumulativeGroupSize(groupSize)
+		: getCumulativeSelectionMap(selectionMap);
+};
+
+export const getFirstAvailablePaxType = (priceProfile: IPriceProfile) => {
+	const firstAvailablePriceProfileType = priceProfile?.persons[0]?.type;
+	return firstAvailablePriceProfileType;
+};
+
+/**
+ * This function is based on the assumption that the add-on selection map will always have one item
+ * @param
+ * @returns
+ */
+export const getUpdatedAddOnSelectionMap = ({
+	selectionMap,
+	priceProfile,
+	updatedValue,
+}: {
+	selectionMap?: Record<string, any>;
+	priceProfile: IPriceProfile;
+	updatedValue: number;
+}): MCartStore.TSelectionMap => {
+	const selectionKey =
+		selectionMap && !checkIsEmptyObject(selectionMap)
+			? Object.keys(selectionMap)[0]
+			: getFirstAvailablePaxType(priceProfile);
+
+	return { [selectionKey]: updatedValue };
+};
+
+export const generateCrossSellCheckoutRoute = ({
+	tourGroupId,
+	currencyCode,
+	isAddOnFlow = false,
+}: {
+	tourGroupId: number | string;
+	currencyCode: string;
+	isAddOnFlow?: boolean;
+}): string => {
+	const baseURL = `/checkout?id=${tourGroupId}&currencyCode=${currencyCode}`;
+	return isAddOnFlow ? `${baseURL}&isAddOnFlow=true` : baseURL;
+};
+
+export const getCartExperimentName = (
+	crossSellEnabled: boolean,
+	addOnEnabled: boolean,
+) => {
+	if (addOnEnabled) return EXPERIMENT_NAMES.ADD_ON_EXPERIMENT;
+	if (crossSellEnabled) return EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
+	return null;
+};
+
+export const getCartExperimentVariant = (
+	hsid: string,
+	crossSellEnabled: boolean,
+	addOnEnabled: boolean,
+): string | null => {
+	const experimentName = getCartExperimentName(
+		crossSellEnabled,
+		addOnEnabled,
+	);
+	return experimentName
+		? getABTestingVariantBySandboxId(experimentName, hsid, true)
+		: null;
+};

@@ -68,6 +68,7 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getProductFeatureFlags,
 } from 'Utils/stateUtils';
 import {
 	getCouponCodeFromUrl,
@@ -98,7 +99,7 @@ import {
 	fetchAndSetCustomFieldsToPricingStore,
 	fetchPricingForRange,
 } from 'Thunks/pricing';
-import { fetchProduct } from 'Thunks/product';
+import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
@@ -404,7 +405,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		`${id}`,
 	);
 
-	let pricing: any, product: any, isBroadwayProduct: any;
+	let pricing: any,
+		product: any,
+		isBroadwayProduct: any,
+		productFeatureFlags: any;
 
 	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
 	if (isServer) {
@@ -420,8 +424,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
 			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
+			store.dispatch(fetchProductFeatureFlags({ id: String(id) })),
 		]).then(() => {
 			product = getProduct(store.getState(), id);
+			productFeatureFlags = getProductFeatureFlags(store.getState(), id);
 			store.dispatch(
 				changeCity({
 					cityCode: product?.city?.code,
@@ -597,16 +603,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 	}
 
-	if (!isServer && !product) {
-		await store.dispatch(
-			fetchProduct({
-				id,
-				lang,
-				req,
-				message: `book page - client - ${currentUrl}`,
-			}),
-		);
-		product = getProduct(store.getState(), id);
+	if (!isServer) {
+		if (!product) {
+			await store.dispatch(
+				fetchProduct({
+					id,
+					lang,
+					req,
+					message: `book page - client - ${currentUrl}`,
+				}),
+			);
+			product = getProduct(store.getState(), id);
+		}
+
+		await store.dispatch(fetchProductFeatureFlags({ id: String(id) }));
+		productFeatureFlags = getProductFeatureFlags(store.getState(), id);
 	}
 
 	let showRevampExperiment = false;
@@ -640,15 +651,25 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 	}
 
+	const isCrossSellEnabled = productFeatureFlags?.crossSellEnabled;
+	const isAddOnEnabled = productFeatureFlags?.addOnEnabled;
+	const isHsidValid = hsid && hsid !== HSID_DEFAULT_VALUE;
+
+	const getCartExperimentVariant = (): string | undefined => {
+		const experimentName = isAddOnEnabled
+			? EXPERIMENT_NAMES.ADD_ON_EXPERIMENT
+			: EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
+
+		return (
+			query?.experimentOverride ??
+			getABTestingVariantBySandboxId(experimentName, hsid, true)
+		);
+	};
+
 	const showCartPage =
-		product?.crossSellEnabled && hsid && hsid !== HSID_DEFAULT_VALUE
-			? (query?.experimentOverride ??
-					getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
-						hsid,
-						true,
-					)) === VARIANTS.TREATMENT
-			: false;
+		isHsidValid &&
+		(isCrossSellEnabled || isAddOnEnabled) &&
+		getCartExperimentVariant() === VARIANTS.TREATMENT;
 
 	const showHOHORevampCookie = cookies[COOKIE.HOHO_REVAMP];
 	const showHoHoExperimentV2 = HOHO_V2_ALLOWED_CITIES.includes(

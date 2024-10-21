@@ -7,4 +7,5 @@ export const ENDPOINTS = {
 	BULK_VARIANTS: '/api/v7/tour-groups/variants',
 	BULK_INVENTORY: '/api/v7/tour-groups/inventories',
 	UPSERT_CART: '/api/v1/user-cart/upsert/',
+	FEATURE_FLAGS: '/api/v1/feature-flags/',
 } as const;

@@ -49,7 +49,8 @@ const postCartSelectionsData = async (
 	requestObject: ICartUpsertRequestObject,
 	hsid: string,
 ) => {
-	if (!requestObject || !hsid) return null;
+	if (!requestObject || !hsid || requestObject.items.length === 0)
+		return null;
 
 	const hostname = getApiBaseUrl();
 	const fetchUrl = `${hostname}${ENDPOINTS.UPSERT_CART}`;
@@ -244,8 +245,20 @@ const createUpsertAddObject = ({
 			priceProfile,
 		);
 
+		/**
+		 * pushing only if the given product-id is not present in the array
+		 * this is only a tgid-level check
+		 */
 		if (newCartItem) {
-			items.push(newCartItem);
+			const existingItemIndex = items.findIndex(
+				item => item.tourGroupId === tourGroupId,
+			);
+
+			if (existingItemIndex !== -1) {
+				items[existingItemIndex] = newCartItem;
+			} else {
+				items.push(newCartItem);
+			}
 		}
 	}
 
@@ -355,6 +368,8 @@ export const useUpsertCart = () => {
 
 	const onCartUpdateError = useCallback(
 		(error: any, mutationVariables: any) => {
+			mutationVariables?.onError?.();
+
 			dispatch(
 				setAPIServerAPIStatus(ENDPOINTS.UPSERT_CART, error?.status),
 			);

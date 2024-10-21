@@ -1187,3 +1187,10 @@ export const getPricingStore = (state: {
 export const getProductStore = (state: Record<keyof typeof reducers, any>) => {
 	return state?.productStore?.byId ?? null;
 };
+
+export const getProductFeatureFlags = (
+	state: Record<keyof typeof reducers, any>,
+	id: string | number,
+): Record<string, boolean> => {
+	return state?.productStore?.productFeatureFlags?.[String(id)];
+};

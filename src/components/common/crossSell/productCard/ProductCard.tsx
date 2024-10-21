@@ -136,7 +136,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 		cumulativeFinalPrice,
 		groupSize,
 		imageUrl,
-		isCardExpanded,
+		isCardSelected,
 		isCartUpdateLoading,
 		isFlexibleStart,
 		isLastCard,
@@ -176,7 +176,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 
 	useEffect(() => {
 		requestAnimationFrame(() => {
-			if (!(isCardExpanded && cardRef.current)) return;
+			if (!(isCardSelected && cardRef.current)) return;
 
 			const containerRect = cardRef.current.getBoundingClientRect();
 			const offset = 70;
@@ -188,10 +188,10 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 				duration: 350,
 			});
 		});
-	}, [isCardExpanded]);
+	}, [isCardSelected]);
 
 	const formattedPaxString = useMemo(() => {
-		if (priceProfile && isCardExpanded) {
+		if (priceProfile && isCardSelected) {
 			return getFormattedPaxString({
 				groupSize,
 				priceProfile,
@@ -200,7 +200,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 			});
 		}
 		return '';
-	}, [groupSize, isCardExpanded, paxValidation, priceProfile, selectionMap]);
+	}, [groupSize, isCardSelected, paxValidation, priceProfile, selectionMap]);
 
 	const { showRatings, averageRating } = reviewsDetails ?? {};
 	const { currencyCode, finalPrice } = listingPrice ?? {};

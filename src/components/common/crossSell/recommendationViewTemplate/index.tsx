@@ -12,13 +12,14 @@ import isEqual from 'lodash.isequal';
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 import { useUpsertCart } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useUpsertCart';
 
+import { AllRecommendationsAddedScreen } from 'Components/common/crossSell/allRecommendationsAdded/AllRecommendationsAddedScreen';
+import { AddOnCardWrapper } from 'Components/common/crossSell/productCard/addOn/AddOnCardWrapper';
+import { ProductCardWrapper } from 'Components/common/crossSell/productCard/ProductCardWrapper';
+
 import { getCurrency, getPriceSaved } from 'Utils/breakupUtils';
 import { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import { formatPrice } from 'Utils/gen';
 import { getBooking, getBookingTgids, getBreakup } from 'Utils/stateUtils';
-
-import { AllRecommendationsAddedScreen } from '../allRecommendationsAdded/AllRecommendationsAddedScreen';
-import { ProductCardWrapper } from '../productCard/ProductCardWrapper';
 
 import { RecommendationCardViewTemplateContainer } from './styles';
 
@@ -27,6 +28,7 @@ interface IRecommendationCardViewTemplate {
 	selectedCardTourGroupId: number | null;
 	baseTourGroupId: number | string;
 	currentCity: string;
+	isAddOnFlow: boolean;
 	updateSelectedTourGroupId: (_tgid: number | null) => void;
 	toggleHeroBanner: (isVisible: boolean) => void;
 }
@@ -39,6 +41,7 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 				selectedCardTourGroupId,
 				baseTourGroupId,
 				currentCity,
+				isAddOnFlow,
 				updateSelectedTourGroupId,
 				toggleHeroBanner,
 			} = props;
@@ -79,16 +82,19 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 			}, []);
 
 			const filteredProductCards = useMemo(() => {
+				if (isAddOnFlow) {
+					return productCardsData;
+				}
+
 				return productCardsData.filter(
 					({ id }) => !bookingTgids.includes(String(id)),
 				);
-			}, [productCardsData, bookingTgids]);
+			}, [isAddOnFlow, productCardsData, bookingTgids]);
 
 			useLayoutEffect(() => {
 				toggleHeroBanner(filteredProductCards?.length !== 0);
 			}, [filteredProductCards?.length, toggleHeroBanner]);
 
-			//this should ideally be on the recommendations page
 			useEffect(() => {
 				if (!isPageViewedTracked.current) {
 					if (
@@ -97,7 +103,7 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 					) {
 						trackRecommendationsPageViewed(
 							filteredProductCards?.length,
-							bookingTgids?.length,
+							isAddOnFlow,
 						);
 						isPageViewedTracked.current = true;
 					}
@@ -105,6 +111,7 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 			}, [
 				bookingTgids?.length,
 				filteredProductCards,
+				isAddOnFlow,
 				trackRecommendationsPageViewed,
 			]);
 
@@ -130,37 +137,52 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 							primaryCategory,
 							primarySubCategory,
 							cityCode,
+							shortSummary,
 						} = cardData;
 						const currentCardPosition = index + 1;
 						const isLastCard =
 							currentCardPosition ===
 							filteredProductCards?.length;
-						const isCardExpanded =
+						const isCardSelected =
 							selectedCardTourGroupId === tourGroupId;
+
+						const commonProps = {
+							currentCardPosition,
+							isLastCard,
+							tourGroupId,
+							name,
+							listingPrice,
+							imageUrl,
+							ratingCount,
+							reviewsDetails,
+							baseTourGroupId,
+							productRank: currentCardPosition,
+							primaryCategory,
+							subCategory: primarySubCategory,
+							cityDisplayName: cityCode,
+						};
+
+						if (isAddOnFlow) {
+							return (
+								<AddOnCardWrapper
+									key={`${tourGroupId}-add-on-product-card`}
+									shortSummary={shortSummary}
+									{...commonProps}
+								/>
+							);
+						}
 
 						return (
 							<ProductCardWrapper
-								key={`${tourGroupId}-recommended`}
-								currentCardPosition={currentCardPosition}
-								isLastCard={isLastCard}
+								key={`${tourGroupId}-cross-sell-product-card`}
 								selectedCardTourGroupId={
 									selectedCardTourGroupId
 								}
-								tourGroupId={tourGroupId}
-								name={name}
-								listingPrice={listingPrice}
-								ratingCount={ratingCount}
-								reviewsDetails={reviewsDetails}
-								imageUrl={imageUrl}
-								baseTourGroupId={baseTourGroupId}
 								updateSelectedTourGroupId={
 									updateSelectedTourGroupId
 								}
-								isCardExpanded={isCardExpanded}
-								productRank={currentCardPosition}
-								primaryCategory={primaryCategory}
-								subCategory={primarySubCategory}
-								cityDisplayName={cityCode}
+								isCardSelected={isCardSelected}
+								{...commonProps}
 							/>
 						);
 					})}

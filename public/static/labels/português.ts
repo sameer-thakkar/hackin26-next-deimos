@@ -2362,6 +2362,12 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		HIDE_DETAILS: 'Ocultar detalhes',
 		SELECT: 'Selecionar',
 		ORDER_DETAILS: 'Detalhes do pedido',
+		REMOVE_ADD_ON: 'Remover complemento?',
+		NO_LONGER_A_PART: 'O complemento não fará mais parte do seu pedido',
+		ELEVATE_YOUR_EXP_WITH: 'Eleve sua experiência com',
+		ADD_ONS: 'complementos',
+		ADD_ONS_HEADING: 'Complementos',
+		ORDER_SUMMARY: 'RESUMO DO PEDIDO',
 		ADD_NOW_SAVE_BIG:
 			'Aproveite muito mais em {0}. Adicione agora para economizar.',
 		LIMITED_OFFER: 'Oferta válida somente hoje',

@@ -153,6 +153,7 @@ export const getBookingFlowRoute = ({
 	airportTransferQuoteId,
 	showFullScreenPax,
 	currencyCode,
+	isAddOnFlow,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -160,38 +161,46 @@ export const getBookingFlowRoute = ({
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
 	const isRouteDynamic = !isPostCheckoutStage && !isRecommendationsStage;
 	const includeStageInRoute = isPostCheckoutStage || isRecommendationsStage;
-
 	const routeWithId = isRouteDynamic ? `/book/[id]` : '';
 	const flowStage = includeStageInRoute ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 
+	const selectionStateQuery = !isRecommendationsStage
+		? getSelectionStateQuery({
+				date,
+				time,
+				tourId,
+				variantId,
+				pax,
+				instantCheckout,
+				couponCode,
+				whitelistedQueryparams,
+				airportTransferQuoteId,
+		  })
+		: {};
+	const confirmationStageQuery = isConfirmationStage
+		? {
+				...(trackConversion && { trackConversion }),
+				showPaymentDetails: true,
+		  }
+		: {};
+	const addonFlowQuery = isAddOnFlow ? { isAddOnFlow: true } : {};
+	const miscQuery = {
+		...(source && { source }),
+		...(showFullScreenPax && { showFullScreenPax }),
+		...(id && { id, date, currencyCode }),
+	};
+
 	const queryString = getStringifiedQueryFromObject(
 		{
-			...(!isRecommendationsStage &&
-				getSelectionStateQuery({
-					date,
-					time,
-					tourId,
-					variantId,
-					pax,
-					instantCheckout,
-					couponCode,
-					whitelistedQueryparams,
-					airportTransferQuoteId,
-				})),
-			...(trackConversion &&
-				isConfirmationStage && {
-					trackConversion,
-				}),
-			...(source && { source }),
-			...(isConfirmationStage && {
-				showPaymentDetails: true,
-			}),
-			...(showFullScreenPax && { showFullScreenPax }),
-			...(id && { id, date, currencyCode }),
+			...selectionStateQuery,
+			...confirmationStageQuery,
+			...addonFlowQuery,
+			...miscQuery,
 		},
 		{ sort: false },
 	);
+
 	const query = queryString ? `?${queryString}` : '';
 	return `${langPrefix}${routeWithId}${flowStage}${keySuffix}${query}`;
 };
@@ -215,8 +224,10 @@ export const getBookingFlowUrl = ({
 	airportTransferQuoteId = null,
 	showFullScreenPax = null,
 	currencyCode = null,
+	isAddOnFlow = false,
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
+	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
 	const isRouteDynamic =
 		!POST_CHECKOUT_STAGES.includes(stage) && !isRecommendationsStage;
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
@@ -224,27 +235,45 @@ export const getBookingFlowUrl = ({
 	const flowSubStage = subStage ? `/${subStage}` : '';
 	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
 	const keySuffix = key ? `/${key}` : '';
+
+	const selectionStateQuery = !isRecommendationsStage
+		? getSelectionStateQuery({
+				date,
+				time,
+				tourId,
+				variantId,
+				pax,
+				instantCheckout,
+				couponCode,
+				whitelistedQueryparams,
+				...(airportTransferQuoteId && { airportTransferQuoteId }),
+		  })
+		: {};
+	const confirmationStageQuery = isConfirmationStage
+		? {
+				...(trackConversion && { trackConversion }),
+				...(id && { id }),
+		  }
+		: {};
+	const recommendationsStageQuery = isRecommendationsStage
+		? {
+				id,
+				date,
+				currencyCode,
+				...(isAddOnFlow && { isAddOnFlow: true }),
+		  }
+		: {};
+	const miscQuery = {
+		...(source && { source }),
+		...(showFullScreenPax && { showFullScreenPax }),
+	};
+
 	const queryString = getStringifiedQueryFromObject(
 		{
-			...(!isRecommendationsStage &&
-				getSelectionStateQuery({
-					date,
-					time,
-					tourId,
-					variantId,
-					pax,
-					instantCheckout,
-					couponCode,
-					whitelistedQueryparams,
-					...(airportTransferQuoteId && { airportTransferQuoteId }),
-				})),
-			...(trackConversion &&
-				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
-					trackConversion,
-				}),
-			...(source && { source }),
-			...(showFullScreenPax && { showFullScreenPax }),
-			...(isRecommendationsStage && { id, date, currencyCode }),
+			...selectionStateQuery,
+			...confirmationStageQuery,
+			...miscQuery,
+			...recommendationsStageQuery,
 		},
 		{ sort: false },
 	);
@@ -274,6 +303,7 @@ export const bookingFlowPush = ({
 	couponCode,
 	airportTransferQuoteId,
 	shallow = false,
+	includeIdInRoute = false,
 }: any) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -289,7 +319,13 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 		airportTransferQuoteId,
+		...(includeIdInRoute
+			? {
+					id,
+			  }
+			: {}),
 	});
+
 	const nextUrl = getBookingFlowUrl({
 		id,
 		lang,

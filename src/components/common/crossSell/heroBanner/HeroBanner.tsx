@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import Image from '@headout/aer/src/atoms/Image';
 
 import Conditional from 'Components/common/conditional';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import { getHeroBannerSVGUrl } from 'Utils/crossSell/baseUtils';
@@ -14,6 +15,7 @@ import { strings } from 'Constants/strings';
 import {
 	AddAnother,
 	BannerContainer,
+	elevateExperience,
 	PoweredByHeadout,
 	SaveBanner,
 	Shimmer,
@@ -24,10 +26,12 @@ const LOGO_URL =
 	'https://cdn-imgix.headout.com/assets/images/cross-sell/headout.png';
 
 interface IHeroBanner {
+	showAddOnBanner: boolean;
 	cityName: string;
 }
 
-const HeroBanner: React.FC<IHeroBanner> = ({ cityName }) => {
+const HeroBanner: React.FC<IHeroBanner> = props => {
+	const { showAddOnBanner, cityName } = props;
 	const { languageCode, host } = useSelector(state => ({
 		languageCode: getCurrentLanguageCode(state),
 		host: getHost(state),
@@ -36,6 +40,23 @@ const HeroBanner: React.FC<IHeroBanner> = ({ cityName }) => {
 	const isWhitelabel =
 		isWhitelabelledHost({ host }) || (host ?? '').startsWith('book.');
 	const heroBannerSVGUrl = getHeroBannerSVGUrl(languageCode);
+
+	if (showAddOnBanner) {
+		return (
+			<BannerContainer $useWhiteBackground>
+				<div className={elevateExperience}>
+					<LH3 className='elevate-text'>
+						<p className='regular-text'>
+							{strings.RECOMMENDATIONS_PAGE.ELEVATE_YOUR_EXP_WITH}
+						</p>{' '}
+						<p className='pink-text'>
+							{strings.RECOMMENDATIONS_PAGE.ADD_ONS}
+						</p>
+					</LH3>
+				</div>
+			</BannerContainer>
+		);
+	}
 
 	return (
 		<BannerContainer>

@@ -165,8 +165,7 @@ export const resetProductStore = ({ id }) => ({
 	},
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const requestSimilarProducts = ({ id }) => ({
+export const requestSimilarProducts = ({ id }: { id: string | number }) => ({
 	id: String(id),
 	type: ActionTypes.REQUEST_SIMILAR_PRODUCTS,
 });
@@ -180,3 +179,15 @@ export const receiveSimilarProducts = ({ id, items }: any) => {
 		type: ActionTypes.RECEIVE_SIMILAR_PRODUCTS,
 	};
 };
+
+export const receiveProductFeatureFlags = ({
+	id,
+	featureFlags,
+}: {
+	id: string | number;
+	featureFlags: Record<string, boolean>;
+}) => ({
+	id: String(id),
+	featureFlags,
+	type: ActionTypes.SET_PRODUCT_FEATURE_FLAGS,
+});

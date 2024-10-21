@@ -2338,6 +2338,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		HIDE_DETAILS: 'Details verbergen',
 		SELECT: 'Selecteer',
 		ORDER_DETAILS: 'Overzicht',
+		REMOVE_ADD_ON: 'Add-on verwijderen?',
+		NO_LONGER_A_PART: 'De add-on wordt verwijderd uit de boeking',
+		ELEVATE_YOUR_EXP_WITH: 'Verrijk je ervaring met',
+		ADD_ONS: 'Add-ons',
+		ADD_ONS_HEADING: 'Add-ons',
+		ORDER_SUMMARY: 'BOEKINGSOVERZICHT',
 		ADD_NOW_SAVE_BIG:
 			'Je zult nog meer zien en beleven in {0}. Boek nu en bespaar.',
 		LIMITED_OFFER: 'Aanbieding alleen vandaag geldig',

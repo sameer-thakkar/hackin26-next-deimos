@@ -6,7 +6,10 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const HeaderWrapper = styled.div<{ $scrolledUp?: boolean }>`
+export const HeaderWrapper = styled.div<{
+	$scrolledUp?: boolean;
+	$disableShadow?: boolean;
+}>`
 	z-index: 103;
 	position: fixed;
 	top: 0px;
@@ -26,6 +29,8 @@ export const HeaderWrapper = styled.div<{ $scrolledUp?: boolean }>`
 			box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
 			border-bottom: 1px solid ${COLORS.GRAY.G6};
 		`};
+
+	${({ $disableShadow }) => $disableShadow && `box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);`}
 
 	.header-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};

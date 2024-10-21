@@ -34,6 +34,7 @@ export const VARIANTS = {
 	TREATMENT_B: 'Treatment_B',
 };
 
+const ADD_ON_EXPERIMENT = 'Add-On Experiment';
 const HOLIDAY_BANNER_VISIBILITY = 'Holiday ProductBanner Visibility';
 const MB_FULLFILLED_BY_HEADOUT = 'Fulfilled By Headout Banner Experiment';
 const MULTI_CITIES_CONFIRMATION = 'Cross-City Recommendations Experiment';
@@ -51,6 +52,7 @@ const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 const DE_IT_CTA_COPY = 'DE IT CTA Copy v2';
 
 export const EXPERIMENT_NAMES = {
+	ADD_ON_EXPERIMENT,
 	BROADWAY_SVG_EXPERIMENT,
 	COLLECTION_CARDS_REVAMP_DWEB,
 	CROSS_SELL_EXPERIMENT,
@@ -69,6 +71,11 @@ export const EXPERIMENT_NAMES = {
 };
 
 export const EXPERIMENTS = {
+	[ADD_ON_EXPERIMENT]: new Experiment(
+		ADD_ON_EXPERIMENT,
+		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
+	),
 	[BROADWAY_SVG_EXPERIMENT]: new Experiment(
 		BROADWAY_SVG_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],

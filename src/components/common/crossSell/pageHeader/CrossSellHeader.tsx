@@ -16,8 +16,13 @@ import { strings } from 'Constants/strings';
 
 import { HeaderWrapper } from './styles';
 
-const CrossSellHeader: React.FC = memo(
-	() => {
+interface IRecommendationsPageHeader {
+	showAddOnHeader: boolean;
+}
+
+const RecommendationsPageHeader: React.FC<IRecommendationsPageHeader> = memo(
+	props => {
+		const { showAddOnHeader } = props;
 		const isScrolledUp = useScrolledThreshold(60);
 		const router = useRouter();
 
@@ -25,8 +30,13 @@ const CrossSellHeader: React.FC = memo(
 			router.back();
 		};
 
+		const shouldHaveScrolledUpEffect = isScrolledUp || showAddOnHeader;
+
 		return (
-			<HeaderWrapper $scrolledUp={isScrolledUp}>
+			<HeaderWrapper
+				$scrolledUp={shouldHaveScrolledUpEffect}
+				$disableShadow={showAddOnHeader}
+			>
 				<div className='left' onClick={goBack}>
 					<button>
 						<span className='icon-container'>
@@ -39,9 +49,11 @@ const CrossSellHeader: React.FC = memo(
 						</span>
 					</button>
 				</div>
-				<Conditional if={isScrolledUp}>
+				<Conditional if={shouldHaveScrolledUpEffect}>
 					<LP className='header-heading'>
-						{strings.RECOMMENDATIONS_PAGE.ADD_MORE_EXPERIENCES}
+						{showAddOnHeader
+							? strings.RECOMMENDATIONS_PAGE.ADD_ONS_HEADING
+							: strings.RECOMMENDATIONS_PAGE.ADD_MORE_EXPERIENCES}
 					</LP>
 				</Conditional>
 				<div className='right'>
@@ -60,6 +72,6 @@ const CrossSellHeader: React.FC = memo(
 	(_prevProps, _nextProps) => true,
 );
 
-CrossSellHeader.displayName = 'CrossSellHeader';
+RecommendationsPageHeader.displayName = 'CrossSellHeader';
 
-export { CrossSellHeader };
+export { RecommendationsPageHeader };

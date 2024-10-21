@@ -29,6 +29,8 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { COOKIE } from 'Constants/constants';
 
 const RECOMMENDATION_API_LOCATION_PARAM = 'select-page';
+const RECOMMENDATION_API_LOCATION_CROSS_SELL = 'select-page-cross-sell';
+const RECOMMENDATIONS_API_LOCATION_ADD_ON = 'select-page-add-on';
 
 /**
  * Fetches cart recommendations from the API.
@@ -83,9 +85,13 @@ export const fetchCartRecommendations = async (
 /**
  * Custom hook to manage fetching and state handling of cart recommendations.
  * @param {number} tourGroupId - The ID of the tour group for which recommendations are fetched.
+ * @param {boolean} isAddOnFlow - Helps in fetching related recommendations
  * @returns {Object} - Object containing loading, error state, and function for refetching recommendations.
  */
-export const useCartRecommendations = (tourGroupId: string | number) => {
+export const useCartRecommendations = (
+	tourGroupId: string | number,
+	isAddOnFlow: boolean = false,
+) => {
 	const dispatch = useDispatch();
 	const { stateCurrencyCode, language, state } = useSelector(state => {
 		return {
@@ -98,6 +104,9 @@ export const useCartRecommendations = (tourGroupId: string | number) => {
 	const cookies = cookie.get();
 	const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
 	const currentCurrencyCode = stateCurrencyCode || cookieCurrency || 'USD';
+	const location = isAddOnFlow
+		? RECOMMENDATIONS_API_LOCATION_ADD_ON
+		: RECOMMENDATION_API_LOCATION_CROSS_SELL;
 
 	const queryParamCacheKey = useMemo(
 		() =>
@@ -140,7 +149,7 @@ export const useCartRecommendations = (tourGroupId: string | number) => {
 				tourGroupId,
 				currentCurrencyCode,
 				language,
-				RECOMMENDATION_API_LOCATION_PARAM,
+				location,
 			),
 		{
 			enabled: false, //we want control on our end

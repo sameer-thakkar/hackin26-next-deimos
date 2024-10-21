@@ -25,7 +25,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount, getTotalGuestCount } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
-import { ITour } from 'Utils/crossSell/types';
+import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -33,6 +33,7 @@ import {
 	getGroupSize,
 	getPricing,
 	getProduct,
+	getProductFeatureFlags,
 } from 'Utils/stateUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
@@ -73,9 +74,6 @@ export const TimePaxBottomSheet = ({
 	isRouteToRecommendationsPage,
 }: TTimePaxBottomSheetProps) => {
 	const [enableDrag, toggleDrag] = useState(true);
-
-	const router = useRouter();
-
 	const { bookingStage, changeBookingState, isDefaultTime, isInfoOpen } =
 		useVariantCard();
 
@@ -95,15 +93,25 @@ export const TimePaxBottomSheet = ({
 			});
 	}, [bookingStage]);
 
-	const { booking, product, lang, groupSize, pricing, currencyCode } =
-		useSelector(state => ({
-			product: getProduct(state, tgid),
-			lang: getCurrentLanguageCode(state),
-			groupSize: getGroupSize(state, tgid),
-			booking: getBooking(state, tgid),
-			pricing: getPricing(state, tgid),
-			currencyCode: getCurrency(getBreakup(state))?.code,
-		}));
+	const {
+		booking,
+		product,
+		lang,
+		groupSize,
+		pricing,
+		currencyCode,
+		productFeatureFlags,
+	} = useSelector(state => ({
+		product: getProduct(state, tgid),
+		lang: getCurrentLanguageCode(state),
+		groupSize: getGroupSize(state, tgid),
+		booking: getBooking(state, tgid),
+		pricing: getPricing(state, tgid),
+		currencyCode: getCurrency(getBreakup(state))?.code,
+		productFeatureFlags: getProductFeatureFlags(state, tgid),
+	}));
+
+	const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
 
 	const {
 		selectedDate,
@@ -142,10 +150,13 @@ export const TimePaxBottomSheet = ({
 				time: selectedTime,
 				tourId: selectedTourId,
 				variantId: selectedVariantId,
-				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
-				...(isRouteToRecommendationsPage ? { id: tgid } : {}),
 				currencyCode,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				...(isRouteToRecommendationsPage ? { id: tgid } : {}),
+				...(isRouteToRecommendationsPage && addOnEnabled
+					? { isAddOnFlow: true }
+					: {}),
 			}),
 		[
 			lang,
@@ -153,10 +164,12 @@ export const TimePaxBottomSheet = ({
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
+			currencyCode,
 			selectionMap,
 			groupSize,
 			isRouteToRecommendationsPage,
-			currencyCode,
+			tgid,
+			addOnEnabled,
 		],
 	);
 
@@ -170,9 +183,12 @@ export const TimePaxBottomSheet = ({
 				time: selectedTime,
 				tourId: selectedTourId,
 				variantId: selectedVariantId,
-				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 				couponCode: null,
 				currencyCode,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				...(isRouteToRecommendationsPage && addOnEnabled
+					? { isAddOnFlow: true }
+					: {}),
 			}),
 		[
 			tgid,
@@ -181,9 +197,11 @@ export const TimePaxBottomSheet = ({
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
+			currencyCode,
 			selectionMap,
 			groupSize,
-			currencyCode,
+			isRouteToRecommendationsPage,
+			addOnEnabled,
 		],
 	);
 
@@ -273,12 +291,17 @@ export const TimePaxBottomSheet = ({
 		);
 	};
 
-	const trackCrossSellExperiment = () => {
-		if (!product.crossSellEnabled) return;
+	const trackCartPageExperiment = () => {
+		if (!crossSellEnabled || !addOnEnabled) return;
+
+		const experimentName = getCartExperimentName(
+			crossSellEnabled,
+			addOnEnabled,
+		);
+
 		trackEvent({
 			eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-				EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]: experimentName,
 			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
 				isRouteToRecommendationsPage
 					? VARIANTS.TREATMENT
@@ -357,7 +380,7 @@ export const TimePaxBottomSheet = ({
 					tourId={selectedTourId}
 					isInBottomsheet
 					isPaxStage
-					onTrackNextClicked={trackCrossSellExperiment}
+					onTrackNextClicked={trackCartPageExperiment}
 				/>
 			</Conditional>
 		</DraggableBottomSheet>

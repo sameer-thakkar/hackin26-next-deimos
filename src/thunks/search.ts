@@ -1,5 +1,7 @@
 import { notify } from 'Components/common/notify';
 
+import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
+import mapNewToOldProductCard from 'Utils/converters/productCard';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -13,8 +15,6 @@ import { getApiCDNSearchUrl } from 'Utils/urlUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import mapNewToOldProductCard from 'Utils/converters/productCard';
-import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
 
 export const fetchSearchResults =
 	({

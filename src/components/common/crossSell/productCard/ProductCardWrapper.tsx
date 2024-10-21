@@ -79,7 +79,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 	(props: IProductCardWrapper) => {
 		const {
 			baseTourGroupId,
-			isCardExpanded,
+			isCardSelected,
 			tourGroupId,
 			updateSelectedTourGroupId,
 			selectedCardTourGroupId,
@@ -88,7 +88,6 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 		} = props;
 
 		const dispatch = useDispatch();
-
 		const overflowContainerRef = useRef<HTMLDivElement>(null);
 
 		const {
@@ -149,9 +148,13 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 		}, [dispatch, tourGroupId]);
 
 		const {
+			baseExperienceBooking,
+			baseExperiencePriceProfile,
 			baseExperienceSelectedDate,
 			checkoutMetadata,
+			currencyCode,
 			groupSize,
+			isFlexibleStart,
 			isPriceFetching,
 			isProductFetching,
 			language,
@@ -159,13 +162,11 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			productCalendarInventoryData,
 			productDetails,
 			selectedDate,
+			selectedInventoryType,
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
 			selectionMap,
-			selectedInventoryType,
-			isFlexibleStart,
-			currencyCode,
 		} = useStoreData(tourGroupId, baseTourGroupId);
 
 		const trackMoreDetailsClicked = () => {
@@ -310,21 +311,23 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			sortedTours,
 			sortedTimeSlots,
 		} = useProductSelectionManager({
+			analyticsProps: recommendationProductCommonAnalyticsProps,
+			baseExperienceBooking,
+			baseExperiencePriceProfile,
 			baseExperienceSelectedDate,
 			checkoutMetadata,
-			pricingDetails,
+			closeTimeSelectionDrawer,
+			closeVariantSelectionDrawer,
+			isCardSelected,
 			language,
-			productDetails,
+			pricingDetails,
 			productCalendarInventoryData,
-			tourGroupId,
-			isCardExpanded,
+			productDetails,
 			selectedDate,
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
-			analyticsProps: recommendationProductCommonAnalyticsProps,
-			closeTimeSelectionDrawer,
-			closeVariantSelectionDrawer,
+			tourGroupId,
 		});
 
 		const { updateCartItems, isCartUpdateLoading } = useUpsertCart();
@@ -488,7 +491,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			priceProfile?.priceProfileType === PROFILE_TYPE.PER_PERSON;
 
 		const cumulativeRetailPrice = useMemo(() => {
-			if (priceProfile && isCardExpanded) {
+			if (priceProfile && isCardSelected) {
 				return getCumulativeOriginalPrice(
 					priceProfile,
 					selectionMap,
@@ -497,7 +500,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			}
 
 			return null;
-		}, [groupSize, isCardExpanded, priceProfile, selectionMap]);
+		}, [groupSize, isCardSelected, priceProfile, selectionMap]);
 
 		const swipeSheetPropsAndContent: TSwipeSheetPropsAndContent =
 			/* to be able to maintain a single-instance of swipe-sheet */
@@ -624,7 +627,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			]);
 
 		const shouldShowCardExpandedState = Boolean(
-			isCardExpanded &&
+			isCardSelected &&
 				!isSelectionLoading &&
 				productDetails &&
 				pricingDetails,
@@ -642,42 +645,47 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackExpandedCardViewed,
 		]);
 
+		const commonProductCardProps = {
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			isCardSelected,
+			isSelectionLoading,
+			shouldShowCardExpandedState,
+			trackScrollIntoView: trackCardScrolledIntoView,
+			onProductCardSelected,
+			priceProfile,
+			pricingDetails,
+			paxValidation,
+			productRank,
+			tourGroupId,
+			selectionMap,
+			addItemToCartSelections,
+		};
+
 		return (
 			<>
 				<ProductCard
-					addItemToCartSelections={addItemToCartSelections}
 					cumulativeFinalPrice={cumulativeRetailPrice}
 					groupSize={groupSize}
-					isCardExpanded={isCardExpanded}
 					isCartUpdateLoading={isCartUpdateLoading}
 					isCollapsed={isCollapsed}
 					isFlexibleStart={isFlexibleStart}
 					isPriceFetching={isPriceFetching}
-					isSelectionLoading={isSelectionLoading}
 					isToastAnimationShown={isToastAnimationShown}
 					onDateChange={onDateChange}
-					onProductCardSelected={onProductCardSelected}
 					openCalendar={openCalendar}
 					openPaxSelectionDrawer={openPaxSelectionDrawer}
 					openProductDetailsDrawer={openProductDetailsDrawer}
 					openTimeSelectionDrawer={openTimeSelectionDrawer}
 					openVariantSelectionDrawer={openVariantSelectionDrawer}
-					paxValidation={paxValidation}
-					priceProfile={priceProfile}
-					productRank={productRank}
-					selectedDate={selectedDate}
 					selectedInventoryType={selectedInventoryType}
-					selectedTime={selectedTime}
-					selectedTourId={selectedTourId}
 					selectedVariantId={selectedVariantId}
-					selectionMap={selectionMap}
-					shouldShowCardExpandedState={shouldShowCardExpandedState}
 					showGreenStrip={showGreenStrip}
 					sortedTours={sortedTours}
 					timeSlots={sortedTimeSlots}
-					tourGroupId={tourGroupId}
-					trackScrollIntoView={trackCardScrolledIntoView}
 					variants={productDetails?.variants}
+					{...commonProductCardProps}
 					{...restProps}
 				/>
 				<Conditional if={isCalendarOpen}>

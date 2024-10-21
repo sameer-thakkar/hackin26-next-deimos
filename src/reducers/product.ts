@@ -18,6 +18,7 @@ export interface State extends DefaultRootState {
 		};
 	};
 	productPageExperimentVariant: string | null;
+	productFeatureFlags: { [id: string | number]: Record<string, boolean> };
 }
 
 export const initialState: State = {
@@ -27,6 +28,7 @@ export const initialState: State = {
 	byIdInEnglish: {},
 	status: { isFetching: { byId: {}, byIds: {} } },
 	productPageExperimentVariant: null,
+	productFeatureFlags: {},
 };
 
 const addProductCardsToState = (state: State, productCards: any) => {
@@ -160,6 +162,16 @@ export const productStore = (state = initialState, action: any) => {
 			return {
 				...state,
 				byId: { ...(state?.byId ?? {}), ...productsJson },
+			};
+		}
+		case ActionTypes.SET_PRODUCT_FEATURE_FLAGS: {
+			const { id, featureFlags } = action;
+			return {
+				...state,
+				productFeatureFlags: {
+					...state.productFeatureFlags,
+					[String(id)]: featureFlags,
+				},
 			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT_CONTENT_TRANSLATED: {

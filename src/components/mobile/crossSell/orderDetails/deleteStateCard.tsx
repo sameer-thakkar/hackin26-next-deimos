@@ -62,11 +62,13 @@ export const DeleteConfirmationState = ({
 	imgUrl,
 	onKeepClick,
 	onRemoveClick,
+	removeTitle,
 	removeSubContent,
 }: {
 	imgUrl: string;
 	onKeepClick: () => void;
 	onRemoveClick: () => void;
+	removeTitle: string;
 	removeSubContent: string;
 }) => {
 	const imgixImgUrl = getImgixUrl({
@@ -74,6 +76,7 @@ export const DeleteConfirmationState = ({
 		height: 120,
 		quality: 25,
 	});
+
 	return (
 		<DeleteStateWrapper>
 			<ImageContainer>
@@ -89,9 +92,7 @@ export const DeleteConfirmationState = ({
 				/>
 			</ImageContainer>
 			<ContentWrapper>
-				<div className='heading'>
-					{strings.RECOMMENDATIONS_PAGE.REMOVE_EXPERIENCE}
-				</div>
+				<div className='heading'>{removeTitle}</div>
 				<div className='content'>{removeSubContent}</div>
 			</ContentWrapper>
 			<CtaWrapper>

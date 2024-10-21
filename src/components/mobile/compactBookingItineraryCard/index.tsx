@@ -119,7 +119,7 @@ export const BookingItineraryCard = ({
 	showTimerStrip,
 	renderCheckoutTimeRemaining,
 }: BookingItineraryCardPropsType) => {
-	const { getBookingCardInfo, priceSavedAsString } =
+	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext({ seatNumbers, id });
 	const { priceAsString } = useBreakupContext({ id });
 	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');
@@ -143,9 +143,12 @@ export const BookingItineraryCard = ({
 		const cookies = cookie.get();
 		const hsid = cookies[COOKIE.SANDBOX_ID];
 
-		const experimentName = EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
+		const experimentName = isAddOnFlow
+			? EXPERIMENT_NAMES.ADD_ON_EXPERIMENT
+			: EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
+
 		const experimentVariant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT,
+			experimentName,
 			hsid,
 			true,
 		);
@@ -155,7 +158,7 @@ export const BookingItineraryCard = ({
 			'Experiment Variant': experimentVariant,
 			'Number of TGIDs in Cart': bookingTgids?.length,
 		};
-	}, [bookingTgids?.length]);
+	}, [bookingTgids?.length, isAddOnFlow]);
 
 	const closeSwipeSheet = (position: string) => {
 		trackEvent({
@@ -247,6 +250,7 @@ export const BookingItineraryCard = ({
 					disableDelete
 					isBillableCurrencyBannerVisible
 					isTotalPayableSticky
+					isAddOnFlow={Boolean(isAddOnFlow)}
 				/>
 			</RenderOneOf>
 			<Conditional if={!!paymentButton}>
