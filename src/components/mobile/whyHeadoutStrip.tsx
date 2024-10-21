@@ -28,7 +28,7 @@ export const WhyHeadoutContainer = styled.div<{
 	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '3rem'};
 
 	&.is-collections-page {
-		margin-top: 0;
+		margin: 0 1rem 3rem 1rem;
 	}
 
 	.payment-section-wrapper + & {

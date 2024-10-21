@@ -11,7 +11,12 @@ import { Button } from '@headout/eevee';
 import { Pill } from '@headout/espeon/components';
 import { COLORS } from '@headout/fresh-aer';
 
+import {
+	MobileBlogsContainer,
+	SectionHeading as BlogsSectionHeading,
+} from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
+import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -21,13 +26,17 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
+import {
+	Heading as ReviewSectionHeading,
+	MobileCarousel,
+} from 'Components/common/reviewSection/style';
 import SkeletonLoader from 'Components/common/skeletonLoader';
+import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
 
-import useABTesting from 'Hooks/useABTesting';
 import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
 import {
 	sendVariableToDataLayer,
@@ -86,9 +95,6 @@ const ProductCardGrid = dynamic(
 	() => import('Components/common/productCardGrid'),
 );
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const DescriptiveProductCards = dynamic(
-	() => import('Containers/mobile/descriptiveProductCards'),
-);
 const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
 );
@@ -155,22 +161,64 @@ const CollectionWrapper = styled.div`
 	.blogs-carousel-container {
 		margin-bottom: -3rem;
 	}
+
 	${TopAttractionSectionWrapper} {
 		margin-top: 0;
+
+		.core-section-header-container {
+			padding: 0 1rem 0.75rem 1rem;
+		}
+	}
+
+	.download-section-container {
+		margin: 0 1rem 3rem;
+	}
+
+	.long-form-wrapper {
+		padding: 0 1rem 3rem;
+	}
+
+	${BlogsSectionHeading} {
+		margin-left: 1rem;
+	}
+
+	${MobileBlogsContainer} {
+		padding: 0 1rem;
+	}
+
+	${ThingsToDoSectionWrapper} {
+		.feed-section-header-title {
+			margin: 0 1rem;
+		}
+	}
+
+	.first-cat-tab {
+		margin-left: 1rem !important;
+	}
+
+	${ReviewSectionHeading},
+	${SubCategoriesContainer} {
+		padding: 0 1rem;
+	}
+
+	${MobileCarousel} {
+		padding: 0 0.25rem;
 	}
 `;
 
 const ExploreSectionContainer = styled.div`
-	margin: 0 1.5rem;
+	margin: 0 1rem;
 	display: flex;
 	flex-direction: column;
 
 	&.explore-collections {
-		margin: 2rem 1.5rem 0 1.5rem;
+		margin: 2rem 1rem 0 1rem;
 	}
+
 	&.about-poi {
 		margin-block-start: 3rem;
-		margin-block-end: 1.5rem;
+		margin-block-end: 1rem;
+
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			@media (min-width: 768px) {
@@ -180,13 +228,31 @@ const ExploreSectionContainer = styled.div`
 	}
 	&.why-visit,
 	&.highlights {
-		margin-block-start: 1.5rem;
+		margin-block-start: 1rem;
 		margin-block-end: 0.875rem;
 		margin-inline: 0;
 	}
 
 	.product-list-wrapper .product-grid-wrapper {
 		padding: 0;
+	}
+
+	.core-section-header-container {
+		padding: 0;
+	}
+
+	.mweb-container {
+		.heading-text {
+			margin-inline: 1rem !important;
+		}
+
+		.carousel-card {
+			&:first-child {
+				margin-inline-start: 1rem;
+			}
+
+			scroll-margin-left: 1rem;
+		}
 	}
 `;
 
@@ -197,7 +263,7 @@ const RevampedFilterSection = styled.div`
 `;
 
 const RevampedCardSection = styled.div`
-	padding: 2rem 1.5rem 1.5rem;
+	padding: 2rem 1rem 1rem;
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -223,7 +289,7 @@ const RevampedEmptySection = styled.div`
 const PinnedSection = styled.div<{
 	highlightedCard?: boolean;
 }>`
-	padding: 2rem 1.5rem 1.5rem;
+	padding: 2rem 1rem 1rem;
 	${({ highlightedCard }) =>
 		highlightedCard &&
 		css`
@@ -236,8 +302,8 @@ const PinnedSection = styled.div<{
 		css`
 			&::after {
 				position: absolute;
-				left: 1.5rem;
-				right: 1.5rem;
+				left: 1rem;
+				right: 1rem;
 				bottom: -0.625rem;
 				content: '';
 				display: block;
@@ -249,7 +315,7 @@ const PinnedSection = styled.div<{
 
 const HeadingSection = styled.div`
 	margin-top: 2rem;
-	padding: 0 1.5rem;
+	padding: 0 1rem;
 
 	.collection-name {
 		color: ${colors.GREY['44']};
@@ -343,7 +409,7 @@ const CarouselSectionContainer = styled.div`
 		flex-direction: column;
 
 		.core-section-text-container {
-			margin: 0 0 1.5rem 1.5rem;
+			margin: 0 0 1rem 1rem;
 		}
 	}
 
@@ -364,8 +430,8 @@ const SpaceBlock = styled.div`
 const BreadCrumbContainer = styled.div`
 	margin: 0.5rem 0 0;
 
-	.bread-crumb-wrapper {
-		padding: 0 1.5rem;
+	ol {
+		padding: 0 1rem;
 	}
 `;
 
@@ -374,11 +440,15 @@ const FeedSectionContainer = styled.div`
 	position: relative;
 
 	.core-section-header {
-		margin: 0 1.5rem 1.5rem;
+		margin: 0 1rem 1.5rem;
 	}
 
 	> .view-all .nearby-cities-see-all {
 		top: 0.25rem;
+	}
+
+	.circular-categories-wrapper {
+		padding: 0 0.675rem 0.625rem;
 	}
 `;
 

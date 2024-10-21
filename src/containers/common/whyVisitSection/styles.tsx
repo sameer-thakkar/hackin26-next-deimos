@@ -9,7 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const StyledContainer = styled.div`
 	.container {
 		@media (max-width: 768px) {
-			padding-inline: 1.5rem;
+			padding-inline: 1rem;
 		}
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -21,7 +21,7 @@ export const StyledContainer = styled.div`
 	.carousel-container {
 		margin-block-start: 0.375rem;
 		@media (min-width: 768px) {
-			margin-block-start: 1.5rem;
+			margin-block-start: 1rem;
 		}
 	}
 `;
@@ -55,10 +55,10 @@ export const StyledMwebCarousel = styled.div`
 		scroll-margin-left: 0.75rem;
 
 		@media (max-width: 768px) {
-			scroll-margin-left: 1.5rem;
+			scroll-margin-left: 1rem;
 		}
 		&:first-child {
-			margin-inline-start: 1.5rem;
+			margin-inline-start: 1rem;
 		}
 	}
 `;

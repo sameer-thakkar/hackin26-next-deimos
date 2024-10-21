@@ -3,14 +3,12 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import Image from 'Components/common/image';
-
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledFunFactsContainer = styled.div`
 	width: 100%;
-	padding-block-start: 1.5rem;
+	padding-block-start: 1rem;
 	padding-block-end: 0.875rem;
 	position: relative;
 	@media (min-width: 768px) {
@@ -27,7 +25,7 @@ export const StyledFunFactsContainer = styled.div`
 			display: flex;
 			flex-direction: column;
 			gap: 0.5rem;
-			padding-inline: 1.5rem;
+			padding-inline: 1rem;
 			@media (min-width: 768px) {
 				position: relative;
 				z-index: 1;
@@ -86,7 +84,7 @@ export const StyledFunFactsContainer = styled.div`
 	.carousel-container {
 		width: 100%;
 		@media (min-width: 768px) {
-			width: calc(100% + 24px);
+			width: calc(100% + 16px);
 			transform: translateX(-12px);
 		}
 	}
@@ -123,7 +121,7 @@ export const StyledBgImg = styled.div<{ src: string }>`
 export const StyledCardGrid = styled.div`
 	display: grid;
 	grid-template-columns: repeat(3, minmax(24rem, 1fr));
-	gap: 1.5rem;
+	gap: 1rem;
 `;
 
 export const StyledMwebCarousel = styled.div`
@@ -132,10 +130,10 @@ export const StyledMwebCarousel = styled.div`
 	gap: 16px;
 	padding-block-end: 0.625rem;
 	.fact-card:first-child {
-		margin-inline-start: 24px;
+		margin-inline-start: 16px;
 	}
 	.fact-card:last-child {
-		margin-inline-end: 24px;
+		margin-inline-end: 16px;
 	}
 	&::-webkit-scrollbar {
 		display: none;

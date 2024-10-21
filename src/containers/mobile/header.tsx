@@ -43,6 +43,7 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isCollectionUrl,
 	isExperiencePageUrl,
 } from 'Utils/urlUtils';
 
@@ -98,6 +99,7 @@ const StyledMobileHeader = styled.header<{
 	$transparentBg?: boolean;
 	$currentPage?: string;
 	$isAtTop?: boolean;
+	$isCollectionPage?: boolean;
 }>`
 	&.mobile-header {
 		position: sticky;
@@ -113,7 +115,9 @@ const StyledMobileHeader = styled.header<{
 			$currentPage === PAGE_TYPE.MANAGE_BOOKING
 				? `100`
 				: `100001`};
-		padding: 0 1.5rem;
+		padding: 0
+			${({ $currentPage }) =>
+				$currentPage === PAGE_TYPE.COLLECTION ? 1 : 1.5}rem;
 		outline-color: ${({ $isAtTop, $transparentBg }) =>
 			$isAtTop || $transparentBg ? 'transparent' : colors.GREY.EB};
 		outline-width: ${({ $isAtTop, $transparentBg }) =>
@@ -558,7 +562,6 @@ class HeaderElements extends React.Component<
 			router,
 			transparentBar,
 			className = '',
-			isCityPageRevamped,
 			isAtTop,
 		} = this.props;
 		const { activeModal } = this.props;

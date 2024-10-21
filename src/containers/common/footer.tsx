@@ -38,6 +38,7 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isCollectionUrl,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
@@ -250,11 +251,11 @@ const FooterHeader = styled.div`
 	}
 `;
 
-const FooterContent = styled.div`
+const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
 	display: grid;
 	margin: auto;
 	grid-auto-rows: auto;
-	padding: 0rem 1.5rem;
+	padding: 0 ${({ $isCollectionPage }) => ($isCollectionPage ? 1 : 1.5)}rem;
 	width: 100%;
 
 	a {
@@ -510,7 +511,9 @@ const FooterElements = (props: FooterElementsProps) => {
 					/>
 				</FooterHeader>
 
-				<FooterContent>
+				<FooterContent
+					$isCollectionPage={isCollectionUrl(location.pathname)}
+				>
 					<FooterBlock className='help-1'>
 						<FooterHeading>
 							<LSpan>

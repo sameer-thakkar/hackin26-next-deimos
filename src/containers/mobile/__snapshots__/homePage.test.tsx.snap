@@ -1551,7 +1551,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c104.is-collections-page {
-  margin-top: 0;
+  margin: 0 1rem 3rem 1rem;
 }
 
 .payment-section-wrapper + .c103 {
