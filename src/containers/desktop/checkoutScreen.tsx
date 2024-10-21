@@ -63,7 +63,6 @@ import {
 	getPrimaryUserTraitsFromBooking,
 	getSelectedInventory,
 	isOnRequest,
-	showCustomCheckoutCTACopy,
 } from 'Utils/bookingUtils';
 import {
 	getUpdatedUserFieldCount,
@@ -93,7 +92,7 @@ import {
 	getPaymentMethodInfo,
 	hasRedirectedFromPaymentFlow,
 } from 'Utils/paymentUtils';
-import { getPrimaryCollectionId, hasComboVariants } from 'Utils/productUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 import {
 	isRecaptchaEnabledTGID,
 	recaptchaValidateUser,
@@ -119,7 +118,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
-	C1_COLLECTION_SKIPPED_CTA_EXPT,
 	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
@@ -130,7 +128,6 @@ import {
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
-	TGID_SKIPPED_FOR_CTA_EXP,
 	TOUR_PROPERTIES,
 	TOURID_WITH_FEES,
 } from 'Constants/constants';
@@ -461,7 +458,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			location,
 			hsid,
 			isFetchingBreakup,
-			lang,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -601,21 +597,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					const shouldTrackFeesExperiment = TOURID_WITH_FEES.includes(
 						Number(selectedTourId),
 					);
-
-					if (
-						(lang === 'de' || lang === 'it') &&
-						!TGID_SKIPPED_FOR_CTA_EXP.includes(
-							Number(product?.id),
-						) &&
-						!C1_COLLECTION_SKIPPED_CTA_EXPT.includes(
-							Number(getPrimaryCollectionId(product)),
-						)
-					) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.DE_IT_CTA_COPY,
-							hsid,
-						);
-					}
 
 					if (shouldTrackFeesExperiment) {
 						getABTestingVariantBySandboxId(
@@ -1247,15 +1228,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => {
-		const { lang, hsid } = this.props;
+		const { lang } = this.props;
 		const { selectionMap, profileType, groupSize, product } =
 			this.getProcessedData();
-		const showCustomCheckoutCTA = showCustomCheckoutCTACopy({
-			lang,
-			hsid,
-			tgid: product?.id,
-			collectionId: getPrimaryCollectionId(product),
-		});
 
 		let deactivated = false;
 		if (!this.isCombo) {
@@ -1278,11 +1253,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						className='product-checkout-button'
 						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonLockStatus={this.getBookButtonLockStatus()}
-						bookButtonText={
-							showCustomCheckoutCTA
-								? strings.CUSTOM_CTA_EXPERIMENT_TEXT
-								: getBookButtonText()
-						}
+						bookButtonText={getBookButtonText()}
 						showLock
 						paymentMethod={this.state.paymentMethod}
 						flowType={product?.flowType}
@@ -1358,8 +1329,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
-			lang,
-			hsid,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1381,14 +1350,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tourId: selectedTourId,
 		});
 		const childrenProps = this.getChildrenProps();
-		const bookButtonText = showCustomCheckoutCTACopy({
-			lang,
-			hsid,
-			tgid: product?.id,
-			collectionId: getPrimaryCollectionId(product),
-		})
-			? strings.CUSTOM_CTA_EXPERIMENT_TEXT
-			: getBookButtonText();
+		const bookButtonText = getBookButtonText();
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const dismissTimeoutModal = () => {

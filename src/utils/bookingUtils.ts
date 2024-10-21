@@ -54,7 +54,6 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
-	C1_COLLECTION_SKIPPED_CTA_EXPT,
 	DAY_MONTH_DATE_YEAR_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -67,16 +66,13 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
-	TGID_SKIPPED_FOR_CTA_EXP,
 	THREE_DS_REDIRECT_TYPE,
 	TOUR_PROPERTIES,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
 import { getClarityUrl } from './clarityUtils';
 import PlatformUtils from './platformUtils';
@@ -1949,28 +1945,5 @@ export const getTotalGuestTypeCount = (booking: any) => {
 		(acc: number, selectionValue: number) =>
 			selectionValue > 0 ? acc + 1 : acc,
 		0,
-	);
-};
-
-export const showCustomCheckoutCTACopy = ({
-	lang,
-	hsid,
-	tgid,
-	collectionId,
-}: {
-	lang?: string;
-	hsid?: string;
-	tgid?: string | number;
-	collectionId?: string | number;
-}) => {
-	return (
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.DE_IT_CTA_COPY,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT &&
-		(lang === 'de' || lang === 'it') &&
-		!TGID_SKIPPED_FOR_CTA_EXP.includes(Number(tgid)) &&
-		!C1_COLLECTION_SKIPPED_CTA_EXPT.includes(Number(collectionId))
 	);
 };

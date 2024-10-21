@@ -38,10 +38,7 @@ import {
 	isExternalSeatmapProduct,
 	loadRecaptchaSdk,
 } from 'Utils/bookingFlowUtils';
-import {
-	getPrimaryUserTraitsFromBooking,
-	showCustomCheckoutCTACopy,
-} from 'Utils/bookingUtils';
+import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import {
 	getUpdatedUserFieldCount,
 	validateBookingData,
@@ -53,10 +50,9 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
-import { getPrimaryCollectionId, hasComboVariants } from 'Utils/productUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 import {
 	isRecaptchaEnabledTGID,
 	recaptchaValidateUser,
@@ -76,18 +72,15 @@ import {
 	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
-	C1_COLLECTION_SKIPPED_CTA_EXPT,
 	EXPRESS_CHECKOUT_OPTIONS,
 	LIVE_PRICING,
 	LOG_CATEGORIES,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	RESERVATION_SESSION_STORAGE_KEY,
-	TGID_SKIPPED_FOR_CTA_EXP,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -238,9 +231,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			product,
 			location,
-			hsid,
 			breakup,
-			lang,
 		} = this.props as any;
 
 		const {
@@ -318,21 +309,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
-
-					if (
-						(lang === 'de' || lang === 'it') &&
-						!TGID_SKIPPED_FOR_CTA_EXP.includes(
-							Number(product?.id),
-						) &&
-						!C1_COLLECTION_SKIPPED_CTA_EXPT.includes(
-							Number(getPrimaryCollectionId(product)),
-						)
-					) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.DE_IT_CTA_COPY,
-							hsid,
-						);
-					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
@@ -615,19 +591,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	getButtonText = () => getBookButtonText() || strings.CPCB_CONFIRM_N_PAY;
 
 	getButtonAction = () => {
-		const { lang, hsid, product } = this.props;
-		const showCustomCheckoutCTA = showCustomCheckoutCTACopy({
-			lang,
-			hsid,
-			tgid: product.id,
-			collectionId: getPrimaryCollectionId(product),
-		});
-
 		return {
 			callToAction: this.state.isBookingDetailsError
-				? showCustomCheckoutCTA
-					? strings.CUSTOM_CTA_EXPERIMENT_TEXT
-					: strings.CPCB_CONFIRM_N_PAY
+				? strings.CPCB_CONFIRM_N_PAY
 				: this.getButtonText(),
 			onClickCallback: this.onClickBook,
 		};

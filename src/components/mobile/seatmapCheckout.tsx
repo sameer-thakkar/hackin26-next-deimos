@@ -20,7 +20,6 @@ import {
 	getAnalyticsFlowType,
 	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
-import { showCustomCheckoutCTACopy } from 'Utils/bookingUtils';
 import {
 	validateBookingData,
 	validateUserFieldsInBookingData,
@@ -30,9 +29,7 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
-import { getPrimaryCollectionId } from 'Utils/productUtils';
 import {
 	scrollToFirstInputError,
 	scrollToPaymentMethodsContainer,
@@ -42,12 +39,9 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	BOOKING_STATUS,
-	C1_COLLECTION_SKIPPED_CTA_EXPT,
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
-	TGID_SKIPPED_FOR_CTA_EXP,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import CheckoutInformationalBanner from '../common/informationalBanner';
@@ -101,8 +95,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			product,
-			lang,
-			hsid,
 		} = this.props as any;
 		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
 			this.state;
@@ -132,21 +124,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
-
-					if (
-						(lang === 'de' || lang === 'it') &&
-						!TGID_SKIPPED_FOR_CTA_EXP.includes(
-							Number(product?.id),
-						) &&
-						!C1_COLLECTION_SKIPPED_CTA_EXPT.includes(
-							Number(getPrimaryCollectionId(product)),
-						)
-					) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.DE_IT_CTA_COPY,
-							hsid,
-						);
-					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
@@ -321,14 +298,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	getButtonAction = () => ({
-		callToAction: showCustomCheckoutCTACopy({
-			hsid: this.props.hsid,
-			lang: this.props.lang,
-			tgid: this.props.product?.id,
-			collectionId: getPrimaryCollectionId(this.props.product),
-		})
-			? strings.CUSTOM_CTA_EXPERIMENT_TEXT
-			: strings.CPCB_CONFIRM_N_PAY,
+		callToAction: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
 
