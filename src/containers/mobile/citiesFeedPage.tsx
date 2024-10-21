@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -10,44 +10,25 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import withCookies from 'HOC/withCookies';
 
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
-import {
-	Container,
-	Heading as PersonaAffinityHeading,
-} from 'Containers/common/personaAffinity/entryBox/styles';
 
-import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
-import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/common/reviewSection';
-import {
-	Heading as ReviewHeading,
-	MobileCarousel,
-} from 'Components/common/reviewSection/style';
 import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
-import { StyledCollectionCardRating } from 'Components/mobile/collectionCard';
 import DownloadSection from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import TopAttractionSection, {
-	FeedSectionHeader,
-} from 'Components/mobile/topAttractionSection';
+import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import TopExperiencesSection from 'Components/mobile/topExperiencesSection';
-import { CitiesPageHeadingSection } from 'Components/mobile/topExperiencesSection/styles';
-import WhyHeadoutStrip, {
-	WhyHeadoutContainer,
-} from 'Components/mobile/whyHeadoutStrip';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
@@ -55,11 +36,7 @@ import {
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import {
-	getCityImage,
-	getGlobalPageUrlAsPath,
-	getSectionTabInfos,
-} from 'Utils/cityUtils';
+import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -72,7 +49,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -98,13 +74,11 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import CityBanner from './cityBanner';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
@@ -117,13 +91,6 @@ const PersonaAffinityEntryBox = dynamic(
 		import(
 			/* webpackChunkName: 'PersonaAffinityEntryBox' */ 'Containers/common/personaAffinity/entryBox'
 		),
-);
-const CityPageProductFeed = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CityPageProductFeed' */ 'Containers/mobile/cityPageProductFeed'
-		),
-	{ ssr: false },
 );
 const SectionsTabCarousel = dynamic(
 	() =>
@@ -207,8 +174,6 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const isUser = useSelector(state => !isBot(state));
-
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -242,10 +207,6 @@ const CitiesPageElements = ({
 	const toursLink = `${
 		paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
-
-	const toursHref = `${
-		paramLang && paramLang !== 'en' ? '/[lang]' : ''
-	}/tours/[city]`;
 
 	const trackCategoryTabClick = ({
 		sectionTabInfo,
@@ -294,7 +255,7 @@ const CitiesPageElements = ({
 				/>
 				<TopExperiencesSection
 					cityDisplayName={cityDisplayName}
-					toursHref={toursHref}
+					toursHref={toursLink}
 					availableRecommendedProductIds={
 						availableRecommendedProductIds
 					}
