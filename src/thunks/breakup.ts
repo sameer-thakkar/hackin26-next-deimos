@@ -5,10 +5,11 @@ import {
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
 import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import { log } from 'Utils/logUtils';
+import { getStackTrace, log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
 import { getBreakup, getProduct, getSandboxID } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -88,6 +89,18 @@ export const fetchBreakup =
 			  });
 
 		if (!breakupRequest) return;
+
+		if (!breakupRequest?.variantBookingBreakupRequestList?.[0]?.variantId) {
+			const trace = getStackTrace();
+			sendCoralogixLog({
+				title: 'BreakupAPI-variantId-missing',
+				severity: 'WARNING',
+				metaData: {
+					request: breakupRequest,
+					trace,
+				},
+			});
+		}
 
 		const baseRequest = getPostRequest(breakupRequest, {
 			...(TOURID_WITH_FEES.includes(Number(selectedTourId)) && {

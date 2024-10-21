@@ -1,6 +1,5 @@
 import { notify } from 'Components/common/notify';
 
-import { trackEvent } from 'Utils/analytics';
 import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -70,20 +69,6 @@ export const fetchPaymentGateway =
 				methodName: 'fetchPaymentGateway',
 			});
 		}
-
-		trackEvent({
-			eventName: 'Payment Gateway API - Tracking',
-			tourGroupId: ids.join(','),
-			userCountry: userCountryCode,
-			applePay: applePaySupport,
-			gpay: googlePaySupport,
-			tourCity,
-			paymentGatewayURL: url,
-			browserURL:
-				typeof window !== 'undefined'
-					? window.location.href
-					: 'called from server',
-		});
 
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())

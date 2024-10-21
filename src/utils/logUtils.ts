@@ -47,3 +47,12 @@ export const formatLog = (message: any, meta: any) => {
 export const isLogEnabled = () => {
 	return process.env.LOG === 'enable';
 };
+
+export const getStackTrace = () => {
+	try {
+		// Dummy error to get stack trace
+		throw new Error('stack trace');
+	} catch (error: any) {
+		return error.stack;
+	}
+};
