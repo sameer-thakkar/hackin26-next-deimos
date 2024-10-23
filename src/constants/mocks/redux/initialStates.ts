@@ -252,7 +252,12 @@ export const hifiReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
-		productFeatureFlags: {},
+		productFeatureFlags: {
+			'3023': {
+				addOnEnabled: false,
+				crossSellEnabled: false,
+			},
+		},
 	},
 	bookings: {
 		'3023': {
@@ -341,7 +346,12 @@ export const lofiReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
-		productFeatureFlags: {},
+		productFeatureFlags: {
+			'508': {
+				addOnEnabled: false,
+				crossSellEnabled: false,
+			},
+		},
 	},
 	bookings: {
 		'508': {
@@ -2130,7 +2140,12 @@ export const comboReduxInitialState = {
 			},
 		},
 		productPageExperimentVariant: null,
-		productFeatureFlags: {},
+		productFeatureFlags: {
+			'17798': {
+				addOnEnabled: false,
+				crossSellEnabled: false,
+			},
+		},
 	},
 	bookings: {
 		'17798': {
