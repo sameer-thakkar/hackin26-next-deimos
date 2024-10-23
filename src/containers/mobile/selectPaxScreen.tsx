@@ -48,7 +48,6 @@ import {
 import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -87,9 +86,8 @@ import {
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
-	TOURID_WITH_FEES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -337,7 +335,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, product, hsid } = this.props;
+		const { id, booking, product } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const flowType = isMultiVariant
@@ -362,21 +360,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			tourId: selectedTourId,
 			'Flow Type': flowType,
 		});
-
-		const shouldTrackFeesExperiment = TOURID_WITH_FEES.includes(
-			Number(selectedTourId),
-		);
-
-		if (shouldTrackFeesExperiment) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
-				hsid,
-				false,
-				{
-					'Tour ID': selectedTourId,
-				},
-			);
-		}
 	};
 
 	renderContents = () => {

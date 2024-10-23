@@ -11,7 +11,6 @@ import {
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
@@ -21,7 +20,7 @@ import {
 	fetchPaymentToken,
 	handleChargeAction,
 } from 'Utils/paymentUtils';
-import { getBreakup, getSandboxID } from 'Utils/stateUtils';
+import { getBreakup } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -52,9 +51,7 @@ import {
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
-	TOURID_WITH_FEES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 interface IBookingRequest {
@@ -247,14 +244,6 @@ const createBooking =
 		const { cardHolderName, cardLast4, cardFirst6, encryptedCardDetails } =
 			paymentCard;
 
-		const hsid = getSandboxID(getState());
-		const shouldRemoveBookingFeesExperimentResolution =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
-				hsid,
-				true,
-			)?.toUpperCase();
-
 		if (paymentToken) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
@@ -300,10 +289,6 @@ const createBooking =
 			}),
 			...(partnerTraceID && {
 				[CUSTOM_HEADER.PARTNER_TRACE_ID]: partnerTraceID,
-			}),
-			...(TOURID_WITH_FEES.includes(Number(booking?.selectedTourId)) && {
-				[CUSTOM_HEADER.HEADOUT_FEES]:
-					shouldRemoveBookingFeesExperimentResolution,
 			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 			[CUSTOM_HEADER.FINGERPRINT]:

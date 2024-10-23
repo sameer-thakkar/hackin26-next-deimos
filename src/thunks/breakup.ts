@@ -6,12 +6,11 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getStackTrace, log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
-import { getBreakup, getProduct, getSandboxID } from 'Utils/stateUtils';
+import { getBreakup, getProduct } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -25,12 +24,9 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import {
 	COUPON_ERROR,
-	CUSTOM_HEADER,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
-	TOURID_WITH_FEES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 export const fetchBreakup =
 	({
@@ -51,15 +47,8 @@ export const fetchBreakup =
 	}) =>
 	(dispatch: any, getState: () => any) => {
 		const promoCode = booking?.promoObject?.promoCode;
-		const { selectedVariantId, selectedTourId } = booking;
+		const { selectedVariantId } = booking;
 		const isCombo = isComboVariant(pricing, selectedVariantId);
-		const hsid = getSandboxID(getState());
-		const shouldRemoveBookingFeesExperimentResolution =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REMOVE_BOOKING_FEES_EXPERIMENT,
-				hsid,
-				true,
-			)?.toUpperCase();
 
 		const timestamp = new Date().getTime();
 		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
@@ -102,12 +91,8 @@ export const fetchBreakup =
 			});
 		}
 
-		const baseRequest = getPostRequest(breakupRequest, {
-			...(TOURID_WITH_FEES.includes(Number(selectedTourId)) && {
-				[CUSTOM_HEADER.HEADOUT_FEES]:
-					shouldRemoveBookingFeesExperimentResolution,
-			}),
-		});
+		const baseRequest = getPostRequest(breakupRequest);
+
 		dispatch(incrementAPICount());
 		const request = getBaseRequestOptions(state, baseRequest);
 
