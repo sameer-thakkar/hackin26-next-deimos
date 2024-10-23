@@ -1831,10 +1831,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.58.2":
-  version "1.58.2"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.58.2/5f80b208036335ffe8648881fd9ef58732018473#5f80b208036335ffe8648881fd9ef58732018473"
-  integrity sha512-BdR4MKjQwveQhqaw4hgQmih776amvJIRryXRBVfT8VO2OmAy1fxAuTOYqdgGcziQT7B30g5MjFDCvY+Q1+PEOw==
+"@headout/aqua@1.58.3":
+  version "1.58.3"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.58.3/282923b12a1bdf9d78c64da23acf2b4906479348#282923b12a1bdf9d78c64da23acf2b4906479348"
+  integrity sha512-KvDZeDkkaA/oX4pbgcuXM2J68mwMVLa60MPrjicNiRj20rY1fPg/3HIj3qQBLC/UlWxze16s4NgBEnwSUpk4qw==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
@@ -1844,10 +1844,10 @@
     jotai "^2.8.0"
     react-native-shadow-2 "^6.0.6"
 
-"@headout/brok@1.1.2":
-  version "1.1.2"
-  resolved "https://npm.pkg.github.com/download/@headout/brok/1.1.2/92369d0dbca7f6de8257f0ac3839fdf2c48a03fa#92369d0dbca7f6de8257f0ac3839fdf2c48a03fa"
-  integrity sha512-b3AvhMqRFBx3TadnLSZxr+dM1W/H+cIHqt8o0v8IwAhLkPqJw+RoB7nuKDw/G+zu6o0mP6p6GrTx+PeLOvnCLA==
+"@headout/brok@1.2.1":
+  version "1.2.1"
+  resolved "https://npm.pkg.github.com/download/@headout/brok/1.2.1/ddab92f4c83a833b4584f0d9cbbd88097f0cd294#ddab92f4c83a833b4584f0d9cbbd88097f0cd294"
+  integrity sha512-/g+N6zHiZyJGIRyDAe45W7bIhiOBHo+iaUtNUHUG0cN+mv0HulRo1kpqAs+yyJAxy3O2+avFM66pJ23zNTMOKg==
   dependencies:
     axios "^1.4.0"
 

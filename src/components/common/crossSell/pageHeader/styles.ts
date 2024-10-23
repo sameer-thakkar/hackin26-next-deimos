@@ -30,7 +30,8 @@ export const HeaderWrapper = styled.div<{
 			border-bottom: 1px solid ${COLORS.GRAY.G6};
 		`};
 
-	${({ $disableShadow }) => $disableShadow && `box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);`}
+	${({ $disableShadow }) =>
+		$disableShadow && `box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);`}
 
 	.header-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};

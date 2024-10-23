@@ -170,14 +170,7 @@ export const BookingItineraryCard = ({
 			? strings.RECOMMENDATIONS_PAGE.ADD_ON_PRODUCT_REMOVED
 			: strings.RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED;
 
-		notify.show(
-			notificationMessage,
-			'warning',
-			5000,
-			{},
-			false,
-			'68px',
-		);
+		notify.show(notificationMessage, 'warning', 5000, {}, false, '68px');
 
 		updateCartItems({
 			action: 'delete',
