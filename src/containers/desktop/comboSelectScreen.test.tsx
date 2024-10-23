@@ -41,8 +41,7 @@ describe('select screen >> Combos', () => {
 			screen.getByText('Select number of tickets'),
 		).toBeInTheDocument();
 		expect(screen.getByText(/Total payable: MYR 83.1/)).toBeInTheDocument();
-		const scrollToSecondTourViaCTA =
-			screen.getAllByText('Proceed To Payment');
+		const scrollToSecondTourViaCTA = screen.getAllByText('Next');
 		await userEvent.click(scrollToSecondTourViaCTA.pop() as Element);
 
 		// Combo select >> Itinerary Card
@@ -59,7 +58,7 @@ describe('select screen >> Combos', () => {
 		const dateSelect = screen.getAllByText('Oct 16').pop();
 
 		await userEvent.click(dateSelect as Element);
-		const proceedToPayment = screen.getAllByText('Proceed To Payment');
+		const proceedToPayment = screen.getAllByText('Next');
 		expect(proceedToPayment).not.toBeNull();
 		expect(screen.queryByText('Select a date')).not.toBeInTheDocument();
 

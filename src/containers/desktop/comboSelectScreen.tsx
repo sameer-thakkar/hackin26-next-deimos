@@ -474,14 +474,14 @@ const ComboSelectScreen = ({
 								<Button
 									as={'button'}
 									onClick={handleNextClick}
-									primaryText={strings.PROCEED_TO_PAYMENT}
+									primaryText={strings.NEXT}
 									state={
 										isLiveInventoryCheckInProgress
 											? 'loading'
 											: 'default'
 									}
-									data-qa-marker='proceed-to-payment'
-									data-qa-id='proceed-to-payment'
+									data-qa-marker='next'
+									data-qa-id='next'
 								/>
 							</NextButtonContainer>
 						</TourSelections>
