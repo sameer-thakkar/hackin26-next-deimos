@@ -25,6 +25,10 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	StyledContainer,
+	StyledMwebCarousel,
+} from 'Components/common/proTipsSection/styles';
 import RenderOneOf from 'Components/common/renderOneOf';
 import {
 	Heading as ReviewSectionHeading,
@@ -203,6 +207,26 @@ const CollectionWrapper = styled.div`
 
 	${MobileCarousel} {
 		padding: 0 0.25rem;
+	}
+
+	.product-list-wrapper .product-grid-wrapper {
+		padding: 0 0.5rem 1.5rem 1rem;
+	}
+
+	.top-attractions-carousel-wrapper {
+		padding: 0 0.5rem;
+	}
+
+	${StyledContainer} {
+		.section-container .section-header-container {
+			margin-inline: 16px;
+	 	}
+	}
+
+	${StyledMwebCarousel} {
+		.tips-card:first-child,
+		.tips-card:last-child {
+		margin-inline-start: 16px;
 	}
 `;
 
