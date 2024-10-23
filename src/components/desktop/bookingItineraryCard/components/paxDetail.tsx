@@ -55,7 +55,7 @@ export const PaxDetail = ({
 	shouldShowEachPaxPrice = false,
 	tooltipRef,
 	id,
-	showTourIdBasedBreakup = true,
+	showTourIdBasedBreakup,
 }: {
 	seatNumbers?: string[];
 	isMobile?: boolean;

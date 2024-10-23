@@ -49,7 +49,7 @@ export const DefaultFlowSheet = ({
 	imageUrl,
 	seatNumbers,
 	showTimeSection = true,
-	showTourIdBasedBreakup,
+	showTourIdBasedBreakup = false,
 	tourName,
 	tooltipRef,
 }: {
@@ -105,6 +105,7 @@ export const DefaultFlowSheet = ({
 						showTooltipOnClick
 						shouldShowEachPaxPrice
 						tooltipRef={tooltipRef}
+						showTourIdBasedBreakup={showTourIdBasedBreakup}
 					/>
 				</SelectionContainer>
 			</Conditional>
