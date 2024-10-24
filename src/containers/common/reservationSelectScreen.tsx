@@ -1,4 +1,12 @@
-import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+	createRef,
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import cookie from 'nookies';
@@ -313,6 +321,7 @@ const BroadwaySelectPage = ({
 	} = booking;
 
 	const [isExperiment, toggleExperiment] = useState<boolean | null>(null);
+	const [fetchedSvg, setFetchedSvg] = useState<string | null>(null);
 	const [experimentalSeatSvg, setExperimentalSeatSvg] = useState<
 		string | null
 	>(null);
@@ -346,30 +355,60 @@ const BroadwaySelectPage = ({
 		selectedTourId ?? 0,
 	);
 
-	const sortedSlotsProps = getSortedTourSlotsProps({
-		pricing,
-		date: selectedDate,
-		filteredTime: selectedTime,
-		highlightedTourId: highlightedTourId,
-		availableSeatsMap,
-	});
+	const sortedSlotsProps = useMemo(
+		() =>
+			getSortedTourSlotsProps({
+				pricing,
+				date: selectedDate,
+				filteredTime: selectedTime,
+				highlightedTourId: highlightedTourId,
+				availableSeatsMap,
+			}),
+		[
+			pricing,
+			selectedDate,
+			selectedTime,
+			highlightedTourId,
+			availableSeatsMap,
+		],
+	);
+
+	const filterSvg = useCallback(
+		(svgData: string) => {
+			const filteredTourIds: string[] = [];
+			sortedSlotsProps.forEach((tourItem: any) => {
+				const { showTour } = tourItem;
+				const isAvailable = isTourAvailableAtFilteredTime(tourItem);
+				if (isAvailable && showTour)
+					filteredTourIds.push(String(tourItem.tour.id));
+			});
+			return filterAndRemovePolygons(svgData, filteredTourIds) as string;
+		},
+		[sortedSlotsProps],
+	);
 
 	useEffect(() => {
 		(async () => {
-			if (id && isExperiment && sortedSlotsProps) {
+			if (id && isExperiment && !fetchedSvg) {
 				try {
 					const svgData = await fetch(
 						`https://tourlandish.s3.amazonaws.com/lofi-seatmaps/generated/${id}.svg`,
 					);
 					const svgString = await svgData.text();
-					const filteredSvg = filterSvg(svgString);
-					setExperimentalSeatSvg(filteredSvg);
+					setFetchedSvg(svgString);
 				} catch (err) {
-					setExperimentalSeatSvg(null);
+					setFetchedSvg(null);
 				}
 			}
 		})();
-	}, [id, isExperiment, sortedSlotsProps]);
+	}, [filterSvg, id, isExperiment]);
+
+	useEffect(() => {
+		if (fetchedSvg) {
+			const filteredSvg = filterSvg(fetchedSvg);
+			setExperimentalSeatSvg(filteredSvg);
+		}
+	}, [filterSvg, fetchedSvg]);
 
 	const getStartingAccordion = () => {
 		switch (true) {
@@ -384,17 +423,6 @@ const BroadwaySelectPage = ({
 			default:
 				return { step: BROADWAY_ACCORDION.DATE, isOpen: true };
 		}
-	};
-
-	const filterSvg = (svgData: string) => {
-		const filteredTourIds: string[] = [];
-		sortedSlotsProps.forEach((tourItem: any) => {
-			const { showTour } = tourItem;
-			const isAvailable = isTourAvailableAtFilteredTime(tourItem);
-			if (isAvailable && showTour)
-				filteredTourIds.push(String(tourItem.tour.id));
-		});
-		return filterAndRemovePolygons(svgData, filteredTourIds) as string;
 	};
 
 	const dispatch = useDispatch();
