@@ -2,7 +2,6 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { receiveSessionKey, reserveSeats } from 'Actions/reserve';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -34,10 +33,8 @@ export const fetchReserveSessionKey =
 		handleExternalSeatmap?: any;
 		signal?: AbortSignal;
 	}) =>
-	(dispatch: any, getState: any) => {
-		const url = `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/reserve/`;
+	(dispatch: any) => {
+		const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/reserve/`;
 		dispatch(
 			reserveSeats({
 				id,
