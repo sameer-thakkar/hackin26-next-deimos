@@ -286,7 +286,7 @@ export const LanguageList = ({
 				isAvailable,
 				tour: tourObj,
 			} = filteredTourList[0];
-			if (isAvailable || selectByDefault)
+			if (isAvailable && selectByDefault)
 				onTourSelect({
 					tourId,
 					variantId,

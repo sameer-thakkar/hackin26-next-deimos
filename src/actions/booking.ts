@@ -141,7 +141,7 @@ export const setBookingTourId = (
 	}
 	return {
 		id: String(id),
-		tourId: Number(tourId),
+		tourId: tourId === null || tourId === undefined ? null : Number(tourId),
 		type: ActionTypes.SET_BOOKING_TOUR_ID,
 		defaultSelection,
 	};
