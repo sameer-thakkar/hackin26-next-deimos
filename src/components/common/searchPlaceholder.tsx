@@ -12,7 +12,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Container = styled.div`
 	position: absolute;
 	left: 1rem;
-	height: 1.25rem;
+	height: 20px;
 	overflow: hidden;
 	pointer-events: none;
 	display: flex;

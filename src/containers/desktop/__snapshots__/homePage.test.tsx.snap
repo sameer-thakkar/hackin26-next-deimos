@@ -1869,7 +1869,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 .c5 {
   position: absolute;
   left: 1rem;
-  height: 1.25rem;
+  height: 20px;
   overflow: hidden;
   pointer-events: none;
   display: -webkit-box;
