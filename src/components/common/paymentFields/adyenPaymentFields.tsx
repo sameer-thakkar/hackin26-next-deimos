@@ -353,6 +353,7 @@ const AdyenPaymentFields = ({
 			onBrand: onBrandIdentification,
 			onBinValue: storeBinValue,
 			onFieldValid: storeFieldValue,
+			brands: ['mc', 'visa', 'amex', 'discover', 'diners', 'jcb', 'cup'],
 		};
 		const mountFields = async () => {
 			const checkout = await AdyenCheckout(configuration);
