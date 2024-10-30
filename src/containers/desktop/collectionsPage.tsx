@@ -404,11 +404,9 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const revampedCardsVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.COLLECTION_CARDS_REVAMP_DWEB,
-		noTrack: useOldDesign,
-		shouldResolveVariant: isUser,
-	});
+	const revampedCardsVariant = !isUser
+		? VARIANTS.SHOW_OLD_COLLECTION_CARDS
+		: VARIANTS.SHOW_NEW_COLLECTION_CARDS;
 
 	useEffect(() => {
 		if (revampedCardsVariant !== null) {
@@ -422,13 +420,9 @@ const CollectionsPage = ({
 				});
 			}
 
-			const timer = setTimeout(() => {
-				setIsRevampedCollectionCards(
-					revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
-				);
-			}, 150);
-
-			return () => clearTimeout(timer);
+			setIsRevampedCollectionCards(
+				revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
+			);
 		}
 	}, [revampedCardsVariant, id, paginationParams, cityCode, lang]);
 
