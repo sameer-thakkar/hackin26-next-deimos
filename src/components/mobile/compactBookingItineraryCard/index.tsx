@@ -198,7 +198,11 @@ export const BookingItineraryCard = ({
 	const BackgroundImage = ({ children }: { children: ReactNode }) => (
 		<FallbackBackground ref={wrapperRef}>{children}</FallbackBackground>
 	);
-	const Wrapper = imageUrl ? ImageCover : BackgroundImage;
+
+	const Wrapper = useMemo(
+		() => (imageUrl ? ImageCover : BackgroundImage),
+		[imageUrl],
+	);
 
 	return (
 		<>
