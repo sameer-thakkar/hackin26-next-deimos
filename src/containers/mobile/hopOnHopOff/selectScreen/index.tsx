@@ -1,8 +1,12 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+
+import { strings } from '@headout/aqua';
+import { Itinerary } from '@headout/espeon/components';
+import { css } from '@headout/pixie/css';
 
 import Calendar from 'Containers/common/calendar';
 import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
@@ -15,14 +19,26 @@ import HopOnHopOffDetailsSection from 'Components/common/hopOnHopOff/contentSect
 import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import HopOnHopMobileVariantSelector from 'Components/mobile/hopOnHopOff/variantSelector';
 
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getCurrency } from 'Utils/breakupUtils';
+import { getCityCountryName } from 'Utils/cityUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import {
+	getPrimaryCategoryId,
+	getPrimaryCategoryName,
+	getPrimaryCollectionId,
+	getPrimaryCollectionName,
+	getPrimarySubCategoryId,
+	getPrimarySubCategoryName,
+} from 'Utils/productUtils';
+import {
 	getCurrentCityTimeZone,
+	getItineraries,
 	getPricing,
 	getProduct,
 	getSelectedDate,
@@ -69,6 +85,15 @@ const ContentSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	overflow-x: hidden;
 `;
 
+const routesSectionHeading = css({
+	fontFamily: 'font.family.hd',
+	fontWeight: 500,
+	fontSize: 'font.size.18',
+	letterSpacing: 'ls.6',
+	lineHeight: 'lh.24',
+	marginBottom: '0.75rem',
+});
+
 const HohoBottomBarWrapper = styled.div`
 	.bottom-bar-hoho {
 		position: static;
@@ -106,7 +131,24 @@ const HopOnHopOffSelectScreenMobile = ({
 		product: getProduct(state, id),
 		timezone: getCurrentCityTimeZone(state),
 		pricing: getPricing(state, id),
+		currentCity: getCurrency,
 	}));
+
+	const itineraryData = useSelector(
+		state => getItineraries(state, id)?.itineraries,
+	);
+
+	const { currentCity, country } = useSelector((state: RootStateOrAny) => {
+		const currentCityCode = state?.city?.currentCityCode;
+		const currentCity = state?.city?.citiesMap?.[currentCityCode];
+
+		const country = getCityCountryName(
+			state.citiesMap,
+			currentCity?.cityCode,
+		);
+
+		return { currentCity, country };
+	});
 
 	const { name } = product ?? {};
 
@@ -200,6 +242,22 @@ const HopOnHopOffSelectScreenMobile = ({
 		});
 	};
 
+	const onToggleItinerarySwipeSheet = (open: boolean) => {
+		const nav = document.querySelector(
+			'.booking-flow-header',
+		) as HTMLElement;
+		if (nav) {
+			nav.style.display = open ? 'none' : 'flex';
+		}
+	};
+
+	const primaryCollectionId = getPrimaryCollectionId(product);
+	const primaryCategoryId = getPrimaryCategoryId(product);
+	const primarySubCategoryId = getPrimarySubCategoryId(product);
+	const primaryCollectionName = getPrimaryCollectionName(product);
+	const primaryCategoryName = getPrimaryCategoryName(product);
+	const primarySubCategoryName = getPrimarySubCategoryName(product);
+
 	return (
 		<>
 			<HopOnHopOffHeader showHoHoExperimentV2={showHoHoExperimentV2} />
@@ -218,16 +276,48 @@ const HopOnHopOffSelectScreenMobile = ({
 				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
 				{showHoHoExperimentV2 ? (
-					<>
-						<RoutesSection
-							showHoHoExperimentV2={showHoHoExperimentV2}
+					<div>
+						<LP className={routesSectionHeading}>
+							{strings.HOHO.ROUTES_SCHEDULES}
+						</LP>
+						<Itinerary
+							itineraryData={itineraryData as any}
+							strings={{
+								ITINERARY: strings.ITINERARY,
+								formatString: strings.formatString,
+								PREVIOUS: strings.PREVIOUS,
+								NEXT: strings.NEXT,
+							}}
+							lang={lang as string}
+							trackEventFn={trackEvent}
+							isMobile={true}
+							isBot={false}
+							isHohoItinerary={true}
+							onToggleItinerarySwipeSheet={
+								onToggleItinerarySwipeSheet
+							}
+							showTitle={false}
+							additionalTrackingProperties={{
+								currency: product.currency,
+								city: (currentCity as any).cityCode,
+								categoryId: primaryCategoryId,
+								subCategoryId: primarySubCategoryId,
+								categoryName: primaryCategoryName,
+								subCategoryName: primarySubCategoryName,
+								collectionId: primaryCollectionId,
+								collectionName: primaryCollectionName,
+								country,
+								experienceName: product.name,
+								tgid: product.id,
+								pageType: 'Hop-On Hop-Off',
+							}}
 						/>
 						<HopOnHopOffInclusionsSection
 							tgid={Number(id)}
 							hideInclusions
 							showHoHoExperimentV2={showHoHoExperimentV2}
 						/>
-					</>
+					</div>
 				) : (
 					<>
 						<HopOnHopOffInclusionsSection
