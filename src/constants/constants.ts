@@ -771,6 +771,11 @@ export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	'pl',
 	'id',
 	'ru',
+	'da',
+	'no',
+	'ro',
+	'tr',
+	'sv',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
