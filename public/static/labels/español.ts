@@ -725,7 +725,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
 	USER_FIELDS_UNQIUE_NAME:
 		'Los nombres de los participantes no pueden ser idénticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Introduce tu nombre y apellidos',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Introduce nombre y apellidos',
 	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:
 		'Solo se permite hasta un máximo de {0} personas en este tour',
@@ -790,7 +790,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Para asegurarnos de que está correcto',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Es posible que te enviemos actualizaciones por este medio',
-		WHATSAPP: 'Podríamos enviarte actualizaciones por SMS/Whatsapp',
+		WHATSAPP: 'Podríamos enviarte actualizaciones por SMS/WhatsApp',
 	},
 	CPUD_ERROR: 'Error : ',
 	CPUD_ERROR_PHONE: 'Por favor introduce un número de teléfono válido',
@@ -1344,7 +1344,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'No deseo recibir actualizaciones y ofertas',
 			WHATSAPP:
-				'No deseo recibir ofertas y recomendaciones por e-mail, ni actualizaciones por Whatsapp',
+				'No deseo recibir ofertas y recomendaciones por correo electrónico ni actualizaciones por WhatsApp',
 		},
 		BOOK_WITH: 'Book with ',
 	},

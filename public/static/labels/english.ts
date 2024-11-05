@@ -714,7 +714,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
 	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please enter both your first and last names',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please enter both the first and last names',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
 	CPUD_ERROR_MAX_PAX: 'Maximum {0} people are allowed for this tour',
 	CARD_HOLDER_NAME_ERROR: 'Add name as printed on the card',
@@ -773,7 +773,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: "Just to ensure we've got this right",
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'We may reach out for updates here',
-		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/WhatsApp',
 	},
 	CPUD_ERROR: 'Error : ',
 	CPUD_ERROR_PHONE: 'Please enter a valid phone number',
@@ -1301,7 +1301,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: "I don't want to receive updates and offers",
-			WHATSAPP: 'Do not send me offers over email or updates on Whatsapp',
+			WHATSAPP: 'Do not send me offers over email or updates on WhatsApp',
 		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',

@@ -692,7 +692,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CPUD_NAME_HELPER_TEXT: 'Zoals op identiteitsbewijs',
 	USER_FIELDS_NAME_DESCRIPTION: 'Zoals vermeld op de identiteitskaart',
 	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer zowel je voor- als achternaam in',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer je voor- én achtenaam in',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
 	CPUD_ERROR_MAX_PAX: 'Er zijn maximaal {0} mensen toegestaan bij deze tour',
 	CARD_HOLDER_NAME_ERROR: 'Voeg de naam toe zoals geprint op de kaart',
@@ -747,10 +747,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_CARD_SECURE_TEXT:
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
-	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Zo weten we zeker dat het correct is',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Zo weten we zeker dat deze klopt',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'We kunnen hier contact opnemen voor updates',
-		WHATSAPP: 'We kunnen updates sturen via SMS/Whatsapp',
+		WHATSAPP: 'We kunnen updates sturen via SMS/WhatsApp',
 	},
 	CPUD_ERROR: 'Foutmelding : ',
 	CPUD_ERROR_PHONE: 'Voer een geldig telefoonnummer in',

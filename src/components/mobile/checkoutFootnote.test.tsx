@@ -100,7 +100,7 @@ describe('Mobile >> Checkout Footnote', () => {
 
 		expect(
 			screen.getByText(
-				'Do not send me offers over email or updates on Whatsapp',
+				'Do not send me offers over email or updates on WhatsApp',
 			),
 		).toBeInTheDocument();
 

@@ -697,7 +697,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	CPUD_YOUR_DETAILS: "Entrez les coordonnées de l'invité",
 	CPUD_ENTER_DETAILS: 'Coordonnées de la personne',
-	LEAD_GUEST_DETAILS: 'Coordonnées personnelles',
+	LEAD_GUEST_DETAILS: 'Coordonnées',
 	CPUD_EMAIL: {
 		description: 'Les détails de votre commande vous seront envoyés ici.',
 		confirmationLabel: "Confirmer l'e-mail",
@@ -717,7 +717,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	USER_FIELDS_UNQIUE_NAME:
 		'Les noms des participant·e·s ne peuvent pas être identiques.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME:
-		'Veuillez saisir votre prénom et nom de famille.',
+		'Veuillez saisir le prénom et le nom de famille',
 	CPUD_ERROR_WEIGHT: 'Veuillez entrer le poids.',
 	CPUD_ERROR_MAX_PAX:
 		'Maximum {0} personnes sont autorisées pour cette visite.',
@@ -781,7 +781,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Nous vous tiendrons au courant des mises à jour ici',
 		WHATSAPP:
-			'Nous pourrions envoyer des mises à jour par SMS/sur Whatsapp',
+			'Nous pourrions envoyer des mises à jour par SMS/sur WhatsApp',
 	},
 	CPUD_ERROR: 'Erreur : ',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',
@@ -1327,7 +1327,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: "Je ne souhaite pas recevoir de mises à jour ni d'offres",
 			WHATSAPP:
-				"Je ne veux pas recevoir d'offres et de recommandations par e-mail ni de mises à jour par Whatsapp",
+				"Je ne veux pas recevoir d'offres et de recommandations par e-mail ni de mises à jour par WhatsApp.",
 		},
 		BOOK_WITH: 'Book with ',
 	},
@@ -1595,7 +1595,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',
 	GROUP_OF: 'Groupe de {0} personnes',
 	ENTER_DETAILS: 'Entrez les détails',
-	PRIMARY_GUEST: 'Visiteur principal',
+	PRIMARY_GUEST: 'Personne principale',
 	LEAD_GUEST: 'Participant·e principal·e',
 	GUEST_NUMBER: 'Visiteur {0}',
 	NUMBER_OF_HOURS: '{0} heures',

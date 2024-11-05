@@ -762,7 +762,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PMPCMN_NO_TICKETS_MESSAGE: 'Keine Tickets ausgewählt',
 	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
 	PMPCMN_VERIFY_EMAIL_ERROR:
-		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
+		'Hoppla! Die E-Mail-Adressen stimmen nicht überein',
 	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Handynummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
 	PMPCMN_FULL_NAME: 'Voller Name',

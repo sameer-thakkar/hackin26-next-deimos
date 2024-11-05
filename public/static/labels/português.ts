@@ -700,7 +700,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPUD_NAME_HELPER_TEXT: 'Igual ao do documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como no documento de identidade',
 	USER_FIELDS_UNQIUE_NAME: 'Os nomes dos visitantes não podem ser idênticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira seu nome e sobrenome completo',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira o nome e sobrenome completo',
 	CPUD_ERROR_WEIGHT: 'Insira um peso válido',
 	CPUD_ERROR_MAX_PAX: 'Máximo de {0} pessoas permitidas nesta experiência',
 	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
@@ -761,7 +761,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos seus ingressos aqui',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Podemos entrar em contato para atualizações por aqui',
-		WHATSAPP: 'Podemos enviar atualizações por SMS/Whatsapp',
+		WHATSAPP: 'Podemos enviar atualizações por SMS/WhatsApp',
 	},
 	CPUD_ERROR: 'Erro : ',
 	CPUD_ERROR_PHONE: 'Insira um número de telefone válido',
@@ -1303,7 +1303,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Não desejo receber atualizações e ofertas',
 			WHATSAPP:
-				'Não desejo receber ofertas e recomendações por e-mail e atualizações pelo Whatsapp',
+				'Não desejo receber ofertas e recomendações por e-mail e atualizações pelo WhatsApp',
 		},
 		BOOK_WITH: 'Book with ',
 	},

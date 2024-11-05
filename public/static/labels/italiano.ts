@@ -662,7 +662,7 @@ export const IT = {
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Questa e-mail contiene caratteri non validi',
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
-	CPUD_NAME_HELPER_TEXT: 'come sul documento',
+	CPUD_NAME_HELPER_TEXT: 'Come sul documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Come sul documento di identità',
 	USER_FIELDS_UNQIUE_NAME: 'I nomi degli ospiti non possono essere identici.',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
@@ -730,7 +730,7 @@ export const IT = {
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Per assicurarci che sia tutto corretto',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Potremmo contattarti in caso di aggiornamenti',
-		WHATSAPP: 'Potremmo inviarti aggiornamenti via SMS/Whatsapp',
+		WHATSAPP: 'Potremmo inviarti aggiornamenti via SMS/WhatsApp',
 	},
 	CPUD_ERROR: 'Errore : ',
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
@@ -1310,7 +1310,7 @@ export const IT = {
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Non voglio ricevere aggiornamenti e offerte',
 			WHATSAPP:
-				'Non voglio ricevere offerte e aggiornamenti sulle prenotazioni via Whatsapp',
+				'Non voglio ricevere offerte e aggiornamenti sulle prenotazioni via WhatsApp',
 		},
 		BOOK_WITH: 'Book with ',
 	},

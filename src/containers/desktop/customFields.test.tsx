@@ -69,7 +69,7 @@ describe('desktop >> customFields', () => {
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				'We may reach out for booking updates here over SMS/Whatsapp',
+				'We may reach out for booking updates here over SMS/WhatsApp',
 			),
 		).toBeInTheDocument();
 		expect(screen.getByLabelText('Search country')).toBeInTheDocument();
@@ -180,7 +180,7 @@ describe('desktop >> customFields', () => {
 		expect(screen.getByText('Phone number')).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				'We may reach out for booking updates here over SMS/Whatsapp',
+				'We may reach out for booking updates here over SMS/WhatsApp',
 			),
 		).toBeInTheDocument();
 		expect(screen.getByLabelText('Search country')).toBeInTheDocument();

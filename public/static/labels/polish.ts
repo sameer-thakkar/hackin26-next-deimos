@@ -596,7 +596,7 @@ export const PL = {
 	CPPC_DISCOUNT_APPLIED: 'Zastosowano {0}. Zaoszczędziłeś(-aś) {1}',
 	CPPC_CASHBACK_APPLIED: 'Zastosowano {0}. Otrzymasz {1} dodatkowego rabatu',
 	CPUD_YOUR_DETAILS: 'Wprowadź dane gości',
-	CPUD_ENTER_DETAILS: 'Dane odwiedzającego',
+	CPUD_ENTER_DETAILS: 'Dane odwiedzających',
 	LEAD_GUEST_DETAILS: 'Dane głównego gościa',
 	CPUD_EMAIL: {
 		description: 'Tu zostaną wysłane szczegóły Twojego zamówienia',
@@ -621,7 +621,7 @@ export const PL = {
 	CPUD_MIN_CVV_ERROR: 'Wymagane minimalnie 3 znaki',
 	CPUD_EXPIRED_CARD_ERROR: 'Ta karta wygasła, spróbuj użyć innej',
 	CPUD_ERROR_VALUE: 'Upewnij się, że wszystkie pola są uzupełnione poprawnie',
-	ERROR_IS_REQUIRED: 'This field is required',
+	ERROR_IS_REQUIRED: 'To pole jest wymagane',
 	SIGN_IN_TO_APPLY: {
 		message: 'Musisz {0}, aby użyć tego kuponu.',
 		sign_in: 'się zalogować',

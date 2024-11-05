@@ -621,7 +621,7 @@ export const RU = {
 	CPUD_YOUR_TICKETS_SENT_HERE: 'Детали вашего заказа будут отправлены сюда',
 	CPUD_MENTION_COUNTRY: 'Укажите код страны',
 	CPUD_ERROR_NAME: 'Введите действительное полное имя',
-	CPUD_ERROR_EMAIL: 'Добавьте действительный идентификатор электронной почты',
+	CPUD_ERROR_EMAIL: 'добавьте действительный адрес электронной почты',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'Адрес электронной почты содержит недопустимый символ',
 	CPUD_DROPDOWN_HELP: 'Поиск или выбор варианта',
@@ -629,7 +629,7 @@ export const RU = {
 	USER_FIELDS_NAME_DESCRIPTION: 'То же, что и в удостоверении гостя',
 	USER_FIELDS_UNQIUE_NAME:
 		'Имена гостей не могут совпадать для более чем одного гостя.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Пожалуйста, укажите ваше имя и фамилию',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Пожалуйста, укажите имя и фамилию',
 	CPUD_ERROR_WEIGHT: 'Введите действительный вес',
 	CPUD_ERROR_MAX_PAX:
 		'Максимально допустимое количество людей для этого тура: {0}.',
