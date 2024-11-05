@@ -683,6 +683,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 						<Text
 							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 							className='block'
+							data-qa-marker='list-price'
 							color={COLORS.GRAY.G2}
 						>
 							{formatPrice(showListingPrice, currency)}{' '}
@@ -746,7 +747,10 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 					{finalProfilePersons.map(this.renderProfile)}
 				</CorePersonSelection>
 				<Conditional if={Boolean(breakup) && !isCrossSell}>
-					<div css={{ width: '100%' }}>
+					<div
+						data-qa-marker='person-selection-breakup'
+						css={{ width: '100%' }}
+					>
 						<BookingPriceBreakup
 							breakup={breakup}
 							pricing={pricing}
