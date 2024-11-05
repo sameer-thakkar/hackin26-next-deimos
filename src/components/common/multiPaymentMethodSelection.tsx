@@ -37,6 +37,7 @@ import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
+	TPaymentMethod,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -184,7 +185,7 @@ const StyledPaymentMethodsWrapper = styled.div`
 `;
 
 type Props = {
-	selectedPaymentMethod?: string;
+	selectedPaymentMethod?: TPaymentMethod;
 	supportedPaymentMethods?: any[];
 	onChange: (...args: any[]) => any;
 	setFieldValue?: (...args: any[]) => any;
@@ -207,9 +208,9 @@ const MultiPaymentMethodSelection = ({
 	isMobile,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
-	const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+	const paymentMethodInfo = getPaymentMethodInfo({
 		supportedPaymentMethods,
-		paymentMethod: selectedPaymentMethod,
+		paymentMethod: selectedPaymentMethod ?? null,
 	});
 
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
@@ -256,8 +257,9 @@ const MultiPaymentMethodSelection = ({
 					trackPaymentFieldAdded({
 						fieldName: label,
 						paymentType: selectedPaymentMethod,
-						paymentGateway,
-						paymentGatewayType,
+						paymentGateway: paymentMethodInfo?.paymentGateway,
+						paymentGatewayType:
+							paymentMethodInfo?.paymentGatewayType,
 					});
 					setFieldValue?.(selectedPaymentMethod, id, value);
 				};

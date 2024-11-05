@@ -45,6 +45,7 @@ import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
+import { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	getGooglePayClient,
 	getGooglePayTokenizationSpecifications,
@@ -81,8 +82,12 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	SURVEY,
+	TExpressCheckoutOptions,
 	THREE_DS_REDIRECT_TYPE,
+	TPaymentGatewayType,
 } from 'Constants/constants';
+
+import { TPaymentCard } from './paymentFields/interface';
 
 type Props = {
 	lang?: string;
@@ -94,7 +99,7 @@ type Props = {
 	location?: any;
 	currentCity?: any;
 	user?: any;
-	paymentCard?: any;
+	paymentCard: TPaymentCard;
 	onDateChange: (...args: any[]) => any;
 	onPeopleChange: (...args: any[]) => any;
 	onUserDetailsChange: (...args: any[]) => any;
@@ -109,7 +114,13 @@ type Props = {
 	onMonthChange: (...args: any[]) => any;
 	onYearChange: (...args: any[]) => any;
 	onCVVChange: (...args: any[]) => any;
-	changeEncryptedCardDetails?: (...args: any[]) => any;
+	changeEncryptedCardDetails: ({
+		encryptedFieldName,
+		encryptedFieldValue,
+	}: {
+		encryptedFieldName: string;
+		encryptedFieldValue: string;
+	}) => void;
 	setCardValidity: (...args: any[]) => any;
 	setCheckoutPaymentFieldValidities: (...args: any[]) => any;
 	onAddressChange: (...args: any[]) => any;
@@ -119,7 +130,7 @@ type Props = {
 	onStageChange: (...args: any[]) => any;
 	setPaymentError: (...args: any[]) => any;
 	bookingFlowStage?: number;
-	supportedPaymentMethods?: any;
+	supportedPaymentMethods?: TSupportedPaymentMethods;
 	paymentGatewayCredentials?: any;
 	customPaymentFieldValues?: any;
 	onSettingCustomPaymentFieldValue?: (...args: any[]) => any;
@@ -147,6 +158,25 @@ type Props = {
 	livePricingReady?: boolean;
 	flowType: string;
 	numberOfBookingTGIDs: number;
+	citiesMap?: any;
+};
+
+export type TGetBookingRequestReturn = {
+	id: any;
+	product: any;
+	pricing: any;
+	booking: any;
+	paymentCard: TPaymentCard;
+	customerEmail: any;
+	comment: string;
+	paymentGateway?: string;
+	paymentGatewayType?: TPaymentGatewayType;
+	publicKey: any;
+	paymentMethod: null;
+	externalPaymentSourceInfo: any;
+	subscriptions: {
+		whatsApp: boolean;
+	};
 };
 
 type State = any;
@@ -176,7 +206,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 			citiesMap,
 			location,
-		} = this.props as any;
+		} = this.props;
 
 		const { paymentMethod } = this.state;
 		const {
@@ -224,7 +254,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			!paymentMethod &&
 			supportedPaymentMethods &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
-				supportedPaymentMethods[0]?.paymentMethod,
+				supportedPaymentMethods[0]
+					?.paymentMethod as TExpressCheckoutOptions,
 			)
 		) {
 			const selectedPaymentMethod =
@@ -332,7 +363,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
 		const flowType = getAnalyticsFlowType(product);
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
 		});
@@ -344,8 +375,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 			'Details Valid': isValid,
 			'Payment Method': paymentMethod,
 			[ANALYTICS_PROPERTIES.POSITION]: position,
-			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
-			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+				paymentMethodInfo?.paymentGatewayType,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
+				paymentMethodInfo?.paymentGateway,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
 		});
 	};
@@ -565,21 +598,23 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentGatewayCredentials,
 		} = this.props;
 		const { forceValidate } = this.state;
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.CARD,
 		});
 		const { publicKey } = getPaymentGatewayCredentials({
 			paymentGatewayCredentials,
-			paymentGateway,
+			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
 
-		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
+		if (
+			paymentMethodInfo?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN
+		) {
 			return (
 				<AdyenPaymentFields
 					lang={lang}
 					paymentCard={paymentCard}
-					paymentGateway={paymentGateway}
+					paymentGateway={paymentMethodInfo?.paymentGateway}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
 					setCardValidity={setCardValidity}
@@ -594,7 +629,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 			);
 		}
 
-		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT) {
+		if (
+			paymentMethodInfo?.paymentGatewayType ===
+			PAYMENT_GATEWAY_TYPE.CHECKOUT
+		) {
 			return (
 				<CheckoutPaymentFields
 					paymentCard={paymentCard}
@@ -605,7 +643,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 					}
 					forceValidate={forceValidate}
 					publicKey={publicKey}
-					paymentGateway={paymentGateway}
+					paymentGateway={paymentMethodInfo?.paymentGateway}
 					isMobile
 				/>
 			);
@@ -614,8 +652,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 		return (
 			<BookingPaymentDetails
 				forceValidate={forceValidate}
-				paymentGateway={paymentGateway}
-				paymentGatewayType={paymentGatewayType}
+				paymentGateway={paymentMethodInfo?.paymentGateway}
+				paymentGatewayType={paymentMethodInfo?.paymentGatewayType}
 			/>
 		);
 	};
@@ -662,7 +700,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	sendCheckoutStartedEvent = () => {
-		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
 		const { booking, citiesMap, product, breakup } = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
@@ -698,7 +735,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 		);
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: selectedPaymentMethod,
 		});
@@ -706,8 +743,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 		trackEvent({
 			eventName: 'Payment Option Selected',
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
-			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
-			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+				paymentMethodInfo?.paymentGatewayType,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
+				paymentMethodInfo?.paymentGateway,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 				supportedPaymentMethods?.length,
@@ -728,14 +767,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 	}: any) => {
 		const { host, supportedPaymentMethods, paymentGatewayCredentials } =
 			this.props;
-		const { paymentGateway } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.GOOGLE_PAY,
 		});
 		const { publicKey, googlePayMerchantID, googlePaySignedJwt } =
 			getPaymentGatewayCredentials({
 				paymentGatewayCredentials,
-				paymentGateway,
+				paymentGateway: paymentMethodInfo?.paymentGateway,
 			});
 		const {
 			API_VERSION,
@@ -818,7 +857,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { product, host, supportedPaymentMethods } = this.props;
 		const { id } = product;
 		const tourCountry = getTourCountryCode(product);
-		const { paymentGateway } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.APPLE_PAY,
 		});
@@ -837,7 +876,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 				session,
 				tourCountry,
 				merchantLabel,
-				paymentGateway,
+				paymentGateway: paymentMethodInfo?.paymentGateway,
 			});
 			session.begin();
 			const onSuccess = () =>
@@ -879,7 +918,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		}
 	};
 
-	getBookingRequest = () => {
+	getBookingRequest = (): TGetBookingRequestReturn => {
 		const {
 			product,
 			pricing,
@@ -890,15 +929,16 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentGatewayCredentials,
 			customPaymentFieldValues,
 		} = this.props;
+
 		const { paymentMethod, userSubscribed } = this.state;
 
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
 		});
 		const { publicKey } = getPaymentGatewayCredentials({
 			paymentGatewayCredentials,
-			paymentGateway,
+			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
 
 		const externalPaymentSourceInfo =
@@ -917,8 +957,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentCard,
 			customerEmail: getCustomerEmail(user, booking),
 			comment: (this as any).comment,
-			paymentGateway,
-			paymentGatewayType,
+			paymentGateway: paymentMethodInfo?.paymentGateway,
+			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
 			publicKey,
 			paymentMethod,
 			externalPaymentSourceInfo,
@@ -944,7 +984,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const makeCustomBooking = (
 			onSuccess: any,
 			onFailure: any,
-			externalPaymentSourceInfo: any,
+			externalPaymentSourceInfo: { bic: string } | null,
 		) =>
 			makeBooking({
 				bookingRequest: {

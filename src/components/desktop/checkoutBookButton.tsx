@@ -5,37 +5,48 @@ import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PayPalButton from 'Components/common/payPalButton';
 
-import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
+import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import lock from 'Static/svg/desktop/lock.svg';
 
+type TCheckoutBookButton = {
+	lang?: string;
+	onBookNowClick?: () => void;
+	bookButtonText?: string;
+	showLock?: boolean;
+	paymentMethod?: TPaymentMethod;
+	deactivated?: boolean;
+	clickToActionLoadingState?: boolean;
+	validateBookingRequest?: () =>
+		| {
+				isValid: boolean;
+				error: any;
+		  }
+		| undefined;
+	getBookingRequest?: () => void;
+	paypalOnClick?: (
+		position: string,
+		applePaySession?: any,
+	) => Promise<unknown> | undefined;
+	onPaymentCapture?: () => void;
+};
 const CheckoutBookButton = ({
 	lang,
-	bookingStatus,
-	onBookNowClick,
+	onBookNowClick = () => null,
 	bookButtonText,
 	showLock,
 	paymentMethod,
 	deactivated,
 	clickToActionLoadingState = false,
-	validateBookingRequest = () => null,
+	validateBookingRequest = () => undefined,
 	getBookingRequest = () => null,
-	paypalOnClick = () => null,
+	paypalOnClick = () => undefined,
 	onPaymentCapture = () => null,
-}: any) => {
+}: TCheckoutBookButton) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	let isButtonDisabled = false;
 	let isButtonLoading = false;
-	if (bookingStatus === BOOKING_STATUS.ON_REQUEST) {
-		isButtonLoading = true;
-		bookingButtonText = strings.CPCB_ON_REQUEST;
-		isButtonDisabled = true;
-	} else if (bookingStatus === BOOKING_STATUS.PENDING) {
-		bookingButtonText = strings.CPCB_PENDING;
-		isButtonLoading = true;
-		isButtonDisabled = true;
-	}
 
 	switch (paymentMethod) {
 		case PAYMENT_METHOD.APPLE_PAY:

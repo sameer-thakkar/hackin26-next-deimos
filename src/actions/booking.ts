@@ -351,7 +351,7 @@ export const setUserNameComplete = (userName: any) => ({
 	type: ActionTypes.SET_USER_NAME_COMPLETE,
 });
 
-export const setCardHolderName = (cardHolderName: any) => ({
+export const setCardHolderName = (cardHolderName: string) => ({
 	cardHolderName,
 	type: ActionTypes.SET_CARD_HOLDER_NAME,
 });

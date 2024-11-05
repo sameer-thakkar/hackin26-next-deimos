@@ -1,12 +1,38 @@
 export type CheckoutProps = {
-	paymentCard: any;
-	onCardHolderNameChange: (...args: any[]) => any;
-	setCardValidity: (...args: any[]) => any;
-	setCheckoutPaymentFieldValidities: (...args: any[]) => any;
+	paymentCard: TPaymentCard;
+	onCardHolderNameChange: (value: string) => void;
+	setCardValidity: (value: boolean) => void;
+	setCheckoutPaymentFieldValidities: (
+		paymentFieldValidities: TPaymentFieldValidities,
+	) => void;
 	forceValidate: boolean;
 	publicKey: string;
 	isMobile?: boolean;
 	paymentGateway: string;
+};
+
+export type TPaymentCard = {
+	addressCity: string;
+	addressCountry: string;
+	addressLine1: string;
+	addressLine2: string;
+	addressState: string;
+	addressZip: string;
+	cardFirst6: string;
+	cardHolderName: string;
+	cardLast4: string;
+	cardNumber: string;
+	cvv: string;
+	isValid: boolean;
+	month: string;
+	year: string;
+	paymentFieldValidities?: TPaymentFieldValidities;
+	encryptedCardDetails: any;
+};
+type TPaymentFieldValidities = {
+	[CheckoutFieldType.CARD_NUMBER]: boolean;
+	[CheckoutFieldType.EXPIRY_DATE]: boolean;
+	[CheckoutFieldType.CVV]: boolean;
 };
 
 export enum CheckoutFieldType {

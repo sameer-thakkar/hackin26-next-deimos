@@ -63,9 +63,11 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from '../conditional';
+import { TGetBookingRequestReturn } from '../productMainCheckout';
 
 import { ChallengeModal } from './challengeModal';
 import { FloatingPaymentField } from './floatingPaymentField';
+import { TPaymentCard } from './interface';
 
 const initialErrorState = {
 	[ADYEN.FIELD_TYPE.CARD_NUMBER]: null,
@@ -77,6 +79,29 @@ const initialValidityState = {
 	[ADYEN.FIELD_TYPE.CARD_NUMBER]: false,
 	[ADYEN.FIELD_TYPE.EXPIRY_DATE]: false,
 	[ADYEN.FIELD_TYPE.CVV]: false,
+};
+
+type TAdyenPaymentFields = {
+	lang?: string;
+	paymentCard: TPaymentCard;
+	paymentGateway: string;
+	onCardHolderNameChange: (value: string) => void;
+	changeEncryptedCardDetails: ({
+		encryptedFieldName,
+		encryptedFieldValue,
+	}: {
+		encryptedFieldName: string;
+		encryptedFieldValue: string;
+	}) => void;
+	setCardValidity: (isValid: boolean) => void;
+	onCardFirst6Change: (endDigits: string) => void;
+	onCardLast4Change: (endDigits: string) => void;
+	forceValidate: boolean;
+	clientKey: string;
+	isMobile?: boolean;
+	/** @TODO :- Add proper return type here */
+	getBookingRequest: () => TGetBookingRequestReturn;
+	onPaymentCapture: () => void;
 };
 
 const AdyenPaymentFields = ({
@@ -93,7 +118,7 @@ const AdyenPaymentFields = ({
 	isMobile,
 	getBookingRequest,
 	onPaymentCapture,
-}: any) => {
+}: TAdyenPaymentFields) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
 	const [cardHolderNameError, setCardHolderNameError] = useState(null);
@@ -304,7 +329,12 @@ const AdyenPaymentFields = ({
 		encryptedFieldName,
 		endDigits,
 		blob,
-	}: any) => {
+	}: {
+		valid: boolean;
+		encryptedFieldName: string;
+		endDigits: string;
+		blob: string;
+	}) => {
 		if (!valid) return;
 
 		if (blob) {

@@ -2,6 +2,7 @@ import React from 'react';
 import { destroyCookie, parseCookies } from 'nookies';
 
 import { notify } from 'Components/common/notify';
+import { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	sendVariableToDataLayer,
@@ -51,20 +52,21 @@ import {
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
+	TPaymentGatewayType,
+	TPaymentMethod,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-interface IBookingRequest {
-	id: any;
-	pricing: any;
+export interface TBookingRequest {
+	id: number;
 	booking: any;
-	comment: any;
-	paymentGateway: any;
-	paymentGatewayType: any;
-	paymentCard: any;
-	paymentMethod: any;
-	externalPaymentSourceInfo: any;
-	subscriptions: any;
+	comment?: string;
+	paymentGateway: string;
+	paymentGatewayType: TPaymentGatewayType;
+	paymentCard: TPaymentCard;
+	paymentMethod: TPaymentMethod;
+	externalPaymentSourceInfo: { bic: string } | null;
+	subscriptions: { whatsApp: boolean };
 	product: any;
 }
 
@@ -83,7 +85,7 @@ const handlePostBooking =
 		json,
 		paymentInfo,
 	}: {
-		bookingRequest: IBookingRequest;
+		bookingRequest: TBookingRequest;
 		json: any;
 		paymentInfo: any;
 	}) =>
@@ -118,7 +120,7 @@ const handlePostBooking =
 	};
 
 export const handleBookingError =
-	({ err, bookingRequest }: { err: any; bookingRequest: IBookingRequest }) =>
+	({ err, bookingRequest }: { err: any; bookingRequest: TBookingRequest }) =>
 	(dispatch: React.Dispatch<any>, getState: () => any) => {
 		const error = new Error((err && err.message) || 'Unknown error');
 		const { id, paymentMethod } = bookingRequest;
@@ -226,7 +228,7 @@ const createBooking =
 		bookingRequest,
 		paymentToken,
 	}: {
-		bookingRequest: IBookingRequest;
+		bookingRequest: TBookingRequest;
 		paymentToken?: IPaymentToken;
 	}) =>
 	(dispatch: any, getState: any) => {
@@ -300,7 +302,7 @@ const createBooking =
 		const request = getBaseRequestOptions(getState(), baseRequest);
 
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
-			.then(response => response.json())
+			.then((response: Response) => response.json())
 			.then(json => {
 				// Attribute conversion to impact for the first successful booking
 				if (impactClickId) {
@@ -311,7 +313,7 @@ const createBooking =
 
 				return Promise.resolve({ json, paymentInfo });
 			})
-			.catch(err =>
+			.catch((err: unknown) =>
 				dispatch(handleBookingError({ err, bookingRequest })),
 			);
 	};
@@ -321,7 +323,8 @@ const createBooking =
  * @param bookingRequest
  */
 const sendBookingRequest =
-	(bookingRequest: any) => (dispatch: any, getState: () => any) => {
+	(bookingRequest: TBookingRequest) =>
+	(dispatch: any, getState: () => any) => {
 		const { booking, paymentMethod } = bookingRequest;
 		const breakup = getState().breakupStore.breakupResponse;
 		const finalPrice = getPricePayable(breakup);
@@ -362,7 +365,7 @@ export const makeBooking =
 		successCallback,
 		failureCallback,
 	}: {
-		bookingRequest: IBookingRequest;
+		bookingRequest: TBookingRequest;
 		successCallback: (...args: any[]) => any;
 		failureCallback: (...args: any[]) => any;
 	}) =>
@@ -386,7 +389,7 @@ export const makeBooking =
 				sendCoralogixLog({
 					title: BOOKING_API_FLOW_EVENTS.FAILURE,
 					severity: LOG_LEVELS.ERROR as any,
-					id,
+					id: String(id),
 					methodName: 'makeBooking',
 					category: LOG_CATEGORIES.API_ERROR,
 				});

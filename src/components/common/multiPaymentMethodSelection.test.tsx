@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
 import { supportedPaymentMethods } from 'Constants/mocks/booking';
 
 import MultiPaymentMethodSelection from './multiPaymentMethodSelection';
@@ -16,9 +17,10 @@ const Wrapper = ({
 	isMobile?: boolean;
 }) => {
 	const [selectedPaymentMethod, setSelectedPaymentMethod] =
-		useState('GOOGLEPAY_CHECKOUT');
+		useState<TPaymentMethod>(PAYMENT_METHOD.GOOGLE_PAY);
 
-	const onChange = (method: string) => setSelectedPaymentMethod(method);
+	const onChange = (method: TPaymentMethod) =>
+		setSelectedPaymentMethod(method);
 
 	return (
 		<MultiPaymentMethodSelection

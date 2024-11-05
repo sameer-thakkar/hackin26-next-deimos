@@ -53,6 +53,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { FloatingPaymentField } from './floatingPaymentField';
 
+// Declare Frames globally
+declare global {
+	interface Window {
+		Frames: any;
+	}
+}
+
 const CheckoutPaymentFields = ({
 	paymentCard,
 	onCardHolderNameChange,
@@ -232,7 +239,6 @@ const CheckoutPaymentFields = ({
 	}, [isCVVValid, isCardNumberValid, isExpiryValid]);
 
 	useEffect(() => {
-		// @ts-expect-error TS(2304): Cannot find name 'Frames'
 		if (!window?.Frames) return;
 
 		try {
@@ -248,25 +254,18 @@ const CheckoutPaymentFields = ({
 					cvvPlaceholder: BLANK_PLACEHOLDER,
 				},
 				style: isMobile ? floatingLabelStyles : customCheckoutStyles,
-				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_ACTIVATED]: onFrameActivation,
-				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_BLUR]: onFieldBlur,
-				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_FOCUS]: onFieldFocus,
-				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.PAYMENT_METHOD_CHANGED]:
 					onBrandIdentification,
-				// @ts-expect-error TS(2304): Cannot find name 'Frames'
 				[window.Frames?.Events?.FRAME_VALIDATION_CHANGED]:
 					onFieldValidationChange,
 			};
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
 			window.Frames?.init(configuration);
 		} catch (e) {
 			error(e);
 		}
-		// @ts-expect-error TS(2304): Cannot find name 'Frames'
 	}, [publicKey, window?.Frames]);
 
 	useEffect(() => {

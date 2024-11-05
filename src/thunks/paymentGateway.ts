@@ -4,6 +4,7 @@ import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { mappedStateTypes } from 'Utils/mappedProps';
 import {
 	embedPaypalSDKScript,
 	getApplePaySupportType,
@@ -35,10 +36,10 @@ export const fetchPaymentGateway =
 		lang?: string;
 		tourCity: string;
 		userCountryCode: string;
-		cookies: any;
+		cookies: Record<string, string>;
 	}) =>
-	async (dispatch: any, getState: any) => {
-		const state = getState();
+	async (dispatch: (...args: any[]) => void, getState: any) => {
+		const state: mappedStateTypes = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
 		const langParam = getApiLanguageParameter(lang);
 		const applePaySupport = await getApplePaySupportType(state);

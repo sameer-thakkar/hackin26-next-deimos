@@ -493,8 +493,6 @@ const ComboSelectScreen = ({
 							bookButtonText={strings.NEXT}
 							isOnSelectPage
 							bookingStatus={''}
-							bookButtonLockStatus={false}
-							paymentMethod={''}
 							minNumberofPax={0}
 							showPriceChangeStrip={false}
 							scrollToTour={scrollToTour}

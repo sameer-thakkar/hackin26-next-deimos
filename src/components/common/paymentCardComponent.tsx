@@ -14,11 +14,13 @@ import { checkCardDetail } from 'Utils/validationUtils';
 
 import { strings } from 'Constants/strings';
 
+import { TPaymentCard } from './paymentFields/interface';
+
 type Props = {
 	booking?: any;
 	pricing?: any;
 	product?: any;
-	paymentCard?: any;
+	paymentCard: TPaymentCard;
 	paymentGateway?: string;
 	paymentGatewayType?: string;
 	supportedPaymentMethods?: any[];

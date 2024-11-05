@@ -719,7 +719,9 @@ export const SIFT_JS_KEY = 'e6f5f84411';
 export const PAYMENT_GATEWAY_TYPE = {
 	ADYEN: 'ADYEN',
 	CHECKOUT: 'CHECKOUT',
-};
+} as const;
+export type TPaymentGatewayType =
+	(typeof PAYMENT_GATEWAY_TYPE)[keyof typeof PAYMENT_GATEWAY_TYPE];
 
 export const PAYMENT_METHOD = {
 	CARD: 'CARD',
@@ -728,12 +730,16 @@ export const PAYMENT_METHOD = {
 	PAYPAL: 'PAYPAL_CHECKOUT',
 	IDEAL: 'IDEAL_CHECKOUT',
 	FPX_ONLINE_BANKING: 'FPX_ONLINE_BANKING',
-};
+} as const;
+
+export type TPaymentMethod =
+	(typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD];
 
 export const EXPRESS_CHECKOUT_OPTIONS = [
 	PAYMENT_METHOD.APPLE_PAY,
 	PAYMENT_METHOD.GOOGLE_PAY,
-];
+] as const;
+export type TExpressCheckoutOptions = (typeof EXPRESS_CHECKOUT_OPTIONS)[number];
 
 export const SENTRY_TAGS = {
 	ERROR_PAGE_VIEWED: 'ERROR_PAGE_VIEWED',

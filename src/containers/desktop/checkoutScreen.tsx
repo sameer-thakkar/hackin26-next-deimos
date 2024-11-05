@@ -957,21 +957,22 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { forceValidate } = this.state;
 		const { profileType } = this.getProcessedData();
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.CARD,
 		});
 		const { publicKey } = getPaymentGatewayCredentials({
 			paymentGatewayCredentials,
-			paymentGateway,
+			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
 
+		const paymentGatewayType = paymentMethodInfo?.paymentGatewayType;
 		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
 			return (
 				<AdyenPaymentFields
 					lang={lang}
 					paymentCard={paymentCard}
-					paymentGateway={paymentGateway}
+					paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
 					setCardValidity={setCardValidity}
@@ -996,7 +997,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					}
 					forceValidate={forceValidate}
 					publicKey={publicKey}
-					paymentGateway={paymentGateway}
+					paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
 				/>
 			);
 		}
@@ -1015,7 +1016,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				paymentCard={paymentCard}
 				forceValidate={forceValidate}
 				supportedPaymentMethods={supportedPaymentMethods}
-				paymentGateway={paymentGateway}
+				paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
 				paymentGatewayType={paymentGatewayType}
 			/>
 		);
@@ -1232,13 +1233,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<CheckoutBookButtonWrapper>
 					<CheckoutBookButton
 						lang={lang}
-						className='product-checkout-button'
 						onBookNowClick={() => this.onBookNowClick()}
-						bookButtonLockStatus={this.getBookButtonLockStatus()}
 						bookButtonText={getBookButtonText()}
 						showLock
-						paymentMethod={this.state.paymentMethod}
-						flowType={product?.flowType}
 						deactivated={deactivated}
 						validateBookingRequest={() => {
 							this.setState({ forceValidate: true });
@@ -1247,6 +1244,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						getBookingRequest={this.getBookingRequest}
 						paypalOnClick={this.handleBookButtonClick}
 						onPaymentCapture={this.props.onStageChange}
+						paymentMethod={
+							this.state.paymentMethod
+								? this.state.paymentMethod
+								: undefined
+						}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>
@@ -1471,10 +1473,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									this.onBookNowClick('Itinerary Card')
 								}
 								bookingStatus={this.getBookingStatus()}
-								bookButtonLockStatus={this.getBookButtonLockStatus()}
 								bookButtonText={bookButtonText}
 								paymentMethod={
-									paymentMethod as unknown as string
+									paymentMethod ? paymentMethod : undefined
 								}
 								minNumberofPax={this.getMinNumberOfTickets()}
 								seatNumbers={getSeatNumbers(

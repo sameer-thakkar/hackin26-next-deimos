@@ -3,12 +3,12 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
 import PageLoader from 'Components/common/pageLoader';
+import { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	bookingFlowPush,
 	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
-import { getBreakupObject } from 'Utils/breakupUtils';
 import { read } from 'Utils/localStorageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getIsApplied } from 'Utils/promoUtils';
@@ -26,7 +26,7 @@ type Props = {
 	location?: any;
 	booking?: any;
 	breakup?: any;
-	paymentCard?: any;
+	paymentCard?: TPaymentCard;
 	seatSVG?: string;
 	seatMap?: any;
 	user?: any;

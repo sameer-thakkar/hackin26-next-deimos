@@ -33,6 +33,7 @@ import {
 	PAYPAL_SDK,
 	QUERY_PARAM,
 	SENTRY_TAGS,
+	TPaymentMethod,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -41,6 +42,7 @@ import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
+import { mappedStateTypes, TSupportedPaymentMethods } from './mappedProps';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,
@@ -135,7 +137,15 @@ export const confirmPayment = ({ secureId, sessionId, status }: any) => {
 
 export const getPaymentOptions = (supportedPaymentMethods: any) =>
 	supportedPaymentMethods?.map(
-		({ paymentMethod, displayName, subtext }: any) => ({
+		({
+			paymentMethod,
+			displayName,
+			subtext,
+		}: {
+			paymentMethod: TPaymentMethod;
+			displayName: string;
+			subtext: string;
+		}) => ({
 			value: paymentMethod,
 			label:
 				strings.PAYMENT_METHOD[paymentMethod] ||
@@ -151,11 +161,13 @@ export const getPaymentOptions = (supportedPaymentMethods: any) =>
 export const getPaymentMethodInfo = ({
 	supportedPaymentMethods,
 	paymentMethod,
-}: any) =>
+}: {
+	supportedPaymentMethods?: TSupportedPaymentMethods;
+	paymentMethod: TPaymentMethod | null;
+}) =>
 	supportedPaymentMethods?.find(
-		(paymentMethodInfo: any) =>
-			paymentMethodInfo.paymentMethod === paymentMethod,
-	) || {};
+		paymentMethodInfo => paymentMethodInfo.paymentMethod === paymentMethod,
+	);
 
 export const getPaymentGatewayCredentials = ({
 	paymentGatewayCredentials,
@@ -190,7 +202,7 @@ export const isApplePaySupported = () =>
 	(window as any)?.ApplePaySession?.supportsVersion(APPLE_PAY.VERSION) &&
 	(window as any)?.ApplePaySession?.canMakePayments();
 
-export const getApplePaySupportType = async (state: any) => {
+export const getApplePaySupportType = async (state: mappedStateTypes) => {
 	if (!shouldEnableApplePay(state) || !isApplePaySupported()) {
 		sendVariableToDataLayer({
 			name: 'Is Eligible For Apple Pay',
@@ -260,7 +272,9 @@ export const getGooglePayClient = () => {
 	return null;
 };
 
-export const getGooglePaySupportType = async (cookies: any) => {
+export const getGooglePaySupportType = async (
+	cookies: Record<string, string>,
+) => {
 	try {
 		const {
 			API_VERSION,

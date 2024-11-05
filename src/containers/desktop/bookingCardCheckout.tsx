@@ -1846,13 +1846,10 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			>
 				<CheckoutBookButton
 					lang={lang}
-					className='product-checkout-button'
 					onBookNowClick={onBookNowClick}
-					bookButtonLockStatus={bookButtonLockStatus}
 					bookButtonText={bookButtonText}
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
-					flowType={flowType}
 					clickToActionLoadingState={clickToActionLoadingState}
 					deactivated={
 						deactivated ||

@@ -1,4 +1,4 @@
-import CitySitemapNonDiscoverableSection from 'Containers/common/citySitemap/citySitemapNonDiscoverableSection';
+import { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	getBooking,
@@ -26,7 +26,11 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 
-import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
+import {
+	makeBooking,
+	TBookingRequest,
+	validateBookingLivePriceBreakup,
+} from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchPricingForRange } from 'Thunks/pricing';
@@ -76,6 +80,8 @@ import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
 	SORT_TYPE,
+	TPaymentGatewayType,
+	TPaymentMethod,
 } from 'Constants/constants';
 
 import { getLocationObjectFromRouter } from './urlUtils';
@@ -178,7 +184,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onUserNameComplete(userName: any) {
 		dispatch(setUserNameComplete(userName));
 	},
-	onCardHolderNameChange(cardHolderName: any) {
+	onCardHolderNameChange(cardHolderName: string) {
 		dispatch(setCardHolderName(cardHolderName));
 	},
 	onCardNumberChange(cardNumber: any) {
@@ -205,7 +211,10 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	changeEncryptedCardDetails({
 		encryptedFieldName,
 		encryptedFieldValue,
-	}: any) {
+	}: {
+		encryptedFieldName: string;
+		encryptedFieldValue: string;
+	}) {
 		dispatch(
 			setEncryptedCardDetails({
 				encryptedFieldName,
@@ -222,7 +231,15 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onUserDetailsChange(userDetails: any) {
 		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
-	makeBooking({ bookingRequest, successCallback, failureCallback }: any) {
+	makeBooking({
+		bookingRequest,
+		successCallback,
+		failureCallback,
+	}: {
+		bookingRequest: TBookingRequest;
+		successCallback: any;
+		failureCallback: any;
+	}) {
 		dispatch(
 			makeBooking({ bookingRequest, successCallback, failureCallback }),
 		);
@@ -300,6 +317,18 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 });
 
+export type TSupportedPaymentMethods = {
+	customFields: any;
+	displayName: string;
+	metadata?: {
+		parameters: string;
+		scriptUrl: string;
+	} | null;
+	paymentGateway: string;
+	paymentGatewayType: TPaymentGatewayType;
+	paymentMethod: TPaymentMethod;
+}[];
+
 export type mappedStateTypes = {
 	id?: string;
 	lang?: string;
@@ -320,7 +349,7 @@ export type mappedStateTypes = {
 	product?: any;
 	pricing?: any;
 	booking?: any;
-	paymentCard?: any;
+	paymentCard?: TPaymentCard;
 	seatSVG?: any;
 	seatMap?: any;
 	user?: any;
@@ -342,7 +371,7 @@ export type mappedStateTypes = {
 	hsid?: any;
 	breakup?: any;
 	isFetchingBreakup?: boolean;
-	supportedPaymentMethods?: any;
+	supportedPaymentMethods?: TSupportedPaymentMethods;
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
 };

@@ -4,6 +4,7 @@ import { renderWithEnv } from 'Tests/helper';
 import { customEvents } from 'Constants/constants';
 
 import AdyenPaymentFields from './adyenPaymentFields';
+import { CheckoutFieldType } from './interface';
 
 const paymentProps = {
 	paymentCard: {
@@ -22,6 +23,11 @@ const paymentProps = {
 		month: '12',
 		year: '2025',
 		isValid: true,
+		paymentFieldValidities: {
+			[CheckoutFieldType.CARD_NUMBER]: false,
+			[CheckoutFieldType.EXPIRY_DATE]: false,
+			[CheckoutFieldType.CVV]: false,
+		},
 	},
 	paymentGateway: 'ADYEN_EU',
 	forceValidate: false,

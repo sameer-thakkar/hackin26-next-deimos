@@ -102,7 +102,7 @@ export const ChallengeModal = ({
 	onPaymentCapture,
 }: {
 	id: string;
-	lang: string;
+	lang?: string;
 	publicKey: string;
 	isMobile?: boolean;
 	onClose: () => void;

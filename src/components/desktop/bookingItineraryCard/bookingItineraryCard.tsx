@@ -13,7 +13,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, TPaymentMethod } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 
@@ -32,9 +32,8 @@ type BookingItineraryCardPropsType = {
 	productTags?: any;
 	onBookNowClick: () => void;
 	bookingStatus: string;
-	bookButtonLockStatus: boolean;
 	bookButtonText: string;
-	paymentMethod: string;
+	paymentMethod?: TPaymentMethod;
 	minNumberofPax: number;
 	seatNumbers?: string[];
 	showPriceChangeStrip: boolean;
@@ -42,9 +41,17 @@ type BookingItineraryCardPropsType = {
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () => any;
+	validateBookingRequest?: () =>
+		| {
+				isValid: boolean;
+				error: any;
+		  }
+		| undefined;
 	getBookingRequest?: () => any;
-	paypalOnClick?: (...arg: any) => Promise<any> | void;
+	paypalOnClick?: (
+		position: string,
+		applePaySession?: any,
+	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
 };
@@ -62,7 +69,6 @@ export const BookingItineraryCard = ({
 	id,
 	seatNumbers,
 	onBookNowClick,
-	bookButtonLockStatus,
 	bookButtonText,
 	paymentMethod,
 	minNumberofPax,
@@ -141,13 +147,11 @@ export const BookingItineraryCard = ({
 					hidePricingBlock={hidePricingBlock}
 					hasFeeDiscountSection={hasFeeDiscountSection}
 					onBookNowClick={onBookNowClick}
-					bookButtonLockStatus={bookButtonLockStatus}
 					bookButtonText={bookButtonText}
 					paymentMethod={paymentMethod}
 					isCombo={isCombo}
 					minNumberofPax={minNumberofPax}
 					productTags={productTags}
-					flowType={flowType}
 					isOnSelectPage={isOnSelectPage}
 					livePricingSupported={livePricingSupported}
 					clickToActionLoadingState={clickToActionLoadingState}

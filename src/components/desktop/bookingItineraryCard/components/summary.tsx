@@ -22,6 +22,7 @@ import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import {
 	CREDITS_TERMS_AND_CONDITIONS_LINK,
 	PAGE_TYPE,
+	TPaymentMethod,
 } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
@@ -105,11 +106,9 @@ const BottomSpacing = styled.div`
 
 export const Summary = ({
 	onBookNowClick,
-	bookButtonLockStatus,
 	bookButtonText,
 	isOnSelectPage,
 	paymentMethod,
-	flowType,
 	isCombo,
 	minNumberofPax,
 	productTags,
@@ -124,11 +123,9 @@ export const Summary = ({
 	id,
 }: {
 	onBookNowClick: () => void;
-	bookButtonLockStatus: boolean;
 	bookButtonText: string;
 	isOnSelectPage?: boolean;
-	paymentMethod: string;
-	flowType: string;
+	paymentMethod?: TPaymentMethod;
 	isCombo: boolean;
 	minNumberofPax: number;
 	productTags?: any;
@@ -138,7 +135,10 @@ export const Summary = ({
 	clickToActionLoadingState?: boolean;
 	validateBookingRequest?: () => any;
 	getBookingRequest?: () => any;
-	paypalOnClick?: (...arg: any) => Promise<any> | void;
+	paypalOnClick?: (
+		position: string,
+		applePaySession?: any,
+	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
 }) => {
@@ -226,13 +226,10 @@ export const Summary = ({
 			<ColumnLayoutWithGap>
 				<CheckoutBookButton
 					lang={lang}
-					className='product-checkout-button'
 					onBookNowClick={onBookNowClick}
-					bookButtonLockStatus={bookButtonLockStatus}
 					bookButtonText={bookButtonText}
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
-					flowType={flowType}
 					deactivated={isDeactivated() || !hasValidSelections()}
 					clickToActionLoadingState={clickToActionLoadingState}
 					validateBookingRequest={validateBookingRequest}
