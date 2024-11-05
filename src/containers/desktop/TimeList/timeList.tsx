@@ -211,11 +211,18 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 
 		if (isDropdownOpen) {
 			try {
+				const isSingleTime = (this as any).timeSlotsItemsLength === 1;
 				const containerEl = (this as any).containerRef.current;
 				if (!containerEl) return;
-				const { top, height } = containerEl
-					.querySelector('.list')
-					.getBoundingClientRect();
+
+				const containerElChild = !isSingleTime
+					? containerEl.querySelector('.list')
+					: containerEl.querySelector(
+							'.single-time-single-tour-wrapper',
+					  );
+
+				const { top, height } =
+					containerElChild.getBoundingClientRect();
 				const windowHeight = window?.innerHeight;
 				const isDropdownOffscreen = windowHeight < top + height;
 

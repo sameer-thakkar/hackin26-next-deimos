@@ -12,6 +12,7 @@ export const DateTimeWrapper = styled.div<{
 	white-space: nowrap;
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	svg {
 		margin-right: 0.375rem;
 	}
