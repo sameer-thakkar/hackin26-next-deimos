@@ -292,7 +292,8 @@ const CartOrderDetailsSwipeSheet = memo(
 									if={
 										!isIndividualBreakup &&
 										!isAddOnFlow &&
-										isTotalPayableSticky
+										(isTotalPayableSticky ||
+											!isCheckoutPage)
 									}
 								>
 									<TotalPayableWrapper
@@ -311,7 +312,9 @@ const CartOrderDetailsSwipeSheet = memo(
 										isCrossSell={!isAddOnFlow}
 									/>
 								</Conditional>
-								<Conditional if={!isIndividualBreakup}>
+								<Conditional
+									if={!isIndividualBreakup && isCheckoutPage}
+								>
 									<TotalPayableWrapper
 										$isTotalPayableSticky={
 											isTotalPayableSticky
