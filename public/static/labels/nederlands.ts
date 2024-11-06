@@ -1345,17 +1345,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Gratis annulering op elk moment voor het begin van uw ervaring',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welkom',
+		TITLE: 'Welkom bij Headout',
 		SUBTITLE:
-			'Meld je aan om cashbacks te ontvangen, zoals credits, speciale aanbiedingen en exclusieve deals',
+			'Meld je aan of registreer je voor exclusieve deals, persoonlijke aanbevelingen en nog veel meer',
 		CONTINUE_BROWSING: 'Browse verder',
 	},
 	EMAIL_LOGIN: {
-		PLACEHOLDER: 'Emailadres',
+		PLACEHOLDER: 'E-mailadres',
 		INPUT_ERROR: 'Voer een geldig e-mailadres in',
 		INVALID: 'Ongeldig emailadres',
 		FIELD_DESC: 'We sturen je een link per mail die je direct aanmeldt',
-		SEND_LINK: 'Verstuur Link',
+		SEND_LINK: 'Link verzenden',
 		CHECK: 'Check je email!',
 		EMAIL_SENT: 'Email Verstuurd',
 		INSTRUCTIONS:

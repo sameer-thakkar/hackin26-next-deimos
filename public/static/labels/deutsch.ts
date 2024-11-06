@@ -1367,9 +1367,9 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Kostenfreie Stornierung vor Beginn Ihres Erlebnisses',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Willkommen',
+		TITLE: 'Willkommen bei Headout',
 		SUBTITLE:
-			'Melden Sie sich an, um Cashback als Guthaben, Insider-Angebote und exklusive Deals zu erhalten.',
+			'Melden Sie sich an oder registrieren Sie sich, um exklusive Angebote nur für Mitglieder, persönliche Empfehlungen und vieles mehr zu erhalten.',
 		CONTINUE_BROWSING: 'Weitersuchen',
 	},
 	EMAIL_LOGIN: {

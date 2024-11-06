@@ -1362,18 +1362,18 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Free cancellation anytime before the start of your experience',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welcome',
+		TITLE: 'Welcome to Headout',
 		SUBTITLE:
-			'Sign in to get cashback as credits, insider-only offers and exclusive deals',
+			'Sign in or register to get exclusive members-only deals, personalised recommendations and so much more',
 		CONTINUE_BROWSING: 'Continue browsing',
 	},
 	EMAIL_LOGIN: {
-		PLACEHOLDER: 'Email Address',
+		PLACEHOLDER: 'Email address',
 		INPUT_ERROR: 'Please enter a valid email address',
 		INVALID: 'Invalid email address',
 		FIELD_DESC:
 			'We’ll send a link to your email that will instantly sign you in',
-		SEND_LINK: 'Send Link',
+		SEND_LINK: 'Send link',
 		CHECK: 'Check your email!',
 		EMAIL_SENT: 'Email Sent',
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',

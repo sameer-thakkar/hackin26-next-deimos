@@ -1402,9 +1402,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Cancelación gratuita en cualquier momento antes del comienzo de tu experiencia',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bienvenido(a)',
+		TITLE: 'Bienvenido/a a Headout',
 		SUBTITLE:
-			'Inicia sesión para obtener cashback en forma de créditos, ofertas exclusivas y descuentos únicos',
+			'Inicia sesión o regístrate para recibir descuentos exclusivos, recomendaciones personalizadas y mucho má',
 		CONTINUE_BROWSING: 'Continuar navegando',
 	},
 	EMAIL_LOGIN: {

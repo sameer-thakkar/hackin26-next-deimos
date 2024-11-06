@@ -1369,9 +1369,9 @@ export const IT = {
 			"Cancellazione gratuita in qualsiasi momento prima dell'inizio dell'esperienza",
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Ciao',
+		TITLE: 'Ti diamo il benvenuto in Headout',
 		SUBTITLE:
-			'Accedi per approfittare di crediti Cashback, offerte esclusive e sconti speciali.',
+			'Accedi o registrati per ottenere offerte esclusive, consigli personalizzati e molto altro ancora',
 		CONTINUE_BROWSING: 'Continua la navigazione',
 	},
 	EMAIL_LOGIN: {

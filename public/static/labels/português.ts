@@ -1361,9 +1361,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Cancelamento gratuito a qualquer momento antes do início da sua experiência',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bem-vindo(a)',
+		TITLE: 'Bem-vindo(a) à Headout',
 		SUBTITLE:
-			'Faça login para obter Cashback em créditos, ofertas únicas e descontos exclusivos',
+			'Acesse sua conta ou cadastre-se para acessar ofertas exclusivas para membros, recomendações personalizadas e muito mais',
 		CONTINUE_BROWSING: 'Continue navegando',
 	},
 	EMAIL_LOGIN: {

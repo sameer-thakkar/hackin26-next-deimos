@@ -1385,9 +1385,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Annulation gratuite à tout moment avant le début de votre activité',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bienvenue',
+		TITLE: 'Bienvenue sur Headout',
 		SUBTITLE:
-			'Connectez-vous pour obtenir du cashback sous forme de crédits, des offres exclusives et des réductions spéciales.',
+			"Connectez-vous ou inscrivez-vous pour profiter d'offres exclusives réservées aux membres, de recommandations personnalisées et plus encore.",
 		CONTINUE_BROWSING: 'Continuer à parcourir',
 	},
 	EMAIL_LOGIN: {
