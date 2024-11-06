@@ -177,7 +177,6 @@ const Banner = ({
 					layout={'responsive'}
 					priority={renderImage}
 					alt={altText}
-					density={1.2}
 				/>
 			)}
 		</SliderImageWrapper>

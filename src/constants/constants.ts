@@ -62,8 +62,8 @@ export const STORE_ENTITY_TYPE = {
 
 export const BANNER_IMAGE_SIZE = {
 	DESKTOP: {
-		HEIGHT: 400,
-		WIDTH: 960,
+		HEIGHT: 500,
+		WIDTH: 1200,
 	},
 	MOBILE: {
 		HEIGHT: 400,

@@ -119,7 +119,7 @@ const Banner = ({
 							aria={{
 								label: altText,
 							}}
-							imageDensity={1.2}
+							imageDensity={2}
 							priortizeImage={bannerIndex === 0}
 						/>
 					) : (
@@ -130,7 +130,7 @@ const Banner = ({
 							height={height}
 							priority={bannerIndex === 0}
 							role='presentation'
-							density={1.2}
+							density={2}
 						/>
 					)}
 				</div>
