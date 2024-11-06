@@ -38,8 +38,6 @@ const Layout = styled.div<{ $showBorder?: boolean }>`
 	${getRemValuesForStyling({
 		'padding-top': 16,
 		'padding-bottom': 16,
-		'margin-left': 16,
-		'margin-right': 16,
 	})}
 
 	border-top: ${({ $showBorder }) =>
@@ -53,13 +51,21 @@ const FlexLayout = styled.div`
 
 const ColumnLayoutWithGap = styled(FlexLayout)`
 	flex-direction: column;
-	gap: 1rem;
+	gap: 0.75rem;
+	border-top: 1px solid ${colors.GREY_DS.G6};
+	${getRemValuesForStyling({
+		'padding-top': 16,
+		'padding-inline': 16,
+	})}
 `;
 
 const Spacing = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
+	${getRemValuesForStyling({
+		'padding-inline': 16,
+	})}
 `;
 
 const Text = styled.div`
@@ -79,6 +85,9 @@ const LivePricingContainer = styled.div<{
 	margin-top: 1rem;
 	margin-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
+	${getRemValuesForStyling({
+		'padding-inline': 16,
+	})}
 
 	${({ $isLivePricingDisclaimerVisible }) =>
 		$isLivePricingDisclaimerVisible &&
@@ -99,9 +108,7 @@ const LivePricingContainer = styled.div<{
 `;
 
 const BottomSpacing = styled.div`
-	${getRemValuesForStyling({
-		'margin-bottom': 20,
-	})}
+	margin-bottom: 16px;
 `;
 
 export const Summary = ({
@@ -152,8 +159,16 @@ export const Summary = ({
 		host: getHost(state),
 	}));
 
-	const { priceAsString, billableCurrency, currency, breakup } =
-		useBreakupContext({ id });
+	const {
+		priceAsString,
+		billableCurrency,
+		billablePriceAsString,
+		currency,
+		breakup,
+	} = useBreakupContext({ id });
+	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
+		billableCurrency ?? {};
+	const { code: currencyCode } = currency ?? {};
 
 	const { showTermsSection } = useTermsAndConditionContext({ id });
 
@@ -178,14 +193,14 @@ export const Summary = ({
 						<Text>{strings.CP_TOTAL_PAYABLE}</Text>
 						<Text>{priceAsString}</Text>
 					</FlexLayout>
-					<Conditional if={billableCurrency?.code !== currency?.code}>
+					<Conditional if={billableCurrencyCode !== currencyCode}>
 						<PriceBreakupItemTooltip
 							tooltipHTML={
 								<LP className='block'>
 									{strings.formatString(
 										strings.CP_BILLABLE.DESCRIPTION,
-										<b>{`${currency?.currencyName} (${currency?.code})`}</b>,
-										<b>{`${billableCurrency?.currencyName} (${billableCurrency?.code})`}</b>,
+										<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
+										<b>{billablePriceAsString}</b>,
 									)}
 								</LP>
 							}
@@ -196,7 +211,7 @@ export const Summary = ({
 								{billableCurrency
 									? strings.formatString(
 											strings.CP_BILLABLE.CURRENCY,
-											billableCurrency?.code,
+											billableCurrencyCode,
 									  )
 									: null}
 							</BillableCurrency>
@@ -224,6 +239,15 @@ export const Summary = ({
 				</RenderOneOf>
 			</Conditional>
 			<ColumnLayoutWithGap>
+				<Conditional if={showTermsSection && !isOnSelectPage}>
+					<TermsSection
+						productTags={productTags}
+						headoutCreditsTermsLink={
+							CREDITS_TERMS_AND_CONDITIONS_LINK
+						}
+						host={host}
+					/>
+				</Conditional>
 				<CheckoutBookButton
 					lang={lang}
 					onBookNowClick={onBookNowClick}
@@ -237,16 +261,6 @@ export const Summary = ({
 					paypalOnClick={paypalOnClick}
 					onPaymentCapture={onPaymentCapture}
 				/>
-				<Conditional if={showTermsSection && !isOnSelectPage}>
-					<TermsSection
-						productTags={productTags}
-						headoutCreditsTermsLink={
-							CREDITS_TERMS_AND_CONDITIONS_LINK
-						}
-						decoratedLink
-						host={host}
-					/>
-				</Conditional>
 			</ColumnLayoutWithGap>
 		</Layout>
 	);

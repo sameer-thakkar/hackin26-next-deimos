@@ -24,12 +24,12 @@ export const StyledTermsSection = styled.div<{
 	&& a {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${({ $decoratedLink }) =>
-			$decoratedLink ? colors.GREY['66'] : colors.BEACH1};
+			$decoratedLink ? colors.GREY['66'] : colors.BEACH};
 		text-decoration: underline;
 	}
 
 	& > p {
-		line-height: ${({ $decoratedLink }) => $decoratedLink && '20px'};
+		line-height: 20px;
 		color: ${({ $decoratedLink }) => $decoratedLink && colors.GREY['66']};
 	}
 
@@ -40,7 +40,7 @@ export const StyledTermsSection = styled.div<{
 		&& a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			color: ${({ $decoratedLink }) =>
-				$decoratedLink ? colors.GREY['66'] : colors.BEACH1};
+				$decoratedLink ? colors.GREY['66'] : colors.BEACH};
 			text-decoration: underline;
 		}
 	}

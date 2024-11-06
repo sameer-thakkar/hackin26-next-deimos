@@ -92,7 +92,7 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				'You are paying in EUR and the total is €16.55. The total you pay could differ slightly depending on your bank’s exchange rates.',
+				'You are paying in Euro (EUR) and the total is €16.55. The total you pay could differ slightly depending on your bank’s exchange rates.',
 			),
 		).toBeInTheDocument();
 	});

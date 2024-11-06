@@ -11,6 +11,7 @@ import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css, cx } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -41,8 +42,6 @@ import SlimModal from 'Components/desktop/genericSlimModal';
 import ImageModal from 'Components/desktop/imageModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
-
-import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 
 import {
 	identifyGuestUser,
@@ -220,7 +219,19 @@ const Button = styled.button`
 const CheckoutBookButtonWrapper = styled.div`
 	width: 50%;
 	padding-right: 12px;
+	margin-top: 20px;
 `;
+
+const tooltipContainerStyles = css({
+	paddingTop: 12,
+});
+
+const tooltipTextStyles = cx(
+	'block',
+	css({
+		textDecoration: 'underline',
+	}),
+);
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	validateBookingRequest = (position = 'Checkout Form') => {
@@ -1047,14 +1058,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
-	helpIcon = (
-		<Container align='center'>
-			<ContainerItem tailwind='ml-1'>
-				<HelpBlackSvg className='cursor-pointer w-2 h-2' />
-			</ContainerItem>
-		</Container>
-	);
-
 	renderPaymentSection = () => {
 		const {
 			supportedPaymentMethods,
@@ -1067,8 +1070,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			pricePayable,
 			billablePriceAsString,
 			billableCurrency,
-			currency: displayCurrency,
 		} = this.getProcessedData();
+		const {
+			currencyName: billableCurrencyName,
+			code: billableCurrencyCode,
+		} = billableCurrency ?? {};
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
 
@@ -1123,8 +1129,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Container>
 
 				{!showcaseOnlyCurrency ? (
-					<Container tailwind='mt-2 items-center'>
-						<ContainerItem className='pt-0.5'>
+					<Container tailwind='items-center'>
+						<ContainerItem className={tooltipContainerStyles}>
 							<BreakupItemTooltip
 								tooltipHTML={
 									<LP className='block'>
@@ -1132,11 +1138,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 											? strings.formatString(
 													strings.CP_BILLABLE
 														.DESCRIPTION,
+													<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
 													<b>
-														{displayCurrency?.code}
-													</b>,
-													<b>
-														{billableCurrency?.code}
+														{billablePriceAsString}
 													</b>,
 											  )
 											: null}
@@ -1148,20 +1152,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									<Text
 										size='2'
 										typeSetLabel={
-											TYPE_LABELS.UI_LABEL_REGULAR
+											TYPE_LABELS.UI_LABEL_SMALL
 										}
-										color={colors.GREY['44']}
-										className='block'
+										color={colors.GREY['88']}
+										className={tooltipTextStyles}
 									>
 										{billableCurrency
 											? strings.formatString(
 													strings.CP_BILLABLE
 														.CURRENCY,
-													billableCurrency?.code,
+													billableCurrencyCode,
 											  )
 											: null}
 									</Text>
-									{this.helpIcon}
 								</ContainerItem>
 							</BreakupItemTooltip>
 						</ContainerItem>
@@ -1229,7 +1232,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		return (
-			<Container tailwind='w-full mt-6 mb-10'>
+			<Container tailwind='w-full mb-10'>
 				<CheckoutBookButtonWrapper>
 					<CheckoutBookButton
 						lang={lang}

@@ -634,7 +634,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CP_BILLABLE: {
 		CURRENCY: 'Your card will be charged in {0}',
 		DESCRIPTION:
-			'The price shown here is in {0} as per the current conversion rate. Your card will be charged in {1}.',
+			'You are paying in {0} and your total is {1}. The total you pay could differ slightly according to your bank’s exchange rates.',
 	},
 	CP_TOTAL_PAYABLE: 'Total payable',
 

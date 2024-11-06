@@ -79,7 +79,7 @@ export const BillableCurrencyBanner = ({
 							? strings.formatString(
 									strings.MWEB_CHECKOUT_PAGE
 										.BILLABLE_CURRENCY_WARNING,
-									billableCurrency?.code,
+									`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
 									billablePriceAsString,
 							  )
 							: null}

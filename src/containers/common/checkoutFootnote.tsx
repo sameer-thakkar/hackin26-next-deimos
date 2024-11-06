@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { css } from '@headout/pixie/css';
+
 import TermsSection from 'Containers/common/termsSection';
 
 import Checkbox from 'Components/common/checkbox';
@@ -11,33 +13,49 @@ import Conditional from 'Components/common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-
-const Separator = styled.div<{ $isBookingCard?: boolean }>`
-	border-top: 1px solid ${colors.GREY.E2};
-	margin-top: ${({ $isBookingCard }) =>
-		$isBookingCard ? '1.25rem' : '2rem'};
-`;
 
 const ContainerItem = styled.div`
 	display: flex;
-	margin-top: 1.25rem;
 `;
 
 const SubscriptionInfo = styled.div`
 	max-width: ${props =>
 		(props as any).isBookingCard ? '100%' : '40.625rem'};
-	font-size: 0.8125rem;
+	font-size: 0.75rem;
 	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
-	line-height: 1.25rem;
+	line-height: 1rem;
 `;
+
+const SubscriptionCheckboxContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	${getRemValuesForStyling({
+		'border-radius': 8,
+		padding: 12,
+	})};
+	gap: 6px;
+	background: #f9f9f9;
+`;
+
+const checkoutFootnoteContainerStyles = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: '20px',
+	marginTop: '20px',
+});
+
+const checkboxTextContentStyles = css({
+	textStyle: 'Semantics/UI Label/Small (Heavy)',
+	color: 'semantic.text.grey.2',
+});
 
 type CheckoutFootnoteProps = {
 	host?: string;
@@ -74,34 +92,32 @@ const CheckoutFootnote = ({
 	};
 
 	return (
-		<>
-			<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
-				<Separator $isBookingCard={isBookingCard} />
-			</Conditional>
-
+		<div className={checkoutFootnoteContainerStyles}>
 			<Conditional
 				if={
 					!(isBookingCard && isDesktop) &&
 					showUserSubscriptionCheckbox
 				}
 			>
-				<ContainerItem>
+				<SubscriptionCheckboxContainer>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<SubscriptionInfo isBookingCard={isBookingCard}>
 						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
 					</SubscriptionInfo>
-				</ContainerItem>
 
-				<Checkbox
-					text={
-						isWhatsAppUser(userCountryCode)
-							? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP
-							: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT
-					}
-					checked={checkboxState}
-					onToggle={onCheckboxToggleHander}
-				/>
-				<Separator />
+					<Checkbox
+						checked={checkboxState}
+						onToggle={onCheckboxToggleHander}
+					>
+						<p className={checkboxTextContentStyles}>
+							{isWhatsAppUser(userCountryCode)
+								? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+										.WHATSAPP
+								: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+										.DEFAULT}
+						</p>
+					</Checkbox>
+				</SubscriptionCheckboxContainer>
 			</Conditional>
 
 			<Conditional if={showTermsSection}>
@@ -115,7 +131,7 @@ const CheckoutFootnote = ({
 					/>
 				</ContainerItem>
 			</Conditional>
-		</>
+		</div>
 	);
 };
 

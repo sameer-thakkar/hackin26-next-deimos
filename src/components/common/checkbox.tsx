@@ -13,8 +13,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 
-export const CheckboxWrapper = styled.div`
-	margin-top: 1.25rem;
+export const CheckboxWrapper = styled.div<{
+	$isMobile?: boolean;
+}>`
+	${({ $isMobile }) => $isMobile && 'margin-top: 1.25rem;'}
 	display: flex;
 	user-select: none;
 	align-items: center;
@@ -39,8 +41,8 @@ export const CheckboxWrapper = styled.div`
 		}
 	}
 	.checkbox {
-		width: 1.25rem;
-		height: 1.25rem;
+		width: 16px;
+		height: 16px;
 		border: 1px solid ${colors.GREY_DS.G2};
 		background-color: ${colors.WHITE};
 		flex-shrink: 0;
@@ -77,6 +79,7 @@ type Props = {
 	children?: ReactElement;
 	renderSmallerCheckMark?: boolean;
 	onToggle?: (...args: any[]) => any;
+	isMobile?: boolean;
 };
 
 const Checkbox = ({
@@ -86,8 +89,9 @@ const Checkbox = ({
 	className,
 	children,
 	renderSmallerCheckMark = false,
+	isMobile,
 }: Props) => (
-	<CheckboxWrapper>
+	<CheckboxWrapper $isMobile={isMobile}>
 		<div
 			aria-checked={checked}
 			className={`checkbox ${checked ? 'checked' : ''}`}
