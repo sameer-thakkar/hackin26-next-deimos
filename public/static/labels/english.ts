@@ -814,7 +814,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			EXPIRED: 'Expired',
 		},
 	},
-
 	/* ********** Confirmation Page ******************* */
 	CONFIRMATION_PAGE_TITLE: 'Headout: Confirmation Page',
 	// common
@@ -1855,7 +1854,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CONFIRMATION_NUMBER: 'Show confirmation number',
 		SCAN_TICKETS: 'Scan tickets',
 		CLAIM_TICKETS: 'Claim Tickets',
-		DOWNLOAD_TICKETS: 'Download Ticket',
+		DOWNLOAD_TICKETS: 'Download ticket',
 		ACCESS_TRACKING_LINK: 'Access Tracking Link',
 		TRACKING_LINK: 'Tracking Link',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
@@ -2449,4 +2448,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SUB_HEADING_REMAINING:
 			'Add the names of each guest for seamless access.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Manage Booking Page',
 };

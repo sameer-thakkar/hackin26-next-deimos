@@ -2388,4 +2388,5 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		SUB_HEADING_REMAINING:
 			'Geben Sie die Namen aller Gäste an, um einen reibungslosen Zugang zu gewährleisten.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: meine Buchungen',
 };

@@ -2373,4 +2373,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SUB_HEADING_REMAINING:
 			'Voeg de namen van alle gasten toe voor een vlotte toegang.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Boekingsbeheerpagina',
 };

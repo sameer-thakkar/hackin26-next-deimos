@@ -2396,4 +2396,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SUB_HEADING_REMAINING:
 			'Adicione o nome de cada visitante para facilitar o acesso.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Página de gerenciamento de reservas',
 };

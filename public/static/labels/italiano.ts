@@ -2389,4 +2389,5 @@ export const IT = {
 		SUB_HEADING_REMAINING:
 			"Ogni ospite deve aggiungere il proprio nome per evitare problemi all'ingresso.",
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Pagina di gestione prenotazioni',
 };

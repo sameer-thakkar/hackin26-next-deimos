@@ -1,6 +1,6 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,6 +8,7 @@ import styled from 'styled-components';
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import fonts from 'Static/typography/fonts';
 
@@ -177,6 +178,9 @@ const ManageBookings = () => {
 
 	return (
 		<ManageBookingsWrapper>
+			<Head>
+				<title>{strings.MANAGE_BOOKING_TITLE}</title>
+			</Head>
 			<ManageBookingScreen
 				bookingId={bookingId ? Number(bookingId) : undefined}
 				emailId={emailId ? (emailId as string) : undefined}

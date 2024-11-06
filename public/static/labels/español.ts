@@ -2427,4 +2427,5 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SUB_HEADING_REMAINING:
 			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Página de gestión de reservas',
 };

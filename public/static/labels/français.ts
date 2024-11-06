@@ -2418,4 +2418,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SUB_HEADING_REMAINING:
 			'Ajoutez le nom de chaque personne pour un accès facile.',
 	},
+	MANAGE_BOOKING_TITLE: 'Headout: Page de gestion des réservations',
 };
