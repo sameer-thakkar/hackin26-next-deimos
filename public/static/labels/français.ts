@@ -876,11 +876,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
-		'Nous avons été choisis par plus de 31 millions de personnes, vous pouvez compter sur nous',
+		'Nous avons été choisis par plus de 32 millions de personnes, vous pouvez compter sur nous',
 	GWHS_TITLE_MOBILE: 'Pourquoi faire confiance à Headout ?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '+ de 31 millions de clients',
+			title: '+ de 32 millions de clients',
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},

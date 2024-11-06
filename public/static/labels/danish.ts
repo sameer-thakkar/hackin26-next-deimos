@@ -826,11 +826,11 @@ export const DA = {
 	CNF_CASHBACK_ELIGIBLE: 'Du er berettiget til {0} cashback',
 	GMHS_WHY_HEADOUT: 'Hvorfor Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Vi har betjent mere end 31 millioner gæster, og vi er her for dig',
+		'Vi har betjent mere end 32 millioner gæster, og vi er her for dig',
 	GWHS_TITLE_MOBILE: 'Hvorfor du kan sætte din lid til Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '31+ millioner',
+			title: '32+ millioner',
 			description: 'glade kunder på tværs af 10.000+ oplevelser',
 		},
 		{

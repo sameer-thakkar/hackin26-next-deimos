@@ -678,11 +678,11 @@ export const ID = {
 	CNF_CASHBACK_ELIGIBLE: 'Anda berhak mendapatkan cashback sebesar {0}',
 	GMHS_WHY_HEADOUT: 'Mengapa Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Kami telah melayani 31+ tamu dan kami hadir untuk Anda',
+		'Kami telah melayani 32+ tamu dan kami hadir untuk Anda',
 	GWHS_TITLE_MOBILE: 'Mengapa memercayai Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '31 juta+',
+			title: '32 juta+',
 			description: 'Pelanggan yang puas dengan 10.000+ pengalaman',
 		},
 		{

@@ -818,11 +818,11 @@ export const NO = {
 	CNF_CASHBACK_ELIGIBLE: 'Du har tjent {0} i cashback',
 	GMHS_WHY_HEADOUT: 'Hvorfor bør du velge Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Vi har hjulpet mer enn 31 millioner gjester, og vi er her for deg også',
+		'Vi har hjulpet mer enn 32 millioner gjester, og vi er her for deg også',
 	GWHS_TITLE_MOBILE: 'Derfor kan du stole på Headout',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mer enn 31 millioner',
+			title: 'Mer enn 32 millioner',
 			description:
 				'fornøyde kunder på tvers av mer enn 10 000 opplevelser',
 		},

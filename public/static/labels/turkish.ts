@@ -829,11 +829,11 @@ export const TR = {
 	CNF_CASHBACK_ELIGIBLE: '{0} para iadesi almaya hak kazandınız',
 	GMHS_WHY_HEADOUT: 'Neden Headout?',
 	GWHS_TITLE_DESKTOP:
-		'31 milyondan fazla ziyaretçiye hizmet verdik ve sizin için de buradayız',
+		'32 milyondan fazla ziyaretçiye hizmet verdik ve sizin için de buradayız',
 	GWHS_TITLE_MOBILE: "Headout'a neden mi güvenmelisiniz?",
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '31 milyon+',
+			title: '32 milyon+',
 			description: "10.000'den fazla deneyime katılmış mutlu müşteriler",
 		},
 		{

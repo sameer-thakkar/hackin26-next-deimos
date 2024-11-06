@@ -826,11 +826,11 @@ export const SV = {
 	CNF_CASHBACK_ELIGIBLE: 'Du är berättigad till att få {0} tillbaka',
 	GMHS_WHY_HEADOUT: 'Varför Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Vi har betjänat över 25 miljoner gäster och vi finns här för dig',
+		'Vi har betjänat över 32 miljoner gäster och vi finns här för dig',
 	GWHS_TITLE_MOBILE: 'Varför ska jag lita på Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Över 31 miljoner',
+			title: 'Över 32 miljoner',
 			description: 'nöjda kunder med över 10 000 upplevelser',
 		},
 		{

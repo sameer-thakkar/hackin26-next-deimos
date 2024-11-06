@@ -839,11 +839,11 @@ export const RO = {
 	CNF_CASHBACK_ELIGIBLE: 'Sunteți eligibil pentru {0} cashback',
 	GMHS_WHY_HEADOUT: 'De ce Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Am servit peste 31 de milioane de oaspeți și suntem aici pentru tine',
+		'Am servit peste 32 de milioane de oaspeți și suntem aici pentru tine',
 	GWHS_TITLE_MOBILE: 'De ce să aveți încredere în Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Peste 31 de milioane de',
+			title: 'Peste 32 de milioane de',
 			description: 'Clienți mulțumiți în peste 10.000 de experiențe',
 		},
 		{

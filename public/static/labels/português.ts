@@ -856,11 +856,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Por que escolher a Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 31 milhões de viajantes e estamos aqui para ajudar',
+		'Já servimos mais de 32 milhões de viajantes e estamos aqui para ajudar',
 	GWHS_TITLE_MOBILE: 'Por que confiar na Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mais de 31 milhões',
+			title: 'Mais de 32 milhões',
 			description:
 				'de clientes satisfeitos com mais de 20 mil experiências',
 		},

@@ -886,11 +886,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: '¿Por qué Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Hemos atendido a más de 31 millones de usuarios y ahora queremos estar ahí para ti',
+		'Hemos atendido a más de 32 millones de usuarios y ahora queremos estar ahí para ti',
 	GWHS_TITLE_MOBILE: '¿Por qué confiar en Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Más de 31 millones',
+			title: 'Más de 32 millones',
 			description:
 				'de clientes satisfechos, que han disfrutado más de 10,000 experiencias únicas',
 		},

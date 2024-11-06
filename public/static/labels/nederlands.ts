@@ -847,11 +847,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Waarom Headout?',
 	GWHS_TITLE_DESKTOP:
-		'We hebben meer dan 31 miljoen gasten geholpen en we staan voor je klaar',
+		'We hebben meer dan 32 miljoen gasten geholpen en we staan voor je klaar',
 	GWHS_TITLE_MOBILE: 'Waarom op Headout vertrouwen?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Meer dan 31 miljoen',
+			title: 'Meer dan 32 miljoen',
 			description:
 				'Tevreden klanten met gezamenlijk meer dan 10.000 ervaringen',
 		},
