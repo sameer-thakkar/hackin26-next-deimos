@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const LeftContainer = styled.div<{
@@ -48,9 +49,18 @@ export const LeftContainer = styled.div<{
 	}
 `;
 
+export const BottomBarContainer = styled.div<{ $isAddonFlow?: boolean }>`
+	${({ $isAddonFlow }) =>
+		$isAddonFlow && '	box-shadow: 0px -2px 12px 0px #0000001a;'}
+`;
+
 export const BottomBarWrapper = styled.div<{
 	$showSkipCTA: boolean;
+	$showTopBorder: boolean;
 	$preventAnimation: boolean;
+	$primaryContent?: string;
+	$secondaryContent?: string;
+	$isAddonFlow?: boolean;
 }>`
 	@keyframes reduceButtonWidth {
 		from {
@@ -68,18 +78,50 @@ export const BottomBarWrapper = styled.div<{
 	padding: 0.75rem 1rem 1rem;
 	display: flex;
 	gap: 1.5rem;
-	border-top: 1px solid ${COLORS.GRAY.G6};
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	z-index: 1000;
 	justify-content: space-between;
-	button {
-		width: 100%;
-		${({ $showSkipCTA, $preventAnimation }) =>
-			!$showSkipCTA &&
-			!$preventAnimation &&
-			`animation: reduceButtonWidth 300ms ease-in-out forwards;`}
-		${({ $preventAnimation }) =>
-			$preventAnimation && `max-width: 14.375rem;`}
+	${({ $isAddonFlow }) =>
+		$isAddonFlow && 'box-shadow: 0px -2px 12px 0px #0000001a;'}
+
+	button[data-qa-marker='cross-sell-cta'] {
+		position: relative;
+		overflow: hidden;
+		&::after {
+			content: ${({ $primaryContent }) =>
+				$primaryContent ? `"${$primaryContent}"` : '""'};
+			background: ${colors.BRAND_COLORS.PURPS};
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			position: absolute;
+			top: 100%;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			transition: transform 300ms ease-in-out;
+			transform: ${({ $showTopBorder }) =>
+				$showTopBorder ? 'translateY(-100%)' : 'translateY(0)'};
+		}
+		&::before {
+			content: ${({ $secondaryContent }) =>
+				$secondaryContent ? `"${$secondaryContent}"` : '""'};
+			background: ${colors.BRAND_COLORS.PURPS};
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			transition: transform 300ms ease-in-out;
+			transform: ${({ $showTopBorder }) =>
+				$showTopBorder ? 'translateY(-100%)' : 'translateY(0)'};
+		}
+		max-width: 14.375rem;
 	}
 `;
 

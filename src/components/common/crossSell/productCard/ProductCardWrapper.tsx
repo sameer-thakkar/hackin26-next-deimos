@@ -601,6 +601,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 								<ProductPage
 									tourGroupId={tourGroupId}
 									currency={currencyCode}
+									showCustomDiscount={true}
 								/>
 							</MoreDetailsProductDetailsWrapper>
 						),

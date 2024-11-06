@@ -2,6 +2,7 @@ import Conditional from 'Components/common/conditional';
 
 import { Tag } from 'Assets/svg/tag';
 
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { convertPixelToRem } from 'Utils/gen';
 import { getSavingsString } from 'Utils/productUtils';
@@ -46,22 +47,30 @@ export const Price = ({
 			$isUnavailable={isUnavailable || !listingPrice}
 			$marginTop={isCrossSell ? convertPixelToRem(8) : null}
 		>
-			<Conditional if={showScratchPrice}>
-				<span className='from-text'>
-					{otherPricesExist ? strings.FROM + ' ' : ''}
-				</span>
-				<Conditional if={scratchPriceAvailable}>
-					<p className='scratch-price'>
-						{getLocalisedPrice(originalPrice, currency, lang)}
-					</p>
-				</Conditional>
+			<Conditional if={showScratchPrice || isCrossSell}>
+				<div className='from-price-container'>
+					<span className='from-text'>
+						{otherPricesExist ? strings.FROM + ' ' : ''}
+					</span>
+					<Conditional if={scratchPriceAvailable || isCrossSell}>
+						<p className='scratch-price'>
+							{getLocalisedPrice(originalPrice, currency, lang)}
+						</p>
+					</Conditional>
+				</div>
 			</Conditional>
 			<div className='final-price'>
 				<Conditional if={!listingPrice}>
 					<div className='sold-out'>{strings.SOLD_OUT}</div>
 				</Conditional>
 				<div className='price-value'>
-					{getLocalisedPrice(finalPrice, currency, lang)}
+					{getLocalisedPrice(
+						isCrossSell
+							? getDiscountedPrice(finalPrice)
+							: finalPrice,
+						currency,
+						lang,
+					)}
 				</div>
 				<Conditional if={savingsString && !hideDiscountEntities}>
 					<SavingTag $isUnavailable={isUnavailable}>

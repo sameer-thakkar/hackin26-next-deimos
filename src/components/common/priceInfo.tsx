@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -9,6 +10,7 @@ import LeftRightContent from '../mobile/leftRightContent';
 
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
+import RenderOneOf from './renderOneOf';
 
 type Props = {
 	priceTag: any;
@@ -48,10 +50,19 @@ const PriceInfo = ({
 				}
 				right={
 					<span className='final-price'>
-						{formatPrice(price, currency)}
+						{isCrossSell
+							? formatPrice(getDiscountedPrice(price), currency)
+							: formatPrice(price, currency)}
 					</span>
 				}
 			/>
+
+			<Conditional if={isCrossSell}>
+				<span className='discount-price'>
+					{formatPrice(price, currency)}
+				</span>
+			</Conditional>
+
 			<Conditional
 				if={discountInPercent && discountInPercent >= 3 && !isCrossSell}
 			>

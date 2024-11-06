@@ -26,6 +26,7 @@ import {
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -593,6 +594,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			breakupByPaxType,
 			isLivePricingEnabled,
 			hideDiscountEntities = false,
+			isCrossSell = false,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
@@ -686,14 +688,20 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 							data-qa-marker='list-price'
 							color={COLORS.GRAY.G2}
 						>
-							{formatPrice(showListingPrice, currency)}{' '}
+							{formatPrice(
+								isCrossSell
+									? getDiscountedPrice(showListingPrice)
+									: showListingPrice,
+								currency,
+							)}{' '}
 							{isOverlay ? strings.EACH : ''}
 						</Text>
 					</div>
 					<Conditional
 						if={
-							showListingPrice < showRetailPrice &&
-							!hideDiscountEntities
+							(showListingPrice < showRetailPrice &&
+								!hideDiscountEntities) ||
+							isCrossSell
 						}
 					>
 						<div className='retail-price'>

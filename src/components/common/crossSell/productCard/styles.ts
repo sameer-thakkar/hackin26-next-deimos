@@ -275,7 +275,14 @@ export const ProductPriceContainer = styled.div`
 	.from-text {
 		color: ${COLORS.GRAY.G3};
 		margin-bottom: 2px;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	}
+
+	.scratch-price {
+		color: ${COLORS.GRAY.G3};
+		margin-bottom: 2px;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+		text-decoration: line-through;
 	}
 
 	.price-text {

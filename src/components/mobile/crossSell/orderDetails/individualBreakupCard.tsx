@@ -6,23 +6,34 @@ import React, {
 	useState,
 } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
+import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
+import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hooks/useDiscountContext';
+import { Discount } from 'Components/mobile/bookingItineraryCard/components/discount';
 import { DefaultFlowSheet } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/defaultFlowSheet';
 import { TotalPayable } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/totalPayable';
 import { ViewMoreOverlay } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/viewMoreOverlay';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { getBookingTgids } from 'Utils/stateUtils';
+import { getBookingPriceBreakup } from 'Utils/breakupUtils';
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
+import { formatPrice } from 'Utils/gen';
+import { getBookingTgids, getSelectedTourId } from 'Utils/stateUtils';
 
-const StyledContainer = styled.div`
+const StyledContainer = styled.div<{ $hasFeeDiscountSection: boolean }>`
 	height: 100%;
 	max-height: 100%;
 	overflow-y: auto;
 	width: 100%;
+	.discount-layout {
+		${({ $hasFeeDiscountSection }) =>
+			$hasFeeDiscountSection && `margin-top: 1rem !important;`}
+	}
 `;
 
 export const IndividualBreakupCard = ({
@@ -38,10 +49,17 @@ export const IndividualBreakupCard = ({
 	tgid: string;
 	showTimeSection: boolean;
 }) => {
+	const [tourPriceAsString, setTourPriceAsString] = useState('');
+	const [customDiscountAsString, setCustomDiscountAsString] = useState('');
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
-	const { getBookingCardInfo } = useBookingCardCheckoutContext({ id: tgid });
+	const { getBookingCardInfo, isAddOnFlow } = useBookingCardCheckoutContext({
+		id: tgid,
+	});
+	const { currency, breakup } = useBreakupContext({
+		id: tgid,
+	});
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
 		useState(false);
@@ -59,6 +77,40 @@ export const IndividualBreakupCard = ({
 	const showViewLessButton = !!(
 		elRef.current && elRef.current?.scrollTop > 0
 	);
+	const { selectedTourId } = useSelector(state => ({
+		selectedTourId: getSelectedTourId(state, tgid),
+	}));
+
+	const router = useRouter();
+	const parentId = router?.query?.id;
+
+	useEffect(() => {
+		if (!breakup || !selectedTourId || !currency) return;
+		const pricePayable =
+			selectedTourId && getBookingPriceBreakup(breakup, selectedTourId);
+
+		setTourPriceAsString(
+			pricePayable &&
+				formatPrice(
+					isAddOnFlow || isParentTgid
+						? pricePayable?.finalPrice
+						: getDiscountedPrice(pricePayable?.finalPrice),
+					currency,
+				),
+		);
+
+		setCustomDiscountAsString(
+			pricePayable &&
+				formatPrice(
+					pricePayable.finalPrice -
+						getDiscountedPrice(pricePayable.finalPrice),
+					currency,
+				),
+		);
+	}, [breakup, currency, selectedTourId]);
+
+	const isParentTgid = parentId === tgid;
+
 	const touchEventsClickHandler = (e: TouchEvent) => {
 		if (elRef.current) {
 			const hasScrolled = elRef.current.scrollTop > 0;
@@ -83,6 +135,11 @@ export const IndividualBreakupCard = ({
 		return clearTimeoutInstance;
 	}, [scrollTriggeredByMachine, scrollTriggeredByUser]);
 
+	const { hasFeeDiscountSection } = useDiscountContext({
+		id: tgid,
+		showTourIdBasedBreakup: true,
+	});
+
 	if (!tgid) return null;
 
 	const { imageUrl, name: tourName } = getBookingCardInfo();
@@ -96,22 +153,40 @@ export const IndividualBreakupCard = ({
 			onScroll={() => {
 				setScrollTriggeredByUser(true);
 			}}
+			$hasFeeDiscountSection={hasFeeDiscountSection}
 		>
 			<DefaultFlowSheet
 				tourName={tourName}
 				imageUrl={imageUrl}
 				tooltipRef={tooltipRef}
 				id={tgid}
+				isCustomBreakupCard={!isParentTgid}
 				showTourIdBasedBreakup={bookingTgids?.length > 1}
 				showTimeSection={showTimeSection}
+				isCrossSell={true}
 			/>
+			<Conditional if={!isParentTgid && !isAddOnFlow}>
+				<Discount
+					isMobile
+					id={tgid}
+					showCartDiscount={true}
+					showInventoryDiscount={true}
+					isCrossSell={true}
+					isBreakupCard={true}
+					showTourIdBasedBreakup={bookingTgids?.length > 1}
+					customDiscountAsString={customDiscountAsString}
+					discountAvailableClassName='discount-layout'
+				/>
+			</Conditional>
 			<TotalPayable
 				id={tgid}
 				isOverflowing={isOverflowing}
 				isInView={isDefaultTotalPayableSectionInView}
 				totalPayableRef={totalPayableRef}
+				tourPriceAsString={tourPriceAsString}
 				isTourTotalPayableVisible
 				isBillableCurrencyBannerVisible={false}
+				isAddOn={isAddOnFlow}
 				onPriceDetailsCallback={() => {
 					if (!scrollTriggeredByUser) {
 						setScrollTriggeredByMachine(true);

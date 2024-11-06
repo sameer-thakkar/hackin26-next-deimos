@@ -14,14 +14,23 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 export const DiscountLayout = styled.div<{ $hideBorder?: boolean }>`
-	background: linear-gradient(90deg, #f2fdeb 0%, rgba(242, 253, 235, 0) 100%);
+	background: linear-gradient(
+		90deg,
+		rgba(242, 253, 235, 0) 0%,
+		rgba(242, 253, 235, 0.6) 5.82%,
+		rgba(242, 253, 235, 0) 100%
+	);
+
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 
 	${props => props.$hideBorder && `border: 0`};
 `;
 
-export const PaddedDiscountLayout = styled.div<{ $hidePadding?: boolean }>`
+export const PaddedDiscountLayout = styled.div<{
+	$hidePadding?: boolean;
+	$isBreakupCard?: boolean;
+}>`
 	${getRemValuesForStyling({ padding: 12 })}
 	display: flex;
 	flex-direction: column;
@@ -29,6 +38,12 @@ export const PaddedDiscountLayout = styled.div<{ $hidePadding?: boolean }>`
 
 	${({ $hidePadding }) =>
 		$hidePadding && `${getRemValuesForStyling({ padding: 0 })}`};
+
+	${({ $isBreakupCard }) =>
+		$isBreakupCard &&
+		`
+		padding: 12px 0;
+	`}
 `;
 
 export const Discount = ({
@@ -39,6 +54,9 @@ export const Discount = ({
 	showInventoryDiscount = true,
 	showTourIdBasedBreakup = false,
 	discountAvailableClassName = '',
+	isCrossSell = false,
+	isBreakupCard = false,
+	customDiscountAsString,
 }: {
 	isMobile: boolean;
 	hasDefaultHeight?: boolean;
@@ -47,6 +65,9 @@ export const Discount = ({
 	showTourIdBasedBreakup?: boolean;
 	id: string;
 	discountAvailableClassName?: string;
+	isCrossSell?: boolean;
+	isBreakupCard?: boolean;
+	customDiscountAsString?: string;
 }) => {
 	const {
 		inventoryDiscount,
@@ -58,7 +79,6 @@ export const Discount = ({
 		promoCodeLabel,
 		discountAsString,
 		cartDiscount,
-		cartDiscountAsString,
 	} = useDiscountContext({ id, showTourIdBasedBreakup });
 
 	const animate = useDelay(50);
@@ -78,7 +98,10 @@ export const Discount = ({
 				duration={300}
 				easing='cubic-bezier(0, 0, 0.3, 1)'
 			>
-				<PaddedDiscountLayout $hidePadding={!isDiscountAvailable}>
+				<PaddedDiscountLayout
+					$hidePadding={!isDiscountAvailable || isCrossSell}
+					$isBreakupCard={isBreakupCard}
+				>
 					<Conditional
 						if={showInventoryDiscount && inventoryDiscount > 0}
 					>
@@ -94,7 +117,7 @@ export const Discount = ({
 							selection={
 								strings.RECOMMENDATIONS_PAGE.OFFER_DISCOUNT
 							}
-							price={`- ${cartDiscountAsString}`}
+							price={`- ${customDiscountAsString}`}
 							customTextColor={colors.GREEN_3}
 							isMobile={isMobile}
 						/>

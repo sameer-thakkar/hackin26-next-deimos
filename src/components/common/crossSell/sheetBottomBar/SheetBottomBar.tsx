@@ -1,11 +1,15 @@
 import React, { memo, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import Button from '@headout/aer/src/atoms/Button';
 
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import Price from 'Components/common/price';
 
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import { getCurrencySymbol } from 'Utils/currencyUtils';
+import { getCurrenciesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -40,17 +44,28 @@ const ProductSheetBottomBar: React.FC<IProductSheetBottomBar> = memo(props => {
 	const { finalPrice, currencyCode } = listingPrice;
 
 	const delayedIsEntering = useDelayedEntering(isEntering);
+	const lang = useSelector(state => getCurrentLanguageCode(state));
+
+	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+	const currencySymbol = getCurrencySymbol(
+		currenciesMap[currencyCode],
+		lang,
+		false,
+	);
 
 	return (
 		<BottomBarWrapper $isEntering={delayedIsEntering}>
 			<div className='select-sheet-bottom-bar-wrapper'>
 				<div className='price-block'>
-					<div className='from-text'>{strings.FROM}</div>
-					<Price
-						className='price-text'
-						currencyCode={currencyCode}
-						amount={finalPrice}
-					/>
+					<div className='from-text'>
+						{strings.FROM}{' '}
+						<span className='total-price-text'>
+							{currencySymbol} {finalPrice}
+						</span>
+					</div>
+					<div className='price-text'>
+						{currencySymbol} {getDiscountedPrice(finalPrice)}
+					</div>
 				</div>
 				<div className='select-btn-container'>
 					<Button
@@ -91,7 +106,7 @@ const PaxSheetBottomBar: React.FC<IPaxSheetBottomBar> = memo(props => {
 					<Price
 						className='price-text'
 						currencyCode={currencyCode}
-						amount={totalPayable}
+						amount={getDiscountedPrice(totalPayable as number)}
 					/>
 				</div>
 				<div className='add-btn-container'>

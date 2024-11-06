@@ -196,6 +196,12 @@ export const PriceSection = styled.div<{
 		color: ${colors.GREY[66]};
 	}
 
+	.from-price-container {
+		display: flex;
+		align-items: center;
+		gap: 0.125rem;
+	}
+
 	.scratch-price {
 		font-family: ${fonts.HALYARD.TEXT};
 		font-size: 0.75rem;

@@ -25,6 +25,7 @@ import { CoversionLayout } from 'Components/mobile/compactBookingItineraryCard/c
 import { DeleteConfirmationState } from 'Components/mobile/crossSell/orderDetails/deleteStateCard';
 
 import { getBookingPriceBreakup, getCurrency } from 'Utils/breakupUtils';
+import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { formatPrice } from 'Utils/gen';
 import { getBreakup, getSelectedTourId } from 'Utils/stateUtils';
 
@@ -34,6 +35,7 @@ const CardWrapper = styled.div<{
 	$showDeleteCard: boolean;
 	$collapse: boolean;
 	$addTopMargin: boolean;
+	$isChildExperience: boolean;
 }>`
 	@keyframes collapse {
 		from {
@@ -46,6 +48,7 @@ const CardWrapper = styled.div<{
 			display: none;
 		}
 	}
+	z-index: 10;
 	${({ $collapse }) =>
 		$collapse && `animation: collapse 300ms ease-in-out forwards;`}
 	${({ $addTopMargin }) => $addTopMargin && `margin-top: 1rem;`}
@@ -54,7 +57,8 @@ const CardWrapper = styled.div<{
 	position: relative;
 	flex-shrink: 0;
 	border-radius: 0.75rem;
-	border: 1px solid ${COLORS.GRAY.G6};
+	border: ${({ $isChildExperience }) =>
+		!$isChildExperience ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
 	height: fit-content;
 	${Layout} {
 		min-height: 180px;
@@ -127,10 +131,30 @@ export const BookingItineraryCard = ({
 			currency: getCurrency(breakup),
 		};
 	});
-	const priceAsString = useMemo(() => {
+	const {
+		finalPriceAsString,
+		discountedPriceAsString,
+		discountAmountAsString,
+	} = useMemo(() => {
 		const pricePayable = getBookingPriceBreakup(breakup, selectedTourId);
-		if (!pricePayable) return null;
-		return formatPrice(pricePayable.finalPrice, currency);
+		if (!pricePayable)
+			return {
+				finalPriceAsString: null,
+				discountedPriceAsString: null,
+				discountAmountAsString: null,
+			};
+		return {
+			finalPriceAsString: formatPrice(pricePayable.finalPrice, currency),
+			discountedPriceAsString: formatPrice(
+				getDiscountedPrice(pricePayable.finalPrice),
+				currency,
+			),
+			discountAmountAsString: formatPrice(
+				pricePayable.finalPrice -
+					getDiscountedPrice(pricePayable.finalPrice),
+				currency,
+			),
+		};
 	}, [selectedTourId, currency, breakup]);
 
 	const [isDeleteState, toggleDeleteState] = useState(false);
@@ -146,9 +170,9 @@ export const BookingItineraryCard = ({
 	const commonAnalyticsProperties = useMemo(
 		() => ({
 			[CROSS_SELL_EVENT_PROPERTIES.TGID]: tgid,
-			[CROSS_SELL_EVENT_PROPERTIES.PRICE]: priceAsString ?? '',
+			[CROSS_SELL_EVENT_PROPERTIES.PRICE]: finalPriceAsString ?? '',
 		}),
-		[priceAsString, tgid],
+		[finalPriceAsString, tgid],
 	);
 
 	const onDeleteButtonClick = () => {
@@ -199,14 +223,10 @@ export const BookingItineraryCard = ({
 			return strings.RECOMMENDATIONS_PAGE.NO_LONGER_A_PART;
 		}
 
-		if (showDiscountRemovalWarning) {
-			return strings.formatString(
-				strings.RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING,
-				cartDiscount,
-			);
-		}
-
-		return strings.RECOMMENDATIONS_PAGE.MISS_OUT_WARNING;
+		return strings.formatString(
+			strings.RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING,
+			cartDiscount,
+		);
 	};
 
 	const cartDiscount = 10;
@@ -221,38 +241,49 @@ export const BookingItineraryCard = ({
 	}, [isSwipeSheetOpen]);
 
 	return (
-		<CardWrapper
-			$showDeleteCard={isDeleteState}
-			$collapse={isCollapsing}
-			$addTopMargin={idx !== 0}
-			tabIndex={-1}
-		>
-			<div className='sliding-div'>
-				<ItineraryDetails
-					allowTitleOverflowTillLine={2}
-					id={tgid}
-					imageUrl={imageUrl}
-					isCombo={false}
-					isSwipeSheetOpen={false}
-					onDeleteClick={onDeleteButtonClick}
-					openDetailsSwipeSheet={onClick}
-					priceAsString={priceAsString}
-					showDeleteIcon={showDeleteIcon}
-					showDiscountStrip={false}
-					showPriceLabel
-					showTimeSection={showTimeSection}
-					tourName={name}
-				/>
-				<Conditional if={showDeleteIcon}>
-					<DeleteConfirmationState
-						imgUrl={imageUrl}
-						onKeepClick={onKeepClick}
-						onRemoveClick={onRemoveClick}
-						removeTitle={removeTitle}
-						removeSubContent={removeSubContent}
+		<>
+			<CardWrapper
+				$showDeleteCard={isDeleteState}
+				$collapse={isCollapsing}
+				$addTopMargin={idx !== 0}
+				tabIndex={-1}
+				$isChildExperience={idx > 0 && !isAddOnProduct}
+			>
+				<div className='sliding-div'>
+					<ItineraryDetails
+						allowTitleOverflowTillLine={2}
+						id={tgid}
+						imageUrl={imageUrl}
+						isCombo={false}
+						isSwipeSheetOpen={false}
+						onDeleteClick={onDeleteButtonClick}
+						openDetailsSwipeSheet={onClick}
+						priceAsString={finalPriceAsString}
+						discountedPriceAsString={
+							discountedPriceAsString as string
+						}
+						discountAmountAsString={
+							discountAmountAsString as string
+						}
+						showDeleteIcon={showDeleteIcon}
+						showDiscountStrip={false}
+						showPriceLabel
+						showTimeSection={showTimeSection}
+						tourName={name}
+						isChildExperience={idx > 0}
 					/>
-				</Conditional>
-			</div>
-		</CardWrapper>
+					<Conditional if={showDeleteIcon}>
+						<DeleteConfirmationState
+							isChildExperience={idx > 0 && !isAddOnProduct}
+							imgUrl={imageUrl}
+							onKeepClick={onKeepClick}
+							onRemoveClick={onRemoveClick}
+							removeTitle={removeTitle}
+							removeSubContent={removeSubContent}
+						/>
+					</Conditional>
+				</div>
+			</CardWrapper>
+		</>
 	);
 };

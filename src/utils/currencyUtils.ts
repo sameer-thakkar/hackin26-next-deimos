@@ -276,7 +276,7 @@ function joinPriceParts(parts: string[], currencyCode: string, lang: string) {
 	return parts.join('');
 }
 
-function getCurrencySymbol(
+export function getCurrencySymbol(
 	currency: ICurrency,
 	language: string,
 	isShortPrice: boolean,

@@ -44,9 +44,10 @@ export const ClickableArea = styled.div`
 	}
 `;
 
-export const Layout = styled.div`
+export const Layout = styled.div<{ $isCrossSell?: boolean }>`
 	background-color: ${colors.WHITE};
-	border: 1px solid rgba(255, 255, 255, 0.2);
+	border: ${({ $isCrossSell }) =>
+		$isCrossSell ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
 	width: 100%;
 	padding: 0.75rem;
 	border-radius: 12px;
@@ -144,10 +145,22 @@ export const PricePayable = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 `;
 
+export const PricePayableContainer = styled.div`
+	display: flex;
+	gap: 6px;
+	align-items: center;
+`;
+
 const PayableAs = styled.div`
 	display: flex;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	color: ${colors.GREY_DS.G2};
+`;
+
+const ScratchPrice = styled.span`
+	text-decoration: line-through;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+	color: ${colors.GREY_DS.G3};
 `;
 
 interface IItinerary {
@@ -303,6 +316,9 @@ interface IItineraryDetails {
 	showDiscountStrip?: boolean;
 	showPriceLabel?: boolean;
 	showTimeSection?: boolean;
+	isChildExperience?: boolean;
+	discountedPriceAsString?: string;
+	discountAmountAsString?: string;
 }
 
 export const ItineraryDetails = (props: IItineraryDetails) => {
@@ -322,6 +338,9 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		showDiscountStrip = true,
 		showPriceLabel = false,
 		showTimeSection = true,
+		isChildExperience = false,
+		discountedPriceAsString,
+		discountAmountAsString,
 	} = props;
 
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
@@ -333,13 +352,17 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		bookingTgids: getBookingTgids(state),
 	}));
 
+	const { isAddOnFlow } = useBookingCardCheckoutContext({
+		id,
+	});
+
 	return (
 		<ClickableArea
 			tabIndex={0}
 			onClick={() => openDetailsSwipeSheet('Top Card')}
 			role='button'
 		>
-			<Layout>
+			<Layout $isCrossSell={isChildExperience && !isAddOnFlow}>
 				<RenderOneOf
 					positionalConditions={[
 						isCombo,
@@ -367,25 +390,42 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 							? strings.VOUCHER.PRICE
 							: strings.CP_TOTAL_PAYABLE}
 					</PayableAs>
-					<PayableAs>
-						<div data-qa-marker='it-total-payable-price'>
-							{priceAsString}
-						</div>
-						<Chevron
-							className='price-chevron'
-							style={{
-								transform: isSwipeSheetOpen
-									? 'rotate(180deg)'
-									: 'revert',
-								transition: 'all 300ms ease-in-out',
-							}}
-						/>
-					</PayableAs>
+					<PricePayableContainer>
+						<Conditional if={isChildExperience && !isAddOnFlow}>
+							<ScratchPrice>{priceAsString}</ScratchPrice>
+						</Conditional>
+
+						<PayableAs>
+							<div data-qa-marker='it-total-payable-price'>
+								{isChildExperience && !isAddOnFlow
+									? discountedPriceAsString
+									: priceAsString}
+							</div>
+							<Chevron
+								className='price-chevron'
+								style={{
+									transform: isSwipeSheetOpen
+										? 'rotate(180deg)'
+										: 'revert',
+									transition: 'all 300ms ease-in-out',
+								}}
+							/>
+						</PayableAs>
+					</PricePayableContainer>
 				</PricePayable>
 			</Layout>
+
 			<Conditional if={!!priceSavedAsString && showDiscountStrip}>
 				<DiscountBlockWithShimmer
 					priceSavedAsString={priceSavedAsString}
+				/>
+			</Conditional>
+
+			<Conditional if={isChildExperience && !isAddOnFlow}>
+				<DiscountBlockWithShimmer
+					priceSavedAsString={discountAmountAsString as string}
+					contentOverride={`10% discount applied!`}
+					isLight={true}
 				/>
 			</Conditional>
 		</ClickableArea>

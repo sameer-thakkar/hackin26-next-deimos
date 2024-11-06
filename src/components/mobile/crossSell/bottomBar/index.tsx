@@ -2,8 +2,8 @@ import { memo, useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';
+import { Button } from '@headout/eevee';
 
 import {
 	CROSS_SELL_CTA_TYPES,
@@ -14,6 +14,7 @@ import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendatio
 import Conditional from 'Components/common/conditional';
 import ItemsSavingsStrip from 'Components/mobile/crossSell/bottomBar/itemsSavingsStrip';
 import {
+	BottomBarContainer,
 	BottomBarWrapper,
 	LeftContainer,
 } from 'Components/mobile/crossSell/bottomBar/styles';
@@ -133,9 +134,6 @@ const BottomBar = memo(
 		const toggleButtonCTA = isSwipeSheetOpen
 			? strings.RECOMMENDATIONS_PAGE.HIDE_DETAILS
 			: strings.RECOMMENDATIONS_PAGE.VIEW_DETAILS;
-		const primaryCTA = showSkipCTA
-			? strings.COMBO_UPSELL.CTA.SKIP
-			: strings.NEXT;
 		const billableCurrency = getCurrency(breakup);
 		const billablePrice = getPricePayable(breakup);
 		let billablePriceAsString: string | null = null;
@@ -260,43 +258,53 @@ const BottomBar = memo(
 
 		return (
 			<>
-				<Conditional if={!isAddOnFlow}>
-					<ItemsSavingsStrip isSwipeSheetOpen={isSwipeSheetOpen} />
-				</Conditional>
-				<BottomBarWrapper
-					$showSkipCTA={bookingTgids.length === 1}
-					$preventAnimation={
-						bookingTgids.length > 1 && prevBookingTgidsLength !== 1
-					}
-				>
-					<LeftContainer
-						$isSwipeSheetOpen={isSwipeSheetOpen}
-						$showSkipCTA={bookingTgids.length === 1}
+				<BottomBarContainer $isAddonFlow={isAddOnFlow}>
+					<Conditional if={!isAddOnFlow}>
+						<ItemsSavingsStrip
+							shouldShowSavingsStrip={bookingTgids.length > 1}
+							isSwipeSheetOpen={isSwipeSheetOpen}
+						/>
+					</Conditional>
+
+					<BottomBarWrapper
+						$primaryContent={strings.NEXT}
+						$isAddonFlow={isAddOnFlow}
+						$secondaryContent={strings.COMBO_UPSELL.CTA.SKIP}
+						$showSkipCTA={false}
+						$showTopBorder={bookingTgids.length > 1}
 						$preventAnimation={
 							bookingTgids.length > 1 &&
 							prevBookingTgidsLength !== 1
 						}
 					>
-						<div className='price'>{billablePriceAsString}</div>
-						<button
-							className='details-toggle-cta'
-							onClick={onToggleClick}
+						<LeftContainer
+							$isSwipeSheetOpen={isSwipeSheetOpen}
+							$showSkipCTA={false}
+							$preventAnimation={true}
 						>
-							{toggleButtonCTA}
-							<Chevron />
-						</button>
-					</LeftContainer>
-					<Button
-						color='purps'
-						size='medium'
-						variant='primary'
-						text={primaryCTA}
-						className='notranslate'
-						onClick={
-							showSkipCTA ? handleSkipClick : handleNextClick
-						}
-					/>
-				</BottomBarWrapper>
+							<div className='price'>{billablePriceAsString}</div>
+							<button
+								className='details-toggle-cta'
+								onClick={onToggleClick}
+							>
+								{toggleButtonCTA}
+								<Chevron />
+							</button>
+						</LeftContainer>
+
+						<Button
+							data-qa-marker={`cross-sell-cta`}
+							as='button'
+							size='medium'
+							variant='primary'
+							className='notranslate'
+							primaryText={''}
+							onClick={
+								showSkipCTA ? handleSkipClick : handleNextClick
+							}
+						/>
+					</BottomBarWrapper>
+				</BottomBarContainer>
 			</>
 		);
 	},

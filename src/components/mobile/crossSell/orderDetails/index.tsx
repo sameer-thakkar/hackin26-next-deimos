@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -21,6 +22,7 @@ import { useIsOverflowing } from 'Hooks/useIsOverflowing';
 import { trackEvent } from 'Utils/analytics';
 import { getBookingTgids } from 'Utils/stateUtils';
 
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import {
@@ -31,8 +33,10 @@ import {
 } from './styles';
 
 export const StyledContainer = styled.div<{
-	$showIndividualBreakup: boolean;
-	$isTotalPayableSticky: boolean;
+	$showIndividualBreakup?: boolean;
+	$isTotalPayableSticky?: boolean;
+	$isCheckoutPage?: boolean;
+	$isAddOnFlow?: boolean;
 }>`
 	.overflow-container {
 		position: relative;
@@ -45,7 +49,9 @@ export const StyledContainer = styled.div<{
 			overflow-y: scroll;
 			height: ${({ $isTotalPayableSticky }) =>
 				$isTotalPayableSticky ? `calc(100% - 56px)` : '100%'};
-			padding: 1.25rem 1rem 5.75rem;
+			padding: 1.25rem 1rem
+				${({ $isCheckoutPage, $isAddOnFlow }) =>
+					$isCheckoutPage && !$isAddOnFlow ? '2.5rem' : '5.75rem'};
 			display: flex;
 			flex-direction: column;
 			transition: transform 300ms ease-in-out;
@@ -102,12 +108,28 @@ const CartOrderDetailsSwipeSheet = memo(
 		const [selectedTgid, toggleSelectedTgid] = useState<string | null>(
 			bookingTgids.length > 1 ? null : bookingTgids[0],
 		);
+		const [enableStickyBottomBar, toggleStickyBottomBar] =
+			useState<boolean>(true);
 		const [isIndividualBreakup, toggleIndividualBreakup] =
 			useState<boolean>(bookingTgids.length > 1 ? false : true);
 
 		const tooltipRef = useRef<null | { closeTooltip: () => void }>(null);
 		const overflowContainerRef = useRef<HTMLDivElement>(null);
 		const { elRef, isOverflowing } = useIsOverflowing({ isOpen });
+		const router = useRouter();
+		const isCheckoutPage = router.pathname.includes(
+			BOOKING_FLOW_STAGE.CHECKOUT,
+		);
+
+		const handleScroll = useCallback(() => {
+			const container = overflowContainerRef.current;
+			if (container) {
+				const isAtEnd =
+					container.scrollHeight - container.scrollTop - 160 <=
+					container.clientHeight;
+				toggleStickyBottomBar(!isAtEnd);
+			}
+		}, []);
 
 		const closeTooltip = (event: any) => {
 			const targetElement = event.target;
@@ -156,11 +178,33 @@ const CartOrderDetailsSwipeSheet = memo(
 			toggleIndividualBreakup(true);
 		}, [bookingTgids]);
 
+		useEffect(() => {
+			const container = overflowContainerRef.current;
+			if (container) {
+				const scrollableDistance =
+					container.scrollHeight - container.clientHeight;
+
+				if (scrollableDistance >= 100) {
+					container.addEventListener('scroll', handleScroll);
+				} else {
+					toggleStickyBottomBar(false);
+				}
+			}
+
+			return () => {
+				if (container) {
+					container.removeEventListener('scroll', handleScroll);
+				}
+			};
+		}, [handleScroll]);
+
 		return (
 			<StyledContainer
 				onClick={closeTooltip}
 				$showIndividualBreakup={isIndividualBreakup}
 				$isTotalPayableSticky={isTotalPayableSticky}
+				$isCheckoutPage={isCheckoutPage}
+				$isAddOnFlow={isAddOnFlow}
 			>
 				<PopUpSlide
 					visible={isOpen}
@@ -230,31 +274,51 @@ const CartOrderDetailsSwipeSheet = memo(
 										}}
 									/>
 								))}
-								<DiscountWrapper>
+								<DiscountWrapper
+									$isCrossSell={
+										!isAddOnFlow && !isIndividualBreakup
+									}
+								>
 									<Discount
 										isMobile
 										id={bookingTgids[0]}
-										showCartDiscount={!isAddOnFlow}
+										showCartDiscount={false}
 										showInventoryDiscount={false}
+										isCrossSell={true}
 										discountAvailableClassName='discount-layout'
 									/>
 								</DiscountWrapper>
+								<Conditional
+									if={
+										!isIndividualBreakup &&
+										!isAddOnFlow &&
+										isTotalPayableSticky
+									}
+								>
+									<TotalPayableWrapper
+										$isStickyBar={false}
+										$isTotalPayableSticky={false}
+									>
+										<div>{strings.CP_TOTAL_PAYABLE}</div>
+										<div>{priceAsString}</div>
+									</TotalPayableWrapper>
+								</Conditional>
 								<Conditional
 									if={isBillableCurrencyBannerVisible}
 								>
 									<BillableCurrencyBanner
 										id={bookingTgids[0]}
+										isCrossSell={!isAddOnFlow}
 									/>
 								</Conditional>
-								<Conditional
-									if={
-										!isTotalPayableSticky ||
-										!isIndividualBreakup
-									}
-								>
+								<Conditional if={!isIndividualBreakup}>
 									<TotalPayableWrapper
 										$isTotalPayableSticky={
 											isTotalPayableSticky
+										}
+										$isStickyBar={!isAddOnFlow}
+										$enableStickyBottomBar={
+											enableStickyBottomBar
 										}
 									>
 										<div>{strings.CP_TOTAL_PAYABLE}</div>

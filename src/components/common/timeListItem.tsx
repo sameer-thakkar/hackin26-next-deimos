@@ -337,10 +337,18 @@ const SlotInfo = styled.div`
 	}
 `;
 
-const PriceBlock = styled.div`
+const PriceBlock = styled.div<{ $isActive?: boolean }>`
 	display: grid;
 	align-self: start;
 	grid-area: price;
+
+	.discount-price {
+		text-decoration: line-through;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		color: ${({ $isActive }) =>
+			$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G3};
+		margin-top: 0.25rem;
+	}
 `;
 
 const Booster = styled.div`
@@ -558,7 +566,10 @@ const TimeListItem = ({
 			</div>
 
 			<Conditional if={!singleTimeSlotMode}>
-				<PriceBlock className={isActive ? `price-block` : ``}>
+				<PriceBlock
+					$isActive={isActive}
+					className={isActive ? `price-block` : ``}
+				>
 					<PriceInfo
 						priceTag={priceTag}
 						hasSingleVariant={hasSingleVariant}

@@ -15,10 +15,16 @@ export const BottomBarWrapper = styled.div<{
 	right: 0;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	z-index: 1001;
-	border: 1px solid rgba(226, 226, 226, 1);
 	padding: 12px 16px 16px;
 	transition: all 0.2s ease-in;
 	transform: translateY(100%);
+	box-shadow: ${({ $isEntering }) =>
+		$isEntering ? '0px -2px 12px 0px #0000001a' : 'none'};
+
+	.total-price-text {
+		text-decoration: line-through;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
 
 	.select-sheet-bottom-bar-wrapper {
 		display: flex;

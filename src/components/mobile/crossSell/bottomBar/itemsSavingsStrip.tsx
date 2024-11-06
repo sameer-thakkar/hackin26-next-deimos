@@ -22,6 +22,8 @@ import { getBookingTgids, getBreakup, getProduct } from 'Utils/stateUtils';
 
 import { CONFETTI_LOTTIE } from 'Constants/constants';
 
+import colors from 'Static/typography/colors';
+
 import {
 	LottieContainer,
 	OverflowWrapper,
@@ -31,7 +33,9 @@ import {
 
 type TSlides = 'unlock-discount' | 'product-saving-list';
 
-const ItemsAddedStripWrapper = styled.div`
+const ItemsAddedStripWrapper = styled.div<{
+	$shouldShowSavingsStrip?: boolean;
+}>`
 	position: fixed;
 	height: 36px;
 	width: 100vw;
@@ -39,7 +43,13 @@ const ItemsAddedStripWrapper = styled.div`
 	bottom: 72px;
 	z-index: 999;
 	pointer-events: none;
+	transform: ${({ $shouldShowSavingsStrip }) =>
+		$shouldShowSavingsStrip ? 'translateY(0)' : 'translateY(100%)'};
+	border-bottom: 1px solid ${colors.GREY_DS.G6};
+	transition: transform 300ms ease-in-out;
 `;
+
+// TODO: Add a border to the top of the component
 
 const ProductListAndSavingsBanner = ({
 	currSlide,
@@ -101,8 +111,10 @@ const ProductListAndSavingsBanner = ({
 
 const ItemsSavingsStrip = ({
 	isSwipeSheetOpen,
+	shouldShowSavingsStrip,
 }: {
 	isSwipeSheetOpen?: boolean;
+	shouldShowSavingsStrip?: boolean;
 }) => {
 	const lottieContainerRef = useRef<HTMLDivElement>(null);
 	const confettiLottieRef = useRef<AnimationItem>();
@@ -170,11 +182,13 @@ const ItemsSavingsStrip = ({
 	}, []);
 
 	return (
-		<ItemsAddedStripWrapper>
+		<ItemsAddedStripWrapper
+			$shouldShowSavingsStrip={shouldShowSavingsStrip}
+		>
 			<LottieContainer ref={lottieContainerRef} />
 			<OverflowWrapper $isVisible={isVisible}>
 				<UnlockDiscountBanner
-					$showDiscountUnlocked={showDiscountUnlocked}
+					$showDiscountUnlocked={true}
 					$currSlide={currSlide}
 				>
 					<div className='unlock-discount-banner notranslate'>

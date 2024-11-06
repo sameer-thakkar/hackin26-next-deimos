@@ -21,7 +21,10 @@ import {
 import LoadingDots from 'Assets/svg/loadingDots';
 import { StarFullSvg } from 'Assets/svg/star';
 
-import { getFormattedPaxString } from 'Utils/crossSell/baseUtils';
+import {
+	getDiscountedPrice,
+	getFormattedPaxString,
+} from 'Utils/crossSell/baseUtils';
 import {
 	IPriceProfile,
 	IProductCardBase,
@@ -29,6 +32,7 @@ import {
 	IVariant,
 	TPaxValidation,
 } from 'Utils/crossSell/types';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { stopEventPropagation, truncateNumber } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 
@@ -387,9 +391,19 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 					$isShowingExpandedState={shouldShowCardExpandedState}
 				>
 					<ProductPriceContainer>
-						<Conditional if={!shouldShowCardExpandedState}>
-							<LP className='from-text'>{strings.FROM}</LP>
-						</Conditional>
+						<LP className='from-text'>
+							{!shouldShowCardExpandedState && strings.FROM + ' '}
+							<Price
+								className='scratch-price'
+								currencyCode={currencyCode}
+								amount={
+									shouldShowCardExpandedState
+										? cumulativeFinalPrice
+										: finalPrice
+								}
+							/>
+						</LP>
+
 						<Price
 							className={`price-text ${
 								shouldShowCardExpandedState
@@ -397,11 +411,11 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 									: ''
 							}`}
 							currencyCode={currencyCode}
-							amount={
-								shouldShowCardExpandedState
+							amount={getDiscountedPrice(
+								(shouldShowCardExpandedState
 									? cumulativeFinalPrice
-									: finalPrice
-							}
+									: finalPrice) as number,
+							)}
 						/>
 					</ProductPriceContainer>
 					<RenderOneOf

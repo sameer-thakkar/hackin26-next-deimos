@@ -12,13 +12,16 @@ import { getImgixUrl } from 'Utils/imageUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const DeleteStateWrapper = styled.div`
+export const DeleteStateWrapper = styled.div<{ $isChildExperience: boolean }>`
 	width: 100%;
 	height: 100%;
 	display: flex;
 	top: 0;
+	border-radius: 12px;
 	left: 100%;
 	position: absolute;
+	border: ${({ $isChildExperience }) =>
+		$isChildExperience ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
 	padding: 0.75rem;
 	display: flex;
 	flex-direction: column;
@@ -64,12 +67,14 @@ export const DeleteConfirmationState = ({
 	onRemoveClick,
 	removeTitle,
 	removeSubContent,
+	isChildExperience,
 }: {
 	imgUrl: string;
 	onKeepClick: () => void;
 	onRemoveClick: () => void;
 	removeTitle: string;
 	removeSubContent: string;
+	isChildExperience: boolean;
 }) => {
 	const imgixImgUrl = getImgixUrl({
 		url: imgUrl,
@@ -78,7 +83,7 @@ export const DeleteConfirmationState = ({
 	});
 
 	return (
-		<DeleteStateWrapper>
+		<DeleteStateWrapper $isChildExperience={isChildExperience}>
 			<ImageContainer>
 				<Image
 					src={imgixImgUrl}

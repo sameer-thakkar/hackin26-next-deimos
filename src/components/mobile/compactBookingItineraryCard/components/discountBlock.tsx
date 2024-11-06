@@ -3,7 +3,10 @@ import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import Conditional from 'Components/common/conditional';
+
 import { DiscountCoupon } from 'Assets/svg/checkout/DiscountCoupon';
+import { DiscountCouponDark } from 'Assets/svg/checkout/DiscountCouponDark';
 
 import { useDelay } from 'Hooks/useDelay';
 
@@ -23,8 +26,9 @@ const shimmer = keyframes`
 	}
 `;
 
-const SavedAsBlock = styled.div`
-	background-color: ${colors.OKAY_GREEN};
+const SavedAsBlock = styled.div<{ $isLight?: boolean }>`
+	background-color: ${({ $isLight }) =>
+		!$isLight ? colors.OKAY_GREEN : colors.BACKGROUND_GREEN};
 	padding: 1.75rem 0 0.5rem;
 	margin-top: -20px;
 	border-radius: 12px;
@@ -34,6 +38,10 @@ const SavedAsBlock = styled.div`
 	position: relative;
 	overflow: hidden;
 	z-index: 1;
+
+	${({ $isLight }) =>
+		$isLight &&
+		`border: 1px solid #DBFDDB; background: linear-gradient(90deg, #F2FDEB 0%, #DEF9EC 100%);`}
 
 	&::before {
 		opacity: 0;
@@ -53,10 +61,19 @@ const SavedAsBlock = styled.div`
 	}
 `;
 
-const SavedAsLabel = styled.article`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-	color: ${colors.WHITE};
+const SavedAsLabel = styled.article<{ $isLight?: boolean }>`
+	${({ $isLight }) =>
+		getFontDetailsByLabel(
+			$isLight
+				? TYPE_LABELS.UI_LABEL_SMALL
+				: TYPE_LABELS.UI_LABEL_SMALL_HEAVY,
+		)};
+	color: ${({ $isLight }) => ($isLight ? colors.GREEN_3 : colors.WHITE)};
 	margin-top: -1px;
+
+	.price-saved {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	}
 `;
 
 const DiscountContainer = styled.div<{ $renderEl: boolean }>`
@@ -79,15 +96,25 @@ const DiscountLabel = styled.article`
 
 export const DiscountBlockWithShimmer = ({
 	priceSavedAsString,
+	contentOverride,
+	isLight = false,
 }: {
 	priceSavedAsString: string | null;
+	contentOverride?: string;
+	isLight?: boolean;
 }) => {
 	return (
-		<SavedAsBlock>
-			<DiscountCoupon />
-			<SavedAsLabel>
+		<SavedAsBlock $isLight={isLight}>
+			{isLight ? <DiscountCouponDark /> : <DiscountCoupon />}
+			<SavedAsLabel $isLight={isLight}>
+				<Conditional if={contentOverride}>
+					<span className='price-saved'>
+						{priceSavedAsString +
+							` ${strings.WISHLIST_BTN_SAVED}, `}
+					</span>
+				</Conditional>
 				{strings.formatString(
-					strings.MWEB_CHECKOUT_PAGE.AMOUNT_SAVED,
+					contentOverride ?? strings.MWEB_CHECKOUT_PAGE.AMOUNT_SAVED,
 					priceSavedAsString ?? 0,
 				)}
 			</SavedAsLabel>

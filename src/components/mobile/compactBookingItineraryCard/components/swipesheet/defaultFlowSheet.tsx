@@ -52,6 +52,8 @@ export const DefaultFlowSheet = ({
 	showTourIdBasedBreakup = false,
 	tourName,
 	tooltipRef,
+	isCustomBreakupCard = false,
+	isCrossSell = false,
 }: {
 	id: string;
 	imageUrl: string;
@@ -62,6 +64,8 @@ export const DefaultFlowSheet = ({
 	tooltipRef: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
+	isCustomBreakupCard?: boolean;
+	isCrossSell?: boolean;
 }) => {
 	const { product } = useBookingCardCheckoutContext({
 		seatNumbers,
@@ -106,10 +110,11 @@ export const DefaultFlowSheet = ({
 						shouldShowEachPaxPrice
 						tooltipRef={tooltipRef}
 						showTourIdBasedBreakup={showTourIdBasedBreakup}
+						isCustomBreakupCard={isCustomBreakupCard}
 					/>
 				</SelectionContainer>
 			</Conditional>
-			<Conditional if={hasFeeDiscountSection}>
+			<Conditional if={hasFeeDiscountSection && !isCrossSell}>
 				<DiscountContainer
 					$isAirportTransferFlow={isAirportTransfersFlow}
 				>

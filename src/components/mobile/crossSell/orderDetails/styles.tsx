@@ -4,10 +4,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
-import {
-	DiscountLayout,
-	PaddedDiscountLayout,
-} from 'Components/mobile/bookingItineraryCard/components/discount';
+import { PaddedDiscountLayout } from 'Components/mobile/bookingItineraryCard/components/discount';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -97,21 +94,28 @@ export const StyledContainer = styled.div<{ $showIndividualBreakup?: boolean }>`
 	}
 `;
 
-export const DiscountWrapper = styled.div`
+export const DiscountWrapper = styled.div<{ $isCrossSell: boolean }>`
 	.discount-layout {
 		margin-top: 1rem;
-		background-color: #f2fdebbf;
-		border: 1px solid ${COLORS.BACKGROUND.SOOTHING_GREEN};
+		${({ $isCrossSell }) =>
+			$isCrossSell
+				? `
+					background: white !important;
+					border: none;
+				`
+				: `
+					background-color: #f2fdebbf;
+					border: 1px solid ${COLORS.BACKGROUND.SOOTHING_GREEN};
+					${PaddedDiscountLayout} { padding: 0.75rem ; }
+				`}
 		border-radius: 0.75rem;
-
-		${PaddedDiscountLayout} {
-			padding: 0.75rem;
-		}
 	}
 `;
 
 export const TotalPayableWrapper = styled.div<{
 	$isTotalPayableSticky: boolean;
+	$isStickyBar?: boolean;
+	$enableStickyBottomBar?: boolean;
 }>`
 	${({ $isTotalPayableSticky }) =>
 		$isTotalPayableSticky
@@ -122,16 +126,25 @@ export const TotalPayableWrapper = styled.div<{
 				left: 0;
 				width: 100%;
 				padding: 16px 1rem;
-				z-index: 10;
+				z-index: 20;
 				background-color: ${COLORS.BRAND_COLORS.WHITE};
 			`
 			: `
-				border-top: 1px dashed ${COLORS.GRAY.G6};
+				border-top: 1px solid ${COLORS.GRAY.G6};
 				padding-top: 16px;
 				margin-top: 16px;
 			`}
 	display: flex;
 	justify-content: space-between;
+
+	${({ $isStickyBar, $enableStickyBottomBar }) =>
+		$isStickyBar &&
+		`transform: ${
+			!$enableStickyBottomBar ? 'translateY(100%)' : 'translateY(0)'
+		};`}
+
+	transition: transform 200ms ease-in-out;
+
 	div {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 		color: ${COLORS.GRAY.G2};

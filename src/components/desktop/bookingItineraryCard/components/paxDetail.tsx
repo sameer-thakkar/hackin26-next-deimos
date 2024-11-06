@@ -26,6 +26,7 @@ import { PriceDetail } from './PriceDetail';
 
 const Layout = styled.div<{
 	$isDesktop?: boolean;
+	$disableBottomBorder?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
@@ -46,6 +47,9 @@ const Layout = styled.div<{
 			'padding-right': 12,
 			'padding-bottom': 16,
 		})};
+
+	${({ $disableBottomBorder }) =>
+		$disableBottomBorder && 'border-bottom: none !important'};
 `;
 
 export const PaxDetail = ({
@@ -56,6 +60,7 @@ export const PaxDetail = ({
 	tooltipRef,
 	id,
 	showTourIdBasedBreakup,
+	isCustomBreakupCard = false,
 }: {
 	seatNumbers?: string[];
 	isMobile?: boolean;
@@ -66,6 +71,7 @@ export const PaxDetail = ({
 	tooltipRef?: MutableRefObject<{
 		closeTooltip: () => void;
 	} | null>;
+	isCustomBreakupCard?: boolean;
 }) => {
 	const {
 		pricesWithSelections,
@@ -227,7 +233,10 @@ export const PaxDetail = ({
 	}
 
 	return (
-		<Layout $isDesktop={!isMobile}>
+		<Layout
+			$disableBottomBorder={isCustomBreakupCard}
+			$isDesktop={!isMobile}
+		>
 			{paxDetailComponent}
 			<AdditionalFees
 				breakup={breakup}

@@ -10,8 +10,6 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 
 import { Info } from 'Assets/svg/checkout/Info';
 
-import { getBookingPriceBreakup } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
 import { getSelectedTourId } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -23,12 +21,15 @@ import { RowLayout, TextSmall } from '../style';
 
 import { OverflowTotalPayable } from './components/overflowTotalPayable';
 
-const Container = styled.div`
+const Container = styled.div<{ $isAddOn?: boolean }>`
 	padding: 1rem 0 2.25rem;
+	${({ $isAddOn }) =>
+		$isAddOn && 'border-top: 1px solid rgba(226, 226, 226, 1)'};
 `;
 
-const Conversion = styled.div`
-	padding: 1rem 0 0;
+const Conversion = styled.div<{ $isCrossSell: boolean }>`
+	padding: ${({ $isCrossSell }) =>
+		$isCrossSell ? '1.25rem 0 0' : '1rem 0 0'};
 `;
 
 const Text = styled.div`
@@ -56,12 +57,18 @@ const TextG3 = styled(TextSmall)`
 	color: ${colors.GREY_DS.G3};
 `;
 
-export const BillableCurrencyBanner = ({ id }: { id: string }) => {
+export const BillableCurrencyBanner = ({
+	id,
+	isCrossSell = false,
+}: {
+	id: string;
+	isCrossSell?: boolean;
+}) => {
 	const { billableCurrency, currency, billablePriceAsString } =
 		useBreakupContext({ id });
 	return (
 		<Conditional if={billableCurrency?.code !== currency?.code}>
-			<Conversion>
+			<Conversion $isCrossSell={isCrossSell}>
 				<CoversionLayout>
 					<Info />
 					<TextG3
@@ -91,6 +98,8 @@ export const TotalPayable = ({
 	id,
 	isTourTotalPayableVisible,
 	isBillableCurrencyBannerVisible = true,
+	tourPriceAsString,
+	isAddOn = false,
 }: {
 	id: string;
 	isTourTotalPayableVisible?: boolean;
@@ -99,24 +108,17 @@ export const TotalPayable = ({
 	isOverflowing: boolean;
 	totalPayableRef: MutableRefObject<HTMLDivElement | null>;
 	onPriceDetailsCallback: () => void;
+	tourPriceAsString?: string;
+	isAddOn?: boolean;
 }) => {
-	const { priceAsString, currency, breakup } = useBreakupContext({ id });
+	const { priceAsString } = useBreakupContext({ id });
 	const { selectedTourId } = useSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
 	}));
 
-	const pricePayable =
-		isTourTotalPayableVisible &&
-		selectedTourId &&
-		getBookingPriceBreakup(breakup, selectedTourId);
-	const tourPriceAsString =
-		isTourTotalPayableVisible &&
-		pricePayable &&
-		formatPrice(pricePayable.finalPrice, currency);
-
 	return (
 		<>
-			<Container ref={totalPayableRef}>
+			<Container $isAddOn={isAddOn} ref={totalPayableRef}>
 				<Layout>
 					<Text data-qa-marker='ot-total-payable-text'>
 						{strings.CP_TOTAL_PAYABLE}

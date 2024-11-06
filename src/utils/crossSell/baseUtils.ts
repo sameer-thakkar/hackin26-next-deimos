@@ -525,3 +525,12 @@ export const getCartExperimentVariant = (
 		? getABTestingVariantBySandboxId(experimentName, hsid, true)
 		: null;
 };
+
+export const getDiscountedPrice = (
+	value: number,
+	discountPercentage: number = 10,
+): number => {
+	const discount = value * (discountPercentage / 100);
+	const discountedValue = value - discount;
+	return Math.round(discountedValue * 100) / 100;
+};
