@@ -215,6 +215,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	}, [visible]);
 
 	useEffect(() => {
+		if (!shouldFetchClosebyCities) return;
+
 		const currentCityCode = currentCity?.cityCode || GLOBAL_CITY_CODE;
 
 		dispatch(
@@ -224,7 +226,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 				limit: getCollectionLimit(currentPage),
 			}),
 		);
-	}, [currentCity?.cityCode, dispatch, lang]);
+	}, [shouldFetchClosebyCities, currentCity?.cityCode, dispatch, lang]);
 
 	useDidUpdateEffect(() => {
 		inputRef.current?.blur();

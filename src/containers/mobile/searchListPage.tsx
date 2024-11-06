@@ -173,6 +173,16 @@ class SearchListPageElements extends React.Component<Props, State> {
 		if (!resultFound)
 			return <NoSearchResultFound helmetFunctions={helmetFunctions} />;
 
+		const hasCityBasedSearchResults = !!(
+			cityBasedSearchResults?.collections?.hits?.length ||
+			cityBasedSearchResults?.products?.hits?.length
+		);
+
+		const hasWorldWideSearchResults = !!(
+			worldWideSearchResults?.collections?.hits?.length ||
+			worldWideSearchResults?.products?.hits?.length
+		);
+
 		return (
 			<SearchPageWrapper>
 				<HelmetUtilities {...helmetFunctions} />
@@ -182,7 +192,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 					</SearchedQueryTranslated>
 					<SearchedQuery>{query}</SearchedQuery>
 				</SearchedQueryContainer>
-				<Conditional if={!!cityBasedSearchResults}>
+				<Conditional if={hasCityBasedSearchResults}>
 					<ProductSection
 						searchResults={cityBasedSearchResults}
 						isCityBasedSearch={true}
@@ -195,7 +205,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 					/>
 				</Conditional>
 
-				<Conditional if={!!worldWideSearchResults}>
+				<Conditional if={hasWorldWideSearchResults}>
 					<ProductSection
 						searchResults={worldWideSearchResults}
 						isCityBasedSearch={false}

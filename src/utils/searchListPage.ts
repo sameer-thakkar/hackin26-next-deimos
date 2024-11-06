@@ -11,6 +11,7 @@ import {
 	getSearchResults,
 } from './stateUtils';
 import { getApiString } from './urlUtils';
+import PlatformUtils from './platformUtils';
 
 const backClick = () => {
 	Router.back();
@@ -168,17 +169,26 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	if (cityCode)
 		cityBasedSearchResults = getSearchResults(state, query, cityCode);
 
+	const isDesktop = PlatformUtils.isDesktop();
+
 	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 	const worldWideSearchResults = getSearchResults(state, query);
 	const isFetchingCityBasedResults =
 		getFetchingStatusFromSearchResults(state, query, true, cityCode) ||
-		getFetchingStatusFromSearchResults(state, query, false, cityCode) ||
+		(isDesktop &&
+			getFetchingStatusFromSearchResults(
+				state,
+				query,
+				false,
+				cityCode,
+			)) ||
 		false;
 	const isFetchingWorldWideResults =
 		// @ts-expect-error TS(2554): Expected 4 arguments, but got 3.
 		getFetchingStatusFromSearchResults(state, query, true) ||
-		// @ts-expect-error TS(2554): Expected 4 arguments, but got 3.
-		getFetchingStatusFromSearchResults(state, query, false) ||
+		(isDesktop &&
+			// @ts-expect-error TS(2554): Expected 4 arguments, but got 3.
+			getFetchingStatusFromSearchResults(state, query, false)) ||
 		false;
 	return {
 		query,
@@ -203,15 +213,18 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 					lang: ownProps.params.lang,
 				}),
 			);
-			dispatch(
-				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; pro... Remove this comment to see the full error message
-				fetchSearchResults({
-					query,
-					cityCode,
-					productOnly: false,
-					lang: ownProps.params.lang,
-				}),
-			);
+
+			if (PlatformUtils.isDesktop()) {
+				dispatch(
+					// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; pro... Remove this comment to see the full error message
+					fetchSearchResults({
+						query,
+						cityCode,
+						productOnly: false,
+						lang: ownProps.params.lang,
+					}),
+				);
+			}
 		}
 	},
 	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
@@ -262,15 +275,16 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 					isWorldWideSearch: true,
 				}),
 			);
-			dispatch(
-				// @ts-expect-error TS(2345): Argument of type '{ query: any; productOnly: false... Remove this comment to see the full error message
-				fetchSearchResults({
-					query,
-					productOnly: false,
-					lang: ownProps.params.lang,
-					isWorldWideSearch: true,
-				}),
-			);
+			if (PlatformUtils.isDesktop())
+				dispatch(
+					// @ts-expect-error TS(2345): Argument of type '{ query: any; productOnly: false... Remove this comment to see the full error message
+					fetchSearchResults({
+						query,
+						productOnly: false,
+						lang: ownProps.params.lang,
+						isWorldWideSearch: true,
+					}),
+				);
 		}
 	},
 });
