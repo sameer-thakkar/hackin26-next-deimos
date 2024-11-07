@@ -154,43 +154,52 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//search.headout.com'
 					/>
-					<link
-						rel='apple-touch-icon'
-						type='image/png'
-						href={getFaviconUrl('192x192')}
-						sizes='180x180'
-					/>
-					<link
-						rel='icon'
-						type='image/png'
-						href={getFaviconUrl('192x192')}
-						sizes='192x192'
-					/>
-					<link
-						rel='icon'
-						type='image/png'
-						href={getFaviconUrl('96x96')}
-						sizes='96x96'
-					/>
-					<link
-						rel='icon'
-						type='image/png'
-						href={getFaviconUrl('48x48')}
-						sizes='48x48'
-					/>
-					<link
-						rel='icon'
-						type='image/png'
-						href={getFaviconUrl('32x32')}
-						sizes='32x32'
-					/>
-					<link
-						rel='icon'
-						type='image/png'
-						href={getFaviconUrl('16x16')}
-						sizes='16x16'
-					/>
-					<link rel='shortcut icon' href={favicon} />
+					{favicon && (
+						<>
+							<link rel='apple-touch-icon' href={favicon} />
+							<link rel='icon' href={favicon} />
+						</>
+					)}
+					{(!isWhitelabel || !favicon) && (
+						<>
+							<link
+								rel='apple-touch-icon'
+								type='image/png'
+								href={getFaviconUrl('192x192')}
+								sizes='180x180'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('192x192')}
+								sizes='192x192'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('96x96')}
+								sizes='96x96'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('48x48')}
+								sizes='48x48'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('32x32')}
+								sizes='32x32'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('16x16')}
+								sizes='16x16'
+							/>
+						</>
+					)}
 					{PlatformUtils.isDesktop() ? null : (
 						<meta
 							name='viewport'
