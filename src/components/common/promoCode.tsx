@@ -169,7 +169,11 @@ type PromoCodeProps = {
 type PromoCodeState = any;
 
 class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
-	state = { showPromoInput: false, autoApplyAttempted: false };
+	state = {
+		showPromoInput: false,
+		autoApplyAttempted: false,
+		isBlankError: false,
+	};
 
 	componentDidUpdate(prevProps: PromoCodeProps) {
 		const { booking, onSetPromoCode, onPromoCodeApply, breakup } =
@@ -203,6 +207,11 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 
 	onPromoCodeApply = () => {
 		const { booking, onPromoCodeApply } = this.props;
+		const promoCode = getPromoCode(booking);
+		if (!promoCode) {
+			this.setState({ isBlankError: true });
+			return;
+		}
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPromoCodeApply({ id: booking?.id, booking });
 	};
@@ -376,13 +385,20 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 						size='full'
 						value={promoCode}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						handleChange={onPromoCodeInputChange}
+						handleChange={(e: string) => {
+							if (e) this.setState({ isBlankError: false });
+							onPromoCodeInputChange?.(e);
+						}}
 						maxLength='15'
 						handleReturnFun={this.onPromoCodeApply}
 						id='promo-code-input'
 						icon={promoCode ? Close : null}
 						onIconClick={this.clearPromoCode}
-						tailwind={couponError ? 'border-rhapsody h-full ' : ''}
+						tailwind={
+							couponError || this.state.isBlankError
+								? 'border-rhapsody h-full '
+								: ''
+						}
 						disabled={isApplied}
 					/>
 

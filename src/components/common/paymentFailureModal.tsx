@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lottie from 'react-lottie';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -18,6 +19,7 @@ import { trackEvent } from 'Utils/analytics';
 import { getQueryFromURLByName } from 'Utils/urlUtils';
 
 import {
+	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	MODAL_CLOSE_REASON,
 	PAYMENT_METHOD,
@@ -141,6 +143,7 @@ const PaymentFailureModal = ({
 	isMobile,
 	paymentMethod,
 }: any) => {
+	const router = useRouter();
 	const { paymentError, userFields } = booking;
 	const [eventTriggered, setEventTriggered] = useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
@@ -183,8 +186,11 @@ const PaymentFailureModal = ({
 
 	const closeModal = (cause: any) => {
 		const { id } = booking ?? {};
+		const isSeatmapSelectPage =
+			router.pathname?.includes(BOOKING_FLOW_STAGE.SEATMAP_SELECT) ||
+			router.pathname?.includes(BOOKING_FLOW_STAGE.SEATMAP_VARIANT);
 
-		if (isPending && !paymentError) return;
+		if (isPending && !paymentError && !isSeatmapSelectPage) return;
 
 		const closingMethods = {
 			CTA: 'CTA clicked',
