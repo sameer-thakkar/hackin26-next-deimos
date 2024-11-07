@@ -5,13 +5,13 @@ import { fetchSearchResults } from 'Thunks/search';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 import { trackEvent } from './analytics';
+import PlatformUtils from './platformUtils';
 import {
 	getCitiesMap,
 	getFetchingStatusFromSearchResults,
 	getSearchResults,
 } from './stateUtils';
 import { getApiString } from './urlUtils';
-import PlatformUtils from './platformUtils';
 
 const backClick = () => {
 	Router.back();

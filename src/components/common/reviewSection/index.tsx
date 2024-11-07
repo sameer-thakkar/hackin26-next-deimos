@@ -26,7 +26,12 @@ import {
 
 import type { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
 
-import { ANALYTICS_EVENTS, PERSONA_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+	PERSONA_PAGE,
+} from 'Constants/analytics';
 import { HEART_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -58,6 +63,7 @@ const ReviewSection = ({
 	city,
 	collection,
 	persona,
+	isDayTripsCollection = false,
 }: TProps) => {
 	const [reviewIndex, setReviewIndex] = useState(0);
 	const [mediaIndex, setMediaIndex] = useState(0);
@@ -112,13 +118,19 @@ const ReviewSection = ({
 	useEffect(() => {
 		if (dataRecorded) return;
 		if (isOnScreen) {
-			trackEvent({ eventName: 'Review Section Viewed' });
 			if (persona) {
 				trackSectionViews(
 					ANALYTICS_EVENTS.PERSONA.SECTION_VIEWED,
 					PERSONA_PAGE.REVIEWS,
 					3,
 				)(containerRef);
+			} else if (isDayTripsCollection) {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+					[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.REVIEWS,
+				});
+			} else {
+				trackEvent({ eventName: 'Review Section Viewed' });
 			}
 			setDataRecorded(true);
 		}

@@ -110,7 +110,9 @@ export const getListPageScriptMeta = ({
 					position: index + 1,
 					url: listSelectorId.includes('pf-')
 						? getProductCardV2(state, productId).urlSlug
-						: getProductCard(state, productId).urlSlugs[apiLang],
+						: getProductCard(state, productId).urlSlug
+						? getProductCard(state, productId).urlSlug
+						: getProductCard(state, productId).urlSlugs?.[apiLang],
 				});
 			});
 		});

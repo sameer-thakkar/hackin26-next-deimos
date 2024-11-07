@@ -65,6 +65,16 @@ const mapNewToOldCollectionCard = (input: any, currentLang = 'EN') => {
 			[currentLang]: input.urlSlug,
 		},
 		cardImageUrl: input.medias?.[0]?.url,
+		subtext: input.content?.subtext,
+		durationInMinutes: input.durationInMinutes,
+		personaAffinityTags: input.personas.map((persona: any) => ({
+			...persona,
+			name: persona.displayName,
+		})),
+		// durationDisplay: getDurationInHMNotation(
+		// 	input.durationInMinutes,
+		// 	strings,
+		// ),
 	};
 };
 

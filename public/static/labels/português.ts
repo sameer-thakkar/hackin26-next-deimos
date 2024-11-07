@@ -2396,6 +2396,50 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SUB_HEADING_REMAINING:
 			'Adicione o nome de cada visitante para facilitar o acesso.',
 	},
+	DAY_TRIPS: {
+		BANNER: {
+			TITLE_PREFIX: 'De',
+			TITLE: '{0} a {1}',
+			TITLE_POSTFIX: 'do jeito mais simples',
+			SUBTEXT: `Esqueça o estresse antes de viajar. Nós cuidamos de todos os detalhes: itinerário, traslados confortáveis e guias. É a melhor forma de fazer turismo sem complicar sua vida.`,
+		},
+		WHY_WITH_HO: {
+			TITLE: 'Faça sua reserva sem estresse com a Headout',
+			CURATED_EXPERIENCES: {
+				TITLE: 'É mais fácil de decidir com experiências escolhidas a dedo.',
+				DESCRIPTION:
+					'Cuidamos de todos os detalhes para que você faça uma viagem inesquecível.',
+			},
+			EXPERT_GUIDES: {
+				TITLE: 'Viva a viagem pelos olhos de um especialista local.',
+				DESCRIPTION:
+					'Nossos guias trazem ricas informações e histórias memoráveis para cada viagem.',
+			},
+			FLEXI_CANCELLATION: {
+				TITLE: 'Aproveite com tranquilidade e o máximo de flexibilidade',
+				DESCRIPTION:
+					'Imprevistos acontecem, mas oferecemos cancelamento e reagendamento gratuito.',
+			},
+			GUEST_SUPPORT: {
+				TITLE: 'Atendimento 24 h à sua disposição sempre',
+				DESCRIPTION:
+					'Nossa equipe está disponível para te ajudar por telefone ou e-mail.',
+			},
+		},
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: 'Mais de 32M de viajantes satisfeitos',
+				SUBTITLE_WITH_REVIEWS:
+					'Leia as avaliações dos nossos viajantes',
+				SUBTITLE_WITHOUT_REVIEWS: 'Oferecemos a melhor experiência',
+			},
+			HEADOUT_VERIFIED: {
+				TITLE: 'Por que fazer sua reserva conosco?',
+				SUBTITLE: 'Viajar ficou mais fácil. Descubra mais.',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE: 'Descubra mais destinos saindo de {0}',
+	},
 	MANAGE_BOOKING_TITLE: 'Headout: Página de gerenciamento de reservas',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: 'Você economizou {0}',

@@ -5,6 +5,8 @@ import { ThunkAction } from 'redux-thunk';
 
 import { notify } from 'Components/common/notify';
 
+import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
+import mapNewToOldProductCard from 'Utils/converters/productCard';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -24,14 +26,17 @@ import {
 	receiveCollectionByPersonaId,
 	receiveCollectionBySubcategoryId,
 	receiveCollectionCardById,
+	receiveCollectionsByCityIdSubCategoryId,
 	requestCollectionByCategoryId,
 	requestCollectionByCityCode,
 	requestCollectionById,
 	requestCollectionByPersonaId,
 	requestCollectionBySubcategoryId,
+	requestCollectionsByCityIdSubCategoryId,
 } from 'Actions/collections';
 import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { ECollectionType } from 'ReduxTypes/collection';
 
 import {
 	COLLECTION_PAGE_SECTIONS,
@@ -48,12 +53,106 @@ type FetchCollectionInfoByIdArgs = {
 	offset?: number;
 	includeUnavailable?: boolean;
 	includeCarouselSections?: boolean;
+	type?: ECollectionType;
 };
 
 type FetchCollectionBasicArgs = {
 	lang?: string;
 	collectionIds: number | Array<number>;
 };
+
+export const fetchCollectionProductCardsById =
+	({
+		id,
+		params,
+		secondaryCityCode,
+		cityCode,
+		lang,
+		limit = PRODUCTS_GRID_DEFAULT_COUNT,
+		offset = 0,
+	}) =>
+	(dispatch, getState) => {
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+		const currentLanguageCode = getCurrentLanguageCode(getState());
+		const languageParam = currentLanguageCode
+			? `language=${currentLanguageCode.toUpperCase()}`
+			: '';
+		const limitParam = `limit=${limit}`;
+		// const unavailableTours = includeUnavailable
+		// 	? 'include-unavailable=true' : '';
+
+		// 	const sectionCarousel = includeCarouselSections
+		// 		? `include-carousel-sections=1`
+		// 		: '';
+		const isDesktop = PlatformUtils.isDesktop();
+		const platform = `platform=${isDesktop ? 'DESKTOP' : 'WEB'}`;
+		const secondaryCityParam = secondaryCityCode
+			? `secondary-city=${secondaryCityCode}`
+			: '';
+		const offsetParam = offset ? `offset=${offset}` : '';
+
+		const queryParams = [
+			secondaryCityParam,
+			currencyParam,
+			languageParam,
+			limitParam,
+			// unavailableTours,
+			// sectionCarousel,
+			platform,
+			offsetParam,
+		];
+
+		const queryString = queryParams.filter(query => !!query).join('&');
+
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v2/collections/${id}/product-cards/?${queryString}`;
+
+		// dispatch(requestCollectionById(Number(id)));
+		dispatch(incrementAPICount());
+		const options = getBaseRequestOptions(getState());
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				const {
+					result: { productCards: { items, total } = {} },
+				} = json;
+				const mappedItems = items.map((item: any) =>
+					mapNewToOldProductCard(item, lang.toUpperCase()),
+				);
+
+				dispatch(
+					receiveProductList({
+						cityCode,
+						params,
+						response: { pageData: { items: mappedItems, total } },
+						// TODO: add pagination data if required
+						// nextPage: nextUrl !== null,
+						// url,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(decrementAPICount());
+				dispatch(
+					receiveCollectionById(
+						Number(id),
+						{
+							apiError: {
+								statusCode: err.status,
+							},
+						},
+						url,
+					),
+				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
 
 export const fetchCollectionsInfoByIdSections =
 	({
@@ -200,6 +299,7 @@ export const fetchCollectionsInfoById =
 		id,
 		cityCode,
 		lang,
+		type,
 	}: FetchCollectionInfoByIdArgs): ThunkAction<
 		void,
 		any,
@@ -230,6 +330,7 @@ export const fetchCollectionsInfoById =
 				dispatch(decrementAPICount());
 				const { collections } = json;
 				const collection = collections[0];
+				collection.type = type;
 				dispatch(
 					receiveCollectionById(
 						Number(collection.id),
@@ -350,9 +451,7 @@ export const fetchCollections =
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `&limit=${limit}`;
 		const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
-		const subCategoryParam = subCategoryId
-			? `&subCategoryId=${subCategoryId}`
-			: '';
+		const subCategoryParam = subCategoryId ? `&v=${subCategoryId}` : '';
 		const personaParam = personaAffinityId
 			? `&personaAffinityId=${personaAffinityId}`
 			: '';
@@ -463,6 +562,79 @@ export const fetchCollectionBasicsByIds =
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+/**
+ * This API is used to fetch collections by city, subCategoryId and lang
+ * It returns a list of collection cards
+ */
+export const fetchCityCollectionsBySubCategoryId =
+	({
+		cityCode,
+		subCategoryId,
+		lang = 'en',
+		limit = 10,
+	}: {
+		cityCode: string;
+		subCategoryId: string;
+		lang?: string;
+		limit?: number;
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const isDesktop = PlatformUtils.isDesktop();
+		const platform = `&platform=${isDesktop ? 'DESKTOP' : 'WEB'}`;
+		const currentCurrencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(
+			getState(),
+			currentCurrencyCode,
+		);
+		const langParam = getApiLanguageParameter(lang, true);
+		const limitParam = `&limit=${limit}`;
+
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v3/cities/${cityCode}/subcategories/${subCategoryId}/collection-cards/?${currencyParam}${langParam}${limitParam}${platform}`;
+
+		dispatch(
+			requestCollectionsByCityIdSubCategoryId({
+				cityCode,
+				subCategoryId,
+				lang,
+				limit,
+			}),
+		);
+
+		const options = getBaseRequestOptions(getState()); // TODO: check if this is required
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				const {
+					result: {
+						collectionCards: { items: collections },
+					},
+				} = json;
+
+				const mappedCollections = collections.map(collection => {
+					const mappedCollection = mapNewToOldCollectionCard(
+						collection,
+						lang,
+					);
+					return mappedCollection;
+				});
+
+				dispatch(
+					receiveCollectionsByCityIdSubCategoryId({
+						cityCode,
+						subCategoryId,
+						data: mappedCollections,
+					}),
+				);
+			})
+			.catch(err => {
 				error(err);
 				notify.showNetworkError(err);
 			});

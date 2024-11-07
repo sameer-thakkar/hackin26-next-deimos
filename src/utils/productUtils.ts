@@ -487,7 +487,7 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 export const isOneTimeEvent = (product: any) => {
 	// @NOTE wrap product with Map as some function calls not passing immutable object, just plain JS object
 	return product
-		? product?.allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1
+		? product?.allTags?.indexOf(TOUR_TYPE.ONE_TIME) !== -1
 		: false;
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
@@ -16,7 +16,13 @@ import {
 
 import { TCurrency } from 'ReduxTypes/generics';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+	LAYOUT_STYLE,
+	PLATFORM_NAME,
+} from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -37,6 +43,10 @@ interface Props {
 	productCardPosition: number;
 	// TTD pinned card
 	userPickPinnedCard?: boolean;
+	isDesktop?: boolean;
+	showMetaLabel?: boolean;
+	overrideDescriptors?: boolean;
+	pageType?: typeof PAGE_TYPE;
 }
 
 const DATA_SECTION_MAP = {
@@ -48,43 +58,84 @@ const DATA_SECTION_MAP = {
 const CollectionProductCardComponent = (props: Props) => {
 	const router = useRouter();
 	const [isTrackerInitialized, setIsTrackerInitialized] = useState(false);
-	const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
+	const carouselImageTrackState = useRef(
+		Array(props?.productCardInfo?.media?.productImages?.length ?? 0).map(
+			() => false,
+		),
+	);
 
 	const {
-		productCardInfo,
+		productCardInfo: productCardInfoProps,
 		lang,
 		cityInfo,
 		currentCityCode,
 		userPickPinnedCard = false,
 		currenciesMap,
 		productCardPosition,
+		isDesktop = false,
+		showMetaLabel = true,
+		overrideDescriptors = false,
+		pageType = PAGE_TYPE.COLLECTION,
 	} = props;
+
+	let productCardInfo = productCardInfoProps;
 
 	const { id: productId, productURL } = productCardInfo;
 	const { displayName: cityDisplayName, country } = cityInfo ?? {};
 
 	const trackCardContentClicked = (section?: string) => {
-		trackEvent({
+		let eventsData = {
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
-			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
-			...(section && {
-				'Card Area Clicked': section,
-			}),
-		});
+			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+		};
+
+		if (section) {
+			eventsData['Card Area Clicked'] = section;
+		}
+
+		if (pageType === PAGE_TYPE.DAY_TRIPS_COLLECTION) {
+			const {
+				primaryCollection: {
+					id: collectionId = '',
+					displayName: collectionName = '',
+				} = { id: '', displayName: '' },
+				ratings: { value: averageRating = 0 } = {},
+			} = productCardInfo;
+
+			eventsData = {
+				...eventsData,
+				...{
+					[ANALYTICS_PROPERTIES.RANKING]: productCardPosition,
+					[ANALYTICS_PROPERTIES.SECTION]:
+						COLLECTION_PAGE.CURATED_EXPERIENCES,
+					[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]:
+						productCardInfo.name,
+					[ANALYTICS_PROPERTIES.CARD_TYPE]: LAYOUT_STYLE.GRID,
+					[ANALYTICS_PROPERTIES.COLLECTION_ID]: collectionId,
+					[ANALYTICS_PROPERTIES.COLLECTION_NAME]: collectionName,
+					[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+				},
+			};
+		}
+
+		trackEvent(eventsData);
 	};
 
-	const trackMediaSwiper = (index: number) => {
+	const trackMediaSwiper = useCallback((index: number) => {
+		if (carouselImageTrackState.current[index]) return;
+
 		trackEvent({
 			eventName: 'Product Card Image Carousel Clicked',
 			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
 			[ANALYTICS_PROPERTIES.CITY]: cityDisplayName,
-			[ANALYTICS_PROPERTIES.COUNTRY]: country.displayName,
+			[ANALYTICS_PROPERTIES.COUNTRY]: country?.displayName,
 			[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
 		});
-	};
+		carouselImageTrackState.current[index] = true;
+	}, []);
 
 	const handleClick: React.MouseEventHandler<HTMLDivElement> = event => {
 		event.stopPropagation();
@@ -115,17 +166,22 @@ const CollectionProductCardComponent = (props: Props) => {
 					productCityCode !== currentCityCode ? currentCityCode : '',
 			});
 
-		router.push(clickUrl);
+		if (isDesktop) {
+			window.open(clickUrl, '_blank');
+		} else {
+			router.push(clickUrl);
+		}
 	};
 
 	useEffect(() => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
 
-	if (!cityInfo) return null;
+	// if (!cityInfo) return null;
 
 	return (
 		<HorizontalProductCardMweb
+			isDesktop={isDesktop}
 			lang={lang as TLanguageCode}
 			tour={productCardInfo}
 			currenciesMap={currenciesMap}
@@ -169,12 +225,9 @@ const CollectionProductCardComponent = (props: Props) => {
 			}}
 			productCardPosition={productCardPosition}
 			onCardClick={handleClick}
-			onSwiperChange={index => {
-				if (currentMediaIndex !== index) {
-					setCurrentMediaIndex(index);
-					trackMediaSwiper(index);
-				}
-			}}
+			onSwiperChange={trackMediaSwiper}
+			showMetaLabel={showMetaLabel}
+			overrideDescriptors={overrideDescriptors}
 		/>
 	);
 };
@@ -188,7 +241,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 
 	const productCardInfo = getProductCard(state, id);
-	const cityCode = productCardInfo?.['cityCode'];
+	const cityCode = productCardInfo?.['primaryCity']?.code;
 	const cityInfo = getCity(state, cityCode);
 	const currentCityCode = getCurrentCityCode(state);
 	const currenciesMap = getCurrenciesMap(state);

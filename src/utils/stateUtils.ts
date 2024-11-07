@@ -566,11 +566,31 @@ export const getCollectionCardIdsByPersonaId = (
 export const getCollectionCardById = (state: any, id: any): TCollection => {
 	return state?.collectionsStore?.byCardIds?.[String(id)];
 };
+
 export const getCollectionCardByIdV2 = (
 	state: any,
 	id: any,
 ): TCollectionCardV2 => {
 	return state?.collectionsStore?.byCardIdsV2?.[String(id)];
+};
+
+export const getCollectionCardsListByCityCodeAndSubCategoryId = (
+	state: any,
+	cityCode: string,
+	subCategoryId: string,
+) => {
+	return state?.collectionsList?.byCityCodeAndSubCategoryId?.[
+		`${cityCode}-${subCategoryId}`
+	];
+};
+
+export const getDayTripsCollectionCardById = (
+	state: any,
+	// cityCode: string,
+	// subCategoryId: string,
+	id: any,
+) => {
+	return state?.collectionsStore?.byCityCodeAndSubCategoryId?.[id];
 };
 
 export const getCategoriesInfoById = (

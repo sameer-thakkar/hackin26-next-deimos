@@ -45,6 +45,7 @@ export type CollectionCardByIdActionTypes = receiveCollectionCardByIdAction;
 export type CollectionByIdStoreType = {
 	byId: any;
 	byCityCode: any;
+	byCityCodeAndSubCategoryId: any;
 	byCardIds: any;
 	byCardIdsV2: { [id: number]: TCollectionCardV2 };
 	byCategoryId: object;
@@ -55,6 +56,7 @@ export type CollectionByIdStoreType = {
 
 export type CollectionListStoreType = {
 	byCityCode: any;
+	byCityCodeAndSubCategoryId: any;
 };
 export type ProductsListStoreType = {
 	[cityCode: string]: any;

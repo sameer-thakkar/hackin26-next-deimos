@@ -47,6 +47,7 @@ export type TCollection = {
 	microBrandInfo: TMicroBrandInfo;
 	useOldDesign: boolean;
 	personaAffinityTags: { id: string; name: string }[];
+	durationInMinutes: number;
 	apiError?: {
 		statusCode: number;
 	};
@@ -96,4 +97,10 @@ export type TCollectionBasics = Pick<
 	| 'secondaryCities'
 	| 'supportedLanguages'
 	| 'useOldDesign'
-> & { primaryCityCode: string };
+> & { primaryCityCode: string; type: ECollectionType };
+
+export enum ECollectionType {
+	GENERIC = 'GENERIC',
+	POI = 'POI',
+	DAY_TRIP = 'DAY_TRIP',
+}

@@ -152,3 +152,22 @@ export const receiveCollectionListByCity = ({
 	payload,
 	type: ActionTypes.RECEIVE_COLLECTIONS_LIST_BY_CITY,
 });
+
+export const requestCollectionsByCityIdSubCategoryId = (payload: {
+	cityCode: string;
+	subCategoryId: string;
+	lang: string;
+	limit: string;
+}) => ({
+	payload,
+	type: ActionTypes.REQUEST_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID,
+});
+
+export const receiveCollectionsByCityIdSubCategoryId = (payload: {
+	cityCode: string;
+	subCategoryId: string;
+	data: object;
+}) => ({
+	payload,
+	type: ActionTypes.RECEIVE_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID,
+});

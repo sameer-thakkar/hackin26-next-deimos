@@ -1,0 +1,223 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { connect, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+
+import { Button } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components';
+
+import withCookies from 'HOC/withCookies';
+
+import LazyComponent from 'Components/common/lazyComponent';
+
+import { Chevron } from 'Assets/commonSvgs';
+
+import { trackEvent, trackPageView } from 'Utils/analytics';
+import { mapStateToProps } from 'Utils/dayTripCollectionUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getCollectionReviews } from 'Utils/stateUtils';
+
+// import { fetchCityCollectionsBySubCategoryId as fetchCityCollectionsBySubCategoryIdThunk } from 'Thunks/collections';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+} from 'Constants/analytics';
+import { COLLECTION_TYPE, PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { dayTripsCollectionPageRecipe } from './styles';
+import { getJumpLinkItems } from './utils';
+
+const CollectionHeaderDesktop = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "CollectionHeaderDesktop" */ 'Components/desktop/collectionHeader'
+		),
+);
+
+const CollectionHeaderMobile = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "CollectionHeaderMobile" */ 'Components/mobile/collectionHeader'
+		),
+);
+
+const ExperiencesSectionDesktop = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ExperiencesSectionDesktop" */ './components/experiencesSectionDesktop'
+		),
+);
+
+const ExperiencesSectionMobile = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ExperiencesSectionMobile" */ './components/experiencesSectionMobile'
+		),
+);
+
+const NearByDestinationsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "NearByDestinationsSection" */ 'Components/common/nearByDestinationsSection'
+		),
+);
+
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ReviewSection" */ 'Components/common/reviewSection'
+		),
+);
+
+const DayTripsCollectionPage = (props: any) => {
+	const isDesktop = PlatformUtils.isDesktop();
+	const [showFloatingActionButton, setShowFloatingActionButton] =
+		useState(false);
+	const experiencesSectionRef = useRef<HTMLDivElement>(null);
+	const fabViewedEventTriggered = useRef(false);
+
+	const {
+		id: collectionId,
+		cityCode,
+		currentCityCode,
+		lang,
+		// fetchCityCollectionsBySubCategoryId,
+	} = props;
+
+	useEffect(() => {
+		trackPageView({
+			pageType: PAGE_TYPE.COLLECTION,
+			'Layout Type': COLLECTION_TYPE.DAY_TRIPS,
+		});
+	}, []);
+
+	const hasReviews = useSelector(state => {
+		let reviewData;
+		if (collectionId) {
+			reviewData = getCollectionReviews(state, collectionId);
+		}
+		return !!(reviewData?.total && reviewData?.total > 0);
+	});
+
+	const scrollToTop = useCallback(() => {
+		if (experiencesSectionRef.current) {
+			const scrollTopOffset = isDesktop ? 80 : 56;
+			const elementPosition =
+				experiencesSectionRef.current.getBoundingClientRect().top +
+				window.scrollY;
+			const offsetPosition = elementPosition - scrollTopOffset;
+
+			window.scrollTo({
+				top: offsetPosition,
+				behavior: 'smooth',
+			});
+		}
+	}, [isDesktop]);
+
+	useEffect(() => {
+		if (showFloatingActionButton && !fabViewedEventTriggered.current) {
+			fabViewedEventTriggered.current = true;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				[ANALYTICS_PROPERTIES.SECTION]:
+					COLLECTION_PAGE.FLOATING_ACTION_BUTTON,
+			});
+		}
+	}, [showFloatingActionButton, fabViewedEventTriggered, collectionId]);
+
+	const styles = dayTripsCollectionPageRecipe({
+		isDesktop,
+		showFloatingActionButton,
+	});
+
+	return (
+		<div className={styles.root}>
+			<div className={styles.floatingActionButtonContainer}>
+				<Button
+					as='button'
+					variant='primary'
+					size={isDesktop ? 'medium' : 'small'}
+					btnType='black'
+					state='default'
+					icon={
+						<Chevron
+							orientation='up'
+							strokeColor='white'
+							height={isDesktop ? '16' : '12'}
+							width={isDesktop ? '16' : '12'}
+						/>
+					}
+					iconPosition='trailing'
+					onClick={event => {
+						trackEvent({
+							eventName:
+								ANALYTICS_EVENTS.STICKY_ACTION_BUTTON_CLICKED,
+						});
+						event.stopPropagation();
+						scrollToTop();
+					}}
+					primaryText={strings.CPEX_VIEW_ALL}
+					className={styles.floatingActionButton}
+				/>
+			</div>
+
+			<Conditional if={isDesktop}>
+				<CollectionHeaderDesktop
+					{...props}
+					hasReviews={hasReviews}
+					items={getJumpLinkItems(hasReviews, isDesktop)}
+				/>
+				<div ref={experiencesSectionRef}>
+					<ExperiencesSectionDesktop
+						{...props}
+						setShowFloatingActionButton={
+							setShowFloatingActionButton
+						}
+					/>
+				</div>
+			</Conditional>
+
+			<Conditional if={!isDesktop}>
+				<CollectionHeaderMobile
+					{...props}
+					hasReviews={hasReviews}
+					items={getJumpLinkItems(hasReviews, isDesktop)}
+				/>
+				<div ref={experiencesSectionRef}>
+					<ExperiencesSectionMobile
+						{...props}
+						setShowFloatingActionButton={
+							setShowFloatingActionButton
+						}
+					/>
+				</div>
+			</Conditional>
+
+			<LazyComponent>
+				<NearByDestinationsSection
+					{...props}
+					isDesktop={isDesktop}
+					subCategoryId='1143'
+				/>
+			</LazyComponent>
+
+			<div id='reviews-section' className={styles.reviewSectionContainer}>
+				<LazyComponent>
+					<ReviewSection
+						collection={collectionId}
+						isDesktop={isDesktop}
+						isDayTripsCollection={true}
+						city={
+							cityCode !== currentCityCode
+								? currentCityCode
+								: null
+						}
+					/>
+				</LazyComponent>
+			</div>
+		</div>
+	);
+};
+
+export default connect(mapStateToProps)(withCookies(DayTripsCollectionPage));

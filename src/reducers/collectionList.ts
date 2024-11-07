@@ -3,6 +3,7 @@ import { CollectionListStoreType } from 'ReduxTypes/collections';
 
 const initialState = {
 	byCityCode: {},
+	byCityCodeAndSubCategoryId: {},
 };
 export const collectionsList = (
 	state: CollectionListStoreType = initialState,
@@ -111,6 +112,18 @@ export const collectionsList = (
 							...partialMap,
 						},
 					},
+				},
+			};
+		}
+
+		case ActionTypes.RECEIVE_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID: {
+			const { cityCode, subCategoryId, data } = action.payload;
+			const collectionIds = data.map(({ id }: { id: string }) => id);
+			return {
+				...state,
+				byCityCodeAndSubCategoryId: {
+					...state.byCityCodeAndSubCategoryId,
+					[`${cityCode}-${subCategoryId}`]: collectionIds,
 				},
 			};
 		}

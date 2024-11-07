@@ -13,6 +13,7 @@ const initialState: CollectionByIdStoreType = {
 	bySubcategoryId: {},
 	status: {},
 	byCityCodeAndPersonaId: {},
+	byCityCodeAndSubCategoryId: {},
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -182,6 +183,34 @@ export const collectionsStore = (state = initialState, action) => {
 				byCityCodeAndPersonaId: {
 					...state.byCityCodeAndPersonaId,
 					[key]: data,
+				},
+			};
+		}
+		case ActionTypes.REQUEST_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID: {
+			const { cityCode, subCategoryId } = action.payload;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`CityIdSubCategoryId-${cityCode}-${subCategoryId}`]: true,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID: {
+			const { cityCode, subCategoryId, data } = action.payload;
+			const map = data.reduce((acc: { [id: number]: any }, curr: any) => {
+				acc[curr.id] = curr;
+				return acc;
+			}, {});
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`CityIdSubCategoryId-${cityCode}-${subCategoryId}`]: false,
+				},
+				byCityCodeAndSubCategoryId: {
+					...state.byCityCodeAndSubCategoryId,
+					...map,
 				},
 			};
 		}

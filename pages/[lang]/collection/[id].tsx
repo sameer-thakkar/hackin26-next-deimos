@@ -52,8 +52,9 @@ import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import {
+	fetchCityCollectionsBySubCategoryId,
 	fetchCollectionById,
-	fetchCollections,
+	fetchCollectionProductCardsById,
 	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
 } from 'Thunks/collections';
@@ -63,7 +64,11 @@ import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import type { TCollectionBasics, Video } from 'ReduxTypes/collection';
+import {
+	ECollectionType,
+	type TCollectionBasics,
+	type Video,
+} from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -77,6 +82,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -102,26 +108,52 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 	return params;
 };
 
-const Error = dynamic(() => import('pages/_error'), {
-	loading: PageLoader,
-});
+const Error = dynamic(
+	() => import(/* webpackChunkName: "error-page" */ 'pages/_error'),
+	{
+		loading: PageLoader,
+	},
+);
 
 const CollectionsDesktopPage = dynamic(
-	() => import('Containers/desktop/collectionsPage'),
+	() =>
+		import(
+			/* webpackChunkName: "collections-desktop-page" */ 'Containers/desktop/collectionsPage'
+		),
 	{
 		loading: PageLoader,
 	},
 );
 
 const CollectionsMobilePage = dynamic(
-	() => import('Containers/mobile/collectionsPage'),
+	() =>
+		import(
+			/* webpackChunkName: "collections-mobile-page" */ 'Containers/mobile/collectionsPage'
+		),
+	{
+		loading: PageLoader,
+	},
+);
+
+const DayTripsCollectionPage = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "day-trips-collection-page" */ 'Containers/common/dayTripsCollectionPage'
+		),
 	{
 		loading: PageLoader,
 	},
 );
 
 const CollectionsPage = (props: any) => {
-	const { id, query = {}, error, statusCode, prismicLongFormUID } = props;
+	const {
+		id,
+		query = {},
+		error,
+		statusCode,
+		prismicLongFormUID,
+		collectionType,
+	} = props;
 	const { collectionInfo, currentCity } = useSelector(state => {
 		return {
 			collectionInfo: getCollectionById(state, id),
@@ -130,7 +162,7 @@ const CollectionsPage = (props: any) => {
 	});
 
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
-	const { lang = 'en' } = query;
+	const { lang = 'en', experimentOverride = VARIANTS.CONTROL } = query;
 
 	const isDesktop = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.DESKTOP,
@@ -236,6 +268,13 @@ const CollectionsPage = (props: any) => {
 
 	if (error) return <Error statusCode={statusCode} />;
 
+	if (
+		collectionType === ECollectionType.DAY_TRIP &&
+		experimentOverride === VARIANTS.TREATMENT
+	) {
+		return <DayTripsCollectionPage {...componentProps} />;
+	}
+
 	return isDesktop ? (
 		<CollectionsDesktopPage {...componentProps} />
 	) : (
@@ -273,6 +312,7 @@ CollectionsPage.getInitialProps = async ({
 		id,
 		isRWFallbackLang: _filteredRWFallbackLang,
 		bypassCache = '',
+		experimentOverride = VARIANTS.CONTROL,
 		...restQueryParams
 	} = query;
 
@@ -350,7 +390,12 @@ CollectionsPage.getInitialProps = async ({
 		supportedLanguages: unFormattedSupportedLanguages,
 		secondaryCities,
 		useOldDesign,
+		type: collectionType,
 	} = collectionBasicInfo;
+
+	const isDayTripCollection =
+		collectionType === ECollectionType.DAY_TRIP &&
+		experimentOverride === VARIANTS.TREATMENT;
 
 	const earlyCollectionSectionsFetchPromise = () =>
 		store.dispatch(
@@ -379,7 +424,18 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		);
 
-	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
+	const earlyDayTripCollectionFetchPromise = () =>
+		store.dispatch(
+			fetchCollectionProductCardsById({
+				id,
+				params: paginationParams,
+				secondaryCityCode: paramCityCode,
+				cityCode: collectionPrimaryCityCode,
+				lang,
+				limit: 12,
+			}),
+		);
+
 	const isSecondaryCity =
 		secondaryCities &&
 		secondaryCities.length &&
@@ -415,9 +471,23 @@ CollectionsPage.getInitialProps = async ({
 		);
 	}
 
+	let collectionBannerMedia;
+
+	const collectionBannerURL = `${getApiCDNBaseUrlV2({
+		state: store.getState(),
+	})}/api/v3/banners/?${getStringifiedQueryFromObject({
+		entityId: id,
+		mediaResourceType: 'COLLECTION_BANNER',
+		platform: 'ALL',
+	})}`;
+
 	const urlSlugs = urlSlugsMutable;
+	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
+
 	const pagePromisesList = [
-		...(useOldDesign || isDesktop
+		...(isDayTripCollection
+			? [earlyDayTripCollectionFetchPromise()]
+			: useOldDesign || isDesktop
 			? [earlyCollectionSectionsFetchPromise()]
 			: [
 					earlyCollectionFetchPromise(cityCode),
@@ -434,7 +504,6 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(changeCity({ cityCode })),
-		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(fetchBlogPosts({ collectionId: id })),
 		store.dispatch(
@@ -452,6 +521,46 @@ CollectionsPage.getInitialProps = async ({
 		),
 	];
 
+	if (isDayTripCollection) {
+		pagePromisesList.push(
+			store.dispatch(
+				fetchCollectionsInfoById({ id, type: collectionType }),
+			),
+			store.dispatch(
+				fetchCityCollectionsBySubCategoryId({
+					cityCode,
+					subCategoryId: '1143',
+					lang,
+					limit: 10,
+				}),
+			),
+			fetchWrapper(collectionBannerURL)
+				.then(res => res.json())
+				.then(json => {
+					collectionBannerMedia = (
+						json?.result?.banners || []
+					).reduce(
+						(acc: any, banner: any) => {
+							if (banner.type === 'IMAGE') {
+								acc.images = [
+									...acc.images,
+									{
+										...banner,
+										alt: banner?.metadata?.altText,
+									},
+								];
+							} else if (banner.type === 'VIDEO') {
+								acc.video = { ...banner };
+							}
+							return acc;
+						},
+						{ images: [], video: null },
+					);
+
+					return json;
+				}),
+		);
+	}
 	const { product_id, utm_source, utm_medium } = query;
 
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
@@ -548,6 +657,8 @@ CollectionsPage.getInitialProps = async ({
 		paginationParams,
 		prismicLongFormUID,
 		serverPrismicLongFormContent,
+		collectionBannerMedia,
+		collectionType,
 		helmetFunctions: {
 			title,
 			metaDescription,

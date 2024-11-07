@@ -1,3 +1,5 @@
+import { ProductDescriptor } from 'Components/common/descriptors/interface';
+
 /**
  * Converts Product Card data object to the schema
  * compatible with FE to avoid cascading changes.
@@ -6,6 +8,31 @@
  * @returns Product Card Object in Old Schema
  */
 const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
+	const showRatings = !!(input.ratings?.count > 10);
+
+	const { descriptors: combinedDescriptors } = input;
+	const { standardDescriptors, inclusionBasedDescriptors } =
+		combinedDescriptors.reduce(
+			(acc: any, curr: any) => {
+				// special case for duration and Inclusion based descriptors
+				if (
+					curr.code === ProductDescriptor.DURATION ||
+					curr.type === 'INCLUSION_BASED'
+				) {
+					const description = curr.description ?? '';
+					curr.displayName = description || curr.displayName;
+				}
+
+				if (curr.type === 'STANDARD') {
+					acc.standardDescriptors.push(curr);
+				} else if (curr.type === 'INCLUSION_BASED') {
+					acc.inclusionBasedDescriptors.push(curr);
+				}
+				return acc;
+			},
+			{ standardDescriptors: [], inclusionBasedDescriptors: [] },
+		);
+
 	return {
 		...input,
 		id: input.id,
@@ -52,13 +79,16 @@ const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 		ratingsInfo: {
 			ratingsCount: input.ratings.count,
 			averageRating: input.ratings.value,
-			showRatings: !(
-				input.ratings.count === 0 && input.ratings.value === 0
-			),
+			showRatings,
+		},
+		reviewsDetails: {
+			ratingsCount: input.ratings.count,
+			averageRating: input.ratings.value,
+			showRatings,
 		},
 		ratingsCount: input.ratings.count,
 		averageRating: input.ratings.value,
-		showRatings: !(input.ratings.count === 0 && input.ratings.value === 0),
+		showRatings,
 		cityDisplayName: input.primaryCity?.displayName,
 		cityCode: input.primaryCity?.code,
 		ratingCount: input.ratings.count,
@@ -70,6 +100,10 @@ const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 			[currentLang]: input.urlSlug,
 		},
 		currencyCode: input.listingPrice?.currencyCode,
+		standardDescriptors,
+		inclusionBasedDescriptors,
+		highlights: input.content.highlights,
+		tourGroupUrl: input.urlSlug,
 	};
 };
 

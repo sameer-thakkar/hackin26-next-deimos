@@ -2427,6 +2427,51 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SUB_HEADING_REMAINING:
 			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
 	},
+	DAY_TRIPS: {
+		BANNER: {
+			TITLE_PREFIX: 'Viaja de',
+			TITLE: '{0} a {1}',
+			TITLE_POSTFIX: 'sin complicaciones',
+			SUBTEXT: `Olvídate del estrés antes de viajar. Nosotros nos ocupamos de todos los detalles (itinerario, traslados y guías) para que visites tranquilamente los principales puntos de interés.`,
+		},
+		WHY_WITH_HO: {
+			TITLE: 'Reserva sin agobios con Headout',
+			CURATED_EXPERIENCES: {
+				TITLE: 'Es más fácil elegir una experiencia si ya está organizada.',
+				DESCRIPTION:
+					'Nos ocupamos de los traslados y las comidas para que tengas un viaje memorable.',
+			},
+			EXPERT_GUIDES: {
+				TITLE: 'Disfruta de tu viaje gracias a nuestros guías expertos.',
+				DESCRIPTION:
+					'Nuestros guías te contarán anécdotas e historias memorables sobre tu viaje.',
+			},
+			FLEXI_CANCELLATION: {
+				TITLE: 'Disfruta de la máxima flexibilidad en tu viaje',
+				DESCRIPTION:
+					'No te preocupes, podrás cancelar o reprogramar tu experiencia de forma gratuita.',
+			},
+			GUEST_SUPPORT: {
+				TITLE: 'Disfruta de atención al cliente 24/7',
+				DESCRIPTION:
+					'Podrás ponerte en contacto con nuestro equipo por teléfono o correo electrónico.',
+			},
+		},
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: 'Más de 32 millones de personas satisfechas',
+				SUBTITLE_WITH_REVIEWS:
+					'Descubre lo que opinan nuestros viajeros',
+				SUBTITLE_WITHOUT_REVIEWS:
+					'Ofrecemos las mejores experiencias posibles',
+			},
+			HEADOUT_VERIFIED: {
+				TITLE: '¿Por qué reservar con nosotros?',
+				SUBTITLE: 'Viaja sin complicaciones. Descubre cómo.',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE: 'Otros destinos para visitar desde {0}',
+	},
 	MANAGE_BOOKING_TITLE: 'Headout: Página de gestión de reservas',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: 'Has ahorrado {0}',

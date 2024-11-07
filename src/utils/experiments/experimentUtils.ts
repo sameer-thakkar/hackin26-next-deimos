@@ -1,3 +1,6 @@
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
+import Cookies from 'js-cookie';
+
 import { setTag as setSentryTag } from '@sentry/nextjs';
 
 import { trackEvent } from 'Utils/analytics';
@@ -7,6 +10,7 @@ import UniqueId from 'Utils/uniqueId';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENTS } from 'Constants/experiments';
+import { getQueryObject } from 'Utils/urlUtils';
 
 const tagExperimentForSentry = (experiment: any, variant: string) => {
 	const [experimentTreatment, experimentControl] = experiment.bucketWeight;
@@ -60,11 +64,22 @@ export const getABTestingVariantBySandboxId = (
 ) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_NAME as keyof typeof EXPERIMENTS];
 
+	const experimentOverride =
+		typeof window !== 'undefined'
+			? getQueryObject(window?.location)?.[COOKIE.EXPERIMENT_OVERRIDE] ??
+			  Cookies.get('experimentOverride')
+			: null;
+
+	const experimentOverrideVariant =
+		typeof experimentOverride === 'string' ? experimentOverride : null;
+
 	const fullRolloutIndex = experiment?.bucketWeight.indexOf(100);
 	const fullRolloutVariant = experiment?.bucketName[fullRolloutIndex] || '';
 
 	const variant: string =
-		fullRolloutVariant || experiment.getBucket(new UniqueId(sandboxId));
+		experimentOverrideVariant ||
+		fullRolloutVariant ||
+		experiment.getBucket(new UniqueId(sandboxId));
 	if (!noTrack && sandboxId !== HSID_DEFAULT_VALUE)
 		trackEvent({
 			eventName: 'Experiment Viewed',

@@ -43,6 +43,7 @@ import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
 	getCitiesMap,
+	getCollectionById,
 	getCurrenciesMap,
 	getCurrentCity,
 	getCurrentCityCode,
@@ -68,6 +69,7 @@ import {
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
+import { ECollectionType } from 'ReduxTypes/collection';
 
 import {
 	ALL_COLLECTIONS,
@@ -583,6 +585,7 @@ type HeaderElementsProps = {
 	showSearch?: boolean;
 	transparentBar?: boolean;
 	isAtTop?: boolean;
+	isDayTripCollection?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -917,7 +920,7 @@ class HeaderElements extends React.Component<
 	};
 
 	hideHeaderSecondRow = () => {
-		const { location } = this.props;
+		const { location, isDayTripCollection } = this.props;
 
 		return (
 			isHomePageUrl(location.pathname) ||
@@ -929,7 +932,8 @@ class HeaderElements extends React.Component<
 			doesCurrentRouteIncludeString('/confirmation', location) ||
 			doesCurrentRouteIncludeString('/alts-cancel', location) ||
 			doesCurrentRouteIncludeString('/audio-guide', location) ||
-			doesCurrentRouteIncludeString('/apps', location)
+			doesCurrentRouteIncludeString('/apps', location) ||
+			isDayTripCollection
 		);
 	};
 
@@ -1272,6 +1276,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { lang: paramLang } = query;
 	const user = getUser(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
+	const currentPage = getCurrentPage(state);
+
+	let isDayTripCollection = false;
+	if (currentPage === PAGE_TYPE.COLLECTION) {
+		const collection = getCollectionById(state, query.id);
+		isDayTripCollection = collection?.type === ECollectionType.DAY_TRIP;
+	}
 
 	return {
 		currentCityCode,
@@ -1280,7 +1291,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		paramLang,
 		location,
 		localizedContentLanguageCode,
-		currentPage: getCurrentPage(state),
+		currentPage,
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),
 		currentCityPhoneNumber: getCurrentCity(state)
@@ -1304,6 +1315,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		showDownloadHeadoutApp:
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
+		isDayTripCollection,
 	};
 };
 

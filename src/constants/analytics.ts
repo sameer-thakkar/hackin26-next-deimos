@@ -47,6 +47,7 @@ export const ANALYTICS_PROPERTIES = {
 	PRIMARY_COLLECTION_ID: 'Primary Collection ID',
 	PRIMARY_COLLECTION_NAME: 'Primary Collection Name',
 	PAGE_TYPE: 'Page Type',
+	LAYOUT_TYPE: 'Layout Type',
 	PAGE_ID: 'Page ID',
 	CURRENCY: 'Currency',
 	PRODUCT_NAME: 'Product Name',
@@ -188,6 +189,11 @@ export const ANALYTICS_PROPERTIES = {
 	PAGE_NUMBER: 'Page Number',
 	LIMIT: 'Limit',
 	TOTAL_CARDS: 'Total Cards',
+	LAYOUT_STYLE: 'Layout Style',
+	SOURCE: 'Source',
+	DESTINATION: 'Destination',
+	PRICE: 'Price',
+	LINK_TYPE: 'Link Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -391,6 +397,7 @@ export const ANALYTICS_EVENTS = {
 	FILTER_CLEAR_CTA_CLICKED: 'Filter Clear CTA Clicked',
 	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
 	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
+	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
 };
 
 export const SELECT_PAGE = {
@@ -476,6 +483,11 @@ export const COLLECTION_PAGE = {
 	PARKING: 'Parking',
 	TRAM_STATION: 'Tram station',
 	ADDRESS: 'Address',
+	CURATED_EXPERIENCES: 'Curated Experiences',
+	WHY_DAY_TRIPS_WITH_HO: 'Why Day Trips with Headout',
+	OTHER_DESTINATIONS: 'Other Destinations',
+	REVIEWS: 'Reviews',
+	FLOATING_ACTION_BUTTON: 'Sticky Action Button',
 };
 
 export const TRIGGERED_BY = {
@@ -486,4 +498,14 @@ export const TRIGGERED_BY = {
 export const CATEGORY_SUBCATEGORY_PAGE = {
 	POPULAR_THINGS_TO_DO: 'Popular Things to do',
 	TOP_EXPERIENCES: 'Top Experiences',
+};
+
+export const LAYOUT_STYLE = {
+	FULL_WIDTH: 'Full Width',
+	GRID: 'Grid',
+};
+
+export const PLATFORM_NAME = {
+	DESKTOP: 'DWeb',
+	MOBILE: 'MWeb',
 };

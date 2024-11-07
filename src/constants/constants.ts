@@ -160,6 +160,7 @@ export const PAGE_TYPE = {
 	SEARCH_LIST: 'Search Results Page',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
+	DAY_TRIPS_COLLECTION: 'Day Trips Collection Page',
 	CATEGORY: 'Category Page',
 	SUB_CATEGORY: 'Sub Category Page',
 	CATEGORY_TAB: 'Category Tab Page',
@@ -198,6 +199,7 @@ export const PAGE_TYPE = {
 
 export const COLLECTION_TYPE = {
 	POI: 'POI',
+	DAY_TRIPS: 'Day Trips',
 };
 
 export const CATEGORY_TYPE = {

@@ -17,7 +17,13 @@ import {
 
 import { TCurrency } from 'ReduxTypes/generics';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+	LAYOUT_STYLE,
+	PLATFORM_NAME,
+} from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -44,6 +50,11 @@ interface Props {
 	productCardPosition: number;
 	//ttd pinned card
 	userPickPinnedCard?: boolean;
+	showMetaLabel?: boolean;
+	overrideDescriptors?: boolean;
+	lineClampDefault?: number;
+	pageType?: typeof PAGE_TYPE;
+	collectionsInfo?: any;
 }
 
 const FullWidthProductCardComponent = (props: Props) => {
@@ -58,6 +69,11 @@ const FullWidthProductCardComponent = (props: Props) => {
 		userPickPinnedCard = false,
 		currenciesMap,
 		productCardPosition,
+		showMetaLabel = true,
+		overrideDescriptors = false,
+		lineClampDefault,
+		pageType = PAGE_TYPE.COLLECTION,
+		collectionsInfo,
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
@@ -68,14 +84,41 @@ const FullWidthProductCardComponent = (props: Props) => {
 	} = cityInfo ?? {};
 
 	const trackCardContentClicked = (section?: string) => {
-		trackEvent({
+		let eventsData = {
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
 			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
-			...(section && {
-				'Card Area Clicked': section,
-			}),
-		});
+		};
+
+		if (section) {
+			eventsData['Card Area Clicked'] = section;
+		}
+
+		if (pageType === PAGE_TYPE.DAY_TRIPS_COLLECTION) {
+			const { ratings: { value: averageRating } = {} } = productCardInfo;
+
+			const { id: collectionId, name: collectionName } =
+				collectionsInfo || {};
+
+			eventsData = {
+				...eventsData,
+				...{
+					[ANALYTICS_PROPERTIES.RANKING]: productCardPosition,
+					// [ANALYTICS_PROPERTIES.PAGE_TYPE]:
+					// 	PAGE_TYPE.DAY_TRIPS_COLLECTION,
+					[ANALYTICS_PROPERTIES.SECTION]:
+						COLLECTION_PAGE.CURATED_EXPERIENCES,
+					[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]:
+						productCardInfo.name,
+					[ANALYTICS_PROPERTIES.CARD_TYPE]: LAYOUT_STYLE.FULL_WIDTH,
+					[ANALYTICS_PROPERTIES.COLLECTION_ID]: collectionId,
+					[ANALYTICS_PROPERTIES.COLLECTION_NAME]: collectionName,
+					[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+				},
+			};
+		}
+
+		trackEvent(eventsData);
 	};
 
 	const trackMediaNavClicked = (index: number) => {
@@ -85,7 +128,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
 			[ANALYTICS_PROPERTIES.CITY]: cityDisplayName,
-			[ANALYTICS_PROPERTIES.COUNTRY]: country.displayName,
+			[ANALYTICS_PROPERTIES.COUNTRY]: country?.displayName, // TODO: check if this is required, read from city store
 			[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
 		});
 	};
@@ -136,7 +179,8 @@ const FullWidthProductCardComponent = (props: Props) => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
 
-	if (!cityInfo) return null;
+	// TODO: check with @X1Zeth2X if this is required
+	// if (!cityInfo) return null;
 
 	return (
 		<HorizontalProductCardDweb
@@ -191,6 +235,9 @@ const FullWidthProductCardComponent = (props: Props) => {
 				}
 			}}
 			productCardPosition={productCardPosition}
+			showMetaLabel={showMetaLabel}
+			overrideDescriptors={overrideDescriptors}
+			lineClampDefault={lineClampDefault}
 		/>
 	);
 };

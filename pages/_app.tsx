@@ -115,6 +115,7 @@ import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
+import { ECollectionType } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -125,6 +126,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	BOOKING_FLOW_TYPE,
+	COLLECTION_TYPE,
 	COOKIE,
 	EVENTS,
 	GLOBAL_CITY_CODE,
@@ -552,6 +554,11 @@ class AppElements extends App<Props> {
 				return {
 					collectionId: id,
 					collectionName: getCollectionById(state, id)?.displayName,
+					layoutType:
+						getCollectionById(state, id)?.type ===
+						ECollectionType.DAY_TRIP
+							? COLLECTION_TYPE.DAY_TRIPS
+							: COLLECTION_TYPE.POI,
 				};
 			case PAGE_TYPE.CATEGORY: {
 				const cityCode =

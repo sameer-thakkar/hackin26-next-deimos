@@ -7,6 +7,7 @@ export type TProps = RequireExactlyOne<
 		collection?: string;
 		persona?: number;
 		isDesktop?: boolean;
+		isDayTripsCollection?: boolean;
 	},
 	'city' | 'collection'
 >;
