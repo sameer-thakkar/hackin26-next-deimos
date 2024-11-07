@@ -2428,4 +2428,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Página de gestión de reservas',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: 'Has ahorrado {0}',
+		SUFFIX: 'con el {0}% de descuento',
+	},
 };

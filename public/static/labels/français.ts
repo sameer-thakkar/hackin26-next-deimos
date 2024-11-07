@@ -2419,4 +2419,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Ajoutez le nom de chaque personne pour un accès facile.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Page de gestion des réservations',
+
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} économisés',
+		SUFFIX: '{0} % de remise appliqués',
+	},
 };

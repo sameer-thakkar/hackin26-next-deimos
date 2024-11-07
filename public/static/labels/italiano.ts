@@ -2390,4 +2390,8 @@ export const IT = {
 			"Ogni ospite deve aggiungere il proprio nome per evitare problemi all'ingresso.",
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Pagina di gestione prenotazioni',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} di risparmio',
+		SUFFIX: '{0} % di sconto applicato!',
+	},
 };

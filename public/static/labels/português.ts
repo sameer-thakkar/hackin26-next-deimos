@@ -2397,4 +2397,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Adicione o nome de cada visitante para facilitar o acesso.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Página de gerenciamento de reservas',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: 'Você economizou {0}',
+		SUFFIX: 'com os {0}% de desconto!',
+	},
 };

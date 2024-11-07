@@ -424,7 +424,10 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 			<Conditional if={isChildExperience && !isAddOnFlow}>
 				<DiscountBlockWithShimmer
 					priceSavedAsString={discountAmountAsString as string}
-					contentOverride={`10% discount applied!`}
+					contentOverride={strings.formatString(
+						strings.CROSS_SELL_DISCOUNT.SUFFIX,
+						10,
+					)}
 					isLight={true}
 				/>
 			</Conditional>

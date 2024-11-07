@@ -2449,4 +2449,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Add the names of each guest for seamless access.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Manage Booking Page',
+
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} saved',
+		SUFFIX: '{0}% discount applied!',
+	},
 };

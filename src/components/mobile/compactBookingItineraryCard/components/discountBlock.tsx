@@ -109,8 +109,11 @@ export const DiscountBlockWithShimmer = ({
 			<SavedAsLabel $isLight={isLight}>
 				<Conditional if={contentOverride}>
 					<span className='price-saved'>
-						{priceSavedAsString +
-							` ${strings.WISHLIST_BTN_SAVED}, `}
+						{strings.formatString(
+							strings.CROSS_SELL_DISCOUNT.PREFIX,
+							priceSavedAsString ?? 0,
+						)}
+						{', '}
 					</span>
 				</Conditional>
 				{strings.formatString(

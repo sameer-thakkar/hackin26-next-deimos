@@ -2389,4 +2389,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Geben Sie die Namen aller Gäste an, um einen reibungslosen Zugang zu gewährleisten.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: meine Buchungen',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} gespart',
+		SUFFIX: '{0} % Rabatt angewendet!',
+	},
 };

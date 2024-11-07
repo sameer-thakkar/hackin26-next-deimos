@@ -2374,4 +2374,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Voeg de namen van alle gasten toe voor een vlotte toegang.',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Boekingsbeheerpagina',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} bespaard',
+		SUFFIX: '{0}% korting toegepast!',
+	},
 };
