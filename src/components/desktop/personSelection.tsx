@@ -185,10 +185,17 @@ export default class PersonSelection extends PersonSelectionBase {
 					);
 					notify.show(errorMessage, 'error', 2000);
 				} else {
-					const errorMessage = strings.formatString(
-						strings.COMMON_PAX_AVAILABILITY,
-						totalPaxSum,
-					);
+					const errorMessage =
+						availableTickets === totalPaxSum
+							? strings.formatString(
+									strings.VPVI_TICKETS_LEFT,
+									availableTickets,
+							  )
+							: strings.formatString(
+									strings.COMMON_PAX_AVAILABILITY,
+									totalPaxSum,
+							  );
+
 					notify.show(errorMessage, 'error', 2000);
 				}
 			}
