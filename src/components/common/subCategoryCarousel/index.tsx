@@ -26,7 +26,6 @@ import {
 	getCategoryUrlAsPath,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
-import { debounce } from 'Utils/gen';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -117,13 +116,13 @@ const SubCategoryCarousel: FC<
 		const observerOptions = {
 			root: null,
 			rootMargin: `-${topOffset}px 0px ${
-				isDesktop ? '-70%' : '-20%'
+				isDesktop ? '-70%' : '-65%'
 			} 0px`,
-			threshold: 0,
+			threshold: isDesktop ? 0 : 0.3,
 		};
 
 		observerRef.current = new IntersectionObserver(
-			debounce(handleSectionIntersection, 200),
+			handleSectionIntersection,
 			observerOptions,
 		);
 		subCategoriesInfo.forEach(({ id }) => {

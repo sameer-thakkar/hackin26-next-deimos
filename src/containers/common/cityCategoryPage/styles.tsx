@@ -54,13 +54,12 @@ export const StyledCategoryPageWrapper = styled.div<{
 
 	@media only screen and (max-width: 767px), print {
 		${MobileSubCategoryCarouselContainer} {
-			padding-left: ${({ $isTicketCategory }) =>
-				$isTicketCategory ? '1.5rem' : '0'};
+			padding-left: 0;
 		}
 
 		${SubCategoryCarouselWrapper} {
 			padding: ${({ $isTicketCategory }) =>
-				$isTicketCategory ? '0.625rem 0 0.75rem 0' : '0 0 0 1.5rem'};
+				$isTicketCategory ? '0.625rem 0 0.75rem 0' : '0'};
 			margin-bottom: ${({ $isTicketCategory }) =>
 				$isTicketCategory ? '0' : '2.625rem'};
 		}

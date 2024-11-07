@@ -127,11 +127,9 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 	const [showMoreClickCount, setShowMoreClickCount] = useState(1);
 
 	useEffect(() => {
-		setCurrentProductIds(
-			latestProductIds.length === 0
-				? currentProductIds
-				: latestProductIds,
-		);
+		if (latestProductIds.length) {
+			setCurrentProductIds(latestProductIds);
+		}
 	}, [latestProductIds]);
 
 	useEffect(() => {
@@ -174,36 +172,6 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 				});
 			}, 100);
 		}
-	};
-
-	const getProductCards = () => {
-		return currentProductIds?.map((productId: number, i: number) => {
-			const props = {
-				id: productId,
-				className: 'product-card-v2',
-				showCityName,
-			};
-
-			const isLazyLoadApplicable = isMobile ? i > 3 : i > 7; // Lazy Load on mWeb 4th Card Onwards, Lazy Load on dWeb 8th card Onwards.
-
-			return (
-				<LazyComponent
-					target={isLazyLoadApplicable ? 'USER' : 'NONE'}
-					key={productId + i}
-					id={`product-card-container-${productId}`}
-				>
-					<ProductCard
-						cardIndex={i}
-						priority={eagerLoadFirstImage && i === 0}
-						fullWidthCards={isMobile}
-						verticalGapBetweenCard
-						parentIdentifier={parentIdentifier}
-						isOnProductCardGrid
-						{...props}
-					/>
-				</LazyComponent>
-			);
-		});
 	};
 
 	const { href } = location;
@@ -348,7 +316,35 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 	});
 	return (
 		<div className={productListWrapperClass}>
-			<div className={productGridWrapperClass}>{getProductCards()}</div>
+			<div className={productGridWrapperClass}>
+				{currentProductIds?.map((productId: number, i: number) => {
+					const props = {
+						id: productId,
+						className: 'product-card-v2',
+						showCityName,
+					};
+
+					const isLazyLoadApplicable = isMobile ? i > 3 : i > 7; // Lazy Load on mWeb 4th Card Onwards, Lazy Load on dWeb 8th card Onwards.
+
+					return (
+						<LazyComponent
+							target={isLazyLoadApplicable ? 'USER' : 'NONE'}
+							key={`product-card-grid-item-${productId}`}
+							id={`product-card-container-${productId}`}
+						>
+							<ProductCard
+								cardIndex={i}
+								priority={eagerLoadFirstImage && i === 0}
+								fullWidthCards={isMobile}
+								verticalGapBetweenCard
+								parentIdentifier={parentIdentifier}
+								isOnProductCardGrid
+								{...props}
+							/>
+						</LazyComponent>
+					);
+				})}
+			</div>
 			<div className={buttonWrapperStyles}>
 				{!showMoreItem && (
 					<>

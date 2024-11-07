@@ -9,6 +9,8 @@ import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCaro
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { SlidesWrapper } from '../customSwiper/styles';
+
 export const SubCategoryCarouselWrapper = styled.div<{
 	$sticky?: boolean;
 	$hasBoxShadow?: boolean;
@@ -123,11 +125,17 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 }>`
 	display: flex;
 	overflow-x: scroll;
-	padding: 0.125rem 1.125rem;
+	padding: 0.125rem 0;
 	list-style: none;
 
 	&::-webkit-scrollbar {
 		display: none;
+	}
+
+	${SlidesWrapper} {
+		& > div:first-child {
+			padding-left: 1.5rem;
+		}
 	}
 
 	${({ $variant }) =>
