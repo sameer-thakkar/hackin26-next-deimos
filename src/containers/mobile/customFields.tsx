@@ -676,6 +676,7 @@ class CustomFields extends React.Component<any, any> {
 					withDrawer={true}
 					id={'phone'}
 					defaultCountry={defaultCountry}
+					defaultValue={value}
 					preferredCountries={trimmedPreferredCountries}
 					handleBlur={phoneBlurHandler}
 					countryCodePlaceholder={

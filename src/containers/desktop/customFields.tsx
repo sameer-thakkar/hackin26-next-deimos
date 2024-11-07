@@ -722,6 +722,7 @@ class CustomFields extends React.Component<any, any> {
 							isError={showErrorMessage}
 							id={'phone'}
 							defaultCountry={defaultCountry}
+							defaultValue={value}
 							preferredCountries={trimmedPreferredCountries}
 							handleBlur={phoneBlurHandler}
 							data-clarity-mask='True'
