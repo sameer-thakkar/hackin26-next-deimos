@@ -1688,7 +1688,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		BUTTON_CONFIRM: 'Confirm',
 		BUTTON_PROCEED_TO_PAYMENT: 'Proceed to payment',
-		BUTTON_GET_SEATS: 'Get Seats',
+		BUTTON_GET_SEATS: 'Get seats',
 		BUTTON_CANCEL: 'Cancel',
 		BEST_AVAILABLE: 'Best Available',
 		PROCEED_WITH_SELECTION:
