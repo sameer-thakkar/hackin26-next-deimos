@@ -35,7 +35,7 @@
 		"@adyen/adyen-web": "5.37.0",
 		"@coralogix/browser": "^1.2.10",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
-		"@headout/aer": "headout/aer#8050fb14d8e83cffc632935ac26b275733577821",
+		"@headout/aer": "headout/aer#15eb5c10019bade4c9b2df0f78f02e8bfbc0e7fc",
 		"@headout/aqua": "1.60.0",
 		"@headout/brok": "1.2.1",
 		"@headout/eevee": "2.1.4",
