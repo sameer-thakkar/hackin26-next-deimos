@@ -241,7 +241,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 
 	const productCardInfo = getProductCard(state, id);
-	const cityCode = productCardInfo?.['primaryCity']?.code;
+	const cityCode = productCardInfo?.['cityCode'];
 	const cityInfo = getCity(state, cityCode);
 	const currentCityCode = getCurrentCityCode(state);
 	const currenciesMap = getCurrenciesMap(state);
