@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import { debug } from 'jest-preview';
 import { renderWithEnv } from 'Tests/helper';
 
 import {
@@ -8,14 +9,14 @@ import {
 	unavailableVariantObject,
 } from 'Constants/mocks/tourFilterState';
 
-import { FilterListItem } from './filterListItem';
+import { LanguageListItem } from './languageListItem';
 
 describe('language list item', () => {
 	const handleNonAvailableTour = jest.fn();
 	const onTourSelect = jest.fn();
 	it('should render language list default item', () => {
 		renderWithEnv(
-			<FilterListItem
+			<LanguageListItem
 				currency={
 					intialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
@@ -26,7 +27,7 @@ describe('language list item', () => {
 				showBorder
 				id='9179'
 				isSelected={false}
-				filterValue='EN'
+				filterLanguage='EN'
 			/>,
 			{
 				initialState: intialStateForGuidedTour,
@@ -37,7 +38,7 @@ describe('language list item', () => {
 	});
 	it('should render language list selected item', () => {
 		renderWithEnv(
-			<FilterListItem
+			<LanguageListItem
 				currency={
 					intialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
@@ -48,7 +49,7 @@ describe('language list item', () => {
 				showBorder
 				id='9179'
 				isSelected
-				filterValue='EN'
+				filterLanguage='EN'
 			/>,
 			{
 				initialState: intialStateForGuidedTour,
@@ -59,7 +60,7 @@ describe('language list item', () => {
 	});
 	it('should render language list unavailable item', () => {
 		renderWithEnv(
-			<FilterListItem
+			<LanguageListItem
 				currency={
 					intialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
@@ -70,7 +71,7 @@ describe('language list item', () => {
 				showBorder
 				id='9179'
 				isSelected={false}
-				filterValue='EN'
+				filterLanguage='EN'
 			/>,
 			{
 				initialState: intialStateForGuidedTour,
@@ -83,7 +84,7 @@ describe('language list item', () => {
 	});
 	it('should render language list sold out item', () => {
 		renderWithEnv(
-			<FilterListItem
+			<LanguageListItem
 				currency={
 					intialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
@@ -94,7 +95,7 @@ describe('language list item', () => {
 				showBorder
 				id='9179'
 				isSelected={false}
-				filterValue='EN'
+				filterLanguage='EN'
 			/>,
 			{
 				initialState: intialStateForGuidedTour,

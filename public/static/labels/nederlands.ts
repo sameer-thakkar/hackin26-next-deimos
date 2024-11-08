@@ -1548,9 +1548,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
 	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
 	SELECT_PREFERRED_LANGUAGE: 'Kies je taal',
-
 	CHOOSE_LANGUAGE: 'Kies een taal',
-	CHOOSE_OPTION: 'Choose option',
 	SINGLE_TIME: 'Tijd',
 	SELECT_TIME: 'Selecteer tijd',
 	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',

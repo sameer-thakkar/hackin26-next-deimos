@@ -12,7 +12,11 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
+} from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {

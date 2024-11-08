@@ -8,7 +8,7 @@ import SelectPage from './selectScreen';
 
 describe('mWeb >> Select', () => {
 	it('should render the component successfully with live inventory modal', async () => {
-		renderWithEnv(<SelectPage showFilters={false} />, {
+		renderWithEnv(<SelectPage showLangFiltersExperiment={false} />, {
 			initialState: initialStateForSelectMultiDate,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

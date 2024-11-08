@@ -1,11 +1,5 @@
-import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-	getAdditionalProperty,
-	getFilterVsTourIdMapping,
-	getPropertyToursFiltered,
-} from 'Utils/bookingFlowUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
@@ -13,31 +7,13 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { isGuidedTourFlow } from 'Utils/productUtils';
 import {
 	getCalendarInventories,
 	getPricing,
-	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
 
-import { TOUR_PROPERTIES } from 'Constants/constants';
-
-import usePriorityFilter from './usePriorityFilter';
-
-export const useVariantOrdering = ({
-	tgid,
-	filterAdditionalProperty,
-	filterSelectedAdditionalProperty,
-	sortByLanguage = true,
-	selectedFilter,
-}: {
-	tgid: string;
-	filterAdditionalProperty?: string;
-	filterSelectedAdditionalProperty?: boolean;
-	sortByLanguage?: boolean;
-	selectedFilter?: string;
-}) => {
+export const useVariantOrdering = ({ tgid }: { tgid: string }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -47,15 +23,12 @@ export const useVariantOrdering = ({
 		Check for case where it is Single Tour + Flexi Start
 	*/
 
-	const { selectedDate, pricing, inventoryData, isGuidedTour } = useSelector(
-		state => ({
-			selectedDate: getSelectedDate(state, tgid),
-			pricing: getPricing(state, tgid),
-			inventoryData: getCalendarInventories(state, tgid),
-			isGuidedTour: isGuidedTourFlow(getProduct(state, tgid)),
-		}),
+	const selectedDate = useSelector(state => getSelectedDate(state, tgid));
+	const pricing = useSelector(state => getPricing(state, tgid));
+	const inventoryData = useSelector(state =>
+		getCalendarInventories(state, tgid),
 	);
-	const { priorityFilterType } = usePriorityFilter({ id: tgid });
+
 	const getClosestDatesAvailable = (id: any) => {
 		const { sortedInventoryDates, inventoryMap } = inventoryData;
 		let nextAvailableDates: any[] = [],
@@ -138,41 +111,26 @@ export const useVariantOrdering = ({
 	const getVariantList = (pricing: any, selectedDate: any) => {
 		const { inventoryMap, tourMap } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
-		const availableVariants: any[] = [];
-		let unavailableVariants: any[] = [];
-		const additionalProperties: string[] = [];
-		const propertyVsTourIdMapping = priorityFilterType
-			? getFilterVsTourIdMapping({
-					pricing,
-					filterType: priorityFilterType,
-			  })
-			: {};
+		// @ts-expect-error TS(7034): Variable 'availableVariants' implicitly has type 'any... Remove this comment to see the full error message
+		const availableVariants = [];
+		let unavailableVariants = [];
 		if (selectedDate) {
 			const inventoryByDate = inventoryMap?.[selectedDate];
 			Object.keys(inventoryByDate || {}).forEach(tourIdStr => {
 				const tourId = String(tourIdStr);
+				const inv = inventoryByDate[tourId];
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
-				const tourAdditionalProperties: string[] = priorityFilterType
-					? getAdditionalProperty(tour, priorityFilterType) || []
-					: [];
-				if (
-					filterAdditionalProperty &&
-					!tourAdditionalProperties?.length
-				)
-					return;
-				const inv = filterAdditionalProperty
-					? propertyVsTourIdMapping[
-							tourAdditionalProperties[0]
-					  ].flatMap((tourId: number) => inventoryByDate[tourId])
-					: inventoryByDate[tourId];
+
 				const priceOf = (inventory: any) => {
 					if (!inventory?.priceProfile)
 						return Number.MAX_SAFE_INTEGER;
+
 					return getListingPriceFromPriceProfile(
 						inventory?.priceProfile,
 					);
 				};
+
 				let minPriceInv = inv.reduce((current: any, prev: any) => {
 					return priceOf(current) < priceOf(prev) ? current : prev;
 				}, {});
@@ -191,71 +149,27 @@ export const useVariantOrdering = ({
 					inventory: minPriceInv,
 					scheduleInventory: firstSlot,
 					hasOtherPrices,
-					hasDuplicateProperty: tourAdditionalProperties
-						.map(langProperty => {
-							return additionalProperties.includes(langProperty);
-						})
-						.reduce(
-							(acc: boolean, curr: boolean) => acc && curr,
-							true,
-						),
 				});
-				if (
-					filterAdditionalProperty &&
-					!tourAdditionalProperties
-						.map(langProperty => {
-							return additionalProperties.includes(langProperty);
-						})
-						.reduce(
-							(acc: boolean, curr: boolean) => acc && curr,
-							true,
-						)
-				) {
-					tourAdditionalProperties.forEach(langProperty => {
-						!additionalProperties.includes(langProperty) &&
-							additionalProperties.push(langProperty);
-					});
-				}
 			});
 
-			const availableTourKeys = availableVariants.map(
-				variant => variant.tourId,
+			// @ts-expect-error TS(7005): Variable 'availableVariants' implicitly has an 'any[]... Remove this comment to see the full error message
+			const availableVariantKeys = availableVariants.map(
+				tour => tour.tourId,
 			);
-			const unavailableTourKeys = allKeys
-				.filter(x => {
-					let isTourValid = !availableTourKeys.includes(x);
-					if (
-						isTourValid &&
-						filterAdditionalProperty &&
-						priorityFilterType
-					) {
-						const tourFilterList = getAdditionalProperty(
-							tourMap[x][0],
-							priorityFilterType,
-						);
-						isTourValid =
-							isTourValid &&
-							tourFilterList &&
-							!tourFilterList.some((lang: string) =>
-								additionalProperties.includes(lang),
-							);
+			const unavailableVariantKeys = allKeys
+				.filter(x => !availableVariantKeys.includes(x))
+				.sort(
+					(a, b) =>
+						Number((a as any).tourId) - Number((b as any).tourId),
+				);
 
-						tourFilterList?.forEach((lang: string) => {
-							if (additionalProperties.includes(lang)) return;
-							additionalProperties.push(lang);
-						});
-					}
-					return isTourValid;
-				})
-				.sort((a: any, b: any) => Number(a.tourId) - Number(b.tourId));
-
-			unavailableVariants = unavailableTourKeys.map(tourId => {
+			unavailableVariants = unavailableVariantKeys.map(tourId => {
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
 				const closestInfo = getClosestAvailableInfo(tourId);
 
 				return {
-					tourId,
+					tourId: String(tourId),
 					variantId,
 					closestAvailable: closestInfo,
 					tour,
@@ -271,24 +185,16 @@ export const useVariantOrdering = ({
 		} else {
 			return null;
 		}
-		let allVariants = availableVariants?.concat(unavailableVariants);
-
-		if (filterSelectedAdditionalProperty && priorityFilterType)
-			allVariants = getPropertyToursFiltered({
-				variantsList: allVariants,
-				filterSelected: selectedFilter,
-				filterType: priorityFilterType,
-			});
-		return allVariants?.sort(variantSortingLogic as any);
+		// @ts-expect-error TS(7005): Variable 'availableVariants' implicitly has an 'any[]... Remove this comment to see the full error message
+		return availableVariants
+			?.concat(unavailableVariants)
+			?.sort(variantSortingLogic as any);
 	};
 
-	/* Sorting logic:
-		1. Sort by language
-		2. Sort by Price (if unavailable sort by next available price)
-		3. If next available not present, keep at last
-	*/
+	// Sorting Logic
 	const variantSortingLogic = (a: any, b: any) => {
 		const { currency } = pricing;
+
 		const sortByProximity = (a: any, b: any) => {
 			if (!a.closestAvailable && !b.closestAvailable) {
 				return 0;
@@ -315,34 +221,6 @@ export const useVariantOrdering = ({
 			}
 		};
 
-		const sortByTourLanguage = () => {
-			const tourALangList = getAdditionalProperty(
-				a.tour,
-				TOUR_PROPERTIES.LANG,
-			);
-			const tourBLangList = getAdditionalProperty(
-				b.tour,
-				TOUR_PROPERTIES.LANG,
-			);
-
-			if (selectedFilter && tourALangList && tourBLangList) {
-				if (
-					tourALangList.includes(selectedFilter.toUpperCase()) &&
-					!tourBLangList.includes(selectedFilter.toUpperCase())
-				) {
-					return -1;
-				} else if (
-					tourBLangList.includes(selectedFilter.toUpperCase()) &&
-					!tourALangList.includes(selectedFilter.toUpperCase())
-				) {
-					return 1;
-				}
-			}
-			return null;
-		};
-		const tourLanguageSort = sortByTourLanguage();
-		if (isGuidedTour && sortByLanguage && tourLanguageSort)
-			return tourLanguageSort;
 		if (a.isAvailable && !b.isAvailable) {
 			return -1;
 		} else if (!a.isAvailable && b.isAvailable) {
@@ -395,20 +273,9 @@ export const useVariantOrdering = ({
 				}
 			}
 		}
-		// both inventory unavailable case, assume equal, no sorting logic
-		return 0;
 	};
 
-	const sortedVariantList = useMemo(
-		() => getVariantList(pricing, selectedDate) ?? [],
-		[
-			pricing,
-			selectedDate,
-			inventoryData,
-			selectedFilter,
-			filterAdditionalProperty,
-		],
-	);
+	const sortedVariantList = getVariantList(pricing, selectedDate);
 
 	return { sortedVariantList };
 };

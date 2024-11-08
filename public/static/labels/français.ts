@@ -1589,9 +1589,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SELECT_PREFERRED_DATE: 'Sélectionnez votre date préférée',
 	SELECT_PREFERRED_TIME: 'Sélectionnez votre heure préférée',
 	SELECT_PREFERRED_LANGUAGE: 'Sélectionnez votre langue',
-
 	CHOOSE_LANGUAGE: 'Choisissez une langue',
-	CHOOSE_OPTION: 'Choose option',
 	SINGLE_TIME: 'Horaires',
 	SELECT_TIME: 'Sélectionnez un créneau horaire',
 	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',

@@ -189,7 +189,6 @@ export const ANALYTICS_PROPERTIES = {
 	PAGE_NUMBER: 'Page Number',
 	LIMIT: 'Limit',
 	TOTAL_CARDS: 'Total Cards',
-	NUMBER_OF_FILTERS: 'Number Of Filters',
 	LAYOUT_STYLE: 'Layout Style',
 	SOURCE: 'Source',
 	DESTINATION: 'Destination',

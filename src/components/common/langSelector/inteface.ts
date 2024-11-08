@@ -1,22 +1,18 @@
-import { MutableRefObject } from 'react';
-
 export type commonProps = {
 	id: string;
 	onClosestAvailableClick: (val?: any) => void;
 	onTourClick?: (lang: string | null, isDefaultSelection?: boolean) => void;
 	onDefaultTourNotAvailable?: () => void;
 	selectByDefault?: boolean;
-	filterSelected: string | null;
-	setSelectedFilter?: (lang: string | null) => void;
+	languageSelected: string | null;
+	setSelectedLanguage?: (lang: string | null) => void;
 	showLoading?: boolean;
 	clearBookingObjectOnLangChange?: boolean;
 	isDropdownOpen?: boolean;
 	toggleAutoScrollTimeEl?: Function;
 	subStage?: any;
 	showTimeStep?: boolean;
-	isDesktop?: boolean;
 	couponCode?: any;
-	datePickerRef?: MutableRefObject<HTMLDivElement | null>;
 };
 
 export type AdditionalProperty = {
@@ -31,18 +27,17 @@ export type onTourSelectProps = {
 	isSelected?: boolean;
 	defaultSelection?: boolean;
 	tourObj: any;
-	filter: string;
+	lang: string;
 	isNextAvailable?: boolean;
 	userTriggered?: boolean;
 };
 
-export type FilterListItemProps = {
+export type LanguageListItemProps = {
 	showLoading?: boolean;
 	tourObj: any;
 	currency: any;
 	isOpenDated?: boolean;
-	isDesktop?: boolean;
-	filterValue: string;
+	filterLanguage: string;
 	handleNonAvailableTour: (
 		closestAvailableStrDate: string,
 		lang: string,
