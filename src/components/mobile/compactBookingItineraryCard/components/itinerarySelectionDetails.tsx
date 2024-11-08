@@ -1,3 +1,7 @@
+import { useCallback } from 'react';
+
+import { COLORS } from '@headout/fresh-aer';
+
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -9,11 +13,17 @@ import { DestinationSmall } from 'Assets/svg/checkout/Destination';
 import { LanguageIcon } from 'Assets/svg/checkout/Language';
 import { ValidtityTimer } from 'Assets/svg/checkout/timer';
 import { Users } from 'Assets/svg/checkout/users';
+import { FilterPropertySvg } from 'Assets/svg/filterPropertyIcon';
 
 import { getSelectSlotDateTime, getTotalGuestCount } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
-import { getFormattedValidUntilDate } from 'Utils/productUtils';
+import {
+	getFormattedValidUntilDate,
+	getPropertyValueLocalisation,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
+} from 'Utils/productUtils';
 
 import {
 	CHECKOUT_DATE_TIME_DELIMITER,
@@ -56,8 +66,7 @@ export const ItinerarySelectionDetails = ({
 		isAddOnFlow,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
 
-	const { tourLanguages, ticketDescription } = getBookingCardInfo(true);
-
+	const { tourFilters, ticketDescription } = getBookingCardInfo(true);
 	const { date, time } = getSelectSlotDateTime(
 		booking,
 		pricing,
@@ -96,6 +105,19 @@ export const ItinerarySelectionDetails = ({
 				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
 			}),
 		);
+
+	const getFiltersDisplayLabel = useCallback(
+		() =>
+			tourFilters
+				?.map((lang: string) =>
+					getPropertyValueLocalisation({
+						product,
+						propertyValueLabel: lang,
+					}),
+				)
+				.join(', '),
+		[product, tourFilters],
+	);
 
 	return (
 		<>
@@ -149,6 +171,34 @@ export const ItinerarySelectionDetails = ({
 			</Conditional>
 			<Conditional
 				if={
+					tourFilters &&
+					tourFilters?.length &&
+					(isFilterPropertiesFlow(product) ||
+						isGuidedTourFlow(product))
+				}
+			>
+				<RowLayout>
+					<RenderOneOf
+						positionalConditions={[
+							isGuidedTourFlow(product),
+							isFilterPropertiesFlow(product),
+						]}
+					>
+						<LanguageIcon />
+						<FilterPropertySvg
+							width={16}
+							height={16}
+							isMweb
+							aria-label='property preference'
+							stroke={COLORS.GRAY.G3}
+						/>
+					</RenderOneOf>
+					<Text $allowOverflow>{getFiltersDisplayLabel()}</Text>
+				</RowLayout>
+			</Conditional>
+
+			<Conditional
+				if={
 					isSeatNameAndNumber
 						? ticketDescription.length > 0
 						: !!ticketDescription
@@ -199,19 +249,6 @@ export const ItinerarySelectionDetails = ({
 							{ticketDescription}
 						</Text>
 					)}
-				</RowLayout>
-			</Conditional>
-			<Conditional if={tourLanguages && tourLanguages?.length}>
-				<RowLayout>
-					<LanguageIcon />
-					<Text $allowOverflow>
-						{tourLanguages
-							?.map(
-								(lang: string) =>
-									strings.GUIDED_TOUR_LANGUAGES?.[lang],
-							)
-							.join(', ')}
-					</Text>
 				</RowLayout>
 			</Conditional>
 			<Conditional

@@ -14,13 +14,12 @@ import VariantCard from 'Components/common/variantCard';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
 
+import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowPush,
-	getFilteredVariantList,
 	getFirstAvailableTimeAcrossTours,
-	getLanguageToursFiltered,
-	getVariantOrdering,
+	getPropertyToursFiltered,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 } from 'Utils/bookingFlowUtils';
@@ -73,7 +72,6 @@ const VariantCardList = ({
 	onVariantChange,
 	onSlotSelect,
 	toggleAutoScrollTimeEl,
-	inventoryData,
 	isOpenDated,
 	hideVariantDetails,
 	selectedVariantId,
@@ -82,9 +80,11 @@ const VariantCardList = ({
 	gap = '1.5rem',
 	fetchInventory = true,
 	variantName,
-	languageSelected,
+	filterSelected,
 	isPriceFetchInProgress = false,
 	routeToNextStepOnVariantClick = true,
+	filterValue,
+	filterType,
 }: any) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -220,16 +220,10 @@ const VariantCardList = ({
 		// For multi variant
 		const { currency, tourMap } = pricing;
 
-		const sortedTourList = getVariantOrdering({
-			pricing,
-			variantList,
-			selectedDate,
-			sortByLanguage: false,
-		});
-
-		const filteredTourList = getLanguageToursFiltered({
-			tourList: sortedTourList,
-			languageSelected,
+		const filteredTourList = getPropertyToursFiltered({
+			variantsList: sortedVariantList,
+			filterSelected,
+			filterType,
 		});
 
 		if (isLoadingInventory) {
@@ -285,6 +279,8 @@ const VariantCardList = ({
 					fetchInventory={fetchInventory}
 					toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 					isPriceFetchInProgress={isPriceFetchInProgress}
+					filterValue={filterValue}
+					filterType={filterType}
 					isSingleTime={hasSingleTimeSlot(
 						pricing.inventoryMap,
 						selectedDate,
@@ -295,21 +291,27 @@ const VariantCardList = ({
 		);
 	};
 
+	const { sortedVariantList } = useVariantOrdering({
+		tgid: id,
+		sortByLanguage: false,
+	});
+
+	const filteredVariantList = getPropertyToursFiltered({
+		variantsList: sortedVariantList,
+		filterSelected,
+		filterType,
+	});
+
 	useEffect(() => {
 		if (!pricing) return;
 
-		const variantList = getFilteredVariantList({
-			pricing,
-			selectedDate,
-			inventoryData,
-		});
 		if (
 			!showVariantCardForSingleVariant ||
-			!variantList ||
-			variantList.length > 1
+			!sortedVariantList ||
+			sortedVariantList.length > 1
 		)
 			return;
-		const { id, variantId } = variantList[0];
+		const { id, variantId } = sortedVariantList[0];
 		onVariantCardClick(id, variantId, selectedDate, true);
 	}, [pricing, selectedDate]);
 
@@ -321,18 +323,10 @@ const VariantCardList = ({
 		return <span>Pricing object not found.</span>;
 	}
 
-	const variantList = getLanguageToursFiltered({
-		tourList: getFilteredVariantList({
-			pricing,
-			selectedDate,
-			inventoryData,
-		}),
-		languageSelected,
-	});
 	const variantListContent = getVariantListContent(
 		pricing,
 		selectedDate,
-		variantList,
+		filteredVariantList,
 	);
 
 	const trackCardsScroll = ({ direction }: any) => {
@@ -345,7 +339,10 @@ const VariantCardList = ({
 	return (
 		<StyledWrapper>
 			<Conditional
-				if={variantList?.length > 1 || showVariantCardForSingleVariant}
+				if={
+					sortedVariantList?.length > 1 ||
+					showVariantCardForSingleVariant
+				}
 			>
 				<ScrollableCardList
 					columnGap={gap}

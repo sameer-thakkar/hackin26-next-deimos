@@ -79,6 +79,7 @@ export const multiVariantReduxInitialState = {
 			selectionMap: null,
 			stage: null,
 			userFields: null,
+			filterValue: undefined,
 			fingerprintVisitorDetails: null,
 			comboUpsell: {
 				data: null,
@@ -131,6 +132,7 @@ export const multiVariantCheckoutReduxinitialState = {
 			},
 			comboSelections: {},
 			groupSize: 0,
+			filterValue: undefined,
 			id: 9379,
 			instantCheckout: false,
 			isBookButtonLocked: false,
@@ -262,6 +264,7 @@ export const hifiReduxInitialState = {
 	bookings: {
 		'3023': {
 			bookingId: null,
+			filterValue: undefined,
 			bookingResponse: {
 				bookedStatus: null,
 				duration: 0,
@@ -356,6 +359,7 @@ export const lofiReduxInitialState = {
 	bookings: {
 		'508': {
 			bookingId: null,
+			filterValue: undefined,
 			bookingResponse: {
 				bookedStatus: null,
 				duration: 0,
@@ -2126,6 +2130,8 @@ export const comboReduxInitialState = {
 				listingDate: '2022-10-03',
 				linkedPOIIds: [1],
 				liveInventoryCheck: true,
+				propertyTypes: {},
+				propertyValues: {},
 			},
 		},
 		byCardId: {},
@@ -2150,6 +2156,7 @@ export const comboReduxInitialState = {
 	bookings: {
 		'17798': {
 			bookingId: null,
+			filterValue: undefined,
 			bookingResponse: {
 				bookedStatus: null,
 				duration: 0,

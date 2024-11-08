@@ -25,7 +25,6 @@ import {
 	multiVariantProductApiMock,
 } from 'Constants/mocks/api/tourGroup';
 import {
-	comboCheckoutReduxInitialState,
 	comboReduxInitialState,
 	hifiReduxInitialState,
 	lofiReduxInitialState,
@@ -160,7 +159,6 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showLangFiltersExperiment: true,
 		});
 
 		const propsCheckout = await BookingFlow.getInitialProps({
@@ -223,7 +221,6 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showLangFiltersExperiment: true,
 		});
 	});
 
@@ -314,7 +311,6 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showLangFiltersExperiment: true,
 			showHoHoExperimentV2: true,
 		});
 	}, 6000);
@@ -421,7 +417,6 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showLangFiltersExperiment: true,
 			showHoHoExperimentV2: false,
 		});
 	});
@@ -519,7 +514,6 @@ describe('booking page getInitialProps', () => {
 			showRevampExperiment: false,
 			showCartPage: false,
 			showHoHoExperimentV2: true,
-			showLangFiltersExperiment: true,
 		});
 		const checkoutProps = await BookingFlow.getInitialProps({
 			req: {
@@ -591,7 +585,6 @@ describe('booking page getInitialProps', () => {
 			showRevampExperiment: false,
 			showCartPage: false,
 			showHoHoExperimentV2: true,
-			showLangFiltersExperiment: true,
 		});
 
 		// TODO: Debug and fix

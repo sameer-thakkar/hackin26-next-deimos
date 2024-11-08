@@ -1600,7 +1600,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
 	SELECT_PREFERRED_TIME: 'Elige una hora de visita',
 	SELECT_PREFERRED_LANGUAGE: 'Selecciona el idioma',
+
 	CHOOSE_LANGUAGE: 'Elegir idioma',
+	CHOOSE_OPTION: 'Choose option',
 	SELECT_TIME: 'Selecciona una hora de inicio',
 	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
 	GROUP_OF: 'Grupo de {0}',

@@ -1,25 +1,20 @@
-import { screen } from '@testing-library/react';
-import { debug } from 'jest-preview';
 import { renderWithEnv } from 'Tests/helper';
 
-import {
-	initialStateForSingleLanguageGuidedTour,
-	intialStateForGuidedTour,
-} from 'Constants/mocks/tourFilterState';
+import { intialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
 
-import { LanguageList } from './languageList';
+import { FilterList } from './filterList';
 
 describe('language list item', () => {
 	const onTourClick = jest.fn();
 	const onClosestAvailableClick = jest.fn();
 	it('should render language list', () => {
 		const { container } = renderWithEnv(
-			<LanguageList
+			<FilterList
 				id='9179'
 				onClosestAvailableClick={onClosestAvailableClick}
 				clearBookingObjectOnLangChange={true}
 				selectByDefault={true}
-				languageSelected='EN'
+				filterSelected='EN'
 				showLoading={false}
 				onTourClick={onTourClick}
 			/>,

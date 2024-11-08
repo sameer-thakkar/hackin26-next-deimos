@@ -300,7 +300,7 @@ const CombinedDateAndPaxSelectionDrawer = () => {
 			setBookingSlot({
 				id: id as string,
 				time: timeslots?.[0]?.timeSlot,
-				tourId: Number(selectedTourId),
+				tourId: selectedTourId ? Number(selectedTourId) : null,
 				pricing,
 			}),
 		);

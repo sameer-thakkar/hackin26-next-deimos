@@ -1555,7 +1555,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',
 	SELECT_PREFERRED_TIME: 'Selecione o horário de sua preferência',
 	SELECT_PREFERRED_LANGUAGE: 'Escolha o idioma',
+
 	CHOOSE_LANGUAGE: 'Escolher idioma',
+	CHOOSE_OPTION: 'Choose option',
 	SINGLE_TIME: 'Horário',
 	SELECT_TIME: 'Selecione o horário de início',
 	GROUP_PRICE_DISPLAYED: 'O preço apresentado é o total para o grupo',

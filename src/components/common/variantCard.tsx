@@ -18,6 +18,7 @@ import useWindowSize from 'Hooks/useWindowSize';
 import { trackEvent } from 'Utils/analytics';
 import {
 	cleanupVariantInfo,
+	getAdditionalProperty,
 	getAnalyticsFlowType,
 	getSelectedInventoryDiscount,
 } from 'Utils/bookingFlowUtils';
@@ -186,6 +187,7 @@ const VariantCard = ({
 	toggleAutoScrollTimeEl,
 	isPriceFetchInProgress,
 	isSingleTime,
+	filterType,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
@@ -293,7 +295,7 @@ const VariantCard = ({
 				}
 				return 'Fixed Time';
 			};
-
+			const tourFilter = getAdditionalProperty(tour, filterType)?.[0];
 			trackEvent({
 				eventName: 'Variant Card Clicked',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
@@ -301,6 +303,8 @@ const VariantCard = ({
 				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 				'Tour Entry Time': getEntryTimeType(),
+				'Tour Property': tourFilter,
+				'Tour Property Type': filterType,
 			});
 		}
 	};
