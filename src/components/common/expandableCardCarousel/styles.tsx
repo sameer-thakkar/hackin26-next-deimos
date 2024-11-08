@@ -93,8 +93,8 @@ export const PopularCollectionsMobileCarousel = styled.div`
 			&::after {
 				position: absolute;
 				content: '';
-				width: 15rem;
-				right: -15rem;
+				width: 1.5rem;
+				right: -1.5rem;
 				height: 100%;
 			}
 		}

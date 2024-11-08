@@ -28,7 +28,6 @@ import SortOrders from 'Components/mobile/sortOrders';
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
-import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
@@ -677,42 +676,35 @@ const GlobalCategoryPageElements = ({
 					)}
 				</div>
 
-				<LazyComponent>
-					<PopUpSlide
-						visible={isCategoryModalOpen}
-						isCategoriesModal
-						onClose={onHideCategoriesModalClick}
-					>
-						<CategoryModalContent>
-							<CategoryHeadingSection>
-								<HeadingSection
-									className={'modal-heading-section'}
-								>
-									<LH2 className={'name'}>
-										{cityCode &&
-										cityCode !== GLOBAL_CITY_CODE
-											? strings.formatString(
-													strings.CATEGORY_PAGE
-														.CATEGORIES_CITY,
-													cityDisplayName,
-											  )
-											: strings.CATEGORY_PAGE
-													.CATEGORIES_GLOBAL}
-									</LH2>
-								</HeadingSection>
-								<CrossSvg
-									onClick={onHideCategoriesModalClick}
-								/>
-							</CategoryHeadingSection>
-							<Divider />
-							<CategoriesGridSection>
-								{cityCode && cityCode !== GLOBAL_CITY_CODE
-									? categoriesGridByCityCode
-									: categoriesGridWorldWide}
-							</CategoriesGridSection>
-						</CategoryModalContent>
-					</PopUpSlide>
-				</LazyComponent>
+				<PopUpSlide
+					visible={isCategoryModalOpen}
+					isCategoriesModal
+					onClose={onHideCategoriesModalClick}
+				>
+					<CategoryModalContent>
+						<CategoryHeadingSection>
+							<HeadingSection className={'modal-heading-section'}>
+								<LH2 className={'name'}>
+									{cityCode && cityCode !== GLOBAL_CITY_CODE
+										? strings.formatString(
+												strings.CATEGORY_PAGE
+													.CATEGORIES_CITY,
+												cityDisplayName,
+										  )
+										: strings.CATEGORY_PAGE
+												.CATEGORIES_GLOBAL}
+								</LH2>
+							</HeadingSection>
+							<CrossSvg onClick={onHideCategoriesModalClick} />
+						</CategoryHeadingSection>
+						<Divider />
+						<CategoriesGridSection>
+							{cityCode && cityCode !== GLOBAL_CITY_CODE
+								? categoriesGridByCityCode
+								: categoriesGridWorldWide}
+						</CategoriesGridSection>
+					</CategoryModalContent>
+				</PopUpSlide>
 
 				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
 					<LazyComponent>
