@@ -2472,7 +2472,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Otros destinos para visitar desde {0}',
 	},
-	MANAGE_BOOKING_TITLE: 'Headout: Página de gestión de reservas',
+	MANAGE_BOOKING_TITLE: 'Headout: mis reservas',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: 'Has ahorrado {0}',
 		SUFFIX: 'con el {0}% de descuento',

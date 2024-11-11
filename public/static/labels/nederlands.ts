@@ -2418,7 +2418,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Ontdek meer bestemmingen vanuit {0}',
 	},
-	MANAGE_BOOKING_TITLE: 'Headout: Boekingsbeheerpagina',
+	MANAGE_BOOKING_TITLE: 'Headout: mijn boekingen',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} bespaard',
 		SUFFIX: '{0}% korting toegepast!',

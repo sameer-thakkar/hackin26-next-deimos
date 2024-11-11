@@ -1,13 +1,15 @@
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
+import {
+	compressToEncodedURIComponent as LZCompressToEncodedURIComponent,
+	decompressFromEncodedURIComponent as LZStringDecompressFromEncodedURIComponent,
+} from 'lz-string';
 
 import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
 
 import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
-import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
 import PlatformUtils from './platformUtils';
 import { checkRouteMatch } from './urlUtils';
 
@@ -104,30 +106,36 @@ export const getBannerInfo = (location: any, city: any) => {
 	return validBannerInfoFromLocalStore || { isValid: false };
 };
 
-export const decodeBiLink = (biLink: any) =>
-	JSON.parse(decodeURIComponent(atob(biLink)));
-
-export const decodeUtf8BiLink = (location: any) => {
-	const bannerInfoRaw = location.query.bi;
-	if (bannerInfoRaw) {
-		let decodedBilink = atob(bannerInfoRaw);
-		try {
-			decodedBilink = escape(decodedBilink);
-		} catch (e) {
-			log(e);
-		}
-		const biLinkData = JSON.parse(decodeURIComponent(decodedBilink));
-		biLinkData.isValid = true;
-		biLinkData.openModal = true;
-		return biLinkData;
+const decodeWithLZString = (biLink: string): any | undefined => {
+	try {
+		return LZStringDecompressFromEncodedURIComponent(biLink);
+	} catch (error) {
+		return undefined;
 	}
-	return {};
 };
 
-export const encodeBiLink = (biLinkObj: any, isEditor: any) =>
-	isEditor
-		? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t')))
-		: btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
+const decodeWithAtob = (biLink: string): any | undefined => {
+	try {
+		return decodeURIComponent(atob(biLink));
+	} catch (error) {
+		return undefined;
+	}
+};
+
+export const decodeBiLink = (biLink: string) => {
+	const decompressedObject =
+		decodeWithLZString(biLink) || decodeWithAtob(biLink);
+	return JSON.parse(decompressedObject || '{}');
+};
+
+export const encodeBiLink = (biLinkObj: any, isEditor: boolean): string => {
+	const jsonString = JSON.stringify(
+		biLinkObj,
+		null,
+		isEditor ? '\t' : undefined,
+	);
+	return LZCompressToEncodedURIComponent(jsonString);
+};
 
 interface IBiLinkConfigDetail {
 	keyProp: string;

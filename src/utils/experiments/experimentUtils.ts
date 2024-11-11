@@ -1,16 +1,15 @@
+import { setTag as setSentryTag } from '@sentry/nextjs';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
 import Cookies from 'js-cookie';
-
-import { setTag as setSentryTag } from '@sentry/nextjs';
 
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
 import { error } from 'Utils/logUtils';
 import UniqueId from 'Utils/uniqueId';
+import { getQueryObject } from 'Utils/urlUtils';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENTS } from 'Constants/experiments';
-import { getQueryObject } from 'Utils/urlUtils';
 
 const tagExperimentForSentry = (experiment: any, variant: string) => {
 	const [experimentTreatment, experimentControl] = experiment.bucketWeight;

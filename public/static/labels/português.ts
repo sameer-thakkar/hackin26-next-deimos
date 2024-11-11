@@ -2440,7 +2440,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Descubra mais destinos saindo de {0}',
 	},
-	MANAGE_BOOKING_TITLE: 'Headout: Página de gerenciamento de reservas',
+	MANAGE_BOOKING_TITLE: 'Headout: minhas reservas',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: 'Você economizou {0}',
 		SUFFIX: 'com os {0}% de desconto!',

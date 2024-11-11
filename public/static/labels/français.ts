@@ -2463,8 +2463,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		NEAR_BY_DESTINATIONS_TITLE:
 			"Découvrir d'autres destinations depuis {0}",
 	},
-	MANAGE_BOOKING_TITLE: 'Headout: Page de gestion des réservations',
-
+	MANAGE_BOOKING_TITLE: 'Headout : mes réservations',
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} économisés',
 		SUFFIX: '{0} % de remise appliqués',

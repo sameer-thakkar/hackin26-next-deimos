@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,8 +8,6 @@ import { notify } from 'Components/common/notify';
 import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
 
 import {
-	// @ts-expect-error TS(2459): Module '"Utils/biLinkHelperUtils"' declares 'BiLin... Remove this comment to see the full error message
-	BiLinkPropMissingError,
 	decodeBiLink,
 	defaultBiLinkConfig,
 	encodeBiLink,
@@ -202,13 +200,13 @@ const UseEditorSection = styled.div`
 const getTitle = () => 'Headout BiLink Generator';
 
 const BiLinkGenerator = () => {
-	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] =
-		React.useState('');
-	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = React.useState('');
-	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfig);
-	const [showEditor, setShowEditor] = React.useState(false);
-	const [biLink, setBiLink] = React.useState('');
-	const [isCodeEditorLoaded, setIsCodeEditorLoaded] = React.useState(false);
+	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] = useState('');
+	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = useState('');
+	const [biLinkObj, setBiLinkObj] = useState(defaultBiLinkConfig);
+	const [showEditor, setShowEditor] = useState(false);
+	const [biLink, setBiLink] = useState('');
+	const [isCodeEditorLoaded, setIsCodeEditorLoaded] = useState(false);
+
 	const handleGenerateBiLink = () => {
 		const inValidObjectError = () =>
 			notify.show('This is not a valid object', 'error', 3000);
@@ -251,6 +249,7 @@ const BiLinkGenerator = () => {
 			emptyObjectError();
 		}
 	};
+
 	const handleDecodeBiLinkObj = () => {
 		const showSuccessfulGenerated = () =>
 			notify.show('BiLink Decoded Successfully', 'success', 3000);
@@ -266,15 +265,19 @@ const BiLinkGenerator = () => {
 			notify.show('Enter valid bi Link to decode', 'error', 3000);
 		}
 	};
+
 	const handleTextAreaChange = (e: any) => {
 		showEditor
 			? setBiLinkFromCodeEditor(e.target.value)
 			: setBiLink(e.target.value);
 	};
+	
 	const setBiLinkObject = (value: any) => setBiLinkObj(value);
+	
 	const handleShowEditor = (e: any) => {
 		setShowEditor(e.target.value !== 'true');
 	};
+
 	return (
 		<>
 			{/* @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is n... Remove this comment to see the full error message */}

@@ -15,13 +15,9 @@ import {
 	UrgencyBannerPopup,
 } from '@headout/aqua';
 
-import {
-	decodeUtf8BiLink,
-	getBannerInfo,
-	shouldShowBiLinkSuccessPopup,
-} from 'Utils/biLinkHelperUtils';
+import { shouldShowBiLinkSuccessPopup } from 'Utils/biLinkHelperUtils';
 import { getTgidBilink } from 'Utils/productUtils';
-import { getCurrentCity, getCurrentPage, getSandboxID } from 'Utils/stateUtils';
+import { getCurrentCity, getCurrentPage } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 import { fetchTgidBilinkConfig } from 'Thunks/bilink';
@@ -82,12 +78,6 @@ const BiLinkPopup = ({
 		dispatch(setUrgencyBannerCouponApplied(appliedState));
 	const onShouldRemoveUrgencyBanner = (removalState: boolean) =>
 		dispatch(setShouldRemoveUrgencyBanner(removalState));
-
-	let bannerInfoFromBiLink = getBannerInfo(router, city);
-	const { applyUtfDecoding } = bannerInfoFromBiLink;
-	if (applyUtfDecoding) {
-		bannerInfoFromBiLink = decodeUtf8BiLink(router);
-	}
 
 	const canCurrentPageShowPopup =
 		!(
