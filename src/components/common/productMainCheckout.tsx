@@ -61,6 +61,10 @@ import {
 	getTourCityCode,
 	getTourCountryCode,
 } from 'Utils/productUtils';
+import {
+	getRecaptchaToken,
+	isRecaptchaEnabledTGID,
+} from 'Utils/recaptchaUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import {
@@ -966,7 +970,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		};
 	};
 
-	initiateBooking = (applePaySession: any = null) => {
+	initiateBooking = async (applePaySession: any = null) => {
 		const { product, makeBooking, onStageChange, resetBookingStatus } =
 			this.props;
 		const { paymentMethod } = this.state;
@@ -979,7 +983,18 @@ export class ProductMainCheckout extends Component<Props, State> {
 			livePricingSupported,
 		);
 
-		const bookingRequest = this.getBookingRequest();
+		let securityParam = null;
+		if (
+			isRecaptchaEnabledTGID(product?.id) &&
+			paymentMethod !== PAYMENT_METHOD.APPLE_PAY
+		) {
+			const recaptchaToken = await getRecaptchaToken();
+			securityParam = {
+				recaptchaToken,
+			};
+		}
+
+		const bookingRequest = { ...this.getBookingRequest(), securityParam };
 
 		const makeCustomBooking = (
 			onSuccess: any,

@@ -68,6 +68,9 @@ export interface TBookingRequest {
 	externalPaymentSourceInfo: { bic: string } | null;
 	subscriptions: { whatsApp: boolean };
 	product: any;
+	securityParam: {
+		recaptchaToken: string;
+	} | null;
 }
 
 interface IPaymentToken {
@@ -242,6 +245,7 @@ const createBooking =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
+			securityParam,
 		} = bookingRequest;
 		const { cardHolderName, cardLast4, cardFirst6, encryptedCardDetails } =
 			paymentCard;
@@ -283,6 +287,7 @@ const createBooking =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
+			securityParam,
 		});
 
 		const reqHeaders = {

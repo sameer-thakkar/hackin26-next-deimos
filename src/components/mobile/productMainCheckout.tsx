@@ -53,10 +53,7 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
-import {
-	isRecaptchaEnabledTGID,
-	recaptchaValidateUser,
-} from 'Utils/recaptchaUtils';
+import { isRecaptchaEnabledTGID } from 'Utils/recaptchaUtils';
 import { getSelectPageURL, isReservationFlow } from 'Utils/reserveUtils';
 import {
 	scrollToFirstInputError,
@@ -526,27 +523,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		return bookingDataValidity;
 	};
 
-	performRecaptchaValidation = async () => {
-		try {
-			const recaptchaResponse = await recaptchaValidateUser();
-			if (recaptchaResponse.score < 0.6) {
-				// is a bot user
-				notify.show('Validation Failed', 'error', 3000);
-				return;
-			}
-		} catch (e) {
-			sendCoralogixLog({
-				title: `Error validating Captcha`,
-				severity: 'WARNING',
-				methodName: 'performRecaptchaValidation',
-				category: LOG_CATEGORIES.CLIENT_EXCEPTION,
-				metaData: e,
-			});
-		}
-
-		return this.initiateBooking();
-	};
-
 	onMakeBooking = (applePaySession: any = null) => {
 		const { livePricingSupported, id } = this.props.product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -560,13 +536,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (bookingDataValidity.isValid) {
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
-			}
-
-			if (
-				isRecaptchaEnabledTGID(id) &&
-				this.state.paymentMethod !== PAYMENT_METHOD.APPLE_PAY
-			) {
-				return this.performRecaptchaValidation();
 			}
 
 			return this.initiateBooking(applePaySession);

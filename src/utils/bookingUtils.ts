@@ -1288,6 +1288,7 @@ export const getBookingData = ({
 	externalPaymentSourceInfo,
 	subscriptions,
 	product,
+	securityParam,
 }: any) => {
 	const booking = bookings[product?.id];
 	const pricing = pricingMap[product?.id];
@@ -1349,6 +1350,7 @@ export const getBookingData = ({
 		clientLanguage: language,
 		subscriptions,
 		fingerPrintDetails,
+		securityParam,
 	};
 };
 
