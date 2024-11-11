@@ -89,6 +89,12 @@ const CollectionProductCard = dynamic(
 			/* webpackChunkName: 'CollectionProductCard' */ 'Containers/mobile/collectionProductCard'
 		),
 );
+const CollectionSwipeSheet = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CollectionSwipeSheet' */ 'Components/mobile/collectionSwipeSheet'
+		),
+);
 const SectionsTabCarousel = dynamic(
 	() => import('Components/mobile/sectionsTabCarousel'),
 );
@@ -517,6 +523,7 @@ const CollectionsPage = ({
 		ECollectionCardFilter.ALL,
 	);
 	const [isLoadingCards, setIsLoadingCards] = useState(false);
+	const [highlightTourId, setHighlightTourId] = useState(null);
 
 	const {
 		id,
@@ -787,6 +794,10 @@ const CollectionsPage = ({
 		}
 	}, [availableFilters]);
 
+	const handleProductCardInfoClick = (productId: number) => {
+		setHighlightTourId(productId);
+	};
+
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -893,6 +904,7 @@ const CollectionsPage = ({
 									productId === highlightTGID
 								}
 								productCardPosition={index + 1}
+								onInfoClick={handleProductCardInfoClick}
 							/>
 						))}
 					</Conditional>
@@ -938,6 +950,7 @@ const CollectionsPage = ({
 											productId === highlightTGID
 										}
 										productCardPosition={index + 1}
+										onInfoClick={handleProductCardInfoClick}
 									/>
 								))}
 							</>
@@ -1075,6 +1088,13 @@ const CollectionsPage = ({
 						/>
 					</ExploreSectionContainer>
 				</LazyComponent>
+			</Conditional>
+
+			<Conditional if={highlightTourId}>
+				<CollectionSwipeSheet
+					id={highlightTourId}
+					onCloseSwipeSheet={() => setHighlightTourId(null)}
+				/>
 			</Conditional>
 
 			<Conditional if={visitingTips?.length >= 1}>

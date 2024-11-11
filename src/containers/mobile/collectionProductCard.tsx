@@ -21,7 +21,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 	LAYOUT_STYLE,
-	PLATFORM_NAME,
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -47,6 +46,7 @@ interface Props {
 	showMetaLabel?: boolean;
 	overrideDescriptors?: boolean;
 	pageType?: typeof PAGE_TYPE;
+	onInfoClick?: (productId: number) => void;
 }
 
 const DATA_SECTION_MAP = {
@@ -72,6 +72,7 @@ const CollectionProductCardComponent = (props: Props) => {
 		userPickPinnedCard = false,
 		currenciesMap,
 		productCardPosition,
+		onInfoClick,
 		isDesktop = false,
 		showMetaLabel = true,
 		overrideDescriptors = false,
@@ -173,6 +174,19 @@ const CollectionProductCardComponent = (props: Props) => {
 		}
 	};
 
+	const handleMoreInfo: React.MouseEventHandler<
+		HTMLButtonElement
+	> = event => {
+		event.stopPropagation();
+		event.preventDefault();
+		trackEvent({
+			eventName: 'Product Card More Info Clicked',
+			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
+		});
+		onInfoClick?.(productId);
+	};
+
 	useEffect(() => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
@@ -228,6 +242,7 @@ const CollectionProductCardComponent = (props: Props) => {
 			onSwiperChange={trackMediaSwiper}
 			showMetaLabel={showMetaLabel}
 			overrideDescriptors={overrideDescriptors}
+			onMoreInfoClick={onInfoClick ? handleMoreInfo : undefined}
 		/>
 	);
 };
