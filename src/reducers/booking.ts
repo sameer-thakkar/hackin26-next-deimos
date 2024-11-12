@@ -282,14 +282,14 @@ export const bookings = (
 				[id]: booking,
 			};
 		}
-		case ActionTypes.SET_BOOKING_GUIDE_LANGUAGE: {
-			const { id, guideLanguage, defaultSelection } = action;
+		case ActionTypes.SET_BOOKING_FILTER_VALUE: {
+			const { id, filterValue, defaultSelection } = action;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
-					guideLanguage,
-					isDefaultGuideLanguage: defaultSelection,
+					filterValue,
+					isDefaultfilterValue: defaultSelection,
 				};
 			} else {
 				throw new Error('Booking object not set');

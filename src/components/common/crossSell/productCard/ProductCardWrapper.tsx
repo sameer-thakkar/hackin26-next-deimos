@@ -182,7 +182,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetViewed(
 				CROSS_SELL_SWIPESHEET_TYPES.DATE_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -190,7 +190,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetViewed(
 				CROSS_SELL_SWIPESHEET_TYPES.VARIANT_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -198,7 +198,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetViewed(
 				CROSS_SELL_SWIPESHEET_TYPES.TIME_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -206,7 +206,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetViewed(
 				CROSS_SELL_SWIPESHEET_TYPES.PAX_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -214,7 +214,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetClosed(
 				CROSS_SELL_SWIPESHEET_TYPES.DATE_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 			trackCalendarClosed(recommendationProductCommonAnalyticsProps);
 		};
@@ -223,7 +223,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetClosed(
 				CROSS_SELL_SWIPESHEET_TYPES.VARIANT_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -231,7 +231,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetClosed(
 				CROSS_SELL_SWIPESHEET_TYPES.TIME_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -239,7 +239,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			trackSwipeSheetClosed(
 				CROSS_SELL_SWIPESHEET_TYPES.PAX_SELECTION,
 				recommendationProductCommonAnalyticsProps,
-				sortedTours?.length,
+				sortedVariantList?.length,
 			);
 		};
 
@@ -308,7 +308,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 			onDateChange,
 			onTimeChange,
 			onVariantSelected,
-			sortedTours,
+			sortedVariantList,
 			sortedTimeSlots,
 		} = useProductSelectionManager({
 			analyticsProps: recommendationProductCommonAnalyticsProps,
@@ -473,7 +473,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 		);
 
 		const variantSelectionCards = useMemo(() => {
-			return sortedTours?.map((tour: any, index: number) => (
+			return sortedVariantList?.map((tour: any, index: number) => (
 				<ExperimentalVariantCard
 					key={`${tour.tourId}${tour.variantId}${index}`}
 					tour={tour}
@@ -484,7 +484,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 					disableAutoScroll
 				/>
 			));
-		}, [onVariantSelected, sortedTours]);
+		}, [onVariantSelected, sortedVariantList]);
 
 		const paxSelectionInfo = checkoutMetadata?.paxSelectionInstructions;
 		const isPerPersonPriceProfile =
@@ -683,7 +683,7 @@ const ProductCardWrapper: React.FC<IProductCardWrapper> = memo(
 					selectedInventoryType={selectedInventoryType}
 					selectedVariantId={selectedVariantId}
 					showGreenStrip={showGreenStrip}
-					sortedTours={sortedTours}
+					sortedVariantList={sortedVariantList}
 					timeSlots={sortedTimeSlots}
 					variants={productDetails?.variants}
 					{...commonProductCardProps}

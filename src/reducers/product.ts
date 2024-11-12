@@ -89,6 +89,22 @@ const addProductCardsToStateV2 = (
 	};
 };
 
+export const modifyProductJson = (productJson: any) => {
+	const propertyTypes: Record<string, any> = {};
+	const propertyValues: Record<string, any> = {};
+	const { variants } = productJson;
+	const additionalProperties = variants
+		.flatMap((variant: any) => variant.tours)
+		.flatMap((tour: any) => tour.additionalPropertiesV2);
+
+	additionalProperties.forEach((prop: any) => {
+		if (!prop) return;
+		propertyTypes[prop.type] = prop?.localisedContent?.type;
+		propertyValues[prop.value] = prop?.localisedContent?.value;
+	});
+	return { ...productJson, propertyTypes, propertyValues };
+};
+
 export const productStore = (state = initialState, action: any) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCTS:
@@ -141,7 +157,7 @@ export const productStore = (state = initialState, action: any) => {
 				byId: {
 					...productMap,
 					[String(id)]: {
-						...productJson,
+						...modifyProductJson(productJson),
 					},
 				},
 				status: {
@@ -159,9 +175,18 @@ export const productStore = (state = initialState, action: any) => {
 		case ActionTypes.RECEIVE_BULK_PRODUCTS: {
 			const { productsJson } = action;
 			if (!productsJson) return;
+			const modifiedProductJson = Object.values(productsJson)
+				.map((product: any) => modifyProductJson(product))
+				.reduce(
+					(acc: any, product: any) => ({
+						...(acc ?? {}),
+						[product.id]: product,
+					}),
+					{},
+				);
 			return {
 				...state,
-				byId: { ...(state?.byId ?? {}), ...productsJson },
+				byId: { ...(state?.byId ?? {}), ...modifiedProductJson },
 			};
 		}
 		case ActionTypes.SET_PRODUCT_FEATURE_FLAGS: {

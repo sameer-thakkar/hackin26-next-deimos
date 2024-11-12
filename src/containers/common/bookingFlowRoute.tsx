@@ -253,7 +253,8 @@ type BookingFlowRouteScreenProps = {
 	booking?: any;
 	pricing?: any;
 	showRevampExperiment?: boolean;
-	showLangFiltersExperiment?: boolean | null;
+	showFilters?: boolean | null;
+	priorityFilterType?: string;
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
 	showHoHoExperimentV2: boolean;
@@ -269,7 +270,8 @@ const BookingFlowRouteScreen = ({
 	booking,
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
-	showLangFiltersExperiment,
+	showFilters,
+	priorityFilterType,
 	showCartPage,
 	showHopOnHopOffRevampExperiment,
 	showHoHoExperimentV2,
@@ -369,7 +371,7 @@ const BookingFlowRouteScreen = ({
 	// 		hasMultipleAvailableVariants(product) &&
 	// 		!isDesktop &&
 	// 		hsid !== HSID_DEFAULT_VALUE &&
-	// 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+	// 		isDVTBookingFlow(product) &&
 	// 		stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
 	// 	)
 	// 		trackEvent({
@@ -426,7 +428,8 @@ const BookingFlowRouteScreen = ({
 				return (
 					<SelectScreenDesktop
 						isOpenDated={isOpenDated}
-						showLangFiltersExperiment={showLangFiltersExperiment}
+						showFilters={showFilters}
+						priorityFilterType={priorityFilterType}
 					/>
 				);
 		}
@@ -469,7 +472,8 @@ const BookingFlowRouteScreen = ({
 						isOpenDated={isOpenDated}
 						subStage={subStageAsPerUrl}
 						showRevampExperiment={showRevampExperiment}
-						showLangFiltersExperiment={showLangFiltersExperiment}
+						showFilters={showFilters}
+						priorityFilterType={priorityFilterType}
 					/>
 				);
 		}
@@ -512,7 +516,8 @@ const BookingFlowRouteScreen = ({
 				isOpenDated={isOpenDated}
 				subStage={subStageAsPerUrl}
 				showRevampExperiment={showRevampExperiment}
-				showLangFiltersExperiment={showLangFiltersExperiment}
+				showFilters={showFilters}
+				priorityFilterType={priorityFilterType}
 			>
 				<SelectPaxScreenMobile
 					// @ts-expect-error
@@ -565,7 +570,8 @@ const BookingFlowRouteScreen = ({
 				<SelectScreenMobile
 					showRevampExperiment={showRevampExperiment}
 					subStage={subStageAsPerUrl}
-					showLangFiltersExperiment={showLangFiltersExperiment}
+					showFilters={showFilters}
+					priorityFilterType={priorityFilterType}
 				>
 					<SelectTimeScreenMobile />
 				</SelectScreenMobile>

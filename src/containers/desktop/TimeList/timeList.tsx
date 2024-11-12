@@ -29,6 +29,7 @@ import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
@@ -126,16 +127,16 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const {
 			booking: { selectedDate, selectedTourId },
 			pricing,
-			disableScroll,
 			product,
 		} = this.props;
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
-		if (!hasSingleVariant && !selectedTourId) {
+		if (
+			(!hasSingleVariant || isFilterPropertiesFlow(product)) &&
+			!selectedTourId
+		) {
 			return;
 		}
-
-		if (!disableScroll) this.scrollToCenter();
 
 		const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 		this.scrollToCenter();
@@ -196,7 +197,9 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const {
 			// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
 			isTimeDropdownOpen,
+			product,
 		} = this.props;
+		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
 		// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
 		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
 		if (isTimeDropdownOpen && !isDropdownOpen) {
@@ -233,6 +236,8 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				//
 			}
 		}
+		if (isSingleTime && isFilterPropertiesFlow(product))
+			this.scrollToCenter();
 
 		this.selectFirstAvailableTimeSlot(prevProps);
 	}

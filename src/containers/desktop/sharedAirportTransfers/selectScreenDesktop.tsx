@@ -256,7 +256,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 					id: productId,
 					time: selectedTime,
 					pricing,
-					tourId: parseInt(tourId),
+					tourId: tourId ? parseInt(tourId) : null,
 				}),
 			);
 		}
@@ -274,7 +274,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		dispatch(
 			setBookingVariantId({
 				id: productId,
-				variantId: parseInt(variantId),
+				variantId: variantId ? parseInt(variantId) : null,
 				defaultSelection: true,
 			}),
 		);

@@ -1576,7 +1576,9 @@ export const IT = {
 	SELECT_PREFERRED_DATE: 'Seleziona la data preferita',
 	SELECT_PREFERRED_TIME: "Seleziona l'orario preferito",
 	SELECT_PREFERRED_LANGUAGE: 'Seleziona la tua lingua',
+
 	CHOOSE_LANGUAGE: 'Seleziona la lingua',
+	CHOOSE_OPTION: 'Choose option',
 	SINGLE_TIME: 'Orario',
 	SELECT_TIME: "Seleziona l'orario desiderato",
 	GROUP_PRICE_DISPLAYED: 'Il prezzo visualizzato è il totale per il gruppo',

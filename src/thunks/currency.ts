@@ -49,7 +49,6 @@ export const fetchCurrencies =
 			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
 			})}/api/v1/currency?country=${countryCode}`;
-
 			return fetch(url)
 				.then(response => response.json())
 				.then(json => {
@@ -68,7 +67,6 @@ export const fetchCurrencies =
 		};
 
 		const fetchPromisesArr = [fetchCurrencyMap];
-
 		if (
 			!skipLocationBased &&
 			!currencyFromUrl &&

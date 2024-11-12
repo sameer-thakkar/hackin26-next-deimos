@@ -139,14 +139,18 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	onTourChange({ id, tourId, defaultSelection }: any) {
 		dispatch(
-			setBookingTourId({ id, tourId: Number(tourId), defaultSelection }),
+			setBookingTourId({
+				id,
+				tourId: tourId ? Number(tourId) : null,
+				defaultSelection,
+			}),
 		);
 	},
 	onVariantChange({ id, variantId, defaultSelection }: any) {
 		dispatch(
 			setBookingVariantId({
 				id,
-				variantId: Number(variantId),
+				variantId: variantId ? Number(variantId) : null,
 				defaultSelection,
 			}),
 		);

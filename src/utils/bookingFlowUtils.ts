@@ -16,6 +16,7 @@ import {
 	getTimeSlot,
 	getTourSelectionState,
 	getUserFieldsArray,
+	isDVTBookingFlow,
 } from 'Utils/bookingUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
@@ -743,6 +744,10 @@ export const getAnalyticsFlowType = (product?: any) => {
 			return ANALYTICS_FLOW_TYPE.SHARED_AIRPORT_TRANSFERS;
 		case BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF:
 			return ANALYTICS_FLOW_TYPE.HOP_ON_HOP_OFF;
+		case BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION:
+			return BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION;
+		case BOOKING_FLOW_TYPE.PROPERTY_SELECTION:
+			return BOOKING_FLOW_TYPE.PROPERTY_SELECTION;
 		default:
 			return isMultiVariant
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
@@ -814,7 +819,7 @@ export const getDesktopFlowStage = (
 			!isOpenDatedProduct &&
 			!isPrivateAirportTransfer &&
 			!isSharedAirportTransfer &&
-			flowType !== BOOKING_FLOW_TYPE.NORMAL &&
+			!isDVTBookingFlow(product) &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 			flowType !== BOOKING_FLOW_TYPE.COMBO &&
 			!isHopOnHopOff
@@ -866,7 +871,7 @@ export const getMobileFlowStage = (
 			flowType === BOOKING_FLOW_TYPE.SVG &&
 			flowStage === BOOKING_FLOW_STAGE.CHECKOUT
 		) &&
-		flowType !== BOOKING_FLOW_TYPE.NORMAL &&
+		!isDVTBookingFlow(product) &&
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 		flowType !== BOOKING_FLOW_TYPE.COMBO &&
 		!isOpenDatedProduct &&
@@ -2295,10 +2300,20 @@ const getClosestAvailableInfo = ({
 	return null;
 };
 
-const getAdditionalProperty = (tour: any, type: string) => {
+export const getAdditionalProperty = (tour: any, type: string) => {
 	switch (type) {
 		case TOUR_PROPERTIES.LANG:
 			return getGuidedTourLanguageCodes(tour);
+		default:
+			const properties = tour?.additionalPropertiesV2
+				?.map((item: any) => {
+					if (item.type === type) {
+						return item.value;
+					}
+					return null;
+				})
+				.filter((code: string | null) => code !== null);
+			if (properties?.length) return properties;
 	}
 	return null;
 };
@@ -2314,39 +2329,32 @@ export const getGuidedTourLanguageCodes = (tour: any) => {
 		.filter((code: string | null) => code !== null);
 };
 
-export const getLanguageVsTourIdMapping = (pricing: any) => {
-	const langVsTourIdMapping: Record<string, number[]> = {};
+export const getFilterVsTourIdMapping = ({
+	pricing,
+	filterType,
+}: {
+	pricing: any;
+	filterType: string;
+}) => {
+	const filterListVsTourIdMapping: Record<string, number[]> = {};
 	Object.entries(generateTourIdPropertiesMap(pricing?.tours)).forEach(
 		([tourId, obj]: any) => {
-			const languageList = obj.map((item: any) => {
-				if (item.type === TOUR_PROPERTIES.LANG) {
+			const filterList = obj.map((item: any) => {
+				if (item.type === filterType) {
 					return item.value;
 				}
 			});
 
-			languageList.forEach((item: any) => {
-				if (langVsTourIdMapping[item])
-					langVsTourIdMapping[item].push(tourId);
-				else langVsTourIdMapping[item] = [tourId];
+			filterList.forEach((item: any) => {
+				if (!item) return;
+				if (filterListVsTourIdMapping[item])
+					filterListVsTourIdMapping[item].push(tourId);
+				else filterListVsTourIdMapping[item] = [tourId];
 			});
 		},
 	);
 
-	return langVsTourIdMapping;
-};
-
-export const getPropertyVsTourIdMapping = ({
-	pricing,
-	type,
-}: {
-	pricing: any;
-	type: string;
-}): Record<string, number[]> => {
-	switch (type) {
-		case TOUR_PROPERTIES.LANG:
-			return getLanguageVsTourIdMapping(pricing);
-	}
-	return {};
+	return filterListVsTourIdMapping;
 };
 
 export const getFilteredVariantList = ({
@@ -2365,9 +2373,9 @@ export const getFilteredVariantList = ({
 	const availableVariants: any[] = [];
 	let unavailableVariants: any[] = [];
 	const additionalProperties: string[] = [];
-	const propertyVsTourIdMapping = getPropertyVsTourIdMapping({
+	const propertyVsTourIdMapping = getFilterVsTourIdMapping({
 		pricing,
-		type: TOUR_PROPERTIES.LANG,
+		filterType: filterAdditionalProperty ?? '',
 	});
 	if (selectedDate) {
 		const inventoryByDate = inventoryMap?.[selectedDate];
@@ -2375,13 +2383,14 @@ export const getFilteredVariantList = ({
 			const tourId = String(tourIdStr);
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
-			const additionalProperty: string = getAdditionalProperty(
+			const tourAdditionalProperties: string[] = getAdditionalProperty(
 				tour,
-				TOUR_PROPERTIES.LANG,
+				filterAdditionalProperty ?? '',
 			);
-			if (filterAdditionalProperty && !additionalProperty?.length) return;
+			if (filterAdditionalProperty && !tourAdditionalProperties?.length)
+				return;
 			const inv = filterAdditionalProperty
-				? propertyVsTourIdMapping[additionalProperty[0]].flatMap(
+				? propertyVsTourIdMapping[tourAdditionalProperties[0]].flatMap(
 						(tourId: number) => inventoryByDate[tourId],
 				  )
 				: inventoryByDate[tourId];
@@ -2407,21 +2416,21 @@ export const getFilteredVariantList = ({
 				inventory: minPriceInv,
 				scheduleInventory: firstSlot,
 				hasOtherPrices,
-				hasDuplicateProperty: additionalProperties
-					.map(langProperty => {
-						return additionalProperties.includes(langProperty);
-					})
-					.includes(true),
+				hasDuplicateProperty: tourAdditionalProperties
+					?.map(langProperty =>
+						additionalProperties.includes(langProperty),
+					)
+					?.includes(false),
 			});
 			if (
 				filterAdditionalProperty &&
-				!additionalProperties
-					.map(langProperty => {
+				!tourAdditionalProperties
+					?.map(langProperty => {
 						return additionalProperties.includes(langProperty);
 					})
-					.includes(true)
+					.includes(false)
 			) {
-				additionalProperties.forEach(langProperty => {
+				tourAdditionalProperties?.forEach(langProperty => {
 					!additionalProperties.includes(langProperty) &&
 						additionalProperties.push(langProperty);
 				});
@@ -2435,21 +2444,20 @@ export const getFilteredVariantList = ({
 			.filter(x => {
 				let isTourValid = !availableTourKeys.includes(x);
 				if (isTourValid && filterAdditionalProperty) {
-					const tourLangList = getAdditionalProperty(
+					const tourFilterList = getAdditionalProperty(
 						tourMap[x][0],
-						TOUR_PROPERTIES.LANG,
+						filterAdditionalProperty ?? '',
 					);
 					isTourValid =
 						isTourValid &&
-						tourLangList &&
-						!tourLangList.some((lang: string) =>
+						tourFilterList &&
+						!tourFilterList.some((lang: string) =>
 							additionalProperties.includes(lang),
 						);
 
-					tourLangList?.forEach((lang: string) => {
-						if (!additionalProperties.includes(lang)) {
-							additionalProperties.push(lang);
-						}
+					tourFilterList?.forEach((lang: string) => {
+						if (additionalProperties.includes(lang)) return;
+						additionalProperties.push(lang);
 					});
 				}
 				return isTourValid;
@@ -2542,17 +2550,15 @@ export const getVariantOrdering = ({
 				TOUR_PROPERTIES.LANG,
 			);
 
-			const currLang = lang?.toLowerCase();
-
 			if (lang && tourALangList && tourBLangList) {
 				if (
-					tourALangList.includes(currLang) &&
-					!tourBLangList.includes(currLang)
+					tourALangList.includes(lang.toUpperCase()) &&
+					!tourBLangList.includes(lang.toUpperCase())
 				) {
 					return -1;
 				} else if (
-					tourBLangList.includes(currLang) &&
-					!tourALangList.includes(currLang)
+					tourBLangList.includes(lang.toUpperCase()) &&
+					!tourALangList.includes(lang.toUpperCase())
 				) {
 					return 1;
 				}
@@ -2619,33 +2625,39 @@ export const getVariantOrdering = ({
 	return variantList.sort(variantSortingLogic);
 };
 
-export const getLanguageToursFiltered = ({
-	tourList,
-	languageSelected,
+export const getPropertyToursFiltered = ({
+	variantsList,
+	filterSelected,
+	filterType,
 }: {
-	tourList: any;
-	languageSelected?: string;
+	variantsList: any;
+	filterSelected?: string;
+	filterType: string;
 }) => {
-	return tourList.filter((tour: any) => {
-		const languageList = tour?.tour?.additionalPropertiesV2?.map(
-			(item: any) => {
-				if (item.type === TOUR_PROPERTIES.LANG) {
-					return item.value;
-				}
-			},
-		);
+	return variantsList.filter((variant: any) => {
+		const languageList = variant?.tour?.additionalPropertiesV2
+			?.filter((item: any) => item.type === filterType)
+			.map((item: any) => item.value);
 
-		if (!languageList?.length) return true;
-		if (languageSelected === undefined) return true;
+		if (!languageList?.length || filterSelected === undefined) return true;
 
-		return languageList.includes(languageSelected);
+		return languageList.includes(filterSelected);
 	});
 };
 
-export const checkNonLanguageToursExist = (pricing: any) => {
+export const checkNonFilterToursExist = ({
+	pricing,
+	filterType,
+}: {
+	pricing: any;
+	filterType: string;
+}) => {
 	const { tourIds } = pricing;
-	const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
-	const tourIdsWithLanguage = Object.values(languageVsTourIdMapping).flatMap(
+	const filterVsTourIdMapping = getFilterVsTourIdMapping({
+		pricing,
+		filterType,
+	});
+	const tourIdsWithLanguage = Object.values(filterVsTourIdMapping).flatMap(
 		(tourIds: number[]) => tourIds,
 	);
 

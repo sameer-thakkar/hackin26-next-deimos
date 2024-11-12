@@ -1,23 +1,14 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
 import { LanguageVariantSwipeSheetProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
 import { VariantListWrapper } from 'Components/mobile/languageVariantCardsSwipesheet/styles';
 import { VariantCard } from 'Components/mobile/languageVariantCardsSwipesheet/variantCards';
 
+import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
-import {
-	getFilteredVariantList,
-	getLanguageToursFiltered,
-	getVariantOrdering,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
-import {
-	getBooking,
-	getCalendarInventories,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MWEB_DRAWER_TYPES } from 'Constants/constants';
@@ -28,37 +19,17 @@ export const LanguageVariantSwipeSheet = ({
 	onClosestAvailableClick,
 	dateChangeBanner,
 }: LanguageVariantSwipeSheetProps) => {
-	const {
-		pricing,
-		booking: { selectedDate },
-		product,
-		inventoryData,
-	} = useSelector(state => ({
+	const { pricing, product } = useSelector(state => ({
 		pricing: getPricing(state, id),
-		booking: getBooking(state, id),
-		inventoryData: getCalendarInventories(state, id),
 		product: getProduct(state, id),
 	}));
 	const { currency } = pricing;
 	const isOpenDated = isTourGroupOpenDated(product);
-	const { sortedVariantList } = useMemo(() => {
-		if (!pricing) return { sortedVariantList: [] };
-		const variantList = getLanguageToursFiltered({
-			tourList: getFilteredVariantList({
-				pricing,
-				selectedDate,
-				inventoryData,
-			}),
-			languageSelected: langSelected,
-		});
-
-		const sortedVariantList = getVariantOrdering({
-			pricing,
-			variantList,
-			selectedDate,
-		});
-		return { sortedVariantList };
-	}, [pricing, selectedDate]);
+	const { sortedVariantList } = useVariantOrdering({
+		tgid: id,
+		filterSelectedAdditionalProperty: true,
+		selectedFilter: langSelected,
+	});
 
 	useEffect(() => {
 		trackEvent({
@@ -79,6 +50,7 @@ export const LanguageVariantSwipeSheet = ({
 						tgid={Number(id)}
 						isOpenDated={isOpenDated}
 						onClosestAvailableClick={onClosestAvailableClick}
+						langSelected={langSelected}
 						{...tour}
 					/>
 				);
