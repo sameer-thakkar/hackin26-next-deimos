@@ -23,6 +23,7 @@ export const EmailField = ({
 	validateFunction,
 	blurHandler,
 	primaryGuestField,
+	hasAutofilled,
 }: {
 	index: number;
 	displayNameLabel: string;
@@ -33,6 +34,7 @@ export const EmailField = ({
 	validateFunction: any;
 	blurHandler: any;
 	primaryGuestField: boolean;
+	hasAutofilled: boolean;
 }) => {
 	const [emailState, setEmailState] = useState<string | null>(value);
 	const [verifyEmailState, setVerifyEmailState] = useState<string | null>(
@@ -138,6 +140,13 @@ export const EmailField = ({
 			}
 		}
 	}, [forceValidate]);
+
+	useEffect(() => {
+		if (hasAutofilled) {
+			setEmailState(value);
+			setVerifyEmailState(value);
+		}
+	}, [hasAutofilled]);
 
 	return (
 		<React.Fragment key='email'>

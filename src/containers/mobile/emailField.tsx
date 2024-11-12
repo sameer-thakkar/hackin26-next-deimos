@@ -27,6 +27,7 @@ export const EmailField = ({
 	forceValidate,
 	validateFunction,
 	blurHandler,
+	hasAutofilled,
 }: {
 	displayNameLabel: string;
 	index: number;
@@ -34,6 +35,7 @@ export const EmailField = ({
 	forceValidate: boolean;
 	validateFunction: any;
 	blurHandler: any;
+	hasAutofilled: boolean;
 }) => {
 	const [emailState, setEmailState] = useState<string | null>(value);
 	const [emailError, setEmailError] = useState<string | null>(null);
@@ -75,6 +77,12 @@ export const EmailField = ({
 			}
 		}
 	}, [forceValidate]);
+
+	useEffect(() => {
+		if (hasAutofilled) {
+			setEmailState(value);
+		}
+	}, [hasAutofilled]);
 
 	return (
 		<EmailContainer>

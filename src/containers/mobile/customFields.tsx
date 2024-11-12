@@ -94,6 +94,10 @@ const Form = styled.form`
 `;
 
 class CustomFields extends React.Component<any, any> {
+	state = {
+		hasAutofilledEmail: false,
+	};
+
 	componentDidMount() {
 		const { user, bookings } = this.props;
 		const userFields = mergeUserFields(bookings);
@@ -206,13 +210,13 @@ class CustomFields extends React.Component<any, any> {
 				});
 			}
 
-			// Check email field
-			if (
+			const shouldAutofillEmail =
 				emailField &&
 				email &&
 				(emailField.value === '' || emailField.value === undefined) &&
-				!emailField.edited
-			) {
+				!emailField.edited;
+
+			if (shouldAutofillEmail) {
 				const emailFieldIndex = mergedFields[0].findIndex(
 					(field: any) => field.name === FIELD_NAME.EMAIL,
 				);
@@ -238,6 +242,10 @@ class CustomFields extends React.Component<any, any> {
 						triggeredBy: TRIGGERED_BY.AUTOMATIC,
 					});
 				});
+
+				if (shouldAutofillEmail) {
+					this.setState({ hasAutofilledEmail: true });
+				}
 			}
 		}
 	};
@@ -278,7 +286,10 @@ class CustomFields extends React.Component<any, any> {
 					});
 				}
 
-				if (emailInStore === '' || emailInStore === undefined) {
+				const shouldAutofillEmail =
+					emailInStore === '' || emailInStore === undefined;
+
+				if (shouldAutofillEmail) {
 					shouldCommitToState = true;
 					clonedUserFields[0][emailIndex].value = email;
 					trackCheckoutFieldAdded({
@@ -290,6 +301,10 @@ class CustomFields extends React.Component<any, any> {
 
 				if (shouldCommitToState) {
 					onSetTourUserDetails(id, tourId, clonedUserFields);
+
+					if (shouldAutofillEmail) {
+						this.setState({ hasAutofilledEmail: true });
+					}
 				}
 			}
 		});
@@ -820,6 +835,7 @@ class CustomFields extends React.Component<any, any> {
 				forceValidate={this.props.forceValidate}
 				validateFunction={validateFunction}
 				blurHandler={blurHandler}
+				hasAutofilled={this.state.hasAutofilledEmail}
 			/>
 		);
 	};

@@ -65,6 +65,14 @@ const Container = styled.div`
 	flex-direction: column;
 `;
 
+const StickyContainer = styled.div`
+	position: sticky;
+	top: 6.125rem;
+	width: 100%;
+	flex: none;
+	z-index: 5;
+`;
+
 export const BookingItineraryCard = ({
 	id,
 	seatNumbers,
@@ -101,7 +109,7 @@ export const BookingItineraryCard = ({
 		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 	return (
-		<Sticky buffer={isOnSelectPage ? -24 : -32}>
+		<StickyContainer>
 			<Container ref={iternaryCardContainerRef}>
 				<Banner
 					id={id}
@@ -164,6 +172,6 @@ export const BookingItineraryCard = ({
 			<Conditional if={!isOnSelectPage}>
 				<Cashback seatNumbers={seatNumbers} id={id} />
 			</Conditional>
-		</Sticky>
+		</StickyContainer>
 	);
 };

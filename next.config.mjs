@@ -126,9 +126,8 @@ const moduleExports = withTM(
 				},
 				optimizeFonts: false,
 				trailingSlash: true,
-				productionBrowserSourceMaps: true,
-				// productionBrowserSourceMaps:
-				// 	process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
+				productionBrowserSourceMaps:
+					process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
 				generateInDevMode: false, // Generate service worker in dev mode
 				workboxOpts: workboxOpts,
 				dontAutoRegisterSw: true,

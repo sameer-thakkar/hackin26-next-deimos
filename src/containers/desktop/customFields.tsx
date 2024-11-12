@@ -120,7 +120,7 @@ const SubHeading = styled.div`
 
 class CustomFields extends React.Component<any, any> {
 	state = {
-		showSameEmailValueError: false,
+		hasAutofilledEmail: false,
 	};
 
 	componentDidMount() {
@@ -265,6 +265,8 @@ class CustomFields extends React.Component<any, any> {
 					fieldValue: email,
 					triggeredBy: TRIGGERED_BY.AUTOMATIC,
 				});
+
+				this.setState({ hasAutofilledEmail: true });
 			}
 		}
 	};
@@ -305,7 +307,10 @@ class CustomFields extends React.Component<any, any> {
 					});
 				}
 
-				if (emailInStore === '' || emailInStore === undefined) {
+				const shouldAutofillEmail =
+					emailInStore === '' || emailInStore === undefined;
+
+				if (shouldAutofillEmail) {
 					shouldCommitToState = true;
 					clonedUserFields[0][emailIndex].value = email;
 					trackCheckoutFieldAdded({
@@ -323,6 +328,10 @@ class CustomFields extends React.Component<any, any> {
 
 				if (shouldCommitToState) {
 					onSetTourUserDetails(id, tourId, clonedUserFields);
+
+					if (shouldAutofillEmail) {
+						this.setState({ hasAutofilledEmail: true });
+					}
 				}
 			}
 		});
@@ -880,6 +889,7 @@ class CustomFields extends React.Component<any, any> {
 				validateFunction={validateFunction}
 				blurHandler={blurHandler}
 				primaryGuestField={primaryGuestField}
+				hasAutofilled={this.state.hasAutofilledEmail}
 			/>
 		);
 	};
