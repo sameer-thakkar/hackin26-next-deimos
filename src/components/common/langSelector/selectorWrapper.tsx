@@ -1,44 +1,30 @@
-import {
-	MouseEventHandler,
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useState,
-} from 'react';
+import { MouseEventHandler, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { FilterList } from 'Components/common/filterSelector/filterList';
-import { commonProps } from 'Components/common/filterSelector/inteface';
+import { commonProps } from 'Components/common/langSelector/inteface';
+import { LanguageList } from 'Components/common/langSelector/languageList';
 import {
 	DropDown,
 	DropDownMenu,
 	SelectorWrapper,
-} from 'Components/common/filterSelector/styles';
+} from 'Components/common/langSelector/styles';
 
 import { Chevron } from 'Assets/commonSvgs';
 
-import usePriorityFilter from 'Hooks/usePriorityFilter';
-import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
-import {
-	getPropertyValueLocalisation,
-	isFilterPropertiesFlow,
-	isGuidedTourFlow,
-} from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { getGuidedTourLanguageCodes } from 'Utils/bookingFlowUtils';
+import { getPricing } from 'Utils/stateUtils';
 
-import { setBookingFilterValue } from 'Actions/booking';
+import { setBookingGuideLanguage } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
-export const FilterSelectorWrapper = ({
+export const LanguageSelectorWrapper = ({
 	id,
 	onClosestAvailableClick,
-	filterSelected,
+	languageSelected,
 	showLoading,
 	toggleAutoScrollTimeEl,
-	datePickerRef,
 }: commonProps) => {
 	const dialogRef = useRef<HTMLDialogElement | null>(null);
 	const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -46,30 +32,28 @@ export const FilterSelectorWrapper = ({
 
 	const {
 		pricing: { tours },
-		product,
-		booking: { selectedDate },
 	} = useSelector(state => ({
 		pricing: getPricing(state, id),
-		booking: getBooking(state, id),
-		product: getProduct(state, id),
 	}));
 
 	const dispatch = useDispatch();
 
-	const { priorityFilterType = '' } = usePriorityFilter({ id });
-
 	const isSingleLanguage = useMemo(() => {
-		const filterTypeVsFilterValueMap =
-			getPropertyTypeToPropertyValueMap(product);
-		return filterTypeVsFilterValueMap[priorityFilterType].length === 1;
+		let langSet = new Set();
+
+		tours.forEach((tour: any) => {
+			const languageList = getGuidedTourLanguageCodes(tour);
+			languageList.forEach((lang: string) => {
+				langSet.add(lang);
+			});
+		});
+
+		return langSet.size === 1;
 	}, [tours]);
 
 	const handleOutsideClick = (e: MouseEvent) => {
-		if (
-			dropdownRef.current?.contains(e.target as Node) ||
-			datePickerRef?.current?.contains(e.target as Node)
-		)
-			return;
+		if (dropdownRef.current?.contains(e.target as Node)) return;
+
 		if (!dialogRef.current?.contains(e.target as Node))
 			toggleDropdown(false);
 	};
@@ -81,9 +65,6 @@ export const FilterSelectorWrapper = ({
 		if (!dialogRef.current?.contains(e.target as Node))
 			toggleDropdown(state => !state);
 	};
-	const defaultFallbackString = isGuidedTourFlow(product)
-		? strings.CHOOSE_LANGUAGE
-		: strings.CHOOSE_OPTION;
 
 	useEffect(() => {
 		if (isOpen) {
@@ -100,49 +81,24 @@ export const FilterSelectorWrapper = ({
 		};
 	}, [isOpen]);
 
-	useLayoutEffect(() => {
-		if (filterSelected && isFilterPropertiesFlow(product)) return;
-		if (filterSelected && isGuidedTourFlow(product)) {
-			toggleDropdown(false);
-			return;
-		}
-		toggleDropdown(true);
-	}, [filterSelected]);
-
-	useEffect(() => {
-		if (!isFilterPropertiesFlow(product)) return;
-		toggleDropdown(true);
-	}, [selectedDate]);
-
 	const langList = (
-		<FilterList
+		<LanguageList
 			selectByDefault
 			id={id}
-			onClosestAvailableClick={() => {
-				onClosestAvailableClick();
-				// note: This is done to remove the state update from the immediate call stack and delay its execution until all other state updates happen
-				setTimeout(() => {
-					toggleDropdown(false);
-				}, 0);
-			}}
-			filterSelected={filterSelected}
-			isDesktop
+			onClosestAvailableClick={onClosestAvailableClick}
+			languageSelected={languageSelected}
 			clearBookingObjectOnLangChange
 			showLoading={showLoading}
 			isDropdownOpen={isOpen}
-			onTourClick={filter => {
+			onTourClick={lang => {
 				dispatch(
-					setBookingFilterValue({
+					setBookingGuideLanguage({
 						id,
-						filterValue: filter as string,
+						guideLanguage: lang as string,
 					}),
 				);
-				if (!filter) {
-					toggleDropdown(true);
-					return;
-				}
 				toggleDropdown(false);
-				if (isGuidedTourFlow(product)) toggleAutoScrollTimeEl?.(true);
+				toggleAutoScrollTimeEl?.(true);
 			}}
 			onDefaultTourNotAvailable={() => {
 				// note: This is done to remove the state update from the immediate call stack and delay its execution until all other state updates happen
@@ -161,9 +117,7 @@ export const FilterSelectorWrapper = ({
 				className='lang-filter-label'
 				data-qa-markers='select-page-language-selection-label'
 			>
-				{isGuidedTourFlow(product)
-					? strings.SELECT_PREFERRED_LANGUAGE
-					: strings.VP_TITLE_SELECT_PREFERENCE}
+				{strings.SELECT_PREFERRED_LANGUAGE}
 			</div>
 			<DropDown
 				ref={dropdownRef}
@@ -171,12 +125,9 @@ export const FilterSelectorWrapper = ({
 				onClick={handleDropDownToggle}
 			>
 				<div className='selected-item'>
-					{filterSelected
-						? getPropertyValueLocalisation({
-								product,
-								propertyValueLabel: filterSelected,
-						  })
-						: defaultFallbackString}
+					{languageSelected
+						? strings.GUIDED_TOUR_LANGUAGES[languageSelected]
+						: strings.CHOOSE_LANGUAGE}
 				</div>
 				<Chevron orientation={isOpen ? 'up' : 'down'} />
 				<DropDownMenu

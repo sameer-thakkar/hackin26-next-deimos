@@ -309,7 +309,7 @@ const hydrateComboApplicationState =
 				dispatch(
 					setBookingVariantId({
 						id,
-						variantId: variantId ? Number(variantId) : null,
+						variantId: Number(variantId),
 					}),
 				);
 				bookings.forEach((booking: any) => {

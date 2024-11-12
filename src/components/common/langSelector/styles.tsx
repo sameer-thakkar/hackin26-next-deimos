@@ -68,7 +68,7 @@ export const DropDownMenu = styled.dialog`
 	}
 `;
 
-export const FilterSelectorList = styled.div`
+export const LanguageSelectorList = styled.div`
 	width: 100%;
 	display: flex;
 	flex-direction: column;
@@ -85,7 +85,7 @@ export const FilterSelectorList = styled.div`
 	}
 `;
 
-export const FilterSelectorListItem = styled.div<{
+export const LanguageSelectorListItem = styled.div<{
 	selected?: boolean;
 	unavailable?: boolean;
 	showBorder?: boolean;
@@ -101,7 +101,10 @@ export const FilterSelectorListItem = styled.div<{
 		return COLORS.BRAND_COLORS.WHITE;
 	}};
 	${({ showBorder }) =>
-		showBorder && `border-top: 1px solid ${COLORS.GRAY.G6}`};
+		showBorder &&
+		`
+		border-top: 1px solid ${COLORS.GRAY.G6};
+		`};
 	${({ selected }) =>
 		selected &&
 		`
@@ -113,17 +116,13 @@ export const FilterSelectorListItem = styled.div<{
 		border-radius: 0.375rem;
 		border: ${({ selected }) =>
 			selected
-				? `1px solid ${COLORS.BRAND_COLORS.PURPS}`
+				? `1px solid ${COLORS.PURPS_LEVEL[10]}`
 				: `1px solid ${COLORS.GRAY.G6}`};
 		background-color: ${({ selected, unavailable }) => {
 			if (selected) return COLORS.PURPS_LEVEL[10];
 			else if (unavailable) return COLORS.GRAY.G8;
 			return COLORS.BRAND_COLORS.WHITE;
 		}};
-		transform: scale(1);
-		&:active {
-			transform: scale(0.98);
-		}
 	}
 	${({ selected, unavailable }) =>
 		!unavailable &&
@@ -143,7 +142,7 @@ export const FilterSelectorListItem = styled.div<{
 		height: min-content;
 	}
 	.left-group {
-		.filter-name {
+		.language-name {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 			color: ${({ selected, unavailable }) => {
 				if (selected) return COLORS.BRAND_COLORS.PURPS;
@@ -154,11 +153,8 @@ export const FilterSelectorListItem = styled.div<{
 		.closest-availability {
 			cursor: pointer;
 			display: flex;
-			align-items: center;
+			align-items: end;
 			gap: 0.25rem;
-			.right-arrow-chevron {
-				margin-top: 2px;
-			}
 			span {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 				text-decoration: underline;
@@ -217,7 +213,7 @@ export const FilterSelectorListItem = styled.div<{
 	}
 `;
 
-export const SingleFilter = styled.div`
+export const SingleLanguage = styled.div`
 	width: 100%;
 	display: flex;
 	gap: 0.375rem;
@@ -233,7 +229,7 @@ export const SingleFilter = styled.div`
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
 	}
-	.filter-name {
+	.language-name {
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	}

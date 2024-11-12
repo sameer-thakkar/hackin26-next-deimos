@@ -10,8 +10,11 @@ import {
 	getTimeSlotsList,
 } from 'Components/desktop/timeListDropdown';
 
-import { useVariantOrdering } from 'Hooks/useVariantOrdering';
-import { getCheckoutMetadataRequestObject } from 'Utils/bookingFlowUtils';
+import {
+	getCheckoutMetadataRequestObject,
+	getFilteredVariantList,
+	getVariantOrdering,
+} from 'Utils/bookingFlowUtils';
 import { getPaxValidation, getPriceProfile } from 'Utils/bookingUtils';
 import {
 	calculateClosestAvailableDate,
@@ -118,10 +121,25 @@ export const useProductSelectionManager = ({
 	const { trackExperienceVariantSelected, trackExperienceDateSelected } =
 		useCrossSellAnalytics();
 
-	const { sortedVariantList } = useVariantOrdering({
-		tgid: String(tourGroupId),
-		sortByLanguage: false,
-	});
+	const sortedTours = useMemo(() => {
+		if (!pricingDetails) return [];
+
+		const variantList =
+			getFilteredVariantList({
+				pricing: pricingDetails,
+				selectedDate,
+				inventoryData: productCalendarInventoryData,
+			}) ?? [];
+
+		const sortedTourList = getVariantOrdering({
+			pricing: pricingDetails,
+			variantList,
+			selectedDate,
+			sortByLanguage: false,
+		});
+
+		return sortedTourList;
+	}, [pricingDetails, productCalendarInventoryData, selectedDate]);
 
 	const sortedTimeSlots = useMemo(() => {
 		if (!(selectedVariantId && selectedDate && pricingDetails)) return [];
@@ -192,7 +210,7 @@ export const useProductSelectionManager = ({
 								timezone,
 							),
 						[CROSS_SELL_EVENT_PROPERTIES.NUMBER_OF_TOURS]:
-							sortedVariantList?.length,
+							sortedTours?.length,
 						[CROSS_SELL_EVENT_PROPERTIES.FLOW_TYPE]:
 							ANALYTICS_FLOW_TYPE.MULTI_TOUR,
 					},
@@ -267,8 +285,8 @@ export const useProductSelectionManager = ({
 	]);
 
 	useEffect(() => {
-		if (isCardSelected && sortedVariantList?.length > 0) {
-			const firstAvailableTour = sortedVariantList[0];
+		if (isCardSelected && sortedTours?.length > 0) {
+			const firstAvailableTour = sortedTours[0];
 			const firstAvailableVariantId = firstAvailableTour?.variantId;
 
 			dispatch(
@@ -279,11 +297,11 @@ export const useProductSelectionManager = ({
 				}),
 			);
 		}
-	}, [dispatch, isCardSelected, sortedVariantList, tourGroupId]);
+	}, [dispatch, isCardSelected, sortedTours, tourGroupId]);
 
 	useEffect(() => {
 		if (isCardSelected && selectedVariantId) {
-			const tourId = sortedVariantList?.find?.(
+			const tourId = sortedTours?.find?.(
 				({ variantId }: any) => variantId === selectedVariantId,
 			)?.tourId;
 
@@ -524,7 +542,7 @@ export const useProductSelectionManager = ({
 					[CROSS_SELL_EVENT_PROPERTIES.LEAD_TIME_DAYS]:
 						computeDaysTillExperience(date, timezone),
 					[CROSS_SELL_EVENT_PROPERTIES.NUMBER_OF_TOURS]:
-						sortedVariantList?.length,
+						sortedTours?.length,
 					[CROSS_SELL_EVENT_PROPERTIES.FLOW_TYPE]:
 						ANALYTICS_FLOW_TYPE.MULTI_TOUR,
 				});
@@ -563,7 +581,7 @@ export const useProductSelectionManager = ({
 		onTimeChange,
 		onVariantSelected,
 		onDateChange,
-		sortedVariantList,
+		sortedTours,
 		sortedTimeSlots,
 	};
 };

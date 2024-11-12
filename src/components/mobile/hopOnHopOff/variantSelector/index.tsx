@@ -53,7 +53,7 @@ const HopOnHopMobileVariantSelector = ({
 		selectedVariantId,
 		selectedDate,
 		selectedTime,
-		sortedVariantList,
+		sortedTours,
 		selectedTourId,
 		timeSlots,
 		onVariantSelected,
@@ -79,11 +79,11 @@ const HopOnHopMobileVariantSelector = ({
 
 	const variantCards = useMemo(() => {
 		if (
-			(isLoadingInventory && sortedVariantList.length > 1) ||
-			!sortedVariantList?.length ||
+			(isLoadingInventory && sortedTours.length > 1) ||
+			!sortedTours?.length ||
 			!selectedDate
 		)
-			return Array.from({ length: sortedVariantList.length || 3 }).map(
+			return Array.from({ length: sortedTours.length || 3 }).map(
 				(_, index) => (
 					<SkeletonLoader
 						width='223px'
@@ -95,7 +95,7 @@ const HopOnHopMobileVariantSelector = ({
 				),
 			);
 
-		return sortedVariantList.map(
+		return sortedTours.map(
 			(
 				{
 					tourId,
@@ -233,7 +233,7 @@ const HopOnHopMobileVariantSelector = ({
 				);
 			},
 		);
-	}, [selectedDate, selectedVariantId, sortedVariantList, variants]);
+	}, [selectedDate, selectedVariantId, sortedTours, variants]);
 
 	const timeSlotCards = useMemo(() => {
 		if (!timeSlots) return null;
@@ -289,7 +289,7 @@ const HopOnHopMobileVariantSelector = ({
 
 	const getTimeSlotsSection = () => {
 		if (timeSlots.length === 1) {
-			if (sortedVariantList.length === 1) {
+			if (sortedTours.length === 1) {
 				return (
 					<SingleTimeSlotAvailable
 						startTime={timeSlots?.[0]?.inventory?.startTime}
@@ -300,7 +300,7 @@ const HopOnHopMobileVariantSelector = ({
 					/>
 				);
 			}
-			if (sortedVariantList.length > 1 && selectedTourId) {
+			if (sortedTours.length > 1 && selectedTourId) {
 				return (
 					<SingleTimeSlotAvailable
 						startTime={timeSlots?.[0]?.inventory?.startTime}
@@ -312,14 +312,12 @@ const HopOnHopMobileVariantSelector = ({
 			}
 		} else if (
 			timeSlots.length > 1 &&
-			(selectedTourId || sortedVariantList.length === 1)
+			(selectedTourId || sortedTours.length === 1)
 		) {
 			return (
 				<TimeSelectorWrapper
 					onClick={openTimeDrawer}
-					className={
-						sortedVariantList.length === 1 ? 'single-variant' : ''
-					}
+					className={sortedTours.length === 1 ? 'single-variant' : ''}
 					$showHoHoExperimentV2={showHoHoExperimentV2}
 				>
 					<LP className='time-header'>
@@ -341,20 +339,21 @@ const HopOnHopMobileVariantSelector = ({
 	}, [openTimeSelector]);
 
 	useEffect(() => {
-		if (selectedVariantId || !showHoHoExperimentV2) return;
-		onVariantSelected({
-			variantId: sortedVariantList?.[0]?.variantId,
-			tourId: sortedVariantList?.[0]?.tourId,
-			isAvailable: true,
-			index: 0,
-			trackSelectEvent: true,
-			triggeredBy: 'Automatic',
-		});
+		if (!selectedVariantId && showHoHoExperimentV2) {
+			onVariantSelected({
+				variantId: sortedTours?.[0]?.variantId,
+				tourId: sortedTours?.[0]?.tourId,
+				isAvailable: true,
+				index: 0,
+				trackSelectEvent: true,
+				triggeredBy: 'Automatic',
+			});
+		}
 	}, []);
 
 	const onDateChange = (selectedDate: string) => {
 		resetTime(Number(selectedTourId));
-		if (sortedVariantList?.length > 1) {
+		if (sortedTours?.length > 1) {
 			resetVariant(selectedDate);
 			const variantsElement = document.querySelector(
 				'#mweb-variant-selector .variants',
@@ -388,10 +387,9 @@ const HopOnHopMobileVariantSelector = ({
 				}}
 				numberOfTimeSlotsAvailable={timeSlots?.length}
 				onDateChange={onDateChange}
-				numberOfTours={sortedVariantList?.length}
+				numberOfTours={sortedTours?.length}
 				numberOfAvailableTours={
-					sortedVariantList?.filter?.((tour: any) => tour.inventory)
-						.length
+					sortedTours?.filter?.((tour: any) => tour.inventory).length
 				}
 				showHoHoExperimentV2={showHoHoExperimentV2}
 			/>
@@ -399,16 +397,13 @@ const HopOnHopMobileVariantSelector = ({
 				id='mweb-variant-selector'
 				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
-				<Conditional if={sortedVariantList.length > 1}>
+				<Conditional if={sortedTours.length > 1}>
 					<LP className='header'>
 						{strings.HOHO.SELECT_PREFFERED_TOUR}
 					</LP>
 				</Conditional>
 				<Conditional
-					if={
-						sortedVariantList.length > 1 ||
-						!sortedVariantList?.length
-					}
+					if={sortedTours.length > 1 || !sortedTours?.length}
 				>
 					<div className='variants'>{variantCards}</div>
 				</Conditional>

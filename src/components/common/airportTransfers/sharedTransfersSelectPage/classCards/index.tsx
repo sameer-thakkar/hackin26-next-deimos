@@ -138,7 +138,7 @@ export const ClassCards = ({
 				id: productId,
 				pricing,
 				time: inventoryForDate?.[tourId]?.[0]?.startTime,
-				tourId: tourId ? Number(tourId) : null,
+				tourId: Number(tourId),
 			}),
 		);
 

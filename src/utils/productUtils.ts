@@ -15,7 +15,6 @@ import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import {
-	ANALYTICS_FLOW_TYPE,
 	BROADWAY_COLLECTION_ID,
 	DESCRIPTORS_RANKING_LOGIC,
 	FLEXIBLE_START_TIME,
@@ -1991,25 +1990,3 @@ export const fetchBulkProducts = async ({
 	}, {});
 	return productsObject;
 };
-
-export const isGuidedTourFlow = (product: any) =>
-	product?.flowType === ANALYTICS_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION;
-
-export const isFilterPropertiesFlow = (product: any) =>
-	product?.flowType === ANALYTICS_FLOW_TYPE.PROPERTY_SELECTION;
-
-export const getPropertyTypeLocalisation = ({
-	product,
-	propertyTypeLabel,
-}: {
-	product: any;
-	propertyTypeLabel: string;
-}) => product?.propertyTypes?.[propertyTypeLabel];
-
-export const getPropertyValueLocalisation = ({
-	product,
-	propertyValueLabel,
-}: {
-	product: any;
-	propertyValueLabel: string;
-}) => product?.propertyValues?.[propertyValueLabel];

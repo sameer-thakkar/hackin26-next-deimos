@@ -50,7 +50,7 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 
 	const { variants = [] } = product ?? {};
 
-	const { sortedVariantList } = useDvtPicker();
+	const { sortedTours } = useDvtPicker();
 	const selectedVariant = variants?.find(
 		(variant: any) => variant.id === selectedVariantId,
 	);
@@ -58,7 +58,7 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 	const { listingPrice } =
 		selectedVariant ??
 		variants?.find(
-			(variant: any) => variant.id === sortedVariantList?.[0]?.variantId,
+			(variant: any) => variant.id === sortedTours?.[0]?.variantId,
 		) ??
 		{};
 
@@ -66,7 +66,7 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 		listingPrice ?? {};
 
 	useEffect(() => {
-		if (sortedVariantList && sortedVariantList.length > 1) {
+		if (sortedTours?.length > 1) {
 			setSlideInCta(Boolean(selectedVariantId) || window.scrollY > 417);
 			setSlideInVariantStrip(Boolean(selectedVariantId));
 		} else {

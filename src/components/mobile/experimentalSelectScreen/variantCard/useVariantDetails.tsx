@@ -203,14 +203,14 @@ const useVariantDetails = ({
 		dispatch(
 			setBookingTourId({
 				id: tgid,
-				tourId: tourId ? Number(tourId) : null,
+				tourId: Number(tourId),
 				defaultSelection: false,
 			}),
 		);
 		dispatch(
 			setBookingVariantId({
 				id: tgid,
-				variantId: variantId ? Number(variantId) : null,
+				variantId: Number(variantId),
 				defaultSelection: false,
 			}),
 		);
@@ -252,7 +252,7 @@ const useVariantDetails = ({
 		dispatch(
 			setBookingTourId({
 				id: tgid,
-				tourId: tourId ? Number(tourId) : null,
+				tourId: Number(tourId),
 				defaultSelection: false,
 			}),
 		);
@@ -260,7 +260,7 @@ const useVariantDetails = ({
 		dispatch(
 			setBookingVariantId({
 				id: tgid,
-				variantId: variantId ? Number(variantId) : null,
+				variantId: Number(variantId),
 				defaultSelection: false,
 			}),
 		);

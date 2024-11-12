@@ -125,7 +125,7 @@ interface IProductCard
 	selectedVariantId: string;
 	selectionMap: ISelectionMap;
 	shouldShowCardExpandedState: boolean;
-	sortedVariantList: Array<any>;
+	sortedTours: Array<any>;
 	timeSlots: Array<any>;
 	variants: Array<IVariant>;
 	isCollapsed: boolean;
@@ -166,7 +166,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 		selectedVariantId,
 		selectionMap,
 		shouldShowCardExpandedState,
-		sortedVariantList,
+		sortedTours,
 		timeSlots,
 		tourGroupId,
 		variants,
@@ -345,13 +345,13 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 							<div className='expanded-product-card-content'>
 								<DatePickerWrapper
 									timeSlots={timeSlots}
-									sortedTours={sortedVariantList}
+									sortedTours={sortedTours}
 									tourGroupId={tourGroupId}
 									onDateChange={onDateChange}
 									openCalendar={openCalendar}
 								/>
 								<VariantSelectionSection
-									variants={sortedVariantList}
+									variants={sortedTours}
 									selectedVariantId={selectedVariantId}
 									onVariantSelectionSectionClick={
 										openVariantSelectionDrawer

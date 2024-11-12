@@ -19,10 +19,19 @@ import {
 	getTimeSlotsList,
 } from 'Components/desktop/timeListDropdown';
 
-import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
-import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getHumanReadableTime } from 'Utils/dateUtils';
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getFilteredVariantList,
+	getVariantOrdering,
+} from 'Utils/bookingFlowUtils';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
+import {
+	computeDaysTillExperience,
+	generateNextXDays,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBooking,
@@ -49,8 +58,10 @@ import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_DURATION_TYPE,
 } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
+import Price from '../price';
 import SkeletonLoader from '../skeletonLoader';
 
 import { DatePickerHeader } from './DatePickerHeader';
@@ -70,6 +81,7 @@ export const useDvtPicker = () => {
 		selectedTime,
 		selectedVariantId,
 		pricing,
+		inventoryData,
 		product,
 		booking,
 	} = useSelector(state => {
@@ -91,7 +103,21 @@ export const useDvtPicker = () => {
 		};
 	});
 
-	const { sortedVariantList } = useVariantOrdering({ tgid: id as string });
+	const sortedTours = useMemo(() => {
+		const variantList =
+			getFilteredVariantList({
+				pricing,
+				selectedDate,
+				inventoryData,
+			}) ?? [];
+		const sortedTourList = getVariantOrdering({
+			pricing,
+			variantList,
+			selectedDate,
+			sortByLanguage: false,
+		});
+		return sortedTourList;
+	}, [pricing, selectedDate, inventoryData]);
 
 	const isLoadingInventory = useMemo(() => {
 		const { inventoryMap } = pricing ?? {};
@@ -101,10 +127,10 @@ export const useDvtPicker = () => {
 	}, [pricing, selectedDate]);
 
 	const selectedTourId = useMemo(() => {
-		return sortedVariantList?.find?.(
+		return sortedTours?.find?.(
 			({ variantId }: any) => variantId === selectedVariantId,
 		)?.tourId;
-	}, [selectedVariantId, sortedVariantList]);
+	}, [selectedVariantId, sortedTours]);
 
 	const timeSlots = useMemo(() => {
 		if (!(selectedVariantId && selectedDate && pricing)) return [];
@@ -193,7 +219,7 @@ export const useDvtPicker = () => {
 				return 'Fixed Time';
 			};
 
-			if (triggeredBy === 'User') {
+			if(triggeredBy === 'User') {
 				trackEvent({
 					eventName: 'Variant Card Clicked',
 					[ANALYTICS_PROPERTIES.TID]: tourId,
@@ -236,8 +262,7 @@ export const useDvtPicker = () => {
 				pricing,
 				time: startTime,
 				fallbackToBookingTime,
-				tourId:
-					tourId ?? selectedTourId ? Number(selectedTourId) : null,
+				tourId: tourId ?? Number(selectedTourId),
 			}),
 		);
 
@@ -252,22 +277,26 @@ export const useDvtPicker = () => {
 	};
 
 	const resetVariant = (selectedDate: string) => {
+		const sortedTours =
+			getFilteredVariantList({
+				pricing,
+				selectedDate,
+				inventoryData,
+			}) ?? [];
+
 		const isMobile = !PlatformUtils.isDesktop();
 		const resetOnChange =
-			(sortedVariantList?.length ?? 0) > 2 || // Expereiences shown in a dropdown
-			(isMobile && (sortedVariantList?.length ?? 0) > 1); // all multi variant experiences on mobile
+			(sortedTours?.length ?? 0) > 2 || // Expereiences shown in a dropdown
+			(isMobile && (sortedTours?.length ?? 0) > 1); // all multi variant experiences on mobile
 
 		// reset selected variant when date changes
 		onVariantSelected({
-			variantId: !resetOnChange
-				? sortedVariantList?.[0]?.variantId
-				: null,
-			tourId: !resetOnChange ? sortedVariantList?.[0]?.tourId : null,
+			variantId: !resetOnChange ? sortedTours?.[0]?.variantId : null,
+			tourId: !resetOnChange ? sortedTours?.[0]?.tourId : null,
 			isAvailable: true,
 			index: 0,
 			trackSelectEvent:
-				!resetOnChange &&
-				sortedVariantList?.[0]?.variantId !== selectedDate,
+				!resetOnChange && sortedTours?.[0]?.variantId !== selectedDate,
 			triggeredBy: 'Automatic',
 		});
 	};
@@ -297,10 +326,10 @@ export const useDvtPicker = () => {
 	useEffect(() => {
 		const isMobile = !PlatformUtils.isDesktop();
 
-		if (!isMobile || sortedVariantList?.length === 1) {
+		if (!isMobile || sortedTours?.length === 1) {
 			resetVariant(selectedDate);
 		}
-	}, [sortedVariantList]);
+	}, [sortedTours]);
 
 	useEffect(() => {
 		const { variants = [] } = product ?? {};
@@ -327,7 +356,7 @@ export const useDvtPicker = () => {
 		selectedVariantId,
 		selectedDate,
 		selectedTime,
-		sortedVariantList,
+		sortedTours,
 		selectedTourId,
 		timeSlots,
 		selectedInventoryType,
@@ -355,7 +384,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 		selectedVariantId,
 		selectedDate,
 		selectedTime,
-		sortedVariantList,
+		sortedTours,
 		selectedTourId,
 		timeSlots,
 		onVariantSelected,
@@ -367,12 +396,11 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 	} = useDvtPicker();
 
 	const variantCards = useMemo(() => {
-		if (!sortedVariantList) return null;
+		if (!sortedTours) return null;
 
 		if (isLoadingInventory)
 			return Array.from({
-				length:
-					sortedVariantList.length > 2 ? 1 : sortedVariantList.length,
+				length: sortedTours.length > 2 ? 1 : sortedTours.length,
 			}).map((_, index) => (
 				<SkeletonLoader
 					width='100%'
@@ -383,7 +411,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				/>
 			));
 
-		return sortedVariantList.map(
+		return sortedTours.map(
 			(
 				{ tourId, variantId, isAvailable, closestAvailable }: any,
 				index: number,
@@ -455,7 +483,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				);
 			},
 		);
-	}, [selectedDate, selectedVariantId, sortedVariantList, variants]);
+	}, [selectedDate, selectedVariantId, sortedTours, variants]);
 
 	const timeSlotCards = useMemo(() => {
 		if (!timeSlots) return null;
@@ -474,7 +502,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				index: number,
 			) => {
 				const { startTime } = inventory;
-				const { id } = tour ?? {};
+				const { id: tourId } = tour ?? {};
 				const { currency, originalPrice, price, discountInPercent } =
 					priceTag ?? {};
 				const { code } = currency ?? {};
@@ -534,7 +562,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 	const { listingPrice } =
 		variants?.find((variant: any) => variant.id === selectedVariantId) ??
 		variants?.find(
-			(variant: any) => variant.id === sortedVariantList?.[0]?.variantId,
+			(variant: any) => variant.id === sortedTours?.[0]?.variantId,
 		) ??
 		{};
 
@@ -590,7 +618,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				<>
 					<p
 						className={`select-tour-header ${
-							sortedVariantList.length > 1 ? 'space-top' : ''
+							sortedTours.length > 1 ? 'space-top' : ''
 						}`}
 					>
 						{strings.HOHO.SELECT_PREFFERED_TIME}
@@ -657,7 +685,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 
 	const onDateChange = (selectedDate: string) => {
 		resetTime(Number(selectedTourId));
-		if (sortedVariantList?.length > 1) {
+		if (sortedTours?.length > 1) {
 			resetVariant(selectedDate);
 		}
 	};
@@ -668,10 +696,9 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 				onDateChange={onDateChange}
 				onMoreDatesClick={onMoreDatesClick}
 				numberOfTimeSlotsAvailable={timeSlots?.length}
-				numberOfTours={sortedVariantList?.length}
+				numberOfTours={sortedTours?.length}
 				numberOfAvailableTours={
-					sortedVariantList?.filter?.((tour: any) => tour.inventory)
-						.length
+					sortedTours?.filter?.((tour: any) => tour.inventory).length
 				}
 				showHoHoExperimentV2={false}
 			/>

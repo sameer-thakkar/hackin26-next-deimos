@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { parse } from 'cookie';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
@@ -12,8 +12,6 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 import SmartLook from 'Components/common/smartLook';
 
-import usePriorityFilter from 'Hooks/usePriorityFilter';
-import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
 	checkVariantIdValidity,
@@ -43,7 +41,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getTourSelectionState,
-	isDVTBookingFlow,
 	isGuidedTourExperiment,
 } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
@@ -61,8 +58,6 @@ import {
 	getURLSlugForEntity,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isFilterPropertiesFlow,
-	isGuidedTourFlow,
 	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -142,7 +137,6 @@ import {
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -171,6 +165,7 @@ const BookingFlow = (props: any) => {
 		comboStep,
 		comboSubstep,
 		showRevampExperiment,
+		showLangFiltersExperiment,
 		showCartPage,
 		showHoHoExperimentV2,
 	} = props;
@@ -197,14 +192,7 @@ const BookingFlow = (props: any) => {
 		},
 	);
 
-	const { priorityFilterType, skipFilterSelection } = usePriorityFilter({
-		id,
-	});
-	const showFilters =
-		(isFilterPropertiesFlow(product) || isGuidedTourFlow(product)) &&
-		!skipFilterSelection;
-
-	useEffect(() => {
+	React.useEffect(() => {
 		const { livePricingSupported } = product || {};
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.BOOKING,
@@ -238,7 +226,7 @@ const BookingFlow = (props: any) => {
 		}
 	}, []);
 
-	useEffect(() => {
+	React.useEffect(() => {
 		const {
 			inventoryMapByDate,
 			tourIds,
@@ -284,7 +272,7 @@ const BookingFlow = (props: any) => {
 		}
 	}, [booking, isCombo]);
 
-	useEffect(() => {
+	React.useEffect(() => {
 		const instantCheckoutToursFromLocalStorage = read(
 			INSTANT_CHECKOUT_TOUR_IDS,
 		);
@@ -332,8 +320,7 @@ const BookingFlow = (props: any) => {
 					comboStep={comboStep}
 					comboSubstep={comboSubstep}
 					showRevampExperiment={showRevampExperiment}
-					showFilters={showFilters}
-					priorityFilterType={priorityFilterType}
+					showLangFiltersExperiment={showLangFiltersExperiment}
 					showCartPage={showCartPage}
 					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
@@ -644,7 +631,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isMobile &&
 		id &&
 		!isGuidedTourExperiment(product) &&
-		isDVTBookingFlow(product)
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL
 	) {
 		if (query?.experimentVariant) {
 			if (query?.experimentVariant === VARIANTS.TREATMENT) {
@@ -703,6 +690,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	const experimentVariants = {
 		showRevampExperiment,
+		showLangFiltersExperiment: true,
 		showCartPage,
 		showHoHoExperimentV2,
 	};
@@ -785,12 +773,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const onSetBookingSlot = ({ id, pricing, time, tourId }) =>
 		store.dispatch(
-			setBookingSlot({
-				id,
-				time,
-				pricing,
-				tourId: tourId ? Number(tourId) : null,
-			}),
+			setBookingSlot({ id, time, pricing, tourId: Number(tourId) }),
 		);
 	const onTourDateChange = ({ id, date, tourId }: any) =>
 		store.dispatch(setTourDate({ id, date, tourId }, false));
@@ -1239,7 +1222,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	// Mobile Routing
-	if (isMobile && isDVTBookingFlow(product) && isServer && !isCombo) {
+	if (
+		isMobile &&
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+		isServer &&
+		!isCombo
+	) {
 		if (hasValidVariant(pricing, variantId)) {
 			onVariantChange({ id, variantId });
 		}

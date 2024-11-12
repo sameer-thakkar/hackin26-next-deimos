@@ -199,14 +199,15 @@ export const getShortPriceParts = (() => {
 		if (!isValidPrice(price) || !currency?.code) return null;
 
 		const commonOptions = {
-			style: 'currency' as any,
+			style: 'currency',
 			currency: currency.code,
-			currencyDisplay: 'code' as any,
+			currencyDisplay: 'code',
 			useGrouping: true,
 			minimumFractionDigits: 2,
 			maximumFractionDigits: 2,
 		};
 
+		// @ts-expect-error
 		const currencyOptions: Intl.NumberFormatOptions =
 			lang.toLowerCase() === 'en'
 				? {

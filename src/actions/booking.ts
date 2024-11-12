@@ -75,7 +75,7 @@ export const setBookingVariantId = (
 	return {
 		payload: {
 			id: String(id),
-			variantId: variantId ? Number(variantId) : null,
+			variantId,
 			defaultSelection,
 		},
 		type: ActionTypes.SET_BOOKING_VARIANT_ID,
@@ -141,25 +141,25 @@ export const setBookingTourId = (
 	}
 	return {
 		id: String(id),
-		tourId: tourId ? Number(tourId) : null,
+		tourId: tourId === null || tourId === undefined ? null : Number(tourId),
 		type: ActionTypes.SET_BOOKING_TOUR_ID,
 		defaultSelection,
 	};
 };
 
-export const setBookingFilterValue = ({
+export const setBookingGuideLanguage = ({
 	id,
-	filterValue,
+	guideLanguage,
 	defaultSelection,
 }: {
 	id: string;
-	filterValue: string | null;
+	guideLanguage: string;
 	defaultSelection?: boolean;
 }) => {
 	return {
 		id: String(id),
-		filterValue,
-		type: ActionTypes.SET_BOOKING_FILTER_VALUE,
+		guideLanguage,
+		type: ActionTypes.SET_BOOKING_GUIDE_LANGUAGE,
 		defaultSelection,
 	};
 };
@@ -190,7 +190,7 @@ export const setBookingSlot = ({
 	fallbackToBookingTime = true,
 }: any) => ({
 	id: String(id),
-	tourId: tourId ? Number(tourId) : null,
+	tourId,
 	time,
 	pricing,
 	people,

@@ -15,7 +15,6 @@ import { Calendar, CalendarG3 } from 'Assets/svg/checkout/Calendar';
 import { Destination, DestinationG3 } from 'Assets/svg/checkout/Destination';
 import { Language } from 'Assets/svg/checkout/Language';
 import { Timer } from 'Assets/svg/checkout/timer';
-import { FilterPropertySvg } from 'Assets/svg/filterPropertyIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -27,13 +26,12 @@ import {
 import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
-import { truncateWithEllipsis } from 'Utils/gen';
 import {
-	getFormattedValidUntilDate,
-	getPropertyValueLocalisation,
-	isFilterPropertiesFlow,
-	isGuidedTourFlow,
-} from 'Utils/productUtils';
+	getABTestingVariant,
+	getABTestingVariantBySandboxId,
+} from 'Utils/experiments/experimentUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
+import { getFormattedValidUntilDate } from 'Utils/productUtils';
 import { getSandboxID } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
@@ -43,6 +41,7 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -424,16 +423,11 @@ export const Selection = ({
 	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 
-	const { ticketDescription, tourFilters } = getBookingCardInfo();
+	const { ticketDescription, tourLanguages } = getBookingCardInfo();
 
 	const getTourLanguageList = () => {
-		return tourFilters
-			?.map((lang: string) =>
-				getPropertyValueLocalisation({
-					product,
-					propertyValueLabel: lang,
-				}),
-			)
+		return tourLanguages
+			?.map((lang: string) => strings.GUIDED_TOUR_LANGUAGES?.[lang])
 			?.join(', ');
 	};
 
@@ -443,7 +437,6 @@ export const Selection = ({
 	});
 
 	const { ticketValidityType: validityType } = ticketValidity;
-	const filterIconDimension = isMobileStrip ? 16 : 20;
 
 	const getTicketValidityDescription = () =>
 		strings.formatString(
@@ -489,50 +482,6 @@ export const Selection = ({
 			</Conditional>
 			<Conditional
 				if={
-					tourFilters?.length &&
-					(isFilterPropertiesFlow(product) ||
-						isGuidedTourFlow(product))
-				}
-			>
-				<SelectionLayout
-					isMobileStrip={isMobileStrip}
-					description={getTourLanguageList()}
-					editRoute={lastStageRoute}
-					editUrl={lastStageUrl}
-					shouldShowEditLink={!booking.instantCheckout}
-					shouldTruncateDescription={shouldTruncateDescription}
-					qaMarker='itinerary-card-language'
-					onClick={() =>
-						trackAnalytics({ type: 'Language', id: product?.id })
-					}
-				>
-					<RenderOneOf
-						positionalConditions={[
-							isGuidedTourFlow(product),
-							isFilterPropertiesFlow(product),
-						]}
-					>
-						<Language
-							width={filterIconDimension}
-							height={filterIconDimension}
-							aria-label='language preference'
-							stroke={
-								isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2
-							}
-						/>
-						<FilterPropertySvg
-							width={filterIconDimension}
-							height={filterIconDimension}
-							aria-label='property preference'
-							stroke={
-								isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2
-							}
-						/>
-					</RenderOneOf>
-				</SelectionLayout>
-			</Conditional>
-			<Conditional
-				if={
 					Array.isArray(ticketDescription)
 						? ticketDescription.length > 0
 						: !!ticketDescription
@@ -558,6 +507,27 @@ export const Selection = ({
 					) : (
 						<Destination aria-label='tour preference' />
 					)}
+				</SelectionLayout>
+			</Conditional>
+			<Conditional if={tourLanguages?.length}>
+				<SelectionLayout
+					isMobileStrip={isMobileStrip}
+					description={getTourLanguageList()}
+					editRoute={lastStageRoute}
+					editUrl={lastStageUrl}
+					shouldShowEditLink={!booking.instantCheckout}
+					shouldTruncateDescription={shouldTruncateDescription}
+					qaMarker='itinerary-card-language'
+					onClick={() =>
+						trackAnalytics({ type: 'Language', id: product?.id })
+					}
+				>
+					<Language
+						width={isMobileStrip ? 16 : 20}
+						height={isMobileStrip ? 16 : 20}
+						aria-label='language preference'
+						stroke={isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2}
+					/>
 				</SelectionLayout>
 			</Conditional>
 			<Conditional

@@ -38,7 +38,6 @@ import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import {
 	setBookingDate,
-	setBookingFilterValue,
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
@@ -62,7 +61,6 @@ export const VariantCard = ({
 	scheduleInventory,
 	tgid,
 	variantId,
-	langSelected,
 }: VariantCardProps) => {
 	const dispatch = useDispatch();
 
@@ -111,20 +109,17 @@ export const VariantCard = ({
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: variantId,
 		});
 		const { startTime, startDate } = scheduleInventory || {};
-		dispatch(
-			setBookingFilterValue({ id: tgid, filterValue: langSelected }),
-		);
 		if (!isSelected) {
 			dispatch(
 				setBookingTourId({
 					id: tgid,
-					tourId: tourId ? parseInt(tourId, 10) : null,
+					tourId: parseInt(tourId, 10),
 				}),
 			);
 			dispatch(
 				setBookingVariantId({
 					id: tgid,
-					variantId: variantId ? Number(variantId) : null,
+					variantId: Number(variantId),
 				}),
 			);
 			const { inventoryMap } = pricing;
@@ -140,7 +135,7 @@ export const VariantCard = ({
 					setBookingSlot({
 						id: tgid,
 						pricing,
-						tourId: tourId ? parseInt(tourId, 10) : null,
+						tourId: parseInt(tourId, 10),
 						time: startTime,
 					}),
 				);
@@ -283,7 +278,7 @@ export const VariantCard = ({
 						onClick={() => {
 							if (!closestAvailableStrDate) return;
 							handleNonAvailableTour(closestAvailableStrDate);
-							setTimeout(() => onTourSelect(), 1);
+							onTourSelect();
 						}}
 					>
 						<CalendarIcon
