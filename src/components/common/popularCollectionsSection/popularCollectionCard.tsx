@@ -9,6 +9,8 @@ import { getCurrenciesMap, getPoiInfoById } from 'Utils/stateUtils';
 
 import type { TCollection } from 'ReduxTypes/collection';
 
+import { strings } from 'Constants/strings';
+
 import Conditional from '../conditional';
 import LH3 from '../localizedTags/localizedHeading3';
 import LSpan from '../localizedTags/localizedSpan';
@@ -95,6 +97,7 @@ export const PopularCollectionCardPrice = ({
 	);
 	return (
 		<StyledCurrencyTag className='block'>
+			{strings.FROM}{' '}
 			{getLocalisedPrice(listingPrice, currencyObj, language)}
 		</StyledCurrencyTag>
 	);
