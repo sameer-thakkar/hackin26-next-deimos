@@ -453,7 +453,8 @@ export const JA = {
 
 	PMPCMN_PAYMENT_DETAILS: 'お支払い詳細を追加する',
 	PMPCMN_LIKELY_TO_SELL_OUT: '売り切れそうです',
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_1:
 		'[{0}]をクリックすると、ツアーサービスに同意することになります',
 	PMPCMN_TERMS_2: '一般条項',

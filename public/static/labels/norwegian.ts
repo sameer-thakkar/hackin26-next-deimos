@@ -740,7 +740,7 @@ export const NO = {
 		'Bestillingen er under behandling og blir påvirket hvis du går bort fra denne siden.',
 	PMPCMN_PAYMENT_DETAILS: 'Legg til betalingsinformasjon',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Blir sannsynligvis utsolgt',
-	TERMS_AND_CONDITION: 'Ved å fortsette, godtar du {0} og {1}.',
+	TERMS_AND_CONDITION: 'Ved å fortsette, godtar du {0}, {1} og {2}.',
 	PMPCMN_TERMS_1: 'Ved å klikke på «{0}» godtar du våre ',
 	PMPCMN_TERMS_2: 'generelle vilkår',
 	PMPCMN_TERMS_3: 'og ',

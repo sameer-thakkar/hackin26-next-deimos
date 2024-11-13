@@ -770,7 +770,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	PMPCMN_PAYMENT_DETAILS: 'Adicione detalhes do pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Deve esgotar em breve',
-	TERMS_AND_CONDITION: 'Ao continuar, você concorda com os {0} e com a {1}.',
+	TERMS_AND_CONDITION:
+		'Ao continuar, você concorda com os {0}, {1} e com a {2}.',
 	PMPCMN_TERMS_1: "Ao clicar em '{0}' você concorda com nossos ",
 	PMPCMN_TERMS_2: 'termos gerais',
 	PMPCMN_TERMS_3: 'e ',

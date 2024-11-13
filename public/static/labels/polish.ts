@@ -680,7 +680,7 @@ export const PL = {
 		'Twoje zamówienie jest w trakcie i zakłócisz je, opuszczając tę stronę.',
 	PMPCMN_PAYMENT_DETAILS: 'Wprowadź szczegóły płatności',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Może się wyprzedać',
-	TERMS_AND_CONDITION: 'Kontynuując, wyrażasz zgodę na {0} i {1}.',
+	TERMS_AND_CONDITION: 'Kontynuując, wyrażasz zgodę na {0}, {1} i {2}.',
 	PMPCMN_TERMS_1: 'Klikając „{0}”, wyrażasz zgodę na nasze ',
 	PMPCMN_TERMS_2: 'warunki korzystania',
 	PMPCMN_TERMS_3: 'oraz ',

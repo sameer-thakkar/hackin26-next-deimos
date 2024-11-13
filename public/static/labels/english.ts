@@ -782,7 +782,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	PMPCMN_PAYMENT_DETAILS: 'Add payment details',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Likely to sell out',
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_1: "By clicking '{0}' you agree to our ",
 	PMPCMN_TERMS_2: 'general terms',
 	PMPCMN_TERMS_3: 'and ',

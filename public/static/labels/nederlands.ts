@@ -760,7 +760,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_PAYMENT_DETAILS: 'Voeg betaalgegevens toe',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Waarschijnlijk snel uitverkocht',
 	TERMS_AND_CONDITION:
-		'Door verder te gaan, ga je akkoord met de {0} en de {1}.',
+		'Door verder te gaan, ga je akkoord met de {0}, {1} en de {2}.',
 	PMPCMN_TERMS_1: "Door op '{0}' te klikken stemt u in met ons ",
 	PMPCMN_TERMS_2: 'algemene voorwaarden',
 	PMPCMN_TERMS_3: 'en ',

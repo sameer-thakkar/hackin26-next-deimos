@@ -800,7 +800,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
 		'Es probable que las entradas se agoten rápidamente',
-	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0} y la {1}.',
+	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0}, {1} y la {2}.',
 	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
 	PMPCMN_TERMS_2: 'términos generales',
 	PMPCMN_TERMS_3: 'y',

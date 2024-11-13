@@ -438,7 +438,8 @@ export const ZH_HANS = {
 	CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即将售罄',
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_1: "点击'{0}'即表示您同意我们的行程内容",
 	PMPCMN_TERMS_2: '一般条例',
 	PMPCMN_TERMS_3: '和 ',

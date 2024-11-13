@@ -626,7 +626,8 @@ export const AR = {
 
 	PMPCMN_PAYMENT_DETAILS: 'أضف تفاصيل الدفع',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'من المحتمل أن تباع',
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_1: 'بالنقر فوق {0} ، فإنك توافق على',
 	PMPCMN_TERMS_2: 'شروط عامة',
 	PMPCMN_TERMS_3: 'و ',

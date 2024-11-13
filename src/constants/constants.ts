@@ -177,6 +177,7 @@ export const PAGE_TYPE = {
 	ACCOUNT: 'Account Page',
 	PRIVACY_POLICY: 'Privacy Policy Page',
 	TERMS_OF_USE: 'Terms Of Use Page',
+	CANCELLATION_POLICY: 'Cancellation Policy Page',
 	APP_SHOWCASE: 'App Showcase Page',
 	EMBED_CREATE: 'Embed Create Page',
 	HELP: 'Help Page',

@@ -745,7 +745,7 @@ export const DA = {
 		'Din booking er allerede i gang og vil blive påvirket, hvis du bevæger dig væk fra denne side.',
 	PMPCMN_PAYMENT_DETAILS: 'Tilføj betalingsoplysninger',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bliver sandsynligvis udsolgt',
-	TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0} og {1}.',
+	TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0}, {1} og {2}.',
 	PMPCMN_TERMS_1: 'Ved at klikke på "{0}" accepterer du vores ',
 	PMPCMN_TERMS_2: 'generelle vilkår',
 	PMPCMN_TERMS_3: 'og ',

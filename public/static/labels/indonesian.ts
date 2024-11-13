@@ -599,7 +599,8 @@ export const ID = {
 	PMPCMN_PAYMENT_DETAILS: 'Tambahkan detail pembayaran',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Kemungkinan akan habis terjual',
 	PMPCMN_TERMS_1: "Dengan mengeklik '{0}', itu berarti Anda menyetujui ",
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_2: 'ketentuan umum',
 	PMPCMN_TERMS_3: 'dan ',
 	PMPCMN_TERMS_4: 'kebijakan privasi kami',

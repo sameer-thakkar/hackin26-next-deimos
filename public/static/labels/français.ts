@@ -790,7 +790,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Expérience bientôt épuisée"',
-	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0} et {1}.',
+	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0}, {1} et {2}.',
 	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	PMPCMN_TERMS_2: 'nos conditions générales',
 	PMPCMN_TERMS_3: 'et ',

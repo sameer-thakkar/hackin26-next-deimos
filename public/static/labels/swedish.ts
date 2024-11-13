@@ -745,7 +745,7 @@ export const SV = {
 		'Bokningen behandlas och kan påverkas om du stänger den här sidan.',
 	PMPCMN_PAYMENT_DETAILS: 'Lägg till betalningsuppgifter',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Sannolikt slutsålt',
-	TERMS_AND_CONDITION: 'Genom att fortsätta godkänner du {0} och {1}.',
+	TERMS_AND_CONDITION: 'Genom att fortsätta godkänner du {0}, {1} och {2}.',
 	PMPCMN_TERMS_1: 'Genom att klicka på "{0}" godkänner du våra ',
 	PMPCMN_TERMS_2: 'allmänna villkor',
 	PMPCMN_TERMS_3: 'och vår ',

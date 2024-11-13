@@ -49,6 +49,7 @@ export const StyledTermsSection = styled.div<{
 type TermsSectionProps = {
 	termsOfUsageLink?: string;
 	privacyPolicyLink?: string;
+	cancellationPolicyLink?: string;
 	productTags?: any[];
 	headoutCreditsTermsLink?: string;
 	decoratedLink?: boolean;
@@ -58,6 +59,7 @@ type TermsSectionProps = {
 const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
+	cancellationPolicyLink,
 	decoratedLink = false,
 	host,
 }: TermsSectionProps) => {
@@ -99,6 +101,19 @@ const TermsSection = ({
 						{strings.PMPCMN_TERMS_2}
 					</Link>,
 					<Link
+						prefetch={false}
+						href={
+							isWhitelabel
+								? microbrandUrl
+									? `${microbrandUrl}/cancellation-policy/`
+									: 'www.headout.com'
+								: '' + cancellationPolicyLink
+						}
+						target='_blank'
+					>
+						{strings.CANCELLATION_POLICY_HEADING.toLocaleLowerCase()}
+					</Link>,
+					<Link
 						href={
 							isWhitelabel
 								? microbrandUrl
@@ -119,6 +134,7 @@ const TermsSection = ({
 const mapStateToProps = (state: any) => ({
 	termsOfUsageLink: getDomainConfig(state)?.termsOfUsage?.link,
 	privacyPolicyLink: getDomainConfig(state)?.privacyPolicy?.link,
+	cancellationPolicyLink: getDomainConfig(state)?.cancellationPolicy?.link,
 });
 
 export default connect(mapStateToProps, null)(TermsSection);

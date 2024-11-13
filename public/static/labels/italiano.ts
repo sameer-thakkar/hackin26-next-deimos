@@ -740,7 +740,7 @@ export const IT = {
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
 	PMPCMN_TERMS_1: "Cliccando su '{0}' si accettano le nostre ",
-	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0} e l’{1}.',
+	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0}, {1} e l’{2}.',
 	PMPCMN_TERMS_2: 'condizioni generali',
 	PMPCMN_TERMS_3: 'e la nostra',
 	PMPCMN_TERMS_4: 'informativa sulla privacy',

@@ -759,7 +759,7 @@ export const RO = {
 		'Rezervarea dumneavoastră este în curs de desfășurare și va fi afectată dacă vă îndepărtați de această pagină.',
 	PMPCMN_PAYMENT_DETAILS: 'Adăugați detaliile de plată',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Urmează să se epuizeze',
-	TERMS_AND_CONDITION: 'Continuând, sunteți de acord cu {0} și {1}.',
+	TERMS_AND_CONDITION: 'Continuând, sunteți de acord cu {0}, {1} și {2}.',
 	PMPCMN_TERMS_1: 'Făcând clic pe "{0}", sunteți de acord cu ',
 	PMPCMN_TERMS_2: 'termeni generali',
 	PMPCMN_TERMS_3: 'și ',

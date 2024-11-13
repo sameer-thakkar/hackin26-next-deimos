@@ -750,7 +750,7 @@ export const TR = {
 		'Rezervasyonunuz devam etmektedir ve bu sayfadan çıkarsanız etkilenecektir.',
 	PMPCMN_PAYMENT_DETAILS: 'Ödeme bilgilerini ekleyin',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Kısa sürede tükenebilir',
-	TERMS_AND_CONDITION: 'Devam ederek {0} ve {1} kabul etmiş olursunuz.',
+	TERMS_AND_CONDITION: 'Devam ederek {0}, {1} ve {2} kabul etmiş olursunuz.',
 	PMPCMN_TERMS_1: "'{0}' seçeneğine tıklayarak ",
 	PMPCMN_TERMS_2: 'genel şartlarımızı',
 	PMPCMN_TERMS_3: 've ',

@@ -782,7 +782,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
 	TERMS_AND_CONDITION:
-		'Wenn Sie fortfahren, stimmen Sie unseren {0} und unserer {1} zu.',
+		'Wenn Sie fortfahren, stimmen Sie unseren {0}, {1} und unserer {2} zu.',
 	PMPCMN_TERMS_1: 'Wenn Sie auf „ {0}” klicken, stimmen Sie unseren ',
 	PMPCMN_TERMS_2: 'AGB',
 	PMPCMN_TERMS_3: 'und unserer ',

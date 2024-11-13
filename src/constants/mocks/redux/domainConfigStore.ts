@@ -47,6 +47,10 @@ export const domainConfigStore = {
 		link: '/terms-of-use',
 		show: true,
 	},
+	cancellationPolicy: {
+		link: '/cancellation-policy',
+		show: true,
+	},
 	name: 'Headout',
 	SEO: {
 		indexDomain: true,

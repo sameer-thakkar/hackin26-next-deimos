@@ -480,7 +480,8 @@ export const KO = {
 	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
 	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',
 	PMPCMN_LIKELY_TO_SELL_OUT: '매진 직전입니다',
-	TERMS_AND_CONDITION: 'By continuing, you agree to the {0} and the {1}.',
+	TERMS_AND_CONDITION:
+		'By continuing, you agree to the {0}, {1} and the {2}.',
 	PMPCMN_TERMS_1: "동의한다면 '{0}'를 클릭하세요 ",
 	PMPCMN_TERMS_2: '일반 조항',
 	PMPCMN_TERMS_3: '그리고 ',
