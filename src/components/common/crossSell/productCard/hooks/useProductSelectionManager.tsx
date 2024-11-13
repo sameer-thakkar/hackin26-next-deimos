@@ -10,8 +10,11 @@ import {
 	getTimeSlotsList,
 } from 'Components/desktop/timeListDropdown';
 
-import { useVariantOrdering } from 'Hooks/useVariantOrdering';
-import { getCheckoutMetadataRequestObject } from 'Utils/bookingFlowUtils';
+import {
+	getCheckoutMetadataRequestObject,
+	getFilteredVariantList,
+	getVariantOrdering,
+} from 'Utils/bookingFlowUtils';
 import { getPaxValidation, getPriceProfile } from 'Utils/bookingUtils';
 import {
 	calculateClosestAvailableDate,
@@ -118,10 +121,25 @@ export const useProductSelectionManager = ({
 	const { trackExperienceVariantSelected, trackExperienceDateSelected } =
 		useCrossSellAnalytics();
 
-	const { sortedVariantList } = useVariantOrdering({
-		tgid: String(tourGroupId),
-		sortByLanguage: false,
-	});
+	const sortedVariantList = useMemo(() => {
+		if (!pricingDetails) return [];
+
+		const variantList =
+			getFilteredVariantList({
+				pricing: pricingDetails,
+				selectedDate,
+				inventoryData: productCalendarInventoryData,
+			}) ?? [];
+
+		const sortedTourList = getVariantOrdering({
+			pricing: pricingDetails,
+			variantList,
+			selectedDate,
+			sortByLanguage: false,
+		});
+
+		return sortedTourList;
+	}, [pricingDetails, productCalendarInventoryData, selectedDate]);
 
 	const sortedTimeSlots = useMemo(() => {
 		if (!(selectedVariantId && selectedDate && pricingDetails)) return [];
