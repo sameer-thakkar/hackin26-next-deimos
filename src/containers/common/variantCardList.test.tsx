@@ -257,7 +257,7 @@ describe('VariantCardList', () => {
 		);
 		const selectedDate = mockedInitialState.bookings['9379'].selectedDate;
 		const selectedVariantId =
-			initialStateForSelect.bookings['9379'].selectedVariantId;
+			mockedInitialState.bookings['9379'].selectedVariantId;
 		const params = { id: '9379' };
 		const onClosestAvailableClick = jest.fn();
 		const toggleAutoScrollTimeEl = jest.fn();
@@ -283,9 +283,8 @@ describe('VariantCardList', () => {
 				selectedVariantId={selectedVariantId}
 				inventoryData={inventoryData}
 			/>,
-			{ initialState: initialStateForSelect },
+			{ initialState: mockedInitialState },
 		);
-
 		expect(screen.getByText('NEXT')).toBeInTheDocument();
 	});
 

@@ -1559,7 +1559,9 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
 	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
 	SELECT_PREFERRED_LANGUAGE: 'Wählen Sie Ihre Sprache aus',
+
 	CHOOSE_LANGUAGE: 'Sprache wählen',
+	CHOOSE_OPTION: 'Choose option',
 	SINGLE_TIME: 'Uhrzeit',
 	SELECT_TIME: 'Wählen Sie Ihre gewünschte Uhrzeit',
 	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',

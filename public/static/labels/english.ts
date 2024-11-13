@@ -1540,7 +1540,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
 	SELECT_PREFERRED_LANGUAGE: 'Select your language',
+
 	CHOOSE_LANGUAGE: 'Choose language',
+	CHOOSE_OPTION: 'Choose option',
 	WHEN_DO_YOU_WANT_TO_GO: 'When do you want to go?',
 	SINGLE_TIME: 'Time',
 	SELECT_TIME: 'Select time',

@@ -525,7 +525,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 				id,
 				time,
 				pricing,
-				tourId: parseInt(tourId, 10),
+				tourId: tourId ? parseInt(tourId, 10) : null,
 			}),
 		);
 	},
@@ -534,7 +534,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(
 			setBookingVariantId({
 				id,
-				variantId: Number(variantId),
+				variantId: variantId ? Number(variantId) : null,
 				defaultSelection,
 			}),
 		);

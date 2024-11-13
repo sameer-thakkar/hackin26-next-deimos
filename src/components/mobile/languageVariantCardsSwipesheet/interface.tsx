@@ -95,6 +95,7 @@ interface ClosestAvailable {
 
 export type VariantCardProps = {
 	tourId: string;
+	langSelected: string;
 	tgid: string;
 	variantId: number;
 	closestAvailable: ClosestAvailable | null;

@@ -15,10 +15,11 @@ import VariantCardList from 'Containers/common/variantCardList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
-import { LanguageList } from 'Components/common/langSelector/languageList';
+import { FilterList } from 'Components/common/filterSelector/filterList';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -27,16 +28,17 @@ import { Info } from 'Assets/commonSvgs';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
+import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
-	checkNonLanguageToursExist,
+	checkNonFilterToursExist,
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
 	getFilteredVariantList,
-	getLanguageToursFiltered,
-	getLanguageVsTourIdMapping,
+	getFilterVsTourIdMapping,
+	getPropertyToursFiltered,
 	isSingleDateProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
@@ -46,11 +48,13 @@ import { getHumanReadableDate } from 'Utils/dateUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
+	getPropertyValueLocalisation,
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
-import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -69,7 +73,7 @@ import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	removeAllRecommendationBookingStore,
 	setBookingDate,
-	setBookingGuideLanguage,
+	setBookingFilterValue,
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
@@ -85,7 +89,6 @@ import {
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { ICurrency } from 'Constants/currency';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -120,7 +123,7 @@ const SelectScreenWrapper = styled.div`
 const Section = styled.div<{ addBottomMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	row-gap: 1.5rem;
+	row-gap: 1rem;
 	& > p {
 		margin-left: 1.5rem;
 	}
@@ -139,7 +142,7 @@ const SingleTourTimeList = styled.div`
 	}
 `;
 
-const LanguageListWrapper = styled.div`
+const FilterListWrapper = styled.div`
 	margin: 0 1.5rem;
 `;
 
@@ -205,12 +208,12 @@ type SelectScreenProps = {
 	selectedVariantId?: number;
 	setBookingDate: (...args: any[]) => any;
 	setBookingSlot: (...args: any[]) => any;
+	subStage: string;
+	showFilters?: boolean | null;
+	priorityFilterType?: string;
 	setBookingTime: (...args: any[]) => any;
 	setBookingTour: (...args: any[]) => any;
 	setBookingVariant: (...args: any[]) => any;
-	showLangFiltersExperiment?: boolean | null;
-	showRevampExperiment?: boolean;
-	subStage: string;
 	productFeatureFlags?: Record<string, boolean>;
 };
 
@@ -231,13 +234,11 @@ class SelectScreen extends React.Component<
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
 	};
-	showLanguageFilters = Object.keys(
-		generatePotentialPropertyValuesMap(this.props.pricing.tours),
-	).includes(TOUR_PROPERTIES.LANG);
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { pricing, product, router, domainConfig } = this.props;
+		const { pricing, product, router, domainConfig, priorityFilterType } =
+			this.props;
 		const { couponCode } = router.query;
 		if (couponCode) this.setState({ showPromoBanner: true });
 		const { listingPrice, id, livePricingSupported } = product;
@@ -254,6 +255,10 @@ class SelectScreen extends React.Component<
 			PAGE_TYPE.BOOKING,
 			livePricingSupported,
 		);
+		const numberOfFilters =
+			priorityFilterType &&
+			getPropertyTypeToPropertyValueMap(product)?.[priorityFilterType]
+				.length;
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -263,6 +268,7 @@ class SelectScreen extends React.Component<
 			id,
 			mbName,
 			isLivePricingEnabled,
+			numberOfFilters,
 		});
 	}
 
@@ -275,6 +281,7 @@ class SelectScreen extends React.Component<
 			isOpenDated,
 			isPriceFetchInProgress,
 			onDeleteCart,
+			params: { lang },
 			onFetchCheckoutMetadata,
 			pricing,
 			product,
@@ -287,6 +294,7 @@ class SelectScreen extends React.Component<
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
 		} = prevProps;
+		const { showDateChangeBanner, showTicketSwipeSheet } = this.state;
 
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
 
@@ -336,6 +344,25 @@ class SelectScreen extends React.Component<
 					});
 				},
 			);
+		if (
+			showDateChangeBanner &&
+			!showTicketSwipeSheet &&
+			selectedDate !== prevSelectedDate
+		) {
+			setTimeout(
+				() =>
+					notify.show(
+						`${strings.VP_DATE_CHANGED} ${
+							selectedDate &&
+							getHumanReadableDate(selectedDate, lang, 'MMMM Do')
+						}`,
+						'warning',
+						3000,
+					),
+				50,
+			);
+			this.setState({ showDateChangeBanner: false });
+		}
 	}
 
 	onMoreDatesClick = () => {
@@ -411,8 +438,10 @@ class SelectScreen extends React.Component<
 			pricing,
 			selectedDate,
 			subStage,
-			showLangFiltersExperiment,
-			booking: { guideLanguage },
+			product,
+			booking: { filterValue },
+			priorityFilterType,
+			showFilters,
 		} = this.props;
 		const { showTicketSwipeSheet } = this.state;
 		const { inventoryMapByTourDate } = pricing;
@@ -420,13 +449,19 @@ class SelectScreen extends React.Component<
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
-		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+		const filterVsTourIdMapping = getFilterVsTourIdMapping({
+			pricing,
+			filterType: priorityFilterType ?? '',
+		});
 		if (
-			this.showLanguageFilters &&
-			showLangFiltersExperiment &&
-			(!guideLanguage ||
-				checkNonLanguageToursExist(pricing) ||
-				languageVsTourIdMapping[guideLanguage].length !== 1 ||
+			showFilters &&
+			isGuidedTourFlow(product) &&
+			(!filterValue ||
+				checkNonFilterToursExist({
+					pricing,
+					filterType: priorityFilterType ?? '',
+				}) ||
+				filterVsTourIdMapping[filterValue].length !== 1 ||
 				!isSingleTime ||
 				(subStage !== '' && !isSingleTime))
 		)
@@ -448,6 +483,7 @@ class SelectScreen extends React.Component<
 		const {
 			product,
 			inventoryData: { inventoryMap },
+			showFilters,
 		} = this.props;
 
 		if (isUnavailableProduct(inventoryMap)) return null;
@@ -455,10 +491,22 @@ class SelectScreen extends React.Component<
 		if (!hasMultipleAvailableVariants(product))
 			return strings.VP_TITLE_TIME;
 
-		if (this.showLanguageFilters && this.props.showLangFiltersExperiment)
+		if (showFilters && isGuidedTourFlow(product))
 			return strings.SELECT_PREFERRED_LANGUAGE;
 
+		if (isFilterPropertiesFlow(product))
+			return strings.VP_TITLE_SELECT_PREFERENCE;
+
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
+	};
+
+	getFilterSectionTitle = () => {
+		const { product } = this.props;
+
+		if (isFilterPropertiesFlow(product))
+			return strings.SELECT_PREFERRED_LANGUAGE;
+
+		return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
 	};
 
 	showBottomBar = (
@@ -477,11 +525,13 @@ class SelectScreen extends React.Component<
 			isOpenDated,
 			router,
 			pricing,
-			showLangFiltersExperiment,
 			booking,
+			product,
+			priorityFilterType,
+			showFilters,
 		} = this.props;
 		const { inventoryMapByTourDate } = pricing;
-		const { guideLanguage } = booking;
+		const { filterValue } = booking;
 		const stage = isOpenDated
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
@@ -498,15 +548,19 @@ class SelectScreen extends React.Component<
 		let tourOrTimeError = '';
 		if (!selectedVariantId) {
 			tourOrTimeError = strings.SELECT_TICKET_TYPE;
-		} else if (!selectedTime) {
+		} else if (!selectedTime && subStage === BOOKING_FLOW_SUBSTAGE.TIME) {
 			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
 		}
-		const languageVsTourIdMapping = getLanguageVsTourIdMapping(pricing);
+		const filterVsTourIdMapping = getFilterVsTourIdMapping({
+			pricing,
+			filterType: priorityFilterType ?? '',
+		});
 
 		const selectedTour = pricing.tourMap[selectedTourId ?? '']?.[0];
-		const selectedTourLanguage = booking?.guideLanguage;
+		const selectedTourLanguage = booking?.filterValue;
+		const isGuidedTour = showFilters && isGuidedTourFlow(product);
 
-		if (!guideLanguage && !selectedTourId) return <></>;
+		if (!filterValue && !selectedTourId) return <></>;
 
 		const nextRoute = getBookingFlowRoute({
 			lang,
@@ -530,19 +584,9 @@ class SelectScreen extends React.Component<
 			couponCode,
 		});
 
-		if (
-			this.showLanguageFilters &&
-			showLangFiltersExperiment &&
-			!guideLanguage &&
-			subStage === ''
-		)
-			return;
+		if (isGuidedTour && !filterValue && subStage === '') return;
 
-		if (
-			this.showLanguageFilters &&
-			showLangFiltersExperiment &&
-			this.state.showTicketSwipeSheet
-		)
+		if (isGuidedTour && this.state.showTicketSwipeSheet)
 			return (
 				<BottomBar
 					id={id}
@@ -557,18 +601,23 @@ class SelectScreen extends React.Component<
 					defaultName={
 						selectedTourId && !selectedTourLanguage
 							? selectedTour.variantName ?? selectedTour.name
-							: strings.GUIDED_TOUR_LANGUAGES[guideLanguage ?? '']
+							: getPropertyValueLocalisation({
+									product,
+									propertyValueLabel: filterValue ?? '',
+							  })
 					}
 				/>
 			);
 
 		if (
-			this.showLanguageFilters &&
-			showLangFiltersExperiment &&
-			guideLanguage &&
+			isGuidedTour &&
+			filterValue &&
 			subStage === '' &&
-			(checkNonLanguageToursExist(pricing) ||
-				languageVsTourIdMapping[guideLanguage].length !== 1)
+			(checkNonFilterToursExist({
+				pricing,
+				filterType: priorityFilterType ?? '',
+			}) ||
+				filterVsTourIdMapping[filterValue].length !== 1)
 		)
 			return (
 				<StyledBottomBar>
@@ -588,12 +637,7 @@ class SelectScreen extends React.Component<
 				</StyledBottomBar>
 			);
 
-		if (
-			this.showLanguageFilters &&
-			showLangFiltersExperiment &&
-			subStage === '' &&
-			!isSingleTime
-		)
+		if (isGuidedTour && subStage === '' && !isSingleTime)
 			return (
 				<StyledBottomBar>
 					<Button
@@ -635,55 +679,65 @@ class SelectScreen extends React.Component<
 			id,
 			isPriceFetchInProgress,
 			subStage,
-			showLangFiltersExperiment,
 			pricing,
 			selectedDate,
 			inventoryData,
-			selectedTourId,
-			booking: { guideLanguage },
-			changeBookingGuideLanguage,
+			booking: { filterValue },
+			changeBookingFilterValue,
+			product,
+			priorityFilterType,
 		} = this.props as any;
+		const { showTicketSwipeSheet } = this.state;
 
 		const langVariantList = getFilteredVariantList({
 			pricing,
 			selectedDate,
 			inventoryData,
-			filterAdditionalProperty: TOUR_PROPERTIES.LANG,
+			filterAdditionalProperty: priorityFilterType ?? '',
 		}) as any;
 
-		if ((!this.showLanguageFilters && showLangFiltersExperiment) || !id)
-			return null;
+		const numberOfFilters =
+			priorityFilterType &&
+			getPropertyTypeToPropertyValueMap(product)?.[priorityFilterType]
+				.length;
+
+		if (!id) return null;
 		return (
-			<LanguageListWrapper>
-				<LanguageList
+			<FilterListWrapper>
+				<FilterList
 					id={id}
 					onClosestAvailableClick={this.onClickClosestAvailableDate}
 					clearBookingObjectOnLangChange={subStage === ''}
-					selectByDefault={Boolean(selectedTourId)}
-					languageSelected={guideLanguage}
+					selectByDefault={
+						(Boolean(filterValue) || numberOfFilters === 1) &&
+						!showTicketSwipeSheet
+					}
+					filterSelected={filterValue}
 					showLoading={isPriceFetchInProgress}
 					onTourClick={async (
 						lang?: string | null,
 						userTriggered?: boolean,
 					) => {
-						await changeBookingGuideLanguage({
+						await changeBookingFilterValue({
 							id,
-							guideLanguage: lang,
+							filterValue: lang,
 						});
 
 						if (!userTriggered) return;
-						const variantList = getLanguageToursFiltered({
-							tourList: getFilteredVariantList({
+						const variantList = getPropertyToursFiltered({
+							variantsList: getFilteredVariantList({
 								pricing,
 								selectedDate,
 								inventoryData,
 							}),
-							languageSelected: lang as any,
+							filterSelected: lang as any,
+							filterType: priorityFilterType,
 						});
 
 						if (
 							variantList?.length > 1 &&
-							langVariantList?.length > 1
+							langVariantList?.length > 1 &&
+							isGuidedTourFlow(product)
 						) {
 							this.setState({
 								showTicketSwipeSheet: true,
@@ -691,7 +745,7 @@ class SelectScreen extends React.Component<
 						}
 					}}
 				/>
-			</LanguageListWrapper>
+			</FilterListWrapper>
 		);
 	};
 
@@ -719,7 +773,8 @@ class SelectScreen extends React.Component<
 		);
 	};
 
-	isDateAvailable = (date: string) => {
+	isDateAvailable = (date?: string) => {
+		if (!date) return false;
 		const {
 			inventoryData: { inventoryMap },
 		} = this.props;
@@ -729,6 +784,20 @@ class SelectScreen extends React.Component<
 			inventoryDetails?.availableTourIds?.length > 0 &&
 			inventoryDetails?.availability !== INVENTORY_STATUS.CLOSED
 		);
+	};
+
+	onCloseTicketSwipesheet = () => {
+		const { id } = this.props;
+		this.setState({ showTicketSwipeSheet: false });
+		this.props.onTimeListClose?.(id);
+		this.setState({
+			showDateChangeBanner: false,
+		});
+		trackEvent({
+			eventName: 'Select page drawer close',
+			[ANALYTICS_PROPERTIES.DRAWER_TYPE]:
+				MWEB_DRAWER_TYPES.VARIANTS_DRAWER,
+		});
 	};
 
 	render() {
@@ -756,8 +825,9 @@ class SelectScreen extends React.Component<
 			setBookingTime,
 			setBookingSlot,
 			selectedVariantId,
-			showLangFiltersExperiment,
-			booking: { guideLanguage },
+			showFilters,
+			priorityFilterType,
+			booking: { filterValue },
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -767,7 +837,7 @@ class SelectScreen extends React.Component<
 		}
 
 		const { inventory, inventoryMapByTourDate } = pricing;
-		const { inventoryMap, inventoryStructure } = inventoryData;
+		const { inventoryMap } = inventoryData;
 		const isSingleDate = isSingleDateProduct(inventoryMap);
 		const hasSingleVariant = isSingleVariantProduct(product);
 		const inventoryTimeSlots =
@@ -776,10 +846,21 @@ class SelectScreen extends React.Component<
 			];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
 		const variantSelectionTitle = this.getVariantTimeSectionTitle();
+		const filterSelectionTitle = this.getFilterSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const currencyCode = product?.listingPrice?.currencyCode;
-
+		const isGuidedTour = isGuidedTourFlow(product);
+		let showTimeSelection =
+			hasSingleVariant ||
+			(isSingleTime && selectedDate && selectedTourId && !isOpenDated);
+		if (showFilters && isGuidedTour && !filterValue)
+			showTimeSelection = false;
+		const showVariantCardsSelectionSection =
+			!showFilters ||
+			(!isGuidedTourFlow(product) &&
+				isFilterPropertiesFlow(product) &&
+				filterValue);
 		return (
 			<SelectScreenWrapper
 				// @ts-expect-error TS(2769): No overload matches this call.
@@ -844,100 +925,90 @@ class SelectScreen extends React.Component<
 						)}
 					</Section>
 				</Conditional>
-				{this.getDateChangeBanner({ addMargin: true })}
-				<Section addBottomMargin>
-					<Conditional if={variantSelectionTitle}>
-						<TextBlock
-							as='h2'
-							style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
-							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_XS}
-						>
-							{variantSelectionTitle}
-						</TextBlock>
-					</Conditional>
-					<Conditional
-						if={
-							!hasSingleVariant &&
-							!(
-								this.showLanguageFilters &&
-								showLangFiltersExperiment
-							) &&
-							this.isDateAvailable(selectedDate as string)
-						}
-					>
-						<VariantCardList
-							id={id}
-							product={product}
-							pricing={pricing}
-							onClosestAvailableClick={
-								this.onClickClosestAvailableDate
-							}
-							isOpenDated={isOpenDated}
-							params={params}
-							onVariantChange={setBookingVariant}
-							onTourClick={setBookingTour}
-							onSlotSelect={setBookingSlot}
-							setClosestAvailableDate={setBookingDate}
-							setBookingTime={setBookingTime}
-							selectedDate={selectedDate}
-							selectedVariantId={selectedVariantId}
-							inventoryData={inventoryData}
-							isPriceFetchInProgress={isPriceFetchInProgress}
-							routeToNextStepOnVariantClick={
-								!(
-									this.showLanguageFilters &&
-									showLangFiltersExperiment
-								)
-							}
-						/>
-					</Conditional>
-
-					<Conditional
-						if={
-							this.showLanguageFilters &&
-							showLangFiltersExperiment
-						}
-					>
+				<Conditional if={showFilters}>
+					<Section>
+						<Conditional if={filterSelectionTitle}>
+							<TextBlock
+								as='h2'
+								style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
+								className='block'
+								typeSetLabel={TYPE_LABELS.HEADING_XS}
+							>
+								{filterSelectionTitle}
+							</TextBlock>
+						</Conditional>
 						{this.getLangFilters()}
-					</Conditional>
-
-					<Conditional
-						if={
-							this.showLanguageFilters &&
-							showLangFiltersExperiment &&
-							!guideLanguage
-								? false
-								: hasSingleVariant ||
-								  (isSingleTime &&
-										selectedDate &&
-										selectedTourId &&
-										!isOpenDated)
-						}
-					>
+					</Section>
+				</Conditional>
+				<Conditional if={showVariantCardsSelectionSection}>
+					<Section addBottomMargin id='variant_selection_section'>
+						<Conditional if={variantSelectionTitle}>
+							<TextBlock
+								as='h2'
+								style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
+								className='block'
+								typeSetLabel={TYPE_LABELS.HEADING_XS}
+							>
+								{variantSelectionTitle}
+							</TextBlock>
+						</Conditional>
+						<Conditional
+							if={
+								!hasSingleVariant &&
+								this.isDateAvailable(selectedDate)
+							}
+						>
+							<VariantCardList
+								id={id}
+								product={product}
+								pricing={pricing}
+								onClosestAvailableClick={
+									this.onClickClosestAvailableDate
+								}
+								isOpenDated={isOpenDated}
+								params={params}
+								onVariantChange={setBookingVariant}
+								onTourClick={setBookingTour}
+								onSlotSelect={setBookingSlot}
+								setClosestAvailableDate={setBookingDate}
+								setBookingTime={setBookingTime}
+								selectedDate={selectedDate}
+								selectedVariantId={selectedVariantId}
+								inventoryData={inventoryData}
+								isPriceFetchInProgress={isPriceFetchInProgress}
+								routeToNextStepOnVariantClick={
+									showFilters && !isGuidedTourFlow(product)
+								}
+								showVariantCardForSingleVariant={showFilters}
+								filterSelected={
+									showFilters ? filterValue : undefined
+								}
+								filterValue={filterValue}
+								filterType={priorityFilterType}
+							/>
+						</Conditional>
+						<Conditional if={showTimeSelection}>
+							{this.getTimeSectionHTML()}
+						</Conditional>
+					</Section>
+				</Conditional>
+				<Conditional
+					if={!showVariantCardsSelectionSection && showTimeSelection}
+				>
+					<Section addBottomMargin>
 						{this.getTimeSectionHTML()}
-					</Conditional>
-				</Section>
+					</Section>
+				</Conditional>
+
 				{children}
 				<Conditional if={showTicketSwipeSheet}>
 					<SlideUpPopup
 						visible={showTicketSwipeSheet}
 						heading={strings.VP_TITLE_SELECT_PREFERENCE}
-						onClose={() => {
-							this.setState({ showTicketSwipeSheet: false });
-							this.props.onTimeListClose?.(id);
-							this.setState({
-								showDateChangeBanner: false,
-							});
-							trackEvent({
-								eventName: 'Select page drawer close',
-								[ANALYTICS_PROPERTIES.DRAWER_TYPE]:
-									MWEB_DRAWER_TYPES.VARIANTS_DRAWER,
-							});
-						}}
+						onClose={this.onCloseTicketSwipesheet}
 					>
 						<LanguageVariantSwipeSheet
-							langSelected={guideLanguage}
+							langSelected={filterValue}
 							dateChangeBanner={this.getDateChangeBanner({
 								addMargin: false,
 							})}
@@ -954,18 +1025,15 @@ class SelectScreen extends React.Component<
 					if={
 						(subStage === '' ||
 							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
-						(selectedTourId || guideLanguage)
+						(selectedTourId ||
+							(filterValue &&
+								showFilters &&
+								isGuidedTourFlow(product)))
 					}
 				>
 					{this.showBottomBar(
-						!(
-							(hasSingleVariant &&
-								!(
-									this.showLanguageFilters &&
-									showLangFiltersExperiment
-								)) ||
-							isSingleTime
-						) || showTicketSwipeSheet,
+						!((hasSingleVariant && !showFilters) || isSingleTime) ||
+							showTicketSwipeSheet,
 					)}
 				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (
@@ -1033,7 +1101,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(
 			setBookingVariantId({
 				id,
-				variantId: Number(variantId),
+				variantId: variantId ? Number(variantId) : null,
 				defaultSelection,
 			}),
 		);
@@ -1042,13 +1110,13 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(
 			setBookingTourId({
 				id,
-				tourId: parseInt(tourId, 10),
+				tourId: tourId ? parseInt(tourId, 10) : null,
 				defaultSelection,
 			}),
 		);
 	},
-	changeBookingGuideLanguage({ id, guideLanguage }: any) {
-		dispatch(setBookingGuideLanguage({ id, guideLanguage }));
+	changeBookingFilterValue({ id, filterValue }: any) {
+		dispatch(setBookingFilterValue({ id, filterValue }));
 	},
 	setBookingDate({ id, date }: any) {
 		dispatch(setBookingDate({ id, date }, false));

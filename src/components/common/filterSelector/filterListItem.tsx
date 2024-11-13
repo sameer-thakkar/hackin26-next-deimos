@@ -5,8 +5,8 @@ import dayjs from 'dayjs';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
-import { LanguageListItemProps } from 'Components/common/langSelector/inteface';
-import { LanguageSelectorListItem } from 'Components/common/langSelector/styles';
+import { FilterListItemProps } from 'Components/common/filterSelector/inteface';
+import { FilterSelectorListItem } from 'Components/common/filterSelector/styles';
 import Price from 'Components/common/price';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 
@@ -14,14 +14,18 @@ import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
 import { getListingPrice } from 'Utils/pricingUtils';
-import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import {
+	getPropertyValueLocalisation,
+	getSavingsPercent,
+	getSavingsString,
+} from 'Utils/productUtils';
+import { getCurrentLanguageCode, getProduct } from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
 import { strings } from 'Constants/strings';
 
-export const LanguageListItem = ({
+export const FilterListItem = ({
 	id,
 	tourObj,
 	currency,
@@ -31,15 +35,15 @@ export const LanguageListItem = ({
 	isSelected,
 	onTourSelect,
 	showLoading,
-	filterLanguage,
-}: LanguageListItemProps) => {
+	filterValue,
+	isDesktop,
+}: FilterListItemProps) => {
 	const dispatch = useDispatch();
 
-	const { lang } = useSelector(state => {
-		return {
-			lang: getCurrentLanguageCode(state),
-		};
-	});
+	const { lang, product } = useSelector(state => ({
+		lang: getCurrentLanguageCode(state),
+		product: getProduct(state, id),
+	}));
 
 	const {
 		tour,
@@ -52,8 +56,11 @@ export const LanguageListItem = ({
 		hasOtherPrices,
 	} = tourObj;
 
-	const langCode = filterLanguage;
-	const tourLang = strings.GUIDED_TOUR_LANGUAGES?.[langCode];
+	const langCode = filterValue;
+	const tourLang = getPropertyValueLocalisation({
+		product,
+		propertyValueLabel: langCode,
+	});
 
 	const listingPrice = getListingPrice(inventory, currency, hasOtherPrices);
 	const { originalPrice, finalPrice, currencyCode } = listingPrice || {};
@@ -68,7 +75,20 @@ export const LanguageListItem = ({
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
 	const { closestAvailableStrDate } = closestAvailable || {};
+	const scrollToVariantSection = () => {
+		const element = document.getElementById('variant_selection_section');
+		if (!element) return;
+		const offset = isDesktop ? 127 : 76;
+		const elementPosition =
+			element.getBoundingClientRect().top + window.pageYOffset;
+		const scrollToPosition = elementPosition - offset;
+		window.scrollTo({
+			top: scrollToPosition,
+			behavior: 'smooth',
+		});
+	};
 	const onTourChange = (isNextAvailable?: boolean) => {
+		setTimeout(scrollToVariantSection, isDesktop ? 100 : 450);
 		onTourSelect({
 			isSelected,
 			scheduleInventory,
@@ -78,8 +98,16 @@ export const LanguageListItem = ({
 			tourObj: tour,
 			isNextAvailable,
 			userTriggered: true,
-			lang: filterLanguage,
+			filter: filterValue,
 		});
+	};
+
+	const clickHandler = () => {
+		if (isAvailable) onTourChange();
+		else if (!isSoldOut && showClosestAvailable) {
+			handleNonAvailableTour(closestAvailableStrDate, langCode);
+			setTimeout(() => onTourChange(true), 1);
+		}
 	};
 
 	useLayoutEffect(() => {
@@ -109,15 +137,15 @@ export const LanguageListItem = ({
 		);
 
 	return (
-		<LanguageSelectorListItem
+		<FilterSelectorListItem
 			selected={isSelected}
 			unavailable={isSoldOut || showClosestAvailable}
-			onClick={isAvailable ? () => onTourChange() : () => {}}
+			onClick={clickHandler}
 			showBorder={showBorder}
 			data-qa-marker='language-list-item'
 		>
 			<div className='left-group'>
-				<div className='language-name' data-qa-marker='language-name'>
+				<div className='filter-name' data-qa-marker='filter-name'>
 					{tourLang}
 				</div>
 				<Conditional if={!isSoldOut && showClosestAvailable}>
@@ -125,13 +153,7 @@ export const LanguageListItem = ({
 						aria-roledescription='language item button'
 						className='closest-availability'
 						data-qa-marker='language-closest-availability-cta'
-						onClick={() => {
-							handleNonAvailableTour(
-								closestAvailableStrDate,
-								langCode,
-							);
-							onTourChange(true);
-						}}
+						onClick={clickHandler}
 					>
 						<CalendarIcon
 							width='14'
@@ -146,6 +168,7 @@ export const LanguageListItem = ({
 							} ${closestAvailable?.closestAvailableDate}`}
 						</span>
 						<RightArrowChevron
+							className='right-arrow-chevron'
 							width='10'
 							height='10'
 							color={COLORS.TEXT.PEACHY_ORANGE_3}
@@ -200,6 +223,6 @@ export const LanguageListItem = ({
 					</div>
 				</Conditional>
 			</div>
-		</LanguageSelectorListItem>
+		</FilterSelectorListItem>
 	);
 };

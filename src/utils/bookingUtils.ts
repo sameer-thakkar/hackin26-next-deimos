@@ -1699,6 +1699,7 @@ export const triggerSelectPageEvents = ({
 	id,
 	mbName,
 	isLivePricingEnabled,
+	numberOfFilters,
 }: any) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1720,6 +1721,12 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
 			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled,
+			...(numberOfFilters
+				? {
+						[ANALYTICS_PROPERTIES.NUMBER_OF_FILTERS]:
+							numberOfFilters,
+				  }
+				: {}),
 		});
 	} else {
 		trackPageView({
@@ -1791,6 +1798,7 @@ export const initialBookingState = {
 	stage: null,
 	userFields: null,
 	fingerprintVisitorDetails: null,
+	filterValue: undefined,
 	comboUpsell: {
 		data: null,
 		status: {
@@ -1948,4 +1956,16 @@ export const getTotalGuestTypeCount = (booking: any) => {
 			selectionValue > 0 ? acc + 1 : acc,
 		0,
 	);
+};
+
+export const isDVTBookingFlow = (product: any) => {
+	if (!product || !product?.flowType) return false;
+	switch (product.flowType) {
+		case BOOKING_FLOW_TYPE.NORMAL:
+		case BOOKING_FLOW_TYPE.PROPERTY_SELECTION:
+		case BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION:
+			return true;
+		default:
+			return false;
+	}
 };

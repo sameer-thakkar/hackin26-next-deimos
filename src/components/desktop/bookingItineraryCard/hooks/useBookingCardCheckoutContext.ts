@@ -3,9 +3,10 @@ import { useRouter } from 'next/router';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import usePriorityFilter from 'Hooks/usePriorityFilter';
 import {
+	getAdditionalProperty,
 	getEntradasTicketDescription,
-	getGuidedTourLanguageCodes,
 	getSeatMapTicketDescription,
 	isExternalSeatmapProduct,
 	mapBroadwayInboundSectionName,
@@ -62,6 +63,10 @@ export const useBookingCardCheckoutContext = (props: {
 	const { seatNumbers } = props;
 	const { flowType } = product ?? {};
 	const dispatch = useDispatch();
+
+	const { priorityFilterType } = usePriorityFilter({
+		id,
+	});
 
 	const onFetchBreakup = dispatch(fetchBreakup);
 	const onFetchSeatmapBreakup = dispatch(fetchSeatmapBreakup);
@@ -126,11 +131,14 @@ export const useBookingCardCheckoutContext = (props: {
 			isCheckoutRevampExperiment,
 		);
 
-		const tourLanguages = getGuidedTourLanguageCodes(
-			getTour(pricing, booking.selectedTourId),
-		);
+		const tourFilters = priorityFilterType
+			? getAdditionalProperty(
+					getTour(pricing, booking.selectedTourId),
+					priorityFilterType,
+			  )
+			: [];
 
-		return { name, imageUrl, ticketDescription, tourLanguages };
+		return { name, imageUrl, ticketDescription, tourFilters };
 	};
 
 	const getPriceSaved = () => {

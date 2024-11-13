@@ -21,6 +21,7 @@ describe('language list item', () => {
 					.currency,
 			onClosestAvailableClick: onClosestAvailableClick,
 			isOpenDated: false,
+			langSelected: 'EN',
 			tgid: '9179',
 			...tour,
 		} as any;
