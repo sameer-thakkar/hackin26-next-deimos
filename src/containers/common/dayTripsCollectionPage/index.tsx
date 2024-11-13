@@ -12,11 +12,11 @@ import LazyComponent from 'Components/common/lazyComponent';
 import { Chevron } from 'Assets/commonSvgs';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
+import { isValidTTDParams } from 'Utils/collectionsUtils';
 import { mapStateToProps } from 'Utils/dayTripCollectionUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCollectionReviews } from 'Utils/stateUtils';
+import { getCollectionReviews, getProductCard } from 'Utils/stateUtils';
 
-// import { fetchCityCollectionsBySubCategoryId as fetchCityCollectionsBySubCategoryIdThunk } from 'Thunks/collections';
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
@@ -26,6 +26,7 @@ import { COLLECTION_TYPE, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { dayTripsCollectionPageRecipe } from './styles';
+import { TDayTripsCollectionPageProps } from './types';
 import { getJumpLinkItems } from './utils';
 
 const CollectionHeaderDesktop = dynamic(
@@ -70,20 +71,33 @@ const ReviewSection = dynamic(
 		),
 );
 
-const DayTripsCollectionPage = (props: any) => {
+const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const [showFloatingActionButton, setShowFloatingActionButton] =
 		useState(false);
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
 	const fabViewedEventTriggered = useRef(false);
 
-	const {
-		id: collectionId,
-		cityCode,
-		currentCityCode,
-		lang,
-		// fetchCityCollectionsBySubCategoryId,
-	} = props;
+	const { id: collectionId, cityCode, currentCityCode, query } = props;
+
+	const { product_id, utm_source, utm_medium } = query;
+
+	let highlightTGID: number | null = null;
+
+	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+		highlightTGID = Number(product_id);
+	}
+
+	const hasValidHighlightedTGID = useSelector(
+		state => !!getProductCard(state, highlightTGID),
+	);
+
+	const experiencesSectionProps = {
+		...props,
+		highlightTGID,
+		hasValidHighlightedTGID,
+		setShowFloatingActionButton,
+	};
 
 	useEffect(() => {
 		trackPageView({
@@ -169,12 +183,7 @@ const DayTripsCollectionPage = (props: any) => {
 					items={getJumpLinkItems(hasReviews, isDesktop)}
 				/>
 				<div ref={experiencesSectionRef}>
-					<ExperiencesSectionDesktop
-						{...props}
-						setShowFloatingActionButton={
-							setShowFloatingActionButton
-						}
-					/>
+					<ExperiencesSectionDesktop {...experiencesSectionProps} />
 				</div>
 			</Conditional>
 
@@ -185,12 +194,7 @@ const DayTripsCollectionPage = (props: any) => {
 					items={getJumpLinkItems(hasReviews, isDesktop)}
 				/>
 				<div ref={experiencesSectionRef}>
-					<ExperiencesSectionMobile
-						{...props}
-						setShowFloatingActionButton={
-							setShowFloatingActionButton
-						}
-					/>
+					<ExperiencesSectionMobile {...experiencesSectionProps} />
 				</div>
 			</Conditional>
 
@@ -208,11 +212,9 @@ const DayTripsCollectionPage = (props: any) => {
 						collection={collectionId}
 						isDesktop={isDesktop}
 						isDayTripsCollection={true}
-						city={
-							cityCode !== currentCityCode
-								? currentCityCode
-								: null
-						}
+						{...(cityCode !== currentCityCode && {
+							city: currentCityCode as never,
+						})}
 					/>
 				</LazyComponent>
 			</div>

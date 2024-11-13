@@ -9,7 +9,6 @@ import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getProductListDetails } from 'Utils/categoryUtils';
 import { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
 import { getProductListByCityCode } from 'Utils/stateUtils';
 
@@ -21,6 +20,9 @@ import {
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
+import { TExperiencesSectionProps } from '../../types';
+import { getFilteredProductIdsByTTD } from '../../utils';
+
 import { experiencesSectionStylesRecipe } from './styles';
 
 const CollectionProductCard = dynamic(
@@ -30,9 +32,12 @@ const CollectionProductCard = dynamic(
 		),
 );
 
-const ExperiencesSection = (props: any) => {
-	const { paginationParams, productListInfo, setShowFloatingActionButton } =
-		props;
+const ExperiencesSection = (props: TExperiencesSectionProps) => {
+	const {
+		setShowFloatingActionButton,
+		highlightTGID,
+		hasValidHighlightedTGID,
+	} = props;
 
 	const firstContainerRef = useRef<HTMLDivElement | null>(null);
 	const secondContainerRef = useRef<HTMLDivElement | null>(null);
@@ -42,12 +47,7 @@ const ExperiencesSection = (props: any) => {
 		disconnectAfterOneIntersection: true,
 	});
 
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds = [],
-		totalItems,
-	} = getProductListDetails(productListInfo, paginationParams);
+	const { productIds = [], totalItems } = getFilteredProductIdsByTTD(props);
 
 	const GRID_SLICE_LENGTH = productIds.length === 4 ? 4 : 3;
 
@@ -113,7 +113,7 @@ const ExperiencesSection = (props: any) => {
 					styles.firstContainer,
 				)}
 			>
-				{firstBatch.map((productId: string, index: number) => (
+				{firstBatch.map((productId: number, index: number) => (
 					<CollectionProductCard
 						key={productId}
 						id={productId}
@@ -122,6 +122,10 @@ const ExperiencesSection = (props: any) => {
 						isDesktop={false}
 						overrideDescriptors={true}
 						pageType={PAGE_TYPE.DAY_TRIPS_COLLECTION}
+						userPickPinnedCard={
+							hasValidHighlightedTGID &&
+							productId === highlightTGID
+						}
 					/>
 				))}
 			</div>
@@ -134,7 +138,7 @@ const ExperiencesSection = (props: any) => {
 						styles.secondContainer,
 					)}
 				>
-					{secondBatch.map((productId: string, index: number) => (
+					{secondBatch.map((productId: number, index: number) => (
 						<CollectionProductCard
 							key={productId}
 							id={productId}
@@ -143,6 +147,10 @@ const ExperiencesSection = (props: any) => {
 							isDesktop={false}
 							overrideDescriptors={true}
 							pageType={PAGE_TYPE.DAY_TRIPS_COLLECTION}
+							userPickPinnedCard={
+								hasValidHighlightedTGID &&
+								productId === highlightTGID
+							}
 						/>
 					))}
 				</div>

@@ -10,7 +10,6 @@ import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getProductListDetails } from 'Utils/categoryUtils';
 import { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
 import { getProductListByCityCode } from 'Utils/stateUtils';
 
@@ -21,6 +20,9 @@ import {
 	LAYOUT_STYLE,
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
+
+import { TExperiencesSectionProps } from '../../types';
+import { getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';
 
@@ -40,12 +42,12 @@ const CollectionProductCard = dynamic(
 		),
 );
 
-const ExperiencesSection = (props: any) => {
+const ExperiencesSection = (props: TExperiencesSectionProps) => {
 	const {
-		paginationParams,
-		productListInfo,
 		setShowFloatingActionButton,
 		collectionsInfo,
+		highlightTGID,
+		hasValidHighlightedTGID,
 	} = props;
 
 	const firstContainerRef = useRef<HTMLDivElement | null>(null);
@@ -56,12 +58,10 @@ const ExperiencesSection = (props: any) => {
 		disconnectAfterOneIntersection: true,
 	});
 
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds = [],
-		totalItems,
-	} = getProductListDetails(productListInfo, paginationParams);
+	const { productIds = [], totalItems } = getFilteredProductIdsByTTD(props);
+
+	const shouldShowFullWidthCards =
+		hasValidHighlightedTGID || totalItems <= MAX_FULL_WIDTH_PRODUCT_CARDS;
 
 	const FULL_WIDTH_SLICE_LENGTH = productIds.length > 3 ? 2 : 3;
 	const GRID_SLICE_LENGTH = productIds.length <= 7 ? 7 : 6;
@@ -136,7 +136,7 @@ const ExperiencesSection = (props: any) => {
 
 	return (
 		<section className={styles.root}>
-			<Conditional if={totalItems <= MAX_FULL_WIDTH_PRODUCT_CARDS}>
+			<Conditional if={shouldShowFullWidthCards}>
 				<div
 					ref={firstContainerRef}
 					className={cx(
@@ -145,7 +145,7 @@ const ExperiencesSection = (props: any) => {
 					)}
 				>
 					{firstFullWidthBatch.map(
-						(productId: string, index: number) => (
+						(productId: number, index: number) => (
 							<FullWidthProductCard
 								key={productId}
 								id={productId}
@@ -155,6 +155,10 @@ const ExperiencesSection = (props: any) => {
 								lineClampDefault={6}
 								pageType={PAGE_TYPE.DAY_TRIPS_COLLECTION}
 								collectionsInfo={collectionsInfo}
+								userPickPinnedCard={
+									hasValidHighlightedTGID &&
+									productId === highlightTGID
+								}
 							/>
 						),
 					)}
@@ -169,7 +173,7 @@ const ExperiencesSection = (props: any) => {
 						)}
 					>
 						{secondFullWidthBatch.map(
-							(productId: string, index: number) => (
+							(productId: number, index: number) => (
 								<FullWidthProductCard
 									key={productId}
 									id={productId}
@@ -181,6 +185,10 @@ const ExperiencesSection = (props: any) => {
 									lineClampDefault={6}
 									pageType={PAGE_TYPE.DAY_TRIPS_COLLECTION}
 									collectionsInfo={collectionsInfo}
+									userPickPinnedCard={
+										hasValidHighlightedTGID &&
+										productId === highlightTGID
+									}
 								/>
 							),
 						)}
@@ -188,7 +196,7 @@ const ExperiencesSection = (props: any) => {
 				</Conditional>
 			</Conditional>
 
-			<Conditional if={totalItems > MAX_FULL_WIDTH_PRODUCT_CARDS}>
+			<Conditional if={!shouldShowFullWidthCards}>
 				<div
 					ref={firstContainerRef}
 					className={cx(
@@ -198,7 +206,7 @@ const ExperiencesSection = (props: any) => {
 				>
 					<CardGrid
 						cards={firstGridBatch.map(
-							(productId: string, index: number) => ({
+							(productId: number, index: number) => ({
 								id: productId,
 								productCardPosition: index + 1,
 								isDesktop: true,
@@ -224,7 +232,7 @@ const ExperiencesSection = (props: any) => {
 					>
 						<CardGrid
 							cards={secondGridBatch.map(
-								(productId: string, index: number) => ({
+								(productId: number, index: number) => ({
 									id: productId,
 									productCardPosition:
 										GRID_SLICE_LENGTH + index + 1,

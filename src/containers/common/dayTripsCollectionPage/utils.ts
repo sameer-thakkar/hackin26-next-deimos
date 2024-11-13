@@ -1,5 +1,9 @@
+import { getProductListDetails } from 'Utils/categoryUtils';
+
 import { ANALYTICS_PROPERTIES, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
+
+import { TExperiencesSectionProps } from './types';
 
 export const getJumpLinkItems = (hasReviews: boolean, isDesktop: boolean) => {
 	return [
@@ -41,4 +45,27 @@ export const getJumpLinkItems = (hasReviews: boolean, isDesktop: boolean) => {
 			},
 		},
 	];
+};
+
+export const getFilteredProductIdsByTTD = ({
+	productListInfo,
+	paginationParams,
+	hasValidHighlightedTGID,
+	highlightTGID,
+}: TExperiencesSectionProps) => {
+	const { productIds = [], totalItems } = getProductListDetails(
+		productListInfo,
+		paginationParams,
+	);
+
+	if (hasValidHighlightedTGID && highlightTGID) {
+		const idIndex = productIds.indexOf(highlightTGID);
+
+		if (idIndex > -1) {
+			const highlightedTGID = productIds.splice(idIndex, 1)[0];
+			productIds.unshift(highlightedTGID);
+		}
+	}
+
+	return { productIds, totalItems };
 };
