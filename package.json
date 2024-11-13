@@ -29,7 +29,8 @@
 		"test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
 		"jest-preview": "jest-preview",
 		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx .",
-		"type-check": "tsc --noEmit"
+		"type-check": "tsc --noEmit",
+		"remove-unused-constants": "node codemod/collectConstants.js"
 	},
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",

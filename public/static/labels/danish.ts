@@ -1,287 +1,255 @@
 import { DA as DA_AQUA } from '@headout/aqua/src/constants/labels/danish';
 
 export const DA = {
-	...DA_AQUA,
-	OR: 'eller',
-	AT: 'kl.',
-	CTP_CFP_NOT_IN_YOUR_CITY: 'Ikke i din by?',
-	CTP_CFP_FRET_NOT: 'Bare rolig: Der er mere at vælge imellem',
-	CTP_CFP_BESTSELLERS: {
-		title: 'Bestseller',
-		description: 'Gennemse vores mest populære oplevelser nu',
-	},
-	BROWSE_BY_CATEGORIES: 'Gennemse efter kategori',
-	CTP_CFP_COLLECTIONS: {
-		title: 'Samlinger',
-		description: 'Find oplevelser baseret på disse temaer',
-	},
-	CTP_CFP_TOP_TEN_EXP: 'Top 10 over oplevelser',
-	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'De mest populære oplevelser i {0}',
-		description: 'Håndplukkede, kuraterede aktiviteter til netop dig',
-	},
-	CITY_PAGE_TOP_EXP: 'De mest populære oplevelser',
-	CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
-	ONE_EXP_TO_EXPLORE: '{0} oplevelse at udforske',
-	TOTAL_EXPS_TO_EXPLORE: '{0} oplevelser at udforske',
-	FILTER_POPUP: 'Filter',
-	CLEAR_ALL: 'Ryd alt',
-	CTP_CFP_THIS_WEEK_ONLY: 'Kun i denne uge',
-	CTP_CFP_RECENTLY_CHECKED: 'Du har tjekkede for nylig dette ud',
-	CTP_CFP_HEADOUT_PICKS: {
-		title: 'Headouts bedste anbefalinger',
-		description: 'Håndplukkede, kuraterede aktiviteter til netop dig',
-	},
-	CTP_STAY_AT_HOME_GIFT: {
-		title: 'Den perfekte gave, uden at skulle forlade hjemmet',
-		description:
-			'Leder du efter en perfekt gave til dine nærmeste, der både er fantastisk, sikker og nem at købe? Så værsgo.',
-		CTA: 'Kom i gang',
-	},
-	CP_SORT_POPULARITY: 'Mest populære',
-	CP_PICKED_FOR_YOU: 'Udvalgt til dig',
-	CP_PRICE_LOW_HIGH: 'Pris (lav til høj)',
-	CP_PRICE_HIGH_LOW: 'Pris (høj til lav)',
-	WHAT_CUSTOMERS_LOVE: 'Det er kunderne vilde med ved {0} i {1}',
-	CPEX_TITLE:
-		'Kan du ikke beslutte dig? Så vælg noget fra vores kuraterede liste',
-	CPEX_VIEW_ALL: 'Se alle oplevelser',
-	CPF_TITLE: 'Filtre',
-	CPF_SORT_BY: 'Sortér efter',
-	CPF_PRICE_RANGE: 'Prisinterval',
-	CPF_EVENT_TIME: 'Begivenhedens tidspunkt',
-	CPF_EVENT_DATE: 'Begivenhedens dato',
-	CPF_CTA: 'Anvend nu',
-	CPF_RESET: 'Nulstil filtre',
-	CPTF_MORNING: 'Morgen',
-	CPTF_NOON: 'Eftermiddag',
-	CPTF_EVE: 'Aften',
-	CPTF_NIGHT: 'Nat',
-	TIME_ONWARDS: 'fra kl. {0}',
-	FROM_TO_TIME: '{0} til {1}',
-	STICKY_FOOTER: {
+    ...DA_AQUA,
+    OR: 'eller',
+    AT: 'kl.',
+
+    CTP_CFP_TOP_EXP_IN_CITY: {
+        title: 'De mest populære oplevelser i {0}'
+    },
+
+    CITY_PAGE_TOP_EXP: 'De mest populære oplevelser',
+    CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
+    ONE_EXP_TO_EXPLORE: '{0} oplevelse at udforske',
+    TOTAL_EXPS_TO_EXPLORE: '{0} oplevelser at udforske',
+    CTP_CFP_RECENTLY_CHECKED: 'Du har tjekkede for nylig dette ud',
+
+    CTP_CFP_HEADOUT_PICKS: {
+        title: 'Headouts bedste anbefalinger'
+    },
+
+    CP_SORT_POPULARITY: 'Mest populære',
+    CP_PICKED_FOR_YOU: 'Udvalgt til dig',
+    CP_PRICE_LOW_HIGH: 'Pris (lav til høj)',
+    CP_PRICE_HIGH_LOW: 'Pris (høj til lav)',
+    CPEX_VIEW_ALL: 'Se alle oplevelser',
+    CPF_TITLE: 'Filtre',
+    CPF_SORT_BY: 'Sortér efter',
+    CPF_PRICE_RANGE: 'Prisinterval',
+    CPF_EVENT_TIME: 'Begivenhedens tidspunkt',
+    CPF_EVENT_DATE: 'Begivenhedens dato',
+    CPF_RESET: 'Nulstil filtre',
+    CPTF_MORNING: 'Morgen',
+    CPTF_NOON: 'Eftermiddag',
+    CPTF_EVE: 'Aften',
+    CPTF_NIGHT: 'Nat',
+    TIME_ONWARDS: 'fra kl. {0}',
+    FROM_TO_TIME: '{0} til {1}',
+
+    STICKY_FOOTER: {
 		HEADING: {
-			PROFILE: 'Profil',
-			CITIES: 'Byer',
-			EXPLORE: 'Udforsk',
-			COLLECTIONS: 'Samlinger',
-			SEARCH: 'Søg',
-			HELP: 'Hjælp',
-			MORE: 'Mere',
-			ACCOUNT: 'Konto',
-			CATEGORIES: 'Kategorier',
-			GETHELP: 'Få hjælp døgnet rundt',
-			COMPANY: 'Firma',
-			ACCEPTED_PAYMENTS: 'Vi accepterer',
-		},
+            CITIES: 'Byer',
+            EXPLORE: 'Udforsk',
+            SEARCH: 'Søg',
+            ACCOUNT: 'Konto',
+            CATEGORIES: 'Kategorier',
+            GETHELP: 'Få hjælp døgnet rundt',
+            ACCEPTED_PAYMENTS: 'Vi accepterer'
+        },
 	},
-	CFP_OUR_COLLECTIONS: 'Vores samlinger',
-	CT_HEADER: 'De mest populære byer',
-	BBC_BEST_DISCOUNT: 'Op til {0} % rabat',
-	BBC_SAVE_DISCOUNT: 'Du sparer {0} %',
-	BBC_CTA_SELECT_DATE: 'Vælg en dato',
-	BBC_CTA_PICK_DATE: 'Vælg en dato',
-	BBC_BEST_PRICE: 'Garanti for bedste pris',
-	BBC_CASHBACK_INFO:
+
+    CT_HEADER: 'De mest populære byer',
+    BBC_SAVE_DISCOUNT: 'Du sparer {0} %',
+    BBC_CTA_SELECT_DATE: 'Vælg en dato',
+    BBC_CTA_PICK_DATE: 'Vælg en dato',
+    BBC_BEST_PRICE: 'Garanti for bedste pris',
+
+    BBC_CASHBACK_INFO:
 		'Du får {0} cashback, når du booker denne oplevelse. Din cashback vil automatisk blive indsat på din Headout-konto og kan bruges til enhver fremtidig booking med Headout.',
-	BBC_LOGIN_INFO:
+
+    BBC_LOGIN_INFO:
 		'Tilmeld dig for at få {0} cashback som Headout-points. Brug dem til at spare penge på din næste oplevelse. Gyldige for altid.',
-	ONLINE: 'Online',
-	LAST_ENTRY: 'sidste adgang',
-	CLOSED: 'Lukket',
-	OPERATING_HOURS: 'Åbningstid',
-	SELECT_SCHEDULE: 'Vælg tidsplan',
-	OPEN_TODAY: 'Åben i dag: kl. {0} - {1}',
-	OPENS_ON: 'Åbner: {0} {1}',
-	PRODUCT_CARD: {
+
+    LAST_ENTRY: 'sidste adgang',
+    CLOSED: 'Lukket',
+    OPERATING_HOURS: 'Åbningstid',
+    SELECT_SCHEDULE: 'Vælg tidsplan',
+
+    PRODUCT_CARD: {
 		CASHBACK: '{0} cashback',
 		SAVE: 'Spar {0} %',
 		YOUR_PICK: 'Dit valg',
 	},
-	CBB_CHECK_AVAIL: 'Tjek tilgængelighed',
-	CBB_BOOK_NOW: 'Book nu',
-	CBB_CTA: 'Kom i gang',
-	PPSC_CONTACT_TITLE: 'Har du nogen spørgsmål?',
-	PPSC_CONTACT_DESC:
+
+    CBB_CHECK_AVAIL: 'Tjek tilgængelighed',
+    CBB_BOOK_NOW: 'Book nu',
+    PPSC_CONTACT_TITLE: 'Har du nogen spørgsmål?',
+
+    PPSC_CONTACT_DESC:
 		'Du er velkommen til at kontakte vores support døgnet rundt.',
-	PPHP_PITCH_1:
+
+    PPHP_PITCH_1:
 		'En pålidelig platform, der bruges af 100.000+ mennesker hver måned',
-	PPHP_PITCH_2: 'Få de laveste priser og billetter til sidste øjeblik',
-	PPHP_PITCH_3: 'Se og læs mere om mere end 10.000 forskellige oplevelser',
-	PPHP_PITCH_4: 'Se verificerede anmeldelser og professionelle billeder',
-	PPPR_SEE_TOP: 'Se de bedste anmeldelser',
-	RATINGS: {
+
+    PPHP_PITCH_2: 'Få de laveste priser og billetter til sidste øjeblik',
+    PPHP_PITCH_3: 'Se og læs mere om mere end 10.000 forskellige oplevelser',
+    PPHP_PITCH_4: 'Se verificerede anmeldelser og professionelle billeder',
+
+    RATINGS: {
 		singular: 'bedømmelse',
 		plural: 'bedømmelser',
 	},
-	PPD_MOBILE_TICKET: 'Mobilbillet',
-	PPD_HOTEL_PICKUP: 'Afhentning på hotellet',
-	PPD_INSTANT_CONFIRMATION: 'Øjeblikkelig bekræftelse',
-	PPD_SKIP_LINE: 'Spring køen over',
-	PPD_FLEXI_DATE: 'Fleksible datoer',
-	FLEXIBLE_DURATION: 'Fleksibel varighed',
-	PPD_FLEXIBLE_DURATION: 'Gå på opdagelse i dit eget tempo',
-	PPD_FLEXIBLE_DURATION_SUBTEXT:
+
+    PPD_MOBILE_TICKET: 'Mobilbillet',
+    PPD_HOTEL_PICKUP: 'Afhentning på hotellet',
+    PPD_INSTANT_CONFIRMATION: 'Øjeblikkelig bekræftelse',
+    PPD_SKIP_LINE: 'Spring køen over',
+    FLEXIBLE_DURATION: 'Fleksibel varighed',
+    PPD_FLEXIBLE_DURATION: 'Gå på opdagelse i dit eget tempo',
+
+    PPD_FLEXIBLE_DURATION_SUBTEXT:
 		'Vælg dit starttidspunkt, men bliv så længe du vil',
-	PPD_FREE_CANCEL: 'Gratis afbestilling',
-	PPD_AUDIO_GUIDE: 'Audioguide',
-	PPD_AUDIO_GUIDE_SUBTEXT:
+
+    PPD_FREE_CANCEL: 'Gratis afbestilling',
+    PPD_AUDIO_GUIDE: 'Audioguide',
+
+    PPD_AUDIO_GUIDE_SUBTEXT:
 		'Gør din oplevelse endnu bedre med en flersproget audioguide',
-	PPD_GUIDED_TOUR: 'Guidet tur',
-	PPD_RETURN_TRANSFERS: 'Transport inkluderet',
-	PPD_MEALS_INCLUDED: 'Måltider inkluderet',
-	PPD_MEALS_INCLUDED_SUBTEXT:
+
+    PPD_GUIDED_TOUR: 'Guidet tur',
+    PPD_RETURN_TRANSFERS: 'Transport inkluderet',
+    PPD_MEALS_INCLUDED: 'Måltider inkluderet',
+
+    PPD_MEALS_INCLUDED_SUBTEXT:
 		'Forkæl dig selv med et overdådigt måltid som en del af din oplevelse',
-	PPD_VALIDITY: 'Forlænget gyldighed',
-	PPD_GROUP_SIZE: 'Gruppestørrelse {0}',
-	PPD_VIEW_TIMINGS: 'Se tidspunkter',
-	PPD_OPEN_TODAY: 'Har åbent i dag',
-	PPD_OPENS_TOMORROW: 'Åbner i morgen',
-	PPD_OPENS_ON: 'Åbner: {0}',
-	PPD_CLOSES_AT: 'Lukker kl. {0}',
-	PPD_EXTENDED_VALIDITY:
+
+    PPD_VALIDITY: 'Forlænget gyldighed',
+    PPD_GROUP_SIZE: 'Gruppestørrelse {0}',
+    PPD_VIEW_TIMINGS: 'Se tidspunkter',
+    PPD_OPEN_TODAY: 'Har åbent i dag',
+    PPD_OPENS_TOMORROW: 'Åbner i morgen',
+    PPD_OPENS_ON: 'Åbner: {0}',
+
+    PPD_EXTENDED_VALIDITY:
 		'Brug billetten når som helst inden den {0} uden at skulle forpligte dig til en dato i dag',
-	GET_CASHBACK: 'Få {0} cashback',
-	GET_CASHBACK_LONG: 'Få {0} cashback ved booking af denne oplevelse',
-	GET_CASHBACK_HEADER: 'Få {0} cashback som Headout-points',
-	GET_CASHBACK_INFO: 'Brug dem til at spare endnu mere på din næste booking',
-	EXTENDED_VALIDITY: 'Udvidet gyldighed',
-	PP_HEADING_HIGHLIGHTS: 'Højdepunkter',
-	PP_HEADING_INCLUSIONS: 'Inkluderet',
-	PP_HEADING_EXCLUSIONS: 'Ikke inkluderet',
-	PP_HEADING_ADD_INFO: 'Yderligere information',
-	PP_HEADING_SIMILAR_PROD: 'Andre oplevelser, der minder om {0}',
-	PP_HEADING_MY_TICKETS: 'Mine billetter',
-	PP_HEADING_WHERE: 'Hvor?',
-	PP_LABEL_VIEW_GMAP: 'Se i Google Maps',
-	PP_TRENDING: 'Tendenser',
-	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+
+    GET_CASHBACK: 'Få {0} cashback',
+    GET_CASHBACK_LONG: 'Få {0} cashback ved booking af denne oplevelse',
+    GET_CASHBACK_HEADER: 'Få {0} cashback som Headout-points',
+    GET_CASHBACK_INFO: 'Brug dem til at spare endnu mere på din næste booking',
+    PP_HEADING_HIGHLIGHTS: 'Højdepunkter',
+    PP_HEADING_INCLUSIONS: 'Inkluderet',
+    PP_HEADING_EXCLUSIONS: 'Ikke inkluderet',
+    PP_HEADING_ADD_INFO: 'Yderligere information',
+    PP_HEADING_MY_TICKETS: 'Mine billetter',
+    PP_HEADING_WHERE: 'Hvor?',
+    PP_LABEL_VIEW_GMAP: 'Se i Google Maps',
+    PP_TRENDING: 'Tendenser',
+
+    PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
 		'Nogle dele af denne side er blevet automatisk oversat.',
-	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+
+    PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
 		'Indholdet på denne side er på originalsproget.',
-	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+
+    PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
 		'Se det originale indhold på engelsk',
-	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+
+    PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Se det oversatte indhold på {0}',
-	PP_SCROLL_TO_TOP: 'Rul op til toppen',
-	PPRM_READ_MORE: '+ Læs mere',
-	PPRS_RATINGS_AND_REVIEWS: 'Bedømmelser og anmeldelser',
-	PPRS_REVIEWS_WITH_COUNT: 'Bedømmelser og anmeldelser ({0})',
-	PPPR_SHOW_MORE_CTA: 'Vis flere anmeldelser',
-	PPPR_OUT_OF_5: 'ud af 5',
-	PPRS_AGGREGATED_COUNTRIES:
+
+    PP_SCROLL_TO_TOP: 'Rul op til toppen',
+    PPRM_READ_MORE: '+ Læs mere',
+    PPRS_RATINGS_AND_REVIEWS: 'Bedømmelser og anmeldelser',
+    PPPR_SHOW_MORE_CTA: 'Vis flere anmeldelser',
+
+    PPRS_AGGREGATED_COUNTRIES:
 		'Gæster fra <strong>{0}</strong> og <strong>over {1} andre lande</strong> var vilde med denne oplevelse',
-	RATING_LEVEL: {
+
+    RATING_LEVEL: {
 		'1': 'Forfærdelig',
 		'2': 'Dårlig',
 		'3': 'Gennemsnitlig',
 		'4': 'Rigtig god',
 		'5': 'Fremragende',
 	},
-	PPPR_LOAD_MORE: 'Indlæs {0} flere anmeldelser',
-	CUSTOMER_REVIEWS: '{0} kundeanmeldelser',
-	REVIEW_COUNT: '{0} anmeldelser',
-	FILTER: 'Filter',
-	SORT_BY: 'Sortér efter',
-	MOST_RELEVANT: 'Mest relevant',
-	RATING_HIGH_TO_LOW: 'Bedømmelse: høj til lav',
-	RATING_LOW_TO_HIGH: 'Bedømmelse: lav til høj',
-	TOP_REVIEWS: 'De bedste anmeldelser',
-	APPLY: 'Anvend',
-	RESET: 'Nulstil',
-	SEE_MORE: 'Se mere',
-	SEE_LESS: 'Se mindre',
-	MORE_PHOTO: 'flere',
-	MORE_PHOTOS: 'flere',
-	VIEW_ALL_IMAGES: 'Se alle billeder',
-	PBTI_TITLE_1: '100 % SIKRE BETALINGER',
-	PBTI_TITLE_2: 'TRUSTPAY',
-	PBTI_TITLE_3: 'HAR DU SPØRGSMÅL?',
-	PBTI_TITLE_4: 'BOOK PÅ FARTEN',
-	PBTI_DESC_1: 'Alle større kredit- og betalingskort accepteres',
-	PBTI_DESC_2: '100 % betalingsbeskyttelse og garanti for den bedste pris',
-	PBTI_DESC_3:
+
+    REVIEW_COUNT: '{0} anmeldelser',
+    SORT_BY: 'Sortér efter',
+    MOST_RELEVANT: 'Mest relevant',
+    RATING_HIGH_TO_LOW: 'Bedømmelse: høj til lav',
+    RATING_LOW_TO_HIGH: 'Bedømmelse: lav til høj',
+    APPLY: 'Anvend',
+    RESET: 'Nulstil',
+    SEE_MORE: 'Se mere',
+    SEE_LESS: 'Se mindre',
+    VIEW_ALL_IMAGES: 'Se alle billeder',
+    PBTI_TITLE_1: '100 % SIKRE BETALINGER',
+    PBTI_TITLE_2: 'TRUSTPAY',
+    PBTI_TITLE_3: 'HAR DU SPØRGSMÅL?',
+    PBTI_TITLE_4: 'BOOK PÅ FARTEN',
+    PBTI_DESC_1: 'Alle større kredit- og betalingskort accepteres',
+    PBTI_DESC_2: '100 % betalingsbeskyttelse og garanti for den bedste pris',
+
+    PBTI_DESC_3:
 		'Chat direkte med vores lokale eksperter døgnet rundt, eller se vores ofte stillede spørgsmål',
-	PBTI_DESC_4:
+
+    PBTI_DESC_4:
 		'Download appen, og få tilbud, der kun findes i appen, lige ved hånden',
-	YES: 'Ja',
-	NO: 'Nej',
-	PPMI_MISSING_ANY_INFO: 'Brug for andre oplysninger?',
-	PPMO_LET_US_KNOW: 'Fortæl os, hvad der mangler, via',
-	PPMI_CHAT: 'Chat',
-	PPMI_THANKS: 'Tak for din feedback.',
-	VP_SEAT: {
-		singular: 'Plads',
-		plural: 'Pladser',
-	},
-	VP_UNDO: 'FORTRYD',
-	VP_SEAT_REMOVED: 'er blevet fjernet',
-	VP_TITLE_DATE: 'Begivenhedens dato',
-	VP_TITLE_SELECT_DATE: 'Vælg en dato',
-	VP_TITLE_TIME: 'Dit starttidspunkt',
-	VP_TITLE_SHOWTIME: 'Vælg et tidspunkt for forestillingen',
-	VP_TITLE_SELECT_TIME: 'Vælg dit starttidspunkt',
-	VP_TITLE_SELECT_TIME_SLOT: 'Vælg et tidspunkt',
-	VP_TITLE_TWO_PART_TIME_SLOT: 'Show i to dele',
-	VP_TITLE_SELECT_PREFERENCE: 'Vælg din præference',
-	VP_DATE_CHANGED: 'Den valgte dato er blevet ændret til',
-	BOOKING_PAGE_TIME: {
+
+    YES: 'Ja',
+    NO: 'Nej',
+    PPMI_MISSING_ANY_INFO: 'Brug for andre oplysninger?',
+    PPMO_LET_US_KNOW: 'Fortæl os, hvad der mangler, via',
+    PPMI_CHAT: 'Chat',
+    PPMI_THANKS: 'Tak for din feedback.',
+    VP_TITLE_DATE: 'Begivenhedens dato',
+    VP_TITLE_SELECT_DATE: 'Vælg en dato',
+    VP_TITLE_TIME: 'Dit starttidspunkt',
+    VP_TITLE_SHOWTIME: 'Vælg et tidspunkt for forestillingen',
+    VP_TITLE_SELECT_TIME_SLOT: 'Vælg et tidspunkt',
+    VP_TITLE_SELECT_PREFERENCE: 'Vælg din præference',
+    VP_DATE_CHANGED: 'Den valgte dato er blevet ændret til',
+
+    BOOKING_PAGE_TIME: {
 		HOUR: ' time',
 		HOURS: ' timer',
 		MINUTE: ' minut',
 		MINUTES: ' minutter',
 	},
-	SOLD_OUT: 'Udsolgt',
-	REMOVE: 'Fjern',
-	VP_TICKET_UNAVAILABLE: {
-		normal: 'Billetter ikke tilgængelige ',
-		withDate: 'Der er ikke nogen billetter til den {0}',
-	},
-	VPDB_TODAY: 'I dag',
-	VPDB_TOM: 'I morgen',
-	VPTS_SHOW_TIME: 'Forestillingens tidspunkt:',
-	VPSM_SEATS: 'Pladser',
-	VPSM_YOUR_SEATS: 'Vælg en plads',
-	VPSM_SEATS_SELECTED: {
+
+    SOLD_OUT: 'Udsolgt',
+    REMOVE: 'Fjern',
+    VPDB_TODAY: 'I dag',
+    VPDB_TOM: 'I morgen',
+    VPSM_YOUR_SEATS: 'Vælg en plads',
+
+    VPSM_SEATS_SELECTED: {
 		SINGLE: '{0} plads valgt',
 		PLURAL: '{0} pladser valgt',
 	},
-	VPSM_LOADING_SEATS: 'Indlæser pladser ...',
-	VPSM_SELECT_SEATS: 'Vælg pladser på pladsoversigten for at fortsætte.',
-	VPSM_SEAT_ADDED: 'Plads tilføjet',
-	VPSM_SEAT_REMOVED: 'Plads fjernet',
-	VPSM_SEAT_SOLD_OUT:
-		'Pladserne er udsolgt. Prøv venligst en anden dato/et andet tidspunkt',
-	VPSM_ISI:
+
+    VPSM_SEAT_REMOVED: 'Plads fjernet',
+
+    VPSM_ISI:
 		'Vores intelligente system vælger automatisk de bedste pladser i den sektion, du har valgt.',
-	HORIZONTAL_DATE_LIST: {
+
+    HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Flere datoer',
 		FOOTNOTE: 'Alle priser er i {0}',
 		WHICH_DAY: 'Hvilken dag?',
 	},
-	TIMELIST_TIMEZONE_DISCLAIMER: '*Starttidspunktet er i din tidszone {0}',
-	VPTLI_ENTER_INFO: 'Kom ind når som helst inden for åbningstiden',
-	VPPI_DISCOUNT: '{0} % RABAT',
-	VPVI_TICKETS_LEFT: 'Kun {0} billetter tilbage',
-	VPVI_TICKET_LEFT: 'Kun 1 billet tilbage',
-	VPVI_SELLING_FAST: 'Skynd dig, der bliver hurtigt udsolgt!',
-	VPVI_NEXT_AVAIL: 'næste tilgængelige tidpunkt:',
-	VPVI_FLEX_ENTRY: 'Fleksibel adgang',
-	VPVI_FREE_AUDIOGUIDE: 'Gratis audioguide',
-	VPVD_FIXED: 'Varighed: {0}',
-	VPVD_FIX_FLEXI: 'Varighed: Fleksibel varighed',
-	VPVD_FLEXI_FLEXI: 'Varighed: Så længe du har lyst',
-	VPVS_STARTS: 'Begynder: {0}',
-	STARTS_AT: 'Begynder kl. {0}',
-	OPENS_AT: 'Åbner kl. {0}',
-	VPVS_CLOSES: 'Lukker: {0}',
-	VPVS_CLOSES_AT: 'Lukker kl. {0}',
-	VPVS_OPERATING_HOURS: 'Åbningstid:\nkl. {0} - {1}',
-	SAVE_PERCENT: 'Spar {0} %',
-	SAVE_UPTO_PERCENT: 'Spar op til {0} %',
-	NEXT: 'Næste',
-	PREVIOUS: 'Forrige',
-	ITINERARY: {
+
+    VPTLI_ENTER_INFO: 'Kom ind når som helst inden for åbningstiden',
+    VPPI_DISCOUNT: '{0} % RABAT',
+    VPVI_TICKETS_LEFT: 'Kun {0} billetter tilbage',
+    VPVI_TICKET_LEFT: 'Kun 1 billet tilbage',
+    VPVI_SELLING_FAST: 'Skynd dig, der bliver hurtigt udsolgt!',
+    VPVI_NEXT_AVAIL: 'næste tilgængelige tidpunkt:',
+    VPVI_FLEX_ENTRY: 'Fleksibel adgang',
+    VPVD_FIXED: 'Varighed: {0}',
+    VPVD_FIX_FLEXI: 'Varighed: Fleksibel varighed',
+    VPVD_FLEXI_FLEXI: 'Varighed: Så længe du har lyst',
+    STARTS_AT: 'Begynder kl. {0}',
+    OPENS_AT: 'Åbner kl. {0}',
+    VPVS_CLOSES_AT: 'Lukker kl. {0}',
+    VPVS_OPERATING_HOURS: 'Åbningstid:\nkl. {0} - {1}',
+    SAVE_PERCENT: 'Spar {0} %',
+    NEXT: 'Næste',
+    PREVIOUS: 'Forrige',
+
+    ITINERARY: {
 		TAB: 'Rejseplan',
 		HEADING: 'Plan for oplevelsen',
 		VIEW_ITINERARY: 'Se planen',
@@ -336,51 +304,24 @@ export const DA = {
 			'Dit slutsted ville blive det samme som dit startsted',
 		ROUTES: 'Ruter',
 	},
-	BPOC_STATUS: {
-		PENDING: {
-			bookingProcessStatus: 'Reservation i gang',
-			statusText: 'Billetterne blev mailet!',
-		},
-		COMPLETED: {
-			bookingProcessStatus: 'Reservation behandlet',
-			statusText: 'Billetterne blev mailet',
-		},
-		CANCELLED: {
-			bookingProcessStatus: 'Refunderet',
-			statusText: 'Reservation annulleret!',
-		},
-	},
-	BPOC_VIEW_RESERVATION: 'Se reservation',
-	BPOS_PAYMENT_CONFIRMED: 'Betaling bekræftet',
-	BPOS_PAYMENT_UNCAPTURED: {
-		STATUS: 'Afventer bekræftelse af betaling',
-		DESCRIPTION: 'Din betaling er endnu ikke blevet bekræftet',
-	},
-	ORDER_DETAILS_HEADERS: {
-		DATE: 'DATO FOR RESERVATION',
-		CONTACT: 'KONTAKTOPLYSNINGER',
-		SENT: 'BILLETTERNE BLEV SENDT TIL',
-		WILL_BE_SENT: 'BILLETTERNE VIL BLIVE SENDT TIL',
-		LOCATION: 'OPLEVELSENS PLACERING',
-		PAYMENT: 'BETALINGSMETODE',
-	},
-	COOKIE_CONSENT: {
-		STRIP_DESCRIPTION:
-			'Vi bruger cookies og lignende teknologier til mange formål, herunder for at kunne forbedre din oplevelse på vores websted og til reklameformål. Ved at klikke på "OK" accepterer du dette som beskrevet i vores {0}.',
-		COOKIE_POLICY: 'Cookiepolitik',
-		BASIC_DESCRIPTION:
+
+    COOKIE_CONSENT: {
+        BASIC_DESCRIPTION:
 			'Vi bruger cookies og lignende teknologier til mange formål, herunder for at kunne forbedre din oplevelse på vores websted og til reklameformål.',
-		MANAGE_PREFERENCES: 'Administrer',
-		COOKIES: 'Cookies:',
-		ACCEPT: 'OK',
-		PREFERNCES_SAVED: 'Dine præferencer er blevet gemt',
-		ALLOW_ALL: 'Tillad alle',
-		DENY_ALL: 'Afvis alle',
-		HEADING: 'Dit privatliv er vigtigt for os, altid',
-		DESCRIPTION:
-			'*   Cookies er små filer, som webstedet/platformen placerer på din computer, mobilenhed eller enhver anden elektronisk enhed, og som blandt andet indeholder oplysninger om din browserhistorik.\n*   Vi bruger forskellige typer cookies til at overvåge din brug af vores platform og gemme visse oplysninger, der yderligere hjælper os med at give dig mere personaliserede tjenester. Visse cookies kan blive placeret på din elektroniske enhed på grund af din brug af tjenester, der er tilgængelige på vores platform.\n*   Vi bruger overordnet set to forskellige sæt teknologier under denne overskrift:\n    *   **Cookies eller browsercookies.** Det er en lille fil, der automatisk gemmes på din elektroniske enhed, når du tilgår vores platform. Du kan indstille din browser til at afvise alle cookies. Hvis du ikke accepterer vores cookies, vil du muligvis ikke være i stand til at bruge visse dele af vores platform.\n    *   **Web-beacons.** Også kaldet klare gifs, pixeltags og single-pixel gifs, der er vedhæftet i forskellige dele af vores platform og vores e-mails, der giver os mulighed for at overvåge og forstå brugernes aktivitet.\n*   De cookies, der er gemt på din enhed, kan være "permanente cookies" eller "sessionscookies". Permanente cookies er dem, der forbliver på din enhed, selv når du går offline, mens sessionscookies automatisk slettes, så snart du lukker din webbrowser.\n*   Vi bruger både sessionscookies og permanente cookies til de formål, der er beskrevet nedenfor:\n    *   Nødvendige/essentielle cookies\n        *   _Type:_ Sessionscookies\n        *   _Formål:_ Disse cookies er afgørende for, at du kan få adgang til forskellige dele af platformen, og hvis du ikke tillader disse, kan du muligvis ikke tilgå de tjenester, der er tilgængelige på platformen. Disse cookies hjælper os desuden med at autentificere brugerne og forhindre enhver form for svigagtig aktivitet på platformen.\n    *   Cookiepolitik/Meddelelse om accept af cookies\n        *   _Type:_ Permanente cookies\n        *   _Formål:_ Disse cookies angiver, hvorvidt brugerne har accepteret brugen af cookies.\n    *   Funktionalitetscookies\n        *   _Type:_ Permanente cookies\n        *   _Formål:_ Disse cookies giver os mulighed for at huske de valg, du foretager, når du bruger platformen, f.eks. at huske dine loginoplysninger eller sprogpræferencer. Det overordnede formål med disse cookies er at give dig en mere personlig oplevelse, hver gang du bruger platformen.\n\nAlle begreber, der bruges ovenfor, er defineret i databeskyttelsespolitikken. Læs flere detaljer i [databeskyttelsespolitikken](/privacy-policy/)',
-	},
-	CP_PERSON_TYPES: {
+
+        MANAGE_PREFERENCES: 'Administrer',
+        COOKIES: 'Cookies:',
+        ACCEPT: 'OK',
+        PREFERNCES_SAVED: 'Dine præferencer er blevet gemt',
+        ALLOW_ALL: 'Tillad alle',
+        DENY_ALL: 'Afvis alle',
+        HEADING: 'Dit privatliv er vigtigt for os, altid',
+
+        DESCRIPTION:
+			'*   Cookies er små filer, som webstedet/platformen placerer på din computer, mobilenhed eller enhver anden elektronisk enhed, og som blandt andet indeholder oplysninger om din browserhistorik.\n*   Vi bruger forskellige typer cookies til at overvåge din brug af vores platform og gemme visse oplysninger, der yderligere hjælper os med at give dig mere personaliserede tjenester. Visse cookies kan blive placeret på din elektroniske enhed på grund af din brug af tjenester, der er tilgængelige på vores platform.\n*   Vi bruger overordnet set to forskellige sæt teknologier under denne overskrift:\n    *   **Cookies eller browsercookies.** Det er en lille fil, der automatisk gemmes på din elektroniske enhed, når du tilgår vores platform. Du kan indstille din browser til at afvise alle cookies. Hvis du ikke accepterer vores cookies, vil du muligvis ikke være i stand til at bruge visse dele af vores platform.\n    *   **Web-beacons.** Også kaldet klare gifs, pixeltags og single-pixel gifs, der er vedhæftet i forskellige dele af vores platform og vores e-mails, der giver os mulighed for at overvåge og forstå brugernes aktivitet.\n*   De cookies, der er gemt på din enhed, kan være "permanente cookies" eller "sessionscookies". Permanente cookies er dem, der forbliver på din enhed, selv når du går offline, mens sessionscookies automatisk slettes, så snart du lukker din webbrowser.\n*   Vi bruger både sessionscookies og permanente cookies til de formål, der er beskrevet nedenfor:\n    *   Nødvendige/essentielle cookies\n        *   _Type:_ Sessionscookies\n        *   _Formål:_ Disse cookies er afgørende for, at du kan få adgang til forskellige dele af platformen, og hvis du ikke tillader disse, kan du muligvis ikke tilgå de tjenester, der er tilgængelige på platformen. Disse cookies hjælper os desuden med at autentificere brugerne og forhindre enhver form for svigagtig aktivitet på platformen.\n    *   Cookiepolitik/Meddelelse om accept af cookies\n        *   _Type:_ Permanente cookies\n        *   _Formål:_ Disse cookies angiver, hvorvidt brugerne har accepteret brugen af cookies.\n    *   Funktionalitetscookies\n        *   _Type:_ Permanente cookies\n        *   _Formål:_ Disse cookies giver os mulighed for at huske de valg, du foretager, når du bruger platformen, f.eks. at huske dine loginoplysninger eller sprogpræferencer. Det overordnede formål med disse cookies er at give dig en mere personlig oplevelse, hver gang du bruger platformen.\n\nAlle begreber, der bruges ovenfor, er defineret i databeskyttelsespolitikken. Læs flere detaljer i [databeskyttelsespolitikken](/privacy-policy/)'
+    },
+
+    CP_PERSON_TYPES: {
 		ADULT: {
 			singular: 'Voksen',
 			plural: 'Voksne',
@@ -562,60 +503,53 @@ export const DA = {
 			plural: 'Ikke-malaysiske børn',
 		},
 	},
-	CP_ABOVE_X_YEAR: 'Over {0} år',
-	CP_X_TO_Y_YEAR: '{0} til {1} år',
-	CP_UNDER_X_YEAR: 'Under {0} år',
-	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: {
+
+    CP_ABOVE_X_YEAR: 'Over {0} år',
+    CP_X_TO_Y_YEAR: '{0} til {1} år',
+    CP_UNDER_X_YEAR: 'Under {0} år',
+
+    CP_BREAKUP_SECTION_TYPES: {
+        CASHBACK: {
 			GUEST: 'Tilmeld dig, og få {0} cashback!',
 			LOGGED_IN: 'Du får {0} som cashback!',
 		},
-		CASHBACK_UNDERLINED: {
-			GUEST: '<u>Tilmeld dig</u>, og få {0} cashback!',
-			LOGGED_IN: 'Du får <u>{0} som cashback!</u>',
-		},
-		CASHBACK_BLOCK_HEADING: 'Du får {0} som Headout-points',
-		CASHBACK_BLOCK_SUBHEADING:
+
+        CASHBACK_UNDERLINED: {
+            LOGGED_IN: 'Du får <u>{0} som cashback!</u>'
+        },
+
+        CASHBACK_BLOCK_SUBHEADING:
 			'Brug din cashback til at booke oplevelser i mere end 80 byer over hele verden!',
-		COUPON_DISCOUNT: 'Rabatkupon',
-		DISCOUNT: 'Rabat',
-		WALLET: 'Wallet-points',
-		FEES: 'Gebyrer',
-		FEES_FOR: 'Gebyrer for {0}',
-		HEADOUT_PRO_DISCOUNT: 'Headout Pro-rabat',
-	},
-	CP_SELECT_NUMBER_OF_TIX: 'Vælg antal billetter',
-	MIN_PAX_MESSAGE: 'Vælg venligst mindst {0} billetter',
-	CP_ANY_AGE: 'Alle aldre',
-	CP_PAX_RATIO_VALIDATION_TEXT: 'Du skal have mindst {0} gæster.',
-	CP_VALIDATION_TEXT: {
+
+        DISCOUNT: 'Rabat',
+        FEES: 'Gebyrer',
+        FEES_FOR: 'Gebyrer for {0}'
+    },
+
+    CP_SELECT_NUMBER_OF_TIX: 'Vælg antal billetter',
+    MIN_PAX_MESSAGE: 'Vælg venligst mindst {0} billetter',
+    CP_ANY_AGE: 'Alle aldre',
+    CP_PAX_RATIO_VALIDATION_TEXT: 'Du skal have mindst {0} gæster.',
+
+    CP_VALIDATION_TEXT: {
 		SINGULAR: 'Vælg venligst mindst én billet for at fortsætte',
 		PLURAL: 'Vælg venligst mindst {0} billetter for at fortsætte',
 	},
-	CP_USER_DETAILS_FORM: 'Angiv gæsteoplysninger',
-	CP_SUBTEXT_DETAILS_FORM:
-		'Hvis du booker for en anden person, bedes du angive vedkommendes oplysninger',
-	CP_CONFIRM_BOOKING: 'BEKRÆFT MIN BOOKING',
-	CP_CTA: 'TIL SIDSTE TRIN',
-	CP_YOU_PAY: 'Du betaler {0}',
-	CP_RECEIVE_CASHBACK: 'Du vil modtage {0} cashback',
-	CP_CASHBACK_DESCRIPTION: {
-		line1: 'Denne oplevelse medfører en cashback-belønning til en værdi af',
-		line2: 'Din cashback vil automatisk blive indsat på din Headout-konto og kan bruges til enhver fremtidig booking med Headout.',
-		line3: 'Du skal være logget ind for at benytte dig af dette tilbud.',
-	},
-	CP_BILLABLE: {
+
+    CP_YOU_PAY: 'Du betaler {0}',
+    CP_RECEIVE_CASHBACK: 'Du vil modtage {0} cashback',
+
+    CP_BILLABLE: {
 		CURRENCY: 'Dit kort vil blive debiteret i {0}',
 		DESCRIPTION:
 			'Den pris, der vises her, er i {0} i henhold til den aktuelle omregningskurs. Dit kort vil blive debiteret i {1}.',
 	},
-	CP_TOTAL_PAYABLE: 'At betale i alt',
-	CPTI_ENCRYPTION: '256-bit-kryptering',
-	CPTI_BEST_PRICE: 'Garanti for bedste pris',
-	CPTI_SUPPORT: 'Support døgnet rundt',
-	CPTI_GENUINE: 'Ægte oplevelser',
-	CPCD_PROMO_CODE_APPLIED: 'Kampagnekode anvendt',
-	CPPT_ENTRIES: [
+
+    CP_TOTAL_PAYABLE: 'At betale i alt',
+    CPTI_SUPPORT: 'Support døgnet rundt',
+    CPCD_PROMO_CODE_APPLIED: 'Kampagnekode anvendt',
+
+    CPPT_ENTRIES: [
 		{
 			title: 'Apple',
 			description: '"Udvalgt som en af de bedste rejseapps i 2016"',
@@ -629,206 +563,165 @@ export const DA = {
 			description: '"Rejseappen, der åbner døre igennem din telefon."',
 		},
 	],
-	CPPC_HAVE_COUPON: 'Har du en kampagnekode?',
-	CPPC_ENTER_PROMO: 'Indtast kampagnekode',
-	CPPC_COUPON_CODE_COPIES: 'Kuponkode kopieret!',
-	CPPC_COPY_CODE: 'KOPIÉR KODE',
-	COPY: 'Kopiér',
-	COPIED: 'Kopieret',
-	CPPC_COPY_DISCOUNT_CODE: 'KOPIÉR  RABATKODE',
-	CPPC_TAP_TO_CODE: 'TRYK FOR AT KOPIERE',
-	CPPC_USE_CODE: {
-		withTitle: '{0} Brug koden {1} ved kassen',
-		withoutTitle: 'Brug koden <strong>{0}</strong> ved kassen',
-	},
-	CPPC_USE_CODE_CHECKOUT: {
-		WITH_TITLE: '{0} Brug koden {1} ved kassen',
-		WITHOUT_TITLE: 'Brug koden <strong>{0}</strong> ved kassen',
-	},
-	CPPC_USE_CODE_DISCOUNT: {
-		WITH_TITLE: '{0} Brug koden {1} for at få rabat.',
-		WITHOUT_TITLE: 'Brug koden <strong>{0}</strong> for at få rabat',
-	},
-	CPPC_APPLY: 'ANVEND',
-	CPPC_APPLIED: 'Anvendt',
-	CPPC_HURRY_OFFER_ENDS_IN: 'Skynd dig! Tilbuddet udløber om',
-	CPPC_HURRY_LIMITED_TIME:
+
+    CPPC_HAVE_COUPON: 'Har du en kampagnekode?',
+    CPPC_ENTER_PROMO: 'Indtast kampagnekode',
+    CPPC_COPY_CODE: 'KOPIÉR KODE',
+    COPY: 'Kopiér',
+    COPIED: 'Kopieret',
+
+    CPPC_USE_CODE: {
+        withoutTitle: 'Brug koden <strong>{0}</strong> ved kassen'
+    },
+
+    CPPC_USE_CODE_CHECKOUT: {
+        WITHOUT_TITLE: 'Brug koden <strong>{0}</strong> ved kassen'
+    },
+
+    CPPC_USE_CODE_DISCOUNT: {
+        WITHOUT_TITLE: 'Brug koden <strong>{0}</strong> for at få rabat'
+    },
+
+    CPPC_APPLY: 'ANVEND',
+    CPPC_APPLIED: 'Anvendt',
+
+    CPPC_HURRY_LIMITED_TIME:
 		'Skynd dig! Tilbuddet gælder kun i en begrænset periode.',
-	CPPC_LOGIN_BUTTON: 'Fortsæt med Facebook for at anvende kuponen',
-	CPPC_DISCOUNT_CASHBACK_APPLIED:
+
+    CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'Anvendt {0}. Du har sparet {1} og vil modtage {2} ekstra cashback',
-	CPPC_DISCOUNT_APPLIED: 'Anvendt {0}. Juhu, du sparede {1}! 🥳',
-	CPPC_CASHBACK_APPLIED: 'Anvendt {0}. Du vil modtage {1} ekstra cashback',
-	CPUD_YOUR_DETAILS: 'Angiv gæsteoplysninger',
-	CPUD_ENTER_DETAILS: 'Oplysninger om gæst',
-	LEAD_GUEST_DETAILS: 'Oplysninger om hovedgæst',
-	CPUD_EMAIL: {
-		description: 'Dine ordreoplysninger vil blive sendt hertil',
-		confirmationLabel: 'Bekræft e-mailadresse',
-		confirmationError: 'E-mailadresserne er ikke ens',
-	},
-	CPUD_YOUR_TICKETS_SENT_HERE: 'Dine ordreoplysninger vil blive sendt hertil',
-	CPUD_MENTION_COUNTRY: 'Angiv venligst landekoden',
-	CPUD_ERROR_NAME: 'Indtast venligst et gyldigt fuldt navn',
-	CPUD_ERROR_EMAIL: 'Tilføj et gyldigt e-mail-ID',
-	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'E-mailen indeholder ugyldige tegn',
-	CPUD_DROPDOWN_HELP: 'Søg efter eller vælg din mulighed',
-	CPUD_NAME_HELPER_TEXT: 'Skal stemme overens med ID',
-	USER_FIELDS_NAME_DESCRIPTION: 'Det samme som på gæstens ID',
-	USER_FIELDS_UNQIUE_NAME:
+
+    CPPC_DISCOUNT_APPLIED: 'Anvendt {0}. Juhu, du sparede {1}! 🥳',
+    CPPC_CASHBACK_APPLIED: 'Anvendt {0}. Du vil modtage {1} ekstra cashback',
+    CPUD_ENTER_DETAILS: 'Oplysninger om gæst',
+    LEAD_GUEST_DETAILS: 'Oplysninger om hovedgæst',
+    CPUD_YOUR_TICKETS_SENT_HERE: 'Dine ordreoplysninger vil blive sendt hertil',
+    CPUD_MENTION_COUNTRY: 'Angiv venligst landekoden',
+    CPUD_ERROR_NAME: 'Indtast venligst et gyldigt fuldt navn',
+    CPUD_ERROR_EMAIL: 'Tilføj et gyldigt e-mail-ID',
+    CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'E-mailen indeholder ugyldige tegn',
+    CPUD_DROPDOWN_HELP: 'Søg efter eller vælg din mulighed',
+    CPUD_NAME_HELPER_TEXT: 'Skal stemme overens med ID',
+
+    USER_FIELDS_UNQIUE_NAME:
 		'Der kan ikke være mere end én gæst med det samme navn.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Angiv venligst både dine for- og efternavne',
-	CPUD_ERROR_WEIGHT: 'Indtast venligst en gyldig vægt',
-	CPUD_ERROR_MAX_PAX: 'Det maksimale antal personer på denne tur er {0}',
-	CARD_HOLDER_NAME_ERROR: 'Tilføj navn, som det står på kortet',
-	CPUD_ENTER_VALID_CARD: 'Indtast et gyldigt kortnummer',
-	CPUD_MIN_CVV_ERROR: 'Skal være mindst tre tegn langt',
-	CPUD_EXPIRED_CARD_ERROR: 'Ugyldig udløbsdato',
-	CPUD_ERROR_VALUE: 'Kontrollér, at alle felter er udfyldt korrekt',
-	ERROR_IS_REQUIRED: 'Dette felt er obligatorisk',
-	SIGN_IN_TO_APPLY: {
+
+    PMPCMN_ADD_PMPCMN_FULL_NAME: 'Angiv venligst både dine for- og efternavne',
+    CPUD_ERROR_WEIGHT: 'Indtast venligst en gyldig vægt',
+    CPUD_ERROR_MAX_PAX: 'Det maksimale antal personer på denne tur er {0}',
+    CARD_HOLDER_NAME_ERROR: 'Tilføj navn, som det står på kortet',
+    CPUD_ENTER_VALID_CARD: 'Indtast et gyldigt kortnummer',
+    CPUD_MIN_CVV_ERROR: 'Skal være mindst tre tegn langt',
+    CPUD_EXPIRED_CARD_ERROR: 'Ugyldig udløbsdato',
+    CPUD_ERROR_VALUE: 'Kontrollér, at alle felter er udfyldt korrekt',
+    ERROR_IS_REQUIRED: 'Dette felt er obligatorisk',
+
+    SIGN_IN_TO_APPLY: {
 		message: 'Du skal {0} for at anvende denne kupon.',
 		sign_in: 'log ind',
 	},
-	CPUD_CARD_ERROR_NAME: 'Indtast venligst et gyldigt kortholdernavn',
-	CPUD_CARD_ERROR_NUMBER: 'Indtast venligst et gyldigt kortnummer',
-	CPUD_CARD_ERROR_MONTH: 'Ugyldig måned',
-	CPUD_CARD_ERROR_YEAR: 'Ugyldigt år',
-	CPUD_CARD_ERROR_CVV: 'Ugyldigt CVV-nummer',
-	PHONE_INPUT_FIELD: {
-		displayname: 'Telefonnummer',
-		prompt: 'Angiv venligst landekoden',
-		COUNTRY_CODE_PLACEHOLDER: 'Angiv landenavn eller landekode',
-		SEARCH_COUNTRY_CODE: 'Søg efter landekode',
-	},
-	CPCF_FIRST_NAME: {
-		displayname: 'Fornavn',
-		prompt: '',
-	},
-	CPCF_LAST_NAME: {
-		displayname: 'Efternavn',
-		prompt: '',
-	},
-	CPPM_CONTEXT_ERROR_BOARD: {
+
+    CPUD_CARD_ERROR_NAME: 'Indtast venligst et gyldigt kortholdernavn',
+    CPUD_CARD_ERROR_NUMBER: 'Indtast venligst et gyldigt kortnummer',
+    CPUD_CARD_ERROR_MONTH: 'Ugyldig måned',
+    CPUD_CARD_ERROR_YEAR: 'Ugyldigt år',
+    CPUD_CARD_ERROR_CVV: 'Ugyldigt CVV-nummer',
+
+    PHONE_INPUT_FIELD: {
+        displayname: 'Telefonnummer',
+        COUNTRY_CODE_PLACEHOLDER: 'Angiv landenavn eller landekode',
+        SEARCH_COUNTRY_CODE: 'Søg efter landekode'
+    },
+
+    CPPM_CONTEXT_ERROR_BOARD: {
 		title: 'Øv! Denne tid/pris er ikke længere tilgængelig',
 		description:
 			'Det ser ud til, at denne oplevelse er meget efterspurgt. Vil du være sød at prøve at booke den igen?',
 		ctxtext: 'BOOK IGEN',
 	},
-	PMPCMN_RATING: '{0}-stjernet bedømmelse af {1} kunder',
-	PMPCMN_FREE_CANCELLATION: 'Gratis afbestilling op til 24 timer',
-	PMPCMN_ENTER_PAYMENT_DETAILS: 'Indtast betalingsoplysninger',
-	PMPCMN_BOOK_TEXT: 'Booker du for en ven? Indtast vedkommendes oplysninger',
-	GUESTS: 'Gæster',
-	PMPCMN_WALLET_USED: 'Brugt points fra wallet',
-	PMPCMN_ENTER_DETAILS: 'Indtast dine oplysninger',
-	PMPCMN_NO_TICKETS_ERROR: 'Vælg venligst mindst én billet for at fortsætte',
-	PMPCMN_NO_TICKETS_MESSAGE: 'Der er ikke valgt nogen billet',
-	PMPCMN_CONFIRM_EMAIL: 'Bekræft e-mailadresse',
-	PMPCMN_VERIFY_EMAIL_ERROR: "Ups! E-mail-ID'erne er ikke ens",
-	PMPCMN_PHONE_NO_ERROR: 'Indtast venligst et gyldigt mobiltelefonnummer',
-	PMPCMN_NUMBER_ERROR: 'Tilføj en gyldig numerisk værdi',
-	PMPCMN_FULL_NAME: 'Fulde navn',
-	PMPCMN_CARD_SECURE_TEXT:
+
+    PMPCMN_RATING: '{0}-stjernet bedømmelse af {1} kunder',
+    GUESTS: 'Gæster',
+    PMPCMN_NO_TICKETS_ERROR: 'Vælg venligst mindst én billet for at fortsætte',
+    PMPCMN_NO_TICKETS_MESSAGE: 'Der er ikke valgt nogen billet',
+    PMPCMN_CONFIRM_EMAIL: 'Bekræft e-mailadresse',
+    PMPCMN_VERIFY_EMAIL_ERROR: "Ups! E-mail-ID'erne er ikke ens",
+    PMPCMN_PHONE_NO_ERROR: 'Indtast venligst et gyldigt mobiltelefonnummer',
+    PMPCMN_NUMBER_ERROR: 'Tilføj en gyldig numerisk værdi',
+    PMPCMN_FULL_NAME: 'Fulde navn',
+
+    PMPCMN_CARD_SECURE_TEXT:
 		'Dine kortoplysninger sikres ved hjælp af 2048-bit SSL-kryptering.',
-	CPUD_EMAIL_HELPER_TEXT: 'Vi sender dine billetter hertil',
-	CPUD_CONFIRM_EMAIL_HELPER_TEXT:
+
+    CPUD_EMAIL_HELPER_TEXT: 'Vi sender dine billetter hertil',
+
+    CPUD_CONFIRM_EMAIL_HELPER_TEXT:
 		'Bare for at sikre, at vi har forstået det rigtigt',
-	PHONE_HELPER_TEXT: {
+
+    PHONE_HELPER_TEXT: {
 		DEFAULT: 'Vi kan kontakte dig vedrørende opdateringer her',
 		WHATSAPP:
 			'Vi kan kontakte dig vedrørende bookingopdateringer her via sms/WhatsApp',
 	},
-	CPUD_ERROR: 'Fejl: ',
-	CPUD_ERROR_PHONE: 'Indtast venligst et gyldigt telefonnummer',
-	CP_CONFIRM_NAVIGATION:
+
+    CPUD_ERROR: 'Fejl: ',
+    CPUD_ERROR_PHONE: 'Indtast venligst et gyldigt telefonnummer',
+
+    CP_CONFIRM_NAVIGATION:
 		'Din booking er allerede i gang og vil blive påvirket, hvis du bevæger dig væk fra denne side.',
-	PMPCMN_PAYMENT_DETAILS: 'Tilføj betalingsoplysninger',
-	PMPCMN_LIKELY_TO_SELL_OUT: 'Bliver sandsynligvis udsolgt',
-	TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0}, {1} og {2}.',
-	PMPCMN_TERMS_1: 'Ved at klikke på "{0}" accepterer du vores ',
-	PMPCMN_TERMS_2: 'generelle vilkår',
-	PMPCMN_TERMS_3: 'og ',
-	PMPCMN_TERMS_4: 'databeskyttelsespolitik',
-	PMPCMN_PAY_PRICE: 'AT BETALE {0}',
-	PMP_TRUST_ENCRYPTION:
-		'Dine følsomme kortoplysninger krypteres ved hjælp af SSL før overførsel til vores sikre betalingstjenesteudbyder.',
-	PMP_HEADOUT_PROMISE: {
-		title: 'Headouts løfte',
-		description:
-			'Her hos Headout garanterer vi oplevelser af høj kvalitet, de bedste priser og en fantastisk kundeoplevelse. Hver eneste gang.',
-	},
-	PMP_CTA_CONFIRM: '{0} | BEKRÆFT',
-	PMP_CARD_NUMBER: {
-		title: 'Kortnummer',
-		hint: 'Indtast dit kortnummer',
-	},
-	PMP_CARD_EXPIRY: {
+
+    TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0}, {1} og {2}.',
+    PMPCMN_TERMS_2: 'generelle vilkår',
+    PMPCMN_TERMS_4: 'databeskyttelsespolitik',
+
+    PMP_CARD_NUMBER: {
+        title: 'Kortnummer'
+    },
+
+    PMP_CARD_EXPIRY: {
 		title: 'Udløbsdato',
 		hint: 'MM/ÅÅ',
 	},
-	PMP_CARD_CVV: {
-		title: 'CVV-nummer',
-		hint: '',
-	},
-	PMP_HOLDER_NAME: {
-		title: 'Navn på kortet',
-		hint: 'Indtast kortindehaverens navn',
-	},
-	PAYMENT_CARD: {
-		ERROR: {
-			INCOMPLETE: 'Ufuldstændige',
-			EXPIRED: 'Udløbet',
-		},
-	},
-	CONFIRMATION_PAGE_TITLE: 'Headout: Bekræftelsesside',
-	BOOKING_ID: 'BOOKING-ID',
-	CNFCM_THIS_IS_NOT_FINAL_TICKET:
-		'Dette er ikke din endelige billet. Du vil modtage en endelig bekræftelse via e-mail på',
-	CNFCM_SHARE_EXPERIENCE: 'Del denne oplevelse',
-	CNFCM_SHARE: {
-		FB: 'Del på Facebook',
-		TWITTER: 'Del på Twitter/X',
-		EMAIL: 'Del via e-mail',
-	},
-	CNF_ADD_TO_CALENDER: 'Tilføj til kalender',
-	CNF_ADD_TO_GOOGLE_CALENDER: 'Tilføj til Google-kalender',
-	CNF_ADD_TO_I_CALENDER: 'Tilføj til iCalendar',
-	CNF_CONTINUE: {
+
+    PMP_CARD_CVV: {
+        title: 'CVV-nummer'
+    },
+
+    PMP_HOLDER_NAME: {
+        title: 'Navn på kortet'
+    },
+
+    CONFIRMATION_PAGE_TITLE: 'Headout: Bekræftelsesside',
+    CNF_ADD_TO_CALENDER: 'Tilføj til kalender',
+
+    CNF_CONTINUE: {
 		TITLE: {
-			FACEBOOK: 'Fortsæt med Facebook',
-			GOOGLE: 'Fortsæt med Google',
-			APPLE: 'Fortsæt med Apple',
-			EMAIL: 'Fortsæt med e-mail',
-		},
+            GOOGLE: 'Fortsæt med Google',
+            APPLE: 'Fortsæt med Apple',
+            EMAIL: 'Fortsæt med e-mail'
+        },
 		DESCRIPTION:
 			'Få adgang til ordrestatus og mange flere ekstra cashbacks',
 	},
-	UPCOMING_MONTHS_STRIP: 'Ingen mulige datoer i {0}',
-	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Ingen mulige datoer i {0}',
-	LIMITED_DATES_AVAILABLE: 'Få datoer til rådighed',
-	NO_EARLY_DATES: 'Tidligere datoer er ikke tilgængelige',
-	HEADER_LOGIN_BOX: {
-		WHY_JOIN_HEADOUT: 'Hvorfor blive Headout-medlem?',
-		LOGIN_PITCH_1:
-			'Få eksklusive tilbud og rabatter, der kun tilbydes til vores medlemmer',
-		LOGIN_PITCH_2:
-			'Opret dine egne notifikationer, så du aldrig går glip af noget',
-		LOGIN_PITCH_3:
-			'Få personlige anbefalinger, og kom hurtigere igennem bookingprocessen',
-	},
-	CNFSM_YOU_GOT_CASHBACK: 'Juhu! Du har fået {0} cashback.',
-	JUST_MISSED_CASHBACK: 'Du er lige gået glip af en cashback på {0}!',
-	CLAIM_CASHBACK: 'Få din cashback',
-	CASHBACK_SIGN_IN:
+
+    UPCOMING_MONTHS_STRIP: 'Ingen mulige datoer i {0}',
+    UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Ingen mulige datoer i {0}',
+    LIMITED_DATES_AVAILABLE: 'Få datoer til rådighed',
+    CNFSM_YOU_GOT_CASHBACK: 'Juhu! Du har fået {0} cashback.',
+    JUST_MISSED_CASHBACK: 'Du er lige gået glip af en cashback på {0}!',
+    CLAIM_CASHBACK: 'Få din cashback',
+
+    CASHBACK_SIGN_IN:
 		'Få den tilbage ved at logge ind ved blot et enkelt tryk.',
-	CNF_CASHBACK_CONGRATS: 'Tillykke {0}!',
-	CNF_CASHBACK_ELIGIBLE: 'Du er berettiget til {0} cashback',
-	GMHS_WHY_HEADOUT: 'Hvorfor Headout?',
-	GWHS_TITLE_DESKTOP:
+
+    CNF_CASHBACK_CONGRATS: 'Tillykke {0}!',
+    CNF_CASHBACK_ELIGIBLE: 'Du er berettiget til {0} cashback',
+    GMHS_WHY_HEADOUT: 'Hvorfor Headout?',
+
+    GWHS_TITLE_DESKTOP:
 		'Vi har betjent mere end 32 millioner gæster, og vi er her for dig',
-	GWHS_TITLE_MOBILE: 'Hvorfor du kan sætte din lid til Headout?',
-	GWHS_ITEMS_DESKTOP: [
+
+    GWHS_ITEMS_DESKTOP: [
 		{
 			title: '32+ millioner',
 			description: 'glade kunder på tværs af 10.000+ oplevelser',
@@ -848,7 +741,8 @@ export const DA = {
 				'Har du spørgsmål? Chat direkte med lokale eksperter hvor som helst, når som helst',
 		},
 	],
-	GWHS_ITEMS_MOBILE: [
+
+    GWHS_ITEMS_MOBILE: [
 		{
 			title: '31+ millioner',
 			description: 'glade kunder på tværs af 10.000+ oplevelser',
@@ -863,15 +757,18 @@ export const DA = {
 			description: 'Udvalgt og anbefalet af de bedste brands',
 		},
 	],
-	DPCP_PRODUCT_NOT_FOUND: {
+
+    DPCP_PRODUCT_NOT_FOUND: {
 		withFilter: 'Der er ikke nogen produkter, der svarer til disse filtre.',
 		withoutFilter: 'Der er ingen produkter her.',
 	},
-	DPCP_SIDE_BAR_ALL_EXP: 'Alle oplevelser',
-	DPCP_SIDE_BAR_BEST_SELLING: 'Bedst sælgende oplevelser',
-	DPCP_SIDE_BAR_TRENDING_NOW: 'Populær lige nu',
-	PROFILE_PAGE: {
-		MARKUP_SECTION: {
+
+    DPCP_SIDE_BAR_ALL_EXP: 'Alle oplevelser',
+    DPCP_SIDE_BAR_BEST_SELLING: 'Bedst sælgende oplevelser',
+    DPCP_SIDE_BAR_TRENDING_NOW: 'Populær lige nu',
+
+    PROFILE_PAGE: {
+        MARKUP_SECTION: {
 			TITLE: 'Avancetype',
 			UPDATE_DESC: 'Opdater avanceværdi/-type',
 			PERCENTAGE: 'Avanceprocent',
@@ -881,22 +778,14 @@ export const DA = {
 				PERCENTAGE: 'Procent',
 			},
 		},
-		INVITE_SECTION: {
-			TITLE: 'Del med og inviter dine venner!',
-			TEXT: 'Giv en ven 10 $ på Headout, og få 10 $, når vedkommende booker hos os.',
-			INVITE_FRIENDS: 'Inviter venner',
-		},
-		HELP_SECTION: {
-			DESC: 'Hjælpen er kun et klik væk. Du kan også få svar på dine spørgsmål ved at benytte dig af vores hjælpesektion.',
-			LINK: 'Få hjælp',
-		},
-		CREDITS_SECTION: {
+
+        CREDITS_SECTION: {
 			EMPTY_CREDITS: {
-				TITLE: 'Headout-points',
-				NOTE: 'Du har nul point. Kom i gang med at købe oplevelser på Headout, og få points. Så enkelt er det.',
-				MESSAGE:
-					'Book din næste oplevelse, og begynd at optjene points.',
-			},
+                TITLE: 'Headout-points',
+
+                MESSAGE:
+					'Book din næste oplevelse, og begynd at optjene points.'
+            },
 			INFO: {
 				TITLE: 'Hvordan fungerer Headout-points?',
 				DESC: 'Du kan bruge disse points til at købe en hvilken som helst oplevelse på Headout hvor som helst i verden og spare penge. De vil automatisk blive anvendt ved kassen. Så hvad venter du på?',
@@ -905,48 +794,15 @@ export const DA = {
 			EXPLORE: 'Udforsk de mest populære byer',
 			BROWSE: 'Gennemse Headouts håndplukkede udvalg',
 		},
-		NO_RESERVATIONS: 'Du har ikke foretaget nogen reservationer endnu',
-		EXPLORE_NEW: 'Udforsk nye aktiviteter',
-		CITY: 'By',
-	},
-	DPWL_DESCRIPTION: 'Denne oplevelse er blevet føjet til din ønskeliste.',
-	DPWL_LOVE_THIS:
-		'Er du vild med det her? Det eneste, du skal gøre nu, er at logge ind med Facebook, så har vi din ønskeliste klar på nul komma fem.',
-	DPWL_PERSONALISE:
-		'Du kan personalisere dine lister ved at oprette en brugerdefineret ønskeliste nedenfor.',
-	DPBPOC_STATUS: {
-		PENDING: {
-			subStatusText: 'Vi har sendt dig en bekræftelse på {0}',
-			statusText: 'Reservation bekræftet!',
-		},
-		COMPLETED: {
-			subStatusText: 'Vi har sendt dig en bekræftelse på {0}',
-			statusText: 'Reservation bekræftet',
-		},
-		CANCELLED: {
-			subStatusText: 'Reservation annulleret!',
-			statusText: 'Reservation annulleret!',
-		},
-	},
-	DPBPOC_TEXT: {
-		PENDING:
-			'Dine reservationsoplysninger vil blive sendt til dig via e-mail kort efter købet.',
-		CANCELLED:
-			'Beløbet modtages inden for 2 til 7 dage afhængigt af din bank.',
-	},
-	DBPOC_OPEN_UNTIL: 'Åben indtil kl. {0}',
-	DPCP_ALL_SET: 'Så er du klar, {0}!',
-	DPCP_HOW_IT_WORKS: 'Sådan fungerer det',
-	DPCP_HANDPICK_ACTIVIY: {
-		title: 'Andre håndplukkede oplevelser kun til dig',
-		description: 'Fordi én af noget aldrig er nok.',
-	},
-	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Vælg en af nedenstående muligheder',
-	CPCB_ON_REQUEST: 'EFTER ANMODNING',
-	CPCB_PENDING: 'AFVENTER',
-	CPCB_CONFIRM_N_PAY: 'Bekræft og betal',
-	CPCB_COMPLETE_MY_BOOKING: 'GENNEMFØR MIN BOOKING',
-	CPCOR_LIMITED_AVAILABILITY: {
+
+        CITY: 'By'
+    },
+
+    DBPOC_OPEN_UNTIL: 'Åben indtil kl. {0}',
+    VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Vælg en af nedenstående muligheder',
+    CPCB_CONFIRM_N_PAY: 'Bekræft og betal',
+
+    CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Billetterne til denne dato er næsten udsolgt',
 		content: {
 			line1: 'På grund af stor efterspørgsel efter denne event bedes du kontakte vores kontaktcenter om den ved hjælp af nedenstående muligheder',
@@ -954,260 +810,201 @@ export const DA = {
 			line3: 'Der er ingen ventetid, hvis du ringer',
 		},
 	},
-	CPCF_EMAIL: {
-		displayname: 'E-mailadresse',
-		prompt: 'Dine ordreoplysninger vil blive sendt hertil',
-		confirmationPrompt: 'Bekræft venligst din e-mailadresse',
-		confirmationLabel: 'Bekræft e-mailadresse',
-		confirmationError: 'STEMMER IKKE OVERENS',
-	},
-	RP_REVIEWED_IN: 'Anmeldt den {0}',
-	RP_SHOW_ALL_REVIEWS: 'Vis alle anmeldelser',
-	RP_REVIEWS_FOR: 'Brugeranmeldelser af ',
-	BROWSE_PRODUCT: 'Gennemse produkt',
-	RP_OUT_OF_FIVE: 'ud af 5',
-	CPGNP_TICKETS: 'Billetter',
-	HD_CHANGE_PLANS: 'Har planerne ændret sig? Det er ikke noget problem.',
-	HD_FREE_CANCELLATION:
-		'GRATIS afbestilling op til {0} før din oplevelses start',
-	HD_BEST_SELLERS: 'Bestsellere',
-	HD_BROWSE_BY: 'Gennemse efter',
-	HD_HEADOUT_PICKS: 'Headouts håndplukkede udvalg',
-	FT_HEADOUT_EXPERIENCE:
-		'Headout er i færd med at skabe den måde, vi vil opleve vores byer på i fremtiden.',
-	FT_CONTACT_EMAIL: 'Du er velkommen til at kontakte os via e-mail',
-	FT_PRIVACY_POLICY: 'Databeskyttelsespolitik',
-	FT_TERMS_USE: 'Brugsvilkår',
-	FT_HUB: 'Forsyningspartner-hub',
-	FT_JOIN_HEADOUT: 'Bliv medlem af Headout',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Skabt med ❤️ over hele 🌎',
-	FT_SP_SUPPORT: 'Support til forsyningspartnere',
-	FT_STUDENT_GRADUATE_DISCOUNT: 'Student beans',
-	FT_HELP_CENTER: 'Hjælpecenter',
-	FT_CHAT: 'Chat med os',
-	FT_CALL: 'Ring til +13478970100',
-	FT_SUPPORT_MAIL: 'support@headout.com',
-	FT_ABOUT_US: 'Om os',
-	FT_OUR_STORY: 'Vores historie',
-	FT_CAREERS: 'Karriere',
-	FT_PRESS_MEDIA: 'Presse og medier',
-	FT_NEWSROOM: 'Nyhedsrum',
-	FT_COMPANY_BLOG: 'Virksomhedens blog',
-	FT_TRAVEL_BLOG: 'Rejseblog',
-	FT_HUB_SUPPLY: 'Hub | Forsyningspartner',
-	FT_EXP_PARTNERS: 'Oplev partnere',
-	FT_EXP_PROVIDERS: 'Udbydere af oplevelser',
-	FT_AFFILIATES_PORTAL: 'Tilknyttede virksomheder',
-	CREATORS_AND_INFLUENCERS: 'Content creators og influencere',
-	CREATOR_PARTNERSHIPS: 'Partnerskaber med content creators',
-	CMN_GO_HOME: 'Gå til start',
-	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'Om os',
-	CMN_SIGN_IN: 'Log ind',
-	CMN_DOWNLOAD_APP: 'Download app',
-	CMN_BACK: 'TILBAGE',
-	CMN_AWESOME: 'Fantastisk!',
-	CMN_NOTIFY_YOU: 'Vi giver dig besked.',
-	CMN_SEE_ALL: 'Se alle',
-	CMN_EDIT: 'REDIGER',
-	CMN_MODIFY: 'Ændr',
-	CMN_PROMO_CODE: 'Kampagnekode',
-	CMN_HEADOUT_DISCOUNT: 'Headout-rabat',
-	CART_DISCOUNT: '10 % rabat på indkøbskurven',
-	CMN_HEADOUT_WALLET: 'Headout-wallet',
-	CMN_FB_SIGN_IN: 'Log ind for at gennemføre bookingen hurtigere',
-	CMN_LIVE_CHAT:
+
+    CPCF_EMAIL: {
+        displayname: 'E-mailadresse'
+    },
+
+    RP_SHOW_ALL_REVIEWS: 'Vis alle anmeldelser',
+    HD_BEST_SELLERS: 'Bestsellere',
+    FT_PRIVACY_POLICY: 'Databeskyttelsespolitik',
+    FT_TERMS_USE: 'Brugsvilkår',
+    FT_MADE_WITH_LOVE_IN_HEADOUT: 'Skabt med ❤️ over hele 🌎',
+    FT_HELP_CENTER: 'Hjælpecenter',
+    FT_CHAT: 'Chat med os',
+    FT_CALL: 'Ring til +13478970100',
+    FT_SUPPORT_MAIL: 'support@headout.com',
+    FT_OUR_STORY: 'Vores historie',
+    FT_CAREERS: 'Karriere',
+    FT_NEWSROOM: 'Nyhedsrum',
+    FT_COMPANY_BLOG: 'Virksomhedens blog',
+    FT_TRAVEL_BLOG: 'Rejseblog',
+    FT_EXP_PROVIDERS: 'Udbydere af oplevelser',
+    FT_AFFILIATES_PORTAL: 'Tilknyttede virksomheder',
+    CREATORS_AND_INFLUENCERS: 'Content creators og influencere',
+    CMN_GO_HOME: 'Gå til start',
+    CMN_HEADOUT: 'Headout',
+    CMN_ABOUT_US: 'Om os',
+    CMN_SIGN_IN: 'Log ind',
+    CMN_DOWNLOAD_APP: 'Download app',
+    CMN_BACK: 'TILBAGE',
+    CMN_AWESOME: 'Fantastisk!',
+    CMN_NOTIFY_YOU: 'Vi giver dig besked.',
+    CMN_SEE_ALL: 'Se alle',
+    CMN_EDIT: 'REDIGER',
+    CMN_PROMO_CODE: 'Kampagnekode',
+    CMN_HEADOUT_DISCOUNT: 'Headout-rabat',
+    CMN_HEADOUT_WALLET: 'Headout-wallet',
+
+    CMN_LIVE_CHAT:
 		'Har du spørgsmål? Chat direkte med vores eksperter døgnet rundt',
-	CMN_NEED_HELP: 'HAR DU BRUG FOR HJÆLP?',
-	CMN_NEWLY_ARRIVED: 'Nyheder på siden',
-	CMN_NEW: 'Nyhed',
-	CMN_LOADING: 'Indlæser ... ',
-	CMN_UNAVAILABLE: 'Ikke tilgængelig',
-	FROM: 'fra',
-	CMN_SAVE_UPTO_PERCENT: 'Spar op til {0} %',
-	CMN_MORE: 'Mere',
-	CMN_NOW: 'Nu',
-	CMN_NOTE: 'BEMÆRK:',
-	CMN_PROCESSING: 'Behandler',
-	CMN_NEXT: 'NÆSTE',
-	CMN_SELECT: 'VÆLG',
-	CMN_SOLD_OUT: 'UDSOLGT',
-	CMN_BOOK: 'BOOK',
-	CMN_DETAILS: {
-		view: 'Se detaljer',
-		hide: 'Skjul detaljer',
-	},
-	CMN_COPY_LINK: 'Kopiér dette link',
-	CMN_PARTNERS: 'Partnere',
-	CMN_DOWNLOAD_HEADOUT: 'Download Headout-appen',
-	CMN_CONTACT: {
-		help: 'Hjælp',
-		text: 'Kontakt',
-		chat: 'Chat',
-		chatWithUs: 'Chat med os',
-		liveChat: 'Live chat',
-		call: 'Ring {0}',
-		callUs: 'Ring til os',
-		callUsAt: 'Ring til os på {0}',
-		callOurHelpline: 'Ring til vores døgnåbne hjælpelinje',
-		email: 'E-mail',
-		emailUs: 'Send os en e-mail',
-		facebookMessenger: 'Facebook Messenger',
-		whatsapp: 'WhatsApp',
-	},
-	HELP: 'Hjælp',
-	CMN_CLOSE: 'Luk',
-	PRODUCT_META_DESCRIPTION:
+
+    CMN_NEW: 'Nyhed',
+    CMN_UNAVAILABLE: 'Ikke tilgængelig',
+    FROM: 'fra',
+    CMN_SAVE_UPTO_PERCENT: 'Spar op til {0} %',
+    CMN_NOTE: 'BEMÆRK:',
+    CMN_NEXT: 'NÆSTE',
+    CMN_SELECT: 'VÆLG',
+    CMN_SOLD_OUT: 'UDSOLGT',
+
+    CMN_DETAILS: {
+        view: 'Se detaljer'
+    },
+
+    CMN_PARTNERS: 'Partnere',
+    CMN_DOWNLOAD_HEADOUT: 'Download Headout-appen',
+
+    CMN_CONTACT: {
+        help: 'Hjælp',
+        chat: 'Chat',
+        liveChat: 'Live chat',
+        call: 'Ring {0}',
+        email: 'E-mail',
+        emailUs: 'Send os en e-mail',
+        facebookMessenger: 'Facebook Messenger',
+        whatsapp: 'WhatsApp'
+    },
+
+    HELP: 'Hjælp',
+
+    PRODUCT_META_DESCRIPTION:
 		'Book dine billetter til {0} i {1} nu! De bedste priser og rabatter til {0}. Find flere oplysninger, tidspunkter, anmeldelser og billeder her.',
-	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'De bedste ting at lave på Headout',
-	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+
+    COLLECTIONS_SITEMAP_META_TITLE_BASE: 'De bedste ting at lave på Headout',
+
+    COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
 		'De bedste ting at lave på Headout | {0} | s. {1}',
-	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+
+    COLLECTIONS_SITEMAP_META_DESCRIPTION:
 		'Udforsk og book de bedste ting at lave i hele verden på Headout. Alt lige fra ikoniske attraktioner til skæve oplevelser, fra ting på bucket-listen til de nyeste shows i byen.',
-	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+
+    CITIES_SITEMAP_META_TITLE_WORLD_BASE:
 		'De mest populære byer i verden - Headout',
-	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+
+    CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
 		'De mest populære byer i {0} - Headout - s. {1}',
-	CITIES_SITEMAP_META_DESCRIPTION:
+
+    CITIES_SITEMAP_META_DESCRIPTION:
 		'Se vores liste over fantastiske byer at besøge Disse destinationer er perfekte til dit næste eventyr, hvad enten du søger ikoniske vartegn eller uforglemmelige oplevelser.',
-	TICKETS: 'Billetter',
-	SEAT_SELECTION: 'Vælg pladser',
-	TOURS: 'Ture',
-	CATEGORIES: 'Kategorier',
-	DEALS: 'Deals',
-	REVIEWS: {
-		singular: 'Anmeldelse',
-		plural: 'Anmeldelser',
-	},
-	SIGHTSEEING: 'Sightseeing',
-	BEST_PRICE: 'Toppris',
-	CPGNP_GROUP_SIZE: 'Gruppens størrelse',
-	INVENTORY_UNAVAILABLE: {
+
+    TICKETS: 'Billetter',
+    SEAT_SELECTION: 'Vælg pladser',
+    TOURS: 'Ture',
+    CATEGORIES: 'Kategorier',
+    DEALS: 'Deals',
+
+    REVIEWS: {
+        plural: 'Anmeldelser'
+    },
+
+    INVENTORY_UNAVAILABLE: {
 		HEADING: 'Åh, nej, der er opstået et problem',
 		MESSAGE:
 			'Vi beklager. Alle oplevelser på denne dato er enten udsolgt eller\n\t\tikke tilgængelige. Men vi har masser af billetter til andre datoer. Du\n\t\tskal bare være fleksibel.',
 		CTA: 'Se alle datoer',
 	},
-	INVENTORY_ALERT: {
+
+    INVENTORY_ALERT: {
 		ALERT_HEADER: 'Denne oplevelse er ikke tilgængelig',
 		ALERT_CONTENT:
 			'Du vil være den første, der får besked, når billetterne er online igen.',
 		BUTTON_TEXT: 'Send mig notifikationer',
 		INPUT_PLACEHOLDER: 'Din e-mail',
 	},
-	DOWNLOAD_SECTION: {
-		TITLE: 'Headout på farten',
-		SUBTITLE:
-			'Download vores mobilapp for at komme nemmere og hurtigere igennem bookingprocessen.\nVi kan sende dig et downloadlink, så du kan komme i gang med det samme!',
-	},
-	LANGUAGE: 'Sprog',
-	CURRENCY: 'Valuta',
-	POPULAR_CURRENCIES: 'Populære valutaer',
-	MORE_CURRENCIES: 'Flere valutaer',
-	SELECT_LANGUAGE: 'Vælg sprog',
-	SELECT_CURRENCY: 'Vælg valuta',
-	SEARCH_BAR: {
-		CTA: 'Kom i gang',
-		PLACEHOLDER: 'Søg efter oplevelser',
-		SELECT: 'Vælg by',
-	},
-	WHERE_HEADING: 'Hvor skal du hen?',
-	UPP_TABS: {
-		RESERVATIONS: 'Mine bookinger',
-		CREDITS: 'Points',
-		SIGN_OUT: 'Log af',
-		UPCOMING_RESERVATIONS: 'Kommende reservationer',
-		PREV_RESERVATIONS: 'Tidligere reservationer',
-		UPCOMING: 'Kommende',
-		PREV: 'Tidligere',
-		MANAGE: 'Administrer dine tidligere og kommende reservationer',
-		SETTINGS: 'Indstillinger',
-		LEGAL: 'Juridiske oplysninger',
-		FAQ_SHORT: 'Ofte stillede spørgsmål',
-		MY_ACCOUNT: 'Min konto',
-		PRICE_MARKUP: 'Prisavance',
-	},
-	CVRB: {
-		TRUST_ELEMENT: 'Udnyt sikker bestilling og den bedste pris nu!',
-		ONLY: 'Kun',
-		SEAT_LEFT: 'plads tilbage!',
-		SEATS_LEFT: 'pladser tilbage!',
-		SELL_OUT_SOON: 'Bliver sandsynligvis udsolgt',
-		NO_ADDITIONAL_FEE: 'Ingen ekstra gebyrer',
-		FREE_CANCELLATION: 'Gratis afbestilling indtil {0}',
-		PAPER_LESS: 'Bliv papirløs! Modtag M-Ticket på din telefon',
-		PEOPLE_WATCHING: 'andre kigger på dette lige nu',
-		GET_TICKETS: 'FÅ BILLETTER',
-	},
-	RESET_PASSWORD: {
+
+    LANGUAGE: 'Sprog',
+    CURRENCY: 'Valuta',
+    POPULAR_CURRENCIES: 'Populære valutaer',
+    MORE_CURRENCIES: 'Flere valutaer',
+    SELECT_LANGUAGE: 'Vælg sprog',
+    SELECT_CURRENCY: 'Vælg valuta',
+
+    SEARCH_BAR: {
+        SELECT: 'Vælg by'
+    },
+
+    UPP_TABS: {
+        RESERVATIONS: 'Mine bookinger',
+        CREDITS: 'Points',
+        SIGN_OUT: 'Log af',
+        SETTINGS: 'Indstillinger',
+        LEGAL: 'Juridiske oplysninger',
+        FAQ_SHORT: 'Ofte stillede spørgsmål',
+        MY_ACCOUNT: 'Min konto',
+        PRICE_MARKUP: 'Prisavance'
+    },
+
+    CVRB: {
+        SELL_OUT_SOON: 'Bliver sandsynligvis udsolgt',
+        NO_ADDITIONAL_FEE: 'Ingen ekstra gebyrer'
+    },
+
+    RESET_PASSWORD: {
 		OLD_PASSWORD: 'GAMMEL ADGANGSKODE',
 		NEW_PASSWORD: 'NY ADGANGSKODE',
 		CONFIRM_NEW_PASSWORD: 'BEKRÆFT NY ADGANGSKODE',
 		ERROR_TEXT: 'STEMMER IKKE OVERENS',
 	},
-	VIEW_TICKETS: 'SE BILLETTER',
-	SEATMAP_SELECT_PAGE: {
-		CONFIRM_PAY: 'BEKRÆFT OG BETAL',
-		SEATS: 'PLADSER',
-		SELECT_DATE: 'VÆLG DATO',
-		SELECT_SEATS: 'VÆLG PLADSER',
-		TIME: 'Klokkeslæt',
-		DATE: 'Dato',
-	},
-	FREE_TOUR_CONTENT: {
-		HEADING: 'FÅ EN GRATIS TUR TIL FODS TIL EN VÆRDI AF {0}',
-		INFORMATION:
-			'Udforsk {0} med en gratis guidet tur til fods til en værdi af {1}. Vælg en dato, og gør dig klar til at lære om hemmelighederne bag nogle af de mest populære seværdigheder i {2}.',
-		CTA: 'GET IT NOW',
-		POPUP_COPY: 'Kopiér kode',
-		MOBILE_BANNER_TITLE: 'Få din gratis tur',
-	},
-	FREE_SIM_CONTENT: {
-		HEADING: 'FÅ ET GRATIS SIM-KORT TIL EN VÆRDI AF 5 AED',
-		INFORMATION:
-			'Hent dit gratis SIM-kort med 5 AED taletid, når du lander i Dubai i terminal 1 og 3!',
-		CTA: 'GET IT NOW',
-	},
-	FI_WAIT: 'Vent venligst, mens vi logger dig ind.',
-	FI_TRY: 'Har du problemer? Du er velkommen til at kontakte os.',
-	SEARCH_LIST_PAGE: {
-		SHOW_MORE: 'Vis mere',
-		WORLD_COLLECTION: 'Samlinger fra hele verden',
-		WORLD_EXPERIENCES: 'Oplevelser i hele verden',
-		SHOWING_RESULTS: 'Viser resultater for',
-		NOTHING_FOUND: 'Ingen resultater for {0}',
-		NO_RESULT_FOUND: 'Hmm, der blev ikke fundet nogen resultater.',
-		NO_RESULT_SUBTEXT:
+
+    FREE_TOUR_CONTENT: {
+        POPUP_COPY: 'Kopiér kode',
+        MOBILE_BANNER_TITLE: 'Få din gratis tur'
+    },
+
+    SEARCH_LIST_PAGE: {
+        WORLD_COLLECTION: 'Samlinger fra hele verden',
+        WORLD_EXPERIENCES: 'Oplevelser i hele verden',
+        SHOWING_RESULTS: 'Viser resultater for',
+        NO_RESULT_FOUND: 'Hmm, der blev ikke fundet nogen resultater.',
+
+        NO_RESULT_SUBTEXT:
 			'Vi kunne ikke finde noget. Vil du prøve noget andet?',
-		GO_HOME: 'Gå til start',
-	},
-	NOT_SUPPORTED_POPUP: {
+
+        GO_HOME: 'Gå til start'
+    },
+
+    NOT_SUPPORTED_POPUP: {
 		TITLE: 'Åh, nej, denne browser understøttes ikke.',
 		DESC: 'Vi understøtter desværre ikke denne browser.\nFor at få den bedste oplevelse skal du downloade den nyeste version af Google Chrome, Safari, Firefox eller Microsoft Edge.',
 	},
-	SVG_FLOW_VIEW_DESC:
-		'Dine pladser vil være ved siden af hinanden og med ubegrænset udsigt',
-	YOU_SAVED: 'Du har sparet',
-	SELECT_DATE_AND_TIME: 'Vælg dato og klokkeslæt',
-	NOT_AVAILABLE: 'Ikke tilgængelig',
-	SCREEN_TITLE: {
+
+    YOU_SAVED: 'Du har sparet',
+    SELECT_DATE_AND_TIME: 'Vælg dato og klokkeslæt',
+    NOT_AVAILABLE: 'Ikke tilgængelig',
+
+    SCREEN_TITLE: {
 		DATE: 'DATO',
 		SHOWTIME: 'SHOWETS STARTTIDSPUNKT',
 		PREFERENCE: 'PRÆFERENCE',
 		START_TIME: 'STARTTIDSPUNKT',
 	},
-	CARD_BOOKING_TITLE: {
+
+    CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: 'Detaljer om booking',
 		DATE: 'Dato',
 		TIME: 'Klokkeslæt',
 		SEATS: 'Pladser',
 	},
-	SELECT_SCREEN_PROMOCODE_NOTE: 'Kampagnekoder kan anvendes ved kassen',
-	SELECTOR_MODAL: {
+
+    SELECT_SCREEN_PROMOCODE_NOTE: 'Kampagnekoder kan anvendes ved kassen',
+
+    SELECTOR_MODAL: {
 		CURRENCY_CHANGE: 'Valuta ændret til {0}',
 		LANGUAGE_CHANGE: 'Sprog ændret til {0}',
 	},
-	CHECKOUT_PAGE: {
+
+    CHECKOUT_PAGE: {
 		SUBSCRIPTION_TEXT:
 			'Du får eksklusiv adgang til insidertilbud, personlige tilbud og opdateringer. Du kan afmelde dig når som helst.',
 		UNSUB_CHECKBOX_TEXT: {
@@ -1219,7 +1016,8 @@ export const DA = {
 		BOOK_WITH: 'Book med ',
 		PAY_WITH_CARD: 'Betal med kort',
 	},
-	SEATMAP_SEATS_SELECTION: {
+
+    SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Denne plads er ikke længere tilgængelig.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Dit nuværende valg medfører et tomt enkeltsæde ved siden af. Vælg venligst en anden mulighed.',
@@ -1234,7 +1032,8 @@ export const DA = {
 		ERROR_MESSAGE:
 			'Dette valg er ikke muligt. Vælg venligst en anden mulighed.',
 	},
-	PRICE_MARKUP: {
+
+    PRICE_MARKUP: {
 		BUTTON_STATE: {
 			APPLYING: 'Anvender',
 			APPLY: 'Anvend',
@@ -1242,29 +1041,27 @@ export const DA = {
 		SUCCESS_MESSAGE: 'Prisavancen blev anvendt',
 		ERROR_MESSAGE: 'Prisavancen kan ikke være lavere end 0',
 	},
-	EXTRA_CHARGES: {
+
+    EXTRA_CHARGES: {
 		SERVICE_FEE: {
-			TEXT: 'Servicegebyr',
-			TOOLTIP_TEXT:
+            TEXT: 'Servicegebyr',
+
+            TOOLTIP_TEXT:
 				'Gebyrerne inkluderer gebyrer for betalingsbehandling og forsyningsrelaterede omkostninger. De bidrager til, at vi kan tilbyde "portner"-support døgnet rundt og drive en sikker, global markedsplads.',
-			TOOLTIP_MESSAGE:
-				'Gebyrerne inkluderer gebyrer for betalingsbehandling og forsyningsrelaterede omkostninger.',
-			INCL: 'inkl. {0} servicegebyrer',
-		},
+
+            TOOLTIP_MESSAGE:
+				'Gebyrerne inkluderer gebyrer for betalingsbehandling og forsyningsrelaterede omkostninger.'
+        },
 	},
-	SANITARY_ALERT: {
+
+    SANITARY_ALERT: {
 		TITLE: 'Din sikkerhed har stor prioritet for os',
 		DESCRIPTION:
 			'Vi har truffet vigtige foranstaltninger for at forbedre renligheden ved at bruge desinfektionsmidler og udføre omfattende og hyppig rengøring af overflader. Menneskemængderne holdes også under kontrol for at undgå overbelastning.',
 		READ_MORE: 'Læs mere',
 	},
-	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Opdatering vedrørende covid-19',
-		SUB_HEADING:
-			'Mere end 600 attraktioner over hele verden har nu slået dørene op og er sikre at besøge. Se flere opdateringer i vores globale oversigt over genåbninger.',
-		READ_MORE: 'Læs mere',
-	},
-	FREE_CANCELLATION_BANNER: {
+
+    FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Gratis afbestilling op til {0} timer før din oplevelses start',
 		CANCELLATION_BEFORE_X_DAYS:
@@ -1272,13 +1069,15 @@ export const DA = {
 		CANCELLATION_ANYTIME:
 			'Gratis afbestilling når som helst, før din oplevelse begynder',
 	},
-	LOGIN_MODAL: {
+
+    LOGIN_MODAL: {
 		TITLE: 'Velkommen',
 		SUBTITLE:
 			'Log ind for at få cashback som points, insidertilbud og eksklusive deals',
 		CONTINUE_BROWSING: 'Fortsæt med at kigge',
 	},
-	EMAIL_LOGIN: {
+
+    EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-mailadresse',
 		INPUT_ERROR: 'Indtast venligst en gyldig e-mailadresse',
 		INVALID: 'Ugyldig e-mailadresse',
@@ -1290,49 +1089,30 @@ export const DA = {
 		INSTRUCTIONS:
 			'For at logge ind skal du trykke på knappen i den e-mail, vi har sendt til {0}',
 	},
-	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live status: Vigtige seværdigheder rundt om i verden',
-		CONTENT: {
+
+    ATTRACTION_TRACKER_PAGE: {
+        CONTENT: {
 			TOP: 'Dette er en liste over alle verdens vigtige seværdigheder og kulturelle hotspots og deres aktuelle status. Forlystelsesparker, museer og attraktioner i lande som Japan, Australien, Italien m.fl. er begyndt at åbne op igen med nye retningslinjer for billetsalg og sikkerhed.',
 			MIDDLE: 'Nogle vartegn holder stadig lukket, men vi glæder os til at se deres status skifte til grøn for "åbent". Og når det sker, kan du være sikker på, at Headout vil være der for at hjælpe dig med at få en god oplevelse der.',
 			END: 'Indtil da: Pas på jer selv, og forbliv raske.',
 		},
-		OPEN_IN_NEW_TAB: 'Åbn i en ny fane',
-		LIVE: 'Live statusopdateringer',
-		TRACK_ATTRACTION: 'Tjek seværdighedens status',
-	},
-	NON_EXPERIENCE: {
-		CONFIRMATION_PAGE: {
-			HEADING: 'Betaling bekræftet',
-			SUB_HEADING: 'Du har købt reservation',
-		},
-	},
-	TOTAL_PAID: 'Betalt i alt',
-	FAQ: 'Ofte stillede spørgsmål',
-	WALLET_PAGE_BUY_CREDITS: {
-		BASE_CURRENCY: 'Det er følgende værd',
-		VALIDITY: 'Dine points er gyldige i 1 år fra udstedelsesdatoen.',
-	},
-	CITY_DROPDOWN: {
-		DEFAULT_TEXT: 'Hvor skal turen gå hen?',
-		SEARCH_BAR: 'Søg efter oplevelser',
-		CAROUSEL_HEADING: 'De mest populære destinationer',
-	},
-	CITY_SEARCH_PAGE: {
-		HEADING: 'Søg i alle oplevelser og destinationer',
-		HEADING_MOBILE: 'Søg efter oplevelser',
-		SEARCH_INPUT_PLACEHOLDER: 'Find dit næste eventyr her',
-		CLOSE_CITIES: 'De mest populære destinationer i nærheden af dig',
-		RECENT_SEARCHES: 'Søgt for nylig',
-		USE_MY_LOCATION: 'Brug min placering',
-		TOP_LOCATION: 'De mest populære destinationer',
-		EXPLORE_LOCATIONS: 'Udforsk alle destinationer',
-		SEARCHING: 'Søger ...',
-	},
-	HOME_PAGE: {
+
+        OPEN_IN_NEW_TAB: 'Åbn i en ny fane',
+        LIVE: 'Live statusopdateringer'
+    },
+
+    CITY_SEARCH_PAGE: {
+        HEADING: 'Søg i alle oplevelser og destinationer',
+        HEADING_MOBILE: 'Søg efter oplevelser',
+        CLOSE_CITIES: 'De mest populære destinationer i nærheden af dig',
+        RECENT_SEARCHES: 'Søgt for nylig'
+    },
+
+    HOME_PAGE: {
 		CITIES_HEADING: 'Udforsk verdens mest populære destinationer',
 	},
-	HEADER: {
+
+    HEADER: {
 		MORE_ELEMENTS_SECTION: {
 			AFFILIATE_LOGIN: 'Login for partnere',
 			BLOG: 'Blog',
@@ -1341,192 +1121,180 @@ export const DA = {
 			DOWNLOAD_APP: 'Download app',
 		},
 	},
-	SELECT_OPTION: 'Vælg en valgmulighed',
-	PLEASE_SELECT: 'Foretag venligst et valg',
-	TOP_COLLECTIONS: 'De bedste samlinger',
-	COLLECTIONS_IN: 'Samlinger i {0}',
-	EXPERIENCES_IN: '{0} oplevelser i {1}',
-	TOP_COLLECTIONS_IN: 'De bedste samlinger i {0}',
-	DOWNLOAD_APPS: {
+
+    SELECT_OPTION: 'Vælg en valgmulighed',
+    PLEASE_SELECT: 'Foretag venligst et valg',
+    TOP_COLLECTIONS: 'De bedste samlinger',
+    COLLECTIONS_IN: 'Samlinger i {0}',
+    EXPERIENCES_IN: '{0} oplevelser i {1}',
+
+    DOWNLOAD_APPS: {
 		TITLE: 'Adgang til hele verden fra din håndflade.',
 		SUB_HEADING:
 			'Hent Headout-appen, og få billetter på din telefon og adgang til deals, der kun findes i appen. Se, det er en win-win-situation.',
 	},
-	ALL_CATEGORIES: 'Alle kategorier',
-	VIEW_ALL: 'Se alle',
-	COLLECTIONS_PAGE: {
-		TOP_EXPERIENCES: 'De mest populære oplevelser',
-		COMPARISON_TABLE: {
-			SELECT_DATE: 'Vælg en dato',
-			DURATION: 'Varighed',
-			FLEXIBLE_DURATION: 'Fleksibel',
-			INCLUSIONS: 'Omfattet',
-			MORE_DETAILS: 'Flere detaljer',
-			FREE_CANCELLATION: {
-				HEADING: 'Gratis afbestilling',
-				NO_CANCELLATION:
-					'Denne billet kan ikke annulleres, men kan ombookes efter anmodning',
-				PARTIAL_CANCELLATION:
-					'Du kan afbestille op til {0} timer i forvejen, og få alle pengene tilbage.',
-				FULL_CANCELLATION: 'Afbestil når som helst, før turen starter.',
-			},
-			MORE_INCLUSIONS: 'Inkluderet, se mere',
-			LESS_INCLUSIONS: 'Inkluderet, se mindre',
-			NEXT_AVAILABLE: 'Næste mulige dato',
-		},
-		PINNED_CARD_READ_MORE: 'Læs mere om oplevelsen',
-	},
-	TOP_ATTRACTION: {
+
+    ALL_CATEGORIES: 'Alle kategorier',
+
+    COLLECTIONS_PAGE: {
+        TOP_EXPERIENCES: 'De mest populære oplevelser',
+
+        COMPARISON_TABLE: {
+            SELECT_DATE: 'Vælg en dato',
+            DURATION: 'Varighed',
+            FLEXIBLE_DURATION: 'Fleksibel',
+            INCLUSIONS: 'Omfattet',
+            MORE_DETAILS: 'Flere detaljer',
+            MORE_INCLUSIONS: 'Inkluderet, se mere',
+            LESS_INCLUSIONS: 'Inkluderet, se mindre',
+            NEXT_AVAILABLE: 'Næste mulige dato'
+        }
+    },
+
+    TOP_ATTRACTION: {
 		GLOBAL: 'De mest populære ting at lave over hele verden',
 		CITY: 'De mest populære ting at lave i {0}',
 		NO_CITY: 'De mest populære ting at lave',
 	},
-	PLACES_TO_VISIT: {
-		NAME: 'Steder, du kan besøge',
-		TITLE: 'Steder, du kan besøge i {0}',
-		SLUG: 'places-to-visit',
-	},
-	THINGS_TO_DO: {
+
+    PLACES_TO_VISIT: {
+        TITLE: 'Steder, du kan besøge i {0}'
+    },
+
+    THINGS_TO_DO: {
 		CITY: 'Gennemse baseret på temaer',
 	},
-	CATEGORY_PAGE: {
-		RESET: 'NULSTIL',
-		ALL: 'Alle',
-		FILTER: 'Filtre',
-		APPLY: 'Anvend',
-		CATEGORIES_CITY: 'Kategorier i {0}',
-		CATEGORIES_GLOBAL: 'Kategorier over hele verden',
-		WORLDWIDE: 'Over hele verden',
-		NUMBERS_OF_EXPERIENCES: '{0} oplevelser',
-		NUMBERS_OF_EXPERIENCE: '{0} oplevelse',
-		NO_RESULTS_FOUND:
+
+    CATEGORY_PAGE: {
+        RESET: 'NULSTIL',
+        ALL: 'Alle',
+        APPLY: 'Anvend',
+        CATEGORIES_CITY: 'Kategorier i {0}',
+        CATEGORIES_GLOBAL: 'Kategorier over hele verden',
+        WORLDWIDE: 'Over hele verden',
+        NUMBERS_OF_EXPERIENCES: '{0} oplevelser',
+        NUMBERS_OF_EXPERIENCE: '{0} oplevelse',
+
+        NO_RESULTS_FOUND:
 			'Der er ikke nogen tilgængelige produkter. Udvid dit søgeområde',
-		ALL_CATEGORIES: 'Alle oplevelser',
-		MIN_PRICE: 'Min. pris',
-		MAX_PRICE: 'Maks. pris',
-	},
-	SHOW_MORE: 'Vis mere',
-	COLLAPSE_ALL: 'Skjul alle',
-	BREADCRUMB_HOME: 'Hjem',
-	WORLDWIDE: 'Over hele verden',
-	NEARBY_DESTINATION: 'Nærliggende destinationer',
-	IN: 'i',
-	PAYMENT_METHOD: {
+
+        ALL_CATEGORIES: 'Alle oplevelser',
+        MIN_PRICE: 'Min. pris',
+        MAX_PRICE: 'Maks. pris'
+    },
+
+    SHOW_MORE: 'Vis mere',
+    COLLAPSE_ALL: 'Skjul alle',
+    BREADCRUMB_HOME: 'Hjem',
+
+    PAYMENT_METHOD: {
 		CARD: 'Kredit- eller debetkort',
 	},
-	EXPLORE_MORE: 'UDFORSK MERE',
-	MY_WISHLIST_SINGULAR: 'Min ønskeliste',
-	MY_WISHLIST_PLURAL: 'Mine ønskelister',
-	LISTING_SINGULAR: '{0} element',
-	LISTING_PLURAL: '{0} elementer',
-	WISHLIST_CREATE_NEW: 'Opret ny ønskeliste',
-	WISHLIST_CREATE_BUTTON: 'Opret',
-	WISHLIST_EMPTY_WISHLIST:
-		'Ups! Det ser ud til, at du glemte at udfylde din ønskeliste.',
-	WISHLIST_TOAST_NEW_LIST: 'Oprettede en ny ønskeliste',
-	WISHLIST_TOAST_ADDED_TO_LIST: 'Tilføjet til ønskeliste',
-	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Fjernet fra ønskeliste',
-	ADD_TO_WISHLIST: 'Tilføj til ønskeliste',
-	WISHLIST_BTN_SAVED: 'gemt',
-	WISHLIST_BTN_SAVE: 'Gem',
-	LOADING: 'Indlæser ...',
-	WELCOME_TOAST: 'Velkommen {0}',
-	PLUS_MORE: '+{0} flere',
-	MORE: 'også',
-	ALL_DATES: 'Alle datoer',
-	TODAY: 'I dag',
-	TOMORROW: 'I morgen',
-	SELECT_TICKET: 'Vælg billet',
-	SELECT_PREFERRED_DATE: 'Vælg din foretrukne dato',
-	SELECT_PREFERRED_TIME: 'Vælg dit foretrukne tidspunkt',
-	SELECT_PREFERRED_LANGUAGE: 'Vælg dit sprog',
-	CHOOSE_LANGUAGE: 'Vælg sprog',
-	WHEN_DO_YOU_WANT_TO_GO: 'Hvornår vil du af sted?',
-	SINGLE_TIME: 'Klokkeslæt',
-	SELECT_TIME: 'Vælg klokkeslæt',
-	SELECT_TICKET_TYPE: 'Vælg din billettype',
-	PROCEED_TO_PAYMENT: 'Fortsæt til betaling',
-	PROCEED: 'Fortsæt',
-	HERE: 'Her',
-	ITINERARY_ID: 'Rejseplanens ID',
-	AVAILABLE_ONLY_ON_DATE: 'Denne oplevelse er kun tilgængelig på denne dato',
-	AVAILABLE_ONLY_ON_TIME:
+
+    WISHLIST_BTN_SAVED: 'gemt',
+    LOADING: 'Indlæser ...',
+    PLUS_MORE: '+{0} flere',
+    MORE: 'også',
+    ALL_DATES: 'Alle datoer',
+    TODAY: 'I dag',
+    TOMORROW: 'I morgen',
+    SELECT_PREFERRED_DATE: 'Vælg din foretrukne dato',
+    SELECT_PREFERRED_TIME: 'Vælg dit foretrukne tidspunkt',
+    SELECT_PREFERRED_LANGUAGE: 'Vælg dit sprog',
+    CHOOSE_LANGUAGE: 'Vælg sprog',
+    SINGLE_TIME: 'Klokkeslæt',
+    SELECT_TIME: 'Vælg klokkeslæt',
+    SELECT_TICKET_TYPE: 'Vælg din billettype',
+    PROCEED_TO_PAYMENT: 'Fortsæt til betaling',
+    HERE: 'Her',
+    ITINERARY_ID: 'Rejseplanens ID',
+    AVAILABLE_ONLY_ON_DATE: 'Denne oplevelse er kun tilgængelig på denne dato',
+
+    AVAILABLE_ONLY_ON_TIME:
 		'Denne oplevelse er kun tilgængelig på dette tidspunkt',
-	AVAILABLE_ONLY_IN_LANGUAGE: 'Denne guidede tur foregår kun på',
-	AVAILABLE_ONLY_ON_DATE_TIME:
+
+    AVAILABLE_ONLY_IN_LANGUAGE: 'Denne guidede tur foregår kun på',
+
+    AVAILABLE_ONLY_ON_DATE_TIME:
 		'Denne oplevelse er kun tilgængelig på denne dato og dette tidspunkt',
-	SHOW_TIMINGS: 'SPILLETIDER FOR FORESTILLINGEN',
-	PART_ONE: 'Del 1',
-	PART_TWO: 'Del 2',
-	DURATION: 'Varighed',
-	TWO_PART_SHOW: {
-		SELECTED_SEATS_DESCRIPTION:
-			'De valgte pladser er til begge dele af forestillingen',
-		PLAY_INFO: 'Dette teaterstykke er en forestilling i to dele.',
-	},
-	UNAVAILABLE_ON_DATE: 'Ikke tilgængelig på denne dato',
-	GROUP_PRICE_DISPLAYED:
+
+    SHOW_TIMINGS: 'SPILLETIDER FOR FORESTILLINGEN',
+    PART_ONE: 'Del 1',
+    PART_TWO: 'Del 2',
+    DURATION: 'Varighed',
+
+    TWO_PART_SHOW: {
+        SELECTED_SEATS_DESCRIPTION:
+			'De valgte pladser er til begge dele af forestillingen'
+    },
+
+    UNAVAILABLE_ON_DATE: 'Ikke tilgængelig på denne dato',
+
+    GROUP_PRICE_DISPLAYED:
 		'Den viste pris er den samlede pris for hele gruppen',
-	GROUP_OF: 'Gruppe på {0} personer',
-	ENTER_DETAILS: 'Indtast detaljerne',
-	PRIMARY_GUEST: 'Hovedgæst',
-	LEAD_GUEST: 'Hovedgæst',
-	GUEST_NUMBER: 'Gæst {0}',
-	NUMBER_OF_HOURS: '{0} timer',
-	SHOW_ALL: 'Vis alt',
-	SELECTED: 'Valgt',
-	NEXT_AVAILABLE: 'Næste mulige dato',
-	PREV_AVAILABLE: 'Nærmeste mulige dato',
-	LFC_FALLBACK_SUFFIX: '{0} guide',
-	BOOSTERS: {
+
+    GROUP_OF: 'Gruppe på {0} personer',
+    PRIMARY_GUEST: 'Hovedgæst',
+    LEAD_GUEST: 'Hovedgæst',
+    GUEST_NUMBER: 'Gæst {0}',
+    SELECTED: 'Valgt',
+    NEXT_AVAILABLE: 'Næste mulige dato',
+    PREV_AVAILABLE: 'Nærmeste mulige dato',
+    LFC_FALLBACK_SUFFIX: '{0} guide',
+
+    BOOSTERS: {
 		COMBO: 'Kombination',
 		SELLING_OUT_FAST: 'Snart udsolgt',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION: 'Vi holder dine billetter de(n) næste {0}',
-	REQUEST_TIMEOUT_TRY_AGAIN:
+
+    REQUEST_TIMEOUT_TRY_AGAIN:
 		'Anmodningen tog for lang tid. Prøv igen om noget tid.',
-	CHOOSE_ALTERNATIVE: {
+
+    CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Det ser ud til, at dette link er ugyldigt.\nBesvar venligst den oprindelige e-mail med tidspunkter, der fungerer for dig.',
 		PLEASE_SELECT_VALID_SLOT: 'Vælg venligst et gyldigt tidspunkt',
 		SLOT_UPDATED_SUCCESS:
 			'Tidspunktet er blevet opdateret. Du vil modtage dine billetter inden for kort tid.',
 	},
-	PAGE_NO_UI: ' — Side {0}',
-	PAGE_NO_META: ' (Side {0})',
-	BANNER: {
+
+    PAGE_NO_META: ' (Side {0})',
+
+    BANNER: {
 		HEADING: 'Det bedste, verden har at byde på, venter på dig.',
 		SUBHEADING:
 			'Find enestående oplevelser fra det virkelige liv, kurateret af eksperter. Få rabatter i sidste øjeblik, spar med cashback og meget mere.',
 	},
-	BANNER_CITY: {
+
+    BANNER_CITY: {
 		HEADING: 'De mest populære ting at lave i {0}',
 		VIDEO_HEADING: 'Oplev de mest populære ting at lave i {0}',
 		SUB_HEADING:
 			'Find det bedste, {0} har at byde på, kurateret af eksperter. Få sidste øjebliks-rabatter, øjeblikkelige billetter, cashback og meget mere.',
 	},
-	COMBO_OF: 'Kombination af {0}',
-	PLAN_YOUR_COMBO: 'Planlæg din kombination',
-	WHO_ALL: 'Hvem skal med?',
-	WHAT_TIME: 'Hvilket tidspunkt foretrækker du?',
-	COMBO_SUMMARY: 'Din kombinationsoversigt',
-	PAYMENT_VERIFICATION_FAILED: 'Betalingsbekræftelse mislykkedes',
-	SELECT_DATE_TO_PROCEED: 'Vælg venligst en dato for at fortsætte',
-	SELECT_DATE: 'Vælg en dato',
-	CANCELLATION_CONFIRMATION_TEXT:
+
+    WHO_ALL: 'Hvem skal med?',
+    WHAT_TIME: 'Hvilket tidspunkt foretrækker du?',
+    SELECT_DATE_TO_PROCEED: 'Vælg venligst en dato for at fortsætte',
+    SELECT_DATE: 'Vælg en dato',
+
+    CANCELLATION_CONFIRMATION_TEXT:
 		'Bekræft venligst, hvis du ønsker at annullere og få pengene tilbage.',
-	CANCELLATION_BUTTON_TEXT: 'Annuller booking',
-	CANCELLATION_CONFIRMED_TEXT:
+
+    CANCELLATION_BUTTON_TEXT: 'Annuller booking',
+
+    CANCELLATION_CONFIRMED_TEXT:
 		'Din booking er blevet annulleret. Du vil modtage en e-mail med bekræftelse af refunderingen inden for de næste 30 minutter.',
-	EARLIER_DATE_UNAVAILABLE:
+
+    EARLIER_DATE_UNAVAILABLE:
 		'Den dato, du valgte tidligere, er ikke tilgængelig',
-	THINGS_TO_DO_IN_CITY: 'Ting at lave i {0}',
-	CITY_TOURIST_ATTRACTIONS: '{0} turistattraktioner',
-	TOP_EXPERIENCES_IN_CITY: 'De mest populære oplevelser i {0}',
-	TOURIST_ATTRACTIONS: 'Turistattraktioner',
-	IMPORTANT_INFORMATION: 'Vigtig information',
-	POPULAR_THINGS_TO_DO: 'Populære ting at lave',
-	PAYMENT_FAILURE_ERROR_MESSAGES: {
+
+    THINGS_TO_DO_IN_CITY: 'Ting at lave i {0}',
+    TOP_EXPERIENCES_IN_CITY: 'De mest populære oplevelser i {0}',
+    IMPORTANT_INFORMATION: 'Vigtig information',
+    POPULAR_THINGS_TO_DO: 'Populære ting at lave',
+
+    PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': 'Der opstod en ukendt fejl med betalingsgatewayen',
 		'PAY-0701': 'Kortet blev ikke fundet. Prøv venligst et andet kort',
 		'PAY-0740':
@@ -1555,105 +1323,132 @@ export const DA = {
 		'PAY-0302': 'Betalingstransaktionen er udløbet.',
 		'PAY-0300': 'Valuta understøttes ikke.',
 	},
-	INVALID_CARD_DETAILS: 'Ugyldige kortoplysninger',
-	TRANSACTION_PROCESSING: 'Vi er ved at behandle din transaktion!',
-	DO_NOT_REFRESH:
+
+    INVALID_CARD_DETAILS: 'Ugyldige kortoplysninger',
+    TRANSACTION_PROCESSING: 'Vi er ved at behandle din transaktion!',
+
+    DO_NOT_REFRESH:
 		'Bliv venligst på siden, og afhold dig fra at opdatere den.',
-	TRANSACTION_FAILED: 'Transaktionen mislykkedes',
-	RETRY: 'Prøv igen',
-	FAILED_PAYMENT_RETRY:
+
+    TRANSACTION_FAILED: 'Transaktionen mislykkedes',
+    RETRY: 'Prøv igen',
+
+    FAILED_PAYMENT_RETRY:
 		'Prøv igen, eller vælg en anden betalingsmetode for at gennemføre din bestilling',
-	PAYMENT_FAILED_RETRY:
+
+    PAYMENT_FAILED_RETRY:
 		'Betalingen mislykkedes. Prøv venligst igen, eller benyt en anden metode.',
-	THREE_DS_FAILURE:
+
+    THREE_DS_FAILURE:
 		'Prøv igen, eller vælg en anden betalingsmetode for at gennemføre din bestilling',
-	MUST_DO_THINGS_IN_CITY: 'Musts i {0}',
-	SEE_TICKETS: 'Se billetter',
-	BROADWAY_SELECT: {
-		HEADERS: {
+
+    MUST_DO_THINGS_IN_CITY: 'Musts i {0}',
+    SEE_TICKETS: 'Se billetter',
+
+    BROADWAY_SELECT: {
+        HEADERS: {
 			DATE_SELECTION_HEADER: 'Hvornår vil du af sted?',
 			TIME_SELECTION_HEADER: 'Hvilket tidspunkt foretrækker du?',
 			PAX_SELECTION_HEADER: 'Hvor mange billetter?',
 			SEAT_SELECTION_HEADER: 'Hvor vil du gerne sidde?',
 		},
-		BUTTON_CONFIRM: 'Bekræft',
-		BUTTON_PROCEED_TO_PAYMENT: 'Fortsæt til betaling',
-		BUTTON_GET_SEATS: 'Få dine pladser',
-		BUTTON_CANCEL: 'Annuller',
-		BEST_AVAILABLE: 'Bedste tilgængelige',
-		PROCEED_WITH_SELECTION: 'Ønsker du at gå videre med dit valg?',
-		SLOT_UNAVAILABLE: 'Ikke tilgængeligt',
-		BEST_SEAT_DISCLAIMER:
+
+        BUTTON_CONFIRM: 'Bekræft',
+        BUTTON_PROCEED_TO_PAYMENT: 'Fortsæt til betaling',
+        BUTTON_GET_SEATS: 'Få dine pladser',
+        BUTTON_CANCEL: 'Annuller',
+        BEST_AVAILABLE: 'Bedste tilgængelige',
+        SLOT_UNAVAILABLE: 'Ikke tilgængeligt',
+
+        BEST_SEAT_DISCLAIMER:
 			'Du får de bedste ledige pladser i den sektion og til den pris, du har valgt i dette trin. Billetter, der er købt sammen, vil blive placeret ved siden af hinanden.',
-		COUNTDOWN_TIMER_TEXT: 'Vi holder dine pladser i',
-		YOUR_SEATS: 'Dine pladser',
-		RELEASE_SEATS_CONFIRMATION_HEADING: 'Skal pladserne frigives igen?',
-		RELEASE_SEATS_CONFIRMATION_TEXT:
+
+        COUNTDOWN_TIMER_TEXT: 'Vi holder dine pladser i',
+        YOUR_SEATS: 'Dine pladser',
+        RELEASE_SEATS_CONFIRMATION_HEADING: 'Skal pladserne frigives igen?',
+
+        RELEASE_SEATS_CONFIRMATION_TEXT:
 			'Hvis du ændrer i din ordre, frigives de pladser, der holdes for dig nu. Disse pladser vil blive gjort til rådighed for andre kunder.',
-		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Frigiv',
-		RELEASE_SEATS_DENY_CTA_TEXT: 'Behold',
-		TIMEOUT_HEADING: 'Så gik tiden desværre.',
-		TIMEOUT_TEXT:
+
+        RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Frigiv',
+        RELEASE_SEATS_DENY_CTA_TEXT: 'Behold',
+        TIMEOUT_HEADING: 'Så gik tiden desværre.',
+
+        TIMEOUT_TEXT:
 			'Vi kunne ikke reservere dine pladser længere. Vælg et tidspunkt igen, før dine foretrukne pladser bliver udsolgt.',
-		TIMEOUT_CTA_TEXT: 'Lad os komme i gang',
-		SOLDOUT_HEADING: 'Udsolgt',
-		SOLDOUT_TEXT:
+
+        TIMEOUT_CTA_TEXT: 'Lad os komme i gang',
+        SOLDOUT_HEADING: 'Udsolgt',
+
+        SOLDOUT_TEXT:
 			'Din valgte sektion er udsolgt. Vælg venligst en anden dato eller sektion, og fortsæt. ',
-		SOLDOUT_CTA_TEXT: 'OK',
-		LOADER_HEADING:
+
+        SOLDOUT_CTA_TEXT: 'OK',
+
+        LOADER_HEADING:
 			'Vi finder de bedste pladser i huset til dig. Vent et øjeblik.',
-		LOADER_TEXT:
-			'Bliv venligst på siden, og afhold dig fra at opdatere den.',
-	},
-	PARTNERS_SECTION_HEADING: 'Vi har de bedste partnere',
-	OUR_PARTNERS_WORLDWIDE: 'Vores betroede partnere over hele verden',
-	CANCELLATION_POLICY_HEADING: 'Afbestillingsregler',
-	CANCELLATION_POLICY: {
-		HEADING: 'Politik for ændringer',
-		NON_CANCELLABLE_NON_RESCHEDULABLE:
+
+        LOADER_TEXT:
+			'Bliv venligst på siden, og afhold dig fra at opdatere den.'
+    },
+
+    PARTNERS_SECTION_HEADING: 'Vi har de bedste partnere',
+    CANCELLATION_POLICY_HEADING: 'Afbestillingsregler',
+
+    CANCELLATION_POLICY: {
+        NON_CANCELLABLE_NON_RESCHEDULABLE:
 			'Disse billetter kan ikke annulleres eller ombookes.',
-		VALID_UNTIL_DATE:
+
+        VALID_UNTIL_DATE:
 			'Disse billetter kan ikke annulleres. Du kan dog bruge dem når som helst før den {0}.',
-		VALID_WITHIN_NEXT_DAYS:
+
+        VALID_WITHIN_NEXT_DAYS:
 			'Disse billetter kan ikke annulleres. Du kan dog bruge dem når som helst, inden for de næste {0} dage.',
-		VALID_WITHIN_NEXT_MONTHS:
+
+        VALID_WITHIN_NEXT_MONTHS:
 			'Disse billetter kan ikke annulleres. Du kan dog bruge dem når som helst, inden for de næste {0} måneder.',
-		EXTENDED_BUT_UNKNOWN_VALIDITY:
+
+        EXTENDED_BUT_UNKNOWN_VALIDITY:
 			'Disse billetter kan ikke annulleres. De er dog gyldige i en længere periode.',
-		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+
+        NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'Disse billetter kan ikke annulleres. De kan dog ombookes op til {0} timer, før oplevelsen begynder.',
-		CANCELLABLE_HOURS:
+
+        CANCELLABLE_HOURS:
 			'Du kan afbestille disse billetter op til {0} timer, før oplevelsen begynder, og få alle pengene tilbage.',
-		CANCELLABLE_DAYS:
+
+        CANCELLABLE_DAYS:
 			'Du kan annullere disse billetter op til {0} dage, før oplevelsen begynder, og få alle pengene tilbage.',
-		CANCELLABLE_UNTIL_DATE:
-			'Du kan afbestille gratis indtil den {1} kl. {0}.',
-		NON_REFUNDABLE_TICKETS: 'Begrænset afbestilling',
-		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+
+        NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Disse billetter kan ikke annulleres. De kan dog ombookes før den {1} kl. {0} lokal tid.',
-		CANCELLABLE_UNTIL_TIME:
-			'Du kan afbestille gratis indtil den {1} kl. {0} lokal tid.',
-	},
-	VALIDITY: {
-		HEADING: 'Billettens gyldighed',
-		UNTIL_DATE: 'Disse billetter er gyldige indtil {0}.',
-		UNTIL_DAYS_FROM_PURCHASE:
+
+        CANCELLABLE_UNTIL_TIME:
+			'Du kan afbestille gratis indtil den {1} kl. {0} lokal tid.'
+    },
+
+    VALIDITY: {
+        HEADING: 'Billettens gyldighed',
+        UNTIL_DATE: 'Disse billetter er gyldige indtil {0}.',
+
+        UNTIL_DAYS_FROM_PURCHASE:
 			'Disse billetter er gyldige i {0} dage efter købsdatoen.',
-		UNTIL_MONTHS_FROM_PURCHASE:
+
+        UNTIL_MONTHS_FROM_PURCHASE:
 			'Disse billetter er gyldige i {0} måneder efter købsdatoen.',
-		EXTENDED_BUT_UNKNOWN_VALIDITY:
+
+        EXTENDED_BUT_UNKNOWN_VALIDITY:
 			'Disse billetter er gyldige i en længere periode. De nøjagtige detaljer vil fremgå af billetten.',
-		NO_EXTENDED_VALIDITY:
-			'Disse billetter er kun gyldige på den valgte dato og det valgte tidspunkt.',
-		VALID_UNTIL: 'Gyldig indtil: {0}',
-		VALID_FOR_MONTHS: 'Gyldig i: {0} måneder',
-		VALID_FOR_DAYS: 'Gyldig i: {0} dage',
-	},
-	READ_MORE: 'Læs mere',
-	GET_INSPIRED: 'Bliv inspireret',
-	CONTINUE: 'Fortsæt',
-	PICK_ANOTHER_DATE: 'Vælg en anden dato',
-	LIVE_PRICE: {
+
+        VALID_UNTIL: 'Gyldig indtil: {0}'
+    },
+
+    READ_MORE: 'Læs mere',
+    GET_INSPIRED: 'Bliv inspireret',
+    CONTINUE: 'Fortsæt',
+    PICK_ANOTHER_DATE: 'Vælg en anden dato',
+
+    LIVE_PRICE: {
 		PRICE_DECREASE: {
 			TITLE: 'Tillykke! Du har netop sparet {0} ekstra! 🎉',
 			SUB_TEXT:
@@ -1665,12 +1460,12 @@ export const DA = {
 				'Prisen er steget med {0}. Det sker nogle gange på grund af prisændringer i sidste øjeblik fra den lokale partners side. Men du kan være sikker på, at dette er den laveste pris for dit valgte tidspunkt.',
 		},
 		DISCLAIMER: {
-			TITLE: 'Dynamiske priser',
-			DESCRIPTION:
-				'Priserne for denne oplevelse kan have ændret sig på bookingtidspunktet på grund af efterspørgsel og sæsonudsving.',
-		},
+            DESCRIPTION:
+				'Priserne for denne oplevelse kan have ændret sig på bookingtidspunktet på grund af efterspørgsel og sæsonudsving.'
+        },
 	},
-	BLOG: {
+
+    BLOG: {
 		SECTION_HEADING: 'Rejseguider og tips',
 		CITY_SECTION_HEADING: 'Få inspiration til dit besøg i {0}',
 		BROADWAY_SECTION_HEADING: 'Mere om Broadway-shows',
@@ -1703,41 +1498,51 @@ export const DA = {
 			RESTAURANTS: 'De 30 bedste restauranter i West End District',
 		},
 	},
-	NEARBY_CITIES_TO_EXPLORE: 'Nærliggende byer at udforske',
-	PAYMENT_PROOF_LEAD_GUEST: 'Hovedgæst',
-	PAYMENT_PROOF_DATE: 'Dato',
-	PAYMENT_PROOF_BOOKING_ID: 'Booking-ID',
-	PAYMENT_PROOF_ITINERARY_ID: 'Rejseplanens ID',
-	PAYMENT_PROOF_HEADING: 'Bevis for betaling',
-	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Samlet betalt beløb',
-	PAYMENT_PROOF_PAYMENT_RECIVED: 'Vi har modtaget betalingen à',
-	PAYMENT_PROOF_FOOTER_ONE:
+
+    NEARBY_CITIES_TO_EXPLORE: 'Nærliggende byer at udforske',
+    PAYMENT_PROOF_LEAD_GUEST: 'Hovedgæst',
+    PAYMENT_PROOF_DATE: 'Dato',
+    PAYMENT_PROOF_BOOKING_ID: 'Booking-ID',
+    PAYMENT_PROOF_ITINERARY_ID: 'Rejseplanens ID',
+    PAYMENT_PROOF_HEADING: 'Bevis for betaling',
+    PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Samlet betalt beløb',
+    PAYMENT_PROOF_PAYMENT_RECIVED: 'Vi har modtaget betalingen à',
+
+    PAYMENT_PROOF_FOOTER_ONE:
 		'Navnet på den lokale serviceudbyder eller arrangør vil stå på adgangsbilletten. Arrangøren forbeholder sig retten til at overdrage rettigheder og pligter i henhold til rejsekontrakten til tredjepartsvirksomheder. Headout Inc. har ingen indflydelse på dette.',
-	PAYMENT_PROOF_PLEASE_NOTE: 'Bemærk venligst:',
-	PAYMENT_PROOF_FOOTER_TWO:
+
+    PAYMENT_PROOF_PLEASE_NOTE: 'Bemærk venligst:',
+
+    PAYMENT_PROOF_FOOTER_TWO:
 		'Dette er ikke en faktura til momsrelaterede formål. Bemærk, at dette dokument kun er et betalingsbevis, ikke en billet, og at den ikke kan indløses til en billet til den bestilte oplevelse.',
-	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
-	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
-	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
-	PAYMENT_PROOF_PHONE: 'Telefon: +1 347 897 0100',
-	PAYMENT_PROOF_EMAIL: 'support@headout.com',
-	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
-	PAYPAL: {
+
+    PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+    PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+    PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+    PAYMENT_PROOF_PHONE: 'Telefon: +1 347 897 0100',
+    PAYMENT_PROOF_EMAIL: 'support@headout.com',
+    PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
+    PAYPAL: {
 		PAY_WITH: 'Betal med',
 	},
-	SELECT_PAYMENT_METHOD: 'Vælg venligst en betalingsmetode for at fortsætte.',
-	SIMILAR_EXPERIENCES: 'Lignende oplevelser, du vil elske',
-	NUMBER_OF_PAYMENT_METHODS: '{0} tilgængelige muligheder',
-	EACH: 'pr. person',
-	RESCHEDULE_PAGE: {
+
+    SELECT_PAYMENT_METHOD: 'Vælg venligst en betalingsmetode for at fortsætte.',
+    SIMILAR_EXPERIENCES: 'Lignende oplevelser, du vil elske',
+    NUMBER_OF_PAYMENT_METHODS: '{0} tilgængelige muligheder',
+    EACH: 'pr. person',
+
+    RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: 'Ombooking i gang',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Vores reservationsteam er på sagen. Du kan forvente en opdatering inden for den næste time. Her er dine ønskede ændringer',
 		RESCHEDULE_SHEET_CTA: 'OK',
 	},
-	PLEASE_SELECT_DATE: 'Vælg en dato for at fortsætte',
-	DISCOUNTED_SEATS_AVAILABLE: 'Datoer med særtilbud',
-	VOUCHER: {
+
+    PLEASE_SELECT_DATE: 'Vælg en dato for at fortsætte',
+    DISCOUNTED_SEATS_AVAILABLE: 'Datoer med særtilbud',
+
+    VOUCHER: {
 		DUMMY_CALLOUT_COPY:
 			'Denne billet er kun til interne testformål. Ikke til almindelig brug.',
 		BOOKING_ID: 'BOOKING-ID',
@@ -1767,23 +1572,22 @@ export const DA = {
 		URGENT_CALLS: 'Problemer, der haster? Ring til os døgnet rundt',
 		SCAN_CODES: 'Scan koder',
 		GRID: {
-			PURCHASED_BY: 'Købt af',
-			GUEST: 'Gæster',
-			SEATS: 'Pladser',
-			EXPERIENCE_DATE: 'Oplevelsens dato',
-			DURATION: 'Varighed',
-			TIME: 'Klokkeslæt',
-			START_TIME: 'Starttidspunkt',
-			CLOSING_TIME: 'Lukketid',
-			OPENING_TIME: 'Åbningstid',
-			END_TIME: 'Sluttidspunkt',
-			VALID_UNTIL: 'Gyldig indtil',
-			LOCATION_REACH_HERE: 'Placering (rutevejledning)',
-			PICKUP_LOCATION: 'Afhentningssted',
-			DIRECTIONS: 'Rutevejledning',
-			LOCAL_PARTNER_DETAILS: 'Oplysninger om lokal partner',
-			PARTNER_REF_NUMBER: 'Partnerens referencenummer',
-		},
+            PURCHASED_BY: 'Købt af',
+            GUEST: 'Gæster',
+            SEATS: 'Pladser',
+            EXPERIENCE_DATE: 'Oplevelsens dato',
+            DURATION: 'Varighed',
+            TIME: 'Klokkeslæt',
+            START_TIME: 'Starttidspunkt',
+            CLOSING_TIME: 'Lukketid',
+            OPENING_TIME: 'Åbningstid',
+            VALID_UNTIL: 'Gyldig indtil',
+            LOCATION_REACH_HERE: 'Placering (rutevejledning)',
+            PICKUP_LOCATION: 'Afhentningssted',
+            DIRECTIONS: 'Rutevejledning',
+            LOCAL_PARTNER_DETAILS: 'Oplysninger om lokal partner',
+            PARTNER_REF_NUMBER: 'Partnerens referencenummer'
+        },
 		COMMON_HELP_NOTE:
 			'Bemærk: Hvis du har spørgsmål til denne aktivitet eller vedrørende din reservation, kan du besøge vores',
 		COMMON_HELP_CENTER: 'hjælpecenter.',
@@ -1813,37 +1617,42 @@ export const DA = {
 		DISCLAIMER_PARAGRAPH:
 			'Denne billet giver én person adgang til den/de park(er) eller den event, der er angivet ovenfor.  Den er kun gyldig på den/de angivne dato(er).\n\t\tEn udateret billet garanterer ikke adgang til parken/parkerne i tilfælde af, at parken/parkerne er overfyldt den pågældende dag.\n\t\tPersonen påtager sig ansvaret for at overholde forretningsordenen for hver zone, der er angivet ved indgangen.\n\t\tDet er forbudt at videresælge billetten uden tilladelse.\n\t\tMedmindre andet er aftalt, må billetterne desuden ikke udbydes eller anvendes til reklame- eller salgsfremmende formål, f.eks. i et lotteri.\n\t\tEn billet, der ikke har noget serienummer fra Disneyland® Paris, er ugyldig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 2.875.978.999,40 € - Licenserne L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 og 4484, L-D-2022-3405, 3420, 3421, 3422 og 3454.',
 	},
-	BROWSE_BY_THEMES: {
-		CATEGORY_SUB_IN_CITY: '{0} i {1}',
-		VIEW_ALL_CATEGORY: 'Se alle {0}',
-		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Se alle {0} i {1}',
-	},
-	HOW_TO_ACCESS_AUDIO_GUIDE: 'Hvordan får jeg adgang til audioguiden?',
-	FOLLOW_INSTRUCTIONS:
+
+    BROWSE_BY_THEMES: {
+        VIEW_ALL_CATEGORY: 'Se alle {0}'
+    },
+
+    HOW_TO_ACCESS_AUDIO_GUIDE: 'Hvordan får jeg adgang til audioguiden?',
+
+    FOLLOW_INSTRUCTIONS:
 		'Følg denne vejledning for at få adgang til audioguider',
-	STEP: 'Trin',
-	NUMERIC_ONE: '1',
-	INSTALL_OUR_APP: 'Installer vores app',
-	INSTALL_OUR_APP_DESC:
+
+    STEP: 'Trin',
+    INSTALL_OUR_APP: 'Installer vores app',
+
+    INSTALL_OUR_APP_DESC:
 		'Download og installer Headout-appen på din smartphone.',
-	NUMERIC_TWO: '2',
-	GO_TO_ACCOUNT_PAGE: 'Gå til kontosiden',
-	GO_TO_ACCOUNT_PAGE_DESC: 'Klik på kontoikonet på appens menubjælke.',
-	NUMERIC_THREE: '3',
-	LOGIN_TO_ACCOUNT: 'Log ind på din konto',
-	LOGIN_TO_ACCOUNT_DESC:
+
+    GO_TO_ACCOUNT_PAGE: 'Gå til kontosiden',
+    GO_TO_ACCOUNT_PAGE_DESC: 'Klik på kontoikonet på appens menubjælke.',
+    LOGIN_TO_ACCOUNT: 'Log ind på din konto',
+
+    LOGIN_TO_ACCOUNT_DESC:
 		'Benyt den e-mailadresse, der er knyttet til din booking, til at logge ind.',
-	NUMERIC_FOUR: '4',
-	GO_TO_AUDIO_GUIDE: 'Gå ind på siden Audioguide',
-	GO_TO_AUDIO_GUIDE_DESC: "Tryk på 'Audioguider' via menuen på kontosiden.",
-	NUMERIC_FIVE: '5',
-	START_THE_GUIDE: 'Start guiden',
-	START_THE_GUIDE_DESC:
+
+    GO_TO_AUDIO_GUIDE: 'Gå ind på siden Audioguide',
+    GO_TO_AUDIO_GUIDE_DESC: "Tryk på 'Audioguider' via menuen på kontosiden.",
+    START_THE_GUIDE: 'Start guiden',
+
+    START_THE_GUIDE_DESC:
 		"Find den bookede oplevelse, og tryk på knappen 'Afspil audioguide'.",
-	HAPPY_HEADOUTING: 'God tur ud 💜',
-	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+
+    HAPPY_HEADOUTING: 'God tur ud 💜',
+
+    WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Vi håber, at du får en god oplevelse med Headout. Vi glæder os til at se dig igen!',
-	BOOK_NOW_GO_LATER_BANNER: {
+
+    BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'Vi elsker fleksibilitet',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
@@ -1853,27 +1662,37 @@ export const DA = {
 			TRAVEL_BEFORE: 'Rejse før',
 		},
 	},
-	B1G1: 'Køb 1 – få 1 gratis',
-	LESS_IS_MORE_TITLE: 'Kun det bedste af det bedste',
-	LESS_IS_MORE_TEXT:
+
+    B1G1: 'Køb 1 – få 1 gratis',
+    LESS_IS_MORE_TITLE: 'Kun det bedste af det bedste',
+
+    LESS_IS_MORE_TEXT:
 		'Hos Headout finder du kun det bedste. Vi gør det hårde arbejde, så du ikke behøver at gøre det.',
-	GREED_IS_GOOD_TITLE: 'Grådighed er en god ting',
-	GREED_IS_GOOD_TEXT:
+
+    GREED_IS_GOOD_TITLE: 'Grådighed er en god ting',
+
+    GREED_IS_GOOD_TEXT:
 		'Her får du både kvalitet, de laveste priser, sidste øjebliksbilletter og døgnåben support.',
-	WE_DONT_JUDGE_TITLE: 'Oplev hver eneste smag',
-	WE_DONT_JUDGE_TEXT:
+
+    WE_DONT_JUDGE_TITLE: 'Oplev hver eneste smag',
+
+    WE_DONT_JUDGE_TEXT:
 		'Anderledes eller mainstream, en tur eller en forestilling, et spil eller et museum – vi har det hele.',
-	NO_PAIN_ONLY_GAIN_TITLE: 'Det er udelukkende win-win',
-	NO_PAIN_ONLY_GAIN_TEXT:
+
+    NO_PAIN_ONLY_GAIN_TITLE: 'Det er udelukkende win-win',
+
+    NO_PAIN_ONLY_GAIN_TEXT:
 		'Var det ikke lige dig? Vi giver dig pengene tilbage. Ikke kæphøj, bare selvsikker.',
-	HOME_PAGE_BANNER_HEADING:
+
+    HOME_PAGE_BANNER_HEADING:
 		'Verdens bedste oplevelser kurateret til netop dig',
-	SEARCH_RESULTS: 'Søgeresultater',
-	SEE_MORE_RESULTS_FOR: 'Se flere resultater for',
-	COUNT_EXPERIENCES: '{0} oplevelser',
-	SPECIAL_OFFER: 'Særtilbud',
-	UNDO_CTA: 'Fortryd',
-	REVIEW_LOC: {
+
+    SEARCH_RESULTS: 'Søgeresultater',
+    SEE_MORE_RESULTS_FOR: 'Se flere resultater for',
+    COUNT_EXPERIENCES: '{0} oplevelser',
+    SPECIAL_OFFER: 'Særtilbud',
+
+    REVIEW_LOC: {
 		VIEW_ORIGINAL: 'Se den oprindelige anmeldelse på {0}',
 		VIEW_ORIGINAL_NO_LANG:
 			'Denne anmeldelse er blevet oversat. Vis den oprindelige anmeldelse.',
@@ -1888,38 +1707,40 @@ export const DA = {
 			NL: 'Hollandsk',
 		},
 	},
-	COMBO_UPSELL: {
-		SCREEN_TITLE: 'Book sammen, og få op til',
-		SCREEN_TITLE_OFF_PERCENT: '{0} % rabat',
-		SCREEN_SUBTEXT:
+
+    COMBO_UPSELL: {
+        SCREEN_TITLE: 'Book sammen, og få op til',
+        SCREEN_TITLE_OFF_PERCENT: '{0} % rabat',
+
+        SCREEN_SUBTEXT:
 			'En tur til {0}? Vælg blandt nedenstående for at skabe flere minder og samtidig frigiver spændende rabatter.',
-		PRODUCT_MORE_DETAILS: 'Flere detaljer',
-		SELECT_A_DATE: 'Vælg en dato',
-		SELECT_A_TIME: 'Vælg et tidspunkt',
-		SELECT_PAX: 'Vælg antal personer',
-		OFF_WITH_PERCENT: 'Få {0} % RABAT',
-		RATINGS_TEXT: '{0} bedømmelser',
-		UPGRADE: 'Opgrader din oplevelse',
-		CTA: {
-			PROCEED_TO_CHECKOUT: 'Fortsæt til kassen',
-			SKIP: 'Jeg springer over',
-			SELECT_PRODUCT: 'Vælg produkt',
-			OKAY: 'Okay',
-			CONFIRM_TIME: 'Bekræft tidspunktet',
-			CONFIRM_PAX: 'Bekræft antal personer',
-		},
-		FARE_BREAKUP: 'Billetpris i detaljer',
-		MORE_DETAILS: 'Flere detaljer',
-		PROCEED_TO_CHECKOUT: 'Fortsæt til kassen',
-		FAILED_TO_LOAD: 'Kunne ikke indlæse siden',
-		TRY_AGAIN: 'Prøv venligst igen, eller kontakt vores supportteam.',
-		UH_OH: 'Åh, nej!',
-		INTERNET_DISCONNECTED:
+
+        PRODUCT_MORE_DETAILS: 'Flere detaljer',
+        SELECT_A_DATE: 'Vælg en dato',
+        SELECT_A_TIME: 'Vælg et tidspunkt',
+        OFF_WITH_PERCENT: 'Få {0} % RABAT',
+        RATINGS_TEXT: '{0} bedømmelser',
+
+        CTA: {
+            PROCEED_TO_CHECKOUT: 'Fortsæt til kassen',
+            SKIP: 'Jeg springer over',
+            SELECT_PRODUCT: 'Vælg produkt'
+        },
+
+        MORE_DETAILS: 'Flere detaljer',
+        PROCEED_TO_CHECKOUT: 'Fortsæt til kassen',
+        FAILED_TO_LOAD: 'Kunne ikke indlæse siden',
+        TRY_AGAIN: 'Prøv venligst igen, eller kontakt vores supportteam.',
+        UH_OH: 'Åh, nej!',
+
+        INTERNET_DISCONNECTED:
 			'Det ser ud til, at du ikke har forbindelse til internettet.',
-		TRY_AGAIN_CTA: 'Prøv igen',
-		CONFIRM_SELECTION: 'Bekræft valg',
-		TOTAL: 'I alt',
-		ERROR_MSGS: {
+
+        TRY_AGAIN_CTA: 'Prøv igen',
+        CONFIRM_SELECTION: 'Bekræft valg',
+        TOTAL: 'I alt',
+
+        ERROR_MSGS: {
 			ALL_MISSING:
 				'Vælg venligst dato, klokkeslæt og antal gæster for at fortsætte',
 			DATE_AND_PAX_MISSING:
@@ -1928,49 +1749,53 @@ export const DA = {
 				'Vælg venligst klokkeslæt og antal gæster for at fortsætte',
 			PAX_MISSING: 'Vælg venligst antal gæster for at fortsætte',
 		},
-		SELECT_PRODUCT: 'Vælg oplevelse',
-		OKAY: 'Forstået',
-		WHO_COMING: 'Vælg antal gæster',
-		PRICE_BREAKUP: 'Pris i detaljer',
-	},
-	TRAVELER_MEDIA: 'Snapshots fra vores gæster',
-	LTT: {
-		SELECT_TIME: 'Vælg et klokkeslæt',
-		AVAILABLE_TIME: 'Tilgængeligt tidspunkt',
-		EXPERIENCE_AVAILABLE_ONLY_AT:
+
+        SELECT_PRODUCT: 'Vælg oplevelse',
+        OKAY: 'Forstået',
+        WHO_COMING: 'Vælg antal gæster',
+        PRICE_BREAKUP: 'Pris i detaljer'
+    },
+
+    TRAVELER_MEDIA: 'Snapshots fra vores gæster',
+
+    LTT: {
+        SELECT_TIME: 'Vælg et klokkeslæt',
+        AVAILABLE_TIME: 'Tilgængeligt tidspunkt',
+
+        EXPERIENCE_AVAILABLE_ONLY_AT:
 			'Denne oplevelse er kun tilgængelig på nedenstående tidspunkt',
-		TWO_PART_SHOW: 'Show i to dele',
-		INTERVAL: 'Interval',
-		EDIT: 'Rediger',
-		CLEAR_ALL: 'Ryd alt',
-		SELECTION_CLEARED: 'Valg ryddet',
-		UNDO: 'Fortryd',
-		TOTAL: 'I alt',
-		VIEW_SELECTED_SEATS: 'Se valgte pladser',
-		BACK_TO_SEATMAP: 'Tilbage til pladsoversigten',
-		SEATS_SELECTED: {
+
+        TWO_PART_SHOW: 'Show i to dele',
+        INTERVAL: 'Interval',
+        EDIT: 'Rediger',
+        CLEAR_ALL: 'Ryd alt',
+        SELECTION_CLEARED: 'Valg ryddet',
+        UNDO: 'Fortryd',
+        TOTAL: 'I alt',
+        VIEW_SELECTED_SEATS: 'Se valgte pladser',
+        BACK_TO_SEATMAP: 'Tilbage til pladsoversigten',
+
+        SEATS_SELECTED: {
 			SINGLE: '{0} plads valgt',
 			PLURAL: '{0} pladser valgt',
-		},
-		SESSION_EXPIRED: {
-			HEADING: 'Ups! Denne session er udløbet.',
-			SUBTEXT:
-				'Det ser ud til, at du har brug for mere tid til at bekræfte dit valg. Vælg venligst pladserne igen for at fortsætte med bookingen.',
-			CTA: 'Vælg pladser igen',
-		},
-	},
-	REVIEW_SECTION: {
+		}
+    },
+
+    REVIEW_SECTION: {
 		HEADING:
 			'Millioner af mennesker benytter Headout, når de skal ud og opleve verden',
 	},
-	PERSONA_AFFINITY: {
+
+    PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} på din måde',
 	},
-	USE_COUPON_CODE: 'Anvend kuponkode',
-	MINIMUM_10_OFF: 'Mindst 10 % rabat, når du booker via Headout-appen',
-	SCAN_ME: 'Scan mig',
-	BOOK_IN_APP: 'Book i appen',
-	APP_PAGE: {
+
+    USE_COUPON_CODE: 'Anvend kuponkode',
+    MINIMUM_10_OFF: 'Mindst 10 % rabat, når du booker via Headout-appen',
+    SCAN_ME: 'Scan mig',
+    BOOK_IN_APP: 'Book i appen',
+
+    APP_PAGE: {
 		CITY_LINE: 'Dine oplevelsesbilletter til {0} venter på dig',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
 			'Download appen, og få adgang til dine billetter nu!',
@@ -1980,59 +1805,28 @@ export const DA = {
 		GET_APP_ONLY_DEALS: 'Få eksklusive deals, der kun findes i appen',
 		AVAILABLE_ON: 'Tilgængelig på',
 	},
-	SELECT_PAGE_REVAMP: {
-		SELECT_DATE: 'Vælg',
-		MORE_DETAILS: 'Flere detaljer',
-		PHOTO_GALLERY: 'Billedgalleri',
-		GOT_IT: 'Forstået',
-		HEADOUT_GALLERY: 'Headout-galleri',
-		GUEST_SNAPSHOTS: 'Gæsters snapshots',
-	},
-	LIVE_INVENTORY: {
+
+    SELECT_PAGE_REVAMP: {
+        SELECT_DATE: 'Vælg',
+        PHOTO_GALLERY: 'Billedgalleri',
+        HEADOUT_GALLERY: 'Headout-galleri',
+        GUEST_SNAPSHOTS: 'Gæsters snapshots'
+    },
+
+    LIVE_INVENTORY: {
 		SLOT_UNAVAILABLE: 'Dette tidspunkt er ikke længere tilgængeligt.',
 		DIFFERENT_SLOT: 'Vælg venligst et andet tidspunkt.',
 		CTA: 'Book et andet tidspunkt',
 	},
-	GUIDED_TOUR_POPUP: {
-		LEVEL_UP: 'Opgrader til en guidet tur for yderligere {0}',
-		LEVEL_UP_ALT: 'Spar {0}, og tag en guide med',
-		DETAIL: 'Du er på vej til en oplevelse, man kun får én gang i livet. Gør den endnu mere mindeværdig, immersiv og bekvem med vores udvalgte, lokale ekspertguider. Gode historier, insidertips, nem adgang og meget mere.',
-		HEAR_FROM_OUR_GUESTS: 'Udsagn fra vores gæster',
-		CTA: {
-			SKIP: 'Jeg springer over',
-			INCLUSIONS_CTA: 'Se, hvad der er inkluderet',
-			PROCEED: 'Fortsæt',
-		},
-		ERROR: {
-			VARIANT_NOT_SELECTED: 'Vælg venligst et sprog for at fortsætte.',
-			TIME_NOT_SELECTED:
-				'Vælg venligst et starttidspunkt for at fortsætte.',
-			DATE_CHANGED_AUTOMATICALLY: 'Datoen er blevet opdateret til {0}',
-		},
-		GUIDED_TOUR_REVIEWS: [
-			'Vores guide Angela var alletiders og vidste en masse om stedet',
-			'Guiden besvarede gerne spørgsmål om turen',
-			'Vores guide var alletiders, og hun gav os endda en god frokostanbefaling!',
-			'Tilrettelæggelsen og vores guide gjorde oplevelsen rigtig hyggelig',
-			'En masse lærerigt indhold. Jeg vil helt sikkert gøre det igen med mine børn',
-			'Turen var velorganiseret og havde også den helt rigtige længde',
-			'Vores guide kunne virkelig sit kram, og hans passion for historie var tydelig',
-			'God guide og tilrettelæggelse! Meget anbefalelsesværdig!!!',
-			'Vores guides små fun facts holdt vores alle sammens interesse',
-			'Turen gik i et godt tempo og føltes ikke forhastet',
-			'Vores guide Maria fandt os de bedste udsigtspunkter',
-			'Vores guide berigede vores besøg ud over det, vi ville have opnået på egen hånd',
-			'En dybt bevægende tur med stor detaljerigdom, ledet af en passioneret guide',
-			'Jeff viste os aspekter af stedet, som vi ellers ville have overset',
-		],
-	},
-	COOKIE_BANNER: {
+
+    COOKIE_BANNER: {
 		DESKTOP:
 			'Headout bruger cookies til at forbedre din oplevelse på hjemmesiden, en byte ad gangen.',
 		MOBILE: 'Cookierne arbejder.',
 		LEARN_MORE: 'Få mere at vide',
 	},
-	SEARCHBAR_TEXTS: {
+
+    SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Søg efter',
 		EXPERIENCES_AND_CITIES: 'oplevelser og byer',
 		BURJ_KHALIFA: 'Burj Khalifa',
@@ -2042,31 +1836,36 @@ export const DA = {
 		EIFFEl_TOWER: 'Eiffeltårnet',
 		PARIS: 'Paris',
 	},
-	TOP_100: 'Top 100',
-	ASIA: 'Asien',
-	AFRICA: 'Afrika',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'Nordamerika',
-	SOUTH_AMERICA: 'Sydamerika',
-	OCEANIA: 'Oceanien',
-	DISCOVER_ALL_CITIES_WORLDWIDE: 'Undersøg alle byer i hele verden',
-	DISCOVER_TOP_THINGS_WORLDWIDE:
+
+    TOP_100: 'Top 100',
+    ASIA: 'Asien',
+    AFRICA: 'Afrika',
+    EUROPE: 'Europa',
+    NORTH_AMERICA: 'Nordamerika',
+    SOUTH_AMERICA: 'Sydamerika',
+    OCEANIA: 'Oceanien',
+    DISCOVER_ALL_CITIES_WORLDWIDE: 'Undersøg alle byer i hele verden',
+
+    DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Undersøg de mest populære ting at lave over hele verden',
-	SECTION: 'Sektion',
-	SELECTION_LABEL: 'De bedste pladser ved siden af hinanden i denne sektion',
-	SELECTION_LABEL_SINGULAR: 'Den bedste plads i denne sektion',
-	CLICK_ON_SEATMAP: 'Tryk nedenfor for at se dine pladser',
-	TICKET: 'Billet',
-	SELECT_GUESTS: 'Vælg gæster',
-	ROW: 'Række',
-	EXTERNAL_SEATMAP: {
+
+    SECTION: 'Sektion',
+    SELECTION_LABEL: 'De bedste pladser ved siden af hinanden i denne sektion',
+    SELECTION_LABEL_SINGULAR: 'Den bedste plads i denne sektion',
+    CLICK_ON_SEATMAP: 'Tryk nedenfor for at se dine pladser',
+    TICKET: 'Billet',
+    SELECT_GUESTS: 'Vælg gæster',
+    ROW: 'Række',
+
+    EXTERNAL_SEATMAP: {
 		RESERVATION_FAILED:
 			'De pladser, du havde valgt, er ikke længere tilgængelige. Vælg venligst andre pladser.',
 		FETCH_FAILED:
 			'Det lykkedes ikke at hente pladserne. Vælg venligst det ønskede tidspunkt igen.',
 		LOADING_TEXT: 'Bekræfter dine pladser',
 	},
-	SHARED_AIRPORT_TRANSFER: {
+
+    SHARED_AIRPORT_TRANSFER: {
 		ONE_WAY: 'Den ene vej',
 		ROUND_TRIP: 'Rundrejse',
 		FROM: 'Fra',
@@ -2095,113 +1894,115 @@ export const DA = {
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Der er kun én lufthavn at vælge imellem',
 		SELECT_YOUR_TICKET: 'Vælg din billet',
 	},
-	PRIVATE_AIRPORT_TRANSFER: {
-		SEARCH: 'Søg',
-		SELECT_PICKUP: 'Vælg afhentning',
-		FROM: 'Hvorfra?',
-		TO: 'Hvor går turen hen?',
-		SELECT_DROPOFF: 'Vælg aflevering',
-		ENTER_DESTINATION: 'Angiv din destination',
-		PICKUP_DATE: 'Afhentningsdato',
-		ONWARD_JOURNEY: 'Videre rejse',
-		SELECT_DATE: 'Vælg dato',
-		PICKUP_TIME: 'Afhentningstidspunkt',
-		SELECT_TIME: 'Vælg klokkeslæt',
-		GUEST: 'Gæst',
-		GUESTS: 'Gæster',
-		ADD_GUESTS: 'Tilføj gæster',
-		ADULT_CHILD: 'Voksen/barn',
-		SHOWING_TRANSFERS_FOR: 'Viser transportmuligheder for',
-		BEST_VALUE: 'Bedste pris',
-		ALL_TRANSFERS_INCLUDE: 'Alle vores transportmuligheder omfatter',
-		AIRCON_VEHICLES: 'Køretøjer med airconditioning',
-		FREE_HOUR_WAITING: '1 times gratis ventetid',
-		ENG_SPEAKING_DRIVER: 'Engelsktalende chauffører',
-		HOW_THIS_WORKS: 'Sådan fungerer det',
-		BOOK_ONLINE: 'Book online',
-		RECIEVE_CONFIRMATION:
+
+    PRIVATE_AIRPORT_TRANSFER: {
+        SEARCH: 'Søg',
+        SELECT_PICKUP: 'Vælg afhentning',
+        FROM: 'Hvorfra?',
+        TO: 'Hvor går turen hen?',
+        SELECT_DROPOFF: 'Vælg aflevering',
+        ENTER_DESTINATION: 'Angiv din destination',
+        PICKUP_DATE: 'Afhentningsdato',
+        ONWARD_JOURNEY: 'Videre rejse',
+        SELECT_DATE: 'Vælg dato',
+        PICKUP_TIME: 'Afhentningstidspunkt',
+        SELECT_TIME: 'Vælg klokkeslæt',
+        GUEST: 'Gæst',
+        GUESTS: 'Gæster',
+        ADD_GUESTS: 'Tilføj gæster',
+        SHOWING_TRANSFERS_FOR: 'Viser transportmuligheder for',
+        ALL_TRANSFERS_INCLUDE: 'Alle vores transportmuligheder omfatter',
+        AIRCON_VEHICLES: 'Køretøjer med airconditioning',
+        FREE_HOUR_WAITING: '1 times gratis ventetid',
+        ENG_SPEAKING_DRIVER: 'Engelsktalende chauffører',
+        HOW_THIS_WORKS: 'Sådan fungerer det',
+        BOOK_ONLINE: 'Book online',
+
+        RECIEVE_CONFIRMATION:
 			'Modtag en bekræftelse og oplysninger om chaufføren',
-		MEET_DRIVER: 'Mød din chauffør',
-		ENJOY_RIDE: 'Nyd turen',
-	},
-	CREDITS_PAGE_LOGIN_SECTION: {
+
+        MEET_DRIVER: 'Mød din chauffør',
+        ENJOY_RIDE: 'Nyd turen'
+    },
+
+    CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Tilgå dine points via Headout-wallet',
 		CREDITS_SECURE_WITH_EMAIL:
 			'Dine points opbevares sikkert i din Headout-wallet. Se din saldo ved at logge ind med: ',
 		CREDITS_SECURE:
 			'Dine points opbevares sikkert i din Headout-wallet. Log ind for at se din wallets saldo.',
 	},
-	PAYABLE_PER_PERSON: 'Betales pr. person',
-	UPCOMING_DESTINATIONS: 'Kommende destinationer',
-	NEW_SELECT_PAGE: {
-		SELECT_OPTIONS: 'Dine muligheder',
-		READ_MORE: 'Læs mere',
-		READ_LESS: 'Læs mindre',
-		STAY_INFORMED: 'Godt at vide',
-		SINGLE_TIME: 'Tilgængeligt tidspunkt',
-		VISIT_ANYTIME: "Angiv 'når som helst'",
-		UNAVAILABLE_DATE: 'Denne dato er ikke tilgængelig',
-		SELECT_PAX: 'Vælg gæster',
-		GUEST: 'gæst',
-		GUESTS: 'gæster',
-		HIDE_INCLUSIONS: 'Skjul omfattede dele',
-		VIEW_INCLUSIONS: 'Se omfattede dele',
-	},
-	MWEB_CHECKOUT_PAGE: {
-		REVIEW_AND_PAY: 'Anmeld og betal',
-		AMOUNT_SAVED: 'Juhu, du har sparet {0}!',
-		ORDER_DETAILS: 'Bestillingsoplysninger',
-		BILLABLE_CURRENCY_WARNING:
+
+    PAYABLE_PER_PERSON: 'Betales pr. person',
+    UPCOMING_DESTINATIONS: 'Kommende destinationer',
+
+    NEW_SELECT_PAGE: {
+        SELECT_OPTIONS: 'Dine muligheder',
+        READ_MORE: 'Læs mere',
+        READ_LESS: 'Læs mindre',
+        STAY_INFORMED: 'Godt at vide',
+        SINGLE_TIME: 'Tilgængeligt tidspunkt',
+        VISIT_ANYTIME: "Angiv 'når som helst'",
+        SELECT_PAX: 'Vælg gæster',
+        GUEST: 'gæst',
+        GUESTS: 'gæster',
+        HIDE_INCLUSIONS: 'Skjul omfattede dele',
+        VIEW_INCLUSIONS: 'Se omfattede dele'
+    },
+
+    MWEB_CHECKOUT_PAGE: {
+        REVIEW_AND_PAY: 'Anmeld og betal',
+        AMOUNT_SAVED: 'Juhu, du har sparet {0}!',
+        ORDER_DETAILS: 'Bestillingsoplysninger',
+
+        BILLABLE_CURRENCY_WARNING:
 			'Du betaler med {0}, og det samlede beløb er {1}. Det beløb, du betaler, kan være en smule anderledes, afhængigt af din banks vekselkurser.',
-		VIEW_MORE: 'Se mere',
-		VIEW_LESS: 'Se mindre',
-		EMAIL_DESTINATION: 'Dine billetter vil blive sendt til {0}',
-		UNAVAILABLE_OPTION: 'Ingen tilgængelige muligheder',
-		COUPON_APPLIED_SUCCESS: '{0} er nu anvendt',
-		YAY: 'Juhu!',
-		WITH: 'med',
-		PAY_WITH_CARD_TYPE: 'Betal med kredit- eller debetkort',
-		GOT_A_PROMO_CODE: 'Har du en kampagnekode?',
-		ENTER_PROMO_CODE: 'Indtast kampagnekode',
-		PROMO_CODE: 'Kampagnekode',
-	},
-	RECOMMENDED_DURATION: 'Anbefalet varighed',
-	ADDRESS: 'Adresse',
-	ALSO_KNOWN_AS: 'Også kendt som',
-	YEAR_OPENED: 'Åbningsår',
-	FOUNDED_BY: 'Grundlagt af',
-	VISITORS_PER_YEAR: 'Besøgende om året',
-	EXPECTED_WAIT_TIME_STANDARD: 'Forventet ventetid - standard',
-	UNESCO_STATUS: 'Unesco-status',
-	ARCHITECTURE_STYLE: 'Arkitekturtype',
-	PEAK_OFF_PEAK_WAIT_TIME: '{0} (højsæson), {1} (lavsæson)',
-	GREAT_FOR: 'Godt til',
-	DID_YOU_KNOW: 'Vidste du det?',
-	FUN_FACTS_ABOUT_POI: 'Sjove og interessante fakta om {0}',
-	ABOUT_POI_NAME: 'Om {0}',
-	WHY_VISIT_POI_NAME: 'Hvorfor du skal besøge {0}?',
-	HIGHLIGHTS: 'Højdepunkter',
-	SEE_MORE_DESCRIPTION: 'Se mere',
-	PRO_TIPS_TO_PICK: 'Eksperttips, så du nemmere kan vælge',
-	PLAN_YOUR_VISIT: 'Planlæg dit besøg',
-	GETTING_THERE: 'Rutevejledning',
-	LOCATION: 'Beliggenhed',
-	ENTRANCES: 'Adgangsmetoder',
-	TIMINGS: 'Tidspunkter',
-	AMENITIES: 'Faciliteter',
-	ACCESSIBILITY: 'Tilgængelighed',
-	RESCTRICTED_ITEMS: 'Begrænsede elementer',
-	DRESS_CODE: 'Dresscode',
-	GUEST_RESTRICTIONS: 'Begrænsninger vedrørende gæster',
-	NEAREST_MODE: 'Nærmeste {0}',
-	NEAREST_BUS_STOP: 'Nærmeste busstoppested',
-	NEAREST_METRO_STATION: 'Nærmeste metrostation',
-	NEAREST_TRAIN_STATION: 'Nærmeste togstation',
-	NEAREST_PARKING: 'Nærmeste parkeringsplads',
-	NEAREST_TRAM_STATION: 'Nærmeste letbanestation',
-	NOT_ALLOWED: 'Ikke tilladt',
-	GUEST_GUIDELINES: 'Retningslinjer for gæster',
-	HOHO: {
+
+        VIEW_MORE: 'Se mere',
+        VIEW_LESS: 'Se mindre',
+        EMAIL_DESTINATION: 'Dine billetter vil blive sendt til {0}',
+        UNAVAILABLE_OPTION: 'Ingen tilgængelige muligheder',
+        COUPON_APPLIED_SUCCESS: '{0} er nu anvendt',
+        YAY: 'Juhu!',
+        WITH: 'med',
+        PAY_WITH_CARD_TYPE: 'Betal med kredit- eller debetkort',
+        ENTER_PROMO_CODE: 'Indtast kampagnekode',
+        PROMO_CODE: 'Kampagnekode'
+    },
+
+    RECOMMENDED_DURATION: 'Anbefalet varighed',
+    ADDRESS: 'Adresse',
+    ALSO_KNOWN_AS: 'Også kendt som',
+    YEAR_OPENED: 'Åbningsår',
+    FOUNDED_BY: 'Grundlagt af',
+    VISITORS_PER_YEAR: 'Besøgende om året',
+    EXPECTED_WAIT_TIME_STANDARD: 'Forventet ventetid - standard',
+    UNESCO_STATUS: 'Unesco-status',
+    ARCHITECTURE_STYLE: 'Arkitekturtype',
+    PEAK_OFF_PEAK_WAIT_TIME: '{0} (højsæson), {1} (lavsæson)',
+    GREAT_FOR: 'Godt til',
+    DID_YOU_KNOW: 'Vidste du det?',
+    ABOUT_POI_NAME: 'Om {0}',
+    WHY_VISIT_POI_NAME: 'Hvorfor du skal besøge {0}?',
+    HIGHLIGHTS: 'Højdepunkter',
+    PRO_TIPS_TO_PICK: 'Eksperttips, så du nemmere kan vælge',
+    PLAN_YOUR_VISIT: 'Planlæg dit besøg',
+    GETTING_THERE: 'Rutevejledning',
+    ENTRANCES: 'Adgangsmetoder',
+    TIMINGS: 'Tidspunkter',
+    AMENITIES: 'Faciliteter',
+    ACCESSIBILITY: 'Tilgængelighed',
+    RESCTRICTED_ITEMS: 'Begrænsede elementer',
+    DRESS_CODE: 'Dresscode',
+    NEAREST_BUS_STOP: 'Nærmeste busstoppested',
+    NEAREST_METRO_STATION: 'Nærmeste metrostation',
+    NEAREST_TRAIN_STATION: 'Nærmeste togstation',
+    NEAREST_PARKING: 'Nærmeste parkeringsplads',
+    NEAREST_TRAM_STATION: 'Nærmeste letbanestation',
+    NOT_ALLOWED: 'Ikke tilladt',
+    GUEST_GUIDELINES: 'Retningslinjer for gæster',
+
+    HOHO: {
 		STOPS_AND_ATTRACTIONS: 'Stop og seværdigheder i nærheden',
 		HOP_ON_OFF_AT:
 			'Vælg selv, på hvilke af disse {0} stop du vil hoppe på og af',
@@ -2230,8 +2031,10 @@ export const DA = {
 		TIMMINGS: 'Tidspunkter',
 		BOARDING_POINTS: '{0} påstigningssteder',
 	},
-	BROADWAY_FEE: 'Priserne omfatter et servicegebyr på {0}',
-	FEE_TYPES: {
+
+    BROADWAY_FEE: 'Priserne omfatter et servicegebyr på {0}',
+
+    FEE_TYPES: {
 		CANCELLATION_INSURANCE_FEE: 'Afbestillingsforsikringsgebyr',
 		CONVENIENCE_FEE: 'Forudbetalingsgebyr',
 		HELIPORT_FEE: 'Heliportgebyr',
@@ -2245,64 +2048,54 @@ export const DA = {
 		SEAT_RESERVATION_FEE: 'Pladsreserveringsgebyr',
 		FEE: 'Gebyr',
 	},
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Spadsér gennem de charmerende gader, nyd nogle lækre macarons ved Seinen, og oplev Eiffel-tårnets glitrende belysning.',
-		DUBAI: 'Nyd udsigten fra Burj Khalifa, oplev de gyldne ørkenbanker, gå på shoppetur i byens souks, og slap af på Jumeirah-strandene.',
-		ROME: 'Smid en mønt i Trevi-springvandet, udforsk Colosseum, og nyd en italiensk is på Den Spanske Trappe.',
-		SINGAPORE:
-			'Oplev Marina Bay, prøv den lækre streetfood i Hawker Centers, og se de fantastiske, futuristiske haver.',
-		BARCELONA:
-			'Gå en tur ned ad Las Ramblas, oplev den bemærkelsesværdige Segrada Familia, spis tapas, og nyd middelhavssolen.',
-	},
-	COMMON_PAX_AVAILABILITY:
+
+    COMMON_PAX_AVAILABILITY:
 		'Vi beklager, men du kan kun booke højst {0} billetter til denne oplevelse.',
-	PAX_AVAILABILITY:
+
+    PAX_AVAILABILITY:
 		'Vi beklager, men du kan kun booke højst {0} {1}-billetter til denne oplevelse.',
-	RECOMMENDATIONS_PAGE: {
-		REMOVE_FROM_ORDER: 'Skal elementet fjernes fra ordren?',
-		ORDER: 'ORDRE',
-		DISCOUNT_REMOVAL_WARNING:
+
+    RECOMMENDATIONS_PAGE: {
+        DISCOUNT_REMOVAL_WARNING:
 			'Er du sikker? Du vil gå glip af {0} % ekstrarabat.',
-		MISS_OUT_WARNING: 'Du vil gå glip af det bedste i denne by!',
-		VIEW_DETAILS: 'Se detaljer',
-		HIDE_DETAILS: 'Skjul detaljer',
-		SKIP_TO_PAYMENT: 'Spring videre til betaling',
-		UNLOCK_DISCOUNT: 'Tilføj en oplevelse, og få yderligere 10 % rabat',
-		DISCOUNT_UNLOCKED_SUCCESSFULLY: 'Juhu! Du sparede {0} % mere',
-		SAVED_BANNER: '{0} sparet på denne booking',
-		ADD_BESTSELLER:
-			'Tilføj en bestseller, og spar en masse på hele din ordre',
-		POWERED_BY: 'fra',
-		ORDER_DETAILS: 'Bestillingsoplysninger',
-		ADD_MORE_EXPERIENCES: 'Tilføj flere oplevelser',
-		SELECT_PREFERENCE: 'Vælg præference',
-		EXPERIENCE_ADDED: 'Oplevelsen blev tilføjet',
-		ADD: 'Tilføj',
-		SELECT: 'Vælg',
-		ADD_GUESTS: 'Tilføj gæster',
-		ADD_TO_ORDER: 'Tilføj til ordren',
-		COULD_NOT_ADD_EXP: 'Kunne ikke tilføje oplevelsen. Prøv igen.',
-		REMOVE_EXPERIENCE: 'Fjern oplevelsen',
-		EXPERIENCE_REMOVED: 'Oplevelsen blev fjernet',
-		REVIEW_PAY: 'Kun ét trin tilbage! Gennemgå, og betal.',
-		YOU_ARE_SAVING_X: 'Du sparer {0} med Headout',
-		ALL_DONE: 'Færdig! {0} ligger og venter på dig.',
-		ADD_NOW_SAVE_BIG:
+
+        VIEW_DETAILS: 'Se detaljer',
+        HIDE_DETAILS: 'Skjul detaljer',
+        DISCOUNT_UNLOCKED_SUCCESSFULLY: 'Juhu! Du sparede {0} % mere',
+        POWERED_BY: 'fra',
+        ADD_MORE_EXPERIENCES: 'Tilføj flere oplevelser',
+        SELECT_PREFERENCE: 'Vælg præference',
+        EXPERIENCE_ADDED: 'Oplevelsen blev tilføjet',
+        ADD: 'Tilføj',
+        SELECT: 'Vælg',
+        ADD_GUESTS: 'Tilføj gæster',
+        COULD_NOT_ADD_EXP: 'Kunne ikke tilføje oplevelsen. Prøv igen.',
+        REMOVE_EXPERIENCE: 'Fjern oplevelsen',
+        EXPERIENCE_REMOVED: 'Oplevelsen blev fjernet',
+        REVIEW_PAY: 'Kun ét trin tilbage! Gennemgå, og betal.',
+        YOU_ARE_SAVING_X: 'Du sparer {0} med Headout',
+        ALL_DONE: 'Færdig! {0} ligger og venter på dig.',
+
+        ADD_NOW_SAVE_BIG:
 			'Få set og gjort mere i {0}. Tilføj nu, og opnå store besparelser.',
-		LIMITED_OFFER: 'Tilbuddet gælder kun i dag',
-		OFFER_DISCOUNT: 'Rabattilbud',
-	},
-	CUSTOM_CTA_EXPERIMENT_TEXT: 'Bekræft, og betal',
-	TOTAL_PAX_BROADWAY: {
+
+        LIMITED_OFFER: 'Tilbuddet gælder kun i dag',
+        OFFER_DISCOUNT: 'Rabattilbud'
+    },
+
+    TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'I alt for {0} billetter',
 		PLURAL: 'I alt for {0} billetter',
 	},
-	CHALLENGE_MODAL_HEADER: 'Betalingsbekræftelse',
-	DISCOUNT: {
+
+    CHALLENGE_MODAL_HEADER: 'Betalingsbekræftelse',
+
+    DISCOUNT: {
 		CREDITS: 'Headout-points',
 		PROMO: 'Kampagnekoderabat',
 	},
-	GOOGLE_AUTH_ERRORS: {
+
+    GOOGLE_AUTH_ERRORS: {
 		SIGNIN_CANCELLED:
 			'Login blev annulleret. Loginvinduet blev lukket. Prøv venligst igen.',
 		ACCOUNT_DISABLED:
@@ -2310,10 +2103,11 @@ export const DA = {
 		PERMISSION_DENIED:
 			'Du har afvist de anmodede tilladelser. Giv venligst de relevante tilladelser ved login for at fortsætte.',
 	},
-	USER_FIELDS: {
+
+    USER_FIELDS: {
 		SUB_HEADING_PRIMARY:
 			'Booker du for en ven? Angiv vedkommendes oplysninger.',
 		SUB_HEADING_REMAINING:
 			'Tilføj hver enkelt gæsts oplysninger for at gøre adgangsprocessen nemmere.',
-	},
+	}
 };

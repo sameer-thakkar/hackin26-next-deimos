@@ -1,225 +1,161 @@
 import { KO as KO_AQUA } from '@headout/aqua/src/constants/labels/korean';
 
 export const KO = {
-	...KO_AQUA,
-	OR: '아니면',
-	AT: 'at',
-	CTP_CFP_NOT_IN_YOUR_CITY: '원하는 여행지가 아니신가요?',
-	CTP_CFP_FRET_NOT:
-		'염려마세요, 여러분을 위한 다양한 선택지가 준비되어 있습니다',
-	CTP_CFP_BESTSELLERS: {
-		title: '베스트셀러',
-		description: '헤드아웃의 가장 인기있는 체험을 지금 둘러보세요',
-	},
-	CTP_CFP_COLLECTIONS: {
-		title: '콜렉션',
-		description: '테마별로 준비된 체험을 알아보세요',
-	},
-	CTP_CFP_TOP_TEN_EXP: '상위 10개 체험',
-	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: '상위 {0}순위 체험',
-		description: '당신만을 위해 엄선한 액티비티',
-	},
-	CTP_CFP_THIS_WEEK_ONLY: '금주 한정',
-	CTP_CFP_HEADOUT_PICKS: {
-		title: '추천',
-		description: '당신만을 위해 엄선한 액티비티',
-	},
-	CP_SORT_POPULARITY: '인기상품',
-	CP_PICKED_FOR_YOU: '추천상품',
-	CP_PRICE_LOW_HIGH: '가격 (낮은가격순)',
-	CP_PRICE_HIGH_LOW: '가격 (높은가격순)',
-	CPEX_TITLE:
-		'아직 결정하지 못했다면 헤드아웃에서 엄선한 상품들을 살펴보세요',
-	CPEX_VIEW_ALL: '모든 체험 보기',
-	CPF_TITLE: '필터',
-	CPF_SORT_BY: '정렬',
-	CPF_PRICE_RANGE: '가격 범위',
-	CPF_EVENT_TIME: '시간',
-	CPF_EVENT_DATE: '날짜',
-	CPF_CTA: '적용하기',
-	CPF_RESET: '필터 초기화',
-	CPTF_MORNING: '오전',
-	CPTF_NOON: '오후',
-	CPTF_EVE: '저녁',
-	CPTF_NIGHT: '야간',
-	STICKY_FOOTER: {
+    ...KO_AQUA,
+    OR: '아니면',
+    AT: 'at',
+
+    CTP_CFP_TOP_EXP_IN_CITY: {
+        title: '상위 {0}순위 체험'
+    },
+
+    CTP_CFP_HEADOUT_PICKS: {
+        title: '추천'
+    },
+
+    CP_SORT_POPULARITY: '인기상품',
+    CP_PICKED_FOR_YOU: '추천상품',
+    CP_PRICE_LOW_HIGH: '가격 (낮은가격순)',
+    CP_PRICE_HIGH_LOW: '가격 (높은가격순)',
+    CPEX_VIEW_ALL: '모든 체험 보기',
+    CPF_TITLE: '필터',
+    CPF_SORT_BY: '정렬',
+    CPF_PRICE_RANGE: '가격 범위',
+    CPF_EVENT_TIME: '시간',
+    CPF_EVENT_DATE: '날짜',
+    CPF_RESET: '필터 초기화',
+    CPTF_MORNING: '오전',
+    CPTF_NOON: '오후',
+    CPTF_EVE: '저녁',
+    CPTF_NIGHT: '야간',
+
+    STICKY_FOOTER: {
 		HEADING: {
-			PROFILE: '프로필',
-			CITIES: '도시',
-			EXPLORE: '탐험',
-			COLLECTIONS: '콜렉션',
-			SEARCH: '검색',
-			HELP: '도움말',
-			MORE: '더알아보기',
-			ACCOUNT: '계정',
-		},
+            CITIES: '도시',
+            EXPLORE: '탐험',
+            SEARCH: '검색',
+            ACCOUNT: '계정'
+        },
 	},
-	CFP_OUR_COLLECTIONS: '콜렉션',
-	CT_HEADER: '인기 도시',
-	BBC_FROM: '부터',
-	BBC_BEST_DISCOUNT: '최대 {0}%까지 할인',
-	BBC_CTA_SELECT_DATE: '날짜를 선택하세요',
-	BBC_CTA_PICK_DATE: '날짜를 선택하세요',
-	BBC_BEST_PRICE: '최저가 보장',
-	BBC_CASHBACK_INFO:
+
+    CT_HEADER: '인기 도시',
+    BBC_CTA_SELECT_DATE: '날짜를 선택하세요',
+    BBC_CTA_PICK_DATE: '날짜를 선택하세요',
+    BBC_BEST_PRICE: '최저가 보장',
+
+    BBC_CASHBACK_INFO:
 		'해당 체험 예약 시 {0} 캐시백이 지급됩니다.캐시백은 자동으로 헤드아웃 계정에 적립되며 향후 예약 시 사용 가능합니다.',
-	BBC_LOGIN_INFO:
+
+    BBC_LOGIN_INFO:
 		'{0} 캐시백 지급을 위해 헤드아웃 계정에 필수적으로 로그인해주세요.해당 캐시백은 헤드아웃에서 향후 상품 예약 시 사용 가능합니다.',
-	CBB_CHECK_AVAIL: '가능여부 확인',
-	CBB_CTA: '둘러보기',
-	PPSC_CONTACT_TITLE: '궁금한 점이 있으신가요?',
-	PPSC_CONTACT_DESC: '24시간 상시 대기중인 서포트팀에 문의하세요',
-	PPHP_PICTH_1: '매 월 10만명 이상의 유저들이 믿고 사용하는 플랫폼',
-	PPHP_PICTH_2: '마지막 남은 자리를 최저가로 구매하세요',
-	PPHP_PICTH_3: '10,000개 이상의 체험을 경험해보세요',
-	PPHP_PICTH_4: '검증된 후기 및 사진들을 둘러보세요',
-	PPPR_SEE_TOP: '인기 후기 보기',
-	RATINGS: {
+
+    CBB_CHECK_AVAIL: '가능여부 확인',
+    PPSC_CONTACT_TITLE: '궁금한 점이 있으신가요?',
+    PPSC_CONTACT_DESC: '24시간 상시 대기중인 서포트팀에 문의하세요',
+
+    RATINGS: {
 		singular: '평점',
 		plural: '평점',
 	},
-	MOBILE_TICKET: '휴대폰으로 티켓을 제시하세요',
-	PPD_HOTEL_PICKUP: '호텔 픽업',
-	PPD_INSTANT_CONFIRMATION: '즉시 확정',
-	PPD_SKIP_LINE: '기다림 없이 시간을 절약하세요',
-	PPD_FLEXI_DATE: 'Flexible Dates',
-	FLEXIBLE_DURATION: 'Flexible Hours',
-	PPD_FREE_CANCEL: '무료 취소',
-	GET_CASHBACK: '최대 {0} 캐시백',
-	PP_HEADING_HIGHLIGHTS: '하이라이트',
-	PP_HEADING_INCLUSIONS: '포함내역',
-	PP_HEADING_EXCLUSIONS: '미포함내역',
-	PP_HEADING_ADD_INFO: '추가정보',
-	PP_HEADING_SIMILAR_PROD: '{0}에 근접한 다른 체험',
-	PP_HEADING_MY_TICKETS: '나의 티켓',
-	PP_HEADING_WHERE: '위치',
-	PP_LABEL_VIEW_GMAP: '구글 맵으로 보기',
-	PP_TRENDING: 'Trending',
-	PPRM_READ_MORE: '더 읽어보기',
-	PPRS_RATINGS_AND_REVIEWS: '평점 & 후기',
-	PPRS_REVIEWS_WITH_COUNT: '평점 & 후기 ({0})',
-	PPPR_SHOW_MORE_CTA: '더 많은 후기 보기',
-	PPPR_OUT_OF_5: '5점 만점',
-	RATING_LEVEL: {
+
+    PPD_HOTEL_PICKUP: '호텔 픽업',
+    PPD_INSTANT_CONFIRMATION: '즉시 확정',
+    PPD_SKIP_LINE: '기다림 없이 시간을 절약하세요',
+    FLEXIBLE_DURATION: 'Flexible Hours',
+    PPD_FREE_CANCEL: '무료 취소',
+    GET_CASHBACK: '최대 {0} 캐시백',
+    PP_HEADING_HIGHLIGHTS: '하이라이트',
+    PP_HEADING_INCLUSIONS: '포함내역',
+    PP_HEADING_EXCLUSIONS: '미포함내역',
+    PP_HEADING_ADD_INFO: '추가정보',
+    PP_HEADING_MY_TICKETS: '나의 티켓',
+    PP_HEADING_WHERE: '위치',
+    PP_LABEL_VIEW_GMAP: '구글 맵으로 보기',
+    PP_TRENDING: 'Trending',
+    PPRM_READ_MORE: '더 읽어보기',
+    PPRS_RATINGS_AND_REVIEWS: '평점 & 후기',
+    PPPR_SHOW_MORE_CTA: '더 많은 후기 보기',
+
+    RATING_LEVEL: {
 		'1': '최악의',
 		'2': '별로',
 		'3': '보통',
 		'4': '좋은',
 		'5': '훌륭한',
 	},
-	PPPR_LOAD_MORE: '{0} 후기 더 알아보기',
 
-	// productBottomTrustInfo.jsx PBTI
-	PBTI_TITLE_1: '100% 안전한 결제 시스템',
-	PBTI_TITLE_2: '안전한 결제',
-	PBTI_TITLE_3: '궁금한 점이 있으신가요?',
-	PBTI_TITLE_4: '예약하기',
-	PBTI_DESC_1: '주요 신용카드 및 체크카드 결제 가능',
-	PBTI_DESC_2: '100% 결제 보안 및 최저가 보장',
-	PBTI_DESC_3:
+    // productBottomTrustInfo.jsx PBTI
+    PBTI_TITLE_1: '100% 안전한 결제 시스템',
+
+    PBTI_TITLE_2: '안전한 결제',
+    PBTI_TITLE_3: '궁금한 점이 있으신가요?',
+    PBTI_TITLE_4: '예약하기',
+    PBTI_DESC_1: '주요 신용카드 및 체크카드 결제 가능',
+    PBTI_DESC_2: '100% 결제 보안 및 최저가 보장',
+
+    PBTI_DESC_3:
 		'24시간 상시 대기중인 서포트팀과 실시간 채팅이 가능하며 자주 묻는 질문을 통해 알아보세요',
-	PBTI_DESC_4:
+
+    PBTI_DESC_4:
 		'간단한 앱 다운로드를 통해 앱에서만 제공되는 특별 상품 제안을 만나보세요',
-	YES: '예',
-	NO: '아니오',
-	PPMI_MISSING_ANY_INFO: '누락된 정보가 있나요?',
-	PPMO_LET_US_KNOW: '누락된 정보에 대해 알려주세요',
-	VP_SEAT: {
-		singular: '좌석',
-		plural: '좌석',
-	},
-	VP_UNDO: '취소',
-	VP_SEAT_REMOVED: '삭제되었습니다',
-	VP_TITLE_DATE: '날짜',
-	VP_TITLE_SELECT_DATE: '날짜를 선택하세요',
-	VP_TITLE_TIME: '희망 시작 시간',
-	VP_TITLE_SHOWTIME: '공연 시간을 선택하세요',
-	VP_TITLE_SELECT_TIME: '시작 시간을 선택하세요',
-	VP_TITLE_SELECT_TIME_SLOT: '시간대 선택',
-	VP_TITLE_TWO_PART_TIME_SLOT: 'Two-part show',
-	VP_TITLE_SELECT_PREFERENCE: '선호유형을 선택하세요',
-	VP_DATE_CHANGED: '선택한 날짜가 다음 날짜로 변경됩니다:',
-	BOOKING_PAGE_TIME: {
+
+    YES: '예',
+    NO: '아니오',
+    PPMI_MISSING_ANY_INFO: '누락된 정보가 있나요?',
+    PPMO_LET_US_KNOW: '누락된 정보에 대해 알려주세요',
+    VP_TITLE_DATE: '날짜',
+    VP_TITLE_SELECT_DATE: '날짜를 선택하세요',
+    VP_TITLE_TIME: '희망 시작 시간',
+    VP_TITLE_SHOWTIME: '공연 시간을 선택하세요',
+    VP_TITLE_SELECT_TIME_SLOT: '시간대 선택',
+    VP_TITLE_SELECT_PREFERENCE: '선호유형을 선택하세요',
+    VP_DATE_CHANGED: '선택한 날짜가 다음 날짜로 변경됩니다:',
+
+    BOOKING_PAGE_TIME: {
 		HOUR: ' 시간',
 		HOURS: ' 시간',
 		MINUTE: ' 분',
 		MINUTES: ' 분',
 	},
-	SOLD_OUT: '매진',
-	REMOVE: '삭제',
-	VP_TICKET_UNAVAILABLE: {
-		normal: '불가 티켓 ',
-		withDate: '{0} 불가 티켓',
-	},
-	VPDB_TODAY: '오늘',
-	VPDB_TOM: '내일',
-	VPTS_SHOW_TIME: '공연 시간:',
-	VPSM_SEATS: '좌석',
-	VPSM_YOUR_SEATS: '좌석을 선택하세요',
-	VPSM_SEATS_SELECTED: {
+
+    SOLD_OUT: '매진',
+    REMOVE: '삭제',
+    VPDB_TODAY: '오늘',
+    VPDB_TOM: '내일',
+    VPSM_YOUR_SEATS: '좌석을 선택하세요',
+
+    VPSM_SEATS_SELECTED: {
 		SINGLE: '{0} 선택된 좌석',
 		PLURAL: '{0} 선택된 좌석',
 	},
-	VPSM_LOADING_SEATS: '좌석 확인중 ...',
-	VPSM_SELECT_SEATS:
-		'다음 단계로 넘어가기 위해 좌석 배치도 상의 좌석을 선택하세요!',
-	VPSM_SEAT_ADDED: '추가된 좌석',
-	VPSM_SEAT_REMOVED: '제거된 좌석',
-	VPSM_SEAT_SOLD_OUT: '매진되었습니다. 다른 날짜 및 시간을 선택하세요.',
-	VPSM_ISI:
+
+    VPSM_SEAT_REMOVED: '제거된 좌석',
+
+    VPSM_ISI:
 		'우리의 고성능 시스템이 여러분이 선택한 구역 내 최적의 좌석을 자동으로 선정하여 드릴 수 있습니다.',
-	HORIZONTAL_DATE_LIST: {
+
+    HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '더 많은 날짜',
 		FOOTNOTE: '모든 가격은 {0}입니다',
 		WHICH_DAY: '요일',
 	},
-	VPTLI_ENTER_INFO: '운영 시간 내 원하는 시간을 입력하세요',
-	VPPI_DISCOUNT: '{0}% 할인',
-	VPVI_TICKETS_LEFT: '잔여 티켓 수량 {0} ',
-	VPVI_TICKET_LEFT: '단 1개 티켓 남음',
-	VPVI_SELLING_FAST: '서두르세요, 조기 품절이 예상됩니다!',
-	VPVI_NEXT_AVAIL: '다음 가능 예정',
-	VPVI_FLEX_ENTRY: '자유로운 입장',
-	VPVD_FIXED: '기간: {0}',
-	VPVD_FIX_FLEXI: '기간: 자유',
-	VPVD_FLEXI_FLEXI: '기간: 자유',
-	VPVS_STARTS: '시작: {0}',
-	VPVS_CLOSES: '종료: {0}',
-	VPVS_CLOSES_AT: '종료: {0}',
-	VPVS_OPERATING_HOURS: '운영시간:\n{0} - {1}',
-	SAVE_PERCENT: '{0}% 절약',
-	SAVE_UPTO_PERCENT: '최대{0}% 절약',
-	NEXT: '다음',
-	BPOC_STATUS: {
-		PENDING: {
-			bookingProcessStatus: '예약 진행중...',
-			statusText: '티켓이 이메일로 발송되었습니다!',
-		},
-		COMPLETED: {
-			bookingProcessStatus: '예약 진행중',
-			statusText: '티켓이 이메일로 발송되었습니다',
-		},
-		CANCELLED: {
-			bookingProcessStatus: '환불완료',
-			statusText: '예약이 취소되었습니다!',
-		},
-	},
-	BPOC_VIEW_RESERVATION: '예약 보기',
-	BPOS_PAYMENT_CONFIRMED: '결제 확정',
-	BPOS_PAYMENT_UNCAPTURED: {
-		STATUS: '보류중인 결제 건 있음',
-		DESCRIPTION: '결제가 아직 완료되지 않았습니다',
-	},
-	ORDER_DETAILS_HEADERS: {
-		DATE: '예약 날짜',
-		CONTACT: '연락처 정보',
-		SENT: '티켓 발송처',
-		WILL_BE_SENT: '향후 티켓 발송처',
-		LOCATION: '위치',
-		PAYMENT: '결제 수단',
-	},
-	CP_PERSON_TYPES: {
+
+    VPTLI_ENTER_INFO: '운영 시간 내 원하는 시간을 입력하세요',
+    VPPI_DISCOUNT: '{0}% 할인',
+    VPVI_TICKETS_LEFT: '잔여 티켓 수량 {0} ',
+    VPVI_TICKET_LEFT: '단 1개 티켓 남음',
+    VPVI_SELLING_FAST: '서두르세요, 조기 품절이 예상됩니다!',
+    VPVI_NEXT_AVAIL: '다음 가능 예정',
+    VPVI_FLEX_ENTRY: '자유로운 입장',
+    VPVD_FIXED: '기간: {0}',
+    VPVD_FIX_FLEXI: '기간: 자유',
+    VPVD_FLEXI_FLEXI: '기간: 자유',
+    VPVS_CLOSES_AT: '종료: {0}',
+    VPVS_OPERATING_HOURS: '운영시간:\n{0} - {1}',
+    SAVE_PERCENT: '{0}% 절약',
+    NEXT: '다음',
+
+    CP_PERSON_TYPES: {
 		ADULT: {
 			singular: '성인',
 			plural: '성인',
@@ -326,50 +262,41 @@ export const KO = {
 		},
 		FEES: '요금',
 	},
-	CP_ABOVE_X_YEAR: '{0} 세 이상',
-	CP_X_TO_Y_YEAR: '{0} 세 이상 {1} 세 이하',
-	CP_UNDER_X_YEAR: '{0} 세 미만',
-	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: {
+
+    CP_ABOVE_X_YEAR: '{0} 세 이상',
+    CP_X_TO_Y_YEAR: '{0} 세 이상 {1} 세 이하',
+    CP_UNDER_X_YEAR: '{0} 세 미만',
+
+    CP_BREAKUP_SECTION_TYPES: {
+        CASHBACK: {
 			GUEST: '{0} 캐시백 받습니다',
 		},
-		CASHBACK_UNDERLINED: {
-			GUEST: '<u>Sign up</u> to get {0} cashback!',
-			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
-		},
-		COUPON_DISCOUNT: '쿠폰 할인',
-		DISCOUNT: '할인',
-		WALLET: '크레딧',
-		FEES: '비용',
-		FEES_FOR: 'Fees for {0}',
-	},
-	CP_FEES_DESC: 'Some Dummy Text Here',
-	CP_SELECT_NUMBER_OF_TIX: '티켓 수량을 선택하세요',
-	CP_ANY_AGE: '전 연령',
-	CP_VALIDATION_TEXT: '계속 진행하려면 적어도 {0} {1} 를 입려갛세요',
-	CP_USER_DETAILS_FORM: '고객 상세 정보를 입력하세요',
-	CP_SUBTEXT_DETAILS_FORM:
-		'예약자가 이용객 본인이 아니라면 실제 이용객의 상세정보를 입력하세요',
-	CP_CONFIRM_BOOKING: '예약 확정하기',
-	CP_CTA: '마지막 단계',
-	CP_RECEIVE_CASHBACK: '캐시백으로 {0} 이 지급됩니다',
-	CP_CASHBACK_DESCRIPTION: {
-		line1: '해당 체험은 캐시백이 지급되는 상품입니다',
-		line2: '캐시백은 자동으로 헤드아웃 계정에 적립되며 향후 헤드아웃에서 상품 예약 시 사용 가능합니다.',
-		line3: '해당 혜택 이용을 위해서 로그인하여 주시기 바랍니다.',
-	},
-	CP_BILLABLE: {
+
+        CASHBACK_UNDERLINED: {
+            LOGGED_IN: "You'll get <u>{0} as cashback!</u>"
+        },
+
+        DISCOUNT: '할인',
+        FEES: '비용',
+        FEES_FOR: 'Fees for {0}'
+    },
+
+    CP_SELECT_NUMBER_OF_TIX: '티켓 수량을 선택하세요',
+    CP_ANY_AGE: '전 연령',
+    CP_VALIDATION_TEXT: '계속 진행하려면 적어도 {0} {1} 를 입려갛세요',
+    CP_RECEIVE_CASHBACK: '캐시백으로 {0} 이 지급됩니다',
+
+    CP_BILLABLE: {
 		CURRENCY: '카드에 {0} 충전됩니다',
 		DESCRIPTION:
 			'표기된 {0} 금액은 현재 환율이 적용된 금액입니다. 카드에 {1}이 충전됩니다.',
 	},
-	CP_TOTAL_PAYABLE: '총 예상 지불 금액',
-	CPTI_ENCRYPTION: '256-bit 암호화',
-	CPTI_BEST_PRICE: '최저가 보상',
-	CPTI_SUPPORT: '24시간 상시 서포트',
-	CPTI_GENUINE: '최상의 체험',
-	CPCD_PROMO_CODE_APPLIED: '프로모션 코드 입력 완료',
-	CPPT_ENTRIES: [
+
+    CP_TOTAL_PAYABLE: '총 예상 지불 금액',
+    CPTI_SUPPORT: '24시간 상시 서포트',
+    CPCD_PROMO_CODE_APPLIED: '프로모션 코드 입력 완료',
+
+    CPPT_ENTRIES: [
 		{
 			title: 'Apple',
 			description: '"2016년 애플에서 선정한 최고의 여행 어플리케이션"',
@@ -384,179 +311,136 @@ export const KO = {
 			description: '"주머니에 준비된 컨시어지 같은 여행 어플리케이션"',
 		},
 	],
-	CPPC_HAVE_COUPON: '보유하고 있는 프로모션 코드가 있으신가요?',
-	CPPC_ENTER_PROMO: '프로모션 코드를 입력하세요',
-	CPPC_COUPON_CODE_COPIES: '쿠폰 코드 복사 완료!',
-	CPPC_COPY_CODE: '코드 복사',
-	CPPC_COPY_DISCOUNT_CODE: '할인 코드 복사',
-	CPPC_TAP_TO_CODE: '복사하기',
-	CPPC_USE_CODE: {
-		withTitle: '{0} 코드 사용 {1} 결제 시',
-		withoutTitle: '코드 사용 <strong>{0}</strong> 결제 시',
-	},
-	CPPC_USE_CODE_CHECKOUT: {
-		WITH_TITLE: '{0} 코드 사용 {1} 결제 시',
-		WITHOUT_TITLE: '코드 사용 <strong>{0}</strong> 결제 시',
-	},
-	CPPC_USE_CODE_DISCOUNT: {
-		WITH_TITLE: '{0} 코드 사용 {1} 할인 적용 시',
-		WITHOUT_TITLE: '코드 사용 <strong>{0}</strong> 할인 적용 시',
-	},
-	CPPC_APPLY: '적용하기',
-	CPPC_HURRY_OFFER_ENDS_IN: '서두르세요, 혜택 혜택이 곧 마감됩니다',
-	CPPC_HURRY_LIMITED_TIME: '서두르세요, 한정 상품입니다',
-	CPPC_LOGIN_BUTTON: '페이스북을 통해 쿠폰을 적용하세요',
-	CPPC_DISCOUNT_CASHBACK_APPLIED:
+
+    CPPC_HAVE_COUPON: '보유하고 있는 프로모션 코드가 있으신가요?',
+    CPPC_ENTER_PROMO: '프로모션 코드를 입력하세요',
+    CPPC_COPY_CODE: '코드 복사',
+
+    CPPC_USE_CODE: {
+        withoutTitle: '코드 사용 <strong>{0}</strong> 결제 시'
+    },
+
+    CPPC_USE_CODE_CHECKOUT: {
+        WITHOUT_TITLE: '코드 사용 <strong>{0}</strong> 결제 시'
+    },
+
+    CPPC_USE_CODE_DISCOUNT: {
+        WITHOUT_TITLE: '코드 사용 <strong>{0}</strong> 할인 적용 시'
+    },
+
+    CPPC_APPLY: '적용하기',
+    CPPC_HURRY_LIMITED_TIME: '서두르세요, 한정 상품입니다',
+
+    CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'적용완료 {0}. {1} 를 절약하였으며 {2} 추가 캐시백이 적립됩니다',
-	CPPC_DISCOUNT_APPLIED: '적용완료 {0}. {1} 절약',
-	CPPC_CASHBACK_APPLIED: '적용완료 {0}. {1} 추가 캐시백이 적립됩니다',
-	CPUD_YOUR_DETAILS: '고객 상세 정보를 입력하세요',
-	CPUD_ENTER_DETAILS: '고객 상세 정보를 입력하세요',
-	LEAD_GUEST_DETAILS: 'Lead guest details',
-	CPUD_EMAIL: {
-		description: '주문 정보가 여기로 발송됩니다',
-		confirmationLabel: '이메일을 확인하세요',
-		confirmationError: '이메일 주소가 일치하지 않습니다',
-	},
-	CPUD_YOUR_TICKETS_SENT_HERE: '주문 정보가 여기로 발송됩니다',
-	CPUD_MENTION_COUNTRY: '국가 코드를 입력하세요',
-	CPUD_ERROR_NAME: '유효한 이름을 입력하세요',
-	CPUD_ERROR_EMAIL: '유효한 이메일 주소를 입력하세요',
-	CPUD_DROPDOWN_HELP: '옵션을 검색 또는 선택하세요',
-	CPUD_NAME_HELPER_TEXT: 'ID와 동일하게 입력하세요',
-	USER_FIELDS_NAME_DESCRIPTION: 'Same as on the guest ID',
-	USER_FIELDS_UNQIUE_NAME:
+
+    CPPC_DISCOUNT_APPLIED: '적용완료 {0}. {1} 절약',
+    CPPC_CASHBACK_APPLIED: '적용완료 {0}. {1} 추가 캐시백이 적립됩니다',
+    CPUD_ENTER_DETAILS: '고객 상세 정보를 입력하세요',
+    LEAD_GUEST_DETAILS: 'Lead guest details',
+    CPUD_YOUR_TICKETS_SENT_HERE: '주문 정보가 여기로 발송됩니다',
+    CPUD_MENTION_COUNTRY: '국가 코드를 입력하세요',
+    CPUD_ERROR_NAME: '유효한 이름을 입력하세요',
+    CPUD_ERROR_EMAIL: '유효한 이메일 주소를 입력하세요',
+    CPUD_DROPDOWN_HELP: '옵션을 검색 또는 선택하세요',
+    CPUD_NAME_HELPER_TEXT: 'ID와 동일하게 입력하세요',
+
+    USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: '이름을 추가하세요',
-	CPUD_ERROR_WEIGHT: '정확한 몸무게를 입력하세요',
-	CPUD_ERROR_MAX_PAX: '해당 투어는 최대 {0} 의 인원을 수용합니다',
-	CARD_HOLDER_NAME_ERROR: '카드 이름을 입력하세요',
-	CPUD_ENTER_VALID_CARD: '유효한 카드를 입력하세요',
-	CPUD_MIN_CVV_ERROR: '최소 3글자 이상 입력하셔야 합니다',
-	CPUD_EXPIRED_CARD_ERROR:
+
+    PMPCMN_ADD_PMPCMN_FULL_NAME: '이름을 추가하세요',
+    CPUD_ERROR_WEIGHT: '정확한 몸무게를 입력하세요',
+    CPUD_ERROR_MAX_PAX: '해당 투어는 최대 {0} 의 인원을 수용합니다',
+    CARD_HOLDER_NAME_ERROR: '카드 이름을 입력하세요',
+    CPUD_ENTER_VALID_CARD: '유효한 카드를 입력하세요',
+    CPUD_MIN_CVV_ERROR: '최소 3글자 이상 입력하셔야 합니다',
+
+    CPUD_EXPIRED_CARD_ERROR:
 		'유효기간이 만료된 카드이므로 다른 카드를 사용하세요',
-	CPUD_CONFIRM_EMAIL_HELPER_TEXT: '내용이 맞는지 확인해 주세요',
-	PHONE_INPUT_FIELD: {
-		displayname: '휴대폰 번호',
-		prompt: '국가 코드를 입력하세요',
-	},
-	CPCF_FIRST_NAME: {
-		displayname: '이름',
-		prompt: '',
-	},
-	CPCF_LAST_NAME: {
-		displayname: '성',
-		prompt: '',
-	},
-	CPPM_CONTEXT_ERROR_BOARD: {
+
+    CPUD_CONFIRM_EMAIL_HELPER_TEXT: '내용이 맞는지 확인해 주세요',
+
+    PHONE_INPUT_FIELD: {
+        displayname: '휴대폰 번호'
+    },
+
+    CPPM_CONTEXT_ERROR_BOARD: {
 		title: '이런, 해당 옵션/가격은 더이상 이용 불가합니다',
 		description:
 			'해당 상품은 현재 수요가 많아 예약이 완료되지 않았습니다. 다시 한 번 예약 절차를 진행하여 주세요.',
 		ctxtext: '다시 예약하기',
 	},
-	PMPCMN_RATING: '{1} 고객에 의해 {0}의 별점이 평가되었습니다',
-	PMPCMN_FREE_CANCELLATION: '24시간 이내 무료 취소 가능',
-	PMPCMN_ENTER_PAYMENT_DETAILS: '결제 세부 정보 입력하기',
-	PMPCMN_BOOK_TEXT:
-		'예약자와 실제 이용 고객이 다르다면 실제 이용객의 정보를 입력해주세요',
-	GUESTS: '고객',
-	PMPCMN_WALLET_USED: '사용금액',
-	PMPCMN_ENTER_DETAILS: '상세정보를 입력해주세요',
-	PMPCMN_NO_TICKETS_ERROR:
+
+    PMPCMN_RATING: '{1} 고객에 의해 {0}의 별점이 평가되었습니다',
+    GUESTS: '고객',
+
+    PMPCMN_NO_TICKETS_ERROR:
 		'다음 단계 진행을 위해 최소 1개 이상의 수량을 선택해주세요.',
-	PMPCMN_NO_TICKETS_MESSAGE: '선택된 티켓이 없습니다',
-	PMPCMN_CONFIRM_EMAIL: '이메일을 확인해주세요',
-	PMPCMN_VERIFY_EMAIL_ERROR: '이런! 이메일 주소가 일치하지 않습니다',
-	PMPCMN_PHONE_NO_ERROR: '유효한 휴대전화번호를 입력하세요',
-	PMPCMN_FULL_NAME: '이름',
-	PMPCMN_CARD_SECURE_TEXT:
+
+    PMPCMN_NO_TICKETS_MESSAGE: '선택된 티켓이 없습니다',
+    PMPCMN_CONFIRM_EMAIL: '이메일을 확인해주세요',
+    PMPCMN_VERIFY_EMAIL_ERROR: '이런! 이메일 주소가 일치하지 않습니다',
+    PMPCMN_PHONE_NO_ERROR: '유효한 휴대전화번호를 입력하세요',
+    PMPCMN_FULL_NAME: '이름',
+
+    PMPCMN_CARD_SECURE_TEXT:
 		'여러분의 카드 정보는 2048-bit SSL encryption에 의해 안전하게 보호됩니다.',
-	CPUD_EMAIL_HELPER_TEXT: '티켓이 해당 메일로 발송됩니다',
-	PHONE_HELPER_TEXT: {
+
+    CPUD_EMAIL_HELPER_TEXT: '티켓이 해당 메일로 발송됩니다',
+
+    PHONE_HELPER_TEXT: {
 		DEFAULT: '해당 번호로 추가 정보가 전달됩니다',
 		WHATSAPP: '이메일 또는 Whatsapp으로 업데이트 및 제안을 받지 않습니다.',
 	},
-	CPUD_ERROR: '',
-	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
-	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',
-	PMPCMN_LIKELY_TO_SELL_OUT: '매진 직전입니다',
-	TERMS_AND_CONDITION:
+
+    CPUD_ERROR: '',
+    CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
+
+    TERMS_AND_CONDITION:
 		'By continuing, you agree to the {0}, {1} and the {2}.',
-	PMPCMN_TERMS_1: "동의한다면 '{0}'를 클릭하세요 ",
-	PMPCMN_TERMS_2: '일반 조항',
-	PMPCMN_TERMS_3: '그리고 ',
-	PMPCMN_TERMS_4: '개인정보보호정책',
-	PMPCMN_PAY_PRICE: '결제 {0}',
-	PMP_TRUST_ENCRYPTION:
-		'결제 카드 정보는 2048-bit SSL encryption로 암호화되어 결제 서비스 제공자에게 안전하게 전송됩니다.',
-	PMP_HEADOUT_PROMISE: {
-		title: '헤드아웃의 약속',
-		description:
-			'헤드아웃은 여러분에게 매 순간 높은 수준의 체험, 최저가 보장, 훌륭한 고객 서비스를 약속합니다.',
-	},
-	PMP_CTA_CONFIRM: '{0} | 확인하기',
-	PMP_CARD_NUMBER: {
-		title: '카드 번호',
-		hint: '카드 번호를 입력하세요',
-	},
-	PMP_CARD_EXPIRY: {
+
+    PMPCMN_TERMS_2: '일반 조항',
+    PMPCMN_TERMS_4: '개인정보보호정책',
+
+    PMP_CARD_NUMBER: {
+        title: '카드 번호'
+    },
+
+    PMP_CARD_EXPIRY: {
 		title: '유효기간',
 		hint: 'MM/YY',
 	},
-	PMP_CARD_CVV: {
-		title: 'CVV',
-		hint: '',
-	},
-	PMP_HOLDER_NAME: {
-		title: '카드 이름',
-		hint: '카드 소유주 이름',
-	},
-	PAYMENT_CARD: {
-		ERROR: {
-			INCOMPLETE: '미완성',
-			EXPIRED: '만료',
-		},
-	},
-	BOOKING_ID: '예약 확인',
-	CNFCM_THIS_IS_NOT_FINAL_TICKET:
-		'해당 티켓은 최종 사용 가능 티켓이 아닙니다. 최종 확약 이메일이 발송될예정입니다.',
-	CNFCM_SHARE_EXPERIENCE: '해당 체험을 공유하세요',
-	CNFCM_SHARE: {
-		FB: '페이스북으로 공유하기',
-		TWITTER: '트위터로 공유하기',
-		EMAIL: '이메일로 공유하기',
-	},
-	CNF_ADD_TO_CALENDER: '캘린더에 추가하기',
-	CNF_ADD_TO_GOOGLE_CALENDER: '구글 캘린더에 추가하기',
-	CNF_ADD_TO_I_CALENDER: 'i캘린더에 추가하기',
-	CNF_CONTINUE: {
+
+    PMP_CARD_CVV: {
+        title: 'CVV'
+    },
+
+    PMP_HOLDER_NAME: {
+        title: '카드 이름'
+    },
+
+    CNF_ADD_TO_CALENDER: '캘린더에 추가하기',
+
+    CNF_CONTINUE: {
 		TITLE: {
-			FACEBOOK: '페이스북으로 계속하기',
-			GOOGLE: '구글로 계속하기',
-			APPLE: '애플 계속하기',
-			EMAIL: '이메일로 계속하기',
-		},
+            GOOGLE: '구글로 계속하기',
+            APPLE: '애플 계속하기',
+            EMAIL: '이메일로 계속하기'
+        },
 		DESCRIPTION:
 			'주문 상태, 위시리스트, 다양한 추가 캐시백 혜택을 알아보세요',
 	},
-	HEADER_LOGIN_BOX: {
-		WHY_JOIN_HEADOUT: '왜 헤드아웃 멤버십에 가입해야 할까요?',
-		LOGIN_PITCH_1: '멤버 전용 특별 상품 및 할인 혜택을 받아보세요',
-		LOGIN_PITCH_2:
-			'멤버 전용 알림 및 위시리스트 기능 생성을 통해 원하는 상품을 놓치지 않고 이용할 수 있습니다',
-		LOGIN_PITCH_3:
-			'개인 맞춤화 추천 서비스와 보다 빠른 결제 서비스를 이용하세요',
-	},
-	CNFSM_YOU_GOT_CASHBACK: '와우! {0} 캐시백이 지급되었습니다.',
-	JUST_MISSED_CASHBACK: '아쉽게도 {0} 캐시백 적립의 기회를 놓치셨군요!',
-	CLAIM_CASHBACK: '클레임하기',
-	CASHBACK_SIGN_IN: '지금 로그인하고 {0} 크레딧을 받아보세요',
-	CNF_CASHBACK_CONGRATS: '축하합니다 {0}!',
-	CNF_CASHBACK_ELIGIBLE: '{0} 캐시백을 받으실 수 있습니다',
-	GMHS_WHY_HEADOUT: '왜 헤드아웃을 이용해야 할까요?',
-	GWHS_TITLE_DESKTOP: '9백만 이상의 고객들이 헤드아웃을 이용하고 있습니다',
-	GWHS_TITLE_MOBILE: '헤드아웃을 통해 검증된 서비스를 받아보세요',
-	GWHS_ITEMS_DESKTOP: [
+
+    CNFSM_YOU_GOT_CASHBACK: '와우! {0} 캐시백이 지급되었습니다.',
+    JUST_MISSED_CASHBACK: '아쉽게도 {0} 캐시백 적립의 기회를 놓치셨군요!',
+    CLAIM_CASHBACK: '클레임하기',
+    CASHBACK_SIGN_IN: '지금 로그인하고 {0} 크레딧을 받아보세요',
+    CNF_CASHBACK_CONGRATS: '축하합니다 {0}!',
+    CNF_CASHBACK_ELIGIBLE: '{0} 캐시백을 받으실 수 있습니다',
+    GMHS_WHY_HEADOUT: '왜 헤드아웃을 이용해야 할까요?',
+    GWHS_TITLE_DESKTOP: '9백만 이상의 고객들이 헤드아웃을 이용하고 있습니다',
+
+    GWHS_ITEMS_DESKTOP: [
 		{
 			title: '9백만 이상의 유저',
 			description: '10,000개 이상의 체험에 대한 높은 고객 만족도',
@@ -575,7 +459,8 @@ export const KO = {
 				'24시간 상시로 운영되는 고객센터를 통해 언제 어디서든 채팅으로 문의가능',
 		},
 	],
-	GWHS_ITEMS_MOBILE: [
+
+    GWHS_ITEMS_MOBILE: [
 		{
 			title: '5백만 이상의 유저',
 			description: '10,000개 이상의 체험에 대한 높은 고객 만족도',
@@ -589,15 +474,18 @@ export const KO = {
 			description: '유명 브랜드 및 회사들의 검증과 추천',
 		},
 	],
-	DPCP_PRODUCT_NOT_FOUND: {
+
+    DPCP_PRODUCT_NOT_FOUND: {
 		withFilter: '해당 필터에 부합하는 상품 결과가 없습니다.',
 		withoutFilter: '결과 없음',
 	},
-	DPCP_SIDE_BAR_ALL_EXP: '모든 체험',
-	DPCP_SIDE_BAR_BEST_SELLING: '베스트 셀러',
-	DPCP_SIDE_BAR_TRENDING_NOW: '현재 인기 상품',
-	PROFILE_PAGE: {
-		MARKUP_SECTION: {
+
+    DPCP_SIDE_BAR_ALL_EXP: '모든 체험',
+    DPCP_SIDE_BAR_BEST_SELLING: '베스트 셀러',
+    DPCP_SIDE_BAR_TRENDING_NOW: '현재 인기 상품',
+
+    PROFILE_PAGE: {
+        MARKUP_SECTION: {
 			TITLE: '가격인상 유형',
 			UPDATE_DESC: '최근 가격인상 값/유형',
 			PERCENTAGE: '가격인상률',
@@ -607,64 +495,25 @@ export const KO = {
 				PERCENTAGE: '백분율',
 			},
 		},
-		INVITE_SECTION: {
-			TITLE: '친구들에게 공유하고 초대하세요!',
-			TEXT: '헤드아웃에 초대된 친구에게 $10를 지원하며, 초대받은 친구가 상품을 예약할 경우 $10를 받으실 수 있습니다.',
-			INVITE_FRIENDS: '친구 초대하기',
-		},
-		HELP_SECTION: {
-			DESC: '간편하게 궁금증 해결하기도움말 섹션을 통해 궁금한 부분에 대한 답을 확인해보세요.',
-			LINK: '문의하기',
-		},
-		CREDITS_SECTION: {
+
+        CREDITS_SECTION: {
 			EMPTY_CREDITS: {
-				TITLE: '총 크레딧',
-				NOTE: '현재 보유 크레딧이 없습니다. 상품을 구매하고 헤드아웃 크레딧을 적립하세요. 아주 간단합니다.',
-			},
+                TITLE: '총 크레딧'
+            },
 			INFO: {
 				TITLE: '헤드아웃 크레딧은 어떻게 사용하나요?',
 				DESC: '헤드아웃 크레딧으로 헤드아웃 상 판매하고 있는 전세계 상품 구매가 가능합니다. 크레딧을 사용하고 절약하여 여행하세요.크레딧은 결제 완료 시 자동으로 적립됩니다. 별도의 적립 절차 또는 대기 시간이 필요하지 않습니다.',
 			},
 			EXPLORE: '인기 도시 탐험하기',
 			BROWSE: '헤드아웃 추천 살펴보기',
-		},
-	},
-	DPWL_DESCRIPTION: '{0} 해당 상품이 {1} 위시리스트에 추가되었습니다.',
-	DPWL_LOVE_THIS:
-		'해당 상품이 마음에 드시나요? 간편하게 페이스북을 통해 로그인하시면 바로 위시리스트에 추가하실 수 있습니다.',
-	DPWL_PERSONALISE:
-		'아래 커스텀 위시리스트 생성을 통해 개인 맞춤형 리스트를 만드실 수 있습니다.',
-	DPBPOC_STATUS: {
-		PENDING: {
-			subStatusText: '{0}로 예약 확정서를 보내드렸습니다',
-			statusText: '예약 완료!',
-		},
-		COMPLETED: {
-			subStatusText: '{0}로 예약 확정서를 보내드렸습니다',
-			statusText: '예약 완료',
-		},
-		CANCELLED: {
-			subStatusText: '예약 취소!',
-			statusText: '예약 취소!',
-		},
-	},
-	DPBPOC_TEXT: {
-		PENDING: '결제 후 예약 상세정보가 이메일로 발송됩니다.',
-		CANCELLED: '은행 사정에 따라 2-7일 이내에 해당 금액이 환불됩니다.',
-	},
-	DBPOC_OPEN_UNTIL: '{0}시까지 운영',
-	DPCP_ALL_SET: '{0}, 모두 준비되었습니다!',
-	DPCP_HOW_IT_WORKS: '어떻게 사용하나요?',
-	DPCP_HANDPICK_ACTIVIY: {
-		title: '당신을 위해 선정한 다른 상품',
-		description: '그 무엇도 한 가지로는 충분하지 않아요.',
-	},
-	VPTP_CHOOSE_ONE_OF_THE_BELOW: '아래 옵션 중에서 선택해보세요',
-	CPCB_ON_REQUEST: '요청된',
-	CPCB_PENDING: '미확정',
-	CPCB_CONFIRM_N_PAY: '확정 & 결제',
-	CPCB_COMPLETE_MY_BOOKING: '내 예약 완료하기',
-	CPCOR_LIMITED_AVAILABILITY: {
+		}
+    },
+
+    DBPOC_OPEN_UNTIL: '{0}시까지 운영',
+    VPTP_CHOOSE_ONE_OF_THE_BELOW: '아래 옵션 중에서 선택해보세요',
+    CPCB_CONFIRM_N_PAY: '확정 & 결제',
+
+    CPCOR_LIMITED_AVAILABILITY: {
 		header: '해당 날짜의 티켓은 거의 매진입니다',
 		content: {
 			line1: '해당 건은 현재 수요가 많은 상품으로 아래 옵션을 참고하여 고객센터로 연락하여 주시기 바랍니다',
@@ -672,202 +521,146 @@ export const KO = {
 			line3: '전화문의 하실 경우 오랜 대기 시간이 소요되지 않습니다',
 		},
 	},
-	CPCF_EMAIL: {
-		displayname: '이메일',
-		prompt: '예약 상세 내역이 해당 메일로 전송될 예정입니다',
-		confirmationPrompt: '이메일 주소를 확인해주세요',
-		confirmationLabel: '이메일 확인',
-		confirmationError: '미일치',
-	},
-	RP_REVIEWD_IN: '{0} 개의 후기들',
-	RP_SHOW_ALL_REVIEWS: '모든 후기 보기',
-	RP_REVIEWS_FOR: '유저 후기',
-	BROWSE_PRODUCT: '상품 둘러보기',
-	RP_OUT_OF_FIVE: '5개 중',
-	CPGNP_TICKETS: '티켓',
-	HD_CHANGE_PLANS: '일정에 변동이 있으신가요? 문제 없습니다.',
-	HD_FREE_CANCELLATION: '상품 이용 전 {0} 까지 무료 취소 가능',
-	HD_BEST_SELLERS: '베스트셀러',
-	HD_BROWSE_BY: '분류',
-	HD_HEADOUT_PICKS: '헤드아웃 추천',
-	FT_HEADOUT_EXPERIENCE: '헤드아웃은 각 도시여행의 경험과 미래를 개척합니다.',
-	FT_CONTACT_EMAIL: '이메일로 편하게 문의하세요',
-	FT_ABOUT_HEADOUT: '헤드아웃 알아보기',
-	FT_CAREERS: '커리어',
-	FT_BLOG: '블로그',
-	FT_PRIVACY_POLICY: '개인정보보호정책',
-	FT_TERMS_USE: '이용약관',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
-	CMN_GO_HOME: '홈으로',
-	CMN_ABOUT_US: '헤드아웃 알아보기',
-	CMN_SIGN_IN: '로그인',
-	CMN_DOWNLOAD_APP: '앱 다운로드',
-	CMN_BACK: '뒤로가기',
-	CMN_AWESOME: '멋지군요!',
-	CMN_NOTIFY_YOU: '알려드리겠습니다.',
-	CMN_SEE_ALL: '전체보기',
-	CMN_EDIT: '수정',
-	CMN_MODIFY: '수정',
-	CMN_PROMO_CODE: '프로모션 코드',
-	CMN_HEADOUT_DISCOUNT: '헤드아웃 할인',
-	CMN_HEADOUT_WALLET: '헤드아웃 지갑',
-	CMN_FB_SIGN_IN: '빠른 예약을 위한 로그인',
-	CMN_LIVE_CHAT:
+
+    CPCF_EMAIL: {
+        displayname: '이메일'
+    },
+
+    RP_SHOW_ALL_REVIEWS: '모든 후기 보기',
+    HD_BEST_SELLERS: '베스트셀러',
+    FT_CAREERS: '커리어',
+    FT_PRIVACY_POLICY: '개인정보보호정책',
+    FT_TERMS_USE: '이용약관',
+    FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
+    CMN_GO_HOME: '홈으로',
+    CMN_ABOUT_US: '헤드아웃 알아보기',
+    CMN_SIGN_IN: '로그인',
+    CMN_DOWNLOAD_APP: '앱 다운로드',
+    CMN_BACK: '뒤로가기',
+    CMN_AWESOME: '멋지군요!',
+    CMN_NOTIFY_YOU: '알려드리겠습니다.',
+    CMN_SEE_ALL: '전체보기',
+    CMN_EDIT: '수정',
+    CMN_PROMO_CODE: '프로모션 코드',
+    CMN_HEADOUT_DISCOUNT: '헤드아웃 할인',
+    CMN_HEADOUT_WALLET: '헤드아웃 지갑',
+
+    CMN_LIVE_CHAT:
 		'궁금한 점이 있으신가요? 24시간 상시 대기중인 서포트팀에 채팅으로 문의하세요',
-	CMN_NEED_HELP: '도움이 필요하신가?',
-	CMN_NEWLY_ARRIVED: '새로운 상품',
-	CMN_LOADING: '로딩중 ... ',
-	CMN_UNAVAILABLE: '이용불가',
-	FROM: '부터',
-	CMN_MORE: '더알아보기',
-	CMN_SAVE_UPTO_PERCENT: '최대{0}% 절약',
-	CMN_NOW: '지금',
-	CMN_NOTE: '참고:',
-	CMN_PROCESSING: '처리중',
-	CMN_NEXT: '다음',
-	CMN_SELECT: '선택',
-	CMN_SOLD_OUT: '매진',
-	CMN_BOOK: '예약',
-	CMN_DETAILS: {
-		view: '상세정보 보기',
-		hide: '상세정보 숨기기',
-	},
-	CMN_COPY_LINK: '해당 링크 복사',
-	CMN_CONTACT: {
-		help: '도움말',
-		text: '연락처',
-		chat: '채팅',
-		chatWithUs: 'Chat with us',
-		liveChat: '실시간 채팅',
-		call: '전화 {0}',
-		callUs: 'Call us',
-		callUsAt: '{0}로 전화걸기',
-		callOurHelpline: 'Call us on our 24/7 helpline',
-		email: '이메일',
-		emailUs: '이메일 보내기',
-		facebookMessenger: '페이스북 메신저',
-		whatsapp: 'WhatsApp',
-	},
-	HELP: '도움말',
-	CMN_CLOSE: '종료',
-	PRODUCT_META_DESCRIPTION:
+
+    CMN_UNAVAILABLE: '이용불가',
+    FROM: '부터',
+    CMN_SAVE_UPTO_PERCENT: '최대{0}% 절약',
+    CMN_NOTE: '참고:',
+    CMN_NEXT: '다음',
+    CMN_SELECT: '선택',
+    CMN_SOLD_OUT: '매진',
+
+    CMN_DETAILS: {
+        view: '상세정보 보기'
+    },
+
+    CMN_CONTACT: {
+        help: '도움말',
+        chat: '채팅',
+        liveChat: '실시간 채팅',
+        call: '전화 {0}',
+        email: '이메일',
+        emailUs: '이메일 보내기',
+        facebookMessenger: '페이스북 메신저',
+        whatsapp: 'WhatsApp'
+    },
+
+    HELP: '도움말',
+
+    PRODUCT_META_DESCRIPTION:
 		'여러분의 {0} {1} 티켓을 지금 예약하세요! {0}에 대한 딜과 최저가가 준비되어 있습니다. 여기에서 더 많은 정보, 타이밍, 후기와 사진을 찾아보세요.',
-	TICKETS: '티켓',
-	TOURS: '투어',
-	CATEGORIES: '카테고리',
-	DEALS: '딜',
-	REVIEWS: '후기',
-	SIGHTSEEING: '관광',
-	BEST_PRICE: '최저가',
-	CPGNP_GROUP_SIZE: '그룹 사이즈',
-	INVENTORY_ALERT: {
+
+    TICKETS: '티켓',
+    TOURS: '투어',
+    CATEGORIES: '카테고리',
+    DEALS: '딜',
+    REVIEWS: '후기',
+
+    INVENTORY_ALERT: {
 		ALERT_HEADER: '해당 상품 판매가 시작되면 알려주세요',
 		ALERT_CONTENT:
 			'죄송합니다! 근 시일 내 해당 티켓 이용 가능 시 가장 먼저 알려드리겠습니다.',
 		BUTTON_TEXT: '알림 요청',
 		INPUT_PLACEHOLDER: 'Your email',
 	},
-	DOWNLOAD_SECTION: {
-		TITLE: '모바일로 헤드아웃 이용하기',
-		SUBTITLE:
-			'더 쉽고 빠른 결제를 위해 모바일 앱을 다운받으세요.\n지금 바로 이용 가능한 다운로드 링크를 보내드립니다!',
-	},
-	LANGUAGE: '언어',
-	CURRENCY: '통화',
-	SEARCH_BAR: {
-		CTA: '검색',
-		PLACEHOLDER: '상품 검색',
-		SELECT: '도시 선택',
-	},
-	UPP_TABS: {
-		RESERVATIONS: '나의 예약',
-		CREDITS: '크레딧',
-		SIGN_OUT: '로그아웃',
-		UPCOMING_RESERVATIONS: '예정된 예약',
-		PREV_RESERVATIONS: '이전 예약',
-		UPCOMING: '예정',
-		PREV: '이전',
-		MANAGE: '과거 및 향후 예약 관리',
-	},
-	CVRB: {
-		TRUST_ELEMENT: '안전하게 결제하고 최저가로 지금 예약하세요!',
-		ONLY: '단 하나',
-		SEAT_LEFT: '잔여 좌석!',
-		SEATS_LEFT: '잔여 좌석!',
-		SELL_OUT_SOON: '거의 매진된',
-		NO_ADDITIONAL_FEE: '추가 비용 없음',
-		FREE_CANCELLATION: '까지 무료 취소',
-		PAPER_LESS: '별도의 종이 바우처 없이 휴대폰 모바일 티켓을 이용하세요',
-		PEOPLE_WATCHING: '다른 고객들도 현재 알아보고 있는 상품입니다',
-		GET_TICKETS: '티켓 구매',
-	},
-	RESET_PASSWORD: {
+
+    LANGUAGE: '언어',
+    CURRENCY: '통화',
+
+    SEARCH_BAR: {
+        SELECT: '도시 선택'
+    },
+
+    UPP_TABS: {
+        RESERVATIONS: '나의 예약',
+        CREDITS: '크레딧',
+        SIGN_OUT: '로그아웃'
+    },
+
+    CVRB: {
+        SELL_OUT_SOON: '거의 매진된',
+        NO_ADDITIONAL_FEE: '추가 비용 없음'
+    },
+
+    RESET_PASSWORD: {
 		OLD_PASSWORD: '과거 비밀번호',
 		NEW_PASSWORD: '신규 비밀번호',
 		CONFIRM_NEW_PASSWORD: '신규 비밀번호 확인',
 		ERROR_TEXT: '미일치',
 	},
-	VIEW_TICKETS: '티켓 보기',
-	SEATMAP_SELECT_PAGE: {
-		CONFIRM_PAY: '확정 & 결제',
-		SEATS: '좌석',
-		SELECT_DATE: '날짜 선택',
-		SELECT_SEATS: '좌석 선택',
-		TIME: '시간',
-		DATE: '날짜',
-	},
-	FREE_TOUR_CONTENT: {
-		HEADING: '무료 {0} 워킹 투어 신청',
-		INFORMATION:
-			'무료로 {0} 가이드 워킹 투어를 {1} 체험해보세요.날짜를 선택하고 인기있는 관광지 속 숨어있는 곳들을 탐험해보세요 {2}.',
-		CTA: '지금 신청하기',
-		POPUP_COPY: '코드 복사',
-		MOBILE_BANNER_TITLE: '무료 투어하기',
-	},
-	FREE_SIM_CONTENT: {
-		HEADING: '5 AED에 해당하는 심카드를 무료로 사용하세요',
-		INFORMATION:
-			'두바이 씨티 1&3 터미널에서 5AED에 해당하는 무료 심카드를 신청하세요!',
-		CTA: '지금 신청하기',
-	},
-	FI_WAIT: '로그인 중이니 잠시 기다려주세요.',
-	FI_TRY: '문제가 있으신가요? 저희에게 알려주세요.',
-	SEARCH_LIST_PAGE: {
-		SHOW_MORE: '더 보기',
-		WORLD_COLLECTION: '전세계 콜렉션',
-		WORLD_EXPERIENCES: '전세계 상품',
-		SHOWING_RESULTS: '검색 결과:',
-		NOTHING_FOUND: '{0} 관련 내용이 없습니다',
-		NO_RESULT_FOUND: '결과가 없습니다',
-		NO_RESULT_SUBTEXT:
+
+    FREE_TOUR_CONTENT: {
+        POPUP_COPY: '코드 복사',
+        MOBILE_BANNER_TITLE: '무료 투어하기'
+    },
+
+    SEARCH_LIST_PAGE: {
+        WORLD_COLLECTION: '전세계 콜렉션',
+        WORLD_EXPERIENCES: '전세계 상품',
+        SHOWING_RESULTS: '검색 결과:',
+        NO_RESULT_FOUND: '결과가 없습니다',
+
+        NO_RESULT_SUBTEXT:
 			'검색하신 내용과 일치하는 여행지를 찾을 수 없습니다.',
-		GO_HOME: '홈',
-	},
-	NOT_SUPPORTED_POPUP: {
+
+        GO_HOME: '홈'
+    },
+
+    NOT_SUPPORTED_POPUP: {
 		TITLE: '해당 브라우저는 지원되지 않습니다.',
 		DESC: '해당 브라우저는 지원되지 않습니다.\n최상의 이용을 위하여 가장 최신 버전의 구글 크롬, 사파리, 파이어폭스, 또는 마이크로소프트 엣지를 다운로드하세요.',
 	},
-	SVG_FLOW_VIEW_DESC: '전망이 자유로운 좌석입니다.',
-	YOU_SAVED: '저장하였습니다',
-	SELECT_DATE_AND_TIME: '날짜와 시간을 선택하세요',
-	NOT_AVAILABLE: '이용불가',
-	SCREEN_TITLE: {
+
+    YOU_SAVED: '저장하였습니다',
+    SELECT_DATE_AND_TIME: '날짜와 시간을 선택하세요',
+    NOT_AVAILABLE: '이용불가',
+
+    SCREEN_TITLE: {
 		DATE: '날짜',
 		SHOWTIME: '공연시간',
 		PREFERENCE: '선호',
 		START_TIME: '시작 시간',
 	},
-	CARD_BOOKING_TITLE: {
+
+    CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: '예약 상세정보',
 		DATE: '날짜',
 		TIME: '시간',
 		SEATS: '좌석',
 	},
-	SELECTOR_MODAL: {
+
+    SELECTOR_MODAL: {
 		CURRENCY_CHANGE: '{0}로 통화 변경',
 		LANGUAGE_CHANGE: '{0}로 언어 변경',
 	},
-	CHECKOUT_PAGE: {
+
+    CHECKOUT_PAGE: {
 		SUBSCRIPTION_TEXT:
 			'회원 전용 상품 및 맞춤형 제안 및 업데이트를 이용하실 수 있습니다. 언제든 구독을 취소할 수 있습니다.',
 		UNSUB_CHECKBOX_TEXT: {
@@ -879,7 +672,8 @@ export const KO = {
 		PAY_WITH_CARD: '카드 결제',
 		BOOK_WITH: '예약: ',
 	},
-	SEATMAP_SEATS_SELECTION: {
+
+    SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: '해당 좌석은 더이상 이용 불가합니다.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'현재 좌석을 선택함으로써 옆에 빈 잔여 좌석이 발생합니다. 다른 좌석을 선택하세요.',
@@ -889,7 +683,8 @@ export const KO = {
 		ALL_SEATS_AT_TABLE_NOT_SELECTED:
 			'선택한 테이블의 모든 좌석을 구매해야 합니다.',
 	},
-	PRICE_MARKUP: {
+
+    PRICE_MARKUP: {
 		BUTTON_STATE: {
 			APPLYING: '적용중',
 			APPLY: '적용',
@@ -897,41 +692,39 @@ export const KO = {
 		SUCCESS_MESSAGE: '금액 인상이 성공적으로 적용되었습니다',
 		ERROR_MESSAGE: '금액 인상은 0보다 낮을 수 없습니다',
 	},
-	EXTRA_CHARGES: {
+
+    EXTRA_CHARGES: {
 		SERVICE_FEE: {
-			TEXT: '서비스 요금',
-			TOOLTIP_TEXT:
+            TEXT: '서비스 요금',
+
+            TOOLTIP_TEXT:
 				'해당 요금에는 결제 진행 비용 및 서비스 제공 관련 비용이 포함됩니다. 24시간 상시 서포트팀, 안전한 서비스, 전 세계 상품 공급을 지원이 해당됩니다.',
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
-			INCL: 'incl. {0} service fees',
-		},
+
+            TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.'
+        },
 	},
-	SANITARY_ALERT: {
+
+    SANITARY_ALERT: {
 		TITLE: '여러분의 안전이 최우선입니다',
 		DESCRIPTION:
 			'정기적으로 종합 소독약을 사용하여 청결 유지에 단계적으로 힘쓰고 있습니다. 혼잡함을 예방하기 위하여 그룹을 제한합니다.',
 		READ_MORE: '더 읽어보기',
 	},
-	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'COVID-19관련 최근 소식',
-		SUB_HEADING:
-			'여러분의 안전이 최우선입니다. 도움말 페이지에서 가장 최신 버전의 유연한 취소 정책에 대해 살펴보세요.',
-		READ_MORE: '더 읽어보기',
-	},
-	FREE_CANCELLATION_BANNER: {
-		CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
-		CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'{3} {1} {2} {0}까지 무료로 취소할 수 있습니다',
-	},
-	LOGIN_MODAL: {
+
+    FREE_CANCELLATION_BANNER: {
+        CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
+        CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소'
+    },
+
+    LOGIN_MODAL: {
 		TITLE: '환영합니다',
 		SUBTITLE:
 			'로그인하여 할인 상품 확인, 크레딧 획득 및 독점 제공 서비스를 이용하세요',
 		CONTINUE_BROWSING: '계속 검색',
 	},
-	EMAIL_LOGIN: {
+
+    EMAIL_LOGIN: {
 		PLACEHOLDER: '이메일 주소',
 		INPUT_ERROR: '올바른 이메일 주소를 입력하세요',
 		INVALID: '잘못된 이메일 주소입니다',
@@ -941,58 +734,29 @@ export const KO = {
 		EMAIL_SENT: '이메일 전송 완료',
 		INSTRUCTIONS: '{0}으로 보낸 이메일 버튼을 탭하여 로그인하세요',
 	},
-	ATTRACTION_TRACKER_PAGE: {
-		HEADING: '전 세계 주요 명소의 실시간 상황',
-		CONTENT: {
+
+    ATTRACTION_TRACKER_PAGE: {
+        CONTENT: {
 			TOP: '세계의 주요 및 문화적 명소 목록과 현재 상황을 표시하는 목록입니다. 일본, 호주, 이탈리아 등 여러 나라의 테마파크와 박물관, 관광명소가 새로운 티켓팅 방식과 안전 지침을 기반으로 다시 문을 열기 시작했습니다.',
 			MIDDLE: '일부 랜드마크는 아직 열리지 않았지만, 이들도 곧 다시 개장할 것입니다. 그날이 오면 Headout이 여러분에게 최고의 여행지를 제공할 것을 약속합니다.',
 			END: '그때까지 간강을 지키고 안전하게 보내시기 바랍니다.',
 		},
-		OPEN_IN_NEW_TAB: '새 탭에서 열기',
-		LIVE: '실시간 상황 업데이트',
-		TRACK_ATTRACTION: '어트랙션 상태 확인',
-	},
-	NON_EXPERIENCE: {
-		CONFIRMATION_PAGE: {
-			HEADING: '지불 확인',
-			SUB_HEADING: '예약 구매를 완료했습니다',
-		},
-	},
-	TOTAL_PAID: '총 지불 금액',
-	FAQ: '자주 묻는 질문',
-	WALLET_PAGE_BUY_CREDITS: {
-		HEADING: '25% 추가 크레딧을 받으세요!',
-		SUB_TEXT:
-			'Headout 크레딧을 구입해 최대 25%의 추가 크레딧을 받을 수 있습니다.',
-		CTA_TEXT: '지금 구매하세요',
-		BASE_CURRENCY: '그만한 가치가 있습니다',
-		VALIDITY: '크레딧은 평생 유효합니다',
-	},
-	CITY_DROPDOWN: {
-		DEFAULT_TEXT: '어디로 갈까요?',
-		SEARCH_BAR: '지역 검색',
-		CAROUSEL_HEADING: '최고 명소',
-	},
-	CITY_SEARCH_PAGE: {
-		HEADING: '어디로 가실 건가요?',
-		SEARCH_INPUT_PLACEHOLDER: '도시, 지역 및 국가 검색',
-		CLOSE_CITIES: '근처 지역',
-		ALL_LOCATION: '모든 지역',
-		RECENT_SEARCHES: '최근에 본 지역',
-		USE_MY_LOCATION: '내 위치 이용',
-		TOP_LOCATION: '인기 명소',
-		EXPLORE_LOCATIONS: '모든 위치 검색',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'이곳은 아직 이용할 수 없습니다. 다른 도시를 검색하거나 저희가 제공하는 디지털 여행지를 확인하세요.',
-			CTA: '디지털 여행지 확인',
-		},
-		SEARCHING: '검색 중...',
-	},
-	HOME_PAGE: {
+
+        OPEN_IN_NEW_TAB: '새 탭에서 열기',
+        LIVE: '실시간 상황 업데이트'
+    },
+
+    CITY_SEARCH_PAGE: {
+        HEADING: '어디로 가실 건가요?',
+        CLOSE_CITIES: '근처 지역',
+        RECENT_SEARCHES: '최근에 본 지역'
+    },
+
+    HOME_PAGE: {
 		CITIES_HEADING: '인기 도시',
 	},
-	BOOK_NOW_GO_LATER_BANNER: {
+
+    BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: '저희는 매우 유연합니다.',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
@@ -1001,164 +765,157 @@ export const KO = {
 			TRAVEL_BEFORE: 'Travel before',
 		},
 	},
-	B1G1: '1장 구매 시 1장 무료',
-	LESS_IS_MORE_TITLE: '적을수록 좋습니다',
-	LESS_IS_MORE_TEXT:
+
+    B1G1: '1장 구매 시 1장 무료',
+    LESS_IS_MORE_TITLE: '적을수록 좋습니다',
+
+    LESS_IS_MORE_TEXT:
 		'Headout은 최고의 여행지만 제공합니다. 거추장스러운 일은 저희가 할 테니, 여러분은 편하게 이용하세요.',
-	GREED_IS_GOOD_TITLE: '욕심은 많을수록 좋습니다.',
-	GREED_IS_GOOD_TEXT:
+
+    GREED_IS_GOOD_TITLE: '욕심은 많을수록 좋습니다.',
+
+    GREED_IS_GOOD_TEXT:
 		'우수한 품질과 최저의 가격, 막바지 구매 및 24시간 고객 지원을 이용하실 수 있습니다',
-	WE_DONT_JUDGE_TITLE: '저희는 가리지 않습니다',
-	WE_DONT_JUDGE_TEXT:
+
+    WE_DONT_JUDGE_TITLE: '저희는 가리지 않습니다',
+
+    WE_DONT_JUDGE_TEXT:
 		'별난 곳부터 명소, 여행과 공연, 게임부터 박물관까지 모든 것을 다룹니다',
-	NO_PAIN_ONLY_GAIN_TITLE: '힘을 들일 필요 없이 편하게 누리세요',
-	NO_PAIN_ONLY_GAIN_TEXT:
+
+    NO_PAIN_ONLY_GAIN_TITLE: '힘을 들일 필요 없이 편하게 누리세요',
+
+    NO_PAIN_ONLY_GAIN_TEXT:
 		'마음에 들지 않으셨나요? 즉시 환불해 드리겠습니다. 허세가 아닙니다. 자신 있게 권해드립니다.',
-	HOME_PAGE_BANNER_HEADING:
+
+    HOME_PAGE_BANNER_HEADING:
 		'여러분을 위한 세계 최고의 여행지를 준비하였습니다',
-	EXTENDED_VALIDITY: '유효 기간 연장',
-	FILTER: '필터',
-	SORT_BY: '정렬 방식',
-	MOST_RELEVANT: 'Most Relevant',
-	RATING_HIGH_TO_LOW: '평가: 내림차순',
-	RATING_LOW_TO_HIGH: '평가: 오름차순',
-	TOP_REVIEWS: '상위 리뷰',
-	APPLY: '적용',
-	RESET: '재설정',
-	SEE_MORE: '자세히 보기',
-	SEE_LESS: '닫기',
-	MORE_PHOTO: '사진 더 보기',
-	MORE_PHOTOS: '사진 더 보기',
-	MIN_PAX_MESSAGE: '적어도 {0}개 이상의 티켓을 선택해 주십시오.',
-	CPPC_APPLIED: '적용 완료',
-	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
-	SELECT_SCREEN_PROMOCODE_NOTE: '결제 시 프로모션 코드를 적용하 수 있습니다.',
-	SELECT_PAYMENT_OPTION: '결제 옵션을 선택하세요',
-	BOOK_WITH: '예약: ',
-	PAY_WITH_CARD: '카드 결제',
-	SELECT_OPTION: '옵션 선택',
-	PLEASE_SELECT: '선택해 주세요',
-	TOP_COLLECTIONS: '주요 컬렉션',
-	COLLECTIONS_IN: '{0} 컬렉션',
-	EXPERIENCES_IN: '{1} 지역 {0} 여행지',
-	TOP_COLLECTIONS_IN: '{0}의 주요 컬렉션',
-	DOWNLOAD_APPS: {
+
+    SORT_BY: '정렬 방식',
+    MOST_RELEVANT: 'Most Relevant',
+    RATING_HIGH_TO_LOW: '평가: 내림차순',
+    RATING_LOW_TO_HIGH: '평가: 오름차순',
+    APPLY: '적용',
+    RESET: '재설정',
+    SEE_MORE: '자세히 보기',
+    SEE_LESS: '닫기',
+    MIN_PAX_MESSAGE: '적어도 {0}개 이상의 티켓을 선택해 주십시오.',
+    CPPC_APPLIED: '적용 완료',
+    SELECT_SCREEN_PROMOCODE_NOTE: '결제 시 프로모션 코드를 적용하 수 있습니다.',
+    SELECT_OPTION: '옵션 선택',
+    PLEASE_SELECT: '선택해 주세요',
+    TOP_COLLECTIONS: '주요 컬렉션',
+    COLLECTIONS_IN: '{0} 컬렉션',
+    EXPERIENCES_IN: '{1} 지역 {0} 여행지',
+
+    DOWNLOAD_APPS: {
 		TITLE: '탭 한 번으로 세계를 여행하세요',
 		SUB_HEADING:
 			'Headout 앱을 사용해 휴대전화로 티켓을 예약하고 앱 전용 상품을 확인하세요. 모두에게 행복한 제안이 될 것입니다.',
 	},
-	EXPLORE_MORE: '더 탐색하기',
 
-	// Wishlist
-	MY_WISHLIST_SINGULAR: '즐겨찾기',
-	MY_WISHLIST_PLURAL: '즐겨찾기',
-	LISTING_SINGULAR: '{0}개 항목',
-	LISTING_PLURAL: '{0}개 항목',
-	WISHLIST_CREATE_NEW: '새 즐겨찾기 생성',
-	WISHLIST_CREATE_BUTTON: '생성',
-	WISHLIST_EXPLORE_MORE: '더 탐색하기',
-	WISHLIST_EMPTY_WISHLIST: '이런! 즐겨찾기 항목을 만들지 않았습니다.',
-	WISHLIST_TOAST_NEW_LIST: '새 즐겨찾기 생성',
-	WISHLIST_TOAST_ADDED_TO_LIST: '즐겨찾기에 추가',
-	WISHLIST_TOAST_REMOVED_FROM_LIST: '즐겨찾기에서 제거',
-	ADD_TO_WISHLIST: '즐겨찾기에 추가',
-	WISHLIST_BTN_SAVED: '저장했습니다',
-	WISHLIST_BTN_SAVE: '저장',
-	LOADING: '불러오는 중...',
-	WELCOME_TOAST: '{0} 시작',
-	PLUS_MORE: '{0} 추가',
-	SELECT_TICKET: '티켓 선택',
-	SELECT_PREFERRED_DATE: '원하는 날짜를 선택하세요',
-	SELECT_PREFERRED_TIME: '원하는 시간을 선택하세요',
-	SINGLE_TIME: '시간',
-	SELECT_TIME: '시간 선택',
-	SELECT_TICKET_TYPE: '티켓 유형을 선택하세요',
-	PROCEED_TO_PAYMENT: '결제 진행',
-	PROCEED: '진행',
-	HERE: '여기',
-	ITINERARY_ID: '임시 ID',
-	AVAILABLE_ONLY_ON_DATE: '이 여행지는 이 날짜만 예약할 수 있습니다.',
-	AVAILABLE_ONLY_ON_TIME: '이 여행지는 이 시간만 예약할 수 있습니다.',
-	AVAILABLE_ONLY_ON_DATE_TIME:
+    WISHLIST_BTN_SAVED: '저장했습니다',
+    LOADING: '불러오는 중...',
+    PLUS_MORE: '{0} 추가',
+    SELECT_PREFERRED_DATE: '원하는 날짜를 선택하세요',
+    SELECT_PREFERRED_TIME: '원하는 시간을 선택하세요',
+    SINGLE_TIME: '시간',
+    SELECT_TIME: '시간 선택',
+    SELECT_TICKET_TYPE: '티켓 유형을 선택하세요',
+    PROCEED_TO_PAYMENT: '결제 진행',
+    HERE: '여기',
+    ITINERARY_ID: '임시 ID',
+    AVAILABLE_ONLY_ON_DATE: '이 여행지는 이 날짜만 예약할 수 있습니다.',
+    AVAILABLE_ONLY_ON_TIME: '이 여행지는 이 시간만 예약할 수 있습니다.',
+
+    AVAILABLE_ONLY_ON_DATE_TIME:
 		'이 여행지는 이 날짜와 시간만 예약할 수 있습니다.',
-	UNAVAILABLE_ON_DATE: '이 날짜는 예약할 수 없습니다',
-	GROUP_PRICE_DISPLAYED: '총 그룹 가격이 표시됩니다',
-	GROUP_OF: '그룹 규모 {0}',
-	ENTER_DETAILS: '세부 정보 입력',
-	PRIMARY_GUEST: '주요 고객',
-	LEAD_GUEST: 'Lead guest',
-	GUEST_NUMBER: '고객 {0}명',
-	NUMBER_OF_HOURS: '{0}시간',
-	SHOW_ALL: '전부 보기',
-	SELECTED: '선택 완료',
-	NEXT_AVAILABLE: '다음 예약일:',
-	PREV_AVAILABLE: '가장 가까운 예약일:',
-	LFC_FALLBACK_SUFFIX: '{0} 가이드',
-	BOOSTERS: {
+
+    UNAVAILABLE_ON_DATE: '이 날짜는 예약할 수 없습니다',
+    GROUP_PRICE_DISPLAYED: '총 그룹 가격이 표시됩니다',
+    GROUP_OF: '그룹 규모 {0}',
+    PRIMARY_GUEST: '주요 고객',
+    LEAD_GUEST: 'Lead guest',
+    GUEST_NUMBER: '고객 {0}명',
+    SELECTED: '선택 완료',
+    NEXT_AVAILABLE: '다음 예약일:',
+    PREV_AVAILABLE: '가장 가까운 예약일:',
+    LFC_FALLBACK_SUFFIX: '{0} 가이드',
+
+    BOOSTERS: {
 		COMBO: '콤보',
 		SELLING_OUT_FAST: '빨리 매진되는 상품입니다',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION: '{0} 티켓을 보유 중입니다.',
-	REQUEST_TIMEOUT_TRY_AGAIN:
+
+    REQUEST_TIMEOUT_TRY_AGAIN:
 		'요청 시간을 초과했습니다. 나중에 다시 시도해 주세요.',
-	CHOOSE_ALTERNATIVE: {
+
+    CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'잘못된 링크입니다.\n해당 슬롯이 있는 원본 이메일로 회신해 주십시오.',
 		PLEASE_SELECT_VALID_SLOT: '올바른 슬롯을 선택하세요.',
 		SLOT_UPDATED_SUCCESS: '슬롯을 업데이트했습니다. 즉시 표를 받으세요.',
 	},
-	PAGE_NO_UI: ' — {0}페이지',
-	PAGE_NO_META: ' ({0}페이지)',
-	BANNER: {
+
+    PAGE_NO_META: ' ({0}페이지)',
+
+    BANNER: {
 		HEADING: '세계 최고의 명소가 여러분을 기다립니다.',
 		SUBHEADING:
 			'전문가가 선정한 우수 여행지를 확인하세요. 빠른 할인 혜택과 캐시백 등 많은 혜택을 누리세요.',
 	},
-	BANNER_CITY: {
+
+    BANNER_CITY: {
 		HEADING: '{0} 최고의 액티비티 & 체험',
 		SUB_HEADING:
 			'전문가가 선정한 {0} 최고의 장소를 확인하세요. 빠른 할인 혜택과 티켓 즉시 발권, 캐시백 등 많은 혜택을 누리세요.',
 	},
-	COMBO_OF: '{0} 콤보',
-	PLAN_YOUR_COMBO: '콤보 구성하기',
-	WHO_ALL: '몇 명이 오시나요?',
-	WHAT_TIME: '원하는 시간대는 언제인가요?',
-	COMBO_SUMMARY: '콤보 개요',
-	PAYMENT_VERIFICATION_FAILED: '결제를 확인하지 못했습니다',
-	CANCELLATION_CONFIRMATION_TEXT:
+
+    WHO_ALL: '몇 명이 오시나요?',
+    WHAT_TIME: '원하는 시간대는 언제인가요?',
+
+    CANCELLATION_CONFIRMATION_TEXT:
 		'취소 및 환불을 원하시는 경우 확인해 주세요.',
-	CANCELLATION_BUTTON_TEXT: '예약 취소',
-	CANCELLATION_CONFIRMED_TEXT:
+
+    CANCELLATION_BUTTON_TEXT: '예약 취소',
+
+    CANCELLATION_CONFIRMED_TEXT:
 		'예약을 취소했습니다. 30분 내로 환불 확인용 이메일이 발송될 예정입니다.',
-	EARLIER_DATE_UNAVAILABLE: '이전에 선택하신 날짜로 예약할 수 없습니다.',
-	THINGS_TO_DO_IN_CITY: '{0} 액티비티 & 체험',
-	CITY_TOURIST_ATTRACTIONS: '{0}의 관광 명소',
-	TOP_EXPERIENCES_IN_CITY: '{0} 지역 최고의 여행지',
-	TOURIST_ATTRACTIONS: '관광 명소',
-	IMPORTANT_INFORMATION: '중요 정보',
-	POPULAR_THINGS_TO_DO: '유명한 액티비티 & 체험',
-	PAYMENT_FAILURE_ERROR_MESSAGES: {
+
+    EARLIER_DATE_UNAVAILABLE: '이전에 선택하신 날짜로 예약할 수 없습니다.',
+    THINGS_TO_DO_IN_CITY: '{0} 액티비티 & 체험',
+    TOP_EXPERIENCES_IN_CITY: '{0} 지역 최고의 여행지',
+    IMPORTANT_INFORMATION: '중요 정보',
+    POPULAR_THINGS_TO_DO: '유명한 액티비티 & 체험',
+
+    PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': '결제 진행 중 알 수 없는 오류가 발생했습니다',
 	},
-	INVALID_CARD_DETAILS: '유효하지 않은 카드 정보',
-	TRANSACTION_PROCESSING: '결체를 처리 중입니다!',
-	DO_NOT_REFRESH: '이 페이지를 닫거나 새로고침 버튼을 누르지 마세요.',
-	TRANSACTION_FAILED: '결제하지 못했습니다',
-	RETRY: '다시',
-	FAILED_PAYMENT_RETRY:
+
+    INVALID_CARD_DETAILS: '유효하지 않은 카드 정보',
+    TRANSACTION_PROCESSING: '결체를 처리 중입니다!',
+    DO_NOT_REFRESH: '이 페이지를 닫거나 새로고침 버튼을 누르지 마세요.',
+    TRANSACTION_FAILED: '결제하지 못했습니다',
+    RETRY: '다시',
+
+    FAILED_PAYMENT_RETRY:
 		'Please try again or choose a different payment method to complete your booking',
-	PAYMENT_FAILED_RETRY:
+
+    PAYMENT_FAILED_RETRY:
 		'결제에 실패했습니다. 다시 시도하거나 다른 방법을 사용하십시오.',
-	THREE_DS_FAILURE:
+
+    THREE_DS_FAILURE:
 		'보안 위반으로 인해 이 거래를 인증할 수 없습니다. ' +
 		'다른 카드로 다시 시도하거나 다른 결제 방법을 선택하십시오.',
-	MUST_DO_THINGS_IN_CITY: '{0}에서 반드시 해봐야 할 체험',
-	SEE_TICKETS: '티켓 보기',
-	BROADWAY_SELECT: {
+
+    MUST_DO_THINGS_IN_CITY: '{0}에서 반드시 해봐야 할 체험',
+    SEE_TICKETS: '티켓 보기',
+
+    BROADWAY_SELECT: {
 		TIMEOUT_TEXT:
 			'확보 시간이 지나 좌석이 해제되었습니다. 결제를 진행하려면 날짜와 섹션을 다시 선택해 주세요.',
 	},
-	CANCELLATION_POLICY: {
+
+    CANCELLATION_POLICY: {
 		CANCELLABLE_HOURS:
 			'여행이 시작되기 최대 {0}시간 전까지 티켓을 취소하고 전액 환불을 받을 수 있습니다.',
 		CANCELLABLE_DAYS:
@@ -1166,21 +923,26 @@ export const KO = {
 		CANCELLABLE_UNTIL_TIME:
 			'{1} 현지 시간 기준 {0}까지 무료로 취소할 수 있습니다.',
 	},
-	VALIDITY: {
+
+    VALIDITY: {
 		VALID_UNTIL: '유효기간: {0}',
 	},
-	NUMBER_OF_PAYMENT_METHODS: '{0}개 옵션을 사용할 수 있습니다',
-	SELECT_PAYMENT_METHOD: '결제 수단을 선택하여 계속하세요.',
-	EACH: '각',
-	RESCHEDULE_PAGE: {
+
+    NUMBER_OF_PAYMENT_METHODS: '{0}개 옵션을 사용할 수 있습니다',
+    SELECT_PAYMENT_METHOD: '결제 수단을 선택하여 계속하세요.',
+    EACH: '각',
+
+    RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: '일정 변경 진행 중',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'예약 담당 팀이 작업을 진행 중입니다. 1시간 내로 업데이트를 완료할 예정입니다. 요청하신 변경 사항은 다음과 같습니다.',
 		RESCHEDULE_SHEET_CTA: '확인',
 	},
-	PLEASE_SELECT_DATE: '날짜를 선택한 뒤 계속 진행하세요',
-	DISCOUNTED_SEATS_AVAILABLE: '특별 혜택 기간',
-	VOUCHER: {
+
+    PLEASE_SELECT_DATE: '날짜를 선택한 뒤 계속 진행하세요',
+    DISCOUNTED_SEATS_AVAILABLE: '특별 혜택 기간',
+
+    VOUCHER: {
 		DUMMY_CALLOUT_COPY: '내부 테스트용 티켓입니다. 사용할 수 없습니다.',
 		BOOKING_ID: '예약 ID',
 		DOWNLOAD_AND_SHOW: '티켓 다운로드 및 확인',
@@ -1208,23 +970,22 @@ export const KO = {
 			'긴급히 처리해야 할 문제가 있나요? 언제 어디서든 문의해 주세요',
 		SCAN_CODES: '코드 스캔',
 		GRID: {
-			PURCHASED_BY: '구매 방식',
-			GUEST: '고객',
-			SEATS: '좌석',
-			EXPERIENCE_DATE: '이용 날짜',
-			DURATION: '기간',
-			START_TIME: '시작 시간',
-			TIME: '시간',
-			CLOSING_TIME: '마감시간',
-			OPENING_TIME: '개장 시간',
-			END_TIME: '만료 시간',
-			VALID_UNTIL: '유효기간',
-			LOCATION_REACH_HERE: '위치(집결 장소)',
-			PICKUP_LOCATION: '픽업 장소',
-			DIRECTIONS: '방향',
-			LOCAL_PARTNER_DETAILS: '현지 파트너 세부 정보',
-			PARTNER_REF_NUMBER: '파트너 연락처',
-		},
+            PURCHASED_BY: '구매 방식',
+            GUEST: '고객',
+            SEATS: '좌석',
+            EXPERIENCE_DATE: '이용 날짜',
+            DURATION: '기간',
+            START_TIME: '시작 시간',
+            TIME: '시간',
+            CLOSING_TIME: '마감시간',
+            OPENING_TIME: '개장 시간',
+            VALID_UNTIL: '유효기간',
+            LOCATION_REACH_HERE: '위치(집결 장소)',
+            PICKUP_LOCATION: '픽업 장소',
+            DIRECTIONS: '방향',
+            LOCAL_PARTNER_DETAILS: '현지 파트너 세부 정보',
+            PARTNER_REF_NUMBER: '파트너 연락처'
+        },
 		COMMON_HELP_NOTE:
 			'알림: 예약한 상품에 관해 궁금한 점이 있거나 문의사항이 있을 경우,',
 		COMMON_HELP_CENTER: '도움말 센터를 방문해 주세요.',
@@ -1254,54 +1015,59 @@ export const KO = {
 		DISCLAIMER_PARAGRAPH:
 			'이 티켓은 위에 명시한 공원 또는 이벤트 당 한 명만 입장할 수 있으며, 표시된 날짜만 유효합니다. 날짜가 표시되지 않은 티켓은 입장 당일 공원이 혼잡할 경우 티켓을 보유하고 있어도 입장을 보장할 수 없습니다. 입장객은 입구에 게시된 각 구역별 절차 규칙을 준수해야 합니다. 승인을 받지 않은 티켓은 다시 판매할 수 없으며, 별도의 합의가 없는 한 구매한 티켓을 광고, 프로모션(예: 복권 등) 목적으로 제공하거나 사용할 수 없습니다. Disneyland® Paris에서 제공하는 일련번호가 없는 티켓은 유효하지 않습니다. EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2, 875, 978, 999.40 -Licences L - D - 2019 - 335, L - R - 2022 - 678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712,725, 730, 731 and 4484, L - D - 2022 - 3405, 3420, 3421, 3422 and 3454.',
 	},
-	BROWSE_BY_THEMES: {
-		CATEGORY_SUB_IN_CITY: '{1} 지역의 {0}',
-		VIEW_ALL_CATEGORY: '{0} 전체 보기',
-		VIEW_ALL_CATEGORY_SUB_IN_CITY: '{1} 지역의 {0} 전체 보기',
-	},
-	HOW_TO_ACCESS_AUDIO_GUIDE: '음성 가이드 이용 방법',
-	FOLLOW_INSTRUCTIONS: '오디오 가이드를 이용하려면 지침을 따르세요',
-	STEP: '단계',
-	NUMERIC_ONE: '1',
-	INSTALL_OUR_APP: '앱을 설치하세요',
-	INSTALL_OUR_APP_DESC: '스마트폰에 Headout 앱을 다운로드하고 설치하세요.',
-	NUMERIC_TWO: '2',
-	GO_TO_ACCOUNT_PAGE: '계정 페이지로 이동하세요',
-	GO_TO_ACCOUNT_PAGE_DESC:
+
+    BROWSE_BY_THEMES: {
+        VIEW_ALL_CATEGORY: '{0} 전체 보기'
+    },
+
+    HOW_TO_ACCESS_AUDIO_GUIDE: '음성 가이드 이용 방법',
+    FOLLOW_INSTRUCTIONS: '오디오 가이드를 이용하려면 지침을 따르세요',
+    STEP: '단계',
+    INSTALL_OUR_APP: '앱을 설치하세요',
+    INSTALL_OUR_APP_DESC: '스마트폰에 Headout 앱을 다운로드하고 설치하세요.',
+    GO_TO_ACCOUNT_PAGE: '계정 페이지로 이동하세요',
+
+    GO_TO_ACCOUNT_PAGE_DESC:
 		'앱 내비게이션 바에 있는 계정 아이콘을 클릭하세요.',
-	NUMERIC_THREE: '3',
-	LOGIN_TO_ACCOUNT: '계정에 로그인하세요',
-	LOGIN_TO_ACCOUNT_DESC: '예약에 사용된 이메일 주소로 로그인하세요.',
-	NUMERIC_FOUR: '4',
-	GO_TO_AUDIO_GUIDE: '오디오 가이드 페이지로 이동하세요',
-	GO_TO_AUDIO_GUIDE_DESC:
+
+    LOGIN_TO_ACCOUNT: '계정에 로그인하세요',
+    LOGIN_TO_ACCOUNT_DESC: '예약에 사용된 이메일 주소로 로그인하세요.',
+    GO_TO_AUDIO_GUIDE: '오디오 가이드 페이지로 이동하세요',
+
+    GO_TO_AUDIO_GUIDE_DESC:
 		'계정 화면에서 메뉴에서 "오디오 가이드"를 선택하세요.',
-	NUMERIC_FIVE: '5',
-	START_THE_GUIDE: '가이드를 시작하세요',
-	START_THE_GUIDE_DESC:
+
+    START_THE_GUIDE: '가이드를 시작하세요',
+
+    START_THE_GUIDE_DESC:
 		'예약한 경험을 찾아 "오디오 가이드 재생" 버튼을 누르세요.',
-	HAPPY_HEADOUTING: 'Headout과 함께 즐거운 여행 되세요💜',
-	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+
+    HAPPY_HEADOUTING: 'Headout과 함께 즐거운 여행 되세요💜',
+
+    WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'즐거운 여행이 되시기를 바랍니다. 다시 만날 날을 기다리겠습니다!',
-	LIVE_INVENTORY: {
+
+    LIVE_INVENTORY: {
 		SLOT_UNAVAILABLE: 'This slot is not available anymore',
 		DIFFERENT_SLOT: 'Please select a different slot.',
 		CTA: 'Book another slot',
 	},
-	MWEB_CHECKOUT_PAGE: {
-		REVIEW_AND_PAY: 'Review & pay',
-		AMOUNT_SAVED: 'Yay, you saved {0}!',
-		ORDER_DETAILS: 'Order details',
-		BILLABLE_CURRENCY_WARNING:
+
+    MWEB_CHECKOUT_PAGE: {
+        REVIEW_AND_PAY: 'Review & pay',
+        AMOUNT_SAVED: 'Yay, you saved {0}!',
+        ORDER_DETAILS: 'Order details',
+
+        BILLABLE_CURRENCY_WARNING:
 			'You are paying in {0} and the total is {1}. The total you pay could differ slightly depending on your bank’s exchange rates.',
-		VIEW_MORE: 'View more',
-		VIEW_LESS: 'View less',
-		EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
-		UNAVAILABLE_OPTION: 'No option available',
-		COUPON_APPLIED_SUCCESS: '{0} applied successfully',
-		YAY: 'Yay!',
-		WITH: 'with',
-		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
-		GOT_A_PROMO_CODE: 'Got a promo code?',
-	},
+
+        VIEW_MORE: 'View more',
+        VIEW_LESS: 'View less',
+        EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
+        UNAVAILABLE_OPTION: 'No option available',
+        COUPON_APPLIED_SUCCESS: '{0} applied successfully',
+        YAY: 'Yay!',
+        WITH: 'with',
+        PAY_WITH_CARD_TYPE: 'Pay with credit or debit card'
+    }
 };
