@@ -451,14 +451,15 @@ export const fetchCollections =
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `&limit=${limit}`;
 		const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
-		const subCategoryParam = subCategoryId ? `&v=${subCategoryId}` : '';
+		const subCategoryParam = subCategoryId
+			? `&subCategoryId=${subCategoryId}`
+			: '';
 		const personaParam = personaAffinityId
 			? `&personaAffinityId=${personaAffinityId}`
 			: '';
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
 		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${personaParam}`;
-
 		if (categoryId) {
 			dispatch(requestCollectionByCategoryId(cityCode, categoryId));
 		} else if (subCategoryId) {
