@@ -69,7 +69,7 @@ const PageWrapper = styled.div`
 	display: grid;
 	grid-row-gap: 3.75rem;
 	max-width: 75rem;
-	margin: 11.25rem auto 3.75rem;
+	margin: 3rem auto 3.75rem;
 
 	@media (max-width: 768px) {
 		padding: 0 1.875rem;
