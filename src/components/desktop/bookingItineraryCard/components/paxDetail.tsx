@@ -223,7 +223,7 @@ export const PaxDetail = ({
 		paxDetailComponent = (
 			<PriceDetail
 				selection={strings.formatString(
-					strings.PPD_GROUP_SIZE,
+					strings.GROUP_OF,
 					booking.groupSize,
 				)}
 				price={formatPrice(groupPrice, currency)}
