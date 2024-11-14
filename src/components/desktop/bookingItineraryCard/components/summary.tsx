@@ -49,10 +49,12 @@ const FlexLayout = styled.div`
 	justify-content: space-between;
 `;
 
-const ColumnLayoutWithGap = styled(FlexLayout)`
+const ColumnLayoutWithGap = styled(FlexLayout)<{ $showBorderTop?: boolean }>`
 	flex-direction: column;
 	gap: 0.75rem;
-	border-top: 1px solid ${colors.GREY_DS.G6};
+	${({ $showBorderTop }) =>
+		$showBorderTop && `border-top: 1px solid ${colors.GREY_DS.G6};`}
+
 	${getRemValuesForStyling({
 		'padding-top': 16,
 		'padding-inline': 16,
@@ -107,8 +109,10 @@ const LivePricingContainer = styled.div<{
 	}
 `;
 
-const BottomSpacing = styled.div`
-	margin-bottom: 16px;
+const BottomSpacing = styled.div<{
+	$applyStyles?: boolean;
+}>`
+	${({ $applyStyles }) => $applyStyles && `margin-bottom: 16px;`}
 `;
 
 export const Summary = ({
@@ -235,10 +239,15 @@ export const Summary = ({
 							onLivePricingChange={toggleLivePricingDisclaimer}
 						/>
 					</LivePricingContainer>
-					<BottomSpacing />
+
+					<BottomSpacing
+						$applyStyles={showTermsSection && !isOnSelectPage}
+					/>
 				</RenderOneOf>
 			</Conditional>
-			<ColumnLayoutWithGap>
+			<ColumnLayoutWithGap
+				$showBorderTop={showTermsSection && !isOnSelectPage}
+			>
 				<Conditional if={showTermsSection && !isOnSelectPage}>
 					<TermsSection
 						productTags={productTags}
