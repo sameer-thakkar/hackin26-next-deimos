@@ -81,7 +81,6 @@ type Props = {
 	isExperimentalFlow?: boolean;
 	isCheckoutPageExperiment?: boolean;
 	children: React.ReactNode;
-	icon?: React.ReactNode;
 };
 
 type State = any;
@@ -183,6 +182,7 @@ class CustomHeader extends React.Component<Props, State> {
 			onSVGClick,
 			children,
 			className,
+			// @ts-expect-error TS(2339): Property 'icon' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			icon,
 			experienceLink,
 			instantCheckout,

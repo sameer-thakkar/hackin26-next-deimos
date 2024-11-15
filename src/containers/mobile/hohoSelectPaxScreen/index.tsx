@@ -96,6 +96,7 @@ export const HOHOSelectScreenMobile = () => {
 				/>
 			</CustomHeader>
 			<StyledContainer>
+				{/* @ts-expect-error */}
 				<PaxSelectionMobile showInFullPage={true} />
 			</StyledContainer>
 		</>
