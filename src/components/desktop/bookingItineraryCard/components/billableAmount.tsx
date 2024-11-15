@@ -20,10 +20,12 @@ export const BillableAmount = ({
 	userCurrency,
 	id,
 	children,
+	shouldTrack = true,
 }: {
 	userCurrency: string;
 	id: any;
 	children: (price: string) => ReactElement;
+	shouldTrack?: boolean;
 }) => {
 	const [pricePayable, setPricePayable] = useState<string | null>(null);
 	const state = useSelector((state: RootStateOrAny) => state);
@@ -64,16 +66,18 @@ export const BillableAmount = ({
 				formatPrice(convertedPriceWithSurcharge, priceCurrency),
 			);
 
-			trackEvent({
-				eventName: 'Home Currency Details Experiment',
-				'Browsing Location Currency': userCurrency,
-				'Tour Currency':
-					bookingContext?.product?.city?.country?.currency?.code,
-				'Current Currency': currency?.code,
-				'Tour Price': pricePayableInTourCurrency,
-				'Converted Price': convertedPrice,
-				'Converted Price Markup': convertedPriceWithSurcharge,
-			});
+			if (shouldTrack) {
+				trackEvent({
+					eventName: 'Home Currency Details Experiment',
+					'Browsing Location Currency': userCurrency,
+					'Tour Currency':
+						bookingContext?.product?.city?.country?.currency?.code,
+					'Current Currency': currency?.code,
+					'Tour Price': pricePayableInTourCurrency,
+					'Converted Price': convertedPrice,
+					'Converted Price Markup': convertedPriceWithSurcharge,
+				});
+			}
 		} catch (error) {
 			sendCoralogixLog({
 				title: 'Home-currency-breakup-API',

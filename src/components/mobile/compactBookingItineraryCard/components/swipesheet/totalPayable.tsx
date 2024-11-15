@@ -132,7 +132,11 @@ export const BillableCurrencyBanner = ({
 					currency?.code !== userCurrencyCode
 				}
 			>
-				<BillableAmount userCurrency={userCurrencyCode} id={id}>
+				<BillableAmount
+					userCurrency={userCurrencyCode}
+					id={id}
+					shouldTrack={false}
+				>
 					{price => (
 						<>
 							{getMessage(
