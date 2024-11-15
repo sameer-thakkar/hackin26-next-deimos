@@ -104,7 +104,7 @@ export const LoaderContainer = styled.div`
 `;
 
 export const DatesContainer = styled.div`
-	height: 7rem;
+	height: 7.5rem;
 	border-top-left-radius: 1.25rem;
 	border-top-right-radius: 1.25rem;
 	padding: 1.5rem;
