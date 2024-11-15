@@ -22,6 +22,7 @@ import {
 	getSelectedSeatsValidationDetails,
 	getSupportedPaymentMethods,
 	getUser,
+	getUserCountryCode,
 	getUserGeoLocation,
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
@@ -78,12 +79,16 @@ import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 
 import {
 	HEADOUT_SUPPORT_LINE,
+	HOME_CURRENCY_COUNTRY_LIST,
+	HOME_CURRENCY_MB_LIST,
 	PAGE_TYPE,
 	SORT_TYPE,
 	TPaymentGatewayType,
 	TPaymentMethod,
 } from 'Constants/constants';
 
+import { isComboVariant, isSeatmap } from './bookingFlowUtils';
+import { getCurrency } from './breakupUtils';
 import { getLocationObjectFromRouter } from './urlUtils';
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
@@ -378,6 +383,7 @@ export type mappedStateTypes = {
 	supportedPaymentMethods?: TSupportedPaymentMethods;
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
+	shouldTrackHomeCurrencyExperiment: boolean;
 };
 
 export const mapStateToProps = (
@@ -437,6 +443,23 @@ export const mapStateToProps = (
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const isFetchingBreakup = state.breakupStore.fetchingBreakup;
 	const numberOfBookingTGIDs = (getBookingTgids(state) ?? []).length;
+	const breakupCurrencyCode = getCurrency(breakup)?.code;
+	const isSeatmapProduct = isSeatmap(pricing);
+	const isCombo = isComboVariant(pricing, booking?.selectedVariantId);
+	const productGeoInfo = product?.city?.country;
+	const tourCurrency = productGeoInfo?.currency;
+	const tourCountry = productGeoInfo?.code;
+	const userCurrencyCode = state?.currencies?.locationCurrencyCode;
+	const userCountry = getUserCountryCode(state);
+
+	const shouldTrackHomeCurrencyExperiment =
+		!isSeatmapProduct &&
+		!isCombo &&
+		tourCurrency?.code !== userCurrencyCode &&
+		breakupCurrencyCode !== userCurrencyCode &&
+		tourCountry !== userCountry &&
+		HOME_CURRENCY_COUNTRY_LIST.includes(userCountry) &&
+		HOME_CURRENCY_MB_LIST.some(mb => host?.includes(mb));
 
 	return {
 		id,
@@ -474,5 +497,6 @@ export const mapStateToProps = (
 		breakup,
 		isFetchingBreakup,
 		numberOfBookingTGIDs,
+		shouldTrackHomeCurrencyExperiment,
 	};
 };

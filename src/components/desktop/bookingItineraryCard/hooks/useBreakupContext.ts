@@ -83,5 +83,6 @@ export const useBreakupContext = ({
 		creditAndPurchaseDiscount,
 		cartDiscount,
 		cartDiscountAsString,
+		pricePayable,
 	};
 };

@@ -1,3 +1,5 @@
+import type { RootStateOrAny } from 'react-redux';
+
 import { notify } from 'Components/common/notify';
 
 import {
@@ -27,6 +29,22 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+
+export const triggerBreakupRequest = async (
+	breakupRequestObject: Exclude<ReturnType<typeof getBreakupRequest>, null> &
+		Exclude<ReturnType<typeof getComboBreakupRequest>, null>,
+	state: RootStateOrAny,
+) => {
+	const baseRequest = getPostRequest(breakupRequestObject);
+	const request = getBaseRequestOptions(state, baseRequest);
+
+	const response = await fetch(
+		`${getApiBaseUrl()}/api/v5/booking/breakup/`,
+		request,
+	);
+
+	return response.json();
+};
 
 export const fetchBreakup =
 	({
@@ -91,13 +109,9 @@ export const fetchBreakup =
 			});
 		}
 
-		const baseRequest = getPostRequest(breakupRequest);
-
 		dispatch(incrementAPICount());
-		const request = getBaseRequestOptions(state, baseRequest);
 
-		return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
-			.then(response => response.json())
+		return triggerBreakupRequest(breakupRequest, state)
 			.then(json => {
 				dispatch(decrementAPICount());
 				dispatch(

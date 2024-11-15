@@ -108,6 +108,7 @@ type BookingItineraryCardPropsType = {
 	showTimerStrip?: boolean;
 	isKeyBoardOpen: boolean;
 	id: string;
+	shouldTrackHomeCurrencyExperiment?: boolean;
 };
 
 export const BookingItineraryCard = ({
@@ -118,6 +119,7 @@ export const BookingItineraryCard = ({
 	isKeyBoardOpen,
 	showTimerStrip,
 	renderCheckoutTimeRemaining,
+	shouldTrackHomeCurrencyExperiment,
 }: BookingItineraryCardPropsType) => {
 	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext({ seatNumbers, id });
@@ -221,6 +223,9 @@ export const BookingItineraryCard = ({
 					isSwipeSheetOpen={isOpen}
 					openDetailsSwipeSheet={openSwipeSheet}
 					showClubbedItinerary
+					shouldTrackHomeCurrencyExperiment={
+						shouldTrackHomeCurrencyExperiment
+					}
 				/>
 			</Wrapper>
 			<Conditional
@@ -246,6 +251,9 @@ export const BookingItineraryCard = ({
 					seatNumbers={seatNumbers}
 					isCombo={isCombo}
 					closeSwipeSheet={closeSwipeSheet}
+					shouldTrackHomeCurrencyExperiment={
+						shouldTrackHomeCurrencyExperiment
+					}
 				/>
 				<CartOrderDetailsSwipeSheet
 					baseTgid={id}
@@ -255,6 +263,9 @@ export const BookingItineraryCard = ({
 					isBillableCurrencyBannerVisible
 					isTotalPayableSticky
 					isAddOnFlow={Boolean(isAddOnFlow)}
+					shouldTrackHomeCurrencyExperiment={
+						shouldTrackHomeCurrencyExperiment
+					}
 				/>
 			</RenderOneOf>
 			<Conditional if={!!paymentButton}>

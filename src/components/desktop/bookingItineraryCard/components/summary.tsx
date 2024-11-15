@@ -15,8 +15,9 @@ import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithToolt
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getHost } from 'Utils/stateUtils';
+import { getCurrenciesMap, getHost, getSandboxID } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import {
@@ -24,6 +25,7 @@ import {
 	PAGE_TYPE,
 	TPaymentMethod,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -33,6 +35,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { useBreakupContext } from '../hooks/useBreakupContext';
 import { useSummaryCheckoutContext } from '../hooks/useSummaryCheckoutContext';
 import { useTermsAndConditionContext } from '../hooks/useTermsAndConditionContext';
+
+import { BillableAmount } from './billableAmount';
 
 const Layout = styled.div<{ $showBorder?: boolean }>`
 	${getRemValuesForStyling({
@@ -132,6 +136,7 @@ export const Summary = ({
 	paypalOnClick,
 	onPaymentCapture,
 	id,
+	shouldTrackHomeCurrencyExperiment,
 }: {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -152,6 +157,7 @@ export const Summary = ({
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
+	shouldTrackHomeCurrencyExperiment?: boolean;
 }) => {
 	const { lang, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
@@ -159,9 +165,14 @@ export const Summary = ({
 			minNumberofPax,
 			id,
 		});
-	const { host } = useSelector(state => ({
-		host: getHost(state),
-	}));
+	const { host, hsid, userCurrencyCode, currencyMap } = useSelector(
+		(state: any) => ({
+			host: getHost(state),
+			hsid: getSandboxID(state),
+			currencyMap: getCurrenciesMap(state),
+			userCurrencyCode: state?.currencies?.locationCurrencyCode,
+		}),
+	);
 
 	const {
 		priceAsString,
@@ -184,6 +195,26 @@ export const Summary = ({
 		livePricingSupported,
 	);
 
+	const userCurrency = currencyMap?.[userCurrencyCode];
+
+	const shouldShowHomeCurrencyExperiment =
+		shouldTrackHomeCurrencyExperiment &&
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
+			hsid,
+			true,
+		) === VARIANTS.TREATMENT;
+
+	const getMessageWithTooltip = (message: string | null, desc: string) => (
+		<PriceBreakupItemTooltip
+			tooltipHTML={<LP className='block'>{desc}</LP>}
+			tooltipType='billable currency'
+			trackMultiple
+		>
+			<BillableCurrency>{message}</BillableCurrency>
+		</PriceBreakupItemTooltip>
+	);
+
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>
 			<Conditional if={!hidePricingBlock}>
@@ -197,29 +228,42 @@ export const Summary = ({
 						<Text>{strings.CP_TOTAL_PAYABLE}</Text>
 						<Text>{priceAsString}</Text>
 					</FlexLayout>
-					<Conditional if={billableCurrencyCode !== currencyCode}>
-						<PriceBreakupItemTooltip
-							tooltipHTML={
-								<LP className='block'>
-									{strings.formatString(
+					<Conditional
+						if={
+							!shouldShowHomeCurrencyExperiment &&
+							billableCurrencyCode !== currencyCode
+						}
+					>
+						{getMessageWithTooltip(
+							billableCurrency
+								? strings.formatString(
+										strings.CP_BILLABLE.CURRENCY,
+										billableCurrencyCode,
+								  )
+								: null,
+							strings.formatString(
+								strings.CP_BILLABLE.DESCRIPTION,
+								<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
+								<b>{billablePriceAsString}</b>,
+							),
+						)}
+					</Conditional>
+					<Conditional if={shouldShowHomeCurrencyExperiment}>
+						<BillableAmount userCurrency={userCurrencyCode} id={id}>
+							{price =>
+								getMessageWithTooltip(
+									strings.formatString(
+										strings.USER_CURRENCY_PAYABLE,
+										price,
+									),
+									strings.formatString(
 										strings.CP_BILLABLE.DESCRIPTION,
-										<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-										<b>{billablePriceAsString}</b>,
-									)}
-								</LP>
+										<b>{`${userCurrency?.currencyName} (${userCurrencyCode})`}</b>,
+										<b>{price}</b>,
+									),
+								)
 							}
-							tooltipType='billable currency'
-							trackMultiple
-						>
-							<BillableCurrency>
-								{billableCurrency
-									? strings.formatString(
-											strings.CP_BILLABLE.CURRENCY,
-											billableCurrencyCode,
-									  )
-									: null}
-							</BillableCurrency>
-						</PriceBreakupItemTooltip>
+						</BillableAmount>
 					</Conditional>
 				</Spacing>
 				<RenderOneOf

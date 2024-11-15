@@ -50,6 +50,7 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
@@ -78,6 +79,7 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -229,6 +231,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 			location,
 			breakup,
+			shouldTrackHomeCurrencyExperiment,
+			hsid,
 		} = this.props as any;
 
 		const {
@@ -306,6 +310,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
+
+					if (shouldTrackHomeCurrencyExperiment) {
+						getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
+							hsid,
+						);
+					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
@@ -724,6 +735,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
+			shouldTrackHomeCurrencyExperiment,
 		} = this.props as any;
 
 		const { id } = product;
@@ -873,6 +885,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							})
 						}
 						showTimerStrip={showTimer}
+						shouldTrackHomeCurrencyExperiment={
+							shouldTrackHomeCurrencyExperiment
+						}
 					/>
 
 					<BookingUserDetails

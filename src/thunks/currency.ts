@@ -2,6 +2,7 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -12,19 +13,28 @@ import {
 } from 'Actions/currency';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+import { HOME_CURRENCY_MB_LIST } from 'Constants/constants';
+
 export const fetchCurrencies =
 	({
 		cookieCurrency,
 		countryCode,
 		currencyFromUrl,
 		skipLocationBased = false,
+		host,
 	}: {
 		cookieCurrency?: string;
 		countryCode?: string;
 		currencyFromUrl?: string;
 		skipLocationBased?: boolean;
+		host?: string;
 	} = {}) =>
 	(dispatch: any, getState: any) => {
+		const resolvedHost = host ?? getHost(getState());
+		const isSupportedMicrobrand = HOME_CURRENCY_MB_LIST.some(mb =>
+			resolvedHost?.includes(mb),
+		);
+
 		dispatch(requestCurrencies());
 		const fetchCurrencyMap = () => {
 			const url = `${getApiCDNBaseUrlV2({
@@ -67,13 +77,12 @@ export const fetchCurrencies =
 		};
 
 		const fetchPromisesArr = [fetchCurrencyMap];
-		if (
-			!skipLocationBased &&
-			!currencyFromUrl &&
-			!cookieCurrency &&
-			countryCode
-		) {
+		const shouldFetchLocationCurrency =
+			isSupportedMicrobrand || (!currencyFromUrl && !cookieCurrency);
+
+		if (!skipLocationBased && shouldFetchLocationCurrency && countryCode) {
 			fetchPromisesArr.push(fetchUserLocationCurrency);
 		}
+
 		return Promise.all(fetchPromisesArr.map((fn: any) => fn()));
 	};

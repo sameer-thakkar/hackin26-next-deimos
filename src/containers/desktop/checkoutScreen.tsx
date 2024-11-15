@@ -436,6 +436,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			location,
 			isFetchingBreakup,
+			shouldTrackHomeCurrencyExperiment,
+			hsid,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -570,6 +572,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
+
+					if (shouldTrackHomeCurrencyExperiment) {
+						getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
+							hsid,
+						);
+					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
@@ -1270,22 +1279,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			booking,
 			productTags,
-			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router,
 			onDateChange,
-			// @ts-expect-error TS(2339): Property 'onTimeChange' does not exist on type 'Re... Remove this comment to see the full error message
 			onTimeChange,
 			onPeopleChange,
-			// @ts-expect-error TS(2339): Property 'onTourChange' does not exist on type 'Re... Remove this comment to see the full error message
 			onTourChange,
-			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
 			onVariantChange,
-			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
-		} = this.props;
+			shouldTrackHomeCurrencyExperiment,
+		} = this.props as any;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
 		const {
@@ -1463,6 +1468,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								getBookingRequest={this.getBookingRequest}
 								paypalOnClick={this.handleBookButtonClick}
 								onPaymentCapture={this.props.onStageChange}
+								shouldTrackHomeCurrencyExperiment={
+									shouldTrackHomeCurrencyExperiment
+								}
 							/>
 						</BookingCardCheckoutWrapper>
 					</Container>

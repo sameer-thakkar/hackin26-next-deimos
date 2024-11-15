@@ -2231,4 +2231,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		PREFIX: '{0} saved',
 		SUFFIX: '{0}% discount applied!',
 	},
+
+	USER_CURRENCY_PAYABLE: 'You will pay {0}',
 };

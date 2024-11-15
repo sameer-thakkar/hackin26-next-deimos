@@ -1,106 +1,106 @@
 import { ZH_HANS as ZH_HANS_AQUA } from '@headout/aqua/src/constants/labels/simplifiedChinese';
 
 export const ZH_HANS = {
-    ...ZH_HANS_AQUA,
-    OR: '或者',
-    AT: 'at',
+	...ZH_HANS_AQUA,
+	OR: '或者',
+	AT: 'at',
 
-    CTP_CFP_TOP_EXP_IN_CITY: {
-        title: '在{0}的最佳体验'
-    },
-
-    CTP_CFP_HEADOUT_PICKS: {
-        title: 'Headout精选'
-    },
-
-    /* ************* Tourlist Page *************** */
-
-    // mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
-    CP_SORT_POPULARITY: '受欢迎度',
-
-    CP_PICKED_FOR_YOU: '我们的推荐',
-    CP_PRICE_LOW_HIGH: '价格 (从低到高)',
-    CP_PRICE_HIGH_LOW: '价格 (从高到低)',
-    CPEX_VIEW_ALL: '浏览所有体验',
-
-    // filters.jsx , image - https://imgur.com/YOtHkS2.jpg
-    CPF_TITLE: '筛选',
-
-    CPF_SORT_BY: '筛选条件',
-    CPF_PRICE_RANGE: '价格范围',
-    CPF_EVENT_TIME: '体验时间',
-    CPF_EVENT_DATE: '体验日期',
-    CPF_RESET: '清空选择',
-
-    // timeFilters.jsx, image - https://imgur.com/eMd94jf.jpg
-    CPTF_MORNING: '上午',
-
-    CPTF_NOON: '下午',
-    CPTF_EVE: '傍晚',
-    CPTF_NIGHT: '夜晚',
-
-    // Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
-    STICKY_FOOTER: {
-		HEADING: {
-            CITIES: '城市',
-            EXPLORE: '探索',
-            SEARCH: '搜索',
-            ACCOUNT: '帐户'
-        },
+	CTP_CFP_TOP_EXP_IN_CITY: {
+		title: '在{0}的最佳体验',
 	},
 
-    CT_HEADER: '热门城市',
-    BBC_CTA_SELECT_DATE: '选择日期',
-    BBC_CTA_PICK_DATE: '选择日期',
-    BBC_BEST_PRICE: '最优价格保障',
+	CTP_CFP_HEADOUT_PICKS: {
+		title: 'Headout精选',
+	},
 
-    BBC_CASHBACK_INFO:
+	/* ************* Tourlist Page *************** */
+
+	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
+	CP_SORT_POPULARITY: '受欢迎度',
+
+	CP_PICKED_FOR_YOU: '我们的推荐',
+	CP_PRICE_LOW_HIGH: '价格 (从低到高)',
+	CP_PRICE_HIGH_LOW: '价格 (从高到低)',
+	CPEX_VIEW_ALL: '浏览所有体验',
+
+	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
+	CPF_TITLE: '筛选',
+
+	CPF_SORT_BY: '筛选条件',
+	CPF_PRICE_RANGE: '价格范围',
+	CPF_EVENT_TIME: '体验时间',
+	CPF_EVENT_DATE: '体验日期',
+	CPF_RESET: '清空选择',
+
+	// timeFilters.jsx, image - https://imgur.com/eMd94jf.jpg
+	CPTF_MORNING: '上午',
+
+	CPTF_NOON: '下午',
+	CPTF_EVE: '傍晚',
+	CPTF_NIGHT: '夜晚',
+
+	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
+	STICKY_FOOTER: {
+		HEADING: {
+			CITIES: '城市',
+			EXPLORE: '探索',
+			SEARCH: '搜索',
+			ACCOUNT: '帐户',
+		},
+	},
+
+	CT_HEADER: '热门城市',
+	BBC_CTA_SELECT_DATE: '选择日期',
+	BBC_CTA_PICK_DATE: '选择日期',
+	BBC_BEST_PRICE: '最优价格保障',
+
+	BBC_CASHBACK_INFO:
 		'预定成功后，您将得到{0}现金返还。 ' +
 		'返还的现金将以积分形式自动打入您的Headout账号,在后续预定时可直接使用。',
 
-    BBC_LOGIN_INFO:
+	BBC_LOGIN_INFO:
 		'您必须登入Headout账号以积分形式获取{0}现金返还。' +
 		' 该积分可在未来任何预定中使用。',
 
-    // contentBookButton.jsx
-    CBB_CHECK_AVAIL: '查看有效期',
+	// contentBookButton.jsx
+	CBB_CHECK_AVAIL: '查看有效期',
 
-    // supportcard.jsx, PPSC , pp-> Product page
-    PPSC_CONTACT_TITLE: '有任何疑问？',
+	// supportcard.jsx, PPSC , pp-> Product page
+	PPSC_CONTACT_TITLE: '有任何疑问？',
 
-    PPSC_CONTACT_DESC: '请随时联系我们24小时客服',
-    PPHP_PITCH_1: '每月超过10万用户使用的可信赖平台',
-    PPHP_PITCH_2: '获享最优价格和当天可预定服务',
-    PPHP_PITCH_3: '探索超过1万多款体验',
-    PPHP_PITCH_4: '浏览认证评论和专业摄影',
-    RATINGS: { singular: '评分', plural: '评分' },
-    PPD_HOTEL_PICKUP: '酒店接送',
-    PPD_INSTANT_CONFIRMATION: '即刻确认',
-    PPD_SKIP_LINE: '免排队并节省时间',
-    FLEXIBLE_DURATION: '弹性参观时间',
-    PPD_FREE_CANCEL: '免费取消',
-    GET_CASHBACK: '多达{0}现金返还',
+	PPSC_CONTACT_DESC: '请随时联系我们24小时客服',
+	PPHP_PITCH_1: '每月超过10万用户使用的可信赖平台',
+	PPHP_PITCH_2: '获享最优价格和当天可预定服务',
+	PPHP_PITCH_3: '探索超过1万多款体验',
+	PPHP_PITCH_4: '浏览认证评论和专业摄影',
+	RATINGS: { singular: '评分', plural: '评分' },
+	PPD_HOTEL_PICKUP: '酒店接送',
+	PPD_INSTANT_CONFIRMATION: '即刻确认',
+	PPD_SKIP_LINE: '免排队并节省时间',
+	FLEXIBLE_DURATION: '弹性参观时间',
+	PPD_FREE_CANCEL: '免费取消',
+	GET_CASHBACK: '多达{0}现金返还',
 
-    // productPage.jsx, PP
-    PP_HEADING_HIGHLIGHTS: '亮点特色',
+	// productPage.jsx, PP
+	PP_HEADING_HIGHLIGHTS: '亮点特色',
 
-    PP_HEADING_INCLUSIONS: '费用包含',
-    PP_HEADING_EXCLUSIONS: '费用不包含',
-    PP_HEADING_ADD_INFO: '附加信息',
-    PP_HEADING_MY_TICKETS: '我的票券',
-    PP_HEADING_WHERE: '在哪里？',
-    PP_LABEL_VIEW_GMAP: '使用谷歌地图查看',
-    PP_TRENDING: '正在流行',
+	PP_HEADING_INCLUSIONS: '费用包含',
+	PP_HEADING_EXCLUSIONS: '费用不包含',
+	PP_HEADING_ADD_INFO: '附加信息',
+	PP_HEADING_MY_TICKETS: '我的票券',
+	PP_HEADING_WHERE: '在哪里？',
+	PP_LABEL_VIEW_GMAP: '使用谷歌地图查看',
+	PP_TRENDING: '正在流行',
 
-    // readMoreBox.jsx, PPRM
-    PPRM_READ_MORE: '+ 阅读更多',
+	// readMoreBox.jsx, PPRM
+	PPRM_READ_MORE: '+ 阅读更多',
 
-    // reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
-    PPRS_RATINGS_AND_REVIEWS: '评分与评价',
+	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
+	PPRS_RATINGS_AND_REVIEWS: '评分与评价',
 
-    PPPR_SHOW_MORE_CTA: '查看更多评价',
+	PPPR_SHOW_MORE_CTA: '查看更多评价',
 
-    RATING_LEVEL: {
+	RATING_LEVEL: {
 		5: '精彩完美',
 		4: '非常好',
 		3: '一般',
@@ -108,84 +108,84 @@ export const ZH_HANS = {
 		1: '糟糕至极',
 	},
 
-    // productBottomTrustInfo.jsx PBTI
-    PBTI_TITLE_1: '百分之百支付保障',
+	// productBottomTrustInfo.jsx PBTI
+	PBTI_TITLE_1: '百分之百支付保障',
 
-    PBTI_TITLE_2: '可信支付',
-    PBTI_TITLE_3: '有任何疑问？',
-    PBTI_TITLE_4: '随时随地预定',
-    PBTI_DESC_1: '接受所有主流银行卡和信用卡',
-    PBTI_DESC_2: '百分之百支付保护和最优价保障',
-    PBTI_DESC_3: '随时与我们的24小时当地专业客服联系或者浏览我们的常见问题页面',
-    PBTI_DESC_4: '下载手机App，获取手机App专项产品。',
+	PBTI_TITLE_2: '可信支付',
+	PBTI_TITLE_3: '有任何疑问？',
+	PBTI_TITLE_4: '随时随地预定',
+	PBTI_DESC_1: '接受所有主流银行卡和信用卡',
+	PBTI_DESC_2: '百分之百支付保护和最优价保障',
+	PBTI_DESC_3: '随时与我们的24小时当地专业客服联系或者浏览我们的常见问题页面',
+	PBTI_DESC_4: '下载手机App，获取手机App专项产品。',
 
-    // missingAnyInfo.jsx
-    YES: '是',
+	// missingAnyInfo.jsx
+	YES: '是',
 
-    NO: '否',
-    PPMI_MISSING_ANY_INFO: '遗漏任何信息？',
-    PPMO_LET_US_KNOW: '如有任何遗漏，请与我们联系',
+	NO: '否',
+	PPMI_MISSING_ANY_INFO: '遗漏任何信息？',
+	PPMO_LET_US_KNOW: '如有任何遗漏，请与我们联系',
 
-    // image - https://imgur.com/AFMdJpF.jpg
-    // selectScreen.jsx
-    VP_TITLE_DATE: '活动日期',
+	// image - https://imgur.com/AFMdJpF.jpg
+	// selectScreen.jsx
+	VP_TITLE_DATE: '活动日期',
 
-    VP_TITLE_SELECT_DATE: '选择一个日期',
-    VP_TITLE_TIME: '活动开始时间',
-    VP_TITLE_SHOWTIME: '选择秀场时间',
-    VP_TITLE_SELECT_PREFERENCE: '选择您的偏好',
+	VP_TITLE_SELECT_DATE: '选择一个日期',
+	VP_TITLE_TIME: '活动开始时间',
+	VP_TITLE_SHOWTIME: '选择秀场时间',
+	VP_TITLE_SELECT_PREFERENCE: '选择您的偏好',
 
-    // dateButton.jsx
-    VPDB_TODAY: '今天',
+	// dateButton.jsx
+	VPDB_TODAY: '今天',
 
-    VPDB_TOM: '明天',
-    VPSM_YOUR_SEATS: 'Select a seat',
+	VPDB_TOM: '明天',
+	VPSM_YOUR_SEATS: 'Select a seat',
 
-    VPSM_SEATS_SELECTED: {
+	VPSM_SEATS_SELECTED: {
 		SINGLE: '已选择{0}',
 		PLURAL: '一选择{0}',
 	},
 
-    VPSM_SEAT_REMOVED: '座位已移除',
-    VPSM_ISI: '我们的智能系统将自动选择您意向区间的最佳位置。',
+	VPSM_SEAT_REMOVED: '座位已移除',
+	VPSM_ISI: '我们的智能系统将自动选择您意向区间的最佳位置。',
 
-    // horizontalDateList.jsx
-    HORIZONTAL_DATE_LIST: {
+	// horizontalDateList.jsx
+	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '更多日期',
 		FOOTNOTE: '所有价格在{0}内',
 		WHICH_DAY: '哪天?',
 	},
 
-    // timeListItem.jsx
-    VPTLI_ENTER_INFO: '可在运营时段内任意时间入场',
+	// timeListItem.jsx
+	VPTLI_ENTER_INFO: '可在运营时段内任意时间入场',
 
-    // priceInfo.jsx
-    VPPI_DISCOUNT: '{0}%折扣',
+	// priceInfo.jsx
+	VPPI_DISCOUNT: '{0}%折扣',
 
-    // tourItem.jsx
-    VPVI_TICKETS_LEFT: '仅剩{0}张门票',
+	// tourItem.jsx
+	VPVI_TICKETS_LEFT: '仅剩{0}张门票',
 
-    VPVI_TICKET_LEFT: '仅剩1张门票',
-    VPVI_SELLING_FAST: '即将售罄！',
-    VPVI_NEXT_AVAIL: '下一个可预定时段为',
-    VPVI_FLEX_ENTRY: '灵活入场',
+	VPVI_TICKET_LEFT: '仅剩1张门票',
+	VPVI_SELLING_FAST: '即将售罄！',
+	VPVI_NEXT_AVAIL: '下一个可预定时段为',
+	VPVI_FLEX_ENTRY: '灵活入场',
 
-    // tourUtils.js
-    VPVD_FIXED: '可使用期间： {0}',
+	// tourUtils.js
+	VPVD_FIXED: '可使用期间： {0}',
 
-    VPVD_FIX_FLEXI: '可使用期间： 灵活时段',
-    VPVD_FLEXI_FLEXI: '可使用期间： 任意时段',
-    VPVS_CLOSES_AT: '关闭时间： {0}',
-    VPVS_OPERATING_HOURS: '运营时间：\n{0} - {1}',
+	VPVD_FIX_FLEXI: '可使用期间： 灵活时段',
+	VPVD_FLEXI_FLEXI: '可使用期间： 任意时段',
+	VPVS_CLOSES_AT: '关闭时间： {0}',
+	VPVS_OPERATING_HOURS: '运营时间：\n{0} - {1}',
 
-    // FromPrice.jsx
-    SAVE_PERCENT: '节省{0}%',
+	// FromPrice.jsx
+	SAVE_PERCENT: '节省{0}%',
 
-    // bottomBar.jsx
-    NEXT: '下一步',
+	// bottomBar.jsx
+	NEXT: '下一步',
 
-    /* ************** Checkout Page ******************* */
-    CP_PERSON_TYPES: {
+	/* ************** Checkout Page ******************* */
+	CP_PERSON_TYPES: {
 		ADULT: { singular: '成人', plural: '成人' },
 		CHILD: { singular: '儿童', plural: '儿童' },
 		YOUTH: { singular: '青少年', plural: '青少年' },
@@ -209,44 +209,44 @@ export const ZH_HANS = {
 		FAMILY: { singular: '家庭', plural: '家庭' },
 	},
 
-    CP_ABOVE_X_YEAR: '{0}岁以上',
-    CP_X_TO_Y_YEAR: '{0}岁到{1}岁',
-    CP_UNDER_X_YEAR: '{0}岁以下',
+	CP_ABOVE_X_YEAR: '{0}岁以上',
+	CP_X_TO_Y_YEAR: '{0}岁到{1}岁',
+	CP_UNDER_X_YEAR: '{0}岁以下',
 
-    CP_BREAKUP_SECTION_TYPES: {
-        CASHBACK: {
+	CP_BREAKUP_SECTION_TYPES: {
+		CASHBACK: {
 			GUEST: '现金返还',
 		},
 
-        CASHBACK_UNDERLINED: {
-            LOGGED_IN: "You'll get <u>{0} as cashback!</u>"
-        },
+		CASHBACK_UNDERLINED: {
+			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+		},
 
-        DISCOUNT: '折扣',
-        FEES: '额外费用',
-        FEES_FOR: 'Fees for {0}'
-    },
+		DISCOUNT: '折扣',
+		FEES: '额外费用',
+		FEES_FOR: 'Fees for {0}',
+	},
 
-    CP_SELECT_NUMBER_OF_TIX: '选择票券数量',
-    CP_ANY_AGE: '任何年龄',
-    CP_VALIDATION_TEXT: '请至少选择 {0} {1}以继续预定',
+	CP_SELECT_NUMBER_OF_TIX: '选择票券数量',
+	CP_ANY_AGE: '任何年龄',
+	CP_VALIDATION_TEXT: '请至少选择 {0} {1}以继续预定',
 
-    // bookingSummaryCard.jsx
-    CP_RECEIVE_CASHBACK: '您将收到{0}现金返还',
+	// bookingSummaryCard.jsx
+	CP_RECEIVE_CASHBACK: '您将收到{0}现金返还',
 
-    CP_BILLABLE: {
+	CP_BILLABLE: {
 		CURRENCY: '您将支付{0}',
 		DESCRIPTION: '此处显示的价格基于当前汇率以{0}表示。您将以{1}支付。',
 	},
 
-    CP_TOTAL_PAYABLE: '应付款总计',
-    CPTI_SUPPORT: '24小时客服',
+	CP_TOTAL_PAYABLE: '应付款总计',
+	CPTI_SUPPORT: '24小时客服',
 
-    //checkoutDetailsComponent.jx
-    CPCD_PROMO_CODE_APPLIED: '促销码已用',
+	//checkoutDetailsComponent.jx
+	CPCD_PROMO_CODE_APPLIED: '促销码已用',
 
-    // press.jsx , image- https://imgur.com/K0tyAht.jpg
-    CPPT_ENTRIES: [
+	// press.jsx , image- https://imgur.com/K0tyAht.jpg
+	CPPT_ENTRIES: [
 		{ title: '苹果', description: '"被誉为2016年度最佳旅游类App"' },
 		{
 			title: 'CNN财经 ',
@@ -258,138 +258,138 @@ export const ZH_HANS = {
 		},
 	],
 
-    // promoCode.jsx
-    CPPC_HAVE_COUPON: '有优惠码？',
+	// promoCode.jsx
+	CPPC_HAVE_COUPON: '有优惠码？',
 
-    CPPC_ENTER_PROMO: '输入优惠码',
-    CPPC_COPY_CODE: '复制代码',
+	CPPC_ENTER_PROMO: '输入优惠码',
+	CPPC_COPY_CODE: '复制代码',
 
-    CPPC_USE_CODE: {
-        withoutTitle: '结算时使用代码 <strong>{0}</strong>'
-    },
+	CPPC_USE_CODE: {
+		withoutTitle: '结算时使用代码 <strong>{0}</strong>',
+	},
 
-    CPPC_USE_CODE_CHECKOUT: {
-        WITHOUT_TITLE: '结算时使用代码 <strong>{0}</strong>'
-    },
+	CPPC_USE_CODE_CHECKOUT: {
+		WITHOUT_TITLE: '结算时使用代码 <strong>{0}</strong>',
+	},
 
-    CPPC_USE_CODE_DISCOUNT: {
-        WITHOUT_TITLE: '使用代码 <strong>{0}</strong> 享有折扣'
-    },
+	CPPC_USE_CODE_DISCOUNT: {
+		WITHOUT_TITLE: '使用代码 <strong>{0}</strong> 享有折扣',
+	},
 
-    CPPC_APPLY: '申请',
-    CPPC_HURRY_LIMITED_TIME: '限时优惠，请尽快',
+	CPPC_APPLY: '申请',
+	CPPC_HURRY_LIMITED_TIME: '限时优惠，请尽快',
 
-    CPPC_DISCOUNT_CASHBACK_APPLIED:
+	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'已使用{0}. 您节省了{1}并获得{2}额外现金返还',
 
-    CPPC_DISCOUNT_APPLIED: '已使用{0}。您节省了{1}',
-    CPPC_CASHBACK_APPLIED: '已使用{0}。您将获得{1}额外现金返还',
-    CPUD_ENTER_DETAILS: '输入客人详情',
-    LEAD_GUEST_DETAILS: 'Lead guest details',
-    CPUD_YOUR_TICKETS_SENT_HERE: '您的预定详情将被发送至这里',
-    CPUD_MENTION_COUNTRY: '请输入国家区号',
-    CPUD_ERROR_NAME: '请输入正确的姓名',
-    CPUD_ERROR_EMAIL: '请输入正确电子邮件地址',
-    CPUD_DROPDOWN_HELP: '搜索或选择您的选项',
-    CPUD_NAME_HELPER_TEXT: '与您ID上的一致',
+	CPPC_DISCOUNT_APPLIED: '已使用{0}。您节省了{1}',
+	CPPC_CASHBACK_APPLIED: '已使用{0}。您将获得{1}额外现金返还',
+	CPUD_ENTER_DETAILS: '输入客人详情',
+	LEAD_GUEST_DETAILS: 'Lead guest details',
+	CPUD_YOUR_TICKETS_SENT_HERE: '您的预定详情将被发送至这里',
+	CPUD_MENTION_COUNTRY: '请输入国家区号',
+	CPUD_ERROR_NAME: '请输入正确的姓名',
+	CPUD_ERROR_EMAIL: '请输入正确电子邮件地址',
+	CPUD_DROPDOWN_HELP: '搜索或选择您的选项',
+	CPUD_NAME_HELPER_TEXT: '与您ID上的一致',
 
-    USER_FIELDS_UNQIUE_NAME:
+	USER_FIELDS_UNQIUE_NAME:
 		'Guest names cannot be the same for more than one guest.',
 
-    PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
-    CPUD_ERROR_WEIGHT: '请输入体重',
-    CPUD_ERROR_MAX_PAX: '此行程最多{0}人出行',
-    CARD_HOLDER_NAME_ERROR: '添加与信用卡上一致的姓名',
-    CPUD_ENTER_VALID_CARD: '输入有效卡',
-    CPUD_MIN_CVV_ERROR: '至少需要3个字符',
-    CPUD_EXPIRED_CARD_ERROR: '此卡已失效，请使用其他银行卡',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
+	CPUD_ERROR_WEIGHT: '请输入体重',
+	CPUD_ERROR_MAX_PAX: '此行程最多{0}人出行',
+	CARD_HOLDER_NAME_ERROR: '添加与信用卡上一致的姓名',
+	CPUD_ENTER_VALID_CARD: '输入有效卡',
+	CPUD_MIN_CVV_ERROR: '至少需要3个字符',
+	CPUD_EXPIRED_CARD_ERROR: '此卡已失效，请使用其他银行卡',
 
-    PHONE_INPUT_FIELD: {
-        displayname: '电话号码'
-    },
+	PHONE_INPUT_FIELD: {
+		displayname: '电话号码',
+	},
 
-    //checkoutScreen.jsx
-    CPPM_CONTEXT_ERROR_BOARD: {
+	//checkoutScreen.jsx
+	CPPM_CONTEXT_ERROR_BOARD: {
 		title: '糟糕，该价格已不再有效',
 		description: '由于该活动十分受欢迎，多人预定中，您可否尝试重新预定？',
 		ctxtext: '重新预定',
 	},
 
-    /* ***************** Payment Page ************** */
-    PMPCMN_RATING: '{1}个用户的{0}星评价',
+	/* ***************** Payment Page ************** */
+	PMPCMN_RATING: '{1}个用户的{0}星评价',
 
-    GUESTS: '客人',
-    PMPCMN_NO_TICKETS_ERROR: '请至少选择一张票卷以继续您的预订.',
-    PMPCMN_NO_TICKETS_MESSAGE: '未选择票卷',
-    PMPCMN_CONFIRM_EMAIL: '确认邮件',
-    PMPCMN_VERIFY_EMAIL_ERROR: `糟糕! 邮件ID不匹配`,
-    PMPCMN_PHONE_NO_ERROR: '添加有效手机号码',
-    PMPCMN_FULL_NAME: '全名',
-    PMPCMN_CARD_SECURE_TEXT: '您的银行卡详细信息使用2048位SSL加密进行保护.',
-    CPUD_EMAIL_HELPER_TEXT: '我们将发送您的票卷到这里',
+	GUESTS: '客人',
+	PMPCMN_NO_TICKETS_ERROR: '请至少选择一张票卷以继续您的预订.',
+	PMPCMN_NO_TICKETS_MESSAGE: '未选择票卷',
+	PMPCMN_CONFIRM_EMAIL: '确认邮件',
+	PMPCMN_VERIFY_EMAIL_ERROR: `糟糕! 邮件ID不匹配`,
+	PMPCMN_PHONE_NO_ERROR: '添加有效手机号码',
+	PMPCMN_FULL_NAME: '全名',
+	PMPCMN_CARD_SECURE_TEXT: '您的银行卡详细信息使用2048位SSL加密进行保护.',
+	CPUD_EMAIL_HELPER_TEXT: '我们将发送您的票卷到这里',
 
-    PHONE_HELPER_TEXT: {
+	PHONE_HELPER_TEXT: {
 		DEFAULT: '若有任何更新，我们可能会与您取得联系',
 		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
 	},
 
-    CPUD_ERROR: '',
-    CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
+	CPUD_ERROR: '',
+	CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
 
-    TERMS_AND_CONDITION:
+	TERMS_AND_CONDITION:
 		'By continuing, you agree to the {0}, {1} and the {2}.',
 
-    PMPCMN_TERMS_2: '一般条例',
-    PMPCMN_TERMS_4: '隐私政策',
+	PMPCMN_TERMS_2: '一般条例',
+	PMPCMN_TERMS_4: '隐私政策',
 
-    // paymentCardComponent.jsx
-    PMP_CARD_NUMBER: {
-        title: '银行卡号'
-    },
+	// paymentCardComponent.jsx
+	PMP_CARD_NUMBER: {
+		title: '银行卡号',
+	},
 
-    PMP_CARD_EXPIRY: { title: '有效期截止', hint: '月/年' },
+	PMP_CARD_EXPIRY: { title: '有效期截止', hint: '月/年' },
 
-    PMP_CARD_CVV: {
-        title: 'CVV代码'
-    },
+	PMP_CARD_CVV: {
+		title: 'CVV代码',
+	},
 
-    PMP_HOLDER_NAME: {
-        title: '持卡人姓名'
-    },
+	PMP_HOLDER_NAME: {
+		title: '持卡人姓名',
+	},
 
-    // addTocalender.jsx
-    CNF_ADD_TO_CALENDER: '添加至日历',
+	// addTocalender.jsx
+	CNF_ADD_TO_CALENDER: '添加至日历',
 
-    // askForLogin.jsx
-    CNF_CONTINUE: {
+	// askForLogin.jsx
+	CNF_CONTINUE: {
 		TITLE: {
-            GOOGLE: '用谷歌登陆继续',
-            EMAIL: '用邮件登陆继续'
-        },
+			GOOGLE: '用谷歌登陆继续',
+			EMAIL: '用邮件登陆继续',
+		},
 		DESCRIPTION: '可以访问订单状态，愿望清单以及更多其他现金返还',
 	},
 
-    // seatmapConfirmation.jsx
-    CNFSM_YOU_GOT_CASHBACK: '恭喜！您获得{0}现金返还。',
+	// seatmapConfirmation.jsx
+	CNFSM_YOU_GOT_CASHBACK: '恭喜！您获得{0}现金返还。',
 
-    // cashbackMissed.jsx
-    JUST_MISSED_CASHBACK: '您错过了{0}现金返还！',
+	// cashbackMissed.jsx
+	JUST_MISSED_CASHBACK: '您错过了{0}现金返还！',
 
-    CLAIM_CASHBACK: '立即获取',
-    CASHBACK_SIGN_IN: '现在马上登陆，您将获得 {0}现金返还',
+	CLAIM_CASHBACK: '立即获取',
+	CASHBACK_SIGN_IN: '现在马上登陆，您将获得 {0}现金返还',
 
-    // cashbackEligible.jsx
-    CNF_CASHBACK_CONGRATS: '祝贺{0}！',
+	// cashbackEligible.jsx
+	CNF_CASHBACK_CONGRATS: '祝贺{0}！',
 
-    CNF_CASHBACK_ELIGIBLE: '您将获取{0}现金返还',
+	CNF_CASHBACK_ELIGIBLE: '您将获取{0}现金返还',
 
-    /* ********** Generic ******************* */
-    // whyHeadoutStrip.jsx
-    GMHS_WHY_HEADOUT: '为什么选择Headout？',
+	/* ********** Generic ******************* */
+	// whyHeadoutStrip.jsx
+	GMHS_WHY_HEADOUT: '为什么选择Headout？',
 
-    GWHS_TITLE_DESKTOP: '我们已经为超过五百万客户服务，我们在此专门为您服务',
+	GWHS_TITLE_DESKTOP: '我们已经为超过五百万客户服务，我们在此专门为您服务',
 
-    GWHS_ITEMS_DESKTOP: [
+	GWHS_ITEMS_DESKTOP: [
 		{
 			title: '超过五百万客户',
 			description: '超过10,000种体验的满意客户',
@@ -408,27 +408,27 @@ export const ZH_HANS = {
 		},
 	],
 
-    GWHS_ITEMS_MOBILE: [
+	GWHS_ITEMS_MOBILE: [
 		{ title: '超过五百万', description: '超过10,000种体验的满意客户' },
 		{ title: '', description: '超过五千条认证评价和高达90%的评分' },
 		{ title: '媒体评论', description: '被最佳媒体报道及推荐' },
 	],
 
-    //* ---------Desktop--------- *//
-    /* ********** Category Page ******************* */
-    // ProductNotFound.jsx
-    DPCP_PRODUCT_NOT_FOUND: {
+	//* ---------Desktop--------- *//
+	/* ********** Category Page ******************* */
+	// ProductNotFound.jsx
+	DPCP_PRODUCT_NOT_FOUND: {
 		withFilter: '该筛选条件下无相关产品。',
 		withoutFilter: '无相关产品。',
 	},
 
-    DPCP_SIDE_BAR_ALL_EXP: '所有体验',
-    DPCP_SIDE_BAR_BEST_SELLING: '热销体验',
-    DPCP_SIDE_BAR_TRENDING_NOW: '热门产品',
+	DPCP_SIDE_BAR_ALL_EXP: '所有体验',
+	DPCP_SIDE_BAR_BEST_SELLING: '热销体验',
+	DPCP_SIDE_BAR_TRENDING_NOW: '热门产品',
 
-    /* ********** Profile Page ******************* */
-    PROFILE_PAGE: {
-        MARKUP_SECTION: {
+	/* ********** Profile Page ******************* */
+	PROFILE_PAGE: {
+		MARKUP_SECTION: {
 			TITLE: '利润类型',
 			UPDATE_DESC: '更新利润值/类型',
 			PERCENTAGE: '利润百分比',
@@ -439,10 +439,10 @@ export const ZH_HANS = {
 			},
 		},
 
-        CREDITS_SECTION: {
+		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
-                TITLE: '总积分'
-            },
+				TITLE: '总积分',
+			},
 			INFO: {
 				TITLE: '如何使用Headout积分？',
 				DESC:
@@ -451,18 +451,18 @@ export const ZH_HANS = {
 			},
 			EXPLORE: '探索热门城市',
 			BROWSE: '浏览Headout精选',
-		}
-    },
+		},
+	},
 
-    DBPOC_OPEN_UNTIL: '营业至{0}.',
+	DBPOC_OPEN_UNTIL: '营业至{0}.',
 
-    // timesHeader.jsx
-    VPTP_CHOOSE_ONE_OF_THE_BELOW: '请选择以下选项',
+	// timesHeader.jsx
+	VPTP_CHOOSE_ONE_OF_THE_BELOW: '请选择以下选项',
 
-    CPCB_CONFIRM_N_PAY: '确认 & 支付',
+	CPCB_CONFIRM_N_PAY: '确认 & 支付',
 
-    // conciergeOnRequest.jsx
-    CPCOR_LIMITED_AVAILABILITY: {
+	// conciergeOnRequest.jsx
+	CPCOR_LIMITED_AVAILABILITY: {
 		header: '该日期的门票即将售罄',
 		content: {
 			line1: '由于该活动需求较高，请通过以下方式联络我们的客服中心',
@@ -471,162 +471,162 @@ export const ZH_HANS = {
 		},
 	},
 
-    // customFields.jsx
-    CPCF_EMAIL: {
-        displayname: '电子邮件'
-    },
+	// customFields.jsx
+	CPCF_EMAIL: {
+		displayname: '电子邮件',
+	},
 
-    RP_SHOW_ALL_REVIEWS: '显示所有评价',
-    HD_BEST_SELLERS: '热卖活动',
-    FT_CAREERS: '招聘',
-    FT_PRIVACY_POLICY: '隐私政策',
-    FT_TERMS_USE: '使用条款',
-    FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
+	RP_SHOW_ALL_REVIEWS: '显示所有评价',
+	HD_BEST_SELLERS: '热卖活动',
+	FT_CAREERS: '招聘',
+	FT_PRIVACY_POLICY: '隐私政策',
+	FT_TERMS_USE: '使用条款',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 
-    //* ---------Common (Header/footer/extras)--------- *//
-    CMN_GO_HOME: '回主页',
+	//* ---------Common (Header/footer/extras)--------- *//
+	CMN_GO_HOME: '回主页',
 
-    CMN_ABOUT_US: '有关我们',
-    CMN_SIGN_IN: '登录',
-    CMN_DOWNLOAD_APP: '下载应用程序',
-    CMN_BACK: '返回',
-    CMN_AWESOME: '太棒了！',
-    CMN_NOTIFY_YOU: '我们将通知您。',
-    CMN_SEE_ALL: '查看全部',
-    CMN_EDIT: '编辑',
-    CMN_PROMO_CODE: '优惠码',
-    CMN_HEADOUT_DISCOUNT: 'Headout折扣',
-    CMN_HEADOUT_WALLET: 'Headout钱包',
-    CMN_LIVE_CHAT: '遇到问题？请与我们的24小时客服联系。',
-    CMN_UNAVAILABLE: '无效',
-    FROM: '从',
-    CMN_SAVE_UPTO_PERCENT: '节省高达{0}%',
-    CMN_NOTE: '提示：',
-    CMN_NEXT: '下一个',
-    CMN_SELECT: '选择',
-    CMN_SOLD_OUT: '售罄',
+	CMN_ABOUT_US: '有关我们',
+	CMN_SIGN_IN: '登录',
+	CMN_DOWNLOAD_APP: '下载应用程序',
+	CMN_BACK: '返回',
+	CMN_AWESOME: '太棒了！',
+	CMN_NOTIFY_YOU: '我们将通知您。',
+	CMN_SEE_ALL: '查看全部',
+	CMN_EDIT: '编辑',
+	CMN_PROMO_CODE: '优惠码',
+	CMN_HEADOUT_DISCOUNT: 'Headout折扣',
+	CMN_HEADOUT_WALLET: 'Headout钱包',
+	CMN_LIVE_CHAT: '遇到问题？请与我们的24小时客服联系。',
+	CMN_UNAVAILABLE: '无效',
+	FROM: '从',
+	CMN_SAVE_UPTO_PERCENT: '节省高达{0}%',
+	CMN_NOTE: '提示：',
+	CMN_NEXT: '下一个',
+	CMN_SELECT: '选择',
+	CMN_SOLD_OUT: '售罄',
 
-    CMN_DETAILS: {
-        view: '查看详情'
-    },
+	CMN_DETAILS: {
+		view: '查看详情',
+	},
 
-    CMN_CONTACT: {
-        help: '帮助',
-        chat: '聊天',
-        liveChat: '在线聊天',
-        call: '拨打{0}',
-        email: '电子邮件',
-        emailUs: '通过电子邮件联系我们',
-        facebookMessenger: '脸书 Messenger',
-        whatsapp: 'WhatsApp'
-    },
+	CMN_CONTACT: {
+		help: '帮助',
+		chat: '聊天',
+		liveChat: '在线聊天',
+		call: '拨打{0}',
+		email: '电子邮件',
+		emailUs: '通过电子邮件联系我们',
+		facebookMessenger: '脸书 Messenger',
+		whatsapp: 'WhatsApp',
+	},
 
-    HELP: '帮助',
+	HELP: '帮助',
 
-    PRODUCT_META_DESCRIPTION:
+	PRODUCT_META_DESCRIPTION:
 		'立即预定您的{0} {1}票券！我们为{0}提供最优价格。更多信息，时间，评价及照片请在这里查看',
 
-    TICKETS: '票券',
-    TOURS: '一日游',
-    CATEGORIES: '分类',
-    DEALS: '交易数',
-    REVIEWS: '评价',
+	TICKETS: '票券',
+	TOURS: '一日游',
+	CATEGORIES: '分类',
+	DEALS: '交易数',
+	REVIEWS: '评价',
 
-    INVENTORY_ALERT: {
+	INVENTORY_ALERT: {
 		ALERT_HEADER: '有新活动上线时通知我',
 		ALERT_CONTENT: '抱歉! 若票卷可卖我们将会第一时间通知您.',
 		BUTTON_TEXT: '提醒设置',
 		INPUT_PLACEHOLDER: 'Your email',
 	},
 
-    LANGUAGE: '语言',
-    CURRENCY: '货币',
+	LANGUAGE: '语言',
+	CURRENCY: '货币',
 
-    // Search Bar
-    SEARCH_BAR: {
-        SELECT: '选择城市'
-    },
+	// Search Bar
+	SEARCH_BAR: {
+		SELECT: '选择城市',
+	},
 
-    // User Profile Page
-    UPP_TABS: {
-        RESERVATIONS: '我的预定',
-        CREDITS: '积分',
-        SIGN_OUT: '登出'
-    },
+	// User Profile Page
+	UPP_TABS: {
+		RESERVATIONS: '我的预定',
+		CREDITS: '积分',
+		SIGN_OUT: '登出',
+	},
 
-    // CVR Boosters
-    CVRB: {
-        SELL_OUT_SOON: '有可能即将售罄',
-        NO_ADDITIONAL_FEE: '无附加费用'
-    },
+	// CVR Boosters
+	CVRB: {
+		SELL_OUT_SOON: '有可能即将售罄',
+		NO_ADDITIONAL_FEE: '无附加费用',
+	},
 
-    RESET_PASSWORD: {
+	RESET_PASSWORD: {
 		OLD_PASSWORD: '旧密码',
 		NEW_PASSWORD: '新密码',
 		CONFIRM_NEW_PASSWORD: '确定新密码',
 		ERROR_TEXT: '不匹配',
 	},
 
-    // Free Tours
-    FREE_TOUR_CONTENT: {
-        POPUP_COPY: '复制代码',
-        MOBILE_BANNER_TITLE: '免费参观'
-    },
+	// Free Tours
+	FREE_TOUR_CONTENT: {
+		POPUP_COPY: '复制代码',
+		MOBILE_BANNER_TITLE: '免费参观',
+	},
 
-    // World Wide Search
-    SEARCH_LIST_PAGE: {
-        WORLD_COLLECTION: '世界范围内的收集',
-        WORLD_EXPERIENCES: '全球体验',
-        SHOWING_RESULTS: 'Showing results for'
-    },
+	// World Wide Search
+	SEARCH_LIST_PAGE: {
+		WORLD_COLLECTION: '世界范围内的收集',
+		WORLD_EXPERIENCES: '全球体验',
+		SHOWING_RESULTS: 'Showing results for',
+	},
 
-    // Browser not supported popup
-    NOT_SUPPORTED_POPUP: {
+	// Browser not supported popup
+	NOT_SUPPORTED_POPUP: {
 		TITLE: '啊哦.不支持此浏览器',
 		DESC:
 			'很抱歉, 不支持此浏览器.\n' +
 			'为获得最佳体验,请下载最新版本谷歌浏览器, Safari, 火狐或微软浏览器.',
 	},
 
-    //bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-    YOU_SAVED: '你已保存',
+	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
+	YOU_SAVED: '你已保存',
 
-    //variantCardList.jsx
-    SELECT_DATE_AND_TIME: '选择日期和时间',
+	//variantCardList.jsx
+	SELECT_DATE_AND_TIME: '选择日期和时间',
 
-    //singleDate.jsx
-    NOT_AVAILABLE: '无法使用',
+	//singleDate.jsx
+	NOT_AVAILABLE: '无法使用',
 
-    //svgTourScreen.jsx
-    SCREEN_TITLE: {
+	//svgTourScreen.jsx
+	SCREEN_TITLE: {
 		DATE: '日期',
 		SHOWTIME: '秀场时间',
 		PREFERENCE: '偏好',
 	},
 
-    //bookingCardBooking.jsx
-    CARD_BOOKING_TITLE: {
+	//bookingCardBooking.jsx
+	CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: '预订详情',
 		DATE: '日期',
 		TIME: '时间',
 		SEATS: '座位',
 	},
 
-    // Selector Modal
-    SELECTOR_MODAL: {
+	// Selector Modal
+	SELECTOR_MODAL: {
 		CURRENCY_CHANGE: '货币已改为{0}',
 		LANGUAGE_CHANGE: '语言已改为{0}',
 	},
 
-    // Checkout Page
-    CHECKOUT_PAGE: {
+	// Checkout Page
+	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Pay with card',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
 	},
 
-    // Don't change the keyNames as API provides that
-    SEATMAP_SEATS_SELECTION: {
+	// Don't change the keyNames as API provides that
+	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: '该座位已被预定',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'您当前选择的座位旁有一个空位。请选择另一个。',
@@ -635,7 +635,7 @@ export const ZH_HANS = {
 		ERROR_MESSAGE: '此选择不可用。请重新选择',
 	},
 
-    PRICE_MARKUP: {
+	PRICE_MARKUP: {
 		BUTTON_STATE: {
 			APPLYING: '申请中',
 			APPLY: '申请',
@@ -644,41 +644,41 @@ export const ZH_HANS = {
 		ERROR_MESSAGE: '价格标记不能低于0',
 	},
 
-    EXTRA_CHARGES: {
+	EXTRA_CHARGES: {
 		SERVICE_FEE: {
-            TEXT: '服务费',
+			TEXT: '服务费',
 
-            TOOLTIP_TEXT:
+			TOOLTIP_TEXT:
 				'费用包括付款处理费和与供应有关的费用。它可以帮助我们提供24/7礼宾服务，并运营一个安全的全球市场。',
 
-            TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.'
-        },
+			TOOLTIP_MESSAGE:
+				'The fees includes payment processing charges and supply related costs.',
+		},
 	},
 
-    // COVID-19 SANITARY ALERT
-    SANITARY_ALERT: {
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
 		TITLE: '您的安全是我们的首要任务',
 		DESCRIPTION:
 			'我们已采取重要行动，定期对表面进行清洁，以提高清洁度。同时人群管控以防止交通拥堵。',
 		READ_MORE: '阅读更多',
 	},
 
-    FREE_CANCELLATION_BANNER: {
+	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小时免费取消',
 		CANCELLATION_ANYTIME: '出行前任意时间免费取消',
 	},
 
-    DOWNLOAD_APPS: {
+	DOWNLOAD_APPS: {
 		TITLE: '轻轻一点开启全世界',
 		SUB_HEADING:
 			'现在下载Headout APP用手机即可购买票卷并享受APP专属优惠，获取双赢',
 	},
 
-    REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
+	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
 
-    // Choose Alternative Slots
-    CHOOSE_ALTERNATIVE: {
+	// Choose Alternative Slots
+	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
@@ -688,7 +688,7 @@ export const ZH_HANS = {
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 
-    BOOK_NOW_GO_LATER_BANNER: {
+	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'We love flexibility',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
@@ -698,51 +698,51 @@ export const ZH_HANS = {
 		},
 	},
 
-    B1G1: 'Buy 1 Get 1 Free',
-    LESS_IS_MORE_TITLE: 'Less is more',
+	B1G1: 'Buy 1 Get 1 Free',
+	LESS_IS_MORE_TITLE: 'Less is more',
 
-    LESS_IS_MORE_TEXT:
+	LESS_IS_MORE_TEXT:
 		'At Headout, you only find the best. We do the dirty work so you don’t have to.',
 
-    GREED_IS_GOOD_TITLE: 'Greed is good',
+	GREED_IS_GOOD_TITLE: 'Greed is good',
 
-    GREED_IS_GOOD_TEXT:
+	GREED_IS_GOOD_TEXT:
 		'With quality, you also get lowest prices, last-minute availability and 24x7 support.',
 
-    WE_DONT_JUDGE_TITLE: 'We don’t judge',
+	WE_DONT_JUDGE_TITLE: 'We don’t judge',
 
-    WE_DONT_JUDGE_TEXT:
+	WE_DONT_JUDGE_TEXT:
 		'Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.',
 
-    NO_PAIN_ONLY_GAIN_TITLE: 'No pain, only gain',
+	NO_PAIN_ONLY_GAIN_TITLE: 'No pain, only gain',
 
-    NO_PAIN_ONLY_GAIN_TEXT:
+	NO_PAIN_ONLY_GAIN_TEXT:
 		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
 
-    HOME_PAGE_BANNER_HEADING:
+	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
 
-    LIVE_INVENTORY: {
+	LIVE_INVENTORY: {
 		SLOT_UNAVAILABLE: 'This slot is not available anymore',
 		DIFFERENT_SLOT: 'Please select a different slot.',
 		CTA: 'Book another slot',
 	},
 
-    MWEB_CHECKOUT_PAGE: {
-        REVIEW_AND_PAY: 'Review & pay',
-        AMOUNT_SAVED: 'Yay, you saved {0}!',
-        ORDER_DETAILS: 'Order details',
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Review & pay',
+		AMOUNT_SAVED: 'Yay, you saved {0}!',
+		ORDER_DETAILS: 'Order details',
 
-        BILLABLE_CURRENCY_WARNING:
+		BILLABLE_CURRENCY_WARNING:
 			'You are paying in {0} and the total is {1}. The total you pay could differ slightly depending on your bank’s exchange rates.',
 
-        VIEW_MORE: 'View more',
-        VIEW_LESS: 'View less',
-        EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
-        UNAVAILABLE_OPTION: 'No option available',
-        COUPON_APPLIED_SUCCESS: '{0} applied successfully',
-        YAY: 'Yay!',
-        WITH: 'with',
-        PAY_WITH_CARD_TYPE: 'Pay with credit or debit card'
-    }
+		VIEW_MORE: 'View more',
+		VIEW_LESS: 'View less',
+		EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
+		UNAVAILABLE_OPTION: 'No option available',
+		COUPON_APPLIED_SUCCESS: '{0} applied successfully',
+		YAY: 'Yay!',
+		WITH: 'with',
+		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
+	},
 };

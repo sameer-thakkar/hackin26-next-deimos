@@ -1116,6 +1116,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					countryCode,
 					currencyFromUrl,
 					skipLocationBased: isUABot,
+					host,
 				}),
 			),
 			store.dispatch(fetchLanguages()),

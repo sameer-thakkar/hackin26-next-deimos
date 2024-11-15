@@ -86,6 +86,7 @@ type TSwipeSheetProps = {
 	closeSwipeSheet: (position: string) => void;
 	baseTgid: string;
 	isAddOnFlow?: boolean;
+	shouldTrackHomeCurrencyExperiment?: boolean;
 };
 
 const CartOrderDetailsSwipeSheet = memo(
@@ -97,6 +98,7 @@ const CartOrderDetailsSwipeSheet = memo(
 		baseTgid,
 		isTotalPayableSticky = false,
 		isAddOnFlow = false,
+		shouldTrackHomeCurrencyExperiment,
 	}: TSwipeSheetProps) => {
 		const { bookingTgids } = useSelector(state => ({
 			bookingTgids: [
@@ -310,6 +312,9 @@ const CartOrderDetailsSwipeSheet = memo(
 									<BillableCurrencyBanner
 										id={bookingTgids[0]}
 										isCrossSell={!isAddOnFlow}
+										shouldTrackHomeCurrencyExperiment={
+											shouldTrackHomeCurrencyExperiment
+										}
 									/>
 								</Conditional>
 								<Conditional

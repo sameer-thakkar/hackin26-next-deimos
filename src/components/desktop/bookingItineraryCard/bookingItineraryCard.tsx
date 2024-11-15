@@ -54,6 +54,7 @@ type BookingItineraryCardPropsType = {
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
+	shouldTrackHomeCurrencyExperiment?: boolean;
 };
 
 const Container = styled.div`
@@ -89,6 +90,7 @@ export const BookingItineraryCard = ({
 	getBookingRequest,
 	paypalOnClick,
 	onPaymentCapture,
+	shouldTrackHomeCurrencyExperiment,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
@@ -167,6 +169,9 @@ export const BookingItineraryCard = ({
 					getBookingRequest={getBookingRequest}
 					paypalOnClick={paypalOnClick}
 					onPaymentCapture={onPaymentCapture}
+					shouldTrackHomeCurrencyExperiment={
+						shouldTrackHomeCurrencyExperiment
+					}
 				/>
 			</Container>
 			<Conditional if={!isOnSelectPage}>
