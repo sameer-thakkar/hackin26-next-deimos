@@ -20,7 +20,7 @@ import {
 	RemainingPaxCount,
 	TourPersonSelectionWrapper,
 } from '../personSelection';
-import { PaxSelectionHeading } from '../selectPaxScreen';
+import { PaxSelectionHeading } from '../selectPaxScreen/styles';
 
 export const DatePaxSelectorWrapper = styled.div<{
 	$hasScrolled?: boolean;

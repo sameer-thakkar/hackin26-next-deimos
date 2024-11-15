@@ -94,7 +94,7 @@ describe('mobile >> PaxList', () => {
 		const { container } = setupTest({
 			state: initialStateForGroupedPax,
 			props: {
-				showInFullPage: true,
+				isInFullPage: true,
 			},
 		});
 		expect(container).toBeInTheDocument();

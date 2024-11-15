@@ -489,7 +489,6 @@ const BookingFlowRouteScreen = ({
 				<SharedAirportTransferSelectScreenMobile
 					subStage={subStageAsPerUrl}
 				>
-					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
@@ -520,7 +519,6 @@ const BookingFlowRouteScreen = ({
 				priorityFilterType={priorityFilterType}
 			>
 				<SelectPaxScreenMobile
-					// @ts-expect-error
 					isRouteToRecommendationsPage={showCartPage}
 					isCombo={isCombo}
 				/>
@@ -591,7 +589,6 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return (
 				<CheckoutScreenMobile>
-					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isOpenDated={isOpenDated} />
 				</CheckoutScreenMobile>
 			);
