@@ -24,7 +24,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
-import useABTesting from 'Hooks/useABTesting';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
@@ -47,7 +46,7 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard, isBot } from 'Utils/stateUtils';
+import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
 
 import type { Videos } from 'ReduxTypes/collection';
 
@@ -62,7 +61,6 @@ import {
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -83,9 +81,6 @@ const FullWidthProductCard = dynamic(
 );
 const ProductCardGrid = dynamic(
 	() => import('Components/common/productCardGrid'),
-);
-const ComparisonTable = dynamic(
-	() => import('Containers/desktop/comparisonTable'),
 );
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
@@ -333,13 +328,6 @@ const BigSpaceBlock = styled.div`
 	height: 2.5rem;
 `;
 
-const StyledDivider = styled.div`
-	margin: 4.5rem auto;
-	max-width: 75rem;
-	width: 100%;
-	border-top: 1px solid ${colors.GREY_DS.G6};
-`;
-
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -349,7 +337,6 @@ const CollectionsPage = ({
 	productListInfo,
 	helmetFunctions,
 	onMountDispatch,
-	fetchNewCollectionsApi,
 	cookies,
 	isFetching,
 	blogPosts,
@@ -361,9 +348,9 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
-	const [isRevampedCollectionCards, setIsRevampedCollectionCards] =
-		useState(null);
-	const isUser = useSelector(state => !isBot(state));
+
+	const { isLoading, nextPageUrl, productIds, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
 
 	const {
 		id,
@@ -404,47 +391,38 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const revampedCardsVariant = !isUser
-		? VARIANTS.SHOW_OLD_COLLECTION_CARDS
-		: VARIANTS.SHOW_NEW_COLLECTION_CARDS;
-
-	useEffect(() => {
-		if (revampedCardsVariant !== null) {
-			if (revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS) {
-				fetchNewCollectionsApi({
-					id,
-					params: paginationParams,
-					cityCode,
-					lang,
-					limit: PRODUCTS_GRID_DEFAULT_COUNT,
-				});
-			}
-
-			setIsRevampedCollectionCards(
-				revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS,
-			);
-		}
-	}, [revampedCardsVariant, id, paginationParams, cityCode, lang]);
-
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-	const comparisonTableInfo =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
-	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
-		comparisonTableInfo;
-	const pinnedCardsInfo =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 
-	let { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+	const pinnedCardsInfo =
+		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.PINNED_CARDS] ||
+		{};
+	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
 		pinnedCardsInfo;
 
-	const genericSection =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
+	let pinnedCardId = pinnedCardsId?.[0];
+	let pinnedCardTitle = pinnedCardSectionTitle || '';
+	let genericSection =
+		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.COLLECTION] ||
+		{};
+	let carouselSections = [];
 
-	const { isLoading, nextPageUrl, productIds, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+	if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
+		const productMapCarouselSections = collectionSectionProductMap[
+			COLLECTION_PAGE_SECTIONS.CAROUSEL
+		].map(section => ({
+			...section,
+			lazyContainerId: getSectionContainerId({
+				type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+				title: section.title,
+			}),
+		}));
+
+		carouselSections = productMapCarouselSections;
+	}
+
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
@@ -467,7 +445,7 @@ const CollectionsPage = ({
 		storeLastVisitedCollection(collectionsInfo);
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
-			value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
+			value: !!pinnedCardId,
 		});
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -490,21 +468,10 @@ const CollectionsPage = ({
 		'ratings-hidden': !showCollectionRating,
 	});
 
-	let filteredProductIdList = [...productIds];
-	let carouselSections = collectionSectionProductMap[
-		COLLECTION_PAGE_SECTIONS.CAROUSEL
-	].map(section => ({
-		...section,
-		lazyContainerId: getSectionContainerId({
-			type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-			title: section.title,
-		}),
-	}));
-
 	const hasCarouselSections = !!carouselSections?.length;
-	let highlightTGID;
-
 	const { product_id, utm_source, utm_medium } = query;
+
+	let highlightTGID;
 
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
 		highlightTGID = Number(product_id);
@@ -514,69 +481,53 @@ const CollectionsPage = ({
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	if (
-		hasValidHighlightedTGID &&
-		(useOldDesign || !isRevampedCollectionCards)
-	) {
-		if (!hasCarouselSections) {
-			filteredProductIdList = productIds.filter(
-				id => id !== highlightTGID,
-			);
+	let filteredProductIdList = [...productIds];
 
-			if (pinnedCardsId[0] && highlightTGID !== pinnedCardsId[0])
-				filteredProductIdList.unshift(pinnedCardsId[0]);
+	if (hasValidHighlightedTGID) {
+		if (useOldDesign) {
+			if (!hasCarouselSections) {
+				let updatedProductIdList = productIds.filter(
+					id => id !== highlightTGID,
+				);
 
-			filteredProductIdList = filteredProductIdList.slice(0, 8);
+				if (pinnedCardId && highlightTGID !== pinnedCardId) {
+					updatedProductIdList.unshift(pinnedCardId);
+				}
+
+				filteredProductIdList = updatedProductIdList;
+			} else {
+				carouselSections = carouselSections
+					.map(({ tourGroupIds, ...section }) => ({
+						...section,
+						tourGroupIds: tourGroupIds?.filter(
+							id => id !== highlightTGID,
+						),
+					}))
+					.filter(section => section.tourGroupIds?.length); //filters out empty arrays
+			}
+
+			pinnedCardId = highlightTGID;
+			pinnedCardTitle = '';
 		} else {
-			carouselSections = carouselSections
-				.map(({ tourGroupIds, ...section }) => ({
-					...section,
-					tourGroupIds: tourGroupIds?.filter(
-						id => id !== highlightTGID,
-					),
-				}))
-				.filter(section => section.tourGroupIds?.length); //filters out empty arrays
-		}
+			const idIndex = filteredProductIdList.indexOf(highlightTGID);
 
-		pinnedCardsId = [highlightTGID];
-		pinnedCardSectionTitle = '';
+			if (idIndex > -1) {
+				const highlightedTGID = filteredProductIdList.splice(
+					idIndex,
+					1,
+				)[0];
+				filteredProductIdList.unshift(highlightedTGID);
+			}
+		}
 	}
 
-	const hasPinnedCard = pinnedCardsId?.length > 0;
-
-	if (
-		hasPinnedCard &&
-		filteredProductIdList.includes(pinnedCardsId[0]) &&
-		!isRevampedCollectionCards
-	) {
+	if (useOldDesign && filteredProductIdList.includes(pinnedCardId)) {
 		filteredProductIdList = filteredProductIdList.filter(
-			id => id !== pinnedCardsId[0],
+			id => id !== pinnedCardId,
 		);
 	}
 
-	if (hasPinnedCard && isRevampedCollectionCards) {
-		const pinnedCardId = pinnedCardsId[0];
-
-		if (!filteredProductIdList.includes(pinnedCardId)) {
-			filteredProductIdList.unshift(pinnedCardId);
-		}
-
-		const idIndex = filteredProductIdList.indexOf(highlightTGID);
-
-		if (idIndex > -1) {
-			const highlightedTGID = filteredProductIdList.splice(idIndex, 1)[0];
-			filteredProductIdList.unshift(highlightedTGID);
-		}
-	}
-
-	if (
-		(isDistributionPartner && isFetching) ||
-		(isUser &&
-			isRevampedCollectionCards === null &&
-			revampedCardsVariant === VARIANTS.SHOW_NEW_COLLECTION_CARDS)
-	) {
-		return <PageLoader />;
-	}
+	if (isDistributionPartner && isFetching) return <PageLoader />;
 
 	return (
 		<>
@@ -680,11 +631,7 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 
-				<Conditional if={isRevampedCollectionCards === null}>
-					<SpaceBlock height={58.375} />
-				</Conditional>
-
-				<Conditional if={isRevampedCollectionCards && !useOldDesign}>
+				<Conditional if={!useOldDesign}>
 					<SectionContainer className={'product-cards'}>
 						{filteredProductIdList.map((productId, index) => (
 							<FullWidthProductCard
@@ -700,35 +647,26 @@ const CollectionsPage = ({
 					</SectionContainer>
 				</Conditional>
 
-				<Conditional
-					if={
-						hasPinnedCard &&
-						(useOldDesign || !isRevampedCollectionCards)
-					}
-				>
+				<Conditional if={pinnedCardId && useOldDesign}>
 					<SectionContainer className={'pinned-cards'}>
-						<Conditional if={pinnedCardSectionTitle}>
+						<Conditional if={pinnedCardTitle}>
 							<FeedSectionHeader
-								title={pinnedCardSectionTitle}
+								title={pinnedCardTitle}
 								headingType={'h2'}
 								newDesignSystem
 							/>
 						</Conditional>
 						<PinnedCard
 							userPickPinnedCard={hasValidHighlightedTGID}
-							id={pinnedCardsId[0]}
+							id={pinnedCardId}
 							eagerLoadImage={!subtext}
 						/>
 					</SectionContainer>
 				</Conditional>
 
-				<Conditional if={useOldDesign || !isRevampedCollectionCards}>
+				<Conditional if={useOldDesign}>
 					<SectionContainer
-						className={
-							pinnedCardsId.length === 0
-								? 'section-top-spacer'
-								: ''
-						}
+						className={!pinnedCardId ? 'section-top-spacer' : ''}
 						$marginTop={2.4}
 					>
 						<Conditional if={carouselSections?.length >= 4}>
@@ -739,20 +677,18 @@ const CollectionsPage = ({
 								topOffset={206}
 								resetAtTop
 								bgColor={
-									!hasPinnedCard
+									!pinnedCardId
 										? colors.TRANSPARENT
 										: colors.WHITE
 								}
 							/>
 						</Conditional>
 						<Conditional
-							if={
-								carouselSections?.length < 4 &&
-								pinnedCardsId?.length === 1
-							}
+							if={carouselSections?.length < 4 && !!pinnedCardId}
 						>
 							<BigSpaceBlock />
 						</Conditional>
+
 						{carouselSections.map((section, index) => {
 							const {
 								title,
@@ -766,11 +702,7 @@ const CollectionsPage = ({
 									<LazyComponent
 										key={lazyContainerId}
 										id={lazyContainerId}
-										target={
-											!hasPinnedCard && index === 0
-												? 'NONE'
-												: 'USER'
-										}
+										target={index === 0 ? 'NONE' : 'USER'}
 									>
 										<SectionContainer
 											id={id}
@@ -791,10 +723,7 @@ const CollectionsPage = ({
 				</Conditional>
 
 				<Conditional
-					if={
-						(useOldDesign || !isRevampedCollectionCards) &&
-						genericSection.tourGroupIds.length
-					}
+					if={useOldDesign && genericSection.tourGroupIds?.length}
 				>
 					<LazyComponent>
 						<SectionContainer className='section-top-spacer'>
@@ -840,37 +769,6 @@ const CollectionsPage = ({
 
 					<SpaceBlock size={4} />
 				</RenderOneOf>
-
-				<Conditional
-					if={
-						(useOldDesign || !isRevampedCollectionCards) &&
-						picksInfoIds?.length >= 1 &&
-						picksInfoIds.length <= 3
-					}
-				>
-					<LazyComponent>
-						<Conditional
-							if={
-								(carouselSections.length >= 1 &&
-									productIds.length >= 1) ||
-								isLoading
-							}
-						>
-							<StyledDivider />
-						</Conditional>
-						<SectionContainer className={'headout-picks'}>
-							<FeedSectionHeader
-								title={headoutPicksSectionTitle}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<ComparisonTable
-								comparisonTableInfo={comparisonTableInfo}
-								lang={lang}
-							/>
-						</SectionContainer>
-					</LazyComponent>
-				</Conditional>
 
 				<LazyComponent>
 					<TopAttractionSection

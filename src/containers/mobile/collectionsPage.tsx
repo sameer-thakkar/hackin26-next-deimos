@@ -514,11 +514,6 @@ const CollectionsPage = ({
 		useState(paginationParams);
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
-
-	const [filteredProductIdList, setFilteredProductIdList] = useState([
-		...productIds,
-	]);
-	const [carouselSections, setCarouselSections] = useState([]);
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
 		ECollectionCardFilter.ALL,
 	);
@@ -569,24 +564,32 @@ const CollectionsPage = ({
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
-	const [pinnedCardId, setPinnedCardId] = useState();
-	const [genericSection, setGenericSection] = useState({});
-	const [pinnedCardTitle, setPinnedCardTitle] = useState('');
+	const pinnedCardsInfo =
+		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.PINNED_CARDS] ||
+		{};
+	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+		pinnedCardsInfo;
 
-	useEffect(() => {
-		if (!collectionSectionProductMap) return;
+	let pinnedCardId = pinnedCardsId?.[0];
+	let pinnedCardTitle = pinnedCardSectionTitle || '';
+	let genericSection =
+		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.COLLECTION] ||
+		{};
+	let carouselSections = [];
 
-		const pinnedCardsInfo =
-			collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-		const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
-			pinnedCardsInfo;
+	if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
+		const productMapCarouselSections = collectionSectionProductMap[
+			COLLECTION_PAGE_SECTIONS.CAROUSEL
+		].map(section => ({
+			...section,
+			lazyContainerId: getSectionContainerId({
+				type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+				title: section.title,
+			}),
+		}));
 
-		setPinnedCardId(pinnedCardsId[0]);
-		setPinnedCardTitle(pinnedCardSectionTitle ?? '');
-		setGenericSection(
-			collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION],
-		);
-	}, [collectionSectionProductMap]);
+		carouselSections = productMapCarouselSections;
+	}
 
 	useEffect(() => {
 		storeLastVisitedCollection(collectionsInfo);
@@ -642,26 +645,10 @@ const CollectionsPage = ({
 		});
 	}, []);
 
-	useEffect(() => {
-		if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
-			const productMapCarouselSections = collectionSectionProductMap[
-				COLLECTION_PAGE_SECTIONS.CAROUSEL
-			].map(section => ({
-				...section,
-				lazyContainerId: getSectionContainerId({
-					type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-					title: section.title,
-				}),
-			}));
-
-			setCarouselSections(productMapCarouselSections);
-		}
-	}, [collectionSectionProductMap]);
-
-	let highlightTGID;
-
 	const hasCarouselSections = !!carouselSections.length;
 	const { product_id, utm_source, utm_medium } = query;
+
+	let highlightTGID;
 
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
 		highlightTGID = Number(product_id);
@@ -671,43 +658,35 @@ const CollectionsPage = ({
 		state => !!getProductCard(state, highlightTGID),
 	);
 
-	useEffect(() => {
-		if (hasValidHighlightedTGID && useOldDesign) {
-			if (!hasCarouselSections) {
-				let updatedProductIdList = productIds.filter(
-					id => id !== highlightTGID,
-				);
+	let filteredProductIdList = [...productIds];
 
-				if (pinnedCardId && highlightTGID !== pinnedCardId) {
-					updatedProductIdList.unshift(pinnedCardId);
-				}
+	if (hasValidHighlightedTGID && useOldDesign) {
+		if (!hasCarouselSections) {
+			let updatedProductIdList = productIds.filter(
+				id => id !== highlightTGID,
+			);
 
-				setFilteredProductIdList(updatedProductIdList);
-			} else {
-				const updatedCarouselSections = carouselSections
-					.map(({ tourGroupIds, ...section }) => ({
-						...section,
-						tourGroupIds: tourGroupIds?.filter(
-							id => id !== highlightTGID,
-						),
-					}))
-					.filter(section => section.tourGroupIds?.length); // Filters out empty arrays
-
-				setCarouselSections(updatedCarouselSections);
+			if (pinnedCardId && highlightTGID !== pinnedCardId) {
+				updatedProductIdList.unshift(pinnedCardId);
 			}
 
-			setPinnedCardId(highlightTGID);
-			setPinnedCardTitle('');
+			filteredProductIdList = updatedProductIdList;
+		} else {
+			const updatedCarouselSections = carouselSections
+				.map(({ tourGroupIds, ...section }) => ({
+					...section,
+					tourGroupIds: tourGroupIds?.filter(
+						id => id !== highlightTGID,
+					),
+				}))
+				.filter(section => section.tourGroupIds?.length); // Filters out empty arrays
+
+			carouselSections = updatedCarouselSections;
 		}
-	}, [
-		hasValidHighlightedTGID,
-		hasCarouselSections,
-		highlightTGID,
-		productIds,
-		carouselSections,
-		pinnedCardId,
-		useOldDesign,
-	]);
+
+		pinnedCardId = highlightTGID;
+		pinnedCardTitle = '';
+	}
 
 	const dateFilters = [
 		{
@@ -727,11 +706,10 @@ const CollectionsPage = ({
 	];
 
 	const finalProductIdList = useMemo(() => {
-		let list = [...filteredProductIdList];
+		if (!hasValidHighlightedTGID || useOldDesign)
+			return filteredProductIdList;
 
-		if (pinnedCardId) {
-			list = [pinnedCardId, ...list];
-		}
+		let list = [...productIds];
 
 		const idIndex = list.indexOf(highlightTGID);
 
@@ -741,7 +719,7 @@ const CollectionsPage = ({
 		}
 
 		return list;
-	}, [pinnedCardId, filteredProductIdList, highlightTGID]);
+	}, [productIds, highlightTGID, hasValidHighlightedTGID, useOldDesign]);
 
 	const dateFilterValues = {
 		today: dayjs().format('YYYY-MM-DD'),

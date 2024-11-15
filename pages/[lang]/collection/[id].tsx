@@ -482,12 +482,10 @@ CollectionsPage.getInitialProps = async ({
 	})}`;
 
 	const urlSlugs = urlSlugsMutable;
-	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
-
 	const pagePromisesList = [
 		...(isDayTripCollection
 			? [earlyDayTripCollectionFetchPromise()]
-			: useOldDesign || isDesktop
+			: useOldDesign
 			? [earlyCollectionSectionsFetchPromise()]
 			: [
 					earlyCollectionFetchPromise(cityCode),

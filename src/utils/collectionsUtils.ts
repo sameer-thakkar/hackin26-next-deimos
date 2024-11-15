@@ -137,30 +137,6 @@ export const mapDispatchToProps = (dispatch: any) => {
 		onOverrideLazyload() {
 			return dispatch(setLazyOverride());
 		},
-
-		fetchNewCollectionsApi({
-			id,
-			params,
-			cityCode,
-			lang,
-			limit,
-		}: {
-			id: number;
-			params: string;
-			cityCode: string;
-			lang: TLanguageCode;
-			limit: number;
-		}) {
-			return dispatch(
-				fetchCollectionById({
-					id,
-					params,
-					cityCode,
-					lang,
-					limit,
-				}),
-			);
-		},
 	};
 };
 
