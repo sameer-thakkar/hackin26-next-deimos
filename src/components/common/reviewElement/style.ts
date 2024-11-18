@@ -257,7 +257,10 @@ export const StyledLink = styled.a`
 		padding-top: 0.5rem;
 		border-top: 1px solid ${colors.GREY_DS.G6};
 		margin-top: 0.5rem;
-		height: 3.0625rem;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 `;
 

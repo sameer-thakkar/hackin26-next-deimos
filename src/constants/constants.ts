@@ -1203,12 +1203,10 @@ export const IPHONE_MOCKUP_IMAGE_URLS: { [k: string]: string } = {
 	pt: 'https://cdn-imgix.headout.com/assets/images/app/Portugal.png',
 };
 
-export const APP_VENDOR_ICONS = {
-	PLAYSTORE:
-		'https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg',
-	APPSTORE:
-		'https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg',
-};
+export const getAppVendorIcons = (lang = 'en') => ({
+	PLAY_STORE: `https://cdn-imgix.headout.com/assets/images/badges/play-store/${lang}.png`,
+	APP_STORE: `https://cdn-imgix.headout.com/assets/images/badges/app-store/${lang}.png`,
+});
 
 export const CONTACT_ICONS = {
 	EMAIL: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Mail.svg',

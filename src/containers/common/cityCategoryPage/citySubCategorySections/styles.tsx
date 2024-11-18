@@ -267,7 +267,6 @@ export const StyledSubCategorySectionSeeAllButton = styled.a<{
 	align-items: center;
 	justify-content: center;
 	gap: 0.25rem;
-	margin-right: 1.5rem;
 
 	.text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

@@ -1152,6 +1152,7 @@ class HeaderElements extends React.Component<
 												? `/${paramLang}`
 												: ''
 										}/help/`}
+										target='_blank'
 										passHref
 										onClick={() =>
 											trackEvent({

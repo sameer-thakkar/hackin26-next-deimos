@@ -12,7 +12,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
-	APP_VENDOR_ICONS,
+	getAppVendorIcons,
 	IPHONE_MOCKUP_IMAGE_URLS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -71,6 +71,9 @@ export const DownloadSection = () => {
 		getCurrentLanguageCode(state),
 	)?.toLowerCase();
 	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
+
+	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(languageCode);
+
 	return (
 		<DownloadSectionContainer className='download-section-container'>
 			<div>
@@ -88,7 +91,7 @@ export const DownloadSection = () => {
 					>
 						<Image
 							alt='Download iPhone app'
-							src={APP_VENDOR_ICONS.APPSTORE}
+							src={APP_STORE}
 							height={40}
 							width={120}
 						/>
@@ -101,7 +104,7 @@ export const DownloadSection = () => {
 					>
 						<Image
 							alt='Download Android app'
-							src={APP_VENDOR_ICONS.PLAYSTORE}
+							src={PLAY_STORE}
 							height={40}
 							width={136}
 						/>

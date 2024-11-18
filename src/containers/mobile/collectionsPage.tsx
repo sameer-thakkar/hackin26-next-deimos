@@ -226,13 +226,13 @@ const CollectionWrapper = styled.div`
 	${StyledContainer} {
 		.section-container .section-header-container {
 			margin-inline: 16px;
-	 	}
+		}
 	}
 
 	${StyledMwebCarousel} {
-		.tips-card:first-child,
-		.tips-card:last-child {
-		margin-inline-start: 16px;
+		.tips-card:first-child {
+			margin-inline-start: 16px;
+		}
 	}
 `;
 
@@ -475,6 +475,7 @@ const FeedSectionContainer = styled.div`
 
 	> .view-all .nearby-cities-see-all {
 		top: 0.25rem;
+		right: 1rem;
 	}
 
 	.circular-categories-wrapper {

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
+import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 
 import Conditional from 'Components/common/conditional';
@@ -10,8 +11,9 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import { useMediaQuery } from 'Hooks/useMediaQuery';
 import { audioGuideStepType } from 'Utils/audio-guide';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
-import { APP_VENDOR_ICONS } from 'Constants/constants';
+import { getAppVendorIcons } from 'Constants/constants';
 
 import { DownloadAppIcons, StepContainer, StepContainerDetails } from './style';
 
@@ -21,9 +23,12 @@ const StepCard = ({
 	title,
 	description,
 }: audioGuideStepType) => {
+	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const isDesktop = useMediaQuery('(min-width: 680px)');
 	const IMAGE_WIDTH = isDesktop ? 271 : 350;
 	const IMAGE_HEIGHT = isDesktop ? 278 : 281;
+
+	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(lang);
 
 	return (
 		<StepContainer
@@ -50,9 +55,9 @@ const StepCard = ({
 						>
 							<Image
 								alt='Download iPhone app'
-								src={APP_VENDOR_ICONS.APPSTORE}
+								src={APP_STORE}
 								width={120}
-								height={64}
+								height={40}
 							/>
 						</a>
 						<a
@@ -63,9 +68,9 @@ const StepCard = ({
 						>
 							<Image
 								alt='Download Android app'
-								src={APP_VENDOR_ICONS.PLAYSTORE}
+								src={PLAY_STORE}
 								width={136}
-								height={64}
+								height={40}
 							/>
 						</a>
 					</DownloadAppIcons>

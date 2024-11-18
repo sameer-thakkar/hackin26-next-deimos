@@ -292,6 +292,7 @@ const FeedSectionContainer = styled.div`
 
 	> .view-all .nearby-cities-see-all {
 		top: 0.25rem;
+		right: 1rem;
 	}
 `;
 

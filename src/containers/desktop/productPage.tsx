@@ -309,6 +309,10 @@ export const ProductTitleRatingsWrapper = styled.div<{
 	flex-direction: column;
 	margin-bottom: 0.75rem;
 	max-width: 62rem;
+
+	@media (min-width: 768px) {
+		margin-bottom: 1.5rem;
+	}
 `;
 
 const StickyWrapper = styled.div<{ $isMultiLayout: boolean }>`

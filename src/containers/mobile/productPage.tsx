@@ -383,12 +383,19 @@ const FeedSectionHeader = styled.div`
 			width: 0.75rem;
 			height: 0.75rem;
 		}
+
+		@media (max-width: 768px) {
+			min-width: 3.75rem;
+		}
 	}
 `;
 
 const FeedSectionTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	max-width: calc(100vw - 8.25rem);
+
+	@media (min-width: 768px) {
+		max-width: calc(100vw - 8.25rem);
+	}
 `;
 
 const getBookMapCTALangMap = () => {

@@ -12,7 +12,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
-	APP_VENDOR_ICONS,
+	getAppVendorIcons,
 	IPHONE_MOCKUP_IMAGE_URLS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -82,11 +82,15 @@ const AppDetailsSection = styled.div`
 	}
 `;
 
+// TODO: combine all related components into a single component
 const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 	const languageCode = useSelector(state =>
 		getCurrentLanguageCode(state),
 	)?.toLowerCase();
 	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
+
+	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(languageCode);
+
 	return (
 		// @ts-expect-error TS(2769): No overload matches this call.
 		<DownloadAppContainer isMid={isMid}>
@@ -107,8 +111,8 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					>
 						<Image
 							alt='Download iPhone app'
-							src={APP_VENDOR_ICONS.APPSTORE}
-							height={64}
+							src={APP_STORE}
+							height={40}
 							width={120}
 						/>
 					</a>
@@ -123,9 +127,9 @@ const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
 					>
 						<Image
 							alt='Download Android app'
-							src={APP_VENDOR_ICONS.PLAYSTORE}
+							src={PLAY_STORE}
 							width={136}
-							height={64}
+							height={40}
 						/>
 					</a>
 				</div>

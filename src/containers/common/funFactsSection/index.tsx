@@ -104,7 +104,7 @@ const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 							swiperRef={swiperRef}
 							onSlideChanged={onSlideChanged}
 							nextPrevControlPosX={'-0.8rem'}
-							slideWidth='25.5rem' // cardWidth+spacing
+							slideWidth='25.32rem' // cardWidth+spacing
 						>
 							{cardsList}
 						</Swiper>
