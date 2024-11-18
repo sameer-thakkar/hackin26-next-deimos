@@ -43,10 +43,7 @@ import {
 import { getCityCountryName } from 'Utils/cityUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	isCruisesItinerary as checkIfCruisesItinerary,
-	isHOHOItinerary as checkIfHOHOItinerary,
-} from 'Utils/itineraryUtils';
+import { isHOHOItinerary as checkIfHOHOItinerary } from 'Utils/itineraryUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -914,7 +911,6 @@ class ProductPageElements extends ProductPageBase {
 		};
 		const showItinerarySection = this.shouldShowItinerarySection();
 		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
-		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 
@@ -1176,16 +1172,12 @@ class ProductPageElements extends ProductPageBase {
 													strings.formatString,
 												PREVIOUS: strings.PREVIOUS,
 												NEXT: strings.NEXT,
-												SEE_ALL: strings.CMN_SEE_ALL,
 											}}
 											lang={lang}
 											trackEventFn={trackEvent}
 											isMobile={false}
 											isBot={isBot}
 											isHohoItinerary={isHOHOItinerary}
-											isCruisesItinerary={
-												isCruisesItinerary
-											}
 											showTitle={false}
 											additionalTrackingProperties={{
 												city: currentCity.cityCode,

@@ -380,11 +380,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		START_POINT_SAME_AS_END_POINT:
 			'Je eindpunt is hetzelfde als je startpunt',
 		ROUTES: 'Routes',
-		SIGHTS_COVERED: 'Locaties',
-		BOARDING_POINT: 'Opstapplaats',
-		BOARDING_POINTS: 'Opstapplaatsen',
-		LANDMARKS: 'Bezienswaardigheden',
-		VIEW_IN_MAPS: 'Bekijk op de kaart',
 	},
 
 	/* ************** Checkout Page ******************* */

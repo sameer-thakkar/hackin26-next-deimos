@@ -54,10 +54,7 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	isCruisesItinerary as checkIfCruisesItinerary,
-	isHOHOItinerary as checkIfHOHOItinerary,
-} from 'Utils/itineraryUtils';
+import { isHOHOItinerary as checkIfHOHOItinerary } from 'Utils/itineraryUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -1186,7 +1183,6 @@ class ProductPageElements extends ProductPageBase {
 
 		const showItinerarySection = this.shouldShowItinerarySection();
 		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
-		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 
@@ -1394,14 +1390,12 @@ class ProductPageElements extends ProductPageBase {
 										formatString: strings.formatString,
 										PREVIOUS: strings.PREVIOUS,
 										NEXT: strings.NEXT,
-										SEE_ALL: strings.CMN_SEE_ALL,
 									}}
 									lang={lang!}
 									trackEventFn={trackEvent}
 									isMobile={true}
 									isBot={isBot}
 									isHohoItinerary={isHOHOItinerary}
-									isCruisesItinerary={isCruisesItinerary}
 									onToggleItinerarySwipeSheet={
 										this.onToggleItinerarySwipeSheet
 									}
@@ -1753,17 +1747,16 @@ class ProductPageElements extends ProductPageBase {
 						</ContentOverlayWrapper>
 					</ContentOverlay>
 				</Conditional>
-				<Conditional if={!isItinerarySwipeSheetOpen}>
-					<SectionNavigator
-						sections={navigatorSections}
-						topOffset={96}
-						listingPrice={listingPrice}
-						onSectionClick={(section: string) => {
-							this.trackFloatingNavigatorItemClicked(section);
-						}}
-						onMenuToggle={this.trackFloatingNavigatorClicked}
-					/>
-				</Conditional>
+
+				<SectionNavigator
+					sections={navigatorSections}
+					topOffset={96}
+					listingPrice={listingPrice}
+					onSectionClick={(section: string) => {
+						this.trackFloatingNavigatorItemClicked(section);
+					}}
+					onMenuToggle={this.trackFloatingNavigatorClicked}
+				/>
 			</ProductPageWrapper>
 		);
 	}
