@@ -338,7 +338,7 @@ export const TimePaxBottomSheet = ({
 				>
 					<TimeList
 						disableDefaultSelection={true}
-						id={tgid}
+						id={tgid as string}
 						tourId={tour.tourId}
 						changeBookingStage={changeBookingState}
 					/>

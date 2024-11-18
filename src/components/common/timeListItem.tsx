@@ -506,6 +506,8 @@ const TimeListItem = ({
 	return (
 		<TimeListWrapper
 			isActive={isActive}
+			data-active={isActive}
+			data-qa-marker='time-list-item'
 			$isExperimentalCard={isExperimentalCard}
 			isSelectedOption={isSelectedOption}
 			className={`${isHovered && !isActive ? 'hovered' : ''} ${
@@ -532,7 +534,10 @@ const TimeListItem = ({
 				</Conditional>
 
 				<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
-					<LSpan className={`time ${isActive ? 'active' : ''}`}>
+					<LSpan
+						data-qa-marker='timelistitem-slot'
+						className={`time ${isActive ? 'active' : ''}`}
+					>
 						{getHumanReadableTime(timeSlot)}
 					</LSpan>
 				</Conditional>
@@ -567,6 +572,7 @@ const TimeListItem = ({
 
 			<Conditional if={!singleTimeSlotMode}>
 				<PriceBlock
+					data-qa-marker='timelistitem-price-block'
 					$isActive={isActive}
 					className={isActive ? `price-block` : ``}
 				>

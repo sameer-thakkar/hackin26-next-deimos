@@ -54,7 +54,10 @@ const PageLoader = ({
 	const [isGIFLoaded, setIsGIFLoaded] = useState(false);
 
 	return (
-		<PageLoaderContainer className={`page-loader ${className}`}>
+		<PageLoaderContainer
+			data-qa-marker='page-loader'
+			className={`page-loader ${className}`}
+		>
 			<PageLoaderWrapper>
 				<GIFLoader
 					gif={gifSrc ?? GIF_LOADER_WHITE_BG_URL}

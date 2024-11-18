@@ -1,5 +1,5 @@
-import React, { RefObject } from 'react';
-import { connect } from 'react-redux';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 /* eslint-disable-next-line no-restricted-imports */
@@ -39,32 +39,64 @@ const TimeListContainer = styled.div`
 `;
 
 type VerticalTimeListProps = {
-	id?: string;
-	pricing?: any;
-	booking?: any;
-	product?: any;
-	onTimeChange?: (...args: any[]) => any;
-	tour?: any;
+	id: any;
 	showFrom?: any;
+	changeBookingStage?: any;
 	isSeatmapFlow?: boolean;
 	scrollIntoView?: boolean;
 	disableDefaultSelection?: boolean;
-	changeBookingStage?: any;
+	shouldAutoScroll?: boolean;
+	tourId?: any;
 };
 
-class VerticalTimeList extends React.Component<VerticalTimeListProps> {
-	containerRef: RefObject<HTMLDivElement>;
-	timeout: ReturnType<typeof setTimeout> | null = null;
+const TimeList: React.FC<VerticalTimeListProps> = ({
+	id,
+	shouldAutoScroll,
+	disableDefaultSelection,
+	scrollIntoView,
+	changeBookingStage,
+	isSeatmapFlow,
+}) => {
+	const dispatch = useDispatch();
+	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+	const containerRef = useRef<HTMLDivElement | null>(null);
 
-	constructor(props: VerticalTimeListProps) {
-		super(props);
-		this.containerRef = React.createRef<HTMLDivElement>();
-	}
+	const {
+		booking: {
+			selectedDate,
+			selectedTourId,
+			selectedTime,
+			isExperimentalFlow,
+		},
+		pricing,
+		product,
+	} = useSelector(state => {
+		return {
+			booking: getBooking(state, id),
+			pricing: getPricing(state, id),
+			product: getProduct(state, id),
+		};
+	});
 
-	scrollToCenter = () => {
-		const containerEl = (this as any).containerRef.current;
-		// @ts-expect-error TS(2339): Property 'shouldAutoScroll' does not exist on type... Remove this comment to see the full error message
-		const { shouldAutoScroll } = this.props;
+	const tour = useMemo(
+		() => pricing?.tourMap?.[`${selectedTourId}`]?.[0],
+		[pricing, selectedTourId],
+	);
+
+	const getTimeSlots = useCallback(() => {
+		if (
+			selectedTourId &&
+			pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)]
+		) {
+			return pricing?.inventoryMap?.[selectedDate]?.[
+				String(selectedTourId)
+			];
+		}
+		return [];
+	}, [selectedTourId, pricing, selectedDate]);
+
+	const scrollToCenter = useCallback(() => {
+		const containerEl = containerRef.current;
 		if (!containerEl || !shouldAutoScroll) return;
 		const containerRect = containerEl.getBoundingClientRect();
 		const offset = 0;
@@ -75,84 +107,126 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 			scrollTopDistance - screenCenterDistance + elementHeight;
 
 		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
+	}, [shouldAutoScroll]);
+
+	const onTimeChange = ({
+		id,
+		time,
+		pricing,
+		tourId,
+		defaultSelection,
+	}: any) => {
+		dispatch(setBookingTime({ id, time, defaultSelection }));
+		dispatch(setBookingSlot({ id, time, pricing, tourId }));
 	};
 
-	componentDidMount() {
-		const {
-			booking: { selectedTime },
-			// @ts-expect-error TS(2339): Property 'shouldAutoScroll' does not exist on type... Remove this comment to see the full error message
-			shouldAutoScroll,
-			disableDefaultSelection,
-		} = this.props;
-		this.sendAnalyticsEvent();
+	useEffect(() => {
+		sendAnalyticsEvent();
+
 		if (!disableDefaultSelection)
-			this.selectFirstAvailableTimeSlot(selectedTime);
-		if (this.props.scrollIntoView) {
-			this.containerRef.current?.scrollIntoView();
+			selectFirstAvailableTimeSlot(selectedTime);
+		if (scrollIntoView) {
+			containerRef.current?.scrollIntoView();
 		}
-		if (shouldAutoScroll) this.scrollToCenter();
-	}
 
-	componentDidUpdate(prevProps: VerticalTimeListProps) {
-		// We auto select first available time slot if selected date or time changes.
-		const {
-			booking: {
-				selectedDate: currSelDate,
-				selectedTourId: currSelTourId,
-				selectedTime: curSelectedTime,
-			},
-		} = this.props;
-		const {
-			booking: { selectedDate: prevSelDate },
-		} = prevProps;
-		const timeSlots = this.getTimeSlots();
+		if (shouldAutoScroll) scrollToCenter();
+
+		return () => {
+			if (timeoutRef.current) {
+				clearTimeout(timeoutRef.current);
+			}
+		};
+	}, []);
+
+	useEffect(() => {
+		const timeSlots = getTimeSlots();
 		const shouldAutoSelectAgain = timeSlots.length === 1;
-		if (currSelDate !== prevSelDate) {
-			this.sendAnalyticsEvent();
+		if (shouldAutoSelectAgain && selectedTourId && selectedDate) {
+			selectFirstAvailableTimeSlot(selectedTime);
 		}
+		if (selectedDate) sendAnalyticsEvent();
+	}, [getTimeSlots, selectedDate, selectedTourId, selectedTime]);
 
-		if (shouldAutoSelectAgain && currSelTourId && currSelDate) {
-			this.selectFirstAvailableTimeSlot(curSelectedTime);
+	const selectFirstAvailableTimeSlot = useCallback(
+		(selectedTime: any) => {
+			const selectedTimeSlot = getTimeSlots().find(
+				(inv: any) =>
+					inv?.availability !== 'CLOSED' &&
+					inv?.startTime === selectedTime,
+			);
+
+			if (selectedTimeSlot) return; // valid selectedTime -> retain selection
+
+			const cachedTime = validateTimeSelection(
+				pricing,
+				readDateSelection(id),
+				readTimeSelection(id),
+			);
+
+			const timeSlot = getTimeSlots().find(
+				(inv: any) => inv?.availability !== 'CLOSED',
+			);
+			if (timeSlot) {
+				onTimeSlotClick({
+					selectedTimeKey: cachedTime || timeSlot?.startTime,
+					defaultSelection: true,
+				});
+			}
+		},
+		[pricing, id, getTimeSlots],
+	);
+
+	const sendAnalyticsEvent = useCallback(() => {
+		const isMultiVariant = hasMultipleAvailableVariants(product);
+		if (selectedDate) {
+			const structuredTimeList = getStructuredTimeList(
+				getTimeSlots(),
+				pricing,
+				isSeatmapFlow,
+			);
+			const tourFlowType = isMultiVariant
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
+			const flowType = isSeatmapFlow
+				? BOOKING_FLOW_TYPE.SEATMAP
+				: tourFlowType;
+			trackEvent({
+				eventName: 'TimeSlots Viewed',
+				tourGroupId: id,
+				date: selectedDate,
+				tourId: selectedTourId,
+				timeSlots: structuredTimeList,
+				flowType,
+			});
 		}
-	}
+	}, [
+		product,
+		selectedDate,
+		getTimeSlots,
+		pricing,
+		isSeatmapFlow,
+		id,
+		selectedTourId,
+	]);
 
-	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
-		const { id, pricing, onTimeChange, changeBookingStage } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+	const onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
 		onTimeChange({
 			id,
 			time: selectedTimeKey,
-			tourId: this.getSelectedTourId(),
+			tourId: selectedTourId,
 			pricing,
 			defaultSelection,
 		});
 
-		this.timeout = setTimeout(() => {
+		timeoutRef.current = setTimeout(() => {
 			changeBookingStage?.(BOOKING_STAGES.PAX_SELECTION);
 		}, 350);
 	};
 
-	getSelectedTourId = () => this.props.booking?.selectedTourId;
-
-	getSelectedDate = () => this.props.booking?.selectedDate;
-
-	getTimeSlots = () => {
-		// TODO: They have to be sorted in such a way that available slots always precede unavailable slots
-		const { pricing } = this.props;
-		const tourId = this.getSelectedTourId();
-		const selectedDate = this.getSelectedDate();
-		if (tourId && pricing?.inventoryMap?.[selectedDate]?.[String(tourId)]) {
-			return pricing?.inventoryMap?.[selectedDate]?.[String(tourId)];
-		}
-		return [];
-	};
-
-	getTimeSlotHTML() {
-		const { id, tour, pricing, booking, product } = this.props;
+	const getTimeSlotHTML = () => {
 		const { currency } = pricing;
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
-		const { selectedTime } = booking;
-		const timeSlots = this.getTimeSlots();
+		const timeSlots = getTimeSlots();
 
 		return timeSlots.map((slot: any, index: any) => {
 			const { startTime: slotTimeKey } = slot;
@@ -178,127 +252,35 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 					// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 					onDropDownItemSelect={
 						isActive
-							? booking?.isExperimentalFlow
+							? isExperimentalFlow
 								? selectedTimeKey =>
-										this.onTimeSlotClick({
+										onTimeSlotClick({
 											selectedTimeKey,
 										})
 								: null
 							: selectedTimeKey =>
-									this.onTimeSlotClick({ selectedTimeKey })
+									onTimeSlotClick({ selectedTimeKey })
 					}
 					duration={duration}
 					inventoryType={inventoryType}
 					openCloseTime={openCloseTime}
 					inventory={slot}
 					tour={tour}
-					isExperimentalCard={booking?.isExperimentalFlow}
+					isExperimentalCard={isExperimentalFlow}
 				/>
 			);
 		});
-	}
-
-	selectFirstAvailableTimeSlot(selectedTime: any) {
-		const { id, pricing } = this.props;
-		const selectedTimeSlot = this.getTimeSlots().find(
-			(inv: any) =>
-				inv?.availability !== 'CLOSED' &&
-				inv?.startTime === selectedTime,
-		);
-
-		if (selectedTimeSlot) return; // valid selectedTime -> retain selection
-
-		const cachedTime = validateTimeSelection(
-			pricing,
-			readDateSelection(id),
-			readTimeSelection(id),
-		);
-		const timeSlot = this.getTimeSlots().find(
-			(inv: any) => inv?.availability !== 'CLOSED',
-		);
-		if (timeSlot) {
-			this.onTimeSlotClick({
-				selectedTimeKey: cachedTime || timeSlot?.startTime,
-				defaultSelection: true,
-			});
-		}
-	}
-
-	sendAnalyticsEvent = () => {
-		const { id, booking, product, pricing, isSeatmapFlow } = this.props;
-		const { selectedDate, selectedTourId } = booking;
-		const isMultiVariant = hasMultipleAvailableVariants(product);
-		if (selectedDate) {
-			const structuredTimeList = getStructuredTimeList(
-				this.getTimeSlots(),
-				pricing,
-				isSeatmapFlow,
-			);
-			const tourFlowType = isMultiVariant
-				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
-				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
-			const flowType = isSeatmapFlow
-				? BOOKING_FLOW_TYPE.SEATMAP
-				: tourFlowType;
-			trackEvent({
-				eventName: 'TimeSlots Viewed',
-				tourGroupId: id,
-				date: selectedDate,
-				tourId: selectedTourId,
-				timeSlots: structuredTimeList,
-				flowType,
-			});
-		}
 	};
 
-	componentWillUnmount() {
-		if (this.timeout) {
-			clearTimeout(this.timeout);
-		}
+	if (!selectedTourId) {
+		return <PageLoader />;
 	}
 
-	render() {
-		const {
-			booking: { selectedTourId },
-		} = this.props;
-		if (!selectedTourId) {
-			return <PageLoader />;
-		}
-
-		return (
-			<TimeListContainer
-				ref={(this as any).containerRef}
-				className='time-list'
-			>
-				<TimeListWrapper>{this.getTimeSlotHTML()}</TimeListWrapper>
-			</TimeListContainer>
-		);
-	}
-}
-
-const mapStateToProps = (state: any, ownProps: any) => {
-	const id = ownProps.id;
-	const booking = getBooking(state, id);
-	const pricing = getPricing(state, id);
-	const { selectedTourId } = booking;
-	const tour = pricing?.tourMap?.[`${selectedTourId}`]?.[0];
-
-	return {
-		product: getProduct(state, id),
-		pricing,
-		booking,
-		tour,
-	};
+	return (
+		<TimeListContainer ref={containerRef} className='time-list'>
+			<TimeListWrapper>{getTimeSlotHTML()}</TimeListWrapper>
+		</TimeListContainer>
+	);
 };
-
-const mapDispatchToProps = (dispatch: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onTimeChange({ id, time, pricing, tourId, defaultSelection }) {
-		dispatch(setBookingTime({ id, time, defaultSelection }));
-		dispatch(setBookingSlot({ id, time, pricing, tourId }));
-	},
-});
-
-const TimeList = connect(mapStateToProps, mapDispatchToProps)(VerticalTimeList);
 
 export default TimeList;

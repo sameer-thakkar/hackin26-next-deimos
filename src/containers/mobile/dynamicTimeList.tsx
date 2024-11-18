@@ -1,5 +1,5 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useCallback, useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -48,91 +48,60 @@ const LoaderContainer = styled.div`
 	min-height: 12.5rem;
 `;
 
-const DynamicTimeListElements = (props: any) => {
-	const { booking, pricing, tour, isPriceFetchInProgress, product } = props;
+const DynamicTimeList = ({ id, isSeatmapFlow }: any) => {
+	const dispatch = useDispatch();
+	const { booking, pricing, product, isPriceFetchInProgress } = useSelector(
+		state => {
+			return {
+				booking: getBooking(state, id),
+				pricing: getPricing(state, id),
+				product: getProduct(state, id),
+				isPriceFetchInProgress: getPriceFetchingStatus(state, id),
+			};
+		},
+	);
+
+	const { tours, inventoryMapByDate } = pricing;
 	const { selectedDate, selectedTourId } = booking;
 
-	const selectFirstAvailableTimeSlot = (selectedTime: any) => {
-		const { id, pricing } = props;
-		const selectedTimeSlot = availableTimeSlots.find(
-			(inv: any) =>
-				inv?.availability !== 'CLOSED' &&
-				inv?.startTime === selectedTime,
-		);
-
-		if (selectedTimeSlot) return; // valid selectedTime -> retain selection
-
-		const cachedTime = validateTimeSelection(
-			pricing,
-			readDateSelection(id),
-			readTimeSelection(id),
-		);
-		const timeSlot = availableTimeSlots.find(
-			(inv: any) => inv?.availability !== 'CLOSED',
-		);
-		if (timeSlot) {
-			onTimeSlotClick({
-				selectedTimeKey: cachedTime || timeSlot?.startTime,
-				defaultSelection: true,
-			});
-		}
-	};
-
-	const sendAnalyticsEvent = () => {
-		const { id, booking, pricing, isSeatmapFlow, product } = props;
-		const { selectedDate, selectedTourId } = booking;
-		const isMultiVariant = hasMultipleAvailableVariants(product);
-		if (selectedDate) {
-			const structuredTimeList = getStructuredTimeList(
-				availableTimeSlots,
-				pricing,
-				isSeatmapFlow,
+	const tour = useMemo(() => {
+		let selectedTour = tours?.[0] ?? {};
+		if (selectedDate && !selectedTourId) {
+			const selectedDateTour = inventoryMapByDate[selectedDate]?.[0];
+			selectedTour = tours.find(
+				(tour: any) => Number(selectedDateTour?.tourId) === tour.id,
 			);
-			const tourFlowType = isMultiVariant
-				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
-				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
-			const flowType = isSeatmapFlow
-				? BOOKING_FLOW_TYPE.SEATMAP
-				: tourFlowType;
-			trackEvent({
-				eventName: 'TimeSlots Viewed',
-				tourGroupId: id,
-				date: selectedDate,
+		}
+		if (selectedTourId) {
+			selectedTour = tours.find(
+				(tour: any) => Number(selectedTourId) === tour.id,
+			);
+		}
+		return selectedTour;
+	}, [selectedDate, selectedTourId, tours, inventoryMapByDate]);
+
+	const onSelectTimeSlot = useCallback(
+		({ id, time, pricing, tourId, defaultSelection }: any) => {
+			dispatch(setBookingTime({ id, time, defaultSelection }));
+			dispatch(setBookingSlot({ id, time, pricing, tourId }));
+		},
+		[],
+	);
+
+	const onTimeSlotClick = useCallback(
+		({ selectedTimeKey, defaultSelection }: any) => {
+			onSelectTimeSlot({
+				id,
+				time: selectedTimeKey,
 				tourId: selectedTourId,
-				timeSlots: structuredTimeList,
-				flowType,
+				pricing,
+				defaultSelection,
 			});
-		}
-	};
+		},
+		[id, selectedTourId, pricing, onSelectTimeSlot],
+	);
 
-	React.useEffect(() => {
-		// We auto select first available time slot if selected date or time changes.
-		const {
-			selectedDate: currSelDate,
-			selectedTourId: currSelTourId,
-			selectedTime: curSelectedTime,
-		} = booking;
-
-		sendAnalyticsEvent();
-		const shouldAutoSelect = availableTimeSlots.length === 1;
-
-		if (shouldAutoSelect && currSelTourId && currSelDate) {
-			selectFirstAvailableTimeSlot(curSelectedTime);
-		}
-	}, [selectedDate]);
-
-	const onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
-		const { id, pricing, onSelectTimeSlot } = props;
-		onSelectTimeSlot({
-			id,
-			time: selectedTimeKey,
-			tourId: selectedTourId,
-			pricing,
-			defaultSelection,
-		});
-	};
-
-	const availableTimeSlots = React.useMemo(() => {
+	const availableTimeSlots = useMemo(() => {
 		const { availabilities }: { availabilities: AvailabilityType[] } =
 			pricing;
 		let slots = availabilities.slice();
@@ -161,6 +130,76 @@ const DynamicTimeListElements = (props: any) => {
 		});
 		return slots;
 	}, [selectedDate, selectedTourId, pricing]);
+
+	const selectFirstAvailableTimeSlot = useCallback(
+		(selectedTime: any) => {
+			const selectedTimeSlot = availableTimeSlots.find(
+				(inv: any) =>
+					inv?.availability !== 'CLOSED' &&
+					inv?.startTime === selectedTime,
+			);
+
+			if (selectedTimeSlot) return; // valid selectedTime -> retain selection
+
+			const cachedTime = validateTimeSelection(
+				pricing,
+				readDateSelection(id),
+				readTimeSelection(id),
+			);
+			const timeSlot = availableTimeSlots.find(
+				(inv: any) => inv?.availability !== 'CLOSED',
+			);
+			if (timeSlot) {
+				onTimeSlotClick({
+					selectedTimeKey: cachedTime || timeSlot?.startTime,
+					defaultSelection: true,
+				});
+			}
+		},
+		[availableTimeSlots, pricing, id, onTimeSlotClick],
+	);
+
+	const sendAnalyticsEvent = () => {
+		const { selectedDate, selectedTourId } = booking;
+		const isMultiVariant = hasMultipleAvailableVariants(product);
+		if (selectedDate) {
+			const structuredTimeList = getStructuredTimeList(
+				availableTimeSlots,
+				pricing,
+				isSeatmapFlow,
+			);
+			const tourFlowType = isMultiVariant
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
+			const flowType = isSeatmapFlow
+				? BOOKING_FLOW_TYPE.SEATMAP
+				: tourFlowType;
+			trackEvent({
+				eventName: 'TimeSlots Viewed',
+				tourGroupId: id,
+				date: selectedDate,
+				tourId: selectedTourId,
+				timeSlots: structuredTimeList,
+				flowType,
+			});
+		}
+	};
+
+	useEffect(() => {
+		// We auto select first available time slot if selected date or time changes.
+		const {
+			selectedDate: currSelDate,
+			selectedTourId: currSelTourId,
+			selectedTime: curSelectedTime,
+		} = booking;
+
+		sendAnalyticsEvent();
+		const shouldAutoSelect = availableTimeSlots.length === 1;
+
+		if (shouldAutoSelect && currSelTourId && currSelDate) {
+			selectFirstAvailableTimeSlot(curSelectedTime);
+		}
+	}, [selectedDate]);
 
 	if (isPriceFetchInProgress)
 		return (
@@ -194,10 +233,9 @@ const DynamicTimeListElements = (props: any) => {
 					priceTag={priceTag}
 					singleTimeSlotMode={availableTimeSlots?.length === 1}
 					hasSingleVariant={hasSingleVariant}
-					// @ts-expect-error TS(2322): Type '((selectedTimeKey: any) => void) | null' is ... Remove this comment to see the full error message
 					onDropDownItemSelect={
 						isActive
-							? null
+							? undefined
 							: selectedTimeKey =>
 									onTimeSlotClick({ selectedTimeKey })
 					}
@@ -217,44 +255,5 @@ const DynamicTimeListElements = (props: any) => {
 		</TimeListContainer>
 	);
 };
-
-const mapStateToProps = (state: any, ownProps: any) => {
-	const id = ownProps.id;
-	const booking = getBooking(state, id);
-	const pricing = getPricing(state, id);
-	const { selectedTourId, selectedDate } = booking;
-	const { tours, inventoryMapByDate } = pricing;
-
-	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
-	let tour = tours?.[0] ?? {};
-	if (selectedDate && !selectedTourId) {
-		const selectedDateTour = inventoryMapByDate[selectedDate]?.[0];
-		tour = tours.find(
-			(tour: any) => Number(selectedDateTour?.tourId) === tour.id,
-		);
-	}
-	if (selectedTourId) {
-		tour = tours.find((tour: any) => Number(selectedTourId) === tour.id);
-	}
-	return {
-		product: getProduct(state, id),
-		pricing,
-		booking,
-		tour,
-		isPriceFetchInProgress,
-	};
-};
-
-const mapDispatchToProps = (dispatch: any) => ({
-	onSelectTimeSlot({ id, time, pricing, tourId, defaultSelection }: any) {
-		dispatch(setBookingTime({ id, time, defaultSelection }));
-		dispatch(setBookingSlot({ id, time, pricing, tourId }));
-	},
-});
-
-const DynamicTimeList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(DynamicTimeListElements);
 
 export default DynamicTimeList;
