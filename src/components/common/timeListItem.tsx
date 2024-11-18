@@ -85,8 +85,11 @@ const TimeListWrapper = styled.div<{
 		.boosters-list {
 			grid-row-gap: 0.625rem;
 		}
-		.slot-info {
+		.slot-info:has(*) {
 			margin-top: 0.5rem;
+		}
+		.slot-info:not(:has(*)) {
+			margin-top: 0;
 		}
 
 		.time-availability {
@@ -549,7 +552,10 @@ const TimeListItem = ({
 					</SlotInfo>
 				</Conditional>
 
-				<Conditional if={singleTimeSlotMode}>
+				<Conditional
+					// This condition is copied from TourSchdule component
+					if={singleTimeSlotMode && tour && inventory?.length}
+				>
 					<SlotInfo>
 						<TourSchedule tour={tour} inventory={inventory} />
 					</SlotInfo>
