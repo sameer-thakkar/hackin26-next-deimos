@@ -472,7 +472,11 @@ class SelectScreen extends React.Component<
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
-						shouldAutoScroll={isSingleTime && !showTicketSwipeSheet}
+						shouldAutoScroll={
+							isSingleTime &&
+							!showTicketSwipeSheet &&
+							subStage === ''
+						}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
